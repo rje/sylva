@@ -150,6 +150,14 @@ pub struct ViewMatch {
     pub representation: String,
     pub view: usize,
     pub result: Match,
+    /// Surface drawn per covered pixel when nothing is hidden early: the worst case for overdraw.
+    pub layers: f32,
+}
+
+/// Area of a mesh as seen along `dir`, counting every layer, in square metres.
+fn projected_area(m: &sylva_core::MeshData, dir: Vec3) -> f64 {
+    let at = |i: u32| m.positions[i as usize];
+    m.indices.as_chunks::<3>().0.iter().map(|t| f64::from((at(t[1]) - at(t[0])).cross(at(t[2]) - at(t[0])).dot(dir).abs()) * 0.5).sum()
 }
 
 /// Compares each representation with a heavily supersampled render of the source, view by view.
@@ -165,7 +173,14 @@ pub fn match_views(renderer: &SylvaRenderer, asset: &GeneratedAsset, views: &[Vi
             let test = renderer.render_supersampled(&gpu, &cam, px, px, 2, &v.settings(r))?;
             let mut result = Match::default();
             result.add(&truth, &test);
-            out.push(ViewMatch { representation: describe(asset, r).0, view, result });
+            let pixel = f64::from(f.extent / px as f32).powi(2);
+            let drawn = match (r, &asset.lods) {
+                (Representation::Lod(i), Some(l)) => projected_area(&l.levels[i].mesh, (cam.eye - cam.target).normalize()),
+                (_, Some(l)) => f64::from(2.0 * l.impostor_meta.radius_m).powi(2),
+                _ => 0.0,
+            };
+            let layers = (drawn / (result.area[1] * pixel).max(1e-9)) as f32;
+            out.push(ViewMatch { representation: describe(asset, r).0, view, result, layers });
         }
     }
     Ok(out)

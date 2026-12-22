@@ -1,0 +1,157 @@
+species = "Picea abies"
+genus = "Picea"
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Picea_abies_Beskid_%C5%BBywiecki.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Picea_abies_Beskid_%C5%BBywiecki.JPG/1280px-Picea_abies_Beskid_%C5%BBywiecki.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Crusier"
+sha256 = "49d80b8be39a54730e27a2dd3ff45e4d896490fa75d7f6c3a36cdbe62c380c45"
+width = 1280
+height = 1920
+note = "Open-grown tree on a hillside, full outline: a slightly concave-sided cone, foliage to the ground, tip crowded with upright shoots, and an edge broken by separate upturned branch ends."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2026-01-19_08_37_07_A_Norway_Spruce_on_the_morning_following_a_moderate_snowfall_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/2026-01-19_08_37_07_A_Norway_Spruce_on_the_morning_following_a_moderate_snowfall_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_New_Jersey.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "38e9a35eb41fbe248bdd5f71032208151b66f218488526088909eab6a4dbeffe"
+width = 1280
+height = 1707
+note = "Large garden tree after light snow, full outline: snow picks out each main branch, rising near the top, level mid-crown and sagging then lifting at the tips below, with curtains of hanging twigs under each."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:2021-03-03_09_53_09_Norway_Spruce_bark_along_Dunmore_Avenue_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/2021-03-03_09_53_09_Norway_Spruce_bark_along_Dunmore_Avenue_in_the_Parkway_Village_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-2021-03-03_09_53_09_Norway_Spruce_bark_along_Dunmore_Avenue_in_the_Parkway_Village_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "985bf0f258697438469f8ba4efa844479aa3c8b20b1fcee06c37f4238d9dc3bd"
+width = 1280
+height = 1707
+note = "Old bark close up: irregular thick grey plates and scales with dark gaps and pinkish-tan patches where flakes have dropped, and no continuous vertical ridges."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Picea_abies_JdeM_04.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Picea_abies_JdeM_04.jpg/1280px-Picea_abies_JdeM_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Cephas"
+sha256 = "5161f26ead1161cd3d5bbba06b3f112ef06c15a5861f0f2b6450085e3eee47ae"
+width = 1280
+height = 1920
+note = "Trunk section: small thin rounded scales with lifted edges over a warm red-brown surface, and dark oval branch scars ringed by wrinkled bark."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Gemeine_Fichte_(Picea_abies)_1.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Gemeine_Fichte_%28Picea_abies%29_1.JPG/1920px-Gemeine_Fichte_%28Picea_abies%29_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Steinsplitter"
+sha256 = "b7eda948b8d727a233fa6713451137761be0a50f0ea4aeaf34702726cdaf0072"
+width = 1920
+height = 1280
+note = "One shoot from the side: stiff single needles angled toward the tip, dense above and parted below, on a grooved orange-brown twig with small pointed buds."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Asbygranunder.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Asbygranunder.jpg/1280px-Asbygranunder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Sommakoa"
+sha256 = "81cf8f889c1996435aba04b99067bedab32332731a9ce828fafa17339ab1e56c"
+width = 1280
+height = 1707
+note = "View up the trunk of a very stout old tree: many limbs, thin next to the trunk, leave it close together and all round rather than in clean separate rings, and stay bare near the trunk."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:2009-09-22_(2)_Picea_abies.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/2009-09-22_%282%29_Picea_abies.jpg/1280px-2009-09-22_%282%29_Picea_abies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Vera Buhl"
+sha256 = "4e05d75def616587808fe27580c74bff1d2da41a32c7fd3577a5e867a38c9677"
+width = 1280
+height = 1925
+note = "Top of a mature tree: main branches arch outward while second-order twigs hang straight down like a fringe, and the cones hang in clusters near the crown top."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:New_shoots_on_a_spruce_in_Lah%C3%A4lla_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/New_shoots_on_a_spruce_in_Lah%C3%A4lla_1.jpg/1920px-New_shoots_on_a_spruce_in_Lah%C3%A4lla_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "W.carter"
+sha256 = "c1d6269420afb9d7a115ed063df4587e07540625080da4b9ffb846ff437d2cee"
+width = 1920
+height = 1280
+note = "Spring growth: soft lime-green new shoots at nearly every twig tip against dark old needles, each still a tight brush with a brown papery bud cap at its base or tip."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Epic%C3%A9a_C%C3%B4nes%26branches_FR.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Epic%C3%A9a_C%C3%B4nes%26branches_FR.jpg/1920px-Epic%C3%A9a_C%C3%B4nes%26branches_FR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "JLPC"
+sha256 = "e494be097d4d9b52aeb0ec0502bfa2a206172be8ea3780263342409770dbc14d"
+width = 1920
+height = 1419
+note = "Ripe open cones: long, slightly curved cylinders hanging down singly or in pairs, with thin overlapping brown scales that have paler, ragged edges."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 24.4
+max = 50.0
+source = "https://www.conifers.org/pi/Picea_abies.php"
+quote = "Trees to 40–50 m tall and 100–150 cm dbh; crown conic [Also https://ask.ifas.ufl.edu/publication/st448: \"Height: 80 to 100 feet\"] [Note: min is 80 ft from the University of Florida, max is 50 m from the Gymnosperm Database; NC State gives only 40 to 60 ft for planted trees, and Trees and Shrubs Online gives 40-60 m]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 12.2
+source = "https://ask.ifas.ufl.edu/publication/st448"
+quote = "Spread: 25 to 40 feet [Also https://plants.ces.ncsu.edu/plants/picea-abies/: \"Width: 25 ft. 0 in. - 30 ft. 0 in.\"] [Note: both sources describe planted trees, the Florida one 80 to 100 ft tall]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.48
+max = 1.0
+source = "https://www.conifers.org/pi/Picea_abies.php"
+quote = "Within most of the species' range, 100 cm dbh is quite a large specimen [Also https://pmc.ncbi.nlm.nih.gov/articles/PMC4268600: \"Mature unthinned 2.93 128 47.9\"] [Also https://www.treesandshrubsonline.org/articles/picea/picea-abies/: \"Tree 40–60 m tall, 1–1.5 dbh, rarely larger\"] [Note: min is the mean diameter in cm of a 128-year-old Austrian stand, max is the large-specimen figure; the 1-1.5 m given by floras describes very large trees]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://www.conifers.org/pi/Picea_abies.php"
+quote = "Leaves 1–2.5 cm, 4-angled in cross section [Also https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=99: \"1/2 to 1 inch long\"] [Also https://www.treesandshrubsonline.org/articles/picea/picea-abies/: \"8–20(–30) × 1–2 mm\"]"
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.001
+max = 0.002
+source = "https://www.treesandshrubsonline.org/articles/picea/picea-abies/"
+quote = "8–20(–30) × 1–2 mm"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.1
+max = 0.16
+source = "https://www.conifers.org/pi/Picea_abies.php"
+quote = "Seed cones (10–)12–16 cm [Also https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=99: \"4 to 6 inches long\"] [Also https://www.treesandshrubsonline.org/articles/picea/picea-abies/: \"(2.5–)6–16(–20) × 1.5–4(–5) cm at maturity\"]"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://plants.ces.ncsu.edu/plants/picea-abies/"
+quote = "They are 4 to 6 inches long and 1 to 2 inches in diameter with rounded scales"

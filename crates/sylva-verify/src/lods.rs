@@ -1,6 +1,6 @@
 //! Gate 6: every LOD and impostor, in every view on its own, and the switch from one to the next.
 
-use crate::{LodGate, Status, generate_as};
+use crate::{LodGate, ProposedLod, Status, generate_as};
 use anyhow::Result;
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Mutex;
@@ -46,6 +46,7 @@ struct Row {
     /// Distance outside the limits, and a description, of the worst view.
     worst: Option<(f32, String)>,
     least_overlap: f32,
+    most_layers: f32,
 }
 
 struct Job {
@@ -63,7 +64,7 @@ pub struct Outcome {
     pub details: Vec<String>,
 }
 
-pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, overlap_min: Option<&[f32]>) -> Result<Outcome> {
+pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, proposed: Option<&ProposedLod>) -> Result<Outcome> {
     if lim.sun_directions != SUNS.len() {
         anyhow::bail!("gates.toml asks for {} sun directions, the check has {}", lim.sun_directions, SUNS.len());
     }
@@ -99,6 +100,7 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, overlap_min: Option<&[f32]>
                         row.views += 1;
                         row.bad += usize::from(!faults.is_empty());
                         row.least_overlap = row.least_overlap.min(f.result.overlap());
+                        row.most_layers = row.most_layers.max(f.layers);
                         let off = (f.result.coverage() - 1.0).abs().max((f.result.brightness() - 1.0).abs()).max(f.result.color_delta() / 100.0);
                         if !faults.is_empty() && row.worst.as_ref().is_none_or(|w| off > w.0) {
                             let v = views[f.view];
@@ -123,8 +125,8 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, overlap_min: Option<&[f32]>
     })?;
 
     let (rows, jumps) = (rows.into_inner().unwrap(), jumps.into_inner().unwrap());
-    let (mut good, mut moves_good, mut moves_total, mut thin) = (0, 0, 0, 0);
-    let mut details = vec![format!("{:<22}{:<10}{:>10}{:>14}  worst view", "species", "level", "bad views", "least overlap")];
+    let (mut good, mut moves_good, mut moves_total, mut thin, mut heavy) = (0, 0, 0, 0, 0);
+    let mut details = vec![format!("{:<22}{:<10}{:>10}{:>14}{:>8}  worst view", "species", "level", "bad views", "least overlap", "layers")];
     for (i, r) in recipes.iter().enumerate() {
         for (level, name) in LEVELS.iter().enumerate() {
             let Some(row) = rows.get(&(i, level)) else {
@@ -132,9 +134,10 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, overlap_min: Option<&[f32]>
                 continue;
             };
             good += usize::from(row.bad == 0);
-            thin += usize::from(overlap_min.is_some_and(|m| row.least_overlap < m[level]));
+            thin += usize::from(proposed.is_some_and(|m| row.least_overlap < m.overlap_min[level]));
+            heavy += usize::from(proposed.is_some_and(|m| row.most_layers > m.layers_max[level]));
             details.push(format!(
-                "{:<22}{name:<10}{:>10}{:>14.2}  {}", r.id, format!("{}/{}", row.bad, row.views), row.least_overlap,
+                "{:<22}{name:<10}{:>10}{:>14.2}{:>8.1}  {}", r.id, format!("{}/{}", row.bad, row.views), row.least_overlap, row.most_layers,
                 row.worst.as_ref().map_or("", |w| &w.1)
             ));
         }
@@ -148,7 +151,7 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, overlap_min: Option<&[f32]>
     let status = if good < total || moves_good < moves_total { Status::Fail } else { Status::Unapproved };
     Ok(Outcome {
         status,
-        measured: format!("{good} of {total} rows, {moves_good} of {moves_total} switches; {thin} rows under the proposed overlap"),
+        measured: format!("{good} of {total} rows, {moves_good} of {moves_total} switches; proposed limits: {thin} rows under overlap, {heavy} over overdraw"),
         details,
     })
 }

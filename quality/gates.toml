@@ -6,7 +6,7 @@ exemplars = ["english_oak", "norway_spruce", "saguaro_cactus", "sword_fern", "me
 
 [tests]
 # Rust tests plus Python binding tests. Raise it when tests are added.
-count_min = 27
+count_min = 28
 warnings_max = 0
 
 [repeat]
@@ -35,3 +35,5 @@ switch_jump_max = 2.0
 [proposed.lod]
 # Least silhouette overlap for LOD0, LOD1, LOD2, LOD3 and the impostor.
 overlap_min = [0.70, 0.70, 0.65, 0.60, 0.70]
+# Most surface drawn per covered pixel, same levels: the worst case for overdraw.
+layers_max = [8.0, 6.0, 5.0, 4.0, 4.0]

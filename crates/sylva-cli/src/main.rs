@@ -141,6 +141,9 @@ enum Cmd {
         /// Only the fast gates (1 and 4) on every species, plus the LOD gate on one small plant. About a minute.
         #[arg(long, conflicts_with_all = ["gates", "species"])]
         quick: bool,
+        /// Fetch and check the outside files listed in quality/inputs.toml and quality/references, then stop.
+        #[arg(long, conflicts_with_all = ["gates", "species", "quick"])]
+        setup: bool,
         /// Gates known to fail, e.g. `--known-red 4,6`, for CI. The run then fails if any other gate that
         /// ran fails, or if one of these passes and should leave the list.
         #[arg(long, value_delimiter = ',')]
@@ -219,7 +222,13 @@ fn main() -> Result<()> {
                 anyhow::bail!("{failed} representation(s) out of tolerance");
             }
         }
-        Cmd::Verify { species, gates, quick, limits, known_red, json } => {
+        Cmd::Verify { species, gates, quick, limits, known_red, setup, json } => {
+            if setup {
+                let (ready, total, problems) = sylva_verify::inputs::setup("quality".as_ref(), "target/inputs".as_ref())?;
+                problems.iter().for_each(|p| println!("{p}"));
+                println!("{ready} of {total} inputs ready in target/inputs");
+                std::process::exit(i32::from(ready < total));
+            }
             let recipes = if species.is_empty() {
                 load_all_builtin()?
             } else {

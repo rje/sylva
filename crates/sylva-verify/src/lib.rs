@@ -4,6 +4,7 @@
 
 pub mod bvh;
 pub mod geometry;
+pub mod inputs;
 pub mod lods;
 pub mod repeat;
 pub mod suite;
@@ -36,7 +37,8 @@ pub struct Proposed {
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct ProposedLod {
-    pub overlap_min: Vec<f32>,
+    pub overlap_min: [f32; 5],
+    pub layers_max: [f32; 5],
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -181,7 +183,7 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                     3 => repeat::run(req.recipes, &req.limits.repeat)?,
                     4 => check_geometry(req),
                     _ => {
-                        let overlap = req.limits.proposed.lod.as_ref().map(|l| &l.overlap_min[..]);
+                        let overlap = req.limits.proposed.lod.as_ref();
                         let o = lods::run(req.recipes, &req.limits.lod, overlap)?;
                         (o.status, o.measured, o.details)
                     }
