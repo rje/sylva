@@ -219,6 +219,7 @@ impl Plant {
         let id = ProtoId(self.protos.len() as u16);
         let name = format!("{name}_{:02}", id.0);
         self.graph.prototypes.push(PrototypeSpec {
+            kind: Default::default(),
             id,
             name: name.clone(),
             light_exposure: 1.0,

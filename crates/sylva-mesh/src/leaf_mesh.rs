@@ -6,7 +6,8 @@
 
 use glam::{Mat4, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
-use sylva_core::{LeafShape, MeshData};
+use glam::FloatExt;
+use sylva_core::{LeafShape, LineageRng, MeshData};
 
 /// Build one opaque leaf (or needle cluster) in local space: base at the origin, growing along `+Z`,
 /// upper surface facing `+Y`.
@@ -109,35 +110,96 @@ fn push_vert(m: &mut MeshData, p: Vec3, uv: Vec2, c: Vec3, wind: f32) {
     m.mat_ids.push(1);
 }
 
-/// Curved, folded blade from an outline, plus a slender 3-sided petiole.
+/// Oak leaf: widest above the middle, with rounded lobes that never mirror left to right.
+pub fn lobed_leaf(rng: &mut LineageRng, length: f32, width: f32, tint: Vec3, draft: bool) -> MeshData {
+    let (curl, fold) = (rng.range(0.02, 0.22), rng.range(0.10, 0.38));
+    if draft {
+        return build_blade(&outline(LeafShape::OakLobed, true), 0.05, length, width, curl, fold, tint, true);
+    }
+    let lobes = rng.range_u32(4, 5);
+    let wide = |z: f32| ((z / 0.62).min(1.0) * PI * 0.5).sin().powf(1.15) * (1.0 - ((z - 0.62).max(0.0) / 0.38).powi(2) * 0.42);
+    let mut side = || -> Vec<(f32, f32)> {
+        // Small ears at the base.
+        let mut e = vec![(0.012, 0.13 * rng.range(0.7, 1.4)), (0.07, 0.10)];
+        for k in 0..lobes {
+            let gap = 0.76 / lobes as f32;
+            let z = 0.10 + gap * (k as f32 + 0.62) + rng.range(-0.16, 0.16) * gap;
+            let w = wide(z) * rng.range(0.86, 1.08);
+            // Lobes lean toward the tip; the bays between them are narrow and rounded.
+            e.extend([(z - gap * 0.27, w * 0.72), (z - gap * 0.13, w * 0.93), (z + gap * 0.07, w), (z + gap * 0.23, w * 0.94), (z + gap * 0.32, w * 0.76)]);
+            e.push((z + gap * 0.45, w * rng.range(0.44, 0.58)));
+        }
+        e.extend([(0.905, 0.42 * rng.range(0.85, 1.1)), (0.965, 0.27)]);
+        // Keep the edge running forward where neighbouring lobes were pushed together.
+        for i in 1..e.len() {
+            e[i].0 = e[i].0.max(e[i - 1].0 + 0.004).min(0.985);
+        }
+        e
+    };
+    let (l, r) = (side(), side());
+    let n = l.len();
+    // Lobes ride a little higher than the bays between them.
+    let wave = |i: usize| if (2..n - 2).contains(&i) { [0.0, 0.07, 0.10, 0.07, 0.0, -0.10][(i - 2) % 6] } else { 0.0 };
+    let rows: Vec<Edges> = (0..n).map(|i| Edges { wave: wave(i), mid: (0.02 + 0.95 * i as f32 / (n - 1) as f32).lerp((l[i].0 + r[i].0) * 0.5, 0.75), sides: [l[i], r[i]] }).collect();
+    build_blade_edges(&rows, 6, 0.05, length, width, curl, fold, tint, false)
+}
+
+/// A cross-section whose two margins need not mirror each other: (position along the blade, half width).
+struct Edges {
+    mid: f32,
+    /// How far the margin stands out of the leaf's plane, relative to the half width and the fold.
+    wave: f32,
+    sides: [(f32, f32); 2],
+}
+
 #[allow(clippy::too_many_arguments)]
 fn build_blade(rows: &[Row], petiole: f32, length: f32, width: f32, curl: f32, fold: f32, tint: Vec3, draft: bool) -> MeshData {
+    let rows: Vec<Edges> = rows.iter().enumerate().map(|(i, &(mid, along, w))| Edges { mid, wave: if i % 2 == 0 { 0.10 } else { -0.05 }, sides: [(along, w); 2] }).collect();
+    build_blade_edges(&rows, 1, petiole, length, width, curl, fold, tint, draft)
+}
+
+/// Curved, folded blade from an outline, plus a slender 3-sided petiole. The midrib gets a vertex every `rib` rows.
+#[allow(clippy::too_many_arguments)]
+fn build_blade_edges(rows: &[Edges], rib: usize, petiole: f32, length: f32, width: f32, curl: f32, fold: f32, tint: Vec3, draft: bool) -> MeshData {
     let mut m = MeshData::default();
     let pet = length * petiole;
     let arch = |t: f32| (t.clamp(0.0, 1.0) * PI).sin() * length * 0.09 - t * t * length * curl;
     push_vert(&mut m, Vec3::new(0.0, 0.0, pet), Vec2::new(0.5, 0.0), tint * 0.90, 0.75);
-    for (i, &(tm, te, w)) in rows.iter().enumerate() {
-        let hw = (width * 0.5 * w).max(length * 0.004);
-        // Lobes and teeth ripple slightly out of plane so neighbouring facets catch different light.
-        let ripple = if i % 2 == 0 { 0.10 } else { -0.05 } * hw * fold;
-        let lift = hw * fold * (0.55 + 0.45 * (tm * PI).sin());
-        let wind = (0.75 + 0.25 * tm).min(1.0);
-        for side in [-1.0f32, 0.0, 1.0] {
-            let (x, t) = (side * hw, if side == 0.0 { tm } else { te });
-            let y = arch(t) + if side == 0.0 { 0.0 } else { lift + ripple * side };
-            let uv = Vec2::new((x / width.max(1e-4) + 0.5).clamp(0.02, 0.98), t.clamp(0.0, 1.0));
-            push_vert(&mut m, Vec3::new(x, y, pet + t * length), uv, tint * if side == 0.0 { 0.95 } else { 1.0 }, wind);
+    // Left margin, right margin, then the midrib they are stitched to.
+    let n = rows.len();
+    for side in [-1.0f32, 1.0] {
+        for row in rows {
+            let tm = row.mid;
+            let (along, w) = row.sides[usize::from(side > 0.0)];
+            let hw = (width * 0.5 * w).max(length * 0.004);
+            let lift = hw * fold * (0.55 + 0.45 * (tm * PI).sin()) + row.wave * hw * fold * side;
+            let uv = Vec2::new((side * hw / width.max(1e-4) + 0.5).clamp(0.02, 0.98), along.clamp(0.0, 1.0));
+            push_vert(&mut m, Vec3::new(side * hw, arch(along) + lift, pet + along * length), uv, tint, 0.75 + 0.25 * tm);
         }
+    }
+    let ribs: Vec<usize> = (0..n - 1).step_by(rib).chain([n - 1]).collect();
+    let rib0 = m.positions.len() as u32;
+    for &r in &ribs {
+        let tm = rows[r].mid;
+        push_vert(&mut m, Vec3::new(0.0, arch(tm), pet + tm * length), Vec2::new(0.5, tm), tint * 0.95, 0.75 + 0.25 * tm);
     }
     let tip = m.positions.len() as u32;
     push_vert(&mut m, Vec3::new(0.0, arch(1.0), pet + length), Vec2::new(0.5, 1.0), tint * 1.03, 1.0);
-    m.indices.extend_from_slice(&[0, 1, 2, 0, 2, 3]);
-    for r in 0..rows.len() as u32 - 1 {
-        let (a, b) = (1 + r * 3, 4 + r * 3);
-        m.indices.extend_from_slice(&[a, b, a + 1, a + 1, b, b + 1, a + 1, b + 1, a + 2, a + 2, b + 1, b + 2]);
+    for (edge, flip) in [(1u32, false), (1 + n as u32, true)] {
+        let mut tri = |a: u32, b: u32, c: u32| m.indices.extend(if flip { [a, c, b] } else { [a, b, c] });
+        tri(0, edge, rib0);
+        for (k, w) in ribs.windows(2).enumerate() {
+            let (here, next) = (rib0 + k as u32, rib0 + k as u32 + 1);
+            let turn = (w[0] + w[1]).div_ceil(2);
+            for r in w[0]..w[1] {
+                tri(edge + r as u32, edge + r as u32 + 1, if r < turn { here } else { next });
+                if r + 1 == turn {
+                    tri(edge + r as u32 + 1, next, here);
+                }
+            }
+        }
+        tri(edge + n as u32 - 1, tip, tip - 1);
     }
-    let l = tip - 3;
-    m.indices.extend_from_slice(&[l, tip, l + 1, l + 1, tip, l + 2]);
     m.recompute_normals();
     if !draft {
         add_petiole(&mut m, pet, (width * 0.022).clamp(0.0008, 0.0028), tint * 0.45 + Vec3::new(0.06, 0.05, 0.028));

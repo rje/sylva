@@ -1990,8 +1990,9 @@ fn draw_studio_ui(
             let txt = format!("PRUNE PLANE  y={cut_y:.2}m (t={:.2})", state.scissor_cut_y);
             let galley = ui.painter().layout_no_wrap(txt.clone(), egui::FontId::proportional(12.5), Color32::from_rgb(255, 178, 166));
             let pill_w = galley.size().x + 16.0;
-            let px = (anchor.x - pill_w * 0.65).clamp(r.left() + 12.0, r.right() - pill_w - 12.0);
-            let py = (anchor.y - 46.0).clamp(r.top() + 34.0, r.bottom() - 28.0);
+            // Not `clamp`, which panics when the viewport is smaller than the label.
+            let px = (anchor.x - pill_w * 0.65).min(r.right() - pill_w - 12.0).max(r.left() + 12.0);
+            let py = (anchor.y - 46.0).min(r.bottom() - 28.0).max(r.top() + 34.0);
             let pill = Rect::from_min_size(Pos2::new(px, py), EguiVec2::new(pill_w, 21.0));
             ui.painter().rect_filled(pill, 4.0, Color32::from_rgba_unmultiplied(16, 20, 24, 224));
             ui.painter().rect_stroke(pill, 4.0, Stroke::new(1.0, col_ring), egui::StrokeKind::Inside);
@@ -2060,6 +2061,8 @@ fn human_solver_name(s: sylva_core::GrowthSolver) -> &'static str {
         sylva_core::GrowthSolver::PalubickiSelfOrg => "Palubicki Self-Organizing",
         sylva_core::GrowthSolver::ConiferWhorled => "Whorled Conifer",
         sylva_core::GrowthSolver::WeberPenn => "Weber-Penn Parametric",
+        sylva_core::GrowthSolver::Excurrent => "Single Leader",
+        sylva_core::GrowthSolver::Decurrent => "Spreading Crown",
         sylva_core::GrowthSolver::Palm => "Palm Frond Rosette",
         sylva_core::GrowthSolver::Fern => "Fern Circinate Frond",
         sylva_core::GrowthSolver::Shrub => "Multi-Stem Shrub / SDF",
@@ -2583,13 +2586,15 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result
         state.carousel_dirty = false;
     }
 
+    // Twice the pixels of the window's layout, as on a high-density screen, so small text stays readable.
+    const SCALE: u32 = 2;
     let win_w = 1440u32;
     let win_h = 860u32;
     let vp_w = (win_w - 278 - if state.show_right_panel { 295 } else { 0 }).max(400);
     let vp_h = (win_h - 65 - if state.show_bottom_drawer { 140 } else { 0 }).max(320);
 
     let gpu = renderer.upload_asset(&state.last_asset);
-    let vp_target = renderer.create_target(vp_w, vp_h);
+    let vp_target = renderer.create_target(vp_w * SCALE, vp_h * SCALE);
     renderer.render_to_target(&gpu, &state.camera(), &vp_target, &state.scene_settings(0.0));
 
     // Match Leaf / Prototype Lab target aspect ratio EXACTLY to draw_studio_ui() (zero stretch!)
@@ -2611,6 +2616,7 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result
     renderer.render_to_target(&lab_gpu, &lab_cam, &lab_target, &lab_settings);
 
     let egui_ctx = egui::Context::default();
+    egui_ctx.set_pixels_per_point(SCALE as f32);
     let mut egui_r = egui_wgpu::Renderer::new(
         &renderer.device,
         wgpu::TextureFormat::Rgba8Unorm,
@@ -2637,15 +2643,16 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result
     for (id, ds) in &full_out.textures_delta.set {
         for d in ds { deltas_acc.push((*id, d.clone())); }
     }
-    let clipped = egui_ctx.tessellate(full_out.shapes, 1.0);
-    let screen = egui_wgpu::ScreenDescriptor { size_in_pixels: [win_w, win_h], pixels_per_point: 1.0 };
+    let clipped = egui_ctx.tessellate(full_out.shapes, SCALE as f32);
+    let (out_w, out_h) = (win_w * SCALE, win_h * SCALE);
+    let screen = egui_wgpu::ScreenDescriptor { size_in_pixels: [out_w, out_h], pixels_per_point: SCALE as f32 };
     for (id, delta) in &deltas_acc {
         egui_r.update_texture(&renderer.device, &renderer.queue, *id, delta);
     }
 
     let out_tex = renderer.device.create_texture(&wgpu::TextureDescriptor {
         label: Some("ui_snapshot"),
-        size: wgpu::Extent3d { width: win_w, height: win_h, depth_or_array_layers: 1 },
+        size: wgpu::Extent3d { width: out_w, height: out_h, depth_or_array_layers: 1 },
         mip_level_count: 1,
         sample_count: 1,
         dimension: wgpu::TextureDimension::D2,
@@ -2675,7 +2682,7 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result
         egui_r.render(&mut rp, &clipped, &screen);
     }
     renderer.queue.submit(Some(enc.finish()));
-    let img: RgbaImage = renderer.read_texture_to_image(&out_tex, win_w, win_h)?;
+    let img: RgbaImage = renderer.read_texture_to_image(&out_tex, out_w, out_h)?;
     if let Some(parent) = out_path.parent() {
         std::fs::create_dir_all(parent)?;
     }

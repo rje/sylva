@@ -227,36 +227,38 @@ fn bake_bark_set(
 
             let (h, pid, fis, fib) = match style {
                 BarkStyle::FurrowedOak => {
-                    // Authentic Quercus robur: crisp interlocking elongated vertical corky Worley plates
-                    // separated by sharp narrow dark branching V-fissures (~20% area, ZERO blurry camo blobs!)
-                    let u_a = (u + drift_u * 0.65 + chip_u * 0.48).rem_euclid(1.0);
-                    let v_a = (v + chip_v * 0.32).rem_euclid(1.0);
-                    let u_b = (u - drift_u * 0.48 + chip_u * 0.36).rem_euclid(1.0);
-                    let v_b = (v - chip_v * 0.28).rem_euclid(1.0);
-
-                    let (w1a, wf2a, id_a) = worley2_ext_tile(u_a, v_a, 14, 3, seed + 11);
-                    let (w1b, wf2b, id_b) = worley2_ext_tile(u_b + 0.23, v_b + 0.37, 24, 5, seed + 47);
-                    let edge_a = smoothstep(0.0, 0.17, wf2a - w1a);
-                    let edge_b = smoothstep(0.0, 0.14, wf2b - w1b);
-                    let plate_m = (edge_a * 0.72 + edge_b * 0.28).clamp(0.0, 1.0);
-                    let fis_v = (1.0 - plate_m).powf(0.95).clamp(0.0, 1.0);
-
-                    let c_fine = grad_ridged2_tile(u_a + 0.13, v_j, 76, 14, 3, seed + 61);
-                    let c_micro = grad_ridged2_tile(u_b, v_j, 156, 28, 2, seed + 97);
-                    let sub_crack = smoothstep(0.58, 0.88, c_fine) * plate_m * 0.24;
-
-                    let slab_var = 0.56 + 0.44 * (id_a * 0.65 + id_b * 0.35);
-                    let cork_grain = grad_fbm2_tile(u, v, 168, 34, 2, seed + 163);
-                    let slope_band = 4.0 * plate_m * (1.0 - plate_m);
-                    let edge_chip = slope_band * (1.0 - chip_h) * 0.18;
-                    let flat_top = plate_m.powf(0.52);
-                    let h_val = ((flat_top * slab_var - sub_crack - edge_chip).max(0.0) * 0.68
-                        + (1.0 - c_micro) * 0.10
-                        + fiber * 0.14
-                        + cork_grain * 0.08)
-                        .clamp(0.0, 1.0);
-                    let fis_out = (fis_v + sub_crack * 0.75).clamp(0.0, 1.0);
-                    (h_val, slab_var, fis_out, fiber * 0.64 + cork_grain * 0.36)
+                    // Thick ridges between furrows that wander and join, cut across into blocks, crumbling into flakes.
+                    let bend = |f: (i32, i32), k: u32, amp: f32| (grad_fbm2_tile(u, v, f.0, f.1, 3, seed + k) - 0.5) * amp;
+                    let wu = u + bend((3, 3), 11, 0.05) + bend((40, 24), 13, 0.030);
+                    let wv = v + bend((9, 5), 17, 0.10) + bend((30, 30), 19, 0.030);
+                    // Tall narrow cells: ridges with pointed ends that slot between one another.
+                    let (a1, a2, ida) = worley2_ext_tile(wu, wv, 13, 3, seed + 23);
+                    let (b1, b2, idb) = worley2_ext_tile(wu + 0.37, wv + 0.21, 22, 9, seed + 29);
+                    // Turned into a true distance, or furrows that run across would be far wider than upright ones.
+                    let near = |du: f32, dv: f32| {
+                        let (p, q, _) = worley2_ext_tile(wu + du, wv + dv, 13, 3, seed + 23);
+                        q - p
+                    };
+                    // The steeper of both sides, since the slope turns round at the bottom of a furrow.
+                    let rise = |du: f32, dv: f32| (near(du, dv) - (a2 - a1)).abs().max((near(-du, -dv) - (a2 - a1)).abs()) / 0.002;
+                    let slope = rise(0.002, 0.0).hypot(rise(0.0, 0.002));
+                    let gap = (a2 - a1).max(0.0) / slope.max(6.0);
+                    let split = (b2 - b1).max(0.0);
+                    let furrow = 1.0 - smoothstep(0.0025, 0.0115, gap);
+                    // Smaller cracks part a ridge into blocks; some hardly show.
+                    let deep = smoothstep(0.30, 0.62, grad_fbm2_tile(u, v, 8, 7, 2, seed + 31));
+                    let crack = (1.0 - smoothstep(0.02, 0.17, split)) * (0.25 + 0.65 * deep);
+                    let ridge = smoothstep(0.001, 0.026, gap).powf(0.55);
+                    let f = flakes(wu, wv, 30, 17, seed + 41);
+                    let g = flakes(wu + 0.21, wv + 0.43, 72, 44, seed + 43);
+                    let crumb = f.height * 0.50 + g.height * 0.50;
+                    let grain = grad_ridged2_tile(wu, wv, 120, 30, 3, seed + 47);
+                    let grit = grad_fbm2_tile(u, v, 230, 170, 2, seed + 53);
+                    let block = 0.72 + 0.16 * ida + 0.12 * idb;
+                    let cut = furrow.max(crack);
+                    let h_val = ridge * block * (1.0 - crack * 0.60) * (0.34 + 0.58 * crumb + 0.24 * grain) + grit * 0.10;
+                    let fis = (cut + (f.rim * 0.24 + g.rim * 0.22) * ridge).min(1.0);
+                    (h_val, idb * 0.4 + f.id * 0.35 + g.id * 0.25, fis, grain * 0.5 + grit * 0.5)
                 }
                 BarkStyle::ScotsPinePlated => {
                     // Long plates parted by deep wandering furrows; each plate is a stack of thin flakes.
@@ -280,12 +282,12 @@ fn bake_bark_set(
                     // Thin papery scales lapping over one another, lifted along their lower edge.
                     let wu = u + drift_u + chip_u;
                     let wv = v + chip_v * 1.4;
-                    let f = flakes(wu, wv, 22, 11, seed + 19);
-                    let g = flakes(wu + 0.37, wv + 0.19, 46, 25, seed + 53);
+                    let f = flakes(wu, wv, 24, 17, seed + 19);
+                    let g = flakes(wu + 0.37, wv + 0.19, 52, 40, seed + 53);
                     let swell = grad_fbm2_tile(u, v, 7, 3, 2, seed + 71);
                     let stack = f.height * 0.62 + g.height * 0.38;
-                    let h_val = stack * 0.70 + swell * 0.16 + fiber * 0.08 + micro * 0.08;
-                    let fis = (f.rim * 0.42 + g.rim * 0.26 + smoothstep(0.34, 0.12, stack) * 0.5).min(1.0);
+                    let h_val = stack * 0.72 + swell * 0.16 + micro * 0.12;
+                    let fis = (f.rim * 0.42 + g.rim * 0.30).min(1.0);
                     (h_val, f.id * 0.55 + g.id * 0.45, fis, fiber * 0.5 + g.id * 0.5)
                 }
                 BarkStyle::BirchLenticel => {
@@ -674,32 +676,34 @@ fn bake_bark_set(
                     let mix = |k: usize| lerp(lerp(skin[k], fleck[k], pid * 0.4), cork[k], fis * 0.92);
                     (mix(0), mix(1), mix(2))
                 }
+                BarkStyle::SpruceScaly => {
+                    // Old scales weather grey; where one has dropped, the fresh red-brown shows.
+                    let grey = (bc[0] + bc[1] + bc[2]) / 3.0;
+                    let old = smoothstep(0.30, 0.72, pid + (grunge - 0.5) * 0.9);
+                    let shade = (0.70 + 0.62 * h) * grunge_mod * (0.90 + 0.20 * fib);
+                    let c: [f32; 3] = std::array::from_fn(|k| {
+                        let scale = lerp(lerp(bc[k], grey, 0.22), grey * [1.10, 1.02, 0.94][k], old * 0.75);
+                        lerp(scale * shade, cc[k] * 0.7, fis * 0.75)
+                    });
+                    (c[0], c[1], c[2])
+                }
                 BarkStyle::GreenCulm => {
                     let shade = (0.72 + h * 0.42) * grunge_mod;
                     (bc[0] * shade, bc[1] * shade, bc[2] * shade)
                 }
                 BarkStyle::FurrowedOak => {
-                    // Granular weathered grey-brown oak bark: dark umber crevices -> warm-taupe/ash fibrous ridges
-                    // (ZERO stark black ink outlines or flat beige polygons!)
-                    let chasm_t = smoothstep(0.14, 0.62, h);
-                    let wall_t = smoothstep(0.42, 0.86, h);
-                    let chasm_c = [cc[0] * 0.62, cc[1] * 0.56, cc[2] * 0.50];
-                    let umber_c = [bc[0] * 0.56, bc[1] * 0.48, bc[2] * 0.40];
-                    let grey_mix = (0.28 + 0.34 * (1.0 - pid)).clamp(0.18, 0.64);
-                    let ash_grey = 0.24 * plate_val;
-                    let warm_r = bc[0] * 1.42 * plate_val * (1.0 + plate_warm * 1.1);
-                    let warm_g = bc[1] * 1.36 * plate_val;
-                    let warm_b = bc[2] * 1.30 * plate_val * (1.0 - plate_warm * 0.5);
-                    let plate_c = [
-                        lerp(warm_r, ash_grey * 1.04, grey_mix),
-                        lerp(warm_g, ash_grey * 0.99, grey_mix),
-                        lerp(warm_b, ash_grey * 0.92, grey_mix),
-                    ];
-                    let lip = curv.max(0.0) * 0.32;
-                    let r0 = lerp(lerp(chasm_c[0], umber_c[0], chasm_t), plate_c[0], wall_t) + lip * 0.12;
-                    let g0 = lerp(lerp(chasm_c[1], umber_c[1], chasm_t), plate_c[1], wall_t) + lip * 0.11;
-                    let b0 = lerp(lerp(chasm_c[2], umber_c[2], chasm_t), plate_c[2], wall_t) + lip * 0.09;
-                    (r0 * grain_mod * grunge_mod, g0 * grain_mod * grunge_mod, b0 * grain_mod * grunge_mod)
+                    // Matte grey-brown cork, browner where a flake has come away, near black down in the furrows.
+                    let open = smoothstep(0.10, 0.60, h) * (1.0 - fis * 0.62);
+                    let algae = smoothstep(0.46, 0.68, grad_fbm2_tile(uf, vf, 4, 3, 4, seed + 431)) * moss_amt;
+                    let grey = bc[0] * 0.30 + bc[1] * 0.45 + bc[2] * 0.25;
+                    let pale = 0.35 + 0.40 * pid;
+                    let tone = plate_val * grunge_mod * (0.42 + 0.72 * fib);
+                    let green = [0.82, 1.06, 0.62];
+                    let c: [f32; 3] = std::array::from_fn(|k| {
+                        let cork = lerp(bc[k], grey, pale) * lerp(1.0, green[k], algae * 0.8);
+                        lerp(cc[k] * 0.45, cork * tone, open)
+                    });
+                    (c[0], c[1], c[2])
                 }
                 _ => {
                     // Multi-layer oak/willow/spruce/cypress/maple: deep umber+phloem crevices -> variegated plates

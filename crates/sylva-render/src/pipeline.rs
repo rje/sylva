@@ -8,7 +8,7 @@ use image::RgbaImage;
 use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
 use wgpu::util::DeviceExt;
 
-const SHADOW_SIZE: u32 = 2048;
+const SHADOW_SIZE: u32 = 4096;
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
@@ -949,18 +949,14 @@ impl SylvaRenderer {
             let half = if gpu.use_scale_rod { 0.28 } else { 0.95 };
             full_ext = full_ext.max((gpu.mannequin_pos + Vec3::Y * half - mid).length() + half);
         }
-        let view_dist = (cam.eye - cam.target).length();
-        let (scenter, ext) = if view_dist * 1.65 < full_ext { (cam.target, view_dist * 1.65) } else { (mid, full_ext) };
-        // Deep enough for every caster, wherever the map is centred.
+        // The whole plant in every view: a map cropped to the view leaves a straight edge on the ground.
+        let (scenter, ext) = (mid, full_ext);
         let deep = full_ext * 2.1;
         let lview = look_at_rh(scenter + sun_dir * deep, scenter, Vec3::Y);
         let lproj = orthographic_rh(-ext, ext, -ext, ext, 0.0, deep * 2.0);
         let light_vp = lproj * lview;
 
         let diag_f = settings.diag_mode as u32 as f32;
-        let span_y = (gpu.bounds_max.y - gpu.bounds_min.y).max(0.05);
-        let span_xz = (gpu.bounds_max.x - gpu.bounds_min.x).max(gpu.bounds_max.z - gpu.bounds_min.z);
-        let disable_triplanar = if span_y < 1.25 && span_xz > span_y * 2.4 { 1.0 } else { 0.0 };
         let (crown_c, crown_h) = gpu.crown.map_or(([0.0; 4], [0.0; 4]), |c| {
             (
                 [c.center[0], c.center[1], c.center[2], c.extinction],
@@ -978,7 +974,7 @@ impl SylvaRenderer {
                 cam_pos: [cam.eye.x, cam.eye.y, cam.eye.z, settings.wind_time],
                 sss_color: [gpu.sss_color.x, gpu.sss_color.y, gpu.sss_color.z, settings.wind_amp],
                 flags: [is_fol, is_gnd, gpu.bark_rough, gpu.leaf_rough],
-                diag: [diag_f, is_acc, disable_triplanar, iso],
+                diag: [diag_f, is_acc, 0.0, iso],
                 bark_base: [ref_col.x, ref_col.y, ref_col.z, 1.0],
                 crown_c,
                 crown_h,

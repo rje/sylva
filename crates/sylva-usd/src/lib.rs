@@ -635,6 +635,8 @@ fn build_manifest_json(
         sylva_core::GrowthSolver::PalubickiSelfOrg => "palubicki_self_org",
         sylva_core::GrowthSolver::ConiferWhorled => "conifer_whorled",
         sylva_core::GrowthSolver::WeberPenn => "weber_penn",
+        sylva_core::GrowthSolver::Excurrent => "excurrent",
+        sylva_core::GrowthSolver::Decurrent => "decurrent",
         sylva_core::GrowthSolver::Palm => "palm",
         sylva_core::GrowthSolver::Fern => "fern",
         sylva_core::GrowthSolver::Shrub => "shrub",
@@ -3233,6 +3235,7 @@ mod tests {
             ..Default::default()
         };
         graph.prototypes.push(PrototypeSpec {
+            kind: Default::default(),
             id: ProtoId(0),
             name: "Twig_00".into(),
             light_exposure: 1.0,
@@ -3342,7 +3345,7 @@ mod tests {
             foliage: FoliageParams {
                 leaf_shape: LeafShape::OakLobed, deciduous: true, prototype_count: 1,
                 leaves_per_prototype: 10, leaf_length: 0.14, leaf_width: 0.09,
-                twig_length: 1.0, canopy_density: 1.0, summer_color: [0.2, 0.35, 0.1],
+                twig_length: 1.0, twig_color: None, canopy_density: 1.0, summer_color: [0.2, 0.35, 0.1],
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },
@@ -3467,7 +3470,7 @@ mod tests {
             foliage: FoliageParams {
                 leaf_shape: LeafShape::OakLobed, deciduous: true, prototype_count: 1,
                 leaves_per_prototype: 10, leaf_length: 0.14, leaf_width: 0.09,
-                twig_length: 1.0, canopy_density: 1.0, summer_color: [0.2, 0.35, 0.1],
+                twig_length: 1.0, twig_color: None, canopy_density: 1.0, summer_color: [0.2, 0.35, 0.1],
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },

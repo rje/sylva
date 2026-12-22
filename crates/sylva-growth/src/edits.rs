@@ -21,7 +21,8 @@ pub fn apply_edits(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
                 let mut severed = vec![false; graph.branches.len()];
 
                 // Geometrically clip branches crossing the cut plane (ZERO twigs poking above red line!)
-                for i in 1..graph.branches.len() {
+                // The trunk too: in a spreading tree it is the limb that reaches the top.
+                for i in 0..graph.branches.len() {
                     if graph.branches.role[i] == BranchRole::Root {
                         continue;
                     }

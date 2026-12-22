@@ -1,0 +1,381 @@
+//! Twigs of the `excurrent` and `decurrent` growth models: grown along `+Y`, upper side `+Z`, origin on the branch.
+
+use crate::leaf_mesh::{lobed_leaf, transform_mesh};
+use crate::parts::{shell, smooth_normals};
+use crate::prototypes::{add_micro_tube, leaf_tint, sample_poly};
+use glam::{Mat3, Mat4, Quat, Vec2, Vec3};
+use std::f32::consts::{PI, TAU};
+use sylva_core::{LineageRng, MeshData, PrototypeMesh, PrototypeSpec, Season, SpeciesRecipe, TwigKind};
+
+/// Dorsal direction of every twig: the side turned to the sky.
+const SKY: Vec3 = Vec3::Z;
+
+struct Twig<'a> {
+    recipe: &'a SpeciesRecipe,
+    season: Season,
+    draft: bool,
+    rng: LineageRng,
+    /// Share of the full foliage: twigs that grew in shade carry less.
+    lush: f32,
+    out: PrototypeMesh,
+}
+
+impl<'a> Twig<'a> {
+    fn new(spec: &PrototypeSpec, recipe: &'a SpeciesRecipe, season: Season, draft: bool) -> Self {
+        let empty = MeshData::default;
+        Self {
+            recipe, season, draft,
+            rng: LineageRng::new(spec.seed),
+            lush: 0.28 + 0.78 * spec.light_exposure,
+            out: PrototypeMesh { name: spec.name.clone(), wood: empty(), foliage: empty(), accent: empty() },
+        }
+    }
+
+    /// A path that keeps its heading but wanders, bending by `droop` radians over its length.
+    fn path(&mut self, from: Vec3, dir: Vec3, len: f32, steps: usize, wander: f32, droop: f32) -> Vec<Vec3> {
+        let (mut p, mut d) = (from, dir.normalize_or(Vec3::Y));
+        let mut pts = vec![p];
+        for _ in 0..steps {
+            d = (d + self.rng.unit_vec3() * wander - SKY * (droop / steps as f32)).normalize_or(d);
+            p += d * (len / steps as f32);
+            pts.push(p);
+        }
+        pts
+    }
+
+    fn wood(&mut self, pts: &[Vec3], r0: f32, r1: f32, color: Vec3) {
+        add_micro_tube(&mut self.out.wood, pts, r0, r1, color, if r0 > 0.004 { 5 } else { 3 });
+    }
+}
+
+fn tangent(pts: &[Vec3], t: f32) -> Vec3 {
+    (sample_poly(pts, (t + 0.04).min(1.0)) - sample_poly(pts, (t - 0.04).max(0.0))).normalize_or(Vec3::Y)
+}
+
+/// Unit vectors across a shoot: (sideways, upward).
+fn across(tan: Vec3) -> (Vec3, Vec3) {
+    let up = (SKY - tan * tan.dot(SKY)).normalize_or(Vec3::X);
+    (tan.cross(up), up)
+}
+
+// ---------------------------------------------------------------------------------------------- needles
+
+/// Spruce-like twigs: single stiff needles all round the shoot, fewest underneath, on ribbed orange-brown wood.
+pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draft: bool) -> PrototypeMesh {
+    let mut t = Twig::new(spec, recipe, season, draft);
+    let len = recipe.foliage.twig_length;
+    match spec.kind {
+        TwigKind::Spray => {
+            // A flat fan: side shoots on both sides, longest near the base, some carrying shoots of their own.
+            let droop = 0.15 + 0.35 * spec.droop;
+            let axis = t.path(Vec3::ZERO, Vec3::Y, len, 9, 0.05, droop);
+            shoot(&mut t, &axis, 0.0036, 0.10);
+            let pairs = if draft { 4 } else { 9 };
+            for i in 0..pairs {
+                let u = 0.10 + 0.84 * i as f32 / pairs as f32;
+                for side in [-1.0f32, 1.0] {
+                    if t.rng.chance(0.07) {
+                        continue;
+                    }
+                    let u = (u + side * 0.022 + t.rng.range(-0.035, 0.035)).clamp(0.03, 0.97);
+                    let (at, tan) = (sample_poly(&axis, u), tangent(&axis, u));
+                    let (flat, up) = across(tan);
+                    let l = (len * (1.0 - u) * 0.52 + 0.035).min(len * 0.36) * t.rng.range(0.55, 1.2);
+                    let d = tan * t.rng.range(0.6, 0.95) + flat * (side * t.rng.range(0.62, 0.85)) + up * t.rng.range(-0.16, 0.10);
+                    let side_axis = t.path(at, d, l, 5, 0.09, droop * 0.9);
+                    shoot(&mut t, &side_axis, 0.0022, 0.0);
+                    if l > len * 0.20 {
+                        for (k, s) in [(0.34, side), (0.56, -side), (0.76, side)] {
+                            let (at, tan) = (sample_poly(&side_axis, k), tangent(&side_axis, k));
+                            let (flat, _) = across(tan);
+                            let sub = l * (1.0 - k) * t.rng.range(0.45, 0.7) + 0.02;
+                            let p = t.path(at, tan * 0.75 + flat * (s * 0.7), sub, 3, 0.04, droop * 0.6);
+                            shoot(&mut t, &p, 0.0016, 0.0);
+                        }
+                    }
+                }
+            }
+        }
+        TwigKind::Hanging => {
+            // A tassel: here `+Y` points down, so shoots leave the axis at a narrow angle all round it.
+            let axis = t.path(Vec3::ZERO, Vec3::Y, len * 0.95, 9, 0.045, 0.0);
+            shoot(&mut t, &axis, 0.0026, 0.04);
+            let n = if draft { 5 } else { 15 };
+            for i in 0..n {
+                let u = 0.08 + 0.84 * (i as f32 + t.rng.range(-0.3, 0.3)).max(0.0) / n as f32;
+                let (at, tan) = (sample_poly(&axis, u), tangent(&axis, u));
+                let (x, y) = across(tan);
+                let a = i as f32 * 2.399_963;
+                let l = len * t.rng.range(0.10, 0.34) * (1.0 - 0.45 * u);
+                let p = t.path(at, tan * 0.95 + (x * a.cos() + y * a.sin()) * 0.45, l, 4, 0.05, 0.0);
+                shoot(&mut t, &p, 0.0017, 0.0);
+            }
+        }
+        TwigKind::Tip => {
+            let axis = t.path(Vec3::ZERO, Vec3::Y, len * 0.8, 7, 0.015, 0.0);
+            shoot(&mut t, &axis, 0.0075, 0.0);
+            for ring in 0..3 {
+                let u = 0.06 + 0.27 * ring as f32;
+                for k in 0..5 {
+                    let a = k as f32 / 5.0 * TAU + ring as f32 * 0.6 + t.rng.range(-0.2, 0.2);
+                    let out = Vec3::new(a.cos(), 0.0, a.sin());
+                    let l = len * (0.52 - 0.14 * ring as f32) * t.rng.range(0.8, 1.15);
+                    let p = t.path(sample_poly(&axis, u), out * 0.9 + Vec3::Y * 0.75, l, 5, 0.03, 0.0);
+                    shoot(&mut t, &p, 0.0026, 0.0);
+                }
+            }
+        }
+        TwigKind::Fruiting => {
+            let axis = t.path(Vec3::ZERO, Vec3::Y, len * 0.16, 3, 0.05, 0.0);
+            shoot(&mut t, &axis, 0.0036, 0.0);
+            let n = t.rng.range_u32(1, 3);
+            let color = Vec3::from_array(recipe.accent_color.unwrap_or([0.20, 0.10, 0.045]));
+            for k in 0..n {
+                let a = k as f32 / n as f32 * TAU + t.rng.range(-0.3, 0.3);
+                let out = Vec3::new(a.cos(), 0.0, a.sin());
+                let at = sample_poly(&axis, 0.55 + 0.4 * k as f32 / n as f32);
+                let hang = (Vec3::Y + out * 0.22).normalize();
+                let foot = at + out * 0.012 + Vec3::Y * 0.012;
+                t.wood(&[at, foot, foot + hang * 0.012], 0.0032, 0.0032, wood_color(recipe));
+                let (l, r) = (t.rng.range(0.105, 0.155), t.rng.range(0.0150, 0.0195));
+                let shade = t.rng.range(0.85, 1.15);
+                cone(&mut t.out.accent, foot + hang * 0.006, hang, l, r, color * shade, draft);
+            }
+            for k in 0..4 {
+                let a = k as f32 * 1.7 + 0.5;
+                let l = len * t.rng.range(0.16, 0.28);
+                let p = t.path(sample_poly(&axis, 0.3 + 0.2 * k as f32), Vec3::new(a.cos(), 0.4, a.sin()), l, 4, 0.05, 0.0);
+                shoot(&mut t, &p, 0.0020, 0.0);
+            }
+        }
+    }
+    t.out
+}
+
+fn wood_color(recipe: &SpeciesRecipe) -> Vec3 {
+    Vec3::from_array(recipe.foliage.twig_color.unwrap_or(recipe.bark.upper_color))
+}
+
+/// A shoot with its needles. `bare` is the share at its base that has lost them.
+fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
+    let f = &t.recipe.foliage;
+    let wood = wood_color(t.recipe) * t.rng.range(0.85, 1.12);
+    t.wood(pts, r0, 0.0011, wood);
+    let len: f32 = pts.windows(2).map(|w| w[0].distance(w[1])).sum();
+    // Leaves per metre of shoot.
+    let n = (len * f.leaves_per_prototype as f32 * t.lush * if t.draft { 0.5 } else { 1.0 }).ceil() as u32;
+    let base = f.color_for_season(t.season);
+    let spin = t.rng.range(0.0, TAU);
+    for i in 0..n {
+        let u = bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / n as f32;
+        let (at, tan) = (sample_poly(pts, u), tangent(pts, u));
+        let (flat, up) = across(tan);
+        let mut a = spin + i as f32 * 2.399_963;
+        // Needles from the underside curve round to the sides, leaving a parting below.
+        if a.sin() < -0.35 && t.rng.chance(0.75) {
+            a = if a.cos() > 0.0 { 0.0 } else { PI } + t.rng.range(-0.35, 0.35);
+        }
+        let ring = flat * a.cos() + up * a.sin();
+        let end = ((u - 0.90) / 0.10).max(0.0);
+        let d = (tan * (0.62 + 0.8 * end + 0.35 * a.sin().max(0.0)) + ring * 0.85 + up * 0.12 + t.rng.unit_vec3() * 0.10).normalize();
+        let l = f.leaf_length * t.rng.range(0.80, 1.15) * (1.0 - 0.25 * end);
+        let mut c = leaf_tint(f, t.season, base, u, true, &mut t.rng);
+        if t.season == Season::Spring && u > 0.55 {
+            // The new year's growth.
+            c = c.lerp(f.color_for_season(Season::Spring) * 1.7, 0.8);
+        }
+        let wide = tan.cross(d).normalize_or(flat);
+        needle(&mut t.out.foliage, at + ring * ((r0 + (0.0011 - r0) * u) * 0.5), d, wide, l, f.leaf_width, c, 0.55 + 0.45 * u);
+    }
+}
+
+/// One stiff needle, blunt at the end: 2 triangles seen from either side.
+#[allow(clippy::too_many_arguments)]
+fn needle(m: &mut MeshData, at: Vec3, dir: Vec3, wide: Vec3, len: f32, width: f32, c: Vec3, wind: f32) {
+    let b = m.positions.len() as u32;
+    let face = wide.cross(dir).normalize_or(Vec3::Y);
+    let h = wide * (width * 0.5);
+    for (along, side) in [(0.0, -1.0), (0.0, 1.0), (1.0, -0.38), (1.0, 0.38f32)] {
+        m.positions.push(at + dir * (len * along) + h * side + face * (len * 0.06 * along * along));
+        // Four-sided needles catch light on their flanks too.
+        m.normals.push((face + wide * (0.5 * side)).normalize());
+        m.uvs.push(Vec2::new(0.5 + 0.4 * side, along));
+        m.colors.push(c * (0.78 + 0.27 * along));
+        m.wind_weights.push(wind);
+        m.mat_ids.push(1);
+    }
+    m.indices.extend([b, b + 1, b + 3, b, b + 3, b + 2]);
+}
+
+/// A hanging cone: thin, rounded, overlapping scales in spirals round a dark core.
+fn cone(m: &mut MeshData, top: Vec3, down: Vec3, len: f32, radius: f32, color: Vec3, draft: bool) {
+    let turn = Quat::from_rotation_arc(Vec3::Y, down);
+    let girth = |t: f32| radius * ((t * 1.02 + 0.02).min(1.0) * PI).sin().max(0.0).powf(0.42) * (1.08 - 0.30 * t);
+    let sides = 8;
+    let rings = 9;
+    let at = |r: usize, s: usize| {
+        let (t, a) = ((r as f32 + 0.5) / rings as f32, s as f32 / sides as f32 * TAU);
+        top + turn * Vec3::new(a.cos() * girth(t) * 0.72, t * len, a.sin() * girth(t) * 0.72)
+    };
+    shell(m, rings, sides, [top, top + down * len], 2, at, |_, _| color * 0.35, |r, s| Vec2::new(s as f32 / sides as f32, r as f32 / rings as f32), |_| 0.5);
+    let n = if draft { 40 } else { 130 };
+    for i in 0..n {
+        let t = 0.02 + 0.93 * i as f32 / n as f32;
+        let a = i as f32 * 2.399_963;
+        let out = Vec3::new(a.cos(), 0.0, a.sin());
+        let side = Vec3::new(-a.sin(), 0.0, a.cos());
+        let g = girth(t);
+        let (l, w) = (len * 0.135, (g * 0.62).max(0.003));
+        let root = out * (g * 0.62) + Vec3::Y * (t * len);
+        let (v0, i0) = (m.positions.len(), m.indices.len());
+        // Root, two shoulders, a blunt tip that stands off a little.
+        for (x, y, z, shade) in [(-0.35, 0.0, 0.0, 0.45), (0.35, 0.0, 0.0, 0.45), (-1.0, 0.55, 0.30, 0.85), (1.0, 0.55, 0.30, 0.85), (-0.5, 0.97, 0.36, 1.25), (0.5, 0.97, 0.36, 1.25)] {
+            let p = root + side * (w * x) + Vec3::Y * (l * y) + out * (g * z * (1.0 - 0.10 * f32::abs(x)));
+            m.positions.push(top + turn * p);
+            m.normals.push(Vec3::ZERO);
+            m.uvs.push(Vec2::new(0.5 + 0.5 * x, y));
+            m.colors.push(color * shade);
+            m.wind_weights.push(0.5);
+            m.mat_ids.push(2);
+        }
+        let b = v0 as u32;
+        m.indices.extend([b, b + 3, b + 1, b, b + 2, b + 3, b + 2, b + 5, b + 3, b + 2, b + 4, b + 5]);
+        smooth_normals(m, v0, i0);
+    }
+}
+
+// ---------------------------------------------------------------------------------------------- broad leaves
+
+/// Oak-like twigs: crooked, stubby shoots with leaves bunched at every end. Bare with buds in winter.
+pub fn leafy(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draft: bool) -> PrototypeMesh {
+    let mut t = Twig::new(spec, recipe, season, draft);
+    let len = recipe.foliage.twig_length * (0.88 + 0.24 * spec.vigor);
+    let wood = wood_color(recipe);
+    let axis = t.path(Vec3::ZERO, Vec3::Y, len, 9, 0.24, 0.10);
+    t.wood(&axis, 0.0058, 0.0021, wood);
+    let mut ends = vec![(axis.clone(), 1.0f32)];
+    let n = if draft { 3 } else { 6 + (3.0 * spec.vigor) as u32 };
+    for i in 0..n {
+        let u = 0.16 + 0.74 * (i as f32 + t.rng.range(-0.25, 0.25)).max(0.0) / n as f32;
+        let side = if i % 2 == 0 { 1.0 } else { -1.0 };
+        let (at, tan) = (sample_poly(&axis, u), tangent(&axis, u));
+        let (flat, up) = across(tan);
+        let l = len * t.rng.range(0.20, 0.46) * (1.0 - 0.45 * u);
+        let d = tan * 0.62 + flat * (side * t.rng.range(0.6, 1.0)) + up * t.rng.range(-0.30, 0.45);
+        let p = t.path(at, d, l, 5, 0.26, 0.05);
+        t.wood(&p, 0.0033, 0.0018, wood);
+        if l > len * 0.20 && !draft {
+            for k in 0..t.rng.range_u32(1, 2) {
+                let v = 0.35 + 0.3 * k as f32;
+                let (at, tan) = (sample_poly(&p, v), tangent(&p, v));
+                let (flat, up) = across(tan);
+                let s = if k == 0 { -side } else { side };
+                let (lift, short) = (t.rng.range(-0.2, 0.4), t.rng.range(0.3, 0.55));
+                let sub = t.path(at, tan * 0.6 + flat * (s * 0.8) + up * lift, l * short, 3, 0.22, 0.0);
+                t.wood(&sub, 0.0022, 0.0016, wood);
+                ends.push((sub, 0.85));
+            }
+        }
+        ends.push((p, 0.95));
+    }
+
+    let f = &recipe.foliage;
+    let bare = f.deciduous && season == Season::Winter;
+    let keep = if f.deciduous { season.leaf_density_mult().clamp(0.0, 1.0) } else { 1.0 };
+    let base = f.color_for_season(season);
+    let per_end = (f.leaves_per_prototype as f32 * (0.55 + 0.45 * spec.light_exposure) / ends.len() as f32).max(3.0);
+    for (i, (p, size)) in ends.iter().enumerate() {
+        let tip = *p.last().unwrap();
+        let tan = tangent(p, 1.0);
+        let (flat, up) = across(tan);
+        // A cluster of blunt buds at the end of the shoot.
+        for k in 0..if bare { 3 } else { 1 } {
+            let a = k as f32 * 2.1;
+            let d = (tan + (flat * a.cos() + up * a.sin()) * if k == 0 { 0.0 } else { 0.7 }).normalize();
+            add_micro_tube(&mut t.out.wood, &[tip - d * 0.001, tip + d * 0.0035, tip + d * 0.0075], 0.0021, 0.0004, wood * Vec3::new(1.15, 0.85, 0.7), 3);
+        }
+        if bare {
+            continue;
+        }
+        let n = (per_end * t.rng.range(0.8, 1.2)).round() as u32;
+        let bunch = n - n / 3;
+        let spin = t.rng.range(0.0, TAU);
+        for k in 0..n {
+            if !t.rng.chance(keep) {
+                continue;
+            }
+            // Most leaves crowd the last centimetre; the rest stand along the shoot.
+            let u = if k < bunch { 1.0 - 0.012 * k as f32 / size } else { t.rng.range(0.30, 0.88) };
+            let (at, tan) = (sample_poly(p, u), tangent(p, u));
+            let (flat, up) = across(tan);
+            let a = spin + k as f32 * 2.399_963;
+            let ring = flat * a.cos() + up * (a.sin() * 0.55);
+            let first = f32::from(u8::from(k == 0));
+            let d = (tan * (0.42 + first) + ring * (1.0 - 0.5 * first) + t.rng.unit_vec3() * 0.14 - SKY * t.rng.range(0.0, 0.25)).normalize_or(tan);
+            let face = SKY + t.rng.unit_vec3() * 0.34 + ring * 0.10;
+            let y = (face - d * face.dot(d)).normalize_or(up);
+            let tint = leaf_tint(f, season, base, u, false, &mut t.rng);
+            // Leaves at the end of a bunch are the biggest.
+            let s = size * t.rng.range(0.72, 1.08) * if k < bunch { 1.0 } else { 0.82 };
+            let mut leaf = lobed_leaf(&mut t.rng, f.leaf_length * s, f.leaf_width * s, tint, draft);
+            transform_mesh(&mut leaf, Mat4::from_rotation_translation(Quat::from_mat3(&Mat3::from_cols(y.cross(d), y, d)), at));
+            t.out.foliage.append(&leaf);
+        }
+        if spec.kind == TwigKind::Fruiting && i % 2 == 0 {
+            match season {
+                Season::Summer | Season::Autumn => acorns(&mut t, tip, tan, season),
+                Season::Spring => catkins(&mut t, tip),
+                Season::Winter => {}
+            }
+        }
+    }
+    t.out
+}
+
+/// One to three acorns at the end of a long bare stalk.
+fn acorns(t: &mut Twig, tip: Vec3, tan: Vec3, season: Season) {
+    let l = t.rng.range(0.03, 0.09);
+    let d = (tan * 0.7 - SKY * 0.7 + t.rng.unit_vec3() * 0.3).normalize_or(-SKY);
+    let stalk = t.path(tip - tan * 0.003, d, l, 4, 0.06, 0.8);
+    let green = Vec3::new(0.16, 0.20, 0.05);
+    t.wood(&stalk, 0.0013, 0.0011, green);
+    let nut = if season == Season::Autumn { Vec3::new(0.24, 0.12, 0.035) } else { Vec3::new(0.24, 0.31, 0.08) };
+    for k in 0..t.rng.range_u32(1, 3) {
+        let at = sample_poly(&stalk, 1.0 - 0.28 * k as f32);
+        let a = t.rng.range(0.0, TAU);
+        let dir = (-SKY * 0.6 + Vec3::new(a.cos(), a.sin(), 0.0) * 0.7).normalize();
+        let (len, r) = (t.rng.range(0.021, 0.028), t.rng.range(0.0065, 0.0080));
+        let turn = Quat::from_rotation_arc(Vec3::Y, dir);
+        let mut lathe = |profile: &[(f32, f32)], ends: [f32; 2], color: Vec3, bumps: f32| {
+            let sides = 9;
+            shell(
+                &mut t.out.accent, profile.len(), sides, ends.map(|y| at + turn * (Vec3::Y * y)), 2,
+                |i, s| {
+                    let a = s as f32 / sides as f32 * TAU;
+                    let k = 1.0 + bumps * if (i + s) % 2 == 0 { 1.0 } else { -1.0 };
+                    at + turn * Vec3::new(a.cos() * profile[i].1 * k, profile[i].0, a.sin() * profile[i].1 * k)
+                },
+                |i, s| color * if bumps > 0.0 && (i + s) % 2 == 0 { 1.25 } else { 1.0 - 0.25 * bumps.signum().max(0.0) },
+                |i, s| Vec2::new(s as f32 / sides as f32, i as f32 / profile.len() as f32),
+                |_| 0.9,
+            );
+        };
+        // The nut, then the scaly cup over its base.
+        lathe(&[(len * 0.10, r * 0.6), (len * 0.28, r * 0.95), (len * 0.55, r), (len * 0.80, r * 0.78), (len * 0.95, r * 0.34)], [len * 0.05, len * 1.06], nut, 0.0);
+        lathe(&[(0.0, r * 0.55), (len * 0.10, r * 1.02), (len * 0.24, r * 1.18), (len * 0.36, r * 1.14), (len * 0.345, r * 0.94)], [-0.001, len * 0.30], Vec3::new(0.17, 0.14, 0.08), 0.05);
+    }
+}
+
+/// Thin beaded tassels of flowers.
+fn catkins(t: &mut Twig, tip: Vec3) {
+    for _ in 0..t.rng.range_u32(3, 6) {
+        let jitter = t.rng.unit_vec3() * 0.6;
+        let l = t.rng.range(0.025, 0.055);
+        let p = t.path(tip - Vec3::Y * 0.002, -SKY + jitter, l, 7, 0.10, 0.6);
+        t.wood(&p, 0.0005, 0.0005, Vec3::new(0.30, 0.36, 0.08));
+        for q in p.iter().skip(2) {
+            let r = t.rng.range(0.0015, 0.0022);
+            crate::parts::crumb(&mut t.out.accent, *q, Vec3::Y, r, r * 1.6, false, Vec3::new(0.42, 0.44, 0.10), &mut t.rng);
+        }
+    }
+}

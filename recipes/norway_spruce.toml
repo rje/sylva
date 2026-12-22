@@ -3,16 +3,17 @@
 id = "norway_spruce"
 display_name = "Norway Spruce (Picea abies)"
 family = "conifer"                # botanical family taxonomy id
-solver = "conifer_whorled"        # procedural morphological solver
+solver = "excurrent"              # procedural morphological solver
 default_seed = 5517               # deterministic default RNG seed
 age = 1.0                         # maturity multiplier [0.25..1.50]
 season = "summer"                 # default preview season
+variation = 0.5                   # published sizes span about 1.6 to 1
 
 [growth]
-height = 17.5                     # target height (m)
-crown_radius = 4.6                # target horizontal crown/footprint radius (m)
-crown_base = 0.12                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.38               # base trunk/stem radius (m)
+height = 28.5                     # target height (m)
+crown_radius = 5.75               # target horizontal crown/footprint radius (m)
+crown_base = 0.03                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.36               # base trunk/stem radius (m)
 pipe_exponent = 2.30              # Pipe Model taper exponent [2.0..2.6]
 root_flare = 0.36                 # basal buttress flare strength [0..1.2]
 flare_lobes = 6                   # buttress flute lobe count [3..12]
@@ -30,19 +31,19 @@ trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
 exposed_roots = 4                 # surface buttress root count [0..10]
 
 [conifer]
-whorl_tiers = 13                  # vertical branch whorl tiers (clear alpine tier bays)
+whorl_tiers = 46                  # yearly rings of boughs
 branches_per_whorl = 5            # base limbs per tier (+/-1 jitter)
-crown_shape = 1.25                # crown taper exponent (1=cone, <0.6=umbrella)
-droop_deg = 16.0                  # heavy alpine drooping limb skirts (deg)
+crown_shape = 0.74                # crown taper exponent (1=cone, <0.6=umbrella)
+droop_deg = 22.0                  # heavy alpine drooping limb skirts (deg)
 tip_upturn = 0.72                 # distal tip upward curl [0..1]
-bare_lower_fraction = 0.20        # fraction of bare lower bole [0..1]
-dead_stub_count = 2               # lower deadwood stub count
+bare_lower_fraction = 0.035       # fraction of bare lower bole [0..1]
+dead_stub_count = 7               # lower deadwood stub count
 
 [bark]
 style = "spruce_scaly"            # procedural bark micro-texture style
 base_color = [0.26, 0.16, 0.11]   # lower albedo linear RGB [0..1]
 crevice_color = [0.09, 0.05, 0.04] # fissure/crevice linear RGB [0..1]
-upper_color = [0.30, 0.18, 0.12]  # upper albedo linear RGB [0..1]
+upper_color = [0.095, 0.072, 0.054]  # upper bole and boughs linear RGB [0..1]
 upper_transition_t = 0.45         # normalized height of base->upper blend [0..1]
 roughness = 0.89                  # PBR roughness [0.2..1.0]
 displacement_amp = 0.016          # macro vertex displacement depth (m)
@@ -52,13 +53,14 @@ base_moss = 0.18                  # basal moss blend [0..1]
 [foliage]
 leaf_shape = "spruce_needle_spray" # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
-prototype_count = 18              # unique twig/spray prototypes [4..32]
-leaves_per_prototype = 216        # dense spirally packed bottlebrush needles per prototype
-leaf_length = 0.042               # lush dense Picea abies needles (m)
-leaf_width = 0.013                # individual needle width (m)
-twig_length = 1.02                # prototype twig length (m)
-canopy_density = 1.95             # lush upper spruce crown coverage [0.10..3.20]
-summer_color = [0.055, 0.125, 0.038] # natural deep forest spruce green (zero teal)
+prototype_count = 16              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 720        # needles per metre of shoot
+leaf_length = 0.0190              # needle length (m)
+leaf_width = 0.0020               # individual needle width (m)
+twig_length = 0.95                # prototype twig length (m)
+canopy_density = 0.95             # side sprays per 0.2 m of bough
+twig_color = [0.150, 0.072, 0.030]  # orange-brown young wood
+summer_color = [0.050, 0.098, 0.034] # deep olive green
 spring_color = [0.14, 0.28, 0.07] # bright spring flush tips
 autumn_color = [0.055, 0.125, 0.038] # evergreen autumn
 sss_color = [0.16, 0.32, 0.09]    # backlit translucency linear RGB [0..1]

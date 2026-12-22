@@ -34,3 +34,18 @@ exported textures; the preview used to paint them itself.
 - Species with clean geometry: 16 -> 18 of 34 (all six exemplars clean).
 - Worse: fern 158k triangles, saguaro 8,258 placed parts and 5.2 ms against a 2 ms budget; echeveria looks pale now
   that the preview no longer recolours it.
+
+**Oak and spruce regrown; one bark wrap for every woody plant.** Both trees have new growth models (`decurrent`,
+`excurrent`), twigs modelled from photos, and proportions taken from open-grown trees.
+- Every trunk, limb and root now has a single wrap, computed from its centre line and shared by sculpted forks, tubes and
+  detail levels. Roots are unrolled from their crest. This removes the swirls and streaks where roots and forks leave the
+  trunk. Relief scales with the thickness of the limb.
+- Oak bark: furrows, cross cracks and flakes, in place of streaks. Spruce bark: lapping scales, weathered grey over
+  red-brown. `bark_swatch` renders one square metre for comparison with a photo.
+- The preview no longer lays a second, top-down bark projection over upward faces. No engine would, and it hid stretched
+  coordinates. Its shadow map covers the whole plant at 4096 px, so there is no straight shadow edge on the ground.
+- Pruning also cuts the trunk of a spreading tree, which used to stay as a bare pole.
+- Tried and dropped: a green sleeve round each spruce shoot to save needles. It looked like plastic pipe at 0.5 m and
+  saved 12% of the triangles, because the number of shoots is the cost.
+- Geometry: the same 18 of 34 species clean, both new trees included. Time on a quiet machine: oak 28 ms, spruce 17 ms.
+- Worse: drawn triangles, oak 46M and spruce 130M (goal for spruce: 12M). Gate 6 has not been rerun on the new trees.

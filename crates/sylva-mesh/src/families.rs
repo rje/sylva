@@ -15,7 +15,7 @@ use sylva_core::{
 pub fn is_specialized(solver: GrowthSolver) -> bool {
     !matches!(
         solver,
-        GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn
+        GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
     )
 }
 
@@ -152,6 +152,7 @@ pub fn build_specialized(
                 }
             }
             pspecs.push(PrototypeSpec {
+                kind: Default::default(),
                 id: ProtoId(pi),
                 name: format!("BuxusShoot_{pi:02}"),
                 light_exposure: pi as f32 / 7.0,
@@ -248,6 +249,7 @@ pub fn build_specialized(
         let frond_base_pid: u16 = if has_fruit_cluster { 1 } else { 0 };
         if has_fruit_cluster {
             pspecs.push(PrototypeSpec {
+                kind: Default::default(),
                 id: ProtoId(0),
                 name: "PalmFruitCluster_00".into(),
                 light_exposure: 0.4,
@@ -337,6 +339,7 @@ pub fn build_specialized(
                 }
             }
             pspecs.push(PrototypeSpec {
+                kind: Default::default(),
                 id: ProtoId(frond_base_pid + pi),
                 name: format!("PalmFrond_{pi:02}"),
                 light_exposure: (pi + 1) as f32 / 5.0,
@@ -491,6 +494,7 @@ pub fn build_specialized(
     let has_proto_geo = !fol.is_empty() || !acc.is_empty();
     let protos = if has_proto_geo {
         graph.prototypes.push(PrototypeSpec {
+            kind: Default::default(),
             id: ProtoId(0),
             name: "HeroModule_00".into(),
             light_exposure: 1.0,

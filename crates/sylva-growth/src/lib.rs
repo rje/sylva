@@ -1,6 +1,9 @@
 pub mod conifer;
+pub mod decurrent;
 pub mod edits;
+pub mod excurrent;
 pub mod palubicki;
+mod parts;
 pub mod pipe_model;
 pub mod skeleton;
 pub mod voxel_light;
@@ -17,6 +20,9 @@ pub fn grow_plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -
         GrowthSolver::PalubickiSelfOrg => palubicki::grow_broadleaf(recipe, seed, age, season),
         GrowthSolver::ConiferWhorled => conifer::grow_conifer(recipe, seed, age, season),
         GrowthSolver::WeberPenn => weber_penn::grow_weber_penn(recipe, seed, age, season),
+        // These two place their own twigs and set their own thickness.
+        GrowthSolver::Excurrent => return finish(excurrent::grow(recipe, seed, age), recipe),
+        GrowthSolver::Decurrent => return finish(decurrent::grow(recipe, seed, age), recipe),
         // Specialized non-tree solvers are built directly in `sylva_mesh::families`.
         _ => {
             return PlantGraph {
@@ -45,6 +51,7 @@ pub fn grow_plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -
             vigor: r.range(0.45, 1.0),
             droop: r.range(0.0, 1.0),
             seed: root_lineage.child(i as u32, 0xD6E8_FEB8_6659_FD93).0,
+            kind: Default::default(),
         });
     }
 
@@ -111,6 +118,11 @@ pub fn grow_plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -
         }
     }
 
+    finish(graph, recipe)
+}
+
+/// The steps every tree shares once it has branches and twigs.
+fn finish(mut graph: PlantGraph, recipe: &SpeciesRecipe) -> PlantGraph {
     // Compute bounds BEFORE declarative `[[edits]]` so PrunePlane / ForceVolume cut at true tree height!
     graph.recompute_bounds();
     graph.unpruned_height = graph.height();
@@ -298,7 +310,7 @@ mod tests {
             foliage: FoliageParams {
                 leaf_shape: LeafShape::OakLobed, deciduous: true, prototype_count: 12,
                 leaves_per_prototype: 24, leaf_length: 0.14, leaf_width: 0.09,
-                twig_length: 1.1, canopy_density: 1.0, summer_color: [0.18, 0.32, 0.09],
+                twig_length: 1.1, twig_color: None, canopy_density: 1.0, summer_color: [0.18, 0.32, 0.09],
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },

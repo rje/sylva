@@ -139,7 +139,7 @@ fn perturb_normal(n: vec3<f32>, wp: vec3<f32>, uv: vec2<f32>, map_n: vec3<f32>, 
 
 fn pcf_shadow(n: vec3<f32>, world_pos: vec3<f32>) -> f32 {
     let m = g.light_view_proj;
-    let texel_m = 2.0 / (2048.0 * length(vec3<f32>(m[0][0], m[1][0], m[2][0])));
+    let texel_m = 2.0 / (4096.0 * length(vec3<f32>(m[0][0], m[1][0], m[2][0])));
     // Step off the surface on its sunny side by the width of the filter, so it never shades itself.
     let facing = select(-1.0, 1.0, dot(n, g.sun_dir.xyz) >= 0.0);
     let lp = m * vec4<f32>(world_pos + n * (facing * 2.2 * texel_m), 1.0);
@@ -151,7 +151,7 @@ fn pcf_shadow(n: vec3<f32>, world_pos: vec3<f32>) -> f32 {
         return 1.0;
     }
     let bias = texel_m * length(vec3<f32>(m[0][2], m[1][2], m[2][2]));
-    let texel = 1.0 / 2048.0;
+    let texel = 1.0 / 4096.0;
     // 16-tap rotated Vogel-disk PCF eliminates blocky shadow stair-stepping across trunks!
     let rot = fract(sin(dot(world_pos.xz, vec2<f32>(12.9898, 78.233))) * 43758.5453) * 6.283185;
     let cr = cos(rot);
@@ -288,22 +288,10 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         rough = orm.g;
         n = perturb_normal(n, in.world_pos, in.uv, vec3<f32>(raw_n.x, -raw_n.y, raw_n.z), 1.0);
     } else {
-        // Seamless world-metric Triplanar blend on horizontal root flares & SDF crotches (ZERO clay UV stretching!)
-        let uv_tex = textureSample(mat_tex, mat_smp, in.uv).rgb;
-        let uv_orm = textureSample(orm_tex, mat_smp, in.uv).rgb;
-        let uv_rn = textureSample(norm_tex, mat_smp, in.uv).xyz * 2.0 - 1.0;
-        let uv_mn = vec3<f32>(uv_rn.x, -uv_rn.y, uv_rn.z);
-
-        let top_uv = in.world_pos.xz * 1.15;
-        let tri_tex = textureSample(mat_tex, mat_smp, top_uv).rgb;
-        let tri_orm = textureSample(orm_tex, mat_smp, top_uv).rgb;
-        let tri_rn = textureSample(norm_tex, mat_smp, top_uv).xyz * 2.0 - 1.0;
-        let tri_mn = vec3<f32>(tri_rn.x, -tri_rn.y, tri_rn.z);
-
-        let tri_w = select(smoothstep(0.38, 0.82, abs(n.y)), 0.0, g.diag.z > 0.5);
-        let tex = mix(uv_tex, tri_tex, tri_w);
-        let orm = mix(uv_orm, tri_orm, tri_w);
-        let map_n = normalize(mix(uv_mn, tri_mn, tri_w));
+        // The exported coordinates only, as an engine would: stretched bark has to show here.
+        let tex = textureSample(mat_tex, mat_smp, in.uv).rgb;
+        let orm = textureSample(orm_tex, mat_smp, in.uv).rgb;
+        let raw_n = textureSample(norm_tex, mat_smp, in.uv).xyz * 2.0 - 1.0;
 
         // Species sRGB bark_albedo.png modulated by normalized vertex color ratio (preserves copper upper bark, dark birch base & moss!)
         let base_ref = max(g.bark_base.rgb, vec3<f32>(0.04));
@@ -311,9 +299,7 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         albedo = tex * rel_tint;
         ao = orm.r;
         rough = orm.g;
-        let n_uv = perturb_normal(n, in.world_pos, in.uv, uv_mn, 1.0);
-        let n_tri = perturb_normal(n, in.world_pos, top_uv, tri_mn, 1.0);
-        n = mix(n_uv, n_tri, tri_w);
+        n = perturb_normal(n, in.world_pos, in.uv, vec3<f32>(raw_n.x, -raw_n.y, raw_n.z), 1.0);
     }
 
     // The mesh's own normal: bumps in the texture do not move the surface.

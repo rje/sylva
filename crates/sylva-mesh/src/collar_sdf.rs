@@ -5,10 +5,11 @@
 //! single smooth, watertight, manifold, Taubin-smoothed organic surface.
 
 use crate::noise::bark_cyl_displacement;
+use crate::wrap::BranchWrap;
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::collections::HashMap;
-use std::f32::consts::{PI, TAU};
+use std::f32::consts::PI;
 use sylva_core::{BarkStyle, BranchId, BranchRole, MeshData, PlantGraph, SpeciesRecipe};
 
 pub struct SdfUnionResult {
@@ -22,6 +23,8 @@ pub struct SdfUnionResult {
 
 #[derive(Clone, Copy)]
 struct Cap {
+    /// The trunk, limb or root this is a piece of.
+    branch: u32,
     a: Vec3,
     b: Vec3,
     ra: f32,
@@ -115,26 +118,6 @@ fn fill_pinches(field: &mut [f32], [nx, ny, nz]: [usize; 3], cells: &[[u32; 3]],
     }
 }
 
-/// Closest point on any root centreline in plan view: (point, signed lateral offset, distance).
-fn nearest_root(lines: &[&[Vec3]], p: Vec3) -> Option<(Vec3, f32, f32)> {
-    let flat = |v: Vec3| Vec3::new(v.x, 0.0, v.z);
-    let mut best: Option<(Vec3, f32, f32)> = None;
-    for l in lines {
-        for s in l.windows(2) {
-            let (a, ab) = (flat(s[0]), flat(s[1] - s[0]));
-            let t = ((flat(p) - a).dot(ab) / ab.length_squared().max(1e-8)).clamp(0.0, 1.0);
-            let q = s[0].lerp(s[1], t);
-            let off = flat(p - q);
-            let d = off.length();
-            if best.is_none_or(|b| d < b.2) {
-                let dir = ab.normalize_or(Vec3::X);
-                best = Some((q, off.dot(Vec3::new(-dir.z, 0.0, dir.x)), d));
-            }
-        }
-    }
-    best
-}
-
 /// Relaxes the few places where relief pushed vertices past each other in a tight crease. Updates the normals.
 fn unfold(m: &mut MeshData, adj: &[Vec<u32>]) {
     m.recompute_normals();
@@ -198,6 +181,15 @@ struct Shaded {
     color: Vec3,
     wind: f32,
     bones: (u16, u16, f32),
+    owner: u32,
+}
+
+/// Bark relief fades out within this distance of the line where two limbs' bark meets.
+const SEAM: f32 = 0.05;
+
+fn uv_of(wrap: &BranchWrap, p: Vec3) -> Vec2 {
+    let at = wrap.project(p);
+    Vec2::new(at.u, at.v)
 }
 
 /// Most grid points in one sleeve: 12 million floats are 48 MB.
@@ -214,6 +206,7 @@ fn voxelize_caps(
     y_fade_top: Option<f32>,
     y_fade_bot: Option<f32>,
     clamp_ground: bool,
+    wraps: &[BranchWrap],
 ) -> Option<MeshData> {
     if caps.is_empty() {
         return None;
@@ -469,9 +462,6 @@ fn voxelize_caps(
     let bark_upper = Vec3::from_array(recipe.bark.upper_color);
     let upper_t = recipe.bark.upper_transition_t;
     let disp_amp = (recipe.bark.displacement_amp * 2.25).min(dx * 0.85);
-    // True 1:1 physical meter tiling (1.0m x 1.0m tiles, exact integer wrap around bole — ZERO 2.7x vertical blur!)
-    let u_rep = (TAU * trunk_r0).round().max(2.0);
-    let v_scale = 1.0f32;
     let seed = (graph.species_seed & 0xFFFF_FFFF) as u32;
     let t0_pts = graph.branches.points(BranchId(0));
     let trunk_top_y_ref = t0_pts.last().map(|p| p.y).unwrap_or(total_h).max(0.5);
@@ -488,52 +478,41 @@ fn voxelize_caps(
         }
     }
 
-    let root_lines: Vec<&[Vec3]> = (0..graph.branches.len())
-        .filter(|&i| graph.branches.role[i] == BranchRole::Root)
-        .map(|i| graph.branches.points(BranchId(i as u32)))
-        .collect();
-
-    // The root search is the expensive part of the loop below, and only matters near the ground.
-    let root_hits: Vec<Option<(Vec3, f32, f32)>> = m
-        .positions
-        .par_iter()
-        .map(|&p| (p.y < trunk_r0 * 3.0).then(|| nearest_root(&root_lines, p)).flatten())
-        .collect();
-
     let shade = |vi: usize| -> Shaded {
         let p = m.positions[vi];
         let n = m.normals[vi];
         // Centerline-relative azimuth matching `bark_mesh.rs` even on leaning trunks (ZERO horizontal UV seam!)
         let (tc, _, _) = graph.branches.sample(BranchId(0), (p.y / trunk_top_y_ref).clamp(0.0, 1.0));
         let ang_raw = (p.z - tc.z).atan2(p.x - tc.x);
-        let mut a_uv = -ang_raw;
-        if a_uv < 0.0 {
-            a_uv += TAU;
-        }
         let _ = (y_fade_top, y_fade_bot);
         let r_xz = ((p.x - tc.x).powi(2) + (p.z - tc.z).powi(2)).sqrt();
-        // Metre-scaled UVs. `v` runs down the trunk and on along each root, so it keeps falling outward;
-        // `u` follows the trunk's girth, then each root's own girth.
-        let u_trunk = (a_uv / TAU) * u_rep;
-        let out = (r_xz - trunk_r0 * 0.95).max(0.0);
-        let (mut u, mut v) = (u_trunk, p.y * v_scale - out);
-        if r_xz > trunk_r0 && p.y < trunk_r0 * 3.0
-            && let Some((q, side, d)) = root_hits[vi] {
-                let mut aq = -(q.z - tc.z).atan2(q.x - tc.x);
-                // Same branch of the angle as the trunk mapping, so both agree where they meet.
-                aq += ((a_uv - aq) / TAU).round() * TAU;
-                let w = ((r_xz / trunk_r0 - 1.0) / 0.45).clamp(0.0, 1.0) * (1.0 - (d / (trunk_r0 * 1.6)).clamp(0.0, 1.0).powi(4));
-                let w = w * w * (3.0 - 2.0 * w);
-                let dy = p.y - q.y;
-                let girth = side.atan2(dy.max(-0.2 * side.abs())) * side.hypot(dy);
-                let q_out = ((q.x - tc.x).hypot(q.z - tc.z) - trunk_r0 * 0.95).max(0.0);
-                u += ((aq / TAU) * u_rep - girth - u_trunk) * w;
-                v += (q.y * v_scale - q_out - v) * w;
+
+        // The limb this point belongs to, and how far off the next one is.
+        let mut own = (f32::INFINITY, 0.0f32, &caps[0]);
+        let mut next = f32::INFINITY;
+        for c in caps {
+            // The box is wider than the limb, so a point outside it is farther from the limb than from the box.
+            if (c.bmin - p).max(p - c.bmax).max_element() > next.min(own.0 + SEAM) {
+                continue;
             }
-        // Relief follows the same surface mapping, so it runs along roots instead of ringing them.
-        let theta = -u / u_rep * TAU;
+            let (dc, tc) = cap_dist(p, c);
+            if dc < own.0 {
+                if c.branch != own.2.branch {
+                    next = own.0;
+                }
+                own = (dc, tc, c);
+            } else if c.branch != own.2.branch {
+                next = next.min(dc);
+            }
+        }
+        let place = wraps[own.2.branch as usize].project(p);
+        // Relief follows the bark's own wrap, and flattens where two wraps meet.
+        let (theta, v) = (place.angle, place.along);
+        // A thinner limb has the same number of ridges, each narrower, so they stand out less.
+        let girth = own.2.ra + (own.2.rb - own.2.ra) * own.1;
+        let calm = ((next - own.0) / SEAM).clamp(0.0, 1.0) * if own.2.is_root { 1.0 } else { (girth / trunk_r0).clamp(0.0, 1.0) };
         // Add craggy organic root-ridge micro-sculpting so roots never read as smooth Play-Doh cones!
-        let root_ridge = if p.y < 1.35 && r_xz > trunk_r0 * 0.80 {
+        let root_ridge = if p.y < 1.35 && r_xz > trunk_r0 * 0.80 && (own.2.is_root || own.2.is_trunk) {
             let crag = (theta * 11.0 + v * 2.5).sin() * 0.55 + (theta * 5.0 - v * 3.5).cos() * 0.45;
             crag * disp_amp * 0.72 * (1.0 - (p.y / 1.35).clamp(0.0, 1.0))
         } else {
@@ -576,8 +555,8 @@ fn voxelize_caps(
         } else {
             0.0
         };
-        let position = p + n * (disp * disp_amp * birch_basal_mul + birch_diamond + olive_flute + root_ridge);
-        let uv = Vec2::new(u, v);
+        let position = p + n * ((disp * disp_amp * birch_basal_mul + birch_diamond + root_ridge) * calm + olive_flute);
+        let uv = Vec2::new(place.u, place.v);
 
         let h_frac = (p.y / total_h).clamp(0.0, 1.0);
         let noise_t = (ang_raw * 3.0 + p.y * 1.1).sin() * 0.10
@@ -623,21 +602,7 @@ fn voxelize_caps(
             col = col.lerp(Vec3::new(0.14, 0.22, 0.08), moss_amt.clamp(0.0, 0.55));
         }
 
-        let mut best_d = f32::INFINITY;
-        let mut best_b0 = 0u16;
-        let mut best_b1 = 0u16;
-        let mut best_t = 0.0f32;
-        let mut best_root = false;
-        for c in caps {
-            let (dc, tc) = cap_dist(p, c);
-            if dc < best_d {
-                best_d = dc;
-                best_b0 = c.bone0;
-                best_b1 = c.bone1;
-                best_t = tc;
-                best_root = c.is_root;
-            }
-        }
+        let (_, best_t, best) = own;
         // Dark fissured birch collar scarring right around branch forks (`best_b0 > 0` on fork SDF!)
         if recipe.bark.style == BarkStyle::BirchLenticel && y_fade_bot.is_some() {
             let mut min_bough_d = f32::INFINITY;
@@ -654,15 +619,18 @@ fn voxelize_caps(
                 col = col.lerp(Vec3::new(0.06, 0.05, 0.04), scar);
             }
         }
-        let wind = if best_root { 0.0 } else { (h_frac * 0.55).clamp(0.0, 0.65) };
-        let bones = if best_b0 == best_b1 {
-            (best_b0, best_b0, 1.0)
+        let wind = if best.is_root { 0.0 } else { (h_frac * 0.55).clamp(0.0, 0.65) };
+        let bones = if best.bone0 == best.bone1 {
+            (best.bone0, best.bone0, 1.0)
         } else {
-            (best_b0, best_b1, (1.0 - best_t * 0.45).clamp(0.55, 1.0))
+            (best.bone0, best.bone1, (1.0 - best_t * 0.45).clamp(0.55, 1.0))
         };
-        Shaded { position, uv, color: col, wind, bones }
+        Shaded { position, uv, color: col, wind, bones, owner: own.2.branch }
     };
     let shaded: Vec<Shaded> = (0..vcount).into_par_iter().map(shade).collect();
+    // Wraps are measured on the smooth surface, before relief moves it.
+    let smooth = m.positions.clone();
+    let owner: Vec<u32> = shaded.iter().map(|v| v.owner).collect();
     for (vi, v) in shaded.into_iter().enumerate() {
         m.positions[vi] = v.position;
         m.uvs.push(v.uv);
@@ -675,42 +643,36 @@ fn voxelize_caps(
 
     unfold(&mut m, &adj);
 
-    // Fix cylindrical UV wrap seam per triangle (zero smeared back-wrap stripes!)
-    let tri_cnt = m.indices.len() / 3;
-    for ti in 0..tri_cnt {
-        let i0 = m.indices[ti * 3] as usize;
-        let i1 = m.indices[ti * 3 + 1] as usize;
-        let i2 = m.indices[ti * 3 + 2] as usize;
-        let u0 = m.uvs[i0].x;
-        let u1 = m.uvs[i1].x;
-        let u2 = m.uvs[i2].x;
-        let umax = u0.max(u1).max(u2);
-        let umin = u0.min(u1).min(u2);
-        if umax - umin > u_rep * 0.5 {
-            for slot in 0..3 {
-                let vi = m.indices[ti * 3 + slot] as usize;
-                if m.uvs[vi].x < umax - u_rep * 0.5 {
-                    let nv = m.positions.len() as u32;
-                    let p = m.positions[vi];
-                    let n = m.normals[vi];
-                    let uv = Vec2::new(m.uvs[vi].x + u_rep, m.uvs[vi].y);
-                    let c = m.colors[vi];
-                    let ww = m.wind_weights[vi];
-                    let b0 = m.bone_ids[vi];
-                    let b1 = m.bone_ids2[vi];
-                    let bw = m.bone_weights2[vi];
-                    m.positions.push(p);
-                    m.normals.push(n);
-                    m.uvs.push(uv);
-                    m.colors.push(c);
-                    m.wind_weights.push(ww);
-                    m.mat_ids.push(0);
-                    m.bone_ids.push(b0);
-                    m.bone_ids2.push(b1);
-                    m.bone_weights2.push(bw);
-                    m.indices[ti * 3 + slot] = nv;
-                }
+    // One wrap per triangle: corners that belong to another limb, or to the far side of the seam, get a copy.
+    let mut copies: HashMap<(u32, u32, bool), u32> = HashMap::new();
+    for tri in m.indices.as_chunks_mut::<3>().0 {
+        let o = tri.map(|v| owner[v as usize]);
+        let branch = if o[0] == o[1] || o[0] == o[2] { o[0] } else if o[1] == o[2] { o[1] } else { o[0].min(o[1]).min(o[2]) };
+        let wrap = &wraps[branch as usize];
+        let uv: [Vec2; 3] = std::array::from_fn(|k| {
+            let v = tri[k] as usize;
+            if o[k] == branch { m.uvs[v] } else { uv_of(wrap, smooth[v]) }
+        });
+        let widest = uv[0].x.max(uv[1].x).max(uv[2].x);
+        for k in 0..3 {
+            let far = !wrap.is_root() && widest - uv[k].x > wrap.around * 0.5;
+            if o[k] == branch && !far {
+                continue;
             }
+            let from = tri[k] as usize;
+            tri[k] = *copies.entry((tri[k], branch, far)).or_insert_with(|| {
+                let id = m.positions.len() as u32;
+                m.positions.push(m.positions[from]);
+                m.normals.push(m.normals[from]);
+                m.uvs.push(uv[k] + Vec2::X * if far { wrap.around } else { 0.0 });
+                m.colors.push(m.colors[from]);
+                m.wind_weights.push(m.wind_weights[from]);
+                m.mat_ids.push(0);
+                m.bone_ids.push(m.bone_ids[from]);
+                m.bone_ids2.push(m.bone_ids2[from]);
+                m.bone_weights2.push(m.bone_weights2[from]);
+                id
+            });
         }
     }
 
@@ -719,7 +681,7 @@ fn voxelize_caps(
 
 /// Build a smooth watertight SDF Surface Nets union of the lower trunk, all
 /// exposed roots, and primary `order == 1` bough collars attaching below `trunk_cut_y`.
-pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Option<SdfUnionResult> {
+pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: &[BranchWrap]) -> Option<SdfUnionResult> {
     if graph.branches.len() < 2 {
         return None;
     }
@@ -779,9 +741,6 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
     } else if recipe.id == "scots_pine" || recipe.id == "weeping_willow" {
         // Cover primary fork / BL camera top (~3.8m) in ONE single main SDF
         max_fork_y = 3.8;
-    } else if recipe.id == "norway_spruce" {
-        // Cover lower spruce whorls visible in BL so boughs blend organically into bole via SDF collars!
-        max_fork_y = max_fork_y.max(3.6);
     } else if recipe.id == "silver_birch" {
         // Cover primary BL fork + basal charcoal diamond flare in one seamless SDF!
         max_fork_y = if lowest_bough_y.is_finite() {
@@ -821,8 +780,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
     }
 
     // Reserve a generous pad so every capsule's zero-crossing + blend zone sits strictly inside `bmin..bmax`
-    let cap_extra_pad = (trunk_r0 * 0.9).clamp(0.18, 0.45);
+    let cap_extra_pad = 0.16;
     let mut caps: Vec<Cap> = Vec::with_capacity(64);
+    let branch = std::cell::Cell::new(0u32);
     let push_cap = |caps: &mut Vec<Cap>,
                     a: Vec3,
                     b: Vec3,
@@ -840,6 +800,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
         let rb_c = rb * comp;
         let pad = ra_c.max(rb_c) + k_blend + cap_extra_pad;
         caps.push(Cap {
+            branch: branch.get(),
             a,
             b,
             ra: ra_c,
@@ -974,6 +935,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
             continue;
         }
         has_roots = true;
+        branch.set(i as u32);
         let r0 = rrads[0].max(0.03);
         let k_root = if recipe.id == "weeping_willow" {
             (r0 * 0.78).clamp(0.08, (trunk_r0 * 0.46).max(0.12))
@@ -1031,6 +993,11 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
         if p0.y > trunk_cut_y - 0.04 {
             continue;
         }
+        // Limbs too thin for the grid stay plain tubes, rooted inside the trunk.
+        if brads[0] < dx_hint * 0.8 {
+            continue;
+        }
+        branch.set(i as u32);
         let r0 = brads[0].max(0.015);
         // Extend stub cleanly PAST trunk radius so SDF collar fillet emerges organically (zero buried cylinder cut!)
         let stub_target = (trunk_r0 + r0 * 5.2).clamp(0.65, 1.85);
@@ -1135,6 +1102,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
             if bpts.len() < 2 {
                 continue;
             }
+            if brads[0] < dx_hint * 0.8 {
+                continue;
+            }
+            branch.set(i as u32);
             let r0 = brads[0].max(0.014);
             let stub_target_2 = (r0 * 4.0).clamp(0.32, 0.85);
             let cb = graph
@@ -1190,18 +1161,16 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
         Some(trunk_cut_y),
         None,
         true,
+        wraps,
     )?;
 
-    // Optional compact secondary local fork SDF for `silver_birch`, `scots_pine`, and `norway_spruce`
+    // Optional compact secondary local fork SDF for `silver_birch` and `scots_pine`
     // (Japanese Maple now uses ONE unified base SDF -> zero overlapping seam fold!)
     let mut fork_y_range: Option<(f32, f32)> = None;
     let is_birch_fork = recipe.id == "silver_birch";
     let is_pine_fork = recipe.id == "scots_pine";
-    let is_spruce_fork = recipe.id == "norway_spruce";
-    if ((is_birch_fork || is_pine_fork) && lowest_bough_y.is_finite()) || is_spruce_fork {
-        let (y_lo, y_hi, max_boughs) = if is_spruce_fork {
-            (total_h * 0.36, total_h * 0.72, 18usize)
-        } else if is_pine_fork {
+    if (is_birch_fork || is_pine_fork) && lowest_bough_y.is_finite() {
+        let (y_lo, y_hi, max_boughs) = if is_pine_fork {
             (lowest_bough_y - 0.4, lowest_bough_y + 7.5, 18usize)
         } else {
             (lowest_bough_y - 0.55, lowest_bough_y + 4.4, 12usize)
@@ -1229,8 +1198,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
                 let mut fcaps: Vec<Cap> = Vec::new();
                 let push_fcap = |fcaps: &mut Vec<Cap>, a: Vec3, b: Vec3, ra: f32, rb: f32, k_blend: f32, is_trunk: bool, bone0: u16, bone1: u16, fade_b: bool| {
                     let pad = ra.max(rb) + k_blend + 0.22;
-                    fcaps.push(Cap { a, b, ra, rb, k_blend, is_trunk, is_root: false, bone0, bone1, fade_b, bmin: a.min(b) - Vec3::splat(pad), bmax: a.max(b) + Vec3::splat(pad) });
+                    fcaps.push(Cap { branch: branch.get(), a, b, ra, rb, k_blend, is_trunk, is_root: false, bone0, bone1, fade_b, bmin: a.min(b) - Vec3::splat(pad), bmax: a.max(b) + Vec3::splat(pad) });
                 };
+                branch.set(0);
                 for s in 0..(t_pts.len() - 1) {
                     let p0 = t_pts[s];
                     let p1 = t_pts[s + 1];
@@ -1261,6 +1231,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
                     let bpts = graph.branches.points(BranchId(bi as u32));
                     let brads = graph.branches.radii(BranchId(bi as u32));
                     if bpts.len() < 2 { continue; }
+                    branch.set(bi as u32);
                     let r0 = brads[0].max(0.025);
                     let stub_target = (r0 * 5.2).clamp(0.55, 1.35);
                     let cb = graph
@@ -1328,6 +1299,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
                             let bpts = graph.branches.points(BranchId(i as u32));
                             let brads = graph.branches.radii(BranchId(i as u32));
                             if bpts.len() < 2 { continue; }
+                            branch.set(i as u32);
                             let r0 = brads[0].max(0.015);
                             let stub2 = (r0 * 4.2).clamp(0.32, 0.90);
                             let cb = graph
@@ -1364,7 +1336,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
                             }
                         }
                     }
-                    if let Some(fmesh) = voxelize_caps(&fcaps, graph, recipe, trunk_r0, total_h, f_dx, Some(fy1), Some(fy0), false) {
+                    if let Some(fmesh) = voxelize_caps(&fcaps, graph, recipe, trunk_r0, total_h, f_dx, Some(fy1), Some(fy0), false, wraps) {
                         m.append(&fmesh);
                         for (bi, acc_s) in f_stubs {
                             unioned_bough_stubs.insert(bi, acc_s);

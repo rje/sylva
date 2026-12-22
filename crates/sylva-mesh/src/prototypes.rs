@@ -247,7 +247,7 @@ pub fn build_twig_prototype(
 }
 
 /// Per-leaf colour: small proportional shifts. Large independent jitter reads as confetti, not foliage.
-fn leaf_tint(f: &sylva_core::FoliageParams, season: Season, base: Vec3, t: f32, is_conifer: bool, rng: &mut LineageRng) -> Vec3 {
+pub(crate) fn leaf_tint(f: &sylva_core::FoliageParams, season: Season, base: Vec3, t: f32, is_conifer: bool, rng: &mut LineageRng) -> Vec3 {
     let value = 1.0 + 0.11 * rng.signed();
     let hue = rng.signed();
     // Young leaves near the tip are a little lighter and yellower than shaded older ones.
@@ -344,7 +344,7 @@ fn build_twig_curve(start: Vec3, dir: Vec3, len: f32, droop: f32, steps: usize, 
     pts
 }
 
-fn sample_poly(pts: &[Vec3], t: f32) -> Vec3 {
+pub(crate) fn sample_poly(pts: &[Vec3], t: f32) -> Vec3 {
     if pts.len() < 2 {
         return pts.first().copied().unwrap_or(Vec3::ZERO);
     }
@@ -353,7 +353,7 @@ fn sample_poly(pts: &[Vec3], t: f32) -> Vec3 {
     pts[i].lerp(pts[i + 1], u - i as f32)
 }
 
-fn add_micro_tube(m: &mut MeshData, pts: &[Vec3], r0: f32, r1: f32, color: Vec3, sides: usize) {
+pub(crate) fn add_micro_tube(m: &mut MeshData, pts: &[Vec3], r0: f32, r1: f32, color: Vec3, sides: usize) {
     if pts.len() < 2 {
         return;
     }

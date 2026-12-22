@@ -15,6 +15,8 @@ pub mod prototypes;
 pub mod raster;
 mod simplify;
 pub mod textures;
+mod twigs;
+mod wrap;
 
 use rayon::prelude::*;
 use std::time::Instant;
@@ -192,7 +194,11 @@ fn build_tree_asset(
     let prototypes: Vec<_> = graph
         .prototypes
         .par_iter()
-        .map(|spec| prototypes::build_twig_prototype(spec, recipe, season, opts.draft))
+        .map(|spec| match recipe.solver {
+            sylva_core::GrowthSolver::Excurrent => twigs::needled(spec, recipe, season, opts.draft),
+            sylva_core::GrowthSolver::Decurrent => twigs::leafy(spec, recipe, season, opts.draft),
+            _ => prototypes::build_twig_prototype(spec, recipe, season, opts.draft),
+        })
         .collect();
     let proto_ms = t_proto.elapsed().as_secs_f32() * 1000.0;
 
@@ -385,6 +391,7 @@ mod tests {
             skel.append(&tri);
         }
         graph.prototypes.push(sylva_core::PrototypeSpec {
+            kind: Default::default(),
             id: sylva_core::ProtoId(0),
             name: "Twig_00".into(),
             light_exposure: 1.0,

@@ -76,6 +76,10 @@ pub enum GrowthSolver {
     PalubickiSelfOrg,
     ConiferWhorled,
     WeberPenn,
+    /// One leader, tiers of boughs, hanging twigs (spruce, fir, larch).
+    Excurrent,
+    /// A short trunk dissolving into a spreading crown (oak, lime).
+    Decurrent,
     Palm,
     Fern,
     Shrub,
@@ -198,7 +202,7 @@ impl SpeciesRecipe {
         r.variation = 0.0;
         let is_tree = matches!(
             self.solver,
-            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn
+            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
         );
         let k = self.variation.clamp(0.0, 1.5) * if is_tree { 1.0 } else { 0.55 };
         if seed == self.authored_seed.unwrap_or(self.default_seed) || k <= 0.0 {
@@ -379,7 +383,7 @@ pub struct FoliageParams {
     /// Number of unique Synthetic Silviculture twig/spray prototypes (16..24 recommended).
     #[serde(default = "default_proto_count")]
     pub prototype_count: u16,
-    /// Leaves/needle-fascicles per twig prototype.
+    /// Leaves or needle clusters per twig prototype; for `excurrent` trees, needles per metre of shoot.
     #[serde(default = "default_leaves_per_proto")]
     pub leaves_per_prototype: u32,
     /// Individual leaf/needle length in meters.
@@ -388,6 +392,9 @@ pub struct FoliageParams {
     pub leaf_width: f32,
     /// Prototype twig overall length in meters.
     pub twig_length: f32,
+    /// Bark of the youngest wood; the upper bark colour if absent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub twig_color: Option<[f32; 3]>,
     /// Instance density multiplier across terminal sockets.
     #[serde(default = "default_density")]
     pub canopy_density: f32,
@@ -422,6 +429,7 @@ impl Default for FoliageParams {
             leaf_length: 0.08,
             leaf_width: 0.04,
             twig_length: 0.30,
+            twig_color: None,
             canopy_density: 1.0,
             summer_color: [0.22, 0.36, 0.14],
             spring_color: [0.28, 0.44, 0.16],

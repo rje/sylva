@@ -2,6 +2,7 @@
 //! with harmonic root buttress flaring, branch-collar junction swelling, seamless
 //! longitudinal bark UVs, procedural macro bark displacement, and parallel `rayon` assembly.
 
+use crate::wrap::{BranchWrap, Wrapped};
 use crate::noise::bark_cyl_displacement;
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
@@ -71,7 +72,7 @@ pub fn compute_rmf_frames(points: &[Vec3], up_hint: Vec3) -> Vec<(Vec3, Vec3, Ve
 }
 
 /// Resample a branch's path along the smooth curve of `curve_at`.
-fn resample_curve(pts: &[Vec3], rads: &[f32], subdiv: usize) -> (Vec<Vec3>, Vec<f32>, Vec<f32>) {
+pub(crate) fn resample_curve(pts: &[Vec3], rads: &[f32], subdiv: usize) -> (Vec<Vec3>, Vec<f32>, Vec<f32>) {
     let (mut out_p, mut out_r, mut out_s) = (Vec::new(), Vec::new(), Vec::new());
     let mut push = |p: Vec3, r: f32| {
         let s = out_p.last().map_or(0.0, |&q: &Vec3| p.distance(q)) + out_s.last().copied().unwrap_or(0.0);
@@ -136,8 +137,9 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
         .count()
         .max(1);
 
+    let wraps: Vec<BranchWrap> = (0..bcount).into_par_iter().map(|i| BranchWrap::new(graph, BranchId(i as u32))).collect();
     let sdf_union = if !draft {
-        crate::collar_sdf::build_hero_collar_sdf(graph, recipe)
+        crate::collar_sdf::build_hero_collar_sdf(graph, recipe, &wraps)
     } else {
         None
     };
@@ -376,7 +378,10 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             } else {
                 graph.branches.up_hints(bid).first().copied().unwrap_or(Vec3::Z)
             };
-            let frames = compute_rmf_frames(&r_pts, up_hint);
+            // Tangents come from the rings; which way round the bark starts comes from the branch's wrap.
+            let wrap = &wraps[i];
+            let placed: Vec<(Vec3, Vec3, Wrapped)> = compute_rmf_frames(&r_pts, up_hint).iter().zip(&r_pts).map(|(f, p)| wrap.ring(*p, f.0)).collect();
+            let frames: Vec<(Vec3, Vec3, Vec3)> = placed.iter().map(|(r, s, _)| (r.cross(*s), *r, *s)).collect();
             let total_s = r_s.last().copied().unwrap_or(1.0).max(0.01);
             let bumps = &fork_bumps[i];
 
@@ -402,23 +407,10 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             };
 
             let trunk_top_y = raw_pts.last().copied().unwrap_or(Vec3::Y).y.max(0.5);
-            let mut v_acc = if fillet_applied {
-                pts[0].y.max(0.0) / (TAU * r_rads[0].max(0.02) * 1.35).max(0.28)
-            } else if sdf_trimmed && is_trunk {
-                pts[0].y.max(0.0) / (TAU * raw_rads[0].max(0.05) * 1.35).max(0.28)
-            } else {
-                0.0f32
-            };
             for (ri, &p) in r_pts.iter().enumerate() {
                 let t = ri as f32 / (r_pts.len() - 1).max(1) as f32;
                 let (_tan, r_vec, s_vec) = frames[ri];
                 let mut rad = r_rads[ri];
-                if ri > 0 {
-                    let ds = (r_s[ri] - r_s[ri - 1]).max(0.0);
-                    let circum_avg = (TAU * (rad + r_rads[ri - 1]) * 0.5 * 1.35).max(0.28);
-                    v_acc += ds / circum_avg;
-                }
-
                 // Flush splice ramp (0.97 -> 1.00 over 0.10m): eliminates dark circular ring crease at SDF-to-RMF seam!
                 if (is_bough_sdf_trim || (sdf_trimmed && is_trunk)) && r_s[ri] < 0.10 {
                     let tf = (r_s[ri] / 0.10).clamp(0.0, 1.0);
@@ -454,14 +446,12 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     Vec3::ZERO
                 };
 
-                let v_coord = v_acc;
+                let place = placed[ri].2;
                 let h_frac = (p.y / total_h).clamp(0.0, 1.0);
                 let wind_w = ((h_frac * 0.55) + (order as f32 * 0.18) + (if is_whip { 0.45 + 0.45 * t } else { 0.0 }))
                     .clamp(0.0, 1.0)
                     * if is_root { 0.0 } else { 1.0 };
 
-                let mut prev_u_trunk = 0.0f32;
-                let u_rep_trunk = (TAU * raw_rads[0].max(0.05)).round().max(2.0);
                 for si in 0..=sides {
                     let u_coord = si as f32 / sides as f32;
                     let ang = u_coord * TAU;
@@ -553,11 +543,6 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
 
                     // Seamless centerline-relative bark macro-displacement (ZERO horizontal UV or groove seam across SDF splice!)
                     let world_ang = radial.z.atan2(radial.x);
-                    let (disp_ang, disp_v) = if is_trunk {
-                        (world_ang, p.y.max(0.0) * 1.35)
-                    } else {
-                        (ang, r_s[ri] * 1.35)
-                    };
                     let eff_disp_amp = if is_bough_sdf_trim && r_s[ri] < 0.24 {
                         let df = (r_s[ri] / 0.24).clamp(0.0, 1.0);
                         recipe.bark.displacement_amp * (1.0 - 0.28 * df)
@@ -566,11 +551,11 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     };
                     let disp = if eff_disp_amp > 0.0 && rad >= 0.04 {
                         bark_cyl_displacement(
-                            disp_ang,
-                            disp_v,
+                            ang,
+                            place.along * 1.35,
                             recipe.bark.displacement_freq,
                             recipe.bark.style,
-                            if is_trunk { seed } else { seed.wrapping_add(i as u32 * 13) },
+                            seed.wrapping_add(i as u32 * 13),
                         ) * ((rad - 0.04) / 0.04).clamp(0.0, 1.0)
                     } else {
                         0.0
@@ -586,29 +571,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                             n_vert = n_vert.lerp(p_out_n, (collar_sw * 0.88).clamp(0.0, 0.90)).normalize_or(n_vert);
                         }
                     m.normals.push(n_vert);
-                    let (uv_u, uv_v) = if is_trunk {
-                        // Exact centerline-relative azimuth matching `collar_sdf.rs` even on leaning trunks (ZERO horizontal seam!)
-                        let mut a_uv = -world_ang;
-                        if a_uv < 0.0 {
-                            a_uv += TAU;
-                        }
-                        let mut u_val = (a_uv / TAU) * u_rep_trunk;
-                        if si == 0 {
-                            prev_u_trunk = u_val;
-                        } else {
-                            while u_val < prev_u_trunk - u_rep_trunk * 0.5 {
-                                u_val += u_rep_trunk;
-                            }
-                            while u_val > prev_u_trunk + u_rep_trunk * 0.5 {
-                                u_val -= u_rep_trunk;
-                            }
-                            prev_u_trunk = u_val;
-                        }
-                        (u_val, p.y.max(0.0))
-                    } else {
-                        (u_coord, (v_coord * 0.60).max(0.0))
-                    };
-                    m.uvs.push(Vec2::new(uv_u, uv_v));
+                    m.uvs.push(wrap.ring_uv(place, u_coord, pos));
 
                     // Wide S-curve multi-frequency upper bark transition (ZERO sharp horizontal band on Scots Pine!)
                     let noise_t = (world_ang * 3.0 + p.y * 1.1).sin() * 0.10
@@ -899,9 +862,6 @@ pub fn build_lod_bark_mesh(
     let bark_base = Vec3::from_array(recipe.bark.base_color);
     let bark_upper = Vec3::from_array(recipe.bark.upper_color);
     let upper_t = recipe.bark.upper_transition_t;
-    // Match TrunkAndBoughs UV tiling density (1.0m x 1.0m physical patch scale) so LOD0-3 bark never blurs/lightens!
-    let trunk_r0 = graph.branches.radii(BranchId(0)).first().copied().unwrap_or(0.3).max(0.08);
-    let u_rep_trunk = (TAU * trunk_r0 / 1.0).round().max(2.0);
 
     let mut kept = vec![false; graph.branches.len()];
     let mut out = MeshData::default();
@@ -957,22 +917,14 @@ pub fn build_lod_bark_mesh(
             s_rads.push(*rads.last().unwrap());
         }
         let up_hint = graph.branches.up_hints(bid).first().copied().unwrap_or(Vec3::Z);
-        let frames = compute_rmf_frames(&s_pts, up_hint);
+        let wrap = BranchWrap::new(graph, bid);
+        let placed: Vec<(Vec3, Vec3, Wrapped)> = compute_rmf_frames(&s_pts, up_hint).iter().zip(&s_pts).map(|(f, p)| wrap.ring(*p, f.0)).collect();
+        let frames: Vec<(Vec3, Vec3, Vec3)> = placed.iter().map(|(r, s, _)| (r.cross(*s), *r, *s)).collect();
         let base_v = out.positions.len();
         let stride = sides + 1;
-        let u_rep = if is_trunk {
-            u_rep_trunk
-        } else {
-            (TAU * s_rads[0].max(0.02) / 1.0).round().max(1.0)
-        };
-        let mut v_acc = 0.0f32;
         for (ri, &p) in s_pts.iter().enumerate() {
             let t = ri as f32 / (s_pts.len() - 1).max(1) as f32;
             let rad = s_rads[ri].max(0.004);
-            if ri > 0 {
-                let ds = (p - s_pts[ri - 1]).length();
-                v_acc += ds;
-            }
             let p_pos = if is_trunk && ri == 0 {
                 Vec3::new(p.x, p.y.max(-0.08), p.z)
             } else {
@@ -1019,14 +971,13 @@ pub fn build_lod_bark_mesh(
                 if order >= 2 {
                     col *= 0.88;
                 }
-                let uv_v = if is_trunk { p_pos.y.max(0.0) } else { (v_acc * 1.45).max(0.0) };
                 let mut vp = p_pos + n * rad;
                 if is_trunk && ri == 0 {
                     vp.y = vp.y.max(-0.08);
                 }
                 out.positions.push(vp);
                 out.normals.push(n);
-                out.uvs.push(Vec2::new(u * u_rep, uv_v));
+                out.uvs.push(wrap.ring_uv(placed[ri].2, u, vp));
                 out.colors.push(col);
                 out.wind_weights.push(wind_w);
                 out.mat_ids.push(0);
@@ -1063,7 +1014,7 @@ pub fn build_lod_bark_mesh(
         let tip_idx = out.positions.len() as u32;
         out.positions.push(*s_pts.last().unwrap());
         out.normals.push(frames.last().unwrap().0);
-        out.uvs.push(Vec2::new(0.5, v_acc));
+        out.uvs.push(Vec2::new(0.5, placed.last().unwrap().2.v));
         out.colors.push(out.colors[last_ring] * 0.72);
         out.wind_weights.push(out.wind_weights[last_ring]);
         out.mat_ids.push(0);
