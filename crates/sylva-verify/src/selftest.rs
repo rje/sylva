@@ -97,12 +97,21 @@ fn lift_off_part(a: &mut GeneratedAsset, bad: bool, lim: GeometryLimits) {
     add(&mut a.skeleton_mesh, &tetra(base + Vec3::Y * (0.1 + gap), 0.05), &TETRA);
 }
 
-const CASES: [(&str, Damage, Count); 6] = [
+/// A small part inside a closed shape. Buried is fine; the same part beside the shape is loose.
+fn bury(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
+    let base = Vec3::new(50.0, 0.0, 0.0);
+    add(&mut a.skeleton_mesh, &tetra(base, 1.0), &TETRA);
+    let at = if bad { base + Vec3::new(0.6, 0.1, 0.0) } else { base + Vec3::new(-0.2, 0.7, 0.0) };
+    add(&mut a.skeleton_mesh, &tetra(at, 0.02), &TETRA);
+}
+
+const CASES: [(&str, Damage, Count); 7] = [
     ("normals turned away from the face", turn_normals, |r| r.inverted),
     ("triangle squashed flat", squash_triangle, |r| r.degenerate),
     ("third triangle on a bark edge", third_face, |r| r.non_manifold),
     ("triangle missing from closed bark", hole, |r| r.open_edges),
     ("part lifted off the ground", lift_off_ground, |r| r.floating),
+    ("part beside a shape instead of buried in it", bury, |r| r.floating),
     ("part lifted off its neighbour", lift_off_part, |r| r.floating),
 ];
 
@@ -140,6 +149,16 @@ pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
                 a.graph.organs.position[0] = top + Vec3::Y * lim.contact_gap_m * k;
                 tally((check(&a, lim).floating > start) == bad, format!("{id}: twig moved off its branch, bad = {bad}"));
             }
+        }
+        // A twig rooted deep in a branch, right where a smaller branch starts inside it, is attached.
+        let far = Vec3::new(50.0, 0.0, 0.0);
+        for (bad, at) in [(false, Vec3::new(-0.2, 0.7, 0.0)), (true, Vec3::new(0.6, 0.1, 0.0))] {
+            let mut a = whole.clone();
+            add(&mut a.skeleton_mesh, &tetra(far, 1.0), &TETRA);
+            add(&mut a.skeleton_mesh, &tetra(far + Vec3::new(-0.2, 0.71, 0.0), 0.1), &TETRA);
+            a.graph.organs.position = vec![far + at];
+            let found = !crate::geometry::detached_organs(&a, lim.contact_gap_m).is_empty();
+            tally(found == bad, format!("{id}: twig rooted beside a branch start, bad = {bad}"));
         }
         let files = std::collections::BTreeMap::from([(id.into(), recipe.to_toml()?.into_bytes())]);
         let mut changed = files.clone();

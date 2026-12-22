@@ -163,6 +163,15 @@ pub fn floating(m: &MeshData, tol: f32, anchored: impl Fn(&Tri) -> bool) -> Vec<
                         found
                     })
                 });
+                // Buried in something else: hidden, so not floating.
+                if hit.is_none() {
+                    let outside = |j: usize| root[j] != *g;
+                    let p = all[members[0]][0];
+                    if bvh.inside(&all, p, outside) {
+                        let (near, _, _) = bvh.nearest_of(&all, p, outside)?;
+                        hit = Some((*g, root[near]));
+                    }
+                }
                 hit
             })
             .collect();
@@ -220,10 +229,8 @@ pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
         .position
         .par_iter()
         .filter_map(|&p| {
-            let (i, q, d) = bvh.nearest(&bark, p)?;
-            let t = &bark[i];
-            let inside = (t[1] - t[0]).cross(t[2] - t[0]).dot(p - q) <= 0.0;
-            (d > tol && !inside).then_some((p, d))
+            let (_, _, d) = bvh.nearest(&bark, p)?;
+            (d > tol && !bvh.inside(&bark, p, |_| true)).then_some((p, d))
         })
         .collect();
     out.sort_by(|a, b| b.1.total_cmp(&a.1));

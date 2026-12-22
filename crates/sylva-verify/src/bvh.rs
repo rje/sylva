@@ -76,8 +76,34 @@ impl Bvh {
         false
     }
 
+    /// Whether `p` lies inside the closed shapes made of the triangles that `keep` accepts.
+    ///
+    /// Counts surfaces crossed on the way out, entering as -1 and leaving as +1, so shapes may overlap.
+    /// Two of three directions must agree, because a ray can pass exactly through an edge.
+    pub fn inside(&self, tris: &[Tri], p: Vec3, keep: impl Fn(usize) -> bool) -> bool {
+        let Some(root) = self.nodes.first() else { return false };
+        let votes = [Vec3::X, Vec3::Y, Vec3::Z].into_iter().filter(|&dir| {
+            let far = p + dir * ((root.hi - p).dot(dir).max(0.0) + 1.0);
+            let mut count = 0;
+            self.any(p, far, |i| {
+                if keep(i) && crosses(p, far, &tris[i]) {
+                    let t = &tris[i];
+                    count += if (t[1] - t[0]).cross(t[2] - t[0]).dot(dir) > 0.0 { 1 } else { -1 };
+                }
+                false
+            });
+            count > 0
+        });
+        votes.count() >= 2
+    }
+
     /// Nearest triangle to `p`: its index, the closest point and the distance.
     pub fn nearest(&self, tris: &[Tri], p: Vec3) -> Option<(usize, Vec3, f32)> {
+        self.nearest_of(tris, p, |_| true)
+    }
+
+    /// Like `nearest`, among the triangles that `keep` accepts.
+    pub fn nearest_of(&self, tris: &[Tri], p: Vec3, keep: impl Fn(usize) -> bool) -> Option<(usize, Vec3, f32)> {
         let mut best: Option<(usize, Vec3, f32)> = None;
         let gap = |n: &Node| (n.lo - p).max(p - n.hi).max(Vec3::ZERO).length();
         let mut stack = if self.nodes.is_empty() { vec![] } else { vec![0u32] };
@@ -93,6 +119,9 @@ impl Bvh {
                 continue;
             }
             for &i in &self.order[n.link as usize..(n.link + n.count) as usize] {
+                if !keep(i as usize) {
+                    continue;
+                }
                 let q = closest_on_triangle(p, &tris[i as usize]);
                 let d = q.distance(p);
                 if best.is_none_or(|b| d < b.2) {
@@ -141,7 +170,7 @@ fn crosses(p: Vec3, q: Vec3, t: &Tri) -> bool {
     let (d, e1, e2) = (q - p, t[1] - t[0], t[2] - t[0]);
     let h = d.cross(e2);
     let det = e1.dot(h);
-    if det.abs() < 1e-14 {
+    if det.abs() < 1e-20 {
         return false;
     }
     let s = p - t[0];
