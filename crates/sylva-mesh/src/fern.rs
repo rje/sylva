@@ -1,0 +1,231 @@
+//! Tufted ferns: once-divided fronds of mixed ages around a short crown.
+
+use crate::families::add_tube;
+use crate::parts::{Plant, Row, along, arch, lamina, withered};
+use glam::{Quat, Vec3};
+use rayon::prelude::*;
+use std::f32::consts::TAU;
+use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
+
+const GOLDEN: f32 = 2.399_963;
+
+/// How one generation of fronds stands.
+struct Stage {
+    name: &'static str,
+    rise: f32,
+    bend: f32,
+    late: f32,
+    /// Share of the clump's fronds.
+    share: f32,
+    size: (f32, f32),
+    wither: f32,
+    bright: f32,
+    sori: bool,
+}
+
+pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+    let mut plant = Plant::new(recipe, seed, age);
+    let mut rng = plant.lineage.rng(0xFE27);
+    let leaf = recipe.foliage.color_for_season(season);
+    let brown = Vec3::from_array(recipe.bark.base_color);
+    let length = recipe.growth.height * 1.02 * (0.35 + 0.65 * age);
+    let spring = season == Season::Spring;
+    #[rustfmt::skip]
+    let stages = [
+        Stage { name: "FrondYoung",  rise: 1.42, bend: 1.15, late: 2.6, share: 0.15, size: (0.86, 1.02), wither: 0.0, bright: if spring { 1.35 } else { 1.14 }, sori: false },
+        Stage { name: "FrondPrime",  rise: 1.24, bend: 1.60, late: 1.9, share: 0.20, size: (0.92, 1.08), wither: 0.0, bright: 1.0, sori: true },
+        Stage { name: "FrondPrime",  rise: 1.06, bend: 1.75, late: 1.5, share: 0.21, size: (0.88, 1.06), wither: 0.0, bright: 0.94, sori: true },
+        Stage { name: "FrondArched", rise: 0.86, bend: 1.50, late: 1.2, share: 0.20, size: (0.80, 1.02), wither: 0.0, bright: 0.86, sori: false },
+        Stage { name: "FrondOld",    rise: 0.62, bend: 1.10, late: 1.1, share: 0.13, size: (0.72, 0.95), wither: 0.28, bright: 0.74, sori: false },
+        Stage { name: "FrondDead",   rise: 0.34, bend: 0.85, late: 0.9, share: 0.11, size: (0.55, 0.85), wither: 1.0, bright: 0.8, sori: false },
+    ];
+    let count = rng.range(77.0, 99.0) * (0.3 + 0.7 * age);
+    let crown = recipe.growth.trunk_radius * (0.5 + 0.5 * age);
+    let mut placed = 0usize;
+    let kinds = if draft { 1 } else { 3 };
+    let built: Vec<_> = (0..stages.len() * kinds)
+        .into_par_iter()
+        .map(|i| frond(&stages[i / kinds], length, leaf, brown, draft, &mut plant.lineage.child(i as u32, 0xF20D).rng(1)))
+        .collect();
+    let mut fronds = built.into_iter();
+    for s in &stages {
+        let parts: Vec<_> = fronds.by_ref().take(kinds).map(|(stem, blade, spores)| plant.part(s.name, stem, blade, spores)).collect();
+        for k in 0..(count * s.share).round() as usize {
+            let az = placed as f32 * GOLDEN + rng.range(-0.25, 0.25);
+            // Young fronds rise from the middle of the crown, old ones from its edge.
+            let out = crown * ((0.25 + 0.75 * (1.0 - s.rise / 1.5)) * rng.range(0.8, 1.2)).min(0.92);
+            let at = Vec3::new(az.sin() * out, 0.028 - 0.012 * s.wither, az.cos() * out);
+            let turn = Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.17, 0.15) * (1.0 - 0.8 * s.wither)) * Quat::from_rotation_y(rng.range(-0.3, 0.3)) * Quat::from_rotation_z(rng.range(-0.30, 0.30));
+            plant.place(parts[k % parts.len()], at, turn, rng.range(s.size.0, s.size.1), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
+            placed += 1;
+        }
+    }
+    if spring {
+        let mut r = plant.lineage.child(7, 0xF1DD).rng(1);
+        let part = crozier(length, leaf, brown, &mut r);
+        let part = plant.part("Crozier", part.0, part.1, MeshData::default());
+        for k in 0..9 {
+            let az = k as f32 * GOLDEN;
+            let at = Vec3::new(az.sin(), 0.0, az.cos()) * (crown * rng.range(0.1, 0.4)) + Vec3::Y * 0.02;
+            plant.place(part, at, Quat::from_rotation_y(az + rng.range(-0.5, 0.5)), rng.range(0.55, 1.1), 0.0, 0.0);
+        }
+    }
+    // The crown: a stub of rootstock wrapped in old stalk bases.
+    add_tube(&mut plant.body, &[Vec3::Y * -0.05, Vec3::ZERO, Vec3::Y * 0.03, Vec3::Y * 0.05], &[crown * 0.7, crown * 1.05, crown * 0.95, crown * 0.4], brown * 0.5, brown * 0.8, 14, 0, true);
+    plant.finish(crown)
+}
+
+/// A frond lying in the YZ plane, stalk at the origin. Returns stalk, blade and spore cases.
+fn frond(s: &Stage, len: f32, leaf: Vec3, brown: Vec3, draft: bool, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
+    let (mut stem, mut blade, mut spores) = (MeshData::default(), MeshData::default(), MeshData::default());
+    let mut pts = arch(s.rise, s.bend * rng.range(0.72, 1.25), s.late * rng.range(0.85, 1.2), len, 18);
+    let sway = rng.range(-0.15, 0.15) * len;
+    for (i, p) in pts.iter_mut().enumerate() {
+        let t = i as f32 / 18.0;
+        p.x = sway * t * t;
+        p.y = p.y.max(-0.012 + 0.02 * t);
+    }
+    let stalk = rng.range(0.20, 0.25);
+    let radius = |t: f32| 0.0018 * (1.0 - 0.8 * t) * (1.0 + 0.8 * (1.0 - t / 0.06).max(0.0));
+    let radii: Vec<f32> = (0..=18).map(|i| radius(i as f32 / 18.0)).collect();
+    let straw = withered(leaf, 0.55 + 0.45 * s.wither);
+    add_tube(&mut stem, &pts, &radii, brown.lerp(straw, 0.35), straw * 1.1, 6, 0, true);
+    let frame = |t: f32| {
+        let (_, along) = along(&pts, t);
+        // On the drawn stalk, which cuts the corners of the ideal curve.
+        let u = t * 18.0;
+        let i = (u as usize).min(17);
+        (pts[i].lerp(pts[i + 1], u - i as f32), along, along.cross(Vec3::X).normalize_or(Vec3::Y))
+    };
+    // Papery scales clothe the stalk and thin out along the midrib.
+    for k in 0..if draft { 0 } else { 70 } {
+        let t = (k as f32 / 70.0).powf(1.6) * 0.8;
+        let (p, d, up) = frame(t);
+        let a = k as f32 * GOLDEN;
+        let out = Vec3::X * a.cos() + up * a.sin();
+        let side = d.cross(out);
+        let l = rng.range(0.004, 0.009) * (1.0 - 0.5 * t);
+        let base = p + out * (radius(t) * 0.7);
+        let rows = [Row { at: base, side, up: out, left: l * 0.16, right: l * 0.16 }, Row { at: base + (d * 0.8 + out * 0.5) * l, side, up: out, left: 0.0, right: 0.0 }];
+        let c = Vec3::new(0.30, 0.16, 0.06) * rng.range(0.7, 1.3);
+        lamina(&mut stem, &rows, 0.0, 0, |_, _| c, |_| t * 0.4);
+    }
+
+    let widest = len * rng.range(0.068, 0.084);
+    let green = withered(leaf * s.bright, s.wither);
+    let (mut t, mut k) = (stalk, 0usize);
+    while t < 0.995 {
+        let u = (t - stalk) / (1.0 - stalk);
+        // Shorter toward the stalk, then tapering evenly to the tip.
+        let near = (u / 0.22).min(1.0);
+        let size = (0.55 + 0.45 * near * (2.0 - near)) * (1.0 - u.powf(2.3)).max(0.0) + 0.05;
+        let sgn = if k % 2 == 0 { 1.0 } else { -1.0 };
+        k += 1;
+        let (p, d, up) = frame(t);
+        let lean = 0.10 + 0.62 * u.powi(3) + rng.range(-0.05, 0.05);
+        let curl = s.wither * rng.range(0.3, 1.3);
+        let out = Vec3::X * sgn;
+        let dir = (out * lean.cos() + d * lean.sin() + up * rng.range(-0.05, 0.12)).normalize();
+        // The blade is twisted a little so that it faces the light.
+        let up = (up + d * -0.22 + out * rng.range(-0.08, 0.08)).normalize();
+        let tipward = dir.cross(up).normalize() * sgn;
+        let tipward = if tipward.dot(d) < 0.0 { -tipward } else { tipward };
+        let l = widest * size * rng.range(0.94, 1.05);
+        let half = (0.0047 * size.powf(0.4)).min(l * 0.2);
+        let teeth = if draft { 6 } else { ((l / 0.0052) as usize).clamp(7, 14) };
+        let mut rows = vec![Row { at: p, side: tipward, up, left: half * 0.12, right: half * 0.12 }];
+        for i in 1..=teeth {
+            let v = i as f32 / teeth as f32;
+            let body = half * (1.0 - v.powf(2.2)).max(0.0).powf(0.8) * if i % 2 == 0 { 0.86 } else { 1.06 };
+            // The thumb-like lobe at the base points toward the frond's tip.
+            let thumb = (1.0 - ((v - 0.07) / 0.09).abs()).max(0.0) * half * 0.85 * size.min(1.0);
+            let sag = up * (-l * (0.10 + curl * 0.7) * v * v) + tipward * (l * 0.05 * v * v);
+            let done = i == teeth;
+            rows.push(Row { at: p + dir * (l * v) + sag, side: tipward, up, left: if done { 0.0 } else { body }, right: if done { 0.0 } else { body + thumb } });
+        }
+        let shade = rng.range(0.88, 1.12);
+        let scorched = if rng.chance(0.05) { rng.range(0.4, 0.9) } else { 0.0 };
+        let c = |v: f32, e: f32| {
+            let c = green * shade * (0.86 + 0.18 * v + 0.05 * e.abs());
+            withered(c, scorched * v * v)
+        };
+        lamina(&mut blade, &rows, if s.wither > 0.9 { 0.8 } else { 0.10 }, 1, c, |v| t * 0.6 + 0.12 * v);
+        if s.sori && !draft && u > 0.45 && size > 0.12 {
+            let dots = (l / 0.0055) as usize;
+            for i in 1..dots {
+                let v = 0.12 + 0.74 * i as f32 / dots as f32;
+                let (q, row) = (v * teeth as f32, (v * teeth as f32) as usize);
+                let at = rows[row].at.lerp(rows[(row + 1).min(teeth)].at, q.fract());
+                for side in [-1.0, 1.0] {
+                    let x = half * 0.42 * (1.0 - v.powf(2.2)).powf(0.8);
+                    spore_case(&mut spores, at + tipward * (x * side) + up * (x * 0.10), -up, dir, 0.00095 * rng.range(0.8, 1.15), rng);
+                }
+            }
+        }
+        t += (0.0062 * size.powf(0.45)).max(0.0022) / len;
+    }
+    (stem, blade, spores)
+}
+
+fn spore_case(m: &mut MeshData, at: Vec3, out: Vec3, x: Vec3, r: f32, rng: &mut LineageRng) {
+    let z = out.cross(x);
+    let v0 = m.positions.len();
+    let i0 = m.indices.len();
+    let c = Vec3::new(0.34, 0.15, 0.045) * rng.range(0.7, 1.25);
+    for k in 0..6 {
+        let a = k as f32 * TAU / 5.0;
+        let p = if k == 5 { at + out * (r * 0.9) } else { at + (x * a.cos() + z * a.sin()) * r + out * 0.00008 };
+        m.positions.push(p);
+        m.normals.push(Vec3::ZERO);
+        m.uvs.push(glam::Vec2::new(0.5 + 0.5 * a.cos(), 0.5 + 0.5 * a.sin()));
+        m.colors.push(c);
+        m.wind_weights.push(0.4);
+        m.mat_ids.push(2);
+    }
+    for k in 0..5u32 {
+        let v = v0 as u32;
+        m.indices.extend([v + (k + 1) % 5, v + k, v + 5]);
+    }
+    smooth_normals_facing(m, v0, i0, out);
+}
+
+fn smooth_normals_facing(m: &mut MeshData, v0: usize, i0: usize, out: Vec3) {
+    let t = [0, 1, 2].map(|j| m.positions[m.indices[i0 + j] as usize]);
+    if (t[1] - t[0]).cross(t[2] - t[0]).dot(out) < 0.0 {
+        for t in m.indices[i0..].as_chunks_mut::<3>().0 {
+            t.swap(0, 1);
+        }
+    }
+    crate::parts::smooth_normals(m, v0, i0);
+}
+
+/// A frond still rolled up, clothed in golden scales.
+fn crozier(len: f32, leaf: Vec3, brown: Vec3, rng: &mut LineageRng) -> (MeshData, MeshData) {
+    let (mut stem, mut blade) = (MeshData::default(), MeshData::default());
+    let h = len * 0.30;
+    let r0 = 0.030;
+    let mut pts: Vec<Vec3> = (0..10).map(|i| Vec3::Y * (h * i as f32 / 10.0)).collect();
+    for i in 0..=34 {
+        let u = i as f32 / 34.0;
+        let (a, r) = (u * TAU * 1.6, r0 * (1.0 - 0.80 * u));
+        let c = Vec3::new(0.0, h, r0 - 0.35 * (r0 - r));
+        pts.push(c + Vec3::new(0.0, a.sin() * r, -a.cos() * r));
+    }
+    let n = pts.len();
+    let radii: Vec<f32> = (0..n).map(|i| 0.0042 * (1.0 - 0.68 * i as f32 / n as f32)).collect();
+    add_tube(&mut stem, &pts, &radii, brown, leaf.lerp(brown, 0.4) * 1.2, 7, 0, true);
+    for k in 0..260 {
+        let t = 0.02 + 0.96 * k as f32 / 260.0;
+        let (p, d) = along(&pts, t);
+        let a = k as f32 * GOLDEN;
+        let y = d.cross(Vec3::X).normalize_or(Vec3::Y);
+        let out = Vec3::X * a.cos() + y * a.sin();
+        let l = rng.range(0.004, 0.009);
+        let side = d.cross(out);
+        let base = p + out * (0.0032 * (1.0 - 0.6 * t));
+        let rows = [Row { at: base, side, up: out, left: l * 0.14, right: l * 0.14 }, Row { at: base + (d * 0.7 + out * 0.7) * l, side, up: out, left: 0.0, right: 0.0 }];
+        let c = Vec3::new(0.46, 0.27, 0.09) * rng.range(0.7, 1.25);
+        lamina(&mut blade, &rows, 0.0, 1, |_, _| c, |_| 0.05);
+    }
+    (stem, blade)
+}

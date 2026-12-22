@@ -1,6 +1,11 @@
 pub mod bark_mesh;
 pub mod cards;
 pub mod collar_sdf;
+mod cactus;
+mod fern;
+mod grass;
+mod mushroom;
+mod parts;
 pub mod families;
 pub mod impostor;
 pub mod leaf_mesh;
@@ -427,7 +432,10 @@ mod tests {
                 leaf_albedo: img.clone(),
                 leaf_normal: img.clone(),
                 leaf_orm: img.clone(),
-                leaf_sss: img,
+                leaf_sss: img.clone(),
+                accent_albedo: img.clone(),
+                accent_normal: img.clone(),
+                accent_orm: img,
             },
             bark_tint: Vec3::ONE,
             bark_upper_tint: Vec3::ONE,
@@ -489,6 +497,27 @@ mod tests {
         }
     }
 
+    /// The light formula for averaged normals against brute force: a cap of directions, from one to all of them.
+    #[test]
+    fn averaged_normals_catch_the_right_sunlight() {
+        for cap in [1.0f32, 0.6, 0.0, -0.5, -1.0] {
+            for tilt in [0.0f32, 0.7, 1.4, 2.1, 3.1] {
+                let sun = Vec3::new(tilt.sin(), tilt.cos(), 0.0);
+                let n = 20_000;
+                let (mut mean, mut light) = (Vec3::ZERO, 0.0f32);
+                for i in 0..n {
+                    let y = cap + (1.0 - cap) * (i as f32 + 0.5) / n as f32;
+                    let (s, c) = (i as f32 * 2.399_963).sin_cos();
+                    let d = Vec3::new(c * (1.0 - y * y).max(0.0).sqrt(), y, s * (1.0 - y * y).max(0.0).sqrt());
+                    mean += d / n as f32;
+                    light += d.dot(sun).max(0.0) / n as f32;
+                }
+                let got = cards::mean_sun(mean, sun);
+                assert!((got - light).abs() < 0.07, "cap {cap}, sun {tilt}: {got} instead of {light}");
+            }
+        }
+    }
+
     #[test]
     fn impostor_normal_os_preserves_minus_z_hemisphere() {
         use glam::{Vec2, Vec3};
@@ -536,7 +565,10 @@ mod tests {
                 leaf_albedo: img.clone(),
                 leaf_normal: img.clone(),
                 leaf_orm: img.clone(),
-                leaf_sss: img,
+                leaf_sss: img.clone(),
+                accent_albedo: img.clone(),
+                accent_normal: img.clone(),
+                accent_orm: img,
             },
             bark_tint: Vec3::ONE,
             bark_upper_tint: Vec3::ONE,
@@ -551,17 +583,18 @@ mod tests {
         let lods = lod::build_lod_set(&asset);
         let nos = lods.impostor_normal_os.expect("impostor_normal_os baked");
         let mut min_z = 1.0f32;
+        let mut full = 0;
         for px in nos.data.as_chunks::<4>().0 {
             let nx = px[0] as f32 / 127.5 - 1.0;
             let ny = px[1] as f32 / 127.5 - 1.0;
             let nz = px[2] as f32 / 127.5 - 1.0;
             min_z = min_z.min(nz);
             let len = (nx * nx + ny * ny + nz * nz).sqrt();
-            assert!(
-                (0.96..=1.04).contains(&len),
-                "non-unit object-space normal length: {len}"
-            );
+            // An average of directions: shorter where they disagree, never longer than one of them.
+            assert!(len <= 1.02, "object-space normal longer than a direction: {len}");
+            full += usize::from(len > 0.96);
         }
+        assert!(full * 2 > nos.data.len() / 4, "only {full} texels hold a full direction on a smooth trunk");
         assert!(
             min_z < -0.5,
             "impostor_normal_os lost -Z hemisphere: min_z={min_z}"

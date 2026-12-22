@@ -8,10 +8,10 @@ variant = "meadow"                # solver species sub-variant
 default_seed = 6011               # deterministic default RNG seed
 
 [growth]
-height = 0.58                     # target height (m)
-crown_radius = 0.48               # target horizontal crown/footprint radius (m)
+height = 0.90                     # target height (m)
+crown_radius = 0.085               # target horizontal crown/footprint radius (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.01               # base trunk/stem radius (m)
+trunk_radius = 0.0013               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
 [bark]
@@ -24,8 +24,8 @@ roughness = 0.55                  # PBR roughness [0.2..1.0]
 [foliage]
 leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.35                # individual leaf/blade length (m)
-leaf_width = 0.02                 # individual leaf/blade width (m)
+leaf_length = 0.24                # individual leaf/blade length (m)
+leaf_width = 0.0055                 # individual leaf/blade width (m)
 twig_length = 0.4                 # prototype twig length (m)
 summer_color = [0.15, 0.33, 0.06] # summer albedo linear RGB [0..1]
 spring_color = [0.26, 0.46, 0.08] # spring flush linear RGB [0..1]

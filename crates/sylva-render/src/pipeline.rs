@@ -151,6 +151,7 @@ pub struct GpuAsset {
     protos: Vec<GpuProto>,
     bark_bind: wgpu::BindGroup,
     foliage_bind: wgpu::BindGroup,
+    accent_bind: wgpu::BindGroup,
     bark_tint: Vec3,
     leaf_tint: Vec3,
     sss_color: Vec3,
@@ -159,6 +160,7 @@ pub struct GpuAsset {
     bounds_min: Vec3,
     bounds_max: Vec3,
     mannequin_inst: wgpu::Buffer,
+    mannequin_pos: Vec3,
     use_scale_rod: bool,
     crown: Option<sylva_core::CrownField>,
     /// Bark, foliage and accent parts of each discrete LOD.
@@ -824,6 +826,10 @@ impl SylvaRenderer {
         }
         let bark_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&asset.textures.bark_albedo, &asset.textures.bark_normal, &asset.textures.bark_orm, &white_sss]);
         let foliage_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&asset.textures.leaf_albedo, &asset.textures.leaf_normal, &asset.textures.leaf_orm, &asset.textures.leaf_sss]);
+        let t = &asset.textures;
+        let mut white = ImageBuf::new(1, 1);
+        white.set_rgba(0, 0, 255, 255, 255, 255);
+        let accent_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&t.accent_albedo, &t.accent_normal, &t.accent_orm, &white]);
 
         // Honest real-world metric scale:
         // - `h >= 0.70m`: true 1.0x 1.8m human mannequin placed cleanly inside BOTH TL & TR frames.
@@ -867,18 +873,24 @@ impl SylvaRenderer {
             {
                 card_bind = Some(upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [a, n, o, t]));
             }
-            if let (Some(a), Some(n), Some(d), Some(o), Some(t)) = (
+            if let (Some(a), Some(n), Some(d), Some(o), Some(t), Some(sun)) = (
                 &set.impostor_atlas,
                 &set.impostor_normal_os,
                 &set.impostor_depth,
                 &set.impostor_orm,
                 &set.impostor_sss,
+                &set.impostor_sun,
             ) {
                 let mut nd = n.clone();
                 for (dst, src) in nd.data.as_chunks_mut::<4>().0.iter_mut().zip(d.data.as_chunks::<4>().0) {
                     dst[3] = src[0];
                 }
-                let bg = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [a, &nd, o, t]);
+                // Impostors are never metal: the free channel carries light transmission.
+                let mut o = o.clone();
+                for (dst, src) in o.data.as_chunks_mut::<4>().0.iter_mut().zip(t.data.as_chunks::<4>().0) {
+                    dst[2] = src[0];
+                }
+                let bg = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [a, &nd, &o, sun]);
                 let c = set.impostor_meta.center_m;
                 impostor = Some((bg, [c[0], c[1], c[2], set.impostor_meta.radius_m]));
             }
@@ -896,6 +908,7 @@ impl SylvaRenderer {
             protos,
             bark_bind,
             foliage_bind,
+            accent_bind,
             bark_tint: asset.bark_tint,
             leaf_tint: asset.leaf_tint,
             sss_color: asset.leaf_sss_tint,
@@ -904,6 +917,7 @@ impl SylvaRenderer {
             bounds_min: asset.graph.bounds_min,
             bounds_max: asset.graph.bounds_max,
             mannequin_inst,
+            mannequin_pos: m_pos,
             use_scale_rod,
         }
     }
@@ -927,16 +941,20 @@ impl SylvaRenderer {
         let el = settings.sun_elevation_deg.to_radians();
         let sun_dir = Vec3::new(el.cos() * az.sin(), el.sin(), el.cos() * az.cos()).normalize();
 
-        // Adaptive tight orthographic shadow frustum so close-ups have razor-sharp shadows!
+        // The shadow map fits what casts shadows, whether that is an oak or a 6 cm succulent: a map wider or
+        // deeper than the plant needs a bias as big as the leaves, and their shadows vanish.
+        let mid = (gpu.bounds_min + gpu.bounds_max) * 0.5;
+        let mut full_ext = (gpu.bounds_max - gpu.bounds_min).length() * 0.53 + 0.01;
+        if settings.show_mannequin {
+            let half = if gpu.use_scale_rod { 0.28 } else { 0.95 };
+            full_ext = full_ext.max((gpu.mannequin_pos + Vec3::Y * half - mid).length() + half);
+        }
         let view_dist = (cam.eye - cam.target).length();
-        let full_ext = ((gpu.bounds_max - gpu.bounds_min).length() * 0.72).max(5.5);
-        let (scenter, ext) = if view_dist < full_ext * 0.65 {
-            (cam.target, (view_dist * 1.65).clamp(2.2, full_ext))
-        } else {
-            ((gpu.bounds_min + gpu.bounds_max) * 0.5, full_ext)
-        };
-        let lview = look_at_rh(scenter + sun_dir * (ext * 2.2 + 12.0), scenter, Vec3::Y);
-        let lproj = orthographic_rh(-ext, ext, -ext, ext, 0.5, ext * 5.0 + 24.0);
+        let (scenter, ext) = if view_dist * 1.65 < full_ext { (cam.target, view_dist * 1.65) } else { (mid, full_ext) };
+        // Deep enough for every caster, wherever the map is centred.
+        let deep = full_ext * 2.1;
+        let lview = look_at_rh(scenter + sun_dir * deep, scenter, Vec3::Y);
+        let lproj = orthographic_rh(-ext, ext, -ext, ext, 0.0, deep * 2.0);
         let light_vp = lproj * lview;
 
         let diag_f = settings.diag_mode as u32 as f32;
@@ -952,7 +970,7 @@ impl SylvaRenderer {
         let imp = gpu.impostor.as_ref().map_or([0.0, 0.0, 0.0, 1.0], |i| i.1);
         let iso = if settings.isolate { 1.0 } else { 0.0 };
         let write_g = |buf: &wgpu::Buffer, is_fol: f32, is_gnd: f32, is_acc: f32| {
-            let ref_col = if is_fol > 0.5 { gpu.leaf_tint } else { gpu.bark_tint };
+            let ref_col = if is_acc > 0.5 { Vec3::splat(sylva_core::ACCENT_REF) } else if is_fol > 0.5 { gpu.leaf_tint } else { gpu.bark_tint };
             let g = GlobalsUniform {
                 view_proj: view_proj.to_cols_array_2d(),
                 light_view_proj: light_vp.to_cols_array_2d(),
@@ -981,7 +999,7 @@ impl SylvaRenderer {
             sss_color: [gpu.sss_color.x, gpu.sss_color.y, gpu.sss_color.z, 0.0],
             flags: [0.0, 0.0, 0.72, 0.72],
             diag: [0.0, 1.0, 0.0, 0.0],
-            bark_base: [gpu.bark_tint.x, gpu.bark_tint.y, gpu.bark_tint.z, 1.0],
+            bark_base: [1.0; 4],
             crown_c: [0.0; 4],
             crown_h: [0.0; 4],
             imp,
@@ -1107,7 +1125,7 @@ impl SylvaRenderer {
                         }
                     }
                     rp.set_bind_group(0, &self.globals_bg_accent, &[]);
-                    rp.set_bind_group(1, &self.white_bind, &[]);
+                    rp.set_bind_group(1, &gpu.accent_bind, &[]);
                     for (_, _, acc, ibuf, cnt) in &gpu.protos {
                         if let Some(m) = acc {
                             draw_mesh(&mut rp, m, ibuf, *cnt);
@@ -1118,7 +1136,7 @@ impl SylvaRenderer {
                     let [bark, fol, acc] = &gpu.lods[i];
                     draw_mesh(&mut rp, bark, &gpu.identity_inst, 1);
                     rp.set_bind_group(0, &self.globals_bg_accent, &[]);
-                    rp.set_bind_group(1, &self.white_bind, &[]);
+                    rp.set_bind_group(1, &gpu.accent_bind, &[]);
                     draw_mesh(&mut rp, acc, &gpu.identity_inst, 1);
                     if !settings.hide_foliage {
                         rp.set_pipeline(&self.main_pipe_foliage);
@@ -1199,19 +1217,27 @@ impl SylvaRenderer {
         if ss == 1 {
             return Ok(hi);
         }
+        // Light adds up in linear units. Averaging the encoded bytes instead would darken fine, contrasty foliage.
+        let to_linear: Vec<f32> = (0..256).map(|v| srgb_to_linear(v as f32 / 255.0)).collect();
         let src = hi.as_raw();
         let mut out = RgbaImage::new(width, height);
-        let n = ss * ss;
         for (i, px) in out.pixels_mut().enumerate() {
             let (x, y) = (i as u32 % width * ss, i as u32 / width * ss);
-            let mut sum = [0u32; 4];
+            let (mut light, mut alpha) = ([0.0f32; 3], 0.0f32);
             for sy in 0..ss {
                 let row = (((y + sy) * hw + x) * 4) as usize;
-                for (c, v) in src[row..row + (ss * 4) as usize].iter().enumerate() {
-                    sum[c % 4] += *v as u32;
+                for p in src[row..row + (ss * 4) as usize].as_chunks::<4>().0 {
+                    let a = p[3] as f32 / 255.0;
+                    alpha += a;
+                    for c in 0..3 {
+                        light[c] += to_linear[p[c] as usize] * a;
+                    }
                 }
             }
-            px.0 = sum.map(|v| ((v + n / 2) / n) as u8);
+            // The mean colour of what is covered, then encoded and weighted by coverage again.
+            let cover = alpha / (ss * ss) as f32;
+            let [r, g, b] = light.map(|v| (linear_to_srgb(v / alpha.max(1e-6)) * cover * 255.0).round() as u8);
+            px.0 = [r, g, b, (cover * 255.0).round() as u8];
         }
         Ok(out)
     }
@@ -1367,6 +1393,14 @@ fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
         ib,
         index_count: if mesh.indices.is_empty() { 0 } else { mesh.indices.len() as u32 },
     }
+}
+
+fn srgb_to_linear(v: f32) -> f32 {
+    if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+}
+
+fn linear_to_srgb(v: f32) -> f32 {
+    if v <= 0.003_130_8 { v * 12.92 } else { 1.055 * v.powf(1.0 / 2.4) - 0.055 }
 }
 
 fn upload_material_bg(

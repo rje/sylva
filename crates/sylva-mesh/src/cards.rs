@@ -7,7 +7,7 @@
 //! Nothing here looks at species names: cluster counts come from the triangle budget, plane counts
 //! from measured leaf planarity, and card size from measured projected coverage.
 
-use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView};
+use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView};
 use glam::{Mat3, Mat4, Vec2, Vec3};
 use rayon::prelude::*;
 use sylva_core::{GeneratedAsset, ImageBuf, LodLevel, MeshData, PrototypeMesh, SpeciesRecipe};
@@ -50,6 +50,9 @@ pub struct SourceTextures {
     pub leaf_n: MipTex,
     pub leaf_o: MipTex,
     pub leaf_s: MipTex,
+    accent_a: MipTex,
+    accent_n: MipTex,
+    accent_o: MipTex,
 }
 
 impl SourceTextures {
@@ -63,6 +66,9 @@ impl SourceTextures {
             leaf_n: MipTex::new(&t.leaf_normal),
             leaf_o: MipTex::new(&t.leaf_orm),
             leaf_s: MipTex::new(&t.leaf_sss),
+            accent_a: MipTex::new(&t.accent_albedo),
+            accent_n: MipTex::new(&t.accent_normal),
+            accent_o: MipTex::new(&t.accent_orm),
         }
     }
 
@@ -98,12 +104,12 @@ impl SourceTextures {
 
     pub fn accent(&self) -> BakeMaterial<'_> {
         BakeMaterial {
-            albedo: None,
-            normal: None,
-            orm: None,
+            albedo: Some(&self.accent_a),
+            normal: Some(&self.accent_n),
+            orm: Some(&self.accent_o),
             sss: None,
-            tint_ref: Vec3::ONE,
-            tint_range: (0.0, 1.0),
+            tint_ref: Vec3::splat(sylva_core::ACCENT_REF),
+            tint_range: (0.0, 4.0),
             alpha_cut: 0.0,
             is_foliage: false,
             two_sided: true,
@@ -584,8 +590,9 @@ pub fn bake_card_atlas(asset: &GeneratedAsset, src: &SourceTextures, counts: [us
                 albedo.data[i] = linear_to_srgb_u8(c.x);
                 albedo.data[i + 1] = linear_to_srgb_u8(c.y);
                 albedo.data[i + 2] = linear_to_srgb_u8(c.z);
-                let nn = pack_normal_u8(Vec3::new(p.normal.dot(r), p.normal.dot(u), p.normal.dot(n).max(0.05)));
-                normal.data[i..i + 3].copy_from_slice(&nn);
+                // The plain average of the leaves under the texel, not made unit length (see `mean_sun`).
+                let nn = Vec3::new(p.normal.dot(r), p.normal.dot(u), p.normal.dot(n).max(0.05)) * p.coherence * 0.5 + 0.5;
+                normal.data[i..i + 3].copy_from_slice(&[unorm_u8(nn.x), unorm_u8(nn.y), unorm_u8(nn.z)]);
                 orm.data[i] = unorm_u8(p.ao);
                 orm.data[i + 1] = unorm_u8(p.rough);
                 orm.data[i + 2] = 0;
@@ -704,10 +711,19 @@ pub(crate) fn luma(c: Vec3) -> f32 {
     c.x * 0.2126 + c.y * 0.7152 + c.z * 0.0722
 }
 
+/// Mean of max(n·sun, 0) over surfaces whose directions average to `n`. A length of 1 means they all agree,
+/// 0.5 that they fill the hemisphere around `n`, 0 that they point everywhere.
+pub(crate) fn mean_sun(n: Vec3, sun: Vec3) -> f32 {
+    let c = n.length().min(1.0);
+    let x = n.dot(sun) / n.length().max(1e-4);
+    let half = 0.25 * (1.0 + x);
+    if c > 0.5 { half + (x.max(0.0) - half) * (2.0 * c - 1.0) } else { 0.25 + (half - 0.25) * 2.0 * c }
+}
+
 /// Light reaching the eye per unit albedo: the runtime shader's sky, sun and transmission terms.
 pub(crate) fn lit_energy(n: Vec3, sun: Vec3, ao: f32, transmission: f32, lit: f32) -> f32 {
     let ndl = n.dot(sun);
-    0.22 * ao + 2.5 * ndl.max(0.0) * lit * (0.7 + 0.3 * ao) + transmission * (0.45 - 0.45 * ndl).max(0.0) * (0.12 + 0.88 * lit)
+    0.22 * ao + 2.5 * mean_sun(n, sun) * lit * (0.7 + 0.3 * ao) + transmission * (0.45 - 0.45 * ndl).max(0.0) * (0.12 + 0.88 * lit)
 }
 
 /// Mean brightness of whatever `draw` puts in front of the camera, sun-lit with real shadows.

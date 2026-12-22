@@ -60,6 +60,7 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
     recipe.bark.roughness.to_bits().hash(&mut h);
     recipe.foliage.roughness.to_bits().hash(&mut h);
     recipe.bark.base_moss.to_bits().hash(&mut h);
+    recipe.accent_roughness.to_bits().hash(&mut h);
     h.finish()
 }
 
@@ -78,6 +79,8 @@ pub fn bake_textures(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32
     let (leaf_albedo, leaf_normal, leaf_orm, leaf_sss) =
         bake_leaf_set(recipe, season, s32.wrapping_add(555), leaf_res);
 
+    let (accent_albedo, accent_normal, accent_orm) = bake_accent_set(recipe.accent_roughness, s32.wrapping_add(901), res.min(512));
+
     let set = TextureSet {
         bark_albedo,
         bark_normal,
@@ -87,6 +90,9 @@ pub fn bake_textures(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32
         leaf_normal,
         leaf_orm,
         leaf_sss,
+        accent_albedo,
+        accent_normal,
+        accent_orm,
     };
     if let Ok(mut guard) = tex_cache().lock() {
         guard.insert(key, set.clone());
@@ -379,6 +385,19 @@ fn bake_bark_set(
                     let h_val = ring * 0.36 + (weave1 + weave2) * 0.24 + fiber * 0.22 + micro * 0.08;
                     (h_val, ring, 1.0 - ring * 0.75, fiber)
                 }
+                BarkStyle::SucculentSkin => {
+                    // Wrinkles run across the stem; scars are round, sunken and ringed.
+                    let wrinkle = grad_ridged2_tile(u + chip_u * 2.0, v + chip_v * 3.0, 9, 46, 3, seed + 83);
+                    let fine = grad_fbm2_tile(u, v, 90, 120, 2, seed + 97);
+                    let (s1, _, sid) = worley2_ext_tile(u + chip_u * 3.0, v + chip_v * 3.0, 11, 13, seed + 101);
+                    let size = if sid > 0.72 { (sid - 0.72) * 0.75 } else { 0.0 };
+                    let scar = if size > 0.0 { 1.0 - smoothstep(size * 0.72, size, s1) } else { 0.0 };
+                    let lip = if size > 0.0 { (1.0 - ((s1 - size * 1.12) / (size * 0.3)).abs()).max(0.0) } else { 0.0 };
+                    let (f1, _, fid) = worley2_ext_tile(u, v, 70, 76, seed + 109);
+                    let fleck = if fid > 0.72 { 1.0 - smoothstep(0.06, 0.12 + fine * 0.14, f1) } else { 0.0 };
+                    let h_val = 0.55 + (wrinkle - 0.5) * 0.24 + (fine - 0.5) * 0.10 - scar * (0.24 + 0.2 * (chip_h - 0.5)) + lip * 0.12 + fleck * 0.05;
+                    (h_val, fleck, scar.max(lip * 0.45), chip_h)
+                }
                 BarkStyle::GreenCulm => {
                     let streak = grad_fbm2_tile(u, v, 56, 3, 3, seed + 83);
                     let h_val = 0.60 + streak * 0.26 + micro * 0.10;
@@ -474,6 +493,7 @@ fn bake_bark_set(
         BarkStyle::PalmRinged => 5.6,
         BarkStyle::GreenCulm => 1.5,
         BarkStyle::SmoothGrey => 1.4,
+        BarkStyle::SucculentSkin => 3.2,
     };
 
     let h_ref = &height;
@@ -576,7 +596,7 @@ fn bake_bark_set(
 
             let ao = match style {
                 BarkStyle::BirchLenticel => (0.48 + 0.52 * h - horizon_occ * 0.35).clamp(0.24, 1.0),
-                BarkStyle::GreenCulm => (0.80 + 0.20 * h).clamp(0.65, 1.0),
+                BarkStyle::GreenCulm | BarkStyle::SucculentSkin => (0.80 + 0.20 * h).clamp(0.65, 1.0),
                 _ => ((0.24 + 0.76 * h.powf(0.65)) * (1.0 - horizon_occ * 0.58)).clamp(0.14, 1.0),
             };
 
@@ -589,6 +609,7 @@ fn bake_bark_set(
 
             // Physically variegated matte roughness: dry furrowed bark [0.74..0.98] (kills plastic sheen on oak!)
             let rough = match style {
+                BarkStyle::SucculentSkin => (0.54 + fis * 0.36 + (0.5 - h) * 0.16 + (grunge - 0.5) * 0.12).clamp(0.45, 0.96),
                 BarkStyle::GreenCulm => (0.24 + (1.0 - h) * 0.16).clamp(0.20, 0.48),
                 BarkStyle::BirchLenticel => (0.58 + fis * 0.38 + (0.5 - h) * 0.14).clamp(0.50, 0.96),
                 _ => (0.78 + fis * 0.18 - curv.max(0.0) * 0.24 - (h - 0.55).max(0.0) * 0.14 + (grunge - 0.5) * 0.14 + moss * 0.08)
@@ -641,6 +662,17 @@ fn bake_bark_set(
                         lerp(inner_cinn[1], plate_c[1], t) * grain_mod * grunge_mod,
                         lerp(inner_cinn[2], plate_c[2], t) * grain_mod * grunge_mod,
                     )
+                }
+                BarkStyle::SucculentSkin => {
+                    // Dusty wax lies in patches; flecks are pale and scars are grey-brown cork.
+                    let shade = (0.84 + h * 0.30) * (0.80 + 0.40 * grunge);
+                    let wax = smoothstep(0.48, 0.74, grad_fbm2_tile(uf, vf, 6, 8, 3, seed + 421)) * 0.22;
+                    let skin = [bc[0] * shade, bc[1] * shade, bc[2] * shade].map(|c| lerp(c, c * 0.8 + 0.055, wax));
+                    let fleck = bc.map(|c| c * 1.35 + 0.015);
+                    // Relative to the skin, so that it stays neutral wherever the stem is tinted.
+                    let cork = bc.map(|c| c * (0.2 + 0.6 * fib));
+                    let mix = |k: usize| lerp(lerp(skin[k], fleck[k], pid * 0.4), cork[k], fis * 0.92);
+                    (mix(0), mix(1), mix(2))
                 }
                 BarkStyle::GreenCulm => {
                     let shade = (0.72 + h * 0.42) * grunge_mod;
@@ -696,7 +728,7 @@ fn bake_bark_set(
             };
 
             // Sun-bleached weathered ash-grey / silver-tan highlights strictly on convex ridge crests!
-            if !matches!(style, BarkStyle::BirchLenticel | BarkStyle::GreenCulm) {
+            if !matches!(style, BarkStyle::BirchLenticel | BarkStyle::GreenCulm | BarkStyle::SucculentSkin) {
                 let crest = smoothstep(0.03, 0.22, curv) * (1.0 - fis * 0.7);
                 if crest > 0.01 {
                     let luma = r * 0.299 + g * 0.587 + b * 0.114;
@@ -717,13 +749,13 @@ fn bake_bark_set(
             b *= cav_darken;
 
             // Clustered velvety crevice moss + pale crustose lichen colonies
-            if moss > 0.02 && style != BarkStyle::GreenCulm {
+            if moss > 0.02 && !matches!(style, BarkStyle::GreenCulm | BarkStyle::SucculentSkin) {
                 let m = moss.clamp(0.0, 0.48);
                 r = lerp(r, 0.11 * 0.7 + bc[0] * 0.3, m);
                 g = lerp(g, 0.19 * 0.75 + bc[1] * 0.25, m);
                 b = lerp(b, 0.055 * 0.75 + bc[2] * 0.25, m);
             }
-            if lichen > 0.02 && !matches!(style, BarkStyle::GreenCulm | BarkStyle::BirchLenticel) {
+            if lichen > 0.02 && !matches!(style, BarkStyle::GreenCulm | BarkStyle::BirchLenticel | BarkStyle::SucculentSkin) {
                 let l = (lichen * 0.38).clamp(0.0, 0.35);
                 r = lerp(r, 0.34, l);
                 g = lerp(g, 0.38, l);
@@ -758,6 +790,43 @@ fn bake_bark_set(
     }
 
     (albedo, normal, orm, height_img)
+}
+
+/// Grain for petals, fruit, spines and flesh: faint fibres along the part, a cellular surface and soft blotches.
+fn bake_accent_set(roughness: f32, seed: u32, res: u32) -> (ImageBuf, ImageBuf, ImageBuf) {
+    let w = res as usize;
+    let mut height = vec![0.0f32; w * w];
+    let mut tone = vec![0.0f32; w * w];
+    height.par_chunks_mut(w).zip(tone.par_chunks_mut(w)).enumerate().for_each(|(y, (h, t))| {
+        let v = 1.0 - (y as f32 + 0.5) / w as f32;
+        for x in 0..w {
+            let u = (x as f32 + 0.5) / w as f32;
+            let fibre = grad_fbm2_tile(u, v, 48, 5, 3, seed);
+            let (c1, c2, _) = worley2_ext_tile(u, v, 40, 40, seed + 7);
+            let cells = (c2 - c1).clamp(0.0, 0.6) / 0.6;
+            let blotch = grad_fbm2_tile(u, v, 5, 5, 3, seed + 13);
+            h[x] = 0.5 + (fibre - 0.5) * 0.7 + (cells - 0.4) * 0.22;
+            t[x] = (fibre - 0.5) * 0.30 + (blotch - 0.5) * 0.34 + (cells - 0.4) * 0.07;
+        }
+    });
+    let mean = tone.iter().sum::<f32>() / tone.len() as f32;
+    let mut out = [ImageBuf::new(res, res), ImageBuf::new(res, res), ImageBuf::new(res, res)];
+    let scale = 2.4 * (res as f32 / 512.0).powf(0.68);
+    for y in 0..w {
+        for x in 0..w {
+            let at = |dx: usize, dy: usize| height[(y + dy) % w * w + (x + dx) % w];
+            let (dx, dy) = ((at(1, 0) - at(w - 1, 0)) * scale, (at(0, 1) - at(0, w - 1)) * scale);
+            let inv = 1.0 / (dx * dx + dy * dy + 1.0).sqrt();
+            let (h, t) = (at(0, 0), tone[y * w + x] - mean);
+            let grey = to_u8(linear_to_srgb(sylva_core::ACCENT_REF * (1.0 + t)));
+            let (px, py) = (x as u32, y as u32);
+            out[0].set_rgba(px, py, grey, grey, grey, 255);
+            out[1].set_rgba(px, py, to_u8(-dx * inv * 0.5 + 0.5), to_u8(dy * inv * 0.5 + 0.5), to_u8(inv * 0.5 + 0.5), 255);
+            out[2].set_rgba(px, py, to_u8(0.86 + 0.14 * h.clamp(0.0, 1.0)), to_u8((roughness + t * 0.4).clamp(0.2, 0.98)), 0, 255);
+        }
+    }
+    let [albedo, normal, orm] = out;
+    (albedo, normal, orm)
 }
 
 /// Botanical leaf PBR synthesizer:

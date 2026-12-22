@@ -70,7 +70,7 @@ pub fn compute_rmf_frames(points: &[Vec3], up_hint: Vec3) -> Vec<(Vec3, Vec3, Ve
     frames
 }
 
-/// Resample branch polyline with Catmull-Rom interpolation for smooth organic curvature.
+/// Resample a branch's path along the smooth curve of `curve_at`.
 fn resample_curve(pts: &[Vec3], rads: &[f32], subdiv: usize) -> (Vec<Vec3>, Vec<f32>, Vec<f32>) {
     let (mut out_p, mut out_r, mut out_s) = (Vec::new(), Vec::new(), Vec::new());
     let mut push = |p: Vec3, r: f32| {

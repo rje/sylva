@@ -341,6 +341,9 @@ pub struct LodSet {
     pub impostor_orm: Option<ImageBuf>,
     pub impostor_orm_winter: Option<ImageBuf>,
     pub impostor_sss: Option<ImageBuf>,
+    /// Sunlight reaching each texel: `a + rgb · direction to the sun`, every channel stored as `0.5 + 0.5 * value`.
+    pub impostor_sun: Option<ImageBuf>,
+    pub impostor_sun_winter: Option<ImageBuf>,
     pub impostor_meta: ImpostorMeta,
     pub lod_card_albedo: Option<ImageBuf>,
     pub lod_card_normal: Option<ImageBuf>,

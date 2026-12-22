@@ -26,6 +26,13 @@ pub fn build_specialized(
     season: Season,
     draft: bool,
 ) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+    match (recipe.solver, recipe.variant.as_deref()) {
+        (GrowthSolver::Fern, Some("rosette")) => return crate::fern::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Succulent, Some("saguaro")) => return crate::cactus::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Fungi, Some("amanita")) => return crate::mushroom::build(recipe, seed, age, draft),
+        (GrowthSolver::Grass, Some("meadow")) => return crate::grass::build(recipe, seed, age, season, draft),
+        _ => {}
+    }
     let t_rng = LineageId::root(seed);
     let mut rng = t_rng.rng(0xF411);
     let mut wood = MeshData::default();
@@ -2097,7 +2104,7 @@ fn build_herbaceous(
 }
 
 // ============================================================================
-// 7. Succulents & Cacti (Vogel golden-angle fleshy rosettes & fluted Saguaro!)
+// 7. Succulents & Cacti (Vogel golden-angle fleshy rosettes)
 // ============================================================================
 #[allow(clippy::too_many_arguments)]
 fn build_succulent(
@@ -2106,105 +2113,13 @@ fn build_succulent(
     age: f32,
     _bark: Vec3,
     leaf_col: Vec3,
-    acc_col: Vec3,
+    _acc_col: Vec3,
     rng: &mut LineageRng,
-    draft: bool,
+    _draft: bool,
     wood: &mut MeshData,
     fol: &mut MeshData,
     _acc: &mut MeshData,
 ) {
-    if variant == "saguaro" {
-        let h = recipe.growth.height * (0.55 + 0.45 * age);
-        let r = recipe.growth.trunk_radius;
-        // Smooth feathered basal corking collar tapering cleanly into green ribs (zero sawtooth boundary!)
-        let cork_h = (h * 0.18).max(0.58);
-        {
-            let c_rings = 14usize;
-            let c_slices = 48usize;
-            let cb = wood.positions.len() as u32;
-            let bark_dark = Vec3::new(0.16, 0.11, 0.07);
-            let bark_crust = Vec3::new(0.36, 0.29, 0.20);
-            for ri in 0..=c_rings {
-                let v = ri as f32 / c_rings as f32;
-                let y = -0.06 + v * (cork_h + 0.06);
-                let top_fade = ((v - 0.58) / 0.42).clamp(0.0, 1.0);
-                let top_smooth = top_fade * top_fade * (3.0 - 2.0 * top_fade);
-                let taper = 1.0 - top_smooth * 0.16;
-                for si in 0..=c_slices {
-                    let u = si as f32 / c_slices as f32;
-                    let a = u * TAU;
-                    let rib = (a * 16.0).cos() * 0.055;
-                    let crack_n = ((a * 9.0 + v * 4.5).sin() * (a * 19.0 - v * 9.0).cos()).abs();
-                    let crust_amp = (1.0 - top_smooth) * crack_n * 0.044;
-                    let crust_r = r * (1.06 + (1.0 - v) * 0.10 + rib + crust_amp) * taper;
-                    let cork_col = bark_dark.lerp(bark_crust, crack_n.powf(0.65) * 0.85 + 0.12 * (1.0 - v));
-                    let col = cork_col.lerp(leaf_col * 0.88, top_smooth * 0.92);
-                    wood.positions.push(Vec3::new(a.cos() * crust_r, y, a.sin() * crust_r));
-                    wood.normals.push(Vec3::new(a.cos(), 0.08 * (1.0 - v), a.sin()).normalize());
-                    wood.uvs.push(Vec2::new(u * 2.0, v * 1.4));
-                    wood.colors.push(col);
-                    wood.wind_weights.push(0.0);
-                    wood.mat_ids.push(0);
-                }
-            }
-            let c_str = c_slices + 1;
-            for ri in 0..c_rings {
-                for si in 0..c_slices {
-                    let a = cb + (ri * c_str + si) as u32;
-                    let b = a + 1;
-                    let c = a + c_str as u32;
-                    let d = c + 1;
-                    wood.indices.extend_from_slice(&[a, b, d, a, d, c]);
-                }
-            }
-        }
-        add_ribbed_cactus(fol, Vec3::ZERO, Vec3::Y, h, r, 16, leaf_col, acc_col, draft);
-        // 3 iconic curved upward arms with flared bark collars, constricted neck creases & rounded domes!
-        let arm_specs: [(f32, f32, f32); 3] = [(0.38, 0.4, 0.46), (0.50, 2.5, 0.36), (0.44, 4.3, 0.28)];
-        for (hf, az, af) in arm_specs {
-            let rad = Vec3::new(az.cos(), 0.0, az.sin());
-            let base = Vec3::new(0.0, h * hf, 0.0) + rad * (r * 0.48);
-            let collar_p = Vec3::new(0.0, h * hf, 0.0) + rad * (r * 0.88);
-            add_ribbed_tube(
-                wood,
-                &[base, collar_p, collar_p + rad * (r * 0.22)],
-                &[r * 0.72, r * 0.56, r * 0.48],
-                12,
-                Vec3::new(0.30, 0.24, 0.17),
-                Vec3::new(0.36, 0.30, 0.22),
-            );
-            // Grounded fibrous base collar (zero smooth rubber gap into soil) + smoother beveled elbow joins
-            let elbow = base + rad * (r * 2.65) + Vec3::Y * (r * 0.62);
-            let tip = elbow + Vec3::Y * (h * af);
-            let mut pts = Vec::new();
-            let mut rads = Vec::new();
-            // Body curve (16 segments) + smooth 6-ring hemispherical dome tip!
-            for s in 0..16 {
-                let t = (s as f32 / 15.0) * 0.92;
-                let p = (1.0 - t).powi(2) * base + 2.0 * (1.0 - t) * t * elbow + t * t * tip;
-                let crease = if t < 0.08 {
-                    0.66 + 0.14 * (t / 0.08)
-                } else if t < 0.24 {
-                    0.80 + 0.20 * ((t - 0.08) / 0.16)
-                } else {
-                    1.0
-                };
-                pts.push(p);
-                rads.push(r * 0.62 * crease);
-            }
-            let d_base = *pts.last().unwrap();
-            let d_r = *rads.last().unwrap();
-            let d_tan = (d_base - pts[pts.len() - 2]).normalize_or(Vec3::Y);
-            for k in 1..=6 {
-                let phi = (k as f32 / 6.0) * (PI * 0.48);
-                pts.push(d_base + d_tan * (d_r * phi.sin()));
-                rads.push((d_r * phi.cos()).max(0.015));
-            }
-            add_ribbed_tube(fol, &pts, &rads, 14, leaf_col * 0.94, acc_col);
-        }
-        return;
-    }
-
     // Vogel Golden-Angle Rosette (`echeveria` or `agave`)
     let is_agave = variant == "agave";
     let count = if is_agave { 36 } else { 52 };
@@ -2267,7 +2182,7 @@ fn build_fungi(
     age: f32,
     bark: Vec3,
     leaf_col: Vec3,
-    acc_col: Vec3,
+    _acc_col: Vec3,
     rng: &mut LineageRng,
     _draft: bool,
     _wood: &mut MeshData,
@@ -2374,158 +2289,31 @@ fn build_fungi(
         return;
     }
 
-    let is_chanterelle = variant == "chanterelle";
-    let count = if is_chanterelle { 7 } else { 5 };
-    let mut placed_caps: Vec<(Vec3, f32)> = Vec::new();
+    let count = 7;
     for mi in 0..count {
         let mh = h * if mi == 0 {
             1.02
-        } else if is_chanterelle {
-            rng.range(0.52, 0.90)
         } else {
-            rng.range(0.62, 0.96)
+            rng.range(0.52, 0.90)
         };
-        let cap_r = mh * if is_chanterelle { rng.range(0.38, 0.48) } else { 0.46 };
+        let cap_r = mh * rng.range(0.38, 0.48);
         let off = if mi == 0 {
             Vec3::ZERO
-        } else if is_chanterelle {
+        } else {
             // Leaning fused pairs/triads clustered naturally around earthy humus contact base!
             let pair_idx = (mi - 1) / 2;
             let side_s = if mi % 2 == 0 { 1.0 } else { -1.0 };
             let a = pair_idx as f32 * 2.094 + side_s * 0.42;
             let d = rng.range(0.06, 0.14) + pair_idx as f32 * 0.04;
             Vec3::new(a.cos() * d, 0.0, a.sin() * d)
-        } else {
-            let mut best = Vec3::new(0.26, 0.0, 0.0);
-            for attempt in 0..32 {
-                let a = mi as f32 * 2.399 + attempt as f32 * 0.37;
-                let d = rng.range(0.13, 0.30) + (attempt as f32 * 0.007);
-                let cand = Vec3::new(a.cos() * d, 0.0, a.sin() * d);
-                if placed_caps.iter().all(|&(pc, pr)| {
-                    (cand - pc).length() >= (pr + cap_r) * 1.06 + 0.018
-                }) {
-                    best = cand;
-                    break;
-                }
-                best = cand * 1.38;
-            }
-            best
         };
-        placed_caps.push((off, cap_r));
         // Smooth 9-segment gently curved mushroom stipe embedded -0.012m into soil (zero floating stems!)
         let lean_x = rng.signed() * 0.022;
         let lean_z = rng.signed() * 0.022;
-        let pts: Vec<Vec3> = (0..9)
-            .map(|s| {
-                let u = s as f32 / 8.0;
-                off + Vec3::new(
-                    lean_x * (u * PI).sin(),
-                    -0.012 * (1.0 - u) + u * mh * 0.96,
-                    lean_z * (u * PI).sin() + lean_z * 0.35 * u,
-                )
-            })
-            .collect();
-        let stipe_col = if is_chanterelle { acc_col * 0.86 } else { Vec3::new(0.74, 0.69, 0.58) };
-        let stipe_rads: Vec<f32> = (0..9)
-            .map(|s| {
-                let u = s as f32 / 8.0;
-                let bulb = if !is_chanterelle && u < 0.28 {
-                    (1.0 - u / 0.28).powi(2) * 0.52
-                } else {
-                    0.0
-                };
-                cap_r * (0.19 - 0.02 * (u * PI).sin() + bulb * 0.24)
-            })
-            .collect();
-        // Put mushroom stipe, skirt, gills & warts on `acc` (mat_id=2)
-        // Chanterelle uses ONE continuous smooth flared solid trumpet/vase mesh (ZERO T-junction!)
-        if !is_chanterelle {
-            let stipe_v0 = acc.colors.len();
-            add_tube(acc, &pts, &stipe_rads, stipe_col * 0.88, stipe_col * 0.96, 14, 2, true);
-            // Vertical fibrous beige/cream striation breakup (eliminates smooth white clay stipe!)
-            for vi in stipe_v0..acc.colors.len() {
-                let p = acc.positions[vi];
-                let ang = (p.z - off.z).atan2(p.x - off.x);
-                let stria = (ang * 11.0 + p.y * 14.0).sin() * 0.5 + 0.5;
-                let floc = ((p.y * 42.0 + ang * 3.0).sin() * 0.5 + 0.5).powf(2.0);
-                let tint_m = 0.80 + 0.24 * stria - 0.10 * floc;
-                acc.colors[vi] *= Vec3::new(tint_m, tint_m * 0.96, tint_m * 0.88);
-            }
-        }
-        let top = *pts.last().unwrap();
-
-        // Smoothly draped pleated annulus skirt + fibrous earthy basal volva (Amanita only)
-        if !is_chanterelle {
-            let (ring_p, _) = sample_pts(&pts, 0.58);
-            let s_slices = 48usize;
-            let s_stacks = 10usize;
-            let sb = acc.positions.len() as u32;
-            for st in 0..=s_stacks {
-                let u = st as f32 / s_stacks as f32;
-                let sr = cap_r * (0.17 + u.powf(0.95) * 0.085);
-                let sy = mh * (0.020 - u * 0.145);
-                for sl in 0..=s_slices {
-                    let a = sl as f32 / s_slices as f32 * TAU;
-                    // Wavy organic pleated skirt rim (zero rigid smooth paper collar!)
-                    let drape = 1.0
-                        + (a * 7.0 + mi as f32).sin() * 0.085 * u
-                        + (a * 13.0 - 0.6).cos() * 0.042 * u;
-                    let pr = sr * drape;
-                    let p = ring_p + Vec3::new(a.cos() * pr, sy + (a * 7.0 + mi as f32).cos() * 0.0045 * u, a.sin() * pr);
-                    acc.positions.push(p);
-                    acc.normals.push(Vec3::new(a.cos() * 0.88, 0.32, a.sin() * 0.88).normalize());
-                    acc.uvs.push(Vec2::new(sl as f32 / s_slices as f32, u));
-                    let pleat_sh = 0.86 + 0.16 * (a * 7.0 + mi as f32).sin() * u;
-                    acc.colors.push(stipe_col * (0.94 - u * 0.18) * pleat_sh);
-                    acc.wind_weights.push(0.06);
-                    acc.mat_ids.push(2);
-                }
-            }
-            let st_str = s_slices + 1;
-            for st in 0..s_stacks {
-                for sl in 0..s_slices {
-                    let a = sb + (st * st_str + sl) as u32;
-                    let b = a + 1;
-                    let c = a + st_str as u32;
-                    let d = c + 1;
-                    acc.indices.extend_from_slice(&[a, b, d, a, d, c]);
-                }
-            }
-            // Smooth 24-sided rounded earthy volva cup seated in dark soil
-            let v_pts = [
-                off - Vec3::Y * 0.008,
-                off + Vec3::Y * (mh * 0.038),
-                off + Vec3::Y * (mh * 0.088),
-                off + Vec3::Y * (mh * 0.145),
-            ];
-            let earthy_volva = Vec3::new(0.42, 0.36, 0.26);
-            add_tube(
-                acc,
-                &v_pts,
-                &[cap_r * 0.24, cap_r * 0.34, cap_r * 0.28, cap_r * 0.19],
-                Vec3::new(0.18, 0.14, 0.09).lerp(earthy_volva, 0.45),
-                stipe_col * 0.86,
-                24,
-                2,
-                false,
-            );
-        }
-
-        // Natural deep earthy crimson-vermilion Amanita OR rich mottled golden-apricot Chanterelle!
-        let is_button = !is_chanterelle && mi == count - 1;
-        let cap_dome_h = if is_button {
-            cap_r * 0.72
-        } else if !is_chanterelle && mi == 0 {
-            cap_r * 0.34
-        } else {
-            cap_r * rng.range(0.40, 0.56)
-        };
-        let stacks = 14usize;
-        let slices = if is_chanterelle { 96usize } else { 48usize };
-        let cap_base_col = if is_chanterelle { Vec3::new(0.68, 0.28, 0.025) } else { acc_col * 0.85 };
-        let cap_rim_col = if is_chanterelle { Vec3::new(0.88, 0.49, 0.06) } else { acc_col * 1.1 + Vec3::new(0.03, 0.02, 0.0) };
-        if is_chanterelle {
-            // Single continuous smooth solid vase/trumpet w/ warm golden-apricot base (ZERO sawtooth seam!)
+        let slices = 96usize;
+        let cap_base_col = Vec3::new(0.68, 0.28, 0.025);
+        let cap_rim_col = Vec3::new(0.88, 0.49, 0.06);
+        // Single continuous smooth solid vase/trumpet w/ warm golden-apricot base (ZERO sawtooth seam!)
             let mut ch = MeshData::default();
             let t_rings = 40usize;
             for ri in 0..=t_rings {
@@ -2600,145 +2388,8 @@ fn build_fungi(
             }
             ch.recompute_normals();
             acc.append(&ch);
-        } else {
-            let base_v = acc.positions.len() as u32;
-            for st in 0..=stacks {
-                let t = st as f32 / stacks as f32;
-                for sl in 0..=slices {
-                    let a = sl as f32 / slices as f32 * TAU;
-                    let wave = 1.0 + (a * 7.0 + mi as f32).sin() * 0.020 * t + (a * 16.0).sin() * 0.008 * t * t;
-                    let roll = if t > 0.90 {
-                        let rt = (t - 0.90) / 0.10;
-                        1.0 - rt * rt * 0.035
-                    } else {
-                        1.0
-                    };
-                    let cr = cap_r * t * wave * roll;
-                    let striation = if t > 0.70 {
-                        (a * 48.0).sin() * cap_r * 0.008 * ((t - 0.70) / 0.30)
-                    } else {
-                        0.0
-                    };
-                    let cy = if t > 0.90 {
-                        let rt = (t - 0.90) / 0.10;
-                        cap_dome_h * (1.0 - 0.90 * 0.90_f32).sqrt() * (1.0 - rt * 1.18) + striation
-                    } else {
-                        cap_dome_h * (1.0 - t * t).max(0.0).sqrt() + striation
-                    };
-                    let mottle = ((a * 5.0 + t * 9.0 + mi as f32).sin() * (a * 11.0 - t * 6.0).cos()) * 0.08;
-                    let c_blend = (t.powf(1.35) + mottle).clamp(0.0, 1.0);
-                    acc.positions.push(top + Vec3::new(a.cos() * cr, cy, a.sin() * cr));
-                    acc.normals.push(Vec3::new(a.cos() * t, (1.0 - t * 0.95).max(0.08), a.sin() * t).normalize());
-                    acc.uvs.push(Vec2::new(sl as f32 / slices as f32, t));
-                    acc.colors.push(cap_base_col.lerp(cap_rim_col, c_blend));
-                    acc.wind_weights.push(0.05);
-                    acc.mat_ids.push(2);
-                }
-            }
-            let stride = slices + 1;
-            for st in 0..stacks {
-                for sl in 0..slices {
-                    let a = base_v + (st * stride + sl) as u32;
-                    let b = a + 1;
-                    let c = a + stride as u32;
-                    let d = c + 1;
-                    acc.indices.extend_from_slice(&[a, b, d, a, d, c]);
-                }
-            }
-        }
         // 120 finely spaced thin vertical hanging radial 3D gill lamellae recessed strictly inside r_out=0.78!
-        if !is_chanterelle {
-            let gill_col = Vec3::new(0.90, 0.86, 0.76);
-            let gill_edge = Vec3::new(0.36, 0.31, 0.24);
-            for gi in 0..120usize {
-                let a = gi as f32 * (TAU / 120.0);
-                let dir = Vec3::new(a.cos(), 0.0, a.sin());
-                let side = Vec3::new(-a.sin(), 0.0, a.cos());
-                let r_in = cap_r * 0.20;
-                let r_out = cap_r * 0.78;
-                let p_top_in = top + dir * r_in + Vec3::Y * 0.002;
-                let p_top_out = top + dir * r_out + Vec3::Y * 0.002;
-                let fin_d = (cap_r * 0.16).clamp(0.013, 0.030);
-                let p_bot_in = p_top_in - Vec3::Y * (fin_d * 0.78);
-                let p_bot_mid = top + dir * (r_in * 0.35 + r_out * 0.65) - Vec3::Y * fin_d;
-                let p_bot_out = p_top_out - Vec3::Y * (fin_d * 0.42);
-                let gb = acc.positions.len() as u32;
-                let verts = [p_top_in, p_top_out, p_bot_out, p_bot_mid, p_bot_in];
-                for (vi, &vp) in verts.iter().enumerate() {
-                    acc.positions.push(vp);
-                    acc.normals.push(side);
-                    acc.uvs.push(Vec2::new(if vi == 0 || vi == 4 { 0.0 } else { 1.0 }, if vi < 2 { 1.0 } else { 0.0 }));
-                    acc.colors.push(if vi < 2 { gill_edge } else { gill_col });
-                    acc.wind_weights.push(0.05);
-                    acc.mat_ids.push(2);
-                }
-                acc.indices.extend_from_slice(&[
-                    gb, gb + 1, gb + 2,
-                    gb, gb + 2, gb + 3,
-                    gb, gb + 3, gb + 4,
-                    // Back face so thin vertical gill fins catch crisp bounce light from both sides
-                    gb, gb + 2, gb + 1,
-                    gb, gb + 3, gb + 2,
-                    gb, gb + 4, gb + 3,
-                ]);
-            }
-        }
         // 48 varied raised 3D creamy velum warts conformed flush across full Amanita dome!
-        if !is_chanterelle {
-            for wi in 0..48 {
-                let t = (0.06 + 0.84 * ((wi as f32 + 0.5) / 48.0).sqrt()).min(0.90);
-                let a = wi as f32 * 2.399 + rng.range(-0.28, 0.28);
-                let cr = cap_r * t;
-                let cy = cap_dome_h * (1.0 - t * t).max(0.0).sqrt();
-                let n = Vec3::new(a.cos() * t * 0.82, (1.0 - t * t).max(0.18).sqrt(), a.sin() * t * 0.82).normalize();
-                let wr = cap_r * rng.range(0.032, 0.072) * (1.05 - t * 0.32);
-                let wp = top + Vec3::new(a.cos() * cr, cy, a.sin() * cr) - n * (wr * 0.14);
-                let q = Quat::from_rotation_arc(Vec3::Y, n) * Quat::from_rotation_y(rng.range(0.0, TAU));
-                let mut flake = MeshData::default();
-                let h_w = wr * 0.44;
-                let base_n = 7usize;
-                let fb = flake.positions.len() as u32;
-                for k in 0..base_n {
-                    let fa = k as f32 * (TAU / base_n as f32);
-                    let jitter = 0.72 + 0.56 * ((k as f32 * 2.7 + wi as f32).sin() * 0.5 + 0.5);
-                    flake.positions.push(Vec3::new(fa.cos() * wr * jitter, 0.0, fa.sin() * wr * jitter));
-                    flake.normals.push(Vec3::new(fa.cos() * 0.45, 0.89, fa.sin() * 0.45).normalize());
-                    flake.uvs.push(Vec2::new(fa.cos() * 0.5 + 0.5, fa.sin() * 0.5 + 0.5));
-                    flake.colors.push(Vec3::new(0.82, 0.76, 0.64));
-                    flake.wind_weights.push(0.05);
-                    flake.mat_ids.push(2);
-                }
-                for k in 0..base_n {
-                    let fa = k as f32 * (TAU / base_n as f32);
-                    let jitter = 0.72 + 0.56 * ((k as f32 * 2.7 + wi as f32).sin() * 0.5 + 0.5);
-                    flake.positions.push(Vec3::new(fa.cos() * wr * 0.62 * jitter, h_w, fa.sin() * wr * 0.62 * jitter));
-                    flake.normals.push(Vec3::new(fa.cos() * 0.18, 0.98, fa.sin() * 0.18).normalize());
-                    flake.uvs.push(Vec2::new(fa.cos() * 0.3 + 0.5, fa.sin() * 0.3 + 0.5));
-                    flake.colors.push(Vec3::new(0.94, 0.90, 0.82));
-                    flake.wind_weights.push(0.05);
-                    flake.mat_ids.push(2);
-                }
-                flake.positions.push(Vec3::new(0.0, h_w * 1.12, 0.0));
-                flake.normals.push(Vec3::Y);
-                flake.uvs.push(Vec2::new(0.5, 0.5));
-                flake.colors.push(Vec3::new(0.96, 0.93, 0.85));
-                flake.wind_weights.push(0.05);
-                flake.mat_ids.push(2);
-                let top_ring = fb + base_n as u32;
-                let center = top_ring + base_n as u32;
-                for k in 0..base_n as u32 {
-                    let k1 = (k + 1) % base_n as u32;
-                    // Outward CCW beveled skirt + flat rounded top cap
-                    flake.indices.extend_from_slice(&[fb + k1, fb + k, top_ring + k]);
-                    flake.indices.extend_from_slice(&[fb + k1, top_ring + k, top_ring + k1]);
-                    flake.indices.extend_from_slice(&[top_ring + k1, top_ring + k, center]);
-                }
-                let sx = rng.range(0.84, 1.28);
-                let sz = rng.range(0.78, 1.22);
-                transform_mesh(&mut flake, Mat4::from_scale_rotation_translation(Vec3::new(sx, 1.0, sz), q, wp));
-                acc.append(&flake);
-            }
-        }
     }
 }
 
@@ -3800,7 +3451,7 @@ fn sample_pts(pts: &[Vec3], t: f32) -> (Vec3, Vec3) {
 }
 
 #[allow(clippy::too_many_arguments)]
-fn add_tube(m: &mut MeshData, pts: &[Vec3], rads: &[f32], c0: Vec3, c1: Vec3, sides: usize, mat_id: u8, cap: bool) {
+pub(crate) fn add_tube(m: &mut MeshData, pts: &[Vec3], rads: &[f32], c0: Vec3, c1: Vec3, sides: usize, mat_id: u8, cap: bool) {
     if pts.len() < 2 {
         return;
     }
@@ -4043,102 +3694,6 @@ fn build_fleshy_leaf(len: f32, wid: f32, thick: f32, color: Vec3, sharp: bool) -
         m.normals[i1] = avg;
     }
     m
-}
-
-/// Fluted/ribbed columnar Saguaro cactus with 3D spine areole tufts.
-#[allow(clippy::too_many_arguments)]
-fn add_ribbed_cactus(
-    m: &mut MeshData,
-    base: Vec3,
-    _up: Vec3,
-    h: f32,
-    r: f32,
-    ribs: usize,
-    col: Vec3,
-    spine_col: Vec3,
-    _draft: bool,
-) {
-    let steps = 26usize;
-    let mut pts = Vec::with_capacity(steps + 6);
-    let mut rads = Vec::with_capacity(steps + 6);
-    let body_h = h - r * 1.05;
-    for s in 0..steps {
-        let t = s as f32 / (steps - 1) as f32;
-        let base_swell = 1.0 + (-t * 9.0).exp() * 0.36;
-        pts.push(base + Vec3::Y * (t * body_h - 0.08 * (1.0 - t)));
-        rads.push(r * (0.92 + 0.12 * (t * PI).sin()) * base_swell);
-    }
-    let dome_base = *pts.last().unwrap();
-    let dome_r = *rads.last().unwrap();
-    for k in 1..=6 {
-        let phi = (k as f32 / 6.0) * (PI * 0.48);
-        pts.push(dome_base + Vec3::Y * (dome_r * phi.sin()));
-        rads.push((dome_r * phi.cos()).max(0.018));
-    }
-    add_ribbed_tube(m, &pts, &rads, ribs, col, spine_col);
-}
-
-fn add_ribbed_tube(m: &mut MeshData, pts: &[Vec3], rads: &[f32], ribs: usize, col: Vec3, spine_col: Vec3) {
-    let frames = compute_rmf_frames(pts, Vec3::Z);
-    let sides = ribs * 4;
-    let base = m.positions.len();
-    let stride = sides + 1;
-    let mut spines = Vec::new();
-    let mut areoles = Vec::new();
-    for (ri, &p) in pts.iter().enumerate() {
-        let t = ri as f32 / (pts.len() - 1).max(1) as f32;
-        let r = rads[ri];
-        let (tan, rv, sv) = frames[ri];
-        // Rough woody-brown basal corking on lower 16% + subtle dusty waxy glaucous patina
-        let waxy = col.lerp(Vec3::new(0.28, 0.38, 0.32), 0.22);
-        let bark_tint = if t < 0.16 {
-            waxy.lerp(Vec3::new(0.32, 0.24, 0.16), (0.16 - t) / 0.16 * 0.88)
-        } else {
-            waxy
-        };
-        for si in 0..=sides {
-            let a = si as f32 / sides as f32 * TAU;
-            // Softer rounded sinusoidal ribs + rough basal cork bumpiness
-            let rib_wave = (a * ribs as f32).cos() * 0.5 + 0.5;
-            let cork_bump = if t < 0.16 { (a * 11.0 + t * 28.0).sin() * 0.028 * (0.16 - t) / 0.16 } else { 0.0 };
-            let rib_mult = 0.84 + 0.24 * rib_wave.powf(0.90) + cork_bump;
-            let n = (rv * a.cos() + sv * a.sin()).normalize_or(Vec3::X);
-            m.positions.push(p + n * (r * rib_mult));
-            m.normals.push(n);
-            m.uvs.push(Vec2::new(si as f32 / sides as f32, t));
-            m.colors.push(bark_tint * (0.72 + 0.38 * rib_wave));
-            m.wind_weights.push(0.02);
-            m.mat_ids.push(1);
-
-            // Continuous vertical areole spine rows strictly along EVERY rib crest (si % 4 == 0 -> cos(a*ribs)==1)!
-            if ri > 1 && ri < pts.len() - 1 && si % 4 == 0 && si < sides {
-                let sp = p + n * (r * rib_mult + 0.004);
-                areoles.push(sp);
-                let side_t = tan.cross(n).normalize_or(Vec3::X);
-                spines.push((sp, sp + (n + tan * 0.34).normalize() * 0.055));
-                spines.push((sp, sp + (n - tan * 0.34).normalize() * 0.052));
-                spines.push((sp, sp + (n + side_t * 0.28).normalize() * 0.048));
-                spines.push((sp, sp + (n - side_t * 0.28).normalize() * 0.048));
-            }
-        }
-    }
-    for ri in 0..(pts.len() - 1) {
-        for si in 0..sides {
-            let a = (base + ri * stride + si) as u32;
-            let b = a + 1;
-            let c = a + stride as u32;
-            let d = c + 1;
-            m.indices.extend_from_slice(&[a, b, d, a, d, c]);
-        }
-    }
-    for ap in areoles {
-        add_uv_sphere(m, ap, 0.008, Vec3::new(0.44, 0.44, 0.35), 3, 4, 1);
-    }
-    for (a, b) in spines {
-        // Muted desert tan spine color prevents harsh far-view dark-dot moiré speckle!
-        let _ = spine_col;
-        add_blade_strip(m, &[a, b], 0.004, 0.0015, Vec3::new(0.46, 0.44, 0.36), 1);
-    }
 }
 
 pub fn build_specialized_asset(

@@ -31,3 +31,12 @@ the same assets.
   compared with rounding noise. Oak 10 → 0, birch 17 → 0, willow 11 → 0, maple 17 → 0, olive 14 → 0, boxwood 1 → 0.
   The `winding_agrees_with_normals` test now uses the same function.
 - **Gate 3:** runs four exports at a time instead of three. Same files compared.
+- **Gate 6, reference pictures:** supersampled pictures were averaged as encoded bytes, which darkens fine, contrasty
+  foliage; they are now averaged in linear light. The shadow map also fits the plant now, so source and LODs both have
+  shadows they lacked. Same build, linear averaging only, bad views before -> after: oak impostor 52 -> 72, LOD3
+  28 -> 11; spruce LOD0 28 -> 15, LOD3 52 -> 68; fern impostor 48 -> 54; echeveria impostor 83 -> 66. (The impostor
+  figures also include the first version of the baked sunlight, made in the same step.)
+- **Test `impostor_normal_os_preserves_minus_z_hemisphere`:** no longer asks for unit length everywhere, because the map
+  now stores plain averages on purpose. It checks that none is longer than a direction and that most are full length.
+  New test: light from averaged normals against brute-force sampling.
+- **`sylva views`:** new command for the fixed review views. For plants under 0.4 m the leaf view aims at the middle.

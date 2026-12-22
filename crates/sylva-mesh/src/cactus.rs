@@ -1,0 +1,313 @@
+//! Columnar cacti: pleated stems whose ribs multiply with height, with arms and spine clusters.
+
+use crate::bark_mesh::compute_rmf_frames;
+use crate::parts::{Plant, Row, crumb, lamina, shell};
+use glam::{Mat3, Quat, Vec2, Vec3};
+use std::f32::consts::{PI, TAU};
+use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
+
+/// Points across one rib, valley to valley.
+const ACROSS: usize = 6;
+
+/// A growing point for spines: place, outward direction, direction up the stem, distance to the stem's tip, height.
+struct Areole {
+    at: Vec3,
+    out: Vec3,
+    up: Vec3,
+    to_tip: f32,
+    rib: usize,
+}
+
+struct Skin {
+    green: Vec3,
+    cork: Vec3,
+    /// Height up to which old skin has turned to cork.
+    cork_top: f32,
+}
+
+pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+    let mut plant = Plant::new(recipe, seed, age);
+    let mut rng = plant.lineage.rng(0xCAC7);
+    let height = recipe.growth.height * (0.08 + 0.92 * age);
+    let radius = recipe.growth.trunk_radius * (0.35 + 0.65 * age);
+    let skin = Skin {
+        green: Vec3::from_array(recipe.bark.base_color),
+        cork: Vec3::from_array(recipe.bark.crevice_color),
+        cork_top: (height * rng.range(0.16, 0.30)).min(2.0),
+    };
+    let mut areoles = Vec::new();
+
+    // The trunk is narrow at the ground, widest about a third of the way up, and slightly waisted between years.
+    let lean = Vec3::new(rng.signed(), 0.0, rng.signed()) * 0.018;
+    let steps = if draft { 20 } else { (height / 0.085) as usize + 12 };
+    let waist = rng.range(0.0, TAU);
+    let trunk: Vec<(Vec3, f32)> = column(steps, height, radius * 0.9, |y| {
+        let t = y / height;
+        let swell = 0.74 + 0.26 * smooth(t / 0.34) - 0.16 * smooth((t - 0.45) / 0.55);
+        (lean * (y * t) + Vec3::Y * (y - 0.06 * (1.0 - t).powi(8)), radius * swell * (1.0 + 0.018 * (y * 5.1 + waist).sin() + 0.012 * (y * 11.7).sin()))
+    });
+    let ribs = (rng.range(17.0, 24.0) * (0.7 + 0.3 * age)) as usize;
+    stem(&mut plant.body, &trunk, ribs, 0.0, &skin, &mut areoles, &mut rng);
+
+    // Arms leave from about one level, once the plant is tall enough.
+    let grown = ((height - 2.6) / 2.4).clamp(0.0, 1.0);
+    let arms = (rng.range(1.0, 5.9) * grown).ceil() as usize;
+    let first = rng.range(0.0, TAU);
+    for k in 0..arms {
+        let az = first + (k as f32 + rng.range(-0.22, 0.22)) * TAU / arms as f32;
+        let y = (height * recipe.growth.crown_base).clamp(2.1, 2.7) + rng.range(0.0, 0.55) * k as f32 * 0.6;
+        let (core, r) = trunk.iter().copied().min_by(|a, b| (a.0.y - y).abs().total_cmp(&(b.0.y - y).abs())).unwrap_or((Vec3::Y * y, radius));
+        let out = Vec3::new(az.cos(), 0.0, az.sin());
+        let thick = r * rng.range(0.66, 0.84);
+        let tall = (height - y) * rng.range(0.35, 0.95) * if k > 2 && rng.chance(0.4) { 0.25 } else { 1.0 };
+        arm(&mut plant.body, core, r, out, thick, tall.max(thick), &skin, draft, &mut areoles, &mut rng);
+    }
+
+    let kinds: Vec<_> = [("SpinesYoung", 0), ("SpinesPrime", 1), ("SpinesPrime", 1), ("SpinesPrime", 1), ("SpinesOld", 2), ("SpinesOld", 2)]
+        .into_iter()
+        .enumerate()
+        .map(|(i, (name, kind))| {
+            let mut r = plant.lineage.child(i as u32, 0x591E).rng(1);
+            let mesh = spines(kind, draft, &mut r);
+            plant.part(name, MeshData::default(), MeshData::default(), mesh)
+        })
+        .collect();
+    let flower = (season == Season::Spring && age > 0.5).then(|| {
+        let mut r = plant.lineage.child(9, 0xF10E).rng(1);
+        let (cup, petals) = flower(&mut r);
+        plant.part("Flower", MeshData::default(), cup, petals)
+    });
+    for (i, a) in areoles.iter().enumerate() {
+        let old = (1.0 - a.at.y / (skin.cork_top * 1.05)).clamp(0.0, 1.0);
+        // Old wood sheds its spines.
+        if a.at.y < 0.03 || rng.next_f32() < old * 0.6 {
+            continue;
+        }
+        let part = if a.to_tip < 0.30 { kinds[0] } else if old > 0.25 { kinds[4 + i % 2] } else { kinds[1 + i % 3] };
+        let up = (a.up - a.out * a.up.dot(a.out)).normalize_or(Vec3::Y);
+        let turn = Quat::from_mat3(&Mat3::from_cols(a.out.cross(up), a.out, up));
+        if let Some(f) = flower
+            && (0.05..0.42).contains(&a.to_tip)
+            && (a.rib * 7 + i) % 11 == 0
+        {
+            plant.place(f, a.at - a.out * 0.004, turn * Quat::from_rotation_x(-0.35), rng.range(0.8, 1.1), 0.0, 0.0);
+            continue;
+        }
+        plant.place(part, a.at - a.out * 0.0032, turn * Quat::from_rotation_y(rng.range(-0.3, 0.3)), rng.range(0.82, 1.12), rng.range(-0.7, 0.7), 0.0);
+    }
+    plant.finish(radius)
+}
+
+fn smooth(t: f32) -> f32 {
+    let t = t.clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+/// Loops of a stem `height` long that ends in a dome of radius `dome`.
+fn column(steps: usize, height: f32, dome: f32, shape: impl Fn(f32) -> (Vec3, f32)) -> Vec<(Vec3, f32)> {
+    let body = height - dome;
+    let mut out: Vec<_> = (0..steps).map(|i| shape(body * i as f32 / (steps - 1) as f32)).collect();
+    let r = out[steps - 1].1;
+    for k in 1..=10 {
+        let a = k as f32 / 10.0 * PI * 0.475;
+        out.push((shape(body + dome * a.sin()).0, r * a.cos()));
+    }
+    out
+}
+
+/// A pleated stem through `loops`. `neck` is how much of its length is the corky joint to the trunk.
+#[allow(clippy::needless_range_loop)]
+fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &Skin, areoles: &mut Vec<Areole>, rng: &mut LineageRng) {
+    let pts: Vec<Vec3> = loops.iter().map(|l| l.0).collect();
+    let frames = compute_rmf_frames(&pts, Vec3::Z);
+    let mut run = vec![0.0f32];
+    for w in pts.windows(2) {
+        run.push(run[run.len() - 1] + w[0].distance(w[1]));
+    }
+    let total = run[run.len() - 1];
+    // About a third of the ribs begin part of the way up, wedged between two others.
+    let starts: Vec<f32> = (0..ribs).map(|i| if i % 3 == 1 { total * rng.range(0.06, 0.42) } else { -9.0 }).collect();
+    let weight = |i: usize, k: usize| 0.10 + 0.90 * smooth((run[i] - starts[k]) / 0.45);
+    let edges: Vec<Vec<f32>> = (0..pts.len())
+        .map(|i| {
+            let mut e = vec![0.0f32];
+            (0..ribs).for_each(|k| e.push(e[k] + weight(i, k)));
+            let sum = e[ribs];
+            e.iter().map(|x| x / sum * TAU).collect()
+        })
+        .collect();
+    let wobble: Vec<f32> = (0..ribs).map(|_| rng.range(0.0, TAU)).collect();
+    let point = |i: usize, s: usize| {
+        let (k, q) = (s / ACROSS, (s % ACROSS) as f32 / ACROSS as f32);
+        let a = edges[i][k] + (edges[i][k + 1] - edges[i][k]) * q;
+        // Rounded crest, narrow groove. Ribs flatten out toward the joint and the tip.
+        let crest = 1.0 - (2.0 * q - 1.0).abs().powf(2.4);
+        let flat = smooth(run[i] / (neck * 0.7).max(0.02)).max(if neck > 0.0 { 0.0 } else { 0.8 });
+        let depth = 0.21 * weight(i, k).sqrt() * flat * (0.45 + 0.55 * smooth((total - run[i]) / 0.25));
+        let r = loops[i].1 * (1.0 - depth * (1.0 - crest)) * (1.0 + 0.012 * (run[i] * 9.0 + wobble[k]).sin());
+        let (_, x, y) = frames[i];
+        pts[i] + (x * a.cos() + y * a.sin()) * r
+    };
+    let color = |i: usize, s: usize| {
+        let (k, q) = (s / ACROSS, (s % ACROSS) as f32 / ACROSS as f32);
+        let crest = 1.0 - (2.0 * q - 1.0).abs();
+        let y = pts[i].y;
+        let patch = 0.5 + 0.28 * (y * 6.3 + wobble[k] * 2.0).sin() + 0.22 * (y * 17.0 + wobble[k] * 5.0).sin();
+        let mut c = skin.green * (0.72 + 0.34 * crest) * (0.94 + 0.12 * patch);
+        // The newest growth is a fresher green.
+        c = c.lerp(skin.green * Vec3::new(1.15, 1.35, 1.0), smooth(1.0 - (total - run[i]) / 0.5) * 0.6);
+        // Cork climbs the ribs first.
+        let cork = smooth((skin.cork_top * (0.55 + 0.6 * crest * patch + 0.25 * patch) - y) / (skin.cork_top * 0.35));
+        c = c.lerp(skin.cork * (0.65 + 0.6 * patch), cork * 0.92);
+        if neck > 0.0 {
+            c = c.lerp(skin.cork * 0.34, 1.0 - smooth((run[i] - neck * 0.55) / (neck * 0.5)));
+        }
+        c
+    };
+    let around = (ribs as f32 / 8.0).round().max(1.0);
+    let last = pts.len() - 1;
+    let ends = [pts[0] - frames[0].0 * 0.01, pts[last] + frames[last].0 * (loops[last].1 * 0.25)];
+    let sides = ribs * ACROSS;
+    let uv = |i: usize, s: usize| Vec2::new(s as f32 / sides as f32 * around, run[i] / 0.55);
+    shell(m, pts.len(), sides, ends, 0, point, color, uv, |i| 0.04 * run[i] / total);
+
+    for k in 0..ribs {
+        let mut next = starts[k].max(neck) + 0.05 + rng.range(0.0, 0.03);
+        for i in 0..last {
+            while next < run[i + 1] {
+                let f = (next - run[i]) / (run[i + 1] - run[i]);
+                let s = k * ACROSS + ACROSS / 2;
+                let at = point(i, s).lerp(point(i + 1, s), f);
+                let core = pts[i].lerp(pts[i + 1], f);
+                let up = (point(i + 1, s) - point(i, s)).normalize_or(Vec3::Y);
+                let out = (at - core).normalize_or(Vec3::X);
+                let out = (out - up * out.dot(up)).normalize_or(Vec3::X);
+                areoles.push(Areole { at, out, up, to_tip: total - next, rib: k });
+                // Closer together where the stem is still growing.
+                next += (0.019 + 0.013 * smooth((total - next) / 0.8)) * rng.range(0.9, 1.1);
+            }
+        }
+    }
+}
+
+/// An arm: a pinched corky joint, a sudden swell, and a tight upward curve.
+#[allow(clippy::too_many_arguments)]
+fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32, skin: &Skin, draft: bool, areoles: &mut Vec<Areole>, rng: &mut LineageRng) {
+    let reach = r * rng.range(1.25, 2.1);
+    let bend = reach.max(r * 1.1);
+    let start = core + out * (trunk_r * 0.62);
+    let straight = trunk_r * 0.38 + 0.03;
+    let arc = bend * PI * 0.5;
+    let length = straight + arc + tall;
+    let tilt = rng.range(-0.02, 0.10);
+    let across = out.cross(Vec3::Y);
+    let sway = rng.range(-0.06, 0.06);
+    let neck = straight + 0.05;
+    let waist = rng.range(0.0, TAU);
+    let shape = |s: f32| {
+        let past = (s - straight).clamp(0.0, arc) / bend;
+        let up = (s - straight - arc).max(0.0);
+        let p = start + out * (s.min(straight) + bend * past.sin() + up * tilt) + Vec3::Y * (bend * (1.0 - past.cos()) + up - 0.05 * smooth(s / arc) * (1.0 - smooth(s / length))) + across * (sway * up * up / tall);
+        // Pinched where it joins the trunk, then full width almost at once.
+        let full = 0.50 + 0.50 * smooth((s - neck * 0.8) / (r * 0.9));
+        (p, r * full * (1.0 + 0.022 * (s * 6.0 + waist).sin()) * (1.0 - 0.10 * smooth((s - length * 0.6) / (length * 0.4))))
+    };
+    let steps = if draft { 14 } else { (length / 0.055) as usize + 6 };
+    let loops = column(steps, length, r * 0.9, shape);
+    let ribs = rng.range(12.0, 17.9) as usize;
+    stem(m, &loops, ribs, neck, skin, areoles, rng);
+}
+
+/// One spine cluster on its woolly cushion: outward is +Y, up the stem is +Z.
+/// 0 = soft growing bristles, 1 = full armour, 2 = worn stubs.
+fn spines(kind: usize, draft: bool, rng: &mut LineageRng) -> MeshData {
+    let mut m = MeshData::default();
+    let wool = [Vec3::new(0.52, 0.42, 0.26), Vec3::new(0.30, 0.27, 0.21), Vec3::new(0.12, 0.10, 0.08)][kind] * rng.range(0.9, 1.1);
+    // The foot of the cushion is the part's origin.
+    let r = [0.0056, 0.0046, 0.0044][kind];
+    crumb(&mut m, Vec3::Y * (r * 0.5), Vec3::Y, r, 0.0030, true, wool, rng);
+    let (flat, long) = if draft { (6, 2) } else { [(18, 10), (17, 8), (9, 4)][kind] };
+    let mut spine = |around: f32, raise: f32, len: f32, r: f32| {
+        let d = Vec3::new(around.cos() * raise.cos(), raise.sin(), around.sin() * raise.cos());
+        let x = d.any_orthonormal_vector();
+        let z = d.cross(x);
+        let (v, tone) = (m.positions.len() as u32, rng.range(0.75, 1.2));
+        let (foot, tip) = match kind {
+            0 => (Vec3::new(0.40, 0.27, 0.13), Vec3::new(0.62, 0.48, 0.27)),
+            1 => (Vec3::new(0.070, 0.050, 0.040), Vec3::new(0.44, 0.34, 0.24)),
+            _ => (Vec3::new(0.06, 0.05, 0.045), Vec3::new(0.20, 0.18, 0.16)),
+        };
+        let sag = Vec3::Z * (-len * 0.08);
+        for k in 0..3 {
+            let a = k as f32 * TAU / 3.0;
+            let n = x * a.cos() + z * a.sin();
+            for (p, c, t) in [(d * 0.001 + Vec3::Y * 0.0035 + n * r, foot, 0.0), (d * len + Vec3::Y * 0.0035 + sag + n * (r * 0.10), tip, 1.0)] {
+                m.positions.push(p);
+                m.normals.push(n);
+                m.uvs.push(Vec2::new(k as f32 / 3.0, t));
+                m.colors.push(c * tone);
+                m.wind_weights.push(0.0);
+                m.mat_ids.push(2);
+            }
+        }
+        for k in 0..3u32 {
+            let (a, b) = (v + k * 2, v + (k + 1) % 3 * 2);
+            m.indices.extend([a, a + 1, b, b, a + 1, b + 1]);
+        }
+    };
+    for i in 0..flat {
+        let a = (i as f32 + rng_at(i, 0.25)) * TAU / flat as f32;
+        spine(a, [0.75, 0.22, 0.25][kind] + rng_at(i + 40, 0.14), [0.028, 0.026, 0.019][kind] * (1.0 + rng_at(i + 80, 0.32)), [0.00045, 0.00065, 0.00065][kind]);
+    }
+    for i in 0..long {
+        // The longest spines point outward and down.
+        let a = -PI * 0.5 + (i as f32 / long as f32 - 0.4) * 4.4 + rng_at(i + 120, 0.3);
+        spine(a, 0.75 + rng_at(i + 160, 0.35), [0.041, 0.043, 0.032][kind] * (1.0 + rng_at(i + 200, 0.22)), [0.00060, 0.00120, 0.00110][kind]);
+    }
+    m
+}
+
+/// A fixed scatter of ±`amount`, so clusters differ by their own generator only where it matters.
+fn rng_at(i: usize, amount: f32) -> f32 {
+    ((i as f32 * 12.9898).sin() * 43_758.547).fract() * amount
+}
+
+/// A white, waxy, many-petalled flower on a scaly green tube.
+fn flower(rng: &mut LineageRng) -> (MeshData, MeshData) {
+    let (mut tube, mut petals) = (MeshData::default(), MeshData::default());
+    let long = 0.075;
+    let r = |t: f32| 0.011 + 0.012 * t * t;
+    let point = |i: usize, s: usize| {
+        let (t, a) = (i as f32 / 6.0, s as f32 * TAU / 12.0);
+        Vec3::new(a.cos() * r(t), long * t, a.sin() * r(t))
+    };
+    shell(&mut tube, 7, 12, [Vec3::Y * -0.004, Vec3::Y * (long * 0.8)], 1, point, |i, _| Vec3::new(0.13, 0.21, 0.07) * (0.8 + 0.06 * i as f32), |i, s| Vec2::new(s as f32 / 12.0, i as f32 / 6.0), |_| 0.0);
+    for ring in 0..3 {
+        for k in 0..13 {
+            let a = (k as f32 + ring as f32 * 0.33) * TAU / 13.0;
+            let (out, side) = (Vec3::new(a.cos(), 0.0, a.sin()), Vec3::new(-a.sin(), 0.0, a.cos()));
+            let open = 0.45 + 0.42 * ring as f32 + rng.range(-0.1, 0.1);
+            let l = rng.range(0.024, 0.030);
+            let rows: Vec<Row> = (0..5)
+                .map(|i| {
+                    let t = i as f32 / 4.0;
+                    let lean = open * (0.4 + 0.8 * t);
+                    let d = Vec3::Y * lean.cos() + out * lean.sin();
+                    let w = 0.0075 * (0.45 + 0.55 * (t * 2.0).min(1.0)) * (1.0 - t.powi(4) * 0.75);
+                    Row { at: out * 0.018 + Vec3::Y * (long * 0.93) + d * (l * t), side, up: (Vec3::Y * lean.sin() - out * lean.cos()), left: w, right: w }
+                })
+                .collect();
+            let c = if ring == 2 { Vec3::new(0.50, 0.58, 0.36) } else { Vec3::new(0.82, 0.82, 0.72) };
+            lamina(&mut petals, &rows, 0.18, 2, |t, _| c * (0.8 + 0.2 * t), |_| 0.0);
+        }
+    }
+    for k in 0..70 {
+        let a = k as f32 * 2.399_963;
+        let q = (k as f32 / 70.0).sqrt() * 0.016;
+        let foot = Vec3::new(a.cos() * q, long * 0.80, a.sin() * q);
+        crumb(&mut petals, foot + Vec3::Y * 0.014, Vec3::Y, 0.0016, 0.0018, true, Vec3::new(0.78, 0.60, 0.16), rng);
+        let x = Vec3::new(a.sin(), 0.0, -a.cos()) * 0.0004;
+        crate::parts::strip(&mut petals, &[foot - x, foot - x + Vec3::Y * 0.015], &[foot + x, foot + x + Vec3::Y * 0.015], 2, |_, _| Vec3::new(0.7, 0.68, 0.45));
+    }
+    (tube, petals)
+}

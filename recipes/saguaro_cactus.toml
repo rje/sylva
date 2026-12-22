@@ -9,17 +9,17 @@ default_seed = 8099               # deterministic default RNG seed
 accent_color = [0.76, 0.72, 0.58] # blossom/fruit/cap accent linear RGB [0..1]
 
 [growth]
-height = 6.2                      # target height (m)
+height = 6.8                      # target height (m)
 crown_radius = 1.8                # target horizontal crown/footprint radius (m)
 crown_base = 0.35                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.32               # base trunk/stem radius (m)
+trunk_radius = 0.25               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
 [bark]
-style = "green_culm"              # procedural bark micro-texture style
-base_color = [0.14, 0.28, 0.09]   # lower albedo linear RGB [0..1]
-crevice_color = [0.06, 0.14, 0.04] # fissure/crevice linear RGB [0..1]
-upper_color = [0.18, 0.34, 0.11]  # upper albedo linear RGB [0..1]
+style = "succulent_skin"              # procedural bark micro-texture style
+base_color = [0.130, 0.170, 0.082]   # lower albedo linear RGB [0..1]
+crevice_color = [0.175, 0.138, 0.098] # fissure/crevice linear RGB [0..1]
+upper_color = [0.165, 0.235, 0.095]  # upper albedo linear RGB [0..1]
 roughness = 0.56                  # PBR roughness [0.2..1.0]
 
 [foliage]

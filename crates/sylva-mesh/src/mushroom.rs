@@ -1,0 +1,244 @@
+//! Gilled mushrooms with a ring and a warty veil, in every stage from button to upturned old cap.
+
+use crate::parts::{Plant, crumb, shell, strip};
+use glam::{Quat, Vec2, Vec3};
+use std::f32::consts::TAU;
+use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, SpeciesRecipe};
+
+const SIDES: usize = 56;
+
+pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+    let mut plant = Plant::new(recipe, seed, age);
+    let mut rng = plant.lineage.rng(0xA3A1);
+    // One mushroom of each stage, then a few more at random.
+    let mut stages = vec![0.72 + 0.12 * rng.next_f32(), rng.range(0.40, 0.55), rng.range(0.10, 0.18)];
+    for _ in 0..rng.range(1.0, 4.0) as usize {
+        stages.push(rng.range(0.15, 1.0));
+    }
+    let mut taken: Vec<(Vec3, f32)> = Vec::new();
+    for (i, &g) in stages.iter().enumerate() {
+        let g = g * (0.3 + 0.7 * age);
+        let size = rng.range(0.82, 1.15);
+        let mut r = plant.lineage.child(i as u32, 0xCA95).rng(1);
+        let (mesh, cap_r) = mushroom(recipe, g, size, draft, &mut r);
+        let mut at = Vec3::ZERO;
+        for k in 0..60 {
+            if i > 0 {
+                let a = rng.range(0.0, TAU);
+                at = Vec3::new(a.cos(), 0.0, a.sin()) * (recipe.growth.crown_radius * (0.35 + 0.02 * k as f32) * rng.range(0.7, 1.2));
+            }
+            if taken.iter().all(|t| t.0.distance(at) > (t.1 + cap_r) * 0.96) {
+                break;
+            }
+        }
+        taken.push((at, cap_r));
+        let part = plant.part("Mushroom", MeshData::default(), MeshData::default(), mesh);
+        let turn = Quat::from_rotation_y(rng.range(0.0, TAU)) * Quat::from_rotation_x(rng.range(0.0, 0.10));
+        plant.place(part, at, turn, 1.0, rng.range(-0.3, 0.3), rng.range(0.0, TAU));
+    }
+    plant.finish(recipe.growth.trunk_radius)
+}
+
+fn smooth(t: f32) -> f32 {
+    let t = t.clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+/// A mushroom at stage `g`: 0 = egg, 0.45 = open dome, 0.8 = flat, 1 = upturned and fading. Returns the cap radius.
+fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut LineageRng) -> (MeshData, f32) {
+    let mut m = MeshData::default();
+    let sides = if draft { 24 } else { SIDES };
+    let red = Vec3::from_array(recipe.accent_color.unwrap_or([0.5, 0.03, 0.02]));
+    let flesh = Vec3::from_array(recipe.bark.base_color);
+    let soil = Vec3::new(0.085, 0.058, 0.036);
+    let height = recipe.growth.height * size * (0.30 + 0.70 * smooth(g / 0.75));
+    let cap_r = recipe.growth.height * size * (0.155 + 0.285 * smooth(g / 0.85));
+    let foot_r = recipe.growth.height * size * 0.050;
+
+    // Stem: a bulb in the ground, a slight waist and a flare under the cap.
+    let (bow, dir) = (rng.range(0.0, 0.10) * height, rng.range(0.0, TAU));
+    let bulb = foot_r * (1.72 + 0.5 * (1.0 - g));
+    let axis = |t: f32| Vec3::new(dir.cos(), 0.0, dir.sin()) * (bow * (t * 2.6).sin() * t) + Vec3::Y * (-0.014 * size + (height + 0.014 * size) * t);
+    let stem_r = |t: f32| {
+        let y = t * height;
+        let b = (y / (bulb * 2.1)).min(1.0);
+        let base = foot_r * (1.0 - 0.18 * t + 0.10 * (1.0 - ((t - 0.95) / 0.12).abs()).max(0.0));
+        base + (bulb - base) * (1.0 - smooth(b)) * (0.72 + 0.28 * smooth(b * 5.0))
+    };
+    let rings = if draft { 9 } else { 26 };
+    let phase = rng.range(0.0, TAU);
+    let fibre = |s: usize, t: f32| {
+        let a = s as f32 * TAU / sides as f32;
+        0.6 * (a * 9.0 + phase + t * 3.0).sin() + 0.4 * (a * 17.0 - phase + t * 9.0).sin()
+    };
+    let ring_t = |i: usize| i as f32 / (rings - 1) as f32;
+    shell(
+        &mut m,
+        rings,
+        sides,
+        [axis(0.0) - Vec3::Y * 0.002, axis(1.0) + Vec3::Y * 0.001],
+        2,
+        |i, s| {
+            let (t, a) = (ring_t(i), s as f32 * TAU / sides as f32);
+            axis(t) + Vec3::new(a.cos(), 0.0, a.sin()) * (stem_r(t) * (1.0 + 0.022 * fibre(s, t)))
+        },
+        |i, s| {
+            let t = ring_t(i);
+            let dirt = (1.0 - smooth(t * height / (0.020 * size))) * (0.65 + 0.35 * fibre(s, t));
+            (flesh * (0.88 + 0.08 * fibre(s, t))).lerp(soil, dirt.clamp(0.0, 0.92))
+        },
+        |i, s| Vec2::new(s as f32 / sides as f32 * 2.0, ring_t(i) * height / 0.06),
+        |i| ring_t(i) * 0.05,
+    );
+
+    // The cap's outline from the middle to the rim: it starts level and turns down by `curl`.
+    let curl = 2.05 - 2.25 * smooth(g * 0.62) - 0.55 * smooth((g - 0.5) / 0.5);
+    let (tilt_a, tilt) = (rng.range(0.0, TAU), Quat::from_rotation_x(rng.range(0.03, 0.16) * smooth(g * 2.0)));
+    let tilt = Quat::from_rotation_y(tilt_a) * tilt;
+    let n = if draft { 8 } else { 18 };
+    let mut top = vec![Vec2::ZERO];
+    for i in 0..n {
+        let t = (i as f32 + 0.5) / n as f32;
+        // Old caps dip in the middle and turn up at the rim.
+        let a = curl * t.powf(1.25) + 0.16 * smooth((g - 0.6) / 0.4) * (t * TAU * 0.8).cos();
+        top.push(top[i] + Vec2::new(a.cos(), -a.sin()) / n as f32);
+    }
+    let widest = top.iter().map(|p| p.x).fold(0.0, f32::max);
+    top.iter_mut().for_each(|p| *p *= cap_r / widest);
+    let rim = top[n];
+    let thick = |r: f32| cap_r * (0.018 + 0.15 * (1.0 - r / cap_r).max(0.0).powf(0.7));
+    // The underside runs back to the stem a flesh's thickness below the skin.
+    let below: Vec<Vec2> = (0..=n).rev().map(|i| top[i] - Vec2::Y * thick(top[i].x)).collect();
+    let under: Vec<Vec2> = below.iter().copied().filter(|p| p.x > foot_r * 0.4).collect();
+    let mut line: Vec<Vec2> = top[1..].to_vec();
+    line.push(rim + Vec2::new(cap_r * 0.004, -thick(rim.x) * 0.5));
+    line.extend(&under);
+    let seat = axis(1.0) + Vec3::Y * (thick(0.0) * 0.75);
+    let lobes = (rng.range(0.0, TAU), rng.range(0.012, 0.045) * smooth(g * 1.4));
+    let place = |p: Vec2, a: f32| {
+        let wave = 1.0 + lobes.1 * ((a * 3.0 + lobes.0).sin() + 0.5 * (a * 5.0 - lobes.0).sin()) * (p.x / cap_r).powi(2);
+        let lift = lobes.1 * 1.6 * (a * 4.0 + lobes.0 * 2.0).sin() * (p.x / cap_r).powi(3) * cap_r;
+        seat + tilt * Vec3::new(a.cos() * p.x * wave, p.y + lift, a.sin() * p.x * wave)
+    };
+    let fade = smooth((g - 0.78) / 0.22);
+    let ripe = red.lerp(Vec3::new(0.56, 0.20, 0.055), fade * 0.7);
+    let blotch = rng.range(0.0, TAU);
+    let skin = |p: Vec2, a: f32| {
+        let t = p.x / cap_r;
+        let mottle = 0.5 + 0.25 * (a * 3.0 + t * 5.0 + blotch).sin() + 0.25 * (a * 7.0 - t * 11.0).sin();
+        let rim = ripe.lerp(Vec3::new(0.62, 0.17, 0.025), 0.55);
+        (ripe * (0.82 + 0.3 * mottle)).lerp(rim, t.powi(5) * 0.85)
+    };
+    shell(
+        &mut m,
+        line.len(),
+        sides,
+        [place(Vec2::ZERO, 0.0), seat - Vec3::Y * (thick(0.0) * 1.05)],
+        2,
+        |i, s| {
+            let a = s as f32 * TAU / sides as f32;
+            // The thin rim is finely grooved in old caps.
+            let groove = if s % 2 == 0 { -0.004 } else { 0.0 } * cap_r * smooth((line[i].x / cap_r - 0.82) / 0.18) * smooth(g * 1.5);
+            place(line[i] + Vec2::Y * groove, a)
+        },
+        |i, s| match i {
+            _ if i < n => skin(line[i], s as f32 * TAU / sides as f32),
+            _ if i == n => Vec3::new(0.66, 0.36, 0.09),
+            _ => flesh * Vec3::new(0.92, 0.86, 0.72),
+        },
+        |i, s| Vec2::new(s as f32 / sides as f32 * 4.0, i as f32 / n as f32 * cap_r / 0.06),
+        |_| 0.05,
+    );
+
+    // Gills: deep crowded blades that stop short of the stem, with short ones between them at the rim.
+    if g > 0.22 {
+        let count = if draft { 40 } else { 168 };
+        let inner = foot_r * 1.25;
+        let deep = (0.0062 + 0.0030 * smooth(g)) * size;
+        for k in 0..count {
+            let a = (k as f32 + rng.range(-0.18, 0.18)) * TAU / count as f32;
+            let from = match k % 4 {
+                0 => inner,
+                2 => inner + (cap_r - inner) * rng.range(0.02, 0.25),
+                _ => inner + (cap_r - inner) * rng.range(0.45, 0.80),
+            };
+            let steps = if draft { 3 } else { 6 };
+            let (mut hi, mut lo) = (Vec::new(), Vec::new());
+            for i in 0..=steps {
+                let t = i as f32 / steps as f32;
+                let r = from + (rim.x * 0.985 - from) * t;
+                // Follow the underside at this radius.
+                let j = under.iter().position(|p| p.x <= r).unwrap_or(under.len() - 1).max(1);
+                let (p, q) = (under[j - 1], under[j]);
+                let f = if (p.x - q.x).abs() > 1e-6 { ((p.x - r) / (p.x - q.x)).clamp(0.0, 1.0) } else { 0.0 };
+                let at = p.lerp(q, f);
+                let d = deep * (0.10 + 0.90 * (1.0 - (2.0 * t - 0.9).abs().powf(2.6)).max(0.0));
+                hi.push(place(at + Vec2::Y * 0.0006, a));
+                lo.push(place(at - Vec2::Y * d, a));
+            }
+            let c = flesh * Vec3::new(0.98, 0.93, 0.80) * rng.range(0.92, 1.05);
+            strip(&mut m, &hi, &lo, 2, |_, low| if low { c * 1.04 } else { c * 0.55 });
+        }
+    }
+
+    // The ring: a soft skirt with a ragged, thickened, yellowish hem.
+    if g > 0.30 {
+        let t = 1.0 - (0.13 + 0.12 * smooth((g - 0.4) / 0.5));
+        let (at, r) = (axis(t), stem_r(t));
+        let drop = foot_r * rng.range(1.3, 1.9);
+        let wide = r + foot_r * rng.range(0.55, 1.15);
+        let tears: Vec<f32> = (0..sides).map(|_| rng.range(0.0, 1.0).powi(3)).collect();
+        let (pleat, sag) = (rng.range(5.0, 9.0).round(), rng.range(0.0, TAU));
+        let rows = 7;
+        // Down the outside, round the hem and back up the inside.
+        let skirt = |i: usize, s: usize| {
+            let inside = i >= rows;
+            let v = if inside { (2 * rows - 1 - i) as f32 } else { i as f32 } / (rows - 1) as f32;
+            let a = s as f32 * TAU / sides as f32;
+            let fold = 1.0 + 0.13 * v * (a * pleat + sag).sin();
+            let q = r * 0.93 + (wide - r * 0.93) * v.powf(1.5) * fold - if inside { 0.0007 + 0.0005 * v } else { 0.0 };
+            let y = -drop * v * (1.0 - 0.22 * tears[s] * v) + 0.12 * drop * (a * 2.0 + sag).sin() * v;
+            at + Vec3::new(a.cos() * q, y, a.sin() * q)
+        };
+        let shade = |i: usize, _s: usize| {
+            let v = 1.0 - (i as f32 - rows as f32 + 0.5).abs() / rows as f32;
+            flesh.lerp(Vec3::new(0.66, 0.50, 0.20), v.powi(6) * 0.8) * (0.96 - 0.12 * v)
+        };
+        shell(&mut m, 2 * rows, sides, [at + Vec3::Y * (foot_r * 0.05), at - Vec3::Y * (foot_r * 0.05)], 2, skirt, shade, |i, s| Vec2::new(s as f32 / sides as f32 * 2.0, i as f32 * 0.05), |_| 0.05);
+    }
+
+    // Veil remains: broken rings of scales on the bulb, and warts on the cap that thin out with age.
+    let cream = flesh * Vec3::new(0.95, 0.90, 0.78);
+    for band in 0..3 {
+        let t = (bulb * (0.75 + 0.62 * band as f32) + 0.004 * size) / height;
+        let around = 26 - band * 4;
+        for k in 0..around {
+            if rng.chance(0.18) {
+                continue;
+            }
+            let a = (k as f32 + rng.range(-0.3, 0.3)) * TAU / around as f32;
+            let out = Vec3::new(a.cos(), 0.35, a.sin()).normalize();
+            let at = axis(t + rng.range(-0.012, 0.012)) + Vec3::new(a.cos(), 0.0, a.sin()) * (stem_r(t) * 0.97);
+            crumb(&mut m, at, out, bulb * rng.range(0.10, 0.17), bulb * rng.range(0.10, 0.18), true, cream * rng.range(0.85, 1.05), rng);
+        }
+    }
+    let warts = if draft { 40 } else { (190.0 - 95.0 * smooth((g - 0.7) / 0.3)) as usize };
+    let grown = smooth(g / 0.6);
+    for k in 0..warts {
+        let t = ((k as f32 + 0.5) / warts as f32).powf(0.46) * 0.985;
+        let a = k as f32 * 2.399_963 + rng.range(-0.25, 0.25);
+        let i = ((t * n as f32) as usize).min(n - 1);
+        let p = top[i].lerp(top[i + 1], t * n as f32 - i as f32);
+        let at = place(p, a);
+        let e = 0.012;
+        let q = top[i + 1] - top[i];
+        let run = place(p + q * 0.1, a) - at;
+        let out = run.cross(place(p, a - e) - at).normalize_or(Vec3::Y);
+        let out = if out.dot(tilt * Vec3::new(-q.y * a.cos(), q.x, -q.y * a.sin())) < 0.0 { -out } else { out };
+        // Large and touching on a button; small, scattered and denser at the rim once the cap has spread.
+        let w = cap_r * (0.105 - 0.052 * grown) * (1.12 - 0.50 * t * grown) * rng.range(0.55, 1.25);
+        let tall = w * rng.range(0.55, 0.95) * (1.0 - 0.25 * grown);
+        crumb(&mut m, at, out, w, tall, g < 0.35, cream * rng.range(0.88, 1.06), rng);
+    }
+    (m, cap_r)
+}

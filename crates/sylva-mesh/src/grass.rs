@@ -1,0 +1,191 @@
+//! Tufted meadow grasses: leafy shoots, and flowering stems that stand well above them.
+
+use crate::families::add_tube;
+use crate::parts::{Plant, Row, along, arch, is_growing, lamina, withered};
+use glam::{Quat, Vec3};
+use std::f32::consts::TAU;
+use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
+
+const GOLDEN: f32 = 2.399_963;
+
+pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+    let mut plant = Plant::new(recipe, seed, age);
+    let mut rng = plant.lineage.rng(0x6A55);
+    let leaf = recipe.foliage.color_for_season(season);
+    let grown = 0.35 + 0.65 * age;
+    let (long, wide) = (recipe.foliage.leaf_length * grown, recipe.foliage.leaf_width);
+    let tuft = recipe.growth.crown_radius * grown;
+
+    let shoots: Vec<_> = (0..if draft { 2 } else { 6 })
+        .map(|k| {
+            let mut r = plant.lineage.child(k, 0x5007).rng(1);
+            let (sheath, blades) = shoot(long, wide, leaf, 0.0, draft, &mut r);
+            plant.part("Shoot", sheath, blades, MeshData::default())
+        })
+        .collect();
+    let old: Vec<_> = (0..2)
+        .map(|k| {
+            let mut r = plant.lineage.child(k, 0x01D5).rng(1);
+            let (sheath, blades) = shoot(long * 0.8, wide * 0.8, leaf, 1.0, draft, &mut r);
+            plant.part("OldShoot", sheath, blades, MeshData::default())
+        })
+        .collect();
+    let n = (rng.range(150.0, 210.0) * (0.25 + 0.75 * age)) as usize;
+    for i in 0..n {
+        let u = ((i as f32 + 0.5) / n as f32).sqrt();
+        let az = i as f32 * GOLDEN + rng.range(-0.3, 0.3);
+        let at = Vec3::new(az.sin(), 0.0, az.cos()) * (tuft * u * rng.range(0.85, 1.1));
+        // Shoots at the rim lean outward; those in the middle stand up.
+        let lean = 0.06 + 0.52 * u * u + rng.range(-0.08, 0.10);
+        let turn = Quat::from_rotation_y(az) * Quat::from_rotation_x(lean) * Quat::from_rotation_y(rng.range(0.0, TAU));
+        let is_old = u > 0.45 && rng.chance(if is_growing(season) { 0.10 } else { 0.32 });
+        let part = if is_old { old[i % old.len()] } else { shoots[i % shoots.len()] };
+        plant.place(part, at - Vec3::Y * 0.004, turn, rng.range(0.72, 1.12), rng.range(-0.8, 0.8), rng.range(0.0, TAU));
+    }
+
+    // Flowering stems come with summer and stand as straw into autumn.
+    if matches!(season, Season::Summer | Season::Autumn) && age > 0.3 {
+        let dry = if season == Season::Autumn { 0.85 } else { 0.0 };
+        let stems: Vec<_> = (0..if draft { 1 } else { 5 })
+            .map(|k| {
+                let mut r = plant.lineage.child(k, 0xC017).rng(1);
+                let (stem, blades, ear) = flowering_stem(recipe.growth.height, long, wide, leaf, dry, draft, &mut r);
+                plant.part("FloweringStem", stem, blades, ear)
+            })
+            .collect();
+        for i in 0..rng.range(15.0, 32.0) as usize {
+            let u = rng.next_f32().sqrt();
+            let az = i as f32 * GOLDEN + rng.range(-0.5, 0.5);
+            let at = Vec3::new(az.sin(), 0.0, az.cos()) * (tuft * 0.85 * u);
+            let turn = Quat::from_rotation_y(az) * Quat::from_rotation_x(0.03 + 0.20 * u + rng.range(-0.05, 0.05));
+            plant.place(stems[i % stems.len()], at - Vec3::Y * 0.004, turn, rng.range(0.74, 1.0), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
+        }
+    }
+    add_tube(&mut plant.body, &[Vec3::Y * -0.03, Vec3::Y * -0.012, Vec3::Y * 0.002], &[tuft * 0.8, tuft * 0.95, tuft * 0.7], leaf * 0.3, withered(leaf, 1.0) * 0.5, 14, 0, true);
+    plant.finish(recipe.growth.trunk_radius)
+}
+
+/// One blade leaving `from` toward +Z, turned by `yaw` around the stem.
+#[allow(clippy::too_many_arguments)]
+fn blade(m: &mut MeshData, from: Vec3, yaw: f32, rise: f32, bend: f32, len: f32, width: f32, color: Vec3, tip_dead: f32, draft: bool, rng: &mut LineageRng) {
+    let steps = if draft { 5 } else { 10 };
+    let pts = arch(rise, bend, 1.5, len, steps);
+    let turn = Quat::from_rotation_y(yaw);
+    let (twist, sway) = (rng.range(-1.1, 1.1), rng.range(-0.10, 0.10) * len);
+    let rows: Vec<Row> = (0..=steps)
+        .map(|i| {
+            let t = i as f32 / steps as f32;
+            let (p, d) = along(&pts, t);
+            let up = d.cross(Vec3::X).normalize_or(Vec3::Y);
+            let roll = Quat::from_axis_angle(d, twist * t * t);
+            let half = 0.5 * width * (0.72 + 0.28 * (t / 0.15).min(1.0)) * (1.0 - t.powf(2.4)).max(0.0);
+            Row { at: from + turn * (p + Vec3::X * (sway * t * t)), side: turn * (roll * Vec3::X), up: turn * (roll * up), left: half, right: half }
+        })
+        .collect();
+    let c = |t: f32, s: f32| withered(color * (0.72 + 0.34 * t + 0.05 * s.abs()), tip_dead * ((t - 0.55) / 0.45).max(0.0));
+    lamina(m, &rows, 0.32, 1, c, |t| 0.1 + 0.9 * t);
+}
+
+/// A leafy shoot: rolled sheaths, reddish at the base, with blades in two ranks.
+fn shoot(long: f32, wide: f32, leaf: Vec3, dead: f32, draft: bool, rng: &mut LineageRng) -> (MeshData, MeshData) {
+    let (mut sheath, mut blades) = (MeshData::default(), MeshData::default());
+    let h = long * rng.range(0.24, 0.36);
+    let r = wide * 0.30;
+    let green = withered(leaf, dead);
+    let base = Vec3::new(0.24, 0.085, 0.075).lerp(green, 0.3);
+    add_tube(&mut sheath, &[Vec3::ZERO, Vec3::Y * (h * 0.3), Vec3::Y * h], &[r * 1.3, r * 1.1, r * 0.6], base, green * 0.95, 5, 0, true);
+    let n = if draft { 2 } else { 4 };
+    for k in 0..n {
+        let u = k as f32 / (n - 1) as f32;
+        let yaw = if k % 2 == 0 { 0.0 } else { TAU / 2.0 } + rng.range(-0.45, 0.45);
+        // The youngest blade is the highest and the straightest.
+        let rise = 0.85 + 0.50 * u + rng.range(-0.14, 0.14);
+        let bend = (1.75 - 1.0 * u) * rng.range(0.6, 1.25) + dead * 0.6;
+        let l = long * rng.range(0.55, 1.0) * (0.72 + 0.28 * u);
+        let tip = if rng.chance(0.30) { rng.range(0.4, 1.0) } else { 0.0 };
+        blade(&mut blades, Vec3::Y * (h * (0.42 + 0.55 * u)), yaw, rise, bend, l, wide * rng.range(0.72, 1.1), green * rng.range(0.84, 1.16), tip.max(dead), draft, rng);
+    }
+    (sheath, blades)
+}
+
+/// A flowering stem `height` tall: joints, stem leaves and an open, one-sided flower head.
+fn flowering_stem(height: f32, long: f32, wide: f32, leaf: Vec3, dry: f32, draft: bool, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
+    let (mut stem, mut blades, mut ear) = (MeshData::default(), MeshData::default(), MeshData::default());
+    let green = withered(leaf, dry);
+    let head = rng.range(0.13, 0.22);
+    let (nod, side) = (rng.range(0.25, 0.7), rng.range(-0.05, 0.05) * height);
+    let steps = 22;
+    let mut pts = arch(1.55, nod, 4.0, height, steps);
+    for (i, p) in pts.iter_mut().enumerate() {
+        let t = i as f32 / steps as f32;
+        p.x = side * t * t;
+    }
+    let radius = |t: f32| 0.0013 * (1.0 - 0.72 * t);
+    let radii: Vec<f32> = (0..=steps).map(|i| radius(i as f32 / steps as f32)).collect();
+    add_tube(&mut stem, &pts, &radii, green.lerp(Vec3::new(0.24, 0.09, 0.08), 0.35), green * 1.12, 5, 0, true);
+    // Swollen dark joints, each with a sheath and a short blade above it.
+    let joints = 3;
+    for j in 0..joints {
+        let t = [0.10, 0.27, 0.47][j] * rng.range(0.9, 1.1);
+        let (p, d) = along(&pts, t);
+        let r = radius(t);
+        add_tube(&mut stem, &[p - d * 0.003, p, p + d * 0.003], &[r * 0.95, r * 1.6, r * 0.95], Vec3::new(0.10, 0.05, 0.03), Vec3::new(0.12, 0.07, 0.03), 5, 0, false);
+        let top = t + rng.range(0.11, 0.15);
+        let (q, _) = along(&pts, top);
+        let (mid, _) = along(&pts, (t + top) * 0.5);
+        add_tube(&mut stem, &[p + d * 0.002, mid, q], &[r * 1.35, r * 1.4, r * 1.2], green * 0.95, green, 5, 0, false);
+        let l = (long * rng.range(0.40, 0.75) * (1.0 - 0.18 * j as f32)).max(0.05);
+        blade(&mut blades, q, GOLDEN * j as f32 * 1.3 + rng.range(-0.3, 0.3), 1.05, rng.range(0.7, 1.5), l, wide * 0.8, green, 0.4 + dry, draft, rng);
+    }
+    // Branches leave the axis at uneven intervals toward two sides, the lowest the longest.
+    let nodes = if draft { 5 } else { 9 };
+    let start = 1.0 - head / height;
+    for k in 0..nodes {
+        let u = (k as f32 + rng.range(-0.22, 0.22)).max(0.0) / nodes as f32;
+        let (p, d) = along(&pts, start + (1.0 - start) * u);
+        let flank = if k % 2 == 0 { 1.0 } else { -1.0 };
+        for b in 0..if k < 3 { 2 } else { 1 } {
+            let a = flank * rng.range(0.35, 1.0) + b as f32 * 0.5;
+            let out = Vec3::new(a.sin(), 0.0, a.cos());
+            let l = head * (0.40 * (1.0 - u) + 0.05) * if b == 0 { 1.0 } else { 0.45 } * rng.range(0.85, 1.15);
+            let dir = (d * rng.range(1.0, 1.7) + out * 0.8).normalize();
+            let end = p + dir * l - Vec3::Y * (l * 0.10);
+            let mid = p + dir * (l * 0.5);
+            add_tube(&mut stem, &[p, mid, end], &[0.00035, 0.00028, 0.00020], green, green * 1.1, 3, 0, false);
+            let grains = ((l / 0.011) as usize).clamp(1, if b == 0 { 6 } else { 2 });
+            for g in 0..grains {
+                let v = 1.0 - g as f32 / grains as f32 * 0.72;
+                let at = if v > 0.5 { mid.lerp(end, v * 2.0 - 1.0) } else { p.lerp(mid, v * 2.0) };
+                let yaw = if g % 2 == 0 { 0.32 } else { -0.32 };
+                let aim = (dir + dir.cross(Vec3::Y).normalize_or(Vec3::X) * if g == 0 { 0.0 } else { yaw } + Vec3::Y * 0.15).normalize();
+                spikelet(&mut ear, at, aim, rng.range(0.0125, 0.0150), green, dry, draft, rng);
+            }
+        }
+    }
+    let (tip, d) = along(&pts, 1.0);
+    spikelet(&mut ear, tip - d * 0.001, d, 0.0135, green, dry, draft, rng);
+    (stem, blades, ear)
+}
+
+/// A slim, flattened spindle of overlapping scales, green and wine red with pale edges.
+#[allow(clippy::too_many_arguments)]
+fn spikelet(m: &mut MeshData, at: Vec3, dir: Vec3, len: f32, green: Vec3, dry: f32, draft: bool, rng: &mut LineageRng) {
+    let flat = Quat::from_axis_angle(dir, rng.range(0.0, TAU)) * dir.any_orthonormal_vector();
+    let thick = dir.cross(flat);
+    let wine = withered(Vec3::new(0.17, 0.045, 0.075), dry * 0.8);
+    let blush = rng.range(0.15, 0.8);
+    let n = if draft { 3 } else { 7 };
+    for i in 0..n {
+        let u = i as f32 / n as f32;
+        let s = if i % 2 == 0 { 1.0 } else { -1.0 };
+        let l = len * (0.46 - 0.10 * u);
+        let base = at + dir * (len * 0.62 * u);
+        let aim = (dir + flat * (s * 0.17)).normalize();
+        let up = (flat * s - dir * 0.1).normalize();
+        let half = len * 0.080;
+        let row = |v: f32, w: f32, lift: f32| Row { at: base + aim * (l * v) + up * (lift * len), side: thick, up, left: w, right: w };
+        let rows = [row(0.0, half * 0.35, 0.0), row(0.40, half, 0.035), row(0.75, half * 0.7, 0.025), row(1.0, 0.0, 0.0)];
+        let pale = withered(Vec3::new(0.42, 0.44, 0.24), dry);
+        lamina(m, &rows, -0.75, 2, |t, e| if e == 0.0 { green.lerp(wine, blush * t) } else { green.lerp(wine, blush).lerp(pale, 0.35) }, |_| 0.95);
+    }
+}

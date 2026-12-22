@@ -276,7 +276,8 @@ impl GBuffer {
                     }
                     if let Some(nt) = mat.normal {
                         let m = nt.data(st, lod) * 2.0 - Vec3::ONE;
-                        n = (tan * m.x + bit * m.y + n * m.z.max(0.05)).normalize_or(n);
+                        // A short map normal means the texel holds surfaces that disagree; keep that.
+                        n = (tan * m.x + bit * m.y + n * m.z.max(0.05)).normalize_or(n) * m.length().min(1.0);
                     }
                     let orm = mat.orm.map_or(Vec3::new(1.0, mat.default_rough, 0.0), |o| o.data(st, lod));
                     self.px[i] = GSample {

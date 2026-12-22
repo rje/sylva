@@ -24,14 +24,19 @@ const FOV_DEG: f32 = 40.0;
 fn leaf_spot(a: &GeneratedAsset, toward: Vec3) -> Vec3 {
     let organs = &a.graph.organs;
     let centre = (a.graph.bounds_min + a.graph.bounds_max) * 0.5;
-    let score = |i: usize| (organs.position[i] - centre).dot(toward) - (organs.position[i].y - 1.6).abs() * 0.6;
-    (0..organs.len()).max_by(|&x, &y| score(x).total_cmp(&score(y))).map_or(centre, |i| {
+    if a.graph.height() < 0.4 {
+        return centre;
+    }
+    let eye = (a.graph.bounds_max.y * 0.6).min(1.6);
+    let spot = |i: usize| {
         let mid = a.prototypes.get(organs.proto_id[i].0 as usize).map_or(Vec3::ZERO, |p| {
             let (lo, hi) = p.foliage.bounds();
             if p.foliage.is_empty() { Vec3::ZERO } else { (lo + hi) * 0.5 }
         });
         organs.matrix(i).transform_point3(mid)
-    })
+    };
+    let score = |p: &Vec3| (*p - centre).dot(toward) - (p.y - eye).abs() * if eye < 1.6 { 2.0 } else { 0.6 };
+    (0..organs.len()).map(spot).max_by(|p, q| score(p).total_cmp(&score(q))).unwrap_or(centre)
 }
 
 /// Where the lowest bough leaves the trunk.

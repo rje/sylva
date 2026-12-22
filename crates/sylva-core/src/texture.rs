@@ -179,7 +179,14 @@ pub struct TextureSet {
     /// Packed ORM: R = AO, G = Roughness, B = Metallic (0).
     pub leaf_orm: ImageBuf,
     pub leaf_sss: ImageBuf,
+    /// Fine grain for flowers, fruit, spines and flesh. Averages `ACCENT_REF`; vertex colours carry the hue.
+    pub accent_albedo: ImageBuf,
+    pub accent_normal: ImageBuf,
+    pub accent_orm: ImageBuf,
 }
+
+/// Linear grey that `accent_albedo` averages.
+pub const ACCENT_REF: f32 = 0.5;
 
 impl TextureSet {
     pub fn write_all(&self, dir: &Path) -> Result<(), String> {
@@ -188,6 +195,12 @@ impl TextureSet {
 
     pub fn write_bark_only(&self, dir: &Path) -> Result<(), String> {
         self.write_subset(dir, false)
+    }
+
+    pub fn write_accent(&self, dir: &Path) -> Result<(), String> {
+        self.accent_albedo.write_png_rgb8(&dir.join("accent_albedo.png"))?;
+        self.accent_normal.write_png_rgb8(&dir.join("accent_normal.png"))?;
+        self.accent_orm.write_png_rgb8(&dir.join("accent_orm.png"))
     }
 
     fn write_subset(&self, dir: &Path, include_leaf: bool) -> Result<(), String> {

@@ -161,6 +161,13 @@ pub fn export_asset_with_options(
         && asset.lods.as_ref().and_then(|l| l.impostor_depth.as_ref()).is_some();
     let has_impostor_depth_winter = opts.include_impostor
         && asset.lods.as_ref().and_then(|l| l.impostor_depth_winter.as_ref()).is_some();
+    let impostor_sun: Vec<_> = asset
+        .lods
+        .iter()
+        .filter(|_| opts.include_impostor)
+        .flat_map(|l| [("impostor_sun.png", &l.impostor_sun), ("impostor_sun_winter.png", &l.impostor_sun_winter)])
+        .filter_map(|(name, img)| Some((tex_dir.join(name), img.as_ref()?)))
+        .collect();
     let has_impostor_orm = opts.include_impostor
         && asset.lods.as_ref().and_then(|l| l.impostor_orm.as_ref()).is_some();
     let has_impostor_orm_winter = opts.include_impostor
@@ -192,10 +199,7 @@ pub fn export_asset_with_options(
             .lods
             .as_ref()
             .is_some_and(|l| l.levels.iter().any(|lvl| lvl.mesh.mat_ids.contains(&2)));
-    let accent_base = recipe
-        .accent_color
-        .map(glam::Vec3::from_array)
-        .unwrap_or(glam::Vec3::new(0.62, 0.46, 0.30));
+    let accent_base = glam::Vec3::splat(sylva_core::ACCENT_REF);
 
     // Write textures + all layers in parallel!
     std::thread::scope(|s| -> Result<()> {
@@ -210,6 +214,9 @@ pub fn export_asset_with_options(
                     .textures
                     .write_bark_only(&tex_dir)
                     .map_err(|e| anyhow::anyhow!("Failed writing bark textures: {e}"))?;
+            }
+            if has_accent {
+                asset.textures.write_accent(&tex_dir).map_err(|e| anyhow::anyhow!("Failed writing accent textures: {e}"))?;
             }
             if has_impostor_atlas
                 && let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas.as_ref()) {
@@ -253,6 +260,9 @@ pub fn export_asset_with_options(
                     sss.write_png_l8(&impostor_sss_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_sss.png: {e}"))?;
                 }
+            for (path, img) in &impostor_sun {
+                img.write_png(path).map_err(|e| anyhow::anyhow!("Failed writing {}: {e}", path.display()))?;
+            }
             if has_lod_cards {
                 if let Some(ca) = asset.lods.as_ref().and_then(|l| l.lod_card_albedo.as_ref()) {
                     ca.write_png(&lod_card_albedo_path)
@@ -401,6 +411,9 @@ pub fn export_asset_with_options(
         files.push(tex_dir.join("leaf_orm.png"));
         files.push(tex_dir.join("leaf_sss.png"));
     }
+    if has_accent {
+        files.extend(["accent_albedo.png", "accent_normal.png", "accent_orm.png"].map(|f| tex_dir.join(f)));
+    }
     if write_skel {
         files.push(skel_path);
     }
@@ -438,6 +451,7 @@ pub fn export_asset_with_options(
     if has_impostor_sss {
         files.push(impostor_sss_path);
     }
+    files.extend(impostor_sun.into_iter().map(|(path, _)| path));
     if has_lod_cards {
         files.push(lod_card_albedo_path);
         if lod_card_normal_path.exists() {
@@ -1467,15 +1481,13 @@ fn write_mtl_layer(
         )?;
     }
     if has_accent {
-        let ac = recipe.accent_color.unwrap_or([0.62, 0.46, 0.30]);
-        let acc_rough = if recipe.solver == sylva_core::GrowthSolver::Fungi { 0.84 } else { 0.70 };
         add_dual_mat(
             "Accent",
-            ac,
-            acc_rough,
-            None,
-            None,
-            None,
+            [sylva_core::ACCENT_REF; 3],
+            recipe.accent_roughness,
+            Some("../textures/accent_albedo.png"),
+            Some("../textures/accent_normal.png"),
+            Some("../textures/accent_orm.png"),
             None,
             None,
             [0.0; 3],
@@ -3283,7 +3295,10 @@ mod tests {
                 leaf_albedo: img.clone(),
                 leaf_normal: img.clone(),
                 leaf_orm: img.clone(),
-                leaf_sss: img,
+                leaf_sss: img.clone(),
+                accent_albedo: img.clone(),
+                accent_normal: img.clone(),
+                accent_orm: img,
             },
             bark_tint: Vec3::new(0.2, 0.16, 0.12),
             bark_upper_tint: Vec3::new(0.22, 0.18, 0.14),
@@ -3334,6 +3349,7 @@ mod tests {
             conifer: None,
             variant: None,
             accent_color: None,
+            accent_roughness: 0.72,
             variation: 1.0,
             authored_seed: None,
             edits: vec![],
@@ -3396,6 +3412,8 @@ mod tests {
             impostor_orm: None,
             impostor_orm_winter: None,
             impostor_sss: None,
+            impostor_sun: None,
+            impostor_sun_winter: None,
             impostor_meta: sylva_core::ImpostorMeta {
                 projection: "hemi_octahedral_azimuth_elev_4x4".into(),
                 grid_size: 4,
@@ -3456,6 +3474,7 @@ mod tests {
             conifer: None,
             variant: None,
             accent_color: None,
+            accent_roughness: 0.72,
             variation: 1.0,
             authored_seed: None,
             edits: vec![],

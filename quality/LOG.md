@@ -20,3 +20,17 @@ this was reported before. The preview renderer did not show it either.
 - Hundreds of triangles per tree at branch bases were inside out. Pinched cells and folded creases are resolved.
 - Geometry time, old and new builds run in turn: oak 47–51 → 32–44 ms, pine 15–16 → 19–21 ms, spruce 17–18 → 26–30 ms.
   Worse: pine and spruce take longer, and hero triangles rose (oak 436k → 468k, pine 199k → 230k, spruce 376k → 418k).
+
+**Four exemplars rebuilt; light and distance views corrected.** Sword fern, meadow fescue, saguaro and fly agaric are
+now modelled from their reference photos in modules of their own, on shared parts. Flower and fruit colours come from
+exported textures; the preview used to paint them itself.
+- The preview's shadow map never covered less than 5.5 m, with a bias of 4 to 12 cm, so small plants had almost no
+  shadows on themselves and trees leaked light. It now fits the plant.
+- Impostors looked up shadows in the nearest baked view, which put dark blotches on the wrong leaves. They now store
+  how much sun reaches each texel for any sun direction (`impostor_sun.png`): 3 texture reads per pixel instead of 16.
+- Card and impostor normals keep the plain average of the leaves under a texel, and light is computed from its length.
+- Bad views out of 85, before -> after. Impostors: spruce 71 -> 28, fern 41 -> 10, oak 47 -> 51.
+  Spruce LOD0 28 -> 7. Still failing: every impostor and most card levels.
+- Species with clean geometry: 16 -> 18 of 34 (all six exemplars clean).
+- Worse: fern 158k triangles, saguaro 8,258 placed parts and 5.2 ms against a 2 ms budget; echeveria looks pale now
+  that the preview no longer recolours it.

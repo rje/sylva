@@ -283,7 +283,7 @@ pub fn bark_cyl_displacement(
             let ring = (height_v * 14.0).sin();
             ring * 0.45
         }
-        sylva_core::BarkStyle::SmoothGrey | sylva_core::BarkStyle::GreenCulm => 0.0,
+        sylva_core::BarkStyle::SmoothGrey | sylva_core::BarkStyle::GreenCulm | sylva_core::BarkStyle::SucculentSkin => 0.0,
         sylva_core::BarkStyle::WeatheredGrey | sylva_core::BarkStyle::FibrousFern | sylva_core::BarkStyle::CypressFibrous => {
             let warp = value3(cx * 0.8, y_s * 1.1, cz * 0.8, seed + 33) * 1.1;
             let r = (angle * 10.0 + warp * 3.0).sin() * 0.5 + 0.5;

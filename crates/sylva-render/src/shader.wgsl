@@ -55,7 +55,6 @@ struct VertOut {
     @location(1) world_n: vec3<f32>,
     @location(2) uv: vec2<f32>,
     @location(3) color: vec3<f32>,
-    @location(4) light_pos: vec4<f32>,
     @location(5) occ: f32,
     @location(6) proto_id: f32,
     @location(7) wind_w: f32,
@@ -113,7 +112,6 @@ fn vs_main(v: VertIn, inst: InstIn) -> VertOut {
     let tj = inst.tint_phase.x;
     let shift = vec3<f32>(1.0 + tj * 0.16, 1.0 + tj * 0.07, 1.0 - tj * 0.10);
     out.color = v.color * shift;
-    out.light_pos = g.light_view_proj * vec4<f32>(wp + wn * 0.012, 1.0);
     out.occ = clamp(inst.tint_phase.z, 0.0, 1.0);
     out.proto_id = inst.tint_phase.w;
     out.wind_w = v.wind_w;
@@ -135,16 +133,24 @@ fn perturb_normal(n: vec3<f32>, wp: vec3<f32>, uv: vec2<f32>, map_n: vec3<f32>, 
     }
     let invmax = inverseSqrt(max_len);
     let mn = vec3<f32>(map_n.x * strength, map_n.y * strength, map_n.z);
-    return normalize(t * (invmax * mn.x) + b * (invmax * mn.y) + n * mn.z);
+    // Length carries how far the surfaces under this texel agree; see mean_sun.
+    return normalize(t * (invmax * mn.x) + b * (invmax * mn.y) + n * mn.z) * min(length(map_n), 1.0);
 }
 
-fn pcf_shadow(lp: vec4<f32>, ndotl: f32, world_pos: vec3<f32>) -> f32 {
-    let proj = lp.xyz / max(lp.w, 1e-5);
+fn pcf_shadow(n: vec3<f32>, world_pos: vec3<f32>) -> f32 {
+    let m = g.light_view_proj;
+    let texel_m = 2.0 / (2048.0 * length(vec3<f32>(m[0][0], m[1][0], m[2][0])));
+    // Step off the surface on its sunny side by the width of the filter, so it never shades itself.
+    let facing = select(-1.0, 1.0, dot(n, g.sun_dir.xyz) >= 0.0);
+    let lp = m * vec4<f32>(world_pos + n * (facing * 2.2 * texel_m), 1.0);
+    var proj = lp.xyz / max(lp.w, 1e-5);
+    // Ground far down-sun lies beyond the map's depth but is still in the plant's shadow.
+    proj.z = min(proj.z, 1.0);
     let uv = vec2<f32>(proj.x * 0.5 + 0.5, -proj.y * 0.5 + 0.5);
-    if uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || proj.z < 0.0 || proj.z > 1.0 {
+    if uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || proj.z < 0.0 {
         return 1.0;
     }
-    let bias = max(0.0024 * (1.0 - ndotl), 0.0007);
+    let bias = texel_m * length(vec3<f32>(m[0][2], m[1][2], m[2][2]));
     let texel = 1.0 / 2048.0;
     // 16-tap rotated Vogel-disk PCF eliminates blocky shadow stair-stepping across trunks!
     let rot = fract(sin(dot(world_pos.xz, vec2<f32>(12.9898, 78.233))) * 43758.5453) * 6.283185;
@@ -208,6 +214,8 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
     if (is_foliage || is_accent) && !is_front {
         n = -n;
     }
+
+    let surface_n = n;
 
     // Diagnostic Overlay Modes (Phase 3)
     if diag_mode > 0 && !is_ground {
@@ -273,27 +281,12 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         n = perturb_normal(n, in.world_pos, in.uv, map_n, 1.0);
         sss_mask = textureSample(sss_tex, mat_smp, in.uv).r;
     } else if is_accent {
-        // Dual-frequency procedural micro-grain + 3D organic bump normal (kills plastic/clay sheen on fungi/succulents/cacti!)
-        let wp = in.world_pos;
-        let micro = sin(wp.x * 38.0 + wp.y * 23.0) * cos(wp.z * 31.0);
-        let micro2 = sin(wp.x * 112.0 - wp.z * 97.0) * cos(wp.y * 89.0);
-        let grain = micro * 0.62 + micro2 * 0.38;
-        let bump_h = micro * 0.0045 + micro2 * 0.0022;
-        let bn_x = dpdx(bump_h);
-        let bn_y = dpdy(bump_h);
-        let dp1 = dpdx(wp);
-        let dp2 = dpdy(wp);
-        let bump_n = cross(dp2, n) * bn_x + cross(n, dp1) * bn_y;
-        n = normalize(n - bump_n * 18.0);
-        let warm_bounce = select(1.0, 1.16, in.color.r > 0.65 && in.color.g > 0.35 && in.color.b < 0.25);
-        albedo = in.color * (0.89 + 0.11 * grain) * warm_bounce;
-        let is_crimson_cap = in.color.r > 0.42 && in.color.g < 0.20 && in.color.b < 0.12;
-        let is_gold_petal = in.color.r > 0.72 && in.color.g > 0.52 && in.color.b < 0.24;
-        rough = select(
-            select(0.80 + 0.12 * grain, 0.66 + 0.10 * grain, is_gold_petal),
-            clamp(0.46 + 0.12 * grain, 0.36, 0.60),
-            is_crimson_cap,
-        );
+        albedo = textureSample(mat_tex, mat_smp, in.uv).rgb * in.color / g.bark_base.rgb;
+        let orm = textureSample(orm_tex, mat_smp, in.uv).rgb;
+        let raw_n = textureSample(norm_tex, mat_smp, in.uv).xyz * 2.0 - 1.0;
+        ao = orm.r;
+        rough = orm.g;
+        n = perturb_normal(n, in.world_pos, in.uv, vec3<f32>(raw_n.x, -raw_n.y, raw_n.z), 1.0);
     } else {
         // Seamless world-metric Triplanar blend on horizontal root flares & SDF crotches (ZERO clay UV stretching!)
         let uv_tex = textureSample(mat_tex, mat_smp, in.uv).rgb;
@@ -320,11 +313,11 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         rough = orm.g;
         let n_uv = perturb_normal(n, in.world_pos, in.uv, uv_mn, 1.0);
         let n_tri = perturb_normal(n, in.world_pos, top_uv, tri_mn, 1.0);
-        n = normalize(mix(n_uv, n_tri, tri_w));
+        n = mix(n_uv, n_tri, tri_w);
     }
 
-    let ndotl = max(dot(n, l), 0.0);
-    let shadow = pcf_shadow(in.light_pos, ndotl, in.world_pos);
+    // The mesh's own normal: bumps in the texture do not move the surface.
+    let shadow = pcf_shadow(surface_n, in.world_pos);
 
     let kind = select(select(select(0, 2, is_accent), 1, is_foliage), 3, is_ground);
     let sky_vis = select(crown_ambient(in.world_pos), 1.0, is_ground);
@@ -338,20 +331,33 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
     return vec4<f32>(finish(lit, in.world_pos), 1.0);
 }
 
+// Mean of max(n·l, 0) over surfaces whose directions average to `n`: length 1 = all agree, 0.5 = they fill the
+// hemisphere around `n`, 0 = every direction. Impostor texels cover many leaves, so their normals are short.
+fn mean_sun(n: vec3<f32>, l: vec3<f32>) -> f32 {
+    let c = min(length(n), 1.0);
+    let x = dot(n, l) / max(length(n), 1e-4);
+    let hemi = 0.25 * (1.0 + x);
+    return select(mix(0.25, hemi, 2.0 * c), mix(hemi, max(x, 0.0), 2.0 * c - 1.0), c > 0.5);
+}
+
 // kind: 0 = bark, 1 = foliage, 2 = accent, 3 = ground
 fn shade(albedo: vec3<f32>, n: vec3<f32>, v: vec3<f32>, ao: f32, sky_vis: f32, rough: f32, sss_mask: f32, shadow: f32, kind: i32) -> vec3<f32> {
     let l = normalize(g.sun_dir.xyz);
-    let ndotl = max(dot(n, l), 0.0);
+    let ndotl = mean_sun(n, l);
+    let agree = min(length(n), 1.0);
+    let dir = n / max(length(n), 1e-4);
     let sun_col = vec3<f32>(1.0, 0.93, 0.80) * g.sun_dir.w;
     let sky_amb = vec3<f32>(0.21, 0.29, 0.42);
     let gnd_amb = vec3<f32>(0.09, 0.09, 0.07);
     let hemi = mix(gnd_amb, sky_amb, n.y * 0.5 + 0.5) * sky_vis * ao;
 
     let h = normalize(l + v);
-    let ndotv = max(dot(n, v), 0.0);
+    let ndotv = max(dot(dir, v), 0.0);
     let spec_pow = mix(96.0, 5.0, rough * rough);
     let fresnel = 0.03 + 0.97 * pow(1.0 - ndotv, 5.0);
-    let spec = pow(max(dot(n, h), 0.0), spec_pow) * (0.26 + 0.46 * fresnel) * (1.0 - rough * 0.78);
+    // Toksvig: surfaces that disagree spread one sharp highlight into a wide, faint one.
+    let tight = spec_pow * agree / (agree + spec_pow * (1.0 - agree) + 1e-4);
+    let spec = pow(max(dot(dir, h), 0.0), tight) * (1.0 + tight) / (1.0 + spec_pow) * (0.26 + 0.46 * fresnel) * (1.0 - rough * 0.78);
     let is_fol = kind == 1;
     let sheen = select(0.0, pow(1.0 - ndotv, 3.0) * 0.06, is_fol || kind == 2);
     let spec_weight = select(0.30, mix(0.24, 0.06, clamp((rough - 0.24) / 0.45, 0.0, 1.0)), is_fol);
@@ -378,7 +384,8 @@ fn finish(lit: vec3<f32>, wp: vec3<f32>) -> vec3<f32> {
 }
 
 // ---------------------------------------------------------------------------------------------
-// Hemi-octahedral impostor. Bind group 1: albedo+coverage, object normal (rgb) + depth (a), ORM, SSS.
+// Hemi-octahedral impostor. Bind group 1: albedo+coverage, object normal (rgb) + depth (a),
+// occlusion + roughness + transmission, sunlight reach (linear in the sun's direction).
 // This is the reference for engine-side materials; see impostor.wgsl notes in the exported manifest.
 // ---------------------------------------------------------------------------------------------
 const IMP_GRID: f32 = 8.0;
@@ -461,27 +468,6 @@ fn imp_hit(cell: vec2<f32>, ro: vec3<f32>, rd: vec3<f32>, lod: f32) -> ImpHit {
     return ImpHit(imp_uv(cell, q), p, select(0.0, 1.0, ok));
 }
 
-// The atlas already holds depth seen from (nearly) the sun's direction: use it as the shadow map.
-// Works for any crown shape and needs no extra pass, so LOD-swapped plants keep their light and dark sides.
-fn imp_shadow(p: vec3<f32>, l: vec3<f32>) -> f32 {
-    let cell = round(imp_grid(l));
-    let fr = imp_frame(cell);
-    let rad = g.imp.w;
-    let h = dot(p, fr.f);
-    let q0 = vec2<f32>(dot(p, fr.r), dot(p, fr.u)) / rad * 0.5 + 0.5;
-    var lit = 0.0;
-    for (var k = 0; k < 8; k++) {
-        let a = f32(k) * 2.3999632;
-        let q = q0 + vec2<f32>(cos(a), sin(a)) * sqrt((f32(k) + 0.5) / 8.0) * 0.012;
-        let uv = imp_uv(cell, q);
-        let cov = textureSampleLevel(mat_tex, mat_smp, uv, 0.0).a;
-        let d = (textureSampleLevel(norm_tex, mat_smp, uv, 0.0).a * 2.0 - 1.0) * rad;
-        // Soft depth test: foliage a little behind the lit surface still receives light through gaps.
-        lit += 1.0 - cov * smoothstep(0.02, 0.13, (d - h) / rad);
-    }
-    return lit / 8.0;
-}
-
 struct ImpFragOut {
     @location(0) color: vec4<f32>,
     @builtin(frag_depth) depth: f32,
@@ -505,7 +491,7 @@ fn fs_impostor(in: ImpOut) -> ImpFragOut {
     var col = vec3<f32>(0.0);
     var nrm = vec3<f32>(0.0);
     var orm = vec3<f32>(0.0);
-    var sss = 0.0;
+    var sun = vec4<f32>(0.0);
     var pos = vec3<f32>(0.0);
     for (var i = 0; i < 3; i++) {
         let hit = imp_hit(cells[i], ro, rd, lod);
@@ -515,7 +501,7 @@ fn fs_impostor(in: ImpOut) -> ImpFragOut {
         col += c.rgb * w;
         nrm += (textureSampleLevel(norm_tex, mat_smp, hit.uv, lod).xyz * 2.0 - 1.0) * w;
         orm += textureSampleLevel(orm_tex, mat_smp, hit.uv, lod).rgb * w;
-        sss += textureSampleLevel(sss_tex, mat_smp, hit.uv, lod).r * w;
+        sun += (textureSampleLevel(sss_tex, mat_smp, hit.uv, lod) * 2.0 - 1.0) * w;
         pos += hit.p * w;
     }
     if alpha < 0.45 {
@@ -524,11 +510,11 @@ fn fs_impostor(in: ImpOut) -> ImpFragOut {
     let k = 1.0 / alpha;
     let wp = pos * k + g.imp.xyz;
     let v = -rd;
-    var n = normalize(nrm * k + vec3<f32>(0.0, 1e-4, 0.0));
+    let n = nrm * k;
     let sky_vis = crown_ambient(wp);
     let ao = clamp(orm.r * k / sky_vis, 0.0, 1.0);
-    let mask = sss * k;
-    let shadow = imp_shadow(wp - g.imp.xyz, normalize(g.sun_dir.xyz));
+    let mask = orm.b * k;
+    let shadow = clamp((sun.a + dot(sun.rgb, normalize(g.sun_dir.xyz))) * k, 0.0, 1.0);
     let lit = shade(col * k, n, v, ao, sky_vis, orm.g * k, mask, shadow, select(0, 1, mask > 0.25));
     let clip = g.view_proj * vec4<f32>(wp, 1.0);
     return ImpFragOut(vec4<f32>(finish(lit, wp), 1.0), clamp(clip.z / clip.w, 0.0, 1.0));

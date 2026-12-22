@@ -305,6 +305,7 @@ mod tests {
             conifer: None,
             variant: None,
             accent_color: None,
+            accent_roughness: 0.72,
             variation: 1.0,
             authored_seed: None,
             edits: vec![],

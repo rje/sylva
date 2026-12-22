@@ -102,6 +102,8 @@ pub enum BarkStyle {
     GreenCulm,
     FibrousFern,
     CypressFibrous,
+    /// Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
+    SucculentSkin,
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
@@ -149,6 +151,9 @@ pub struct SpeciesRecipe {
     pub variant: Option<String>,
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
+    /// Roughness of flowers, fruit, spines and mushroom flesh.
+    #[serde(default = "default_accent_roughness")]
+    pub accent_roughness: f32,
     /// How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand.
     #[serde(default = "default_variation")]
     pub variation: f32,
@@ -158,6 +163,10 @@ pub struct SpeciesRecipe {
     pub authored_seed: Option<u64>,
     #[serde(default)]
     pub edits: Vec<EditOp>,
+}
+
+fn default_accent_roughness() -> f32 {
+    0.72
 }
 
 fn default_variation() -> f32 {

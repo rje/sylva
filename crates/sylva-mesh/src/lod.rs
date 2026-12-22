@@ -112,9 +112,9 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
         (build_card_lods(asset, recipe, &atlas), Some(atlas))
     };
     let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().map(|a| (&levels[0].mesh, a)));
-    let (winter_albedo, winter_normal, winter_depth, winter_orm) = match imp.winter {
-        Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm)),
-        None => (None, None, None, None),
+    let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
+        Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
+        None => (None, None, None, None, None),
     };
     let uses_alpha_cards = atlas.is_some();
     let (lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss) = match atlas {
@@ -136,6 +136,8 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
         impostor_orm: Some(imp.orm),
         impostor_orm_winter: winter_orm,
         impostor_sss: Some(imp.sss),
+        impostor_sun: Some(imp.sun),
+        impostor_sun_winter: winter_sun,
         impostor_meta: imp.meta,
         lod_card_albedo,
         lod_card_normal,
