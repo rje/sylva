@@ -5,11 +5,13 @@
 //! has defects can still be used.
 
 use crate::geometry::{GeometryLimits, GeometryReport, check};
-use crate::{Limits, Status, generate, repeat};
+use crate::{Limits, LodGate, Status, generate, lods, repeat};
 use anyhow::{Context, Result};
 use glam::{Quat, Vec3};
 use sylva_core::{GeneratedAsset, MeshData};
 use sylva_mesh::MeshOptions;
+use sylva_render::lodcheck::{Match, switch_jump};
+use sylva_render::{Camera, RenderSceneSettings, SylvaRenderer};
 
 const SPECIES: [&str; 3] = ["japanese_maple", "sword_fern", "saguaro_cactus"];
 
@@ -115,6 +117,48 @@ const CASES: [(&str, Damage, Count); 7] = [
     ("part lifted off its neighbour", lift_off_part, |r| r.floating),
 ];
 
+/// Renders a plant and changes the picture by known amounts. Returns what was judged wrongly.
+fn damage_pictures(renderer: &SylvaRenderer, plant: &GeneratedAsset, lim: &LodGate) -> Result<Vec<(bool, String)>> {
+    let (lo, hi) = (plant.graph.bounds_min, plant.graph.bounds_max);
+    let target = (lo + hi) * 0.5;
+    let cam = Camera { eye: target + Vec3::new(0.7, 0.2, 0.7) * (hi - lo).length() * 1.4, target, fov_y_deg: 45.0 };
+    let settings = RenderSceneSettings { show_mannequin: false, isolate: true, ..Default::default() };
+    let image = renderer.render_supersampled(&renderer.upload_asset(plant), &cam, 320, 320, 2, &settings)?;
+    let edit = |f: &dyn Fn([f32; 4]) -> [f32; 4]| {
+        let mut out = image.clone();
+        out.pixels_mut().for_each(|p| p.0 = f(p.0.map(f32::from)).map(|v| v.round().clamp(0.0, 255.0) as u8));
+        out
+    };
+    let (mut out, mut jumps) = (Vec::new(), Vec::new());
+    let mut judge = |what: &str, fault: &str, bad: bool, truth: &image::RgbaImage, test: &image::RgbaImage| {
+        let mut m = Match::default();
+        m.add(truth, test);
+        // One change can break two limits; each case answers for its own.
+        let found = lods::broken(&m, lim).iter().any(|f| f.starts_with(fault));
+        out.push((found == bad, format!("{what}, bad = {bad}")));
+    };
+    for (bad, slip) in [(true, 0.02), (false, -0.02)] {
+        // Limits below 1 are tested by dimming or thinning the copy, limits above 1 by doing so to the original.
+        let [low, high] = [lim.brightness[0] - slip, 1.0 / (lim.brightness[1] + slip)];
+        judge("copy too dark", "brightness", bad, &image, &edit(&|p| [p[0] * low, p[1] * low, p[2] * low, p[3]]));
+        judge("copy too bright", "brightness", bad, &edit(&|p| [p[0] * high, p[1] * high, p[2] * high, p[3]]), &image);
+        let [low, high] = [lim.coverage[0] - slip, 1.0 / (lim.coverage[1] + slip)];
+        judge("copy too thin", "coverage", bad, &image, &edit(&|p| p.map(|v| v * low)));
+        judge("copy too full", "coverage", bad, &edit(&|p| p.map(|v| v * high)), &image);
+        // More red and less green, balanced so that brightness stays the same.
+        let red = lim.color_max * (1.0 + slip * 5.0) / 0.6023;
+        judge("copy off colour", "colour", bad, &image, &edit(&|p| {
+            let a = p[3] / 255.0;
+            [p[0] + red * a, p[1] - red * a * 0.2126 / 0.7152, p[2], p[3]]
+        }));
+        let mut changes = vec![3.0; 24];
+        changes[12] = 3.0 * f64::from(lim.switch_jump_max + slip);
+        jumps.push(((switch_jump(&changes) > lim.switch_jump_max) == bad, format!("jump during a switch, bad = {bad}")));
+    }
+    out.extend(jumps);
+    Ok(out)
+}
+
 pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
     let lim = limits.geometry.measures();
     let (mut right, mut total, mut details) = (0, 0, Vec::new());
@@ -125,10 +169,14 @@ pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
             details.push(what);
         }
     };
+    let renderer = SylvaRenderer::new_headless()?;
     for id in SPECIES {
         let recipe = sylva_species::load_builtin(id)?;
         let whole = generate(&recipe, MeshOptions::hero_with_tex(128).without_lods());
         let before = check(&whole, lim);
+        for (ok, what) in damage_pictures(&renderer, &whole, &limits.lod)? {
+            tally(ok, format!("{id}: {what}"));
+        }
         for (name, damage, count) in CASES {
             for bad in [true, false] {
                 let mut a = whole.clone();

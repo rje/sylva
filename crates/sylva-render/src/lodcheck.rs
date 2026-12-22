@@ -74,47 +74,196 @@ fn describe(asset: &GeneratedAsset, r: Representation) -> (String, usize) {
     }
 }
 
-/// Measure every LOD and the impostor against a heavily supersampled render of the source.
-pub fn check_lods(renderer: &SylvaRenderer, asset: &GeneratedAsset) -> Result<Vec<LodReport>> {
-    let gpu = renderer.upload_asset(asset);
-    let f = framing(asset);
-    // Deliberately between baked impostor views, where blending is at its worst.
-    let views = [(0.35f32, 0.10f32), (1.75, 0.22), (3.55, 0.06), (5.05, 0.40)];
-    let mut out = Vec::new();
-    for (r, frac) in representations(&gpu) {
-        let (mut cov_a, mut cov_b, mut inter, mut union) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
-        let (mut ca, mut cb) = ([0.0f64; 3], [0.0f64; 3]);
-        for (az, el) in views {
-            let (cam, px) = switch_camera(&f, frac, az, el);
-            let mut s = RenderSceneSettings { show_mannequin: false, isolate: true, ..Default::default() };
-            let ss = (2048 / px).clamp(2, 8);
-            let truth = renderer.render_supersampled(&gpu, &cam, px, px, ss, &s)?;
-            s.representation = r;
-            let test = renderer.render_supersampled(&gpu, &cam, px, px, 2, &s)?;
-            for (a, b) in truth.pixels().zip(test.pixels()) {
-                let (x, y) = (a[3] as f64 / 255.0, b[3] as f64 / 255.0);
-                cov_a += x;
-                cov_b += y;
-                inter += x.min(y);
-                union += x.max(y);
-                for c in 0..3 {
-                    ca[c] += a[c] as f64;
-                    cb[c] += b[c] as f64;
-                }
+/// Where the camera and the sun are, in radians.
+#[derive(Clone, Copy, Debug)]
+pub struct View {
+    pub azimuth: f32,
+    pub elevation: f32,
+    pub sun_azimuth: f32,
+    pub sun_elevation: f32,
+}
+
+impl View {
+    fn settings(&self, representation: Representation) -> RenderSceneSettings {
+        RenderSceneSettings {
+            show_mannequin: false,
+            isolate: true,
+            sun_azimuth_deg: self.sun_azimuth.to_degrees(),
+            sun_elevation_deg: self.sun_elevation.to_degrees(),
+            representation,
+            ..Default::default()
+        }
+    }
+}
+
+/// Sums over the pixels of a source image and a test image, both premultiplied over nothing.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Match {
+    area: [f64; 2],
+    overlap: [f64; 2],
+    color: [[f64; 3]; 2],
+}
+
+impl Match {
+    pub fn add(&mut self, truth: &RgbaImage, test: &RgbaImage) {
+        for (a, b) in truth.pixels().zip(test.pixels()) {
+            let (x, y) = (a[3] as f64 / 255.0, b[3] as f64 / 255.0);
+            self.area[0] += x;
+            self.area[1] += y;
+            self.overlap[0] += x.min(y);
+            self.overlap[1] += x.max(y);
+            for c in 0..3 {
+                self.color[0][c] += a[c] as f64;
+                self.color[1][c] += b[c] as f64;
             }
         }
-        let ma = ca.map(|v| v / cov_a.max(1e-6));
-        let mb = cb.map(|v| v / cov_b.max(1e-6));
+    }
+
+    fn mean(&self, k: usize) -> [f64; 3] {
+        self.color[k].map(|v| v / self.area[k].max(1e-6))
+    }
+
+    /// Covered area relative to the source.
+    pub fn coverage(&self) -> f32 {
+        (self.area[1] / self.area[0].max(1e-6)) as f32
+    }
+
+    /// Silhouette intersection over union.
+    pub fn overlap(&self) -> f32 {
+        (self.overlap[0] / self.overlap[1].max(1e-6)) as f32
+    }
+
+    pub fn brightness(&self) -> f32 {
         let luma = |m: [f64; 3]| m[0] * 0.2126 + m[1] * 0.7152 + m[2] * 0.0722;
+        (luma(self.mean(1)) / luma(self.mean(0)).max(1e-6)) as f32
+    }
+
+    /// Difference between the mean plant colours, 0..255.
+    pub fn color_delta(&self) -> f32 {
+        let (a, b) = (self.mean(0), self.mean(1));
+        ((0..3).map(|c| (a[c] - b[c]).powi(2)).sum::<f64>() / 3.0).sqrt() as f32
+    }
+}
+
+/// One view of one representation at its switch size, compared with the source.
+pub struct ViewMatch {
+    pub representation: String,
+    pub view: usize,
+    pub result: Match,
+}
+
+/// Compares each representation with a heavily supersampled render of the source, view by view.
+pub fn match_views(renderer: &SylvaRenderer, asset: &GeneratedAsset, views: &[View]) -> Result<Vec<ViewMatch>> {
+    let gpu = renderer.upload_asset(asset);
+    let f = framing(asset);
+    let mut out = Vec::new();
+    for (r, frac) in representations(&gpu) {
+        for (view, v) in views.iter().enumerate() {
+            let (cam, px) = switch_camera(&f, frac, v.azimuth, v.elevation);
+            let ss = (2048 / px).clamp(2, 8);
+            let truth = renderer.render_supersampled(&gpu, &cam, px, px, ss, &v.settings(Representation::Instanced))?;
+            let test = renderer.render_supersampled(&gpu, &cam, px, px, 2, &v.settings(r))?;
+            let mut result = Match::default();
+            result.add(&truth, &test);
+            out.push(ViewMatch { representation: describe(asset, r).0, view, result });
+        }
+    }
+    Ok(out)
+}
+
+/// Frames before, during and after a crossfade, in a camera move that backs away and circles the plant.
+const FADE_FRAMES: usize = 12;
+const STEADY_FRAMES: usize = 6;
+const RETREAT_PER_FRAME: f32 = 1.01;
+const TURN_PER_FRAME: f32 = 0.0087;
+
+/// Mean change per plant pixel between two frames, 0..255.
+pub fn frame_change(a: &RgbaImage, b: &RgbaImage) -> f64 {
+    let (mut sum, mut area) = (0.0, 0.0);
+    for (p, q) in a.pixels().zip(b.pixels()) {
+        sum += (0..4).map(|c| p[c].abs_diff(q[c]) as f64).sum::<f64>() / 4.0;
+        area += p[3].max(q[3]) as f64 / 255.0;
+    }
+    sum / area.max(1e-6)
+}
+
+/// Largest change during the switch relative to the average change in the ordinary frames around it.
+pub fn switch_jump(changes: &[f64]) -> f32 {
+    let fade = STEADY_FRAMES..changes.len() - STEADY_FRAMES;
+    let steady = changes[..fade.start].iter().chain(&changes[fade.end..]).sum::<f64>() / (2 * STEADY_FRAMES) as f64;
+    (changes[fade].iter().copied().fold(0.0, f64::max) / steady.max(1e-6)) as f32
+}
+
+/// Moves the camera through each switch between neighbouring levels, blending one into the other.
+/// Returns the name of each switch and its frame-to-frame changes.
+pub fn camera_moves(renderer: &SylvaRenderer, asset: &GeneratedAsset, view: &View) -> Result<Vec<(String, Vec<f64>)>> {
+    let gpu = renderer.upload_asset(asset);
+    let f = framing(asset);
+    let mut out = Vec::new();
+    for pair in representations(&gpu).windows(2) {
+        let ((from, _), (to, frac)) = (pair[0], pair[1]);
+        let frames = 2 * STEADY_FRAMES + FADE_FRAMES + 1;
+        let (at_switch, px) = switch_camera(&f, frac, view.azimuth, view.elevation);
+        let (mut last, mut changes) = (None::<RgbaImage>, Vec::new());
+        for i in 0..frames {
+            let k = i as f32 - (frames / 2) as f32;
+            let away = at_switch.eye - at_switch.target;
+            let turned = glam::Quat::from_rotation_y(k * TURN_PER_FRAME) * away * RETREAT_PER_FRAME.powf(k);
+            let cam = Camera { eye: at_switch.target + turned, ..at_switch.clone() };
+            let fade = ((i as f32 - STEADY_FRAMES as f32) / FADE_FRAMES as f32).clamp(0.0, 1.0);
+            let shot = |r| renderer.render_supersampled(&gpu, &cam, px, px, 2, &view.settings(r));
+            let img = if fade <= 0.0 {
+                shot(from)?
+            } else if fade >= 1.0 {
+                shot(to)?
+            } else {
+                let (mut a, b) = (shot(from)?, shot(to)?);
+                for (p, q) in a.iter_mut().zip(b.iter()) {
+                    *p = (*p as f32 * (1.0 - fade) + *q as f32 * fade).round() as u8;
+                }
+                a
+            };
+            if let Some(prev) = &last {
+                changes.push(frame_change(prev, &img));
+            }
+            last = Some(img);
+        }
+        out.push((format!("{}>{}", describe(asset, from).0, describe(asset, to).0), changes));
+    }
+    Ok(out)
+}
+
+/// Every LOD and the impostor against the source, averaged over four views.
+pub fn check_lods(renderer: &SylvaRenderer, asset: &GeneratedAsset) -> Result<Vec<LodReport>> {
+    // Deliberately between baked impostor views, where blending is at its worst.
+    let views = [(0.35f32, 0.10f32), (1.75, 0.22), (3.55, 0.06), (5.05, 0.40)];
+    let sun = RenderSceneSettings::default();
+    let gpu = renderer.upload_asset(asset);
+    let f = framing(asset);
+    let mut out = Vec::new();
+    for (r, frac) in representations(&gpu) {
+        let mut m = Match::default();
+        for (azimuth, elevation) in views {
+            let v = View {
+                azimuth,
+                elevation,
+                sun_azimuth: sun.sun_azimuth_deg.to_radians(),
+                sun_elevation: sun.sun_elevation_deg.to_radians(),
+            };
+            let (cam, px) = switch_camera(&f, frac, azimuth, elevation);
+            let ss = (2048 / px).clamp(2, 8);
+            let truth = renderer.render_supersampled(&gpu, &cam, px, px, ss, &v.settings(Representation::Instanced))?;
+            m.add(&truth, &renderer.render_supersampled(&gpu, &cam, px, px, 2, &v.settings(r))?);
+        }
         let (name, triangles) = describe(asset, r);
         out.push(LodReport {
             name,
             triangles,
             pixels: (frac * VIEWPORT_PX) as u32,
-            coverage: (cov_b / cov_a.max(1e-6)) as f32,
-            iou: (inter / union.max(1e-6)) as f32,
-            color_delta: ((0..3).map(|c| (ma[c] - mb[c]).powi(2)).sum::<f64>() / 3.0).sqrt() as f32,
-            luma: (luma(mb) / luma(ma).max(1e-6)) as f32,
+            coverage: m.coverage(),
+            iou: m.overlap(),
+            color_delta: m.color_delta(),
+            luma: m.brightness(),
         });
     }
     Ok(out)

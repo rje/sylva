@@ -138,9 +138,16 @@ enum Cmd {
         gates: Vec<u8>,
         #[arg(long, default_value = "quality/gates.toml")]
         limits: PathBuf,
-        /// Also write the scorecard here as JSON.
-        #[arg(long)]
-        json: Option<PathBuf>,
+        /// Only the fast gates (1 and 4) on every species, plus the LOD gate on one small plant. About a minute.
+        #[arg(long, conflicts_with_all = ["gates", "species"])]
+        quick: bool,
+        /// Gates known to fail, e.g. `--known-red 4,6`, for CI. The run then fails if any other gate that
+        /// ran fails, or if one of these passes and should leave the list.
+        #[arg(long, value_delimiter = ',')]
+        known_red: Vec<u8>,
+        /// Where a complete run (every gate) writes the scorecard as JSON.
+        #[arg(long, default_value = "quality/scorecard.json")]
+        json: PathBuf,
     },
     /// List built-in species recipe IDs.
     ListSpecies {
@@ -212,14 +219,20 @@ fn main() -> Result<()> {
                 anyhow::bail!("{failed} representation(s) out of tolerance");
             }
         }
-        Cmd::Verify { species, gates, limits, json } => {
+        Cmd::Verify { species, gates, quick, limits, known_red, json } => {
             let recipes = if species.is_empty() {
                 load_all_builtin()?
             } else {
                 species.iter().map(|s| load_from_path_or_id(s)).collect::<Result<Vec<_>, _>>()?
             };
             let limits = sylva_verify::Limits::load(&limits)?;
-            let card = sylva_verify::run(&sylva_verify::Request { recipes: &recipes, limits: &limits, gates: &gates })?;
+            let run = |recipes: &[_], gates: &[u8]| sylva_verify::run(&sylva_verify::Request { recipes, limits: &limits, gates });
+            let mut card = run(&recipes, if quick { &[1, 4] } else { &gates })?;
+            if quick {
+                let lod = run(&[load_from_path_or_id("sword_fern")?], &[6])?;
+                card[5] = lod.into_iter().nth(5).expect("gate 6");
+                card[5].measured += " (sword fern only)";
+            }
             for g in card.iter().filter(|g| !g.details.is_empty()) {
                 println!("--- {} {}", g.number, g.name);
                 g.details.iter().for_each(|d| println!("{d}"));
@@ -230,8 +243,22 @@ fn main() -> Result<()> {
             }
             let passed = card.iter().filter(|g| g.status == sylva_verify::Status::Pass).count();
             println!("{passed} of {} gates pass", card.len());
-            if let Some(path) = json {
-                std::fs::write(&path, serde_json::to_string_pretty(&card)?)?;
+            let species = recipes.iter().map(|r| r.id.as_str()).collect();
+            if !quick && gates.is_empty() {
+                let saved = sylva_verify::Scorecard { species, gates: &card };
+                std::fs::write(&json, serde_json::to_string_pretty(&saved)? + "\n")?;
+            }
+            if !known_red.is_empty() {
+                use sylva_verify::Status::{Fail, NoCheck, NotRun, Pass, Unapproved};
+                let surprises: Vec<_> = card.iter().filter(|g| match g.status {
+                    Pass => known_red.contains(&g.number),
+                    Fail | Unapproved => !known_red.contains(&g.number),
+                    NoCheck | NotRun => false,
+                }).collect();
+                for g in &surprises {
+                    println!("unexpected: gate {} is {}", g.number, g.status.label());
+                }
+                std::process::exit(i32::from(!surprises.is_empty()));
             }
             if passed < card.len() {
                 std::process::exit(1);

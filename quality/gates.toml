@@ -29,6 +29,8 @@ brightness = [0.90, 1.10]
 color_max = 12.0
 seeds = 3
 sun_directions = 6
+# Largest frame-to-frame change during a switch, relative to ordinary frames of the same camera move.
+switch_jump_max = 2.0
 
 [proposed.lod]
 # Least silhouette overlap for LOD0, LOD1, LOD2, LOD3 and the impostor.

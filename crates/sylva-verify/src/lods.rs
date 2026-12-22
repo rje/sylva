@@ -1,0 +1,154 @@
+//! Gate 6: every LOD and impostor, in every view on its own, and the switch from one to the next.
+
+use crate::{LodGate, Status, generate_as};
+use anyhow::Result;
+use std::collections::{BTreeMap, HashMap};
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use sylva_core::{Season, SpeciesRecipe};
+use sylva_mesh::MeshOptions;
+use sylva_render::SylvaRenderer;
+use sylva_render::lodcheck::{Match, View, camera_moves, match_views, switch_jump};
+
+pub const LEVELS: [&str; 5] = ["LOD0", "LOD1", "LOD2", "LOD3", "IMPOSTOR"];
+/// Camera angles between the baked impostor views, the last one from above.
+const CAMERAS: [(f32, f32); 5] = [(0.35, 0.10), (1.75, 0.22), (3.55, 0.06), (5.05, 0.40), (2.60, 1.15)];
+const SUNS: [(f32, f32); 6] = [(0.73, 0.77), (1.78, 0.26), (2.83, 1.22), (3.87, 0.77), (4.92, 0.26), (5.97, 1.22)];
+const SEASONS: [Season; 4] = [Season::Spring, Season::Summer, Season::Autumn, Season::Winter];
+/// Each worker has its own renderer and holds one plant, which bounds memory.
+const WORKERS: usize = 3;
+
+fn view(camera: usize, sun: usize) -> View {
+    let ((azimuth, elevation), (sun_azimuth, sun_elevation)) = (CAMERAS[camera], SUNS[sun % SUNS.len()]);
+    View { azimuth, elevation, sun_azimuth, sun_elevation }
+}
+
+/// Which limits a measurement breaks. `overlap` is separate because its limit still awaits approval.
+pub fn broken(m: &Match, lim: &LodGate) -> Vec<String> {
+    let within = |v: f32, r: [f32; 2]| (r[0]..=r[1]).contains(&v);
+    let mut out = Vec::new();
+    if !within(m.coverage(), lim.coverage) {
+        out.push(format!("coverage {:.2}", m.coverage()));
+    }
+    if !within(m.brightness(), lim.brightness) {
+        out.push(format!("brightness {:.2}", m.brightness()));
+    }
+    if m.color_delta() >= lim.color_max {
+        out.push(format!("colour {:.1}", m.color_delta()));
+    }
+    out
+}
+
+#[derive(Default)]
+struct Row {
+    views: usize,
+    bad: usize,
+    /// Distance outside the limits, and a description, of the worst view.
+    worst: Option<(f32, String)>,
+    least_overlap: f32,
+}
+
+struct Job {
+    species: usize,
+    seed: u64,
+    season: Season,
+    /// The recipe's own seed and season get every sun; the rest rotate through them.
+    main: bool,
+    turn: usize,
+}
+
+pub struct Outcome {
+    pub status: Status,
+    pub measured: String,
+    pub details: Vec<String>,
+}
+
+pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, overlap_min: Option<&[f32]>) -> Result<Outcome> {
+    if lim.sun_directions != SUNS.len() {
+        anyhow::bail!("gates.toml asks for {} sun directions, the check has {}", lim.sun_directions, SUNS.len());
+    }
+    let mut jobs = Vec::new();
+    for (species, r) in recipes.iter().enumerate() {
+        for s in 0..lim.seeds {
+            for (k, season) in SEASONS.into_iter().enumerate() {
+                let main = s == 0 && season == r.season;
+                jobs.push(Job { species, seed: r.default_seed + s * 7919, season, main, turn: s as usize * 4 + k });
+            }
+        }
+    }
+    let next = AtomicUsize::new(0);
+    let rows: Mutex<BTreeMap<(usize, usize), Row>> = Mutex::default();
+    let jumps: Mutex<HashMap<usize, Vec<(String, f32)>>> = Mutex::default();
+    std::thread::scope(|scope| {
+        let work = || -> Result<()> {
+            let renderer = SylvaRenderer::new_headless()?;
+            while let Some(job) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) {
+                let asset = generate_as(&recipes[job.species], job.seed, job.season, MeshOptions::hero_with_tex(512));
+                let views: Vec<View> = if job.main {
+                    (0..SUNS.len() * CAMERAS.len()).map(|i| view(i % CAMERAS.len(), i / CAMERAS.len())).collect()
+                } else {
+                    (0..CAMERAS.len()).map(|c| view(c, c + job.turn)).collect()
+                };
+                let found = match_views(&renderer, &asset, &views)?;
+                {
+                    let mut rows = rows.lock().unwrap();
+                    for f in &found {
+                        let level = LEVELS.iter().position(|l| *l == f.representation).expect("unknown level");
+                        let row = rows.entry((job.species, level)).or_insert(Row { least_overlap: 1.0, ..Default::default() });
+                        let faults = broken(&f.result, lim);
+                        row.views += 1;
+                        row.bad += usize::from(!faults.is_empty());
+                        row.least_overlap = row.least_overlap.min(f.result.overlap());
+                        let off = (f.result.coverage() - 1.0).abs().max((f.result.brightness() - 1.0).abs()).max(f.result.color_delta() / 100.0);
+                        if !faults.is_empty() && row.worst.as_ref().is_none_or(|w| off > w.0) {
+                            let v = views[f.view];
+                            let at = format!(
+                                "{} (seed {}, {:?}, camera {:.0}/{:.0}, sun {:.0}/{:.0})", faults.join(", "), job.seed, job.season,
+                                v.azimuth.to_degrees(), v.elevation.to_degrees(), v.sun_azimuth.to_degrees(), v.sun_elevation.to_degrees()
+                            );
+                            row.worst = Some((off, at));
+                        }
+                    }
+                }
+                if job.main {
+                    let moves = camera_moves(&renderer, &asset, &view(0, 0))?;
+                    let moves = moves.into_iter().map(|(n, c)| (n, switch_jump(&c))).collect();
+                    jumps.lock().unwrap().insert(job.species, moves);
+                }
+            }
+            Ok(())
+        };
+        let handles: Vec<_> = (0..WORKERS).map(|_| scope.spawn(work)).collect();
+        handles.into_iter().try_for_each(|h| h.join().expect("LOD worker panicked"))
+    })?;
+
+    let (rows, jumps) = (rows.into_inner().unwrap(), jumps.into_inner().unwrap());
+    let (mut good, mut moves_good, mut moves_total, mut thin) = (0, 0, 0, 0);
+    let mut details = vec![format!("{:<22}{:<10}{:>10}{:>14}  worst view", "species", "level", "bad views", "least overlap")];
+    for (i, r) in recipes.iter().enumerate() {
+        for (level, name) in LEVELS.iter().enumerate() {
+            let Some(row) = rows.get(&(i, level)) else {
+                details.push(format!("{:<22}{name:<10}  not generated", r.id));
+                continue;
+            };
+            good += usize::from(row.bad == 0);
+            thin += usize::from(overlap_min.is_some_and(|m| row.least_overlap < m[level]));
+            details.push(format!(
+                "{:<22}{name:<10}{:>10}{:>14.2}  {}", r.id, format!("{}/{}", row.bad, row.views), row.least_overlap,
+                row.worst.as_ref().map_or("", |w| &w.1)
+            ));
+        }
+        let moves = jumps.get(&i).map_or(&[][..], |m| m);
+        moves_total += LEVELS.len() - 1;
+        moves_good += moves.iter().filter(|m| m.1 <= lim.switch_jump_max).count();
+        let list: Vec<String> = moves.iter().map(|(n, j)| format!("{n} {j:.2}")).collect();
+        details.push(format!("{:<22}camera move: {}", r.id, list.join(", ")));
+    }
+    let total = recipes.len() * LEVELS.len();
+    let status = if good < total || moves_good < moves_total { Status::Fail } else { Status::Unapproved };
+    Ok(Outcome {
+        status,
+        measured: format!("{good} of {total} rows, {moves_good} of {moves_total} switches; {thin} rows under the proposed overlap"),
+        details,
+    })
+}

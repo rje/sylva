@@ -4,6 +4,7 @@
 
 pub mod bvh;
 pub mod geometry;
+pub mod lods;
 pub mod repeat;
 pub mod suite;
 mod selftest;
@@ -22,6 +23,30 @@ pub struct Limits {
     pub tests: suite::TestLimits,
     pub repeat: RepeatLimits,
     pub geometry: GeometryGate,
+    pub lod: LodGate,
+    #[serde(default)]
+    pub proposed: Proposed,
+}
+
+/// Limits waiting for the owner's approval.
+#[derive(Clone, Debug, Default, Deserialize)]
+pub struct Proposed {
+    pub lod: Option<ProposedLod>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct ProposedLod {
+    pub overlap_min: Vec<f32>,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct LodGate {
+    pub coverage: [f32; 2],
+    pub brightness: [f32; 2],
+    pub color_max: f32,
+    pub seeds: u64,
+    pub sun_directions: usize,
+    pub switch_jump_max: f32,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -66,6 +91,8 @@ impl Limits {
 pub enum Status {
     Pass,
     Fail,
+    /// Every approved limit is met, but the gate also needs one that is still only proposed.
+    Unapproved,
     /// Nobody has written a check for this gate yet.
     NoCheck,
     /// The check exists but was not asked for in this run.
@@ -77,6 +104,7 @@ impl Status {
         match self {
             Status::Pass => "PASS",
             Status::Fail => "FAIL",
+            Status::Unapproved => "UNAPPROVED",
             Status::NoCheck => "NO CHECK",
             Status::NotRun => "NOT RUN",
         }
@@ -119,12 +147,16 @@ const NAMES: [&str; 21] = [
     "Close-up",
     "Runtime cost",
 ];
-const CHECKED: [u8; 4] = [1, 2, 3, 4];
+const CHECKED: [u8; 5] = [1, 2, 3, 4, 6];
 
 pub fn generate(r: &SpeciesRecipe, opts: MeshOptions) -> GeneratedAsset {
-    let r = &r.individual(r.default_seed);
-    let graph = sylva_growth::grow_plant(r, r.default_seed, r.age, r.season);
-    sylva_mesh::mesh_plant(graph, r, r.season, opts, 0.0)
+    generate_as(r, r.default_seed, r.season, opts)
+}
+
+pub fn generate_as(r: &SpeciesRecipe, seed: u64, season: sylva_core::Season, opts: MeshOptions) -> GeneratedAsset {
+    let r = &r.individual(seed);
+    let graph = sylva_growth::grow_plant(r, seed, r.age, season);
+    sylva_mesh::mesh_plant(graph, r, season, opts, 0.0)
 }
 
 pub struct Request<'a> {
@@ -147,7 +179,12 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                     1 => selftest::run(req.limits)?,
                     2 => suite::run(&req.limits.tests)?,
                     3 => repeat::run(req.recipes, &req.limits.repeat)?,
-                    _ => check_geometry(req),
+                    4 => check_geometry(req),
+                    _ => {
+                        let overlap = req.limits.proposed.lod.as_ref().map(|l| &l.overlap_min[..]);
+                        let o = lods::run(req.recipes, &req.limits.lod, overlap)?;
+                        (o.status, o.measured, o.details)
+                    }
                 };
             }
         }
@@ -180,4 +217,11 @@ fn check_geometry(req: &Request) -> (Status, String, Vec<String>) {
         details.extend(r.notes.iter().take(4).map(|n| format!("    {n}")));
     }
     (Status::of(good == rows.len()), format!("{good} of {} species clean", rows.len()), details)
+}
+
+/// The scorecard as saved for later comparison: what ran, on what, and how it went.
+#[derive(Serialize)]
+pub struct Scorecard<'a> {
+    pub species: Vec<&'a str>,
+    pub gates: &'a [Gate],
 }

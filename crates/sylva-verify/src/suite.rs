@@ -54,8 +54,8 @@ fn python(root: &Path) -> Result<(Vec<String>, usize, bool)> {
     let dir = root.join("crates/sylva-py");
     let target = root.join("target/py");
     let target = target.to_str().context("path is not UTF-8")?;
-    let (linted, lint) = output("cargo", &["clippy", "--release", "--all-targets", "--target-dir", target, "--message-format", "short"], &dir)?;
-    let (built, build) = output("cargo", &["build", "--release", "--target-dir", target, "--message-format", "short"], &dir)?;
+    let (linted, lint) = output("cargo", &["clippy", "--release", "--all-targets", "-j", "2", "--target-dir", target, "--message-format", "short"], &dir)?;
+    let (built, build) = output("cargo", &["build", "--release", "-j", "2", "--target-dir", target, "--message-format", "short"], &dir)?;
     let mut notes = lints(&lint);
     if !linted || !built {
         notes.extend(lints(&build));
@@ -75,18 +75,18 @@ pub fn run(lim: &TestLimits) -> Result<(Status, String, Vec<String>)> {
     if !root.join("crates/sylva-py/Cargo.toml").is_file() {
         bail!("run `sylva verify` from the root of the Sylva repository");
     }
-    // The bindings build in their own folder, so they do not wait for the workspace.
-    let (py, rust) = std::thread::scope(|s| {
+    // Three build folders, so that none of these waits for another's lock. Four jobs each suit ten cores.
+    let lint_dir = root.join("target/lint");
+    let lint_dir = lint_dir.to_str().context("path is not UTF-8")?;
+    let lint_args = ["clippy", "--release", "--workspace", "--all-targets", "-j", "4", "--target-dir", lint_dir, "--message-format", "short"];
+    let (py, lint, tests) = std::thread::scope(|s| {
         let py = s.spawn(|| python(&root));
-        let rust = (|| {
-            let lint = output("cargo", &["clippy", "--release", "--workspace", "--all-targets", "--message-format", "short"], &root)?;
-            let test = output("cargo", &["test", "--release", "--workspace", "--no-fail-fast"], &root)?;
-            anyhow::Ok((lint, test))
-        })();
-        (py.join().expect("binding checks panicked"), rust)
+        let lint = s.spawn(|| output("cargo", &lint_args, &root));
+        let tests = output("cargo", &["test", "--release", "--workspace", "--no-fail-fast", "-j", "4"], &root);
+        (py.join().expect("binding checks panicked"), lint.join().expect("lints panicked"), tests)
     });
     let (py_notes, py_count, py_ok) = py?;
-    let ((lint_ok, lint), (test_ok, tests)) = rust?;
+    let ((lint_ok, lint), (test_ok, tests)) = (lint?, tests?);
     let warnings = lints(&lint);
     let [passed, failed, ignored] = rust_tests(&tests);
     let mut details: Vec<String> = warnings.iter().chain(&py_notes).cloned().collect();

@@ -2391,11 +2391,13 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "glam",
+ "image",
  "rayon",
  "serde",
  "sylva-core",
  "sylva-growth",
  "sylva-mesh",
+ "sylva-render",
  "sylva-species",
  "toml",
 ]
