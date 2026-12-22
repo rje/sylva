@@ -1,0 +1,1002 @@
+//! Substance-grade cached procedural PBR bark & botanical leaf texture baking
+//! (512px interactive preview up to 4K–8K production source maps).
+//!
+//! Produces complete game-engine ready texture sets with resolution-independent
+//! multi-radius Sobel normals, horizon crevice AO, curvature-driven weathering,
+//! per-plate rhytidome height/hue variation, and Runions reticulate leaf venation:
+//! - `bark_albedo.png` (sRGB multi-layer weathered bark w/ inner-phloem crevices, sun-bleached crests, moss & lichen)
+//! - `bark_normal.png` (linear resolution-independent multi-radius Sobel tangent-space normal)
+//! - `bark_orm.png` (linear packed: R = Multi-Radius Crevice AO, G = Roughness, B = Metallic=0)
+//! - `bark_height.png` (linear unclipped [4..251] displacement height, mean ≈ 127.5)
+//! - `leaf_albedo.png` (sRGB botanical blade w/ translucent veins, domed mesophyll mottling & edge aging)
+//! - `leaf_normal.png` (linear resolution-independent venation + mesophyll relief normal)
+//! - `leaf_orm.png` (linear packed: R = AO, G = Cuticle Roughness, B = Metallic=0)
+//! - `leaf_sss.png` (linear inverse-thickness transmission mask for Two-Sided Foliage SSS)
+
+use crate::noise::{grad_fbm2_tile, grad_ridged2_tile, worley2_ext_tile};
+use rayon::prelude::*;
+use std::collections::HashMap;
+use std::hash::{Hash, Hasher};
+use std::sync::{Mutex, OnceLock};
+use sylva_core::{BarkStyle, GrowthSolver, ImageBuf, Season, SpeciesRecipe, TextureSet};
+
+#[inline]
+fn smoothstep(e0: f32, e1: f32, x: f32) -> f32 {
+    let t = ((x - e0) / (e1 - e0).max(1e-5)).clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+#[inline]
+fn lerp(a: f32, b: f32, t: f32) -> f32 {
+    a + (b - a) * t
+}
+
+fn tex_cache() -> &'static Mutex<HashMap<u64, TextureSet>> {
+    static CACHE: OnceLock<Mutex<HashMap<u64, TextureSet>>> = OnceLock::new();
+    CACHE.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
+fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64 {
+    let mut h = std::collections::hash_map::DefaultHasher::new();
+    (recipe.bark.style as u8).hash(&mut h);
+    (recipe.foliage.leaf_shape as u8).hash(&mut h);
+    (season as u8).hash(&mut h);
+    res.hash(&mut h);
+    seed.hash(&mut h);
+    for c in recipe.bark.base_color {
+        c.to_bits().hash(&mut h);
+    }
+    for c in recipe.bark.crevice_color {
+        c.to_bits().hash(&mut h);
+    }
+    for c in recipe.foliage.summer_color {
+        c.to_bits().hash(&mut h);
+    }
+    recipe.bark.roughness.to_bits().hash(&mut h);
+    recipe.foliage.roughness.to_bits().hash(&mut h);
+    recipe.bark.base_moss.to_bits().hash(&mut h);
+    h.finish()
+}
+
+pub fn bake_textures(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> TextureSet {
+    let res = res.clamp(128, 8192);
+    let key = cache_key(recipe, season, seed, res);
+    if let Ok(guard) = tex_cache().lock() {
+        if let Some(hit) = guard.get(&key) {
+            return hit.clone();
+        }
+    }
+
+    let s32 = (seed & 0xFFFF_FFFF) as u32;
+    let (bark_albedo, bark_normal, bark_orm, bark_height) = bake_bark_set(recipe, s32, res);
+    // Single-leaf blade maps cover 1 blade (high texel density at 512–2048px even when bark is 4K–8K).
+    let leaf_res = res.min(2048);
+    let (leaf_albedo, leaf_normal, leaf_orm, leaf_sss) =
+        bake_leaf_set(recipe, season, s32.wrapping_add(555), leaf_res);
+
+    let set = TextureSet {
+        bark_albedo,
+        bark_normal,
+        bark_orm,
+        bark_height,
+        leaf_albedo,
+        leaf_normal,
+        leaf_orm,
+        leaf_sss,
+    };
+    if let Ok(mut guard) = tex_cache().lock() {
+        guard.insert(key, set.clone());
+    }
+    set
+}
+
+#[inline]
+fn to_u8(v: f32) -> u8 {
+    (v.clamp(0.0, 1.0) * 255.0).round() as u8
+}
+
+#[inline]
+fn linear_to_srgb(c: f32) -> f32 {
+    let c = c.clamp(0.0, 1.0);
+    if c <= 0.003_130_8 {
+        c * 12.92
+    } else {
+        1.055 * c.powf(1.0 / 2.4) - 0.055
+    }
+}
+
+/// 3-pass Substance Designer-style seamless procedural bark synthesis:
+/// - Pass 1: Multi-scale domain-warped rhytidome height + `plate_id` + `fissure` + `fiber` + `moss`/`lichen`
+/// - Pass 2: Resolution-independent multi-radius Sobel normals + curvature + 8-direction horizon crevice AO
+/// - Pass 3: Multi-layer weathering albedo (crevice inner-phloem + per-plate hue + sun-bleached crests + moss/lichen)
+fn bake_bark_set(
+    recipe: &SpeciesRecipe,
+    seed: u32,
+    res: u32,
+) -> (ImageBuf, ImageBuf, ImageBuf, ImageBuf) {
+    let w = res as usize;
+    let n_px = w * w;
+    let mut height = vec![0.0f32; n_px];
+    let mut plate_id = vec![0.5f32; n_px];
+    let mut fissure_mask = vec![0.0f32; n_px];
+    let mut fiber_buf = vec![0.5f32; n_px];
+    let style = recipe.bark.style;
+
+    // Resolution-aware high-frequency detail scales (macro/meso physical scales stay constant in UV space!)
+    let freq_hi = (res / 4).clamp(96, 384) as i32;
+    let freq_micro = (res / 2).clamp(160, 640) as i32;
+
+    let eval_row = |y: usize,
+                    h_row: &mut [f32],
+                    pid_row: &mut [f32],
+                    fis_row: &mut [f32],
+                    fib_row: &mut [f32]| {
+        let v = y as f32 / w as f32;
+        for x in 0..w {
+            let u = x as f32 / w as f32;
+
+            // Calm Substance-style growth flow: low-frequency vertical drift in U only (zero isotropic spaghetti warp!)
+            // Rough chipped edges are carved in the HEIGHT domain (Slope Blur), never by squiggling coordinates.
+            let drift_u = (grad_fbm2_tile(u, v, 3, 1, 2, seed) - 0.5) * 0.016;
+            let chip_u = (grad_fbm2_tile(u, v, 16, 8, 2, seed + 31) - 0.5) * 0.0038;
+            let chip_v = (grad_fbm2_tile(u, v, 16, 8, 2, seed + 47) - 0.5) * 0.0030;
+            let chip_h = grad_fbm2_tile(u, v, 48, 28, 3, seed + 137);
+            // Periodic vertical jitter breaks all residual horizontal scanline banding & diagonal weave!
+            let v_j = (v + (grad_fbm2_tile(u, v, 5, 3, 2, seed + 307) - 0.5) * 0.16).rem_euclid(1.0);
+            let u_j = (u + drift_u * 0.45).rem_euclid(1.0);
+
+            let fiber_r = grad_ridged2_tile(
+                u_j,
+                v_j,
+                (freq_hi / 2).max(64),
+                (freq_hi / 10).max(16),
+                2,
+                seed + 193,
+            );
+            let fiber_f = grad_fbm2_tile(
+                (u + drift_u * 0.35 + (v - 0.5) * 0.04).rem_euclid(1.0),
+                v_j,
+                (freq_hi / 2).max(64),
+                (freq_hi / 12).max(12),
+                2,
+                seed + 229,
+            );
+            let fiber = fiber_r * 0.48 + fiber_f * 0.52;
+            let micro = grad_fbm2_tile(
+                u,
+                v_j,
+                (freq_micro / 2).max(96),
+                (freq_micro / 4).max(48),
+                2,
+                seed + 251,
+            );
+
+            let (h, pid, fis, fib) = match style {
+                BarkStyle::FurrowedOak => {
+                    // Authentic Quercus robur: crisp interlocking elongated vertical corky Worley plates
+                    // separated by sharp narrow dark branching V-fissures (~20% area, ZERO blurry camo blobs!)
+                    let u_a = (u + drift_u * 0.65 + chip_u * 0.48).rem_euclid(1.0);
+                    let v_a = (v + chip_v * 0.32).rem_euclid(1.0);
+                    let u_b = (u - drift_u * 0.48 + chip_u * 0.36).rem_euclid(1.0);
+                    let v_b = (v + u * 0.25 - chip_v * 0.28).rem_euclid(1.0);
+
+                    let (w1a, wf2a, id_a) = worley2_ext_tile(u_a, v_a, 14, 3, seed + 11);
+                    let (w1b, wf2b, id_b) = worley2_ext_tile(u_b + 0.23, v_b + 0.37, 24, 5, seed + 47);
+                    let edge_a = smoothstep(0.0, 0.17, wf2a - w1a);
+                    let edge_b = smoothstep(0.0, 0.14, wf2b - w1b);
+                    let plate_m = (edge_a * 0.72 + edge_b * 0.28).clamp(0.0, 1.0);
+                    let fis_v = (1.0 - plate_m).powf(0.95).clamp(0.0, 1.0);
+
+                    let c_fine = grad_ridged2_tile(u_a + 0.13, v_j, 76, 14, 3, seed + 61);
+                    let c_micro = grad_ridged2_tile(u_b, v_j, 156, 28, 2, seed + 97);
+                    let sub_crack = smoothstep(0.58, 0.88, c_fine) * plate_m * 0.24;
+
+                    let slab_var = 0.56 + 0.44 * (id_a * 0.65 + id_b * 0.35);
+                    let cork_grain = grad_fbm2_tile(u, v, 168, 34, 2, seed + 163);
+                    let slope_band = 4.0 * plate_m * (1.0 - plate_m);
+                    let edge_chip = slope_band * (1.0 - chip_h) * 0.18;
+                    let flat_top = plate_m.powf(0.52);
+                    let h_val = ((flat_top * slab_var - sub_crack - edge_chip).max(0.0) * 0.68
+                        + (1.0 - c_micro) * 0.10
+                        + fiber * 0.14
+                        + cork_grain * 0.08)
+                        .clamp(0.0, 1.0);
+                    let fis_out = (fis_v + sub_crack * 0.75).clamp(0.0, 1.0);
+                    (h_val, slab_var, fis_out, fiber * 0.64 + cork_grain * 0.36)
+                }
+                BarkStyle::ScotsPinePlated => {
+                    // Authentic Pinus sylvestris: flat-topped blocky interlocking armored Worley plates
+                    // separated by crisp flaking cracks (ZERO blurry chocolate clouds!)
+                    let u_a = (u + drift_u * 0.55 + chip_u * 0.65).rem_euclid(1.0);
+                    let v_a = (v + chip_v * 0.58).rem_euclid(1.0);
+                    let u_b = (u - drift_u * 0.42 + chip_u * 0.52).rem_euclid(1.0);
+                    let v_b = (v + u * 0.35 - chip_v * 0.52).rem_euclid(1.0);
+
+                    let (w1a, w2a, id_a) = worley2_ext_tile(u_a, v_a, 10, 3, seed + 13);
+                    let (w1b, w2b, id_b) = worley2_ext_tile(u_b + 0.29, v_b + 0.47, 18, 5, seed + 41);
+                    let edge_a = smoothstep(0.0, 0.16, w2a - w1a);
+                    let edge_b = smoothstep(0.0, 0.14, w2b - w1b);
+                    let plate_m = (edge_a * 0.68 + edge_b * 0.32).clamp(0.0, 1.0);
+                    let fis_v = (1.0 - plate_m).powf(0.92).clamp(0.0, 1.0);
+
+                    let c_sub = grad_ridged2_tile(u_a + 0.17, v_a + 0.23, 44, 14, 2, seed + 73);
+                    let strata = grad_fbm2_tile(u_a, v_a, 32, 34, 3, seed + 97);
+                    let flake_step = smoothstep(0.56, 0.84, c_sub) * plate_m * 0.22;
+                    let slope_band = 4.0 * plate_m * (1.0 - plate_m);
+                    let edge_chip = slope_band * (1.0 - chip_h) * 0.20;
+                    let terrace = 0.46 + 0.46 * (id_a * 0.60 + id_b * 0.40) + 0.14 * strata;
+                    let flat_top = plate_m.powf(0.40);
+                    let h_val = ((flat_top * terrace - flake_step - edge_chip).max(0.0) * 0.74
+                        + strata * 0.10 * plate_m
+                        + fiber * 0.10
+                        + micro * 0.06)
+                        .clamp(0.0, 1.0);
+                    let fis_out = (fis_v * 1.12 + flake_step * 0.80).clamp(0.0, 1.0);
+                    (h_val, terrace.clamp(0.25, 1.0), fis_out, fiber * 0.50 + strata * 0.50)
+                }
+                BarkStyle::SpruceScaly => {
+                    // Authentic Picea abies: crisp rounded overlapping papery Worley shingle scales
+                    let u_a = (u + drift_u * 0.38 + chip_u * 0.40).rem_euclid(1.0);
+                    let v_a = (v + chip_v * 0.34).rem_euclid(1.0);
+                    let u_b = (u - drift_u * 0.30 + chip_u * 0.30).rem_euclid(1.0);
+                    let v_b = (v + u * 0.5 - chip_v * 0.30).rem_euclid(1.0);
+
+                    let (w1a, w2a, id_a) = worley2_ext_tile(u_a, v_a, 28, 16, seed + 19);
+                    let (w1b, w2b, id_b) = worley2_ext_tile(u_b + 0.37, v_b + 0.19, 52, 28, seed + 53);
+                    let edge_a = smoothstep(0.0, 0.18, w2a - w1a);
+                    let edge_b = smoothstep(0.0, 0.15, w2b - w1b);
+                    let shingle = (edge_a * 0.65 + edge_b * 0.35).clamp(0.0, 1.0);
+                    let fis_v = (1.0 - shingle).clamp(0.0, 1.0);
+
+                    let c_edge = grad_ridged2_tile(u_a, v_a, 112, 54, 2, seed + 109);
+                    let curl = grad_fbm2_tile(u_a, v_a, 26, 30, 2, seed + 71);
+                    let terrace = 0.50 + 0.42 * (id_a * 0.6 + id_b * 0.4) + 0.12 * curl;
+                    let slope_band = 4.0 * shingle * (1.0 - shingle);
+                    let edge_chip = slope_band * (1.0 - chip_h) * 0.16;
+                    let h_val = ((shingle.powf(0.46) * terrace - edge_chip).max(0.0) * 0.72
+                        + (1.0 - c_edge) * 0.10
+                        + fiber * 0.11
+                        + micro * 0.07)
+                        .clamp(0.0, 1.0);
+                    (h_val, terrace.clamp(0.30, 1.0), fis_v, fiber * 0.55 + curl * 0.45)
+                }
+                BarkStyle::BirchLenticel => {
+                    // Layered papery chalk-white sheets + crisp horizontal peel steps + dark lenticels + knot eyes
+                    let paper = grad_fbm2_tile(u, v, 6, 28, 3, seed + 7);
+                    let peel_wave = grad_fbm2_tile(u, v, 3, 18, 2, seed + 13);
+                    // Crisp papery horizontal sheet step shadow
+                    let peel_step = ((v * 14.0 + (peel_wave - 0.5) * 1.4).fract() - 0.90).max(0.0) * 6.0;
+                    // Irregular varied-length horizontal dark lenticels (breaks uniform stripe cadence)
+                    let lent_warp = (grad_fbm2_tile(u, v, 4, 16, 2, seed + 17) - 0.5) * 0.022;
+                    let lent_gate = smoothstep(0.32, 0.68, grad_fbm2_tile(u + 0.19, v, 7, 22, 2, seed + 29));
+                    let l1 = grad_fbm2_tile(u, v + lent_warp, 5, 76, 2, seed + 23);
+                    let l2 = grad_fbm2_tile(u + 0.37, v - lent_warp, 13, 152, 2, seed + 37);
+                    let l3 = grad_fbm2_tile(u + 0.61, v + lent_warp * 0.6, 21, 112, 2, seed + 53);
+                    let d1 = smoothstep(0.61, 0.74, l1) * (0.45 + 0.55 * lent_gate);
+                    let d2 = smoothstep(0.65, 0.78, l2) * (0.35 + 0.65 * (1.0 - lent_gate));
+                    let d3 = smoothstep(0.68, 0.80, l3) * 0.55;
+                    let mut eye = 0.0f32;
+                    for (ku, kv, kw, kh, kseed) in [
+                        (0.22f32, 0.28f32, 0.032f32, 0.011f32, 61u32),
+                        (0.71, 0.62, 0.028, 0.010, 73),
+                        (0.45, 0.84, 0.024, 0.009, 89),
+                    ] {
+                        let mut du = (u - ku).abs();
+                        if du > 0.5 {
+                            du = 1.0 - du;
+                        }
+                        let mut dv = (v - kv).abs();
+                        if dv > 0.5 {
+                            dv = 1.0 - dv;
+                        }
+                        let j = (grad_fbm2_tile(u, v, 14, 14, 2, seed + kseed) - 0.5) * 0.45;
+                        let diam = (du / kw) + (dv / kh) + j;
+                        if diam < 1.0 {
+                            eye = eye.max((1.0 - diam).powf(0.55) * 0.92);
+                        }
+                    }
+                    let dark_marks = (d1 * 0.78 + d2 * 0.52 + d3 * 0.42 + peel_step * 0.38).min(0.88).max(eye);
+                    let h_val = 0.86 + (paper - 0.5) * 0.18 - dark_marks * 0.76 + micro * 0.05;
+                    (h_val, paper, dark_marks, paper)
+                }
+                BarkStyle::WillowRidged => {
+                    // Braided intersecting vertical willow bark ridges (continuous V-canyon bottoms, periodic shear!)
+                    let v_sh = (v + u).rem_euclid(1.0);
+                    let u_a = u + drift_u * 1.15 + chip_u;
+                    let v_a = v + chip_v;
+                    let u_b = u - drift_u * 0.85 + chip_u * 0.85;
+                    let v_b = (v_sh - chip_v * 0.85).rem_euclid(1.0);
+                    let r1 = grad_ridged2_tile(u_a, v_a, 22, 4, 4, seed + 19);
+                    let r2 = grad_ridged2_tile(u_b + 0.31, v_b + 0.17, 38, 7, 3, seed + 43);
+                    let r3 = grad_ridged2_tile(u_a + 0.13, v_a + 0.43, 76, 14, 3, seed + 71);
+                    let raw_r = r1 * 0.56 + r2 * 0.30 + r3 * 0.14;
+                    let v_bot = (raw_r / 0.20).clamp(0.0, 1.0) * 0.18;
+                    let ridge_m = (smoothstep(0.16, 0.72, raw_r) * 0.82 + v_bot).clamp(0.0, 1.0);
+                    let plateau = ridge_m.powf(0.72);
+                    let slope_band = 4.0 * ridge_m * (1.0 - ridge_m);
+                    let edge_chip = slope_band * (1.0 - chip_h) * 0.18;
+                    let ridge_var = 0.70 + 0.30 * grad_fbm2_tile(u_a, v_a, 16, 5, 2, seed + 97);
+                    let h_val = ((plateau * ridge_var - edge_chip).max(0.0) * 0.70
+                        + r3 * 0.12
+                        + fiber * 0.12
+                        + micro * 0.06)
+                        .clamp(0.0, 1.0);
+                    let fis_v = (1.0 - smoothstep(0.16, 0.72, raw_r)).clamp(0.0, 1.0);
+                    (h_val, ridge_var, fis_v, fiber * 0.6 + r3 * 0.4)
+                }
+                BarkStyle::SmoothGrey => {
+                    // Authentic silky Acer palmatum / beech bark: mottled grey-olive sheen & delicate micro-lenticels
+                    // (ZERO dark vertical stripes or furrows!)
+                    let mott = grad_fbm2_tile(u, v, 5, 5, 3, seed + 17);
+                    let silk = grad_fbm2_tile(u, v, 32, 4, 2, seed + 41);
+                    let lent = grad_fbm2_tile(u, v, 8, 56, 2, seed + 59);
+                    let lent_mark = smoothstep(0.78, 0.92, lent);
+                    let h_val = 0.56 + (mott - 0.5) * 0.08 + (silk - 0.5) * 0.05 - lent_mark * 0.04 + (micro - 0.5) * 0.03;
+                    (h_val, mott, lent_mark * 0.06 + (1.0 - mott) * 0.05, silk * 0.65 + mott * 0.35)
+                }
+                BarkStyle::WeatheredGrey | BarkStyle::FibrousFern | BarkStyle::CypressFibrous => {
+                    // Straight interwoven shredded vertical bark strips (100% periodic in U and V -> ZERO horizontal v=1 seam!)
+                    let wave_v = (v * std::f32::consts::TAU).sin() * 0.008;
+                    let u_p = u + drift_u * 1.05 + chip_u + wave_v;
+                    let u_m = u - drift_u * 0.75 + chip_u * 0.85 - wave_v;
+                    let (f1a, f2a, id_a) = worley2_ext_tile(u_p, v, 28, 4, seed + 37);
+                    let id_s = lerp(0.5, id_a, smoothstep(0.03, 0.28, f2a - f1a));
+                    let g1 = grad_ridged2_tile(u_p, v, 32, 4, 4, seed + 41);
+                    let g2 = grad_ridged2_tile(u_m, v, 64, 8, 3, seed + 47);
+                    let strip = smoothstep(0.12, 0.78, g1 * 0.58 + g2 * 0.42);
+                    let h_val = strip * (0.62 + 0.26 * id_s) + fiber * 0.20 + micro * 0.08 + smoothstep(0.0, 0.45, f2a) * 0.04;
+                    (h_val, id_s, 1.0 - strip, fiber)
+                }
+                BarkStyle::PalmRinged => {
+                    // Stepped horizontal leaf-scar rings + coarse woven fibrous matting (100% periodic in V!)
+                    let wobble = (grad_fbm2_tile(u, v, 6, 4, 2, seed + 15) - 0.5) * 0.05;
+                    let ring_p = ((v + wobble) * 18.0).fract();
+                    let ring = smoothstep(0.0, 0.20, ring_p) * (1.0 - smoothstep(0.75, 1.0, ring_p) * 0.65);
+                    let weave1 = grad_ridged2_tile(u + v, v, 28, 14, 3, seed + 39);
+                    let weave2 = grad_ridged2_tile(u - v, v, 28, 14, 3, seed + 67);
+                    let h_val = ring * 0.36 + (weave1 + weave2) * 0.24 + fiber * 0.22 + micro * 0.08;
+                    (h_val, ring, 1.0 - ring * 0.75, fiber)
+                }
+                BarkStyle::GreenCulm => {
+                    let streak = grad_fbm2_tile(u, v, 56, 3, 3, seed + 83);
+                    let h_val = 0.60 + streak * 0.26 + micro * 0.10;
+                    (h_val, streak, 0.0, streak)
+                }
+            };
+            h_row[x] = h;
+            pid_row[x] = pid.clamp(0.0, 1.0);
+            fis_row[x] = fis.clamp(0.0, 1.0);
+            fib_row[x] = fib.clamp(0.0, 1.0);
+        }
+    };
+
+    if res <= 128 {
+        height
+            .chunks_mut(w)
+            .zip(plate_id.chunks_mut(w))
+            .zip(fissure_mask.chunks_mut(w))
+            .zip(fiber_buf.chunks_mut(w))
+            .enumerate()
+            .for_each(|(y, (((hr, pr), fr), fbr))| eval_row(y, hr, pr, fr, fbr));
+    } else {
+        height
+            .par_chunks_mut(w)
+            .zip(plate_id.par_chunks_mut(w))
+            .zip(fissure_mask.par_chunks_mut(w))
+            .zip(fiber_buf.par_chunks_mut(w))
+            .enumerate()
+            .for_each(|(y, (((hr, pr), fr), fbr))| eval_row(y, hr, pr, fr, fbr));
+    }
+
+    // Unclipped height normalization strictly into [0.015, 0.985] (u8 [4..251]), mean ≈ 0.500, 0.00% clipped!
+    let (min_h, max_h) = height
+        .par_iter()
+        .fold(
+            || (f32::INFINITY, f32::NEG_INFINITY),
+            |(mn, mx), &v| (mn.min(v), mx.max(v)),
+        )
+        .reduce(
+            || (f32::INFINITY, f32::NEG_INFINITY),
+            |(a0, a1), (b0, b1)| (a0.min(b0), a1.max(b1)),
+        );
+    let span = (max_h - min_h).max(1e-4);
+    height.par_iter_mut().for_each(|v| {
+        let norm = ((*v - min_h) / span).clamp(0.0, 1.0);
+        *v = 0.015 + norm * 0.970;
+    });
+    let step = (height.len() / 16384).max(1);
+    let mut lo = 0.15f32;
+    let mut hi = 8.0f32;
+    for _ in 0..14 {
+        let mid = 0.5 * (lo + hi);
+        let mut sum = 0.0f64;
+        let mut cnt = 0usize;
+        let mut idx = 0usize;
+        while idx < height.len() {
+            sum += height[idx].powf(mid) as f64;
+            cnt += 1;
+            idx += step;
+        }
+        let mean = sum / cnt.max(1) as f64;
+        if mean > 0.5 {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    let gamma = 0.5 * (lo + hi);
+    height
+        .par_iter_mut()
+        .for_each(|v| *v = (0.015 + v.powf(gamma) * 0.970).clamp(0.015, 0.985));
+
+    // Pass 2 & 3: Resolution-independent multi-radius Sobel normals + horizon Crevice AO + Curvature + Weathering Albedo
+    let mut albedo = ImageBuf::new(res, res);
+    let mut normal = ImageBuf::new(res, res);
+    let mut orm = ImageBuf::new(res, res);
+    let mut height_img = ImageBuf::new(res, res);
+
+    let res_scale = (res as f32 / 512.0).max(0.25);
+    let r_meso = (res_scale * 2.5).round().max(2.0) as usize;
+    let r_macro = (res_scale * 4.5).round().max(3.0) as usize;
+    let _rough_base = recipe.bark.roughness;
+    let moss_amt = recipe.bark.base_moss;
+    let normal_str = match style {
+        BarkStyle::BirchLenticel => 2.6,
+        BarkStyle::FurrowedOak => 9.2,
+        BarkStyle::WillowRidged
+        | BarkStyle::WeatheredGrey
+        | BarkStyle::FibrousFern
+        | BarkStyle::CypressFibrous => 6.0,
+        BarkStyle::ScotsPinePlated => 8.6,
+        BarkStyle::SpruceScaly => 6.8,
+        BarkStyle::PalmRinged => 5.6,
+        BarkStyle::GreenCulm => 1.5,
+        BarkStyle::SmoothGrey => 1.4,
+    };
+
+    let h_ref = &height;
+    let pid_ref = &plate_id;
+    let fis_ref = &fissure_mask;
+    let fib_ref = &fiber_buf;
+    let row_stride = w * 4;
+    let bc = recipe.bark.base_color;
+    let cc = recipe.bark.crevice_color;
+
+    let pack_row = |y: usize, a_row: &mut [u8], n_row: &mut [u8], o_row: &mut [u8], h_row: &mut [u8]| {
+        let vf = y as f32 / w as f32;
+        let ym1 = (y + w - 1) % w;
+        let yp1 = (y + 1) % w;
+        let ym2 = (y + w - r_meso) % w;
+        let yp2 = (y + r_meso) % w;
+        let ym3 = (y + w - r_macro) % w;
+        let yp3 = (y + r_macro) % w;
+
+        let inv_r2 = 1.0 / r_meso as f32;
+        let inv_r3 = 1.0 / r_macro as f32;
+
+        for x in 0..w {
+            let uf = x as f32 / w as f32;
+            let xm1 = (x + w - 1) % w;
+            let xp1 = (x + 1) % w;
+            let xm2 = (x + w - r_meso) % w;
+            let xp2 = (x + r_meso) % w;
+            let xm3 = (x + w - r_macro) % w;
+            let xp3 = (x + r_macro) % w;
+
+            let i = y * w + x;
+            let px = x * 4;
+            let h = h_ref[i];
+
+            // Resolution-independent multi-radius Sobel gradient (identical crisp depth at 512px & 4096px!)
+            let dx1 = (h_ref[y * w + xp1] - h_ref[y * w + xm1]) * 0.5
+                + (h_ref[yp1 * w + xp1] - h_ref[yp1 * w + xm1]) * 0.25
+                + (h_ref[ym1 * w + xp1] - h_ref[ym1 * w + xm1]) * 0.25;
+            let dy1 = (h_ref[yp1 * w + x] - h_ref[ym1 * w + x]) * 0.5
+                + (h_ref[yp1 * w + xp1] - h_ref[ym1 * w + xp1]) * 0.25
+                + (h_ref[yp1 * w + xm1] - h_ref[ym1 * w + xm1]) * 0.25;
+
+            let dx2 = (h_ref[y * w + xp2] - h_ref[y * w + xm2]) * inv_r2;
+            let dy2 = (h_ref[yp2 * w + x] - h_ref[ym2 * w + x]) * inv_r2;
+
+            let dx3 = (h_ref[y * w + xp3] - h_ref[y * w + xm3]) * inv_r3;
+            let dy3 = (h_ref[yp3 * w + x] - h_ref[ym3 * w + x]) * inv_r3;
+
+            // Crisp 1px-weighted resolution-invariant OpenGL +Y tangent-space normal (sharp ridges & cracks at 4K!)
+            let fine_scale = res_scale.powf(0.68);
+            let dx = (dx1 * 0.54 * fine_scale + (dx2 * 0.30 + dx3 * 0.16) * res_scale) * normal_str;
+            let dy = (dy1 * 0.54 * fine_scale + (dy2 * 0.30 + dy3 * 0.16) * res_scale) * normal_str;
+            let inv = 1.0 / (dx * dx + dy * dy + 1.0).sqrt();
+            n_row[px] = to_u8((-dx * inv) * 0.5 + 0.5);
+            n_row[px + 1] = to_u8((dy * inv) * 0.5 + 0.5);
+            n_row[px + 2] = to_u8(inv * 0.5 + 0.5);
+            n_row[px + 3] = 255;
+
+            let hu = to_u8(h);
+            h_row[px] = hu;
+            h_row[px + 1] = hu;
+            h_row[px + 2] = hu;
+            h_row[px + 3] = 255;
+
+            // Multi-radius Curvature & 8-Direction Horizon Crevice AO
+            let ring_meso = [
+                h_ref[y * w + xp2],
+                h_ref[y * w + xm2],
+                h_ref[yp2 * w + x],
+                h_ref[ym2 * w + x],
+                h_ref[yp2 * w + xp2],
+                h_ref[ym2 * w + xm2],
+                h_ref[yp2 * w + xm2],
+                h_ref[ym2 * w + xp2],
+            ];
+            let ring_macro = [
+                h_ref[y * w + xp3],
+                h_ref[y * w + xm3],
+                h_ref[yp3 * w + x],
+                h_ref[ym3 * w + x],
+                h_ref[yp3 * w + xp3],
+                h_ref[ym3 * w + xm3],
+                h_ref[yp3 * w + xm3],
+                h_ref[ym3 * w + xp3],
+            ];
+            let mut sum_m = 0.0f32;
+            let mut occ_m = 0.0f32;
+            for k in 0..8 {
+                sum_m += ring_meso[k] * 0.45 + ring_macro[k] * 0.55;
+                occ_m += (ring_meso[k] - h).max(0.0) * 0.55 + (ring_macro[k] - h).max(0.0) * 0.45;
+            }
+            let h_avg = sum_m * 0.125;
+            let curv = (h - h_avg).clamp(-0.5, 0.5);
+            let horizon_occ = (occ_m * 0.125 * 3.2).clamp(0.0, 0.82);
+
+            let pid = pid_ref[i];
+            let fis = fis_ref[i];
+            let fib = fib_ref[i];
+
+            let ao = match style {
+                BarkStyle::BirchLenticel => (0.48 + 0.52 * h - horizon_occ * 0.35).clamp(0.24, 1.0),
+                BarkStyle::GreenCulm => (0.80 + 0.20 * h).clamp(0.65, 1.0),
+                _ => ((0.24 + 0.76 * h.powf(0.65)) * (1.0 - horizon_occ * 0.58)).clamp(0.14, 1.0),
+            };
+
+            // Macro organic grunge & clustered moss/lichen masks (eliminates uniform tiling!)
+            let grunge = grad_fbm2_tile(uf, vf, 3, 3, 2, seed + 401);
+            let moss_n = grad_fbm2_tile(uf, vf, 9, 9, 3, seed + 317);
+            let lichen_n = grad_fbm2_tile(uf, vf, 16, 16, 3, seed + 353);
+            let moss = smoothstep(0.68, 0.86, moss_n) * moss_amt * 0.45 * fis;
+            let lichen = smoothstep(0.74, 0.87, lichen_n) * (0.35 + 0.65 * moss_amt) * smoothstep(0.35, 0.70, h);
+
+            // Physically variegated matte roughness: dry furrowed bark [0.74..0.98] (kills plastic sheen on oak!)
+            let rough = match style {
+                BarkStyle::GreenCulm => (0.24 + (1.0 - h) * 0.16).clamp(0.20, 0.48),
+                BarkStyle::BirchLenticel => (0.58 + fis * 0.38 + (0.5 - h) * 0.14).clamp(0.50, 0.96),
+                _ => (0.78 + fis * 0.18 - curv.max(0.0) * 0.24 - (h - 0.55).max(0.0) * 0.14 + (grunge - 0.5) * 0.14 + moss * 0.08)
+                    .clamp(0.74, 0.98),
+            };
+            o_row[px] = to_u8(ao);
+            o_row[px + 1] = to_u8(rough);
+            o_row[px + 2] = 0;
+            o_row[px + 3] = 255;
+
+            // Pass 3: Substance-grade multi-layer bark albedo synthesis!
+            let plate_val = 0.84 + 0.32 * pid;
+            let plate_warm = (pid - 0.5) * 0.12;
+            let grain_mod = 0.88 + 0.24 * fib;
+            let grunge_mod = 0.88 + 0.24 * grunge;
+
+            let (mut r, mut g, mut b) = match style {
+                BarkStyle::BirchLenticel => {
+                    if fis > 0.34 {
+                        // Crisp dark charcoal lenticels & curled peel under-shadows
+                        let dark_t = smoothstep(0.34, 0.78, fis);
+                        let inner_tan = [0.22, 0.14, 0.09];
+                        let char_c = [0.045, 0.040, 0.036];
+                        (
+                            lerp(inner_tan[0], char_c[0], dark_t),
+                            lerp(inner_tan[1], char_c[1], dark_t),
+                            lerp(inner_tan[2], char_c[2], dark_t),
+                        )
+                    } else {
+                        // Chalky papery white periderm w/ subtle warm cream undertones
+                        let shade = (0.86 + h * 0.18) * grunge_mod;
+                        (bc[0] * shade, bc[1] * shade * 0.99, bc[2] * shade * 0.96)
+                    }
+                }
+                BarkStyle::ScotsPinePlated => {
+                    // Authentic dark smoky grey-brown armored outer plates + warm cinnamon inner-bark crevices!
+                    let t = h.clamp(0.0, 1.0).powf(0.88);
+                    let inner_cinn = [
+                        lerp(cc[0] * 0.78, 0.16, fis * 0.48),
+                        lerp(cc[1] * 0.72, 0.075, fis * 0.48),
+                        lerp(cc[2] * 0.68, 0.038, fis * 0.48),
+                    ];
+                    let plate_c = [
+                        bc[0] * 1.38 * plate_val * (1.0 + plate_warm),
+                        bc[1] * 1.28 * plate_val,
+                        bc[2] * 1.20 * plate_val * (1.0 - plate_warm * 0.5),
+                    ];
+                    (
+                        lerp(inner_cinn[0], plate_c[0], t) * grain_mod * grunge_mod,
+                        lerp(inner_cinn[1], plate_c[1], t) * grain_mod * grunge_mod,
+                        lerp(inner_cinn[2], plate_c[2], t) * grain_mod * grunge_mod,
+                    )
+                }
+                BarkStyle::GreenCulm => {
+                    let shade = (0.72 + h * 0.42) * grunge_mod;
+                    (bc[0] * shade, bc[1] * shade, bc[2] * shade)
+                }
+                BarkStyle::FurrowedOak => {
+                    // Granular weathered grey-brown oak bark: dark umber crevices -> warm-taupe/ash fibrous ridges
+                    // (ZERO stark black ink outlines or flat beige polygons!)
+                    let chasm_t = smoothstep(0.14, 0.62, h);
+                    let wall_t = smoothstep(0.42, 0.86, h);
+                    let chasm_c = [cc[0] * 0.62, cc[1] * 0.56, cc[2] * 0.50];
+                    let umber_c = [bc[0] * 0.56, bc[1] * 0.48, bc[2] * 0.40];
+                    let grey_mix = (0.28 + 0.34 * (1.0 - pid)).clamp(0.18, 0.64);
+                    let ash_grey = 0.24 * plate_val;
+                    let warm_r = bc[0] * 1.42 * plate_val * (1.0 + plate_warm * 1.1);
+                    let warm_g = bc[1] * 1.36 * plate_val;
+                    let warm_b = bc[2] * 1.30 * plate_val * (1.0 - plate_warm * 0.5);
+                    let plate_c = [
+                        lerp(warm_r, ash_grey * 1.04, grey_mix),
+                        lerp(warm_g, ash_grey * 0.99, grey_mix),
+                        lerp(warm_b, ash_grey * 0.92, grey_mix),
+                    ];
+                    let lip = curv.max(0.0) * 0.32;
+                    let r0 = lerp(lerp(chasm_c[0], umber_c[0], chasm_t), plate_c[0], wall_t) + lip * 0.12;
+                    let g0 = lerp(lerp(chasm_c[1], umber_c[1], chasm_t), plate_c[1], wall_t) + lip * 0.11;
+                    let b0 = lerp(lerp(chasm_c[2], umber_c[2], chasm_t), plate_c[2], wall_t) + lip * 0.09;
+                    (r0 * grain_mod * grunge_mod, g0 * grain_mod * grunge_mod, b0 * grain_mod * grunge_mod)
+                }
+                _ => {
+                    // Multi-layer oak/willow/spruce/cypress/maple: deep umber+phloem crevices -> variegated plates
+                    let t = h.clamp(0.0, 1.0).powf(0.82);
+                    let phloem_hint = if matches!(style, BarkStyle::FurrowedOak | BarkStyle::SpruceScaly | BarkStyle::WillowRidged) {
+                        fis * 0.28
+                    } else {
+                        0.0
+                    };
+                    let deep_c = [
+                        lerp(cc[0] * 0.85, 0.12, phloem_hint),
+                        lerp(cc[1] * 0.82, 0.065, phloem_hint),
+                        lerp(cc[2] * 0.80, 0.032, phloem_hint),
+                    ];
+                    let plate_c = [
+                        bc[0] * 1.18 * plate_val * (1.0 + plate_warm),
+                        bc[1] * 1.16 * plate_val,
+                        bc[2] * 1.14 * plate_val * (1.0 - plate_warm * 0.6),
+                    ];
+                    (
+                        lerp(deep_c[0], plate_c[0], t) * grain_mod * grunge_mod,
+                        lerp(deep_c[1], plate_c[1], t) * grain_mod * grunge_mod,
+                        lerp(deep_c[2], plate_c[2], t) * grain_mod * grunge_mod,
+                    )
+                }
+            };
+
+            // Sun-bleached weathered ash-grey / silver-tan highlights strictly on convex ridge crests!
+            if !matches!(style, BarkStyle::BirchLenticel | BarkStyle::GreenCulm) {
+                let crest = smoothstep(0.03, 0.22, curv) * (1.0 - fis * 0.7);
+                if crest > 0.01 {
+                    let luma = r * 0.299 + g * 0.587 + b * 0.114;
+                    let bleached_r = lerp(r, luma * 1.36 + 0.045, 0.62);
+                    let bleached_g = lerp(g, luma * 1.34 + 0.042, 0.62);
+                    let bleached_b = lerp(b, luma * 1.28 + 0.038, 0.62);
+                    let amt = (crest * 0.52).clamp(0.0, 0.52);
+                    r = lerp(r, bleached_r, amt);
+                    g = lerp(g, bleached_g, amt);
+                    b = lerp(b, bleached_b, amt);
+                }
+            }
+
+            // Deepen crevice cavity shadow subtly in albedo (keeps fissures crisp even in ambient shade!)
+            let cav_darken = lerp(0.56, 1.0, ao);
+            r *= cav_darken;
+            g *= cav_darken;
+            b *= cav_darken;
+
+            // Clustered velvety crevice moss + pale crustose lichen colonies
+            if moss > 0.02 && style != BarkStyle::GreenCulm {
+                let m = moss.clamp(0.0, 0.48);
+                r = lerp(r, 0.11 * 0.7 + bc[0] * 0.3, m);
+                g = lerp(g, 0.19 * 0.75 + bc[1] * 0.25, m);
+                b = lerp(b, 0.055 * 0.75 + bc[2] * 0.25, m);
+            }
+            if lichen > 0.02 && !matches!(style, BarkStyle::GreenCulm | BarkStyle::BirchLenticel) {
+                let l = (lichen * 0.38).clamp(0.0, 0.35);
+                r = lerp(r, 0.34, l);
+                g = lerp(g, 0.38, l);
+                b = lerp(b, 0.30, l);
+            }
+
+            a_row[px] = to_u8(linear_to_srgb(r));
+            a_row[px + 1] = to_u8(linear_to_srgb(g));
+            a_row[px + 2] = to_u8(linear_to_srgb(b));
+            a_row[px + 3] = 255;
+        }
+    };
+
+    if res <= 128 {
+        albedo
+            .data
+            .chunks_mut(row_stride)
+            .zip(normal.data.chunks_mut(row_stride))
+            .zip(orm.data.chunks_mut(row_stride))
+            .zip(height_img.data.chunks_mut(row_stride))
+            .enumerate()
+            .for_each(|(y, (((ar, nr), or), hr))| pack_row(y, ar, nr, or, hr));
+    } else {
+        albedo
+            .data
+            .par_chunks_mut(row_stride)
+            .zip(normal.data.par_chunks_mut(row_stride))
+            .zip(orm.data.par_chunks_mut(row_stride))
+            .zip(height_img.data.par_chunks_mut(row_stride))
+            .enumerate()
+            .for_each(|(y, (((ar, nr), or), hr))| pack_row(y, ar, nr, or, hr));
+    }
+
+    (albedo, normal, orm, height_img)
+}
+
+/// Botanical leaf PBR synthesizer:
+/// - Tapered curved midrib + arched forking pinnate secondary veins
+/// - Polygonal reticulate tertiary network + domed puffy mesophyll areole cushions
+/// - Resolution-independent multi-radius Sobel normal map
+/// - Rich biological RGB albedo (translucent yellow-green veins, chlorophyll mottling, margin aging)
+/// - Waxy cuticle vs matte fibrous vein roughness + inverse-thickness SSS map
+fn bake_leaf_set(
+    recipe: &SpeciesRecipe,
+    season: Season,
+    seed: u32,
+    res: u32,
+) -> (ImageBuf, ImageBuf, ImageBuf, ImageBuf) {
+    let w = res as usize;
+    let mut vein = vec![0.0f32; w * w];
+    let mut cell_h = vec![0.0f32; w * w];
+    let mut areole_id = vec![0.5f32; w * w];
+
+    let is_conifer = matches!(
+        recipe.foliage.leaf_shape,
+        sylva_core::LeafShape::PineNeedleFascicle
+            | sylva_core::LeafShape::SpruceNeedleSpray
+            | sylva_core::LeafShape::CypressScale
+    );
+    let is_fleshy = matches!(recipe.solver, GrowthSolver::Succulent | GrowthSolver::Fungi);
+    let is_monocot = matches!(recipe.solver, GrowthSolver::Grass | GrowthSolver::Palm);
+
+    let eval_leaf = |y: usize, v_row: &mut [f32], c_row: &mut [f32], a_row: &mut [f32]| {
+        let v = y as f32 / (w - 1).max(1) as f32;
+        for x in 0..w {
+            let u = x as f32 / (w - 1).max(1) as f32;
+            let cx = (u - 0.5) * 2.0;
+            if is_fleshy {
+                let farina = grad_fbm2_tile(u, v, 10, 10, 2, seed + 29) * 0.06;
+                v_row[x] = 0.0;
+                c_row[x] = (0.50 + farina).clamp(0.0, 1.0);
+                a_row[x] = 0.5 + farina;
+                continue;
+            }
+            if is_monocot {
+                // Crisp parallel longitudinal monocot veins + fine epidermal ridges
+                let rib = grad_ridged2_tile(u, v, 44, 3, 2, seed + 31);
+                let fine = grad_fbm2_tile(u, v, 88, 6, 2, seed + 71);
+                v_row[x] = (rib * 0.65).clamp(0.0, 1.0);
+                c_row[x] = (0.34 + rib * 0.44 + fine * 0.22).clamp(0.0, 1.0);
+                a_row[x] = fine;
+                continue;
+            }
+            if is_conifer {
+                let stomata = (grad_fbm2_tile(u, v, 36, 4, 2, seed + 17) - 0.5) * 0.36;
+                let waxy = grad_fbm2_tile(u, v, 14, 10, 2, seed + 61);
+                let ridge = (-cx.abs() * 4.2).exp() * 0.42;
+                v_row[x] = (ridge + stomata.max(0.0) * 0.45).clamp(0.0, 1.0);
+                c_row[x] = (0.40 + ridge * 0.42 + stomata * 0.5 + waxy * 0.28).clamp(0.0, 1.0);
+                a_row[x] = waxy;
+                continue;
+            }
+
+            // C¹-continuous asymmetric alternating lateral venation + Worley cellular reticulation
+            // (ZERO vertical midrib cliff seam at x = 50%!)
+            let is_palmate = recipe.foliage.leaf_shape == sylva_core::LeafShape::MaplePalmate;
+            if is_palmate {
+                let mut pal_v = 0.0f32;
+                let base_pt = (0.5f32, 0.08f32);
+                let du0 = u - base_pt.0;
+                let dv0 = v - base_pt.1;
+                let r_p = (du0 * du0 + dv0 * dv0).sqrt().max(1e-4);
+                let ang_p = du0.atan2(dv0);
+                for lobe_a in [-1.22f32, -0.62, 0.0, 0.62, 1.22] {
+                    let da = (ang_p - lobe_a).abs();
+                    let w_rib = (-(da * r_p) * (48.0 + 32.0 * r_p)).exp();
+                    pal_v = pal_v.max(w_rib * (1.0 - r_p * 0.14).max(0.0));
+                }
+                let web = grad_ridged2_tile(u, v, 24, 24, 2, seed + 43) * 0.14;
+                let meso = grad_fbm2_tile(u, v, 14, 14, 3, seed + 79);
+                let vv = (pal_v * 0.98 + web * 0.30).clamp(0.0, 1.0);
+                v_row[x] = vv;
+                c_row[x] = (pal_v * 0.68 + web * 0.16 + (meso - 0.5) * 0.14).clamp(0.0, 1.0);
+                a_row[x] = meso.clamp(0.0, 1.0);
+                continue;
+            }
+            let mid_w = 52.0 + 135.0 * v;
+            let warp = (grad_fbm2_tile(u, v, 3, 3, 3, seed) - 0.5) * 0.18;
+            // Subtle organic S-curve midrib (never a dead-straight laser line!)
+            let cx_w = cx + (v * std::f32::consts::PI).sin() * 0.028 + warp * 0.045;
+            let ax_s = (cx_w * cx_w + 0.00055).sqrt();
+            let midrib = (-(ax_s - 0.0235).max(0.0) * mid_w).exp() * (1.0 - 0.42 * v * v);
+
+            let ax = (cx_w * cx_w + 0.00035).sqrt();
+            let warp_lat = (grad_fbm2_tile(u + 0.13, v + 0.27, 4, 4, 3, seed + 17) - 0.5) * 0.24;
+            let warp2 = (grad_fbm2_tile(u + 0.19, v + 0.31, 10, 10, 2, seed + 29) - 0.5) * 0.12;
+            // Clean alternating per-side offset masked strictly inside midrib width (ZERO L-bend kink!)
+            let side_shift = if cx_w >= 0.0 { 0.38 } else { 0.0 };
+            let arch = ax.powf(1.52) * 2.95 + (ax * 3.2).sin() * 0.08;
+            let sec_sharp = 44.0 + 38.0 * ax;
+
+            let mid_fade = smoothstep(0.008, 0.022, cx_w.abs());
+            let sec_c = v * 5.2 + side_shift - arch + warp_lat * 0.58 + warp2 * 0.28;
+            let sec_taper = (1.0 - ax * 0.18).max(0.0) * (v * 3.0).min(1.0);
+            let sec = (-(sec_c - sec_c.round()).abs() * sec_sharp).exp() * sec_taper;
+            let pillow = (sec_c * std::f32::consts::PI).sin().abs().powf(0.62)
+                * mid_fade
+                * 0.14
+                * (1.0 - ax * 0.28).max(0.0);
+
+            // Omit periodic crossing `fork_c` lines; fine high-frequency capillary web provides organic anastomoses!
+            let fork = 0.0f32;
+
+            // Delicate capillary reticulate venation (zero visible stained-glass Voronoi facets!)
+            let wu = (u + warp_lat * 0.09 + warp2 * 0.05).rem_euclid(1.0);
+            let wv = (v + warp_lat * 0.08 + warp2 * 0.04).rem_euclid(1.0);
+            let meso_m1 = grad_fbm2_tile(u, v, 6, 6, 3, seed + 79);
+            let meso_m2 = grad_fbm2_tile(u, v, 20, 20, 2, seed + 131);
+            let (wf1, wf2, _w_id) = worley2_ext_tile(wu, wv, 44, 52, seed + 43);
+            let (qf1, qf2, _q_id) = worley2_ext_tile(wu, wv, 96, 112, seed + 89);
+            let edge_tert = (-(wf2 - wf1) * 32.0).exp();
+            let edge_quat = (-(qf2 - qf1) * 38.0).exp();
+            let web_tert = edge_tert * 0.10 * mid_fade;
+            let web_quat = edge_quat * 0.06 * mid_fade;
+            let dome = ((wf2 - wf1) * 1.4).clamp(0.0, 1.0).powf(0.65) * 0.008 * mid_fade;
+
+            let meso_mottle = meso_m1 * 0.68 + meso_m2 * 0.32;
+            let fine_relief = dome + web_tert * 0.16 + web_quat * 0.08 + pillow;
+
+            let primary_v = midrib.max(sec * 0.78);
+            let vv = (primary_v + fork * 0.54 + web_tert * 0.55 + web_quat * 0.30).clamp(0.0, 1.0);
+            v_row[x] = vv;
+            c_row[x] = (midrib.max(sec * 0.74) * 0.42 + fork * 0.18 + fine_relief + meso_mottle * 0.08)
+                .clamp(0.0, 1.0);
+            a_row[x] = meso_mottle.clamp(0.0, 1.0);
+        }
+    };
+
+    if res <= 128 {
+        vein.chunks_mut(w)
+            .zip(cell_h.chunks_mut(w))
+            .zip(areole_id.chunks_mut(w))
+            .enumerate()
+            .for_each(|(y, ((vr, cr), ar))| eval_leaf(y, vr, cr, ar));
+    } else {
+        vein.par_chunks_mut(w)
+            .zip(cell_h.par_chunks_mut(w))
+            .zip(areole_id.par_chunks_mut(w))
+            .enumerate()
+            .for_each(|(y, ((vr, cr), ar))| eval_leaf(y, vr, cr, ar));
+    }
+
+    let mut albedo = ImageBuf::new(res, res);
+    let mut normal = ImageBuf::new(res, res);
+    let mut orm = ImageBuf::new(res, res);
+    let mut sss = ImageBuf::new(res, res);
+    let base = recipe.foliage.color_for_season(season);
+    let rough_base = recipe.foliage.roughness;
+    let res_scale = (res as f32 / 512.0).max(0.25);
+    let r2 = (res_scale * 2.0).round().max(1.0) as usize;
+
+    let v_ref = &vein;
+    let c_ref = &cell_h;
+    let a_ref = &areole_id;
+    let row_stride = w * 4;
+
+    let pack_leaf = |y: usize, a_row: &mut [u8], n_row: &mut [u8], o_row: &mut [u8], s_row: &mut [u8]| {
+        let ym1 = y.saturating_sub(1);
+        let yp1 = (y + 1).min(w - 1);
+        let ym2 = y.saturating_sub(r2);
+        let yp2 = (y + r2).min(w - 1);
+        let vf = y as f32 / (w - 1).max(1) as f32;
+        let inv_r2 = 1.0 / r2 as f32;
+
+        for x in 0..w {
+            let xm1 = x.saturating_sub(1);
+            let xp1 = (x + 1).min(w - 1);
+            let xm2 = x.saturating_sub(r2);
+            let xp2 = (x + r2).min(w - 1);
+            let uf = x as f32 / (w - 1).max(1) as f32;
+            let i = y * w + x;
+            let px = x * 4;
+            let vh = v_ref[i];
+            let am = a_ref[i];
+
+            // Resolution-independent calibrated OpenGL +Y Sobel normal (med Z ≈ 0.90!)
+            let l_scale = res_scale.powf(0.45);
+            let dx1 = (c_ref[y * w + xp1] - c_ref[y * w + xm1]) * 0.5;
+            let dy1 = (c_ref[yp1 * w + x] - c_ref[ym1 * w + x]) * 0.5;
+            let dx2 = (c_ref[y * w + xp2] - c_ref[y * w + xm2]) * inv_r2;
+            let dy2 = (c_ref[yp2 * w + x] - c_ref[ym2 * w + x]) * inv_r2;
+            let dx = (dx1 * 0.55 + dx2 * 0.45) * 4.2 * l_scale;
+            let dy = (dy1 * 0.55 + dy2 * 0.45) * 4.2 * l_scale;
+            let inv = 1.0 / (dx * dx + dy * dy + 1.0).sqrt();
+
+            n_row[px] = to_u8((-dx * inv) * 0.5 + 0.5);
+            n_row[px + 1] = to_u8((dy * inv) * 0.5 + 0.5);
+            n_row[px + 2] = to_u8(inv * 0.5 + 0.5);
+            n_row[px + 3] = 255;
+
+            let ao = (0.68 + 0.32 * (1.0 - vh * 0.65)).clamp(0.54, 1.0);
+            // Authentic matte-waxy oak/broadleaf cuticle: mesophyll [0.42..0.56] vs fibrous veins [0.68..0.82]!
+            let r_floor = if is_conifer { 0.36 } else { 0.42 };
+            let rough = (rough_base * 0.94 + (am - 0.5) * 0.20 + vh * 0.30).clamp(r_floor, 0.84);
+            o_row[px] = to_u8(ao);
+            o_row[px + 1] = to_u8(rough);
+            o_row[px + 2] = 0;
+            o_row[px + 3] = 255;
+
+            // Rich botanical albedo: chlorophyll mottling (std >= 12), darker margin tint, micro-blemishes, crisp Runions veins
+            let edge_d = ((uf - 0.5).abs() * 2.0).max(vf * 0.96);
+            let edge_smooth = smoothstep(0.58, 0.94, edge_d);
+            let speck = if am < 0.28 { (0.28 - am) * 2.8 * (0.40 + 0.60 * edge_smooth) } else { 0.0 };
+            let mottle = (am - 0.5) * 2.15;
+            let margin_dark = 1.0 - edge_smooth * 0.22;
+            let vein_col = [
+                (base.x * 1.62 + 0.105).min(0.86),
+                (base.y * 1.50 + 0.082).min(0.88),
+                (base.z * 0.88 + 0.028).min(0.46),
+            ];
+            let lam_r = (base.x * (0.86 + mottle) + edge_smooth * 0.055 + speck * 0.14) * margin_dark;
+            let lam_g = (base.y * (0.90 + mottle * 0.92) - speck * 0.05) * margin_dark;
+            let lam_b = (base.z * (0.80 + mottle * 0.55) - speck * 0.025) * margin_dark;
+
+            let v_mix = (vh * 0.78).clamp(0.0, 0.86);
+            let r = lerp(lam_r, vein_col[0], v_mix);
+            let g = lerp(lam_g, vein_col[1], v_mix);
+            let b = lerp(lam_b, vein_col[2], v_mix);
+
+            a_row[px] = to_u8(linear_to_srgb(r));
+            a_row[px + 1] = to_u8(linear_to_srgb(g));
+            a_row[px + 2] = to_u8(linear_to_srgb(b));
+            a_row[px + 3] = 255;
+
+            // Warm translucent vascular SSS mask with realistic blade-margin thinning & petiole-base thickening (no black ink veins!)
+            let base_thick = (1.0 - smoothstep(0.0, 0.28, vf)) * 0.12;
+            let edge_thin = smoothstep(0.45, 0.96, edge_d) * 0.12;
+            let trans = (0.82 + (am - 0.5) * 0.12 - vh * 0.14 - base_thick + edge_thin).clamp(0.56, 0.94);
+            let tu8 = to_u8(trans);
+            s_row[px] = tu8;
+            s_row[px + 1] = tu8;
+            s_row[px + 2] = tu8;
+            s_row[px + 3] = 255;
+        }
+    };
+
+    if res <= 128 {
+        albedo
+            .data
+            .chunks_mut(row_stride)
+            .zip(normal.data.chunks_mut(row_stride))
+            .zip(orm.data.chunks_mut(row_stride))
+            .zip(sss.data.chunks_mut(row_stride))
+            .enumerate()
+            .for_each(|(y, (((ar, nr), or), sr))| pack_leaf(y, ar, nr, or, sr));
+    } else {
+        albedo
+            .data
+            .par_chunks_mut(row_stride)
+            .zip(normal.data.par_chunks_mut(row_stride))
+            .zip(orm.data.par_chunks_mut(row_stride))
+            .zip(sss.data.par_chunks_mut(row_stride))
+            .enumerate()
+            .for_each(|(y, (((ar, nr), or), sr))| pack_leaf(y, ar, nr, or, sr));
+    }
+
+    (albedo, normal, orm, sss)
+}

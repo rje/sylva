@@ -1,0 +1,35 @@
+# Sylva Species Recipe — Wisteria Vine (Wisteria sinensis) (vine family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "wisteria_vine"
+display_name = "Wisteria Vine (Wisteria sinensis)"
+family = "vine"                   # botanical family taxonomy id
+solver = "vine"                   # procedural morphological solver
+variant = "wisteria"              # solver species sub-variant
+default_seed = 5088               # deterministic default RNG seed
+accent_color = [0.46, 0.32, 0.78] # blossom/fruit/cap accent linear RGB [0..1]
+
+[growth]
+height = 3.6                      # target height (m)
+crown_radius = 2.6                # target horizontal crown/footprint radius (m)
+crown_base = 0.0                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.05               # base trunk/stem radius (m)
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[bark]
+style = "weathered_grey"          # procedural bark micro-texture style
+base_color = [0.28, 0.24, 0.19]   # lower albedo linear RGB [0..1]
+crevice_color = [0.11, 0.09, 0.07] # fissure/crevice linear RGB [0..1]
+upper_color = [0.32, 0.27, 0.21]  # upper albedo linear RGB [0..1]
+roughness = 0.90                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "olive_narrow"       # 3D opaque leaf/needle geometry shape
+deciduous = true                  # true drops foliage in winter variant
+leaf_length = 0.13                # individual leaf/blade length (m)
+leaf_width = 0.048                # individual leaf/blade width (m)
+twig_length = 0.6                 # prototype twig length (m)
+summer_color = [0.16, 0.32, 0.08] # summer albedo linear RGB [0..1]
+spring_color = [0.28, 0.46, 0.12] # spring flush linear RGB [0..1]
+autumn_color = [0.64, 0.46, 0.08] # autumn albedo linear RGB [0..1]
+sss_color = [0.38, 0.56, 0.14]    # backlit translucency linear RGB [0..1]
+roughness = 0.42                  # PBR roughness [0.2..1.0]

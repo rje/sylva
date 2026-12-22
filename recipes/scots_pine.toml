@@ -1,0 +1,66 @@
+# Sylva Species Recipe — Scots Pine (Pinus sylvestris) (conifer family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "scots_pine"
+display_name = "Scots Pine (Pinus sylvestris)"
+family = "conifer"                # botanical family taxonomy id
+solver = "conifer_whorled"        # procedural morphological solver
+default_seed = 9001               # deterministic default RNG seed
+age = 1.0                         # maturity multiplier [0.25..1.50]
+season = "summer"                 # default preview season
+
+[growth]
+height = 17.5                     # target height (m)
+crown_radius = 6.8                # target horizontal crown/footprint radius (m)
+crown_base = 0.58                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.36               # base trunk/stem radius (m)
+pipe_exponent = 2.28              # Pipe Model taper exponent [2.0..2.6]
+root_flare = 0.68                 # grounded basal buttress flare strength [0..1.2]
+flare_lobes = 6                   # buttress flute lobe count [3..12]
+apical_dominance = 0.72           # leader bias [0.1..0.98]
+phototropism = 0.40               # upward light-seeking bias [0..1]
+gravitropism = 0.18               # +upward / -weeping gravity bias [-0.5..0.8]
+gnarl = 0.56                      # organic upper-trunk sweep & axial curvature [0..1]
+branch_angle_deg = 62.0           # lateral fork angle (deg)
+branch_angle_var_deg = 16.0       # fork angle jitter (deg)
+epochs = 8                        # growth solver iterations
+max_branches = 320                # branch count budget
+max_order = 3                     # max branching order [1..5]
+self_prune_light = 0.22           # light threshold for inner twig pruning [0..1]
+trunk_lean = [0.10, 0.0, 0.05]    # normalized trunk lean offset
+exposed_roots = 5                 # surface buttress root count [0..10]
+
+[conifer]
+whorl_tiers = 7                   # vertical branch whorl tiers
+branches_per_whorl = 3            # base limbs per tier (+/-1 jitter)
+crown_shape = 0.30                # crown taper exponent (1=cone, <0.6=umbrella)
+droop_deg = 6.0                   # limb droop angle (deg; negative=ascending)
+tip_upturn = 0.28                 # distal tip upward curl [0..1]
+bare_lower_fraction = 0.54        # fraction of bare lower bole [0..1] (overrides crown_base inside conifer_whorled solver)
+dead_stub_count = 2               # lower deadwood stub count
+
+[bark]
+style = "scots_pine_plated"       # procedural bark micro-texture style
+base_color = [0.16, 0.12, 0.09]   # lower albedo linear RGB [0..1]
+crevice_color = [0.04, 0.03, 0.02] # fissure/crevice linear RGB [0..1]
+upper_color = [0.68, 0.27, 0.09]  # vibrant flaky terracotta-salmon upper pine bark linear RGB [0..1]
+upper_transition_t = 0.28         # normalized height of base->upper blend [0..1]
+roughness = 0.86                  # PBR roughness [0.2..1.0]
+displacement_amp = 0.032          # macro vertex displacement depth (m)
+displacement_freq = 10.0          # circumferential furrow frequency
+base_moss = 0.12                  # basal moss blend [0..1]
+
+[foliage]
+leaf_shape = "pine_needle_fascicle" # 3D opaque leaf/needle geometry shape
+deciduous = false                 # true drops foliage in winter variant
+prototype_count = 18              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 190        # 3D leaves/fascicles per prototype
+leaf_length = 0.115               # individual leaf/blade length (m)
+leaf_width = 0.011                # individual leaf/blade width (m)
+twig_length = 1.18                # prototype twig length (m)
+canopy_density = 2.85             # instance density multiplier [0.10..3.20]
+summer_color = [0.072, 0.142, 0.052] # natural glaucous olive-pine needles (zero teal)
+spring_color = [0.10, 0.18, 0.060] # spring flush linear RGB [0..1]
+autumn_color = [0.068, 0.136, 0.048] # autumn albedo linear RGB [0..1]
+sss_color = [0.16, 0.30, 0.10]    # backlit translucency linear RGB [0..1]
+roughness = 0.48                  # PBR roughness [0.2..1.0]
+cone_chance = 0.28                # subtle woody pine cones on sunlit outer shoots [0..1]

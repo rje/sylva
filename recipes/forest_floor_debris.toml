@@ -1,0 +1,34 @@
+# Sylva Species Recipe — Forest Floor Debris & Fallen Log (deadwood family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "forest_floor_debris"
+display_name = "Forest Floor Debris & Fallen Log"
+family = "deadwood"               # botanical family taxonomy id
+solver = "deadwood"               # procedural morphological solver
+variant = "debris"                # solver species sub-variant
+default_seed = 9955               # deterministic default RNG seed
+
+[growth]
+height = 0.36                     # target height (m)
+crown_radius = 1.65               # target horizontal crown/footprint radius (m)
+crown_base = 0.0                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.18               # base trunk/stem radius (m)
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[bark]
+style = "weathered_grey"          # procedural bark micro-texture style
+base_color = [0.14, 0.11, 0.08]   # lower albedo linear RGB [0..1]
+crevice_color = [0.04, 0.03, 0.02] # fissure/crevice linear RGB [0..1]
+upper_color = [0.19, 0.15, 0.11]  # upper albedo linear RGB [0..1]
+roughness = 0.96                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "oak_lobed"          # 3D opaque leaf/needle geometry shape
+deciduous = true                  # true drops foliage in winter variant
+leaf_length = 0.15                # individual leaf/blade length (m)
+leaf_width = 0.10                 # individual leaf/blade width (m)
+twig_length = 0.3                 # prototype twig length (m)
+summer_color = [0.36, 0.20, 0.06] # summer albedo linear RGB [0..1]
+spring_color = [0.36, 0.20, 0.06] # spring flush linear RGB [0..1]
+autumn_color = [0.46, 0.22, 0.05] # autumn albedo linear RGB [0..1]
+sss_color = [0.54, 0.28, 0.08]    # backlit translucency linear RGB [0..1]
+roughness = 0.72                  # PBR roughness [0.2..1.0]

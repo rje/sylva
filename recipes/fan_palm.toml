@@ -1,0 +1,35 @@
+# Sylva Species Recipe — Mexican Fan Palm (Washingtonia robusta) (palm family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "fan_palm"
+display_name = "Mexican Fan Palm (Washingtonia robusta)"
+family = "palm"                   # botanical family taxonomy id
+solver = "palm"                   # procedural morphological solver
+variant = "fan"                   # solver species sub-variant
+default_seed = 2144               # deterministic default RNG seed
+
+[growth]
+height = 13.0                     # target height (m)
+crown_radius = 3.2                # target horizontal crown/footprint radius (m)
+crown_base = 0.90                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.29               # base trunk/stem radius (m)
+trunk_lean = [0.22, 0.0, -0.10]   # normalized trunk lean offset
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[bark]
+style = "cypress_fibrous"          # fibrous shredded grey-brown Washingtonia palm trunk (distinct from coconut_palm!)
+base_color = [0.28, 0.25, 0.21]   # lower weathered grey-brown albedo linear RGB [0..1]
+crevice_color = [0.09, 0.08, 0.06] # vertical fissure shadow linear RGB [0..1]
+upper_color = [0.35, 0.31, 0.26]  # upper albedo linear RGB [0..1]
+roughness = 0.94                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
+deciduous = false                 # true drops foliage in winter variant
+leaf_length = 0.55                # individual leaf/blade length (m)
+leaf_width = 0.08                 # individual leaf/blade width (m)
+twig_length = 1.0                 # prototype twig length (m)
+summer_color = [0.17, 0.32, 0.08] # summer albedo linear RGB [0..1]
+spring_color = [0.24, 0.40, 0.10] # spring flush linear RGB [0..1]
+autumn_color = [0.17, 0.32, 0.08] # autumn albedo linear RGB [0..1]
+sss_color = [0.40, 0.58, 0.14]    # backlit translucency linear RGB [0..1]
+roughness = 0.38                  # PBR roughness [0.2..1.0]

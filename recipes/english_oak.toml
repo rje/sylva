@@ -1,0 +1,86 @@
+# Sylva Species Recipe — English Oak (Quercus robur)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+
+id = "english_oak"
+display_name = "English Oak (Quercus robur)"
+family = "broadleaf"              # broadleaf | conifer | palm | fern | shrub | vine | grass | herbaceous | succulent | fungi | deadwood
+solver = "palubicki_self_org"     # palubicki_self_org | conifer_whorled | weber_penn | palm | fern | shrub | vine | grass | herbaceous | succulent | fungi | deadwood
+default_seed = 4319
+age = 1.0                         # maturity multiplier [0.25..1.50]
+season = "summer"                 # spring | summer | autumn | winter
+# Optional fields:
+# style = "nanite_realistic"      # nanite_realistic | realtime_cards | stylized_painterly | toon | low_poly | voxel
+# target = "ue5.7"                # standard | lod | ue5.7
+# variant = ""                    # solver sub-variant (e.g. hedge | rhododendron | wisteria | bamboo | pampas | saguaro | agave | moss | chanterelle | fallen_log | debris)
+# accent_color = [0.85, 0.25, 0.55] # optional linear RGB blossom / fruit / cone tint
+#
+# Declarative non-destructive edit stack (optional):
+# [[edits]]
+# op = "prune_plane"
+# lineage = "0"
+# t = 0.62                        # normalized height [0.08..0.95]
+# plane_normal = [0.0, 1.0, 0.0]
+# spawn_regrowth = true
+# emit_debris = true
+#
+# [[edits]]
+# op = "force_volume"
+# kind = "topiary_sdf"            # topiary_sdf | repel_box | attract_sphere
+# center = [0.0, 5.0, 0.0]
+# half_extents = [3.5, 3.5, 3.5]
+#
+# [[edits]]
+# op = "guide_spline"
+# target_role = "bough"
+# points = [[0.0, 3.0, 0.0], [3.5, 6.5, 0.0]]
+# strength = 0.6                  # [0.0..1.0]
+
+[growth]
+height = 10.2                     # target macro crown height (m; realized height ~14.5m with crown overshoot)
+crown_radius = 6.2                # target horizontal crown radius (m) [1.5..12.0]
+crown_base = 0.28                 # normalized height [0..1] where primary boughs begin
+trunk_radius = 0.62               # base trunk radius (m) [0.10..1.50], blended with Pipe Model
+pipe_exponent = 2.25              # Da Vinci area exponent [2.0..2.6]
+root_flare = 0.72                 # basal buttress flute multiplier [0.0..1.2]
+flare_lobes = 7                   # harmonic buttress lobe count [3..12]
+apical_dominance = 0.34           # Extended Borchert-Honda leader bias [0.10..0.95] (lower = broader oak crown)
+phototropism = 0.36               # upward light-seeking bias [0.0..1.0]
+gravitropism = 0.14               # +upward / -weeping gravity response [-0.5..0.8]
+gnarl = 0.56                      # organic crookedness/twist [0.0..1.0]
+branch_angle_deg = 60.0           # lateral fork angle (deg) [18..78]
+branch_angle_var_deg = 22.0       # fork angle jitter (deg) [0..30]
+epochs = 10                       # growth epochs [4..14]
+max_branches = 500                # branch count budget [80..800]
+max_order = 4                     # hierarchy depth [2..5]
+self_prune_light = 0.31           # light score [0.05..0.60] carving billowing sub-crown sky bays
+trunk_lean = [0.04, 0.0, 0.02]    # normalized lean direction offset [-0.5..0.5]
+pendulous_whips = 0.0             # drooping whip probability [0..1]
+whip_length = 3.6                 # drooping whip strand length (m) [0.5..9.0], used when pendulous_whips > 0
+exposed_roots = 6                 # ground-hugging buttress roots [0..10]
+
+[bark]
+style = "furrowed_oak"            # furrowed_oak | birch_lenticel | willow_ridged | scots_pine_plated | spruce_scaly | palm_ringed | smooth_grey | weathered_grey | green_culm | fibrous_fern | cypress_fibrous
+base_color = [0.21, 0.16, 0.11]   # lower trunk linear RGB [0..1] (NOT sRGB hex!)
+crevice_color = [0.05, 0.04, 0.03]# deep furrow linear RGB [0..1]
+upper_color = [0.23, 0.18, 0.13]  # upper limb linear RGB [0..1]
+upper_transition_t = 0.55         # normalized height of lower->upper transition [0.1..0.9]
+roughness = 0.92                  # bark PBR roughness [0.25..1.0]
+displacement_amp = 0.028          # macro vertex displacement depth (m) [0.0..0.08]
+displacement_freq = 12.0          # circumferential ridge frequency [4..24]
+base_moss = 0.34                  # lower trunk/root moss tint [0..1]
+
+[foliage]
+leaf_shape = "oak_lobed"          # oak_lobed | birch_serrate | willow_lanceolate | pine_needle_fascicle | spruce_needle_spray | maple_palmate | olive_narrow | cypress_scale | ivy_lobed | rhododendron_oblong | buxus_oval
+deciduous = true                  # true = drops foliage in winter variant
+prototype_count = 20              # requested twig modules [4..32] (unreferenced buckets pruned in USD)
+leaves_per_prototype = 46         # 3D opaque leaves per twig prototype [12..240]
+leaf_length = 0.155               # individual leaf blade length (m) [0.015..0.35]
+leaf_width = 0.105                # individual leaf blade width (m) [0.005..0.25]
+twig_length = 1.32                # twig prototype length (m) [0.35..2.2]
+canopy_density = 0.48             # terminal socket instance density multiplier [0.10..3.20] (airy sky holes!)
+summer_color = [0.068, 0.165, 0.036] # rich deep matte Quercus robur forest oak green (linear RGB [0..1])
+spring_color = [0.11, 0.26, 0.05] # natural tender spring green (linear RGB [0..1])
+autumn_color = [0.38, 0.18, 0.04] # russet-bronze oak autumn (linear RGB [0..1])
+sss_color = [0.28, 0.44, 0.08]    # backlit translucency linear RGB [0..1]
+roughness = 0.50                  # matte-waxy Quercus robur cuticle PBR roughness [0.2..0.9]
+cone_chance = 0.0                 # conifer cone spawn probability [0..1] on sunlit outer twigs

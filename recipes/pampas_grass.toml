@@ -1,0 +1,35 @@
+# Sylva Species Recipe — Pampas Grass (Cortaderia selloana) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "pampas_grass"
+display_name = "Pampas Grass (Cortaderia selloana)"
+family = "grass"                  # botanical family taxonomy id
+solver = "grass"                  # procedural morphological solver
+variant = "pampas"                # solver species sub-variant
+default_seed = 6055               # deterministic default RNG seed
+accent_color = [0.92, 0.88, 0.76] # blossom/fruit/cap accent linear RGB [0..1]
+
+[growth]
+height = 1.65                     # target height (m)
+crown_radius = 0.95               # target horizontal crown/footprint radius (m)
+crown_base = 0.0                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.015              # base trunk/stem radius (m)
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[bark]
+style = "green_culm"              # procedural bark micro-texture style
+base_color = [0.28, 0.27, 0.15]   # lower albedo linear RGB [0..1]
+crevice_color = [0.14, 0.13, 0.07] # fissure/crevice linear RGB [0..1]
+upper_color = [0.38, 0.35, 0.19]  # upper albedo linear RGB [0..1]
+roughness = 0.65                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
+deciduous = false                 # true drops foliage in winter variant
+leaf_length = 0.65                # individual leaf/blade length (m)
+leaf_width = 0.03                 # individual leaf/blade width (m)
+twig_length = 0.8                 # prototype twig length (m)
+summer_color = [0.22, 0.34, 0.11] # summer albedo linear RGB [0..1]
+spring_color = [0.28, 0.42, 0.13] # spring flush linear RGB [0..1]
+autumn_color = [0.54, 0.44, 0.15] # autumn albedo linear RGB [0..1]
+sss_color = [0.52, 0.60, 0.22]    # backlit translucency linear RGB [0..1]
+roughness = 0.48                  # PBR roughness [0.2..1.0]

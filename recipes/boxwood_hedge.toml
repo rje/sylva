@@ -1,0 +1,34 @@
+# Sylva Species Recipe — Boxwood Topiary Hedge (Buxus sempervirens) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "boxwood_hedge"
+display_name = "Boxwood Topiary Hedge (Buxus sempervirens)"
+family = "shrub"                  # botanical family taxonomy id
+solver = "shrub"                  # procedural morphological solver
+variant = "hedge"                 # solver species sub-variant
+default_seed = 4012               # deterministic default RNG seed
+
+[growth]
+height = 1.15                     # target height (m)
+crown_radius = 1.15               # target horizontal crown/footprint radius (m)
+crown_base = 0.02                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.06               # base trunk/stem radius (m)
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[bark]
+style = "smooth_grey"             # procedural bark micro-texture style
+base_color = [0.24, 0.20, 0.15]   # lower albedo linear RGB [0..1]
+crevice_color = [0.10, 0.08, 0.06] # fissure/crevice linear RGB [0..1]
+upper_color = [0.28, 0.23, 0.17]  # upper albedo linear RGB [0..1]
+roughness = 0.90                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "buxus_oval"         # 3D opaque leaf/needle geometry shape
+deciduous = false                 # true drops foliage in winter variant
+leaf_length = 0.028               # individual leaf/blade length (m)
+leaf_width = 0.019                # individual leaf/blade width (m)
+twig_length = 0.35                # prototype twig length (m)
+summer_color = [0.10, 0.22, 0.045] # summer albedo linear RGB [0..1]
+spring_color = [0.22, 0.40, 0.08] # spring flush linear RGB [0..1]
+autumn_color = [0.10, 0.22, 0.045] # autumn albedo linear RGB [0..1]
+sss_color = [0.28, 0.48, 0.10]    # backlit translucency linear RGB [0..1]
+roughness = 0.34                  # PBR roughness [0.2..1.0]

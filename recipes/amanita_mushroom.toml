@@ -1,0 +1,24 @@
+# Fly Agaric (Amanita muscaria) — Fungi family recipe
+# `[bark]` styles the fleshy stipe/stem, `accent_color` sets the crimson cap albedo (linear RGB [0..1]).
+# `[foliage]` is optional for fungi and omitted here (defaults apply cleanly).
+id = "amanita_mushroom"
+display_name = "Fly Agaric (Amanita muscaria)"
+family = "fungi"
+solver = "fungi"
+variant = "amanita"
+default_seed = 9111
+accent_color = [0.48, 0.02, 0.015] # deep crimson-scarlet cap linear RGB [0..1]
+
+[growth]
+height = 0.19                      # mature cap height in meters [0.08..0.35]
+crown_radius = 0.24                # cluster footprint radius in meters [0.10..0.60]
+crown_base = 0.0                   # grounded at y=0
+trunk_radius = 0.03                # representative stipe radius in meters
+exposed_roots = 0
+
+[bark]
+style = "smooth_grey"              # stipe micro-texture style
+base_color = [0.82, 0.78, 0.70]    # creamy-white stipe linear RGB [0..1]
+crevice_color = [0.52, 0.48, 0.42] # basal soil/crevice shading linear RGB [0..1]
+upper_color = [0.88, 0.84, 0.76]   # upper stipe linear RGB [0..1]
+roughness = 0.84                   # soft matte fleshy cap/stipe roughness [0.2..0.95]

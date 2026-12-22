@@ -1,0 +1,58 @@
+# Sylva Species Recipe — Silver Birch (Betula pendula) (broadleaf family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "silver_birch"
+display_name = "Silver Birch (Betula pendula)"
+family = "broadleaf"              # botanical family taxonomy id
+solver = "palubicki_self_org"     # procedural morphological solver
+default_seed = 7713               # deterministic default RNG seed
+age = 1.0                         # maturity multiplier [0.25..1.50]
+season = "summer"                 # default preview season
+
+[growth]
+height = 14.2                     # target height (m)
+crown_radius = 3.2                # target horizontal crown/footprint radius (m)
+crown_base = 0.30                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.21               # base trunk/stem radius (m)
+pipe_exponent = 2.18              # Pipe Model taper exponent [2.0..2.6]
+root_flare = 0.72                 # grounded basal buttress flare strength [0..1.2]
+flare_lobes = 5                   # buttress flute lobe count [3..12]
+apical_dominance = 0.76           # leader bias [0.1..0.98]
+phototropism = 0.52               # upward light-seeking bias [0..1]
+gravitropism = 0.26               # +upward / -weeping gravity bias [-0.5..0.8]
+gnarl = 0.28                      # axial curvature noise [0..1]
+branch_angle_deg = 38.0           # lateral fork angle (deg)
+branch_angle_var_deg = 12.0       # fork angle jitter (deg)
+epochs = 9                        # growth solver iterations
+max_branches = 340                # branch count budget
+max_order = 4                     # max branching order [1..5]
+self_prune_light = 0.34           # light threshold for inner twig pruning [0..1]
+trunk_lean = [0.06, 0.0, -0.04]   # subtle balanced trunk lean offset
+pendulous_whips = 0.80            # graceful drooping outer birch twigs [0..1]
+whip_length = 2.9                 # average drooping whip length (m)
+exposed_roots = 5                 # low grounded birch surface roots
+
+[bark]
+style = "birch_lenticel"          # procedural bark micro-texture style
+base_color = [0.76, 0.74, 0.70]   # lower albedo linear RGB [0..1]
+crevice_color = [0.09, 0.08, 0.07] # fissure/crevice linear RGB [0..1]
+upper_color = [0.84, 0.82, 0.78]  # upper albedo linear RGB [0..1]
+upper_transition_t = 0.22         # normalized height of base->upper blend [0..1]
+roughness = 0.72                  # PBR roughness [0.2..1.0]
+displacement_amp = 0.008          # macro vertex displacement depth (m)
+displacement_freq = 8.0           # circumferential furrow frequency
+base_moss = 0.10                  # basal moss blend [0..1]
+
+[foliage]
+leaf_shape = "birch_serrate"      # 3D opaque leaf/needle geometry shape
+deciduous = true                  # true drops foliage in winter variant
+prototype_count = 18              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 40         # 3D leaves/fascicles per prototype
+leaf_length = 0.11                # individual leaf/blade length (m)
+leaf_width = 0.088                # individual leaf/blade width (m)
+twig_length = 1.05                # prototype twig length (m)
+canopy_density = 0.50             # airy mid-crown birch foliage revealing white stems [0.10..3.20]
+summer_color = [0.10, 0.22, 0.055] # summer albedo linear RGB [0..1]
+spring_color = [0.19, 0.34, 0.075] # spring flush linear RGB [0..1]
+autumn_color = [0.68, 0.46, 0.06] # autumn albedo linear RGB [0..1]
+sss_color = [0.30, 0.48, 0.11]    # backlit translucency linear RGB [0..1]
+roughness = 0.40                  # PBR roughness [0.2..1.0]

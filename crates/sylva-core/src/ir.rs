@@ -1,0 +1,345 @@
+//! Flat Structure-of-Arrays (SoA) botanical IR shared across all growth solvers,
+//! meshers, wind bakers, and USD exporters.
+
+use crate::rng::LineageId;
+use glam::{Mat4, Quat, Vec3};
+use std::ops::Range;
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)]
+pub struct BranchId(pub u32);
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)]
+pub struct ProtoId(pub u16);
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Hash, Ord, PartialOrd)]
+pub struct BoneId(pub u16);
+
+impl BoneId {
+    pub const INVALID: Self = Self(u16::MAX);
+    #[inline]
+    pub const fn is_valid(self) -> bool {
+        self.0 != u16::MAX
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
+pub enum BranchRole {
+    Trunk,
+    Bough,
+    Branch,
+    Twig,
+    Root,
+    Whip,      // Weeping willow / pendulous shoot
+    VineStem,
+    Rachis,    // Palm / fern frond spine
+    Deadwood,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct BranchTable {
+    pub lineage: Vec<LineageId>,
+    pub parent: Vec<Option<BranchId>>,
+    pub parent_t: Vec<f32>,
+    pub order: Vec<u8>,
+    pub role: Vec<BranchRole>,
+    pub age: Vec<f32>,
+    pub vigor: Vec<f32>,
+    pub light_score: Vec<f32>,
+    pub point_range: Vec<Range<u32>>,
+    pub bone_id: Vec<BoneId>,
+    /// True if the branch was naturally shed or pruned into a dead stub.
+    pub dead: Vec<bool>,
+    /// True if the branch was severed by a declarative `PrunePlane` edit and omitted from meshing.
+    pub severed: Vec<bool>,
+
+    // Contiguous spline/polyline buffers
+    pub pos: Vec<Vec3>,
+    pub radius: Vec<f32>,
+    pub up_hint: Vec<Vec3>,
+    pub arc_len: Vec<f32>,
+}
+
+impl BranchTable {
+    pub fn len(&self) -> usize {
+        self.lineage.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.lineage.is_empty()
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn push_branch(
+        &mut self,
+        lineage: LineageId,
+        parent: Option<BranchId>,
+        parent_t: f32,
+        order: u8,
+        role: BranchRole,
+        age: f32,
+        vigor: f32,
+        light_score: f32,
+        points: &[Vec3],
+        radii: &[f32],
+        up_hints: &[Vec3],
+    ) -> BranchId {
+        let id = BranchId(self.lineage.len() as u32);
+        let start = self.pos.len() as u32;
+        let mut s = 0.0f32;
+        for i in 0..points.len() {
+            if i > 0 {
+                s += (points[i] - points[i - 1]).length();
+            }
+            self.pos.push(points[i]);
+            self.radius.push(radii.get(i).copied().unwrap_or(0.01));
+            self.up_hint.push(up_hints.get(i).copied().unwrap_or(Vec3::Y));
+            self.arc_len.push(s);
+        }
+        let end = self.pos.len() as u32;
+
+        self.lineage.push(lineage);
+        self.parent.push(parent);
+        self.parent_t.push(parent_t);
+        self.order.push(order);
+        self.role.push(role);
+        self.age.push(age);
+        self.vigor.push(vigor);
+        self.light_score.push(light_score);
+        self.point_range.push(start..end);
+        self.bone_id.push(BoneId::INVALID);
+        self.dead.push(false);
+        self.severed.push(false);
+        id
+    }
+
+    #[inline]
+    pub fn points(&self, id: BranchId) -> &[Vec3] {
+        let r = self.point_range[id.0 as usize].clone();
+        &self.pos[r.start as usize..r.end as usize]
+    }
+
+    #[inline]
+    pub fn radii(&self, id: BranchId) -> &[f32] {
+        let r = self.point_range[id.0 as usize].clone();
+        &self.radius[r.start as usize..r.end as usize]
+    }
+
+    #[inline]
+    pub fn radii_mut(&mut self, id: BranchId) -> &mut [f32] {
+        let r = self.point_range[id.0 as usize].clone();
+        &mut self.radius[r.start as usize..r.end as usize]
+    }
+
+    #[inline]
+    pub fn arc_lens(&self, id: BranchId) -> &[f32] {
+        let r = self.point_range[id.0 as usize].clone();
+        &self.arc_len[r.start as usize..r.end as usize]
+    }
+
+    #[inline]
+    pub fn up_hints(&self, id: BranchId) -> &[Vec3] {
+        let r = self.point_range[id.0 as usize].clone();
+        &self.up_hint[r.start as usize..r.end as usize]
+    }
+
+    /// Sample position, tangent, and radius along a branch at normalized `t` in `[0, 1]`.
+    pub fn sample(&self, id: BranchId, t: f32) -> (Vec3, Vec3, f32) {
+        let pts = self.points(id);
+        let rads = self.radii(id);
+        if pts.is_empty() {
+            return (Vec3::ZERO, Vec3::Y, 0.01);
+        }
+        if pts.len() == 1 {
+            return (pts[0], Vec3::Y, rads[0]);
+        }
+        let u = t.clamp(0.0, 1.0) * (pts.len() - 1) as f32;
+        let idx = (u.floor() as usize).min(pts.len() - 2);
+        let f = u - idx as f32;
+        let p = pts[idx].lerp(pts[idx + 1], f);
+        let r = rads[idx] + (rads[idx + 1] - rads[idx]) * f;
+        let dir = (pts[idx + 1] - pts[idx]).normalize_or_zero();
+        let tangent = if dir.length_squared() > 0.0 { dir } else { Vec3::Y };
+        (p, tangent, r)
+    }
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct OrganInstanceTable {
+    pub lineage: Vec<LineageId>,
+    pub proto_id: Vec<ProtoId>,
+    pub host_branch: Vec<BranchId>,
+    pub host_t: Vec<f32>,
+    pub position: Vec<Vec3>,
+    pub orientation: Vec<Quat>,
+    pub scale: Vec<Vec3>,
+    pub age: Vec<f32>,
+    pub seasonal_tint: Vec<f32>,
+    pub wind_phase: Vec<f32>,
+    /// 0.0 = deepest shaded interior, 1.0 = sun-exposed outer shell.
+    pub occlusion_rank: Vec<f32>,
+    pub bone_id: Vec<BoneId>,
+}
+
+impl OrganInstanceTable {
+    pub fn len(&self) -> usize {
+        self.lineage.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.lineage.is_empty()
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    pub fn push(
+        &mut self,
+        lineage: LineageId,
+        proto_id: ProtoId,
+        host_branch: BranchId,
+        host_t: f32,
+        position: Vec3,
+        orientation: Quat,
+        scale: Vec3,
+        age: f32,
+        seasonal_tint: f32,
+        wind_phase: f32,
+        occlusion_rank: f32,
+        bone_id: BoneId,
+    ) {
+        self.lineage.push(lineage);
+        self.proto_id.push(proto_id);
+        self.host_branch.push(host_branch);
+        self.host_t.push(host_t);
+        self.position.push(position);
+        self.orientation.push(orientation);
+        self.scale.push(scale);
+        self.age.push(age);
+        self.seasonal_tint.push(seasonal_tint);
+        self.wind_phase.push(wind_phase);
+        self.occlusion_rank.push(occlusion_rank);
+        self.bone_id.push(bone_id);
+    }
+
+    #[inline]
+    pub fn matrix(&self, idx: usize) -> Mat4 {
+        Mat4::from_scale_rotation_translation(
+            self.scale[idx],
+            self.orientation[idx],
+            self.position[idx],
+        )
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct PrototypeSpec {
+    pub id: ProtoId,
+    pub name: String,
+    pub light_exposure: f32,
+    pub vigor: f32,
+    pub droop: f32,
+    pub seed: u64,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct SkeletonRig {
+    pub names: Vec<String>,
+    pub parents: Vec<i32>, // -1 for root
+    pub rest_local: Vec<Mat4>,
+    pub bind_world: Vec<Mat4>,
+    pub mass_kg: Vec<f32>,
+    pub center_of_mass: Vec<Vec3>,
+    pub wind_area_m2: Vec<f32>,
+    pub stiffness: Vec<f32>,
+    pub branch_order: Vec<u8>,
+    /// Per-branch ordered `(t, BoneId)` bone chain for multi-bone primary boughs (smooth 2-bone skinning & zero unused distal bones).
+    pub branch_bone_chains: Vec<Vec<(f32, BoneId)>>,
+}
+
+impl SkeletonRig {
+    pub fn len(&self) -> usize {
+        self.names.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.names.is_empty()
+    }
+
+    /// Recompute `rest_local` directly from `bind_world` (`parent_bind^-1 * child_bind`)
+    /// so `accum(restTransforms) == bindTransforms` to floating-point precision for every bone.
+    pub fn recompute_rest_from_bind(&mut self) {
+        let n = self.bind_world.len();
+        if self.parents.len() != n {
+            return;
+        }
+        self.rest_local.resize(n, Mat4::IDENTITY);
+        for i in 0..n {
+            let p = self.parents[i];
+            if p >= 0 && (p as usize) < n {
+                self.rest_local[i] = self.bind_world[p as usize].inverse() * self.bind_world[i];
+            } else {
+                self.rest_local[i] = self.bind_world[i];
+            }
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct SurfaceDetail {
+    pub kind: String,
+    pub branch: BranchId,
+    pub t: f32,
+    pub angle: f32,
+    pub scale: f32,
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct PlantGraph {
+    pub species_id: String,
+    pub species_seed: u64,
+    pub bounds_min: Vec3,
+    pub bounds_max: Vec3,
+    pub branches: BranchTable,
+    pub organs: OrganInstanceTable,
+    pub prototypes: Vec<PrototypeSpec>,
+    pub skeleton: SkeletonRig,
+    pub details: Vec<SurfaceDetail>,
+    /// Crown height captured before declarative `[[edits]]` (anchors PrunePlane overlay accurately).
+    pub unpruned_height: f32,
+}
+
+impl PlantGraph {
+    pub fn recompute_bounds(&mut self) {
+        let mut min = Vec3::splat(f32::INFINITY);
+        let mut max = Vec3::splat(f32::NEG_INFINITY);
+        for bi in 0..self.branches.len() {
+            if self.branches.severed.get(bi).copied().unwrap_or(false) {
+                continue;
+            }
+            let r = self.branches.point_range[bi].clone();
+            for pi in r.start as usize..r.end as usize {
+                let p = self.branches.pos[pi];
+                let rad = self.branches.radius[pi];
+                min = min.min(p - Vec3::splat(rad));
+                max = max.max(p + Vec3::splat(rad));
+            }
+        }
+        for (p, s) in self.organs.position.iter().zip(self.organs.scale.iter()) {
+            let pad = s.max_element() * 0.85;
+            min = min.min(*p - Vec3::splat(pad));
+            max = max.max(*p + Vec3::splat(pad));
+        }
+        if !min.is_finite() {
+            min = Vec3::new(-1.0, 0.0, -1.0);
+            max = Vec3::new(1.0, 2.0, 1.0);
+        }
+        self.bounds_min = min;
+        self.bounds_max = max;
+    }
+
+    pub fn height(&self) -> f32 {
+        (self.bounds_max.y - self.bounds_min.y).max(0.01)
+    }
+
+    pub fn center(&self) -> Vec3 {
+        (self.bounds_min + self.bounds_max) * 0.5
+    }
+}

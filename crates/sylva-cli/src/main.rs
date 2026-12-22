@@ -1,0 +1,524 @@
+//! Sylva headless CLI: `build`, `render`, `bench`, `list-species`.
+
+use anyhow::Result;
+use clap::{Parser, Subcommand};
+use std::path::PathBuf;
+use std::time::Instant;
+use sylva_core::{GeneratedAsset, Season, SpeciesRecipe, TargetProfile};
+use sylva_growth::grow_plant;
+use sylva_mesh::{mesh_plant, MeshOptions};
+use sylva_render::{
+    render_contact_sheet, render_diagnostic_sheet, render_ecosystem_gallery, render_lod_strip,
+    render_season_strip, render_seed_strip, SylvaRenderer,
+};
+use sylva_species::{load_all_builtin, load_builtin, load_from_path_or_id, GALLERY_SPECIES};
+use sylva_usd::{export_asset_with_options, ExportOptions};
+
+#[derive(Parser)]
+#[command(name = "sylva", about = "Pure-Rust Nanite-quality procedural foliage generator with OpenUSD output")]
+struct Cli {
+    #[command(subcommand)]
+    cmd: Cmd,
+}
+
+#[derive(Subcommand)]
+enum Cmd {
+    /// Generate a layered OpenUSD asset package from a recipe path or built-in species ID.
+    Build {
+        /// Built-in species ID (e.g. `english_oak`) or path to `.toml` recipe.
+        species: String,
+        #[arg(long)]
+        seed: Option<u64>,
+        #[arg(long)]
+        age: Option<f32>,
+        #[arg(long)]
+        season: Option<String>,
+        /// Target export schema (`standard`, `lod`, or `ue5.7`). Defaults to recipe's `target`.
+        #[arg(long)]
+        target: Option<String>,
+        /// Bark texture resolution (default 4096 = 4K production source; leaf caps at min(tex_res, 2048)).
+        #[arg(long, default_value_t = 4096)]
+        tex_res: u32,
+        /// Also package a self-contained `.usdz` archive beside the layered directory.
+        #[arg(long)]
+        usdz: bool,
+        /// Skip baking/exporting 8x8 hemi-octahedral impostor atlases and metadata (saves ~20-25 MB for understory/deadwood).
+        #[arg(long)]
+        no_impostor: bool,
+        /// Force baking/exporting 8x8 hemi-octahedral impostor atlases even when `impostor_recommended` is false.
+        #[arg(long)]
+        force_impostor: bool,
+        /// Emit `NaniteAssemblyExternalRefAPI` `/Game/...` paths on inline prototypes (default false for clean drop-in import).
+        #[arg(long)]
+        ue_external_refs: bool,
+        /// Override canopy density multiplier [0.10..3.20].
+        #[arg(long)]
+        density: Option<f32>,
+        /// Override visual style (`nanite_realistic`, `realtime_cards`, `stylized_painterly`, `toon`, `low_poly`, `voxel`).
+        #[arg(long)]
+        style: Option<String>,
+        /// Run `usdchecker` after exporting to verify OpenUSD compliance.
+        #[arg(long)]
+        check: bool,
+        /// Output directory (defaults to `out/<species_id>` so builds never clobber each other).
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Render headless `wgpu` PNG contact sheets, season/seed strips, diagnostic or LOD sheets.
+    Render {
+        /// Built-in species ID or path to a `.toml` recipe file for a 2x2 contact sheet.
+        #[arg(long)]
+        species: Option<String>,
+        /// Render 2x2 contact sheets for all built-in species recipes.
+        #[arg(long)]
+        all: bool,
+        /// Override deterministic RNG seed.
+        #[arg(long)]
+        seed: Option<u64>,
+        /// Override plant age multiplier [0.25..1.50].
+        #[arg(long)]
+        age: Option<f32>,
+        /// Override season (`spring`, `summer`, `autumn`, or `winter`).
+        #[arg(long)]
+        season: Option<String>,
+        /// Override canopy density multiplier [0.10..3.20].
+        #[arg(long)]
+        density: Option<f32>,
+        /// Override visual style profile.
+        #[arg(long)]
+        style: Option<String>,
+        /// Bark texture resolution for rendered assets (default 2048; leaf caps at min(tex_res, 2048)).
+        #[arg(long, default_value_t = 2048)]
+        tex_res: u32,
+        /// Render 4-up season strip (spring/summer/autumn/winter) for `<SPECIES_OR_RECIPE>`.
+        #[arg(long)]
+        seasons: Option<String>,
+        /// Render 4-up seed variation strip for `<SPECIES_OR_RECIPE>` (`[seed, seed+17, seed+101, seed+773]`).
+        #[arg(long)]
+        seeds: Option<String>,
+        /// Render 2x2 diagnostic overlay sheet (density, cluster IDs, wind/skel, occlusion) for `<SPECIES_OR_RECIPE>`.
+        #[arg(long)]
+        diag: Option<String>,
+        /// Render 5-panel LOD comparison strip (Nanite + LOD0-LOD3) for `<SPECIES_OR_RECIPE>`.
+        #[arg(long)]
+        lods: Option<String>,
+        /// Render 11-family ecosystem gallery sheet.
+        #[arg(long)]
+        gallery: bool,
+        /// Output directory for rendered PNGs.
+        #[arg(long, default_value = "renders/out")]
+        out: PathBuf,
+    },
+    /// Benchmark release build + USD export latency & assert bit-identical thread determinism.
+    Bench {
+        #[arg(long)]
+        export: bool,
+    },
+    /// List built-in species recipe IDs.
+    ListSpecies {
+        /// Optional botanical family filter (e.g. broadleaf, conifer, fern, palm, fungi).
+        #[arg(long)]
+        family: Option<String>,
+        /// Output species list as JSON.
+        #[arg(long)]
+        json: bool,
+    },
+}
+
+fn parse_season(s: &str) -> Result<Season> {
+    match s.to_ascii_lowercase().as_str() {
+        "spring" => Ok(Season::Spring),
+        "summer" => Ok(Season::Summer),
+        "autumn" | "fall" => Ok(Season::Autumn),
+        "winter" => Ok(Season::Winter),
+        other => anyhow::bail!("Unknown season '{other}' (expected spring/summer/autumn/winter)"),
+    }
+}
+
+fn parse_target(s: &str) -> Result<TargetProfile> {
+    TargetProfile::parse(s)
+        .ok_or_else(|| anyhow::anyhow!("Unknown target '{s}' (expected standard/lod/ue5.7)"))
+}
+
+fn generate_hero(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, tex_res: u32) -> GeneratedAsset {
+    let t0 = Instant::now();
+    let graph = grow_plant(recipe, seed, age, season);
+    let growth_ms = t0.elapsed().as_secs_f32() * 1000.0;
+    mesh_plant(graph, recipe, season, MeshOptions::hero_with_tex(tex_res), growth_ms)
+}
+
+fn main() -> Result<()> {
+    let cli = Cli::parse();
+    match cli.cmd {
+        Cmd::ListSpecies { family, json } => {
+            let mut recipes = load_all_builtin()?;
+            recipes.sort_by(|a, b| a.family.cmp(&b.family).then_with(|| a.id.cmp(&b.id)));
+            if let Some(ref fam) = family {
+                let fl = fam.to_ascii_lowercase();
+                recipes.retain(|r| r.family.to_ascii_lowercase() == fl);
+            }
+            if json {
+                let entries: Vec<serde_json::Value> = recipes
+                    .iter()
+                    .map(|r| {
+                        serde_json::json!({
+                            "id": r.id,
+                            "family": r.family,
+                            "display_name": r.display_name,
+                        })
+                    })
+                    .collect();
+                println!("{}", serde_json::to_string_pretty(&entries)?);
+            } else {
+                for r in recipes {
+                    println!("{:<22} | {:<12} | {}", r.id, r.family, r.display_name);
+                }
+            }
+        }
+        Cmd::Build { species, seed, age, season, target, tex_res, usdz, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
+            if !(128..=8192).contains(&tex_res) || !tex_res.is_power_of_two() {
+                anyhow::bail!("--tex-res must be a power of two in 128..=8192 (got {tex_res})");
+            }
+            if no_impostor && force_impostor {
+                anyhow::bail!("--no-impostor and --force-impostor are mutually exclusive");
+            }
+            let mut recipe = load_from_path_or_id(&species)?;
+            let s = seed.unwrap_or(recipe.default_seed);
+            let a = if let Some(raw_a) = age {
+                let c = raw_a.clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX);
+                if (c - raw_a).abs() > 1e-5 {
+                    eprintln!("warning: --age {raw_a} clamped to {c} ([{:.2}..{:.2}])", sylva_core::AGE_MIN, sylva_core::AGE_MAX);
+                }
+                c
+            } else {
+                recipe.age
+            };
+            let sea = match season {
+                Some(ref st) => parse_season(st)?,
+                None => recipe.season,
+            };
+            let tgt = match target {
+                Some(ref ts) => parse_target(ts)?,
+                None => recipe.target,
+            };
+            let tgt_name = tgt.as_str();
+            if let Some(d) = density {
+                let c = d.clamp(sylva_core::CANOPY_DENSITY_MIN, sylva_core::CANOPY_DENSITY_MAX);
+                if (c - d).abs() > 1e-5 {
+                    eprintln!("warning: --density {d} clamped to {c} ([{:.2}..{:.2}])", sylva_core::CANOPY_DENSITY_MIN, sylva_core::CANOPY_DENSITY_MAX);
+                }
+                recipe.foliage.canopy_density = c;
+            }
+            if let Some(ref st) = style {
+                recipe.style = match st.to_ascii_lowercase().as_str() {
+                    "nanite_realistic" | "realistic" => sylva_core::StyleProfile::NaniteRealistic,
+                    "realtime_cards" | "cards" => sylva_core::StyleProfile::RealtimeCards,
+                    "stylized_painterly" | "painterly" => sylva_core::StyleProfile::StylizedPainterly,
+                    "toon" => sylva_core::StyleProfile::Toon,
+                    "low_poly" | "lowpoly" => sylva_core::StyleProfile::LowPoly,
+                    "voxel" => sylva_core::StyleProfile::Voxel,
+                    other => anyhow::bail!("Unknown style '{other}' (expected nanite_realistic, realtime_cards, stylized_painterly, toon, low_poly, or voxel)"),
+                };
+            }
+            recipe.age = a;
+            recipe.season = sea;
+            recipe.target = tgt;
+            let asset = generate_hero(&recipe, s, a, sea, tex_res);
+            let include_impostor = if no_impostor {
+                false
+            } else if force_impostor {
+                true
+            } else {
+                sylva_core::impostor_recommended(&recipe, asset.graph.height())
+            };
+            let out_dir = out.unwrap_or_else(|| PathBuf::from(format!("out/{}", recipe.id)));
+            let t_usd = Instant::now();
+            let rep = export_asset_with_options(
+                &asset,
+                &recipe,
+                &out_dir,
+                ExportOptions { target: tgt, write_usdz: usdz, include_impostor, ue_external_refs },
+            )?;
+            let usd_ms = t_usd.elapsed().as_secs_f32() * 1000.0;
+            println!(
+                "Built {} (seed {}, target={}, tex={}px) -> {} | eff={:.2}M tris | uniq={}K tris | protos={} | bones={} | inst={} | gen={:.1}ms | usd={:.1}ms | size={:.2}MB",
+                asset.species_id,
+                s,
+                tgt_name,
+                asset.textures.bark_albedo.width,
+                rep.root_usda.display(),
+                asset.effective_triangles() as f32 / 1_000_000.0,
+                (asset.unique_triangles() + 500) / 1000,
+                asset.prototypes.len(),
+                asset.graph.skeleton.len(),
+                asset.organs().len(),
+                asset.timings.total,
+                usd_ms,
+                rep.bytes_total as f32 / 1_048_576.0
+            );
+            if check {
+                let bin = if std::path::Path::new("/usr/bin/usdchecker").exists() {
+                    "/usr/bin/usdchecker"
+                } else if std::path::Path::new("/opt/homebrew/bin/usdchecker").exists() {
+                    "/opt/homebrew/bin/usdchecker"
+                } else {
+                    "usdchecker"
+                };
+                let status = std::process::Command::new(bin).arg(&rep.root_usda).status()?;
+                if !status.success() {
+                    anyhow::bail!("usdchecker failed for {}", rep.root_usda.display());
+                }
+                if let Some(ref up) = rep.usdz_path {
+                    let st_z = std::process::Command::new(bin).arg(up).status()?;
+                    if !st_z.success() {
+                        anyhow::bail!("usdchecker failed for {}", up.display());
+                    }
+                }
+            }
+        }
+        Cmd::Render { species, all, seed, age, season, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
+            if !(128..=8192).contains(&tex_res) || !tex_res.is_power_of_two() {
+                anyhow::bail!("--tex-res must be a power of two in 128..=8192 (got {tex_res})");
+            }
+            let apply_render_overrides = |r: &mut SpeciesRecipe| -> Result<()> {
+                if let Some(a) = age {
+                    let c = a.clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX);
+                    if (c - a).abs() > 1e-5 {
+                        eprintln!("warning: --age {a} clamped to {c} ([{:.2}..{:.2}])", sylva_core::AGE_MIN, sylva_core::AGE_MAX);
+                    }
+                    r.age = c;
+                }
+                if let Some(ref st) = season { r.season = parse_season(st)?; }
+                if let Some(d) = density {
+                    let c = d.clamp(sylva_core::CANOPY_DENSITY_MIN, sylva_core::CANOPY_DENSITY_MAX);
+                    if (c - d).abs() > 1e-5 {
+                        eprintln!("warning: --density {d} clamped to {c} ([{:.2}..{:.2}])", sylva_core::CANOPY_DENSITY_MIN, sylva_core::CANOPY_DENSITY_MAX);
+                    }
+                    r.foliage.canopy_density = c;
+                }
+                if let Some(ref st) = style {
+                    r.style = match st.to_ascii_lowercase().as_str() {
+                        "nanite_realistic" | "realistic" => sylva_core::StyleProfile::NaniteRealistic,
+                        "realtime_cards" | "cards" => sylva_core::StyleProfile::RealtimeCards,
+                        "stylized_painterly" | "painterly" => sylva_core::StyleProfile::StylizedPainterly,
+                        "toon" => sylva_core::StyleProfile::Toon,
+                        "low_poly" | "lowpoly" => sylva_core::StyleProfile::LowPoly,
+                        "voxel" => sylva_core::StyleProfile::Voxel,
+                        other => anyhow::bail!("Unknown style '{other}' (expected nanite_realistic, realtime_cards, stylized_painterly, toon, low_poly, or voxel)"),
+                    };
+                }
+                Ok(())
+            };
+            let mode_count = usize::from(gallery)
+                + usize::from(all)
+                + usize::from(species.is_some())
+                + usize::from(seasons.is_some())
+                + usize::from(seeds.is_some())
+                + usize::from(diag.is_some())
+                + usize::from(lods.is_some());
+            if mode_count > 1 {
+                anyhow::bail!("Conflicting render flags: pass only one of --species, --all, --seasons, --seeds, --diag, --lods, or --gallery");
+            }
+            std::fs::create_dir_all(&out)?;
+            let renderer = SylvaRenderer::new_headless()?;
+
+            if gallery {
+                let capped = tex_res.min(1024);
+                if tex_res > 1024 {
+                    eprintln!("Note: capping --tex-res {tex_res} -> {capped} for headless gallery render.");
+                }
+                let mut assets = Vec::new();
+                for &id in GALLERY_SPECIES {
+                    let mut r = load_builtin(id)?;
+                    apply_render_overrides(&mut r)?;
+                    assets.push(generate_hero(&r, r.default_seed, r.age, r.season, capped));
+                }
+                let img = render_ecosystem_gallery(&renderer, &assets)?;
+                let p = out.join("ecosystem_gallery.png");
+                img.save(&p)?;
+                println!("Saved {}", p.display());
+            } else if let Some(sp) = diag {
+                let capped = tex_res.min(1024);
+                if tex_res > 1024 {
+                    eprintln!("Note: capping --tex-res {tex_res} -> {capped} for headless diag render.");
+                }
+                let mut recipe = load_from_path_or_id(&sp)?;
+                apply_render_overrides(&mut recipe)?;
+                let s = seed.unwrap_or(recipe.default_seed);
+                let asset = generate_hero(&recipe, s, recipe.age, recipe.season, capped);
+                let img = render_diagnostic_sheet(&renderer, &asset)?;
+                let p = out.join(format!("{}_diag.png", recipe.id));
+                img.save(&p)?;
+                println!("Saved {}", p.display());
+            } else if let Some(sp) = lods {
+                let capped = tex_res.min(1024);
+                if tex_res > 1024 {
+                    eprintln!("Note: capping --tex-res {tex_res} -> {capped} for headless lods render.");
+                }
+                let mut recipe = load_from_path_or_id(&sp)?;
+                apply_render_overrides(&mut recipe)?;
+                let s = seed.unwrap_or(recipe.default_seed);
+                let asset = generate_hero(&recipe, s, recipe.age, recipe.season, capped);
+                let img = render_lod_strip(&renderer, &asset)?;
+                let p = out.join(format!("{}_lods.png", recipe.id));
+                img.save(&p)?;
+                println!("Saved {}", p.display());
+            } else if let Some(sp) = seasons {
+                let mut recipe = load_from_path_or_id(&sp)?;
+                apply_render_overrides(&mut recipe)?;
+                let s = seed.unwrap_or(recipe.default_seed);
+                let img = render_season_strip(&renderer, &recipe, s)?;
+                let p = out.join(format!("{}_seasons.png", recipe.id));
+                img.save(&p)?;
+                println!("Saved {}", p.display());
+            } else if let Some(sp) = seeds {
+                let mut recipe = load_from_path_or_id(&sp)?;
+                apply_render_overrides(&mut recipe)?;
+                let base = seed.unwrap_or(recipe.default_seed);
+                let seed_list = [base, base + 17, base + 101, base + 773];
+                let img = render_seed_strip(&renderer, &recipe, &seed_list)?;
+                let p = out.join(format!("{}_seeds.png", recipe.id));
+                img.save(&p)?;
+                println!("Saved {}", p.display());
+            } else if all {
+                for mut recipe in load_all_builtin()? {
+                    apply_render_overrides(&mut recipe)?;
+                    let s = seed.unwrap_or(recipe.default_seed);
+                    let asset = generate_hero(&recipe, s, recipe.age, recipe.season, tex_res);
+                    let img = render_contact_sheet(&renderer, &asset)?;
+                    let p = out.join(format!("{}_sheet.png", recipe.id));
+                    img.save(&p)?;
+                    println!(
+                        "Saved {} (eff={:.2}M tris, gen={:.1}ms)",
+                        p.display(),
+                        asset.effective_triangles() as f32 / 1_000_000.0,
+                        asset.timings.total
+                    );
+                }
+            } else if let Some(sp) = species {
+                let mut recipe = load_from_path_or_id(&sp)?;
+                apply_render_overrides(&mut recipe)?;
+                let s = seed.unwrap_or(recipe.default_seed);
+                let asset = generate_hero(&recipe, s, recipe.age, recipe.season, tex_res);
+                let img = render_contact_sheet(&renderer, &asset)?;
+                let p = out.join(format!("{}_sheet.png", recipe.id));
+                img.save(&p)?;
+                println!("Saved {}", p.display());
+            } else {
+                anyhow::bail!("Provide --species <id>, --all, --diag <id>, --lods <id>, --seasons <id>, --seeds <id>, or --gallery");
+            }
+        }
+        Cmd::Bench { export } => {
+            println!("=== Sylva Benchmark Suite (cached 512px preview textures) ===");
+            let recipes = load_all_builtin()?;
+            let mut all_ok = true;
+            for r in &recipes {
+                // Warmup (primes texture cache so bench measures pure geometry + assembly speed!)
+                let _ = generate_hero(r, r.default_seed, r.age, r.season, 512);
+                let a = generate_hero(r, r.default_seed, r.age, r.season, 512);
+                let usd_ms = if export {
+                    let tmp = std::env::temp_dir().join(format!("sylva_bench_{}", r.id));
+                    let _ = std::fs::remove_dir_all(&tmp);
+                    let t = Instant::now();
+                    export_asset_with_options(
+                        &a,
+                        r,
+                        &tmp,
+                        ExportOptions {
+                            target: TargetProfile::Ue57,
+                            write_usdz: false,
+                            include_impostor: sylva_core::impostor_recommended(r, a.graph.height()),
+                            ue_external_refs: false,
+                        },
+                    )?;
+                    let elapsed = t.elapsed().as_secs_f32() * 1000.0;
+                    let _ = std::fs::remove_dir_all(&tmp);
+                    elapsed
+                } else {
+                    0.0
+                };
+                let single_pool = rayon::ThreadPoolBuilder::new().num_threads(1).build()?;
+                let a_single = single_pool.install(|| generate_hero(r, r.default_seed, r.age, r.season, 512));
+                let eq_mesh = |m: &sylva_core::MeshData, n: &sylva_core::MeshData| -> bool {
+                    m.positions.len() == n.positions.len()
+                        && m.normals.len() == n.normals.len()
+                        && m.uvs.len() == n.uvs.len()
+                        && m.colors.len() == n.colors.len()
+                        && m.wind_weights.len() == n.wind_weights.len()
+                        && m.mat_ids == n.mat_ids
+                        && m.bone_ids == n.bone_ids
+                        && m.indices == n.indices
+                        && m.positions
+                            .iter()
+                            .zip(n.positions.iter())
+                            .all(|(p, q)| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits() && p.z.to_bits() == q.z.to_bits())
+                        && m.normals
+                            .iter()
+                            .zip(n.normals.iter())
+                            .all(|(p, q)| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits() && p.z.to_bits() == q.z.to_bits())
+                        && m.uvs
+                            .iter()
+                            .zip(n.uvs.iter())
+                            .all(|(p, q)| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits())
+                        && m.colors
+                            .iter()
+                            .zip(n.colors.iter())
+                            .all(|(p, q)| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits() && p.z.to_bits() == q.z.to_bits())
+                        && m.wind_weights
+                            .iter()
+                            .zip(n.wind_weights.iter())
+                            .all(|(p, q)| p.to_bits() == q.to_bits())
+                };
+                let oa = a.organs();
+                let ob = a_single.organs();
+                let org_det_ok = oa.len() == ob.len()
+                    && oa.lineage == ob.lineage
+                    && oa.proto_id == ob.proto_id
+                    && oa.host_branch == ob.host_branch
+                    && oa.bone_id == ob.bone_id
+                    && oa.host_t.iter().zip(ob.host_t.iter()).all(|(p, q)| p.to_bits() == q.to_bits())
+                    && oa.position.iter().zip(ob.position.iter()).all(|(p, q)| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits() && p.z.to_bits() == q.z.to_bits())
+                    && oa.orientation.iter().zip(ob.orientation.iter()).all(|(p, q)| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits() && p.z.to_bits() == q.z.to_bits() && p.w.to_bits() == q.w.to_bits())
+                    && oa.scale.iter().zip(ob.scale.iter()).all(|(p, q)| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits() && p.z.to_bits() == q.z.to_bits())
+                    && oa.age.iter().zip(ob.age.iter()).all(|(p, q)| p.to_bits() == q.to_bits())
+                    && oa.seasonal_tint.iter().zip(ob.seasonal_tint.iter()).all(|(p, q)| p.to_bits() == q.to_bits())
+                    && oa.wind_phase.iter().zip(ob.wind_phase.iter()).all(|(p, q)| p.to_bits() == q.to_bits())
+                    && oa.occlusion_rank.iter().zip(ob.occlusion_rank.iter()).all(|(p, q)| p.to_bits() == q.to_bits());
+                let det_ok = eq_mesh(&a.skeleton_mesh, &a_single.skeleton_mesh)
+                    && a.prototypes.len() == a_single.prototypes.len()
+                    && a.prototypes.iter().zip(a_single.prototypes.iter()).all(|(p, q)| {
+                        eq_mesh(&p.wood, &q.wood)
+                            && eq_mesh(&p.foliage, &q.foliage)
+                            && eq_mesh(&p.accent, &q.accent)
+                    })
+                    && org_det_ok;
+                let budget_ms = sylva_core::budget_ms_for_family(&r.family);
+                let budget_ok = a.timings.total <= budget_ms;
+                if !det_ok || !budget_ok {
+                    all_ok = false;
+                }
+                println!(
+                    "{:<20} | gen={:6.2}ms/{:2.0}ms {} (grow {:5.2} bark {:5.2} proto {:5.2} tex {:5.2}) | usd={:6.2}ms | eff={:5.2}M | uniq={:4}K | bones={:2} | inst={:4} | det={}",
+                    r.id,
+                    a.timings.total,
+                    budget_ms,
+                    if budget_ok { "OK" } else { "OVER" },
+                    a.timings.growth,
+                    a.timings.bark_mesh,
+                    a.timings.prototypes,
+                    a.timings.textures,
+                    usd_ms,
+                    a.effective_triangles() as f32 / 1_000_000.0,
+                    (a.unique_triangles() + 500) / 1000,
+                    a.graph.skeleton.len(),
+                    a.organs().len(),
+                    if det_ok { "PASS" } else { "FAIL" }
+                );
+            }
+            if !all_ok {
+                anyhow::bail!("Benchmark check FAILED (determinism or latency budget)!");
+            }
+        }
+    }
+    Ok(())
+}

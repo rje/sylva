@@ -1,0 +1,56 @@
+# Sylva Species Recipe — Japanese Maple (Acer palmatum) (broadleaf family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "japanese_maple"
+display_name = "Japanese Maple (Acer palmatum)"
+family = "broadleaf"              # botanical family taxonomy id
+solver = "palubicki_self_org"     # procedural morphological solver
+default_seed = 8123               # deterministic default RNG seed
+age = 1.0                         # maturity multiplier [0.25..1.50]
+season = "autumn"                 # default preview season
+
+[growth]
+height = 5.4                      # target height (m)
+crown_radius = 4.4                # target horizontal crown/footprint radius (m)
+crown_base = 0.24                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.22               # base trunk/stem radius (m)
+pipe_exponent = 2.18              # Pipe Model taper exponent [2.0..2.6]
+root_flare = 0.45                 # basal buttress flare strength [0..1.2]
+flare_lobes = 5                   # buttress flute lobe count [3..12]
+apical_dominance = 0.36           # leader bias [0.1..0.98]
+phototropism = 0.28               # upward light-seeking bias [0..1]
+gravitropism = -0.08              # horizontal tiered cloud pads [-0.5..0.8]
+gnarl = 0.62                      # axial curvature noise [0..1]
+branch_angle_deg = 58.0           # lateral fork angle (deg)
+branch_angle_var_deg = 16.0       # fork angle jitter (deg)
+epochs = 8                        # growth solver iterations
+max_branches = 360                # branch count budget
+max_order = 4                     # max branching order [1..5]
+self_prune_light = 0.40           # open layered horizontal cloud pads [0..1]
+trunk_lean = [0.16, 0.0, 0.08]    # normalized trunk lean offset
+exposed_roots = 4                 # surface buttress root count [0..10]
+
+[bark]
+style = "smooth_grey"             # procedural bark micro-texture style
+base_color = [0.24, 0.22, 0.19]   # lower albedo linear RGB [0..1]
+crevice_color = [0.10, 0.09, 0.08] # fissure/crevice linear RGB [0..1]
+upper_color = [0.28, 0.25, 0.21]  # upper albedo linear RGB [0..1]
+upper_transition_t = 0.45         # normalized height of base->upper blend [0..1]
+roughness = 0.76                  # PBR roughness [0.2..1.0]
+displacement_amp = 0.004          # macro vertex displacement depth (m)
+displacement_freq = 6.0           # circumferential furrow frequency
+base_moss = 0.16                  # basal moss blend [0..1]
+
+[foliage]
+leaf_shape = "maple_palmate"      # 3D opaque leaf/needle geometry shape
+deciduous = true                  # true drops foliage in winter variant
+prototype_count = 18              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 42         # 3D leaves/fascicles per prototype
+leaf_length = 0.12                # individual leaf/blade length (m)
+leaf_width = 0.115                # individual leaf/blade width (m)
+twig_length = 0.92                # prototype twig length (m)
+canopy_density = 0.46             # open asymmetric tiered cloud layers [0.10..3.20]
+summer_color = [0.24, 0.035, 0.03] # Acer palmatum Atropurpureum burgundy (linear RGB [0..1])
+spring_color = [0.38, 0.06, 0.04] # spring crimson-red flush (linear RGB [0..1])
+autumn_color = [0.42, 0.065, 0.025] # natural russet-crimson autumn linear RGB [0..1]
+sss_color = [0.68, 0.18, 0.06]    # backlit translucency linear RGB [0..1]
+roughness = 0.38                  # PBR roughness [0.2..1.0]

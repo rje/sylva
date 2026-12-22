@@ -1,0 +1,541 @@
+pub mod bark_mesh;
+pub mod collar_sdf;
+pub mod families;
+pub mod leaf_mesh;
+pub mod lod;
+pub mod noise;
+pub mod prototypes;
+pub mod textures;
+
+use rayon::prelude::*;
+use std::time::Instant;
+use sylva_core::{
+    BuildTimingsMs, GeneratedAsset, PlantGraph, Season, SpeciesRecipe,
+};
+
+/// Build options distinguishing fast interactive Draft builds from full Nanite Hero builds.
+#[derive(Clone, Copy, Debug)]
+pub struct MeshOptions {
+    /// Draft mode reduces bark ring segments, skips heavy displacement, and uses smaller textures.
+    pub draft: bool,
+    /// Texture resolution for procedural bark & leaf PBR maps.
+    pub texture_res: u32,
+}
+
+impl MeshOptions {
+    pub const HERO: Self = Self {
+        draft: false,
+        texture_res: 512,
+    };
+    pub const DRAFT: Self = Self {
+        draft: true,
+        texture_res: 128,
+    };
+
+    pub fn hero_with_tex(texture_res: u32) -> Self {
+        Self {
+            draft: false,
+            texture_res: texture_res.clamp(128, 8192),
+        }
+    }
+}
+
+/// Drop out-of-bounds, duplicate-index, or zero-area degenerate triangles (`area < 5e-9 m²`).
+pub fn morton_sort_triangles(mesh: &mut sylva_core::MeshData) {
+    let tri_n = mesh.indices.len() / 3;
+    if tri_n < 2 || mesh.positions.is_empty() {
+        return;
+    }
+    let (mut bmin, mut bmax) = (glam::Vec3::splat(f32::INFINITY), glam::Vec3::splat(f32::NEG_INFINITY));
+    for &p in &mesh.positions {
+        if p.is_finite() {
+            bmin = bmin.min(p);
+            bmax = bmax.max(p);
+        }
+    }
+    let inv = 1.0 / (bmax - bmin).max(glam::Vec3::splat(1e-4));
+    let spread = |mut v: u32| -> u32 {
+        v = (v.min(1023)) & 0x03ff;
+        v = (v | (v << 16)) & 0x0300_00ff;
+        v = (v | (v << 8)) & 0x0300_f00f;
+        v = (v | (v << 4)) & 0x030c_30c3;
+        v = (v | (v << 2)) & 0x0924_9249;
+        v
+    };
+    let mut order: Vec<(u32, u32)> = Vec::with_capacity(tri_n);
+    for ti in 0..tri_n {
+        let i0 = mesh.indices[ti * 3] as usize;
+        let i1 = mesh.indices[ti * 3 + 1] as usize;
+        let i2 = mesh.indices[ti * 3 + 2] as usize;
+        let c = (mesh.positions[i0] + mesh.positions[i1] + mesh.positions[i2]) * (1.0 / 3.0);
+        let n = ((c - bmin) * inv * 1023.0).clamp(glam::Vec3::ZERO, glam::Vec3::splat(1023.0));
+        let code = spread(n.x as u32) | (spread(n.y as u32) << 1) | (spread(n.z as u32) << 2);
+        order.push((code, ti as u32));
+    }
+    order.sort_unstable();
+    let old_idx = std::mem::take(&mut mesh.indices);
+    let mut new_idx = Vec::with_capacity(old_idx.len());
+    for (_, ti) in order {
+        let b = ti as usize * 3;
+        new_idx.push(old_idx[b]);
+        new_idx.push(old_idx[b + 1]);
+        new_idx.push(old_idx[b + 2]);
+    }
+    mesh.indices = new_idx;
+}
+
+fn sanitize_degenerate_tris(mesh: &mut sylva_core::MeshData) {
+    if mesh.indices.is_empty() {
+        return;
+    }
+    let n_pos = mesh.positions.len();
+    let mut clean = Vec::with_capacity(mesh.indices.len());
+    for tri in mesh.indices.chunks_exact(3) {
+        let (a, b, c) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
+        if a >= n_pos || b >= n_pos || c >= n_pos || a == b || b == c || a == c {
+            continue;
+        }
+        let p0 = mesh.positions[a];
+        let p1 = mesh.positions[b];
+        let p2 = mesh.positions[c];
+        if (p1 - p0).cross(p2 - p0).length_squared() < 1e-16 {
+            continue;
+        }
+        clean.push(tri[0]);
+        clean.push(tri[1]);
+        clean.push(tri[2]);
+    }
+    mesh.indices = clean;
+}
+
+/// Complete meshing pass converting a `PlantGraph` into a `GeneratedAsset`.
+pub fn mesh_plant(
+    graph: PlantGraph,
+    recipe: &SpeciesRecipe,
+    season: Season,
+    opts: MeshOptions,
+    growth_ms: f32,
+) -> GeneratedAsset {
+    let mut asset = if families::is_specialized(recipe.solver) {
+        families::build_specialized_asset(recipe, graph.species_seed, season, opts.draft, opts.texture_res)
+    } else {
+        build_tree_asset(graph, recipe, season, opts, growth_ms)
+    };
+    lod::apply_style_profile(&mut asset, recipe.style);
+    if !opts.draft {
+        asset.lods = Some(lod::build_lod_set_with_recipe(&asset, Some(recipe)));
+    }
+    sanitize_degenerate_tris(&mut asset.skeleton_mesh);
+    if !opts.draft && asset.skeleton_mesh.triangle_count() >= 64 {
+        morton_sort_triangles(&mut asset.skeleton_mesh);
+    }
+    sanitize_degenerate_tris(&mut asset.proxy_mesh);
+    sanitize_degenerate_tris(&mut asset.debris_mesh);
+    for proto in &mut asset.prototypes {
+        sanitize_degenerate_tris(&mut proto.wood);
+        sanitize_degenerate_tris(&mut proto.foliage);
+        sanitize_degenerate_tris(&mut proto.accent);
+    }
+    if let Some(lods) = &mut asset.lods {
+        for lvl in &mut lods.levels {
+            sanitize_degenerate_tris(&mut lvl.mesh);
+        }
+        sanitize_degenerate_tris(&mut lods.impostor_mesh);
+    }
+    asset
+}
+
+fn build_tree_asset(
+    graph: PlantGraph,
+    recipe: &SpeciesRecipe,
+    season: Season,
+    opts: MeshOptions,
+    growth_ms: f32,
+) -> GeneratedAsset {
+    let t_total = Instant::now();
+
+    let t_bark = Instant::now();
+    let skeleton_mesh = bark_mesh::build_skeleton_mesh(&graph, recipe, opts.draft);
+    let proxy_mesh = bark_mesh::build_proxy_mesh(&graph, recipe);
+    let bark_ms = t_bark.elapsed().as_secs_f32() * 1000.0;
+
+    let t_proto = Instant::now();
+    let prototypes: Vec<_> = graph
+        .prototypes
+        .par_iter()
+        .map(|spec| prototypes::build_twig_prototype(spec, recipe, season, opts.draft))
+        .collect();
+    let proto_ms = t_proto.elapsed().as_secs_f32() * 1000.0;
+
+    let t_tex = Instant::now();
+    let textures = textures::bake_textures(recipe, season, graph.species_seed, opts.texture_res);
+    let tex_ms = t_tex.elapsed().as_secs_f32() * 1000.0;
+
+    let bark_tint = glam::Vec3::from_array(recipe.bark.base_color);
+    let bark_upper_tint = glam::Vec3::from_array(recipe.bark.upper_color);
+    let leaf_tint = recipe.foliage.color_for_season(season);
+    let leaf_sss_tint = match season {
+        Season::Autumn if recipe.foliage.deciduous => {
+            if leaf_tint.x > leaf_tint.y * 2.0 {
+                glam::Vec3::from_array(recipe.foliage.sss_color)
+            } else {
+                glam::Vec3::new(0.95, 0.45, 0.12)
+            }
+        }
+        Season::Spring if recipe.foliage.deciduous => glam::Vec3::new(0.62, 0.88, 0.25),
+        _ => glam::Vec3::from_array(recipe.foliage.sss_color),
+    };
+
+    let total = growth_ms + t_total.elapsed().as_secs_f32() * 1000.0;
+
+    // Populate fallen severed twig debris when PrunePlane has `emit_debris = true` (even in Draft!)
+    let emit_debris = recipe.edits.iter().any(|e| matches!(e, sylva_core::EditOp::PrunePlane { emit_debris: true, .. }));
+    let debris_mesh = if emit_debris {
+        build_tree_pruning_debris(&graph, recipe)
+    } else {
+        sylva_core::MeshData::default()
+    };
+
+    GeneratedAsset {
+        species_id: recipe.id.clone(),
+        display_name: recipe.display_name.clone(),
+        seed: graph.species_seed,
+        season,
+        graph,
+        skeleton_mesh,
+        proxy_mesh,
+        prototypes,
+        textures,
+        bark_tint,
+        bark_upper_tint,
+        leaf_tint,
+        leaf_sss_tint,
+        bark_roughness: recipe.bark.roughness,
+        leaf_roughness: recipe.foliage.roughness,
+        timings: BuildTimingsMs {
+            growth: growth_ms,
+            pipe_model: 0.0,
+            bark_mesh: bark_ms,
+            prototypes: proto_ms,
+            textures: tex_ms,
+            total,
+        },
+        debris_mesh,
+        lods: None,
+    }
+}
+
+fn build_tree_pruning_debris(graph: &PlantGraph, recipe: &SpeciesRecipe) -> sylva_core::MeshData {
+    use glam::{Vec2, Vec3};
+    let mut m = sylva_core::MeshData::default();
+    let mut rng = sylva_core::LineageRng::new(graph.species_seed ^ 0xDEB1_5123);
+    let drip_r = (recipe.growth.crown_radius * 0.72).max(1.2);
+    let col = Vec3::from_array(recipe.bark.upper_color) * 0.85;
+    for i in 0..14 {
+        let a = i as f32 * 2.399 + rng.range(-0.2, 0.2);
+        let d = rng.range(drip_r * 0.45, drip_r * 1.05);
+        let p0 = Vec3::new(a.cos() * d, rng.range(0.02, 0.04), a.sin() * d);
+        let yaw = rng.range(0.0, std::f32::consts::TAU);
+        let dir = Vec3::new(yaw.cos(), rng.range(0.0, 0.05), yaw.sin()).normalize();
+        let len = rng.range(0.35, 0.85);
+        let p1 = p0 + dir * len;
+        let side = Vec3::new(-dir.z, 0.0, dir.x);
+        let r = rng.range(0.010, 0.022);
+        let b = m.positions.len() as u32;
+        for (pt, rr) in [(p0, r), (p1, r * 0.55)] {
+            for k in 0..4 {
+                let ang = k as f32 * (std::f32::consts::TAU / 4.0);
+                let n = (side * ang.cos() + Vec3::Y * ang.sin()).normalize();
+                m.positions.push(pt + n * rr);
+                m.normals.push(n);
+                m.uvs.push(Vec2::new(k as f32 / 4.0, if pt == p0 { 0.0 } else { 1.0 }));
+                m.colors.push(col);
+                m.wind_weights.push(0.0);
+                m.mat_ids.push(0);
+            }
+        }
+        for k in 0..4u32 {
+            let kn = (k + 1) % 4;
+            m.indices.extend_from_slice(&[b + k, b + kn, b + 4 + kn, b + k, b + 4 + kn, b + 4 + k]);
+        }
+    }
+    m
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use glam::Vec3;
+
+    #[test]
+    fn rmf_frames_are_orthonormal() {
+        let pts = vec![
+            Vec3::new(0.0, 0.0, 0.0),
+            Vec3::new(0.3, 1.0, 0.1),
+            Vec3::new(-0.2, 2.0, 0.4),
+            Vec3::new(0.1, 3.0, -0.2),
+        ];
+        let frames = bark_mesh::compute_rmf_frames(&pts, Vec3::Z);
+        assert_eq!(frames.len(), pts.len());
+        for (t, r, s) in frames {
+            assert!((t.length() - 1.0).abs() < 1e-4);
+            assert!((r.length() - 1.0).abs() < 1e-4);
+            assert!((s.length() - 1.0).abs() < 1e-4);
+            assert!(t.dot(r).abs() < 1e-4);
+            assert!(t.dot(s).abs() < 1e-4);
+            assert!(r.dot(s).abs() < 1e-4);
+        }
+    }
+
+    #[test]
+    fn all_leaf_shapes_have_zero_degenerate_triangles() {
+        use sylva_core::LeafShape;
+        let shapes = [
+            LeafShape::OakLobed,
+            LeafShape::BirchSerrate,
+            LeafShape::WillowLanceolate,
+            LeafShape::PineNeedleFascicle,
+            LeafShape::SpruceNeedleSpray,
+            LeafShape::MaplePalmate,
+            LeafShape::OliveNarrow,
+            LeafShape::CypressScale,
+            LeafShape::IvyLobed,
+            LeafShape::RhododendronOblong,
+            LeafShape::BuxusOval,
+        ];
+        for draft in [false, true] {
+            for shape in shapes {
+                let m = leaf_mesh::build_opaque_leaf(shape, 0.14, 0.09, 0.16, 0.28, Vec3::ONE, draft);
+                let mut degen = 0usize;
+                for tri in m.indices.chunks_exact(3) {
+                    let p0 = m.positions[tri[0] as usize];
+                    let p1 = m.positions[tri[1] as usize];
+                    let p2 = m.positions[tri[2] as usize];
+                    if (p1 - p0).cross(p2 - p0).length_squared() <= 1e-12 {
+                        degen += 1;
+                    }
+                }
+                assert_eq!(degen, 0, "LeafShape::{shape:?} (draft={draft}) emitted {degen} degenerate triangles");
+            }
+        }
+    }
+
+    #[test]
+    fn opaque_leaves_have_valid_normals() {
+        for shape in [
+            sylva_core::LeafShape::OakLobed,
+            sylva_core::LeafShape::BirchSerrate,
+            sylva_core::LeafShape::WillowLanceolate,
+            sylva_core::LeafShape::PineNeedleFascicle,
+            sylva_core::LeafShape::SpruceNeedleSpray,
+        ] {
+            let m = leaf_mesh::build_opaque_leaf(shape, 0.14, 0.08, 0.15, 0.3, Vec3::ONE, false);
+            assert!(!m.is_empty());
+            for n in &m.normals {
+                assert!(n.is_finite());
+            }
+            for &id in &m.mat_ids {
+                assert_eq!(id, 1);
+            }
+        }
+    }
+
+    #[test]
+    fn lod_solver_converges_monotonically() {
+        let mut graph = PlantGraph::default();
+        graph.bounds_min = Vec3::new(-3.0, 0.0, -3.0);
+        graph.bounds_max = Vec3::new(3.0, 8.0, 3.0);
+        let tri = leaf_mesh::build_opaque_leaf(
+            sylva_core::LeafShape::OakLobed, 0.14, 0.09, 0.15, 0.3, Vec3::ONE, false,
+        );
+        let mut skel = tri.clone();
+        for _ in 0..8 {
+            skel.append(&tri);
+        }
+        graph.prototypes.push(sylva_core::PrototypeSpec {
+            id: sylva_core::ProtoId(0),
+            name: "Twig_00".into(),
+            light_exposure: 1.0,
+            vigor: 1.0,
+            droop: 0.1,
+            seed: 7,
+        });
+        for i in 0..80u32 {
+            let t = i as f32 / 79.0;
+            graph.organs.push(
+                sylva_core::LineageId::root(i as u64 + 1),
+                sylva_core::ProtoId(0),
+                sylva_core::BranchId(0),
+                t,
+                Vec3::new((i as f32).cos(), 2.0 + t * 5.0, (i as f32).sin()),
+                glam::Quat::IDENTITY,
+                Vec3::ONE,
+                1.0,
+                0.5,
+                0.0,
+                t,
+                sylva_core::BoneId::INVALID,
+            );
+        }
+        let img = sylva_core::ImageBuf::new(2, 2);
+        let asset = GeneratedAsset {
+            species_id: "lod_test".into(),
+            display_name: "LOD Test".into(),
+            seed: 1,
+            season: Season::Summer,
+            graph,
+            skeleton_mesh: skel.clone(),
+            proxy_mesh: tri.clone(),
+            prototypes: vec![sylva_core::PrototypeMesh {
+                name: "Twig_00".into(),
+                wood: sylva_core::MeshData::default(),
+                foliage: skel,
+                accent: sylva_core::MeshData::default(),
+            }],
+            textures: sylva_core::TextureSet {
+                bark_albedo: img.clone(),
+                bark_normal: img.clone(),
+                bark_orm: img.clone(),
+                bark_height: img.clone(),
+                leaf_albedo: img.clone(),
+                leaf_normal: img.clone(),
+                leaf_orm: img.clone(),
+                leaf_sss: img,
+            },
+            bark_tint: Vec3::ONE,
+            bark_upper_tint: Vec3::ONE,
+            leaf_tint: Vec3::ONE,
+            leaf_sss_tint: Vec3::ONE,
+            bark_roughness: 0.9,
+            leaf_roughness: 0.45,
+            timings: Default::default(),
+            debris_mesh: sylva_core::MeshData::default(),
+            lods: None,
+        };
+        let lods = lod::build_lod_set(&asset);
+        assert_eq!(lods.levels.len(), 4);
+        assert!(!lods.impostor_mesh.is_empty());
+        assert!(lods.impostor_atlas.is_some());
+        for lvl in &lods.levels {
+            assert!(
+                lvl.mesh.triangle_count() <= lvl.target_tris,
+                "{} exceeded budget: {} > {}",
+                lvl.name,
+                lvl.mesh.triangle_count(),
+                lvl.target_tris
+            );
+        }
+        for w in lods.levels.windows(2) {
+            assert!(w[0].mesh.triangle_count() >= w[1].mesh.triangle_count());
+        }
+    }
+
+    #[test]
+    fn skeleton_rest_matches_bind_on_curved_rig() {
+        use glam::{Mat4, Quat, Vec3};
+        let mut skel = sylva_core::SkeletonRig::default();
+        // Curved leaning palm trunk + offset frond base (mirrors fan_palm geometry!)
+        for bi in 0..8usize {
+            let t = bi as f32 / 7.0;
+            let p_world = Vec3::new(1.1 * t * t, bi as f32 * 1.6, -0.45 * t);
+            skel.names.push(format!("palm_trunk_{bi:02}"));
+            skel.parents.push(if bi == 0 { -1 } else { (bi - 1) as i32 });
+            skel.rest_local.push(Mat4::from_translation(Vec3::Y * 1.6)); // intentionally stale!
+            skel.bind_world.push(Mat4::from_translation(p_world));
+        }
+        let q = Quat::from_rotation_y(1.1) * Quat::from_rotation_x(-0.4);
+        skel.names.push("palm_frond_00_base".into());
+        skel.parents.push(7);
+        skel.rest_local.push(Mat4::from_rotation_translation(q, Vec3::ZERO)); // intentionally stale!
+        skel.bind_world.push(Mat4::from_rotation_translation(q, Vec3::new(1.22, 12.8, -0.52)));
+        skel.recompute_rest_from_bind();
+        let mut accum = vec![Mat4::IDENTITY; skel.len()];
+        for i in 0..skel.len() {
+            let p = skel.parents[i];
+            accum[i] = if p < 0 {
+                skel.rest_local[i]
+            } else {
+                accum[p as usize] * skel.rest_local[i]
+            };
+            let diff = (accum[i].w_axis - skel.bind_world[i].w_axis).length();
+            assert!(diff < 1e-4, "bone {i} rest-vs-bind mismatch: {diff}");
+        }
+    }
+
+    #[test]
+    fn impostor_normal_os_preserves_minus_z_hemisphere() {
+        use glam::{Vec2, Vec3};
+        let mut graph = PlantGraph::default();
+        graph.bounds_min = Vec3::new(-2.0, 0.0, -2.0);
+        graph.bounds_max = Vec3::new(2.0, 8.0, 2.0);
+        let mut skel = sylva_core::MeshData::default();
+        // Build a closed-box/octahedron-like multi-facing geometry with strong -Z faces!
+        let faces: [(Vec3, Vec3, Vec3); 4] = [
+            (Vec3::new(-1.0, 2.0, -1.5), Vec3::new(1.0, 2.0, -1.5), Vec3::new(0.0, 6.0, -1.5)), // -Z facing
+            (Vec3::new(1.0, 2.0, 1.5), Vec3::new(-1.0, 2.0, 1.5), Vec3::new(0.0, 6.0, 1.5)),   // +Z facing
+            (Vec3::new(-1.5, 2.0, 1.0), Vec3::new(-1.5, 2.0, -1.0), Vec3::new(-1.5, 6.0, 0.0)), // -X facing
+            (Vec3::new(1.5, 2.0, -1.0), Vec3::new(1.5, 2.0, 1.0), Vec3::new(1.5, 6.0, 0.0)),   // +X facing
+        ];
+        for (a, b, c) in faces {
+            let base = skel.positions.len() as u32;
+            let n = (b - a).cross(c - a).normalize();
+            for p in [a, b, c] {
+                skel.positions.push(p);
+                skel.normals.push(n);
+                skel.uvs.push(Vec2::ZERO);
+                skel.colors.push(Vec3::new(0.3, 0.25, 0.2));
+                skel.wind_weights.push(0.2);
+                skel.mat_ids.push(0);
+            }
+            skel.indices.extend_from_slice(&[base, base + 1, base + 2]);
+        }
+        let img = sylva_core::ImageBuf::new(2, 2);
+        let asset = GeneratedAsset {
+            species_id: "os_normal_test".into(),
+            display_name: "OS Normal Test".into(),
+            seed: 1,
+            season: Season::Summer,
+            graph,
+            skeleton_mesh: skel,
+            proxy_mesh: sylva_core::MeshData::default(),
+            prototypes: Vec::new(),
+            textures: sylva_core::TextureSet {
+                bark_albedo: img.clone(),
+                bark_normal: img.clone(),
+                bark_orm: img.clone(),
+                bark_height: img.clone(),
+                leaf_albedo: img.clone(),
+                leaf_normal: img.clone(),
+                leaf_orm: img.clone(),
+                leaf_sss: img,
+            },
+            bark_tint: Vec3::ONE,
+            bark_upper_tint: Vec3::ONE,
+            leaf_tint: Vec3::ONE,
+            leaf_sss_tint: Vec3::ONE,
+            bark_roughness: 0.9,
+            leaf_roughness: 0.45,
+            timings: Default::default(),
+            debris_mesh: sylva_core::MeshData::default(),
+            lods: None,
+        };
+        let lods = lod::build_lod_set(&asset);
+        let nos = lods.impostor_normal_os.expect("impostor_normal_os baked");
+        let mut min_z = 1.0f32;
+        for px in nos.data.chunks_exact(4) {
+            let nx = px[0] as f32 / 127.5 - 1.0;
+            let ny = px[1] as f32 / 127.5 - 1.0;
+            let nz = px[2] as f32 / 127.5 - 1.0;
+            min_z = min_z.min(nz);
+            let len = (nx * nx + ny * ny + nz * nz).sqrt();
+            assert!(
+                (0.96..=1.04).contains(&len),
+                "non-unit object-space normal length: {len}"
+            );
+        }
+        assert!(
+            min_z < -0.5,
+            "impostor_normal_os lost -Z hemisphere: min_z={min_z}"
+        );
+    }
+}

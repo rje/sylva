@@ -1,0 +1,58 @@
+# Sylva Species Recipe — Weeping Willow (Salix babylonica) (broadleaf family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "weeping_willow"
+display_name = "Weeping Willow (Salix babylonica)"
+family = "broadleaf"              # botanical family taxonomy id
+solver = "palubicki_self_org"     # procedural morphological solver
+default_seed = 3109               # deterministic default RNG seed
+age = 1.0                         # maturity multiplier [0.25..1.50]
+season = "summer"                 # default preview season
+
+[growth]
+height = 12.2                     # target height (m)
+crown_radius = 6.2                # target horizontal crown/footprint radius (m)
+crown_base = 0.36                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.58               # base trunk/stem radius (m)
+pipe_exponent = 2.22              # Pipe Model taper exponent [2.0..2.6]
+root_flare = 0.58                 # basal buttress flare strength [0..1.2]
+flare_lobes = 6                   # buttress flute lobe count [3..12]
+apical_dominance = 0.46           # leader bias [0.1..0.98]
+phototropism = 0.32               # upward light-seeking bias [0..1]
+gravitropism = -0.10              # +upward / -weeping gravity bias [-0.5..0.8]
+gnarl = 0.48                      # axial curvature noise [0..1]
+branch_angle_deg = 44.0           # lateral fork angle (deg)
+branch_angle_var_deg = 14.0       # fork angle jitter (deg)
+epochs = 8                        # growth solver iterations
+max_branches = 290                # branch count budget
+max_order = 3                     # max branching order [1..5]
+self_prune_light = 0.20           # light threshold for inner twig pruning [0..1]
+trunk_lean = [0.24, 0.0, 0.08]    # normalized trunk lean offset
+pendulous_whips = 0.95            # drooping whip probability [0..1]
+whip_length = 6.8                 # average drooping whip length (m)
+exposed_roots = 5                 # surface buttress root count [0..10]
+
+[bark]
+style = "willow_ridged"           # procedural bark micro-texture style
+base_color = [0.24, 0.20, 0.15]   # lower albedo linear RGB [0..1]
+crevice_color = [0.08, 0.07, 0.05] # fissure/crevice linear RGB [0..1]
+upper_color = [0.27, 0.23, 0.17]  # upper albedo linear RGB [0..1]
+upper_transition_t = 0.50         # normalized height of base->upper blend [0..1]
+roughness = 0.90                  # PBR roughness [0.2..1.0]
+displacement_amp = 0.022          # macro vertex displacement depth (m)
+displacement_freq = 14.0          # circumferential furrow frequency
+base_moss = 0.26                  # basal moss blend [0..1]
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
+deciduous = true                  # true drops foliage in winter variant
+prototype_count = 18              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 56         # 3D leaves/fascicles per prototype
+leaf_length = 0.165               # individual leaf/blade length (m)
+leaf_width = 0.015                # individual leaf/blade width (m)
+twig_length = 1.18                # prototype twig length (m)
+canopy_density = 1.05             # instance density multiplier [0.10..3.20]
+summer_color = [0.14, 0.28, 0.06] # summer albedo linear RGB [0..1]
+spring_color = [0.28, 0.46, 0.09] # spring flush linear RGB [0..1]
+autumn_color = [0.56, 0.42, 0.07] # autumn albedo linear RGB [0..1]
+sss_color = [0.42, 0.60, 0.12]    # backlit translucency linear RGB [0..1]
+roughness = 0.42                  # PBR roughness [0.2..1.0]

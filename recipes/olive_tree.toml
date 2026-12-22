@@ -1,0 +1,56 @@
+# Sylva Species Recipe — Olive Tree (Olea europaea) (broadleaf family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "olive_tree"
+display_name = "Olive Tree (Olea europaea)"
+family = "broadleaf"              # botanical family taxonomy id
+solver = "palubicki_self_org"     # procedural morphological solver
+default_seed = 6412               # deterministic default RNG seed
+age = 1.0                         # maturity multiplier [0.25..1.50]
+season = "summer"                 # default preview season
+
+[growth]
+height = 6.2                      # target height (m)
+crown_radius = 4.6                # wide spreading gnarled Mediterranean olive crown (m)
+crown_base = 0.26                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.38               # base trunk/stem radius (m)
+pipe_exponent = 2.22              # Pipe Model taper exponent [2.0..2.6]
+root_flare = 0.62                 # basal buttress flare strength [0..1.2]
+flare_lobes = 6                   # buttress flute lobe count [3..12]
+apical_dominance = 0.38           # leader bias [0.1..0.98]
+phototropism = 0.30               # upward light-seeking bias [0..1]
+gravitropism = 0.10               # +upward / -weeping gravity bias [-0.5..0.8]
+gnarl = 0.85                      # axial curvature noise [0..1]
+branch_angle_deg = 52.0           # lateral fork angle (deg)
+branch_angle_var_deg = 18.0       # fork angle jitter (deg)
+epochs = 8                        # growth solver iterations
+max_branches = 320                # branch count budget
+max_order = 4                     # max branching order [1..5]
+self_prune_light = 0.20           # light threshold for inner twig pruning [0..1]
+trunk_lean = [0.12, 0.0, -0.05]   # normalized trunk lean offset
+exposed_roots = 5                 # surface buttress root count [0..10]
+
+[bark]
+style = "weathered_grey"          # procedural bark micro-texture style
+base_color = [0.40, 0.39, 0.36]   # pale silvery-grey gnarled olive bark linear RGB [0..1]
+crevice_color = [0.16, 0.15, 0.14] # fissure/crevice linear RGB [0..1]
+upper_color = [0.48, 0.47, 0.44]  # upper albedo linear RGB [0..1]
+upper_transition_t = 0.50         # normalized height of base->upper blend [0..1]
+roughness = 0.92                  # PBR roughness [0.2..1.0]
+displacement_amp = 0.028          # macro vertex displacement depth (m)
+displacement_freq = 11.0          # circumferential furrow frequency
+base_moss = 0.08                  # basal moss blend [0..1]
+
+[foliage]
+leaf_shape = "olive_narrow"       # 3D opaque leaf/needle geometry shape
+deciduous = false                 # true drops foliage in winter variant
+prototype_count = 18              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 70         # dense silvery-green Mediterranean olive foliage
+leaf_length = 0.085               # individual leaf/blade length (m)
+leaf_width = 0.024                # individual leaf/blade width (m)
+twig_length = 0.88                # prototype twig length (m)
+canopy_density = 1.18             # instance density multiplier [0.10..3.20]
+summer_color = [0.17, 0.24, 0.14] # muted silvery-olive green linear RGB [0..1]
+spring_color = [0.28, 0.35, 0.20] # spring flush linear RGB [0..1]
+autumn_color = [0.22, 0.28, 0.16] # autumn albedo linear RGB [0..1]
+sss_color = [0.42, 0.50, 0.28]    # backlit translucency linear RGB [0..1]
+roughness = 0.52                  # PBR roughness [0.2..1.0]

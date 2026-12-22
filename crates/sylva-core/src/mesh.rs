@@ -1,0 +1,331 @@
+//! Indexed mesh buffers & assembled plant output shared by `sylva-usd` and `sylva-render`.
+
+use crate::ir::{OrganInstanceTable, PlantGraph};
+use crate::recipe::Season;
+use crate::texture::{ImageBuf, TextureSet};
+use glam::{Vec2, Vec3, Vec4};
+
+#[derive(Clone, Debug, Default)]
+pub struct MeshData {
+    pub positions: Vec<Vec3>,
+    pub normals: Vec<Vec3>,
+    pub uvs: Vec<Vec2>,
+    /// Per-vertex linear color tint (for subtle AO, bark darkening, moss, leaf tip/vein variation).
+    pub colors: Vec<Vec3>,
+    /// Wind weight in `[0, 1]`: 0 = rigid root, 1 = flexible twig tip/leaf tip.
+    pub wind_weights: Vec<f32>,
+    /// Material tag: 0 = bark/wood, 1 = foliage (opaque leaf/needle), 2 = flower/cone/fruit/fungi accent.
+    pub mat_ids: Vec<u8>,
+    /// Structural `UsdSkel` primary bone index per vertex (optional; empty on unskinned prototypes).
+    pub bone_ids: Vec<u16>,
+    /// Secondary `UsdSkel` bone index per vertex for smooth 2-influence blending.
+    pub bone_ids2: Vec<u16>,
+    /// Primary influence weight in `[0.5, 1.0]` (`w1 = 1.0 - w0`, summing strictly to 1.0).
+    pub bone_weights2: Vec<f32>,
+    /// Triangle indices (CCW winding).
+    pub indices: Vec<u32>,
+}
+
+impl MeshData {
+    /// Compute orthogonal vertex tangents (`xyz` = tangent direction, `w` = bitangent sign)
+    /// from positions, normals, and UVs for game-engine / OpenUSD `primvars:tangents`.
+    pub fn compute_tangents(&self) -> Vec<Vec4> {
+        let n = self.positions.len();
+        if n == 0 {
+            return Vec::new();
+        }
+        let mut tan1 = vec![Vec3::ZERO; n];
+        let mut tan2 = vec![Vec3::ZERO; n];
+        for tri in self.indices.chunks_exact(3) {
+            let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
+            if i0 >= n || i1 >= n || i2 >= n {
+                continue;
+            }
+            let p0 = self.positions[i0];
+            let p1 = self.positions[i1];
+            let p2 = self.positions[i2];
+            let w0 = self.uvs.get(i0).copied().unwrap_or(Vec2::ZERO);
+            let w1 = self.uvs.get(i1).copied().unwrap_or(Vec2::ZERO);
+            let w2 = self.uvs.get(i2).copied().unwrap_or(Vec2::ZERO);
+            let e1 = p1 - p0;
+            let e2 = p2 - p0;
+            let du1 = w1.x - w0.x;
+            let dv1 = w1.y - w0.y;
+            let du2 = w2.x - w0.x;
+            let dv2 = w2.y - w0.y;
+            let det = du1 * dv2 - du2 * dv1;
+            if det.abs() < 1e-8 {
+                continue;
+            }
+            let r = 1.0 / det;
+            let sdir = (e1 * dv2 - e2 * dv1) * r;
+            let tdir = (e2 * du1 - e1 * du2) * r;
+            tan1[i0] += sdir;
+            tan1[i1] += sdir;
+            tan1[i2] += sdir;
+            tan2[i0] += tdir;
+            tan2[i1] += tdir;
+            tan2[i2] += tdir;
+        }
+        let mut out = Vec::with_capacity(n);
+        for i in 0..n {
+            let nrm = self.normals.get(i).copied().unwrap_or(Vec3::Y).normalize_or(Vec3::Y);
+            let t = tan1[i];
+            let ortho = (t - nrm * nrm.dot(t)).normalize_or(
+                if nrm.y.abs() < 0.9 { nrm.cross(Vec3::Y) } else { nrm.cross(Vec3::X) }.normalize_or(Vec3::X),
+            );
+            let w = if nrm.cross(t).dot(tan2[i]) < 0.0 { -1.0 } else { 1.0 };
+            out.push(Vec4::new(ortho.x, ortho.y, ortho.z, w));
+        }
+        out
+    }
+    pub fn triangle_count(&self) -> usize {
+        self.indices.len() / 3
+    }
+
+    pub fn vertex_count(&self) -> usize {
+        self.positions.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.indices.is_empty()
+    }
+
+    pub fn append(&mut self, other: &MeshData) {
+        if other.is_empty() {
+            return;
+        }
+        let base = self.positions.len() as u32;
+        self.positions.extend_from_slice(&other.positions);
+        self.normals.extend_from_slice(&other.normals);
+        self.uvs.extend_from_slice(&other.uvs);
+        self.colors.extend_from_slice(&other.colors);
+        self.wind_weights.extend_from_slice(&other.wind_weights);
+        self.mat_ids.extend_from_slice(&other.mat_ids);
+        if !self.bone_ids.is_empty() || !other.bone_ids.is_empty() {
+            if self.bone_ids.len() < base as usize {
+                self.bone_ids.resize(base as usize, 0);
+            }
+            if other.bone_ids.len() == other.positions.len() {
+                self.bone_ids.extend_from_slice(&other.bone_ids);
+            } else {
+                self.bone_ids.resize(self.positions.len(), 0);
+            }
+        }
+        if !self.bone_ids2.is_empty() || !other.bone_ids2.is_empty() {
+            if self.bone_ids2.len() < base as usize {
+                self.bone_ids2.resize(base as usize, 0);
+                self.bone_weights2.resize(base as usize, 1.0);
+            }
+            if other.bone_ids2.len() == other.positions.len() {
+                self.bone_ids2.extend_from_slice(&other.bone_ids2);
+                self.bone_weights2.extend_from_slice(&other.bone_weights2);
+            } else {
+                self.bone_ids2.resize(self.positions.len(), 0);
+                self.bone_weights2.resize(self.positions.len(), 1.0);
+            }
+        }
+        self.indices.extend(other.indices.iter().map(|i| i + base));
+    }
+
+    pub fn bounds(&self) -> (Vec3, Vec3) {
+        if self.positions.is_empty() {
+            return (Vec3::ZERO, Vec3::ZERO);
+        }
+        let mut min = Vec3::splat(f32::INFINITY);
+        let mut max = Vec3::splat(f32::NEG_INFINITY);
+        for &p in &self.positions {
+            min = min.min(p);
+            max = max.max(p);
+        }
+        (min, max)
+    }
+
+    pub fn recompute_normals(&mut self) {
+        let mut acc = vec![Vec3::ZERO; self.positions.len()];
+        for tri in self.indices.chunks_exact(3) {
+            let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
+            let e1 = self.positions[i1] - self.positions[i0];
+            let e2 = self.positions[i2] - self.positions[i0];
+            let n = e1.cross(e2);
+            acc[i0] += n;
+            acc[i1] += n;
+            acc[i2] += n;
+        }
+        for (dst, n) in self.normals.iter_mut().zip(acc.into_iter()) {
+            *dst = n.normalize_or(Vec3::Y);
+        }
+    }
+
+    pub fn recompute_bounds_expand(&self, min: &mut Vec3, max: &mut Vec3) {
+        for &p in &self.positions {
+            *min = min.min(p);
+            *max = max.max(p);
+        }
+    }
+
+    /// Split a mixed-material mesh into separate single-material meshes (bark vs foliage).
+    pub fn split_by_material(&self, target_mat: u8) -> MeshData {
+        let mut out = MeshData::default();
+        let mut remap = vec![u32::MAX; self.positions.len()];
+        for tri in self.indices.chunks_exact(3) {
+            let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
+            let mat = self.mat_ids.get(i0).copied().unwrap_or(0);
+            if mat != target_mat {
+                continue;
+            }
+            for &old_i in &[i0, i1, i2] {
+                if remap[old_i] == u32::MAX {
+                    let new_i = out.positions.len() as u32;
+                    remap[old_i] = new_i;
+                    out.positions.push(self.positions[old_i]);
+                    out.normals.push(self.normals[old_i]);
+                    out.uvs.push(self.uvs[old_i]);
+                    out.colors.push(self.colors.get(old_i).copied().unwrap_or(Vec3::ONE));
+                    out.wind_weights.push(self.wind_weights.get(old_i).copied().unwrap_or(0.0));
+                    out.mat_ids.push(self.mat_ids.get(old_i).copied().unwrap_or(target_mat));
+                    if !self.bone_ids.is_empty() {
+                        out.bone_ids.push(self.bone_ids.get(old_i).copied().unwrap_or(0));
+                    }
+                    if !self.bone_ids2.is_empty() {
+                        out.bone_ids2.push(self.bone_ids2.get(old_i).copied().unwrap_or(0));
+                        out.bone_weights2.push(self.bone_weights2.get(old_i).copied().unwrap_or(1.0));
+                    }
+                }
+                out.indices.push(remap[old_i]);
+            }
+        }
+        out
+    }
+}
+
+#[derive(Clone, Debug, Default)]
+pub struct BuildTimingsMs {
+    pub growth: f32,
+    pub pipe_model: f32,
+    pub bark_mesh: f32,
+    pub prototypes: f32,
+    pub textures: f32,
+    pub total: f32,
+}
+
+/// One triangle-budget-solved discrete LOD mesh (`LOD0`..`LOD3`).
+#[derive(Clone, Debug)]
+pub struct LodLevel {
+    pub name: String,
+    pub target_tris: usize,
+    pub occ_threshold: f32,
+    pub mesh: MeshData,
+}
+
+/// Metadata describing a baked impostor atlas so external engines can relight & project it accurately.
+#[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
+pub struct ImpostorMeta {
+    pub projection: String,
+    pub grid_size: u32,
+    pub atlas_width: u32,
+    pub atlas_height: u32,
+    pub radius_m: f32,
+    pub height_m: f32,
+    pub center_y_m: f32,
+    pub bounds_min_y_m: f32,
+    pub half_extent_m: f32,
+    pub cell_pad_fraction: f32,
+    pub normal_space: String,
+    pub albedo_lighting: String,
+    pub octahedral_mapping: String,
+    pub tile_angles_deg: Vec<[f32; 2]>,
+    pub tile_view_dirs: Vec<[f32; 3]>,
+}
+
+/// Complete fallback LOD chain + baked octahedral impostor atlas (+ optional alpha-card LOD atlas).
+#[derive(Clone, Debug, Default)]
+pub struct LodSet {
+    pub levels: Vec<LodLevel>,
+    pub impostor_mesh: MeshData,
+    pub impostor_atlas: Option<ImageBuf>,
+    pub impostor_normal: Option<ImageBuf>,
+    pub impostor_atlas_spring: Option<ImageBuf>,
+    pub impostor_atlas_autumn: Option<ImageBuf>,
+    pub impostor_atlas_winter: Option<ImageBuf>,
+    pub impostor_normal_winter: Option<ImageBuf>,
+    pub impostor_normal_os: Option<ImageBuf>,
+    pub impostor_depth: Option<ImageBuf>,
+    pub impostor_depth_winter: Option<ImageBuf>,
+    pub impostor_orm: Option<ImageBuf>,
+    pub impostor_orm_winter: Option<ImageBuf>,
+    pub impostor_sss: Option<ImageBuf>,
+    pub impostor_meta: ImpostorMeta,
+    pub lod_card_albedo: Option<ImageBuf>,
+    pub lod_card_normal: Option<ImageBuf>,
+    pub lod_card_orm: Option<ImageBuf>,
+    pub uses_alpha_cards: bool,
+}
+
+#[derive(Clone, Debug)]
+pub struct PrototypeMesh {
+    pub name: String,
+    /// Woody micro-twigs & petioles inside this prototype (material 0).
+    pub wood: MeshData,
+    /// Opaque 3D leaves / needles / fronds inside this prototype (material 1).
+    pub foliage: MeshData,
+    /// Optional cones / berries / fruit / flowers (material 2).
+    pub accent: MeshData,
+}
+
+impl PrototypeMesh {
+    pub fn triangle_count(&self) -> usize {
+        self.wood.triangle_count() + self.foliage.triangle_count() + self.accent.triangle_count()
+    }
+}
+
+/// Complete generated Nanite-ready foliage asset before USD serialization or GPU upload.
+#[derive(Clone, Debug)]
+pub struct GeneratedAsset {
+    pub species_id: String,
+    pub display_name: String,
+    pub seed: u64,
+    pub season: Season,
+    pub graph: PlantGraph,
+    /// Macro trunk, root flare, boughs, branches, culms, or stipes (100% opaque).
+    pub skeleton_mesh: MeshData,
+    /// Simplified proxy hull / low-poly silhouette for `purpose = "proxy"`.
+    pub proxy_mesh: MeshData,
+    /// Reusable multi-order opaque 3D twig/shoot/spray/frond prototypes.
+    pub prototypes: Vec<PrototypeMesh>,
+    /// Procedural PBR bark + leaf venation texture maps.
+    pub textures: TextureSet,
+    /// Base leaf/bark linear colors for material shaders.
+    pub bark_tint: Vec3,
+    pub bark_upper_tint: Vec3,
+    pub leaf_tint: Vec3,
+    pub leaf_sss_tint: Vec3,
+    pub bark_roughness: f32,
+    pub leaf_roughness: f32,
+    pub timings: BuildTimingsMs,
+    /// Optional severed deadwood / fallen debris from `prune_plane` edits.
+    pub debris_mesh: MeshData,
+    /// Optional budget-solved LOD0-LOD3 chain & octahedral impostor (generated in Phase 3).
+    pub lods: Option<LodSet>,
+}
+
+impl GeneratedAsset {
+    pub fn organs(&self) -> &OrganInstanceTable {
+        &self.graph.organs
+    }
+
+    pub fn unique_triangles(&self) -> usize {
+        self.skeleton_mesh.triangle_count()
+            + self.prototypes.iter().map(|p| p.triangle_count()).sum::<usize>()
+    }
+
+    pub fn effective_triangles(&self) -> usize {
+        let mut total = self.skeleton_mesh.triangle_count();
+        for &pid in &self.graph.organs.proto_id {
+            if let Some(p) = self.prototypes.get(pid.0 as usize) {
+                total += p.triangle_count();
+            }
+        }
+        total
+    }
+}

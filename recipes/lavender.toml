@@ -1,0 +1,35 @@
+# Sylva Species Recipe — English Lavender (Lavandula angustifolia) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "lavender"
+display_name = "English Lavender (Lavandula angustifolia)"
+family = "herbaceous"             # botanical family taxonomy id
+solver = "herbaceous"             # procedural morphological solver
+variant = "lavender"              # solver species sub-variant
+default_seed = 7044               # deterministic default RNG seed
+accent_color = [0.42, 0.22, 0.72] # blossom/fruit/cap accent linear RGB [0..1]
+
+[growth]
+height = 0.68                     # target height (m)
+crown_radius = 0.46               # target horizontal crown/footprint radius (m)
+crown_base = 0.0                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.012              # base trunk/stem radius (m)
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[bark]
+style = "green_culm"              # procedural bark micro-texture style
+base_color = [0.22, 0.28, 0.18]   # lower albedo linear RGB [0..1]
+crevice_color = [0.11, 0.14, 0.09] # fissure/crevice linear RGB [0..1]
+upper_color = [0.28, 0.34, 0.22]  # upper albedo linear RGB [0..1]
+roughness = 0.68                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "olive_narrow"       # unused by herbaceous solver (kept for schema uniformity)
+deciduous = false                 # true drops foliage in winter variant
+leaf_length = 0.09                # individual leaf/blade length (m)
+leaf_width = 0.015                # individual leaf/blade width (m)
+twig_length = 0.4                 # unused by herbaceous solver (kept for schema uniformity)
+summer_color = [0.24, 0.34, 0.22] # summer albedo linear RGB [0..1]
+spring_color = [0.28, 0.38, 0.24] # spring flush linear RGB [0..1]
+autumn_color = [0.26, 0.30, 0.20] # autumn albedo linear RGB [0..1]
+sss_color = [0.42, 0.50, 0.32]    # backlit translucency linear RGB [0..1]
+roughness = 0.86                  # matte velvety sage/lavender (kills glossy spheres)

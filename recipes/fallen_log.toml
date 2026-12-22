@@ -1,0 +1,40 @@
+# Sylva Species Recipe — Mossy Fallen Log (Deadwood)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "fallen_log"
+display_name = "Mossy Fallen Log (Deadwood)"
+family = "deadwood"                # deadwood | fungi | broadleaf | conifer | ...
+solver = "deadwood"
+variant = "fallen_log"             # horizontal mossy decaying oak nurse log with hollow end
+default_seed = 9927
+age = 1.0                          # maturity multiplier [0.25..1.50]
+season = "summer"                  # spring | summer | autumn | winter
+accent_color = [0.64, 0.48, 0.30]  # shelf bracket fungi rim linear RGB [0..1]
+
+[growth]
+height = 0.72                      # nominal nurse-log crest height (m)
+crown_radius = 2.0                 # half-length of fallen log along X (m)
+crown_base = 0.0                   # grounded at y=0
+trunk_radius = 0.28                # thick buttress end base radius (m)
+exposed_roots = 0                  # custom broken root prongs built by deadwood solver
+
+[bark]
+style = "furrowed_oak"             # bark micro-texture style
+base_color = [0.16, 0.125, 0.09]   # damp decaying oak bark linear RGB [0..1]
+crevice_color = [0.04, 0.03, 0.02] # deep bark furrow shadow linear RGB [0..1]
+upper_color = [0.22, 0.18, 0.13]   # weathered upper log bark linear RGB [0..1]
+roughness = 0.94                   # matte damp decaying bark roughness [0.25..1.0]
+displacement_amp = 0.026           # macro vertex bark relief depth (m) [0.0..0.08]
+base_moss = 0.55                   # dorsal moss blend weight [0..1]
+
+[foliage]
+leaf_shape = "oak_lobed"           # placeholder shape for dorsal moss tufts
+deciduous = false                  # evergreen moss/bracket fungi year-round
+leaf_length = 0.04                 # moss tuft blade length (m)
+leaf_width = 0.02                  # moss tuft blade width (m)
+twig_length = 0.25                 # moss cluster span (m)
+canopy_density = 0.6               # moss coverage multiplier [0.10..3.20]
+summer_color = [0.065, 0.165, 0.032] # damp woodland olive moss linear RGB [0..1]
+spring_color = [0.088, 0.210, 0.042] # fresh spring olive moss linear RGB [0..1]
+autumn_color = [0.075, 0.155, 0.034] # muted autumn olive moss linear RGB [0..1]
+sss_color = [0.16, 0.30, 0.06]       # moss translucency linear RGB [0..1]
+roughness = 0.85                   # velvety matte moss roughness [0.2..0.95]

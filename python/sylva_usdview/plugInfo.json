@@ -1,0 +1,19 @@
+{
+    "Plugins": [
+        {
+            "Info": {
+                "Types": {
+                    "sylva_usdview.SylvaUsdviewPlugin": {
+                        "bases": ["UsdviewqPluginContainer"],
+                        "displayName": "Sylva Procedural Foliage"
+                    }
+                }
+            },
+            "LibraryPath": ".",
+            "Name": "sylva_usdview",
+            "ResourcePath": ".",
+            "Root": ".",
+            "Type": "python"
+        }
+    ]
+}

@@ -1,0 +1,195 @@
+//! Simple CPU RGBA/RGB image buffers for procedural PBR bark and leaf venation baking.
+
+use std::path::Path;
+
+#[derive(Clone, Debug)]
+pub struct ImageBuf {
+    pub width: u32,
+    pub height: u32,
+    /// RGBA8 row-major pixels.
+    pub data: Vec<u8>,
+}
+
+impl ImageBuf {
+    pub fn new(width: u32, height: u32) -> Self {
+        Self {
+            width,
+            height,
+            data: vec![0u8; (width * height * 4) as usize],
+        }
+    }
+
+    #[inline]
+    pub fn set_rgba(&mut self, x: u32, y: u32, r: u8, g: u8, b: u8, a: u8) {
+        let idx = ((y * self.width + x) * 4) as usize;
+        self.data[idx] = r;
+        self.data[idx + 1] = g;
+        self.data[idx + 2] = b;
+        self.data[idx + 3] = a;
+    }
+
+    pub fn write_png(&self, path: &Path) -> Result<(), String> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+        let file = std::fs::File::create(path).map_err(|e| e.to_string())?;
+        let writer = std::io::BufWriter::new(file);
+        let encoder = image::codecs::png::PngEncoder::new_with_quality(
+            writer,
+            image::codecs::png::CompressionType::Fast,
+            image::codecs::png::FilterType::Sub,
+        );
+        image::ImageEncoder::write_image(
+            encoder,
+            &self.data,
+            self.width,
+            self.height,
+            image::ExtendedColorType::Rgba8,
+        )
+        .map_err(|e| e.to_string())
+    }
+
+    pub fn write_png_rgb8(&self, path: &Path) -> Result<(), String> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+        let mut rgb = Vec::with_capacity((self.width * self.height * 3) as usize);
+        for px in self.data.chunks_exact(4) {
+            rgb.push(px[0]);
+            rgb.push(px[1]);
+            rgb.push(px[2]);
+        }
+        let file = std::fs::File::create(path).map_err(|e| e.to_string())?;
+        let writer = std::io::BufWriter::new(file);
+        let encoder = image::codecs::png::PngEncoder::new_with_quality(
+            writer,
+            image::codecs::png::CompressionType::Fast,
+            image::codecs::png::FilterType::Sub,
+        );
+        image::ImageEncoder::write_image(
+            encoder,
+            &rgb,
+            self.width,
+            self.height,
+            image::ExtendedColorType::Rgb8,
+        )
+        .map_err(|e| e.to_string())
+    }
+
+    pub fn write_png_l8(&self, path: &Path) -> Result<(), String> {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+        let mut l8 = Vec::with_capacity((self.width * self.height) as usize);
+        for px in self.data.chunks_exact(4) {
+            l8.push(px[0]);
+        }
+        let file = std::fs::File::create(path).map_err(|e| e.to_string())?;
+        let writer = std::io::BufWriter::new(file);
+        let encoder = image::codecs::png::PngEncoder::new_with_quality(
+            writer,
+            image::codecs::png::CompressionType::Fast,
+            image::codecs::png::FilterType::Sub,
+        );
+        image::ImageEncoder::write_image(
+            encoder,
+            &l8,
+            self.width,
+            self.height,
+            image::ExtendedColorType::L8,
+        )
+        .map_err(|e| e.to_string())
+    }
+
+    /// Generate a box-filtered mipmap chain (level 0 = self down to 1×1).
+    pub fn generate_mip_chain(&self) -> Vec<ImageBuf> {
+        let mut chain = vec![self.clone()];
+        let mut w = self.width;
+        let mut h = self.height;
+        while w > 1 || h > 1 {
+            let nw = (w / 2).max(1);
+            let nh = (h / 2).max(1);
+            let prev = chain.last().unwrap();
+            let mut next = ImageBuf::new(nw, nh);
+            for y in 0..nh {
+                for x in 0..nw {
+                    let mut acc = [0u32; 4];
+                    let mut cnt = 0u32;
+                    for dy in 0..2 {
+                        for dx in 0..2 {
+                            let sx = (x * 2 + dx).min(prev.width - 1);
+                            let sy = (y * 2 + dy).min(prev.height - 1);
+                            let i = ((sy * prev.width + sx) * 4) as usize;
+                            for c in 0..4 {
+                                acc[c] += prev.data[i + c] as u32;
+                            }
+                            cnt += 1;
+                        }
+                    }
+                    let di = ((y * nw + x) * 4) as usize;
+                    for c in 0..4 {
+                        next.data[di + c] = (acc[c] / cnt) as u8;
+                    }
+                }
+            }
+            chain.push(next);
+            w = nw;
+            h = nh;
+        }
+        chain
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct TextureSet {
+    pub bark_albedo: ImageBuf,
+    pub bark_normal: ImageBuf,
+    /// Packed ORM: R = Ambient Occlusion / Cavity, G = Roughness, B = Metallic (0).
+    pub bark_orm: ImageBuf,
+    pub bark_height: ImageBuf,
+    pub leaf_albedo: ImageBuf,
+    pub leaf_normal: ImageBuf,
+    /// Packed ORM: R = AO, G = Roughness, B = Metallic (0).
+    pub leaf_orm: ImageBuf,
+    pub leaf_sss: ImageBuf,
+}
+
+impl TextureSet {
+    pub fn write_all(&self, dir: &Path) -> Result<(), String> {
+        self.write_subset(dir, true)
+    }
+
+    pub fn write_bark_only(&self, dir: &Path) -> Result<(), String> {
+        self.write_subset(dir, false)
+    }
+
+    fn write_subset(&self, dir: &Path, include_leaf: bool) -> Result<(), String> {
+        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        let mut jobs: Vec<(&ImageBuf, &str, bool)> = vec![
+            (&self.bark_albedo, "bark_albedo.png", false),
+            (&self.bark_normal, "bark_normal.png", false),
+            (&self.bark_orm, "bark_orm.png", false),
+            (&self.bark_height, "bark_height.png", true),
+        ];
+        if include_leaf {
+            jobs.push((&self.leaf_albedo, "leaf_albedo.png", false));
+            jobs.push((&self.leaf_normal, "leaf_normal.png", false));
+            jobs.push((&self.leaf_orm, "leaf_orm.png", false));
+            jobs.push((&self.leaf_sss, "leaf_sss.png", true));
+        }
+        std::thread::scope(|s| {
+            let handles: Vec<_> = jobs
+                .iter()
+                .map(|(buf, name, is_gray)| {
+                    let p = dir.join(name);
+                    let gray = *is_gray;
+                    s.spawn(move || if gray { buf.write_png_l8(&p) } else { buf.write_png_rgb8(&p) })
+                })
+                .collect();
+            for h in handles {
+                h.join().map_err(|_| "png thread panic".to_string())??;
+            }
+            Ok(())
+        })
+    }
+}
