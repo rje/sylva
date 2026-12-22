@@ -7,7 +7,7 @@
 
 use crate::ortho_basis;
 use crate::voxel_light::VoxelLightGrid;
-use glam::{Quat, Vec3};
+use glam::Vec3;
 use sylva_core::{
     BoneId, BranchId, BranchRole, LineageId, PlantGraph, ProtoId, Season, SpeciesRecipe,
 };
@@ -736,9 +736,8 @@ pub fn populate_broadleaf_organs(
                     .normalize()
             };
 
-            let rot_align = Quat::from_rotation_arc(Vec3::Y, aim);
-            let roll = Quat::from_axis_angle(aim, rng.range(0.0, std::f32::consts::TAU));
-            let orient = roll * rot_align;
+            let spin = if is_whip { std::f32::consts::PI } else { 0.45 };
+            let orient = crate::orient_twig(aim, out_from_center, rng.range(-spin, spin));
 
             let sc_base = if is_whip {
                 twig_scale * rng.range(0.72, 1.12)

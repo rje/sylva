@@ -46,12 +46,12 @@ pub fn build_twig_prototype(
     let is_willow = f.leaf_shape == LeafShape::WillowLanceolate;
     let main_sides = if draft { 3 } else if twig_r0 < 0.01 { 3 } else { 5 };
     let main_dir = if is_willow { Vec3::new(0.0, -0.96, 0.0).normalize() } else { Vec3::Y };
-    let main_pts = build_twig_curve(Vec3::ZERO, main_dir, len, if is_willow { spec.droop * 0.12 } else { spec.droop * 0.45 }, if draft { 8 } else { 32 }, &mut rng);
+    let main_pts = build_twig_curve(Vec3::ZERO, main_dir, len, if is_willow { spec.droop * 0.12 } else { spec.droop * 0.45 }, if draft { 8 } else { 14 }, 32, &mut rng);
     add_micro_tube(&mut wood, &main_pts, twig_r0, twig_r1, bark_col, main_sides);
 
     // 2. Side shootlets (multi-order micro-branching for airy natural clusters; parallel curtains on willow!)
     let shoot_count = if is_conifer {
-        if draft { 3 } else { 6 }
+        if draft { 3 } else if f.leaf_shape == LeafShape::SpruceNeedleSpray { 12 } else { 6 }
     } else if is_willow {
         if draft { 2 } else { 4 }
     } else if draft {
@@ -69,7 +69,13 @@ pub fn build_twig_prototype(
         let frac = 0.24 + 0.62 * (si as f32 / shoot_count.max(1) as f32);
         let p0 = sample_poly(&main_pts, frac);
         let az = az0 + si as f32 * golden + rng.range(-0.35, 0.35);
-        let radial = Vec3::new(az.cos(), 0.0, az.sin());
+        // `+Z` is the twig's upper side: lateral shoots spread mostly within the spray plane.
+        let radial = if is_willow {
+            Vec3::new(az.cos(), 0.0, az.sin())
+        } else {
+            let side = if si % 2 == 0 { 1.0 } else { -1.0 };
+            Vec3::new(side * rng.range(0.80, 1.0), 0.0, rng.range(-0.30, 0.50))
+        };
         let s_dir = if is_willow {
             (Vec3::new(0.0, -0.94, 0.0) + radial * rng.range(0.08, 0.18)).normalize()
         } else {
@@ -77,7 +83,7 @@ pub fn build_twig_prototype(
         };
         let s_len = len * (0.42 + 0.26 * (1.0 - frac)) * rng.range(0.78, 1.15);
         let shoot_sides = if draft { 3 } else if twig_r0 * 0.58 < 0.01 { 3 } else { 4 };
-        let pts = build_twig_curve(p0, s_dir, s_len, if is_willow { 0.08 } else { spec.droop * 0.35 }, if draft { 6 } else { 16 }, &mut rng);
+        let pts = build_twig_curve(p0, s_dir, s_len, if is_willow { 0.08 } else { spec.droop * 0.35 }, if draft { 6 } else { 8 }, 16, &mut rng);
         add_micro_tube(&mut wood, &pts, twig_r0 * 0.58, (twig_r1 * 0.90).max(0.0024), bark_col, shoot_sides);
         shoots.push((pts, 0.85));
     }
@@ -112,71 +118,7 @@ pub fn build_twig_prototype(
                     .clamp(0.12, 1.0)
             };
             let pos = sample_poly(pts, t);
-            let az = local_az0 + li as f32 * golden + rng.range(-0.30, 0.30);
-
-            // Rich per-leaf hue/value variation (esp. vivid autumn russet/copper/gold/olive senescence!)
-            let v_jit = rng.range(0.72, 1.24);
-            let tint = if season == Season::Autumn && f.deciduous {
-                if leaf_base.x > leaf_base.y * 2.0 {
-                    // Rich multi-tone autumn Japanese Maple (deep burgundy, crimson, burnt copper, warm amber, russet-olive!)
-                    let s_pick = rng.next_f32();
-                    if s_pick < 0.30 {
-                        Vec3::new(0.28, 0.035, 0.030) * v_jit
-                    } else if s_pick < 0.56 {
-                        (leaf_base * 0.88) * v_jit
-                    } else if s_pick < 0.78 {
-                        Vec3::new(0.52, 0.16, 0.04) * v_jit
-                    } else if s_pick < 0.92 {
-                        Vec3::new(0.56, 0.28, 0.05) * v_jit
-                    } else {
-                        Vec3::new(0.22, 0.18, 0.06) * v_jit
-                    }
-                } else if f.leaf_shape == LeafShape::BirchSerrate {
-                    // Luminous golden-yellow Betula pendula autumn canopy (not muddy olive-brown!)
-                    let s_pick = rng.next_f32();
-                    if s_pick < 0.42 {
-                        Vec3::new(0.78, 0.62, 0.06) * v_jit
-                    } else if s_pick < 0.80 {
-                        Vec3::new(0.88, 0.74, 0.12) * v_jit
-                    } else {
-                        Vec3::new(0.62, 0.42, 0.05) * v_jit
-                    }
-                } else {
-                    let s_pick = rng.next_f32();
-                    if s_pick < 0.22 {
-                        // Authentic English Oak russet-amber bronze (less maple-red!)
-                        Vec3::new(0.40, 0.18, 0.045) * v_jit
-                    } else if s_pick < 0.56 {
-                        // Warm golden ochre
-                        Vec3::new(0.50, 0.28, 0.055) * v_jit
-                    } else if s_pick < 0.80 {
-                        // Deep russet brown-bronze
-                        Vec3::new(0.36, 0.20, 0.050) * v_jit
-                    } else {
-                        // Lingering olive-green oak patch
-                        Vec3::new(0.16, 0.24, 0.060) * v_jit
-                    }
-                }
-            } else if is_conifer && season == Season::Spring && t > 0.65 {
-                // Fresh bright lime-emerald candle flush tips strictly in Spring across conifers!
-                let flush = ((t - 0.65) / 0.35).clamp(0.0, 1.0);
-                let spring_tip = Vec3::new(0.28, 0.50, 0.10) * v_jit;
-                (leaf_base * v_jit).lerp(spring_tip, 0.52 + 0.44 * flush)
-            } else if is_conifer && season == Season::Autumn {
-                // Keep conifers genuinely evergreen in Autumn (subtle <8% warm tint only on oldest inner needles!)
-                let warm_cast = if t < 0.35 { 0.07 } else { 0.0 };
-                (leaf_base * v_jit).lerp(Vec3::new(0.24, 0.20, 0.06) * v_jit, warm_cast)
-            } else if is_conifer && season == Season::Winter {
-                // Authentic cold-season glaucous blue-green bronzing
-                (leaf_base * v_jit * Vec3::new(0.78, 0.84, 0.92)).clamp(Vec3::splat(0.02), Vec3::ONE)
-            } else {
-                let warm_jit = rng.range(-0.05, 0.07);
-                Vec3::new(
-                    (leaf_base.x * v_jit + warm_jit).clamp(0.02, 1.0),
-                    (leaf_base.y * v_jit).clamp(0.02, 1.0),
-                    (leaf_base.z * v_jit - warm_jit * 0.4).clamp(0.02, 1.0),
-                )
-            };
+            let tint = leaf_tint(f, season, leaf_base, t, is_conifer, &mut rng);
 
             let leaf_len = f.leaf_length * lscale * rng.range(0.84, 1.18);
             let leaf_wid = f.leaf_width * lscale * rng.range(0.84, 1.18);
@@ -190,38 +132,12 @@ pub fn build_twig_prototype(
                 draft,
             );
 
-            // Authentic species phyllotaxis (opposite decussate pairs, alternate cascading willow, outward offset!)
-            let (az_eff, pitch, roll, attach_pos) = match f.leaf_shape {
-                LeafShape::OliveNarrow | LeafShape::MaplePalmate => {
-                    let pair_idx = li / 2;
-                    let side = if li % 2 == 0 { -1.0 } else { 1.0 };
-                    let a = local_az0 + (pair_idx as f32 * std::f32::consts::FRAC_PI_2) + if side < 0.0 { std::f32::consts::PI } else { 0.0 };
-                    let r_twig = if sh_idx == 0 { twig_r0 + (twig_r1 - twig_r0) * t } else { twig_r0 * 0.58 + (twig_r1 * 0.90 - twig_r0 * 0.58) * t };
-                    let out_off = Vec3::new(a.sin(), 0.0, a.cos()) * (r_twig * 0.72);
-                    (a, rng.range(-0.24, 0.16), rng.range(-0.18, 0.18), pos + out_off)
-                }
-                LeafShape::WillowLanceolate => {
-                    // Strongly parallel gravity-draped Salix whips (zero pickup-sticks tangle!)
-                    let side = if li % 2 == 0 { -1.0 } else { 1.0 };
-                    let a = side * 0.14 + rng.range(-0.08, 0.08);
-                    let r_twig = if sh_idx == 0 { twig_r0 + (twig_r1 - twig_r0) * t } else { twig_r0 * 0.58 + (twig_r1 * 0.90 - twig_r0 * 0.58) * t };
-                    let out_off = Vec3::new(a.sin(), 0.0, a.cos()) * (r_twig * 0.72);
-                    (a, rng.range(1.12, 1.38), rng.range(-0.06, 0.06), pos + out_off)
-                }
-                LeafShape::OakLobed | LeafShape::BirchSerrate => {
-                    let r_twig = if sh_idx == 0 { twig_r0 + (twig_r1 - twig_r0) * t } else { twig_r0 * 0.58 + (twig_r1 * 0.90 - twig_r0 * 0.58) * t };
-                    let out_off = Vec3::new(az.sin(), 0.0, az.cos()) * (r_twig * 0.70);
-                    (az, rng.range(-0.32, 0.28), rng.range(-0.26, 0.26), pos + out_off)
-                }
-                LeafShape::PineNeedleFascicle => (az, rng.range(-0.55, -0.22), rng.range(-0.22, 0.22), pos),
-                LeafShape::CypressScale => (az, rng.range(-0.35, -0.05), rng.range(-0.20, 0.20), pos),
-                _ if is_conifer => (az, rng.range(-0.55, 0.25), rng.range(-0.35, 0.35), pos),
-                _ => (az, rng.range(-0.42, 0.38), rng.range(-0.35, 0.35), pos),
+            let r_twig = if sh_idx == 0 {
+                twig_r0 + (twig_r1 - twig_r0) * t
+            } else {
+                (twig_r0 + (twig_r1 - twig_r0) * t) * 0.58
             };
-            let rot = Quat::from_rotation_y(az_eff)
-                * Quat::from_rotation_x(pitch)
-                * Quat::from_rotation_z(roll);
-            let mat = Mat4::from_rotation_translation(rot, attach_pos);
+            let mat = place_leaf(f.leaf_shape, pts, t, pos, r_twig, li, local_az0, &mut rng);
             transform_mesh(&mut leaf, mat);
             foliage.append(&leaf);
         }
@@ -244,8 +160,8 @@ pub fn build_twig_prototype(
                     tip_base * rng.range(0.84, 1.18),
                     draft,
                 );
-                let trot = Quat::from_rotation_y(local_az0 + side_k as f32 * std::f32::consts::PI)
-                    * Quat::from_rotation_x(-0.35);
+                let tan = (tip_p - sample_poly(pts, 0.85)).normalize_or(Vec3::Y);
+                let trot = Quat::from_axis_angle(tan, side_k as f32 * 1.7) * Quat::from_rotation_arc(Vec3::Z, tan);
                 transform_mesh(&mut tleaf, Mat4::from_rotation_translation(trot, tip_p));
                 foliage.append(&tleaf);
             }
@@ -331,16 +247,92 @@ pub fn build_twig_prototype(
     }
 }
 
-fn build_twig_curve(start: Vec3, dir: Vec3, len: f32, droop: f32, steps: usize, rng: &mut LineageRng) -> Vec<Vec3> {
+/// Per-leaf colour: small proportional shifts. Large independent jitter reads as confetti, not foliage.
+fn leaf_tint(f: &sylva_core::FoliageParams, season: Season, base: Vec3, t: f32, is_conifer: bool, rng: &mut LineageRng) -> Vec3 {
+    let value = 1.0 + 0.11 * rng.signed();
+    let hue = rng.signed();
+    // Young leaves near the tip are a little lighter and yellower than shaded older ones.
+    let age = (t - 0.45) * 0.16;
+    let tint = if season == Season::Autumn && f.deciduous {
+        let green = f.color_for_season(Season::Summer);
+        let turn = rng.next_f32();
+        let c = if turn < 0.18 {
+            base.lerp(green * 1.4, rng.range(0.35, 0.75)) // late to turn
+        } else if turn < 0.34 {
+            base.lerp(Vec3::new(0.24, 0.13, 0.05), rng.range(0.3, 0.7)) // already browning
+        } else {
+            base
+        };
+        c * Vec3::new(1.0 + 0.10 * hue, 1.0 - 0.22 * hue, 1.0)
+    } else {
+        let mut c = base * Vec3::new(1.0 + 0.10 * hue + age, 1.0 + 0.03 * hue + age * 0.6, 1.0 - 0.08 * hue);
+        if is_conifer && season == Season::Spring && t > 0.65 {
+            c = c.lerp(Vec3::new(0.22, 0.38, 0.08), 0.35 + 0.45 * ((t - 0.65) / 0.35));
+        } else if is_conifer && season == Season::Winter {
+            c *= Vec3::new(0.82, 0.86, 0.92);
+        }
+        c
+    };
+    (tint * value).clamp(Vec3::splat(0.008), Vec3::ONE)
+}
+
+/// Attach a leaf (growing along `+Z`, upper side `+Y`) to a twig whose upper side is `+Z`.
+///
+/// Broad leaves fan out sideways and turn their faces to the twig's upper side, the way real shoots
+/// arrange foliage to catch light; needles follow the shoot instead.
+#[allow(clippy::too_many_arguments)]
+fn place_leaf(shape: LeafShape, pts: &[Vec3], t: f32, pos: Vec3, r_twig: f32, li: usize, az0: f32, rng: &mut LineageRng) -> Mat4 {
+    let tan = (sample_poly(pts, (t + 0.05).min(1.0)) - sample_poly(pts, (t - 0.05).max(0.0))).normalize_or(Vec3::Y);
+    let dorsal = (Vec3::Z - tan * tan.z).normalize_or(Vec3::X);
+    let lateral = tan.cross(dorsal);
+    let golden = az0 + li as f32 * 2.399_963 + rng.range(-0.30, 0.30);
+    let ring = |a: f32| lateral * a.cos() + dorsal * a.sin();
+    let jit = rng.unit_vec3();
+    let (dir, face, out) = match shape {
+        LeafShape::SpruceNeedleSpray => (tan + jit * 0.10, ring(golden), Vec3::ZERO),
+        LeafShape::PineNeedleFascicle => {
+            let r = ring(golden);
+            (tan * rng.range(0.55, 0.95) + r * 0.70 + jit * 0.12, r, r)
+        }
+        LeafShape::CypressScale => {
+            let r = ring(golden);
+            (tan * 0.85 + r * 0.45 + jit * 0.10, r, r)
+        }
+        LeafShape::WillowLanceolate => {
+            let r = ring(golden);
+            (tan * 0.92 + r * rng.range(0.22, 0.42) + jit * 0.08, r + jit * 0.4, r)
+        }
+        _ => {
+            // Opposite pairs or alternate ranks, flattened into the spray plane.
+            let a = match shape {
+                LeafShape::OliveNarrow | LeafShape::MaplePalmate => {
+                    az0 + (li / 2) as f32 * 1.35 + if li % 2 == 0 { 0.0 } else { std::f32::consts::PI }
+                }
+                _ => golden,
+            };
+            let r = (lateral * a.cos() + dorsal * (a.sin() * 0.45)).normalize_or(lateral);
+            let droop = rng.range(-0.05, 0.30);
+            (tan * rng.range(0.30, 0.70) + r * 0.85 - dorsal * droop + jit * 0.16, dorsal + jit * 0.38 + r * 0.12, r)
+        }
+    };
+    let z = dir.normalize_or(Vec3::Y);
+    let y = (face - z * face.dot(z)).normalize_or(z.any_orthonormal_vector());
+    let rot = Quat::from_mat3(&glam::Mat3::from_cols(y.cross(z), y, z));
+    Mat4::from_rotation_translation(rot, pos + out * (r_twig * 0.7))
+}
+
+fn build_twig_curve(start: Vec3, dir: Vec3, len: f32, droop: f32, steps: usize, ref_steps: usize, rng: &mut LineageRng) -> Vec<Vec3> {
     let steps = steps.max(3);
     let dl = len / (steps - 1) as f32;
+    // Wobble and droop are defined for `ref_steps` rings; rescale so coarser curves keep the same shape.
+    let k = ref_steps as f32 / steps as f32;
     let mut pts = Vec::with_capacity(steps);
     let mut p = start;
     let mut d = dir.normalize_or(Vec3::Y);
     for i in 0..steps {
         let t = i as f32 / (steps - 1) as f32;
         pts.push(p);
-        d = (d + rng.unit_vec3() * 0.11 - Vec3::Y * (droop * t * 0.42)).normalize();
+        d = (d + rng.unit_vec3() * (0.11 * k.sqrt()) - Vec3::Y * (droop * t * 0.42 * k)).normalize();
         p += d * dl;
     }
     // 2-pass gentle Laplacian smoothing eliminates sharp polyline twig kinks!

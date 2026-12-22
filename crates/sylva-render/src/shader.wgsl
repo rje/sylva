@@ -9,6 +9,9 @@ struct Globals {
     flags: vec4<f32>,          // x = is_foliage, y = is_ground, z = bark_rough, w = leaf_rough
     diag: vec4<f32>,           // x = diag_mode (0=PBR,1=Wire/Density,2=ProtoID,3=Order/Skel,4=Light/Occ), y = is_accent
     bark_base: vec4<f32>,      // xyz species base bark linear tint (for normalized relative tinting)
+    crown_c: vec4<f32>,        // xyz crown centre, w = extinction per metre
+    crown_h: vec4<f32>,        // xyz crown half extents, w = 1 when the plant has a canopy
+    imp: vec4<f32>,            // xyz impostor sphere centre, w = radius
 };
 
 @group(0) @binding(0) var<uniform> g: Globals;
@@ -20,6 +23,15 @@ struct Globals {
 @group(1) @binding(2) var norm_tex: texture_2d<f32>;  // Linear Normal
 @group(1) @binding(3) var orm_tex: texture_2d<f32>;   // Linear ORM: R=AO, G=Roughness, B=Metallic
 @group(1) @binding(4) var sss_tex: texture_2d<f32>;   // Linear Thickness / SSS mask
+
+// Canopy sky visibility: one function of position, so every representation of a plant is lit alike.
+fn crown_ambient(p: vec3<f32>) -> f32 {
+    if g.crown_h.w < 0.5 {
+        return 1.0;
+    }
+    let r = min(length((p - g.crown_c.xyz) / g.crown_h.xyz), 1.0);
+    return 0.38 + 0.62 * r * r;
+}
 
 struct VertIn {
     @location(0) pos: vec3<f32>,
@@ -64,7 +76,7 @@ fn vs_shadow(v: VertIn, inst: InstIn) -> ShadowOut {
     let wp = (m * vec4<f32>(v.pos, 1.0)).xyz;
     var out: ShadowOut;
     out.clip = g.light_view_proj * vec4<f32>(wp, 1.0);
-    out.uv = v.uv;
+    out.uv = vec2<f32>(v.uv.x, 1.0 - v.uv.y); // textures and UVs are v-up
     return out;
 }
 
@@ -96,7 +108,7 @@ fn vs_main(v: VertIn, inst: InstIn) -> VertOut {
     out.clip = g.view_proj * vec4<f32>(wp, 1.0);
     out.world_pos = wp;
     out.world_n = wn;
-    out.uv = v.uv;
+    out.uv = vec2<f32>(v.uv.x, 1.0 - v.uv.y); // textures and UVs are v-up
 
     let tj = inst.tint_phase.x;
     let shift = vec3<f32>(1.0 + tj * 0.16, 1.0 + tj * 0.07, 1.0 - tj * 0.10);
@@ -258,17 +270,7 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         albedo = tex * rel_tint;
         ao = orm.r;
         rough = orm.g;
-        // Two-sided foliage variation: cooler, slightly matte lighter underside (silvery-sage on pale olive leaves!)
-        if !is_front {
-            let is_olive_like = g.bark_base.r > 0.14 && g.bark_base.b > 0.11 && g.bark_base.g < 0.30;
-            if is_olive_like {
-                albedo = mix(albedo * vec3<f32>(0.92, 1.04, 0.96), vec3<f32>(0.42, 0.46, 0.40), 0.38);
-            } else {
-                albedo = albedo * vec3<f32>(0.88, 1.06, 0.94);
-            }
-            rough = clamp(rough + 0.20, 0.48, 0.95);
-        }
-        n = perturb_normal(n, in.world_pos, in.uv, map_n, 2.35);
+        n = perturb_normal(n, in.world_pos, in.uv, map_n, 1.0);
         sss_mask = textureSample(sss_tex, mat_smp, in.uv).r;
     } else if is_accent {
         // Dual-frequency procedural micro-grain + 3D organic bump normal (kills plastic/clay sheen on fungi/succulents/cacti!)
@@ -316,61 +318,244 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         albedo = tex * rel_tint;
         ao = orm.r;
         rough = orm.g;
-        let n_uv = perturb_normal(n, in.world_pos, in.uv, uv_mn, 2.25);
-        let n_tri = perturb_normal(n, in.world_pos, top_uv, tri_mn, 2.05);
+        let n_uv = perturb_normal(n, in.world_pos, in.uv, uv_mn, 1.0);
+        let n_tri = perturb_normal(n, in.world_pos, top_uv, tri_mn, 1.0);
         n = normalize(mix(n_uv, n_tri, tri_w));
     }
 
     let ndotl = max(dot(n, l), 0.0);
     let shadow = pcf_shadow(in.light_pos, ndotl, in.world_pos);
 
-    // Rich outdoor sunlight + cool sky fill + grounded bounce modulated by real cavity AO!
+    let kind = select(select(select(0, 2, is_accent), 1, is_foliage), 3, is_ground);
+    let sky_vis = select(crown_ambient(in.world_pos), 1.0, is_ground);
+    let lit = shade(albedo, n, v, ao, sky_vis, rough, sss_mask, shadow, kind);
+
+    if is_ground {
+        let g_fade = smoothstep(26.0, 62.0, length(in.world_pos.xz));
+        let srgb_g = pow(aces_tonemap(lit * 0.92), vec3<f32>(1.0 / 2.2));
+        return vec4<f32>(mix(srgb_g, vec3<f32>(0.50, 0.60, 0.72), g_fade), 1.0);
+    }
+    return vec4<f32>(finish(lit, in.world_pos), 1.0);
+}
+
+// kind: 0 = bark, 1 = foliage, 2 = accent, 3 = ground
+fn shade(albedo: vec3<f32>, n: vec3<f32>, v: vec3<f32>, ao: f32, sky_vis: f32, rough: f32, sss_mask: f32, shadow: f32, kind: i32) -> vec3<f32> {
+    let l = normalize(g.sun_dir.xyz);
+    let ndotl = max(dot(n, l), 0.0);
     let sun_col = vec3<f32>(1.0, 0.93, 0.80) * g.sun_dir.w;
     let sky_amb = vec3<f32>(0.21, 0.29, 0.42);
     let gnd_amb = vec3<f32>(0.09, 0.09, 0.07);
-    let occ_term = (0.36 + 0.64 * clamp(in.occ, 0.18, 1.0)) * (0.35 + 0.65 * ao);
-    let hemi = mix(gnd_amb, sky_amb, n.y * 0.5 + 0.5) * occ_term;
+    let hemi = mix(gnd_amb, sky_amb, n.y * 0.5 + 0.5) * sky_vis * ao;
 
-    // GGX-inspired specular + soft grazing fuzz/sheen for velvety leaves & dusty succulents
     let h = normalize(l + v);
-    let spec_pow = mix(96.0, 5.0, rough * rough);
     let ndotv = max(dot(n, v), 0.0);
+    let spec_pow = mix(96.0, 5.0, rough * rough);
     let fresnel = 0.03 + 0.97 * pow(1.0 - ndotv, 5.0);
     let spec = pow(max(dot(n, h), 0.0), spec_pow) * (0.26 + 0.46 * fresnel) * (1.0 - rough * 0.78);
-    let sheen = select(0.0, pow(1.0 - ndotv, 3.0) * 0.06, is_foliage || is_accent);
-
-    let spec_weight = select(0.30, mix(0.24, 0.06, clamp((rough - 0.24) / 0.45, 0.0, 1.0)), is_foliage);
-    // Micro-cavity self-shadowing inside deep bark chasms keeps deep fissures crisp dark even in direct sun!
-    let direct_ao = select(0.24 + 0.76 * ao, 0.70 + 0.30 * ao, is_foliage || is_ground || is_accent);
+    let is_fol = kind == 1;
+    let sheen = select(0.0, pow(1.0 - ndotv, 3.0) * 0.06, is_fol || kind == 2);
+    let spec_weight = select(0.30, mix(0.24, 0.06, clamp((rough - 0.24) / 0.45, 0.0, 1.0)), is_fol);
+    let direct_ao = select(0.70 + 0.30 * ao, 0.24 + 0.76 * ao, kind == 0);
     var lit = albedo * (hemi + sun_col * ndotl * shadow * 0.92 * direct_ao)
         + sun_col * spec * shadow * spec_weight * direct_ao
-        + sky_amb * sheen * ao;
-
-    // Thickness-masked backlit Foliage Subsurface Scattering (SSS)
-    if is_foliage {
+        + sky_amb * sheen * ao * sky_vis;
+    if is_fol {
+        // Light through the blade carries the blade's own colour.
+        let through = albedo * vec3<f32>(1.9, 2.0, 0.9);
         let back = pow(clamp(dot(v, -l + n * 0.28), 0.0, 1.0), 2.8);
         let wrap = max(dot(-n, l) * 0.45 + 0.45, 0.0);
-        let sss = g.sss_color.xyz * sun_col * (back * 0.95 + wrap * 0.14) * sss_mask * (0.28 + 0.72 * shadow) * occ_term;
-        lit += sss * 0.95;
-    } else if is_accent && in.color.r > 0.72 && in.color.g > 0.52 && in.color.b < 0.24 {
-        // Warm golden translucent petal wrap-SSS for vibrant sunlit sunflowers!
-        let wrap = max(dot(n, l) * 0.5 + 0.5, 0.0);
-        lit += in.color * sun_col * (0.34 + 0.36 * wrap);
+        lit += through * sun_col * (back * 0.80 + wrap * 0.16) * sss_mask * (0.12 + 0.88 * shadow) * (0.5 + 0.5 * sky_vis);
     }
+    return lit;
+}
 
-    let cam_dist = length(in.world_pos - g.cam_pos.xyz);
-    let horiz_col = vec3<f32>(0.50, 0.60, 0.72);
-    if is_ground {
-        let g_fade = smoothstep(26.0, 62.0, length(in.world_pos.xz));
-        let mapped_g = aces_tonemap(lit * 0.92);
-        let srgb_g = pow(mapped_g, vec3<f32>(1.0 / 2.2));
-        return vec4<f32>(mix(srgb_g, horiz_col, g_fade), 1.0);
+fn finish(lit: vec3<f32>, wp: vec3<f32>) -> vec3<f32> {
+    // Fog keys off world scale, never off the representation being drawn.
+    let cam_dist = length(wp - g.cam_pos.xyz);
+    let fog = select(clamp(1.0 - exp(-max(cam_dist - 40.0, 0.0) * 0.008), 0.0, 0.35), 0.0, g.diag.w > 0.5);
+    let srgb = pow(aces_tonemap(lit * 0.92), vec3<f32>(1.0 / 2.2));
+    return mix(srgb, vec3<f32>(0.50, 0.60, 0.72), fog);
+}
+
+// ---------------------------------------------------------------------------------------------
+// Hemi-octahedral impostor. Bind group 1: albedo+coverage, object normal (rgb) + depth (a), ORM, SSS.
+// This is the reference for engine-side materials; see impostor.wgsl notes in the exported manifest.
+// ---------------------------------------------------------------------------------------------
+const IMP_GRID: f32 = 8.0;
+
+struct ImpOut {
+    @builtin(position) clip: vec4<f32>,
+    @location(0) wp: vec3<f32>,
+};
+
+struct ImpFrame { r: vec3<f32>, u: vec3<f32>, f: vec3<f32> };
+
+fn imp_frame(cell: vec2<f32>) -> ImpFrame {
+    let u = -1.0 + 2.0 * cell.x / (IMP_GRID - 1.0);
+    let v = 1.0 - 2.0 * cell.y / (IMP_GRID - 1.0);
+    let x = 0.5 * (u + v);
+    let z = 0.5 * (u - v);
+    let f = normalize(vec3<f32>(x, max(1.0 - abs(x) - abs(z), 0.0), z));
+    var r = vec3<f32>(1.0, 0.0, 0.0);
+    if f.y <= 0.999 {
+        r = normalize(cross(vec3<f32>(0.0, 1.0, 0.0), f));
     }
+    return ImpFrame(r, cross(f, r), f);
+}
 
-    let fog = clamp(1.0 - exp(-max(cam_dist - 40.0, 0.0) * 0.008), 0.0, 0.35);
-    let mapped = aces_tonemap(lit * 0.92);
-    let srgb = mix(pow(mapped, vec3<f32>(1.0 / 2.2)), horiz_col, fog);
-    return vec4<f32>(srgb, 1.0);
+fn imp_grid(dir: vec3<f32>) -> vec2<f32> {
+    let d = vec3<f32>(dir.x, max(dir.y, 0.0), dir.z);
+    let p = d.xz / max(abs(d.x) + abs(d.y) + abs(d.z), 1e-5);
+    let uv = vec2<f32>(p.x + p.y, p.x - p.y);
+    return clamp(vec2<f32>(uv.x * 0.5 + 0.5, 0.5 - uv.y * 0.5), vec2<f32>(0.0), vec2<f32>(1.0)) * (IMP_GRID - 1.0);
+}
+
+fn imp_corner(i: u32) -> vec2<f32> {
+    var q = array<vec2<f32>, 6>(
+        vec2<f32>(-1.0, -1.0), vec2<f32>(1.0, -1.0), vec2<f32>(1.0, 1.0),
+        vec2<f32>(-1.0, -1.0), vec2<f32>(1.0, 1.0), vec2<f32>(-1.0, 1.0),
+    );
+    return q[i];
+}
+
+@vertex
+fn vs_impostor(@builtin(vertex_index) i: u32) -> ImpOut {
+    let to_cam = g.cam_pos.xyz - g.imp.xyz;
+    let dist = length(to_cam);
+    let f = to_cam / max(dist, 1e-4);
+    let r = normalize(cross(select(vec3<f32>(0.0, 1.0, 0.0), vec3<f32>(0.0, 0.0, 1.0), abs(f.y) > 0.999), f));
+    let u = cross(f, r);
+    // Cover the bounding sphere's perspective silhouette.
+    let k = 1.0 / sqrt(max(1.0 - pow(g.imp.w / max(dist, 1e-4), 2.0), 0.3));
+    let q = imp_corner(i) * g.imp.w * k;
+    var out: ImpOut;
+    out.wp = g.imp.xyz + r * q.x + u * q.y;
+    out.clip = g.view_proj * vec4<f32>(out.wp, 1.0);
+    return out;
+}
+
+fn imp_uv(cell: vec2<f32>, q: vec2<f32>) -> vec2<f32> {
+    let c = clamp(q, vec2<f32>(0.01), vec2<f32>(0.99));
+    return (cell + vec2<f32>(c.x, 1.0 - c.y)) / IMP_GRID;
+}
+
+struct ImpHit { uv: vec2<f32>, p: vec3<f32>, inside: f32 };
+
+// Intersect the view ray with the cell's depth surface (two refinement steps).
+fn imp_hit(cell: vec2<f32>, ro: vec3<f32>, rd: vec3<f32>, lod: f32) -> ImpHit {
+    let fr = imp_frame(cell);
+    let rad = g.imp.w;
+    let dn = dot(rd, fr.f);
+    let den = select(min(dn, -0.15), max(dn, 0.15), dn > 0.0);
+    var h = 0.0;
+    var q = vec2<f32>(0.5);
+    var p = vec3<f32>(0.0);
+    for (var k = 0; k < 3; k++) {
+        p = ro + rd * ((h - dot(ro, fr.f)) / den);
+        q = vec2<f32>(dot(p, fr.r), dot(p, fr.u)) / rad * 0.5 + 0.5;
+        if k < 2 {
+            h = (textureSampleLevel(norm_tex, mat_smp, imp_uv(cell, q), max(lod, 2.0)).a * 2.0 - 1.0) * rad;
+        }
+    }
+    let ok = all(q >= vec2<f32>(0.0)) && all(q <= vec2<f32>(1.0));
+    return ImpHit(imp_uv(cell, q), p, select(0.0, 1.0, ok));
+}
+
+// The atlas already holds depth seen from (nearly) the sun's direction: use it as the shadow map.
+// Works for any crown shape and needs no extra pass, so LOD-swapped plants keep their light and dark sides.
+fn imp_shadow(p: vec3<f32>, l: vec3<f32>) -> f32 {
+    let cell = round(imp_grid(l));
+    let fr = imp_frame(cell);
+    let rad = g.imp.w;
+    let h = dot(p, fr.f);
+    let q0 = vec2<f32>(dot(p, fr.r), dot(p, fr.u)) / rad * 0.5 + 0.5;
+    var lit = 0.0;
+    for (var k = 0; k < 8; k++) {
+        let a = f32(k) * 2.3999632;
+        let q = q0 + vec2<f32>(cos(a), sin(a)) * sqrt((f32(k) + 0.5) / 8.0) * 0.012;
+        let uv = imp_uv(cell, q);
+        let cov = textureSampleLevel(mat_tex, mat_smp, uv, 0.0).a;
+        let d = (textureSampleLevel(norm_tex, mat_smp, uv, 0.0).a * 2.0 - 1.0) * rad;
+        // Soft depth test: foliage a little behind the lit surface still receives light through gaps.
+        lit += 1.0 - cov * smoothstep(0.02, 0.13, (d - h) / rad);
+    }
+    return lit / 8.0;
+}
+
+struct ImpFragOut {
+    @location(0) color: vec4<f32>,
+    @builtin(frag_depth) depth: f32,
+};
+
+@fragment
+fn fs_impostor(in: ImpOut) -> ImpFragOut {
+    let texels = f32(textureDimensions(mat_tex).x) / IMP_GRID;
+    let foot = max(length(dpdx(in.wp)), length(dpdy(in.wp)));
+    let lod = clamp(log2(max(foot * texels / (2.0 * g.imp.w), 1.0)), 0.0, 4.0);
+
+    let ro = g.cam_pos.xyz - g.imp.xyz;
+    let rd = normalize(in.wp - g.cam_pos.xyz);
+    let gp = imp_grid(normalize(ro));
+    let b = min(floor(gp), vec2<f32>(IMP_GRID - 2.0));
+    let fr = gp - b;
+    var cells = array<vec2<f32>, 3>(b, b + select(vec2<f32>(0.0, 1.0), vec2<f32>(1.0, 0.0), fr.x > fr.y), b + 1.0);
+    var ws = array<f32, 3>(min(1.0 - fr.x, 1.0 - fr.y), abs(fr.x - fr.y), min(fr.x, fr.y));
+
+    var alpha = 0.0;
+    var col = vec3<f32>(0.0);
+    var nrm = vec3<f32>(0.0);
+    var orm = vec3<f32>(0.0);
+    var sss = 0.0;
+    var pos = vec3<f32>(0.0);
+    for (var i = 0; i < 3; i++) {
+        let hit = imp_hit(cells[i], ro, rd, lod);
+        let c = textureSampleLevel(mat_tex, mat_smp, hit.uv, lod);
+        let w = ws[i] * c.a * hit.inside;
+        alpha += w;
+        col += c.rgb * w;
+        nrm += (textureSampleLevel(norm_tex, mat_smp, hit.uv, lod).xyz * 2.0 - 1.0) * w;
+        orm += textureSampleLevel(orm_tex, mat_smp, hit.uv, lod).rgb * w;
+        sss += textureSampleLevel(sss_tex, mat_smp, hit.uv, lod).r * w;
+        pos += hit.p * w;
+    }
+    if alpha < 0.45 {
+        discard;
+    }
+    let k = 1.0 / alpha;
+    let wp = pos * k + g.imp.xyz;
+    let v = -rd;
+    var n = normalize(nrm * k + vec3<f32>(0.0, 1e-4, 0.0));
+    let sky_vis = crown_ambient(wp);
+    let ao = clamp(orm.r * k / sky_vis, 0.0, 1.0);
+    let mask = sss * k;
+    let shadow = imp_shadow(wp - g.imp.xyz, normalize(g.sun_dir.xyz));
+    let lit = shade(col * k, n, v, ao, sky_vis, orm.g * k, mask, shadow, select(0, 1, mask > 0.25));
+    let clip = g.view_proj * vec4<f32>(wp, 1.0);
+    return ImpFragOut(vec4<f32>(finish(lit, wp), 1.0), clamp(clip.z / clip.w, 0.0, 1.0));
+}
+
+// Shadow casting: one sun-facing quad showing the nearest baked view.
+struct ImpShadowOut {
+    @builtin(position) clip: vec4<f32>,
+    @location(0) uv: vec2<f32>,
+};
+
+@vertex
+fn vs_impostor_shadow(@builtin(vertex_index) i: u32) -> ImpShadowOut {
+    let cell = round(imp_grid(normalize(g.sun_dir.xyz)));
+    let fr = imp_frame(cell);
+    let q = imp_corner(i);
+    var out: ImpShadowOut;
+    out.clip = g.light_view_proj * vec4<f32>(g.imp.xyz + (fr.r * q.x + fr.u * q.y) * g.imp.w, 1.0);
+    out.uv = imp_uv(cell, q * 0.5 + 0.5);
+    return out;
+}
+
+@fragment
+fn fs_impostor_shadow(in: ImpShadowOut) {
+    if textureSample(mat_tex, mat_smp, in.uv).a < 0.45 {
+        discard;
+    }
 }
 
 struct SkyOut {

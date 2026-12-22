@@ -206,8 +206,15 @@ pub struct BuildTimingsMs {
     pub bark_mesh: f32,
     pub prototypes: f32,
     pub textures: f32,
+    /// Sum of the stages above: growing and meshing the instanced plant.
     pub total: f32,
+    /// LOD chain, card atlas and impostor bake. Not part of `total`.
+    pub lods: f32,
 }
+
+/// Largest fraction of the viewport height at which LOD0, LOD1, LOD2, LOD3 and the impostor should be used.
+/// `sylva lodcheck` measures every representation at exactly these sizes.
+pub const LOD_SCREEN_SIZES: [f32; 5] = [1.0, 0.5, 0.25, 0.12, 0.06];
 
 /// One triangle-budget-solved discrete LOD mesh (`LOD0`..`LOD3`).
 #[derive(Clone, Debug)]
@@ -216,6 +223,77 @@ pub struct LodLevel {
     pub target_tris: usize,
     pub occ_threshold: f32,
     pub mesh: MeshData,
+}
+
+/// Ellipsoidal canopy model shared by every representation (instances, cards, impostor).
+///
+/// One smooth function of position gives canopy sky-visibility and sun transmittance, so lighting does
+/// not jump when a plant changes LOD and an impostor can shadow itself without a shadow map.
+#[derive(Clone, Copy, Debug, Default, serde::Serialize, serde::Deserialize)]
+pub struct CrownField {
+    pub center: [f32; 3],
+    pub half: [f32; 3],
+    /// Beer-Lambert extinction inside the crown, per metre.
+    pub extinction: f32,
+}
+
+impl CrownField {
+    /// Fit to the organ cloud; `None` for plants without an instanced canopy.
+    pub fn measure(asset: &GeneratedAsset) -> Option<Self> {
+        let org = &asset.graph.organs;
+        if org.len() < 32 {
+            return None;
+        }
+        let axis = |f: fn(&Vec3) -> f32| {
+            let mut v: Vec<f32> = org.position.iter().map(f).collect();
+            v.sort_unstable_by(f32::total_cmp);
+            let k = v.len() / 40;
+            (v[k], v[v.len() - 1 - k])
+        };
+        let (x, y, z) = (axis(|p| p.x), axis(|p| p.y), axis(|p| p.z));
+        let mean_scale = org.scale.iter().map(|s| s.y).sum::<f32>() / org.len() as f32;
+        let reach = asset
+            .prototypes
+            .iter()
+            .map(|p| {
+                let (lo, hi) = p.foliage.bounds();
+                (hi - lo).length()
+            })
+            .sum::<f32>()
+            / asset.prototypes.len().max(1) as f32
+            * mean_scale
+            * 0.35;
+        let lo = Vec3::new(x.0, y.0, z.0) - Vec3::splat(reach);
+        let hi = Vec3::new(x.1, y.1, z.1) + Vec3::splat(reach);
+        let half = ((hi - lo) * 0.5).max(Vec3::splat(0.05));
+        let area: Vec<f32> = asset
+            .prototypes
+            .iter()
+            .map(|p| {
+                let m = &p.foliage;
+                m.indices
+                    .chunks_exact(3)
+                    .map(|t| {
+                        let q = [0, 1, 2].map(|k| m.positions[t[k] as usize]);
+                        (q[1] - q[0]).cross(q[2] - q[0]).length() * 0.5
+                    })
+                    .sum()
+            })
+            .collect();
+        let total: f32 = (0..org.len())
+            .map(|i| area.get(org.proto_id[i].0 as usize).copied().unwrap_or(0.0) * org.scale[i].x * org.scale[i].y)
+            .sum();
+        let volume = 4.0 / 3.0 * std::f32::consts::PI * half.x * half.y * half.z;
+        // Mean projection 0.5 x clumping 0.5: leaves overlap their neighbours on the same twig.
+        let extinction = (total * 0.25 / volume).clamp(0.05, 2.5);
+        Some(Self { center: ((lo + hi) * 0.5).to_array(), half: half.to_array(), extinction })
+    }
+
+    /// Sky visibility at `p`: 1 outside the crown, falling towards its core.
+    pub fn ambient(&self, p: Vec3) -> f32 {
+        let r = ((p - Vec3::from_array(self.center)) / Vec3::from_array(self.half)).length().min(1.0);
+        0.38 + 0.62 * r * r
+    }
 }
 
 /// Metadata describing a baked impostor atlas so external engines can relight & project it accurately.
@@ -228,9 +306,17 @@ pub struct ImpostorMeta {
     pub radius_m: f32,
     pub height_m: f32,
     pub center_y_m: f32,
+    /// Centre of the impostor's bounding sphere in object space.
+    #[serde(default)]
+    pub center_m: [f32; 3],
     pub bounds_min_y_m: f32,
     pub half_extent_m: f32,
     pub cell_pad_fraction: f32,
+    #[serde(default)]
+    pub alpha_cutoff: f32,
+    /// Crown model for analytic self-shadowing (all zero for plants without a canopy).
+    #[serde(default)]
+    pub crown: CrownField,
     pub normal_space: String,
     pub albedo_lighting: String,
     pub octahedral_mapping: String,
@@ -259,6 +345,8 @@ pub struct LodSet {
     pub lod_card_albedo: Option<ImageBuf>,
     pub lod_card_normal: Option<ImageBuf>,
     pub lod_card_orm: Option<ImageBuf>,
+    /// Light transmission mask of the card atlas (0 on wood, blade thickness on leaves).
+    pub lod_card_sss: Option<ImageBuf>,
     pub uses_alpha_cards: bool,
 }
 

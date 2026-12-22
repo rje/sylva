@@ -2,7 +2,7 @@
 //! and Scots Pine (tall bare reddish bole + flat-topped umbrella crown).
 
 use crate::ortho_basis;
-use glam::{Quat, Vec3};
+use glam::Vec3;
 use sylva_core::{
     BoneId, BranchId, BranchRole, ConiferParams, LineageId, PlantGraph, ProtoId, Season,
     SpeciesRecipe,
@@ -44,7 +44,9 @@ pub fn grow_conifer(recipe: &SpeciesRecipe, seed: u64, age: f32, _season: Season
     for s in 0..trunk_segs {
         let t = s as f32 / (trunk_segs - 1) as f32;
         tpts.push(cur);
-        trads.push(g.trunk_radius * (1.0 - t * 0.90).max(0.012));
+        // Taper the leader to a shoot instead of a blunt post.
+        let tip = 1.0 - ((t - 0.80) / 0.20).clamp(0.0, 1.0) * 0.85;
+        trads.push((g.trunk_radius * (1.0 - t * 0.90) * tip).max(0.008));
         tups.push(Vec3::Z);
         let wobble_amp = if is_umbrella_trunk && t > 0.25 {
             g.gnarl * (0.20 + 0.24 * (t - 0.25) / 0.75)
@@ -174,7 +176,11 @@ pub fn grow_conifer(recipe: &SpeciesRecipe, seed: u64, age: f32, _season: Season
             let mut brng = blin.rng(5);
             // Tighter vertical whorl grouping for Norway Spruce tiered layers (clear dark shadow gaps between tiers!)
             let t_jit = if !is_umbrella && !is_cypress { 0.004 } else { 0.010 };
-            let actual_t = (trunk_t + brng.range(-t_jit, t_jit)).clamp(bare_top, 0.99);
+            // Spruce also carries shorter branches between its whorls; without them the crown is a stack of plates.
+            let between = !is_umbrella && !is_cypress && bi > 0 && brng.chance(0.42);
+            let spread = if between { (top_t - bare_top) / tiers as f32 * brng.range(0.25, 0.75) } else { 0.0 };
+            let blen = if between { blen * brng.range(0.58, 0.88) } else { blen };
+            let actual_t = (trunk_t + spread + brng.range(-t_jit, t_jit)).clamp(bare_top, 0.99);
             let (p0_b, _, pr_b) = graph.branches.sample(trunk_id, actual_t);
 
             // Launch outward horizontally before parabolic droop (or clean outward exit -> Tuscan flame ascent for cypress!)
@@ -396,7 +402,8 @@ pub fn populate_conifer_organs(
     for i in 0..bcount {
         let bid = BranchId(i as u32);
         let order = graph.branches.order[i];
-        if graph.branches.dead[i] || order == 0 || graph.branches.role[i] == BranchRole::Root {
+        let is_leader = i == 0 && !is_umbrella;
+        if graph.branches.dead[i] || (order == 0 && !is_leader) || graph.branches.role[i] == BranchRole::Root {
             continue;
         }
         let lin = graph.branches.lineage[i];
@@ -405,7 +412,10 @@ pub fn populate_conifer_organs(
 
         // Scots pine concentrates lush sprays on outer terminal pads (leaving inner red limbs clean!);
         // spruce arranges dense layered sweeps along outer whorls
-        let (t_start, count) = if order == 1 {
+        let (t_start, count) = if is_leader {
+            // Clothe the top of the leader so the crown ends in a living spire.
+            (0.90, 14)
+        } else if order == 1 {
             if is_umbrella {
                 (0.76f32, ((3.2 * density).round() as usize).max(2))
             } else {
@@ -420,16 +430,26 @@ pub fn populate_conifer_organs(
                 .clamp(0.08, 1.0);
             let (pos, tan, _) = graph.branches.sample(bid, t);
 
-            let aim = if is_umbrella {
+            let aim = if is_leader {
+                let a = s as f32 * 2.399_963;
+                let k = 0.9 * (1.0 - s as f32 / count as f32);
+                (Vec3::Y + Vec3::new(a.cos(), 0.0, a.sin()) * k).normalize()
+            } else if is_umbrella {
                 (tan * 0.52 + Vec3::Y * 0.58 + rng.unit_vec3() * 0.25).normalize()
             } else {
                 (tan * 0.78 - Vec3::Y * 0.18 + Vec3::Y * (0.28 * t) + rng.unit_vec3() * 0.18).normalize()
             };
-            let rot_align = Quat::from_rotation_arc(Vec3::Y, aim);
-            let roll = Quat::from_axis_angle(aim, rng.range(-0.9, 0.9));
-            let orient = roll * rot_align;
+            let outward = Vec3::new(pos.x, 0.0, pos.z).normalize_or_zero();
+            let orient = crate::orient_twig(aim, outward, rng.range(-0.35, 0.35));
 
-            let sc = twig_scale * rng.range(0.80, 1.24) * (0.78 + 0.30 * light);
+            let sc = twig_scale * rng.range(0.80, 1.24) * (0.78 + 0.30 * light) 
+                * if is_umbrella {
+                    1.0
+                } else {
+                    // Shorter shoots towards the apex: the crown narrows to a spire instead of a brush.
+                    let h = (pos.y / graph.branches.points(BranchId(0)).last().map_or(1.0, |p| p.y.max(0.1))).clamp(0.0, 1.0);
+                    1.0 - 0.62 * ((h - 0.62) / 0.38).clamp(0.0, 1.0)
+                };
             let scale = Vec3::new(sc, sc * rng.range(0.92, 1.15), sc);
 
             let bucket = ((light * (proto_count - 1) as f32) + rng.range(-2.5, 2.5))

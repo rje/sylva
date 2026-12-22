@@ -9,7 +9,7 @@ use sylva_growth::grow_plant;
 use sylva_mesh::{mesh_plant, MeshOptions};
 use sylva_render::{
     render_contact_sheet, render_diagnostic_sheet, render_ecosystem_gallery, render_lod_strip,
-    render_season_strip, render_seed_strip, SylvaRenderer,
+    render_season_strip, render_seed_strip, check_lods, SylvaRenderer,
 };
 use sylva_species::{load_all_builtin, load_builtin, load_from_path_or_id, GALLERY_SPECIES};
 use sylva_usd::{export_asset_with_options, ExportOptions};
@@ -111,8 +111,23 @@ enum Cmd {
     },
     /// Benchmark release build + USD export latency & assert bit-identical thread determinism.
     Bench {
+        /// Species to run (default: all).
+        species: Vec<String>,
         #[arg(long)]
         export: bool,
+        /// Leave out the LOD and impostor bake, to time plant generation alone.
+        #[arg(long)]
+        no_lods: bool,
+    },
+    /// Measure every LOD and the impostor against the instanced source at real on-screen switch sizes.
+    Lodcheck {
+        /// Species IDs or recipe paths (default: every built-in recipe).
+        species: Vec<String>,
+        #[arg(long, default_value_t = 1024)]
+        tex_res: u32,
+        /// Exit with an error when any representation is out of tolerance.
+        #[arg(long)]
+        strict: bool,
     },
     /// List built-in species recipe IDs.
     ListSpecies {
@@ -141,15 +156,49 @@ fn parse_target(s: &str) -> Result<TargetProfile> {
 }
 
 fn generate_hero(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, tex_res: u32) -> GeneratedAsset {
+    generate_with(recipe, seed, age, season, MeshOptions::hero_with_tex(tex_res))
+}
+
+fn generate_with(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, opts: MeshOptions) -> GeneratedAsset {
     let t0 = Instant::now();
+    let recipe = &recipe.individual(seed);
     let graph = grow_plant(recipe, seed, age, season);
     let growth_ms = t0.elapsed().as_secs_f32() * 1000.0;
-    mesh_plant(graph, recipe, season, MeshOptions::hero_with_tex(tex_res), growth_ms)
+    mesh_plant(graph, recipe, season, opts, growth_ms)
 }
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
+        Cmd::Lodcheck { species, tex_res, strict } => {
+            let recipes = if species.is_empty() {
+                load_all_builtin()?
+            } else {
+                species.iter().map(|s| load_from_path_or_id(s)).collect::<Result<Vec<_>, _>>()?
+            };
+            let renderer = SylvaRenderer::new_headless()?;
+            println!(
+                "{:<20} {:<9} {:>8} {:>5} {:>9} {:>6} {:>7} {:>6}",
+                "species", "lod", "tris", "px", "coverage", "IoU", "colour", "luma"
+            );
+            let (mut failed, mut total) = (0, 0);
+            for r in &recipes {
+                let asset = generate_hero(r, r.default_seed, r.age, r.season, tex_res);
+                for l in check_lods(&renderer, &asset)? {
+                    total += 1;
+                    failed += usize::from(!l.passes());
+                    println!(
+                        "{:<20} {:<9} {:>8} {:>5} {:>9.3} {:>6.3} {:>7.1} {:>6.2}{}",
+                        r.id, l.name, l.triangles, l.pixels, l.coverage, l.iou, l.color_delta, l.luma,
+                        if l.passes() { "" } else { "  <- out of tolerance" }
+                    );
+                }
+            }
+            println!("{}/{} within tolerance (coverage 0.88-1.12, luma 0.90-1.10, colour < 12)", total - failed, total);
+            if strict && failed > 0 {
+                anyhow::bail!("{failed} representation(s) out of tolerance");
+            }
+        }
         Cmd::ListSpecies { family, json } => {
             let mut recipes = load_all_builtin()?;
             recipes.sort_by(|a, b| a.family.cmp(&b.family).then_with(|| a.id.cmp(&b.id)));
@@ -408,14 +457,22 @@ fn main() -> Result<()> {
                 anyhow::bail!("Provide --species <id>, --all, --diag <id>, --lods <id>, --seasons <id>, --seeds <id>, or --gallery");
             }
         }
-        Cmd::Bench { export } => {
+        Cmd::Bench { species, export, no_lods } => {
+            let generate = |r: &SpeciesRecipe| {
+                let opts = MeshOptions::hero_with_tex(512);
+                generate_with(r, r.default_seed, r.age, r.season, if no_lods { opts.without_lods() } else { opts })
+            };
             println!("=== Sylva Benchmark Suite (cached 512px preview textures) ===");
-            let recipes = load_all_builtin()?;
+            let recipes = if species.is_empty() {
+                load_all_builtin()?
+            } else {
+                species.iter().map(|s| load_from_path_or_id(s)).collect::<Result<Vec<_>, _>>()?
+            };
             let mut all_ok = true;
             for r in &recipes {
                 // Warmup (primes texture cache so bench measures pure geometry + assembly speed!)
-                let _ = generate_hero(r, r.default_seed, r.age, r.season, 512);
-                let a = generate_hero(r, r.default_seed, r.age, r.season, 512);
+                let _ = generate(r);
+                let a = generate(r);
                 let usd_ms = if export {
                     let tmp = std::env::temp_dir().join(format!("sylva_bench_{}", r.id));
                     let _ = std::fs::remove_dir_all(&tmp);
@@ -438,7 +495,7 @@ fn main() -> Result<()> {
                     0.0
                 };
                 let single_pool = rayon::ThreadPoolBuilder::new().num_threads(1).build()?;
-                let a_single = single_pool.install(|| generate_hero(r, r.default_seed, r.age, r.season, 512));
+                let a_single = single_pool.install(|| generate(r));
                 let eq_mesh = |m: &sylva_core::MeshData, n: &sylva_core::MeshData| -> bool {
                     m.positions.len() == n.positions.len()
                         && m.normals.len() == n.normals.len()
@@ -491,14 +548,29 @@ fn main() -> Result<()> {
                             && eq_mesh(&p.foliage, &q.foliage)
                             && eq_mesh(&p.accent, &q.accent)
                     })
-                    && org_det_ok;
+                    && org_det_ok
+                    && match (&a.lods, &a_single.lods) {
+                        (Some(p), Some(q)) => {
+                            let img = |x: &Option<sylva_core::ImageBuf>, y: &Option<sylva_core::ImageBuf>| {
+                                x.as_ref().map(|i| &i.data) == y.as_ref().map(|i| &i.data)
+                            };
+                            p.levels.len() == q.levels.len()
+                                && p.levels.iter().zip(&q.levels).all(|(x, y)| eq_mesh(&x.mesh, &y.mesh))
+                                && img(&p.impostor_atlas, &q.impostor_atlas)
+                                && img(&p.impostor_depth, &q.impostor_depth)
+                                && img(&p.impostor_normal_os, &q.impostor_normal_os)
+                                && img(&p.lod_card_albedo, &q.lod_card_albedo)
+                        }
+                        (None, None) => true,
+                        _ => false,
+                    };
                 let budget_ms = sylva_core::budget_ms_for_family(&r.family);
                 let budget_ok = a.timings.total <= budget_ms;
                 if !det_ok || !budget_ok {
                     all_ok = false;
                 }
                 println!(
-                    "{:<20} | gen={:6.2}ms/{:2.0}ms {} (grow {:5.2} bark {:5.2} proto {:5.2} tex {:5.2}) | usd={:6.2}ms | eff={:5.2}M | uniq={:4}K | bones={:2} | inst={:4} | det={}",
+                    "{:<20} | gen={:6.2}ms/{:2.0}ms {} (grow {:5.2} bark {:5.2} proto {:5.2} tex {:5.2}) | lods={:6.1}ms | usd={:6.2}ms | eff={:5.2}M | uniq={:4}K | bones={:2} | inst={:4} | det={}",
                     r.id,
                     a.timings.total,
                     budget_ms,
@@ -507,6 +579,7 @@ fn main() -> Result<()> {
                     a.timings.bark_mesh,
                     a.timings.prototypes,
                     a.timings.textures,
+                    a.timings.lods,
                     usd_ms,
                     a.effective_triangles() as f32 / 1_000_000.0,
                     (a.unique_triangles() + 500) / 1000,
@@ -521,4 +594,43 @@ fn main() -> Result<()> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Engines light two-sided leaves by winding, so winding and normals have to agree.
+    #[test]
+    fn winding_agrees_with_normals() {
+        let mut bad = Vec::new();
+        for r in load_all_builtin().unwrap() {
+            let g = grow_plant(&r, r.default_seed, r.age, r.season);
+            let a = mesh_plant(g, &r, r.season, MeshOptions::hero_with_tex(64).without_lods(), 0.0);
+            let mut check = |name: &str, m: &sylva_core::MeshData| {
+                let wrong = m
+                    .indices
+                    .chunks_exact(3)
+                    .filter(|t| {
+                        let [a, b, c] = [t[0], t[1], t[2]].map(|i| m.positions[i as usize]);
+                        let n: glam::Vec3 = t.iter().map(|&i| m.normals[i as usize]).sum();
+                        (b - a).cross(c - a).normalize_or_zero().dot(n.normalize_or_zero()) < -0.2
+                    })
+                    .count();
+                let total = m.indices.len() / 3;
+                if wrong * 100 > total {
+                    bad.push(format!("{} {name}: {wrong}/{total}", r.id));
+                }
+            };
+            check("bark", &a.skeleton_mesh);
+            for (kind, f) in [("wood", 0), ("foliage", 1), ("accent", 2)] {
+                let mut all = sylva_core::MeshData::default();
+                for p in &a.prototypes {
+                    all.append([&p.wood, &p.foliage, &p.accent][f]);
+                }
+                check(kind, &all);
+            }
+        }
+        assert!(bad.is_empty(), "winding contradicts normals:\n{}", bad.join("\n"));
+    }
 }

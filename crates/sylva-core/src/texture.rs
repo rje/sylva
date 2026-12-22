@@ -138,6 +138,33 @@ impl ImageBuf {
         }
         chain
     }
+
+    /// Mip chain whose alpha is rescaled per level so alpha-tested coverage at `cutoff` stays constant.
+    /// Plain box mips make cutout foliage dissolve with distance.
+    pub fn generate_mip_chain_cutout(&self, cutoff: f32) -> Vec<ImageBuf> {
+        let mut chain = self.generate_mip_chain();
+        let cut = (cutoff * 255.0).ceil() as u8;
+        let covered = self.data.chunks_exact(4).filter(|p| p[3] >= cut).count();
+        let target = covered as f32 / (self.data.len() / 4).max(1) as f32;
+        if target <= 0.0 || target >= 1.0 {
+            return chain;
+        }
+        for m in chain.iter_mut().skip(1) {
+            let n = m.data.len() / 4;
+            let mut a: Vec<u8> = m.data.chunks_exact(4).map(|p| p[3]).collect();
+            a.sort_unstable_by(|x, y| y.cmp(x));
+            let t = a[((target * n as f32).round() as usize).clamp(1, n) - 1].max(1) as f32;
+            let k = cut as f32 / t;
+            for p in m.data.chunks_exact_mut(4) {
+                p[3] = (p[3] as f32 * k).round().min(255.0) as u8;
+            }
+        }
+        chain
+    }
+
+    pub fn has_cutout(&self) -> bool {
+        self.data.chunks_exact(4).any(|p| p[3] < 250)
+    }
 }
 
 #[derive(Clone, Debug)]

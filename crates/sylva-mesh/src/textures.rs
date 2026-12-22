@@ -13,7 +13,7 @@
 //! - `leaf_orm.png` (linear packed: R = AO, G = Cuticle Roughness, B = Metallic=0)
 //! - `leaf_sss.png` (linear inverse-thickness transmission mask for Two-Sided Foliage SSS)
 
-use crate::noise::{grad_fbm2_tile, grad_ridged2_tile, worley2_ext_tile};
+use crate::noise::{grad_fbm2_tile, grad_ridged2_tile, hash3, worley2_ext_tile};
 use rayon::prelude::*;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
@@ -50,6 +50,11 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
         c.to_bits().hash(&mut h);
     }
     for c in recipe.foliage.summer_color {
+        c.to_bits().hash(&mut h);
+    }
+    (recipe.solver as u8).hash(&mut h);
+    let f = &recipe.foliage;
+    for c in recipe.bark.upper_color.iter().chain(&f.spring_color).chain(&f.autumn_color).chain(&f.sss_color) {
         c.to_bits().hash(&mut h);
     }
     recipe.bark.roughness.to_bits().hash(&mut h);
@@ -105,6 +110,49 @@ fn linear_to_srgb(c: f32) -> f32 {
     }
 }
 
+struct Flake {
+    /// Stack height 0..1 of the topmost flake here.
+    height: f32,
+    /// 1 on the flake's edge.
+    rim: f32,
+    id: f32,
+}
+
+/// Overlapping bark flakes, tileable: every flake has its own stacking order and a ragged outline, and the
+/// topmost one wins. Neighbouring flakes therefore meet in one-sided steps, unlike cell-border patterns.
+fn flakes(u: f32, v: f32, nu: i32, nv: i32, seed: u32) -> Flake {
+    let (x, y) = (u.rem_euclid(1.0) * nu as f32, v.rem_euclid(1.0) * nv as f32);
+    let ragged = grad_fbm2_tile(u.rem_euclid(1.0), v.rem_euclid(1.0), nu * 2, nv * 2, 3, seed + 5) - 0.5;
+    let (cx, cy) = (x.floor() as i32, y.floor() as i32);
+    let mut best = Flake { height: 0.0, rim: 1.0, id: 0.5 };
+    let mut top = -1.0f32;
+    for oy in -1..=1 {
+        for ox in -1..=1 {
+            let (gx, gy) = (cx + ox, cy + oy);
+            let (kx, ky) = (gx.rem_euclid(nu), gy.rem_euclid(nv));
+            let r = |k: i32| hash3(kx, ky, k, seed);
+            let order = r(1);
+            if order <= top {
+                continue;
+            }
+            let dx = (x - gx as f32 - 0.5 - (r(2) - 0.5) * 0.6) / (0.58 + 0.30 * r(3));
+            let dy = (y - gy as f32 - 0.5 - (r(4) - 0.5) * 0.6) / (0.58 + 0.30 * r(5));
+            // Between an ellipse and a box, so flakes have corners without being bricks.
+            let d = (dx.abs().powf(2.6) + dy.abs().powf(2.6)).powf(1.0 / 2.6) + ragged * 0.75;
+            if d < 1.0 {
+                top = order;
+                let lift = 0.5 - 0.5 * dy.clamp(-1.0, 1.0);
+                best = Flake {
+                    height: (0.16 + 0.58 * order + 0.24 * lift) * (1.0 - 0.25 * smoothstep(0.86, 1.0, d)),
+                    rim: smoothstep(0.80, 1.0, d),
+                    id: r(6),
+                };
+            }
+        }
+    }
+    best
+}
+
 /// 3-pass Substance Designer-style seamless procedural bark synthesis:
 /// - Pass 1: Multi-scale domain-warped rhytidome height + `plate_id` + `fissure` + `fiber` + `moss`/`lichen`
 /// - Pass 2: Resolution-independent multi-radius Sobel normals + curvature + 8-direction horizon crevice AO
@@ -131,7 +179,8 @@ fn bake_bark_set(
                     pid_row: &mut [f32],
                     fis_row: &mut [f32],
                     fib_row: &mut [f32]| {
-        let v = y as f32 / w as f32;
+        // Textures ship v-up (OpenUSD `st`): the bottom image row is v = 0.
+        let v = 1.0 - (y as f32 + 0.5) / w as f32;
         for x in 0..w {
             let u = x as f32 / w as f32;
 
@@ -178,7 +227,7 @@ fn bake_bark_set(
                     let u_a = (u + drift_u * 0.65 + chip_u * 0.48).rem_euclid(1.0);
                     let v_a = (v + chip_v * 0.32).rem_euclid(1.0);
                     let u_b = (u - drift_u * 0.48 + chip_u * 0.36).rem_euclid(1.0);
-                    let v_b = (v + u * 0.25 - chip_v * 0.28).rem_euclid(1.0);
+                    let v_b = (v - chip_v * 0.28).rem_euclid(1.0);
 
                     let (w1a, wf2a, id_a) = worley2_ext_tile(u_a, v_a, 14, 3, seed + 11);
                     let (w1b, wf2b, id_b) = worley2_ext_tile(u_b + 0.23, v_b + 0.37, 24, 5, seed + 47);
@@ -205,60 +254,34 @@ fn bake_bark_set(
                     (h_val, slab_var, fis_out, fiber * 0.64 + cork_grain * 0.36)
                 }
                 BarkStyle::ScotsPinePlated => {
-                    // Authentic Pinus sylvestris: flat-topped blocky interlocking armored Worley plates
-                    // separated by crisp flaking cracks (ZERO blurry chocolate clouds!)
-                    let u_a = (u + drift_u * 0.55 + chip_u * 0.65).rem_euclid(1.0);
-                    let v_a = (v + chip_v * 0.58).rem_euclid(1.0);
-                    let u_b = (u - drift_u * 0.42 + chip_u * 0.52).rem_euclid(1.0);
-                    let v_b = (v + u * 0.35 - chip_v * 0.52).rem_euclid(1.0);
-
-                    let (w1a, w2a, id_a) = worley2_ext_tile(u_a, v_a, 10, 3, seed + 13);
-                    let (w1b, w2b, id_b) = worley2_ext_tile(u_b + 0.29, v_b + 0.47, 18, 5, seed + 41);
-                    let edge_a = smoothstep(0.0, 0.16, w2a - w1a);
-                    let edge_b = smoothstep(0.0, 0.14, w2b - w1b);
-                    let plate_m = (edge_a * 0.68 + edge_b * 0.32).clamp(0.0, 1.0);
-                    let fis_v = (1.0 - plate_m).powf(0.92).clamp(0.0, 1.0);
-
-                    let c_sub = grad_ridged2_tile(u_a + 0.17, v_a + 0.23, 44, 14, 2, seed + 73);
-                    let strata = grad_fbm2_tile(u_a, v_a, 32, 34, 3, seed + 97);
-                    let flake_step = smoothstep(0.56, 0.84, c_sub) * plate_m * 0.22;
-                    let slope_band = 4.0 * plate_m * (1.0 - plate_m);
-                    let edge_chip = slope_band * (1.0 - chip_h) * 0.20;
-                    let terrace = 0.46 + 0.46 * (id_a * 0.60 + id_b * 0.40) + 0.14 * strata;
-                    let flat_top = plate_m.powf(0.40);
-                    let h_val = ((flat_top * terrace - flake_step - edge_chip).max(0.0) * 0.74
-                        + strata * 0.10 * plate_m
-                        + fiber * 0.10
-                        + micro * 0.06)
-                        .clamp(0.0, 1.0);
-                    let fis_out = (fis_v * 1.12 + flake_step * 0.80).clamp(0.0, 1.0);
-                    (h_val, terrace.clamp(0.25, 1.0), fis_out, fiber * 0.50 + strata * 0.50)
+                    // Long plates parted by deep wandering furrows; each plate is a stack of thin flakes.
+                    let wu = u + drift_u * 1.6 + chip_u;
+                    let wv = v + chip_v;
+                    let net = grad_fbm2_tile(wu, wv, 10, 2, 3, seed + 13);
+                    let net2 = grad_fbm2_tile(wu + 0.31, wv + 0.17, 16, 7, 3, seed + 41);
+                    let gap = (net - 0.5).abs() * 2.0;
+                    let gap2 = (net2 - 0.5).abs() * 2.0;
+                    let furrow = (1.0 - smoothstep(0.015, 0.11, gap)) * (0.55 + 0.45 * chip_h);
+                    let minor = (1.0 - smoothstep(0.0, 0.05, gap2)) * 0.6;
+                    let cut = furrow.max(minor);
+                    let f = flakes(wu, wv, 13, 6, seed + 71);
+                    let g = flakes(wu + 0.13, wv + 0.29, 30, 13, seed + 97);
+                    let stack = f.height * 0.62 + g.height * 0.38;
+                    let h_val = (0.30 + 0.60 * stack) * (1.0 - cut * 0.88) + fiber * 0.06 + micro * 0.05;
+                    let pid = f.id * 0.6 + g.id * 0.4;
+                    (h_val, pid, (cut + f.rim * 0.22 + g.rim * 0.14).min(1.0), fiber * 0.4 + g.id * 0.6)
                 }
                 BarkStyle::SpruceScaly => {
-                    // Authentic Picea abies: crisp rounded overlapping papery Worley shingle scales
-                    let u_a = (u + drift_u * 0.38 + chip_u * 0.40).rem_euclid(1.0);
-                    let v_a = (v + chip_v * 0.34).rem_euclid(1.0);
-                    let u_b = (u - drift_u * 0.30 + chip_u * 0.30).rem_euclid(1.0);
-                    let v_b = (v + u * 0.5 - chip_v * 0.30).rem_euclid(1.0);
-
-                    let (w1a, w2a, id_a) = worley2_ext_tile(u_a, v_a, 28, 16, seed + 19);
-                    let (w1b, w2b, id_b) = worley2_ext_tile(u_b + 0.37, v_b + 0.19, 52, 28, seed + 53);
-                    let edge_a = smoothstep(0.0, 0.18, w2a - w1a);
-                    let edge_b = smoothstep(0.0, 0.15, w2b - w1b);
-                    let shingle = (edge_a * 0.65 + edge_b * 0.35).clamp(0.0, 1.0);
-                    let fis_v = (1.0 - shingle).clamp(0.0, 1.0);
-
-                    let c_edge = grad_ridged2_tile(u_a, v_a, 112, 54, 2, seed + 109);
-                    let curl = grad_fbm2_tile(u_a, v_a, 26, 30, 2, seed + 71);
-                    let terrace = 0.50 + 0.42 * (id_a * 0.6 + id_b * 0.4) + 0.12 * curl;
-                    let slope_band = 4.0 * shingle * (1.0 - shingle);
-                    let edge_chip = slope_band * (1.0 - chip_h) * 0.16;
-                    let h_val = ((shingle.powf(0.46) * terrace - edge_chip).max(0.0) * 0.72
-                        + (1.0 - c_edge) * 0.10
-                        + fiber * 0.11
-                        + micro * 0.07)
-                        .clamp(0.0, 1.0);
-                    (h_val, terrace.clamp(0.30, 1.0), fis_v, fiber * 0.55 + curl * 0.45)
+                    // Thin papery scales lapping over one another, lifted along their lower edge.
+                    let wu = u + drift_u + chip_u;
+                    let wv = v + chip_v * 1.4;
+                    let f = flakes(wu, wv, 22, 11, seed + 19);
+                    let g = flakes(wu + 0.37, wv + 0.19, 46, 25, seed + 53);
+                    let swell = grad_fbm2_tile(u, v, 7, 3, 2, seed + 71);
+                    let stack = f.height * 0.62 + g.height * 0.38;
+                    let h_val = stack * 0.70 + swell * 0.16 + fiber * 0.08 + micro * 0.08;
+                    let fis = (f.rim * 0.42 + g.rim * 0.26 + smoothstep(0.34, 0.12, stack) * 0.5).min(1.0);
+                    (h_val, f.id * 0.55 + g.id * 0.45, fis, fiber * 0.5 + g.id * 0.5)
                 }
                 BarkStyle::BirchLenticel => {
                     // Layered papery chalk-white sheets + crisp horizontal peel steps + dark lenticels + knot eyes
@@ -463,7 +486,7 @@ fn bake_bark_set(
     let cc = recipe.bark.crevice_color;
 
     let pack_row = |y: usize, a_row: &mut [u8], n_row: &mut [u8], o_row: &mut [u8], h_row: &mut [u8]| {
-        let vf = y as f32 / w as f32;
+        let vf = 1.0 - (y as f32 + 0.5) / w as f32;
         let ym1 = (y + w - 1) % w;
         let yp1 = (y + 1) % w;
         let ym2 = (y + w - r_meso) % w;
@@ -765,7 +788,7 @@ fn bake_leaf_set(
     let is_monocot = matches!(recipe.solver, GrowthSolver::Grass | GrowthSolver::Palm);
 
     let eval_leaf = |y: usize, v_row: &mut [f32], c_row: &mut [f32], a_row: &mut [f32]| {
-        let v = y as f32 / (w - 1).max(1) as f32;
+        let v = 1.0 - y as f32 / (w - 1).max(1) as f32;
         for x in 0..w {
             let u = x as f32 / (w - 1).max(1) as f32;
             let cx = (u - 0.5) * 2.0;
@@ -805,7 +828,7 @@ fn bake_leaf_set(
                 let dv0 = v - base_pt.1;
                 let r_p = (du0 * du0 + dv0 * dv0).sqrt().max(1e-4);
                 let ang_p = du0.atan2(dv0);
-                for lobe_a in [-1.22f32, -0.62, 0.0, 0.62, 1.22] {
+                for lobe_a in [-1.361f32, -0.681, 0.0, 0.681, 1.361] {
                     let da = (ang_p - lobe_a).abs();
                     let w_rib = (-(da * r_p) * (48.0 + 32.0 * r_p)).exp();
                     pal_v = pal_v.max(w_rib * (1.0 - r_p * 0.14).max(0.0));
@@ -903,7 +926,7 @@ fn bake_leaf_set(
         let yp1 = (y + 1).min(w - 1);
         let ym2 = y.saturating_sub(r2);
         let yp2 = (y + r2).min(w - 1);
-        let vf = y as f32 / (w - 1).max(1) as f32;
+        let vf = 1.0 - y as f32 / (w - 1).max(1) as f32;
         let inv_r2 = 1.0 / r2 as f32;
 
         for x in 0..w {
@@ -944,17 +967,17 @@ fn bake_leaf_set(
             // Rich botanical albedo: chlorophyll mottling (std >= 12), darker margin tint, micro-blemishes, crisp Runions veins
             let edge_d = ((uf - 0.5).abs() * 2.0).max(vf * 0.96);
             let edge_smooth = smoothstep(0.58, 0.94, edge_d);
-            let speck = if am < 0.28 { (0.28 - am) * 2.8 * (0.40 + 0.60 * edge_smooth) } else { 0.0 };
-            let mottle = (am - 0.5) * 2.15;
+            let speck = if am < 0.20 { (0.20 - am) * 1.6 * (0.40 + 0.60 * edge_smooth) } else { 0.0 };
+            let mottle = (am - 0.5) * 0.55;
             let margin_dark = 1.0 - edge_smooth * 0.22;
             let vein_col = [
-                (base.x * 1.62 + 0.105).min(0.86),
-                (base.y * 1.50 + 0.082).min(0.88),
-                (base.z * 0.88 + 0.028).min(0.46),
+                (base.x * 1.55 + 0.035).min(0.86),
+                (base.y * 1.40 + 0.035).min(0.88),
+                (base.z * 1.05 + 0.015).min(0.46),
             ];
-            let lam_r = (base.x * (0.86 + mottle) + edge_smooth * 0.055 + speck * 0.14) * margin_dark;
-            let lam_g = (base.y * (0.90 + mottle * 0.92) - speck * 0.05) * margin_dark;
-            let lam_b = (base.z * (0.80 + mottle * 0.55) - speck * 0.025) * margin_dark;
+            let lam_r = (base.x * (0.96 + mottle) + edge_smooth * 0.012 + speck * 0.14) * margin_dark;
+            let lam_g = (base.y * (0.98 + mottle * 0.92) - speck * 0.05) * margin_dark;
+            let lam_b = (base.z * (0.94 + mottle * 0.55) - speck * 0.025) * margin_dark;
 
             let v_mix = (vh * 0.78).clamp(0.0, 0.86);
             let r = lerp(lam_r, vein_col[0], v_mix);

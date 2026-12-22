@@ -2524,8 +2524,8 @@ fn build_fungi(
         };
         let stacks = 14usize;
         let slices = if is_chanterelle { 96usize } else { 48usize };
-        let cap_base_col = if is_chanterelle { Vec3::new(0.68, 0.28, 0.025) } else { Vec3::new(0.32, 0.028, 0.012) };
-        let cap_rim_col = if is_chanterelle { Vec3::new(0.88, 0.49, 0.06) } else { Vec3::new(0.62, 0.14, 0.022) };
+        let cap_base_col = if is_chanterelle { Vec3::new(0.68, 0.28, 0.025) } else { acc_col * 0.85 };
+        let cap_rim_col = if is_chanterelle { Vec3::new(0.88, 0.49, 0.06) } else { acc_col * 1.1 + Vec3::new(0.03, 0.02, 0.0) };
         if is_chanterelle {
             // Single continuous smooth solid vase/trumpet w/ warm golden-apricot base (ZERO sawtooth seam!)
             let mut ch = MeshData::default();
@@ -4225,6 +4225,7 @@ pub fn build_specialized_asset(
         bark_roughness: recipe.bark.roughness,
         leaf_roughness: recipe.foliage.roughness,
         timings: sylva_core::BuildTimingsMs {
+            lods: 0.0,
             growth: build_ms * 0.4,
             pipe_model: 0.0,
             bark_mesh: build_ms * 0.6,

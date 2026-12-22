@@ -1,0 +1,997 @@
+//! Alpha-card foliage LODs derived from the real twig prototypes ("billboard clouds").
+//!
+//! Every prototype is split into spatial leaf clusters, each cluster is baked onto its own best-fit
+//! plane, and every organ instance places *its own* prototype's cards with *its own* transform. The
+//! canopy therefore keeps the source silhouette, density and colour instead of re-imagining them.
+//!
+//! Nothing here looks at species names: cluster counts come from the triangle budget, plane counts
+//! from measured leaf planarity, and card size from measured projected coverage.
+
+use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView};
+use glam::{Mat3, Mat4, Vec2, Vec3};
+use rayon::prelude::*;
+use sylva_core::{GeneratedAsset, ImageBuf, LodLevel, MeshData, PrototypeMesh, SpeciesRecipe};
+
+/// Alpha-test threshold the cards are authored for.
+pub const CARD_ALPHA_CUTOFF: f32 = 0.45;
+
+/// One baked card in prototype space.
+#[derive(Clone, Copy, Debug)]
+pub struct CardQuad {
+    pub center: Vec3,
+    /// Half-extent vectors along the card's u and v axes.
+    pub ax: Vec3,
+    pub ay: Vec3,
+    pub normal: Vec3,
+    pub uv_min: Vec2,
+    pub uv_max: Vec2,
+}
+
+/// Card sets for one prototype, from finest to coarsest.
+#[derive(Clone, Debug, Default)]
+pub struct ProtoCards {
+    pub sets: [Vec<CardQuad>; 3],
+}
+
+pub struct CardAtlas {
+    pub albedo: ImageBuf,
+    pub normal: ImageBuf,
+    pub orm: ImageBuf,
+    pub sss: ImageBuf,
+    pub protos: Vec<ProtoCards>,
+}
+
+/// Materials of the source geometry, shared by the card, winter-twig and small-plant bakes.
+pub struct SourceTextures {
+    pub bark_a: MipTex,
+    pub bark_n: MipTex,
+    pub bark_o: MipTex,
+    pub leaf_a: MipTex,
+    pub leaf_n: MipTex,
+    pub leaf_o: MipTex,
+    pub leaf_s: MipTex,
+}
+
+impl SourceTextures {
+    pub fn new(asset: &GeneratedAsset) -> Self {
+        let t = &asset.textures;
+        Self {
+            bark_a: MipTex::new(&t.bark_albedo),
+            bark_n: MipTex::new(&t.bark_normal),
+            bark_o: MipTex::new(&t.bark_orm),
+            leaf_a: MipTex::new(&t.leaf_albedo),
+            leaf_n: MipTex::new(&t.leaf_normal),
+            leaf_o: MipTex::new(&t.leaf_orm),
+            leaf_s: MipTex::new(&t.leaf_sss),
+        }
+    }
+
+    pub fn bark(&self, asset: &GeneratedAsset) -> BakeMaterial<'_> {
+        BakeMaterial {
+            albedo: Some(&self.bark_a),
+            normal: Some(&self.bark_n),
+            orm: Some(&self.bark_o),
+            sss: None,
+            tint_ref: asset.bark_tint.max(Vec3::splat(0.04)),
+            tint_range: (0.025, 4.5),
+            alpha_cut: 0.0,
+            is_foliage: false,
+            two_sided: false,
+            default_rough: asset.bark_roughness,
+        }
+    }
+
+    pub fn leaf(&self, asset: &GeneratedAsset) -> BakeMaterial<'_> {
+        BakeMaterial {
+            albedo: Some(&self.leaf_a),
+            normal: Some(&self.leaf_n),
+            orm: Some(&self.leaf_o),
+            sss: Some(&self.leaf_s),
+            tint_ref: leaf_ref(asset),
+            tint_range: (0.2, 4.2),
+            alpha_cut: 0.0,
+            is_foliage: true,
+            two_sided: true,
+            default_rough: asset.leaf_roughness,
+        }
+    }
+
+    pub fn accent(&self) -> BakeMaterial<'_> {
+        BakeMaterial {
+            albedo: None,
+            normal: None,
+            orm: None,
+            sss: None,
+            tint_ref: Vec3::ONE,
+            tint_range: (0.0, 1.0),
+            alpha_cut: 0.0,
+            is_foliage: false,
+            two_sided: true,
+            default_rough: 0.75,
+        }
+    }
+}
+
+/// Vertex-colour reference that makes a card's tint ratio exactly 1.
+pub fn leaf_ref(asset: &GeneratedAsset) -> Vec3 {
+    asset.leaf_tint.max(Vec3::splat(0.025))
+}
+
+/// Per-instance hue shift, identical to the instanced (Nanite) path.
+pub fn instance_tint(seasonal_tint: f32) -> Vec3 {
+    let t = seasonal_tint * 2.0 - 1.0;
+    Vec3::new(1.0 + t * 0.16, 1.0 + t * 0.07, 1.0 - t * 0.10)
+}
+
+/// Eigenvectors (columns, ascending eigenvalue) of a symmetric 3x3 matrix by Jacobi rotation.
+fn eigen_sym(m: Mat3) -> [Vec3; 3] {
+    let mut a = m.to_cols_array_2d();
+    let mut v = Mat3::IDENTITY.to_cols_array_2d();
+    for _ in 0..12 {
+        for (p, q) in [(0usize, 1usize), (0, 2), (1, 2)] {
+            if a[p][q].abs() < 1e-12 {
+                continue;
+            }
+            let th = (a[q][q] - a[p][p]) / (2.0 * a[p][q]);
+            let t = th.signum() / (th.abs() + (th * th + 1.0).sqrt());
+            let c = 1.0 / (t * t + 1.0).sqrt();
+            let s = t * c;
+            for k in 0..3 {
+                let (x, y) = (a[k][p], a[k][q]);
+                a[k][p] = c * x - s * y;
+                a[k][q] = s * x + c * y;
+            }
+            for k in 0..3 {
+                let (x, y) = (a[p][k], a[q][k]);
+                a[p][k] = c * x - s * y;
+                a[q][k] = s * x + c * y;
+            }
+            for row in &mut v {
+                let (x, y) = (row[p], row[q]);
+                row[p] = c * x - s * y;
+                row[q] = s * x + c * y;
+            }
+        }
+    }
+    let mut e: Vec<(f32, Vec3)> = (0..3).map(|i| (a[i][i], Vec3::new(v[0][i], v[1][i], v[2][i]))).collect();
+    e.sort_by(|x, y| x.0.total_cmp(&y.0));
+    [e[0].1, e[1].1, e[2].1]
+}
+
+fn outer(v: Vec3, w: f32) -> Mat3 {
+    Mat3::from_cols(v * v.x * w, v * v.y * w, v * v.z * w)
+}
+
+/// Connected leaf blades of a foliage mesh: (triangle ids, area-weighted centroid, area).
+fn leaf_components(m: &MeshData) -> Vec<(Vec<u32>, Vec3, f32)> {
+    let mut parent: Vec<u32> = (0..m.positions.len() as u32).collect();
+    fn find(p: &mut [u32], mut x: u32) -> u32 {
+        while p[x as usize] != x {
+            p[x as usize] = p[p[x as usize] as usize];
+            x = p[x as usize];
+        }
+        x
+    }
+    for t in m.indices.chunks_exact(3) {
+        let a = find(&mut parent, t[0]);
+        for &o in &t[1..] {
+            let b = find(&mut parent, o);
+            parent[b as usize] = a;
+        }
+    }
+    let mut slot = vec![u32::MAX; m.positions.len()];
+    let mut out: Vec<(Vec<u32>, Vec3, f32)> = Vec::new();
+    for (ti, t) in m.indices.chunks_exact(3).enumerate() {
+        let r = find(&mut parent, t[0]) as usize;
+        if slot[r] == u32::MAX {
+            slot[r] = out.len() as u32;
+            out.push((Vec::new(), Vec3::ZERO, 0.0));
+        }
+        let p = [0, 1, 2].map(|k| m.positions[t[k] as usize]);
+        let a = (p[1] - p[0]).cross(p[2] - p[0]).length() * 0.5;
+        let c = &mut out[slot[r] as usize];
+        c.0.push(ti as u32);
+        c.1 += (p[0] + p[1] + p[2]) * (a / 3.0);
+        c.2 += a;
+    }
+    for c in &mut out {
+        c.1 /= c.2.max(1e-12);
+    }
+    out
+}
+
+/// Deterministic k-means over component centroids. Returns cluster centres and an assignment.
+fn cluster(points: &[(Vec3, f32)], k: usize) -> (Vec<Vec3>, Vec<usize>) {
+    let k = k.clamp(1, points.len().max(1));
+    if points.is_empty() {
+        return (Vec::new(), Vec::new());
+    }
+    let mean = points.iter().map(|p| p.0).sum::<Vec3>() / points.len() as f32;
+    let far = |c: &[Vec3]| {
+        let mut best = (0usize, -1.0f32);
+        for (i, p) in points.iter().enumerate() {
+            let d = c.iter().map(|q| q.distance_squared(p.0)).fold(f32::INFINITY, f32::min);
+            if d > best.1 {
+                best = (i, d);
+            }
+        }
+        points[best.0].0
+    };
+    let mut centres = vec![far(&[mean])];
+    while centres.len() < k {
+        let n = far(&centres);
+        centres.push(n);
+    }
+    let nearest = |c: &[Vec3], p: Vec3| {
+        let mut b = (0usize, f32::INFINITY);
+        for (i, q) in c.iter().enumerate() {
+            let d = q.distance_squared(p);
+            if d < b.1 {
+                b = (i, d);
+            }
+        }
+        b.0
+    };
+    for _ in 0..8 {
+        let mut acc = vec![(Vec3::ZERO, 0.0f32); centres.len()];
+        for p in points {
+            let a = &mut acc[nearest(&centres, p.0)];
+            a.0 += p.0 * p.1;
+            a.1 += p.1;
+        }
+        for (c, a) in centres.iter_mut().zip(&acc) {
+            if a.1 > 0.0 {
+                *c = a.0 / a.1;
+            }
+        }
+    }
+    let assign = points.iter().map(|p| nearest(&centres, p.0)).collect();
+    (centres, assign)
+}
+
+/// A card to be baked: which triangles it shows and where its plane sits.
+struct CardJob {
+    proto: usize,
+    set: usize,
+    fol: Vec<u32>,
+    wood: Vec<u32>,
+    acc: Vec<u32>,
+    quad: CardQuad,
+    /// Relative texel density.
+    density: f32,
+    px: (usize, usize),
+    at: (usize, usize),
+}
+
+/// Fit one card with plane normal `n` whose v axis follows `along` as closely as possible.
+fn fit_quad(pts: &[Vec3], n: Vec3, along: Option<Vec3>) -> CardQuad {
+    let (r0, u0) = crate::cards::basis(n);
+    let mut best: Option<(f32, CardQuad)> = None;
+    let steps = if along.is_some() { 1 } else { 12 };
+    for s in 0..steps {
+        let up = if let Some(a) = along {
+            (a - n * a.dot(n)).normalize_or(u0)
+        } else {
+            let ang = s as f32 / 12.0 * std::f32::consts::PI;
+            r0 * ang.sin() + u0 * ang.cos()
+        };
+        let right = up.cross(n).normalize_or(r0);
+        let (mut lo, mut hi) = (Vec3::splat(f32::INFINITY), Vec3::splat(f32::NEG_INFINITY));
+        for &p in pts {
+            let q = Vec3::new(p.dot(right), p.dot(up), p.dot(n));
+            lo = lo.min(q);
+            hi = hi.max(q);
+        }
+        let half = ((hi - lo) * 0.5).max(Vec3::splat(0.004));
+        let c = (hi + lo) * 0.5;
+        let area = half.x * half.y;
+        if best.as_ref().is_none_or(|b| area < b.0) {
+            best = Some((
+                area,
+                CardQuad {
+                    center: right * c.x + up * c.y + n * c.z,
+                    ax: right * half.x,
+                    ay: up * half.y,
+                    normal: n,
+                    uv_min: Vec2::ZERO,
+                    uv_max: Vec2::ONE,
+                },
+            ));
+        }
+    }
+    best.unwrap().1
+}
+
+pub(crate) fn basis(n: Vec3) -> (Vec3, Vec3) {
+    let r = if n.y.abs() < 0.95 { Vec3::Y.cross(n) } else { Vec3::X.cross(n) }.normalize_or(Vec3::X);
+    (r, n.cross(r).normalize_or(Vec3::Y))
+}
+
+fn tri_centroid(m: &MeshData, t: usize) -> Vec3 {
+    (0..3).map(|k| m.positions[m.indices[t * 3 + k] as usize]).sum::<Vec3>() / 3.0
+}
+
+fn tri_points(m: &MeshData, tris: &[u32], out: &mut Vec<Vec3>) {
+    for &t in tris {
+        for k in 0..3 {
+            out.push(m.positions[m.indices[t as usize * 3 + k] as usize]);
+        }
+    }
+}
+
+/// Best-fit plane of a triangle soup: (normal, planarity in 0.5..1).
+fn best_plane(m: &MeshData, tris: &[u32]) -> (Vec3, f32) {
+    let mut mean = Vec3::ZERO;
+    let mut area = 0.0f32;
+    let mut faces = Vec::with_capacity(tris.len());
+    for &t in tris {
+        let p = [0, 1, 2].map(|k| m.positions[m.indices[t as usize * 3 + k] as usize]);
+        let nn = (p[1] - p[0]).cross(p[2] - p[0]) * 0.5;
+        let a = nn.length();
+        let c = (p[0] + p[1] + p[2]) / 3.0;
+        mean += c * a;
+        area += a;
+        faces.push((c, nn, a));
+    }
+    if area <= 0.0 {
+        return (Vec3::Z, 1.0);
+    }
+    mean /= area;
+    let (mut cov, mut ncov) = (Mat3::ZERO, Mat3::ZERO);
+    for (c, nn, a) in &faces {
+        cov += outer(*c - mean, *a);
+        ncov += outer(nn.normalize_or_zero(), *a);
+    }
+    let ec = eigen_sym(cov);
+    let en = eigen_sym(ncov);
+    let mut best = (Vec3::Z, -1.0f32);
+    for d in ec.into_iter().chain(en) {
+        let s = faces.iter().map(|f| f.1.dot(d).abs()).sum::<f32>() / area;
+        if s > best.1 {
+            best = (d, s);
+        }
+    }
+    (best.0.normalize_or(Vec3::Z), best.1)
+}
+
+/// Principal axis of a prototype (its twig direction).
+fn long_axis(pts: &[Vec3]) -> Vec3 {
+    let mean = pts.iter().copied().sum::<Vec3>() / pts.len().max(1) as f32;
+    let mut c = Mat3::ZERO;
+    for &p in pts {
+        c += outer(p - mean, 1.0);
+    }
+    let a = eigen_sym(c)[2];
+    if a.y < 0.0 { -a } else { a }
+}
+
+fn plan_proto(pi: usize, proto: &PrototypeMesh, counts: [usize; 2]) -> Vec<CardJob> {
+    let mut jobs = Vec::new();
+    let comps = leaf_components(&proto.foliage);
+    let pts: Vec<(Vec3, f32)> = comps.iter().map(|c| (c.1, c.2)).collect();
+    let job = |set: usize, fol: Vec<u32>, wood: Vec<u32>, acc: Vec<u32>, quad: CardQuad, density: f32| CardJob {
+        proto: pi, set, fol, wood, acc, quad, density, px: (0, 0), at: (0, 0),
+    };
+
+    for (set, &k) in counts.iter().enumerate() {
+        if k == 0 {
+            continue;
+        }
+        let (centres, assign) = cluster(&pts, k);
+        if centres.is_empty() {
+            continue;
+        }
+        let mut fol = vec![Vec::new(); centres.len()];
+        for (ci, c) in comps.iter().enumerate() {
+            fol[assign[ci]].extend_from_slice(&c.0);
+        }
+        let split = |m: &MeshData| {
+            let mut out = vec![Vec::new(); centres.len()];
+            for t in 0..m.indices.len() / 3 {
+                let c = tri_centroid(m, t);
+                let mut b = (0usize, f32::INFINITY);
+                for (i, q) in centres.iter().enumerate() {
+                    let d = q.distance_squared(c);
+                    if d < b.1 {
+                        b = (i, d);
+                    }
+                }
+                out[b.0].push(t as u32);
+            }
+            out
+        };
+        let (wood, acc) = (split(&proto.wood), split(&proto.accent));
+        for ((f, w), a) in fol.into_iter().zip(wood).zip(acc) {
+            if f.is_empty() {
+                continue;
+            }
+            let (n, planarity) = best_plane(&proto.foliage, &f);
+            let mut p = Vec::new();
+            tri_points(&proto.foliage, &f, &mut p);
+            tri_points(&proto.accent, &a, &mut p);
+            let q = fit_quad(&p, n, None);
+            // A single card only stands in for leaves that really are coplanar; otherwise cross it.
+            if planarity < 0.70 {
+                let long = if q.ay.length_squared() > q.ax.length_squared() { q.ay } else { q.ax }.normalize();
+                let n2 = long.cross(n).normalize_or(Vec3::X);
+                jobs.push(job(set, f.clone(), w.clone(), a.clone(), fit_quad(&p, n2, Some(long)), 1.0));
+            }
+            jobs.push(job(set, f, w, a, q, 1.0));
+        }
+    }
+
+    // Coarsest set: whole twig on up to three orthogonal planes (most important first).
+    let all = |m: &MeshData| (0..(m.indices.len() / 3) as u32).collect::<Vec<u32>>();
+    let (f, w, a) = (all(&proto.foliage), all(&proto.wood), all(&proto.accent));
+    let mut p = Vec::new();
+    tri_points(&proto.foliage, &f, &mut p);
+    tri_points(&proto.accent, &a, &mut p);
+    if p.is_empty() {
+        tri_points(&proto.wood, &w, &mut p);
+    }
+    if p.is_empty() {
+        return jobs;
+    }
+    let axis = long_axis(&p);
+    let (n, _) = best_plane(&proto.foliage, &f);
+    let n0 = (n - axis * n.dot(axis)).normalize_or(basis(axis).0);
+    let n1 = axis.cross(n0).normalize_or(Vec3::X);
+    for (nn, along) in [(n0, axis), (n1, axis), (axis, n0)] {
+        jobs.push(job(2, f.clone(), w.clone(), a.clone(), fit_quad(&p, nn, Some(along)), 0.55));
+    }
+    jobs
+}
+
+const PAD: usize = 4;
+
+
+/// Shelf-pack jobs at `scale` texels per metre. Returns false when they do not fit.
+fn pack(jobs: &mut [CardJob], order: &[usize], size: usize, scale: f32) -> bool {
+    let (mut x, mut y, mut shelf) = (0usize, 0usize, 0usize);
+    for &i in order {
+        let j = &mut jobs[i];
+        let s = scale * j.density;
+        let w = ((j.quad.ax.length() * 2.0 * s).ceil() as usize).clamp(8, size - 2 * PAD);
+        let h = ((j.quad.ay.length() * 2.0 * s).ceil() as usize).clamp(8, size - 2 * PAD);
+        let (tw, th) = (w + 2 * PAD, h + 2 * PAD);
+        if x + tw > size {
+            x = 0;
+            y += shelf;
+            shelf = 0;
+        }
+        if y + th > size {
+            return false;
+        }
+        j.px = (w, h);
+        j.at = (x + PAD, y + PAD);
+        x += tw;
+        shelf = shelf.max(th);
+    }
+    true
+}
+
+/// Turn baked coverage into alpha so that testing at the cutoff keeps `boost` times the true covered area.
+///
+/// Texels are ranked by coverage plus a little neighbourhood coverage, so a boost thickens leaves and
+/// needles from their edges instead of speckling empty space.
+fn coverage_to_alpha(cov: &[f32], w: usize, h: usize, boost: f32) -> Vec<f32> {
+    let mean = cov.iter().sum::<f32>() / cov.len().max(1) as f32;
+    if mean <= 0.0 {
+        return cov.to_vec();
+    }
+    let mut key = vec![0.0f32; cov.len()];
+    for y in 0..h {
+        for x in 0..w {
+            let (mut sum, mut n) = (0.0, 0.0);
+            for dy in -2i32..=2 {
+                for dx in -2i32..=2 {
+                    let (nx, ny) = (x as i32 + dx, y as i32 + dy);
+                    if nx >= 0 && ny >= 0 && nx < w as i32 && ny < h as i32 {
+                        let k = 1.0 / (1 + dx * dx + dy * dy) as f32;
+                        sum += cov[ny as usize * w + nx as usize] * k;
+                        n += k;
+                    }
+                }
+            }
+            key[y * w + x] = cov[y * w + x] + 0.35 * sum / n;
+        }
+    }
+    let mut sorted = key.clone();
+    sorted.sort_unstable_by(|a, b| b.total_cmp(a));
+    let keep = ((mean * boost).min(0.92) * cov.len() as f32).round() as usize;
+    let k = (CARD_ALPHA_CUTOFF + 0.01) / sorted[keep.clamp(1, cov.len()) - 1].max(0.02);
+    key.iter().map(|c| (c * k).min(1.0)).collect()
+}
+
+/// Bake the card atlas. `counts` are the leaf-cluster counts for the two finer sets (0 = skip the set).
+pub fn bake_card_atlas(asset: &GeneratedAsset, src: &SourceTextures, counts: [usize; 2]) -> CardAtlas {
+    let size = match asset.textures.leaf_albedo.width {
+        0..=256 => 512usize,
+        257..=512 => 1024,
+        513..=2048 => 2048,
+        _ => 4096,
+    };
+    let mut jobs: Vec<CardJob> = asset
+        .prototypes
+        .par_iter()
+        .enumerate()
+        .flat_map_iter(|(pi, p)| plan_proto(pi, p, counts))
+        .collect();
+    let mut order: Vec<usize> = (0..jobs.len()).collect();
+    order.sort_by(|&a, &b| {
+        let h = |i: usize| jobs[i].quad.ay.length() * jobs[i].density;
+        h(b).total_cmp(&h(a)).then(a.cmp(&b))
+    });
+    let (mut lo, mut hi) = (1.0f32, 4000.0f32);
+    for _ in 0..18 {
+        let mid = (lo * hi).sqrt();
+        if pack(&mut jobs, &order, size, mid) {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    pack(&mut jobs, &order, size, lo);
+
+    let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
+    let tiles: Vec<_> = jobs
+        .par_iter()
+        .map(|j| {
+            let q = &j.quad;
+            let proto = &asset.prototypes[j.proto];
+            let view = OrthoView {
+                center: q.center,
+                right: q.ax.normalize(),
+                up: q.ay.normalize(),
+                fwd: q.normal,
+                half: Vec2::new(q.ax.length(), q.ay.length()),
+            };
+            let mut gb = GBuffer::new(j.px.0, j.px.1, 4, view);
+            gb.draw(&proto.wood, Some(&j.wood), Mat4::IDENTITY, Vec3::ONE, &bark);
+            gb.draw(&proto.foliage, Some(&j.fol), Mat4::IDENTITY, Vec3::ONE, &leaf);
+            gb.draw(&proto.accent, Some(&j.acc), Mat4::IDENTITY, Vec3::ONE, &accent);
+            gb.apply_cavity_ao(q.ax.length().min(q.ay.length()) * 0.4, 0.75);
+            gb.resolve()
+        })
+        .collect();
+
+    let blank = |c: [u8; 4]| {
+        let mut b = ImageBuf::new(size as u32, size as u32);
+        for p in b.data.chunks_exact_mut(4) {
+            p.copy_from_slice(&c);
+        }
+        b
+    };
+    let fill = asset.leaf_tint;
+    let mut albedo = blank([linear_to_srgb_u8(fill.x), linear_to_srgb_u8(fill.y), linear_to_srgb_u8(fill.z), 0]);
+    let mut normal = blank([128, 128, 255, 255]);
+    let mut orm = blank([255, unorm_u8(asset.leaf_roughness), 0, 255]);
+    let mut sss = blank([0, 0, 0, 255]);
+    let mut protos = vec![ProtoCards::default(); asset.prototypes.len()];
+    for (j, tile) in jobs.iter_mut().zip(&tiles) {
+        let (w, h) = j.px;
+        let (r, u, n) = (j.quad.ax.normalize(), j.quad.ay.normalize(), j.quad.normal);
+        // The dilated rectangle includes the padding so neighbouring tiles never bleed in.
+        let rect = (j.at.0 - PAD, j.at.1 - PAD, w + 2 * PAD, h + 2 * PAD);
+        let mut covered = vec![false; rect.2 * rect.3];
+        for y in 0..h {
+            for x in 0..w {
+                let Some(p) = &tile[y * w + x] else { continue };
+                let i = ((j.at.1 + y) * size + j.at.0 + x) * 4;
+                // Leaves on one card cannot shadow each other at runtime, so that part is baked in.
+                // `match_brightness` then scales each set to the twig's measured brightness.
+                let c = p.albedo * p.ao.sqrt();
+                albedo.data[i] = linear_to_srgb_u8(c.x);
+                albedo.data[i + 1] = linear_to_srgb_u8(c.y);
+                albedo.data[i + 2] = linear_to_srgb_u8(c.z);
+                let nn = pack_normal_u8(Vec3::new(p.normal.dot(r), p.normal.dot(u), p.normal.dot(n).max(0.05)));
+                normal.data[i..i + 3].copy_from_slice(&nn);
+                orm.data[i] = unorm_u8(p.ao);
+                orm.data[i + 1] = unorm_u8(p.rough);
+                orm.data[i + 2] = 0;
+                sss.data[i..i + 3].fill(unorm_u8(p.sss * p.foliage));
+                covered[(y + PAD) * rect.2 + x + PAD] = true;
+            }
+        }
+        for img in [&mut albedo, &mut normal, &mut orm, &mut sss] {
+            dilate_tile(img, &mut covered.clone(), rect);
+        }
+        let s = 1.0 / size as f32;
+        j.quad.uv_min = Vec2::new(j.at.0 as f32 * s, 1.0 - (j.at.1 + h) as f32 * s);
+        j.quad.uv_max = Vec2::new((j.at.0 + w) as f32 * s, 1.0 - j.at.1 as f32 * s);
+        protos[j.proto].sets[j.set].push(j.quad);
+    }
+
+    let mut atlas = CardAtlas { albedo, normal, orm, sss, protos };
+    let cov: Vec<Vec<f32>> = tiles.iter().map(|t| t.iter().map(|p| p.map_or(0.0, |r| r.coverage)).collect()).collect();
+    calibrate_coverage(asset, &mut atlas, &jobs, &cov);
+    match_brightness(asset, src, &mut atlas, &jobs);
+    atlas
+}
+
+/// Make every card set cover as much screen as the real twig, averaged over many directions.
+///
+/// Flat cards seen obliquely cover less than the 3D twig they replace. Alpha is widened first (keeps the
+/// silhouette in place); whatever is still missing is made up by scaling the cards slightly.
+fn calibrate_coverage(asset: &GeneratedAsset, atlas: &mut CardAtlas, jobs: &[CardJob], cov: &[Vec<f32>]) {
+    const DIRS: usize = 10;
+    let n = asset.prototypes.len();
+    let solid = BakeMaterial {
+        albedo: None, normal: None, orm: None, sss: None,
+        tint_ref: Vec3::ONE, tint_range: (0.0, 1.0), alpha_cut: 0.0,
+        is_foliage: true, two_sided: true, default_rough: 0.5,
+    };
+    let measure = |pi: usize, mesh: &MeshData, mat: &BakeMaterial| -> f32 {
+        let (lo, hi) = asset.prototypes[pi].foliage.bounds();
+        let (center, r) = ((lo + hi) * 0.5, (hi - lo).length() * 0.6);
+        let mut hit = 0usize;
+        for d in 0..DIRS {
+            let y = 1.0 - 2.0 * (d as f32 + 0.5) / DIRS as f32;
+            let (sa, ca) = (d as f32 * 2.399_963).sin_cos();
+            let s = (1.0 - y * y).sqrt();
+            let fwd = Vec3::new(ca * s, y, sa * s);
+            let (right, up) = basis(fwd);
+            let mut gb = GBuffer::new(160, 160, 1, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
+            gb.draw(mesh, None, Mat4::IDENTITY, Vec3::ONE, mat);
+            hit += gb.px.iter().filter(|s| s.z.is_finite()).count();
+        }
+        hit.max(1) as f32
+    };
+    let truth: Vec<f32> = (0..n)
+        .into_par_iter()
+        .map(|pi| {
+            let p = &asset.prototypes[pi];
+            if p.foliage.is_empty() {
+                return 0.0;
+            }
+            // Cards show the whole twig, so compare against the whole twig.
+            let mut all = p.foliage.clone();
+            all.append(&p.wood);
+            all.append(&p.accent);
+            measure(pi, &all, &solid)
+        })
+        .collect();
+    let mut boost = vec![[1.0f32; 3]; n];
+    let size = atlas.albedo.width as usize;
+    const ROUNDS: usize = 4;
+    for round in 0..ROUNDS {
+        let alphas: Vec<Vec<f32>> = jobs
+            .par_iter()
+            .zip(cov)
+            .map(|(j, c)| coverage_to_alpha(c, j.px.0, j.px.1, boost[j.proto][j.set]))
+            .collect();
+        for (j, al) in jobs.iter().zip(&alphas) {
+            for (i, a) in al.iter().enumerate() {
+                let (x, y) = (j.at.0 + i % j.px.0, j.at.1 + i / j.px.0);
+                atlas.albedo.data[(y * size + x) * 4 + 3] = unorm_u8(*a);
+            }
+        }
+        let tex = MipTex::new(&atlas.albedo);
+        let mat = BakeMaterial { albedo: Some(&tex), alpha_cut: CARD_ALPHA_CUTOFF, ..solid };
+        let ratio: Vec<[f32; 3]> = (0..n)
+            .into_par_iter()
+            .map(|pi| {
+                [0, 1, 2].map(|si| {
+                    let set = &atlas.protos[pi].sets[si];
+                    if set.is_empty() || truth[pi] <= 0.0 {
+                        return 1.0;
+                    }
+                    let mut m = MeshData::default();
+                    for q in set {
+                        push_quad(&mut m, q, Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), (0.0, 0.0));
+                    }
+                    truth[pi] / measure(pi, &m, &mat)
+                })
+            })
+            .collect();
+        for pi in 0..n {
+            for si in 0..3 {
+                if round + 1 < ROUNDS {
+                    boost[pi][si] = (boost[pi][si] * ratio[pi][si]).clamp(0.6, 3.0);
+                } else {
+                    let k = ratio[pi][si].sqrt().clamp(0.85, 1.30);
+                    for q in &mut atlas.protos[pi].sets[si] {
+                        q.ax *= k;
+                        q.ay *= k;
+                    }
+                }
+            }
+        }
+    }
+}
+
+pub(crate) fn luma(c: Vec3) -> f32 {
+    c.x * 0.2126 + c.y * 0.7152 + c.z * 0.0722
+}
+
+/// Light reaching the eye per unit albedo: the runtime shader's sky, sun and transmission terms.
+pub(crate) fn lit_energy(n: Vec3, sun: Vec3, ao: f32, transmission: f32, lit: f32) -> f32 {
+    let ndl = n.dot(sun);
+    0.22 * ao + 2.5 * ndl.max(0.0) * lit * (0.7 + 0.3 * ao) + transmission * (0.45 - 0.45 * ndl).max(0.0) * (0.12 + 0.88 * lit)
+}
+
+/// Mean brightness of whatever `draw` puts in front of the camera, sun-lit with real shadows.
+fn lit_brightness(center: Vec3, r: f32, res: usize, draw: &dyn Fn(&mut GBuffer)) -> f32 {
+    // Shadow resolution stays fixed; only the viewed resolution changes.
+    const N: usize = 160;
+    let (mut sum, mut hits) = (0.0f32, 0.0f32);
+    for k in 0..3 {
+        let (s, c) = (k as f32 * 2.1).sin_cos();
+        let sun = Vec3::new(s * 0.7, 0.75, c * 0.7).normalize();
+        let (r0, u0) = basis(sun);
+        let mut depth = GBuffer::new(N, N, 1, OrthoView { center, right: r0, up: u0, fwd: sun, half: Vec2::splat(r) });
+        draw(&mut depth);
+        for v in 0..2 {
+            let (s, c) = (k as f32 * 2.1 + 0.8 + v as f32 * 2.2).sin_cos();
+            let fwd = Vec3::new(s, 0.25, c).normalize();
+            let (right, up) = basis(fwd);
+            let mut gb = GBuffer::new(res, res, 1, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
+            draw(&mut gb);
+            for (i, p) in gb.px.iter().enumerate() {
+                if !p.z.is_finite() {
+                    continue;
+                }
+                let sx = ((i % res) as f32 + 0.5) / res as f32 * 2.0 - 1.0;
+                let sy = 1.0 - ((i / res) as f32 + 0.5) / res as f32 * 2.0;
+                let q = right * (sx * r) + up * (sy * r) + fwd * p.z;
+                let tx = (((q.dot(r0) / r * 0.5 + 0.5) * N as f32) as usize).min(N - 1);
+                let ty = (((0.5 - q.dot(u0) / r * 0.5) * N as f32) as usize).min(N - 1);
+                let lit = if depth.px[ty * N + tx].z > q.dot(sun) + r * 0.025 { 0.0 } else { 1.0 };
+                sum += luma(p.albedo) * lit_energy(p.normal, sun, p.ao, p.sss * p.foliage, lit);
+                hits += 1.0;
+            }
+        }
+    }
+    sum / hits.max(1.0)
+}
+
+/// Scale each card tile's albedo so a lit card set is as bright as the lit 3D twig.
+fn match_brightness(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtlas, jobs: &[CardJob]) {
+    let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
+    let (ta, tn, to, ts) = (MipTex::new(&atlas.albedo), MipTex::new(&atlas.normal), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss));
+    let card = BakeMaterial {
+        albedo: Some(&ta), normal: Some(&tn), orm: Some(&to), sss: Some(&ts), alpha_cut: CARD_ALPHA_CUTOFF, tint_ref: Vec3::ONE, ..leaf
+    };
+    let gain: Vec<[f32; 3]> = (0..asset.prototypes.len())
+        .into_par_iter()
+        .map(|pi| {
+            let p = &asset.prototypes[pi];
+            if p.foliage.is_empty() {
+                return [1.0; 3];
+            }
+            let (lo, hi) = p.foliage.bounds();
+            let (c, r) = ((lo + hi) * 0.5, (hi - lo).length() * 0.6);
+            let truth = lit_brightness(c, r, 160, &|gb| {
+                gb.draw(&p.wood, None, Mat4::IDENTITY, Vec3::ONE, &bark);
+                gb.draw(&p.foliage, None, Mat4::IDENTITY, Vec3::ONE, &leaf);
+                gb.draw(&p.accent, None, Mat4::IDENTITY, Vec3::ONE, &accent);
+            });
+            [0, 1, 2].map(|si| {
+                let set = &atlas.protos[pi].sets[si];
+                if set.is_empty() {
+                    return 1.0;
+                }
+                let mut m = MeshData::default();
+                for q in set {
+                    push_quad(&mut m, q, Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), (0.0, 0.0));
+                }
+                let got = lit_brightness(c, r, 160, &|gb| gb.draw(&m, None, Mat4::IDENTITY, Vec3::ONE, &card));
+                // Whole-twig cards also lose the shadows between clusters: measured at about 5 %.
+                (truth / got.max(1e-5) * [1.0, 0.98, 0.95][si]).clamp(0.35, 1.25)
+            })
+        })
+        .collect();
+    let size = atlas.albedo.width as usize;
+    let lut: Vec<f32> = (0..256).map(|v| crate::raster::srgb_to_linear(v as u8)).collect();
+    for j in jobs {
+        let k = gain[j.proto][j.set];
+        for y in j.at.1 - PAD..j.at.1 + j.px.1 + PAD {
+            for x in j.at.0 - PAD..j.at.0 + j.px.0 + PAD {
+                let i = (y * size + x) * 4;
+                for c in &mut atlas.albedo.data[i..i + 3] {
+                    *c = linear_to_srgb_u8(lut[*c as usize] * k);
+                }
+            }
+        }
+    }
+}
+
+/// Fraction of a fixed frame covered by `mesh` over a few horizontal and elevated views.
+fn tree_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize) -> f32 {
+    let (bark, fol) = (mesh.split_by_material(0), mesh.split_by_material(1));
+    let mat = |albedo, cut| BakeMaterial {
+        albedo, normal: None, orm: None, sss: None,
+        tint_ref: Vec3::ONE, tint_range: (0.0, 1.0), alpha_cut: cut,
+        is_foliage: true, two_sided: true, default_rough: 0.5,
+    };
+    (0..3usize)
+        .into_par_iter()
+        .map(|k| {
+            let (s, c) = (k as f32 * 2.2).sin_cos();
+            let fwd = Vec3::new(c, 0.08 + 0.18 * k as f32, s).normalize();
+            let (right, up) = basis(fwd);
+            let mut gb = GBuffer::new(px, px, 1, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
+            gb.draw(&bark, None, Mat4::IDENTITY, Vec3::ONE, &mat(None, 0.0));
+            gb.draw(&fol, None, Mat4::IDENTITY, Vec3::ONE, &mat(Some(tex), CARD_ALPHA_CUTOFF));
+            gb.px.iter().filter(|s| s.z.is_finite()).count() as f32 / (px * px) as f32
+        })
+        .sum::<f32>()
+        .max(1e-6)
+}
+
+/// Append one card as two triangles.
+fn push_quad(m: &mut MeshData, q: &CardQuad, xf: Mat4, scale: f32, color: Vec3, bone: (u16, u16, f32), wind: (f32, f32)) {
+    let b = m.positions.len() as u32;
+    let (ax, ay) = (q.ax * scale, q.ay * scale);
+    let n = (Mat3::from_mat4(xf).inverse().transpose() * q.normal).normalize_or(Vec3::Y);
+    for (sx, sy, uv) in [
+        (-1.0, -1.0, q.uv_min),
+        (1.0, -1.0, Vec2::new(q.uv_max.x, q.uv_min.y)),
+        (1.0, 1.0, q.uv_max),
+        (-1.0, 1.0, Vec2::new(q.uv_min.x, q.uv_max.y)),
+    ] {
+        let p = q.center + ax * sx + ay * sy;
+        m.positions.push(xf.transform_point3(p));
+        m.normals.push(n);
+        m.uvs.push(uv);
+        m.colors.push(color);
+        m.wind_weights.push((wind.0 + wind.1 * p.length()).clamp(0.0, 1.0));
+        m.mat_ids.push(1);
+        m.bone_ids.push(bone.0);
+        m.bone_ids2.push(bone.1);
+        m.bone_weights2.push(bone.2);
+    }
+    m.indices.extend_from_slice(&[b, b + 1, b + 2, b, b + 2, b + 3]);
+}
+
+/// Triangle budgets for LOD0..LOD3.
+pub fn lod_budgets(asset: &GeneratedAsset) -> [usize; 4] {
+    // Big canopies legitimately need more cards; keep the range tight so budgets stay predictable.
+    let k = (asset.graph.organs.len() as f32 / 2000.0).sqrt().clamp(0.6, 1.4);
+    let eff = asset.effective_triangles().max(400);
+    [48_000.0, 18_000.0, 7_000.0, 2_600.0].map(|b: f32| ((b * k) as usize).min(eff))
+}
+
+/// Cluster counts per prototype affordable at LOD0 and LOD1.
+pub fn cluster_counts(asset: &GeneratedAsset) -> [usize; 2] {
+    let b = lod_budgets(asset);
+    let n = asset.graph.organs.len().max(1);
+    // Assume ~1.6 cards per cluster (some are crossed) and ~30% of the budget spent on bark.
+    let k = |budget: usize| (budget as f32 * 0.7 / (n as f32 * 2.0 * 1.6)) as usize;
+    let k0 = k(b[0]).clamp(2, 14);
+    let k1 = k(b[1]);
+    [k0, if k1 >= 3 { k1.min(k0) } else { 0 }]
+}
+
+/// Build the LOD0..LOD3 meshes from baked cards plus tapered branch tubes.
+pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, atlas: &CardAtlas) -> Vec<LodLevel> {
+    let org = &asset.graph.organs;
+    let n_org = org.len();
+    let reference = leaf_ref(asset);
+    // Interior organs go first when a level has to drop some; hashing keeps the thinning even.
+    let mut order: Vec<usize> = (0..n_org).collect();
+    let key = |i: usize| {
+        let h = (org.lineage[i].0.wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 40) as f32 / (1u64 << 24) as f32;
+        org.occlusion_rank[i] * 0.45 + h * 0.55
+    };
+    order.sort_by(|&a, &b| key(b).total_cmp(&key(a)).then(a.cmp(&b)));
+
+    // (max branch order, sides trunk/bough/branch, axial step) from fine to coarse.
+    type BarkCfg = (u8, (usize, usize, usize), usize);
+    const BARK: [BarkCfg; 8] = [
+        (9, (18, 9, 4), 1),
+        (3, (14, 7, 4), 1),
+        (3, (12, 6, 3), 1),
+        (2, (10, 6, 3), 1),
+        (2, (8, 5, 3), 2),
+        (2, (7, 4, 3), 3),
+        (1, (6, 4, 3), 3),
+        (1, (5, 3, 3), 4),
+    ];
+    let budgets = lod_budgets(asset);
+    let mut levels: Vec<LodLevel> = Vec::with_capacity(4);
+    let mut prev_bark = usize::MAX;
+    let tex = MipTex::new(&atlas.albedo);
+    let (mut target, mut frame) = (1.0f32, (Vec3::ZERO, 1.0f32));
+    for (li, &budget) in budgets.iter().enumerate() {
+        let share = [0.34, 0.32, 0.26, 0.22][li];
+        let mut mesh = MeshData::default();
+        if let (Some(r), true) = (recipe, asset.graph.branches.len() > 1) {
+            let build = |c: &BarkCfg, min_r: f32| crate::bark_mesh::build_lod_bark_mesh(&asset.graph, r, c.0, c.1.0, c.1.1, c.1.2, min_r, c.2).0;
+            let fits = |t: usize| t as f32 <= budget as f32 * share && t <= prev_bark;
+            for cfg in &BARK[li.min(BARK.len() - 1)..] {
+                mesh = build(cfg, 0.0);
+                if fits(mesh.triangle_count()) {
+                    break;
+                }
+            }
+            // Still too heavy (whorled conifers have hundreds of boughs): drop the thinnest wood first.
+            let trunk_r = asset.graph.branches.radii(sylva_core::BranchId(0)).first().copied().unwrap_or(0.2);
+            let mut min_r = trunk_r * 0.02;
+            while !fits(mesh.triangle_count()) && min_r < trunk_r {
+                mesh = build(&BARK[BARK.len() - 1], min_r);
+                min_r *= 1.25;
+            }
+        } else if asset.skeleton_mesh.triangle_count() as f32 <= budget as f32 * share {
+            mesh = asset.skeleton_mesh.clone();
+        } else {
+            mesh = crate::lod::weld_to_budget(&asset.skeleton_mesh, (budget as f32 * share) as usize);
+        }
+        let n = mesh.positions.len();
+        mesh.bone_ids.resize(n, 0);
+        mesh.bone_ids2.resize(n, 0);
+        mesh.bone_weights2.resize(n, 1.0);
+        prev_bark = mesh.triangle_count();
+
+        // Pick the finest card set (and plane count) that fits, then thin organs and let the survivors grow.
+        let avail = budget.saturating_sub(prev_bark) / 2;
+        let count = |set: usize, planes: usize| -> usize {
+            (0..n_org)
+                .map(|i| atlas.protos.get(org.proto_id[i].0 as usize).map_or(0, |p| p.sets[set].len().min(planes)))
+                .sum()
+        };
+        let mut choice = (2usize, 1usize);
+        for (set, planes) in [(0, usize::MAX), (1, usize::MAX), (2, 3), (2, 2)] {
+            let c = count(set, planes);
+            // Mild thinning beats dropping to a coarser card set.
+            if set >= li.min(2) && c > 0 && c as f32 * 0.7 <= avail as f32 {
+                choice = (set, planes);
+                break;
+            }
+        }
+        let total = count(choice.0, choice.1).max(1);
+        let frac = (avail as f32 / total as f32).min(1.0);
+        let keep = ((n_org as f32 * frac) as usize).min(n_org);
+        let occ_thr = 1.0 - frac;
+        let max_grow = [1.4f32, 1.9, 2.6, 3.4][li];
+        let add_cards = |mesh: &mut MeshData, organs: &[usize], set: usize, planes: usize, grow: f32| {
+            for &oi in organs {
+                let Some(p) = atlas.protos.get(org.proto_id[oi].0 as usize) else { continue };
+                let xf = org.matrix(oi);
+                let b0 = if org.bone_id[oi].is_valid() { org.bone_id[oi].0 } else { 0 };
+                let parent = asset.graph.skeleton.parents.get(b0 as usize).copied().unwrap_or(-1);
+                let p0 = if parent >= 0 { parent as u16 } else { b0 };
+                let bone = (b0, p0, if b0 == p0 { 1.0 } else { 0.85 });
+                let color = reference * instance_tint(org.seasonal_tint[oi]);
+                let cards = &p.sets[set];
+                // With a single plane per twig, alternate which one so no view goes edge-on everywhere.
+                let skip = if planes == 1 && cards.len() > 1 { (org.lineage[oi].0 >> 7) as usize % 2 } else { 0 };
+                for q in cards.iter().skip(skip).take(planes) {
+                    push_quad(mesh, q, xf, grow, color, bone, (0.55, 0.35));
+                }
+            }
+        };
+        // Solve the growth factor so this level covers what the full-detail card canopy covers.
+        let bark_only = mesh.clone();
+        if li == 0 {
+            let mut full = mesh.clone();
+            add_cards(&mut full, &order, 0, usize::MAX, 1.0);
+            let (lo, hi) = full.bounds();
+            frame = ((lo + hi) * 0.5, (hi - lo).length() * 0.5);
+            target = tree_coverage(&full, &tex, frame.0, frame.1, 1200);
+        }
+        // Texture minification changes alpha coverage, so solve at the size this level is actually seen.
+        let height = asset.graph.height().max(0.1);
+        let px = (2.0 * frame.1 / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(96.0, 1200.0) as usize;
+        let mut grow = (1.0 / frac.max(0.05)).sqrt().min(max_grow);
+        for round in 0..4 {
+            mesh = bark_only.clone();
+            add_cards(&mut mesh, &order[..keep], choice.0, choice.1, grow);
+            if round == 3 {
+                break;
+            }
+            let r = target / tree_coverage(&mesh, &tex, frame.0, frame.1, px);
+            let next = (grow * r.powf(0.8)).clamp(0.8, max_grow);
+            if (next - grow).abs() < 0.01 {
+                break;
+            }
+            grow = next;
+        }
+        // Rounding can leave a level one organ over budget; never exceed what we promise.
+        if mesh.indices.len() / 3 > budget {
+            mesh.indices.truncate(budget * 3);
+        }
+        levels.push(LodLevel { name: format!("LOD{li}"), target_tris: budget, occ_threshold: occ_thr, mesh });
+    }
+    levels
+}

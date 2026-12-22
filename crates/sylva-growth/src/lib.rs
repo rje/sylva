@@ -138,6 +138,14 @@ pub fn grow_plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -
 
 /// Deterministic helper: orthonormal basis around unit axis `dir`.
 #[inline]
+/// Orient a twig along `aim` with its upper side (`+Z`) turned towards the sky and out of the crown.
+pub fn orient_twig(aim: glam::Vec3, outward: glam::Vec3, roll: f32) -> glam::Quat {
+    let light = glam::Vec3::Y + outward * 0.45;
+    let z = (light - aim * light.dot(aim)).normalize_or(aim.any_orthonormal_vector());
+    let q = glam::Quat::from_mat3(&glam::Mat3::from_cols(aim.cross(z), aim, z));
+    glam::Quat::from_axis_angle(aim, roll) * q
+}
+
 pub fn ortho_basis(dir: glam::Vec3) -> (glam::Vec3, glam::Vec3) {
     let ref_v = if dir.y.abs() < 0.9 {
         glam::Vec3::Y
@@ -193,19 +201,13 @@ pub fn add_exposed_roots(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root_li
             let out_dist = trunk_r * 0.55 + t.powf(0.88) * len;
             let wiggle = side * ((t * kink_freq + phase).sin() * sway_amp * t);
             let knob = ((t * 9.5 + phase).cos() * 0.045 * (1.0 - t)).max(-0.015);
-            let y = if t < 0.78 {
-                let u = t / 0.78;
-                let ride = (0.06 * (1.0 - u) + 0.025 * u).max(0.025);
-                ride + (start_y - ride) * (1.0 - u).powf(2.45)
-                    + (u * 3.14159 * 2.0 + phase).sin() * trunk_r * 0.045 * (1.0 - u)
-                    + knob * trunk_r
-            } else {
-                let u = (t - 0.78) / 0.22;
-                0.025 * (1.0 - u) - 0.14 * u.powf(1.25)
-            };
+            // Roots enter the soil while still thick: the axis sinks steadily past y = 0, so the visible part
+            // narrows to a point where a round root meets flat ground, with no thin free-floating tips.
+            let r_t = (root_r0 * (1.0 - t).powf(0.75) * (1.0 + knob * 1.1)).max(root_r0 * 0.42).max(0.035);
+            let ride = 0.35 - 1.75 * t.powf(1.4);
+            let y = ride * r_t + (start_y - 0.35 * root_r0) * (1.0 - t).powf(3.2) + knob * trunk_r;
             let p = dir_h * out_dist + wiggle + glam::Vec3::Y * y;
             pts.push(p);
-            let r_t = (root_r0 * (1.0 - t).powf(1.18) * (1.0 + knob * 1.1)).max(0.012);
             rads.push(r_t);
             ups.push(glam::Vec3::Y);
         }
@@ -240,15 +242,10 @@ pub fn add_exposed_roots(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root_li
             for k in 0..8 {
                 let u = k as f32 / 7.0;
                 let w = s_side * ((u * 4.5 + phase).sin() * fr0 * 1.2 * u);
-                let sy = if u < 0.72 {
-                    let v = u / 0.72;
-                    fp.y * (1.0 - v) + 0.022 * v
-                } else {
-                    let v = (u - 0.72) / 0.28;
-                    0.022 * (1.0 - v) - 0.12 * v
-                };
+                let sr = (fr0 * (1.0 - u * 0.5)).max(0.035);
+                let sy = fp.y * (1.0 - u).powi(2) + sr * (0.2 * u - 1.6 * u * u);
                 s_pts.push(glam::Vec3::new(fp.x, 0.0, fp.z) + s_dir * (s_len * u) + w + glam::Vec3::Y * sy);
-                s_rads.push((fr0 * (1.0 - u * 0.85)).max(0.011));
+                s_rads.push(sr);
                 s_ups.push(glam::Vec3::Y);
             }
             graph.branches.push_branch(
@@ -308,6 +305,8 @@ mod tests {
             conifer: None,
             variant: None,
             accent_color: None,
+            variation: 1.0,
+            authored_seed: None,
             edits: vec![],
         }
     }

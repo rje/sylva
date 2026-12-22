@@ -96,6 +96,7 @@ fn run_generate(
     let out_path = PathBuf::from(out_dir);
     py.allow_threads(|| {
         let t_grow = std::time::Instant::now();
+        let recipe = recipe.individual(s);
         let graph = grow_plant(&recipe, s, a, sea);
         let growth_ms = t_grow.elapsed().as_secs_f32() * 1000.0;
         let asset = mesh_plant(graph, &recipe, sea, MeshOptions::hero_with_tex(tex_res), growth_ms);

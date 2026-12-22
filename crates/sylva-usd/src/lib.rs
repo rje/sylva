@@ -267,6 +267,12 @@ pub fn export_asset_with_options(
                         .map_err(|e| anyhow::anyhow!("Failed writing lod_card_orm.png: {e}"))?;
                 }
             }
+            if has_lod_cards {
+                if let Some(t) = asset.lods.as_ref().and_then(|l| l.lod_card_sss.as_ref()) {
+                    t.write_png_l8(&tex_dir.join("lod_card_sss.png"))
+                        .map_err(|e| anyhow::anyhow!("Failed writing lod_card_sss.png: {e}"))?;
+                }
+            }
             if has_impostor_spring {
                 if let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas_spring.as_ref()) {
                     atlas
@@ -298,7 +304,11 @@ pub fn export_asset_with_options(
             Ok(())
         });
         let h_rec = s.spawn(|| -> Result<()> {
-            let txt = recipe.to_toml().context("serialize recipe.toml")?;
+            // Building this file again must give this plant.
+            let mut saved = recipe.clone();
+            saved.authored_seed.get_or_insert(recipe.default_seed);
+            saved.default_seed = asset.seed;
+            let txt = saved.to_toml().context("serialize recipe.toml")?;
             std::fs::write(&recipe_path, txt)?;
             if has_impostor_atlas {
                 if let Some(lods) = &asset.lods {
@@ -448,6 +458,10 @@ pub fn export_asset_with_options(
         if lod_card_normal_path.exists() {
             files.push(lod_card_normal_path);
         }
+        let card_sss = tex_dir.join("lod_card_sss.png");
+        if has_lod_cards && card_sss.exists() {
+            files.push(card_sss);
+        }
         if has_lod_card_orm && lod_card_orm_path.exists() {
             files.push(lod_card_orm_path);
         }
@@ -526,9 +540,14 @@ fn build_manifest_json(
     has_impostor_sss: bool,
 ) -> Result<String> {
     let mut lod_tris = serde_json::Map::new();
+    let mut lod_screen = serde_json::Map::new();
     if let Some(lods) = &asset.lods {
-        for lvl in &lods.levels {
+        for (lvl, size) in lods.levels.iter().zip(sylva_core::LOD_SCREEN_SIZES) {
             lod_tris.insert(lvl.name.clone(), serde_json::json!(lvl.mesh.triangle_count()));
+            lod_screen.insert(lvl.name.clone(), serde_json::json!(size));
+        }
+        if has_impostor_atlas {
+            lod_screen.insert("Impostor".into(), serde_json::json!(sylva_core::LOD_SCREEN_SIZES[4]));
         }
         if has_impostor_atlas && !lods.impostor_mesh.is_empty() {
             lod_tris.insert("Impostor".into(), serde_json::json!(lods.impostor_mesh.triangle_count()));
@@ -647,6 +666,8 @@ fn build_manifest_json(
         "instance_count": asset.graph.organs.len(),
         "bone_count": emitted_bone_count,
         "lod_triangles": lod_tris,
+        "lod_max_screen_height_fraction": lod_screen,
+        "uv_convention": "v_up (OpenUSD st: v = 0 is the bottom image row)",
         "lod_foliage_mode": if uses_alpha_cards { "alpha_cards" } else { "opaque_decimated_3d" },
         "lod_alpha_threshold": if uses_alpha_cards { 0.45 } else { 0.0 },
         "has_accent": has_accent,
@@ -876,12 +897,8 @@ fn write_mesh_prim(
         mesh.colors
             .iter()
             .map(|c| {
-                let mut t = *c / denom;
-                let max_c = t.max_element();
-                if max_c > 1.0 {
-                    t /= max_c;
-                }
-                let t = t.clamp(glam::Vec3::splat(0.12), glam::Vec3::splat(1.0));
+                // Plain ratio to the texture's reference colour. Values above 1 are meaningful (lighter leaves).
+                let t = (*c / denom).clamp(glam::Vec3::splat(0.02), glam::Vec3::splat(4.0));
                 gf::vec3f(t.x, t.y, t.z)
             })
             .collect()
@@ -3315,6 +3332,8 @@ mod tests {
             conifer: None,
             variant: None,
             accent_color: None,
+            variation: 1.0,
+            authored_seed: None,
             edits: vec![],
         };
 
@@ -3383,9 +3402,12 @@ mod tests {
                 radius_m: 1.0,
                 height_m: 2.0,
                 center_y_m: 1.0,
+                center_m: [0.0, 1.0, 0.0],
                 bounds_min_y_m: 0.0,
                 half_extent_m: 1.0,
                 cell_pad_fraction: 0.05,
+                alpha_cutoff: 0.45,
+                crown: Default::default(),
                 normal_space: "view_tangent_opengl_y_up".into(),
                 albedo_lighting: "unlit_soft_ao".into(),
                 octahedral_mapping: "u=2*st.x-1, v=2*st.y-1; x=0.5*(u+v), z=0.5*(u-v), y=1-|x|-|z|; dir=normalize(x,y,z)".into(),
@@ -3395,6 +3417,7 @@ mod tests {
             lod_card_albedo: None,
             lod_card_normal: None,
             lod_card_orm: None,
+            lod_card_sss: None,
             uses_alpha_cards: false,
         });
         let recipe = SpeciesRecipe {
@@ -3431,6 +3454,8 @@ mod tests {
             conifer: None,
             variant: None,
             accent_color: None,
+            variation: 1.0,
+            authored_seed: None,
             edits: vec![],
         };
         asset.species_id = "spike_lod".into();

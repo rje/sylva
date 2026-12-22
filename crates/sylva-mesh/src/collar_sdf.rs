@@ -63,6 +63,26 @@ fn cap_dist(p: Vec3, c: &Cap) -> (f32, f32) {
     (dp.length() - r, t)
 }
 
+/// Closest point on any root centreline in plan view: (point, signed lateral offset, distance).
+fn nearest_root(lines: &[&[Vec3]], p: Vec3) -> Option<(Vec3, f32, f32)> {
+    let flat = |v: Vec3| Vec3::new(v.x, 0.0, v.z);
+    let mut best: Option<(Vec3, f32, f32)> = None;
+    for l in lines {
+        for s in l.windows(2) {
+            let (a, ab) = (flat(s[0]), flat(s[1] - s[0]));
+            let t = ((flat(p) - a).dot(ab) / ab.length_squared().max(1e-8)).clamp(0.0, 1.0);
+            let q = s[0].lerp(s[1], t);
+            let off = flat(p - q);
+            let d = off.length();
+            if best.is_none_or(|b| d < b.2) {
+                let dir = ab.normalize_or(Vec3::X);
+                best = Some((q, off.dot(Vec3::new(-dir.z, 0.0, dir.x)), d));
+            }
+        }
+    }
+    best
+}
+
 #[allow(clippy::too_many_arguments)]
 fn voxelize_caps(
     caps: &[Cap],
@@ -336,6 +356,18 @@ fn voxelize_caps(
         }
     }
 
+    let root_lines: Vec<&[Vec3]> = (0..graph.branches.len())
+        .filter(|&i| graph.branches.role[i] == BranchRole::Root)
+        .map(|i| graph.branches.points(BranchId(i as u32)))
+        .collect();
+
+    // The root search is the expensive part of the loop below, and only matters near the ground.
+    let root_hits: Vec<Option<(Vec3, f32, f32)>> = m
+        .positions
+        .par_iter()
+        .map(|&p| (p.y < trunk_r0 * 3.0).then(|| nearest_root(&root_lines, p)).flatten())
+        .collect();
+
     for vi in 0..vcount {
         let p = m.positions[vi];
         let n = m.normals[vi];
@@ -347,18 +379,39 @@ fn voxelize_caps(
             a_uv += TAU;
         }
         let _ = (y_fade_top, y_fade_bot);
-        // Add craggy organic root-ridge micro-sculpting so roots never read as smooth Play-Doh cones!
         let r_xz = ((p.x - tc.x).powi(2) + (p.z - tc.z).powi(2)).sqrt();
+        // Metre-scaled UVs. `v` runs down the trunk and on along each root, so it keeps falling outward;
+        // `u` follows the trunk's girth, then each root's own girth.
+        let u_trunk = (a_uv / TAU) * u_rep;
+        let out = (r_xz - trunk_r0 * 0.95).max(0.0);
+        let (mut u, mut v) = (u_trunk, p.y * v_scale - out);
+        if r_xz > trunk_r0 && p.y < trunk_r0 * 3.0 {
+            if let Some((q, side, d)) = root_hits[vi] {
+                let mut aq = -(q.z - tc.z).atan2(q.x - tc.x);
+                // Same branch of the angle as the trunk mapping, so both agree where they meet.
+                aq += ((a_uv - aq) / TAU).round() * TAU;
+                let w = ((r_xz / trunk_r0 - 1.0) / 0.45).clamp(0.0, 1.0) * (1.0 - (d / (trunk_r0 * 1.6)).clamp(0.0, 1.0).powi(4));
+                let w = w * w * (3.0 - 2.0 * w);
+                let dy = p.y - q.y;
+                let girth = side.atan2(dy.max(-0.2 * side.abs())) * side.hypot(dy);
+                let q_out = ((q.x - tc.x).hypot(q.z - tc.z) - trunk_r0 * 0.95).max(0.0);
+                u += ((aq / TAU) * u_rep - girth - u_trunk) * w;
+                v += (q.y * v_scale - q_out - v) * w;
+            }
+        }
+        // Relief follows the same surface mapping, so it runs along roots instead of ringing them.
+        let theta = -u / u_rep * TAU;
+        // Add craggy organic root-ridge micro-sculpting so roots never read as smooth Play-Doh cones!
         let root_ridge = if p.y < 1.35 && r_xz > trunk_r0 * 0.80 {
-            let crag = (ang_raw * 11.0 + p.y * 6.5).sin() * 0.55 + (r_xz * 8.5 + ang_raw * 5.0).cos() * 0.45;
+            let crag = (theta * 11.0 + v * 2.5).sin() * 0.55 + (theta * 5.0 - v * 3.5).cos() * 0.45;
             crag * disp_amp * 0.72 * (1.0 - (p.y / 1.35).clamp(0.0, 1.0))
         } else {
             0.0
         };
         let disp = if disp_amp > 0.0 && p.y > 0.01 {
             bark_cyl_displacement(
-                ang_raw,
-                p.y * 1.35,
+                theta,
+                v * 1.35,
                 recipe.bark.displacement_freq,
                 recipe.bark.style,
                 seed,
@@ -393,11 +446,6 @@ fn voxelize_caps(
             0.0
         };
         m.positions[vi] = p + n * (disp * disp_amp * birch_basal_mul + birch_diamond + olive_flute + root_ridge);
-        // True 1:1 physical meter UVs + smooth arc-length root flow (ZERO stretched clay stripes across roots!)
-        let u = (a_uv / TAU) * u_rep;
-        let root_fade = (1.0 - (p.y / 1.35).clamp(0.0, 1.0)).powi(2);
-        let root_flow = (r_xz - trunk_r0 * 0.90).max(0.0) * 1.05 * root_fade;
-        let v = ((p.y.max(0.0) + root_flow) * v_scale).max(0.0);
         m.uvs.push(Vec2::new(u, v));
 
         let h_frac = (p.y / total_h).clamp(0.0, 1.0);

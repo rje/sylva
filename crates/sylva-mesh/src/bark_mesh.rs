@@ -917,7 +917,7 @@ pub fn build_lod_bark_mesh(
     trunk_sides: usize,
     bough_sides: usize,
     branch_sides: usize,
-    bough_stride: usize,
+    min_radius: f32,
     axial_step: usize,
 ) -> (MeshData, Vec<bool>) {
     let total_h = graph.height().max(1.0);
@@ -925,7 +925,6 @@ pub fn build_lod_bark_mesh(
     let bark_base = Vec3::from_array(recipe.bark.base_color);
     let bark_upper = Vec3::from_array(recipe.bark.upper_color);
     let upper_t = recipe.bark.upper_transition_t;
-    let b_stride = bough_stride.max(1);
     // Match TrunkAndBoughs UV tiling density (1.0m x 1.0m physical patch scale) so LOD0-3 bark never blurs/lightens!
     let trunk_r0 = graph.branches.radii(BranchId(0)).first().copied().unwrap_or(0.3).max(0.08);
     let u_rep_trunk = (TAU * trunk_r0 / 1.0).round().max(2.0);
@@ -944,7 +943,8 @@ pub fn build_lod_bark_mesh(
         if role == BranchRole::Whip || (role != BranchRole::Root && order > max_order) {
             continue;
         }
-        if order == 1 && role != BranchRole::Root && (i % b_stride != 0) {
+        // Branches thinner than a level can resolve are dropped, whatever their order.
+        if role != BranchRole::Trunk && graph.branches.radii(bid).first().is_some_and(|&r| r < min_radius) {
             continue;
         }
         let is_trunk = role == BranchRole::Trunk;
@@ -958,9 +958,9 @@ pub fn build_lod_bark_mesh(
         let sides = if is_trunk {
             trunk_sides.max(5)
         } else if order == 1 || is_root {
-            bough_sides.max(4)
+            bough_sides.max(3)
         } else {
-            branch_sides.max(4)
+            branch_sides.max(3)
         };
         // Subsample long polylines for ultra-clean LOD budgets while keeping ALL order<=1 boughs!
         let step = if is_trunk {

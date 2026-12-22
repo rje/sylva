@@ -1,0 +1,484 @@
+//! Quadric edge-collapse simplification for real meshes (cacti, ferns, flowers, deadwood...).
+//!
+//! Collapses move a vertex onto an existing neighbour, so every surviving vertex keeps its authored
+//! normal, UV, colour and skin weights. Open edges, UV seams and materials are preserved, and no closed
+//! surface ever gets holes. Small separate pieces (spines, spots, leaflets) can also go as a whole when that is
+//! the cheaper error; what is left of their kind grows to cover for them. One pass yields all levels. Deterministic: no hash-map iteration.
+
+use glam::{DVec3, Vec3};
+use std::cmp::Ordering;
+use std::collections::{BinaryHeap, HashMap};
+use sylva_core::MeshData;
+
+#[derive(Clone, Copy, Default)]
+struct Quadric {
+    a: [f64; 6],
+    b: DVec3,
+    c: f64,
+}
+
+impl Quadric {
+    fn plane(n: DVec3, p: DVec3, w: f64) -> Self {
+        let d = -n.dot(p);
+        Self {
+            a: [n.x * n.x * w, n.x * n.y * w, n.x * n.z * w, n.y * n.y * w, n.y * n.z * w, n.z * n.z * w],
+            b: n * (d * w),
+            c: d * d * w,
+        }
+    }
+    fn add(&mut self, o: &Self) {
+        for i in 0..6 {
+            self.a[i] += o.a[i];
+        }
+        self.b += o.b;
+        self.c += o.c;
+    }
+    fn error(&self, p: DVec3) -> f64 {
+        let a = &self.a;
+        let ap = DVec3::new(
+            a[0] * p.x + a[1] * p.y + a[2] * p.z,
+            a[1] * p.x + a[3] * p.y + a[4] * p.z,
+            a[2] * p.x + a[4] * p.y + a[5] * p.z,
+        );
+        (p.dot(ap) + 2.0 * self.b.dot(p) + self.c).max(0.0)
+    }
+}
+
+#[derive(PartialEq)]
+struct Collapse {
+    cost: f64,
+    from: u32,
+    to: u32,
+    stamp: u32,
+}
+impl Eq for Collapse {}
+impl Ord for Collapse {
+    fn cmp(&self, o: &Self) -> Ordering {
+        // Cheapest first out of a max-heap; ids break ties so the order never depends on insertion.
+        o.cost.total_cmp(&self.cost).then(o.from.cmp(&self.from)).then(o.to.cmp(&self.to)).then(o.stamp.cmp(&self.stamp))
+    }
+}
+impl PartialOrd for Collapse {
+    fn partial_cmp(&self, o: &Self) -> Option<Ordering> {
+        Some(self.cmp(o))
+    }
+}
+
+/// `Collapse::to` of an entry that removes the whole piece `from`.
+const REMOVE: u32 = u32::MAX;
+
+struct Work<'a> {
+    mesh: &'a MeshData,
+    /// Welded points; several mesh vertices (wedges) can share one.
+    pos: Vec<DVec3>,
+    quad: Vec<Quadric>,
+    stamp: Vec<u32>,
+    /// Triangle corners as mesh vertices, and the points they sit on.
+    wedge: Vec<[u32; 3]>,
+    tri: Vec<[u32; 3]>,
+    alive: Vec<bool>,
+    faces: Vec<Vec<u32>>,
+    /// Connected piece of each point, and live triangles per piece.
+    piece: Vec<u32>,
+    piece_tris: Vec<u32>,
+    piece_mat: Vec<u8>,
+}
+
+fn find(p: &mut [u32], mut x: u32) -> u32 {
+    while p[x as usize] != x {
+        p[x as usize] = p[p[x as usize] as usize];
+        x = p[x as usize];
+    }
+    x
+}
+
+impl<'a> Work<'a> {
+    fn new(mesh: &'a MeshData) -> Self {
+        let mut ids: HashMap<(i64, i64, i64, u8), u32> = HashMap::with_capacity(mesh.positions.len());
+        let mut pos = Vec::new();
+        let point: Vec<u32> = mesh
+            .positions
+            .iter()
+            .enumerate()
+            .map(|(i, p)| {
+                let q = |v: f32| (v as f64 * 1.0e5).round() as i64;
+                *ids.entry((q(p.x), q(p.y), q(p.z), mesh.mat_ids.get(i).copied().unwrap_or(0))).or_insert_with(|| {
+                    pos.push(p.as_dvec3());
+                    pos.len() as u32 - 1
+                })
+            })
+            .collect();
+        let n = pos.len();
+        let (mut wedge, mut tri, mut faces) = (Vec::<[u32; 3]>::new(), Vec::<[u32; 3]>::new(), vec![Vec::new(); n]);
+        let mut parent: Vec<u32> = (0..n as u32).collect();
+        for t in mesh.indices.chunks_exact(3) {
+            let p = [point[t[0] as usize], point[t[1] as usize], point[t[2] as usize]];
+            if p[0] == p[1] || p[1] == p[2] || p[2] == p[0] {
+                continue;
+            }
+            for k in p {
+                faces[k as usize].push(tri.len() as u32);
+                let (a, b) = (find(&mut parent, p[0]), find(&mut parent, k));
+                parent[a.max(b) as usize] = a.min(b);
+            }
+            tri.push(p);
+            wedge.push([t[0], t[1], t[2]]);
+        }
+        let piece: Vec<u32> = (0..n as u32).map(|i| find(&mut parent, i)).collect();
+        let mut piece_tris = vec![0u32; n];
+        let mut quad = vec![Quadric::default(); n];
+        let mut piece_mat = vec![0u8; n];
+        for (t, w) in tri.iter().zip(&wedge) {
+            piece_mat[piece[t[0] as usize] as usize] = mesh.mat_ids.get(w[0] as usize).copied().unwrap_or(0);
+        }
+        for t in &tri {
+            piece_tris[piece[t[0] as usize] as usize] += 1;
+            let [a, b, c] = t.map(|i| pos[i as usize]);
+            let cr = (b - a).cross(c - a);
+            let area = cr.length() * 0.5;
+            let q = Quadric::plane(cr.normalize_or_zero(), a, area);
+            for k in t {
+                quad[*k as usize].add(&q);
+            }
+        }
+        let alive = vec![true; tri.len()];
+        let mut w = Self { mesh, pos, quad, stamp: vec![0; n], wedge, tri, alive, faces, piece, piece_tris, piece_mat };
+        // Open edges resist moving inwards: a leaf's outline is its silhouette.
+        for ti in 0..w.tri.len() {
+            for k in 0..3 {
+                let (a, b) = (w.tri[ti][k], w.tri[ti][(k + 1) % 3]);
+                if w.shared(a, b).count() == 1 {
+                    let [p0, p1, p2] = w.tri[ti].map(|i| w.pos[i as usize]);
+                    let e = w.pos[b as usize] - w.pos[a as usize];
+                    let n = e.cross((p1 - p0).cross(p2 - p0)).normalize_or_zero();
+                    let q = Quadric::plane(n, w.pos[a as usize], e.length_squared() * 3.0);
+                    w.quad[a as usize].add(&q);
+                    w.quad[b as usize].add(&q);
+                }
+            }
+        }
+        w
+    }
+
+    fn shared(&self, a: u32, b: u32) -> impl Iterator<Item = u32> + '_ {
+        self.faces[a as usize].iter().copied().filter(move |&t| self.alive[t as usize] && self.tri[t as usize].contains(&b))
+    }
+
+    fn neighbours(&self, a: u32) -> Vec<u32> {
+        let mut n: Vec<u32> = self.faces[a as usize]
+            .iter()
+            .filter(|&&t| self.alive[t as usize])
+            .flat_map(|&t| self.tri[t as usize])
+            .filter(|&p| p != a)
+            .collect();
+        n.sort_unstable();
+        n.dedup();
+        n
+    }
+
+    fn on_border(&self, a: u32, neighbours: &[u32]) -> bool {
+        neighbours.iter().any(|&b| self.shared(a, b).count() == 1)
+    }
+
+    fn cost(&self, from: u32, to: u32) -> f64 {
+        let (f, t) = (from as usize, to as usize);
+        let mut q = self.quad[f];
+        q.add(&self.quad[t]);
+        let len2 = self.pos[f].distance_squared(self.pos[t]);
+        // The length term spreads collapses evenly over flat areas.
+        q.error(self.pos[t]) + len2 * len2 * 1.0e-3
+    }
+
+    fn push(&self, heap: &mut BinaryHeap<Collapse>, a: u32, b: u32) {
+        for (from, to) in [(a, b), (b, a)] {
+            let stamp = self.stamp[from as usize].wrapping_add(self.stamp[to as usize]);
+            heap.push(Collapse { cost: self.cost(from, to), from, to, stamp });
+        }
+    }
+
+    /// Mesh vertex to use at `to` for each mesh vertex in use at `from`; None if that needs a torn UV seam.
+    fn wedge_map(&self, from: u32, to: u32, tear: bool) -> Option<Vec<(u32, u32)>> {
+        let corner = |t: u32, p: u32| {
+            let k = self.tri[t as usize].iter().position(|&q| q == p).unwrap();
+            self.wedge[t as usize][k]
+        };
+        let mut map: Vec<(u32, u32)> = Vec::new();
+        for t in self.shared(from, to) {
+            let pair = (corner(t, from), corner(t, to));
+            if !map.contains(&pair) {
+                map.push(pair);
+            }
+        }
+        let m = self.mesh;
+        for &t in &self.faces[from as usize] {
+            if !self.alive[t as usize] {
+                continue;
+            }
+            let w = corner(t, from);
+            if map.iter().any(|&(a, _)| a == w) {
+                continue;
+            }
+            // Same UV island under another vertex (a hard edge): reuse that mapping, otherwise it is a seam.
+            let gap = |a: u32| m.uvs[a as usize].distance_squared(m.uvs[w as usize]);
+            let twin = map.iter().min_by(|x, y| gap(x.0).total_cmp(&gap(y.0))).copied()?;
+            if gap(twin.0) >= 1.0e-8 && !tear {
+                return None;
+            }
+            map.push((w, twin.1));
+        }
+        Some(map)
+    }
+
+    /// Triangles removed, or None if the collapse would break the surface.
+    fn check(&self, from: u32, to: u32, min_piece: u32) -> Option<u32> {
+        let gone = self.shared(from, to).count();
+        if gone == 0 || gone > 2 {
+            return None;
+        }
+        let (nf, nt) = (self.neighbours(from), self.neighbours(to));
+        // Manifold link condition: only the removed triangles' tips may be common neighbours.
+        if nf.iter().filter(|p| nt.binary_search(p).is_ok()).count() != gone {
+            return None;
+        }
+        if gone == 2 && self.on_border(from, &nf) {
+            return None;
+        }
+        if self.piece_tris[self.piece[from as usize] as usize] < gone as u32 + min_piece {
+            return None;
+        }
+        let target = self.pos[to as usize];
+        for &t in &self.faces[from as usize] {
+            let c = self.tri[t as usize];
+            if !self.alive[t as usize] || c.contains(&to) {
+                continue;
+            }
+            let old = c.map(|i| self.pos[i as usize]);
+            let new = c.map(|i| if i == from { target } else { self.pos[i as usize] });
+            let n0 = (old[1] - old[0]).cross(old[2] - old[0]);
+            let n1 = (new[1] - new[0]).cross(new[2] - new[0]);
+            if n0.length_squared() > 0.0 && n1.dot(n0) <= 0.15 * n1.length() * n0.length() {
+                return None;
+            }
+        }
+        Some(gone as u32)
+    }
+
+    fn apply(&mut self, from: u32, to: u32, map: &[(u32, u32)]) {
+        let faces = std::mem::take(&mut self.faces[from as usize]);
+        for t in faces {
+            let ti = t as usize;
+            if !self.alive[ti] {
+                continue;
+            }
+            if self.tri[ti].contains(&to) {
+                self.alive[ti] = false;
+                self.piece_tris[self.piece[from as usize] as usize] -= 1;
+                continue;
+            }
+            let k = self.tri[ti].iter().position(|&q| q == from).unwrap();
+            self.tri[ti][k] = to;
+            let w = self.wedge[ti][k];
+            self.wedge[ti][k] = map.iter().find(|&&(a, _)| a == w).map_or(w, |&(_, b)| b);
+            self.faces[to as usize].push(t);
+        }
+        let alive = &self.alive;
+        self.faces[to as usize].retain(|&t| alive[t as usize]);
+        let q = self.quad[from as usize];
+        self.quad[to as usize].add(&q);
+        self.stamp[to as usize] += 1;
+        self.stamp[from as usize] += 1;
+    }
+
+    /// Area of each piece.
+    fn piece_areas(&self) -> Vec<f64> {
+        let mut a = vec![0.0f64; self.pos.len()];
+        for t in (0..self.tri.len()).filter(|&t| self.alive[t]) {
+            let [p, q, r] = self.tri[t].map(|i| self.pos[i as usize]);
+            a[self.piece[self.tri[t][0] as usize] as usize] += (q - p).cross(r - p).length() * 0.5;
+        }
+        a
+    }
+
+    /// The current surface. `original` holds the piece areas before simplification.
+    fn emit(&self, original: &[f64], removable: &[bool]) -> MeshData {
+        let m = self.mesh;
+        let live: Vec<usize> = (0..self.tri.len()).filter(|&t| self.alive[t]).collect();
+        let n = self.pos.len();
+        let now = self.piece_areas();
+        // Per material: the area small pieces had, and what the surviving ones still have.
+        let mat = |p: usize| self.piece_mat[p] as usize % 4;
+        let (mut had, mut have) = ([0.0f64; 4], [0.0f64; 4]);
+        for p in (0..n).filter(|&p| removable[p]) {
+            had[mat(p)] += original[p];
+            have[mat(p)] += now[p];
+        }
+        let scale: Vec<f32> = (0..n)
+            .map(|p| if removable[p] { (had[mat(p)] / have[mat(p)].max(1e-12)).sqrt().clamp(1.0, 1.9) as f32 } else { 1.0 })
+            .collect();
+        let mut centre = vec![Vec3::ZERO; n];
+        let mut corners = vec![0u32; n];
+        for &t in &live {
+            for i in self.tri[t] {
+                centre[self.piece[i as usize] as usize] += self.pos[i as usize].as_vec3();
+                corners[self.piece[i as usize] as usize] += 1;
+            }
+        }
+        for (c, k) in centre.iter_mut().zip(corners) {
+            *c /= k.max(1) as f32;
+        }
+        let floor = m.positions.iter().fold(f32::INFINITY, |f, p| f.min(p.y));
+        let mut out = MeshData::default();
+        let mut remap = vec![u32::MAX; m.positions.len()];
+        let n = m.positions.len();
+        for t in live {
+            let p = self.piece[self.tri[t][0] as usize] as usize;
+            for w in self.wedge[t] {
+                let i = w as usize;
+                if remap[i] == u32::MAX {
+                    remap[i] = out.positions.len() as u32;
+                    let mut q = m.positions[i];
+                    if scale[p] > 1.0 {
+                        q = centre[p] + (q - centre[p]) * scale[p];
+                        q.y = q.y.max(floor);
+                    }
+                    out.positions.push(q);
+                    out.normals.push(m.normals[i]);
+                    out.uvs.push(m.uvs[i]);
+                    out.colors.push(m.colors[i]);
+                    out.wind_weights.push(m.wind_weights[i]);
+                    out.mat_ids.push(m.mat_ids[i]);
+                    if m.bone_ids.len() == n {
+                        out.bone_ids.push(m.bone_ids[i]);
+                    }
+                    if m.bone_ids2.len() == n && m.bone_weights2.len() == n {
+                        out.bone_ids2.push(m.bone_ids2[i]);
+                        out.bone_weights2.push(m.bone_weights2[i]);
+                    }
+                }
+                out.indices.push(remap[i]);
+            }
+        }
+        out
+    }
+}
+
+/// Simplify `mesh` to each triangle budget in turn. `budgets` must be descending.
+pub(crate) fn simplify_chain(mesh: &MeshData, budgets: &[usize]) -> Vec<MeshData> {
+    let mut w = Work::new(mesh);
+    let original = w.piece_areas();
+    let total: f64 = original.iter().sum();
+    // The plant's main bodies always stay; anything small may go.
+    let removable: Vec<bool> = original.iter().map(|&a| a > 0.0 && a < total * 0.01).collect();
+    let mut members: Vec<Vec<u32>> = vec![Vec::new(); w.pos.len()];
+    for (t, c) in w.tri.iter().enumerate() {
+        members[w.piece[c[0] as usize] as usize].push(t as u32);
+    }
+    let fill = |w: &Work| {
+        let mut heap = BinaryHeap::new();
+        for p in (0..w.pos.len()).filter(|&p| removable[p] && w.piece_tris[p] > 0) {
+            // Losing a piece is an error of its area times its size squared, like a quadric. The jitter
+            // spreads losses among equal leaves.
+            let u = (sylva_core::splitmix64(p as u64 ^ 0x51_3F1F) >> 40) as f64 / (1u64 << 24) as f64;
+            heap.push(Collapse { cost: original[p] * original[p] * (0.3 + 1.4 * u), from: p as u32, to: REMOVE, stamp: 0 });
+        }
+        for a in 0..w.pos.len() as u32 {
+            for b in w.neighbours(a) {
+                if a < b {
+                    w.push(&mut heap, a, b);
+                }
+            }
+        }
+        heap
+    };
+    let mut heap = fill(&w);
+    // Only once nothing else is left: at that size, stretched texels beat missing geometry.
+    let mut tear = false;
+    let mut count = w.tri.len();
+    let mut out = Vec::with_capacity(budgets.len());
+    for &budget in budgets {
+        while count > budget {
+            let Some(c) = heap.pop() else {
+                if tear {
+                    break;
+                }
+                tear = true;
+                heap = fill(&w);
+                continue;
+            };
+            if c.to == REMOVE {
+                count -= w.piece_tris[c.from as usize] as usize;
+                w.piece_tris[c.from as usize] = 0;
+                for &t in &members[c.from as usize] {
+                    w.alive[t as usize] = false;
+                }
+                continue;
+            }
+            if c.stamp != w.stamp[c.from as usize].wrapping_add(w.stamp[c.to as usize]) {
+                continue;
+            }
+            let Some(gone) = w.check(c.from, c.to, 2) else { continue };
+            let Some(map) = w.wedge_map(c.from, c.to, tear) else { continue };
+            w.apply(c.from, c.to, &map);
+            count -= gone as usize;
+            for n in w.neighbours(c.to) {
+                w.push(&mut heap, c.to, n);
+            }
+        }
+        out.push(w.emit(&original, &removable));
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use glam::Vec2;
+
+    /// Closed UV-less sphere.
+    fn sphere(n: u32) -> MeshData {
+        let mut m = MeshData::default();
+        for y in 0..=n {
+            for x in 0..n * 2 {
+                let (t, p) = (y as f32 / n as f32 * std::f32::consts::PI, x as f32 / n as f32 * std::f32::consts::PI);
+                let d = Vec3::new(t.sin() * p.cos(), t.cos(), t.sin() * p.sin());
+                m.positions.push(d);
+                m.normals.push(d);
+                m.uvs.push(Vec2::ZERO);
+                m.colors.push(Vec3::ONE);
+                m.wind_weights.push(0.0);
+                m.mat_ids.push(0);
+            }
+        }
+        for y in 0..n {
+            for x in 0..n * 2 {
+                let (a, b) = (y * n * 2 + x, y * n * 2 + (x + 1) % (n * 2));
+                m.indices.extend_from_slice(&[a, b, a + n * 2, b, b + n * 2, a + n * 2]);
+            }
+        }
+        m
+    }
+
+    #[test]
+    fn closed_surfaces_stay_closed_and_keep_their_size() {
+        let levels = simplify_chain(&sphere(24), &[800, 200]);
+        for (m, budget) in levels.iter().zip([800, 200]) {
+            assert!(m.indices.len() / 3 <= budget && m.indices.len() / 3 > budget / 2);
+            // Every edge between welded positions is used exactly twice.
+            let key = |i: u32| m.positions[i as usize].to_array().map(|v| (v * 1.0e4).round() as i32);
+            let mut edges: HashMap<_, u32> = HashMap::new();
+            for t in m.indices.chunks_exact(3) {
+                for k in 0..3 {
+                    let (a, b) = (key(t[k]), key(t[(k + 1) % 3]));
+                    *edges.entry(if a < b { (a, b) } else { (b, a) }).or_default() += 1;
+                }
+            }
+            assert!(edges.values().all(|&n| n == 2), "holes in a closed surface");
+            let vol: f32 = m
+                .indices
+                .chunks_exact(3)
+                .map(|t| m.positions[t[0] as usize].dot(m.positions[t[1] as usize].cross(m.positions[t[2] as usize])) / 6.0)
+                .sum();
+            assert!(vol.abs() > 4.18 * 0.90, "shrank to {vol}");
+        }
+    }
+}

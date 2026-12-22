@@ -1,0 +1,443 @@
+//! Small orthographic software rasteriser used to bake twig cards and impostors.
+//!
+//! It shades exactly what the runtime materials shade (texture x vertex tint, normal map, ORM, SSS)
+//! into a supersampled G-buffer, so baked representations match the source geometry by construction.
+//!
+//! UV convention everywhere in Sylva: `v` points **up** (OpenUSD `st`), so image row = `(1 - v) * height`.
+
+use glam::{Mat4, Vec2, Vec3};
+use sylva_core::{ImageBuf, MeshData};
+
+/// sRGB byte -> linear lookup.
+fn srgb_lut() -> &'static [f32; 256] {
+    static LUT: std::sync::OnceLock<[f32; 256]> = std::sync::OnceLock::new();
+    LUT.get_or_init(|| {
+        let mut t = [0.0f32; 256];
+        for (i, v) in t.iter_mut().enumerate() {
+            let c = i as f32 / 255.0;
+            *v = if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) };
+        }
+        t
+    })
+}
+
+#[inline]
+pub fn srgb_to_linear(v: u8) -> f32 {
+    srgb_lut()[v as usize]
+}
+
+#[inline]
+pub fn linear_to_srgb_u8(v: f32) -> u8 {
+    let c = v.clamp(0.0, 1.0);
+    let s = if c <= 0.003_130_8 { c * 12.92 } else { 1.055 * c.powf(1.0 / 2.4) - 0.055 };
+    (s * 255.0 + 0.5) as u8
+}
+
+#[inline]
+pub fn unorm_u8(v: f32) -> u8 {
+    (v.clamp(0.0, 1.0) * 255.0 + 0.5) as u8
+}
+
+#[inline]
+pub fn pack_normal_u8(n: Vec3) -> [u8; 3] {
+    let n = n.normalize_or(Vec3::Z);
+    [unorm_u8(n.x * 0.5 + 0.5), unorm_u8(n.y * 0.5 + 0.5), unorm_u8(n.z * 0.5 + 0.5)]
+}
+
+/// Mip-mapped texture sampled with repeat addressing.
+pub struct MipTex {
+    levels: Vec<ImageBuf>,
+}
+
+impl MipTex {
+    pub fn new(img: &ImageBuf) -> Self {
+        let levels = if img.has_cutout() { img.generate_mip_chain_cutout(0.45) } else { img.generate_mip_chain() };
+        Self { levels }
+    }
+
+    pub fn texel_count(&self) -> f32 {
+        (self.levels[0].width * self.levels[0].height) as f32
+    }
+
+    #[inline]
+    fn texel(&self, uv: Vec2, lod: f32) -> [u8; 4] {
+        let l = (lod.max(0.0) + 0.5) as usize;
+        let img = &self.levels[l.min(self.levels.len() - 1)];
+        let u = uv.x - uv.x.floor();
+        let v = uv.y - uv.y.floor();
+        let x = ((u * img.width as f32) as u32).min(img.width - 1);
+        let y = (((1.0 - v) * img.height as f32) as u32).min(img.height - 1);
+        let i = ((y * img.width + x) * 4) as usize;
+        [img.data[i], img.data[i + 1], img.data[i + 2], img.data[i + 3]]
+    }
+
+    #[inline]
+    pub fn color(&self, uv: Vec2, lod: f32) -> Vec3 {
+        let t = self.texel(uv, lod);
+        let l = srgb_lut();
+        Vec3::new(l[t[0] as usize], l[t[1] as usize], l[t[2] as usize])
+    }
+
+    /// Trilinear alpha, as a GPU filters it. Thin cutout features depend on this.
+    pub fn alpha(&self, uv: Vec2, lod: f32) -> f32 {
+        let lod = lod.clamp(0.0, (self.levels.len() - 1) as f32);
+        let l0 = lod as usize;
+        let bilinear = |l: usize| {
+            let img = &self.levels[l.min(self.levels.len() - 1)];
+            let (w, h) = (img.width as i32, img.height as i32);
+            let x = (uv.x - uv.x.floor()) * w as f32 - 0.5;
+            let y = (1.0 - (uv.y - uv.y.floor())) * h as f32 - 0.5;
+            let (fx, fy) = (x - x.floor(), y - y.floor());
+            let at = |dx: i32, dy: i32| {
+                let (px, py) = ((x.floor() as i32 + dx).rem_euclid(w), (y.floor() as i32 + dy).rem_euclid(h));
+                img.data[((py * w + px) * 4 + 3) as usize] as f32
+            };
+            (at(0, 0) * (1.0 - fx) + at(1, 0) * fx) * (1.0 - fy) + (at(0, 1) * (1.0 - fx) + at(1, 1) * fx) * fy
+        };
+        let (a, b) = (bilinear(l0), bilinear(l0 + 1));
+        (a + (b - a) * (lod - l0 as f32)) / 255.0
+    }
+
+    #[inline]
+    pub fn data(&self, uv: Vec2, lod: f32) -> Vec3 {
+        let t = self.texel(uv, lod);
+        Vec3::new(t[0] as f32, t[1] as f32, t[2] as f32) * (1.0 / 255.0)
+    }
+}
+
+/// Material inputs, mirroring `shader.wgsl`: `albedo = texture * clamp(vertex_colour / tint_ref)`.
+pub struct BakeMaterial<'a> {
+    /// `None` shades with vertex colour alone (flowers, cones, fruit).
+    pub albedo: Option<&'a MipTex>,
+    pub normal: Option<&'a MipTex>,
+    pub orm: Option<&'a MipTex>,
+    pub sss: Option<&'a MipTex>,
+    pub tint_ref: Vec3,
+    pub tint_range: (f32, f32),
+    pub alpha_cut: f32,
+    pub is_foliage: bool,
+    pub two_sided: bool,
+    pub default_rough: f32,
+}
+
+#[derive(Clone, Copy)]
+pub struct GSample {
+    /// Distance along the view's forward axis (towards the camera). `-inf` = empty.
+    pub z: f32,
+    pub albedo: Vec3,
+    /// Source-space (object) normal facing the camera.
+    pub normal: Vec3,
+    pub ao: f32,
+    pub rough: f32,
+    pub sss: f32,
+    pub foliage: f32,
+}
+
+const EMPTY: GSample = GSample {
+    z: f32::NEG_INFINITY,
+    albedo: Vec3::ZERO,
+    normal: Vec3::ZERO,
+    ao: 1.0,
+    rough: 0.8,
+    sss: 0.0,
+    foliage: 0.0,
+};
+
+/// Orthographic view: `fwd` points from the object towards the camera.
+#[derive(Clone, Copy)]
+pub struct OrthoView {
+    pub center: Vec3,
+    pub right: Vec3,
+    pub up: Vec3,
+    pub fwd: Vec3,
+    pub half: Vec2,
+}
+
+pub struct GBuffer {
+    pub w: usize,
+    pub h: usize,
+    pub ss: usize,
+    pub view: OrthoView,
+    pub px: Vec<GSample>,
+}
+
+/// One resolved output pixel.
+#[derive(Clone, Copy)]
+pub struct Resolved {
+    pub coverage: f32,
+    pub albedo: Vec3,
+    pub normal: Vec3,
+    /// Length of the averaged unit normals: 1 = flat, towards 0 = needles pointing everywhere.
+    /// A single texel normal over-states diffuse light by exactly this factor.
+    pub coherence: f32,
+    pub z: f32,
+    pub ao: f32,
+    pub rough: f32,
+    pub sss: f32,
+    pub foliage: f32,
+}
+
+impl GBuffer {
+    pub fn new(w: usize, h: usize, ss: usize, view: OrthoView) -> Self {
+        Self { w: w * ss, h: h * ss, ss, view, px: vec![EMPTY; w * h * ss * ss] }
+    }
+
+    #[inline]
+    fn project(&self, p: Vec3) -> Vec3 {
+        let d = p - self.view.center;
+        Vec3::new(
+            (d.dot(self.view.right) / self.view.half.x * 0.5 + 0.5) * self.w as f32,
+            (0.5 - d.dot(self.view.up) / self.view.half.y * 0.5) * self.h as f32,
+            d.dot(self.view.fwd),
+        )
+    }
+
+    /// Rasterise `mesh` (optionally only the listed triangle ids) under `xf`.
+    pub fn draw(&mut self, mesh: &MeshData, tris: Option<&[u32]>, xf: Mat4, tint: Vec3, mat: &BakeMaterial) {
+        let nrm = glam::Mat3::from_mat4(xf).inverse().transpose();
+        let count = tris.map_or(mesh.indices.len() / 3, <[u32]>::len);
+        let (wf, hf) = (self.w as f32, self.h as f32);
+        for k in 0..count {
+            let t = tris.map_or(k, |l| l[k] as usize) * 3;
+            let ix = [mesh.indices[t] as usize, mesh.indices[t + 1] as usize, mesh.indices[t + 2] as usize];
+            let w = ix.map(|i| xf.transform_point3(mesh.positions[i]));
+            let s = w.map(|p| self.project(p));
+            let min_x = s[0].x.min(s[1].x).min(s[2].x);
+            let max_x = s[0].x.max(s[1].x).max(s[2].x);
+            let min_y = s[0].y.min(s[1].y).min(s[2].y);
+            let max_y = s[0].y.max(s[1].y).max(s[2].y);
+            if max_x < 0.0 || max_y < 0.0 || min_x >= wf || min_y >= hf {
+                continue;
+            }
+            let area = (s[1].x - s[0].x) * (s[2].y - s[0].y) - (s[2].x - s[0].x) * (s[1].y - s[0].y);
+            if area.abs() < 1e-7 {
+                continue;
+            }
+            // Pixel centres covered by the bounding box; most needle triangles cover none.
+            let x0 = (min_x - 0.5).ceil().max(0.0) as i32;
+            let x1 = (max_x - 0.5).floor().min(wf - 1.0) as i32;
+            let y0 = (min_y - 0.5).ceil().max(0.0) as i32;
+            let y1 = (max_y - 0.5).floor().min(hf - 1.0) as i32;
+            if x1 < x0 || y1 < y0 {
+                continue;
+            }
+            let inv = 1.0 / area;
+            let uv = ix.map(|i| mesh.uvs[i]);
+            let duv1 = uv[1] - uv[0];
+            let duv2 = uv[2] - uv[0];
+            let det = duv1.x * duv2.y - duv2.x * duv1.y;
+            let (e1, e2) = (w[1] - w[0], w[2] - w[0]);
+            let (tan, bit) = if det.abs() > 1e-12 {
+                let r = 1.0 / det;
+                (
+                    ((e1 * duv2.y - e2 * duv1.y) * r).normalize_or_zero(),
+                    ((e2 * duv1.x - e1 * duv2.x) * r).normalize_or_zero(),
+                )
+            } else {
+                (Vec3::ZERO, Vec3::ZERO)
+            };
+            let ns = ix.map(|i| (nrm * mesh.normals[i]).normalize_or(Vec3::Y));
+            let cs = ix.map(|i| mesh.colors.get(i).copied().unwrap_or(Vec3::ONE) * tint);
+            let lod = mat
+                .albedo
+                .map_or(0.0, |a| 0.5 * ((det.abs() * a.texel_count()).max(1e-9) / area.abs()).log2());
+
+            for py in y0..=y1 {
+                let fy = py as f32 + 0.5;
+                for px in x0..=x1 {
+                    let fx = px as f32 + 0.5;
+                    let b0 = ((s[1].x - fx) * (s[2].y - fy) - (s[2].x - fx) * (s[1].y - fy)) * inv;
+                    let b1 = ((s[2].x - fx) * (s[0].y - fy) - (s[0].x - fx) * (s[2].y - fy)) * inv;
+                    let b2 = 1.0 - b0 - b1;
+                    if b0 < 0.0 || b1 < 0.0 || b2 < 0.0 {
+                        continue;
+                    }
+                    let z = b0 * s[0].z + b1 * s[1].z + b2 * s[2].z;
+                    let i = py as usize * self.w + px as usize;
+                    if z <= self.px[i].z {
+                        continue;
+                    }
+                    let st = uv[0] * b0 + uv[1] * b1 + uv[2] * b2;
+                    let vcol = cs[0] * b0 + cs[1] * b1 + cs[2] * b2;
+                    let albedo = if let Some(tex) = mat.albedo {
+                        if mat.alpha_cut > 0.0 && tex.alpha(st, lod) < mat.alpha_cut {
+                            continue;
+                        }
+                        let c = tex.color(st, lod);
+                        let ratio = (vcol / mat.tint_ref)
+                            .clamp(Vec3::splat(mat.tint_range.0), Vec3::splat(mat.tint_range.1));
+                        c * ratio
+                    } else {
+                        vcol
+                    };
+                    let mut n = (ns[0] * b0 + ns[1] * b1 + ns[2] * b2).normalize_or(Vec3::Y);
+                    if mat.two_sided && n.dot(self.view.fwd) < 0.0 {
+                        n = -n;
+                    }
+                    if let Some(nt) = mat.normal {
+                        let m = nt.data(st, lod) * 2.0 - Vec3::ONE;
+                        n = (tan * m.x + bit * m.y + n * m.z.max(0.05)).normalize_or(n);
+                    }
+                    let orm = mat.orm.map_or(Vec3::new(1.0, mat.default_rough, 0.0), |o| o.data(st, lod));
+                    self.px[i] = GSample {
+                        z,
+                        albedo,
+                        normal: n,
+                        ao: orm.x,
+                        rough: orm.y,
+                        sss: mat.sss.map_or(if mat.is_foliage { 0.7 } else { 0.0 }, |t| t.data(st, lod).x),
+                        foliage: if mat.is_foliage { 1.0 } else { 0.0 },
+                    };
+                }
+            }
+        }
+    }
+
+    /// Darken samples that sit behind nearby geometry (leaf-on-leaf occlusion a flat card cannot cast itself).
+    pub fn apply_cavity_ao(&mut self, radius_m: f32, strength: f32) {
+        let rx = (radius_m / (2.0 * self.view.half.x) * self.w as f32).max(1.5);
+        let ry = (radius_m / (2.0 * self.view.half.y) * self.h as f32).max(1.5);
+        let dirs: Vec<(i32, i32)> = (0..12)
+            .map(|k| {
+                let r = ((k as f32 + 0.5) / 12.0).sqrt();
+                let a = k as f32 * 2.399_963;
+                ((a.cos() * r * rx).round() as i32, (a.sin() * r * ry).round() as i32)
+            })
+            .collect();
+        let z: Vec<f32> = self.px.iter().map(|p| p.z).collect();
+        let (w, h) = (self.w as i32, self.h as i32);
+        for y in 0..h {
+            for x in 0..w {
+                let i = (y * w + x) as usize;
+                if !z[i].is_finite() {
+                    continue;
+                }
+                let mut occ = 0.0;
+                for &(dx, dy) in &dirs {
+                    let (nx, ny) = (x + dx, y + dy);
+                    if nx < 0 || ny < 0 || nx >= w || ny >= h {
+                        continue;
+                    }
+                    let zn = z[(ny * w + nx) as usize];
+                    if zn.is_finite() {
+                        occ += ((zn - z[i]) / radius_m).clamp(0.0, 1.0);
+                    }
+                }
+                self.px[i].ao *= 1.0 - strength * (occ / dirs.len() as f32);
+            }
+        }
+    }
+
+    /// Box-resolve supersamples. Attributes average over covered samples only, so edges never pick up background.
+    pub fn resolve(&self) -> Vec<Option<Resolved>> {
+        let (w, h, ss) = (self.w / self.ss, self.h / self.ss, self.ss);
+        let mut out = Vec::with_capacity(w * h);
+        for y in 0..h {
+            for x in 0..w {
+                let mut acc = Resolved {
+                    coverage: 0.0, albedo: Vec3::ZERO, normal: Vec3::ZERO, coherence: 1.0, z: 0.0,
+                    ao: 0.0, rough: 0.0, sss: 0.0, foliage: 0.0,
+                };
+                let mut n = 0.0f32;
+                for sy in 0..ss {
+                    for sx in 0..ss {
+                        let p = &self.px[(y * ss + sy) * self.w + x * ss + sx];
+                        if p.z.is_finite() {
+                            n += 1.0;
+                            acc.albedo += p.albedo;
+                            acc.normal += p.normal;
+                            acc.z += p.z;
+                            acc.ao += p.ao;
+                            acc.rough += p.rough;
+                            acc.sss += p.sss;
+                            acc.foliage += p.foliage;
+                        }
+                    }
+                }
+                if n == 0.0 {
+                    out.push(None);
+                    continue;
+                }
+                let k = 1.0 / n;
+                out.push(Some(Resolved {
+                    coverage: n / (ss * ss) as f32,
+                    albedo: acc.albedo * k,
+                    normal: acc.normal.normalize_or(self.view.fwd),
+                    coherence: (acc.normal * k).length().min(1.0),
+                    z: acc.z * k,
+                    ao: acc.ao * k,
+                    rough: acc.rough * k,
+                    sss: acc.sss * k,
+                    foliage: acc.foliage * k,
+                }));
+            }
+        }
+        out
+    }
+}
+
+/// Flood colours of covered pixels outwards inside one tile so mips and bilinear taps never see background.
+/// `alpha` is left untouched. `rect` = (x, y, w, h) in pixels.
+pub fn dilate_tile(img: &mut ImageBuf, covered: &mut [bool], rect: (usize, usize, usize, usize)) {
+    let (x0, y0, w, h) = rect;
+    let stride = img.width as usize;
+    // Push-pull: average down until every texel is filled, then fill holes back up.
+    let mut levels: Vec<(usize, usize, Vec<[f32; 4]>)> = Vec::new();
+    let mut base = vec![[0.0f32; 4]; w * h];
+    for y in 0..h {
+        for x in 0..w {
+            if covered[y * w + x] {
+                let i = ((y0 + y) * stride + x0 + x) * 4;
+                base[y * w + x] = [img.data[i] as f32, img.data[i + 1] as f32, img.data[i + 2] as f32, 1.0];
+            }
+        }
+    }
+    levels.push((w, h, base));
+    while levels.last().is_some_and(|l| l.0 > 1 || l.1 > 1) {
+        let (pw, ph, prev) = levels.last().unwrap();
+        let (nw, nh) = (pw.div_ceil(2), ph.div_ceil(2));
+        let mut next = vec![[0.0f32; 4]; nw * nh];
+        for y in 0..*ph {
+            for x in 0..*pw {
+                let s = prev[y * pw + x];
+                if s[3] > 0.0 {
+                    let d = &mut next[(y / 2) * nw + x / 2];
+                    for c in 0..3 {
+                        d[c] += s[c];
+                    }
+                    d[3] += 1.0;
+                }
+            }
+        }
+        for d in &mut next {
+            if d[3] > 0.0 {
+                let k = 1.0 / d[3];
+                *d = [d[0] * k, d[1] * k, d[2] * k, 1.0];
+            }
+        }
+        levels.push((nw, nh, next));
+    }
+    for li in (0..levels.len() - 1).rev() {
+        let (cw, _, coarse) = levels[li + 1].clone();
+        let (lw, lh, fine) = &mut levels[li];
+        for y in 0..*lh {
+            for x in 0..*lw {
+                if fine[y * *lw + x][3] == 0.0 {
+                    fine[y * *lw + x] = coarse[(y / 2) * cw + x / 2];
+                }
+            }
+        }
+    }
+    for y in 0..h {
+        for x in 0..w {
+            if !covered[y * w + x] {
+                let s = levels[0].2[y * w + x];
+                let i = ((y0 + y) * stride + x0 + x) * 4;
+                for c in 0..3 {
+                    img.data[i + c] = s[c].round() as u8;
+                }
+                covered[y * w + x] = true;
+            }
+        }
+    }
+}

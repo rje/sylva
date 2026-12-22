@@ -149,10 +149,20 @@ pub struct SpeciesRecipe {
     pub variant: Option<String>,
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
+    /// How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand.
+    #[serde(default = "default_variation")]
+    pub variation: f32,
+    /// The seed whose plant is exactly this recipe, with no individual variation. Filled in on load with
+    /// `default_seed`, and kept when tools later change `default_seed`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub authored_seed: Option<u64>,
     #[serde(default)]
     pub edits: Vec<EditOp>,
 }
 
+fn default_variation() -> f32 {
+    1.0
+}
 fn default_seed() -> u64 {
     42
 }
@@ -162,11 +172,60 @@ fn default_age() -> f32 {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        toml::from_str(text)
+        let mut r: Self = toml::from_str(text)?;
+        r.authored_seed.get_or_insert(r.default_seed);
+        Ok(r)
     }
 
     pub fn to_toml(&self) -> Result<String, toml::ser::Error> {
         toml::to_string_pretty(self)
+    }
+
+    /// The recipe for one individual: height, spread, lean, limb angles and crown shape vary with `seed`.
+    ///
+    /// `authored_seed` gives the recipe exactly as written. Use the result for both growing and meshing.
+    pub fn individual(&self, seed: u64) -> Self {
+        let mut r = self.clone();
+        r.variation = 0.0;
+        let is_tree = matches!(
+            self.solver,
+            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn
+        );
+        let k = self.variation.clamp(0.0, 1.5) * if is_tree { 1.0 } else { 0.55 };
+        if seed == self.authored_seed.unwrap_or(self.default_seed) || k <= 0.0 {
+            return r;
+        }
+        let mut rng = crate::LineageId::root(seed).rng(0x1D1F);
+        let mut vary = |amount: f32| 1.0 + rng.signed() * amount * k;
+        // `vigour` moves everything together (site and luck); `build` trades height against spread.
+        let (vigour, build) = (vary(0.16), vary(0.17));
+        let g = &mut r.growth;
+        g.height *= vigour * build;
+        g.crown_radius *= vigour / build * vary(0.08);
+        g.trunk_radius *= vigour * vary(0.12);
+        g.crown_base = (g.crown_base * vary(0.30)).clamp(0.02, 0.75);
+        g.root_flare *= vary(0.30);
+        g.apical_dominance = (g.apical_dominance * vary(0.20)).clamp(0.10, 0.95);
+        g.gnarl = (g.gnarl * vary(0.35)).clamp(0.0, 1.0);
+        g.branch_angle_deg = (g.branch_angle_deg * vary(0.16)).clamp(18.0, 78.0);
+        g.gravitropism *= vary(0.30);
+        g.self_prune_light = (g.self_prune_light * vary(0.25)).clamp(0.05, 0.60);
+        g.max_branches = (g.max_branches as f32 * vary(0.15)).round() as u32;
+        if is_tree {
+            let lean = 0.10 * (0.3 + self.growth.gnarl);
+            g.trunk_lean[0] += (vary(1.0) - 1.0) * lean;
+            g.trunk_lean[2] += (vary(1.0) - 1.0) * lean;
+        }
+        if let Some(c) = &mut r.conifer {
+            c.whorl_tiers = (c.whorl_tiers as f32 * vary(0.14)).round().max(4.0) as u32;
+            // Keeps umbrella (< 0.6) and conical crowns on their own side.
+            let shape = c.crown_shape * vary(0.18);
+            c.crown_shape = if c.crown_shape < 0.6 { shape.min(0.59) } else { shape.max(0.61) };
+            c.droop_deg *= vary(0.28);
+            c.tip_upturn *= vary(0.25);
+            c.bare_lower_fraction = (c.bare_lower_fraction * vary(0.30)).clamp(0.02, 0.72);
+        }
+        r
     }
 }
 
@@ -383,6 +442,15 @@ impl FoliageParams {
         Vec3::from_array(c)
     }
 
+    /// Linear multiplier that recolours foliage baked for season `from` as season `to`.
+    pub fn season_multiplier(&self, from: Season, to: Season) -> Vec3 {
+        if !self.deciduous || from == to {
+            return Vec3::ONE;
+        }
+        let (a, b) = (self.color_for_season(from), self.color_for_season(to));
+        (b / a.max(Vec3::splat(0.02))).clamp(Vec3::splat(0.1), Vec3::splat(8.0))
+    }
+
     pub fn effective_density(&self, season: Season) -> f32 {
         if !self.deciduous {
             self.canopy_density
@@ -470,4 +538,41 @@ pub enum EditOp {
         center: [f32; 3],
         half_extents: [f32; 3],
     },
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const TOML: &str = r#"
+        id = "t"
+        display_name = "T"
+        family = "broadleaf"
+        solver = "palubicki_self_org"
+        default_seed = 7
+        [growth]
+        height = 10.0
+        crown_radius = 4.0
+        crown_base = 0.3
+        trunk_radius = 0.4
+        [bark]
+        style = "furrowed_oak"
+        base_color = [0.2, 0.2, 0.2]
+        crevice_color = [0.1, 0.1, 0.1]
+        upper_color = [0.2, 0.2, 0.2]
+    "#;
+
+    #[test]
+    fn individuals_depend_only_on_the_seed() {
+        let r = SpeciesRecipe::from_toml(TOML).unwrap();
+        assert_eq!(r.individual(7).growth.height, 10.0);
+        let h = r.individual(8).growth.height;
+        assert_ne!(h, 10.0);
+        // Re-saving with another default seed (as the studio and the exporter do) must not change any plant.
+        let mut saved = r.clone();
+        saved.default_seed = 8;
+        let back = SpeciesRecipe::from_toml(&saved.to_toml().unwrap()).unwrap();
+        assert_eq!(back.individual(8).growth.height, h);
+        assert_eq!(back.individual(7).growth.height, 10.0);
+    }
 }

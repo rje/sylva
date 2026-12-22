@@ -64,6 +64,9 @@ struct GlobalsUniform {
     flags: [f32; 4],
     diag: [f32; 4],
     bark_base: [f32; 4],
+    crown_c: [f32; 4],
+    crown_h: [f32; 4],
+    imp: [f32; 4],
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -74,6 +77,18 @@ pub enum DiagMode {
     PrototypeClusters = 2,
     BranchOrderSkel = 3,
     VoxelLightOcclusion = 4,
+}
+
+/// Which representation of the plant to draw.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum Representation {
+    /// Instanced opaque prototypes (what a Nanite-style engine renders).
+    #[default]
+    Instanced,
+    /// Discrete LOD mesh `0..=3`.
+    Lod(usize),
+    /// Hemi-octahedral impostor.
+    Impostor,
 }
 
 #[derive(Clone, Debug)]
@@ -95,6 +110,9 @@ pub struct RenderSceneSettings {
     pub wind_amp: f32,
     pub diag_mode: DiagMode,
     pub dark_backdrop: bool,
+    pub representation: Representation,
+    /// Render only the plant over transparent black, without fog (for masks and measurements).
+    pub isolate: bool,
 }
 
 impl Default for RenderSceneSettings {
@@ -110,6 +128,8 @@ impl Default for RenderSceneSettings {
             wind_amp: 0.0,
             diag_mode: DiagMode::PbrSss,
             dark_backdrop: false,
+            representation: Representation::Instanced,
+            isolate: false,
         }
     }
 }
@@ -137,6 +157,21 @@ pub struct GpuAsset {
     bounds_max: Vec3,
     mannequin_inst: wgpu::Buffer,
     use_scale_rod: bool,
+    crown: Option<sylva_core::CrownField>,
+    /// Bark, foliage and accent parts of each discrete LOD.
+    lods: Vec<[GpuMesh; 3]>,
+    card_bind: Option<wgpu::BindGroup>,
+    impostor: Option<(wgpu::BindGroup, [f32; 4])>,
+}
+
+impl GpuAsset {
+    pub fn supports(&self, r: Representation) -> bool {
+        match r {
+            Representation::Instanced => true,
+            Representation::Lod(i) => i < self.lods.len(),
+            Representation::Impostor => self.impostor.is_some(),
+        }
+    }
 }
 
 pub struct ViewportTarget {
@@ -172,6 +207,8 @@ pub struct SylvaRenderer {
     main_pipe_foliage: wgpu::RenderPipeline,
     main_pipe_xray: wgpu::RenderPipeline,
     sky_pipe: wgpu::RenderPipeline,
+    impostor_pipe: wgpu::RenderPipeline,
+    impostor_shadow_pipe: wgpu::RenderPipeline,
     mat_sampler: wgpu::Sampler,
     ground_mesh: GpuMesh,
     ground_inst: wgpu::Buffer,
@@ -335,6 +372,9 @@ impl SylvaRenderer {
             flags: [0.0, 0.0, 0.9, 0.45],
             diag: [0.0; 4],
             bark_base: [0.21, 0.16, 0.11, 1.0],
+            crown_c: [0.0; 4],
+            crown_h: [0.0; 4],
+            imp: [0.0, 0.0, 0.0, 1.0],
         };
         let mk_gbuf = |label| {
             device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
@@ -594,6 +634,44 @@ impl SylvaRenderer {
             cache: None,
         });
 
+        let mk_impostor = |label, layout, vs, fs, color: bool| {
+            let targets = [Some(wgpu::ColorTargetState {
+                format: target_format,
+                blend: None,
+                write_mask: wgpu::ColorWrites::ALL,
+            })];
+            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                label: Some(label),
+                layout: Some(layout),
+                vertex: wgpu::VertexState {
+                    module: &shader,
+                    entry_point: Some(vs),
+                    compilation_options: Default::default(),
+                    buffers: &[],
+                },
+                fragment: Some(wgpu::FragmentState {
+                    module: &shader,
+                    entry_point: Some(fs),
+                    compilation_options: Default::default(),
+                    targets: if color { &targets } else { &[] },
+                }),
+                primitive: wgpu::PrimitiveState { cull_mode: None, ..Default::default() },
+                depth_stencil: Some(wgpu::DepthStencilState {
+                    format: wgpu::TextureFormat::Depth32Float,
+                    depth_write_enabled: Some(true),
+                    depth_compare: Some(wgpu::CompareFunction::Less),
+                    stencil: Default::default(),
+                    bias: Default::default(),
+                }),
+                multisample: Default::default(),
+                multiview_mask: None,
+                cache: None,
+            })
+        };
+        let impostor_pipe = mk_impostor("impostor_pipe", &main_layout, "vs_impostor", "fs_impostor", true);
+        let impostor_shadow_pipe =
+            mk_impostor("impostor_shadow_pipe", &shadow_alpha_layout, "vs_impostor_shadow", "fs_impostor_shadow", false);
+
         let ground_mesh = upload_mesh(&device, &build_ground_plane(65.0));
         let ground_inst = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("ground_inst"),
@@ -639,6 +717,8 @@ impl SylvaRenderer {
             main_pipe_foliage,
             main_pipe_xray,
             sky_pipe,
+            impostor_pipe,
+            impostor_shadow_pipe,
             mat_sampler,
             ground_mesh,
             ground_inst,
@@ -790,7 +870,40 @@ impl SylvaRenderer {
             None
         };
 
+        let mut lods = Vec::new();
+        let mut card_bind = None;
+        let mut impostor = None;
+        if let Some(set) = &asset.lods {
+            for l in &set.levels {
+                lods.push([0u8, 1, 2].map(|m| upload_mesh(&self.device, &l.mesh.split_by_material(m))));
+            }
+            if let (true, Some(a), Some(n), Some(o), Some(t)) =
+                (set.uses_alpha_cards, &set.lod_card_albedo, &set.lod_card_normal, &set.lod_card_orm, &set.lod_card_sss)
+            {
+                card_bind = Some(upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, a, n, o, t));
+            }
+            if let (Some(a), Some(n), Some(d), Some(o), Some(t)) = (
+                &set.impostor_atlas,
+                &set.impostor_normal_os,
+                &set.impostor_depth,
+                &set.impostor_orm,
+                &set.impostor_sss,
+            ) {
+                let mut nd = n.clone();
+                for (dst, src) in nd.data.chunks_exact_mut(4).zip(d.data.chunks_exact(4)) {
+                    dst[3] = src[0];
+                }
+                let bg = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, a, &nd, o, t);
+                let c = set.impostor_meta.center_m;
+                impostor = Some((bg, [c[0], c[1], c[2], set.impostor_meta.radius_m]));
+            }
+        }
+
         GpuAsset {
+            crown: sylva_core::CrownField::measure(asset),
+            lods,
+            card_bind,
+            impostor,
             skeleton,
             debris,
             bones_overlay,
@@ -819,7 +932,10 @@ impl SylvaRenderer {
     ) {
         let aspect = target.width as f32 / target.height.max(1) as f32;
         let view = look_at_rh(cam.eye, cam.target, Vec3::Y);
-        let proj = perspective_rh(cam.fov_y_deg.to_radians(), aspect, 0.08, 220.0);
+        let proj = {
+            let far = ((cam.eye - cam.target).length() * 3.0).max(220.0);
+            perspective_rh(cam.fov_y_deg.to_radians(), aspect, (far * 2e-4).max(0.05), far)
+        };
         let view_proj = proj * view;
 
         let az = settings.sun_azimuth_deg.to_radians();
@@ -842,6 +958,14 @@ impl SylvaRenderer {
         let span_y = (gpu.bounds_max.y - gpu.bounds_min.y).max(0.05);
         let span_xz = (gpu.bounds_max.x - gpu.bounds_min.x).max(gpu.bounds_max.z - gpu.bounds_min.z);
         let disable_triplanar = if span_y < 1.25 && span_xz > span_y * 2.4 { 1.0 } else { 0.0 };
+        let (crown_c, crown_h) = gpu.crown.map_or(([0.0; 4], [0.0; 4]), |c| {
+            (
+                [c.center[0], c.center[1], c.center[2], c.extinction],
+                [c.half[0], c.half[1], c.half[2], 1.0],
+            )
+        });
+        let imp = gpu.impostor.as_ref().map_or([0.0, 0.0, 0.0, 1.0], |i| i.1);
+        let iso = if settings.isolate { 1.0 } else { 0.0 };
         let write_g = |buf: &wgpu::Buffer, is_fol: f32, is_gnd: f32, is_acc: f32| {
             let ref_col = if is_fol > 0.5 { gpu.leaf_tint } else { gpu.bark_tint };
             let g = GlobalsUniform {
@@ -851,8 +975,11 @@ impl SylvaRenderer {
                 cam_pos: [cam.eye.x, cam.eye.y, cam.eye.z, settings.wind_time],
                 sss_color: [gpu.sss_color.x, gpu.sss_color.y, gpu.sss_color.z, settings.wind_amp],
                 flags: [is_fol, is_gnd, gpu.bark_rough, gpu.leaf_rough],
-                diag: [diag_f, is_acc, disable_triplanar, 0.0],
+                diag: [diag_f, is_acc, disable_triplanar, iso],
                 bark_base: [ref_col.x, ref_col.y, ref_col.z, 1.0],
+                crown_c,
+                crown_h,
+                imp,
             };
             self.queue.write_buffer(buf, 0, bytemuck::bytes_of(&g));
         };
@@ -870,9 +997,13 @@ impl SylvaRenderer {
             flags: [0.0, 0.0, 0.72, 0.72],
             diag: [0.0, 1.0, 0.0, 0.0],
             bark_base: [gpu.bark_tint.x, gpu.bark_tint.y, gpu.bark_tint.z, 1.0],
+            crown_c: [0.0; 4],
+            crown_h: [0.0; 4],
+            imp,
         };
         self.queue.write_buffer(&self.globals_buf_ref, 0, bytemuck::bytes_of(&g_ref));
 
+        let repr = if gpu.supports(settings.representation) { settings.representation } else { Representation::Instanced };
         let mut enc = self.device.create_command_encoder(&Default::default());
 
         // 1. Directional Shadow Map Pass
@@ -892,30 +1023,40 @@ impl SylvaRenderer {
             });
             rp.set_pipeline(&self.shadow_pipe);
             rp.set_bind_group(0, &self.globals_bg_shadow, &[]);
-            draw_mesh(&mut rp, &gpu.skeleton, &gpu.identity_inst, 1);
-            if let Some(ref d) = gpu.debris {
-                draw_mesh(&mut rp, d, &gpu.identity_inst, 1);
-            }
-            for (wood, _, acc, ibuf, cnt) in &gpu.protos {
-                if let Some(m) = wood {
-                    draw_mesh(&mut rp, m, ibuf, *cnt);
-                }
-                if let Some(m) = acc {
-                    draw_mesh(&mut rp, m, ibuf, *cnt);
-                }
-            }
-            if !settings.hide_foliage {
-                rp.set_pipeline(&self.shadow_alpha_pipe);
-                rp.set_bind_group(0, &self.globals_bg_shadow, &[]);
-                rp.set_bind_group(1, &gpu.foliage_bind, &[]);
-                for (_, fol, _, ibuf, cnt) in &gpu.protos {
-                    if let Some(m) = fol {
-                        draw_mesh(&mut rp, m, ibuf, *cnt);
+            match repr {
+                Representation::Instanced => {
+                    draw_mesh(&mut rp, &gpu.skeleton, &gpu.identity_inst, 1);
+                    if let Some(ref d) = gpu.debris {
+                        draw_mesh(&mut rp, d, &gpu.identity_inst, 1);
+                    }
+                    for (wood, fol, acc, ibuf, cnt) in &gpu.protos {
+                        for m in [wood, acc].into_iter().flatten() {
+                            draw_mesh(&mut rp, m, ibuf, *cnt);
+                        }
+                        // Instanced foliage is opaque geometry: no alpha test needed.
+                        if let (false, Some(m)) = (settings.hide_foliage, fol) {
+                            draw_mesh(&mut rp, m, ibuf, *cnt);
+                        }
                     }
                 }
-                rp.set_pipeline(&self.shadow_pipe);
-                rp.set_bind_group(0, &self.globals_bg_shadow, &[]);
+                Representation::Lod(i) => {
+                    let [bark, fol, acc] = &gpu.lods[i];
+                    draw_mesh(&mut rp, bark, &gpu.identity_inst, 1);
+                    draw_mesh(&mut rp, acc, &gpu.identity_inst, 1);
+                    rp.set_pipeline(&self.shadow_alpha_pipe);
+                    rp.set_bind_group(1, gpu.card_bind.as_ref().unwrap_or(&gpu.foliage_bind), &[]);
+                    draw_mesh(&mut rp, fol, &gpu.identity_inst, 1);
+                }
+                Representation::Impostor => {
+                    if let Some((bg, _)) = &gpu.impostor {
+                        rp.set_pipeline(&self.impostor_shadow_pipe);
+                        rp.set_bind_group(1, bg, &[]);
+                        rp.draw(0..6, 0..1);
+                    }
+                }
             }
+            rp.set_pipeline(&self.shadow_pipe);
+            rp.set_bind_group(0, &self.globals_bg_shadow, &[]);
             if settings.show_mannequin {
                 let ref_mesh = if gpu.use_scale_rod { &self.scale_rod_mesh } else { &self.mannequin_mesh };
                 draw_mesh(&mut rp, ref_mesh, &gpu.mannequin_inst, 1);
@@ -931,7 +1072,9 @@ impl SylvaRenderer {
                     resolve_target: None,
                     depth_slice: None,
                     ops: wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(if settings.dark_backdrop {
+                        load: wgpu::LoadOp::Clear(if settings.isolate {
+                            wgpu::Color::TRANSPARENT
+                        } else if settings.dark_backdrop {
                             wgpu::Color { r: 0.11, g: 0.13, b: 0.16, a: 1.0 }
                         } else {
                             wgpu::Color { r: 0.45, g: 0.56, b: 0.68, a: 1.0 }
@@ -951,39 +1094,64 @@ impl SylvaRenderer {
             });
 
             // Sky backdrop (suppressed for high-contrast dark slate Leaf/Prototype Lab!)
-            if !settings.dark_backdrop {
+            if !settings.dark_backdrop && !settings.isolate {
                 rp.set_pipeline(&self.sky_pipe);
                 rp.draw(0..3, 0..1);
             }
 
             // Ground plane with 1m grid
-            if settings.show_ground {
+            if settings.show_ground && !settings.isolate {
                 rp.set_pipeline(&self.main_pipe);
                 rp.set_bind_group(0, &self.globals_bg_ground, &[]);
                 rp.set_bind_group(1, &self.white_bind, &[]);
                 draw_mesh(&mut rp, &self.ground_mesh, &self.ground_inst, 1);
             }
 
-            // Trunk, boughs, twigs & fallen pruning debris
             rp.set_pipeline(&self.main_pipe);
             rp.set_bind_group(0, &self.globals_bg_bark, &[]);
             rp.set_bind_group(1, &gpu.bark_bind, &[]);
-            draw_mesh(&mut rp, &gpu.skeleton, &gpu.identity_inst, 1);
-            if let Some(ref d) = gpu.debris {
-                draw_mesh(&mut rp, d, &gpu.identity_inst, 1);
-            }
-            for (wood, _, acc, ibuf, cnt) in &gpu.protos {
-                if let Some(m) = wood {
-                    draw_mesh(&mut rp, m, ibuf, *cnt);
-                }
-                if let Some(m) = acc {
+            match repr {
+                Representation::Instanced => {
+                    draw_mesh(&mut rp, &gpu.skeleton, &gpu.identity_inst, 1);
+                    if let Some(ref d) = gpu.debris {
+                        draw_mesh(&mut rp, d, &gpu.identity_inst, 1);
+                    }
+                    for (wood, _, _, ibuf, cnt) in &gpu.protos {
+                        if let Some(m) = wood {
+                            draw_mesh(&mut rp, m, ibuf, *cnt);
+                        }
+                    }
                     rp.set_bind_group(0, &self.globals_bg_accent, &[]);
                     rp.set_bind_group(1, &self.white_bind, &[]);
-                    draw_mesh(&mut rp, m, ibuf, *cnt);
-                    rp.set_bind_group(0, &self.globals_bg_bark, &[]);
-                    rp.set_bind_group(1, &gpu.bark_bind, &[]);
+                    for (_, _, acc, ibuf, cnt) in &gpu.protos {
+                        if let Some(m) = acc {
+                            draw_mesh(&mut rp, m, ibuf, *cnt);
+                        }
+                    }
+                }
+                Representation::Lod(i) => {
+                    let [bark, fol, acc] = &gpu.lods[i];
+                    draw_mesh(&mut rp, bark, &gpu.identity_inst, 1);
+                    rp.set_bind_group(0, &self.globals_bg_accent, &[]);
+                    rp.set_bind_group(1, &self.white_bind, &[]);
+                    draw_mesh(&mut rp, acc, &gpu.identity_inst, 1);
+                    if !settings.hide_foliage {
+                        rp.set_pipeline(&self.main_pipe_foliage);
+                        rp.set_bind_group(0, &self.globals_bg_foliage, &[]);
+                        rp.set_bind_group(1, gpu.card_bind.as_ref().unwrap_or(&gpu.foliage_bind), &[]);
+                        draw_mesh(&mut rp, fol, &gpu.identity_inst, 1);
+                    }
+                }
+                Representation::Impostor => {
+                    if let Some((bg, _)) = &gpu.impostor {
+                        rp.set_pipeline(&self.impostor_pipe);
+                        rp.set_bind_group(0, &self.globals_bg_foliage, &[]);
+                        rp.set_bind_group(1, bg, &[]);
+                        rp.draw(0..6, 0..1);
+                    }
                 }
             }
+            rp.set_pipeline(&self.main_pipe);
 
             // 1.8m scale mannequin (or 0.50m metric scale rod) — always rendered cleanly untinted!
             if settings.show_mannequin {
@@ -994,7 +1162,7 @@ impl SylvaRenderer {
             }
 
             // Instanced opaque 3D foliage with SSS translucency
-            if !settings.hide_foliage {
+            if repr == Representation::Instanced && !settings.hide_foliage {
                 rp.set_pipeline(&self.main_pipe_foliage);
                 rp.set_bind_group(0, &self.globals_bg_foliage, &[]);
                 rp.set_bind_group(1, &gpu.foliage_bind, &[]);
@@ -1025,37 +1193,42 @@ impl SylvaRenderer {
         height: u32,
         settings: &RenderSceneSettings,
     ) -> Result<RgbaImage> {
-        if width <= 1200 && height <= 1200 {
-            let hi_w = width * 2;
-            let hi_h = height * 2;
-            let target = self.create_target(hi_w, hi_h);
-            self.render_to_target(gpu, cam, &target, settings);
-            let hi = self.read_texture_to_image(&target.color_tex, hi_w, hi_h)?;
-            let mut out = RgbaImage::new(width, height);
-            let hi_raw = hi.as_raw();
-            let out_raw = out.as_mut();
-            let stride = (hi_w as usize) * 4;
-            for y in 0..height as usize {
-                let row0 = (y * 2) * stride;
-                let row1 = row0 + stride;
-                for x in 0..width as usize {
-                    let c0 = x * 8;
-                    let c1 = c0 + 4;
-                    let dst = (y * width as usize + x) * 4;
-                    for ch in 0..4 {
-                        let sum = hi_raw[row0 + c0 + ch] as u32
-                            + hi_raw[row0 + c1 + ch] as u32
-                            + hi_raw[row1 + c0 + ch] as u32
-                            + hi_raw[row1 + c1 + ch] as u32;
-                        out_raw[dst + ch] = ((sum + 2) / 4) as u8;
-                    }
+        let ss = if width <= 1200 && height <= 1200 { 2 } else { 1 };
+        self.render_supersampled(gpu, cam, width, height, ss, settings)
+    }
+
+    /// Render at `ss` x `ss` samples per pixel and box-filter down (alpha included).
+    pub fn render_supersampled(
+        &self,
+        gpu: &GpuAsset,
+        cam: &Camera,
+        width: u32,
+        height: u32,
+        ss: u32,
+        settings: &RenderSceneSettings,
+    ) -> Result<RgbaImage> {
+        let (hw, hh) = (width * ss, height * ss);
+        let target = self.create_target(hw, hh);
+        self.render_to_target(gpu, cam, &target, settings);
+        let hi = self.read_texture_to_image(&target.color_tex, hw, hh)?;
+        if ss == 1 {
+            return Ok(hi);
+        }
+        let src = hi.as_raw();
+        let mut out = RgbaImage::new(width, height);
+        let n = ss * ss;
+        for (i, px) in out.pixels_mut().enumerate() {
+            let (x, y) = (i as u32 % width * ss, i as u32 / width * ss);
+            let mut sum = [0u32; 4];
+            for sy in 0..ss {
+                let row = (((y + sy) * hw + x) * 4) as usize;
+                for (c, v) in src[row..row + (ss * 4) as usize].iter().enumerate() {
+                    sum[c % 4] += *v as u32;
                 }
             }
-            return Ok(out);
+            px.0 = sum.map(|v| ((v + n / 2) / n) as u8);
         }
-        let target = self.create_target(width, height);
-        self.render_to_target(gpu, cam, &target, settings);
-        self.read_texture_to_image(&target.color_tex, width, height)
+        Ok(out)
     }
 
     pub fn read_texture_to_image(
@@ -1222,7 +1395,11 @@ fn upload_material_bg(
     sss: &ImageBuf,
 ) -> wgpu::BindGroup {
     let mk_view = |img: &ImageBuf, fmt: wgpu::TextureFormat| {
-        let mips = img.generate_mip_chain();
+        let mips = if fmt == wgpu::TextureFormat::Rgba8UnormSrgb && img.has_cutout() {
+            img.generate_mip_chain_cutout(0.45)
+        } else {
+            img.generate_mip_chain()
+        };
         let mip_count = mips.len() as u32;
         let tex = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("mat_tex"),

@@ -1,0 +1,431 @@
+//! Hemi-octahedral impostor bake (8x8 views) from the same geometry and materials the LODs use.
+//!
+//! * albedo is unlit; occlusion lives only in `impostor_orm.r`
+//! * normals are exported in object space (`impostor_normal_os`) and view space (`impostor_normal`)
+//! * depth is linear across the bounding sphere, for parallax correction between views
+
+use crate::cards::{leaf_ref, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
+use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView, Resolved};
+use glam::{Mat4, Vec2, Vec3};
+use rayon::prelude::*;
+use sylva_core::{CrownField, GeneratedAsset, ImageBuf, ImpostorMeta, MeshData, Season, SpeciesRecipe};
+
+pub const GRID: usize = 8;
+
+pub struct ImpostorSet {
+    pub mesh: MeshData,
+    pub albedo: ImageBuf,
+    pub normal: ImageBuf,
+    pub normal_os: ImageBuf,
+    pub depth: ImageBuf,
+    pub orm: ImageBuf,
+    pub sss: ImageBuf,
+    pub spring: Option<ImageBuf>,
+    pub autumn: Option<ImageBuf>,
+    pub winter: Option<WinterSet>,
+    pub meta: ImpostorMeta,
+}
+
+pub struct WinterSet {
+    pub albedo: ImageBuf,
+    pub normal: ImageBuf,
+    pub depth: ImageBuf,
+    pub orm: ImageBuf,
+}
+
+/// View frame of one atlas cell: (right, up, towards camera). Row 0 is the top image row (`v = +1`).
+pub fn cell_frame(col: usize, row: usize) -> (Vec3, Vec3, Vec3) {
+    let d = (GRID - 1) as f32;
+    let u = -1.0 + 2.0 * col as f32 / d;
+    let v = 1.0 - 2.0 * row as f32 / d;
+    let (x, z) = (0.5 * (u + v), 0.5 * (u - v));
+    let fwd = Vec3::new(x, (1.0 - x.abs() - z.abs()).max(0.0), z).normalize_or(Vec3::Y);
+    let right = if fwd.y > 0.999 { Vec3::X } else { Vec3::Y.cross(fwd).normalize_or(Vec3::X) };
+    (right, fwd.cross(right).normalize_or(Vec3::Y), fwd)
+}
+
+struct Bounds {
+    min_y: f32,
+    max_y: f32,
+    center: Vec3,
+    radius: f32,
+    radius_xz: f32,
+}
+
+fn measure_bounds(asset: &GeneratedAsset) -> Bounds {
+    let mut pts: Vec<Vec3> = asset.skeleton_mesh.positions.iter().copied().filter(|p| p.is_finite()).collect();
+    let org = &asset.graph.organs;
+    for oi in 0..org.len() {
+        let Some(p) = asset.prototypes.get(org.proto_id[oi].0 as usize) else { continue };
+        let xf = org.matrix(oi);
+        for m in [&p.foliage, &p.accent] {
+            // Exact for small plants, dense sampling for large canopies.
+            let step = if org.len() <= 64 { 1 } else { (m.positions.len() / 48).max(1) };
+            pts.extend(m.positions.iter().step_by(step).map(|&q| xf.transform_point3(q)));
+        }
+    }
+    let (mut lo, mut hi) = (asset.graph.bounds_min, asset.graph.bounds_max);
+    if !pts.is_empty() {
+        lo = pts.iter().copied().fold(Vec3::splat(f32::INFINITY), Vec3::min);
+        hi = pts.iter().copied().fold(Vec3::splat(f32::NEG_INFINITY), Vec3::max);
+    }
+    let min_y = lo.y.max(-0.08);
+    let max_y = hi.y.max(min_y + 0.02);
+    // Centre on the plant, not the origin, so leaning or spreading plants do not waste atlas texels.
+    let center = Vec3::new((lo.x + hi.x) * 0.5, (min_y + max_y) * 0.5, (lo.z + hi.z) * 0.5);
+    let mut r2 = 0.0f32;
+    let mut rxz2 = 0.0f32;
+    for p in &pts {
+        let d = Vec3::new(p.x, p.y.max(min_y), p.z) - center;
+        r2 = r2.max(d.length_squared());
+        rxz2 = rxz2.max(d.x * d.x + d.z * d.z);
+    }
+    let radius = r2.sqrt().max((max_y - min_y) * 0.5).max(0.02) * 1.02;
+    Bounds { min_y, max_y, center, radius, radius_xz: rxz2.sqrt().max(0.02) }
+}
+
+pub fn bake_impostor(
+    asset: &GeneratedAsset,
+    recipe: Option<&SpeciesRecipe>,
+    src: &SourceTextures,
+    cards: Option<(&MeshData, &CardAtlas)>,
+) -> ImpostorSet {
+    let b = measure_bounds(asset);
+    let crown = CrownField::measure(asset);
+    let size: usize = match asset.textures.bark_albedo.width {
+        0..=128 => 512,
+        129..=512 => 1024,
+        _ if b.max_y - b.min_y < 1.0 => 1024,
+        513..=2048 => 2048,
+        _ => 4096,
+    };
+    let cell = size / GRID;
+    let ss = if cell <= 128 { 3 } else { 2 };
+
+    let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
+    let card_tex = cards.map(|(m, a)| {
+        (m.split_by_material(1), [&a.albedo, &a.normal, &a.orm, &a.sss].map(MipTex::new))
+    });
+    let org = &asset.graph.organs;
+
+    let raster = |k: usize, winter: bool| -> GBuffer {
+        let (right, up, fwd) = cell_frame(k % GRID, k / GRID);
+        let view = OrthoView { center: b.center, right, up, fwd, half: Vec2::splat(b.radius) };
+        let mut gb = GBuffer::new(cell, cell, ss, view);
+        gb.draw(&asset.skeleton_mesh, None, Mat4::IDENTITY, Vec3::ONE, &bark);
+        if winter {
+            for oi in 0..org.len() {
+                if let Some(p) = asset.prototypes.get(org.proto_id[oi].0 as usize) {
+                    gb.draw(&p.wood, None, org.matrix(oi), Vec3::ONE, &bark);
+                }
+            }
+        } else if let Some((mesh, [a, n, o, t])) = &card_tex {
+            let mat = BakeMaterial {
+                albedo: Some(a),
+                normal: Some(n),
+                orm: Some(o),
+                sss: Some(t),
+                tint_ref: leaf_ref(asset),
+                tint_range: (0.2, 4.2),
+                alpha_cut: CARD_ALPHA_CUTOFF,
+                is_foliage: true,
+                two_sided: true,
+                default_rough: asset.leaf_roughness,
+            };
+            gb.draw(mesh, None, Mat4::IDENTITY, Vec3::ONE, &mat);
+        } else {
+            for oi in 0..org.len() {
+                let Some(p) = asset.prototypes.get(org.proto_id[oi].0 as usize) else { continue };
+                let (xf, t) = (org.matrix(oi), crate::cards::instance_tint(org.seasonal_tint[oi]));
+                gb.draw(&p.wood, None, xf, t, &bark);
+                gb.draw(&p.foliage, None, xf, t, &leaf);
+                gb.draw(&p.accent, None, xf, t, &accent);
+            }
+        }
+        gb.apply_cavity_ao(b.radius * 0.06, 0.55);
+        gb
+    };
+    let render = |k: usize, winter: bool| raster(k, winter).resolve();
+
+    let summer: Vec<_> = (0..GRID * GRID).into_par_iter().map(|k| render(k, false)).collect();
+    let gain = brightness_gain(&summer, cell, b.radius, &|k| raster(k, false));
+    let maps = write_maps(asset, &summer, size, cell, &b, crown.as_ref(), gain);
+
+    let seasonal = recipe.filter(|r| r.foliage.deciduous && !asset.prototypes.is_empty() && !org.is_empty());
+    let recolour = |to: Season| {
+        seasonal.map(|r| {
+            let mul = r.foliage.season_multiplier(asset.season, to);
+            write_albedo(asset, &summer, size, cell, mul, gain)
+        })
+    };
+    let (spring, autumn) = (recolour(Season::Spring), recolour(Season::Autumn));
+    let winter = seasonal.filter(|_| card_tex.is_some()).map(|_| {
+        let bare: Vec<_> = (0..GRID * GRID).into_par_iter().map(|k| render(k, true)).collect();
+        let w = write_maps(asset, &bare, size, cell, &b, None, 1.0);
+        WinterSet { albedo: w.albedo, normal: w.normal, depth: w.depth, orm: w.orm }
+    });
+
+    let mut dirs = Vec::new();
+    let mut angles = Vec::new();
+    for k in 0..GRID * GRID {
+        let f = cell_frame(k % GRID, k / GRID).2;
+        dirs.push([f.x, f.y, f.z]);
+        angles.push([f.z.atan2(f.x).to_degrees(), f.y.clamp(0.0, 1.0).asin().to_degrees()]);
+    }
+    let c = crown.unwrap_or_default();
+    let meta = ImpostorMeta {
+        projection: "hemi_octahedral".into(),
+        grid_size: GRID as u32,
+        atlas_width: size as u32,
+        atlas_height: size as u32,
+        radius_m: b.radius,
+        height_m: b.max_y - b.min_y,
+        center_y_m: b.center.y,
+        center_m: b.center.to_array(),
+        bounds_min_y_m: b.min_y,
+        half_extent_m: b.radius,
+        cell_pad_fraction: 0.0,
+        alpha_cutoff: CARD_ALPHA_CUTOFF,
+        crown: c,
+        normal_space: "view_tangent_opengl_y_up (plus impostor_normal_os.png object-space)".into(),
+        albedo_lighting: "unlit; ambient occlusion only in impostor_orm.r".into(),
+        octahedral_mapping: "OpenUSD bottom-up st.y (row 0 = st.y = 1.0); st.x = col / (grid_size - 1), st.y = 1.0 - row / (grid_size - 1); u=2*st.x-1, v=2*st.y-1; x=0.5*(u+v), z=0.5*(u-v), y=1-|x|-|z|; dir=normalize(x,y,z)".into(),
+        tile_angles_deg: angles,
+        tile_view_dirs: dirs,
+    };
+    ImpostorSet {
+        mesh: static_cross(asset, &b),
+        albedo: maps.albedo,
+        normal: maps.normal,
+        normal_os: maps.normal_os,
+        depth: maps.depth,
+        orm: maps.orm,
+        sss: maps.sss,
+        spring,
+        autumn,
+        winter,
+        meta,
+    }
+}
+
+/// Albedo gain that makes the lit impostor as bright as the lit geometry it was baked from.
+///
+/// Compares supersampled geometry with hard shadows against resolved texels lit the way the impostor
+/// shader lights them (one averaged normal per texel, soft shadows from the atlas depth).
+fn brightness_gain(tiles: &[Vec<Option<Resolved>>], cell: usize, r: f32, raster: &(dyn Fn(usize) -> GBuffer + Sync)) -> f32 {
+    use crate::cards::{lit_energy, luma};
+    // (view cell, sun cell): views near the horizon, sun half way up.
+    let pairs = [((7usize, 3usize), (5usize, 2usize)), ((3, 0), (2, 2)), ((0, 4), (3, 5)), ((4, 7), (5, 4))];
+    let sums: Vec<(f32, f32)> = pairs
+        .par_iter()
+        .map(|&((vc, vr), (sc, sr))| {
+            let (view, shadow) = (raster(vr * GRID + vc), raster(sr * GRID + sc));
+            let (vx, vy, vz) = cell_frame(vc, vr);
+            let (sx, sy, sun) = cell_frame(sc, sr);
+            let point = |i: usize, w: usize, z: f32| {
+                let x = ((i % w) as f32 + 0.5) / w as f32 * 2.0 - 1.0;
+                let y = 1.0 - ((i / w) as f32 + 0.5) / w as f32 * 2.0;
+                vx * (x * r) + vy * (y * r) + vz * z
+            };
+            let texel = |q: Vec3, w: usize| {
+                let x = ((q.dot(sx) / r * 0.5 + 0.5) * w as f32).clamp(0.0, w as f32 - 1.0) as usize;
+                let y = ((0.5 - q.dot(sy) / r * 0.5) * w as f32).clamp(0.0, w as f32 - 1.0) as usize;
+                y * w + x
+            };
+            let (mut truth, mut n) = (0.0f32, 0.0f32);
+            for (i, p) in view.px.iter().enumerate().filter(|p| p.1.z.is_finite()) {
+                let q = point(i, view.w, p.z);
+                let lit = if shadow.px[texel(q, shadow.w)].z > q.dot(sun) + 0.005 * r { 0.0 } else { 1.0 };
+                truth += luma(p.albedo) * lit_energy(p.normal, sun, p.ao, p.sss * p.foliage, lit);
+                n += 1.0;
+            }
+            // Judge the mip an impostor is really drawn with (about 64 px tall): normals average out further.
+            let small = shrink(&tiles[vr * GRID + vc], cell, (cell / 64).max(1));
+            let sw = cell / (cell / 64).max(1);
+            let (mut got, mut m) = (0.0f32, 0.0f32);
+            for (i, p) in small.iter().enumerate() {
+                let Some(p) = p else { continue };
+                let q = point(i, sw, p.z);
+                let mut lit = 0.0;
+                for k in 0..8 {
+                    let (s, c) = (k as f32 * 2.399_963).sin_cos();
+                    let o = ((k as f32 + 0.5) / 8.0).sqrt() * 0.024 * r;
+                    let (cov, z) = tiles[sr * GRID + sc][texel(q + sx * (c * o) + sy * (s * o), cell)].map_or((0.0, 0.0), |t| (t.coverage, t.z));
+                    let t = (((z - q.dot(sun)) / r - 0.02) / 0.11).clamp(0.0, 1.0);
+                    lit += (1.0 - cov * t * t * (3.0 - 2.0 * t)) / 8.0;
+                }
+                got += p.coverage * luma(p.albedo) * lit_energy(p.normal, sun, p.ao, p.sss * p.foliage, lit);
+                m += p.coverage;
+            }
+            (truth / n.max(1.0), got / m.max(1e-3))
+        })
+        .collect();
+    let (t, g) = sums.iter().fold((0.0, 0.0), |a, s| (a.0 + s.0, a.1 + s.1));
+    (t / g.max(1e-6)).clamp(0.5, 1.4)
+}
+
+/// Coverage-weighted box reduction of a resolved tile, like a texture mip.
+fn shrink(tile: &[Option<Resolved>], w: usize, k: usize) -> Vec<Option<Resolved>> {
+    let n = w / k;
+    (0..n * n)
+        .map(|i| {
+            let mut acc: Option<Resolved> = None;
+            let mut sum = 0.0f32;
+            for y in 0..k {
+                for x in 0..k {
+                    let Some(p) = &tile[(i / n * k + y) * w + i % n * k + x] else { continue };
+                    let c = p.coverage;
+                    sum += c;
+                    let a = acc.get_or_insert(Resolved {
+                        coverage: 0.0, albedo: Vec3::ZERO, normal: Vec3::ZERO, coherence: 1.0, z: 0.0,
+                        ao: 0.0, rough: 0.0, sss: 0.0, foliage: 0.0,
+                    });
+                    a.albedo += p.albedo * c;
+                    a.normal += p.normal * c;
+                    a.z += p.z * c;
+                    a.ao += p.ao * c;
+                    a.rough += p.rough * c;
+                    a.sss += p.sss * c;
+                    a.foliage += p.foliage * c;
+                }
+            }
+            acc.map(|mut a| {
+                let f = 1.0 / sum.max(1e-6);
+                a.coverage = sum / (k * k) as f32;
+                a.albedo *= f;
+                a.normal = a.normal.normalize_or(Vec3::Y);
+                a.z *= f;
+                a.ao *= f;
+                a.rough *= f;
+                a.sss *= f;
+                a.foliage *= f;
+                a
+            })
+        })
+        .collect()
+}
+
+struct Maps {
+    albedo: ImageBuf,
+    normal: ImageBuf,
+    normal_os: ImageBuf,
+    depth: ImageBuf,
+    orm: ImageBuf,
+    sss: ImageBuf,
+}
+
+/// Assemble one atlas from per-tile pixels, then dilate each tile independently.
+fn assemble(
+    size: usize,
+    cell: usize,
+    tiles: &[Vec<Option<Resolved>>],
+    fill: [u8; 4],
+    px: impl Fn(usize, usize, usize, &Resolved) -> [u8; 4] + Sync,
+) -> ImageBuf {
+    let baked: Vec<ImageBuf> = tiles
+        .par_iter()
+        .enumerate()
+        .map(|(k, t)| {
+            let mut img = ImageBuf::new(cell as u32, cell as u32);
+            let mut covered = vec![false; cell * cell];
+            for y in 0..cell {
+                for x in 0..cell {
+                    let i = y * cell + x;
+                    let c = if let Some(p) = &t[i] {
+                        covered[i] = true;
+                        px(k, x, y, p)
+                    } else {
+                        fill
+                    };
+                    img.data[i * 4..i * 4 + 4].copy_from_slice(&c);
+                }
+            }
+            if covered.iter().any(|&c| c) {
+                dilate_tile(&mut img, &mut covered, (0, 0, cell, cell));
+            }
+            img
+        })
+        .collect();
+    let mut out = ImageBuf::new(size as u32, size as u32);
+    for (k, t) in baked.iter().enumerate() {
+        let (x0, y0) = ((k % GRID) * cell, (k / GRID) * cell);
+        for y in 0..cell {
+            let d = ((y0 + y) * size + x0) * 4;
+            out.data[d..d + cell * 4].copy_from_slice(&t.data[y * cell * 4..(y + 1) * cell * 4]);
+        }
+    }
+    out
+}
+
+fn write_albedo(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], size: usize, cell: usize, foliage_mul: Vec3, gain: f32) -> ImageBuf {
+    let f = asset.leaf_tint * foliage_mul;
+    let fill = [linear_to_srgb_u8(f.x), linear_to_srgb_u8(f.y), linear_to_srgb_u8(f.z), 0];
+    assemble(size, cell, tiles, fill, |_, _, _, p| {
+        let c = p.albedo * Vec3::ONE.lerp(foliage_mul, (p.foliage * p.sss * 2.0).min(1.0)) * gain;
+        [linear_to_srgb_u8(c.x), linear_to_srgb_u8(c.y), linear_to_srgb_u8(c.z), unorm_u8(p.coverage)]
+    })
+}
+
+fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], size: usize, cell: usize, b: &Bounds, crown: Option<&CrownField>, gain: f32) -> Maps {
+    let gray = |v: f32| [unorm_u8(v), unorm_u8(v), unorm_u8(v), 255];
+    let world = |k: usize, x: usize, y: usize, z: f32| {
+        let (r, u, f) = cell_frame(k % GRID, k / GRID);
+        let s = |i: usize| ((i as f32 + 0.5) / cell as f32 * 2.0 - 1.0) * b.radius;
+        b.center + r * s(x) - u * s(y) + f * z
+    };
+    let unit = |mut img: ImageBuf| {
+        // Dilation averages neighbouring normals, which shortens them; keep every texel a direction.
+        for px in img.data.chunks_exact_mut(4) {
+            let n = Vec3::new(px[0] as f32, px[1] as f32, px[2] as f32) / 127.5 - 1.0;
+            px[..3].copy_from_slice(&pack_normal_u8(n)[..3]);
+        }
+        img
+    };
+    Maps {
+        albedo: write_albedo(asset, tiles, size, cell, Vec3::ONE, gain),
+        normal: unit(assemble(size, cell, tiles, [128, 128, 255, 255], |k, _, _, p| {
+            let (r, u, f) = cell_frame(k % GRID, k / GRID);
+            let n = pack_normal_u8(Vec3::new(p.normal.dot(r), p.normal.dot(u), p.normal.dot(f).max(0.05)));
+            [n[0], n[1], n[2], 255]
+        })),
+        normal_os: unit(assemble(size, cell, tiles, [128, 255, 128, 255], |_, _, _, p| {
+            let n = pack_normal_u8(p.normal);
+            [n[0], n[1], n[2], 255]
+        })),
+        depth: assemble(size, cell, tiles, [128, 128, 128, 255], |_, _, _, p| gray(p.z / b.radius * 0.5 + 0.5)),
+        orm: assemble(size, cell, tiles, [200, unorm_u8(asset.leaf_roughness), 0, 255], |k, x, y, p| {
+            let sky = crown.map_or(1.0, |c| c.ambient(world(k, x, y, p.z)));
+            // Scattered normals inside one texel act as roughness.
+            let rough = 1.0 - (1.0 - p.rough) * p.coherence.clamp(0.0, 1.0);
+            [unorm_u8(p.ao * sky), unorm_u8(rough), 0, 255]
+        }),
+        sss: assemble(size, cell, tiles, [0, 0, 0, 255], |_, _, _, p| gray(p.sss * p.foliage)),
+    }
+}
+
+/// Static cross for viewers without an octahedral shader: two upright views plus one from above.
+fn static_cross(asset: &GeneratedAsset, b: &Bounds) -> MeshData {
+    let mut m = MeshData::default();
+    let g = 1.0 / GRID as f32;
+    for (col, row) in [(GRID - 1, GRID - 1), (GRID - 1, 0), (GRID / 2 - 1, GRID / 2 - 1)] {
+        let (r, u, f) = cell_frame(col, row);
+        let upright = f.y < 0.5;
+        let hx = (b.radius_xz * 1.02).min(b.radius);
+        let hy = if upright { ((b.max_y - b.min_y) * 0.5).min(b.radius) } else { hx };
+        let (cu, cv) = ((col as f32 + 0.5) * g, 1.0 - (row as f32 + 0.5) * g);
+        let i = m.positions.len() as u32;
+        for (sx, sy) in [(-1.0f32, -1.0f32), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)] {
+            m.positions.push(b.center + r * (hx * sx) + u * (hy * sy));
+            m.normals.push(f);
+            m.uvs.push(Vec2::new(
+                cu + sx * hx / b.radius * 0.5 * g,
+                cv + sy * hy / b.radius * 0.5 * g,
+            ));
+            m.colors.push(leaf_ref(asset));
+            m.wind_weights.push(if sy > 0.0 { 0.6 } else { 0.0 });
+            m.mat_ids.push(1);
+        }
+        m.indices.extend_from_slice(&[i, i + 1, i + 2, i, i + 2, i + 3]);
+    }
+    m
+}

@@ -1,10 +1,14 @@
 pub mod bark_mesh;
+pub mod cards;
 pub mod collar_sdf;
 pub mod families;
+pub mod impostor;
 pub mod leaf_mesh;
 pub mod lod;
 pub mod noise;
 pub mod prototypes;
+pub mod raster;
+mod simplify;
 pub mod textures;
 
 use rayon::prelude::*;
@@ -20,23 +24,33 @@ pub struct MeshOptions {
     pub draft: bool,
     /// Texture resolution for procedural bark & leaf PBR maps.
     pub texture_res: u32,
+    /// Bake the LOD chain, card atlas and impostor. Costs seconds, so previews leave it off.
+    pub lods: bool,
 }
 
 impl MeshOptions {
     pub const HERO: Self = Self {
         draft: false,
         texture_res: 512,
+        lods: true,
     };
     pub const DRAFT: Self = Self {
         draft: true,
         texture_res: 128,
+        lods: false,
     };
 
     pub fn hero_with_tex(texture_res: u32) -> Self {
         Self {
             draft: false,
             texture_res: texture_res.clamp(128, 8192),
+            lods: true,
         }
+    }
+
+    /// Same geometry and textures without the LOD / impostor bake.
+    pub fn without_lods(self) -> Self {
+        Self { lods: false, ..self }
     }
 }
 
@@ -84,7 +98,9 @@ pub fn morton_sort_triangles(mesh: &mut sylva_core::MeshData) {
     mesh.indices = new_idx;
 }
 
-fn sanitize_degenerate_tris(mesh: &mut sylva_core::MeshData) {
+/// Drops broken triangles and turns the rest so that their winding agrees with their normals: engines cull
+/// and light two-sided leaves by winding.
+fn sanitize_tris(mesh: &mut sylva_core::MeshData) {
     if mesh.indices.is_empty() {
         return;
     }
@@ -98,12 +114,12 @@ fn sanitize_degenerate_tris(mesh: &mut sylva_core::MeshData) {
         let p0 = mesh.positions[a];
         let p1 = mesh.positions[b];
         let p2 = mesh.positions[c];
-        if (p1 - p0).cross(p2 - p0).length_squared() < 1e-16 {
+        let face = (p1 - p0).cross(p2 - p0);
+        if face.length_squared() < 1e-16 {
             continue;
         }
-        clean.push(tri[0]);
-        clean.push(tri[1]);
-        clean.push(tri[2]);
+        let flip = face.dot(mesh.normals[a] + mesh.normals[b] + mesh.normals[c]) < 0.0;
+        clean.extend_from_slice(&if flip { [tri[0], tri[2], tri[1]] } else { [tri[0], tri[1], tri[2]] });
     }
     mesh.indices = clean;
 }
@@ -122,25 +138,27 @@ pub fn mesh_plant(
         build_tree_asset(graph, recipe, season, opts, growth_ms)
     };
     lod::apply_style_profile(&mut asset, recipe.style);
-    if !opts.draft {
-        asset.lods = Some(lod::build_lod_set_with_recipe(&asset, Some(recipe)));
+    sanitize_tris(&mut asset.skeleton_mesh);
+    for p in &mut asset.prototypes {
+        for m in [&mut p.wood, &mut p.foliage, &mut p.accent] {
+            sanitize_tris(m);
+        }
     }
-    sanitize_degenerate_tris(&mut asset.skeleton_mesh);
+    if opts.lods && !opts.draft {
+        let t = std::time::Instant::now();
+        asset.lods = Some(lod::build_lod_set_with_recipe(&asset, Some(recipe)));
+        asset.timings.lods = t.elapsed().as_secs_f32() * 1000.0;
+    }
     if !opts.draft && asset.skeleton_mesh.triangle_count() >= 64 {
         morton_sort_triangles(&mut asset.skeleton_mesh);
     }
-    sanitize_degenerate_tris(&mut asset.proxy_mesh);
-    sanitize_degenerate_tris(&mut asset.debris_mesh);
-    for proto in &mut asset.prototypes {
-        sanitize_degenerate_tris(&mut proto.wood);
-        sanitize_degenerate_tris(&mut proto.foliage);
-        sanitize_degenerate_tris(&mut proto.accent);
-    }
+    sanitize_tris(&mut asset.proxy_mesh);
+    sanitize_tris(&mut asset.debris_mesh);
     if let Some(lods) = &mut asset.lods {
         for lvl in &mut lods.levels {
-            sanitize_degenerate_tris(&mut lvl.mesh);
+            sanitize_tris(&mut lvl.mesh);
         }
-        sanitize_degenerate_tris(&mut lods.impostor_mesh);
+        sanitize_tris(&mut lods.impostor_mesh);
     }
     asset
 }
@@ -213,6 +231,7 @@ fn build_tree_asset(
         bark_roughness: recipe.bark.roughness,
         leaf_roughness: recipe.foliage.roughness,
         timings: BuildTimingsMs {
+            lods: 0.0,
             growth: growth_ms,
             pipe_model: 0.0,
             bark_mesh: bark_ms,

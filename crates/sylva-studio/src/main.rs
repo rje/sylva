@@ -433,6 +433,7 @@ impl StudioState {
             wind_amp: self.wind_preset.amp(),
             diag_mode: self.diag_mode,
             dark_backdrop: false,
+            ..Default::default()
         }
     }
 
@@ -598,7 +599,7 @@ fn generate_sync(
     style: StyleProfile,
     draft: bool,
 ) -> GeneratedAsset {
-    let mut r = recipe.clone();
+    let mut r = recipe.individual(seed);
     r.age = age;
     r.season = season;
     r.foliage.canopy_density = density;
@@ -2578,7 +2579,7 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result
     }
     if mode == "seed_carousel" {
         for i in 1..6 {
-            let g = grow_plant(&state.recipe, state.carousel_seeds[i], state.age, state.season);
+            let g = grow_plant(&state.recipe.individual(state.carousel_seeds[i]), state.carousel_seeds[i], state.age, state.season);
             state.carousel_stats[i] = (g.organs.len(), g.height());
             state.carousel_thumbs[i] = build_seed_thumb(&g);
         }
@@ -3538,7 +3539,7 @@ fn main() -> Result<()> {
                         stats[i] = (a.organs().len(), a.graph.height());
                         thumbs[i] = build_seed_thumb(&a.graph);
                     } else {
-                        let g = grow_plant(&req.recipe, seeds[i], req.age, req.season);
+                        let g = grow_plant(&req.recipe.individual(seeds[i]), seeds[i], req.age, req.season);
                         stats[i] = (g.organs.len(), g.height());
                         thumbs[i] = build_seed_thumb(&g);
                     }

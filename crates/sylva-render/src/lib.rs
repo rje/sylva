@@ -2,11 +2,14 @@
 //! `sylva render` (headless PNG contact sheets) and `sylva-studio` (live viewport).
 
 pub mod font;
+pub mod lodcheck;
 pub mod pipeline;
 
 pub use pipeline::{
-    Camera, DiagMode, GpuAsset, RenderSceneSettings, SylvaRenderer, ViewportTarget,
+    Camera, DiagMode, GpuAsset, RenderSceneSettings, Representation, SylvaRenderer, ViewportTarget,
 };
+
+pub use lodcheck::{check_lods, render_lod_strip, LodReport};
 
 use anyhow::Result;
 use glam::{Vec3, Vec4};
@@ -61,7 +64,7 @@ pub fn render_contact_sheet(
     let dist_fit = if is_debris_cam {
         (radius * 1.85).max(h * 1.55) * 2.05
     } else {
-        (ref_h * 1.18).max(radius * 2.02) * 2.65
+        (ref_h * 1.18).max(radius * 2.02) * 1.62
     };
     let settings = RenderSceneSettings::default();
 
@@ -300,10 +303,10 @@ pub fn render_season_strip(
 
     // Compute camera ONCE from Summer so all 4 panels align pixel-for-pixel!
     let sum_g = grow_plant(recipe, seed, recipe.age, Season::Summer);
-    let sum_asset = mesh_plant(sum_g, recipe, Season::Summer, MeshOptions::HERO, 0.0);
+    let sum_asset = mesh_plant(sum_g, recipe, Season::Summer, MeshOptions::HERO.without_lods(), 0.0);
     let h = sum_asset.graph.height().max(0.5);
     let r = ((sum_asset.graph.bounds_max.x - sum_asset.graph.bounds_min.x) * 0.5).max(0.5);
-    let d = (h * 0.90).max(r * 1.65) * 2.22;
+    let d = (h * 0.90).max(r * 1.65) * 1.62;
     let cam = Camera {
         eye: Vec3::new(d * 0.72, h * 0.58, d * 0.72),
         target: Vec3::new(0.0, h * 0.49, 0.0),
@@ -315,7 +318,7 @@ pub fn render_season_strip(
             sum_asset.clone()
         } else {
             let g = grow_plant(recipe, seed, recipe.age, season);
-            mesh_plant(g, recipe, season, MeshOptions::HERO, 0.0)
+            mesh_plant(g, recipe, season, MeshOptions::HERO.without_lods(), 0.0)
         };
         let gpu = renderer.upload_asset(&asset);
         let mut img = renderer.render_to_image(&gpu, &cam, tile, tile, &settings)?;
@@ -349,18 +352,26 @@ pub fn render_seed_strip(
     let mut strip = RgbaImage::from_pixel(tile * 4, tile, Rgba([22, 26, 30, 255]));
     let settings = RenderSceneSettings::default();
 
-    for (i, &seed) in seeds.iter().enumerate() {
-        let g = grow_plant(recipe, seed, recipe.age, recipe.season);
-        let asset = mesh_plant(g, recipe, recipe.season, MeshOptions::HERO, 0.0);
-        let gpu = renderer.upload_asset(&asset);
-        let h = asset.graph.height().max(2.0);
-        let r = ((asset.graph.bounds_max.x - asset.graph.bounds_min.x) * 0.5).max(1.5);
-        let d = (h * 0.88).max(r * 1.62) * 2.15;
-        let cam = Camera {
-            eye: Vec3::new(d * 0.72, h * 0.58, d * 0.72),
-            target: Vec3::new(0.0, h * 0.49, 0.0),
-            fov_y_deg: 40.0,
-        };
+    let assets: Vec<GeneratedAsset> = seeds
+        .iter()
+        .map(|&seed| {
+            let recipe = &recipe.individual(seed);
+            let g = grow_plant(recipe, seed, recipe.age, recipe.season);
+            mesh_plant(g, recipe, recipe.season, MeshOptions::HERO.without_lods(), 0.0)
+        })
+        .collect();
+    // One camera for every tile, so differences in size show.
+    let (h, r) = assets.iter().fold((0.3f32, 0.2f32), |(h, r), a| {
+        (h.max(a.graph.height()), r.max((a.graph.bounds_max.x - a.graph.bounds_min.x) * 0.5))
+    });
+    let d = (h * 0.96).max(r * 1.65) * 1.62;
+    let cam = Camera {
+        eye: Vec3::new(d * 0.72, h * 0.58, d * 0.72),
+        target: Vec3::new(0.0, h * 0.49, 0.0),
+        fov_y_deg: 40.0,
+    };
+    for (i, (asset, &seed)) in assets.iter().zip(seeds).enumerate() {
+        let gpu = renderer.upload_asset(asset);
         let mut img = renderer.render_to_image(&gpu, &cam, tile, tile, &settings)?;
         font::draw_badge(&mut img, 12, 12, &format!("{}  SEED {}", recipe.id.to_uppercase(), seed));
         blit(&mut strip, &img, i as u32 * tile, 0);
@@ -388,7 +399,7 @@ pub fn render_ecosystem_gallery(
         let is_wall = (asset.graph.bounds_max.x - asset.graph.bounds_min.x)
             > (asset.graph.bounds_max.z - asset.graph.bounds_min.z) * 2.0;
         let ref_h = if h < 0.70 { h.max(0.50) } else { h.max(1.85) };
-        let d = (ref_h * 1.00).max(r * 1.80) * 2.55;
+        let d = (ref_h * 1.00).max(r * 1.80) * 1.70;
         let mid_y = asset.graph.bounds_min.y + h * 0.48;
         let cam = if is_wall {
             Camera {
@@ -435,9 +446,7 @@ pub fn render_ecosystem_gallery(
     font::draw_badge(&mut grid, lx + 28, ly + 135, "0% ALPHA-MASKED TRIANGLES");
     font::draw_badge(&mut grid, lx + 28, ly + 180, "11 DISTINCT MORPHOLOGIES");
     font::draw_badge(&mut grid, lx + 28, ly + 225, "NANITE-READY OPAQUE 3D");
-    font::draw_badge(&mut grid, lx + 28, ly + 270, "USDCHECKER: 0 ERRORS");
-    font::draw_badge(&mut grid, lx + 28, ly + 315, "DETERMINISTIC: PASS");
-    font::draw_badge(&mut grid, lx + 28, ly + 360, "34 CURATED SPECIES");
+    font::draw_badge(&mut grid, lx + 28, ly + 270, "34 CURATED SPECIES");
 
     Ok(grid)
 }
@@ -458,7 +467,7 @@ fn pick_detail_camera(
         let close_dist = if asset.species_id == "weeping_willow" {
             1.65
         } else {
-            (h * 0.14).clamp(0.45, 1.15)
+            (h * 0.14).clamp(0.60, 1.45)
         };
         let cam = Camera {
             eye: leaf_pos + leaf_out * close_dist + Vec3::new(close_dist * 0.25, close_dist * 0.18, close_dist * 0.25),
@@ -684,109 +693,6 @@ pub fn render_diagnostic_sheet(
         sheet.put_pixel(i, tile, Rgba([40, 48, 56, 255]));
     }
     Ok(sheet)
-}
-
-/// Render a 5-up horizontal **LOD Comparison Strip** (`<species>_lods.png`):
-/// `NANITE` vs `LOD0` / `LOD1` / `LOD2` / `LOD3` with triangle counts in captions.
-pub fn render_lod_strip(
-    renderer: &SylvaRenderer,
-    asset: &GeneratedAsset,
-) -> Result<RgbaImage> {
-    let tile = 480u32;
-    let mut strip = RgbaImage::from_pixel(tile * 5, tile, Rgba([18, 22, 26, 255]));
-    let settings = RenderSceneSettings::default();
-    let h = asset.graph.height().max(0.5);
-    let r = ((asset.graph.bounds_max.x - asset.graph.bounds_min.x)
-        .max(asset.graph.bounds_max.z - asset.graph.bounds_min.z)
-        * 0.5)
-        .max(0.5);
-    let d = (h * 0.94).max(r * 1.72) * 2.38;
-    let mid_y = asset.graph.bounds_min.y + h * 0.50;
-    let cam = Camera {
-        eye: Vec3::new(d * 0.72, mid_y + h * 0.14, d * 0.78),
-        target: Vec3::new(0.0, mid_y, 0.0),
-        fov_y_deg: 40.0,
-    };
-
-    // Panel 0: Full Nanite instanced assembly
-    let gpu = renderer.upload_asset(asset);
-    let mut img0 = renderer.render_to_image(&gpu, &cam, tile, tile, &settings)?;
-    font::draw_badge(&mut img0, 10, 10, &format!("NANITE | {} EFF", fmt_tris(asset.effective_triangles())));
-    blit(&mut strip, &img0, 0, 0);
-
-    // Panels 1..4: Discrete budget-solved LOD0..LOD3 meshes (using alpha-cutout twig cards when present!)
-    if let Some(lods) = &asset.lods {
-        let flip_v = |img: &sylva_core::ImageBuf| -> sylva_core::ImageBuf {
-            let mut out = sylva_core::ImageBuf::new(img.width, img.height);
-            let rs = (img.width * 4) as usize;
-            for y in 0..img.height as usize {
-                let sy = (img.height as usize - 1 - y) * rs;
-                let dy = y * rs;
-                out.data[dy..dy + rs].copy_from_slice(&img.data[sy..sy + rs]);
-            }
-            out
-        };
-        let card_albedo = if lods.uses_alpha_cards {
-            lods.lod_card_albedo.as_ref().map(flip_v)
-        } else {
-            None
-        };
-        let card_normal = if lods.uses_alpha_cards {
-            lods.lod_card_normal.as_ref().map(flip_v)
-        } else {
-            None
-        };
-        for (i, lvl) in lods.levels.iter().take(4).enumerate() {
-            let mut single = asset.clone();
-            if let Some(ref ca) = card_albedo {
-                single.textures.leaf_albedo = ca.clone();
-            }
-            if let Some(ref cn) = card_normal {
-                single.textures.leaf_normal = cn.clone();
-            }
-            single.skeleton_mesh = lvl.mesh.split_by_material(0);
-            let fol_mesh = lvl.mesh.split_by_material(1);
-            let acc_mesh = lvl.mesh.split_by_material(2);
-            single.prototypes = vec![sylva_core::PrototypeMesh {
-                name: lvl.name.clone(),
-                wood: sylva_core::MeshData::default(),
-                foliage: fol_mesh,
-                accent: acc_mesh,
-            }];
-            single.graph.organs = sylva_core::OrganInstanceTable::default();
-            single.graph.organs.push(
-                sylva_core::LineageId::root(1),
-                sylva_core::ProtoId(0),
-                sylva_core::BranchId(0),
-                0.0,
-                Vec3::ZERO,
-                glam::Quat::IDENTITY,
-                Vec3::ONE,
-                1.0,
-                0.5,
-                0.0,
-                1.0,
-                sylva_core::BoneId::INVALID,
-            );
-            let g_lod = renderer.upload_asset(&single);
-            let mut img = renderer.render_to_image(&g_lod, &cam, tile, tile, &settings)?;
-            let tc = lvl.mesh.triangle_count();
-            let tc_lbl = if tc >= 1000 && tc < 10_000 {
-                format!("{:.1}K", tc as f32 / 1000.0)
-            } else {
-                fmt_tris(tc)
-            };
-            let lod_lbl = if lods.uses_alpha_cards {
-                format!("{} | {} TRIS (OCC>={:.2})", lvl.name, tc_lbl, lvl.occ_threshold)
-            } else {
-                let pct = (tc as f32 / asset.effective_triangles().max(1) as f32 * 100.0).clamp(0.0, 100.0);
-                format!("{} | {} TRIS ({:.0}%)", lvl.name, tc_lbl, pct)
-            };
-            font::draw_badge(&mut img, 10, 10, &lod_lbl);
-            blit(&mut strip, &img, (i as u32 + 1) * tile, 0);
-        }
-    }
-    Ok(strip)
 }
 
 fn pick_hero_foliage_cluster(asset: &GeneratedAsset) -> (Vec3, Vec3) {

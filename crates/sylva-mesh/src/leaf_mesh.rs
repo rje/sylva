@@ -1,12 +1,15 @@
-//! Species-authentic 100% opaque 3D leaf blades, petioles, needle fascicles,
-//! and conifer cones — zero alpha-cutout cards.
+//! Opaque 3D leaf blades, needles and cones.
+//!
+//! Blades are outline-driven: every row is a (left edge, midrib, right edge) triple whose edge points may
+//! slide along the blade, so real lobes and teeth cost a handful of triangles instead of a dense grid.
+//! Veins and relief belong to the normal map.
 
 use glam::{Mat4, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{LeafShape, MeshData};
 
-/// Build one opaque 3D leaf blade (or needle cluster) in local space,
-/// stem/petiole anchored at origin `(0, 0, 0)` growing along `+Z`.
+/// Build one opaque leaf (or needle cluster) in local space: base at the origin, growing along `+Z`,
+/// upper surface facing `+Y`.
 pub fn build_opaque_leaf(
     shape: LeafShape,
     length: f32,
@@ -17,565 +20,278 @@ pub fn build_opaque_leaf(
     draft: bool,
 ) -> MeshData {
     match shape {
-        LeafShape::OakLobed => build_broadleaf_blade(length, width, curl, fold, tint_var, LeafProfile::OakLobed, draft),
-        LeafShape::BirchSerrate => build_broadleaf_blade(length, width, curl, fold, tint_var, LeafProfile::BirchSerrate, draft),
-        LeafShape::WillowLanceolate => build_broadleaf_blade(length, width, curl, fold, tint_var, LeafProfile::WillowLanceolate, draft),
         LeafShape::PineNeedleFascicle => build_pine_fascicle(length * 0.78, width * 0.56, tint_var, draft),
-        LeafShape::SpruceNeedleSpray => build_spruce_needle_pair(length * 0.44, width * 0.36, tint_var, draft),
+        LeafShape::SpruceNeedleSpray => build_spruce_needles(length * 0.58, width * 0.36, tint_var, draft),
+        LeafShape::CypressScale => build_cypress_scale_spray(length * 0.96, width, tint_var, draft),
         LeafShape::MaplePalmate => build_maple_palmate_leaf(length, width, curl, fold, tint_var, draft),
-        LeafShape::OliveNarrow => build_broadleaf_blade(length, width, curl, fold, tint_var, LeafProfile::OliveNarrow, draft),
-        LeafShape::CypressScale => build_cypress_scale_spray(length * 0.96, width * 1.0, tint_var, draft),
-        LeafShape::IvyLobed => build_broadleaf_blade(length, width * 1.15, curl * 0.6, fold * 0.45, tint_var, LeafProfile::IvyLobed, draft),
-        LeafShape::RhododendronOblong => build_broadleaf_blade(length, width, curl, fold, tint_var, LeafProfile::RhododendronOblong, draft),
-        LeafShape::BuxusOval => build_broadleaf_blade(length, width, curl * 0.65, fold * 0.72, tint_var, LeafProfile::BuxusOval, draft),
-    }
-}
-
-#[derive(Clone, Copy)]
-enum LeafProfile {
-    OakLobed,
-    BirchSerrate,
-    WillowLanceolate,
-    #[allow(dead_code)]
-    MaplePalmate,
-    OliveNarrow,
-    #[allow(dead_code)]
-    IvyLobed,
-    RhododendronOblong,
-    BuxusOval,
-}
-
-fn leaf_half_width_factor(profile: LeafProfile, t: f32) -> f32 {
-    if t <= 0.0 || t >= 1.0 {
-        return 0.0;
-    }
-    match profile {
-        LeafProfile::OakLobed => {
-            // Classic rounded sinuous Quercus robur obovate leaf (4 soft sinusoidal lobe pairs, zero angular sawteeth!)
-            let env = (t * PI).sin().powf(0.45) * (0.46 + 0.68 * t.powf(0.58) * (1.06 - 0.30 * t));
-            let s = (t * 4.0 * TAU - PI * 0.5).sin() * 0.5 + 0.5;
-            let smooth = s * s * (3.0 - 2.0 * s);
-            let lobe = 0.48 + 0.52 * smooth;
-            (env * lobe).max(0.18)
-        }
-        LeafProfile::MaplePalmate => {
-            // Deeply incised 5-7 serrated palmate Acer palmatum fingers
-            let env = (t * PI).sin().powf(0.38);
-            let fingers = (t * 3.0 * TAU).cos().abs().powf(0.72);
-            let serrate = 0.90 + 0.12 * (t * 14.0 * TAU).sin();
-            let notch = 0.16 + 0.94 * fingers * serrate;
-            (env * notch).max(0.06)
-        }
-        LeafProfile::OliveNarrow => {
-            (t * PI).sin().powf(0.70) * 0.78
-        }
-        LeafProfile::IvyLobed => {
-            // Fleshy broad cordate 5-lobed Hedera helix shield contour (zero spiky star shards!)
-            let env = (t * PI).sin().powf(0.36) * (1.28 - 0.58 * t);
-            let l1 = (t * 2.5 * TAU - 0.6).sin() * 0.5 + 0.5;
-            let lobes = 0.58 + 0.46 * l1.powf(0.65);
-            (env * lobes).max(0.08)
-        }
-        LeafProfile::RhododendronOblong => {
-            (t * PI).sin().powf(0.58)
-        }
-        LeafProfile::BuxusOval => {
-            // Classic rounded elliptic Buxus sempervirens boxwood leaf
-            (t * PI).sin().powf(0.46) * (0.94 + 0.08 * (1.0 - t))
-        }
-        LeafProfile::BirchSerrate => {
-            // Classic acuminate pointed ovate-deltoid birch leaf with crisp doubly-serrated margins (zero blunt tip!)
-            let taper = (1.0 - t).powf(0.72);
-            let env = (t * PI).sin().powf(0.52) * (0.35 + 0.92 * taper);
-            let s1 = (t * 10.0 * TAU).sin();
-            let s2 = (t * 20.0 * TAU).sin() * 0.45;
-            let serrate = 0.86 + 0.14 * (s1 + s2).clamp(-1.0, 1.0);
-            (env * serrate).max(0.03)
-        }
-        LeafProfile::WillowLanceolate => {
-            // Long narrow graceful lanceolate leaf
-            ((t * PI).sin().powf(0.75) * (1.0 - 0.15 * t)).max(0.04)
+        LeafShape::IvyLobed => build_blade(&outline(shape, draft), 0.14, length, width * 1.15, curl * 0.6, fold * 0.45, tint_var, draft),
+        LeafShape::BuxusOval => build_blade(&outline(shape, draft), 0.08, length, width, curl * 0.65, fold * 0.72, tint_var, draft),
+        LeafShape::OakLobed => build_blade(&outline(shape, draft), 0.07, length, width, curl, fold, tint_var, draft),
+        LeafShape::BirchSerrate => build_blade(&outline(shape, draft), 0.18, length, width, curl, fold, tint_var, draft),
+        LeafShape::WillowLanceolate => build_blade(&outline(shape, draft), 0.06, length, width, curl, fold, tint_var, draft),
+        LeafShape::OliveNarrow | LeafShape::RhododendronOblong => {
+            build_blade(&outline(shape, draft), 0.08, length, width, curl, fold, tint_var, draft)
         }
     }
 }
 
-/// Generates a physically curved, V-folded opaque 3D leaf blade with SINGLE base/apex pole
-/// vertices (ZERO degenerate zero-area triangles!) and an explicit 3D tapered petiole stem.
-fn build_broadleaf_blade(
-    length: f32,
-    width: f32,
-    curl: f32,
-    fold: f32,
-    tint_var: Vec3,
-    profile: LeafProfile,
-    draft: bool,
-) -> MeshData {
-    let mut m = MeshData::default();
-    let segs_l = if draft {
-        5
-    } else {
-        match profile {
-            LeafProfile::OakLobed => 56,
-            LeafProfile::MaplePalmate => 18,
-            LeafProfile::BirchSerrate => 22,
-            LeafProfile::WillowLanceolate => 10,
-            LeafProfile::OliveNarrow => 12,
-            LeafProfile::IvyLobed => 14,
-            LeafProfile::BuxusOval => 6,
-            _ => 8,
-        }
-    }
-    .max(2);
-    let petiole_len = length * match profile {
-        LeafProfile::BirchSerrate => 0.16,
-        LeafProfile::MaplePalmate => 0.24,
-        LeafProfile::OakLobed => 0.11,
-        LeafProfile::IvyLobed => 0.14,
-        LeafProfile::WillowLanceolate => 0.06,
-        _ => 0.08,
+/// One outline row: position on the midrib, position of the edge point along the blade, half width (0..1).
+type Row = (f32, f32, f32);
+
+fn outline(shape: LeafShape, draft: bool) -> Vec<Row> {
+    let smooth = |n: usize, f: &dyn Fn(f32) -> f32| -> Vec<Row> {
+        (1..n)
+            .map(|i| {
+                // Cluster rows towards base and tip where the outline curves most.
+                let t = i as f32 / n as f32;
+                let t = 0.5 - 0.5 * (t * PI).cos() * (0.55 + 0.45 * (2.0 * t - 1.0).abs());
+                (t, t, f(t))
+            })
+            .collect()
     };
+    match shape {
+        LeafShape::OakLobed if draft => smooth(6, &|t| (t * PI).sin().powf(0.6) * (0.45 + 0.6 * t).min(0.95)),
+        LeafShape::OakLobed => {
+            // Quercus robur: tiny basal auricles, four rounded forward-leaning lobes per side, widest at 60 %.
+            let mut r = vec![(0.035, 0.015, 0.17), (0.09, 0.085, 0.13)];
+            for (z, w, sinus) in [(0.215, 0.50, 0.25), (0.385, 0.80, 0.40), (0.560, 1.0, 0.50), (0.735, 0.84, 0.44)] {
+                r.push((z - 0.048, z - 0.044, w * 0.80));
+                r.push((z - 0.018, z - 0.008, w * 0.98));
+                r.push((z + 0.016, z + 0.030, w * 0.97));
+                r.push((z + 0.044, z + 0.056, w * 0.76));
+                r.push((z + 0.080, z + 0.084, sinus));
+            }
+            r.extend([(0.865, 0.875, 0.52), (0.915, 0.93, 0.48), (0.965, 0.98, 0.26)]);
+            r
+        }
+        LeafShape::BirchSerrate => {
+            // Rhombic-ovate with an acuminate tip; each tooth is one long and one short edge.
+            let w = |t: f32| ((t / 0.30).min(1.0) * PI * 0.5).sin().powf(0.75) * (1.0 - ((t - 0.30).max(0.0) / 0.70).powf(0.95)).max(0.0);
+            if draft {
+                return smooth(6, &w);
+            }
+            let teeth = 8;
+            let mut r = vec![(0.03, 0.02, 0.25)];
+            for i in 0..teeth {
+                let t0 = 0.07 + 0.86 * i as f32 / teeth as f32;
+                let dt = 0.86 / teeth as f32;
+                r.push((t0 + dt * 0.45, t0 + dt * 0.70, (w(t0 + dt * 0.5) * 1.06).max(0.05)));
+                r.push((t0 + dt * 0.75, t0 + dt * 0.78, (w(t0 + dt * 0.8) * 0.90).max(0.04)));
+            }
+            r
+        }
+        LeafShape::IvyLobed => {
+            // Hedera helix: cordate base, two spreading lateral lobes, broad central lobe.
+            vec![
+                (0.04, -0.06, 0.34),
+                (0.10, 0.02, 0.62),
+                (0.18, 0.16, 0.74),
+                (0.27, 0.36, 1.0),
+                (0.40, 0.45, 0.62),
+                (0.55, 0.56, 0.52),
+                (0.72, 0.73, 0.42),
+                (0.88, 0.89, 0.20),
+            ]
+        }
+        LeafShape::WillowLanceolate => smooth(if draft { 4 } else { 7 }, &|t| (t * PI).sin().powf(0.75) * (1.0 - 0.15 * t)),
+        LeafShape::OliveNarrow => smooth(if draft { 4 } else { 6 }, &|t| (t * PI).sin().powf(0.70) * 0.78),
+        LeafShape::BuxusOval => smooth(if draft { 4 } else { 6 }, &|t| (t * PI).sin().powf(0.46) * (0.94 + 0.08 * (1.0 - t))),
+        _ => smooth(if draft { 5 } else { 8 }, &|t| (t * PI).sin().powf(0.58)),
+    }
+}
 
-    let cols: &[f32] = if draft {
-        &[-1.0, 0.0, 1.0]
-    } else if matches!(profile, LeafProfile::OakLobed) {
-        &[-1.0, -0.68, -0.34, 0.0, 0.34, 0.68, 1.0]
-    } else {
-        &[-1.0, -0.5, 0.0, 0.5, 1.0]
-    };
-    let ncols = cols.len();
-
-    // Single base pole vertex (index 0) -> zero degenerate base triangles!
-    let base_y = 0.0f32;
-    m.positions.push(Vec3::new(0.0, base_y, petiole_len));
-    m.normals.push(Vec3::new(0.0, 1.0, -0.05).normalize());
-    m.uvs.push(Vec2::new(0.5, 0.0));
-    m.colors.push(tint_var * 0.76);
-    m.wind_weights.push(0.75);
+fn push_vert(m: &mut MeshData, p: Vec3, uv: Vec2, c: Vec3, wind: f32) {
+    m.positions.push(p);
+    m.normals.push(Vec3::Y);
+    m.uvs.push(uv);
+    m.colors.push(c);
+    m.wind_weights.push(wind);
     m.mat_ids.push(1);
+}
 
-    // Interior rows 1..=(segs_l - 1)
-    let wave_amp = match profile {
-        LeafProfile::OakLobed | LeafProfile::OliveNarrow => 0.0,
-        LeafProfile::MaplePalmate => length * 0.014,
-        _ => length * 0.012,
-    };
-    for i in 1..segs_l {
-        let t = i as f32 / segs_l as f32;
-        let z = petiole_len + t * length;
-        let hw = (width * 0.5 * leaf_half_width_factor(profile, t)).max(0.0025);
-        let arch_y = (t * PI).sin() * length * 0.09 - (t * t) * length * curl;
-
-        for &u_side in cols {
-            let x = u_side * hw;
-            let abs_u = u_side.abs();
-            // Gentle curved cupping (no sharp paper-fold crease on maple!)
-            let cup_pow = if matches!(profile, LeafProfile::MaplePalmate) { 1.6 } else { 1.15 };
-            let vfold_y = abs_u.powf(cup_pow) * hw * fold * (0.45 + 0.55 * (t * PI).sin());
-            let edge_wave = abs_u * (t * 4.0 * TAU).sin() * wave_amp;
-            let y = arch_y + vfold_y + edge_wave;
-
-            m.positions.push(Vec3::new(x, y, z));
-            m.normals.push(Vec3::new(-u_side * 0.30, 0.94, -0.08).normalize());
-            let u_planar = ((x / width.max(0.01)) + 0.5).clamp(0.02, 0.98);
-            m.uvs.push(Vec2::new(u_planar, t));
-
-            let vein_ao = 0.78 + 0.22 * abs_u;
-            let tip_lift = 0.92 + 0.14 * t;
-            m.colors.push(tint_var * vein_ao * tip_lift);
-            m.wind_weights.push((0.75 + 0.25 * t).clamp(0.0, 1.0));
-            m.mat_ids.push(1);
+/// Curved, folded blade from an outline, plus a slender 3-sided petiole.
+#[allow(clippy::too_many_arguments)]
+fn build_blade(rows: &[Row], petiole: f32, length: f32, width: f32, curl: f32, fold: f32, tint: Vec3, draft: bool) -> MeshData {
+    let mut m = MeshData::default();
+    let pet = length * petiole;
+    let arch = |t: f32| (t.clamp(0.0, 1.0) * PI).sin() * length * 0.09 - t * t * length * curl;
+    push_vert(&mut m, Vec3::new(0.0, 0.0, pet), Vec2::new(0.5, 0.0), tint * 0.90, 0.75);
+    for (i, &(tm, te, w)) in rows.iter().enumerate() {
+        let hw = (width * 0.5 * w).max(length * 0.004);
+        // Lobes and teeth ripple slightly out of plane so neighbouring facets catch different light.
+        let ripple = if i % 2 == 0 { 0.10 } else { -0.05 } * hw * fold;
+        let lift = hw * fold * (0.55 + 0.45 * (tm * PI).sin());
+        let wind = (0.75 + 0.25 * tm).min(1.0);
+        for side in [-1.0f32, 0.0, 1.0] {
+            let (x, t) = (side * hw, if side == 0.0 { tm } else { te });
+            let y = arch(t) + if side == 0.0 { 0.0 } else { lift + ripple * side };
+            let uv = Vec2::new((x / width.max(1e-4) + 0.5).clamp(0.02, 0.98), t.clamp(0.0, 1.0));
+            push_vert(&mut m, Vec3::new(x, y, pet + t * length), uv, tint * if side == 0.0 { 0.95 } else { 1.0 }, wind);
         }
     }
-
-    // Single apex pole vertex -> zero degenerate tip triangles!
-    let tip_idx = m.positions.len() as u32;
-    let tip_y = -length * curl;
-    m.positions.push(Vec3::new(0.0, tip_y, petiole_len + length));
-    m.normals.push(Vec3::new(0.0, 0.96, 0.22).normalize());
-    m.uvs.push(Vec2::new(0.5, 1.0));
-    m.colors.push(tint_var * 1.06);
-    m.wind_weights.push(1.0);
-    m.mat_ids.push(1);
-
-    // Base pole fan (row 1 starts at vertex 1; CCW +Y winding matching interior quads!)
-    for c in 0..(ncols - 1) {
-        m.indices.extend_from_slice(&[0u32, (1 + c) as u32, (1 + c + 1) as u32]);
+    let tip = m.positions.len() as u32;
+    push_vert(&mut m, Vec3::new(0.0, arch(1.0), pet + length), Vec2::new(0.5, 1.0), tint * 1.03, 1.0);
+    m.indices.extend_from_slice(&[0, 1, 2, 0, 2, 3]);
+    for r in 0..rows.len() as u32 - 1 {
+        let (a, b) = (1 + r * 3, 4 + r * 3);
+        m.indices.extend_from_slice(&[a, b, a + 1, a + 1, b, b + 1, a + 1, b + 1, a + 2, a + 2, b + 1, b + 2]);
     }
-    // Interior quads between rows 1..=(segs_l - 1)
-    let interior_rows = segs_l - 1;
-    for r in 0..(interior_rows - 1) {
-        let r0 = 1 + r * ncols;
-        let r1 = r0 + ncols;
-        for c in 0..(ncols - 1) {
-            let a = (r0 + c) as u32;
-            let b = a + 1;
-            let cc = (r1 + c) as u32;
-            let d = cc + 1;
-            m.indices.extend_from_slice(&[a, cc, b, b, cc, d]);
-        }
-    }
-    // Apex pole fan (last interior row)
-    let last_r = 1 + (interior_rows - 1) * ncols;
-    for c in 0..(ncols - 1) {
-        m.indices.extend_from_slice(&[(last_r + c) as u32, tip_idx, (last_r + c + 1) as u32]);
-    }
+    let l = tip - 3;
+    m.indices.extend_from_slice(&[l, tip, l + 1, l + 1, tip, l + 2]);
     m.recompute_normals();
-
-    // Explicit 3D visible slender tapered olive-woody petiole anchored cleanly INSIDE twig (-0.002..petiole_len)
-    if !draft && petiole_len > 0.002 {
-        let pr0 = (width * 0.028).clamp(0.0017, 0.0030);
-        let pr1 = (pr0 * 0.72).max(0.0011);
-        let p_base = m.positions.len() as u32;
-        let pet_col = tint_var * 0.45 + Vec3::new(0.11, 0.09, 0.05) * 0.55;
-        for s in 0..=2 {
-            let ft = s as f32 * 0.5;
-            let z = -0.002 + ft * (petiole_len * 1.06 + 0.002);
-            let y = -(ft * (1.0 - ft)) * petiole_len * 0.14;
-            let r = pr0 + (pr1 - pr0) * ft;
-            for k in 0..3 {
-                let a = k as f32 * (TAU / 3.0);
-                let off = Vec3::new(a.cos() * r, a.sin() * r, 0.0);
-                m.positions.push(Vec3::new(off.x, y + off.y, z));
-                m.normals.push(off.normalize_or(Vec3::Y));
-                m.uvs.push(Vec2::new(0.5, 0.04));
-                m.colors.push(pet_col);
-                m.wind_weights.push(0.68 + 0.07 * ft);
-                m.mat_ids.push(1);
-            }
-        }
-        for s in 0..2u32 {
-            for k in 0..3u32 {
-                let kn = (k + 1) % 3;
-                let a = p_base + s * 3 + k;
-                let b = p_base + s * 3 + kn;
-                let c = p_base + (s + 1) * 3 + k;
-                let d = p_base + (s + 1) * 3 + kn;
-                m.indices.extend_from_slice(&[a, b, d, a, d, c]);
-            }
-        }
-        // Watertight base/tip petiole caps
-        m.indices.extend_from_slice(&[p_base, p_base + 2, p_base + 1]);
-        m.indices.extend_from_slice(&[p_base + 6, p_base + 7, p_base + 8]);
+    if !draft {
+        add_petiole(&mut m, pet, (width * 0.022).clamp(0.0008, 0.0028), tint * 0.45 + Vec3::new(0.06, 0.05, 0.028));
     }
     m
 }
 
-/// True radial 5-lobe Acer palmatum star leaf (5 pointed finely-serrated fingers + 3D petiole, 0 degenerate tris).
-fn build_maple_palmate_leaf(
-    length: f32,
-    width: f32,
-    curl: f32,
-    fold: f32,
-    tint_var: Vec3,
-    draft: bool,
-) -> MeshData {
-    let mut m = MeshData::default();
-    let petiole_len = length * 0.32;
-    let hub = Vec3::new(0.0, 0.0, petiole_len);
-    let lobes: [(f32, f32, f32); 5] = [
-        (-78.0, 0.58, 0.14),
-        (-39.0, 0.86, 0.16),
-        (0.0, 1.00, 0.18),
-        (39.0, 0.86, 0.16),
-        (78.0, 0.58, 0.14),
-    ];
-    let segs = if draft { 3 } else { 6 };
-    for &(ang_deg, l_frac, w_frac) in &lobes {
-        let a = ang_deg.to_radians();
-        let dir = Vec3::new(a.sin(), 0.0, a.cos()).normalize();
-        let side = Vec3::new(a.cos(), 0.0, -a.sin());
-        let l = length * l_frac;
-        let max_hw = (width * w_frac).max(0.004);
-        let b_idx = m.positions.len() as u32;
-        // Single hub base pole
-        m.positions.push(hub);
-        m.normals.push(Vec3::Y);
-        m.uvs.push(Vec2::new(0.5, 0.0));
-        m.colors.push(tint_var * 0.78);
-        m.wind_weights.push(0.74);
-        m.mat_ids.push(1);
-        for s in 1..segs {
-            let t = s as f32 / segs as f32;
-            let env = (t * PI).sin().powf(0.58) * (1.0 - t * 0.32);
-            let serrate = 0.82 + 0.20 * ((t * 7.0 * TAU).sin());
-            let hw = (max_hw * env * serrate).max(0.002);
-            let arch = (t * PI).sin() * l * 0.08 - t * t * l * curl * 0.7;
-            let c_p = hub + dir * (t * l) + Vec3::Y * arch;
-            let cup = hw * fold * 0.35;
-            let vc = tint_var * (0.86 + 0.22 * t);
-            m.positions.push(c_p - side * hw + Vec3::Y * cup);
-            m.positions.push(c_p);
-            m.positions.push(c_p + side * hw + Vec3::Y * cup);
-            for (k, u) in [(0, 0.0), (1, 0.5), (2, 1.0)] {
-                let _ = k;
-                m.normals.push(Vec3::Y);
-                m.uvs.push(Vec2::new(u, t));
-                m.colors.push(vc);
-                m.wind_weights.push(0.76 + 0.24 * t);
-                m.mat_ids.push(1);
-            }
-        }
-        let tip_idx = m.positions.len() as u32;
-        m.positions.push(hub + dir * l - Vec3::Y * (l * curl * 0.7));
-        m.normals.push(Vec3::Y);
-        m.uvs.push(Vec2::new(0.5, 1.0));
-        m.colors.push(tint_var * 1.10);
-        m.wind_weights.push(1.0);
-        m.mat_ids.push(1);
-        // Base fan (CCW +Y winding matching interior quads!)
-        m.indices.extend_from_slice(&[b_idx, b_idx + 1, b_idx + 2, b_idx, b_idx + 2, b_idx + 3]);
-        for s in 0..(segs - 2) {
-            let r0 = b_idx + 1 + (s * 3) as u32;
-            let r1 = r0 + 3;
-            m.indices.extend_from_slice(&[r0, r1, r0 + 1, r0 + 1, r1, r1 + 1]);
-            m.indices.extend_from_slice(&[r0 + 1, r1 + 1, r0 + 2, r0 + 2, r1 + 1, r1 + 2]);
-        }
-        let lr = b_idx + 1 + ((segs - 2) * 3) as u32;
-        m.indices.extend_from_slice(&[lr, tip_idx, lr + 1, lr + 1, tip_idx, lr + 2]);
+/// Closed 3-sided petiole from inside the twig to just past the blade base (8 triangles).
+fn add_petiole(m: &mut MeshData, len: f32, r0: f32, color: Vec3) {
+    if len < 0.002 {
+        return;
     }
-    m.recompute_normals();
-    if !draft && petiole_len > 0.004 {
-        let pr0 = (width * 0.018).clamp(0.0010, 0.0020);
-        let p_base = m.positions.len() as u32;
-        let pet_col = tint_var * 0.34 + Vec3::new(0.12, 0.07, 0.04) * 0.66;
-        for s in 0..=2 {
-            let ft = s as f32 * 0.5;
-            let r = (pr0 * (1.0 - ft * 0.28)).max(0.0007);
-            let z = ft * (petiole_len * 1.04);
-            for k in 0..3 {
-                let a = k as f32 * (TAU / 3.0);
-                m.positions.push(Vec3::new(a.cos() * r, a.sin() * r, z));
-                m.normals.push(Vec3::new(a.cos(), a.sin(), 0.0).normalize_or(Vec3::Y));
-                m.uvs.push(Vec2::new(0.5, 0.02));
-                m.colors.push(pet_col);
-                m.wind_weights.push(0.68 + 0.06 * ft);
-                m.mat_ids.push(1);
-            }
-        }
-        for s in 0..2u32 {
-            for k in 0..3u32 {
-                let kn = (k + 1) % 3;
-                let a = p_base + s * 3 + k;
-                let b = p_base + s * 3 + kn;
-                let c = p_base + (s + 1) * 3 + k;
-                let d = p_base + (s + 1) * 3 + kn;
-                m.indices.extend_from_slice(&[a, b, d, a, d, c]);
-            }
-        }
-        m.indices.extend_from_slice(&[p_base, p_base + 2, p_base + 1]);
-        m.indices.extend_from_slice(&[p_base + 6, p_base + 7, p_base + 8]);
-    }
-    m
-}
-
-/// Dense 3D 4-sided rounded beaded *Cupressus sempervirens* scale-cord shoots
-/// (tightly appressed overlapping scale-leaf cords along ascending flame-like branchlets!).
-fn build_cypress_scale_spray(length: f32, width: f32, tint_var: Vec3, draft: bool) -> MeshData {
-    let mut m = MeshData::default();
-    let deep_cypress = tint_var * Vec3::new(0.66, 0.84, 0.58);
-    let segs = if draft { 3 } else { 4 };
-    let sides = 4usize;
-
-    let add_scale_cord = |m: &mut MeshData, start: Vec3, dir: Vec3, l: f32, base_r: f32, t_mul: f32| {
-        let d = dir.normalize_or(Vec3::Y);
-        let ref_u = if d.x.abs() < 0.85 { Vec3::X } else { Vec3::Z };
-        let r_vec = d.cross(ref_u).normalize_or(Vec3::X);
-        let s_vec = d.cross(r_vec).normalize_or(Vec3::Z);
-        let base_v = m.positions.len() as u32;
-        for i in 0..=segs {
-            let t = i as f32 / segs as f32;
-            let p = start + d * (t * l) + Vec3::Y * (t * t * l * 0.06);
-            // Segmented imbricated diamond scale beads wrapping cord axis
-            let bead = 0.78 + 0.38 * ((t * segs as f32 * PI).sin().abs());
-            let env = (1.0 - t * 0.36).max(0.46);
-            let r = (base_r * env * bead).max(0.0014);
-            let twist = t * 1.4;
-            let col = deep_cypress * t_mul * (0.58 + 0.44 * t) * (0.88 + 0.16 * bead);
-            for k in 0..sides {
-                let a = k as f32 * (TAU / sides as f32) + twist;
-                let radial = r_vec * a.cos() + s_vec * a.sin();
-                m.positions.push(p + radial * r);
-                m.normals.push((radial + d * 0.18).normalize_or(Vec3::Y));
-                m.uvs.push(Vec2::new(k as f32 / sides as f32, t));
-                m.colors.push(col * (0.80 + 0.24 * (a.sin() * 0.5 + 0.5)));
-                m.wind_weights.push(0.42 + 0.50 * t);
-                m.mat_ids.push(1);
-            }
-        }
-        for i in 0..segs {
-            let r0 = base_v + (i * sides) as u32;
-            let r1 = r0 + sides as u32;
-            for k in 0..sides {
-                let kn = (k + 1) % sides;
-                let a = r0 + k as u32;
-                let b = r0 + kn as u32;
-                let c = r1 + k as u32;
-                let d_i = r1 + kn as u32;
-                m.indices.extend_from_slice(&[a, b, d_i, a, d_i, c]);
-            }
-        }
-        // Watertight rounded tip cap
-        let tip_c = m.positions.len() as u32;
-        let tip_p = start + d * (l + base_r * 0.9) + Vec3::Y * (l * 0.06);
-        m.positions.push(tip_p);
-        m.normals.push(d);
-        m.uvs.push(Vec2::new(0.5, 1.0));
-        m.colors.push(deep_cypress * t_mul * 1.06);
-        m.wind_weights.push(0.95);
-        m.mat_ids.push(1);
-        let lr = base_v + (segs * sides) as u32;
-        for k in 0..sides {
-            let kn = (k + 1) % sides;
-            m.indices.extend_from_slice(&[lr + k as u32, lr + kn as u32, tip_c]);
-        }
-    };
-
-    let cord_r = (width * 0.16).clamp(0.0020, 0.0032);
-    let main_dir = Vec3::new(0.0, 0.98, 0.18).normalize();
-    add_scale_cord(&mut m, Vec3::ZERO, main_dir, length * 0.98, cord_r * 1.15, 0.88);
-    let tufts = if draft { 8usize } else { 16usize };
-    for ti in 0..tufts {
-        let u = 0.04 + 0.90 * (ti as f32 / tufts.max(1) as f32);
-        let az = ti as f32 * 2.39996;
-        // Tight ascending 10°-20° flame-like tufted scale cords densely wrapping inner twig
-        let splay = 0.18 + 0.16 * (1.0 - u);
-        let anchor = main_dir * (length * 0.86 * u);
-        let s_dir = (Vec3::new(az.cos() * splay, 0.97, az.sin() * splay)).normalize();
-        let sl = length * (0.36 + 0.24 * (1.0 - u * 0.42));
-        let shade = 0.80 + 0.24 * ((ti % 3) as f32 * 0.5);
-        add_scale_cord(&mut m, anchor, s_dir, sl, cord_r, shade);
-        if !draft && ti % 2 == 0 {
-            let sub_a = anchor + s_dir * (sl * 0.46);
-            let sub_az = az + 0.85;
-            let sub_d = (s_dir * 0.82 + Vec3::new(sub_az.cos() * 0.16, 0.92, sub_az.sin() * 0.16)).normalize();
-            add_scale_cord(&mut m, sub_a, sub_d, sl * 0.54, cord_r * 0.86, shade * 1.06);
-        }
-    }
-    m.recompute_normals();
-    m
-}
-
-/// 3D opaque Scots Pine needle fascicle (tight V-pair of fine twisted glaucous needles + brown basal sheath).
-fn build_pine_fascicle(length: f32, width: f32, tint_var: Vec3, draft: bool) -> MeshData {
-    let mut m = MeshData::default();
-    let needle_r = (width * 0.17 * 0.78).max(0.0012);
-    let segs = if draft { 2 } else { 3 };
-
-    // Tiny warm-brown papery fascicle sheath base (0..14% length)
-    let sheath_l = length * 0.14;
-    let sheath_r = needle_r * 1.45;
-    let sb = m.positions.len() as u32;
-    let sheath_col = Vec3::new(0.28, 0.18, 0.11);
-    for s in 0..=1 {
-        let z = s as f32 * sheath_l;
-        let r = sheath_r * if s == 0 { 0.85 } else { 1.15 };
+    let b = m.positions.len() as u32;
+    for (z, r) in [(-0.002, r0), (len * 1.06, r0 * 0.7)] {
         for k in 0..3 {
-            let a = (k as f32 / 3.0) * TAU;
-            let off = Vec3::new(a.cos() * r, a.sin() * r, 0.0);
-            m.positions.push(Vec3::new(off.x, off.y, z));
-            m.normals.push(off.normalize_or(Vec3::Y));
-            m.uvs.push(Vec2::new(k as f32 / 3.0, s as f32 * 0.15));
-            m.colors.push(sheath_col);
-            m.wind_weights.push(0.55);
-            m.mat_ids.push(1);
+            let a = k as f32 * TAU / 3.0;
+            let d = Vec3::new(a.cos(), a.sin(), 0.0);
+            push_vert(m, d * r + Vec3::Z * z, Vec2::new(0.5, 0.04), color, 0.7);
+            *m.normals.last_mut().unwrap() = d;
         }
     }
     for k in 0..3u32 {
-        let kn = (k + 1) % 3;
-        m.indices.extend_from_slice(&[sb + k, sb + kn, sb + 3 + kn, sb + k, sb + 3 + kn, sb + 3 + k]);
+        let n = (k + 1) % 3;
+        m.indices.extend_from_slice(&[b + k, b + n, b + 3 + n, b + k, b + 3 + n, b + 3 + k]);
     }
+    m.indices.extend_from_slice(&[b, b + 2, b + 1, b + 3, b + 4, b + 5]);
+}
 
-    // Authentic glaucous blue-green Pinus sylvestris 2-needle V-pair with gentle helical twist!
-    let pine_tint = tint_var * Vec3::new(0.76, 0.94, 0.96);
-    for side in &[-0.58f32, 0.58f32][..] {
-        let splay = side * 0.075;
-        let dir = Vec3::new(splay.sin(), 0.12 + (side.abs() * 0.03), splay.cos()).normalize();
-        let base_idx = m.positions.len() as u32;
-
-        for s in 0..=segs {
-            let t = s as f32 / segs as f32;
-            let r = needle_r * (1.0 - t * 0.60).max(0.0011);
-            let curve_x = side * t * t * length * 0.038;
-            let twist = side * t * 0.85;
-            let center = dir * (sheath_l * 0.7 + t * (length - sheath_l * 0.7))
-                + Vec3::new(curve_x, -t * t * length * 0.07, 0.0);
-            for k in 0..3 {
-                let a = (k as f32 / 3.0) * TAU + twist;
-                let off = Vec3::new(a.cos() * r, a.sin() * r, 0.0);
-                m.positions.push(center + off);
-                m.normals.push(off.normalize_or(Vec3::Y));
-                m.uvs.push(Vec2::new(k as f32 / 2.0, t));
-                m.colors.push(pine_tint * (0.72 + 0.34 * t));
-                m.wind_weights.push(0.65 + 0.35 * t);
-                m.mat_ids.push(1);
+/// Radial five-lobed Acer palmatum leaf. UVs are planar over the whole leaf so the palmate vein map lines up.
+fn build_maple_palmate_leaf(length: f32, width: f32, curl: f32, fold: f32, tint: Vec3, draft: bool) -> MeshData {
+    let mut m = MeshData::default();
+    let pet = length * 0.32;
+    let hub = Vec3::new(0.0, 0.0, pet);
+    let segs = if draft { 3 } else { 6 };
+    for (ang, l_frac, w_frac) in [(-78.0f32, 0.58f32, 0.14f32), (-39.0, 0.86, 0.16), (0.0, 1.0, 0.18), (39.0, 0.86, 0.16), (78.0, 0.58, 0.14)] {
+        let (s, c) = ang.to_radians().sin_cos();
+        let (dir, side) = (Vec3::new(s, 0.0, c), Vec3::new(c, 0.0, -s));
+        let l = length * l_frac;
+        let max_hw = (width * w_frac).max(0.004);
+        let uv = |p: Vec3| Vec2::new(0.5 + p.x / length * 0.46, 0.08 + (p.z - pet) / length * 0.46).clamp(Vec2::splat(0.01), Vec2::splat(0.99));
+        let b = m.positions.len() as u32;
+        push_vert(&mut m, hub, uv(hub), tint * 0.92, 0.74);
+        for i in 1..segs {
+            let t = i as f32 / segs as f32;
+            let teeth = if i % 2 == 0 { 0.86 } else { 1.06 };
+            let hw = (max_hw * (t * PI).sin().powf(0.58) * (1.0 - t * 0.32) * teeth).max(0.002);
+            let mid = hub + dir * (t * l) + Vec3::Y * ((t * PI).sin() * l * 0.08 - t * t * l * curl * 0.7);
+            for k in [-1.0f32, 0.0, 1.0] {
+                let p = mid + side * (hw * k) + Vec3::Y * (hw * fold * 0.35 * k.abs());
+                push_vert(&mut m, p, uv(p), tint * (0.95 + 0.08 * t), 0.76 + 0.24 * t);
             }
         }
-        for s in 0..segs {
-            for k in 0..3 {
-                let kn = (k + 1) % 3;
-                let a = base_idx + (s * 3 + k) as u32;
-                let b = base_idx + (s * 3 + kn) as u32;
-                let c = base_idx + ((s + 1) * 3 + k) as u32;
-                let d = base_idx + ((s + 1) * 3 + kn) as u32;
-                m.indices.extend_from_slice(&[a, b, d, a, d, c]);
-            }
+        let tip = m.positions.len() as u32;
+        let p = hub + dir * l - Vec3::Y * (l * curl * 0.7);
+        push_vert(&mut m, p, uv(p), tint * 1.04, 1.0);
+        m.indices.extend_from_slice(&[b, b + 1, b + 2, b, b + 2, b + 3]);
+        for i in 0..(segs - 2) as u32 {
+            let (r0, r1) = (b + 1 + i * 3, b + 4 + i * 3);
+            m.indices.extend_from_slice(&[r0, r1, r0 + 1, r0 + 1, r1, r1 + 1, r0 + 1, r1 + 1, r0 + 2, r0 + 2, r1 + 1, r1 + 2]);
         }
-        // Watertight needle base/tip caps (keep tip radius >= 1.4mm so zero sub-mm² slivers!)
-        let tip_r = base_idx + (segs * 3) as u32;
-        m.indices.extend_from_slice(&[base_idx, base_idx + 2, base_idx + 1]);
-        if !draft {
-            m.indices.extend_from_slice(&[tip_r, tip_r + 1, tip_r + 2]);
-        }
+        let e = tip - 3;
+        m.indices.extend_from_slice(&[e, tip, e + 1, e + 1, tip, e + 2]);
     }
     m.recompute_normals();
+    if !draft {
+        add_petiole(&mut m, pet, (width * 0.018).clamp(0.0010, 0.0020), tint * 0.34 + Vec3::new(0.08, 0.046, 0.026));
+    }
     m
 }
 
-/// 3D opaque Norway Spruce short dense spirally packed 8-needle bottle-brush ring (zero cyan-teal tint!).
-fn build_spruce_needle_pair(length: f32, width: f32, tint_var: Vec3, draft: bool) -> MeshData {
-    let mut m = MeshData::default();
-    let needle_r = (width * 0.28).clamp(0.0012, 0.0021);
-    let segs = if draft { 1 } else { 2 };
-    let spruce_tint = tint_var * Vec3::new(0.76, 0.90, 0.78);
-
-    let ring_n = if draft { 5usize } else { 10usize };
-    for ri in 0..ring_n {
-        let ang = ri as f32 * (TAU / ring_n as f32);
-        // Short dense glossy blue-green bottlebrush needles angled forward along shoot
-        let dir = Vec3::new(ang.cos() * 0.48, ang.sin() * 0.48 + 0.16, 0.86).normalize();
-        let right = Vec3::new(-dir.z, 0.0, dir.x).normalize_or(Vec3::X);
-        let up = right.cross(dir).normalize_or(Vec3::Y);
-        let base_idx = m.positions.len() as u32;
-        for s in 0..=segs {
-            let t = s as f32 / segs as f32;
-            let r = needle_r * (1.0 - t * 0.52).max(0.0011);
-            let center = dir * (t * length);
-            for k in 0..3 {
-                let a = (k as f32 / 3.0) * TAU;
-                let off = (right * a.cos() + up * a.sin()) * r;
-                m.positions.push(center + off);
-                m.normals.push(off.normalize_or(Vec3::Y));
-                m.uvs.push(Vec2::new(k as f32 / 2.0, t));
-                m.colors.push(spruce_tint * (0.68 + 0.36 * t));
-                m.wind_weights.push(0.55 + 0.45 * t);
-                m.mat_ids.push(1);
-            }
+/// Tapered 3-sided needle through `pts`, ending in a point. `6 * (pts - 2) + 3` triangles, no hidden caps.
+fn add_needle(m: &mut MeshData, pts: &[Vec3], r: f32, c0: Vec3, c1: Vec3, wind: (f32, f32)) {
+    let n = pts.len();
+    let d = (pts[n - 1] - pts[0]).normalize_or(Vec3::Z);
+    let u = d.cross(if d.y.abs() < 0.9 { Vec3::Y } else { Vec3::X }).normalize_or(Vec3::X);
+    let v = d.cross(u);
+    let b = m.positions.len() as u32;
+    for (i, p) in pts[..n - 1].iter().enumerate() {
+        let t = i as f32 / (n - 1) as f32;
+        for k in 0..3 {
+            let a = k as f32 * TAU / 3.0;
+            let o = u * a.cos() + v * a.sin();
+            push_vert(m, *p + o * (r * (1.0 - 0.35 * t)), Vec2::new(k as f32 / 2.0, t), c0.lerp(c1, t), wind.0 + (wind.1 - wind.0) * t);
+            *m.normals.last_mut().unwrap() = o;
         }
-        for s in 0..segs {
-            for k in 0..3 {
-                let kn = (k + 1) % 3;
-                let a = base_idx + (s * 3 + k) as u32;
-                let b = base_idx + (s * 3 + kn) as u32;
-                let c = base_idx + ((s + 1) * 3 + k) as u32;
-                let d = base_idx + ((s + 1) * 3 + kn) as u32;
-                m.indices.extend_from_slice(&[a, b, d, a, d, c]);
-            }
-        }
-        let tip_r = base_idx + (segs * 3) as u32;
-        m.indices.extend_from_slice(&[base_idx, base_idx + 2, base_idx + 1]);
-        m.indices.extend_from_slice(&[tip_r, tip_r + 1, tip_r + 2]);
     }
-    m.recompute_normals();
+    let tip = m.positions.len() as u32;
+    push_vert(m, pts[n - 1], Vec2::new(0.5, 1.0), c1, wind.1);
+    *m.normals.last_mut().unwrap() = d;
+    for i in 0..(n - 2) as u32 {
+        for k in 0..3u32 {
+            let (a, e) = (b + i * 3 + k, b + i * 3 + (k + 1) % 3);
+            m.indices.extend_from_slice(&[a, e, e + 3, a, e + 3, a + 3]);
+        }
+    }
+    let l = tip - 3;
+    for k in 0..3u32 {
+        m.indices.extend_from_slice(&[l + k, l + (k + 1) % 3, tip]);
+    }
+}
+
+/// Flame-like tuft of scale-leaf cords, growing along `+Z`.
+fn build_cypress_scale_spray(length: f32, width: f32, tint: Vec3, draft: bool) -> MeshData {
+    let mut m = MeshData::default();
+    let deep = tint * Vec3::new(0.74, 0.90, 0.66);
+    let r = (width * 0.16).clamp(0.0020, 0.0032);
+    let mut cord = |start: Vec3, dir: Vec3, l: f32, r: f32, shade: f32| {
+        let end = start + dir * l + Vec3::Y * (l * 0.05);
+        let mid = start.lerp(end, 0.55) + Vec3::Y * (l * 0.02);
+        add_needle(&mut m, &[start, mid, end], r, deep * (shade * 0.66), deep * (shade * 1.05), (0.42, 0.92));
+    };
+    cord(Vec3::ZERO, Vec3::Z, length * 0.98, r * 1.3, 0.92);
+    let tufts = if draft { 7 } else { 14 };
+    for i in 0..tufts {
+        let u = 0.04 + 0.90 * i as f32 / tufts as f32;
+        let (s, c) = (i as f32 * 2.399_96).sin_cos();
+        let splay = 0.24 + 0.18 * (1.0 - u);
+        let dir = Vec3::new(c * splay, s * splay * 0.6, 0.95).normalize();
+        let l = length * (0.36 + 0.24 * (1.0 - u * 0.42));
+        let at = Vec3::Z * (length * 0.86 * u);
+        cord(at, dir, l, r * 1.1, 0.88 + 0.08 * (i % 3) as f32);
+        if !draft && i % 2 == 0 {
+            let d2 = (dir + Vec3::new(-s * 0.32, c * 0.2, 0.1)).normalize();
+            cord(at + dir * (l * 0.42), d2, l * 0.55, r * 0.95, 1.0);
+        }
+    }
+    m
+}
+
+/// Scots pine fascicle: two long, slightly twisted needles from one sheath.
+fn build_pine_fascicle(length: f32, width: f32, tint: Vec3, draft: bool) -> MeshData {
+    let mut m = MeshData::default();
+    let c = tint * Vec3::new(0.82, 0.96, 0.96);
+    let r = (width * 0.15).max(0.0012);
+    for side in [-1.0f32, 1.0] {
+        let p = |t: f32| Vec3::new(side * (0.05 * t + 0.035 * t * t), 0.10 * t - 0.09 * t * t, t) * length;
+        let pts = if draft { vec![p(0.0), p(1.0)] } else { vec![p(0.0), p(0.55), p(1.0)] };
+        add_needle(&mut m, &pts, r, c * 0.74, c * 1.06, (0.65, 1.0));
+    }
+    m
+}
+
+/// One whorl of spruce needles around a shoot running along `+Z`, swept forward and denser on top.
+fn build_spruce_needles(length: f32, width: f32, tint: Vec3, draft: bool) -> MeshData {
+    let mut m = MeshData::default();
+    let c = tint * Vec3::new(0.82, 0.94, 0.84);
+    let r = (width * 0.26).clamp(0.0011, 0.0020);
+    let n = if draft { 5 } else { 9 };
+    for i in 0..n {
+        let a = i as f32 * TAU / n as f32;
+        let dir = Vec3::new(a.cos() * 0.80, a.sin() * 0.62 + 0.20, 0.62).normalize();
+        let z = Vec3::Z * (i as f32 / n as f32 * length * 0.5);
+        add_needle(&mut m, &[z, z + dir * length], r, c * 0.72, c * 1.08, (0.55, 1.0));
+    }
     m
 }
 
