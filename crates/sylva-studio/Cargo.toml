@@ -22,3 +22,7 @@ image.workspace = true
 clap.workspace = true
 serde_json.workspace = true
 anyhow.workspace = true
+
+# eframe leaves the choice of window system on Linux to the application.
+[target.'cfg(target_os = "linux")'.dependencies]
+winit = { version = "0.30", default-features = false, features = ["x11"] }

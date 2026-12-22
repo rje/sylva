@@ -1,0 +1,188 @@
+species = "Polystichum munitum"
+genus = "Polystichum"
+family = "Dryopteridaceae"
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Polystichum_munitum_(Western_Sword_Fern)_-_Flickr_-_brewbooks.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Polystichum_munitum_%28Western_Sword_Fern%29_-_Flickr_-_brewbooks.jpg/1280px-Polystichum_munitum_%28Western_Sword_Fern%29_-_Flickr_-_brewbooks.jpg"
+license = "CC BY-SA 2.0"
+author = "brewbooks from near Seattle, USA"
+sha256 = "42d604f76da5bf26fb59b9dc4c96c682b48f02aa28f2215e5885046dd8a62a1f"
+width = 1280
+height = 721
+note = "A mature shade-grown clump forms a low, wide dome: every frond arches over so its tip hangs at or below the crown, and the clump is wider than it is tall."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Common_sword_fern.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Common_sword_fern.jpg/1280px-Common_sword_fern.jpg"
+license = "CC BY-SA 4.0"
+author = "FuriousYogi"
+sha256 = "8e2be8357b7670adbc6f98523e869a96c02e4417ee5f1b535538e99a59e7093b"
+width = 1280
+height = 853
+note = "A clump in the open stands as an upright vase of stiff fronds with only the tips curling over, on a narrow crown wrapped in dead brown fronds."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Western_sword_fern_(Polystichum_munitum)_-_Flickr_-_brewbooks.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Western_sword_fern_%28Polystichum_munitum%29_-_Flickr_-_brewbooks.jpg/1280px-Western_sword_fern_%28Polystichum_munitum%29_-_Flickr_-_brewbooks.jpg"
+license = "CC BY-SA 2.0"
+author = "brewbooks from near Seattle, USA"
+sha256 = "d8778eeff5a2c7eaf733697a968b8b20974d41af7556f1938d88fe8441bc2390"
+width = 1280
+height = 960
+note = "In late spring the fresh light-green fronds stand up in a funnel while last year's darker fronds lie flat around them, over a skirt of brown dead ones."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/364161569"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/664786648/original.jpg"
+license = "CC0"
+author = "Laura Holloway (lemna)"
+sha256 = "a6d07fa3cdedfdb4f36d35b63a3ccb49fd5fd08fdb4d3fc389b8374408a86f73"
+width = 1536
+height = 2048
+note = "Looking down into the crown, bare straw-coloured stipes radiate from one centre with a tight cluster of new fiddleheads in the middle, and pinnae shrink to small stubs toward the stipe (the lacy ferns in front are another species)."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:FERN,_WESTERN_SWORD_(polystrichum_munitum)_(4-3-08)_coon_creek_-3_(2386727854).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/FERN%2C_WESTERN_SWORD_%28polystrichum_munitum%29_%284-3-08%29_coon_creek_-3_%282386727854%29.jpg/1280px-FERN%2C_WESTERN_SWORD_%28polystrichum_munitum%29_%284-3-08%29_coon_creek_-3_%282386727854%29.jpg"
+license = "CC0"
+author = "ALAN SCHMIERER"
+sha256 = "1c6fca8b6ab9e4eefbb25532784984a591912b0038b226e7115b938fa82df544"
+width = 1280
+height = 851
+note = "The upper side shows narrow, evenly spaced, finely toothed pinnae set alternately in one plane, each with a small thumb-like lobe on the tip-facing side of its base, shortening smoothly to a pointed frond tip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/331548722"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/601486594/original.jpg"
+license = "CC BY"
+author = "Terry Instone"
+sha256 = "88b1c2a8abfdd97b0575be846f766369004e7ff858eae630bef2eb5a28d94d62"
+width = 1536
+height = 2048
+note = "The underside shows the pinna bases: each narrows to a tiny stalk with an ear-shaped lobe over the rachis, sori run in a row on each side of the midrib, and the rachis is shaggy with papery brown scales."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Polystichum_munitum_sori.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Polystichum_munitum_sori.jpg/1280px-Polystichum_munitum_sori.jpg"
+license = "CC BY-SA 2.0"
+author = "brewbooks"
+sha256 = "72cd3d85a4a73c07fa91b83d3a17c160f150d635d7b8cf1ac22aef4c2f9e123c"
+width = 1280
+height = 960
+note = "The underside of a frond tip is paler than the top, with round orange-brown sori in two rows per pinna and bristle-tipped teeth that point toward the pinna tip."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Polystichum_munitum_kz03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Polystichum_munitum_kz03.jpg/1280px-Polystichum_munitum_kz03.jpg"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "7b342f242520f328038e5993991f84a1126d076856911dd3ae85354aee087f77"
+width = 1280
+height = 853
+note = "Close up, each sorus is a raised dome of glossy orange-brown sporangia with a shrivelled pale indusium on top, not a flat painted dot."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Polystichum_munitum_iNat-110931146.1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Polystichum_munitum_iNat-110931146.1.jpg/1280px-Polystichum_munitum_iNat-110931146.1.jpg"
+license = "CC BY 4.0"
+author = "Timothy McNitt"
+sha256 = "d8a447784a8dcc67261b63ca61c3c4d9645fef446738680f8fce65d66129f128"
+width = 1280
+height = 1928
+note = "An unrolling fiddlehead is bent back on itself like a shepherd's crook, thickly covered in golden-brown scales, with every pinna rolled into its own small coil."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Polystichum_munitum_iNat-110931146.2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Polystichum_munitum_iNat-110931146.2.jpg/1280px-Polystichum_munitum_iNat-110931146.2.jpg"
+license = "CC BY 4.0"
+author = "Timothy McNitt"
+sha256 = "96c47f09bb5803f1ed6ba94e6d6070141384aa74393b694e8dde73a36cba98cf"
+width = 1280
+height = 850
+note = "Spring flush: many new fronds rise nearly vertical from the crown with hooked tips and short pinnae, bright green against the arching dark fronds of the year before."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Interlaken-Ferns-in-the-snow-2896.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Interlaken-Ferns-in-the-snow-2896.jpg/1280px-Interlaken-Ferns-in-the-snow-2896.jpg"
+license = "CC BY-SA 3.0"
+author = "User:Vmenkov"
+sha256 = "dce0e3e250a2b166314f391600594521d496fe7bb6955b7317e0a4838d0683f0"
+width = 1280
+height = 960
+note = "In winter the fronds stay dark green and whole, pressed down under snow, so the clump keeps its full leaf mass all year."
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.5
+max = 1.2
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Polystichum%20munitum"
+quote = "\"Leaves arching, 5–18 dm\" (min; Flora of North America text); \"1-4 ft (0.3-1.2 m) long\" (max; taller fronds to 1.8 m are treated as exceptional elsewhere; https://landscapeplants.oregonstate.edu/plants/polystichum-munitum)"
+
+[[trait]]
+name = "frond_width"
+unit = "m"
+min = 0.05
+max = 0.25
+source = "https://landscapeplants.oregonstate.edu/plants/polystichum-munitum"
+quote = "Fronds (\"leaves\") pinnate, leathery, shiny, stiffly erect, dark green, 1-4 ft (0.3-1.2 m) long, 5-25 cm wide, growing from a dense crown."
+
+[[trait]]
+name = "fronds_per_clump"
+unit = "count"
+min = 75
+max = 100
+source = "https://plants.ces.ncsu.edu/plants/polystichum-munitum/"
+quote = "The plant grows to a height of 3 to 4 feet tall and 2 to 4 feet wide, in clumps of 75 to 100 fronds."
+
+[[trait]]
+name = "clump_height"
+unit = "m"
+min = 0.91
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/polystichum-munitum/"
+quote = "\"The plant grows to a height of 3 to 4 feet tall and 2 to 4 feet wide, in clumps of 75 to 100 fronds.\" (converted from feet)"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://www.delta-intkey.com/britfe/www/polymuni.htm"
+quote = "\"pinnate, the 5–15cm, unequal-sided pinnae much narrower than those of P. lonchitis\"; \"mostly 6–10 x 0.8–1 cm (excluding basal auricle)\" (narrower range for 60–90 cm fronds; https://sweetgum.nybg.org/science/vh/monographs-details/?irn=27480)"
+
+[[trait]]
+name = "pinna_width"
+unit = "m"
+min = 0.008
+max = 0.01
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=27480"
+quote = "mostly 6–10 x 0.8–1 cm (excluding basal auricle)"
+
+[[trait]]
+name = "pinna_auricle_length"
+unit = "m"
+min = 0.003
+max = 0.005
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=27480"
+quote = "lanceate with a pronounced acroscopic, deltate auricle 3–5 mm long"
+
+[[trait]]
+name = "stipe_diameter"
+unit = "m"
+min = 0.003
+max = 0.004
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=27480"
+quote = "stipes to ca. 30 cm long, 3–4 mm diam., ca. 1/3–1/2 the blade length"

@@ -101,6 +101,11 @@ pub fn morton_sort_triangles(mesh: &mut sylva_core::MeshData) {
 /// Drops broken triangles and turns the rest so that their winding agrees with their normals: engines cull
 /// and light two-sided leaves by winding.
 fn sanitize_tris(mesh: &mut sylva_core::MeshData) {
+    drop_broken_tris(mesh, true);
+}
+
+/// With `turn` off, winding stays as built: closed bark knows its outside, while its normals are blended at forks.
+fn drop_broken_tris(mesh: &mut sylva_core::MeshData, turn: bool) {
     if mesh.indices.is_empty() {
         return;
     }
@@ -118,7 +123,8 @@ fn sanitize_tris(mesh: &mut sylva_core::MeshData) {
         if face.length_squared() < 1e-16 {
             continue;
         }
-        let flip = face.dot(mesh.normals[a] + mesh.normals[b] + mesh.normals[c]) < 0.0;
+        // Normals around a thin end cap cancel out and say nothing about its winding, so that stays as built.
+        let flip = turn && face.normalize().dot(mesh.normals[a] + mesh.normals[b] + mesh.normals[c]) < -1e-3;
         clean.extend_from_slice(&if flip { [tri[0], tri[2], tri[1]] } else { [tri[0], tri[1], tri[2]] });
     }
     mesh.indices = clean;
@@ -138,7 +144,7 @@ pub fn mesh_plant(
         build_tree_asset(graph, recipe, season, opts, growth_ms)
     };
     lod::apply_style_profile(&mut asset, recipe.style);
-    sanitize_tris(&mut asset.skeleton_mesh);
+    drop_broken_tris(&mut asset.skeleton_mesh, families::is_specialized(recipe.solver));
     for p in &mut asset.prototypes {
         for m in [&mut p.wood, &mut p.foliage, &mut p.accent] {
             sanitize_tris(m);

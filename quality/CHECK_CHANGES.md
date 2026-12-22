@@ -21,3 +21,13 @@ the same assets.
   and its numbers are unchanged. The minimum silhouette overlap is proposed, not approved, so the gate can report
   UNAPPROVED at best.
 - **Gate 1: picture cases** added for brightness, coverage, colour and switch jumps, just past and just inside.
+- **Gate 4, inverted triangles, stricter:** two bark triangles that share an edge must now agree about which side is
+  out. Comparing with the vertex normals alone missed inside-out bark, because normals are blended at forks and the
+  cleanup pass then turned the triangles to match them. Same build, before → after: oak 0 → 675, birch 0 → 738,
+  willow 0 → 433, maple 0 → 311, olive 0 → 624, pine 0 → 691, spruce 0 → 554, cypress 0 → 2080, coconut 0 → 30,
+  date palm 0 → 30, ivy 0 → 23, snag 0 → 150. Species clean: 12 → 8. One planted case added.
+- **Gate 4, inverted triangles, looser in one place:** the average normal is no longer scaled up to full length. The
+  three normals of a leaf-stalk end cap point outward in the cap's own plane and cancel to zero, so the old formula
+  compared with rounding noise. Oak 10 → 0, birch 17 → 0, willow 11 → 0, maple 17 → 0, olive 14 → 0, boxwood 1 → 0.
+  The `winding_agrees_with_normals` test now uses the same function.
+- **Gate 3:** runs four exports at a time instead of three. Same files compared.

@@ -63,6 +63,58 @@ fn cap_dist(p: Vec3, c: &Cap) -> (f32, f32) {
     (dp.length() - r, t)
 }
 
+/// Fills grid corners where two surfaces would pinch together inside one cell.
+///
+/// Each cell gets one vertex, so where inside and outside corners sit diagonally across a face, or across the
+/// whole cell, two sheets would share that vertex and form edges with four triangles. Making one of the outside
+/// corners solid joins the sheets into a small web, as bark does in a crotch.
+fn fill_pinches(field: &mut [f32], [nx, ny, nz]: [usize; 3], cells: &[[u32; 3]], depth: f32) {
+    let index = |x: usize, y: usize, z: usize| (z * ny + y) * nx + x;
+    let steps = [1, nx, nx * ny];
+    // Each fill can only add solid corners, so this ends; cells next to a filled corner are looked at again.
+    let mut todo: Vec<usize> = cells.iter().map(|c| index(c[0] as usize, c[1] as usize, c[2] as usize)).collect();
+    while let Some(cell) = todo.pop() {
+        let corner = |c: usize| cell + (c & 1) * steps[0] + (c >> 1 & 1) * steps[1] + (c >> 2) * steps[2];
+        let solid = (0..8).filter(|&c| field[corner(c)] < 0.0).fold(0u8, |m, c| m | 1 << c);
+        if solid == 0 || solid == 255 {
+            continue;
+        }
+        let has = |c: usize| solid >> c & 1 == 1;
+        let mut open = None;
+        for axis in 0..3 {
+            let (u, v) = (1 << ((axis + 1) % 3), 1 << ((axis + 2) % 3));
+            for side in [0, 1 << axis] {
+                let [a, b, c, d] = [side, side | u, side | u | v, side | v];
+                if has(a) == has(c) && has(b) == has(d) && has(a) != has(b) {
+                    open = open.or(Some(if has(a) { [b, d] } else { [a, c] }));
+                }
+            }
+        }
+        for c in 0..4 {
+            let pair = 1u8 << c | 1 << (7 - c);
+            if solid == pair {
+                // Two solid corners across the cell: any neighbour of one starts a path to the other.
+                open = open.or(Some([c ^ 1, c ^ 2]));
+            } else if solid == !pair {
+                open = open.or(Some([c, 7 - c]));
+            }
+        }
+        let Some([a, b]) = open.map(|o| o.map(corner)) else { continue };
+        let at = if field[a] <= field[b] { a } else { b };
+        let (x, y, z) = (at % nx, at / nx % ny, at / (nx * ny));
+        // The border stays empty, or the surface would be cut open there.
+        if x == 0 || y == 0 || z == 0 || x + 1 == nx || y + 1 == ny || z + 1 == nz {
+            continue;
+        }
+        field[at] = -depth;
+        for dz in 0..2 {
+            for dy in 0..2 {
+                todo.extend((0..2).map(|dx| index(x - dx, y - dy, z - dz)));
+            }
+        }
+    }
+}
+
 /// Closest point on any root centreline in plan view: (point, signed lateral offset, distance).
 fn nearest_root(lines: &[&[Vec3]], p: Vec3) -> Option<(Vec3, f32, f32)> {
     let flat = |v: Vec3| Vec3::new(v.x, 0.0, v.z);
@@ -83,6 +135,74 @@ fn nearest_root(lines: &[&[Vec3]], p: Vec3) -> Option<(Vec3, f32, f32)> {
     best
 }
 
+/// Relaxes the few places where relief pushed vertices past each other in a tight crease. Updates the normals.
+fn unfold(m: &mut MeshData, adj: &[Vec<u32>]) {
+    m.recompute_normals();
+    let all = m.indices.as_chunks::<3>().0;
+    let mut around: Vec<Vec<u32>> = vec![Vec::new(); m.positions.len()];
+    for (i, t) in all.iter().enumerate() {
+        t.iter().for_each(|&v| around[v as usize].push(i as u32));
+    }
+    let face = |positions: &[Vec3], i: u32| {
+        let p = all[i as usize].map(|v| positions[v as usize]);
+        (p[1] - p[0]).cross(p[2] - p[0])
+    };
+    let mut check: Vec<u32> = (0..all.len() as u32).collect();
+    for round in 0..64 {
+        let mut folded: Vec<u32> = Vec::new();
+        for &i in &check {
+            let n = face(&m.positions, i);
+            if n.dot(all[i as usize].iter().map(|&v| m.normals[v as usize]).sum()) < 0.0 {
+                folded.extend(all[i as usize]);
+            }
+        }
+        if folded.is_empty() {
+            return;
+        }
+        let tidy = |v: &mut Vec<u32>| {
+            v.sort_unstable();
+            v.dedup();
+        };
+        if round >= 16 {
+            // A stubborn fold needs its surroundings to give way too.
+            folded = folded.iter().flat_map(|&v| adj[v as usize].iter().copied().chain([v])).collect();
+        }
+        tidy(&mut folded);
+        let eased: Vec<Vec3> = folded
+            .iter()
+            .map(|&v| {
+                let near = &adj[v as usize];
+                let mean = near.iter().map(|&j| m.positions[j as usize]).sum::<Vec3>() / near.len() as f32;
+                m.positions[v as usize].lerp(mean, 0.5)
+            })
+            .collect();
+        for (&v, p) in folded.iter().zip(eased) {
+            m.positions[v as usize] = p;
+        }
+        // Only normals next to a moved vertex changed, and only triangles that use those need another look.
+        let mut touched: Vec<u32> = folded.iter().flat_map(|&v| adj[v as usize].iter().copied().chain([v])).collect();
+        tidy(&mut touched);
+        for &v in &touched {
+            let sum: Vec3 = around[v as usize].iter().map(|&i| face(&m.positions, i)).sum();
+            m.normals[v as usize] = sum.normalize_or(Vec3::Y);
+        }
+        check = touched.iter().flat_map(|&v| around[v as usize].iter().copied()).collect();
+        tidy(&mut check);
+    }
+}
+
+/// Everything that depends on where a bark vertex lies.
+struct Shaded {
+    position: Vec3,
+    uv: Vec2,
+    color: Vec3,
+    wind: f32,
+    bones: (u16, u16, f32),
+}
+
+/// Most grid points in one sleeve: 12 million floats are 48 MB.
+const MAX_CELLS: f32 = 12.0e6;
+
 #[allow(clippy::too_many_arguments)]
 fn voxelize_caps(
     caps: &[Cap],
@@ -91,7 +211,6 @@ fn voxelize_caps(
     trunk_r0: f32,
     total_h: f32,
     dx_hint: f32,
-    max_grid: usize,
     y_fade_top: Option<f32>,
     y_fade_bot: Option<f32>,
     clamp_ground: bool,
@@ -109,15 +228,13 @@ fn voxelize_caps(
         g_min.y = g_min.y.max(-0.18);
     }
 
+    // The box may be large, but only rows near a branch cost anything; the limit guards memory.
     let size = (g_max - g_min).max(Vec3::splat(0.4));
-    let max_dim = size.x.max(size.y).max(size.z);
-    let dx = dx_hint.max(max_dim / (max_grid.saturating_sub(6) as f32).max(16.0));
+    let dx = dx_hint.max((size.x * size.y * size.z / MAX_CELLS).cbrt());
     let pad = dx * 3.5;
     g_min -= Vec3::splat(pad);
     g_max += Vec3::splat(pad);
-    let nx = (((g_max.x - g_min.x) / dx).ceil() as usize + 1).clamp(8, max_grid);
-    let ny = (((g_max.y - g_min.y) / dx).ceil() as usize + 1).clamp(8, max_grid);
-    let nz = (((g_max.z - g_min.z) / dx).ceil() as usize + 1).clamp(8, max_grid);
+    let [nx, ny, nz] = ((g_max - g_min) / dx).to_array().map(|n| (n.ceil() as usize + 1).max(8));
     let stride_y = nx;
     let stride_z = nx * ny;
 
@@ -129,38 +246,39 @@ fn voxelize_caps(
         .for_each(|(z, slab)| {
             let pz = g_min.z + z as f32 * dx;
             let on_z_bd = z == 0 || z + 1 == nz;
-            for y in 0..ny {
+            if on_z_bd {
+                return;
+            }
+            // Caps near this slab, then near each row, trunk first: blending depends on the order.
+            let mut slab_caps: Vec<&Cap> = caps.iter().filter(|c| pz >= c.bmin.z && pz <= c.bmax.z).collect();
+            slab_caps.sort_by_key(|c| !c.is_trunk);
+            let mut row_caps: Vec<&Cap> = Vec::with_capacity(slab_caps.len());
+            for y in 1..ny - 1 {
                 let py = g_min.y + y as f32 * dx;
-                let on_y_bd = y == 0 || y + 1 == ny || (clamp_ground && py < -0.10);
-                for x in 0..nx {
-                    if on_z_bd || on_y_bd || x == 0 || x + 1 == nx {
-                        slab[y * stride_y + x] = bg_dist;
-                        continue;
-                    }
+                if clamp_ground && py < -0.10 {
+                    continue;
+                }
+                row_caps.clear();
+                row_caps.extend(slab_caps.iter().copied().filter(|c| py >= c.bmin.y && py <= c.bmax.y));
+                let (lo, hi) = row_caps.iter().fold((f32::MAX, f32::MIN), |r, c| (r.0.min(c.bmin.x), r.1.max(c.bmax.x)));
+                if lo > hi {
+                    continue;
+                }
+                let from = (((lo - g_min.x) / dx).floor().max(1.0)) as usize;
+                let to = (((hi - g_min.x) / dx).ceil() as usize + 1).min(nx - 1);
+                for x in from..to {
                     let px = g_min.x + x as f32 * dx;
                     let p = Vec3::new(px, py, pz);
-                    let mut d_trunk = bg_dist;
-                    for c in caps {
-                        if !c.is_trunk {
-                            continue;
-                        }
-                        if px < c.bmin.x || px > c.bmax.x || py < c.bmin.y || py > c.bmax.y || pz < c.bmin.z || pz > c.bmax.z {
-                            continue;
-                        }
-                        let (dc, _) = cap_dist(p, c);
-                        if dc < d_trunk {
-                            d_trunk = dc;
-                        }
-                    }
-                    let mut d_acc = d_trunk;
-                    for c in caps {
-                        if c.is_trunk {
-                            continue;
-                        }
-                        if px < c.bmin.x || px > c.bmax.x || py < c.bmin.y || py > c.bmax.y || pz < c.bmin.z || pz > c.bmax.z {
+                    let mut d_acc = bg_dist;
+                    for c in &row_caps {
+                        if px < c.bmin.x || px > c.bmax.x {
                             continue;
                         }
                         let (dc, tc) = cap_dist(p, c);
+                        if c.is_trunk {
+                            d_acc = d_acc.min(dc);
+                            continue;
+                        }
                         let k = if c.fade_b && tc > 0.50 {
                             c.k_blend * ((1.0 - tc) / 0.50).clamp(0.0, 1.0)
                         } else {
@@ -168,13 +286,47 @@ fn voxelize_caps(
                         };
                         d_acc = smin_poly(d_acc, dc, k);
                     }
-                    if !d_acc.is_finite() {
-                        d_acc = bg_dist;
+                    slab[y * stride_y + x] = if d_acc.is_finite() { d_acc } else { bg_dist };
+                }
+            }
+            // Roots are cut off below ground. Where only one layer is left above the cut, the two sides of the
+            // surface would collapse onto each other, so the root ends there.
+            if clamp_ground {
+                let y = ((-0.10 - g_min.y) / dx).ceil().max(1.0) as usize;
+                for x in 0..nx {
+                    if slab[y * stride_y + x] < 0.0 && slab[(y + 1) * stride_y + x] >= 0.0 {
+                        slab[y * stride_y + x] = bg_dist;
                     }
-                    slab[y * stride_y + x] = d_acc;
                 }
             }
         });
+
+    // Cells the surface passes through, in grid order.
+    let crossed = |field: &[f32]| -> Vec<[u32; 3]> {
+        (0..nz - 1)
+            .into_par_iter()
+            .flat_map_iter(|z| {
+                let mut out = Vec::new();
+                for y in 0..ny - 1 {
+                    let row = |dy: usize, dz: usize| &field[(z + dz) * stride_z + (y + dy) * stride_y..][..nx];
+                    let rows = [row(0, 0), row(1, 0), row(0, 1), row(1, 1)];
+                    let solid = |x: usize| rows.iter().filter(|r| r[x] < 0.0).count();
+                    let mut left = solid(0);
+                    for x in 0..nx - 1 {
+                        let right = solid(x + 1);
+                        if left + right != 0 && left + right != 8 {
+                            out.push([x as u32, y as u32, z as u32]);
+                        }
+                        left = right;
+                    }
+                }
+                out
+            })
+            .collect()
+    };
+    let start = crossed(&field);
+    fill_pinches(&mut field, [nx, ny, nz], &start, dx * 0.05);
+    let cells = crossed(&field);
 
     let mut cell_to_v = vec![u32::MAX; (nx - 1) * (ny - 1) * (nz - 1)];
     let mut positions: Vec<Vec3> = Vec::new();
@@ -191,53 +343,50 @@ fn voxelize_caps(
     let c_stride_y = nx - 1;
     let at = |x: usize, y: usize, z: usize| field[z * stride_z + y * stride_y + x];
 
-    for z in 0..(nz - 1) {
-        for y in 0..(ny - 1) {
-            for x in 0..(nx - 1) {
-                let mut dv = [0.0f32; 8];
-                let mut neg = 0u32;
-                for ci in 0..8 {
-                    let (ox, oy, oz) = corners[ci];
-                    let v = at(x + ox, y + oy, z + oz);
-                    dv[ci] = v;
-                    if v < 0.0 {
-                        neg += 1;
-                    }
-                }
-                if neg == 0 || neg == 8 {
-                    continue;
-                }
-                let mut sum = Vec3::ZERO;
-                let mut cnt = 0.0f32;
-                for &(e0, e1) in &cube_edges {
-                    let v0 = dv[e0];
-                    let v1 = dv[e1];
-                    if (v0 < 0.0) == (v1 < 0.0) {
-                        continue;
-                    }
-                    if !v0.is_finite() || !v1.is_finite() || (v0 - v1).abs() < 1e-8 {
-                        continue;
-                    }
-                    let t = (v0 / (v0 - v1)).clamp(0.0, 1.0);
-                    let p0 = Vec3::new(corners[e0].0 as f32, corners[e0].1 as f32, corners[e0].2 as f32);
-                    let p1 = Vec3::new(corners[e1].0 as f32, corners[e1].1 as f32, corners[e1].2 as f32);
-                    sum += p0.lerp(p1, t);
-                    cnt += 1.0;
-                }
-                let avg = if cnt > 0.0 { sum / cnt } else { Vec3::splat(0.5) };
-                let wp = Vec3::new(
-                    g_min.x + (x as f32 + avg.x) * dx,
-                    g_min.y + (y as f32 + avg.y) * dx,
-                    g_min.z + (z as f32 + avg.z) * dx,
-                );
-                if !wp.is_finite() {
-                    continue;
-                }
-                let vid = positions.len() as u32;
-                positions.push(wp);
-                cell_to_v[z * c_stride_z + y * c_stride_y + x] = vid;
+    for &[x, y, z] in &cells {
+        let [x, y, z] = [x as usize, y as usize, z as usize];
+        let mut dv = [0.0f32; 8];
+        let mut neg = 0u32;
+        for ci in 0..8 {
+            let (ox, oy, oz) = corners[ci];
+            let v = at(x + ox, y + oy, z + oz);
+            dv[ci] = v;
+            if v < 0.0 {
+                neg += 1;
             }
         }
+        if neg == 0 || neg == 8 {
+            continue;
+        }
+        let mut sum = Vec3::ZERO;
+        let mut cnt = 0.0f32;
+        for &(e0, e1) in &cube_edges {
+            let v0 = dv[e0];
+            let v1 = dv[e1];
+            if (v0 < 0.0) == (v1 < 0.0) {
+                continue;
+            }
+            if !v0.is_finite() || !v1.is_finite() || (v0 - v1).abs() < 1e-8 {
+                continue;
+            }
+            let t = (v0 / (v0 - v1)).clamp(0.0, 1.0);
+            let p0 = Vec3::new(corners[e0].0 as f32, corners[e0].1 as f32, corners[e0].2 as f32);
+            let p1 = Vec3::new(corners[e1].0 as f32, corners[e1].1 as f32, corners[e1].2 as f32);
+            sum += p0.lerp(p1, t);
+            cnt += 1.0;
+        }
+        let avg = if cnt > 0.0 { sum / cnt } else { Vec3::splat(0.5) };
+        let wp = Vec3::new(
+            g_min.x + (x as f32 + avg.x) * dx,
+            g_min.y + (y as f32 + avg.y) * dx,
+            g_min.z + (z as f32 + avg.z) * dx,
+        );
+        if !wp.is_finite() {
+            continue;
+        }
+        let vid = positions.len() as u32;
+        positions.push(wp);
+        cell_to_v[z * c_stride_z + y * c_stride_y + x] = vid;
     }
 
     if positions.is_empty() {
@@ -257,34 +406,19 @@ fn voxelize_caps(
         }
     };
 
-    for z in 1..(nz - 1) {
-        for y in 1..(ny - 1) {
-            for x in 0..(nx - 1) {
-                let d0 = at(x, y, z);
-                let d1 = at(x + 1, y, z);
-                if (d0 < 0.0) == (d1 < 0.0) { continue; }
-                emit_quad(&mut indices, cell_v(x, y - 1, z - 1), cell_v(x, y, z - 1), cell_v(x, y, z), cell_v(x, y - 1, z), d0 >= 0.0);
-            }
+    // Each grid edge the surface crosses gives one quad, found from the cell whose lowest corner starts the edge.
+    for &[x, y, z] in &cells {
+        let [x, y, z] = [x as usize, y as usize, z as usize];
+        let d0 = at(x, y, z);
+        let crosses = |d1: f32| (d0 < 0.0) != (d1 < 0.0);
+        if y > 0 && z > 0 && crosses(at(x + 1, y, z)) {
+            emit_quad(&mut indices, cell_v(x, y - 1, z - 1), cell_v(x, y, z - 1), cell_v(x, y, z), cell_v(x, y - 1, z), d0 >= 0.0);
         }
-    }
-    for z in 1..(nz - 1) {
-        for y in 0..(ny - 1) {
-            for x in 1..(nx - 1) {
-                let d0 = at(x, y, z);
-                let d1 = at(x, y + 1, z);
-                if (d0 < 0.0) == (d1 < 0.0) { continue; }
-                emit_quad(&mut indices, cell_v(x - 1, y, z - 1), cell_v(x - 1, y, z), cell_v(x, y, z), cell_v(x, y, z - 1), d0 >= 0.0);
-            }
+        if x > 0 && z > 0 && crosses(at(x, y + 1, z)) {
+            emit_quad(&mut indices, cell_v(x - 1, y, z - 1), cell_v(x - 1, y, z), cell_v(x, y, z), cell_v(x, y, z - 1), d0 >= 0.0);
         }
-    }
-    for z in 0..(nz - 1) {
-        for y in 1..(ny - 1) {
-            for x in 1..(nx - 1) {
-                let d0 = at(x, y, z);
-                let d1 = at(x, y, z + 1);
-                if (d0 < 0.0) == (d1 < 0.0) { continue; }
-                emit_quad(&mut indices, cell_v(x - 1, y - 1, z), cell_v(x, y - 1, z), cell_v(x, y, z), cell_v(x - 1, y, z), d0 >= 0.0);
-            }
+        if x > 0 && y > 0 && crosses(at(x, y, z + 1)) {
+            emit_quad(&mut indices, cell_v(x - 1, y - 1, z), cell_v(x, y - 1, z), cell_v(x, y, z), cell_v(x - 1, y, z), d0 >= 0.0);
         }
     }
 
@@ -366,7 +500,7 @@ fn voxelize_caps(
         .map(|&p| (p.y < trunk_r0 * 3.0).then(|| nearest_root(&root_lines, p)).flatten())
         .collect();
 
-    for vi in 0..vcount {
+    let shade = |vi: usize| -> Shaded {
         let p = m.positions[vi];
         let n = m.normals[vi];
         // Centerline-relative azimuth matching `bark_mesh.rs` even on leaning trunks (ZERO horizontal UV seam!)
@@ -442,8 +576,8 @@ fn voxelize_caps(
         } else {
             0.0
         };
-        m.positions[vi] = p + n * (disp * disp_amp * birch_basal_mul + birch_diamond + olive_flute + root_ridge);
-        m.uvs.push(Vec2::new(u, v));
+        let position = p + n * (disp * disp_amp * birch_basal_mul + birch_diamond + olive_flute + root_ridge);
+        let uv = Vec2::new(u, v);
 
         let h_frac = (p.y / total_h).clamp(0.0, 1.0);
         let noise_t = (ang_raw * 3.0 + p.y * 1.1).sin() * 0.10
@@ -488,7 +622,6 @@ fn voxelize_caps(
             let moss_amt = recipe.bark.base_moss * moss_h * (0.35 + 0.65 * moss_up);
             col = col.lerp(Vec3::new(0.14, 0.22, 0.08), moss_amt.clamp(0.0, 0.55));
         }
-        m.colors.push(col);
 
         let mut best_d = f32::INFINITY;
         let mut best_b0 = 0u16;
@@ -518,22 +651,29 @@ fn voxelize_caps(
             }
             if min_bough_d < 0.12 {
                 let scar = (1.0 - min_bough_d / 0.12).powf(1.6) * 0.72;
-                let last_c = m.colors.last_mut().unwrap();
-                *last_c = last_c.lerp(Vec3::new(0.06, 0.05, 0.04), scar);
+                col = col.lerp(Vec3::new(0.06, 0.05, 0.04), scar);
             }
         }
-        m.wind_weights.push(if best_root { 0.0 } else { (h_frac * 0.55).clamp(0.0, 0.65) });
-        if best_b0 == best_b1 {
-            m.bone_ids.push(best_b0);
-            m.bone_ids2.push(best_b0);
-            m.bone_weights2.push(1.0);
+        let wind = if best_root { 0.0 } else { (h_frac * 0.55).clamp(0.0, 0.65) };
+        let bones = if best_b0 == best_b1 {
+            (best_b0, best_b0, 1.0)
         } else {
-            let w0 = (1.0 - best_t * 0.45).clamp(0.55, 1.0);
-            m.bone_ids.push(best_b0);
-            m.bone_ids2.push(best_b1);
-            m.bone_weights2.push(w0);
-        }
+            (best_b0, best_b1, (1.0 - best_t * 0.45).clamp(0.55, 1.0))
+        };
+        Shaded { position, uv, color: col, wind, bones }
+    };
+    let shaded: Vec<Shaded> = (0..vcount).into_par_iter().map(shade).collect();
+    for (vi, v) in shaded.into_iter().enumerate() {
+        m.positions[vi] = v.position;
+        m.uvs.push(v.uv);
+        m.colors.push(v.color);
+        m.wind_weights.push(v.wind);
+        m.bone_ids.push(v.bones.0);
+        m.bone_ids2.push(v.bones.1);
+        m.bone_weights2.push(v.bones.2);
     }
+
+    unfold(&mut m, &adj);
 
     // Fix cylindrical UV wrap seam per triangle (zero smeared back-wrap stripes!)
     let tri_cnt = m.indices.len() / 3;
@@ -574,7 +714,6 @@ fn voxelize_caps(
         }
     }
 
-    m.recompute_normals();
     Some(m)
 }
 
@@ -815,6 +954,11 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
         }
     }
 
+    let dx_hint = if whole_trunk_in_sdf {
+        (trunk_r0 * 0.10).clamp(0.018, 0.048)
+    } else {
+        (trunk_r0 * 0.12).clamp(0.020, 0.052)
+    };
     // 2. ALL exposed root branches (full length, smooth buttress blend into trunk base!)
     let mut has_roots = false;
     for i in 1..graph.branches.len() {
@@ -1036,11 +1180,6 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
         return None;
     }
 
-    let (dx_hint, max_grid) = if whole_trunk_in_sdf {
-        ((trunk_r0 * 0.10).clamp(0.018, 0.048), 96usize)
-    } else {
-        ((trunk_r0 * 0.12).clamp(0.020, 0.052), 88usize)
-    };
     let mut m = voxelize_caps(
         &caps,
         graph,
@@ -1048,7 +1187,6 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
         trunk_r0,
         total_h,
         dx_hint,
-        max_grid,
         Some(trunk_cut_y),
         None,
         true,
@@ -1165,7 +1303,6 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
                     }
                 }
                 let f_dx = if is_pine_fork { 0.036 } else { 0.028 };
-                let f_grid = if is_pine_fork { 68usize } else { 60usize };
                 if !f_stubs.is_empty() {
                     // For Scots Pine (and Birch), also union `order == 2` limbs attaching inside `stub_target`
                     // so lower-center orange limbs have seamless SDF collars (fixes AF #2 on scots_pine BR!).
@@ -1227,7 +1364,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
                             }
                         }
                     }
-                    if let Some(fmesh) = voxelize_caps(&fcaps, graph, recipe, trunk_r0, total_h, f_dx, f_grid, Some(fy1), Some(fy0), false) {
+                    if let Some(fmesh) = voxelize_caps(&fcaps, graph, recipe, trunk_r0, total_h, f_dx, Some(fy1), Some(fy0), false) {
                         m.append(&fmesh);
                         for (bi, acc_s) in f_stubs {
                             unioned_bough_stubs.insert(bi, acc_s);

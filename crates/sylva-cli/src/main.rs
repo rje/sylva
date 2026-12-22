@@ -152,6 +152,29 @@ enum Cmd {
         #[arg(long, default_value = "quality/scorecard.json")]
         json: PathBuf,
     },
+    /// Render the fixed views that every species is judged by.
+    Views {
+        species: Vec<String>,
+        /// Only these views, e.g. `--only leaf_0.5m,plant`.
+        #[arg(long, value_delimiter = ',')]
+        only: Vec<String>,
+        /// front, back or overcast.
+        #[arg(long, default_value = "front")]
+        light: String,
+        #[arg(long)]
+        seed: Option<u64>,
+        #[arg(long)]
+        season: Option<String>,
+        /// Walk around the plant by this many degrees.
+        #[arg(long, default_value_t = 35.0)]
+        turn: f32,
+        #[arg(long, default_value_t = 1200)]
+        size: u32,
+        #[arg(long, default_value_t = 2048)]
+        tex_res: u32,
+        #[arg(long, default_value = "renders/views")]
+        out: PathBuf,
+    },
     /// List built-in species recipe IDs.
     ListSpecies {
         /// Optional botanical family filter (e.g. broadleaf, conifer, fern, palm, fungi).
@@ -271,6 +294,30 @@ fn main() -> Result<()> {
             }
             if passed < card.len() {
                 std::process::exit(1);
+            }
+        }
+        Cmd::Views { species, only, light, seed, season, turn, size, tex_res, out } => {
+            use sylva_verify::views::{Light, fixed};
+            let light = match light.as_str() {
+                "front" => Light::Front,
+                "back" => Light::Back,
+                "overcast" => Light::Overcast,
+                other => anyhow::bail!("Unknown light '{other}' (expected front/back/overcast)"),
+            };
+            std::fs::create_dir_all(&out)?;
+            let renderer = SylvaRenderer::new_headless()?;
+            for id in &species {
+                let r = load_from_path_or_id(id)?;
+                let season = season.as_deref().map(parse_season).transpose()?.unwrap_or(r.season);
+                let opts = MeshOptions::hero_with_tex(tex_res).without_lods();
+                let asset = sylva_verify::generate_as(&r, seed.unwrap_or(r.default_seed), season, opts);
+                let gpu = renderer.upload_asset(&asset);
+                for shot in fixed(&asset, turn.to_radians(), light) {
+                    if only.is_empty() || only.iter().any(|o| o == shot.name) {
+                        let img = renderer.render_supersampled(&gpu, &shot.camera, size, size, 2, &shot.settings)?;
+                        img.save(out.join(format!("{}_{}.png", r.id, shot.name)))?;
+                    }
+                }
             }
         }
         Cmd::ListSpecies { family, json } => {
@@ -682,15 +729,7 @@ mod tests {
             let g = grow_plant(&r, r.default_seed, r.age, r.season);
             let a = mesh_plant(g, &r, r.season, MeshOptions::hero_with_tex(64).without_lods(), 0.0);
             let mut check = |name: &str, m: &sylva_core::MeshData| {
-                let wrong = m
-                    .indices
-                    .as_chunks::<3>().0.iter()
-                    .filter(|t| {
-                        let [a, b, c] = [t[0], t[1], t[2]].map(|i| m.positions[i as usize]);
-                        let n: glam::Vec3 = t.iter().map(|&i| m.normals[i as usize]).sum();
-                        (b - a).cross(c - a).normalize_or_zero().dot(n.normalize_or_zero()) < -0.2
-                    })
-                    .count();
+                let wrong = sylva_verify::geometry::inverted(m);
                 let total = m.indices.len() / 3;
                 if wrong * 100 > total {
                     bad.push(format!("{} {name}: {wrong}/{total}", r.id));

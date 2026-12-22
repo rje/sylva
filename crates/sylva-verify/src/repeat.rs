@@ -51,7 +51,7 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &RepeatLimits) -> Result<(Status, Str
         bail!("gates.toml: [repeat] needs one thread count per process");
     }
     let tmp = std::env::temp_dir().join(format!("sylva_verify_{}", std::process::id()));
-    let pool = rayon::ThreadPoolBuilder::new().num_threads(3).build()?;
+    let pool = rayon::ThreadPoolBuilder::new().num_threads(4).build()?;
     let rows: Vec<(String, Vec<String>, usize)> = pool.install(|| {
         recipes
             .par_iter()

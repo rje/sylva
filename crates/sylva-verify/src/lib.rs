@@ -8,6 +8,7 @@ pub mod inputs;
 pub mod lods;
 pub mod repeat;
 pub mod suite;
+pub mod views;
 mod selftest;
 
 use anyhow::{Context, Result};

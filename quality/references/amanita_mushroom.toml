@@ -1,0 +1,172 @@
+species = "Amanita muscaria"
+genus = "Amanita"
+family = "Amanitaceae"
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Fungi,_Stages_of_development_of_the_sporocarp_of_the_Amanita_muscaria.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Fungi%2C_Stages_of_development_of_the_sporocarp_of_the_Amanita_muscaria.jpg/1280px-Fungi%2C_Stages_of_development_of_the_sporocarp_of_the_Amanita_muscaria.jpg"
+license = "CC BY 4.0"
+author = "Леонид Савельев"
+sha256 = "92f0d363f121a74ea3a40fab9748a823ca2052d4e2a5a125c3036270c94c5aef"
+width = 1280
+height = 960
+note = "Uprooted specimens show every stage from a warty egg to a flat or dished cap, with the stem lengthening, the bulb staying at the base and the warts spreading farther apart as the cap grows."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_(1).JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Amanita_muscaria_%281%29.JPG/1280px-Amanita_muscaria_%281%29.JPG"
+license = "CC BY-SA 3.0"
+author = "Thomas Pruß"
+sha256 = "fa1e3ea079eafed6a14f2e5981b580f608fcba97d98b5076515f5f48e8777beb"
+width = 1280
+height = 1023
+note = "A whole mushroom with a domed glossy red cap, raised irregular warts that get smaller and denser toward the rim, a ragged ring tucked just under the cap and a scaly swollen base."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Fliegenpilze_unter_Birke.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Fliegenpilze_unter_Birke.jpg/1280px-Fliegenpilze_unter_Birke.jpg"
+license = "CC BY-SA 3.0"
+author = "Alice Wiegand"
+sha256 = "f4567d5a71ca493fd9bd220976207413fa626dee016a731591edb0efd04f9b5a"
+width = 1280
+height = 837
+note = "A group under birch mixes ages: round buttons still mostly covered in pale warts, half-open domes and broad flat caps, each tilted differently."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_(29980906441).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Amanita_muscaria_%2829980906441%29.jpg/1280px-Amanita_muscaria_%2829980906441%29.jpg"
+license = "CC BY-SA 2.0"
+author = "Dr. Hans-Günter Wagner"
+sha256 = "12d2ec70073be1a2971b60b59376f9fa28c65bfee21b26a382048d0245296864"
+width = 1280
+height = 960
+note = "From below, crowded cream-white gills stop short of the stem, light glows red through the thin cap edge, and the ring hangs about a third of the way down a stout pale stem."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Fly_Agaric_mushroom_04_selective_sharpen_stalk.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Fly_Agaric_mushroom_04_selective_sharpen_stalk.jpg/1280px-Fly_Agaric_mushroom_04_selective_sharpen_stalk.jpg"
+license = "CC BY-SA 3.0"
+author = "Tony Wills modified by User:Papa Lima Whiskey"
+sha256 = "bd3daba5616af38796315ad7880f706c57a20096de4c4d7a9bf71261e5e419ff"
+width = 1280
+height = 960
+note = "The ring is a broad, soft skirt with a ragged, thickened, yellowish edge, and the stem below it is roughly fibrous; the cap has already lost most of its warts."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:AD2009Sep15_Amanita_muscaria_var._muscaria_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/AD2009Sep15_Amanita_muscaria_var._muscaria_02.jpg/1280px-AD2009Sep15_Amanita_muscaria_var._muscaria_02.jpg"
+license = "Public domain"
+author = "Ernie"
+sha256 = "822e72230c599e004dceed322964680b76b46a5ea7578f4605a022e4bcd83e72"
+width = 1280
+height = 857
+note = "The volva is not a cup but rough, broken rings of white scales around the swollen base; slug holes in the cap show white flesh with a yellow layer just under the red skin."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_close-up.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Amanita_muscaria_close-up.jpg/1280px-Amanita_muscaria_close-up.jpg"
+license = "Public domain"
+author = "arz"
+sha256 = "6b9dabe18d6eeb17d1912d9eeeddb969fec4dc2a44c3a747f6d81e3ef9ff296b"
+width = 1280
+height = 1280
+note = "Warts are raised, angular, off-white crumbs of uneven size sitting on the skin with gaps between them, over a cap that shifts from deep red to orange."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Fliegenpilzlamellen_Makro.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Fliegenpilzlamellen_Makro.jpg/1280px-Fliegenpilzlamellen_Makro.jpg"
+license = "CC0"
+author = "Rhetos"
+sha256 = "b077b9d74b654dd83d5949f16c45b5b93c8329cb3b296623fd475bf7d2dbd382"
+width = 1280
+height = 1707
+note = "The gills are deep, thin white blades with finely powdery edges, some forked and some very short ones starting only at the rim, below a thin yellow-orange cap margin with faint lines."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Fliegenpilz_ganz_jung_Karlsruhe_Deutschland.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Fliegenpilz_ganz_jung_Karlsruhe_Deutschland.jpg/1280px-Fliegenpilz_ganz_jung_Karlsruhe_Deutschland.jpg"
+license = "CC BY-SA 3.0"
+author = "Grossbildjaeger"
+sha256 = "49c6294dd9e94219bdccd9059949df81403972add51050fb4479b6c6295e53f9"
+width = 1280
+height = 1707
+note = "Young buttons are covered in cream pyramid-shaped warts that break apart to show orange-red skin, on a stem base as wide as the cap and ringed with ridges."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_(15360194116).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Amanita_muscaria_%2815360194116%29.jpg/1280px-Amanita_muscaria_%2815360194116%29.jpg"
+license = "CC BY 2.0"
+author = "Donald Hobern from Copenhagen, Denmark"
+sha256 = "24e4200415621fa3c0da119f3d0d15a2d2679dd50e400d5a6fabbe0a6dcedc28"
+width = 1280
+height = 960
+note = "An old cap has faded to orange and tan, turned up into a shallow dish, kept only a few small warts and shows a finely grooved rim."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_(8071947015).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Amanita_muscaria_%288071947015%29.jpg/1280px-Amanita_muscaria_%288071947015%29.jpg"
+license = "CC BY-SA 2.0"
+author = "Lukas from London, England"
+sha256 = "c10b9cedd6d79ff4e2498f31ab151fe9d9b2d0db1aa6fb7c5818bb29a664bb71"
+width = 1280
+height = 1078
+note = "Aged caps in autumn grass turn up into wavy-edged bowls with a grooved orange rim, a dull centre and warts mostly left in the middle."
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.06
+max = 0.2
+source = "https://www.mycokey.com/newMycoKeySite/FungaNordica-Amanita.pdf"
+quote = "Cap 60-200 mm, hemispherical, then convex to expanded"
+
+[[trait]]
+name = "stem_height"
+unit = "m"
+min = 0.08
+max = 0.25
+source = "https://www.mycokey.com/newMycoKeySite/FungaNordica-Amanita.pdf"
+quote = "stem 80-250 x 10-25 mm, cylindrical to clavate"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.01
+max = 0.035
+source = "https://www.mycokey.com/newMycoKeySite/FungaNordica-Amanita.pdf"
+quote = "\"stem 80-250 x 10-25 mm, cylindrical to clavate\" (min); \"7–18 cm long; 2–3.5 cm thick\" (max; sources disagree, so the range covers both; https://www.mushroomexpert.com/amanita_muscaria_muscaria.html)"
+
+[[trait]]
+name = "stem_bulb_diameter"
+unit = "m"
+min = 0.032
+max = 0.05
+source = "https://virtualmycota.landcareresearch.co.nz/webforms/vM_Species_Details.aspx?pk=312"
+quote = "\"from bulbous base, 32-33 mm diameter\" (min); \"an up to 50 mm broad basal bulb with concentrical rings of volval scales\" (max; https://www.mycokey.com/newMycoKeySite/FungaNordica-Amanita.pdf)"
+
+[[trait]]
+name = "gill_depth"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://virtualmycota.landcareresearch.co.nz/webforms/vM_Species_Details.aspx?pk=312"
+quote = "\"Lamellae crowded, free, 6- 10 mm wide, white\" (width of a gill from cap flesh to free edge)"
+
+[[trait]]
+name = "volva_rings"
+unit = "count"
+min = 2
+max = 3
+source = "https://mykoweb.com/CAF/species/Amanita_muscaria.html"
+quote = "Volva consisting of two to three concentric rings at the stipe base."

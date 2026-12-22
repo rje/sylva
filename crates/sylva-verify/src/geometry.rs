@@ -16,7 +16,7 @@ const ASSEMBLE_LIMIT: usize = 400_000;
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct GeometryReport {
     pub triangles: usize,
-    /// Triangles facing away from their own vertex normals.
+    /// Triangles facing away from their own vertex normals, plus bark edges whose two sides face opposite ways.
     pub inverted: usize,
     /// Triangles with no area, or so thin that their normal is meaningless.
     pub degenerate: usize,
@@ -42,8 +42,10 @@ pub fn inverted(m: &MeshData) -> usize {
     tris(m)
         .zip(m.indices.as_chunks::<3>().0)
         .filter(|(t, ix)| {
-            let n: Vec3 = ix.iter().map(|&i| m.normals[i as usize]).sum();
-            (t[1] - t[0]).cross(t[2] - t[0]).normalize_or_zero().dot(n.normalize_or_zero()) < -0.2
+            // Not normalised: around an end cap the normals point outward in the cap's own plane and cancel,
+            // which leaves nothing to compare with.
+            let n: Vec3 = ix.iter().map(|&i| m.normals[i as usize]).sum::<Vec3>() / 3.0;
+            (t[1] - t[0]).cross(t[2] - t[0]).normalize_or_zero().dot(n) < -0.2
         })
         .count()
 }
@@ -63,7 +65,7 @@ fn tris(m: &MeshData) -> impl Iterator<Item = Tri> + '_ {
 }
 
 /// Gives every vertex the index of the first vertex at the same place.
-fn weld(points: &[Vec3]) -> Vec<u32> {
+pub fn weld(points: &[Vec3]) -> Vec<u32> {
     let cell = WELD * 4.0;
     let key = |p: Vec3| (p / cell).floor().as_i64vec3();
     let mut grid: HashMap<glam::I64Vec3, Vec<u32>> = HashMap::with_capacity(points.len());
@@ -90,10 +92,20 @@ fn weld(points: &[Vec3]) -> Vec<u32> {
     out
 }
 
-/// Counts edges with three or more triangles, and edges with only one.
-pub fn edge_defects(m: &MeshData) -> (usize, usize) {
+#[derive(Clone, Copy, Debug, Default)]
+pub struct EdgeDefects {
+    /// Three or more triangles.
+    pub crowded: usize,
+    /// One triangle only.
+    pub open: usize,
+    /// Two triangles that disagree about which side is the outside.
+    pub reversed: usize,
+}
+
+pub fn edge_defects(m: &MeshData) -> EdgeDefects {
     let id = weld(&m.positions);
-    let mut edges: HashMap<(u32, u32), u32> = HashMap::with_capacity(m.indices.len());
+    // Uses of each edge, and how many of them run from the lower to the higher vertex.
+    let mut edges: HashMap<(u32, u32), (u32, u32)> = HashMap::with_capacity(m.indices.len());
     for t in m.indices.as_chunks::<3>().0 {
         let v = [0, 1, 2].map(|k| id[t[k] as usize]);
         if v[0] == v[1] || v[1] == v[2] || v[2] == v[0] {
@@ -101,10 +113,13 @@ pub fn edge_defects(m: &MeshData) -> (usize, usize) {
         }
         for k in 0..3 {
             let (a, b) = (v[k], v[(k + 1) % 3]);
-            *edges.entry((a.min(b), a.max(b))).or_default() += 1;
+            let e = edges.entry((a.min(b), a.max(b))).or_default();
+            e.0 += 1;
+            e.1 += u32::from(a < b);
         }
     }
-    (edges.values().filter(|&&n| n > 2).count(), edges.values().filter(|&&n| n == 1).count())
+    let count = |f: fn(&(u32, u32)) -> bool| edges.values().filter(|e| f(e)).count();
+    EdgeDefects { crowded: count(|e| e.0 > 2), open: count(|e| e.0 == 1), reversed: count(|e| e.0 == 2 && e.1 != 1) }
 }
 
 fn find(parent: &mut [u32], mut i: u32) -> u32 {
@@ -245,7 +260,9 @@ pub fn check(asset: &GeneratedAsset, lim: GeometryLimits) -> GeometryReport {
         r.degenerate += degenerate(m, lim.min_triangle_aspect);
     }
     let bark = asset.skeleton_mesh.split_by_material(0);
-    (r.non_manifold, r.open_edges) = edge_defects(&bark);
+    let edges = edge_defects(&bark);
+    (r.non_manifold, r.open_edges) = (edges.crowded, edges.open);
+    r.inverted += edges.reversed;
 
     let tol = lim.contact_gap_m;
     let organs = &asset.graph.organs;

@@ -155,12 +155,36 @@ impl BranchTable {
         let u = t.clamp(0.0, 1.0) * (pts.len() - 1) as f32;
         let idx = (u.floor() as usize).min(pts.len() - 2);
         let f = u - idx as f32;
-        let p = pts[idx].lerp(pts[idx + 1], f);
+        let (p, dir) = curve_at(pts, idx, f);
         let r = rads[idx] + (rads[idx + 1] - rads[idx]) * f;
-        let dir = (pts[idx + 1] - pts[idx]).normalize_or_zero();
-        let tangent = if dir.length_squared() > 0.0 { dir } else { Vec3::Y };
-        (p, tangent, r)
+        (p, dir.normalize_or((pts[idx + 1] - pts[idx]).normalize_or(Vec3::Y)), r)
     }
+}
+
+/// Point and direction on the smooth curve through `pts`, a fraction `t` along segment `i`.
+///
+/// Bark is drawn along this curve, so whatever grows on a branch has to be placed on it too. Directions at the
+/// points allow for uneven spacing; ignoring that makes the curve loop back where a short segment meets a long one.
+pub fn curve_at(pts: &[Vec3], i: usize, t: f32) -> (Vec3, Vec3) {
+    let (p1, p2) = (pts[i], pts[i + 1]);
+    let len = p1.distance(p2).max(1e-6);
+    let slope = |j: usize| -> Vec3 {
+        let step = |a: usize| (pts[a + 1] - pts[a], pts[a].distance(pts[a + 1]).max(1e-6));
+        let ends = |a: usize| step(a).0 / step(a).1;
+        if j == 0 {
+            return ends(0);
+        }
+        if j + 1 == pts.len() {
+            return ends(j - 1);
+        }
+        let ((d0, h0), (d1, h1)) = (step(j - 1), step(j));
+        (d0 * (h1 / h0) + d1 * (h0 / h1)) / (h0 + h1)
+    };
+    let (m1, m2) = (slope(i) * len, slope(i + 1) * len);
+    let (t2, t3) = (t * t, t * t * t);
+    let p = p1 + (p2 - p1) * (3.0 * t2 - 2.0 * t3) + m1 * (t3 - 2.0 * t2 + t) + m2 * (t3 - t2);
+    let d = (p2 - p1) * (6.0 * t - 6.0 * t2) + m1 * (3.0 * t2 - 4.0 * t + 1.0) + m2 * (3.0 * t2 - 2.0 * t);
+    (p, d)
 }
 
 #[derive(Clone, Debug, Default)]

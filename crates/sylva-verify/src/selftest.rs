@@ -107,8 +107,17 @@ fn bury(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
     add(&mut a.skeleton_mesh, &tetra(at, 0.02), &TETRA);
 }
 
-const CASES: [(&str, Damage, Count); 7] = [
+/// One face of a closed shape turned inside out, normals and all.
+fn turn_face(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
+    let p = tetra(Vec3::new(50.0, 0.0, 0.0), 0.1);
+    add(&mut a.skeleton_mesh, &p, &TETRA[1..]);
+    let [x, y, z] = if bad { [0, 2, 1] } else { [0, 1, 2] }.map(|i| p[i]);
+    add(&mut a.skeleton_mesh, &[x, y, z], &[[0, 1, 2]]);
+}
+
+const CASES: [(&str, Damage, Count); 8] = [
     ("normals turned away from the face", turn_normals, |r| r.inverted),
+    ("face turned inside out with its normals", turn_face, |r| r.inverted),
     ("triangle squashed flat", squash_triangle, |r| r.degenerate),
     ("third triangle on a bark edge", third_face, |r| r.non_manifold),
     ("triangle missing from closed bark", hole, |r| r.open_edges),

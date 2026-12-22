@@ -71,47 +71,26 @@ pub fn compute_rmf_frames(points: &[Vec3], up_hint: Vec3) -> Vec<(Vec3, Vec3, Ve
 }
 
 /// Resample branch polyline with Catmull-Rom interpolation for smooth organic curvature.
-fn resample_catmull_rom(pts: &[Vec3], rads: &[f32], subdiv: usize) -> (Vec<Vec3>, Vec<f32>, Vec<f32>) {
-    if pts.len() < 2 || subdiv <= 1 {
-        let mut s = vec![0.0f32; pts.len()];
-        for i in 1..pts.len() {
-            s[i] = s[i - 1] + (pts[i] - pts[i - 1]).length();
-        }
-        return (pts.to_vec(), rads.to_vec(), s);
-    }
-
-    let n = pts.len();
-    let mut out_p: Vec<Vec3> = Vec::with_capacity((n - 1) * subdiv + 1);
-    let mut out_r: Vec<f32> = Vec::with_capacity((n - 1) * subdiv + 1);
-    let mut out_s: Vec<f32> = Vec::with_capacity((n - 1) * subdiv + 1);
-    let mut acc_s = 0.0f32;
-
-    for i in 0..(n - 1) {
-        let p0 = if i == 0 { pts[0] * 2.0 - pts[1] } else { pts[i - 1] };
-        let p1 = pts[i];
-        let p2 = pts[i + 1];
-        let p3 = if i + 2 >= n { pts[n - 1] * 2.0 - pts[n - 2] } else { pts[i + 2] };
-        let r1 = rads[i];
-        let r2 = rads[i + 1];
-
-        let steps = if i == n - 2 { subdiv + 1 } else { subdiv };
+fn resample_curve(pts: &[Vec3], rads: &[f32], subdiv: usize) -> (Vec<Vec3>, Vec<f32>, Vec<f32>) {
+    let (mut out_p, mut out_r, mut out_s) = (Vec::new(), Vec::new(), Vec::new());
+    let mut push = |p: Vec3, r: f32| {
+        let s = out_p.last().map_or(0.0, |&q: &Vec3| p.distance(q)) + out_s.last().copied().unwrap_or(0.0);
+        out_p.push(p);
+        out_r.push(r.max(0.002));
+        out_s.push(s);
+    };
+    for i in 0..pts.len().saturating_sub(1) {
+        let at = |t: f32| sylva_core::ir::curve_at(pts, i, t).0;
+        // Enough steps that the straight pieces stay well inside the branch, however thin it is.
+        let bow = [0.25, 0.5, 0.75].map(|t| at(t).distance(pts[i].lerp(pts[i + 1], t))).into_iter().fold(0.0, f32::max);
+        let steps = subdiv.max((bow / (rads[i + 1].max(0.002) * 0.3)).sqrt().ceil() as usize).max(1);
         for k in 0..steps {
-            let t = k as f32 / subdiv as f32;
-            let t2 = t * t;
-            let t3 = t2 * t;
-            let p: Vec3 = 0.5
-                * ((p1 * 2.0)
-                    + (p2 - p0) * t
-                    + (p0 * 2.0 - p1 * 5.0 + p2 * 4.0 - p3) * t2
-                    + (p1 * 3.0 - p0 - p2 * 3.0 + p3) * t3);
-            let r = r1 + (r2 - r1) * t;
-            if let Some(&prev) = out_p.last() {
-                acc_s += (p - prev).length();
-            }
-            out_p.push(p);
-            out_r.push(r.max(0.002));
-            out_s.push(acc_s);
+            let t = k as f32 / steps as f32;
+            push(at(t), rads[i] + (rads[i + 1] - rads[i]) * t);
         }
+    }
+    if let (Some(&p), Some(&r)) = (pts.last(), rads.last()) {
+        push(p, r);
     }
     (out_p, out_r, out_s)
 }
@@ -313,57 +292,51 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             }
 
             // Smooth single-point recessed collar root inside parent (eliminates artificial p_neck S-bend kink!)
-            let mut fillet_pts_buf: Vec<Vec3>;
-            let mut fillet_rads_buf: Vec<f32>;
+            let mut hidden_root: Option<(Vec3, f32)> = None;
             let mut fillet_applied = false;
             let mut parent_tan_opt: Option<Vec3> = None;
             let mut parent_out_n_opt: Option<Vec3> = None;
             let mut collar_len = 0.0f32;
-            let (eff_pts, eff_rads): (&[Vec3], &[f32]) = if !sdf_trimmed
+            if !sdf_trimmed
                 && !is_trunk
                 && !is_root
                 && !is_whip
                 && !graph.branches.dead[i]
                 && pts.len() >= 2
+                && let Some(pid) = graph.branches.parent[i]
+                && (pid.0 as usize) < bcount
             {
-                if let Some(pid) = graph.branches.parent[i] {
-                    if (pid.0 as usize) < bcount {
-                        let (_, ptan, prad) =
-                            graph.branches.sample(pid, graph.branches.parent_t[i]);
-                        let r0 = rads[0].max(0.004);
-                        let out_dir = (pts[1] - pts[0]).normalize_or(Vec3::X);
-                        let p_out_n = (out_dir - ptan * out_dir.dot(ptan)).normalize_or(out_dir);
-                        parent_tan_opt = Some(ptan);
-                        parent_out_n_opt = Some(p_out_n);
-                        let is_acute = out_dir.dot(ptan).abs() > 0.72 || recipe.id == "italian_cypress";
-                        collar_len = (r0 * if is_acute { 2.0 } else { 4.5 }).min(prad * 2.6).max(0.06);
-                        let p_root = pts[0]
-                            - out_dir * (prad * if is_acute { 0.30 } else { 0.55 }).min(r0 * 1.65)
-                            - ptan * (prad * if is_acute { 0.14 } else { 0.28 }).min(r0 * 0.90);
-                        let r_root = if is_acute {
-                            (r0 * 1.12).min(prad * 0.94).max(r0 * 1.04)
-                        } else {
-                            (r0 * 1.82).min(prad * 0.98).max(r0 * 1.38)
-                        };
-                        fillet_pts_buf = Vec::with_capacity(pts.len() + 1);
-                        fillet_rads_buf = Vec::with_capacity(rads.len() + 1);
-                        fillet_pts_buf.push(p_root);
-                        fillet_pts_buf.extend_from_slice(pts);
-                        fillet_rads_buf.push(r_root);
-                        fillet_rads_buf.extend_from_slice(rads);
-                        fillet_applied = true;
-                        (&fillet_pts_buf, &fillet_rads_buf)
-                    } else {
-                        (pts, rads)
-                    }
+                let (_, ptan, prad) =
+                    graph.branches.sample(pid, graph.branches.parent_t[i]);
+                let r0 = rads[0].max(0.004);
+                let out_dir = (pts[1] - pts[0]).normalize_or(Vec3::X);
+                let p_out_n = (out_dir - ptan * out_dir.dot(ptan)).normalize_or(out_dir);
+                parent_tan_opt = Some(ptan);
+                parent_out_n_opt = Some(p_out_n);
+                let is_acute = out_dir.dot(ptan).abs() > 0.72 || recipe.id == "italian_cypress";
+                collar_len = (r0 * if is_acute { 2.0 } else { 4.5 }).min(prad * 2.6).max(0.06);
+                let p_root = pts[0]
+                    - out_dir * (prad * if is_acute { 0.30 } else { 0.55 }).min(r0 * 1.65)
+                    - ptan * (prad * if is_acute { 0.14 } else { 0.28 }).min(r0 * 0.90);
+                let r_root = if is_acute {
+                    (r0 * 1.12).min(prad * 0.94).max(r0 * 1.04)
                 } else {
-                    (pts, rads)
-                }
-            } else {
-                (pts, rads)
-            };
+                    (r0 * 1.82).min(prad * 0.98).max(r0 * 1.38)
+                };
+                hidden_root = Some((p_root, r_root));
+                fillet_applied = true;
+            }
 
-            let (raw_rp, raw_rr, raw_rs) = resample_catmull_rom(eff_pts, eff_rads, subdiv);
+            let (mut raw_rp, mut raw_rr, mut raw_rs) = resample_curve(pts, rads, subdiv);
+            if let Some((p, r)) = hidden_root {
+                // A straight lead-in, so that the part inside the parent does not bend the visible branch.
+                let len = p.distance(pts[0]);
+                let lead = |k: usize| k as f32 / subdiv as f32;
+                raw_rs.iter_mut().for_each(|s| *s += len);
+                raw_rp.splice(0..0, (0..subdiv).map(|k| p.lerp(pts[0], lead(k))));
+                raw_rr.splice(0..0, (0..subdiv).map(|k| r + (rads[0] - r) * lead(k)));
+                raw_rs.splice(0..0, (0..subdiv).map(|k| len * lead(k)));
+            }
             // Collapse pinch rings closer than min_step so zero 0.0004m sliver triangles enter Nanite clustering!
             let mut r_pts: Vec<Vec3> = Vec::with_capacity(raw_rp.len());
             let mut r_rads: Vec<f32> = Vec::with_capacity(raw_rr.len());
@@ -374,7 +347,13 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 r_s.push(raw_rs[0]);
                 for k in 1..(raw_rp.len() - 1) {
                     let min_step = (raw_rr[k] * 0.30).clamp(0.012, 0.09);
-                    if (raw_rp[k] - *r_pts.last().unwrap()).length() >= min_step {
+                    let last = *r_pts.last().unwrap();
+                    // Leaving a point out must not cut a corner, or what grows there loses its hold.
+                    let ahead = raw_rp[k + 1] - last;
+                    let along = ((raw_rp[k] - last).dot(ahead) / ahead.length_squared().max(1e-12)).clamp(0.0, 1.0);
+                    let bend = raw_rp[k].distance(last + ahead * along);
+                    let apart = (raw_rp[k] - last).length();
+                    if apart >= min_step || (bend > raw_rr[k] * 0.25 && apart > 0.002) {
                         r_pts.push(raw_rp[k]);
                         r_rads.push(raw_rr[k]);
                         r_s.push(raw_rs[k]);
@@ -807,7 +786,10 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                         let w = (1.0 - along / collar_len).powf(1.6) * 0.65;
                         for si in 0..=sides {
                             let vi = base_v + ri * ring_stride + si;
-                            m.normals[vi] = (m.normals[vi] * (1.0 - w) + p_out_n * w).normalize_or(m.normals[vi]);
+                            let n = m.normals[vi];
+                            // The side facing the parent keeps its own normal, or it would be lit as if inside out.
+                            let w = w * (1.0 + 2.0 * n.dot(p_out_n)).clamp(0.0, 1.0);
+                            m.normals[vi] = (n * (1.0 - w) + p_out_n * w).normalize_or(n);
                         }
                     }
             }
