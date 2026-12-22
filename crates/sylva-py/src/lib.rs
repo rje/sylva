@@ -31,7 +31,7 @@ struct GenerateStats {
 }
 
 /// Internal shared build + export helper (measures both growth and meshing time).
-#[allow(clippy::too_many_arguments)]
+#[expect(clippy::too_many_arguments, reason = "one per Python keyword argument")]
 fn run_generate(
     recipe_or_id: &str,
     out_dir: &str,
@@ -94,7 +94,7 @@ fn run_generate(
     recipe.target = tgt;
 
     let out_path = PathBuf::from(out_dir);
-    py.allow_threads(|| {
+    py.detach(|| {
         let t_grow = std::time::Instant::now();
         let recipe = recipe.individual(s);
         let graph = grow_plant(&recipe, s, a, sea);
@@ -111,7 +111,7 @@ fn run_generate(
             &asset,
             &recipe,
             &out_path,
-            ExportOptions { target: tgt, write_usdz, include_impostor },
+            ExportOptions { target: tgt, write_usdz, include_impostor, ..Default::default() },
         )?;
         let alpha_masked_tris = if tgt == TargetProfile::Lod {
             asset
@@ -122,7 +122,9 @@ fn run_generate(
                 .map(|lvl| {
                     lvl.mesh
                         .indices
-                        .chunks_exact(3)
+                        .as_chunks::<3>()
+                        .0
+                        .iter()
                         .filter(|t| lvl.mesh.mat_ids.get(t[0] as usize).copied().unwrap_or(0) == 1)
                         .count()
                 })
@@ -162,6 +164,7 @@ fn run_generate(
 ///     style: Optional style profile (`nanite_realistic`, `realtime_cards`, `stylized_painterly`, `toon`, `low_poly`, `voxel`).
 ///     no_impostor: Force-skip hemi-octahedral impostor baking (mutually exclusive with `force_impostor`).
 ///     force_impostor: Force hemi-octahedral impostor baking even on small understory flora.
+#[expect(clippy::too_many_arguments, reason = "one per Python keyword argument")]
 #[pyfunction]
 #[pyo3(signature = (recipe_or_id, out_dir, seed=None, age=None, season=None, target=None, tex_res=4096, write_usdz=false, density=None, style=None, no_impostor=false, force_impostor=false))]
 fn generate(
@@ -193,6 +196,7 @@ fn generate(
 ///     `instances` (int), `prototypes` (int), `bones` (int), `height_m` (float),
 ///     `alpha_masked_tris` (int), `impostor_included` (bool),
 ///     `generation_ms` (float, includes growth + meshing), `bytes_total` (int).
+#[expect(clippy::too_many_arguments, reason = "one per Python keyword argument")]
 #[pyfunction]
 #[pyo3(signature = (recipe_or_id, out_dir, seed=None, age=None, season=None, target=None, tex_res=4096, write_usdz=false, density=None, style=None, no_impostor=false, force_impostor=false))]
 fn generate_with_stats<'py>(

@@ -36,7 +36,7 @@ impl MeshData {
         }
         let mut tan1 = vec![Vec3::ZERO; n];
         let mut tan2 = vec![Vec3::ZERO; n];
-        for tri in self.indices.chunks_exact(3) {
+        for tri in self.indices.as_chunks::<3>().0 {
             let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
             if i0 >= n || i1 >= n || i2 >= n {
                 continue;
@@ -143,7 +143,7 @@ impl MeshData {
 
     pub fn recompute_normals(&mut self) {
         let mut acc = vec![Vec3::ZERO; self.positions.len()];
-        for tri in self.indices.chunks_exact(3) {
+        for tri in self.indices.as_chunks::<3>().0 {
             let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
             let e1 = self.positions[i1] - self.positions[i0];
             let e2 = self.positions[i2] - self.positions[i0];
@@ -152,7 +152,7 @@ impl MeshData {
             acc[i1] += n;
             acc[i2] += n;
         }
-        for (dst, n) in self.normals.iter_mut().zip(acc.into_iter()) {
+        for (dst, n) in self.normals.iter_mut().zip(acc) {
             *dst = n.normalize_or(Vec3::Y);
         }
     }
@@ -168,7 +168,7 @@ impl MeshData {
     pub fn split_by_material(&self, target_mat: u8) -> MeshData {
         let mut out = MeshData::default();
         let mut remap = vec![u32::MAX; self.positions.len()];
-        for tri in self.indices.chunks_exact(3) {
+        for tri in self.indices.as_chunks::<3>().0 {
             let (i0, i1, i2) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
             let mat = self.mat_ids.get(i0).copied().unwrap_or(0);
             if mat != target_mat {
@@ -272,7 +272,7 @@ impl CrownField {
             .map(|p| {
                 let m = &p.foliage;
                 m.indices
-                    .chunks_exact(3)
+                    .as_chunks::<3>().0.iter()
                     .map(|t| {
                         let q = [0, 1, 2].map(|k| m.positions[t[k] as usize]);
                         (q[1] - q[0]).cross(q[2] - q[0]).length() * 0.5

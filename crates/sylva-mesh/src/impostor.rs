@@ -375,7 +375,7 @@ fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], size: usi
     };
     let unit = |mut img: ImageBuf| {
         // Dilation averages neighbouring normals, which shortens them; keep every texel a direction.
-        for px in img.data.chunks_exact_mut(4) {
+        for px in img.data.as_chunks_mut::<4>().0 {
             let n = Vec3::new(px[0] as f32, px[1] as f32, px[2] as f32) / 127.5 - 1.0;
             px[..3].copy_from_slice(&pack_normal_u8(n)[..3]);
         }

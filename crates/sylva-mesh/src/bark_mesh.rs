@@ -441,11 +441,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 }
 
                 // Flush splice ramp (0.97 -> 1.00 over 0.10m): eliminates dark circular ring crease at SDF-to-RMF seam!
-                if is_bough_sdf_trim && r_s[ri] < 0.10 {
-                    let tf = (r_s[ri] / 0.10).clamp(0.0, 1.0);
-                    let smooth_tf = tf * tf * (3.0 - 2.0 * tf);
-                    rad *= 0.97 + 0.03 * smooth_tf;
-                } else if sdf_trimmed && is_trunk && r_s[ri] < 0.10 {
+                if (is_bough_sdf_trim || (sdf_trimmed && is_trunk)) && r_s[ri] < 0.10 {
                     let tf = (r_s[ri] / 0.10).clamp(0.0, 1.0);
                     let smooth_tf = tf * tf * (3.0 - 2.0 * tf);
                     rad *= 0.97 + 0.03 * smooth_tf;
@@ -606,11 +602,10 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     m.positions.push(pos);
                     // Blend collar base normals smoothly toward parent surface normal (eliminates harsh pipe-into-pipe crease!)
                     let mut n_vert = radial.normalize_or(Vec3::Y);
-                    if collar_sw > 0.01 {
-                        if let Some(p_out_n) = parent_out_n_opt {
+                    if collar_sw > 0.01
+                        && let Some(p_out_n) = parent_out_n_opt {
                             n_vert = n_vert.lerp(p_out_n, (collar_sw * 0.88).clamp(0.0, 0.90)).normalize_or(n_vert);
                         }
-                    }
                     m.normals.push(n_vert);
                     let (uv_u, uv_v) = if is_trunk {
                         // Exact centerline-relative azimuth matching `collar_sdf.rs` even on leaning trunks (ZERO horizontal seam!)
@@ -801,21 +796,20 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
 
             // Recompute smooth body normals + stitch seam + blend child collar normals smoothly into parent!
             m.recompute_normals();
-            for ri in 0..r_pts.len() {
+            for (ri, &along) in r_s.iter().enumerate().take(r_pts.len()) {
                 let i0 = base_v + ri * ring_stride;
                 let i1 = i0 + sides;
                 let avg = (m.normals[i0] + m.normals[i1]).normalize_or(Vec3::X);
                 m.normals[i0] = avg;
                 m.normals[i1] = avg;
-                if fillet_applied && collar_len > 0.0 && r_s[ri] < collar_len {
-                    if let Some(p_out_n) = parent_out_n_opt {
-                        let w = (1.0 - r_s[ri] / collar_len).powf(1.6) * 0.65;
+                if fillet_applied && collar_len > 0.0 && along < collar_len
+                    && let Some(p_out_n) = parent_out_n_opt {
+                        let w = (1.0 - along / collar_len).powf(1.6) * 0.65;
                         for si in 0..=sides {
                             let vi = base_v + ri * ring_stride + si;
                             m.normals[vi] = (m.normals[vi] * (1.0 - w) + p_out_n * w).normalize_or(m.normals[vi]);
                         }
                     }
-                }
             }
 
             // Watertight base cap with local planar disk UVs (ZERO stretched UV distortion!)
@@ -914,9 +908,7 @@ pub fn build_lod_bark_mesh(
     graph: &PlantGraph,
     recipe: &SpeciesRecipe,
     max_order: u8,
-    trunk_sides: usize,
-    bough_sides: usize,
-    branch_sides: usize,
+    [trunk_sides, bough_sides, branch_sides]: [usize; 3],
     min_radius: f32,
     axial_step: usize,
 ) -> (MeshData, Vec<bool>) {

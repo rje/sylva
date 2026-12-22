@@ -196,12 +196,15 @@ fn build_seed_thumb(graph: &sylva_core::PlantGraph) -> SeedThumb {
     SeedThumb { segs, dots }
 }
 
+/// Seeds, their instance count and height, and their thumbnails.
+type Carousel = ([u64; 6], [(usize, f32); 6], Vec<SeedThumb>);
+
 struct BuildResult {
     rev: u64,
     draft: bool,
     auto_frame: bool,
     asset: Option<GeneratedAsset>,
-    carousel: Option<([u64; 6], [(usize, f32); 6], Vec<SeedThumb>)>,
+    carousel: Option<Carousel>,
 }
 
 struct ExportRequest {
@@ -506,7 +509,7 @@ impl StudioState {
                 .map(|lvl| {
                     lvl.mesh
                         .indices
-                        .chunks_exact(3)
+                        .as_chunks::<3>().0.iter()
                         .filter(|t| lvl.mesh.mat_ids.get(t[0] as usize).copied().unwrap_or(0) == 1)
                         .count()
                 })
@@ -670,8 +673,8 @@ fn draw_studio_ui(
             }
         }
     }
-    if ctx.input(|i| (i.modifiers.command || i.modifiers.ctrl) && !i.modifiers.shift && i.key_pressed(egui::Key::Z)) && !wants_kb {
-        if let Some(prev) = state.undo_stack.pop() {
+    if ctx.input(|i| (i.modifiers.command || i.modifiers.ctrl) && !i.modifiers.shift && i.key_pressed(egui::Key::Z)) && !wants_kb
+        && let Some(prev) = state.undo_stack.pop() {
             let sp_changed = prev.id != state.recipe.id;
             state.redo_stack.push(state.recipe.clone());
             state.recipe = prev;
@@ -680,12 +683,11 @@ fn draw_studio_ui(
             act.changed_hero = true;
             if sp_changed { act.auto_frame = true; }
         }
-    }
     if ctx.input(|i| {
         (i.modifiers.command || i.modifiers.ctrl)
             && ((i.modifiers.shift && i.key_pressed(egui::Key::Z)) || (!i.modifiers.shift && i.key_pressed(egui::Key::Y)))
-    }) && !wants_kb {
-        if let Some(next) = state.redo_stack.pop() {
+    }) && !wants_kb
+        && let Some(next) = state.redo_stack.pop() {
             let sp_changed = next.id != state.recipe.id;
             state.undo_stack.push(state.recipe.clone());
             state.recipe = next;
@@ -694,7 +696,6 @@ fn draw_studio_ui(
             act.changed_hero = true;
             if sp_changed { act.auto_frame = true; }
         }
-    }
     if !wants_kb && !has_mod {
         if ctx.input(|i| i.key_pressed(egui::Key::F)) {
             state.frame_camera();
@@ -773,8 +774,7 @@ fn draw_studio_ui(
                 .add_enabled(!state.undo_stack.is_empty(), egui::Button::new("Undo"))
                 .on_hover_text(format!("Undo ({} steps) — Cmd/Ctrl+Z", state.undo_stack.len()))
                 .clicked()
-            {
-                if let Some(prev) = state.undo_stack.pop() {
+                && let Some(prev) = state.undo_stack.pop() {
                     let sp_changed = prev.id != state.recipe.id;
                     state.redo_stack.push(state.recipe.clone());
                     state.recipe = prev;
@@ -783,13 +783,11 @@ fn draw_studio_ui(
                     act.changed_hero = true;
                     if sp_changed { act.auto_frame = true; }
                 }
-            }
             if ui
                 .add_enabled(!state.redo_stack.is_empty(), egui::Button::new("Redo"))
                 .on_hover_text(format!("Redo ({} steps) — Cmd/Ctrl+Shift+Z", state.redo_stack.len()))
                 .clicked()
-            {
-                if let Some(next) = state.redo_stack.pop() {
+                && let Some(next) = state.redo_stack.pop() {
                     let sp_changed = next.id != state.recipe.id;
                     state.undo_stack.push(state.recipe.clone());
                     state.recipe = next;
@@ -798,7 +796,6 @@ fn draw_studio_ui(
                     act.changed_hero = true;
                     if sp_changed { act.auto_frame = true; }
                 }
-            }
             let default_save = state.recipe_path.clone().unwrap_or_else(|| {
                 let dir = std::env::var("SYLVA_RECIPE_DIR").unwrap_or_else(|_| "out".into());
                 std::path::PathBuf::from(dir).join(format!("{}.toml", state.recipe.id))
@@ -865,7 +862,7 @@ fn draw_studio_ui(
                 if ui.button("Frame (F)").clicked() {
                     state.frame_camera();
                 }
-                if ui.checkbox(&mut state.show_mannequin, "Ref (M)").on_hover_text("Toggle 1.8m scale mannequin (or 0.5m rod on small flora) — hotkey M").changed() {}
+                ui.checkbox(&mut state.show_mannequin, "Ref (M)").on_hover_text("Toggle 1.8m scale mannequin (or 0.5m rod on small flora) — hotkey M").changed();
                 ui.checkbox(&mut state.show_ground, "Grid (G)").on_hover_text("Toggle ground plane & meter grid — hotkey G");
             });
         });
@@ -1097,8 +1094,8 @@ fn draw_studio_ui(
                         ui.label(RichText::new(lbl).small().color(if state.carousel_dirty { Color32::from_rgb(245, 186, 72) } else { Color32::GRAY }));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if ui.small_button("Reroll 6").clicked() {
-                                for k in 0..6 {
-                                    state.carousel_seeds[k] = sylva_core::splitmix64(state.carousel_seeds[k].wrapping_add(7919 + k as u64 * 101)) % 99_999;
+                                for (k, seed) in state.carousel_seeds.iter_mut().enumerate() {
+                                    *seed = sylva_core::splitmix64(seed.wrapping_add(7919 + k as u64 * 101)) % 99_999;
                                 }
                                 state.carousel_dirty = true;
                             }
@@ -1273,8 +1270,8 @@ fn draw_studio_ui(
                             picked = Some((i, id));
                         }
                     }
-                    if let Some((i, id)) = picked {
-                        if let Ok(r) = load_builtin(id) {
+                    if let Some((i, id)) = picked
+                        && let Ok(r) = load_builtin(id) {
                             state.push_undo();
                             state.species_idx = i;
                             state.recipe = r;
@@ -1286,7 +1283,6 @@ fn draw_studio_ui(
                             act.changed_hero = true;
                             act.auto_frame = true;
                         }
-                    }
                 });
             sp_resp.response.on_hover_text(&state.recipe.display_name);
 
@@ -1559,7 +1555,7 @@ fn draw_studio_ui(
                     .map(|lvl| {
                         lvl.mesh
                             .indices
-                            .chunks_exact(3)
+                            .as_chunks::<3>().0.iter()
                             .filter(|t| lvl.mesh.mat_ids.get(t[0] as usize).copied().unwrap_or(0) == 1)
                             .count()
                     })
@@ -2605,10 +2601,12 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result
     let (lab_gpu, lab_cam) = build_lab_gpu_asset(&renderer, &state.last_asset, 0);
     state.lab_cam_dist = (lab_cam.eye - lab_cam.target).length().max(0.05);
     state.lab_cam_fov_deg = lab_cam.fov_y_deg;
-    let mut lab_settings = RenderSceneSettings::default();
-    lab_settings.show_mannequin = false;
-    lab_settings.show_ground = false;
-    lab_settings.dark_backdrop = true;
+    let lab_settings = RenderSceneSettings {
+        show_mannequin: false,
+        show_ground: false,
+        dark_backdrop: true,
+        ..Default::default()
+    };
     renderer.render_to_target(&lab_gpu, &lab_cam, &lab_target, &lab_settings);
 
     let egui_ctx = egui::Context::default();
@@ -2877,7 +2875,7 @@ fn run_mcp_server(initial_recipe: SpeciesRecipe) -> Result<()> {
                                 .map(|lvl| {
                                     lvl.mesh
                                         .indices
-                                        .chunks_exact(3)
+                                        .as_chunks::<3>().0.iter()
                                         .filter(|t| lvl.mesh.mat_ids.get(t[0] as usize).copied().unwrap_or(0) == 1)
                                         .count()
                                 })
@@ -2904,11 +2902,10 @@ fn run_mcp_server(initial_recipe: SpeciesRecipe) -> Result<()> {
                         if out_p.trim().is_empty() {
                             (serde_json::json!({ "ok": false, "code": -32602, "error": "out must be non-empty" }), true)
                         } else {
-                            if let Some(parent) = std::path::Path::new(out_p).parent() {
-                                if !parent.as_os_str().is_empty() {
+                            if let Some(parent) = std::path::Path::new(out_p).parent()
+                                && !parent.as_os_str().is_empty() {
                                     let _ = std::fs::create_dir_all(parent);
                                 }
-                            }
                             match recipe.to_toml().map_err(|e| e.to_string()).and_then(|s| std::fs::write(out_p, s).map_err(|e| e.to_string())) {
                                 Ok(()) => (serde_json::json!({ "ok": true, "path": out_p }), false),
                                 Err(e) => (serde_json::json!({ "ok": false, "error": e }), true),
@@ -2935,8 +2932,8 @@ fn run_mcp_server(initial_recipe: SpeciesRecipe) -> Result<()> {
                                 None => err_msg = Some("species must be a string".into()),
                             }
                         }
-                        if err_msg.is_none() {
-                            if let Some(sn_v) = args.get("season") {
+                        if err_msg.is_none()
+                            && let Some(sn_v) = args.get("season") {
                                 match sn_v.as_str() {
                                     Some("spring") => next.season = Season::Spring,
                                     Some("summer") => next.season = Season::Summer,
@@ -2946,57 +2943,50 @@ fn run_mcp_server(initial_recipe: SpeciesRecipe) -> Result<()> {
                                     None => err_msg = Some("season must be a string".into()),
                                 }
                             }
-                        }
-                        if err_msg.is_none() {
-                            if let Some(sd_v) = args.get("seed") {
+                        if err_msg.is_none()
+                            && let Some(sd_v) = args.get("seed") {
                                 match sd_v.as_u64() {
                                     Some(sd) => next.default_seed = sd,
                                     None => err_msg = Some("seed must be a non-negative integer".into()),
                                 }
                             }
-                        }
-                        if err_msg.is_none() {
-                            if let Some(ag_v) = args.get("age") {
+                        if err_msg.is_none()
+                            && let Some(ag_v) = args.get("age") {
                                 match ag_v.as_f64() {
                                     Some(ag) => next.age = (ag as f32).clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX),
                                     None => err_msg = Some("age must be a number".into()),
                                 }
                             }
-                        }
-                        if err_msg.is_none() {
-                            if let Some(dn_v) = args.get("density") {
+                        if err_msg.is_none()
+                            && let Some(dn_v) = args.get("density") {
                                 match dn_v.as_f64() {
                                     Some(dn) => next.foliage.canopy_density = (dn as f32).clamp(sylva_core::CANOPY_DENSITY_MIN, sylva_core::CANOPY_DENSITY_MAX),
                                     None => err_msg = Some("density must be a number".into()),
                                 }
                             }
-                        }
-                        if err_msg.is_none() {
-                            if let Some(ht_v) = args.get("height") {
+                        if err_msg.is_none()
+                            && let Some(ht_v) = args.get("height") {
                                 match ht_v.as_f64() {
                                     Some(ht) => next.growth.height = (ht as f32).clamp(0.15, 32.0),
                                     None => err_msg = Some("height must be a number".into()),
                                 }
                             }
-                        }
-                        if err_msg.is_none() {
-                            if let Some(cr_v) = args.get("crown_radius") {
+                        if err_msg.is_none()
+                            && let Some(cr_v) = args.get("crown_radius") {
                                 match cr_v.as_f64() {
                                     Some(cr) => next.growth.crown_radius = (cr as f32).clamp(0.12, 14.0),
                                     None => err_msg = Some("crown_radius must be a number".into()),
                                 }
                             }
-                        }
-                        if err_msg.is_none() {
-                            if let Some(tv) = args.get("target") {
+                        if err_msg.is_none()
+                            && let Some(tv) = args.get("target") {
                                 match tv.as_str().and_then(TargetProfile::parse) {
                                     Some(t) => next.target = t,
                                     None => err_msg = Some("invalid target (expected standard/lod/ue5.7)".into()),
                                 }
                             }
-                        }
-                        if err_msg.is_none() {
-                            if let Some(sv) = args.get("style") {
+                        if err_msg.is_none()
+                            && let Some(sv) = args.get("style") {
                                 match sv.as_str().map(|s| s.to_ascii_lowercase()).as_deref() {
                                     Some("nanite_realistic") | Some("realistic") => next.style = StyleProfile::NaniteRealistic,
                                     Some("realtime_cards") | Some("cards") => next.style = StyleProfile::RealtimeCards,
@@ -3007,7 +2997,6 @@ fn run_mcp_server(initial_recipe: SpeciesRecipe) -> Result<()> {
                                     _ => err_msg = Some("invalid style".into()),
                                 }
                             }
-                        }
                         if let Some(msg) = err_msg {
                             (serde_json::json!({ "ok": false, "code": -32602, "error": msg }), true)
                         } else {
@@ -3275,15 +3264,14 @@ impl eframe::App for LiveApp {
                 }
             }
         }
-        if let Some(ref rx) = self.rx_chk {
-            if let Ok(msg) = rx.try_recv() {
+        if let Some(ref rx) = self.rx_chk
+            && let Ok(msg) = rx.try_recv() {
                 if msg.starts_with("PASS") {
                     self.state.last_checked_sig = Some(self.state.export_sig());
                 }
                 self.state.usdchecker_log = msg;
                 self.rx_chk = None;
             }
-        }
         while let Ok(exp) = self.rx_exp.try_recv() {
             self.state.pending_export = false;
             match exp {

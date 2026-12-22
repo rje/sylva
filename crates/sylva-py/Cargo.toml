@@ -1,5 +1,5 @@
 # Optional PyO3 Python bindings for `usdview` & CI pipelines.
-# Excluded from default workspace members so `cargo test --workspace` requires zero Python libs.
+# Its own workspace, so that building the rest of Sylva needs no Python. `sylva verify` builds and tests it.
 # Build when `maturin` & Python dev headers are installed:
 #   maturin develop --manifest-path crates/sylva-py/Cargo.toml --release
 
@@ -13,9 +13,15 @@ name = "sylva_py"
 crate-type = ["cdylib"]
 
 [dependencies]
-pyo3 = { version = "0.23", features = ["extension-module"] }
+anyhow = "1"
+pyo3 = { version = "0.30", features = ["extension-module"] }
 sylva-core = { path = "../sylva-core" }
 sylva-growth = { path = "../sylva-growth" }
 sylva-mesh = { path = "../sylva-mesh" }
 sylva-species = { path = "../sylva-species" }
 sylva-usd = { path = "../sylva-usd" }
+
+[build-dependencies]
+pyo3-build-config = "0.30"
+
+[workspace]

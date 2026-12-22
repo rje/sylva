@@ -1074,11 +1074,10 @@ fn build_shrub(
             p += d * (slen / 4.0);
         }
         add_tube(wood, &pts, &rads, bark * 0.70, bark, 5, 0, true);
-        if is_bloom {
-            if let Some(&stem_tip) = pts.last() {
+        if is_bloom
+            && let Some(&stem_tip) = pts.last() {
                 bloom_sockets.push(stem_tip);
             }
-        }
 
         let sub_twigs = if is_hedge { 6 } else { 7 };
         for ti in 0..sub_twigs {
@@ -1102,11 +1101,10 @@ fn build_shrub(
             leaf_sockets.push((t2, tdir));
             bloom_sockets.push(t2);
         }
-        if is_sage {
-            if let Some(&stem_tip) = pts.last() {
+        if is_sage
+            && let Some(&stem_tip) = pts.last() {
                 leaf_sockets.push((stem_tip, Vec3::Y));
             }
-        }
     }
 
     // For Boxwood Hedge, `build_specialized` attaches 8 reusable dense BuxusOval shoot prototypes!
@@ -1582,9 +1580,9 @@ fn build_vine(
             branches_to_draw.push(main_pts);
 
             for pts in &branches_to_draw {
-                for s in 1..pts.len().saturating_sub(1) {
-                    if pts[s].y < wall_h {
-                        add_tube(wood, &[pts[s], Vec3::new(pts[s].x, pts[s].y, 0.015)], &[0.0024, 0.0010], bark * 0.40, bark * 0.30, 3, 0, false);
+                for &pt in pts.iter().take(pts.len().saturating_sub(1)).skip(1) {
+                    if pt.y < wall_h {
+                        add_tube(wood, &[pt, Vec3::new(pt.x, pt.y, 0.015)], &[0.0024, 0.0010], bark * 0.40, bark * 0.30, 3, 0, false);
                     }
                 }
                 // Realistic scaled ivy leaves (0.55x smaller, +65% denser coverage!)
@@ -1745,15 +1743,15 @@ fn build_grass(
                 if s as f32 >= segs as f32 * 0.36 {
                     let branch_cnt = if s > segs / 2 { 4 } else { 2 };
                     for bi in 0..branch_cnt {
-                        let baz = (s + bi * 2) as f32 * 2.399 + rng.range(-0.3, 0.3);
-                        let dir = Vec3::new(baz.cos(), rng.range(0.14, 0.44), baz.sin()).normalize();
+                        let twig_az = (s + bi * 2) as f32 * 2.399 + rng.range(-0.3, 0.3);
+                        let dir = Vec3::new(twig_az.cos(), rng.range(0.14, 0.44), twig_az.sin()).normalize();
                         let twig_len = rng.range(0.42, 0.82);
                         let tp = p + dir * twig_len - Vec3::Y * 0.10;
                         add_tube(wood, &[p, p.lerp(tp, 0.5), tp], &[0.006, 0.004, 0.002], base_col * 0.8, leaf_col * 0.7, 4, 0, false);
                         for li in 0..8 {
                             let u = 0.22 + 0.78 * (li as f32 / 7.0);
                             let lp = p.lerp(tp, u);
-                            let laz = baz + (li as f32 - 3.5) * 0.40;
+                            let laz = twig_az + (li as f32 - 3.5) * 0.40;
                             let ldir = Vec3::new(laz.cos(), rng.range(-0.20, 0.22), laz.sin()).normalize();
                             let l = rng.range(0.24, 0.38);
                             add_blade_strip(
@@ -2983,8 +2981,8 @@ fn build_deadwood(
             let phase = pi as f32 * 2.17;
             // Pure feathery 3D bryophyte moss micro-tufts directly on bark (eliminates rectangular base-quad UV seam!)
             for ti in 0..420usize {
-                let u_f = ((ti as f32 * 0.754877666).fract()) * 2.0 - 1.0;
-                let v_f = ((ti as f32 * 0.569840291).fract()) * 2.0 - 1.0;
+                let u_f = ((ti as f32 * 0.754_877_7).fract()) * 2.0 - 1.0;
+                let v_f = ((ti as f32 * 0.569_840_3).fract()) * 2.0 - 1.0;
                 let edge_w = 1.0 + 0.28 * (u_f * 6.3 + phase).sin() + 0.22 * (v_f * 5.7 - phase).cos();
                 let r_oval = (u_f * u_f + v_f * v_f).sqrt() / edge_w.max(0.60);
                 if r_oval > 1.02 {
@@ -3773,7 +3771,7 @@ fn build_deadwood(
     }
     // Strip any degenerate zero-area or sub-mm^2 triangles before Nanite/USD export!
     let mut clean_idx = Vec::with_capacity(wood.indices.len());
-    for tri in wood.indices.chunks_exact(3) {
+    for tri in wood.indices.as_chunks::<3>().0 {
         let (a, b, c) = (tri[0], tri[1], tri[2]);
         if a == b || b == c || c == a { continue; }
         let pa = wood.positions[a as usize];
@@ -3811,8 +3809,7 @@ fn add_tube(m: &mut MeshData, pts: &[Vec3], rads: &[f32], c0: Vec3, c1: Vec3, si
     let mut clean_rads = Vec::with_capacity(pts.len());
     clean_pts.push(pts[0]);
     clean_rads.push(rads.first().copied().unwrap_or(0.01));
-    for i in 1..pts.len() {
-        let p = pts[i];
+    for (i, &p) in pts.iter().enumerate().skip(1) {
         let r = rads.get(i).copied().unwrap_or(0.01);
         if (p - *clean_pts.last().unwrap()).length() >= 1e-4 {
             clean_pts.push(p);

@@ -74,7 +74,7 @@ fn blend_normals_toward(m: &mut MeshData, target: Vec3, amt: f32) {
 }
 
 fn flat_shade_mesh(m: &mut MeshData) {
-    for tri in m.indices.chunks_exact(3) {
+    for tri in m.indices.as_chunks::<3>().0 {
         let (a, b, c) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
         let fn_v = (m.positions[b] - m.positions[a])
             .cross(m.positions[c] - m.positions[a])
@@ -248,7 +248,8 @@ fn decimate_mesh_weld(m: &MeshData, cell: f32, protect_low_wind: bool) -> MeshDa
     let has_bones = m.bone_ids.len() == m.positions.len();
     let has_bones2 = m.bone_ids2.len() == m.positions.len();
     let inv = 1.0 / cell;
-    let mut map: std::collections::HashMap<(i32, i32, i32, u8, u8), (u32, usize)> =
+    type CellKey = (i32, i32, i32, u8, u8);
+    let mut map: std::collections::HashMap<CellKey, (u32, usize)> =
         std::collections::HashMap::with_capacity(m.positions.len() / 2);
     let mut out = MeshData::default();
     let mut remap = vec![0u32; m.positions.len()];
@@ -298,7 +299,7 @@ fn decimate_mesh_weld(m: &MeshData, cell: f32, protect_low_wind: bool) -> MeshDa
             }
         }
     }
-    for tri in m.indices.chunks_exact(3) {
+    for tri in m.indices.as_chunks::<3>().0 {
         let (a, b, c) = (remap[tri[0] as usize], remap[tri[1] as usize], remap[tri[2] as usize]);
         if a != b && b != c && c != a {
             out.indices.extend_from_slice(&[a, b, c]);

@@ -508,11 +508,10 @@ pub fn grow_broadleaf(recipe: &SpeciesRecipe, seed: u64, age: f32, _season: Seas
         if !is_whip_species && d.order >= 2 && !d.pts.is_empty() {
             let mid_y = d.pts[d.pts.len() / 2].y;
             let min_y = d.pts.iter().map(|p| p.y).fold(f32::INFINITY, f32::min);
-            if mid_y < crown_start_y * 0.88 || min_y < crown_start_y * 0.72 {
-                if let Some(sv) = graph.branches.severed.get_mut(bid.0 as usize) {
+            if (mid_y < crown_start_y * 0.88 || min_y < crown_start_y * 0.72)
+                && let Some(sv) = graph.branches.severed.get_mut(bid.0 as usize) {
                     *sv = true;
                 }
-            }
         }
     }
 

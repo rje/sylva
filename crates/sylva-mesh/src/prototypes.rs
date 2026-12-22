@@ -44,7 +44,7 @@ pub fn build_twig_prototype(
 
     // 1. Main curved woody micro-twig growing along +Y (or strongly drooping -Y for weeping willow whips!)
     let is_willow = f.leaf_shape == LeafShape::WillowLanceolate;
-    let main_sides = if draft { 3 } else if twig_r0 < 0.01 { 3 } else { 5 };
+    let main_sides = if draft || twig_r0 < 0.01 { 3 } else { 5 };
     let main_dir = if is_willow { Vec3::new(0.0, -0.96, 0.0).normalize() } else { Vec3::Y };
     let main_pts = build_twig_curve(Vec3::ZERO, main_dir, len, if is_willow { spec.droop * 0.12 } else { spec.droop * 0.45 }, if draft { 8 } else { 14 }, 32, &mut rng);
     add_micro_tube(&mut wood, &main_pts, twig_r0, twig_r1, bark_col, main_sides);
@@ -82,7 +82,7 @@ pub fn build_twig_prototype(
             (Vec3::Y * 0.62 + radial * rng.range(0.58, 0.92)).normalize()
         };
         let s_len = len * (0.42 + 0.26 * (1.0 - frac)) * rng.range(0.78, 1.15);
-        let shoot_sides = if draft { 3 } else if twig_r0 * 0.58 < 0.01 { 3 } else { 4 };
+        let shoot_sides = if draft || twig_r0 * 0.58 < 0.01 { 3 } else { 4 };
         let pts = build_twig_curve(p0, s_dir, s_len, if is_willow { 0.08 } else { spec.droop * 0.35 }, if draft { 6 } else { 8 }, 16, &mut rng);
         add_micro_tube(&mut wood, &pts, twig_r0 * 0.58, (twig_r1 * 0.90).max(0.0024), bark_col, shoot_sides);
         shoots.push((pts, 0.85));
@@ -209,8 +209,8 @@ pub fn build_twig_prototype(
                 * Quat::from_rotation_x(if is_spruce { std::f32::consts::PI - 0.12 } else { 2.35 });
             transform_mesh(&mut cone, Mat4::from_rotation_translation(crot, cp));
             accent.append(&cone);
-        } else if !is_conifer && sh_idx == 0 {
-            if let Some(ac) = recipe.accent_color {
+        } else if !is_conifer && sh_idx == 0
+            && let Some(ac) = recipe.accent_color {
                 let fcol = Vec3::from_array(ac);
                 let blossom_count = if recipe.solver == sylva_core::GrowthSolver::Vine { 14 } else { 7 };
                 let is_raceme = recipe.solver == sylva_core::GrowthSolver::Vine;
@@ -236,7 +236,6 @@ pub fn build_twig_prototype(
                     accent.append(&pmesh);
                 }
             }
-        }
     }
 
     PrototypeMesh {
@@ -306,7 +305,7 @@ fn place_leaf(shape: LeafShape, pts: &[Vec3], t: f32, pos: Vec3, r_twig: f32, li
             // Opposite pairs or alternate ranks, flattened into the spray plane.
             let a = match shape {
                 LeafShape::OliveNarrow | LeafShape::MaplePalmate => {
-                    az0 + (li / 2) as f32 * 1.35 + if li % 2 == 0 { 0.0 } else { std::f32::consts::PI }
+                    az0 + (li / 2) as f32 * 1.35 + if li.is_multiple_of(2) { 0.0 } else { std::f32::consts::PI }
                 }
                 _ => golden,
             };

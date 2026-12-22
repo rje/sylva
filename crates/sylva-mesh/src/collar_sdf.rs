@@ -290,7 +290,7 @@ fn voxelize_caps(
 
     // 3-pass gentle volume-preserving Taubin smoothing (preserves craggy organic root/collar definition!)
     let mut adj: Vec<Vec<u32>> = vec![Vec::new(); positions.len()];
-    for tri in indices.chunks_exact(3) {
+    for tri in indices.as_chunks::<3>().0 {
         let (a, b, c) = (tri[0], tri[1], tri[2]);
         adj[a as usize].push(b); adj[a as usize].push(c);
         adj[b as usize].push(a); adj[b as usize].push(c);
@@ -347,12 +347,10 @@ fn voxelize_caps(
             if matches!(graph.branches.role[bi], BranchRole::Bough | BranchRole::Branch)
                 && graph.branches.order[bi] <= 2
                 && !graph.branches.dead[bi]
-            {
-                if let Some(&bp0) = graph.branches.points(BranchId(bi as u32)).first() {
+                && let Some(&bp0) = graph.branches.points(BranchId(bi as u32)).first() {
                     let br0 = graph.branches.radii(BranchId(bi as u32)).first().copied().unwrap_or(0.05);
                     bough_origins.push((bp0, br0));
                 }
-            }
         }
     }
 
@@ -385,8 +383,8 @@ fn voxelize_caps(
         let u_trunk = (a_uv / TAU) * u_rep;
         let out = (r_xz - trunk_r0 * 0.95).max(0.0);
         let (mut u, mut v) = (u_trunk, p.y * v_scale - out);
-        if r_xz > trunk_r0 && p.y < trunk_r0 * 3.0 {
-            if let Some((q, side, d)) = root_hits[vi] {
+        if r_xz > trunk_r0 && p.y < trunk_r0 * 3.0
+            && let Some((q, side, d)) = root_hits[vi] {
                 let mut aq = -(q.z - tc.z).atan2(q.x - tc.x);
                 // Same branch of the angle as the trunk mapping, so both agree where they meet.
                 aq += ((a_uv - aq) / TAU).round() * TAU;
@@ -398,7 +396,6 @@ fn voxelize_caps(
                 u += ((aq / TAU) * u_rep - girth - u_trunk) * w;
                 v += (q.y * v_scale - q_out - v) * w;
             }
-        }
         // Relief follows the same surface mapping, so it runs along roots instead of ringing them.
         let theta = -u / u_rep * TAU;
         // Add craggy organic root-ridge micro-sculpting so roots never read as smooth Play-Doh cones!
@@ -649,7 +646,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
     } else if recipe.id == "silver_birch" {
         // Cover primary BL fork + basal charcoal diamond flare in one seamless SDF!
         max_fork_y = if lowest_bough_y.is_finite() {
-            (lowest_bough_y + 1.25).max(3.6).min(5.5)
+            (lowest_bough_y + 1.25).clamp(3.6, 5.5)
         } else {
             3.6
         };
@@ -662,11 +659,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
                 && !graph.branches.severed.get(i).copied().unwrap_or(false)
             {
                 let cpts = graph.branches.points(BranchId(i as u32));
-                if let Some(&p0) = cpts.first() {
-                    if p0.y <= bough_ceil {
+                if let Some(&p0) = cpts.first()
+                    && p0.y <= bough_ceil {
                         max_fork_y = max_fork_y.max(p0.y + (trunk_r0 * 1.65).max(0.65));
                     }
-                }
             }
         }
     }
@@ -1080,11 +1076,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe) -> Opti
                 && !graph.branches.severed.get(i).copied().unwrap_or(false)
             {
                 let cpts = graph.branches.points(BranchId(i as u32));
-                if let Some(&p0) = cpts.first() {
-                    if p0.y >= y_lo && p0.y <= y_hi {
+                if let Some(&p0) = cpts.first()
+                    && p0.y >= y_lo && p0.y <= y_hi {
                         fork_boughs.push((p0.y, i));
                     }
-                }
             }
         }
         fork_boughs.sort_by(|a, b| a.0.partial_cmp(&b.0).unwrap_or(std::cmp::Ordering::Equal));

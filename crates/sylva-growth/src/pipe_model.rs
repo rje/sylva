@@ -21,11 +21,10 @@ pub fn apply_pipe_model(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
     // in our growth solvers, so iterating n-1..0 is strictly topological).
     let mut children: Vec<Vec<BranchId>> = vec![Vec::new(); n];
     for i in 0..n {
-        if let Some(p) = graph.branches.parent[i] {
-            if (p.0 as usize) < n && graph.branches.role[i] != BranchRole::Root {
+        if let Some(p) = graph.branches.parent[i]
+            && (p.0 as usize) < n && graph.branches.role[i] != BranchRole::Root {
                 children[p.0 as usize].push(BranchId(i as u32));
             }
-        }
     }
 
     let mut base_r = vec![tip_r_min; n];

@@ -7,6 +7,7 @@ members = [
     "crates/sylva-species",
     "crates/sylva-usd",
     "crates/sylva-render",
+    "crates/sylva-verify",
     "crates/sylva-cli",
     "crates/sylva-studio",
 ]
@@ -40,6 +41,7 @@ sylva-mesh = { path = "crates/sylva-mesh" }
 sylva-species = { path = "crates/sylva-species" }
 sylva-usd = { path = "crates/sylva-usd" }
 sylva-render = { path = "crates/sylva-render" }
+sylva-verify = { path = "crates/sylva-verify" }
 
 [profile.release]
 opt-level = 3

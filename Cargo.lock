@@ -2292,6 +2292,7 @@ dependencies = [
  "sylva-render",
  "sylva-species",
  "sylva-usd",
+ "sylva-verify",
  "toml",
 ]
 
@@ -2382,6 +2383,21 @@ dependencies = [
  "serde_json",
  "sylva-core",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "sylva-verify"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "glam",
+ "rayon",
+ "serde",
+ "sylva-core",
+ "sylva-growth",
+ "sylva-mesh",
+ "sylva-species",
+ "toml",
 ]
 
 [[package]]

@@ -639,11 +639,11 @@ pub fn render_diagnostic_sheet(
         (DiagMode::VoxelLightOcclusion, tile, tile, "VOXEL LIGHT / OCCLUSION RANK FIELD".to_string()),
     ];
     for (mode, ox, oy, label) in modes {
-        let mut s = RenderSceneSettings::default();
-        s.diag_mode = mode;
-        if mode == DiagMode::BranchOrderSkel {
-            s.hide_foliage = true;
-        }
+        let s = RenderSceneSettings {
+            diag_mode: mode,
+            hide_foliage: mode == DiagMode::BranchOrderSkel,
+            ..Default::default()
+        };
         let mut img = renderer.render_to_image(&gpu, &cam, tile, tile, &s)?;
         font::draw_badge(&mut img, 14, 14, &label);
         if let Some((hi_lbl, lo_lbl)) = match mode {

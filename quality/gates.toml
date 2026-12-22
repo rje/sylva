@@ -1,0 +1,35 @@
+# Limits for `sylva verify`. docs/GOAL.md, section 4, says who may change them:
+# anyone may tighten a limit; only the owner may loosen one or remove a check.
+# A limit under [proposed] is waiting for approval, and its gate reports UNAPPROVED.
+
+exemplars = ["english_oak", "norway_spruce", "saguaro_cactus", "sword_fern", "meadow_grass", "amanita_mushroom"]
+
+[tests]
+# Rust tests plus Python binding tests. Raise it when tests are added.
+count_min = 27
+warnings_max = 0
+
+[repeat]
+processes = 3
+threads = [10, 10, 1]
+
+[geometry]
+inverted_max = 0
+degenerate_max = 0
+non_manifold_max = 0
+open_edges_max = 0
+floating_max = 0
+# How the defects are measured. Changing these changes the check.
+contact_gap_m = 0.001
+min_triangle_aspect = 0.0001
+
+[lod]
+coverage = [0.88, 1.12]
+brightness = [0.90, 1.10]
+color_max = 12.0
+seeds = 3
+sun_directions = 6
+
+[proposed.lod]
+# Least silhouette overlap for LOD0, LOD1, LOD2, LOD3 and the impostor.
+overlap_min = [0.70, 0.70, 0.65, 0.60, 0.70]

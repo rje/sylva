@@ -136,10 +136,10 @@ fn eigen_sym(m: Mat3) -> [Vec3; 3] {
             let t = th.signum() / (th.abs() + (th * th + 1.0).sqrt());
             let c = 1.0 / (t * t + 1.0).sqrt();
             let s = t * c;
-            for k in 0..3 {
-                let (x, y) = (a[k][p], a[k][q]);
-                a[k][p] = c * x - s * y;
-                a[k][q] = s * x + c * y;
+            for row in a.iter_mut() {
+                let (x, y) = (row[p], row[q]);
+                row[p] = c * x - s * y;
+                row[q] = s * x + c * y;
             }
             for k in 0..3 {
                 let (x, y) = (a[p][k], a[q][k]);
@@ -172,7 +172,7 @@ fn leaf_components(m: &MeshData) -> Vec<(Vec<u32>, Vec3, f32)> {
         }
         x
     }
-    for t in m.indices.chunks_exact(3) {
+    for t in m.indices.as_chunks::<3>().0 {
         let a = find(&mut parent, t[0]);
         for &o in &t[1..] {
             let b = find(&mut parent, o);
@@ -181,7 +181,7 @@ fn leaf_components(m: &MeshData) -> Vec<(Vec<u32>, Vec3, f32)> {
     }
     let mut slot = vec![u32::MAX; m.positions.len()];
     let mut out: Vec<(Vec<u32>, Vec3, f32)> = Vec::new();
-    for (ti, t) in m.indices.chunks_exact(3).enumerate() {
+    for (ti, t) in m.indices.as_chunks::<3>().0.iter().enumerate() {
         let r = find(&mut parent, t[0]) as usize;
         if slot[r] == u32::MAX {
             slot[r] = out.len() as u32;
@@ -557,7 +557,7 @@ pub fn bake_card_atlas(asset: &GeneratedAsset, src: &SourceTextures, counts: [us
 
     let blank = |c: [u8; 4]| {
         let mut b = ImageBuf::new(size as u32, size as u32);
-        for p in b.data.chunks_exact_mut(4) {
+        for p in b.data.as_chunks_mut::<4>().0 {
             p.copy_from_slice(&c);
         }
         b
@@ -877,16 +877,16 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
     order.sort_by(|&a, &b| key(b).total_cmp(&key(a)).then(a.cmp(&b)));
 
     // (max branch order, sides trunk/bough/branch, axial step) from fine to coarse.
-    type BarkCfg = (u8, (usize, usize, usize), usize);
+    type BarkCfg = (u8, [usize; 3], usize);
     const BARK: [BarkCfg; 8] = [
-        (9, (18, 9, 4), 1),
-        (3, (14, 7, 4), 1),
-        (3, (12, 6, 3), 1),
-        (2, (10, 6, 3), 1),
-        (2, (8, 5, 3), 2),
-        (2, (7, 4, 3), 3),
-        (1, (6, 4, 3), 3),
-        (1, (5, 3, 3), 4),
+        (9, [18, 9, 4], 1),
+        (3, [14, 7, 4], 1),
+        (3, [12, 6, 3], 1),
+        (2, [10, 6, 3], 1),
+        (2, [8, 5, 3], 2),
+        (2, [7, 4, 3], 3),
+        (1, [6, 4, 3], 3),
+        (1, [5, 3, 3], 4),
     ];
     let budgets = lod_budgets(asset);
     let mut levels: Vec<LodLevel> = Vec::with_capacity(4);
@@ -897,7 +897,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let share = [0.34, 0.32, 0.26, 0.22][li];
         let mut mesh = MeshData::default();
         if let (Some(r), true) = (recipe, asset.graph.branches.len() > 1) {
-            let build = |c: &BarkCfg, min_r: f32| crate::bark_mesh::build_lod_bark_mesh(&asset.graph, r, c.0, c.1.0, c.1.1, c.1.2, min_r, c.2).0;
+            let build = |c: &BarkCfg, min_r: f32| crate::bark_mesh::build_lod_bark_mesh(&asset.graph, r, c.0, c.1, min_r, c.2).0;
             let fits = |t: usize| t as f32 <= budget as f32 * share && t <= prev_bark;
             for cfg in &BARK[li.min(BARK.len() - 1)..] {
                 mesh = build(cfg, 0.0);

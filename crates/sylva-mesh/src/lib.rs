@@ -106,7 +106,7 @@ fn sanitize_tris(mesh: &mut sylva_core::MeshData) {
     }
     let n_pos = mesh.positions.len();
     let mut clean = Vec::with_capacity(mesh.indices.len());
-    for tri in mesh.indices.chunks_exact(3) {
+    for tri in mesh.indices.as_chunks::<3>().0 {
         let (a, b, c) = (tri[0] as usize, tri[1] as usize, tri[2] as usize);
         if a >= n_pos || b >= n_pos || c >= n_pos || a == b || b == c || a == c {
             continue;
@@ -326,7 +326,7 @@ mod tests {
             for shape in shapes {
                 let m = leaf_mesh::build_opaque_leaf(shape, 0.14, 0.09, 0.16, 0.28, Vec3::ONE, draft);
                 let mut degen = 0usize;
-                for tri in m.indices.chunks_exact(3) {
+                for tri in m.indices.as_chunks::<3>().0 {
                     let p0 = m.positions[tri[0] as usize];
                     let p1 = m.positions[tri[1] as usize];
                     let p2 = m.positions[tri[2] as usize];
@@ -361,9 +361,11 @@ mod tests {
 
     #[test]
     fn lod_solver_converges_monotonically() {
-        let mut graph = PlantGraph::default();
-        graph.bounds_min = Vec3::new(-3.0, 0.0, -3.0);
-        graph.bounds_max = Vec3::new(3.0, 8.0, 3.0);
+        let mut graph = PlantGraph {
+            bounds_min: Vec3::new(-3.0, 0.0, -3.0),
+            bounds_max: Vec3::new(3.0, 8.0, 3.0),
+            ..Default::default()
+        };
         let tri = leaf_mesh::build_opaque_leaf(
             sylva_core::LeafShape::OakLobed, 0.14, 0.09, 0.15, 0.3, Vec3::ONE, false,
         );
@@ -484,9 +486,11 @@ mod tests {
     #[test]
     fn impostor_normal_os_preserves_minus_z_hemisphere() {
         use glam::{Vec2, Vec3};
-        let mut graph = PlantGraph::default();
-        graph.bounds_min = Vec3::new(-2.0, 0.0, -2.0);
-        graph.bounds_max = Vec3::new(2.0, 8.0, 2.0);
+        let graph = PlantGraph {
+            bounds_min: Vec3::new(-2.0, 0.0, -2.0),
+            bounds_max: Vec3::new(2.0, 8.0, 2.0),
+            ..Default::default()
+        };
         let mut skel = sylva_core::MeshData::default();
         // Build a closed-box/octahedron-like multi-facing geometry with strong -Z faces!
         let faces: [(Vec3, Vec3, Vec3); 4] = [
@@ -541,7 +545,7 @@ mod tests {
         let lods = lod::build_lod_set(&asset);
         let nos = lods.impostor_normal_os.expect("impostor_normal_os baked");
         let mut min_z = 1.0f32;
-        for px in nos.data.chunks_exact(4) {
+        for px in nos.data.as_chunks::<4>().0 {
             let nx = px[0] as f32 / 127.5 - 1.0;
             let ny = px[1] as f32 / 127.5 - 1.0;
             let nz = px[2] as f32 / 127.5 - 1.0;

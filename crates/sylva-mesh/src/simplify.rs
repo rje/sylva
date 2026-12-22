@@ -111,7 +111,7 @@ impl<'a> Work<'a> {
         let n = pos.len();
         let (mut wedge, mut tri, mut faces) = (Vec::<[u32; 3]>::new(), Vec::<[u32; 3]>::new(), vec![Vec::new(); n]);
         let mut parent: Vec<u32> = (0..n as u32).collect();
-        for t in mesh.indices.chunks_exact(3) {
+        for t in mesh.indices.as_chunks::<3>().0 {
             let p = [point[t[0] as usize], point[t[1] as usize], point[t[2] as usize]];
             if p[0] == p[1] || p[1] == p[2] || p[2] == p[0] {
                 continue;
@@ -466,7 +466,7 @@ mod tests {
             // Every edge between welded positions is used exactly twice.
             let key = |i: u32| m.positions[i as usize].to_array().map(|v| (v * 1.0e4).round() as i32);
             let mut edges: HashMap<_, u32> = HashMap::new();
-            for t in m.indices.chunks_exact(3) {
+            for t in m.indices.as_chunks::<3>().0 {
                 for k in 0..3 {
                     let (a, b) = (key(t[k]), key(t[(k + 1) % 3]));
                     *edges.entry(if a < b { (a, b) } else { (b, a) }).or_default() += 1;
@@ -475,7 +475,7 @@ mod tests {
             assert!(edges.values().all(|&n| n == 2), "holes in a closed surface");
             let vol: f32 = m
                 .indices
-                .chunks_exact(3)
+                .as_chunks::<3>().0.iter()
                 .map(|t| m.positions[t[0] as usize].dot(m.positions[t[1] as usize].cross(m.positions[t[2] as usize])) / 6.0)
                 .sum();
             assert!(vol.abs() > 4.18 * 0.90, "shrank to {vol}");

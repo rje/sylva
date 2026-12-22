@@ -140,12 +140,15 @@ struct GpuMesh {
     index_count: u32,
 }
 
+/// Wood, foliage and accent meshes of a prototype, then its instance buffer and instance count.
+type GpuProto = (Option<GpuMesh>, Option<GpuMesh>, Option<GpuMesh>, wgpu::Buffer, u32);
+
 pub struct GpuAsset {
     skeleton: GpuMesh,
     debris: Option<GpuMesh>,
     bones_overlay: GpuMesh,
     identity_inst: wgpu::Buffer,
-    protos: Vec<(Option<GpuMesh>, Option<GpuMesh>, Option<GpuMesh>, wgpu::Buffer, u32)>,
+    protos: Vec<GpuProto>,
     bark_bind: wgpu::BindGroup,
     foliage_bind: wgpu::BindGroup,
     bark_tint: Vec3,
@@ -691,7 +694,7 @@ impl SylvaRenderer {
                 def_orm.set_rgba(x, y, 255, 190, 0, 255);
             }
         }
-        let white_bind = upload_material_bg(&device, &queue, &mat_bgl, &mat_sampler, &white, &flat_n, &def_orm, &white);
+        let white_bind = upload_material_bg(&device, &queue, &mat_bgl, &mat_sampler, [&white, &flat_n, &def_orm, &white]);
 
         Ok(Self {
             device,
@@ -819,26 +822,8 @@ impl SylvaRenderer {
                 white_sss.set_rgba(x, y, 200, 200, 200, 255);
             }
         }
-        let bark_bind = upload_material_bg(
-            &self.device,
-            &self.queue,
-            &self.mat_bgl,
-            &self.mat_sampler,
-            &asset.textures.bark_albedo,
-            &asset.textures.bark_normal,
-            &asset.textures.bark_orm,
-            &white_sss,
-        );
-        let foliage_bind = upload_material_bg(
-            &self.device,
-            &self.queue,
-            &self.mat_bgl,
-            &self.mat_sampler,
-            &asset.textures.leaf_albedo,
-            &asset.textures.leaf_normal,
-            &asset.textures.leaf_orm,
-            &asset.textures.leaf_sss,
-        );
+        let bark_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&asset.textures.bark_albedo, &asset.textures.bark_normal, &asset.textures.bark_orm, &white_sss]);
+        let foliage_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&asset.textures.leaf_albedo, &asset.textures.leaf_normal, &asset.textures.leaf_orm, &asset.textures.leaf_sss]);
 
         // Honest real-world metric scale:
         // - `h >= 0.70m`: true 1.0x 1.8m human mannequin placed cleanly inside BOTH TL & TR frames.
@@ -880,7 +865,7 @@ impl SylvaRenderer {
             if let (true, Some(a), Some(n), Some(o), Some(t)) =
                 (set.uses_alpha_cards, &set.lod_card_albedo, &set.lod_card_normal, &set.lod_card_orm, &set.lod_card_sss)
             {
-                card_bind = Some(upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, a, n, o, t));
+                card_bind = Some(upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [a, n, o, t]));
             }
             if let (Some(a), Some(n), Some(d), Some(o), Some(t)) = (
                 &set.impostor_atlas,
@@ -890,10 +875,10 @@ impl SylvaRenderer {
                 &set.impostor_sss,
             ) {
                 let mut nd = n.clone();
-                for (dst, src) in nd.data.chunks_exact_mut(4).zip(d.data.chunks_exact(4)) {
+                for (dst, src) in nd.data.as_chunks_mut::<4>().0.iter_mut().zip(d.data.as_chunks::<4>().0) {
                     dst[3] = src[0];
                 }
-                let bg = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, a, &nd, o, t);
+                let bg = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [a, &nd, o, t]);
                 let c = set.impostor_meta.center_m;
                 impostor = Some((bg, [c[0], c[1], c[2], set.impostor_meta.radius_m]));
             }
@@ -1389,10 +1374,7 @@ fn upload_material_bg(
     queue: &wgpu::Queue,
     bgl: &wgpu::BindGroupLayout,
     smp: &wgpu::Sampler,
-    albedo: &ImageBuf,
-    normal: &ImageBuf,
-    orm: &ImageBuf,
-    sss: &ImageBuf,
+    [albedo, normal, orm, sss]: [&ImageBuf; 4],
 ) -> wgpu::BindGroup {
     let mk_view = |img: &ImageBuf, fmt: wgpu::TextureFormat| {
         let mips = if fmt == wgpu::TextureFormat::Rgba8UnormSrgb && img.has_cutout() {
@@ -1456,25 +1438,26 @@ fn upload_material_bg(
 }
 
 fn build_ground_plane(half: f32) -> MeshData {
-    let mut m = MeshData::default();
-    m.positions = vec![
+    MeshData {
+    positions: vec![
         Vec3::new(-half, 0.0, -half),
         Vec3::new(half, 0.0, -half),
         Vec3::new(half, 0.0, half),
         Vec3::new(-half, 0.0, half),
-    ];
-    m.normals = vec![Vec3::Y; 4];
-    m.uvs = vec![
+    ],
+    normals: vec![Vec3::Y; 4],
+    uvs: vec![
         glam::Vec2::new(0.0, 0.0),
         glam::Vec2::new(1.0, 0.0),
         glam::Vec2::new(1.0, 1.0),
         glam::Vec2::new(0.0, 1.0),
-    ];
-    m.colors = vec![Vec3::ONE; 4];
-    m.wind_weights = vec![0.0; 4];
-    m.mat_ids = vec![0; 4];
-    m.indices = vec![0, 2, 1, 0, 3, 2];
-    m
+    ],
+    colors: vec![Vec3::ONE; 4],
+    wind_weights: vec![0.0; 4],
+    mat_ids: vec![0; 4],
+    indices: vec![0, 2, 1, 0, 3, 2],
+    ..Default::default()
+    }
 }
 
 /// 1.80 m high-contrast human silhouette mannequin for unmistakable real-world scale.

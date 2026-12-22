@@ -167,6 +167,14 @@ pub fn export_asset_with_options(
         && asset.lods.as_ref().and_then(|l| l.impostor_orm_winter.as_ref()).is_some();
     let has_impostor_sss = opts.include_impostor
         && asset.lods.as_ref().and_then(|l| l.impostor_sss.as_ref()).is_some();
+    let impostor_maps = ImpostorMaps {
+        atlas: has_impostor_atlas,
+        normal: has_impostor_normal,
+        normal_os: has_impostor_normal_os,
+        depth: has_impostor_depth,
+        orm: has_impostor_orm,
+        sss: has_impostor_sss,
+    };
     let lod_card_albedo_path = tex_dir.join("lod_card_albedo.png");
     let lod_card_normal_path = tex_dir.join("lod_card_normal.png");
     let lod_card_orm_path = tex_dir.join("lod_card_orm.png");
@@ -203,56 +211,48 @@ pub fn export_asset_with_options(
                     .write_bark_only(&tex_dir)
                     .map_err(|e| anyhow::anyhow!("Failed writing bark textures: {e}"))?;
             }
-            if has_impostor_atlas {
-                if let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas.as_ref()) {
+            if has_impostor_atlas
+                && let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas.as_ref()) {
                     atlas
                         .write_png(&impostor_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_atlas.png: {e}"))?;
                 }
-            }
-            if has_impostor_normal {
-                if let Some(norm) = asset.lods.as_ref().and_then(|l| l.impostor_normal.as_ref()) {
+            if has_impostor_normal
+                && let Some(norm) = asset.lods.as_ref().and_then(|l| l.impostor_normal.as_ref()) {
                     norm
                         .write_png_rgb8(&impostor_normal_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_normal.png: {e}"))?;
                 }
-            }
-            if has_impostor_normal_os {
-                if let Some(nos) = asset.lods.as_ref().and_then(|l| l.impostor_normal_os.as_ref()) {
+            if has_impostor_normal_os
+                && let Some(nos) = asset.lods.as_ref().and_then(|l| l.impostor_normal_os.as_ref()) {
                     nos.write_png_rgb8(&impostor_normal_os_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_normal_os.png: {e}"))?;
                 }
-            }
-            if has_impostor_depth {
-                if let Some(dep) = asset.lods.as_ref().and_then(|l| l.impostor_depth.as_ref()) {
+            if has_impostor_depth
+                && let Some(dep) = asset.lods.as_ref().and_then(|l| l.impostor_depth.as_ref()) {
                     dep.write_png_l8(&impostor_depth_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_depth.png: {e}"))?;
                 }
-            }
-            if has_impostor_depth_winter {
-                if let Some(dep) = asset.lods.as_ref().and_then(|l| l.impostor_depth_winter.as_ref()) {
+            if has_impostor_depth_winter
+                && let Some(dep) = asset.lods.as_ref().and_then(|l| l.impostor_depth_winter.as_ref()) {
                     dep.write_png_l8(&impostor_depth_winter_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_depth_winter.png: {e}"))?;
                 }
-            }
-            if has_impostor_orm {
-                if let Some(orm) = asset.lods.as_ref().and_then(|l| l.impostor_orm.as_ref()) {
+            if has_impostor_orm
+                && let Some(orm) = asset.lods.as_ref().and_then(|l| l.impostor_orm.as_ref()) {
                     orm.write_png_rgb8(&impostor_orm_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_orm.png: {e}"))?;
                 }
-            }
-            if has_impostor_orm_winter {
-                if let Some(orm) = asset.lods.as_ref().and_then(|l| l.impostor_orm_winter.as_ref()) {
+            if has_impostor_orm_winter
+                && let Some(orm) = asset.lods.as_ref().and_then(|l| l.impostor_orm_winter.as_ref()) {
                     orm.write_png_rgb8(&impostor_orm_winter_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_orm_winter.png: {e}"))?;
                 }
-            }
-            if has_impostor_sss {
-                if let Some(sss) = asset.lods.as_ref().and_then(|l| l.impostor_sss.as_ref()) {
+            if has_impostor_sss
+                && let Some(sss) = asset.lods.as_ref().and_then(|l| l.impostor_sss.as_ref()) {
                     sss.write_png_l8(&impostor_sss_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_sss.png: {e}"))?;
                 }
-            }
             if has_lod_cards {
                 if let Some(ca) = asset.lods.as_ref().and_then(|l| l.lod_card_albedo.as_ref()) {
                     ca.write_png(&lod_card_albedo_path)
@@ -267,40 +267,35 @@ pub fn export_asset_with_options(
                         .map_err(|e| anyhow::anyhow!("Failed writing lod_card_orm.png: {e}"))?;
                 }
             }
-            if has_lod_cards {
-                if let Some(t) = asset.lods.as_ref().and_then(|l| l.lod_card_sss.as_ref()) {
+            if has_lod_cards
+                && let Some(t) = asset.lods.as_ref().and_then(|l| l.lod_card_sss.as_ref()) {
                     t.write_png_l8(&tex_dir.join("lod_card_sss.png"))
                         .map_err(|e| anyhow::anyhow!("Failed writing lod_card_sss.png: {e}"))?;
                 }
-            }
-            if has_impostor_spring {
-                if let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas_spring.as_ref()) {
+            if has_impostor_spring
+                && let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas_spring.as_ref()) {
                     atlas
                         .write_png(&impostor_spring_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_atlas_spring.png: {e}"))?;
                 }
-            }
-            if has_impostor_autumn {
-                if let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas_autumn.as_ref()) {
+            if has_impostor_autumn
+                && let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas_autumn.as_ref()) {
                     atlas
                         .write_png(&impostor_autumn_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_atlas_autumn.png: {e}"))?;
                 }
-            }
-            if has_impostor_winter {
-                if let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas_winter.as_ref()) {
+            if has_impostor_winter
+                && let Some(atlas) = asset.lods.as_ref().and_then(|l| l.impostor_atlas_winter.as_ref()) {
                     atlas
                         .write_png(&impostor_winter_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_atlas_winter.png: {e}"))?;
                 }
-            }
-            if has_impostor_normal_winter {
-                if let Some(norm) = asset.lods.as_ref().and_then(|l| l.impostor_normal_winter.as_ref()) {
+            if has_impostor_normal_winter
+                && let Some(norm) = asset.lods.as_ref().and_then(|l| l.impostor_normal_winter.as_ref()) {
                     norm
                         .write_png_rgb8(&impostor_normal_winter_path)
                         .map_err(|e| anyhow::anyhow!("Failed writing impostor_normal_winter.png: {e}"))?;
                 }
-            }
             Ok(())
         });
         let h_rec = s.spawn(|| -> Result<()> {
@@ -310,24 +305,18 @@ pub fn export_asset_with_options(
             saved.default_seed = asset.seed;
             let txt = saved.to_toml().context("serialize recipe.toml")?;
             std::fs::write(&recipe_path, txt)?;
-            if has_impostor_atlas {
-                if let Some(lods) = &asset.lods {
+            if has_impostor_atlas
+                && let Some(lods) = &asset.lods {
                     let meta_json = serde_json::to_string_pretty(&lods.impostor_meta)
                         .context("serialize impostor_meta.json")?;
                     std::fs::write(&impostor_meta_path, meta_json)?;
                 }
-            }
             let manifest_json = build_manifest_json(
                 asset,
                 recipe,
                 opts.target,
                 has_accent,
-                has_impostor_atlas,
-                has_impostor_normal,
-                has_impostor_normal_os,
-                has_impostor_depth,
-                has_impostor_orm,
-                has_impostor_sss,
+                impostor_maps,
             )?;
             std::fs::write(&manifest_path, manifest_json)?;
             Ok(())
@@ -339,14 +328,10 @@ pub fn export_asset_with_options(
                     &mtl_impostor_path,
                     &asset.species_id,
                     opts.target,
-                    has_impostor_atlas,
-                    has_impostor_normal,
-                    has_impostor_orm,
-                    has_impostor_sss,
+                    impostor_maps,
                     has_lod_cards,
                     has_lod_card_orm,
-                    recipe.foliage.roughness,
-                    recipe.foliage.sss_color,
+                    &recipe.foliage,
                 )
             } else {
                 Ok(())
@@ -527,17 +512,23 @@ pub fn export_asset_with_options(
     })
 }
 
+/// Which impostor textures were baked.
+#[derive(Clone, Copy)]
+struct ImpostorMaps {
+    atlas: bool,
+    normal: bool,
+    normal_os: bool,
+    depth: bool,
+    orm: bool,
+    sss: bool,
+}
+
 fn build_manifest_json(
     asset: &GeneratedAsset,
     recipe: &SpeciesRecipe,
     target: TargetProfile,
     has_accent: bool,
-    has_impostor_atlas: bool,
-    has_impostor_normal: bool,
-    has_impostor_normal_os: bool,
-    has_impostor_depth: bool,
-    has_impostor_orm: bool,
-    has_impostor_sss: bool,
+    maps: ImpostorMaps,
 ) -> Result<String> {
     let mut lod_tris = serde_json::Map::new();
     let mut lod_screen = serde_json::Map::new();
@@ -546,10 +537,10 @@ fn build_manifest_json(
             lod_tris.insert(lvl.name.clone(), serde_json::json!(lvl.mesh.triangle_count()));
             lod_screen.insert(lvl.name.clone(), serde_json::json!(size));
         }
-        if has_impostor_atlas {
+        if maps.atlas {
             lod_screen.insert("Impostor".into(), serde_json::json!(sylva_core::LOD_SCREEN_SIZES[4]));
         }
-        if has_impostor_atlas && !lods.impostor_mesh.is_empty() {
+        if maps.atlas && !lods.impostor_mesh.is_empty() {
             lod_tris.insert("Impostor".into(), serde_json::json!(lods.impostor_mesh.triangle_count()));
         }
     }
@@ -584,7 +575,7 @@ fn build_manifest_json(
     } else {
         bmin.y = bmin.y.max(-0.08);
     }
-    let (height_m, bmin_y, bmax_y) = if has_impostor_atlas {
+    let (height_m, bmin_y, bmax_y) = if maps.atlas {
         if let Some(lods) = &asset.lods {
             let im = &lods.impostor_meta;
             (im.height_m, im.bounds_min_y_m, im.bounds_min_y_m + im.height_m)
@@ -599,7 +590,7 @@ fn build_manifest_json(
     let crown_radius_m = ((bmax.x - bmin.x).max(bmax.z - bmin.z) * 0.5).max(0.0);
     let impostor_recommended = sylva_core::impostor_recommended(recipe, height_m);
     let tgt_str = target.as_str();
-    let (imp_proj, imp_grid, imp_rad, imp_cy) = if has_impostor_atlas {
+    let (imp_proj, imp_grid, imp_rad, imp_cy) = if maps.atlas {
         asset
             .lods
             .as_ref()
@@ -681,17 +672,17 @@ fn build_manifest_json(
         "nanite_alpha_masked_triangles": 0,
         "display_color_mode": "absolute_linear",
         "tint_primvar": "sylva:tint",
-        "has_impostor": has_impostor_atlas,
+        "has_impostor": maps.atlas,
         "impostor_recommended": impostor_recommended,
         "impostor_projection": imp_proj,
         "impostor_grid_size": imp_grid,
         "impostor_radius_m": imp_rad,
         "impostor_center_y_m": imp_cy,
-        "impostor_has_normal": has_impostor_normal,
-        "impostor_has_normal_os": has_impostor_normal_os,
-        "impostor_has_depth": has_impostor_depth,
-        "impostor_has_orm": has_impostor_orm,
-        "impostor_has_sss": has_impostor_sss,
+        "impostor_has_normal": maps.normal,
+        "impostor_has_normal_os": maps.normal_os,
+        "impostor_has_depth": maps.depth,
+        "impostor_has_orm": maps.orm,
+        "impostor_has_sss": maps.sss,
         "wind_sway_recommended": {
             "amplitude_m": wind_amp,
             "frequency_hz": wind_freq,
@@ -868,16 +859,23 @@ fn apply_api_schemas(data: &mut sdf::Data, prim_path: &str, schemas: &[&str]) {
     }
 }
 
+/// What a mesh prim is bound to.
+#[derive(Clone, Copy, Default)]
+struct MeshLinks<'a> {
+    material: Option<&'a str>,
+    skeleton: Option<&'a str>,
+    skel_weights: bool,
+}
+
 fn write_mesh_prim(
     data: &mut sdf::Data,
     path: &str,
     mesh: &MeshData,
-    material_target: Option<&str>,
-    skel_target: Option<&str>,
-    write_skel_primvars: bool,
+    links: MeshLinks<'_>,
     double_sided: bool,
     base_ref: Option<glam::Vec3>,
 ) -> Result<()> {
+    let MeshLinks { material: material_target, skeleton: skel_target, skel_weights: write_skel_primvars } = links;
     create_prim(data, path, Some("Mesh"), Specifier::Def)?;
     let mut props = Vec::new();
 
@@ -1495,15 +1493,13 @@ fn write_mtl_impostor_layer(
     path: &Path,
     sp_id: &str,
     target: TargetProfile,
-    has_impostor: bool,
-    has_normal: bool,
-    has_orm: bool,
-    has_sss: bool,
+    maps: ImpostorMaps,
     has_lod_cards: bool,
     has_lod_card_orm: bool,
-    leaf_roughness: f32,
-    sss_color: [f32; 3],
+    foliage: &sylva_core::FoliageParams,
 ) -> Result<()> {
+    let ImpostorMaps { atlas: has_impostor, normal: has_normal, orm: has_orm, sss: has_sss, .. } = maps;
+    let (leaf_roughness, sss_color) = (foliage.roughness, foliage.sss_color);
     let mut data = sdf::Data::new();
     add_stage_meta(&mut data, "ImpostorLooks", "Isolated distant LOD cutout materials (never loaded by nanite)");
     set_prim_children(&mut data, "/", &["ImpostorLooks"]);
@@ -2043,7 +2039,7 @@ fn write_proxy_layer(asset: &GeneratedAsset, path: &Path) -> Result<()> {
     let mut data = sdf::Data::new();
     add_stage_meta(&mut data, "Proxy", "Lightweight proxy envelope");
     set_prim_children(&mut data, "/", &["Proxy"]);
-    write_mesh_prim(&mut data, "/Proxy", &asset.proxy_mesh, None, None, false, false, None)?;
+    write_mesh_prim(&mut data, "/Proxy", &asset.proxy_mesh, MeshLinks::default(), false, None)?;
     CrateWriter::write_to_file(&data, path.to_str().unwrap())
         .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
     Ok(())
@@ -2115,15 +2111,15 @@ fn write_prototypes_layer(asset: &GeneratedAsset, accent_base: glam::Vec3, path:
         let mut kids = Vec::new();
         if !proto.wood.is_empty() {
             kids.push("Wood");
-            write_mesh_prim(&mut data, &format!("{ppath}/Wood"), &proto.wood, None, None, false, false, Some(asset.bark_tint))?;
+            write_mesh_prim(&mut data, &format!("{ppath}/Wood"), &proto.wood, MeshLinks::default(), false, Some(asset.bark_tint))?;
         }
         if !proto.foliage.is_empty() {
             kids.push("Foliage");
-            write_mesh_prim(&mut data, &format!("{ppath}/Foliage"), &proto.foliage, None, None, false, true, Some(asset.leaf_tint))?;
+            write_mesh_prim(&mut data, &format!("{ppath}/Foliage"), &proto.foliage, MeshLinks::default(), true, Some(asset.leaf_tint))?;
         }
         if !proto.accent.is_empty() {
             kids.push("Accent");
-            write_mesh_prim(&mut data, &format!("{ppath}/Accent"), &proto.accent, None, None, false, true, Some(accent_base))?;
+            write_mesh_prim(&mut data, &format!("{ppath}/Accent"), &proto.accent, MeshLinks::default(), true, Some(accent_base))?;
         }
         set_prim_children(&mut data, &ppath, &kids);
     }
@@ -2207,9 +2203,11 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
             &mut data,
             &format!("{root_path}/TrunkAndBoughs"),
             &asset.skeleton_mesh,
-            Some(&format!("{looks_path}/Bark")),
-            if has_skel { Some(&skel_path) } else { None },
-            has_skel,
+            MeshLinks {
+                material: Some(&format!("{looks_path}/Bark")),
+                skeleton: has_skel.then_some(&*skel_path),
+                skel_weights: has_skel,
+            },
             false,
             Some(asset.bark_tint),
         )?;
@@ -2478,21 +2476,21 @@ fn write_lod_meshes_layer(
         let acc = lvl.mesh.split_by_material(2);
         let mut sub_kids = Vec::new();
         if !bark.is_empty() {
-            write_mesh_prim(&mut data, &format!("{lp}/Bark"), &bark, None, None, emit_skel, false, Some(asset.bark_tint))?;
+            write_mesh_prim(&mut data, &format!("{lp}/Bark"), &bark, MeshLinks { skel_weights: emit_skel, ..Default::default() }, false, Some(asset.bark_tint))?;
             sub_kids.push("Bark");
         }
         if !fol.is_empty() {
-            write_mesh_prim(&mut data, &format!("{lp}/Foliage"), &fol, None, None, emit_skel, true, Some(asset.leaf_tint))?;
+            write_mesh_prim(&mut data, &format!("{lp}/Foliage"), &fol, MeshLinks { skel_weights: emit_skel, ..Default::default() }, true, Some(asset.leaf_tint))?;
             sub_kids.push("Foliage");
         }
         if !acc.is_empty() {
-            write_mesh_prim(&mut data, &format!("{lp}/Accent"), &acc, None, None, emit_skel, true, Some(accent_base))?;
+            write_mesh_prim(&mut data, &format!("{lp}/Accent"), &acc, MeshLinks { skel_weights: emit_skel, ..Default::default() }, true, Some(accent_base))?;
             sub_kids.push("Accent");
         }
         set_prim_children(&mut data, &lp, &sub_kids);
     }
     if has_impostor {
-        write_mesh_prim(&mut data, "/LODAssembly/Impostor", &lods.impostor_mesh, None, None, false, true, None)?;
+        write_mesh_prim(&mut data, "/LODAssembly/Impostor", &lods.impostor_mesh, MeshLinks::default(), true, None)?;
     }
     CrateWriter::write_to_file(&data, path.to_str().unwrap())
         .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
@@ -2697,7 +2695,7 @@ fn write_debris_layer(asset: &GeneratedAsset, path: &Path) -> Result<()> {
     let mut data = sdf::Data::new();
     add_stage_meta(&mut data, "Debris", "Severed deadwood / pruning debris");
     set_prim_children(&mut data, "/", &["Debris"]);
-    write_mesh_prim(&mut data, "/Debris", &asset.debris_mesh, None, None, false, false, None)?;
+    write_mesh_prim(&mut data, "/Debris", &asset.debris_mesh, MeshLinks::default(), false, None)?;
     CrateWriter::write_to_file(&data, path.to_str().unwrap())
         .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
     Ok(())
@@ -2737,7 +2735,7 @@ fn write_root_entry_layer(
             .map(|lvl| {
                 lvl.mesh
                     .indices
-                    .chunks_exact(3)
+                    .as_chunks::<3>().0.iter()
                     .filter(|t| lvl.mesh.mat_ids.get(t[0] as usize).copied().unwrap_or(0) == 1)
                     .count() as i32
             })
@@ -2884,7 +2882,7 @@ fn write_root_entry_layer(
                     .map(|lvl| {
                         lvl.mesh
                             .indices
-                            .chunks_exact(3)
+                            .as_chunks::<3>().0.iter()
                             .filter(|t| lvl.mesh.mat_ids.get(t[0] as usize).copied().unwrap_or(0) == 1)
                             .count() as i32
                     })
@@ -3204,20 +3202,24 @@ mod tests {
     };
 
     fn dummy_asset() -> GeneratedAsset {
-        let mut m = MeshData::default();
-        m.positions = vec![Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.5, 0.0, 0.0), Vec3::new(0.0, 1.0, 0.0)];
-        m.normals = vec![Vec3::Z; 3];
-        m.uvs = vec![Vec2::ZERO, Vec2::X, Vec2::Y];
-        m.colors = vec![Vec3::ONE; 3];
-        m.wind_weights = vec![0.0, 0.0, 1.0];
-        m.mat_ids = vec![0; 3];
-        m.indices = vec![0, 1, 2];
+        let m = MeshData {
+            positions: vec![Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.5, 0.0, 0.0), Vec3::new(0.0, 1.0, 0.0)],
+            normals: vec![Vec3::Z; 3],
+            uvs: vec![Vec2::ZERO, Vec2::X, Vec2::Y],
+            colors: vec![Vec3::ONE; 3],
+            wind_weights: vec![0.0, 0.0, 1.0],
+            mat_ids: vec![0; 3],
+            indices: vec![0, 1, 2],
+            ..Default::default()
+        };
 
-        let mut graph = PlantGraph::default();
-        graph.species_id = "spike_oak".into();
-        graph.species_seed = 42;
-        graph.bounds_min = Vec3::new(-1.0, 0.0, -1.0);
-        graph.bounds_max = Vec3::new(1.0, 2.0, 1.0);
+        let mut graph = PlantGraph {
+            species_id: "spike_oak".into(),
+            species_seed: 42,
+            bounds_min: Vec3::new(-1.0, 0.0, -1.0),
+            bounds_max: Vec3::new(1.0, 2.0, 1.0),
+            ..Default::default()
+        };
         graph.prototypes.push(PrototypeSpec {
             id: ProtoId(0),
             name: "Twig_00".into(),

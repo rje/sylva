@@ -46,9 +46,7 @@ pub fn build_skeleton_rig(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
             rig.stiffness.push((1.0 - t * 0.72).clamp(0.12, 1.0));
             rig.branch_order.push(i.min(3) as u8);
         }
-        for bid in 0..bcount {
-            graph.branches.bone_id[bid] = BoneId(1);
-        }
+        graph.branches.bone_id[..bcount].fill(BoneId(1));
         for oi in 0..graph.organs.len() {
             let yf = ((graph.organs.position[oi].y - bmin_y) / h).clamp(0.0, 1.0);
             let bi = ((yf * 3.0).round() as u16).min(3);

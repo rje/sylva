@@ -185,11 +185,11 @@ pub fn apply_edits(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
                         continue;
                     }
                     let range = graph.branches.point_range[i].clone();
-                    for pi in range.start as usize..range.end as usize {
-                        let p = graph.branches.pos[pi];
+                    for pos in &mut graph.branches.pos[range.start as usize..range.end as usize] {
+                        let p = *pos;
                         match kind {
                             sylva_core::ForceVolumeKind::TopiarySdf => {
-                                graph.branches.pos[pi] = Vec3::new(
+                                *pos = Vec3::new(
                                     p.x.clamp(c.x - he.x, c.x + he.x),
                                     p.y.clamp(c.y - he.y, c.y + he.y),
                                     p.z.clamp(c.z - he.z, c.z + he.z),
@@ -199,7 +199,7 @@ pub fn apply_edits(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
                                 let d = c - p;
                                 let dist = d.length();
                                 if dist > 0.05 && dist < he.max_element() * 2.0 {
-                                    graph.branches.pos[pi] = p + d * 0.14;
+                                    *pos = p + d * 0.14;
                                 }
                             }
                             sylva_core::ForceVolumeKind::RepelBox => {
@@ -208,9 +208,9 @@ pub fn apply_edits(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
                                     let dx = he.x - rel.x.abs();
                                     let dz = he.z - rel.z.abs();
                                     if dx < dz {
-                                        graph.branches.pos[pi].x = c.x + rel.x.signum() * he.x;
+                                        pos.x = c.x + rel.x.signum() * he.x;
                                     } else {
-                                        graph.branches.pos[pi].z = c.z + rel.z.signum() * he.z;
+                                        pos.z = c.z + rel.z.signum() * he.z;
                                     }
                                 }
                             }

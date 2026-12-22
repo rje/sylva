@@ -129,6 +129,19 @@ enum Cmd {
         #[arg(long)]
         strict: bool,
     },
+    /// Run the quality gates of docs/GOAL.md and print the scorecard. Exits with an error unless all of them pass.
+    Verify {
+        /// Species to check (default: all).
+        species: Vec<String>,
+        /// Only these gates, e.g. `--gates 1,4`.
+        #[arg(long, value_delimiter = ',')]
+        gates: Vec<u8>,
+        #[arg(long, default_value = "quality/gates.toml")]
+        limits: PathBuf,
+        /// Also write the scorecard here as JSON.
+        #[arg(long)]
+        json: Option<PathBuf>,
+    },
     /// List built-in species recipe IDs.
     ListSpecies {
         /// Optional botanical family filter (e.g. broadleaf, conifer, fern, palm, fungi).
@@ -197,6 +210,31 @@ fn main() -> Result<()> {
             println!("{}/{} within tolerance (coverage 0.88-1.12, luma 0.90-1.10, colour < 12)", total - failed, total);
             if strict && failed > 0 {
                 anyhow::bail!("{failed} representation(s) out of tolerance");
+            }
+        }
+        Cmd::Verify { species, gates, limits, json } => {
+            let recipes = if species.is_empty() {
+                load_all_builtin()?
+            } else {
+                species.iter().map(|s| load_from_path_or_id(s)).collect::<Result<Vec<_>, _>>()?
+            };
+            let limits = sylva_verify::Limits::load(&limits)?;
+            let card = sylva_verify::run(&sylva_verify::Request { recipes: &recipes, limits: &limits, gates: &gates })?;
+            for g in card.iter().filter(|g| !g.details.is_empty()) {
+                println!("--- {} {}", g.number, g.name);
+                g.details.iter().for_each(|d| println!("{d}"));
+            }
+            println!("\nScorecard, {} species", recipes.len());
+            for g in &card {
+                println!("{:>3}  {:<24}{:<10}{}", g.number, g.name, g.status.label(), g.measured);
+            }
+            let passed = card.iter().filter(|g| g.status == sylva_verify::Status::Pass).count();
+            println!("{passed} of {} gates pass", card.len());
+            if let Some(path) = json {
+                std::fs::write(&path, serde_json::to_string_pretty(&card)?)?;
+            }
+            if passed < card.len() {
+                std::process::exit(1);
             }
         }
         Cmd::ListSpecies { family, json } => {
@@ -610,7 +648,7 @@ mod tests {
             let mut check = |name: &str, m: &sylva_core::MeshData| {
                 let wrong = m
                     .indices
-                    .chunks_exact(3)
+                    .as_chunks::<3>().0.iter()
                     .filter(|t| {
                         let [a, b, c] = [t[0], t[1], t[2]].map(|i| m.positions[i as usize]);
                         let n: glam::Vec3 = t.iter().map(|&i| m.normals[i as usize]).sum();

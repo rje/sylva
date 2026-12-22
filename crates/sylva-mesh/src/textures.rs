@@ -66,11 +66,10 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
 pub fn bake_textures(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> TextureSet {
     let res = res.clamp(128, 8192);
     let key = cache_key(recipe, season, seed, res);
-    if let Ok(guard) = tex_cache().lock() {
-        if let Some(hit) = guard.get(&key) {
+    if let Ok(guard) = tex_cache().lock()
+        && let Some(hit) = guard.get(&key) {
             return hit.clone();
         }
-    }
 
     let s32 = (seed & 0xFFFF_FFFF) as u32;
     let (bark_albedo, bark_normal, bark_orm, bark_height) = bake_bark_set(recipe, s32, res);
