@@ -102,3 +102,15 @@ the same assets.
 ## Alpha cutoff 0.45 -> 0.5 in the preview renderer and the exports
 One constant, `sylva_core::ALPHA_CUTOFF`, now sets the cutoff in the bakes, the renderer and the USD files. The gate's limits, views and seeds are unchanged.
 Before/after on oak and grass at the change alone: oak 0 0 0 6 0 -> 0 1 0 6 2, grass 7 0 0 0 0 -> 7 0 0 0 1 of 85, so it did not itself make anything pass.
+
+## Gate 5, `lobes_per_side`: walks along the edge of the leaf
+It used to sort the points of the edge by height. A lobe that points forward passes the same height three times, so with more points on
+the edge the upper and lower side of a lobe mixed and it was counted twice. Now the points are taken in the order of the edge. The limits are unchanged.
+Test: `hooked_lobes_count_once`. On the outlines of commit 74afc32: 98 of 100 inside, 3 to 4 lobes. On the finer ones that follow: old measure 80 of 100
+with 6 to 10.5 lobes, new measure 98 of 100 with 3 to 4; `tools/surfaces/prepare.py` counts 3 to 4 on the traced outlines themselves.
+
+## Reviews, from the fourth batch on
+- **"Floating" control (gate 9):** it lifted the leaves of a crown's top but left the wood, so nothing floated; all three reviewers of the third batch missed it
+  and the batch was void. The wood is lifted too now, which leaves a real gap. Limits and prompt unchanged.
+- **Artist's oak (gate 8):** `island_tree_02` stands on a disc of scanned ground, which most oak answers of the third batch gave as a reason. The disc is cut off.
+  Before: artist's model picked 30 of 30 for the oak. Limits and prompt unchanged.

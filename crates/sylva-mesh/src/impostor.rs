@@ -649,6 +649,8 @@ fn solve_alpha(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, real: &
                         }
                         hit / (drawn(cells, w) * fix * (px * px) as f32).max(1.0)
                     })
+                    .collect::<Vec<f32>>()
+                    .iter()
                     .sum::<f32>()
                     / views.len() as f32
             };

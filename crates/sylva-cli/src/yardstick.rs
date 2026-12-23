@@ -102,6 +102,13 @@ pub fn load(name: &str, which: usize, like: &GeneratedAsset) -> Result<Generated
         all.positions.extend(p);
         all.indices.extend(g.read(&part["indices"])?.iter().map(|&i| i as u32 + from));
     }
+    // One scan comes with a disc of its own ground, which would tell reviewers whose tree it is. Cut it off at the foot of the trunk.
+    if name == "island_tree_02" {
+        let foot = 0.07;
+        let kept: Vec<u32> = all.indices.as_chunks::<3>().0.iter().filter(|t| t.iter().any(|&i| all.positions[i as usize].y > foot)).flatten().copied().collect();
+        all.indices = kept;
+        all.positions.iter_mut().for_each(|p| p.y = (p.y - foot).max(-0.05));
+    }
     // Stand it on the ground where its trunk is.
     let low = all.positions.iter().map(|p| p.y).fold(f32::MAX, f32::min);
     let foot: Vec<&Vec3> = all.positions.iter().filter(|p| p.y < low + 0.05).collect();

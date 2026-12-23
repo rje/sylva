@@ -382,22 +382,38 @@ fn is_leaf(p: &Piece) -> bool {
     p.uv.iter().any(|uv| uv.x < 0.4) && p.midrib().len() > 2
 }
 
-/// Points of a leaf's margin on one side: (share of the way to the tip, distance from the midrib).
+/// Points of a leaf's margin on one side, in order from base to tip: (share of the way to the tip, distance from the midrib).
+/// The order follows the edge itself. A lobe that points forward passes the same height three times.
 fn margin(p: &Piece, right: bool) -> Vec<(f32, f32)> {
     let rib = p.midrib();
     let (base, tip) = (rib[0], rib[rib.len() - 1]);
     let along = (tip - base).normalize_or(Vec3::Y);
     let flat = |q: Vec3| (q - base) - along * (q - base).dot(along);
     let across: Vec3 = p.pts.iter().zip(&p.uv).map(|(q, uv)| flat(*q) * (uv.x - 0.5)).sum::<Vec3>().normalize_or(Vec3::X);
-    let mut e: Vec<(f32, f32)> = p
-        .pts
-        .iter()
-        .zip(&p.uv)
-        .filter(|(_, uv)| if right { uv.x > 0.5001 } else { uv.x < 0.4999 })
-        .map(|(q, uv)| (uv.y, flat(*q).dot(across).abs()))
-        .collect();
-    e.sort_by(|a, b| a.0.total_cmp(&b.0));
-    e
+    let key = |q: Vec3| q.to_array().map(f32::to_bits);
+    let uv: BTreeMap<[u32; 3], (Vec2, Vec3)> = p.pts.iter().zip(&p.uv).map(|(q, uv)| (key(*q), (*uv, *q))).collect();
+    let on_side = |k: &[u32; 3]| if right { uv[k].0.x > 0.5001 } else { uv[k].0.x < 0.4999 };
+    // Edges that belong to one triangle only.
+    let mut seen: BTreeMap<[[u32; 3]; 2], usize> = BTreeMap::new();
+    for t in &p.tris {
+        for i in 0..3 {
+            let mut e = [key(t[i]), key(t[(i + 1) % 3])];
+            e.sort();
+            *seen.entry(e).or_default() += 1;
+        }
+    }
+    let mut next: BTreeMap<[u32; 3], Vec<[u32; 3]>> = BTreeMap::new();
+    for ([a, b], _) in seen.iter().filter(|(_, n)| **n == 1) {
+        next.entry(*a).or_default().push(*b);
+        next.entry(*b).or_default().push(*a);
+    }
+    let mut at = key(base);
+    let mut walk = vec![at];
+    while let Some(to) = next.get(&at).and_then(|n| n.iter().find(|k| !walk.contains(k) && on_side(k))) {
+        at = *to;
+        walk.push(at);
+    }
+    walk[1..].iter().map(|k| (uv[k].0.y, flat(uv[k].1).dot(across).abs())).collect()
 }
 
 fn leaf_width(p: &Piece) -> f32 {
@@ -845,6 +861,48 @@ mod tests {
     fn flat(pts: &[(f32, f32)], tris: &[[usize; 3]]) -> Piece {
         let at = |&(x, y): &(f32, f32)| Vec3::new(x, y * 0.02, 0.0);
         Piece { pts: pts.iter().map(at).collect(), uv: pts.iter().map(|p| Vec2::new(0.5, p.1)).collect(), tris: tris.iter().map(|t| t.map(|i| at(&pts[i]))).collect() }
+    }
+
+    /// Lobes that point forward, with many points on their edges, count once each.
+    #[test]
+    fn hooked_lobes_count_once() {
+        let half = |sign: f32| {
+            let mut v = vec![Vec2::new(sign * 0.05, 0.02)];
+            for z in [0.2, 0.4, 0.6] {
+                // Out along the lower edge to a tip that lies further up, and back under it.
+                v.extend((0..=8).map(|i| Vec2::new(sign * (0.05 + 0.03 * i as f32), z + 0.02 * i as f32)));
+                v.extend((0..=8).map(|i| Vec2::new(sign * (0.28 - 0.028 * i as f32), z + 0.17 - 0.01 * i as f32)));
+            }
+            v
+        };
+        let rib: Vec<Vec2> = (0..=10).map(|i| Vec2::new(0.0, i as f32 / 10.0)).collect();
+        let (mut pts, mut uv, mut tris) = (Vec::new(), Vec::new(), Vec::new());
+        let at = |q: Vec2| Vec3::new(q.x * 0.1, 0.0, q.y * 0.1);
+        for q in &rib {
+            pts.push(at(*q));
+            uv.push(Vec2::new(0.5, q.y));
+        }
+        for sign in [-1.0, 1.0] {
+            let edge = half(sign);
+            for q in &edge {
+                pts.push(at(*q));
+                uv.push(Vec2::new(0.5 + q.x, q.y));
+            }
+            // Every point of the edge is joined to the nearest point of the midrib.
+            let ring: Vec<Vec2> = [rib[0]].into_iter().chain(edge).chain([rib[10]]).collect();
+            let foot = |q: Vec2| ((q.y * 10.0).round() as usize).min(10);
+            let mut reached = 0;
+            for w in ring.windows(2) {
+                tris.push([at(w[0]), at(w[1]), at(rib[reached])]);
+                while reached < foot(w[1]) {
+                    tris.push([at(w[1]), at(rib[reached + 1]), at(rib[reached])]);
+                    reached += 1;
+                }
+            }
+        }
+        tris.retain(|t| t[0] != t[1] && t[1] != t[2] && t[0] != t[2]);
+        let leaf = Piece { pts, uv, tris };
+        assert_eq!(lobes(&leaf), 3.0);
     }
 
     #[test]

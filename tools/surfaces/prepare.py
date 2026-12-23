@@ -65,8 +65,9 @@ def cheapest_path(cost):
     return best[1]
 
 
-def bark(name, color, normal, height, metres):
-    """`metres` is the width of the scan in reality. Strips of it are laid side by side, each shifted up the trunk."""
+def bark(name, color, normal, height, metres, hue=1.0):
+    """`metres` is the width of the scan in reality. Strips of it are laid side by side, each shifted up the trunk.
+    `hue` is how much of its variation in colour, apart from light and dark, is kept."""
     ppm = SIZE
     src_w = Image.open(color).size
     w = round(metres * ppm)
@@ -111,7 +112,10 @@ def bark(name, color, normal, height, metres):
     wide = np.pad(small, 2, mode="wrap")
     broad = np.asarray(Image.fromarray(wide).resize((SIZE * 12 // 8,) * 2, Image.BICUBIC))[SIZE // 4:SIZE // 4 + SIZE, SIZE // 4:SIZE // 4 + SIZE]
     lin *= (small.mean() / np.maximum(broad, 1))[..., None] ** 0.7
-    save(display(lin), OUT / f"{name}_color.jpg", 86)
+    usual = lin.mean((0, 1))
+    grey = (lin / usual).mean(2, keepdims=True)
+    lin = usual * grey * np.maximum(lin / usual / np.maximum(grey, 1e-3), 1e-3) ** hue
+    save(display(np.clip(lin, 0, 1)), OUT / f"{name}_color.jpg", 86)
     save(out[1], OUT / f"{name}_normal.jpg", 86)
     save(out[2], OUT / f"{name}_height.jpg", 86)
     print(name, "average colour, linear:", lin.mean((0, 1)).round(3))
@@ -611,7 +615,7 @@ def store(name, color, normal, lines):
     (OUT / f"{name}.mesh").write_text("\n".join(lines) + "\n")
 
 
-def leaves(name, sheets, grid, detail=0.008):
+def leaves(name, sheets, grid, detail=0.0028):
     """`sheets` gives colour, cover and normals of pictures that hold one or more leaves, tips up."""
     color, normal, found = pack(sheets, grid)
     lines = ["# From tools/surfaces/prepare.py. leaf lobes width | v across along u v | t corners"]
@@ -687,7 +691,7 @@ def blades(name, color, cover, normal, keep, columns=8):
     store(name, display(np.clip(out, 0, 1)), rough, ["# From tools/surfaces/prepare.py. Columns of straightened blades; no outlines."])
 
 
-def strips(name, sheets, grid, under, rows=28):
+def strips(name, sheets, grid, under, rows=64):
     """Long narrow leaflets, as rows across a midrib. The last `under` of them show the lower side."""
     color, normal, found = pack(sheets, grid, stalk=0.05)
     lines = ["# From tools/surfaces/prepare.py. upper or under, then r along | across: left, midrib, right | u: left, midrib, right | v"]
@@ -719,7 +723,7 @@ def strips(name, sheets, grid, under, rows=28):
             pick |= {int(round(p[1] * n - 0.5)) for p in simplify(line, hi)}
         keep = []
         for i in sorted(pick):
-            if not keep or i - keep[-1] >= 4:
+            if not keep or i - keep[-1] >= 3:
                 keep.append(i)
         lines.append("under" if cell >= len(found) - under else "upper")
         for k, i in enumerate(keep):
@@ -775,7 +779,7 @@ def main():
         "grass_blades": lambda n: blades(n, *(scan(d, "Foliage001", m) for m in ("Color", "Opacity", "NormalGL")), keep=(1, 3, 0, 7)),
         "fly_agaric": lambda n: fly_agaric(n, Path(sys.argv[1]) / "fly_agaric"),
         "saguaro_skin": lambda n: skin(n, Path(sys.argv[1]) / "saguaro"),
-        "spruce_bark": lambda n: bark(n, *(scan(d, "Bark014", m) for m in ("Color", "NormalGL", "Displacement")), metres=1.0),
+        "spruce_bark": lambda n: bark(n, *(scan(d, "Bark006", m) for m in ("Color", "NormalGL", "Displacement")), metres=0.5, hue=0.4),
         "oak_leaves": lambda n: leaves(n, (l for sheet, cuts in OAK.items() for l in pressed(d / "sheets" / sheet, cuts)), (3, 2)),
         "fern_leaflets": lambda n: strips(n, chain(
             pressed(d / "sheets/KHD00053351.jpg", FERN_UPPER, paper=0.5),

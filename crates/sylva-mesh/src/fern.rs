@@ -24,6 +24,15 @@ struct Stage {
     sori: bool,
 }
 
+/// One growing point of a clump: where it stands (`off` in crown radii) and how much of the clump it carries.
+struct Head {
+    az: f32,
+    off: f32,
+    vigour: f32,
+    share: f32,
+    placed: usize,
+}
+
 /// Sizes that differ from plant to plant, relative to the usual ones; `wide` is a frond's width over its length.
 struct Part {
     /// Scanned leaflets: upper sides, then lower sides.
@@ -40,6 +49,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     let leaf = recipe.foliage.color_for_season(season);
     let brown = Vec3::from_array(recipe.bark.base_color);
     let length = recipe.growth.height * 1.02 * (0.35 + 0.65 * age);
+    // Longer fronds lean out further under their own weight.
+    let heavy = 1.6 * (recipe.growth.height - 1.07);
     let spring = season == Season::Spring;
     #[rustfmt::skip]
     let stages = [
@@ -60,7 +71,16 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         stalk: recipe.own("stipe_diameter", 0.0031) / 0.0031,
     };
     let crown = recipe.growth.trunk_radius * (0.5 + 0.5 * age);
-    let mut placed = 0usize;
+    // An old clump has several growing points close together, each with a whorl of its own. The first stands in the middle.
+    let points = 1 + ((rng.range(2.0, 6.0) * age).round() as usize).max(usize::from(age > 0.5));
+    let turn = rng.range(0.0, TAU);
+    let mut heads: Vec<Head> = (0..points)
+        .map(|i| {
+            let off = if i == 0 { rng.range(0.0, 0.3) } else { rng.range(0.7, 1.25) };
+            let az = turn + i as f32 * TAU / (points - 1).max(1) as f32 + rng.range(-0.5, 0.5);
+            Head { az, off, vigour: rng.range(0.94, 1.06), share: rng.range(0.4, 1.0), placed: rng.range_u32(0, 50) as usize }
+        })
+        .collect();
     let kinds = if draft { 1 } else { 4 };
     // The clump has seen more light from one side, and grew longer there.
     let sunny = rng.range(0.0, TAU);
@@ -72,14 +92,20 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     for s in &stages {
         let parts: Vec<_> = fronds.by_ref().take(kinds).map(|(stem, blade, spores)| plant.part(s.name, stem, blade, spores)).collect();
         for k in 0..(count * s.share).round() as usize {
-            let az = placed as f32 * GOLDEN + rng.range(-0.6, 0.6);
+            let mut pick = rng.next_f32() * heads.iter().map(|h| h.share).sum::<f32>();
+            let h = heads.iter().position(|h| { pick -= h.share; pick <= 0.0 }).unwrap_or(0);
+            let h = &mut heads[h];
+            h.placed += 1;
+            // Dead fronds lie wherever they fell.
+            let az = if s.wither > 0.9 { rng.range(0.0, TAU) } else { h.placed as f32 * GOLDEN + rng.range(-0.5, 0.5) };
+            // Toward the rest of the clump there is no room to lean, and outward there is more.
+            let crowded = -(az - h.az).cos() * h.off.min(1.0) * (1.0 - s.wither);
             // Young fronds rise from the middle of the crown, old ones from its edge.
-            let out = crown * ((0.25 + 0.75 * (1.0 - s.rise / 1.5)) * rng.range(0.8, 1.2)).min(0.92);
-            let at = Vec3::new(az.sin() * out, 0.028 - 0.012 * s.wither, az.cos() * out);
-            let turn = Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.17, 0.15) * (1.0 - 0.8 * s.wither)) * Quat::from_rotation_y(rng.range(-0.3, 0.3)) * Quat::from_rotation_z(rng.range(-0.30, 0.30));
-            let size = rng.range(s.size.0, s.size.1) * (1.0 + 0.09 * (az - sunny).cos()) * if rng.chance(0.14) { rng.range(0.62, 0.85) } else { 1.0 };
+            let out = crown * ((0.25 + 0.75 * (1.0 - s.rise / 1.5)) * rng.range(0.8, 1.2)).min(0.92) * 0.8;
+            let at = Vec3::new(h.az.sin(), 0.0, h.az.cos()) * (h.off * crown) + Vec3::new(az.sin() * out, 0.028 - 0.012 * s.wither, az.cos() * out);
+            let turn = Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.17, 0.15) * (1.0 - 0.8 * s.wither) - 0.24 * crowded + heavy * (1.0 - s.wither)) * Quat::from_rotation_y(rng.range(-0.3, 0.3)) * Quat::from_rotation_z(rng.range(-0.30, 0.30));
+            let size = h.vigour * rng.range(s.size.0, s.size.1) * (1.0 + 0.09 * (az - sunny).cos()) * if rng.chance(0.14) { rng.range(0.62, 0.85) } else { 1.0 };
             plant.place(parts[k % parts.len()], at, turn, size, rng.range(-0.5, 0.5), rng.range(0.0, TAU));
-            placed += 1;
         }
     }
     if spring {
@@ -92,8 +118,12 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             plant.place(part, at, Quat::from_rotation_y(az + rng.range(-0.5, 0.5)), rng.range(0.55, 1.1), 0.0, 0.0);
         }
     }
-    // The crown: a stub of rootstock wrapped in old stalk bases.
-    add_tube(&mut plant.body, &[Vec3::Y * -0.05, Vec3::ZERO, Vec3::Y * 0.028, Vec3::Y * 0.044, Vec3::Y * 0.056], &[crown * 0.7, crown * 1.05, crown * 0.96, crown * 0.55, crown * 0.12], brown * 0.5, brown * 0.8, 14, 0, true);
+    // Under each point a stub of rootstock wrapped in old stalk bases.
+    for h in &heads {
+        let foot = Vec3::new(h.az.sin(), 0.0, h.az.cos()) * (h.off * crown);
+        let rows = [(-0.05, 0.6), (0.0, 0.9), (0.028, 0.82), (0.044, 0.47), (0.056, 0.10)];
+        add_tube(&mut plant.body, &rows.map(|r| foot + Vec3::Y * r.0), &rows.map(|r| crown * r.1), brown * 0.5, brown * 0.8, 14, 0, true);
+    }
     plant.finish(crown)
 }
 

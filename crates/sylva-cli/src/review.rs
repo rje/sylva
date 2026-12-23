@@ -125,9 +125,11 @@ fn plant_fault(a: &mut GeneratedAsset, kind: &str) -> &'static str {
     let height = hi.y - lo.y;
     match kind {
         "floating" => {
-            // Some of the crown's top is lifted clear of the rest.
-            let org = &mut a.graph.organs.position;
-            org.iter_mut().filter(|p| p.y > lo.y + height * 0.86).for_each(|p| p.y += height * 0.09);
+            // The top of the crown is lifted clear of the rest, wood and all, so that nothing holds it.
+            let (from, by) = (lo.y + height * 0.84, height * 0.10);
+            cut(&mut a.skeleton_mesh, |p| (p.y - from).abs() < height * 0.012);
+            a.skeleton_mesh.positions.iter_mut().filter(|p| p.y > from).for_each(|p| p.y += by);
+            a.graph.organs.position.iter_mut().filter(|p| p.y > from).for_each(|p| p.y += by);
             "plant"
         }
         "torn" => {

@@ -36,9 +36,9 @@ roughness = 0.36                  # PBR roughness [0.2..1.0]
 
 # Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
 [individuals]
-height = [0.99, 1.19]
+height = [0.95, 1.18]
 frond_count = [78, 98]
 frond_width = [0.13, 0.22]
-pinna_width = [0.0083, 0.0097]
-auricle_length = [0.0031, 0.0038]
-stipe_diameter = [0.0032, 0.0039]
+pinna_width = [0.0086, 0.0097]
+auricle_length = [0.0029, 0.0035]
+stipe_diameter = [0.0034, 0.0039]

@@ -950,7 +950,7 @@ fn level_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize
     // Large pictures are drawn in tiles, so that each stays small.
     let n = px.div_ceil(1200);
     let (side, part) = (px / n, r / n as f32);
-    (0..views.len() * n * n)
+    ((0..views.len() * n * n)
         .into_par_iter()
         .map(|i| {
             let fwd = views[i / (n * n)].normalize();
@@ -960,9 +960,11 @@ fn level_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize
             let mut gb = GBuffer::new(side, side, 1, OrthoView { center, right, up, fwd, half: Vec2::splat(part) });
             gb.draw(&bark, None, Mat4::IDENTITY, Vec3::ONE, &solid);
             gb.draw(&fol, None, Mat4::IDENTITY, Vec3::ONE, &cut);
-            gb.px.iter().filter(|s| s.z.is_finite() && (!cards || s.foliage > 0.5)).count() as f32 / (side * side * n * n) as f32
+            gb.px.iter().filter(|s| s.z.is_finite() && (!cards || s.foliage > 0.5)).count()
         })
-        .sum::<f32>()
+        // Whole numbers: a sum of fractions would depend on which thread is done first.
+        .sum::<usize>() as f32
+        / (side * side * n * n) as f32)
         .max(1e-6)
 }
 

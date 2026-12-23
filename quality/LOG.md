@@ -293,3 +293,13 @@ Full gate 6, bad of 85, before -> after (LOD0 1 2 3 impostor), 17 of 30 rows pas
 - oak 0 2 5 8 0 -> 0 1 0 2 0; grass 0 0 0 0 0 -> same; fern 0 0 0 0 2 -> 0 0 0 0 1; fly agaric 0 0 0 0 1 -> 0 0 0 0 0
 - worse: spruce 3 4 0 15 9 -> 6 3 1 17 13; saguaro 12 15 31 45 36 -> 14 21 48 50 37 (its skin and spines changed too; worst views are brightness and colour)
 - bake time: oak 9.8 -> 11.1 s, saguaro 3.2 -> 4.2 s
+
+**Close-up faults of the third review: oak, fern, spruce.**
+- Oak leaves were traced with about 60 points, which cut the lobes into facets; now 74 to 128. Fern leaflets went from about 28 rows to 55 to 65, so their teeth show.
+- Spruce bark: the old scan was streaked lengthwise. Bark006 has small rounded grey scales, as in the reference photos.
+- The fern was one perfect whorl. A clump now has several growing points, crowded fronds stand steeper, long ones lean out, and dead ones lie anywhere.
+- Repeatability: `bench` showed detail levels that differed from run to run, since the new coverage match added fractions in thread order. It counts whole pixels now; all six repeat.
+- Gate 4 clean on the three; gate 5 oak 98, spruce 100, fern 96 of 100.
+- The "floating" control of the defect review lifted the leaves of a crown's top but not its wood, so nothing floated and all three reviewers missed it. Wood goes with it now.
+- Gate 6, bad of 85: oak 0 2 0 1 0, fern 0 0 0 0 1, spruce 4 3 0 17 14.
+- Decided by the user, 23 December 2026: wear and damage is deferred. M2 closes with what fails written down, then M3.
