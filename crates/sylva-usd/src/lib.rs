@@ -554,49 +554,8 @@ fn build_manifest_json(
             lod_tris.insert("Impostor".into(), serde_json::json!(lods.impostor_mesh.triangle_count()));
         }
     }
-    // Reconcile manifest bounds with actual meshed geometry bounds (matching impostor_meta.json!)
-    let mut bmin = glam::Vec3::splat(f32::INFINITY);
-    let mut bmax = glam::Vec3::splat(f32::NEG_INFINITY);
-    for &p in &asset.skeleton_mesh.positions {
-        if p.is_finite() {
-            bmin = bmin.min(p);
-            bmax = bmax.max(p);
-        }
-    }
-    let org_b = &asset.graph.organs;
-    for oi in 0..org_b.len() {
-        let pid = org_b.proto_id[oi].0 as usize;
-        let Some(proto) = asset.prototypes.get(pid) else { continue };
-        let xf = org_b.matrix(oi);
-        for sub in [&proto.foliage, &proto.accent] {
-            let step_v = (sub.positions.len() / 16).max(1);
-            for vi in (0..sub.positions.len()).step_by(step_v) {
-                let p = xf.transform_point3(sub.positions[vi]);
-                if p.is_finite() {
-                    bmin = bmin.min(p);
-                    bmax = bmax.max(p);
-                }
-            }
-        }
-    }
-    if !bmin.x.is_finite() {
-        bmin = asset.graph.bounds_min;
-        bmax = asset.graph.bounds_max;
-    } else {
-        bmin.y = bmin.y.max(-0.08);
-    }
-    let (height_m, bmin_y, bmax_y) = if maps.atlas {
-        if let Some(lods) = &asset.lods {
-            let im = &lods.impostor_meta;
-            (im.height_m, im.bounds_min_y_m, im.bounds_min_y_m + im.height_m)
-        } else {
-            ((bmax.y - bmin.y).max(0.0), bmin.y, bmax.y)
-        }
-    } else {
-        ((bmax.y - bmin.y).max(0.0), bmin.y, bmax.y)
-    };
-    bmin.y = bmin_y;
-    bmax.y = bmax_y;
+    let (bmin, bmax) = asset.drawn_bounds();
+    let height_m = bmax.y - bmin.y;
     let crown_radius_m = ((bmax.x - bmin.x).max(bmax.z - bmin.z) * 0.5).max(0.0);
     let impostor_recommended = sylva_core::impostor_recommended(recipe, height_m);
     let tgt_str = target.as_str();

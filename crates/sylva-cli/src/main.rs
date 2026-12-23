@@ -1,5 +1,6 @@
 //! Sylva headless CLI: `build`, `render`, `bench`, `list-species`.
 
+mod reference;
 mod review;
 mod yardstick;
 
@@ -48,6 +49,9 @@ enum Cmd {
         /// Also write glTF: `<id>.gltf` with levels of detail and `<id>_full.gltf` with every twig placed.
         #[arg(long)]
         gltf: bool,
+        /// Also write pictures with their camera and light, for `engines/*` import tests.
+        #[arg(long)]
+        reference: bool,
         /// Skip baking/exporting 8x8 hemi-octahedral impostor atlases and metadata (saves ~20-25 MB for understory/deadwood).
         #[arg(long)]
         no_impostor: bool,
@@ -390,7 +394,7 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Build { species, seed, age, season, target, tex_res, usdz, gltf, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
+        Cmd::Build { species, seed, age, season, target, tex_res, usdz, gltf, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
             if !(128..=8192).contains(&tex_res) || !tex_res.is_power_of_two() {
                 anyhow::bail!("--tex-res must be a power of two in 128..=8192 (got {tex_res})");
             }
@@ -476,6 +480,9 @@ fn main() -> Result<()> {
                 usd_ms,
                 rep.bytes_total as f32 / 1_048_576.0
             );
+            if reference {
+                reference::write(&asset, &out_dir)?;
+            }
             if check {
                 let bin = if std::path::Path::new("/usr/bin/usdchecker").exists() {
                     "/usr/bin/usdchecker"

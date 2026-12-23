@@ -129,3 +129,7 @@ Faults of the artist's models counted as proof of the artist. And no pair shows 
 The view from below stands inside a fern. The camera left out everything nearer than 44 mm, so a frond that passes close looked cut off, and all three
 reviewers of the fourth batch reported it as torn. With depth stored reversed in 32-bit floats, 5 mm costs no precision. Same plant, same place: the frond runs on.
 A fresh second reviewer judged the report not real (`quality/reviews/639c915/second_look.json`), so gate 9 passes on that batch. Nothing was changed in the mesh.
+
+## Preview renderer: the standard glTF material
+The old highlight and leaf light could not be reproduced by any engine, so pictures judged here were not what a game shows. The new material is the one Blender, Bevy
+and MAGE use. Every check that looks at pictures (6, 7, 8, 9, 20) sees plants a little shinier and leaves darker against the light. Limits unchanged. Gate 6 before and after: see `LOG.md`.

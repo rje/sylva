@@ -2,7 +2,7 @@
 
 use crate::impostor::cell_frame;
 use crate::raster::{plant_visibility, BakeMaterial, GBuffer, OrthoView};
-use glam::{Mat4, Vec2, Vec3};
+use glam::{Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
 use sylva_core::{CrownField, GeneratedAsset};
@@ -58,34 +58,42 @@ impl Sent {
     }
 }
 
-/// What `shade` in the runtime shader sends towards `view`.
-pub(crate) fn shade(s: &Lit, view: Vec3, sun: Vec3) -> Sent {
-    let sun_col = Vec3::new(1.0, 0.93, 0.80) * 2.8;
-    let sky = Vec3::new(0.21, 0.29, 0.42);
-    let leaf = s.foliage > 0.5;
-    let agree = s.normal.length().min(1.0);
-    let dir = s.normal / s.normal.length().max(1e-4);
-    let direct_ao = if leaf { 0.70 + 0.30 * s.ao } else { 0.24 + 0.76 * s.ao };
-    let hemi = Vec3::new(0.09, 0.09, 0.07).lerp(sky, s.normal.y * 0.5 + 0.5) * s.ao * s.sky;
-    let reflected = s.albedo * (hemi + sun_col * mean_sun(s.normal, sun) * s.sun * 0.92 * direct_ao);
+/// The sky as a matte surface facing `y` sees it.
+fn sky_light(y: f32) -> Vec3 {
+    Vec3::new(0.09, 0.09, 0.07).lerp(Vec3::new(0.21, 0.29, 0.42), y * 0.5 + 0.5)
+}
 
-    let ndotv = dir.dot(view).max(0.0);
-    let rim = 1.0 - ndotv;
-    let spec_pow = 96.0 + (5.0 - 96.0) * s.rough * s.rough;
-    let fresnel = 0.03 + 0.97 * rim.powi(5);
-    let tight = spec_pow * agree / (agree + spec_pow * (1.0 - agree) + 1e-4);
-    let spec = dir.dot((sun + view).normalize()).max(0.0).powf(tight) * (1.0 + tight) / (1.0 + spec_pow) * (0.26 + 0.46 * fresnel) * (1.0 - s.rough * 0.78);
-    let spec_weight = if leaf { 0.24 + (0.06 - 0.24) * ((s.rough - 0.24) / 0.45).clamp(0.0, 1.0) } else { 0.30 };
-    let sheen = if leaf { rim.powi(3) * 0.06 } else { 0.0 };
-    let shine = sun_col * (spec * s.sun * spec_weight * direct_ao) + sky * (sheen * s.ao * s.sky);
+/// What `shade` in the runtime shader sends towards `view`: the metallic-roughness material of glTF, with leaves that pass light.
+pub(crate) fn shade(s: &Lit, view: Vec3, to_sun: Vec3) -> Sent {
+    let sun = Vec3::new(1.0, 0.93, 0.80) * (2.8 * 0.92 * s.sun);
+    let open = s.ao * s.sky;
+    let n = s.normal;
+    let agree = n.length().min(1.0);
+    let dir = n / n.length().max(1e-4);
+    // Where a texel stands for surfaces facing every way, its mean direction says nothing about the angle they are seen at.
+    let nv = 0.5 + (dir.dot(view).abs().max(1e-3) - 0.5) * agree;
 
-    let mut through = Vec3::ZERO;
-    if leaf {
-        let back = view.dot(-sun + s.normal * 0.28).clamp(0.0, 1.0).powf(2.8);
-        let wrap = (-s.normal.dot(sun) * 0.45 + 0.45).max(0.0);
-        through = s.albedo * Vec3::new(1.9, 2.0, 0.9) * sun_col * ((back * 0.80 + wrap * 0.16) * s.sss * (0.12 + 0.88 * s.sun) * (0.5 + 0.5 * s.sky));
-    }
-    Sent { reflected, through, shine }
+    let a2 = (s.rough.max(0.05).powi(4) + 2.0 * (1.0 - agree) / agree.max(0.05)).min(1.0);
+    let h = (to_sun + view).normalize();
+    let (nl, nh) = (dir.dot(to_sun).max(0.0), dir.dot(h).max(0.0));
+    let lobe = nh * nh * (a2 - 1.0) + 1.0;
+    let vis = 0.5 / (nl * (nv * nv * (1.0 - a2) + a2).sqrt() + nv * (nl * nl * (1.0 - a2) + a2).sqrt()).max(1e-4);
+    let fresnel = 0.04 + 0.96 * (1.0 - view.dot(h).max(0.0)).powi(5);
+    let glint = sun * (a2 / (lobe * lobe) * vis * fresnel * nl);
+
+    let r = Vec4::new(1.0, 0.0425, 1.04, -0.04) + Vec4::new(-1.0, -0.0275, -0.572, 0.022) * s.rough;
+    let a004 = (r.x * r.x).min((-9.28 * nv).exp2()) * r.x + r.y;
+    let skin = 0.04 * (-1.04 * a004 + r.z) + 1.04 * a004 + r.w;
+    let mirrored = (2.0 * dir.dot(view) * dir - view).y * (1.5 - 0.5 * s.rough) * agree;
+    let gloss = sky_light(mirrored).max(Vec3::ZERO) * (skin * open);
+
+    let reflected = s.albedo * (1.0 - skin) * (sky_light(n.y) * open + sun * mean_sun(n, to_sun));
+    let through = if s.foliage > 0.5 {
+        s.albedo * sylva_core::LEAF_THROUGH * s.sss * (sky_light(-n.y) * open + sun * mean_sun(-n, to_sun))
+    } else {
+        Vec3::ZERO
+    };
+    Sent { reflected, through, shine: glint + gloss }
 }
 
 /// How much more a surface must reflect, and how much more it must let through relative to that, to match `want` in every
@@ -110,6 +118,16 @@ pub(crate) fn solve_light(want: &[f32], got: &[Vec3], through_range: (f32, f32))
         1.0f32.clamp(through_range.0, through_range.1)
     };
     (((p + through * q) / (a + 2.0 * through * b + through * through * c).max(1e-9)), through)
+}
+
+/// How many times more light leaves can pass before their masks, stored up to 1, run out. `masks` are those of the leaves.
+pub(crate) fn headroom(masks: impl Iterator<Item = f32>) -> f32 {
+    let mut m: Vec<f32> = masks.filter(|m| *m > 0.05).collect();
+    if m.is_empty() {
+        return 1.0;
+    }
+    let k = m.len() * 9 / 10;
+    1.0 / m.select_nth_unstable_by(k, f32::total_cmp).1.min(1.0)
 }
 
 /// The tint that, with `through` times the transmission, brings `got` to `want` in every colour channel.

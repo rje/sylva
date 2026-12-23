@@ -890,6 +890,8 @@ fn match_brightness(asset: &GeneratedAsset, subjects: &[Subject], src: &SourceTe
     let card = BakeMaterial {
         albedo: Some(&ta), normal: Some(&tn), orm: Some(&to), sss: Some(&ts), alpha_cut: CARD_ALPHA_CUTOFF, tint_ref: Vec3::ONE, ..leaf
     };
+    let masks = atlas.sss.data.as_chunks::<4>().0.iter().zip(atlas.albedo.data.as_chunks::<4>().0).filter(|(_, a)| a[3] >= 128);
+    let most = crate::light::headroom(masks.map(|(m, _)| m[0] as f32 / 255.0)).clamp(0.6, 1.8);
     let gain: Vec<[(f32, f32); 3]> = (0..subjects.len())
         .into_par_iter()
         .map(|pi| {
@@ -914,7 +916,7 @@ fn match_brightness(asset: &GeneratedAsset, subjects: &[Subject], src: &SourceTe
                 let deep = 0.04 * (s.parts.len() as f32).ln();
                 let want = truth.map(|t| t.element_sum() * ([1.0, 0.98, 0.95][si] + deep));
                 // Single twigs already agree from both sides.
-                let range = if s.parts.len() > 1 { (0.6, 1.8) } else { (1.0, 1.0) };
+                let range = if s.parts.len() > 1 { (0.6, most) } else { (1.0, 1.0) };
                 let (k, through) = solve_light(&want, &got, range);
                 (k.clamp(0.35, 1.45), through)
             })

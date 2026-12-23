@@ -24,7 +24,7 @@ const INDICES: u32 = 34963;
 /// Writes both files into `dir` and returns their paths. The PNGs named in them must already be in `dir/textures`.
 pub fn export(asset: &GeneratedAsset, collision: &[Capsule], dir: &Path) -> Result<Vec<PathBuf>> {
     let tex = dir.join("textures");
-    let sss = |name: &str, img: &ImageBuf| mask_to_alpha(img).write_png(&tex.join(name)).map_err(|e| anyhow::anyhow!("{name}: {e}"));
+    let sss = |name: &str, img: &ImageBuf, color: &ImageBuf| transmission(img, color).write_png(&tex.join(name)).map_err(|e| anyhow::anyhow!("{name}: {e}"));
     let mut out = Vec::new();
     let gains = SURFACES.map(|s| gain(asset, s));
     for (s, g) in SURFACES.into_iter().zip(&gains) {
@@ -34,10 +34,10 @@ pub fn export(asset: &GeneratedAsset, collision: &[Capsule], dir: &Path) -> Resu
         }
     }
     if asset.prototypes.iter().any(|p| !p.foliage.is_empty()) {
-        sss("leaf_transmission.png", &asset.textures.leaf_sss)?;
+        sss("leaf_transmission.png", &asset.textures.leaf_sss, &asset.textures.leaf_albedo)?;
     }
-    if let Some(card) = asset.lods.as_ref().and_then(|l| l.lod_card_sss.as_ref()) {
-        sss("lod_card_transmission.png", card)?;
+    if let Some((mask, color)) = asset.lods.as_ref().and_then(|l| l.lod_card_sss.as_ref().zip(l.lod_card_albedo.as_ref())) {
+        sss("lod_card_transmission.png", mask, color)?;
     }
     if asset.lods.as_ref().is_some_and(|l| !l.levels.is_empty()) {
         out.extend(levels(asset, collision, gains).write(dir, &asset.species_id)?);
@@ -131,11 +131,18 @@ fn brighten(img: &ImageBuf, gain: Vec3) -> ImageBuf {
     out
 }
 
-/// glTF reads how much light passes through a leaf from the alpha channel.
-fn mask_to_alpha(img: &ImageBuf) -> ImageBuf {
-    let mut out = img.clone();
-    for p in out.data.as_chunks_mut::<4>().0 {
-        *p = [255, 255, 255, p[0]];
+/// Share of a leaf's surface that glTF treats as passing light. The rest reflects. It is kept low, since that share is taken from
+/// what the leaf reflects, and viewers without the extension must still show the leaf at its right brightness.
+const PASSING: f32 = 0.2;
+
+/// Colour of the passing light, with the mask in the alpha channel, where glTF looks for it.
+fn transmission(mask: &ImageBuf, color: &ImageBuf) -> ImageBuf {
+    let mut out = brighten(color, sylva_core::LEAF_THROUGH / PASSING);
+    for y in 0..out.height {
+        for x in 0..out.width {
+            let from = ((y * mask.height / out.height * mask.width + x * mask.width / out.width) * 4) as usize;
+            out.data[((y * out.width + x) * 4 + 3) as usize] = mask.data[from];
+        }
     }
     out
 }
@@ -332,12 +339,13 @@ impl<'a> Doc<'a> {
         let has_mask = !card || self.asset.lods.as_ref().is_some_and(|l| l.lod_card_sss.is_some());
         if mat == 1 && has_mask {
             let mask = self.texture(&format!("{set}_transmission.png"));
-            let tint = self.asset.leaf_sss_tint.clamp(Vec3::ZERO, Vec3::ONE).to_array();
             m["extensions"] = json!({ "KHR_materials_diffuse_transmission": {
-                "diffuseTransmissionFactor": 1.0,
+                "diffuseTransmissionFactor": PASSING,
                 "diffuseTransmissionTexture": { "index": mask },
-                "diffuseTransmissionColorFactor": tint,
+                "diffuseTransmissionColorTexture": { "index": mask },
             } });
+            // For importers that set up their own leaf material: light passed, as a multiple of the base colour.
+            m["extras"] = json!({ "sylva_leaf_through": sylva_core::LEAF_THROUGH.to_array() });
             if !self.used.contains(&"KHR_materials_diffuse_transmission") {
                 self.used.push("KHR_materials_diffuse_transmission");
             }

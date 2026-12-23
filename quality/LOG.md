@@ -315,3 +315,16 @@ Full gate 6, bad of 85, before -> after (LOD0 1 2 3 impostor), 17 of 30 rows pas
 `EXT_mesh_gpu_instancing`). `tools/gltf/validate.mjs` runs the Khronos validator: 0 errors and 0 warnings on all twelve files of the six exemplars.
 - The manifest and both files list collision capsules for wood of 4 cm radius and up: oak 173, spruce 8, saguaro 2, fern, grass and fly agaric none.
 - Not in yet: impostors, KTX2, the wind layers of step 6, and MAGE's three wishes (`FEEDBACK.md`).
+
+**The preview now uses glTF's standard material; Blender import checked.** `engines/blender/check_import.py` loads the glTF, sets up the same camera, sun and sky, and
+compares pictures (`sylva build <species> --gltf --reference`). First run: height and outline right, coverage within 3 % (spruce levels 9 to 12 % over), but leaves against
+the light at 40 to 70 % and dark needles 30 % too bright. Both were our preview: a home-made highlight with hardly any sky in it, and light through leaves that
+followed the viewer. No engine draws that. Shader and baker (`light.rs`) now share GGX, sky reflection and plain light through the blade.
+- Fly agaric passes, both files. Fern passes in full. Brightness of the rest is 0.69 to 1.39 of ours (limit 0.85 to 1.15). Split by light: under the sky alone
+  Blender shows 41 % (spruce in full) to 86 % of our brightness, since ours knows too little shade between branches, ribs and gills; the sun is too weak on grass and spines.
+- The manifest's height was up to 3 % off: it sampled some points and cut off what lies deeper than 8 cm. Now exact.
+- The solver for light through cards could ask for more than an 8-bit mask holds, and was not told. Now it knows the ceiling. Quick check, bad of 30, before -> after:
+  spruce 0 2 8 8 4 -> 0 0 0 3 9, oak 0 0 0 0 4 -> 0 0 0 0 2, fern 0 0 0 0 3 -> 0 0 0 0 2.
+- Full gate 6 with the new material but before that last fix, bad of 85: oak 0 1 1 1 7, spruce 4 7 17 22 12, saguaro 5 12 32 46 42, fern 0 0 0 0 9, grass 1 0 0 1 1, fly agaric 0 0 0 0 1.
+  Worse than on 639c915: impostors, above all oak 0 -> 7 and fern 1 -> 9. Better: saguaro 14 21 48 50 37 before.
+- 34-species run on 639c915: gate 3 PASS, 1019 files identical in 3 processes; gate 4 clean on 16 of 34, six of six exemplars.

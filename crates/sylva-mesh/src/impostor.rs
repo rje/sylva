@@ -396,6 +396,7 @@ fn light_gain(want: &[Vec3], tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec
         .collect();
     let bright: Vec<f32> = want.iter().map(|w| light::luma(*w)).collect();
     // The runtime blends the points three views hit. In loose foliage that is no real surface, so its depth says nothing.
+    let most = light::headroom(small.iter().flatten().flatten().map(|p| p.sss * p.foliage)).min(1.8);
     let shares: &[f32] = if crown.is_some() { &[0.0] } else { &[0.0, 0.5, 1.0] };
     shares
         .iter()
@@ -410,7 +411,7 @@ fn light_gain(want: &[Vec3], tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec
                 })
                 .collect();
             let lumas: Vec<Vec3> = got.iter().map(light::Sent::lumas).collect();
-            let (k, through) = light::solve_light(&bright, &lumas, (0.6, 1.8));
+            let (k, through) = light::solve_light(&bright, &lumas, (0.6, most));
             let miss: f32 = bright.iter().zip(&lumas).map(|(w, g)| ((k * (g.x + through * g.y) + g.z) / w.max(1e-5) - 1.0).powi(2)).sum();
             (miss, light::solve_tint(want, &got, through).clamp(Vec3::splat(0.5), Vec3::splat(1.6)), through, share)
         })

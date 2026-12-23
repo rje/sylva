@@ -302,13 +302,15 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
                     })
                     .collect()
         };
+        let masks = atlas.sss.data.as_chunks::<4>().0.iter().zip(atlas.albedo.data.as_chunks::<4>().0).filter(|(_, a)| a[3] >= 128);
+        let most = crate::light::headroom(masks.map(|(m, _)| m[0] as f32 / 255.0));
         let (off, flat, through, sent) = FLATNESS
             .iter()
             .map(|&flat| {
                 let sent = light(flat, &parts);
                 // All levels share one texture, so they share one transmission.
                 let leafy = sent.iter().flatten().any(|g| g.through.y > 1e-6);
-                let through = if leafy { (0..=26).map(|i| 0.3 + 0.05 * i as f32).min_by(|a, b| miss(&sent, *a).total_cmp(&miss(&sent, *b))).unwrap() } else { 1.0 };
+                let through = if leafy { (0..=26).map(|i| 0.3 + 0.05 * i as f32).filter(|t| *t <= most.max(0.3)).min_by(|a, b| miss(&sent, *a).total_cmp(&miss(&sent, *b))).unwrap() } else { 1.0 };
                 (miss(&sent, through), flat, through, sent)
             })
             .min_by(|a, b| a.0.total_cmp(&b.0))

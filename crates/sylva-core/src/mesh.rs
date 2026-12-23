@@ -229,6 +229,10 @@ pub struct LodLevel {
     pub mesh: MeshData,
 }
 
+/// Light a leaf passes, as a multiple of what it reflects, for red, green and blue. Green leaves pass about as much as they reflect, and
+/// little blue. The renderer, the baker and the exporters share it.
+pub const LEAF_THROUGH: Vec3 = Vec3::new(0.8, 1.0, 0.4);
+
 /// What a surface's point colours are measured against. Very dark references are lifted, or the ratio would explode.
 pub fn tint_reference(base: Vec3) -> Vec3 {
     base.max(Vec3::splat(0.025))
@@ -416,6 +420,40 @@ pub struct GeneratedAsset {
 }
 
 impl GeneratedAsset {
+    /// The exact box around the plant at full detail, everything it is made of included.
+    pub fn drawn_bounds(&self) -> (Vec3, Vec3) {
+        let (mut lo, mut hi) = (Vec3::INFINITY, Vec3::NEG_INFINITY);
+        self.skeleton_mesh.recompute_bounds_expand(&mut lo, &mut hi);
+        let org = &self.graph.organs;
+        let parts: Vec<Vec<(&MeshData, [Vec3; 8])>> = self
+            .prototypes
+            .iter()
+            .map(|p| {
+                let used = [&p.wood, &p.foliage, &p.accent].into_iter().filter(|m| !m.positions.is_empty());
+                used.map(|m| {
+                    let (a, b) = m.bounds();
+                    (m, std::array::from_fn(|i| Vec3::new([a.x, b.x][i & 1], [a.y, b.y][i >> 1 & 1], [a.z, b.z][i >> 2])))
+                })
+                .collect()
+            })
+            .collect();
+        for i in 0..org.len() {
+            let Some(parts) = parts.get(org.proto_id[i].0 as usize) else { continue };
+            let m = org.matrix(i);
+            for (mesh, corners) in parts {
+                // Only a twig whose own box sticks out can move the bounds.
+                if corners.iter().map(|c| m.transform_point3(*c)).all(|c| c.cmpge(lo).all() && c.cmple(hi).all()) {
+                    continue;
+                }
+                for p in &mesh.positions {
+                    let p = m.transform_point3(*p);
+                    (lo, hi) = (lo.min(p), hi.max(p));
+                }
+            }
+        }
+        if lo.is_finite() { (lo, hi) } else { (Vec3::ZERO, Vec3::ZERO) }
+    }
+
     pub fn organs(&self) -> &OrganInstanceTable {
         &self.graph.organs
     }

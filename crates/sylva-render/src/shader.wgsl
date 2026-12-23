@@ -353,37 +353,48 @@ fn mean_sun(n: vec3<f32>, l: vec3<f32>) -> f32 {
     return select(mix(0.25, hemi, 2.0 * c), mix(hemi, max(x, 0.0), 2.0 * c - 1.0), c > 0.5);
 }
 
-// kind: 0 = bark, 1 = foliage, 2 = accent, 3 = ground
+const SKY_UP = vec3<f32>(0.21, 0.29, 0.42);
+const SKY_DOWN = vec3<f32>(0.09, 0.09, 0.07);
+/// Light a leaf passes, against what it reflects.
+const LEAF_THROUGH = vec3<f32>(0.8, 1.0, 0.4);
+
+/// The sky as a matte surface facing `y` sees it.
+fn sky_light(y: f32) -> vec3<f32> {
+    return mix(SKY_DOWN, SKY_UP, y * 0.5 + 0.5);
+}
+
+// The metallic-roughness material of glTF, as Bevy, Blender and other engines draw it: matte below, a clear skin with 4% reflection
+// above, and leaves that also pass light. Nothing here may be prettier than that, or the plant looks different in the game.
+// `sylva-mesh/src/light.rs` holds the same on the CPU. kind: 0 = bark, 1 = foliage, 2 = accent, 3 = ground
 fn shade(albedo: vec3<f32>, n: vec3<f32>, v: vec3<f32>, ao: f32, sky_vis: f32, rough: f32, sss_mask: f32, shadow: f32, kind: i32) -> vec3<f32> {
     let l = normalize(g.sun_dir.xyz);
-    let ndotl = mean_sun(n, l);
+    let sun = vec3<f32>(1.0, 0.93, 0.80) * g.sun_dir.w * 0.92 * shadow;
+    let open = ao * sky_vis;
     let agree = min(length(n), 1.0);
     let dir = n / max(length(n), 1e-4);
-    let sun_col = vec3<f32>(1.0, 0.93, 0.80) * g.sun_dir.w;
-    let sky_amb = vec3<f32>(0.21, 0.29, 0.42);
-    let gnd_amb = vec3<f32>(0.09, 0.09, 0.07);
-    let hemi = mix(gnd_amb, sky_amb, n.y * 0.5 + 0.5) * sky_vis * ao;
+    // Where a texel stands for surfaces facing every way, its mean direction says nothing about the angle they are seen at.
+    let nv = mix(0.5, max(abs(dot(dir, v)), 1e-3), agree);
 
+    // Surfaces that disagree under one pixel spread a sharp highlight into a wide, faint one (Toksvig).
+    let a2 = min(pow(max(rough, 0.05), 4.0) + 2.0 * (1.0 - agree) / max(agree, 0.05), 1.0);
     let h = normalize(l + v);
-    let ndotv = max(dot(dir, v), 0.0);
-    let spec_pow = mix(96.0, 5.0, rough * rough);
-    let fresnel = 0.03 + 0.97 * pow(1.0 - ndotv, 5.0);
-    // Toksvig: surfaces that disagree spread one sharp highlight into a wide, faint one.
-    let tight = spec_pow * agree / (agree + spec_pow * (1.0 - agree) + 1e-4);
-    let spec = pow(max(dot(dir, h), 0.0), tight) * (1.0 + tight) / (1.0 + spec_pow) * (0.26 + 0.46 * fresnel) * (1.0 - rough * 0.78);
-    let is_fol = kind == 1;
-    let sheen = select(0.0, pow(1.0 - ndotv, 3.0) * 0.06, is_fol || kind == 2);
-    let spec_weight = select(0.30, mix(0.24, 0.06, clamp((rough - 0.24) / 0.45, 0.0, 1.0)), is_fol);
-    let direct_ao = select(0.70 + 0.30 * ao, 0.24 + 0.76 * ao, kind == 0);
-    var lit = albedo * (hemi + sun_col * ndotl * shadow * 0.92 * direct_ao)
-        + sun_col * spec * shadow * spec_weight * direct_ao
-        + sky_amb * sheen * ao * sky_vis;
-    if is_fol {
-        // Light through the blade carries the blade's own colour.
-        let through = albedo * vec3<f32>(1.9, 2.0, 0.9);
-        let back = pow(clamp(dot(v, -l + n * 0.28), 0.0, 1.0), 2.8);
-        let wrap = max(dot(-n, l) * 0.45 + 0.45, 0.0);
-        lit += through * sun_col * (back * 0.80 + wrap * 0.16) * sss_mask * (0.12 + 0.88 * shadow) * (0.5 + 0.5 * sky_vis);
+    let nl = max(dot(dir, l), 0.0);
+    let nh = max(dot(dir, h), 0.0);
+    let lobe = nh * nh * (a2 - 1.0) + 1.0;
+    let vis = 0.5 / max(nl * sqrt(nv * nv * (1.0 - a2) + a2) + nv * sqrt(nl * nl * (1.0 - a2) + a2), 1e-4);
+    let fresnel = 0.04 + 0.96 * pow(1.0 - max(dot(v, h), 0.0), 5.0);
+    let glint = sun * (a2 / (lobe * lobe) * vis * fresnel * nl);
+
+    // Share of the sky a surface reflects at this angle and roughness (Karis, "Physically Based Shading on Mobile").
+    let r = rough * vec4<f32>(-1.0, -0.0275, -0.572, 0.022) + vec4<f32>(1.0, 0.0425, 1.04, -0.04);
+    let a004 = min(r.x * r.x, exp2(-9.28 * nv)) * r.x + r.y;
+    let skin = 0.04 * (-1.04 * a004 + r.z) + 1.04 * a004 + r.w;
+    let mirrored = reflect(-v, dir).y * mix(1.5, 1.0, rough) * agree;
+    let gloss = max(sky_light(mirrored), vec3<f32>(0.0)) * skin * open;
+
+    var lit = albedo * (1.0 - skin) * (sky_light(n.y) * open + sun * mean_sun(n, l)) + glint + gloss;
+    if kind == 1 {
+        lit += albedo * LEAF_THROUGH * sss_mask * (sky_light(-n.y) * open + sun * mean_sun(-n, l));
     }
     return lit;
 }
