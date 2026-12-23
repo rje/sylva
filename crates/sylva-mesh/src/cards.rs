@@ -446,9 +446,44 @@ fn long_axis(pts: &[Vec3]) -> Vec3 {
     if a.y < 0.0 { -a } else { a }
 }
 
+/// Narrow crossed cards for a stem, one pair for each stretch that is straight enough. Nothing for the stub of a twig.
+fn stem_cards(wood: &MeshData, tris: &[u32], size: f32) -> Vec<(Vec<u32>, CardQuad)> {
+    let mut out = Vec::new();
+    let mut todo = vec![tris.to_vec()];
+    while let Some(part) = todo.pop() {
+        let mut p = Vec::new();
+        tri_points(wood, &part, &mut p);
+        if part.len() < 2 {
+            continue;
+        }
+        let axis = long_axis(&p);
+        let (lo, hi) = p.iter().map(|q| q.dot(axis)).fold((f32::MAX, f32::MIN), |(l, h), x| (l.min(x), h.max(x)));
+        if hi - lo < size * 0.12 {
+            continue;
+        }
+        let (r, _) = basis(axis);
+        let pair = [r, axis.cross(r)].map(|n| fit_quad(&p, n, Some(axis)));
+        // A bent stem fills little of its card: halve it.
+        let bend = pair.iter().map(|q| q.ax.length() / q.ay.length()).fold(0.0, f32::max);
+        if bend > 0.08 && hi - lo > size * 0.25 {
+            let mid = (lo + hi) * 0.5;
+            let (a, b) = part.iter().partition(|&&t| tri_centroid(wood, t as usize).dot(axis) < mid);
+            todo.extend([a, b]);
+            continue;
+        }
+        out.extend(pair.map(|q| (part.clone(), q)));
+    }
+    out
+}
+
 fn plan_proto(pi: usize, proto: &PrototypeMesh, counts: [usize; 2]) -> Vec<CardJob> {
     let mut jobs = Vec::new();
     let comps = leaf_components(&proto.foliage);
+    let size = {
+        let all = [&proto.wood, &proto.foliage, &proto.accent].into_iter().flat_map(|m| &m.positions);
+        let (lo, hi) = all.fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), p| (l.min(*p), h.max(*p)));
+        (hi - lo).length()
+    };
     let pts: Vec<(Vec3, f32)> = comps.iter().map(|c| (c.1, c.2)).collect();
     let job = |set: usize, fol: Vec<u32>, wood: Vec<u32>, acc: Vec<u32>, quad: CardQuad, density: f32| CardJob {
         proto: pi, set, whole: false, fol, wood, acc, quad, density, px: (0, 0), at: (0, 0),
@@ -482,6 +517,8 @@ fn plan_proto(pi: usize, proto: &PrototypeMesh, counts: [usize; 2]) -> Vec<CardJ
             out
         };
         let (wood, acc) = (split(&proto.wood), split(&proto.accent));
+        // Wood that no card of leaves shows, such as the long bare stem of a grass flower.
+        let mut bare: Vec<u32> = Vec::new();
         for ((f, w), a) in fol.into_iter().zip(wood).zip(acc) {
             if f.is_empty() {
                 continue;
@@ -490,15 +527,28 @@ fn plan_proto(pi: usize, proto: &PrototypeMesh, counts: [usize; 2]) -> Vec<CardJ
             let mut p = Vec::new();
             tri_points(&proto.foliage, &f, &mut p);
             tri_points(&proto.accent, &a, &mut p);
+            // The plane is that of the leaves, but a card must not look down the length of what it shows, or a seed head
+            // standing beside a level leaf would be laid flat.
+            let axis = long_axis(&p);
+            let reach = |d: Vec3| p.iter().map(|q| q.dot(d)).fold((f32::MAX, f32::MIN), |(l, h), x| (l.min(x), h.max(x)));
+            let len = |d: Vec3| reach(d).1 - reach(d).0;
+            let turned = len(n) > len(axis) * 0.5;
+            let n = if turned { (n - axis * n.dot(axis)).normalize_or(basis(axis).0) } else { n };
             let q = fit_quad(&p, n, None);
+            let shown = |t: u32| {
+                let d = tri_centroid(&proto.wood, t as usize) - q.center;
+                d.dot(q.ax).abs() <= q.ax.length_squared() && d.dot(q.ay).abs() <= q.ay.length_squared()
+            };
+            bare.extend(w.iter().filter(|&&t| !shown(t)));
             // A single card only stands in for leaves that really are coplanar; otherwise cross it.
-            if planarity < 0.70 {
+            if planarity < 0.70 || turned {
                 let long = if q.ay.length_squared() > q.ax.length_squared() { q.ay } else { q.ax }.normalize();
                 let n2 = long.cross(n).normalize_or(Vec3::X);
                 jobs.push(job(set, f.clone(), w.clone(), a.clone(), fit_quad(&p, n2, Some(long)), 1.0));
             }
             jobs.push(job(set, f, w, a, q, 1.0));
         }
+        jobs.extend(stem_cards(&proto.wood, &bare, size).into_iter().map(|(w, q)| job(set, Vec::new(), w, Vec::new(), q, 1.0)));
     }
 
     // Coarsest set: whole twig on up to three orthogonal planes (most important first).

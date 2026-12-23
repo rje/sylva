@@ -247,3 +247,10 @@ so bark and leaves come from public-domain scans instead; growth and shape stay 
 - Gate 1 passes (216 of 216), gate 5 passes on the six (98 to 100 of 100), clippy clean, 39 tests pass.
 - Worse: birch and willow, which are not due yet, fail the new check (171 and 605 feet), so 16 of 34 species are clean instead of 18.
   Spruce draws about 103M triangles in full (was 90M).
+
+**Detail levels of the grass.** The near levels cut off the flowering stems and left the seed heads in the air. Cards were fitted round
+leaves and seeds only, so wood beyond them was lost; bare stems now get narrow crossed cards of their own. A seed head beside a level leaf
+was also laid flat on that leaf's plane; a card now always holds the length of what it shows. Gate 6 at a glance, bad views of 30 (LOD0, 1,
+2, 3, impostor): grass 12 14 2 4 3 -> 0 0 0 0 0; spruce 4 4 1 5 8 -> 2 4 0 5 8; oak 0 0 0 3 0 -> 0 0 0 4 0; fern 0 0 0 0 1, unchanged.
+- Tried and dropped: simplifying branchless plants directly instead of using cards. It kept the stems but broke the fern at every level.
+- Simplifying: small pieces are now covered for by their neighbours of the same size, not by anything of the same material anywhere.

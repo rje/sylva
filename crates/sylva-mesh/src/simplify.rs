@@ -67,6 +67,54 @@ impl PartialOrd for Collapse {
 /// What is left of the loss of a small piece once its neighbours have grown.
 const REGROWN: f64 = 0.15;
 
+/// The most a piece may grow, in length, to cover for lost ones of its kind.
+const GROWTH: f64 = 1.9;
+
+/// Pieces that can stand in for each other: the same material, about the same size, in the same part of the plant.
+struct Kinds {
+    of: Vec<u32>,
+    had: Vec<f64>,
+}
+
+impl Kinds {
+    fn new(w: &Work, area: &[f64], removable: &[bool]) -> Self {
+        let n = w.pos.len();
+        let (mut centre, mut points) = (vec![DVec3::ZERO; n], vec![0u32; n]);
+        let (mut lo, mut hi) = (DVec3::INFINITY, DVec3::NEG_INFINITY);
+        for (p, &piece) in w.pos.iter().zip(&w.piece) {
+            centre[piece as usize] += *p;
+            points[piece as usize] += 1;
+            (lo, hi) = (lo.min(*p), hi.max(*p));
+        }
+        let cell = ((hi - lo).max_element() / 5.0).max(1e-6);
+        let mut ids: HashMap<(u8, i32, [i32; 3]), u32> = HashMap::new();
+        let mut out = Self { of: vec![u32::MAX; n], had: Vec::new() };
+        // Hidden pieces, such as the gills under a cap, have nothing to cover for and would poke out.
+        for p in (0..n).filter(|&p| removable[p] && w.piece_open[p] > 0.25) {
+            let at = (centre[p] / points[p] as f64 - lo) / cell;
+            let key = (w.piece_mat[p], (area[p].log2() / 4.0).floor() as i32, [at.x as i32, at.y as i32, at.z as i32]);
+            let id = *ids.entry(key).or_insert_with(|| {
+                out.had.push(0.0);
+                out.had.len() as u32 - 1
+            });
+            out.of[p] = id;
+            out.had[id as usize] += area[p];
+        }
+        out
+    }
+
+    /// Area of each kind, given the area of each piece.
+    fn sum(&self, area: &[f64]) -> Vec<f64> {
+        let mut have = vec![0.0; self.had.len()];
+        for (&k, &a) in self.of.iter().zip(area) {
+            if k != u32::MAX {
+                have[k as usize] += a;
+            }
+        }
+        have
+    }
+}
+
 /// `Collapse::to` of an entry that removes the whole piece `from`.
 const REMOVE: u32 = u32::MAX;
 
@@ -172,7 +220,7 @@ pub(crate) fn body(mesh: &MeshData, size: f32) -> MeshData {
         let small = (hi[p] - lo[p]).length() * 0.5 < size as f64 || w.piece_open[p] < 0.25;
         w.alive[t] &= !(small && area[p] < total * 0.01);
     }
-    w.emit(&area, &vec![false; n])
+    w.emit(&Kinds { of: vec![u32::MAX; n], had: Vec::new() })
 }
 
 fn find(p: &mut [u32], mut x: u32) -> u32 {
@@ -399,22 +447,14 @@ impl<'a> Work<'a> {
     }
 
     /// The current surface. `original` holds the piece areas before simplification.
-    fn emit(&self, original: &[f64], removable: &[bool]) -> MeshData {
+    fn emit(&self, kinds: &Kinds) -> MeshData {
         let m = self.mesh;
         let live: Vec<usize> = (0..self.tri.len()).filter(|&t| self.alive[t]).collect();
         let n = self.pos.len();
         let now = self.piece_areas();
-        // Per material: the area small pieces had, and what the surviving ones still have.
-        let mat = |p: usize| self.piece_mat[p] as usize % 4;
-        let (mut had, mut have) = ([0.0f64; 4], [0.0f64; 4]);
-        for p in (0..n).filter(|&p| removable[p] && self.piece_open[p] > 0.25) {
-            had[mat(p)] += original[p];
-            have[mat(p)] += now[p];
-        }
-        let scale: Vec<f32> = (0..n)
-            // Hidden pieces, such as the gills under a cap, have nothing to cover for and would poke out.
-            .map(|p| if removable[p] && self.piece_open[p] > 0.25 { (had[mat(p)] / have[mat(p)].max(1e-12)).sqrt().clamp(1.0, 1.9) as f32 } else { 1.0 })
-            .collect();
+        let have = kinds.sum(&now);
+        let grown = |k: u32| (kinds.had[k as usize] / have[k as usize].max(1e-12)).sqrt().clamp(1.0, GROWTH) as f32;
+        let scale: Vec<f32> = kinds.of.iter().map(|&k| if k == u32::MAX { 1.0 } else { grown(k) }).collect();
         let mut centre = vec![Vec3::ZERO; n];
         let mut corners = vec![0u32; n];
         for &t in &live {
@@ -553,6 +593,8 @@ pub(crate) fn simplify_chain(mesh: &MeshData, budgets: &[usize]) -> Vec<MeshData
     let total: f64 = original.iter().sum();
     // The plant's main bodies always stay; anything small may go.
     let removable: Vec<bool> = original.iter().map(|&a| a > 0.0 && a < total * 0.01).collect();
+    let kinds = Kinds::new(&w, &original, &removable);
+    let mut left = kinds.had.clone();
     let mut members: Vec<Vec<u32>> = vec![Vec::new(); w.pos.len()];
     for (t, c) in w.tri.iter().enumerate() {
         members[w.piece[c[0] as usize] as usize].push(t as u32);
@@ -590,6 +632,15 @@ pub(crate) fn simplify_chain(mesh: &MeshData, budgets: &[usize]) -> Vec<MeshData
                 continue;
             };
             if c.to == REMOVE {
+                // Once the rest of its kind cannot grow enough to cover for it, a piece is worth its full size.
+                let (p, k) = (c.from as usize, kinds.of[c.from as usize]);
+                if k != u32::MAX && c.stamp == 0 && kinds.had[k as usize] > (left[k as usize] - original[p]) * GROWTH * GROWTH {
+                    heap.push(Collapse { cost: c.cost / REGROWN, stamp: 1, ..c });
+                    continue;
+                }
+                if k != u32::MAX {
+                    left[k as usize] -= original[p];
+                }
                 count -= w.piece_tris[c.from as usize] as usize;
                 w.piece_tris[c.from as usize] = 0;
                 for &t in &members[c.from as usize] {
@@ -608,7 +659,7 @@ pub(crate) fn simplify_chain(mesh: &MeshData, budgets: &[usize]) -> Vec<MeshData
                 w.push(&mut heap, c.to, n);
             }
         }
-        out.push(w.emit(&original, &removable));
+        out.push(w.emit(&kinds));
     }
     out
 }
