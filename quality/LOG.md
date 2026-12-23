@@ -279,3 +279,8 @@ twigs lose up to 27% of their cover at LOD3.
 level underside; the ring hangs like a lampshade and has a crumbly hem; warts are lumps of uneven size; the stem has torn fibres, scales and the veil's ridges on
 its bulb. Stems are a little stouter and caps wider within the published ranges. Gate 4 clean, gate 5 99 of 100, gate 6 unchanged (one impostor view of 85).
 - Worse: 133K triangles stored, was 83K.
+
+**Saguaro skin, after the third review.** Reviewers called the skin rubbery with too few, thin spines. Against the photographs: living skin really is smooth, but ours was washed out,
+wore cork to nearly 3 m, and had dark pads and spines too thin to cover it. Now greener, cork to 1.4 m at most and higher on one side, valleys darker, pale woolly
+pads, spines about a third stouter. Gate 4 clean, gate 5 98 of 100. The pointed corner reviewers saw on an oak limb was a branch foot, gone since d174137.
+- Worse: detail levels at a glance 4 7 12 17 14 -> 6 7 16 18 13 of 30.

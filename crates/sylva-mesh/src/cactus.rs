@@ -39,7 +39,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     let skin = Skin {
         green: Vec3::from_array(recipe.bark.base_color),
         cork: Vec3::from_array(recipe.bark.crevice_color),
-        cork_top: (height * rng.range(0.16, 0.30)).min(2.0),
+        cork_top: (height * rng.range(0.10, 0.20)).min(1.4),
     };
     let mut areoles = Vec::new();
 
@@ -180,7 +180,8 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
         let crest = 1.0 - (2.0 * s as f32 / ACROSS as f32 - 1.0).abs();
         let y = pts[i].y;
         let patch = 0.5 + 0.28 * (y * 6.3 + wobble[k] * 2.0).sin() + 0.22 * (y * 17.0 + wobble[k] * 5.0).sin();
-        let mut c = skin.green * (0.84 + 0.20 * crest) * (0.92 + 0.16 * patch);
+        // Little light reaches the bottom of a valley.
+        let mut c = skin.green * (0.62 + 0.46 * crest.powf(0.7)) * (0.92 + 0.16 * patch);
         // The newest growth is a fresher green.
         c = c.lerp(skin.green * Vec3::new(0.92, 1.12, 0.80), smooth(1.0 - (total - run[i]) / 0.5) * 0.7);
         if neck > 0.0 {
@@ -236,10 +237,10 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
                 })
                 .collect()
         };
-        // How much cork a height has, a little different from rib to rib.
+        // How much cork a height has: it reaches higher on one side of the plant than on the other.
         let cork_at = |i: usize| {
-            let y = pts[i.min(last)].y + 0.22 * (wobble[lead(k)] * 3.0).sin() * skin.cork_top;
-            if y < skin.cork_top * 0.45 { 2 } else if y < skin.cork_top * 1.35 { 1 } else { 0u8 }
+            let y = pts[i.min(last)].y + 0.22 * (lead(k) as f32 * TAU / ribs as f32 + wobble[0]).sin() * skin.cork_top;
+            if y < skin.cork_top * 0.45 { 2 } else if y < skin.cork_top { 1 } else { 0u8 }
         };
         let pick = |cork: u8, i: usize| {
             let goal = cork_at(i + per).clamp(cork.saturating_sub(1), cork);
@@ -347,10 +348,10 @@ fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32,
 /// `long` and `many` scale the spines' length and number.
 fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) -> MeshData {
     let mut m = MeshData::default();
-    let wool = [Vec3::new(0.34, 0.28, 0.20), Vec3::new(0.105, 0.095, 0.085), Vec3::new(0.050, 0.045, 0.042)][kind] * rng.range(0.9, 1.1);
+    let wool = [Vec3::new(0.34, 0.28, 0.20), Vec3::new(0.300, 0.275, 0.235), Vec3::new(0.150, 0.138, 0.120)][kind] * rng.range(0.9, 1.1);
     // The foot of the cushion is the part's origin.
-    let r = [0.0078, 0.0070, 0.0058][kind];
-    let tall = [0.0052, 0.0044, 0.0036][kind];
+    let r = [0.0084, 0.0082, 0.0066][kind];
+    let tall = [0.0066, 0.0070, 0.0050][kind];
     flake(&mut m, Vec3::Y * (0.3 * tall + 0.0003), Vec3::Y, r, tall, wool, rng);
     let count = |n: f32| (n * many).round() as usize;
     let (flat, centre) = if draft { (6, 2) } else { [(count(18.0), count(10.0)), (count(17.0), count(8.0)), (count(9.0), count(4.0))][kind] };
@@ -369,7 +370,7 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
         for k in 0..3 {
             let a = k as f32 * TAU / 3.0;
             let n = x * a.cos() + z * a.sin();
-            for (p, c, t) in [(d * 0.001 + Vec3::Y * 0.0035 + n * r, foot, 0.0), (d * len + Vec3::Y * 0.0035 + sag + n * (r * 0.10), tip, 1.0)] {
+            for (p, c, t) in [(d * 0.001 + Vec3::Y * 0.0050 + n * r, foot, 0.0), (d * len + Vec3::Y * 0.0050 + sag + n * (r * 0.10), tip, 1.0)] {
                 m.positions.push(p);
                 m.normals.push(n);
                 m.uvs.push(Vec2::new(k as f32 / 3.0, t));
@@ -385,14 +386,14 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
     };
     for i in 0..flat {
         let a = (i as f32 + rng_at(i, 0.25)) * TAU / flat as f32;
-        spine(a, [0.75, 0.22, 0.25][kind] + rng_at(i + 40, 0.14), [0.028, 0.026, 0.019][kind] * (1.0 + rng_at(i + 80, 0.32)), [0.00045, 0.00065, 0.00065][kind]);
+        spine(a, [0.75, 0.22, 0.25][kind] + rng_at(i + 40, 0.14), [0.028, 0.026, 0.019][kind] * (1.0 + rng_at(i + 80, 0.32)), [0.00055, 0.00085, 0.00085][kind]);
     }
     for i in 0..centre {
         // The longest spines point outward and down.
         let a = -PI * 0.5 + (i as f32 / centre as f32 - 0.4) * 4.4 + rng_at(i + 120, 0.3);
         // A few stout ones stand well clear of the rest.
         let stout = if i < 4 { 1.0 } else { 0.0 };
-        spine(a, 0.75 + 0.2 * stout + rng_at(i + 160, 0.35), [0.041, 0.040, 0.030][kind] * (1.0 + 0.2 * stout + rng_at(i + 200, 0.22)), [0.00060, 0.0010, 0.0010][kind] * (1.0 + 0.8 * stout));
+        spine(a, 0.75 + 0.2 * stout + rng_at(i + 160, 0.35), [0.041, 0.040, 0.030][kind] * (1.0 + 0.2 * stout + rng_at(i + 200, 0.22)), [0.00075, 0.0013, 0.0013][kind] * (1.0 + 0.8 * stout));
     }
     m
 }
