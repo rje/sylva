@@ -1,4 +1,4 @@
-# Performance: two budgets, not one
+# Performance: two measures, not one
 
 Engines draw plants in two different ways, so Sylva measures them separately. `sylva bench`, the export manifest
 (`cost_nanite`, `cost_traditional`) and the studio all report both.

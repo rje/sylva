@@ -165,12 +165,12 @@ This guarantees:
 
 ### 4.1 Synthetic Silviculture Prototype Instancing
 For Nanite-quality assets, generating 250,000 unique opaque 3D leaves and twigs per tree is wasteful—both in CPU build time and in USD/VRAM memory. Instead:
-1. Sylva synthesizes **8–32 unique, hyper-detailed opaque 3D twig/shoot/frond prototypes** per species (buckets indexed by `(light_exposure, vigor, age, droop_angle)`).
-2. Each prototype contains curved stems, petioles, buds, and Runions-veined opaque 3D leaves/needles (typically 1k–8k triangles each).
+1. Sylva synthesizes **unique, hyper-detailed opaque 3D twig/shoot/frond prototypes** per species (buckets indexed by `(light_exposure, vigor, age, droop_angle)`).
+2. Each prototype contains curved stems, petioles, buds, and Runions-veined opaque 3D leaves/needles.
 3. The macro skeleton (`order 0..2` or `0..3` branches) is meshed uniquely with collar blending and bark displacement.
 4. Terminal sockets select the nearest matching prototype bucket and emit compact transform rows into `OrganInstanceTable` → USD `UsdGeomPointInstancer` / UE5.7 `NaniteAssemblyExternalRefAPI`.
 
-**Payoff:** A single hero oak presenting **8–15 million effective opaque triangles** generates in **< 50 ms**, serializes to a few megabytes of `.usdc`, and drops directly into a Nanite Assembly.
+**Payoff:** A single hero oak presenting **8–15 million effective opaque triangles** generates quickly, serializes to a few megabytes of `.usdc`, and drops directly into a Nanite Assembly.
 
 ### 4.2 Fixed-Grid 3D Voxel Light Field & Spatial Hash
 * **Shadow propagation (Pałubicki):** Uses a flat, cache-aligned `Vec<f32>` grid (e.g., $48^3$ or $64^3$ cells per tree; larger tiled grid for biome ecosystems). Updated in a single top-down sweep per growth step—sub-millisecond on CPU with zero ray-tracing overhead.
@@ -226,7 +226,7 @@ Because `LineageId` is stable, re-running growth after a scissor cut drops the s
 Sylva computes physical wind metadata once from `PlantGraph` + Pipe Model diameters and exports **both** modern and legacy formats:
 
 1. **Skeletal Dynamic Wind (`UsdSkel` + UE5.7 `NaniteAssemblySkelBindingAPI`):**
-   * Auto-selects structural bones from trunk + primary/secondary boughs (configurable bone budget, e.g., 32–128 bones per hero tree).
+   * Auto-selects structural bones from trunk + primary/secondary boughs.
    * Computes per-bone **mass** (wood density $\times \int \pi r^2 ds$), **center of mass**, **stiffness** ($\propto r^4 / L^3$ beam bending approximation), and **projected wind-catching area** (accumulated from attached organ instances).
    * Binds `PointInstancer` prototypes via `bindJoints` / `bindJointWeights` so leaves follow branch bones natively on GPU Nanite Skinning.
 2. **Universal Vertex / Shader Wind (Pivot Painter 2.0 compatible):**

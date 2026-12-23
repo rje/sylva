@@ -477,15 +477,6 @@ impl FoliageParams {
     }
 }
 
-/// Canonical latency budget (ms) per botanical family shared by Studio HUD, CLI bench, and MCP.
-pub fn budget_ms_for_family(family: &str) -> f32 {
-    match family {
-        "broadleaf" | "conifer" | "palm" => 50.0,
-        "shrub" | "vine" | "fern" => 25.0,
-        _ => 2.0,
-    }
-}
-
 /// Whether an 8×8 hemi-octahedral impostor atlas is recommended for distant rendering.
 pub fn impostor_recommended(recipe: &SpeciesRecipe, height_m: f32) -> bool {
     height_m >= 2.5

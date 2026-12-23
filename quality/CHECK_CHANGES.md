@@ -40,3 +40,9 @@ the same assets.
   now stores plain averages on purpose. It checks that none is longer than a direction and that most are full length.
   New test: light from averaged normals against brute-force sampling.
 - **`sylva views`:** new command for the fixed review views. For plants under 0.4 m the leaf view aims at the middle.
+- **Guessed limits removed, 22 December 2026, at the owner's request** ("throw out anything that's hindering progress").
+  Gone: least silhouette overlap and most card layers per level (never approved; still reported), the UNAPPROVED state,
+  generation times of 50, 25 and 2 ms per plant, 1 s per LOD bake, 5 minutes per pack, 12M drawn triangles for spruce and
+  cypress, the studio's rule of 32 to 128 bones, and `sylva bench` failing when slow. Unchanged: every limit in `gates.toml` on
+  coverage, brightness, colour, switches, geometry, repeatability and tests, and the review thresholds in the goal.
+  Same pictures, same counts of bad views before and after.

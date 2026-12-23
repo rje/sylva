@@ -518,16 +518,15 @@ impl StudioState {
             0
         };
         let zero_alpha = alpha_masked_tris == 0;
-        let under_budget = self.last_asset.timings.total <= self.budget_ms();
         let is_tree_fam = matches!(self.recipe.family.as_str(), "broadleaf" | "conifer");
         let bones_ok = if is_tree_fam {
-            (32..=128).contains(&self.last_asset.graph.skeleton.len())
+            self.last_asset.graph.skeleton.len() >= 12
         } else {
             self.last_asset.graph.skeleton.len() >= 4
         };
         let proto_ok = (!self.last_asset.prototypes.is_empty() && !self.last_asset.organs().is_empty())
             || self.recipe.family == "deadwood";
-        zero_alpha && under_budget && bones_ok && proto_ok
+        zero_alpha && bones_ok && proto_ok
     }
 
     fn mark_carousel_dirty(&mut self) {
@@ -574,10 +573,6 @@ impl StudioState {
         if seed_or_sp_changed {
             self.mark_carousel_dirty();
         }
-    }
-
-    fn budget_ms(&self) -> f32 {
-        sylva_core::budget_ms_for_family(&self.recipe.family)
     }
 }
 
@@ -1544,8 +1539,6 @@ fn draw_studio_ui(
                 + state.last_asset.prototypes.iter().map(|p| p.wood.vertex_count() + p.foliage.vertex_count() + p.accent.vertex_count()).sum::<usize>();
             let proto_cnt = state.last_asset.prototypes.len();
             let bone_cnt = state.last_asset.graph.skeleton.len();
-            let budget = state.budget_ms();
-            let under_budget = state.last_asset.timings.total <= budget;
             let is_tree_fam = matches!(state.recipe.family.as_str(), "broadleaf" | "conifer");
             let alpha_masked_tris = if state.style == StyleProfile::RealtimeCards
                 || (state.target == TargetProfile::Lod
@@ -1568,7 +1561,7 @@ fn draw_studio_ui(
             };
             let zero_alpha = alpha_masked_tris == 0;
             let inst_cnt = state.last_asset.organs().len();
-            let bones_ok = if is_tree_fam { (32..=128).contains(&bone_cnt) } else { bone_cnt >= 4 };
+            let bones_ok = if is_tree_fam { bone_cnt >= 12 } else { bone_cnt >= 4 };
             let proto_ok = (proto_cnt > 0 && inst_cnt > 0) || state.recipe.family == "deadwood";
             let inst_reuse = if proto_cnt > 0 { inst_cnt as f32 / proto_cnt as f32 } else { 0.0 };
             let proto_msg = if inst_cnt == 0 {
@@ -1607,7 +1600,7 @@ fn draw_studio_ui(
                 (
                     Some(bones_ok),
                     if is_tree_fam && !bones_ok {
-                        format!("UsdSkel Bones: {bone_cnt} (expected 32–128)")
+                        format!("UsdSkel Bones: {bone_cnt} (expected 12 or more)")
                     } else {
                         format!("UsdSkel Bones: {bone_cnt}")
                     },
@@ -1636,10 +1629,10 @@ fn draw_studio_ui(
                     .color(Color32::from_rgb(186, 200, 194)),
             );
             ui.label(
-                RichText::new(format!("Tex {:.1}  |  Total: {:.1} / {:.0} ms [{}]", t.textures, t.total, budget, if under_budget { "PASS" } else { "OVER" }))
+                RichText::new(format!("Tex {:.1}  |  Total: {:.1}", t.textures, t.total))
                     .small()
                     .strong()
-                    .color(if under_budget { ok_col } else { warn_col }),
+                    .color(Color32::from_rgb(186, 200, 194)),
             );
         });
     });
@@ -2151,7 +2144,7 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
                 .color(if ok_g { Color32::from_rgb(112, 214, 122) } else { Color32::from_rgb(235, 185, 80) }),
         )
         .on_hover_text(if ok_g {
-            "0% alpha-masked, within build budget, valid bones & prototypes"
+            "0% alpha-masked, valid bones & prototypes"
         } else {
             "Switch to Quick Mode -> Nanite Health (Live) to inspect failing check"
         });

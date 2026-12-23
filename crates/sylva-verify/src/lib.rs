@@ -26,20 +26,6 @@ pub struct Limits {
     pub repeat: RepeatLimits,
     pub geometry: GeometryGate,
     pub lod: LodGate,
-    #[serde(default)]
-    pub proposed: Proposed,
-}
-
-/// Limits waiting for the owner's approval.
-#[derive(Clone, Debug, Default, Deserialize)]
-pub struct Proposed {
-    pub lod: Option<ProposedLod>,
-}
-
-#[derive(Clone, Debug, Deserialize)]
-pub struct ProposedLod {
-    pub overlap_min: [f32; 5],
-    pub layers_max: [f32; 5],
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -94,8 +80,6 @@ impl Limits {
 pub enum Status {
     Pass,
     Fail,
-    /// Every approved limit is met, but the gate also needs one that is still only proposed.
-    Unapproved,
     /// Nobody has written a check for this gate yet.
     NoCheck,
     /// The check exists but was not asked for in this run.
@@ -107,7 +91,6 @@ impl Status {
         match self {
             Status::Pass => "PASS",
             Status::Fail => "FAIL",
-            Status::Unapproved => "UNAPPROVED",
             Status::NoCheck => "NO CHECK",
             Status::NotRun => "NOT RUN",
         }
@@ -184,8 +167,7 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                     3 => repeat::run(req.recipes, &req.limits.repeat)?,
                     4 => check_geometry(req),
                     _ => {
-                        let overlap = req.limits.proposed.lod.as_ref();
-                        let o = lods::run(req.recipes, &req.limits.lod, overlap)?;
+                        let o = lods::run(req.recipes, &req.limits.lod)?;
                         (o.status, o.measured, o.details)
                     }
                 };

@@ -16,7 +16,7 @@ assets/quercus_robur/
 │   ├── proxy.usdc              # Ultra-light bounding hull / stylized low-poly preview
 │   ├── geo_nanite.usdc         # High-detail trunk/bough mesh + PointInstancer arrays
 │   ├── geo_lod.usdc            # Budget-solved LOD0-LOD3 fallback meshes (optional)
-│   ├── prototypes.usdc         # Shared opaque 3D twig/frond/leaf prototypes (8-32 prims)
+│   ├── prototypes.usdc         # Shared opaque 3D twig/frond/leaf prototypes 
 │   ├── skel.usdc               # UsdSkel rig + mass/area/stiffness custom attrs
 │   ├── debris.usdc             # Optional shed deadwood / fallen leaf litter
 │   └── mtl.usda                # Dual-bound MaterialX (mtlx) + UsdPreviewSurface materials
@@ -271,6 +271,6 @@ Every asset emitted under the `nanite` profile must satisfy:
 - [ ] **Valid normals & MikkTSpace tangents** (twist-free RMF longitudinal flow on bark; optional crown-blended normals on foliage).
 - [ ] **Watertight or tucked joins** — branch collars and root buttresses flare smoothly; terminal twigs seat inside parent radii; broken stubs carry explicit end caps.
 - [ ] **Clean dual-scale UVs** — tiling bark UVs (`st`) with zero seams; optional `st1` non-overlapping UV set for lightmaps / Pivot Painter 2.0 lookup.
-- [ ] **Bounded skeletal hierarchy** — 32–128 clean structural bones per hero tree with valid `restTransforms`, `bindTransforms`, and physics mass/area/stiffness metadata.
+- [ ] **Clean skeletal hierarchy** — as many structural bones as the motion needs (Epic's example tree has 850), with valid `restTransforms`, `bindTransforms`, and physics mass/area/stiffness metadata.
 - [ ] **Dual material authoring** — **`MaterialX` (`mtlx`)** for Solaris/Karma/Blender/modern Hydra alongside **`UsdPreviewSurface`** for instant `usdview` preview, plus Unreal material-hint attributes (`unreal:materialPath`).
 - [ ] **Clean `usdchecker` validation** — zero errors across all emitted layers and `.usdz` bundles.

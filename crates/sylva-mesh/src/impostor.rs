@@ -515,6 +515,8 @@ fn solve_alpha(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, real: &
         })
         .collect();
     let soft: Vec<Vec<f32>> = small.par_iter().map(|t| soften(t, n)).collect();
+    // How much of its frame each view covers. A low or lopsided plant differs a lot from one view to the next.
+    let areas: Vec<f32> = tiles.par_iter().map(|t| t.iter().flatten().map(|p| p.coverage).sum::<f32>() / (cell * cell) as f32).collect();
     // Grid squares from the rim, where the camera is level with the plant, to the middle, straight above it.
     let rings: [&[(usize, usize)]; 4] = [&[(0, 3), (3, 0), (6, 3), (3, 6)], &[(1, 3), (3, 1), (5, 3), (3, 5)], &[(2, 3), (3, 2), (4, 3), (3, 4)], &[(3, 3)]];
     let solved: Vec<(f32, f32)> = rings
@@ -531,14 +533,19 @@ fn solve_alpha(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, real: &
                 let f = v.0.map(|(c, r)| cell_frame(c, r).2);
                 (f[0] * v.1[0] + f[1] * v.1[1] + f[2] * v.1[2]).normalize()
             };
-            let area = real(look(&views[0]));
+            // The views show cards; `real` says how far those are off the plant itself.
+            let drawn = |cells: &[(usize, usize); 3], w: &[f32; 3]| (0..3).map(|i| areas[cells[i].1 * GRID + cells[i].0] * w[i]).sum::<f32>();
+            let fix = (real(look(&views[0])) / drawn(&views[0].0, &views[0].1).max(1e-6)).clamp(0.5, 2.0);
             let kept = |boost: f32| -> f32 {
                 views
                     .par_iter()
                     .map(|(cells, w)| {
                         let frames = cells.map(|(c, r)| cell_frame(c, r));
                         let view = cells.map(|(c, r)| (&deep[r * GRID + c], &soft[r * GRID + c]));
-                        let scale = view.map(|t| alpha_scale(t.1, area * boost * (n * n) as f32));
+                        let scale = [0, 1, 2].map(|i| {
+                            let (c, r) = cells[i];
+                            alpha_scale(view[i].1, areas[r * GRID + c] * fix * boost * (n * n) as f32)
+                        });
                         let dir = look(&(*cells, *w));
                         let (right, up) = crate::cards::basis(dir);
                         let mut hit = 0.0;
@@ -566,7 +573,7 @@ fn solve_alpha(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, real: &
                             }
                             hit += if alpha >= CARD_ALPHA_CUTOFF { 1.0 } else { 0.0 };
                         }
-                        hit / (area * (px * px) as f32).max(1.0)
+                        hit / (drawn(cells, w) * fix * (px * px) as f32).max(1.0)
                     })
                     .sum::<f32>()
                     / views.len() as f32
@@ -577,7 +584,7 @@ fn solve_alpha(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, real: &
                 if kept(mid) < 1.0 { lo = mid } else { hi = mid }
             }
             let height = views.iter().map(|v| cell_frame(v.0[0].0, v.0[0].1).2.y + cell_frame(v.0[2].0, v.0[2].1).2.y).sum::<f32>() / (2 * views.len()) as f32;
-            (height, (lo * hi).sqrt() * area)
+            (height, (lo * hi).sqrt() * fix)
         })
         .collect();
     (0..GRID * GRID)
@@ -587,8 +594,7 @@ fn solve_alpha(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, real: &
             let i = solved.iter().rposition(|s| s.0 <= y).unwrap_or(0).min(solved.len() - 2);
             let (a, b) = (solved[i], solved[i + 1]);
             let f = ((y - a.0) / (b.0 - a.0).max(1e-4)).clamp(0.0, 1.0);
-            // Texels to keep, at the size it was solved for, then the same share of the full view.
-            let keep = (a.1 + (b.1 - a.1) * f) * (cell * cell) as f32;
+            let keep = (a.1 + (b.1 - a.1) * f) * areas[k] * (cell * cell) as f32;
             let full = soften(&tiles[k], cell);
             let scale = alpha_scale(&full, keep);
             full.iter().map(|c| (c * scale).min(1.0)).collect()

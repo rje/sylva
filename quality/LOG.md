@@ -66,3 +66,13 @@ different things. Nanite and traditional costs are now measured and reported apa
 - The bake takes about 13 CPU-seconds for a spruce; the goal is 1 s elapsed on an idle machine.
 - Found by the split: 864K of the spruce's 897K stored triangles are trunk and boughs.
 - Tried and dropped: three crossed cards per group. Up to twice the layers and 20 to 30% too dark against the light.
+
+**Guidance reviewed.** Every document was checked for limits with no source behind them. Deleted: the phased roadmap, the
+scoring protocol with four critics, its 1,030-line log, the run command and the proposals file. Speed, triangle, part and
+bone targets are gone from the README, docs, bench and studio; those figures are reported instead. Kept: everything about
+how plants look, correct geometry, repeatability, the research papers, and the safety rules.
+
+**Impostors: every view now aims for its own area.** The alpha solver measured the plant from one direction per height
+and used that for the whole ring. A low fern covers far more from 25 degrees up than from 5, and a saguaro changes as one
+walks around it. Coverage in five probe views, before -> after: fern 1.25 1.31 1.25 1.32 1.06 -> 0.94 0.98 0.94 0.99 1.01;
+saguaro 0.80 0.80 0.80 0.91 0.81 -> 1.01 1.01 1.01 1.02 0.97; fly agaric 1.06 1.13 1.06 1.09 1.00 -> 0.91 0.96 0.91 0.91 0.99.

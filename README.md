@@ -22,27 +22,11 @@ Sylva is designed to replace proprietary foliage tools like **SpeedTree** and **
 | Pillar | Decision |
 |---|---|
 | **Language & Runtime** | Pure **Rust** core workspace; **`sylva-studio`** native interactive UI (`wgpu` + `egui` / `egui_dock`); `mxpv/openusd` for zero-C++ `.usda`/`.usdc`/`.usdz` authoring; **PyO3** bridge for `usdview` (`PluginContainer`), Houdini, Blender, and `usdchecker`. |
-| **Geometry Strategy** | **Nanite-first opaque 3D geometry** (no mandatory alpha-cutout cards) + **modular prototype instancing** (8–32 unique high-detail opaque twig/frond/shoot modules instanced per species via `PointInstancer` / Nanite Assemblies). Automatic **budget-driven LOD solver** & impostor baker for non-Nanite engines. |
+| **Geometry Strategy** | **Nanite-first opaque 3D geometry** (no mandatory alpha-cutout cards) + **modular prototype instancing** (unique high-detail opaque twig/frond/shoot modules instanced per species via `PointInstancer` / Nanite Assemblies). Automatic **budget-driven LOD solver** & impostor baker for non-Nanite engines. |
 | **Growth Engine** | Unified **multi-paradigm solver** writing into one Structure-of-Arrays (SoA) `PlantGraph` IR: parametric (Weber–Penn), space colonization (Runions), self-organizing hormonal/light competition (Pałubicki), plus specialized solvers for palms, ferns, vines, grasses, succulents, fungi, and deadwood. |
 | **Determinism & Non-Destructive Editing** | Lineage-hashed PRNG (`hash(species_seed, parent_hash, child_index)`) ensures bit-identical parallel generation and stable sibling shapes when a user prunes or sculpts a branch. Edits are stored as declarative recipe ops. |
 | **Wind & Animation** | Dual bake from the same skeleton: **`UsdSkel` + `NaniteAssemblySkelBindingAPI`** (mass, center of mass, drag area per bone for UE5.7 Dynamic Wind) **and** universal shader wind primvars / Pivot Painter 2.0 attributes. |
 | **USD Integration** | Tier 1 (zero C++): layered baked USD assets with `payload`, `variantSets` (`profile`, `lod`, `season`, `seed`), and `usdview` live-reload plugin. Tier 2 (optional): ~200-line C++ `SdfDynamicFileFormat` shim for live `payload = @oak.sylva@` composition arcs. |
-
----
-
-## Performance & Quality Targets
-
-| Metric | Target | Notes |
-|---|---|---|
-| **Hero tree (Nanite Assembly)** | **< 50 ms** | Full opaque 3D bark + 16 unique opaque twig/leaf prototypes + `PointInstancer` + `UsdSkel` + `.usdc` write (release build, modern multi-core CPU). |
-| **Hero tree (merged single mesh, 2–5M tris)** | **< 250 ms** | Flattened fallback mesh with collar welding and procedural bark displacement. |
-| **Grass / fern / groundcover tuft** | **< 2 ms** | Suitable for generating thousands of species/seed variants in seconds. |
-| **Shrub / vine patch** | **< 25 ms** | Including obstacle raycast/BVH cling queries. |
-| **Hero asset alpha-masked triangles** | **0%** | In `nanite` profile; optional `cards` / `lod` profile emits traditional atlas cards when requested. |
-| **Memory footprint per species (assembly)** | **10–40× smaller** | Than flattened per-leaf geometry via Synthetic Silviculture prototype reuse. |
-| **Reproducibility** | **100% bit-identical** | Across thread counts for the same recipe and seed (deterministic lineage hashing). |
-| **Interactive viewport (`sylva-studio`)** | **60–120 FPS** | Instanced `wgpu` preview at 10M+ effective tris; `< 16 ms` draft scrub while dragging, `< 50 ms` hero refine on release. |
-| **USD Compliance** | **`usdchecker` clean** | Validated against Pixar's official `usd-core` runtime via `sylva-py` / CI. |
 
 ---
 
@@ -52,7 +36,6 @@ Sylva is designed to replace proprietary foliage tools like **SpeedTree** and **
 2. **[System Architecture](docs/02-system-architecture.md)** — End-to-end pipeline diagram, Rust workspace crate layout, SoA `PlantGraph` IR sketches, performance architecture (lineage hashing, Synthetic Silviculture prototypes, voxel light fields, triangle-budget LOD solver), reactive sculpting ops, and dual wind baking.
 3. **[Foliage Taxonomy](docs/03-foliage-taxonomy.md)** — Architectural matrix and solver/meshing/instancing specs for **11 botanical families** covering everything from broadleaf/conifer canopy trees to palms, ferns, shrubs/hedges, vines, grasses/bamboo, wildflowers/crops, succulents/cacti, fungi/moss, and deadwood/debris.
 4. **[USD & Nanite Pipeline](docs/04-usd-and-nanite-pipeline.md)** — Layered USD asset structure, concrete `.usda` examples (composition arcs, UE5.7 `NaniteAssembly*API`, shot-level `over` overrides), pure-Rust `mxpv/openusd` + `sylva-py`/`usdview` workflow, optional Tier-2 `SdfDynamicFileFormat` shim, and the Nanite-quality opaque asset checklist.
-5. **[Implementation Roadmap](docs/05-roadmap.md)** — Procedural-first phased build plan (Phases 0–5): nails oneshot realistic broadleaf/conifer trees (Phase 1) and all 11 foliage families (Phase 2) with a lean previewer first, then layers UE5.7 wind/LODs (Phase 3), full Studio authoring/sculpting/`usdview`/MCP (Phase 4), and forest-scale ecosystems (Phase 5).
-6. **[Interactive Studio UI (`sylva-studio`)](docs/06-interactive-studio-ui.md)** — Design of the pure-Rust `wgpu` + `egui` interactive authoring and viewing application: instanced Nanite-scale viewport, async draft/hero scrubbing, Quick & Graph modes, curve editors, Leaf/Prototype Lab, diagnostic overlays, gardener sculpting, seed carousel, and `usdview`/MCP live sync.
-7. **[Quality Bar & Critique Protocol](docs/07-quality-bar-and-critique-protocol.md)** — *(Replaced by [Goal and Scorecard](docs/GOAL.md); kept for history.)* Verified local toolchain facts, headless `wgpu` visual capture specs (2×2 contact sheets, season/seed/LOD/UI renders), the 4 critique personas with scoring rubrics and auto-fail triggers, `CRITIQUE_LOG.md` format, and single-goal exit bars.
-8. **[Performance](docs/08-performance.md)** — Separate budgets for Nanite-style and traditional engines, what published guidance says, and how the detail levels are built.
+5. **[Interactive Studio UI (`sylva-studio`)](docs/06-interactive-studio-ui.md)** — Design of the pure-Rust `wgpu` + `egui` interactive authoring and viewing application: instanced Nanite-scale viewport, async draft/hero scrubbing, Quick & Graph modes, curve editors, Leaf/Prototype Lab, diagnostic overlays, gardener sculpting, seed carousel, and `usdview`/MCP live sync.
+6. **[Performance](docs/08-performance.md)** — Separate budgets for Nanite-style and traditional engines, what published guidance says, and how the detail levels are built.
+7. **[Goal and Scorecard](docs/GOAL.md)** — What Sylva has to become, and the checks that say how close it is.

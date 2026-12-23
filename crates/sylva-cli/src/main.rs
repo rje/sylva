@@ -281,10 +281,10 @@ fn main() -> Result<()> {
                 std::fs::write(&json, serde_json::to_string_pretty(&saved)? + "\n")?;
             }
             if !known_red.is_empty() {
-                use sylva_verify::Status::{Fail, NoCheck, NotRun, Pass, Unapproved};
+                use sylva_verify::Status::{Fail, NoCheck, NotRun, Pass};
                 let surprises: Vec<_> = card.iter().filter(|g| match g.status {
                     Pass => known_red.contains(&g.number),
-                    Fail | Unapproved => !known_red.contains(&g.number),
+                    Fail => !known_red.contains(&g.number),
                     NoCheck | NotRun => false,
                 }).collect();
                 for g in &surprises {
@@ -685,17 +685,13 @@ fn main() -> Result<()> {
                         (None, None) => true,
                         _ => false,
                     };
-                let budget_ms = sylva_core::budget_ms_for_family(&r.family);
-                let budget_ok = a.timings.total <= budget_ms;
-                if !det_ok || !budget_ok {
+                if !det_ok {
                     all_ok = false;
                 }
                 println!(
-                    "{:<20} | gen={:6.2}ms/{:2.0}ms {} (grow {:5.2} bark {:5.2} proto {:5.2} tex {:5.2}) | lods={:6.1}ms | usd={:6.2}ms | det={}",
+                    "{:<20} | gen={:6.2}ms (grow {:5.2} bark {:5.2} proto {:5.2} tex {:5.2}) | lods={:6.1}ms | usd={:6.2}ms | det={}",
                     r.id,
                     a.timings.total,
-                    budget_ms,
-                    if budget_ok { "OK" } else { "OVER" },
                     a.timings.growth,
                     a.timings.bark_mesh,
                     a.timings.prototypes,
@@ -716,7 +712,7 @@ fn main() -> Result<()> {
                 }
             }
             if !all_ok {
-                anyhow::bail!("Benchmark check FAILED (determinism or latency budget)!");
+                anyhow::bail!("Benchmark FAILED: output is not repeatable");
             }
         }
     }

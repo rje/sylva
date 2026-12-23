@@ -14,9 +14,9 @@
 | **Threading** | `rayon` + lock-free revision queue | Keeps UI at a locked 60–120 FPS even while rebuilding a hero tree or baking PBR/venation textures. |
 
 ### 1.1 Instanced Nanite-Scale Viewport
-To inspect hero assets representing **8–15M+ effective opaque triangles** smoothly without stalling the GPU:
+To inspect hero assets representing **tens of millions of instanced triangles** smoothly without stalling the GPU:
 * The macro skeleton (`TrunkAndBoughs`) uploads once as a single vertex/index buffer.
-* Each of the 8–32 **Synthetic Silviculture prototypes** uploads once as a compact mesh buffer.
+* Each of the **Synthetic Silviculture prototypes** uploads once as a compact mesh buffer.
 * `OrganInstanceTable` rows stream directly into a GPU instance buffer (transform matrix, `wind_phase`, `seasonal_tint`, `occlusion_rank`, `lineage_id`).
 * The viewport draws the entire canopy using **hardware instancing** (`draw_indexed_instanced`) with frustum culling and a lightweight depth pre-pass—mirroring how `UsdGeomPointInstancer` and UE5.7 Nanite Assemblies work at runtime.
 * Supports foliage-specific shading out of the box: **PBR roughness/normal/AO + dual-sided subsurface scattering (SSS) translucency**, soft contact shadows, procedural sky/sun HDRI, and optional turntable rotation.
@@ -28,13 +28,13 @@ Dragging a slider must *never* hitch the UI:
 flowchart LR
     UI["egui Slider / Tool Event"] -->|"bump rev_id"| Q["Latest-Wins Job Slot"]
     Q -->|"cancel stale"| W["Background rayon Worker"]
-    W -->|"while dragging: Draft"| D["Draft Build (< 16 ms)"]
-    W -->|"on release: Hero"| H["Full Nanite Build (< 50 ms)"]
+    W -->|"while dragging: Draft"| D["Draft Build"]
+    W -->|"on release: Hero"| H["Full Nanite Build"]
     D -->|"atomic BufferSwap"| G["wgpu Render Frame (60-120 FPS)"]
     H -->|"atomic BufferSwap"| G
 ```
 
-* **Draft mode (while actively scrubbing):** Reduced ring segments, skipped hero collar SDF blending, cached bark/venation textures—keeps feedback under **16 ms**.
+* **Draft mode (while actively scrubbing):** Reduced ring segments, skipped hero collar SDF blending, cached bark/venation textures—keeps feedback quick.
 * **Hero refine (on pointer release or idle > 80 ms):** Automatically upgrades to full Nanite opaque geometry, collar blending, displaced bark, and updated telemetry/USD preview.
 * **Latest-wins cancellation:** If the user moves a slider rapidly, intermediate `rev_id` builds abort at epoch boundaries so CPU work is never wasted.
 
@@ -127,13 +127,3 @@ Every interactive gesture compiles down to a **deterministic declarative edit op
 | **`sylva-studio`** *(standalone)* | Primary authoring, look-dev, Nanite inspection, gardener sculpting, Leaf/Prototype Lab, seed curation | Owns `Recipe` state directly in Rust (`wgpu` + `egui`). |
 | **`usdview` (`sylva-py` plugin)** | Viewing/tweaking foliage **inside an assembled USD shot** alongside terrain, lighting, and characters | Thin Python `PluginContainer` calls `sylva-py` / receives hot-reload events from `sylva-studio`. |
 | **MCP Server (`sylva-studio --mcp`)** | Natural-language / AI-agent editing ("make this a windswept coastal pine", "prune lower left limb", "export 5 autumn variants") | Mutates the live studio recipe & pushes updated frames straight into the open viewport in real time. |
-
----
-
-## 5. Phased Rollout (Lean Viewer First)
-
-To keep early focus squarely on **oneshot procedural realism**, `sylva-studio` ships incrementally rather than blocking botanical engineering behind heavy UI scaffolding:
-
-* **Phase 1 — Lean Look-Dev Previewer:** Instanced `wgpu` PBR/SSS viewport, orbit camera, 1.8 m mannequin, species/seed/age/season picker, async Draft/Hero rebuild loop, telemetry HUD, and Export USD. Fast enough to judge every growth, venation, bark, and twig-assembly tweak immediately.
-* **Phase 3 — Diagnostics & Wind Lab:** Adds diagnostic overlays (Wireframe/Density, Prototype Cluster IDs, Branch Order/`UsdSkel`, Voxel Light slice), live GPU wind playback, Leaf/Prototype Lab mini-viewport, LOD split-screen comparison, and Nanite checklist health badges.
-* **Phase 4 — Full Authoring Suite:** Adds the SpeedTree-style Generator DAG node graph, interactive spline curve editors, gardener scissor sculpting (`prune_plane`), `guide_spline` handles, 3D force/obstacle gizmos, parallel Seed Carousel, `"Sync to usdview"`, and live MCP integration.

@@ -164,10 +164,10 @@ status = "open"
 
 [[requirement]]
 id = "G1"
-what = "Strict lodcheck: per view, 3 seeds, all seasons, 6 suns, overlap limit, five rows"
+what = "Strict lodcheck: per view, 3 seeds, all seasons, 6 suns, five rows"
 proof = "LOD check"
 gates = [6]
-status = "check exists, failing; overlap limit proposed"
+status = "check exists, failing"
 
 [[requirement]]
 id = "G2"
@@ -185,10 +185,10 @@ status = "angles and suns checked; shadows open"
 
 [[requirement]]
 id = "G4"
-what = "Overdraw within a budget per level"
+what = "Overdraw reported per level"
 proof = "layers per covered pixel"
 gates = [6]
-status = "measured; limit proposed"
+status = "reported"
 
 [[requirement]]
 id = "G5"
@@ -199,8 +199,8 @@ status = "open"
 
 [[requirement]]
 id = "G6"
-what = "Spruce and cypress at 12M drawn triangles or fewer"
-proof = "drawn-triangle check, picture comparison"
+what = "Fewer stored triangles, parts and instances with no visible loss"
+proof = "bench figures, picture comparison"
 gates = [6]
 status = "open"
 
@@ -276,7 +276,7 @@ status = "usdchecker by hand; Blender open"
 
 [[requirement]]
 id = "J1"
-what = "Studio: every field, 100 ms preview, photo beside, comparison, LOD, wind, undo, measured values only"
+what = "Studio: every field, photo beside, comparison, LOD, wind, undo, measured values only"
 proof = "studio tests, timing"
 gates = [16, 17, 18]
 status = "open"
@@ -297,7 +297,7 @@ status = "open"
 
 [[requirement]]
 id = "K1"
-what = "Speed and memory budgets"
+what = "Speed and memory reported"
 proof = "speed check"
 gates = [16]
 status = "open"

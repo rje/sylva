@@ -1,5 +1,7 @@
 # Competitive & Research Deep Dive
 
+> Background reading. The papers in section 2 are real sources; the product comparisons in section 1 were written from memory and have not been checked.
+
 This document compares the three primary benchmarks Sylva targets—**SpeedTree 9/10**, **FoliMesh (v2)**, and **Unreal Engine 5.7 Nanite Foliage / PVE**—and synthesizes the academic computer-botany and differential-geometry research that powers Sylva's design.
 
 ---
@@ -99,7 +101,7 @@ Sylva deliberately avoids forcing every plant through a single algorithm. Instea
 * **Mechanism:** Exploits **intra- and inter-plant self-similarity**. Instead of growing and storing millions of unique terminal twigs/branches, the system synthesizes a compact library of **multi-scale branch modules** conditioned on local environmental descriptors (light exposure, age, gravity angle, curvature/vigor) and instances/assembles them onto macro skeletons.
 * **Why This Is Sylva's Secret Weapon:**
   * Bridges **botanical realism** directly to **Nanite Assemblies** and **USD `UsdGeomPointInstancer`**.
-  * Growing 16–32 rich, opaque 3D twig/shoot prototypes (complete with bark relief, buds, petioles, and curved veined leaves) and instancing them across 1,000+ terminal sockets delivers **10–50× faster generation** and **20–40× lower memory/disk footprint** than unique per-leaf meshing—while mapping 1:1 to UE5.7 `NaniteAssemblyExternalRefAPI`.
+  * Growing a set of rich, opaque 3D twig/shoot prototypes (complete with bark relief, buds, petioles, and curved veined leaves) and instancing them across 1,000+ terminal sockets is much faster and smaller than unique per-leaf meshing—while mapping 1:1 to UE5.7 `NaniteAssemblyExternalRefAPI`.
 
 ### 2.6 Structural Scaling: Pipe Model Theory & Da Vinci's Rule
 * **Shinozaki et al. (1964) / Da Vinci's Rule:** Branch cross-sectional area is conserved (with species exponent $n \in [2.0, 2.5]$):

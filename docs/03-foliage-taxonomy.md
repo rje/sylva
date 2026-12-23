@@ -8,16 +8,16 @@ To genuinely replace **SpeedTree** and **FoliMesh**, Sylva cannot be a "tree-onl
 
 | # | Family | Examples | Primary Growth Solver | Opaque 3D Nanite Geometry | Instancing Granularity | Wind Rig |
 |---|---|---|---|---|---|---|
-| 1 | **Broadleaf / Deciduous** | Oak, Maple, Birch, Willow, Beech, Olive, Aspen, Poplar | Self-organizing (Pałubicki) + Space-Col (+ Weber–Penn preset) | RMF bark + collar blend + veined cupped 3D leaves/petioles | 8–32 twig/shoot prototypes | Multi-level `UsdSkel` (32–128 bones) + leaf flutter primvars |
-| 2 | **Conifers / Needled** | Pine, Spruce, Fir, Cedar, Cypress, Redwood | Parametric whorled leader + light-based lower self-pruning | Fluted/plated bark + 3D prismatic needle fascicles/sprays + cones | 8–24 bough/needle-spray prototypes | Tapered trunk spine + tiered limb bones |
-| 3 | **Palms & Cycads** | Coconut, Date, Fan Palm, Washingtonia, Sago Cycad | Monopodial curved stem + phyllotactic crownshaft | Ringed leaf-scar trunk + curved rachis + V-folded 3D leaflets | 4–8 full frond prototypes (+ fruit clusters) | Heavy stem bend + 1–2 bones per frond |
-| 4 | **Ferns & Frond Plants** | Sword Fern, Bracken, Boston, Tree Fern | Recursive self-similar L-system + circinate fiddlehead spiral | Tapered stipe/rachis + folded pinnate/bipinnate 3D leaflets | 4–8 frond variants (young fiddlehead → mature) | Basal radial bones curving along rachis |
-| 5 | **Shrubs, Bushes & Hedges** | Boxwood, Laurel, Rhododendron, Hydrangea, Topiary | Multi-stem basal Space-Col inside arbitrary bounding volume | Woody interior twigs + dense layered 3D leaf shoots | 8–16 dense shoot prototypes | Low basal cluster sway + shell flutter |
-| 6 | **Vines, Ivies & Creepers** | English Ivy, Wisteria, Grapevine, Morning Glory | BVH surface-cling agent + catenary hanging spline | Twisted stem + suction/aerial roots + angled 3D leaf/flower clusters | 4–12 stem-node/leaf/bloom prototypes | Anchored wall nodes + pendulum hang chains |
-| 7 | **Grasses, Reeds, Bamboo & Sedges** | Meadow Grass, Pampas, Cattail, Bamboo, Sedge | Clump/rhizome emitter + parabolic cantilever curve | 3D V-creased tapered blades; hollow jointed bamboo culms; 3D spikelets | 6–16 blade/culm/plume clumps | Ground-pinned gradient bend + phase curl |
-| 8 | **Herbaceous, Wildflowers & Crops** | Clover, Lupine, Sunflower, Wheat, Corn, Lavender | Phyllotactic stem + floral meristem rules | Lobed basal rosettes + 3D cupped petals, stamens, husks, grain ears | 6–20 flower/stem/ear prototypes | Per-stalk cantilever + heavier seed-head lag |
+| 1 | **Broadleaf / Deciduous** | Oak, Maple, Birch, Willow, Beech, Olive, Aspen, Poplar | Self-organizing (Pałubicki) + Space-Col (+ Weber–Penn preset) | RMF bark + collar blend + veined cupped 3D leaves/petioles | Twig/shoot prototypes | Multi-level `UsdSkel` + leaf flutter primvars |
+| 2 | **Conifers / Needled** | Pine, Spruce, Fir, Cedar, Cypress, Redwood | Parametric whorled leader + light-based lower self-pruning | Fluted/plated bark + 3D prismatic needle fascicles/sprays + cones | Bough/needle-spray prototypes | Tapered trunk spine + tiered limb bones |
+| 3 | **Palms & Cycads** | Coconut, Date, Fan Palm, Washingtonia, Sago Cycad | Monopodial curved stem + phyllotactic crownshaft | Ringed leaf-scar trunk + curved rachis + V-folded 3D leaflets | Full frond prototypes (+ fruit clusters) | Heavy stem bend + 1–2 bones per frond |
+| 4 | **Ferns & Frond Plants** | Sword Fern, Bracken, Boston, Tree Fern | Recursive self-similar L-system + circinate fiddlehead spiral | Tapered stipe/rachis + folded pinnate/bipinnate 3D leaflets | Frond variants (young fiddlehead → mature) | Basal radial bones curving along rachis |
+| 5 | **Shrubs, Bushes & Hedges** | Boxwood, Laurel, Rhododendron, Hydrangea, Topiary | Multi-stem basal Space-Col inside arbitrary bounding volume | Woody interior twigs + dense layered 3D leaf shoots | Dense shoot prototypes | Low basal cluster sway + shell flutter |
+| 6 | **Vines, Ivies & Creepers** | English Ivy, Wisteria, Grapevine, Morning Glory | BVH surface-cling agent + catenary hanging spline | Twisted stem + suction/aerial roots + angled 3D leaf/flower clusters | Stem-node/leaf/bloom prototypes | Anchored wall nodes + pendulum hang chains |
+| 7 | **Grasses, Reeds, Bamboo & Sedges** | Meadow Grass, Pampas, Cattail, Bamboo, Sedge | Clump/rhizome emitter + parabolic cantilever curve | 3D V-creased tapered blades; hollow jointed bamboo culms; 3D spikelets | Blade/culm/plume clumps | Ground-pinned gradient bend + phase curl |
+| 8 | **Herbaceous, Wildflowers & Crops** | Clover, Lupine, Sunflower, Wheat, Corn, Lavender | Phyllotactic stem + floral meristem rules | Lobed basal rosettes + 3D cupped petals, stamens, husks, grain ears | Flower/stem/ear prototypes | Per-stalk cantilever + heavier seed-head lag |
 | 9 | **Succulents, Cacti & Arid Flora** | *Echeveria*, *Aloe*, *Agave*, Saguaro, Prickly Pear | Vogel golden-angle spiral + fluted/pad morphology | Volumetric beveled fleshy leaves; ribbed columnar stems; 3D spines | Rosette leaf/pad/areole-spine prototypes | Rigid/high-stiffness micro-sway only |
-| 10 | **Fungi, Moss & Epiphytes** | Chanterelle, Amanita, Bracket Shelf, Moss Tufts, Lichen | Host-surface normal scatter + radial cap/gill lathe | Lathe-displaced caps, true 3D gill fins, spongy micro-tuft clusters | 6–16 mushroom/moss/lichen prototypes | Minimal / rigid (soft tuft flutter on hanging moss) |
+| 10 | **Fungi, Moss & Epiphytes** | Chanterelle, Amanita, Bracket Shelf, Moss Tufts, Lichen | Host-surface normal scatter + radial cap/gill lathe | Lathe-displaced caps, true 3D gill fins, spongy micro-tuft clusters | Mushroom/moss/lichen prototypes | Minimal / rigid (soft tuft flutter on hanging moss) |
 | 11 | **Deadwood, Roots & Debris** | Snags, Fallen Logs, Exposed Roots, Leaf Litter | Truncated/broken branch solver + terrain-conform raycast | Splintered break caps, hollow cavities, bark peeling shells, curled dead leaves | Root/stub hero mesh + litter `PointInstancer` | Static (optional loose debris physics) |
 
 ---
@@ -38,7 +38,7 @@ To genuinely replace **SpeedTree** and **FoliMesh**, Sylva cannot be a "tree-onl
 
 ### 2.3 Palms & Cycads
 * **Key Parameters:** Trunk lean/sweep curve, leaf-scar ring spacing & fibrous collar Skirt retention (dead hanging fronds for Washingtonia), frond count, phyllotactic spiral angle, rachis arc, **pinnate** (feather) vs. **palmate** (fan) splitting rules, leaflet tear jitter, coconut/date bunch count.
-* **Geometry Efficiency:** Only 4–8 unique full-frond prototypes (with realistic torn tips and aged droop) are needed per palm tree, keeping assembly memory extremely small.
+* **Geometry Efficiency:** A few unique full-frond prototypes (with realistic torn tips and aged droop) serve a whole palm tree, keeping assembly memory extremely small.
 
 ### 2.4 Ferns & Frond Plants
 * **Key Parameters:** Frond count & radial rosette tilt, **pinnae** recursion depth (1 = simple, 2 = bipinnate, 3 = tripinnate), leaflet taper/curl, **circinate vernation** (uncoiling fiddlehead spiral parameter $u \in [0, 1]$), sori/spore bumps on undersides.
@@ -54,7 +54,7 @@ To genuinely replace **SpeedTree** and **FoliMesh**, Sylva cannot be a "tree-onl
 
 ### 2.7 Grasses, Reeds, Bamboo & Sedges
 * **Key Parameters:** Clump radius, blade count & arching stiffness, V-crease fold depth, tip curl/wilt/dry-tip ratio, culm node interval (for bamboo/reeds), lateral node leaf sprays, seed head / plume geometry.
-* **Nanite Quality Rule:** Every blade is a **4–8 segment tapered 3D V-folded strip** (not a flat alpha quad), providing crisp normal variation across the crease and zero mask overdraw even across dense meadows.
+* **Nanite Quality Rule:** Every blade is a **tapered 3D V-folded strip** (not a flat alpha quad), providing crisp normal variation across the crease and zero mask overdraw even across dense meadows.
 
 ### 2.8 Herbaceous Groundcover, Wildflowers & Crops
 * **Key Parameters:** Rosette vs. upright stem mode, petal count/whorls/cup curvature, disc floret phyllotaxis (sunflower Vogel spiral), sepal/calyx toggle, ear/cob/pod morphology (wheat, corn, beans).

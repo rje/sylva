@@ -4,6 +4,8 @@ You are taking Sylva from a promising generator to a best-in-class one. Work thr
 
 **Current run: M1 and M2 only.** Stop there and show me the results. The later milestones are the plan, not yet the assignment.
 
+**Do not stop between rounds.** Go straight from one fix to the next. Status goes in the "Sylva render review" artifact, not in a message that ends the turn. Stop only when M1 and M2 are done or when something needs me.
+
 ## 1. What "done" means
 
 For any plant my games need, from pasture grass to a hero oak, I reach for Sylva first and never need a second tool. In practice:
@@ -22,26 +24,24 @@ Confirm these before relying on them. If one is wrong, correct it here.
 
 **Works**
 - 34 recipes in 11 families, 8 of them real trees. Same input gives identical output on repeated runs.
-- LOD0–3 plus an 8×8 hemi-octahedral impostor. `sylva lodcheck` compares each with the full plant at its switch size: 153 of 170 pass.
+- LOD0–3 plus an 8×8 hemi-octahedral impostor for every species. `sylva verify --gates 6` judges each view separately.
 - All 34 exports pass `usdchecker`. 21 tests pass.
-- Tree geometry takes about 16–46 ms on this machine when it is idle, and up to twice that when it is busy.
 
 **Broken or weak**
-- 17 `lodcheck` rows fail. The worst are the echeveria impostor (26% too dark, with a colour error of 42 against a limit of 12) and giant bamboo (LOD2, LOD3 and an impostor 21% too bright). Spruce and pine impostors are 19% too bright. Olive and cypress mid LODs are 11–16% off.
-- `lodcheck` itself is too lenient: it averages four views, uses one seed, season and sun direction, measures silhouette overlap without gating it, and exits 0 on failure unless given `--strict`.
+- Every exemplar still fails gate 6, and 16 of 34 species fail gate 4. Current numbers are in `quality/LOG.md`.
 - Oak leaves lost veins and rounded lobes when triangle counts were cut. They look angular up close.
 - Saguaro arm joints show tan patches from LOD1 down. Succulents, fungi and ferns look like plastic. Willow, olive and cypress bark is streaky.
-- Spruce draws 42M triangles and cypress 63M through instancing, which is too heavy for forests.
-- LOD and impostor baking takes roughly 1–5 s per tree.
+- The spruce stores 897K triangles, 864K of them trunk and boughs.
+- LOD and impostor baking takes about 9 s for a spruce on a busy machine.
 - Outside `sylva-species`, roughly 60 source lines compare against species names, mostly in `sylva-render/src/lib.rs` and `collar_sdf.rs`, and over 20 more in `families.rs` branch on `variant`. New species therefore need Rust changes.
 - `families.rs` is 4,239 lines of per-plant code. There are 11 leaf shapes and 11 bark styles, all hard-coded. The `weber_penn` solver only runs another solver.
-- There is no glTF export, collision, compressed textures, CI or license files.
+- There is no glTF export, collision, or compressed textures.
 - The manifest still says `schema_version` 1.0 even though texture orientation, tint and fields have changed.
 - Wind data is exported, but nobody has checked it in motion.
 - Some claims are still fixed text rather than measurements: the gallery's "0% ALPHA-MASKED TRIANGLES" badge and `nanite_alpha_masked_triangles: 0` in the manifest.
 - A 4K oak export takes over 100 MB on disk.
 
-**Lessons from the first 37 rounds.** The earlier agent scored its own work with four critic personas and finished at 7.25/10 while impostors were never rendered, LODs were never compared with their source, about 20 species had triangles facing the wrong way, leaf textures were upside down, and two "PASS" badges were hard-coded. The preview shader hid several of these. **Self-awarded scores are not evidence.** `docs/07-quality-bar-and-critique-protocol.md` is replaced by this document.
+**Lessons from the first 37 rounds.** The earlier agent scored its own work with four critic personas and finished at 7.25/10 while impostors were never rendered, LODs were never compared with their source, about 20 species had triangles facing the wrong way, leaf textures were upside down, and two "PASS" badges were hard-coded. The preview shader hid several of these. **Self-awarded scores are not evidence.**
 
 ## 3. Who uses the output
 
@@ -62,9 +62,9 @@ A partial `UE_5.7` folder exists, so look for the editor program itself, not the
 **Evidence**
 1. Write the check before the fix, and show it failing on the current code.
 2. Prove each check works: inject the defect it is meant to catch and confirm that it fails.
-3. Limits live in `quality/gates.toml`, which starts with every number in this document, unchanged. You may tighten them. Only I may loosen them, remove a check or exclude a species. If you think a limit is wrong, record the argument in `quality/PROPOSALS.md`, leave the gate failing and move on.
+3. Limits live in `quality/gates.toml`. **A limit needs a source or a measurement behind it.** Anything else is a guess: measure it and report it, but do not gate on it. Limits on how plants look and on broken geometry may be tightened by you and loosened only by me.
 4. The same protection covers check code, camera views, seeds, sample sizes and reviewer prompts. Record every change to them in `quality/CHECK_CHANGES.md`, with results before and after on the same assets.
-5. Where this document leaves a limit open, propose a value with the measured baseline. Send me all of them in one message during M1. Until I approve a limit, its gate reports **UNAPPROVED**, which is not a pass. Keep working meanwhile.
+5. Speed, triangle counts and memory are reported, not gated, until I set a limit for a real game. Nanite and traditional engines are measured separately (`docs/08-performance.md`).
 6. Look at the actual pixels of every render you rely on, at full size. Numbers miss ugly; eyes miss 10% brightness shifts. Use both.
 7. The preview renderer shows what an engine would show. It must never compensate for a defect in the asset. Fix the asset.
 8. Compare speed by alternating old and new builds on an idle machine, at least three runs each. This machine's timings vary by up to 2×.
@@ -127,12 +127,12 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 - Offer named presets within a species, such as "old field oak" and "young forest oak".
 
 ### G. LODs, impostors and Nanite
-- Make `lodcheck` strict: tolerances apply to each view separately, over 3 seeds, every season and 6 sun directions, with a minimum silhouette overlap per level (open limit). Every species has all five rows or a stated reason why not. Then make every row pass.
+- Make `lodcheck` strict: tolerances apply to each view separately, over 3 seeds, every season and 6 sun directions, with silhouette overlap reported per level. Every species has all five rows or a stated reason why not. Then make every row pass.
 - Measure the switch itself: render a camera moving through every transition, with crossfade. The largest frame-to-frame change during a switch is at most twice the change in ordinary frames of the same move.
 - Impostors hold up from every angle, including above, under at least 6 sun directions, in every season and with shadows. Close views do not ghost.
-- Measure overdraw for card LODs and keep it within a budget per level (open limit).
+- Measure overdraw for card LODs, report it per level, and keep lowering it.
 - Grass and ground cover get patch-level LODs and a density fade with no visible edge.
-- On the Nanite path, keep spruce and cypress at 12M drawn triangles or fewer with no visible loss.
+- On the Nanite path, lower stored triangles, parts and instances where nothing visible is lost.
 
 ### H. Wind and interaction
 - Wind has layers: trunk sway, branch sway, twig and leaf flutter. Stiffness comes from thickness and length, and all LODs move together.
@@ -149,12 +149,12 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 - Keep USD export passing `usdchecker`, and test its import in Blender.
 
 ### J. Authoring
-- Studio: every recipe field editable, preview within 100 ms while dragging, reference photo beside the plant, side-by-side comparison, LOD and wind preview, undo, and only measured values in its status panel.
+- Studio: every recipe field editable, a preview that keeps up while dragging, reference photo beside the plant, side-by-side comparison, LOD and wind preview, undo, and only measured values in its status panel.
 - `sylva new <name> --from <species>`, a live-reloading `sylva watch`, and a guide that takes a newcomer from nothing to an exported plant.
 - MCP tools that let an AI agent create, render, compare and revise a species without help.
 
 ### K. Speed and engineering
-- On this machine when idle: hero tree geometry within 50 ms, small plants within 2 ms, LODs plus impostor within 1 s per tree, and a 100-asset pack at 2K within 5 minutes using under 8 GB of memory.
+- Report the time and memory for geometry, LODs, impostors and packs. Fix whatever makes iterating slow.
 - Split oversized files along natural seams, as you touch them. Keep the build free of warnings.
 - CI on every push: build, tests, lints and `sylva verify --quick`. Add the MIT and Apache-2.0 license files that `Cargo.toml` names, and keep the README true.
 
@@ -162,7 +162,7 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 
 **Order.** Finish each milestone's gates (section 7) before starting the next.
 
-1. **M1, truth** (gates 1–3): `sylva verify`, defect-injection tests, open limits proposed, reference library for the M2 species, CI. Record the baseline.
+1. **M1, truth** (gates 1–3): `sylva verify`, defect-injection tests, reference library for the M2 species, CI. Record the baseline.
 2. **M2, six exemplars at final quality** (4–9 and 20 for these six): English oak, Norway spruce, saguaro, sword fern, meadow grass, fly agaric. This proves the bar can be reached before scaling up.
 3. **M3, delivery** (13 for the exemplars, 14, 15): glTF, collision, KTX2 and wind, working in MAGE, Bevy and Blender.
 4. **M4, generality** (10, 12, and 4–9 and 20 for all 34 existing species): remove special cases and build the parts system.
@@ -198,7 +198,7 @@ To keep reviews honest:
 
 ## 7. Scorecard
 
-Every row must pass on a fresh clone after `sylva verify --setup`. MISSING, UNAPPROVED and NOT RUN are not passes. Two exceptions: gate 14 may say NOT RUN, and gate 13 may say PASS WITH PATCH.
+Every row must pass on a fresh clone after `sylva verify --setup`. MISSING and NOT RUN are not passes. Two exceptions: gate 14 may say NOT RUN, and gate 13 may say PASS WITH PATCH.
 
 | # | Gate | Passes when |
 |---|---|---|
@@ -217,12 +217,12 @@ Every row must pass on a fresh clone after `sylva verify --setup`. MISSING, UNAP
 | 13 | MAGE, Bevy, Blender | The six exemplars and one full biome pack import with no manual step. The same plant, light and camera in Sylva and in the engine agree within 10% on coverage and 15% on brightness, and height matches the manifest within 1% |
 | 14 | Unreal, Unity | The automated import test passes, or says NOT RUN because no editor is installed |
 | 15 | Wind | Measured over 5 s at three wind speeds: roots move under 1 mm, no edge stretches more than 5%, attached parts stay within 1 mm of their parent, and LODs differ by under 1 pixel at their switch distance. Reviewers see no fault in frame strips |
-| 16 | Generation speed | All section 5K budgets met on an idle machine |
-| 17 | Authoring | A fresh agent with only the guide makes and exports a species, drawn as in gate 10, that passes gates 3–7, 9 and 20, in 10 minutes or less of logged tool time |
+| 16 | Generation speed | Time and memory are reported for every species, and none got slower without a logged reason |
+| 17 | Authoring | A fresh agent with only the guide makes and exports a species, drawn as in gate 10, that passes gates 3–7, 9 and 20 |
 | 18 | Honest docs | Every claim in the README, docs, badges and manifest is true and comes from, or names, its check |
 | 19 | Nothing skipped | Every bullet in section 5 has a check or review in `quality/requirements.toml`, and all of them pass |
 | 20 | Close-up | Shown the 0.5 m and 3 m views beside a reference photo, no majority of reviewers reports a plastic look, wrong leaf shape, streaks, seams or visible tiling, for any species |
-| 21 | Runtime cost | A MAGE scene and a Bevy scene, each with 2,000 trees, 10,000 shrubs and a dense grass field from one biome pack, stay within limits for frame time, draw calls, texture memory and download size at 1440p on this machine (open limits) |
+| 21 | Runtime cost | Reported, with limits only once I set them: a MAGE scene and a Bevy scene, each with 2,000 trees, 10,000 shrubs and a dense grass field from one biome pack: frame time, draw calls, texture memory and download size at 1440p on this machine |
 
 **Counting rules for gate 11.** A species is a distinct botanical species, or a fantasy design with its own brief. Cultivars, ages, presets, game states and level-building parts do not count. Trees are woody plants over 5 m tall when mature, plus palms. Every plant named in the table is included, each cell has at least 4 species, and no genus supplies more than 4. Shown whole plant, leaf and bark, reviewers can tell apart any two species of one genus.
 
