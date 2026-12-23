@@ -134,7 +134,11 @@ def check(folder):
     done, log = folder / "reference/unreal.json", folder / "reference/unreal.log"
     done.unlink(missing_ok=True)
     env = os.environ | {"SYLVA_PLANT": str(folder)}
-    args = [str(EDITOR), str(project()), f'-ExecCmds=py "{HERE / "check_import.py"}"', "-RenderOffscreen", "-unattended", "-nosplash", "-nopause", "-stdout", "-FullStdOutLogOutput"]
+    if " " in str(HERE):
+        # The editor ends the command at an inner quote, so such a path cannot be handed over.
+        print(f"IMPORT NOT RUN {folder.name}: the path of this script must not contain a space: {HERE}")
+        return None
+    args = [str(EDITOR), str(project()), f'-ExecCmds=py {HERE / "check_import.py"}', "-RenderOffscreen", "-unattended", "-nosplash", "-nopause", "-stdout", "-FullStdOutLogOutput"]
     why = ""
     with open(log, "w") as out:
         run = subprocess.Popen(args, env=env, stdout=out, stderr=subprocess.STDOUT)
@@ -148,15 +152,22 @@ def check(folder):
         if why:
             run.kill()
         run.wait()
+    if why.startswith("less than"):
+        print(f"IMPORT NOT RUN {folder.name}: {why}")
+        return False
     if not done.exists():
         print(f"IMPORT FAIL {folder.name}: {why or 'the editor stopped early'}; see {log}")
         return False
     r = json.loads(done.read_text())
     doc, views = json.loads((folder / "reference/views.json").read_text()), []
-    for k, view in enumerate(doc["views"] if r["size"] else []):
-        raw = folder / f"reference/unreal_{k}.f32"
-        a, b = ours(folder / "reference" / view["images"]["full"]), theirs(raw, r["size"], doc["size"])
-        raw.unlink()
+    for k, view in enumerate(doc["views"] if r["over"] else []):
+        a, b = ours(folder / "reference" / view["images"]["full"]), []
+        for over in r["over"]:
+            raw = folder / f"reference/unreal_{k}_{over}.f32"
+            b.append(theirs(raw, doc["size"] * over, doc["size"]))
+            raw.unlink()
+        # The height from the finer picture; the rest from the coarser one, where Nanite has to hold up.
+        b = (b[1][0], *b[0][1:])
         views.append({"outline": b[0] / a[0], "coverage": b[1] / a[1], "light": [a[2], b[2]]})
         if abs(views[-1]["outline"] - 1) > 0.01 or abs(views[-1]["coverage"] - 1) > 0.10:
             r["problems"].append(f"view {k} does not match")

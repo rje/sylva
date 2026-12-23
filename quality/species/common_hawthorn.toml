@@ -110,6 +110,17 @@ width = 1280
 height = 1707
 note = "Winter: upright young stems with stiff side shoots at wide angles, short spine-tipped twigs and one leftover haw."
 
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Crataegus_monogyna_in_Aveyron_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Crataegus_monogyna_in_Aveyron_01.jpg/1280px-Crataegus_monogyna_in_Aveyron_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Golik"
+sha256 = "c587ddd5e333876a122fe7b68b77f965999b1ff9d8aced2a95a4d060640c3c31"
+width = 1280
+height = 938
+note = "Close view in May: many white flowers with pink-red anthers in flat clusters, deeply lobed glossy leaves on a grey twig."
+
 [[trait]]
 name = "height"
 unit = "m"

@@ -1,0 +1,164 @@
+species = "Juniperus communis"
+genus = "Juniperus"
+name = "Common juniper (upright shrub)"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Sunny open ground: heath, chalk downland, limestone hills, rocky slopes and open pine or birch woods."
+spacing_m = [1.5, 5.0]
+
+[look]
+habit = "The upright form: a dense, narrow column or cone, usually several near-vertical stems from the base, several times taller than wide, with a ragged outline of many small pointed shoot tips. Young plants are tight narrow columns; older ones broaden, become conical or irregular, split apart under snow and show brown dead patches and bare lower wood."
+branching = "Stems and branches rise steeply, close to parallel; countless fine three-angled reddish-brown twigs, erect or with slightly nodding tips in some plants. No clear leader in most."
+bark = "Grey-brown to red-brown, peeling in thin long stringy strips; old stems fissured."
+leaves = "Stiff, sharp awl-shaped needles in whorls of three, 6 to 20 mm long and about 1 to 2 mm wide, standing out from the twig at 30 to 90 degrees. Upper (inner) face hollow with one broad white band; outer face green and keeled. From a distance the plant is grey-green to dull blue-green; bronze to brown tinge in cold winters."
+flowers_fruit = "Male and female on separate plants. April to May: tiny yellow pollen cones on male plants. Female plants carry round berry-like cones 6 to 9 mm, green the first year, ripening blue-black with a grey bloom in the second or third, so green and dark ones sit together."
+seasons = "Evergreen. Spring: yellow pollen cones and pale new growth. Autumn: cones ripen. Winter: may turn bronzed."
+recognise = ["prickly needles in threes with one white stripe", "dense narrow upright grey-green column", "blue-black bloomy berry cones mixed with green ones", "stringy peeling bark"]
+confused_with = "Italian cypress has soft scale leaves pressed to the twig and grows far taller; yew has flat soft needles and red arils; other junipers have scale leaves or two white stripes."
+
+[build]
+closest = "italian_cypress"
+parts = ["stem", "needle", "cone"]
+hard = "Needle foliage with whorls of three at close range, and a column that is ragged and multi-stemmed, not a smooth cypress spindle. Very variable form. Height and width come from different sources (width from a columnar cultivar); no stem diameter for the shrub form was found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/129698396"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/220446252/large.jpeg"
+license = "CC0 1.0"
+author = "Jens Ullenius (jensu)"
+sha256 = "9333fb68c305a8130c668ad79d9b5f2d1257fd3be1b3edc6c3b1fa0adad861d6"
+width = 1024
+height = 683
+note = "Upright juniper on dry grassland: a dense dark broad-based column to cone with a ragged pointed top, foliage to the ground; narrower columns stand behind."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/47886187"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75960468/large.jpg"
+license = "CC0 1.0"
+author = "Jonathan Hughes (jonnyecology)"
+sha256 = "4de9d7183fa19a329814a0b93fcb494b0d3350f2b29f5f6af0918457a0d30fca"
+width = 768
+height = 1024
+note = "Tall old juniper seen close: irregular upright mass of many shoot clusters, leaning top, olive-grey green."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/403947076"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/741741840/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "0b75eba89f04f9e7b81109fa289007a0d535d2d6219c69ce97c8eb29c88829a3"
+width = 1024
+height = 768
+note = "Broad multi-stemmed juniper on a rocky slope: wider than the column form, outer shoot tips nodding, bare lower branches showing."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/46958014"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74472758/large.jpeg"
+license = "CC BY 4.0"
+author = "Szymon Bigos (mrbigos)"
+sha256 = "65a2e973d6e816b58fdf801a582e6e92f9c5ac618e02ce98ebcf0259a27cc646"
+width = 576
+height = 1024
+note = "Broken lower stems: several thin reddish-brown stems with shredding bark under dense needle sprays."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/102901932"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/172111527/large.jpeg"
+license = "CC0 1.0"
+author = "Ben Keen (benkeen)"
+sha256 = "8e86e74e1c10c4a2a4f21213b96f4cfc94f0f8081b9c50683fe6f4b6d06b4309"
+width = 768
+height = 1024
+note = "Needles in whorls of three standing wide from red-brown twigs, each sharp with a broad white band on the upper face."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/186948608"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/326823075/large.jpeg"
+license = "CC0 1.0"
+author = "Dezene Huber (docdez)"
+sha256 = "297ead6601d22b8406566491c2f371351e4ffd8df0dab95968b6972ec206a8ed"
+width = 768
+height = 1024
+note = "Female shoot loaded with round cones covered in a pale bloom, among prickly yellow-green needles."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/239557557"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/426679150/large.jpeg"
+license = "CC BY 4.0"
+author = "Ignat Platonov (ignat_platonov)"
+sha256 = "9607fe5a6429303a54befa6ab7c301c86f12bd3475a276b619b797368b6fa3f4"
+width = 768
+height = 1024
+note = "Ripe blue-black cones with bloom along an upright shoot in autumn, some needles bronzed."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 3.7
+source = "https://www.treesandshrubsonline.org/articles/juniperus/juniperus-communis/"
+quote = "A shrub of spreading habit, sometimes a small tree, usually 6 to 12 ft high (occasionally 20 to 40 ft) [converted from feet]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://plants.ces.ncsu.edu/plants/juniperus-communis-hibernica/"
+quote = "Width: 2 ft. 0 in. - 4 ft. 0 in. [Note: this is the upright cultivar 'Hibernica' (5 to 15 ft tall), used because no width for wild upright plants was found]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.006
+max = 0.02
+source = "https://www.treesandshrubsonline.org/articles/juniperus/juniperus-communis/"
+quote = "Leaves spreading, 1⁄4 to 5⁄8 in. long, 1⁄16 in. wide [Also https://www.conifers.org/cu/Juniperus_communis.php: \"Tree or upright shrub, leaves 15-20(-25) mm long\"] [Note: min converted from 1/4 in, max from conifers.org]"
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.0008
+max = 0.0024
+source = "https://www.conifers.org/cu/Juniperus_communis.php"
+quote = "boat-shaped, 4-25 × 0.8-2.4 mm"
+
+[[trait]]
+name = "needles_per_whorl"
+unit = "count"
+min = 3
+max = 4
+source = "https://www.conifers.org/cu/Juniperus_communis.php"
+quote = "Leaves in alternating whorls of 3 (rarely 4)"
+
+[[trait]]
+name = "needle_angle"
+unit = "deg"
+min = 30
+max = 90
+source = "https://www.conifers.org/cu/Juniperus_communis.php"
+quote = "spreading to 30-90° from nodes 2-15 mm apart"
+
+[[trait]]
+name = "whorl_spacing"
+unit = "m"
+min = 0.002
+max = 0.015
+source = "https://www.conifers.org/cu/Juniperus_communis.php"
+quote = "from nodes 2-15 mm apart"
+
+[[trait]]
+name = "cone_diameter"
+unit = "m"
+min = 0.006
+max = 0.009
+source = "https://www.conifers.org/cu/Juniperus_communis.php"
+quote = "Seed cones 6-9 mm diameter, smaller or slightly larger than leaf length."

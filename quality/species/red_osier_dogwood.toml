@@ -9,7 +9,7 @@ spacing_m = [1.5, 3.0]
 
 [look]
 habit = "A loose, rounded, many-stemmed clump, about as wide as tall, spreading by lower stems that lie down and root, so plants merge into thickets. In full sun dense and compact with many side shoots; in shade open and sprawling with few branches."
-branching = "Branches and buds in OPPOSITE pairs. Many slender, straight, mostly unbranched young stems rising from the base at steep angles; older stems fork, arch outward and the lowest lie along the ground. Twigs thin, under 2 mm at the tips."
+branching = "Branches and buds in OPPOSITE pairs. Many (about 18 per shrub in one study of 186 plants) slender, straight, mostly unbranched young stems rising from the base at steep angles; older stems fork, arch outward and the lowest lie along the ground. Twigs thin, under 2 mm at the tips."
 bark = "Young stems smooth and glossy, bright red to dark blood-red (deepest in winter, greener in spring), dotted with many pale raised lenticels. Old stem bases turn grey-brown and crack."
 leaves = "Opposite, simple, ovate to lance-oval, entire smooth edge, pointed tip, rounded to wedge base, short red-tinged petiole. 5 to 7 side veins each side curving forward and running nearly parallel to the edge toward the tip (arcuate). Upper side medium to dark green with sunken veins; underside paler, whitish green with fine flat hairs."
 flowers_fruit = "Flat-topped clusters (cymes) 2 to 6 cm across of small four-petalled creamy white flowers at shoot tips, late spring to early summer. Fruit: round white (sometimes bluish) berries 4 to 10 mm, 10 to 30 to a cluster, on reddish stalks, late summer."
@@ -181,11 +181,3 @@ min = 10
 max = 30
 source = "https://research.fs.usda.gov/feis/species-reviews/corser"
 quote = "Generally 10 to 30 fruits develop per inflorescence"
-
-[[trait]]
-name = "stems_per_shrub"
-unit = "count"
-min = 10
-max = 25
-source = "https://research.fs.usda.gov/feis/species-reviews/corser"
-quote = "\"the average number of stems/shrub was 18.3, and the canopy diameter of shrubs averaged 4.1 feet (1.3 m)\" (a study of 186 Wisconsin shrubs; min and max are a chosen spread around that mean)"

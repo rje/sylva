@@ -115,3 +115,12 @@ files = [
   { path = "textures/rock_moss_set_02_nor_gl_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_nor_gl_2k.jpg", sha256 = "5d2d7095a4ad459b40d3da2c5d9083e0735484a7df6033ac696e4379fb2e86f3" },
   { path = "textures/rock_moss_set_02_rough_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_02/rock_moss_set_02_rough_2k.jpg", sha256 = "89a178fc23de0c3df2f316a869bcd74a3c17bc646405a3ba66e4c6c51230a9e6" },
 ]
+
+[[tool]]
+name = "gltf-validator"
+page = "https://github.com/KhronosGroup/glTF-Validator"
+license = "Apache-2.0"
+gates = [1, 13]
+files = [
+  { path = "gltf-validator-2.0.0-dev.3.10.tgz", url = "https://registry.npmjs.org/gltf-validator/-/gltf-validator-2.0.0-dev.3.10.tgz", sha256 = "4e03dbdc3bc0d1342afd5d2d7ae341a7e3474502ccb872b02dbbaddaee0fdec6" },
+]

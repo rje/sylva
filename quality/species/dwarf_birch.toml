@@ -132,9 +132,9 @@ source = "https://www.treesandshrubsonline.org/articles/betula/betula-nana/"
 quote = "Male catkins c. 4 × 2.25 mm with rounded brown scales [Note: range is about 4 mm]"
 
 [[trait]]
-name = "petiole_length"
+name = "fruiting_catkin_length"
 unit = "m"
-min = 0.001
-max = 0.003
+min = 0.01
+max = 0.012
 source = "https://www.treesandshrubsonline.org/articles/betula/betula-nana/"
-quote = "Petiole to c. 3 mm. [Note: the page gives only the upper figure; 1 mm stands for short]"
+quote = "Fruiting catkins erect, ± cylindrical, to 10 (–12) × c. 4 mm. [Note: these are the page's upper figures, so small catkins are shorter]"

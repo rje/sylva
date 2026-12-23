@@ -13,6 +13,7 @@ FOLDER = os.environ["SYLVA_PLANT"]
 REF = os.path.join(FOLDER, "reference")
 SETTLE = 400  # Frames before the first picture: shaders and Nanite data are built while the editor idles.
 OVER = 2  # Pixels per pixel of the reference pictures, each way.
+FINE = 4  # The same for the outline: a top shoot thinner than a pixel falls between coarser samples.
 sys.path.insert(0, HERE)
 
 
@@ -53,13 +54,13 @@ def structure(actor, manifest, importer):
     return placed, problems
 
 
-def camera(world, actors, view, doc, source):
+def camera(world, actors, view, doc, source, over=OVER):
     """A camera like Sylva's that sees only the plant (scene colour, with coverage), or everything (the finished picture)."""
     scene = source == unreal.SceneCaptureSource.SCS_SCENE_COLOR_HDR
     eye, target = to_unreal(view["eye"]), to_unreal(view["target"])
     spawn = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class
     cap = spawn(unreal.SceneCapture2D, eye, unreal.MathLibrary.find_look_at_rotation(eye, target))
-    size = doc["size"] * OVER
+    size = doc["size"] * over
     kind = unreal.TextureRenderTargetFormat.RTF_RGBA32F if scene else unreal.TextureRenderTargetFormat.RTF_RGBA8_SRGB
     comp = cap.capture_component2d
     comp.texture_target = unreal.RenderingLibrary.create_render_target2d(world, size, size, kind)
@@ -68,7 +69,8 @@ def camera(world, actors, view, doc, source):
         comp.set_editor_property(key, value)
     if scene:
         comp.set_editor_property("primitive_render_mode", unreal.SceneCapturePrimitiveRenderMode.PRM_USE_SHOW_ONLY_LIST)
-        comp.set_editor_property("show_only_actors", actors)
+        for actor in actors:
+            comp.show_only_actor_components(actor)
     return comp
 
 
@@ -85,11 +87,12 @@ def run():
             actor.set_actor_rotation(unreal.MathLibrary.make_rot_from_x(unreal.Vector(-x, -z, -y)), False)
         elif isinstance(actor, unreal.SkyLight):
             actor.light_component.set_editor_property("real_time_capture", True)
+            actor.light_component.recapture_sky()
     plant = sylva_import.place(FOLDER)
     placed, problems = structure(plant, manifest, sylva_import)
     parts = everything(plant)
     sources = unreal.SceneCaptureSource
-    raw = [camera(world, parts, v, doc, sources.SCS_SCENE_COLOR_HDR) for v in doc["views"]]
+    raw = [camera(world, parts, v, doc, sources.SCS_SCENE_COLOR_HDR, over) for v in doc["views"] for over in (OVER, FINE)]
     pretty = camera(world, parts, doc["views"][0], doc, sources.SCS_FINAL_COLOR_LDR)
     frame = [0]
 
@@ -102,20 +105,19 @@ def run():
             if frame[0] < SETTLE * 2:
                 return
             unreal.unregister_slate_post_tick_callback(handle)
-            size = doc["size"] * OVER
             for k, comp in enumerate(raw):
                 comp.capture_scene()
                 px = unreal.RenderingLibrary.read_render_target_raw(world, comp.texture_target, False)
-                with open(os.path.join(REF, f"unreal_{k}.f32"), "wb") as f:
+                with open(os.path.join(REF, f"unreal_{k // 2}_{(OVER, FINE)[k % 2]}.f32"), "wb") as f:
                     array.array("f", (c for p in px for c in (p.r, p.g, p.b, p.a))).tofile(f)
             unreal.RenderingLibrary.export_render_target(world, pretty.texture_target, REF, "unreal.png")
-            finish({"engine": unreal.SystemLibrary.get_engine_version(), "instances": placed, "problems": problems, "size": size})
+            finish({"engine": unreal.SystemLibrary.get_engine_version(), "instances": placed, "problems": problems, "over": [OVER, FINE]})
         except Exception:
             stop()
 
     def stop():
         unreal.unregister_slate_post_tick_callback(handle)
-        finish({"engine": "", "instances": placed, "problems": problems + [traceback.format_exc()], "size": 0})
+        finish({"engine": "", "instances": placed, "problems": problems + [traceback.format_exc()], "over": []})
 
     handle = unreal.register_slate_post_tick_callback(tick)
 
@@ -123,4 +125,4 @@ def run():
 try:
     run()
 except Exception:
-    finish({"engine": "", "instances": 0, "problems": [traceback.format_exc()], "size": 0})
+    finish({"engine": "", "instances": 0, "problems": [traceback.format_exc()], "over": []})

@@ -148,3 +148,13 @@ the ratios for sun, sky and surface colour separately, to tell a light error fro
   surface follows its tilt.
 - New test `stored_light_matches_rays_where_a_camera_looks` (run with `--ignored`, it grows whole plants): stored light within 0.8 to 1.25 of rays, on both sides of the leaves
   a camera sees. Before the last fix the spruce was at 1.25 and 1.36 and would have failed.
+
+## Unreal import test (new, part of gate 14)
+- `python3 engines/unreal/check.py <export>`: parts placed, materials and Nanite against the manifest; outline within 1% and covered area within 10% of our own pictures in three
+  views. Light is written down, not judged: Unreal's sky and exposure are its own.
+- The outline is measured in a picture with 4 x 4 samples a pixel, the covered area in one with 2 x 2. With 2 x 2 for both, the spruce's top shoot, thinner than a pixel, fell between
+  the samples and the tree came out 1.2% short with every part in place. Limits unchanged.
+- Stopped for lack of disk space it says NOT RUN and still ends with an error, so it cannot pass by not running.
+
+## Sources of species definitions (new, not a gate)
+- `tools/species/audit.py` looks for each quoted measurement on the page it names; `tools/species/photos.py` compares each photo's license and species name with its site.

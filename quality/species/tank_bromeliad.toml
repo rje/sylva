@@ -1,0 +1,156 @@
+species = "Aechmea fasciata"
+genus = "Aechmea"
+name = "Silver vase bromeliad (urn plant)"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Atlantic forest of south-eastern Brazil, growing on tree trunks, branches and rocks as well as on the ground; water and litter collect in the leaf funnel. Widely grown in pots and tropical gardens."
+spacing_m = [0.3, 0.8]
+
+[look]
+habit = "One stemless rosette of stiff broad leaves whose wide bases wrap tightly round each other into an upright vase or urn that holds water; upper parts spread and arch outward. At maturity one erect pink flower head rises from the centre; after flowering that rosette slowly dies while one or more side rosettes (pups) grow from its base, giving small clumps."
+branching = "No trunk or branches: leaves spiral from a very short stem, the youngest upright in the middle, the oldest outermost, spread and lowest. The single flower stalk is stiff, about 1 cm thick, sheathed in pink bracts."
+bark = "none"
+leaves = "Strap-shaped, the same width most of the way, with a broad sheathing base, a rounded blunt end tipped by a short spine, and small dark spines regularly along both edges. Stiff, leathery, channelled (U-shaped in section, strongly so toward the base). Grey-green to deep green with irregular horizontal silver-white bands of fine scales, strongest on the back; some forms are almost wholly silver."
+flowers_fruit = "A dense, branched, pyramid-to-head-shaped cluster about 8 to 12 cm tall of many sharp, spine-edged, rose-pink bracts, with small three-petalled flowers peeping out: blue-violet when fresh, turning red. The pink head stays for months. Small berries follow."
+seasons = "Evergreen all year. Flowering once per rosette, mainly spring in cultivation; the pink head lasts several months, then browns and the parent rosette declines as pups grow."
+recognise = ["a water-holding vase of broad stiff leaves banded silver on grey-green", "toothed (black-spined) leaf edges and a blunt, spine-tipped end", "one spiky bright pink head on a short stalk from the centre", "small blue-violet flowers among the pink bracts"]
+confused_with = "Guzmania lingulata has glossy smooth-edged thin green leaves and a red-orange star of bracts; other Aechmea have different flower heads and no silver banding; Billbergia has a narrower tube and a hanging spike."
+
+[build]
+closest = "echeveria_rosette"
+parts = ["leaf", "stem", "flower"]
+hard = "The vase must be real geometry: wide leaf bases overlapping into a closed cup that could hold water, deeply channelled blades, marginal spines, rounded tip, cross-bands of silver scale (a texture that varies along the leaf, not with veins), and a bract head made of many narrow spiny bracts. Leaf length varies widely (35-45 cm in one patented cultivar, 45-90 cm in the general account); potted plants are near the low end, so model about 0.45 m. The count of leaves is from two patented cultivars, not wild plants. No tank volume figure was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Aechmea_fasciata_Parc_floral_de_Paris.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Aechmea_fasciata_Parc_floral_de_Paris.jpg/1280px-Aechmea_fasciata_Parc_floral_de_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "This illustration was made by Citron You must credit this : Citron / CC-BY-SA-3."
+sha256 = "b722b7227c50fdf882300143c9904b618ec8f5a066011f1e4173034ac7650cb0"
+width = 1280
+height = 1018
+note = "Greenhouse plants on a log: upright open vase of broad, strongly silver leaves with green showing through, fine even teeth on the edges, one pink head just above the leaf tops, a second rosette beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/283597239"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/509602215/large.jpg"
+license = "CC0"
+author = "filipeprates (filipeprates)"
+sha256 = "159872cd273c2cffcd9a837e94583ad4a1665ca5f830d9416ceac8cd8b3b98b2"
+width = 1024
+height = 576
+note = "Side view of a flowering rosette with darker, narrower leaves arching far out nearly level, the flower stalk standing in the centre."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/410285555"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/754535066/large.jpg"
+license = "CC BY 4.0"
+author = "Donald Davesne (donalddavesne)"
+sha256 = "0eb4a0ea6d44805e7df837c95b4358eef4a2bf5d6b65395353c59b2c22064ccf"
+width = 1024
+height = 768
+note = "Wild plant on a tree trunk in forest: clustered rosettes with long green, weakly banded leaves bent and arching, pink head in the middle."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/200323024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/353407139/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "3e162bbf4d5ecf4b6b685534d6c84337ba6fd13dc1c19d71247b604760985d0f"
+width = 1024
+height = 768
+note = "Leaf vase close up: broad blades with rounded ends, rows of dark spines on the edges, silver cross-bands, a long pink stalk carrying a spiky head well above the funnel."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/263695019"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/473766460/large.jpeg"
+license = "CC BY 4.0"
+author = "Fabricio Carvalho da Silva (fabriciocs)"
+sha256 = "4f89c111e2ced9f96447774345154b8e69b1af18dbd5793ebfa4cd3c71c32b1a"
+width = 768
+height = 1024
+note = "Flower head from the side: narrow toothed pink bracts radiating, blue-violet flowers emerging among them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/176211215"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/306326150/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Shiva Pires (shivapires)"
+sha256 = "a459b0027530d503e92cf2e84a02719cc66849c1d274667f86155973467b2a38"
+width = 768
+height = 1024
+note = "Dense young head of pink bracts and buds seated on broad channelled dark green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Aechmea_fasciata_Edinburgh_botanical_garden_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Aechmea_fasciata_Edinburgh_botanical_garden_01.jpg/1280px-Aechmea_fasciata_Edinburgh_botanical_garden_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Syrio"
+sha256 = "cf8219dee7aef8c4e124f7ae36a34733cb8b8575209bf321f7b34813d0da6303"
+width = 1280
+height = 960
+note = "Deep pink heads in cultivation: a cone of many sharp, toothed bracts, larger and spreading at the bottom."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://plants.ces.ncsu.edu/plants/aechmea-fasciata/"
+quote = "The plant grows 1 to 3 feet tall and 1 to 2 feet wide and forms a basal rosette that resembles an urn or vase. (converted from feet)"
+
+[[trait]]
+name = "rosette_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/aechmea-fasciata/"
+quote = "The plant grows 1 to 3 feet tall and 1 to 2 feet wide (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.35
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Aechmea_fasciata"
+quote = "\"It has elliptic–oval-shaped leaves 45–90 cm (18–35 in) long and arranged in a basal rosette pattern.\" (max) [min from https://patents.google.com/patent/USPP10665, cultivar 'Grey Ghost': \"The basal leaves are approximately 35 to 45 cm. in length\"; model near the low end]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/aechmea-fasciata/"
+quote = "\"Leaf Width: 1-3 inches\" (converted) [https://en.wikipedia.org/wiki/Aechmea_fasciata: \"The 6 cm (2 in) wide leaf blade\"; model about 0.06]"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.3
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Aechmea_fasciata"
+quote = "The inflorescence stem has a diameter of 1 cm and a length of 30–40 cm (12–16 in)."
+
+[[trait]]
+name = "leaves_per_rosette"
+unit = "count"
+min = 16
+max = 23
+source = "https://patents.google.com/patent/USPP37665"
+quote = "\"Quantity of leaves per rosette.—23.\" (cultivar 'A2508') [min from https://patents.google.com/patent/USPP10665: \"The plant commonly produces approximately 16 leaves before producing an inflorescence.\" (cultivar 'Grey Ghost')]"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.023
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Aechmea_fasciata"
+quote = "\"The three 3 cm (1 in) long petals are fused into a short tube.\" (max) [min from https://patents.google.com/patent/USPP37665: petals \"Length: Average 2.3 cm\"]"

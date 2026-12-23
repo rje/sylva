@@ -164,10 +164,10 @@ quote = "In swamp cypress (variety distichum) leaves are in 2 ranks, 10-17 mm lo
 [[trait]]
 name = "knee_height"
 unit = "m"
-min = 0.1
+min = 0.0
 max = 1.0
 source = "https://www.conifers.org/cu/Taxodium_distichum.php"
-quote = "often with brown, woody “knees” projecting up to 1 m from the ground nearby (min 0.1 m is a chosen floor: https://research.fs.usda.gov/silvics/baldcypress says \"These knees vary in height from several centimeters to more than 3.7 m (12 ft)\")"
+quote = "often with brown, woody “knees” projecting up to 1 m from the ground nearby (min 0 because the page gives only an upper figure; https://research.fs.usda.gov/silvics/baldcypress says \"These knees vary in height from several centimeters to more than 3.7 m (12 ft)\")"
 
 [[trait]]
 name = "cone_diameter"

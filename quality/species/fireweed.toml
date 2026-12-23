@@ -1,0 +1,126 @@
+species = "Chamaenerion angustifolium"
+genus = "Chamaenerion"
+name = "Fireweed"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Burns, clearings, roadsides, gravel bars and woodland edges in full sun."
+spacing_m = [0.2, 0.6]
+
+[look]
+habit = "Tall, slender, upright perennial with a single mostly unbranched stem per shoot, growing in dense colonies from creeping roots. Narrow leafy column topped by a long tapering flower spire."
+branching = "Stems erect, straight, usually unbranched or with a few short upper branches; green to red, smooth below, sometimes hairy above."
+bark = "none"
+leaves = "Willow-like: narrow lance-shaped, 5 to 20 cm long and up to 5 cm wide, pointed, almost stalkless, spirally alternate all the way up and angled outward; margin mostly toothless and slightly wavy; a cream-white midrib and side veins that loop together before the edge."
+flowers_fruit = "Long loose spike blooming from bottom to top: seed pods below, open flowers in the middle, drooping purplish buds at the tip. Flowers about 2.5 cm across, 4 broad rounded pink-magenta petals alternating with 4 narrow darker sepals, 8 long stamens and a long style split into 4 curled lobes, sitting on a long reddish ovary like a stalk. Pods slender, upright, purplish red, splitting from the tip to release seeds with white silky tufts."
+seasons = "Dies to the ground in winter (dry pale stems may stand). Red shoots in May; leafy to June; flowers June to August; August to September white seed fluff and red to orange foliage."
+recognise = ["Tall spire of magenta four-petalled flowers", "Buds above, flowers in the middle, long upright pods below at once", "Narrow willow-like leaves spiralling up an unbranched stem", "White cottony seed fluff from split pods"]
+confused_with = "Purple loosestrife has opposite leaves, a dense narrow spike and 6 petals; great willowherb is hairy, branched, with notched petals and toothed leaves."
+
+[build]
+closest = "sunflower"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "One inflorescence holds buds, open flowers and split pods in sequence; seed fluff. Stem diameter and flowers per spike were not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/176868950"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/307544597/large.jpg"
+license = "CC BY 4.0"
+author = "sblumen"
+sha256 = "b7d1f45ed0e79352121f8677ff5175a8164c01873c74d225dfec4d2e9fa0d928"
+width = 1024
+height = 768
+note = "A colony: many straight unbranched stems of similar height, densely clothed in narrow leaves to the top, each ending in a magenta spire."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Maitohorsma_(Epilobium_angustifolium).JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Maitohorsma_%28Epilobium_angustifolium%29.JPG/1280px-Maitohorsma_%28Epilobium_angustifolium%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "kallerna"
+sha256 = "2f46d05903406a73d109deca70611263942263274febc7db62c87a446f9c4e41"
+width = 1280
+height = 2850
+note = "Upper stem: long narrow willow-like pointed leaves with a pale midrib, set singly and spiralling up a reddish stem below the flower spike."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/128961136"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/219098926/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo"
+sha256 = "88f7abe5b7a99eb290f1ef94082fa7f63f9f1b91182e6b7c801338f7c56f67e2"
+width = 768
+height = 1024
+note = "One spike: drooping buds on arched stalks at the tip, a dense ring of open flowers below, long white styles with 4 curled lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/156752596"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/271082135/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman"
+sha256 = "cb118f84d555c16c3c4ba73f5cb4351aec1b2efe960d0ba0ef5fa9397d870141"
+width = 1024
+height = 686
+note = "One flower: 4 broad veined pink-magenta petals, 4 narrow darker sepals between them, 8 long pale stamens hanging to one side."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/156752596"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/271083713/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman"
+sha256 = "4114378eb62b58f5e607832572e5de5f3abd249ab065964568bd927027f273ac"
+width = 686
+height = 1024
+note = "After flowering: long slender purplish-red pods angled upward all round the red stem, broad pointed leaves below."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 2.1
+source = "https://www.minnesotawildflowers.info/flower/fireweed"
+quote = "Plant height:3 to 7 feet (converted from feet) [Note: NC State gives \"Height: 2 ft. 0 in. - 5 ft. 0 in.\"; Minnesota used for the wild plant]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://www.minnesotawildflowers.info/flower/fireweed"
+quote = "Leaves are 2 to 8 inches long, up to 2 inches wide, mostly toothless (converted from inches)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.019
+max = 0.05
+source = "https://www.minnesotawildflowers.info/flower/fireweed"
+quote = "up to 2 inches wide [converted; min 0.019 m is NC State \"2\"-8\" in. long 3/4\" wide willow-like lanceolate or linear leaves\"]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://plants.ces.ncsu.edu/plants/chamerion-angustifolium/"
+quote = "1-1.5 in. deep pink to magenta-purple saucer-shaped flowers [Also Minnesota: \"Flowers are about 1 inch across\"]"
+
+[[trait]]
+name = "petal_count"
+unit = "count"
+min = 3.9
+max = 4.1
+source = "https://www.minnesotawildflowers.info/flower/fireweed"
+quote = "Flowers are about 1 inch across with 4 paddle-shaped pink to purplish petals [Note: exactly 4]"
+
+[[trait]]
+name = "stamen_count"
+unit = "count"
+min = 7.9
+max = 8.1
+source = "https://www.minnesotawildflowers.info/flower/fireweed"
+quote = "8 long white stamens with purple to brownish tips [Note: exactly 8]"

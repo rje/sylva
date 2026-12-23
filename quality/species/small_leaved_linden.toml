@@ -20,7 +20,7 @@ confused_with = "Large-leaved lime (bigger leaves, hairy all over beneath) and c
 [build]
 closest = "english_oak"
 parts = ["trunk", "leaf", "flower", "fruit"]
-hard = "Very many small leaves in flat overlapping sprays (leaf count drives cost); the bract with its flower stalk joined to it is a unique shape; basal sprouts and burrs."
+hard = "Very many small leaves in flat overlapping sprays (leaf count drives cost); the bract with its flower stalk joined to it is a unique shape; basal sprouts and burrs. Crown width trait left out: the opened page gives a single value (NC State: spreads to 50 feet, about 15 m)."
 
 [[photo]]
 shows = "whole"
@@ -106,14 +106,6 @@ min = 15.0
 max = 35.0
 source = "https://plants.ces.ncsu.edu/plants/tilia-cordata/"
 quote = "At maturity, the tree grows to a height of 50-60 feet and spreads to 50 feet. [Also https://forestryandland.gov.scot/learn/trees/small-leaved-lime: grows to 35 metres tall; Trees and Shrubs Online: \"Tree to 40 m\"] [Note: min is 50 ft converted]"
-
-[[trait]]
-name = "crown_width"
-unit = "m"
-min = 12.0
-max = 15.2
-source = "https://plants.ces.ncsu.edu/plants/tilia-cordata/"
-quote = "At maturity, the tree grows to a height of 50-60 feet and spreads to 50 feet. (converted from feet; max is this figure, min is set just below it because the page gives one value; planted trees)"
 
 [[trait]]
 name = "trunk_diameter"

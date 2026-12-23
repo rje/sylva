@@ -1,0 +1,137 @@
+species = "Salix cinerea"
+genus = "Salix"
+name = "Grey willow"
+biome = "wetland"
+layer = "shrub"
+tree = false
+habitat = "Fens, marshes, wet hollows, pond and ditch margins, where it forms dense thickets (willow carr)."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "A big, rounded, scruffy shrub with many stems from the base, as wide as or wider than it is tall in the typical form, dense to the ground; neighbours merge into low domed thickets. Sometimes (subsp. oleifolia) a small tree with a short trunk."
+branching = "Many ascending to spreading stems branching low and often, twigs stiffish, not weeping and not brittle. Young shoots grey-green, densely grey-downy (or reddish purple and becoming smooth); alternate buds. Peeled second-year wood shows long narrow raised ridges. Lower stems that touch the ground may root."
+bark = "Young stems smooth, grey to greenish grey. Older stems grey-brown, developing diamond-shaped fissures with age."
+leaves = "Simple, alternate, short-stalked; obovate to elliptic, broadest beyond the middle, at least about twice as long as wide, tapered to the base, short-pointed or rounded tip, edge entire to finely and irregularly toothed, often slightly wavy and turned under. Upper side dull grey-green, soon hairless except the midrib; underside grey with soft felt, often with some rusty hairs on the veins; side veins leave the midrib at more than 45 degrees and are raised beneath. Small ear-shaped stipules persist on strong shoots."
+flowers_fruit = "Separate male and female bushes. Catkins before the leaves in early spring, stubby and upright, 1.5 to 3.5 cm: males silvery grey 'pussy willows' turning bright yellow with pollen; females longer, greenish, later releasing white woolly seed."
+seasons = "Feb-Apr: bare grey twigs covered in silver then yellow (male) or green (female) catkins. Apr-May: leaves open hairy; white seed fluff from female plants. Jun-Sep: dull grey-green mass, pale where leaves flip. Oct-Nov: thin yellowing and leaf fall. Dec-Jan: grey twiggy dome with plump reddish buds."
+recognise = ["broad, low, many-stemmed grey-green dome in wet ground", "oval leaves widest toward the tip with grey felt beneath, not long willow blades", "stubby silver and yellow catkins on bare twigs in early spring", "grey downy young shoots and smooth grey bark"]
+confused_with = "Goat willow (Salix caprea) has bigger, broader, rounder leaves and no ridges under the bark; eared willow has small very wrinkled leaves and large stipules; osier and white willow have long narrow leaves."
+
+[build]
+closest = "sagebrush"
+parts = ["stem", "leaf", "flower"]
+hard = "A dense multi-stemmed wetland dome that reads as soft grey-green, two-sided leaves (dull above, grey felt below), short upright catkins on bare wood that carry the spring look, and merging thickets. No published stem diameter or lateral vein pair count was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Salix_cinerea_Habitus_in_spring_Germany.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/5/53/Salix_cinerea_Habitus_in_spring_Germany.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "Public domain"
+author = "BCB"
+sha256 = "4b0c383c72f8bbc76efa83579f3524b0d729f3ce87bc14d8e632e707885c9eb8"
+width = 480
+height = 360
+note = "A whole bush in spring by a meadow edge: a single broad, very dense rounded dome to the ground, far wider than a person, fine-textured yellow-grey green."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Salix_cinerea_kz15.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Salix_cinerea_kz15.jpg/1280px-Salix_cinerea_kz15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "ca8cdf0bfceade3834a19b7c851365ea105fe8da4b7966dfafe3c07e6a5b3258"
+width = 1280
+height = 960
+note = "Old specimens in a swamp before full leaf: long limbs lying and rooting along the wet ground, mossy, with many thin upright stems rising from them into a grey twig mass."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Salix_cinerea_leaves-1.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Salix_cinerea_leaves-1.JPG/1280px-Salix_cinerea_leaves-1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "BCB"
+sha256 = "7cfc0fe50e2f52879d7d9aa6a23696eee97fd5954b6ecbb1c260a5377c15a5c9"
+width = 1280
+height = 960
+note = "Cut shoots on stone showing both sides: narrow oval to obovate leaves, dull dark green above, pale grey-green below with a prominent midrib, spaced alternately along grey-green twigs."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Salix_cinerea_06.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Salix_cinerea_06.jpg/1280px-Salix_cinerea_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Roland.aprent"
+sha256 = "ca5e37578314bb2490c3d009cc2066b55ae3a2860d2138f264f571a7f5625760"
+width = 1280
+height = 853
+note = "Young shoot close up: obovate leaves with a netted wrinkled surface and silky white hairs on edges, midrib and stem, edges slightly rolled."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Salix_cinerea_(feuilles).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Salix_cinerea_%28feuilles%29.jpg/1280px-Salix_cinerea_%28feuilles%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Oroussei"
+sha256 = "e6ce06db98e1ff8979db4855814cb9d4aa7ebff3104118c49bae60696ad56e34"
+width = 1280
+height = 960
+note = "Backlit leaves: broad oval with short point, wavy irregular margin, side veins leaving the midrib at a wide angle and curving forward."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Salix_cinerea_kz7.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Salix_cinerea_kz7.JPG/1280px-Salix_cinerea_kz7.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "88195af75009f4d27529e67d51720ef27992d541967e2afeb69cf247b32d467f"
+width = 1280
+height = 2166
+note = "Male catkins on a bare upright twig: plump egg-shaped silver-to-yellow brushes 2 or 3 times as long as wide, sitting close to the stem."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 7.0
+source = "https://www.nzpcn.org.nz/flora/species/salix-cinerea/"
+quote = "\"Shrub or small tree to approx. 7m high, often only 1~2m, spreading or often forming dense thickets\" (max) [min from https://www.rhs.org.uk/plants/16238/wd/details: \"Max Height 4-8 metres\"; https://www.treesandshrubsonline.org/articles/salix/salix-cinerea/: \"rarely more than 15 ft high\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.5
+max = 4.0
+source = "https://www.rhs.org.uk/plants/16238/wd/details"
+quote = "Max Spread 2.5-4 metres"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://www.nzpcn.org.nz/flora/species/salix-cinerea/"
+quote = "Lamina 2~7 x 1.5~3.5cm, often smaller at base of lateral shoots, generally obovate, sometimes elliptic"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.035
+source = "https://www.nzpcn.org.nz/flora/species/salix-cinerea/"
+quote = "Lamina 2~7 x 1.5~3.5cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.0
+max = 0.013
+source = "https://www.treesandshrubsonline.org/articles/salix/salix-cinerea/"
+quote = "petiole up to 1⁄2 in. long (converted; min 0 because only an upper figure is given)"
+
+[[trait]]
+name = "catkin_length"
+unit = "m"
+min = 0.015
+max = 0.035
+source = "https://www.nzpcn.org.nz/flora/species/salix-cinerea/"
+quote = "Catkins appearing before leaves, 1.5~3.5cm long, broad-cylindric to clindric-ovate, generally erect"
