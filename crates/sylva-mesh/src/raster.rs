@@ -51,9 +51,14 @@ pub struct MipTex {
 }
 
 impl MipTex {
+    /// Normals, roughness and other plain numbers.
     pub fn new(img: &ImageBuf) -> Self {
-        let levels = if img.has_cutout() { img.generate_mip_chain_cutout(0.45) } else { img.generate_mip_chain() };
-        Self { levels }
+        Self { levels: img.generate_mip_chain() }
+    }
+
+    /// Colour, with or without a cutout.
+    pub fn colour(img: &ImageBuf) -> Self {
+        Self { levels: if img.has_cutout() { img.generate_mip_chain_cutout(0.45) } else { img.generate_mip_chain_srgb() } }
     }
 
     pub fn texel_count(&self) -> f32 {
@@ -128,6 +133,8 @@ pub struct GSample {
     pub albedo: Vec3,
     /// Source-space (object) normal facing the camera.
     pub normal: Vec3,
+    /// The mesh's own normal: bumps in the texture do not move the surface.
+    pub surface: Vec3,
     pub ao: f32,
     pub rough: f32,
     pub sss: f32,
@@ -138,6 +145,7 @@ const EMPTY: GSample = GSample {
     z: f32::NEG_INFINITY,
     albedo: Vec3::ZERO,
     normal: Vec3::ZERO,
+    surface: Vec3::ZERO,
     ao: 1.0,
     rough: 0.8,
     sss: 0.0,
@@ -239,9 +247,14 @@ impl GBuffer {
             };
             let ns = ix.map(|i| (nrm * mesh.normals[i]).normalize_or(Vec3::Y));
             let cs = ix.map(|i| mesh.colors.get(i).copied().unwrap_or(Vec3::ONE) * tint);
-            let lod = mat
-                .albedo
-                .map_or(0.0, |a| 0.5 * ((det.abs() * a.texel_count()).max(1e-9) / area.abs()).log2());
+            // As a GPU does with anisotropic filtering: the mip follows the direction in which the texture is squeezed
+            // least, unless the other is squeezed over eight times as much.
+            let per_px = |d: fn(Vec3) -> f32| (duv1 * d(s[2] - s[0]) - duv2 * d(s[1] - s[0])) * inv;
+            let (du, dv) = (per_px(|e| e.y), per_px(|e| e.x));
+            let (sum, det2) = (du.length_squared() + dv.length_squared(), du.perp_dot(dv).powi(2));
+            let major = 0.5 * (sum + (sum * sum - 4.0 * det2).max(0.0).sqrt());
+            let minor = (det2 / major.max(1e-20)).max(major / 64.0);
+            let lod = mat.albedo.map_or(0.0, |a| 0.5 * (minor * a.texel_count()).max(1e-9).log2());
 
             for py in y0..=y1 {
                 let fy = py as f32 + 0.5;
@@ -272,9 +285,11 @@ impl GBuffer {
                         vcol
                     };
                     let mut n = (ns[0] * b0 + ns[1] * b1 + ns[2] * b2).normalize_or(Vec3::Y);
-                    if mat.two_sided && n.dot(self.view.fwd) < 0.0 {
+                    // As on a GPU, the winding decides which side is seen. Normals can be bent past the edge of a leaf.
+                    if mat.two_sided && area > 0.0 {
                         n = -n;
                     }
+                    let surface = n;
                     if let Some(nt) = mat.normal {
                         let m = nt.data(st, lod) * 2.0 - Vec3::ONE;
                         // A short map normal means the texel holds surfaces that disagree; keep that.
@@ -285,6 +300,7 @@ impl GBuffer {
                         z,
                         albedo,
                         normal: n,
+                        surface,
                         ao: orm.x,
                         rough: orm.y,
                         sss: mat.sss.map_or(if mat.is_foliage { 0.7 } else { 0.0 }, |t| t.data(st, lod).x),
@@ -378,13 +394,27 @@ impl GBuffer {
     }
 }
 
-/// Share of a square frame that the whole plant covers, every twig in full.
+/// What one pixel sees of a plant.
+#[derive(Clone, Copy)]
+pub struct Seen {
+    /// Distance along the view's forward axis; `-inf` where nothing is seen.
+    pub z: f32,
+    /// Row in the organ table, or `u32::MAX` for the trunk.
+    pub organ: u32,
+    /// 0 = wood, 1 = leaves, 2 = flowers and fruit.
+    pub part: u8,
+    pub triangle: u32,
+}
+
+const NOTHING: Seen = Seen { z: f32::NEG_INFINITY, organ: u32::MAX, part: 0, triangle: 0 };
+
+/// The nearest triangle in every pixel of a square frame around the whole plant, every twig in full.
 ///
 /// Only pixel centres count, which is right on average however thin the needles are. Nothing but position is worked out,
 /// so this runs several times faster than [`GBuffer::draw`].
-pub fn plant_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, dir: Vec3, px: usize, foliage: bool) -> f32 {
+pub fn plant_visibility(asset: &GeneratedAsset, center: Vec3, r: f32, frame: (Vec3, Vec3, Vec3), px: usize, foliage: bool) -> Vec<Seen> {
     let org = &asset.graph.organs;
-    let (right, up) = crate::cards::basis(dir);
+    let (right, up, dir) = frame;
     let k = 0.5 * px as f32 / r;
     let turn = Mat3::from_cols(right * k, up * -k, dir).transpose();
     let to_px = Affine3A::from_mat3_translation(turn, Vec3::new(px as f32 * 0.5, px as f32 * 0.5, 0.0) - turn * center);
@@ -393,36 +423,43 @@ pub fn plant_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, dir: Vec3, p
         .iter()
         .map(|p| [&p.wood, &p.foliage, &p.accent].iter().flat_map(|m| &m.positions).map(|q| q.length_squared()).fold(0.0, f32::max).sqrt())
         .collect();
-    let draw = |hit: &mut [bool], at: &mut Vec<Vec2>, m: &MeshData, xf: Affine3A| {
+    let draw = |seen: &mut [Seen], at: &mut Vec<Vec3>, m: &MeshData, xf: Affine3A, organ: u32, part: u8| {
         at.clear();
-        at.extend(m.positions.iter().map(|p| Vec3::from(xf.transform_point3a((*p).into())).truncate()));
-        let top = px as f32 - 1.0;
-        for t in m.indices.as_chunks::<3>().0 {
-            let [a, b, c] = t.map(|i| at[i as usize] - 0.5);
-            let (lo, hi) = (a.min(b).min(c).ceil().max(Vec2::ZERO), a.max(b).max(c).floor().min(Vec2::splat(top)));
+        at.extend(m.positions.iter().map(|p| Vec3::from(xf.transform_point3a((*p).into())) - Vec3::new(0.5, 0.5, 0.0)));
+        let top = Vec2::splat(px as f32 - 1.0);
+        for (triangle, t) in m.indices.as_chunks::<3>().0.iter().enumerate() {
+            let [a, b, c] = t.map(|i| at[i as usize]);
+            let [pa, pb, pc] = [a, b, c].map(Vec3::truncate);
+            let (lo, hi) = (pa.min(pb).min(pc).ceil().max(Vec2::ZERO), pa.max(pb).max(pc).floor().min(top));
             if hi.x < lo.x || hi.y < lo.y {
                 continue;
             }
-            let side = (b - a).perp_dot(c - a).signum();
+            let area = (pb - pa).perp_dot(pc - pa);
+            let side = area.signum();
             for y in lo.y as usize..=hi.y as usize {
                 for x in lo.x as usize..=hi.x as usize {
                     let q = Vec2::new(x as f32, y as f32);
-                    if (b - a).perp_dot(q - a) * side >= 0.0 && (c - b).perp_dot(q - b) * side >= 0.0 && (a - c).perp_dot(q - c) * side >= 0.0 {
-                        hit[y * px + x] = true;
+                    let (wc, wa, wb) = ((pb - pa).perp_dot(q - pa), (pc - pb).perp_dot(q - pb), (pa - pc).perp_dot(q - pc));
+                    if wc * side >= 0.0 && wa * side >= 0.0 && wb * side >= 0.0 && area != 0.0 {
+                        let z = (a.z * wa + b.z * wb + c.z * wc) / area;
+                        let s = &mut seen[y * px + x];
+                        if z > s.z {
+                            *s = Seen { z, organ, part, triangle: triangle as u32 };
+                        }
                     }
                 }
             }
         }
     };
     const PARTS: usize = 8;
-    let hit = (0..PARTS)
+    (0..PARTS)
         .into_par_iter()
-        .map(|part| {
-            let (mut hit, mut at) = (vec![false; px * px], Vec::new());
-            if part == 0 {
-                draw(&mut hit, &mut at, &asset.skeleton_mesh, to_px);
+        .map(|slice| {
+            let (mut seen, mut at) = (vec![NOTHING; px * px], Vec::new());
+            if slice == 0 {
+                draw(&mut seen, &mut at, &asset.skeleton_mesh, to_px, u32::MAX, 0);
             }
-            for i in (part..org.len()).step_by(PARTS) {
+            for i in (slice..org.len()).step_by(PARTS) {
                 let id = org.proto_id[i].0 as usize;
                 let Some(p) = asset.prototypes.get(id) else { continue };
                 let margin = reach[id] * org.scale[i].max_element() * k;
@@ -431,19 +468,30 @@ pub fn plant_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, dir: Vec3, p
                     continue;
                 }
                 let xf = to_px * Affine3A::from_mat4(org.matrix(i));
-                draw(&mut hit, &mut at, &p.wood, xf);
+                draw(&mut seen, &mut at, &p.wood, xf, i as u32, 0);
                 if foliage {
-                    draw(&mut hit, &mut at, &p.foliage, xf);
-                    draw(&mut hit, &mut at, &p.accent, xf);
+                    draw(&mut seen, &mut at, &p.foliage, xf, i as u32, 1);
+                    draw(&mut seen, &mut at, &p.accent, xf, i as u32, 2);
                 }
             }
-            hit
+            seen
         })
-        .reduce(|| vec![false; px * px], |mut a, b| {
-            a.iter_mut().zip(b).for_each(|(x, y)| *x |= y);
+        .reduce_with(|mut a, b| {
+            a.iter_mut().zip(b).for_each(|(x, y)| {
+                if y.z > x.z {
+                    *x = y;
+                }
+            });
             a
-        });
-    hit.iter().filter(|h| **h).count() as f32 / (px * px) as f32
+        })
+        .unwrap_or_default()
+}
+
+/// Share of a square frame that the whole plant covers.
+pub fn plant_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, dir: Vec3, px: usize, foliage: bool) -> f32 {
+    let (right, up) = crate::cards::basis(dir);
+    let seen = plant_visibility(asset, center, r, (right, up, dir), px, foliage);
+    seen.iter().filter(|s| s.z.is_finite()).count() as f32 / (px * px) as f32
 }
 
 /// Flood colours of covered pixels outwards inside one tile so mips and bilinear taps never see background.

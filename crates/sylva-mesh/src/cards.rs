@@ -7,6 +7,7 @@
 //! Nothing here looks at species names: cluster counts come from the triangle budget, plane counts
 //! from measured leaf planarity, and card size from measured projected coverage.
 
+use crate::light::{shade, solve_light, Lit};
 use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView};
 use crate::boughs::{Plan, Template};
 use glam::{Mat3, Mat4, Vec2, Vec3};
@@ -61,14 +62,14 @@ impl SourceTextures {
     pub fn new(asset: &GeneratedAsset) -> Self {
         let t = &asset.textures;
         Self {
-            bark_a: MipTex::new(&t.bark_albedo),
+            bark_a: MipTex::colour(&t.bark_albedo),
             bark_n: MipTex::new(&t.bark_normal),
             bark_o: MipTex::new(&t.bark_orm),
-            leaf_a: MipTex::new(&t.leaf_albedo),
+            leaf_a: MipTex::colour(&t.leaf_albedo),
             leaf_n: MipTex::new(&t.leaf_normal),
             leaf_o: MipTex::new(&t.leaf_orm),
             leaf_s: MipTex::new(&t.leaf_sss),
-            accent_a: MipTex::new(&t.accent_albedo),
+            accent_a: MipTex::colour(&t.accent_albedo),
             accent_n: MipTex::new(&t.accent_normal),
             accent_o: MipTex::new(&t.accent_orm),
         }
@@ -752,7 +753,7 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
                 atlas.albedo.data[(y * size + x) * 4 + 3] = unorm_u8(*a);
             }
         }
-        let tex = MipTex::new(&atlas.albedo);
+        let tex = MipTex::colour(&atlas.albedo);
         let mat = BakeMaterial { albedo: Some(&tex), alpha_cut: CARD_ALPHA_CUTOFF, ..solid };
         let ratio: Vec<[f32; 3]> = (0..n)
             .into_par_iter()
@@ -786,31 +787,12 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
     }
 }
 
-pub(crate) fn luma(c: Vec3) -> f32 {
-    c.x * 0.2126 + c.y * 0.7152 + c.z * 0.0722
-}
-
-/// Mean of max(n·sun, 0) over surfaces whose directions average to `n`. A length of 1 means they all agree,
-/// 0.5 that they fill the hemisphere around `n`, 0 that they point everywhere.
-pub(crate) fn mean_sun(n: Vec3, sun: Vec3) -> f32 {
-    let c = n.length().min(1.0);
-    let x = n.dot(sun) / n.length().max(1e-4);
-    let half = 0.25 * (1.0 + x);
-    if c > 0.5 { half + (x.max(0.0) - half) * (2.0 * c - 1.0) } else { 0.25 + (half - 0.25) * 2.0 * c }
-}
-
-/// Light reaching the eye per unit albedo: the runtime shader's sky, sun and transmission terms.
-pub(crate) fn lit_energy(n: Vec3, sun: Vec3, ao: f32, transmission: f32, lit: f32) -> f32 {
-    let ndl = n.dot(sun);
-    0.22 * ao + 2.5 * mean_sun(n, sun) * lit * (0.7 + 0.3 * ao) + transmission * (0.45 - 0.45 * ndl).max(0.0) * (0.12 + 0.88 * lit)
-}
-
 /// Mean light from whatever `draw` puts in front of the camera, with real shadows: seen from the sun's side, then against
-/// the light, each as (reflected, passed through the leaves).
-fn lit_brightness(center: Vec3, r: f32, res: usize, draw: &dyn Fn(&mut GBuffer)) -> [Vec2; 2] {
+/// the light, each split as [`shade`] does.
+fn lit_brightness(center: Vec3, r: f32, res: usize, draw: &dyn Fn(&mut GBuffer)) -> [Vec3; 2] {
     // Shadow resolution stays fixed; only the viewed resolution changes.
     const N: usize = 160;
-    let (mut sum, mut hits) = ([Vec2::ZERO; 2], [0.0f32; 2]);
+    let (mut sum, mut hits) = ([Vec3::ZERO; 2], [0.0f32; 2]);
     for k in 0..3 {
         let (s, c) = (k as f32 * 2.1).sin_cos();
         let sun = Vec3::new(s * 0.7, 0.75, c * 0.7).normalize();
@@ -833,9 +815,8 @@ fn lit_brightness(center: Vec3, r: f32, res: usize, draw: &dyn Fn(&mut GBuffer))
                 let tx = (((q.dot(r0) / r * 0.5 + 0.5) * N as f32) as usize).min(N - 1);
                 let ty = (((0.5 - q.dot(u0) / r * 0.5) * N as f32) as usize).min(N - 1);
                 let lit = if depth.px[ty * N + tx].z > q.dot(sun) + r * 0.025 { 0.0 } else { 1.0 };
-                let n = p.normal;
-                let front = lit_energy(n, sun, p.ao, 0.0, lit);
-                sum[v] += luma(p.albedo) * Vec2::new(front, lit_energy(n, sun, p.ao, p.sss * p.foliage, lit) - front);
+                let s = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: lit, sky: 1.0 };
+                sum[v] += shade(&s, fwd, sun);
                 hits[v] += 1.0;
             }
         }
@@ -846,7 +827,7 @@ fn lit_brightness(center: Vec3, r: f32, res: usize, draw: &dyn Fn(&mut GBuffer))
 /// Scale each card tile's albedo so a lit card set is as bright as the lit 3D twig.
 fn match_brightness(asset: &GeneratedAsset, subjects: &[Subject], src: &SourceTextures, atlas: &mut CardAtlas, jobs: &[CardJob]) {
     let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
-    let (ta, tn, to, ts) = (MipTex::new(&atlas.albedo), MipTex::new(&atlas.normal), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss));
+    let (ta, tn, to, ts) = (MipTex::colour(&atlas.albedo), MipTex::new(&atlas.normal), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss));
     let card = BakeMaterial {
         albedo: Some(&ta), normal: Some(&tn), orm: Some(&to), sss: Some(&ts), alpha_cut: CARD_ALPHA_CUTOFF, tint_ref: Vec3::ONE, ..leaf
     };
@@ -872,18 +853,11 @@ fn match_brightness(asset: &GeneratedAsset, subjects: &[Subject], src: &SourceTe
                 // Whole-twig cards also lose the shadows between clusters: measured at about 5 %.
                 // Bigger cards shade each other more deeply than the twigs they stand for would.
                 let deep = 0.04 * (s.parts.len() as f32).ln();
-                let want = truth.map(|t| (t.x + t.y) * ([1.0, 0.98, 0.95][si] + deep));
-                // Two unknowns, how much the card reflects and how much it lets through; two sides to match.
-                let det = got[0].perp_dot(got[1]);
+                let want = truth.map(|t| t.element_sum() * ([1.0, 0.98, 0.95][si] + deep));
                 // Single twigs already agree from both sides.
-                let through = if s.parts.len() > 1 && det.abs() > 1e-7 {
-                    let (k, kt) = ((want[0] * got[1].y - want[1] * got[0].y) / det, (got[0].x * want[1] - got[1].x * want[0]) / det);
-                    if k > 1e-3 { (kt / k).clamp(0.6, 1.8) } else { 1.8 }
-                } else {
-                    1.0
-                };
-                let lit: f32 = got.iter().map(|g| g.x + g.y * through).sum();
-                (((want[0] + want[1]) / lit.max(1e-5)).clamp(0.35, 1.45), through)
+                let range = if s.parts.len() > 1 { (0.6, 1.8) } else { (1.0, 1.0) };
+                let (k, through) = solve_light(&want, &got, range);
+                (k.clamp(0.35, 1.45), through)
             })
         })
         .collect();
@@ -985,6 +959,9 @@ pub fn lod_budgets(asset: &GeneratedAsset) -> [usize; 4] {
 /// Share of each level's triangles that may go to bark.
 const BARK_SHARE: [f32; 4] = [0.34, 0.32, 0.26, 0.22];
 
+/// The same for a plant that is all body, such as a cactus.
+const BODY_SHARE: f32 = 0.6;
+
 /// Cards each level can draw beside its bark.
 pub fn card_budgets(asset: &GeneratedAsset) -> [usize; 4] {
     let b = lod_budgets(asset);
@@ -1033,12 +1010,15 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
     let budgets = lod_budgets(asset);
     let mut levels: Vec<LodLevel> = Vec::with_capacity(4);
     let mut prev_bark = usize::MAX;
-    let tex = MipTex::new(&atlas.albedo);
+    // A plant without branches is mostly body: a cactus is its stem, and the cards are only its spines.
+    let branched = recipe.is_some() && asset.graph.branches.len() > 1;
+    let bodies = if branched { Vec::new() } else { crate::simplify::simplify_chain(&asset.skeleton_mesh, &budgets.map(|b| (b as f32 * BODY_SHARE) as usize)) };
+    let tex = MipTex::colour(&atlas.albedo);
     let (mut target, mut near, mut frame) = (1.0f32, 1.0f32, (Vec3::ZERO, 1.0f32));
     for (li, &budget) in budgets.iter().enumerate() {
         let share = BARK_SHARE[li];
         let mut mesh = MeshData::default();
-        if let (Some(r), true) = (recipe, asset.graph.branches.len() > 1) {
+        if let (Some(r), true) = (recipe, branched) {
             let build = |c: &BarkCfg, min_r: f32| crate::bark_mesh::build_lod_bark_mesh(&asset.graph, r, c.0, c.1, min_r, c.2).0;
             let fits = |t: usize| t as f32 <= budget as f32 * share && t <= prev_bark;
             for cfg in &BARK[li.min(BARK.len() - 1)..] {
@@ -1054,10 +1034,8 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                 mesh = build(&BARK[BARK.len() - 1], min_r);
                 min_r *= 1.25;
             }
-        } else if asset.skeleton_mesh.triangle_count() as f32 <= budget as f32 * share {
-            mesh = asset.skeleton_mesh.clone();
         } else {
-            mesh = crate::lod::weld_to_budget(&asset.skeleton_mesh, (budget as f32 * share) as usize);
+            mesh = bodies[li].clone();
         }
         let n = mesh.positions.len();
         mesh.bone_ids.resize(n, 0);

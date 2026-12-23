@@ -13,6 +13,7 @@ pub mod leaf_mesh;
 pub mod lod;
 pub mod noise;
 pub mod prototypes;
+pub mod light;
 pub mod raster;
 mod simplify;
 pub mod textures;
@@ -520,7 +521,7 @@ mod tests {
                     mean += d / n as f32;
                     light += d.dot(sun).max(0.0) / n as f32;
                 }
-                let got = cards::mean_sun(mean, sun);
+                let got = light::mean_sun(mean, sun);
                 assert!((got - light).abs() < 0.07, "cap {cap}, sun {tilt}: {got} instead of {light}");
             }
         }

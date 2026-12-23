@@ -101,8 +101,18 @@ impl ImageBuf {
         .map_err(|e| e.to_string())
     }
 
-    /// Generate a box-filtered mipmap chain (level 0 = self down to 1×1).
+    /// Generate a box-filtered mipmap chain (level 0 = self down to 1×1), averaging the stored values.
     pub fn generate_mip_chain(&self) -> Vec<ImageBuf> {
+        self.mip_chain(|v| v as f32, |v| v.round() as u8)
+    }
+
+    /// The same for sRGB colour, averaged as light the way engines do it. Averaging the stored values darkens mips.
+    pub fn generate_mip_chain_srgb(&self) -> Vec<ImageBuf> {
+        let lut: Vec<f32> = (0..256).map(|v| srgb_eotf(v as f32 / 255.0)).collect();
+        self.mip_chain(|v| lut[v as usize], |v| (srgb_oetf(v) * 255.0).round() as u8)
+    }
+
+    fn mip_chain(&self, decode: impl Fn(u8) -> f32, encode: impl Fn(f32) -> u8) -> Vec<ImageBuf> {
         let mut chain = vec![self.clone()];
         let mut w = self.width;
         let mut h = self.height;
@@ -113,23 +123,23 @@ impl ImageBuf {
             let mut next = ImageBuf::new(nw, nh);
             for y in 0..nh {
                 for x in 0..nw {
-                    let mut acc = [0u32; 4];
-                    let mut cnt = 0u32;
+                    let mut acc = [0.0f32; 4];
                     for dy in 0..2 {
                         for dx in 0..2 {
                             let sx = (x * 2 + dx).min(prev.width - 1);
                             let sy = (y * 2 + dy).min(prev.height - 1);
                             let i = ((sy * prev.width + sx) * 4) as usize;
-                            for c in 0..4 {
-                                acc[c] += prev.data[i + c] as u32;
+                            for c in 0..3 {
+                                acc[c] += decode(prev.data[i + c]);
                             }
-                            cnt += 1;
+                            acc[3] += prev.data[i + 3] as f32;
                         }
                     }
                     let di = ((y * nw + x) * 4) as usize;
-                    for c in 0..4 {
-                        next.data[di + c] = (acc[c] / cnt) as u8;
+                    for c in 0..3 {
+                        next.data[di + c] = encode(acc[c] * 0.25);
                     }
+                    next.data[di + 3] = (acc[3] * 0.25).round() as u8;
                 }
             }
             chain.push(next);
@@ -139,10 +149,10 @@ impl ImageBuf {
         chain
     }
 
-    /// Mip chain whose alpha is rescaled per level so alpha-tested coverage at `cutoff` stays constant.
+    /// Colour mip chain whose alpha is rescaled per level so alpha-tested coverage at `cutoff` stays constant.
     /// Plain box mips make cutout foliage dissolve with distance.
     pub fn generate_mip_chain_cutout(&self, cutoff: f32) -> Vec<ImageBuf> {
-        let mut chain = self.generate_mip_chain();
+        let mut chain = self.generate_mip_chain_srgb();
         let cut = (cutoff * 255.0).ceil() as u8;
         let covered = self.data.as_chunks::<4>().0.iter().filter(|p| p[3] >= cut).count();
         let target = covered as f32 / (self.data.len() / 4).max(1) as f32;
@@ -165,6 +175,14 @@ impl ImageBuf {
     pub fn has_cutout(&self) -> bool {
         self.data.as_chunks::<4>().0.iter().any(|p| p[3] < 250)
     }
+}
+
+fn srgb_eotf(v: f32) -> f32 {
+    if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+}
+
+fn srgb_oetf(v: f32) -> f32 {
+    if v <= 0.0031308 { v * 12.92 } else { 1.055 * v.powf(1.0 / 2.4) - 0.055 }
 }
 
 #[derive(Clone, Debug)]

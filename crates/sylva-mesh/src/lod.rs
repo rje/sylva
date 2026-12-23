@@ -1,8 +1,10 @@
 //! Analytic binary-search triangle-budget LOD0–LOD3 solver with inner-first
 //! `occlusion_rank` pruning, octahedral impostor baking, and 6 `StyleProfile` transforms.
 
-use glam::{Vec2, Vec3};
-use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, SourceTextures};
+use glam::{Mat4, Vec2, Vec3};
+use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
+use crate::light::Stage;
+use crate::raster::{BakeMaterial, MipTex};
 use crate::impostor::bake_impostor;
 use sylva_core::{GeneratedAsset, LodLevel, LodSet, MeshData, StyleProfile};
 
@@ -105,14 +107,19 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
     // Plants made of a few unique meshes decimate directly; instanced canopies become cards.
     let direct = asset.graph.organs.len() <= 64 || asset.prototypes.is_empty();
     let src = SourceTextures::new(asset);
+    let bounds = crate::impostor::measure_bounds(asset);
+    let stage = Stage { center: bounds.center, radius: bounds.radius, crown: sylva_core::CrownField::measure(asset) };
+    let shine = stage.plant(asset, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
     let (levels, atlas) = if direct {
         (build_specialized_lod_chain(asset), None)
     } else {
         let boughs = crate::boughs::plan(asset, crate::cards::card_budgets(asset));
         let atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs.templates);
-        (build_card_lods(asset, recipe, &atlas, &boughs), Some(atlas))
+        let mut levels = build_card_lods(asset, recipe, &atlas, &boughs);
+        match_light(asset, &src, &atlas, &stage, &shine, &mut levels);
+        (levels, Some(atlas))
     };
-    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().map(|a| (&levels[0].mesh, a)));
+    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().map(|a| (&levels[0].mesh, a)), bounds, &shine);
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
         None => (None, None, None, None, None),
@@ -148,25 +155,34 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
     }
 }
 
-/// Weld-decimate until the mesh fits `budget` triangles (or stops improving).
-pub(crate) fn weld_to_budget(m: &MeshData, budget: usize) -> MeshData {
-    let (lo, hi) = m.bounds();
-    let mut cell = (hi - lo).length().max(0.05) * 0.003;
-    let mut best = m.clone();
-    for _ in 0..14 {
-        if best.triangle_count() <= budget {
-            break;
+/// Tint the cards of each level so that the whole tree sends out as much light as the plant itself.
+///
+/// The card textures are matched twig by twig, which cannot tell how much the cards of a whole crown shade each other.
+fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &CardAtlas, stage: &Stage, shine: &[f32], levels: &mut [LodLevel]) {
+    let tex = [MipTex::colour(&atlas.albedo), MipTex::new(&atlas.normal), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss)];
+    let card = BakeMaterial {
+        albedo: Some(&tex[0]), normal: Some(&tex[1]), orm: Some(&tex[2]), sss: Some(&tex[3]), alpha_cut: CARD_ALPHA_CUTOFF, two_sided: true, ..src.leaf(asset)
+    };
+    let bark = src.bark(asset);
+    let height = asset.graph.height().max(0.1);
+    for (li, level) in levels.iter_mut().enumerate() {
+        let (wood, cards) = (level.mesh.split_by_material(0), level.mesh.split_by_material(1));
+        // Normals and alpha change with the mip, so look at the size the level is drawn at.
+        let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(128.0, 1024.0) as usize;
+        let got = stage.stand_in(px, &|gb| {
+            gb.draw(&wood, None, Mat4::IDENTITY, Vec3::ONE, &bark);
+            gb.draw(&cards, None, Mat4::IDENTITY, Vec3::ONE, &card);
+        });
+        // Only the cards are tinted, so they answer only for the light that comes from them.
+        let share = got.iter().map(|g| (g.x + g.y) / g.element_sum().max(1e-6)).sum::<f32>() / got.len() as f32;
+        let k = crate::light::solve_light(shine, &got, (1.0, 1.0)).0;
+        let k = 1.0 + (k.clamp(0.6, 1.5) - 1.0) * (share * 2.0).min(1.0);
+        for (c, m) in level.mesh.colors.iter_mut().zip(&level.mesh.mat_ids) {
+            if *m == 1 {
+                *c *= k;
+            }
         }
-        let c = decimate_mesh_weld(m, cell, false);
-        if c.indices.is_empty() {
-            break;
-        }
-        if c.triangle_count() < best.triangle_count() {
-            best = c;
-        }
-        cell *= 1.35;
     }
-    best
 }
 
 /// LOD0-LOD3 for plants modelled as one mesh (ferns, shrubs, flowers, grasses, palms, fungi, succulents,
@@ -243,70 +259,3 @@ fn build_specialized_lod_chain(asset: &GeneratedAsset) -> Vec<LodLevel> {
         .collect()
 }
 
-/// UV-seam-preserving spatial vertex-grid welding (optionally protecting low-wind trunk/root buttresses).
-fn decimate_mesh_weld(m: &MeshData, cell: f32, protect_low_wind: bool) -> MeshData {
-    if cell <= 1e-5 || m.indices.len() < 12 {
-        return m.clone();
-    }
-    let has_bones = m.bone_ids.len() == m.positions.len();
-    let has_bones2 = m.bone_ids2.len() == m.positions.len();
-    let inv = 1.0 / cell;
-    type CellKey = (i32, i32, i32, u8, u8);
-    let mut map: std::collections::HashMap<CellKey, (u32, usize)> =
-        std::collections::HashMap::with_capacity(m.positions.len() / 2);
-    let mut out = MeshData::default();
-    let mut remap = vec![0u32; m.positions.len()];
-    for i in 0..m.positions.len() {
-        let p = m.positions[i];
-        let local_inv = if protect_low_wind && m.wind_weights.get(i).copied().unwrap_or(0.0) < 0.35 {
-            inv * 4.0
-        } else {
-            inv
-        };
-        let seam = if m.uvs.get(i).copied().unwrap_or(Vec2::ZERO).x > 0.85 { 1u8 } else { 0u8 };
-        let key = (
-            (p.x * local_inv).round() as i32,
-            (p.y * local_inv).round() as i32,
-            (p.z * local_inv).round() as i32,
-            m.mat_ids.get(i).copied().unwrap_or(0),
-            seam,
-        );
-        if let Some(&(ni, cnt)) = map.get(&key) {
-            remap[i] = ni;
-            let f = cnt as f32;
-            let inv_n = 1.0 / (f + 1.0);
-            out.positions[ni as usize] = (out.positions[ni as usize] * f + p) * inv_n;
-            out.normals[ni as usize] = (out.normals[ni as usize] + m.normals[i]).normalize_or(Vec3::Y);
-            out.uvs[ni as usize] = (out.uvs[ni as usize] * f + m.uvs[i]) * inv_n;
-            out.colors[ni as usize] = (out.colors[ni as usize] * f + m.colors[i]) * inv_n;
-            out.wind_weights[ni as usize] = (out.wind_weights[ni as usize] * f + m.wind_weights[i]) * inv_n;
-            if let Some(entry) = map.get_mut(&key) {
-                entry.1 += 1;
-            }
-        } else {
-            let ni = out.positions.len() as u32;
-            remap[i] = ni;
-            map.insert(key, (ni, 1));
-            out.positions.push(p);
-            out.normals.push(m.normals[i]);
-            out.uvs.push(m.uvs[i]);
-            out.colors.push(m.colors[i]);
-            out.wind_weights.push(m.wind_weights[i]);
-            out.mat_ids.push(m.mat_ids[i]);
-            if has_bones {
-                out.bone_ids.push(m.bone_ids[i]);
-            }
-            if has_bones2 {
-                out.bone_ids2.push(m.bone_ids2[i]);
-                out.bone_weights2.push(m.bone_weights2[i]);
-            }
-        }
-    }
-    for tri in m.indices.as_chunks::<3>().0 {
-        let (a, b, c) = (remap[tri[0] as usize], remap[tri[1] as usize], remap[tri[2] as usize]);
-        if a != b && b != c && c != a {
-            out.indices.extend_from_slice(&[a, b, c]);
-        }
-    }
-    out
-}

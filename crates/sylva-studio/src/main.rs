@@ -2547,7 +2547,7 @@ fn build_lab_gpu_asset(renderer: &SylvaRenderer, asset: &GeneratedAsset, idx: us
 }
 
 fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result<()> {
-    let renderer = SylvaRenderer::new_headless()?;
+    let renderer = SylvaRenderer::new_headless_display()?;
     // Pre-warm procedural texture cache once so snapshot UI reflects true interactive cached timings!
     let _ = sylva_mesh::textures::bake_textures(&recipe, recipe.season, recipe.default_seed, 512);
     let mut state = StudioState::new(recipe, mode);

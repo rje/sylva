@@ -222,9 +222,21 @@ pub struct SylvaRenderer {
     white_bind: wgpu::BindGroup,
 }
 
+/// Scene light, for pictures that are averaged down before tone mapping.
+const HDR_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba16Float;
+
 impl SylvaRenderer {
-    /// Create a headless `wgpu 30` renderer (zero OS window required).
+    /// A renderer without a window, for pictures: light is averaged before tone mapping.
     pub fn new_headless() -> Result<Self> {
+        Self::headless(HDR_FORMAT)
+    }
+
+    /// A renderer without a window whose targets are ready to show, for drawing inside a user interface.
+    pub fn new_headless_display() -> Result<Self> {
+        Self::headless(wgpu::TextureFormat::Rgba8Unorm)
+    }
+
+    fn headless(format: wgpu::TextureFormat) -> Result<Self> {
         let instance = wgpu::Instance::new(wgpu::InstanceDescriptor::new_without_display_handle());
         let adapter = pollster::block_on(instance.request_adapter(&wgpu::RequestAdapterOptions {
             power_preference: wgpu::PowerPreference::HighPerformance,
@@ -240,7 +252,7 @@ impl SylvaRenderer {
         }))
         .context("Failed to request wgpu device")?;
 
-        Self::from_device_queue(device, queue, wgpu::TextureFormat::Rgba8Unorm)
+        Self::from_device_queue(device, queue, format)
     }
 
     pub fn from_device_queue(
@@ -534,6 +546,8 @@ impl SylvaRenderer {
             cache: None,
         });
 
+        let hdr = [("HDR", f64::from(u8::from(target_format == HDR_FORMAT)))];
+        let to_target = || wgpu::PipelineCompilationOptions { constants: &hdr, ..Default::default() };
         let mk_main = |label, cull| {
             device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
                 label: Some(label),
@@ -547,7 +561,7 @@ impl SylvaRenderer {
                 fragment: Some(wgpu::FragmentState {
                     module: &shader,
                     entry_point: Some("fs_main"),
-                    compilation_options: Default::default(),
+                    compilation_options: to_target(),
                     targets: &[Some(wgpu::ColorTargetState {
                         format: target_format,
                         blend: None,
@@ -561,7 +575,7 @@ impl SylvaRenderer {
                 depth_stencil: Some(wgpu::DepthStencilState {
                     format: wgpu::TextureFormat::Depth32Float,
                     depth_write_enabled: Some(true),
-                    depth_compare: Some(wgpu::CompareFunction::Less),
+                    depth_compare: Some(wgpu::CompareFunction::Greater),
                     stencil: Default::default(),
                     bias: Default::default(),
                 }),
@@ -584,7 +598,7 @@ impl SylvaRenderer {
             fragment: Some(wgpu::FragmentState {
                 module: &shader,
                 entry_point: Some("fs_main"),
-                compilation_options: Default::default(),
+                compilation_options: to_target(),
                 targets: &[Some(wgpu::ColorTargetState {
                     format: target_format,
                     blend: None,
@@ -619,7 +633,7 @@ impl SylvaRenderer {
             fragment: Some(wgpu::FragmentState {
                 module: &shader,
                 entry_point: Some("fs_sky"),
-                compilation_options: Default::default(),
+                compilation_options: to_target(),
                 targets: &[Some(wgpu::ColorTargetState {
                     format: target_format,
                     blend: None,
@@ -630,7 +644,7 @@ impl SylvaRenderer {
             depth_stencil: Some(wgpu::DepthStencilState {
                 format: wgpu::TextureFormat::Depth32Float,
                 depth_write_enabled: Some(false),
-                depth_compare: Some(wgpu::CompareFunction::LessEqual),
+                depth_compare: Some(wgpu::CompareFunction::GreaterEqual),
                 stencil: Default::default(),
                 bias: Default::default(),
             }),
@@ -657,14 +671,14 @@ impl SylvaRenderer {
                 fragment: Some(wgpu::FragmentState {
                     module: &shader,
                     entry_point: Some(fs),
-                    compilation_options: Default::default(),
+                    compilation_options: to_target(),
                     targets: if color { &targets } else { &[] },
                 }),
                 primitive: wgpu::PrimitiveState { cull_mode: None, ..Default::default() },
                 depth_stencil: Some(wgpu::DepthStencilState {
                     format: wgpu::TextureFormat::Depth32Float,
                     depth_write_enabled: Some(true),
-                    depth_compare: Some(wgpu::CompareFunction::Less),
+                    depth_compare: Some(if color { wgpu::CompareFunction::Greater } else { wgpu::CompareFunction::Less }),
                     stencil: Default::default(),
                     bias: Default::default(),
                 }),
@@ -933,7 +947,8 @@ impl SylvaRenderer {
         let view = look_at_rh(cam.eye, cam.target, Vec3::Y);
         let proj = {
             let far = ((cam.eye - cam.target).length() * 3.0).max(220.0);
-            perspective_rh(cam.fov_y_deg.to_radians(), aspect, (far * 2e-4).max(0.05), far)
+            // Reversed: 1 at the eye, 0 far away. Otherwise the far side of a distant twig shows through its near side.
+            perspective_rh(cam.fov_y_deg.to_radians(), aspect, far, (far * 2e-4).max(0.05))
         };
         let view_proj = proj * view;
 
@@ -1084,7 +1099,7 @@ impl SylvaRenderer {
                 depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
                     view: &target.depth_view,
                     depth_ops: Some(wgpu::Operations {
-                        load: wgpu::LoadOp::Clear(1.0),
+                        load: wgpu::LoadOp::Clear(0.0),
                         store: wgpu::StoreOp::Store,
                     }),
                     stencil_ops: None,
@@ -1209,30 +1224,31 @@ impl SylvaRenderer {
         let (hw, hh) = (width * ss, height * ss);
         let target = self.create_target(hw, hh);
         self.render_to_target(gpu, cam, &target, settings);
-        let hi = self.read_texture_to_image(&target.color_tex, hw, hh)?;
-        if ss == 1 {
-            return Ok(hi);
+        if self.target_format != HDR_FORMAT {
+            anyhow::ensure!(ss == 1, "only a renderer made with new_headless can average samples");
+            return self.read_texture_to_image(&target.color_tex, width, height);
         }
-        // Light adds up in linear units. Averaging the encoded bytes instead would darken fine, contrasty foliage.
-        let to_linear: Vec<f32> = (0..256).map(|v| srgb_to_linear(v as f32 / 255.0)).collect();
-        let src = hi.as_raw();
+        let raw = self.read_texture(&target.color_tex, hw, hh, 8)?;
         let mut out = RgbaImage::new(width, height);
         for (i, px) in out.pixels_mut().enumerate() {
             let (x, y) = (i as u32 % width * ss, i as u32 / width * ss);
             let (mut light, mut alpha) = ([0.0f32; 3], 0.0f32);
             for sy in 0..ss {
-                let row = (((y + sy) * hw + x) * 4) as usize;
-                for p in src[row..row + (ss * 4) as usize].as_chunks::<4>().0 {
-                    let a = p[3] as f32 / 255.0;
-                    alpha += a;
-                    for c in 0..3 {
-                        light[c] += to_linear[p[c] as usize] * a;
+                let row = (((y + sy) * hw + x) * 8) as usize;
+                for p in raw[row..row + (ss * 8) as usize].as_chunks::<8>().0 {
+                    let v = |c: usize| half_to_f32(u16::from_le_bytes([p[c * 2], p[c * 2 + 1]]));
+                    let a = v(3);
+                    if a > 0.0 {
+                        alpha += a;
+                        for (c, l) in light.iter_mut().enumerate() {
+                            *l += v(c) * a;
+                        }
                     }
                 }
             }
-            // The mean colour of what is covered, then encoded and weighted by coverage again.
+            // The mean light of what is covered, then exposed and weighted by coverage.
             let cover = alpha / (ss * ss) as f32;
-            let [r, g, b] = light.map(|v| (linear_to_srgb(v / alpha.max(1e-6)) * cover * 255.0).round() as u8);
+            let [r, g, b] = light.map(|v| (to_display(v / alpha.max(1e-6)) * cover * 255.0).round() as u8);
             px.0 = [r, g, b, (cover * 255.0).round() as u8];
         }
         Ok(out)
@@ -1244,7 +1260,11 @@ impl SylvaRenderer {
         width: u32,
         height: u32,
     ) -> Result<RgbaImage> {
-        let unpadded_bpr = width * 4;
+        RgbaImage::from_raw(width, height, self.read_texture(tex, width, height, 4)?).context("Invalid readback buffer size")
+    }
+
+    fn read_texture(&self, tex: &wgpu::Texture, width: u32, height: u32, pixel_bytes: u32) -> Result<Vec<u8>> {
+        let unpadded_bpr = width * pixel_bytes;
         let align = wgpu::COPY_BYTES_PER_ROW_ALIGNMENT;
         let padded_bpr = unpadded_bpr.div_ceil(align) * align;
 
@@ -1291,7 +1311,7 @@ impl SylvaRenderer {
         rx.recv().context("map_async channel closed")?.context("map_async failed")?;
 
         let mapped = slice.get_mapped_range().context("get_mapped_range failed")?;
-        let mut pixels = Vec::with_capacity((width * height * 4) as usize);
+        let mut pixels = Vec::with_capacity((unpadded_bpr * height) as usize);
         for row in 0..height {
             let start = (row * padded_bpr) as usize;
             pixels.extend_from_slice(&mapped[start..start + unpadded_bpr as usize]);
@@ -1299,7 +1319,7 @@ impl SylvaRenderer {
         drop(mapped);
         buf.unmap();
 
-        RgbaImage::from_raw(width, height, pixels).context("Invalid readback buffer size")
+        Ok(pixels)
     }
 }
 
@@ -1391,12 +1411,19 @@ fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
     }
 }
 
-fn srgb_to_linear(v: f32) -> f32 {
-    if v <= 0.04045 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+/// The shader's exposure, tone curve and display encoding.
+fn to_display(light: f32) -> f32 {
+    let x = light.max(0.0);
+    ((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)).clamp(0.0, 1.0).powf(1.0 / 2.2)
 }
 
-fn linear_to_srgb(v: f32) -> f32 {
-    if v <= 0.003_130_8 { v * 12.92 } else { 1.055 * v.powf(1.0 / 2.4) - 0.055 }
+/// A finite 16-bit float.
+fn half_to_f32(h: u16) -> f32 {
+    let (sign, exp, frac) = (u32::from(h >> 15) << 31, u32::from(h >> 10 & 31), u32::from(h & 1023));
+    if exp == 0 {
+        return f32::from_bits(sign | (frac as f32 / 16_777_216.0).to_bits());
+    }
+    f32::from_bits(sign | (exp + 112) << 23 | frac << 13)
 }
 
 fn upload_material_bg(
@@ -1409,6 +1436,8 @@ fn upload_material_bg(
     let mk_view = |img: &ImageBuf, fmt: wgpu::TextureFormat| {
         let mips = if fmt == wgpu::TextureFormat::Rgba8UnormSrgb && img.has_cutout() {
             img.generate_mip_chain_cutout(0.45)
+        } else if fmt == wgpu::TextureFormat::Rgba8UnormSrgb {
+            img.generate_mip_chain_srgb()
         } else {
             img.generate_mip_chain()
         };
@@ -1653,4 +1682,16 @@ fn build_scale_rod_50cm() -> MeshData {
         }
     }
     m
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn half_floats_decode() {
+        for (bits, v) in [(0x0000, 0.0), (0x3C00, 1.0), (0xC000, -2.0), (0x3555, 0.333_251_95), (0x7BFF, 65504.0), (0x0001, 5.960_464_5e-8)] {
+            assert_eq!(half_to_f32(bits), v);
+        }
+    }
 }

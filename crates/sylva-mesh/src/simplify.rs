@@ -1,7 +1,7 @@
 //! Quadric edge-collapse simplification for real meshes (cacti, ferns, flowers, deadwood...).
 //!
 //! Collapses move a vertex onto an existing neighbour, so every surviving vertex keeps its authored
-//! normal, UV, colour and skin weights. Open edges, UV seams and materials are preserved, and no closed
+//! UV, colour and skin weights, and its normal too while that still fits the simpler surface. Open edges, UV seams and materials are preserved, and no closed
 //! surface ever gets holes. Small separate pieces (spines, spots, leaflets) can also go as a whole when that is
 //! the cheaper error; what is left of their kind grows to cover for them. One pass yields all levels. Deterministic: no hash-map iteration.
 
@@ -63,6 +63,9 @@ impl PartialOrd for Collapse {
         Some(self.cmp(o))
     }
 }
+
+/// What is left of the loss of a small piece once its neighbours have grown.
+const REGROWN: f64 = 0.15;
 
 /// `Collapse::to` of an entry that removes the whole piece `from`.
 const REMOVE: u32 = u32::MAX;
@@ -329,9 +332,11 @@ impl<'a> Work<'a> {
         let floor = m.positions.iter().fold(f32::INFINITY, |f, p| f.min(p.y));
         let mut out = MeshData::default();
         let mut remap = vec![u32::MAX; m.positions.len()];
+        let mut points = Vec::with_capacity(live.len() * 3);
         let n = m.positions.len();
         for t in live {
             let p = self.piece[self.tri[t][0] as usize] as usize;
+            points.extend(self.tri[t]);
             for w in self.wedge[t] {
                 let i = w as usize;
                 if remap[i] == u32::MAX {
@@ -358,8 +363,85 @@ impl<'a> Work<'a> {
                 out.indices.push(remap[i]);
             }
         }
+        settle_normals(&mut out, &points);
         out
     }
+}
+
+/// Give solid surfaces normals that fit their new shape. Once the ribs of a cactus are gone, a normal taken from the
+/// side of a rib would catch the sun on the shaded side of the plant. `points` holds the welded point of each corner.
+///
+/// Leaves keep theirs: they are often bent on purpose, to light a clump as one.
+fn settle_normals(m: &mut MeshData, points: &[u32]) {
+    let faces: Vec<Vec3> = m
+        .indices
+        .as_chunks::<3>().0.iter()
+        .map(|t| {
+            let [a, b, c] = t.map(|i| m.positions[i as usize]);
+            (b - a).cross(c - a)
+        })
+        .collect();
+    let mut around: Vec<Vec<u32>> = vec![Vec::new(); points.iter().max().map_or(0, |p| *p as usize + 1)];
+    for (k, &p) in points.iter().enumerate() {
+        around[p as usize].push(k as u32 / 3);
+    }
+    let first = m.positions.len();
+    // Vertices already made from each original one, by normal.
+    let mut made: Vec<Vec<u32>> = vec![Vec::new(); first];
+    for (k, &p) in points.iter().enumerate() {
+        let v = m.indices[k] as usize;
+        if m.mat_ids[v] == 1 {
+            continue;
+        }
+        let own = faces[k / 3].normalize_or_zero();
+        // Faces that meet at more than 60 degrees form an edge and are lit apart.
+        let smooth = around[p as usize].iter().map(|&f| faces[f as usize]).filter(|f| f.normalize_or_zero().dot(own) > 0.5).sum::<Vec3>().normalize_or(own);
+        let authored = m.normals[v];
+        let off = authored.dot(smooth).clamp(-1.0, 1.0).acos().to_degrees();
+        let n = authored.lerp(smooth, ((off - 12.0) / 18.0).clamp(0.0, 1.0)).normalize_or(smooth);
+        if let Some(&u) = made[v].iter().find(|&&u| m.normals[u as usize].dot(n) > 0.999) {
+            m.indices[k] = u;
+        } else {
+            let u = m.positions.len() as u32;
+            m.positions.push(m.positions[v]);
+            m.normals.push(n);
+            m.uvs.push(m.uvs[v]);
+            m.colors.push(m.colors[v]);
+            m.wind_weights.push(m.wind_weights[v]);
+            m.mat_ids.push(m.mat_ids[v]);
+            if !m.bone_ids.is_empty() {
+                m.bone_ids.push(m.bone_ids[v]);
+            }
+            if !m.bone_ids2.is_empty() {
+                m.bone_ids2.push(m.bone_ids2[v]);
+                m.bone_weights2.push(m.bone_weights2[v]);
+            }
+            made[v].push(u);
+            m.indices[k] = u;
+        }
+    }
+    drop_unused(m);
+}
+
+fn drop_unused(m: &mut MeshData) {
+    let mut used = vec![false; m.positions.len()];
+    m.indices.iter().for_each(|&i| used[i as usize] = true);
+    let mut next = 0;
+    let to: Vec<u32> = used.iter().map(|&u| { next += u32::from(u); next.wrapping_sub(1) }).collect();
+    m.indices.iter_mut().for_each(|i| *i = to[*i as usize]);
+    fn keep<T>(v: &mut Vec<T>, used: &[bool]) {
+        let mut i = 0;
+        v.retain(|_| { i += 1; used[i - 1] });
+    }
+    keep(&mut m.positions, &used);
+    keep(&mut m.normals, &used);
+    keep(&mut m.uvs, &used);
+    keep(&mut m.colors, &used);
+    keep(&mut m.wind_weights, &used);
+    keep(&mut m.mat_ids, &used);
+    keep(&mut m.bone_ids, &used);
+    keep(&mut m.bone_ids2, &used);
+    keep(&mut m.bone_weights2, &used);
 }
 
 /// Simplify `mesh` to each triangle budget in turn. `budgets` must be descending.
@@ -376,10 +458,10 @@ pub(crate) fn simplify_chain(mesh: &MeshData, budgets: &[usize]) -> Vec<MeshData
     let fill = |w: &Work| {
         let mut heap = BinaryHeap::new();
         for p in (0..w.pos.len()).filter(|&p| removable[p] && w.piece_tris[p] > 0) {
-            // Losing a piece is an error of its area times its size squared, like a quadric. The jitter
-            // spreads losses among equal leaves.
+            // Losing a piece is an error of its area times its size squared, like a quadric, less what the rest of its
+            // kind makes up for by growing. The jitter spreads losses among equal leaves.
             let u = (sylva_core::splitmix64(p as u64 ^ 0x51_3F1F) >> 40) as f64 / (1u64 << 24) as f64;
-            heap.push(Collapse { cost: original[p] * original[p] * (0.3 + 1.4 * u), from: p as u32, to: REMOVE, stamp: 0 });
+            heap.push(Collapse { cost: original[p] * original[p] * (0.3 + 1.4 * u) * REGROWN, from: p as u32, to: REMOVE, stamp: 0 });
         }
         for a in 0..w.pos.len() as u32 {
             for b in w.neighbours(a) {
@@ -479,6 +561,21 @@ mod tests {
                 .map(|t| m.positions[t[0] as usize].dot(m.positions[t[1] as usize].cross(m.positions[t[2] as usize])) / 6.0)
                 .sum();
             assert!(vol.abs() > 4.18 * 0.90, "shrank to {vol}");
+        }
+    }
+
+    #[test]
+    fn normals_follow_the_simpler_surface() {
+        // A ball whose normals lean as if it were deeply ribbed.
+        let mut m = sphere(24);
+        for (i, n) in m.normals.iter_mut().enumerate() {
+            let lean = if i % 2 == 0 { 1.2 } else { -1.2 };
+            *n = (*n + n.cross(Vec3::Y).normalize_or_zero() * lean).normalize();
+        }
+        for level in simplify_chain(&m, &[600, 150]) {
+            for (p, n) in level.positions.iter().zip(&level.normals) {
+                assert!(p.normalize().dot(*n) > 0.85, "normal {n} does not fit the surface at {p}");
+            }
         }
     }
 }

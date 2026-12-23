@@ -128,7 +128,8 @@ fn perturb_normal(n: vec3<f32>, wp: vec3<f32>, uv: vec2<f32>, map_n: vec3<f32>, 
     let t = dp2perp * duv1.x + dp1perp * duv2.x;
     let b = dp2perp * duv1.y + dp1perp * duv2.y;
     let max_len = max(dot(t, t), dot(b, b));
-    if max_len < 1e-8 {
+    // Only where there are no coordinates at all: seen from afar these are tiny but still say which way the texture runs.
+    if max_len < 1e-24 {
         return n;
     }
     let invmax = inverseSqrt(max_len);
@@ -176,6 +177,33 @@ fn aces_tonemap(x: vec3<f32>) -> vec3<f32> {
     let d = 0.59;
     let e = 0.14;
     return clamp((x * (a * x + b)) / (x * (c * x + d) + e), vec3<f32>(0.0), vec3<f32>(1.0));
+}
+
+// Offscreen pictures keep scene light in a float target. Samples are averaged first and tone-mapped last, as engines do.
+override HDR: bool = false;
+
+/// Scene light that the tone curve turns into this display colour.
+fn from_display(srgb: vec3<f32>) -> vec3<f32> {
+    let y = pow(min(srgb, vec3<f32>(0.995)), vec3<f32>(2.2));
+    let a = 2.43 * y - 2.51;
+    let b = 0.59 * y - 0.03;
+    return (-b - sqrt(max(b * b - 0.56 * a * y, vec3<f32>(0.0)))) / (2.0 * a);
+}
+
+/// A colour meant for the screen, in whatever the target stores.
+fn shown(srgb: vec3<f32>) -> vec3<f32> {
+    if HDR {
+        return from_display(srgb);
+    }
+    return srgb;
+}
+
+/// Lit surface to target, fading into the distance haze.
+fn expose(lit: vec3<f32>, haze: f32) -> vec3<f32> {
+    if HDR {
+        return mix(lit * 0.92, from_display(vec3<f32>(0.50, 0.60, 0.72)), haze);
+    }
+    return mix(pow(aces_tonemap(lit * 0.92), vec3<f32>(1.0 / 2.2)), vec3<f32>(0.50, 0.60, 0.72), haze);
 }
 
 fn heatmap_color(t_in: f32) -> vec3<f32> {
@@ -227,15 +255,15 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
             let uv_grid = abs(fract(in.uv * 4.0 - 0.5) - 0.5);
             let edge = 1.0 - smoothstep(0.0, 0.055, min(uv_grid.x, uv_grid.y));
             let col = mix(heatmap_color(density), vec3<f32>(0.05, 0.06, 0.08), edge * 0.38);
-            return vec4<f32>(col * ndl, 1.0);
+            return vec4<f32>(shown(col * ndl), 1.0);
         } else if diag_mode == 2 {
             // Synthetic Silviculture Prototype Cluster IDs
             let pcol = select(vec3<f32>(0.34, 0.30, 0.26), proto_pastel(in.proto_id), is_foliage || is_accent);
-            return vec4<f32>(pcol * ndl, 1.0);
+            return vec4<f32>(shown(pcol * ndl), 1.0);
         } else if diag_mode == 3 {
             // Branch Order / Wind Weight X-Ray
             let col = heatmap_color(in.wind_w);
-            return vec4<f32>(col * (0.55 + 0.45 * ndl), 1.0);
+            return vec4<f32>(shown(col * (0.55 + 0.45 * ndl)), 1.0);
         } else if diag_mode == 4 {
             // Voxel Light / Occlusion Rank Slice (deep indigo interior core -> teal -> bright gold/red sunlit tips!)
             let occ_t = select(
@@ -244,7 +272,7 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
                 is_foliage || is_accent,
             );
             let col = heatmap_color(occ_t);
-            return vec4<f32>(col * (0.48 + 0.52 * ndl), 1.0);
+            return vec4<f32>(shown(col * (0.48 + 0.52 * ndl)), 1.0);
         }
     }
 
@@ -311,8 +339,7 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
 
     if is_ground {
         let g_fade = smoothstep(26.0, 62.0, length(in.world_pos.xz));
-        let srgb_g = pow(aces_tonemap(lit * 0.92), vec3<f32>(1.0 / 2.2));
-        return vec4<f32>(mix(srgb_g, vec3<f32>(0.50, 0.60, 0.72), g_fade), 1.0);
+        return vec4<f32>(expose(lit, g_fade), 1.0);
     }
     return vec4<f32>(finish(lit, in.world_pos), 1.0);
 }
@@ -365,8 +392,7 @@ fn finish(lit: vec3<f32>, wp: vec3<f32>) -> vec3<f32> {
     // Fog keys off world scale, never off the representation being drawn.
     let cam_dist = length(wp - g.cam_pos.xyz);
     let fog = select(clamp(1.0 - exp(-max(cam_dist - 40.0, 0.0) * 0.008), 0.0, 0.35), 0.0, g.diag.w > 0.5);
-    let srgb = pow(aces_tonemap(lit * 0.92), vec3<f32>(1.0 / 2.2));
-    return mix(srgb, vec3<f32>(0.50, 0.60, 0.72), fog);
+    return expose(lit, fog);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -543,7 +569,7 @@ fn vs_sky(@builtin(vertex_index) idx: u32) -> SkyOut {
         vec2<f32>(-1.0, 3.0),
     );
     var out: SkyOut;
-    out.clip = vec4<f32>(pos[idx], 0.9999, 1.0);
+    out.clip = vec4<f32>(pos[idx], 0.0, 1.0);
     out.uv = pos[idx] * 0.5 + 0.5;
     return out;
 }
@@ -555,5 +581,5 @@ fn fs_sky(in: SkyOut) -> @location(0) vec4<f32> {
     let zenith = vec3<f32>(0.18, 0.32, 0.52);
     let ground = vec3<f32>(0.36, 0.42, 0.48);
     let sky = select(mix(ground, horizon, t * 2.6), mix(horizon, zenith, pow((t - 0.38) / 0.62, 0.78)), t >= 0.38);
-    return vec4<f32>(sky, 1.0);
+    return vec4<f32>(shown(sky), 1.0);
 }

@@ -1,0 +1,199 @@
+//! The runtime shader's light model on the CPU, and how the baker uses it to make every LOD as bright as the plant.
+
+use crate::impostor::cell_frame;
+use crate::raster::{plant_visibility, BakeMaterial, GBuffer, OrthoView};
+use glam::{Mat4, Vec2, Vec3};
+use rayon::prelude::*;
+use std::collections::BTreeMap;
+use sylva_core::{CrownField, GeneratedAsset};
+
+pub(crate) fn luma(c: Vec3) -> f32 {
+    c.x * 0.2126 + c.y * 0.7152 + c.z * 0.0722
+}
+
+/// Mean of max(n·sun, 0) over surfaces whose directions average to `n`. A length of 1 means they all agree,
+/// 0.5 that they fill the hemisphere around `n`, 0 that they point everywhere.
+pub(crate) fn mean_sun(n: Vec3, sun: Vec3) -> f32 {
+    let c = n.length().min(1.0);
+    let x = n.dot(sun) / n.length().max(1e-4);
+    let half = 0.25 * (1.0 + x);
+    if c > 0.5 { half + (x.max(0.0) - half) * (2.0 * c - 1.0) } else { 0.25 + (half - 0.25) * 2.0 * c }
+}
+
+/// A lit surface as the runtime shader sees it.
+pub(crate) struct Lit {
+    pub albedo: Vec3,
+    /// May be shorter than 1 where the surfaces under a texel disagree.
+    pub normal: Vec3,
+    pub ao: f32,
+    pub rough: f32,
+    pub sss: f32,
+    pub foliage: f32,
+    /// Share of the sun that arrives.
+    pub sun: f32,
+    /// Share of the sky seen from here, deep in the crown or at its edge.
+    pub sky: f32,
+}
+
+/// What `shade` in the runtime shader sends towards `view`: light the surface reflects, light that comes through the
+/// blade, and highlights. The first two grow with albedo, the last does not.
+pub(crate) fn shade(s: &Lit, view: Vec3, sun: Vec3) -> Vec3 {
+    let sun_col = Vec3::new(1.0, 0.93, 0.80) * 2.8;
+    let sky = Vec3::new(0.21, 0.29, 0.42);
+    let leaf = s.foliage > 0.5;
+    let agree = s.normal.length().min(1.0);
+    let dir = s.normal / s.normal.length().max(1e-4);
+    let direct_ao = if leaf { 0.70 + 0.30 * s.ao } else { 0.24 + 0.76 * s.ao };
+    let hemi = Vec3::new(0.09, 0.09, 0.07).lerp(sky, s.normal.y * 0.5 + 0.5) * s.ao * s.sky;
+    let reflected = s.albedo * (hemi + sun_col * mean_sun(s.normal, sun) * s.sun * 0.92 * direct_ao);
+
+    let ndotv = dir.dot(view).max(0.0);
+    let rim = 1.0 - ndotv;
+    let spec_pow = 96.0 + (5.0 - 96.0) * s.rough * s.rough;
+    let fresnel = 0.03 + 0.97 * rim.powi(5);
+    let tight = spec_pow * agree / (agree + spec_pow * (1.0 - agree) + 1e-4);
+    let spec = dir.dot((sun + view).normalize()).max(0.0).powf(tight) * (1.0 + tight) / (1.0 + spec_pow) * (0.26 + 0.46 * fresnel) * (1.0 - s.rough * 0.78);
+    let spec_weight = if leaf { 0.24 + (0.06 - 0.24) * ((s.rough - 0.24) / 0.45).clamp(0.0, 1.0) } else { 0.30 };
+    let sheen = if leaf { rim.powi(3) * 0.06 } else { 0.0 };
+    let shine = sun_col * (spec * s.sun * spec_weight * direct_ao) + sky * (sheen * s.ao * s.sky);
+
+    let mut through = Vec3::ZERO;
+    if leaf {
+        let back = view.dot(-sun + s.normal * 0.28).clamp(0.0, 1.0).powf(2.8);
+        let wrap = (-s.normal.dot(sun) * 0.45 + 0.45).max(0.0);
+        through = s.albedo * Vec3::new(1.9, 2.0, 0.9) * sun_col * ((back * 0.80 + wrap * 0.16) * s.sss * (0.12 + 0.88 * s.sun) * (0.5 + 0.5 * s.sky));
+    }
+    Vec3::new(luma(reflected), luma(through), luma(shine))
+}
+
+/// How much more a surface must reflect, and how much more it must let through relative to that, to match `want` in every
+/// view. `got` holds what it sends now, split as [`shade`] does.
+pub(crate) fn solve_light(want: &[f32], got: &[Vec3], through_range: (f32, f32)) -> (f32, f32) {
+    let (mut a, mut b, mut c, mut p, mut q) = (0.0f32, 0.0, 0.0, 0.0, 0.0);
+    for (w, g) in want.iter().zip(got) {
+        // Relative error counts, so that dim views matter as much as bright ones.
+        let k = 1.0 / w.max(1e-5).powi(2);
+        let t = w - g.z;
+        a += g.x * g.x * k;
+        b += g.x * g.y * k;
+        c += g.y * g.y * k;
+        p += g.x * t * k;
+        q += g.y * t * k;
+    }
+    let det = a * c - b * b;
+    let through = if det > 1e-4 * a * c && a * c > 0.0 {
+        let (k, kt) = ((p * c - q * b) / det, (a * q - b * p) / det);
+        if k > 1e-3 { (kt / k).clamp(through_range.0, through_range.1) } else { through_range.1 }
+    } else {
+        1.0f32.clamp(through_range.0, through_range.1)
+    };
+    (((p + through * q) / (a + 2.0 * through * b + through * through * c).max(1e-9)), through)
+}
+
+/// Directions to look from, as cells of the impostor grid: three level views and one from well above.
+pub(crate) const VIEWS: [(usize, usize); 4] = [(7, 3), (3, 0), (0, 4), (3, 2)];
+/// Suns to look under, as azimuth from +X towards +Z and elevation in degrees: morning, forenoon and noon.
+const SUNS: [(f32, f32); 5] = [(60.0, 45.0), (130.0, 15.0), (250.0, 15.0), (330.0, 45.0), (200.0, 68.0)];
+/// (index into `VIEWS`, index into `SUNS`): each view with the sun behind the camera, beside it and against it.
+pub(crate) const LOOKS: [(usize, usize); 14] =
+    [(0, 0), (0, 1), (0, 2), (0, 4), (1, 3), (1, 2), (1, 1), (2, 2), (2, 3), (2, 0), (2, 4), (3, 0), (3, 2), (3, 4)];
+
+pub(crate) fn sun_dir(i: usize) -> Vec3 {
+    let ((sa, ca), (se, ce)) = (SUNS[i].0.to_radians().sin_cos(), SUNS[i].1.to_radians().sin_cos());
+    Vec3::new(ca * ce, se, sa * ce)
+}
+
+fn frame_of(fwd: Vec3) -> (Vec3, Vec3, Vec3) {
+    let right = Vec3::Y.cross(fwd).normalize_or(Vec3::X);
+    (right, fwd.cross(right), fwd)
+}
+
+const SHADOW_PX: usize = 1024;
+/// How far a point steps off its surface before it looks for the sun, as a share of the frame's radius.
+const STEP: f32 = 0.002;
+
+/// The frame a plant is measured in.
+pub(crate) struct Stage {
+    pub center: Vec3,
+    pub radius: f32,
+    pub crown: Option<CrownField>,
+}
+
+impl Stage {
+    fn frame(&self, (right, up, fwd): (Vec3, Vec3, Vec3), px: usize) -> GBuffer {
+        GBuffer::new(px, px, 1, OrthoView { center: self.center, right, up, fwd, half: Vec2::splat(self.radius) })
+    }
+
+    /// Mean light towards the camera in every look, split as [`shade`] does. Light from wood all counts as the last part,
+    /// the one that does not change with the leaves.
+    fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), depth: &(dyn Fn((Vec3, Vec3, Vec3)) -> Vec<f32> + Sync)) -> Vec<Vec3> {
+        // One at a time: each of these is already drawn in parallel, or is large.
+        let shadows: Vec<Vec<f32>> = (0..SUNS.len()).map(|s| depth(frame_of(sun_dir(s)))).collect();
+        let views: Vec<GBuffer> = VIEWS
+            .par_iter()
+            .map(|&v| {
+                let mut gb = self.frame(cell_frame(v.0, v.1), px);
+                view(&mut gb);
+                gb
+            })
+            .collect();
+        LOOKS
+            .par_iter()
+            .map(|&(v, s)| {
+                let (gb, (sx, sy, sun)) = (&views[v], frame_of(sun_dir(s)));
+                let (mut sum, mut n) = (Vec3::ZERO, 0.0f32);
+                for (i, p) in gb.px.iter().enumerate().filter(|p| p.1.z.is_finite()) {
+                    let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * self.radius;
+                    let q = gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
+                    let sky = self.crown.map_or(1.0, |c| c.ambient(q + self.center));
+                    let q = q + p.surface * (STEP * self.radius * p.surface.dot(sun).signum());
+                    let texel = |v: f32| ((v / self.radius * 0.5 + 0.5) * SHADOW_PX as f32).clamp(0.0, SHADOW_PX as f32 - 1.0) as usize;
+                    let near = shadows[s][texel(-q.dot(sy)) * SHADOW_PX + texel(q.dot(sx))];
+                    let sun_in = if near > q.dot(sun) + STEP * self.radius { 0.0 } else { 1.0 };
+                    let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: sun_in, sky };
+                    let light = shade(&lit, gb.view.fwd, sun);
+                    sum += if p.foliage > 0.5 { light } else { Vec3::new(0.0, 0.0, light.element_sum()) };
+                    n += 1.0;
+                }
+                sum / n.max(1.0)
+            })
+            .collect()
+    }
+
+    /// Light from the plant itself, every twig in full. `mats` are wood, leaves, flowers and fruit.
+    pub fn plant(&self, asset: &GeneratedAsset, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<f32> {
+        const PX: usize = 256;
+        let org = &asset.graph.organs;
+        let draw = |gb: &mut GBuffer| {
+            let v = gb.view;
+            // Find the visible triangles first, then shade only those.
+            let mut parts: BTreeMap<(u32, u8), Vec<u32>> = BTreeMap::new();
+            for s in plant_visibility(asset, self.center, self.radius, (v.right, v.up, v.fwd), PX, foliage).iter().filter(|s| s.z.is_finite()) {
+                parts.entry((s.organ, s.part)).or_default().push(s.triangle);
+            }
+            for ((organ, part), mut tris) in parts {
+                tris.sort_unstable();
+                tris.dedup();
+                if organ == u32::MAX {
+                    gb.draw(&asset.skeleton_mesh, Some(&tris), Mat4::IDENTITY, Vec3::ONE, mats[0]);
+                    continue;
+                }
+                let i = organ as usize;
+                let p = &asset.prototypes[org.proto_id[i].0 as usize];
+                let tint = crate::cards::instance_tint(org.seasonal_tint[i]);
+                gb.draw([&p.wood, &p.foliage, &p.accent][part as usize], Some(&tris), org.matrix(i), tint, mats[part as usize]);
+            }
+        };
+        let depth = |s: (Vec3, Vec3, Vec3)| plant_visibility(asset, self.center, self.radius, s, SHADOW_PX, foliage).iter().map(|s| s.z).collect();
+        self.measure(PX, &draw, &depth).iter().map(|l| l.element_sum()).collect()
+    }
+
+    /// Light from anything else that can be drawn, seen at `px` pixels.
+    pub fn stand_in(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync)) -> Vec<Vec3> {
+        self.measure(px, draw, &|s| {
+            let mut gb = self.frame(s, SHADOW_PX);
+            draw(&mut gb);
+            gb.px.iter().map(|p| p.z).collect()
+        })
+    }
+}
