@@ -49,3 +49,20 @@ exported textures; the preview used to paint them itself.
   saved 12% of the triangles, because the number of shoots is the cost.
 - Geometry: the same 18 of 34 species clean, both new trees included. Time on a quiet machine: oak 28 ms, spruce 17 ms.
 - Worse: drawn triangles, oak 46M and spruce 130M (goal for spruce: 12M). Gate 6 has not been rerun on the new trees.
+
+**Costs split by engine type; coarse levels built from whole boughs.** One triangle count was standing in for two
+different things. Nanite and traditional costs are now measured and reported apart (`docs/08-performance.md`).
+- Spruce: needles share a foot in pairs, one triangle each, and there are fewer side shoots per twig. All parts in full
+  129.9M -> 65.7M. Share of the crown's outline that is filled: 0.875 -> 0.863.
+- Coarse levels use cards of whole boughs instead of a few inflated twigs. Spruce triangles, LOD0 to LOD3:
+  67K, 25K, 10K, 4K (budgets) -> 25K, 13K, 7K, 2K.
+- Levels and impostors are matched to the real plant's coverage. Bare twigs are matched too; they were skipped before.
+- Gate 6, bad views of 85, LOD0 to LOD3 then impostor, before -> after:
+  spruce 8 85 85 85 81 -> 12 19 52 56 32; oak 15 22 17 27 76 -> 9 19 34 36 68; grass 31 26 9 30 52 -> 30 25 10 29 12;
+  fern 0 0 9 13 10 -> 0 0 8 14 68; saguaro 25 25 42 77 44 -> 24 21 39 74 64; fly agaric 0 0 3 34 31 -> 0 0 4 34 47.
+  The spruce was measured just before a last change to single-twig card light, which its bough cards do not use.
+- Worse: oak LOD2 and LOD3 (too dark against the light, too bright in winter), and the fern, saguaro and fly agaric
+  impostors. LOD2 and LOD3 of the spruce look too yellow.
+- The bake takes about 13 CPU-seconds for a spruce; the goal is 1 s elapsed on an idle machine.
+- Found by the split: 864K of the spruce's 897K stored triangles are trunk and boughs.
+- Tried and dropped: three crossed cards per group. Up to twice the layers and 20 to 30% too dark against the light.

@@ -691,7 +691,7 @@ fn main() -> Result<()> {
                     all_ok = false;
                 }
                 println!(
-                    "{:<20} | gen={:6.2}ms/{:2.0}ms {} (grow {:5.2} bark {:5.2} proto {:5.2} tex {:5.2}) | lods={:6.1}ms | usd={:6.2}ms | eff={:5.2}M | uniq={:4}K | bones={:2} | inst={:4} | det={}",
+                    "{:<20} | gen={:6.2}ms/{:2.0}ms {} (grow {:5.2} bark {:5.2} proto {:5.2} tex {:5.2}) | lods={:6.1}ms | usd={:6.2}ms | det={}",
                     r.id,
                     a.timings.total,
                     budget_ms,
@@ -702,12 +702,18 @@ fn main() -> Result<()> {
                     a.timings.textures,
                     a.timings.lods,
                     usd_ms,
-                    a.effective_triangles() as f32 / 1_000_000.0,
-                    (a.unique_triangles() + 500) / 1000,
-                    a.graph.skeleton.len(),
-                    a.organs().len(),
                     if det_ok { "PASS" } else { "FAIL" }
                 );
+                let n = a.nanite_cost();
+                println!(
+                    "    nanite       stored {:>5}K tris ({}K trunk + {} parts, largest {:.1}K) | {:>5} instances | {} bones | {:.2} verts/tri | {:.1}M if every part were drawn in full",
+                    n.stored_triangles / 1000, n.trunk_triangles / 1000, n.parts, n.largest_part_triangles as f32 / 1000.0,
+                    n.instances, n.bones, n.vertices_per_triangle, n.placed_triangles as f32 / 1e6
+                );
+                if let Some(t) = a.traditional_cost() {
+                    let levels: Vec<String> = t.levels.iter().map(|l| format!("{} {:.1}K/{}", l.name, l.triangles as f32 / 1000.0, l.materials)).collect();
+                    println!("    traditional  {} (triangles/draw calls) | {:.0} MB of maps", levels.join(" | "), t.texture_mb);
+                }
             }
             if !all_ok {
                 anyhow::bail!("Benchmark check FAILED (determinism or latency budget)!");

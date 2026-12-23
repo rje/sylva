@@ -6,7 +6,7 @@
 //! * depth is linear across the bounding sphere, for parallax correction between views
 
 use crate::cards::{leaf_ref, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
-use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView, Resolved};
+use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, plant_coverage, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView, Resolved};
 use glam::{Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use sylva_core::{CrownField, GeneratedAsset, ImageBuf, ImpostorMeta, MeshData, Season, SpeciesRecipe};
@@ -160,21 +160,25 @@ pub fn bake_impostor(
 
     let (summer, depths) = render(false);
     let sun = sun_reach(&summer, &depths, cell, ss, b.radius);
+    // The plant itself, every twig in full, seen from `dir`.
+    let covers = |dir: Vec3, winter: bool| plant_coverage(asset, b.center, b.radius, dir, 384, !winter);
+    let alpha = solve_alpha(&summer, cell, &b, &|d| covers(d, false));
     let gain = brightness_gain(&summer, &sun, cell, b.radius, &|k| raster(k, false));
-    let maps = write_maps(asset, &summer, &sun, size, cell, &b, crown.as_ref(), gain);
+    let maps = write_maps(asset, &summer, &sun, size, cell, &b, crown.as_ref(), gain, &alpha);
 
     let seasonal = recipe.filter(|r| r.foliage.deciduous && !asset.prototypes.is_empty() && !org.is_empty());
     let recolour = |to: Season| {
         seasonal.map(|r| {
             let mul = r.foliage.season_multiplier(asset.season, to);
-            write_albedo(asset, &summer, size, cell, mul, gain)
+            write_albedo(asset, &summer, size, cell, &alpha, mul, gain)
         })
     };
     let (spring, autumn) = (recolour(Season::Spring), recolour(Season::Autumn));
     let winter = seasonal.filter(|_| card_tex.is_some()).map(|_| {
         let (bare, depths) = render(true);
         let sun = sun_reach(&bare, &depths, cell, ss, b.radius);
-        let w = write_maps(asset, &bare, &sun, size, cell, &b, None, 1.0);
+        let alpha = solve_alpha(&bare, cell, &b, &|d| covers(d, true));
+        let w = write_maps(asset, &bare, &sun, size, cell, &b, None, 1.0, &alpha);
         WinterSet { albedo: w.albedo, normal: w.normal, depth: w.depth, orm: w.orm, sun: w.sun }
     });
 
@@ -436,17 +440,173 @@ fn assemble(
     out
 }
 
-fn write_albedo(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], size: usize, cell: usize, foliage_mul: Vec3, gain: f32) -> ImageBuf {
+/// Coverage with a little of its neighbours', so that texels rank smoothly instead of in a few sampled steps.
+fn soften(tile: &[Option<Resolved>], w: usize) -> Vec<f32> {
+    let raw = |x: usize, y: usize| tile[y * w + x].as_ref().map_or(0.0, |p| p.coverage);
+    (0..tile.len())
+        .map(|i| {
+            let (x, y) = (i % w, i / w);
+            if tile[i].is_none() {
+                return 0.0;
+            }
+            let (mut sum, mut n) = (0.0, 0.0);
+            for ny in y.saturating_sub(1)..=(y + 1).min(w - 1) {
+                for nx in x.saturating_sub(1)..=(x + 1).min(w - 1) {
+                    sum += raw(nx, ny);
+                    n += 1.0;
+                }
+            }
+            raw(x, y) * 0.8 + sum / n * 0.2
+        })
+        .collect()
+}
+
+/// What to multiply a view's coverage by so that the alpha test keeps `keep` texels of it.
+///
+/// Needles and bare twigs mostly fill less than half a texel. Tested as they are, a sparse crown would vanish.
+fn alpha_scale(soft: &[f32], keep: f32) -> f32 {
+    let mut c: Vec<f32> = soft.iter().copied().filter(|c| *c > 0.0).collect();
+    if c.is_empty() {
+        return 1.0;
+    }
+    c.sort_unstable_by(|a, b| b.total_cmp(a));
+    // Past keeping every texel, make them opaque enough to win the blend against views that miss them.
+    let extra = (keep / c.len() as f32).max(1.0);
+    (CARD_ALPHA_CUTOFF + 0.01) / c[(keep.round() as usize).clamp(1, c.len()) - 1].max(0.02) * extra
+}
+
+/// The alpha of every view, such that the drawn impostor covers what the plant covers.
+///
+/// The shader blends three views whose thin parts never quite line up, so each has to keep more than its own area. How
+/// much is found by blending the way `fs_impostor` does, for cameras at several heights. `real` gives the share of the
+/// frame that the plant itself covers from a direction.
+fn solve_alpha(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, real: &(dyn Fn(Vec3) -> f32 + Sync)) -> Vec<Vec<f32>> {
+    // Pixels across the frame at the size where the impostor takes over, on a 4K screen, and the mip that suits them.
+    let px = (sylva_core::LOD_SCREEN_SIZES[4] * 2160.0 * 2.0 * b.radius / (b.max_y - b.min_y).max(0.01)).clamp(64.0, 400.0) as usize;
+    let mut step = 1;
+    while cell / (step * 2) >= px {
+        step *= 2;
+    }
+    let n = cell / step;
+    let small: Vec<_> = tiles.par_iter().map(|t| shrink(t, cell, step)).collect();
+    // The shader follows a blurred depth map, two mips down.
+    const BLUR: usize = 4;
+    let deep: Vec<_> = small
+        .par_iter()
+        .map(|t| {
+            let (coarse, m) = (shrink(t, n, BLUR), n / BLUR);
+            (0..m * m)
+                .map(|i| {
+                    let near = |r: usize| {
+                        let (mut sum, mut c) = (0.0, 0.0);
+                        for y in (i / m).saturating_sub(r)..=(i / m + r).min(m - 1) {
+                            for x in (i % m).saturating_sub(r)..=(i % m + r).min(m - 1) {
+                                if let Some(p) = &coarse[y * m + x] {
+                                    sum += p.z * p.coverage;
+                                    c += p.coverage;
+                                }
+                            }
+                        }
+                        (c > 0.0).then(|| sum / c / b.radius)
+                    };
+                    near(0).or_else(|| near(1)).or_else(|| near(2)).unwrap_or(0.0)
+                })
+                .collect::<Vec<f32>>()
+        })
+        .collect();
+    let soft: Vec<Vec<f32>> = small.par_iter().map(|t| soften(t, n)).collect();
+    // Grid squares from the rim, where the camera is level with the plant, to the middle, straight above it.
+    let rings: [&[(usize, usize)]; 4] = [&[(0, 3), (3, 0), (6, 3), (3, 6)], &[(1, 3), (3, 1), (5, 3), (3, 5)], &[(2, 3), (3, 2), (4, 3), (3, 4)], &[(3, 3)]];
+    let solved: Vec<(f32, f32)> = rings
+        .par_iter()
+        .map(|spots| {
+            let views: Vec<_> = spots
+                .iter()
+                .flat_map(|&(c, r)| {
+                    let cells = [(c, r), (c + 1, r), (c + 1, r + 1)];
+                    [[0.34f32, 0.33, 0.33], [0.7, 0.2, 0.1], [0.1, 0.2, 0.7]].map(|w| (cells, w))
+                })
+                .collect();
+            let look = |v: &([(usize, usize); 3], [f32; 3])| {
+                let f = v.0.map(|(c, r)| cell_frame(c, r).2);
+                (f[0] * v.1[0] + f[1] * v.1[1] + f[2] * v.1[2]).normalize()
+            };
+            let area = real(look(&views[0]));
+            let kept = |boost: f32| -> f32 {
+                views
+                    .par_iter()
+                    .map(|(cells, w)| {
+                        let frames = cells.map(|(c, r)| cell_frame(c, r));
+                        let view = cells.map(|(c, r)| (&deep[r * GRID + c], &soft[r * GRID + c]));
+                        let scale = view.map(|t| alpha_scale(t.1, area * boost * (n * n) as f32));
+                        let dir = look(&(*cells, *w));
+                        let (right, up) = crate::cards::basis(dir);
+                        let mut hit = 0.0;
+                        for i in 0..px * px {
+                            let at = |v: usize| (v as f32 + 0.5) / px as f32 * 2.0 - 1.0;
+                            let ro = right * at(i % px) - up * at(i / px);
+                            let mut alpha = 0.0;
+                            for (k, (fr, fu, ff)) in frames.iter().enumerate() {
+                                let mut h = 0.0;
+                                for pass in 0..3 {
+                                    let q = ro + dir * ((h - ro.dot(*ff)) / dir.dot(*ff).max(0.15));
+                                    let (x, y) = ((q.dot(*fr) * 0.5 + 0.5) * n as f32, (0.5 - q.dot(*fu) * 0.5) * n as f32);
+                                    let at = (x.max(0.0) as usize).min(n - 1) + (y.max(0.0) as usize).min(n - 1) * n;
+                                    if pass < 2 {
+                                        h = view[k].0[at / n / BLUR * (n / BLUR) + at % n / BLUR];
+                                    } else {
+                                        // Filtered, as the GPU reads it: that thickens thin lines.
+                                        let (x, y) = ((x - 0.5).clamp(0.0, n as f32 - 1.001), (y - 0.5).clamp(0.0, n as f32 - 1.001));
+                                        let (i, fx, fy) = (y as usize * n + x as usize, x.fract(), y.fract());
+                                        let a = |j: usize| (view[k].1[j] * scale[k]).min(1.0);
+                                        let row = |j: usize| a(j) * (1.0 - fx) + a((j + 1).min(n * n - 1)) * fx;
+                                        alpha += (row(i) * (1.0 - fy) + row((i + n).min(n * n - 1)) * fy) * w[k];
+                                    }
+                                }
+                            }
+                            hit += if alpha >= CARD_ALPHA_CUTOFF { 1.0 } else { 0.0 };
+                        }
+                        hit / (area * (px * px) as f32).max(1.0)
+                    })
+                    .sum::<f32>()
+                    / views.len() as f32
+            };
+            let (mut lo, mut hi) = (0.7f32, 6.0f32);
+            for _ in 0..8 {
+                let mid = (lo * hi).sqrt();
+                if kept(mid) < 1.0 { lo = mid } else { hi = mid }
+            }
+            let height = views.iter().map(|v| cell_frame(v.0[0].0, v.0[0].1).2.y + cell_frame(v.0[2].0, v.0[2].1).2.y).sum::<f32>() / (2 * views.len()) as f32;
+            (height, (lo * hi).sqrt() * area)
+        })
+        .collect();
+    (0..GRID * GRID)
+        .into_par_iter()
+        .map(|k| {
+            let y = cell_frame(k % GRID, k / GRID).2.y;
+            let i = solved.iter().rposition(|s| s.0 <= y).unwrap_or(0).min(solved.len() - 2);
+            let (a, b) = (solved[i], solved[i + 1]);
+            let f = ((y - a.0) / (b.0 - a.0).max(1e-4)).clamp(0.0, 1.0);
+            // Texels to keep, at the size it was solved for, then the same share of the full view.
+            let keep = (a.1 + (b.1 - a.1) * f) * (cell * cell) as f32;
+            let full = soften(&tiles[k], cell);
+            let scale = alpha_scale(&full, keep);
+            full.iter().map(|c| (c * scale).min(1.0)).collect()
+        })
+        .collect()
+}
+
+fn write_albedo(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], size: usize, cell: usize, alpha: &[Vec<f32>], foliage_mul: Vec3, gain: f32) -> ImageBuf {
     let f = asset.leaf_tint * foliage_mul;
     let fill = [linear_to_srgb_u8(f.x), linear_to_srgb_u8(f.y), linear_to_srgb_u8(f.z), 0];
-    assemble(size, cell, tiles, fill, |_, _, _, p| {
+    assemble(size, cell, tiles, fill, |k, x, y, p| {
         let c = p.albedo * Vec3::ONE.lerp(foliage_mul, (p.foliage * p.sss * 2.0).min(1.0)) * gain;
-        [linear_to_srgb_u8(c.x), linear_to_srgb_u8(c.y), linear_to_srgb_u8(c.z), unorm_u8(p.coverage)]
+        [linear_to_srgb_u8(c.x), linear_to_srgb_u8(c.y), linear_to_srgb_u8(c.z), unorm_u8(alpha[k][y * cell + x])]
     })
 }
 
 #[allow(clippy::too_many_arguments)]
-fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec4>], size: usize, cell: usize, b: &Bounds, crown: Option<&CrownField>, gain: f32) -> Maps {
+fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec4>], size: usize, cell: usize, b: &Bounds, crown: Option<&CrownField>, gain: f32, alpha: &[Vec<f32>]) -> Maps {
     let gray = |v: f32| [unorm_u8(v), unorm_u8(v), unorm_u8(v), 255];
     let world = |k: usize, x: usize, y: usize, z: f32| {
         let (r, u, f) = cell_frame(k % GRID, k / GRID);
@@ -462,7 +622,7 @@ fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], reaches: 
         img
     };
     Maps {
-        albedo: write_albedo(asset, tiles, size, cell, Vec3::ONE, gain),
+        albedo: write_albedo(asset, tiles, size, cell, alpha, Vec3::ONE, gain),
         normal: unit(assemble(size, cell, tiles, [128, 128, 255, 255], |k, _, _, p| {
             let (r, u, f) = cell_frame(k % GRID, k / GRID);
             let n = pack_normal_u8(Vec3::new(p.normal.dot(r), p.normal.dot(u), p.normal.dot(f).max(0.05)));

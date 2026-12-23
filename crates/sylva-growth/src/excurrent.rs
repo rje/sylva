@@ -133,7 +133,7 @@ fn bough(graph: &mut PlantGraph, recipe: &SpeciesRecipe, c: &ConiferParams, kind
     let pairs = (live / gap).round().max(1.0) as u32;
     let put = |graph: &mut PlantGraph, kind, slot: u32, t: f32, turn: Quat, size: f32, r: &mut LineageRng| {
         // Light falls off toward the trunk; what hangs below a bough is in its shade.
-        let light = if kind == TwigKind::Hanging { 0.20 + 0.45 * t } else { light * (0.15 + 0.85 * t * t) };
+        let light = if kind == TwigKind::Hanging { 0.20 + 0.45 * t } else { light * (0.70 + 0.30 * t * t) };
         let proto = kinds.of(kind).pick(light, r);
         place(graph, Placed { proto, lineage: lin.child(slot, 0x5A), branch: id, t, turn, size, light });
     };

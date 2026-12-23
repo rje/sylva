@@ -905,12 +905,15 @@ fn draw_studio_ui(
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 ui.label(
                     RichText::new(format!(
-                        "Eff: {:.2}M | Uniq: {}K | Protos: {} | Bones: {} | Inst: {} | Gen: {:.1} ms",
-                        state.last_asset.effective_triangles() as f32 / 1_000_000.0,
-                        fmt_commas((state.last_asset.unique_triangles() + 500) / 1000),
-                        state.last_asset.prototypes.len(),
+                        "Nanite: {}K tris stored, {} parts, {} placed | {} | Bones: {} | Gen: {:.1} ms",
+                        fmt_commas(state.last_asset.nanite_cost().stored_triangles / 1000),
+                        state.last_asset.nanite_cost().parts,
+                        fmt_commas(state.last_asset.organs().len()),
+                        state.last_asset.traditional_cost().map_or("LODs: not built".to_string(), |t| {
+                            let k: Vec<String> = t.levels.iter().take(4).map(|l| format!("{:.1}", l.triangles as f32 / 1000.0)).collect();
+                            format!("LODs: {}K tris + impostor", k.join(" / "))
+                        }),
                         state.last_asset.graph.skeleton.len(),
-                        state.last_asset.organs().len(),
                         state.last_asset.timings.total,
                     ))
                     .small()
@@ -1574,12 +1577,12 @@ fn draw_studio_ui(
                 format!("Prototypes: {proto_cnt} (avg {inst_reuse:.0}/proto | {reuse:.0}x reuse | {inst_cnt} inst)")
             };
             let wood_u_k = (state.last_asset.skeleton_mesh.triangle_count() as f32 / 1e3).round() as usize;
-            let fol_u_k = (state.last_asset.prototypes.iter().map(|p| p.triangle_count()).sum::<usize>() as f32 / 1e3).round() as usize;
+            let cost = state.last_asset.nanite_cost();
+            let fol_u_k = (cost.stored_triangles - cost.trunk_triangles) / 1000;
             let uniq_eff_msg = format!(
-                "Tris: {}K wood + {}K proto / {:.2}M eff",
+                "Stored: {}K tris trunk + {}K parts",
                 fmt_commas(wood_u_k),
                 fmt_commas(fol_u_k),
-                state.last_asset.effective_triangles() as f32 / 1e6,
             );
             let info_col = Color32::from_rgb(122, 168, 214);
             let checks: [(Option<bool>, String); 5] = [

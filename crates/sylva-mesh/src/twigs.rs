@@ -70,7 +70,7 @@ pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, dra
             let droop = 0.15 + 0.35 * spec.droop;
             let axis = t.path(Vec3::ZERO, Vec3::Y, len, 9, 0.05, droop);
             shoot(&mut t, &axis, 0.0036, 0.10);
-            let pairs = if draft { 4 } else { 9 };
+            let pairs = if draft { 4 } else { 8 };
             for i in 0..pairs {
                 let u = 0.10 + 0.84 * i as f32 / pairs as f32;
                 for side in [-1.0f32, 1.0] {
@@ -82,14 +82,14 @@ pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, dra
                     let (flat, up) = across(tan);
                     let l = (len * (1.0 - u) * 0.52 + 0.035).min(len * 0.36) * t.rng.range(0.55, 1.2);
                     let d = tan * t.rng.range(0.6, 0.95) + flat * (side * t.rng.range(0.62, 0.85)) + up * t.rng.range(-0.16, 0.10);
-                    let side_axis = t.path(at, d, l, 5, 0.09, droop * 0.9);
+                    let side_axis = t.path(at, d, l, 3, 0.09, droop * 0.9);
                     shoot(&mut t, &side_axis, 0.0022, 0.0);
-                    if l > len * 0.20 {
-                        for (k, s) in [(0.34, side), (0.56, -side), (0.76, side)] {
+                    if l > len * 0.17 {
+                        for (k, s) in [(0.36, side), (0.62, -side)] {
                             let (at, tan) = (sample_poly(&side_axis, k), tangent(&side_axis, k));
                             let (flat, _) = across(tan);
                             let sub = l * (1.0 - k) * t.rng.range(0.45, 0.7) + 0.02;
-                            let p = t.path(at, tan * 0.75 + flat * (s * 0.7), sub, 3, 0.04, droop * 0.6);
+                            let p = t.path(at, tan * 0.75 + flat * (s * 0.7), sub, 2, 0.04, droop * 0.6);
                             shoot(&mut t, &p, 0.0016, 0.0);
                         }
                     }
@@ -100,14 +100,14 @@ pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, dra
             // A tassel: here `+Y` points down, so shoots leave the axis at a narrow angle all round it.
             let axis = t.path(Vec3::ZERO, Vec3::Y, len * 0.95, 9, 0.045, 0.0);
             shoot(&mut t, &axis, 0.0026, 0.04);
-            let n = if draft { 5 } else { 15 };
+            let n = if draft { 5 } else { 9 };
             for i in 0..n {
                 let u = 0.08 + 0.84 * (i as f32 + t.rng.range(-0.3, 0.3)).max(0.0) / n as f32;
                 let (at, tan) = (sample_poly(&axis, u), tangent(&axis, u));
                 let (x, y) = across(tan);
                 let a = i as f32 * 2.399_963;
                 let l = len * t.rng.range(0.10, 0.34) * (1.0 - 0.45 * u);
-                let p = t.path(at, tan * 0.95 + (x * a.cos() + y * a.sin()) * 0.45, l, 4, 0.05, 0.0);
+                let p = t.path(at, tan * 0.95 + (x * a.cos() + y * a.sin()) * 0.45, l, 2, 0.05, 0.0);
                 shoot(&mut t, &p, 0.0017, 0.0);
             }
         }
@@ -165,46 +165,55 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
     // Leaves per metre of shoot.
     let n = (len * f.leaves_per_prototype as f32 * t.lush * if t.draft { 0.5 } else { 1.0 }).ceil() as u32;
     let base = f.color_for_season(t.season);
-    let spin = t.rng.range(0.0, TAU);
-    for i in 0..n {
-        let u = bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / n as f32;
+    let spin = t.rng.next_f32();
+    // Needles stand in pairs, one either side, that share their foot inside the wood: one triangle per needle.
+    let pairs = n.div_ceil(2);
+    for i in 0..pairs {
+        let u = bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / pairs as f32;
         let (at, tan) = (sample_poly(pts, u), tangent(pts, u));
         let (flat, up) = across(tan);
-        let mut a = spin + i as f32 * 2.399_963;
-        // Needles from the underside curve round to the sides, leaving a parting below.
-        if a.sin() < -0.35 && t.rng.chance(0.75) {
-            a = if a.cos() > 0.0 { 0.0 } else { PI } + t.rng.range(-0.35, 0.35);
-        }
-        let ring = flat * a.cos() + up * a.sin();
+        // From just below level to nearly upright: needles from the underside curve round to the sides.
+        let a = -0.45 + 1.75 * (spin + i as f32 * 0.618_034).fract();
         let end = ((u - 0.90) / 0.10).max(0.0);
-        let d = (tan * (0.62 + 0.8 * end + 0.35 * a.sin().max(0.0)) + ring * 0.85 + up * 0.12 + t.rng.unit_vec3() * 0.10).normalize();
-        let l = f.leaf_length * t.rng.range(0.80, 1.15) * (1.0 - 0.25 * end);
         let mut c = leaf_tint(f, t.season, base, u, true, &mut t.rng);
         if t.season == Season::Spring && u > 0.55 {
             // The new year's growth.
             c = c.lerp(f.color_for_season(Season::Spring) * 1.7, 0.8);
         }
-        let wide = tan.cross(d).normalize_or(flat);
-        needle(&mut t.out.foliage, at + ring * ((r0 + (0.0011 - r0) * u) * 0.5), d, wide, l, f.leaf_width, c, 0.55 + 0.45 * u);
+        let tips = [-1.0f32, 1.0].map(|side| {
+            let a = a + t.rng.range(-0.18, 0.18);
+            let ring = flat * (a.cos() * side) + up * a.sin();
+            let d = tan * (0.62 + 0.8 * end + 0.35 * a.sin().max(0.0)) + ring * 0.85 + up * 0.10 + t.rng.unit_vec3() * 0.10;
+            at + d.normalize() * (f.leaf_length * t.rng.range(0.80, 1.15) * (1.0 - 0.25 * end))
+        });
+        needle_pair(&mut t.out.foliage, at, tan * (f.leaf_width * 0.5), tips, up, c, 0.55 + 0.45 * u);
     }
 }
 
-/// One stiff needle, blunt at the end: 2 triangles seen from either side.
-#[allow(clippy::too_many_arguments)]
-fn needle(m: &mut MeshData, at: Vec3, dir: Vec3, wide: Vec3, len: f32, width: f32, c: Vec3, wind: f32) {
+/// Two needles with a common foot, `half` either way along the shoot.
+fn needle_pair(m: &mut MeshData, at: Vec3, half: Vec3, tips: [Vec3; 2], up: Vec3, c: Vec3, wind: f32) {
     let b = m.positions.len() as u32;
-    let face = wide.cross(dir).normalize_or(Vec3::Y);
-    let h = wide * (width * 0.5);
-    for (along, side) in [(0.0, -1.0), (0.0, 1.0), (1.0, -0.38), (1.0, 0.38f32)] {
-        m.positions.push(at + dir * (len * along) + h * side + face * (len * 0.06 * along * along));
-        // Four-sided needles catch light on their flanks too.
-        m.normals.push((face + wide * (0.5 * side)).normalize());
-        m.uvs.push(Vec2::new(0.5 + 0.4 * side, along));
-        m.colors.push(c * (0.78 + 0.27 * along));
+    // Both faces turned to the sky, whichever way round that makes their corners run.
+    let face = tips.map(|p| half.cross(p - at).normalize_or(up));
+    let flip = face.map(|n| n.dot(up) < 0.0);
+    let n = [0, 1].map(|k| if flip[k] { -face[k] } else { face[k] });
+    for (p, n, uv, shade) in [
+        (at - half, n[0] + n[1], Vec2::new(0.32, 0.0), 0.78),
+        (at + half, n[0] + n[1], Vec2::new(0.68, 0.0), 0.78),
+        (tips[0], n[0], Vec2::new(0.5, 1.0), 1.08),
+        (tips[1], n[1], Vec2::new(0.5, 1.0), 1.08),
+    ] {
+        m.positions.push(p);
+        m.normals.push(n.normalize_or(up));
+        m.uvs.push(uv);
+        m.colors.push(c * shade);
         m.wind_weights.push(wind);
         m.mat_ids.push(1);
     }
-    m.indices.extend([b, b + 1, b + 3, b, b + 3, b + 2]);
+    for k in 0..2u32 {
+        let (p, q) = if flip[k as usize] { (b + 1, b) } else { (b, b + 1) };
+        m.indices.extend([p, q, b + 2 + k]);
+    }
 }
 
 /// A hanging cone: thin, rounded, overlapping scales in spirals round a dark core.

@@ -5,8 +5,9 @@
 //!
 //! UV convention everywhere in Sylva: `v` points **up** (OpenUSD `st`), so image row = `(1 - v) * height`.
 
-use glam::{Mat4, Vec2, Vec3};
-use sylva_core::{ImageBuf, MeshData};
+use glam::{Affine3A, Mat3, Mat4, Vec2, Vec3};
+use rayon::prelude::*;
+use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
 
 /// sRGB byte -> linear lookup.
 fn srgb_lut() -> &'static [f32; 256] {
@@ -182,26 +183,25 @@ impl GBuffer {
         Self { w: w * ss, h: h * ss, ss, view, px: vec![EMPTY; w * h * ss * ss] }
     }
 
-    #[inline]
-    fn project(&self, p: Vec3) -> Vec3 {
-        let d = p - self.view.center;
-        Vec3::new(
-            (d.dot(self.view.right) / self.view.half.x * 0.5 + 0.5) * self.w as f32,
-            (0.5 - d.dot(self.view.up) / self.view.half.y * 0.5) * self.h as f32,
-            d.dot(self.view.fwd),
-        )
+    /// World to (pixel x, pixel y, depth).
+    fn projection(&self) -> Affine3A {
+        let (v, w, h) = (&self.view, self.w as f32, self.h as f32);
+        let (x, y) = (v.right * (0.5 * w / v.half.x), v.up * (-0.5 * h / v.half.y));
+        let turn = Mat3::from_cols(x, y, v.fwd).transpose();
+        Affine3A::from_mat3_translation(turn, Vec3::new(w * 0.5, h * 0.5, 0.0) - turn * v.center)
     }
 
     /// Rasterise `mesh` (optionally only the listed triangle ids) under `xf`.
     pub fn draw(&mut self, mesh: &MeshData, tris: Option<&[u32]>, xf: Mat4, tint: Vec3, mat: &BakeMaterial) {
         let nrm = glam::Mat3::from_mat4(xf).inverse().transpose();
+        let to_px = self.projection() * Affine3A::from_mat4(xf);
         let count = tris.map_or(mesh.indices.len() / 3, <[u32]>::len);
         let (wf, hf) = (self.w as f32, self.h as f32);
         for k in 0..count {
             let t = tris.map_or(k, |l| l[k] as usize) * 3;
             let ix = [mesh.indices[t] as usize, mesh.indices[t + 1] as usize, mesh.indices[t + 2] as usize];
-            let w = ix.map(|i| xf.transform_point3(mesh.positions[i]));
-            let s = w.map(|p| self.project(p));
+            // Most needles cover no pixel centre, so nothing else is worked out until one is known to be covered.
+            let s = ix.map(|i| Vec3::from(to_px.transform_point3a(mesh.positions[i].into())));
             let min_x = s[0].x.min(s[1].x).min(s[2].x);
             let max_x = s[0].x.max(s[1].x).max(s[2].x);
             let min_y = s[0].y.min(s[1].y).min(s[2].y);
@@ -221,6 +221,7 @@ impl GBuffer {
             if x1 < x0 || y1 < y0 {
                 continue;
             }
+            let w = ix.map(|i| xf.transform_point3(mesh.positions[i]));
             let inv = 1.0 / area;
             let uv = ix.map(|i| mesh.uvs[i]);
             let duv1 = uv[1] - uv[0];
@@ -375,6 +376,74 @@ impl GBuffer {
         }
         out
     }
+}
+
+/// Share of a square frame that the whole plant covers, every twig in full.
+///
+/// Only pixel centres count, which is right on average however thin the needles are. Nothing but position is worked out,
+/// so this runs several times faster than [`GBuffer::draw`].
+pub fn plant_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, dir: Vec3, px: usize, foliage: bool) -> f32 {
+    let org = &asset.graph.organs;
+    let (right, up) = crate::cards::basis(dir);
+    let k = 0.5 * px as f32 / r;
+    let turn = Mat3::from_cols(right * k, up * -k, dir).transpose();
+    let to_px = Affine3A::from_mat3_translation(turn, Vec3::new(px as f32 * 0.5, px as f32 * 0.5, 0.0) - turn * center);
+    let reach: Vec<f32> = asset
+        .prototypes
+        .iter()
+        .map(|p| [&p.wood, &p.foliage, &p.accent].iter().flat_map(|m| &m.positions).map(|q| q.length_squared()).fold(0.0, f32::max).sqrt())
+        .collect();
+    let draw = |hit: &mut [bool], at: &mut Vec<Vec2>, m: &MeshData, xf: Affine3A| {
+        at.clear();
+        at.extend(m.positions.iter().map(|p| Vec3::from(xf.transform_point3a((*p).into())).truncate()));
+        let top = px as f32 - 1.0;
+        for t in m.indices.as_chunks::<3>().0 {
+            let [a, b, c] = t.map(|i| at[i as usize] - 0.5);
+            let (lo, hi) = (a.min(b).min(c).ceil().max(Vec2::ZERO), a.max(b).max(c).floor().min(Vec2::splat(top)));
+            if hi.x < lo.x || hi.y < lo.y {
+                continue;
+            }
+            let side = (b - a).perp_dot(c - a).signum();
+            for y in lo.y as usize..=hi.y as usize {
+                for x in lo.x as usize..=hi.x as usize {
+                    let q = Vec2::new(x as f32, y as f32);
+                    if (b - a).perp_dot(q - a) * side >= 0.0 && (c - b).perp_dot(q - b) * side >= 0.0 && (a - c).perp_dot(q - c) * side >= 0.0 {
+                        hit[y * px + x] = true;
+                    }
+                }
+            }
+        }
+    };
+    const PARTS: usize = 8;
+    let hit = (0..PARTS)
+        .into_par_iter()
+        .map(|part| {
+            let (mut hit, mut at) = (vec![false; px * px], Vec::new());
+            if part == 0 {
+                draw(&mut hit, &mut at, &asset.skeleton_mesh, to_px);
+            }
+            for i in (part..org.len()).step_by(PARTS) {
+                let id = org.proto_id[i].0 as usize;
+                let Some(p) = asset.prototypes.get(id) else { continue };
+                let margin = reach[id] * org.scale[i].max_element() * k;
+                let q = to_px.transform_point3(org.position[i]);
+                if q.x < -margin || q.y < -margin || q.x > px as f32 + margin || q.y > px as f32 + margin {
+                    continue;
+                }
+                let xf = to_px * Affine3A::from_mat4(org.matrix(i));
+                draw(&mut hit, &mut at, &p.wood, xf);
+                if foliage {
+                    draw(&mut hit, &mut at, &p.foliage, xf);
+                    draw(&mut hit, &mut at, &p.accent, xf);
+                }
+            }
+            hit
+        })
+        .reduce(|| vec![false; px * px], |mut a, b| {
+            a.iter_mut().zip(b).for_each(|(x, y)| *x |= y);
+            a
+        });
+    hit.iter().filter(|h| **h).count() as f32 / (px * px) as f32
 }
 
 /// Flood colours of covered pixels outwards inside one tile so mips and bilinear taps never see background.

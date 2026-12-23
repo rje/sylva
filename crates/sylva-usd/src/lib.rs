@@ -672,6 +672,8 @@ fn build_manifest_json(
         "prototype_count": asset.prototypes.len(),
         "instance_count": asset.graph.organs.len(),
         "bone_count": emitted_bone_count,
+        "cost_nanite": asset.nanite_cost(),
+        "cost_traditional": asset.traditional_cost(),
         "lod_triangles": lod_tris,
         "lod_max_screen_height_fraction": lod_screen,
         "uv_convention": "v_up (OpenUSD st: v = 0 is the bottom image row)",

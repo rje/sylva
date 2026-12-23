@@ -261,6 +261,8 @@ def "Oak_01" (
 
 ## 4. Nanite-Quality Asset Checklist
 
+Triangle, instance and memory budgets, with their sources, are in [Performance](08-performance.md).
+
 Every asset emitted under the `nanite` profile must satisfy:
 
 - [ ] **100% opaque leaf/needle/petal geometry** — zero `opacityThreshold` alpha-cutout cards (no mask-clip/overdraw hit).

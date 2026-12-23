@@ -108,8 +108,9 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
     let (levels, atlas) = if direct {
         (build_specialized_lod_chain(asset), None)
     } else {
-        let atlas = bake_card_atlas(asset, &src, cluster_counts(asset));
-        (build_card_lods(asset, recipe, &atlas), Some(atlas))
+        let boughs = crate::boughs::plan(asset, crate::cards::card_budgets(asset));
+        let atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs.templates);
+        (build_card_lods(asset, recipe, &atlas, &boughs), Some(atlas))
     };
     let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().map(|a| (&levels[0].mesh, a)));
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
