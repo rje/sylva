@@ -126,11 +126,13 @@ pub fn lobed_leaf(rng: &mut LineageRng, length: f32, width: f32, lobes: f32, pet
             let gap = 0.76 / lobes as f32;
             let z = 0.10 + gap * (k as f32 + 0.62) + rng.range(-0.16, 0.16) * gap;
             let w = wide(z) * rng.range(0.86, 1.08);
-            // Lobes lean toward the tip; the bays between them are narrow and rounded.
-            e.extend([(z - gap * 0.27, w * 0.72), (z - gap * 0.13, w * 0.93), (z + gap * 0.07, w), (z + gap * 0.23, w * 0.94), (z + gap * 0.32, w * 0.76)]);
-            e.push((z + gap * 0.45, w * rng.range(0.44, 0.58)));
+            // Round heads that lean toward the tip, with narrower rounded bays between them.
+            let bay = rng.range(0.44, 0.60);
+            for (x, h) in [(-0.90, 0.04), (-0.72, 0.42), (-0.50, 0.76), (-0.18, 0.97), (0.16, 1.0), (0.46, 0.84), (0.66, 0.50), (0.76, 0.12)] {
+                e.push((z + gap * 0.5 * (x + 0.22 * h), w * (bay + (1.0 - bay) * h)));
+            }
         }
-        e.extend([(0.905, 0.42 * rng.range(0.85, 1.1)), (0.965, 0.27)]);
+        e.extend([(0.900, 0.44 * rng.range(0.9, 1.1)), (0.945, 0.37), (0.978, 0.20)]);
         // Keep the edge running forward where neighbouring lobes were pushed together.
         for i in 1..e.len() {
             e[i].0 = e[i].0.max(e[i - 1].0 + 0.004).min(0.985);
@@ -140,9 +142,9 @@ pub fn lobed_leaf(rng: &mut LineageRng, length: f32, width: f32, lobes: f32, pet
     let (l, r) = (side(), side());
     let n = l.len();
     // Lobes ride a little higher than the bays between them.
-    let wave = |i: usize| if (2..n - 2).contains(&i) { [0.0, 0.07, 0.10, 0.07, 0.0, -0.10][(i - 2) % 6] } else { 0.0 };
+    let wave = |i: usize| if (2..n - 2).contains(&i) { [-0.10, 0.0, 0.06, 0.10, 0.10, 0.06, 0.0, -0.08][(i - 2) % 8] } else { 0.0 };
     let rows: Vec<Edges> = (0..n).map(|i| Edges { wave: wave(i), mid: (0.02 + 0.95 * i as f32 / (n - 1) as f32).lerp((l[i].0 + r[i].0) * 0.5, 0.75), sides: [l[i], r[i]] }).collect();
-    build_blade_edges(&rows, 6, petiole, length, width, curl, fold, tint, false)
+    build_blade_edges(&rows, 8, petiole, length, width, curl, fold, tint, false)
 }
 
 /// A cross-section whose two margins need not mirror each other: (position along the blade, half width).

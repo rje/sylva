@@ -116,6 +116,39 @@ fn ease_kinks(pts: &mut [Vec3], rads: &[f32]) {
     }
 }
 
+/// Where a limb bends more tightly than it is thick, its rings cross on the inside of the bend and the bark there
+/// turns inside out. Moves such rings toward their neighbours until none do. Updates the normals.
+fn ease_crossed_rings(m: &mut MeshData, base: usize, stride: usize, rings: usize) {
+    m.recompute_normals();
+    for _ in 0..24 {
+        let mut crossed: Vec<usize> = m
+            .indices
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .filter(|t| t.iter().all(|&v| (base..base + rings * stride).contains(&(v as usize))))
+            .filter(|t| {
+                let [a, b, c] = t.map(|v| m.positions[v as usize]);
+                (b - a).cross(c - a).dot(t.iter().map(|&v| m.normals[v as usize]).sum()) < 0.0
+            })
+            .flat_map(|t| t.map(|v| (v as usize - base) / stride))
+            .filter(|&r| r > 0 && r + 1 < rings)
+            .collect();
+        crossed.sort_unstable();
+        crossed.dedup();
+        if crossed.is_empty() {
+            return;
+        }
+        for r in crossed {
+            for v in base + r * stride..base + (r + 1) * stride {
+                let mean = (m.positions[v - stride] + m.positions[v + stride]) * 0.5;
+                m.positions[v] = m.positions[v].lerp(mean, 0.5);
+            }
+        }
+        m.recompute_normals();
+    }
+}
+
 pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bool) -> MeshData {
     let bcount = graph.branches.len();
     if bcount == 0 {
@@ -759,7 +792,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             }
 
             // Recompute smooth body normals + stitch seam + blend child collar normals smoothly into parent!
-            m.recompute_normals();
+            ease_crossed_rings(&mut m, base_v, ring_stride, r_pts.len());
             for (ri, &along) in r_s.iter().enumerate().take(r_pts.len()) {
                 let i0 = base_v + ri * ring_stride;
                 let i1 = i0 + sides;

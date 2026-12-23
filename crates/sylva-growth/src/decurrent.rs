@@ -135,6 +135,7 @@ fn twigs(graph: &mut PlantGraph, recipe: &SpeciesRecipe, kinds: &crate::parts::K
     let end = node.kids.is_empty();
     // Full density at the ends, thinning out within a few forks.
     let want = if end { 1.0 + 1.2 * recipe.foliage.canopy_density } else { recipe.foliage.canopy_density * (3.0 / node.ends).min(1.0) };
+    let want = 1.0 + (want - 1.0) * (1.0 - graph.youth);
     let count = want.floor() as u32 + u32::from(r.chance(want.fract()));
     if node.ends > 14.0 {
         return;
@@ -185,6 +186,9 @@ fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread
         let c = Vec3::new(a.cos() * s * wide * far * bulge, belt + y * far * bulge * if y > 0.0 { top - belt } else { belt - low }, a.sin() * s * wide * far * bulge);
         billows.push((c, size * wide.min(half * 1.25)));
     }
+    // A young crown is a few separate sprays with sky between them, not yet a dome.
+    let gaps = 0.45 * (1.0 - crate::twig_share(grown));
+    billows.retain(|_| !rng.chance(gaps));
     let area: f32 = billows.iter().map(|b| b.1 * b.1).sum();
     let total = g.max_branches as f32 * 3.0 * grown.min(1.0).powf(1.2);
     let mut out = Vec::new();

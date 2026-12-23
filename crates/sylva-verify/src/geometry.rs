@@ -39,6 +39,11 @@ pub struct GeometryLimits {
 }
 
 pub fn inverted(m: &MeshData) -> usize {
+    inverted_at(m).count()
+}
+
+/// The middle of every triangle whose winding disagrees with its normals.
+fn inverted_at(m: &MeshData) -> impl Iterator<Item = Vec3> + '_ {
     tris(m)
         .zip(m.indices.as_chunks::<3>().0)
         .filter(|(t, ix)| {
@@ -47,7 +52,7 @@ pub fn inverted(m: &MeshData) -> usize {
             let n: Vec3 = ix.iter().map(|&i| m.normals[i as usize]).sum::<Vec3>() / 3.0;
             (t[1] - t[0]).cross(t[2] - t[0]).normalize_or_zero().dot(n) < -0.2
         })
-        .count()
+        .map(|(t, _)| (t[0] + t[1] + t[2]) / 3.0)
 }
 
 pub fn degenerate(m: &MeshData, min_aspect: f32) -> usize {
@@ -256,7 +261,11 @@ pub fn check(asset: &GeneratedAsset, lim: GeometryLimits) -> GeometryReport {
     let mut r = GeometryReport { triangles: asset.unique_triangles(), ..Default::default() };
     let parts = asset.prototypes.iter().flat_map(|p| [&p.wood, &p.foliage, &p.accent]);
     for m in std::iter::once(&asset.skeleton_mesh).chain(parts).filter(|m| !m.is_empty()) {
-        r.inverted += inverted(m);
+        let n = inverted(m);
+        if let Some(at) = inverted_at(m).next() {
+            r.notes.push(format!("{n} inverted in a part of {} triangles, first near ({:.4}, {:.4}, {:.4})", m.indices.len() / 3, at.x, at.y, at.z));
+        }
+        r.inverted += n;
         r.degenerate += degenerate(m, lim.min_triangle_aspect);
     }
     let bark = asset.skeleton_mesh.split_by_material(0);

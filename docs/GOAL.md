@@ -2,9 +2,9 @@
 
 You are taking Sylva from a promising generator to a best-in-class one. Work through this document autonomously: build, measure, look, fix, repeat. Stop when the scorecard in section 7 is met, not when the work seems good.
 
-**Current run: M1 and M2 only.** Stop there and show me the results. The later milestones are the plan, not yet the assignment.
+**Current run: work through the milestones in order, to 1.0** (extended 23 December 2026; it was M1 and M2 only). The step-by-step plan is in section 6. At the end of each milestone, update the artifact and carry on.
 
-**Do not stop between rounds.** Go straight from one fix to the next. Status goes in the "Sylva render review" artifact, not in a message that ends the turn. Stop only when M1 and M2 are done or when something needs me.
+**Do not stop between rounds.** Go straight from one fix to the next. Status goes in the "Sylva render review" artifact, not in a message that ends the turn. Stop only when 1.0 is done or when nothing useful can go on without me.
 
 ## 1. What "done" means
 
@@ -52,10 +52,12 @@ In priority order:
 | **MAGE**, my Rust/wgpu engine | `/Users/rje/src/rust/mage`; importer in `crates/mage-bake/src/sylva_import.rs`; plant list in `games/wilds/assets/flora.json` | Can be tested. `wilds` already uses 6 Sylva species, but its baked files predate the current output |
 | **Bevy 0.19.1** | `/Users/rje/src/rust/souls/court` | Can be tested with a small viewer. Needs glTF |
 | **Blender 5.1.1** | `/Applications/Blender.app` | Can be tested headless with `--background --python` |
-| **Unreal 5.7** | `/Users/rje/src/unreal/package_test` | **Editor not installed** |
+| **Unreal 5.7** | `/Users/rje/src/unreal/package_test` | 5.7.4 installed 23 December 2026. Runs Python and draws pictures without a window (`-RenderOffscreen -ExecCmds="py script.py"`) |
 | **Unity 6000.4.9f1** | `/Users/rje/src/unity/package_test` | **Editor not installed** |
 
-A partial `UE_5.7` folder exists, so look for the editor program itself, not the folder. For Unreal and Unity, build the importer, materials and an automated import test that runs with one command. Until an editor has run it, report the result as **NOT RUN**, never as a pass. Ask me once, early, to install the editors, then carry on with other work.
+For Unreal and Unity, build the importer, materials and an automated import test that runs with one command. Until an editor has run it, report the result as **NOT RUN**, never as a pass. The Unity editor is still missing.
+
+Unreal: `engines/unreal/sylva_import.py` places a plant with its materials and Nanite (23 December 2026). Still open for step 6: assets that are saved in the project, wind, collision, impostors, and the automated test for gate 14.
 
 ## 4. Rules
 
@@ -156,13 +158,13 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 ### K. Speed and engineering
 - Report the time and memory for geometry, LODs, impostors and packs. Fix whatever makes iterating slow.
 - Split oversized files along natural seams, as you touch them. Keep the build free of warnings.
-- CI on every push: build, tests, lints and `sylva verify --quick`. Add the MIT and Apache-2.0 license files that `Cargo.toml` names, and keep the README true.
+- Run build, tests, lints and `sylva verify --quick` on this machine before every push. No GitHub Actions or other hosted jobs unless I ask for them. Add the MIT and Apache-2.0 license files that `Cargo.toml` names, and keep the README true.
 
 ## 6. How to iterate
 
 **Order.** Finish each milestone's gates (section 7) before starting the next.
 
-1. **M1, truth** (gates 1–3): `sylva verify`, defect-injection tests, reference library for the M2 species, CI. Record the baseline.
+1. **M1, truth** (gates 1–3): `sylva verify`, defect-injection tests, reference library for the M2 species. Record the baseline.
 2. **M2, six exemplars at final quality** (4–9 and 20 for these six): English oak, Norway spruce, saguaro, sword fern, meadow grass, fly agaric. This proves the bar can be reached before scaling up.
 3. **M3, delivery** (13 for the exemplars, 14, 15): glTF, collision, KTX2 and wind, working in MAGE, Bevy and Blender.
 4. **M4, generality** (10, 12, and 4–9 and 20 for all 34 existing species): remove special cases and build the parts system.
@@ -171,6 +173,31 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 7. **M7, final acceptance:** every gate again, from a fresh clone.
 
 If a gate is still red after two fundamentally different methods, you may start the next milestone, but list that gate first in every status message and retry it at the end of each milestone. Breadth may not start while any exemplar fails gates 4–9 or 20.
+
+### Plan to 1.0
+
+1.0 is M1 to M7 with 60 species, about three for each of the 21 cells in the breadth table (decided 23 December 2026). Version 2 is then only "add more", toward 150: so by 1.0 a new species must need a recipe and nothing else (gates 10 and 12), with no change to code, checks or importers. For 1.0, read gate 11 as 60 species, 20 of them trees.
+
+| Step | Work | Done when |
+|---|---|---|
+| 1 | Finish the exemplar shapes the first blind review faulted; no other species | Gates 4 and 5 pass on the six, triangle counts logged |
+| 2 | Commit, then a second blind review. Fix what a majority names, repeat | Gates 7, 9 and 20 pass; gate 8 passes or has had two different methods |
+| 3 | Detail levels of the five exemplars that fail, one full measurement a round | Gate 6 passes or has had two different methods |
+| 4 | Gate 3 on all 34, baseline scorecard, fresh-clone run | M1 and M2 reported in the artifact |
+| 5 | glTF with LODs, instances and wind data; collision; KTX2; versioned manifest | Khronos validator clean for the six |
+| 6 | Wind measured in motion; import tests in Blender, Bevy and a copy of MAGE; one-command tests for Unreal and Unity | Gates 13 and 15 for the six; gate 14 passes for Unreal, and for Unity or says NOT RUN |
+| 7 | Take species names out of the code; split `families.rs` into parts that recipes combine | Gate 12 |
+| 8 | Bring the other 28 species to the bar, one family at a time, weakest first | Gates 4 to 9 and 20 for all 34 |
+| 9 | A fresh agent makes 10 species from the docs alone | Gate 10 |
+| 10 | New species, one biome at a time, each biome shipped as a pack | Gate 11 at 60 species, gates 13 and 21 for one pack |
+| 11 | Studio, guide, MCP, honest docs, speed report | Gates 16 to 19 |
+| 12 | Everything again from a fresh clone | The final report |
+
+**Working unattended.** Keep to these when I am away:
+- Work on the current branch, commit and push at every green step, and update the artifact at least once a step.
+- A gate that is red after two fundamentally different methods goes to the top of the status page, and work moves to the next step that does not depend on it. Never loosen the gate.
+- Collect questions for me on the status page under "Needs you", with a recommendation for each, and carry on with whatever does not depend on them.
+- Install nothing, delete nothing I made, and change no other project.
 
 **Each round**
 1. Run `sylva verify` and look at the renders. Choose the defect that most hurts someone using the plant in a game, not the easiest one.

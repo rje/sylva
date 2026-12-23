@@ -351,6 +351,27 @@ fn over_pieces(m: &MeshData, keep: impl Fn(&Piece) -> bool, f: impl Fn(&Piece) -
     median(pieces(m).iter().filter(|p| keep(p)).map(f).collect())
 }
 
+/// Length of a needle from foot to tip, and its width at its broadest cross-section.
+fn needle(p: &Piece) -> (f32, f32) {
+    let end = |v: f32| mean(&p.pts.iter().zip(&p.uv).filter(|(_, uv)| (uv.y - v).abs() < 1e-3).map(|(q, _)| *q).collect::<Vec<_>>());
+    let (foot, tip) = (end(0.0), end(1.0));
+    let (len, d) = (foot.distance(tip), (tip - foot).normalize_or(Vec3::Y));
+    let across = |t: f32| {
+        let mut cut: Vec<Vec3> = Vec::new();
+        for tri in &p.tris {
+            for k in 0..3 {
+                let (a, b) = (tri[k], tri[(k + 1) % 3]);
+                let (x, y) = ((a - foot).dot(d) - t * len, (b - foot).dot(d) - t * len);
+                if x * y <= 0.0 && (x - y).abs() > 1e-9 {
+                    cut.push(a.lerp(b, x / (x - y)));
+                }
+            }
+        }
+        cut.iter().flat_map(|a| cut.iter().map(move |b| a.distance(*b))).fold(0.0, f32::max)
+    };
+    (len, (0..20).map(|i| across(0.01 + 0.98 * i as f32 / 19.0)).fold(0.0, f32::max))
+}
+
 /// A grass blade, not the collar at its foot.
 fn is_blade(p: &Piece) -> bool {
     p.rows().len() > 3
@@ -644,22 +665,8 @@ pub fn measure(name: &str, a: &GeneratedAsset, r: &SpeciesRecipe, seed: u64) -> 
         "acorn_stalk_length" => twig(acorn_stalk),
         "needle_length" | "needle_width" => {
             let long = name == "needle_length";
-            over_parts(a, "Twig", true, move |p| {
-                median(
-                    p.foliage
-                        .indices
-                        .as_chunks::<3>()
-                        .0
-                        .iter()
-                        .map(|t| {
-                            let q = t.map(|i| p.foliage.positions[i as usize]);
-                            let foot = [0, 1, 2].into_iter().min_by(|&i, &j| q[i].distance(q[(i + 1) % 3]).total_cmp(&q[j].distance(q[(j + 1) % 3]))).unwrap();
-                            let (a, b, tip) = (q[foot], q[(foot + 1) % 3], q[(foot + 2) % 3]);
-                            if long { tip.distance((a + b) * 0.5) } else { a.distance(b) }
-                        })
-                        .collect(),
-                )
-            })
+            // Every seventh needle is plenty: a twig carries thousands.
+            over_parts(a, "Twig", true, move |p| median(pieces(&p.foliage).iter().step_by(7).map(|n| if long { needle(n).0 } else { needle(n).1 }).collect()))
         }
         "cone_length" => twig(|p| median(cones(&p.accent).iter().map(|c| c.0).collect())),
         "cone_width" => twig(|p| median(cones(&p.accent).iter().map(|c| c.1).collect())),
@@ -819,4 +826,23 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &TraitLimits, references: &Path) -> R
         }
     }
     Ok((Status::of(good == recipes.len()), format!("{good} of {} species inside their ranges ({judged} have ranges)", recipes.len()), details))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn flat(pts: &[(f32, f32)], tris: &[[usize; 3]]) -> Piece {
+        let at = |&(x, y): &(f32, f32)| Vec3::new(x, y * 0.02, 0.0);
+        Piece { pts: pts.iter().map(at).collect(), uv: pts.iter().map(|p| Vec2::new(0.5, p.1)).collect(), tris: tris.iter().map(|t| t.map(|i| at(&pts[i]))).collect() }
+    }
+
+    #[test]
+    fn a_needle_is_as_wide_as_its_broadest_section() {
+        // A plain sliver is widest at its foot; one with shoulders at opposite ends is not measured from shoulder to shoulder.
+        let (len, wide) = needle(&flat(&[(-0.001, 0.0), (0.001, 0.0), (0.0, 1.0)], &[[0, 1, 2]]));
+        assert!((len - 0.02).abs() < 1e-5 && (wide - 0.002).abs() < 5e-5, "{len} {wide}");
+        let (_, wide) = needle(&flat(&[(0.0, 0.0), (0.001, 0.2), (0.0, 1.0), (-0.001, 0.8)], &[[0, 1, 2], [0, 2, 3]]));
+        assert!((wide - 0.00125).abs() < 5e-5, "{wide}");
+    }
 }

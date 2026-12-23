@@ -1,6 +1,6 @@
 //! Gilled mushrooms with a ring and a warty veil, in every stage from button to upturned old cap.
 
-use crate::parts::{Plant, crumb, shell, strip};
+use crate::parts::{Plant, flake, shell, strip};
 use glam::{Quat, Vec2, Vec3};
 use std::f32::consts::TAU;
 use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, SpeciesRecipe};
@@ -66,6 +66,8 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
         let base = foot_r * (1.0 - 0.18 * t + 0.10 * (1.0 - ((t - 0.95) / 0.12).abs()).max(0.0));
         base + (bulb - base) * (1.0 - smooth(b)) * (0.72 + 0.28 * smooth(b * 5.0))
     };
+    // The bulb is round underneath.
+    let stem_r = |t: f32| stem_r(t) * (0.35 + 0.65 * (t * (height + 0.014 * size) / (0.006 * size)).min(1.0).sqrt());
     let rings = if draft { 9 } else { 26 };
     let phase = rng.range(0.0, TAU);
     let fibre = |s: usize, t: f32| {
@@ -197,9 +199,9 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
             let inside = i >= rows;
             let v = if inside { (2 * rows - 1 - i) as f32 } else { i as f32 } / (rows - 1) as f32;
             let a = s as f32 * TAU / sides as f32;
-            let fold = 1.0 + 0.13 * v * (a * pleat + sag).sin();
+            let fold = 1.0 + (0.17 * (a * pleat + sag).sin() + 0.10 * (a * 3.0 - sag).sin()) * v * v;
             let q = r * 0.93 + (wide - r * 0.93) * v.powf(1.5) * fold - if inside { 0.0007 + 0.0005 * v } else { 0.0 };
-            let y = -drop * v * (1.0 - 0.22 * tears[s] * v) + 0.12 * drop * (a * 2.0 + sag).sin() * v;
+            let y = -drop * v * (1.0 - 0.30 * tears[s] * v) + (0.16 * (a * 2.0 + sag).sin() + 0.07 * (a * 5.0 + sag).sin()) * drop * v;
             at + Vec3::new(a.cos() * q, y, a.sin() * q)
         };
         let shade = |i: usize, _s: usize| {
@@ -225,7 +227,7 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
             let a = (k as f32 + rng.range(-0.3, 0.3)) * TAU / around as f32;
             let out = Vec3::new(a.cos(), 0.35, a.sin()).normalize();
             let at = axis(t + rng.range(-0.012, 0.012)) + Vec3::new(a.cos(), 0.0, a.sin()) * (stem_r(t) * 0.97);
-            crumb(&mut m, at, out, bulb * rng.range(0.10, 0.17), bulb * rng.range(0.10, 0.18), true, cream * rng.range(0.85, 1.05), rng);
+            flake(&mut m, at, out, bulb * rng.range(0.09, 0.21), bulb * rng.range(0.07, 0.13), cream * rng.range(0.85, 1.05), rng);
         }
     }
     let warts = if draft { 40 } else { (190.0 - 95.0 * smooth((g - 0.7) / 0.3)) as usize };
@@ -243,8 +245,9 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
         let out = if out.dot(tilt * Vec3::new(-q.y * a.cos(), q.x, -q.y * a.sin())) < 0.0 { -out } else { out };
         // Large and touching on a button; small, scattered and denser at the rim once the cap has spread.
         let w = cap_r * (0.105 - 0.052 * grown) * (1.12 - 0.50 * t * grown) * rng.range(0.55, 1.25);
-        let tall = w * rng.range(0.55, 0.95) * (1.0 - 0.25 * grown);
-        crumb(&mut m, at, out, w, tall, g < 0.35, cream * rng.range(0.88, 1.06), rng);
+        // Thin at the rim, where the flesh below is thin too and a deep foot would come out underneath.
+        let tall = (w * rng.range(0.32, 0.62) * (1.0 - 0.25 * grown)).min(thick(p.x) * 2.2);
+        flake(&mut m, at, out, w, tall, cream * rng.range(0.88, 1.06), rng);
     }
     (m, cap_r)
 }

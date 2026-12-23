@@ -70,3 +70,8 @@ the same assets.
   result, commit eeadaf0: 5 and 7 pass; 8, 9 and 20 fail. New prompt `second_look.md` for reported defects.
 - **Saved review pictures leave out reference photos.** The small copies of close-ups keep only our half, and the photo
   controls of the name question are not saved. Reviewers still see both. No effect on results.
+- **Gate 5, `needle_width`:** measured the shortest triangle edge, which is not a width once needles have more than one
+  shape. Now the widest cross-section, on every seventh needle. The old measure passed needles that were far too broad:
+  on the needles of commit 3141773 the new one gives 13 to 22 mm (published 1 to 2 mm), 100 of 100 seeds outside. On the
+  new needles it gives 1.2 to 1.6 mm, none outside. Test: `a_needle_is_as_wide_as_its_broadest_section`.
+- **Gate 4 notes:** an inverted triangle is now reported with its place. The count is unchanged.

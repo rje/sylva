@@ -3,8 +3,7 @@
 //!
 //! Produces composition-ready packages (standard, `lod`, `--target ue5.7`, and optional `.usdz`):
 //! - `<species>.usda`: entry point with `kind = "component"`, `assetInfo`, `payload`,
-//!   `purpose = "proxy"`, and real `profile` (`nanite`|`lod`) + `season` (`spring`..`winter`) VariantSets
-//! - `layers/proxy.usdc`: lightweight bounding hull / proxy mesh
+//!   and real `profile` (`nanite`|`lod`) + `season` (`spring`..`winter`) VariantSets
 //! - `layers/prototypes.usdc`: opaque 3D twig/frond/spray prototypes (omitted if empty)
 //! - `layers/skel.usdc`: `UsdSkel` structural bone rig + mass/COM/wind-area/stiffness attrs
 //! - `layers/geo_nanite.usdc`: `TrunkAndBoughs` + `CanopyInstancer` (+ UE5.7 `NaniteAssembly*API` under `--target ue5.7`)
@@ -82,7 +81,6 @@ pub fn export_asset_with_options(
     let root_usda = out_dir.join(format!("{}.usda", asset.species_id));
     let mtl_path = layers_dir.join("mtl.usda");
     let mtl_impostor_path = layers_dir.join("mtl_impostor.usda");
-    let proxy_path = layers_dir.join("proxy.usdc");
     let protos_path = layers_dir.join("prototypes.usdc");
     let skel_path = layers_dir.join("skel.usdc");
     let geo_path = layers_dir.join("geo_nanite.usdc");
@@ -347,7 +345,6 @@ pub fn export_asset_with_options(
                 Ok(())
             }
         });
-        let h_prx = s.spawn(|| write_proxy_layer(asset, &proxy_path));
         let h_skl = s.spawn(|| {
             if write_skel {
                 write_skel_layer(asset, &skel_path)
@@ -388,7 +385,7 @@ pub fn export_asset_with_options(
             write_root_entry_layer(asset, recipe, &root_name, has_lods, opts.include_impostor, opts.target, &root_usda)
         });
 
-        for h in [h_tex, h_rec, h_mtl, h_mtl_imp, h_prx, h_skl, h_prt, h_geo, h_lod_m, h_lod, h_deb, h_root] {
+        for h in [h_tex, h_rec, h_mtl, h_mtl_imp, h_skl, h_prt, h_geo, h_lod_m, h_lod, h_deb, h_root] {
             h.join().map_err(|_| anyhow::anyhow!("USD writer thread panicked"))??;
         }
         Ok(())
@@ -401,7 +398,6 @@ pub fn export_asset_with_options(
         tex_dir.join("bark_height.png"),
         recipe_path,
         mtl_path,
-        proxy_path,
         geo_path,
         root_usda.clone(),
     ];
@@ -654,7 +650,7 @@ fn build_manifest_json(
     );
     let emitted_bone_count = if is_static_deadwood { 0 } else { asset.graph.skeleton.len() };
     let manifest = serde_json::json!({
-        "schema_version": "1.0",
+        "schema_version": "2.0",
         "species_id": asset.species_id,
         "display_name": asset.display_name,
         "family": recipe.family,
@@ -690,6 +686,12 @@ fn build_manifest_json(
         "nanite_alpha_masked_triangles": 0,
         "display_color_mode": "absolute_linear",
         "tint_primvar": "sylva:tint",
+        // Point colours divided by these give `sylva:tint`, for engines that import only `displayColor`.
+        "tint_reference": {
+            "bark": tint_reference(asset.bark_tint).to_array(),
+            "foliage": tint_reference(asset.leaf_tint).to_array(),
+            "accent": tint_reference(glam::Vec3::splat(sylva_core::ACCENT_REF)).to_array(),
+        },
         "has_impostor": maps.atlas,
         "impostor_recommended": impostor_recommended,
         "impostor_projection": imp_proj,
@@ -909,7 +911,7 @@ fn write_mesh_prim(
     let uvs: Vec<gf::Vec2f> = mesh.uvs.iter().map(|uv| gf::vec2f(uv.x, uv.y)).collect();
     let cols: Vec<gf::Vec3f> = mesh.colors.iter().map(|c| gf::vec3f(c.x, c.y, c.z)).collect();
     let tints: Vec<gf::Vec3f> = if let Some(ref_c) = base_ref {
-        let denom = ref_c.max(glam::Vec3::splat(0.025));
+        let denom = tint_reference(ref_c);
         mesh.colors
             .iter()
             .map(|c| {
@@ -2051,14 +2053,9 @@ fn write_mtl_impostor_layer(
     Ok(())
 }
 
-fn write_proxy_layer(asset: &GeneratedAsset, path: &Path) -> Result<()> {
-    let mut data = sdf::Data::new();
-    add_stage_meta(&mut data, "Proxy", "Lightweight proxy envelope");
-    set_prim_children(&mut data, "/", &["Proxy"]);
-    write_mesh_prim(&mut data, "/Proxy", &asset.proxy_mesh, MeshLinks::default(), false, None)?;
-    CrateWriter::write_to_file(&data, path.to_str().unwrap())
-        .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
-    Ok(())
+/// What a surface's point colours are measured against. Very dark references are lifted, or the ratio would explode.
+fn tint_reference(base: glam::Vec3) -> glam::Vec3 {
+    base.max(glam::Vec3::splat(0.025))
 }
 
 fn write_skel_layer(asset: &GeneratedAsset, path: &Path) -> Result<()> {
@@ -2180,7 +2177,6 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
     }
     kids.push("Looks");
     if has_protos {
-        kids.push("Prototypes");
         kids.push("CanopyInstancer");
     }
     set_prim_children(&mut data, &root_path, &kids);
@@ -2230,7 +2226,11 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
     }
 
     if has_protos {
-        let protos_path = format!("{root_path}/Prototypes");
+        let inst_path = format!("{root_path}/CanopyInstancer");
+        create_prim(&mut data, &inst_path, Some("PointInstancer"), Specifier::Def)?;
+        // Inside the instancer, or viewers draw every part once more at the origin.
+        set_prim_children(&mut data, &inst_path, &["Prototypes"]);
+        let protos_path = format!("{inst_path}/Prototypes");
         create_prim(&mut data, &protos_path, Some("Scope"), Specifier::Def)?;
         data.spec_mut(&sdf::Path::new(&protos_path).unwrap()).unwrap().add(
             FieldKey::References,
@@ -2296,8 +2296,6 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
         }
 
         // CanopyInstancer (UsdGeomPointInstancer) + Pivot Painter 2.0 + UE5.7 skin bindings
-        let inst_path = format!("{root_path}/CanopyInstancer");
-        create_prim(&mut data, &inst_path, Some("PointInstancer"), Specifier::Def)?;
         if is_ue57 && has_skel {
             apply_api_schemas(&mut data, &inst_path, &["NaniteAssemblySkelBindingAPI", "SkelBindingAPI"]);
         }
@@ -2335,7 +2333,8 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
         add_rel(&mut data, &inst_path, "prototypes", &target_refs, &mut iprops)?;
         let proto_indices: Vec<i32> = org.proto_id.iter().map(|p| p.0 as i32).collect();
         let positions: Vec<gf::Vec3f> = org.position.iter().map(|p| gf::vec3f(p.x, p.y, p.z)).collect();
-        let orientations: Vec<gf::Quatf> = org.orientation.iter().map(|q| gf::Quatf { w: q.w, x: q.x, y: q.y, z: q.z }).collect();
+        let half = gf::f16::from_f32;
+        let orientations: Vec<gf::Quath> = org.orientation.iter().map(|q| gf::Quath { w: half(q.w), x: half(q.x), y: half(q.y), z: half(q.z) }).collect();
         let scales: Vec<gf::Vec3f> = org.scale.iter().map(|s| gf::vec3f(s.x, s.y, s.z)).collect();
         let mut bind_joints: Vec<i32> = Vec::with_capacity(org.len() * 2);
         let mut bind_weights: Vec<f32> = Vec::with_capacity(org.len() * 2);
@@ -2365,7 +2364,7 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
 
         add_attr(&mut data, &inst_path, "protoIndices", "int[]", Value::IntVec(proto_indices), false, &mut iprops)?;
         add_attr(&mut data, &inst_path, "positions", "point3f[]", Value::Vec3fVec(positions.clone()), false, &mut iprops)?;
-        add_attr(&mut data, &inst_path, "orientations", "quatf[]", Value::QuatfVec(orientations), false, &mut iprops)?;
+        add_attr(&mut data, &inst_path, "orientations", "quath[]", Value::QuathVec(orientations), false, &mut iprops)?;
         add_attr(&mut data, &inst_path, "scales", "float3[]", Value::Vec3fVec(scales), false, &mut iprops)?;
         if is_ue57 && has_skel {
             add_rel(&mut data, &inst_path, "skel:skeleton", &[&skel_path], &mut iprops)?;
@@ -2852,20 +2851,6 @@ fn write_root_entry_layer(
     add_attr(&mut data, &rpath, "sylva:leafTextureResolution", "int", Value::Int(asset.textures.leaf_albedo.width as i32), true, &mut rprops)?;
     finish_props(&mut data, &rpath, rprops);
 
-    let proxy_path = format!("{rpath}/Proxy");
-    create_prim(&mut data, &proxy_path, Some("Mesh"), Specifier::Def)?;
-    data.spec_mut(&sdf::Path::new(&proxy_path).unwrap()).unwrap().add(
-        FieldKey::Payload,
-        Value::PayloadListOp(ListOp::prepended(vec![Payload {
-            asset_path: "./layers/proxy.usdc".into(),
-            prim_path: sdf::Path::default(),
-            layer_offset: LayerOffset::IDENTITY,
-        }])),
-    );
-    let mut pprops = Vec::new();
-    add_attr(&mut data, &proxy_path, "purpose", "token", Value::Token("proxy".into()), true, &mut pprops)?;
-    finish_props(&mut data, &proxy_path, pprops);
-    set_prim_children(&mut data, &rpath, &["Proxy"]);
 
     // VariantSet `profile` (`nanite` | `lod`)
     if has_lods {
@@ -3119,7 +3104,10 @@ fn write_root_entry_layer(
         // Deciduous winter hides Foliage & Accent inside Prototypes (keeps woody twigs visible!) + LOD0-3 Foliage!
         if s == Season::Winter && recipe.foliage.deciduous {
             if !asset.prototypes.is_empty() {
-                let pr_ov = format!("{vpath}Prototypes");
+                let in_ov = format!("{vpath}CanopyInstancer");
+                create_prim(&mut data, &in_ov, None, Specifier::Over)?;
+                set_prim_children(&mut data, &in_ov, &["Prototypes"]);
+                let pr_ov = format!("{in_ov}/Prototypes");
                 create_prim(&mut data, &pr_ov, None, Specifier::Over)?;
                 let mut pr_kids: Vec<String> = Vec::new();
                 for proto in &asset.prototypes {
@@ -3152,7 +3140,7 @@ fn write_root_entry_layer(
                 }
                 let pr_refs: Vec<&str> = pr_kids.iter().map(|s| s.as_str()).collect();
                 set_prim_children(&mut data, &pr_ov, &pr_refs);
-                v_children.push("Prototypes".into());
+                v_children.push("CanopyInstancer".into());
             }
             if has_lods {
                 if let Some(lods) = &asset.lods {
@@ -3392,6 +3380,23 @@ mod tests {
                 );
             }
         }
+    }
+
+    /// Unreal drops rotations of any other type without a word, and draws parts that lie outside the instancer once
+    /// more at the origin. `usdchecker` accepts both.
+    #[test]
+    fn copies_of_parts_are_written_as_the_point_instancer_schema_says() {
+        let dir = std::env::temp_dir().join("sylva_instancer_schema");
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("geo_nanite.usdc");
+        write_geo_nanite_layer(&dummy_asset(), TargetProfile::Ue57, false, &file).unwrap();
+        let stage = openusd::usd::Stage::open(file.to_str().unwrap()).unwrap();
+        let root = stage.root_prims().unwrap()[0].as_str().to_string();
+        let text = |path: String, field: FieldKey| format!("{:?}", stage.field::<Value>(sdf::Path::new(&path).unwrap(), field).unwrap());
+        let ty = text(format!("/{root}/CanopyInstancer.orientations"), FieldKey::TypeName);
+        assert!(ty.contains("quath[]"), "{ty}");
+        let parts = text(format!("/{root}/CanopyInstancer.prototypes"), FieldKey::TargetPaths);
+        assert!(parts.contains("CanopyInstancer/Prototypes/"), "{parts}");
     }
 
     #[test]

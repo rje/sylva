@@ -86,7 +86,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         }
     }
     // The crown: a stub of rootstock wrapped in old stalk bases.
-    add_tube(&mut plant.body, &[Vec3::Y * -0.05, Vec3::ZERO, Vec3::Y * 0.03, Vec3::Y * 0.05], &[crown * 0.7, crown * 1.05, crown * 0.95, crown * 0.4], brown * 0.5, brown * 0.8, 14, 0, true);
+    add_tube(&mut plant.body, &[Vec3::Y * -0.05, Vec3::ZERO, Vec3::Y * 0.028, Vec3::Y * 0.044, Vec3::Y * 0.056], &[crown * 0.7, crown * 1.05, crown * 0.96, crown * 0.55, crown * 0.12], brown * 0.5, brown * 0.8, 14, 0, true);
     plant.finish(crown)
 }
 
@@ -128,6 +128,10 @@ fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool,
 
     let widest = len * part.wide * rng.range(0.45, 0.55);
     let green = withered(leaf * s.bright, s.wither);
+    // No frond is flawless: leaflets twist, and stretches of it are yellowing or scorched.
+    let unrest = rng.range(0.10, 0.55);
+    let marks: Vec<(f32, f32, f32)> = (0..2).map(|_| (rng.range(0.25, 1.0), rng.range(0.03, 0.12), if rng.chance(0.5) { rng.range(0.2, 0.8) } else { 0.0 })).collect();
+    let tired = |t: f32| marks.iter().map(|(at, wide, how)| how * (1.0 - ((t - at) / wide).abs()).max(0.0)).fold(0.0, f32::max);
     let (mut t, mut k) = (stalk, 0usize);
     while t < 0.995 {
         let u = (t - stalk) / (1.0 - stalk);
@@ -138,22 +142,24 @@ fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool,
         k += 1;
         let (p, d, up) = frame(t);
         let lean = 0.10 + 0.62 * u.powi(3) + rng.range(-0.05, 0.05);
-        let curl = s.wither * rng.range(0.3, 1.3);
+        let curl = s.wither * rng.range(0.3, 1.3) + unrest * rng.range(-0.2, 0.9);
+        let roll = unrest * rng.signed() * 0.45 + tired(t) * 0.5;
         let out = Vec3::X * sgn;
         let dir = (out * lean.cos() + d * lean.sin() + up * rng.range(-0.05, 0.12)).normalize();
         // The blade is twisted a little so that it faces the light.
-        let up = (up + d * -0.22 + out * rng.range(-0.08, 0.08)).normalize();
+        let up = (up + d * (roll - 0.22) + out * rng.range(-0.10, 0.10)).normalize();
         let tipward = dir.cross(up).normalize() * sgn;
         let tipward = if tipward.dot(d) < 0.0 { -tipward } else { tipward };
         let l = widest * size * rng.range(0.94, 1.05);
         let half = (0.0047 * part.leaflet * size.powf(0.4)).min(l * 0.2);
-        let teeth = if draft { 6 } else { ((l / 0.0052) as usize).clamp(7, 14) };
+        // Each tooth rises slowly and drops back just past its point, so that it aims at the leaflet's tip.
+        let teeth = if draft { 6 } else { ((l / 0.0044) as usize).clamp(6, 14) * 2 };
         let mut rows = vec![Row { at: p, side: tipward, up, left: half * 0.12, right: half * 0.12 }];
         for i in 1..=teeth {
-            let v = i as f32 / teeth as f32;
-            let body = half * (1.0 - v.powf(2.2)).max(0.0).powf(0.8) * if i % 2 == 0 { 0.86 } else { 1.06 };
+            let v = if draft { i as f32 } else { i as f32 - if i % 2 == 0 { 0.62 } else { 0.0 } * f32::from(u8::from(i < teeth)) } / teeth as f32;
+            let body = half * (1.0 - v.powf(2.2)).max(0.0).powf(0.8) * if i % 2 == 0 { 0.84 } else { 1.10 };
             // The thumb-like lobe at the base points toward the frond's tip.
-            let thumb = (1.0 - ((v - 0.07) / 0.09).abs()).max(0.0) * 0.0040 * part.thumb * size.powf(1.4).min(1.0);
+            let thumb = (1.0 - ((v - 0.07) / 0.09).abs()).max(0.0) * 0.0045 * part.thumb * size.powf(1.4).min(1.0);
             let sag = up * (-l * (0.10 + curl * 0.7) * v * v) + tipward * (l * 0.05 * v * v);
             let done = i == teeth;
             rows.push(Row { at: p + dir * (l * v) + sag, side: tipward, up, left: if done { 0.0 } else { body }, right: if done { 0.0 } else { body + thumb } });
@@ -162,18 +168,22 @@ fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool,
         let scorched = if rng.chance(0.05) { rng.range(0.4, 0.9) } else { 0.0 };
         let c = |v: f32, e: f32| {
             let c = green * shade * (0.86 + 0.18 * v + 0.05 * e.abs());
-            withered(c, scorched * v * v)
+            withered(c * Vec3::new(1.0 + 1.1 * tired(t), 1.0 + 0.35 * tired(t), 1.0), (scorched * v * v).max(tired(t) * (0.15 + 0.7 * v)))
         };
         lamina(&mut blade, &rows, if s.wither > 0.9 { 0.8 } else { 0.10 }, 1, c, |v| t * 0.6 + 0.12 * v);
         if s.sori && !draft && u > 0.45 && size > 0.12 {
             let dots = (l / 0.0055) as usize;
             for i in 1..dots {
                 let v = 0.12 + 0.74 * i as f32 / dots as f32;
+                if rng.chance(0.14) {
+                    continue;
+                }
+                let v = v + rng.range(-0.012, 0.012);
                 let (q, row) = (v * teeth as f32, (v * teeth as f32) as usize);
                 let at = rows[row].at.lerp(rows[(row + 1).min(teeth)].at, q.fract());
                 for side in [-1.0, 1.0] {
-                    let x = half * 0.42 * (1.0 - v.powf(2.2)).powf(0.8);
-                    spore_case(&mut spores, at + tipward * (x * side) + up * (x * 0.10), -up, dir, 0.00095 * rng.range(0.8, 1.15), rng);
+                    let x = half * rng.range(0.34, 0.50) * (1.0 - v.powf(2.2)).powf(0.8);
+                    spore_case(&mut spores, at + tipward * (x * side) + up * (x * 0.10), -up, dir, 0.0010 * rng.range(0.55, 1.25), rng);
                 }
             }
         }
@@ -186,7 +196,7 @@ fn spore_case(m: &mut MeshData, at: Vec3, out: Vec3, x: Vec3, r: f32, rng: &mut 
     let z = out.cross(x);
     let v0 = m.positions.len();
     let i0 = m.indices.len();
-    let c = Vec3::new(0.34, 0.15, 0.045) * rng.range(0.7, 1.25);
+    let c = Vec3::new(0.27, 0.135, 0.055).lerp(Vec3::new(0.16, 0.19, 0.06), rng.next_f32() * 0.7) * rng.range(0.55, 1.25);
     for k in 0..6 {
         let a = k as f32 * TAU / 5.0;
         let p = if k == 5 { at + out * (r * 0.9) } else { at + (x * a.cos() + z * a.sin()) * r + out * 0.00008 };

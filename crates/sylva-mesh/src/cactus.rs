@@ -1,13 +1,13 @@
 //! Columnar cacti: pleated stems whose ribs multiply with height, with arms and spine clusters.
 
 use crate::bark_mesh::compute_rmf_frames;
-use crate::parts::{Plant, Row, crumb, lamina, shell};
+use crate::parts::{Plant, Row, crumb, flake, lamina, shell};
 use glam::{Mat3, Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
 
 /// Points across one rib, valley to valley.
-const ACROSS: usize = 6;
+const ACROSS: usize = 8;
 
 /// A growing point for spines: place, outward direction, direction up the stem, distance to the stem's tip, height.
 struct Areole {
@@ -43,8 +43,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     let waist = rng.range(0.0, TAU);
     let trunk: Vec<(Vec3, f32)> = column(steps, height, radius * 0.9, |y| {
         let t = y / height;
-        let swell = 0.74 + 0.26 * smooth(t / 0.34) - 0.16 * smooth((t - 0.45) / 0.55);
-        (lean * (y * t) + Vec3::Y * (y - 0.06 * (1.0 - t).powi(8)), radius * swell * (1.0 + 0.018 * (y * 5.1 + waist).sin() + 0.012 * (y * 11.7).sin()))
+        let swell = 0.74 + 0.26 * smooth(t / 0.34) - 0.16 * smooth((t - 0.45) / 0.55) + 0.10 * (-y.max(0.0) / 0.07).exp();
+        (lean * (y * t) + Vec3::Y * (y - 0.12 * (1.0 - t).powi(24)), radius * swell * (1.0 + 0.018 * (y * 5.1 + waist).sin() + 0.012 * (y * 11.7).sin()))
     });
     let ribs = (recipe.own("rib_count", 20.5) * (0.7 + 0.3 * age)).round() as usize;
     stem(&mut plant.body, &trunk, ribs, 0.0, &skin, &mut areoles, &mut rng);
@@ -94,7 +94,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             plant.place(f, a.at - a.out * 0.004, turn * Quat::from_rotation_x(-0.35), rng.range(0.8, 1.1), 0.0, 0.0);
             continue;
         }
-        plant.place(part, a.at - a.out * 0.0032, turn * Quat::from_rotation_y(rng.range(-0.3, 0.3)), rng.range(0.82, 1.12), rng.range(-0.7, 0.7), 0.0);
+        plant.place(part, a.at - a.out * 0.0036, turn * Quat::from_rotation_y(rng.range(-0.3, 0.3)), rng.range(0.82, 1.12), rng.range(-0.7, 0.7), 0.0);
     }
     plant.finish(radius)
 }
@@ -128,7 +128,7 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
     let total = run[run.len() - 1];
     // About a third of the ribs begin part of the way up, wedged between two others.
     let starts: Vec<f32> = (0..ribs).map(|i| if i % 3 == 1 { total * rng.range(0.06, 0.42) } else { -9.0 }).collect();
-    let weight = |i: usize, k: usize| 0.10 + 0.90 * smooth((run[i] - starts[k]) / 0.45);
+    let weight = |i: usize, k: usize| 0.11 + 0.89 * smooth((run[i] - starts[k]) / 0.55);
     let edges: Vec<Vec<f32>> = (0..pts.len())
         .map(|i| {
             let mut e = vec![0.0f32];
@@ -141,10 +141,14 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
     let point = |i: usize, s: usize| {
         let (k, q) = (s / ACROSS, (s % ACROSS) as f32 / ACROSS as f32);
         let a = edges[i][k] + (edges[i][k + 1] - edges[i][k]) * q;
-        // Rounded crest, narrow groove. Ribs flatten out toward the joint and the tip.
-        let crest = 1.0 - (2.0 * q - 1.0).abs().powf(2.4);
+        // Narrow rounded crest between clean V-shaped valleys. Ribs flatten out toward the joint and the tip.
+        let x = (2.0 * q - 1.0).abs();
+        let crest = 1.0 - (x * x + 0.012).sqrt().min(1.0).powf(1.25);
+        // A rib that has yet to start is just the floor of the valley it will grow in.
+        let grown = smooth((weight(i, k) - 0.11) / 0.6);
+        let crest = crest * grown;
         let flat = smooth(run[i] / (neck * 0.7).max(0.02)).max(if neck > 0.0 { 0.0 } else { 0.8 });
-        let depth = 0.21 * weight(i, k).sqrt() * flat * (0.45 + 0.55 * smooth((total - run[i]) / 0.25));
+        let depth = 0.23 * flat * (0.45 + 0.55 * smooth((total - run[i]) / 0.25));
         let r = loops[i].1 * (1.0 - depth * (1.0 - crest)) * (1.0 + 0.012 * (run[i] * 9.0 + wobble[k]).sin());
         let (_, x, y) = frames[i];
         pts[i] + (x * a.cos() + y * a.sin()) * r
@@ -167,7 +171,8 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
     };
     let around = (ribs as f32 / 8.0).round().max(1.0);
     let last = pts.len() - 1;
-    let ends = [pts[0] - frames[0].0 * 0.01, pts[last] + frames[last].0 * (loops[last].1 * 0.25)];
+    // The hidden end is a cone: a flat one would turn the normals along its rim away from the sides.
+    let ends = [pts[0] - frames[0].0 * (loops[0].1 * 0.4), pts[last] + frames[last].0 * (loops[last].1 * 0.25)];
     let sides = ribs * ACROSS;
     let uv = |i: usize, s: usize| Vec2::new(s as f32 / sides as f32 * around, run[i] / 0.55);
     shell(m, pts.len(), sides, ends, 0, point, color, uv, |i| 0.04 * run[i] / total);
@@ -178,6 +183,10 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
             while next < run[i + 1] {
                 let f = (next - run[i]) / (run[i + 1] - run[i]);
                 let s = k * ACROSS + ACROSS / 2;
+                if weight(i, k) < 0.45 {
+                    next += 0.02;
+                    continue;
+                }
                 let at = point(i, s).lerp(point(i + 1, s), f);
                 let core = pts[i].lerp(pts[i + 1], f);
                 let up = (point(i + 1, s) - point(i, s)).normalize_or(Vec3::Y);
@@ -210,7 +219,7 @@ fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32,
         let up = (s - straight - arc).max(0.0);
         let p = start + out * (s.min(straight) + bend * past.sin() + up * tilt) + Vec3::Y * (bend * (1.0 - past.cos()) + up - 0.05 * smooth(s / arc) * (1.0 - smooth(s / length))) + across * (sway * up * up / tall);
         // Pinched where it joins the trunk, then full width almost at once.
-        let full = 0.50 + 0.50 * smooth((s - neck * 0.8) / (r * 0.9));
+        let full = 0.70 + 0.30 * smooth((s - neck * 0.6) / (r * 1.3));
         (p, r * full * (1.0 + 0.022 * (s * 6.0 + waist).sin()) * (1.0 - 0.10 * smooth((s - length * 0.6) / (length * 0.4))))
     };
     let steps = if draft { 14 } else { (length / 0.055) as usize + 6 };
@@ -224,10 +233,11 @@ fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32,
 /// `long` and `many` scale the spines' length and number.
 fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) -> MeshData {
     let mut m = MeshData::default();
-    let wool = [Vec3::new(0.52, 0.42, 0.26), Vec3::new(0.30, 0.27, 0.21), Vec3::new(0.12, 0.10, 0.08)][kind] * rng.range(0.9, 1.1);
+    let wool = [Vec3::new(0.50, 0.42, 0.28), Vec3::new(0.36, 0.33, 0.27), Vec3::new(0.15, 0.13, 0.11)][kind] * rng.range(0.9, 1.1);
     // The foot of the cushion is the part's origin.
-    let r = [0.0056, 0.0046, 0.0044][kind];
-    crumb(&mut m, Vec3::Y * (r * 0.5), Vec3::Y, r, 0.0030, true, wool, rng);
+    let r = [0.0078, 0.0070, 0.0058][kind];
+    let tall = [0.0052, 0.0044, 0.0036][kind];
+    flake(&mut m, Vec3::Y * (0.3 * tall + 0.0003), Vec3::Y, r, tall, wool, rng);
     let count = |n: f32| (n * many).round() as usize;
     let (flat, centre) = if draft { (6, 2) } else { [(count(18.0), count(10.0)), (count(17.0), count(8.0)), (count(9.0), count(4.0))][kind] };
     let mut spine = |around: f32, raise: f32, len: f32, r: f32| {
@@ -266,7 +276,9 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
     for i in 0..centre {
         // The longest spines point outward and down.
         let a = -PI * 0.5 + (i as f32 / centre as f32 - 0.4) * 4.4 + rng_at(i + 120, 0.3);
-        spine(a, 0.75 + rng_at(i + 160, 0.35), [0.041, 0.043, 0.032][kind] * (1.0 + rng_at(i + 200, 0.22)), [0.00060, 0.00120, 0.00110][kind]);
+        // A few stout ones stand well clear of the rest.
+        let stout = if i < 4 { 1.0 } else { 0.0 };
+        spine(a, 0.75 + 0.2 * stout + rng_at(i + 160, 0.35), [0.041, 0.040, 0.030][kind] * (1.0 + 0.2 * stout + rng_at(i + 200, 0.22)), [0.00060, 0.0010, 0.0010][kind] * (1.0 + 0.8 * stout));
     }
     m
 }

@@ -54,7 +54,9 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let tiers = (c.whorl_tiers as f32 * grown.min(1.0).powf(0.6)).round().max(5.0) as u32;
     let mut turn = rng.range(0.0, TAU);
     // No tree grows evenly: one side gets more light, and good and poor years leave the outline ragged.
-    let (sunny, lopsided, ragged) = (rng.range(0.0, TAU), rng.range(0.02, 0.14), rng.range(0.03, 0.12));
+    let (sunny, lopsided, ragged) = (rng.range(0.0, TAU), rng.range(0.02, 0.14) + 0.16 * (1.0 - mature), rng.range(0.03, 0.12) + 0.10 * (1.0 - mature));
+    // Some boughs were browsed, broken or never grew; on a young tree every gap shows.
+    let missing = 0.04 + 0.16 * (1.0 - mature);
     let mut luck = 0.0f32;
     for tier in 0..tiers {
         // Years get shorter toward the top of an old tree, and no two are alike.
@@ -68,6 +70,9 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         for b in 0..in_tier + between {
             let lin = root.child(tier * 32 + b, 0xB0);
             let mut r = lin.rng(1);
+            if r.chance(missing) {
+                continue;
+            }
             let weak = b >= in_tier;
             let at = if weak { t + (0.992 - base_t) / tiers as f32 * r.range(0.25, 0.8) } else { t + r.range(-0.0015, 0.0015) }.min(0.985);
             let az = turn + if weak { r.range(0.0, TAU) } else { b as f32 / in_tier as f32 * TAU + r.range(-0.25, 0.25) };
@@ -75,7 +80,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
             // A cone with slightly hollow sides, full almost to the ground.
             let reach = spread * (1.0 - up).powf(c.crown_shape) * (0.86 + 0.14 * (up * 8.0).min(1.0)) * (1.0 + luck) * (1.0 + lopsided * (az - sunny).cos()) + 0.012 * height;
             // A bough that sags or rises has to be longer to reach as far.
-            let len = reach * 1.12 * r.range(0.88, 1.06) * if weak { r.range(0.45, 0.75) } else { 1.0 };
+            let len = reach * 1.12 * r.range(0.88 - 0.35 * (1.0 - mature), 1.06) * if weak { r.range(0.45, 0.75) } else { 1.0 };
             bough(&mut graph, recipe, &c, &kinds, trunk, lin, &mut r, Bough { at, az, up, len, weak, mature, share });
         }
     }
@@ -127,14 +132,14 @@ fn bough(graph: &mut PlantGraph, recipe: &SpeciesRecipe, c: &ConiferParams, kind
     for i in 0..n {
         let t = (i as f32 + 0.5) / n as f32;
         let el = rise - sag * (t * 2.2).min(1.0) + lift * ((t - 0.45).max(0.0) / 0.55).powi(2);
-        yaw += r.signed() * 0.30 * recipe.growth.gnarl;
+        yaw += r.signed() * (0.30 + 0.9 * (1.0 - b.mature)) * recipe.growth.gnarl;
         p += Vec3::new(yaw.cos() * el.cos(), el.sin(), yaw.sin() * el.cos()) * step;
         // Old boughs come to rest on the ground rather than in it.
         p.y = p.y.max((0.25 + 0.1 * t) * b.share * b.share);
         pts.push(p);
     }
     let r0 = ((0.009 + 0.0080 * b.len) * if b.weak { 0.8 } else { 1.0 }).min(pr * 0.62);
-    let rads = radius_along(n + 1, r0, r0.min(0.0045), 0.8);
+    let rads = radius_along(n + 1, r0, r0.min(0.0030), 0.8);
     let light = 0.70 + 0.30 * b.up;
     let id = graph.branches.push_branch(lin, Some(trunk), b.at, 1, BranchRole::Bough, 1.0 - b.up, 1.0, light, &pts, &rads, &vec![Vec3::Y; n + 1]);
 

@@ -159,3 +159,27 @@ Answers, order, hashes and small pictures are in `quality/reviews/eeadaf0`; ever
 - Fail, close-ups: 27 faults named by a majority over 18 close-ups. Most: oak roots, leaf outline, twig kinks, bark grain;
   spruce needles; saguaro ribs, skin and areoles; fern leaflets; fly agaric warts.
 - New against the first version (febed74): all three prefer the new plant in 12 of 12 real pairs, controls 2 of 2.
+
+## Shapes the reviewers faulted, and first plants in Unreal (23 December 2026)
+
+- Reworked on the six exemplars, from the first blind review: oak lobes are round, twigs curve and carry buds, roots are
+  steep buttresses in one skin with the trunk; spruce needles are full four-sided shapes all round the shoot; young trees
+  are lopsided with gaps; saguaro has narrow ribs, woolly areoles and stout central spines; fern leaflets have teeth,
+  veins and irregular spore dots; fly agaric warts are flat flakes; grass blades are ribbed.
+- Oak bark up close was leathery. It now has upright fibres and hairline cracks.
+- Bark smeared into streaks on the outside of every bend, because the texture was measured square to each straight piece
+  of the branch. It is now measured in slanted cuts through the bend. Test: `texture_advances_evenly_round_the_outside_of_a_bend`,
+  0.00 texture per metre before.
+- Rings of bark that crossed inside a sharp bend are eased apart on every branch.
+- **Unreal 5.7.4 runs here without a window, and showed three faults that `usdchecker` passes:** copies of twigs lost their
+  rotation (`orientations` was written as `quatf[]`, the schema says `quath[]`), every part was drawn once more at the
+  origin (parts lay outside the instancer), and the rough stand-in covered the plant. All fixed; the stand-in is gone.
+  Test: `copies_of_parts_are_written_as_the_point_instancer_schema_says`. Export format is now `schema_version` 2.0.
+- New: `engines/unreal/sylva_import.py`, which places a plant in Unreal with bark, leaf and accent materials and Nanite.
+  Point colours need their reference to be used, so the manifest has a new `tint_reference`.
+- Gates: 1 pass (208 of 208), 2 pass (40 tests), 4 pass on the six (18 of 34 in all, as before), 5 pass (95 to 100 of
+  100 seeds). Gate 6 at a glance fails, 14 of 30 rows. Failing views of 30 (LOD0, 1, 2, 3, impostor): oak 0 0 0 4 1;
+  spruce 2 4 0 4 2; saguaro 4 7 18 20 13; fern 0 0 0 0 0; grass 11 13 1 4 7; fly agaric 0 0 0 0 0.
+- Worse: triangles if every part were drawn in full, oak 45.8M to 75.5M, spruce 65.7M to 77.1M (151M before trimming).
+  Saguaro LODs seen from above.
+- Hosted CI is gone at the owner's request. Tests and gates run on this machine before each push.

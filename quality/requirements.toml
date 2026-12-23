@@ -311,7 +311,7 @@ status = "no warnings; files open"
 
 [[requirement]]
 id = "K3"
-what = "CI on every push, license files, true README"
-proof = "CI, claim check"
+what = "Checks run locally before every push, license files, true README"
+proof = "gates 1, 2 and 4, claim check"
 gates = [2, 18]
-status = "CI and licenses done; README claims open"
+status = "licenses done; README claims open"

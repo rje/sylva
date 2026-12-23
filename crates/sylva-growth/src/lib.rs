@@ -182,110 +182,31 @@ pub fn ortho_basis(dir: glam::Vec3) -> (glam::Vec3, glam::Vec3) {
 }
 
 /// Append natural exposed root tendrils radiating from the trunk base into the ground.
+/// Buttresses: thick ridges that leave the bole above the ground and run into the soil within a trunk's width of it.
 pub fn add_exposed_roots(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root_lineage: LineageId, age: f32) {
     let count = recipe.growth.exposed_roots;
-    if count == 0 {
-        return;
-    }
-    let trunk_r = recipe.growth.trunk_radius * (0.45 + 0.55 * age);
-    let mut rng = root_lineage.rng(0x9007);
-    let mut ang_cursor = rng.range(0.0, std::f32::consts::TAU);
+    let bole = recipe.growth.trunk_radius * grown(age);
+    let flare = (recipe.growth.root_flare / 0.65).clamp(0.45, 1.22);
+    let mut turn = root_lineage.rng(0x9007).range(0.0, std::f32::consts::TAU);
     for i in 0..count {
-        // Asymmetric organic spacing & varied surface-riding lengths (kills flat Y=0 chopped skirts!)
-        let step_a = (std::f32::consts::TAU / count as f32) * rng.range(0.58, 1.42);
-        ang_cursor += step_a;
-        let base_ang = ang_cursor;
-        let dir_h = glam::Vec3::new(base_ang.cos(), 0.0, base_ang.sin());
-        let is_broad = matches!(
-            recipe.id.as_str(),
-            "english_oak" | "weeping_willow" | "olive_tree" | "japanese_maple"
-        );
-        let len_mul = if is_broad {
-            rng.range(2.3, 4.0)
-        } else {
-            rng.range(1.7, 2.9)
-        };
-        let len = (trunk_r * len_mul).max(0.55);
-        let flare_scale = (recipe.growth.root_flare / 0.65).clamp(0.45, 1.22);
-        let start_y = trunk_r * rng.range(1.15, 1.75) * flare_scale;
-        let steps = 16;
-        let mut pts = Vec::with_capacity(steps);
-        let mut rads = Vec::with_capacity(steps);
-        let mut ups = Vec::with_capacity(steps);
-        let mut r_rng = root_lineage.child(i, 0x7001).rng(3);
-        let root_r0 = trunk_r * r_rng.range(0.28, 0.46) * flare_scale.sqrt();
-        let side = glam::Vec3::new(-dir_h.z, 0.0, dir_h.x);
-        let phase = r_rng.range(-1.4, 1.4);
-        let sway_amp = trunk_r * r_rng.range(0.36, 0.85);
-        let kink_freq = r_rng.range(3.8, 7.2);
-
-        // Sweep sinuous buttress visibly along soil surface (t=0..0.78), then dip cleanly below Y=0!
+        let mut rng = root_lineage.child(i, 0x7001).rng(3);
+        turn += std::f32::consts::TAU / count as f32 * rng.range(0.62, 1.38);
+        let out = glam::Vec3::new(turn.cos(), 0.0, turn.sin());
+        let side = glam::Vec3::new(-out.z, 0.0, out.x);
+        let (from, reach) = (bole * rng.range(1.5, 2.6) * flare, bole * rng.range(0.85, 1.7) * flare);
+        let thick = bole * rng.range(0.34, 0.52);
+        let sway = bole * rng.range(-0.35, 0.35);
+        let steps = 12;
+        let (mut pts, mut rads) = (Vec::with_capacity(steps), Vec::with_capacity(steps));
         for s in 0..steps {
             let t = s as f32 / (steps - 1) as f32;
-            let out_dist = trunk_r * 0.55 + t.powf(0.88) * len;
-            let wiggle = side * ((t * kink_freq + phase).sin() * sway_amp * t);
-            let knob = ((t * 9.5 + phase).cos() * 0.045 * (1.0 - t)).max(-0.015);
-            // Roots enter the soil while still thick: the axis sinks steadily past y = 0, so the visible part
-            // narrows to a point where a round root meets flat ground, with no thin free-floating tips.
-            let r_t = (root_r0 * (1.0 - t).powf(0.75) * (1.0 + knob * 1.1)).max(root_r0 * 0.42).max(0.035);
-            let ride = 0.35 - 1.75 * t.powf(1.4);
-            let y = ride * r_t + (start_y - 0.35 * root_r0) * (1.0 - t).powf(3.2) + knob * trunk_r;
-            let p = dir_h * out_dist + wiggle + glam::Vec3::Y * y;
-            pts.push(p);
-            rads.push(r_t);
-            ups.push(glam::Vec3::Y);
+            // Steep where it leaves the bole, then curving outward, and well under the soil at the end.
+            let r = thick * (1.0 - 0.35 * t);
+            let y = from * (1.0 - t).powf(1.9) - (r + bole * 0.35) * t.powf(1.5);
+            pts.push(out * (bole * 0.62 + reach * t.powf(1.25)) + side * (sway * t * t) + glam::Vec3::Y * y);
+            rads.push(r);
         }
-
-        let main_root_id = graph.branches.push_branch(
-            root_lineage.child(i, 0x7002),
-            Some(sylva_core::BranchId(0)),
-            0.0,
-            1,
-            sylva_core::BranchRole::Root,
-            age,
-            0.5,
-            0.2,
-            &pts,
-            &rads,
-            &ups,
-        );
-
-        // Short flanking secondary root spur on alternating roots for organic asymmetry
-        if i % 2 == 0 {
-            let fork_i = 5usize;
-            let fp = pts[fork_i];
-            let fr0 = (rads[fork_i] * 0.72).max(0.022);
-            let spur_sign = if (i / 2) % 2 == 0 { 1.0f32 } else { -1.0f32 };
-            let spur_ang = base_ang + spur_sign * r_rng.range(0.45, 0.78);
-            let s_dir = glam::Vec3::new(spur_ang.cos(), 0.0, spur_ang.sin());
-            let s_side = glam::Vec3::new(-s_dir.z, 0.0, s_dir.x);
-            let s_len = (len * r_rng.range(0.32, 0.48)).max(0.28);
-            let mut s_pts = Vec::with_capacity(8);
-            let mut s_rads = Vec::with_capacity(8);
-            let mut s_ups = Vec::with_capacity(8);
-            for k in 0..8 {
-                let u = k as f32 / 7.0;
-                let w = s_side * ((u * 4.5 + phase).sin() * fr0 * 1.2 * u);
-                let sr = (fr0 * (1.0 - u * 0.5)).max(0.035);
-                let sy = fp.y * (1.0 - u).powi(2) + sr * (0.2 * u - 1.6 * u * u);
-                s_pts.push(glam::Vec3::new(fp.x, 0.0, fp.z) + s_dir * (s_len * u) + w + glam::Vec3::Y * sy);
-                s_rads.push(sr);
-                s_ups.push(glam::Vec3::Y);
-            }
-            graph.branches.push_branch(
-                root_lineage.child(i, 0x7003),
-                Some(main_root_id),
-                fork_i as f32 / (steps - 1) as f32,
-                2,
-                sylva_core::BranchRole::Root,
-                age * 0.8,
-                0.35,
-                0.15,
-                &s_pts,
-                &s_rads,
-                &s_ups,
-            );
-        }
+        graph.branches.push_branch(root_lineage.child(i, 0x7002), Some(sylva_core::BranchId(0)), 0.0, 1, sylva_core::BranchRole::Root, age, 0.5, 0.2, &pts, &rads, &[glam::Vec3::Y; 12]);
     }
 }
 

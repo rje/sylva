@@ -15,6 +15,8 @@ const LEAST_GIRTH: f32 = 0.10;
 
 pub struct BranchWrap {
     pts: Vec<Vec3>,
+    /// Direction halfway between the segments that meet at each point.
+    cuts: Vec<Vec3>,
     /// Distance along the branch, and the texture's own `v` there.
     along: Vec<f32>,
     v: Vec<f32>,
@@ -37,6 +39,12 @@ pub struct Wrapped {
     pub along: f32,
     pub v: f32,
     pub u: f32,
+}
+
+fn cuts(pts: &[Vec3]) -> Vec<Vec3> {
+    let dir = |i: usize| (pts[i + 1] - pts[i]).normalize_or(Vec3::Y);
+    let last = pts.len() - 1;
+    (0..=last).map(|i| (dir(i.min(last - 1)) + dir(i.saturating_sub(1))).normalize_or(dir(i.min(last - 1)))).collect()
 }
 
 impl BranchWrap {
@@ -73,7 +81,7 @@ impl BranchWrap {
         }
         let up = graph.branches.up_hints(id).first().copied().unwrap_or(Vec3::Z);
         let frames = compute_rmf_frames(&pts, up);
-        Self { pts, along, v, rate, frames, around, root }
+        Self { cuts: cuts(&pts), pts, along, v, rate, frames, around, root }
     }
 
     pub fn is_root(&self) -> bool {
@@ -94,7 +102,25 @@ impl BranchWrap {
                 best = (i, if ends { free } else { t }, d);
             }
         }
-        (best.0, best.1)
+        // Segments meet in slanted cuts through each bend. Measured square to either segment, everything on the outside
+        // of a bend would lie at the same distance along the branch.
+        let past = |i: usize| (p - self.pts[i]).dot(self.cuts[i]);
+        let mut i = best.0;
+        for _ in 0..4 {
+            if i > 0 && past(i) < 0.0 {
+                i -= 1;
+            } else if i < last && past(i + 1) > 0.0 {
+                i += 1;
+            } else {
+                break;
+            }
+        }
+        let (a, b) = (past(i), past(i + 1));
+        // Deep inside a tight bend the cuts cross and say nothing.
+        if a - b < 1e-6 || ((a < 0.0 || b > 0.0) && best.1 >= 0.0 && best.1 <= 1.0) {
+            return (best.0, best.1);
+        }
+        (i, a / (a - b))
     }
 
     fn at(&self, i: usize, t: f32) -> (f32, f32) {
@@ -140,5 +166,32 @@ impl BranchWrap {
     pub fn ring_uv(&self, ring: Wrapped, turn: f32, p: Vec3) -> Vec2 {
         let u = if self.root { self.project(p).u } else { turn * self.around };
         Vec2::new(u, ring.v)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Bark on the outside of a bend must keep moving along the texture, or it smears into streaks.
+    #[test]
+    fn texture_advances_evenly_round_the_outside_of_a_bend() {
+        let pts = vec![Vec3::ZERO, Vec3::Y, Vec3::new(0.5, 1.87, 0.0), Vec3::new(1.0, 2.74, 0.0)];
+        let along = vec![0.0, 1.0, 2.0, 3.0];
+        let wrap = BranchWrap { cuts: cuts(&pts), frames: compute_rmf_frames(&pts, Vec3::Z), v: along.clone(), rate: vec![1.0; 4], along, pts, around: 1.0, root: false };
+        // Straight up the far side of a stem 0.4 thick, then round the corner at Y = 1 and on.
+        let (up, on) = (Vec3::new(-0.4, 0.0, 0.0), Vec3::new(-0.346, 0.2, 0.0));
+        let path: Vec<Vec3> = (0..60)
+            .map(|k| k as f32 / 59.0)
+            .map(|t| {
+                let bend = ((t - 0.3) / 0.3).clamp(0.0, 1.0);
+                let foot = if t < 0.3 { Vec3::Y * (0.5 + t / 0.6) } else { Vec3::Y + Vec3::new(0.5, 0.87, 0.0) * ((t - 0.6) / 0.6).max(0.0) };
+                foot + up.lerp(on, bend).normalize() * 0.4
+            })
+            .collect();
+        for w in path.windows(2) {
+            let gain = (wrap.project(w[1]).v - wrap.project(w[0]).v) / w[0].distance(w[1]);
+            assert!(gain > 0.35, "v gains {gain:.2} per metre at {:?}", w[0]);
+        }
     }
 }

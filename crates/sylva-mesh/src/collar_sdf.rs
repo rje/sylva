@@ -764,7 +764,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             }
         }
     }
-    let whole_trunk_in_sdf = trunk_top_y <= 6.5 && recipe.id != "italian_cypress";
+    let grid = (trunk_r0 * 0.12).clamp(0.020, 0.052);
+    // A leader thinner than the grid would vanish from the sculpted part and leave an open sleeve round the stem.
+    let whole_trunk_in_sdf = trunk_top_y <= 6.5 && recipe.id != "italian_cypress" && t_rads.iter().all(|r| *r > grid);
     let trunk_cut_y = if whole_trunk_in_sdf {
         // Union the ENTIRE decurrent trunk (english_oak, japanese_maple, olive_tree, weeping_willow)
         // so ZERO sawed-off tip cap or un-unioned fork seam ever appears!
@@ -775,6 +777,11 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             .min(5.2)
             .max((trunk_r0 * 3.8).max(1.1))
     };
+    let stout = t_pts.iter().zip(t_rads).take_while(|(_, r)| **r > grid * 3.0).map(|(p, _)| p.y).last().unwrap_or(0.0);
+    if !whole_trunk_in_sdf && stout < trunk_r0 * 3.8 {
+        return None;
+    }
+    let trunk_cut_y = if whole_trunk_in_sdf { trunk_cut_y } else { trunk_cut_y.min(stout) };
     if !whole_trunk_in_sdf && trunk_cut_y >= trunk_top_y - 0.15 {
         return None;
     }
@@ -935,13 +942,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             continue;
         }
         has_roots = true;
-        branch.set(i as u32);
+        // A buttress wears the bole's own bark: a wrap of its own would be cut off jagged where the two meet.
+        branch.set(0);
         let r0 = rrads[0].max(0.03);
-        let k_root = if recipe.id == "weeping_willow" {
-            (r0 * 0.78).clamp(0.08, (trunk_r0 * 0.46).max(0.12))
-        } else {
-            (r0 * 1.15).clamp(0.10, (trunk_r0 * 0.72).max(0.16))
-        };
+        let k_root = (r0 * 1.15).clamp(0.05, (trunk_r0 * 0.72).max(0.10));
         for s in 0..(rpts.len() - 1) {
             let t_seg = s as f32 / (rpts.len() - 1).max(1) as f32;
             let k_eff = k_root * (1.0 - t_seg * 0.72).max(0.06);

@@ -225,6 +225,8 @@ fn bake_bark_set(
                 seed + 251,
             );
 
+            // Dry, sandy grain a few texels wide, as fine as the texture can carry.
+            let sand = grad_fbm2_tile(u, v, (res / 4).clamp(64, 900) as i32, (res / 5).clamp(48, 720) as i32, 2, seed + 263);
             let (h, pid, fis, fib) = match style {
                 BarkStyle::FurrowedOak => {
                     // Thick ridges between furrows that wander and join, cut across into blocks, crumbling into flakes.
@@ -254,11 +256,15 @@ fn bake_bark_set(
                     let crumb = f.height * 0.50 + g.height * 0.50;
                     let grain = grad_ridged2_tile(wu, wv, 120, 30, 3, seed + 47);
                     let grit = grad_fbm2_tile(u, v, 230, 170, 2, seed + 53);
+                    // Cork splits along its fibres: hairline cracks, long and upright, some open and some barely there.
+                    let (c1, c2, _) = worley2_ext_tile(wu + bend((90, 30), 59, 0.012), wv + 0.13, 58, 11, seed + 61);
+                    let hair = (1.0 - smoothstep(0.012, 0.075, c2 - c1)) * smoothstep(0.34, 0.66, grad_fbm2_tile(u, v, 26, 12, 2, seed + 67));
+                    let thread = grad_ridged2_tile(wu, wv, 260, 34, 2, seed + 71);
                     let block = 0.72 + 0.16 * ida + 0.12 * idb;
                     let cut = furrow.max(crack);
-                    let h_val = ridge * block * (1.0 - crack * 0.60) * (0.34 + 0.58 * crumb + 0.24 * grain) + grit * 0.10;
-                    let fis = (cut + (f.rim * 0.24 + g.rim * 0.22) * ridge).min(1.0);
-                    (h_val, idb * 0.4 + f.id * 0.35 + g.id * 0.25, fis, grain * 0.5 + grit * 0.5)
+                    let h_val = ridge * block * (1.0 - crack * 0.60) * (0.30 + 0.58 * crumb + 0.24 * grain + 0.16 * thread) * (1.0 - 0.46 * hair) + grit * 0.08;
+                    let fis = (cut + (f.rim * 0.24 + g.rim * 0.22 + hair * 0.55) * ridge).min(1.0);
+                    (h_val + (sand - 0.5) * 0.07, idb * 0.4 + f.id * 0.35 + g.id * 0.25, fis, grain * 0.30 + thread * 0.34 + grit * 0.20 + sand * 0.16)
                 }
                 BarkStyle::ScotsPinePlated => {
                     // Long plates parted by deep wandering furrows; each plate is a stack of thin flakes.
@@ -288,7 +294,7 @@ fn bake_bark_set(
                     let stack = f.height * 0.62 + g.height * 0.38;
                     let h_val = stack * 0.72 + swell * 0.16 + micro * 0.12;
                     let fis = (f.rim * 0.42 + g.rim * 0.30).min(1.0);
-                    (h_val, f.id * 0.55 + g.id * 0.45, fis, fiber * 0.5 + g.id * 0.5)
+                    (h_val + (sand - 0.5) * 0.14, f.id * 0.55 + g.id * 0.45, fis, fiber * 0.35 + g.id * 0.30 + sand * 0.35)
                 }
                 BarkStyle::BirchLenticel => {
                     // Layered papery chalk-white sheets + crisp horizontal peel steps + dark lenticels + knot eyes
@@ -397,7 +403,7 @@ fn bake_bark_set(
                     let lip = if size > 0.0 { (1.0 - ((s1 - size * 1.12) / (size * 0.3)).abs()).max(0.0) } else { 0.0 };
                     let (f1, _, fid) = worley2_ext_tile(u, v, 70, 76, seed + 109);
                     let fleck = if fid > 0.72 { 1.0 - smoothstep(0.06, 0.12 + fine * 0.14, f1) } else { 0.0 };
-                    let h_val = 0.55 + (wrinkle - 0.5) * 0.24 + (fine - 0.5) * 0.10 - scar * (0.24 + 0.2 * (chip_h - 0.5)) + lip * 0.12 + fleck * 0.05;
+                    let h_val = 0.55 + (wrinkle - 0.5) * 0.045 + (fine - 0.5) * 0.10 - scar * (0.24 + 0.2 * (chip_h - 0.5)) + lip * 0.12 + fleck * 0.05;
                     (h_val, fleck, scar.max(lip * 0.45), chip_h)
                 }
                 BarkStyle::GreenCulm => {
@@ -614,7 +620,7 @@ fn bake_bark_set(
                 BarkStyle::SucculentSkin => (0.54 + fis * 0.36 + (0.5 - h) * 0.16 + (grunge - 0.5) * 0.12).clamp(0.45, 0.96),
                 BarkStyle::GreenCulm => (0.24 + (1.0 - h) * 0.16).clamp(0.20, 0.48),
                 BarkStyle::BirchLenticel => (0.58 + fis * 0.38 + (0.5 - h) * 0.14).clamp(0.50, 0.96),
-                _ => (0.78 + fis * 0.18 - curv.max(0.0) * 0.24 - (h - 0.55).max(0.0) * 0.14 + (grunge - 0.5) * 0.14 + moss * 0.08)
+                _ => (0.86 + fis * 0.10 - curv.max(0.0) * 0.24 - (h - 0.55).max(0.0) * 0.14 + (grunge - 0.5) * 0.14 + moss * 0.08)
                     .clamp(0.74, 0.98),
             };
             o_row[px] = to_u8(ao);
@@ -809,7 +815,7 @@ fn bake_accent_set(roughness: f32, seed: u32, res: u32) -> (ImageBuf, ImageBuf, 
             let (c1, c2, _) = worley2_ext_tile(u, v, 40, 40, seed + 7);
             let cells = (c2 - c1).clamp(0.0, 0.6) / 0.6;
             let blotch = grad_fbm2_tile(u, v, 5, 5, 3, seed + 13);
-            h[x] = 0.5 + (fibre - 0.5) * 0.7 + (cells - 0.4) * 0.22;
+            h[x] = 0.5 + (fibre - 0.5) * 0.55 + (cells - 0.4) * 0.05;
             t[x] = (fibre - 0.5) * 0.30 + (blotch - 0.5) * 0.34 + (cells - 0.4) * 0.07;
         }
     });
@@ -875,8 +881,11 @@ fn bake_leaf_set(
                 // Crisp parallel longitudinal monocot veins + fine epidermal ridges
                 let rib = grad_ridged2_tile(u, v, 44, 3, 2, seed + 31);
                 let fine = grad_fbm2_tile(u, v, 88, 6, 2, seed + 71);
-                v_row[x] = (rib * 0.65).clamp(0.0, 1.0);
-                c_row[x] = (0.34 + rib * 0.44 + fine * 0.22).clamp(0.0, 1.0);
+                // Strong ribs that show from a hand's breadth away, a keel along the middle, fine ones between.
+                let strong = (1.0 - (2.0 * (u * 11.0).fract() - 1.0).abs()).powi(3);
+                let keel = (-cx.abs() * 16.0).exp();
+                v_row[x] = (rib * 0.22 + strong * 0.42 + keel * 0.55).clamp(0.0, 1.0);
+                c_row[x] = (0.20 + rib * 0.16 + fine * 0.10 + strong * 0.34 + keel * 0.20).clamp(0.0, 1.0);
                 a_row[x] = fine;
                 continue;
             }
@@ -913,6 +922,8 @@ fn bake_leaf_set(
                 a_row[x] = meso.clamp(0.0, 1.0);
                 continue;
             }
+            // Side veins along the leaf: a narrow fern leaflet has many, and they lean less.
+            let (pairs, steep) = if recipe.solver == GrowthSolver::Fern { (17.0, 0.34) } else { (5.2, 1.0) };
             let mid_w = 52.0 + 135.0 * v;
             let warp = (grad_fbm2_tile(u, v, 3, 3, 3, seed) - 0.5) * 0.18;
             // Subtle organic S-curve midrib (never a dead-straight laser line!)
@@ -929,7 +940,7 @@ fn bake_leaf_set(
             let sec_sharp = 44.0 + 38.0 * ax;
 
             let mid_fade = smoothstep(0.008, 0.022, cx_w.abs());
-            let sec_c = v * 5.2 + side_shift - arch + warp_lat * 0.58 + warp2 * 0.28;
+            let sec_c = v * pairs + side_shift - arch * steep + warp_lat * 0.58 + warp2 * 0.28;
             let sec_taper = (1.0 - ax * 0.18).max(0.0) * (v * 3.0).min(1.0);
             let sec = (-(sec_c - sec_c.round()).abs() * sec_sharp).exp() * sec_taper;
             let pillow = (sec_c * std::f32::consts::PI).sin().abs().powf(0.62)
@@ -949,12 +960,12 @@ fn bake_leaf_set(
             let (qf1, qf2, _q_id) = worley2_ext_tile(wu, wv, 96, 112, seed + 89);
             let edge_tert = (-(wf2 - wf1) * 32.0).exp();
             let edge_quat = (-(qf2 - qf1) * 38.0).exp();
-            let web_tert = edge_tert * 0.10 * mid_fade;
-            let web_quat = edge_quat * 0.06 * mid_fade;
+            let web_tert = edge_tert * 0.30 * mid_fade;
+            let web_quat = edge_quat * 0.15 * mid_fade;
             let dome = ((wf2 - wf1) * 1.4).clamp(0.0, 1.0).powf(0.65) * 0.008 * mid_fade;
 
             let meso_mottle = meso_m1 * 0.68 + meso_m2 * 0.32;
-            let fine_relief = dome + web_tert * 0.16 + web_quat * 0.08 + pillow;
+            let fine_relief = dome + web_tert * 0.30 + web_quat * 0.16 + pillow;
 
             let primary_v = midrib.max(sec * 0.78);
             let vv = (primary_v + fork * 0.54 + web_tert * 0.55 + web_quat * 0.30).clamp(0.0, 1.0);

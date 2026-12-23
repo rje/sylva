@@ -163,6 +163,30 @@ pub fn crumb(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, peaked: b
     shell(m, 3, n, [at - out * (r * 0.5), at + out * top + lean], 2, point, shade, |i, k| Vec2::new(k as f32 / n as f32, i as f32 * 0.4), |_| 0.05);
 }
 
+/// A soft, low flake: a ragged outline, a domed and lumpy top, its edge lying on the surface.
+pub fn flake(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, color: Vec3, rng: &mut LineageRng) {
+    let x = out.any_orthonormal_vector();
+    let z = out.cross(x);
+    let n = 10;
+    let (p1, p2, squash) = (rng.range(0.0, TAU), rng.range(0.0, TAU), rng.range(0.68, 1.0));
+    let rim: Vec<f32> = (0..n).map(|k| {
+        let a = k as f32 * TAU / n as f32;
+        r * (1.0 + 0.16 * (a * 2.0 + p1).sin() + 0.11 * (a * 3.0 + p2).sin() + rng.range(-0.12, 0.12))
+    }).collect();
+    let lumps: Vec<f32> = (0..n * 4).map(|_| rng.range(0.78, 1.18)).collect();
+    // Share of the radius and of the height, from the sunken foot to the crown.
+    let rows = [(0.90, -0.30), (1.0, 0.16), (0.86, 0.62), (0.48, 0.96)];
+    let point = |i: usize, k: usize| {
+        let a = k as f32 * TAU / n as f32;
+        let (s, h) = rows[i];
+        let lift = if h > 0.3 { h * lumps[i * n + k] } else { h };
+        at + (x * a.cos() + z * (a.sin() * squash)) * (rim[k] * s) + out * (tall * lift)
+    };
+    let shade = |i: usize, k: usize| color * ([0.62, 0.84, 0.98, 1.04][i] * (0.94 + 0.06 * lumps[i * n + k]));
+    let turn = rng.next_f32();
+    shell(m, 4, n, [at - out * (tall * 0.4), at + out * tall], 2, point, shade, |i, k| Vec2::new(turn + k as f32 / n as f32 * 0.3, turn + i as f32 * 0.08), |_| 0.05);
+}
+
 /// Area-weighted normals for everything added since `v0` and `i0`.
 pub fn smooth_normals(m: &mut MeshData, v0: usize, i0: usize) {
     for k in (i0..m.indices.len()).step_by(3) {

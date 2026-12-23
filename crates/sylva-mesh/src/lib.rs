@@ -173,6 +173,10 @@ pub fn mesh_plant(
     let young = (graph.youth > 0.0).then(|| {
         let mut r = recipe.clone();
         r.foliage.twig_length *= 1.0 - graph.youth;
+        // Leaves counted per twig, not per metre, go down with its length.
+        if recipe.solver == sylva_core::GrowthSolver::Decurrent {
+            r.foliage.leaves_per_prototype = (recipe.foliage.leaves_per_prototype as f32 * (1.0 - graph.youth).powf(1.7)).ceil() as u32;
+        }
         r
     });
     let recipe = young.as_ref().unwrap_or(recipe);
