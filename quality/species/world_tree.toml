@@ -1,0 +1,118 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Cavadendron"
+name = "World tree"
+biome = "fantasy"
+layer = "canopy"
+tree = true
+habitat = "One to a valley, on a rise in cloud-forest country where fog passes most mornings. Nothing else in the forest reaches its lowest limb."
+spacing_m = [600.0, 2000.0]
+
+[look]
+habit = "A giant goblet on legs. Seven to nine root arches rise out of the ground, lean together and fuse into one fluted trunk; at about half the height the trunk opens again into the same number of limbs, which curve out and then up, so the crown is a wide shallow bowl, hollow side up, half as wide again as the tree is tall. Leaves sit only on the outer 40% of each limb, in 4 to 7 separate billowing masses 15 to 30 m across; the middle of the bowl is open and shows bare limbs and sky. The rim is the highest part and the centre the lowest. Young tree (under 40 m): the arches are knee to head high and the limbs still steep, a narrow vase. Old tree: limbs lower and wider, one or two broken to stubs, the bowl flatter and ragged."
+branching = "Each limb is the continuation of one trunk flute and one root arch: a strand can be followed by eye from the ground to the rim without a break. Strands run straight up; they do not spiral. Limbs leave the trunk at 35 to 45 degrees above level, flatten a little at a third of their length, then turn up to 60 degrees at the rim. They keep two thirds of their thickness to mid-length, then fork 3 or 4 times into nearly equal pairs at 40 to 55 degrees. No side branches on the trunk or on the inner half of a limb. The upper side of each limb is a gutter, a shallow U a fifth as deep as the limb is thick."
+bark = "Young: smooth, grey-green (0.20, 0.23, 0.15). Grown: pale warm grey (0.33, 0.30, 0.25) on the ridges of the flutes, in upright plates 1 to 3 m tall and 0.3 to 0.8 m wide with cracks 0.1 to 0.2 m deep; the valleys between flutes are dark and wet (0.05, 0.05, 0.04), streaked with moss (0.07, 0.13, 0.03) and thin threads of running water. Arches are polished smooth on their undersides up to 3 m, where animals pass. The gutters on the limbs hold strips of moss, ferns and small bushes that hang over the edge."
+leaves = "Simple, broad spear shape with a heart-shaped base, 0.5 to 0.9 m long, folded slightly along the midrib like a gutter; edge smooth and wavy, 9 to 12 pairs of curved veins; leathery. Upper side deep blue-green (0.03, 0.09, 0.06), satin; underside matt silver (0.42, 0.46, 0.42) with short felt that combs water out of fog. Stalk as long as the blade. They hang tip down in rosettes of 7 to 11 at the ends of finger-thick twigs. At a distance a leaf mass reads as fine grain, dark above and silver below."
+flowers_fruit = "No visible flowers. One seed pod per rosette on the limb that is turning gold: a dark brown boat 0.4 m long that falls with the leaves and floats."
+seasons = "Every limb keeps its own year, and each is some six weeks behind its neighbour. So at any date, going round the crown in one direction, one limb is gold (0.55, 0.33, 0.04), the next is bare, the next is in fresh pale lime leaf (0.30, 0.42, 0.10) and all others are deep blue-green. The gold wedge moves round the crown once a year like the hand of a clock. The ground under the gold limb is yellow with fallen leaves."
+logic = "It lives on fog. The bowl of felted leaves faces the clouds, drips into the gutters of the limbs, and the gutters run into the valleys between the flutes and down to the roots. Each strand is almost a tree by itself with its own root, trunk share and limb, so a limb can rest while the others work, and losing one does not kill the tree. The arches appear because the first soil the seedling stood on, a mound of wet moss, washes out from under it."
+glow = "No part glows. Its light effects are the silver underside showing in wind, sun shafts through the open middle and mist hanging in the bowl at dawn."
+wind = "The trunk never visibly moves. A limb rocks at its tip with a period of 8 to 12 s and 1 to 2 m of travel in a gale. Gusts cross the crown as visible waves: leaf masses flip from dark to silver one after another, taking 6 to 10 s from side to side. Single leaves flutter slowly, about once a second. Gold leaves fall for more than a minute, gliding in wide circles."
+scale = "A 1.8 m person reaches 1/75 to 1/110 of its height, walks under a root arch 7 to 12 times their height, and is about as tall as one bark plate. A single leaf is as long as their leg."
+recognise = [
+    "The crown is an open bowl on top, high at the rim and empty in the middle, not a dome.",
+    "It stands on 7 to 9 separate root arches big enough to walk through, which merge into the trunk.",
+    "Each arch runs up the trunk as a thick straight ridge and leaves it as one limb: same number of arches, ridges and limbs.",
+    "One wedge of the crown is gold, the wedge next to it bare and the next pale lime, while the rest is dark blue-green.",
+    "People, bushes and normal trees beside it look like crumbs: leaf masses are many and tiny-grained.",
+]
+confused_with = "A baobab or a kapok: both have domed or flat crowns and one solid trunk to the ground. The twisted hollow tree has gaps through its trunk too, but it spirals, is under 12 m tall and has flat pads of leaves."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "root", "leaf", "fruit"]
+hard = "Root arches with air under them and a trunk made of fused strands: Sylva's trunks are single tubes with a flare. The bowl crown needs leaves kept off the inner limbs. A season per limb instead of one for the tree. Size: 100 times a shrub, some hundred thousand leaves, bark detail needed both at 1 m and at 1 km, and impostors must keep the four crown colours apart. Gutter moss and hanging plants need a second plant placed on this one."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 140.0
+max = 200.0
+source = "brief"
+quote = "Clearly beyond the tallest living trees (about 115 m) so that it reads as a giant beside a normal 30 m forest, yet it still fits in one game valley."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 210.0
+max = 300.0
+source = "brief"
+quote = "About one and a half times the height: the bowl must look wide and shallow, unlike the tall crowns of real giants."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 15.0
+max = 24.0
+source = "brief"
+quote = "Measured across the flutes halfway up the undivided trunk. About a ninth of the height, stout enough that the eye believes it carries the bowl."
+
+[[trait]]
+name = "clear_trunk_height"
+unit = "m"
+min = 65.0
+max = 100.0
+source = "brief"
+quote = "Ground to where the limbs part, close to half the height, so an ordinary forest stays below the crown."
+
+[[trait]]
+name = "strand_count"
+unit = "count"
+min = 7
+max = 9
+source = "brief"
+quote = "The number of root arches, trunk ridges and limbs alike. Enough for a full ring, few enough to count."
+
+[[trait]]
+name = "root_arch_height"
+unit = "m"
+min = 13.0
+max = 22.0
+source = "brief"
+quote = "Clear height under an arch: 7 to 12 people tall, a gateway for riders and carts."
+
+[[trait]]
+name = "root_ring_width"
+unit = "m"
+min = 40.0
+max = 60.0
+source = "brief"
+quote = "Across the outer feet of the arches, two and a half times the trunk, so that the legs lean visibly."
+
+[[trait]]
+name = "bowl_depth"
+unit = "m"
+min = 35.0
+max = 60.0
+source = "brief"
+quote = "From the rim down to the lowest point of the limb tops in the middle. A shallower bowl would look like a flat crown from the ground."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 0.9
+source = "brief"
+quote = "Huge for a leaf, which keeps their number possible for a game, but only 1/200 of the tree so the crown stays fine-grained."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.22
+max = 0.4
+source = "brief"
+quote = "A little under half the length, for a broad spear outline."

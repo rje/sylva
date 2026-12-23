@@ -1,0 +1,145 @@
+species = "Nerium oleander"
+genus = "Nerium"
+name = "Oleander"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Riverbeds, seasonal streams and rocky ravines around the Mediterranean, in full sun; widely planted in gardens and roadsides."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "Large rounded evergreen shrub of many erect or ascending cane-like stems from the base, often as wide as tall, leafy at the upper parts and tending to bare below; sometimes trained as a small tree."
+branching = "Strong, straight, cane-like shoots rising steeply; branching mostly near the ends, often in threes, following the whorls of leaves. Twigs stout, green and shiny when young, becoming grey and woody."
+bark = "Young stems smooth green; older stems smooth grey-brown, becoming rougher with age."
+leaves = "Narrow, lance-shaped, leathery, 10 to 18 cm long and 8 to 40 mm wide, sharp-pointed with a narrow wedge base and short stalk (2 to 12 mm), entire edge; dark green above, paler below, with a prominent pale midrib and many close, fine, nearly parallel side veins at a wide angle to it. Set in whorls of 3 (sometimes 4) or opposite pairs, pointing up and out."
+flowers_fruit = "Showy terminal clusters (cymes) of 5-petalled funnel-shaped flowers 25 to 40 mm across, usually rose-pink (also white, red, salmon, sometimes double), tube 16 to 26 mm, the five lobes twisted like a pinwheel with a fringed corona in the throat. Fruit a pair of long slender brown pods (follicles) 4 to 16 cm that split to release plumed seeds."
+seasons = "Evergreen. Flowers late spring through summer (March to October in Iberia); slender pods persist after and through winter."
+recognise = ["Long narrow dark leaves in whorls of three with a strong pale midrib", "Terminal clusters of pink five-lobed pinwheel flowers", "Many upright cane stems from the ground forming a rounded mound", "Paired long thin seed pods"]
+confused_with = "Olive (grey-silver undersides, much smaller opposite leaves, small white flowers) and willows (alternate toothed leaves, catkins)."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Whorls of three on upright canes and the pinwheel-twisted, fringed-throat flowers in dense terminal heads; leaves are long and narrow so card atlases waste area. No source gave stem diameter."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/316494602"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/571828459/large.jpg"
+license = "CC BY 4.0"
+author = "Marco Zaccaria Di Fraia"
+sha256 = "f06f9ebecafddc7fe2cf08f1152359d2b269caee4cd172b3ae54f8dd3c787a9f"
+width = 1024
+height = 769
+note = "Open-grown wild-looking bush on rocky ground: many stems fanning from the base into a rounded mound about as wide as tall, pink flower heads at the outer tips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/336745137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612004592/large.jpg"
+license = "CC BY 4.0"
+author = "froggymum"
+sha256 = "e53eaf1870e9d4243e08087b4ad0e5a8f8426370107f7ab92ffa2a95f5421cb1"
+width = 577
+height = 1024
+note = "Upright shoots with long narrow pointed leaves in whorls, strong pale midrib and fine close side veins, angled steeply up the stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/339173788"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/616944935/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "d238d3e54ab5ac207450ca2aeaa881cb31cc19bb6b8ab06d5b75375ad960972a"
+width = 1024
+height = 768
+note = "Terminal flower head: pink five-lobed flowers about 3 to 4 cm across, lobes skewed like a pinwheel, spent brown ones alongside, dark leaves behind."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/341199604"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/621079497/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade"
+sha256 = "bc38e80bc445247a1894be15c575b4424966c626e6332570372af1bb347737bf"
+width = 1024
+height = 768
+note = "Stiff, straight, pale grey-brown canes rising at steep angles, leaves held near their upper parts, open seed pods with tawny plumed seeds."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/409866011"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/753695551/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "f97ee7b2ae04541b99e86767c1187920968552504c0f91d4c8ff0f589cb2ae9a"
+width = 1024
+height = 768
+note = "Late-season bush with split pods releasing fluffy orange-brown seed all over the crown; dark dense foliage on tall straight stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/339203953"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/617004372/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "ec7d3797bbd542b66743dfe428e6c3d4db1ff8995b06f8224a3f9c418b976461"
+width = 492
+height = 525
+note = "Young wild plant beside a stream: separate upright unbranched shoots, leafy all the way, flowers only at the tips."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 6.0
+source = "https://plants.ces.ncsu.edu/plants/nerium-oleander/"
+quote = "\"It grows 5 to 19.5 feet tall and 6 to 10 feet wide.\" (converted from feet) [Also https://www.treesandshrubsonline.org/articles/nerium/nerium-oleander/: \"Large shrub or small tree to 6 m tall.\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.8
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/nerium-oleander/"
+quote = "\"It grows 5 to 19.5 feet tall and 6 to 10 feet wide.\" (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.18
+source = "https://plants.ces.ncsu.edu/plants/nerium-oleander/"
+quote = "\"linear-lanceolate, sharply acute, entire, and are 4 to 7 inches long\" (converted from inches; Trees and Shrubs Online gives the full range 47–210 mm)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.008
+max = 0.04
+source = "https://www.treesandshrubsonline.org/articles/nerium/nerium-oleander/"
+quote = "\"Leaves evergreen, linear-lanceolate to narrowly elliptic, 47–210 × 8–40 mm\""
+
+[[trait]]
+name = "leaves_per_node"
+unit = "count"
+min = 2
+max = 4
+source = "https://plants.ces.ncsu.edu/plants/nerium-oleander/"
+quote = "\"Leaves are opposite or in whorls of 3 or 4\""
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://plants.ces.ncsu.edu/plants/nerium-oleander/"
+quote = "\"It has showy, terminal, 5-petaled flowers that are 1 to 1.5 inches in size and are in cymes.\" (converted from inches)"
+
+[[trait]]
+name = "follicle_length"
+unit = "m"
+min = 0.04
+max = 0.16
+source = "https://www.treesandshrubsonline.org/articles/nerium/nerium-oleander/"
+quote = "\"Fruit consisting of two follicles, remaining joined until dehiscence, fusiform, brown and somewhat hairy, (26–)40–160 × 5–12 mm.\""

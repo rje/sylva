@@ -1,0 +1,161 @@
+species = "Nymphaea alba"
+genus = "Nymphaea"
+name = "White water lily"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Still or slow water with a muddy bottom in full sun, in lakes, ponds and ditches, usually to about 2 m deep."
+spacing_m = [1.0, 2.0]
+
+[look]
+habit = "A flat raft of round leaves lying on the water around one rooting point, spreading to a metre or more, leaves overlapping in the middle and single at the edges; neighbouring plants merge into a colony. In crowded colonies the middle leaves are pushed up, cupped and tilted clear of the water. Nothing else stands above the surface but the flowers, which float."
+branching = "A stout horizontal rhizome in the bottom mud, sparsely branched, scarred by old leaf bases. Each leaf and each flower rises from it on its own long round smooth stalk straight to the surface; the stalk is as long as the water is deep or longer and curves or slants."
+bark = "none"
+leaves = "Nearly circular to broadly oval floating pad with one deep narrow notch from the edge to the stalk, the two lobes usually touching or overlapping; edge smooth and unbroken. Thick, leathery, waterproof, glossy dark green above, paler and often reddish or purplish beneath; young and old leaves may be bronze, yellow or brown and ragged with insect holes. Veins radiate from the stalk point near the middle. Underwater juvenile leaves are thinner and broadly triangular."
+flowers_fruit = "Solitary, cup-shaped then opening to a star, floating on or just above the water: 4 sepals green outside and white inside, about 20 to 25 pointed white petals in several rings getting smaller inward and grading into the stamens, about 50 bright yellow stamens, and a flat yellow disc with 14 to 20 rays in the centre. Buds are pointed green-brown ovals. Flowers open by day and close at night. The fruit is a green berry that ripens under water."
+seasons = "Apr-May first pads reach the surface; Jun-Aug full raft and flowers; Sep-Oct pads yellow and brown at the edges, few flowers; Nov-Mar nothing at the surface, the plant rests as a rhizome on the bottom."
+recognise = ["Round flat floating pads with a single deep notch and a smooth edge", "Large white many-petalled star-shaped cup sitting on the water", "Dense yellow centre of many stamens", "Four green-backed sepals under the white petals"]
+confused_with = "Yellow water lily (Nuphar lutea) has small globe-shaped yellow flowers held above the water and more oval pads; American white water lily (Nymphaea odorata) is very close, with a strong scent and pads often purple beneath; lotus holds round unnotched leaves and flowers well above the water."
+
+[build]
+closest = "none"
+parts = ["pad", "stem", "flower", "root"]
+hard = "No recipe lays leaves flat on a water plane: pads must sit at water level without intersecting each other (small height and tilt offsets), bend slightly, and be placed round the rhizome with stalks running down to a bed of variable depth. A notched round pad with radiating veins needs its own leaf shape and a glossy wet surface. The many-ringed flower needs 20 to 25 petals shrinking inward. Crowded colonies raise cupped pads above the water."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/39942187"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63421915/original.jpeg"
+license = "CC BY 4.0"
+author = "Gergely Nigg"
+sha256 = "50c86c9609714e232d4f69d7c0b87a8f38acd35f3a354ee1c8b20ff8f9675b0a"
+width = 2048
+height = 1367
+note = "Seen low across the water: pads lie flat at the surface in front, crowded ones behind are lifted and cupped, and white cup-shaped flowers and a pointed bud sit right at water level."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/31348571"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/49052997/original.jpeg"
+license = "CC BY 4.0"
+author = "Zoltán Nagy"
+sha256 = "780bf931c22755bd58b4bab0d9f36a4d8bf70398206ad46f796c5aa361626b18"
+width = 2048
+height = 1536
+note = "One plant from above the bank: a compact round raft of overlapping glossy leaves in open water, raised in the middle, flat and yellowing at the rim."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/260822714"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/468462981/original.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "1e2929a17ad9cacc7fe053437f42513a1fd199105f1ce2e8d0f2f758603e0282"
+width = 2048
+height = 1322
+note = "A pond colony: hundreds of pads with single notches lying flat at the edges and pushed up in the dense parts, with scattered flowers and buds."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/366764099"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/669720023/original.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "caaa54d083d8db2f9b443cbc41bb372495a8c4849c3398cebd7e3f66f1f5aedc"
+width = 2048
+height = 1536
+note = "Pads from above: nearly round, notch narrow with lobes close together, glossy mid to yellow-green with radiating veins, insect holes, one dead orange-brown leaf, and two half-open flowers with olive sepals."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/366764099"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/669720975/original.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "2c8db10d7942397ba2cb842ebedf13a027b18b10a1033a5fa82719288884f3b0"
+width = 2048
+height = 1536
+note = "Crowded pads tilted and folded above the water, smooth edges curling up, and pointed olive-brown buds standing just clear of the surface."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/372862928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/681371591/original.jpg"
+license = "CC BY 4.0"
+author = "Lukas Zangl"
+sha256 = "ce15e236aa0a83c6f23326a1fea941555ed93d6e06d2216e2aeeb3c43eb858bc"
+width = 2048
+height = 1536
+note = "Open flower: several rings of pointed white petals narrowing inward to a dense bright yellow stamen centre, with green sepals below lying on the water."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://floraseries.landcareresearch.co.nz/taxa/10e99758-0cc5-4c67-89db-59905a88642b"
+quote = "\"Lvs suborbicular to elliptic with deep, slightly spreading basal sinus, entire, glabrous, not brown-blotched, (6)-10-25 × (6)-10-25 cm\" [Also https://vicflora.rbg.vic.gov.au/flora/taxon/82074df0-b24f-49f6-a703-b8fc63f32e42: \"Leaves suborbicular with a radial sinus, to c. 30 cm diam.\"; https://nzflora.info/factsheet/Taxon/Nymphaea-alba.html: \"floating lamina (60–)120–250 × 60–100(–220) mm\"]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/82074df0-b24f-49f6-a703-b8fc63f32e42"
+quote = "\"Flowers to c. 20 cm diam., floating, closing at night\" [Also https://nzflora.info/factsheet/Taxon/Nymphaea-alba.html: \"Flowers (70–)100–140 mm in diameter\"] [Note: min is the NZ usual lower figure, max from VicFlora]"
+
+[[trait]]
+name = "petals"
+unit = "count"
+min = 20
+max = 25
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/82074df0-b24f-49f6-a703-b8fc63f32e42"
+quote = "\"petals 20–25, broad-ovate, white, cream, pink, orange or red, passing into petaloid stamens\""
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://floraseries.landcareresearch.co.nz/taxa/10e99758-0cc5-4c67-89db-59905a88642b"
+quote = "\"Petals usually white, rarely pink, veined, 50-90 × 20-30 mm.\""
+
+[[trait]]
+name = "petal_width"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://floraseries.landcareresearch.co.nz/taxa/10e99758-0cc5-4c67-89db-59905a88642b"
+quote = "\"Petals usually white, rarely pink, veined, 50-90 × 20-30 mm.\""
+
+[[trait]]
+name = "sepal_length"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://floraseries.landcareresearch.co.nz/taxa/10e99758-0cc5-4c67-89db-59905a88642b"
+quote = "\"Sepals 4, lanceolate, acute, white above, green beneath, obscurely veined, decaying after flowering, 40-70 × 15-25 mm.\""
+
+[[trait]]
+name = "stigma_rays"
+unit = "count"
+min = 14
+max = 20
+source = "https://floraseries.landcareresearch.co.nz/taxa/10e99758-0cc5-4c67-89db-59905a88642b"
+quote = "\"Stigma flat; rays 14-20.\""
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://www.rhs.org.uk/plants/11623/nymphaea-alba-h/details"
+quote = "\"Max Spread 1-1.5 metres\""
+
+[[trait]]
+name = "water_depth"
+unit = "m"
+min = 0.2
+max = 2.0
+source = "https://stories.rbge.org.uk/archives/9154"
+quote = "\"Preferring a depth of water between 200mm and 2 metres.\""

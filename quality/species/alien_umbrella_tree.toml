@@ -1,0 +1,109 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Velastrum"
+name = "Alien umbrella tree"
+biome = "fantasy"
+layer = "canopy"
+tree = true
+habitat = "Hot, wet flats with heavy afternoon rain and little wind at night. Even-aged stands in which the umbrellas nearly touch."
+spacing_m = [7.0, 11.0]
+
+[look]
+habit = "One thin straight mast threaded through 3 or 4 separate umbrellas, the biggest at the bottom and each next one about a quarter smaller, with a closed one pointing up at the top like a spear. Each umbrella is a single sheet of skin stretched between 8 to 10 curved ribs, its edge hanging in scallops from rib to rib. The upper ones are whole; the lowest is old, holed, and torn between the ribs. Below it hang the bare, folded ribs of dead ones against the mast. Young: one umbrella on a stick. Old: taller mast, still never more than four open."
+branching = "No branches. All ribs of an umbrella start at one collar on the mast, rise at 20 degrees above level, arch over and end 10 to 25 degrees below level. Ribs of one tier stand over the gaps of the tier below. Collars are 1.8 to 2.8 m apart."
+bark = "Mast: smooth, rubbery, pale bone (0.52, 0.47, 0.38) with a dark raised ring at each old collar, rings 0.4 to 0.8 m apart near the ground and wider apart higher up. Ribs: dark brown-red (0.10, 0.03, 0.025), oval in section, glossy."
+leaves = "One sheet per umbrella, 0.002 m thick, leathery. Upper side deep maroon-black (0.07, 0.015, 0.03) with a satin shine; underside dusty lilac-pink (0.40, 0.22, 0.33). Sun through the sheet is wine red (0.45, 0.04, 0.08) with a branching net of darker veins starting at the ribs. Free edge between two ribs is a smooth inward curve a fifth as deep as the gap is wide. The sheet sags slightly between the ribs."
+flowers_fruit = "From July to September a ring of 8 to 10 round straw-coloured seeds, 0.06 m wide, hangs on short threads from the collar of the lowest whole umbrella, one between each pair of ribs."
+seasons = "Evergreen. One new umbrella a year: in April the spear at the top swells and opens within three days, bright magenta-red (0.45, 0.05, 0.12) for a month, while the lowest one falls to rags. Over a day: spread flat from sunrise; tips drop in heavy rain so that water runs off the scallops; after sunset the ribs fold down to 50 degrees below level and the tree becomes a row of closed bells on a stick."
+logic = "In a place of short, violent rain and weak hazy light it pays to catch light with one big sheet, provided it can be folded. Dark maroon takes in light of nearly all colours. Folding at night keeps the sheet warm and saves it from storms, and pours the dew down the mast to the roots. A sheet cannot be mended, so the tree makes one a year on top and drops the worst at the bottom."
+glow = "Two rows of round dots, 0.02 to 0.04 m wide and 0.12 to 0.2 m apart, along the underside of each rib: violet-blue (0.30, 0.18, 1.0), 4 to 10 nits, from dusk to midnight. They light in order from the mast to the rib tips over 3 s, hold for 10 to 20 s, then fade together; tiers follow each other downward. The sheet beside the dots picks up a faint lilac spill. Nothing on the upper side glows; by day the dots are pale freckles."
+wind = "The sheets fill and slacken like sails, a wave running round the edge in 1 to 2 s. The mast bends in one long curve, period about 3 s, and the tiers tilt with it. In a strong wind the tree folds its umbrellas within 10 s."
+scale = "Five to eight times the height of a 1.8 m person; the lowest umbrella would shelter 20 people and hangs more than twice their height above the ground."
+recognise = [
+    "Three or four separate umbrellas on one thin straight mast, smaller towards the top, with clear air between.",
+    "Each canopy is one unbroken sheet on 8 to 10 ribs with a scalloped edge: no leaves, no twigs.",
+    "Maroon-black above, lilac-pink below, wine red with the sun behind.",
+    "A closed, upright spear on top and a torn old umbrella at the bottom.",
+]
+confused_with = "An umbrella thorn acacia or a stone pine: one flat crown of thousands of small leaves on forked limbs. A palm has separate fronds in one tuft. The shelf fungus tower has solid half-discs in a spiral."
+
+[build]
+closest = "none"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Sheets stretched between ribs, with sag, scallops, tears and light through them: Sylva builds leaves as many small parts, not one skin 8 m across. Folding is an animation of the whole tier, not wind. A glow map with timing."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 14.0
+source = "brief"
+quote = "Tall enough for three or four tiers with air between and room to walk under."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.0
+max = 9.0
+source = "brief"
+quote = "The lowest and largest umbrella, about two thirds of the height, so the mast stays the main line."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.28
+max = 0.5
+source = "brief"
+quote = "At chest height. Thin for the height: a mast, not a trunk."
+
+[[trait]]
+name = "tier_count"
+unit = "count"
+min = 3
+max = 4
+source = "brief"
+quote = "Open umbrellas. Two would look like a parasol, five like a fir."
+
+[[trait]]
+name = "tier_spacing"
+unit = "m"
+min = 1.8
+max = 2.8
+source = "brief"
+quote = "Collar to collar, so sky shows between the tiers from the ground."
+
+[[trait]]
+name = "tier_shrink"
+unit = "ratio"
+min = 0.7
+max = 0.8
+source = "brief"
+quote = "Width of each umbrella divided by the one below it."
+
+[[trait]]
+name = "rib_count"
+unit = "count"
+min = 8
+max = 10
+source = "brief"
+quote = "Per umbrella. Few enough for big clear panels between ribs."
+
+[[trait]]
+name = "lowest_tier_height"
+unit = "m"
+min = 3.8
+max = 6.0
+source = "brief"
+quote = "Collar of the lowest open umbrella: above head and spear height."
+
+[[trait]]
+name = "spear_length"
+unit = "m"
+min = 1.2
+max = 2.2
+source = "brief"
+quote = "The closed umbrella on top, long enough to be seen against the sky."

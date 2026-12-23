@@ -1,0 +1,187 @@
+species = "Populus nigra"
+genus = "Populus"
+name = "Black poplar"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "River floodplains and wet meadows; a light-demanding pioneer, usually as widely spaced or solitary trees. The wild Atlantic form is subsp. betulifolia."
+spacing_m = [10.0, 20.0]
+
+[look]
+habit = "A massive broad-crowned tree, not the narrow Lombardy column. Short thick trunk, very often leaning, carrying big burrs; a few huge limbs spread into a wide, domed, irregular crown. In the wild British form the lower limbs arch down, often nearly to the ground, and then turn up at the ends, while upper limbs rise irregularly. Young trees are narrower and more upright; old ones are lopsided and craggy, and pollards have a swollen head of many poles."
+branching = "Alternate. Main limbs heavy, leaving the trunk low at wide, irregular angles; lower ones sweep out and down, curving up at the tips. Fine twigs are knobbly from crowded short shoots, round, shiny orange-brown to yellowish, and tend to turn upward, giving a dense bristly winter outline. Shoots sprout from the trunk and burrs (epicormic growth)."
+bark = "Young: smooth, pale greenish-grey with dark diamond-shaped pits. Grown: grey-brown, breaking into ridges. Old: very thick, dark grey-brown to nearly black, with deep, coarse, interlacing ridges and furrows, and large rounded knotty burrs on the trunk."
+leaves = "Alternate, simple, diamond-shaped, triangular or ovate, 5 to 10 cm long and about as wide, with a drawn-out pointed tip and a wedge-shaped to straight base. Edge translucent with many small shallow rounded teeth; no glands at the base of the blade. Glossy bright green above, paler green (not white) below. Stalk long (3 to 7 cm), slender and flattened sideways, so leaves flutter. Young leaf stalks often reddish."
+flowers_fruit = "Male and female on separate trees, in hanging catkins before the leaves in early spring: male 3 to 5 cm with deep red anthers, female 10 to 15 cm, green, ripening to strings of capsules that shed white cottony seed in early summer."
+seasons = "March to April red male and green female catkins on bare twigs; April leaves open bronze-green; May to June cotton seed; summer glossy green; October to November yellow; winter bare, showing burred trunk, arching limbs and knobbly twigs."
+recognise = ["short, thick, often leaning trunk with deeply furrowed near-black bark and big burrs", "broad irregular domed crown of heavy limbs, the lower ones arching down then turning up", "small glossy diamond-shaped leaves with a long point, green on both sides, on long flat stalks", "knobbly orange-brown twigs that make a dense winter outline"]
+confused_with = "The Lombardy poplar (cultivar Italica) is a narrow column of upright branches from a fluted trunk. Hybrid black poplars have straighter trunks without burrs, ascending branches in a vase shape, and larger leaves."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower"]
+hard = "Burrs as real bulges on the trunk with sprouts from them; a leaning trunk; limbs that drop and then turn up; leaves hanging and fluttering on long flat stalks. No sourced crown width for the wild subspecies (the one given is Morton Arboretum's for the species) and trunk diameter figures lean to large old trees."
+
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Populus_nigra_Topola_czarna_2021-10-16_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Populus_nigra_Topola_czarna_2021-10-16_02.jpg/1280px-Populus_nigra_Topola_czarna_2021-10-16_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "5421f1bd183405f38fd15a04eaaa66ea0a33cd663c540162d27ea4a0d9f90126"
+width = 1280
+height = 960
+note = "Mature open-grown tree: a broad, domed, lumpy crown wider than a column, carried by a leaning dark trunk that forks into a few heavy limbs; lower limbs spread out level before turning up."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:PopulusNigra3.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/PopulusNigra3.jpg/1280px-PopulusNigra3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Christian Fischer"
+sha256 = "f43b1abd13cd56305d0ddc472911a0215d7c276915c1e4b4b040f59819ea318c"
+width = 1280
+height = 1843
+note = "Three old trees on the Elbe in early leaf: tall bare dark trunks, sinuous limbs and open irregular crowns made of separate clumps of fine twigs."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Populus_nigra_Dreieich.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/d/db/Populus_nigra_Dreieich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY 3.0"
+author = "GrieSoß"
+sha256 = "b51664a797b344d2fb0314ade3482099ab94e063d02948c7e168ccf302d68d7f"
+width = 1185
+height = 1741
+note = "Bare crown of a veteran: massive crooked limbs leaving the trunk at wide angles, bending down and up again, ending in short knobbly twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Populus_nigra_kz04.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Populus_nigra_kz04.jpg/1280px-Populus_nigra_kz04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "7f0f7599fe7b3565157e9083d507fc188c96b7aa0317d5edbf402032cb5864e7"
+width = 1280
+height = 1707
+note = "Old trunk swollen at the base and covered in knotty burrs, with dense leafy sprouts breaking straight from the bole."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Schwarzpappel_Rinde,_Populus_nigra.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Schwarzpappel_Rinde%2C_Populus_nigra.jpg/1280px-Schwarzpappel_Rinde%2C_Populus_nigra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "AndersenAnders"
+sha256 = "a0fc2bf74c8256ccfb180ee40bd6059969761bb1cd3d64a58cff3cecd743c373"
+width = 1280
+height = 1925
+note = "Old bark close up: very deep, coarse, twisting and interlacing ridges, dark grey-brown, almost black in the furrows."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Zwarte_populier_(Populus_nigra),_08-08-2025._(d.j.b.).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Zwarte_populier_%28Populus_nigra%29%2C_08-08-2025._%28d.j.b.%29.jpg/1280px-Zwarte_populier_%28Populus_nigra%29%2C_08-08-2025._%28d.j.b.%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dominicus Johannes Bergsma."
+sha256 = "a036a4913b151f7227e4331f4d911b90b83572f9b6bc297f8e3448ef58442d8e"
+width = 1280
+height = 800
+note = "Base of an old trunk: grey ridged bark, flaring buttress roots and moss low down."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/334887197"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/608248548/large.jpg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "08a7dbfe80836c23818010706f551e14752a5b9104cb94a011f91ae274b616f2"
+width = 1024
+height = 815
+note = "Upper side: triangular-diamond blade about as wide as long, long drawn-out tip, fine even rounded teeth, pale midrib and curving side veins, reddish stalk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/334887197"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/608248552/large.jpg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "f222b118e230d5dfb41df0f1d9076be24ccbcd82ab157ed9bae99119a95b8081"
+width = 1024
+height = 855
+note = "Underside: paler grey-green but not white, pale raised veins, translucent toothed margin, no glands where the stalk joins."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/43694469"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69304387/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "7e1622c61b5033fd6a0708db1e86f5890e29f12f71abf2aef540601259ac247e"
+width = 1024
+height = 683
+note = "Spring: unfolding leaves glossy bronze-red with toothed edges, on long slender stalks in a cluster from a short shoot."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 20
+max = 30
+source = "https://en.wikipedia.org/wiki/Populus_nigra"
+quote = "Black poplars are medium- to large-sized deciduous trees, reaching 20–30 m (66–98 ft), and rarely 40 m tall."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 15.2
+source = "https://mortonarb.org/plant-and-protect/trees-and-plants/black-poplar/"
+quote = "Black poplar is a larger tree, growing 70 to 90 feet tall and 30 to 50 feet wide. (converted from feet; for the species, not the wild subspecies)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.5
+max = 1.8
+source = "https://www.treesandshrubsonline.org/articles/populus/populus-nigra/"
+quote = "A tree 100 ft or more high, with a rugged trunk 5 or 6 ft in diameter, often forming large burrs on the surface (converted from feet; large trees. Wikipedia: \"Normally, their trunks achieve up to 1.5 m (4 ft 11 in) in diameter\")"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://www.ucc.ie/en/tree-explorers/trees/a-z/populusnigrasubspbetulifolia/"
+quote = "These leaves measure 5 to 10 cm long, with very slight, bluntly toothed edges, a glossy bright green upper surface, and a paler underside."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.06
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Populus_nigra"
+quote = "Their leaves are diamond-shaped to triangular, 5–8 cm (2.0–3.1 in) long and 6–8 cm (2.4–3.1 in) broad, and green on both surfaces."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://landscapeplants.oregonstate.edu/plants/populus-nigra"
+quote = "the petiole 3-7 cm long, slender, flattened"
+
+[[trait]]
+name = "male_catkin_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://landscapeplants.oregonstate.edu/plants/populus-nigra"
+quote = "Male catkins are 3-5 cm long, anthers deep red."
+
+[[trait]]
+name = "female_catkin_length"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://landscapeplants.oregonstate.edu/plants/populus-nigra"
+quote = "Female catkins 10-15 cm long, 2 green stigmas per flower."

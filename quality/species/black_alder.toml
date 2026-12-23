@@ -1,0 +1,205 @@
+species = "Alnus glutinosa"
+genus = "Alnus"
+name = "Black alder"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Wet ground with moving or high water: river and stream banks, lake shores, fens and swamp woods (alder carr), often in pure even stands."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "Open-grown: one straight dark trunk kept nearly to the top, a narrow conical crown when young, later an upright egg-shaped to oblong crown, rounded on top, clearly taller than wide, dense, with foliage starting low over the clear stem (a few metres). In alder carr: many thin, straight or slightly leaning poles, bare for most of their height with small high crowns. Waterside and coppiced trees are often several-stemmed from one base, stems curving out over the water and branches dipping to it. Old trees have a more open, arched crown with crooked limbs."
+branching = "Alternate. A persistent central leader with many slender side branches leaving at wide angles (roughly 60 to 90 degrees), level or slightly rising, tips turned up; old limbs become knotty and zigzag. Shoots are smooth, sticky when young, greenish to purplish brown with orange lenticels; buds stalked, blunt, purplish. Lower shaded branches die and drop."
+bark = "Sapling: smooth, shiny greenish brown to grey with many short horizontal lenticels. Grown: dark grey-brown to nearly black in shade, broken into small squarish or polygonal flat plates by shallow to deep cracks. Old: rugged, thick dark plates and fissures. Trunk often carries lichen and moss at the foot, and reddish roots show at the water edge."
+leaves = "Simple, alternate, stalked. Outline round to broadly obovate, widest above the middle, with a wedge-shaped base and a blunt, flat or NOTCHED tip (never a drawn-out point). Edge wavy, shallowly lobed and finely double-toothed. 6 to 8 pairs of straight parallel side veins, sunken above, ending at the edge. Upper side dark glossy green, smooth and somewhat sticky when young; underside paler with small tufts of rusty hair in the vein angles. Leaves spread fairly flat along the shoots in loose sprays."
+flowers_fruit = "Male catkins in drooping clusters of 2 to 5, purplish red and closed from autumn, lengthening to yellowish tassels before the leaves. Female catkins tiny, upright, red-purple. Fruit is a woody egg-shaped 'cone' on a stalk, green in summer, then dark brown to black, in clusters that stay on the bare tree all winter and into the next year."
+seasons = "Feb-Apr: bare crown hung with yellow-red male catkins and last year's black cones. Apr-May: sticky leaves open. May-Sep: dense dark green, green cones. Oct-Nov: leaves stay green late and fall green or brown, no autumn colour. Dec-Jan: bare dark tree, purplish from buds and closed catkins, black cones."
+recognise = ["round leaf with a notched or blunt tip and straight parallel veins", "clusters of small black woody cones on the twigs all year", "dark, cracked bark on a straight trunk kept high into a narrow-oval crown", "stays dark green into late autumn, no yellow colour", "stands at the water's edge, often several stems from one foot"]
+confused_with = "Grey alder (Alnus incana) has pointed leaves, grey downy undersides and smooth pale grey bark; hazel has a heart-shaped base and a soft hairy pointed leaf and no cones; aspen or beech crowns lack the woody cones."
+
+[build]
+closest = "silver_birch"
+parts = ["trunk", "leaf", "flower", "cone", "root"]
+hard = "The notched tip and straight secondary veins of a near-round leaf; dark small-plate bark (not birch, not oak ridges); clusters of tiny black cones and dangling catkins that must read in winter; the multi-stem waterside form leaning over water; a central leader kept in an otherwise broadleaf crown. No published crown-base height or leaves-per-shoot figure was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Alnus_glutinosa_Z%C4%85bki.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Alnus_glutinosa_Z%C4%85bki.JPG/1280px-Alnus_glutinosa_Z%C4%85bki.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Crusier"
+sha256 = "a9cbf6be331523c75aaf651f1ad8806a001c70e2d3480c86484cc75032e92695"
+width = 1280
+height = 1871
+note = "Open-grown street tree, full outline: single straight trunk, upright oblong-oval crown rounded at the top, much taller than wide, very dense dark foliage in clumps, lowest branches about a fifth of the way up."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Common_Alder_(Alnus_glutinosa)_-_Oslo,_Norway_2020-08-04_(01).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Common_Alder_%28Alnus_glutinosa%29_-_Oslo%2C_Norway_2020-08-04_%2801%29.jpg/1280px-Common_Alder_%28Alnus_glutinosa%29_-_Oslo%2C_Norway_2020-08-04_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Ryan Hodnett"
+sha256 = "c1e175986ebdf3799834f00430b1ffe86a039663298395d1db7ad9155b67e702"
+width = 1280
+height = 1600
+note = "Young waterside tree: broad cone of branches from just above the water, leaves held well out on level to drooping outer shoots."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:(ms)_Alnus_glutinosa_12.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%28ms%29_Alnus_glutinosa_12.jpg/1280px-%28ms%29_Alnus_glutinosa_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Hladac"
+sha256 = "8daeccd987fce8ce0b0252ae1472f76691c73dd4cf2873971f4e4956370d1dc2"
+width = 1280
+height = 1024
+note = "Alder carr in early spring: many close, straight to slightly leaning dark poles, bare for most of their height, small swellings and stilted roots at the feet."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:(ms)_Alnus_glutinosa_2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/%28ms%29_Alnus_glutinosa_2.jpg/1280px-%28ms%29_Alnus_glutinosa_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Hladac"
+sha256 = "c567051f526c7d98302256f74bdab25716fa3d2eeb1df5dfb5db70eba58e7521"
+width = 1280
+height = 1024
+note = "Upper side: nearly round leaves, glossy dark green, wedge base, blunt to notched tip, strong straight parallel veins pressed into the surface, fine irregular teeth."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Common_Alder_(Alnus_glutinosa)_-_Oslo,_Norway_2020-08-04_(02).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Common_Alder_%28Alnus_glutinosa%29_-_Oslo%2C_Norway_2020-08-04_%2802%29.jpg/1280px-Common_Alder_%28Alnus_glutinosa%29_-_Oslo%2C_Norway_2020-08-04_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Ryan Hodnett"
+sha256 = "de6a6d6212ff01f2db348dd15c4b63797cbc09544d3f0e3eeaa118862adce713"
+width = 1280
+height = 1600
+note = "A branch end against the sky: leaves alternate, spaced along thin shoots in flat open sprays, round with notched tips, petioles clearly visible."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Alnus_glutinosa_sl17.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Alnus_glutinosa_sl17.jpg/1280px-Alnus_glutinosa_sl17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "b4266b9a2332ff1cbbacd4aa6d5a7b12f9eb048174b816497581489a5b7ecb65"
+width = 1280
+height = 1707
+note = "Several stems from one base: grey-brown bark cut into short flat flaky plates, moss and pale lichen."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Schwarz-Erle_Alnus_glutinosa_3982.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Schwarz-Erle_Alnus_glutinosa_3982.jpg/1280px-Schwarz-Erle_Alnus_glutinosa_3982.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "NobbiP"
+sha256 = "0dec13a2b9fde24671bf812e9655c72179d24aeeef9dd77e94bb2ddaae0172de"
+width = 1280
+height = 853
+note = "Old trunk close up: dark grey-brown thick blocks separated by deep vertical furrows with cross cracks."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Alnus_glutinosa_sl15.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Alnus_glutinosa_sl15.jpg/1280px-Alnus_glutinosa_sl15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "414ef0d6d0d664135f84c72f32c27133e6c820b7b238dea91066f159c4f8b0a8"
+width = 1280
+height = 1707
+note = "Younger sunlit trunk: thin squarish scales with lifting edges, orange-brown where lit, green algae."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Alder_(Alnus_glutinosa)_Cones_and_Catkins_-_geograph.org.uk_-_7729216.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/8/8f/Alder_%28Alnus_glutinosa%29_Cones_and_Catkins_-_geograph.org.uk_-_7729216.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 2.0"
+author = "Anne Burgess"
+sha256 = "9ed92e5e4cab51eaefe6e551d3a554353b2df319b729ed9c8d381c0973b5682a"
+width = 1024
+height = 731
+note = "Late winter: hanging yellow-green male catkins in bunches together with many dark woody cones on grey twigs, no leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Alder_(Alnus_glutinosa)_-_geograph.org.uk_-_530113.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/4/4d/Alder_%28Alnus_glutinosa%29_-_geograph.org.uk_-_530113.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 2.0"
+author = "Anne Burgess"
+sha256 = "b57af14afb611631efd51fd7e6c9ebc491b22468e58b10b05b7e011042d7df4f"
+width = 640
+height = 537
+note = "Green summer cones, egg-shaped, each on its own stalk in a branched cluster."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 30.0
+source = "https://en.wikipedia.org/wiki/Alnus_glutinosa"
+quote = "\"grows under favourable circumstances to a height of 20 to 30 metres (66 to 98 feet)\" (max) [min from https://plants.ces.ncsu.edu/plants/alnus-glutinosa/: \"This tree will grow 40-60 feet tall and 20-40 feet wide\", 40 ft converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/alnus-glutinosa/"
+quote = "This tree will grow 40-60 feet tall and 20-40 feet wide with strong branches. (converted from feet)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.9
+source = "https://research.fs.usda.gov/silvics/european-alder"
+quote = "\"at age 14 the trees averaged 12.3 m (40.4 ft) tall and 20.1 cm (7.9 in) in d.b.h.\" (min) and \"may survive for 120 years on the best sites, growing to be at least I in (3 ft) in diameter\" (max; the page prints 'I in (3 ft)', a scanning error for 1 m; 3 ft = 0.9 m used)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.11
+source = "https://www.treesandshrubsonline.org/articles/alnus/alnus-glutinosa/"
+quote = "Leaves obovate, elliptic, suborbicular or broadly ovate, 4–11 × 3.5–11 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.035
+max = 0.11
+source = "https://www.treesandshrubsonline.org/articles/alnus/alnus-glutinosa/"
+quote = "Leaves obovate, elliptic, suborbicular or broadly ovate, 4–11 × 3.5–11 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/alnus/alnus-glutinosa/"
+quote = "Petiole 20–50 mm, thin"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 6
+max = 8
+source = "https://extension.usu.edu/treebrowser/catalog/alder-european-common.php"
+quote = "\"veins in 6-8 pairs\" [TSO gives \"7–8 veins either side of midrib\"]"
+
+[[trait]]
+name = "male_catkin_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Alnus_glutinosa"
+quote = "the slender cylindrical male catkins are pendulous, reddish in colour and 5 to 10 cm (2 to 4 in) long"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.008
+max = 0.017
+source = "https://extension.usu.edu/treebrowser/catalog/alder-european-common.php"
+quote = "Fruit a winged nutlet inside a 1/3\" to 2/3\" egg-shaped cone (strobile) on a 1/2\" to 1\" long slender stalk (converted from inches)"

@@ -1,0 +1,189 @@
+species = "Malus domestica"
+genus = "Malus"
+name = "Apple tree"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Orchards, gardens and old farmsteads on deep well-drained soil in full sun; here a full-sized (standard) tree on a seedling rootstock."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "A short, single, often crooked trunk that divides low into a few heavy spreading limbs, carrying a broad, rounded crown about as wide as the tree is tall, with an irregular outline and lower branches coming down toward head height. Old trees are gnarled, leaning, with hollows, dead stubs and clusters of upright water shoots."
+branching = "Scaffold limbs leave the trunk low and at wide angles, then bend and twist; side branches spread horizontally or droop under fruit, with straight vertical suckers rising from the tops of limbs. Twigs are moderately thick, brown to grey, young growth grey-hairy, and studded with many short knobbly spurs that carry the leaf rosettes, flowers and fruit."
+bark = "Young: smooth grey-brown with horizontal lenticels. Older: grey to brown, broken into thin irregular scales that lift and flake, leaving patchy colour; often with lichen and moss, knots and burrs."
+leaves = "Simple, alternate, oval to elliptic with a short point and rounded base, edge finely and bluntly toothed; dull mid to dark green above, paler and downy beneath, veins raised below, hairy stalk. On spurs they sit in rosettes; on long shoots singly along the stem."
+flowers_fruit = "Mid spring, with the young leaves: clusters of 4 to 6 flowers on spurs, the central one opening first; 5 rounded petals, white flushed pink, deeper pink in bud, many yellow stamens. Fruit a round, firm apple with a dimple at stalk and calyx end, the dried sepals persisting; green ripening to yellow or red, often two-toned, hanging on short stalks singly or in small groups."
+seasons = "Nov-Mar bare, knobbly spurred crown; Apr bud burst with silvery-green leaves; late Apr-May blossom; Jun young fruit, some dropping; Jul-Aug dense green; Sep-Oct ripe fruit, windfalls beneath; Oct-Nov leaves turn dull yellow-brown and fall."
+recognise = ["Short trunk and low, wide, rounded crown", "Round apples hanging from short spurs", "Pink buds opening to white five-petalled flowers in spring", "Crooked spurred branches with upright shoots on top"]
+confused_with = "Pear grows taller and more upright with glossy leaves, pure white flowers and pear-shaped fruit; crab apple has fruit only a few centimetres across; a flowering cherry has glossy banded bark, long-stalked hanging flowers with notched petals and no apples."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Needs short fruiting spurs with leaf rosettes, which are what make a bare apple tree read as apple; heavy low crooked limbs and water shoots; blossom and fruit as season states, with fruit weighing branches down. Orchard form depends on pruning (open centre), which a growth model will not give by itself. No usual trunk diameter for a full-sized orchard tree was found on an opened page."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2024-10-14_11_06_20_Old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township,_Mercer_County,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2024-10-14_11_06_20_Old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-2024-10-14_11_06_20_Old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "e6d55cad614a034df134add89280638f0d60c9880ec69b8fc5aa42c18e7d7fd4"
+width = 1280
+height = 960
+note = "Old full-sized orchard tree: a short thick grey trunk with a hollow, dividing at about head height into several crooked near-level limbs with knotted ends, and a wide open crown much broader than the trunk is tall."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2024-10-14_11_24_01_Old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township,_Mercer_County,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/2024-10-14_11_24_01_Old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-2024-10-14_11_24_01_Old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "b01a5f88bbe9bded55e035227f5be6b39c2b51e631c837fcebf54c7ef808334c"
+width = 1280
+height = 960
+note = "Second old orchard tree: stout short trunk, two main limbs spreading wide and low, thick knobbly branch ends carrying tufts of upright shoots, sparse autumn leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:2024-10-14_11_24_12_Bark_on_an_old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township,_Mercer_County,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/2024-10-14_11_24_12_Bark_on_an_old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-2024-10-14_11_24_12_Bark_on_an_old_apple_tree_at_Terhune_Orchards_in_Lawrence_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "343adb81e3d7e6498348c5f4b9cf19be250f97afe9b4556a102db048bda158a0"
+width = 1280
+height = 1707
+note = "Old bark close up: pale grey to tan thin irregular flakes and ridges, peeling in small plates, with dark moss patches."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Apple_tree_trunk_with_lichen_in_Nuthurst,_West_Sussex,_England.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Apple_tree_trunk_with_lichen_in_Nuthurst%2C_West_Sussex%2C_England.jpg/1280px-Apple_tree_trunk_with_lichen_in_Nuthurst%2C_West_Sussex%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Acabashi"
+sha256 = "b6d2e873da611212333720d9a69bbe6b0c5fdb4b7991c8e4b70c3104af4648c3"
+width = 1280
+height = 1920
+note = "Younger trunk and forks: grey-brown fairly smooth bark with pale lichen spots, moss, pruning stubs, and many thin bare shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/219945525"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/389356724/original.jpeg"
+license = "CC0"
+author = "Robert H. Wardell"
+sha256 = "cd7a097b7730e33ab1b1aa33ea6af60fcf2db877f10dea7d6003929581c398f2"
+width = 1368
+height = 2048
+note = "Single leaf held on a shoot: oval, short pointed tip, finely toothed edge, dull dark green with sunken veins; knobbly spurs on the twig."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/43766773"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69415598/original.jpg"
+license = "CC0"
+author = "Alan Weakley"
+sha256 = "d814983080fb33ba5847157ea34e9e84f48c7877d008638309d8b371798a8a9d"
+width = 1536
+height = 2048
+note = "Spur rosette seen from above: several elliptic toothed leaves spreading from one point on short hairy stalks."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/44619411"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70739381/original.jpeg"
+license = "CC0"
+author = "Alex Heyman"
+sha256 = "eb9120f6ff64024612df4b8f5778048e53955c86c273392c824c52f0a3e7d0a3"
+width = 1536
+height = 2048
+note = "Branch ends in bloom: stiff upright and slanting shoots from a tangle of crooked wood, blossom clusters along them on spurs."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/273510153"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/491893218/original.jpg"
+license = "CC BY 4.0"
+author = "Alexander Dubynin"
+sha256 = "7b3ae7bda6db2c57e572e4cddd8c7f7600b710d705092159a6b96a01beacf617"
+width = 2048
+height = 2048
+note = "Inside a flowering crown: dark crooked limbs, pink buds and white flowers with fresh leaves, many short spurs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/273510153"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/491893168/original.jpg"
+license = "CC BY 4.0"
+author = "Alexander Dubynin"
+sha256 = "75741b65005a3fbdab46ff9e4cea0417536243c27192a74d925aca9d09517e51"
+width = 2048
+height = 2048
+note = "Flower cluster: five broad rounded petals, white with pink on the backs, deep pink buds, a tuft of yellow stamens."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/184337889"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/321757278/original.jpeg"
+license = "CC BY 4.0"
+author = "Barbara Banfield"
+sha256 = "6b5e0fb916f1f9975506d16540e5bdd46d573a53c5838824b82c57aa3fd987b1"
+width = 1536
+height = 2048
+note = "Two green apples hanging close to the twig on short stalks among small oval leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7.3
+max = 9.1
+source = "https://apples.extension.org/understanding-apple-tree-size-dwarf-semi-dwarf-and-standard/"
+quote = "\"If trees on seedling rootstocks are not pruned to limit tree size, the trees will reach a height of about 30 feet\" and \"With good pruning, standard size trees ... will attain a height of about 24 feet.\" (converted from feet; min pruned, max unpruned)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/malus-domestica/"
+quote = "\"Width: 15 ft. 0 in. - 30 ft. 0 in.\" [Also https://apples.extension.org/understanding-apple-tree-size-dwarf-semi-dwarf-and-standard/: \"crown diameter of about 30 feet\" for unpruned standard trees] (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://gobotany.nativeplanttrust.org/species/malus/pumila/"
+quote = "\"Leaf blade length 50–90 mm\" (page is for Malus pumila, the name it uses for the cultivated apple) [Also https://plants.ces.ncsu.edu/plants/malus-domestica/: \"Leaf Length: 3-6 inches\"; used Go Botany, which matches https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=59 \"1 1/2 to 3 inches\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.035
+max = 0.06
+source = "https://gobotany.nativeplanttrust.org/species/malus/pumila/"
+quote = "\"Leaf blade width 35–60 mm\""
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://plants.ces.ncsu.edu/plants/malus-domestica/"
+quote = "\"The 1 to 1 1⁄2 in. flowers are white with a pink tinge that gradually fades, five-petaled\" (converted from inches)"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 4
+max = 6
+source = "https://plants.ces.ncsu.edu/plants/malus-domestica/"
+quote = "\"with an inflorescence consisting of a cyme with 4–6 flowers\""
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.06
+max = 0.12
+source = "https://inspection.canada.ca/plant-varieties/plants-with-novel-traits/applicants/directive-94-08/biology-documents/malus-domestica/eng/1404417088821/1404417158789"
+quote = "\"fruit which are significantly larger (6-12 cm in diameter)\""

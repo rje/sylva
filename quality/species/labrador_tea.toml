@@ -1,0 +1,145 @@
+species = "Rhododendron groenlandicum"
+genus = "Rhododendron"
+name = "Bog Labrador tea"
+biome = "boreal"
+layer = "shrub"
+tree = false
+habitat = "Bogs, muskeg and wet coniferous forest on acid peat."
+spacing_m = [0.4, 1.2]
+
+[look]
+habit = "Low evergreen shrub with a few to many upright or leaning stems, rounded and rather open, often forming thickets in sphagnum. Older plants are leggy with bare lower stems and leaves kept only near the tips."
+branching = "Upright stems forking at narrow angles, often in a ring just below last year's flower head; young twigs densely covered in rusty hairs that turn grey in the second year."
+bark = "Grey and fairly smooth on old wood; young shoots rusty-woolly."
+leaves = "Narrow oblong, 2.5 to 5.5 cm long and 6 to 17 mm wide, leathery, on a short stalk, alternate and crowded toward the shoot tips, often drooping. Edges strongly rolled under. Upper side dark green, rough and wrinkled with a sunken midrib; underside thickly woolly, white in the first year and rusty orange-brown later."
+flowers_fruit = "Rounded, spidery clusters of 10 to 40 white flowers at the shoot tips, each about 8 to 15 mm across with 5 separate spreading oval petals and 5 to 10 long white stamens sticking out. Next year's cluster sits in a large scaly terminal bud. Fruit a hairy oblong capsule about 6 mm long, hanging in clusters and persisting."
+seasons = "Evergreen. Flowers May to June; new pale leaves follow; capsules brown from late summer; in winter older leaves turn bronze-brown and hang."
+recognise = ["Rusty orange wool under the leaves", "Leaf edges rolled tightly under", "Round white flower heads with long protruding stamens", "Narrow dark wrinkled evergreen leaves on a low bog shrub"]
+confused_with = "Bog rosemary and bog laurel have hairless whitish undersides and pink flowers; garden rhododendrons have far larger leaves and funnel flowers."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Rolled leaf margins and a coloured woolly underside that differs from the top: needs two-sided leaf material with age colour. Flower stamens are very fine."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/402071217"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/738064686/large.jpg"
+license = "CC0 1.0"
+author = "Jack Gelinas"
+sha256 = "32413172b59f79bdf7fac6bb4ebe72d5502d5603e2be14870e4dc70c2294648f"
+width = 768
+height = 1024
+note = "Wild thicket seen from above: many stems each ending in a flat rosette-like whorl of narrow dark leaves, open enough to show twigs and moss below."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Rhododendron_groenlandicum_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Rhododendron_groenlandicum_kz01.jpg/1280px-Rhododendron_groenlandicum_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "0fbbd964491204c9dc92a23b82b525074d6d6dfdb5d1726b2232b8a157df7fed"
+width = 1280
+height = 1707
+note = "Low garden plant in full flower against rock: rounded white flower balls cover the whole top, wider than the plant is tall."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/10220502"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/14124095/large.jpg"
+license = "CC BY-SA 4.0"
+author = "CatherineK"
+sha256 = "3a08c95c34fac3c11d3b70489e8ade8d2e9e90281c9a1f3385bf48875d85a329"
+width = 1024
+height = 768
+note = "Leaves close up: narrow oblong, dark, wrinkled, edges rolled well under, rusty wool at midribs and tips, held out flat or drooping around the stem."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Rhododendron_groenlandicum_2_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Rhododendron_groenlandicum_2_RF.jpg/1280px-Rhododendron_groenlandicum_2_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "1ece6023f87ac8890a40f48d1d06a17f0aa874ded1c095408aebd9e5c8edb33c"
+width = 1280
+height = 1707
+note = "A single domed head of dozens of small white flowers with protruding stamens above a whorl of leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/361910568"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/660522619/large.jpg"
+license = "CC0 1.0"
+author = "Alex Pinch"
+sha256 = "df225f236fce4a5993766c5f6c83a26dce76ab78dbeeeaab3488de72e18207fd"
+width = 768
+height = 1024
+note = "Individual flowers: 5 separate white oval petals, long stamens, green ovary, on long stalks; scaly orange bud and old brown capsules behind."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/287782785"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/517479454/large.jpg"
+license = "CC0 1.0"
+author = "North Ross"
+sha256 = "5c9057feceec0b9f14162db39ed897ac23459f301c63efa838a06705c0459365"
+width = 810
+height = 1024
+note = "Shoot tip after flowering: long curved pale stalks with young capsules, a new hairy shoot rising beside the head."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://www.minnesotawildflowers.info/shrub/labrador-tea"
+quote = "Plant height:1 to 3 feet (converted from feet) [Also Oregon State: \"3 ft tall, with upright or prostrate branches\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.057
+source = "https://www.minnesotawildflowers.info/shrub/labrador-tea"
+quote = "1 to 2¼ inches long, ¼ to 2/3 inch wide, on a short stalk [converted from inches; Oregon State gives 2.5-5 cm]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.017
+source = "https://www.minnesotawildflowers.info/shrub/labrador-tea"
+quote = "1 to 2¼ inches long, ¼ to 2/3 inch wide [converted; min 5 mm is Oregon State \"only 5-12 mm wide\"]"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 10
+max = 40
+source = "https://www.minnesotawildflowers.info/shrub/labrador-tea"
+quote = "Spidery rounded cluster of 10 to 40 flowers on slender stalks at the end of branching stems."
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.0085
+max = 0.015
+source = "https://www.minnesotawildflowers.info/shrub/labrador-tea"
+quote = "Flowers are white, about 1/3 inch across with 5 oval petals and 5 to 10 long white stamens [Also Oregon State: \"each is about 15 mm across, with 5 petals\"]"
+
+[[trait]]
+name = "petal_count"
+unit = "count"
+min = 4.9
+max = 5.1
+source = "https://www.minnesotawildflowers.info/shrub/labrador-tea"
+quote = "about 1/3 inch across with 5 oval petals [Note: exactly 5]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.005
+max = 0.007
+source = "https://landscapeplants.oregonstate.edu/plants/rhododendron-groenlandicum"
+quote = "Fruit is a hairy, oblong capsule 6 mm long. [Note: range is about 6 mm]"

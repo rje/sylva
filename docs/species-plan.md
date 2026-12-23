@@ -1,0 +1,17 @@
+# Species plan
+
+Every plant Sylva should make, by cell of the breadth table in `GOAL.md`. **Bold**: wanted for 1.0 (60 species). The rest is version 2.
+*Italic*: a recipe exists already. Definitions of the others are in `quality/species/<id>.toml`; a definition is measurements, photos and what makes the plant
+recognisable, not a recipe. Nothing here counts as done until it passes the gates.
+
+| Biome | Canopy | Understory and shrubs | Ground, vines, water |
+|---|---|---|---|
+| Temperate broadleaf | *english_oak*, *silver_birch*, **european_beech**, common_ash, sycamore_maple, small_leaved_linden, wych_elm, sweet_chestnut, european_hornbeam, wild_cherry | *japanese_maple*, **common_hazel**, **common_hawthorn**, european_holly, black_elder, blackthorn, european_spindle, guelder_rose | *english_ivy*, *bracken_fern*, *sword_fern*, *forest_moss_cushion*, *amanita_mushroom*, *chanterelle_cluster*, common_bluebell, stinging_nettle, bramble, wild_garlic, wood_anemone, foxglove, primrose, honeysuckle |
+| Boreal and alpine | *norway_spruce*, *scots_pine*, **silver_fir**, european_larch, quaking_aspen, mountain_pine, swiss_stone_pine, douglas_fir, western_red_cedar | *rhododendron*, **common_juniper**, **bilberry**, dwarf_birch, heather, labrador_tea, lingonberry | **reindeer_lichen**, **sphagnum_moss**, moss_campion, edelweiss, fireweed, cotton_grass, crowberry |
+| Mediterranean and dry | *olive_tree*, *italian_cypress*, *date_palm*, *fan_palm*, **stone_pine**, umbrella_thorn, cork_oak, blue_gum, baobab, joshua_tree, dragon_tree, carob_tree | *lavender*, *sagebrush*, **rosemary**, spanish_broom, oleander, gum_rockrose, common_myrtle, mastic_shrub | *saguaro_cactus*, *agave*, *echeveria_rosette*, **prickly_pear**, aloe_vera, feather_grass, golden_barrel_cactus, ocotillo, tree_euphorbia |
+| Tropical | *coconut_palm*, *giant_bamboo*, **banyan_fig**, **banana_plant**, kapok_tree, mango_tree, red_mangrove, breadfruit, travellers_palm, rain_tree | *tree_fern*, **monstera**, lobster_claw_heliconia, torch_ginger, tree_philodendron, garden_croton, arabica_coffee, bird_of_paradise | **moth_orchid**, **tank_bromeliad**, monkey_ladder_liana, staghorn_fern, taro, golden_pothos, maidenhair_fern |
+| Wetland, river and coast | *weeping_willow*, **black_alder**, **bald_cypress**, black_poplar, white_willow, river_birch | **grey_willow**, **red_osier_dogwood**, buttonbush, bog_myrtle, sea_buckthorn | **common_reed**, broadleaf_cattail, **white_water_lily**, marram_grass, giant_kelp, yellow_iris, soft_rush, water_hyacinth, sacred_lotus |
+| Grassland, farm and garden | **apple_tree**, **yoshino_cherry**, london_plane, common_walnut, sweet_orange, ginkgo, southern_magnolia, jacaranda | *boxwood_hedge*, *wisteria_vine*, **dog_rose**, bigleaf_hydrangea, common_lilac, japanese_camellia, forsythia, garden_privet | *meadow_grass*, *pampas_grass*, *sunflower*, *wheat_clump*, maize, common_poppy, asian_rice, oxeye_daisy, common_dandelion, white_clover, cabbage, tomato_plant, pumpkin_vine, creeping_thistle, broadleaf_plantain, cornflower |
+| Fantasy and stylized | **world_tree**, **twisted_hollow_tree**, crystal_tree, alien_umbrella_tree, ember_tree | **lantern_bush**, glass_thornbush, spore_shrub, tendril_shrub | **giant_glowcap**, shelf_fungus_tower, alien_carpet, star_moss, singing_reeds |
+
+*fallen_log*, *weathered_snag* and *forest_floor_debris* are parts for level building and do not count as species.

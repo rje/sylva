@@ -1,0 +1,118 @@
+species = "Vaccinium myrtillus"
+genus = "Vaccinium"
+name = "Bilberry"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Acid, well-drained soil in pine, spruce, birch and oak woods, on moors and heaths, forming wide patches; best in part shade."
+spacing_m = [0.05, 0.25]
+
+[look]
+habit = "A low deciduous dwarf shrub that spreads by underground rhizomes into dense carpets of many upright, freely branched green stems, broom-like and twiggy. 15 to 35 cm on open ground, up to about 60 cm in woodland; grazed or windswept moorland plants are clipped low. Each stem is small and separate; the patch, not the single stem, reads as the plant."
+branching = "Erect stems branch freely and alternately at narrow to moderate angles, often zigzagging slightly. All young and middle-aged twigs are bright green and sharply angled (three edges or narrow wings), hairless, and stay green for several years; only the base of old stems turns brown and woody. Twigs about 1 to 2 mm thick in appearance; stems live up to about 15 years."
+bark = "none worth modelling: stems green and smooth with ridges; the oldest bases thin grey-brown, slightly shredding."
+leaves = "Alternate, on very short stalks, ovate to elliptic with a pointed tip, 1 to 3 cm long and 0.6 to 1.8 cm wide, finely and evenly toothed all round, thin, flat, hairless, fresh bright green above, paler beneath with a midrib and a few curving side veins visible."
+flowers_fruit = "Flowers single (rarely two) in the leaf axils, nodding on short stalks: a nearly globular urn 4 to 6 mm, mouth down with tiny rolled-back lobes, pale green flushed pink to reddish; April to June. Berries single, round, 6 to 10 mm, blue-black with a grey-blue bloom and a flat round scar at the tip; July to September."
+seasons = "Deciduous. April to May bright pale green new leaves with the pink flowers; June to August full green, berries ripen July to August; September to October leaves turn yellow, red or purplish and fall; November to March a brush of bare bright green angled stems."
+recognise = ["Bright green, sharply angled twigs, visible all winter", "Small thin oval leaves with fine teeth, alternate", "Single blue-black berries with a grey bloom in the leaf axils", "Carpet of many knee-high or lower upright twiggy stems"]
+confused_with = "Cowberry (Vaccinium vitis-idaea: evergreen, thick glossy untoothed leaves, red berries in clusters); bog bilberry (V. uliginosum: brown round stems, blue-green untoothed leaves); a small blueberry bush (taller, berries in clusters)."
+
+[build]
+closest = "boxwood_hedge"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The green, three-angled stems carry much of the look and are all of it in winter; round brown twigs would read as another plant. It is a spreading patch of many small stems, so it needs rhizome-style clumping and cheap ground-cover LODs. No recipe is really close: the boxwood hedge has small leaves on dense twigs, but it is evergreen and clipped. No published stem diameter was found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/311887284"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/563057987/large.jpg"
+license = "CC BY 4.0"
+author = "Linda Lötjönen"
+sha256 = "a8f3cd92cc54daa284f50073c6b8d15b71674741dda3be046fdd5a5cf633201a"
+width = 768
+height = 1024
+note = "A fruiting plant in a northern pine wood in autumn: several slender upright green stems from the moss, branching into thin twigs, leaves turned crimson and pink, single dusty blue berries hung along the stems, more plants making a continuous patch behind."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/332164781"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/602751233/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell"
+sha256 = "a09c6196981284fccd829aa86ef26b0e0835868cf16e4a445bd29da888e04ad9"
+width = 1024
+height = 768
+note = "A leafless plant in winter: a dense broom of straight, erect, bright green angled twigs fanning from a low base, older parts brown."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/168048452"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/291198285/large.jpeg"
+license = "CC BY 4.0"
+author = "Filipi Miranda Soares"
+sha256 = "5467c58ff66105ea6df7e34a4f0a87f9f08a11285e3b4260c54cdd48d2f5fe3d"
+width = 768
+height = 1024
+note = "Summer foliage from above: thin fresh green ovate leaves with fine even teeth and a few curved veins, set alternately on green stems, with single blue berries in the axils."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/316991722"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572839349/large.jpg"
+license = "CC BY 4.0"
+author = "Thomas Gyselinck"
+sha256 = "4a14eaef42c96d6cf07fb46653c16b71683313244b853a54bd23d6e2a1cf5164"
+width = 1024
+height = 602
+note = "Stem close up (left panel; the other panels are a hybrid and cowberry): sharp ridges or narrow wings along a smooth green stem, a small bud at the leaf base."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Vaccinium_myrtillus_2_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Vaccinium_myrtillus_2_RF.jpg/1280px-Vaccinium_myrtillus_2_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "42b1ecdd92634ca23c6c5a77f1d7cabd0f61dbfb26835035f8c24629366c0a44"
+width = 1280
+height = 1422
+note = "Spring shoot: young leaves lit from behind, yellow-green with red toothed edges and a netted vein pattern, and two nodding round red urn-shaped flowers on short stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.6
+source = "https://pladias.cz/en/taxon/data/Vaccinium%20myrtillus"
+quote = "Height [m]: 0.15–0.6 [Also https://treatment.plazi.org/GgServer/xml/03C287E6FFAE5539E9C56927F8121E49 (Flora Europaea): \"Stems 15-35(-60) cm\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://treatment.plazi.org/GgServer/xml/03C287E6FFAE5539E9C56927F8121E49"
+quote = "Leaves 10-30 x 6-18 mm, ovate, acute, serrulate, glabrous, bright green, flat. [Also https://laji.fi/en/taxon/MX.38622: \"The lamina is 8–25 mm long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.006
+max = 0.018
+source = "https://treatment.plazi.org/GgServer/xml/03C287E6FFAE5539E9C56927F8121E49"
+quote = "Leaves 10-30 x 6-18 mm"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.004
+max = 0.006
+source = "https://treatment.plazi.org/GgServer/xml/03C287E6FFAE5539E9C56927F8121E49"
+quote = "Corolla 4-6 mm, depressed-globose, pale green tinged with pink; lobes short, revolute."
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://treatment.plazi.org/GgServer/xml/03C287E6FFAE5539E9C56927F8121E49"
+quote = "Berry 6-10 mm, globose, bluish-black, sweet."

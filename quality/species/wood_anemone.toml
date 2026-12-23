@@ -1,0 +1,145 @@
+species = "Anemone nemorosa"
+genus = "Anemone"
+name = "Wood anemone"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Old deciduous woodland, hedge banks and shady meadows; creeps by rhizomes into wide patches that flower before the canopy leafs out."
+spacing_m = [0.05, 0.15]
+
+[look]
+habit = "A low, delicate spring plant seen as a loose patch. Each flowering shoot is one thin upright stem with a ring of three deeply cut leaves about two thirds of the way up and a single flower on a short stalk above them. Non-flowering shoots are one long-stalked leaf from the ground. Patches spread along creeping rhizomes, so plants stand singly but close, with bare leaf litter showing between."
+branching = "None above ground. One unbranched stem per shoot, a whorl of three stalked leaves at one node, then one flower stalk. Stem and leaf stalks thin, often reddish-brown."
+bark = "none"
+leaves = "Divided into three leaflets from one point, each leaflet itself lobed (often the side leaflets split nearly in two, so it looks like five) and coarsely toothed with pointed tips; narrow at the base. Thin, matt, mid green above, paler below, hairs on the edges. The three stem leaves spread flat like a collar, smaller than the leaf from the ground."
+flowers_fruit = "One flower per stem, a shallow open star of usually six or seven oval petal-like tepals, white, often flushed pink or purple on the back, with many yellow stamens around a green central cluster. It nods and closes in bud, at night and in dull weather, and opens flat to face the sun. Fruit is a small nodding head of downy seeds."
+seasons = "Shoots unfold bent over in February and March, flowers March to May, leaves die back by midsummer, nothing above ground until the next spring."
+recognise = ["One white six- or seven-tepal flower per stem", "A collar of three deeply cut leaves below the flower", "Many yellow stamens in the centre", "Low open carpet in spring woodland", "Pink or purple flush on the outside of the tepals"]
+confused_with = "Wood sorrel (clover-like heart-shaped leaflets, five veined petals) and greater stitchwort (narrow grass-like leaves, five split petals)."
+
+[build]
+closest = "meadow_grass"
+parts = ["stem", "leaflet", "flower"]
+hard = "Finely cut, flat leaves held horizontally at one height make the plant; a card cluster will look like generic weeds, so the leaflet outline needs its own alpha shape. Flowers open and close with weather, which Sylva has no state for. No broad-leaved spring herb exists among the recipes. Stem thickness and tepal length were not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/278195275"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/499514332/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Scavo"
+sha256 = "52149792932389612be0a202b82b2f16c7c272fe8d9088e1cb808d093387f202"
+width = 768
+height = 1024
+note = "Part of a patch from above: leaves held flat at one height interlock into an open layer with leaf litter showing through, two flowers standing above on short stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/113740764"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192142080/large.jpg"
+license = "CC0"
+author = "Radosław Puchałka"
+sha256 = "307b679b5a613cf4aec8c0301a40955bef4f69e3913e390115e5d2c070801c34"
+width = 1024
+height = 768
+note = "Side view of a flowering shoot group: thin stems, the collar of leaves below, white flowers held clear above and facing different ways (the purple flower behind is another plant)."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/109086098"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/183788017/large.jpg"
+license = "CC0"
+author = "Radosław Puchałka"
+sha256 = "f0e1e073fb08a9d5e436104df4bc962761e3cd933dd505813da14297dad165c5"
+width = 768
+height = 1024
+note = "One shoot from above in early spring: the whorl of stem leaves radiates like a star round the flower bud, cut into many narrow toothed segments."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/278195280"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/499514133/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Scavo"
+sha256 = "cbec1ec61369fe011a6fedcb379f6913949d7730713d86f52c14a6ea47af01b8"
+width = 768
+height = 1024
+note = "Open flowers: six or seven oval tepals, a ring of many yellow stamens, green centre, over broad-lobed toothed leaflets."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/22651363"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/35096910/large.jpeg"
+license = "CC BY 4.0"
+author = "Alexis Tinker-Tsavalas"
+sha256 = "7dd3ee776f5c0f0fd4931f4befb260c36aa20c5eeca5785ab31541d5aa56cce7"
+width = 1024
+height = 769
+note = "Buds nodding on arched thin reddish stalks above the leaf whorls, purple-pink on the outside."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/356642763"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/650340333/large.jpg"
+license = "CC BY 4.0"
+author = "Umut Nuri Erdoğan"
+sha256 = "82809b9eb81c4ca2e1751759743cd45563ca42c67d4f77bd8a3252c9960a47a6"
+width = 768
+height = 1024
+note = "A half-closed flower: tepals cupped, white with a pink flush on the back, dark leaf whorl behind."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.08
+max = 0.3
+source = "https://laji.fi/en/taxon/MX.37879"
+quote = "\"8–30 cm high.\" (converted from cm) [Note: en.wikipedia gives 5–15 cm, the New Zealand flora 15–30 cm]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://nzflora.info/factsheet/taxon/Anemone-nemorosa.html"
+quote = "leaflets lobed up to 1/2 way ... cuneate at base, acute at apex, 3–6 × 3–6 cm. (converted from cm)"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://nzflora.info/factsheet/taxon/Anemone-nemorosa.html"
+quote = "3–6 × 3–6 cm (length by width; converted from cm)"
+
+[[trait]]
+name = "basal_petiole_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://nzflora.info/factsheet/taxon/Anemone-nemorosa.html"
+quote = "Basal lvs few, 3-foliolate; petioles glabrous or very sparsely hairy, shallowly sulcate, 10–20 cm long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://nzflora.info/factsheet/taxon/Anemone-nemorosa.html"
+quote = "\"Fls erect, 2–3 cm diam., solitary\" (min) [Max from https://laji.fi/en/taxon/MX.37879: \"The flower is typically solitary and 2.5–4 cm wide.\"]"
+
+[[trait]]
+name = "tepals"
+unit = "count"
+min = 6
+max = 7
+source = "https://laji.fi/en/taxon/MX.37879"
+quote = "The perianth is \"typically with 6–7 tepals.\""
+
+[[trait]]
+name = "peduncle_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://nzflora.info/factsheet/taxon/Anemone-nemorosa.html"
+quote = "peduncles tomentose, 4–10 cm long (converted from cm)"

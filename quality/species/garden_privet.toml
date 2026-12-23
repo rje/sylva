@@ -1,0 +1,131 @@
+species = "Ligustrum ovalifolium"
+genus = "Ligustrum"
+name = "Garden privet"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Native to Japan and Korea; planted everywhere as a hedge in gardens and towns, escaping to roadsides and forest edges. Sun or shade, most soils."
+spacing_m = [0.25, 4.0]
+
+[look]
+habit = "Unclipped: a vigorous upright shrub, a thicket of many stiff, erect stems from the base, denser and leafier at the top, often leggy and see-through below; stiff and ungainly rather than graceful. Young plants are a few straight whips. As a hedge (its commonest form, plants about 0.25 m apart, clipped 1 to 2 m high): a solid, flat-sided, flat- or round-topped wall of small glossy leaves."
+branching = "Stems rise steeply from the base and branch in opposite pairs, the side shoots leaving at a wide angle and staying straight. Leaves sit in opposite pairs, each pair turned a quarter from the last, but twisted on side shoots into two flat ranks, so a spray looks like a ladder. Young shoots are smooth (hairless). Clipping gives dense forking tufts at the surface."
+bark = "Thin and smooth; grey-brown on old stems, brown to orange-brown twigs with small pale dots."
+leaves = "Simple, opposite, small, oval to elliptic, widest near the middle, wedge-shaped at the base, blunt or shortly pointed, edge completely untoothed. Glossy rich green above, paler yellow-green below, hairless on both sides, rather thick and smooth; a midrib and a few faint side veins that curve forward. Very short stalk (about 3 mm)."
+flowers_fruit = "Dull creamy-white tubular flowers with four small reflexed lobes and two protruding stamens, crowded into stiff upright pyramidal panicles at shoot ends, in early to mid summer, with a heavy unpleasant smell. Round shining black berries in the same clusters in autumn, lasting into winter. A clipped hedge rarely flowers or fruits."
+seasons = "Semi-evergreen: keeps most leaves through mild winters, loses many or all in hard ones, some turning bronze-purple in cold. New pale shoots from April; flowers June and July; black berries from September."
+recognise = [
+  "Small, smooth, glossy oval leaves with no teeth, in opposite pairs on straight twigs",
+  "Upright stiff stems making a dense twiggy mass, very often clipped into a hedge",
+  "Small upright cone-shaped heads of creamy flowers in midsummer",
+  "Small black berries in clusters in autumn and winter",
+]
+confused_with = "Wild privet (Ligustrum vulgare) has narrower, lance-shaped, matt leaves and finely hairy young shoots. Box has much smaller leathery leaves with a notched tip. Glossy privet (L. lucidum) is a tree with leaves twice as large."
+
+[build]
+closest = "boxwood_hedge"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Two forms are wanted, the free shrub and the clipped hedge. The strict opposite pairs flattened into ranks show at close range; a random leaf scatter will read as box or a generic bush. Flowers are tiny and numerous. No published stem diameter, lateral vein count or internode length was found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/196679926"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/346209842/large.jpeg"
+license = "CC BY 4.0"
+author = "Sascha Nunheim (sascha_n)"
+sha256 = "cb8f87beeda732f15d2e5b6ba7421bfd53aa75390e23e7af9898a656d3fde60d"
+width = 957
+height = 1024
+note = "Free-grown shrub in January: many straight, stiff, pale stems rising in a narrow fan from the base, twiggy and open below and leafier at the top, part of the foliage turned yellow-orange by winter."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/278125574"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/499389985/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285"
+sha256 = "6a3267df5bf8a10af9f75a26dacd499dd2bd0fa23d693608a804ccec09b5476f"
+width = 768
+height = 1024
+note = "The side of a lightly clipped hedge or dense shrub in May: a solid mass of small glossy leaves with young shoots poking out and hanging at the lower edge, dark gaps inside."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/277480514"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/498225747/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "1c309308b71097e784fb494469d25196779fc088f85b7196fca2f687cbdcdff5"
+width = 1024
+height = 683
+note = "A side shoot close up: opposite pairs of untoothed oval leaves held in two flat ranks, glossy, with a pale midrib and faint forward-curving veins; flower buds at the tip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/36213807"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57217719/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "51c42f80d4edb4c02d8f62b75583b210601bc292ff694590f80ce0b6eb15ca61"
+width = 1024
+height = 768
+note = "Flowers: a narrow upright panicle of creamy white tubes with four spreading lobes and yellow anthers at the end of a leafy shoot; leaves here look grey-green and matt with dust."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/196679926"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/346209847/large.jpeg"
+license = "CC BY 4.0"
+author = "Sascha Nunheim (sascha_n)"
+sha256 = "8b0788a9e5b25f134bc629408d17dc20318d6c60408954015a1d6fd41abc9818"
+width = 768
+height = 1024
+note = "Winter shoot with a few round blue-black berries left on the old panicle, dark green leaves still held and some turned purple-brown."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 4.6
+source = "https://www.treesandshrubsonline.org/articles/ligustrum/ligustrum-ovalifolium/"
+quote = "A semi-evergreen or, in severe winters or in poor soil, a deciduous shrub 10 to 15 ft high, of vigorous growth, forming a dense thicket of erect stems (converted from feet) [Also https://www.rhs.org.uk/plants/91966/ligustrum-ovalifolium/details: \"Max Height 4-8 metres\", a larger figure not used]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.5
+max = 4.0
+source = "https://www.rhs.org.uk/plants/91966/ligustrum-ovalifolium/details"
+quote = "Max Spread 2.5-4 metres"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://gobotany.nativeplanttrust.org/species/ligustrum/ovalifolium/"
+quote = "Leaf blade length 30–60 mm [Also https://www.treesandshrubsonline.org/articles/ligustrum/ligustrum-ovalifolium/: \"Leaves 1 to 2 1/2 in. long, 1/2 to 1 1/4 in. wide\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.013
+max = 0.032
+source = "https://www.treesandshrubsonline.org/articles/ligustrum/ligustrum-ovalifolium/"
+quote = "Leaves 1 to 2 1/2 in. long, 1/2 to 1 1/4 in. wide, oval (converted from inches) [Also https://gobotany.nativeplanttrust.org/species/ligustrum/ovalifolium/: \"Leaf blade width 10–20 mm\"]"
+
+[[trait]]
+name = "flower_panicle_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/ligustrum/ligustrum-ovalifolium/"
+quote = "Flowers produced during July in a stiff, erect, terminal panicle, 2 to 4 in. high and about the same wide (converted from inches)"
+
+[[trait]]
+name = "corolla_tube_length"
+unit = "m"
+min = 0.005
+max = 0.008
+source = "https://gobotany.nativeplanttrust.org/species/ligustrum/ovalifolium/"
+quote = "L. ovalifolium, with the basal, connate portion of corolla 5–8 mm long, 1.5–3 times longer than the lobes"

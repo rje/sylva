@@ -1,0 +1,110 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Caminodendron"
+name = "Ember tree"
+biome = "fantasy"
+layer = "canopy"
+tree = true
+habitat = "Cold, stony heath and burnt ground where the soil freezes hard. Wide apart; snow is melted in a circle round each one."
+spacing_m = [8.0, 20.0]
+
+[look]
+habit = "A squat, pot-bellied trunk that divides into 6 to 11 thick, blunt, upright chimneys of unequal height, each open at the top with a round hollow mouth, and each mouth ringed by a tuft of long smoke-grey plumes. The outline is a cluster of factory chimneys with plumes of smoke all leaning one way. Nothing fine between: from far away you can count the chimneys. Young: one pot with a single mouth, knee high. Old: belly split by dark cracks, outer chimneys broken off short and cold."
+branching = "Chimneys leave the shoulder of the belly at 20 to 40 degrees from upright and turn straight up within their first metre. They do not fork or taper: the top is as thick as the foot, with a slightly swollen lip. The tallest stand in the middle, the outer ones at half their height."
+bark = "Charcoal: matt black (0.018, 0.016, 0.015), cracked into small near-square blocks 0.04 to 0.1 m wide with light grey ash (0.35, 0.34, 0.32) in the cracks and in streaks below each mouth. Saplings are dark brown and smooth (0.06, 0.035, 0.02). On the lower belly are 4 to 10 upright lens-shaped vents, 0.15 to 0.35 m tall and up to 0.05 m wide, with thick rounded lips."
+leaves = "Plumes: 14 to 24 per mouth, 0.8 to 1.4 m long, soft and arching like an ostrich feather, with a thin dark midrib and thread-like barbs up to 0.09 m long. Pale warm grey (0.45, 0.43, 0.41), darker at the foot (0.12, 0.11, 0.10), light passes through the edge. They stand round the outside of the lip and leave the mouth open."
+flowers_fruit = "In February seeds like flat black coins, 0.03 m wide, are pushed out of the mouths and drop into the warm bare soil round the foot."
+seasons = "Works against the calendar. October to March: vents and mouths open, glowing, plumes full. April to June: glow dies down, plumes thin and turn white. July and August: vents shut to dark seams, few plumes left, the tree looks burnt and dead. September: new plumes, dark grey and short. In winter a snow-free ring 1.5 to 3 m wide lies around it, with grass still green."
+logic = "It burns itself, slowly. In summer it stores tar in its wood; in winter it lets air in through the vents and the inside smoulders without flame. The heat keeps its roots from freezing, melts snow into drinking water and gives its seeds warm bare ground when nothing else can sprout. The chimneys are there for the draught. The plumes take in light during the short days and are cooled by the air rising from the mouth, so they can stand at the edge of the heat."
+glow = "Deep inside the mouths and vents only: orange-red, from (1.0, 0.16, 0.02) in the depth, 60 to 150 nits, to dull red (1.0, 0.05, 0.005) at the lip, under 5 nits. Uneven like coals: patches 0.03 to 0.08 m wide with darker seams that wander over 5 to 20 s. No flames, no sparks, no glowing cracks in the bark. The feet of the plumes are lit orange from below. In winter shade the vents are visible even by day. In summer nothing glows."
+wind = "Trunk and chimneys do not move. The plumes stream sideways and ripple from foot to tip in about 0.5 s, all in the same direction. The glow follows the wind: each gust fans the coals up to twice as bright within a second, and they fade over 3 to 5 s. Loose ash drifts off the lips."
+scale = "Three to four times the height of a 1.8 m person; the vents are at knee to chest height, where one would warm one's hands, and a head would just fit into a mouth."
+recognise = [
+    "Six to eleven thick, blunt, upright chimneys on one squat pot-bellied trunk, none of them forked or tapering.",
+    "Each chimney is open at the top: a round dark or glowing mouth is visible.",
+    "Every mouth wears a ring of long pale grey feathery plumes, like smoke.",
+    "Matt charcoal-black bark in small blocks with pale ash in the cracks.",
+    "In winter orange-red light comes only from the mouths and the slit vents low on the belly, never from the bark cracks.",
+]
+confused_with = "A saguaro: green, ribbed, closed round tops. A baobab has tapering forked limbs with twigs. A burnt snag has no plumes and no swollen lips. No other invented tree has black bark."
+
+[build]
+closest = "saguaro_cactus"
+parts = ["trunk", "plume", "fruit"]
+hard = "Hollow limbs with an inside that can be seen into. Glow driven by wind strength, and light thrown on the plumes. Feathers with loose barbs, which are costly and shimmer at a distance. The snow-free ring belongs to the ground, not to the plant."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 8.0
+source = "brief"
+quote = "To the tallest lip, without plumes. Building-like, but still a tree one can walk round in seconds."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.5
+max = 6.0
+source = "brief"
+quote = "Across the outer chimneys, without plumes; narrower than tall, as the chimneys stand upright."
+
+[[trait]]
+name = "belly_diameter"
+unit = "m"
+min = 1.6
+max = 2.6
+source = "brief"
+quote = "Widest part of the trunk, a third of the height: a stove."
+
+[[trait]]
+name = "belly_height"
+unit = "m"
+min = 1.8
+max = 2.8
+source = "brief"
+quote = "Ground to where the first chimney leaves."
+
+[[trait]]
+name = "chimney_count"
+unit = "count"
+min = 6
+max = 11
+source = "brief"
+quote = "Can be counted at a glance."
+
+[[trait]]
+name = "chimney_diameter"
+unit = "m"
+min = 0.32
+max = 0.52
+source = "brief"
+quote = "Outside, the same from foot to lip."
+
+[[trait]]
+name = "mouth_diameter"
+unit = "m"
+min = 0.18
+max = 0.3
+source = "brief"
+quote = "More than half the chimney, so the hollow is obvious from a slope or a window."
+
+[[trait]]
+name = "plume_length"
+unit = "m"
+min = 0.8
+max = 1.4
+source = "brief"
+quote = "About a fifth of the height; shorter would look like a brush."
+
+[[trait]]
+name = "vent_height"
+unit = "m"
+min = 0.15
+max = 0.35
+source = "brief"
+quote = "Length of a vent slit. Large enough to look into."

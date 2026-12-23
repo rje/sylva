@@ -1,0 +1,194 @@
+species = "Fagus sylvatica"
+genus = "Fagus"
+name = "European beech"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Closed forest on well-drained soil in a humid climate, often in pure stands with deep shade and a bare leaf-litter floor."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "Open-grown: a short, very stout trunk that splits low, often at 2 to 4 m, into several heavy limbs, carrying a huge dense dome about as wide as it is tall or a little narrower, with the outer branches sweeping down near the ground. In a stand: a tall, clean, smooth grey column, branch-free for half its height or more, with steeply rising limbs and a narrow crown that closes with its neighbours. Young trees are narrow cones with a straight leader; old open trees become broad, with swollen limb junctions and a flaring, buttressed base."
+branching = "Limbs leave the trunk at 30 to 60 degrees and rise, then spread; the outer twigs flatten into horizontal fan-like sprays in which the leaves lie in one plane, one layer above another. Twigs are thin, slightly zigzag, leaves and buds alternating in two rows. Winter buds are the giveaway: long, narrow, sharp-pointed brown spindles standing out from the twig."
+bark = "Smooth, thin, silver to lead grey at every age, with faint horizontal wrinkles, pale lichen blotches, round knots and eye-like scars under old branches; very old bases may crack slightly and carry moss. No ridges or plates."
+leaves = "Simple, oval-elliptic, 4 to 10 cm long, short pointed tip, rounded base, on a stalk under 1 cm. 5 to 9 pairs of straight parallel side veins, each running to the edge. Edge wavy, not toothed (at most a tiny point at each vein end), fringed with silky hairs when young. Glossy mid to dark green above, paler below; thin but firm, slightly folded along the veins. Set alternately in two flat rows."
+flowers_fruit = "April to May with the new leaves: male flowers in hanging tassels on stalks about 2.5 cm, females in short upright spikes; neither shows at a distance. Autumn: a bristly woody husk about 2.5 cm that opens in four valves and holds two glossy brown three-sided nuts 15 to 20 mm long. Heavy crops only in some years; empty husks stay on the twigs and litter the ground."
+seasons = "April to May: buds open to limp, translucent, hairy bright yellow-green leaves. June to September: dense dark glossy crown. October to November: yellow, then orange to copper brown. December to March: bare silver branches; young trees and low shoots keep dry tan leaves until spring."
+recognise = ["smooth silver-grey bark right down to the base", "oval leaves with wavy untoothed edges and straight parallel veins", "long thin pointed brown buds", "flat layered sprays and a dense shading crown", "copper-orange litter and dry leaves held on young wood through winter"]
+confused_with = "Hornbeam has sharply double-toothed leaves, more vein pairs and a fluted trunk; English oak has lobed leaves, ridged bark and crooked twisting limbs."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Bark is almost featureless, so it reads as flat plastic unless the wrinkles, scars, lichen blotches and root flare are there. Foliage must sit in flat horizontal layers, not random clumps. Two very different forms (forest column and open dome). Retained dead leaves in winter. Crown width sources disagree strongly (planted 11 to 15 m against 20 to 25 m). No usual (rather than maximum) trunk diameter was found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/198314097"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349506460/large.jpeg"
+license = "CC BY 4.0"
+author = "Erwin Gruber (erwin_pteridophilos)"
+sha256 = "40f2cb1dbc701b83ed67997a80bdcb853a923898eb7654b223312e7af6147003"
+width = 768
+height = 1024
+note = "Very old open-grown tree in winter: short massive fluted trunk splitting low into many thick ascending and spreading limbs, fine dense outer twigs, crown wider than a forest tree by far."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/141549958"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/242523677/large.jpeg"
+license = "CC BY 4.0"
+author = "nikibifrost (nikibifrost)"
+sha256 = "ff469c6eddd8d584865839eb6c0cd885e134938e0f445f9470956f6a83b87278"
+width = 768
+height = 1024
+note = "Grown trunk: perfectly smooth pale silver-grey bark with faint horizontal lines, small white lichen dots and a few pointed knobs; orange-brown litter behind."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/319421835"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/577399172/large.jpg"
+license = "CC BY 4.0"
+author = "Mason Heberling (jmheberling)"
+sha256 = "b2e5bb09f00b1b8b2479c4d5cc58333caa0ded6a5950df8cc3812da9b93a021d"
+width = 768
+height = 1024
+note = "Big forest tree from below: straight grey column with shallow vertical folds, flaring into thick mossy buttress roots; narrow neighbours and high canopy."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_Buk_pospolity_%C5%81azy_2017-07-02_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Fagus_sylvatica_Buk_pospolity_%C5%81azy_2017-07-02_01.jpg/1280px-Fagus_sylvatica_Buk_pospolity_%C5%81azy_2017-07-02_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "57d2bd54a8a2b7245ce81d91a6dfafcb1aac656e3c08fd50c2eeee67be209f93"
+width = 1280
+height = 1706
+note = "Trunk base in woodland: pale grey bark heavily blotched with crusty lichen, with thick bright moss climbing the foot."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/158554665"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/274002483/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Julia Palmer (jupal04)"
+sha256 = "81d498675401bcd47057d1097286ff58616d916151e941ccd2abc867499ec63c"
+width = 1024
+height = 1024
+note = "Summer leaves: oval, short-pointed, strongly straight parallel veins, wavy untoothed edges, glossy fresh green, each on a short stalk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/158554665"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/274002503/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Julia Palmer (jupal04)"
+sha256 = "76b91a74d606f85857dc656fc2990bbe4108ad39a144de3f63334209e0ccac0d"
+width = 1024
+height = 1024
+note = "Young garden tree in summer: leaves held in flat, nearly horizontal layered sprays on thin level branches around a smooth grey stem."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/278715912"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/500466647/large.jpeg"
+license = "CC BY 4.0"
+author = "Igor Balashov (igor117)"
+sha256 = "8847329825dc7475cad865fd3d5ff7c3f075e84ecc0ef74b0f48a7b07b069f55"
+width = 1024
+height = 768
+note = "Old multi-stemmed beeches in winter fog: several mossy grey limbs rising in curves from one base, thin outer branches, leaf-littered floor."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_leaves_bottom.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Fagus_sylvatica_leaves_bottom.jpg/1280px-Fagus_sylvatica_leaves_bottom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Crusier"
+sha256 = "27e339baae987a1a8a471277ca3e0f05521f658e428f4ef270b3b32c452e67ec"
+width = 1280
+height = 853
+note = "Spring: two new leaves against the sky, pale yellow-green and translucent, pleated along straight veins and fringed with silky hairs, beside brown bud scales on a thin dark zigzag twig."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Fagus_sylvatica_with_autumn_leaf_color_in_Biosph%C3%A4renreservat_Rh%C3%B6n_-_Still.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Fagus_sylvatica_with_autumn_leaf_color_in_Biosph%C3%A4renreservat_Rh%C3%B6n_-_Still.jpg/1280px-Fagus_sylvatica_with_autumn_leaf_color_in_Biosph%C3%A4renreservat_Rh%C3%B6n_-_Still.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Markusmachtphotos"
+sha256 = "c4e0556514bd0f8a6d2e64a8c6cdefc06eb57c6fde3ad83b5e10417ddf56d10a"
+width = 1280
+height = 854
+note = "Autumn forest tree seen from below: a straight dark column, thin crooked upper limbs and sparse orange leaves, among tall narrow trunks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 25
+max = 35
+source = "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+quote = "reaching heights of up to 50 metres (160 feet) tall[5] and 3 m (10 ft) trunk diameter, though more typically 25–35 m (82–115 ft) tall"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 10.7
+max = 25
+source = "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/"
+quote = "Width: 35 ft. 0 in. - 50 ft. 0 in. [Also https://www.ebben.nl/en/treeebb/fasylvat-fagus-sylvatica/: Width 20 - 25 m] [Note: min is 35 ft converted, max is from Ebben]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+quote = "up to 1.5 m (5 ft) trunk diameter [Also https://www.treesandshrubsonline.org/articles/fagus/fagus-sylvatica/: \"Tree to 50 m × 1(–1.3?) m dbh\"] [Note: both are upper sizes of large trees, not averages]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+quote = "5–10 cm (2–3+7⁄8 in) long and 3–7 cm (1.2–2.8 in) broad [Also https://www.treesandshrubsonline.org/articles/fagus/fagus-sylvatica/: \"(3–)4–10 cm × 2.5–4 cm, 5–8 pairs of veins\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+quote = "3–7 cm (1.2–2.8 in) broad"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 5
+max = 9
+source = "https://plants.ces.ncsu.edu/plants/fagus-sylvatica/"
+quote = "pinnately veined with 7 to 9 pairs of veins [Also https://www.treesandshrubsonline.org/articles/fagus/fagus-sylvatica/: \"5–8 pairs of veins\"; Wikipedia: \"6–7 veins on each side\"] [Note: min from Trees and Shrubs Online, max from NC State]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.003
+max = 0.01
+source = "https://www.treesandshrubsonline.org/articles/fagus/fagus-sylvatica/"
+quote = "petiole 0.3–1 cm"
+
+[[trait]]
+name = "bud_length"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+quote = "The buds are long and slender, 15–30 mm"
+
+[[trait]]
+name = "nut_length"
+unit = "m"
+min = 0.015
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Fagus_sylvatica"
+quote = "small triangular nuts 15–20 mm"

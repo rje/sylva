@@ -874,7 +874,7 @@ fn lit_brightness(center: Vec3, r: f32, res: usize, draw: &dyn Fn(&mut GBuffer))
                 let tx = (((q.dot(r0) / r * 0.5 + 0.5) * N as f32) as usize).min(N - 1);
                 let ty = (((0.5 - q.dot(u0) / r * 0.5) * N as f32) as usize).min(N - 1);
                 let lit = if depth.px[ty * N + tx].z > q.dot(sun) + r * 0.025 { 0.0 } else { 1.0 };
-                let s = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: lit, sky: 1.0 };
+                let s = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: lit, sky: [1.0; 2] };
                 sum[v] += shade(&s, fwd, sun).lumas();
                 hits[v] += 1.0;
             }

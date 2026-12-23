@@ -1,0 +1,161 @@
+species = "Acer pseudoplatanus"
+genus = "Acer"
+name = "sycamore maple"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Mountain forests of central and southern Europe, and widely naturalised: woods, hedges, farm shelter belts, exposed and coastal sites; moist, well-drained soil."
+spacing_m = [7.0, 14.0]
+
+[look]
+habit = "Large, dense, broad dome. Open-grown: a short stout trunk dividing low into strong rising limbs, crown round and heavy, reaching well down. In a stand: a longer straight bole with a narrower crown. Young trees are upright ovals; old ones very broad."
+branching = "Opposite. Stout limbs rise at moderate angles and spread into a rounded outline; twigs thick, pinkish-brown, hairless, ending in large green buds. Dense foliage forms billowing masses with shaded hollows between."
+bark = "Sapling: smooth, pale grey. Grown: dark pinkish-grey, cracking. Old: broad irregular plates and scales that flake off, showing orange-brown to pink patches."
+leaves = "Opposite, palmately 5-lobed (lowest pair small, sometimes only 3 lobes), broadly five-sided, heart-shaped base, lobes oval and pointed with narrow sharp notches between, edge coarsely toothed. Leathery, five main veins sunken above; dark green above, clearly paler grey-green below. Long stalk, often red."
+flowers_fruit = "Yellow-green hanging tassels 10 to 25 cm long in April to June, with the leaves. Paired winged seeds with round nutlets, wings in a narrow V to about a right angle, hanging in bunches, brown in autumn."
+seasons = "Buds open April; full dark green May to September; leaves often spotted with black tar-spot late summer; dull yellow to brown in October, falling by November. Bunches of keys can persist into winter."
+recognise = ["Big five-lobed, coarsely toothed leaves in opposite pairs, dark above and pale below", "Long, often red leaf stalks", "Hanging yellow-green flower tassels and paired winged seeds", "Flaking grey bark with pink-orange patches on old trunks", "Broad, very dense dome"]
+confused_with = "Norway maple (lobes end in fine bristle points, flat bright leaves, upright yellow flower heads, ridged bark); London plane (alternate leaves, ball fruit)."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "A five-lobed palmate blade with long petiole held so blades face outward in layers; very dense crown that must not become a solid blob; patchy flaking bark."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Der_Bilderbuch_Bergahorn_auf_freiem_Feld.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Der_Bilderbuch_Bergahorn_auf_freiem_Feld.jpg/1280px-Der_Bilderbuch_Bergahorn_auf_freiem_Feld.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Markus5367"
+sha256 = "9a7508dd5ba9b7d5284c238d5ef9136639eef53d2e22758a9957ed55a36a9011"
+width = 1280
+height = 720
+note = "Solitary tree in spring flower: very regular dense dome, about as wide as tall, foliage nearly to the ground, yellow-green."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Bark_of_Acer_pseudoplatanus.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Bark_of_Acer_pseudoplatanus.jpg/1280px-Bark_of_Acer_pseudoplatanus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Golik"
+sha256 = "823c327522c3595412e371fa3b9f63ef364c684a682e5d9fde6fda25514bac4b"
+width = 1280
+height = 1920
+note = "Grown trunk: grey bark broken into small flat flaking scales, pinkish where shed, with yellow lichen; straight round bole."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/35419885"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/55849701/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "51419d3088d3e94f08ff48ac2534a37d36c39e8d25eb991ea041580d42fad188"
+width = 768
+height = 1024
+note = "Five-lobed leaves with coarse teeth and long reddish stalks hanging in overlapping layers, with brown winged seeds above."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/115701496"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/195277670/large.jpeg"
+license = "CC0 1.0"
+author = "Ellyne Geurts (ellyne)"
+sha256 = "b3167364923170c11ceb71b40c8f5fd150f7380374f5eb635a1b16dda59d498e"
+width = 1024
+height = 768
+note = "Single young leaf: five pointed lobes with sharp notches, the basal pair smallest, five veins from the stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/108175961"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/182083831/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "fc55933f3787dff89d07d8fde292bf851b555257d39e83698d1dec02a8b2615a"
+width = 1024
+height = 686
+note = "Magnified flower: short stamens round a hairy ovary with two upright wings that become the samara pair."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/218578348"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/386801790/large.jpeg"
+license = "CC BY 4.0"
+author = "Lorenzo Emanuele Labate (aghartiesplorazioni)"
+sha256 = "b321844ed23336f850b83b041d37cda3dc535e403648a1e1e53920df4b078ca8"
+width = 576
+height = 1024
+note = "Young tree turned clear yellow in a wood, leaves held in flat tiers on a slender stem."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.0
+max = 35.0
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-pseudoplatanus/"
+quote = "A deciduous tree to 35 m or more in the wild. [Also https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=162: \"Medium sized tree (60 to 70 feet tall)\"] [Note: min is 60 ft converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/acer-pseudoplatanus/"
+quote = "Width: 25 ft. 0 in. - 40 ft. 0 in. (converted from feet; planted trees)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 0.6
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000521/"
+quote = "The selected trees had diameters at breast height (dbh) of 40–60 cm (Table 1). [Note: upper-canopy trees of this species picked for a root study in one Central German mixed forest, not a range for the species; old open-grown trees are much thicker.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.127
+max = 0.152
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=162"
+quote = "Opposite, simple, 5 lobed, 5 to 6 inches long and broad, palmately-veined, coarsely serrate, heart-shaped base (converted from inches). [Also Trees and Shrubs Online: \"6–20 × 6–23 cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.075
+max = 0.15
+source = "https://landscapeplants.oregonstate.edu/plants/acer-pseudoplatanus"
+quote = "Leaves opposite, simple, 7.5-15 cm wide, 3-5 lobed, coarsely crenate-serrate"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.06
+max = 0.2
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-pseudoplatanus/"
+quote = "petiole 6–20 (–30) cm long, green or red"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 5
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-pseudoplatanus/"
+quote = "(3–) 5-lobed"
+
+[[trait]]
+name = "samara_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://landscapeplants.oregonstate.edu/plants/acer-pseudoplatanus"
+quote = "Fruit (samara) 3-5 cm long, forming an angle of about 60°, in pendulous clusters."
+
+[[trait]]
+name = "flower_cluster_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-pseudoplatanus/"
+quote = "Inflorescence terminal, narrow racemose–paniculate, glabrous, pendulous, 25–150 flowered, 10–25 cm long."

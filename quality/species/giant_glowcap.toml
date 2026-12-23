@@ -1,0 +1,110 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Costamyces"
+name = "Giant glowcap"
+biome = "fantasy"
+layer = "ground"
+tree = false
+habitat = "Deep shade in wet old forest, caves with a breath of air and ravines, over buried trunks. One or two giants with a troop of small ones at their feet."
+spacing_m = [6.0, 15.0]
+
+[look]
+habit = "One huge mushroom shaped like a trumpet or a wide wine glass, not like a parasol. A stem with a narrow waist flares without a break into a cap wider than the whole plant is tall. The cap is a shallow dish with a dip in the middle; its rim is torn by 5 to 8 deep radial splits into broad lobes that curl upward at their ends. From rim to knee height the underside is all fins: 24 to 36 thick gills that run in along the cap, down the stem and end near the ground like the buttresses of a tower. Young: a closed dark egg, then a fist on a stalk with bright slits. Old: lobes curled right up, rim ragged and dark, fins tattered."
+branching = "One stem, no branches; it leans 5 to 15 degrees and curves back so that the cap lies almost level. At the foot stand 3 to 9 young ones, 0.2 to 1.2 m tall, all of the same build at earlier ages. Near the rim every gill forks once; no cross-links between gills."
+bark = "none. The skin of the cap top is leathery and dark plum (0.05, 0.015, 0.035), broken by growth into flat scales 0.1 to 0.3 m wide with pale buff cracks (0.40, 0.30, 0.22) between them; smooth and nearly black in the wet central dip, where rain stands. The stem between the fins is pale flesh colour (0.50, 0.33, 0.27), smooth and slightly wet."
+leaves = "none. The gills do the work of leaves in the picture: fins 0.04 to 0.07 m thick and 0.15 to 0.35 m deep under the cap, thinning to 0.02 to 0.03 m on the stem so that dark-edged gaps stay open there, with blunt rounded edges. Edges and sides are greyish rose (0.42, 0.20, 0.19), firm and matt like chanterelle flesh, letting a little light through at the edge."
+flowers_fruit = "The whole plant is a fruit body. On still nights a thin pale smoke of spores sinks from the gills and creeps along the ground."
+seasons = "Eggs push up in August after rain, open in two weeks and stand until the first hard frost. December to April: a collapsed, black, leathery funnel on a stump, no light. In caves it stays all year. Over the day: the light comes up slowly as the ground cools after sunset, and is out by midday."
+logic = "It eats a buried dead trunk and has only a few weeks to scatter spores in air that hardly moves. Light draws beetles and gnats in between the gills, and they carry spores out. So the light sits deep between the fins, where the spores are, not on top. The fins also hold up the heavy cap, which is why they run down the stem. The cap grows fastest at the rim, faster than its skin can stretch, and that tears it into lobes."
+glow = "The valleys between the gills and the inner third of their sides: coral red leaning to rose (1.0, 0.22, 0.20), 10 to 30 nits, brightest where the cap turns into the stem, falling to a tenth at the rim and at the lower ends of the fins. The gill edges stay dark, so from below one sees a wheel of bright stripes and dark spokes. It breathes: 20% brighter and darker over 8 to 12 s, starting at the stem and moving outward. The splits in the rim show as short bright cuts from above. The cap top never glows. Old plants go dark from the rim inward. By day the valleys are merely a warmer pink."
+wind = "Stiff. The whole cap tips by 1 to 2 degrees and swings back slowly, about once in 3 s; the curled lobe ends quiver. Rain makes the cap nod and water spills through the splits in threads."
+scale = "A 1.8 m person stands upright under the cap without touching the rim, their head level with the middle of the flare; the waist is a little wider than their shoulders."
+recognise = [
+    "One trumpet-shaped mushroom taller than a person: the waist flares smoothly into a cap wider than the plant is tall.",
+    "Thick fin-like gills run from the rim down the stem nearly to the ground, like buttresses.",
+    "The cap edge is split into 5 to 8 broad lobes that curl upward.",
+    "Dark plum cap top with pale cracks; rose-grey fins.",
+    "The glow is coral red and comes only from between the gills, with dark gill edges in front of it.",
+]
+confused_with = "A chanterelle: egg yellow, hand-sized, no scales, no light. A fly agaric or any parasol mushroom has a bare round stem and a cap clearly set on top of it. The shelf fungus tower has many caps, the umbrella tree has a thin mast and several tiers."
+
+[build]
+closest = "chanterelle_cluster"
+parts = ["cap", "stem"]
+hard = "Gills as real fins that run on from cap to stem as one piece and fork near the rim. A cap edge with real splits and curled lobes. A glow map that follows the depth between gills and moves in waves; Sylva has none yet. At this size gill and skin detail is seen from half a metre, so a texture made for a small mushroom will look blown up."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.9
+max = 4.6
+source = "brief"
+quote = "Tall enough to walk under without stooping, low enough that the player sees the top from a small slope."
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 3.6
+max = 5.8
+source = "brief"
+quote = "About a quarter wider than the plant is tall, for the trumpet outline."
+
+[[trait]]
+name = "rim_height"
+unit = "m"
+min = 2.4
+max = 3.9
+source = "brief"
+quote = "Lowest point of the rim above ground: clears the head of a 1.8 m person."
+
+[[trait]]
+name = "stem_waist_diameter"
+unit = "m"
+min = 0.5
+max = 0.9
+source = "brief"
+quote = "About a sixth of the cap. Counted without the fins."
+
+[[trait]]
+name = "gill_count"
+unit = "count"
+min = 24
+max = 36
+source = "brief"
+quote = "Counted at the waist. Real mushrooms have hundreds; few thick fins make it a building rather than an enlarged mushroom."
+
+[[trait]]
+name = "gill_depth"
+unit = "m"
+min = 0.15
+max = 0.35
+source = "brief"
+quote = "Under the cap, halfway out. Deep enough for the light to lie inside."
+
+[[trait]]
+name = "gill_end_height"
+unit = "m"
+min = 0.3
+max = 0.7
+source = "brief"
+quote = "Where the fins end above ground: about knee height."
+
+[[trait]]
+name = "lobe_count"
+unit = "count"
+min = 5
+max = 8
+source = "brief"
+quote = "Splits in the rim. Fewer looks like damage, more like fringe."
+
+[[trait]]
+name = "split_depth_ratio"
+unit = "ratio"
+min = 0.2
+max = 0.4
+source = "brief"
+quote = "Length of a split divided by the cap radius: visible from below and above, but the dish stays whole."

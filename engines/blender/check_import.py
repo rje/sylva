@@ -122,11 +122,34 @@ def measure(picture, out):
     scene.render.filepath = out
     bpy.ops.render.render(write_still=True)
     ours, theirs = pixels(picture, True), pixels(out, False)
-    # Blender's pixels are premultiplied, Sylva's are not.
-    sums = [(scene_light(ours[:, :3]) * ours[:, 3:]).sum(0), theirs[:, :3].sum(0)]
+    # Both are multiplied by coverage: Blender's as scene light, Sylva's after the tone curve, which has to be undone first.
+    seen = np.minimum(ours[:, :3] / np.maximum(ours[:, 3:], 1 / 255), 1)
+    sums = [(scene_light(seen) * ours[:, 3:]).sum(0), theirs[:, :3].sum(0)]
     cover = [p[:, 3].sum() for p in (ours, theirs)]
     rows = [np.ptp(np.flatnonzero(p[:, 3].reshape(doc["size"], -1).max(1) > 0.05)) for p in (ours, theirs)]
     return rows, cover, [s / c for s, c in zip(sums, cover)]
+
+
+def unlit():
+    """Turns every material into its bare colour. Returns what undoes it."""
+    undo = []
+    for mat in bpy.data.materials:
+        tree = mat.node_tree
+        shader = next((n for n in tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if tree else None
+        if not shader:
+            continue
+        surface = next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"]
+        undo.append((tree.links, surface.links[0].from_socket, surface))
+        glow, clear, cut = (tree.nodes.new(t) for t in ("ShaderNodeEmission", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"))
+        for source, target in ((shader.inputs["Base Color"], glow.inputs["Color"]), (shader.inputs["Alpha"], cut.inputs[0])):
+            if source.is_linked:
+                tree.links.new(source.links[0].from_socket, target)
+            else:
+                target.default_value = source.default_value
+        tree.links.new(clear.outputs[0], cut.inputs[1])
+        tree.links.new(glow.outputs[0], cut.inputs[2])
+        tree.links.new(cut.outputs[0], surface)
+    return lambda: [links.new(a, b) for links, a, b in undo]
 
 
 for k, view in enumerate(doc["views"]):
@@ -137,6 +160,10 @@ for k, view in enumerate(doc["views"]):
     rows, cover, light = measure(*path(""))
     lamp.hide_render = True
     sky = measure(*path("_sky"))[2]
+    restore, back.inputs[1].default_value = unlit(), 0.0
+    color = measure(*path("_color"))[2]
+    restore()
+    back.inputs[1].default_value = 1.0
     ratio = lambda pair: float((pair[1] @ LUMA) / (pair[0] @ LUMA))
     row = {
         "outline": float(rows[1] / rows[0]),
@@ -144,6 +171,7 @@ for k, view in enumerate(doc["views"]):
         "brightness": ratio(light),
         "sun": ratio([a - b for a, b in zip(light, sky)]),
         "sky": ratio(sky),
+        "color": ratio(color),
         "rgb": (light[1] / light[0]).round(3).tolist(),
     }
     ok &= abs(row["outline"] - 1) <= 0.01 and abs(row["coverage"] - 1) <= 0.10 and abs(row["brightness"] - 1) <= 0.15
@@ -151,5 +179,5 @@ for k, view in enumerate(doc["views"]):
 result["pass"] = bool(ok)
 json.dump(result, open(os.path.join(ref, f"blender_{kind}.json"), "w"), indent=1)
 print(f"IMPORT {'PASS' if ok else 'FAIL'} {name}: height {height:.3f} of {want_height:.3f} m; " + "; ".join(
-    f"outline {v['outline']:.3f} coverage {v['coverage']:.3f} brightness {v['brightness']:.3f} (sun {v['sun']:.2f}, sky {v['sky']:.2f})" for v in result["views"]))
+    f"outline {v['outline']:.3f} coverage {v['coverage']:.3f} brightness {v['brightness']:.3f} (sun {v['sun']:.2f}, sky {v['sky']:.2f}, colour {v['color']:.2f})" for v in result["views"]))
 sys.exit(0 if ok else 1)

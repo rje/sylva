@@ -1,0 +1,168 @@
+species = "Salix alba"
+genus = "Salix"
+name = "White willow"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "River banks, floodplains, ditches and wet meadows, in full light; often pollarded."
+spacing_m = [8.0, 15.0]
+
+[look]
+habit = "A large tree with a broad oval to rounded, often leaning and irregular crown, silvery grey-green from a distance. Branches rise steeply and only the outer ends droop; it does not weep in long curtains. The trunk often forks low. Young trees are narrower and upright; old ones broaden and split. Pollards: a short bole with a knob of many straight upright poles."
+branching = "Alternate. Limbs ascend at a fairly steep angle and are pendulous at the tips. Twigs slender and very flexible, grey-brown to olive, silky-hairy when young, smooth and shiny in the second year, with small flat buds pressed to the shoot."
+bark = "Young: smooth grey-green to brown. Grown and old: thick grey-brown (yellowish-brown in places), with deep interlacing furrows and narrow corky ridges forming long diamonds."
+leaves = "Alternate, narrow lanceolate, 5 to 10 cm long and 0.5 to 1.5 cm wide, tapered to both ends, very finely toothed; short stalk under 1.5 cm. A single pale midrib with faint side veins. Upper side dull to slightly shiny grey-green; underside whitish with flat silky hairs that stay all summer. Wind flips them and the whole crown flashes silver."
+flowers_fruit = "Separate male and female trees. Catkins appear with the leaves in April to May on short leafy side shoots, more or less upright: male 4 to 5 cm, yellow with anthers; female 3 to 4 cm, thinner, green, later releasing white fluff."
+seasons = "April to May silvery young leaves with yellow or green catkins; summer silver grey-green; October to November pale yellow, leaves held late; winter bare with a fine brush of slender twigs."
+recognise = ["silvery grey-green crown that flashes white in wind", "narrow finely toothed leaves with silky white undersides", "upswept limbs with only the tips drooping", "deeply furrowed grey-brown bark with interlacing ridges"]
+confused_with = "Weeping willow has long hanging curtains of twigs to the ground; crack willow has glossier, larger green leaves and twigs that snap; olive is small, with opposite leathery leaves and a gnarled trunk."
+
+[build]
+closest = "weeping_willow"
+parts = ["trunk", "leaf", "flower"]
+hard = "Silver underside against grey-green top must show as the leaves turn in wind, and the silver must survive in far LODs. Droop only at the outer ends, not the weeping recipe's curtains. Trunk diameter has only an upper figure in the sources, so the range's lower end is missing."
+
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/338429431"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/615459237/large.jpg"
+license = "CC BY 4.0"
+author = "Полина Полежанкина (sowjaka)"
+sha256 = "4fe4e2d0be1f2cc2916f3288c8d5dec47c656e1a6ec0b9d2f3d94bd2e156aa50"
+width = 1024
+height = 1016
+note = "Open-grown tree in a wet meadow: short forking trunk and a broad, lumpy, rounded crown of dense grey-green foliage, nearly as wide as tall, with no hanging curtains."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/263720327"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/473815549/large.jpg"
+license = "CC BY 4.0"
+author = "Константин Селивёрстов (konstantinseliverstov)"
+sha256 = "dbb97b643f59dcab4aec871e6e20be18725bcd5dda6614cd935e099e1368fe56"
+width = 1024
+height = 683
+note = "Early spring: a multi-limbed crown with limbs rising steeply and spreading, the fine outer twigs arching over and yellow-green with opening leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/21692870"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/33589887/large.jpg"
+license = "CC BY 4.0"
+author = "Георгий Виноградов (Georgy Vinogradov) (prokhozhyj)"
+sha256 = "364cba48c097039be08481ed2804984bd532d0e5d81c717eed8beb2908aaf47d"
+width = 650
+height = 431
+note = "Very old broken trunk: deep, thick, twisted dark ridges, with split and hollow top, and leafy shoots around it."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/325290767"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/588931281/large.jpg"
+license = "CC BY 4.0"
+author = "Patrice Dupont (patrice_dupont)"
+sha256 = "a22ce751999a676d37ecc18fb3c8890994b371757f935c52fb10d66890a74e54"
+width = 768
+height = 1024
+note = "Trunk forking at the ground into several leaning stems with rough, deeply furrowed dark grey-brown bark."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/60018629"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/95940194/large.jpg"
+license = "CC BY 4.0"
+author = "Георгий Виноградов (Georgy Vinogradov) (prokhozhyj)"
+sha256 = "31f9dd7b93a9ce37e5315012d7a7ff6bb5da9c0c6784366fc2a4a79accd139d5"
+width = 1024
+height = 576
+note = "Heavy leaning limbs over water with dark rough bark, fine twigs and leaves hanging from the outer parts."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/144933755"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248863008/large.jpeg"
+license = "CC BY 4.0"
+author = "Yves Bas (yvesbas)"
+sha256 = "c487f848c9052afe40a80392bf908601ea18bc17479cb61e5a11e4f3109b18f0"
+width = 768
+height = 1024
+note = "Upper side close up: narrow lanceolate blade tapered to both ends, finely toothed, pale midrib, faint side veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/170502714"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/295733070/large.jpeg"
+license = "CC BY 4.0"
+author = "yelena_antipova"
+sha256 = "fd077da37dea2542e035979ba3005b10e26fac961728ce2204e82571ca2c78d3"
+width = 768
+height = 1024
+note = "Undersides held up: silvery white-grey with a silky sheen, clearly paler than the upper sides, alternate along a yellow-green shoot."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/144933755"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248862983/large.jpeg"
+license = "CC BY 4.0"
+author = "Yves Bas (yvesbas)"
+sha256 = "00b5a192b5c8848eb1c06c7488e014b91cc61882dc368aa00a04428aa7d4aff1"
+width = 768
+height = 1024
+note = "Catkins at the ends of short leafy side shoots, appearing with young silvery-haired leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15
+max = 25
+source = "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/white-willow/"
+quote = "Mature white willows can reach up to 25m in height. (min from NC State: \"can reach a height of 50 to 70 feet\", converted)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 12.2
+max = 21.3
+source = "https://plants.ces.ncsu.edu/plants/salix-alba/"
+quote = "Width: 40 ft. 0 in. - 70 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://ucc.ie/en/tree-explorers/trees/a-z/salixalba"
+quote = "The leaves are long and slender, 5-10 cm long and 0.5-1.5cm wide, with serrated margins."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://ucc.ie/en/tree-explorers/trees/a-z/salixalba"
+quote = "The leaves are long and slender, 5-10 cm long and 0.5-1.5cm wide, with serrated margins."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.003
+max = 0.013
+source = "https://www.treesandshrubsonline.org/articles/salix/salix-alba/"
+quote = "stalk 1⁄8 to 1⁄2 in. long (converted from inches)"
+
+[[trait]]
+name = "male_catkin_length"
+unit = "m"
+min = 0.04
+max = 0.05
+source = "https://ucc.ie/en/tree-explorers/trees/a-z/salixalba"
+quote = "Male catkins are 4 to 5 cm long, about 0.8 cm wide and are densely flowered."
+
+[[trait]]
+name = "female_catkin_length"
+unit = "m"
+min = 0.03
+max = 0.04
+source = "https://ucc.ie/en/tree-explorers/trees/a-z/salixalba"
+quote = "Female catkins are shorter and narrower than the males, at around 3 to 4 cm long and 0.4 cm wide."

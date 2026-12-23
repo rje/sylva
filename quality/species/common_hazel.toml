@@ -1,0 +1,172 @@
+species = "Corylus avellana"
+genus = "Corylus"
+name = "Common hazel"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Understorey of deciduous woods, wood edges and hedgerows; often coppiced."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "A many-stemmed shrub with no main trunk: a bunch of long straightish rods rising from one stool at ground level, spreading outward into a vase shape and arching over at the top into a rounded crown as wide as it is tall or wider. Coppiced or young plants are a dense sheaf of upright wands; old uncut ones have fewer, thicker, leaning stems with young wands coming up among them. In shade it is looser and flatter."
+branching = "New stems start just above ground and grow as long unbranched wands; in later years they branch alternately in flat, spreading sprays toward the top, leaving the lower stems mostly bare. Young twigs are slightly zigzag, brown, covered in stiff reddish gland-tipped hairs, with blunt oval green-brown buds."
+bark = "Smooth, shiny, pale brown to grey-brown with pale horizontal lenticels, sometimes peeling in thin papery curls; old stems get shallow, widely spaced fissures and often moss and lichen."
+leaves = "Nearly round to broadly obovate, 5 to 12 cm long and almost as wide, heart-shaped base, abrupt short drawn-out tip, coarsely double-toothed edge sometimes with shallow lobes. About six or seven pairs of side veins running to the edge (count not sourced). Soft, thin, matt mid-green, downy on both sides, paler below; hairy stalk 6 to 12 mm. Alternate in two rows."
+flowers_fruit = "January to March on bare twigs: pale yellow male catkins 5 to 12 cm hanging in groups of 2 to 4; female flowers are a bud with a tiny tuft of crimson threads. August to September: nuts in clusters of 2 to 4, each about 12 to 20 mm, round-oval, ripening from pale green to brown, each held in a ragged leafy husk about as long as the nut."
+seasons = "January to March: bare stems hung with yellow catkins; short stiff immature catkins already show from late summer. April: leaves open. May to September: dense soft green. September to October: nuts brown and fall. October to November: leaves turn yellow and drop."
+recognise = ["many bare rods rising together from the ground", "round, soft, double-toothed leaves with a short sudden point", "long yellow catkins on leafless twigs in late winter", "nuts in ragged leafy husks"]
+confused_with = "Witch hazel (Hamamelis) has lopsided wavy-edged leaves and ribbon-petalled flowers; filbert (Corylus maxima) has a husk longer than the nut; alder or lime saplings have a single trunk."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "A multi-stem stool with no trunk: stems of mixed ages and thickness, outward lean, bare below. Hanging catkins on a leafless plant in the winter state. No published stem diameter or stem count per plant was found; judge both from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Corylus_avellana_shrub.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Corylus_avellana_shrub.jpg/1280px-Corylus_avellana_shrub.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "MPF"
+sha256 = "cb30164e3b795298a3de3fdaf2b80fad5474387dff182b35ea71d378e0ad5e1c"
+width = 1280
+height = 960
+note = "Young shrubs in summer: rounded, leafy to the ground, several stems, upright shoots breaking the top of the outline."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Corylus_avellana_showing_secondary_stems._Holehouse_Holm,_River_Ayr,_East_Ayrshire.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Corylus_avellana_showing_secondary_stems._Holehouse_Holm%2C_River_Ayr%2C_East_Ayrshire.jpg/1280px-Corylus_avellana_showing_secondary_stems._Holehouse_Holm%2C_River_Ayr%2C_East_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Rosser1954"
+sha256 = "80bb6df7e961168cb7c3eb6eb3e100cf629e2684a116baf119fc10f14a8d2098"
+width = 1280
+height = 942
+note = "One stool in winter: dozens of straight, pale, shiny stems of mixed thickness rising tightly together and fanning slightly outward."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/20224349"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/31214470/large.jpeg"
+license = "CC0 1.0"
+author = "d1618d96 (d1618d96-832c-49f1-b225-c3d65fddbd7a)"
+sha256 = "33835b87fd78e9425e4b4b3627a3c94bd117a1c2f1cbe880eab01ae76f667d3b"
+width = 768
+height = 1024
+note = "Old hazel in winter woodland: a loose clump of slender stems from one base, spreading and branching high up, no main trunk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/119747827"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/202451959/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "03ccc37a8022c0517733dbd93f919a3ca16946b4545e2c98b735805f45d37d56"
+width = 683
+height = 1024
+note = "Upper side: nearly round leaves with a heart-shaped base, short sharp point, deeply impressed parallel veins, coarse double teeth, matt and hairy."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/76987087"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/125903604/large.jpg"
+license = "CC0 1.0"
+author = "Cathy Perry (moorpoolcathy)"
+sha256 = "ba282aef0185d678b5af0e75fa00d56e57708610c636f82d1a6ab55ad0fd870d"
+width = 768
+height = 1024
+note = "Leafy sprays in spring: rounded leaves set alternately in flat rows, slightly crinkled, bright mid-green."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/337766309"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/614094437/large.jpg"
+license = "CC BY 4.0"
+author = "ahabo (ahabo)"
+sha256 = "d2acdad8fc1229a3cc93146e10d47e1db474c895475c46450f1718ee0f658a4d"
+width = 891
+height = 1024
+note = "Late winter: many long pale yellow catkins hanging straight down in small groups from bare smooth brown twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/295827964"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/532598508/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "1ce3d3b212b87d795800d3053951af0daa6b7b5308605c81ffc2d9472dd3f6dd"
+width = 1024
+height = 768
+note = "Nut in its husk: a pale, ragged-toothed leafy involucre wrapped round the nut among late-summer leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3
+max = 8
+source = "https://en.wikipedia.org/wiki/Corylus_avellana"
+quote = "Common hazel is typically a shrub reaching 3–8 metres (10–26 feet) tall, but can reach 15 m"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 8
+source = "https://www.rhs.org.uk/plants/4511/corylus-avellana/details"
+quote = "4-8 metres Max Spread [Also https://plants.ces.ncsu.edu/plants/corylus-avellana/: \"Width: 8 ft. 0 in. - 15 ft. 0 in.\"] [Note: min is 8 ft converted (NC State), max from RHS]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://www.treesandshrubsonline.org/articles/corylus/corylus-avellana/"
+quote = "Leaf 5–12 × 4–12 cm, rounded to obovate"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://www.treesandshrubsonline.org/articles/corylus/corylus-avellana/"
+quote = "Leaf 5–12 × 4–12 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.006
+max = 0.012
+source = "https://www.treesandshrubsonline.org/articles/corylus/corylus-avellana/"
+quote = "petiole short (6–12 mm)"
+
+[[trait]]
+name = "catkin_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Corylus_avellana"
+quote = "Male catkins are pale yellow and 5–12 cm long"
+
+[[trait]]
+name = "catkins_per_cluster"
+unit = "count"
+min = 2
+max = 4
+source = "https://www.treesandshrubsonline.org/articles/corylus/corylus-avellana/"
+quote = "Male catkins usually in clusters of 2–4, to 8 cm long"
+
+[[trait]]
+name = "nuts_per_cluster"
+unit = "count"
+min = 2
+max = 4
+source = "https://www.treesandshrubsonline.org/articles/corylus/corylus-avellana/"
+quote = "Nuts in clusters of 2–4, large (c. 18 mm long)"
+
+[[trait]]
+name = "nut_diameter"
+unit = "m"
+min = 0.012
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Corylus_avellana"
+quote = "12–20 mm (1⁄2–3⁄4 in) broad"

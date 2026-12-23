@@ -1,0 +1,186 @@
+species = "Entada gigas"
+genus = "Entada"
+name = "Monkey ladder liana"
+biome = "tropical"
+layer = "canopy"
+tree = false
+habitat = "Riverside and lowland tropical forest in Central America, the Caribbean, Colombia and central and west Africa; the stem starts on the ground and the leaves are up in the tree crowns."
+spacing_m = [20.0, 60.0]
+
+[look]
+habit = "A giant woody climber with two very different parts. Low down: a few thick, mostly leafless woody stems that lie on the ground, hang in loops and rise to the trees, many of them shaped like a flattened corkscrew or ladder. High up: a dense sheet of bipinnate leaves spread over the crowns of the host trees, often several trees. Young shoots are thin, straight, green and reach out bare into gaps."
+branching = "The old stem does not twine round trunks; it rests on branches and twists about its own axis into a regular screw: a broad flat blade wound in turns, each turn roughly two to three stem widths long, thinning higher up into wavy cables. Side branches hang as hammocks and loops. New shoots are green, ridged, leafless at first, with long whip-like leaf axes at wide angles; leaf axes end in a forked tendril that coils round twigs."
+bark = "Young shoots smooth, green to red-brown, finely ridged lengthwise. Old stems brown to dark brown with fine close horizontal wrinkles and pale orange-tan speckles, usually patched with green moss and lichen; not deeply furrowed in the photos."
+leaves = "Alternate, twice pinnate: a short main axis ending in a forked coiling tendril, 1 to 2 pairs of side axes (pinnae), and on each 3 to 5 pairs of opposite leaflets. Leaflets oblong to elliptic, a little lopsided, tip rounded and often notched, leathery, glossy dark green above, dull pale grey-green beneath, getting larger toward the end of the pinna; a clear midrib set off centre."
+flowers_fruit = "Narrow catkin-like spikes 0.08 to 0.25 m long of tiny cream to greenish-yellow flowers, upright when young. Then the plant's signature: enormous flat woody pods hanging on a cord, up to about a metre or more, pinched between the seeds into a string of round segments and twisted into a loose spiral; green, then pale grey-brown and dark brown; segments drop one by one. Seeds are flat, round to slightly heart-shaped, glossy red-brown to almost black, 4 to 6 cm across."
+seasons = "Evergreen in tropical forest; flowers and long-lasting pods can be present at various times. No seasonal colour change."
+recognise = ["thick brown stems twisted into a flat corkscrew or ladder", "huge flat pods pinched into rounded segments, hanging on their own", "bipinnate leaves with few, large, round-tipped leaflets and a forked tendril at the end", "big glossy dark brown disc-shaped seeds", "bare hanging loops and cables below, leaves only high in the crowns"]
+confused_with = "Other ladder-like lianas (Bauhinia, also called monkey ladder), which have two-lobed simple leaves and small pods; Entada has twice-pinnate leaves and giant pods. Entada rheedei of Africa and Asia has a woodier pod."
+
+[build]
+closest = "wisteria_vine"
+parts = ["trunk", "stem", "leaf", "leaflet", "tendril", "flower", "fruit"]
+hard = "The flat screw-shaped stem is not a round tube twined round a support: it needs a ribbon or oval cross-section with strong twist, free loops, and lying on the ground. No published leaflet length or width was found on a page that could be opened; on the two herbarium sheets listed leaflets look about 3 to 6 cm long (rough estimate from sheet size, not a trait). No usual stem diameter for this species was found, so it is not a trait (one garden blog, https://gardenofeaden.blogspot.com/2014/05/the-monkey-vine-entada-gigas.html, reports one Gabon plant over 30 cm); from the photos old stems look about 0.1 to 0.2 m thick. No photo of the living leafy canopy that is certainly this species was found, so the leaf photos are herbarium sheets (colour in them is faded; fresh leaflets are dark glossy green). Pod segments and twist need their own mesh."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/196475958"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/345922915/large.jpeg"
+license = "CC BY 4.0"
+author = "David Parra Puente"
+sha256 = "3815f0fd1b71908c597ce71427b0b94197730a6db93b0ad259e1399d82cff9ab"
+width = 768
+height = 1024
+note = "Living liana in rainforest: several brown stems rising and hanging in tight wavy screws and loops between the trees, bare of leaves to well above head height."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Entada_gigas,_San_Miguel_de_los_Bancos,_Pichincha,_Ecuador_4.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Entada_gigas%2C_San_Miguel_de_los_Bancos%2C_Pichincha%2C_Ecuador_4.jpg/1280px-Entada_gigas%2C_San_Miguel_de_los_Bancos%2C_Pichincha%2C_Ecuador_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "skjoldalsted"
+sha256 = "de4f3266f8ff31e23d9a25debf864546dcb19083398863d2dcb390bad6b4d061"
+width = 1280
+height = 1707
+note = "Old stem on the forest floor beside a buttressed trunk: a flat band wound into a regular corkscrew that gets thinner and tighter as it climbs."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Entada_gigas,_San_Miguel_de_los_Bancos,_Pichincha,_Ecuador_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Entada_gigas%2C_San_Miguel_de_los_Bancos%2C_Pichincha%2C_Ecuador_1.jpg/1280px-Entada_gigas%2C_San_Miguel_de_los_Bancos%2C_Pichincha%2C_Ecuador_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "skjoldalsted"
+sha256 = "204e961e93ef74bedca0a8501b6d4c24da43f41e4167e2ff5ae885e4824d75a0"
+width = 1280
+height = 1707
+note = "Close view of the screw stem with a person's legs for scale: thick flanged turns, fine horizontal wrinkles, tan speckles and green moss."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.gbif.org/occurrence/1320701155"
+file = "https://collections.nmnh.si.edu/media/?i=11854591&h=2000"
+license = "CC0 1.0"
+author = "US National Herbarium, Smithsonian Institution"
+sha256 = "49399afe3223fd3b07dc2ce57e21b2371ed91fdfa23979fdba422f26c0f7526f"
+width = 1510
+height = 2000
+note = "Pressed sterile shoot from Puerto Rico: twice-pinnate leaves with 2 pairs of pinnae, 3 to 4 pairs of oblong notched leaflets, a coiled brown tendril at the leaf tip, ridged stem."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.gbif.org/occurrence/2515885370"
+file = "https://medialib.naturalis.nl/file/id/WAG.1707104/format/large"
+license = "CC0 1.0"
+author = "Naturalis Biodiversity Center"
+sha256 = "77e8f4a7a4e0a4f6d8a39029f31af8bb7c604f731715dd060281890303647131"
+width = 1187
+height = 1920
+note = "Pressed flowering shoot from Gabon: rounded, notched leaflets paler beneath, and several long narrow upright flower spikes."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Entada_gigas,_San_Miguel_de_los_Bancos,_Pichincha,_Ecuador_2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Entada_gigas%2C_San_Miguel_de_los_Bancos%2C_Pichincha%2C_Ecuador_2.jpg/1280px-Entada_gigas%2C_San_Miguel_de_los_Bancos%2C_Pichincha%2C_Ecuador_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "skjoldalsted"
+sha256 = "f552d6420a6b0cf2d7a2f7ee1fef72da9d966383a0f48c7bfb39e7d5734d7b7d"
+width = 1280
+height = 1707
+note = "Young searching shoot held in a hand: thin ridged green stem with bare, long whip-like leaf axes spread at wide angles before the leaflets grow."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Entada_gigas,_Parque_Ecol%C3%B3gico_Jaguaroundi,_Veracruz,_Mexico_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Entada_gigas%2C_Parque_Ecol%C3%B3gico_Jaguaroundi%2C_Veracruz%2C_Mexico_1.jpg/1280px-Entada_gigas%2C_Parque_Ecol%C3%B3gico_Jaguaroundi%2C_Veracruz%2C_Mexico_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "martinsv"
+sha256 = "0cfd3465f5f528bad312da4f62729cc13a9ea2ab92eafa97be70f5d86e19eb70"
+width = 1280
+height = 960
+note = "Ripe pod hanging on a long stalk among foliage: a long flat pale brown chain of bulging seed segments with a slight twist."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/196475958"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/345922882/large.jpeg"
+license = "CC BY 4.0"
+author = "David Parra Puente"
+sha256 = "98696e92ccd4bc7ef278792df6ad9358fb6e5c7253e89bdc14aee684d236f075"
+width = 768
+height = 1024
+note = "Piece of an old dark pod in a hand, with one glossy red seed: segments are broad rounded discs with narrow waists between them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/142482694"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/244281321/large.jpg"
+license = "CC BY 4.0"
+author = "River Ahlquist"
+sha256 = "8b2f93208b80c1340d4b7ed038560ea79d4689aa17ea5613b0c06f99d438f5fe"
+width = 768
+height = 1024
+note = "Seed in a palm: a smooth, almost circular flat disc, very dark brown, about as wide as three fingers."
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 30.0
+max = 45.0
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849012"
+quote = "Liana to 45 m long [Note: max from this monograph (O'Donnell et al. 2022). min from the label of herbarium sheet WAG.1707104, https://www.gbif.org/occurrence/2515885370: \"Liana, creeping, 30 m long\", one plant.]"
+
+[[trait]]
+name = "leaf_rachis_length"
+unit = "m"
+min = 0.059
+max = 0.075
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849012"
+quote = "Leaves: rachis 5.9–7.5 cm long, terminating in a bifurcating tendril"
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 1
+max = 2
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849012"
+quote = "pinnae (1–)2 pairs per leaf, with (3–)4(–5) pairs of leaflets"
+
+[[trait]]
+name = "leaflet_pairs_per_pinna"
+unit = "count"
+min = 3
+max = 5
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849012"
+quote = "pinnae (1–)2 pairs per leaf, with (3–)4(–5) pairs of leaflets"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.4
+max = 1.2
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849012"
+quote = "Fruit: a gigantic craspedium, 40–120 × 7.5–12 cm [Note: https://en.wikipedia.org/wiki/Entada_gigas says pods can reach 2 m]"
+
+[[trait]]
+name = "pod_width"
+unit = "m"
+min = 0.075
+max = 0.12
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849012"
+quote = "Fruit: a gigantic craspedium, 40–120 × 7.5–12 cm"
+
+[[trait]]
+name = "seed_diameter"
+unit = "m"
+min = 0.04
+max = 0.055
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849012"
+quote = "Seeds: circular to slightly cordate, laterally compressed, 4–5.5 cm in diameter [Note: https://en.wikipedia.org/wiki/Entada_gigas says 6 cm]"
+
+[[trait]]
+name = "flower_spike_length"
+unit = "m"
+min = 0.08
+max = 0.25
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9849012"
+quote = "Inflorescence: a spiciform raceme, 8–25 cm long"

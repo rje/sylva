@@ -5,6 +5,11 @@ use crate::recipe::Season;
 use crate::texture::{ImageBuf, TextureSet};
 use glam::{Vec2, Vec3, Vec4};
 
+/// Share of the open sky's light that reaches a surface facing `n`, given what was measured there.
+pub fn open_to_sky(sky: Vec4, n: Vec3) -> f32 {
+    (sky.w + sky.truncate().dot(n)).max(0.0)
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct MeshData {
     pub positions: Vec<Vec3>,
@@ -22,6 +27,9 @@ pub struct MeshData {
     pub bone_ids2: Vec<u16>,
     /// Primary influence weight in `[0.5, 1.0]` (`w1 = 1.0 - w0`, summing strictly to 1.0).
     pub bone_weights2: Vec<f32>,
+    /// Share of the open sky's light that arrives here: `w + xyz · normal`, see [`open_to_sky`]. Empty where it was not measured.
+    /// On a prototype this is relative to the instance's own value, and the two multiply.
+    pub sky: Vec<Vec4>,
     /// Triangle indices (CCW winding).
     pub indices: Vec<u32>,
 }
@@ -102,6 +110,11 @@ impl MeshData {
         self.colors.extend_from_slice(&other.colors);
         self.wind_weights.extend_from_slice(&other.wind_weights);
         self.mat_ids.extend_from_slice(&other.mat_ids);
+        if !self.sky.is_empty() || !other.sky.is_empty() {
+            self.sky.resize(base as usize, Vec4::W);
+            self.sky.extend_from_slice(&other.sky);
+            self.sky.resize(self.positions.len(), Vec4::W);
+        }
         if !self.bone_ids.is_empty() || !other.bone_ids.is_empty() {
             if self.bone_ids.len() < base as usize {
                 self.bone_ids.resize(base as usize, 0);
@@ -184,6 +197,9 @@ impl MeshData {
                     out.colors.push(self.colors.get(old_i).copied().unwrap_or(Vec3::ONE));
                     out.wind_weights.push(self.wind_weights.get(old_i).copied().unwrap_or(0.0));
                     out.mat_ids.push(self.mat_ids.get(old_i).copied().unwrap_or(target_mat));
+                    if let Some(sky) = self.sky.get(old_i) {
+                        out.sky.push(*sky);
+                    }
                     if !self.bone_ids.is_empty() {
                         out.bone_ids.push(self.bone_ids.get(old_i).copied().unwrap_or(0));
                     }

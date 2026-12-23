@@ -1,0 +1,101 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Vitrechina"
+name = "Glass thornbush"
+biome = "fantasy"
+layer = "shrub"
+tree = false
+habitat = "Bright, grazed, stony slopes and dunes. Scattered, or in belts that nothing walks through."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "A sea urchin on land: a low half-ball, wider than tall, of thousands of straight, clear needles that all point outward from one centre. The needles are so many that the surface is a haze of glass; through it one sees a small dark core of red stems and green leaves less than half as wide as the bush. Outline: a clean half-circle with a bristly edge, no branch sticking out. Young: a fist-sized star of 30 to 60 needles. Old: hollow on top where needles have broken, with a bank of glass splinters round the foot."
+branching = "Inside, 8 to 14 short woody stems spread from the root and fork 3 or 4 times into two or three at wide angles (60 to 80 degrees), ending at the surface of the core. Each last twig carries 6 to 12 needles in a tight brush. No stem reaches beyond the core."
+bark = "Core stems are smooth and dark blood red (0.13, 0.012, 0.015), finger-thick, with tiny pale dots. Old ones turn grey-brown (0.17, 0.13, 0.10) and corky at the foot."
+leaves = "Two things. Needles: 0.35 to 0.6 m long, 0.003 to 0.006 m thick, dead straight, round, tapering only in the last fifth to a sharp tip. Clear like glass (index of refraction 1.46), the lowest fifth lime green (0.20, 0.42, 0.04) and fading to colourless. One in ten is snapped off, with a bright flat end. Leaves: small spoon-shaped, 0.02 to 0.035 m long, thick, dark green (0.025, 0.08, 0.02), packed in the core at the feet of the needles."
+flowers_fruit = "In May small white five-petalled flowers, 0.015 m wide, inside the core and visible only as white specks through the needles. In August scarlet berries (0.45, 0.01, 0.01), 0.008 m wide, in the same place: food in a cage."
+seasons = "Evergreen. New needles in April, short and entirely lime green, clear by June. August and September: red berries in the core. In winter hoar frost and snow lie on the needle tips and make a white shell with a gap of air under it. Over a day: the side facing the sun sparkles; just before sunset the core lights up green and red while the needles nearly vanish."
+logic = "Leaves on the outside would be eaten here, so the leaves sit in the middle and light is brought to them. Each needle takes in sunlight at its tip and side and leads it to the leaf at its foot; window plants of real deserts do the same with clear leaf tips. The half-ball is the shape in which needles face the sun at every hour. The needles are silica, useless as food, and also keep the animals out. Small birds that can hop between them eat the berries and spread the seeds."
+glow = "No part makes light. Needles lead light: wherever sun, a torch or a lamp falls on one side, the tips and broken ends on the other side show as white points, and the core brightens. In darkness it is only a faint pale haze."
+wind = "The core does not move. Needles shiver fast and by very little, 5 to 8 times a second, 0.01 m at the tips, so the bush glitters rather than sways. It gives a thin, dry hiss."
+scale = "Knee to waist high on a 1.8 m person and about as wide as they are tall; a needle is as long as their forearm with the hand."
+recognise = [
+    "A low half-ball bristling with straight clear needles that all point outward from the centre, like a sea urchin.",
+    "Needles are colourless glass with lime green feet, as long as a forearm.",
+    "A small, dark core of red stems and green leaves is visible through the needles and nothing sticks out beyond them.",
+    "Wider than tall, with a smooth half-circle outline and splinters on the ground around it.",
+]
+confused_with = "A golden barrel cactus: opaque yellow spines in rows on a solid green ball. A gorse or hawthorn bush has leaves on the outside and irregular branches. The crystal tree is a tree of flat plates with corners."
+
+[build]
+closest = "sagebrush"
+parts = ["stem", "leaf", "spine", "flower", "fruit"]
+hard = "Thousands of thin clear needles: at a distance they must become a haze without flicker, and each is thinner than a pixel beyond a few metres. Light leading is not real transparency; it needs a trick such as brighter tips by sun direction. All needles pointing from one centre while they grow on forked twigs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.65
+max = 1.05
+source = "brief"
+quote = "Knee to waist: an obstacle a player walks round, not a wall."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.3
+max = 2.1
+source = "brief"
+quote = "About twice the height, which makes it a half-ball."
+
+[[trait]]
+name = "core_width"
+unit = "m"
+min = 0.6
+max = 0.9
+source = "brief"
+quote = "The dark middle, under half the bush, so the needles are the main thing."
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.35
+max = 0.6
+source = "brief"
+quote = "Far longer than any real bush thorn, to give the urchin outline."
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.003
+max = 0.006
+source = "brief"
+quote = "Like a knitting needle: thick enough to refract light visibly close up."
+
+[[trait]]
+name = "needle_count"
+unit = "count"
+min = 1500
+max = 4000
+source = "brief"
+quote = "Per bush. Dense enough for a closed haze, sparse enough to see the core."
+
+[[trait]]
+name = "needles_per_twig"
+unit = "count"
+min = 6
+max = 12
+source = "brief"
+quote = "Tight brushes, so the feet merge into the green core."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "brief"
+quote = "Small and thick, hidden between the needle feet."

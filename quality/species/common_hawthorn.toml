@@ -1,0 +1,183 @@
+species = "Crataegus monogyna"
+genus = "Crataegus"
+name = "Common hawthorn"
+biome = "temperate"
+layer = "shrub"
+tree = true
+habitat = "Hedgerows, pasture, scrub and wood edges in full sun."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "Open-grown: a short, often crooked or fluted trunk, sometimes several, under a very dense rounded to broad crown with a tangled twiggy surface and drooping outer branches; often as wide as tall. Exposed or grazed trees are leaning, wind-flagged or flat-topped, with a browse line underneath. In hedges it is a dense thorny thicket. Old trees have twisted, ridged, hollow boles."
+branching = "Branches many, crooked and crossing, leaving at wide angles; long shoots end or are flanked by sharp straight thorns about 1 to 2.5 cm long, and short stubby spur shoots carry rosettes of leaves and the flower clusters. Outer branches arch and hang."
+bark = "Young: smooth grey to grey-brown. Old: dull brown-grey, cracked into narrow long fissures and small rectangular flaking scales that show orange-brown underneath."
+leaves = "Small, 2 to 6 cm, broadly obovate or diamond-shaped with a wedge base, cut at least halfway to the midrib into 3 to 7 lobes with wide gaps, the lobe tips slightly toothed and the sides otherwise smooth. Glossy dark green above, paler below. Alternate on long shoots, bunched on spurs; small leafy stipules on strong shoots."
+flowers_fruit = "May to early June after the leaves: flat clusters of 5 to 25 white (sometimes pink) five-petalled flowers about 12 mm across with many stamens with pink-red anthers and one style, covering the crown like snow. September to winter: dark red oval haws about 10 mm with one stone, in hanging bunches, heavy enough to redden the whole tree."
+seasons = "March to April: leaves out early, fresh green. May: white blossom. June to August: dark dense green. September to October: red haws, leaves turn yellow to russet and fall. November to February: bare, very twiggy dark outline, some shrivelled haws left."
+recognise = ["small deeply lobed leaves", "straight thorns among dense crooked twigs", "masses of flat white flower clusters in May", "bunches of small dark red haws", "short gnarled trunk under a dense rounded head"]
+confused_with = "Midland hawthorn (Crataegus laevigata) has shallow rounded lobes and two stones; blackthorn flowers on bare wood before the leaves and has blue-black sloes and unlobed leaves."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower", "fruit", "spine"]
+hard = "Very high density of fine crooked twigs and tiny cut leaves: the crown must look tangled, not a few big cards. Thorns, spur rosettes, blossom and haw states. Wind-shaped and hedge forms differ a lot from the open-grown tree. No published leaf width was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Hawthorn_in_blosson,_Footpath_47,_Barking_Riverside_-_2023-04-29.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Hawthorn_in_blosson%2C_Footpath_47%2C_Barking_Riverside_-_2023-04-29.jpg/1280px-Hawthorn_in_blosson%2C_Footpath_47%2C_Barking_Riverside_-_2023-04-29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "The wub"
+sha256 = "fdf2eabb449b52c0db2b6efb3631a5e1f19585f98df6f5aaf8199efa658538a8"
+width = 1280
+height = 853
+note = "Lone shrub by an estuary in full flower: a dense rounded mound with arching outer branches to the ground, white all over."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:GT_Hawthorn.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/GT_Hawthorn.jpg/1280px-GT_Hawthorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Chiswick Chap"
+sha256 = "983721bc58c40af877752bc2759db86a5ae6faabf8b25bd94a1d2b39c9e640b4"
+width = 1280
+height = 1707
+note = "Old stem: brown bark cracked into long vertical ridges and flaking strips with pinkish-brown beneath; one small lobed leaf for scale."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Ruhland,_Grenzstr._zwischen_ENVIA-Parkplatz_und_Energie-Schneise,_Wei%C3%9Fdorn,_Rinde,_Nachwinter,_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Ruhland%2C_Grenzstr._zwischen_ENVIA-Parkplatz_und_Energie-Schneise%2C_Wei%C3%9Fdorn%2C_Rinde%2C_Nachwinter%2C_03.jpg/1280px-Ruhland%2C_Grenzstr._zwischen_ENVIA-Parkplatz_und_Energie-Schneise%2C_Wei%C3%9Fdorn%2C_Rinde%2C_Nachwinter%2C_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Wilhelm Zimmerling PAR"
+sha256 = "b8662e18d6b1a1d8b72a2c9df4473884a1fda98bb7ff0df5a280f431e7d852d2"
+width = 1280
+height = 1707
+note = "Weissdorn (hawthorn, species not stated beyond the German name) trunk: grey-brown bark broken into small rectangular scaly plates."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/76087313"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/124488875/large.jpg"
+license = "CC0 1.0"
+author = "nicoweg"
+sha256 = "55e9c4c59079ea288a9513554bb317325284594d6b46183edf0ba3fc8c76bb15"
+width = 1024
+height = 678
+note = "Small leaves with 3 to 7 deep, spreading lobes toothed at the tips, wedge bases, glossy dark green, on grey twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/287322026"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/516615014/large.jpg"
+license = "CC BY 4.0"
+author = "Henrique Pacheco (henriquep)"
+sha256 = "351c6ab0bcf7430ff6223f8109b4dcd9193f9c7f2ddd22e6f62a589a328d2d9e"
+width = 768
+height = 1024
+note = "A flat cluster of white five-petalled flowers with pink anthers above deeply cut leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/247756357"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/442565718/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "2014d7a11636c2b8379de657aaa69c4a0bcbeafd799733cf0f0a1584915b6c3b"
+width = 1024
+height = 768
+note = "A fruiting branch: oval bright red haws in bunches on short spurs along a rough pale stem, leaves mostly gone."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/160233906"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/276870371/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "7a57a02ec174b27fdbbfc170508d5097963a40a302f0e44947a46dc864802c6f"
+width = 1024
+height = 768
+note = "Autumn: arching branches so loaded with dark red haws that they colour the whole side of the bush, small leaves still green."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:20130210Strauch_Hockenheimer_Rheinbogen1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/20130210Strauch_Hockenheimer_Rheinbogen1.jpg/1280px-20130210Strauch_Hockenheimer_Rheinbogen1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "AnRo0002"
+sha256 = "864f8acb5a8fab09c6c691e47c6e3cdf9791ee1eea12444480af33c7985e7b88"
+width = 1280
+height = 1707
+note = "Winter: upright young stems with stiff side shoots at wide angles, short spine-tipped twigs and one leftover haw."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4
+max = 10
+source = "https://en.wikipedia.org/wiki/Crataegus_monogyna"
+quote = "The common hawthorn is a shrub or small tree up to about 10 metres (33 feet) tall [Also https://www.rhs.org.uk/plants/4775/crataegus-monogyna/details: maximum height \"4-8 metres\"] [Note: min from RHS, max from Wikipedia; the Woodland Trust gives up to 15 m]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4
+max = 8
+source = "https://www.rhs.org.uk/plants/4775/crataegus-monogyna/details"
+quote = "4-8 metres Max Spread"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://www.treesandshrubsonline.org/articles/crataegus/crataegus-monogyna/"
+quote = "a comparatively slender trunk (1 to 2 ft in diameter, however, in old specimens) [Note: converted from feet; old trees]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Crataegus_monogyna"
+quote = "20 to 40 mm (3⁄4 to 1+1⁄2 in) long, obovate, and deeply lobed [Also https://www.ucc.ie/en/tree-explorers/trees/a-z/crataegusmonogyna/: \"about 6cm in length\"]"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 7
+source = "https://www.treesandshrubsonline.org/articles/crataegus/crataegus-monogyna/"
+quote = "its leaves are larger and more deeply three- to seven-lobed"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.006
+max = 0.013
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=990"
+quote = "small white flowers 1/4 to 1/2 inch, with 5 petals [converted from inches; UCC: \"about 12mm\"]"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 5
+max = 25
+source = "https://en.wikipedia.org/wiki/Crataegus_monogyna"
+quote = "in corymbs of 5–25 together"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.006
+max = 0.013
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=990"
+quote = "Small dark red pomes, 1/4 to 1/2 inch in diameter [converted; Wikipedia: \"about 10 mm (0.39 in) long\"]"
+
+[[trait]]
+name = "thorn_length"
+unit = "m"
+min = 0.012
+max = 0.025
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=990"
+quote = "bearing obvious, stiff, 1 inch long thorns [Also https://en.wikipedia.org/wiki/Crataegus_monogyna: \"about 12.5 millimetres (1⁄2 inch) long\"] [Note: min from Wikipedia, max from Virginia Tech]"

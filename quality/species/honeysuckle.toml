@@ -1,0 +1,140 @@
+species = "Lonicera periclymenum"
+genus = "Lonicera"
+name = "Honeysuckle (woodbine)"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Woodland, hedges and scrub, climbing over shrubs and young trees; also trails over banks and the woodland floor."
+spacing_m = [1.0, 4.0]
+
+[look]
+habit = "A woody twining climber with no shape of its own: thin stems wind around trunks and branches, climb to the light and then spread as a loose tangle whose free tips hang out. Without a support it sprawls along the ground with sparse paired leaves. Old plants have a few twisted rope-like stems bare below and leafy, flowering crowns above."
+branching = "Stems twine tightly round supports, always the same way (clockwise seen as they rise), sometimes round each other, cutting spiral grooves into saplings. Side shoots come off in opposite pairs, mostly at wide angles. Young shoots purple or reddish and smooth; old stems pale brown with peeling strips."
+bark = "Young stems smooth, green to purple-brown; old stems pale grey-brown, shredding in long thin fibrous strips."
+leaves = "In opposite pairs, simple, oval to egg-shaped or obovate, pointed, edge smooth (rarely lobed on young shoots). Dark to mid green above with a paler midrib, blue-grey green below. Lower pairs short-stalked, uppermost almost stalkless but never joined around the stem."
+flowers_fruit = "Whorls of long flowers at the shoot tips forming a round crown on a short stalk. Each is a slender curved tube splitting into two lips, one lip four-lobed and curled up, one narrow and curled down, with five stamens and a style sticking well out. Buds red-pink to purple, opening cream and ageing to yellow-orange, so one head shows all colours. Fruit is a tight cluster of glossy red berries."
+seasons = "Leafs out very early (January to March), flowers June to September, red berries August to October, leaves fall late autumn; bare twining stems in winter."
+recognise = ["Twining stems spiralling round a support", "Opposite pairs of smooth oval leaves, blue-green below", "Crown of long two-lipped tubes with protruding stamens", "Cream, yellow and pink-red together in one head", "Tight clusters of red berries"]
+confused_with = "Perfoliate and Italian honeysuckle (upper leaf pairs joined into a cup round the stem) and Japanese honeysuckle (flowers in pairs along the stem, black berries)."
+
+[build]
+closest = "wisteria_vine"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Twining around an arbitrary support with a fixed handedness, plus a free-hanging and a ground-trailing form; the flower head is a ring of very thin curved tubes with long stamens that will alias at distance. Stem diameter was not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:%27Lonicera_periclymenum%27_~_Honeysuckle_at_Nuthurst,_West_Sussex,_England_02.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%27Lonicera_periclymenum%27_~_Honeysuckle_at_Nuthurst%2C_West_Sussex%2C_England_02.JPG/1280px-%27Lonicera_periclymenum%27_~_Honeysuckle_at_Nuthurst%2C_West_Sussex%2C_England_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Acabashi"
+sha256 = "c2ea6a31bed6a18f78b3ec07fa37417aa988b66a5d3f3104631661ff35dabac2"
+width = 1280
+height = 853
+note = "Honeysuckle climbing through a laurel hedge (the big glossy leaves are laurel): flower crowns sit on top and on the sunny face, and free young shoots stick up above with small paired leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/46821966"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74257644/large.jpg"
+license = "CC BY 4.0"
+author = "Peter Eriksen"
+sha256 = "601aa48456fe61e3d72ea759c03e7f88baf04f48f108c5b7c8a12a97a0b6a328"
+width = 768
+height = 1024
+note = "A shoot with opposite pairs of smooth oval untoothed leaves on a purplish stem, pale midrib, young purple buds, old brown stems tangled behind."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/258052098"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/462932514/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "42a9a295764759bc7d077b2372fb4f3a2bf0540ba86a3e9088d24fdeae4a66bb"
+width = 1024
+height = 663
+note = "Red young stems twisted round one another like a rope, running across the frame above a pale flower head and rounded leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/47946171"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/76059753/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Yesson"
+sha256 = "0e725cd6c38222e025a03c953b746c4cb4e5cc64b1b9fde1f7c0f7791db42ea0"
+width = 1024
+height = 768
+note = "One flower head from the front: tubes radiating from a centre, white two-lipped mouths turning orange, long stamens sticking out."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/119913813"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/202759401/large.jpg"
+license = "CC BY 4.0"
+author = "Derek Winterburn"
+sha256 = "cd4227b707027dec94ebb1c1ec58fe6b2d7f3b16857d25b663de6c3c26e71dbd"
+width = 1024
+height = 683
+note = "A cream-yellow head seen side-on: curved tubes standing upright from the top pair of leaves, lips curled back."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/307303586"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/554271855/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "846a732715b0e17389295dc469153a9819a82b82a4a2fbf5ab97071c0810bcdb"
+width = 768
+height = 1024
+note = "Autumn: a tight cluster of glossy dark red berries at the shoot tip, leaves dull dark green above."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/6813247"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8670533/large.jpg"
+license = "CC BY 4.0"
+author = "Carrie Seltzer"
+sha256 = "27bfad88d27739fb483c697b56f520bea9e4608354a4f34e0ba68070b0db0c3e"
+width = 768
+height = 1024
+note = "A head in bud over ivy: slender rose-pink tubes radiating before they open (ivy leaves behind)."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 6.0
+source = "https://plants.ces.ncsu.edu/plants/lonicera-periclymenum/"
+quote = "\"Height: 10 ft. 0 in. - 20 ft. 0 in.\" (converted from feet) [Also https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38155: \"A deciduous climber, often semi-herbaceous, to 6 m high.\"]"
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 0.9
+max = 1.8
+source = "https://plants.ces.ncsu.edu/plants/lonicera-periclymenum/"
+quote = "Width: \"3 ft. 0 in. - 6 ft. 0 in.\" (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38155"
+quote = "Opposite, simple, 3-7 cm long, stalked, entire or shallowly toothed, oval to lanceolate (converted from cm)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://www.treesandshrubsonline.org/articles/lonicera/lonicera-periclymenum/"
+quote = "Leaves 1½ to 2½ in. long, 1 to 1½ in. wide (converted from inches)"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.04
+max = 0.05
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38155"
+quote = "corolla funnel-shaped, 2-lipped, white or yellow, often tinged purple outside, 40-50 mm with the style protruding (converted from mm)"

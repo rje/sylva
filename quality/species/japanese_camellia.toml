@@ -1,0 +1,177 @@
+species = "Camellia japonica"
+genus = "Camellia"
+name = "Japanese camellia"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Woodland edge and coastal forest in Japan, Korea and China; in gardens in part shade on moist, acid, well-drained soil."
+spacing_m = [1.8, 3.6]
+
+[look]
+habit = "A very dense evergreen shrub or small tree, erect, columnar to broadly pyramidal, so full of leaf that the outline is nearly solid and little wood shows. Young plants are upright and narrow; old ones become broad, rounded, several-trunked small trees, often bare below where lower limbs have been removed or shaded out."
+branching = "Several ascending trunks from low down, or one short trunk forking within half a metre into 3 to 5 steeply rising limbs, which fork again into many short twigs. Leaves are alternate, one at a node, along the current and previous year's shoots, tending to lie in flattish sprays. Young shoots are brown to reddish brown with dark lenticels; no square or angled stems, no paired buds."
+bark = "Smooth, thin, grey to light brown or grey-brown, often mottled with pale and green lichen patches; no ridges or plates even on old trunks. Young twigs brown to red-brown, dotted."
+leaves = "Simple, alternate, stiff and leathery, ovate to elliptic with a wedge-shaped base and a short, abrupt or drawn-out point. Margin finely and sharply serrate all round, each tooth tipped by a tiny black gland. 7 to 8 pairs of faint side veins that loop before the edge; the pale yellow-green midrib is the only strong vein. Upper side very dark, mirror-glossy green that throws white highlights; lower side paler, matt, dotted dark. Petiole short and stout, often curved so the blade lies flat or droops."
+flowers_fruit = "Large solitary flowers, almost stalkless, at shoot ends and upper leaf axils, facing outward; wild type red, cup-shaped, 5 to 7 overlapping petals round a thick white-and-yellow tube of stamens; garden forms white, pink, red or striped, single to fully double (a flat rosette of dozens of petals). Spent flowers drop whole and litter the ground. Buds are plump, green, scaly. Fruit a hard, round, glossy green to reddish capsule 1.3 to 2.5 cm (bigger in some forms), splitting brown in autumn."
+seasons = "Evergreen: the same dense dark mass all year. Flower buds fat from late summer; flowers from late autumn to mid-spring (mostly February to April); pale bright new leaves in April and May against the dark old ones; capsules ripen September to October. A few old leaves turn yellow and fall in spring."
+recognise = [
+  "Very glossy, very dark, stiff oval leaves with finely toothed edges, set alternately",
+  "Big single rose-like flowers with a central column of yellow-tipped stamens, in winter and early spring, on a fully leafed shrub",
+  "Dense, solid evergreen crown down a smooth pale grey-brown multi-stemmed frame",
+  "Whole fallen flowers lying under the bush",
+]
+confused_with = "Camellia sasanqua has smaller, duller leaves, hairy young shoots, flatter fragrant autumn flowers that shatter into separate petals. Rhododendron leaves are untoothed, longer and whorled at the shoot ends, with flowers in trusses. Holly has spiny leaves and tiny flowers."
+
+[build]
+closest = "rhododendron"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "The high gloss and thickness of the leaf, without which it reads as a generic evergreen; the density of the crown (very many leaves, little visible wood, heavy overdraw on the traditional path); double flowers with many petals in spiral rows. Black gland tips on the teeth are too small to model. Bark and trunk diameter: no published diameter found, so none is given; judge from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/400215110"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/734383033/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "712e9399b0bd964604e85c2478758fabbda3b2c6ec0b05d869e3d2ac4298ca33"
+width = 1024
+height = 867
+note = "Old garden camellia in March: a broad, dense, dark dome wider than tall, its glossy leaves glinting, red flowers scattered evenly over the outer shell, a few shoots sticking up from the top."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/272722058"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/490656107/large.jpeg"
+license = "CC BY 4.0"
+author = "Audrey Witherington (audrey2k1)"
+sha256 = "7a390885e22b8e5b950e71b2b3f94682da44988192d298049fb2869fb4f58a65"
+width = 768
+height = 1024
+note = "Small tree form, lower side cleared: short trunk forking low into several steeply ascending, smooth, lichen-patched grey limbs, with foliage massed in the upper crown."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/203608063"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/359761577/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell (biocelt)"
+sha256 = "9a67051edf14d63116c6d11b623ccfca9fc77ae9f2bf5fae59442ff58bfde72e"
+width = 885
+height = 1024
+note = "One shoot close up: alternate leaves on curved short stalks, elliptic with a short point, finely toothed, very glossy, pale midrib and faint looping side veins; twig brown with dark dots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/196976746"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/346811005/large.jpeg"
+license = "CC BY 4.0"
+author = "Roman A. Lagazyuk (Роман А. Лагазюк) (ro_ko)"
+sha256 = "a04edf4c4f1ffe6c712d689258b7bed8f7a937105628fc9a0c67fb07426c5337"
+width = 768
+height = 1024
+note = "A leafy spray from a glasshouse plant: leaves lie in loose flat layers, narrower and longer-pointed than in other forms, on red-brown twigs, with small green buds at the tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/302767808"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/545660064/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "de473969277e1caf7ca9ce7e9a24ce421dcf55c82da3fd492e8ddf0966b4b80e"
+width = 1024
+height = 768
+note = "A striped semi-double flower with its boss of yellow anthers on a pale column, stalkless among sharply toothed leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/176660659"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/307161003/large.jpg"
+license = "CC0 1.0"
+author = "Kathy Daniel (kdaniel20816)"
+sha256 = "097280bc88acdeab3f504e4b42890854807b8f396f3407d4ad0d655984f67c88"
+width = 768
+height = 1024
+note = "Unripe fruit: a smooth, glossy, yellow-green globe with shallow creases and brown corky flecks, much broader than the petiole, sitting among the leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/2807710"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/3190034/large.JPG"
+license = "CC BY-SA 4.0"
+author = "harum.koh (harumkoh)"
+sha256 = "c7be860ffdc1240fe2c6fe32050ff8c75962bffa53e00a31a75ac45998b076d7"
+width = 1024
+height = 683
+note = "Flowers shed whole on the leaf litter, stamen column still inside each, petals joined at the base."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 4.5
+source = "https://landscapeplants.oregonstate.edu/plants/camellia-japonica"
+quote = "Broadleaf evergreen shrub, 10-15 ft (3-4.5 m) high, usually dense pyramidal. [Also https://plants.ces.ncsu.edu/plants/camellia-japonica/: \"Height: 10 ft. 0 in. - 13 ft. 0 in.\"] [Also https://syhuherbarium.sls.cuhk.edu.hk/collections/factsheet-pro/camellia-japonica/: \"Height 1.5 - 6 m\"] [Note: https://www.treesandshrubsonline.org/articles/camellia/camellia-japonica/ gives \"30 to 40 ft high\" for wild trees; the garden range is used]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.5
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/camellia-japonica/"
+quote = "Width: 5 ft. 0 in. - 10 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://plants.ces.ncsu.edu/plants/camellia-japonica/"
+quote = "\"Leaf Length: 3-6 inches\" in the attribute list, but the leaf description says \"dark green leaves are 2-4 in. long\"; the description is used (converted from inches). [Also https://landscapeplants.oregonstate.edu/plants/camellia-japonica: \"2.5-10 cm long\"] [Also https://syhuherbarium.sls.cuhk.edu.hk/collections/factsheet-pro/camellia-japonica/: \"Length 5 - 12 cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://syhuherbarium.sls.cuhk.edu.hk/collections/factsheet-pro/camellia-japonica/"
+quote = "Leaf dimension: Length 5 - 12 cm, Width 3 - 6 cm (the page sets Chinese labels beside the English ones)"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.008
+max = 0.015
+source = "https://syhuherbarium.sls.cuhk.edu.hk/collections/factsheet-pro/camellia-japonica/"
+quote = "Petiole length: Length 8 - 15 mm"
+
+[[trait]]
+name = "lateral_vein_pairs"
+unit = "count"
+min = 7
+max = 8
+source = "https://syhuherbarium.sls.cuhk.edu.hk/collections/factsheet-pro/camellia-japonica/"
+quote = "Number of lateral vein on leaf blade: 7 - 8 pairs"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.06
+max = 0.13
+source = "https://landscapeplants.oregonstate.edu/plants/camellia-japonica"
+quote = "Flowers perfect, not fragrant, 6-13 cm across; white, pink, rose and red, with many different forms"
+
+[[trait]]
+name = "petals_single_flower"
+unit = "count"
+min = 5
+max = 7
+source = "https://syhuherbarium.sls.cuhk.edu.hk/collections/factsheet-pro/camellia-japonica/"
+quote = "Number of corolla lobe/petal: 6 - 7 [Also https://www.treesandshrubsonline.org/articles/camellia/camellia-japonica/: \"petals normally five, but usually more in cultivated plants\"] (min from the second, max from the first; double cultivars have many more)"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.013
+max = 0.025
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=486"
+quote = "Fruit: Dry, round, woody capsule 1/2 to 1 inch long (converted from inches)"

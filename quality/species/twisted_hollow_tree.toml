@@ -1,0 +1,126 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Tortocava"
+name = "Twisted hollow tree"
+biome = "fantasy"
+layer = "canopy"
+tree = true
+habitat = "Old forest clearings and field edges, always where a big tree died. Single or in loose groups on the stumps of a former wood."
+spacing_m = [9.0, 18.0]
+
+[look]
+habit = "A squat tree whose trunk is a cage. Four to six flat straps of wood climb from the ground round an empty middle, all winding the same way for half to three quarters of a turn, bulging apart in the lower half and drawing together at a narrow neck, like a loosely wrung cloth. You see daylight through the trunk from every side. Above the neck each strap leaves as one limb, bent sideways in the direction of the twist, so the crown seen from above is a pinwheel with a hole in its middle. Crown as wide as the tree is tall, made of flat pads at different heights. Young: a loose bundle of leaning rods around a rotten stump. Old: straps thicker, gaps narrower near the neck, one strap often dead and grey."
+branching = "Straps lean 35 to 50 degrees from upright at the bulge and stand almost upright at foot and neck. They never cross or join between foot and neck. Each limb leaves the neck at 60 to 75 degrees from upright and keeps curving the same way round, like a hooked arm of a pinwheel; it gives off 3 to 5 short side branches, only from its outer curve, each ending in one pad of twigs. Shoots are short, knuckled and turn upward."
+bark = "Outside of the straps: ash grey (0.24, 0.23, 0.21), fibrous, with long shallow grooves that follow the twist, not the vertical. Inside faces and strap edges have no bark: bare, smooth, wine-red wood (0.20, 0.035, 0.03) with a soft polish. Sapling rods are smooth olive-brown (0.16, 0.13, 0.06). Old trees have pale grey lichen spots on the upper side of the limbs and crumbly dark brown litter (0.04, 0.025, 0.015) filling the lowest 0.3 to 0.6 m of the hollow."
+leaves = "Round to slightly kidney-shaped, 0.035 to 0.06 m across, smooth edge, 5 veins spreading from the stalk; thin but stiff. Upper side bronze-olive (0.13, 0.12, 0.03), underside dull copper (0.25, 0.11, 0.05). They sit flat and overlapping like coins in level pads 1 to 2.2 m wide and only 0.2 to 0.4 m thick, with clear air between pads. No leaves above the hollow."
+flowers_fruit = "In May, tight clusters of 5 to 9 cream bells (0.70, 0.62, 0.40), each 0.012 m long, straight on the old wood of the limbs. In September single black berries 0.01 m wide in the same places."
+seasons = "April: copper-red new leaves. June to September: bronze-olive. October: clear rust-red (0.32, 0.06, 0.02). November to March: bare, when the pinwheel limbs and cage show best; the hollow is heaped with red leaves."
+logic = "The seed sprouts in the bark of a dead standing tree, and its shoots wind up the dead trunk for support. The trunk inside rots away and feeds them; what is left is a cage in the shape of the vanished tree. The limbs all swing outward and leave the crown open above the neck, so rain and part of the leaves fall down the middle and the tree goes on feeding from the heap inside. The bulge is widest where the old trunk held the most rot."
+glow = "Only the rotting litter inside and a hand-high band of wood above it: foxfire, pale yellow-green (0.55, 1.0, 0.30), 0.5 to 2 nits, in soft patches 0.05 to 0.3 m wide with dark gaps, fading out by a third of the way up. Seen through the gaps after dark it outlines the straps from behind. Steady, no pulsing; brighter in wet weeks, gone in frost. The outside of the tree never glows. By day nothing shows."
+wind = "The cage twists as one, a few degrees at the neck, with a period of about 2 s, tightening in gusts along its own turn. The pads tilt and nod like trays, each in its own time (about 1 s), and the coin leaves shiver and flash copper."
+scale = "A 1.8 m person can slip sideways through a gap at the bulge and stand upright in the hollow with arms half spread; the neck is at two to nearly three times their height."
+recognise = [
+    "The trunk is an open cage of 4 to 6 broad flat straps with daylight visible right through it.",
+    "All straps wind round the hollow in the same direction and never cross.",
+    "The trunk is fat below and pinched to a narrow neck above, like a spindle.",
+    "Limbs sweep out sideways like a pinwheel and carry thin, flat, separate pads of small round bronze leaves.",
+    "Strap outsides are ash grey, insides bare wine-red.",
+]
+confused_with = "A strangler fig: its roots cross and fuse into a net, and its crown is a dense green dome. An old hollow oak has one hole in a solid trunk. The world tree has straight strands, a solid trunk above the arches and a bowl crown."
+
+[build]
+closest = "olive_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The trunk: several flat (not round) straps on a helix with nothing in the middle, bark on one face and polished wood on the other. Limbs that all curve the same way. A glow map, which Sylva does not have yet. Leaf pads must stay flat and separate instead of merging into a round crown."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7.0
+max = 11.0
+source = "brief"
+quote = "A small tree, so that the hollow trunk is a big part of the picture and can be a hiding place in a game."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.0
+max = 11.0
+source = "brief"
+quote = "As wide as tall, since the limbs go sideways."
+
+[[trait]]
+name = "cage_height"
+unit = "m"
+min = 3.6
+max = 5.0
+source = "brief"
+quote = "Ground to neck, nearly half the height: this is the plant's main mark."
+
+[[trait]]
+name = "bulge_diameter"
+unit = "m"
+min = 1.9
+max = 2.8
+source = "brief"
+quote = "Outside width at the widest part. Leaves room for a standing person inside."
+
+[[trait]]
+name = "neck_diameter"
+unit = "m"
+min = 0.7
+max = 1.1
+source = "brief"
+quote = "Outside width at the narrowest part, well under half the bulge, so the spindle shape reads at a distance."
+
+[[trait]]
+name = "strap_count"
+unit = "count"
+min = 4
+max = 6
+source = "brief"
+quote = "Fewer than 4 does not make a cage; more than 6 closes the gaps. The more straps, the narrower each one."
+
+[[trait]]
+name = "strap_width"
+unit = "m"
+min = 0.4
+max = 0.7
+source = "brief"
+quote = "Along the face of the strap. Two to four times wider than the strap is thick (0.12 to 0.22 m)."
+
+[[trait]]
+name = "gap_width"
+unit = "m"
+min = 0.25
+max = 0.6
+source = "brief"
+quote = "Square to the straps at the bulge. A person can squeeze through the widest ones."
+
+[[trait]]
+name = "strap_twist"
+unit = "deg"
+min = 180.0
+max = 270.0
+source = "brief"
+quote = "Turn from foot to neck. Less looks like a leaning bundle, more would lay the straps nearly flat."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.035
+max = 0.06
+source = "brief"
+quote = "Coin-sized leaves make the pads look like thin plates."
+
+[[trait]]
+name = "pad_width"
+unit = "m"
+min = 1.0
+max = 2.2
+source = "brief"
+quote = "Small enough that 12 to 25 separate pads fit in the crown."

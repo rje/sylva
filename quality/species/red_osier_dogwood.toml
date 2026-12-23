@@ -1,0 +1,191 @@
+species = "Cornus sericea"
+genus = "Cornus"
+name = "Red-osier dogwood"
+biome = "wetland"
+layer = "shrub"
+tree = false
+habitat = "Stream banks, floodplains, shrub swamps and damp woodland edges across northern and western North America, often in thickets."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A loose, rounded, many-stemmed clump, about as wide as tall, spreading by lower stems that lie down and root, so plants merge into thickets. In full sun dense and compact with many side shoots; in shade open and sprawling with few branches."
+branching = "Branches and buds in OPPOSITE pairs. Many slender, straight, mostly unbranched young stems rising from the base at steep angles; older stems fork, arch outward and the lowest lie along the ground. Twigs thin, under 2 mm at the tips."
+bark = "Young stems smooth and glossy, bright red to dark blood-red (deepest in winter, greener in spring), dotted with many pale raised lenticels. Old stem bases turn grey-brown and crack."
+leaves = "Opposite, simple, ovate to lance-oval, entire smooth edge, pointed tip, rounded to wedge base, short red-tinged petiole. 5 to 7 side veins each side curving forward and running nearly parallel to the edge toward the tip (arcuate). Upper side medium to dark green with sunken veins; underside paler, whitish green with fine flat hairs."
+flowers_fruit = "Flat-topped clusters (cymes) 2 to 6 cm across of small four-petalled creamy white flowers at shoot tips, late spring to early summer. Fruit: round white (sometimes bluish) berries 4 to 10 mm, 10 to 30 to a cluster, on reddish stalks, late summer."
+seasons = "Dec-Mar: bare bright red stems, the plant's strongest look. Apr-May: leaves open, stems duller. May-Jun: white flower heads. Aug-Sep: white berries. Sep-Oct: leaves turn orange, red to purple. Nov: leaf fall, stems redden."
+recognise = ["a clump of straight bright red stems in winter", "opposite oval leaves with smooth edges and veins curving toward the tip", "flat heads of small white flowers then white berries", "pale lenticel dots on glossy red bark"]
+confused_with = "Common dogwood (Cornus sanguinea) has duller red-green stems, hairier rounder leaves and black fruit; Siberian dogwood (C. alba) is nearly identical but does not spread by rooting stems and has pointed-ended fruit stones; red willows have long alternate narrow leaves."
+
+[build]
+closest = "sagebrush"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The bare winter clump is the main look: many clean, smooth, saturated red stems with opposite forks and pale lenticels, which needs stem colour by age. Arcuate veins and rooting, arching lower stems. No published stem diameter at the base was found (only that twigs are under 2 mm); judge it from the photos, roughly finger to thumb thickness."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/80861808"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132572557/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "b67e0db3be9e2d682e97cfaf2b5b6911eac4360426431ae8693a2558c20a210f"
+width = 768
+height = 1024
+note = "Summer shrub: a dense rounded mound of small opposite leaves to the ground, dotted all over with small white flower heads."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/106284513"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/178514444/large.jpg"
+license = "CC0"
+author = "Sean Haight (sean579)"
+sha256 = "34a8e5f91ab419861f34a85596f3f902a099ca90fc225860ffbc21c51db7f9cd"
+width = 768
+height = 1024
+note = "Winter clump by water: dozens of thin straight red-purple stems fanning up from one base, a few arching over to the ground."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/149472533"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/257572362/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "b9eebb13ecd05253e606c8e1e4d1b8524caac759753e08964cedea5ef429c1e1"
+width = 768
+height = 1024
+note = "Winter stems close: glossy scarlet, smooth, speckled pale, forking in opposite pairs, thickening to a few old stems at the base."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/393395"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/492353/large.jpg"
+license = "CC BY 4.0"
+author = "Ken-ichi Ueda (kueda)"
+sha256 = "3fa9ff4dd888afd3dc4a4155b00329ea6e10d3c8926a4e1120c13481736aa249"
+width = 1024
+height = 683
+note = "Upper side of one leaf: oval with a short point, smooth wavy edge, about six side veins each side curving forward toward the tip, reddish petiole."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/80861808"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132572542/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "ce6663f969607e1bc26d43cabf763adfa13ba5a88c20bdcb8214dcd86e80a10a"
+width = 768
+height = 1024
+note = "A dark red stem with pale lenticels, opposite side twigs and broad pale-green opposite leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/12390626"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/17856122/large.jpeg"
+license = "CC0"
+author = "Rod (rbelshee)"
+sha256 = "9fc881c361b611d0a3c6a3f355f6ca48b8743b840fd1d21fad005116fcd7328d"
+width = 768
+height = 1024
+note = "Flat-topped head of many tiny cream four-petalled flowers with long stamens above a pair of leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/390204"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/488095/large.JPG"
+license = "CC BY 4.0"
+author = "Justin (justin2)"
+sha256 = "a676e3656fc71885f3914d9c83f9efdb3bb2620110ec0f307eaa7a9361d640d4"
+width = 384
+height = 512
+note = "White berries on red-purple branched stalks; the leaf underside is much paler than the top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/253237958"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/453391316/large.jpeg"
+license = "CC BY 4.0"
+author = "Millie Basden (milliebasden)"
+sha256 = "5461dbffd1c2c3c9c22cba85ec0c58a3cad98fb15453297936530fb970cfc320"
+width = 1024
+height = 683
+note = "Autumn: leaves hang from thin dark red shoots, turning yellow-green with red and purple patches."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/cornus-sericea/"
+quote = "\"Height: 5 ft. 0 in. - 9 ft. 0 in.\" (converted) [https://research.fs.usda.gov/feis/species-reviews/corser: \"grows 3 to 20 feet (1-6 m) tall and often as wide\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.5
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/cornus-sericea/"
+quote = "Width: 5 ft. 0 in. - 10 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=7761"
+quote = "lvs lanceolate to elliptic or ovate, mostly 5–10 cm and a third to two-thirds as wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.064
+source = "https://extension.usu.edu/treebrowser/catalog/dogwood-red-osier-red-stemmed.php"
+quote = "2-5\" in length and 1\" to 2-1/2\" in width, approximately 5 vein pairs (converted from inches)"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 5
+max = 7
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=7761"
+quote = "lateral veins in well grown lvs 5–7 to a side"
+
+[[trait]]
+name = "inflorescence_width"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://research.fs.usda.gov/feis/species-reviews/corser"
+quote = "Inflorescences generally have 4 to 6 main branches and measure 0.8 to 2.4 inches (2-6 cm) across"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.002
+max = 0.004
+source = "https://research.fs.usda.gov/feis/species-reviews/corser"
+quote = "Individual flowers have 4 stamens and 4 petals that are 2 to 4 mm"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.004
+max = 0.01
+source = "https://research.fs.usda.gov/feis/species-reviews/corser"
+quote = "white to blue, berry-like drupes that measure 4 to 10 mm in diameter"
+
+[[trait]]
+name = "fruits_per_cluster"
+unit = "count"
+min = 10
+max = 30
+source = "https://research.fs.usda.gov/feis/species-reviews/corser"
+quote = "Generally 10 to 30 fruits develop per inflorescence"
+
+[[trait]]
+name = "stems_per_shrub"
+unit = "count"
+min = 10
+max = 25
+source = "https://research.fs.usda.gov/feis/species-reviews/corser"
+quote = "\"the average number of stems/shrub was 18.3, and the canopy diameter of shrubs averaged 4.1 feet (1.3 m)\" (a study of 186 Wisconsin shrubs; min and max are a chosen spread around that mean)"

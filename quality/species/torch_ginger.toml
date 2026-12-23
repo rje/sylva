@@ -1,0 +1,153 @@
+species = "Etlingera elatior"
+genus = "Etlingera"
+name = "Torch ginger"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Moist tropical forest edges and clearings of Southeast Asia, and gardens; rich wet soil, full sun to part shade."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "A tall dense colony of straight cane-like leafy stems standing shoulder to shoulder from a creeping rhizome, upright and arching slightly near the tips, much taller than a person. The lower metre or two of the canes is largely bare, so the clump is see-through below and leafy above. Separate, much shorter leafless flower stalks come straight out of the ground among or beside the canes, each topped by one head."
+branching = "No branching. Each leafy stem is a pseudostem of tight sheaths, 2 to 4 cm thick, carrying 15 to 30 leaves alternately in two ranks in one flat plane, held out at about 45 to 70 degrees; the lowest leaves are much smaller. Flower stalks rise separately from the rhizome."
+bark = "none. Canes smooth, green to grey-green, with a few brown blotches."
+leaves = "Elliptical-oblong blades 20 to 90 cm long and 8 to 20 cm wide on a very short stalk, base rounded or heart-shaped, short narrow point. Margin strongly wavy. Pale midrib, dense fine parallel side veins running obliquely to the edge. Glossy green above; often flushed purplish below when young."
+flowers_fruit = "The mark of the plant: a single waxy head like a torch or porcelain rose on a thick bare stalk 0.5 to 2.5 m tall covered in clasping scales. A skirt of large spreading to drooping bracts (7 to 18 cm long, crimson, pink or pale pink with thin white edges) surrounds a tall central cone of many small tightly overlapping white-edged bracts; small red flowers with yellow-edged lips stick out in a ring round the cone. Buds are pointed spindles. Fruit a knobbly ball 10 to 20 cm across of round red-brown berries."
+seasons = "Evergreen and flowering on and off all year; heads last weeks then brown, fruit balls ripen red."
+recognise = [
+  "Waxy red or pink head with a flat-spreading outer skirt of bracts and a tight cone in the middle",
+  "Head on its own leafless stalk rising from the ground, apart from the leafy canes",
+  "Very tall straight canes with two ranks of long wavy-edged leaves",
+  "Thin white edge on every bract",
+]
+confused_with = "Red ginger (Alpinia purpurata: loose upright spike at the tip of a leafy stem), beehive ginger (brush- or hive-shaped head without the spreading skirt), protea (woody shrub with small stiff leaves)."
+
+[build]
+closest = "giant_bamboo"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The head: two quite different kinds of bract (a skirt of large reflexing waxy ones and a cone of hundreds of small overlapping ones) on a leafless stalk separate from the leafy canes. Sylva must place two shoot types in one clump. No published clump width or head diameter was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Etlingera_elatior_in_St.Lucia_(by_Moon_rabbit_365).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Etlingera_elatior_in_St.Lucia_%28by_Moon_rabbit_365%29.jpg/1280px-Etlingera_elatior_in_St.Lucia_%28by_Moon_rabbit_365%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Moon rabbit 365"
+sha256 = "97f9b72838c5ea3d8681f662ed34b995626a8475099124d637ec2cd318efd2f0"
+width = 1280
+height = 956
+note = "Clump interior: many straight grey-green canes, two heads on leafless scaled stalks at different heights (one young, one with a tall mature cone) and a pointed bud; leaves mostly high up."
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Etlingera_elatior_3.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Etlingera_elatior_3.jpg/500px-Etlingera_elatior_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "George Muttathil Pulikurumba"
+sha256 = "0df02824f3a8dd4458a57377f73cb0e037abe3bbd8b32bf1082ee515a5825950"
+width = 500
+height = 885
+note = "A single flowering stalk from the ground: scaled bare stem banded green and brown, swollen red base of the head, spreading outer bracts and conical centre, with a small bud beside it."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Etlingera_elatior_4zz.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Etlingera_elatior_4zz.jpg/1280px-Etlingera_elatior_4zz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Photo by David J. Stang"
+sha256 = "6e8a861237bf6c28e6b4f362d634bfcfa136ce1e39198a6e39decee28743fbc0"
+width = 1280
+height = 853
+note = "One leaf from the side of a cane: oblong with a markedly wavy edge, pale midrib, short stalk, fine oblique veins; canes behind."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Etlingera_elatior_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Etlingera_elatior_kz01.jpg/1280px-Etlingera_elatior_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "ffa673db3579a547ff5603442b64747408d8dfe203c187f6406b7dd1133dd6a5"
+width = 1280
+height = 960
+note = "Head seen from above: rings of small white-edged bracts, a circle of red flowers with yellow-edged lips, long rounded outer bracts."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Etlingera_elatior,_Philippine_Eagle_Center,_Davao,_Philippines.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/0/0c/Etlingera_elatior%2C_Philippine_Eagle_Center%2C_Davao%2C_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Julia Sumangil"
+sha256 = "e77e0e1da0a37bde2c4cf5d2c5317d11a75c1576dd3056e8fe072306fe1c8d59"
+width = 820
+height = 1000
+note = "Two fresh heads: tight cone of small bracts like scales above a skirt of large glossy ones."
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Etlingera_elatior_11zz.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Etlingera_elatior_11zz.jpg/1280px-Etlingera_elatior_11zz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Photo by David J. Stang"
+sha256 = "06d35dc5d9427b29ce07c0062cbb70ec83ce03554393c3f41c6beaeae065e00b"
+width = 1280
+height = 853
+note = "Fruiting head: an egg-shaped knobbly mass of red-brown berries on the old stalk, with thick canes and small young leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 6.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/9/1990"
+quote = "It is a rhizomatous, herbaceous perennial that grows upright, slightly arching towards the tips, about 2 - 6 m tall and forming large colonies. [Also https://uses.plantnet-project.org/en/Etlingera_elatior_(PROSEA): \"Leafy stem 2.5-5 m × 2-4 cm.\"]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Etlingera_elatior_(PROSEA)"
+quote = "Leafy stem 2.5-5 m × 2-4 cm."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.9
+source = "https://uses.plantnet-project.org/en/Etlingera_elatior_(PROSEA)"
+quote = "blade elliptical-oblong, 20-90 cm × 10-20 cm, base rounded or cordate, margins wavy [Note: NParks gives 38-85 cm × 8-18 cm]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Etlingera_elatior_(PROSEA)"
+quote = "blade elliptical-oblong, 20-90 cm × 10-20 cm"
+
+[[trait]]
+name = "leaves_per_stem"
+unit = "count"
+min = 15
+max = 30
+source = "https://uses.plantnet-project.org/en/Etlingera_elatior_(PROSEA)"
+quote = "Leaves 15-30, the lowest much smaller than the higher ones [Note: NParks gives 14-34]"
+
+[[trait]]
+name = "flower_stalk_height"
+unit = "m"
+min = 0.5
+max = 2.5
+source = "https://uses.plantnet-project.org/en/Etlingera_elatior_(PROSEA)"
+quote = "Peduncle 0.5-2.5 m × 1.5-2.5 cm [Note: NParks gives 60-200 cm]"
+
+[[trait]]
+name = "outer_bract_length"
+unit = "m"
+min = 0.07
+max = 0.18
+source = "https://uses.plantnet-project.org/en/Etlingera_elatior_(PROSEA)"
+quote = "involucral bracts elliptical, 7-18 cm × 1-7 cm, crimson-pink, fleshy, spreading with apices reflexed at flowering"
+
+[[trait]]
+name = "fruit_head_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Etlingera_elatior_(PROSEA)"
+quote = "Fruiting head subglobose, about 10-20 cm in diameter"

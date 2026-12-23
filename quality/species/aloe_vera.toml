@@ -1,0 +1,137 @@
+species = "Aloe vera"
+genus = "Aloe"
+name = "Aloe vera"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Dry, sunny rocky or sandy ground; native to the Arabian Peninsula, widely grown and naturalised in warm dry places and common in pots and gardens."
+spacing_m = [0.4, 1.0]
+
+[look]
+habit = "A stemless or very short-stemmed rosette of thick, tapering, upward-reaching leaves, spreading by offsets into a crowded clump of rosettes of mixed size. Young plants are flat and fan-like with the leaves in two ranks, often spotted; grown rosettes are spiral, the inner leaves nearly upright and the outer ones leaning out and arching, old dry leaf tips twisting. Grown unbranched flower stalks stand well above the leaves."
+branching = "None above ground apart from the flower stalk, which may fork once or twice into side spikes. Offsets come from the base."
+bark = "none"
+leaves = "Narrow triangular blades, widest at the sheathing base and tapering evenly to a fine point, very thick and fleshy, channelled (concave) above and rounded below, often curving. Grown leaves 0.3 to 0.5 m long and up to 8 cm broad at the base. Grey-green to green, matte, turning pinkish to rusty brown in hard sun or drought; juveniles carry many oval pale spots on both faces, adults usually few or none. Both edges have a row of small firm triangular teeth, pale or reddish, evenly spaced roughly 1 cm or a little more apart (not a trait: the one figure found is garbled)."
+flowers_fruit = "An upright leafless stalk from among the leaves ending in a dense, narrow cylindrical spike of many hanging tubular flowers 2 to 3 cm long, yellow (orange or red in some forms). Buds point up or out at the tip, open flowers hang at the bottom; flowering runs from the bottom up."
+seasons = "Evergreen. Flower spikes mostly in summer (also other times in warm places). Drought and strong sun redden the leaves."
+recognise = ["a rosette of thick, smooth, tapering channelled leaves with no stem", "small evenly spaced teeth along both edges, no long terminal black spine", "grey-green leaves, pale-spotted when young", "tall bare stalk with a bottlebrush-like spike of hanging yellow tubes"]
+confused_with = "Agave: stiffer fibrous leaves with a hard dark end spine and a huge once-only flower mast. Aloe arborescens: a branching shrub on stems with strongly recurved leaves, long teeth and red spikes."
+
+[build]
+closest = "agave"
+parts = ["leaf", "stem", "flower"]
+hard = "Leaves need real volume: a U-channelled upper face, rounded back, thickness tapering to the tip, and teeth on the two edges, not a flat card. Spiral rosette against two-ranked juveniles, and clumping offsets. No source found for leaf count per rosette (photos suggest about 12 to 20, not verified) or leaf thickness. Kew and Flora of North America refused requests, so sizes are from extension services and encyclopedias that disagree: height 0.3 to 1 m."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Aloe_vera_Lanzarote.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Aloe_vera_Lanzarote.jpg/1280px-Aloe_vera_Lanzarote.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "H. Zell"
+sha256 = "94ff59d3ecc3979a4fc518b1dc231c2357c52bf9a47dd84ad157ae4619a1bdf4"
+width = 1280
+height = 1948
+note = "Wild-growing plant on a sandy slope: upright tapering channelled leaves reddened to pink-brown by sun, toothed edges, dry twisted tips, a small offset rosette beside it, and one unbranched stalk with a dense spike of hanging yellow flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/362752705"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/662108340/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "ac681eff397989fe434bcde7d0d530ee606fade6d33653618c149b845996dd89"
+width = 768
+height = 1024
+note = "A green garden rosette against a wall: leaves spreading low and then rising, reddish tips, and a forked stalk about twice as tall as the leaves carrying two long pointed spikes, green buds above, yellow flowers below."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/106550388"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/179012218/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski"
+sha256 = "da1076a6cb704871c9d131d62e81723d2b251f8084e99facfda003fd379f15df"
+width = 768
+height = 1024
+note = "Dense flowering clump: long narrow grey-green leaves with pinkish tips and edges, small regular teeth, deep channel, many crowded spikes."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Aloe_vera_plant_in_a_container.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Aloe_vera_plant_in_a_container.jpg/1280px-Aloe_vera_plant_in_a_container.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Andikan Efiok Eduok"
+sha256 = "71eba96e1aad038b8e3bfc0616bc7688160ba67ce24a550eac1a4f75b54d4560"
+width = 1280
+height = 1707
+note = "Potted young plants close up: fleshy leaves with many oval pale spots and small pale teeth along both margins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/399443236"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/732860091/large.jpg"
+license = "CC BY 4.0"
+author = "simdefault"
+sha256 = "925b8c38f49c0cebb64cc6d39f0b9b27e1b360534632bf9c0c1a39a66c9a6463"
+width = 576
+height = 1024
+note = "A young plant seen from above on sand: a few spotted thick leaves spreading in a flat fan, pointed tips, old dry leaves at the base."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/106550388"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/179012203/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski"
+sha256 = "abd9ea85067c4f5531f47a14cdb695e9a4f667303a7337c50543fd8b505c04c1"
+width = 768
+height = 1024
+note = "Flower spikes close up: dense cylindrical racemes of yellow tubes, buds pointed up at the top, open flowers drooping at the bottom, pinkish-grey stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+quote = "Height: 1 ft. 0 in. - 2 ft. 0 in. [converted from feet; also https://en.wikipedia.org/wiki/Aloe_vera: \"growing to 60–100 centimetres\", which includes taller plants; the NC State text also says \"It will grow 2 to 3 feet tall\"]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.75
+source = "https://plants.ces.ncsu.edu/plants/aloe-vera/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 6 in. [converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.5
+source = "https://www.monaconatureencyclopedia.com/aloe-vera/?lang=en"
+quote = "30-50 (60) cm long and up to 8 (10) cm broad at the base. [Also https://plants.ces.ncsu.edu/plants/aloe-vera/: \"The leaves may grow up to 18\" in length\"]"
+
+[[trait]]
+name = "leaf_base_width"
+unit = "m"
+min = 0.025
+max = 0.08
+source = "https://www.monaconatureencyclopedia.com/aloe-vera/?lang=en"
+quote = "30-50 (60) cm long and up to 8 (10) cm broad at the base. [Note: min from NC State Extension \"1-3 inches\" leaf width; max from this page]"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://www.monaconatureencyclopedia.com/aloe-vera/?lang=en"
+quote = "The 2-3 cm flowers, merged in hanging racemes"
+
+[[trait]]
+name = "stalk_height_above_leaves"
+unit = "m"
+min = 0.6
+max = 0.9
+source = "https://www.monaconatureencyclopedia.com/aloe-vera/?lang=en"
+quote = "The floriferous stem, usually ramified, can rise up to 60-90 cm over the leaves. [Also the llifle page below: \"Terminal, usually single, racemose, 1–1.5 m tall\"]"

@@ -1,0 +1,159 @@
+species = "Prunus x yedoensis"
+genus = "Prunus"
+name = "Yoshino cherry"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "A planted ornamental of hybrid origin: parks, streets, riverbanks and gardens in full sun on well-drained soil."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "A short trunk dividing low into several long rising limbs that arch outward into a broad, flat-domed crown, usually wider than high. Open-grown trees spread very wide with low sweeping branches; in avenues neighbouring crowns meet overhead. Old trees have thick, leaning, knotted trunks."
+branching = "Limbs leave the short trunk in a vase shape, at acute angles at first, then level out or arch; secondary branches are long, slender and spreading, with many short spurs. Young shoots are thinly softly hairy. Small tufts of shoots and even flowers sprout directly from old limbs and trunk."
+bark = "Young: smooth glossy grey-brown to reddish brown ringed with prominent horizontal lenticel bands. Old: dark grey to nearly black, rough, cracked, still crossed by horizontal lines and short orange-brown lenticel slits."
+leaves = "Alternate, oval to elliptic or obovate, narrowed rather abruptly to a long slender point, doubly and sharply toothed; dark or bright green above, smooth, paler beneath with down on midrib and veins; hairy reddish-yellow stalk with one or two wart-like glands at the blade base."
+flowers_fruit = "Early spring before the leaves: the bare crown covered in clusters of about 4 to 6 single flowers on slender hairy stalks, 5 petals with a notch at the tip, pink in bud, opening very pale pink and fading to white, with yellow-tipped stamens and reddening centres. Fruit sparse, pea-sized drupes, red turning black."
+seasons = "Dec-Feb bare dark trunk and fine twigs; late Mar-early Apr solid white-pink blossom for about a week or two, petals falling like snow; mid Apr young leaves; May-Sep full green; Oct-Nov yellow fall colour, leaf drop."
+recognise = ["A cloud of near-white blossom on a bare tree in early spring", "Single five-petalled notched flowers hanging in small clusters on long stalks", "Wide, spreading, flat-domed crown on a short trunk", "Dark bark with horizontal lenticel bands"]
+confused_with = "Kanzan cherry has stiff steeply rising branches and dense double deep-pink flowers opening with bronze leaves; Oshima cherry has pure white flowers with green leaves already out; apple has pink buds on short stout spurs, unnotched petals and scaly bark."
+
+[build]
+closest = "japanese_maple"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The blossom state is the plant: tens of thousands of small flowers in clusters along bare wood, translucent and near white, which must not turn into a flat blob at distance and needs its own LOD treatment, plus petal fall. Horizontal lenticel banding in the bark and flower tufts on old trunks. No usual trunk diameter was found on an opened page. Flower diameter sources disagree."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/389675612"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/713807206/original.jpg"
+license = "CC0"
+author = "ねこのみくす 肉球新党"
+sha256 = "fba68c7316c804a6b06a491e8368f99e8260ccee0f106ed246aad54203bcc863"
+width = 2048
+height = 956
+note = "A grown tree in full blossom by a road: broad domed crown much wider than the trunk is tall, almost solid pale pink-white, limbs showing dark through it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/40638369"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/64416322/original.jpg"
+license = "CC BY 4.0"
+author = "Yoshihiro Tokue"
+sha256 = "aee040e51a3f1360c6e6d666a171ef709c0fc6854926264fa5d82536a5c20539"
+width = 1536
+height = 2048
+note = "Bare trees in a park: short leaning dark trunk, forking low into a few long crooked limbs, then fine spreading twigs giving a wide airy crown."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/38756395"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/61647036/original.jpg"
+license = "CC0"
+author = "Daniel Atha"
+sha256 = "9486165e328aa89474242809291c804dade09e6b483cf6cd9578094e1cb2286d"
+width = 1536
+height = 2048
+note = "Young trunk: smooth grey-brown glossy bark ringed by many horizontal lenticel bands and some raised scars."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/343561040"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/625855744/original.jpg"
+license = "CC BY-SA 4.0"
+author = "Norio Nomura"
+sha256 = "37014b82a998d584388de0493cc7ee185ffc604e9ddda0382a96b0c1a6c4a21e"
+width = 1536
+height = 2048
+note = "Old limb: near-black rough bark still marked by horizontal lines and short orange-brown slits, with tufts of thin shoots and a flower sprouting straight from it."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:2023-11-18_13_09_58_Yoshino_Cherry_leaves_changing_color_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/2023-11-18_13_09_58_Yoshino_Cherry_leaves_changing_color_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-2023-11-18_13_09_58_Yoshino_Cherry_leaves_changing_color_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "025914537ba9a9695e2611e052b3bd61854ad5f5c9cd69730dfbca74268bf834"
+width = 1280
+height = 960
+note = "Autumn leaves on a twig: oval with a slender point, finely and sharply double-toothed, many parallel side veins, red stalk, orange-red colour."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/269974767"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/485476233/original.jpg"
+license = "CC BY 4.0"
+author = "Yoshihiro Tokue"
+sha256 = "62b9eea4b3785a21d3a0672cd63d2a0fb6479b686e148dff41e4632851fce73d"
+width = 2048
+height = 1536
+note = "Looking up in late bloom: straight-ish dark limbs rising at an angle, fine side twigs, last blossom mixed with small fresh leaves."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Prunus_yedoensis_1zz.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/f/f1/Prunus_yedoensis_1zz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Photo by David J. Stang"
+sha256 = "f8c322b08b7184e79bd2a689fd5a1c79d376af3b50da1a6b2f62ebf19facb9a6"
+width = 1152
+height = 1728
+note = "Late autumn: pale grey slender shoots with short spurs and the last scarlet leaves against blue sky."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/152333428"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/262958552/original.jpg"
+license = "CC BY-SA 4.0"
+author = "Norio Nomura"
+sha256 = "772d2d21d37d9527fed8752dd81a8e4d8084c4904cb50d8777b181ae8b66b23e"
+width = 1536
+height = 2048
+note = "Flower cluster: single flowers with five notched petals, very pale pink, yellow anthers, reddish centres, several from one point on stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.1
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/prunus-x-yedoensis/"
+quote = "\"Height: 30 ft. 0 in. - 40 ft. 0 in.\" (converted from feet) [Also https://www.treesandshrubsonline.org/articles/prunus/prunus-x-yedoensis/: \"A deciduous tree up to 40 or 50 ft high\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/prunus-x-yedoensis/"
+quote = "\"Width: 20 ft. 0 in. - 50 ft. 0 in.\" (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.064
+max = 0.114
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-x-yedoensis/"
+quote = "\"21⁄2 to 41⁄2 in. long, 11⁄2 to 21⁄2 in. wide\" (converted from inches) [Also https://plants.ces.ncsu.edu/plants/prunus-x-yedoensis/: \"Leaf Length: 3-6 inches\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.038
+max = 0.064
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-x-yedoensis/"
+quote = "\"21⁄2 to 41⁄2 in. long, 11⁄2 to 21⁄2 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-yedoensis"
+quote = "\"single, 3.5 cm wide\" (max) [Also https://plantdatabase.uconn.edu/detail.php?pid=364: \"0.5\\\" to 1\\\" in diameter\" (min is its 1 in); NC State says \"< 1 inch\"] [Note: sources disagree]"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 4
+max = 6
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-x-yedoensis/"
+quote = "\"produced in racemes of four or more\" [Also https://landscapeplants.oregonstate.edu/plants/prunus-yedoensis: \"5-6 per cluster (raceme)\"; https://plants.ces.ncsu.edu/plants/prunus-x-yedoensis/: \"it is 5-6 flowered\"]"

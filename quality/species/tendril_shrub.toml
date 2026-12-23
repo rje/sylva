@@ -1,0 +1,101 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Helictocirrus"
+name = "Tendril shrub"
+biome = "fantasy"
+layer = "shrub"
+tree = false
+habitat = "Edges of swamps and warm, still thickets with many insects, half shade. Singly, with a clear space around that its coils sweep."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "A crowd of upright corkscrews. From a low, knobbly stump 18 to 35 tendrils rise and lean outward, each wound into a regular open coil of 4 to 7 turns that is narrow at the foot and wide at the top, like a bed spring standing on its thin end. The last half turn stretches out sideways and ends in a shining bead. No leaves. The outline is a loose vase of loops through which one sees the background. Young: a single coil from a bulb. Old: a ring of dead, straw-coloured coils lies tangled round the stump."
+branching = "Tendrils spring straight from the stump, never fork, and all coil the same way (rising to the right). Inner ones are upright, outer ones lean up to 50 degrees. Coils of neighbours overlap and some are hooked into each other."
+bark = "Stump only: 0.25 to 0.45 m wide, 0.15 to 0.3 m high, covered with rounded knobs where old tendrils broke off, cork-brown (0.14, 0.09, 0.055), rough."
+leaves = "none. Tendrils are round, 0.012 to 0.022 m thick at the foot, tapering to 0.004 m. The outer side of the coil is dark maroon (0.09, 0.012, 0.025), the inner side lime green (0.22, 0.36, 0.04), with a sharp line between, so each spring flickers in two colours as you walk past. The outer side bears fine silver hairs 0.003 m long; the surface is moist and half glossy."
+flowers_fruit = "In June tiny yellow stars, 0.008 m wide, in a row along the green inner side of the middle turns; by September a row of flat dark seeds in the same place. When they are dry, a touch makes the coil jump and throws them."
+seasons = "April: new tendrils come up as tight flat spirals like watch springs and draw out into coils within two weeks. May to September: full. October: maroon and lime go to ochre (0.33, 0.20, 0.05). November to March: brittle pale straw coils (0.45, 0.36, 0.20), still standing at first, down by February. Over a day: loose and tall at noon, wound tighter and a fifth lower at night."
+logic = "Its soil has no nitrogen, so it lives partly on insects, and it is too weak to stand as a bush. A coil gives a long sticky arm for little material and moves without muscles: when something touches the bead, the inner side loses water, the coil tightens within seconds and draws the catch down to the stump, where it is digested. Hooking into its neighbours keeps the plant upright. The green inner side works on light while the arm waits."
+glow = "Only the bead at each tip: a clear drop 0.012 to 0.02 m wide, blue-green (0.08, 1.0, 0.72), 5 to 12 nits, with a tiny brighter core, from dusk to dawn; the last 0.05 m of the tendril picks up its light. Beads flicker lightly on their own, and go dark for a minute after catching something. By day they are clear sticky drops with a sharp highlight."
+wind = "Springs, not branches: the coils stretch and shorten along their length by up to a tenth, about 1.5 times a second, and wobble in circles at the top. The movement travels up the coil. Beads trace small loops. Hooked pairs move together."
+scale = "Waist to head high on a 1.8 m person; the widest loops would go over their head like a collar."
+recognise = [
+    "Every shoot is a regular corkscrew of 4 to 7 open turns, narrow at the bottom and widening upward.",
+    "No leaves and no forks: only coils rising from one low knobbly stump.",
+    "Two colours on every coil, maroon outside and lime green inside.",
+    "A clear bead sits at the tip of each coil, blue-green at night.",
+]
+confused_with = "Young fern fronds: flat spirals at the end of a straight stalk. Corkscrew willow or hazel: irregular wavy twigs with bark, forks and leaves. The lantern bush has smooth plain arches with big hanging lanterns."
+
+[build]
+closest = "sword_fern"
+parts = ["stem", "tendril", "flower"]
+hard = "Regular coils that widen upward and keep a round section without kinks. Two colours split along the inside and outside of the coil. A small bright glow at each tip, which Sylva cannot mark yet. Wind along a spring instead of bending."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.1
+max = 1.9
+source = "brief"
+quote = "Waist to head high, so the coils stand against the background at eye level."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.4
+max = 2.4
+source = "brief"
+quote = "A little wider than tall, from the leaning outer coils."
+
+[[trait]]
+name = "tendril_count"
+unit = "count"
+min = 18
+max = 35
+source = "brief"
+quote = "Many loops, but each can still be followed."
+
+[[trait]]
+name = "turn_count"
+unit = "count"
+min = 4
+max = 7
+source = "brief"
+quote = "Turns per tendril. Fewer than 4 looks like a hook."
+
+[[trait]]
+name = "coil_width_top"
+unit = "m"
+min = 0.18
+max = 0.32
+source = "brief"
+quote = "Widest turn, about a head wide: must read as a loop at 15 m."
+
+[[trait]]
+name = "coil_width_foot"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "brief"
+quote = "First turn, under a third of the top, for the upside-down cone."
+
+[[trait]]
+name = "tendril_diameter"
+unit = "m"
+min = 0.012
+max = 0.022
+source = "brief"
+quote = "At the foot, like a thick cable."
+
+[[trait]]
+name = "bead_width"
+unit = "m"
+min = 0.012
+max = 0.02
+source = "brief"
+quote = "Slightly larger than the tip that holds it."

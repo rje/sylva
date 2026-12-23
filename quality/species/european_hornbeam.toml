@@ -1,0 +1,153 @@
+species = "Carpinus betulus"
+genus = "Carpinus"
+name = "European hornbeam"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Woodland on heavy, base-rich clay soils, often under oak, sometimes pure; coppiced, pollarded and clipped as hedges."
+spacing_m = [4.0, 9.0]
+
+[look]
+habit = "Dense, medium tree. Open-grown: a short, often crooked and fluted trunk splitting into many slender steeply rising branches, crown rounded to broad, often as wide as tall; young trees pyramidal. In a stand or coppice: several narrow upright stems, or low flat crowns in deep shade."
+branching = "Alternate, two-ranked. Many slender limbs, steeply ascending, then finely divided into dense flat sprays. Twigs thin, grey-brown, zigzag; buds slender, pointed, curved in against the twig."
+bark = "Smooth, pale to mid grey with fine vertical silvery streaks at all ages; old trunks get shallow furrows. The trunk and big limbs are deeply fluted, muscle-like, not round in section."
+leaves = "Small oval, slightly oblong, short point, base rounded or slightly heart-shaped, often a little unequal. 10 to 13 pairs of straight parallel veins deeply sunk above, giving a pleated look, each ending in a main tooth with 2 to 5 smaller teeth between (sharply double-toothed). Matt mid to dark green."
+flowers_fruit = "Yellow-green male catkins about 4 cm in April with the leaves. Fruit in hanging tiered clusters to 8 cm: each small ribbed nutlet sits at the base of a three-lobed leaf-like bract, green in summer, pale straw-brown from autumn."
+seasons = "Leaf April; fresh green, then dull dark green; yellow to orange in October to November; young trees and hedges keep dry brown leaves over winter; straw seed clusters hang into winter."
+recognise = ["Fluted, muscular smooth grey trunk", "Pleated, sharply double-toothed oval leaves", "Hanging tiers of three-lobed papery bracts", "Many slender, steeply rising branches in a dense crown"]
+confused_with = "European beech (smooth wavy-edged leaves, round trunk, spiny husks); American hornbeam (smaller); elms (lopsided rough leaves)."
+
+[build]
+closest = "silver_birch"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Fluted non-circular trunk cross-section with ridges that merge into limbs; pleated blade surface; the three-lobed bract clusters."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/274696004"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/493772983/large.jpeg"
+license = "CC BY 4.0"
+author = "Justin Cormack (justincormack)"
+sha256 = "1055b46dd92edb45ff64617b27246d9902217b806757f0822d43f85aa39c0b05"
+width = 768
+height = 1024
+note = "Very old pollard: massive twisted, fluted bole with many thick limbs rising from the head; not the shape of an uncut tree."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/125808541"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/213390225/large.jpeg"
+license = "CC BY 4.0"
+author = "Igor Balashov (igor117)"
+sha256 = "d0dd820c91b751a665dc1d2037ee40d6a4a0ad07a407c040c04704b69144f515"
+width = 768
+height = 1024
+note = "Slender forest-garden trunk: grey bark streaked darker along shallow vertical flutes, with few low limbs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/250618775"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/448260439/large.jpeg"
+license = "CC BY 4.0"
+author = "Joss Carr (josscarr)"
+sha256 = "665b087bab7549528d84f90ae674c92f1b5dca1491608e9b03b34b6d3398fe32"
+width = 1024
+height = 768
+note = "Flat two-ranked shoot of small oval double-toothed leaves on a zigzag twig."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/245795854"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/438655198/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "264ec889146eef8f9dfcf118f1a35b7c764c415414644b29f8da6745007471c9"
+width = 1024
+height = 683
+note = "Late-season leaves showing deeply sunken straight parallel veins that give a corrugated surface."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/11926932"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/17075936/large.jpg"
+license = "CC BY 4.0"
+author = "Paul Cook (wildhamandpetersham)"
+sha256 = "09eb7031b0ab0e7ec5d7617bedd6130d5ce29349f5663d4f3df677a59ab87f63"
+width = 768
+height = 1024
+note = "Hanging tiered clusters of pale three-lobed bracts, middle lobe longest, among dark leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/102767295"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171859554/large.jpg"
+license = "CC BY 4.0"
+author = "Zo Clark (zoclark1993)"
+sha256 = "2ce288a96343eafc43b0378611e798c5211a080f529c151741e28d02f6a32585"
+width = 768
+height = 1024
+note = "One dry three-lobed bract with the ribbed nutlet at its base."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.2
+max = 30.0
+source = "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-betulus/"
+quote = "Tree to 30 m, often with many slender branches. [Also https://plants.ces.ncsu.edu/plants/carpinus-betulus/: \"Height: 40 ft. 0 in. - 60 ft. 0 in.\"] [Note: min is 40 ft converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/carpinus-betulus/"
+quote = "Width: 30 ft. 0 in. - 40 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 0.6
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000521/"
+quote = "The selected trees had diameters at breast height (dbh) of 40–60 cm (Table 1). [Note: upper-canopy trees of this species picked for a root study in one Central German mixed forest, not a range for the species; old open-grown trees are much thicker.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-betulus/"
+quote = "Leaves ovate or slightly oblong, 4–10 × 2–5 cm, base rounded or slightly cordate"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-betulus/"
+quote = "Leaves ovate or slightly oblong, 4–10 × 2–5 cm"
+
+[[trait]]
+name = "leaf_vein_pairs"
+unit = "count"
+min = 10
+max = 13
+source = "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-betulus/"
+quote = "lateral veins rather parallel and rather impressed, in 10–13 pairs, each ending in a fine tooth between which are 2–5 secondary teeth"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.006
+max = 0.012
+source = "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-betulus/"
+quote = "petiole 6–12 mm, with silky hairs at first"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.025
+max = 0.04
+source = "https://www.treesandshrubsonline.org/articles/carpinus/carpinus-betulus/"
+quote = "Female catkins extending to 8 cm in fruit; bract 3-lobed, almost symmetrical, 2.5–4 cm long"

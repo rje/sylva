@@ -1,0 +1,101 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Catascyphus"
+name = "Spore shrub"
+biome = "fantasy"
+layer = "shrub"
+tree = false
+habitat = "Bare, damp ground after fires or landslips, open woods on poor soil, old walls. In patches, with rust-coloured dust on the ground around."
+spacing_m = [1.2, 3.0]
+
+[look]
+habit = "A bouquet of stacked goblets. Twelve to twenty-five upright stalks grow from one foot; each stalk ends in a cup, from the centre of that cup rises the next stalk with a smaller cup, and so on for 3 to 5 storeys. The cups all open upward and stand level. The tops end at different heights, so the shrub is a crowd of little towers, slightly spreading, about as wide as tall. Young: a few single cups on short stalks. Old: lowest cups cracked, moss-grown and full of dust, up to a third of the towers toppled."
+branching = "Each stalk rises from the middle of the cup below, never from its side. In about one cup in five, 2 or 3 smaller stalks stand on the rim instead of the one in the middle; that is the only branching. Outer towers lean out by up to 20 degrees, yet every cup levels itself."
+bark = "none. Skin of stalks and cups is mint grey (0.33, 0.42, 0.35), dry and mealy like stale bread crust, with fine warts; stalks hollow. Old parts at the foot are dark grey-brown (0.09, 0.08, 0.06)."
+leaves = "none. The cups stand in for leaves: goblets with a wall 0.005 to 0.01 m thick, twice as wide as deep, rim slightly rolled out with 20 to 40 small teeth. Outside mint grey, inside smooth and paler (0.50, 0.56, 0.46). Lowest cups 0.12 to 0.2 m wide, each storey about a fifth narrower than the one below."
+flowers_fruit = "In the bottom of each cup lies a cushion of loose rust-brown spores (0.28, 0.09, 0.02), dull as cocoa powder. It creeps over the rim and stains the outside in streaks and the ground in a ring. On the topmost cups the rim teeth carry shiny dark red beads (0.18, 0.01, 0.01), 0.006 m wide."
+seasons = "Evergreen, slow. After rain it swells and turns fresher green (0.24, 0.42, 0.24); in dry weeks nearly white-grey and brittle. New top cups in March and October. Dust is heaviest from August to October. In winter each cup holds a disc of ice or snow, storey above storey."
+logic = "It is two beings in one, a fungus that builds and an alga that feeds it, as in cup lichens, but large. The cups are splash bowls: a raindrop hits the dust in the cup and throws a puff and a crown of dusty drops over the neighbours. A cup works until dust and moss fill it, so a new one grows from its middle into clean air and open rain. That makes storeys. Cups level themselves because a tilted one spills."
+glow = "No part glows. Its effect is dust: raindrops, a touch or a strong gust raise puffs of rust-brown dust, 0.2 to 0.5 m wide, that hang for 3 to 6 s and drift off. With the sun behind they shine orange."
+wind = "Stiff and brittle: whole towers rock on their foot by 2 to 4 degrees, about twice a second, without bending. In gusts thin veils of dust trail from the upper cups down the wind."
+scale = "Hip to chest height on a 1.8 m person; the big lower cups would hold a grapefruit, the top ones an egg."
+recognise = [
+    "Goblets growing out of goblets: every tower is a chain of 3 to 5 cups, one above the other, each rising from the middle of the last.",
+    "Cups all open upward and stand level, smaller towards the top.",
+    "Mint-grey, mealy, dry surface, with no leaves at all.",
+    "Rust-brown powder lies in the cups, runs down their sides and stains the ground.",
+]
+confused_with = "Cup lichen (Cladonia) is the same idea but only finger high. Pitcher plants have tall green tubes with lids. The giant glowcap is one single trumpet with fins; the shelf fungus tower is one column."
+
+[build]
+closest = "chanterelle_cluster"
+parts = ["stem", "cap", "fruit"]
+hard = "Cups that grow out of cups, a chain Sylva's mushroom solver does not have. Cups must stay level on leaning stalks. Dust that collects in hollows and streaks downward needs a mask from shape. The puffs are particles, outside the plant model."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 1.5
+source = "brief"
+quote = "Hip to chest: large enough to count as a shrub and to see into the lower cups."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.9
+max = 1.7
+source = "brief"
+quote = "About as wide as tall, a bouquet."
+
+[[trait]]
+name = "tower_count"
+unit = "count"
+min = 12
+max = 25
+source = "brief"
+quote = "Chains of cups per plant. Dense, but single towers stay visible at the edge."
+
+[[trait]]
+name = "storey_count"
+unit = "count"
+min = 3
+max = 5
+source = "brief"
+quote = "Cups in a chain. Two do not read as a stack."
+
+[[trait]]
+name = "cup_width"
+unit = "m"
+min = 0.12
+max = 0.2
+source = "brief"
+quote = "The lowest cup of each tower; the higher ones shrink by a fifth each."
+
+[[trait]]
+name = "cup_depth_ratio"
+unit = "ratio"
+min = 0.4
+max = 0.6
+source = "brief"
+quote = "Depth divided by width: a goblet rather than a tube or plate."
+
+[[trait]]
+name = "stalk_length"
+unit = "m"
+min = 0.14
+max = 0.32
+source = "brief"
+quote = "From the bottom of one cup to the foot of the next, longer than the cup is wide, so air shows between."
+
+[[trait]]
+name = "stalk_diameter"
+unit = "m"
+min = 0.018
+max = 0.035
+source = "brief"
+quote = "About a sixth of the cup."

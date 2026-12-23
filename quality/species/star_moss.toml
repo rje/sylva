@@ -1,0 +1,101 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Astrovela"
+name = "Star moss"
+biome = "fantasy"
+layer = "ground"
+tree = false
+habitat = "Shaded rocks, old walls and north-facing banks with clean, moist air. Cushions close together but rarely merged."
+spacing_m = [0.4, 1.2]
+
+[look]
+habit = "Two layers with air between. Below, a tight, smooth, half-round cushion of very dark moss. Above it, on hair-thin upright stalks, 60 to 400 flat white six-armed stars, all held at the same distance from the cushion, so they form a second, floating dome that copies the first. From a few steps away: a dark hump with a shell of white dots hovering over it. Young: a coin-sized cushion with 3 to 8 stars. Old: cushion up to 0.65 m wide, bald and brown in the middle, stars only on the outer ring."
+branching = "Stalks stand square to the cushion surface, 0.02 to 0.04 m apart in an even scatter, unbranched, one star each, in the centre of its underside. In the cushion the shoots are packed upright, about 10 to the square centimetre, and none stands out."
+bark = "none"
+leaves = "Moss shoots end in tight tufts 0.002 to 0.003 m wide of pointed leaflets 0.0015 m long, ink blue-green (0.012, 0.045, 0.045), velvety; when wet almost black. Seen from a metre away the cushion is a plain velvet surface."
+flowers_fruit = "The stars are the spore carriers. Each is a flat disc 0.004 m wide with six equal arms, narrow, straight and pointed, 0.022 to 0.034 m from tip to tip, thin as paper, chalk white (0.78, 0.78, 0.74), matt, light passes through the arms. In the centre of the upper side is a raised pale yellow dot (0.60, 0.50, 0.18), 0.003 m wide. Stalks are dark red (0.12, 0.015, 0.015), 0.0006 to 0.001 m thick."
+seasons = "Cushion evergreen. March: stalks rise with the stars folded into white buds. April to September: stars open. October: stars break off in wind, roll over the ground on their arm tips like tiny wheels and collect in corners in white drifts. November to February: bare dark cushion with red stubble. Over a day: arms spread flat when dry; in rain and dew they fold up over the dot within a minute, and the white shell shrinks to points."
+logic = "A moss lies too low for wind to take its spores. The stalks lift them out of the still air at the surface, and the star is a wheel and sail: it breaks off, rolls and glides to the next rock. All stalks have the same length because a star that stands lower is shaded and one that stands higher is torn off early. It folds in the wet because wet spores do not travel. White stars also throw some light down onto the dark cushion, which is black-green so as to use what little there is."
+glow = "Only the dot in the centre of each open star: cool white with a slight blue tinge (0.80, 0.90, 1.0), 1 to 4 nits, a pinpoint, with the inner third of the arms faintly lit. Each twinkles alone, down to a third and back over 2 to 5 s. The effect is a small starry sky lying on a rock. The cushion never glows; closed stars are dark. By day only the yellowish dot is seen."
+wind = "The cushion is still. The stars tremble on their stalks, 3 to 4 times a second, leaning up to 15 degrees, and a gust runs over the shell as a visible shiver. In autumn stars come off and roll away."
+scale = "Reaches the ankle of a 1.8 m person; a star is as large as a thumbnail or a large coin, a cushion from a dinner plate to a car wheel. Meant to be seen from a crouch and in large numbers from standing height."
+recognise = [
+    "White six-armed flat stars on hair-thin stalks, all at the same height above the cushion.",
+    "A visible gap of air between the layer of stars and the moss below.",
+    "The cushion is a smooth dark hump, ink blue-green, almost black.",
+    "Stars are pure white with a tiny yellow dot; stalks are dark red.",
+]
+confused_with = "The real mosses called star moss (Syntrichia, Polytrichum) have green star-shaped leaf tufts and no white stars. Saxifrage and other alpine cushions have five round petals and flowers sitting close on green leaves. The alien carpet is a flat quilt with bright seams."
+
+[build]
+closest = "forest_moss_cushion"
+parts = ["thallus", "stem", "flower"]
+hard = "Stalks a millimetre thick vanish at any distance, and then the stars must still float at the right height. Hundreds of tiny stars flicker when they are smaller than a pixel. Even spacing over a curved surface. Pinpoint glow needs a mask and must not disappear in the far versions."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "brief"
+quote = "Ground to the stars in the middle of the cushion: ankle to lower shin."
+
+[[trait]]
+name = "cushion_width"
+unit = "m"
+min = 0.25
+max = 0.65
+source = "brief"
+quote = "Dinner plate and larger, so one plant is a clear unit on a rock."
+
+[[trait]]
+name = "cushion_height"
+unit = "m"
+min = 0.06
+max = 0.14
+source = "brief"
+quote = "About a quarter of the width: a low dome."
+
+[[trait]]
+name = "stalk_length"
+unit = "m"
+min = 0.035
+max = 0.06
+source = "brief"
+quote = "The air gap between moss and stars. It must be wider than a star is, or the two layers merge."
+
+[[trait]]
+name = "star_width"
+unit = "m"
+min = 0.022
+max = 0.034
+source = "brief"
+quote = "Tip to tip. Thumbnail to coin, visible from standing height."
+
+[[trait]]
+name = "star_count"
+unit = "count"
+min = 60
+max = 400
+source = "brief"
+quote = "Per cushion, depending on its size; stars nearly touch but do not overlap much."
+
+[[trait]]
+name = "star_disc_width"
+unit = "m"
+min = 0.003
+max = 0.005
+source = "brief"
+quote = "The disc in the middle, small, so that the arms make the shape."
+
+[[trait]]
+name = "stalk_spacing"
+unit = "m"
+min = 0.022
+max = 0.04
+source = "brief"
+quote = "Distance to the next stalk, about one star's width."

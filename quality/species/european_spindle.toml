@@ -1,0 +1,156 @@
+species = "Euonymus europaeus"
+genus = "Euonymus"
+name = "European spindle"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Hedges, scrub and wood edges, mostly on lime-rich soil."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "Upright, much-branched shrub or small tree forming a spreading bushy head, often bare towards the ground, with several pale grey stems; open-grown plants are rounder and denser. Some are single-stemmed small trees."
+branching = "Opposite, stiff, at fairly wide angles. Young twigs smooth, green and four-angled for several years; no thorns, no corky wings."
+bark = "Young green, then grey with pale streaks, smooth; old stems shallowly fissured into thin interlacing grey ridges, often green with algae."
+leaves = "Opposite, narrowly elliptic to ovate-lanceolate, long pointed tip, tapered base, very finely toothed, smooth and hairless, mid to dark green, paler below; curved side veins that fade before the margin (about 5 to 7 pairs on the photographed leaf). Short stalk."
+flowers_fruit = "Loose stalked clusters of small yellow-green to whitish 4-petalled flowers in May and June. Fruit a hanging four-lobed deep pink capsule that splits to show bright orange seed coats, September into winter."
+seasons = "Leaves April; flowers May to June; green capsules in summer turning pink in September; leaves turn red to purple or yellowish in October and November; capsules hang on after leaf fall; green twigs in winter."
+recognise = ["Four-lobed hot pink capsules with orange seeds", "Green four-angled young twigs", "Opposite narrow finely toothed leaves", "Dark red autumn foliage", "Small four-petalled greenish flowers"]
+confused_with = "Dogwood (entire leaves with veins curving to the tip, red twigs); broad-leaved spindle (larger leaves, five-lobed winged capsules)."
+
+[build]
+closest = "japanese_maple"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "The four-lobed capsule opening around orange seeds is the whole identity in autumn and needs real geometry close up. Four-angled green twigs. Trunk diameter has only a maximum (\"with a stem up to 20 cm (8 in) in diameter\", en.wikipedia.org/wiki/Euonymus_europaeus), so it is not a trait. Vein pairs counted from one photo, not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Euonymus_europaeus_Trzmielina_pospolita_2022-06-29_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Euonymus_europaeus_Trzmielina_pospolita_2022-06-29_01.jpg/1280px-Euonymus_europaeus_Trzmielina_pospolita_2022-06-29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "413fc07e5b4629f06c5e7ba927fc647fc18978eb3a8d8ca7b82cc12fce78d55e"
+width = 1280
+height = 1707
+note = "Wild shrub in June: several pale grey stems from the base, bare below, carrying a spreading head of narrow leaves with green young capsules."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Euonymus_europaeus_Spindle,_Highdown_Gardens,_Worthing.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Euonymus_europaeus_Spindle%2C_Highdown_Gardens%2C_Worthing.jpg/1280px-Euonymus_europaeus_Spindle%2C_Highdown_Gardens%2C_Worthing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Acabashi"
+sha256 = "cadbd25e91d2829366bd61de3c3a27061d63b06800b2b516c0d5612297cf6dcc"
+width = 1280
+height = 1707
+note = "Crown in late summer: dense layered sprays of opposite pointed leaves dotted with small pink capsules."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Euonymus_europaeus_leaf_above_0013.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Euonymus_europaeus_leaf_above_0013.jpg/1280px-Euonymus_europaeus_leaf_above_0013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "R. A. Nonenmacher"
+sha256 = "54eb287adce00b6c9d80663dbb34725842b72d3e3b62cac54cf3323299774532"
+width = 1280
+height = 550
+note = "A single leaf on black: elliptic, drawn-out tip, very fine even teeth, curved side veins and a net between them, reddish short stalk."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Euonymus_eur_kz.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Euonymus_eur_kz.jpg/1280px-Euonymus_eur_kz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Kenraiz"
+sha256 = "3754262d2def86720926c13dff0f4e3926e5abab53913bd892a370337d575503"
+width = 1280
+height = 1923
+note = "Older stems: grey with fine interlacing shallow ridges and pale streaks, green algae on one side."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Spindle_(Euonymus_europaeus).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Spindle_%28Euonymus_europaeus%29.jpg/1280px-Spindle_%28Euonymus_europaeus%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "AnemoneProjectors (talk)"
+sha256 = "c2c66cd7898ae36c1602638cd530748765e6fe426cd6521af033421c348948fc"
+width = 1280
+height = 960
+note = "May flowers: four narrow whitish petals around a green four-cornered disc, on slender stalks."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Euonymus_europaeus_Holosiiv4.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Euonymus_europaeus_Holosiiv4.JPG/1280px-Euonymus_europaeus_Holosiiv4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Аимаина хикари"
+sha256 = "5dc7b26846ee97795a67ec18e7e95a21e70b0374c77a9c7c72ef6b95f459529a"
+width = 1280
+height = 960
+note = "Autumn fruit: hanging pink four-lobed capsules split open with glossy orange seeds, on green-brown twigs."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Euonymus_europaeus_138685775.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Euonymus_europaeus_138685775.jpg/1280px-Euonymus_europaeus_138685775.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Lisa Bennett"
+sha256 = "af1c990233827c62d5b6430f85819e712b7abee64f538bfe1471b72724693fc4"
+width = 1280
+height = 1707
+note = "Autumn leaves turned deep red-purple, in opposite pairs, with pink capsules behind."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 6.0
+source = "https://www.treesandshrubsonline.org/articles/euonymus/euonymus-europaeus/"
+quote = "\"A deciduous shrub or small tree from 10 to 25 ft high\" (min converted from 10 ft; max from NZ Flora \"up to 6 m high\")"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 4.9
+source = "https://plants.ces.ncsu.edu/plants/euonymus-europaeus/"
+quote = "\"Width: 10 ft. 0 in. - 16 ft. 0 in.\" (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.089
+source = "https://www.treesandshrubsonline.org/articles/euonymus/euonymus-europaeus/"
+quote = "\"Leaves narrowly oval, sometimes inclined to ovate or obovate, 1 to 3 1 ⁄ 2 in. long, 1 ⁄ 3 to 1 1 ⁄ 4 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.008
+max = 0.032
+source = "https://www.treesandshrubsonline.org/articles/euonymus/euonymus-europaeus/"
+quote = "\"1 ⁄ 3 to 1 1 ⁄ 4 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.006
+max = 0.012
+source = "https://nzflora.info/factsheet/Taxon/Euonymus-europaeus.html"
+quote = "\"petiole 6–12 mm long\""
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.008
+max = 0.01
+source = "https://nzflora.info/factsheet/Taxon/Euonymus-europaeus.html"
+quote = "\"fls usually 4-merous, 8–10 mm diam.\""
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.013
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/euonymus/euonymus-europaeus/"
+quote = "\"Fruit red, four-lobed, 1 ⁄ 2 to 3 ⁄ 4 in. across; aril orange-coloured.\" (converted from inches)"

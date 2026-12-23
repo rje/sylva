@@ -193,7 +193,10 @@ fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], gains: Gains) -
         let r = doc.floats(of.iter().flat_map(|&k| org.orientation[k].normalize().to_array()), "VEC4", None, false);
         let s = doc.floats(of.iter().flat_map(|&k| org.scale[k].to_array()), "VEC3", None, false);
         let phase = doc.floats(of.iter().map(|&k| org.wind_phase[k]), "SCALAR", None, false);
-        let attributes = json!({ "TRANSLATION": t, "ROTATION": r, "SCALE": s, "_WIND_PHASE": phase });
+        let mut attributes = json!({ "TRANSLATION": t, "ROTATION": r, "SCALE": s, "_WIND_PHASE": phase });
+        if org.sky.len() == org.len() {
+            attributes["_SKY"] = json!(doc.floats(of.iter().flat_map(|&k| org.sky[k].to_array()), "VEC4", None, false));
+        }
         roots.push(doc.push(
             "nodes",
             json!({ "name": proto.name, "mesh": mesh, "extensions": { "EXT_mesh_gpu_instancing": { "attributes": attributes } } }),
@@ -293,12 +296,18 @@ impl<'a> Doc<'a> {
         let color = json!({ "bufferView": view, "componentType": USHORT, "normalized": true, "count": m.colors.len(), "type": "VEC4" });
         let color = self.push("accessors", color);
         let wind = self.floats(m.wind_weights.iter().copied(), "SCALAR", at, false);
+        let mut attributes = json!({ "POSITION": position, "NORMAL": normal, "TANGENT": tangent, "TEXCOORD_0": uv, "COLOR_0": color, "_WIND_WEIGHT": wind });
+        if m.sky.len() == m.positions.len() {
+            // Blender mixes up custom attributes when a mesh has several, and engines read a second UV set without being told how.
+            let sides = m.sky.iter().zip(&m.normals).flat_map(|(s, n)| [*n, -*n].map(|n| sylva_core::open_to_sky(*s, n).min(4.0)));
+            attributes["TEXCOORD_1"] = json!(self.floats(sides, "VEC2", at, false));
+        }
         let start = self.bin.len();
         self.bin.extend(m.indices.iter().flat_map(|i| i.to_le_bytes()));
         let view = self.view(start, Some(INDICES));
         let indices = self.push("accessors", json!({ "bufferView": view, "componentType": UINT, "count": m.indices.len(), "type": "SCALAR" }));
         json!({
-            "attributes": { "POSITION": position, "NORMAL": normal, "TANGENT": tangent, "TEXCOORD_0": uv, "COLOR_0": color, "_WIND_WEIGHT": wind },
+            "attributes": attributes,
             "indices": indices,
             "material": material,
         })

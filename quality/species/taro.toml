@@ -1,0 +1,140 @@
+species = "Colocasia esculenta"
+genus = "Colocasia"
+name = "Taro"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Wet ground: ditches, stream edges, marshes and flooded paddies in the warm tropics and subtropics; grown as a crop and widely escaped."
+spacing_m = [0.6, 1.5]
+
+[look]
+habit = "No stem above ground: a rosette of a few very large leaves on long upright stalks rising from a corm, forming a loose vase 1 to 2 m tall; suckers and runners make dense stands. Blades hang like shields, tip pointing down."
+branching = "Leaf stalks come spirally from one point, sheathing each other at the base, thick and channelled low down and tapering to a round stalk. They lean outward a little and curve at the top so the blade faces out with its tip downward. New leaves unroll from inside the sheath of the previous one. No branches."
+bark = "none"
+leaves = "Huge heart- to arrowhead-shaped blade with two rounded backward lobes; the stalk joins inside the blade (peltate), 2.5 to 7.5 cm in from the notch, not at the edge. Margin entire, often wavy. Three main veins from the stalk point (one to the tip, one into each lobe) with regular side veins running to the edge and a fine collecting net between. Upper side dull velvety blue-green to mid green that sheds water in round beads; underside paler with strongly raised veins, often purplish. Stalk green or purple."
+flowers_fruit = "Rarely flowers: a pale yellow spathe 13 to 24 cm long round a spadix, on a short stalk hidden among the leaf stalks. Fruit a tight head of small berries, seldom seen."
+seasons = "Evergreen in the tropics. In seasonal climates or after crop maturity the older leaves yellow from the edge with brown patches and collapse, and the plant dies back to the corm."
+recognise = ["very large heart-shaped leaves hanging tip-down", "stalk attached inside the blade, not at the notch", "matt surface with water standing in beads", "long thick stalks all rising from the ground"]
+confused_with = "Alocasia (giant taro): blade held upright with the tip pointing up, glossier, stalk joining at or near the notch. Xanthosoma: stalk joins at the edge of the notch."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "root"]
+hard = "Each leaf is a single large curved blade with a peltate joint, cupped, wavy margin and a vein network that must show in the texture and relief. Water beads are a material effect. Nothing published gives the number of leaves per plant or the base diameter of the stalk as a range (one flora says up to 7 cm), so none is a trait. Blade sizes are upper figures from two sources, not a true usual range; ordinary leaves are often smaller than 0.6 m."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/292888047"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/527115140/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "47b7a2319ad0eeff78a968f4e11628ed5e8c352f08201e62e0df5d233357240c"
+width = 1024
+height = 768
+note = "One clump seen whole against a bank: about two dozen rounded heart-shaped blades overlapping like tiles, all tips down, older outer ones yellow-edged with brown patches and holes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/104273094"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/174683980/large.jpeg"
+license = "CC BY 4.0"
+author = "Navaneeth Sini George"
+sha256 = "1bb9bcb316ce481155839beee25a780d9432b76b837e673ca5bc61a21ba198e7"
+width = 1024
+height = 768
+note = "Young plants standing in water: long bare upright stalks each carrying one blade nearly level, showing how far apart stalk and blade sit."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/52804166"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/83961225/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson"
+sha256 = "e22cbc51460482382c49ff1621cc35c91f437952cfde840482f09624159a8d0c"
+width = 768
+height = 1024
+note = "A stand in a shallow stream: clumps with several stalks from one point, blue-green heart-shaped blades of mixed size at 0.3 to 1 m."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Colocasia_esculenta_leaf_size.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Colocasia_esculenta_leaf_size.jpg/1280px-Colocasia_esculenta_leaf_size.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Cleombrotus"
+sha256 = "1e6920e8813932f2fec824ae8f6f2de3f66fa25e48acdfff7a3a5cd1a190a2bd"
+width = 1280
+height = 1707
+note = "Upper side of one large blade with a man's hand on it: deep notch between two rounded lobes, pale veins radiating from a point inside the blade, wavy edge."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/24301407"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/37576679/large.jpeg"
+license = "CC BY 4.0"
+author = "Adriana Nelly Correa Sandoval"
+sha256 = "8c3985cfa291ed9168a126ac9ca40d64ef0dc055e260c95f085a18a6474e9b89"
+width = 1024
+height = 680
+note = "A dense patch: longer arrow-shaped blades with strongly wavy margins and thick pale green stalks between them."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Taro_leaf_underside,_backlit_by_sun_-_edit.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Taro_leaf_underside%2C_backlit_by_sun_-_edit.jpg/1280px-Taro_leaf_underside%2C_backlit_by_sun_-_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Taro_leaf_underside,_backlit_by_sun.jpg: Avenue Derivative work: Avenue (talk)"
+sha256 = "dbbb7a1147dacff09a926f5cf4f78078608cf645d33bdb3351814723d1396a79"
+width = 1280
+height = 932
+note = "Underside backlit: the stalk enters the middle of the blade, thick purple veins fan from it, side veins fork off them, fine wavy veinlets between."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Colocasia_esculenta_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Colocasia_esculenta_kz01.jpg/1280px-Colocasia_esculenta_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "86607bbf9413a4ee1e1a83c4b9fe53d06e402b9f5c13bc7bb380fb411a62a5e5"
+width = 1280
+height = 960
+note = "Upper surface close up: matt green, slightly quilted between pale veins, water in separate round drops."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://plantuse.plantnet.org/en/Colocasia_esculenta_(PROTA)"
+quote = "Erect perennial herb up to 2 m tall [Note: min from https://uses.plantnet-project.org/en/Colocasia_esculenta_(PROSEA): \"growing to a height of 1 m or more\"]"
+
+[[trait]]
+name = "leaf_blade_length"
+unit = "m"
+min = 0.6
+max = 0.85
+source = "https://uses.plantnet-project.org/en/Colocasia_esculenta_(PROSEA)"
+quote = "large, heartshaped blade, up to 85 cm × 60 cm, with rounded posterior lobes [Note: min from https://w3.biosci.utexas.edu/prc/K12/pdf/Colocasia%20esculenta: \"blade arrow-shaped with backward-pointed, rounded basal lobes, in range to 600+ × 420+ mm\"; both are upper figures]"
+
+[[trait]]
+name = "leaf_blade_width"
+unit = "m"
+min = 0.42
+max = 0.6
+source = "https://uses.plantnet-project.org/en/Colocasia_esculenta_(PROSEA)"
+quote = "large, heartshaped blade, up to 85 cm × 60 cm, with rounded posterior lobes [Note: min from the Williamson County flora, \"in range to 600+ × 420+ mm\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.25
+max = 1.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/8/1835"
+quote = "The thick fleshy petiole is green, sometimes purple. It is attached near the centre of the leaf (peltate), measuring 25 – 80 cm long. [Note: max 1 m from PROTA, \"petiole up to 1 m long\"]"
+
+[[trait]]
+name = "petiole_inset_from_blade_base"
+unit = "m"
+min = 0.025
+max = 0.075
+source = "https://w3.biosci.utexas.edu/prc/K12/pdf/Colocasia%20esculenta"
+quote = "petioles eccentrically set inward from the base of the blade (peltate) 25−75 mm"

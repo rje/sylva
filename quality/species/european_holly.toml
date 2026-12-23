@@ -1,0 +1,164 @@
+species = "Ilex aquifolium"
+genus = "Ilex"
+name = "European holly"
+biome = "temperate"
+layer = "shrub"
+tree = true
+habitat = "Understorey of oak and beech woods, hedges and scrub on well-drained soil; very shade-tolerant."
+spacing_m = [2.0, 6.0]
+
+[look]
+habit = "Dense evergreen cone or column of dark glossy foliage, clothed to the ground when young or open-grown; a single straight grey stem. In shade it is more open and irregular, with bare lower stem and long, sparsely leaved limbs. Old trees become taller with a narrower, rounder top. Browsed or cut plants form low tight bushes."
+branching = "Alternate branches from a clear leader, short and close together, spreading to ascending, lower ones often sweeping down then turning up. Young shoots stay green for several years and are slightly ridged, older wood pale grey."
+bark = "Smooth at all ages, pale silver-grey to grey-green, with many short dark horizontal lenticels, fine creases and green algae; old trunks develop small fissures, knobs and warts."
+leaves = "Simple, alternate, elliptic to ovate, thick, stiff and leathery, very glossy dark green above, yellowish matt and paler below, short grooved stalk, one strong pale midrib. Margin thickened and cartilaginous, waved in and out of the plane, with large triangular spine-tipped teeth pointing alternately up and down (about 4 to 7 per side on the spiny leaf in the photos). Leaves high on old trees and on fruiting shoots are flat, entire, with one point at the tip."
+flowers_fruit = "Small 4-petalled white flowers with a purplish bud, crowded in clusters in the leaf axils on older wood, May and June; male and female on separate plants. Female plants carry tight clusters of glossy scarlet berries along the shoot from October into winter."
+seasons = "Evergreen. May to June flowers; new leaves soft and lighter green, sometimes purplish, in late spring; berries redden in autumn and last until birds take them in midwinter; leaves live several years and drop a few at a time."
+recognise = ["Stiff wavy glossy dark leaves with spine teeth pointing in different directions", "Red berries clustered tight against the shoot", "Smooth grey bark and green young twigs", "Dense dark evergreen cone", "Spiny and smooth-edged leaves on the same plant"]
+confused_with = "Highclere holly and other holly hybrids (flatter, broader leaves with forward-pointing teeth) and Mahonia aquifolium (compound leaves). Holm oak has matt grey-felted leaf undersides and acorns."
+
+[build]
+closest = "rhododendron"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "The leaf is three-dimensional: the margin buckles so spines stick out above and below the blade, which a flat card loses. Spiny leaves low down and entire leaves high up on one plant. Very glossy surface over a matt pale underside. Spine count per leaf has no source and is counted from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Ilex_aquifolium._R%C3%BAa_da_Fervenza,_Santiago_de_Compostela._Galiza.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Ilex_aquifolium._R%C3%BAa_da_Fervenza%2C_Santiago_de_Compostela._Galiza.jpg/1280px-Ilex_aquifolium._R%C3%BAa_da_Fervenza%2C_Santiago_de_Compostela._Galiza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Luis Miguel Bugallo Sánchez"
+sha256 = "5f178e43e6714bcb4e46ac9ec3472c013de169b3a94fff0dcccc75ee484c3b41"
+width = 1280
+height = 1280
+note = "Young open-grown bush on a bank: a tight broad cone of small dark glossy leaves, dense right to the ground, with pale glints from the waved surfaces."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Ilex_aquifolium_kz02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ilex_aquifolium_kz02.jpg/1280px-Ilex_aquifolium_kz02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "87012d664dc61cb6dac1e6102058109cf38612647a0313e1da1d317c5eb772b0"
+width = 1280
+height = 960
+note = "Shoot with spiny leaves and berries: each leaf is folded and waved with about 4 to 7 spines a side pointing up and down alternately, pale midrib, green twig."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Ilex_aquifolium_Mount_Olympus_Greece_Smooth_Leaves.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Ilex_aquifolium_Mount_Olympus_Greece_Smooth_Leaves.jpg/1280px-Ilex_aquifolium_Mount_Olympus_Greece_Smooth_Leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Awinch1001"
+sha256 = "4516caa194e7136d32a81cdc0c410f529ec044eb87facf96e209c51fb0d9dd43"
+width = 1280
+height = 1707
+note = "Shoot with the other leaf form: flat, entire, elliptic leaves with a single small point, arranged alternately, with a flower cluster at the tip."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Holly_tree_lenticels_at_St_John%27s_Kirk,_Lochwinnoch.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Holly_tree_lenticels_at_St_John%27s_Kirk%2C_Lochwinnoch.jpg/1280px-Holly_tree_lenticels_at_St_John%27s_Kirk%2C_Lochwinnoch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Rosser1954"
+sha256 = "679722ab49f3d8b98be515c7e74705589d89a92e12c7a73d15a03ad078a1ed88"
+width = 1280
+height = 1043
+note = "Old leaning trunk: smooth pale grey with rows of short horizontal lenticels, a few creases and green algae, no plates or ridges."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Holly_in_College_Wood,_Goring_Heath,_Oxfordshire.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/5/5e/Holly_in_College_Wood%2C_Goring_Heath%2C_Oxfordshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 2.0"
+author = "Graham Horn"
+sha256 = "4e038acb31a198c526e7c49e8a243de1968fa4ed18bec59d5f2f013a4e08836d"
+width = 640
+height = 477
+note = "Woodland holly: thin pale grey limbs running long and nearly bare, leaves gathered in loose groups towards the ends, small red berry clusters."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:20230426_105848_Ilex_aquifolium_L.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/20230426_105848_Ilex_aquifolium_L.jpg/1280px-20230426_105848_Ilex_aquifolium_L.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Sdjurovic"
+sha256 = "e6931ff20d274b1b18a57305cc44a67c0c0145fac6f51ab1116efe2325c13bb7"
+width = 1280
+height = 1707
+note = "May flowering: dense axillary clusters of small 4-petalled white flowers along the shoot between flat glossy leaves."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Ilex_aquifolium_L._JdP.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Ilex_aquifolium_L._JdP.jpg/1280px-Ilex_aquifolium_L._JdP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Jebulon"
+sha256 = "19bfd6bd23d7c0314779aa1e923ddbc61894bffe603c07dc501e6cf095e2e057"
+width = 1280
+height = 852
+note = "Autumn fruiting shoots: thick clusters of red berries packed around the green stem, with mostly spineless leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Common_holly"
+quote = "\"more typically is 3 to 15 m (10 to 49 ft) tall and often only grows into a shrub\" [NC State gives 30 to 50 ft]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/ilex-aquifolium/"
+quote = "\"Width: 15 ft. 0 in. - 25 ft. 0 in.\" (converted from feet)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 0.8
+source = "https://en.wikipedia.org/wiki/Common_holly"
+quote = "\"It has a woody stem as wide as 40–80 cm (16–31 in) , rarely 100 cm (39 in) or more, in diameter.\" [Only source found; describes large trees, understorey plants are far thinner]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://nzflora.info/factsheet/Taxon/Ilex-aquifolium.html"
+quote = "\"(3)–5–8–(10) cm long\" [TSO: 1 to 3 in.]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.019
+max = 0.064
+source = "https://www.treesandshrubsonline.org/articles/ilex/ilex-aquifolium/"
+quote = "\"Leaves glossy dark green, 1 to 3 in. long, 3 ⁄ 4 to 2 1 ⁄ 2 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://nzflora.info/factsheet/Taxon/Ilex-aquifolium.html"
+quote = "\"petiole grooved, (3)–5–10–(15) mm long\""
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.008
+max = 0.01
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38082"
+quote = "\"Flowers: White, 8-10 mm across, in small cymes in leaf axils\""
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://nzflora.info/factsheet/Taxon/Ilex-aquifolium.html"
+quote = "\"Fr. globose, bright red, 6–10 mm diam.\""

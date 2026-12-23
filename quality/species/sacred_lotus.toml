@@ -1,0 +1,137 @@
+species = "Nelumbo nucifera"
+genus = "Nelumbo"
+name = "Sacred lotus"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Still shallow fresh water over deep mud, in full sun; rooted by rhizomes, leaves and flowers held above or on the water."
+spacing_m = [0.5, 1.5]
+
+[look]
+habit = "A colony of separate round parasol leaves and single flowers, each on its own long bare stalk straight from the mud, at mixed heights: some leaves flat on the water, most standing well above it, young ones rolled in from two sides."
+branching = "No above-water branching: every leaf stalk and flower stalk rises singly from the underground rhizome. Stalks are round, upright, slightly rough."
+bark = "none"
+leaves = "Nearly circular, 0.46 to 0.91 m across, the stalk joined at the middle underneath (no notch or slit). Shallow bowl or funnel shape with a wavy edge; blue-green, matt and waxy so water beads roll off; veins radiate from the centre like spokes and fork."
+flowers_fruit = "Single flower 20 to 30 cm across above the leaves: many broad cupped pink or white tepals (about 15 or more), a dense ring of yellow stamens and a central flat-topped yellow cone 5 to 8 cm wide with 15 to 35 bumps. It becomes a brown dry seed head like a watering-can rose, 8 to 13 cm, seeds in holes, that nods over."
+seasons = "Spring: floating leaves first. Summer: raised leaves and flowers. Late summer: seed heads. Autumn-winter: leaves brown, torn and folded; bent bare stalks and pods remain."
+recognise = ["Round blue-green leaves with a central stalk and no notch, held above water", "Large pink flower on its own tall stalk", "Flat-topped seed cone with holes", "Water beading on the leaves"]
+confused_with = "Water lilies (Nymphaea): leaves float flat with a deep notch to the stalk, flowers on or just above the water, no seed cone."
+
+[build]
+closest = "none"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "Large peltate bowl leaves with wavy rims and radial veins, many-tepalled flower with stamen ring and perforated pod, all on individual stalks over a water plane."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336151407"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/610788907/large.jpg"
+license = "CC BY 4.0"
+author = "Adrien Jailloux"
+sha256 = "42866ef44cbef0182ce85f2977743ea9267753ce0b8130b2b073f3d406f6b8ae"
+width = 1024
+height = 768
+note = "A large colony (an elephant wading in it): crowded round leaves at mixed heights, many standing well above the water like shallow bowls, pale buds dotted among them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/39273317"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/62287570/large.jpeg"
+license = "CC BY 4.0"
+author = "Oleg Kosterin"
+sha256 = "c5c57a50a3015899927a3bd660bea318174581ad40b4fbb8ef497e0ab7dfb41a"
+width = 1024
+height = 663
+note = "Sparse edge of a colony: flat floating round leaves on open water and two bare thin stalks standing high above them, one with a pink flower and one with a bud."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/169096062"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/293129369/large.jpeg"
+license = "CC0"
+author = "Tom Ferguson"
+sha256 = "d255d0a303f072f4d45b6830bdfcdca51836d861d744dc89b14aebd3bf56d1e2"
+width = 768
+height = 1024
+note = "Leaves from above: round blue-green matt blades with no notch, veins radiating from a central point, edges waved and folded, with one pink flower among them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/330218222"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/598748937/large.jpg"
+license = "CC BY 4.0"
+author = "Полина Полежанкина"
+sha256 = "3c3491dc0b769e8eebb624e40cd0854358522456548eb0c7e04eb8a6d2d28e4b"
+width = 1024
+height = 683
+note = "Late leaves standing on long stalks, seen from side and below: funnel-shaped blades with strong radial veins, wavy rims yellowing and browning."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/30360142"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/47429442/large.jpg"
+license = "CC BY 4.0"
+author = "Radek Walkowiak"
+sha256 = "2194c18edc77960eec140f28c68ad84958943e42da807f07186511a2d7f0949c"
+width = 1024
+height = 768
+note = "An open flower in a hand: broad cupped pink-tipped tepals in several layers, a thick ring of yellow stamens and the flat-topped yellow cone in the middle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/2466928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2759928/large.jpg"
+license = "CC BY 4.0"
+author = "Kim, Hyun-tae"
+sha256 = "84d9a3558bc98c0816cc24c31e6a05bf7b598e3b5e7bf9a9c1efc8a959b6bd8f"
+width = 600
+height = 400
+note = "Flower centre close up: flat-topped cone with about twenty-five raised stigmas set in pits, surrounded by dense yellow stamens with white tips."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 1.8
+source = "https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/"
+quote = "Height: 3 ft. 0 in. - 6 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_diameter"
+unit = "m"
+min = 0.46
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/"
+quote = "These circular leaf blades are 1½ to 3 feet across. (converted)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://plants.ces.ncsu.edu/plants/nelumbo-nucifera/"
+quote = "The cupped, fragrant, pink or white flowers (8 to 12 inches in diameter) appear on stiff stems above the foliage. (converted; https://www.illinoiswildflowers.info/wetland/plants/sacred_lotus.htm gives 4-10 in)"
+
+[[trait]]
+name = "receptacle_diameter"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/8/4/8471"
+quote = "They are embedded in an inverted cone-shaped receptacle (5-8 cm wide) which is called a seed cup"
+
+[[trait]]
+name = "styles_per_receptacle"
+unit = "count"
+min = 15
+max = 35
+source = "https://www.illinoiswildflowers.info/wetland/plants/sacred_lotus.htm"
+quote = "Along its flat upper surface, there are 15-35 short styles that look like small bumps."
+
+[[trait]]
+name = "seedpod_diameter"
+unit = "m"
+min = 0.076
+max = 0.127
+source = "https://www.illinoiswildflowers.info/wetland/plants/sacred_lotus.htm"
+quote = "Each flower is replaced by a seedpod spanning 3-5\" across (converted from inches)"

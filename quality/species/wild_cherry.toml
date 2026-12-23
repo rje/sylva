@@ -1,0 +1,164 @@
+species = "Prunus avium"
+genus = "Prunus"
+name = "wild cherry"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Deep, moist, fertile soils at woodland edges, clearings and hedgerows; a light-demanding tree scattered in mixed woods."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "Young and forest trees: a straight trunk with a broadly conical crown, side branches in distinct yearly whorls. Old or open-grown: a rounded, broad crown, still with a clear trunk. Can sucker into thickets."
+branching = "Alternate, with most branches in annual tiers round a strong leader; limbs fairly level to rising, becoming spreading with age. Short stubby spurs carry clusters of leaves and flowers, so inner wood is knobbly and foliage is in tufts."
+bark = "Shiny red-brown to grey-red with prominent horizontal cream-orange lenticel bands, peeling in horizontal papery strips. Old trunks become dark, rougher and cracked at the base."
+leaves = "Oval to obovate with a drawn-out point, coarsely and irregularly toothed, slightly wrinkled and matt dark green above, hairy on veins below. Long stalk with two red glands near the blade. Leaves hang slightly drooping."
+flowers_fruit = "April: white five-petalled cupped flowers on long stalks in clusters of 2 to 6 along spurs, covering the bare or just-leafing crown. June to July: round shiny cherries about 2 cm, dark red to blackish, on long stalks."
+seasons = "April white blossom as leaves emerge bronze; dark green May to September; cherries early summer; orange to deep crimson in October; bare winter with shiny banded bark."
+recognise = ["Shiny red-brown bark ringed with horizontal lenticel bands", "Clouds of white long-stalked blossom in April", "Drooping pointed toothed leaves with two red glands on the stalk", "Red cherries on long stalks", "Tiered branching up a straight trunk"]
+confused_with = "Bird cherry (flowers in long drooping spikes), sour cherry (small shrubby tree, glossy leaves), Japanese cherries (often pink or double, grafted)."
+
+[build]
+closest = "silver_birch"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Whorled tiers that loosen with age; spur clusters; horizontal peeling bark bands; full-crown blossom as a seasonal state."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/345092574"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/628853158/large.jpg"
+license = "CC BY 4.0"
+author = "Dino Babić (dino39556)"
+sha256 = "7b78aeba4ed6f40f7a0d4bde0148d8b1f7ed77c36662a0e9ffe656188b2ed4ce"
+width = 768
+height = 1024
+note = "Small young tree in early spring: a single upright leader with side branches rising in tiers; no full-grown outline."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/248903928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/444835029/large.jpeg"
+license = "CC BY 4.0"
+author = "Kailey Alderfer (kaykat523)"
+sha256 = "df4a183fcd54699aa72a82c9a3d96f891b941ce95ecdd4684e6f8565007ed8d8"
+width = 771
+height = 1024
+note = "Grown trunk: dark grey-brown glossy bark crossed by many horizontal lenticel lines, a limb leaving at a wide angle."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/345092574"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/628853129/large.jpg"
+license = "CC BY 4.0"
+author = "Dino Babić (dino39556)"
+sha256 = "2fda04adafe8d2be81101718a7b5ebe2b9d8956d6722b262b736e48046687822"
+width = 768
+height = 1024
+note = "Young stem: shiny red-brown bark with bands of pale horizontal lenticels and silvery skin."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/107591930"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/180986582/large.jpg"
+license = "CC BY 4.0"
+author = "Andrea (kampfmaus)"
+sha256 = "e9d6877079c71c0e50d118eccd039b9b5e7084a1e34bd8db6da71188404a72cd"
+width = 1024
+height = 665
+note = "Close-up of rougher bark: horizontal strips peeling back, corky dark bands between."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/32553032"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/51069036/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "bef2930f65a86a9ceac42cd9f4a74d77a2cbfdf8b3eb4e8a69d6bf94654db309"
+width = 1024
+height = 683
+note = "Leaves hanging down: oval with a long point, irregular fine teeth, dull dark green, slightly wrinkled."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/78388123"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/128275595/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "0739943a99412ba46be0d0cb570c38179aa75c144a1b47b861968717866ae1fa"
+width = 1024
+height = 683
+note = "Fresh spring leaves drooping in a bunch, toothed, bright green with reddish stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/280130074"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/503095508/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "bab707a07a7077a9ccebad76feedb9bfafb31283ab7134d63def10bbccb753d1"
+width = 768
+height = 1024
+note = "Just after flowering: young fruit and withered stamens on long stalks, several from one spur."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 20.0
+max = 25.0
+source = "https://euforgen.org/fileadmin/templates/euforgen.org/upload/Publications/Technical_guidelines/Technical_guidelines_Prunus_avium.pdf"
+quote = "It matures at around 60-80 years, when trees are typically 20-25 m in height with trunks of 50-70 cm in diameter. Exceptional trees can reach up to 35 m"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.5
+max = 0.7
+source = "https://euforgen.org/fileadmin/templates/euforgen.org/upload/Publications/Technical_guidelines/Technical_guidelines_Prunus_avium.pdf"
+quote = "trees are typically 20-25 m in height with trunks of 50-70 cm in diameter"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.5
+max = 12.5
+source = "https://gabrielhemery.com/how-big-will-this-tree-grow/"
+quote = "Here is a simple summary of the same data in a table, presented in 0.10m stem diameter (dbh) increments. [Table of crown diameter (m), open-grown trees, wild cherry column: dbh 0.50 gives 9.46, 0.70 gives 12.54] [Note: read at the stem diameters above; forest trees are narrower.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.127
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-avium/"
+quote = "Leaves ovate to oval with a drawn-out point, 3 to 5 in. long, 1½ to 2 in. wide (converted from inches) [Also Woodland Trust: \"measuring 6–15cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.038
+max = 0.051
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-avium/"
+quote = "3 to 5 in. long, 1½ to 2 in. wide (converted from inches)"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.025
+max = 0.044
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-avium/"
+quote = "leaf-stalk 1 to 1¾ in. long, with reddish glands near the blade (converted from inches)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-avium"
+quote = "Flowers are white, 2.5-3.5 cm across, in large clusters (umbles). [Note: the Woodland Trust gives 8–15mm, which disagrees]"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 2
+max = 6
+source = "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/wild-cherry/"
+quote = "They hang in clusters of two to six."

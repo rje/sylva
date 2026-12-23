@@ -1,0 +1,183 @@
+species = "Vachellia tortilis"
+genus = "Vachellia"
+name = "umbrella thorn"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry savanna, bushveld and semi-desert on sand, rocky or alkaline soils, standing singly or in open woodland over grass."
+spacing_m = [8.0, 25.0]
+
+[look]
+habit = "A flat-topped parasol: a short clear trunk or several boles fork low into long steeply rising limbs that carry a thin, very wide, level layer of foliage, often wider than the tree is tall, with open air under it and daylight through it. Young and small trees are rounded or a dense thorny bush; the flat top comes with size. The southern African subsp. heteracantha is the flat-crowned form; northern forms are more irregularly rounded. Lower edge of the crown is often cut level by browsing animals."
+branching = "Few heavy limbs leave the bole low and climb at 30 to 60 degrees from vertical in nearly straight or gently crooked lines, forking repeatedly and thinning toward the top, where they bend flat into a dense horizontal mat of zigzag twigs. No central leader. Young shoots red to brown, with a pair of spines at every node."
+bark = "Young: smooth, grey-brown, slightly oily looking, with raised lenticels. Grown: rough and fissured, grey to dark brown or nearly black."
+leaves = "Tiny bipinnate leaves 1.25 to 4.5 cm long, 2 to 10 pairs of pinnae each with 6 to 22 pairs of linear leaflets about 0.5 to 4 mm by 0.2 to 1 mm; grey-green to bluish green, several (up to 6) clustered at a node along the twig, so the canopy reads as a fine grain, not as separate leaves. Spines in pairs of two kinds mixed on the same tree: long straight white needles (to 8 cm or more) and short brown hooks (about 5 mm)."
+flowers_fruit = "Round fluffy white or cream heads 0.5 to 1.1 cm across, scented, scattered over the crown top after the first rains. Pods flat and narrow (6 to 10 mm), 7 to 12 cm long, coiled or twisted into a spiral, in bunches, yellow-green turning pale brown."
+seasons = "Evergreen where there is water, semi-deciduous to leafless and grey in a long dry season; new leaves then white flower heads with the rains; twisted pods ripen in the dry season and drop."
+recognise = ["Flat, thin, very wide umbrella crown on bare rising limbs", "Paired spines of two kinds: long straight white and short hooked", "Very fine bipinnate grey-green leaves a few centimetres long", "Spirally twisted pods"]
+confused_with = "Other flat-topped acacias such as Vachellia xanthophloea (yellow powdery bark) or sieberiana; the umbrella thorn has dark rough bark, mixed straight and hooked spines and coiled pods."
+
+[build]
+closest = "olive_tree"
+parts = ["trunk", "leaf", "leaflet", "spine", "flower", "fruit"]
+hard = "A level, thin canopy made by many limbs turning flat at one height; leaflets under 4 mm need clumped cards that still look fine-grained and see-through. No sourced trunk diameter was found; judge it from photos (short, often forked, slim for the crown width)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Acacia_(Vachellia_tortilis),_parque_nacional_Serengueti,_Tanzania,_2024-05-26,_DD_26.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Acacia_%28Vachellia_tortilis%29%2C_parque_nacional_Serengueti%2C_Tanzania%2C_2024-05-26%2C_DD_26.jpg/1280px-Acacia_%28Vachellia_tortilis%29%2C_parque_nacional_Serengueti%2C_Tanzania%2C_2024-05-26%2C_DD_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Diego Delso"
+sha256 = "0fb4cff3822c28b0bb8620e9a577326b773480a8062f8027bfffa24e6ec05e02"
+width = 1280
+height = 853
+note = "Grown trees in Serengeti grassland: short dark trunk, limbs fanning up and out from low down, and a thin flat layer of foliage far wider than the trunk is thick; a smaller rounded one and a bare one stand near."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Acacia_(Vachellia_tortilis),_parque_nacional_de_Amboseli,_Kenia,_2024-05-22,_DD_98.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Acacia_%28Vachellia_tortilis%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-22%2C_DD_98.jpg/1280px-Acacia_%28Vachellia_tortilis%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-22%2C_DD_98.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Diego Delso"
+sha256 = "6fca48be32c4922e71d0625d54bd2300bea813782781e71036caa49ab38bc57f"
+width = 1280
+height = 590
+note = "A lone leaning tree with a one-sided flat crown made of a few thin horizontal plates, open sky between trunk and canopy."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/342395364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623513956/large.jpg"
+license = "CC0"
+author = "Jean-Paul Boerekamps"
+sha256 = "9a580b2a7c673fe3a9ff10e389995ed690ec25870c906473acc490d1cde38eaf"
+width = 1024
+height = 768
+note = "One bipinnate leaf very close: a hairy rachis with a few pairs of pinnae, each with about 8 to 12 pairs of small blunt grey-green leaflets, beside a short brown hooked spine on a hairy twig."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Vachellia_tortilis_vel_Acacia_tortilis_kz05.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Vachellia_tortilis_vel_Acacia_tortilis_kz05.jpg/1280px-Vachellia_tortilis_vel_Acacia_tortilis_kz05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "9d6e9d8a4f5ec865270a1c9ba82008b60336c36ea3c2c30ee2e5a53bb07beb92"
+width = 1280
+height = 960
+note = "A red-brown twig with small leaf clusters at every node and pale spines: the foliage is tiny and see-through along the shoot."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Acacia_or_Vachellia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Acacia_or_Vachellia.jpg/1280px-Acacia_or_Vachellia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Challiyan"
+sha256 = "cd3ced0989c68e4e35d0ac74971240d2f24cdd3e8fc1a7ced21840ccf957d340"
+width = 1280
+height = 851
+note = "From under the crown: rough brown-grey fissured trunk splitting into several limbs that flatten into a dense layer of fine twigs."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/342395364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623513906/large.jpg"
+license = "CC0"
+author = "Jean-Paul Boerekamps"
+sha256 = "f820151a0aedd76b7621c36ae0f9273577619cfbb8fa92fafa853e5cd940cf4b"
+width = 1024
+height = 768
+note = "A low limb side on: tangled, zigzag, much-divided grey twigs densely set with long pale straight spines."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Vachellia_tortilis_vel_Acacia_tortilis_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Vachellia_tortilis_vel_Acacia_tortilis_kz01.jpg/1280px-Vachellia_tortilis_vel_Acacia_tortilis_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "2491b67815fdbcf88aecb495cc4d3ff8413c2fed58a81451f5b74cf32b373f2e"
+width = 1280
+height = 1707
+note = "A hanging cluster of dry tan pods, twisted and curled, against grey-green feathery foliage."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Vachellia_tortilis_vel_Acacia_tortilis_kz04.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Vachellia_tortilis_vel_Acacia_tortilis_kz04.jpg/1280px-Vachellia_tortilis_vel_Acacia_tortilis_kz04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "d52cca36625caba42c99c2edcbb2f9093b5202db771c172023d29e5689aa61e4"
+width = 1280
+height = 852
+note = "Young or desert-grown trees in Oman: several stems from the ground and a rounded, open, thorny crown, not yet flat-topped."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 15.0
+source = "https://treesa.org/vachellia-tortilis/"
+quote = "The single-stemmed Tree height is from 5-20m, but usually closer to 5m [Also ICRAF: \"grows up to 21 m tall\"; The Ferns (tropical.theferns.info/viewtropical.php?id=Acacia+tortilis): \"more likely to be in the range 8 - 10 metres\"] [Note: 5-15 m taken as the usual grown range]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 5.0
+max = 12.0
+source = "https://olievenhoutfarm.co.za/verchellia-tortilis-subsp-heteracantha-acacia-tortilis-subsp-heteracantha/"
+quote = "Size: 5 -9m by 5 – 10m, may even reach 12 m [Note: nursery page for subsp. heteracantha; treesa.org says of larger trees \"a spread that is often greater than its height\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.0125
+max = 0.045
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=118"
+quote = "Leaves glabrous to densely pubescent, glandular, short at 1.25-3.75 cm long [Also https://feedipedia.org/node/343: \"up to 2.5-4.5 cm long\"; max is from Feedipedia]"
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 2
+max = 10
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=118"
+quote = "pinnae 2-10 pairs"
+
+[[trait]]
+name = "leaflet_pairs_per_pinna"
+unit = "count"
+min = 6
+max = 22
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=118"
+quote = "leaflets 4-22 pairs per pinnae [Also FAO Q2934E: \"Leaflets 6–20 pairs per pinna\"; min from FAO]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.0005
+max = 0.004
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=118"
+quote = "0.5-4 (6 max.) x 0.2-1 mm (converted from mm)"
+
+[[trait]]
+name = "long_spine_length"
+unit = "m"
+min = 0.012
+max = 0.08
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=118"
+quote = "spines paired, 2 types-long, straight and white, or short, brownish and hooked; they range from 1.2 to 8 cm in length."
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.005
+max = 0.011
+source = "https://www.fao.org/4/Q2934E/Q2934E05.htm"
+quote = "in round fluffy heads 0.5–1.1 cm in diameter"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.07
+max = 0.12
+source = "https://feedipedia.org/node/343"
+quote = "Fruits are pods more or less coiled into a spiral, 7-12cm long and 0.5-0.7cm across"

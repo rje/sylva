@@ -1,0 +1,156 @@
+species = "Hyacinthoides non-scripta"
+genus = "Hyacinthoides"
+name = "Common bluebell"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Deciduous woodland, hedgebanks and grassy slopes; often carpets the floor before the trees leaf out."
+spacing_m = [0.05, 0.2]
+
+[look]
+habit = "Bulb with a basal tuft of strap leaves that arch and flop outwards, and one leafless upright stalk whose tip bends over in a shepherd's crook. Grows in thousands, reading as a violet-blue haze over green. In sun the leaves are stiffer and shorter."
+branching = "None. One unbranched, smooth, round scape per flowering bulb; flowers on short curved stalks, all turned to one side, each with two narrow blue bracts."
+bark = "none"
+leaves = "3 to 6 from the bulb, all basal, linear, smooth, glossy mid-green, parallel veins, a shallow keel, slightly hooded tip; outer ones lie on the ground later."
+flowers_fruit = "A one-sided drooping raceme of narrow tubular bells, violet-blue (rarely white or pink), six tepals joined only at the base with tips curled sharply back, cream anthers. Buds stand upright before opening. Fruit a three-celled capsule, upright and pale brown when dry, with round black seeds."
+seasons = "Leaves push up January to March; flowers April to May; leaves yellow and lie flat in June; dry seed capsules in summer; nothing above ground from midsummer to winter."
+recognise = ["Stalk nodding at the tip with all flowers hanging to one side", "Narrow straight-sided bells with curled-back tips", "Deep violet-blue colour", "Narrow strap leaves at the base", "Dense woodland carpet"]
+confused_with = "Spanish bluebell and the hybrid (upright stalk, flowers all round, open wide bells, broad leaves, blue anthers)."
+
+[build]
+closest = "meadow_grass"
+parts = ["leaf", "stem", "flower", "fruit", "root"]
+hard = "The one-sided crook and recurved tepal tips; massed planting of many thousands needs a cheap distant form that keeps the blue. Seasonal disappearance."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Hyacinthoides_non-scripta,_2021-05-02,_Beechview,_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Hyacinthoides_non-scripta%2C_2021-05-02%2C_Beechview%2C_01.jpg/1280px-Hyacinthoides_non-scripta%2C_2021-05-02%2C_Beechview%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Cbaile19"
+sha256 = "c2e92bb25e1b16b62d901801ba335b1d0c122fd9e58cecc50129fc2e64c3ea29"
+width = 1280
+height = 960
+note = "Two flowering stalks in a wood: each bends over at the top with bells hanging on one side, broad strap leaves behind."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pryor%27s_Wood_Bluebells_2017-04-26-4.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Pryor%27s_Wood_Bluebells_2017-04-26-4.jpg/1280px-Pryor%27s_Wood_Bluebells_2017-04-26-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Colin"
+sha256 = "02a27cfdd88a73bca168071a06821879fcd0b056578718cd42ac3ca17730d66f"
+width = 1280
+height = 720
+note = "Beech wood in spring: an unbroken violet-blue carpet between the trunks."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Path_through_bluebell_leaves_in_woodland_on_the_west_side_of_Edgbaston_Pool_-_geograph.org.uk_-_4295159.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/4/46/Path_through_bluebell_leaves_in_woodland_on_the_west_side_of_Edgbaston_Pool_-_geograph.org.uk_-_4295159.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 2.0"
+author = "Phil Champion"
+sha256 = "03391813190a0978488af6af1c889d48aecc09a744b452e6f70cb48ea73fb8b0"
+width = 800
+height = 534
+note = "Bare wood in early spring: the floor dotted with many separate low tufts of narrow dark green leaves before flowering."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Hyacinthoides_non-scripta_(Common_Bluebell).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Hyacinthoides_non-scripta_%28Common_Bluebell%29.jpg/1280px-Hyacinthoides_non-scripta_%28Common_Bluebell%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "MichaelMaggs"
+sha256 = "cf0a5e559e7192d3c74c32b07e517b279f1bfe3348c6648b249d26ffaa3946e1"
+width = 1280
+height = 1920
+note = "One raceme: crook-shaped stalk, about a dozen deep blue bells with rolled-back tips, narrow blue bracts."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Hyacinthoides_non-scripta,_2021-05-02,_Beechview,_04.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hyacinthoides_non-scripta%2C_2021-05-02%2C_Beechview%2C_04.jpg/1280px-Hyacinthoides_non-scripta%2C_2021-05-02%2C_Beechview%2C_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Cbaile19"
+sha256 = "30cc2405b1bdbc31e9436f7ae51e1485569ba5ea53c23d5db8a070e10443de33"
+width = 1280
+height = 853
+note = "Flowers close: cylindrical bells on short curved stalks with paired bracts, pale anthers just visible."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Wild_Hyacinth_(Hyacinthoides_non-scripta)_-_geograph.org.uk_-_1273328.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/6/6d/Wild_Hyacinth_%28Hyacinthoides_non-scripta%29_-_geograph.org.uk_-_1273328.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 2.0"
+author = "Anne Burgess"
+sha256 = "dc85625ed8b6c037dfe21ad2ba3313c15ee2888cecc5b9721c5469320bfff57b"
+width = 381
+height = 640
+note = "Early spring bud spike still upright, buds yellow-green turning violet, wrapped by narrow bracts."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Geopende_zaaddoos_van_een_wilde_hyacint_24-07-2022._(d.j.b).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Geopende_zaaddoos_van_een_wilde_hyacint_24-07-2022._%28d.j.b%29.jpg/1280px-Geopende_zaaddoos_van_een_wilde_hyacint_24-07-2022._%28d.j.b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dominicus Johannes Bergsma"
+sha256 = "ca04875d253a71a120a57cb9171805a1363ed919291111fffa83cff10fcad1f5"
+width = 1280
+height = 1280
+note = "Dry opened capsule: three papery valves and round glossy black seeds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.45
+source = "https://nzflora.info/factsheet/Taxon/Hyacinthoides-non-scripta.html"
+quote = "\"Clump-forming perennial, 15–45 cm high\" [Burren flora: stem 25-50 cm]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.4
+source = "https://nzflora.info/factsheet/Taxon/Hyacinthoides-non-scripta.html"
+quote = "\"Leaves (15)–30–40–(60) × 0.7–2.5 cm, 5–6 from each bulb\""
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.007
+max = 0.025
+source = "https://nzflora.info/factsheet/Taxon/Hyacinthoides-non-scripta.html"
+quote = "\"Leaves (15)–30–40–(60) × 0.7–2.5 cm\" [Burren: up to 20mm wide]"
+
+[[trait]]
+name = "leaves_per_bulb"
+unit = "count"
+min = 3
+max = 6
+source = "https://en.wikipedia.org/wiki/Hyacinthoides_non-scripta"
+quote = "\"It produces 3–6 linear leaves, all growing from the base of the plant\" [NZ Flora: 5–6]"
+
+[[trait]]
+name = "flowers_per_raceme"
+unit = "count"
+min = 4
+max = 16
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38059"
+quote = "\"racemes 4- to 16-flowered, nodding towards apex\""
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.014
+max = 0.02
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38059"
+quote = "\"perianth cylindrical to bell-shaped, the segments 14-20mm, recurved at apex\""
+
+[[trait]]
+name = "bulb_diameter"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://nzflora.info/factsheet/Taxon/Hyacinthoides-non-scripta.html"
+quote = "\"Bulb ± globose, 2–3 cm diam.\""

@@ -1,0 +1,172 @@
+species = "Sambucus nigra"
+genus = "Sambucus"
+name = "Black elder"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Hedges, wood edges, waste ground and rich disturbed soil, often near buildings and rabbit warrens."
+spacing_m = [3.0, 7.0]
+
+[look]
+habit = "Large multi-stemmed shrub with a rounded, billowing crown wider than a person can see over, or a short-trunked small tree with a crooked bole. Vigorous straight shoots rise from the base and arch over. In shade it is thin, leaning and open. Old plants are gnarled, mossy and hung with dead wood."
+branching = "Opposite. Stout, straight, sappy young shoots from the base and along limbs, bending outwards into arches; old limbs crooked and irregular. Twigs greyish, thick, dotted with prominent lenticels, with a wide white pith."
+bark = "Young: grey-green to grey-brown with raised lenticels. Grown and old: thick, corky, deeply furrowed into irregular netted ridges, grey-brown, often with moss and orange lichen."
+leaves = "Opposite, pinnate, usually 5 leaflets (3 to 7), in pairs with one at the end. Leaflets ovate to elliptic, pointed, sharply and regularly toothed, matt mid-green, paler below, soft and rather flat, with a midrib and curved side veins visibly sunk. Unpleasant smell."
+flowers_fruit = "Flat or slightly domed plates of hundreds of tiny cream-white 5-lobed flowers, held on top of the foliage in June. Then drooping clusters of small glossy black berries on wine-red stalks in August and September."
+seasons = "Leaves very early (buds open from January to March) and drop in late autumn; flowers May to July; berries ripen from August and are gone by November; winter shows stout pale twigs and corky limbs."
+recognise = ["Wide flat cream flower plates all over the crown", "Opposite pinnate leaves with 5 pointed toothed leaflets", "Black berries on red stalks in hanging heads", "Corky furrowed grey-brown bark", "Arching stems from a crooked short base"]
+confused_with = "Dwarf elder (herbaceous, more leaflets, upright fruit heads) and red elder (conical flower heads, red fruit). Rowan has alternate leaves with many more leaflets."
+
+[build]
+closest = "none"
+parts = ["trunk", "stem", "leaflet", "flower", "fruit"]
+hard = "Compound opposite leaves and flat branched corymbs of hundreds of tiny flowers that must read as a solid cream plate at distance and as florets close up. Corky netted bark and lichen. No usable range for trunk diameter: the one figure found is \"Trunk diameter up to 12 inches\" (0.3 m, yavapaiplants.extension.arizona.edu/sambucus-nigra), so it is not a trait."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_004.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/1280px-Sambucus_nigra_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.5"
+author = "Willow"
+sha256 = "b49d4ea1adb58a0c8ac0bff53acedc573864def83d970585dcb38392ed3573d5"
+width = 1280
+height = 960
+note = "Open-grown shrub in June: a dense rounded dome to the ground, speckled evenly with flat cream flower heads over mid-green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_kz19.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Sambucus_nigra_kz19.jpg/1280px-Sambucus_nigra_kz19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "a482a356ab707eb9e7e9c0c1f8f57f431d13ee550fc04a6bbe27e2ba53ab4af2"
+width = 1280
+height = 1707
+note = "Older tree-form plant: short crooked trunk, several ascending limbs, open irregular crown, orange lichen on the branches, flower heads at the outer shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_Nanhyfer_2024.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sambucus_nigra_Nanhyfer_2024.jpg/1280px-Sambucus_nigra_Nanhyfer_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell"
+sha256 = "0d18aafb14ecf7a7129629d50e85c786684c2a90b52af7f7b470cb56865af12a"
+width = 1280
+height = 1707
+note = "One leaf from below: two opposite pairs and an end leaflet on a pale stalk, leaflets ovate with long points and sharp forward teeth."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Old_sambucus_nigra.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Old_sambucus_nigra.jpg/1280px-Old_sambucus_nigra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "M.Buschmann"
+sha256 = "803d4c32d2703b244e218cd1b924fd15317798df0b70ef8753405580d7cda3d0"
+width = 1280
+height = 1707
+note = "Old stem in a wood: dark, rough, mossy trunk splitting low into contorted limbs, with leaves only high up."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_Bez_czarny_2023-04-15_So%C5%82tysowice_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Sambucus_nigra_Bez_czarny_2023-04-15_So%C5%82tysowice_01.jpg/1280px-Sambucus_nigra_Bez_czarny_2023-04-15_So%C5%82tysowice_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "6591885b0cfcfc1c7ae4a3d2fc83e65b4aacbbdd606bf810724d2f11cddcc054"
+width = 1280
+height = 1707
+note = "Young plant in early spring: straight pale stems with opposite side shoots at wide angles, small new leaves at the tips."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:00_3775_Schwarzer_Hollunder_(Sambucus_nigra).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/00_3775_Schwarzer_Hollunder_%28Sambucus_nigra%29.jpg/1280px-00_3775_Schwarzer_Hollunder_%28Sambucus_nigra%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "W. Bulach"
+sha256 = "ff092355aab3d207b11ce3664d24c8c2bb800ad683e8d10da8799ca1261ba591"
+width = 1280
+height = 853
+note = "A flower head close up: many tiny white star flowers in a flat, branched cluster."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:00_3769_Schwarzen_Holunder_(Sambucus_nigra).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/00_3769_Schwarzen_Holunder_%28Sambucus_nigra%29.jpg/1280px-00_3769_Schwarzen_Holunder_%28Sambucus_nigra%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "W. Bulach"
+sha256 = "e1407fdf1a2cbecff9c0cec9f46d0d98228c5947663dfe3b2799519908bb4db5"
+width = 1280
+height = 853
+note = "Summer, after flowering: a head of green young fruit on reddening branched stalks above toothed leaflets."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.6
+max = 6.0
+source = "https://www.treesandshrubsonline.org/articles/sambucus/sambucus-nigra/"
+quote = "\"A deciduous shrub, 15 to 20 ft high, or a small tree 30 ft or more high\" (converted from feet) [NC State: 10 to 20 ft]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 6.0
+source = "https://plants.ces.ncsu.edu/plants/sambucus-nigra/"
+quote = "\"Width: 8 ft. 0 in. - 20 ft. 0 in.\" (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://www.treesandshrubsonline.org/articles/sambucus/sambucus-nigra/"
+quote = "\"Leaves pinnate, 4 to 12 in. long, composed of three, five, or seven (usually five) leaflets\" (converted from inches)"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 3
+max = 7
+source = "https://www.treesandshrubsonline.org/articles/sambucus/sambucus-nigra/"
+quote = "\"composed of three, five, or seven (usually five) leaflets\""
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.038
+max = 0.127
+source = "https://www.treesandshrubsonline.org/articles/sambucus/sambucus-nigra/"
+quote = "\"ovate, 1 1 ⁄ 2 to 5 in. long, 3 ⁄ 4 to 2 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.019
+max = 0.051
+source = "https://www.treesandshrubsonline.org/articles/sambucus/sambucus-nigra/"
+quote = "\"ovate, 1 1 ⁄ 2 to 5 in. long, 3 ⁄ 4 to 2 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "flower_head_width"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://nzflora.info/factsheet/Taxon/Sambucus-nigra.html"
+quote = "\"a large flat corymb, mostly 10–20 cm across\" [TSO: 5 to 8 in.; BSBI: 8-24 cm]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.0055
+max = 0.0075
+source = "https://fermanagh.bsbi.org/sambucus-nigra-l"
+quote = "\"dozens of small, regular, cream flowers, 5.5-7.5 mm in diameter, with parts in fives\""
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.004
+max = 0.0085
+source = "https://nzflora.info/factsheet/Taxon/Sambucus-nigra.html"
+quote = "\"Fr. 4–8.5 mm diam., globose or subglobose, usually shining black\""

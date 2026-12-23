@@ -1,0 +1,137 @@
+species = "Urtica dioica"
+genus = "Urtica"
+name = "Stinging nettle"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Rich, moist, disturbed ground: wood clearings, stream banks, field edges and farmyards."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "Erect unbranched or little-branched stems crowded into dense colonies from creeping yellow rhizomes; each stem a narrow column with leaf pairs spreading flat and shrinking towards the top. Late in the season tall stems lean and sprawl."
+branching = "Opposite throughout; main stem bluntly square with four deep grooves, short leafy side shoots sometimes from the axils. Successive leaf pairs stand at right angles."
+bark = "none"
+leaves = "Opposite, ovate to broadly lanceolate, heart-shaped base, long pointed tip, large coarse forward-pointing teeth like a saw, dull dark green, wrinkled with sunk veins (3 to 5 main veins from the base), covered in stinging and soft hairs; long stalk and two narrow stipules each side of the node."
+flowers_fruit = "Tiny green, yellowish or purplish flowers in branched strings from the upper leaf axils, female ones drooping in tassels as seeds ripen; male and female on separate plants. June to September."
+seasons = "Low purplish shoots in early spring; full height by early summer; flower strings June to September; yellowing and browning from autumn, dry hollow stems standing in winter."
+recognise = ["Opposite saw-toothed heart-based leaves with pointed tips", "Bristly stinging hairs on stem and leaf", "Drooping green tassels from the upper axils", "Square grooved upright stem", "Dense patches"]
+confused_with = "White dead-nettle (square stem but hooded white flowers, softer leaves, no sting) and hemp nettle."
+
+[build]
+closest = "meadow_grass"
+parts = ["stem", "leaf", "flower", "root"]
+hard = "Opposite pairs turning 90 degrees node by node, deep teeth that must survive in the alpha card, hairs catching light, and stringy drooping flower clusters. Colony rather than clump."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Urtica_dioica_pokr%C3%B3j2_23.06.2012_p.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Urtica_dioica_pokr%C3%B3j2_23.06.2012_p.jpg/1280px-Urtica_dioica_pokr%C3%B3j2_23.06.2012_p.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Przykuta"
+sha256 = "8206a45746d3a0af575090fec1dee72c1ece4339fa32f47df3e8c6869bcf17c5"
+width = 1280
+height = 2230
+note = "One flowering stem: thin upright square stem, widely spaced opposite pairs of long pointed toothed leaves, drooping branched tassels at each upper node."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Urtica_dioica_kz11.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Urtica_dioica_kz11.jpg/1280px-Urtica_dioica_kz11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "c3884e758d1deb9d921090f0db5708a0601c835f359b745fafcc370cb02e1646"
+width = 1280
+height = 853
+note = "A large stand: many parallel upright stems of even height, packed into a solid bed."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Urtica_Dioica_Thicket.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Urtica_Dioica_Thicket.jpg/1280px-Urtica_Dioica_Thicket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Flappy Pigeon"
+sha256 = "c8cf62ca5fe7dffe374cd83f35ae9536224e565b4081afb495e83bb7b8c8eacc"
+width = 1280
+height = 960
+note = "Leaves close: heart-shaped to ovate blades with deep sharp teeth, wrinkled dark surface, hairy pale stems."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Brandnetel,_Urtica_dioica,_Locatie,_Famberhorst.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Brandnetel%2C_Urtica_dioica%2C_Locatie%2C_Famberhorst.jpg/1280px-Brandnetel%2C_Urtica_dioica%2C_Locatie%2C_Famberhorst.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dominicus Johannes Bergsma"
+sha256 = "9bd75546042f7da9835988ecbb3235eaa6d17c03e962de5425fd45e18cb71e87"
+width = 1280
+height = 1007
+note = "Top of a stem: opposite leaves held almost flat, smaller upward, purplish flower strings between them."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Urtica_dioica_kz16.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Urtica_dioica_kz16.jpg/1280px-Urtica_dioica_kz16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "419a129cdaea1fc9be493c0b881f814ae0518a8671e58b7c7fca6adc63519f26"
+width = 1280
+height = 1707
+note = "A node: ridged hairy stem, two leaf stalks, stipules and hanging strings of tiny flowers."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:2026_Estruga_maior_(Urtica_dioica)_Bosque_do_Banquete_de_Conxo._Galiza.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/2026_Estruga_maior_%28Urtica_dioica%29_Bosque_do_Banquete_de_Conxo._Galiza.jpg/1280px-2026_Estruga_maior_%28Urtica_dioica%29_Bosque_do_Banquete_de_Conxo._Galiza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Luis Miguel Bugallo Sánchez"
+sha256 = "b3cacdbf5bb34eee5d7ee325cabfba2aaea5bd001870b5a3d350a5e8498ad1fa"
+width = 1280
+height = 853
+note = "A low young colony in autumn: a domed patch of many short leafy stems on bare mulch."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 1.5
+source = "https://plants.ces.ncsu.edu/plants/urtica-dioica/"
+quote = "\"Height: 3 ft. 0 in. - 9 ft. 0 in.\" (min converted from 3 ft; max from NZ Flora \"up to 1.5 m high\"; NC's upper figure is exceptional)"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.002
+max = 0.014
+source = "https://naturemanitoba.ca/wp-content/uploads/StingingNettle-1.pdf"
+quote = "\"2–14 mm thick near the smooth naked reddish purple base\""
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.2
+source = "https://nzflora.info/factsheet/Taxon/Urtica-dioica.html"
+quote = "\"Lvs broadly lanceolate or ovate ... (5)–6–20–(25) cm long\""
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/urtica-dioica/"
+quote = "\"Leaf Width: 1-3 inches\" (converted from inches)"
+
+[[trait]]
+name = "internode_length"
+unit = "m"
+min = 0.005
+max = 0.088
+source = "https://naturemanitoba.ca/wp-content/uploads/StingingNettle-1.pdf"
+quote = "\"internodal length 4 (0.5–8.8) cm.\""
+
+[[trait]]
+name = "flower_string_length"
+unit = "m"
+min = 0.02
+max = 0.09
+source = "https://naturemanitoba.ca/wp-content/uploads/StingingNettle-1.pdf"
+quote = "\"a panicle, each 2–8 cm long from the upper leaf axils\" (max 9 cm from NZ Flora \"Racemes unisexual, up to 9 cm long\")"

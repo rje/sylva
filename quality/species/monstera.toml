@@ -1,0 +1,146 @@
+species = "Monstera deliciosa"
+genus = "Monstera"
+family = "Araceae"
+name = "Swiss cheese plant (monstera)"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Humid tropical forest of southern Mexico to Panama; starts on the forest floor and climbs tree trunks in shade. Widely grown in gardens in warm climates and as a house plant."
+spacing_m = [1.0, 3.0]
+
+[look]
+habit = "A thick-stemmed climbing vine carrying very large leaves on long stalks. On the ground it sprawls into a loose mound of leaves about 0.9 to 1.2 m high; up a trunk it climbs many metres, stem pressed to the bark, leaves standing out on all sides with blades turned toward the light and overlapping like shingles. Seedlings creep along the ground with small leaves until they meet a trunk."
+branching = "A single green cylindrical stem, 5 to 10 cm thick, rarely branching, with short internodes and obvious ring-like leaf scars and remains of sheaths. Leaves alternate. At the nodes long brown cord-like aerial roots hang down or clasp the support. Each petiole is stiff, sheathing and winged along its lower part, with a distinct bent joint (geniculum) just below the blade."
+bark = "None: green smooth stem marked with tan to grey crescent leaf scars; old basal stem turns brown and corky. Aerial roots are brown, 'rope-like'."
+leaves = "Glossy dark green, leathery, broadly ovate with a heart-shaped base and short pointed tip, a thick midrib and pinnate side veins. Change with age, youngest plant to oldest: (1) seedling and juvenile leaves small, heart-shaped, completely entire, no holes, no splits; (2) next leaves get a few small elliptic holes between side veins, often on one side first; (3) larger leaves have more holes and the outer ones have broken through the margin, giving a few deep splits; (4) adult leaves, 0.6 to 0.9 m, are deeply cut from the edge almost to the midrib into many strap-like lobes (each with one main side vein, ends squared or blunt), and also have one or more rows of oval to oblong holes on each side close to the midrib, between the lobe bases. A leaf never gains holes or splits after it has unfurled: every leaf keeps the form it emerged with, so one plant shows several stages at once, simplest at the bottom or oldest. Holes are smooth-edged, elongated along the veins, and unequal left and right. New leaves unroll from a tube, pale bright glossy green, and darken."
+flowers_fruit = "Seldom seen indoors. In leaf axils, a thick cream-white boat-shaped spathe up to about 0.3 m opens around a cream spadix, shorter than the spathe. Fruit is a green cylinder like an ear of maize, 0.2 to 0.36 m long and 5 to 9 cm thick, covered in hexagonal plates, ripening over about a year."
+seasons = "Evergreen; no seasonal change beyond new leaves in the warm months."
+recognise = ["huge glossy heart-shaped leaves cut deeply from the edge", "rows of oval holes beside the midrib", "young leaves whole, old leaves split: both on one plant", "thick green climbing stem with long hanging brown roots"]
+confused_with = "Thaumatophyllum (Philodendron) bipinnatifidum has lobed leaves with wavy lobes and never any holes, on a self-supporting trunk. Monstera adansonii has much smaller thin leaves full of holes that never split the margin. Epipremnum pinnatum has pinholes along the midrib and narrower leaves."
+
+[build]
+closest = "english_ivy"
+parts = ["stem", "leaf", "root", "flower", "fruit"]
+hard = "The leaf needs a parametric family, not one texture: entire heart blade, then holes only, then holes plus margin splits, then deeply pinnatifid with inner holes, all with real cut-outs in the mesh (splits run along between side veins, lobes stay attached at the midrib and each carries a vein). Large blades need their own cupping and sag, long petioles with a knee under the blade, and a vine that attaches to a support. No source gave juvenile leaf size or the number of lobes and holes per leaf; count them on the photos."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 1.2
+source = "https://ask.ifas.ufl.edu/publication/HS311/pdf"
+quote = "leaves may be held 3 to 4 ft high (0.9–1.2 m). [Note: unsupported plants in the Florida landscape; on a tree the vine climbs much higher]"
+
+[[trait]]
+name = "vine_length"
+unit = "m"
+min = 12.0
+max = 21.0
+source = "https://ask.ifas.ufl.edu/publication/HS311/pdf"
+quote = "Monstera vines may become long, 40 or more ft (12 m or more) if left unpruned [Also: \"The vine may exceed 70 ft (21 m) in length if left unpruned.\"]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://ask.ifas.ufl.edu/publication/HS311/pdf"
+quote = "cylindrical, thick stem 2 to 4 inches (5–10 cm) in diameter [Also https://laji.fi/en/taxon/MX.5104742: \"Stem is up to 6 cm thick, with internodes up to 7cm\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Monstera_deliciosa"
+quote = "large, leathery, glossy, pinnate, heart-shaped leaves 25–90 cm (10–35.5 in) long by 25–75 cm (10–29.5 in) broad. [Also https://ask.ifas.ufl.edu/publication/HS311/pdf: \"3 or more ft long by 2 to 3 ft wide\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.25
+max = 0.75
+source = "https://en.wikipedia.org/wiki/Monstera_deliciosa"
+quote = "heart-shaped leaves 25–90 cm (10–35.5 in) long by 25–75 cm (10–29.5 in) broad."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.6
+max = 1.0
+source = "https://ask.ifas.ufl.edu/publication/HS311/pdf"
+quote = "The heart-shaped leaves are held on stiff, 2-to 3-ft-long (0.6- to 0.9-m) petioles. [Also https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1453: \"The petiole (leaf stalk) is thick, growing up to 1m long, lined with a winged fringe on either side.\"]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.2
+max = 0.36
+source = "https://ask.ifas.ufl.edu/publication/HS311/pdf"
+quote = "The compound fruit is cylindrical, green, 8 to 14 inches (20–36 cm) long and 2 to 3 1/2 inches (5–9 cm) in diameter."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/317760677"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/574224792/large.jpg"
+license = "CC0"
+author = "dinomariobob"
+sha256 = "7191538ba70152ef07828f8b6a86ce3fe085600bd5ef832271296a9fd80c5665"
+width = 576
+height = 1024
+note = "Young pot plant showing the age sequence at once: small leaves entire and heart-shaped with no holes, a middle leaf with one or two slots, the biggest with a few deep splits and small holes near the midrib; long grooved petioles, glossy blades."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/258599868"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/464011319/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Anton Gomez"
+sha256 = "5240a3caec4119fa123011170ddedd15202f30c79798920035bbaa3eb2070365"
+width = 768
+height = 1024
+note = "One half-adult leaf face-on: heart-shaped base, long elliptic holes between side veins, several already open to the margin, a few small holes close to the midrib; each remaining strap carries one side vein."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/82291810"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/135050254/large.jpg"
+license = "CC BY 4.0"
+author = "Robert Taylor"
+sha256 = "8153257eddcb9674879be92c53f94e211b0b31ca14028b6709fb17378e602665"
+width = 1024
+height = 768
+note = "Two adult leaves on a climber against a tree: cut deeply into curving strap lobes, a row of small oval holes along both sides of the midrib, pale veins; the green stem has pale leaf-scar bands."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/320657257"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/579698383/large.jpg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy"
+sha256 = "d14761550c5edd8da3df373b09fe40110e2f932375da439b6ac30bee26e64eb5"
+width = 771
+height = 1024
+note = "Plant climbing at the foot of an ivy-covered trunk: a few huge leaves, wider than the trunk, held out on long stalks and drooping at the lobe tips, overlapping one above another."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/258208026"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463215232/large.jpg"
+license = "CC BY 4.0"
+author = "Trevor Van Loon"
+sha256 = "fcf8a08245f57f75d5548e5aa5cd02e8e944f7a18948fafb097581956daa438f"
+width = 771
+height = 1024
+note = "Creeping on a forest floor: a line of medium leaves lying nearly flat along a prostrate stem, deeply lobed but with few holes, smallest at the growing ends."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/359979411"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/656835125/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "26b5b074f1ff1fe3a554de10927e2b40b209815f61a642606c4c4f316f80d34a"
+width = 768
+height = 1024
+note = "Adult plant in fruit: several upright green cylindrical fruits covered in hexagonal plates on thick stalks, a sheathing winged petiole, and large blades with many elongated holes in rows."

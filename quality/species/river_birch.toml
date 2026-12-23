@@ -1,0 +1,195 @@
+species = "Betula nigra"
+genus = "Betula"
+name = "River birch"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Stream banks, river bottoms and floodplains of eastern North America on moist acid soil in full light; often in groves."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "Usually several leaning trunks from one base, or one trunk dividing low into a few upright stems. Young trees narrow, oval to pyramidal; grown trees a broad, rounded, irregular crown, airy, with fine drooping outer twigs."
+branching = "Alternate. Several major limbs ascend at sharp angles; side branches are slender, arching, with thin brown or yellow-brown twigs, hairy when young, with resin glands and very small buds."
+bark = "Young: dusty pink to salmon or silvery, with narrow dark horizontal lenticels, peeling in curling papery strips that stay attached and look shaggy. Grown: cinnamon to reddish brown, crowded with curled flakes. Old trunk bases: dark brown to grey or nearly black, in thick irregular scaly plates and furrows; limbs stay paler and smoother."
+leaves = "Alternate, rhombic-ovate (diamond-like), 5 to 9 cm long and 3 to 6 cm wide, base a clean wedge, tip pointed, edge sharply double-toothed, almost lobed. 7 to 10 straight side veins each side of the midrib, each ending in a large forward-curving tooth. Matt mid to dark green above, pale whitish-green and hairy below."
+flowers_fruit = "Male catkins 5 to 7.5 cm hang near twig tips in spring; small upright female catkins ripen into short cylindrical cone-like fruits 2.5 to 4 cm long that break up, shedding winged seeds in late spring to early summer."
+seasons = "April catkins and new leaves; May to June seed; summer green, some inner leaves dropping in drought; October yellow, dropping early; winter bare, shaggy bark conspicuous."
+recognise = ["shaggy bark of curling salmon, cinnamon and dark flakes", "several leaning stems from the base", "diamond-shaped, double-toothed leaves with a wedge base and pale underside", "airy crown with fine drooping twigs"]
+confused_with = "Silver birch has smooth white bark, small triangular leaves and long weeping twigs; paper birch peels in large white sheets. River birch is pink-brown and ragged."
+
+[build]
+closest = "silver_birch"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The bark is the plant: thousands of loose curled flakes that stand off the trunk, grading with age and height from salmon curls to dark plates. Needs geometry or strong displacement near the camera, and several trunks."
+
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/23707259"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/36689323/large.jpeg"
+license = "CC BY 4.0"
+author = "Lisa Wiencek Gerbec (lisa63)"
+sha256 = "ee2c29d720910f47684f383d42ed6ea199f43d3bf7a63a03da79a213afc74bce"
+width = 768
+height = 1024
+note = "Several leaning pale trunks from one base beside water, with thin, near-horizontal and drooping side branches down to low on the stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/78383523"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/128270728/large.jpeg"
+license = "CC0 1.0"
+author = "pobrito"
+sha256 = "b5728c426e5b68bc84a01577ca3358ee41c4d1046f9dced87dcb3e4c5beebb4d"
+width = 683
+height = 1024
+note = "Spring tree in the open: multi-stemmed, broad and rounded-oval, very airy, with small light green leaves so the stems show through the crown."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/78383523"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/128270761/large.jpeg"
+license = "CC0 1.0"
+author = "pobrito"
+sha256 = "ab729def78242d8c687ee7ef43412d68974e9a0c5d5346cbc3255e2d28500182"
+width = 683
+height = 1024
+note = "Four stems spreading from one base; bark pale and flaky with patches of black, rough plates on the middle stem."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/154654196"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/267248035/large.jpeg"
+license = "CC BY 4.0"
+author = "Jason E. Farabaugh (jason310)"
+sha256 = "b76cfac4a547976d4c217e9fece43837ac737b73251d724bfcc88434d2d277e5"
+width = 478
+height = 1024
+note = "Young trunk covered in large loose curled sheets and flakes, salmon to purplish-brown, standing well off the stem."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/76780855"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/125575800/large.jpg"
+license = "CC BY 4.0"
+author = "Jacqueline Raiford (jraiford)"
+sha256 = "2857b63cd362869b93bc02fc7aad50355fc771d35f4470ec06012653a5b580ef"
+width = 768
+height = 1024
+note = "Older stem: dark grey-black curled plates split apart over smooth tan and grey inner bark."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/47368771"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75101039/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Nova Patch (novapatch)"
+sha256 = "f6b5bb9638ef49305bf68238e86ab1fc5f274ee021c2abf2b93f79e591284c1d"
+width = 1024
+height = 768
+note = "Bare outer crown: limbs arching down into a curtain of very fine zigzag twigs hung with catkins."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/47368771"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75101060/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Nova Patch (novapatch)"
+sha256 = "b85fa3e2b72fc37b61d41ab8ffff950b341705885c3579dedb8f2d3f96a33873"
+width = 768
+height = 1024
+note = "Spring: long yellow-brown male catkins hanging in pairs and threes from bare twig ends."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/81889528"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/134348091/large.jpg"
+license = "CC BY 4.0"
+author = "Luke Padon (threeagoutdoors)"
+sha256 = "6a2133cb7c5e2f97081265746727bd6200c70a8c7e390c04a5d3287395b9f509"
+width = 768
+height = 1024
+note = "Leaves on one shoot: rhombic-ovate, wedge base, pointed tip, sharply double-toothed, straight parallel side veins ending in the big teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/8677137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11625625/large.jpg"
+license = "CC BY 4.0"
+author = "Leila Dasher (supertiger)"
+sha256 = "ba7538c76031696b0e0f54dc283316ccf7aee42d2409d8295b6aae2b3e899404"
+width = 768
+height = 1024
+note = "Leafy shoot with many short brown-green fruiting catkins standing on short stalks along it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.2
+max = 24.4
+source = "https://research.fs.usda.gov/silvics/river-birch"
+quote = "Average merchantable size, however, is 15.2 to 24.4 m (50 to 80 ft) tall and 61 to 91 cm (24 to 36 in) in d.b.h."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.61
+max = 0.91
+source = "https://research.fs.usda.gov/silvics/river-birch"
+quote = "Average merchantable size, however, is 15.2 to 24.4 m (50 to 80 ft) tall and 61 to 91 cm (24 to 36 in) in d.b.h."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 12.2
+max = 18.3
+source = "https://plants.ces.ncsu.edu/plants/betula-nigra/"
+quote = "Width: 40 ft. 0 in. - 60 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "first_major_branch_height"
+unit = "m"
+min = 4.6
+max = 6.1
+source = "https://research.fs.usda.gov/silvics/river-birch"
+quote = "The clear bole is relatively short, with several ascending major branches arising from 4.6 to 6.1 m (15 to 20 ft) above the ground."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://www.treesandshrubsonline.org/articles/betula/betula-nigra/"
+quote = "Leaves on long shoots 50–90 × 30–60 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://www.treesandshrubsonline.org/articles/betula/betula-nigra/"
+quote = "Leaves on long shoots 50–90 × 30–60 mm"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 7
+max = 10
+source = "https://www.treesandshrubsonline.org/articles/betula/betula-nigra/"
+quote = "lateral veins (5–)7–10 (–12) either side of midvein"
+
+[[trait]]
+name = "male_catkin_length"
+unit = "m"
+min = 0.051
+max = 0.076
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=13"
+quote = "male catkins near the end of the twig, 2 to 3 inches long (converted from inches)"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=13"
+quote = "Cone-like, aggregate, 1 to 1 1/2 inches long, with many hairy scales (converted from inches)"

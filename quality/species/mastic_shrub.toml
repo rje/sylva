@@ -1,0 +1,126 @@
+species = "Pistacia lentiscus"
+genus = "Pistacia"
+name = "Mastic shrub"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Typical of Mediterranean maquis and garrigue on dry sunny slopes and coasts, on many soils."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "Dense, dark, evergreen, rounded to flat-topped bush, often broader than tall and foliaged to the ground; wind and grazing shape it into low tight cushions; rarely a small tree with a short twisted trunk."
+branching = "Many stems from low down, crooked and much-branched, zigzag twigs; young shoots warty, not downy."
+bark = "Grey-brown, rougher and cracked into scales with age (from photos)."
+leaves = "Evenly pinnate with no end leaflet: 4 to 12 leaflets (2 to 6 pairs) on a flattened winged stalk. Leaflets leathery, narrowly oblong to obovate, 19 to 38 mm long and 6 to 13 mm wide, blunt with a tiny abrupt point, entire, glossy dark green above, paler below. Leaves alternate, often reddish when young or stressed."
+flowers_fruit = "Male and female on separate plants: tiny flowers packed in short dense axillary spikes 25 to 50 mm long, male ones dark red, female yellow-green. Fruit small round drupes about 4 mm, like large peppercorns, red then black, in dense clusters along the twigs."
+seasons = "Evergreen. Flowers in spring (about February to April); fruit red in summer and autumn, black by late autumn."
+recognise = ["Even-pinnate leathery leaves ending in a pair, not a single leaflet", "Winged leaf stalk between the leaflets", "Dense dark rounded resinous bush", "Tight clusters of small red-to-black berries in the leaf axils"]
+confused_with = "Terebinth (Pistacia terebinthus): deciduous, larger leaflets, an end leaflet and no wings on the stalk. Myrtle has simple opposite leaves."
+
+[build]
+closest = "boxwood_hedge"
+parts = ["stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "Compound leaf with winged rachis and even leaflet count must survive atlasing; the dense crown needs a believable interior of crooked stems. Bark description is from photos only."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pistacia_lentiscus_001.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Pistacia_lentiscus_001.jpg/1280px-Pistacia_lentiscus_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "H. Zell"
+sha256 = "a3dc53f8c85ba14077675b976423b1a4dd5a90546a811d7086510319803b1377"
+width = 1280
+height = 804
+note = "Coastal stand: a solid dark green mass of rounded crowns reaching the ground, flat-faced where wind-shorn."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pistacia_lentiscus_kz02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Pistacia_lentiscus_kz02.jpg/1280px-Pistacia_lentiscus_kz02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "b606fef933697992bf777040b8214d4a3313307890c0bdb946edfd9bd9f4bc61"
+width = 1280
+height = 1707
+note = "Single bush over rock: dense layered even-pinnate leaves hanging outward, blue-green in shade, with clusters of red fruit."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Pistacia_lentiscus_kz04.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Pistacia_lentiscus_kz04.jpg/1280px-Pistacia_lentiscus_kz04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "48af829cd270e27b132d177ba701db1a9bb124833605b2f859875e71f87383be"
+width = 1280
+height = 960
+note = "Leaves close up: two to three pairs of blunt oblong leathery leaflets, winged stalk, no end leaflet, red male flower clusters in the axils."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Pistacia_lentiscus_002.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Pistacia_lentiscus_002.jpg/1280px-Pistacia_lentiscus_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "H. Zell"
+sha256 = "523da7292aafa756e93efbc121b0f21373e0d6757d482cad355cb83434a2ebdf"
+width = 1280
+height = 960
+note = "Branch with tight clusters of bright red fruit along a bare grey stem among narrow paired leaflets."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Pistacia_lentiscus_kz05.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Pistacia_lentiscus_kz05.jpg/1280px-Pistacia_lentiscus_kz05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "ca0c28a05eea9bd614cebb90dff2fc1dadc18c8715603ca312da5b01cddac295"
+width = 1280
+height = 960
+note = "Open side of a bush in spring: crooked, much-branched grey stems and twigs, leaves at the ends and masses of dark red flower clusters."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://uol.de/en/icbm/geooekologie/lehre/giglio-flora/pflanzensteckbriefe-m-z/pistacia-lentiscus-mastixstrauch"
+quote = "\"1 - 3 m, rarely 8 m\" [Also https://www.treesandshrubsonline.org/articles/pistacia/pistacia-lentiscus/: \"An evergreen bush or small tree, occasionally 15 or 20 ft high\"] [Note: usual shrub range used]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.5
+max = 4.0
+source = "https://www.rhs.org.uk/plants/25153/pistacia-lentiscus/details"
+quote = "\"Max Spread 2.5-4 metres\" (a mature cultivated plant)"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 4
+max = 12
+source = "https://www.treesandshrubsonline.org/articles/pistacia/pistacia-lentiscus/"
+quote = "\"The leaves are evenly pinnate, consisting of four to ten leaflets without a terminal odd one; the common stalk is winged.\" [Also https://uol.de/en/icbm/geooekologie/lehre/giglio-flora/pflanzensteckbriefe-m-z/pistacia-lentiscus-mastixstrauch: \"8 - 12 elliptic-lanceolate, blunt pointed leaflets\"]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.019
+max = 0.038
+source = "https://www.treesandshrubsonline.org/articles/pistacia/pistacia-lentiscus/"
+quote = "\"Leaflets 3/4 to 1 1/2 in. long, 1/4 to 1/2 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.0064
+max = 0.013
+source = "https://www.treesandshrubsonline.org/articles/pistacia/pistacia-lentiscus/"
+quote = "\"Leaflets 3/4 to 1 1/2 in. long, 1/4 to 1/2 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "flower_cluster_length"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://www.treesandshrubsonline.org/articles/pistacia/pistacia-lentiscus/"
+quote = "\"Flowers very densely packed in short axillary panicles 1 to 2 in. long.\" (converted from inches)"

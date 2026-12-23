@@ -1,0 +1,156 @@
+species = "Forsythia x intermedia"
+genus = "Forsythia"
+name = "Border forsythia"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "A garden hybrid (F. suspensa x F. viridissima); planted in borders, hedges and on banks, in full sun or part shade on ordinary soil."
+spacing_m = [1.8, 3.6]
+
+[look]
+habit = "A large fountain of many long canes from the base: upright at first, then arching out and down, the whole wider than tall, tips often touching the ground. Young plants are stiffly upright; old unpruned ones are a tangled mound with dead wood inside and long whippy new shoots shooting straight up through it. Clipped plants become dense blobs with few flowers."
+branching = "Canes from the ground, branching sparsely in opposite pairs; new vigorous shoots are long, straight and unbranched, older ones bow and carry short side shoots along the arch. Twigs yellow-brown, slightly four-angled, thickly dotted with raised lenticels; arching tips may root."
+bark = "Thin, light brown to tan-grey, smooth with many raised pale dots; old canes greyer and a little furrowed. No trunk."
+leaves = "Simple, opposite, lance-shaped to narrowly ovate, pointed at both ends, edge toothed mostly on the outer half (plain toward the base); on strong shoots some are deeply three-lobed or split into three leaflets. Medium to dark green above, paler below, hairless, with a pale midrib and curving side veins. Short stalk."
+flowers_fruit = "Bright clear yellow flowers in early spring on bare wood, 1 to 6 (often pairs or clusters) at each node along last year's and older shoots, so whole canes become yellow wands. Each is a short tube split into 4 narrow strap-like lobes, spreading or slightly twisted, nodding or facing out, up to 4 cm across; no scent. Capsules small, brown, rarely noticed."
+seasons = "Deciduous. March to April: flowers before leaves; late April: leaves open as flowers fall; summer: plain green arching mound; autumn: late to colour, yellow-green, sometimes purplish, holding into November; winter: bare tan arching canes."
+recognise = [
+  "Bare arching canes smothered in bright yellow flowers in early spring",
+  "Flowers with four narrow lobes, in clusters right along the stems",
+  "Fountain shape with long straight new shoots sticking out",
+  "Narrow opposite leaves toothed on the outer half",
+]
+confused_with = "Weeping forsythia (F. suspensa) trails more and has hollow internodes; greenstem forsythia is stiff, upright and green-twigged. Winter jasmine flowers have 5 or 6 lobes on green square stems. Japanese kerria has alternate leaves and five-petalled flowers."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "flower"]
+hard = "Long canes that arch under their own weight, mixed with stiff new upright ones, from one crown; and two quite different looks, all flower and no leaf in spring, all leaf in summer. Flowers must sit in clusters at paired nodes along the wood, not at shoot tips. No published cane diameter, vein count or corolla lobe size was found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/40259784"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63956549/large.jpeg"
+license = "CC0 1.0"
+author = "guppin"
+sha256 = "b3cc28de27d8e9028c8d7874f1aab8c2aa4d4c051411d006c4d71c6a3d02708c"
+width = 1024
+height = 768
+note = "Unpruned bushes in March: a wide tangle of thin arching tan canes from the base, outer ones bowing to the ground, strung all along with small yellow flowers and no leaves (identified on the site only as Forsythia)."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/34188750"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/53775749/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Colin Meurk (meurkc)"
+sha256 = "e5b1022a7d2c6e95a52cc1101d9bbc05e4ace90a0b257f1fb65a08340c5f6640"
+width = 768
+height = 1024
+note = "A tall bush over a fence late in flowering: many upright and arching stems, flowers massed along the side shoots, small new leaves already out and thin long tips sticking up."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/93400886"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/154798893/large.jpeg"
+license = "CC0 1.0"
+author = "peakaytea"
+sha256 = "49b2f8baca1741f3f5a14ef79106aef304ff93a9507dac655584648768ccf513"
+width = 768
+height = 1024
+note = "A strong summer shoot: straight olive-brown cane with opposite pairs of narrow toothed leaves at long intervals, slanting out of a dense dark mass of older growth."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/54199362"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/86225125/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "e537b67e936a534c5dec2d8d951e08e714942497e3e0dc8cb2079303f87e1264"
+width = 1024
+height = 683
+note = "A side shoot close up: opposite pairs on a yellow-brown twig dotted with pale lenticels, short stalks, ovate blades sharply toothed on the outer two thirds and plain near the base."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/379980286"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/695120789/large.jpg"
+license = "CC0 1.0"
+author = "Milwaukee County Parks - Natural Areas Program (milwaukeecountyparks)"
+sha256 = "b36a382e188284e73dc811e8cc83ab27e19fff0b81f0828aeb3a7ecba22baf10"
+width = 768
+height = 1024
+note = "Narrower leaves of a vigorous shoot: lance-shaped, sharply toothed, pale midrib and side veins curving toward the tip, green ridged twig."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:20150319Forsythia_x_intermedia1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/20150319Forsythia_x_intermedia1.jpg/1280px-20150319Forsythia_x_intermedia1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "AnRo0002"
+sha256 = "1bdadfe47adfac1c562e862ae0b747b2c19acf832fc6fa1d7b3bcc0b52a12afc"
+width = 1280
+height = 960
+note = "Flowers on bare wood: four oblong, slightly twisted lobes joined in a short tube, green calyx, borne in a whorl of buds at one node on a brown dotted stem."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/72495346"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/118206450/large.jpeg"
+license = "CC BY 4.0"
+author = "Bryn (bryn_)"
+sha256 = "54d79f17b8f2e7dbe49ad0f15518efdc3f1e291a1203283c6391330af09d25c7"
+width = 768
+height = 1024
+note = "Full flower on a sunny spring day: nodding clusters crowded at each node along red-brown twigs, so thick that the wood behind is mostly hidden."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/103783759"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173782742/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "bb3c5e546a98201fd7d4db00c8d5f075f7cefb2ca4e806efc65d6629a0ee50c1"
+width = 768
+height = 1024
+note = "Late winter: tan twigs crowded with small purple-tipped flower buds in clusters at the nodes, the first flower hanging open."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.4
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/forsythia-x-intermedia/"
+quote = "The plant matures to 8 to 10 feet high and 10 to 12 feet wide (converted from feet) [Also https://www.treesandshrubsonline.org/articles/forsythia/forsythia-x-intermedia/: \"to 5 m tall\", a maximum]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 3.7
+source = "https://plants.ces.ncsu.edu/plants/forsythia-x-intermedia/"
+quote = "The plant matures to 8 to 10 feet high and 10 to 12 feet wide (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/forsythia/forsythia-x-intermedia/"
+quote = "Leaves ovate to broad-lanceolate, 4–10 × 2–5 cm [Also https://plants.ces.ncsu.edu/plants/forsythia-x-intermedia/: \"3 to 5 inches long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/forsythia/forsythia-x-intermedia/"
+quote = "Leaves ovate to broad-lanceolate, 4–10 × 2–5 cm"
+
+[[trait]]
+name = "flowers_per_node"
+unit = "count"
+min = 1
+max = 6
+source = "https://www.treesandshrubsonline.org/articles/forsythia/forsythia-x-intermedia/"
+quote = "Flowers rarely carried singly, or more often in pairs or clusters of up to 6 at each leaf-scar, not scented."

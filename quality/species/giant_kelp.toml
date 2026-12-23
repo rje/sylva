@@ -1,0 +1,129 @@
+species = "Macrocystis pyrifera"
+genus = "Macrocystis"
+name = "Giant kelp"
+biome = "temperate"
+layer = "canopy"
+tree = false
+habitat = "Underwater on rocky seabed of cool, nutrient-rich coasts, mostly 6 to 30 m deep; forms kelp forests. A brown alga, not a plant."
+spacing_m = [2.0, 8.0]
+
+[look]
+habit = "From one conical holdfast many rope-like stipes rise straight up through the water, buoyed by floats, then turn and stream along the surface as a thick floating canopy. Seen from the side: a tall bundle of swaying strands, narrow at the bottom, spreading flat at the top; the underwater part has one-sided rows of blades trailing with the current."
+branching = "Stipes fork 3 to 5 times near the holdfast only; above that each frond is one unbranched stipe with blades at intervals along it, wider apart in deeper water. The growing tip is a single one-sided blade that splits off new blades, so blades get smaller and crowded toward the tip."
+bark = "none"
+leaves = "Blades 25 to 36 cm long, long and tapering, one-sided in a row, golden to olive brown, translucent against light, the surface deeply wrinkled or corrugated, edges with small fine teeth. Each joins the stipe through one pear- to oval-shaped gas float at its base. Stipe smooth, round, up to about 1 cm thick."
+flowers_fruit = "No flowers. Spore-bearing blades without floats cluster just above the holdfast (2 to 6 per frond), smoother and often split."
+seasons = "Perennial; present all year, canopy thickness varies with season and storms; winter storms can tear away most of the top, leaving the holdfast and young fronds."
+recognise = ["Long single stipes with a float at the base of every blade", "Wrinkled golden-brown tapering blades in a row", "Dense canopy lying flat on the water surface", "Conical tangle of root-like holdfast branches on rock"]
+confused_with = "Bull kelp (Nereocystis luetkeana): one bare stipe ending in a single large bulb with all the blades from it. Sargassum: tiny round bladders on separate little stalks."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "thallus", "root"]
+hard = "Buoyant, water-borne shape: strands that rise then lie flat along a surface plane, and sway in current, not gravity and wind. Translucent wrinkled blades. No sourced blade width, float size or stipe diameter range."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/367492318"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/671119180/large.jpg"
+license = "CC BY 4.0"
+author = "Gonzalo Bravo"
+sha256 = "2101220d2ccaa87a6bae46cfa7940125d95d566706b82cba9386978c216216ae"
+width = 1024
+height = 684
+note = "Underwater inside a kelp forest: upright stipes climbing from dark depths to a glowing golden canopy, long wrinkled blades hanging and trailing sideways off them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/296326755"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/533557898/large.jpg"
+license = "CC0"
+author = "Ben Sims"
+sha256 = "2d12de436a6d362b80929e490099acedac3610288648ab26ea03e24a6f105cf9"
+width = 1024
+height = 768
+note = "Surface canopy from above: very long parallel strands lie flat on the water in sweeping curves, each a stipe fringed with small floats and blades."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/336793926"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612105443/large.jpg"
+license = "CC0"
+author = "jstarspots"
+sha256 = "ee545b50cd716f4cf6eca24bed5e7a623a92c94d15d3a52f8c2c1a45ecf0ec92"
+width = 768
+height = 1024
+note = "Washed-up frond end on sand: each golden-brown blade is wrinkled, translucent and pointed, and joins the thin stipe through its own smooth spindle- to pear-shaped float."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/182290548"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/317807543/large.jpeg"
+license = "CC BY 4.0"
+author = "Luca Davenport-Thomas"
+sha256 = "2d5b5f13521603274222496cabab0a38149970d9007a053373ffeb654f71068d"
+width = 768
+height = 1024
+note = "Looking up through the water: single stipes carry blades one after another at short intervals, the blades all angled one way, crowding into a canopy overhead."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/336793926"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612105442/large.jpg"
+license = "CC0"
+author = "jstarspots"
+sha256 = "f4a65bd344961df5a65c1cc8ee04a77bfa0fa87eaa683d95b50b83921d38966f"
+width = 768
+height = 1024
+note = "A frond section laid out: blades set closely along one stipe, long-oval with tapering tips, overlapping like a feather."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/120764727"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/204291734/large.jpg"
+license = "CC BY 4.0"
+author = "Cricket Raspet"
+sha256 = "ad84ed59f5a7c2f426df6beaacb7019cbb0a6d041b9d96bdb815246a72575b84"
+width = 768
+height = 1024
+note = "A torn-out plant on the beach: the holdfast is a dense round bun of thin tangled orange-brown root-like branches, with a rope of twisted stipes leaving its centre."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.0
+max = 45.0
+source = "https://seanet.stanford.edu/Ochrophyta"
+quote = "Giant kelp to 45 m; numerous fronds growing from conical holdfast [Also https://sanctuarysimon.org/dbtools/species-database/species-info-ajax.php?sID=40: \"Macrocystis pyrifera mostly grows attached to rocky substrate at depths between 6-30 meters.\" and \"generally grows to 30 m, but can grow to 53 m in ideal conditions\"] [Note: min is the shallow end of the usual depth, which a frond must span; max from Stanford]"
+
+[[trait]]
+name = "blade_length"
+unit = "m"
+min = 0.25
+max = 0.36
+source = "https://www.nps.gov/subjects/islandofthebluedolphins/giant-kelp.htm"
+quote = "Blade Length: 10–14 in. (converted from inches)"
+
+[[trait]]
+name = "canopy_frond_length"
+unit = "m"
+min = 5.0
+max = 10.0
+source = "https://www.fao.org/4/x5819e/x5819e0a.htm"
+quote = "fully mature fronds with 5 to 10 m or more of their length stretching horizontally in the canopy"
+
+[[trait]]
+name = "sporophylls_per_frond"
+unit = "count"
+min = 2
+max = 6
+source = "https://www.fao.org/4/x5819e/x5819e0a.htm"
+quote = "The lowermost two to six laminae (called sporophylls [Figure 1A]) at the base of a frond develop reproductive sporangia."
+
+[[trait]]
+name = "basal_forks"
+unit = "count"
+min = 3
+max = 5
+source = "https://sanctuarysimon.org/dbtools/species-database/species-info-ajax.php?sID=40"
+quote = "Numerous stemlike stipes, often 4 or 5 times dichotomously divided near the base, arise from a holdfast [Also https://en.wikipedia.org/wiki/Giant_kelp: \"The stipes arise from a holdfast and branch three or four times from near the base.\"]"

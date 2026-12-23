@@ -1,0 +1,156 @@
+species = "Dracaena draco"
+genus = "Dracaena"
+name = "Canary Islands dragon tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry rocky slopes and cliffs in the Canary Islands, Madeira, Cape Verde and Morocco, in trade-wind fog; widely planted."
+spacing_m = [5.0, 15.0]
+
+[look]
+habit = "A very stout smooth grey trunk that splits high or at mid height into many thick, repeatedly forked branches of equal length, all ending at one level in leaf tufts, making a dense flat-domed umbrella or mushroom with a bare underside like a bundle of pipes. Young plants are a single unbranched stem with one big rosette; branching starts after the first flowering at about 10 to 15 years."
+branching = "Regular forking: after each flowering a ring of buds gives several branches of similar size, so limbs come in jointed segments, swollen or constricted at the joints, rising steeply and curving outward. No side twigs; leaves only on the ends of the youngest branches. Old trees may hang aerial roots."
+bark = "Silvery grey, smooth when young with leaf-scar rings, becoming rougher, finely cracked and scaly; cuts bleed dark red resin."
+leaves = "Sword-shaped leaves 40 to 90 cm long and about 3 to 4 cm wide, sessile with a widened base, flat, stiff but flexible, parallel veined, entire, tapering to a point, grey-green to blue-green; crowded in dense terminal rosettes, inner ones upright, outer ones spreading and drooping."
+flowers_fruit = "Branched upright to arching panicle to about 60 cm rising from the rosette, small greenish-white flowers, summer, at intervals of about 10 to 15 years; then round orange to coral-red berries 1 to 1.5 cm."
+seasons = "Evergreen. Flowering and fruiting are episodic, often synchronised over part of the crown."
+recognise = ["Umbrella crown of equal forked branches", "Very thick smooth grey trunk", "Tufts of long grey-green sword leaves only at branch ends", "Orange berry sprays"]
+confused_with = "Dragon's blood tree of Socotra (Dracaena cinnabari), with a still more regular crown and stiffer shorter leaves; yuccas and cordylines do not fork so regularly into an umbrella."
+
+[build]
+closest = "date_palm"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "Strict repeated whorled forking with all tips reaching one dome surface; thick branches without taper; joints swollen. Sizes vary enormously with age."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/93102330"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/154257541/large.jpeg"
+license = "CC0"
+author = "Jonathan Hughes"
+sha256 = "a904502793cd83c7e20603c83160e70b42b89762a5ba38ed671bbc46ae58abed"
+width = 1024
+height = 768
+note = "A grown tree: single short trunk dividing into many equal rising limbs like the ribs of an umbrella, with a thin continuous roof of leaf rosettes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/198573891"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/350025122/large.jpg"
+license = "CC BY 4.0"
+author = "William Stephens"
+sha256 = "75ddc407eaa8e7adc44deeb820ab50f188acf1552a4447ab980005d5bc05e60b"
+width = 768
+height = 1024
+note = "From a distance: bare forked limbs make a regular funnel under a flat thin dome of leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/50088054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/79534158/large.jpeg"
+license = "CC BY 4.0"
+author = "Donald Davesne"
+sha256 = "38e1e9ea03295c958ff5b6d36eaf6805251b3d57f47baf3b1722a2d5fa702cb5"
+width = 681
+height = 1024
+note = "A very old, huge specimen: grey trunk made of fused, ribbed, rope-like strands, very broad at the base."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/15790838"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23595825/large.jpeg"
+license = "CC BY 4.0"
+author = "Simon Rolph"
+sha256 = "77eb38c99c179e3732766232ad215fc7f5e61c470dd7cfd361954bdcb629e3ee"
+width = 1024
+height = 768
+note = "Two grown trees with smooth, pale grey, unbranched trunks and only a few forks at the top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/37955303"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60249392/large.jpeg"
+license = "CC0"
+author = "Ina Siebert"
+sha256 = "b28fa41bdfac1d4b3c92dafc819fac266e3ca679ecc26acf0207fb9eac10f0df"
+width = 1024
+height = 768
+note = "Rosettes close: many long narrow sword leaves radiating in all directions from each branch tip, green to grey-green, the outer ones bending."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/50088054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/79534314/large.jpeg"
+license = "CC BY 4.0"
+author = "Donald Davesne"
+sha256 = "ca44a67a3386df0168a46878d0a1ee5136a52e6b8a3b19b8aee4e21c589cc8b0"
+width = 681
+height = 1024
+note = "Looking up into the crown: repeated forking into short jointed segments of similar thickness, rosettes only at the ends."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/257773405"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/462467069/large.jpg"
+license = "CC BY 4.0"
+author = "Zac Peterson"
+sha256 = "04a35387e284a11e2a4822274692fe3ee2f37312094ec678a8578b035c9399c9"
+width = 771
+height = 1024
+note = "A young plant before first flowering: one straight unbranched stem and a single large head of leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 12.0
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Dracaenaceae/22863/Dracaena_draco"
+quote = "can grow to about 10-15 m in height (but exceptionally up to 21 m tall and up to 15 m in circumference at the base of the trunk) [Also https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=755: \"commonly to 20 feet (reaching 60)\"; https://www.rhs.org.uk/plants/6092/dracaena-draco/details: \"4-8 metres\"; 5-12 taken as the usual grown range]"
+
+[[trait]]
+name = "crown_width_to_height"
+unit = "ratio"
+min = 0.5
+max = 2.0
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=755"
+quote = "Heavily branched with a very stout trunk, commonly to 20 feet (reaching 60), often with a crown spread twice the height. [min 0.5 from RHS max spread 2.5-4 metres against max height 4-8 metres, cultivated plants]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.27
+max = 1.6
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC13638648/"
+quote = "Trees ranged between 2.5 to 8 m in height and 27 to 53 cm in trunk diameter [max from https://en.wikipedia.org/wiki/Dracaena_draco \"a trunk of 5 m (16 ft) or more in circumference\", divided by pi]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.4
+max = 0.9
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC7387376/"
+quote = "with apical rosettes of long (40–90 cm) and flexible leaves [Also llifle: \"about 90-110 cm long and 4 cm wide\"; RHS: \"to 60cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.04
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=755"
+quote = "2 feet long and 1 1/2 inches wide [max 4 cm from llifle]"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Dracaenaceae/22863/Dracaena_draco"
+quote = "Berries, globose, on average1-1,5 cm wide coral-red in clusters."
+
+[[trait]]
+name = "years_between_flowering"
+unit = "count"
+min = 10
+max = 15
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Dracaenaceae/22863/Dracaena_draco"
+quote = "The plant blooms at intervals of about 10-15 years. After each flowering, the tree then branches."

@@ -1,0 +1,137 @@
+species = "Thaumatophyllum bipinnatifidum"
+genus = "Thaumatophyllum"
+name = "Tree philodendron"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "River banks, moist and seasonal forest, swamps and coastal rocks of southern Brazil, Bolivia, Paraguay and northeast Argentina; very common in warm-climate gardens."
+spacing_m = [2.0, 3.5]
+
+[look]
+habit = "A broad mound of huge glossy cut leaves on long stalks radiating from one thick short stem, wider than tall. Young plants are a stemless rosette; with age a thick stem lengthens, then leans, reclines and creeps (or climbs a support), with the leaf crown only at its end and long rope-like aerial roots hanging to the ground."
+branching = "Usually a single stem or a few stems from the base; leaves arise spirally near the tip only. Petioles are long, smooth and arching: upper ones steep, lower ones almost horizontal, blades tipped to face out and up."
+bark = "Stem thick, green turning grey-brown to tan, covered in large eye-shaped leaf scars in a close spiral (a diamond or snakeskin pattern), each with a dark rim."
+leaves = "Very large, leathery, shiny dark green, paler below. Outline heart- to arrow-shaped with two basal lobes and a deep notch at the petiole; cut deeply toward the midrib into many finger-like lobes (about 7 to 10 per side in the photos), which are themselves lobed, with wavy edges and often rounded windows between them. Thick pale midrib and one stout pale vein into each lobe, then very fine close parallel veins. Juvenile leaves are barely lobed."
+flowers_fruit = "Seldom seen: a thick white spadix 15 to 28 cm inside a boat-shaped spathe, green or red-purple outside and cream inside, tucked among the leaf bases; white to orange berries."
+seasons = "Evergreen; old leaves yellow and drop one at a time, leaving scars."
+recognise = [
+  "Enormous glossy leaves deeply cut into many wavy fingers with a heart-shaped base",
+  "Long bare arching leaf stalks radiating from one point",
+  "Thick stem patterned with large eye-like leaf scars",
+  "Hanging aerial roots",
+]
+confused_with = "Monstera deliciosa (climbing, leaves with oval holes and broad square-ended segments), Thaumatophyllum xanadu (much smaller, leaves only once lobed, C-shaped groove on the petiole), papaya (palmate leaves on a tall erect trunk)."
+
+[build]
+closest = "tree_fern"
+parts = ["stem", "leaf", "root"]
+hard = "The leaf outline: large deep lobes that are themselves lobed, wavy edges that fold out of plane, and a heart-shaped base; a flat card will look wrong. Also the leaning scarred stem and aerial roots. No published leaf width or leaf count was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Philodendron_bipinnatifidum_kz1.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Philodendron_bipinnatifidum_kz1.JPG/1280px-Philodendron_bipinnatifidum_kz1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "ea1d417195f6bb6bcf851f775df8fb3e2a702d96eeed8d2f1447d5d13f878e4a"
+width = 1280
+height = 853
+note = "A mature mass in a garden, lower than wide: leaf stalks spread in all directions from hidden centres, blades tilted outward, forming a continuous mound."
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Starr_031108-0220_Philodendron_bipinnatifidum.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Starr_031108-0220_Philodendron_bipinnatifidum.jpg/1280px-Starr_031108-0220_Philodendron_bipinnatifidum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0"
+author = "Forest & Kim Starr"
+sha256 = "c62730730ddef4e28d61ca69f3d6b6fb6bff7aefe959b2c2a9af2101f27526ca"
+width = 1280
+height = 960
+note = "Plants of different ages against a wall: short thick scarred stems, long arching petioles, deeply cut leaves held from near the ground to above head height."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Tree_Philodendron_(Thaumatophyllum_Bipinnatifidum)_leaf_in_Athens_on_May_19,_2023.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tree_Philodendron_%28Thaumatophyllum_Bipinnatifidum%29_leaf_in_Athens_on_May_19%2C_2023.jpg/1280px-Tree_Philodendron_%28Thaumatophyllum_Bipinnatifidum%29_leaf_in_Athens_on_May_19%2C_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "George E. Koronaios"
+sha256 = "b352f146b5346d379fef8b98f9b6df1449cdcc8c798f2a9574df8e9364616d43"
+width = 1280
+height = 1920
+note = "A whole upper side of one glossy leaf: heart-shaped base, thick pale midrib, one vein into each of many wavy lobes."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Philodendron_bipinnatifidum_leaf.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/c/cd/Philodendron_bipinnatifidum_leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY 2.0"
+author = "dno1967"
+sha256 = "5f4f685933a4178f34036999bf8fbf44f9b6f4940a470f0573fa0c5300705574"
+width = 1280
+height = 854
+note = "Underside against the sky: massive midrib and lateral ribs, lobes with secondary lobes and wavy, folded edges."
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Tree1.JPG"
+file = "https://upload.wikimedia.org/wikipedia/commons/c/c1/Tree1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "Public domain"
+author = "VSA.bing"
+sha256 = "5996c81edc9fff7748c4f9e303a9918de6c3684876d3515d203db2fc082479eb"
+width = 640
+height = 480
+note = "An old stem running almost horizontally, thick and patterned with leaf scars, hanging roots, and a fan of long petioles at its end."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Thaumatophyllum_bipinnatifidum_kz02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Thaumatophyllum_bipinnatifidum_kz02.jpg/1280px-Thaumatophyllum_bipinnatifidum_kz02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "7fda58bf9085dd2e0c55f64e5c8598e1a8283fa324909a9b18443ace03fd6353"
+width = 1280
+height = 853
+note = "Close view of the basal notch: the petiole joins where the main veins of the two back lobes meet; fine parallel side veins; scarred stem visible below."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.2
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/thaumatophyllum-bipinnatifidum/"
+quote = "Dimensions: Height: 4 ft. 0 in. - 10 ft. 0 in. [Converted from feet]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.8
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/thaumatophyllum-bipinnatifidum/"
+quote = "Width: 6 ft. 0 in. - 10 ft. 0 in. [Converted from feet]"
+
+[[trait]]
+name = "leaf_blade_length"
+unit = "m"
+min = 0.75
+max = 1.2
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1473"
+quote = "The leaves are deeply dissected into several wavy-margined lobes, with the leaf blade growing up to 75-120 cm. [Note: NC State says \"They can be up to 4 feet long.\"; these are grown-plant sizes, young leaves are far smaller]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.7
+max = 1.5
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1473"
+quote = "The petiole (leaf stalk) can reach 70-150 cm long."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.05
+max = 0.13
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1473"
+quote = "The stem can get up to 5-13 cm in diameter and has prominent eye-like leaf scars."
+
+[[trait]]
+name = "spadix_length"
+unit = "m"
+min = 0.15
+max = 0.28
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1473"
+quote = "The spadix can reach up to 15-28 cm tall"

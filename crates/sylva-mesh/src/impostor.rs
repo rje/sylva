@@ -7,6 +7,7 @@
 
 use crate::cards::{leaf_ref, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
 use crate::light;
+use crate::rays::{Scene, Solid};
 use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, plant_coverage, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView, Resolved};
 use glam::{Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
@@ -88,7 +89,7 @@ pub fn measure_bounds(asset: &GeneratedAsset) -> Bounds {
     Bounds { min_y, max_y, center, radius, radius_xz: rxz2.sqrt().max(0.02) }
 }
 
-pub fn bake_impostor(
+pub(crate) fn bake_impostor(
     asset: &GeneratedAsset,
     recipe: Option<&SpeciesRecipe>,
     src: &SourceTextures,
@@ -96,6 +97,7 @@ pub fn bake_impostor(
     b: Bounds,
     // Light from the plant itself, one colour for each of `light::LOOKS`.
     shine: &[Vec3],
+    scene: &Scene,
 ) -> ImpostorSet {
     let crown = CrownField::measure(asset);
     let size: usize = match asset.textures.bark_albedo.width {
@@ -119,6 +121,8 @@ pub fn bake_impostor(
         let view = OrthoView { center: b.center, right, up, fwd, half: Vec2::splat(b.radius) };
         // No extra crevice shading: the LODs do not have it, and an impostor must not turn darker than they are.
         let mut gb = GBuffer::new(cell, cell, ss, view);
+        // The sky was measured with the leaves on, so it says nothing about the bare tree.
+        gb.sky = (!winter).then_some(Vec4::W);
         gb.draw(&asset.skeleton_mesh, None, Mat4::IDENTITY, Vec3::ONE, &bark);
         if winter {
             for oi in 0..org.len() {
@@ -144,6 +148,7 @@ pub fn bake_impostor(
             for oi in 0..org.len() {
                 let Some(p) = asset.prototypes.get(org.proto_id[oi].0 as usize) else { continue };
                 let (xf, t) = (org.matrix(oi), crate::cards::instance_tint(org.seasonal_tint[oi]));
+                gb.sky = Some(org.sky.get(oi).copied().unwrap_or(Vec4::W));
                 gb.draw(&p.wood, None, xf, t, &bark);
                 gb.draw(&p.foliage, None, xf, t, &leaf);
                 gb.draw(&p.accent, None, xf, t, &accent);
@@ -162,13 +167,18 @@ pub fn bake_impostor(
     };
 
     let (summer, depths) = render(false);
-    let sun = sun_reach(&summer, &depths, cell, ss, b.radius);
+    // What was drawn also casts the shadows.
+    let solid = card_tex.as_ref().map(|(m, t)| [Solid::new(&[&asset.skeleton_mesh]), Solid::cut_out(m, &t[0], CARD_ALPHA_CUTOFF)]);
+    let sun = sun_reach(&summer, &depths, cell, ss, b.radius, &|p, sun| match &solid {
+        Some(s) => s.iter().any(|s| s.blocks((p + b.center).into(), sun.into())),
+        None => scene.blocks(p + b.center, sun),
+    });
     // The plant itself, every twig in full, seen from `dir`.
     let covers = |dir: Vec3, winter: bool| plant_coverage(asset, b.center, b.radius, dir, 384, !winter);
-    let stage = light::Stage { center: b.center, radius: b.radius, crown, all_body: false };
+    let stage = light::Stage { center: b.center, radius: b.radius, all_body: false };
     let alpha = solve_alpha(&summer, cell, &b, &|d| covers(d, false));
     let gain = light_gain(shine, &summer, &sun, cell, &b, crown);
-    let maps = write_maps(asset, &summer, &sun, size, cell, &b, crown.as_ref(), gain, &alpha);
+    let maps = write_maps(asset, &summer, &sun, size, cell, &b, gain, &alpha);
 
     let seasonal = recipe.filter(|r| r.foliage.deciduous && !asset.prototypes.is_empty() && !org.is_empty());
     let recolour = |to: Season| {
@@ -180,10 +190,11 @@ pub fn bake_impostor(
     let (spring, autumn) = (recolour(Season::Spring), recolour(Season::Autumn));
     let winter = seasonal.filter(|_| card_tex.is_some()).map(|_| {
         let (bare, depths) = render(true);
-        let sun = sun_reach(&bare, &depths, cell, ss, b.radius);
+        let scene = Scene::new(asset, false);
+        let sun = sun_reach(&bare, &depths, cell, ss, b.radius, &|p, sun| scene.blocks(p + b.center, sun));
         let alpha = solve_alpha(&bare, cell, &b, &|d| covers(d, true));
-        let gain = light_gain(&stage.plant(asset, [&bark, &leaf, &accent], false), &bare, &sun, cell, &b, crown);
-        let w = write_maps(asset, &bare, &sun, size, cell, &b, None, gain, &alpha);
+        let gain = light_gain(&stage.plant(asset, &scene, [&bark, &leaf, &accent], false), &bare, &sun, cell, &b, crown);
+        let w = write_maps(asset, &bare, &sun, size, cell, &b, gain, &alpha);
         (WinterSet { albedo: w.albedo, normal: w.normal, depth: w.depth, orm: w.orm, sun: w.sun }, gain.2)
     });
 
@@ -246,14 +257,13 @@ fn reach(s: Vec4, sun: Vec3) -> f32 {
 ///
 /// A leaf on the south side of a crown is lit from the south and dark from the north; a linear function holds
 /// exactly that, survives mip-mapping, and unlike a shadow lookup cannot land on the wrong leaf.
-fn sun_reach(tiles: &[Vec<Option<Resolved>>], depths: &[Vec<f32>], cell: usize, ss: usize, r: f32) -> Vec<Vec<Vec4>> {
+fn sun_reach(tiles: &[Vec<Option<Resolved>>], depths: &[Vec<f32>], cell: usize, ss: usize, r: f32, blocked: light::Blocked) -> Vec<Vec<Vec4>> {
     let w = cell * ss;
     let suns: Vec<_> = (0..GRID * GRID)
         .filter(|k| (k % GRID + k / GRID).is_multiple_of(2))
-        .map(|k| (cell_frame(k % GRID, k / GRID), &depths[k]))
+        .map(|k| cell_frame(k % GRID, k / GRID).2)
         .collect();
     let to_px = w as f32 * 0.5 / r;
-    let at = |v: f32| (v * to_px + w as f32 * 0.5).clamp(0.0, w as f32 - 1.0) as usize;
     tiles
         .par_iter()
         .enumerate()
@@ -276,11 +286,10 @@ fn sun_reach(tiles: &[Vec<Option<Resolved>>], depths: &[Vec<f32>], cell: usize, 
                 }
                 let mean = t.normal * t.coherence;
                 let mut looks = [(Vec4::ZERO, 0.0f32, 0.0f32); GRID * GRID];
-                for (j, ((sx, sy, sun), depth)) in suns.iter().enumerate() {
+                for (j, sun) in suns.iter().enumerate() {
                     // Step off the surface on its sunny side: a thin blade must not shade its own back, which glows.
-                    let q = pts[j % n.max(1)] + t.normal * (0.004 * r * t.normal.dot(*sun).signum());
-                    let seen = depth[at(-q.dot(*sy)) * w + at(q.dot(*sx))];
-                    let lit = if seen > q.dot(*sun) + 0.005 * r { 0.0 } else { 1.0 };
+                    let q = pts[j % n.max(1)] + t.normal * (light::STEP * r * t.normal.dot(*sun).signum());
+                    let lit = if blocked(q, *sun) { 0.0 } else { 1.0 };
                     let basis = sun.extend(1.0);
                     let weight = light::mean_sun(mean, *sun) + 0.1 * t.foliage + 0.02;
                     looks[j] = (basis, weight, lit);
@@ -380,7 +389,7 @@ fn light_gain(want: &[Vec3], tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec
                 let mask = p.sss * p.foliage;
                 let s = light::Lit {
                     albedo: p.albedo, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: mask,
-                    foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: 1.0, sky: crown.map_or(1.0, |c| c.ambient(b.center + here)),
+                    foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: 1.0, sky: [1.0; 2],
                 };
                 for (got, reached) in got.iter_mut().zip([reach_at(i), depth_reach(&small, sw, b.radius, here, p.normal, sun)]) {
                     got.add(&light::shade(&light::Lit { sun: reached, ..s }, view, sun), p.coverage);
@@ -689,13 +698,8 @@ fn write_albedo(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], size: u
 }
 
 #[allow(clippy::too_many_arguments)]
-fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec4>], size: usize, cell: usize, b: &Bounds, crown: Option<&CrownField>, gain: (Vec3, f32, f32), alpha: &[Vec<f32>]) -> Maps {
+fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec4>], size: usize, cell: usize, b: &Bounds, gain: (Vec3, f32, f32), alpha: &[Vec<f32>]) -> Maps {
     let gray = |v: f32| [unorm_u8(v), unorm_u8(v), unorm_u8(v), 255];
-    let world = |k: usize, x: usize, y: usize, z: f32| {
-        let (r, u, f) = cell_frame(k % GRID, k / GRID);
-        let s = |i: usize| ((i as f32 + 0.5) / cell as f32 * 2.0 - 1.0) * b.radius;
-        b.center + r * s(x) - u * s(y) + f * z
-    };
     let unit = |mut img: ImageBuf| {
         // Dilation averages neighbouring normals, which shortens them; keep every texel a direction.
         for px in img.data.as_chunks_mut::<4>().0 {
@@ -717,9 +721,8 @@ fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], reaches: 
             [unorm_u8(n.x), unorm_u8(n.y), unorm_u8(n.z), 255]
         }),
         depth: assemble(size, cell, tiles, [128, 128, 128, 255], |_, _, _, p| gray(p.z / b.radius * 0.5 + 0.5)),
-        orm: assemble(size, cell, tiles, [200, unorm_u8(asset.leaf_roughness), 0, 255], |k, x, y, p| {
-            let sky = crown.map_or(1.0, |c| c.ambient(world(k, x, y, p.z)));
-            [unorm_u8(p.ao * sky), unorm_u8(p.rough), 0, 255]
+        orm: assemble(size, cell, tiles, [200, unorm_u8(asset.leaf_roughness), 0, 255], |_, _, _, p| {
+            [unorm_u8(p.ao), unorm_u8(p.rough), 0, 255]
         }),
         sss: assemble(size, cell, tiles, [0, 0, 0, 255], |_, _, _, p| gray(p.sss * p.foliage * gain.1)),
         sun: {

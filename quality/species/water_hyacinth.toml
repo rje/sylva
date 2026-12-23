@@ -1,0 +1,137 @@
+species = "Pontederia crassipes"
+genus = "Pontederia"
+name = "Water hyacinth"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Free-floating on still or slow fresh water in tropics and subtropics, often covering it in mats; native to South America."
+spacing_m = [0.15, 0.4]
+
+[look]
+habit = "A floating rosette of glossy rounded leaves on swollen stalks with a beard of dark roots in the water. Open-water plants sit low with short balloon-like stalks and spreading leaves; crowded mats grow tall, with long slender upright stalks. Rosettes link by horizontal runners."
+branching = "Leaves spiral from a very short stem; purplish runners up to 0.5 m or more put out daughter rosettes at the water surface."
+bark = "none"
+leaves = "Blade broadly oval to round or kidney-shaped, 10 to 20 cm, thick, waxy and glossy, fine many parallel curved veins, smooth slightly wavy edge, sides curving in. Stalk spongy, up to 5 cm thick, bulbous below and narrowing to the blade, with a thin papery stipule sheath at the base."
+flowers_fruit = "One upright spike per flowering rosette, 8 to 15 flowers, each 5 to 6 cm, pale lilac-blue with six lobes; the top lobe has a yellow diamond ringed by deep blue. Lasts about a day; the stalk then bends down into the water for seed."
+seasons = "Evergreen in the tropics. In temperate summers: growth, flowers mid-summer to mid-autumn; killed by frost."
+recognise = ["Swollen spongy bulb-like leaf stalks", "Rosette floating with glossy round leaves", "Lilac flower spike with a yellow eye on the upper petal", "Long feathery purple-black roots under water"]
+confused_with = "Frogbit and Amazon frogbit (smaller flat heart leaves, small white flowers); water lettuce (ribbed pale felted leaves, no stalks)."
+
+[build]
+closest = "none"
+parts = ["leaf", "stem", "flower", "root"]
+hard = "Inflated stalks, floating at a waterline, two very different forms (open water vs crowded), feathery roots. Leaves per rosette not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336572847"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611651832/large.jpg"
+license = "CC BY 4.0"
+author = "Donald Davesne"
+sha256 = "4ef432a7685789090953f4250ce3bde625229ea7f08e83faa36e3f32a50b78df"
+width = 1024
+height = 768
+note = "Young open-water rosettes: each sits low on the surface on fat onion-shaped stalk floats, with a few round upright blades cupped like spoons."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/253906597"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/454694426/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "ecc7f3919250d476f65394b932fff7e79de644fc86f71a2826290d4a0235131f"
+width = 1024
+height = 768
+note = "A crowded mat covering a whole water body: a level, bright-green carpet of leaves with no water visible."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/142088740"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/243527972/large.jpeg"
+license = "CC BY 4.0"
+author = "Guy Babineau"
+sha256 = "fc50928e6c15897be40562eb865cb860b8e09b06a34933e321cf556420c55984"
+width = 1024
+height = 683
+note = "Crowded leaves: glossy round to kidney-shaped blades, cupped, with fine curved veins, held up on stalks at many tilts around one flower spike."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/18390548"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28107964/large.jpeg"
+license = "CC0"
+author = "葉子"
+sha256 = "6d556077740701dffe982cf0a52785e5247e1429df51ea00c73e372a2da76dff"
+width = 768
+height = 1024
+note = "One spike: stacked six-lobed pale lilac flowers, each upper lobe with a yellow spot in a violet-blue patch, thick green stalk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/18390548"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28107997/large.jpeg"
+license = "CC0"
+author = "葉子"
+sha256 = "bfdfa95a3b03883a9cd7db2a8acb13080c0bf5c4fc311b870e65e4fd1e3de385"
+width = 1024
+height = 768
+note = "Full bloom: a mat thick with hundreds of upright lilac spikes standing just above the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/81816768"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/134223361/large.jpeg"
+license = "CC BY 4.0"
+author = "Will Sides"
+sha256 = "f99d9f610944923da3ebeaaaa25132d73a162d431146709313febf4bfb34b630"
+width = 768
+height = 1024
+note = "A tall crowded stand: spoon-shaped leaves on long upright stalks around two pale flower spikes, very different from the squat open-water form."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://iucngisd.org/gisd/species.php?sc=70"
+quote = "a free-floating aquatic macrophyte growing generally to 0.5m in height but to nearly 1 metre in height in some southeast Asian locations (small open-water rosettes are lower)"
+
+[[trait]]
+name = "leaf_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://iucngisd.org/gisd/species.php?sc=70"
+quote = "They are broadly ovate to circular, 10-20cm in diameter, with gently incurved, often undulate sides."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.3
+max = 0.5
+source = "https://iucngisd.org/gisd/species.php?sc=70"
+quote = "Petioles are spongy and measure up to 5cm in diameter and 30-50cm in length (maximum 125cm)."
+
+[[trait]]
+name = "flowers_per_spike"
+unit = "count"
+min = 8
+max = 15
+source = "https://iucngisd.org/gisd/species.php?sc=70"
+quote = "Each spike has 4-25 flowers (maximum 35) with 8-15 being the most common."
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.05
+max = 0.064
+source = "https://plants.ces.ncsu.edu/plants/eichhornia-crassipes/"
+quote = "Each flower is 2 to 2½ inches across. (converted from inches)"
+
+[[trait]]
+name = "root_length"
+unit = "m"
+min = 0.1
+max = 3.0
+source = "https://iucngisd.org/gisd/species.php?sc=70"
+quote = "Roots are adventitious and fibrous, 10-300cm in length."

@@ -1,0 +1,137 @@
+species = "Spartium junceum"
+genus = "Spartium"
+name = "Spanish broom"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Sunny, dry, stony slopes, roadsides, scrub and open woodland around the Mediterranean; poor well-drained soil, often limestone or clay."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "Tall, many-stemmed, gaunt shrub: a fountain or vase of long, smooth, rush-like green rods rising from a short woody base, straight and erect when young, the outer and older ones leaning and arching out. The crown is open and see-through, rounded to broad in outline, about as wide as tall. Old plants get a bare, leggy, brown base."
+branching = "Stems are cylindrical and smooth (not ridged or angled), blue-green to dark green, and do the work of leaves. They branch at narrow, acute angles, sometimes in opposite pairs, each side rod nearly as straight as its parent and tapering very little. Young shoots are leafless or nearly so."
+bark = "Young rods smooth green. Old stems at the base woody, grey-brown to brown and roughened."
+leaves = "Very few, small and short-lived: simple, linear to narrowly lanceolate, 13 to 19 mm long (up to 25 mm), untoothed, green above with silky hairs beneath, opposite to subopposite, scattered on the younger rods. The plant must read as almost leafless."
+flowers_fruit = "Large, fragrant, bright golden-yellow pea flowers about 25 mm long on short stalks, in loose terminal racemes 0.3 to 0.45 m long at the ends of the current year's rods, with a broad rounded upright standard petal and a pointed keel. Pods flat, narrow, hairy, 4 to 8 cm by about 6 mm, 5 to 12 seeds, ripening dark brown to black and twisting open."
+seasons = "Flowers June to September (later in places). Pods ripen late summer and hang into winter. Leaves are deciduous and drop early; the green stems keep the bush green all year."
+recognise = ["Smooth round rush-like green stems with almost no leaves", "Large golden-yellow pea flowers spaced loosely along the ends of the rods", "Open, tall fountain of upright to arching rods on a woody base", "Flat narrow dark pods"]
+confused_with = "Common broom (Cytisus scoparius), which has ridged, angled, finer and denser twigs, three-leaflet leaves and flowers in the leaf axils along the stem; Retama has drooping silvery stems with tiny flowers."
+
+[build]
+closest = "sagebrush"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The plant is stems, not foliage: thousands of thin smooth round rods, each long and nearly untapered, must stay round and unbroken at LOD distances and in impostors. Sparse leaves must not turn it into a leafy bush. No source gave stem diameters; take them from the photos (about pencil thickness for current rods)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Spartium_junceum_kz16.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Spartium_junceum_kz16.jpg/1280px-Spartium_junceum_kz16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "1fbf3f7ef0627269393cc4ba83c356661a942a018f847b6b5b4177adf3c5a3d6"
+width = 1280
+height = 1707
+note = "Large open-grown bush in full flower: several dark stems rise from a short base into a broad, rounded, see-through head of upright and arching green rods, with flowers all over the outer part."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Spartium_junceum_(habitus).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Spartium_junceum_%28habitus%29.jpg/1280px-Spartium_junceum_%28habitus%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Hans Hillewaert"
+sha256 = "a7f8b350ca2f9608cd42bf4f63c6452ec91ddaa5cf3f850465f81a103132838d"
+width = 1280
+height = 1707
+note = "Young clump on stony ground: a tight vase of straight thin rods from one base, about as wide as tall, a few flowers near the upper ends."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Spartium_junceum_kz19.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Spartium_junceum_kz19.jpg/1280px-Spartium_junceum_kz19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "722b84fd13b66f570eee368db3dd4e28efd7707baf221a98effd9f62d55c462d"
+width = 1280
+height = 914
+note = "Late in flowering against the sky: a dense dark mass of bare rods, long ones arching out above with only a few flowers and buds left on their ends."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Spartium_junceum_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Spartium_junceum_RF.jpg/1280px-Spartium_junceum_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "8d20f0df3f7bb1a9aa1345ccbd5d1f64f6b684ad7ec322982fc05f8ad5cf4116"
+width = 1280
+height = 727
+note = "One flowering rod: large yellow pea flowers on short stalks, spaced singly along the end in a loose raceme, pointed buds at the tip."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/95365025"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/158311409/large.jpg"
+license = "CC BY 4.0"
+author = "Amelia Tauber"
+sha256 = "695c9e9f117451a0ab2e6210c6737a2f6dd61d4219a9f6261baab410054e3f30"
+width = 768
+height = 1024
+note = "Smooth round blue-green stems as thick as a pencil or less, side rods leaving in near-opposite pairs at a narrow angle; a dry twisted pod hangs among them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/191634507"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/336231714/large.jpg"
+license = "CC BY 4.0"
+author = "hcstudents"
+sha256 = "ce6899cd37d0fedd1c8254a0d2d325a46334d244e9279f1c3d25b1f21a4be7ba"
+width = 1024
+height = 768
+note = "Rods seen from above with a few small narrow leaves near the young tips; the rest of the stems are bare, so foliage hardly reads."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 3.5
+source = "https://www.treesandshrubsonline.org/articles/spartium/spartium-junceum/"
+quote = "\"It grows 8 to 12 ft high.\" [Also https://plants.ces.ncsu.edu/plants/spartium-junceum/: \"Height: 5 ft. 0 in. - 10 ft. 0 in.\"] [Note: converted from feet; range covers both]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.5
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/spartium-junceum/"
+quote = "\"Width: 5 ft. 0 in. - 10 ft. 0 in.\" (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.013
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/spartium/spartium-junceum/"
+quote = "\"Leaves very few and deciduous, simple, linear, 1/2 to 3/4 in. long, with silky hairs beneath.\" (converted from inches; NC State says up to 1 in.)"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.3
+max = 0.46
+source = "https://www.treesandshrubsonline.org/articles/spartium/spartium-junceum/"
+quote = "\"disposed in terminal racemes 12 or even 18 in. long\" (converted from inches)"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.038
+max = 0.076
+source = "https://www.treesandshrubsonline.org/articles/spartium/spartium-junceum/"
+quote = "\"Pods 1 1/2 to 3 in. long, 1/4 in. wide, hairy, five- to twelve-seeded.\" (converted from inches)"
+
+[[trait]]
+name = "seeds_per_pod"
+unit = "count"
+min = 5
+max = 12
+source = "https://www.treesandshrubsonline.org/articles/spartium/spartium-junceum/"
+quote = "\"Pods 1 1/2 to 3 in. long, 1/4 in. wide, hairy, five- to twelve-seeded.\""

@@ -1,0 +1,145 @@
+species = "Populus tremuloides"
+genus = "Populus"
+name = "quaking aspen"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Cool northern and mountain North America, from rocky slopes to clay loams, after fire or logging; grows as clonal groves of same-aged straight stems from one root system."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "A slender, straight, single trunk with little taper and a small narrow rounded crown high up; young trees are pyramidal and narrow. In a grove (the usual case) stems stand close, pale and bare for most of their height with short crowns; in the open the crown is fuller and reaches lower."
+branching = "One central leader. Limbs thin, short, brittle, spreading to ascending; lower ones are shed, leaving dark eye-like or chevron scars on the trunk. Young twigs slender, shiny reddish brown, turning grey and rough after the first year; pointed glossy buds about 6 mm."
+bark = "Young and grown: thin, smooth, greenish white to cream (chalky in sun), with black areas and scars around branch bases and dark horizontal marks. Old: dark grey-brown, warty or deeply furrowed, mostly at the base of the trunk."
+leaves = "Alternate, simple, thin, almost round to broadly egg-shaped, 4 to 7.5 cm long and about as wide, with a short abrupt point, rounded or nearly straight base and very fine even teeth all round; glossy dark green above, pale dull beneath, hairless. The stalk is long (2.5 to 6 cm), thin and flattened side to side, so blades hang loose and flutter."
+flowers_fruit = "Dioecious. Drooping catkins about 5 to 6 cm long before the leaves in early spring; female catkins release cottony seed in May-June."
+seasons = "Deciduous. April: grey-brown catkins on bare twigs. May: small bright leaves. June-August: dark green, trembling. September-October: bright clear yellow (occasionally orange), one colour per clone. November-April: bare, white trunks prominent."
+recognise = ["Smooth greenish-white trunk with black scars", "Small nearly round finely toothed leaves on long flat stalks that flutter", "Slender straight stems growing together in groves", "Clear yellow autumn colour"]
+confused_with = "Paper or silver birch: bark peels in papery sheets with fine horizontal lines, leaves pointed and doubly toothed, stalks round. Aspen bark never peels."
+
+[build]
+closest = "silver_birch"
+parts = ["trunk", "leaf"]
+hard = "Trembling needs per-leaf wind motion about the flat stalk. The grove (one clone, shared colour, repeated stems) matters more than one tree. Bark must be smooth with black branch scars, not birch peel."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Populus_tremuloides_kz03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Populus_tremuloides_kz03.jpg/1280px-Populus_tremuloides_kz03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "0290b5736ce7c6c4c60c0f41b585862b289d4439431d363d99d5dad7386a05e1"
+width = 1280
+height = 1920
+note = "Young tree with two slender pale green-white stems in the mountains: black scars low down, thin ascending limbs, a narrow open crown of small round leaves, taller than wide."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Bark_close-up_-_American_Aspen_-_Populus_tremuloides.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Bark_close-up_-_American_Aspen_-_Populus_tremuloides.jpg/1280px-Bark_close-up_-_American_Aspen_-_Populus_tremuloides.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "E bailey"
+sha256 = "87acaf08610508548b5ca3b47e1382bec7e8f589bc31c3acf9a6f2c95d230629"
+width = 1280
+height = 1707
+note = "Smooth chalky grey-white bark with rows of small black horizontal dashes and a large eye-shaped branch scar with a black brow and concentric wrinkles."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Populus_tremuloides_SK.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Populus_tremuloides_SK.jpg/1280px-Populus_tremuloides_SK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "SriMesh"
+sha256 = "b44de1b9d2ae36693afdfda291b4ebe6f5e0264948cea7ad4954a6d8602217a4"
+width = 1280
+height = 1912
+note = "Grove in autumn: straight pale stems close together, black chevron scars under each limb, a dead dark limb, thin spreading-to-rising branches."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Populus_tremuloides_leaves_RMP.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Populus_tremuloides_leaves_RMP.jpg/1280px-Populus_tremuloides_leaves_RMP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0 us"
+author = "Howard F. Schwartz, Colorado State University, USA"
+sha256 = "84c49916b54b363515c1989203908aaf59244add81483ea6c80e8f5d93c2efb7"
+width = 1280
+height = 936
+note = "Shoot with almost round to broad egg-shaped leaves, short pointed tips, fine edges, hanging on long thin pale stalks and turned at many angles; pale twig ringed with leaf scars."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Populus_tremuloides_(5002308731).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Populus_tremuloides_%285002308731%29.jpg/1280px-Populus_tremuloides_%285002308731%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Matt Lavin from Bozeman, Montana, USA"
+sha256 = "6bdfe73f7608fec987b6bdfafd2c015a59d31812ab89bb7a9b50c51fcffb6164"
+width = 1280
+height = 960
+note = "Leaves close up: round with a small point, very fine even teeth, yellow midrib and a few side veins from near the base, stalks as long as the blade, clustered on knobby spurs."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Aspens_autumn_yellow.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Aspens_autumn_yellow.jpg/1280px-Aspens_autumn_yellow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Andrew Dunn (talk · contribs)"
+sha256 = "29d0783b601866a12e076566a625808098d3ae24f70761b07dd4a4f48aa2cca9"
+width = 1280
+height = 773
+note = "Looking up in autumn: an open crown of small separate yellow leaves with blue sky between, thin dark twigs and pale trunks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 19.8
+source = "https://landscapeplants.oregonstate.edu/plants/populus-tremuloides"
+quote = "Broadleaf deciduous tree, 40-50 ft (12-15 m), pyramidal and narrow when young [Also https://dnr.state.mn.us/trees/quaking-aspen.html: \"Trees may reach a height of 65 feet\"] [Note: min 12 m from Oregon State, max 65 ft converted from Minnesota DNR]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/populus-tremuloides/"
+quote = "Width: 10 ft. 0 in. - 30 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.51
+source = "https://dnr.state.mn.us/trees/quaking-aspen.html"
+quote = "Trees may reach a height of 65 feet with a trunk diameter of 12 to 20 inches, though they are usually somewhat smaller. (converted from inches) [Note: NC State gives 18 to 36 inches; Minnesota used]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.075
+source = "https://landscapeplants.oregonstate.edu/plants/populus-tremuloides"
+quote = "Leaves alternate, simple, thin, ovate to orbicular, 4-7.5 cm long, finely glandular serrate [Also https://dnr.state.mn.us/trees/quaking-aspen.html: \"Leaves usually range from 1 to 2 inches\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.032
+max = 0.051
+source = "https://www.ag.ndsu.edu/trees/handbook/th-3-103.pdf"
+quote = "Leaf Width - 1¼ to 2 inches. (converted from inches)"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.025
+max = 0.064
+source = "https://www.treesandshrubsonline.org/articles/populus/populus-tremuloides/"
+quote = "stalk slender, two-edged, 1 to 21⁄2 in. long (1 to 2 1/2 inches, converted)"
+
+[[trait]]
+name = "catkin_length"
+unit = "m"
+min = 0.051
+max = 0.064
+source = "https://www.treesandshrubsonline.org/articles/populus/populus-tremuloides/"
+quote = "Catkins 2 to 21⁄2 in. long, more slender than in P. tremula. (converted from inches)"

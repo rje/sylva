@@ -1,0 +1,134 @@
+species = "Platycerium bifurcatum"
+genus = "Platycerium"
+name = "Staghorn fern"
+biome = "tropical"
+layer = "canopy"
+tree = false
+habitat = "Epiphyte on tree trunks, forks and rocks in rainforest and wet open forest of eastern Australia, New Guinea and Java."
+spacing_m = [2.0, 10.0]
+
+[look]
+habit = "A clump fixed to a trunk or branch with no soil. Two kinds of frond: flat rounded shield fronds pressed against the bark and lapping over one another, and forked antler fronds that stick out and hang down. Young plants are one rosette; old ones are a colony of many plantlets forming a shaggy ball or skirt up to about a metre across, the antlers hiding the shields."
+branching = "No stem to see. Antler fronds spring from the growing point in the middle of each shield, leave upward or outward at first, then arch down. Each is narrow and wedge-shaped at the base, widens, and forks again and again in two (up to 5 times), the first fork at or below the middle; the strap-like last lobes are blunt to pointed and often droop or twist."
+bark = "none"
+leaves = "Antler fronds: thick, leathery, strap-lobed, grey-green to deep green, upper side with a thin pale fuzz of star hairs that can make it look silvery or frosted (rubs off), underside greyer and felted; a few raised veins fan along each lobe. Shield fronds: round to kidney-shaped, the upper edge standing free and lobed, fresh ones pale green with a fine net of dark veins, then papery tan to cinnamon brown and staying on the plant in layers."
+flowers_fruit = "No flowers. Spores form a continuous felted tan-brown patch covering most of the underside of the ends of the antler lobes."
+seasons = "Evergreen antlers all year. Each shield frond goes from green to brown and papery, so green and brown shields are seen together at any time."
+recognise = ["forked antler-like fronds, grey-green and arching down", "round papery shield fronds pressed flat on the bark, green ones and brown ones layered", "growing on a trunk or rock, not from the ground", "brown felt patch under the lobe tips"]
+confused_with = "Platycerium superbum or P. grande (elkhorn/staghorn): one large plant with a tall deeply cut nest on top and broad fronds, not a colony of small round shields with narrow grey-green antlers."
+
+[build]
+closest = "sword_fern"
+parts = ["frond", "root"]
+hard = "Needs two frond types: a curved shield that wraps the host surface and a repeatedly forking flat strap frond with a webbed base (not a branched tube). The plant must attach to a vertical trunk. Hair bloom needs a material that looks frosted. No published shield thickness, spacing of plantlets or fronds-per-plant count found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Platycerium_bifurcatum_-_Jardim_Bot%C3%A2nico_da_Madeira_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Platycerium_bifurcatum_-_Jardim_Bot%C3%A2nico_da_Madeira_01.jpg/1280px-Platycerium_bifurcatum_-_Jardim_Bot%C3%A2nico_da_Madeira_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "H. Zell"
+sha256 = "57193b7140bbe904a137286d823aa63d397e14c68af384832db90a4959c5e467"
+width = 1280
+height = 853
+note = "A large old colony seen from close: a dense curtain of hanging forked fronds, narrow lobes ending in two short points, a few dead brown ones between; the shields are hidden."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Platycerium_bifurcatum_Kingsford_001.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Platycerium_bifurcatum_Kingsford_001.jpg/1280px-Platycerium_bifurcatum_Kingsford_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Sardaka"
+sha256 = "2a2d0cc83cfb8554a71a39941a1fc1a85afc3c157f1d10d209aa6cdccc1ec856"
+width = 1280
+height = 1312
+note = "Two clumps tied high on a trunk: brown rounded basal masses against the bark with green forked fronds spreading out and down from them."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Platycerium_bifurcatum_habit.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/9/9a/Platycerium_bifurcatum_habit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Willow Coville"
+sha256 = "9b6954cb5fc35184c2faac944f1a0c91cb8f7cbaf624313d77f7e15fece1d929"
+width = 675
+height = 900
+note = "Potted young plant: two antler fronds, each wedge-based then forking into blunt lobes, frosted grey-white with green where the hairs are rubbed off; upright shield fronds pale green turning orange-brown."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Platycerium_bifurcatum_SF26224-03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Platycerium_bifurcatum_SF26224-03.jpg/1280px-Platycerium_bifurcatum_SF26224-03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Steve Fitzgerald"
+sha256 = "2a254e45c360ccb73e2ccb7317957feba4ff4df5256c7cb366a9e0fa4c5db178"
+width = 1280
+height = 960
+note = "A fresh shield frond on a trunk, lit from behind: broad rounded blade with a shallow wavy lobed top edge, dense net of dark veins fanning from the base, brown bloom lower down."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Platycerium_bifurcatum_SF26224-06.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Platycerium_bifurcatum_SF26224-06.jpg/1280px-Platycerium_bifurcatum_SF26224-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Steve Fitzgerald"
+sha256 = "23d0f99a038804881e296c131acb70158f69838ccbd0e17be763c09c63bc0827"
+width = 1280
+height = 960
+note = "Underside of a lobe tip close up: dull grey-green, finely speckled with pale star hairs, broad parallel raised veins, smooth unbroken margin."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.7
+max = 1.3
+source = "https://plantdatabase.kpu.ca/PlantPrint/plbi"
+quote = "Mature Size: 0.7 - 1.3m x 0.6 - 1.0m (height x width)"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.6
+max = 1.0
+source = "https://plantdatabase.kpu.ca/PlantPrint/plbi"
+quote = "Mature Size: 0.7 - 1.3m x 0.6 - 1.0m (height x width)"
+
+[[trait]]
+name = "fertile_frond_length"
+unit = "m"
+min = 0.25
+max = 0.9
+source = "https://anbg.gov.au/gnp/interns-2004/platycerium-bifurcatum.html"
+quote = "Fertile fronds 25-90 cm long [Note: https://apps.lucidcentral.org/fern/text/entities/platycerium_bifurcatum.htm gives 22-105 cm]"
+
+[[trait]]
+name = "fertile_frond_segment_width"
+unit = "m"
+min = 0.005
+max = 0.032
+source = "https://apps.lucidcentral.org/fern/text/entities/platycerium_bifurcatum.htm"
+quote = "ultimate divisions strap-shaped, 0.5–3.2 cm wide"
+
+[[trait]]
+name = "fertile_frond_forks"
+unit = "count"
+min = 0
+max = 5
+source = "https://apps.lucidcentral.org/fern/text/entities/platycerium_bifurcatum.htm"
+quote = "0–5 times forked; ultimate divisions strap-shaped, 0.5–3.2 cm wide; first fork usually at or below middle"
+
+[[trait]]
+name = "shield_frond_length"
+unit = "m"
+min = 0.12
+max = 0.45
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/4/5/4576"
+quote = "sterile fronds are heart-shaped and measures about 12 - 45 cm long"
+
+[[trait]]
+name = "shield_frond_width"
+unit = "m"
+min = 0.12
+max = 0.3
+source = "https://anbg.gov.au/gnp/interns-2004/platycerium-bifurcatum.html"
+quote = "12-30 cm wide, lying against the bark of the host tree [Note: the sentence describes the nest leaf of a plantlet; https://apps.lucidcentral.org/fern/text/entities/platycerium_bifurcatum.htm gives 5-45 cm diam.]"

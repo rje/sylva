@@ -1,0 +1,153 @@
+species = "Fraxinus excelsior"
+genus = "Fraxinus"
+name = "common ash"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Fertile, moist, base-rich soils in mixed woodland, hedgerows and river valleys, usually in small groups rather than pure stands."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "Tall, airy, domed crown that lets much light through. Open-grown: a fairly short clear trunk forking into a few big rising limbs, outline tall-oval to rounded. In a stand: a long straight clear bole with a small crown held high. Young trees are upright and sparse with few, thick, straight shoots; old trees become broad with heavy limbs and dead stubs."
+branching = "Opposite branching (buds and side shoots in pairs), though one of a pair often fails. Few, coarse orders: thick grey twigs with no fine twiggery. Lower limbs arch or hang down and then turn sharply up at the tips; upper limbs rise steeply. Twigs smooth, grey, flattened at the nodes, ending in a fat black bud."
+bark = "Sapling: smooth, pale grey to olive-grey. Grown: pale grey-brown with a tight, regular network of narrow ridges and furrows forming long diamonds. Old: deeper, thicker ridges, often carrying lichen and moss."
+leaves = "Pinnately compound, opposite, 9 to 11 leaflets (sometimes fewer or more, up to 13): pairs along a grooved stalk plus one stalked terminal leaflet. Leaflets lance-shaped to narrow oval, tapered base, long slender point, small forward teeth, side leaflets almost stalkless. Dark green and smooth above, paler below with brown down along the lower midrib. Leaves cluster toward shoot ends, giving a light, feathery, see-through crown."
+flowers_fruit = "Dense purplish tufts without petals on the bare twigs in April, before the leaves. Fruit are flat single-winged keys about 4 cm long hanging in big bunches, green in summer, brown and staying into winter. Trees may be male, female or both."
+seasons = "Late to leaf (April to May); light to mid green in summer; drops early in October, often still green or only dull yellow. November to April bare, with black buds on grey twigs and brown key bunches on female trees."
+recognise = ["Pinnate leaves of 9 to 11 narrow toothed leaflets, in opposite pairs on the twig", "Velvety black buds on stout smooth grey twigs", "Lower branches that sag and then sweep up at the tips", "Bunches of brown winged keys", "Open, coarse, see-through crown"]
+confused_with = "Rowan (alternate leaves, orange berries) and elder (fewer leaflets, a shrub); manna ash has white flower plumes and brown-grey buds. Black buds plus opposite pinnate leaves settle it."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "leaflet", "fruit"]
+hard = "Opposite compound leaves whose leaflets must lie near one plane; a coarse, thick-twigged crown with little fine branching; limbs that dip then turn up. The leaf is shed late/early, so bare winter shape and key bunches matter."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Fraxinus_excelsior_001.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Fraxinus_excelsior_001.jpg/1280px-Fraxinus_excelsior_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.5"
+author = "Willow"
+sha256 = "46f17d753ceb51d08128ef12623ad28dd0f8ade82d03cd651f21026140ab771d"
+width = 1280
+height = 960
+note = "Open-grown roadside tree in summer: broad rounded to tall-oval crown with a ragged, open edge of separate leaf sprays on a short stout trunk."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:2021-03-09_13_48_47_European_Ash_bark_along_Stone_Heather_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/2021-03-09_13_48_47_European_Ash_bark_along_Stone_Heather_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/1280px-2021-03-09_13_48_47_European_Ash_bark_along_Stone_Heather_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "295f1694c0001bee34a4a3568389276cf55f954547ddd2aa7953e217654b5856"
+width = 1280
+height = 1707
+note = "Mature bark: pale grey ridges in a tight interlacing diamond net over dark narrow furrows."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Fraxinus_excelsior_bark.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Fraxinus_excelsior_bark.jpg/1280px-Fraxinus_excelsior_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "No machine-readable author provided. Lumbar~commonswiki assumed (based on copyri"
+sha256 = "8aa2aa63a809598142428b250cf20ec152b7dd4a5287818b839e3e94b1b02a3c"
+width = 1280
+height = 506
+note = "Cut section of a young stem: thin pale grey-olive bark with only fine shallow vertical cracks and green algae."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/78105796"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/127782855/large.jpg"
+license = "CC BY 4.0"
+author = "Mary E. Macaulay, P.Eng. (marymacaulay)"
+sha256 = "7042437432d8992c6489e71d7ee7e3bc5a5da6f7294f91d69f127f88436c1b00"
+width = 1024
+height = 768
+note = "Whole compound leaves held in the hand: flat rows of opposite, pointed, toothed leaflets with a terminal one, fresh mid green."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/72079020"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117458227/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "6f65a0152c5441743b508ed2bcba081129d72edf862bc7bb0daa066f23f733d2"
+width = 1024
+height = 683
+note = "Winter twig: stout smooth grey-olive shoot, swollen nodes, opposite black conical side buds and a large black end bud."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/69981790"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/113680897/large.jpg"
+license = "CC BY 4.0"
+author = "Jan Sheppard (jansheppard)"
+sha256 = "e80247a7f512b47190726d59a42d6bcee6f2716860a7daa0659fac7e6e9df98d"
+width = 768
+height = 1024
+note = "Early spring: thick upright twigs with black buds, the trees behind still completely bare."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 20.0
+max = 35.0
+source = "https://hal.inrae.fr/hal-02831382v1/file/2003_Pliura_Euforgen_1.pdf"
+quote = "at maturity (90-120 years) it can reach 20-35 m (maximum 40 m) in height."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.7
+source = "https://hal.inrae.fr/hal-02831382v1/file/2003_Pliura_Euforgen_1.pdf"
+quote = "The mean stem diameter varies from 30-70 cm (maximum 150 cm) in adult specimens."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.4
+max = 14.0
+source = "https://gabrielhemery.com/how-big-will-this-tree-grow/"
+quote = "Here is a simple summary of the same data in a table, presented in 0.10m stem diameter (dbh) increments. [Table of crown diameter (m), open-grown trees, ash column: dbh 0.30 gives 6.43, 0.70 gives 13.99] [Note: range read from the table at the 0.3 to 0.7 m stem diameters above; forest trees are narrower.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=969"
+quote = "Opposite, pinnately compound, 8 to 12 inches long, 9 to 11 narrowly ovate, finely serrated leaflets, each up to 4 inches long [Note: converted from inches; Trees and Shrubs Online gives 10 to 12 in.]"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 9
+max = 11
+source = "https://www.treesandshrubsonline.org/articles/fraxinus/fraxinus-excelsior/"
+quote = "leaflets most frequently nine or eleven, sometimes less or more"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.051
+max = 0.114
+source = "https://www.treesandshrubsonline.org/articles/fraxinus/fraxinus-excelsior/"
+quote = "oblong lance-shaped, tapered at the base, slender-pointed, toothed, 2 to 4½ in. long, 1 to 1⅓ in. wide (converted from inches)"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.025
+max = 0.034
+source = "https://www.treesandshrubsonline.org/articles/fraxinus/fraxinus-excelsior/"
+quote = "2 to 4½ in. long, 1 to 1⅓ in. wide (converted from inches)"
+
+[[trait]]
+name = "key_length"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=969"
+quote = "Fruit: Straight, single winged samara, 1 to 1 1/2 inches long, 1/2 inch wide (converted from inches)"

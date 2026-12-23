@@ -5,7 +5,7 @@
 //!
 //! UV convention everywhere in Sylva: `v` points **up** (OpenUSD `st`), so image row = `(1 - v) * height`.
 
-use glam::{Affine3A, Mat3, Mat4, Vec2, Vec3};
+use glam::{Affine3A, Mat3, Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
 
@@ -136,6 +136,8 @@ pub struct GSample {
     /// The mesh's own normal: bumps in the texture do not move the surface.
     pub surface: Vec3,
     pub ao: f32,
+    /// Share of the open sky's light on the side that is seen, and on the other.
+    pub sky: [f32; 2],
     pub rough: f32,
     pub sss: f32,
     pub foliage: f32,
@@ -147,6 +149,7 @@ const EMPTY: GSample = GSample {
     normal: Vec3::ZERO,
     surface: Vec3::ZERO,
     ao: 1.0,
+    sky: [1.0; 2],
     rough: 0.8,
     sss: 0.0,
     foliage: 0.0,
@@ -170,6 +173,8 @@ pub struct GBuffer {
     pub px: Vec<GSample>,
     /// Only what lies this close to a given depth is drawn: one depth for each pixel, and the distance allowed.
     pub layer: Option<(Vec<f32>, f32)>,
+    /// What the instance drawn next sees of the sky. `None` leaves the sky out, for parts drawn on their own.
+    pub sky: Option<Vec4>,
 }
 
 /// One resolved output pixel.
@@ -190,7 +195,7 @@ pub struct Resolved {
 
 impl GBuffer {
     pub fn new(w: usize, h: usize, ss: usize, view: OrthoView) -> Self {
-        Self { w: w * ss, h: h * ss, ss, view, px: vec![EMPTY; w * h * ss * ss], layer: None }
+        Self { w: w * ss, h: h * ss, ss, view, px: vec![EMPTY; w * h * ss * ss], layer: None, sky: None }
     }
 
     /// World to (pixel x, pixel y, depth).
@@ -237,6 +242,7 @@ impl GBuffer {
             let duv1 = uv[1] - uv[0];
             let duv2 = uv[2] - uv[0];
             let det = duv1.x * duv2.y - duv2.x * duv1.y;
+            let skies = self.sky.map(|inst| (inst, ix.map(|i| mesh.sky.get(i).copied().unwrap_or(Vec4::W))));
             let (e1, e2) = (w[1] - w[0], w[2] - w[0]);
             let (tan, bit) = if det.abs() > 1e-12 {
                 let r = 1.0 / det;
@@ -313,8 +319,13 @@ impl GBuffer {
                         n = (tan * m.x + bit * m.y + n * m.z.max(0.05)).normalize_or(n) * m.length().min(1.0);
                     }
                     let orm = mat.orm.map_or(Vec3::new(1.0, mat.default_rough, 0.0), |o| o.data(st, lod));
+                    let sky = skies.map_or([1.0; 2], |(inst, s)| {
+                        let own = s[0] * b0 + s[1] * b1 + s[2] * b2;
+                        [surface, -surface].map(|n| (sylva_core::open_to_sky(own, n) * sylva_core::open_to_sky(inst, n)).min(1.0))
+                    });
                     self.px[i] = GSample {
                         z,
+                        sky,
                         albedo,
                         normal: n,
                         surface,
@@ -382,7 +393,7 @@ impl GBuffer {
                             acc.albedo += p.albedo;
                             acc.normal += p.normal;
                             acc.z += p.z;
-                            acc.ao += p.ao;
+                            acc.ao += p.ao * p.sky[0];
                             acc.rough += p.rough;
                             acc.sss += p.sss;
                             acc.foliage += p.foliage;

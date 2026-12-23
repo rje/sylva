@@ -202,6 +202,8 @@ pub struct OrganInstanceTable {
     /// 0.0 = deepest shaded interior, 1.0 = sun-exposed outer shell.
     pub occlusion_rank: Vec<f32>,
     pub bone_id: Vec<BoneId>,
+    /// Share of the open sky's light that arrives, see `open_to_sky`. Empty where it was not measured.
+    pub sky: Vec<glam::Vec4>,
 }
 
 impl OrganInstanceTable {

@@ -1,0 +1,118 @@
+species = "Cistus ladanifer"
+genus = "Cistus"
+name = "Gum rockrose"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Sunny, dry, acid slopes in Spain, Portugal and north-west Africa, often covering burnt or abandoned land in dense stands."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "Erect, thin, loosely branched evergreen shrub, taller than wide or about equal, open and somewhat leggy: upright stems with foliage towards the tops and bare or dry below. In stands the plants make a dark, shiny, chest-high thicket."
+branching = "Upright to ascending stems, sparingly branched at acute angles; leaves in opposite pairs whose bases clasp the stem; young shoots and leaves coated in shining sticky resin. Flowers end short slender side twigs."
+bark = "Young shoots reddish-brown to green and glossy with gum; old stems dark brown to grey and rough."
+leaves = "Narrow linear-lanceolate, 4 to 10 cm long and 6 to 20 mm wide, tapering to both ends, hardly stalked, three main veins from the base, entire; dark glossy sticky green above, close grey-white felt beneath. Opposite pairs, often angled upward; dark brownish in summer drought."
+flowers_fruit = "Single large flowers 7 to 10 cm across: five broad white petals with crimped, crumpled edges, each usually with a deep blood-red blotch near the base, around a dense boss of yellow stamens; three scaly sepals. Fruit a rounded woody capsule with about ten valves, persisting dry on the plant. Some plants are unblotched pure white."
+seasons = "Evergreen. Flowers mainly April to June; dry brown capsules stay through the year. Foliage darkens and droops in summer drought."
+recognise = ["Very large white flowers with a crimson spot at the base of each crinkled petal", "Long narrow sticky glossy leaves, grey-white underneath, in opposite pairs", "Upright, open, leggy evergreen shrub", "Round brown seed capsules left on the stems"]
+confused_with = "Other Cistus: C. albidus has pink flowers and grey felted oval leaves, C. salviifolius small white flowers and sage-like leaves, C. laurifolius broader stalked leaves and unspotted clustered flowers."
+
+[build]
+closest = "lavender"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Resin gloss on leaf tops against matte grey undersides, and large thin crumpled petals with a painted blotch. Flowering months were not in the pages quoted; they come from general habit and need a flora check."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/410901596"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/755809086/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "d71ac78c8480dae4a0de26b01836e9bac5cc11a73419150ef28d0d98c28bc1c2"
+width = 426
+height = 1024
+note = "Tall narrow plant at a roadside: a few erect thin stems, much taller than wide, leaves along the upper parts."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/394769069"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/723756226/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "402a508287bcc6402581edf4eb12399603891917c96b14e5bbc426bc2ed1345e"
+width = 1024
+height = 768
+note = "Larger shrub in pine woodland: an open rounded crown of many upright dark stems with drooping dark leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/395931558"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/726028000/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "6488442eda19622b42e956dfcfe88c594cea6a9db6db82a4cd236acfe363790b"
+width = 1024
+height = 768
+note = "Shoot with long narrow glossy leaves in opposite pairs, a deep central vein, reddish young stem and round pointed buds on short side stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/279612488"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/502124854/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "272b7fa9b368e85c76402cf8baa6a2b394b5554467e04861c9928c969a9b4bf1"
+width = 1024
+height = 768
+note = "Flower: five white crumpled petals, each with a dark crimson blotch near the base, around a dense yellow stamen boss; fat green buds beside it."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/403667161"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/741186645/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "c35fcd95c446b139e8aa231f67a3ef8fe815e7a51a6e138ab67b28ad0f2d3624"
+width = 1024
+height = 768
+note = "Plant with last year's dry open capsules on bare stalks and fresh leaf rosettes at the shoot ends; leaves look blue-grey in flat light."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 2.5
+source = "https://en.wikipedia.org/wiki/Cistus_ladanifer"
+quote = "\"It is a shrub growing 1–2.5 m (3 ft 3 in – 8 ft 2 in) tall and wide.\" [Also https://www.treesandshrubsonline.org/articles/cistus/cistus-ladanifer/: \"An evergreen shrub 3 to 5 ft high, of erect, thin habit\"] [Also https://www.rhs.org.uk/plants/100349/cistus-ladanifer/details: \"1.5-2.5 metres\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://www.rhs.org.uk/plants/100349/cistus-ladanifer/details"
+quote = "\"Max Spread 1-1.5 metres\""
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.038
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/cistus/cistus-ladanifer/"
+quote = "\"Leaves three-nerved, glutinous, linear-lanceolate, 1 1/2 to 4 in. long, 1/4 to 3/4 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0064
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/cistus/cistus-ladanifer/"
+quote = "\"Leaves three-nerved, glutinous, linear-lanceolate, 1 1/2 to 4 in. long, 1/4 to 3/4 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.076
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/cistus/cistus-ladanifer/"
+quote = "\"white, with a fine blood-red blotch at the base of each petal, 3 to 4 in. across, the petals crimped at the margin\" (converted from inches)"

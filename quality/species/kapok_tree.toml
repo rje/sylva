@@ -1,0 +1,172 @@
+species = "Ceiba pentandra"
+genus = "Ceiba"
+name = "Kapok tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Rainforest and riverine or gallery forest, a pioneer of openings that ends up an emergent; also planted and left standing around villages and fields."
+spacing_m = [10.0, 25.0]
+
+[look]
+habit = "A giant. In forest: a straight, clean, cylindrical bole that may be branchless for 35 m, standing on big plank buttresses, with a wide flat-topped umbrella crown above the surrounding canopy. In the open: branches along much of the bole and an ovoid crown, often in clear horizontal tiers like a pagoda. Young trees are a thin green-grey pole with level whorls of branches. Old trees get buttresses taller than a person."
+branching = "Orthotropic trunk with branches in whorls, usually of 3, leaving at about 90 degrees or slightly ascending; few, long, very stout main limbs (in old trees), with wide gaps between tiers. Twigs thick, leaves bunched toward their ends."
+bark = "Smooth pale grey (greenish on young stems), usually studded with scattered conical spines 1 to 1.5 cm long, dense on young trunks and branches and mostly lost on old trunks. No deep fissures."
+leaves = "Digitately (palmately) compound: 5 to 9 leaflets (up to 15) radiating from the tip of a long petiole 5 to 27 cm, like fingers of a hand. Leaflets obovate to elliptic, narrow at the base, drawn to a point, entire, hairless, with 7 to 18 pairs of side veins; bright to dark green above, dull green below, hanging on short stalks. Alternate."
+flowers_fruit = "Clusters of 1 to 15 five-petalled flowers, cream, white or pink, hairy outside, on the bare twigs; open at night. Fruit a hanging leathery ellipsoid pod 10 to 30 cm long, green turning brown, that may split into 5 valves and release masses of white to grey cottony floss."
+seasons = "Deciduous: bare for 10 to 14 weeks in the dry season, when it usually flowers and then carries pods; in wet climates leafing is irregular."
+recognise = ["huge thin plank buttresses flaring from the base of a straight pale grey bole", "conical spines on the bark of the trunk or young branches", "level whorled limbs in tiers, spreading to a flat wide crown", "hand-shaped leaves of 5 to 9 narrow leaflets", "hanging spindle pods bursting with white floss"]
+confused_with = "Bombax ceiba (red silk cotton) has large red flowers; Pachira and Terminalia catappa may look tiered but lack spines and floss pods. Buttressed rainforest figs have no spines and simple leaves."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit", "root", "spine"]
+hard = "Plank buttresses (thin vertical walls, to 3 m high or more, running 1 to 2 m out and on into surface roots) need their own geometry, not a flared cylinder. Also digitate leaves, trunk spines, whorled tiers and a long clean bole. No sourced crown width was found: judge it from the photos (crown broad, often about as wide as the tree is tall in open-grown trees)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2022-05-17_Kapokbaum_06.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/2022-05-17_Kapokbaum_06.JPG/1280px-2022-05-17_Kapokbaum_06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Bärbel Miemietz"
+sha256 = "deb9887ff973a45e1f50b898b415ba1acba852b333b0a40a63f2d686526f03a7"
+width = 1280
+height = 853
+note = "Leafless emergent tree above dry forest: a pale slim bole and a very wide, rounded-to-flat crown of fine zigzag twigs on spreading limbs, far broader than the bole and standing well clear of the canopy."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2022-05-15_Kapokbaum_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/2022-05-15_Kapokbaum_03.jpg/1280px-2022-05-15_Kapokbaum_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Bärbel Miemietz"
+sha256 = "a7f2cc3a3b829e9968ff29247ae3f38b6ae04fb91c247d2e8311c1add7004199"
+width = 1280
+height = 960
+note = "Old leafy tree: short stout bole splitting into a few massive twisting limbs, carrying a broad irregular crown of small dense leaf clumps with gaps between them."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/150198914"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/258942569/large.jpg"
+license = "CC BY 4.0"
+author = "Jared Shorma"
+sha256 = "8f6ef71c750057cc92982c4904a5315d80711974d6f5cb2784fb24be6b4e1daa"
+width = 1024
+height = 768
+note = "Base of a giant with a person for scale: plank buttresses many times taller than the person flare from a smooth pale grey trunk and run out as surface roots; climbers hang down it."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/9250928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12525810/large.jpg"
+license = "CC BY 4.0"
+author = "John Brew"
+sha256 = "dc39bcff3ff616c5502e3292f37b716b70521d3b1db0e6d97d03c9647d30841d"
+width = 1024
+height = 768
+note = "Trunk densely covered in short, broad-based conical spines over pale, lichen-mottled grey-brown bark; epiphytes in the crotches."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/9250928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12525844/large.jpg"
+license = "CC BY 4.0"
+author = "John Brew"
+sha256 = "663d46ccd237cdaeba8c86e0881f3433d6b0cba331e522ade9d854d4a12e0f95"
+width = 768
+height = 1024
+note = "Younger straight trunk with evenly scattered small sharp prickles on whitish-grey bark."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/339892142"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/618409093/large.jpg"
+license = "CC BY 4.0"
+author = "fmunoz"
+sha256 = "7d4ce22e3e2f52dfe6ac8f2100764973a4520f581243c2478524c77267dfbea8"
+width = 1024
+height = 768
+note = "Level branches against the sky: hand-shaped leaves of about 7 to 8 narrow pointed leaflets on long stalks, bunched toward the twig ends so the branch is see-through."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Ceiba_pentandra_-_Kapok_Tree_at_Peravoor_2019_(1).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Ceiba_pentandra_-_Kapok_Tree_at_Peravoor_2019_%281%29.jpg/1280px-Ceiba_pentandra_-_Kapok_Tree_at_Peravoor_2019_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Vinayaraj"
+sha256 = "8f12e5f1911157b5f66938a179810f883a843a0c4b2c57038359142f995044f1"
+width = 1280
+height = 1707
+note = "Dry-season bare branches, thin and drooping at the tips, hung with many spindle-shaped green pods."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.0
+max = 60.0
+source = "https://plantuse.plantnet.org/en/Ceiba_pentandra_(PROTA)"
+quote = "\"Very large, deciduous tree up to 60 m tall\" (PROTA). Min from https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2797: \"It is usually 18 – 30 m tall in cultivation\" (\"up to 70 m in the wild\")."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.7
+max = 2.0
+source = "https://plantuse.plantnet.org/en/Ceiba_pentandra_(PROTA)"
+quote = "\"usually cylindrical, up to 200(–240) cm in diameter\". Min is the smallest of the yield examples on the same page: \"A tree 70 cm in diameter above the buttresses\"."
+
+[[trait]]
+name = "buttress_height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://plantuse.plantnet.org/en/Ceiba_pentandra_(PROTA)"
+quote = "\"usually with large plank-like buttresses up to 3(–8) m high extending 1–2 m from the bole\". Max is the usual 3 m; the 1 m lower end is this file's reading of \"up to\"."
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 9
+source = "https://plantuse.plantnet.org/en/Ceiba_pentandra_(PROTA)"
+quote = "\"Leaves alternate, digitately compound, with 5–9(–15) leaflets\""
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.21
+source = "https://plantuse.plantnet.org/en/Ceiba_pentandra_(PROTA)"
+quote = "\"leaflets sessile, obovate to elliptical, (3.5–)5–21 cm × (1–)2–6.5 cm\""
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.02
+max = 0.065
+source = "https://plantuse.plantnet.org/en/Ceiba_pentandra_(PROTA)"
+quote = "\"(3.5–)5–21 cm × (1–)2–6.5 cm\""
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.27
+source = "https://plantuse.plantnet.org/en/Ceiba_pentandra_(PROTA)"
+quote = "\"petiole (3.5–)5–27 cm long, thickened at base\""
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Ceiba_pentandra.PDF"
+quote = "\"Fruit a leathery, ellipsoid, pendulous capsule, 10-30 cm long\". PROTA gives 7.5–30(–60) cm."
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://plantuse.plantnet.org/en/Ceiba_pentandra_(PROTA)"
+quote = "\"bark surface smooth, pale grey, usually with scattered conical spines 1–1.5 cm long\""

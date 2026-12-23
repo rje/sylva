@@ -139,6 +139,16 @@ enum Cmd {
         #[arg(long)]
         strict: bool,
     },
+    /// Remember what every species comes out as (quality/frozen.json), or compare with it. For changes that must not change a plant.
+    Freeze {
+        /// Species (default: all).
+        species: Vec<String>,
+        /// Compare instead of saving; exits with an error if a plant changed.
+        #[arg(long)]
+        check: bool,
+        #[arg(long, default_value = "quality/frozen.json")]
+        file: PathBuf,
+    },
     /// Run the quality gates of docs/GOAL.md and print the scorecard. Exits with an error unless all of them pass.
     Verify {
         /// Species to check (default: all).
@@ -273,6 +283,14 @@ fn main() -> Result<()> {
             println!("{}/{} within tolerance (coverage 0.88-1.12, luma 0.90-1.10, colour < 12)", total - failed, total);
             if strict && failed > 0 {
                 anyhow::bail!("{failed} representation(s) out of tolerance");
+            }
+        }
+        Cmd::Freeze { species, check, file } => {
+            let recipes = if species.is_empty() { load_all_builtin()? } else { species.iter().map(|s| load_from_path_or_id(s)).collect::<Result<Vec<_>, _>>()? };
+            if !check {
+                sylva_verify::freeze::save(&recipes, &file)?;
+            } else if !sylva_verify::freeze::check(&recipes, &file)? {
+                std::process::exit(1);
             }
         }
         Cmd::Verify { species, gates, quick, glance, limits, known_red, setup, json } => {

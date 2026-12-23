@@ -1,0 +1,156 @@
+species = "Ravenala madagascariensis"
+genus = "Ravenala"
+name = "Traveller's palm"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Native to Madagascar, on deforested slopes and lowlands in warm humid areas; widely planted as an ornamental in sheltered tropical gardens."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "A single flat fan: 20 to 30 huge banana-like leaves in exactly two opposite rows, all in one vertical plane, forming a near semicircle to three quarters circle on top of a palm-like trunk. Young plants have no visible trunk and the fan sits on the ground; with age the ringed trunk emerges and lengthens. Suckering plants make clumps of several fans."
+branching = "Unbranched (sometimes branched at the base by suckers). Leaves alternate left and right from the apex; petiole bases broad, cupped, overlapping into a woven herringbone across the middle of the fan; petioles leave at about 45 degrees and the outer ones lie near horizontal."
+bark = "Trunk cylindrical, woody, ringed with leaf scars, olive green and smooth or grey and fissured; top third clothed in old leaf bases."
+leaves = "Petiole very long, stout, channelled, as long as or longer than the blade. Blade oblong, rounded at both ends, entire but usually torn into strips along the closely set parallel side veins, dull to deep green with a pale sunken midrib."
+flowers_fruit = "Several stiff boat-shaped whitish-green bracts, 20 to 30 cm, stacked in two ranks, emerging from leaf axils and holding cream-white three-petalled flowers. Woody capsules about 9 cm (NC State) or 2 to 4 cm (PROTA) with seeds in bright blue arils."
+seasons = "Evergreen. Flowers in summer and sporadically through the year; old lower leaves die and hang or drop; wind shreds the blades."
+recognise = ["perfectly flat two-ranked fan of leaves, like a hand fan or peacock tail", "very long bare petioles with interlocking bases", "paddle-shaped banana-like blades split along the veins", "single ringed palm-like trunk under the fan"]
+confused_with = "Banana and Strelitzia nicolai: banana leaves spiral all round on a soft green pseudostem; Strelitzia is smaller, in clumps, with a less regular fan and beak-shaped flower heads. True fan palms have round pleated blades."
+
+[build]
+closest = "coconut_palm"
+parts = ["trunk", "leaf", "stem", "flower", "fruit"]
+hard = "Strict single-plane distichous arrangement, long petioles with sheathing bases that interlace, and paddle blades with tears along the veins. The flat shape gives a very poor impostor from the side: it needs view-dependent impostors. No range for trunk diameter: NC State gives a single 0.3 m."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Ravenala_madagascariensis_(37665).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Ravenala_madagascariensis_%2837665%29.jpg/1280px-Ravenala_madagascariensis_%2837665%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Abitatha"
+sha256 = "38f434448c648bfe116fdc7b8e8b7ccf3f8f035975ce9badc406cf1a1dd6ec5a"
+width = 1280
+height = 2275
+note = "Whole grown specimen, shown for its trunk: one slim dark trunk closely ringed with leaf scars, smoother low down and ragged with old bases under the crown, about half to two thirds of the height, topped by a flat fan of long bare petioles forming more than a semicircle, blades at their ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/348255801"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/635114960/large.jpg"
+license = "CC BY 4.0"
+author = "Philippe Hornus"
+sha256 = "558a765066c78799de70af4aa81633159a56c9ce68f6ea8e30b03e81a07867ae"
+width = 571
+height = 1024
+note = "Tall plant with two fans one above the other: thin-looking petioles spaced like spokes, torn blades only on the outer part."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Ravenala_madagascariensis,_Atsinanana,_Madagascar_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Ravenala_madagascariensis%2C_Atsinanana%2C_Madagascar_1.jpg/1280px-Ravenala_madagascariensis%2C_Atsinanana%2C_Madagascar_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "kristofz"
+sha256 = "397779cb6840c8af2f29f6c712c6aa415b58511775f55a4da562a67346c50b91"
+width = 1280
+height = 1920
+note = "Wild clump in Madagascar: several stems, skirts of dead brown leaves hanging below the fan, broad blades."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/266556771"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/478947833/large.jpg"
+license = "CC BY 4.0"
+author = "Jay Brasher"
+sha256 = "155b79f0cc47b510080d72cb862388d44ae27ed97af00ee6c4751a196f0e5ed8"
+width = 683
+height = 1024
+note = "Blades close up: long paddles torn into many narrow strips at right angles to the midrib, on stiff pale parallel petioles."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Ravenala_madagascariensis-2-bsi-yercaud-salem-India.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Ravenala_madagascariensis-2-bsi-yercaud-salem-India.JPG/1280px-Ravenala_madagascariensis-2-bsi-yercaud-salem-India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Yercaud-elango"
+sha256 = "d5255efbf62be409d97a979dc89abbafae4e6896f0e9cd6775615e4486e61895"
+width = 1280
+height = 1707
+note = "The heart of the fan: sheathing petiole bases cross left and right into a regular chevron weave, all in one plane, dead leaves below."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/266556771"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/478947841/large.jpg"
+license = "CC BY 4.0"
+author = "Jay Brasher"
+sha256 = "15abe354fbe8cdf60cc7320e94f395b0657cf2d98afd2998c31f7396dd1c8d47"
+width = 683
+height = 1024
+note = "From the side of the fan: long straight yellow-green petioles radiating in one plane over a woven fringe of dry sheath bases, torn blades only at the ends."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/266556771"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/478947810/large.jpg"
+license = "CC BY 4.0"
+author = "Jay Brasher"
+sha256 = "418aec456f02579c15d0eadf972b397bbceb243ff2f0ba310dbb4eb952086580"
+width = 683
+height = 1024
+note = "Fan seen at an angle beside a building: blades shredded by wind, old brown leaves hanging against the ringed trunk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 15.0
+source = "https://plants.ces.ncsu.edu/plants/ravenala-madagascariensis/"
+quote = "\"In 10 or 20 years after planting, it can reach heights of 30 to 50 feet in its native habitat.\" PROTA: \"up to 20(–30) m tall\"."
+
+[[trait]]
+name = "leaf_count"
+unit = "count"
+min = 20
+max = 30
+source = "https://plants.ces.ncsu.edu/plants/ravenala-madagascariensis/"
+quote = "\"a single plane of 20 to 30 long-stalked, banana-like, deep green leaves\""
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 3.0
+max = 6.0
+source = "https://uses.plantnet-project.org/en/Ravenala_madagascariensis_(PROTA)"
+quote = "\"petiole 3–6 m long, stout, channelled\" (large trees)"
+
+[[trait]]
+name = "blade_length"
+unit = "m"
+min = 2.5
+max = 4.0
+source = "https://uses.plantnet-project.org/en/Ravenala_madagascariensis_(PROTA)"
+quote = "\"blade oblong, 2.5–4(–5) m × 0.8–1.5 m\". NC State: \"Each leaf is 5 to 10 feet long and 2 to 3 feet wide\"."
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.8
+max = 1.5
+source = "https://uses.plantnet-project.org/en/Ravenala_madagascariensis_(PROTA)"
+quote = "\"2.5–4(–5) m × 0.8–1.5 m\""
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.2
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Ravenala_madagascariensis_(PROTA)"
+quote = "\"large, stiff, boat-shaped bracts 20–25(–30) cm long, whitish\""
+
+[[trait]]
+name = "petiole_angle"
+unit = "deg"
+min = 40
+max = 50
+source = "https://uses.plantnet-project.org/en/Ravenala_madagascariensis_(PROTA)"
+quote = "\"arising at 45° to axis\" (the range is 45 ± 5, set by this file)"

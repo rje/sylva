@@ -1,0 +1,194 @@
+species = "Euphorbia ingens"
+genus = "Euphorbia"
+name = "Giant tree euphorbia (naboom)"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Warm bushveld and savanna of southern Africa, on rocky slopes and in deep sand, standing above thorn scrub; scattered singly or a few together."
+spacing_m = [8.0, 25.0]
+
+[look]
+habit = "A succulent tree with one short, stout, grey trunk that splits low into many thick limbs, rising and fanning into a huge, dense dark-green crown shaped like a broad inverted cone or an over-sized egg cup, flat to gently domed on top with all branch tips at about the same level. Young plants are a single column, then a sparse candelabrum of a few upswept segmented arms; with age the crown fills in solid and can be far wider than the trunk is tall. Plants crowded by bush stay narrower and barer below."
+branching = "Branches leave the trunk at about 30 to 45 degrees, then curve upward to near vertical and run almost parallel, forking repeatedly. Lower limbs are kept, turning grey, woody and ridged, and are not shed. Green outer branches are a chain of oblong segments pinched at irregular intervals. New growth adds a segment at the tip."
+bark = "Young stems green. Limbs turn grey-brown with the old angles still showing as ridges. Trunk rough, fissured, grey to dark grey."
+leaves = "No leaves to speak of (tiny 2 to 3 mm scales that drop at once). The foliage is the green stem segments: 4-angled, sometimes 5, square in section to broadly winged, each segment roughly 7 to 15 cm or longer, angles thin wings 2 to 3 cm broad with a wavy edge and shallow bumps 1 to 2 cm apart. Along each edge runs a row of small dark brown pads, each with a pair of spines under 2 mm or none. Mid to dark green, slightly greyish, matte, faces concave with faint veined marbling."
+flowers_fruit = "Small cup-shaped greenish-yellow flower heads 8 to 10 mm across crowded along the edges of the topmost segments, autumn to winter. Round, slightly three-lobed fleshy capsules 7 to 10 mm, green turning red to purple."
+seasons = "Evergreen. Northern-hemisphere calendar for plants in the north; in its southern African home flowering is April to August, when the tips carry a yellow-green fringe, followed by reddish fruit. Crown looks the same otherwise."
+recognise = ["a short grey trunk under a massive inverted-cone crown of upright green columns", "branches made of pinched, 4-winged segments like stacked lozenges", "all tips reaching one flat or domed level", "no leaves"]
+confused_with = "A saguaro or other columnar cactus: those have many shallow ribs with woolly areoles and spine clusters, and no dense tree crown; the euphorbia has 4 deep wings with paired tiny spines and milky sap. Euphorbia candelabrum of East Africa is very close and possibly the same species; E. cooperi is smaller with more deeply pinched, heart-shaped segments and a rounder crown."
+
+[build]
+closest = "saguaro_cactus"
+parts = ["trunk", "stem", "spine", "flower", "fruit"]
+hard = "Needs a woody branching skeleton carrying hundreds of winged, pinched segments: a star-shaped cross-section that swells and narrows along its length, gradually turning to grey bark downward. The crown is so dense that LOD and impostor need a solid shell that keeps the jagged upright tips. No sourced figures for trunk diameter, crown width or branch count; judge these from photos. Sizes come mainly from one horticultural encyclopedia (llifle); SANBI refused requests."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/197299092"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/347463614/large.jpeg"
+license = "CC0 1.0"
+author = "Andrew Deacon"
+sha256 = "66edf5a066ef1fb7602d357bf7fdaacf4ef122cd832d457a050c919dd9f34368"
+width = 1024
+height = 768
+note = "Grown tree in bushveld: short single trunk, many limbs fanning into a wide inverted cone with a flattish top, green tips all upright and dense; crown much wider than the trunk is tall."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/200904209"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/354545724/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Suvarna Parbhoo Mohan"
+sha256 = "cad7b4cf688bd992173bf2148b9ae450c115284f87534018496a60a2722eaba6"
+width = 1024
+height = 683
+note = "Old plant from below the crown: grey woody lower limbs spreading at a wide angle, then green segmented branches turning upward; dead grey branches hang low on the outside."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/41491495"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/65812824/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel"
+sha256 = "79458439a72a4c8d2aa770d7389909831ee253541532b1ef407116a48b8d245e"
+width = 1024
+height = 686
+note = "Young tree seen from the air: clean single trunk about as long as the crown is deep and a rounded compact head, casting a solid shadow."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/9351981"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12692289/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Chris Vynbos"
+sha256 = "ecfb63b4f0e691c2c54a5acbe2daeb6c4f743754116c7ac13bb861ba05a90443"
+width = 768
+height = 1024
+note = "Narrow young tree among other trees: one trunk, then a few limbs rising steeply, each a chain of pinched segments, with open gaps between them."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/39367449"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/62444603/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel"
+sha256 = "3e2365d8500c7b596a30741bce02a9743e4ef555cb7d63e38ab8fb2e98dd8ef5"
+width = 1024
+height = 577
+note = "Crown in silhouette: limbs curving out and up like a bowl, bead-like chains of swollen segments, rounded blunt tips."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/63907276"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/102647181/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel"
+sha256 = "9edb1b840fe07f27399c66fa4c4c4fb7dcd1557bdd4f0e70f34212a5bf7008c7"
+width = 768
+height = 1024
+note = "A single dark fissured trunk dividing into grey ridged limbs at about one point, grading into green winged segments above."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/11048932"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15594447/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo"
+sha256 = "73f221ef59574497cdc347940b093e810d4c250a73f692bdf9a89bd67e69b07d"
+width = 683
+height = 1024
+note = "Trunk and lower limbs of a younger tree: smooth-ish pale grey-brown bark, limbs still showing angles, green upper segments."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/39367449"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/62444559/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel"
+sha256 = "e9dc346364fc18907cc2df257d44b4aa2ae8262f2f4b174b3c76e9712878687b"
+width = 1024
+height = 577
+note = "Stem segments close up: four thin wavy wings, deep concave faces, strongly pinched joints and a brown dotted margin of spine pads."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/135286969"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/230718479/large.jpeg"
+license = "CC BY 4.0"
+author = "agujaceratops"
+sha256 = "436b04f06cf501f3a090dc0ed830f718c02db0055cc38a4aa6d4a4e1692f20aa"
+width = 1024
+height = 768
+note = "Dense crown edge: many parallel upright branches with rows of paired spine dots along each angle, segment length several times the width between pinches."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 12.0
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "medium-sized to large trees 4–12(15) m tall, with a sturdy main stem [Also https://en.wikipedia.org/wiki/Euphorbia_ingens: \"6–8 meters (20–26 ft) tall\"]"
+
+[[trait]]
+name = "segment_length"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "Flowering branches 4-angled, usually constricted at irregular intervals into oblong segments 7-15 (or more) cm long"
+
+[[trait]]
+name = "segment_diameter"
+unit = "m"
+min = 0.05
+max = 0.075
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "5-7.5 (12) in cm diameter, square in cross-section to distinctly but stoutly winged."
+
+[[trait]]
+name = "branch_angles"
+unit = "count"
+min = 4
+max = 5
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "Branches robust, about 3 m upwards, erect or ascending, rebranching, high succulent, leafless, usually 4- or 5-angled"
+
+[[trait]]
+name = "wing_breadth"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "Angles wing-like, 5-6 mm thick at the obscurely crenate or sinuate margin, 2-3 cm broad"
+
+[[trait]]
+name = "tubercle_spacing"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "bearing shallow tubercles 1–2 cm apart deep green."
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.0005
+max = 0.002
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "Spineless or with a pair of reduced spines 0.5-2 mm long borne on separate Spine-shields"
+
+[[trait]]
+name = "cyathium_diameter"
+unit = "m"
+min = 0.008
+max = 0.01
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "Very small greenish yellow to bright yellow 8-10 mm in diameter"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.007
+max = 0.01
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Euphorbiaceae/27231/Euphorbia_ingens"
+quote = "(2)3-locular, almost globose, erect, 7-10 mm in diameter"

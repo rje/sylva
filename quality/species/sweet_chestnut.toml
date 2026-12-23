@@ -1,0 +1,145 @@
+species = "Castanea sativa"
+genus = "Castanea"
+name = "sweet chestnut"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Warm, well-drained acid soils in southern and western Europe; woods, coppice, orchards and parks. Intolerant of lime."
+spacing_m = [8.0, 15.0]
+
+[look]
+habit = "Massive tree. Young: pyramidal with upright shoots. Grown open: a short, enormously thick trunk and a broad crown with huge spreading lower limbs; old veterans are squat, hollow and stag-headed. In a stand or coppice: tall straight stems with narrow crowns."
+branching = "Alternate. A few very heavy limbs from low on the trunk, often twisting, with stout ridged shoots. Long leaves hang in outward-pointing whorl-like sprays at shoot ends, giving a spiky, coarse texture."
+bark = "Young: smooth, grey to grey-purple. Grown: deep long furrows and ridges in a net. Old: very deep ridges that spiral round the trunk."
+leaves = "Very long narrow oblong-lanceolate blade, pointed, base rounded or slightly heart-shaped or tapered; edge with regular large saw teeth, each ending in a bristle, one per side vein. About 15 to 20 pairs of straight parallel veins. Glossy dark green, leathery, paler below. Short stalk."
+flowers_fruit = "June to July: many slender upright-to-drooping cream-yellow catkins 10 to 20 cm long, making the whole crown pale and streaked. September to October: round green burs 4 to 5 cm across, densely covered in long needle spines, splitting to show 2 to 3 glossy brown nuts."
+seasons = "Leaf late April to May; creamy catkins midsummer; burs September; yellow to russet-brown in October to November; bare in winter, spiral bark conspicuous."
+recognise = ["Long glossy leaves with a row of bristle-tipped saw teeth and parallel veins", "Spiny green burs", "Midsummer sprays of long cream catkins", "Deeply furrowed bark twisting up a very thick trunk"]
+confused_with = "Horse chestnut (hand-shaped compound leaves; unrelated); Turkey or chestnut-leaved oaks (acorns, blunter teeth)."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Spiral furrowed bark (ridges must twist round the trunk); very long blades with bristle teeth; soft spiny burs and streaking catkins. Trunk diameter trait left out: sources give only maxima (EUFORGEN 1.5 m, NC State about 7 ft)."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/329634948"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/597562426/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "540f7400bb6ebd5b522dc8bdf288f7ea3fb5ace88f7580ad4cd74f530cf9a7b5"
+width = 1024
+height = 768
+note = "Stand form: many slim, straight, tall stems close together with small high crowns, as in coppice."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/329634948"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/597562395/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "6b844b35921bf2d0db0e2ef76081a5db5e14e83c47135ffe3f5472ab49abd301"
+width = 1024
+height = 768
+note = "Young trunk: smooth silvery grey-brown bark with horizontal marks and pale lichen patches, not yet furrowed."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/249196089"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/445410264/large.jpeg"
+license = "CC BY 4.0"
+author = "Connor McInerney (connormac)"
+sha256 = "8927b3d8e55744870e519475fcd6d2fb9497048b3eedcd06aab73e3120673e08"
+width = 771
+height = 1024
+note = "Very long dark leaves beside a hand and arm, longer than the hand, with many parallel veins each ending in a bristle tooth."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/306973315"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/553639167/large.jpg"
+license = "CC BY 4.0"
+author = "Svend Hansen (svendhansen)"
+sha256 = "e3f2c1f6b9939fd0e1d88f91a6349c61c980bafc8324d46ca8b9b4559859151c"
+width = 576
+height = 1024
+note = "Shoot tip: long narrow blades spreading and drooping round the end of the shoot."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/96188986"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/159770799/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Linzy L. (linzyl)"
+sha256 = "7fb9d5c0b3da9ed60d1c97aed3a6aa34883c96e401e0ae5728b4c3251b6c5239"
+width = 1024
+height = 768
+note = "A green spiny bur and the brown spent male catkins among long glossy leaves, with a hand for scale."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/250069692"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/447146998/large.jpeg"
+license = "CC BY 4.0"
+author = "Kian Hayles-Cotton (kh-c)"
+sha256 = "a5d066525ae10b1fa7142081995591c6640937222c1a9dbf5a3c859eb50fa35a"
+width = 1024
+height = 683
+note = "Autumn foliage turning yellow and tan, leaves in loose outward-facing sprays."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 24.4
+max = 30.5
+source = "https://plants.ces.ncsu.edu/plants/castanea-sativa/"
+quote = "Height: 80 ft. 0 in. - 100 ft. 0 in. (converted from feet) [Also https://landscapeplants.oregonstate.edu/plants/castanea-sativa: \"typically between 40-60 ft (12-18 m) tall but may reach 100 ft (30 m)\"; EUFORGEN: up to 40 m]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/castanea-sativa/"
+quote = "Width: 30 ft. 0 in. - 50 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.16
+max = 0.28
+source = "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/sweet-chestnut/"
+quote = "About 16–28 cm long, 5–9 cm wide and oblong with a pointed tip and a serrated or toothed edge. [Also Oregon State: \"12-22 cm long\"; Trees and Shrubs Online: \"5 to 9 in. long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/sweet-chestnut/"
+quote = "About 16–28 cm long, 5–9 cm wide"
+
+[[trait]]
+name = "leaf_vein_pairs"
+unit = "count"
+min = 15
+max = 20
+source = "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/sweet-chestnut/"
+quote = "there are about 20 pairs of prominent parallel veins. [Also https://www.saps.org.uk/trees/chestnut.htm: \"about 15 pairs of parallel veins.\"] [Note: min from SAPS, max from the Woodland Trust]"
+
+[[trait]]
+name = "catkin_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://plants.ces.ncsu.edu/plants/castanea-sativa/"
+quote = "yellowish-green catkins (each to 4 to 8 inches long) in early to mid-summer (converted from inches)"
+
+[[trait]]
+name = "bur_diameter"
+unit = "m"
+min = 0.038
+max = 0.051
+source = "https://www.treesandshrubsonline.org/articles/castanea/castanea-sativa/"
+quote = "enclosed in a globose, very prickly fruit or bur, 1½ to 2 in. across (converted from inches)"

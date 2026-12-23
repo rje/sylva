@@ -1,0 +1,140 @@
+species = "Prunus spinosa"
+genus = "Prunus"
+name = "Blackthorn"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Hedges, scrub, wood edges and sea cliffs on most soils in full sun; spreads by suckers into thickets."
+spacing_m = [0.5, 2.0]
+
+[look]
+habit = "Very dense, stiff, tangled thorny shrub that suckers into thickets: many dark upright stems, the clump domed with the tallest in the middle and young suckers round the edge. Exposed plants are low, flattened and wind-shorn; now and then a small single-stemmed tree."
+branching = "Alternate. Side shoots leave at wide angles, many near 70 to 90 degrees, short and rigid and ending in a sharp thorn; buds and flowers sit on these thorns and on stubby spurs, giving a knobbly zigzag outline. Young shoots are downy."
+bark = "Young stems smooth purplish grey-brown with a few pale lenticels and horizontal lines. Older stems nearly black, rougher, finely cracked, commonly crusted with grey-green lichen."
+leaves = "Small, alternate, obovate to oval, finely and sharply toothed, dull mid to dark green, hairy on the midrib and veins below, short stalk. They open after the flowers."
+flowers_fruit = "Masses of small white 5-petalled flowers with long yellow-tipped stamens, singly or in pairs but crowded along the bare dark wood in March and April. Fruit a round sloe, black under a blue waxy bloom, on a short stalk, ripe September to October and often lasting after leaf fall."
+seasons = "March to April white blossom on bare black branches; April to May leaves; September to November blue-black sloes, leaves turning yellowish and falling; winter a black thorny tangle."
+recognise = ["White blossom on leafless black branches", "Side shoots ending in thorns at wide angles", "Small finely toothed oval leaves", "Round blue-bloomed sloes", "Dense suckering thicket"]
+confused_with = "Hawthorn (lobed leaves, flowers after leaves) and cherry plum (flowers earlier, larger, green shoots, reflexed sepals)."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "flower", "fruit", "spine"]
+hard = "A dense many-stemmed thicket of stiff right-angled twigs ending in thorns, with no leading trunk; blossom on bare wood. No source gave thorn length, stem diameter, clump width or vein count, so these are not traits."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Prunus_spinosa_003.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Prunus_spinosa_003.jpg/1280px-Prunus_spinosa_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "H. Zell"
+sha256 = "f78311c1872506e7af23b5f15e82be37f1762deafb2c0126ff46492f786511a8"
+width = 1280
+height = 853
+note = "Young suckering clump in flower: many thin upright stems from the ground, white blossom along their length, dead grass at the base."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Prunus_spinosa_in_Georgia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Prunus_spinosa_in_Georgia.jpg/1280px-Prunus_spinosa_in_Georgia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "AlexandreAssatiani"
+sha256 = "77fda07f5c2c1553f77e4a7a866206ef706d8391969d726068be717fa345c2a2"
+width = 1280
+height = 1707
+note = "Late summer shoot: small elliptic finely toothed leaves set alternately on a grey-brown twig with round blue sloes on short stalks."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:20150203Prunus_spinosa1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/20150203Prunus_spinosa1.jpg/1280px-20150203Prunus_spinosa1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "AnRo0002"
+sha256 = "e68e829ec85d92869722a0271250ef5edee3c512e82be12e1afebebfd4296ad2"
+width = 1280
+height = 960
+note = "Winter stem: dark trunk and limbs covered in grey-green lichen, side shoots at wide angles ending in blunt and sharp thorn tips."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Prunus_spinosa_kz10.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Prunus_spinosa_kz10.jpg/1280px-Prunus_spinosa_kz10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "a04c98357e278f811f8a97337a8e92be2cb749c7bd4ab20edbdd3d52e7f9d2a6"
+width = 1280
+height = 1707
+note = "Flowering branch: a nearly black stem with dense bunches of white 5-petalled flowers, long stamens with yellow anthers."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Prunus_spinosa_kz08.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Prunus_spinosa_kz08.jpg/1280px-Prunus_spinosa_kz08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "e5569a1fda0967193763287bd92a1829e0cddb3c1bd5b908f836958bdccf1462"
+width = 1280
+height = 960
+note = "Early spring shrub: dark crooked twigs heavy with buds and open flowers, no leaves."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg/1280px-Closeup_of_blackthorn_aka_sloe_aka_prunus_spinosa_sweden_20050924.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Martin Olsson (mnemo on en/sv wikipedia and commons)"
+sha256 = "3d782c1591af62cb6be877ec6cbc1464bc8daf5213185441344c9a57cbae3a5d"
+width = 1280
+height = 960
+note = "Autumn: thick clusters of blue-black sloes among small leaves browning at the edges."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Prunus_spinosa_sl6.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Prunus_spinosa_sl6.jpg/1280px-Prunus_spinosa_sl6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "b3eb5dcaef6f0e8c2891903aede789ad3c57ffbc916849fc8d4b574d54f2ad2d"
+width = 1280
+height = 1680
+note = "Winter shoot tips with a 5 mm scale: purplish-brown twig with pale lenticels and small pointed reddish buds, single or grouped."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 4.6
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-spinosa/"
+quote = "\"A deciduous, suckering shrub 10 or 15 ft high, or in gardens a small tree\" (converted from feet) [Burren flora: to 4 m]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.019
+max = 0.044
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-spinosa/"
+quote = "\"Leaves varying from obovate to oval and ovate, 3 ⁄ 4 to 1 3 ⁄ 4 in. long, 1 ⁄ 2 to 3 ⁄ 4 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.008
+max = 0.018
+source = "https://gobotany.nativeplanttrust.org/species/prunus/spinosa/"
+quote = "\"leaf blades 2–4 x 0.8–1.8 cm, drupes 10–15 mm in diameter\""
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.013
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-spinosa/"
+quote = "\"each 1 ⁄ 2 to 3 ⁄ 4 in. across, pure white\" (converted from inches)"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://gobotany.nativeplanttrust.org/species/prunus/spinosa/"
+quote = "\"drupes 10–15 mm in diameter\""

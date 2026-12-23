@@ -1,0 +1,160 @@
+species = "Hippophae rhamnoides"
+genus = "Hippophae"
+name = "Sea buckthorn"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Coastal dunes, river gravels and dry open sandy slopes in full sun, suckering into impenetrable thickets."
+spacing_m = [1.0, 3.0]
+
+[look]
+habit = "A stiff, spiny, grey-silver deciduous shrub, sometimes a small crooked tree, suckering into dense thickets. Open-grown: irregular bushy crown of angular twigs; on windy dunes low and sheared."
+branching = "Alternate, crowded and wide-angled; stiff twigs often ending in a sharp thorn, with further thorny side shoots. Young shoots are covered in silvery scales and later dull grey."
+bark = "Young: grey with silvery then rusty scales. Old: rough, brown to nearly black, furrowed."
+leaves = "Alternate, very narrow linear-lanceolate, 2 to 6 cm long and 3 to 10 mm wide, nearly stalkless, smooth edge, one midrib. Upper side dull grey-green; underside silvery-white with scales and brown dots. Point up and outward all along the shoot."
+flowers_fruit = "Separate male and female plants. Tiny yellowish-brown flowers in April before or with the leaves. Female plants carry bright orange, egg-shaped to round berries 6 to 8 mm long, packed in tight sleeves around the twigs from September through winter."
+seasons = "April flowers; May to August silver grey-green; September to October orange berries among the leaves; November onward leaves fall and berries stay on bare grey thorny twigs, often to spring."
+recognise = ["dense sleeves of small bright orange berries hugging the twigs", "narrow silvery willow-like leaves", "stiff thorn-tipped grey twigs", "suckering thicket shape"]
+confused_with = "Firethorn has glossy green leaves and berries in flat bunches; olive has opposite leaves and no thorns; willows have no thorns or berries."
+
+[build]
+closest = "olive_tree"
+parts = ["stem", "leaf", "fruit", "spine", "flower"]
+hard = "Hundreds of berries clustered on the woody twig itself, on female plants only; thorn-tipped shoots; thicket from suckers. The thorn length comes from one Russian source (3 to 9 cm) and probably measures whole spine shoots. No sourced stem diameter range (only \"up to 20 cm\")."
+
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/165750885"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/286949332/large.jpg"
+license = "CC BY 4.0"
+author = "Кирилл Зенин (vedamir)"
+sha256 = "45bb7c7128af5d500dbb50d2cb3884950dc301bca9660e019bee8f4cbce1227f"
+width = 683
+height = 1024
+note = "A young upright bush among rocks: several dark stems, a fine-textured silvery olive-green crown, narrow and open."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/308672785"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/556913252/large.jpg"
+license = "CC BY 4.0"
+author = "Jannik Stokholm (jannikstokholm)"
+sha256 = "ed25b727bab461343a8ce08395d9b2859b50a525d2e5f352ddf396ab97c05fa1"
+width = 768
+height = 1024
+note = "Grown female shrub in fruit: a dense tangled silver-grey bush with orange berry sleeves along the older branches."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/399233155"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/732449562/large.jpg"
+license = "CC BY 4.0"
+author = "Joe crutwell (joe1422)"
+sha256 = "3e9e14f1405ca369a5575e415560693372a36e231eafaa20d66198660620cc67"
+width = 461
+height = 1024
+note = "Tree-like plant: leaning stem and drooping heavy branches packed with orange fruit."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/131608336"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/224460400/large.jpg"
+license = "CC0 1.0"
+author = "roberto-rizzi"
+sha256 = "d1e0f0d65f767c173c703b21b4ae05ef2bceebbef7d059acf2eb391a42109e44"
+width = 768
+height = 1024
+note = "Leafy shoot: narrow strap-shaped leaves with a sunken midrib and pale speckled scales, spiralled round the shoot and almost stalkless."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/59955189"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/95835411/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "f4c69576c29ddfbcc73353dfa1ce35c3a89dad44feef5f89e85ee20d2de9b47d"
+width = 683
+height = 1024
+note = "Hanging shoots with many narrow grey-green leaves, silvery beneath, set singly along pale brown twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/7258751"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/9379928/large.jpg"
+license = "CC BY 4.0"
+author = "Conrad Altmann (conradaltmann)"
+sha256 = "69f2155042fe76703ac72354a571573b5d63ec54cc3b124e7379bccabc9b07e6"
+width = 768
+height = 1024
+note = "Egg-shaped orange berries crammed all round the woody twigs among silvery leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/408272574"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/750452712/large.jpg"
+license = "CC BY 4.0"
+author = "Арина Захарова (nsmile)"
+sha256 = "aedde117a7ffdd778be85a8c94f9f7bec8465326bc6c354769d03f84d221a4f8"
+width = 1024
+height = 1024
+note = "Dark knobbly branches with short side spurs at wide angles ending in sharp points, a few berries remaining."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/350828343"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/640160345/large.jpg"
+license = "CC BY 4.0"
+author = "Алёна Осипова (alyona_osipova)"
+sha256 = "da9154485474817ef75e2a74d235b011d215bbb4fac820bae5382d677397d802"
+width = 768
+height = 1024
+note = "Bare in early spring: stiff grey-brown upright stems and short angled side twigs studded with rounded buds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 5.0
+source = "https://en.wikipedia.org/wiki/Hippophae_rhamnoides"
+quote = "Sea-buckthorn is a hardy, deciduous suckering shrub that can grow between 2–5 metres (6 ft 7 in – 16 ft 5 in) high, rarely 15 m"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 3.0
+source = "https://www.ag.ndsu.edu/trees/handbook/th-3-47.pdf"
+quote = "Crown Width - 8 to 10 feet. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=18027"
+quote = "Leaves linear-lanceolate, alternate, 2-6 cm long, covered on both sides with silvery-white scales, undersides with brown dots."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.003
+max = 0.01
+source = "https://landscapeplants.oregonstate.edu/plants/hippophae-rhamnoides"
+quote = "Leaves alternate, simple, linear to narrow-lanceolate, 1-6 cm long and 0.3-1 cm wide"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.006
+max = 0.008
+source = "https://landscapeplants.oregonstate.edu/plants/hippophae-rhamnoides"
+quote = "Fruit subglobose or ovoid, bright orange, 6-8 mm long, persist into spring of the following year"
+
+[[trait]]
+name = "thorn_length"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://agroatlas.ru/en/content/cultural/Hippophae_rhamnoides_K/index.html"
+quote = "The thorns are 3-9 cm long."

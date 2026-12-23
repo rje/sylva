@@ -1,0 +1,130 @@
+species = "Heliconia rostrata"
+genus = "Heliconia"
+name = "Hanging lobster claw"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Wet tropical forest of western South America (Colombia to Bolivia), edges and clearings; widely planted in tropical gardens in rich moist soil, sun or part shade."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A dense, spreading clump of many upright unbranched false stems (rolled leaf sheaths) rising from rhizomes, each carrying a few very large banana-like leaves high up, so the lower half of the clump is mostly bare thin canes and stalks and the upper half a loose layer of blades. Pendulous red flower chains hang below the leaves, inside and at the edge of the clump. Young clumps are a few stems; old ones are thickets several metres across."
+branching = "No branching. Each shoot is one straight or slightly leaning green stem; long leaf stalks leave it in two opposite ranks (a flat fan), steeply upward, and the blades bend outward at the top. New leaves emerge as a tightly rolled upright spear from the centre. A shoot flowers once from its tip and then dies back while new shoots come up around it."
+bark = "none. Stems and stalks are smooth green, often flecked or streaked rusty brown, some with a pale waxy grey bloom."
+leaves = "Very long paddle shape, broadly oblong, about 0.5 to 1.5 m long and a quarter or less as wide, on a long stalk. Strong pale midrib; side veins very fine, close, parallel, running straight from the midrib to the edge. Margin entire but wind tears it along the veins into many ragged strips, typical of older leaves. Glossy mid to dark green above, duller below, thin and leathery; old leaves brown at edges and tips."
+flowers_fruit = "The signature: a chain hanging straight down from the shoot tip on a red to maroon stalk that first arches out. The red axis zigzags; bracts alternate on two sides in ONE flat plane, commonly 15 to 20 (from 4 up to 35). Each bract is a boat or claw shape about 10 cm long pointing sideways and slightly up, bright scarlet-pink, with a yellow tip and a thin green edge or stripe along the keel. The youngest bracts at the bottom are still folded over one another in a flat pointed bud. Small yellow curved flowers peek out of the bracts."
+seasons = "Evergreen. Flowers most of the year in the tropics, mainly in the warm months; old stems brown and collapse as new ones rise."
+recognise = [
+  "Flower chain hanging DOWN, not standing up",
+  "Red boat-shaped bracts with yellow tips and green edges, alternating left and right in one plane on a zigzag red axis",
+  "Banana-like paddle leaves with fine parallel side veins, torn into strips",
+  "A clump of many slender upright leafy stems",
+]
+confused_with = "Upright heliconias (bracts point up from an erect stalk), Heliconia pendula or other hanging species (bracts set spirally or with white or plain tips), banana (single thick stem, huge leaves) and bird of paradise (stiff grey leaves, erect orange flower)."
+
+[build]
+closest = "giant_bamboo"
+parts = ["stem", "leaf", "flower"]
+hard = "The huge torn leaf blade (splits along parallel veins), the hanging zigzag chain of folded boat-shaped bracts with a three-colour gradient, and two-ranked leaves on a clump of unbranched shoots. No published pseudostem diameter or petiole-independent leaf width beyond the NParks range was found, and only one bract length (10 cm, Flora of Zimbabwe); judge stem thickness from the photos (roughly thumb to wrist thick)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Heliconia_rostrata_2.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/5/54/Heliconia_rostrata_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "Franz Xaver"
+sha256 = "11bcb93ffdb75829dd7e0ab0278553d23da4fcd8a8d4fc07984d5cea901533eb"
+width = 1200
+height = 900
+note = "A planted clump in flower: many thin dark green upright stems, big arching leaves held high and torn into strips, and seven or more red chains hanging at mid height; the longest has about 14 bracts and is a good part of a metre long."
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Heliconia_rostrata_in_Ishigaki,_Okinawa.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Heliconia_rostrata_in_Ishigaki%2C_Okinawa.jpg/1280px-Heliconia_rostrata_in_Ishigaki%2C_Okinawa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "M108t"
+sha256 = "7c681219acf87594e94a912ae8affd003f89505153d4dbc1938b1720af85ebca"
+width = 1280
+height = 960
+note = "Garden plant with leaning stems and leaves split into regular narrow strips; three flower chains hang on long arching red stalks, each with about 12 to 16 bracts."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:St_Lucia_Heliconia_rostrata_0373.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/St_Lucia_Heliconia_rostrata_0373.jpg/1280px-St_Lucia_Heliconia_rostrata_0373.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "ImagePerson"
+sha256 = "8ae32a3e6344ca8dd755a306680baf8ecacca24e7dcb5c2f99db4203f3b3dfb1"
+width = 1280
+height = 1920
+note = "Underside of a blade split along the parallel side veins into broad strips, pale midrib, brown-flecked stalks; beside it a short young chain with a dark maroon stalk."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Hanging_lobster_claw_or_false_bird_of_paradise_-_Heliconia_rostrata.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Hanging_lobster_claw_or_false_bird_of_paradise_-_Heliconia_rostrata.jpg/1280px-Hanging_lobster_claw_or_false_bird_of_paradise_-_Heliconia_rostrata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "NorbertNagel"
+sha256 = "e9dab5adbbcd66d073d267a0f9d2888b67e12bc72d1d6a6d5e4b707f8c2a388f"
+width = 1280
+height = 1920
+note = "One full chain: red zigzag axis, 15 or so bracts alternating in one plane, each scarlet with yellow tip and green lower edge, folded tight bud at the bottom; glossy leaves with fine parallel veins behind."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Heliconia_rostrata_255197444.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Heliconia_rostrata_255197444.jpg/1280px-Heliconia_rostrata_255197444.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "andré"
+sha256 = "8a407fe5c5c78262515e60a677979bce4c27a77482bdabcdc6a77d823811d9ab"
+width = 1280
+height = 1706
+note = "Close view of the unopened lower bracts: overlapping flat boat shapes, red fading through yellow to a green stripe."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Heliconia_rostrata_in_Thailand.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Heliconia_rostrata_in_Thailand.jpg/1280px-Heliconia_rostrata_in_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Vee Satayamas"
+sha256 = "c20f487c1af59ca1e5a4a9de99df136be8f3819b73fa56832e37b20654243b8f"
+width = 1280
+height = 1707
+note = "Bud end from the side, showing how each bract wraps the next and the soft red-to-yellow-to-green gradient."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 6.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/0/2080"
+quote = "It is a clump-forming, rhizomatous herbaceous plant that grows up to 0.9–6 m tall. [Also https://www.zimbabweflora.co.zw/cult/species.php?species_id=203750: \"Tall plant to 2 m.\"] [Also https://sweetgum.nybg.org/science/projects/tapajos/specimen-details/?irn=740114: \"Herb ca. 3 m tall.\"] [Note: min is the cultivated Zimbabwe figure, max the NParks upper value]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 1.5
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/0/2080"
+quote = "The leaves are broadly oblong and paddle-shape, reaching 0.5–1.5 m long × 0.1–0.4 m wide and growing on upright pseudostems."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/0/2080"
+quote = "reaching 0.5–1.5 m long × 0.1–0.4 m wide"
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.3
+max = 1.3
+source = "https://www.zimbabweflora.co.zw/cult/species.php?species_id=203750"
+quote = "Inflorescence pendulous, 30 - 60 cm long [Also https://sweetgum.nybg.org/science/projects/tapajos/specimen-details/?irn=740114: \"Inflorescences pendulous 80-130 cm long.\"] [Note: min from the cultivated plants, max from a wild Brazilian specimen]"
+
+[[trait]]
+name = "bracts_per_inflorescence"
+unit = "count"
+min = 15
+max = 20
+source = "https://www.zimbabweflora.co.zw/cult/species.php?species_id=203750"
+quote = "Bracts 15-20, 2-ranked, not overlapping, red at base, yellow at the tip, with a green edge, 10 cm long. [Note: NParks gives a wider \"4–35 bracts\"]"
+

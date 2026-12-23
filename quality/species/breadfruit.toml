@@ -1,0 +1,175 @@
+species = "Artocarpus altilis"
+genus = "Artocarpus"
+name = "Breadfruit"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Cultivated in the humid tropics in home gardens and mixed agroforests, on deep moist soils, also on coral atolls."
+spacing_m = [7.5, 12.0]
+
+[look]
+habit = "Single trunk, often buttressed, carrying a broad spreading open-to-dense crown of enormous glossy leaves; each leaf is visible on its own, so the outline is coarse and ragged. Root-grown seedless trees branch low. Old trees to 4 m or more clear trunk."
+branching = "Few stout, spreading limbs; very thick twigs ringed with leaf and stipule scars, each tipped by a large conical pointed stipule sheath (10 to 20 cm) and a spiral tuft of leaves. Sparse branching in tall cultivars."
+bark = "Smooth, grey to grey-brown with lenticels; bleeds white latex."
+leaves = "Very large, ovate to elliptic in outline, thick leathery, dark glossy green above with prominent yellow-green midrib and main veins, paler and rough below. Deeply pinnately cut into 5 to 11 pointed lobes (up to 6 pairs plus a large end lobe), sinuses to two thirds or more of the way to the midrib; some cultivars almost entire. Petiole 3 to 5 cm. Spirally arranged at twig ends."
+flowers_fruit = "Male spikes club-shaped, drooping, yellow, 15 to 45 cm; female heads stiffly upright, green. Fruit a round to oblong green to yellow-green compound fruit 10 to 30 cm across, skin netted in 4 to 6 sided facets or bumpy, held near twig ends."
+seasons = "Evergreen in the humid tropics, semi-deciduous in monsoon climates, dropping leaves under drought and keeping young tufts at twig tips. Many cultivars fruit all year."
+recognise = ["huge deeply lobed glossy leaves like giant hands", "big round green knobbly-netted fruit at branch ends", "spiral leaf tufts with a long pointed stipule cone on thick twigs", "single stout pale trunk with a broad coarse crown"]
+confused_with = "Jackfruit has small entire leaves and fruit on the trunk. Papaya has a soft unbranched stem. Fig leaves are not pinnately lobed this deeply."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "Each leaf is a hero mesh: up to 0.9 m with deep lobes, curl and strong veins, few hundred to thousands per tree, so card or LOD merging will lose the lobed outline. No sourced crown width: judge from photos."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:04224jfSanto_Rosario_La_Purisima_Artocarpus_altilis_Aliaga_Nueva_Ecijafvf_01.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/04224jfSanto_Rosario_La_Purisima_Artocarpus_altilis_Aliaga_Nueva_Ecijafvf_01.JPG/1280px-04224jfSanto_Rosario_La_Purisima_Artocarpus_altilis_Aliaga_Nueva_Ecijafvf_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "Judgefloro"
+sha256 = "b15b77816d4413ce41ddbf4fedc15ddce59d71cd65b59edef94f86d39f8dab5c"
+width = 1280
+height = 960
+note = "Upper crown against a white sky (trunk not shown): open, ragged outline built from separate tufts of huge lobed leaves at the branch tips."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/79271567"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/129827352/large.jpeg"
+license = "CC0"
+author = "葉子"
+sha256 = "7b2e0c5fd8f76fa387e50025b547c543f34511536d0cf8b7dc18b2ca667bfd69"
+width = 768
+height = 1024
+note = "Orchard trunks: slender to medium, dark, fairly smooth stems forking low, over a thick litter of huge dead leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/241017873"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/429486402/large.jpeg"
+license = "CC BY 4.0"
+author = "John Barkla"
+sha256 = "ccf9bc44b6434cb7ad0740c44fa880a0abfcb52d30c43f1aa57b6a47e62466b0"
+width = 771
+height = 1024
+note = "Very large glossy leaves with yellow midrib and veins and pointed lobes, and round bright green knobbly fruit on a thick ringed twig."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/205198926"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/362794327/large.jpeg"
+license = "CC BY 4.0"
+author = "曾昱承 Yu-Cheng Zeng"
+sha256 = "b8ec1e1db9a851a904a8555bcc9505c66d0c03a386cf5327f3eee940c9ddc55f"
+width = 1024
+height = 682
+note = "Deeply cut leaves with many narrow pointed lobes, tufted at the shoot tips."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/156677391"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/270946431/large.jpeg"
+license = "CC BY 4.0"
+author = "Sue Carnahan"
+sha256 = "a115d76350ffa16d63272e52de84ee20482006782e4200774a34013bd3a3cc3a"
+width = 1024
+height = 768
+note = "Seen from below: straight thin lichen-patched stems, long sparse limbs and leaves in separate tufts with much sky between."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Arto_commun_T_040924_ltn.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/f/f4/Arto_commun_T_040924_ltn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "W.A. Djatmiko (Wie146)"
+sha256 = "0053c45787310f9b72b5fdf20ff62375b0d68052557149b89629a818e1ad09c8"
+width = 370
+height = 290
+note = "Few forking grey limbs, each ending in a spiral cluster of broad shallow-lobed leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Artocarpus_0.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Artocarpus_0.jpg/1280px-Artocarpus_0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "Sarang"
+sha256 = "cd8464a3fb582dbeeef12e9335f1cb6a20006528b77cbcb969dc42d98be56f48"
+width = 1280
+height = 1156
+note = "Fruit in ones to threes near the ends of thick pale twigs among deeply lobed leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/21137495"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/32673741/large.jpg"
+license = "CC BY 4.0"
+author = "Samuel Brown"
+sha256 = "7ba37f2cc6f25a87a1337250cf2b6c04835a62ded8eefdbf06a7fd7368fed549"
+width = 768
+height = 1024
+note = "One fruit hanging on a stout stalk: oval, yellow-green, covered in small raised facets."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 21.0
+source = "https://webarchive.library.unt.edu/web/20090116105445id_/http://www.agroforestry.net/tti/A.altilis-breadfruit.pdf"
+quote = "\"Trees can reach heights of 21 m (70 ft) or more at maturity, more commonly around 12–15 m (40–50 ft).\" PROSEA: \"up to 30 m tall\"."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 1.8
+source = "https://uses.plantnet-project.org/en/Artocarpus_altilis_(PROSEA)"
+quote = "\"Trunk straight, 5-8 m tall, 0.6-1.8 m in diameter, often buttressed\". Ragone: \"may be large as 2 m\"."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://uses.plantnet-project.org/en/Artocarpus_altilis_(PROSEA)"
+quote = "\"Leaves alternate, ovate to elliptical in outline, 20-60(-90) cm × 20-40(-50) cm\". Ragone: \"ranging from 15–60 cm\"."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://uses.plantnet-project.org/en/Artocarpus_altilis_(PROSEA)"
+quote = "\"20-60(-90) cm × 20-40(-50) cm\""
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 5
+max = 11
+source = "https://uses.plantnet-project.org/en/Artocarpus_altilis_(PROSEA)"
+quote = "\"older ones entire or deeply pinnately cut into 5-11-pointed lobes\""
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://uses.plantnet-project.org/en/Artocarpus_altilis_(PROSEA)"
+quote = "\"petiole 3-5 cm long\""
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Artocarpus_altilis_(PROSEA)"
+quote = "\"Fruit a syncarp ... cylindrical to globose, 10-30 cm in diameter\""
+
+[[trait]]
+name = "male_inflorescence_length"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Artocarpus_altilis_(PROSEA)"
+quote = "\"male ones drooping, club-shaped, 15-25 cm × 3-4 cm\" (Ragone: up to 45 cm)"

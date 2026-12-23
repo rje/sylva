@@ -1,0 +1,161 @@
+species = "Larix decidua"
+genus = "Larix"
+name = "European larch"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Mountain slopes of the Alps and Carpathians, mostly 1000 to 2500 m, up to the tree line; on deep soils, often with Swiss stone pine and Norway spruce. A light-demanding pioneer."
+spacing_m = [4.0, 10.0]
+
+[look]
+habit = "A tall, straight single trunk with a thin, airy crown that lets light and sky through. Young trees are narrow regular pyramids; grown trees become columnar; old trees are irregular, broad-topped, often with one to several massive limbs that turn up into new leaders, and dead branches and old cones persisting. In a stand the lower trunk is bare and the crown short and narrow; in the open, branches reach low. At the tree line it is stunted and twisted."
+branching = "Single dominant leader. First-order branches are set irregularly, not in tidy tiers, thick, sweeping down and then curving up at the tips. Second-order shoots are long, thin and in old trees hang somewhat. Twigs pale yellow to tan (pinkish-yellow when new), studded with stubby knob-like short shoots 3 to 10 mm long that give bare winter twigs a beaded look."
+bark = "Young: dark reddish-brown, fairly smooth then scaly. Grown: thicker, rugged, grey-brown. Old: thick, deeply fissured, flaking in scales, medium to dark grey to reddish brown with a red inner layer showing in the furrows and where flakes drop."
+leaves = "Soft, thin, linear needles 2.3 to 3.5 cm long and 0.5 to 1 mm wide, flattened, blunt-tipped, light fresh green. Most sit in open rosettes of 30 to 40 on the knob-like short shoots, so a twig is a row of small green shaving-brushes. On the current year's long shoots they are single, sparse, spirally set and lie forward or spread to about 45 degrees."
+flowers_fruit = "Spring: small yellow pollen cones (5 to 10 mm) and upright red young seed cones on the twigs. Mature cones small, upright, egg-shaped, 2.5 to 4.5 cm long and 1.5 to 3 cm wide, 25 to 35 rounded scales; pale green, then light brown, grey when old, persisting on bare twigs for years."
+seasons = "Deciduous. April-May: bright light-green tufts, red young cones. June-September: green, darkening. October-November: clear yellow to orange-yellow, then needles fall. December-March: bare pale twigs with knobs and old cones."
+recognise = ["A conifer that turns yellow and stands bare in winter", "Needles in soft rosettes of 30 to 40 on short knobby spurs along the twigs", "Small upright egg-shaped cones that stay on the bare twigs", "Airy crown of downswept branches with upturned ends and hanging side twigs"]
+confused_with = "Japanese larch (L. kaempferi): bluer-green needles, reddish winter twigs and cone scales curled outward. In summer also cedar (Cedrus), which is evergreen with stiff needles and barrel-shaped cones."
+
+[build]
+closest = "norway_spruce"
+parts = ["trunk", "needle", "cone"]
+hard = "Needle rosettes on spurs (30 to 40 per spur) are far denser in geometry than they look and need clump cards; the crown must stay see-through. Needs a deciduous cycle: bare winter state with spurs and persistent cones. No sourced usual trunk diameter for average forest trees (the sources describe large ones), so treat the trunk_diameter trait as an upper range."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Larix_decidua_G%C3%B6riacher_Alm_20221027.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Larix_decidua_G%C3%B6riacher_Alm_20221027.jpg/1280px-Larix_decidua_G%C3%B6riacher_Alm_20221027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Uoaei1"
+sha256 = "21dd4927cfc4f595acacc39937dce6d9fc4de858f37d3deef28b423be724902a"
+width = 1280
+height = 1707
+note = "Open-grown tree on an alpine pasture in October: straight trunk, limbs of uneven length spreading level and drooping with upturned ends, a see-through orange-yellow crown, no tidy tiers."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2022_Modrzew_europejski_w_G%C3%B3rach_Bystrzyckich,_w_Sudetach_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/2022_Modrzew_europejski_w_G%C3%B3rach_Bystrzyckich%2C_w_Sudetach_1.jpg/1280px-2022_Modrzew_europejski_w_G%C3%B3rach_Bystrzyckich%2C_w_Sudetach_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Jacek Halicki"
+sha256 = "be83cff1f588ac988a26387a738deedd03e0038812e9c874ceb9ed6226412952"
+width = 1280
+height = 956
+note = "Younger roadside tree in summer: narrow irregular cone, one leader bent at the tip, widely gapped branches that sag and carry hanging side twigs, trunk visible through the crown."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Larix_decidua_Seckau_20151024_02.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Larix_decidua_Seckau_20151024_02.JPG/1280px-Larix_decidua_Seckau_20151024_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Uoaei1"
+sha256 = "8bffc897eca7caf844df806295686b4031724f6df4c71240ba43bda2ce64bdb4"
+width = 1280
+height = 853
+note = "Old broad larch in full yellow autumn colour: short thick twisted trunk, huge crooked limbs, broken flat crown; a plantation behind shows the forest form, bare poles with narrow yellow crowns."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Bark_of_the_European_Larch_(Larix_decidua),_Weimar,_Germany,_March_24th_2018_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bark_of_the_European_Larch_%28Larix_decidua%29%2C_Weimar%2C_Germany%2C_March_24th_2018_01.jpg/1280px-Bark_of_the_European_Larch_%28Larix_decidua%29%2C_Weimar%2C_Germany%2C_March_24th_2018_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "KaiKemmann"
+sha256 = "e9f6d8a896014aa2fce7aa7acb9b0121c7cbf4ed93e4c04b8e9f036c5e594587"
+width = 1280
+height = 1707
+note = "Grown trunk: grey plates and scales with deep, broken vertical furrows showing red-brown inner bark, green algae on one side."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Bark_of_the_European_Larch_(Larix_decidua),_Weimar,_Germany,_March_24th_2018_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Bark_of_the_European_Larch_%28Larix_decidua%29%2C_Weimar%2C_Germany%2C_March_24th_2018_03.jpg/1280px-Bark_of_the_European_Larch_%28Larix_decidua%29%2C_Weimar%2C_Germany%2C_March_24th_2018_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "KaiKemmann"
+sha256 = "f157ac983e40578af1c6fa6cac43f9a8073daa928a8cf6b6686f00cb980fd5d5"
+width = 1280
+height = 1707
+note = "Bare winter twigs hanging beside the trunk: thin pale whips beaded with regularly spaced knob-like short shoots; rugged grey-brown furrowed bark behind."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Hortus_Haren,_Larix_decidua_(actm.)_06.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Hortus_Haren%2C_Larix_decidua_%28actm.%29_06.jpg/1280px-Hortus_Haren%2C_Larix_decidua_%28actm.%29_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnes Monkelbaan"
+sha256 = "88e6b3339f3d9e460c3ae109e8c10b7afcd6258c35672d73c17c9fda405c1719"
+width = 1280
+height = 1688
+note = "Summer shoot: open rosettes of many soft flat needles on short shoots, and upright egg-shaped green young cones with rounded overlapping scales, plus old brown cones."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 23.0
+max = 40.0
+source = "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+quote = "in optimum conditions trees can tower to 30–40 m [Also https://pubs.ext.vt.edu/3010/3010-1481/3010-1481.html: \"Height: About 75 feet\"] [Note: min is 75 ft converted from Virginia Tech (planted trees), max from Trees and Shrubs Online; its botanical description gives 30–55 m]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 9.1
+source = "https://pubs.ext.vt.edu/3010/3010-1481/3010-1481.html"
+quote = "Spread: About 25 feet [Also https://plants.ces.ncsu.edu/plants/larix-decidua/: \"it can reach a height of 100 feet or more and a spread of 30 feet\"] (converted from feet)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+quote = "Tree 30–55 m tall, 1–2(–2.7) m dbh, bole often slightly flared [Also https://www.conifers.org/pi/Larix_decidua.php: \"Deciduous tree to 30(-52) m tall and 100(-270) cm dbh\"] [Note: these are large mature trees]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.023
+max = 0.035
+source = "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+quote = "these leaves narrowly linear, 2.3–3.5(–4) cm long, 0.5–1 mm wide"
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.0005
+max = 0.001
+source = "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+quote = "these leaves narrowly linear, 2.3–3.5(–4) cm long, 0.5–1 mm wide"
+
+[[trait]]
+name = "needles_per_spur"
+unit = "count"
+min = 30
+max = 40
+source = "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+quote = "leaves on short shoots borne in pseudowhorls of 30–40"
+
+[[trait]]
+name = "short_shoot_length"
+unit = "m"
+min = 0.003
+max = 0.01
+source = "https://www.conifers.org/pi/Larix_decidua.php"
+quote = "the stubby short shoots cylindrical and 3-10 mm long"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.025
+max = 0.045
+source = "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+quote = "Seed cones ovoid to ovoid-oblong, apex obtuse, 2.5–4.5 cm long, 1.5–3 cm wide at maturity"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://www.treesandshrubsonline.org/articles/larix/larix-decidua/"
+quote = "Seed cones ovoid to ovoid-oblong, apex obtuse, 2.5–4.5 cm long, 1.5–3 cm wide at maturity"

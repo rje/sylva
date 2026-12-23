@@ -1,0 +1,110 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Hexaclada"
+name = "Crystal tree"
+biome = "fantasy"
+layer = "canopy"
+tree = true
+habitat = "Dry salt flats and old lake beds with mineral water a few metres down. Open groves, each tree standing in a ring of its own shards."
+spacing_m = [6.0, 14.0]
+
+[look]
+habit = "A small tree drawn with a ruler. Trunk, limbs and twigs are straight six-sided rods, and every change of direction is a sharp 60 degree corner; there is no curve anywhere. Instead of leaves, thin clear six-sided plates lie level at the twig ends, in 4 to 7 loose storeys with open air between, so the crown looks like stacked panes. Outline: a wide hexagon seen from above, a flat-topped stepped block from the side. Young: one rod with three plates. Old: lower storeys gone, corners thickened with white crust, a ring of broken plates on the ground as wide as the crown."
+branching = "Rods run straight for 0.3 to 1.2 m, then split in two or three at 60 degrees; branches point in only six compass directions, the same six for the whole tree. Steep and level pieces alternate, so limbs climb like stairs. Thickness drops by about a third at each fork and does not taper in between."
+bark = "Slate blue-grey (0.09, 0.11, 0.14), matt, in flat faces with crisp edges, each face crossed by fine level growth lines 0.01 to 0.03 m apart. Corners of old rods carry a rough white mineral crust (0.75, 0.74, 0.70). Saplings are smooth and darker (0.04, 0.05, 0.07)."
+leaves = "Plates of clear mineral, regular hexagons 0.12 to 0.35 m across and 0.008 to 0.025 m thick, edges cut at a slant. Clear with a weak tea-brown tint (absorption leaves 0.90, 0.80, 0.62 after 0.1 m), index of refraction 1.52, mirror-smooth top, faint feather-shaped flaws inside near the middle. Each sits flat on the end of a twig, overlapping its neighbours by up to a third. Under each plate is a thin olive film (0.10, 0.13, 0.03), the only living green, seen through the plate as a soft blot that stops short of the edge. Old plates are milky white and cracked."
+flowers_fruit = "In June one upright white needle crystal, 0.05 m long, in the centre of each top plate; it breaks off in autumn and is the seed."
+seasons = "Evergreen in form. Plates grow in the dry months, May to September, and are clearest then. Winter rain etches them: from December to March they are frosted and grey-white, and thin ones drop. After rain in spring the tree is clear again. Over a day: long bright flecks and weak rainbow edges at morning and evening, almost nothing at noon but a glitter on top."
+logic = "It drinks mineral water and has to get rid of the mineral. The water evaporates at the twig tips and leaves a plate behind. The plate turns out useful: it shades the green film from heat, spreads the low sun evenly over it and lets it work in a place that burns ordinary leaves. The six directions are those of the crystal in its rods. When a plate goes milky it is dropped and a new one starts."
+glow = "No part makes light. The effect is sunlight bent and mirrored by the plates: small sharp highlights, and pale flecks with coloured edges on the ground. At night it is a dark, angular outline with moonlight on level faces."
+wind = "The rods do not bend. The whole tree trembles stiffly, less than 0.01 m at the top, and the plates tick against each other; what moves are the glints. In a gale single plates break and fall flat."
+scale = "Three to four times the height of a 1.8 m person, who can reach the lowest storey; a plate is between a saucer and a dinner tray."
+recognise = [
+    "Everything is straight: rods with sharp corners, no curved line in the whole tree.",
+    "All forks are 60 degrees and all branches point in the same six directions.",
+    "Clear, faintly tea-coloured hexagonal plates lie level in separate storeys in place of leaves.",
+    "Dark slate-coloured six-sided wood with white crust at the corners.",
+    "A ring of broken clear plates lies on the ground beneath.",
+]
+confused_with = "An ordinary tree in ice keeps curved branches. A cluster of quartz points has no trunk and its crystals stand up as spikes, not level plates. The glass thornbush is a knee-to-waist-high ball of needles."
+
+[build]
+closest = "none"
+parts = ["trunk", "pad", "fruit"]
+hard = "Straight six-sided rods locked to six directions: all Sylva solvers make round, curving wood. Clear plates need a refracting or at least a see-through material, and many overlapping layers of it are slow in a game; plan an opaque or dithered far version. Fallen plates on the ground."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 8.0
+source = "brief"
+quote = "Small enough to look into the storeys from below and to stay believable for brittle material."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 5.0
+max = 8.5
+source = "brief"
+quote = "About as wide as tall, to give the blocky outline."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 0.45
+source = "brief"
+quote = "Across the flats of the lowest rod. Slim but stony."
+
+[[trait]]
+name = "rod_length"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "brief"
+quote = "Straight run between two corners, long enough that straightness is seen."
+
+[[trait]]
+name = "fork_angle"
+unit = "deg"
+min = 58.0
+max = 62.0
+source = "brief"
+quote = "Set by the crystal: 60 degrees with almost no scatter. Loose angles would ruin the look."
+
+[[trait]]
+name = "plate_width"
+unit = "m"
+min = 0.12
+max = 0.35
+source = "brief"
+quote = "Corner to corner. Large panes, so the hexagon shows at 15 m."
+
+[[trait]]
+name = "plate_thickness"
+unit = "m"
+min = 0.008
+max = 0.025
+source = "brief"
+quote = "Thick enough for a visible slanted edge."
+
+[[trait]]
+name = "storey_count"
+unit = "count"
+min = 4
+max = 7
+source = "brief"
+quote = "Fewer looks like a table, more merges into a solid crown."
+
+[[trait]]
+name = "storey_spacing"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "brief"
+quote = "Clear air between storeys, several times the plate thickness."

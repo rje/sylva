@@ -1,0 +1,156 @@
+species = "Rubus fruticosus"
+genus = "Rubus"
+name = "Bramble (blackberry)"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Woodland edges and gaps, hedges, scrub and waste ground; grows almost anywhere, especially on acid soils."
+spacing_m = [1.0, 4.0]
+
+[look]
+habit = "A sprawling, tangled mound wider than it is tall, built of long whip-like canes that rise, arch over and come down to the ground, where the tips root and start new arcs. In the open it forms a dense dome or bank that drapes over fences and other plants; in woodland shade it is lower and looser, with trailing canes and scattered leaves. Old dead brown canes stay inside the clump under the new ones."
+branching = "Canes start at ground level, grow long and unbranched in the first year (arching or trailing), and in the second year put out short side shoots that carry the flowers, then die. Canes are angled or ridged in section, not round, green to purple-red, armed along the ridges with hooked or slanting prickles. Leaves alternate along the cane."
+bark = "none: woody canes with smooth skin, green turning purplish or red-brown where the sun hits, grey-brown when dead; prickles along the edges."
+leaves = "Palmately compound: leaflets all from one point at the end of a prickly stalk, five on first-year canes and mostly three on flowering shoots. Each leaflet is short-stalked, oval to obovate, pointed, with a sharply and doubly toothed edge and sunken side veins that make the surface pleated. Dark green and dull above, paler and often whitish-felted below; prickles on stalks and midribs. The end leaflet is largest and the two lowest smallest."
+flowers_fruit = "Loose pointed clusters at the ends of side shoots. Flowers have five crinkled, separate white or pale pink petals, a brush of many stamens around a yellow-green centre, and five grey-green sepals. Fruit is the blackberry: a cluster of glossy round drupelets on a white core, green then red then black; all three colours often together in one cluster."
+seasons = "Semi-evergreen: many dark leaves, some bronze, red or yellow-blotched, stay through winter; new leaves April; flowers June to August; fruit ripens July to October; new canes grow all summer."
+recognise = ["Long arching prickly canes looping back to the ground", "Leaves of three or five toothed leaflets spreading from one point", "White or pink five-petalled flowers with a brush of stamens", "Blackberries ripening green, red and black side by side", "A dense impenetrable mound with brown dead canes inside"]
+confused_with = "Dog rose (pinnate leaves with leaflets in a row along a stalk, hips) and raspberry (upright canes, pinnate leaves, red hollow fruit)."
+
+[build]
+closest = "wisteria_vine"
+parts = ["stem", "leaflet", "flower", "fruit", "spine"]
+hard = "Canes must arch, rest on the ground and on each other and root at the tips, filling a volume without looking like a vine on a support or a shrub with a trunk; thousands of compound leaves must be cheap. The name covers hundreds of microspecies, so sizes vary widely. Cane diameter and prickle length were not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/327012425"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/592363914/large.jpg"
+license = "CC BY 4.0"
+author = "Vladimír Fuka"
+sha256 = "04c51fb2e35d1e167c7f16c89572708718624bd9b6588d24d18fd301cbc77f79"
+width = 1024
+height = 768
+note = "A clump beside mown grass: a low bank of overlapping arcs whose tips reach down to the ground, dark grey-green leaves with a few yellow ones, dead brown stems above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/307821956"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/555276840/large.jpg"
+license = "CC BY 4.0"
+author = "Vladimír Fuka"
+sha256 = "1ae32d76c3b4ad8cea7f79ab76d8634a918a548d4990630fc169628379c0bbac"
+width = 768
+height = 1024
+note = "A thicket at a path edge: an even, open-textured mound of leaves thick right down to the ground, with single canes and low shoots straying out at the foot."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/235961147"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/419717853/large.jpeg"
+license = "CC BY 4.0"
+author = "Vladimír Fuka"
+sha256 = "bbeb806b812a18b87fce593b9b8a718625c0f7a1713f32d0fcf3a7e1692a8b48"
+width = 768
+height = 1024
+note = "One first-year cane: a straight-running purple angled stem with slanting prickles and alternate leaves of five leaflets spaced along it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/87276332"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/143864692/large.jpeg"
+license = "CC BY 4.0"
+author = "Olivier Argagnon"
+sha256 = "7fdf4e1d63474edaad6e87322884ba0ccc50114d81a9abcaa13815cf2605bfb2"
+width = 1024
+height = 683
+note = "Upper side of leaves in sun: leaflets from one point, broad oval with drawn-out tips, coarse double teeth and pleated side veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/236488193"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/420733266/large.jpeg"
+license = "CC BY 4.0"
+author = "Vladimír Fuka"
+sha256 = "8996ebe3d4d6d85d1f00d081cd0e5316029adf856d87fe1df0e58677362fee3e"
+width = 768
+height = 1024
+note = "A flowering side shoot after petal fall with small green fruits in a loose cluster, long purple prickly canes crossing behind it."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/307821956"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/555276880/large.jpg"
+license = "CC BY 4.0"
+author = "Vladimír Fuka"
+sha256 = "92dd8400ea11a03f03e5cd62823aa08f528545214a4cb608b5d4880f3bdcc9a8"
+width = 1024
+height = 768
+note = "Late summer: green and red unripe fruits in one cluster, leaves with rusty spots, thick purple canes running under them."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Rubus_fruticosus_flower_in_Maastricht.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Rubus_fruticosus_flower_in_Maastricht.jpg/1280px-Rubus_fruticosus_flower_in_Maastricht.jpg"
+license = "CC0"
+author = "MargaretAndArmand"
+sha256 = "6d3f574089266e03fc2540aebf74174dd4f53a94919b4ea54fdd19f5157d693c"
+width = 1280
+height = 853
+note = "One flower: five crinkled rounded petals, white flushed pink, well separated, with a dense ring of long stamens tipped brown."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 3.0
+source = "https://weeds.org.au/profiles/blackberry-european/"
+quote = "\"long lived, sprawling, mound-forming, fast growing shrub to 2-3 metres tall\" [Also https://woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bramble/: \"can grow up to two metres or more high\"] [Note: open-grown clumps; shaded woodland bramble is often much lower]"
+
+[[trait]]
+name = "cane_length"
+unit = "m"
+min = 3.0
+max = 7.0
+source = "https://weeds.org.au/profiles/blackberry-european/"
+quote = "\"First year primo-canes (vegetative only stems) are arched to trailing, erect or semi-erect up to 7 metres long.\" (max) [Min from https://en.wikipedia.org/wiki/Blackberry: \"a full length of about 3–6 metres\"]"
+
+[[trait]]
+name = "terminal_leaflet_length"
+unit = "m"
+min = 0.03
+max = 0.16
+source = "https://nzflora.info/factsheet/Taxon/Rubus-fruticosus.html"
+quote = "terminal leaflets usually obovate or ovate, sometimes elliptic, oblong, orbicular or deltoid, 30–160 × 15–110–(150) mm (converted from mm)"
+
+[[trait]]
+name = "terminal_leaflet_width"
+unit = "m"
+min = 0.015
+max = 0.11
+source = "https://nzflora.info/factsheet/Taxon/Rubus-fruticosus.html"
+quote = "30–160 × 15–110–(150) mm (converted from mm)"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 3
+max = 5
+source = "https://woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bramble/"
+quote = "Each leaf is divided into three or five serrated, short-stalked, oval leaflets."
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bramble/"
+quote = "\"They are 2–3cm in diameter with five petals and many stamens.\" [Note: the New Zealand flora gives 15–60 mm for the whole aggregate]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/bramble/"
+quote = "the fruit, known as a blackberry, is 1–2cm in length (converted from cm)"

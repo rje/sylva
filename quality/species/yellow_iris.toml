@@ -1,0 +1,137 @@
+species = "Iris pseudacorus"
+genus = "Iris"
+name = "Yellow iris"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Pond and river margins, marshes, wet meadows and ditches, in wet soil or shallow water."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "A dense clump of upright flat sword leaves in fans from thick creeping rhizomes; old colonies make broad thickets. Leaves mostly straight, the taller ones bending over near the tip. Flower stems rise among them to about leaf height or above."
+branching = "Leaves in flat two-ranked fans, each folded and clasping the next at the base. Flower stem round or slightly flattened, usually branched, with a few shorter leaves and green spathes."
+bark = "none"
+leaves = "Sword-shaped, 0.5 to 0.9 m long and 1 to 3 cm wide, pale to grey green, stiff, with a clear raised midrib, parallel veins, smooth edge and pointed tip; both sides alike."
+flowers_fruit = "Bright yellow flowers 7 to 10 cm across, 4 to 12 per stem, opening a few at a time. Three large drooping outer falls, broadly oval on a narrow claw, with brown-purple veins round a deeper yellow patch, no beard; three small narrow upright inner petals; three yellow petal-like style arms arching over the falls. Then hanging green three-sided capsules 4 to 8 cm that split brown to show rows of flat brown seeds."
+seasons = "March-April: leaf fans emerge. May-June: flowers. July-September: green then brown capsules. Autumn: leaves yellow and collapse; winter brown litter."
+recognise = ["Yellow iris flower with three hanging falls and small upright inner petals", "Flat sword leaves in fans with a raised midrib", "Clumps standing at the water's edge", "Fat hanging green seed pods in late summer"]
+confused_with = "Cattail or sweet flag when not in flower: cattail leaves are much longer and spongy without a midrib. Other irises are blue or purple or have bearded falls."
+
+[build]
+closest = "none"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "The iris flower's three-part architecture with style arms and veined falls; flat leaves in two-ranked fans (not a radial tuft). Falls length and clump width not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/141059899"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/241558996/large.jpeg"
+license = "CC BY 4.0"
+author = "Анна Рыбакова"
+sha256 = "a5c54dbaa03630826ff16ca158ea6000f998be210c8187e0a9eff2d6146676fe"
+width = 768
+height = 1024
+note = "A lone clump on a sandy shore: a compact rounded-topped mass of upright leaves, roughly as wide as tall, with yellow flowers at leaf height."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/72664072"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/118512810/large.jpeg"
+license = "CC BY 4.0"
+author = "Rob John"
+sha256 = "28d8d54563798d5e3973b462136f64ade1e0e1fe2f2c92b7b018337d1e446958"
+width = 768
+height = 1024
+note = "A clump standing in shallow water: stiff sword leaves fan outward from the base, outer ones bent into the water, flowers on stems among the upper leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/116527459"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/196706344/large.jpeg"
+license = "CC0"
+author = "Liubov Ilminska"
+sha256 = "ac08db2c719e9951a18117eb494cb9d91b1246f6127a7f27f44a78bbaedb4829"
+width = 1024
+height = 683
+note = "Flattened leaves close up: broad blue-green straps about 2 to 3 cm wide with a raised midrib and fine parallel veins, pointed; a flower stem lies across them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/164186914"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/284056692/large.jpeg"
+license = "CC BY 4.0"
+author = "Kailey Alderfer"
+sha256 = "61c6e2b92b63aaa6197077f94c875c4128ff1c693b35794deeeefeb0b37c2be7"
+width = 771
+height = 1024
+note = "One flower: broad hanging oval falls with fine brown veins round a darker patch, small upright inner parts and yellow petal-like style arms, no beard."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/121977853"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/206467206/large.jpeg"
+license = "CC0"
+author = "Daryl Nolan"
+sha256 = "095a0419e87d250f0a6333a7aaa8a00f62f8837f3d21ebe76e0929925056c173"
+width = 1024
+height = 1024
+note = "May-June colony: a waist-high sheet of grey-green leaves dotted with many yellow flowers held just at or slightly above the leaf tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/395967188"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/726087914/large.jpg"
+license = "CC BY 4.0"
+author = "Anders Hastings"
+sha256 = "d42c549ec095d45f01a8ed8cd769c61d5497e4a087db396bf59a444819cb6287"
+width = 1024
+height = 684
+note = "After flowering: a stem tip with a cluster of plump green blunt-angled capsules on short stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Iris_pseudacorus"
+quote = "This herbaceous flowering perennial plant grows to 100–150 cm (39–59 in), or a rare 2 m (6 ft 7 in) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 0.9
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38090"
+quote = "basal leaves 50-90cm x 10-30mm."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38090"
+quote = "basal leaves 50-90cm x 10-30mm."
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.07
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Iris_pseudacorus"
+quote = "The flowers are bright yellow, 7–10 cm (2.8–3.9 in) across, with the typical iris form. [Also https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38090: \"8-10cm across\"]"
+
+[[trait]]
+name = "flowers_per_stem"
+unit = "count"
+min = 4
+max = 12
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38090"
+quote = "flowers 4-12, erect, 8-10cm across, bright yellow."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=38090"
+quote = "Capsule 4-8cm, cylindrical, with a short beak; seeds dull brown, smooth."

@@ -1,0 +1,148 @@
+species = "Epipremnum aureum"
+genus = "Epipremnum"
+name = "Golden pothos"
+biome = "tropical"
+layer = "canopy"
+tree = false
+habitat = "Climbs tree trunks, walls and rocks and carpets the ground in warm humid forests and gardens; native to the Society Islands, widely naturalised."
+spacing_m = [2.0, 8.0]
+
+[look]
+habit = "Two forms. Juvenile (on the ground, hanging or potted): thin trailing stems with small heart-shaped leaves spaced along them. Adult (climbing a tree): stems clamp to the bark and leaves get many times larger and split, making a thick shaggy column round the trunk, leaves held out flat and overlapping like tiles, up to 12 to 20 m."
+branching = "Single green stems rooting at the nodes, little branched; aerial roots brown, gripping the support. Leaves alternate, one per node, on grooved stalks that sheath the stem; adult stalks leave the stem upward then bend so the blade faces out and tips down. Trailing shoots hang loosely and root where they reach soil."
+bark = "Stems green, striped or marbled yellow or white when young; old stems thick, smooth, tan-grey with ring scars at the nodes and twining over each other."
+leaves = "Juvenile: 8 to 15 cm, heart-shaped to egg-shaped, entire, pointed, glossy, leathery, irregularly splashed and streaked yellow to cream on medium to dark green, paler below. Adult: 0.7 to 1 m, broad oval-oblong with a heart base, irregularly pinnately cut into broad lobes, often with holes near the midrib; thick midrib and many parallel side veins; variegation usually patchier or mostly green."
+flowers_fruit = "Practically never flowers; model none."
+seasons = "Evergreen. Odd old leaves turn solid yellow before dropping."
+recognise = ["glossy heart leaves irregularly streaked golden yellow", "leaf size jumping from hand-sized on the ground to huge and split up a tree", "stems stuck flat to the trunk with aerial roots", "leaves layered flat round a trunk in a column"]
+confused_with = "Heartleaf philodendron (thin matte plain heart leaves, round stalks without the groove); Monstera deliciosa (dark unvariegated leaves with oval holes); Epipremnum pinnatum (no yellow splashes)."
+
+[build]
+closest = "english_ivy"
+parts = ["stem", "leaf", "root"]
+hard = "Leaf size and shape change with height on the same plant (entire and small low down, huge and cut up high). Variegation must differ from leaf to leaf. No published stem diameter range (one unsourced maximum of 4 cm) or internode length found, so neither is a trait. The adult leaf lengths come from garden pages, not a flora."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum%E2%80%94_growing_up_a_tree_at_the_Society_of_the_Four_Arts,_Palm_Beach,_Florida_USA.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Epipremnum_aureum%E2%80%94_growing_up_a_tree_at_the_Society_of_the_Four_Arts%2C_Palm_Beach%2C_Florida_USA.jpg/1280px-Epipremnum_aureum%E2%80%94_growing_up_a_tree_at_the_Society_of_the_Four_Arts%2C_Palm_Beach%2C_Florida_USA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "KATHERINE WAGNER-REISS"
+sha256 = "f09639ba6013fef5c114e25a32d12e7777b8eebf3df5417de1558734fe06f87f"
+width = 1280
+height = 1707
+note = "Column of leaves round a garden tree: broad, mostly entire blades, some with one or two splits, overlapping tips-down, a mix of plain green and yellow-splashed."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum_kz06.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Epipremnum_aureum_kz06.jpg/1280px-Epipremnum_aureum_kz06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "9a8628bac82a2b36f911e6b64792677f66b447faeea64e7ff29a21e6704e9d6f"
+width = 1280
+height = 1924
+note = "Adult plants to the top of tall trunks: large horizontal cut-lobed leaves in tiers, dark glossy green, a few solid yellow old ones."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum_kz03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Epipremnum_aureum_kz03.jpg/1280px-Epipremnum_aureum_kz03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "1925b589cffc05f8a062f32512a6db295b65820f0394f36526e8a86273a8fb94"
+width = 1280
+height = 1707
+note = "Adult column with the thick braided stems visible up the trunk and big split leaves with yellow patches held out on stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum_(Golden_Pothos).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Epipremnum_aureum_%28Golden_Pothos%29.jpg/1280px-Epipremnum_aureum_%28Golden_Pothos%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Slyronit"
+sha256 = "c879fdcbd4378d9f8ca02903fb10d5cf2f48b3be68fd2817be4212714ff3634a"
+width = 1280
+height = 1577
+note = "Potted juvenile: small pointed heart leaves on thin trailing green stems, cream marbling, blades folded a little along the midrib."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum_31082012.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Epipremnum_aureum_31082012.jpg/1280px-Epipremnum_aureum_31082012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Joydeep"
+sha256 = "28b8528de78618ba69c3cbc5c31689f4ade118dbe3549a234557cd480813f4ef"
+width = 1280
+height = 850
+note = "Juvenile to mid-size leaves on a trunk: broad glossy heart shapes, midrib off centre, streaks of yellow and pale green running parallel to the side veins."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/153181283"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/264533199/large.jpeg"
+license = "CC BY 4.0"
+author = "Ricard Busquets Reverte"
+sha256 = "557449b87a2009e95adf989433a326689934794142aa98e6d1844ec743bc17e1"
+width = 1024
+height = 683
+note = "Climbing stem seen close: alternate grooved stalks with a kink below the blade, stem held to the trunk, large lopsided blades cut into a few deep lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Epipremnum_aureum_kz01.jpg/1280px-Epipremnum_aureum_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "7de7ccffbe00a5ade5dddd9d888ad01cd6c8a7b9ddacea72db5d3e94b59d2292"
+width = 1280
+height = 1707
+note = "Stems on a rock wall: smooth tan-green jointed stems wandering and crossing, brown roots, leaves turned up toward the light."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 20.0
+source = "https://en.wikipedia.org/wiki/Epipremnum_aureum"
+quote = "Epipremnum aureum is an evergreen vine growing to 20 m (66 ft) tall [Note: min from https://www.nparks.gov.sg/florafaunaweb/flora/1/3/1390: \"stems that can grow up to 12 m long\"]"
+
+[[trait]]
+name = "adult_leaf_length"
+unit = "m"
+min = 0.7
+max = 1.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/3/1390"
+quote = "Large mature plants have much larger leaves to about 70 cm long with deep lobes. [Note: max from https://en.wikipedia.org/wiki/Epipremnum_aureum: \"up to 100 cm (39 in) long and 45 cm (18 in) broad\"]"
+
+[[trait]]
+name = "juvenile_leaf_length"
+unit = "m"
+min = 0.076
+max = 0.15
+source = "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+quote = "Leaf Length: 3-6 inches [converted]"
+
+[[trait]]
+name = "juvenile_leaf_width"
+unit = "m"
+min = 0.076
+max = 0.15
+source = "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+quote = "Leaf Width: 3-6 inches [converted]"
+
+[[trait]]
+name = "trailing_patch_height"
+unit = "m"
+min = 0.15
+max = 0.2
+source = "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+quote = "Height: 0 ft. 6 in. - 0 ft. 8 in. [converted; the plant growing without a support]"
+
+[[trait]]
+name = "trailing_spread_on_ground"
+unit = "m"
+min = 1.8
+max = 2.4
+source = "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/"
+quote = "It grows only 6 to 8 feet as a horizontal groundcover, but the trailing and climbing vines can grow as long as 40 feet. [converted]"

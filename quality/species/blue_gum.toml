@@ -1,0 +1,145 @@
+species = "Eucalyptus globulus"
+genus = "Eucalyptus"
+name = "Tasmanian blue gum"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Tall moist open forest in Tasmania and southern Victoria; very widely planted and naturalised in mild climates, in plantations, windbreaks and roadsides."
+spacing_m = [4.0, 15.0]
+
+[look]
+habit = "Very tall, straight single trunk, clear for much of its height in a stand, with a narrow, irregular, open crown of a few large branches and hanging foliage in separate clumps with gaps between them. Open-grown trees are broadly rounded or irregular with branches nearly to the ground. Saplings and regrowth look like another plant: a neat cone of square winged stems with big round-ish blue-white leaves."
+branching = "Strong straight leader; main limbs ascending then spreading, well spaced, the lower ones shed cleanly in forest. Fine twigs droop, so leaves hang vertically. Juvenile shoots square in section with wings, leaves in opposite pairs; regrowth of this form sprouts from the trunk and stumps."
+bark = "Smooth, mottled cream, grey, blue-grey and greenish, shed in long thin ribbons that hang in the crotches and litter the ground; a skirt of rough persistent grey-brown slabs at the base. Saplings smooth, greenish."
+leaves = "Two kinds. Juvenile: opposite, stalkless and often stem-clasping, ovate to oblong-lanceolate, 7 to 15 cm by 4 to 10 cm, silvery blue waxy. Adult: alternate, on a flattened yellowish stalk 1.5 to 4 cm, narrow sickle-shaped, 15 to 30 cm by 1.7 to 3 cm, long pointed, leathery, glossy dark green, the same both sides, hanging edge-on."
+flowers_fruit = "Buds single in the leaf axils, warty, blue-white, top-shaped with a flattened knobbed lid; flowers a fluff of white stamens about 4 to 5 cm across. Fruit a hard woody top-shaped to hemispherical capsule up to about 2 cm long and 3 cm wide, ribbed, with a thick disc and 4 or 5 valves."
+seasons = "Evergreen. Flowers in the cool season to spring; bark strips peel and hang mostly in summer."
+recognise = ["Long hanging sickle-shaped dark green leaves", "Silver-blue round opposite juvenile leaves on square stems low down and on regrowth", "Smooth pale mottled trunk with long hanging bark ribbons", "Large warty single buds and woody capsules", "Very tall straight trunk with open clumped crown"]
+confused_with = "Other tall gums such as Eucalyptus camaldulensis or viminalis, which have small clustered buds; blue gum has single large warty capsules and very large blue juvenile leaves."
+
+[build]
+closest = "silver_birch"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Leaves hang vertically and the crown is clumped and see-through; two leaf forms on one plant; loose bark ribbons need their own geometry. Flower and bud sizes are only partly sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/325581936"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/589506396/large.jpg"
+license = "CC BY 4.0"
+author = "Max Campbell"
+sha256 = "8eb41ece62fb8c7ec36c1e71e3e0634dcb2917b080b2639c1140a275d8b88149"
+width = 1024
+height = 1024
+note = "An open-grown tree: broad rounded crown of separate hanging clumps with many gaps, pale limbs visible inside, branching from low down."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/405218577"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/744269220/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "502627374e8e07158ca4f76511c423a8d12983bebfad28e7afc2c127704a5e18"
+width = 1024
+height = 768
+note = "Plantation trees: very slender straight pale trunks, bare for most of their height, with small narrow crowns at the top."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/30525680"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/47696646/large.jpg"
+license = "CC BY 4.0"
+author = "Yoav Daniel Bar-Ness"
+sha256 = "f84bf35776b1c170035056cce1fabb61e6c11f107521791cc3e225ca41a49544"
+width = 498
+height = 1024
+note = "Looking up a large trunk: smooth bark streaked tan, orange, grey and cream with long peeling strips, almost no taper over a great height and a small crown far above."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/334566860"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/607602193/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "06fcd2691f1f33d950eb841fb714bd5a43a574d213a9cdefdf6395b49a87afeb"
+width = 1024
+height = 768
+note = "Fallen adult leaves, long narrow and slightly curved, dark grey-green, with open white flowers of dense stamens and top-shaped buds."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/420963063"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/776079623/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "13a2a7f353dbca69ae5384d08598d5a2f317e91858b1bc76a99d60a1d5437f66"
+width = 1024
+height = 768
+note = "Upper crowns: thin pale ascending limbs and drooping foliage gathered in tufts at the branch ends."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/197578338"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/348028899/large.jpeg"
+license = "CC0"
+author = "insiderelic"
+sha256 = "c53746428e754137f81704bf66b806e75093b1deb9150055a10c1e0342a06d25"
+width = 576
+height = 1024
+note = "Single warty, ribbed, hard capsules sitting stalkless in the leaf axils on a reddish shoot."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 30.0
+max = 55.0
+source = "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Eucalyptus_globulus_ssp._globulus.PDF"
+quote = "40-55 (max. 60) m tall, with straight, massive trunk 0.6-2 m in diameter [Also https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17857: \"Height 15-45m\"; min lowered to 30 m for grown planted trees]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 2.0
+source = "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Eucalyptus_globulus_ssp._globulus.PDF"
+quote = "with straight, massive trunk 0.6-2 m in diameter"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 10.0
+max = 20.0
+source = "https://plantselector.botanicgardens.sa.gov.au/Plants/Details/17857"
+quote = "Spread 10-20m"
+
+[[trait]]
+name = "adult_leaf_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/1dfdd922-7fa3-4fc4-bb6e-96cfa112337a"
+quote = "adult leaves petiolate, alternate, falcate or lanceolate, 15–30 cm long, 1.7–3 cm wide"
+
+[[trait]]
+name = "adult_leaf_width"
+unit = "m"
+min = 0.017
+max = 0.03
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/1dfdd922-7fa3-4fc4-bb6e-96cfa112337a"
+quote = "adult leaves petiolate, alternate, falcate or lanceolate, 15–30 cm long, 1.7–3 cm wide"
+
+[[trait]]
+name = "juvenile_leaf_length"
+unit = "m"
+min = 0.075
+max = 0.15
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/1dfdd922-7fa3-4fc4-bb6e-96cfa112337a"
+quote = "Juvenile leaves sessile, opposite for many pairs on conspicuously winged stems, elliptic to ovate, to 15 cm long, 10.5 cm wide, glaucous [Also https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Eucalyptus_globulus.pdf: \"3–6 inches (7.5–15 cm) long and 11⁄2–31⁄2 inches (4–9 cm) wide\"; min from Hawaii]"
+
+[[trait]]
+name = "juvenile_leaf_width"
+unit = "m"
+min = 0.04
+max = 0.105
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Eucalyptus_globulus.pdf"
+quote = "3–6 inches (7.5–15 cm) long and 11⁄2–31⁄2 inches (4–9 cm) wide [max width 10.5 cm from VicFlora]"

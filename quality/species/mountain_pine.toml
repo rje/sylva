@@ -1,0 +1,134 @@
+species = "Pinus mugo"
+genus = "Pinus"
+name = "mountain pine"
+biome = "boreal"
+layer = "shrub"
+tree = false
+habitat = "High mountains of Central and southern Europe, about 1600 to 2200 m, above or at the tree line, on scree, rock and avalanche tracks, forming dense thickets."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "A low, wide, many-stemmed evergreen shrub, wider than tall: several trunks lie along the ground from one centre and turn up at the ends, making a dense rounded mound or an impenetrable thicket. Young plants are compact bushes; old ones have long prostrate bases up to 10 m and bare crooked stems inside. Rarely a small tree."
+branching = "Long curved limbs, base flat on the ground, ends ascending to erect, so the outline is many upturned brush-like shoot tips at about one height. Shoots stout, grey-black to deep red-brown, grooved, ridged by old scale-leaf bases; one whorl a year. Buds red-brown, resinous, 6 to 9 mm; pale upright 'candles' in spring."
+bark = "Thin, ash grey-brown to blackish grey; on old stems splits into angular scaly plates. Not orange at any height."
+leaves = "Needles in pairs (rarely three), 2.5 to 7 cm long, about 1 to 2 mm wide, stiff, straight or slightly twisted, blunt, finely toothed, bright to dark green often greyish, grey basal sheath 1 to 1.8 cm. Kept 4 to 9 years, so shoots are densely clothed far back from the tip, curving toward it."
+flowers_fruit = "May-July: yellow or red pollen cones about 1 cm. Seed cones purple, ripening matte dark brown in autumn, 1 to 3 per shoot, almost stalkless, symmetrical egg-shaped, 2 to 5.5 cm long, 1.5 to 3 cm wide, opening to 2.5 to 4.5 cm; thin flat scale tips, central boss ringed darker."
+seasons = "Evergreen. May-June: upright pale new shoots and pollen. Autumn: cones brown. Winter: pressed down by snow, springing back."
+recognise = ["Low wide thicket of stems lying along the ground and curving up", "Two short stiff needles per bundle, dense on the shoot", "Small stalkless dark brown symmetrical cones", "Upright candle shoots at about one height over the mound"]
+confused_with = "Young or stunted Scots pine (single trunk, orange upper bark, blue-grey twisted needles, stalked cones) and Swiss stone pine (upright tree, five needles per bundle)."
+
+[build]
+closest = "scots_pine"
+parts = ["stem", "needle", "cone"]
+hard = "Many prostrate, self-supporting curved stems from one root crown with no leader is unlike any tree recipe; stems must follow the ground and slope. Dense long-lived needles make it opaque outside, bare inside. No stem diameter found in any source."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_mugo_kz10.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Pinus_mugo_kz10.jpg/1280px-Pinus_mugo_kz10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "eb262c8e7c8db6cbc145522adb3966a146bd815e27285a7c444d18082990fae7"
+width = 1280
+height = 853
+note = "Shrubs on an alpine slope: dense mounds wider than tall, many crooked grey stems showing at the base, upright shoot tips with pale candles all over the top."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2018-08-29_(156)_Pinus_mugo_subsp._mugo_at_Rax,_Austria.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/2018-08-29_%28156%29_Pinus_mugo_subsp._mugo_at_Rax%2C_Austria.jpg/1280px-2018-08-29_%28156%29_Pinus_mugo_subsp._mugo_at_Rax%2C_Austria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "GT1976"
+sha256 = "aa58a373f3b08785baebafa2901663ec17c8c6cfb513323056ca55336e428c02"
+width = 1280
+height = 960
+note = "Closed thicket on a slope: a continuous waist- to head-high carpet of upturned bottle-brush shoots with small dark cones, bare stems at the edge lying on the ground."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_mugo_bark_(04).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pinus_mugo_bark_%2804%29.jpg/1280px-Pinus_mugo_bark_%2804%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Daniel Mietchen"
+sha256 = "ef88f4d7778f51948bf3a80b8c89834b0210e9c9275786caa0418db7c32fb585"
+width = 1280
+height = 960
+note = "Inside a bush: thick grey stems bent and lying nearly horizontal, then side shoots turning upward; needles clothe the shoots far back."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_mugo_bark_(06).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Pinus_mugo_bark_%2806%29.jpg/1280px-Pinus_mugo_bark_%2806%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Vicente Lopes"
+sha256 = "59b6e687e88f0f7ae2e396a2bfe29b2d694d3998219c068b70ea417e364e3892"
+width = 1280
+height = 1707
+note = "Stems and limbs close up: thin, pale grey bark, rough with leaf-base bumps on young wood and slightly scaly on the older stems; some old needles yellow."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_mugo_cone_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pinus_mugo_cone_02.jpg/1280px-Pinus_mugo_cone_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.5"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "c1466c9c67f49e48481e8a7426540f01af51885df342d412f95717d5a15408b3"
+width = 1280
+height = 960
+note = "Paired stiff bright green needles around shoot tips, 2 to 4 stalkless purple-brown young cones with raised diamond scales, open old brown cones and pale new shoots."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://www.conifers.org/pi/Pinus_mugo.php"
+quote = "Shrub 1-3(-5) m tall, with one or more curved trunks"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 5.0
+source = "https://landscapeplants.oregonstate.edu/plants/pinus-mugo"
+quote = "low growing form of the species, wider than tall, less than 8 ft tall x 16 ft wide (2.5 x 5 m) [Also: \"var. pumilio - common form, dwarf, dense, spreading habit, but, in time, may reach 5 ft high and 10 ft wide (1.5 x 3 m).\"]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.025
+max = 0.07
+source = "https://www.conifers.org/pi/Pinus_mugo.php"
+quote = "Leaves in fascicles of two (rarely three around apical bud of strong shoots), bright to dark green, often with a greyish tinge, straight to slightly twisted, minutely serrulate, 23-75 mm long, 0.9-2.1 mm wide [Also https://landscapeplants.oregonstate.edu/plants/pinus-mugo: \"Needles in pairs, usually 2.5-5 cm long\"]"
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.0009
+max = 0.0021
+source = "https://www.conifers.org/pi/Pinus_mugo.php"
+quote = "23-75 mm long, 0.9-2.1 mm wide"
+
+[[trait]]
+name = "needles_per_bundle"
+unit = "count"
+min = 2
+max = 3
+source = "https://www.conifers.org/pi/Pinus_mugo.php"
+quote = "Leaves in fascicles of two (rarely three around apical bud of strong shoots)"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.018
+max = 0.055
+source = "https://www.conifers.org/pi/Pinus_mugo.php"
+quote = "sessile or nearly so, symmetrical, 18-55 mm long, 14-28 mm wide (closed), opening to 25-45 mm"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.014
+max = 0.028
+source = "https://www.conifers.org/pi/Pinus_mugo.php"
+quote = "sessile or nearly so, symmetrical, 18-55 mm long, 14-28 mm wide (closed), opening to 25-45 mm"

@@ -1,0 +1,153 @@
+species = "Pseudotsuga menziesii"
+genus = "Pseudotsuga"
+name = "Douglas fir"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Western North America, from wet coastal forest to mountain slopes, on well-drained moist soil; big even-aged stands after fire. This definition is the coast variety (var. menziesii)."
+spacing_m = [4.0, 10.0]
+
+[look]
+habit = "A very tall, straight, columnar trunk. Young trees are broad-based sharp cones, dense to the ground, lower branches drooping and upper ones rising, the leader sometimes nodding. Old forest trees have a huge bare lower trunk and a short, narrow, irregular crown in the upper third with a flattened or broken top; open-grown trees keep branches low."
+branching = "Single leader. Branches roughly whorl-like with extra ones between, horizontal in the middle, lower curving down, upper ascending. Branchlets slender, flexible, often hanging from the limbs; yellowish-green then grey twigs. Old trees sprout tufts of epicormic branches. Buds sharp, spindle-like, shiny red-brown, about 1 cm."
+bark = "Young: thin, smooth, grey with resin blisters. Grown to old: very thick (10 to 30 cm), corky, dark grey-brown to red-brown, broken by deep vertical furrows into broad irregular ridges."
+leaves = "Single soft flat needles 1.5 to 4 cm long, 1.2 to 1.5 mm wide, blunt or pointed (not prickly), narrowed to a tiny twisted stalk, spread all round the twig (more two-ranked in shade), dark or yellow-green above with a groove, two whitish bands beneath."
+flowers_fruit = "Spring: yellow-red pollen cones 1.5 to 2 cm, reddish young seed cones. Ripe cones hang down, 4 to 10 cm long, 2 to 4 cm wide open, light brown, with long three-pointed bracts sticking out between the rounded scales, straight and lying toward the tip. They fall whole, littering the ground."
+seasons = "Evergreen. April-May: soft bright-green new shoots. Late summer: cones ripen brown. Winter unchanged."
+recognise = ["Hanging cones with three-pointed bracts poking out between the scales", "Very thick deeply furrowed corky bark on a huge straight trunk", "Soft flat needles all round the twig", "Sharp shiny red-brown pointed buds", "Tall column with a short crown high up when old"]
+confused_with = "Norway spruce (sharp square needles on pegs, long cones without bracts) and true firs (upright cones, needle scars flat and round, blunt resinous buds)."
+
+[build]
+closest = "norway_spruce"
+parts = ["trunk", "needle", "cone"]
+hard = "Old-forest form (80 m column, short irregular crown) and young garden cone differ greatly; bark relief is deep. The bracted cone needs its own model. Trunk diameter sourced only for old-growth trees."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/418324769"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/770710909/large.jpg"
+license = "CC0"
+author = "Drew Meyer (drew_meyer)"
+sha256 = "6be1260f12669c29729dc456ec225820979b6415a9da22e11b3867a255d14913"
+width = 1024
+height = 771
+note = "Oregon forest edge: tall straight stems with narrow, sharply pointed crowns, edge trees green almost to the ground, inner stems bare far up."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/419319513"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/772742933/large.jpg"
+license = "CC0"
+author = "Andrew Jensen (jensentripetal)"
+sha256 = "fef98bbe30c9ba4e0c605b39c99d22d782eec69df5da7c18075a2548b64f4af2"
+width = 768
+height = 1024
+note = "Open-grown younger tree of the Rocky Mountain variety (Colorado, var. glauca, shorter and tighter than the coast tree): irregular pointed cone, gapped tiers of branches with upturned ends, short bare butt, cones near the tips."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/421015018"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/776191465/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Jan Kosiaty (jan_kosiaty)"
+sha256 = "2b0ce3b4dd4cd85ecc3e3598e4e980f964d421e657ff99c7227dd86e510a4ded"
+width = 768
+height = 1024
+note = "Very large old trunk (planted, Poland): thick dark corky bark, long deep furrows that fork and rejoin, broad pale-scaled ridges, butt widening to the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/416591593"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/767248856/large.jpg"
+license = "CC0"
+author = "nickbell"
+sha256 = "e70571829c9a02ae51467852944815f08cd3564a0199a4cbb8c376f7cf0ee58a"
+width = 768
+height = 1024
+note = "Mature coastal trunk (Vancouver Island): grey thick rugged ridges with red-brown deep furrows running mostly vertically, some lichen."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/419430250"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/772970683/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Rae (sandyrae)"
+sha256 = "87569eba6da5168234c37e9eead284dd21149e0b29bff58414cb9b84c63189d0"
+width = 1024
+height = 1024
+note = "Underside of a shade shoot: soft flat narrow needles spread in two ranks forward along a yellow-brown twig, two pale bands on each."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/417912940"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/769887544/large.jpg"
+license = "CC BY 4.0"
+author = "Michael Paluch (grimmeh)"
+sha256 = "1ea5fa726ce2a28e3231a5582403ec8f26414f16c63e99f6746f74df66040772"
+width = 768
+height = 1024
+note = "Hanging ripe cone among needles spread all round the drooping shoot: rounded thin scales and long three-pronged papery bracts sticking out and pointing toward the tip."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 24.0
+max = 61.0
+source = "https://landscapeplants.oregonstate.edu/plants/pseudotsuga-menziesii"
+quote = "Conifer, evergreen tree, 80-200 ft (24-61 m), crown of young trees conical, dense, become broad flat top with age [Also https://plants.ces.ncsu.edu/plants/pseudotsuga-menziesii/: \"grows 40 to 80 feet tall when cultivated but as tall as 300 feet in the wild\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.7
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/pseudotsuga-menziesii/"
+quote = "Width: 12 ft. 0 in. - 20 ft. 0 in. (converted from feet; cultivated trees 40 to 80 ft tall)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.5
+max = 1.8
+source = "https://ucanr.edu/sites/forestry/Ecology/Identification/Douglas-fir/"
+quote = "Trees 5 to 6 feet in diameter and 250 feet or more in height are common in old-growth stands. (converted from feet) [Note: old-growth only; younger trees are much thinner, no usual figure found]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.015
+max = 0.035
+source = "https://www.treesandshrubsonline.org/articles/pseudotsuga/pseudotsuga-menziesii/"
+quote = "(1.5–)2.5–3.5(–4) cm long, 1.2–1.5(–1.7) mm wide [Also https://www.conifers.org/pi/Pseudotsuga_menziesii.php: \"15-30(-40) × 1.2-1.5 mm\"]"
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.0012
+max = 0.0015
+source = "https://www.treesandshrubsonline.org/articles/pseudotsuga/pseudotsuga-menziesii/"
+quote = "(1.5–)2.5–3.5(–4) cm long, 1.2–1.5(–1.7) mm wide"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/pseudotsuga/pseudotsuga-menziesii/"
+quote = "Seed cones pendulous on 0.5–1 cm long peduncles, deciduous, ovoid-conical, obtuse or pointed at apex, 4–9(–10) cm long, 2–4 cm wide with opened scales"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://www.treesandshrubsonline.org/articles/pseudotsuga/pseudotsuga-menziesii/"
+quote = "4–9(–10) cm long, 2–4 cm wide with opened scales"
+
+[[trait]]
+name = "cone_bract_length"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://www.treesandshrubsonline.org/articles/pseudotsuga/pseudotsuga-menziesii/"
+quote = "Bracts ligulate, trilobate at apex, with cusp longer than lateral lobes, 2.5–3.5 cm long, exserted, not reflexed"

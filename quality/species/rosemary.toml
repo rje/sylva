@@ -1,0 +1,126 @@
+species = "Salvia rosmarinus"
+genus = "Salvia"
+name = "Rosemary"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Mediterranean dry scrub (maquis and garrigue), rocky slopes, open woodland, sea cliffs and fixed dunes in full sun; widely grown in gardens and hedges."
+spacing_m = [0.6, 1.5]
+
+[look]
+habit = "A dense, much-branched evergreen bush, usually about as wide as tall or a little narrower. Garden plants are mounded, with many stiff upright to leaning stems from a woody base, each tip a narrow bottle-brush of leaves. Wild plants are lower and more irregular. Old plants become leggy: a bare, twisted, woody base with foliage only on the outer shoots. Some forms are stiffly erect, others trail over walls."
+branching = "Many stems from low down, ascending to erect. Side shoots come in opposite pairs at narrow angles. Young shoots are slender, square in section, pale and downy, and clothed in leaves along their whole length; older wood is bare, brown and woody. Old flowering stretches stay leafy."
+bark = "Young shoots: pale grey-green, downy. Older stems: light tan-brown to grey-brown, roughened and finely cracked lengthwise."
+leaves = "Opposite pairs, each pair at right angles to the last, stalkless, closely set, with small clusters of extra leaves in the axils so the shoot looks whorled and crowded. Linear needle-like blade 1.5 to 4 cm long and 1.5 to 3.5 mm wide, blunt tip, edges rolled under, leathery. Upper side dark, rather glossy green, slightly wrinkled with a sunken midline; underside white felted, showing as a pale stripe between the rolled edges around a midrib."
+flowers_fruit = "Small clusters of two or three or a few more in the leaf axils along last year's shoots. Flower about 1 to 1.2 cm long, two-lipped: a hooded two-lobed upper lip, a large spoon-shaped spotted lower lip, and two long curved stamens sticking far out; pale violet-blue to blue, sometimes pink or white. Purplish-green downy bell-shaped calyx. Fruit: four tiny brown nutlets."
+seasons = "Evergreen. Flowers mainly late winter to spring (May in Britain), often again in autumn or sporadically all year in mild places. New pale green growth in spring; summer drought leaves it duller and greyer."
+recognise = ["Narrow needle-like leaves, dark green above and white beneath, edges rolled under", "Leaves in crowded opposite pairs all along upright shoots", "Small two-lipped pale blue flowers with two long curved stamens, in the leaf axils", "Dense woody aromatic bush with a bare brown base"]
+confused_with = "Lavender (greyer leaves on both sides, flowers in spikes on long bare stalks above the bush); a dwarf conifer or heather (rosemary's leaves are broader, paired, and white underneath, and the flowers are two-lipped)."
+
+[build]
+closest = "lavender"
+parts = ["stem", "leaf", "flower"]
+hard = "Thousands of tiny linear leaves with two colours, rolled edges and a white underside: flat cards lose the white flash and the thickness. The flowers sit among the leaves along the stems, not on separate spikes as in the lavender recipe, and the woody, twisted, bare base of an older bush needs real branching. Height varies a lot with cultivar and age; the range given spans wild and garden plants. No published stem diameter or description of old bark was found; the bark text comes from photos, not a source."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/69764708"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/113279319/large.jpeg"
+license = "CC BY 4.0"
+author = "Karim Haddad"
+sha256 = "e1d689373fa2baf061ae6e6c57d6e7649d5db029687275d888dba034c120755d"
+width = 768
+height = 1024
+note = "A garden-size upright bush in full flower: many near-vertical leafy stems from a low base, each a narrow spike-like brush crowded with pale violet flowers, open and see-through below."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Salvia_rosmarinus_kz10.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Salvia_rosmarinus_kz10.jpg/1280px-Salvia_rosmarinus_kz10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "eb2f3ae90f66a604010f21f1166f2b169e23dfc01a51b68d74202d9f36b15b41"
+width = 1280
+height = 960
+note = "A wild shrub on stony Portuguese scrub: low, wide, irregular mound, grey-green overall, flecked with pale flowers, bare twisted twigs showing in places."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/260284314"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/467401926/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "eabd4481897cf5ce1a538491bafa97f8c0462109df0e068f22126bfc268e8a69"
+width = 1024
+height = 768
+note = "Shoot tip in the hand: narrow blunt dark green needle-like leaves with a sunken midline and rolled edges, spreading in crowded opposite pairs and axil clusters; one flower with long curled stamens."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Salvia_rosmarinus_5Dsr_0084.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Salvia_rosmarinus_5Dsr_0084.jpg/1280px-Salvia_rosmarinus_5Dsr_0084.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "SAplants"
+sha256 = "4c68ca81cb3daa0eceb7e5ee80cdeef9e0c049cc24155c0ccd606c9914b30f51"
+width = 1280
+height = 1920
+note = "A single flowering shoot on black: tan woody stem below, green square stem above, opposite pairs of leaves showing white undersides, flower clusters in the axils all the way up and grey-downy calyces."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/106603616"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/179113899/large.png"
+license = "CC0"
+author = "Anna C"
+sha256 = "f0c2c9e9af9c9e958b507636c6a58dc39568408cf27f769290bb9809b7fbdadc"
+width = 1024
+height = 1024
+note = "Flowers close up: hooded two-lobed upper lip, two spreading side lobes, a large frilled lower lip spotted with violet, two long arching stamens with orange anthers, dark-tipped downy buds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.5
+source = "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/"
+quote = "Rosemary grows from 4 to 5 feet tall and 3 to 4 feet wide, depending on the cultivar. [Note: max is 5 ft; min is from https://www.cretanflora.com/rosmarinus_officinalis_text.html, wild plants \"Generally 50-100 cm.\"; https://www.treesandshrubsonline.org/articles/salvia/salvia-rosmarinus/ gives \"a bush 6 or 7 ft high and as much wide\"]"
+
+[[trait]]
+name = "width"
+unit = "m"
+min = 0.91
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/"
+quote = "Width: 3 ft. 0 in. - 4 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://www.cretanflora.com/rosmarinus_officinalis_text.html"
+quote = "15-40 × 1·2-3·5 mm, linear, coriaceous, with revolute margins (converted from mm; the key features repeat \"Leaves, 15-40 mm\") [Also https://www.treesandshrubsonline.org/articles/salvia/salvia-rosmarinus/: \"3⁄4 to 2 in. long, 1⁄16 to 1⁄8 in. wide\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0012
+max = 0.0035
+source = "https://www.cretanflora.com/rosmarinus_officinalis_text.html"
+quote = "15-40 × 1·2-3·5 mm, linear, coriaceous, with revolute margins"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.01
+max = 0.012
+source = "https://www.cretanflora.com/rosmarinus_officinalis_text.html"
+quote = "Corolla, 10-12 mm long, borne in small lateral clusters, pale blue (rarely pink or white)"
+
+[[trait]]
+name = "calyx_length"
+unit = "m"
+min = 0.003
+max = 0.005
+source = "https://www.cretanflora.com/rosmarinus_officinalis_text.html"
+quote = "Calyx, 3-5 mm, campanulate, 2-lipped"

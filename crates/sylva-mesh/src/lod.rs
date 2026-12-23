@@ -4,6 +4,7 @@
 use glam::{Mat4, Vec2, Vec3};
 use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
 use crate::light::{luma, solve_light, Sent, Stage, Tint};
+use crate::rays::Solid;
 use crate::raster::{BakeMaterial, MipTex};
 use crate::impostor::bake_impostor;
 use sylva_core::{GeneratedAsset, LodLevel, LodSet, MeshData, StyleProfile};
@@ -99,29 +100,28 @@ fn snap_vertices(m: &mut MeshData, step: f32) {
 }
 
 /// Build the full LOD chain, card atlas and impostor for an asset.
-pub fn build_lod_set(asset: &GeneratedAsset) -> LodSet {
-    build_lod_set_with_recipe(asset, None)
-}
-
-pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_core::SpeciesRecipe>) -> LodSet {
+pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::SpeciesRecipe>, sky: &crate::sky::Measured) -> LodSet {
     // Plants made of a few unique meshes decimate directly; instanced canopies become cards.
     let direct = asset.graph.organs.len() <= 64 || asset.prototypes.is_empty();
     let src = SourceTextures::new(asset);
     let bounds = crate::impostor::measure_bounds(asset);
-    let stage = Stage { center: bounds.center, radius: bounds.radius, crown: sylva_core::CrownField::measure(asset), all_body: is_all_body(asset) };
-    let shine = stage.plant(asset, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
+    let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset) };
+    let shine = stage.plant(asset, &sky.scene, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
     let (mut levels, mut atlas) = if direct {
-        (build_specialized_lod_chain(asset), None)
+        let mut levels = build_specialized_lod_chain(asset);
+        levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, false));
+        (levels, None)
     } else {
         let cards = crate::cards::card_budgets(asset);
         let boughs = if stage.all_body { crate::boughs::plan_rows(asset, cards) } else { crate::boughs::plan(asset, cards) };
         let mut atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs);
         let mut levels = build_card_lods(asset, recipe, &atlas, &boughs);
+        levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, true));
         match_light(asset, &src, &mut atlas, &stage, &shine, &mut levels);
         (levels, Some(atlas))
     };
     skin_far_levels(asset, &src, &stage, &shine, &mut levels, &mut atlas);
-    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine);
+    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, &sky.scene);
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
         None => (None, None, None, None, None),
@@ -218,7 +218,9 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
                     gb.draw(cards, None, Mat4::IDENTITY, Vec3::ONE, card);
                 }
             };
-            stage.stand_in(px, &draw, &stage.shadows(&draw))
+            let mut solid = vec![Solid::new(&[skin])];
+            solid.extend(cards.zip(on_skin.as_ref()).map(|(m, (_, card))| Solid::cut_out(m, card.albedo.unwrap(), CARD_ALPHA_CUTOFF)));
+            stage.measure(px, &draw, &|p, sun| solid.iter().any(|s| s.blocks(p.into(), sun.into())))
         };
         let cards = on_skin.as_ref().map(|c| &c.0[l]);
         let tint = Tint::solve(shine, &light(mesh, cards), &light(&Tint::upward(mesh), cards.map(Tint::upward).as_ref()), 1.0);
@@ -291,14 +293,14 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
             };
             gb.draw(cards, None, Mat4::IDENTITY, Vec3::ONE, &card);
         };
-        let shadows: Vec<_> = parts.iter().map(|p| stage.shadows(&|gb| draw(gb, p, None))).collect();
+        let solid: Vec<_> = parts.iter().map(|(wood, cards)| [Solid::new(&[wood]), Solid::cut_out(cards, &tex[0], CARD_ALPHA_CUTOFF)]).collect();
         let light = |flat: f32, parts: &[(MeshData, MeshData)]| -> Vec<Vec<Sent>> {
             let normal = MipTex::new(&flatten(&atlas.normal, flat));
             (0..parts.len())
                     .map(|li| {
                         // Normals and alpha change with the mip, so look at the size the level is drawn at.
                         let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(128.0, 1024.0) as usize;
-                        stage.stand_in(px, &|gb| draw(gb, &parts[li], Some(&normal)), &shadows[li])
+                        stage.measure(px, &|gb| draw(gb, &parts[li], Some(&normal)), &|p, sun| solid[li].iter().any(|s| s.blocks(p.into(), sun.into())))
                     })
                     .collect()
         };

@@ -1,0 +1,137 @@
+species = "Rhizophora mangle"
+genus = "Rhizophora"
+name = "Red mangrove"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Tidal mud of sheltered tropical and subtropical coasts, lagoons and river mouths in salt or brackish water; often pure thickets at the seaward edge."
+spacing_m = [1.5, 6.0]
+
+[look]
+habit = "A dense, rounded, evergreen crown, often wider-than-trunk thicket, lifted clear of the water on a cage of arching stilt roots. Exposed or stunted sites: a shrub 2 to 3 m; good sites: a tree with a straight upper trunk. Neighbouring crowns and roots interlock into an impenetrable wall."
+branching = "Trunk and lower limbs send out prop roots that arch out and down, fork, and re-arch into the mud; aerial roots also drop from branches. Crown branches are spreading, with stout twigs ending in a bunch of opposite leaves and a pointed stipule spike."
+bark = "Young stems and small trunks smooth, reddish brown to grey; old trunks grey, thick, irregularly furrowed. Cut or wet wood and roots show red to pink. Prop roots brown-grey, dotted with pale lenticels."
+leaves = "Opposite, simple, elliptic to oblong, thick and leathery, entire, short-stalked, veins hard to see; medium to dark glossy green above, paler below with tiny black dots. Clustered at twig ends, often held upward; a few yellow ones always present."
+flowers_fruit = "Small pale yellow four-petalled flowers turning brown, in small clusters. Fruit brown, egg-shaped, 2.5 to 5 cm, staying on the tree while a green-to-brown pencil- or bean-like seedling (propagule) 18 to 38 cm long hangs from it point down."
+seasons = "Evergreen; flowers and propagules can be present all year in the tropics, mainly flowering early to mid summer and fruiting late summer to early autumn in Florida."
+recognise = ["tangle of arching, forking stilt roots standing in water or mud", "roots dropping from the branches", "long green pencil-shaped seedlings hanging from the twigs", "thick glossy opposite leaves bunched at twig tips", "dense thicket edge at the waterline"]
+confused_with = "Black mangrove (Avicennia) has pencil roots sticking up from the mud and no stilts; white mangrove (Laguncularia) has no visible roots and rounded leaf tips; banyan figs drop roots but stand on land and have no propagules."
+
+[build]
+closest = "none"
+parts = ["trunk", "stem", "root", "leaf", "flower", "fruit"]
+hard = "The stilt-root cage is the plant: arching branched roots from trunk and limbs meeting ground at a water line, and overlapping between instances. Propagules as hanging spears. No sourced trunk diameter, root arch height or root thickness: take them from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/67490329"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/109052911/large.jpg"
+license = "CC BY 4.0"
+author = "Reid Hardin"
+sha256 = "1a035f9be1231bc76437e1ad4d2603ee98bca3e1b38ebd335402a40547b4e7fd"
+width = 1024
+height = 768
+note = "Low dense rounded thicket at the water's edge, its whole skirt standing on a fringe of thin stilt roots."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Close_view_of_red_mangrove_roots.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Close_view_of_red_mangrove_roots.jpg/1280px-Close_view_of_red_mangrove_roots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "Steve Hillebrand, U.S. Fish and Wildlife Service"
+sha256 = "cd96558dc16f3fca9ffd11173f329f2d11567b144080d397a9de8df54bf6b6d4"
+width = 1280
+height = 853
+note = "Prop roots (not trunk bark): a dense lattice of grey-brown arching, forking roots, encrusted near and below the waterline."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Close_view_of_red_mangrove_leaves.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Close_view_of_red_mangrove_leaves.jpg/1280px-Close_view_of_red_mangrove_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "Steve Hillebrand, U.S. Fish and Wildlife Service"
+sha256 = "f2756dc288027628fafe74566693db9fad8d267a611b489e6ac38058e7f9ad90"
+width = 1280
+height = 853
+note = "Branch ends crowded with thick, glossy, blunt-elliptic leaves held upward in bunches, a few yellow."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Cayos_pict068.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Cayos_pict068.jpg/1280px-Cayos_pict068.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Louise Wolff (darina)"
+sha256 = "994d0a1c2c74fcdf63f4563598b5591cb61822affdf36b817a06b656cba03ee2"
+width = 1280
+height = 960
+note = "Opposite leathery leaves in a terminal rosette with a clear midrib and no visible side veins, one orange dying leaf and small brown egg-shaped fruit."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/336831664"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612180185/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Turner Brockman"
+sha256 = "69ceafc24b8db60ccae33270c95aa7b388b4797da4d430265ee73a87fd79bd55"
+width = 1024
+height = 768
+note = "Flowers close up: four pointed pale yellow sepals, hairy white petals, yellow buds on stout stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/401729482"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/737377043/large.jpg"
+license = "CC BY 4.0"
+author = "Kaden Slone"
+sha256 = "04092a61cb54dbb0294f8ed31de48a289b63ed5fc7743b7506ee5e91befc0116"
+width = 1024
+height = 768
+note = "Young plants in shallow water, each already on its own small arching stilts, with a few upright bright leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.1
+max = 23.0
+source = "https://edis.ifas.ufl.edu/publication/FP502/pdf"
+quote = "\"Height: 20 to 75 feet\" (converted). FOR389 says heights in Florida can reach 60 ft, above 130 ft in the best sites."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 9.1
+source = "https://edis.ifas.ufl.edu/publication/FP502/pdf"
+quote = "\"Spread: 20 to 30 feet\" (converted)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.038
+max = 0.152
+source = "https://journals.flvc.org/edis/article/download/130949/136973/243007"
+quote = "\"elliptic to oblong in shape, 1.5-6 in long, and 0.5-2 in broad\" (converted)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.013
+max = 0.051
+source = "https://journals.flvc.org/edis/article/download/130949/136973/243007"
+quote = "\"1.5-6 in long, and 0.5-2 in broad\" (converted)"
+
+[[trait]]
+name = "propagule_length"
+unit = "m"
+min = 0.18
+max = 0.38
+source = "https://journals.flvc.org/edis/article/download/130949/136973/243007"
+quote = "\"the green bean-like propagule that emerges from it can get quite long (7-15 in) before dropping off the tree\" (converted). FPS502 says \"extending up to 11”\"."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://edis.ifas.ufl.edu/publication/FP502/pdf"
+quote = "\"Fruit length: 1 to 2 inches\" (converted)"

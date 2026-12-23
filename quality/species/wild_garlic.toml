@@ -1,0 +1,175 @@
+species = "Allium ursinum"
+genus = "Allium"
+name = "Wild garlic (ramsons)"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Damp, shady deciduous woodland and hedge banks, in spring before the canopy closes; carpets whole slopes."
+spacing_m = [0.05, 0.2]
+
+[look]
+habit = "A small bulb plant seen as a mass: each bulb sends up two or three broad leaves on long stalks that arch out sideways, and a bare flower stalk that stands straight above them with a half-round white head. Bulbs crowd so closely that the leaves overlap into one glossy green carpet. Young plants are only upright rolled leaves."
+branching = "No branching. Leaves and flower stalk all come from the bulb at ground level. The flower stalk is smooth, leafless, two- or three-angled, and ends in one umbel whose straight flower stalks all start from one point."
+bark = "none"
+leaves = "Narrowly elliptical to narrowly ovate, pointed, edge smooth, soft and bright green with a slight gloss. Veins run parallel from base to tip with one clear midrib raised underneath; no side veins to see. The blade narrows into a long thin pale leaf stalk, as long as the blade or less, and the stalk twists so the leaf often turns over."
+flowers_fruit = "One flat to half-round umbel per stalk of 6 to 20 pure white star flowers, each with six narrow sharply pointed tepals spreading flat, six white stamens shorter than the tepals and a yellow-green three-lobed ovary in the middle. A papery bract splits to release the buds. Fruit is a small three-lobed green capsule."
+seasons = "Leaves push up as rolled spears in February and March, full carpet in April, flowers April to June, leaves yellow and collapse in early summer, nothing above ground from midsummer to winter."
+recognise = ["Carpet of broad, pointed, glossy, parallel-veined leaves on thin stalks", "White six-pointed star flowers in a loose half-round head on a bare upright stalk", "Two or three leaves per bulb, all from the ground", "Flowers above the leaves in spring under bare or new-leaved trees"]
+confused_with = "Lily of the valley (two leaves wrapping one another, nodding bell flowers on one side of the stalk) and lords-and-ladies (arrow-shaped leaves with net veins)."
+
+[build]
+closest = "meadow_grass"
+parts = ["leaf", "stem", "flower"]
+hard = "Broad stalked leaves that twist and overlap in a dense carpet need instancing of whole bulbs with varied twist; the umbel needs many short straight pedicels from one point and six-pointed flowers that stay readable at distance (white dots for impostors). No existing recipe is a broad-leaved spring bulb. Leaf-stalk thickness and tepal length were not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Allium_ursinum_(wild_garlic,_ramsons),_plants_in_woodland_(SaatPilot).jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/0/06/Allium_ursinum_%28wild_garlic%2C_ramsons%29%2C_plants_in_woodland_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY 4.0"
+author = "Steffen Bauer SaatPilot"
+sha256 = "af180d07315374c30910b05950eb65fa79ae5c419dc804379eb6e6383ec8f4a5"
+width = 1122
+height = 1402
+note = "A flowering clump at full size: many stalks with half-round white heads standing just above a low dome of broad arching leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Allium_ursinum_2_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Allium_ursinum_2_RF.jpg/1280px-Allium_ursinum_2_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "a417387fa45a2265fc62005ba170a1ad13c41cd5db169660426de8532519c65a"
+width = 1280
+height = 960
+note = "Side view in woodland: flower stalks rise bare and straight between wide glossy leaves whose midrib folds them into a shallow V."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/59190176"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/94559971/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksii Vasyliuk"
+sha256 = "0f1538e3cf7299d1c730fc0de7636e93520a353fcc9f9c819a10a29e619d2310"
+width = 768
+height = 1024
+note = "Full blades from above: long pointed ellipses, smooth edge, one pale midrib and fine parallel lines, glossy upper side."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Allium_ursinum_fuit_quoque_alter_adulescens_de_sua_ac_radices_bulbi;_corpore_subtus_folii.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/e/eb/Allium_ursinum_fuit_quoque_alter_adulescens_de_sua_ac_radices_bulbi%3B_corpore_subtus_folii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Aiueo aeiuo"
+sha256 = "6736728a7d57b667df2b872a43154dd3f9f1939b104b44245595c0a65a18c2be"
+width = 1048
+height = 3638
+note = "One whole leaf with its bulb: the thin white stalk is about as long as the blade and curves; the blade is narrow at both ends."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Allium_ursinum_(wild_garlic,_ramsons),_flowers_(SaatPilot).jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/f/f2/Allium_ursinum_%28wild_garlic%2C_ramsons%29%2C_flowers_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY 4.0"
+author = "Steffen Bauer SaatPilot"
+sha256 = "957c1d3b891f758317c25f8bb40e7e937ee5d2c1705cca6d98cff799848b2622"
+width = 1254
+height = 1254
+note = "Flower head close up: six narrow pointed white tepals in a star, white stamens shorter than them, green-yellow ovary."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/161286443"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/278766409/large.jpg"
+license = "CC BY 4.0"
+author = "Dave"
+sha256 = "a3c36922e55837582e7e985400b57c71d8571f419bc464ee293fa39541acd96b"
+width = 1024
+height = 1024
+note = "Umbel seen from the front: straight pedicels radiate from one point, flowers spaced apart, not a solid ball."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/44471966"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70510946/large.jpeg"
+license = "CC0"
+author = "relet"
+sha256 = "56b0f92619e4ce6a39b40269253e113fce80c933464a3229dfb01841d0082ca6"
+width = 768
+height = 1024
+note = "Early spring: young leaves rise nearly upright and still partly rolled through brown leaf litter."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Allium_ursinum,_Arum_maculatum.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Allium_ursinum%2C_Arum_maculatum.jpg/1280px-Allium_ursinum%2C_Arum_maculatum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "LePoncle"
+sha256 = "0e742c89148f270961d454acf46736f21e67aadadc07122ed60a4289e7e2f7cd"
+width = 1280
+height = 960
+note = "Left plants are wild garlic, showing narrow-based blades splaying from a common point; the arrow-shaped leaves on the right are lords-and-ladies."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.4
+source = "https://laji.fi/en/taxon/MX.39995"
+quote = "\"15–40 cm high.\" (converted from cm) [Also https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37646: \"stem slender, up to 50cm\"]"
+
+[[trait]]
+name = "leaf_blade_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://laji.fi/en/taxon/MX.39995"
+quote = "\"The size of the lamina is 10–20 cm x 3–4 cm\" (min; converted). Max from https://en.wikipedia.org/wiki/Allium_ursinum: \"elliptical leaves up to 25 cm (10 in) long by 7 cm (3 in) wide\""
+
+[[trait]]
+name = "leaf_blade_width"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://laji.fi/en/taxon/MX.39995"
+quote = "\"The size of the lamina is 10–20 cm x 3–4 cm\" (min). Max from https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37646: \"4-7cm wide.\""
+
+[[trait]]
+name = "leaves_per_bulb"
+unit = "count"
+min = 2
+max = 3
+source = "https://www.first-nature.com/flowers/allium-ursinum.php"
+quote = "Plants of Ramsons typically have two or three leaves up to 4cm wide and 30cm long."
+
+[[trait]]
+name = "flowers_per_umbel"
+unit = "count"
+min = 6
+max = 20
+source = "https://laji.fi/en/taxon/MX.39995"
+quote = "The inflorescence consists of 6–20 flowers."
+
+[[trait]]
+name = "umbel_width"
+unit = "m"
+min = 0.025
+max = 0.06
+source = "https://laji.fi/en/taxon/MX.39995"
+quote = "The inflorescence is a 2.5–6 cm wide, dense, terminal umbel without bulbils. (converted from cm)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.015
+max = 0.02
+source = "https://www.first-nature.com/flowers/allium-ursinum.php"
+quote = "\"The flowers, 1.5 to 2cm across, are star-like and have six white tepals\" [Also https://en.wikipedia.org/wiki/Allium_ursinum: \"about 16–20 mm\"; laji.fi says \"The perianth is 1 cm wide\", not used]"
+
+[[trait]]
+name = "pedicel_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://laji.fi/en/taxon/MX.39995"
+quote = "The pedicels are 10–15 mm long. (converted from mm)"

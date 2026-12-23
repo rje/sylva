@@ -1,0 +1,191 @@
+species = "Rosa canina"
+genus = "Rosa"
+name = "Dog rose"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Hedgerows, woodland edges, scrub and rough grassland, often on heavy soils."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A loose, tall, untidy shrub of long arching canes that rise, curve over and hang back toward the ground, making a fountain or mound with a ragged open outline and stray whips sticking well out. Against other shrubs it scrambles up and through them, hooking on with its prickles."
+branching = "Many canes from the base, young ones green or red-flushed, unbranched in the first year and strongly arching; in later years they send short side shoots along the upper side of the arch, which carry the leaves, flowers and hips. Old wood is grey-brown, crossed and tangled, often with yellow lichen."
+bark = "Young canes smooth green to reddish with scattered stout hooked prickles on a broad base; old stems light brown to grey, rough, still spiny."
+leaves = "Alternate, pinnate with 5 to 7 leaflets (2 or 3 pairs and an end leaflet), leaflets oval to elliptic with a pointed tip and sharp, usually single, teeth; mid to dark green, hairless, without scent glands; leafy stipules joined to the base of the leaf stalk; small prickles may sit on the stalk."
+flowers_fruit = "Early summer: flat open single flowers, 1 to a few together at the ends of side shoots, 5 broad notched petals, white to pale pink (often pink at the edges), with a dense ring of yellow stamens; sepals are lobed and bend back and fall. Autumn: smooth egg-shaped shiny red to orange-red hips in small clusters on slender stalks, with a dark scar at the tip, many lasting into winter."
+seasons = "Mar-Apr small fresh leaves, often red-tinged; May-Jul flowers; Aug-Sep green hips turning orange; Sep-Nov red hips, leaves yellowing with red blotches and falling; Dec-Mar bare tangle of canes with shrivelling dark red hips."
+recognise = ["Long arching thorny canes", "Flat five-petalled pale pink flowers with a yellow boss of stamens", "Pinnate leaves of 5 to 7 toothed leaflets", "Oval scarlet hips hanging on the bare or yellowing shrub"]
+confused_with = "Rugosa rose is a stiff upright shrub with wrinkled leaves, densely bristly stems and big round hips; field rose (Rosa arvensis) trails low with white flowers and a protruding style column; bramble has 3 to 5 leaflets and clustered black fruit."
+
+[build]
+closest = "sagebrush"
+parts = ["stem", "leaf", "leaflet", "flower", "fruit", "spine"]
+hard = "Long canes that arch under their own weight, hang and hook over neighbours; hooked prickles that must show up close and vanish cleanly at distance; compound leaves; an open see-through tangle whose outline is mostly stray whips, which impostors tend to fill in. Flower and hip season states."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/850204"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1076647/original.jpg"
+license = "CC BY-SA 4.0"
+author = "John Brew"
+sha256 = "3b190f4655e6cf7c4f371613d6946c6f8bdd01ec0ba5be15d66a648cdaae3c52"
+width = 2048
+height = 1536
+note = "Whole shrub in late winter at a marsh edge: a tall loose mound of many thin canes arching out and down, see-through, dotted with dark red hips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/240851892"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/429164201/original.jpeg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg"
+sha256 = "454a612034189a7450eec8b17e26218f90b8d5e9ca94b5c167618fb329ccd69e"
+width = 1536
+height = 2048
+note = "Upper part of a fruiting shrub: arching leafy shoots sticking out at all angles with many clusters of egg-shaped orange-red hips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/214376724"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/378911975/original.jpeg"
+license = "CC0"
+author = "Stephen James McWilliam"
+sha256 = "824e2ff07bcb7a518b447c75306b1246d01cc6892ab378d20b466fff97ae8820"
+width = 2048
+height = 1365
+note = "Young shoot: pinnate leaves of 5 and 7 small sharply toothed leaflets, red-tinged tips and stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/273334043"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/491501223/original.jpg"
+license = "CC BY 4.0"
+author = "Ben Deed"
+sha256 = "7f046fc1b0ef8b8ac9e7cb221811a740671acde72e2edec814e50262e248455a"
+width = 1152
+height = 2048
+note = "Leafy shoot: broadly elliptic, evenly toothed leaflets in opposite pairs plus one at the end, mid glossy green."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/84758535"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/139341659/original.jpg"
+license = "CC BY 4.0"
+author = "Felix Seebauer"
+sha256 = "f53d01d6ebeb7e8014a9a595e7b48df2ce2fa7300b4c1e57bf8aebbf589e0796"
+width = 1536
+height = 2048
+note = "Cane with stout hooked red-brown prickles on a broad base, and compound leaves leaving it alternately."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/850204"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1076644/original.jpg"
+license = "CC BY-SA 4.0"
+author = "John Brew"
+sha256 = "b6c350e6f7dd51507d2a6eb0a1878802ce5706dc951e9e721904436eabf83dca"
+width = 1394
+height = 1517
+note = "Old stems: grey-brown crossing canes crusted with yellow lichen, a dense twiggy tangle with hips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/48467812"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/76900043/original.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Hacker"
+sha256 = "fd490923987236a4287f5bdf93d1d7b14049504d0034dfb6ef157e443d6e2b7e"
+width = 1517
+height = 2048
+note = "Flower: five broad shallowly notched white petals, a ring of many stamens around a yellow centre, narrow glossy leaflets behind."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/324146866"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/586643241/original.jpg"
+license = "CC BY-SA 4.0"
+author = "Benoit NABHOLZ"
+sha256 = "18bb5ded85b8d58cfc3d5fdd5bc7ac887a85a29eab3e68e842d5c9188294c940"
+width = 1868
+height = 2048
+note = "Autumn: three scarlet pear-to-egg-shaped hips on slender stalks, leaflets turning yellow with red blotches."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Rosa~canina"
+quote = "\"Erect shrub 1–3 m high\" [Also https://www.rhs.org.uk/plants/16017/rosa-canina/details: \"Max Height 2.5-4 metres\"; used the flora figure]"
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 1.5
+max = 2.5
+source = "https://www.rhs.org.uk/plants/16017/rosa-canina/details"
+quote = "\"Max Spread 1.5-2.5 metres\""
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 7
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Rosa~canina"
+quote = "\"Leaves pinnate, 5–7-foliolate\""
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.11
+source = "https://gobotany.nativeplanttrust.org/species/rosa/canina/"
+quote = "\"Leaf blade length 60–110 mm\""
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Rosa~canina"
+quote = "\"leaflets ovate or obovate or elliptic, 15–40 mm long, 10–20 mm wide\""
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://climbers.lsa.umich.edu/rosa-canina"
+quote = "\"5-7 leaflets (1.5-4cm long, 1-2.5cm broad)\""
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.04
+max = 0.05
+source = "https://climbers.lsa.umich.edu/rosa-canina"
+quote = "\"usually solitary or few, approximately 4-5cm broad\" [Also https://plantnet.rbgsyd.nsw.gov.au: \"20–40 mm across\"; https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=984: \"1 1/2 to 2 1/2 inches across\"]"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.02
+max = 0.025
+source = "https://climbers.lsa.umich.edu/rosa-canina"
+quote = "\"The 5 petals are white or pink, usually 2-2.5cm long.\""
+
+[[trait]]
+name = "hip_length"
+unit = "m"
+min = 0.015
+max = 0.02
+source = "https://climbers.lsa.umich.edu/rosa-canina"
+quote = "\"The fruits are hips (a hypanthium enclosing achenes), usually 1.5-2cm long, bright red when mature\" [Also https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/dog-rose/: \"hips (15–20mm)\"]"
+
+[[trait]]
+name = "prickle_length"
+unit = "m"
+min = 0.003
+max = 0.008
+source = "https://climbers.lsa.umich.edu/rosa-canina"
+quote = "\"The stems are armed with broad-based, hooked thorns, 3-8mm long.\""

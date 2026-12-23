@@ -1,0 +1,153 @@
+species = "Viburnum opulus"
+genus = "Viburnum"
+name = "Guelder rose"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Damp woods, fen scrub, stream sides and hedges."
+spacing_m = [2.0, 4.5]
+
+[look]
+habit = "Rounded, spreading, multi-stemmed shrub, about as wide as tall, forming a thicket of erect grey stems and leafy to near the ground in the open; thinner and leggier in shade."
+branching = "Opposite. Erect stems from the base, spreading and arching above; young shoots smooth, ribbed, greenish to reddish brown."
+bark = "Thin, smooth grey to grey-brown, little fissured even on older stems."
+leaves = "Opposite, maple-like, mostly three lobes (sometimes five), lobes pointed, coarsely and irregularly toothed, base cut square or rounded; dark green, somewhat wrinkled with sunk veins above, downy below; three main veins from the base. Reddish stalk with two thread-like stipules and small cup-shaped glands near the blade."
+flowers_fruit = "Flat-topped heads in late May and June: a ring of large showy white sterile 5-petalled florets round a disc of tiny cream fertile ones. Then heavy drooping bunches of translucent bright red round berries, August into winter."
+seasons = "Leaves April; flowers June; berries yellow then red from July to September; leaves turn yellow to red-purple in October; shrivelled berries persist into winter."
+recognise = ["Lacecap flower head with a ring of big white florets", "Three-lobed toothed opposite leaves", "Hanging bunches of glossy red berries", "Cup-shaped glands on the leaf stalk", "Rounded thicket of grey stems"]
+confused_with = "Field maple and other maples (dry winged fruit, no flower heads like this); American cranberrybush (stalked club-shaped leaf glands)."
+
+[build]
+closest = "japanese_maple"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Two kinds of floret in one head; translucent berries in drooping bunches that weigh the shoots down. No source gave stem diameter or lateral vein count. No usable bark photo was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Viburnum_opulus_kz12.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Viburnum_opulus_kz12.jpg/1280px-Viburnum_opulus_kz12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "91fa9c6fa9dc56bf2906cdbe9286771096181e850850139b7eb30b5a2a1daa4f"
+width = 1280
+height = 853
+note = "Open-grown shrub by water in June: a broad rounded mass leafy to the ground, flat white heads spread over the outer surface."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Viburnum_opulus_189883055.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Viburnum_opulus_189883055.jpg/1280px-Viburnum_opulus_189883055.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Jason Grant"
+sha256 = "a29f6b259c0d032b77f56517c5fbf55688146a43d7b882f91497c943e63bcc0c"
+width = 1280
+height = 960
+note = "Spring shoot: opposite three-lobed leaves with irregular teeth and deeply sunk veins, around a head still in bud with first flowers."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Viburnum_opulus_kz19.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Viburnum_opulus_kz19.jpg/1280px-Viburnum_opulus_kz19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "e21ab30a43ec173adab7cc38af1c500edbeac8b561653792465431306ea6a6f7"
+width = 1280
+height = 960
+note = "Summer: three-lobed leaves held flat on reddish stalks, and a hanging bunch of berries colouring from yellow to red."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Viburnum_opulus_2007_G1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Viburnum_opulus_2007_G1.jpg/1280px-Viburnum_opulus_2007_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "George Chernilevsky"
+sha256 = "47a997149e51259831dcf5ab039f0757c53bb77cc0275807ebabbde4036014a5"
+width = 1280
+height = 960
+note = "Late summer: glossy red berry bunches on red stalks, leaves starting to bronze."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Viburnum_opulus_2022_G1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Viburnum_opulus_2022_G1.jpg/1280px-Viburnum_opulus_2022_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "George Chernilevsky"
+sha256 = "3c48b7bcf573049e52d2b6f5d902c17e86d70a62b83b8ac3ece749dcae99e9cb"
+width = 1280
+height = 1280
+note = "A fruiting shoot against black: opposite pairs, thread-like stipules, ripe berries in dense branched bunches."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Viburnum_opulus_fruits_-_Keila.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Viburnum_opulus_fruits_-_Keila.jpg/1280px-Viburnum_opulus_fruits_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Ivar Leidus"
+sha256 = "555ef6df4272b71205f01a4be20d51d1fa36d83e262c5eb17e6ff9c0acac3265"
+width = 1280
+height = 853
+note = "Ripe berries close up: round, glossy and slightly translucent."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 4.6
+source = "https://www.treesandshrubsonline.org/articles/viburnum/viburnum-opulus/"
+quote = "\"A deciduous shrub forming a thicket of erect, grey stems, 10 to 15 ft high\" (converted from feet)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 4.6
+source = "https://plants.ces.ncsu.edu/plants/viburnum-opulus/"
+quote = "\"Width: 8 ft. 0 in. - 15 ft. 0 in.\" (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/viburnum/viburnum-opulus/"
+quote = "\"Leaves three- (sometimes four- or five-) lobed, maple-like, 2 to 4 in. long, often as much or more wide\" (converted from inches)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://gobotany.nativeplanttrust.org/species/viburnum/opulus/"
+quote = "\"Leaf blade width 50–100 mm\""
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 5
+source = "https://www.treesandshrubsonline.org/articles/viburnum/viburnum-opulus/"
+quote = "\"Leaves three- (sometimes four- or five-) lobed\""
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.013
+max = 0.025
+source = "https://www.treesandshrubsonline.org/articles/viburnum/viburnum-opulus/"
+quote = "\"stalk 1 ⁄ 2 to 1 in. long\" (converted from inches)"
+
+[[trait]]
+name = "flower_head_width"
+unit = "m"
+min = 0.05
+max = 0.076
+source = "https://www.treesandshrubsonline.org/articles/viburnum/viburnum-opulus/"
+quote = "\"Cymes 2 to 3 in. across\" (converted from inches) [NC State: 2 to 4 in.]"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.0076
+max = 0.0085
+source = "https://temperate.theferns.info/plant/Viburnum+opulus"
+quote = "\"The fruit is up to 8.5mm in diameter\" (max); min from NC State \"0.3 in. bright red bitter drupe\""

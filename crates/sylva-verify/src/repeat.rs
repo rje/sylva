@@ -31,7 +31,8 @@ pub fn differences(a: &BTreeMap<PathBuf, Vec<u8>>, b: &BTreeMap<PathBuf, Vec<u8>
     names.into_iter().filter(|n| a.get(*n) != b.get(*n)).map(|n| n.display().to_string()).collect()
 }
 
-fn export(id: &str, threads: usize, dir: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>> {
+/// What `sylva build` writes for a species, by a process of its own.
+pub fn export(id: &str, threads: usize, dir: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>> {
     let _ = std::fs::remove_dir_all(dir);
     let out = Command::new(std::env::current_exe()?)
         .args(["build", id, "--tex-res", "256", "--force-impostor", "--out"])

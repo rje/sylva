@@ -1,0 +1,137 @@
+species = "Empetrum nigrum"
+genus = "Empetrum"
+name = "Black crowberry"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Tundra, mountain moorland, bogs and coastal heath on acid soil."
+spacing_m = [0.3, 0.8]
+
+[look]
+habit = "Prostrate evergreen mat of trailing wiry stems with short upturned tips, like a miniature conifer carpet; dense, spreading, rooting where it lies."
+branching = "Long thin trailing stems (to about 40 cm) with many short ascending side shoots, leafy to the tips; older parts bare and brown."
+bark = "Thin reddish-brown to dark brown on wiry stems, peeling slightly with age."
+leaves = "Needle-like, 3 to 8 mm long and about 1 mm wide, in whorls of 3 to 4 (some scattered), spreading from the shoot; thick, glossy dark green, blunt, with edges rolled under until they meet, leaving a white line along the underside. Older leaves bend downward."
+flowers_fruit = "Tiny purplish-pink to dark red flowers, 1 to 3 in leaf axils, 3 sepals, 3 petals, 3 long stamens. Fruit a round glossy black (blue-black) drupe 4 to 9 mm across, sitting along the shoots among the leaves."
+seasons = "Evergreen. Flowers May to June; berries ripen August to September and last into winter; foliage can turn bronze-purple in cold."
+recognise = ["Short glossy needle leaves with a white line beneath", "Round black berries sitting on the shoots", "Flat mat of trailing wiry stems with upturned tips"]
+confused_with = "Heaths and heather have pink spikes and dry capsules, not black berries; juniper has sharp prickly needles."
+
+[build]
+closest = "forest_moss_cushion"
+parts = ["stem", "needle", "fruit"]
+hard = "A trailing mat that follows the ground with dense tiny rolled leaves; flowers too small to matter. Stem diameter not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/813637"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1026074/large.jpg"
+license = "CC BY 4.0"
+author = "Ken-ichi Ueda"
+sha256 = "ec4e5ea8c10dba783c38f30a8310e82da9edc36e580bd5401ca60aa701fa0a51"
+width = 1024
+height = 768
+note = "A dense mat from above: countless short upright shoot tips set with spreading needle leaves, black berries sunk among them."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/318557878"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/575720366/large.jpg"
+license = "CC BY 4.0"
+author = "Deniz Wilson"
+sha256 = "f8d5672e40bad836cc6971b86165de97fc7898f52b3f774f2151044d176b09fc"
+width = 768
+height = 1024
+note = "Side view of a bog plant: many thin dark woody stems, bare below, each ending in short leafy upright shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/366780532"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/669751133/large.jpg"
+license = "CC BY 4.0"
+author = "Patrice Dupont"
+sha256 = "8434d0bfd418b261587b2d37c44c496b9d3234c2d1eb27b8cfa8dc5dc5fd578e"
+width = 664
+height = 1024
+note = "Very close: thick short needle leaves with blunt tips and a white line along the rolled underside; a tiny dark red female flower in an axil."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/324464862"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/587275568/large.jpg"
+license = "CC BY 4.0"
+author = "Dustin Snider"
+sha256 = "81f1e36f81d4bcaf865efbc9e46511d079916b855e1bad69d2677a975457e252"
+width = 1024
+height = 683
+note = "Two shoots with leaves in loose whorls and one glossy black berry and one red unripe one sitting directly on the stem."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Empetrum_nigrum_kz60.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Empetrum_nigrum_kz60.jpg/1280px-Empetrum_nigrum_kz60.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "26b20cfc374d7f17c94b81bfca4bca5212b0f5ba06244d994e34d928e9479769"
+width = 1280
+height = 1793
+note = "Male flowers: long red stamens with dark anthers bursting from the leaf axils below a bud of leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/318557878"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/575720098/large.jpg"
+license = "CC BY 4.0"
+author = "Deniz Wilson"
+sha256 = "5c83914a6bb467e78db56a5bc4c37129fc64171b2d4d48809145b69cc8049f4e"
+width = 768
+height = 1024
+note = "Autumn shoot: fresh yellow-green tips above, old leaves turned dark red-brown and bent down below, one ripening berry."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://plantdatabase.kpu.ca/PlantPrint/emni"
+quote = "0.1 - 0.2m x 0.3 - 0.6m (height x width)"
+
+[[trait]]
+name = "mat_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plantdatabase.kpu.ca/PlantPrint/emni"
+quote = "0.1 - 0.2m x 0.3 - 0.6m (height x width)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.003
+max = 0.008
+source = "https://plantdatabase.kpu.ca/PlantPrint/emni"
+quote = "leaves needle-like, narrowly elliptical-linear, 3-8mm long x 0.5-1mm wide, edges rolled under forming a deep groove [Also Burren flora: \"5 mm long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0005
+max = 0.001
+source = "https://plantdatabase.kpu.ca/PlantPrint/emni"
+quote = "3-8mm long x 0.5-1mm wide"
+
+[[trait]]
+name = "leaves_per_whorl"
+unit = "count"
+min = 3
+max = 4
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37911"
+quote = "Leaves: 5 mm long, in whorls of 3-4 but some alternate"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.004
+max = 0.009
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37911"
+quote = "Fruits: A black, berry-like drupe, 4-9 mm across, usually with 9 stones. [Also Kwantlen: \"5-10mm wide\"]"

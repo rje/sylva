@@ -5,7 +5,7 @@
 
 use crate::light::Stage;
 use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuffer, OrthoView};
-use glam::{Mat3, Mat4, Vec2, Vec3};
+use glam::{Mat3, Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use std::collections::HashMap;
 use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
@@ -73,6 +73,7 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
             base.draw(&flat, None, Mat4::IDENTITY, Vec3::ONE, &plain);
             let mut gb = GBuffer::new(c.px.0, c.px.1, SS, c.view);
             gb.layer = Some((base.px.iter().map(|p| p.z).collect(), layer));
+            gb.sky = Some(Vec4::W);
             gb.draw(&asset.skeleton_mesh, None, Mat4::IDENTITY, Vec3::ONE, mats[0]);
             let half = c.view.half + Vec2::splat(layer);
             for i in 0..org.len() {
@@ -83,11 +84,11 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
                     continue;
                 }
                 let tint = crate::cards::instance_tint(org.seasonal_tint[i]);
+                gb.sky = Some(org.sky.get(i).copied().unwrap_or(Vec4::W));
                 for (m, mat) in [&p.wood, &p.foliage, &p.accent].into_iter().zip(mats) {
                     gb.draw(m, None, org.matrix(i), tint, mat);
                 }
             }
-            gb.apply_cavity_ao(layer, 0.6);
             (base, gb.resolve())
         })
         .collect();

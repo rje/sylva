@@ -1,0 +1,134 @@
+species = "Sphagnum palustre"
+genus = "Sphagnum"
+name = "Blunt-leaved bog moss"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Wet, mildly acid ground: fens, wet alder, willow and conifer woodland, stream and ditch sides, flushes and bog margins; tolerates shade."
+spacing_m = [0.01, 0.03]
+
+[look]
+habit = "A robust, plump bog moss forming soft raised mounds, tussocks or loose carpets of countless upright shoots standing shoulder to shoulder. The surface seen from above is a packed field of rounded heads (capitula), each a dense rosette of short young branches, often with longer branch ends reaching out around it like a star. Below the heads the shoots are pale, loose and sodden. Single shoots reach up to about 25 cm long, mostly hidden in the mound."
+branching = "One upright stem, 0.6 to 1.2 mm thick, brown to almost black inside, with bundles (fascicles) of 3 to 6 branches at intervals: 2 to 3 spreading branches, fat and tapering to a point, 1.5 to 2.5 cm long, arching outward; and 1 to 4 thinner, paler branches hanging down and hugging the stem, as long or longer. At the top the bundles crowd into the head. The stem grows from its tip; mounds thicken by heads splitting in two. No roots."
+bark = "none"
+leaves = "Branch leaves 1.5 to 2.5 mm long, broadly ovate, deeply hollow with a hooded blunt tip, overlapping like scales so the branches look swollen and smooth-blunt leaved. Stem leaves 1.2 to 2 mm long and 0.9 to 1.4 mm wide, flat tongue-shaped with a rounded tip, hanging or spreading. No midrib. Leaves are one cell thick with large empty water cells, so they glisten when wet and turn whitish when dry."
+flowers_fruit = "No flowers. Occasional spore capsules: small near-black to dark brown balls raised a few millimetres to 1.5 cm on a bare pale stalk above the head, in summer. Uncommon."
+seasons = "Evergreen. Pale green or yellow-brown with a more strongly coloured head (straw, pinkish or red-brown, never deep red), often plain green in deep shade; browner and warmer in sun and in late season; bleaches nearly white when dried out in summer; swollen and bright when wet."
+recognise = ["Rosette-like heads packed into a soft cushion surface", "Branches in bundles, some spreading, some hanging down the stem", "Fat branches with hollow, hooded, blunt overlapping leaves", "Pale green to straw and pinkish-brown, wet and glistening, never deep red"]
+confused_with = "Sphagnum papillosum (browner ochre, short blunt branches); S. magellanicum group (deep wine red); narrow-leaved species such as S. fallax or S. capillifolium (fine pointed leaves, small heads). Ordinary cushion mosses have no heads and no branch bundles."
+
+[build]
+closest = "forest_moss_cushion"
+parts = ["stem", "leaf"]
+hard = "The head is the unit of the look: a star of stubby and pointed branches, thousands of them per square metre, over a mound. A smooth mound with a fuzz, as a moss cushion, will not read as Sphagnum. Needs a modelled or baked capitulum in several variants, with wet, translucent shading and a colour mix across one patch. No published width of the head or cushion height range was found: size the heads from the photos against the branch length (1.5 to 2.5 cm, the longest branches of the head reaching up to about 2 cm)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Sphagnum_palustre_at_Sphagnum_cultivation_at_Universit%C3%A4t_Greifswald_2023-06-11_06.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Sphagnum_palustre_at_Sphagnum_cultivation_at_Universit%C3%A4t_Greifswald_2023-06-11_06.jpg/1280px-Sphagnum_palustre_at_Sphagnum_cultivation_at_Universit%C3%A4t_Greifswald_2023-06-11_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Leonhard Lenz"
+sha256 = "ddc37eaa9b62352a9d36ce8b0cb315dbcc170093ec71f13a793dad5e4e242c37"
+width = 1280
+height = 857
+note = "A soft mound of wet shoots seen close from above and the side: plump heads packed shoulder to shoulder, each a star of short blunt young branches, green to olive-brown, with deep shadow between."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Sphagnum_palustre_kz06.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Sphagnum_palustre_kz06.jpg/1280px-Sphagnum_palustre_kz06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "800e62208ddc031fbc38525503dafc8d4f01c3e1a856ff647a8ebea8ee2bc612"
+width = 1280
+height = 852
+note = "A wide loose carpet on a swamp forest floor among sedge and fallen leaves: the surface is lumpy with many distinct heads and long drooping branches, fresh bright green in shade."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Sphagnum_palustre_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Sphagnum_palustre_kz01.jpg/1280px-Sphagnum_palustre_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "f0d0b6549dfeaeea9128d03ef31cb65f5440bb53bbbe208bbad5b0da7d0d689b"
+width = 1280
+height = 960
+note = "One shoot close up: a tight knob of young branch buds in the middle, fat tapering spreading branches clad in overlapping hooded translucent leaves, and paler straw-brown thinner branches hanging below."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Sphagnum.palustre.-.lindsey.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/d/d7/Sphagnum.palustre.-.lindsey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "James K. Lindsey"
+sha256 = "f288275e70b9106837899e454e593af960ff7c1f00dceb8390ac4992885ca5f6"
+width = 640
+height = 425
+note = "Heads from straight above, with cranberry leaves and fruit threading through: each capitulum is a ragged star with a lumpy centre, pale green with straw-coloured branch ends."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Sphagnum_palustre_030208.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sphagnum_palustre_030208.jpg/1280px-Sphagnum_palustre_030208.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Bernd Haynold"
+sha256 = "8cccdb6bab6e4dcf6a93bc3a02090550b23ed70ac4d717b253b0b37b69018609"
+width = 1280
+height = 1357
+note = "Low side view of a few heads in sun: the leaning shoots carry dense whorls of branches, translucent yellow-green, and the head stands as a raised tuft."
+
+[[trait]]
+name = "branch_length"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://nora.nerc.ac.uk/id/eprint/8498/1/Handbook_Euro_Sphagna_ed2.pdf"
+quote = "Branch anatomy: Branches 15-25 mm long (converted from mm; S. palustre account)"
+
+[[trait]]
+name = "branches_per_bundle"
+unit = "count"
+min = 3
+max = 6
+source = "https://nora.nerc.ac.uk/id/eprint/8498/1/Handbook_Euro_Sphagna_ed2.pdf"
+quote = "Fascicles: Distant or rather crowded; of 3-6 dimorphic branches; spreading branches 2-3, long, tapering distally; pendent branches 1-4, pale and thin, as long as or longer than the spreading."
+
+[[trait]]
+name = "spreading_branches_per_bundle"
+unit = "count"
+min = 2
+max = 3
+source = "https://nora.nerc.ac.uk/id/eprint/8498/1/Handbook_Euro_Sphagna_ed2.pdf"
+quote = "spreading branches 2-3, long, tapering distally"
+
+[[trait]]
+name = "branch_leaf_length"
+unit = "m"
+min = 0.0015
+max = 0.0025
+source = "https://nora.nerc.ac.uk/id/eprint/8498/1/Handbook_Euro_Sphagna_ed2.pdf"
+quote = "Branch leaves: Typical of the section, large (1.5-2.5 mm, though smaller in stunted forms and sometimes over 3.0 mm in shade forms), ovate or broadly ovate, strongly concave and with cucullate apices."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.0006
+max = 0.0012
+source = "https://en.wikipedia.org/wiki/Sphagnum_palustre"
+quote = "The plants are often light green to light brown with stem diameters of 0.6 to 1.2 millimeters."
+
+[[trait]]
+name = "stem_leaf_length"
+unit = "m"
+min = 0.0012
+max = 0.002
+source = "https://de.wikipedia.org/wiki/Sumpf-Torfmoos"
+quote = "Stammblätter sind schmal hyalin gesäumt und messen etwa 1,2 bis 2 mal 0,9 bis 1,4 Millimeter (stem leaves 1.2-2 x 0.9-1.4 mm)"
+
+[[trait]]
+name = "stem_leaf_width"
+unit = "m"
+min = 0.0009
+max = 0.0014
+source = "https://de.wikipedia.org/wiki/Sumpf-Torfmoos"
+quote = "messen etwa 1,2 bis 2 mal 0,9 bis 1,4 Millimeter (stem leaves 1.2-2 x 0.9-1.4 mm)"

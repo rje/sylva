@@ -1,0 +1,145 @@
+species = "Ceratonia siliqua"
+genus = "Ceratonia"
+name = "carob"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Frost-free dry Mediterranean hillsides and old orchards, often rocky limestone near the sea."
+spacing_m = [7.0, 12.0]
+
+[look]
+habit = "Low, broad, very dense hemispherical dome, often wider than tall, on a short thick gnarled trunk or several stems; foliage may reach near the ground. Old trees have fluted, hollowed, massive trunks under the same rounded crown."
+branching = "Short trunk forks low into heavy sturdy limbs that spread widely; branchlets stout and crooked. Flower clusters and pods spring directly from old wood and trunk as well as young shoots."
+bark = "Young smooth grey; old rough, brown to dark grey-brown, cracked and knobbly."
+leaves = "Pinnate, usually without an end leaflet, 10 to 30 cm long on a reddish rachis; about 4 to 12 leaflets (2 to 6 pairs commonly), broad oval or obovate, 3 to 7 cm long, tip rounded or notched, margin slightly wavy, thick leathery, dark glossy green above, dull pale green below; new leaves bronze red."
+flowers_fruit = "Short stiff catkin-like racemes 3.5 to 15 cm of tiny petal-less reddish-yellow flowers on old wood, autumn. Pods flat, straight or curved, 10 to 30 cm by 1.5 to 3.5 cm with thickened edges, green then glossy dark brown, hanging in clusters; female trees only."
+seasons = "Evergreen. Flowers August to October; pods take a year and darken in late summer, so green pods, ripe pods and flowers can meet. Spring flush bronze."
+recognise = ["Dense dark rounded dome on a short thick trunk", "Leathery rounded pinnate leaflets, no end leaflet", "Long flat dark brown pods", "Flowers and pods straight from old wood"]
+confused_with = "Lentisk (Pistacia lentiscus) has far smaller narrow leaflets and red berries; holm oak and olive have simple leaves."
+
+[build]
+closest = "olive_tree"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Dense broad-leaflet dome without looking like a solid ball; fruit and flowers on old wood. No sourced trunk diameter was found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/204763612"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/361967936/large.jpg"
+license = "CC BY 4.0"
+author = "Riccardo Riva"
+sha256 = "fc08d0f13cf9e9b07580bb2485a408063c1f9d4b0f67204c3a658a83a3cbfaa8"
+width = 768
+height = 1024
+note = "A large old tree (lower part and most of the crown): short leaning trunk and heavy spreading limbs under a very dense dark dome of foliage."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Ceratonia_siliqua_Szara%C5%84czyn_str%C4%85kowy_2024-01-20_Malaga_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Ceratonia_siliqua_Szara%C5%84czyn_str%C4%85kowy_2024-01-20_Malaga_01.jpg/1280px-Ceratonia_siliqua_Szara%C5%84czyn_str%C4%85kowy_2024-01-20_Malaga_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "dde4dc9d7b111f6ac305ae9da105a09a56dd15658a4e880fdcd1ce444429e7db"
+width = 1280
+height = 1707
+note = "The base of an old trunk: massively swollen, knobbed and hollowed, grey bark finely cracked into small scales."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Ceratonia_siliqua_Szara%C5%84czyn_str%C4%85kowy_2024-01-20_Malaga_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Ceratonia_siliqua_Szara%C5%84czyn_str%C4%85kowy_2024-01-20_Malaga_03.jpg/1280px-Ceratonia_siliqua_Szara%C5%84czyn_str%C4%85kowy_2024-01-20_Malaga_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "afbff527711aa4b3c7acc6d1e37aedf3ca88a4c8d33aac5bb2b9e2892b2701b3"
+width = 1280
+height = 1707
+note = "Pinnate leaves against the sky: broad oval, round-tipped, often notched leaflets in opposite pairs on reddish-yellow rachises, with thick dark limbs behind."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/339174178"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/616946063/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "1aee77c218a5d0ed951ae58da96e6372c0dda25777a61d454984e7995677bd94"
+width = 768
+height = 1024
+note = "An old fluted, twisted trunk with rough grey-brown bark and a broken limb."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/131425217"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/223657432/large.jpg"
+license = "CC0"
+author = "Martin Genner"
+sha256 = "51986c4733a68fe76a8cdf5f9e0b423a9f714ff7e84944e24fac4e9007acec44"
+width = 768
+height = 1024
+note = "Ripe long flat dark brown pods hanging in small groups from a woody branch."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Ceratonia_siliqua_2020-10-03_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ceratonia_siliqua_2020-10-03_01.jpg/1280px-Ceratonia_siliqua_2020-10-03_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "c1bf4a8db6928a1073e54d83b024230f36a234efb88787ff66ad951d2ea9ddc4"
+width = 1280
+height = 960
+note = "Autumn flowering: short red spikes of tiny petal-less flowers straight from a thick reddish-brown branch among glossy leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.0
+max = 12.0
+source = "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Ceratonia_siliqua.PDF"
+quote = "Ceratonia siliqua is an evergreen shrub or tree up to 10 m high, crown broad semi-spherical, thick trunk [Also https://landscapeplants.oregonstate.edu/plants/ceratonia-siliqua: \"about 30-40 ft (10-12 m) tall\"; min 6 m chosen under the 8 m low end of RHS \"8-12 metres\" max height]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.0
+max = 14.0
+source = "https://www.treesandshrubsonline.org/articles/ceratonia/ceratonia-siliqua/"
+quote = "Tree (rarely shrub) to 10 m; crown hemispherical, to 14 m wide. [min 6 m: https://www.rhs.org.uk/plants/3403/wd/details gives \"Max Spread 4-8 metres\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://www.treesandshrubsonline.org/articles/ceratonia/ceratonia-siliqua/"
+quote = "12–30 × 3–15 cm; leaflets 4–8(–12) [min 10 cm from ICRAF \"Leaves 10-20 cm long\"]"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 4
+max = 12
+source = "https://www.treesandshrubsonline.org/articles/ceratonia/ceratonia-siliqua/"
+quote = "leaflets 4–8(–12) [Note: ICRAF says \"4-10 normally opposite pairs\", Oregon State \"3-7 leaflets\"; Trees and Shrubs Online used]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Ceratonia_siliqua.PDF"
+quote = "Leaflets 3-7 cm long, ovate to elliptic"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Ceratonia_siliqua.PDF"
+quote = "10-30 x 1.5-3.5 cm, about 1 cm thick"
+
+[[trait]]
+name = "pod_width"
+unit = "m"
+min = 0.015
+max = 0.035
+source = "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Ceratonia_siliqua.PDF"
+quote = "10-30 x 1.5-3.5 cm, about 1 cm thick"

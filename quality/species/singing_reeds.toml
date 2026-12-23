@@ -1,0 +1,109 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Syringocalamus"
+name = "Singing reeds"
+biome = "fantasy"
+layer = "ground"
+tree = false
+habitat = "Shallow water and deep mud along windy shores and river mouths. Many clumps side by side, each its own spiral."
+spacing_m = [1.2, 3.0]
+
+[look]
+habit = "Organ pipes set in a spiral. Each clump is a single file of 21 to 34 upright, leafless tubes, standing about one tube's width apart along a spiral like a snail shell drawn on the ground, 1.25 to 1.75 turns. The oldest, in the centre, is the tallest, and each next one is a little shorter, down to a knee-high one at the outer end. So the tops form a smooth ramp that winds up to the middle. The tubes are cut off at a slant at the top and open. Young: a short curved row like pan pipes. Old: centre tubes split and grey, some fallen."
+branching = "Tubes grow one after another from a root that creeps in a spiral; none branches. All stand upright, leaning less than 4 degrees. Each has 4 to 7 joints, evenly spaced in one tube."
+bark = "none. Tubes: smooth, hard, waxy, straw-gold (0.46, 0.33, 0.10), ageing to silver-grey (0.36, 0.34, 0.29) from the centre outward. Each joint is a slightly raised ring, oxblood red (0.16, 0.02, 0.015), 0.01 to 0.02 m high, with a colour halo that runs 0.03 m up. The inside of the open top is dark (0.03, 0.02, 0.012). Green only on the 2 or 3 youngest, outermost tubes (0.20, 0.28, 0.06)."
+leaves = "No blades. Each tube has one ribbon: a single papery strip, 0.25 to 0.45 m long and 0.015 to 0.025 m wide, cream (0.62, 0.55, 0.38), pointed, that hangs from the lower lip of the slanted top like a tongue. The tubes do the green work while young; the ribbon is a dry leaf sheath."
+flowers_fruit = "Just above the uppermost joint of each tube is the voice: one level slit with a sharp upper lip, a third of the tube's girth wide and 0.008 to 0.015 m high, all facing outward. In August a fluffy cream seed plug sits in the open top until wind drives it out."
+seasons = "March to June: new tubes at the outer end, green and mute, with the slit still closed by a skin. July: they turn gold and begin to sound. September: seed fluff blows out. Winter: all stand, silver and gold, with ice collars at the water line; the ribbons are torn short. Over a day: sounds most with the sea wind of the afternoon, silent at dawn."
+logic = "Its roots stand in mud without oxygen. Wind across the open tops of the tall tubes sucks air out, the short ones let fresh air in, and so air flows down through the root, past the closed joints in fine channels in the tube wall; real reeds breathe through broken stems in this way. That is why there must be tall and short tubes and why they are open. The tone is a by-product. The creeping root turns in a spiral because the clump then shields its own youngest tubes from waves. The space above the top joint sounds like a stopped pipe: 0.2 to 0.7 m of it gives about 430 down to 120 Hz, so the tall ones hum low and the short ones whistle higher."
+glow = "No part glows. Its special effect is sound: one steady soft tone per tube, louder with wind, and the clump's chord changes with the direction of the wind because the slits face outward."
+wind = "The tubes are stiff: tops move by 0.03 to 0.08 m, about once a second for tall ones and three times for short ones, so the ramp ripples from the outer end to the centre. What shows the wind are the ribbons: all stream the same way and flutter 4 to 6 times a second."
+scale = "The centre tubes are taller than a 1.8 m person with an arm raised, the outermost reach the knee; the clump could be hugged by one or two people, and a tube is as thick as a broom handle or a wrist."
+recognise = [
+    "Bare golden tubes in a single file that winds in a spiral, not a random tuft.",
+    "Heights step down smoothly from the tallest in the centre to a knee-high one at the outer end.",
+    "Tube tops are open and cut at a slant, with one pale ribbon hanging from each.",
+    "Dark red rings at the joints; no leaf blades and no seed heads or brown clubs.",
+]
+confused_with = "Bamboo or common reed: leafy, branching or plumed, all of similar height in a random stand. Cattails have brown clubs. Horsetail is thin, green and uneven. No sibling has upright plain tubes."
+
+[build]
+closest = "giant_bamboo"
+parts = ["stem", "leaf"]
+hard = "Tubes placed along a spiral with height tied to position, where Sylva scatters stems at random. Open, hollow, slanted ends with a visible inside. One ribbon per tube that streams in the wind while the tube hardly moves. Sound is up to the game; tube lengths should be exported so that the tones can match."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.1
+max = 3.2
+source = "brief"
+quote = "Tallest tube, in the centre: above a person's head."
+
+[[trait]]
+name = "shortest_tube_height"
+unit = "m"
+min = 0.4
+max = 0.65
+source = "brief"
+quote = "The outermost full-grown tube, about knee height, so the ramp is steep enough to be seen."
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.7
+max = 1.2
+source = "brief"
+quote = "Across the spiral. Follows from the number of tubes with one tube's width between them."
+
+[[trait]]
+name = "tube_count"
+unit = "count"
+min = 21
+max = 34
+source = "brief"
+quote = "Enough for a smooth ramp over more than one turn."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.035
+max = 0.06
+source = "brief"
+quote = "Thick for a reed; the open tops must be visible from 5 m. Tall tubes are the thicker ones."
+
+[[trait]]
+name = "spiral_turn"
+unit = "deg"
+min = 450.0
+max = 630.0
+source = "brief"
+quote = "One and a quarter to one and three quarter turns, so the spiral is clear from slightly above."
+
+[[trait]]
+name = "ribbon_length"
+unit = "m"
+min = 0.25
+max = 0.45
+source = "brief"
+quote = "Long enough to stream in the wind, short enough not to hide the joints."
+
+[[trait]]
+name = "top_cut_angle"
+unit = "deg"
+min = 35.0
+max = 50.0
+source = "brief"
+quote = "Slant of the open end against level; shows the dark inside from the side."
+
+[[trait]]
+name = "joint_count"
+unit = "count"
+min = 4
+max = 7
+source = "brief"
+quote = "Per tube, tall tubes having more."

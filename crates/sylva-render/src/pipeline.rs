@@ -8,7 +8,10 @@ use image::RgbaImage;
 use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
 use wgpu::util::DeviceExt;
 
-const SHADOW_SIZE: u32 = 4096;
+/// Pictures get a finer shadow map than the studio's live view. In a coarse one the needles of a tall tree do not shade each other.
+fn shadow_size(target: wgpu::TextureFormat) -> u32 {
+    if target == HDR_FORMAT { 8192 } else { 4096 }
+}
 
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
@@ -18,6 +21,7 @@ struct Vertex {
     uv: [f32; 2],
     color: [f32; 3],
     wind_w: f32,
+    sky: [f32; 4],
 }
 
 #[repr(C)]
@@ -28,6 +32,7 @@ struct Instance {
     m2: [f32; 4],
     m3: [f32; 4],
     tint_phase: [f32; 4],
+    sky: [f32; 4],
 }
 
 impl Instance {
@@ -38,10 +43,11 @@ impl Instance {
             m2: [0.0, 0.0, 1.0, 0.0],
             m3: [0.0, 0.0, 0.0, 1.0],
             tint_phase: [0.0, 0.0, 1.0, 0.0],
+            sky: [0.0, 0.0, 0.0, 1.0],
         }
     }
 
-    fn from_mat4_proto(m: Mat4, tint: f32, phase: f32, occ: f32, proto_id: f32) -> Self {
+    fn from_mat4_proto(m: Mat4, tint: f32, phase: f32, occ: f32, proto_id: f32, sky: glam::Vec4) -> Self {
         let cols = m.to_cols_array_2d();
         Self {
             m0: cols[0],
@@ -49,6 +55,7 @@ impl Instance {
             m2: cols[2],
             m3: cols[3],
             tint_phase: [tint, phase, occ, proto_id],
+            sky: sky.to_array(),
         }
     }
 }
@@ -77,6 +84,8 @@ pub enum DiagMode {
     PrototypeClusters = 2,
     BranchOrderSkel = 3,
     VoxelLightOcclusion = 4,
+    /// The surface's own colour, without any light.
+    Albedo = 5,
 }
 
 /// Which representation of the plant to draw.
@@ -353,8 +362,8 @@ impl SylvaRenderer {
         let shadow_tex = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("shadow_map"),
             size: wgpu::Extent3d {
-                width: SHADOW_SIZE,
-                height: SHADOW_SIZE,
+                width: shadow_size(target_format),
+                height: shadow_size(target_format),
                 depth_or_array_layers: 1,
             },
             mip_level_count: 1,
@@ -476,6 +485,7 @@ impl SylvaRenderer {
                     2 => Float32x2,
                     3 => Float32x3,
                     4 => Float32,
+                    10 => Float32x4,
                 ],
             }),
             Some(wgpu::VertexBufferLayout {
@@ -487,6 +497,7 @@ impl SylvaRenderer {
                     7 => Float32x4,
                     8 => Float32x4,
                     9 => Float32x4,
+                    11 => Float32x4,
                 ],
             }),
         ];
@@ -547,7 +558,7 @@ impl SylvaRenderer {
             cache: None,
         });
 
-        let hdr = [("HDR", f64::from(u8::from(target_format == HDR_FORMAT)))];
+        let hdr = [("HDR", f64::from(u8::from(target_format == HDR_FORMAT))), ("SHADOW_PX", f64::from(shadow_size(target_format)))];
         let to_target = || wgpu::PipelineCompilationOptions { constants: &hdr, ..Default::default() };
         let mk_main = |label, cull| {
             device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
@@ -791,7 +802,9 @@ impl SylvaRenderer {
     }
 
     pub fn upload_asset(&self, asset: &GeneratedAsset) -> GpuAsset {
-        let skeleton = upload_mesh(&self.device, &asset.skeleton_mesh);
+        // Drafts and other programs' models come without measured light; a smooth crown stands in for it.
+        let crown = sylva_core::CrownField::measure(asset);
+        let skeleton = upload_lit(&self.device, &asset.skeleton_mesh, crown);
         let bones_overlay = upload_mesh(&self.device, &build_bones_overlay_mesh(&asset.graph.skeleton));
         let identity_inst = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("id_inst"),
@@ -812,6 +825,7 @@ impl SylvaRenderer {
                     org.wind_phase[i],
                     org.occlusion_rank[i],
                     pid as f32,
+                    org.sky.get(i).copied().or(crown.map(|c| glam::Vec4::W * c.ambient(org.position[i]))).unwrap_or(glam::Vec4::W),
                 ));
             }
         }
@@ -866,7 +880,7 @@ impl SylvaRenderer {
         let m_mat = Mat4::from_translation(m_pos);
         let mannequin_inst = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("mannequin_inst"),
-            contents: bytemuck::bytes_of(&Instance::from_mat4_proto(m_mat, 0.0, 0.0, 1.0, 0.0)),
+            contents: bytemuck::bytes_of(&Instance::from_mat4_proto(m_mat, 0.0, 0.0, 1.0, 0.0, glam::Vec4::W)),
             usage: wgpu::BufferUsages::VERTEX,
         });
 
@@ -881,7 +895,7 @@ impl SylvaRenderer {
         let mut impostor = None;
         if let Some(set) = &asset.lods {
             for l in &set.levels {
-                lods.push([0u8, 1, 2].map(|m| upload_mesh(&self.device, &l.mesh.split_by_material(m))));
+                lods.push([0u8, 1, 2].map(|m| upload_lit(&self.device, &l.mesh.split_by_material(m), crown)));
             }
             if let (true, Some(a), Some(n), Some(o), Some(t)) =
                 (set.uses_alpha_cards, &set.lod_card_albedo, &set.lod_card_normal, &set.lod_card_orm, &set.lod_card_sss)
@@ -912,7 +926,7 @@ impl SylvaRenderer {
         }
 
         GpuAsset {
-            crown: sylva_core::CrownField::measure(asset),
+            crown,
             lods,
             card_bind,
             impostor,
@@ -965,11 +979,17 @@ impl SylvaRenderer {
             let half = if gpu.use_scale_rod { 0.28 } else { 0.95 };
             full_ext = full_ext.max((gpu.mannequin_pos + Vec3::Y * half - mid).length() + half);
         }
-        // The whole plant in every view: a map cropped to the view leaves a straight edge on the ground.
-        let (scenter, ext) = (mid, full_ext);
         let deep = full_ext * 2.1;
-        let lview = look_at_rh(scenter + sun_dir * deep, scenter, Vec3::Y);
-        let lproj = orthographic_rh(-ext, ext, -ext, ext, 0.0, deep * 2.0);
+        let lview = look_at_rh(mid + sun_dir * deep, mid, Vec3::Y);
+        // The whole plant in every view: a map cropped to the view leaves a straight edge on the ground. But no more than the plant: across, a tall
+        // tree is a third of its height, and there the needles need the pixels. A little room is left for wind.
+        let half = (gpu.bounds_max - gpu.bounds_min) * 0.5;
+        let across = |axis: glam::Vec4| (axis.truncate().abs().dot(half) * 1.06 + 0.01).min(full_ext);
+        let (mut w, mut h) = (across(lview.row(0)), across(lview.row(1)));
+        if settings.show_mannequin {
+            (w, h) = (full_ext, full_ext);
+        }
+        let lproj = orthographic_rh(-w, w, -h, h, 0.0, deep * 2.0);
         let light_vp = lproj * lview;
 
         let diag_f = settings.diag_mode as u32 as f32;
@@ -1374,6 +1394,16 @@ fn draw_mesh<'a>(
     rp.draw_indexed(0..mesh.index_count, 0, 0..count);
 }
 
+fn upload_lit(device: &wgpu::Device, mesh: &MeshData, crown: Option<sylva_core::CrownField>) -> GpuMesh {
+    match crown {
+        Some(c) if mesh.sky.is_empty() => {
+            let sky = mesh.positions.iter().map(|p| glam::Vec4::W * c.ambient(*p)).collect();
+            upload_mesh(device, &MeshData { sky, ..mesh.clone() })
+        }
+        _ => upload_mesh(device, mesh),
+    }
+}
+
 fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
     let mut verts = Vec::with_capacity(mesh.positions.len());
     for i in 0..mesh.positions.len() {
@@ -1383,6 +1413,7 @@ fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
             uv: mesh.uvs.get(i).copied().unwrap_or(glam::Vec2::ZERO).to_array(),
             color: mesh.colors.get(i).copied().unwrap_or(Vec3::ONE).to_array(),
             wind_w: mesh.wind_weights.get(i).copied().unwrap_or(0.0),
+            sky: mesh.sky.get(i).map_or([0.0, 0.0, 0.0, 1.0], |s| s.to_array()),
         });
     }
     if verts.is_empty() {
@@ -1392,6 +1423,7 @@ fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
             uv: [0.0; 2],
             color: [1.0; 3],
             wind_w: 0.0,
+            sky: [0.0, 0.0, 0.0, 1.0],
         });
     }
     let indices: &[u32] = if mesh.indices.is_empty() { &[0, 0, 0] } else { &mesh.indices };

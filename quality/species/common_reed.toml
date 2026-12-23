@@ -1,0 +1,156 @@
+species = "Phragmites australis"
+genus = "Phragmites"
+name = "Common reed"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Fens, lake and river margins and brackish marshes, rooted in mud or shallow water, in dense single-species beds spread by creeping rhizomes."
+spacing_m = [0.05, 0.3]
+
+[look]
+habit = "A bed, not a clump: hundreds of unbranched straight canes standing close together and nearly upright from creeping rhizomes, all much the same height, so the bed has a flat, soft top and reads as a wall of vertical lines at its edge. Each cane is leafy from low down to just under the plume in summer. Canes lean and sway together downwind. In winter the bed is straw-coloured canes, most leaves gone, plumes still on top, with a tangle of broken stems and litter at the foot."
+branching = "None above ground in the normal case: one round, hollow, jointed cane per shoot, unbranched, with a node every short interval, each node carrying one leaf whose sheath wraps the cane. New shoots come up singly or a few together from the rhizome, which runs horizontally in the mud."
+bark = "none. The cane is smooth and dull, green to yellow-green in summer with darker nodes, partly hidden by the leaf sheaths; tan to straw-coloured when dead."
+leaves = "Flat, long, narrow blades tapering to a fine drawn-out point, parallel-veined, blue-green or grey-green, stiff and leathery, with rough edges. One per node, alternate up the cane, standing out at an angle from it and arching or all swinging to the same side in wind; the outer third often hangs. Each blade narrows where it meets the sheath; a short fringe of white hairs sits at the junction, and it is often marked dark purple there."
+flowers_fruit = "One large plume (panicle) at the top of each flowering cane, dense, feathery, branched, leaning to one side with drooping branch ends. Young plumes are purple to purple-brown and glossy; ripe ones silver-buff or grey-brown and fluffy from long silky hairs in the spikelets."
+seasons = "Apr-May new green shoots among old straw canes; Jun-Jul tall and fully green; Aug-Sep purple plumes; Oct-Nov plumes turn silver-buff and fluffy, leaves yellow then tan; Dec-Mar bare straw canes with weathered plumes, many still standing."
+recognise = ["Dense bed of tall, straight, unbranched canes of about equal height, taller than a person", "A feathery plume at the cane tip, leaning to one side, purple when young and silver-buff when ripe", "Flat grey-green blades set alternately all the way up the cane, often all streaming one way", "Straw-coloured standing canes and plumes through winter"]
+confused_with = "Giant reed (Arundo donax) is much stouter and taller with broader leaves that clasp in two neat ranks and a stiffer upright plume; reed canary grass is about half the height with a narrow, stiff, clumped flower head; cattail has brown sausage-shaped heads and no leaves on a jointed cane; pampas grass is a tussock with its leaves at the base."
+
+[build]
+closest = "giant_bamboo"
+parts = ["stem", "leaf", "plume", "root"]
+hard = "The unit of the look is a bed of thousands of thin canes, so it needs a patch plant or instancing with per-cane variation, and a far stand-in that keeps the vertical lines and soft plume top. Thin canes (under 15 mm) and narrow blades alias at distance. The one-sided lean of plumes and leaves must follow wind direction. The winter state (dead tan canes, no leaves, fallen litter) is a separate look. Shoot density and leaves per cane were not sourced from a page that was opened."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/220415944"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/390247058/original.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder"
+sha256 = "61ee7cdb6adcefa01cda435283fc41c2a09fd58123d9b707e399dc39ac41f5ea"
+width = 2048
+height = 1536
+note = "Summer bed at a water's edge: a solid block of upright green canes rising straight from the water, all much the same height, leafy to the top, with a ragged soft upper line where old plumes stick out."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/207016317"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/366122599/original.jpg"
+license = "CC BY 4.0"
+author = "Stanislav Murashkin"
+sha256 = "007b22081a1ef00390c7ef8029be9c58dce15157fbee2ccac0b58d143040cb9d"
+width = 2048
+height = 1733
+note = "Bare winter bed: hundreds of thin straw-coloured canes, nearly vertical and parallel, few leaves left, with a mat of broken stems and litter at the water line."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/107071766"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/180008271/original.jpg"
+license = "CC0"
+author = "Tom Erler"
+sha256 = "4eb1046ebbf3069a3f399522bba91b6488e0d3526501eaab2bcc56ac0a888118"
+width = 1536
+height = 2048
+note = "Late-season canes above a bed: long thin stems curving over at the top, each ending in a dark drooping one-sided plume well above the mass."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/67443817"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/108967885/original.jpeg"
+license = "CC0"
+author = "insiderelic"
+sha256 = "af3d0c1f3d5fc58fd6324fbddddb8fe7766b7ea705914af69734e0439f4259ec"
+width = 1536
+height = 2048
+note = "Cane close up: broad blue-green parallel-veined blades set alternately, one per node, each base flaring from the sheath with a dark purple patch and white hairs at the junction."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/387131312"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/708874257/original.jpg"
+license = "CC0"
+author = "Sim Elliott"
+sha256 = "4aaedf7801556ef63f8dad4523a3ef80c5d5dfaca7477974b3c865b4c3284e40"
+width = 1536
+height = 2048
+note = "Leaves and young plumes: narrow grey-green blades with long fine points, all swept at a shallow angle, plumes loose and purplish."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/58328159"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93109444/original.jpeg"
+license = "CC0"
+author = "Stephen James McWilliam"
+sha256 = "c675d62a3bfb324f9ee72a8013a9c19ffa2ef5c3627ae221894c76e504b73a6e"
+width = 2048
+height = 1365
+note = "Young panicle: purple-red, many slender drooping branches all hanging to one side, glossy, with leaf blades beside it."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/195771037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/344497141/original.jpg"
+license = "CC BY 4.0"
+author = "Donald Davesne"
+sha256 = "3caaf342a1da298bb355d14e844c4dc16febc54259fc7d2d36f719c354570db1"
+width = 2048
+height = 1362
+note = "Autumn bed in low sun: fat fluffy silver-buff plumes all leaning the same way, with yellowing narrow leaves below."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 4.0
+source = "https://gobotany.nativeplanttrust.org/species/phragmites/australis/"
+quote = "\"Plant height 150–400 cm\" [Also https://nzflora.info/factsheet/Taxon/Phragmites-australis.html: \"Robust perennials 1.5–3 m\"; https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Phragmites~australis: \"to 6 m high\"; https://plants.ces.ncsu.edu/plants/phragmites-australis/: \"This grass will grow 12-20 feet tall\"] [Note: used the Go Botany range; taller figures are for warm rich sites]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://gobotany.nativeplanttrust.org/species/phragmites/australis/"
+quote = "\"Stem thickness at base 5–15 mm\""
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.6
+source = "https://gobotany.nativeplanttrust.org/species/phragmites/australis/"
+quote = "\"Leaf blade length 15–40 cm\" [Also https://nzflora.info/factsheet/Taxon/Phragmites-australis.html: \"Leaf-blade 40–60 × 1–3 cm\"] [Note: min from Go Botany, max from the Flora of New Zealand]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://nzflora.info/factsheet/Taxon/Phragmites-australis.html"
+quote = "\"Leaf-blade 40–60 × 1–3 cm\" [Also https://gobotany.nativeplanttrust.org/species/phragmites/australis/: \"Leaf blade width 20–40 mm\"] [Note: min from the first, max from the second]"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.15
+max = 0.35
+source = "https://gobotany.nativeplanttrust.org/species/phragmites/australis/"
+quote = "\"Inflorescence length 150–350 mm\" (converted from mm)"
+
+[[trait]]
+name = "panicle_width"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "https://gobotany.nativeplanttrust.org/species/phragmites/australis/"
+quote = "\"Inflorescence width 80–200 mm\" (converted from mm)"
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.012
+max = 0.015
+source = "https://gobotany.nativeplanttrust.org/species/phragmites/australis/"
+quote = "\"Spikelet length 12–15 mm\""

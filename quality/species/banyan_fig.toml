@@ -1,0 +1,160 @@
+species = "Ficus benghalensis"
+genus = "Ficus"
+family = "Moraceae"
+name = "Banyan (Bengal fig)"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Tropical and subtropical monsoon and rain forest of the Indian subcontinent; very widely planted by temples, villages and roads as a shade tree."
+spacing_m = [30.0, 60.0]
+
+[look]
+habit = "A very wide, low, dense evergreen dome, always broader than tall, often by several times. A young tree has one fluted trunk and a rounded crown; with age long, nearly horizontal limbs reach out and drop aerial roots, which thicken into new trunks, so an old tree becomes a grove of columns under one continuous canopy, with shaded open floor between. The main trunk is a fused, buttressed bundle of many strands, sometimes hollow or lost. Seedlings often start on another tree and wrap it in a lattice of roots."
+branching = "Short massive trunk dividing low into several very thick limbs that run out nearly level, rising gently, many metres. Limbs carry upright secondary branches and twigs that end in clusters of leaves; young twigs are stout, hairy, and ringed where stipules fell. Aerial roots are the signature: (1) young ones are thin, hanging, string- to rope-like, reddish-brown to tan, straight under gravity, often in tassels or curtains from the underside of limbs, ending in mid-air; (2) once one touches soil it tightens, turns grey and woody and thickens into a straight or slightly twisted column from a few centimetres to over 0.5 m; (3) neighbouring roots touch and fuse into braided, fluted pillars. Columns stand vertically under the limbs they support, most densely near the trunk and scattered toward the rim."
+bark = "Smooth, pale grey to grey-brown, thin, with faint horizontal rings and small dots; old trunks are not deeply furrowed but lumpy and fluted from fused roots. Young aerial roots are brown and fibrous; prop roots turn smooth light grey like the trunk. Broken parts bleed white latex."
+leaves = "Simple, alternate, clustered toward twig tips. Broadly ovate to elliptic, 0.1 to 0.3 m long, 0.07 to 0.2 m wide, blunt tip, heart-shaped or rounded base, entire edge. Very thick and leathery; upper side glossy dark green with a prominent pale yellowish-green midrib and lateral veins (a few strong basal veins and several pairs above); underside paler, dull, finely hairy. Petiole stout, 15 to 70 mm, hairy. New leaves unfold from a pointed stipule sheath and are lighter, sometimes bronze-tinged."
+flowers_fruit = "No visible flowers. Figs sit in pairs, stalkless, in leaf axils: round to slightly flattened, 10 to 25 mm, green turning orange-red to scarlet, with 3 small bracts at the base and a flat pore at the tip."
+seasons = "Evergreen; new leaf flushes and ripening figs occur several times a year. In dry seasons the crown thins a little."
+recognise = ["many vertical prop-root trunks under one wide crown", "curtains and tassels of thin hanging brown aerial roots", "large thick oval leaves with pale veins", "pairs of stalkless red figs in the leaf axils", "low dome much wider than tall"]
+confused_with = "Ficus microcarpa (Chinese banyan) has small leaves under 10 cm and fine thin roots; Ficus religiosa has thin heart leaves with a long drip tip and hardly any prop roots; Ficus elastica has longer glossy leaves with many close parallel veins and a red stipule sheath."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "root", "leaf", "fruit"]
+hard = "Aerial roots are the main job. They start on the underside of near-horizontal limbs, hang straight down, stop at various heights when young, and where they reach ground become load-bearing trunks that flare slightly at the foot and at the joint with the limb; several merge into one fluted column. Sylva needs hanging roots as their own thing (not branches: no leaves, no tropism toward light), ground contact, thickening after contact, and fusing. The crown must spread far past the main trunk. No source gave a usual crown width, trunk diameter for an ordinary grown tree, or prop-root size or number; root sizes in look.branching are judged from photos. Published crown widths are for record old trees. The only trunk figure found is a maximum: 'a trunk to 150 cm in diameter' (https://levypreserve.org/plant-listings/ficus-benghalensis/)."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 24.5
+max = 30.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2899"
+quote = "it is a big tree that grows up to 30 m tall with a wide spreading crown. [Also https://en.wikipedia.org/wiki/The_Great_Banyan: \"the highest branch rises to 24.5 m (80 ft)\"] [Note: min is that of the very old Calcutta tree, max the usual upper figure; a young planted tree is much lower]"
+
+[[trait]]
+name = "old_specimen_crown_width"
+unit = "m"
+min = 131.0
+max = 180.0
+source = "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_benghalensis.PDF"
+quote = "known to reach more than 180 m in diameter with a forest of secondary trunks [Also https://ntbg.org/database/plants/detail/Ficus-benghalensis: \"One banyan tree planted 200 years ago in the Calcutta Botanical Garden in India has a crown of over 430 feet in diameter.\"] [Note: converted 430 ft; these are record old trees, not a usual size. For a game tree choose 40 to 60 m and say it is a judgement]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_benghalensis.PDF"
+quote = "Leaves broadly ovate, obtuse, the base cordate; lamina 10-30 cm long, 7-20 cm wide, very coriaceous, puberulous beneath"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_benghalensis.PDF"
+quote = "lamina 10-30 cm long, 7-20 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.015
+max = 0.07
+source = "https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_benghalensis.PDF"
+quote = "petiole 1.5-7 cm long, 5 mm wide, puberulous"
+
+[[trait]]
+name = "fig_diameter"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2899"
+quote = "Fruits are borne in pairs in the leaf axils. They are globose to depressed-globose, measuring 1-2.5 cm in diameter [Also https://apps.worldagroforestry.org/treedb/AFTPDFS/Ficus_benghalensis.PDF: \"Figs paired, sessile, puberlous, depressed-globular, 1.5-2 cm diam.\"]"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/213158286"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/376700404/large.jpeg"
+license = "CC BY 4.0"
+author = "T R Shankar Raman"
+sha256 = "729aee6f80e3f7d249f06bd6e465112727b5687f1f9bde7b46c94e99bc7b9384"
+width = 1024
+height = 469
+note = "A wild old banyan seen whole: a broad dome wider than tall, its middle filled with dozens of vertical pale prop roots of many thicknesses under spreading limbs, thinner roots still hanging short of the ground at the edges."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/335697939"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/609896519/large.jpg"
+license = "CC BY 4.0"
+author = "P Jeganathan"
+sha256 = "9869c1876744f6595ce1ce7f89cef901c77339fb18600a965f12d3e0d699267b"
+width = 1024
+height = 769
+note = "Roadside tree in full leaf: a very dense, dark, rounded dome, wider than tall, nearly as high as a four-storey building, hanging roots filling the shadow under the crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/114153488"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192795211/large.jpg"
+license = "CC BY 4.0"
+author = "Yoav Daniel Bar-Ness"
+sha256 = "5918c918a7280a9b4c9ab8f90e485a4b8a91cbb211ebc96700a74d4b730d03a0"
+width = 1024
+height = 768
+note = "Inside an old temple banyan, people for scale: many pale grey column roots (bases painted white) under long level limbs, thin ropes of young root hanging between them, the columns flaring into several toes at the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/114144111"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192783985/large.jpg"
+license = "CC BY 4.0"
+author = "Yoav Daniel Bar-Ness"
+sha256 = "bdbedb6507ed7dda1f59f93aa0af306661bf71571adeb2b171fe804c0c6ea217"
+width = 1024
+height = 768
+note = "The fused central mass: a trunk far wider than a person is tall, made of countless braided vertical roots, with separate thin columns standing around it and crooked surface roots at the foot."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/6870288"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8759689/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacky Judas"
+sha256 = "395e91bde45e22beb57fe63120cab00351d5309616737ebd6947f2d3e99da91a"
+width = 683
+height = 1024
+note = "Prop roots close up: smooth pale grey bark with small pale dots, roots twisted and welded into fluted pillars, splitting into finger-like feet on the leaf-littered ground."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/246287835"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/439634342/large.jpeg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy"
+sha256 = "75f055c53a0242f6f118db23dfb097bf004d5f6b12c71b660205da69a5cacfee"
+width = 1024
+height = 768
+note = "Young aerial roots: long straight reddish-brown cords hanging in tassels and curtains from limbs, mostly ending in mid-air, among light green young shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/75262116"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/123101899/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Fazekas"
+sha256 = "4271e0228df4a452c25792049ce69f9b10809182fd2f05dd01cd5976431f8e35"
+width = 768
+height = 1024
+note = "Upper leaf side: broad oval blades with blunt tips, glossy dark green, pale yellow midrib and a few strong veins fanning from the base then pinnate, stout pale petioles clustered at the twig end with a red fig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/253630126"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/454178408/large.jpeg"
+license = "CC BY 4.0"
+author = "Алёна Осипова"
+sha256 = "38b956d5b2cf8b3330e5b411756586acbe1a8c2862244698245bdad6a9e65d90"
+width = 768
+height = 1024
+note = "Leaves from below, lighter yellow-green with raised veins and pale margin, beside a cluster of stalkless round figs, orange-red to purple, with a dark pore."

@@ -24,21 +24,13 @@ struct Globals {
 @group(1) @binding(3) var orm_tex: texture_2d<f32>;   // Linear ORM: R=AO, G=Roughness, B=Metallic
 @group(1) @binding(4) var sss_tex: texture_2d<f32>;   // Linear Thickness / SSS mask
 
-// Canopy sky visibility: one function of position, so every representation of a plant is lit alike.
-fn crown_ambient(p: vec3<f32>) -> f32 {
-    if g.crown_h.w < 0.5 {
-        return 1.0;
-    }
-    let r = min(length((p - g.crown_c.xyz) / g.crown_h.xyz), 1.0);
-    return 0.38 + 0.62 * r * r;
-}
-
 struct VertIn {
     @location(0) pos: vec3<f32>,
     @location(1) normal: vec3<f32>,
     @location(2) uv: vec2<f32>,
     @location(3) color: vec3<f32>,
     @location(4) wind_w: f32,
+    @location(10) sky: vec4<f32>,
 };
 
 struct InstIn {
@@ -47,6 +39,7 @@ struct InstIn {
     @location(7) m2: vec4<f32>,
     @location(8) m3: vec4<f32>,
     @location(9) tint_phase: vec4<f32>, // x = tint shift, y = wind_phase, z = occ_rank, w = proto_id
+    @location(11) sky: vec4<f32>,
 };
 
 struct VertOut {
@@ -58,6 +51,9 @@ struct VertOut {
     @location(5) occ: f32,
     @location(6) proto_id: f32,
     @location(7) wind_w: f32,
+    // Share of the open sky's light that arrives (w + xyz . normal), of this point and of its instance. The two multiply.
+    @location(8) sky: vec4<f32>,
+    @location(9) @interpolate(flat) inst_sky: vec4<f32>,
 };
 
 fn build_inst_mat(inst: InstIn) -> mat4x4<f32> {
@@ -115,6 +111,8 @@ fn vs_main(v: VertIn, inst: InstIn) -> VertOut {
     out.occ = clamp(inst.tint_phase.z, 0.0, 1.0);
     out.proto_id = inst.tint_phase.w;
     out.wind_w = v.wind_w;
+    out.sky = v.sky;
+    out.inst_sky = inst.sky;
     return out;
 }
 
@@ -140,10 +138,15 @@ fn perturb_normal(n: vec3<f32>, wp: vec3<f32>, uv: vec2<f32>, map_n: vec3<f32>, 
 
 fn pcf_shadow(n: vec3<f32>, world_pos: vec3<f32>) -> f32 {
     let m = g.light_view_proj;
-    let texel_m = 2.0 / (4096.0 * length(vec3<f32>(m[0][0], m[1][0], m[2][0])));
-    // Step off the surface on its sunny side by the width of the filter, so it never shades itself.
+    let across = vec3<f32>(m[0][0], m[1][0], m[2][0]);
+    let up = vec3<f32>(m[0][1], m[1][1], m[2][1]);
+    // Size of a texel on the plant, both ways: the map is as narrow as the plant is.
+    let texel_m = 2.0 / (SHADOW_PX * vec2<f32>(length(across), length(up)));
+    // Step off the surface on its sunny side, so it never shades itself: by what the filter's width makes of its tilt, and no more, or needles
+    // that lie close by are skipped.
     let facing = select(-1.0, 1.0, dot(n, g.sun_dir.xyz) >= 0.0);
-    let lp = m * vec4<f32>(world_pos + n * (facing * 2.2 * texel_m), 1.0);
+    let tilt = abs(vec2<f32>(dot(n, normalize(across)), dot(n, normalize(up))));
+    let lp = m * vec4<f32>(world_pos + n * (facing * 2.2 * dot(tilt, texel_m)), 1.0);
     var proj = lp.xyz / max(lp.w, 1e-5);
     // Ground far down-sun lies beyond the map's depth but is still in the plant's shadow.
     proj.z = min(proj.z, 1.0);
@@ -151,8 +154,8 @@ fn pcf_shadow(n: vec3<f32>, world_pos: vec3<f32>) -> f32 {
     if uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0 || proj.z < 0.0 {
         return 1.0;
     }
-    let bias = texel_m * length(vec3<f32>(m[0][2], m[1][2], m[2][2]));
-    let texel = 1.0 / 4096.0;
+    let bias = 0.5 * min(texel_m.x, texel_m.y) * length(vec3<f32>(m[0][2], m[1][2], m[2][2]));
+    let texel = 1.0 / SHADOW_PX;
     // 16-tap rotated Vogel-disk PCF eliminates blocky shadow stair-stepping across trunks!
     let rot = fract(sin(dot(world_pos.xz, vec2<f32>(12.9898, 78.233))) * 43758.5453) * 6.283185;
     let cr = cos(rot);
@@ -181,6 +184,7 @@ fn aces_tonemap(x: vec3<f32>) -> vec3<f32> {
 
 // Offscreen pictures keep scene light in a float target. Samples are averaged first and tone-mapped last, as engines do.
 override HDR: bool = false;
+override SHADOW_PX: f32 = 4096.0;
 
 /// Scene light that the tone curve turns into this display colour.
 fn from_display(srgb: vec3<f32>) -> vec3<f32> {
@@ -330,12 +334,16 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         n = perturb_normal(n, in.world_pos, in.uv, vec3<f32>(raw_n.x, -raw_n.y, raw_n.z), 1.0);
     }
 
+    if diag_mode == 5 {
+        return vec4<f32>(expose(albedo, 0.0), 1.0);
+    }
+
     // The mesh's own normal: bumps in the texture do not move the surface.
     let shadow = pcf_shadow(surface_n, in.world_pos);
 
     let kind = select(select(select(0, 2, is_accent), 1, is_foliage), 3, is_ground);
-    let sky_vis = select(crown_ambient(in.world_pos), 1.0, is_ground);
-    let lit = shade(albedo, n, v, ao, sky_vis, rough, sss_mask, shadow, kind);
+    let sky = clamp(vec2<f32>(open_to_sky(in.sky, surface_n) * open_to_sky(in.inst_sky, surface_n), open_to_sky(in.sky, -surface_n) * open_to_sky(in.inst_sky, -surface_n)), vec2<f32>(0.0), vec2<f32>(1.0));
+    let lit = shade(albedo, n, v, ao, sky, rough, sss_mask, shadow, kind);
 
     if is_ground {
         let g_fade = smoothstep(26.0, 62.0, length(in.world_pos.xz));
@@ -358,6 +366,11 @@ const SKY_DOWN = vec3<f32>(0.09, 0.09, 0.07);
 /// Light a leaf passes, against what it reflects.
 const LEAF_THROUGH = vec3<f32>(0.8, 1.0, 0.4);
 
+/// Share of the open sky's light on a surface facing `n`, from what was measured there.
+fn open_to_sky(sky: vec4<f32>, n: vec3<f32>) -> f32 {
+    return max(sky.w + dot(sky.xyz, n), 0.0);
+}
+
 /// The sky as a matte surface facing `y` sees it.
 fn sky_light(y: f32) -> vec3<f32> {
     return mix(SKY_DOWN, SKY_UP, y * 0.5 + 0.5);
@@ -366,10 +379,10 @@ fn sky_light(y: f32) -> vec3<f32> {
 // The metallic-roughness material of glTF, as Bevy, Blender and other engines draw it: matte below, a clear skin with 4% reflection
 // above, and leaves that also pass light. Nothing here may be prettier than that, or the plant looks different in the game.
 // `sylva-mesh/src/light.rs` holds the same on the CPU. kind: 0 = bark, 1 = foliage, 2 = accent, 3 = ground
-fn shade(albedo: vec3<f32>, n: vec3<f32>, v: vec3<f32>, ao: f32, sky_vis: f32, rough: f32, sss_mask: f32, shadow: f32, kind: i32) -> vec3<f32> {
+fn shade(albedo: vec3<f32>, n: vec3<f32>, v: vec3<f32>, ao: f32, sky: vec2<f32>, rough: f32, sss_mask: f32, shadow: f32, kind: i32) -> vec3<f32> {
     let l = normalize(g.sun_dir.xyz);
     let sun = vec3<f32>(1.0, 0.93, 0.80) * g.sun_dir.w * 0.92 * shadow;
-    let open = ao * sky_vis;
+    let open = ao * sky.x;
     let agree = min(length(n), 1.0);
     let dir = n / max(length(n), 1e-4);
     // Where a texel stands for surfaces facing every way, its mean direction says nothing about the angle they are seen at.
@@ -394,7 +407,7 @@ fn shade(albedo: vec3<f32>, n: vec3<f32>, v: vec3<f32>, ao: f32, sky_vis: f32, r
 
     var lit = albedo * (1.0 - skin) * (sky_light(n.y) * open + sun * mean_sun(n, l)) + glint + gloss;
     if kind == 1 {
-        lit += albedo * LEAF_THROUGH * sss_mask * (sky_light(-n.y) * open + sun * mean_sun(-n, l));
+        lit += albedo * LEAF_THROUGH * sss_mask * (sky_light(-n.y) * ao * sky.y + sun * mean_sun(-n, l));
     }
     return lit;
 }
@@ -555,15 +568,14 @@ fn fs_impostor(in: ImpOut) -> ImpFragOut {
     let wp = pos * k + g.imp.xyz;
     let v = -rd;
     let n = nrm * k;
-    let sky_vis = crown_ambient(wp);
-    let ao = clamp(orm.r * k / sky_vis, 0.0, 1.0);
+    let ao = orm.r * k;
     let mask = orm.b * k;
     let l = normalize(g.sun_dir.xyz);
     var shadow = clamp((sun.a + dot(sun.rgb, l)) * k, 0.0, 1.0);
     if g.diag.z > 0.0 {
         shadow = mix(shadow, imp_shadow(pos * k, n / max(length(n), 1e-4), l, lod), g.diag.z);
     }
-    let lit = shade(col * k, n, v, ao, sky_vis, orm.g * k, mask, shadow, select(0, 1, mask > 0.25));
+    let lit = shade(col * k, n, v, ao, vec2<f32>(1.0), orm.g * k, mask, shadow, select(0, 1, mask > 0.25));
     let clip = g.view_proj * vec4<f32>(wp, 1.0);
     return ImpFragOut(vec4<f32>(finish(lit, wp), 1.0), clamp(clip.z / clip.w, 0.0, 1.0));
 }

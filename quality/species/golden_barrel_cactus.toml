@@ -1,0 +1,183 @@
+species = "Echinocactus grusonii"
+genus = "Echinocactus"
+name = "Golden barrel cactus"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Sunny, fast-draining volcanic slopes of Queretaro and Hidalgo, Mexico; almost everywhere else it is planted, in gravel beds in groups."
+spacing_m = [0.6, 1.5]
+
+[look]
+habit = "One unbranched globe sitting straight on the ground, no trunk or neck. Young plants are small round balls with knobbly tubercles that have not yet joined into ribs; grown ones are a smooth sphere with many straight vertical ribs; old ones stretch into a barrel a little taller than wide, sometimes leaning. The top is a slightly sunken or flat cap of pale wool. Some old plants put out basal offsets, giving a clump of two to five globes of unequal size pressed together."
+branching = "None. The only additions are offsets low on the side, each a complete small globe with its own ribs."
+bark = "No bark. Skin is glossy to satin mid-to-dark green with faint horizontal creases between areoles; old bases can turn tan or grey and corky, with pale scars."
+leaves = "No leaves; spines in clusters. 21 to 35 sharp-crested ribs run from the wool cap to the ground, with deep V grooves between, the crest slightly scalloped with a bump at each areole. Areoles are spaced about 1 to 2 cm apart along each crest, woolly yellow-cream near the top, then white, then grey-brown low down. Each has 8 to 10 radial spines spread like a star, about 3 cm long, and 3 to 5 thicker central spines about 5 cm long, straight or slightly curved down, with fine cross-banding. Spines are pale golden yellow, straw to white in some light, browner and duller near the base of old plants. Neighbouring clusters overlap into a golden net that hides much of the green near the top."
+flowers_fruit = "Small yellow flowers 4 to 6 cm long in a ring round the woolly crown, summer only, on large old plants. They dry to a persistent ring of brown, bristly tufts. Fruit is a small woolly yellowish-green body 1.2 to 2 cm long buried in the crown wool."
+seasons = "Evergreen and the same shape all year. Late spring to summer: yellow flower ring on old plants. Afterwards and into winter: brown dried remains crown the top."
+recognise = ["a near-perfect globe on the ground with no trunk", "20 to 35 straight, sharp vertical ribs like a melon", "golden-yellow spine stars in evenly spaced rows along each rib crest", "a pale woolly disc on top"]
+confused_with = "Other barrel cacti (Ferocactus): those have red, brown or grey spines, often hooked, and lack the broad pale wool cap. Young golden barrels without ribs look like a Mammillaria, which has separate tubercles in spirals."
+
+[build]
+closest = "saguaro_cactus"
+parts = ["stem", "spine", "flower", "fruit"]
+hard = "A squat sphere whose ribs all converge into the apex, not a capsule column: rib depth must stay crisp at the pole and areole spacing must tighten there. Thousands of spines carry the colour and silhouette, so their LOD and impostor matter more than the stem mesh. Wool cap needs its own surface. Basal offsets and tubercled juveniles are a different topology. No sourced figure for rib depth or areole size."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2012-09_Echinocactus_grusonii_anagoria.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/2012-09_Echinocactus_grusonii_anagoria.JPG/1280px-2012-09_Echinocactus_grusonii_anagoria.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0"
+author = "Anagoria"
+sha256 = "26aef8427777ab367a7bcbf751626bedb5c6cc93feb28f2796ed9b84fc682e8c"
+width = 1280
+height = 939
+note = "Three grown plants with a botanic garden name label: globes about as wide as tall, many straight ribs with deep grooves, rows of golden spine stars and a flat cream wool disc on the top of each, browner spines near the base."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2010_Cactualdea,_La_Aldea_de_San_Nicolas,_Gran_Canaria,_Spain_(4).jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/8/89/2010_Cactualdea%2C_La_Aldea_de_San_Nicolas%2C_Gran_Canaria%2C_Spain_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY 3.0"
+author = "Donar Reiskoffer"
+sha256 = "c7235c24506651d3021739d4b9c684c0bc5096007d230668e1bcba5d72578709"
+width = 1200
+height = 1600
+note = "Large old plants slightly taller than wide, each crowned by a thick flat ring of brown dried flowers; ribs run unbroken from crown to ground and the spines are densest and yellowest near the top."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2010_Cactualdea,_La_Aldea_de_San_Nicolas,_Gran_Canaria,_Spain_(8).jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/c/cd/2010_Cactualdea%2C_La_Aldea_de_San_Nicolas%2C_Gran_Canaria%2C_Spain_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY 3.0"
+author = "Donar Reiskoffer"
+sha256 = "a65fd31ae0fbfa4f012f3b2a623b262253bb6b594606329ff21e82287d083c06"
+width = 1200
+height = 1600
+note = "A planted slope of many young and middle-aged golden barrels, single balls and clumps of two to four of unequal size; useful for spacing and size mix. The reddish plants among them are another cactus."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Ab_plant_1313.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Ab_plant_1313.jpg/1280px-Ab_plant_1313.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Andrey Butko"
+sha256 = "25272968882901218b9b104e0f24fb913db91673f9c2a08091125c792e45970f"
+width = 1280
+height = 1707
+note = "Upper half in close view: woolly tan areoles on each rib crest, star-shaped radials and longer flat cross-banded central spines, and a thick white wool apex bristling with young spines."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:20210620_Hortus_botanicus_Leiden_-_Kroenleinia_grusonii_v3.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/20210620_Hortus_botanicus_Leiden_-_Kroenleinia_grusonii_v3.jpg/1280px-20210620_Hortus_botanicus_Leiden_-_Kroenleinia_grusonii_v3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Rudolphous"
+sha256 = "e39c4ab4f52ca938327fe46ea3c05593d4fc7d2d158e5923efcddf8a3d89d3bf"
+width = 1280
+height = 960
+note = "A smaller plant whose long pale spines form an interlocking net over dark green ribs; each orange-tan areole has radials spread flat and centrals pointing out and down."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Asiento_de_suegra_(Echinocactus_grusonii),_Jard%C3%ADn_Bot%C3%A1nico_de_M%C3%BAnich,_Alemania,_2013-05-04,_DD_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Asiento_de_suegra_%28Echinocactus_grusonii%29%2C_Jard%C3%ADn_Bot%C3%A1nico_de_M%C3%BAnich%2C_Alemania%2C_2013-05-04%2C_DD_01.jpg/1280px-Asiento_de_suegra_%28Echinocactus_grusonii%29%2C_Jard%C3%ADn_Bot%C3%A1nico_de_M%C3%BAnich%2C_Alemania%2C_2013-05-04%2C_DD_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Diego Delso"
+sha256 = "b229b1303469a73b1b356ccd11dd57e728b5090dfdda7945394080bbaf825cc5"
+width = 1280
+height = 1920
+note = "Close on skin and ribs: glossy dark green with horizontal creases, sharp wavy crests, continuous pale wool along the upper crest fading to grey-black patches lower down, spines angled out and down."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Asiento_de_suegra_(Echinocactus_grusonii),_Jard%C3%ADn_Bot%C3%A1nico,_M%C3%BAnich,_Alemania,_2013-09-08,_DD_03.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Asiento_de_suegra_%28Echinocactus_grusonii%29%2C_Jard%C3%ADn_Bot%C3%A1nico%2C_M%C3%BAnich%2C_Alemania%2C_2013-09-08%2C_DD_03.JPG/1280px-Asiento_de_suegra_%28Echinocactus_grusonii%29%2C_Jard%C3%ADn_Bot%C3%A1nico%2C_M%C3%BAnich%2C_Alemania%2C_2013-09-08%2C_DD_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Diego Delso"
+sha256 = "c9f19d6d0e0af8a37dcd98cd72030b0921d510fc4ec5a0cbfa26dfa3b1a0d69d"
+width = 1280
+height = 853
+note = "The crown from above: about thirty ribs converge on a broad cream wool disc with an orange-tinged centre; spacing of areoles shrinks toward the middle."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:.00_2563_Kaktus_(Echinocactus_grusonii).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/.00_2563_Kaktus_%28Echinocactus_grusonii%29.jpg/1280px-.00_2563_Kaktus_%28Echinocactus_grusonii%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "W. Bulach"
+sha256 = "84e4927e841f498f5d6859d5b2135ed4570c0bf592e3e3681229424c2597b340"
+width = 1280
+height = 1280
+note = "A grown plant after flowering: a thick cap of rust-brown withered flowers on the top, with a young ball beside it showing the denser spine cover of juveniles."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "may eventually reach over 1 m in height, after many years [wiki unit markup reduced to plain units] [Also https://www.rhs.org.uk/plants/6253/wd/details: \"A barrel-shaped stem to 50cm in height\"] [Note: min from RHS as a usual cultivated plant, max from Wikipedia; old specimens can pass 1 m]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.4
+max = 0.8
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "with a diameter of 40 to 80 centimeters"
+
+[[trait]]
+name = "rib_count"
+unit = "count"
+min = 21
+max = 35
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "There may be up to 21–35 pronounced ribs on mature plants, though they are not evident in young plants [Also https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=833: \"with 21 to 37 ribs per cactus\"]"
+
+[[trait]]
+name = "radial_spines_per_areole"
+unit = "count"
+min = 8
+max = 10
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "The radial spines are arranged evenly, numbering between 8 and 10, and measure more than 3 cm in length. [wiki unit-converter markup reduced to plain units]"
+
+[[trait]]
+name = "central_spines_per_areole"
+unit = "count"
+min = 3
+max = 5
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "The central spines numbering between 3 and 5, and measure about 5 cm"
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "radial spines ... measure more than 3 cm in length. The central spines ... measure about 5 cm [Also https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=833: \"The central spines of the golden barrel are two to four inches long.\" Wikipedia's smaller figure used]"
+
+[[trait]]
+name = "areole_spacing"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "are 1 or 2 cm (up to 1\") apart from each other. [Note: the page says this of the spines; read here as the spacing of spine clusters]"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "They are 4 to 6 centimeters (up to 2.5\") long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.012
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Kroenleinia_grusonii"
+quote = "They are 1.2 to 2 centimeters long and contain smooth, shiny brown seeds."

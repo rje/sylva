@@ -1,0 +1,22 @@
+[package]
+name = "sylva_bevy"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Loads Sylva plants into Bevy as Sylva draws them, and checks that they look the same"
+
+[dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["3d"] }
+half = "2"
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"
+
+# The check shades four million pixels and averages them on the CPU.
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 3
+
+# Keeps this crate out of Sylva's workspace, whose lock file should not hold Bevy.
+[workspace]

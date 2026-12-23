@@ -1,0 +1,145 @@
+species = "Typha latifolia"
+genus = "Typha"
+name = "Broadleaf cattail"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Freshwater marshes, pond and lake margins and ditches, in wet mud or shallow water; forms dense one-species stands from creeping rhizomes."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "A stand of separate upright shoots, not a tussock: each shoot is a fan of tall flat strap leaves rising from the water, with a few shoots carrying one round stiff stalk and its brown spike. Leaves stand near vertical, the outer ones leaning and the tips of some bending or breaking over. Width of a stand comes from many shoots, so its edge is ragged."
+branching = "No branching. Leaves start at the base and wrap one another in two opposite ranks, so the foot of a shoot is flattened and pale. The flowering stalk is a single straight unbranched cylinder from the centre of the fan."
+bark = "none"
+leaves = "Linear, flat or slightly convex on the back, grey-green, 1.5 to 2.4 m long and 1 to 2.3 cm wide, parallel veins that hardly show, smooth edge, blunt-pointed tip, thick and spongy inside. Often twisted in a slow spiral along the upper half."
+flowers_fruit = "One stalk per flowering shoot with two cylinders end to end and touching (gap 0 to 4 cm): the upper male part thinner, straw to yellow with pollen, shed after flowering; the lower female part a velvety sausage 2.4 to 3.6 cm thick when ripe, dark brown, ending bluntly, with the bare spine of the male part sticking up above it. In winter and spring the spike bursts into pale cottony fluff."
+seasons = "April: new green shoots among last year's straw. June-July: flowering. August-October: brown spikes, leaves turning yellow. November-March: tan dead leaves and stalks standing or collapsed, spikes fraying into white fluff."
+recognise = ["Brown velvety cylinder near the top of a bare round stalk", "Male part directly above and touching the female part", "Tall flat grey-green strap leaves standing from shallow water in a dense stand", "Fluffy white bursting spikes over straw-coloured leaves in winter"]
+confused_with = "Narrowleaf cattail (Typha angustifolia): narrower leaves (to about 1.3 cm), thinner spike and a clear bare gap of several cm between male and female parts. Without spikes, yellow iris, whose leaves are shorter, sword-shaped and have a raised midrib."
+
+[build]
+closest = "pampas_grass"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "Very long flat leaves that twist and fold; a velvety solid spike and its fluff stage; a stand with many shoots at different stages and dead material. Leaves-per-shoot count not sourced (no opened page gave it)."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/168416470"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/291870434/large.jpg"
+license = "CC0"
+author = "Becky Dill"
+sha256 = "76a899e8beee33aa115da4347053b7124113be646bca0416ccf4e1351e00e846"
+width = 1024
+height = 768
+note = "A stand in lake water: tall narrow grey-green strap leaves, mostly upright with many bent or leaning at different angles, and dark brown cylindrical spikes held at about leaf height on straight stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/37816852"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60027942/large.jpg"
+license = "CC BY 4.0"
+author = "Bill Keim"
+sha256 = "43adbf6075f2378c81588c576b93b33de9510879512aa9a7159cdf04d520f84f"
+width = 683
+height = 1024
+note = "A dense stand seen from outside: hundreds of near-vertical leaves form an even grey-green wall with bare tan old stalks at the base; individual shoots cannot be told apart at distance."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/377756291"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/690824143/large.jpg"
+license = "CC BY 4.0"
+author = "Natalie Waddell-Rutter"
+sha256 = "1c8fd1162efa3f62bf1ab37f86abb9be5ee4e690aa06d9c6ec7ed81574a9776c"
+width = 768
+height = 1024
+note = "A leaf against a hand: a flat smooth grey-green strap about two fingers wide, with only fine parallel lines and no raised midrib."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/397319584"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/728718470/large.jpg"
+license = "CC0"
+author = "Jacob Moyer"
+sha256 = "a74cb156ea7160326a8d4082b684826231712a61c04ac34c1d894826ff121a3d"
+width = 1024
+height = 771
+note = "A ripe spike bursting: cream-white fluff spills from the lower part while the upper part is still brown, among leaves starting to yellow and tan."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/58201864"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92888681/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Hacker"
+sha256 = "fec05ea13f28aae243f531e3e5bdcec435ea32d055e5594e21d6e86c4d2c9da2"
+width = 683
+height = 1024
+note = "Spike after flowering: a smooth, blunt-ended brown velvety cylinder with the withered male part continuing directly above it, no gap, curling over."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/397319584"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/728718508/large.jpg"
+license = "CC0"
+author = "Jacob Moyer"
+sha256 = "343ee3df13b15a16dbc08130656b0b3708fbe2f4b5f56be2e92ed506d89e7316"
+width = 1024
+height = 771
+note = "A mature female spike against water: a long, even, dark chocolate cylinder rounded at both ends with a thin bare spine above it and stalk below."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/typha-latifolia/"
+quote = "Height: 5 ft. 0 in. - 10 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 1.5
+max = 2.4
+source = "https://plants.ces.ncsu.edu/plants/typha-latifolia/"
+quote = "Can grow 5-8 feet tall and 3/4 to 1.5 inches wide. (leaf description; feet converted)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.023
+source = "https://nzpcn.org.nz/flora/species/typha-latifolia"
+quote = "widest blades on shoot 10-23(-29) mm wide when fresh, 5-20 mm when dry"
+
+[[trait]]
+name = "flower_stem_diameter"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://nzpcn.org.nz/flora/species/typha-latifolia"
+quote = "flowering shoots 10-20 mm thick in middle, stems 3-7 mm thick near inflorescence"
+
+[[trait]]
+name = "female_spike_diameter"
+unit = "m"
+min = 0.024
+max = 0.036
+source = "https://nzpcn.org.nz/flora/species/typha-latifolia"
+quote = "pistillate spikes in flower pale green drying brownish, later blackish brown or reddish brown [...] 50-250 x 5-8 mm in flower, 24-36 mm thick in fruit"
+
+[[trait]]
+name = "female_spike_length"
+unit = "m"
+min = 0.05
+max = 0.25
+source = "https://nzpcn.org.nz/flora/species/typha-latifolia"
+quote = "pistillate spikes [...] 50-250 x 5-8 mm in flower, 24-36 mm thick in fruit"
+
+[[trait]]
+name = "male_spike_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://nzpcn.org.nz/flora/species/typha-latifolia"
+quote = "Inflorescences: staminate spikes contiguous with pistillate or in some clones separated by to 40(-80) mm of naked axis, about as long as pistillate, c.10-20 cm (the page prints 'c.10-20 cmm thick at anthesis'; read as the length)"

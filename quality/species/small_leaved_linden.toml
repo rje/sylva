@@ -1,0 +1,156 @@
+species = "Tilia cordata"
+genus = "Tilia"
+name = "small-leaved linden"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Lowland mixed deciduous forest on moist, well-drained, fertile soil; widely planted in avenues, parks and village squares."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "Dense, tall dome, often taller than wide and widest below the middle: conical when young, broad-columnar to rounded when grown. Open-grown trees hold foliage low; sprouts often crowd the trunk base and burrs. In a stand: straight clean bole with a high narrow crown."
+branching = "Alternate, in flat two-ranked sprays. Limbs rise from the trunk, then arch out and droop toward the ends, turning up at the tips. Twigs slender, zigzag, glossy red on the sunny side and olive beneath, with plump one-sided red buds."
+bark = "Sapling: smooth grey to grey-brown. Grown (from about 30 years): irregular lumpy flat-topped ridges with shallow furrows. Old: deeply ridged, grey-brown, often with burrs and sprouts."
+leaves = "Small, nearly round heart shape, about as wide as long, lopsided heart-shaped base, short abrupt drawn-out tip, fine even teeth, flat. Matt to slightly glossy dark green above, bluish-grey-green below with small rust-orange hair tufts in the vein angles. Alternate, held flat in layered sprays on thin stalks."
+flowers_fruit = "June to July: pale yellow-green fragrant five-petalled flowers in clusters of about 4 to 10 standing out above the leaves, each cluster hung from a narrow pale strap-like bract. Fruit are small round grey-hairy nutlets, ripening September with the bract as a wing."
+seasons = "Leaf April to May; dense dark green summer; pale bracts make the crown look yellow-flecked at flowering; yellow in October; bare November to April with red twigs and hanging nutlets."
+recognise = ["Small round heart-shaped leaves with a pointed tip", "Rust-orange tufts in vein angles on a pale grey-green underside", "Flower and nut clusters hanging from a pale strap-shaped bract", "Dense, neat dome with arching lower boughs"]
+confused_with = "Large-leaved lime (bigger leaves, hairy all over beneath) and common lime (bigger, whitish tufts, messy sprouting base)."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Very many small leaves in flat overlapping sprays (leaf count drives cost); the bract with its flower stalk joined to it is a unique shape; basal sprouts and burrs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/221398996"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/392072431/large.jpeg"
+license = "CC0 1.0"
+author = "Conway Hawn (conhawn)"
+sha256 = "0e89b66e2056396cbdbc8ac9692794bbccc7f53ee23801bc8bf11b09ee6833a4"
+width = 915
+height = 1024
+note = "Old open-grown tree from below the crown: short trunk splitting into many crooked, far-spreading limbs that arch down to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2016_Winterlinde_9907.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2016_Winterlinde_9907.jpg/1280px-2016_Winterlinde_9907.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "NobbiP"
+sha256 = "2da0ccc5ededf1113fc6d5da71122472e8f1f1578c54e44c1a9450c1a4880504"
+width = 1280
+height = 1920
+note = "Young planted tree: straight leader with short, level, two-ranked side shoots, narrow and open."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Tilia-cordata-bark.JPG"
+file = "https://upload.wikimedia.org/wikipedia/commons/7/74/Tilia-cordata-bark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "Sten Porse"
+sha256 = "9d64d6ac2b77c17649e178e66cc3c3831cbe25d80e25b486f4c51d9ac4eca651"
+width = 908
+height = 1360
+note = "Grown bark: brown-grey flat vertical ridges with shallow furrows, flaking in places."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/225630245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/400057447/large.jpeg"
+license = "CC BY 4.0"
+author = "Igor' R. (igorrovkovsky)"
+sha256 = "a245557d27086f9b468f91d7367d747d155568e53192d584ebdb6aa0b00656cb"
+width = 768
+height = 1024
+note = "Heart-shaped pointed leaves with fine teeth, grey-green beneath, with creamy flower clusters and pale strap bracts."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/126229128"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/214148011/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "74fd5153db1adeecfedf6cd0fe7b3a97e97da1a273540028380f7e49a1ba4740"
+width = 931
+height = 1024
+note = "Leaf underside: nearly round, lopsided heart base, short drawn tip, long stalk, rusty hair where the main veins meet."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/70549314"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/114713802/large.jpg"
+license = "CC BY 4.0"
+author = "Георгий Виноградов (Georgy Vinogradov) (prokhozhyj)"
+sha256 = "5235b16eb28d6401ec5ba546f290eab12ec224f537eb0e6d8d0224a9249eb8cd"
+width = 929
+height = 615
+note = "Dry fruiting stalk: a long narrow bract joined to a forked stalk carrying small round nutlets."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/99783330"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/166417715/large.jpeg"
+license = "CC0 1.0"
+author = "Maria Lazareva (maria_lazareva)"
+sha256 = "7f165faa3f6c5ca4f2b32c83ca8851694a03f40df160146869ee38dd10ef7317"
+width = 769
+height = 1024
+note = "Winter tree on a slope: a continuous straight trunk with many dark limbs that spread level and crook, ending in fine dense twigs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 35.0
+source = "https://plants.ces.ncsu.edu/plants/tilia-cordata/"
+quote = "At maturity, the tree grows to a height of 50-60 feet and spreads to 50 feet. [Also https://forestryandland.gov.scot/learn/trees/small-leaved-lime: grows to 35 metres tall; Trees and Shrubs Online: \"Tree to 40 m\"] [Note: min is 50 ft converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 12.0
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/tilia-cordata/"
+quote = "At maturity, the tree grows to a height of 50-60 feet and spreads to 50 feet. (converted from feet; max is this figure, min is set just below it because the page gives one value; planted trees)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 0.6
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5000521/"
+quote = "The selected trees had diameters at breast height (dbh) of 40–60 cm (Table 1). [Note: upper-canopy trees of this species picked for a root study in one Central German mixed forest, not a range for the species; old open-grown trees are much thicker.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.035
+max = 0.07
+source = "https://www.treesandshrubsonline.org/articles/tilia/tilia-cordata/"
+quote = "Leaves 3.5–7 × 3.5–7 cm, suborbicular and asymmetrically cordate at the base"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.035
+max = 0.07
+source = "https://www.treesandshrubsonline.org/articles/tilia/tilia-cordata/"
+quote = "Leaves 3.5–7 × 3.5–7 cm, suborbicular and asymmetrically cordate at the base"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 5
+max = 8
+source = "https://www.treesandshrubsonline.org/articles/tilia/tilia-cordata/"
+quote = "Inflorescence erect and held above the foliage, usually with 5–8 flowers but occasionally with up to 30."
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "https://www.treesandshrubsonline.org/articles/tilia/tilia-cordata/"
+quote = "Floral bracts 4–9 × 0.8–1.7 cm, glabrous"

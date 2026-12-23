@@ -1,0 +1,158 @@
+species = "Hydrangea macrophylla"
+genus = "Hydrangea"
+name = "Bigleaf hydrangea"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Coastal scrub and woodland in Japan; in gardens in part shade on moist, humus-rich soil, much planted by house walls and in seaside towns."
+spacing_m = [0.9, 2.0]
+
+[look]
+habit = "A rounded mound of many unbranched or little-branched stems from the ground, usually wider than tall, leafy right to the soil, with the flower heads sitting on the outside of the dome. Young plants are a few upright canes with big leaves; old ones are a dense thicket with dead stubs among the live canes. It does not make a trunk."
+branching = "Thick, straight or slightly arching canes rise from the base and rarely branch. A shoot that flowers ends in the head; next year's growth comes from the buds just below it, in opposite pairs, so old stems fork in Y shapes near the top. First-year shoots are stout and green, turning tan."
+bark = "Thin, tan to pale or reddish brown, with large, roughly triangular leaf scars in opposite pairs; older canes grey-tan and peeling a little. Young stems green, sometimes speckled."
+leaves = "Very large, simple, opposite, each pair at right angles to the last; broadly ovate to obovate or elliptic with a short drawn-out point and a wedge-shaped or rounded base. Margin with coarse, regular triangular teeth all round. 5 to 9 side veins each side of a strong midrib, curving toward the tip, sunk above and raised below, with a fine net between. Thick, fleshy-looking, fresh mid to dark green, somewhat glossy and crinkled above, paler below. Stout petiole 1 to 4 cm, often broad and grooved."
+flowers_fruit = "Flat or domed heads at the stem ends, 10 to 20 cm across. Mophead: a ball of showy sterile florets, each of 4 (3 to 5) broad petal-like sepals round a tiny centre, hiding everything else. Lacecap: a flat disc of tiny fertile flowers like beads, ringed by a few large sterile florets on longer stalks. Blue on acid soil, pink to red on alkaline, purple between, or white; often mixed on one bush. Heads age to green, rose or tan and stay on as dry papery skeletons. Capsules tiny."
+seasons = "Deciduous. April and May: fresh leaves from fat buds; June to September: flower heads, colours deepening then greening; October and November: leaves yellow or just brown and fall; winter: a clump of bare tan canes topped by brown dried heads."
+recognise = [
+  "Big rounded flower heads, balls or flat lacecaps, in blue, pink, purple or white",
+  "Very large, coarsely toothed, opposite leaves with a pointed tip and a slightly glossy, crinkled face",
+  "A low round mound of thick unbranched canes, leafy to the ground",
+  "Each floret of a head has four broad flat petal-like sepals",
+]
+confused_with = "Smooth hydrangea (H. arborescens) has thinner matt leaves and white to green heads; panicle hydrangea has cone-shaped heads and smaller leaves; mountain hydrangea (H. serrata) is finer, about 1 m, with smaller matt leaves. Viburnum snowball has five-lobed florets and lobed or finely toothed leaves."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower"]
+hard = "The flower head is the plant: a mophead needs a hundred or more four-sepalled florets shading into a ball that holds up as an impostor, and a lacecap needs two floret kinds on branched stalks. Leaves are large enough that their teeth, sunk veins and bending must be modelled, not only textured. No published stem diameter or floret count per head was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Northern_California_H._macrophylla_shrub_in_bloom.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/4/41/Northern_California_H._macrophylla_shrub_in_bloom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Cinderkinder"
+sha256 = "410f1b36416d4a02c552abf88496fdb9a10ea50434cac02151a3f94abc3dffc1"
+width = 1280
+height = 990
+note = "Mophead bush in full flower against a house: a broad low mound leafy to the ground, dozens of ball-shaped heads on its outer surface, pink, mauve and blue on the same plant, dark hollows between."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_Hortensja_ogrodowa_Katowice_Panewnicka_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Hydrangea_macrophylla_Hortensja_ogrodowa_Katowice_Panewnicka_02.jpg/1280px-Hydrangea_macrophylla_Hortensja_ogrodowa_Katowice_Panewnicka_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Abraham"
+sha256 = "9af313719ab392fc3c3b1a4b68003a586334697e42194978bd55a1926b3e8b3f"
+width = 1280
+height = 960
+note = "Winter after a hard frost: the leaves hang dead and grey-green, showing the whole frame, a dense vase of dozens of thin reddish-brown canes from one crown, the outer ones leaning almost to the ground."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_Hortensja_ogrodowa_Katowice_Panewnicka_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Hydrangea_macrophylla_Hortensja_ogrodowa_Katowice_Panewnicka_01.jpg/1280px-Hydrangea_macrophylla_Hortensja_ogrodowa_Katowice_Panewnicka_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Abraham"
+sha256 = "04475c8547f4d9182cf730dcfc18d79dfec9fced4c9fd5b8f72ba5f901039d99"
+width = 1280
+height = 960
+note = "Closer view of the canes: straight, unbranched or once-forked, with paired nodes at regular steps, radiating from the base, each ending in a small bud."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Bigleaf_hydrangea_(Hydrangea_macrophylla)_leaves,_Ponte_de_Sor_(approx._GPS_location)_julesvernex2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Bigleaf_hydrangea_%28Hydrangea_macrophylla%29_leaves%2C_Ponte_de_Sor_%28approx._GPS_location%29_julesvernex2.jpg/1280px-Bigleaf_hydrangea_%28Hydrangea_macrophylla%29_leaves%2C_Ponte_de_Sor_%28approx._GPS_location%29_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Jules Verne Times Two"
+sha256 = "642150755f1a761000d4c9a603d397555ecc9795c2c434baf693bf41c006e91e"
+width = 1280
+height = 830
+note = "Fresh shoots from the side: opposite pairs at right angles, broad pointed leaves folded and arched, sharp teeth with reddish edges, deep sunk veins and a glossy puckered surface; thick pale green stem."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Hortensia-1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Hortensia-1.jpg/1280px-Hortensia-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.5"
+author = "Alvesgaspar"
+sha256 = "3f053c67565137709abe48b7662974e6f621be1d9cb606cd0657ff2564bae79a"
+width = 1280
+height = 960
+note = "A shoot tip from above: the cross-shaped arrangement of opposite pairs, coarse even teeth, the midrib and curving side veins with a fine net, and the young flower head in bud at the centre."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Lacecap-hydrangea-1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Lacecap-hydrangea-1.jpg/1280px-Lacecap-hydrangea-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "些細な日常"
+sha256 = "b7e89c2580ecdefdd6426330f38c2281d9486c2e0819f3dec24baa1e3e9609be"
+width = 1280
+height = 853
+note = "A lacecap head: a flat cluster of small bead-like fertile buds on branched stalks, ringed by large sterile florets on long stalks, here a double form with two layers of sepals."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 2.1
+source = "https://plants.ces.ncsu.edu/plants/hydrangea-macrophylla/"
+quote = "Height: 3 ft. 0 in. - 6 ft. 0 in. (converted from feet) [Also https://landscapeplants.oregonstate.edu/plants/hydrangea-macrophylla: \"growing to 7 ft tall with spread of 8 ft\"; max is this 7 ft]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.9
+max = 2.5
+source = "https://landscapeplants.oregonstate.edu/plants/hydrangea-macrophylla"
+quote = "growing to 7 ft tall with spread of 8 ft (2 × 2.5 ft) [the bracket is evidently metres] [Also https://plants.ces.ncsu.edu/plants/hydrangea-macrophylla/: \"Width: 3 ft. 0 in. - 6 ft. 0 in.\", which gives the min]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://www.treesandshrubsonline.org/articles/hydrangea/hydrangea-macrophylla/"
+quote = "Leaf blade thick, oblong to ovate-elliptic,10–15 × 5–10 cm [Also https://plants.ces.ncsu.edu/plants/hydrangea-macrophylla/: \"4-8\" long, 3-6\" wide\"] [Also https://landscapeplants.oregonstate.edu/plants/hydrangea-macrophylla: \"to about 15 cm long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/hydrangea/hydrangea-macrophylla/"
+quote = "Leaf blade thick, oblong to ovate-elliptic,10–15 × 5–10 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://www.treesandshrubsonline.org/articles/hydrangea/hydrangea-macrophylla/"
+quote = "petiole 1–4 cm"
+
+[[trait]]
+name = "lateral_vein_pairs"
+unit = "count"
+min = 5
+max = 9
+source = "https://www.treesandshrubsonline.org/articles/hydrangea/hydrangea-macrophylla/"
+quote = "with 5–9 secondary veins on each side of midvein, slightly raised on both surfaces"
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://www.treesandshrubsonline.org/articles/hydrangea/hydrangea-macrophylla/"
+quote = "Inflorescence a cyme 10–20 cm across, terminal, pedunculate"
+
+[[trait]]
+name = "sepals_per_sterile_floret"
+unit = "count"
+min = 3
+max = 5
+source = "https://www.treesandshrubsonline.org/articles/hydrangea/hydrangea-macrophylla/"
+quote = "the sterile flowers usually have 4 roughly equal sepals, most often with entire margins, but having 3 sepals or toothed margins is not rare [Also https://plants.ces.ncsu.edu/plants/hydrangea-macrophylla/: \"Flower Petals: 4-5 petals/rays\"]"

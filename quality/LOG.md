@@ -320,11 +320,34 @@ Full gate 6, bad of 85, before -> after (LOD0 1 2 3 impostor), 17 of 30 rows pas
 compares pictures (`sylva build <species> --gltf --reference`). First run: height and outline right, coverage within 3 % (spruce levels 9 to 12 % over), but leaves against
 the light at 40 to 70 % and dark needles 30 % too bright. Both were our preview: a home-made highlight with hardly any sky in it, and light through leaves that
 followed the viewer. No engine draws that. Shader and baker (`light.rs`) now share GGX, sky reflection and plain light through the blade.
-- Fly agaric passes, both files. Fern passes in full. Brightness of the rest is 0.69 to 1.39 of ours (limit 0.85 to 1.15). Split by light: under the sky alone
-  Blender shows 41 % (spruce in full) to 86 % of our brightness, since ours knows too little shade between branches, ribs and gills; the sun is too weak on grass and spines.
+- **The first brightness numbers were wrong.** Our pictures come multiplied by coverage after the tone curve; the check undid the curve without dividing first, so half-covered pixels
+  (thin blades, needles, spines) counted as too dark in ours. Corrected, brightness of Blender against ours: fly agaric 0.86 to 0.95 (passes, both files), grass 0.84 to 0.92,
+  fern 0.77 to 1.02, saguaro 0.64 to 1.04, oak 0.62 to 0.82, spruce 0.52 to 0.86 (limit 0.85 to 1.15). Only the fly agaric passes; the fern's and the oak's earlier passes were not real.
+- Split by light, the cause is one thing: the sun agrees (mostly 0.9 to 1.0), but under the sky alone Blender shows 32 % (spruce) to 85 % (fly agaric) of our brightness.
+  Our sky shade is a formula over the crown's outline that never goes below 38 %, and nothing at all for plants without a crown.
 - The manifest's height was up to 3 % off: it sampled some points and cut off what lies deeper than 8 cm. Now exact.
 - The solver for light through cards could ask for more than an 8-bit mask holds, and was not told. Now it knows the ceiling. Quick check, bad of 30, before -> after:
   spruce 0 2 8 8 4 -> 0 0 0 3 9, oak 0 0 0 0 4 -> 0 0 0 0 2, fern 0 0 0 0 3 -> 0 0 0 0 2.
 - Full gate 6 with the new material but before that last fix, bad of 85: oak 0 1 1 1 7, spruce 4 7 17 22 12, saguaro 5 12 32 46 42, fern 0 0 0 0 9, grass 1 0 0 1 1, fly agaric 0 0 0 0 1.
   Worse than on 639c915: impostors, above all oak 0 -> 7 and fern 1 -> 9. Better: saguaro 14 21 48 50 37 before.
 - 34-species run on 639c915: gate 3 PASS, 1019 files identical in 3 processes; gate 4 clean on 16 of 34, six of six exemplars.
+
+**Light inside plants is measured; the six match in Blender.** Rays from the plant's own leaves, bark and spines (`sylva-mesh/src/rays.rs`, `sky.rs`) replace the formula over
+the crown's outline. Values go out on vertices and instances (glTF `TEXCOORD_1` and `_SKY`; not in USD yet).
+- `engines/blender/check_import.py`, full plants, brightness of Blender against ours in three views, before -> after (limit 0.85 to 1.15): fly agaric .86–.95 -> .96 1.04 .96; grass .84–.92 ->
+  .96 .98 .95; fern .77–1.02 -> .94 1.01 .97; saguaro .64–1.04 -> 1.01 1.15 1.03; oak .62–.82 -> .97 1.01 .97; spruce .52–.86 -> .97 .91 .96. **Six of six pass, one of six before.** The saguaro
+  only just does (1.149). Outline, height and coverage are within 0.1%.
+- Three causes besides the formula: pictures used a square shadow map of 4096 px with a step of 1 cm off the surface, so needles did not shade each other (now 8192 px, as narrow as the
+  plant, and the step follows the surface's tilt); light along a part was scaled by its mean over all points, not over those that can be seen; spines, being neither leaf nor wood, had nothing
+  to scale by.
+- Detail levels in Blender: grass and fly agaric pass. Oak, spruce, fern and saguaro fail, mostly 1.1 to 1.35 times too bright there. Cycles works out its own shade between a few loose cards, while ours carry the
+  full plant's. Bevy and MAGE, which can use the stored shade, have to show whether this matters. Spruce cards also cover 9 to 12% too much.
+- The bakers of levels and impostors ask the same rays for the sun, also through the holes in cards (`Solid::cut_out`). They used a 1024 px shadow map, 3 cm to a pixel on a spruce.
+- Gate 6 at a glance, bad of 30, LOD0 to impostor. Old light: spruce 0 0 0 3 9, oak 0 0 0 0 2, fern 0 0 0 0 2. New light, old bakers: spruce 5 12 9 19 25, oak 0 0 0 3 11, fern 4 4 4 1 6,
+  saguaro 8 8 19 18 16. New light, new bakers: spruce 8 3 0 9 8, oak 0 0 1 6 10, fern 0 0 1 0 2, saguaro 8 8 18 21 15.
+- **Worse:** gate 6 for oak impostors (2 -> 10), spruce LOD0 (0 -> 8) and LOD3 (3 -> 9), oak LOD3 (0 -> 6), because the plant's own shadows are sharper now and one tint for each level cannot follow them. More than two
+  methods have been tried on this gate, so work moves on and it stays red.
+
+**Definitions and plans.** `docs/species-plan.md` lists 175 species, 60 of them for 1.0; `quality/species/` holds a definition for each new one (sizes with sources, photos, what makes it
+recognisable), checked by `tools/species/check.py`. Plans for steps 5 to 7 in `docs/plans/`. New `sylva freeze` remembers what every species comes out as, so that moving code can be shown to change nothing.
+`engines/unreal/check.py` imports a plant into Unreal in one command; `engines/bevy` does the same for Bevy. **Neither has completed a run yet.**

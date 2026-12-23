@@ -1,0 +1,156 @@
+species = "Ulmus glabra"
+genus = "Ulmus"
+name = "wych elm"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Cool, moist hill woods, ravines, rocky slopes and stream sides on fertile soil, mostly north and west Europe."
+spacing_m = [7.0, 14.0]
+
+[look]
+habit = "Broad, rounded, rather open crown. Open-grown: a short thick trunk forking low into big spreading limbs, the head often drooping at the ends. In a stand or in northern forms: a longer single trunk. Does not sucker."
+branching = "Alternate and two-ranked, giving flat fan-like (herringbone) sprays. Limbs fork repeatedly and spread wide in arching curves. Young shoots stout, dark grey, coarsely hairy, never corky."
+bark = "Sapling and young: smooth, grey, staying smooth for about 20 years. Old: grey-brown with long vertical fissures and ridges."
+leaves = "Large, obovate to oval, widest above the middle, long slender point, sometimes three points at the top; base very unequal, the longer side forming a rounded lobe that covers the very short stalk. Coarse double teeth; 14 to 20 pairs of straight parallel side veins. Dull dark green and very rough like sandpaper above, downy below."
+flowers_fruit = "Dense stalkless red-purple tufts of 10 to 20 flowers on bare twigs, February to March. Then very showy bunches of round-oval papery pale green winged discs with the seed in the middle, turning buff and falling in May to June."
+seasons = "February to March purple flower tufts; April to May crown pale green with fruit before full leaf; dark dull green summer; yellow in October; bare winter with dark hairy twigs and squat purplish buds."
+recognise = ["Large rough leaves with a very lopsided base and almost no stalk", "Long drawn tip, sometimes three-pointed", "Clumps of round papery winged fruit in spring", "Wide, arching, forking crown with smooth young bark"]
+confused_with = "English and field elm (smaller leaves with longer stalks, suckering, often corky twigs, seed near the notch); hazel (leaf base even, no lopsidedness)."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Strongly asymmetric blade with a lobe hiding the stalk; flat two-ranked sprays; spring mass of round samaras that reads as foliage; wide forking from low down."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/356266359"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/649690817/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "f85cc4b008a43050a0203949c65b8a5c1208b28dcd597128c4b9c9b7a2455dc3"
+width = 768
+height = 1024
+note = "Bare street trees in winter: trunk forking into several steeply rising limbs that fan out into a broad rounded crown of fine twigs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/356266359"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/649690684/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "3700e019509ed16261ebf83e84532c2f8a9db80e325a33a958961f503abf9350"
+width = 768
+height = 1024
+note = "Old trunk: grey-brown bark with long interlacing vertical ridges and deep furrows; trunk ribbed and buttressed."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/249467079"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/445949283/large.jpeg"
+license = "CC BY 4.0"
+author = "Andreas Taeger (symphyta)"
+sha256 = "61c2859f41343f68b86abbeaebe3dbab1f3a159f761b4e0d500a09f598302bfd"
+width = 1024
+height = 768
+note = "Single leaf: oval, widest above the middle, drawn-out tip, coarse double teeth, many straight parallel side veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/182395290"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/318007684/large.jpeg"
+license = "CC BY 4.0"
+author = "David Sandler (davidsandler)"
+sha256 = "edb3717bbae44fcdd98d5c61b8a2e77a9fb141c0b0ff2fdad77b6af3ad4442df"
+width = 769
+height = 1024
+note = "Leafy shoot: large leaves set alternately in one flat plane along the twig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/356266359"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/649690730/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "c305f341c1be7222d3dbf2e5df6b640f5a47dc2a4696ce12d6ba255063e7d8ca"
+width = 768
+height = 1024
+note = "Bare twig in early spring with dense stalkless tufts of red-purple stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/142903443"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/245069486/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Grzegorz Grzejszczak (grzegorz_grzejszczak)"
+sha256 = "4c5af8c4b6960b723f3dfdea41ae3974ea8305cffe52c29b0ccc56ca382ca46f"
+width = 1024
+height = 768
+note = "Spring crown covered in clusters of pale green round winged fruit before the leaves open."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/368445610"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/672949826/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "331a1e82c003d3105ac559998e54ad8c090d0e7d7fb13dfff65bebac3c7e9118"
+width = 768
+height = 1024
+note = "Close-up of the papery round samaras with the seed in the middle, strongly veined leaves behind."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 21.3
+max = 30.5
+source = "https://plants.ces.ncsu.edu/plants/ulmus-glabra/"
+quote = "It has a broad, rounded crown and grows 70-100 ft tall and 50 to 70 feet wide. (converted from feet) [Also Woodland Trust: \"Trees can grow to a height of 30m.\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 15.2
+max = 21.3
+source = "https://plants.ces.ncsu.edu/plants/ulmus-glabra/"
+quote = "grows 70-100 ft tall and 50 to 70 feet wide (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.178
+source = "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-glabra/"
+quote = "Leaves usually 3 to 7 in. long (sometimes more on young trees) 1½ to 4 in. wide (converted from inches)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.038
+max = 0.102
+source = "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-glabra/"
+quote = "1½ to 4 in. wide, oval to obovate (converted from inches)"
+
+[[trait]]
+name = "leaf_vein_pairs"
+unit = "count"
+min = 14
+max = 20
+source = "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-glabra/"
+quote = "veins in fourteen to twenty pairs"
+
+[[trait]]
+name = "samara_length"
+unit = "m"
+min = 0.019
+max = 0.025
+source = "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-glabra/"
+quote = "Samaras oval, ¾ to 1 in. long, downy only at the slightly notched apex, the seed situated in the middle. (converted from inches)"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 10
+max = 20
+source = "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/wych-elm/"
+quote = "They are red-purple in colour and grow in clusters of 10–20"

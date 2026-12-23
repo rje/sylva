@@ -453,6 +453,7 @@ fn voxelize_caps(
         bone_ids: Vec::with_capacity(vcount),
         bone_ids2: Vec::with_capacity(vcount),
         bone_weights2: Vec::with_capacity(vcount),
+        sky: Vec::new(),
         indices,
     };
     m.recompute_normals();

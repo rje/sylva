@@ -5,7 +5,7 @@ use glam::Vec3;
 use serde_json::json;
 use std::path::Path;
 use sylva_core::GeneratedAsset;
-use sylva_render::{Camera, SylvaRenderer, RenderSceneSettings, Representation};
+use sylva_render::{Camera, DiagMode, SylvaRenderer, RenderSceneSettings, Representation};
 
 const SIZE: u32 = 512;
 const FOV: f32 = 40.0;
@@ -26,8 +26,8 @@ pub fn write(asset: &GeneratedAsset, dir: &Path) -> Result<()> {
         let camera = Camera { eye, target, fov_y_deg: FOV };
         let mut files = serde_json::Map::new();
         for (name, representation) in [("levels", Representation::Lod(0)), ("full", Representation::Instanced)] {
-            for (part, sun_intensity) in [("", 2.8), ("_sky", 0.0)] {
-                let settings = RenderSceneSettings { show_mannequin: false, isolate: true, sun_intensity, sun_azimuth_deg: 42.0, sun_elevation_deg: 44.0, representation, ..Default::default() };
+            for (part, sun_intensity, diag_mode) in [("", 2.8, DiagMode::PbrSss), ("_sky", 0.0, DiagMode::PbrSss), ("_color", 0.0, DiagMode::Albedo)] {
+                let settings = RenderSceneSettings { show_mannequin: false, isolate: true, sun_intensity, diag_mode, sun_azimuth_deg: 42.0, sun_elevation_deg: 44.0, representation, ..Default::default() };
                 let file = format!("{name}{part}_{k}.png");
                 renderer.render_supersampled(&gpu, &camera, SIZE, SIZE, 4, &settings)?.save(out.join(&file))?;
                 files.insert(format!("{name}{part}"), json!(file));
@@ -38,7 +38,7 @@ pub fn write(asset: &GeneratedAsset, dir: &Path) -> Result<()> {
     let (az, el) = (42.0f32.to_radians(), 44.0f32.to_radians());
     let doc = json!({
         "species_id": asset.species_id,
-        "about": "`*_sky` leave out the sun. Pictures are sRGB-like: scene light x 0.92, then the ACES fit (x(2.51x+0.03))/(x(2.43x+0.59)+0.14), then ^(1/2.2). Alpha is coverage.",
+        "about": "`*_sky` leave out the sun, `*_color` all light: they show the colour of the surface. Pictures are sRGB-like: scene light x 0.92, then the ACES fit (x(2.51x+0.03))/(x(2.43x+0.59)+0.14), then ^(1/2.2), then x coverage. Alpha is coverage.",
         "size": SIZE,
         "fov_y_deg": FOV,
         "views": views,

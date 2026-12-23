@@ -9,3 +9,6 @@ sylva-core.workspace = true
 glam.workspace = true
 rayon.workspace = true
 image.workspace = true
+
+[dev-dependencies]
+sylva-growth.workspace = true

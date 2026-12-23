@@ -1,0 +1,110 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Pendilampra"
+name = "Lantern bush"
+biome = "fantasy"
+layer = "shrub"
+tree = false
+habitat = "Damp, dark forest floor beside paths, streams and clearings where night moths fly. Loose groups of 3 to 10."
+spacing_m = [2.5, 6.0]
+
+[look]
+habit = "A fountain of bare rods over a low heap of leaves. Nine to eighteen thin canes rise from one root, arch over and hang down at the end, and each carries exactly one big closed lantern at its tip, the way a rod carries a fish. The lanterns hang free at different heights, between knee and chest, in an outer ring wider than the bush is tall. All leaves form a dense mound at the foot, up to a third of the height. Young: 3 to 5 upright canes with green buds. Old: more canes, the oldest bent until their lanterns touch the ground, with a few dry skeleton lanterns among them."
+branching = "Canes are never branched and never leafy above the mound. They start at 10 to 30 degrees from upright, stay nearly straight for half their length, then bend through 120 to 150 degrees so that the last part points down. They taper from thumb thickness to 0.005 m at the lantern."
+bark = "Canes are smooth, shiny and almost black with a violet tinge (0.025, 0.015, 0.03), with a thin pale ring every 0.12 to 0.18 m where a scale leaf fell. Old canes turn matt grey-brown (0.15, 0.12, 0.09)."
+leaves = "Broad paddles 0.22 to 0.36 m long and 0.12 to 0.18 m wide with a round tip, edge finely scalloped, surface puckered between a deep net of veins like seersucker. Upper side blue-black green (0.02, 0.05, 0.035), half glossy; underside dull violet (0.10, 0.04, 0.09). They stand on short stalks in overlapping rings, tilted outward, 20 to 40 per bush."
+flowers_fruit = "The lantern is the flower. Upside-down pear shape: narrow shoulder under the stalk, widest a quarter of the way up from the bottom, then drawn in to a round open mouth facing the ground, a third as wide as the lantern. Eight or nine thin dark ribs run from shoulder to mouth; between them is a skin like oiled paper, cream by day (0.62, 0.50, 0.28), light passes through it. Inside hangs a dark spindle of seeds two thirds as long as the lantern, visible as a shadow when lit. A lantern lives about ten weeks."
+seasons = "April: canes and leaf mound renewed. May: lanterns small, hard, green (0.15, 0.24, 0.06) and dark. June to September: full size, cream, lit at night. October: skin browns, tears and falls in strips. November to March: leaves dead, but the canes still hold bare rib cages with the seed spindle inside; the cages last until spring storms."
+logic = "It grows where too little light falls for a showy flower, so it makes its own. Sweet sap in the lantern ferments; the yeast living in it gives off light and a little warmth. Moths fly up through the mouth, feed, sleep in the warmth and leave with pollen. A heavy lantern on a thin cane hangs in open air, clear of the leaves, where moths can find it and mice cannot. The leaf mound keeps the root damp."
+glow = "The whole lantern skin, lit from inside: warm amber (1.0, 0.52, 0.14), 8 to 25 nits, brightest in a soft band just above the widest part, falling to a third at the shoulder. Ribs and the seed spindle stay black against it. The open mouth throws a weak round pool of light on the ground and the leaves below. Lanterns light one by one within half an hour after sunset, vary by up to a factor of two, and dim before dawn. Leaves and canes never glow. By day the skins look like plain cream paper with sun showing through."
+wind = "Every lantern is a pendulum: it swings 10 to 25 degrees with a period of about 1 s, out of step with its neighbours, while the cane above dips and recovers at about half that speed. The leaf mound only shivers. In strong wind lanterns knock against each other. The pools of light on the ground move with them."
+scale = "The top of the arches is between the chest and just over the head of a 1.8 m person; a lantern is as long as their forearm without the hand and three fingers fit into the mouth."
+recognise = [
+    "Bare, unbranched dark canes arch out like a fountain, and each ends in exactly one hanging lantern.",
+    "Lanterns are big ribbed upside-down pears, narrow on top, with an open round mouth at the bottom.",
+    "Lantern skin is cream and lets light through, crossed by thin dark ribs, with a dark seed spindle visible inside.",
+    "All leaves are in one low, dark, puckered mound at the foot; none on the canes.",
+    "At night only the lanterns shine, warm amber.",
+]
+confused_with = "Chinese lantern plant (Physalis): small orange pointed husks, closed at the bottom, in a row along a leafy stem. Fuchsia or angel's trumpet: many leaves among the flowers. The tendril shrub has coils and no hanging fruit."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower"]
+hard = "Thin skins with light coming through from inside, dark ribs and a visible core: needs a glow map and a see-through material, neither of which Sylva has yet. One hanging object per cane at its very tip, always pointing straight down whatever the cane does, and its own pendulum in the wind. The winter state swaps the lantern for a bare rib cage."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.4
+max = 2.1
+source = "brief"
+quote = "Top of the tallest arch: chest to just over head height, so the lanterns hang where a player looks at them."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.9
+max = 2.9
+source = "brief"
+quote = "Across the ring of lanterns; wider than tall so it reads as a fountain."
+
+[[trait]]
+name = "cane_count"
+unit = "count"
+min = 9
+max = 18
+source = "brief"
+quote = "Also the number of lanterns. Few enough to see each cane as a separate line."
+
+[[trait]]
+name = "cane_diameter"
+unit = "m"
+min = 0.018
+max = 0.03
+source = "brief"
+quote = "At the foot. Thin enough to bend under a lantern."
+
+[[trait]]
+name = "lantern_length"
+unit = "m"
+min = 0.2
+max = 0.32
+source = "brief"
+quote = "Much bigger than any real husk or bell flower, so it can be read from 20 m."
+
+[[trait]]
+name = "lantern_width"
+unit = "m"
+min = 0.13
+max = 0.2
+source = "brief"
+quote = "At its widest: about two thirds of the length, for the pear shape."
+
+[[trait]]
+name = "lantern_rib_count"
+unit = "count"
+min = 8
+max = 9
+source = "brief"
+quote = "Enough for a round lantern; closer ribs would hide the light."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.22
+max = 0.36
+source = "brief"
+quote = "Large plain paddles set off the thin canes."
+
+[[trait]]
+name = "leaf_mound_height"
+unit = "m"
+min = 0.4
+max = 0.65
+source = "brief"
+quote = "At most a third of the height, so that the canes are bare for most of their length."

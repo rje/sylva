@@ -1,0 +1,161 @@
+species = "Adansonia digitata"
+genus = "Adansonia"
+name = "African baobab"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Hot dry African savanna and bush at low altitude, standing singly or in loose groups, often near settlements."
+spacing_m = [15.0, 60.0]
+
+[look]
+habit = "An enormously swollen trunk, cylindrical, bottle-shaped, barrel-like or fluted and irregular, often as thick as a third to half the crown width, ending abruptly in a few short heavy limbs and a round or spreading crown that looks too small and root-like when bare. Young trees are slender, conical-stemmed and ordinary looking; girth grows with age, old trees are often hollow or split into several fused stems."
+branching = "Stout limbs leave the top of the bole, thick at the base, tapering fast, rising stiffly then crooking; twigs short, blunt and thick, with leaves bunched at their ends. Bare crown reads as roots in the air."
+bark = "Smooth, soft-looking, shiny in places, grey to reddish brown or purplish grey, folded and dimpled like elephant skin, with scars where strips were cut on the lower trunk. No furrowed ridges at any age."
+leaves = "Hand-shaped compound leaves about 20 cm across on a stalk to 16 cm: 5 to 7 (3 to 9) elliptic, pointed, entire leaflets radiating from one point, 5 to 15 cm by 1.5 to 7 cm, the middle one largest; dark green, slightly hairy, bunched at twig ends. Seedlings and first leaves of the season are simple."
+flowers_fruit = "Waxy white flowers up to 20 cm across, hanging singly on stalks to 90 cm, petals crinkled and swept back around a large ball of stamens; open at evening, brown when bruised. Fruit a hanging woody gourd, round to long-oval, 12 to 40 cm, covered in yellow-grey velvet."
+seasons = "Leafless through most of the dry season (several months); leaves with the first rains, flowers about the same time; fruit hangs on the bare tree into the dry season."
+recognise = ["Grotesquely thick swollen smooth trunk", "Short stout branches like roots on top", "Hand-shaped leaves of 5 to 7 leaflets", "Velvety gourd fruit and white flowers hanging on long stalks"]
+confused_with = "Other bottle trees (Madagascar baobabs, Australian boab, Ceiba): the African baobab has a very irregular massive bole, digitate leaves and pendulous flowers and fruit."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Trunk far outside normal pipe-model taper: huge bole, abrupt step to limbs, folds and bulges, sometimes several fused stems. Leafless state matters as much as the leafy one."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/18299511"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/27958900/large.jpeg"
+license = "CC BY 4.0"
+author = "Louis Imbeau"
+sha256 = "69ce54e013940acba7e00942086b754016af0f207de309ad966767d56688d6f3"
+width = 1024
+height = 768
+note = "In leaf in the wet season: a massive short bole and a dense, broad, rounded green crown, taller than the flat acacia beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/18351"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/33590/large.jpg"
+license = "CC BY 4.0"
+author = "Matt Muir"
+sha256 = "1c851e98d0beaab1a6398e04c06b38d41020da1b7dd273342aaf0298b0cb1113"
+width = 512
+height = 384
+note = "Leafless: a tall swollen pale trunk and heavy crooked limbs that divide into a fine dense tracery of twigs."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/11011121"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15521975/large.jpg"
+license = "CC BY 4.0"
+author = "Robert Taylor"
+sha256 = "3162d663f1591cfe07efe3de110d39a6cfa7f43ce2d6145926bc7825efcfdc18"
+width = 1000
+height = 704
+note = "Old dry-season tree: extremely thick folded bole and contorted limbs, bare, warm tan-grey."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Adansonia_digitata_Bark_Selous_Game_Reserve.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Adansonia_digitata_Bark_Selous_Game_Reserve.jpg/1280px-Adansonia_digitata_Bark_Selous_Game_Reserve.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Awinch1001"
+sha256 = "2c8cf8e0888e9f999fea3366a3464a43f832f7fa4683055a545eca3ac6a99395"
+width = 1280
+height = 1707
+note = "Close to the bole: smooth silver-grey skin with soft folds, ripples and swellings, fused stems, no furrows."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/18299511"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/27958925/large.jpeg"
+license = "CC BY 4.0"
+author = "Louis Imbeau"
+sha256 = "bfe51ec44f7a9b4308efafbf53bb9ab6001ec2e7abf5b64b5470d98465d6d6fc"
+width = 768
+height = 1024
+note = "A trunk in leaf season with the lower bark stripped and scarred in vertical streaks, under a dense crown."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Adansonia_digitata_2456.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Adansonia_digitata_2456.jpg/1280px-Adansonia_digitata_2456.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "SAplants"
+sha256 = "086a16f4155bcf335456930db6835b283776511165e433902434cc15ad38de4b"
+width = 1280
+height = 853
+note = "Mature leaves from below: 5 to 7 pointed leaflets spread like fingers from one point, on long stalks at the end of a shoot, with wavy edges."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 25.0
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=143"
+quote = "Adansonia digitata is a large, round canopied tree with a swollen trunk, about 10-25 m in height, often with a bole of 3-10 m"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.2
+max = 2.9
+source = "https://journals.hu.edu.et/hu-journals/index.php/jfnr/article/download/189/233/8208"
+quote = "Table 2: Dendrometric tree (mean) of baobab stands of different Baobab stands in study sites of Blue Nile and Kordofan States [Note: the DBH (m) column reads 2.90, 1.15, 2.61, 2.90, 2.27, 2.18 for six stands; range of stand means; record trees reach 10-16 m according to https://plantzafrica.com/plantab/adansondigit.html]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 10.4
+max = 16.1
+source = "https://journals.hu.edu.et/hu-journals/index.php/jfnr/article/download/189/233/8208"
+quote = "Table 2: Dendrometric tree (mean) of baobab stands of different Baobab stands in study sites of Blue Nile and Kordofan States [Note: the Crown diameter (m) column reads 16.09, 12.22, 13.83, 13.92, 14.44, 10.40]"
+
+[[trait]]
+name = "bole_height"
+unit = "m"
+min = 3.0
+max = 10.0
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=143"
+quote = "often with a bole of 3-10 m"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 7
+source = "https://uses.plantnet-project.org/en/Adansonia_digitata_(PROTA)"
+quote = "compound leaves 5–7(–9)-foliolate, c. 20 cm in diameter"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Adansonia_digitata_(PROTA)"
+quote = "leaflets sessile or shortly stalked, elliptical, 5–15 cm × 1.5–7 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.015
+max = 0.07
+source = "https://uses.plantnet-project.org/en/Adansonia_digitata_(PROTA)"
+quote = "leaflets sessile or shortly stalked, elliptical, 5–15 cm × 1.5–7 cm"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.12
+max = 0.4
+source = "https://landscapeplants.oregonstate.edu/plants/adansonia-digitata"
+quote = "measuring 12-40 cm in length and 7-17 cm in diameter"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=143"
+quote = "Flowers a waxy white, up to 20 cm in diameter [min 10 cm from PROTA petals \"5–10 cm × 4.5–12 cm\"]"

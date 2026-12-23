@@ -1,0 +1,118 @@
+species = "Leontopodium nivale"
+genus = "Leontopodium"
+name = "Edelweiss"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Rocky limestone slopes, ledges and short alpine turf at about 1,800 to 3,400 m."
+spacing_m = [0.15, 0.5]
+
+[look]
+habit = "Small tufted perennial: a few unbranched, upright or slightly curved white-woolly stems rising from a basal tuft of leaves, each stem topped by one flat white star. Whole plant looks felted and silver-grey."
+branching = "Stems unbranched, evenly leafy, several from a short rootstock."
+bark = "none"
+leaves = "Narrow lance-shaped, up to 5 cm long and 8 mm wide, narrowed to the base, entire; basal ones in a tuft and widest toward the tip, stem ones alternate. Densely white-woolly beneath, grey-green with cobwebby hairs above."
+flowers_fruit = "A flat terminal star: 5 to 15 thick white-felted pointed bracts of unequal length spread like a many-rayed star, often in two tiers, around 2 to 10 tightly packed round heads, each 5 to 7 mm, of tiny yellowish tube florets. Seeds have a fine pappus."
+seasons = "Dies back in winter. Leaves and stems May to June; flowering July to September; stars fade to greyish-tan and stay into autumn."
+recognise = ["Flat white woolly star of unequal bracts", "Cluster of small yellowish button heads in the star's centre", "Silver-white felt over stems and leaves", "Low unbranched stems, one star each"]
+confused_with = "Cudweeds and pussytoes are woolly but lack the spreading star of bracts; white daisies have separate thin smooth petals."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "flower"]
+hard = "Thick fuzzy felt on bracts and leaves (silhouette hairs, soft white shading) and a star of unequal bracts around button heads; no existing recipe does this. No source found for the width of the star or of a whole tuft. Info Flora gives only upper limits for leaves (5 cm by 8 mm), so leaf size is in look.leaves and not a trait."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/89387358"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/147603169/large.jpg"
+license = "CC BY 4.0"
+author = "Karsten Rohweder"
+sha256 = "3a0346c25c5a6a3d3ba8d0ba11033cf1e2ddfbbbc4d8a89b78e6b0f7a5725825"
+width = 1024
+height = 768
+note = "A tuft in alpine turf on a ridge: many upright leafy stems with grey-green narrow leaves, each topped by a flat white star."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/297388016"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/535574862/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović"
+sha256 = "7b76d15b19c1e9bc44654ca6af4309304921c23c105cb1ad89c60e4303383bac"
+width = 768
+height = 1024
+note = "Small plant wedged in limestone rubble: a few short stems with stars, basal leaves and last year's grey dead leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/297388016"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/535575063/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović"
+sha256 = "8a0b186d38e643858b7fc40502028c9405e4087e10d4ca44c2f37b9b8a68fb90"
+width = 768
+height = 1024
+note = "Narrow lance-shaped leaves, dark green with a pale felted edge above and white beneath, beside two flower stars."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Leontopodium_nivale_subsp_alpinum_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Leontopodium_nivale_subsp_alpinum_RF.jpg/1280px-Leontopodium_nivale_subsp_alpinum_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "9410a1079f303e2b72bf867a7030f6b79f25169837b378f114bfab033742f838"
+width = 1280
+height = 1622
+note = "Two heads from above: 6 to 10 thick woolly bracts of unequal length around a ring of round button heads with yellow-green florets."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Edelweiss_-_Leontopodium_nivale_(21006908160).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Edelweiss_-_Leontopodium_nivale_%2821006908160%29.jpg/1280px-Edelweiss_-_Leontopodium_nivale_%2821006908160%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Björn S..."
+sha256 = "df4595c8d4925cff32cc355ebc3bca36845ea84254174503ba71a1b42b4b02ab"
+width = 1280
+height = 1920
+note = "Past flowering: heads turned brown and fluffy, bracts fewer and greyer, on a dark woolly stem with one leaf."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.03
+max = 0.2
+source = "https://www.infoflora.ch/en/flora/leontopodium-alpinum.html"
+quote = "3-20 cm hoch, unverzweigt. Ganze Pflanze weissfilzig und spinnwebig behaart. Stängel gleichmässig beblättert. Blätter schmal-lanzettlich, gegen den Grund verschmälert, bis 5 cm lang und 8 mm breit. Blütenköpfchen 5-7 mm lang und etwa ebenso breit, zu 2-10 doldig gehäuft. Blüten gelblich, röhrenförmig. Gesamtblütenstand von 5-15 sternförmig ausgebreiteten Hochblättern umgeben."
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.005
+max = 0.007
+source = "https://www.infoflora.ch/en/flora/leontopodium-alpinum.html"
+quote = "Blütenköpfchen 5-7 mm lang und etwa ebenso breit, zu 2-10 doldig gehäuft."
+
+[[trait]]
+name = "heads_per_star"
+unit = "count"
+min = 2
+max = 10
+source = "https://www.infoflora.ch/en/flora/leontopodium-alpinum.html"
+quote = "Blütenköpfchen 5-7 mm lang und etwa ebenso breit, zu 2-10 doldig gehäuft."
+
+[[trait]]
+name = "bracts_per_star"
+unit = "count"
+min = 5
+max = 15
+source = "https://www.infoflora.ch/en/flora/leontopodium-alpinum.html"
+quote = "Gesamtblütenstand von 5-15 sternförmig ausgebreiteten Hochblättern umgeben."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.0009
+max = 0.0011
+source = "https://www.infoflora.ch/en/flora/leontopodium-alpinum.html"
+quote = "Früchte ca. 1 mm lang. [Note: range is about 1 mm]"

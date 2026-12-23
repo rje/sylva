@@ -1,0 +1,156 @@
+species = "Pinus cembra"
+genus = "Pinus"
+name = "Swiss stone pine"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "The Alps and Carpathians near the tree line, mostly above 1800 m in the Alps, on rocky ground, alone or in open stands with European larch."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "A dense, dark evergreen. Young trees are regular narrow pyramids or columns clothed to the ground; with age the top broadens and flattens into an irregular, rounded crown, often with several heavy upturned tops and storm damage. In closed stands the trunk clears below; at timberline it becomes twisted or krummholz."
+branching = "Short, stout branches, close together, spreading then turning up at the ends into thick brush-like tips. Old trees grow several candelabra leaders. New shoots thick with dense orange-brown down, turning brown-black and staying hairy the next year."
+bark = "Young: smooth, grey-brown. Old: darker grey to dark brown, scaly and fissured into irregular plates."
+leaves = "Needles in bundles of five (always), 5 to 9 cm long, about 1 mm wide, stiff, straight, three-sided, dark green outside with bluish-white stomatal lines on the inner faces, very densely packed, pointing forward, kept 3 to 5 years; the thin sheath falls in the first year."
+flowers_fruit = "Purple pollen cones in early summer. Seed cones egg-shaped, blunt, short-stalked, upright, 4 to 8 cm long and scarcely narrower than long at most, violet-green when young, purplish then brown in the third year; they do not open but fall whole, broken up by nutcrackers."
+seasons = "Evergreen. June: orange-downy new shoots and pollen. Cones colour in late summer. Winter: unchanged, dark against bare larches."
+recognise = ["Dense dark column or broad irregular crown down to low height", "Five stiff needles per bundle in thick brushes", "Orange down on the young shoots", "Fat upright blunt cones that stay closed"]
+confused_with = "Mountain pine and Scots pine (two needles per bundle); Arolla-like ornamentals such as limber or Korean pine (Korean pine has much longer needles and cones)."
+
+[build]
+closest = "scots_pine"
+parts = ["trunk", "needle", "cone"]
+hard = "Very dense brush foliage in a solid dark mass needs clumps that do not look like Scots pine tufts. The age change from neat column to broad multi-topped veteran needs two forms."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/30551417"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/47735098/large.jpeg"
+license = "CC0"
+author = "Irene Saltini (lvdt)"
+sha256 = "42c1707d9a869b0749f6c5a903b323937f2dd40933a346685f611417dfdc2e04"
+width = 681
+height = 1024
+note = "Younger open-grown tree (South Tyrol): dense dark broad column tapering to a rounded point, clothed to the ground, edge made of many upturned brush-like shoot tips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/404458867"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/742763288/large.jpg"
+license = "CC BY 4.0"
+author = "Igor Balashov (igor117)"
+sha256 = "1315cf2594a1aa26149c7c47c38e5b2585ef9bf4da44544d2a07b49ba08dc95b"
+width = 1024
+height = 768
+note = "Old trees above a spruce forest (Carpathians): tall bare grey stems with short irregular crowns of upturned tufted limbs and dead branch stubs below."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/93825298"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/155559606/large.jpeg"
+license = "CC BY 4.0"
+author = "Igor Balashov (igor117)"
+sha256 = "99e67f2861006ed6c2a702a61902e080384517d698bdaf818d6bcdbcd6506314"
+width = 768
+height = 1024
+note = "Looking up an old tree: thick straight furrowed trunk, many limbs close together, level to drooping below and rising above, foliage only at the outer and upper ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/408140766"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/750176325/large.jpg"
+license = "CC BY 4.0"
+author = "Tim Aßmus (timmit1t)"
+sha256 = "878a6957ec8100b658b65608ca875fb15c8dbed10f94e8fd8bd7ea9cb09298e4"
+width = 576
+height = 1024
+note = "Two grown stems: grey-brown bark broken into small squarish scales and shallow fissures, with round knot scars."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/122071027"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/207092055/large.jpeg"
+license = "CC BY 4.0"
+author = "CorentinD (corentind)"
+sha256 = "0da7d5dd517e5509871f71021bfd49bcb60187cb8a5fcfb10fd495125838c69d"
+width = 1024
+height = 683
+note = "Long stiff straight needles in a thick brush around two fat blunt violet-blue upright cones with thick overlapping scales, and red young cones on new shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/387109242"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/708828546/large.jpg"
+license = "CC BY 4.0"
+author = "Louis Aureglia (louis_aureglia)"
+sha256 = "d207e4aed4ac50cb95e60ceba588ad8188d4ede4361c76c029a889abf23efe43"
+width = 1024
+height = 768
+note = "Upright shoots densely covered in forward-pointing blue-green needles with pale inner faces, orange-brown down and sheaths on the shoot."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/122071027"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/207092130/large.jpeg"
+license = "CC BY 4.0"
+author = "CorentinD (corentind)"
+sha256 = "8263a49fbc49d5fd2711ff18089599311e9a6eca4385da541528bd7c0e44809f"
+width = 1024
+height = 683
+note = "Early summer shoot tip: purple-red young cones among new shoots with orange papery scales, surrounded by dark needles."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 25.0
+source = "https://www.conifers.org/pi/Pinus_cembra.php"
+quote = "Evergreen trees to 25(-35) m tall and 150 cm dbh [Also https://landscapeplants.oregonstate.edu/plants/pinus-cembra: \"35-70 ft (10-20 m) tall\"] [Note: min from Oregon State, max from the Gymnosperm Database]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.0
+max = 7.6
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC3078619/"
+quote = "Table 3, timberline trees: tree height 10 - 14 m, crown diameter 4 - 5 m [Also https://plants.ces.ncsu.edu/plants/pinus-cembra/: \"Width: 15 ft. 0 in. - 25 ft. 0 in.\"] [Note: min from the stand study, max 25 ft from NC State]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 1.5
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC3078619/"
+quote = "Table 3, timberline trees: tree height 10 - 14 m, stem diameter 30-50 cm [Also https://www.conifers.org/pi/Pinus_cembra.php: \"25(-35) m tall and 150 cm dbh\"] [Note: min from 80-year-old timberline trees, max is the large-tree figure]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://www.conifers.org/pi/Pinus_cembra.php"
+quote = "Leaves in fascicles of 5, stiff, dark green, 5-9 cm long"
+
+[[trait]]
+name = "needle_persistence_years"
+unit = "count"
+min = 3
+max = 5
+source = "https://www.treesandshrubsonline.org/articles/pinus/pinus-cembra/"
+quote = "Leaves in fives, very densely packed on the shoots, persisting three to five years according to vigour"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://www.conifers.org/pi/Pinus_cembra.php"
+quote = "Seed cones maturing in third year, terminal, ovoid, 4-8 cm long"
+
+[[trait]]
+name = "bud_length"
+unit = "m"
+min = 0.006
+max = 0.013
+source = "https://www.conifers.org/pi/Pinus_cembra.php"
+quote = "Foliar buds gray-brown, ovate, acute, 6-13 mm long, resinous."

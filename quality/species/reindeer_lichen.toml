@@ -1,0 +1,118 @@
+species = "Cladonia rangiferina"
+genus = "Cladonia"
+name = "Grey reindeer lichen"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Open ground with light and little competition: dry pine and spruce woodland floors, montane heath, moorland, acid woods, dunes and thin humus over rock, often in continuous pale carpets."
+spacing_m = [0.05, 0.3]
+
+[look]
+habit = "A springy, pale grey cushion or carpet 4 to 10 cm deep made of countless upright hollow-looking stalks (podetia) packed side by side, each branching again and again like a tiny leafless shrub or antler. Cushions have a rounded, cauliflower-like surface and merge into mats. Shorter (about 4 to 6 cm) on dry sites, up to about 10 cm or a little more where humid. No leaves and no visible base plate; the lower parts stay pale grey."
+branching = "Each main stalk is 1 to 1.5 mm thick and thins steadily upward. It forks mostly into four (sometimes three, rarely two) at each node, with a small hole often seen in the fork axil; side branches come off at fairly narrow angles. The finest end twigs are a millimetre or two long, blunt when young, and the outermost ones all hook or comb over in the same direction, like wind-bent fingers, so each head looks nodding. Interwoven branches make a lace with many gaps into which needles and leaf litter fall."
+bark = "none"
+leaves = "none. The whole body is the thallus: round stalks with no outer skin (no cortex), a matt, finely cottony, faintly mottled surface (greenish specks of algae show through when wet), ash grey to whitish. End tips often brown, sometimes with a purplish or bluish grey tinge."
+flowers_fruit = "No flowers. Fertile tips are uncommon: they spread into small umbrella-like clusters carrying brown discs about 2 mm across. Much commoner are tiny dark brown to reddish dots (pycnidia) at the very ends of the twigs."
+seasons = "Evergreen and the same shape all year; grows only about 4 mm a year. Dry: brittle, crisp, paler and nearly white grey. Wet: soft, spongy, darker grey with a greener cast. Under snow in winter in its boreal and mountain range."
+recognise = ["Ash grey to whitish, never yellow-green, matt and woolly-surfaced", "Round stalks 1 to 1.5 mm thick, repeatedly forking mostly in fours, with no leaves or cups", "Outermost twigs all bent over in one direction", "Brown tips on the finest twigs", "Deep soft cushions 4 to 10 cm tall merging into pale carpets"]
+confused_with = "Cladonia arbuscula and C. ciliata (also recurved and branched, but yellowish green from usnic acid); C. portentosa (yellow-green, even, rounded heads with no single direction of bend); C. stygia (blackened base). Sphagnum or pale moss is wrong: the lichen has no leaves. The plant commonly sold as 'reindeer moss' dyed green is the same group."
+
+[build]
+closest = "forest_moss_cushion"
+parts = ["thallus"]
+hard = "It is pure fine branching with no leaves: stalks 1 mm thick forking four ways over several orders, with all the end twigs hooked one way, over a carpet decimetres wide, is a great deal of geometry, and cards will lose the lacy see-through depth. Needs tapered round tubes near the camera, and an impostor or shell that keeps the pale, self-shadowed gaps. The moss cushion recipe gives only the mound outline. No published cushion width or twig length was found, so take those from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/379491288"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/694170070/large.jpg"
+license = "CC0"
+author = "Vesa Oikonen"
+sha256 = "caa335818bc2c46261304151235b61bf2865f296788aa85ceaf143be4be02043"
+width = 1024
+height = 1024
+note = "A deep cushion in a Finnish forest: crowded pale grey-white upright stalks 4-way branching into lace, with the heads combed over in one direction, pine needles caught in them and lingonberry growing through."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/241858925"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/431108927/large.jpeg"
+license = "CC BY 4.0"
+author = "Alan Prather"
+sha256 = "759dec70eb0750a8ba44e65c6e43a95b8d0417d0f9aae93bc5725ff76bd8262a"
+width = 932
+height = 1024
+note = "Seen from above, a low rounded patch with a ragged, fine-toothed outline on needle litter and soil, made of many separate heads with dark gaps between them; pale blue-grey."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/255618289"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458119265/large.jpeg"
+license = "CC BY 4.0"
+author = "Yves Bas"
+sha256 = "94d56140f65e60899b5330dfe63e55b7218bc4e1825f9fb0e35773f844596c31"
+width = 1024
+height = 768
+note = "Magnified tips: smooth-rounded but matt stalks that fork into clusters of short finger-like ends, hooked to one side, each tipped red-brown."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/255618289"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458119264/large.jpeg"
+license = "CC BY 4.0"
+author = "Yves Bas"
+sha256 = "a77273f38b1907d4454cd9998e56ea041c7391918b1ae283be02f0a25cf60ec4"
+width = 1024
+height = 768
+note = "Close side view: thicker main stalks rise bare-looking from the dark interior and split into ever finer, denser twigs at the top; matt mottled white-grey surface."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/7986073"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/10560820/large.jpeg"
+license = "CC BY 4.0"
+author = "Ben Armstrong"
+sha256 = "f5d05cc87d232be2c2e024eb6ee94ca0f8ac2919599d1cf87534e93c9a78f7b5"
+width = 1024
+height = 768
+note = "Low side view of wet upright podetia: tall slender main stems, side branches at narrow angles, open structure you can see through, grey-green when damp, small brown dots at the ends."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://britishlichensociety.org.uk/resources/species-accounts/cladonia-rangiferina"
+quote = "Podetia 4–10 cm tall, grey-white, the upper part often brown with a ± purple or bluish grey tinge towards the apices"
+
+[[trait]]
+name = "branch_thickness"
+unit = "m"
+min = 0.001
+max = 0.0015
+source = "https://en.wikipedia.org/wiki/Cladonia_rangiferina"
+quote = "the thicker branches are typically 1–1.5 millimetres (1⁄32–1⁄16 inch) in diameter."
+
+[[trait]]
+name = "branches_per_fork"
+unit = "count"
+min = 3
+max = 4
+source = "https://britishlichensociety.org.uk/resources/species-accounts/cladonia-rangiferina"
+quote = "terminal branches recurved, distinctly orientated in one direction, the branching predominantly tetrachotomous, more rarely trichotomous at the apices; young apices blunt. [Also https://en.wikipedia.org/wiki/Cladonia_rangiferina: \"each branch usually dividing into three or four (sometimes two)\"]"
+
+[[trait]]
+name = "height_dry_to_humid"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Cladonia_rangiferina"
+quote = "cushions commonly develop numerous apothecia and taller podetia (to roughly 12 cm), whereas in drier places fertile thalli are scarcer and podetia are shorter (about 4–6 cm)."
+
+[[trait]]
+name = "annual_growth_length"
+unit = "m"
+min = 0.0039
+max = 0.0044
+source = "https://en.wikipedia.org/wiki/Cladonia_rangiferina"
+quote = "In a Finnish study of the growth rate of Cladonia rangiferina, it was found that the lichen grows from 3.9 to 4.4 mm per year (converted from mm)"

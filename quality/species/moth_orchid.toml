@@ -1,0 +1,146 @@
+species = "Phalaenopsis amabilis"
+genus = "Phalaenopsis"
+family = "Orchidaceae"
+name = "Moth orchid"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Epiphyte on trunks and branches in shaded, humid lowland forest from Java and Borneo to New Guinea and Queensland, often overhanging water; grown as a pot plant."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "A small stemless-looking epiphyte: a fan of a few broad thick leaves in two opposite ranks on a very short stem, a tangle of long flat silvery roots clinging to bark, and one to three thin flower spikes that rise from the leaf bases and arch over. On a tree the leaves hang downward; in a pot they spread sideways or droop."
+branching = "Monopodial: one short stem covered by overlapping leaf bases, new leaves from the tip. Spikes leave the stem sideways below or between leaves, run up then arch, often with 1 to 3 side branches, with a few small sheathing bracts below the first flower and a zigzag between flowers, ending in buds that shrink toward the tip."
+bark = "None."
+leaves = "2 to 8 (usually 3 to 5), fleshy, thick, glossy plain green, oblong to obovate, usually about 0.2 m long and 6 cm wide (to 0.5 by 0.1 m), with a rounded, unequally two-lobed tip, a sunken midrib that folds the blade slightly and forms a keel beneath, and no visible side veins. Lower side dull, sometimes paler."
+flowers_fruit = "Pure white flowers 5 to 10 cm across, held flat facing outward in two rows along the arch. Built of: 3 sepals (upright dorsal one elliptic about 27 by 21 mm; two lateral ones below, ovate with pointed tips, about 31 by 20 mm); 2 very broad, roughly diamond to rounded petals about 27 by 31 mm, narrow at the base, much wider than the sepals and nearly meeting; a small 3-lobed lip whose two side lobes curl up, yellow with red dots and streaks, and whose middle lobe ends in two curling thread-like tendrils; a yellow forked callus; a short white hooded column in the centre. Buds are round, greenish-white balls."
+seasons = "Evergreen. Flowering long-lasting, in cultivation mostly autumn to spring; in the wild April to December."
+recognise = ["large flat pure-white flowers with very broad petals, like a resting moth", "lip with yellow marks and two curling tendrils", "arching spike with flowers in two rows", "few thick glossy paddle leaves", "flat grey-green aerial roots"]
+confused_with = "Phalaenopsis aphrodite looks nearly the same but its lip mid-lobe is differently marked (red, not only yellow) and flowers smaller. Common pot hybrids are pink or spotted. Dendrobium has tall cane stems with many leaves."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "flower", "root"]
+hard = "No existing recipe is close. Needs a bilaterally symmetrical flower with three distinct organ shapes, a sculpted 3-lobed lip with tendrils and a column, all facing the viewer side of an arching spike; thick folded leaves; and flattened roots that creep over a host or hang in the air (and potting use). Whites must keep soft shading and faint veining or they read as flat cards. Height of the whole plant is not sourced. A spike branch carries up to 10 flowers (Naturalis); typical counts should be judged from photos."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.5
+source = "https://www.llifle.com/Encyclopedia/PLANT/Family/Orchidaceae/24561/Epidendrum_amabile"
+quote = "3-5 (usually 4) in two ranks, persistent, 15 to 50 cm long and up 10 cm wide [Also https://orchids.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=17258: \"up to 30 cm by 7 cm (usually around 20 by 6 cm)\"] [Note: min is Naturalis's usual 20 cm, max llifle's and RHS's 50 cm]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://orchids.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=17258"
+quote = "Leaves 2-8, crowded, distichous, more or less pendulous in large plants, up to 30 cm by 7 cm (usually around 20 by 6 cm) [Also https://www.nparks.gov.sg/florafaunaweb/flora/5/8/5881: \"can grow up to 50cm long and 10cm wide\"]"
+
+[[trait]]
+name = "leaves_per_plant"
+unit = "count"
+min = 2
+max = 8
+source = "https://orchids.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=17258"
+quote = "Leaves 2-8, crowded, distichous"
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.75
+max = 1.0
+source = "https://www.rhs.org.uk/plants/119644/wd/details"
+quote = "borne from autumn to early spring on branched racemes up to 1m tall [Also https://orchids.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=17258: \"erect and arching to 75 cm long\"] [Note: both are upper figures from different sources; young plants carry shorter spikes]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://orchids.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=17258"
+quote = "Flower widely opening, 5-7 cm across. [Also https://www.rhs.org.uk/plants/119644/wd/details: \"white flowers, up to 10cm across\"]"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.027
+max = 0.045
+source = "https://www.llifle.com/Encyclopedia/PLANT/Family/Orchidaceae/24561/Epidendrum_amabile"
+quote = "Petals, larger, up to 4,5 cm long [Also https://orchids.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=17258: \"Petals spreading, very broad, angular-ovate to subquadrate, 2.7 by 3.1 cm\"]"
+
+[[trait]]
+name = "root_diameter"
+unit = "m"
+min = 0.003
+max = 0.008
+source = "https://orchids.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=17258"
+quote = "very extensive, often over 1 m long, up to 0.8 cm diam. (usually 0.3-0.4 cm), rather flattened"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/141525761"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/242479485/large.jpg"
+license = "CC0"
+author = "Jean-Paul Boerekamps"
+sha256 = "5c45639a5d016bcc412d0495dd0384c6d4e612b89874087d5ae20fd8a8077507"
+width = 1024
+height = 804
+note = "Wild plant on a tree limb: three broad paddle leaves hanging from the base, silvery roots, and a long thin yellow-green spike running out and dropping side branches, each ending in a short row of open flowers and buds."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/327819452"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/593952504/large.jpg"
+license = "CC BY 4.0"
+author = "Ben Jobson"
+sha256 = "6bdd8c6d69c42caac0f71f5d157a9f2363646dda5bd1e25dd2ee09851c1e85bf"
+width = 771
+height = 1024
+note = "Old wild clump on a trunk: many narrow-oblong thick glossy leaves hanging downward, a mat of grey roots at the base, very long wiry dark spikes reaching far out with sparse flowers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/207195050"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/366447886/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Heijnen"
+sha256 = "1ff12668891e3befc58881d16dab6a7ab63cd1420ffa72ce3e62f3bad9fa9811"
+width = 1024
+height = 683
+note = "Flowers along an arching spike all facing one way and overlapping: very broad rounded petals, narrower upright and lower sepals, small lip with yellow edges and orange-dotted centre, column hooded white."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/340043909"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/618719789/large.jpg"
+license = "CC BY 4.0"
+author = "Ooi Qie"
+sha256 = "953ed1483a6a33842ac8a9a8df5947ff96953b7d26050f76f5bb3836d4da16d0"
+width = 1024
+height = 683
+note = "Flower cluster close up: petals almost circular and cupped, side lobes of the lip curled up with yellow margins, red-speckled callus, two thin curled tendrils, a fat greenish-cream bud."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/412815469"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/759666793/large.jpg"
+license = "CC BY 4.0"
+author = "Rob Foster"
+sha256 = "a5e669f69d1c4d479876d11f80a54d1c240a8361046c4b60b6b85590a3d7b6a4"
+width = 1024
+height = 683
+note = "Spike tip seen from the side: zigzag brown stalk, buds shrinking to the end, a half-open flower, long curling yellow tendrils, petals and sepals thin and pointed where seen edge-on."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/327819452"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/593952481/large.jpg"
+license = "CC BY 4.0"
+author = "Ben Jobson"
+sha256 = "b45de40dac7856aec518b060400393f22ef27d988b24165673e5f7b002195597"
+width = 771
+height = 1024
+note = "Flowers from behind against the sky: thin dark wiry spikes, each flower on a curved pale pedicel, translucent veined petals."

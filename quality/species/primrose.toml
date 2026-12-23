@@ -1,0 +1,137 @@
+species = "Primula vulgaris"
+genus = "Primula"
+name = "Primrose"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Damp banks, woodland edges, coppice and hedge bottoms in part shade, on heavy soils."
+spacing_m = [0.15, 0.4]
+
+[look]
+habit = "A low rounded tuft: one rosette, or a few joined, of wrinkled tongue-shaped leaves spreading and arching from a central crown, with many pale yellow flowers each on its own stalk from the centre, forming a posy that sits just above or among the leaves. No common stalk carrying a head."
+branching = "No branching. Leaves and flower stalks all rise from the crown; the flower stalks are thin, pinkish and hairy, leaning outward, and lie down in fruit."
+bark = "none"
+leaves = "Oblanceolate to obovate: broad and rounded at the tip, narrowing gradually into a winged stalk base with no distinct leaf stalk. Edge irregularly and finely toothed, often a bit rolled down. Upper side deeply wrinkled into small puckers by a sunken vein net, hairless and fresh green; lower side paler, downy, with a thick pale midrib."
+flowers_fruit = "Flat round flowers, five broad petals each notched at the tip, joined into a narrow tube; pale creamy yellow with a deeper yellow-orange star-shaped eye. Long green ribbed tubular calyx with pointed teeth. Centre shows either the round stigma or the ring of anthers. Fruit is a small egg-shaped capsule inside the calyx."
+seasons = "Leaves often stay through winter; flowers from late winter (December in mild places) to May, peak March and April; new larger leaves grow after flowering."
+recognise = ["Pale yellow flat flowers with five notched petals and a darker eye", "One flower per thin stalk from the leaf centre", "Deeply wrinkled tongue-shaped leaves narrowing to the base", "Small low rosette tuft"]
+confused_with = "Cowslip and oxlip (a cluster of flowers on top of one tall common stalk; cowslip flowers are deeper yellow and cup-shaped)."
+
+[build]
+closest = "echeveria_rosette"
+parts = ["leaf", "stem", "flower"]
+hard = "The puckered leaf surface carries the look and needs a good normal map; flat five-notched flowers with an eye need their own petal shape. Nothing herbaceous and rosette-forming with soft leaves exists. Number of leaves and flowers per plant was not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/342573668"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623875806/large.jpg"
+license = "CC BY 4.0"
+author = "Dino Babić"
+sha256 = "26b19e64389874d1001df43d9bbdd3cc579169d231892da7196b4e69e5acccfb"
+width = 1024
+height = 768
+note = "A plant in bloom from above: flat pale flowers on separate stalks spread in a ring from one centre, small wrinkled leaves beneath, among leaf litter."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/104522912"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/175156157/large.jpeg"
+license = "CC BY 4.0"
+author = "Алена Ручка"
+sha256 = "7bc51280f376e61efd58b3a4f9a3dfc1c934a488eb922dadcc81a96ab667755b"
+width = 577
+height = 1024
+note = "A whole plant from above: old long leaves yellowing and lying flat round a centre of small new leaves and flowers; blades widen towards the rounded tip."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/107631024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/181061623/large.jpg"
+license = "CC BY 4.0"
+author = "Victor Heng"
+sha256 = "f13b709e0558a574bc786f3d7479a00cf750333db9e1d22b187f273ede7bd765"
+width = 1024
+height = 768
+note = "Leaves from above: deeply puckered surface, pale midrib and side veins, finely toothed edge, narrowing into the base; one open flower."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/263052451"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/472498408/large.jpeg"
+license = "CC BY 4.0"
+author = "Jarro Nevsbaru"
+sha256 = "318c18b7e78d78571459ecffc532c43e45a323f1cbbef108423462135ed5a78e"
+width = 1024
+height = 768
+note = "Flower close up: five overlapping notched petals, pale yellow with an orange-yellow eye, hairy green tubular calyx and buds."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/269558707"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/484682172/large.jpeg"
+license = "CC BY 4.0"
+author = "Wairambar Rainforest"
+sha256 = "f1959d22a4c430c05657b5a77ef03f3c9e5a586d07da4a315275314bc2f776f2"
+width = 1024
+height = 683
+note = "A tuft on a mossy bank: a dome of upward-facing flowers held just above the leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/342102042"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/622917794/large.jpg"
+license = "CC0"
+author = "Mirko Ubović"
+sha256 = "6d0ff3393c7c79c821739a204d6401452315aa33a072ba30e73fcb27e6eea2a2"
+width = 768
+height = 1024
+note = "Early spring before new leaves expand: a tight posy of flowers straight out of brown leaf litter."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://www.first-nature.com/flowers/primula-vulgaris.php"
+quote = "A perennial, the Primrose produces neat hemispherical clumps typically 10 to 25 cm tall. (converted from cm)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.25
+source = "https://publication.plazi.org/GgServer/xhtml/03C287E6FFA35534EE606823F9A71153"
+quote = "Leaves 5-25 x 2-6 cm, in a lax rosette, oblanceolate to obovate (converted from cm)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://publication.plazi.org/GgServer/xhtml/03C287E6FFA35534EE606823F9A71153"
+quote = "Leaves 5-25 x 2-6 cm, in a lax rosette (converted from cm)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://publication.plazi.org/GgServer/xhtml/03C287E6FFA35534EE606823F9A71153"
+quote = "Corolla 2-4 cm in diameter. (converted from cm)"
+
+[[trait]]
+name = "pedicel_length"
+unit = "m"
+min = 0.06
+max = 0.2
+source = "https://publication.plazi.org/GgServer/xhtml/03C287E6FFA35534EE606823F9A71153"
+quote = "Pedicels 6-20 cm, ascending in flower, decumbent in fruit, with long hairs. (converted from cm)"
+
+[[trait]]
+name = "calyx_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://publication.plazi.org/GgServer/xhtml/03C287E6FFA35534EE606823F9A71153"
+quote = "Calyx 1-2 cm, tubular, lobes lanceolate, acuminate. (converted from cm)"

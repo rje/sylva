@@ -1,0 +1,186 @@
+species = "Taxodium distichum"
+genus = "Taxodium"
+name = "Bald cypress"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Swamps, river floodplains, bayous and lake margins of the south-eastern United States, standing in water for part or all of the year; also planted on ordinary ground."
+spacing_m = [4.0, 10.0]
+
+[look]
+habit = "Young and open-grown: a neat, narrow to broad cone with one straight trunk to the tip, branches from low down, feathery and see-through. In a swamp stand: a tall clean smooth column with a small high crown. Old trees: a huge swollen, fluted, buttressed base narrowing quickly into a straight bole, the top broken or flattened into an irregular wide crown of a few heavy limbs, often hung with Spanish moss."
+branching = "A single dominant trunk with many relatively thin branches leaving it nearly at right angles, level to slightly rising, not in clean whorls; old limbs are few, thick, horizontal and crooked. Two kinds of shoot: woody long shoots, and soft green short branchlets set alternately along them that carry the needles and fall whole in autumn."
+bark = "Fibrous, reddish brown weathering grey, peeling in long narrow vertical strips; on old trunks shallow long ridges that follow the flutes of the base. Young trees more obviously red-brown and shreddy. Knees are smooth to flaky red-brown to grey."
+leaves = "Soft, flat, narrow linear needles about 1 to 2 cm long and 1 to 2 mm wide, set in two flat rows on each side of a short branchlet so that it looks like a small feather or yew spray; alternate along the branchlet, not in opposite pairs (that is dawn redwood). Yellow-green in spring, sage green in summer, orange to cinnamon brown in autumn. On cone-bearing and leading shoots the needles can be shorter and lie around the twig."
+flowers_fruit = "Male cones tiny, in slender drooping strings 7 to 13 cm long hanging from branch ends through winter, shedding in March-April. Seed cones round, 1.5 to 4 cm, green and resinous in summer then brown and woody, single or in twos and threes near branch ends, breaking apart into angular scales."
+seasons = "Deciduous. Dec-Feb: bare grey-brown cone with fine twigs and hanging male strings. Mar-Apr: pollen, then pale yellow-green needles. May-Sep: soft sage green. Oct-Nov: orange to rust-brown, then whole branchlets drop and litter the ground and water."
+recognise = ["wide fluted buttress at the foot of a straight trunk", "conical 'knees' standing up from the ground or water around the tree", "feathery two-ranked soft needles on little branchlets that fall whole", "rusty orange autumn colour on a conifer, bare in winter", "stringy red-brown bark in long vertical strips"]
+confused_with = "Dawn redwood (Metasequoia) has OPPOSITE needles and branchlets, a deeply creased armpit trunk and no knees; pond cypress has needles pressed up against upright branchlets; yew and hemlock are evergreen with dark needles."
+
+[build]
+closest = "norway_spruce"
+parts = ["trunk", "needle", "cone", "root", "flower"]
+hard = "The buttressed, fluted base (flutes must run up into the trunk, not look like separate roots); free-standing knees as separate woody cones scattered around the trunk, with no leaves; soft feathery two-ranked branchlets that must stay light and translucent at distance; bare-winter and rust-autumn states; flat-topped old form against the young cone. No published buttress height range for ordinary trees or knee spacing was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2025_Taxodium_distichum_no_Parque_de_Galeras,_Santiago_-_Galiza.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/2025_Taxodium_distichum_no_Parque_de_Galeras%2C_Santiago_-_Galiza.jpg/1280px-2025_Taxodium_distichum_no_Parque_de_Galeras%2C_Santiago_-_Galiza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Lmbuga"
+sha256 = "eef1286c973243177e67e6888084c97cf345937b81b3f27038f90a8920231e62"
+width = 1280
+height = 1920
+note = "Open-grown trees in autumn: broad to narrow pointed cones, foliage almost to the ground, ragged feathery edges, colour from green through ochre to rust."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Taxodium_distichum_OB_Wroc%C5%82aw_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Taxodium_distichum_OB_Wroc%C5%82aw_1.jpg/1280px-Taxodium_distichum_OB_Wroc%C5%82aw_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Crusier"
+sha256 = "d8fce8f3a724791ea144b51c1f59fa35aac0c37558eeae289a54d2c1fc7e4294"
+width = 1280
+height = 1904
+note = "A tall mature tree by water in summer: straight dark red-brown trunk, clear low down, soft drooping sage-green foliage in loose horizontal masses, rounded-conical top."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Taxodium_distichum_Park_Ujazdowski_2026.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Taxodium_distichum_Park_Ujazdowski_2026.jpg/1280px-Taxodium_distichum_Park_Ujazdowski_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Crusier"
+sha256 = "84a96f2e2a95dbcff01a243b753b283407442c4062b220de31d9aafdf9062c62"
+width = 1280
+height = 1707
+note = "Young garden tree: narrow open cone with one leader, short level branches and light see-through foliage."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Butressed_root_system_bald_cypress.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/b/b7/Butressed_root_system_bald_cypress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Barbara (WVS)"
+sha256 = "4adfcfab52a18a43e73f690fc1706092266be87b5d778e370d8aa9892010aa93"
+width = 346
+height = 462
+note = "Trunk standing in water: pale grey-brown stringy bark in fine vertical strips; the base flares into deep narrow flutes that reach down into the water."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Taxodium_distichum_Cypry%C5%9Bnik_b%C5%82otny_2019-10-26_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Taxodium_distichum_Cypry%C5%9Bnik_b%C5%82otny_2019-10-26_02.jpg/1280px-Taxodium_distichum_Cypry%C5%9Bnik_b%C5%82otny_2019-10-26_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "f5f544cbdbb993f5d067ee40ccff1dd70e8515ecc33dedb80f347c1009d23fe7"
+width = 1280
+height = 1706
+note = "Trunk in shade beside autumn foliage: deep red-brown bark in long vertical fibrous ridges."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Bald_Cypress_Tree_and_Trunk_2000px.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Bald_Cypress_Tree_and_Trunk_2000px.jpg/1280px-Bald_Cypress_Tree_and_Trunk_2000px.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.5"
+author = "Photo by and (c)2006 Derek Ramsey (Ram-Man)"
+sha256 = "c26ca4cccec03b79e1cefd7d50795d9eea929a4c69ee34c04491a4d20417a35d"
+width = 1280
+height = 1925
+note = "Inside a young crown: central trunk with thin level to rising branches set irregularly, carrying flat sprays of branchlets."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:2020-07-06_16_07_27_Needles_in_mid-summer_on_a_Bald_Cypress_along_Tranquility_Court_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2020-07-06_16_07_27_Needles_in_mid-summer_on_a_Bald_Cypress_along_Tranquility_Court_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/1280px-2020-07-06_16_07_27_Needles_in_mid-summer_on_a_Bald_Cypress_along_Tranquility_Court_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "28497c23c71f24526585b66c905b6a206010495072ce321196a93a9be4635d83"
+width = 1280
+height = 960
+note = "Summer branchlets like feathers: soft flat needles in two ranks, set alternately on a fine green axis, shorter at both ends."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Taxodium_distichum_Cypry%C5%9Bnik_b%C5%82otny_2019-10-26_05.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Taxodium_distichum_Cypry%C5%9Bnik_b%C5%82otny_2019-10-26_05.jpg/1280px-Taxodium_distichum_Cypry%C5%9Bnik_b%C5%82otny_2019-10-26_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "7ff29dcee526552c50d2de424949c77b9fd813fa42352f33fcff4b26009ec2be"
+width = 1280
+height = 960
+note = "Autumn: orange branchlets hanging from thin grey shoots, with round green seed cones near the ends."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Goed_ontwikkelde_ademwortels_(pneumatoforen)_van_een_moerascipres_(Taxodium_distichum)_op_de_scheiding_van_land_en_water_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Goed_ontwikkelde_ademwortels_%28pneumatoforen%29_van_een_moerascipres_%28Taxodium_distichum%29_op_de_scheiding_van_land_en_water_03.jpg/1280px-Goed_ontwikkelde_ademwortels_%28pneumatoforen%29_van_een_moerascipres_%28Taxodium_distichum%29_op_de_scheiding_van_land_en_water_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dominicus Johannes Bergsma"
+sha256 = "599fe0bf7d7bccebbbcf8341aedc706e44f5f5bbdaf67d535865fcfe68d24211"
+width = 1280
+height = 1205
+note = "Two knees at the water's edge: rounded blunt cones, smooth red-brown with thin peeling flakes, moss at the foot."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 40.0
+source = "https://www.conifers.org/cu/Taxodium_distichum.php"
+quote = "\"trees to 40 m tall and 3 m dbh\" (max) [min from https://plants.ces.ncsu.edu/plants/taxodium-distichum/: \"grows 50 to 70 feet tall\", 50 ft converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/taxodium-distichum/"
+quote = "grows 50 to 70 feet tall and 20 to 30 feet wide (converted from feet)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.9
+max = 1.8
+source = "https://plants.ces.ncsu.edu/plants/taxodium-distichum/"
+quote = "Old trees develop a wide, spreading base that narrows up the trunk with diameters as thick as 3 to 6 feet. (converted from feet; planted trees are far thinner, natural stand: \"dominants averaging 21 m (69 ft) tall\" with \"36 cm (14.2 in.) d.b.h.\" in Silvics)"
+
+[[trait]]
+name = "buttress_height"
+unit = "m"
+min = 3.0
+max = 4.0
+source = "https://www.conifers.org/cu/Taxodium_distichum.php"
+quote = "some specimens are up to 130 cm in diameter above a butt swell that extends 3-4 m up the trunk (one old swamp stand, Black River, North Carolina)"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.01
+max = 0.017
+source = "https://www.conifers.org/cu/Taxodium_distichum.php"
+quote = "In swamp cypress (variety distichum) leaves are in 2 ranks, 10-17 mm long"
+
+[[trait]]
+name = "knee_height"
+unit = "m"
+min = 0.1
+max = 1.0
+source = "https://www.conifers.org/cu/Taxodium_distichum.php"
+quote = "often with brown, woody “knees” projecting up to 1 m from the ground nearby (min 0.1 m is a chosen floor: https://research.fs.usda.gov/silvics/baldcypress says \"These knees vary in height from several centimeters to more than 3.7 m (12 ft)\")"
+
+[[trait]]
+name = "cone_diameter"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://www.conifers.org/cu/Taxodium_distichum.php"
+quote = "Seed cones round, 1.5-4 cm diameter"
+
+[[trait]]
+name = "male_catkin_cluster_length"
+unit = "m"
+min = 0.07
+max = 0.13
+source = "https://research.fs.usda.gov/silvics/baldcypress"
+quote = "borne in slender, purplish, drooping clusters 7 to 13 cm (3 to 5 in) long"

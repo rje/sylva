@@ -1,0 +1,94 @@
+# Invented plant: a design brief, not a published description. The genus is a made-up name.
+# Extra keys under [look], for fantasy plants only: logic (why it grows this way), glow, wind, scale (next to a 1.8 m person).
+# Colours are linear RGB, 0 to 1. A glow colour has its brightest channel at 1; its strength is luminance in cd/m2 (nits).
+# To judge strengths: a white card is about 0.08 nits under a full moon, 1 at the end of dusk and 30000 in full sun.
+
+species = "invented"
+genus = "Pulvinopora"
+name = "Alien carpet"
+biome = "fantasy"
+layer = "ground"
+tree = false
+habitat = "Flat, wet, open ground: mud flats, seep lines, floors of ruins. Forms one closed sheet that ends in a clean edge."
+spacing_m = [2.0, 6.0]
+
+[look]
+habit = "A quilt lying on the ground. The sheet consists of puffed-up cushions, 0.08 to 0.2 m wide, each with 5 to 7 straight sides, pressed together like cobblestones and parted by narrow sunken seams of a bright contrasting colour. In the middle of each cushion is one dimple with a pore. The sheet is ankle-deep, follows the ground, and ends in a rounded edge of small new cushions. Patches are roundish, 2 to 8 m wide. Young: a few round buttons. Old: the middle dies and sinks to black felt, so the patch becomes a ring."
+branching = "No shoots. New cushions form at the edge, 0.03 to 0.05 m wide and round, and become angular when they meet their neighbours. A cushion that grows past 0.2 m splits in two along a new seam. At the edge short white runners, 0.004 m thick, feel ahead over bare ground for 0.1 to 0.2 m."
+bark = "none"
+leaves = "none. Cushion skin: taut, rubbery, half glossy as if wet; indigo-black (0.02, 0.018, 0.05) at the top, changing to burnt orange (0.42, 0.12, 0.015) in the lowest quarter towards the seam. Fine pimples 0.002 m wide in rings round the dimple. Seams: 0.008 to 0.015 m wide, 0.02 m deep, filled with chartreuse gel (0.45, 0.55, 0.03), shiny."
+flowers_fruit = "The pore in each dimple, 0.008 to 0.018 m wide, is shut by day, a mere puckered dot. At night it opens to a round hole with a pale rim (0.55, 0.48, 0.38). In August a clear jelly pea with one black seed sits in it and is carried off on feet."
+seasons = "Evergreen in warm places. May to September: cushions plump, seams narrow. In a dry spell: cushions flat and wrinkled, seams wide and dull yellow. In frost: whole sheet slack, indigo turns to grey-purple (0.10, 0.07, 0.11), covered in rime along the seams. Over a day: lowest at noon, a quarter higher before dawn."
+logic = "Each cushion is a water bag that works on light with its dark skin; the seams are shared canals through which all cushions trade water and food. Being closely packed, they leave no gap for other seedlings and lose little water. By day the pores are shut to save it; at night they open to breathe. Being stepped on presses gas out of the pores, and the canals carry the alarm, so the neighbours shut before the foot reaches them."
+glow = "Only the seams, and only after touch in the dark: a ring of magenta-violet light (0.80, 0.08, 1.0), 6 to 15 nits, runs outward along the seams from the point of touch at 1 to 1.5 m/s, 0.3 m wide, and fades after 2 to 3 m. Without touch, single seams flash for a second here and there, about one per square metre and minute. Cushions stay dark, so the light always draws the net of polygons. By day the seams are plain chartreuse."
+wind = "Not moved by wind; only small ripples run over the gel in the seams. It moves by itself: cushions swell and sink by a few millimetres in slow waves, 6 to 10 s apart. A footprint presses 3 to 5 cushions flat; they rise again in 1 to 2 minutes."
+scale = "Ankle-deep to a 1.8 m person; a cushion is as large as a fist to an open hand, and a boot covers two or three."
+recognise = [
+    "A flat sheet of puffed cushions fitted together like cobblestones, each with 5 to 7 sides.",
+    "Bright chartreuse seams, narrow and sunken, draw a net between nearly black cushions.",
+    "Each cushion turns from indigo-black on top to burnt orange at its foot.",
+    "One dimple with a pore in the middle of every cushion.",
+    "No leaves, stalks or blades anywhere.",
+]
+confused_with = "Living stones (Lithops) or a dry mud crust: neither has bright, wet seams. A moss cushion is green and made of tiny leaves. Star moss has a layer of white stars on stalks."
+
+[build]
+closest = "forest_moss_cushion"
+parts = ["thallus", "pad"]
+hard = "A tiling that covers uneven ground without repeats or stretching, with cushions splitting and shrinking towards the edge. Best as a ground surface with raised shape plus separate edge pieces, which Sylva does not produce. Light that answers to touch needs a seam mask and game code."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "brief"
+quote = "Top of a cushion above ground: ankle-deep, no obstacle to walking."
+
+[[trait]]
+name = "cushion_width"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "brief"
+quote = "Fist to open hand, so that the pattern still shows at 10 m."
+
+[[trait]]
+name = "cushion_side_count"
+unit = "count"
+min = 5
+max = 7
+source = "brief"
+quote = "What close packing gives; six on average."
+
+[[trait]]
+name = "seam_width"
+unit = "m"
+min = 0.008
+max = 0.015
+source = "brief"
+quote = "About a tenth of a cushion: a line, not a gap."
+
+[[trait]]
+name = "pore_width"
+unit = "m"
+min = 0.008
+max = 0.018
+source = "brief"
+quote = "Open at night. Visible when standing over it."
+
+[[trait]]
+name = "edge_cushion_width"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "brief"
+quote = "The newest cushions at the border, clearly smaller, for a natural edge."
+
+[[trait]]
+name = "patch_width"
+unit = "m"
+min = 2.0
+max = 8.0
+source = "brief"
+quote = "One plant. Larger areas are several patches grown together."

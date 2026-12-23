@@ -1,0 +1,142 @@
+species = "Thuja plicata"
+genus = "Thuja"
+name = "western red cedar"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Cool wet forests of the Pacific Northwest and northern Rockies; wet ravines and poorly drained hollows; very shade tolerant, often with Douglas fir and western hemlock."
+spacing_m = [3.0, 9.0]
+
+[look]
+habit = "A large conical evergreen with a broad, fluted, buttressed base that tapers fast. Young and open-grown trees are dense pyramids branched to the ground with a slightly nodding leader. Old trees are irregular, with many upright leaders (candelabra top) and dead spike tops."
+branching = "Branches arch out, sag and turn up at the ends, especially low ones. From them hang flat, fern-like sprays 15 to 50 cm long and 5 to 15 cm wide: a central shoot with 14 to 30 alternate side shoots in one plane, slightly concave downward. Sun sprays are stiffer and less flat."
+bark = "Thin (1 to 2.5 cm), fibrous, peeling in long vertical strips, shallow long furrows; red-brown, weathering grey-brown where exposed."
+leaves = "Tiny overlapping scales 1.5 to 6 mm long, opposite in four ranks, clasping the flattened twigs (about 1.5 to 2 mm wide), glossy dark green above, with whitish butterfly-shaped marks beneath; aromatic."
+flowers_fruit = "Tiny reddish pollen cones 1 to 3 mm at twig tips in spring. Seed cones in clusters standing upright on the sprays, narrow egg-shaped, 10 to 12 mm long and half as wide, 4 pairs of thin scales each with a small point; green, then brown, opening like a rosebud."
+seasons = "Evergreen. Spring: pollen cones, light new tips. Late summer: cones brown; some old inner sprays turn orange-brown and drop in autumn. Winter foliage may bronze slightly."
+recognise = ["Flat drooping sprays of glossy scale leaves", "Fibrous red-brown bark in long strips", "Flared, fluted buttressed base", "Small upright egg-shaped cones with few scales", "Branches sweeping down then up"]
+confused_with = "Lawson cypress (finer sprays, round pea cones, white X marks), incense cedar, and northern white cedar (dull, yellowish beneath, much smaller tree)."
+
+[build]
+closest = "italian_cypress"
+parts = ["trunk", "leaf", "cone"]
+hard = "Flat hanging frond-like sprays of scale leaves are the whole look and need a spray card with alternate shoots; buttressed fluted base is not a simple cylinder. Candelabra tops on veterans."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/188731966"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/330411129/large.jpg"
+license = "CC BY 4.0"
+author = "jenstr"
+sha256 = "7406802e7e9a6216ed696099154d841d5eb58185c99c384d7e333b4dd0cc64e1"
+width = 768
+height = 1024
+note = "Young street tree: narrow cone with a flared fluted base, clear lower trunk, long branches rising then drooping at the ends, hanging flat sprays, open enough to see through."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/217719394"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/385292744/large.jpg"
+license = "CC0"
+author = "saplingstu"
+sha256 = "1025782ed0f09b3254723209b72f6585d8234446d244588e17d2eb86a5f4c33a"
+width = 768
+height = 1024
+note = "Forest trees after neighbours were cut: tall narrow spires on straight trunks, thin top with regular level to drooping branches, denser lower down."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/113945280"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192458821/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Rand Workman (ranmofod)"
+sha256 = "babc404919f8df79227813e33190822362eb5f21507a35f72d061eb83fd62804"
+width = 1024
+height = 768
+note = "Old open-grown tree: thick tapering red-brown trunk flared at the foot, limbs sweeping out and down, curtains of flat foliage hanging from them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/189375857"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/331729532/large.jpg"
+license = "CC BY 4.0"
+author = "Daniel Kennedy (danielkennedy)"
+sha256 = "8c824f4a6f7f8f466a10d7f8700598092e408e5cdfff06601fc4f5fcaa70df28"
+width = 768
+height = 1024
+note = "Flat glossy dark green spray: alternate side shoots in one plane, each a braid of tiny opposite scale leaves about 2 mm wide."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/189375857"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/331729576/large.jpg"
+license = "CC BY 4.0"
+author = "Daniel Kennedy (danielkennedy)"
+sha256 = "59f933b37e97e7f488e834df678907e9860a30ff1ed088e2aa40f1fb4875f584"
+width = 768
+height = 1024
+note = "Grown trunk: red-brown to grey fibrous bark in long narrow vertical strips that peel at the ends, shallow long furrows."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 21.0
+max = 50.0
+source = "https://www.conifers.org/cu/Thuja_plicata.php"
+quote = "Trees to 50(-70) m tall and 200(-600) cm dbh [Also https://landscapeplants.oregonstate.edu/plants/thuja-plicata: \"50-70(200) ft, [15-21(61) m]\"] [Note: min 21 m from Oregon State's usual cultivated range, max from the Gymnosperm Database]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/thuja-plicata/"
+quote = "Width: 15 ft. 0 in. - 25 ft. 0 in. (converted from feet; trees 50 to 70 ft tall)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 2.4
+source = "https://www.oregon.gov/odf/Documents/forestbenefits/WesternRedCedar.pdf"
+quote = "with a buttressed base easily reaching two to eight feet in diameter (converted from feet; measured at the buttressed base)"
+
+[[trait]]
+name = "spray_length"
+unit = "m"
+min = 0.15
+max = 0.5
+source = "https://www.conifers.org/cu/Thuja_plicata.php"
+quote = "branchlets pendent in planar (slightly concave downward) sprays 15-50 cm long × 5-15 cm wide"
+
+[[trait]]
+name = "spray_width"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://www.conifers.org/cu/Thuja_plicata.php"
+quote = "sprays 15-50 cm long × 5-15 cm wide"
+
+[[trait]]
+name = "side_shoots_per_spray"
+unit = "count"
+min = 14
+max = 30
+source = "https://www.conifers.org/cu/Thuja_plicata.php"
+quote = "a spray consisting of a central shoot and 14-30 alternate lateral shoots"
+
+[[trait]]
+name = "scale_leaf_length"
+unit = "m"
+min = 0.0015
+max = 0.006
+source = "https://www.conifers.org/cu/Thuja_plicata.php"
+quote = "each leaf green, glabrous, 1-6 mm long including decurrent base [Also https://landscapeplants.oregonstate.edu/plants/thuja-plicata: \"1.5-3 mm long\"] [Note: min from Oregon State, max from the Gymnosperm Database]"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.01
+max = 0.012
+source = "https://www.conifers.org/cu/Thuja_plicata.php"
+quote = "ellipsoid, composed of 4 pairs of scales (2-3 fertile pairs) arranged in 4 ranks, 10-12 mm long and about half as wide"

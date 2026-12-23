@@ -1,0 +1,145 @@
+species = "Digitalis purpurea"
+genus = "Digitalis"
+name = "Foxglove"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Woodland clearings and edges, hedge banks, heaths and disturbed acid soils; often in drifts after felling."
+spacing_m = [0.3, 0.9]
+
+[look]
+habit = "Biennial with two quite different forms. First year: a low flat rosette of large soft wrinkled leaves. Second year: one (sometimes a few) straight unbranched spire rising from the rosette, leafy below with leaves shrinking upward, the top half a tapering one-sided raceme of hanging bells. The spire is narrow, far taller than the plant is wide, and often leans or bends slightly at the tip."
+branching = "A single stout round downy stem, unbranched or with a few short side racemes low down. Stem leaves alternate, spiralling up, stalked below and stalkless above, becoming small bracts in the flower spike."
+bark = "none"
+leaves = "Ovate to lanceolate, the basal ones on long winged stalks. Edge with shallow rounded teeth. Surface strongly wrinkled by a sunken net of veins, dull grey-green and softly hairy above, paler, woolly and with raised veins below. Thick-looking and soft."
+flowers_fruit = "20 to 80 flowers hanging from short stalks, all turned to one side of the stem. Each is an inflated tube like a glove finger, flaring a little at a lipped mouth, rosy purple (also pale pink or white), with dark purple spots ringed white inside the lower side and a few long hairs. Lowest open first, so a spike shows seed capsules at the bottom, open bells in the middle and green buds at the tip. Capsules are egg-shaped, turning brown."
+seasons = "Rosette from spring of year one, green through winter; spike grows in May of year two, flowers June to August from bottom to top; dry brown stem with capsules stands into winter."
+recognise = ["A tall single spire of hanging tubular bells", "All flowers turned to one side", "Purple-pink bells with white-ringed spots inside", "Big wrinkled downy leaves in a ground rosette", "Buds at the tip, open flowers below, capsules at the bottom"]
+confused_with = "Before flowering the rosette passes for comfrey or mullein (mullein is white-felted and not wrinkled); in flower, purple loosestrife and willowherb have flat open flowers, not bells."
+
+[build]
+closest = "sunflower"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The bells are hollow inflated tubes with spots inside, hung one-sided and graded from bud to capsule along the stem: needs a tube flower mesh, a one-sided twist and an age gradient. The rosette-only first year is a second form. Stem diameter was not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/36052772"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/56939603/large.jpeg"
+license = "CC BY 4.0"
+author = "Jenny Kirkpatrick"
+sha256 = "7d48b0799decefa496e2d31c7f13c5045d086be6058b6d7e1807b31910138d94"
+width = 768
+height = 1024
+note = "A drift at a wood edge: many narrow spires of different heights, deep purple bells below and green buds at the tips, over leafy lower stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/252093108"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/451204175/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "3a9f0041358c1df684002c4586d7c977310d30607487b3fb6c7586d828c5d061"
+width = 768
+height = 1024
+note = "One spire against rock: a long tapering column of hanging pink bells, densest mid-spike, narrowing to small buds that curve at the tip."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/408453121"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/750823244/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "c424c1b5e20b8250c0321c98bba00f9b7e85734a53add544ef53aa045511e060"
+width = 1024
+height = 768
+note = "First-year rosette from above: long blunt-toothed grey-green wrinkled leaves radiating flat, with pale purple-tinged winged stalks and midribs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/371750390"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/679237119/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "2e6457a5e53e4669e61870ec9db5c24ef683f9a8c7f4437f2424b51ec59913bd"
+width = 1024
+height = 768
+note = "A young plant on a bank: broad ovate leaves with a deeply sunken net of veins and scalloped edges."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/254587137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/456044336/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "78dd106bb473ae096a400f6b5eee85e8998199f0bd178f9468034a2089a59f19"
+width = 645
+height = 1024
+note = "Bells close up: hanging inflated tubes with a flared pale lip and dark spots ringed white inside the lower side."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/303851031"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/547699416/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "9675b4630badc80f6f519906b4cae9b6ede5193599a45031f5ce1be0cb3d418d"
+width = 768
+height = 1024
+note = "A white-flowered spike seen side-on: every flower hangs from the same side of a straight stem, small bracts on the other, buds above."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.8
+source = "https://publication.plazi.org/GgServer/xml/03C287E6FE8C5414E9DB6150F9AF136F"
+quote = "Biennial or perennial, sometimes flowering in the first year, (25-)60-180 cm (converted from cm)"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.76
+source = "https://plants.ces.ncsu.edu/plants/digitalis-purpurea/"
+quote = "Width: \"1 ft. 0 in. - 2 ft. 6 in.\" (converted from feet)"
+
+[[trait]]
+name = "basal_leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://floraseries.landcareresearch.co.nz/taxa/dcb5f81e-43fd-46e2-bdf2-0dc9b73920f6"
+quote = "Leaf blades about 10–25 cm long and 3.5–12 cm wide (converted from cm) [Also https://vicflora.rbg.vic.gov.au/flora/taxon/be8bf9ca-eb0c-428d-aeed-e3424e9a786c: \"Basal leaves ovate, 9–15 cm long, 4–7 cm wide\"]"
+
+[[trait]]
+name = "basal_leaf_width"
+unit = "m"
+min = 0.035
+max = 0.12
+source = "https://floraseries.landcareresearch.co.nz/taxa/dcb5f81e-43fd-46e2-bdf2-0dc9b73920f6"
+quote = "Leaf blades about 10–25 cm long and 3.5–12 cm wide (converted from cm)"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.04
+max = 0.055
+source = "https://publication.plazi.org/GgServer/xml/03C287E6FE8C5414E9DB6150F9AF136F"
+quote = "\"Corolla 40-55 mm, purple, pale pink or white, usually spotted inside\" (converted from mm) [Also https://floraseries.landcareresearch.co.nz/taxa/dcb5f81e-43fd-46e2-bdf2-0dc9b73920f6: \"Corolla mostly 3.5-5 cm long\"]"
+
+[[trait]]
+name = "flowers_per_raceme"
+unit = "count"
+min = 20
+max = 80
+source = "https://hort.extension.wisc.edu/articles/common-foxglove-digitalis-purpurea/"
+quote = "The species usually has a one-sided raceme with 20-80 flowers"
+
+[[trait]]
+name = "pedicel_length"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/be8bf9ca-eb0c-428d-aeed-e3424e9a786c"
+quote = "pedicels 5–15 mm long. (converted from mm)"

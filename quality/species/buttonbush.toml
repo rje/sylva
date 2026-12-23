@@ -1,0 +1,160 @@
+species = "Cephalanthus occidentalis"
+genus = "Cephalanthus"
+name = "Buttonbush"
+biome = "wetland"
+layer = "shrub"
+tree = false
+habitat = "Swamps, pond and river margins, often standing in shallow water, in sun to part shade."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A loose, many-stemmed deciduous shrub with a rounded to irregular crown, often as wide as tall or wider in the open, leggy and thin in shade; sometimes a small short-trunked tree. Base often swollen, especially in water."
+branching = "Opposite or in whorls of three. Stems arch and spread; young stems glabrous, shining olive-green, turning brown; dead twig tips and old seed balls remain."
+bark = "Young stems smooth olive to brown with pale raised lenticels; old stems dark grey-brown, becoming furrowed with reddish scales."
+leaves = "Opposite or in threes, ovate to elliptic, 10 to 15 cm long and 2.5 to 7.5 cm wide, pointed tip, rounded to tapered base, smooth unbroken edge, short stalk. Pinnate side veins curving toward the tip, sunk into a glossy dark green upper side; underside paler and duller, slightly downy on the veins."
+flowers_fruit = "June to August: perfectly round balls 2 to 3.5 cm across of tiny creamy-white four-lobed tubular flowers, each with a long projecting style, so the ball looks like a pincushion. Heads on stalks at shoot ends, single or in groups of about four, with more in upper leaf axils. Then hard round nutlet balls, green turning reddish-brown, persisting through winter."
+seasons = "Leafs out late in spring; June to August white balls; September to October fruit balls reddening, weak yellow fall colour; winter bare stems with brown balls."
+recognise = ["round white spiky pincushion flower balls", "hard round reddish-brown seed balls kept into winter", "glossy untoothed leaves in pairs or threes", "loose multi-stemmed shrub at or in the water"]
+confused_with = "Dogwoods have opposite leaves but flat flower clusters and berries; a generic rhododendron-like shrub lacks the balls, which decide it."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The flower ball: a sphere bristling with long white styles needs its own geometry or card set that reads from all sides. Whorls of three mixed with pairs. Standing in water. No sourced trunk or stem diameter."
+
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/126041085"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/213815889/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "62c13e3a6892141e201974de856ec7a20e46471f76461e4112cf9e5708950b76"
+width = 768
+height = 1024
+note = "Open-grown shrub on a sandy shore: a low, dense, rounded mound wider than tall, glossy leaves down to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/220776648"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/390915510/large.jpg"
+license = "CC BY 4.0"
+author = "Alicia Ballard (alicia_ballard)"
+sha256 = "1ad55cdd309c7368520dfd60cf6f1572dc131e7b1fad634ae3996d7074b2a783"
+width = 768
+height = 1024
+note = "Shrub in full bloom: arching stems loaded with many white balls, singly and in clusters, over dull green drooping leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/180567794"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/314557833/large.jpg"
+license = "CC0 1.0"
+author = "Daniel Atha (danielatha)"
+sha256 = "06995285f0259aa78d66239f41717c16e180775450a3d8bf059c7763c972290b"
+width = 1024
+height = 768
+note = "Loose, open, twiggy shrub standing in shallow water at a pond edge, thin stems showing between the leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/92503840"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/153173790/large.jpeg"
+license = "CC BY 4.0"
+author = "Samuel A Schmid, PhD, PWS (a_schmidy_botanist)"
+sha256 = "683f4ec798cf3621631723c469295ca520959a4694bb391e89241d072678fc0d"
+width = 768
+height = 1024
+note = "Leaves in opposite pairs along a woody stem: broad elliptic, pointed, untoothed, with curving side veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/167685681"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/290517925/large.jpg"
+license = "CC BY 4.0"
+author = "Ryan F. Mandelbaum (ryanfm)"
+sha256 = "706ee8c4ba0835ca3146c0eca0394c31bcad58b45cb60da2405e02cd6e9c437b"
+width = 768
+height = 1024
+note = "Glossy upper sides on red-brown twigs, with young green balls on long slender stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/124961847"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/211863812/large.jpeg"
+license = "CC BY 4.0"
+author = "Violet T. (nflicker101)"
+sha256 = "0ea70b80a57cf9cf6f6d20f1e486389c69aca96c8e9573916d1fb332b3fecc43"
+width = 1024
+height = 683
+note = "One flower head: a perfect sphere of tiny white tubes with long pin-headed styles projecting all round; green unopened balls beside it."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/62785957"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/100658854/large.jpg"
+license = "CC BY 4.0"
+author = "Evelyn Davis (ximango)"
+sha256 = "ea0cf9966b9fa3cb79560fc630d0c751ac86aa7c55737b676a276a824c4d9004"
+width = 768
+height = 1024
+note = "Leaves in pairs and threes around the stem, with round brown seed balls."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/62785957"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/100658823/large.jpg"
+license = "CC BY 4.0"
+author = "Evelyn Davis (ximango)"
+sha256 = "ee7c50461c69d8f99de8931b5b55e3c00e8ead2275a169f36776a687d5bb2b73"
+width = 768
+height = 1024
+note = "Autumn: drooping yellowing, spotted leaves and dark brown seed balls hanging on long stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Cephalanthus_occidentalis"
+quote = "Cephalanthus occidentalis is a deciduous shrub or small tree that averages 1–3 m (3.3–9.8 ft) in height, but can reach 6 m (20 ft)."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.9
+max = 2.4
+source = "https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/"
+quote = "Width: 3 ft. 0 in. - 6 ft. 0 in. [Also, same page: \"buttonbush is usually a small shrub up to 12 feet tall and 8 feet wide\"] (converted from feet; min from the first, max from the second)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/"
+quote = "Leaves are 4 to 6 inches long and 1 to 3 inches wide, ovate to elliptic (converted. Wikipedia gives 7–18 cm, Trees and Shrubs Online 2 to 5 in.)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/cephalanthus-occidentalis/"
+quote = "Leaves are 4 to 6 inches long and 1 to 3 inches wide, ovate to elliptic (converted from inches)"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.006
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/cephalanthus/cephalanthus-occidentalis/"
+quote = "stalks 1⁄4 to 3⁄4 in. long (converted from inches)"
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "https://en.wikipedia.org/wiki/Cephalanthus_occidentalis"
+quote = "The flowers are arranged in a dense spherical inflorescence 2–3.5 cm (0.79–1.38 in) in diameter on a short peduncle."

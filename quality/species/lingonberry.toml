@@ -1,0 +1,137 @@
+species = "Vaccinium vitis-idaea"
+genus = "Vaccinium"
+name = "Lingonberry"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Dry to moist conifer forest, heath and tundra on acid soil."
+spacing_m = [0.15, 0.4]
+
+[look]
+habit = "Creeping, mat-forming evergreen: underground runners send up short, little-branched upright stems, giving an even, loose carpet of glossy small leaves."
+branching = "Short upright or arching stems, 5 to 25 cm long, few side branches; young twigs finely hairy."
+bark = "Young stems green to brown and downy, later splotchy brown; hardly visible among the leaves."
+leaves = "Small oval to obovate, 6 to 20 mm long, thick and leathery, alternate and spirally set, nearly stalkless, tip rounded or slightly notched. Glossy dark green above with a sunken midrib; pale green below dotted with dark glands. Margin entire and rolled under."
+flowers_fruit = "Short dense nodding cluster at the stem tip of white to pink bells 4 to 6 mm long with 4 lobes and a protruding style. Fruit a glossy bright red round berry 5 to 10 mm across, in tight clusters."
+seasons = "Evergreen. Flowers May to June (northern, some with a second flush in summer); berries redden August to September and may stay under snow; leaves may bronze in winter."
+recognise = ["Clusters of bright red round berries at the stem tips", "Small glossy leathery oval leaves with rolled edges", "Dark dots on the pale leaf underside", "Low even carpet of short upright stems"]
+confused_with = "Bearberry has flat net-veined leaves and trails along the surface; bilberry has thin toothed deciduous leaves and blue berries; cranberry has tiny pointed leaves on thread-like stems."
+
+[build]
+closest = "boxwood_hedge"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "A carpet of separate small upright stems from hidden runners, not one bush. No existing recipe is close; glossy thick leaves and berry clusters must read at small scale."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/68213204"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110393827/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Thor-Rune Hansen"
+sha256 = "e7af076e774c959daead4911fbb07fad7329d040536f386caa83652326e0f969"
+width = 1024
+height = 768
+note = "A wild mat beside a rock: many short upright stems with small glossy oval leaves, loose and knee-of-a-finger low, mixed with moss and grass."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/316991722"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572847189/large.jpg"
+license = "CC BY 4.0"
+author = "Thomas Gyselinck"
+sha256 = "68b09a3d79fbc241e29bd900d22d5a41f753f9352f356f5b03112bf32e33f5d2"
+width = 1024
+height = 486
+note = "Comparison plate, use the right-hand panel only: lingonberry leaf oval, glossy, entire with rolled edge, sunken midrib and net veins (others are bilberry and a hybrid)."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/316991722"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572843349/large.jpg"
+license = "CC BY 4.0"
+author = "Thomas Gyselinck"
+sha256 = "4e969b9c683711114bcca81965407967ae025d398aa74ac151cf5e2c1999fb0c"
+width = 1024
+height = 474
+note = "Comparison plate, right-hand panel: the pale underside of a lingonberry leaf dotted with small dark glands."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/316991722"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572839349/large.jpg"
+license = "CC BY 4.0"
+author = "Thomas Gyselinck"
+sha256 = "4a14eaef42c96d6cf07fb46653c16b71683313244b853a54bd23d6e2a1cf5164"
+width = 1024
+height = 602
+note = "Comparison plate, right-hand panel: round downy pale stem, unlike bilberry's green angled stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/53303364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/84771646/large.jpeg"
+license = "CC BY 4.0"
+author = "skysvetlana"
+sha256 = "614d349561f54213e9731fbdd937f79e3b92bfc42e2ca458dcae46c49ed27d34"
+width = 1024
+height = 768
+note = "A shoot over lichen with a hanging cluster of four glossy bright red berries and thick dark leaves with rounded tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/105171524"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/176400936/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo"
+sha256 = "6ef9d6b8c43ebf2c203ba35c1e8e2d582ee8d0921e53f85da30eabd13856632e"
+width = 768
+height = 1024
+note = "Berries close up: round, glossy red to pink-red, with a small star scar at the end, above curled leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://laji.fi/en/taxon/MX.38620"
+quote = "5–30(–50) cm high. [Also Kwantlen: \"0.1 - 0.2m x 0.1 - 0.3m (height x width)\"]"
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.05
+max = 0.25
+source = "https://plantdatabase.kpu.ca/PlantPrint/vavi"
+quote = "Low, mat-forming shrub; stems 5-25cm long"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.006
+max = 0.02
+source = "https://laji.fi/en/taxon/MX.38620"
+quote = "The lamina is 8–20 mm long, entire, obovate or elongate [Also Kwantlen: \"6-15mm long x 2-9mm wide\"; min is Kwantlen]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.009
+source = "https://plantdatabase.kpu.ca/PlantPrint/vavi"
+quote = "6-15mm long x 2-9mm wide, rounded to shallowly notched at tips, shiny green above"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.004
+max = 0.006
+source = "https://plantdatabase.kpu.ca/PlantPrint/vavi"
+quote = "flowers white to pink, bell-shaped, 4-6mm long, 4-lobed to the middle"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://plantdatabase.kpu.ca/PlantPrint/vavi"
+quote = "berries, globe-shaped, 6-10mm wide, bright red. [Also laji.fi: \"a spherical, red, fleshy, sour berry (5–8 mm)\"; min is laji.fi]"

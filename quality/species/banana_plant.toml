@@ -1,0 +1,151 @@
+species = "Musa acuminata (AAA Group, Cavendish)"
+genus = "Musa"
+family = "Musaceae"
+name = "Cavendish banana"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Cultivated in warm, humid, sunny places on deep well-drained soil, in gardens and plantations; the wild species grows in Southeast Asian forest edges and clearings."
+spacing_m = [2.0, 3.0]
+
+[look]
+habit = "A giant herb that looks like a small palm: a straight, soft, thick false trunk topped by a rosette of huge paddle leaves, usually in a clump (mat) with several younger suckers of different heights crowded at the base. Upper leaves stand up and out, older ones arch to horizontal, dead ones hang brown against the stem. A fruiting stem bends over with a heavy hanging bunch and a purple bud below."
+branching = "No branches. The pseudostem is made of tightly wrapped leaf sheaths, tapering only slightly; leaves leave it in a spiral. New leaf emerges from the centre as a tightly rolled upright pale-green cigar and unrolls. One flower stalk comes out of the top per stem, curves down; that stem then dies and a sucker takes over."
+bark = "No bark: overlapping leaf-sheath surface, shiny light green with dark brown to black blotches, pink-purple flushes, and dry papery brown strips peeling from the base."
+leaves = "Very large, oblong, 1.7 to 2.2 m long and 0.8 to 0.9 m wide on a stout channelled petiole under 0.5 m, with thin winged margins. Thick pale-green midrib raised beneath; many fine parallel side veins run from midrib to edge in a long S curve and never branch. Tip blunt or notched, base lobes unequal. Upper side dull mid-green, lower paler. Torn leaves: wind splits the blade along the side veins from the margin inward, often all the way to the midrib, into ragged strips of uneven width that hang or flutter separately; the newest leaf is whole, older ones more and more shredded, with brown dry edges. Young plants may have maroon blotches on the blades."
+flowers_fruit = "A thick stalk hangs from the crown. Along it, hands of fruit (about 9 to 14, each 13 to 20 fingers in two rows), the fingers curving upward toward the light; green, ripening yellow, 15 to 25 cm long. Below them a bare stretch of stalk and a large pointed egg-shaped male bud, 21 to 30 cm, of overlapping purple-brown bracts, orange-red inside, which lift and curl back one or two at a time over rows of cream-yellow flowers."
+seasons = "Evergreen in the tropics; flowers and fruits at any time of year. Cold or wind browns and shreds the leaves."
+recognise = ["enormous paddle leaves shredded into strips along parallel veins", "soft green blotched false trunk of sheaths", "hanging bunch of upward-curving green fingers", "big purple bud at the end of the stalk", "rolled new leaf standing in the centre"]
+confused_with = "Ensete (red Abyssinian banana) has a single swollen stem, no suckers and a red midrib; Strelitzia nicolai and traveller's palm have woody stems and leaves in one flat fan; heliconias are much smaller with upright flower bracts."
+
+[build]
+closest = "coconut_palm"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The leaf is one broad blade that must split into strips along its S-curved parallel veins with age and wind, each strip drooping on its own from the midrib; not leaflets and not a smooth card. Also a pseudostem of wrapped sheaths with blotched, peeling surface, an unrolling cigar leaf, a clump of suckers, and the bunch with male bud. Sizes come mostly from one cultivar description (a Grand Nain mutant grown in Israel, US patent PP28625), so they are for tall Cavendish under irrigation; Dwarf Cavendish is smaller."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.5
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Banana"
+quote = "\"Musa acuminata 'Dwarf Cavendish' (AAA Group) (F)\". Royal Horticultural Society. ... Ultimate height 2.5–4 metres [Also: \"with a range from 'Dwarf Cavendish' plants at around 3 m (9.8 ft) to 'Gros Michel' at 7 m (23 ft) or more.\"] [Note: taller Cavendish clones exceed this]"
+
+[[trait]]
+name = "pseudostem_height"
+unit = "m"
+min = 2.1
+max = 2.9
+source = "https://patentimages.storage.googleapis.com/94/f9/af/2d110c0957601c/USPP28625.pdf"
+quote = "Pseudostem: Height. — 2 — (2.1 to 2.9 m). [Cavendish cultivar 'RA', derived from 'Gran Nain']"
+
+[[trait]]
+name = "pseudostem_diameter"
+unit = "m"
+min = 0.23
+max = 0.26
+source = "https://patentimages.storage.googleapis.com/94/f9/af/2d110c0957601c/USPP28625.pdf"
+quote = "“RA”'s pseudostem circumference is on the average 12 % thicker than 'GN' (82 cm v 72 cm respectively) [Note: converted circumference at soil level to diameter by dividing by pi]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 1.71
+max = 2.2
+source = "https://patentimages.storage.googleapis.com/94/f9/af/2d110c0957601c/USPP28625.pdf"
+quote = "Leaf blade: Length. — 2 — 171 to 220 cm."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.81
+max = 0.9
+source = "https://patentimages.storage.googleapis.com/94/f9/af/2d110c0957601c/USPP28625.pdf"
+quote = "Leaf blade width. — 3 — 81 to 90 cm."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.4
+max = 0.5
+source = "https://patentimages.storage.googleapis.com/94/f9/af/2d110c0957601c/USPP28625.pdf"
+quote = "Petiole length. — 1 — < 50 cm. Typical observed length = 40 cm."
+
+[[trait]]
+name = "hands_per_bunch"
+unit = "count"
+min = 9
+max = 14
+source = "https://patentimages.storage.googleapis.com/94/f9/af/2d110c0957601c/USPP28625.pdf"
+quote = "Number of hands. — 14, of which 9 are commercial grade. [Also https://en.wikipedia.org/wiki/Banana: \"made up of around nine tiers called hands, with up to 20 fruits to a hand\"]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/8/0/8036"
+quote = "The Dwarf Cavendish bananas are about 15-25 cm long."
+
+[[trait]]
+name = "male_bud_length"
+unit = "m"
+min = 0.21
+max = 0.3
+source = "https://patentimages.storage.googleapis.com/94/f9/af/2d110c0957601c/USPP28625.pdf"
+quote = "Male bud length. — 2 — 21-30 cm."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/102071709"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170557381/large.jpg"
+license = "CC BY 4.0"
+author = "Cheongweei Gan"
+sha256 = "363bde701d355f63411f864f3249f32d6168bafd4984c46d65f79e2f5b22a0ee"
+width = 768
+height = 1024
+note = "A mature clump of the wild species (not Cavendish): several thin stems from one base, leaves standing up and arching out in a wide vase, curtains of dead brown leaves hanging round the stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/218666988"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/386957314/large.jpeg"
+license = "CC BY 4.0"
+author = "Louis Aureglia"
+sha256 = "ba0a4c314618b9e41eb83f17f44561ffab408207cb9a37d3d0d6007a1d4f3070"
+width = 1024
+height = 768
+note = "A line of garden banana plants in silhouette, variety not given: bare-looking stems with hanging dead leaves, a top rosette, wind-combed blades torn into many strips, one hanging bunch."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/417144744"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/768353585/large.jpg"
+license = "CC BY 4.0"
+author = "Jack Forrester"
+sha256 = "a35ba9fd0d80468c1bdadc6bec43bee230b2aa386b2a6f9362e2f1a6c1d057e7"
+width = 768
+height = 1024
+note = "Cultivated plant with a full bunch (variety not given): blades split from margin toward midrib into ragged strips of uneven width, fine parallel veins, pale thick midrib; fingers curving up in tiers, the bare scarred stalk below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/65792400"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/105954683/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Ong Jyh Seng"
+sha256 = "787855af71310ef72c19033f8357ca53d1664690450283c440ba932adfd320a3"
+width = 1024
+height = 768
+note = "Wild-type plant: red-brown blotched pale stems and petioles, a horizontal stalk with hands of thin green fingers, and the pointed red-purple male bud with one bract lifted over yellow flowers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/98980299"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/164912695/large.jpeg"
+license = "CC BY 4.0"
+author = "Cheongweei Gan"
+sha256 = "57dc51566d3655474c49e33b7dafd417690c09071efade524e721a2b572769e9"
+width = 768
+height = 1024
+note = "A red-fruited form: channelled winged petioles leaving the crown in a spiral, the hanging scarred stalk, and a dark purple male bud; leaf edges torn and browned."

@@ -1,0 +1,137 @@
+species = "Codiaeum variegatum"
+genus = "Codiaeum"
+name = "Garden croton"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Understorey of lowland and upland rain forest from Malesia to Australia and the Pacific; planted everywhere in tropical gardens, hedges and pots, brightest in full light."
+spacing_m = [0.6, 1.5]
+
+[look]
+habit = "An upright, rounded-oval evergreen shrub of several woody stems branching from low down. Leaves are crowded toward the shoot ends in loose whorl-like tufts, so lower stems are often bare. Young plants are one or a few thin stems with a head of leaves; old ones are dense bushes about as tall as a person."
+branching = "Alternate leaves in a tight spiral; stems thin, forking at narrow to moderate angles, ascending, somewhat zigzag. Shoot tips green, with new leaves standing upright in the centre of each rosette and older ones spreading flat or drooping."
+bark = "Young shoots green; old wood grey-brown, vertically fissured and pock-marked with round to oval leaf scars."
+leaves = "Thick, leathery, very glossy, simple, on a short stalk (2 to 25 mm). Extremely variable by cultivar: broad oval, oblong-lanceolate (the common garden form, pointed, smooth edge), narrow strap, twisted or wavy, or deeply lobed like an oak or with a long finger. Colour follows the veins: midrib and main side veins yellow, orange or red on dark green, the colour spreading in blotches; young leaves yellow-green, old ones orange, red, purple to nearly black. Model the broad 'Petra' type first: elliptic, pointed, 8 to 10 bold side veins each side as counted on photos."
+flowers_fruit = "Small and inconspicuous: thin arching racemes 8 to 30 cm long from upper leaf axils; male flowers white pompoms of many stamens on fine stalks, female ones yellowish without petals, on separate racemes. Fruit a small round three-lobed capsule about 9 mm."
+seasons = "Evergreen; colour strongest in sun, older leaves turn further toward orange and red; lower leaves drop."
+recognise = [
+  "Several colours on one bush: green, yellow, orange, red and dark purple",
+  "Bright veins: midrib and side veins picked out in a contrasting colour",
+  "Thick, glossy, leathery leaves clustered at the ends of stems",
+  "Upright multi-stemmed shrub",
+]
+confused_with = "Aucuba japonica (opposite leaves, only yellow speckles), caladium or coleus (soft herbs, thin leaves), Acalypha wilkesiana (thin toothed matt leaves)."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower"]
+hard = "Per-leaf colour: vein-following patterns that differ from leaf to leaf and change with leaf age (green young, red or purple old) need a colour gradient over leaf position and several leaf textures. Cultivar leaf shapes differ wildly. No trunk diameter was found."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Codiaeum_variegatum_in_China.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Codiaeum_variegatum_in_China.jpg/1280px-Codiaeum_variegatum_in_China.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dinkun Chen"
+sha256 = "3f987b48e2ed95d8fb5b9190f5eced01f7976ca0cec3c9ca51d564e2dc5a8e87"
+width = 1280
+height = 2572
+note = "Young potted plant: several thin grey-brown stems with leaf scars, leaves bunched in tufts at the ends, lower stems bare; glossy pointed leaves with yellow midrib."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Codiaeum_variegatum_1DS-II_4-5296.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Codiaeum_variegatum_1DS-II_4-5296.jpg/1280px-Codiaeum_variegatum_1DS-II_4-5296.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "SAplants"
+sha256 = "3cdb29cef7a16b319a12e460217daccf26beb130054201f6781f48566822b9a4"
+width = 1280
+height = 853
+note = "The broad veined type: oblong-elliptic leaves, orange to yellow midrib and side veins on dark green, one old leaf wholly orange with a red midrib, and a thin raceme of buds."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Codiaeum_variegatum_1DS-II_4-5300.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Codiaeum_variegatum_1DS-II_4-5300.jpg/1280px-Codiaeum_variegatum_1DS-II_4-5300.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "SAplants"
+sha256 = "825ddefc19597e5d075fc2b0b799e9d89ca209283dc123e6f0e04feeb9ab35ae"
+width = 1280
+height = 853
+note = "A lobed cultivar seen from above: long leaves with finger-like side lobes, a rosette with young leaves central, yellow, orange and red with green patches."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Codiaeum_variegatum_var._pictum_Leaf_Closeup_2900px.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Codiaeum_variegatum_var._pictum_Leaf_Closeup_2900px.jpg/1280px-Codiaeum_variegatum_var._pictum_Leaf_Closeup_2900px.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Photo by and (c)2006 Derek Ramsey (Ram-Man). Location credit to the Chanticleer "
+sha256 = "bb7cbfd88154dae1dd61f2bfb510ca899947b15e3046d5bc220fddb6770a8016"
+width = 1280
+height = 883
+note = "One narrow twisted glossy leaf, green with yellow spots, beside red-purple leaves: shows the gloss and the wavy blade."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Codiaeum_variegatum_5Dsr_3963.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Codiaeum_variegatum_5Dsr_3963.jpg/1280px-Codiaeum_variegatum_5Dsr_3963.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "SAplants"
+sha256 = "4efc635531677c0fec815f80f8ea6a4ba7c66ef9f636ecf9d0b0aee9216414db"
+width = 1280
+height = 1920
+note = "Hanging raceme of white stamen pompoms and round buds below broad wavy leaves mottled yellow, red and near black, with grey woody stems behind."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Codiaeum-variegatum-SF25288-05.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Codiaeum-variegatum-SF25288-05.jpg/1280px-Codiaeum-variegatum-SF25288-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Steve Fitzgerald"
+sha256 = "2d5a48270cedbdf119f5afefc8de838c2f0c2614261133bf7b5b243380fbffa1"
+width = 1280
+height = 960
+note = "Wild green form in Queensland: alternate leaves on long pale stalks and a raceme with small round green capsules."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 2.4
+source = "https://plants.ces.ncsu.edu/plants/codiaeum-variegatum/"
+quote = "Height: 2 ft. 0 in. - 8 ft. 0 in. [Converted from feet; NParks gives maximum 3 m]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.6
+max = 1.8
+source = "https://plants.ces.ncsu.edu/plants/codiaeum-variegatum/"
+quote = "Width: 2 ft. 0 in. - 6 ft. 0 in. [Converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/8/1833"
+quote = "Leaves simple, alternate, 5 to 30 cm long and 0.5 to 8 cm wide, leathery"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.08
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/8/1833"
+quote = "Leaves simple, alternate, 5 to 30 cm long and 0.5 to 8 cm wide, leathery"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.002
+max = 0.025
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/8/1833"
+quote = "petiole 0.2 to 2.5cm long"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.08
+max = 0.3
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/8/1833"
+quote = "on 8 to 30 cm long arching racemes, with male and female flowers on separate inflorescences"

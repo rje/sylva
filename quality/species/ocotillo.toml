@@ -1,0 +1,140 @@
+species = "Fouquieria splendens"
+genus = "Fouquieria"
+name = "Ocotillo"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Rocky, well-drained desert slopes, mesas and bajadas of the Sonoran and Chihuahuan deserts, scattered among creosote bush, cacti and low scrub."
+spacing_m = [2.0, 8.0]
+
+[look]
+habit = "Many long, thin, whip-like canes rising from one point at ground level (a very short trunk at most), splaying into an open inverted cone or vase, often as wide above as half to all of its height. Canes are wavy or gently curved, rarely straight, and you see right through the plant. Young plants have a few upright canes; old ones have dozens, the outer ones leaning low, some dead and grey."
+branching = "Canes fork seldom, mostly low down or near the tip after damage or flowering; otherwise unbranched from base to tip. They taper only slowly, from about 4 to 6 cm thick at the base to about 1 cm at the tip. Stems have a fine zigzag where short side shoots and spines sit."
+bark = "Grey to grey-brown, with dark, narrow lengthwise furrows that make a netted or twisted-stripe pattern, waxy greenish lines in the grooves on younger stems. Old bases are rougher and darker."
+leaves = "Small oval to obovate leaves, tip rounded or notched, edge smooth, fleshy, bright to grey-green, about 1 to 5 cm long by 0.3 to 0.8 cm wide. They sit in tight bunches of several just above each spine, all along the cane, so a leafy cane looks like a green furry rope. They turn yellow and drop in drought; a plant is bare most of the year and releafs within days of rain. Spines are stiff, grey, up to 4 cm, spirally set every few centimetres down the whole cane."
+flowers_fruit = "Narrow dense clusters up to 25 cm long at the cane tips of bright red to red-orange tubes about 2.5 cm long with 5 turned-back lobes and yellow-tipped stamens sticking out. Rarely cream-yellow. Fruit a light brown 3-valved capsule about 1 to 1.7 cm with white seeds."
+seasons = "March to July: red flower tips, with or without leaves. Any month after rain: green leafy canes; in dry spells yellow leaves, then bare grey sticks. Leafing can repeat four or five times a year."
+recognise = ["a spray of many unbranched grey thorny canes from a single base", "tiny leaves in bunches clothing whole canes green", "red flame-like flower clusters only at the cane tips", "open see-through vase outline, no trunk and no crown"]
+confused_with = "Cacti: ocotillo is not one; it has real leaves, woody canes and no areoles or ribs. Fouquieria macdougalii has a short thick trunk and branching; the boojum (F. columnaris) is one fat tapering trunk with short twigs."
+
+[build]
+closest = "sagebrush"
+parts = ["stem", "leaf", "spine", "flower", "fruit"]
+hard = "Long wandering canes need natural kinks without looking like noise, and hold the whole silhouette: thin geometry that must survive LOD and impostor. Thousands of tiny leaf bunches must follow the cane in spirals, with a leafless state sharing the same skeleton. Stem diameter has one source figure (up to 6 cm), so taper is judged from photos. Desert Museum refused requests."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Fouquieria_splendens_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Fouquieria_splendens_1.jpg/1280px-Fouquieria_splendens_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Stan Shebs"
+sha256 = "488990e7f8ea959847e0a7766ff5dbd5e73478bfb7562b20af2707b2cec3e737"
+width = 1280
+height = 1707
+note = "Full grown plant in leaf and flower: a score of long canes from one base spreading into an open vase, each furred with small leaves and tipped with short red flower clusters."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Big_Bend_National_Park,_Texas_84.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Big_Bend_National_Park%2C_Texas_84.JPG/1280px-Big_Bend_National_Park%2C_Texas_84.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "John Cummings"
+sha256 = "80e50633413730ee780fe8c8e0ce237308e2accc6f852bd0dccc862157a473fe"
+width = 1280
+height = 1920
+note = "Leafless plant in the Chihuahuan desert: tightly bundled grey upright canes, kinked and crooked in the upper half, a narrow form."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/238314980"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/424261084/large.jpeg"
+license = "CC BY 4.0"
+author = "CK2AZ"
+sha256 = "050e3c5792cac5cd26c90619e1ad3f65cc160bec6a9252e27b9c1992d860997f"
+width = 1024
+height = 768
+note = "Young to middle-aged plant after rain: straight leafy canes fanning from the base, no flowers, standing above creosote bush."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Flickr_-_ggallice_-_Ocotillo.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Flickr_-_ggallice_-_Ocotillo.jpg/1280px-Flickr_-_ggallice_-_Ocotillo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Geoff Gallice from Gainesville, FL, USA"
+sha256 = "b358b7ded7bea3218a9c67281964720a5750068014414d247b7b7e54dcb98557"
+width = 1280
+height = 1920
+note = "Canes close up: small obovate leaves in bunches all round the stem, zigzag grey cane with occasional fork, fresh red and dried orange flower clusters."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/160997128"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/278248337/large.jpeg"
+license = "CC BY 4.0"
+author = "Sue Carnahan"
+sha256 = "019800159df1cb4374d162dea700d588dff15365a696ed222aba083506021316"
+width = 1024
+height = 768
+note = "A bare cane tip: grey bark in long twisted dark furrows, blunt stubs at the nodes, with pale buds of a yellow-flowered plant."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:2010-365-134_Ocotillo_Old_Friend_(4607699215).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/2010-365-134_Ocotillo_Old_Friend_%284607699215%29.jpg/1280px-2010-365-134_Ocotillo_Old_Friend_%284607699215%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "cogdogblog"
+sha256 = "b82e67596a2ac33a9ceb988bcef0dca3eddb7cdad33166a0b85285f12f0973e5"
+width = 1280
+height = 852
+note = "A flower cluster: elongated one-sided to conical spray of narrow red tubes with exserted yellow anthers; leafy canes behind."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Fouquieria_splendens_-_flor_(7554218642).jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/6/6c/Fouquieria_splendens_-_flor_%287554218642%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY 2.0"
+author = "Tyrrhium"
+sha256 = "f03849083a05a3fca8e854220378c7efc65eae6f97bc14237f6a2d6a4964965b"
+width = 640
+height = 480
+note = "Flowers and spines very close: 5 recurved lobes, long red filaments, and stout grey pointed spines on a dark cane."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 6.0
+source = "https://yavapaiplants.extension.arizona.edu/fouquieria-splendens"
+quote = "Height 6-1/2 to 20 feet [converted; also https://research.fs.usda.gov/feis/species-reviews/fouspl: \"Stems are 9 to 30 feet (2-9 m) tall\"]"
+
+[[trait]]
+name = "stem_count"
+unit = "count"
+min = 6
+max = 100
+source = "https://research.fs.usda.gov/feis/species-reviews/fouspl"
+quote = "6 to 100 wandlike branches that arise from the root crown [Also https://en.wikipedia.org/wiki/Fouquieria_splendens: \"a clump of 40–75 straight and slender greenish branches\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.008
+max = 0.05
+source = "https://yavapaiplants.extension.arizona.edu/fouquieria-splendens"
+quote = "1/3 to 3/4 inch long and 1/8 to 1/3 inch wide. [min from this; max from https://research.fs.usda.gov/feis/species-reviews/fouspl: \"Leaves grow to 2 inches (5 cm) long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.003
+max = 0.0085
+source = "https://yavapaiplants.extension.arizona.edu/fouquieria-splendens"
+quote = "1/3 to 3/4 inch long and 1/8 to 1/3 inch wide."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.0085
+max = 0.017
+source = "https://yavapaiplants.extension.arizona.edu/fouquieria-splendens"
+quote = "Approximately 1/3 to 2/3 inch long, 3-valved with white seeds."

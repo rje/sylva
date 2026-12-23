@@ -1,0 +1,129 @@
+species = "Stipa pennata"
+genus = "Stipa"
+name = "Feather grass"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dry, sunny steppe grassland, rocky and sandy slopes from Europe to western Asia."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "Dense perennial tuft: a fountain of very fine rolled leaves with a few slender upright-to-leaning flowering stems, each ending in a narrow panicle that trails long silvery-white feathers. In wind all the plumes stream one way in waves."
+branching = "Unbranched culms from a tight crown, thin, with 3 to 4 nodes; old grey-brown sheaths fray into fibres at the base."
+bark = "none"
+leaves = "Thread-like, rolled lengthwise into wires about 0.5 to 1 mm across, grey-green, rough, arching; young tips often carry a small tuft of hairs. Dry straw-coloured old leaves persist in the tuft."
+flowers_fruit = "Narrow contracted panicle of few spikelets, partly held in the top sheath. Each grain carries one very long awn, 23 to 41 cm: the lower part (6 to 9 cm) hairless, twisted and bent twice, straw to dark brown; the long upper part feathered with soft white hairs about 5 mm, curving and drooping like a plume."
+seasons = "Green tufts in spring; flowers May to June, plumes at their best then and into early summer; grains drop with their awns, leaving straw stems; leaves cure to buff in summer and winter."
+recognise = ["Long soft white feather-like awns streaming from the stem tops", "Bare twisted twice-bent lower awn below the feathery part", "Fine wiry rolled leaves in a dense tuft", "Plumes all leaning the same way"]
+confused_with = "Mexican feather grass (Nassella tenuissima), with fine hairless awns in a soft mass; pampas and reed grasses, with dense solid plumes rather than separate single feathers."
+
+[build]
+closest = "meadow_grass"
+parts = ["stem", "leaf", "plume", "fruit"]
+hard = "Each plume is a single 0.25 to 0.4 m curved awn bearing 5 mm hairs: far thinner than a pixel at distance, so needs alpha or coverage-preserving cards, translucency and shared wind direction. No source gave clump width or leaf length for the typical subspecies; blade diameter comes from subsp. ceynowae."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/172151430"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/298811229/large.jpg"
+license = "CC BY 4.0"
+author = "Оксана Серикова"
+sha256 = "1d6d9ae932723d30c68971fc898b34947866b8ed2fc62e46b9c814c416afa25c"
+width = 768
+height = 1024
+note = "One tuft in seed: a fountain of thin green leaves with a silver-white mass of plumes above, all swept to one side."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/371522906"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/678811748/large.jpg"
+license = "CC0"
+author = "Radosław Puchałka"
+sha256 = "f7ea370dc0910212f7f848b54c6e4d045bbafb6e91e42a826af4a2f2d9de152c"
+width = 768
+height = 1024
+note = "Tuft on dry ground: long wavy feathery awns trailing sideways from thin stems over grey-brown old leaf litter."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/62468596"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/100093171/large.jpg"
+license = "CC BY 4.0"
+author = "Konstantin Grebennikov"
+sha256 = "8a7a026f15b198dc563389da9e130efdb91dd2c115158b55279e372607e9eedf"
+width = 1024
+height = 768
+note = "Small tufts of very fine rolled grey-green leaves on stony soil, one with flowering stems and straight streaming plumes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336571568"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611649632/large.jpg"
+license = "CC BY 4.0"
+author = "Полина Полежанкина"
+sha256 = "3a43decca7b3e7d02ea1ff21d546dece6dafa21a11c39d433387d414d717890a"
+width = 768
+height = 1024
+note = "Tuft in green steppe: tall arching stems and leaves with pale plumes curving over, before they open fully."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/59189709"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/94559196/large.jpeg"
+license = "CC BY 4.0"
+author = "Oleksii Vasyliuk"
+sha256 = "5aec0f32aeb0f36666a47931a98372d2e19b9cd33d83b4c1f54d3ca4773188c5"
+width = 1024
+height = 768
+note = "Early summer sward: many tufts turning straw-yellow, plumes bent in the same direction like combed hair."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/72669655"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/118523211/large.jpg"
+license = "CC BY 4.0"
+author = "Oleg Kosterin"
+sha256 = "9db07fb99c55679e4877b1fb70d58b38cf34d449a9a499e7c17307f72b4e1bcf"
+width = 768
+height = 1024
+note = "Whole grassland in plume, low sun making the awns glow silver in waves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.5
+source = "https://pladias.cz/en/taxon/data/Stipa%20pennata"
+quote = "\"Height [m]: 0.3–0.5\" (Key to the Flora of the Czech Republic, wild mature generative plants)"
+
+[[trait]]
+name = "awn_length"
+unit = "m"
+min = 0.228
+max = 0.408
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5624204/"
+quote = "Diagnosis of the new subspecies, comparing it with the typical one: \"awn (305–)328–412(–442) mm vs. (228–)283–340(–408) mm respectively\" (the second figure is subsp. pennata; converted from mm)"
+
+[[trait]]
+name = "awn_column_length"
+unit = "m"
+min = 0.055
+max = 0.093
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5624204/"
+quote = "Table 4, subsp. pennata, in millimetres: \"Column length (43–)57–69(–59) 81–91(–94) (55–)64–78(–93)\" (third column is subsp. pennata)"
+
+[[trait]]
+name = "anthecium_length"
+unit = "m"
+min = 0.0143
+max = 0.0198
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5624204/"
+quote = "Table 4, subsp. pennata, in millimetres: \"Anthecium length (15.7–)17.00–18.9(–20.4) (17.4–)18.1–19.9(–20.0) (14.25–)15.9–18.0 (–19.8)\" (third column)"
+
+[[trait]]
+name = "leaf_diameter"
+unit = "m"
+min = 0.0005
+max = 0.001
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5624204/"
+quote = "\"blades convolute, green to pale green, (73–)81–97(–107) cm long, (0.5–)0.7–0.8(–1.0) mm in diameter\" (description of Stipa pennata subsp. ceynowae, a close subspecies; typical plants may be finer)"

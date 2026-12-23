@@ -1,0 +1,137 @@
+species = "Juncus effusus"
+genus = "Juncus"
+name = "Soft rush"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Wet pasture, marshes, bog and pond margins, ditches; in full sun or part shade on wet soil."
+spacing_m = [0.3, 0.8]
+
+[look]
+habit = "A very dense round tussock of hundreds of bare green cylindrical stems fanning from one tight base, upright in the middle and leaning out at the edge, a fountain or shaving-brush outline. Old clumps hold brown dead stems."
+branching = "Stems never branch. No leaf blades: each stem has only reddish-brown bladeless sheaths hugging its foot."
+bark = "none"
+leaves = "No leaves. The 'leaves' one sees are round smooth glossy bright to yellow-green stems 1.5 to 3 mm thick, soft, easily squashed, tapering to a fine point, with solid cottony pith."
+flowers_fruit = "A loose spray of tiny straw-green to brown flowers that seems to burst from the side of the stem, partway up the upper third: the 'stem' above it (15 to 25 cm) is a bract. Flower parts 2 to 2.5 mm, six narrow pointed tepals; small blunt brown capsules of the same length. Some forms have the cluster tight."
+seasons = "Stems largely stay green through mild winters, browning at the tips; in cold climates the clump dies back. June-September: flower clusters, turning rusty brown."
+recognise = ["Dense tussock of bare round green stems with no leaf blades", "Flower cluster sticking out of one side of a stem well below its tip", "Fine needle-like tips", "Red-brown sheaths at the very base"]
+confused_with = "Hard rush (Juncus inflexus): grey, strongly ridged stems with interrupted pith. Grasses and sedges have flat or angled leaves."
+
+[build]
+closest = "meadow_grass"
+parts = ["stem", "flower"]
+hard = "Hundreds of thin round stems (must read as cylinders), each with a side cluster of very fine branching flowers. Stems per clump not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/244369166"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/435880299/large.jpeg"
+license = "CC BY 4.0"
+author = "WF_MI"
+sha256 = "3cbe4a84f7397b1c4b60f53a15500a4dcc6a2b90d34615aee92b0983ee9b0fbd"
+width = 461
+height = 1024
+note = "A single tussock in rough grassland: a tight base fanning into a brush of many thin upright stems, outer ones leaning, with brown seed clusters high up."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/147377525"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/253587688/large.jpeg"
+license = "CC BY 4.0"
+author = "chiuluan"
+sha256 = "ef1c68eb9d457f2781a154fbce48bcdde24dd0f17c2f29dc0b9ee8d4a7536a20"
+width = 1024
+height = 768
+note = "The upper part of a large clump: dense parallel bare green stems, very straight and even, ending in fine points, with small greenish to rusty clusters on their sides."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/418291324"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/770644408/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Turner"
+sha256 = "5a0858b1e225bc70f343dc67b250b37375071d6765b45cebce4e9c334ae9dd7f"
+width = 768
+height = 1024
+note = "Two stems held in the hand: each is a smooth round green rod with no blade, and a loose brown flower cluster springs from one side of the stem with the stem-like bract continuing above."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/147377525"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/253587705/large.jpeg"
+license = "CC BY 4.0"
+author = "chiuluan"
+sha256 = "c18c67e12559282a102b81db6f3aa6116c1e4630fa6ed9a4867d525cb676c134"
+width = 768
+height = 1024
+note = "Stems close up: smooth glossy round green stems side by side, a few yellowing or reddish-brown, with open pale green clusters attached at one side."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/122973477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/208271199/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman"
+sha256 = "5a13ef54061802b959b3082337ed3d4b0093361c0349fbb98fd2c5ab92029a1f"
+width = 1024
+height = 686
+note = "Flower cluster close up: many tiny green star-shaped flowers with six narrow sharp tepals on short branching stalks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/244369166"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/435880230/large.jpeg"
+license = "CC BY 4.0"
+author = "WF_MI"
+sha256 = "ff55ecb338bfaafbadd464fbac03df3e2e0d6436f9e3560cb600aa34a4bf86b0"
+width = 461
+height = 1024
+note = "Late summer: stems turning yellow and tan from the tips, carrying many dark brown dry capsule clusters."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "https://nzflora.info/factsheet/Taxon/Juncus-effusus.html"
+quote = "Stems 30–120 cm × 1.5–3 mm, soft and easily split or compressed, bright- or yellow-green, smooth, shining [Also https://plants.ces.ncsu.edu/plants/juncus-effusus/: \"Height: 1 ft. 0 in. - 3 ft. 0 in.\"]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/juncus-effusus/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.0015
+max = 0.003
+source = "https://nzflora.info/factsheet/Taxon/Juncus-effusus.html"
+quote = "Stems 30–120 cm × 1.5–3 mm"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=2549"
+quote = "invol lf (10–)15–25(–35) cm, appearing like a continuation of the stem"
+
+[[trait]]
+name = "inflorescence_branch_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=2549"
+quote = "infl apparently lateral, many-fld, usually open, the longest branches (3–)4–10 cm"
+
+[[trait]]
+name = "tepal_length"
+unit = "m"
+min = 0.002
+max = 0.0025
+source = "https://nzflora.info/factsheet/Taxon/Juncus-effusus.html"
+quote = "Tepals 2–2.5 mm long, ± equal, acuminate."

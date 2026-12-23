@@ -1,0 +1,164 @@
+species = "Quercus suber"
+genus = "Quercus"
+name = "cork oak"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Warm, dry-summer western Mediterranean on acid, well-drained soil, in open woodland (montado, dehesa) and mixed forest; needs much light."
+spacing_m = [8.0, 15.0]
+
+[look]
+habit = "Short, stout, often leaning or twisted trunk that divides at 2 to 3 m into a few thick limbs carrying a broad, low, dense but irregular dome, often split into several rounded sub-crowns and as wide as or wider than it is tall. Young trees are conical then rounded. Trees in cork use have the trunk and lower limbs stripped, a smooth orange-to-dark-brown band ending in a sharp edge against the thick grey cork above."
+branching = "Low fork into 2 to 5 heavy, crooked, wide-angled limbs that keep their thick cork far out; secondary branches twist and fork irregularly; outer twigs slender, grey-felted, some hanging."
+bark = "Unstripped: very thick (to 5 cm or more) soft corky bark, pale grey to grey-brown, with deep rugged longitudinal furrows showing reddish brown. Freshly stripped: smooth orange-red to cinnamon, darkening over years to chocolate and then regrowing a thinner, finer-fissured grey layer. Young stems already corky."
+leaves = "Small, stiff, leathery, oval to oval-lanceolate, 3 to 7 cm by 1.5 to 4 cm, often cupped (convex above), with 4 to 7 pairs of side veins running to 4 or 5 small sharp teeth on each side or nearly entire; dark glossy green above, whitish grey felted below; short stalk about 1 cm; alternate, persisting 2 to 3 years."
+flowers_fruit = "Yellow-green catkins in spring. Acorns 1.5 to 4.5 cm long, oblong-ovoid, glossy brown, about half held in a cup with grey hairy scales; ripe in autumn."
+seasons = "Evergreen. April to May new pale leaves and catkins while the oldest leaves fall; acorns October to January. Stripped trunks change colour over the years after harvest."
+recognise = ["Very thick, deeply furrowed spongy grey bark on trunk and main limbs", "Smooth red-brown stripped trunk with a hard upper edge", "Small cupped holly-like leaves, dark above and whitish below", "Short crooked trunk under a broad irregular dome"]
+confused_with = "Holm oak (Quercus ilex), which has similar leaves and crown but thin, dark, finely cracked bark."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Cork relief needs real depth and must run onto the limbs; the stripped state is a second bark material with a hard boundary at a set height."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Quercus_suber_JPG1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Quercus_suber_JPG1.jpg/1280px-Quercus_suber_JPG1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0"
+author = "Jean-Pol GRANDMONT"
+sha256 = "cd02a6123eaeaf5bc89d8f50197fc6a52a786e01313718026ab73b6a432867c7"
+width = 1280
+height = 852
+note = "Open-grown trees in meadow: short thick trunks dividing low into heavy limbs, broad dense lumpy domes as wide as or wider than tall."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Quercus_suber_kz17.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Quercus_suber_kz17.jpg/1280px-Quercus_suber_kz17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "ba95a4013414c74caae274d10df595ec948838d51f805a339c122d04a87af6dc"
+width = 1280
+height = 1707
+note = "An old cork-harvested tree: red-brown stripped base ending in a hard edge, pale grey cork above, a few crooked limbs and a dense irregular crown."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Domaine_du_Rayol_-_Quercus_suber_(bark_2).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Domaine_du_Rayol_-_Quercus_suber_%28bark_2%29.jpg/1280px-Domaine_du_Rayol_-_Quercus_suber_%28bark_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "Tangopaso"
+sha256 = "0aa94649e1a1b03ee915ed786475bf756776a43c6f257ecf45a5d886b14ec6c7"
+width = 1280
+height = 960
+note = "Old unstripped cork very close: deep irregular vertical furrows between thick pale grey ridges, spongy and pitted, dark brown in the cracks."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Quercus_suber_kz02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Quercus_suber_kz02.jpg/1280px-Quercus_suber_kz02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "05cdf426cd1dd984e9b3b9e6100cbc37f6a6bcd54d30551ea71843e6b9ba5c61"
+width = 1280
+height = 960
+note = "A twig of older leaves: stiff, cupped, dark grey-green with a few sharp teeth, pale felted undersides showing, on grey twigs."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Quercus_suber_kz12.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Quercus_suber_kz12.jpg/1280px-Quercus_suber_kz12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "a776d7c0a49ac42a1159673007e3f3480d323ef561e0ffbb41e40591a34608aa"
+width = 1280
+height = 1920
+note = "Spring: upright new pale-green felted leaves and strings of yellow-green catkins above last year's blue-green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Quercus_suber_kz16.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Quercus_suber_kz16.jpg/1280px-Quercus_suber_kz16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "d12d545c837fd3900ffc8e2554f831bbf431bc099b33e08978ac4b8ef48010cb"
+width = 1280
+height = 914
+note = "A harvested stand: many short trunks with dark stripped lower parts and small rounded crowns, widely spaced over grass."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Quercus_suber_kz38.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Quercus_suber_kz38.jpg/1280px-Quercus_suber_kz38.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "5bcb52bfe6ac9f294497ff1172b4fb75f69b1df12e0eaf381230982ba4e0d210"
+width = 1280
+height = 960
+note = "A cross section of a stem: the cork layer is a very thick ragged ring around the wood, deeply notched at the furrows."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 20.0
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-suber/"
+quote = "Tree to 10–22 m, trunk around 1 m dbh, up to 2 m in old specimens [Also https://en.wikipedia.org/wiki/Quercus_suber: \"average height of 10 to 15 metres (33 to 49 feet) or in rare cases up to 25 m\"; max here is a rounded middle of the two; Oregon State gives 21-30 m, higher than other sources, not used]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 10.0
+max = 20.0
+source = "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=244"
+quote = "that reach heights greater than 20 meters (60 feet) with canopy of equal spread [Note: the source says spread equals height; applied to the 10-20 m height range]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Quercus_suber"
+quote = "a trunk diameter (DBH) of 50 to 100 centimetres (20 to 39 inches)"
+
+[[trait]]
+name = "fork_height"
+unit = "m"
+min = 2.0
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Quercus_suber"
+quote = "It forms a dense and asymmetrical crown that starts at a height of 2–3 m"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-suber/"
+quote = "3–7 cm long × 1.5–4 cm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-suber/"
+quote = "3–7 cm long × 1.5–4 cm wide"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 4
+max = 7
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-suber/"
+quote = "with 4–7 pairs of lateral nerves, prominent below"
+
+[[trait]]
+name = "acorn_length"
+unit = "m"
+min = 0.015
+max = 0.045
+source = "https://landscapeplants.oregonstate.edu/plants/quercus-suber"
+quote = "Fruit (acorn) 1.5-3 cm long, ovoid-oblong, cap cup-shaped, short stalked. [Also https://en.wikipedia.org/wiki/Quercus_suber: \"The size of the acorns varies between lengths of 2 to 4.5 cm\"; max from Wikipedia]"

@@ -1,0 +1,129 @@
+species = "Myrtus communis"
+genus = "Myrtus"
+name = "Common myrtle"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Mediterranean maquis and open pine or oak woodland on warm slopes and along stream sides; long cultivated and clipped in gardens."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "Dense, very leafy, rounded evergreen shrub, about as wide as tall, with many upright stems and foliage to the ground; old plants can become small trees with a short trunk."
+branching = "Many slender, stiffly upright to spreading twigs in opposite pairs, crowded with leaves to the tips; young wood downy."
+bark = "Young twigs brown and downy; old stems dark to reddish brown, peeling and becoming furrowed with age."
+leaves = "Small, neat, ovate to lanceolate with a sharp point, 25 to 50 mm long and 9 to 19 mm wide, entire edge slightly turned down, almost stalkless; dark glossy green above, paler below, leathery, dotted with clear oil glands; opposite pairs packed closely, often angled toward the shoot tip."
+flowers_fruit = "Single white flowers about 19 mm across on slender stalks 19 to 25 mm long from the leaf axils: five rounded petals and a conspicuous brush of many long white stamens with yellow anthers. Fruit a rounded-oblong purple-black berry about 12 mm long topped by the calyx lobes (white in some forms)."
+seasons = "Evergreen. Flowers early to mid summer (June to August); berries ripen autumn and hang into winter."
+recognise = ["Small glossy pointed leaves in crowded opposite pairs", "White five-petal flowers with a puff of many long stamens", "Purple-black oval berries with a small crown", "Dense rounded leafy bush"]
+confused_with = "Box (smaller, blunt, notched leaves, no showy flowers) and Phillyrea or privet (no stamen puff; four-lobed flowers)."
+
+[build]
+closest = "boxwood_hedge"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Very dense small glossy leaves with strict opposite pairing; stamen puffs need fine geometry or a good card. Wild Mediterranean plants are often lower than the garden sizes quoted here."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/195712784"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/344381807/large.jpeg"
+license = "CC BY 4.0"
+author = "Vítor Jorge"
+sha256 = "ebb8fd8ec8fc744f2e006e37f55e60b2205a96488c67af3ed2087d64dda3ee43"
+width = 768
+height = 1024
+note = "Dense glossy shrub at a wood edge: crowded small pointed dark leaves on many slender twigs, outer sprays spreading and nodding slightly."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/420800871"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/775757361/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "0d977eefce8754e9676ecb03cdce137c641025c51fd8870ef8b6e870ff2f2b2d"
+width = 1024
+height = 768
+note = "Young shrub on bare soil: several upright stems with leaves in opposite pairs from near the ground, still open."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/91425978"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/151223728/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Dreux"
+sha256 = "5e205fea9b2040329eb1b03c4b691ea2c54e426f863cb6e80dceeb8e49bfd7cc"
+width = 768
+height = 1024
+note = "Young shoots in sun: lance-shaped pointed leaves in strict opposite pairs on reddish twigs, angled toward the tip, light yellow-green when new."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/101149825"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/168882326/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Ronald Flipphi"
+sha256 = "bd598ac06ef9b3b6cfb4ed917eb1b54d33054efcd27983afc96c6048a5178d20"
+width = 1024
+height = 768
+note = "White flowers with a puff of many long stamens beside round pink-green buds and dark glossy leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/320611331"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/579703740/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade"
+sha256 = "d09662ffe85ec58da61f3ed3371e28fa870f253172727980cdd26846009932dd"
+width = 1024
+height = 768
+note = "Autumn: many purple-blue oval berries with a small crown on short stalks among greyish-green leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/327702763"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/593728597/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "fd634fc004b5096b935ab4a013308fb06244970e218449073131246ef3649fd1"
+width = 1024
+height = 768
+note = "Long straight reddish stems with regular opposite leaf pairs, flattened into sprays."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.4
+max = 3.7
+source = "https://plants.ces.ncsu.edu/plants/myrtus-communis/"
+quote = "\"Height: 8 ft. 0 in. - 12 ft. 0 in.\" (converted from feet) [Also https://www.treesandshrubsonline.org/articles/myrtus/myrtus-communis/: \"An evergreen, very leafy shrub up to 10 or 12 ft high, sometimes a small tree\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 3.7
+source = "https://plants.ces.ncsu.edu/plants/myrtus-communis/"
+quote = "\"Width: 8 ft. 0 in. - 12 ft. 0 in.\" (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://www.treesandshrubsonline.org/articles/myrtus/myrtus-communis/"
+quote = "\"Leaves opposite, ovate or lanceolate, pointed, 1 to 2 in. long, 1/3 to 3/4 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0085
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/myrtus/myrtus-communis/"
+quote = "\"Leaves opposite, ovate or lanceolate, pointed, 1 to 2 in. long, 1/3 to 3/4 in. wide\" (converted from inches)"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.019
+max = 0.025
+source = "https://www.treesandshrubsonline.org/articles/myrtus/myrtus-communis/"
+quote = "\"nearly always solitary on a slender stalk 3/4 to 1 in. long\" (converted from inches; flowers 3/4 in. across, berries 1/2 in.)"

@@ -1,0 +1,137 @@
+species = "Eriophorum angustifolium"
+genus = "Eriophorum"
+name = "Common cottongrass"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Bogs, fens, wet meadows and shallow pools on peat."
+spacing_m = [0.05, 0.3]
+
+[look]
+habit = "A sedge forming loose colonies: single thin upright stems and sparse narrow leaves spaced along creeping rhizomes, not a tight tussock. In fruit a field reads as white cotton tufts floating above thin green-brown blades."
+branching = "Stems unbranched, erect, nearly round, about 1 mm thick, one per shoot."
+bark = "none"
+leaves = "Few, alternate, grass-like, 2 to 8 mm wide and up to 40 cm long, flat or folded near the base and three-sided toward a long narrow tip; sheathing bases often purplish with a dark rim. Tips often turn red-brown."
+flowers_fruit = "2 to 10 spikelets hang or stand on stalks of unequal length (0.6 to 5 cm) from the stem tip, above 2 or 3 leaf-like bracts with dark bases. In flower they are small brown-grey ovals with yellow anthers; in fruit each becomes a drooping white to cream cottony tuft of straight fine bristles up to 3 cm long."
+seasons = "Green shoots April to May with inconspicuous flowers; white cotton heads May to July; leaves turn orange to red-brown from late summer; brown and dead above water in winter."
+recognise = ["Several drooping white cotton tufts per stem", "Heads on unequal stalks from one point", "Thin upright stems in open wet bog", "Sparse narrow leaves, often red-tipped"]
+confused_with = "Hare's-tail cottongrass (E. vaginatum) has one upright round head per stem and grows in dense tussocks."
+
+[build]
+closest = "meadow_grass"
+parts = ["stem", "leaf", "plume"]
+hard = "Soft translucent bristle tufts that hang in wind, and a sparse spread-out colony rather than a clump."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Eriophorum_angustifolium_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Eriophorum_angustifolium_kz01.jpg/1280px-Eriophorum_angustifolium_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "0faea80cc72bc1be1b9e7f7bddc495c700830aea023676ec05aeff3293b00941"
+width = 1280
+height = 853
+note = "A whole bog in fruit: hundreds of small white tufts stand separately above short grassy growth, evenly scattered, not in tussocks."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Bog_Cotton_(Eriophorum_angustifolium),_Hagdale,_Baltasound_-_geograph.org.uk_-_5469010.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/a/ad/Bog_Cotton_%28Eriophorum_angustifolium%29%2C_Hagdale%2C_Baltasound_-_geograph.org.uk_-_5469010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 2.0"
+author = "Mike Pennington"
+sha256 = "a33beb7b20eece5fbe2f8ec114a4b1e53bbdff030e9ea664d48bcc0a9beba712"
+width = 1024
+height = 682
+note = "Dense colony in wind: drooping white tufts several to a stem, hairs streaming one way over thin dark green blades."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/129508190"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/220095897/large.jpeg"
+license = "CC0 1.0"
+author = "steve b"
+sha256 = "02ba1540caa77b228bd1e2a26cf8738f28b1a3d70f3e56304b8d71b4b525c763"
+width = 683
+height = 1024
+note = "One tall thin stem against the sky with a few drooping tufts on stalks of unequal length, narrow leaves at the base, standing in water."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/170127662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/295026025/large.jpeg"
+license = "CC BY 4.0"
+author = "Rostyslav Yurechko"
+sha256 = "f07f05d5b6972430a07733008efff86ec1d50a88ddf875aceeb244d7669187b3"
+width = 768
+height = 1024
+note = "Narrow flat blades, mid green, folded and tapering to fine points, arching; a dark-tipped sheath wraps the stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/170127662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/295025946/large.jpeg"
+license = "CC BY 4.0"
+author = "Rostyslav Yurechko"
+sha256 = "4e9b0736900efc318cc5ffb3a1b78d8dd0e77cd4106734880386c18d956f7ca9"
+width = 1024
+height = 768
+note = "Young fruiting head: spikelets hanging on long curved green stalks from one point beside a leaf-like bract with a reddish base."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/130351682"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/221670081/large.jpg"
+license = "CC0 1.0"
+author = "John Kenrick Gibson"
+sha256 = "c99dc0fc830310eb93d6e4c22774c1256c1bcc6ba76936f30bcceb6962d5d9e6"
+width = 1024
+height = 768
+note = "One full tuft close up: a soft mass of straight silky white bristles several centimetres long on a red-brown stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 1.0
+source = "https://gobotany.nativeplanttrust.org/species/eriophorum/angustifolium/"
+quote = "20–100 cm (stem height, from the Go Botany character list) [Also Minnesota: \"Plant height:8 to 40 inches\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.008
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/tall-cottongrass"
+quote = "Leaves are few, alternate, 2 to 8 mm wide, up to 16 inches long"
+
+[[trait]]
+name = "spikelets_per_stem"
+unit = "count"
+min = 2
+max = 10
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/tall-cottongrass"
+quote = "Two to 10 stalked spike clusters all arising from the tip of the stem"
+
+[[trait]]
+name = "spikelet_stalk_length"
+unit = "m"
+min = 0.006
+max = 0.05
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/tall-cottongrass"
+quote = "Stalks are of varying lengths from ¼ to 2+ inches long, erect to nodding. (converted from inches)"
+
+[[trait]]
+name = "bristle_length"
+unit = "m"
+min = 0.013
+max = 0.03
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/tall-cottongrass"
+quote = "The bristles around the base of a flower elongate with maturity, becoming ½ to 1+ inch (to 30mm) long, white to cream-colored."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.0008
+max = 0.0012
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/tall-cottongrass"
+quote = "Stems are about 1 mm diameter, single, unbranched, erect, nearly round in cross-section"

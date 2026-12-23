@@ -133,3 +133,18 @@ A fresh second reviewer judged the report not real (`quality/reviews/639c915/sec
 ## Preview renderer: the standard glTF material
 The old highlight and leaf light could not be reproduced by any engine, so pictures judged here were not what a game shows. The new material is the one Blender, Bevy
 and MAGE use. Every check that looks at pictures (6, 7, 8, 9, 20) sees plants a little shinier and leaves darker against the light. Limits unchanged. Gate 6 before and after: see `LOG.md`.
+
+## Blender check: pictures compared like with like
+Our pictures come multiplied by coverage after the tone curve. The check undid the curve first, so half-covered pixels counted as too dark in ours. It now divides by coverage
+first. Same pictures, brightness before -> after: see `LOG.md`; the fern's and the oak's earlier passes were not real. The check also draws both sides without light and prints
+the ratios for sun, sky and surface colour separately, to tell a light error from a texture error. Limits unchanged.
+
+## Preview renderer: measured sky light, finer shadows in pictures
+- How much sky a surface gets is now measured with rays (`sylva-mesh/src/sky.rs`) and stored on the plant, where a formula over the crown's outline used to guess it. Every check
+  that looks at pictures sees darker insides and shaded sides. Artists' models still use the formula, though the rays can see through the holes in cut-out cards by now. **This has to be
+  connected before the next comparison with them.**
+- Pictures use a shadow map of 8192 px, was 4096. In the coarse one the needles of a tall tree did not shade each other: the spruce's sunlit brightness fell 5%, toward Blender's.
+  The studio's live view keeps 4096. The map is now as narrow as the plant, and the step off the
+  surface follows its tilt.
+- New test `stored_light_matches_rays_where_a_camera_looks` (run with `--ignored`, it grows whole plants): stored light within 0.8 to 1.25 of rays, on both sides of the leaves
+  a camera sees. Before the last fix the spruce was at 1.25 and 1.36 and would have failed.

@@ -1,0 +1,161 @@
+species = "Samanea saman"
+genus = "Samanea"
+name = "Rain tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Savanna and seasonally dry forest in tropical America; planted everywhere in the tropics in parks, along roads and in pastures as a shade tree."
+spacing_m = [18.0, 30.0]
+
+[look]
+habit = "The umbrella tree: a very broad, shallow, symmetrical dome, much wider than tall in the open, on a short, squat, thick trunk that forks low. In plantations it grows taller, narrower and vase-shaped with a longer clear bole."
+branching = "Trunk divides low into several massive limbs that rise at a wide angle then run long and nearly level, forking repeatedly into a fine layer of twigs at the outside, so the underside is open and shows the limbs while foliage forms a thin continuous roof. Limbs often carry ferns and orchids."
+bark = "Young: smoother, pale grey to brownish. Old: grey, rough, fissured into long plates or corky ridges."
+leaves = "Twice pinnate: 2 to 6 pairs of pinnae, each with 6 to 16 diamond-shaped, lopsided leaflets (end ones largest), glossy green above, dull and finely hairy below. Leaflets fold at night and in cloudy weather."
+flowers_fruit = "Pink powder-puff heads 5 to 6 cm across of long stamens, white below and pink-red above, held just above the foliage in thousands. Pods black-brown, straight or slightly curved, lumpy, 10 to 20 cm long and about 1.5 to 2 cm wide."
+seasons = "Evergreen in moist climates; in marked dry seasons bare for a few weeks, then quickly releafs. Pink bloom in heavy flushes."
+recognise = ["enormous flat-domed umbrella crown, wider than the tree is tall", "short very thick trunk forking low into long limbs", "fine twice-pinnate foliage with diamond leaflets", "pink powder-puff flowers scattered over the top"]
+confused_with = "Delonix regia has red flowers, far smaller leaflets and long woody pods; Albizia lebbeck has cream flowers and pale flat pods; Enterolobium has white heads and ear-shaped pods."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "Very wide crown (30 m, far larger than any current recipe) as a thin shell of foliage over long near-level limbs, which must not sag or look like a ball; bipinnate leaves; polygon and impostor budgets at this size."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/246560362"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/440192042/large.jpg"
+license = "CC BY 4.0"
+author = "Roland Muench"
+sha256 = "6a39d4941afdd07e2027fd83635c045b604bdfdb1c0dce8a342f1805bdc70bf8"
+width = 1024
+height = 576
+note = "Open-grown trees: an enormous smooth dome of fine foliage, much wider than tall, reaching almost to the ground at the edges, trunk hidden."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/209425624"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/370614259/large.jpg"
+license = "CC BY 4.0"
+author = "Casey Clark G. Sumalinog"
+sha256 = "a90383ec58c6e0613888e1b276a875072139950eb7f7713751899b9261c8d07f"
+width = 768
+height = 1024
+note = "Street tree: thick dark rough furrowed trunk forking low into big limbs, with a lace-like canopy far overhead."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/180125314"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/313707970/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Mohammed Kamal-Deen Fuseini"
+sha256 = "5af560bfa9ef1b63f37a61a743a71513afafa346dc9c2edc7a3bce780cce037b"
+width = 768
+height = 1024
+note = "Twice-pinnate leaves with rounded to diamond leaflets in flat sprays, one pink flower head, thin branches under an open canopy."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/37372919"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59236120/large.jpeg"
+license = "CC0"
+author = "peakaytea"
+sha256 = "2d0b5ee3516ec12015350f2941c39ee6056146cc3dc7624af9d76001537d3533"
+width = 768
+height = 1024
+note = "One leaf close up: paired leaflets growing larger toward the tip of each pinna, lopsided with blunt ends."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/246560362"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/440192151/large.jpg"
+license = "CC BY 4.0"
+author = "Roland Muench"
+sha256 = "411720f9ac524a65fad6b203bf67d4bd81d9dd50a67a2ef647c829b07e400b9c"
+width = 1024
+height = 768
+note = "Flowering sprays: pink-and-white powder-puff heads and buds sitting above glossy dark leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/143943118"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/246954414/large.jpeg"
+license = "CC BY 4.0"
+author = "Brian Oakes Haiti Hunter"
+sha256 = "462dcc88ad2592b448dad16301cc441ba17d6aa865f1bfe2aa35204ede3af995"
+width = 1024
+height = 987
+note = "One head from above: many long stamens white at the base and pink at the tips around a white centre."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 25.0
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"Typically reaches 15–25 m (50–80 ft) tall\""
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 25.0
+max = 35.0
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"The crown typically reaches 30 m (100 ft) in diameter.\" (range is 30 ± 5, set by this file; NParks: \"up to 80m across for mature specimens in open spaces\")"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"1–2 m (3–6.5 ft) in diameter at breast height (dbh), but the trunk can attain 2–3 m (6.5–10 ft) dbh in exceptional cases.\""
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 2
+max = 6
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"arranged in 2–6 pairs of pinnae\""
+
+[[trait]]
+name = "leaflets_per_pinna"
+unit = "count"
+min = 6
+max = 16
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"each pinna bearing 6–16 diamond-shaped leaflets\""
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"2–4 cm (0.8-1.6 in) long and 1–2 cm (0.4–0.8 in) wide\""
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"2–4 cm (0.8-1.6 in) long and 1–2 cm (0.4–0.8 in) wide\""
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.05
+max = 0.06
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"heads 5–6 cm (2–2.4 in) across\""
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://webarchive.library.unt.edu/web/20090116112216id_/http://www.agroforestry.net/tti/Samanea-raintree.pdf"
+quote = "\"Mature pods are black-brown, oblong, lumpy, 10–20 cm long\""

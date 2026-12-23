@@ -1,0 +1,137 @@
+species = "Silene acaulis"
+genus = "Silene"
+name = "Moss campion"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Arctic and alpine fellfield, rock crevices and windswept gravel ridges above treeline."
+spacing_m = [0.2, 0.8]
+
+[look]
+habit = "A very dense, firm, low cushion or mat that hugs rock and gravel, domed when young, spreading into broad irregular patches with age; dead leaves of past years persist inside and under it."
+branching = "Short, crowded stems branching again and again from one taproot, lying at ground level and ending in tight leaf rosettes; nothing of this shows from above."
+bark = "none"
+leaves = "Tiny linear to lance-shaped, 4 to 10 mm long and under 1.5 mm wide, pointed, stalkless, opposite, densely packed and overlapping, bright green, with minute stiff hairs on the edges; brown dead leaves below."
+flowers_fruit = "Solitary flowers sitting on or barely above the cushion on very short stalks, bright pink (rarely white), star-like with 5 petals, notched or nearly entire, a reddish tubular calyx, and 10 stamens and 3 styles poking out; about 6 to 12 mm across. Often one side of the cushion flowers first. Fruit a small capsule."
+seasons = "Evergreen cushion. Flowers June to August; capsules in late summer; duller green and brown-tinged in winter."
+recognise = ["Tight moss-like green cushion on bare rock or gravel", "Studded with stalkless five-petalled pink flowers", "Tiny needle-like pointed leaves", "Brown dead leaves packed underneath"]
+confused_with = "Mosses have no flowers; cushion saxifrages have lime-crusted or scale leaves; moss phlox has 5 petals joined in a long tube and longer leaves."
+
+[build]
+closest = "forest_moss_cushion"
+parts = ["leaf", "flower", "stem"]
+hard = "A solid cushion surface of thousands of tiny pointed rosettes with flowers flush on it; needs a surface-scattered dome, not a branch structure. Petal-size sources disagree."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Stengelloze_silene_-_moss_campion_-_Silene_acaulis.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Stengelloze_silene_-_moss_campion_-_Silene_acaulis.jpg/1280px-Stengelloze_silene_-_moss_campion_-_Silene_acaulis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Bouke ten Cate"
+sha256 = "a54d5a06b38a02043aa2ebeaeb1c0f4f5c48c2d370bdcfbeb5b05d9d4ec57e6f"
+width = 1280
+height = 960
+note = "One compact dome among limestone rocks, its whole surface paved with pink flowers over tight green foliage."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Moss_campion_(silene_acaulis)_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Moss_campion_%28silene_acaulis%29_02.jpg/1280px-Moss_campion_%28silene_acaulis%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Stephan Sprinz"
+sha256 = "eb49844a10476cffb38c04e999cf485d1ddccb87fdd8424a1bcb5f073157b2e3"
+width = 1280
+height = 1920
+note = "Flat irregular mat on arctic gravel, about half covered in flowers, bare green moss-like leaf surface on the other side."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/312284305"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/563774109/large.jpg"
+license = "CC BY 4.0"
+author = "Gratzer Archives"
+sha256 = "9a083e8935632bac3d6e010f8548680c130702b947a68a39c3f98616b29eb7e4"
+width = 1024
+height = 473
+note = "A low firm dome on bare stony ground, pink flowers crowded on one side and plain dark green leaf tips on the other."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/228132312"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327007316/large.jpg"
+license = "CC0 1.0"
+author = "Thompson Hyggen"
+sha256 = "f02261bec9ab27c6ef311624d6118195c5e90d66d4c6ed8a57d58dc667ecb13a"
+width = 1024
+height = 684
+note = "A single rosette pulled from a plant: opposite linear pointed leaves with tiny marginal hairs, brown dead leaves at the base."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/228132312"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327007508/large.jpg"
+license = "CC0 1.0"
+author = "Thompson Hyggen"
+sha256 = "24b71d442b999974bda726c1bb4945ae03ad01d6b020cde5eff30938e66a540f"
+width = 1024
+height = 684
+note = "One uprooted shoot: thin woody base, a tuft of narrow leaves and one flower on a short stalk with a swollen tubular calyx."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/324318845"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/586978609/large.jpg"
+license = "CC BY 4.0"
+author = "Oriol Sastre"
+sha256 = "8624ad83e88c5b37f6a687651d628062b69024bb29b9e70e25a660b77ec6b0ec"
+width = 1024
+height = 1024
+note = "One flower close up: 5 narrow notched pink petals, protruding stamens and styles, reddish calyx, among stiff pointed leaves with brown tips."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://plants.ces.ncsu.edu/plants/silene-acaulis/"
+quote = "Height: 0 ft. 2 in. - 0 ft. 4 in. (converted from inches)"
+
+[[trait]]
+name = "cushion_width"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://plants.ces.ncsu.edu/plants/silene-acaulis/"
+quote = "The plant measure 2 to 4 inches in height and 8 to 10 inches wide. [Note: converted; Wikipedia says \"a foot or more in diameter\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.004
+max = 0.01
+source = "https://plants.ces.ncsu.edu/plants/silene-acaulis/"
+quote = "The leaf measures 4-10 mm long and 0.8 to 1.5 mm wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0008
+max = 0.0015
+source = "https://plants.ces.ncsu.edu/plants/silene-acaulis/"
+quote = "The leaf measures 4-10 mm long and 0.8 to 1.5 mm wide."
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.006
+max = 0.012
+source = "https://en.wikipedia.org/wiki/Silene_acaulis"
+quote = "They are between 6–12 millimetres (1⁄4–1⁄2 in) wide [Note: NC State instead says \"The petals measure 8-12 mm long\", read here as the flower size]"
+
+[[trait]]
+name = "petal_count"
+unit = "count"
+min = 4.9
+max = 5.1
+source = "https://plants.ces.ncsu.edu/plants/silene-acaulis/"
+quote = "Each tiny flower is star-shaped with five petals that are notched and have ten stamens. [Note: exactly 5]"

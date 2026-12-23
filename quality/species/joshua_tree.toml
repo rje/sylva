@@ -1,0 +1,156 @@
+species = "Yucca brevifolia"
+genus = "Yucca"
+name = "Joshua tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Mojave Desert flats and slopes at 400 to 1800 m on well-drained soil, in open stands among low shrubs."
+spacing_m = [5.0, 20.0]
+
+[look]
+habit = "A single shaggy trunk (sometimes several from rhizomes) that stays a bare-topped pole for decades, then forks again and again into crooked, upraised or contorted arms, each ending in one dense spiky ball of leaves. Old trees are wide, top-heavy and irregular; eastern forms are shorter and more bushy."
+branching = "Branches only after flowering or when the tip is killed, so forks are few, short-jointed and at odd angles, commonly starting 1.2 to 3 m up; arms stay nearly as thick as their parent, barely tapering, and end bluntly in a rosette."
+bark = "Young parts covered by a thatch of dead grey-brown leaves folded down against the stem; older trunk loses it and shows thick grey to brown corky bark cracked into small blocks and plates."
+leaves = "Stiff, narrow dagger leaves 15 to 35 cm long, 7 to 15 mm wide at the base, tapering to a sharp spine tip, edges pale and finely toothed, blue-green to dark green; set in a dense spiral rosette at each branch end, pointing all ways, with a sleeve of dead leaves below."
+flowers_fruit = "Dense club-shaped panicle 30 to 55 cm long at a branch tip, of thick creamy-white to greenish bell flowers 4 to 7 cm, late winter to April, not every year. Fruit a green-brown dry spongy ellipsoid capsule about 6 to 8 cm."
+seasons = "Evergreen. Flowers February to April in good years; capsules dry and fall by early summer. Otherwise unchanged."
+recognise = ["Candelabra of crooked thick arms", "Spiky spherical rosette at each arm tip", "Short stiff dagger leaves", "Shaggy skirt of dead leaves on the stems"]
+confused_with = "Mojave yucca (Yucca schidigera), which has longer, broader leaves with curly fibres on the edges and rarely forms a branched tree."
+
+[build]
+closest = "date_palm"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Thick arms that hardly taper, forking at flowering points; dense radial rosettes of rigid blades plus a dead-leaf thatch that gives way to blocky bark lower down. Number of leaves per rosette was not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/12885056"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/18708210/large.jpeg"
+license = "CC0"
+author = "Rod"
+sha256 = "2ad8a552dd091e4eb621d52ba23b9e02ce50e220a57b15b28152ee132a1110c2"
+width = 768
+height = 1024
+note = "A grown tree: one dark straight trunk to about a third of the height, then many crooked arms sheathed in dead leaves, each ending in a small spiky green ball."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/142252184"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/243848864/large.jpeg"
+license = "CC BY 4.0"
+author = "Dominic Gentilcore"
+sha256 = "d6af9d12cbd99aa1d3d19485a44b3fedc0b3896bc89d5f91bfa3198fc861509d"
+width = 632
+height = 1024
+note = "A younger tree with a shaggy trunk and only a few forks; the arms turn upward and the rosettes are dense and round."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Joshua_tree_bark_(50714452368).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Joshua_tree_bark_%2850714452368%29.jpg/1280px-Joshua_tree_bark_%2850714452368%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "Joshua Tree National Park"
+sha256 = "7adc7eb4a9771034c38547c9d8a41af3da37f1818d538a9dc90e91c047ffdc71"
+width = 1280
+height = 1707
+note = "Old trunk close up: deep irregular furrows and blocky brown-orange ridges with thin layered edges."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/85369590"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/140447539/large.jpeg"
+license = "CC BY 4.0"
+author = "Clay Gibbons"
+sha256 = "edf894ea238abad3c94409df37e9c5b7adf6b68e6cc04933590898568f0579f5"
+width = 1024
+height = 768
+note = "A rosette close up: straight, stiff, narrow blue-green blades with dark red-brown spine tips radiating from one centre."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/393329769"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/720938700/large.jpg"
+license = "CC BY 4.0"
+author = "Wendy Walker"
+sha256 = "b6f7886d0dfc44c43c365f404f0113ba3ebd715fa4018dda70c1fd3fe97fef50"
+width = 768
+height = 1024
+note = "A branch end: blades all the way round the stem pointing out and up, topped by a cluster of pale dry capsules."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/338509484"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/615624566/large.jpg"
+license = "CC BY 4.0"
+author = "Steve Matson"
+sha256 = "36c85f3e33e1a03d8cd2f200bb86c62f0b8259211db1951b69df9f6df741c402"
+width = 1024
+height = 768
+note = "Spring panicle: crowded thick cream-green flowers with overlapping fleshy tepals that hardly open."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/47326938"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75057604/large.jpeg"
+license = "CC BY 4.0"
+author = "Trevor Harding"
+sha256 = "13a3d511caf80e3ae581b169152f50f2bf5d4caca18a4eb3f176c7d1fdf610f9"
+width = 768
+height = 1024
+note = "A densely forked, upright-armed tree (burnt-looking dark stems), showing how many short forks an old plant can carry."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.0
+max = 12.0
+source = "https://www.nwf.org/Educational-Resources/Wildlife-Guide/Plants-and-Fungi/Joshua-Tree"
+quote = "Joshua trees can grow to between 20 and 70 feet (6 and 21 meters) in height, although they rarely exceed 40 feet (12 meters)."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://www.nwf.org/Educational-Resources/Wildlife-Guide/Plants-and-Fungi/Joshua-Tree"
+quote = "The trunk of the Joshua tree is usually one to three feet (0.3 to 0.9 meters) in diameter."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.8
+max = 4.6
+source = "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=298"
+quote = "Yucca brevifolia reaches heights up to 20 to 30 feet and extends six to 15 feet wide. (converted from feet)"
+
+[[trait]]
+name = "first_branch_height"
+unit = "m"
+min = 0.9
+max = 2.7
+source = "https://www.nwf.org/Educational-Resources/Wildlife-Guide/Plants-and-Fungi/Joshua-Tree"
+quote = "usually have a single trunk and grow three to nine feet (0.9 to 2.7 meters) tall before branching."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.35
+source = "https://en.wikipedia.org/wiki/Yucca_brevifolia"
+quote = "linear, bayonet-shaped, 15 to 35 cm long, and 7 to 15 mm broad at the base"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.007
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Yucca_brevifolia"
+quote = "15 to 35 cm long, and 7 to 15 mm broad at the base [Note: Oregon State says \"about 4-5 cm wide\", which disagrees with Wikipedia and Arizona (\"half an inch wide\"); not used]"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.3
+max = 0.55
+source = "https://en.wikipedia.org/wiki/Yucca_brevifolia"
+quote = "Flowers typically appear from February to late April, in panicles 30 to 55 cm tall and 30 to 38 cm broad"

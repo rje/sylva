@@ -49,7 +49,7 @@ In priority order:
 
 | Consumer | Where | Status on this machine |
 |---|---|---|
-| **MAGE**, my Rust/wgpu engine | `/Users/rje/src/rust/mage`; importer in `crates/mage-bake/src/sylva_import.rs`; plant list in `games/wilds/assets/flora.json` | Can be tested. `wilds` already uses 6 Sylva species, but its baked files predate the current output |
+| **MAGE**, my Rust/wgpu engine | `/Users/rje/src/rust/mage`; importer in `crates/mage-bake/src/sylva_import.rs`; plant list in `models/flora.json` | Can be tested. `wilds` already uses 6 Sylva species, but its baked files predate the current output |
 | **Bevy 0.19.1** | `/Users/rje/src/rust/souls/court` | Can be tested with a small viewer. Needs glTF |
 | **Blender 5.1.1** | `/Applications/Blender.app` | Can be tested headless with `--background --python` |
 | **Unreal 5.7** | `/Users/rje/src/unreal/package_test` | 5.7.4 installed 23 December 2026. Runs Python and draws pictures without a window (`-RenderOffscreen -ExecCmds="py script.py"`) |

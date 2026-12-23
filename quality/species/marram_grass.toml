@@ -1,0 +1,145 @@
+species = "Ammophila arenaria"
+genus = "Ammophila"
+name = "Marram grass"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Mobile coastal sand dunes, especially the seaward ridges where fresh sand keeps burying it."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "Dense stiff tufts of very narrow leaves joined by long buried rhizomes, so a dune carries many clumps with bare sand between. Leaves and stems stand upright then arch in the upper part, all combed one way by the wind. Old clumps have a skirt of straw-coloured dead leaves and sand heaped around the base."
+branching = "Shoots branch inside the old sheaths at the base; culms are unbranched and upright or bent at the lowest joint."
+bark = "none"
+leaves = "Rolled into a tight tube, looking like a wire about 1.5 mm across (2 to 6 mm if flattened), 0.2 to 0.6 m long, stiff, with a sharp point. Outer (lower) side smooth, grey-green and slightly shiny; inner side ribbed and pale, showing only where the roll opens in damp weather. Base sheaths pale straw to purplish brown; a long pointed papery ligule 1 to 3 cm."
+flowers_fruit = "A dense narrow spike-like panicle like a fat tapered tail, 7 to 25 cm long and 1 to 2.5 cm thick, held just above the leaves; pale green at flowering, then straw-buff. Spikelets 10 to 16 mm, pressed flat against the axis."
+seasons = "Evergreen in part: green shoots among dead straw all year. June-August: flowering heads. Autumn-winter: heads bleached straw, much more tan in the clump."
+recognise = ["Tight tufts of wire-like rolled grey-green leaves on bare sand", "Pale dense cylindrical seed heads like tails above the leaves", "Straw-coloured dead leaves mixed through and around each clump", "Whole clumps arching the same way in the wind"]
+confused_with = "Sand or lyme grass (Leymus arenarius): much broader, flat, blue-grey leaves. American beachgrass (Ammophila breviligulata): very short ligule of a few mm."
+
+[build]
+closest = "meadow_grass"
+parts = ["leaf", "stem", "flower"]
+hard = "Thousands of thin rolled blades that must not turn into flat cards; grey-green and straw mixed in one clump; bases buried in sand; consistent wind lean. Clump width and blade count per tuft not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/337932022"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/614433689/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade"
+sha256 = "468c811ba6a1ffa566cd17bd87e82eeed7937ba64f94dc91d56c4f9b8c5058db"
+width = 1024
+height = 768
+note = "A single tuft on bare sand, every blade combed one way by wind: grey-green with much straw mixed in, thin blades trailing down to the sand."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/122864752"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/208072203/large.jpg"
+license = "CC BY 4.0"
+author = "Pål A. Olsvik"
+sha256 = "4f4079917f5a668b4083026df352f21beea8db6433c1f1912a6453996798cd70"
+width = 1024
+height = 974
+note = "A dense clump on a beach, taller than wide at the centre, with many pale seed heads arching outward above the leaves and orange-tan dead leaves at the base."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/44287113"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70214811/large.jpeg"
+license = "CC BY 4.0"
+author = "Arnim Littek"
+sha256 = "b3d2e801b9cf47508de28000ec8bc36a1dafff9fd48ecce40752e2ca959eaee3"
+width = 1024
+height = 768
+note = "Separate tufts scattered over a dune with open sand between: upright fine blue-grey-green blades, some clumps mostly straw."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/84577109"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/139021338/large.jpg"
+license = "CC BY 4.0"
+author = "Jared Shorma"
+sha256 = "5dc1247e260498e5c1b490858ded439c6fc5f57371e926d0933fac88e9fac466"
+width = 768
+height = 1024
+note = "Leaves and one head from close: very narrow rolled grey-green blades crossing at all angles with pale dead ones; the head is a long tapered cream cylinder."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/84577109"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/139021375/large.jpg"
+license = "CC BY 4.0"
+author = "Jared Shorma"
+sha256 = "e29ee80a3ef6dc772e895d4c968ad50d70af450a0b8e6256aa664cff9319f9ab"
+width = 768
+height = 1024
+note = "A flowering panicle close up: tightly packed flattened spikelets in a thick tapered cylinder, pale cream with dangling anthers."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/44287113"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70214639/large.jpeg"
+license = "CC BY 4.0"
+author = "Arnim Littek"
+sha256 = "734b3dedf854a82f3e3f533ac134885dd5968da6fe14b94b891ab6a97beab759"
+width = 768
+height = 1024
+note = "Clumps on a dune with a large share of orange-brown dead leaves among grey-green ones."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.45
+source = "https://static1.kew.org/data/grasses-db/www/imp00384.htm"
+quote = "Culms erect, or geniculately ascending; 50–120 cm long [Also https://www.nzflora.info/factsheet/Taxon/Ammophila-arenaria.html: \"Culm 70–145 cm\"] [Note: min from Kew, max from Flora of New Zealand; this is culm length]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://static1.kew.org/data/grasses-db/www/imp00384.htm"
+quote = "Leaf-blades convolute; 20–60 cm long; 2–6 mm wide; stiff. [Also https://www.nzflora.info/factsheet/Taxon/Ammophila-arenaria.html: \"Leaf-blade 35–60 cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.006
+source = "https://static1.kew.org/data/grasses-db/www/imp00384.htm"
+quote = "Leaf-blades convolute; 20–60 cm long; 2–6 mm wide; stiff. (width flattened; NZ flora gives c. 1.5 mm diameter when rolled)"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.07
+max = 0.25
+source = "https://static1.kew.org/data/grasses-db/www/imp00384.htm"
+quote = "Panicle spiciform; linear, or oblong; tapering above; 7–22 cm long [Also https://www.nzflora.info/factsheet/Taxon/Ammophila-arenaria.html: \"Panicle 15–25–(35.5) cm, spike-like, cylindric\"]"
+
+[[trait]]
+name = "panicle_width"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://static1.kew.org/data/grasses-db/www/imp00384.htm"
+quote = "7–22 cm long; 1–2.5 cm wide. Primary panicle branches appressed."
+
+[[trait]]
+name = "ligule_length"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://static1.kew.org/data/grasses-db/www/imp00384.htm"
+quote = "Ligule an eciliate membrane; 10–30 mm long."
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.01
+max = 0.016
+source = "https://static1.kew.org/data/grasses-db/www/imp00384.htm"
+quote = "Spikelets lanceolate; laterally compressed; 10–16 mm long"

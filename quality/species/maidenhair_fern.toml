@@ -1,0 +1,145 @@
+species = "Adiantum capillus-veneris"
+genus = "Adiantum"
+name = "Southern maidenhair fern"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Shaded, constantly wet limestone: seeping cliffs, waterfall spray, spring banks, old damp walls; warm temperate to tropical, worldwide."
+spacing_m = [0.2, 0.6]
+
+[look]
+habit = "A soft, airy, low clump or hanging mat: many thin fronds from a short creeping rhizome, arching out and drooping, on cliffs forming curtains with the frond tips down. Looks like a cloud of small separate fan-shaped leaflets with hardly any visible stem."
+branching = "Each frond has a wiry black stalk about half its length, then 2 to 3 times pinnate: 3 to 6 pairs of alternate side branches on a zigzagging black axis; every leaflet sits on its own hair-thin dark stalk, spread roughly in one drooping plane. Simpler toward the frond tip. New fronds unroll as small fiddleheads, often pinkish."
+bark = "none"
+leaves = "Leaflets 0.5 to 3 cm, fan- to wedge-shaped, narrow wedge base on the stalk, rounded outer edge cut into several lobes, fine teeth where no spores form, forking veins fanning from the base and ending in the teeth, no midrib. Very thin, matt bright to pale green, water-shedding."
+flowers_fruit = "No flowers. Spores under small turned-back flaps along the outer edge of the lobes: oblong to crescent, 1 to 3 mm, whitish then brown."
+seasons = "Stays green all year in mild wet sites. Where winters are cold or in drought the fronds turn papery pale brown and hang on, new ones coming in spring (NC State calls it deciduous)."
+recognise = ["small fan-shaped leaflets, each on its own thread-like stalk", "shiny black wiry stalks", "airy drooping habit", "lobed outer edge with folded-over spore flaps"]
+confused_with = "Adiantum pedatum (stalk forks into a horseshoe fan of long fingers); Adiantum raddianum (finer, triangular fronds, round sori in notches); meadow rue (flowering plant with blunt three-lobed leaflets and green stalks)."
+
+[build]
+closest = "sword_fern"
+parts = ["frond", "leaflet", "stem"]
+hard = "Hundreds of tiny separate fan leaflets on hair-thin black stalks: easy to thicken the stalks, to turn leaflets into cards with no gaps, or to lose them in impostors. The fronds droop from vertical rock. No published stalk diameter or fronds-per-clump count found. Frond sizes come from a Mexican (Oaxaca) flora."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/291883749"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/525200516/large.jpg"
+license = "CC BY 4.0"
+author = "Marios Thoma"
+sha256 = "4fbdcbf7deba627398028b6d32854239ef15d7312614af2158c26d65e6042573"
+width = 768
+height = 1024
+note = "Mature clump on a rock bank: a dense drooping mound of hundreds of small pale green fan leaflets, stalks almost hidden."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/193861002"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/340616250/large.jpeg"
+license = "CC BY 4.0"
+author = "Lisa Bennett"
+sha256 = "fa3b78680f5db1e4c6f79e9ad66ee13dc6817c83f0f0b2e10c706f10459d1b49"
+width = 1024
+height = 768
+note = "Plant on a dark seep face with fresh green fronds hanging in front of last season's curled pale brown ones."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/193861002"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/340616252/large.jpeg"
+license = "CC BY 4.0"
+author = "Lisa Bennett"
+sha256 = "f0cfd80f6c08fe0619c2580d383ac6d06ebc4ebcc92f17a4c152833e713ac5c4"
+width = 1024
+height = 768
+note = "Frond piece on a hand for scale: fan-shaped lobed leaflets on short black stalks, brown folded spore flaps on the outer edges."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/103461703"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173164505/large.jpg"
+license = "CC0 1.0"
+author = "Kate Harper"
+sha256 = "ff51afee4f7aa582855ad816cd217ece4ab6c831affdc97575781cc142867b6a"
+width = 768
+height = 1024
+note = "Fronds close up: leaflets alternate on black zigzag axes, wedge bases, broad outer edges with shallow lobes and fine sharp teeth, forking veins, clear gaps between them."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Adiantum_capillus-veneris_001.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Adiantum_capillus-veneris_001.jpg/1280px-Adiantum_capillus-veneris_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "H. Zell"
+sha256 = "7963fe8cd90555cf39732b2f68423a2601ecdffbc240e3bf187bf9cbbe7cabda"
+width = 1280
+height = 1920
+note = "One hanging frond on a mossy wall: black stalk, alternate side branches each with several fan leaflets, narrowing to a single leaflet at the tip; bleached and brown old fronds beside it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/291883749"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/525200611/large.jpg"
+license = "CC BY 4.0"
+author = "Marios Thoma"
+sha256 = "1c4370223101a1f472f1d872a4269224cd3a6d4c3a29f931134ecbf0f33535fa"
+width = 1024
+height = 768
+note = "Looking into the mat: overlapping fronds hang parallel, thin black axes showing between bright green leaflets."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.25
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/adiantum-capillus-veneris/"
+quote = "grows about 10 inches to 2 feet high and wide [converted]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.25
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/adiantum-capillus-veneris/"
+quote = "grows about 10 inches to 2 feet high and wide [converted]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.2
+max = 0.7
+source = "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=25555"
+quote = "fronds arching or pendent, clumped, 20-70 cm long, stipe ca. ½ the frond length, atropurpureous, glabrous"
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.08
+max = 0.22
+source = "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=25555"
+quote = "blade ovate to ovate-lanceolate, ca. 8-22 cm wide"
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 3
+max = 6
+source = "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=25555"
+quote = "pinnae 3-6 pairs, alternate, stalked"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.005
+max = 0.03
+source = "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=25555"
+quote = "segments obovate, oblong or rhombic, 5-30 mm long, cuneate at base [Note: https://plants.ces.ncsu.edu/plants/adiantum-capillus-veneris/: \"Segments are fan-shaped and .25 to .75 in. long\"]"
+
+[[trait]]
+name = "sorus_flap_length"
+unit = "m"
+min = 0.001
+max = 0.003
+source = "https://sweetgum.nybg.org/science/world-flora/monographs-details/?irn=25555"
+quote = "indusia oblong to lunate, whitened, 1-3 mm long"

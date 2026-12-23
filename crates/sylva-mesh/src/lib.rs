@@ -17,6 +17,8 @@ pub mod light;
 pub mod raster;
 mod simplify;
 mod skin;
+mod rays;
+mod sky;
 pub mod surfaces;
 pub mod textures;
 mod twigs;
@@ -197,7 +199,8 @@ pub fn mesh_plant(
     }
     if opts.lods && !opts.draft {
         let t = std::time::Instant::now();
-        asset.lods = Some(lod::build_lod_set_with_recipe(&asset, Some(recipe)));
+        let sky = sky::measure(&mut asset);
+        asset.lods = Some(lod::build_lod_set(&asset, Some(recipe), &sky));
         asset.timings.lods = t.elapsed().as_secs_f32() * 1000.0;
     }
     if !opts.draft && asset.skeleton_mesh.triangle_count() >= 64 {
@@ -455,7 +458,7 @@ mod tests {
             );
         }
         let img = sylva_core::ImageBuf::new(2, 2);
-        let asset = GeneratedAsset {
+        let mut asset = GeneratedAsset {
             species_id: "lod_test".into(),
             display_name: "LOD Test".into(),
             seed: 1,
@@ -492,7 +495,8 @@ mod tests {
             debris_mesh: sylva_core::MeshData::default(),
             lods: None,
         };
-        let lods = lod::build_lod_set(&asset);
+        let sky = sky::measure(&mut asset);
+        let lods = lod::build_lod_set(&asset, None, &sky);
         assert_eq!(lods.levels.len(), 4);
         assert!(!lods.impostor_mesh.is_empty());
         assert!(lods.impostor_atlas.is_some());
@@ -593,7 +597,7 @@ mod tests {
             skel.indices.extend_from_slice(&[base, base + 1, base + 2]);
         }
         let img = sylva_core::ImageBuf::new(2, 2);
-        let asset = GeneratedAsset {
+        let mut asset = GeneratedAsset {
             species_id: "os_normal_test".into(),
             display_name: "OS Normal Test".into(),
             seed: 1,
@@ -625,7 +629,8 @@ mod tests {
             debris_mesh: sylva_core::MeshData::default(),
             lods: None,
         };
-        let lods = lod::build_lod_set(&asset);
+        let sky = sky::measure(&mut asset);
+        let lods = lod::build_lod_set(&asset, None, &sky);
         let nos = lods.impostor_normal_os.expect("impostor_normal_os baked");
         let mut min_z = 1.0f32;
         let mut full = 0;

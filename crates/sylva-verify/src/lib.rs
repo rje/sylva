@@ -3,6 +3,7 @@
 //! Limits come from `quality/gates.toml`. A gate without a check says so; it never passes by default.
 
 pub mod bvh;
+pub mod freeze;
 pub mod geometry;
 pub mod inputs;
 pub mod lods;

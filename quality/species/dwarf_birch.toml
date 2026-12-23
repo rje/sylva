@@ -1,0 +1,140 @@
+species = "Betula nana"
+genus = "Betula"
+name = "Dwarf birch"
+biome = "boreal"
+layer = "shrub"
+tree = false
+habitat = "Arctic and mountain tundra, bogs and moorland on peaty, wet or poor soil."
+spacing_m = [0.5, 1.5]
+
+[look]
+habit = "Low, much-branched shrub, usually knee to waist high at most and about as wide as tall, rounded in shelter; on exposed ground the limbs lie flat and only the young shoots rise. Old plants become open, tangled mats that root where branches touch the ground (layering), so a patch has no visible single trunk."
+branching = "Many thin, stiff, crooked stems from the base, spreading to ascending, branching densely at wide angles; long shoots carry alternate leaves, and older wood carries short knobby shoots each with a small tuft of leaves. Young twigs dark brown and densely downy, with few or no resin glands."
+bark = "Grey to dark reddish brown, smooth, never peeling or white; old stems stay only finger-thick."
+leaves = "Very small, round to kidney-shaped, often broader than long, with a blunt rounded tip and a straight or notched base on a stalk about 3 mm long. Margin scalloped with up to 10 blunt rounded teeth a side. Usually 3 pairs of side veins, sunk on the upper side. Stiff and thick, dark glossy green above, paler with a raised vein net below. Alternate on long shoots, clustered on short shoots."
+flowers_fruit = "Small catkins, never long hanging tails. Female catkins stand upright, reddish with styles in spring; male catkins are short, spreading to upright, brown in bud and pale yellow when shedding; fruiting catkins erect, roughly cylindrical, about 1 cm long and 4 mm wide, green turning brown, with three-lobed bracts and tiny narrow-winged nutlets."
+seasons = "Bare brown twigs from October to May; small new leaves and catkins in May and June; dark green in summer; September turns the whole shrub orange, red and yellow before leaf fall."
+recognise = ["Coin-like round leaves about 1 cm across with blunt scalloped teeth", "Only about 3 pairs of veins", "Low twiggy shrub with dark, non-peeling bark", "Small short catkins, the fruiting ones standing up from the twigs", "Orange to deep red autumn colour"]
+confused_with = "Betula glandulosa has resin warts on the twigs; small willows have leaves longer than wide without regular rounded teeth; silver birch has pointed triangular leaves and hanging catkins."
+
+[build]
+closest = "sagebrush"
+parts = ["stem", "leaf", "cone"]
+hard = "Round scalloped leaves only 1 cm wide in very large numbers on short shoots; a flat, layered, many-stemmed frame with no trunk. The erect catkins have no exact part (given as cone). No source gave stem diameter."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Betula_nana_kz07.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Betula_nana_kz07.jpg/1280px-Betula_nana_kz07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "858ea06c3ad711e9c535adb1e0b82d466e4ffa90649a4a04eb838faa8f13ea35"
+width = 1280
+height = 853
+note = "Garden plant in early spring: dozens of thin dark stems rise from the base as an airy, rounded broom wider than it is tall, the young leaves still tiny."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/418798101"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/771661391/large.jpg"
+license = "CC BY 4.0"
+author = "Мария Ткаченко"
+sha256 = "bf62efcb222b5b0d8335e76c9cccc3464b1c9dc72247ead4f76af666e335e00c"
+width = 474
+height = 1024
+note = "Wild tundra plant lying flat over lichen: limbs sprawl sideways and the short leafy shoots make a low open mat with no visible trunk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/6943670"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8874144/large.jpeg"
+license = "CC BY 4.0"
+author = "Sigitas Juzėnas"
+sha256 = "9c03547951c979b71e89fce131411f099509614d0356f7704cdc35aa369a2f6f"
+width = 768
+height = 1024
+note = "Bog plant with a few slender grey-brown stems, upright and leaning, set with small round leaves singly and in little clusters all along them."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Betula_nana_kz06.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Betula_nana_kz06.jpg/1280px-Betula_nana_kz06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "c1b1e4fef0590580f162d28b95fbfb8c2c9855d598fc377b6ad0aede43dfee98"
+width = 1280
+height = 914
+note = "One leaf close up: fan-shaped to round, broader toward the tip, blunt scalloped teeth, a fine sunken net of veins, short reddish stalk."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Betula_nana_kz09.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Betula_nana_kz09.jpg/1280px-Betula_nana_kz09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "c353bca24a98409d2a758ab799e9f8b45fa9add99e4ecd154e2660c065f39c61"
+width = 1280
+height = 1707
+note = "Spring twigs: straight dark downy shoots at narrow angles with erect reddish female catkins and shorter pale male catkins spreading sideways."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/175434406"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/304886037/large.jpeg"
+license = "CC BY 4.0"
+author = "Kian Hayles-Cotton"
+sha256 = "10b7e1c84c88ff405eb40af3f647031f69e775a2ca977c2d1c37bd8033f2624a"
+width = 1024
+height = 683
+note = "Summer shoots crowded with small round scalloped leaves and short upright egg-shaped fruiting catkins (pink flowers behind are heather)."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/40876532"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/64806289/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "jfgodeau"
+sha256 = "28d6aece49911b9aeaa12772888f52c63b1811272324dacb0331ed37825d69ed"
+width = 1024
+height = 768
+note = "Autumn on stony mountain ground: the flat plants turn orange to deep red against pale lichen, showing how low and patchy they grow."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://landscapeplants.oregonstate.edu/plants/betula-nana"
+quote = "Deciduous shrub, 2-4 ft (0.6-1.2 m) tall, similar width, rounded, branches prostrate to ascending. [Note: Trees and Shrubs Online says \"Shrub with spreading habit up to 1 m in height\"; wild tundra plants are often lower.]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://landscapeplants.oregonstate.edu/plants/betula-nana"
+quote = "Deciduous shrub, 2-4 ft (0.6-1.2 m) tall, similar width, rounded"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://landscapeplants.oregonstate.edu/plants/betula-nana"
+quote = "Leaves small, nearly circular, 5-15 mm long, coarse rounded teeth, glossy [Also Trees and Shrubs Online: \"often broader than long, 10–15 mm with usually 3 pairs of veins\"]"
+
+[[trait]]
+name = "male_catkin_length"
+unit = "m"
+min = 0.0035
+max = 0.0045
+source = "https://www.treesandshrubsonline.org/articles/betula/betula-nana/"
+quote = "Male catkins c. 4 × 2.25 mm with rounded brown scales [Note: range is about 4 mm]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.001
+max = 0.003
+source = "https://www.treesandshrubsonline.org/articles/betula/betula-nana/"
+quote = "Petiole to c. 3 mm. [Note: the page gives only the upper figure; 1 mm stands for short]"

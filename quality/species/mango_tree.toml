@@ -1,0 +1,161 @@
+species = "Mangifera indica"
+genus = "Mangifera"
+name = "Mango"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Cultivated throughout the tropics and warm subtropics in gardens, orchards and villages, on deep soils with a dry season."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "A very dense, dark, evergreen dome, broad and rounded or umbrella-shaped (some trees more upright and oval), on a short stout trunk; foliage is so thick the interior is black and grass thins beneath. Seedling trees in the open grow large and wide; grafted orchard trees stay low and rounded and branch from about 1 m."
+branching = "Short trunk dividing low into several heavy ascending then spreading limbs. Growth comes in flushes: each shoot tip carries a tight rosette of leaves, several buds (up to about 5) break together, giving a clumped, tufted outline of many rounded leaf masses."
+bark = "Young: smooth grey-brown. Grown: dark grey-brown, thick, with many fine longitudinal fissures. Old: darker, rough, scaly or furrowed."
+leaves = "Simple, long and narrow (lanceolate to oblong), leathery, pointed, entire but often wavy-edged, folded slightly up from a conspicuous pale yellow midrib, 12 to 30 pairs of side veins; dark glossy green above, paler below. Spirally set, crowded in rosettes at shoot tips and drooping like ribbons on petioles 2.5 to 10 cm. New flushes hang limp and are copper, pink or wine red, a few branches at a time."
+flowers_fruit = "Erect pyramidal panicles at the shoot ends, up to 40 to 60 cm, of thousands of tiny (5 to 8 mm) cream, yellow-green or pinkish flowers. Fruit a lop-sided egg or kidney-shaped drupe 6 to 25 cm, green to yellow with red blush, hanging singly or in bunches on long stalks."
+seasons = "Evergreen. Red leaf flushes appear irregularly several times a year; in the northern hemisphere panicles come winter to early spring and fruit ripens 3 to 4 months later."
+recognise = ["very dense dark rounded crown on a short thick trunk", "long narrow drooping leaves in rosettes at the shoot tips", "patches of limp copper-red new leaves among the dark old ones", "big upright pyramidal flower sprays over the crown", "lop-sided fruit dangling on long stalks"]
+confused_with = "Lychee and longan have compound leaves. Avocado has broader, shorter leaves and a looser crown. Polyalthia has a narrow column shape."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The drooping terminal rosettes and the mixed-colour flushes on separate branches; a simple leaf-cloud will read as generic broadleaf. Crown width spread between sources is large (10 m in Singapore parks to 30 to 38 m in very old trees)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:A_large_mango_tree_in_Kambalakonda_Wildlife_sanctuary.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/A_large_mango_tree_in_Kambalakonda_Wildlife_sanctuary.jpg/1280px-A_large_mango_tree_in_Kambalakonda_Wildlife_sanctuary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Adityamadhav83"
+sha256 = "afc74f317b67f75cf606397355ced6813c4768a296bdc30ea908ade1afc5facd"
+width = 1280
+height = 1672
+note = "Old open-grown tree: short, very stout reddish-brown trunk, a few big limbs, and a tall crown made of separate rounded dense clumps with sky between them."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:A_home_with_mango_trees_outer_Himalaya_AJT_Johnsingh_P1100604.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/A_home_with_mango_trees_outer_Himalaya_AJT_Johnsingh_P1100604.JPG/1280px-A_home_with_mango_trees_outer_Himalaya_AJT_Johnsingh_P1100604.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "A. J. T. Johnsingh, WWF-India and NCF"
+sha256 = "6cbbebbc0cedd3f673675e03dbceeb95c69f642ff64d37248a2fe776b7a8bcf3"
+width = 1280
+height = 960
+note = "Several mangos around a house: compact, very dense domed crowns, some turned bronze-brown by new leaf flush or old flower heads."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Bark_of_Mangifera_indica.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/c/c6/Bark_of_Mangifera_indica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "Public domain"
+author = "S. K. Gawali"
+sha256 = "47f3745c58c57c3dba5fd2f487fb8ae91129e294cd4aff43fe387cc0cae2ebcf"
+width = 640
+height = 480
+note = "Old trunk broken into many small thick blocky plates by deep narrow cracks, grey-brown and pale on top."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Anse_Dufour_(Les_Anses-d%27Arlet,_Martinique)_-_04.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Anse_Dufour_%28Les_Anses-d%27Arlet%2C_Martinique%29_-_04.jpg/1280px-Anse_Dufour_%28Les_Anses-d%27Arlet%2C_Martinique%29_-_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Thérèse Gaigé"
+sha256 = "8f950c336f95d688ac38b704706fc6c1d70dea905f8f3730ea00448c3a40ccab"
+width = 1280
+height = 960
+note = "Long narrow glossy leaves with a strong pale midrib hanging in tufts, with three lop-sided green fruit on long stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/341452440"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/621600912/large.jpg"
+license = "CC0"
+author = "余世文"
+sha256 = "45df78955a6f523fefe43232b929c63fe9f5dfdcbdc3a5d682b242f85c4ea704"
+width = 768
+height = 1024
+note = "Upright branched panicle, pinkish stalks with many tiny cream flowers, above a rosette of drooping dark leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/331796879"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/601990910/large.jpg"
+license = "CC BY 4.0"
+author = "Aadi Kulkarni"
+sha256 = "b520e0f1c8257cd9da1a7b4c7bd1217f90250d68c31703fa596089900fc0a5ee"
+width = 576
+height = 1024
+note = "Crown in full flower: yellowish panicles stick out all over the dark foliage."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 30.0
+source = "https://hort.purdue.edu/newcrop/morton/mango_ars.html"
+quote = "\"The mango tree is erect, 30 to 100 ft (roughly 10-30 m) high\". PROSEA gives 10-45 m."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 10.0
+max = 30.0
+source = "https://hort.purdue.edu/newcrop/morton/mango_ars.html"
+quote = "\"with a broad, rounded canopy which may, with age, attain 100 to 125 ft (30-38 m) in width, or a more upright, oval, relatively slender crown\". Min 10 m from https://www.nparks.gov.sg/florafaunaweb/flora/3/0/3013: \"Maximum Plant Spread / Crown Width 10 m\"."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://plantuse.plantnet.org/en/Mangifera_indica_(PROSEA)"
+quote = "\"10-45 m tall, 60-120 cm trunk diameter\""
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.32
+source = "https://hort.purdue.edu/newcrop/morton/mango_ars.html"
+quote = "\"Full-grown leaves may be 4 to 12.5 in (10-32 cm) long and 3/4 to 2 1/8 in (2-5.4 cm) wide.\" PROSEA gives 8-40 cm."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.054
+source = "https://hort.purdue.edu/newcrop/morton/mango_ars.html"
+quote = "\"3/4 to 2 1/8 in (2-5.4 cm) wide\" (PROSEA: 2-10 cm)"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 12
+max = 30
+source = "https://plantuse.plantnet.org/en/Mangifera_indica_(PROSEA)"
+quote = "\"nerves 12-30 pairs, elevated on both surfaces\""
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.025
+max = 0.1
+source = "https://hort.purdue.edu/newcrop/morton/mango_ars.html"
+quote = "\"slender petioles 1 to 4 in (2.5-10 cm) long\""
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.06
+max = 0.4
+source = "https://hort.purdue.edu/newcrop/morton/mango_ars.html"
+quote = "\"erect, pyramidal, branched clusters 2 1/2 to 15 1/2 in (6-40 cm) high\""
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.063
+max = 0.25
+source = "https://hort.purdue.edu/newcrop/morton/mango_ars.html"
+quote = "\"They range from 2 1/2 to 10 in (6.25-25 cm) in length\""

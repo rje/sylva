@@ -1,0 +1,153 @@
+species = "Pinus pinea"
+genus = "Pinus"
+name = "Stone pine"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Mediterranean coastal dunes, sandy plains and low hills in full sun with dry summers; pure open stands or parkland, and widely planted along roads and in gardens."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "The umbrella pine. A young tree is a dense round bush, foliage to the ground; in middle age it sheds the lower limbs and stands as a clear trunk carrying a domed umbrella; old trees have a very broad, low, flat-topped crown, often wider than it is deep, on a thick, often short and slightly leaning or sinuous trunk. In a stand the trunks are taller and barer and the crowns smaller, meeting as a level canopy. Never conical after the first couple of years."
+branching = "The trunk divides fairly low or high into several heavy limbs that rise at 30 to 60 degrees from horizontal and fan out; they branch again and again, and every tip sweeps up to near vertical, so all the foliage sits in a shell of tufts on top and round the edge. The underside of the crown is an open, visible framework of bare limbs, with little foliage inside. Shoots are moderately stout, yellow-buff and rough with old scale-leaf bases."
+bark = "Young: grey-brown, finely cracked and scaly. Grown and old: thick, in long vertical plates separated by deep dark fissures; plates flat, orange-brown to red-brown, flaking in thin layers, with grey to blackish edges and weathered surfaces. Upper limbs are more orange and scaly."
+leaves = "Needles in pairs (2 per bundle) in a 1 to 1.5 cm grey-brown sheath, 10 to 18 cm long (rarely longer), about 1.5 mm thick, flexible, slightly twisted, finely toothed edges, mid to fairly bright green. Kept 2 to 4 years, clustered toward the ends of the shoots as loose round brushes. Trees under about 5 to 10 years, and regrowth after injury, have single, flat, blue-grey juvenile needles 2 to 4 cm long."
+flowers_fruit = "Spring: small orange-yellow pollen cones crowded at the base of new shoots. Seed cones broad egg-shaped to nearly round, 8 to 15 cm long and 5 to 11 cm wide, heavy, on short stout stalks, glossy brown, each scale with a large rounded raised boss; green in the first two years, ripe in the third, then open and drop. Seeds large (about 2 cm) with a tiny wing."
+seasons = "Evergreen. April to June new pale shoots (candles) stand upright on the tips and pollen is shed; summer to winter dark to mid green; some 3 to 4 year old needles turn yellow-brown and fall in late summer and autumn, carpeting the ground. Cones ripen about three years after pollination."
+recognise = ["Broad flat-domed umbrella crown on a bare trunk", "Heavy limbs spreading up and out with all foliage in a shell on top", "Orange-brown bark in long plates with deep dark furrows", "Long paired needles in dense tufts", "Large heavy, almost round glossy brown cones"]
+confused_with = "Scots pine (also orange bark, but short 3 to 7 cm blue-grey needles, small pointed cones and a taller irregular crown); maritime pine (longer, much thicker needles, long narrow cones, taller narrow crown); Aleppo pine (thin needles, grey bark, small cones, open irregular crown)."
+
+[build]
+closest = "scots_pine"
+parts = ["trunk", "needle", "cone"]
+hard = "The crown is the whole identity: a wide, shallow dome with foliage only on the outer upper shell and a clear dark underside of spreading limbs. A conifer with a central leader and whorls, as in the Scots pine recipe, will look wrong: the leader is lost early and many near-equal limbs fork outward with upturned tips. Impostors must keep the flat top and the visible limbs from below. Needle tufts are long and loose (10 to 18 cm) so the edge is soft and lumpy. No published crown width for wild mature trees was found; the figure given is for planted trees."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/103003239"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/172300994/large.jpg"
+license = "CC BY 4.0"
+author = "Falk Viczian Solarboot-Projekte gGmbH"
+sha256 = "446d8a3b5bac5f979bc7284e13c558b9db56ab77b882b74ec7c03e528d02436b"
+width = 1024
+height = 576
+note = "Two wild trees on a scrubby slope: flat-domed crowns of dense bright green tufts on top, a dark open skeleton of spreading limbs beneath, short straight trunks; the larger one has separate side pads and one dead orange branch."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/338034428"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/614643056/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "ed19839b8b0387d78e8bd4254aa6c95414be3c6536a542bf0a16917d027ab09b"
+width = 1024
+height = 768
+note = "Roadside pair: very broad flat umbrellas, wider than deep, on short leaning forked trunks, with smooth continuous upper outlines."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/338210891"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/615002796/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "270a4e0202317e6237de521c55f45ebe8fcfcd3729e4c12988c0d3bdd7b8fc3d"
+width = 1024
+height = 768
+note = "The near tree's trunk forks low into several heavy curving limbs that rise steeply and fan out, with all foliage high above; the far tree shows the dome outline."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Bark_details,_Pinus_pinea.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Bark_details%2C_Pinus_pinea.jpg/1280px-Bark_details%2C_Pinus_pinea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Zeynel Cebeci"
+sha256 = "2cbffbdd0ed38dda2084affc56f49cdbabacd0ec4d05c6b579c2a83c821a9666"
+width = 1280
+height = 1100
+note = "Close up: long vertical plates, flat and smooth orange-red where freshly flaked, grey on weathered faces, split by deep dark brown furrows."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_pinea_bark_21730_Almonte,_Provinz_Huelva,_Spanien_(07).jpeg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Pinus_pinea_bark_21730_Almonte%2C_Provinz_Huelva%2C_Spanien_%2807%29.jpeg/1280px-Pinus_pinea_bark_21730_Almonte%2C_Provinz_Huelva%2C_Spanien_%2807%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Christoph Moning"
+sha256 = "4e8cf30699e6920cdb30cbdcf5410c4cc354b774f8f5676e40f452943b36f9ca"
+width = 1280
+height = 1707
+note = "Forked trunk from the ground: small to long orange and grey plates all the way up both stems, finer higher up, with a rough darker swelling in the crotch."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_pinea_needles_Sir_Harold_Hillier_Gardens,_UK(02).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Pinus_pinea_needles_Sir_Harold_Hillier_Gardens%2C_UK%2802%29.jpg/1280px-Pinus_pinea_needles_Sir_Harold_Hillier_Gardens%2C_UK%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Jan De Langhe"
+sha256 = "edaafa86f85d74ce5100cc720d8968926b3225042a6e5d58e2231565a4628763"
+width = 1280
+height = 943
+note = "A cut shoot on white with a scale bar: very long, slender, slightly curving dark green needles in pairs from short sheaths along a rough orange-buff twig with a small brown bud near the tip."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 25.0
+source = "https://www.conifers.org/pi/Pinus_pinea.php"
+quote = "A tree 12-25(35) m tall, trunk often short and commonly slightly sinuous."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/pinus-pinea/"
+quote = "Width: 20 ft. 0 in. - 40 ft. 0 in. (converted from feet; planted trees 40 to 60 ft tall) [Also https://www.treesandshrubsonline.org/articles/pinus/pinus-pinea/: \"a broad spreading head of branches more in diameter than it is high\"] [Also https://en.wikipedia.org/wiki/Stone_pine: \"in maturity, a broad and flat crown over 8 m (26 ft) in width\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 0.7
+source = "https://ariasmontano.uhu.es/bitstreams/5379b9db-3214-49de-92dd-0e5d811de1e3/download"
+quote = "Between sites, the mean diameter at breast height varies between 25 cm and 70 cm, the mean tree height varies between 10 m and 20 m (stands near Huelva, SW Spain; converted from cm)"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.1
+max = 0.18
+source = "https://www.conifers.org/pi/Pinus_pinea.php"
+quote = "Adult leaves mid-green, retained for 2-4 years, with a persistent 1-1.5 cm sheath, in fascicles of two, 10-18(28) cm long, about 1.5 mm thick"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.08
+max = 0.12
+source = "https://www.conifers.org/pi/Pinus_pinea.php"
+quote = "Cones on short stout stalks, symmetrical, broad ovoid to globose, 8-12(15) cm long, 5-11(12) cm broad when closed."
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.05
+max = 0.11
+source = "https://www.conifers.org/pi/Pinus_pinea.php"
+quote = "8-12(15) cm long, 5-11(12) cm broad when closed."
+
+[[trait]]
+name = "needle_sheath_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://www.conifers.org/pi/Pinus_pinea.php"
+quote = "with a persistent 1-1.5 cm sheath, in fascicles of two"
+
+[[trait]]
+name = "branch_angle_above_horizontal"
+unit = "deg"
+min = 30
+max = 60
+source = "https://www.conifers.org/pi/Pinus_pinea.php"
+quote = "with long branches rising at 30°-60° above horizontal; branch tips upswept to vertical."
