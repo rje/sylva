@@ -24,6 +24,11 @@ degenerate_max = 0
 non_manifold_max = 0
 open_edges_max = 0
 floating_max = 0
+# Branches whose foot shows behind the branch it grows from.
+exposed_feet_max = 0
+# Saplings are part of the product too: shares of full age, and seeds checked at each.
+young_ages = [0.05, 0.15, 0.4]
+young_seeds = 4
 # How the defects are measured. Changing these changes the check.
 contact_gap_m = 0.001
 min_triangle_aspect = 0.0001

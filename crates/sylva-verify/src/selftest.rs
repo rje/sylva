@@ -114,6 +114,26 @@ fn bury(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
     add(&mut a.skeleton_mesh, &tetra(at, 0.02), &TETRA);
 }
 
+/// A branch whose foot reaches right through the one it grows from.
+fn foot(a: &mut GeneratedAsset, bad: bool, lim: GeometryLimits) {
+    const BOX: [[u32; 3]; 12] = [
+        [0, 1, 3], [0, 3, 2], [4, 5, 7], [4, 7, 6], [0, 1, 5], [0, 5, 4], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 3, 7], [1, 7, 5],
+    ];
+    let corners = |lo: Vec3, hi: Vec3| -> Vec<Vec3> {
+        (0..8).map(|k| Vec3::new(if k & 1 == 0 { lo.x } else { hi.x }, if k & 2 == 0 { lo.y } else { hi.y }, if k & 4 == 0 { lo.z } else { hi.z })).collect()
+    };
+    let (base, r) = (Vec3::new(50.0, 0.0, 0.0), 0.1);
+    let past = r + lim.contact_gap_m * if bad { 1.2 } else { 0.8 };
+    add(&mut a.skeleton_mesh, &corners(base - Vec3::new(r, 0.0, r), base + Vec3::new(r, 2.0, r)), &BOX);
+    add(&mut a.skeleton_mesh, &corners(base + Vec3::new(-past, 0.96, -0.04), base + Vec3::new(1.0, 1.04, 0.04)), &BOX);
+    let mut push = |parent, points: [Vec3; 2], r| {
+        let up = [Vec3::Z; 2];
+        a.graph.branches.push_branch(sylva_core::LineageId(0), parent, 0.5, 0, sylva_core::BranchRole::Branch, 1.0, 1.0, 1.0, &points, &[r; 2], &up)
+    };
+    let limb = push(None, [base, base + Vec3::Y * 2.0], r);
+    push(Some(limb), [base + Vec3::Y, base + Vec3::new(1.0, 1.0, 0.0)], 0.04);
+}
+
 /// One face of a closed shape turned inside out, normals and all.
 fn turn_face(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
     let p = tetra(Vec3::new(50.0, 0.0, 0.0), 0.1);
@@ -122,7 +142,7 @@ fn turn_face(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
     add(&mut a.skeleton_mesh, &[x, y, z], &[[0, 1, 2]]);
 }
 
-const CASES: [(&str, Damage, Count); 8] = [
+const CASES: [(&str, Damage, Count); 9] = [
     ("normals turned away from the face", turn_normals, |r| r.inverted),
     ("face turned inside out with its normals", turn_face, |r| r.inverted),
     ("triangle squashed flat", squash_triangle, |r| r.degenerate),
@@ -131,6 +151,7 @@ const CASES: [(&str, Damage, Count); 8] = [
     ("part lifted off the ground", lift_off_ground, |r| r.floating),
     ("part beside a shape instead of buried in it", bury, |r| r.floating),
     ("part lifted off its neighbour", lift_off_part, |r| r.floating),
+    ("foot of a branch sticking out behind its parent", foot, |r| r.exposed_feet),
 ];
 
 /// Renders a plant and changes the picture by known amounts. Returns what was judged wrongly.

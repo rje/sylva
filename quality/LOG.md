@@ -236,3 +236,14 @@ so bark and leaves come from public-domain scans instead; growth and shape stay 
   saguaro's four, one of the fern's two. Left: spruce needles and shoots (too thin, too flat), oak lobes with corners, thin caps
   on the fly agaric, smooth saguaro skin with too few spines, a cut in the cork along the saguaro's grooves.
 - Seen by us, not by them: near levels of the grass drop the stems and leave the seed heads in the air.
+
+**Joints and young spruces, after the third review.**
+- New check first: the foot of a branch must be hidden in the bark it grows from, and exemplars are also checked young (gate 4,
+  see `CHECK_CHANGES.md`). It found 358 feet on one oak, up to 158 mm. Two causes: a foot swelled over a tenth of the branch's length
+  instead of a few times its width, and feet were seated in the parent as planned, not as drawn. Branches are now built parents first
+  and each foot is fitted, ring by ring, into the parent's finished bark. 0 of 72 oaks and spruces faulty.
+- Spruce: young trees are slender with thin boughs and an uneven leading shoot in place of a tuft on a pole; shaded needles are of even
+  width and blunt. Gate 4 clean, gate 5 100 of 100.
+- Gate 1 passes (216 of 216), gate 5 passes on the six (98 to 100 of 100), clippy clean, 39 tests pass.
+- Worse: birch and willow, which are not due yet, fail the new check (171 and 605 feet), so 16 of 34 species are clean instead of 18.
+  Spruce draws about 103M triangles in full (was 90M).

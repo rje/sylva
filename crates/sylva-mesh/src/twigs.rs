@@ -144,15 +144,17 @@ pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, dra
         TwigKind::Tip => {
             let axis = t.path(Vec3::ZERO, Vec3::Y, len * 0.8, 7, 0.015, 0.0);
             shoot(&mut t, &axis, 0.0075, 0.0);
-            for ring in 0..3 {
-                let u = 0.06 + 0.27 * ring as f32;
-                for k in 0..5 {
-                    let a = k as f32 / 5.0 * TAU + ring as f32 * 0.6 + t.rng.range(-0.2, 0.2);
-                    let out = Vec3::new(a.cos(), 0.0, a.sin());
-                    let l = len * (0.52 - 0.14 * ring as f32) * t.rng.range(0.8, 1.15);
-                    let p = t.path(sample_poly(&axis, u), out * 0.9 + Vec3::Y * 0.75, l, 5, 0.03, 0.0);
-                    shoot(&mut t, &p, 0.0026, 0.0);
-                }
+            // Last year's whorl at its foot, no two shoots alike, and a few weak ones scattered up the leader.
+            let (whorl, weak) = (t.rng.range_u32(4, 6), t.rng.range_u32(3, 6));
+            let spin = t.rng.range(0.0, TAU);
+            for k in 0..whorl + weak {
+                let ring = k < whorl;
+                let a = if ring { spin + k as f32 / whorl as f32 * TAU + t.rng.range(-0.35, 0.35) } else { t.rng.range(0.0, TAU) };
+                let u = if ring { t.rng.range(0.01, 0.07) } else { t.rng.range(0.12, 0.62) };
+                let l = len * if ring { t.rng.range(0.26, 0.56) } else { t.rng.range(0.07, 0.20) };
+                let d = Vec3::new(a.cos(), t.rng.range(0.55, 1.15), a.sin());
+                let p = t.path(sample_poly(&axis, u), d, l, 5, 0.05, 0.0);
+                shoot(&mut t, &p, 0.0026, 0.0);
             }
         }
         TwigKind::Fruiting => {
@@ -199,7 +201,7 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
     // In the shade inside the crown a needle is a sliver; out in the light it has its true shape.
     let whole = t.lush > 0.92 && !t.draft;
     // Slivers in the shade are widened a little to stand for their neighbours.
-    let n = if whole { n } else { n * 3 / 5 };
+    let n = if whole { n } else { n / 2 };
     for i in 0..n {
         let u = bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / n as f32;
         let (at, tan) = (sample_poly(pts, u), tangent(pts, u));
@@ -216,7 +218,7 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         let d = (tan * (0.85 + 0.9 * end + 0.25 * a.sin().max(0.0)) + ring * 0.80 + up * 0.12 + t.rng.unit_vec3() * 0.14).normalize_or(tan);
         let l = f.leaf_length * t.rng.range(0.78, 1.15) * (1.0 - 0.25 * end);
         let side = d.cross(ring).normalize_or(flat);
-        needle(&mut t.out.foliage, at, d * l, side * (f.leaf_width * if whole { 0.5 } else { 0.62 }), up, c, 0.55 + 0.45 * u, whole);
+        needle(&mut t.out.foliage, at, d * l, side * (f.leaf_width * if whole { 0.5 } else { 0.75 }), up, c, 0.55 + 0.45 * u, whole);
     }
 }
 
@@ -248,10 +250,11 @@ fn needle(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wi
         push(at + d, n, Vec2::new(0.5, 1.0), 1.45);
         m.indices.extend([b, b + 2, b + 3, b, b + 3, b + 1, b + 1, b + 3, b + 4]);
     } else {
-        push(at - side, n, Vec2::new(0.32, 0.0), 0.78);
-        push(at + side, n, Vec2::new(0.68, 0.0), 0.78);
-        push(at + d, n, Vec2::new(0.5, 1.0), 1.08);
-        m.indices.extend([b, b + 1, b + 2]);
+        push(at - side * 0.8, n, Vec2::new(0.32, 0.0), 0.78);
+        push(at + side * 0.8, n, Vec2::new(0.68, 0.0), 0.78);
+        push(at + d * 0.97 + side * 0.65, n, Vec2::new(0.62, 1.0), 1.10);
+        push(at + d - side * 0.45, n, Vec2::new(0.42, 1.0), 1.10);
+        m.indices.extend([b, b + 1, b + 2, b, b + 2, b + 3]);
     }
 }
 

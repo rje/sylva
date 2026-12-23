@@ -85,3 +85,9 @@ the same assets.
   was correctly refused, 7 of 100.
 - **Gate 5, scanned grass blades:** the same again: blades get their own coordinates back before they are measured.
   Before (drawn) 95 or more of 100 inside; after (scanned) 100 of 100.
+- **Gate 4 stricter, 23 December 2026: feet of branches.** Wood of a branch that lies past the middle of the branch it grows from has to be
+  hidden in bark; before, only parts touching nothing were reported. Reviewers had seen this fault as collars and funnels on young
+  spruces and no check had. Each exemplar is now also checked at 5, 15 and 40% of full age, 4 seeds each. Old mesher (5d26c25) under
+  the new check: oak 33 of 36 plants faulty, 358 feet on the worst, up to 158 mm; spruce 5 of 36. New mesher: 0 of 36 on both. While it was
+  being written the check was narrowed three times, each time for bark that was no foot: a crooked branch growing back across
+  its parent further out, a neighbour touching the branch, and a limb that leaves sideways and swings round later. One planted case.

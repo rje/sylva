@@ -58,6 +58,10 @@ pub struct GeometryGate {
     pub non_manifold_max: usize,
     pub open_edges_max: usize,
     pub floating_max: usize,
+    pub exposed_feet_max: usize,
+    /// Younger plants checked besides the full-grown ones, as shares of full age, each on this many seeds.
+    pub young_ages: Vec<f32>,
+    pub young_seeds: u64,
     pub contact_gap_m: f32,
     pub min_triangle_aspect: f32,
 }
@@ -73,6 +77,7 @@ impl GeometryGate {
             && r.non_manifold <= self.non_manifold_max
             && r.open_edges <= self.open_edges_max
             && r.floating <= self.floating_max
+            && r.exposed_feet <= self.exposed_feet_max
     }
 }
 
@@ -208,14 +213,18 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
 fn check_geometry(req: &Request, due: &[SpeciesRecipe]) -> (Status, String, Vec<String>) {
     let lim = &req.limits.geometry;
     let is_due = |id: &str| due.iter().any(|d| d.id == id);
-    let look = |r: &SpeciesRecipe, k: u64| {
-        let asset = generate_as(r, r.default_seed + k * 7919, r.season, MeshOptions::hero_with_tex(128).without_lods());
+    let look = |r: &SpeciesRecipe, (k, age): (u64, f32)| {
+        let aged = SpeciesRecipe { age: r.age * age, ..r.clone() };
+        let asset = generate_as(&aged, r.default_seed + k * 7919, r.season, MeshOptions::hero_with_tex(128).without_lods());
         geometry::check(&asset, lim.measures())
     };
     // A few plants at a time: each check already uses every core.
     let mut rows = Vec::new();
     for r in req.recipes {
-        let seeds: Vec<u64> = (0..if is_due(&r.id) { lim.seeds } else { 1 }).collect();
+        let mut seeds: Vec<(u64, f32)> = (0..if is_due(&r.id) { lim.seeds } else { 1 }).map(|k| (k, 1.0)).collect();
+        if is_due(&r.id) {
+            seeds.extend(lim.young_ages.iter().flat_map(|&age| (0..lim.young_seeds).map(move |k| (k, age))));
+        }
         let mut all: Vec<GeometryReport> = Vec::new();
         seeds.chunks(4).for_each(|some| all.par_extend(some.par_iter().map(|&k| look(r, k))));
         let faulty = all.iter().filter(|g| !lim.accepts(g)).count();
@@ -223,19 +232,19 @@ fn check_geometry(req: &Request, due: &[SpeciesRecipe]) -> (Status, String, Vec<
         let first = all.iter().position(|g| !lim.accepts(g)).unwrap_or(0);
         let mut shown = all.swap_remove(first);
         if faulty > 0 && seeds.len() > 1 {
-            shown.notes.insert(0, format!("{faulty} of {} plants have defects, first seed {}", seeds.len(), r.default_seed + first as u64 * 7919));
+            shown.notes.insert(0, format!("{faulty} of {} plants have defects, first seed {} at {} of full age", seeds.len(), r.default_seed + seeds[first].0 * 7919, seeds[first].1));
         }
         rows.push((r.id.clone(), shown));
     }
     let clean = |only_due: bool| rows.iter().filter(|r| lim.accepts(&r.1) && (is_due(&r.0) || !only_due)).count();
     let mut details = vec![format!(
-        "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}",
-        "species", "tris", "inverted", "degenerate", "non-manifold", "open edges", "floating"
+        "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}{:>7}",
+        "species", "tris", "inverted", "degenerate", "non-manifold", "open edges", "floating", "feet"
     )];
     for (id, r) in &rows {
         details.push(format!(
-            "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}{}",
-            id, r.triangles, r.inverted, r.degenerate, r.non_manifold, r.open_edges, r.floating,
+            "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}{:>7}{}",
+            id, r.triangles, r.inverted, r.degenerate, r.non_manifold, r.open_edges, r.floating, r.exposed_feet,
             if lim.accepts(r) { "" } else if is_due(id) { "  <-" } else { "  not due" }
         ));
         details.extend(r.notes.iter().take(4).map(|n| format!("    {n}")));

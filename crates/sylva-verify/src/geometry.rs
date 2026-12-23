@@ -26,6 +26,8 @@ pub struct GeometryReport {
     pub open_edges: usize,
     /// Groups of connected triangles that reach neither the ground nor the rest of the plant.
     pub floating: usize,
+    /// Branches whose foot shows on the far side of the branch it grows from.
+    pub exposed_feet: usize,
     /// Where the floating parts are, worst first.
     pub notes: Vec<String>,
 }
@@ -133,6 +135,83 @@ fn find(parent: &mut [u32], mut i: u32) -> u32 {
         i = parent[i as usize];
     }
     i
+}
+
+/// The connected piece each triangle belongs to, named by one of its vertices.
+fn pieces(m: &MeshData) -> Vec<u32> {
+    let id = weld(&m.positions);
+    let mut parent: Vec<u32> = (0..m.positions.len() as u32).collect();
+    let tris = m.indices.as_chunks::<3>().0;
+    for t in tris {
+        let a = find(&mut parent, id[t[0] as usize]);
+        for k in 1..3 {
+            let b = find(&mut parent, id[t[k] as usize]);
+            parent[b as usize] = a;
+        }
+    }
+    tris.iter().map(|t| find(&mut parent, id[t[0] as usize])).collect()
+}
+
+/// Branches whose foot shows behind the branch it grows from, with how far it sticks out. A foot reaches into its parent to
+/// hold on; whatever of it lies past the parent's middle must be hidden in there.
+pub fn exposed_feet(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
+    let (b, bark) = (&asset.graph.branches, &asset.skeleton_mesh);
+    let all: Vec<Tri> = tris(bark).collect();
+    let (piece, bvh) = (pieces(bark), Bvh::new(&all));
+    let mut out: Vec<(Vec3, f32)> = (0..b.len())
+        .into_par_iter()
+        .filter_map(|i| {
+            let id = sylva_core::BranchId(i as u32);
+            let (parent, t) = (b.parent[i]?, b.parent_t[i]);
+            // A branch that carries on from the end of another has nothing behind it to hide in.
+            if b.severed.get(i).copied().unwrap_or(false) || t > 0.97 || b.role[i] == sylva_core::BranchRole::Root {
+                return None;
+            }
+            let (foot, axis, thick) = b.sample(parent, t);
+            // It leaves on the side where it first comes clear of its parent; further on it may swing round.
+            let flat = |p: Vec3| p - foot - axis * (p - foot).dot(axis);
+            let ahead = (1..=40).map(|k| b.sample(id, k as f32 / 40.0).0).find(|&p| flat(p).length() > thick)? - foot;
+            let ahead = (ahead - axis * ahead.dot(axis)).try_normalize()?;
+            // Which piece of bark is this branch? Neighbours may touch it, so several places along it have a say.
+            let near: Vec<u32> = [0.3, 0.45, 0.6, 0.75, 0.9].iter().filter_map(|&t| bvh.nearest(&all, b.sample(id, t).0)).map(|n| piece[n.0]).collect();
+            let votes = |g: u32| near.iter().filter(|&&n| n == g).count();
+            let own = *near.iter().max_by_key(|&&g| votes(g))?;
+            if votes(own) < 3 {
+                return None;
+            }
+            let reach = Vec3::splat(thick * 2.5);
+            // Further out a crooked branch may well grow back across its parent; only its first stretch is its foot.
+            let (pts, first) = (b.points(id), b.radii(id)[0]);
+            let is_foot = |p: Vec3| {
+                let (mut near, mut at, mut along) = (f32::MAX, 0.0, 0.0);
+                for w in pts.windows(2) {
+                    let (d, len) = (w[1] - w[0], w[0].distance(w[1]).max(1e-6));
+                    let u = ((p - w[0]).dot(d) / (len * len)).clamp(0.0, 1.0);
+                    let gap = p.distance_squared(w[0] + d * u);
+                    if gap < near {
+                        (near, at) = (gap, along + len * u);
+                    }
+                    along += len;
+                }
+                at < thick + first
+            };
+            let mut worst: Option<(Vec3, f32)> = None;
+            bvh.any(foot - reach, foot + reach, |k| {
+                if piece[k] == own {
+                    for p in all[k].into_iter().filter(|p| (*p - foot).dot(ahead) < 0.0 && (*p - foot).length() < reach.x && is_foot(*p)) {
+                        let gap = bvh.nearest_of(&all, p, |j| piece[j] != own).map_or(f32::MAX, |n| n.2);
+                        if gap > tol.max(worst.map_or(0.0, |w| w.1)) && !bvh.inside(&all, p, |j| piece[j] != own) {
+                            worst = Some((p, gap));
+                        }
+                    }
+                }
+                false
+            });
+            worst
+        })
+        .collect();
+    out.sort_by(|a, b| b.1.total_cmp(&a.1));
+    out
 }
 
 /// Groups of triangles that touch neither each other's group nor anything for which `anchored` holds.
@@ -274,6 +353,11 @@ pub fn check(asset: &GeneratedAsset, lim: GeometryLimits) -> GeometryReport {
     r.inverted += edges.reversed;
 
     let tol = lim.contact_gap_m;
+    let feet = exposed_feet(asset, tol);
+    r.exposed_feet = feet.len();
+    if let Some((p, d)) = feet.first() {
+        r.notes.push(format!("{} branch feet show, worst by {:.1} mm near ({:.2}, {:.2}, {:.2})", feet.len(), d * 1000.0, p.x, p.y, p.z));
+    }
     let organs = &asset.graph.organs;
     let mut note = |what: String, parts: &[(usize, Vec3)]| {
         r.floating += parts.len();
