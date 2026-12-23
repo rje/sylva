@@ -289,7 +289,7 @@ pads, spines about a third stouter. Gate 4 clean, gate 5 98 of 100. The pointed 
 the baker took one alpha sample where a GPU averages several along a slanted card (thin twigs then fall below the cutoff); large levels were measured at a capped size;
 crowns were matched from the side only; and at a cutoff of 0.45 a band of sizes shows two mips' twigs at once (1.7 times too many), which 0.5 cannot do.
 The baker now predicts what the renderer draws: winter oak 0.96 to 1.06 at every level.
-Full gate 6, bad of 85, before -> after (LOD0 1 2 3 impostor), 17 of 30 rows pass, was 14; no coverage fault is left:
+Full gate 6, bad of 85, before -> after (LOD0 1 2 3 impostor), 17 of 30 rows pass, was 14; no level's worst view is a coverage fault any more:
 - oak 0 2 5 8 0 -> 0 1 0 2 0; grass 0 0 0 0 0 -> same; fern 0 0 0 0 2 -> 0 0 0 0 1; fly agaric 0 0 0 0 1 -> 0 0 0 0 0
-- worse: spruce 3 4 0 15 9 -> 6 3 1 17 13; saguaro 12 15 31 45 36 -> 14 21 48 50 37 (its new skin and stouter spines; all brightness and colour)
+- worse: spruce 3 4 0 15 9 -> 6 3 1 17 13; saguaro 12 15 31 45 36 -> 14 21 48 50 37 (its skin and spines changed too; worst views are brightness and colour)
 - bake time: oak 9.8 -> 11.1 s, saguaro 3.2 -> 4.2 s
