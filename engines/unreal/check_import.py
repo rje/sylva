@@ -71,6 +71,12 @@ def camera(world, actors, view, doc, source, over=OVER):
         comp.set_editor_property("primitive_render_mode", unreal.SceneCapturePrimitiveRenderMode.PRM_USE_SHOW_ONLY_LIST)
         for actor in actors:
             comp.show_only_actor_components(actor)
+    else:
+        # One stray bright pixel would glow over the whole picture.
+        look = comp.get_editor_property("post_process_settings")
+        look.set_editor_property("override_bloom_intensity", True)
+        look.set_editor_property("bloom_intensity", 0.0)
+        comp.set_editor_property("post_process_settings", look)
     return comp
 
 

@@ -1,0 +1,172 @@
+species = "Ginkgo biloba"
+genus = "Ginkgo"
+name = "Ginkgo"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Native to China; planted as a street and park tree on a wide range of soils in full sun."
+spacing_m = [8.0, 15.0]
+
+[look]
+habit = "A deciduous tree, asymmetric and gaunt when young: a straight upright leader with a few stiff branches at about 45 degrees, giving a narrow pyramid with gaps. With age it widens into an ovoid or obovoid, often lopsided crown, and old trees often have several thick upright stems from a short fluted bole, with hanging outer branches."
+branching = "Alternate to irregular. Limbs leave the trunk at about 45 degrees and run long and straight with little side division. Two kinds of shoot: long shoots with leaves spaced alternately, and short knob-like spurs (up to 3 cm) lining the older wood, each bearing a rosette of 3 to 5 leaves. So the branches look like thick rods densely sleeved in leaves."
+bark = "Young: grey-brown, shallowly fissured. Old: thick, corky, grey to grey-brown with deep irregular, interlacing furrows and ridges, tan in the furrow bottoms."
+leaves = "Unmistakable fan: blade wider than long, wedge base, broad wavy or jagged outer edge, often with one deep central notch. No midrib; many fine parallel veins radiate from the stalk and fork in pairs. Leathery, smooth, matte fresh green, same on both sides, on a long thin stalk so leaves hang and flutter."
+flowers_fruit = "Male and female trees. Male: small catkin-like pollen cones in spring. Female: plum-like yellow-orange seeds about 2.5 cm on long stalks in autumn, foul-smelling when fallen; most planted trees are male."
+seasons = "Leafs out April; summer mid green; late October to November turns a uniform clear golden yellow and drops almost all at once, leaving a yellow carpet. Winter bare, showing stiff spur-studded branches."
+recognise = ["fan-shaped leaves with radiating forked veins", "leaves in little rosettes on short spurs along the branches", "uniform golden-yellow autumn colour", "stiff, sparsely divided limbs at about 45 degrees, irregular crown"]
+confused_with = "Nothing by the leaf. At a distance a young tree can pass for a pear or a larch in yellow; the fan leaves and spur-lined rods separate it."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "stem", "leaf", "fruit"]
+hard = "Short spurs carrying leaf rosettes directly on thick limbs: a twig system that only puts leaves at fine shoot ends will look wrong. Needs a fan leaf with a notch and radiating veins on a long stalk. Crown should be irregular, not symmetrical. The trunk diameter range comes from old notable trees."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2026._Ginkgo_biloba._Campus_Sur._Compostela._Galiza-3.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/2026._Ginkgo_biloba._Campus_Sur._Compostela._Galiza-3.jpg/1280px-2026._Ginkgo_biloba._Campus_Sur._Compostela._Galiza-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Luis Miguel Bugallo Sánchez"
+sha256 = "caf5bcf079366a08ece3a07643b15c7f1b384703efaa0060f09fb46cfef8d8b9"
+width = 1280
+height = 853
+note = "Autumn park tree: single trunk, tall irregular conical crown with a ragged outline of separate leafy rods sticking out."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Record_Street_ginkgo_MD1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Record_Street_ginkgo_MD1.jpg/1280px-Record_Street_ginkgo_MD1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Acroterion"
+sha256 = "c48790e6296fa89a63da80d3e74f521ee2bb8f14cd1e9a19cd6191b3a645b8e4"
+width = 1280
+height = 928
+note = "Old street tree in autumn: massive furrowed bole splitting at about 2 m into many steeply rising stems, long drooping outer shoots, fallen leaves carpeting the ground."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_in_Tournai_(DSCF8790).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Ginkgo_biloba_in_Tournai_%28DSCF8790%29.jpg/1280px-Ginkgo_biloba_in_Tournai_%28DSCF8790%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Trougnouf (Benoit Brummer)"
+sha256 = "55b45c5cd49d1f38a04a3aac2cf63bb91a743b569ac043ed34ed5939ff12656f"
+width = 1280
+height = 1924
+note = "Old tree in summer from below: crooked dark limbs, outer branches hanging in long curtains of small fan leaves, fluted burred bole."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:2021-03-04_11_02_43_Ginkgo_bark_along_Elderberry_Place_in_the_Franklin_Glen_section_of_Chantilly,_Fairfax_County,_Virginia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2021-03-04_11_02_43_Ginkgo_bark_along_Elderberry_Place_in_the_Franklin_Glen_section_of_Chantilly%2C_Fairfax_County%2C_Virginia.jpg/1280px-2021-03-04_11_02_43_Ginkgo_bark_along_Elderberry_Place_in_the_Franklin_Glen_section_of_Chantilly%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "eb3f8523d6e5cf891ff9351d02d9edd6d07ad0bd1a9fd391e1c0730fc8563ec4"
+width = 1280
+height = 1707
+note = "Old bark in sun: grey-brown corky ridges, irregular and interlacing, with paler tan furrows."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_-_Bark.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Ginkgo_biloba_-_Bark.JPG/1280px-Ginkgo_biloba_-_Bark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Svein Harkestad"
+sha256 = "308be5d8783ae3037bc2efa51b4a4ac6374aee66ce9ab76102384ae273db025a"
+width = 1280
+height = 1710
+note = "Twin stems: deep long furrows twisting up the trunk between rough dark grey ridges."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba.001_-_A_Coru%C3%B1a.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ginkgo_biloba.001_-_A_Coru%C3%B1a.jpg/1280px-Ginkgo_biloba.001_-_A_Coru%C3%B1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Fernando Losada Rodríguez"
+sha256 = "db580cf9d331db7efdef7223c16e0c4aa2d8e9b20789c12e5f4ed406fcf6d66f"
+width = 1280
+height = 960
+note = "One leaf close up: fan wider than long, deep central notch, scalloped outer edge, very many fine radiating veins and no midrib."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Ginkgo_biloba_leaf_detail.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Ginkgo_biloba_leaf_detail.jpg/1280px-Ginkgo_biloba_leaf_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "MONGO"
+sha256 = "f9ad46e33bd9cb91c6765f1016a085a0715af9c7a478fd18e2bfb34b231a15bb"
+width = 1280
+height = 960
+note = "Hanging shoot: rounded fans, mostly unnotched, each on a long thin stalk, several arising from one point on the grey twig."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.2
+max = 24.4
+source = "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/"
+quote = "Height: 50 ft. 0 in. - 80 ft. 0 in. (converted from feet; https://www-archiv.fdm.uni-hamburg.de/b-online/earle/gi/gi/index.htm gives \"Trees to 30 m\")"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/"
+quote = "Width: 30 ft. 0 in. - 40 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 1.2
+source = "https://www.treesandshrubsonline.org/articles/ginkgo/ginkgo-biloba/"
+quote = "specimens : Kew, pl. 1762, 82 × 13 3⁄4 ft at 1 ft and one of fastigiate form in Pagoda Vista, 69 × 4 1⁄4 ft (1984) [Note: height x girth of notable old British trees; girths of 4 1/4 to 12 1/4 ft (the latter at Claremont, 84 × 12 1⁄4 ft) converted to diameter. Not an average]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/"
+quote = "Leaves are 2 to 3 inches long, emerald green, fan-shaped (converted; https://www-archiv.fdm.uni-hamburg.de/b-online/earle/gi/gi/index.htm gives \"blades 2-9.5 × 2-12 cm, mostly 1.5 times wider than long\")"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.076
+source = "https://www.treesandshrubsonline.org/articles/ginkgo/ginkgo-biloba/"
+quote = "up to 3 in. deep, about 2 to 3 in. wide (converted from inches)"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.025
+max = 0.085
+source = "https://www-archiv.fdm.uni-hamburg.de/b-online/earle/gi/gi/index.htm"
+quote = "petioles channeled on adaxial surface, 2.5-8.5 cm."
+
+[[trait]]
+name = "leaves_per_spur"
+unit = "count"
+min = 3
+max = 5
+source = "https://plants.ces.ncsu.edu/plants/ginkgo-biloba/"
+quote = "simple leaf in clusters of three to five"
+
+[[trait]]
+name = "branch_angle"
+unit = "deg"
+min = 40
+max = 50
+source = "https://www-archiv.fdm.uni-hamburg.de/b-online/earle/gi/gi/index.htm"
+quote = "primary branches ascending at ca. 45° from trunk. (range is 45° given 5° either way)"
+
+[[trait]]
+name = "seed_length"
+unit = "m"
+min = 0.023
+max = 0.027
+source = "https://www-archiv.fdm.uni-hamburg.de/b-online/earle/gi/gi/index.htm"
+quote = "Seeds obovoid to ellipsoid, yellow to orange, 2.3-2.7 × 1.9-2.3 cm"

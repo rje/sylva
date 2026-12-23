@@ -1,0 +1,118 @@
+species = "Cantharellus cibarius"
+genus = "Cantharellus"
+name = "Golden chanterelle"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "On soil among moss and leaf litter under oak, beech, birch, pine and spruce, never on wood; summer and autumn."
+spacing_m = [0.5, 3.0]
+
+[look]
+habit = "Small groups of egg-yolk yellow trumpets, several stems close together or slightly joined at the base, at different sizes and heights, leaning away from each other, half sunk in moss and litter. Young ones are small buttons with inrolled edges; grown ones funnel-shaped with wavy, lobed, irregular rims."
+branching = "Each fruit body is one solid stem widening smoothly into the cap with no boundary; stems taper toward the base and are often curved."
+bark = "none"
+leaves = "No leaves. The underside carries thick blunt ridges like shallow gills, forked and cross-connected, straight near the stem, more wavy toward the rim, running well down the stem. They are folds of the flesh, not separate blades."
+flowers_fruit = "The whole mushroom is the fruit body: cap 3-8 cm (to 10 cm or more), sunken centre, smooth matt, light to deep egg yellow, sometimes with a pale bloom; stem the same colour or paler, whitish at the foot; flesh white."
+seasons = "Appears June-October after rain; absent the rest of the year."
+recognise = ["solid egg-yolk yellow colour", "funnel shape with a wavy, frilled rim", "forked blunt ridges running down the stem", "cap flowing into a thick tapering stem"]
+confused_with = "False chanterelle (Hygrophoropsis aurantiaca) is more orange with thin crowded true gills. Jack-o'-lantern (Omphalotus) grows in big tufts on wood with sharp gills."
+
+[build]
+closest = "chanterelle_cluster"
+parts = ["cap", "stem"]
+hard = "The photo marked 'leaf' shows the ridged underside, since a mushroom has no leaves. Ridges must be raised geometry or a strong normal map running down the stem; rim shape must differ on every cap. Soft waxy translucency. Mushrooms per cluster, ridge spacing and cluster width not sourced; 'height' is one forager site's average. Recipe sizes against sources: height 0.11 m is above 0.04-0.07 m; stem diameter 0.05 m (radius 0.025) is well above 0.005-0.015 m (another source allows 0.025 m)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Cantharellus_cibarius_59832221.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Cantharellus_cibarius_59832221.jpg/1280px-Cantharellus_cibarius_59832221.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "petra_cze"
+sha256 = "4975700037b8a0b8716065b262cadbaf7bc73edc8280d477f5377e6fb2ebfedb"
+width = 1280
+height = 1707
+note = "One grown fruit body half sunk in wet needle litter: lopsided cap with a wavy rim, small dip in the middle, ridges running down the short stem."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2007-07-14_Cantharellus_cibarius.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2007-07-14_Cantharellus_cibarius.jpg/1280px-2007-07-14_Cantharellus_cibarius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Andreas Kunze"
+sha256 = "9fba016b56d70e92fad7af54184ecfc1870833e51800e01de27194e6cc0f22b2"
+width = 1280
+height = 960
+note = "Three trumpets in haircap moss: sunken wavy cap, ridges running down into yellow stems."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Cantharellus_cibarius_149899797.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Cantharellus_cibarius_149899797.jpg/1280px-Cantharellus_cibarius_149899797.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "muukalainen"
+sha256 = "a266a8b9575a298eb9209e21cbb9f8e7f1a4f7a0fd3dfcca82a7560e269d847f"
+width = 1280
+height = 1707
+note = "Side by side: underside with fine forked ridges fanning from a slim pale stem, and a lobed cap from above. Ridged underside (mushrooms have no leaves)."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Cantharellus_cibarius_152635310.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Cantharellus_cibarius_152635310.jpg/1280px-Cantharellus_cibarius_152635310.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Michel Langeveld"
+sha256 = "b342069a2daf78cf2fc26ea58de3cf6a52e05dddf1a3e348d07ca67460d48757"
+width = 1280
+height = 1920
+note = "One picked: inrolled wavy rim, ridges fading into a thick whitish stem base."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Cantharellus_cibarius_149403743.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Cantharellus_cibarius_149403743.jpg/1280px-Cantharellus_cibarius_149403743.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "muukalainen"
+sha256 = "f27f525781f079648dc7fbda133bab034b345c686393c2f4e187c5ecc9f92c57"
+width = 1280
+height = 1707
+note = "Round young caps seen from above and below: ridges radiate evenly to an inrolled edge."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://www.wildfooduk.com/mushroom-guide/chanterelle-3/"
+quote = "Average Mushroom height (CM) 4-7"
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.03
+max = 0.08
+source = "https://www.wildfooduk.com/mushroom-guide/chanterelle-3/"
+quote = "\"Average Cap width (CM) 3-8\". First Nature gives up to 10 cm; Missouri Dept. of Conservation ½–6 inches."
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.03
+max = 0.08
+source = "https://www.wildfooduk.com/mushroom-guide/chanterelle-3/"
+quote = "\"3-8 cm long, 0.5-1.5 cm diameter. Solid, tapering towards the base.\" First Nature says often no more than 2 cm."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://www.wildfooduk.com/mushroom-guide/chanterelle-3/"
+quote = "\"3-8 cm long, 0.5-1.5 cm diameter.\" Missouri (https://mdc.mo.gov/discover-nature/field-guide/golden-chanterelle-girolle) gives ½–1 inch."
+
+[[trait]]
+name = "spore_length"
+unit = "m"
+min = 7e-06
+max = 1.1e-05
+source = "https://www.first-nature.com/fungi/cantharellus-cibarius.php"
+quote = "Ellipsoidal, smooth, 7-11 x 4-6µm (not needed for modelling)"

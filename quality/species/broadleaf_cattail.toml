@@ -24,14 +24,14 @@ hard = "Very long flat leaves that twist and fold; a velvety solid spike and its
 
 [[photo]]
 shows = "whole"
-page = "https://www.inaturalist.org/observations/168416470"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/291870434/large.jpg"
-license = "CC0"
-author = "Becky Dill"
-sha256 = "76a899e8beee33aa115da4347053b7124113be646bca0416ccf4e1351e00e846"
-width = 1024
-height = 768
-note = "A stand in lake water: tall narrow grey-green strap leaves, mostly upright with many bent or leaning at different angles, and dark brown cylindrical spikes held at about leaf height on straight stalks."
+page = "https://www.inaturalist.org/observations/372760791"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/681181477/large.jpg"
+license = "CC BY 4.0"
+author = "Jared Lincenberg"
+sha256 = "c0a7243790173799019185b71dcea2b8f6a5c29f34acb0295b939a2b442d596d"
+width = 768
+height = 1024
+note = "A stand at the edge of a pond: tall narrow grey-green strap leaves, upright or leaning, and many stalks each with a brown female cylinder and the tan male part directly above it."
 
 [[photo]]
 shows = "whole"

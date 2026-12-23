@@ -1,0 +1,172 @@
+species = "Zea mays"
+genus = "Zea"
+name = "maize"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Cultivated field and garden crop in full sun on fertile, well-drained soil, sown in blocks or rows for wind pollination."
+spacing_m = [0.3, 0.9]
+
+[look]
+habit = "A single unbranched, upright cane-like stem (now and then a few short side shoots at the base) carrying big strap leaves in two opposite ranks, so from one side it looks flat and fan-like and from another narrow. The largest leaves sit from the lower middle to the middle of the stem; a pale branched tassel tops it and one to three husked ears stand semi-erect in leaf axils about halfway up. In a field the plants form an even wall; lower leaves die and drop or hang brown as the stem thickens."
+branching = "No branches. Stem solid, round, light green, with slightly swollen ring-like nodes (about 8 to 21); each leaf sheath wraps the stem tightly and the blades alternate on two opposite sides. Short brace roots stand out from the lowest nodes above the soil."
+bark = "none"
+leaves = "Linear to linear-lanceolate strap, tapered to a fine point, clasping the stem at its base. Rises from the stem and then arches so the tip hangs; often floppy. Edge entire and often wavy (rippled up and down). Parallel veins with one broad whitish midrib, strongest toward the base. Medium green, smooth, rather shiny."
+flowers_fruit = "Tassel: one terminal panicle with a straight central spike and several ascending to arching side spikes, greenish yellow then straw. Ears: cylindrical, tapering, wrapped in overlapping pale green husks with a tuft of long fine silk from the tip (pale at first, browning). Ripe cob has 8 to 32 rows of packed kernels, usually yellow, also white, red or blue-purple."
+seasons = "Annual. Sown April-May; knee to head high June-July; tassel and silk mid to late summer; husks and leaves dry to straw August-October, standing dead until harvest."
+recognise = ["One thick jointed stem with broad arching strap leaves in two opposite ranks", "Branched tassel at the very top", "Husked ears with a tuft of silk in the leaf axils at mid height", "Wide white midrib on each wavy-edged leaf"]
+confused_with = "Sorghum, which carries its grain in a dense head at the top and has no husked side ears; giant reed or sugarcane, which grow in clumps of many stems with no ears or tassel of this form."
+
+[build]
+closest = "wheat_clump"
+parts = ["stem", "leaf", "flower", "fruit", "root"]
+hard = "Needs a single thick stem with sheathing two-ranked leaves, a wavy-edged long blade with a raised white midrib, a husk-wrapped ear with silk threads, and a tassel; a grass clump recipe gives none of these. Stalk diameter was not sourced (no open page with a figure was reached)."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/281732961"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/506123111/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "106109c975454163a7a5436da7fb6f4a7a7330b4f18e5506040ce5327a41f60f"
+width = 1024
+height = 768
+note = "Field plant close up: stout jointed stem, sheaths wrapping it, broad arching strap leaves with a white midrib, and a young husked ear in a leaf axil with a dark red silk tuft, about level with the middle leaves (the grey-blue leaves below are cabbage)."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/282061777"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/506732118/large.jpg"
+license = "CC BY 4.0"
+author = "Илья Руденко"
+sha256 = "8aacd330ec36931f8824b6d2b4809822a5db04146cbd1684389dfcefa4d5fb6c"
+width = 768
+height = 1024
+note = "A few plants at a grassy field edge seen whole: narrow upright outline, leaves arching out and drooping with wavy edges along the full height."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Starr-110731-8141-Zea_mays-habit_cv_JB_White_backlit_leaf-Hawea_Pl_Olinda-Maui_(22735175163).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Starr-110731-8141-Zea_mays-habit_cv_JB_White_backlit_leaf-Hawea_Pl_Olinda-Maui_%2822735175163%29.jpg/1280px-Starr-110731-8141-Zea_mays-habit_cv_JB_White_backlit_leaf-Hawea_Pl_Olinda-Maui_%2822735175163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Forest and Kim Starr"
+sha256 = "d648fd949212429e78c9eed97a2091a0a1d14d90b31ab9af3c7fcdbbc11cd562"
+width = 1280
+height = 1707
+note = "Backlit blade close up: many fine straight parallel veins running obliquely to the edge, evenly spaced, with paler lines."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Zea_mays_subsp._Mays._Locatie_De_Kruidhof.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Zea_mays_subsp._Mays._Locatie_De_Kruidhof.JPG/1280px-Zea_mays_subsp._Mays._Locatie_De_Kruidhof.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dominicus Johannes Bergsma"
+sha256 = "77043d464a588797d49f2aa14622f25144ef5b676695f604312ee08698e4029d"
+width = 1280
+height = 1707
+note = "Tassel against the sky: a long central spike with about a dozen spreading side spikes thickly set with spikelets."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Zea_mays_(2943636657).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Zea_mays_%282943636657%29.jpg/1280px-Zea_mays_%282943636657%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Alex Lomas"
+sha256 = "fb9447ac2ae877541d3b8c174f170f73b42692f40cb01a51422d980e4e30d8f7"
+width = 1280
+height = 1925
+note = "Tassels with thin open branches above stiff pointed upper leaves in a field."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/135832901"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/231734941/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman"
+sha256 = "fbd88f3134426accfabfc2c0529bd5563ed94a5ac8a7b4d85e040cbaa1a16714"
+width = 1024
+height = 686
+note = "Germinating kernel: first shoot sheathed in red-purple and a white root."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/9015725"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12157007/large.jpeg"
+license = "CC BY 4.0"
+author = "Carlos Domínguez-Rodríguez"
+sha256 = "5439fd00d3a845f25d8f35f7e2980e63d9317d61ebf4d3f115c561c256762701"
+width = 1024
+height = 576
+note = "Ripe cobs without husks: straight close rows of glossy kernels, deep purple and red forms."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.7
+max = 3.0
+source = "https://uses.plantnet-project.org/en/Zea_mays_(PROSEA)"
+quote = "Stem usually simple and 1.7-3 m tall, solid, with clearly defined (8-)14(-21) nodes and internodes. [Also the same page: \"A robust, monoecious, annual grass, 1-4 m tall.\"; NC State gives 5 ft to 8 ft; Illinois Wildflowers 4-16'. Used the stem figure.]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/zea-mays/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. [converted from feet]"
+
+[[trait]]
+name = "leaf_count"
+unit = "count"
+min = 8
+max = 21
+source = "https://uses.plantnet-project.org/en/Zea_mays_(PROSEA)"
+quote = "Leaves 8-21, borne alternately on either side of the stem at the nodes, with overlapping sheaths"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 1.5
+source = "https://uses.plantnet-project.org/en/Zea_mays_(PROSEA)"
+quote = "linearlanceolate blades, 30-150 cm × 5-15 cm, acuminate, with pronounced midrib [Illinois Wildflowers gives 10-40\" long]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Zea_mays_(PROSEA)"
+quote = "linearlanceolate blades, 30-150 cm × 5-15 cm, acuminate, with pronounced midrib"
+
+[[trait]]
+name = "tassel_length"
+unit = "m"
+min = 0.3
+max = 0.4
+source = "https://uses.plantnet-project.org/en/Zea_mays_(PROSEA)"
+quote = "Male inflorescence (\"tassel\") a terminal panicle, up to 40 cm long [min is Illinois Wildflowers: \"The staminate inflorescence is typically about 1' long\", https://www.illinoiswildflowers.info/grasses/plants/corn.html]"
+
+[[trait]]
+name = "ear_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://www.illinoiswildflowers.info/grasses/plants/corn.html"
+quote = "pistillate inflorescences are 6-12\" long [converted from inches; husked ear at flowering; PROSEA gives the mature ear as 8-42 cm]"
+
+[[trait]]
+name = "ear_diameter"
+unit = "m"
+min = 0.03
+max = 0.075
+source = "https://uses.plantnet-project.org/en/Zea_mays_(PROSEA)"
+quote = "Mature infructescence (\"ear\" or \"cob\") enclosed by husks, 8-42 cm × 3-7.5 cm."
+
+[[trait]]
+name = "ears_per_plant"
+unit = "count"
+min = 1
+max = 3
+source = "https://uses.plantnet-project.org/en/Zea_mays_(PROSEA)"
+quote = "Female inflorescence (\"ear\") a modified spike, usually 1-3 per plant"

@@ -1,0 +1,164 @@
+species = "Magnolia grandiflora"
+genus = "Magnolia"
+name = "Southern magnolia"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Moist, rich, acid soils in the woods of the southeastern United States; planted widely in warm temperate gardens and streets."
+spacing_m = [8.0, 15.0]
+
+[look]
+habit = "A broadleaf evergreen with a dense, broadly conical to ovoid crown. Open-grown trees keep branches nearly to the ground around a single straight trunk; street trees are limbed up. In forest the trunk is long and the crown smaller and open. Old trees round off at the top and develop fluted bases."
+branching = "A central leader with many fairly evenly spaced branches, lower ones level and upturned at the tips, upper ones ascending at 45 to 60 degrees. Twigs are stout, rusty-woolly, marked with ring scars, ending in a long pointed velvety bud; leaves gather toward the ends."
+bark = "Young: smooth grey with many small pale lenticels and lichen spots. Old: dark brown to grey, becoming rough with close scales or plates."
+leaves = "Very large, stiff, leathery, alternate, elliptic to obovate, edge entire and slightly rolled under, short pointed tip, wedge base. Upper side very glossy dark green with a strong pale yellow-green midrib and faint side veins; underside matte, pale green to rusty-brown felt. Both colours show in the crown."
+flowers_fruit = "Huge solitary creamy-white cup-shaped flowers with 6 to 12 thick petals, scattered on the outer shoots from May to June and sparsely through summer. Fruit an upright woolly brown cone-like cluster 7.5 to 13 cm long that opens in autumn to show bright red seeds on threads."
+seasons = "Evergreen. Late spring: flowers and new leaves, old leaves yellowing and dropping. Summer: a few flowers. September to October: cones with red seeds."
+recognise = ["very large stiff glossy evergreen leaves with rusty felt beneath", "huge creamy white cup flowers scattered in the crown", "woolly cone-like fruit with red seeds", "dense dark conical crown"]
+confused_with = "Cherry laurel and rubber fig (smaller or with no rusty felt, no huge flowers or cones); sweetbay magnolia (thinner, smaller leaves silvery beneath, small flowers)."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "Needs a two-sided leaf (mirror-gloss dark top, brown felt underside) on big, fairly few leaves, and very large single flowers. Leaf cards that average many small leaves will lose the scale. No branch angle or old-bark close-up was sourced; angles above are read from photos and the bark photo is a young trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/415440237"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/764981240/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "ecf1ffada61b7a9abb362e6d8c8263a4c5e7f150d53d247cbc25ae8724f855a6"
+width = 473
+height = 1024
+note = "Old open-grown tree: short stout bole, very dense dark tall ovoid-conical crown, lower branches sweeping low."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/71080892"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/115668402/large.jpeg"
+license = "CC BY 4.0"
+author = "Chelle Temple-King (chelegans)"
+sha256 = "06b4450d0f42a82a362f4e62d6c8a9b6b712ab2a108c8efa25632d8bf47cfcba"
+width = 768
+height = 1024
+note = "Young street tree: straight central trunk, limbs ascending at 30 to 60 degrees, leaves in tufts at shoot ends with gaps showing the frame."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/142472768"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/244262686/large.jpg"
+license = "CC0 1.0"
+author = "kjs88 (kjs88)"
+sha256 = "018961ba06c9a6420673862480553803086978ada97fb94660edcc9d82aee940"
+width = 768
+height = 1024
+note = "Young trunk: smooth grey-green with rows of tiny pale lenticels and round lichen patches."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/97299705"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/161792325/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "f97432e5e459a0f9416128d50b44f229f9c84d398513a17a87fc6e424ecc2722"
+width = 768
+height = 1024
+note = "Upper side: large elliptic leaf, very glossy dark green, strong yellow midrib, entire edge; rusty undersides behind."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/307901609"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/555437600/large.jpg"
+license = "CC BY 4.0"
+author = "Scott Allen Davis (milkweed_mapper)"
+sha256 = "68e03911dbdc4ddc51d4babdd3b4ec8fe98c68f85464c4c78b8c8fce71af912c"
+width = 771
+height = 1024
+note = "Shoot tip: stout brown twig with ring scars and a pointed rusty-velvet bud, broad glossy leaves on thick short stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/290696568"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/522966002/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "ed693acc4ea6531180b1df53c97467b7e37b7c73ec16c014f018d63a20bb6cc4"
+width = 768
+height = 1024
+note = "Flowering branch: one white cup-shaped flower and several upright buds among tufts of glossy leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/413823387"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/761695845/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "c222276813de0d3af2ed09f504757ddea7e5f1a0ce99e51602be4dfb62c21c31"
+width = 1024
+height = 768
+note = "Open fruit: a brown woolly cone of many curled follicles with red seeds, rusty leaf undersides around it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.0
+max = 24.0
+source = "https://dendro.cnre.vt.edu/dendrology/USDAFSSilvics/56.pdf"
+quote = "On good sites, southern magnolia trees (fig. 2) average 18 to 24 m (60 to 80 ft) tall and 61 to 91 cm (24 to 36 in) in d.b.h. in 80 to 120 years. [Note: line breaks and the scan's \"R\" for ft corrected]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.61
+max = 0.91
+source = "https://dendro.cnre.vt.edu/dendrology/USDAFSSilvics/56.pdf"
+quote = "average 18 to 24 m (60 to 80 ft) tall and 61 to 91 cm (24 to 36 in) in d.b.h. in 80 to 120 years. [Note: line breaks and the scan's \"R\" for ft corrected]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/magnolia-grandiflora/"
+quote = "Width: 30 ft. 0 in. - 50 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.13
+max = 0.2
+source = "https://www.treesandshrubsonline.org/articles/magnolia/magnolia-grandiflora/"
+quote = "Leaf blade narrowly to broadly elliptic or oblanceolate, (7.5–)13–20(–26) × (4.5–)6–10(–12.5) cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/magnolia/magnolia-grandiflora/"
+quote = "(7.5–)13–20(–26) × (4.5–)6–10(–12.5) cm, thick and leathery"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://www.treesandshrubsonline.org/articles/magnolia/magnolia-grandiflora/"
+quote = "Flowers in spring in the wild, strongly lemony-fragrant, 15–30(–45) cm across"
+
+[[trait]]
+name = "petals_per_flower"
+unit = "count"
+min = 6
+max = 12
+source = "https://plants.ces.ncsu.edu/plants/magnolia-grandiflora/"
+quote = "creamy white flowers (8 to 12 inches in diameter) that are usually composed of six to twelve petals."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.075
+max = 0.13
+source = "https://plants.ces.ncsu.edu/plants/magnolia-grandiflora/"
+quote = "spherical cone-like fruiting clusters that are an aggregate of follicles (to 3-5” long)"

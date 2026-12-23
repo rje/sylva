@@ -1,0 +1,126 @@
+species = "Cortaderia selloana"
+genus = "Cortaderia"
+name = "Pampas grass"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Damp open ground by rivers in Argentina, Brazil and Uruguay; dunes, bluffs and waste ground where naturalised; gardens."
+spacing_m = [2.0, 3.5]
+
+[look]
+habit = "A huge dense fountain of thin leaves from one tight tussock: leaves rise steeply, then arch and weep so the outline is a rounded mound about as wide as tall, hiding the base in a thatch of dead tan leaves. Above it stand many straight bare canes, each with one big pale plume, at or well above the leaf mound. Young plants are sparse upright tufts without plumes."
+branching = "No branches: hundreds of shoots packed at the base. Flower canes are stiff, smooth, straw-coloured when ripe, rising from the middle and slightly splayed at the edges."
+bark = "none"
+leaves = "Very long narrow blades, 1-2 m, about 1-2 cm wide, folded into a V along a midrib, edges and keel saw-toothed and sharp, tips fine, dry and curled. Grey to blue-green, the two sides differ slightly; many dead tan ones mixed in. A ring of hairs where blade meets sheath."
+flowers_fruit = "Plumes 0.3-1.2 m: dense, soft, upright oval to torpedo-shaped feathery panicles, silvery white to cream, sometimes pink or light violet when young; female plants fluffier."
+seasons = "Evergreen or partly so. Plumes late summer to autumn, staying ragged into mid winter; old leaves brown and accumulate."
+recognise = ["big soft cream plumes on tall straight canes", "dense weeping mound of thread-fine leaves", "sheer size, person-high or more", "dead tan leaf skirt at the base"]
+confused_with = "Cortaderia jubata has flatter, greener leaves without curled tips, plumes pinkish far above the mound; New Zealand toetoe (Austroderia) and Miscanthus have looser one-sided nodding heads."
+
+[build]
+closest = "pampas_grass"
+parts = ["stem", "leaf", "plume"]
+hard = "Plumes need soft, fuzzy, light-scattering volume; flat cards look wrong. Thousands of thin blades: heavy for triangles. Cane diameter and canes per clump not sourced. Sources disagree on leaf width: New Zealand flora 'to ... 2 cm' (used), Cal-IPC report 3-8 cm. Recipe sizes against sources: height 1.65 m is below 1.8-4 m; leaf length 0.65 m is below 1-2 m; leaf width 0.03 m is above the flora's 0.02 m (at Cal-IPC's lower bound); width 1.9 m is inside range."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Cortaderia_selloana,_Parque_Quinta_Normal.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Cortaderia_selloana%2C_Parque_Quinta_Normal.jpg/1280px-Cortaderia_selloana%2C_Parque_Quinta_Normal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Rjcastillo"
+sha256 = "a2b72eda4d46ffaab0a88cadae8e0c8939d4f89c0753ba168028fcd791478299"
+width = 1280
+height = 853
+note = "A grown clump: round weeping mound of fine leaves hanging to the ground all round, a crown of upright cream plumes just above it."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Cortaderia_selloana_plant6_(7367723572).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cortaderia_selloana_plant6_%287367723572%29.jpg/1280px-Cortaderia_selloana_plant6_%287367723572%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "e725288a1e655e89f77946f92f8cac6e36741d524af84ef3efdc4151448dfb47"
+width = 1280
+height = 851
+note = "Looser wild clump: thin arching grey-green leaves, straight bare canes holding torpedo-shaped plumes well above."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Cortaderia_selloana_leaf2_(7367724686).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Cortaderia_selloana_leaf2_%287367724686%29.jpg/1280px-Cortaderia_selloana_leaf2_%287367724686%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "d3442158adfca3f46975bbe4bc892fb1d0b4b710658a8aca225981eee2ec410f"
+width = 1280
+height = 1926
+note = "A blade in the hand: about a finger's width, grey-green, pale midrib fold, finely toothed edges."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Cortaderia_selloana_head4_(7182492587).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Cortaderia_selloana_head4_%287182492587%29.jpg/1280px-Cortaderia_selloana_head4_%287182492587%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "cf1b52b8fd74ee561b501e7a40888e3992edd7c601fa9599149646d9f092997c"
+width = 1280
+height = 1926
+note = "One ripe plume: a dense feathery spike with some branches fallen loose, on a smooth straw cane among stiff narrow leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Cortaderia_selloana_ligule1_(7100814091).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Cortaderia_selloana_ligule1_%287100814091%29.jpg/1280px-Cortaderia_selloana_ligule1_%287100814091%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "ea6a34b5409d9cd334f8ffd47363638acc7713cd5ede756b55ff5972486e894f"
+width = 1280
+height = 851
+note = "Blade base: line of hairs for a ligule, dark hairy patch above it, ribbed sheath."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 4.0
+source = "https://www.cal-ipc.org/resources/library/publications/ipcw/report35/"
+quote = "perennial grass six to thirteen feet tall (min 1.8 m); max rounded to 4 m. NC State gives a 6-10 ft mound; flora canes reach 6 m exceptionally."
+
+[[trait]]
+name = "mound_width"
+unit = "m"
+min = 1.8
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/cortaderia-selloana/"
+quote = "Large, dense, grassy mound, 6-10' x 6-10'."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://floraseries.landcareresearch.co.nz/taxa/d1cf41d7-7352-4c5a-b0f2-d3cea2aef24e"
+quote = "\"Leaf-blade to 2 m × 2 cm, erect, arching when older\" (max); min from \"weeping blades that can easily reach over a meter in length\", https://plants.ces.ncsu.edu/plants/cortaderia-selloana/"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0
+max = 0.02
+source = "https://floraseries.landcareresearch.co.nz/taxa/d1cf41d7-7352-4c5a-b0f2-d3cea2aef24e"
+quote = "Leaf-blade to 2 m × 2 cm, erect, arching when older (only an upper bound is published; min 0 stands for 'up to')"
+
+[[trait]]
+name = "plume_length"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://www.cal-ipc.org/resources/library/publications/ipcw/report35/"
+quote = "\"Inflorescence: dense panicle, 1-4 ft (3-13 dm) long\" (min); max from \"Inflorescence to 1 m, plumose\", https://floraseries.landcareresearch.co.nz/taxa/d1cf41d7-7352-4c5a-b0f2-d3cea2aef24e"
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.015
+max = 0.017
+source = "https://www.cal-ipc.org/resources/library/publications/ipcw/report35/"
+quote = "Spikelets: numerous, 0.6 in (15-17 mm) long"

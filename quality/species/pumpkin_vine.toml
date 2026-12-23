@@ -1,0 +1,153 @@
+species = "Cucurbita pepo"
+genus = "Cucurbita"
+name = "pumpkin vine"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Warm-season crop in full sun on rich, moist, well-drained soil; vines run over open ground."
+spacing_m = [0.9, 1.8]
+
+[look]
+habit = "Long coarse vines trailing flat over the ground, each carrying huge leaves held up on stiff hollow stalks, so the patch reads as a knee-high canopy of umbrellas with orange fruit lying underneath. Bush cultivars are a compact clump. Late in the season leaves mildew, yellow and collapse, baring the fruit and dry stems."
+branching = "Stems angular (5-sided), grooved, prickly-hairy, strongly branched, often rooting at nodes. One leaf per node, a branched coiling tendril set at about 90 degrees to it, and solitary flowers from the axils."
+bark = "none"
+leaves = "Very large, thin, broadly ovate to triangular, with 5 to 7 palmate lobes, deeply heart-shaped base, toothed edge, rough bristly surfaces, palmate veins, often white blotches; on long grooved hollow petioles; mid to dark green."
+flowers_fruit = "Large solitary trumpet-shaped yellow to orange flowers with five pointed erect to spreading lobes; male flowers on long stalks above the leaves, female on short stalks with a small swelling fruit beneath. Fruit a large hard-rinded ribbed globe or upright oval, orange when ripe (green first), with a hard, five-angled woody stalk."
+seasons = "Annual. Sown late spring; vines run and flower July-August; fruit colours September-October; frost kills the leaves, leaving fruit and dried vine."
+recognise = ["Huge lobed leaves on upright hollow stalks", "Ribbed orange fruit with a hard angular stalk lying on the soil", "Big yellow trumpet flowers", "Long trailing prickly stems with curling branched tendrils"]
+confused_with = "Winter squash (Cucurbita maxima), whose leaves are rounder and barely lobed and fruit stalk spongy and round; watermelon, with deeply cut leaves; cucumber, with small leaves and unbranched tendrils."
+
+[build]
+closest = "english_ivy"
+parts = ["stem", "leaf", "flower", "fruit", "tendril", "root"]
+hard = "A ground-running vine that lays stems on terrain with leaves standing on long petioles, coiled branched tendrils and heavy ribbed fruit resting on the soil. Stem diameter was not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Starr_080815-9759_Cucurbita_pepo.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Starr_080815-9759_Cucurbita_pepo.jpg/1280px-Starr_080815-9759_Cucurbita_pepo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0"
+author = "Forest & Kim Starr"
+sha256 = "57b6c0217b80b8cc49b6829d7d84258119baece4e562d5de0ed17edd76fc3365"
+width = 1280
+height = 960
+note = "Young acorn squash plant on bare soil: big heart-shaped lobed leaves held out on thick pale stalks round large yellow trumpet flowers."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:-2019-07-20_Climbing_feild_pumpkin_plant_(Cucurbita_pepo),_Trimingham.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/-2019-07-20_Climbing_feild_pumpkin_plant_%28Cucurbita_pepo%29%2C_Trimingham.JPG/1280px--2019-07-20_Climbing_feild_pumpkin_plant_%28Cucurbita_pepo%29%2C_Trimingham.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you"
+sha256 = "b55a26ef1ed83aa62fe9b7a34559053be07181f17b1f38055d751625584ab129"
+width = 1280
+height = 1707
+note = "Trained vine: thick angled stem, one leaf per node, coiling tendrils and a large flower."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Field_pumpkin_plant_leaf.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/6/60/Field_pumpkin_plant_leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "V.Thamaraiselvi"
+sha256 = "a6a3ce61595a681eedcc589a7cc687b7bb90cd1c987763cfd264a3a977e09183"
+width = 963
+height = 1280
+note = "One field pumpkin leaf: very large, shallowly lobed, deep notch at the stalk, palmate pale veins; lower leaves carry white blotches."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Cucurbita_pepo-feuille001.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/6/65/Cucurbita_pepo-feuille001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "The original uploader was Spedona at French Wikipedia."
+sha256 = "8607810c00ac97d737a0b2ae0378b9ced23da0bfbeeff14bb20ab9e5455dc1c2"
+width = 1024
+height = 740
+note = "Zucchini leaves (same species): deeply cut lobes with toothed edges and silver-white mottling, long grooved stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/289068724"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/519893227/large.jpg"
+license = "CC0"
+author = "no rights reserved"
+sha256 = "730c327b25377badd0cae88bbb66a5c28a46095f0a4ea351a3dd10217b8ab763"
+width = 768
+height = 1024
+note = "Ripe jack-o-lantern fruit: tall oval, many shallow vertical ribs, warty orange rind, hard dried stalk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/136220736"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232454405/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg"
+sha256 = "bd2c3d905b42fc5bf50564b87f4f9d3b1b3b7a07afb8d6ef4a04e5f65b6d1854"
+width = 768
+height = 1024
+note = "Autumn harvest of round orange fruit on a cart, with bare crop rows behind."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/cucurbita-pepo/"
+quote = "Height: 1 ft. 0 in. - 3 ft. 0 in. [converted from feet]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.6
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/cucurbita-pepo/"
+quote = "Width: 2 ft. 0 in. - 25 ft. 0 in. [converted from feet; bush to trailing kinds]"
+
+[[trait]]
+name = "leaf_diameter"
+unit = "m"
+min = 0.2
+max = 0.35
+source = "https://uses.plantnet-project.org/en/Cucurbita_pepo_(PROTA)"
+quote = "blade broadly ovate to triangular in outline, distinctly palmately 5–7-lobed, (10–)20–35 cm in diameter"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 5
+max = 7
+source = "https://uses.plantnet-project.org/en/Cucurbita_pepo_(PROTA)"
+quote = "blade broadly ovate to triangular in outline, distinctly palmately 5–7-lobed"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.09
+max = 0.24
+source = "https://uses.plantnet-project.org/en/Cucurbita_pepo_(PROTA)"
+quote = "petiole 9–24 cm long, grooved"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://climbers.lsa.umich.edu/cucurbita-pepo"
+quote = "The yellow corolla is campanulate, 5-parted (occasionally 6-parted) with erect to spreading petals that are apically acute, approximately 5-10 cm long"
+
+[[trait]]
+name = "tendril_branches"
+unit = "count"
+min = 3
+max = 4
+source = "https://uses.plantnet-project.org/en/Cucurbita_pepo_(PROTA)"
+quote = "climbing by lateral, 3–4-branched tendrils [University of Michigan gives 1-6-branched]"
+
+[[trait]]
+name = "fruit_height"
+unit = "m"
+min = 0.25
+max = 0.38
+source = "https://extension.umaine.edu/highmoor/resources-by-crop/pumpkin/2024-evaluations/"
+quote = "All varieties except Carrie averaged greater than 10 inches in height; only Hulk and Griffin averaged taller than 15 inches. [converted from inches; medium to large jack o'lantern cultivars]"

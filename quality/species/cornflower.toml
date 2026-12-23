@@ -1,0 +1,126 @@
+species = "Centaurea cyanus"
+genus = "Centaurea"
+name = "Cornflower"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Cereal fields, field edges, roadsides and sown meadows on well-drained soil in sun."
+spacing_m = [0.15, 0.4]
+
+[look]
+habit = "Slender upright grey-green annual, one stem from the base that branches repeatedly into an open, narrow, vase-shaped bush with a head at the tip of every branch; tends to flop without neighbours to lean on."
+branching = "Thin wiry ridged stems with cobwebby white hairs; alternate branches rise steeply at 20 to 40 degrees and branch again near the top."
+bark = "none"
+leaves = "Alternate, narrow lance to linear, pointed, stalkless, grey-green with matted white hairs, mostly untoothed; the lowest leaves sometimes have a few narrow lobes. Upper leaves very small and narrow."
+flowers_fruit = "Single heads 1.5 to 4 cm across: an outer ring of a few large, sterile, spreading, trumpet-shaped florets each cut into about 5 pointed lobes, around a tuft of smaller erect violet-blue florets with dark anthers; intense blue (also pink, purple or white in garden mixes). Under it an egg-shaped cup, longer than wide, of overlapping pale green bracts with toothed whitish to brown fringes. Seeds with short stiff brown bristles."
+seasons = "Germinates autumn or spring; flowers June to August, sometimes to autumn; then straw-coloured and dead."
+recognise = ["intense blue head with a ragged ring of separate trumpet-shaped outer florets", "egg-shaped cup of fringed scale bracts", "thin grey-woolly branching stems", "very narrow grey-green leaves"]
+confused_with = "Perennial cornflower (Centaurea montana): little-branched broad-leaved stems, larger spidery heads with black-fringed bracts. Chicory has flat blue strap florets sitting along the stem."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "flower"]
+hard = "The outer florets are separate deeply cut funnels with gaps between, not petals on a disc. Very thin stems and narrow leaves shimmer or disappear in LODs. Intense blue shifts to purple under warm light or bad tone mapping. Go Botany gives only a maximum for leaf width (up to 10 mm), so it is not a trait."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Centaurea_cyanus_kz16.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Centaurea_cyanus_kz16.jpg/1280px-Centaurea_cyanus_kz16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "f4e14a78fdb4eaf91cb3732fc20db1bad73aea3b8840eea3dd50a297df70ab1c"
+width = 1280
+height = 1707
+note = "Plants in a rye field: very thin grey-green stems branching repeatedly at narrow angles, narrow linear leaves, buds on long stalks above the crop, small blue heads scattered."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Cyanus_segetum_sl17.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/6/61/Cyanus_segetum_sl17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "615b067116af8071d80b76479a1a808c2dabdb6a77ce74095a1ee435863edb68"
+width = 1210
+height = 3020
+note = "Stem leaves close up with 10 mm scale (named Cyanus segetum, a synonym): linear, a few millimetres wide, parallel ridges under a web of long white hairs, base running into the stem."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Centaurea_cyanus_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Centaurea_cyanus_RF.jpg/1280px-Centaurea_cyanus_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "c22c677a149100669b47d86bff19abed071795f98562aad5914a478bd895d417"
+width = 1280
+height = 948
+note = "Head from above: eight separate funnel-shaped outer florets with pointed lobes and gaps between them, centre of purple florets with dark anther tubes."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Bayreuth_2012_-_Centaurea_cyanus_06.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Bayreuth_2012_-_Centaurea_cyanus_06.jpg/1280px-Bayreuth_2012_-_Centaurea_cyanus_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "El Grafo"
+sha256 = "fdd1ed0934197dd7b5067ae13416fddbd7ccb4116187dca8f2ccb2049b4dd749"
+width = 1280
+height = 1032
+note = "Head from the side: outer florets raised in a shallow cup over an egg-shaped involucre of green bracts with brown toothed fringes."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Detailaufnahme_Weizenfeld.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Detailaufnahme_Weizenfeld.jpg/1280px-Detailaufnahme_Weizenfeld.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Queryzo"
+sha256 = "e0aa8581c17aca741b7a9ba3cb66bcf0377850dfd3514ae19ad866f3261fb5ae"
+width = 1280
+height = 960
+note = "Late season in ripe wheat: open heads, small buds and straw-coloured spent heads on the same plants, leaves grey-green and narrow."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Centaurea_cyanus"
+quote = "an annual plant growing to 20–100 centimetres (8–39 in) tall [Also https://www.minnesotawildflowers.info/flower/cornflower: \"Plant height:8 to 40 inches\"]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/centaurea-cyanus/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.1
+source = "https://plants.ces.ncsu.edu/plants/centaurea-cyanus/"
+quote = "Leaves are alternate, 1 to 4 inches long, pointed at the tip (converted from inches)"
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.015
+max = 0.038
+source = "https://en.wikipedia.org/wiki/Centaurea_cyanus"
+quote = "arranged in flowerheads (capitula) of 1.5–3 cm diameter (min; max is NC State \"heads approximately 1.5 inches in diameter\", https://plants.ces.ncsu.edu/plants/centaurea-cyanus/)"
+
+[[trait]]
+name = "florets_per_head"
+unit = "count"
+min = 25
+max = 35
+source = "https://www.minnesotawildflowers.info/flower/cornflower"
+quote = "Each head has 25 to 35 florets, consisting of a series of large ray flowers around the outer edge and shorter disk flowers in the center."
+
+[[trait]]
+name = "involucre_height"
+unit = "m"
+min = 0.012
+max = 0.016
+source = "https://gobotany.nativeplanttrust.org/species/centaurea/cyanus/"
+quote = "Height of flower head base 12–16 mm"

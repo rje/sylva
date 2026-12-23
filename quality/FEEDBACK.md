@@ -23,3 +23,18 @@ Ours chosen: fern 10 of 10, young spruce 9 of 10 against a fir and 3 of 10 again
 What lost, for step 8 or when the user asks:
 - **Young oak:** leaves far too large for the crown, which becomes a ball that hides trunk and branches; foliage hangs to the ground.
 - **Young spruce:** a bare gap in the stem below the leader, with a tuft on top that looks like another plant; a visible step where the leader starts.
+
+## Unreal import test, 23 December 2026
+- Unreal's test pictures show a few white specks in crowns, single pixels up to a thousand times too bright (scene colour). The export is not the cause: least roughness of the oak 0.5, all normals and
+  tangents of length 1. Probably noise of a single captured frame. Look again in a normal viewport before release.
+
+## Found while writing the contract tests, 23 December 2026
+- `sylva:tint` stops at 4.0; the dead snag's brightest bark needs about 4.75 and comes out up to 16% too dark in MAGE, and the fern touches the limit too.
+- `has_accent` is true for a young oak although no detail level holds an acorn, so engines load three textures for nothing.
+- `bone_count` is 0 for the dead snag while `cost_nanite.bones` is 4. No reader uses either.
+- `engines/unreal/sylva_import.py` takes every texture that does not end in `_albedo` or `_normal` for a linear mask, also `impostor_atlas*` and `*_base_color`. Its materials do not use them yet.
+
+## Recipe sizes against sources, for step 8
+Each definition in `quality/species/` lists its recipe's mismatches under `build.hard` ("Recipe ..."). The large ones: moss leaves ten times too long and wide; echeveria leaf twice too long, over three
+times too wide, rosette 0.56 m across instead of 0.10 to 0.15; lavender leaf twice too long, about three times too wide; sagebrush leaf 0.09 m instead of 0.005 to 0.05; wisteria leaflet 0.13 m
+instead of 0.03 to 0.10; box hedge 2.3 m wide instead of up to 0.6; too short: agave, rhododendron, pampas grass.

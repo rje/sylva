@@ -1,0 +1,172 @@
+species = "Helianthus annuus"
+genus = "Helianthus"
+name = "Common sunflower"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Full sun on disturbed ground, roadsides and fields; grown as a crop in dense rows."
+spacing_m = [0.3, 0.8]
+
+[look]
+habit = "The garden and field form: one stout, straight, unbranched stem with big leaves all the way up and a single large head at the top, facing one side and tipped forward; lower leaves yellow and hang. Wild plants branch in the upper half and carry several smaller heads. In a field all heads face the same way."
+branching = "Unbranched in cultivation; stem ridged, rough-hairy, light green. Only the lowest leaves are opposite, the rest alternate in a spiral, on long grooved stalks that angle up and then let the blade droop. Near the head the stem bends."
+bark = "none; stem green with stiff white hairs, turning tan and woody when dry"
+leaves = "Heart-shaped to triangular-egg-shaped, 10-40 cm long, pointed tip, coarsely saw-toothed, three main veins fanning from the base then side veins and a fine net. Rough as sandpaper on both sides, matt mid to dark green above, paler grey-green below, slightly puckered between veins. Upper leaves smaller, narrower, shorter-stalked."
+flowers_fruit = "Head 10-30 cm: a ring of 17-30 (up to 100 in garden forms) pointed yellow rays 2.5-5 cm, each with lengthwise creases, around a flat brown disc whose florets sit in crossing spirals; the disc opens ring by ring, green in the middle. Behind are 3-4 overlapping rows of hairy, leaf-like green bracts with long points. Seeds black or striped, packed in the disc."
+seasons = "Sown spring; bud July, bloom July-September, then the head bows face down, rays drop, plant browns; dead and gone in winter (annual)."
+recognise = ["one huge flat flower head with yellow rays and a dark spiral-packed disc", "thick hairy straight stem taller than a person's chest", "large rough heart-shaped toothed leaves", "overlapping pointed green bracts behind the head"]
+confused_with = "Jerusalem artichoke (Helianthus tuberosus) has many small heads with small discs on branched stems and narrower leaves."
+
+[build]
+closest = "sunflower"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Stem diameter could not be sourced (judge it from the photos against the head width). Disc florets in Fibonacci spirals and the bract rows behind the head carry the likeness; the back of the head is seen as often as the front. Head orientation must be shared across a field. Recipe sizes against sources: leaf width 0.22 m is slightly above 0.05-0.2 m; height and leaf length are inside range."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_9955.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Helianthus_annuus_9955.jpg/1280px-Helianthus_annuus_9955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Vengolis"
+sha256 = "460e32cf35d856707924fb09b4d292524e9dc8f0da3cc57effe2842694b25990"
+width = 1280
+height = 853
+note = "Field seen from behind: single stout hairy stems, alternate leaves on arching stalks, heads with overlapping green bracts, all facing one way."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_9987.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Helianthus_annuus_9987.jpg/1280px-Helianthus_annuus_9987.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Vengolis"
+sha256 = "de52cfeb827b7b1fd518cb4c8fe55117ce234cea59e0bcb790b374fa676ebc6e"
+width = 1280
+height = 855
+note = "Front of a plant: broad head with drooping lower rays, green-centred disc, grey-green leaves just below."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:2020_year._Herbarium._Helianthus_annuus._img-001.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/2020_year._Herbarium._Helianthus_annuus._img-001.jpg/1280px-2020_year._Herbarium._Helianthus_annuus._img-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dmitry Makeev"
+sha256 = "d2a5b8885cbf317a227a63bf2c841cb37201643972a8475d512324fcafe7c056"
+width = 1280
+height = 1792
+note = "Scanned upper face with ruler: broad heart-triangle blade, regular coarse teeth, three main veins from the base, thick stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Starr-160623-0838-Helianthus_annuus-leaf_veins-Hawea_Pl_Olinda-Maui_(28034254456).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Starr-160623-0838-Helianthus_annuus-leaf_veins-Hawea_Pl_Olinda-Maui_%2828034254456%29.jpg/1280px-Starr-160623-0838-Helianthus_annuus-leaf_veins-Hawea_Pl_Olinda-Maui_%2828034254456%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0 us"
+author = "Forest and Kim Starr"
+sha256 = "385888eb77daffdb284aa17ea9c15192e8649c329d266b6559a56dac452b6cb0"
+width = 1280
+height = 960
+note = "Backlit leaf: pale main vein with a dense polygonal net of fine veins."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_00038.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Helianthus_annuus_00038.jpg/1280px-Helianthus_annuus_00038.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Vengolis"
+sha256 = "82d4496e708b41d4b60e9e589cf4989cdc183bb93363630e29f213130e865941"
+width = 1280
+height = 855
+note = "Back of a head: several rows of hairy pointed bracts and the thick stem joining the centre."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_00065.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Helianthus_annuus_00065.jpg/1280px-Helianthus_annuus_00065.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Vengolis"
+sha256 = "7cfb74cb45c156e5fe406ab44a051f87c5de72bd02ca5014a24d0c90127a8b33"
+width = 1280
+height = 855
+note = "Opening bud: bracts still wrap the head and rays unfold inward-pointing over the green disc."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Sonnenblume_Helianthus_1.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Sonnenblume_Helianthus_1.JPG/1280px-Sonnenblume_Helianthus_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.5"
+author = "böhringer friedrich"
+sha256 = "420873358008f316ec91c1e8c321e00d643984d21f9272aa886529617ec8a95b"
+width = 1280
+height = 1280
+note = "Head face on: two layers of creased rays, outer ring of open orange florets, centre of unopened green florets in spirals."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://www.minnesotaseasons.com/Plants/common_sunflower.html"
+quote = "It can be 40 ″ to 120 ″ tall, but is usually no more than 80 ″ in height."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://www.minnesotawildflowers.info/flower/common-sunflower"
+quote = "Leaves are 4 to 16 inches long, 2 to 8 inches wide, egg to heart-shaped to triangular"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://www.minnesotawildflowers.info/flower/common-sunflower"
+quote = "Leaves are 4 to 16 inches long, 2 to 8 inches wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.127
+source = "https://www.minnesotaseasons.com/Plants/common_sunflower.html"
+quote = "They are on ¾ ″ to 5 ″ long leaf stalks (petioles)."
+
+[[trait]]
+name = "leaves_per_stem"
+unit = "count"
+min = 8
+max = 25
+source = "https://www.minnesotaseasons.com/Plants/common_sunflower.html"
+quote = "There are usually 8 to 25 leaves on the stem."
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://plantvillage.psu.edu/topics/sunflower/infos"
+quote = "The flower head is a large disc reaching 10–30 cm (4–12 in) in diameter"
+
+[[trait]]
+name = "ray_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://www.minnesotaseasons.com/Plants/common_sunflower.html"
+quote = "The ray florets are yellow, 1 ″ to 2 ″ long, and sterile."
+
+[[trait]]
+name = "ray_count"
+unit = "count"
+min = 17
+max = 30
+source = "https://www.minnesotaseasons.com/Plants/common_sunflower.html"
+quote = "There are 17 to 30 ray florets and 150 or more disk florets. Cultivated varieties have up to 100 ray florets and up to 1,000 disk florets."
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.013
+max = 0.025
+source = "https://www.minnesotaseasons.com/Plants/common_sunflower.html"
+quote = "The phyllaries are egg-shaped to lance egg-shaped, ½ ″ to 1 ″ long"

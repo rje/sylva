@@ -1,0 +1,164 @@
+species = "Betula pendula"
+genus = "Betula"
+name = "Silver birch"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Light sandy or acid soils in full sun; a pioneer of clearings, heaths and open woods, often in groups."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "A slender, light, open tree. Young trees are narrow cones with ascending branches. Older trees become ovoid to irregularly domed, and the outer twigs hang straight down in long curtains, so the lower crown edge is a fringe. In a stand: a thin bare white stem with a small high crown. Trunk often slightly leaning or wavy, sometimes two or three from the base."
+branching = "Main limbs thin, leaving the trunk steeply (about 30 to 50 degrees), then arching outward. Limbs divide into very fine dark purple-brown twigs that on older trees hang vertically, often a metre or more. Trunk tapers gently and stays distinct high into the crown."
+bark = "Sapling: golden to red-brown with pale lenticels. Grown: white with short dark horizontal lines, peeling little and only in thin shreds, with black inverted-chevron or diamond patches below branches. Old: the base breaks into thick black rugged ridges and blocks that advance up the trunk."
+leaves = "Triangular to diamond-shaped with a broad, straight or wedge-shaped base and a long drawn-out tip; coarsely double-toothed; 5 to 7 pairs of straight side veins. Thin, hairless, glossy mid-green above, paler below, alternate, swinging on slender stalks, sometimes two or three from a short spur."
+flowers_fruit = "Male catkins yellow-brown, hanging in twos or threes at twig ends in April, visible as stiff small catkins all winter. Female catkins small, green and upright, becoming hanging brown cylinders that break up into tiny winged seeds in late summer and autumn."
+seasons = "April: catkins and small bright green leaves. May to August: mid-green, airy. September to October: clear yellow, then bare. Winter: white trunk under a purple-brown haze of hanging twigs."
+recognise = ["White bark with black diamond patches and a rough black base", "Long thin twigs hanging vertically from arching limbs", "Small triangular, double-toothed leaves with pointed tips", "Light, see-through crown"]
+confused_with = "Downy birch (Betula pubescens): twigs spread or stand up, leaves rounder and singly toothed or evenly toothed with downy stalks, bark without rugged black base. Paper birch: much larger leaves and bark peeling in big sheets."
+
+[build]
+closest = "silver_birch"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The hanging curtains of very fine twigs on arching limbs, and a crown thin enough to see through. Bark needs lenticels, chevron patches below limbs and a black cracked base that rises with age. Leaves must be free to hang. Recipe sizes outside sources: leaf_length 0.11 m against 0.025 to 0.07 m; leaf_width 0.088 m against 0.015 to 0.055 m."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Ilsfeld_-_Schozach_-_Schozacher_H%C3%B6he_-_Birke_vor_Sonnenuntergangs-Himmel_(1).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Ilsfeld_-_Schozach_-_Schozacher_H%C3%B6he_-_Birke_vor_Sonnenuntergangs-Himmel_%281%29.jpg/1280px-Ilsfeld_-_Schozach_-_Schozacher_H%C3%B6he_-_Birke_vor_Sonnenuntergangs-Himmel_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Roman Eisele"
+sha256 = "98767c9ae7e3501bb57867e7d7084780a83c8f029f371cc57c0799888f542487"
+width = 1280
+height = 1678
+note = "Leafless open-grown tree with two stems: ascending white limbs arching over into long vertical curtains of dark twigs reaching almost to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Efremov_-_2025_-_Betula_pendula_at_Kurgan.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Efremov_-_2025_-_Betula_pendula_at_Kurgan.jpg/1280px-Efremov_-_2025_-_Betula_pendula_at_Kurgan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Юрий Д.К."
+sha256 = "2dee0003bddca2eca4919e121b277f19536142f9a52e2170e68eba0a74a1d401"
+width = 1280
+height = 853
+note = "A park group in late summer: slender white trunks, narrow crowns bare low down, hanging yellow-green foliage that lets sky through."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Betula_pendula_bark_TK_2023-04-16_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Betula_pendula_bark_TK_2023-04-16_1.jpg/1280px-Betula_pendula_bark_TK_2023-04-16_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "T. Kebert"
+sha256 = "ffadd8805ccfdf79478f15014ac69ddf8627ad919ea63e07ff6169454c714f62"
+width = 1280
+height = 853
+note = "Young white trunk with many short horizontal lenticels and a rough black triangular patch."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Part_of_birch_trunk_in_Norrkila.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Part_of_birch_trunk_in_Norrkila.jpg/1280px-Part_of_birch_trunk_in_Norrkila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "W.carter"
+sha256 = "1236d99eb62e0efc9c3bb75bbdfaba5afb1092424966b44ec8ef159c8c5012f7"
+width = 1280
+height = 720
+note = "Older trunk: smooth white sheet with long lenticels next to thick black fissured bark."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Betula_pendula_leaves.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Betula_pendula_leaves.jpg/1280px-Betula_pendula_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Nefronus"
+sha256 = "2bc2e1487b583f06d10f82133f8308757e31d205457eb0ac8f071935a20a3187"
+width = 1280
+height = 1707
+note = "Triangular glossy leaves with double-toothed edges, long tips and straight parallel veins on dark hanging twigs."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Betula_pendula_leaves_TK_2021-05-15_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Betula_pendula_leaves_TK_2021-05-15_1.jpg/1280px-Betula_pendula_leaves_TK_2021-05-15_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "T. Kebert"
+sha256 = "578140c57b3b64b481324f51dbc6d2a376631d6fc500ef3a4597b60466946b67"
+width = 1280
+height = 853
+note = "Leaves hanging alternately from a warty red-brown shoot, broad near the base with slender stalks."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Betula_pendula_male_catkins_2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Betula_pendula_male_catkins_2.jpg/1280px-Betula_pendula_male_catkins_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "DimiTalen"
+sha256 = "772ba8fc279df600a064fd4f3594f3f91aae2de3c2461e14238af11077629de6"
+width = 1280
+height = 1901
+note = "Three hanging male catkins in April as the leaves unfold."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10
+max = 25
+source = "https://www.treesandshrubsonline.org/articles/betula/betula-pendula/"
+quote = "\"Trees to 25 m, but more commonly 10–15 m\" (min 10, max 25)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3
+max = 9
+source = "https://plants.ces.ncsu.edu/plants/betula-pendula/"
+quote = "\"Width: 10 ft. 0 in. - 30 ft. 0 in.\" (converted)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Betula_pendula"
+quote = "\"a slender trunk usually under 40 cm (1 ft 4 in) in diameter\" (max). Min from https://silvafennica.fi/pdf/581 Table 1: mean D1.3 of silver birch in mature Finnish stands 208-294 mm."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.075
+source = "https://landscapeplants.oregonstate.edu/plants/betula-pendula"
+quote = "broadly ovate, and sometimes rhomboidal to diamond shaped, wedge-shaped or truncate at base, 2.5-7.5 cm long, coarsely doubly serrate"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.055
+source = "https://nzflora.info/factsheet/Taxon/Betula-pendula.html"
+quote = "Lamina 3–6 × 1.5–5.5 cm, deltoid, ovate or rhombic-ovate"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 5
+max = 7
+source = "https://nzflora.info/factsheet/Taxon/Betula-pendula.html"
+quote = "with 5–7 pairs of veins"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.007
+max = 0.025
+source = "https://nzflora.info/factsheet/Taxon/Betula-pendula.html"
+quote = "Petiole slender, mostly 7–25 mm long."
+
+[[trait]]
+name = "male_catkin_length"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://landscapeplants.oregonstate.edu/plants/betula-pendula"
+quote = "Male flowers in (pollen) catkins, cylindrical, slender, 3-6 cm long"

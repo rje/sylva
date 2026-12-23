@@ -1,0 +1,126 @@
+species = "Taraxacum officinale"
+genus = "Taraxacum"
+name = "Common dandelion"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Lawns, pastures, roadsides and any trodden or disturbed ground in sun or part shade."
+spacing_m = [0.1, 0.5]
+
+[look]
+habit = "Stemless perennial rosette of leaves from one deep taproot, with one or more leafless hollow flower stalks from its centre. Mown or trodden plants lie flat against the ground with short stalks; in long grass leaves stand nearly upright and stalks are tall."
+branching = "No branching: each smooth, round, hollow stalk carries one head and is light green often flushed reddish-brown, straight or curving up from near the ground."
+bark = "none"
+leaves = "All basal. Oblanceolate, broadest toward the tip, narrowing to a short winged stalk; margins cut into irregular triangular lobes and teeth that point back toward the base, ending in a larger triangular tip lobe; some leaves only shallowly toothed. Bright to mid green, nearly hairless, with one thick pale midrib, often reddish at the base."
+flowers_fruit = "One bright yellow head per stalk, usually 2.5 to 5 cm across, made only of strap-shaped florets with toothed tips (no central disc), very dense, flat to domed. Outer green bracts curl sharply back down the stalk; inner bracts form a tube. The head closes, then opens into a white globe of seeds each on a thin beak with a parachute about 6 mm wide."
+seasons = "Rosette all year in mild places, dying back in hard winters; main bloom in spring (April to May), scattered heads until autumn; yellow heads, closed buds and white seed globes often together."
+recognise = ["flat rosette of jagged leaves with backward-pointing lobes", "single yellow all-ray head on a bare hollow stalk", "outer bracts bent back down", "white spherical seed clock"]
+confused_with = "Cat's-ear (Hypochaeris radicata): wiry branched solid stalks and bristly blunt-lobed leaves. Hawkbits have hairy bracts that do not curl back."
+
+[build]
+closest = "none"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "The seed clock is about a hundred separate parachutes and is mostly empty space; it needs its own card or shell and reads badly as a solid ball. Leaf lobing varies strongly between leaves of one plant, so one leaf mask is not enough. No usable source for rosette width (NC State's width entry is garbled), so it is left out."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_(dandelion),_yellow_flower_heads_and_a_seed_head_above_a_leaf_rosette_(SaatPilot).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Taraxacum_officinale_%28dandelion%29%2C_yellow_flower_heads_and_a_seed_head_above_a_leaf_rosette_%28SaatPilot%29.jpg/1280px-Taraxacum_officinale_%28dandelion%29%2C_yellow_flower_heads_and_a_seed_head_above_a_leaf_rosette_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Steffen Bauer SaatPilot"
+sha256 = "4cfad8dbaeb0ab5a30cae96e26f9eea1f6558c99ae579c753390ca80415e47a2"
+width = 1280
+height = 1707
+note = "A whole plant: flat rosette of jagged leaves with reddish midribs, stalks from the centre carrying an open head, closed spent heads, a bud and a white seed globe, outer bracts turned down."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:20260425_Taraxacum_officinale.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/20260425_Taraxacum_officinale.jpg/1280px-20260425_Taraxacum_officinale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Flocci Nivis"
+sha256 = "0c8bb5722f7890f1c5e59e6ca79186150c3057feb32566a2bcc5c5532b19b492"
+width = 1280
+height = 853
+note = "Small plant in a pavement crack, seen from above: leaves flat on the ground, one head on a reddish stalk and a closed bud (the three-lobed leaves at left belong to another plant)."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_leaf2_(16189358420).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Taraxacum_officinale_leaf2_%2816189358420%29.jpg/1280px-Taraxacum_officinale_leaf2_%2816189358420%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "758f28e2406dad8c3b98cdbad995abb5035a645db30e73c4798df83bba270c07"
+width = 1280
+height = 960
+note = "Single leaf upper side: large triangular lobes with points turned back toward the base, small teeth between, triangular end lobe, pale midrib and side veins."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Bloemknop_van_de_paardenbloem_(Taraxacum_officinale)_28-04-2025._(d.j.b).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bloemknop_van_de_paardenbloem_%28Taraxacum_officinale%29_28-04-2025._%28d.j.b%29.jpg/1280px-Bloemknop_van_de_paardenbloem_%28Taraxacum_officinale%29_28-04-2025._%28d.j.b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famberhorst"
+sha256 = "d6b447ddee06e86ff2f8596104b8cc76d9f99279b66f17662159a32e22664b7d"
+width = 1280
+height = 1920
+note = "Closing head: a tube of upright inner bracts holding yellow florets, with a ring of outer bracts curled back and down; smooth pale stalk with a few cobweb hairs."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_plant2_(16190499429).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Taraxacum_officinale_plant2_%2816190499429%29.jpg/1280px-Taraxacum_officinale_plant2_%2816190499429%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "afac9c26abe330568dc75836ead5a4a8a2d9bd93b4812f5cd04b5b059dfa3265"
+width = 1280
+height = 1707
+note = "Late stage on gravel: curving reddish-brown stalks of different lengths with spent heads above a rosette of deeply and finely toothed leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Taraxacum_officinale"
+quote = "flower stems,[8]: 470 typically 5–40 centimetres (2–15+3⁄4 inches) tall, but occasionally reaching up to 70 cm (28 in) tall."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Taraxacum_officinale"
+quote = "The leaves are 5–45 cm (2–17+3⁄4 in) long and 1–10 cm (1⁄2–4 in) wide [Also https://www.minnesotawildflowers.info/flower/common-dandelion: \"generally 6 to 8 inches long and an inch or so wide\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Taraxacum_officinale"
+quote = "The leaves are 5–45 cm (2–17+3⁄4 in) long and 1–10 cm (1⁄2–4 in) wide"
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://www.minnesotawildflowers.info/flower/common-dandelion"
+quote = "Flowers are typically about an inch across but vigorous blooms can be up to 2 inches (converted from inches) [Also https://www.illinoiswildflowers.info/weeds/plants/dandelion.htm: \"yellow flowerhead about 1-2\" across.\"]"
+
+[[trait]]
+name = "florets_per_head"
+unit = "count"
+min = 150
+max = 200
+source = "https://www.illinoiswildflowers.info/weeds/plants/dandelion.htm"
+quote = "has about 150-200 yellow ray florets and no disk florets (picked this over Wikipedia's \"The florets number 40 to over 100 per head\")"
+
+[[trait]]
+name = "involucre_height"
+unit = "m"
+min = 0.014
+max = 0.025
+source = "https://gobotany.nativeplanttrust.org/species/taraxacum/officinale/"
+quote = "Height of flower head base 14–25 mm"

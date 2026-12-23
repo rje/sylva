@@ -1,0 +1,156 @@
+species = "Oryza sativa"
+genus = "Oryza"
+name = "Asian rice"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Cultivated mostly in flooded paddies with shallow standing water; upland forms on rain-fed fields; full sun."
+spacing_m = [0.15, 0.25]
+
+[look]
+habit = "A small tuft of many slender upright stems (tillers) from one base, leaves narrow and held up with drooping tips, later overtopped or matched by nodding panicles. Planted close in rows, hills merge into an even, soft, bright green sward that turns gold and leans under the weight of grain."
+branching = "Tillers arise from the lower nodes and stand erect to ascending; each node carries one leaf; lower internodes short, upper ones longer. Leaves in two ranks on each stem, sheaths wrapping the stem."
+bark = "none"
+leaves = "Narrow flat linear blade ending in a fine point, parallel veined with a midrib, rough to the touch with short stiff hairs on the edge; held erect then bending toward the tip. Long papery triangular ligule and small hairy sickle-shaped ears where blade meets sheath. Green, turning yellow at ripening."
+flowers_fruit = "A terminal open panicle on each fertile stem: thin branches with many single, flattened oblong spikelets, about 2 to 3 times as long as wide, some with a bristle (awn). Upright and green at flowering, then bowing over in an arc as the grains fill; husks straw-gold to brown or blackish."
+seasons = "Annual. Transplanted or sown in spring (warm regions); dense green tillering early summer; heading mid to late summer; golden and nodding September-October; stubble after harvest."
+recognise = ["Dense tuft of thin stems with very narrow pointed leaves", "Loose panicle that bows over under its grain", "Standing in shallow water in close-planted hills", "Separate flattened husked grains strung along thin panicle branches"]
+confused_with = "Wheat or barley, which carry a stiff single spike on dry ground; wild grasses such as barnyard grass, which lack the bowed panicle of large flat husked grains."
+
+[build]
+closest = "wheat_clump"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The wheat head must be replaced by a branched panicle that bends with grain weight; thousands of tiny spikelets need cards. Water and paddy are scene matters. Width of a single hill was not sourced."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Ripening_rice_plants_in_paddy_field,_Indonesia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Ripening_rice_plants_in_paddy_field%2C_Indonesia.jpg/1280px-Ripening_rice_plants_in_paddy_field%2C_Indonesia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Undeka 11"
+sha256 = "237b511935257cd5c92b1b604d5f36fdddc3184438fed5d4d600978ce73bd461"
+width = 1280
+height = 960
+note = "Ripening paddy: dense clumps of very narrow upright pointed leaves, with arching loose panicles hanging among them below the leaf tips, green turning gold."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/133493445"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/227388791/large.jpg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁"
+sha256 = "a3deefb315e07af41aade2bfe8d65909f0452d19acaa2a94ccaadb2bf053a4ae"
+width = 1024
+height = 768
+note = "Flooded paddy just after transplanting: tiny separate tufts in straight rows standing in water."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/300690648"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/541798910/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "58b6514f19c813f1bdf131803e55421d0fb8b611b3e8be30a315d57d0a0b8d11"
+width = 1024
+height = 768
+note = "Green panicles bowing over: spikelets strung singly along thin branches, among bright yellow-green narrow blades (the brown round heads are a sedge weed)."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/275434427"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/494944290/large.jpeg"
+license = "CC0"
+author = "no rights reserved"
+sha256 = "e995beb709cf26c136e36c24f48a76df8889d867fbb6f491d260d5b6af01d820"
+width = 768
+height = 1024
+note = "Cut stems held against a wall: long narrow dark green blades with parallel veins, stiff at the base and bending near the tip, and one young upright panicle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/248870210"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/444768646/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁"
+sha256 = "e04a3b1738ba89bb7a09ad274a61402b80862a5be7ca29371b88a5c667b14f19"
+width = 1024
+height = 683
+note = "Dark-husked variety: heavy panicles arching right over, grains clustered along each branch."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/270571620"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/486612929/large.jpeg"
+license = "CC0"
+author = "no rights reserved"
+sha256 = "c7e6a5fae9f6c884658c6ca24999a3a9d12f4d0e1cedbbad98d931df2bc25423"
+width = 768
+height = 1024
+note = "Loose spikelets: long flattened ribbed husks, one with a short bristle."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/269229676"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/484044914/large.jpeg"
+license = "CC BY 4.0"
+author = "Utain Pummarin"
+sha256 = "c10327cb4201c4fa597ed0f5ddfa1b4b020d644ed44abd534553cfffe25d43e1"
+width = 1024
+height = 683
+note = "Whole field near ripeness: an even straw-green sward, flat-topped."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.3
+source = "https://uses.plantnet-project.org/en/Oryza_sativa_(PROSEA)"
+quote = "Annual grass, 50-130 cm tall, up to 5 m long in deep-water rices, forming small tufts. [NParks Singapore gives 0.5-2.0 m]"
+
+[[trait]]
+name = "tillers_per_plant"
+unit = "count"
+min = 2
+max = 30
+source = "https://www.uaex.uada.edu/publications/pdf/mp192/chapter-2.pdf"
+quote = "rice plants generally produce two to five panicle-bearing tillers per plant compared to 10 to 30 tillers per plant in transplanted rice [min from direct-seeded, max from transplanted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.24
+max = 0.6
+source = "https://uses.plantnet-project.org/en/Oryza_sativa_(PROSEA)"
+quote = "blade linear, 24-60 cm × 0.6-2.2 cm, glabrous, smooth to scabrous"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.006
+max = 0.022
+source = "https://uses.plantnet-project.org/en/Oryza_sativa_(PROSEA)"
+quote = "blade linear, 24-60 cm × 0.6-2.2 cm, glabrous, smooth to scabrous"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.09
+max = 0.4
+source = "https://uses.plantnet-project.org/en/Oryza_sativa_(PROSEA)"
+quote = "Inflorescence a terminal panicle, 9-40 cm long, with 50-500 spikelets depending on the cultivar."
+
+[[trait]]
+name = "spikelets_per_panicle"
+unit = "count"
+min = 50
+max = 500
+source = "https://uses.plantnet-project.org/en/Oryza_sativa_(PROSEA)"
+quote = "Inflorescence a terminal panicle, 9-40 cm long, with 50-500 spikelets depending on the cultivar."
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.007
+max = 0.011
+source = "https://uses.plantnet-project.org/en/Oryza_sativa_(PROSEA)"
+quote = "Spikelets single, borne on a short pedicel, oblong to lanceolate, 7-11 mm long"

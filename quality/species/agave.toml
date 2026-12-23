@@ -1,0 +1,150 @@
+species = "Agave tequilana"
+genus = "Agave"
+name = "Blue agave"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Sunny, well-drained red volcanic soil in Jalisco; known mostly as a crop in long straight rows."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A stemless-looking, near-spherical star of stiff straight swords radiating from one centre: inner leaves nearly upright, middle ones at about 45 degrees, the oldest horizontal or slightly below. About as wide as tall. Young plants have few, broader, often bent or arching leaves; a grown plant is a dense, regular burst. A short thick stem (0.3-0.6 m) shows only once lower leaves are cut or gone. Suckers (small copies) come up around the base. Harvested heads look like giant pineapples of cut leaf bases."
+branching = "No branches. Leaves in a tight spiral on one short stem. The youngest leaves stay rolled into a central upright spike; when they unfold they leave printed outlines of the neighbouring teeth on each other's faces."
+bark = "none; dried old leaves and pale cut leaf bases may cover the short stem"
+leaves = "Narrow lance shape, 8-12 cm at the widest and 0.9-1.2 m long, thick and fibrous at the base, thinning and flat to gently channelled toward the tip. Straight and rigid, not curving. Blue-grey to silvery blue-green waxy surface, the same on both sides, with faint pale cross bands and wavy tooth imprints running lengthwise. Edges carry small, evenly spaced hooked teeth, 3-6 mm, every 1-2 cm, pale to dark brown. One dark brown end spine, 1-2 cm."
+flowers_fruit = "Flowers once, after years, then the rosette dies: a single mast 5-6 m tall with tiers of flat clusters of yellow-green tubular flowers. Plantation plants normally have the mast cut, so leave it off a grown plant."
+seasons = "Evergreen; colour and shape the same all year. Old bottom leaves dry to tan."
+recognise = ["long narrow straight stiff leaves, roughly ten times as long as wide", "blue-grey waxy colour", "a regular radiating sphere with many leaves", "fine brown teeth along both edges and one dark end spine"]
+confused_with = "Agave americana has far broader, thicker, curving leaves with big teeth. Yucca has thin, flat, green leaves without edge teeth, on a woody trunk."
+
+[build]
+closest = "agave"
+parts = ["stem", "leaf", "spine"]
+hard = "Leaf count per rosette could not be sourced; photos show well over 50 (judged from photos, not measured). Teeth are millimetres on a metre leaf: needs edge geometry near the camera and an alpha or normal trick far off. Recipe sizes against sources: height 1.05 m is below 1.2-1.8 m; width 2.3 m (radius 1.15) is above 1.2-1.8 m; leaf length 0.85 m is below 0.9-1.2 m; leaf width 0.18 m is well above 0.08-0.12 m, which would turn it into a different agave."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Agave_tequilana_2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Agave_tequilana_2.jpg/1280px-Agave_tequilana_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Stan Shebs"
+sha256 = "40941797fc38950e731993835446d6f70cceb8cf22e7c564182392c627855460"
+width = 1280
+height = 963
+note = "A grown plant as a full fan from below horizontal to vertical; every leaf is a straight narrow sword, slightly wider than high, blue-grey with greener lower leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Agave_tequilana_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Agave_tequilana_1.jpg/1280px-Agave_tequilana_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Stan Shebs"
+sha256 = "53ee3f77b8fdf7ac0bcef8ec7bf7d4bb3d1086af3b60ba9ad96811a54963fcb0"
+width = 1280
+height = 960
+note = "Dense rosette with central leaves upright and outer ones nearly on the ground, small suckers at the base."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Agave_tequilana_leaves.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Agave_tequilana_leaves.jpg/1280px-Agave_tequilana_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Stan Shebs"
+sha256 = "88e49232d153aa4547b2e53d995e3d2643e1787f0ba2430b68147ac58de3df40"
+width = 1280
+height = 1707
+note = "Close view: waxy pale blue faces, scalloped tooth imprints running lengthwise, tiny hooked teeth on the edges, a short dark spine on every tip."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Agave_field_in_Jalisco,_Mexico.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Agave_field_in_Jalisco%2C_Mexico.jpg/1280px-Agave_field_in_Jalisco%2C_Mexico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Tomascastelazo"
+sha256 = "98773bc7bfdaa9e886140edfa62ed99a3b976a10f0f98e5f16816b77254f361f"
+width = 1280
+height = 917
+note = "From above, each plant is a round star with a dark centre; plantation rows with small suckers beside them on red soil."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Agave_tequilana_(8952796180).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Agave_tequilana_%288952796180%29.jpg/1280px-Agave_tequilana_%288952796180%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Kirt Edblom from Albany, Oregon, United States"
+sha256 = "b2216cc7df24634b80bd6a1ee2fb7b93ba9d4e5ffa08e89c56f16089e067f43a"
+width = 1280
+height = 959
+note = "Two harvested heads on a cart show the pineapple pattern of spirally set cut leaf bases, in front of a field of plants."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.2
+max = 1.8
+source = "https://nparks.gov.sg/florafaunaweb/flora/1/6/1606"
+quote = "Maximum Height 1.2 m to 1.8 m"
+
+[[trait]]
+name = "rosette_diameter"
+unit = "m"
+min = 1.2
+max = 1.8
+source = "https://tropical.theferns.info/viewtropical.php?id=Agave+tequilana"
+quote = "forming a rosette of leaves that can be 120 - 180cm in diameter."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.9
+max = 1.2
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/234/Agave_tequilana"
+quote = "Leaves: 90-120 cm long, 8-12 cm wide, lanceolate (lance-shaped ), narrow and thickened towards the base, rigidly upright held to horizontal"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.08
+max = 0.12
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/234/Agave_tequilana"
+quote = "Leaves: 90-120 cm long, 8-12 cm wide"
+
+[[trait]]
+name = "tooth_spacing"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/234/Agave_tequilana"
+quote = "theeth light to dark brown evenly spaced, 1-2 cm apart"
+
+[[trait]]
+name = "tooth_length"
+unit = "m"
+min = 0.003
+max = 0.006
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/234/Agave_tequilana"
+quote = "teeth 3-6 mm long with slender cusps curved from low pyramidal bases"
+
+[[trait]]
+name = "end_spine_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/234/Agave_tequilana"
+quote = "sharp end spine dark brown1-2 cm long"
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/234/Agave_tequilana"
+quote = "Stem: Short, thick, 30-60 cm long."
+
+[[trait]]
+name = "flower_mast_height"
+unit = "m"
+min = 5
+max = 6
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Agavaceae/234/Agave_tequilana"
+quote = "rapid growth (up to 5 cm per day) until reaching a height of around 5-6 m."

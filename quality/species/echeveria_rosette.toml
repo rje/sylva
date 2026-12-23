@@ -1,0 +1,134 @@
+species = "Echeveria elegans"
+genus = "Echeveria"
+name = "Mexican snowball"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Dry rocky places in the highlands of central Mexico; common in rock gardens and pots."
+spacing_m = [0.1, 0.3]
+
+[look]
+habit = "A low, stemless, very regular rosette like an open rose, hugging the ground, with smaller daughter rosettes on short runners around it until they make a tight mat. Outer leaves spread flat, inner ones cup upward around a closed pointed bud."
+branching = "No branches. Thick leaves in a tight spiral from a very short stem; offsets on stolons. Flower stalks rise from between the leaves, one side of the rosette."
+bark = "none"
+leaves = "Spoon-shaped to obovate, broadest near a rounded end that carries a small sharp point; 3-7 cm long, up to 2 cm wide (some garden plants look broader); thick and plump, upper face slightly hollow, underside rounded. Pale blue-green to almost white under a powdery wax that shows finger marks; edges thin, somewhat see-through, often blushed pink. No visible veins."
+flowers_fruit = "Slender pink stalks 10-25 cm, bent over at the top, each with 5-10 hanging urn flowers 10-12 mm, coral pink with yellow tips, late winter to summer."
+seasons = "Evergreen. Flower stalks late winter to mid summer; leaves redden at edges and tips in sun, cold or drought."
+recognise = ["very regular spiral rosette", "thick pale powdery blue-white spoon leaves with a tiny point", "pink bent flower stalks with yellow-tipped bells", "clumps of offsets"]
+confused_with = "Sempervivum (houseleek) has many thinner, flatter, sharply pointed, often hairy-edged leaves and star flowers. Graptopetalum has star-shaped flowers and looser rosettes."
+
+[build]
+closest = "echeveria_rosette"
+parts = ["leaf", "stem", "flower"]
+hard = "The powdery bloom and soft translucent edge matter more than geometry; leaves must be solid, rounded volumes, not cards. Leaf width has only a published upper bound (min is 0 for 'up to'); no leaf thickness or leaf count was found. Recipe sizes against sources: height 0.22 m is above the 0.05-0.1 m mat (only flower stalks reach 0.25 m); crown 0.56 m across (radius 0.28) is far above a single rosette's 0.1-0.15 m and above a whole mat's 0.5 m; leaf length 0.14 m is double the 0.03-0.07 m; leaf width 0.07 m is over three times the 0.02 m maximum."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Echeveria_elegans_kz03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Echeveria_elegans_kz03.jpg/1280px-Echeveria_elegans_kz03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "1d53c405eab6ce9d9c212444da35827c8c41bf26186658acdea22da97c003e1a"
+width = 1280
+height = 914
+note = "Three young rosettes on gravel: tight spirals of cupped spoon leaves, low and round, yellow-green here in strong sun."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Echeveria_elegans,_Jard%C3%ADn_Bot%C3%A1nico,_M%C3%BAnich,_Alemania,_2013-09-08,_DD_01.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Echeveria_elegans%2C_Jard%C3%ADn_Bot%C3%A1nico%2C_M%C3%BAnich%2C_Alemania%2C_2013-09-08%2C_DD_01.JPG/1280px-Echeveria_elegans%2C_Jard%C3%ADn_Bot%C3%A1nico%2C_M%C3%BAnich%2C_Alemania%2C_2013-09-08%2C_DD_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Diego Delso"
+sha256 = "fb09268d48f53e1917036b0e6b852185a542778d4b6c14a4e066be68ec83b04e"
+width = 1280
+height = 1223
+note = "Straight down into a rosette: broad rounded leaves with a small red point, pink blush on edges, powdery grey-blue bloom, centre a closed green bud."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Echeveria_elegans,_Christchurch_Botanic_Gardens,_New_Zealand_22.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Echeveria_elegans%2C_Christchurch_Botanic_Gardens%2C_New_Zealand_22.jpg/1280px-Echeveria_elegans%2C_Christchurch_Botanic_Gardens%2C_New_Zealand_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Michal Klajban"
+sha256 = "a1d9ceb4ec0614e607f59619f9d199b20d6d1d0f0ecf3c689f3df26ceeeadd45"
+width = 1280
+height = 853
+note = "A flowering mat: many rosettes of different sizes packed together, pink stalks curled at the top with hanging pink bells, one open with a yellow tip."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Rosa_de_alabastro_(Echeveria_elegans),_jard%C3%ADn_del_molino,_Sierra_de_San_Felipe,_Set%C3%BAbal,_Portugal,_2012-05-11,_DD_03.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Rosa_de_alabastro_%28Echeveria_elegans%29%2C_jard%C3%ADn_del_molino%2C_Sierra_de_San_Felipe%2C_Set%C3%BAbal%2C_Portugal%2C_2012-05-11%2C_DD_03.JPG/1280px-Rosa_de_alabastro_%28Echeveria_elegans%29%2C_jard%C3%ADn_del_molino%2C_Sierra_de_San_Felipe%2C_Set%C3%BAbal%2C_Portugal%2C_2012-05-11%2C_DD_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Diego Delso"
+sha256 = "9dfb12466aaa47e61863873939607d88f4df346cbf9d65666c71a87cda33535e"
+width = 1280
+height = 1227
+note = "Sunlit rosette showing how thick the leaves are, their folded keel-like backs toward the centre and pale waxy surface with small brown blemishes."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Echeveria_elegans_-_Mexican_Snowball_01-1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Echeveria_elegans_-_Mexican_Snowball_01-1.jpg/1280px-Echeveria_elegans_-_Mexican_Snowball_01-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Zeynel Cebeci"
+sha256 = "d14cd5120b0538faab7d5bf969dcb03d9265203a76f0ef24e7e26d3c07a16f89"
+width = 1280
+height = 907
+note = "A single rosette from the side: dome shape, outer leaves cupping, dead dry leaves underneath and old flower stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Echeveria_elegans"
+quote = "Echeveria elegans is a succulent evergreen perennial that grows to a height of 5–10 cm (2–4 inches) and a width of 50 cm (20 inches)."
+
+[[trait]]
+name = "rosette_diameter"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/27056/Echeveria_elegans"
+quote = "\"Rosettes: Densely leafed, geometrically perfect, up to 15 cm across, stemless.\" (max); min from \"tight rosettes (4 in. wide or 10 cm)\", https://www.gardenia.net/plant/echeveria-elegans"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/27056/Echeveria_elegans"
+quote = "Leaves: Obovate, rounded above, pointed, rather thick, fleshy strongly pruinose, alabaster-white, glabrous, 30-70 mm long"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0
+max = 0.02
+source = "https://plants.ces.ncsu.edu/plants/all/echeveria-elegans/"
+quote = "Up to 2.5 inches long and .8 inches wide. (Only an upper bound is published; min 0 stands for 'up to'.)"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/27056/Echeveria_elegans"
+quote = "Scape slender, pink, 10—25 cm. long, raceme bent to one side, with 5—10 florets."
+
+[[trait]]
+name = "flowers_per_stalk"
+unit = "count"
+min = 5
+max = 10
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/27056/Echeveria_elegans"
+quote = "raceme bent to one side, with 5—10 florets."
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.01
+max = 0.012
+source = "https://llifle.com/Encyclopedia/SUCCULENTS/Family/Crassulaceae/27056/Echeveria_elegans"
+quote = "Flowers: Corolla 10 12 mm. Long, coral-pink with yellow tips."

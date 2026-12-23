@@ -1,0 +1,183 @@
+species = "Wisteria sinensis"
+genus = "Wisteria"
+name = "Chinese wisteria"
+biome = "garden"
+layer = "canopy"
+tree = false
+habitat = "Forest edges and thickets in China; grown on walls, pergolas and fences; escaped in the eastern United States, where it climbs into tree crowns."
+spacing_m = [3.0, 9.0]
+
+[look]
+habit = "A heavy woody twiner with no shape of its own: thick twisted stems rise up a support, then long whippy shoots spread horizontally and form a canopy that drapes from a pergola, wall or tree. In gardens: one or a few gnarled trunks, a flat framework, and hanging flower chains below it. Unsupported it makes a mounded tangle. Old trunks are thick, fluted, rope-like and often hollow."
+branching = "Stems twine counter-clockwise (NC State, Oregon State, Virginia Tech), several wrapping each other into cables. Long bare leader shoots whip into space searching for support; the framework carries many short knobbly spurs that bear the flower chains and leaf tufts."
+bark = "Young shoots light brown to green, silky-downy. Old stems smooth, grey-brown, fluted and twisted, sometimes blotched pale."
+leaves = "Alternate, pinnately compound with 7 to 13 (usually 11) leaflets in opposite pairs plus one at the end. Leaflets oval to ovate, pointed, smooth edged, thin, mid to deep green, slightly downy along the midrib beneath, growing a little larger toward the leaf tip. New leaves bronze-green and silky."
+flowers_fruit = "April to May, before or as the leaves open: dense hanging racemes, mostly 0.15 to 0.3 m, with many pea flowers about 2.5 cm on slender stalks, violet to lilac-blue with a rounded standard marked yellow at the base; nearly all open at once along the chain. Fragrant. Pods 10 to 15 cm, flattened, club-shaped, velvety brown, hanging into winter."
+seasons = "March bare twisted wood with fat buds; April to May flower chains; May to October leaves, a lighter second bloom possible; October to November yellow; December to February bare stems with hanging velvet pods."
+recognise = ["long hanging chains of violet pea flowers", "thick twisted rope-like woody stems wound round a support", "pinnate leaves with about 11 pointed leaflets", "velvety brown bean pods hanging in winter"]
+confused_with = "Japanese wisteria (twines clockwise, 13 to 19 leaflets, much longer chains that open from the top down) or laburnum (yellow chains, three leaflets, a small tree)."
+
+[build]
+closest = "wisteria_vine"
+parts = ["trunk", "stem", "leaf", "leaflet", "flower", "fruit", "tendril"]
+hard = "Needs a support (pergola, wall, tree) and stems that twine counter-clockwise around it and each other; compound leaves, not single blades; thousands of pea flowers in hanging chains that sway. No true tendrils: the searching shoots are what tendril stands for. Height depends entirely on the support. Recipe leaf_length 0.13 m and width 0.048 m: as a leaflet, length is above the 0.03 to 0.1 m range and width is above 0.021 to 0.038 m; as a whole leaf it is shorter than 0.23 to 0.3 m. Recipe trunk_radius 0.05 m suits a young plant; old stems reach 0.3 to 0.38 m across. Recipe height 3.6 m is within the 3 to 9 m garden figure."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 12.0
+source = "https://landscapeplants.oregonstate.edu/plants/wisteria-sinensis"
+quote = "Deciduous vine, 30-40(100) ft [9-12(30) m], twines counter-clockwise. (min 3 m from NC State https://plants.ces.ncsu.edu/plants/wisteria-sinensis/ : \"will grow 10 to 20 feet high\")"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.23
+max = 0.3
+source = "https://landscapeplants.oregonstate.edu/plants/wisteria-sinensis"
+quote = "Leaves pinnately compound, 25-30 cm long, 7-13 leaflets (usually 11) (min 23 cm from https://climbers.lsa.umich.edu/wisteria-sinensis-2 : \"23-26cm long\")"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 7
+max = 13
+source = "https://landscapeplants.oregonstate.edu/plants/wisteria-sinensis"
+quote = "7-13 leaflets (usually 11)"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://climbers.lsa.umich.edu/wisteria-sinensis-2"
+quote = "Each leaflet is 3-7.5cm long and 2.1-3.3cm wide. (max 10 cm from Oregon State: \"each about 5-10 cm long\")"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.021
+max = 0.038
+source = "https://climbers.lsa.umich.edu/wisteria-sinensis-2"
+quote = "Each leaflet is 3-7.5cm long and 2.1-3.3cm wide. (max from Trees and Shrubs Online: \"1/2 to 1 1/2 in. wide\")"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://landscapeplants.oregonstate.edu/plants/wisteria-sinensis"
+quote = "Flowers usually blue-violet ... about 2.5 cm long, in 15-30 cm clusters (racemes)"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.02
+max = 0.027
+source = "https://gobotany.nativeplanttrust.org/species/wisteria/sinensis/"
+quote = "corollas 20–27 mm long"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://climbers.lsa.umich.edu/wisteria-sinensis-2"
+quote = "The fruit is a finely pubescent striated brown legume, 10-15cm in length"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.38
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=867"
+quote = "older specimens can reach a foot in diameter (0.3 m; max from https://www.fnai.org/species-communities/invasives/invasives-print?ID=174 : \"have a diameter up to 38 cm\")"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/60529663"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/96798101/large.jpeg"
+license = "CC BY 4.0"
+author = "Pavel Kacl"
+sha256 = "c9c9f9817035182223bc886a082eee3f953637278e647a0f583bd5a60c1240e1"
+width = 1024
+height = 770
+note = "A trained plant across a building front: bare interlaced brown stems with scores of hanging violet chains at many levels and young bronze-green leaves just opening."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/359557705"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/656027421/large.jpg"
+license = "CC0"
+author = "Llydia"
+sha256 = "c4f2c8eaff82e1f6bd2665bc3f59d1ca0d38086db92a470a0e0b4eadad37db7f"
+width = 576
+height = 1024
+note = "A wisteria climbing a post to the eaves: a narrow stem below, a heavy drooping crown of leaves and lilac chains above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/6157047"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/7719228/large.jpeg"
+license = "CC BY 4.0"
+author = "Dilrukshan Priyantha Wijesinghe"
+sha256 = "3afbe902f44f7e05db2243d6954fe3f2f05be1c93dbe3228131ba5f31a7c732c"
+width = 768
+height = 1024
+note = "Long thin stems running three storeys up a brick house, sparse and narrow, showing that the outline is entirely the support's."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/210094199"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/371669654/large.jpg"
+license = "CC0"
+author = "Alan Weakley"
+sha256 = "79bfb5d80ab7485a21753cbbe777619db53c99bfefda30c65da9c7bb903b7426"
+width = 1024
+height = 768
+note = "Two whole pinnate leaves lying flat: about a dozen pointed oval leaflets in opposite pairs plus an end leaflet."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/266409086"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/478663109/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "f8a20ad8fdb782b7871ddda8075382cddd18a53e8000a03e7f9a3e89704ba775"
+width = 1024
+height = 768
+note = "Old grey woody stems twisted and knotted around a fence, with short spurs bearing new flower chains."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/109934264"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/185375125/large.jpeg"
+license = "CC0"
+author = "Anthony A Simmons"
+sha256 = "0e583d061c091f5642c8b83dbc0f5d4bde82af8b5965d8e94a531f66f2d2e73a"
+width = 768
+height = 1024
+note = "One flower chain: pea flowers on slender stalks all round the axis, rounded standard petals open above, buds darker at the tip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/101575466"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/169649552/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb"
+sha256 = "e4c3556784ffd66ea076f4a814fe9281f7fdc06a3fb155c60bab5d26a1b31398"
+width = 683
+height = 1024
+note = "A velvety grey-brown pod, narrow at the stalk and widening to a club-shaped end with a few seed bumps."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/101575466"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/169649561/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb"
+sha256 = "83259d88a3c6e6bfeef23d97e2d1443c7eb540498bfdf74a4194d42839ea6a3d"
+width = 768
+height = 1024
+note = "Autumn leaves turning clear yellow."

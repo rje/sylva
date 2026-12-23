@@ -1,0 +1,196 @@
+species = "Jacaranda mimosifolia"
+genus = "Jacaranda"
+name = "Jacaranda"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Seasonally dry forests of Bolivia and northwestern Argentina; planted as a street and garden tree across the subtropics."
+spacing_m = [7.0, 12.0]
+
+[look]
+habit = "A deciduous (or briefly bare) tree with a short, often leaning or forked trunk and a broad, open, vase- to umbrella-shaped crown; light passes through it. Young trees are a long bare pole with huge leaves at the top. Grown trees spread as wide as or wider than tall in open sites."
+branching = "Forks low into a few ascending limbs that spread widely and divide into slender, slightly zigzag, crooked branches, giving a flat-topped or domed outline with clear gaps. Leaves and flower clusters sit at the outer ends; the inner crown is bare."
+bark = "Young: thin smooth grey-brown. Grown: dark grey to brown, rough, finely fissured and breaking into small thin scales."
+leaves = "Opposite, twice pinnate and fern-like: a main axis with 13 to 31 pairs-or-so of side branches (pinnae), each carrying 13 to 41 tiny narrow pointed leaflets in a flat comb, the end leaflet longer. Soft fresh to mid green. Leaves stand out in rosette-like sprays at shoot ends."
+flowers_fruit = "Loose upright-to-drooping pyramidal clusters of lavender-blue to violet tubular bells, 3 to 4 cm long, with a bent tube and flaring lips, covering the whole crown before the leaves in spring and carpeting the ground. Fruit a flat, round, wavy-edged woody capsule, green then brown, hanging in bunches and lasting long."
+seasons = "Southern Hemisphere natives flower October to November; northern plantings April to June, on bare or nearly bare wood. Summer: full ferny foliage, green pods. Winter: leaves yellow and fall late, brown pods hang."
+recognise = ["lavender-blue bell flowers over the whole crown", "fine fern-like twice-pinnate leaves", "flat round woody seed pods", "broad open crown on dark crooked limbs"]
+confused_with = "Silk tree or mimosa (pink puffball flowers, long flat pods) and royal poinciana (red flowers, long pods); in leaf their foliage looks similar."
+
+[build]
+closest = "japanese_maple"
+parts = ["trunk", "stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "Twice-pinnate leaves with thousands of millimetre leaflets need good cards or aggregate geometry that stays feathery at distance. The flowering state (crown of violet clusters on bare wood) is a separate season the recipe must be able to switch to. Heights and widths vary between sources; open-grown photos are wider than the quoted width."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/253313243"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/453542186/large.jpeg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "3bab35dc7926d48a67870689c3dbee1eb92d10491e4d1fee8b844de83c1926a7"
+width = 1024
+height = 768
+note = "Flowering tree in a car park: leaning forked dark trunk, very wide irregular crown of crooked limbs, violet clusters at the ends, petals on the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/35962241"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/56779164/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Cecilia C. Morgan (calimecita)"
+sha256 = "71e0221639e109dd8f6c8007049fff5002312256b19c305e4dbd6d0b57f611d9"
+width = 1024
+height = 1024
+note = "Courtyard tree in full flower: trunk forking low into slender ascending limbs forming a broad open rounded crown, sky visible all through it."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/37556744"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59560895/large.jpeg"
+license = "CC BY 4.0"
+author = "Matthew Fainman (mattf1996)"
+sha256 = "64395c46b642e24ea80c66a4d0830151b488059bc8f17197e7794147a4ac378f"
+width = 768
+height = 1024
+note = "Trunk fork: dark, rough, finely scaly bark with a stripped pale patch, and fern-like leaves on young stems beside it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/417003137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/768072642/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "2751062ae1ae621479ec59d6a4236264c35c1df01c3b6aca24217d6b275ae175"
+width = 1024
+height = 768
+note = "Shoot ends against the sky: long twice-pinnate leaves with regular pinnae and tiny pointed leaflets, two young green pods."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/335763759"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/610027749/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "eba1c88ca7b83d3a443a97fc8d034128eb613584febbde8a3a7d88b68155cbcb"
+width = 1024
+height = 768
+note = "Nearly bare pruned tree: short trunk forking into thick limbs, then many long slender ascending shoots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/192138801"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/337231304/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "726a669a7e8e8091279864c0b4fdd6cb3268a09957da36a46ed8a9336f2235b0"
+width = 1024
+height = 683
+note = "A flower cluster: branched stalk of lavender tubular bells with bent throats and flared lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/76781259"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/125575926/large.jpeg"
+license = "CC0 1.0"
+author = "Gustavo Puente (gustavopuente)"
+sha256 = "970959e063d042ed7041de87407dc56dc55ba8fd0edcec028f340899c0c0d00f"
+width = 1024
+height = 768
+note = "A bunch of flat rounded green capsules hanging from a branched stalk among the fern leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7.6
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/"
+quote = "Height: 25 ft. 0 in. - 50 ft. 0 in. (converted from feet; https://keys.lucidcentral.org/keys/v3/eafrinet/weeds/key/weeds/Media/Html/Jacaranda_mimosifolia_(Jacaranda).htm gives \"5-15 m tall\")"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/"
+quote = "Width: 15 ft. 0 in. - 25 ft. 0 in. (converted from feet; open-grown street trees in photos are often wider)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.45
+max = 0.51
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "Tree to at least 15 m tall and 45 cm dbh. [max from https://plants.ces.ncsu.edu/plants/jacaranda-mimosifolia/: \"its full height of 50 feet and 20 inches in diameter\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.45
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "Leaves bipinnate, 15-30 cm long, with 13-31 pinnae [max from https://keys.lucidcentral.org/keys/v3/eafrinet/weeds/key/weeds/Media/Html/Jacaranda_mimosifolia_(Jacaranda).htm: \"Twice-pinnately compound leaves, up to 45 cm long.\"]"
+
+[[trait]]
+name = "pinnae_per_leaf"
+unit = "count"
+min = 13
+max = 31
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "with 13-31 pinnae, these 1.3-2.1 cm apart on the rachis"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "each pinna 5-10 cm long with subwinged rachis"
+
+[[trait]]
+name = "leaflets_per_pinna"
+unit = "count"
+min = 13
+max = 41
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "and 13-41 sessile leaflets"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.003
+max = 0.012
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "these 3-12 mm long and 1-4 mm wide, narrowly elliptic, sharply acuminate"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.001
+max = 0.004
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "these 3-12 mm long and 1-4 mm wide"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.03
+max = 0.04
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "tubular-campanulate above a slightly narrowed neck which is conspicuously curved and slightly enlarged toward base, 3-4 cm long"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://keys.lucidcentral.org/keys/v3/eafrinet/weeds/key/weeds/Media/Html/Jacaranda_mimosifolia_(Jacaranda).htm"
+quote = "appear in dense 15 - 25 cm terminal clusters"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.032
+max = 0.06
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=11880"
+quote = "Fruit a compressed-orbicular capsule, often shallowly emarginate at the tip ... 3.2-6 cm long, 3.7-6 cm wide"

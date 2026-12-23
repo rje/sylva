@@ -1,0 +1,137 @@
+species = "Lavandula angustifolia"
+genus = "Lavandula"
+name = "English lavender"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Dry, sunny, limestone hillsides around the western Mediterranean; grown in gardens and in long field rows."
+spacing_m = [0.3, 0.9]
+
+[look]
+habit = "A low, rounded, dense cushion of grey-green shoots, wider than tall, with a halo of long thin flower stalks radiating up and out well above it, so in bloom the plant is a half sphere of purple points. Field rows merge into continuous humps. Young plants are tight; old ones woody, open in the middle and sprawling."
+branching = "A short woody base splitting at ground level into many stems. Upright, straight, square, hairy leafy shoots form the cushion. Each flower stalk is a slender unbranched (rarely once forked) four-angled stem, leafless except near its foot, ending in one spike."
+bark = "Only at the base: old wood grey-brown, shredding and peeling in thin strips."
+leaves = "Opposite pairs, very narrow linear to lanceolate with a blunt tip, margins rolled under, untoothed, one midrib. Grey-green to blue-green from fine white felt, matte. Small tufts of narrower leaves sit in the axils. Aromatic."
+flowers_fruit = "June to August: each stalk ends in a slim spike of stacked whorls, often with a gap below the lowest whorl. Each whorl has a few nearly stalkless flowers: ribbed, woolly, purple-tinged tubular calyx about 5 mm, with a two-lipped violet corolla (upper lip 2 lobes, lower 3) opening only a few at a time. Buds and calyces give most of the colour. Fruit: small nutlets."
+seasons = "Evergreen. Spring grey-green new shoots; stalks rise in late May; flowering June to August; then brown dry spikes until sheared; winter a compact silver-grey mound."
+recognise = ["many thin bare stalks each topped by one short purple spike", "narrow grey-green opposite leaves", "low hemispherical cushion with stalks radiating from it", "violet-purple colour of the whorled calyces and flowers"]
+confused_with = "Catmint or salvia (broader toothed or wrinkled leaves, leafy flower stems) and French lavender (L. stoechas: fat spike topped by upright petal-like bracts); rosemary has dark leaves and no bare stalks."
+
+[build]
+closest = "lavender"
+parts = ["stem", "leaf", "flower"]
+hard = "Hundreds of thin stalks, each with a spike of tiny flowers: stalks vanish or shimmer at distance, so the LOD and impostor paths need care. Spikes must be whorls with gaps, not solid purple cones. No sourced count of stalks per plant or flowers per whorl is used as a trait (a search snippet said 6 to 10; the page was not readable). Recipe leaf 0.09 x 0.015 m is outside the sources: length 0.01 to 0.045 m (Wikipedia gives 2 to 6 cm), width about 0.004 to 0.006 m. Recipe height 0.68 m is just above 0.3 to 0.6 m; crown_radius 0.46 m (0.92 m wide) is at the top of 0.6 to 0.9 m."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/"
+quote = "Height: 1 ft. 0 in. - 2 ft. 0 in."
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 0.6
+max = 0.9
+source = "https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/"
+quote = "Width: 2 ft. 0 in. - 3 ft. 0 in."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.01
+max = 0.045
+source = "http://www.treesandshrubsonline.org/articles/lavandula/lavandula-angustifolia/"
+quote = "mostly 1 to 1 3/4 in. long, occasionally longer, up to 3/16 in. wide. (min from NC State: \".4-1\\\" long\", https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.004
+max = 0.006
+source = "https://en.wikipedia.org/wiki/Lavandula_angustifolia"
+quote = "about 2–6 cm (1–2.5 in) long and 4–6 mm (3/16–1/4 in) wide. (Trees and Shrubs Online says up to 3/16 in.; its axillary leaves are narrower)"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.018
+max = 0.075
+source = "https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/"
+quote = "Flowers grow on a long-stalked, terminal spike that is .7-3\" long."
+
+[[trait]]
+name = "peduncle_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://plants.ces.ncsu.edu/plants/lavandula-angustifolia/"
+quote = "Peduncles are 2-6\". (max from https://en.wikipedia.org/wiki/Lavandula_angustifolia : \"leafless stems that are 10–30 cm (4–12 in) long\")"
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/296111790"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/533146754/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "35ab791412106baad9c0ca31b4bdca7bb1359a4cc99711be80064ce9acb9e9d1"
+width = 1024
+height = 768
+note = "A flowering clump in dry ground: a mass of thin green stalks radiating up and outward, each with one short violet spike held clear of the foliage."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/402692597"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/739286275/large.jpg"
+license = "CC BY 4.0"
+author = "Owen and Carol Fawcett."
+sha256 = "80411804c530bfed8792b804d0c690110ce2e7c90985edc23358028bf0580dbb"
+width = 771
+height = 1024
+note = "A large plant in grass: a half-dome of hundreds of slender stalks fanning out from the centre, spikes forming a halo around the low leafy core."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/20874356"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/32207478/large.jpg"
+license = "CC BY 4.0"
+author = "Skjold Søndergaard"
+sha256 = "64f815f0cb64c034e524c431ee878146a90d7cebb1393d3237423d6b7ff735b3"
+width = 768
+height = 1024
+note = "Narrow blunt silver-grey leaves with rolled margins in opposite pairs, crowded on upright shoots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/375610814"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/686681532/large.jpg"
+license = "CC BY 4.0"
+author = "Allison Zon"
+sha256 = "a044a94f9b84d46244640ff72fa5ab9de85a2f267b38973349690c44392ffd46"
+width = 768
+height = 1024
+note = "Spikes close up: stacked whorls of dark violet ribbed calyces with a few open two-lipped paler flowers."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/263417477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/473219192/large.jpg"
+license = "CC0"
+author = "Lauren N"
+sha256 = "523b89fda40d172992d5acb1b89603a0ad0d3e6e4a6ff8f1449d2cf2a08f817d"
+width = 1024
+height = 768
+note = "The cold-season plant: a tangle of bare old flower stalks over sparse silver-white leafy shoots and woody stems."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/146116463"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/251140541/large.jpeg"
+license = "CC BY 4.0"
+author = "Malte Krömer"
+sha256 = "84391d57125ec050d2ad4856796793185501e5884fc89b3695a013cc2c96078d"
+width = 768
+height = 1024
+note = "Upright young shoots with linear whitish leaves and small tufts in the axils, over brown soil litter."

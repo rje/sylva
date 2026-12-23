@@ -1,0 +1,137 @@
+species = "Rhododendron ponticum"
+genus = "Rhododendron"
+name = "Pontic rhododendron"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Moist, acid soils in woodland understorey (under oriental beech and alder around the Black Sea); invasive in Britain and Ireland, where it forms closed thickets."
+spacing_m = [1.5, 3.5]
+
+[look]
+habit = "A broad, dense evergreen mound, about as wide as tall, many stems from the base and foliage down to the ground in the open. Lower limbs sprawl, touch soil and root, so old plants and stands become impenetrable domes and thickets. In shade it is taller, leggier and more open, with leaves gathered at the ends of bare crooked stems."
+branching = "Several crooked stems from the base, curving outward and up. Growth is sympodial: each year's shoot ends in a bud or truss and two to several new shoots start just below it, giving tiers of forked branches at wide angles. Leaves cluster in a whorl-like rosette at the tip of each shoot; the wood behind is bare."
+bark = "Young shoots green, then brown; old stems grey-brown to reddish brown, fairly smooth and finely flaking or cracked."
+leaves = "Alternate but crowded into rosettes, oblanceolate to broadly elliptic, 2.5 to 4 times as long as wide, entire-looking margin, pointed tip, tapering to a short stout stalk. Thick and leathery, glossy dark green above with a pale sunken midrib and faint side veins; paler, matte yellowish green and hairless-looking below. Held level or drooping; in frost or drought they hang and roll."
+flowers_fruit = "Late May and June: domed terminal trusses of 8 to 20 flowers. Corolla widely funnel-bell shaped, 35 to 50 mm, five wavy lobes, lilac-pink to purple with greenish-yellow or brownish spots on the upper lobe; long curved stamens stick out. Buds are fat, pointed, with overlapping scales, darker pink when opening. Followed by upright clusters of narrow brown woody capsules that persist for over a year."
+seasons = "Evergreen. Flower buds sit at shoot tips all winter; flowering late May to June; pale upright new leaves push out just after; oldest leaves yellow and drop in late summer and autumn; dry brown capsule clusters remain."
+recognise = ["large glossy leathery elliptic leaves in rosettes at shoot ends", "round trusses of purple-pink funnel flowers with spotted upper petal and protruding stamens", "dense rounded evergreen mound to the ground", "upright clusters of brown capsules"]
+confused_with = "Cherry laurel (toothed leaves evenly along the shoot, small white flowers in spikes) or other rhododendrons: R. catawbiense has broader, rounder-tipped leaves; many garden hybrids have bigger trusses."
+
+[build]
+closest = "rhododendron"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "Leaves must sit as rosettes at shoot ends with bare wood behind, not scattered along twigs. A flower truss is 8 to 20 five-lobed funnel flowers with long stamens and needs real geometry up close and a good impostor far off. No source was found for stem diameter or for bark, so the bark text comes from photos and general looks. NC State gives smaller sizes (leaf 1 to 4 in, height 3 to 4 ft) that look like a garden or different plant; RHS and Trees and Shrubs Online are used. Recipe height 2.1 m is below the 2.5 to 4 m range (and at the bottom of 2 to 5 m); leaf length 0.16 m and width 0.068 m: width is above the 0.024 to 0.055 m range."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 5.0
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-ponticum/"
+quote = "Shrub or small tree, 2-5(-8) m. (RHS https://www.rhs.org.uk/plants/100610/rhododendron-ponticum/details gives 2.5-4 metres)"
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 2.5
+max = 4.0
+source = "https://www.rhs.org.uk/plants/100610/rhododendron-ponticum/details"
+quote = "Spread: 2.5-4 metres"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.18
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-ponticum/"
+quote = "6-18 x 2.4-5.5 cm, oblanceolate to broadly elliptic."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.024
+max = 0.055
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-ponticum/"
+quote = "6-18 x 2.4-5.5 cm, oblanceolate to broadly elliptic."
+
+[[trait]]
+name = "flowers_per_truss"
+unit = "count"
+min = 8
+max = 20
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-ponticum/"
+quote = "Flowers 8-20, in a dense truss."
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.035
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-ponticum/"
+quote = "Lilac-pink to purple, usually with greenish yellow flecks, campanulate, 35-50 mm"
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pontische_rododendron_struik_(Rhododendron_ponticum).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Pontische_rododendron_struik_%28Rhododendron_ponticum%29.jpg/1280px-Pontische_rododendron_struik_%28Rhododendron_ponticum%29.jpg"
+license = "CC BY-SA 3.0"
+author = "Rasbak"
+sha256 = "1274a8b615e6a6b6395876d215255f6ef540dcf5b7e42324d0f589327572cd4b"
+width = 1280
+height = 960
+note = "A broad mound covered in round purple trusses, foliage right to the ground; trusses sit all over the surface at shoot ends, each above a ring of dark leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Korina_2014-05-09_Rhododendron_ponticum_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Korina_2014-05-09_Rhododendron_ponticum_1.jpg/1280px-Korina_2014-05-09_Rhododendron_ponticum_1.jpg"
+license = "CC BY-SA 4.0"
+author = "Katrin Schneider / korina.info"
+sha256 = "3d13bef5ade6b5b86119fd62a26df91dd1aba2a5f1e4962b6e42608f0d9cf2de"
+width = 1280
+height = 855
+note = "Waterside shrubs forming a continuous billowing dome several metres across, branches reaching down to the water, flowering patchily in late spring."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Korina_2014-05-09_Rhododendron_ponticum_3.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Korina_2014-05-09_Rhododendron_ponticum_3.jpg/1280px-Korina_2014-05-09_Rhododendron_ponticum_3.jpg"
+license = "CC BY-SA 4.0"
+author = "Katrin Schneider / korina.info"
+sha256 = "96dd99ea1fd832b94065a2f8a3775aa7f353bf13dcc38b226468dd31b23b466b"
+width = 1280
+height = 853
+note = "Shoot ends with rosettes of long glossy leaves, pale midrib, pointed tips; new pale leaves standing upright in the centre of each whorl."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B4%D0%B6%D0%B0%D0%BD%D1%81%D0%BA%D0%B0_%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_Rhododendron_ponticum.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B4%D0%B6%D0%B0%D0%BD%D1%81%D0%BA%D0%B0_%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_Rhododendron_ponticum.jpg/1280px-%D0%A1%D1%82%D1%80%D0%B0%D0%BD%D0%B4%D0%B6%D0%B0%D0%BD%D1%81%D0%BA%D0%B0_%D0%B7%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%BA%D0%B0_Rhododendron_ponticum.jpg"
+license = "CC BY-SA 4.0"
+author = "ABesheva"
+sha256 = "234ce93284fb3d2ad08f3b15775136e30cd24643338a6d1711eb77d35c2826b3"
+width = 1280
+height = 960
+note = "Bare crooked grey-brown stems crossing behind a truss, with narrow dark leaves only near the tips."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Rhododendron_ponticum_actm_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Rhododendron_ponticum_actm_03.jpg/1280px-Rhododendron_ponticum_actm_03.jpg"
+license = "CC BY-SA 4.0"
+author = "Agnes Monkelbaan"
+sha256 = "d4d7cfc0390a15cec42de46a47d13f91c7597622fbb80b42be584cd9c3ffa590"
+width = 1280
+height = 960
+note = "One truss close up: a dome of funnel flowers with five wavy lobes, orange-yellow spots on the upper lobe and long curved magenta stamens."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Rhododendron_ponticum_actm_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Rhododendron_ponticum_actm_02.jpg/1280px-Rhododendron_ponticum_actm_02.jpg"
+license = "CC BY-SA 4.0"
+author = "Agnes Monkelbaan"
+sha256 = "4f03c71d151318d15055542c04606c6caed29c935ee784325ac5e93863d5d0f8"
+width = 1280
+height = 853
+note = "Flower bud opening: deep purple tight buds in pale green scales, set in a flat whorl of blue-green leaves with yellowish midribs."

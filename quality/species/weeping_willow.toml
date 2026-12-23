@@ -1,0 +1,159 @@
+species = "Salix babylonica"
+genus = "Salix"
+name = "Weeping willow"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Moist soil in full sun beside ponds and rivers; planted as a single specimen. Native to northern China, known mostly in cultivation."
+spacing_m = [10.0, 15.0]
+
+[look]
+habit = "A short, stout, often leaning trunk that divides low into a few heavy limbs, carrying a broad rounded dome about as wide as tall. Long thin shoots hang vertically from the whole outside, reaching to the ground or water, so the outline is a curtain with a ragged, lumpy top. Young trees are thinner and more open, with the hanging shoots already present."
+branching = "Limbs rise steeply at 30 to 60 degrees, then arch out and over. Secondary branches droop; the final shoots are unbranched whips hanging straight down, one to several metres long, yellow-brown to olive, side by side in sheets."
+bark = "Young: grey-green to yellow-brown, smoothish. Old: thick grey-brown to grey-black, with deep irregular furrows and interlacing ridges forming long diamonds, often with lichen."
+leaves = "Very narrow lance shape, long drawn-out tip, narrowed base, finely saw-toothed edge, one pale midrib with faint side veins. Thin; light green above, grey-green (glaucous) below. Alternate, on very short stalks, hanging along the whips and angled toward their ends."
+flowers_fruit = "Small slender catkins (2 to 5 cm) with the new leaves in April; separate male and female trees. Females release white fluff. Hardly visible on the whole tree."
+seasons = "One of the first to leaf (March to April, pale yellow-green) and last to drop (November). Summer: light green with grey flashes in wind. Autumn: greenish yellow to golden. Winter: bare hanging olive-brown whips over a dark trunk."
+recognise = ["Curtains of long vertical whips nearly reaching the ground", "Very narrow pointed leaves, paler below", "Broad dome on a short thick furrowed trunk", "Pale yellow-green colour and early spring leaves"]
+confused_with = "Golden weeping willow (Salix x sepulcralis 'Chrysocoma'), the common one in Europe: bright yellow twigs. White willow: upright-spreading crown with silvery leaves and no long vertical curtains. Weeping silver birch: white bark and triangular leaves."
+
+[build]
+closest = "weeping_willow"
+parts = ["trunk", "leaf", "flower"]
+hard = "Thousands of long hanging whips that must read as separate sheets with gaps, reach near the ground without passing through it, and move in wind. Many photos labelled weeping willow are hybrids. Recipe sizes outside sources: trunk diameter 1.16 m (radius 0.58) against 0.6 to 0.8 m; crown width 12.4 m slightly over 9 to 12 m; leaf_length 0.165 m just over 0.16 m."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Salix_babylonica_large_mature_tree_2.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/b/bf/Salix_babylonica_large_mature_tree_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Willow Coville"
+sha256 = "a4b22224aec0077af6691145aaa27a451a4ea1831c96aaee19f01230d8e09c38"
+width = 675
+height = 900
+note = "Open-grown tree on a playing field: short furrowed trunk forking low, heavy rising limbs, and foliage hanging in separate long tresses with sky between."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Salix_babylonica_in_Golden_Valley_Tree_Park,_May_2022.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Salix_babylonica_in_Golden_Valley_Tree_Park%2C_May_2022.jpg/1280px-Salix_babylonica_in_Golden_Valley_Tree_Park%2C_May_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Calistemon"
+sha256 = "e6530e4d65116a30dfc9e4f208ca82d8b47319385bcd472d902ed05679fe65f5"
+width = 1280
+height = 1707
+note = "Old leaning trunk, thick and deeply ridged, with a new dome of hanging whips that almost brush the grass; some leaves turning yellow."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:A-bombed_tree_(salix_babylonica,_E17b34-01)_No.3.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/A-bombed_tree_%28salix_babylonica%2C_E17b34-01%29_No.3.jpg/1280px-A-bombed_tree_%28salix_babylonica%2C_E17b34-01%29_No.3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "かるちる"
+sha256 = "ceec4d2240beb474aabf09bc7c54c93232eb5522b80c74d05e03260eab6e1154"
+width = 1280
+height = 960
+note = "A small old specimen in Hiroshima, propped: hanging light yellow-green shoots from short horizontal limbs."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Salix_babylonica_-_Trauerweide.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Salix_babylonica_-_Trauerweide.jpg/1280px-Salix_babylonica_-_Trauerweide.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "5snake5"
+sha256 = "1b14333b325926f213ad22050aa6e11df5db48ff6d4d3325b90a2490ef58e895"
+width = 1280
+height = 848
+note = "Winter silhouette: tall rounded dome, dense fine branching above and hanging whips below, to the ground."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Salix_babylonica_f._babylonica_50D_0199.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Salix_babylonica_f._babylonica_50D_0199.jpg/1280px-Salix_babylonica_f._babylonica_50D_0199.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "SAplants"
+sha256 = "47c1d30119aa60d39ce63da3ca086790d3baac237e2d92093ef342878f82f091"
+width = 1280
+height = 853
+note = "Curtain from below: whips fall in parallel bundles with leaves all along them."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Salix_babylonica_bark_close-up_1.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/3/35/Salix_babylonica_bark_close-up_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Willow Coville"
+sha256 = "b345168686026dffcad4f0abb05f1981162156085808ad82f32c8ffc22ebd5de"
+width = 675
+height = 900
+note = "Grey-brown ridges with deep furrows showing reddish-brown, patched with lichen."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:2026-08-08_10_45_11_Bark_on_a_Weeping_Willow_within_Colonial_Lake_Park_in_Lawrence_Township,_Mercer_County,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/2026-08-08_10_45_11_Bark_on_a_Weeping_Willow_within_Colonial_Lake_Park_in_Lawrence_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-2026-08-08_10_45_11_Bark_on_a_Weeping_Willow_within_Colonial_Lake_Park_in_Lawrence_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "cb8b364ec0a2fcd74dd30886536417f4ed60e4f1bebda0d2e26a42de9cca59e5"
+width = 1280
+height = 1707
+note = "Old trunk: interlacing raised ridges forming long diamonds with deep dark furrows."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Salix_babylonica_alternate_leaves.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/7/73/Salix_babylonica_alternate_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Willow Coville"
+sha256 = "0d03375225c340e3f67e227caa45f138589891d6a7023edbffc4bd786153b739"
+width = 675
+height = 900
+note = "Narrow finely toothed leaves with long tips, alternate on a yellow-green hanging shoot, pale midrib."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9
+max = 20
+source = "https://landscapeplants.oregonstate.edu/plants/salix-babylonica"
+quote = "\"usually grows to 30-40 ft (9-12 m) tall with a similar spread\" (min). Max from https://apps.worldagroforestry.org/treedb2/AFTPDFS/Salix_babylonica.PDF: \"tree to 20 m tall\"."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9
+max = 12
+source = "https://landscapeplants.oregonstate.edu/plants/salix-babylonica"
+quote = "usually grows to 30-40 ft (9-12 m) tall with a similar spread"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 0.8
+source = "https://apps.worldagroforestry.org/treedb2/AFTPDFS/Salix_babylonica.PDF"
+quote = "short-lived tree to 20 m tall and d.b.h. of 60-80 cm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.075
+max = 0.16
+source = "https://landscapeplants.oregonstate.edu/plants/salix-babylonica"
+quote = "\"7.5-15 cm (3-6 inches) long\"; max from the agroforestry sheet: \"Leaves lanceolate to linear lanceolate, 9-16 cm long, 0.5-1.5 cm wide\""
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.02
+source = "https://landscapeplants.oregonstate.edu/plants/salix-babylonica"
+quote = "\"1.3-2 cm (0.5-0.75 inches) wide\" (max); min from the agroforestry sheet: \"0.5-1.5 cm wide\""
+
+[[trait]]
+name = "male_catkin_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://plants.ces.ncsu.edu/plants/salix-babylonica/"
+quote = "\"measures 1 to 2 inches long\" (converted)"

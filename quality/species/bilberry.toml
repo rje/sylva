@@ -57,14 +57,14 @@ note = "Summer foliage from above: thin fresh green ovate leaves with fine even 
 
 [[photo]]
 shows = "detail"
-page = "https://www.inaturalist.org/observations/316991722"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572839349/large.jpg"
+page = "https://www.inaturalist.org/observations/332164781"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/602751231/large.jpg"
 license = "CC BY 4.0"
-author = "Thomas Gyselinck"
-sha256 = "4a14eaef42c96d6cf07fb46653c16b71683313244b853a54bd23d6e2a1cf5164"
-width = 1024
-height = 602
-note = "Stem close up (left panel; the other panels are a hybrid and cowberry): sharp ridges or narrow wings along a smooth green stem, a small bud at the leaf base."
+author = "Kieran Roy Powell"
+sha256 = "e3df4c2b0dce3acba7aafddf4bdd1479f6d395700dd970f0ee39743e7c82c08d"
+width = 768
+height = 1024
+note = "Stem close up in early spring: erect bright green twigs with sharp ridges running along them, dotted dark, small alternate pale buds, one dead grey twig among them."
 
 [[photo]]
 shows = "season"

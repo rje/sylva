@@ -1,0 +1,159 @@
+species = "Acer palmatum"
+genus = "Acer"
+name = "Japanese maple"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Understorey of moist woodland in Japan and Korea; in gardens in sun or part shade, sheltered from wind."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "A small tree, usually with several stems fanning from a very short base like a vase, opening into a rounded or dome-shaped crown that is often wider than tall. Foliage is held in flat, horizontal, overlapping layers with gaps between them. In shade the layers are thinner and flatter; in the open denser. Young plants are upright; old ones broad and low."
+branching = "Stems divide low (often below 1 m) into many smooth, sinuous limbs rising at 20 to 50 degrees, then spreading flat at the ends. Branching is opposite, and shoots usually end in a fork of two. Twigs very thin, hairless, red to green."
+bark = "Young: smooth, green or red. Grown: smooth grey-brown to grey with thin pale vertical streaks, lichen patches and shallow wrinkles round old branch scars. Old trunks stay smooth, with no deep furrows."
+leaves = "Palmate, hand-like, about as wide as long, cut half to two thirds or more into 5 to 7 (up to 9) long pointed lobes radiating from one point, each lobe with a main vein and finely double-toothed edges. Thin, hairless apart from vein axils below. Opposite, on slender often red stalks, held flat."
+flowers_fruit = "Small purple-red flowers in little loose clusters as the leaves open. Paired winged seeds (samaras), each 1.3 to 2 cm, spread at a wide angle, red to pink in summer, drying tan in autumn."
+seasons = "April: fresh leaves, often red-tinged, with tiny flowers. Summer: green (purple forms: burgundy fading to olive-bronze), red seeds. October to November: scarlet, orange or yellow. December to March: bare fine forked twigs."
+recognise = ["Small deeply cut leaves with 5 to 7 pointed, toothed lobes", "Several smooth sinuous stems from a low base", "Flat layered tiers of foliage in a broad dome", "Vivid red or orange autumn colour"]
+confused_with = "Fullmoon maple (Acer japonicum): rounder leaves with 7 to 11 shallow lobes. Sweetgum: tall single trunk and alternate thick leaves. Red maple: much taller, leaves with 3 to 5 shallow lobes, pale below."
+
+[build]
+closest = "japanese_maple"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Flat foliage layers with leaves facing up, and a clean multi-stem vase of thin sinuous limbs. Lobes must be deep and sharp-tipped. No trunk diameter range found (a bole of up to 0.7 m is reported as a maximum by temperate.theferns.info; recipe diameter is 0.44 m). The recipe's summer colour is that of a purple cultivar; the wild species is green. Recipe height, width and leaf size fall inside the sourced ranges."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Acer_Palmatum_Japanese_Maple_Tree_autumn_Newton_Massachusetts.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Acer_Palmatum_Japanese_Maple_Tree_autumn_Newton_Massachusetts.jpg/1280px-Acer_Palmatum_Japanese_Maple_Tree_autumn_Newton_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "EgorovaSvetlana"
+sha256 = "ee00a04e6ad88a58036f458aba1457956edcdf12f0c4b507dc89be3488018fb7"
+width = 1280
+height = 1707
+note = "Autumn tree with many stems fanning from a short base into a dense rounded red crown in layers."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Acer_Palmatum_Japanese_Maple_Tree_Spring_Newton_Massachusetts.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Acer_Palmatum_Japanese_Maple_Tree_Spring_Newton_Massachusetts.jpg/1280px-Acer_Palmatum_Japanese_Maple_Tree_Spring_Newton_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "EgorovaSvetlana"
+sha256 = "62a9f089c64b91294a059c4ed2da5838bdd9a12cb0a62f1c5bf1fc6c66b30562"
+width = 1280
+height = 1707
+note = "Spring: short trunk splitting at knee height into many smooth ascending limbs, thin red-bronze young foliage."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Acer_Palmatum_Japanese_Maple_Tree_Winter_Newton_Massachusetts.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Acer_Palmatum_Japanese_Maple_Tree_Winter_Newton_Massachusetts.jpg/1280px-Acer_Palmatum_Japanese_Maple_Tree_Winter_Newton_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "EgorovaSvetlana"
+sha256 = "47f8329a39f7bcb17fbc4681f915787a59173aedbd64eb8532a59d92c5285951"
+width = 1280
+height = 1707
+note = "Winter snow on a multi-stemmed tree shows the whole frame: vase of limbs and fine twigs in flat sprays."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Japanese_Maple_Acer_Palmatum_Tree_Branches_Winter_Newton_Massachusetts.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Japanese_Maple_Acer_Palmatum_Tree_Branches_Winter_Newton_Massachusetts.jpg/1280px-Japanese_Maple_Acer_Palmatum_Tree_Branches_Winter_Newton_Massachusetts.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "EgorovaSvetlana"
+sha256 = "092cee6ad22d03e0183781a9197bb97bb80681f506d7239eac0a8dbe7a43a03d"
+width = 1280
+height = 1707
+note = "Snow along long, nearly level limbs with side shoots in one plane, drooping at the ends."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:2021-03-03_09_54_37_Japanese_Maple_bark_along_Dunmore_Avenue_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/2021-03-03_09_54_37_Japanese_Maple_bark_along_Dunmore_Avenue_in_the_Parkway_Village_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-2021-03-03_09_54_37_Japanese_Maple_bark_along_Dunmore_Avenue_in_the_Parkway_Village_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "0037d03dcbeebf0b74e097dfb70f5cf6ed5fccafbbd7423ec04d73ecbdb10de9"
+width = 1280
+height = 1707
+note = "Grey-brown smooth trunk with pale vertical streaks, mottling and no furrows."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Acer_palmatum_bark_1_LR.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Acer_palmatum_bark_1_LR.jpg/1280px-Acer_palmatum_bark_1_LR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "PumpkinSky"
+sha256 = "a4aae524a3aef17306842aead75cef166b90a10a428a9f44a569844d829ac874"
+width = 1280
+height = 850
+note = "Close up: mottled grey smooth bark with a ringed branch scar."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Acer_palmatum_subsp._amoenum_in_Hackfalls_Arboretum_(6).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Acer_palmatum_subsp._amoenum_in_Hackfalls_Arboretum_%286%29.jpg/1280px-Acer_palmatum_subsp._amoenum_in_Hackfalls_Arboretum_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Golik"
+sha256 = "58151f8d3e63ae10cac69fea0a227ced7bd2f7f335eb248601af03a5b4d8ba4f"
+width = 1280
+height = 853
+note = "Green layered sprays (subsp. amoenum) of 7-lobed leaves held flat, with red paired seeds."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:2023-11-17_11_15_01_Fruit_and_leaves_on_a_Japanese_Maple_changing_color_in_autumn_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/2023-11-17_11_15_01_Fruit_and_leaves_on_a_Japanese_Maple_changing_color_in_autumn_along_Aquetong_Lane_in_the_Mountainview_section_of_Ewing_Township%2C_Mercer_County%2C_New_Jersey.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Famartin"
+sha256 = "94e1396a8bdb1b876fd1937d89e98c180cd387b331e0e60e9c4e150beb72ae5b"
+width = 1280
+height = 1707
+note = "Red autumn leaves with seven slender toothed lobes radiating from one point, red stalks, dry winged seeds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.5
+max = 10
+source = "https://en.wikipedia.org/wiki/Acer_palmatum"
+quote = "\"reaching heights of 6 to 10 m (20 to 33 ft)\" (max). Min from https://landscapeplants.oregonstate.edu/plants/acer-palmatum: \"tree or shrub, 15-25 ft (4.5-7.6 m), multi-trunked\"."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.5
+max = 10
+source = "https://en.wikipedia.org/wiki/Acer_palmatum"
+quote = "reaching a mature width of 4.5 to 10 m (15 to 33 ft)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://landscapeplants.oregonstate.edu/plants/acer-palmatum"
+quote = "\"Leaves simple, opposite, 5-13 cm long\". Max set to 0.12 from https://en.wikipedia.org/wiki/Acer_palmatum: \"4–12 cm (1+1⁄2–4+3⁄4 in) long and wide\"."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Acer_palmatum"
+quote = "The leaves are 4–12 cm (1+1⁄2–4+3⁄4 in) long and wide, palmately lobed with five, seven, or nine acutely pointed lobes."
+
+[[trait]]
+name = "lobes_per_leaf"
+unit = "count"
+min = 5
+max = 9
+source = "https://landscapeplants.oregonstate.edu/plants/acer-palmatum"
+quote = "5-7(9) deeply cut lobes, lobes are lance- ovate to lance-oblong in shape, doubly serrate"
+
+[[trait]]
+name = "samara_length"
+unit = "m"
+min = 0.013
+max = 0.02
+source = "https://landscapeplants.oregonstate.edu/plants/acer-palmatum"
+quote = "Fruit (samara) 1.3-2 cm long, spread at obtuse angle"

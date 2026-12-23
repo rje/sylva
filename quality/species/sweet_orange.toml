@@ -1,0 +1,164 @@
+species = "Citrus × sinensis"
+genus = "Citrus"
+name = "Sweet orange"
+biome = "garden"
+layer = "shrub"
+tree = true
+habitat = "Grown in orchards, gardens and courtyards in frost-free subtropical and Mediterranean climates; not known wild."
+spacing_m = [4.0, 6.0]
+
+[look]
+habit = "A small evergreen tree with a short single trunk (often 0.4 to 1 m clear, grafted) and a dense, rounded, dome-shaped crown that often reaches close to the ground. Young orchard trees are a neat ball on a stick; old unpruned trees are taller, more open, sometimes with several upright limbs from low down."
+branching = "Trunk forks low into 3 to 5 ascending limbs that divide often into a dense mass of thin green twigs, angled when young, sometimes with a single blunt spine in the leaf axil. New flush shoots are upright, pale yellow-green and stand out of the dome."
+bark = "Thin, smooth to finely cracked, grey-brown, often blotched with pale grey-green lichen and green algae. Young twigs stay green."
+leaves = "Alternate, leathery, glossy, dark green above and paler below, elliptic to ovate with a pointed tip, edge entire or very finely scalloped, one clear midrib with faint side veins, blade often folded slightly upward along the midrib. Short stalk with a narrow wing and a visible joint where it meets the blade. Spread evenly and densely, hiding most twigs."
+flowers_fruit = "White, waxy, 4 or 5 narrow petals in a star with a tuft of yellow stamens, singly or in small clusters at shoot ends in spring. Fruit a round to slightly oval berry with finely pitted skin, green turning orange (or staying yellow-green in warm wet places), hanging singly or in small groups mostly on the outside of the crown; ripe fruit and flowers can be on the tree together."
+seasons = "Evergreen. Spring: white flowers and pale new flush, often with last season's ripe fruit. Summer: small green fruit. Autumn to winter: fruit colouring orange."
+recognise = ["dense rounded evergreen dome on a short trunk", "glossy pointed elliptic leaves with a jointed, narrowly winged stalk", "round orange fruit dotted over the outside of the crown", "small white star-shaped flowers"]
+confused_with = "Lemon (more open, pale leaves, oval fruit with a nipple, purple-tinged buds) and bitter orange (broader winged leaf stalks, rougher, redder-orange fruit)."
+
+[build]
+closest = "olive_tree"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "The very dense glossy crown needs many leaves without becoming a solid blob; fruit must sit at the surface of the crown. Height sources differ widely (orchard and container trees are much smaller than seedling trees). The only trunk diameters found are from seven-year-old trees. No clear sweet orange bark close-up was found: the bark photo is a lichen-covered trunk with a plant tag."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Starr-130605-2244-Citrus_sinensis-Navel_orange_grove-Ehu_Rd_Piiholo-Maui_(24915826360).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Starr-130605-2244-Citrus_sinensis-Navel_orange_grove-Ehu_Rd_Piiholo-Maui_%2824915826360%29.jpg/1280px-Starr-130605-2244-Citrus_sinensis-Navel_orange_grove-Ehu_Rd_Piiholo-Maui_%2824915826360%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0 us"
+author = "Forest and Kim Starr"
+sha256 = "d74c3e44b0a02e3d70ed432d462352b0eea53d77aa1e46e097752851a79c3d56"
+width = 1280
+height = 960
+note = "Young orchard trees: each a tidy rounded dome on a single short trunk, dense to the tips, with upright shoots ruffling the outline."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/261012600"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/468841433/large.jpeg"
+license = "CC BY 4.0"
+author = "Carlos Mosquera (carlosmosquera)"
+sha256 = "10047fe2e1ef4281f2b5afde4ddf9bd0cf47f084730471fd88cef88dfede92fd"
+width = 450
+height = 1024
+note = "Older garden tree: single trunk forking at about 1 m into several ascending limbs that divide repeatedly, green fruit in clusters; trunk pale with lichen."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/64844145"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/104314361/large.jpeg"
+license = "CC BY 4.0"
+author = "Danielle (morere-spiders)"
+sha256 = "f01e51e902b3cf740e50f898d1410f237e9b2ef67d9b1bb6ff5b77843f01b055"
+width = 1024
+height = 768
+note = "Trunk close up: thin dark brown, finely rough bark heavily patched with pale grey-green lichen (the metal tag is a plot marker)."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Citrus_sinensis_Lucca_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Citrus_sinensis_Lucca_02.jpg/1280px-Citrus_sinensis_Lucca_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Syrio"
+sha256 = "3b54c6006cf8dde5b65cf896e7abcd8f342d047f6bf6844095834580305a67d4"
+width = 1280
+height = 960
+note = "Upper side: long elliptic pointed glossy leaves, entire edge, folded along a pale midrib, clustered around the shoot tip."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Starr-170224-0919-Citrus_sinensis-Olinda_Valencia_flowers_fruit_leaves-Hawea_Pl_Olinda-Maui_(33225621992).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Starr-170224-0919-Citrus_sinensis-Olinda_Valencia_flowers_fruit_leaves-Hawea_Pl_Olinda-Maui_%2833225621992%29.jpg/1280px-Starr-170224-0919-Citrus_sinensis-Olinda_Valencia_flowers_fruit_leaves-Hawea_Pl_Olinda-Maui_%2833225621992%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0 us"
+author = "Forest and Kim Starr"
+sha256 = "bcb06c176bef369a7f006e4f2a1d514179bb2ab16df894273fd30ec5426cbf91"
+width = 1280
+height = 960
+note = "Spring: ripe fruit, white flowers and bright new leaf flush together against old dark leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:OrangeBloss_wb.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/b/b0/OrangeBloss_wb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "Ellen Levy Finch (Elf)"
+sha256 = "66d150754933b2f7fdd456c14203813021bdef3804a523c2b4884a88bb57071c"
+width = 578
+height = 509
+note = "Close view of white five-petalled flowers with yellow stamens beside pitted round orange fruit."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Citrus_sinensis_Lucca_04.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Citrus_sinensis_Lucca_04.jpg/1280px-Citrus_sinensis_Lucca_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Syrio"
+sha256 = "5de2ec2743ef48d9b6d7e3e97899ce92e6d62ed378f3fd3b5e89e57fac176136"
+width = 1280
+height = 960
+note = "A ripening fruit with finely pitted skin hanging on a short stalk among dark drooping leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.4
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/citrus-x-sinensis/"
+quote = "Height: 8 ft. 0 in. - 30 ft. 0 in. (converted from feet; https://uses.plantnet-project.org/en/Citrus_sinensis_(PROSEA) gives \"Evergreen tree, 6-15 m tall, with rounded crown\", which describes unpruned, partly seedling trees)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 4.6
+source = "https://plants.ces.ncsu.edu/plants/citrus-x-sinensis/"
+quote = "Width: 8 ft. 0 in. - 15 ft. 0 in. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Citrus_sinensis_(PROSEA)"
+quote = "Leaves alternate, elliptic to ovate, 5-15 cm × 2-8 cm, rounded at base, margins undulate to crenate"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://uses.plantnet-project.org/en/Citrus_sinensis_(PROSEA)"
+quote = "Leaves alternate, elliptic to ovate, 5-15 cm × 2-8 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://uses.plantnet-project.org/en/Citrus_sinensis_(PROSEA)"
+quote = "petioles 1-3 cm long, narrowly winged, articulated at both ends."
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://uses.plantnet-project.org/en/Citrus_sinensis_(PROSEA)"
+quote = "Flowers axillary, in few-flowered racemes or singly, 2-3 cm in diameter, bisexual, fragrant, pentamerous"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Citrus_sinensis_(PROSEA)"
+quote = "Fruit a subglobose berry, 4-12 cm in diameter [min taken from https://plants.ces.ncsu.edu/plants/citrus-x-sinensis/: \"can vary in size from 2-5\\\" in diameter\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.12
+max = 0.17
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9205213/"
+quote = "Scion trunk diameter 1 (cm) ... Trunk diameters were based on trunk circumference measurements, 10 cm above and 10 cm below the graft union. [Note: Table 2 of 19 Valencia selections; values run 12.2 to 17.0 cm on seven-year-old orchard trees 3.56-4.50 m tall, so older trees are stouter]"

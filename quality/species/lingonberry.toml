@@ -35,36 +35,36 @@ note = "A wild mat beside a rock: many short upright stems with small glossy ova
 
 [[photo]]
 shows = "leaf"
-page = "https://www.inaturalist.org/observations/316991722"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572847189/large.jpg"
+page = "https://www.inaturalist.org/observations/105171524"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/176400927/large.jpg"
 license = "CC BY 4.0"
-author = "Thomas Gyselinck"
-sha256 = "68b09a3d79fbc241e29bd900d22d5a41f753f9352f356f5b03112bf32e33f5d2"
-width = 1024
-height = 486
-note = "Comparison plate, use the right-hand panel only: lingonberry leaf oval, glossy, entire with rolled edge, sunken midrib and net veins (others are bilberry and a hybrid)."
+author = "Tom Scavo"
+sha256 = "5427a58c6d39daeb1f8899d198a8d5b4eb637aadaf1a3e810f114385cb869b75"
+width = 768
+height = 1024
+note = "Leaves from above on a fruiting shoot: oblong-oval, glossy, entire with the edge rolled down, sunken midrib, crowded at the tip over red berries."
 
 [[photo]]
 shows = "leaf"
-page = "https://www.inaturalist.org/observations/316991722"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572843349/large.jpg"
-license = "CC BY 4.0"
-author = "Thomas Gyselinck"
-sha256 = "4e969b9c683711114bcca81965407967ae025d398aa74ac151cf5e2c1999fb0c"
-width = 1024
-height = 474
-note = "Comparison plate, right-hand panel: the pale underside of a lingonberry leaf dotted with small dark glands."
+page = "https://commons.wikimedia.org/wiki/File:Vaccinium_vitis-idaea_sl4.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Vaccinium_vitis-idaea_sl4.jpg/1280px-Vaccinium_vitis-idaea_sl4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "d78c603f85a704b60cbadb309d5d07f631c6488f78a194ecd41903f21d1d23bc"
+width = 1280
+height = 1280
+note = "One leaf, both sides with a 10 mm scale: left the glossy upper side with sunken net veins, right the pale underside dotted all over with small dark glands; edge turned under, tip notched."
 
 [[photo]]
 shows = "branching"
-page = "https://www.inaturalist.org/observations/316991722"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572839349/large.jpg"
-license = "CC BY 4.0"
-author = "Thomas Gyselinck"
-sha256 = "4a14eaef42c96d6cf07fb46653c16b71683313244b853a54bd23d6e2a1cf5164"
-width = 1024
-height = 602
-note = "Comparison plate, right-hand panel: round downy pale stem, unlike bilberry's green angled stem."
+page = "https://commons.wikimedia.org/wiki/File:Vaccinium_vitis-idaea_kz1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Vaccinium_vitis-idaea_kz1.jpg/1280px-Vaccinium_vitis-idaea_kz1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "f35d2ac908305b3533196123b47963daf36094402d73c371393cc862e0a6aa6d"
+width = 1280
+height = 854
+note = "Stem close up: round, brown to reddish, thickly downy, with small buds and short downy leaf stalks set alternately; unlike bilberry's green angled stem."
 
 [[photo]]
 shows = "detail"

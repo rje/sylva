@@ -1,0 +1,148 @@
+species = "Hedera helix"
+genus = "Hedera"
+name = "English ivy"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Woodland floor, tree trunks, rocks and walls in Europe; shade tolerant, invasive in North America and Australia."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "Two forms. Juvenile: trailing or climbing stems that lie flat on ground, bark or wall, rooting as they go, making a single shingled layer of lobed leaves all facing the light; on the ground a mat ankle to shin deep, on a trunk a close sleeve that follows its shape. Adult: high in the light it puts out stiff, bushy shoots standing 0.3 to 1 m or so proud of the support, with unlobed leaves, flowers and berries. Old plants become a heavy shrubby mass on top of walls and in crowns, with bare rooty stems below."
+branching = "Juvenile stems are round, thin, green to purple-brown, branching alternately in a herringbone fan pressed to the surface and crossing into a net. Short aerial rootlets form dense brushes on the side touching the support. Adult shoots have no rootlets, are thicker, and branch upward and outward."
+bark = "Young stems green or purplish-brown with fine star-shaped hairs; old climbing stems light brown to grey-brown, shallowly ridged and furrowed, hairy with dead brown rootlets, sometimes fused where they cross."
+leaves = "Alternate, leathery, glossy. Juvenile: 3 to 5 triangular lobes, heart-shaped to squared base, dark green with conspicuous whitish-green veins radiating from the stalk (palmate), paler yellow-green underneath; long stalks twist so blades lie in one plane without much overlap. Adult (flowering shoots): unlobed, oval to rhombic, wedge base, pointed tip, plainer veins, sticking out all round the stem. Winter leaves can turn bronze or purple."
+flowers_fruit = "September to November: rounded umbels of small yellow-green five-petalled flowers, several umbels in a cluster at the tips of adult shoots. Berries 5 to 10 mm, green then blue-black, ripening late winter to spring, in round heads."
+seasons = "Evergreen. April to June bright pale new leaves; summer dark glossy; September to November flowers; December to March black berries, some leaves bronzed."
+recognise = ["glossy dark three to five lobed leaves with pale radiating veins", "leaves shingled flat over a trunk, wall or ground in one layer", "stems glued on by short brushy rootlets", "unlobed leaves and round black berry heads on bushy upper shoots"]
+confused_with = "Boston ivy or Virginia creeper (deciduous, thinner leaves, tendrils with sticky pads, red autumn colour); grape leaves are toothed and matte."
+
+[build]
+closest = "english_ivy"
+parts = ["stem", "leaf", "root", "flower", "fruit"]
+hard = "Ivy takes the shape of what it grows on, so a free-standing plant is wrong: it needs a support or ground to spread over. Leaves must lie nearly in the surface plane, face out and interlock, not stick out at random; adult shoots need a second leaf shape. Rootlets have no sourced size. Stem diameter sources are weak and wide (NYBG: mature stems up to 25 cm; young stems a few mm, no usable quote), so only an upper figure is in prose. Climbing height 3.2 m in the recipe is below the usual 6 to 24 m of a grown climber, fine for a young plant or wall; leaf 0.14 x 0.12 m is above the juvenile 0.04 to 0.12 m long and 0.04 to 0.07 m wide."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.0
+max = 24.0
+source = "https://plants.ces.ncsu.edu/plants/hedera-helix/"
+quote = "rapidly grows 20 to 80 feet high and 3 to 50 feet wide. (climbing height; as a ground cover it is a low mat)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c4a3febc-0516-4d68-83ff-3712dd984839"
+quote = "Non-flowering leaves: 4–12 cm long and 4–7 cm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c4a3febc-0516-4d68-83ff-3712dd984839"
+quote = "Non-flowering leaves: 4–12 cm long and 4–7 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c4a3febc-0516-4d68-83ff-3712dd984839"
+quote = "Non-flowering shoots petioles 2–10(–13) cm long."
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 5
+source = "https://plants.ces.ncsu.edu/plants/hedera-helix/"
+quote = "3-5 palmate lobes with palmate venation when juvenile"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c4a3febc-0516-4d68-83ff-3712dd984839"
+quote = "Fruit dull dark blue to black, 5–10 mm diam."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/21821253"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/33804444/large.jpeg"
+license = "CC BY 4.0"
+author = "Crap Fou"
+sha256 = "24919afca796fcd9df01af10c01ed83675e1c3561b9b81b66329bae181ad4246"
+width = 768
+height = 1024
+note = "A tree trunk and lower crown wrapped in a thick shaggy mass of ivy that hides the bark and bulges out in bushy clumps."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/162152341"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/280351861/large.jpg"
+license = "CC0"
+author = "Ian Wolfe"
+sha256 = "55b58e12fc9dbf9d77e946a0504e2f97bcf53ce6a6ee4233770e76a3ad724caa"
+width = 768
+height = 1024
+note = "A sheet of ivy hanging over a brick wall: leaves shingled in one layer, all facing out, thinning at the lower edge."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/32098007"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/50310737/large.jpeg"
+license = "CC BY 4.0"
+author = "Alexis Tinker-Tsavalas"
+sha256 = "207a761a84ecf1dfaa1ed0337e24f1e9e3cb2433e96956d0a56d8df6139f37b4"
+width = 1024
+height = 768
+note = "Juvenile leaves from above: three to five broad triangular lobes, dark grey-green with bold pale veins fanning from the stalk, lying flat."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/90799838"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/150098750/large.jpg"
+license = "CC BY 4.0"
+author = "pavlaki1968"
+sha256 = "e4c2c2014c95174c9e479fd8e78248af1288f0420c4567981c63335c3bcd43f5"
+width = 1024
+height = 768
+note = "An adult shoot standing out from a trunk: leaves unlobed, oval with pointed tips, on all sides of a pale stalk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/418789075"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/771646409/large.jpg"
+license = "CC BY 4.0"
+author = "betsyyyy"
+sha256 = "50a966a20f95de60125123d5147c3a3e359717f2e7b5c912573da83f75de8644"
+width = 768
+height = 1024
+note = "Twining thick pale stems on a small trunk with dense brown fur of clinging rootlets, a few lobed leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/341713117"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/622133623/large.jpg"
+license = "CC0"
+author = "Mirko Ubović"
+sha256 = "6b6daeab9169764cf4de6b95b0ba661345c2300c0f39adacf03dfc8469c6c7d3"
+width = 768
+height = 1024
+note = "A round umbel of ripening berries, green turning purple-black with a small cap at the tip, among unlobed glossy leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/16005151"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23968667/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb"
+sha256 = "80f362f28ee2d59ad62f7463bdd04954ccbdcb7c7418b96986a0c5bc47c455bc"
+width = 834
+height = 1024
+note = "Flower umbel: many yellow-green florets on stalks radiating into a ball, with protruding stamens."

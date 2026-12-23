@@ -1,0 +1,156 @@
+species = "Pinus sylvestris"
+genus = "Pinus"
+name = "Scots pine"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Sandy, rocky or peaty poor soils in full light, often in large even-aged pure stands."
+spacing_m = [4.0, 10.0]
+
+[look]
+habit = "Young trees are open ovoid cones with regular tiers to near the ground. With age the lower branches die and drop, and the crown becomes a broad, irregular dome or flat top made of separate dense masses with sky between them. In a stand: a tall, straight, bare pole for half to three quarters of the height with a small crown on top and short dead stubs below it. Open-grown: stouter, crooked, sometimes forked into several stems low down, with a wide lumpy crown."
+branching = "One whorl of limbs a year on young trees; in old crowns the whorls can no longer be read. Old limbs are few, thick, crooked and bent, leaving the trunk at about 60 to 90 degrees and turning up at the ends. Foliage sits only on the outer shoots, so each limb ends in rounded, flattish clumps and the inner limb wood shows from below."
+bark = "Two colours on one trunk. Lower trunk: thick grey-brown to dark grey, cracked into small elongated scaly plates with dark fissures. Upper trunk and limbs: thin, orange to cinnamon-red, peeling in papery flakes. Young shoots green, turning grey-buff to light brown."
+leaves = "Needles in bundles of two, held by a grey sheath 5 to 10 mm long; stiff, twisted along their length, pointed, blue-green to grey-green. They stand out all round the shoot, angled toward the tip, forming short brushes; older needles turn orange-brown before dropping."
+flowers_fruit = "Male cones are small yellowish to reddish cylinders in dense clusters at the base of new shoots in late spring. Seed cones are small, egg-shaped, pointed, grey-green turning dull brown in their second autumn, usually pointing back down the shoot, singly or in twos to fours."
+seasons = "Evergreen. May to June: pale upright new shoots (candles) and yellow pollen. Summer: blue-green. Autumn: inner, oldest needles yellow-brown and fall. Winter: needles duller, sometimes olive or yellowish."
+recognise = ["Orange-red flaking bark on the upper trunk and limbs over a grey-brown plated base", "Short, twisted, blue-green needles in pairs", "High, irregular, flat-topped or domed crown in separate clumps on a long bare trunk", "Small dull pointed cones"]
+confused_with = "Black pine (Pinus nigra): dark grey bark all the way up, longer dark green needles, no orange crown bark. Mountain pine: a low multi-stemmed shrub or small tree with dark green needles."
+
+[build]
+closest = "scots_pine"
+parts = ["trunk", "needle", "cone"]
+hard = "The bark must change colour and texture with height: grey plates below, smooth orange flakes above, with a ragged transition. Old crowns are a few crooked limbs carrying separate clumps, not tiers; open-grown, stand-grown and young forms differ a lot. Needles are paired and twisted. Recipe sizes outside sources: crown width 13.6 m (radius 6.8) against 9 to 12 m; leaf_length 0.115 m against needles of 0.025 to 0.08 m; leaf_width 0.011 m against 0.001 to 0.002 m for one needle (may be meant as a fascicle)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pinus-sylvestris-01-fws.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Pinus-sylvestris-01-fws.jpg/1280px-Pinus-sylvestris-01-fws.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Francisco Welter-Schultes"
+sha256 = "ccb845331f29a3ea9668250f77e978d339e7b0fd0cc1806ee12e0386597ab7cc"
+width = 1280
+height = 1788
+note = "Open-grown mature tree forked low into several stems: dense irregular crown in separate masses, orange limbs showing from below, grey dark bark at the base."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pinus-sylvestris-phenotype_3.JPG"
+file = "https://upload.wikimedia.org/wikipedia/commons/f/fd/Pinus-sylvestris-phenotype_3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "Sten Porse"
+sha256 = "44b05a05c2ce0cf4b64a5df556bc1bddcc31962eda3aeada1fecffefbae590aa"
+width = 900
+height = 1104
+note = "Younger open-grown tree: broad ovoid-conic outline with foliage to the ground and an edge of small rounded tufts."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Pine_trunks_at_sunset_in_Visborg,_Gotland.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Pine_trunks_at_sunset_in_Visborg%2C_Gotland.jpg/1280px-Pine_trunks_at_sunset_in_Visborg%2C_Gotland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "W.carter"
+sha256 = "883f32eb609ef99477ceea2d1729cc85a93a23fccffed4f389be71cb6720f599"
+width = 1280
+height = 1090
+note = "Stand-grown trunks: tall straight bare poles with short dead stubs and small high crowns; bark grey-brown below and orange higher up."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_sylvestris_bark_2025.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Pinus_sylvestris_bark_2025.jpg/1280px-Pinus_sylvestris_bark_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Akkbula"
+sha256 = "0560e7c4eb6a58bdf72147d5f86a24bf3df87a4506ce019ec713f2d4f404e2fd"
+width = 1280
+height = 853
+note = "Upper trunk in sun: thin irregular orange and buff flakes with curled, lifting edges."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_sylvestris_kz02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Pinus_sylvestris_kz02.jpg/1280px-Pinus_sylvestris_kz02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "3a36bac37d25f7ede0bd70b662304515ec2a477defd39114537b0cd17e82ef40"
+width = 1280
+height = 1924
+note = "Lower trunk of a forest tree: grey-brown, finely cracked into elongated scales; the raised rings are sticky or damage bands, not natural."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_sylvestris_2026_G2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Pinus_sylvestris_2026_G2.jpg/1280px-Pinus_sylvestris_2026_G2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "George Chernilevsky"
+sha256 = "bfee26f720e3e9c0f3f6730175efed24ff770cfb322b30c483516946e7386fcb"
+width = 1280
+height = 985
+note = "Shoot ends: paired grey-green needles standing out all round and angled forward, with some orange dead needles."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Pinus_sylvestris_2026_G1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Pinus_sylvestris_2026_G1.jpg/1280px-Pinus_sylvestris_2026_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "George Chernilevsky"
+sha256 = "6090094cf05df60136292331d0ff7752c16f77e952afa9a3400f5b359099262a"
+width = 1280
+height = 853
+note = "A small brown mature cone pointing back along the shoot, among paired needles."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 14
+max = 35
+source = "https://en.wikipedia.org/wiki/Pinus_sylvestris"
+quote = "\"Modern trees can grow up to 35 metres (115 feet) in height\" (max). Min from https://research.fs.usda.gov/silvics/scotch-pine: \"The average height of 150-year-old trees in Scotland is from 13.7 to 16.8 m\". conifers.org gives up to 40 m."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://research.fs.usda.gov/silvics/scotch-pine"
+quote = "\"an average d.b.h. of 30 cm (11.8 in)\" for a thinned 42-year plantation (min). Max from https://en.wikipedia.org/wiki/Pinus_sylvestris: \"1 m (3 ft 3 in) in trunk diameter when mature\"."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9
+max = 12
+source = "https://plants.ces.ncsu.edu/plants/pinus-sylvestris/"
+quote = "\"usually grows to 30 to 60 feet in height and 30 to 40 feet in width\" (converted; planted open-grown trees)"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.025
+max = 0.08
+source = "https://landscapeplants.oregonstate.edu/plants/pinus-sylvestris"
+quote = "Needles blue-green, 2 per bundle, 2.5-8 cm long, stiff, twisted"
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.001
+max = 0.002
+source = "https://en.wikipedia.org/wiki/Pinus_sylvestris"
+quote = "2.5–5 centimetres (1–2 inches) long and 1–2 millimetres (1⁄32–3⁄32 in) broad, produced in fascicles of two"
+
+[[trait]]
+name = "needles_per_bundle"
+unit = "count"
+min = 2
+max = 3
+source = "https://en.wikipedia.org/wiki/Pinus_sylvestris"
+quote = "produced in fascicles of two [...] On vigorous young trees the leaves can be twice as long, and occasionally occur in fascicles of three or four on the tips of strong shoots. (2 is the rule.)"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.025
+max = 0.07
+source = "https://landscapeplants.oregonstate.edu/plants/pinus-sylvestris"
+quote = "Cones often asymmetrical, 2.5-7 cm long"

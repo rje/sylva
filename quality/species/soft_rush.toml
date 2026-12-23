@@ -35,36 +35,36 @@ note = "A single tussock in rough grassland: a tight base fanning into a brush o
 
 [[photo]]
 shows = "whole"
-page = "https://www.inaturalist.org/observations/147377525"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/253587688/large.jpeg"
+page = "https://www.inaturalist.org/observations/4889327"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5945949/large.jpg"
 license = "CC BY 4.0"
-author = "chiuluan"
-sha256 = "ef1c68eb9d457f2781a154fbce48bcdde24dd0f17c2f29dc0b9ee8d4a7536a20"
-width = 1024
-height = 768
-note = "The upper part of a large clump: dense parallel bare green stems, very straight and even, ending in fine points, with small greenish to rusty clusters on their sides."
+author = "Jeremy Rolfe"
+sha256 = "f754e4b9333a414bd3335ca066821269792c184a65b4d955f98e66f535589ac8"
+width = 684
+height = 1024
+note = "A whole tussock: very many thin straight green stems fanning from one tight base, the outer ones leaning, small pale flower clusters on the sides of the upper stems."
 
 [[photo]]
 shows = "leaf"
-page = "https://www.inaturalist.org/observations/418291324"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/770644408/large.jpg"
+page = "https://www.inaturalist.org/observations/31051874"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/48558316/large.jpeg"
 license = "CC BY 4.0"
-author = "Sam Turner"
-sha256 = "5a0858b1e225bc70f343dc67b250b37375071d6765b45cebce4e9c334ae9dd7f"
-width = 768
+author = "Natalya Ivanova"
+sha256 = "2a5d057906a5142920c82e5d58311838c11cf7b1773bb636ac747bedc5683199"
+width = 683
 height = 1024
-note = "Two stems held in the hand: each is a smooth round green rod with no blade, and a loose brown flower cluster springs from one side of the stem with the stem-like bract continuing above."
+note = "Two bare round smooth green stems; from the side of one springs a small loose cluster of straw-coloured flowers, the stem-like bract carrying on above it."
 
 [[photo]]
 shows = "leaf"
-page = "https://www.inaturalist.org/observations/147377525"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/253587705/large.jpeg"
-license = "CC BY 4.0"
-author = "chiuluan"
-sha256 = "c18c67e12559282a102b81db6f3aa6116c1e4630fa6ed9a4867d525cb676c134"
+page = "https://www.inaturalist.org/observations/93082192"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/154219782/large.jpg"
+license = "CC0 1.0"
+author = "Becky Dill"
+sha256 = "1150940c5b4544bdad2899144eec2768774754c7d26987acca00ec5375ef5e0c"
 width = 768
 height = 1024
-note = "Stems close up: smooth glossy round green stems side by side, a few yellowing or reddish-brown, with open pale green clusters attached at one side."
+note = "Stems close up: smooth glossy round dark green stems side by side among dead straw-coloured ones, with pale brown dried flower clusters on their sides."
 
 [[photo]]
 shows = "detail"

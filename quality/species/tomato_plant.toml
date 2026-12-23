@@ -1,0 +1,156 @@
+species = "Solanum lycopersicum"
+genus = "Solanum"
+name = "tomato plant"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Warm-season vegetable in full sun on moist loamy soil, usually staked or caged in gardens."
+spacing_m = [0.45, 0.6]
+
+[look]
+habit = "A soft-stemmed, lax, much-leaved plant. Indeterminate kinds grow as a tall vine-like stem tied to a stake, with ragged leaves and trusses of fruit at intervals; determinate kinds make a low dense bush. Unsupported stems sprawl and root where they touch the ground."
+branching = "Main stem green, sometimes purplish, densely hairy; side shoots come from leaf axils at about 45 degrees. Leaves alternate. Flower trusses come off the side of the stem, not from the leaf axils, and droop."
+bark = "none"
+leaves = "Alternate compound (pinnate) leaves with 5 to 9 leaflets, often with tiny extra leaflets between; leaflets ovate to lanceolate, irregularly toothed and lobed, edges often curled; dull mid to dark green, velvety with dense glandular hairs."
+flowers_fruit = "Drooping clusters of small yellow star flowers with narrow, back-curved petals (6 to 9 in cultivated kinds) around a pointed yellow anther cone. Fruit smooth glossy berries, green ripening to red (also yellow, orange, pink, purple), round or flattened and ribbed, with a persistent green star-shaped calyx."
+seasons = "Grown as an annual. Planted out after frost; flowers from early summer; fruit ripens July-October with green and red together; killed by frost."
+recognise = ["Ragged pinnate leaves with uneven toothed leaflets, all hairy", "Trusses of round glossy fruit, green to red together", "Small yellow star flowers with swept-back petals", "Weak hairy stem held up by a stake or sprawling"]
+confused_with = "Potato, which is a bushy mound with white to purple flowers and no big fruit; bell pepper, which has simple smooth leaves."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "Weak stems needing support or sprawl, irregular compound leaves with mixed leaflet sizes, and hanging fruit trusses with calyces at mixed ripeness. Stem diameter and a range for leaflet length were not sourced (NC State gives only \"each leaflet 3 inches long\")."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Tomato_plant_(%D0%B4%D0%BE%D0%BC%D0%B0%D1%82%D0%B8).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Tomato_plant_%28%D0%B4%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%29.jpg/1280px-Tomato_plant_%28%D0%B4%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "SA, The Green Ark, Bostanie"
+sha256 = "38af43420a7f3b10eab5ea8ba741c297831606fa7e72aca74037f5500c018cc9"
+width = 1280
+height = 720
+note = "Garden beds of staked and sprawling plants: ragged open bushy outline of many compound leaves, with stakes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/372633474"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/680939717/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha"
+sha256 = "a97aac422aeccfe628048b307c24b21dbf0bd6f7d848eb83541e87142e5f2d57"
+width = 1024
+height = 966
+note = "Self-sown plant hanging from a wall, unsupported: lax much-branched stems bending down under toothed leaflets, small yellow flowers at the ends."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/961444"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1187068/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan"
+sha256 = "10eed89a5d54dd16e96f726f949a6bff051f105461a7e674e6cdfff8d0201556"
+width = 768
+height = 1024
+note = "Pinnate leaves with pointed, sharply toothed and lobed leaflets of mixed size, and a short truss of yellow flowers with narrow petals on a hairy stem."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Raj%C4%8De1.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/5/53/Raj%C4%8De1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "Public domain"
+author = "Karelj"
+sha256 = "9ff9669844559443b2eb65f0676cafbe132017d6f2362f7f07d361527a79d498"
+width = 600
+height = 800
+note = "Staked stem with a drooping truss: yellow star flowers with swept-back petals at the tip, small green fruit above, ribbed veiny leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Tomato_plant*.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/6/6d/Tomato_plant%2A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC0"
+author = "Lakshmipriya Pugal"
+sha256 = "0e228e9431261feccb4d274085661c0e665b05ef5590ab0b40fe305ac3623d9f"
+width = 720
+height = 868
+note = "Fruit clusters from green to red on one plant, round and glossy with green star calyces."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Tomato_plant_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Tomato_plant_1.jpg/1280px-Tomato_plant_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Gausanchennai"
+sha256 = "d9686df0ce6d253697b3a2cdc2c6412d8525f52e6b9e2484c7f3ac61b3ef84c1"
+width = 1280
+height = 960
+note = "Thick trailing stems lying on the soil with a cluster of ripening fruit."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg/1280px-Organic_home-grown_tomatoes_-_unripe_to_ripe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Michal Klajban"
+sha256 = "ee60f5939da286717746de7729125756f8ace2bb24d2fd5454e5051967533340"
+width = 1280
+height = 1280
+note = "Ripening colours from green through yellow to red in several fruit shapes: plum, cherry and a ribbed flat one."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/"
+quote = "The plants can grow 1 to 10 feet tall and 1 to 4 feet wide [converted from feet]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/"
+quote = "The plants can grow 1 to 10 feet tall and 1 to 4 feet wide [converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/"
+quote = "Alternate, densely hairy green compound leaves, 4 to 10 inches long with 5 to 9 leaflets, each leaflet 3 inches long with serrated margins."
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 9
+source = "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/"
+quote = "Alternate, densely hairy green compound leaves, 4 to 10 inches long with 5 to 9 leaflets"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 3
+max = 12
+source = "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/"
+quote = "The flowers are yellow, star-shaped, five-petaled blooms with recurved petals in clusters of 3 to 12 blooms."
+
+[[trait]]
+name = "corolla_lobes"
+unit = "count"
+min = 6
+max = 9
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/bede19ce-e3ad-48cd-a1bb-69d1348bfdb8"
+quote = "Cultivated tomatoes also have 6–9 corolla lobes (rather than 5)"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/bede19ce-e3ad-48cd-a1bb-69d1348bfdb8"
+quote = "cultivated tomato fruit is usually 5–10 cm diam. [cherry kinds are smaller]"

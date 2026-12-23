@@ -113,14 +113,14 @@ note = "Underside: paler grey-green but not white, pale raised veins, translucen
 
 [[photo]]
 shows = "season"
-page = "https://www.inaturalist.org/observations/43694469"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69304387/large.jpeg"
-license = "CC0 1.0"
-author = "Stephen James McWilliam (steve_mcwilliam)"
-sha256 = "7e1622c61b5033fd6a0708db1e86f5890e29f12f71abf2aef540601259ac247e"
+page = "https://www.inaturalist.org/observations/159399711"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/275391513/large.jpeg"
+license = "CC BY 4.0"
+author = "Christian Berg"
+sha256 = "05c71f3efa0851ce4559816dfa60053dd2cd1ba87e3f724b1e55775249ceef5b"
 width = 1024
-height = 683
-note = "Spring: unfolding leaves glossy bronze-red with toothed edges, on long slender stalks in a cluster from a short shoot."
+height = 768
+note = "Spring: small young leaves, yellow-green with a bronze tinge, triangular with drawn-out tips, unfolding in clusters along pale grey shoots and orange-brown short twigs."
 
 [[trait]]
 name = "height"

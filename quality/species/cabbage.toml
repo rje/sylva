@@ -1,0 +1,129 @@
+species = "Brassica oleracea"
+genus = "Brassica"
+name = "headed cabbage"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Cool-season vegetable grown in rows in full sun on fertile, moist, well-drained soil."
+spacing_m = [0.4, 0.6]
+
+[look]
+habit = "A low, wide rosette: a ring of large, spreading to cupped outer leaves around one tight round ball of overlapping leaves sitting on a very short thick stem. The plant is clearly wider than tall. Young plants are only an open rosette; the head forms and fills later."
+branching = "Unbranched short stem, thickening upward; leaves set closely in a spiral without stalks (or nearly so)."
+bark = "none"
+leaves = "Broad, ovate to almost circular, thick and stiff, edge wavy or irregular to almost entire. Waxy bloom gives a blue-grey to pale green matt colour; thick pale veins with a heavy midrib branching fan-like into a network. Outer leaves are darker and open, often holed by caterpillars; inner ones pale, curled tight over each other. Red forms are purple; savoy forms puckered."
+flowers_fruit = "Head stage has no flowers. In the second year the head splits and a stalk up to 2 m bears racemes of pale yellow four-petalled flowers, then thin pods 5 to 10 cm long."
+seasons = "Biennial grown as an annual. Rosette in spring, head solid 80 to 120 days after germination (summer to autumn); can stand into winter; flowers the next spring."
+recognise = ["One solid ball of tightly wrapped leaves in the middle", "Ring of big open outer leaves with a grey waxy bloom", "Thick pale midrib and veins", "Low and wider than tall"]
+confused_with = "Lettuce, which is thinner, crinkled and not waxy; cauliflower and broccoli, which show curds or flower buds; kale, which makes no head."
+
+[build]
+closest = "echeveria_rosette"
+parts = ["stem", "leaf"]
+hard = "A head of nested, curved, overlapping leaves hugging a sphere, plus cupped outer leaves with raised branching veins and wax bloom, is unlike any existing recipe. No sourced range for outer-leaf length or width (PROTA gives only a maximum of 35 cm x 30 cm)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Starr_070618-7337_Brassica_oleracea_var._capitata.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Starr_070618-7337_Brassica_oleracea_var._capitata.jpg/1280px-Starr_070618-7337_Brassica_oleracea_var._capitata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0"
+author = "Forest & Kim Starr"
+sha256 = "f11666703f8f4d9a425cafa270e3a04a4f29f3653c3dd7c0020b1750493d9897"
+width = 1280
+height = 960
+note = "Field plant before the head closes: wide ring of large blue-green leaves, outer ones lying on the soil, inner ones cupped upward, with thick white midribs and branching veins."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Brassicales_-_Brassica_oleracea_var._capitata_f._alba_-_19.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/9/9d/Brassicales_-_Brassica_oleracea_var._capitata_f._alba_-_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Emőke Dénes"
+sha256 = "e4b23f43a09d4cff863b17dea8a430994d6a1e9b1b4e06839601c9dc5de5db89"
+width = 720
+height = 540
+note = "Mature plant from above: one pale tight ball in the centre of a rosette several times its area."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_2011_G1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Brassica_oleracea_2011_G1.jpg/1280px-Brassica_oleracea_2011_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "George Chernilevsky"
+sha256 = "bed10071f2dffb109afb71d56be686c80efb8e232673937fc9e70b34c2a558c0"
+width = 1280
+height = 1099
+note = "Head close up: broad rounded waxy leaves with a fan of pale raised veins, cupped round the head and overlapping each other."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._capitata_%27Kalibos%27_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Brassica_oleracea_var._capitata_%27Kalibos%27_kz01.jpg/1280px-Brassica_oleracea_var._capitata_%27Kalibos%27_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "115cac444fa993e639427b81643d0b3754c99fb9910a982e514a711e69f8bf57"
+width = 1280
+height = 853
+note = "Red form in a botanic garden: purple leaves with a grey bloom, outer ones spreading and wavy."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Wei%C3%9Fkohl_Brassica_oleracea_var._capitata_2011.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Wei%C3%9Fkohl_Brassica_oleracea_var._capitata_2011.JPG/1280px-Wei%C3%9Fkohl_Brassica_oleracea_var._capitata_2011.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "4028mdk09"
+sha256 = "d507c0f461541d60453f833d0e99e6ec9929dfe95a2bfed56a1a21cd05909b26"
+width = 1280
+height = 1707
+note = "Cut heads: round to slightly flattened balls, pale green, wrapped in close leaves with branching veins."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Starr_080103-1276_Brassica_oleracea_var._capitata.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Starr_080103-1276_Brassica_oleracea_var._capitata.jpg/1280px-Starr_080103-1276_Brassica_oleracea_var._capitata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0"
+author = "Forest & Kim Starr"
+sha256 = "38c29a99344f3af75c4234d1af9041dade3e5f5681477a50caf2d9dd90d8b2b9"
+width = 1280
+height = 960
+note = "Young transplants: a few small oval grey-green stalked leaves, no head."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.45
+source = "https://deepgreenpermaculture.com/2024/05/07/cabbage-growing-guide/"
+quote = "Mature Height/Spread: Approximately 30-45 cm (12-18 in) tall and 60-75 cm (24-30 in) wide [a gardening guide; PROTA: \"up to 60 cm tall at the mature vegetative stage\", https://uses.plantnet-project.org/en/Brassica_oleracea_-_headed_cabbage_(PROTA)]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.6
+max = 0.75
+source = "https://deepgreenpermaculture.com/2024/05/07/cabbage-growing-guide/"
+quote = "Mature Height/Spread: Approximately 30-45 cm (12-18 in) tall and 60-75 cm (24-30 in) wide"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://deepgreenpermaculture.com/2024/05/07/cabbage-growing-guide/"
+quote = "These heads typically reach a diameter of 15-25 cm (6-10 in) [PROTA: head up to 30 cm in diameter]"
+
+[[trait]]
+name = "frame_leaves"
+unit = "count"
+min = 7
+max = 15
+source = "https://uses.plantnet-project.org/en/Brassica_oleracea_-_headed_cabbage_(PROTA)"
+quote = "The first 7–15 leaves expand and unfold to form a rosette, commonly called the frame."
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://uses.plantnet-project.org/en/Brassica_oleracea_-_headed_cabbage_(PROTA)"
+quote = "petals obovate, 1.5–2.5 cm long, clawed, pale to bright yellow or whitish"

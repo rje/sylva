@@ -1,0 +1,175 @@
+species = "Juglans regia"
+genus = "Juglans"
+name = "Common walnut"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Open, warm sites on deep well-drained soil: farmyards, orchards, field edges, and mountain valleys in Central Asia; does poorly in shade."
+spacing_m = [10.0, 18.0]
+
+[look]
+habit = "A deciduous tree with a short thick bole and a broad, rounded, open crown, often as wide as tall; the crown is very wide for the trunk. Open-grown: divides at 1.5 to 3 m into several big spreading limbs, outline a ragged dome. In woodland or plantation: a longer straight bole and narrower crown. Young trees are sparse and upright with few stout shoots."
+branching = "Alternate. Heavy limbs spread widely, the lower ones near level and often bending down then up at the ends; branches are crooked and kinked, with a coarse outline of thick twigs (no fine spray). Shoots are stout, smooth, olive-brown turning silver-grey, with chambered pith, big three-lobed leaf scars and velvety buds, the end bud much larger."
+bark = "Young: smooth silvery pale grey, later with fine shallow vertical lines. Grown and old: light grey with deep, wide, mostly vertical furrows between flat-topped ridges that cross into a rough diamond net, corky and broken on old boles; often lichen-covered."
+leaves = "Alternate, pinnate, 25 to 45 cm long with 5 to 9 leaflets including the end one. Leaflets oblong-elliptic, blunt to shortly pointed, edge entire (young plants sometimes finely toothed), end leaflet largest and pairs shrinking toward the stalk base. 10 to 14 pairs of yellowish side veins curve forward and join near the edge. Smooth, slightly glossy, mid to dark green, bronze when opening; leaves cluster toward shoot ends and leaflets droop."
+flowers_fruit = "Late April to May: male catkins thick, green, hanging, on last year's wood; tiny female flowers in small clusters at shoot tips. Fruit: smooth round green husked balls, pale dotted, 4 to 6 cm, mostly in ones to threes at shoot ends, the husk browning and splitting in September to October to drop the wrinkled nut."
+seasons = "Very late into leaf (May), new leaves bronze-red. Summer full green. October yellow, dropping early and fast. November to April bare."
+recognise = ["pinnate leaves of 5 to 9 broad smooth-edged leaflets with the end one biggest", "pale silver-grey bark, smooth when young, deeply furrowed when old", "round green husked fruit at shoot tips", "broad open rounded crown on a short bole with stout crooked branches"]
+confused_with = "Black walnut (15 or more narrow toothed leaflets, end one often missing, dark brown bark) and ash (opposite leaves, smaller toothed leaflets, winged keys)."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "leaflet", "fruit"]
+hard = "Compound leaves with large leaflets clustered at thick shoot ends: twig diameter must stay stout, unlike a fine-twigged oak. Pale furrowed bark. No source gave a usual trunk diameter (the European Atlas gives only an exceptional maximum of 2 m), so none is listed; vein pair count is read from photos."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2026-03-07_D500-2006_Achim-Lammerts_Juglans-regia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/2026-03-07_D500-2006_Achim-Lammerts_Juglans-regia.jpg/1280px-2026-03-07_D500-2006_Achim-Lammerts_Juglans-regia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Achim Lammerts (Syntaxys)"
+sha256 = "a591b46e2328097e1452afe0b9e01ea7ee066081d2f084752ce0b7165f386bd0"
+width = 1280
+height = 853
+note = "Solitary leafless tree: straight short bole, then a rounded, wide, ragged crown of crooked stout branches, about as wide as two thirds of the tree's height."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Juglans_regia_autumn_2009.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Juglans_regia_autumn_2009.jpg/1280px-Juglans_regia_autumn_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "JLPC"
+sha256 = "fca57e39590f9223d3d2491796bdee4e36684bdd85cb974fa0fa7299f993effc"
+width = 1280
+height = 853
+note = "Young tree in October: whole crown bright yellow, large oval leaflets, lower branches drooping nearly to the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Juglans_regia_05.2025_(2).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Juglans_regia_05.2025_%282%29.jpg/1280px-Juglans_regia_05.2025_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "DidierFy"
+sha256 = "ec4bc5e9be98d83aad6b602371e3bba25e1e248bc00879d715a53495e6747274"
+width = 1280
+height = 960
+note = "Old bole: pale grey-buff, deep vertical furrows between thick broken corky ridges."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Bark_of_Juglans_regia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Bark_of_Juglans_regia.jpg/1280px-Bark_of_Juglans_regia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Golik"
+sha256 = "93f58ebb3b567ab766047dff79b2329fc18f907d992b119c1718b35e6bf86918"
+width = 1280
+height = 2037
+note = "Young stem: smooth pale grey with fine pale vertical streaks, heavily patched with yellow lichen."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Stamm_einer_Juglans_regia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Stamm_einer_Juglans_regia.jpg/1280px-Stamm_einer_Juglans_regia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "4028mdk09"
+sha256 = "fd35be2a02ab76e565c63fe3a6108a2bdcee903e70785b258c69805d03343979"
+width = 1280
+height = 1707
+note = "Fork of an old tree: thick limbs splitting low from the bole, furrowed bark, pinnate leaves of 5 to 7 leaflets and paired round green fruits."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Juglans_regia_leaf.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Juglans_regia_leaf.jpg/1280px-Juglans_regia_leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "CosyCobra"
+sha256 = "fb24d1f5501a94cee61c0b70bee7682d09f868e94cdf872a37023addb8192e02"
+width = 1280
+height = 1707
+note = "End leaflet: broadly obovate, smooth edge, about a dozen pairs of pale side veins curving forward to the margin."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Persian_Walnut_(Juglans_regia),_Manastiri_i_Sh%C3%ABn_Maris%C3%AB,_Dh%C3%ABrmi,_Albania_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Persian_Walnut_%28Juglans_regia%29%2C_Manastiri_i_Sh%C3%ABn_Maris%C3%AB%2C_Dh%C3%ABrmi%2C_Albania_1.jpg/1280px-Persian_Walnut_%28Juglans_regia%29%2C_Manastiri_i_Sh%C3%ABn_Maris%C3%AB%2C_Dh%C3%ABrmi%2C_Albania_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "no rights reserved"
+sha256 = "e922690c10de346538d308b6bf16f39bf2aaa96e7e18ebb67353e7756af281ff"
+width = 1280
+height = 1700
+note = "Fruiting branches: silver-grey stout twigs, leaflets drooping from shoot ends, round green husked fruits singly and in pairs."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Juglans_regia_2019-02-09_5555.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Juglans_regia_2019-02-09_5555.jpg/1280px-Juglans_regia_2019-02-09_5555.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Salicyna"
+sha256 = "ab6161340824a17b03b9aebd77909cebba6476817d82795c0b048aa220893e94"
+width = 1280
+height = 1707
+note = "Winter shoot tip: stout olive twig, velvety end bud, and a large three-lobed leaf scar below a small round side bud."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 25.0
+source = "https://www.treesandshrubsonline.org/articles/juglans/juglans-regia/"
+quote = "Large tree to 25 m with rounded, often open crown. [min is from https://plants.ces.ncsu.edu/plants/juglans-regia/: \"usually grows 40 to 60 feet tall and equally as wide\"; the European Atlas (https://ilvo.vlaanderen.be/uploads/documents/European_Atlas_of_Forest_Tree_Species_Europese_walnoot.pdf) gives \"up to 25-35 m\" for forest trees]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 12.2
+max = 18.3
+source = "https://plants.ces.ncsu.edu/plants/juglans-regia/"
+quote = "usually grows 40 to 60 feet tall and equally as wide (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.45
+source = "https://ilvo.vlaanderen.be/uploads/documents/European_Atlas_of_Forest_Tree_Species_Europese_walnoot.pdf"
+quote = "The leaves are 20-45 cm long, with 5 to 9 leaflets [Also https://www.treesandshrubsonline.org/articles/juglans/juglans-regia/: \"Leaves 25–30 cm; petiole 5–7 cm\"; min is taken from the latter]"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 9
+source = "https://www.treesandshrubsonline.org/articles/juglans/juglans-regia/"
+quote = "Leaflets (3–)5–9(–13), usually entire"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.06
+max = 0.15
+source = "https://www.treesandshrubsonline.org/articles/juglans/juglans-regia/"
+quote = "blade elliptic-ovate to long elliptic, 6–15 × 3–6 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://www.treesandshrubsonline.org/articles/juglans/juglans-regia/"
+quote = "blade elliptic-ovate to long elliptic, 6–15 × 3–6 cm"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://www.treesandshrubsonline.org/articles/juglans/juglans-regia/"
+quote = "Fruit subglobose, 4–6 cm; husk glabrous"
+
+[[trait]]
+name = "catkin_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://www.treesandshrubsonline.org/articles/juglans/juglans-regia/"
+quote = "Male spike 5–10(–15) cm."

@@ -1,0 +1,161 @@
+species = "Triticum aestivum"
+genus = "Triticum"
+name = "Bread wheat"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Cultivated fields in full sun; occasional on field edges and roadsides."
+spacing_m = [0.05, 0.2]
+
+[look]
+habit = "A small tuft of a few upright hollow straws from one base, each ending in one ear; in a field, thousands make an even, waist-high or lower surface that moves in waves. Green ears stand upright; ripe ears lean or nod and the leaves shrivel."
+branching = "Tillers branch only at ground level. Each straw has swollen nodes, one leaf per node, alternately on two sides; the top (flag) leaf sits below the long bare neck of the ear."
+bark = "none"
+leaves = "Flat grass blades 4-30 cm long and 2-12 mm wide, parallel veins, long sharp slightly hooded tip, sheath wrapping the stem with two small ear-like claws and a short papery collar at the joint. Blue-green, bending or twisting away from the stem; straw-brown and curled when ripe. About 8-9 per straw over its life, fewer still green at ripening."
+flowers_fruit = "Spike 4-9 cm, 1-2.5 cm wide: spikelets alternate on two opposite sides of a zigzag axis, each plump with 3-6 florets. Many varieties have awns (thin bristles, a few mm up to several cm, longest at the top), others are nearly bare."
+seasons = "Winter wheat: green tufts autumn to spring, stems rise April-May, ears May-June, golden and harvested July-August; stubble after."
+recognise = ["single dense upright ear on each straw", "two-sided plump spikelets", "golden straw colour when ripe", "bristle awns", "narrow blue-green blades on jointed straws"]
+confused_with = "Barley has nodding flatter ears with very long awns. Rye is taller with slender bent ears."
+
+[build]
+closest = "wheat_clump"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "No source for clump width: a plant under good conditions usually has only one and a half fertile tillers (FAO, https://www.fao.org/4/Y4011E/y4011e06.htm), so a game 'clump' is several plants sown close. Straw diameter and spikelets per spike were not sourced. Awns are hair-thin and alias badly. Recipe sizes against sources: leaf width 0.018 m is above 0.002-0.012 m; height and leaf length are inside range; a 0.9 m wide tuft (radius 0.45) is far wider than a wheat plant in the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Triticum_aestivum_-_common_wheat_-_Flickr_-_Matt_Lavin_(1).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Triticum_aestivum_-_common_wheat_-_Flickr_-_Matt_Lavin_%281%29.jpg/1280px-Triticum_aestivum_-_common_wheat_-_Flickr_-_Matt_Lavin_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Matt Lavin from Bozeman, Montana, USA"
+sha256 = "fdfb2afebba59cdcc1b1d7578c186e6eb32198aef94ee9189ddebd94643c9971"
+width = 1280
+height = 960
+note = "Green bearded wheat in ear: an even field surface of upright ears and long fine awns."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Triticum_aestivum_-_common_wheat_-_Flickr_-_Matt_Lavin.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Triticum_aestivum_-_common_wheat_-_Flickr_-_Matt_Lavin.jpg/1280px-Triticum_aestivum_-_common_wheat_-_Flickr_-_Matt_Lavin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Matt Lavin from Bozeman, Montana, USA"
+sha256 = "5caa769ee10f439f75080464c6f152c3de6eba78872a6e7ffcf61047edd26001"
+width = 1280
+height = 960
+note = "Close in the same field: grey-green blades 1 cm or so wide bending off upright jointed straws, ears with yellow anthers."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Triticum_aestivum_(3849011571).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Triticum_aestivum_%283849011571%29.jpg/1280px-Triticum_aestivum_%283849011571%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Matt Lavin from Bozeman, Montana, USA"
+sha256 = "1ed94461c1c4da043f04069ab9efcd7162deacd830fb5c9a598449be1ab35a4c"
+width = 1280
+height = 960
+note = "Ripe: pale gold ears leaning at all angles on bare straws, awns crossing everywhere."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Les_Plantes_Cultivades._Cereals._Imatge_1819.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/9/9c/Les_Plantes_Cultivades._Cereals._Imatge_1819.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "File:Les_plantes_cultivades._Cereals_(2008).djvu: Miquel Pujol Palol derivative "
+sha256 = "5904098b1e97c6a28ebf748119e7f8276e09cdc6e276e24c7d109dd9fc17fc03"
+width = 740
+height = 471
+note = "Ripe nearly awnless wheat with ears bent over into arcs, showing that awns and nodding vary by variety."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Triticum_aestivum_subsp._aestivum_sl13.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Triticum_aestivum_subsp._aestivum_sl13.jpg/1280px-Triticum_aestivum_subsp._aestivum_sl13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "a4f9978e5611470972726b5c0bb2b7611e466f5ece378c5df6be243c4c79f7e6"
+width = 1280
+height = 1707
+note = "One ear against sky: spikelets alternating two sides of the axis, one awn each, small sterile spikelets at the base."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Triticum_aestivum_subsp._aestivum_sl20.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Triticum_aestivum_subsp._aestivum_sl20.jpg/1280px-Triticum_aestivum_subsp._aestivum_sl20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "a388e5a9b60e399d62f7ebe915d3808eb61b787b71199fb3870ae22e1dcafb4b"
+width = 1280
+height = 1897
+note = "Sheath and blade joint with the claw-like auricles and short ligule, fine parallel ribs, 10 mm scale."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://floraseries.landcareresearch.co.nz/taxa/4d30d988-9ddf-4068-ac3b-0f9a676900d6"
+quote = "Erect, robust, green or ± glaucous annual tufts, 30-100 cm."
+
+[[trait]]
+name = "culm_length"
+unit = "m"
+min = 0.25
+max = 0.8
+source = "https://floraseries.landcareresearch.co.nz/taxa/4d30d988-9ddf-4068-ac3b-0f9a676900d6"
+quote = "Culm 25-80 cm, internodes smooth or minutely scabrid."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.3
+source = "https://floraseries.landcareresearch.co.nz/taxa/4d30d988-9ddf-4068-ac3b-0f9a676900d6"
+quote = "Leaf-blade 4-30 cm × 2-12 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.012
+source = "https://floraseries.landcareresearch.co.nz/taxa/4d30d988-9ddf-4068-ac3b-0f9a676900d6"
+quote = "Leaf-blade 4-30 cm × 2-12 mm"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "https://floraseries.landcareresearch.co.nz/taxa/4d30d988-9ddf-4068-ac3b-0f9a676900d6"
+quote = "Spike distichous, linear-oblong, lax- to dense-flowered, 4-9 × 1-2.5 cm"
+
+[[trait]]
+name = "spike_width"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://floraseries.landcareresearch.co.nz/taxa/4d30d988-9ddf-4068-ac3b-0f9a676900d6"
+quote = "Spike distichous, linear-oblong, lax- to dense-flowered, 4-9 × 1-2.5 cm"
+
+[[trait]]
+name = "awn_length"
+unit = "m"
+min = 0.001
+max = 0.05
+source = "https://floraseries.landcareresearch.co.nz/taxa/4d30d988-9ddf-4068-ac3b-0f9a676900d6"
+quote = "awn 1-50-(70) mm, scabrid. (Records up to 70 mm left out.)"
+
+[[trait]]
+name = "florets_per_spikelet"
+unit = "count"
+min = 3
+max = 6
+source = "https://floraseries.landcareresearch.co.nz/taxa/4d30d988-9ddf-4068-ac3b-0f9a676900d6"
+quote = "Spikelets 3-6-flowered."
+
+[[trait]]
+name = "leaves_per_shoot"
+unit = "count"
+min = 8
+max = 9
+source = "https://extension.umn.edu/agriculture/crop-production/small-grains/spring-wheat-growth-and-development-guide"
+quote = "A total of eight or nine leaves are usually produced, with later maturing varieties producing the larger number."

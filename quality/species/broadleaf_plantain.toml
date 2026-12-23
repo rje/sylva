@@ -1,0 +1,134 @@
+species = "Plantago major"
+genus = "Plantago"
+name = "Broadleaf plantain"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Compacted, trodden and mown ground: paths, lawns, gateways, driveway edges."
+spacing_m = [0.08, 0.4]
+
+[look]
+habit = "Low perennial rosette of broad leaves pressed near the ground on trodden soil (cupped and raised where lush), 13 to 30 cm across, with several leafless upright spikes like rat tails rising from the centre."
+branching = "No branching. Each flower stalk is smooth, naked below, with the dense narrow spike along its upper half to two thirds; stalks curve up from near the ground."
+bark = "none"
+leaves = "All basal. Broad oval to egg-shaped blade, entire or wavy and irregularly toothed, leathery, hairless or nearly so, mid green above, paler below, with 5 to 7 strong parallel-curving veins running from the blade base to near the tip, raised on the underside; a channelled green stalk nearly as long as the blade."
+flowers_fruit = "Tiny flowers packed in a pencil-thin cylindrical spike: green buds, pale purple anthers on short threads, papery brownish corolla. Spikes turn from green to brown with small egg-shaped capsules about 3 mm that split round the middle."
+seasons = "Rosette from spring; spikes June to September; brown seed spikes stand into autumn and winter; leaves die back in hard frost."
+recognise = ["broad oval leaves with thick curved veins meeting at the base", "ground-hugging rosette", "long thin unbranched green-to-brown spikes without petals", "distinct broad leaf stalk with stringy veins"]
+confused_with = "Ribwort plantain (Plantago lanceolata) has narrow lance leaves and a short oval head with a halo of white stamens on a ribbed stalk; hoary plantain is grey-hairy with fragrant pinkish spikes."
+
+[build]
+closest = "none"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "The veins are the identity: they need to be in the leaf surface with relief, running base to tip, not a branching midrib pattern. Leaves overlap flat on the ground and can intersect each other and the terrain. Spikes are thin and vanish at distance. Go Botany gives only a maximum for spike width (up to 10 mm), so it is not a trait."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Plantago_major_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Plantago_major_RF.jpg/1280px-Plantago_major_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "5171f543e50ba4b64a94acaf9db2098d2515efcdfb1e60c53593bbda6e90eb19"
+width = 1280
+height = 1251
+note = "Lush plant on wet gravel: broad oval wavy leaves with curved parallel veins on distinct stalks, about twenty stiff unbranched spikes rising well above the rosette."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Plantago_major_kz08.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Plantago_major_kz08.jpg/1280px-Plantago_major_kz08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "551b373d85b844bac0eb03e6c71d3b9f0eac7bb7ad691207d16139615466f9a8"
+width = 1280
+height = 853
+note = "Plants on bare sand: small leaves flat on the ground, thin spikes several times taller than the rosette, some green, some brown, some purple-stalked."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Grote_weegbree_bloeiwijze_Plantago_major_subsp._major.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/3/33/Grote_weegbree_bloeiwijze_Plantago_major_subsp._major.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "Rasbak"
+sha256 = "88e190c5ee041f2bab30ab812708b71b69ac92ffbf623de0ed9ae60c9da328e5"
+width = 1122
+height = 1572
+note = "Leaf blade behind two young spikes: broad oval, about five to seven deep veins arching from the base to the tip, quilted between them, wavy margin; spikes with tiny flowers opening from the bottom up."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Plantago_major_subsp._intermedia_sl9.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Plantago_major_subsp._intermedia_sl9.jpg/1280px-Plantago_major_subsp._intermedia_sl9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "f07ae1ae6a3ef448b90e75ced8031579de14e0cd7169efa09c857bb6394d7333"
+width = 1280
+height = 2076
+note = "Underside of a small leaf of subsp. intermedia with 30 mm scale: veins running base to tip, broad channelled stalk, finely hairy, purple margin."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Plantago_major,_2020-09-08,_Beechview,_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Plantago_major%2C_2020-09-08%2C_Beechview%2C_01.jpg/1280px-Plantago_major%2C_2020-09-08%2C_Beechview%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Cbaile19"
+sha256 = "eef74d87a157ca8c7e8ed55d16d2c8267452033454f47b7577f59a3507c205c2"
+width = 1280
+height = 1707
+note = "Spike close up: green calyces spiralled round the axis, white feathery styles above, pale purple anthers on long threads lower down."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://www.minnesotawildflowers.info/flower/common-plantain"
+quote = "Plant height:4 to 16 inches (converted from inches; Go Botany gives 5–25 cm, NC State flowering stems less than 12 inches)"
+
+[[trait]]
+name = "rosette_width"
+unit = "m"
+min = 0.13
+max = 0.3
+source = "https://www.illinoiswildflowers.info/weeds/plants/cm_plantain.htm"
+quote = "about 5-12\" across, from which one or more flowering stalks develop. (converted from inches)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.18
+source = "https://gobotany.nativeplanttrust.org/species/plantago/major/"
+quote = "Leaf blade length 40–180 mm [Also https://plants.ces.ncsu.edu/plants/plantago-major/: \"Leaves are 2 to 8 inches long and 2 to 4 inches wide.\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.11
+source = "https://gobotany.nativeplanttrust.org/species/plantago/major/"
+quote = "Leaf blade width 15–110 mm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.15
+source = "https://gobotany.nativeplanttrust.org/species/plantago/major/"
+quote = "Leaf stalk length 20–150 mm"
+
+[[trait]]
+name = "veins_per_leaf"
+unit = "count"
+min = 5
+max = 7
+source = "https://plants.ces.ncsu.edu/plants/plantago-major/"
+quote = "Five to seven prominent, stringy, veins start at the base of the leaf"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://gobotany.nativeplanttrust.org/species/plantago/major/"
+quote = "Inflorescence length 50–300 mm"

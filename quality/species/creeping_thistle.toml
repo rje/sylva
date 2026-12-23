@@ -1,0 +1,148 @@
+species = "Cirsium arvense"
+genus = "Cirsium"
+name = "Creeping thistle"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Pastures, field margins, roadsides and waste ground; spreads by roots into dense colonies."
+spacing_m = [0.1, 0.5]
+
+[look]
+habit = "Erect perennial shoots rising singly from creeping roots, so it grows as a crowded patch, not a rosette clump. Each shoot is a slender leafy column branching only in its upper part into an open cluster of many small heads."
+branching = "One straight ridged stem per shoot, light green or flushed purple, not winged and usually not spiny; side branches leave leaf axils in the upper half at about 30 to 45 degrees and end in 1 to 5 heads each."
+bark = "none"
+leaves = "Alternate, stalkless, sometimes slightly clasping, lanceolate to oblong, wavy and crinkled, with shallow to deep lobes each tipped with a pale yellow spine and many smaller prickles on the margin. Dark green and often glossy above; underside green with sparse cobweb hairs to white-woolly. Lower leaves deeply lobed, upper narrower and merely toothed."
+flowers_fruit = "Many small heads, each about 1 to 2 cm, of disc florets only, pale lilac-pink (rarely white) in a brush above an oval to urn-shaped, tightly overlapping set of green to purplish bracts with only tiny points. Male and female on separate plants. Fruit brown seeds with long feathery whitish hairs, making fluffy buff-white tufts in late summer."
+seasons = "New shoots from April; flowers June to August; fluffy seed July to September; shoots die to brown stalks in winter, roots live on."
+recognise = ["many small lilac-pink brushes in a loose top cluster", "small oval bract cups without long spines", "wavy crinkled spiny-edged leaves on a smooth unwinged stem", "forms dense patches of separate upright shoots"]
+confused_with = "Spear thistle (Cirsium vulgare): few large heads with long spine-tipped bracts and spiny winged stems. Marsh thistle has spiny wings all down the stem."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "flower", "fruit", "spine"]
+hard = "Leaves are crisped in three dimensions with spines pointing up, down and out; a flat leaf card loses the look. Patch habit means instancing many shoots of different heights. Sources disagree on height (1-3 ft to 6 ft); the trait uses the range 30 to 150 cm."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_2025-07-23-2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Cirsium_arvense_2025-07-23-2.jpg/1280px-Cirsium_arvense_2025-07-23-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Renée Kools"
+sha256 = "984013a8dabe9af1591afdaf75884012fe0a0f5cd3d12adf804a762b25460c0f"
+width = 1280
+height = 1707
+note = "Cut flowering shoot on black: ridged purple-flushed stem, side branches from leaf axils, one open lilac brush, round buds with purple-tipped bracts, crisped spiny leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Cirsium_arvense_RF.jpg/1280px-Cirsium_arvense_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "2daf06983f981db8c2c24fc1b1ba03662984239f2e8be0c5a689c8af049fab18"
+width = 1280
+height = 1800
+note = "Top of a shoot: stiff branches at about 30 to 45 degrees, clusters of long oval heads with tiny points on the bracts and short lilac tufts; few small leaves up here."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_(5002124956).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Cirsium_arvense_%285002124956%29.jpg/1280px-Cirsium_arvense_%285002124956%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Matt Lavin from Bozeman, Montana, USA"
+sha256 = "fc8de053523eedadb6509014370b5f91a69ff4a89e260e1261593207b6c7be75"
+width = 1280
+height = 1707
+note = "Stem close up beside fingers: straight ridged green stem with fine hairs, no spiny wings, leaf base and branch leaving the axil."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_2025-07-23-8.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Cirsium_arvense_2025-07-23-8.jpg/1280px-Cirsium_arvense_2025-07-23-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Renée Kools"
+sha256 = "33f232e928c857aaac42ced8501cbc99e3edc8053d0ec5c848d50c64a6025ad6"
+width = 1280
+height = 960
+note = "Leaf against black: strongly waved blade with triangular lobes turned out of plane, each ending in a long pale spine, fine cobweb hairs on the surface."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_sl16.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Cirsium_arvense_sl16.jpg/1280px-Cirsium_arvense_sl16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "b5609e0b807b79769d54eab127c074da1b8de480bbd0e4bddfb8a9af9837cc56"
+width = 1280
+height = 1726
+note = "Underside at close range with 10 mm scale: raised midrib, green and nearly hairless, spines of a few millimetres with smaller prickles between."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_sl17.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Cirsium_arvense_sl17.jpg/1280px-Cirsium_arvense_sl17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "740b7de1b6a7c0987631a23016451040da2983a98cc9c5cddb1d87558e9450a0"
+width = 1280
+height = 1444
+note = "Upper side at close range with 10 mm scale: glossy dark green, pale midrib, folded lobe margins with yellow spines."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Klinkenbergerplas_-_Akkerdistel_(Cirsium_arvense).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Klinkenbergerplas_-_Akkerdistel_%28Cirsium_arvense%29.jpg/1280px-Klinkenbergerplas_-_Akkerdistel_%28Cirsium_arvense%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Rudolphous"
+sha256 = "8cba6d3adbc121d8c49a97d2687467c05dc759af613ad2b55576ab4b7458b63d"
+width = 1280
+height = 960
+note = "Late summer from above: lilac heads, buds and buff-white seed fluff together on one shoot."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Cirsium_arvense"
+quote = "Stems are 30–150 cm, slender green, and freely branched [Also https://www.minnesotawildflowers.info/flower/canada-thistle: \"Plant height:3 to 5 feet\"] [Also https://www.illinoiswildflowers.info/weeds/plants/canada_thistle.htm: \"This herbaceous perennial plant is 1-3' tall\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Cirsium_arvense"
+quote = "The leaves are very spiny, lobed, and up to 15–20 cm long and 2–3 cm broad (max; min is https://gobotany.nativeplanttrust.org/species/cirsium/arvense/ \"Leaf blade length 30–300 mm\")"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.06
+source = "https://gobotany.nativeplanttrust.org/species/cirsium/arvense/"
+quote = "Leaf blade width 10–60 mm"
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.01
+max = 0.022
+source = "https://en.wikipedia.org/wiki/Cirsium_arvense"
+quote = "The inflorescence compound cyme is 10–22 mm (0.39–0.87 in) in diameter, pink-purple, with all the florets of similar form"
+
+[[trait]]
+name = "involucre_height"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://gobotany.nativeplanttrust.org/species/cirsium/arvense/"
+quote = "Height of flower head base 10–20 mm"
+
+[[trait]]
+name = "heads_per_branch"
+unit = "count"
+min = 1
+max = 5
+source = "https://en.wikipedia.org/wiki/Cirsium_arvense"
+quote = "One to 5 flower heads occur per branch, with plants in very favourable conditions producing up to 100 heads per shoot."

@@ -57,14 +57,14 @@ note = "Old trunk close up: deep irregular furrows and blocky brown-orange ridge
 
 [[photo]]
 shows = "leaf"
-page = "https://www.inaturalist.org/observations/85369590"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/140447539/large.jpeg"
-license = "CC BY 4.0"
-author = "Clay Gibbons"
-sha256 = "edf894ea238abad3c94409df37e9c5b7adf6b68e6cc04933590898568f0579f5"
-width = 1024
-height = 768
-note = "A rosette close up: straight, stiff, narrow blue-green blades with dark red-brown spine tips radiating from one centre."
+page = "https://www.inaturalist.org/observations/25405645"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/39342098/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Judy Gallagher"
+sha256 = "e570f0a924cf94da579a0e8d782a7b6e6c03ea938d16c4073ea0b905cdae9b5e"
+width = 683
+height = 1024
+note = "A rosette on an arm: straight, stiff, narrow blue-green blades with dark spine tips radiating in all directions, older brown leaves below, a cluster of green capsules above."
 
 [[photo]]
 shows = "detail"
@@ -90,14 +90,14 @@ note = "Spring panicle: crowded thick cream-green flowers with overlapping flesh
 
 [[photo]]
 shows = "branching"
-page = "https://www.inaturalist.org/observations/47326938"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75057604/large.jpeg"
-license = "CC BY 4.0"
-author = "Trevor Harding"
-sha256 = "13a3d511caf80e3ae581b169152f50f2bf5d4caca18a4eb3f176c7d1fdf610f9"
+page = "https://www.inaturalist.org/observations/208117526"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/368192491/large.jpeg"
+license = "CC0 1.0"
+author = "littlespacecase"
+sha256 = "78eac3efe83ce6a56bad96da32ab7cbc491e3a6a50b68ae9ee57706ce36c91e8"
 width = 768
 height = 1024
-note = "A densely forked, upright-armed tree (burnt-looking dark stems), showing how many short forks an old plant can carry."
+note = "A tree with a tall unbranched trunk thatched in dead leaves that forks high up into many short upright arms, each ending in a dense spiky rosette."
 
 [[trait]]
 name = "height"

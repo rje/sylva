@@ -1,0 +1,145 @@
+species = "Artemisia tridentata"
+genus = "Artemisia"
+name = "Big sagebrush"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Cold semi-desert and steppe of western North America on plains, valleys and foothills, often the dominant plant over huge areas with bunchgrasses between."
+spacing_m = [1.0, 3.0]
+
+[look]
+habit = "A grey, rounded to irregular, gnarled shrub, its spread a little less than or about equal to its height, on a short crooked trunk or several stems from the ground. Basin plants are tall and uneven-topped; mountain plants are lower with a flat, even crown and flower stalks standing above it. Young plants are dense little domes; old ones are twisted, partly dead, with bare silvery-brown limbs and foliage in separate clumps."
+branching = "Short trunk dividing low into several twisted, spreading, ascending limbs; dense fine branching at the outside. Current shoots are thin, round, stiff, silvery-white with hairs, later green-brown then grey-brown. Short side shoots carry tight leaf clusters. Late in summer many straight, upright flowering stalks rise from the outer shoots."
+bark = "Grey-brown, shredding and splitting lengthwise into long flat fibrous strips; young twigs smooth silver-grey."
+leaves = "Small, narrow wedge: tapering to the base, broadening to a squared-off tip with three blunt teeth (some leaves entire, especially on flower stalks). Silver to blue-grey-green on both sides from dense fine hairs, matte, soft and velvety. Alternate, very crowded, in tufts at each node. No visible veins. Strongly aromatic."
+flowers_fruit = "August to October: loose to narrow panicles of very small dull yellow heads (3 to 18 florets each) along upright stalks; then tiny brown seeds, and the dry tan stalks stand through winter."
+seasons = "Evergreen but leaves turn over: a larger spring set (dropped in summer drought) and persistent smaller ones. Spring freshest silver-green; midsummer flower stalks rise; September yellowish heads; winter grey foliage with straw-brown old stalks."
+recognise = ["silver-grey tiny wedge leaves with three teeth at the tip", "short twisted trunk with shredding stringy grey-brown bark", "upright thin flower stalks poking out of the crown in late summer, straw-coloured in winter", "rounded grey mass in open dry ground"]
+confused_with = "Rabbitbrush (thin green thread leaves and bright yellow flat clusters) or bitterbrush (green, three-lobed leaves and dark bark); white sage and lavender have no three-toothed tips."
+
+[build]
+closest = "sagebrush"
+parts = ["trunk", "stem", "leaf", "flower"]
+hard = "Leaves are 0.5 to 5 cm but mostly around a centimetre or two, in tufts: huge counts, and alpha cards read as fuzz unless the three teeth survive. The silver colour comes from hairs, so it needs a high-albedo matte material, not green. Twisted stringy trunk and dead limbs are what give age; the current solver may give a too-regular ball. Sizes span subspecies (0.6 to 4 m); stem and crown figures are means of mountain big sagebrush in Utah (crown diameter computed from crown area). Recipe leaf 0.09 x 0.032 m is far above the 0.005 to 0.05 x 0.002 to 0.02 m range. Recipe height 1.35 m is within range; trunk_radius 0.07 m (0.14 m across) is well above the 0.043 to 0.053 m site means; crown_radius 1.15 m (2.3 m wide) is above 0.83 to 1.13 m."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 3.0
+source = "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_artrs2.pdf"
+quote = "evergreen shrubs ranging in size from less than 0.6 m (2 ft) tall to as large as 4 m (13 ft) tall. (max taken as 3 m, from wildflower.org \"1-1/2 - 9 ft. tall\", as the usual range; 4 m is basin sagebrush under proper conditions)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.005
+max = 0.05
+source = "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_artrs2.pdf"
+quote = "Leaves vary in length from 0.5 to 5 cm (0.2 to 2.0 in), and can be 0.2 to 2.0 cm (0.08 to 0.8 in) wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.02
+source = "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_artrs2.pdf"
+quote = "Leaves vary in length from 0.5 to 5 cm (0.2 to 2.0 in), and can be 0.2 to 2.0 cm (0.08 to 0.8 in) wide."
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 1
+max = 3
+source = "https://extension.usu.edu/rangeplants/shrubs-and-trees/big-sagebrush"
+quote = "Tip of the leaf is 3-lobed most of the time, but can be entire."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.043
+max = 0.053
+source = "https://research.fs.usda.gov/download/treesearch/58609.pdf"
+quote = "Landeen et al. 2019, table of site means, Mean stem diameter (cm): 5.34, 4.70, 4.33, 5.00, 4.88 (mountain big sagebrush, Utah; converted)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.83
+max = 1.13
+source = "https://research.fs.usda.gov/download/treesearch/58609.pdf"
+quote = "Landeen et al. 2019, site means, Crown area (cm2): 10070.82, 5835.41, 5448.26, 6697.75, 7566.60 (diameter computed as 2*sqrt(area/pi))"
+
+[[trait]]
+name = "flowers_per_head"
+unit = "count"
+min = 3
+max = 18
+source = "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_artrs2.pdf"
+quote = "Floral heads contain from three to 18 perfect (both male and female parts present) flowers per head."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Sagebrush.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/6/60/Sagebrush.jpg"
+license = "Public domain"
+author = "Pacific Northwest National Laboratory"
+sha256 = "ae8c9e59d4b5051abf99d6968efa80cf434db97b639b45c1870ffded4a320b97"
+width = 369
+height = 283
+note = "An old basin plant standing alone: taller than wide, leaning twisted crown of grey-blue foliage in clumps, dead bare limbs on one side, dry ground around."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Sagebrushsjc.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/d/df/Sagebrushsjc.jpg"
+license = "CC BY-SA 3.0"
+author = "Peemus"
+sha256 = "640c1446c0db32d1dc01ddfa112475e2597b54ad71efa205b6f28ad5914486a3"
+width = 480
+height = 640
+note = "A young plant on bare soil with one short dark crooked trunk forking low into ascending leafy branches; open, small, silver-blue."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Artemisia_tridentata_kz24.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Artemisia_tridentata_kz24.jpg/1280px-Artemisia_tridentata_kz24.jpg"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "2b8aacb08e75bc5d0af719edee2d0524cec98c2e8671e84e72295d9bfaf01343"
+width = 1280
+height = 853
+note = "A sagebrush flat: hundreds of rounded grey-green domes of similar height packed across the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/122548611"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/207494951/large.jpg"
+license = "CC BY 4.0"
+author = "Matt Lavin"
+sha256 = "8965ed47d1fb4998e749cd4128188b93a38b41baa50827602023d6201cb871ea"
+width = 1024
+height = 768
+note = "Silver-felted wedge leaves, narrow at the base and lobed at the blunt tip, in tight tufts on brown stringy twigs."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/87720952"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/144658136/large.jpg"
+license = "CC0"
+author = "Geoffrey Carter"
+sha256 = "623cfdeb30210a2755e063d4684fe1962e79232d5f4069f806265dfcff9d9571"
+width = 640
+height = 854
+note = "Late-season flowering stalks: dense upright pale panicles of tiny heads rising above the foliage."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/254867683"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/456614777/large.jpg"
+license = "CC BY 4.0"
+author = "Mark Pollock"
+sha256 = "a45871493b33a69c84e04f50e0d13c3b9fe9201bb57d7e2bd97620c126e4928a"
+width = 1024
+height = 768
+note = "Winter: grey plants half buried in snow, keeping some leaves, with straw-brown old flower stalks standing above."

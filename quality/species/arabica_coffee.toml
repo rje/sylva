@@ -1,0 +1,135 @@
+species = "Coffea arabica"
+genus = "Coffea"
+name = "Arabica coffee"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Understorey of humid highland forest in Ethiopia and neighbours; grown on tropical mountain slopes, usually under shade trees or bananas, on deep well-drained soil."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "An upright evergreen shrub or small tree. On a plantation it is a neat rounded to conical bush, pruned to about head height, with one straight central stem and tiers of long horizontal branches clothed to near the ground. Unpruned or old plants become open, many-stemmed and vase-shaped, bare below, with leaves high and at the branch ends."
+branching = "Very regular: an upright main stem with side branches in opposite pairs, each pair turned a quarter turn from the last, the branches nearly horizontal, long, slender, drooping at the ends under fruit, rarely forking. Cut or old plants throw several upright suckers from the base, each repeating the pattern."
+bark = "Young stems green and smooth; branches pale grey-brown, smooth; old trunk dark grey and fissured."
+leaves = "Opposite pairs lying flat along the branch. Elliptic with a distinct drawn-out tip, 6 to 15 cm long and about half as wide, short stalk, very glossy dark green above, paler below, thin but stiff. Margin entire and strongly wavy. Midrib and arching side veins (about 8 to 11 each side on the photos) sunk deeply so the blade looks quilted between them. New leaves bright light green."
+flowers_fruit = "Flowers white, star-shaped with five narrow petals, 10 to 15 mm, in dense clusters of 2 to 9 in the leaf axils, lining whole branches like snow. Fruit oval glossy berries 10 to 15 mm in tight rings round the branch at each leaf pair, green, then yellow, red and deep crimson, several colours at once, each with a small round scar at the tip."
+seasons = "Evergreen. Flowers in flushes after rain (May to June in the northern tropics); berries ripen over the following autumn and winter."
+recognise = [
+  "Glossy wavy-edged opposite leaves with sunken, quilted side veins",
+  "Long straight horizontal branches in opposite pairs from an upright stem",
+  "Bead-like clusters of red, yellow and green berries tight along the branches",
+  "Strings of small white star flowers in the leaf axils",
+]
+confused_with = "Gardenia (fuller rounder bush, large solitary flowers), robusta coffee (much larger leaves, rounder clusters), Ficus or cherry (alternate leaves; cherry fruit hang on long stalks)."
+
+[build]
+closest = "olive_tree"
+parts = ["trunk", "stem", "leaf", "flower", "fruit"]
+hard = "The strict decussate tiers of horizontal branches and fruit and flowers packed directly on old leaf axils along them; deeply quilted wavy leaves need a normal map and curled outline. No published trunk diameter range (one source says up to 8 cm) or vein-pair count; the vein count here is from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Coffea_arabica_tree.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Coffea_arabica_tree.jpg/1280px-Coffea_arabica_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "MuRiIrUm"
+sha256 = "4baba0304f5079720c3e4274e6b71d5e8bb468ac37020bbedda60399d018eed3"
+width = 1280
+height = 2271
+note = "Old unpruned plant in a botanic garden: many thin dark upright stems from a knotted base, bare for the lower half, leaves spread high; a vase shape, not the trimmed bush."
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Coffea_arabica_4.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/3/37/Coffea_arabica_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Kızıldeniz"
+sha256 = "ffdfe9f3226339742109ae6553706b9bbb661f598dfd282430d8128a89ed726c"
+width = 960
+height = 1280
+note = "Fruiting farm bush among bananas: a central stem with long, nearly horizontal pale branches, each packed with green and yellow berries, leaves mostly toward the upper and outer parts."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Coffea_arabica_Kawa_arabska_2021-0-09_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Coffea_arabica_Kawa_arabska_2021-0-09_01.jpg/1280px-Coffea_arabica_Kawa_arabska_2021-0-09_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "e18a72e82d4d63ab583ad972cab39f0f6e1e88e1aa503c45e6ea6105bd86bf10"
+width = 1280
+height = 960
+note = "Young and old leaves close up: elliptic, long pointed tip, wavy edge, sunken side veins giving a quilted, very glossy surface; young ones bright yellow-green."
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Coffee_Flowers.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Coffee_Flowers.JPG/1280px-Coffee_Flowers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Marcelo Corrêa"
+sha256 = "bd16d550c1a269c3f90bc7536c0ce951f62878fa7b07d7cd14f35449dd24ab07"
+width = 1280
+height = 960
+note = "A young bush in full flower: white star flowers massed along the horizontal branches, dark drooping wavy leaves in pairs."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Coffea_arabica_3.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/1/13/Coffea_arabica_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Kızıldeniz"
+sha256 = "71492df36fc46e04ae9a0a6d2ca6b061f3ea82775ae60ef412cbafd4054814c9"
+width = 1200
+height = 1600
+note = "Ripe crimson berries crowded right round a branch, each oval with a ringed scar at the tip."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 4.6
+source = "https://plants.ces.ncsu.edu/plants/coffea-arabica/"
+quote = "Height: 6 ft. 0 in. - 15 ft. 0 in. [Converted from feet] [Also https://tropical.theferns.info/viewtropical.php?id=Coffea+arabica: \"usually found as a compact shrub 1.5 - 3 metres tall\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.8
+max = 4.6
+source = "https://plants.ces.ncsu.edu/plants/coffea-arabica/"
+quote = "Width: 6 ft. 0 in. - 15 ft. 0 in. [Converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Coffea_arabica"
+quote = "the leaves are opposite, simple elliptic-ovate to oblong, 6–12 cm (2.5–4.5 in) long and 4–8 cm (1.5–3 in) broad [Also https://www.fao.org/4/ac775e/ac775e03.htm: \"leaves opposite, 8–15 cm long\"] [Note: min from the first, max from FAO; NC State's 1-3 inches was not used, being for pot plants]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Coffea_arabica"
+quote = "6–12 cm (2.5–4.5 in) long and 4–8 cm (1.5–3 in) broad, glossy dark green, with prominent veins and wavy margins"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Coffea_arabica"
+quote = "The flowers are white, 10–15 mm in diameter, and grow in axillary clusters of 2 to 9."
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 2
+max = 9
+source = "https://plants.ces.ncsu.edu/plants/coffea-arabica/"
+quote = "star-shaped flowers that bloom May to June in axillary clusters of 2 to 9"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Coffea_arabica"
+quote = "The fruit is a drupe (commonly called a \"cherry\") 10–15 mm in diameter, maturing bright red"

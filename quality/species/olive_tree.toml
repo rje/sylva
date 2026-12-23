@@ -1,0 +1,151 @@
+species = "Olea europaea"
+genus = "Olea"
+name = "Olive"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry, rocky Mediterranean slopes and groves with hot dry summers and mild wet winters, in full sun."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "A low, broad, rounded tree on a very thick short trunk; crown usually wider than the trunk is tall, often reaching down to about 1 m or lower. Young trees are slender with smooth trunks and open upright crowns. Old trees have huge twisted, ridged, hollow or split trunks, often broader than 1 m, carrying a comparatively small, dense or ragged crown, sometimes with dead wood sticking out of the top. Grown in spaced groves, never in closed forest."
+branching = "Trunk divides low into a few thick crooked limbs. Secondary branches twist; the outer shoots are many, slender, pale grey, long and slightly drooping or erect, set in opposite pairs at wide angles."
+bark = "Young: smooth pale grey. Grown: grey, rough, finely cracked. Old: silver-grey to grey-brown, deeply fluted with rope-like twisted ridges, knobbly burls and holes right through; fine fibrous surface cracks follow the twist."
+leaves = "Small, narrow, elliptic to lance-shaped, pointed, edge untoothed and slightly rolled under. Thick and leathery, one midrib, no visible side veins. Dark grey-green above, silvery white-green below with tiny scales. Opposite pairs on short stalks."
+flowers_fruit = "Loose sprays about 5 cm long of small creamy-white four-petalled flowers from leaf axils in late spring. Fruit an oval drupe, green ripening through purple to black in autumn and winter, hanging singly or in small clusters."
+seasons = "Evergreen. April to June: flowers and pale new shoots. Summer: grey-green, green fruit. October to January: fruit darkens and drops. Old leaves are shed a few at a time all year."
+recognise = ["Massive gnarled, holed, silver-grey trunk out of proportion to the tree", "Grey-green foliage that flashes silver from the undersides", "Small narrow untoothed leaves in opposite pairs", "Low wide rounded crown"]
+confused_with = "Weeping or willow-leaved pear (Pyrus salicifolia): alternate, hairy leaves and a slender smooth-barked trunk. White willow: tall, finely toothed leaves, furrowed bark. Holm oak: darker, broader leaves and acorns."
+
+[build]
+closest = "olive_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The old trunk is the plant: twisted ribs, fusions, cavities and through-holes that bark noise on a round tube cannot give. Leaves need two different sides. No trunk diameter range for an ordinary grown tree was found, so the trait is left out; veteran trunks in genetic studies run from about 0.6 to over 2 m. Recipe sizes outside sources: crown width 9.2 m (radius 4.6) against 4.6 to 7.6 m; leaf_width 0.024 m just over 0.023 m."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Koroneiki-Olive-Tree-Sitia-Crete-Greece.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Koroneiki-Olive-Tree-Sitia-Crete-Greece.jpg/1280px-Koroneiki-Olive-Tree-Sitia-Crete-Greece.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Petro Stelte"
+sha256 = "fb59eb2137540e99eb82a0bba7947ace76a17f7c225f2ba29b9df0010ef95756"
+width = 1280
+height = 960
+note = "Old tree in a dry grove: very short thick hollow trunk and a wide dense dome reaching near the ground, ragged with upright shoots on top."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Olea_europaea_kz6.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Olea_europaea_kz6.jpg/1280px-Olea_europaea_kz6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "c555c45b4ff6b6aee4cf61a8164d7e25e48b2709eb6b72cbe14325daec1ae153"
+width = 1280
+height = 853
+note = "Veteran trees: massive knotted boles, crooked limbs and dead wood above an open silvery crown."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Kreta_(GR),_Asomatos,_Olivenhain_--_2023_--_8522.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Kreta_%28GR%29%2C_Asomatos%2C_Olivenhain_--_2023_--_8522.jpg/1280px-Kreta_%28GR%29%2C_Asomatos%2C_Olivenhain_--_2023_--_8522.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dietmar Rabich"
+sha256 = "19048b1720d9b656012f12a80bc67714f22fda8d04bc930b738cc1205584bcf0"
+width = 1280
+height = 1920
+note = "Fibrous grey-brown bark flowing round ridges and many holes in an old trunk."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Olea_europaea_kz8.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Olea_europaea_kz8.jpg/1280px-Olea_europaea_kz8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "dd712468181c16706e4e6843512fe49b01a5aca280e45af38c238e0203542357"
+width = 1280
+height = 853
+note = "Base of an ancient tree: fluted silver-grey columns, burls and deep hollows."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Olea_europaea_leaves_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Olea_europaea_leaves_1.jpg/1280px-Olea_europaea_leaves_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Prahlad balaji"
+sha256 = "94c1c70415b46089dd93d5d85c568e83a4d15a30969509a18a5f39bbd9a4d16d"
+width = 1280
+height = 1707
+note = "Shoots with opposite narrow leaves: dark grey-green above, pale silver below, on pale twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Olea_europaea_(olive),_close-up_of_green_olives_among_narrow_silvery_leaves_(SaatPilot).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Olea_europaea_%28olive%29%2C_close-up_of_green_olives_among_narrow_silvery_leaves_%28SaatPilot%29.jpg/1280px-Olea_europaea_%28olive%29%2C_close-up_of_green_olives_among_narrow_silvery_leaves_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Steffen Bauer SaatPilot"
+sha256 = "de945c4fb57dae08a1ee09e46f3fcc5ad77872f8d7528d000bfff42c5f2b37f4"
+width = 1280
+height = 853
+note = "Thick leaves with minute pale dots, and green oval fruit on long stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:(MHNT)_Olea_europaea_-_Inflorescence_and_leaves.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%28MHNT%29_Olea_europaea_-_Inflorescence_and_leaves.jpg/1280px-%28MHNT%29_Olea_europaea_-_Inflorescence_and_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Didier Descouens"
+sha256 = "3dd1839cc1fd16fe21b029d54b2da6d869ae699e83dcb1eb4333e6cefffcf6dc"
+width = 1280
+height = 1482
+note = "Spray of small white four-lobed flowers and leaves showing the single midrib."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Olea_europaea_(olive),_olive_tree_with_narrow_grey-green_leaves_and_a_gnarled_trunk_(SaatPilot).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Olea_europaea_%28olive%29%2C_olive_tree_with_narrow_grey-green_leaves_and_a_gnarled_trunk_%28SaatPilot%29.jpg/1280px-Olea_europaea_%28olive%29%2C_olive_tree_with_narrow_grey-green_leaves_and_a_gnarled_trunk_%28SaatPilot%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Steffen Bauer SaatPilot"
+sha256 = "0d0480b51de268f21c4f7175e2537057466c8cf4bd572f07308bd76aff2b6bba"
+width = 1280
+height = 853
+note = "Twisted slender trunk with limbs, hanging shoots carrying flowers and ripening fruit together."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6
+max = 10
+source = "https://landscapeplants.oregonstate.edu/plants/olea-europaea"
+quote = "to 20-30 ft (6-10 m) tall, slightly less in width, forming a rounded head, becoming irregular with age"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/olea-europaea/"
+quote = "\"15 to 25 feet wide\" (converted)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/4/4/4495"
+quote = "Leaves are narrowly elliptic (3 – 9 cm long and 0.3 – 3 cm wide), leathery"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0054
+max = 0.023
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9007313/"
+quote = "\"leaf width varied from 5.42 to 23.06 mm\" across 24 cultivars. NParks gives 0.3-3 cm; the narrower measured range was used."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.013
+max = 0.034
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC9007313/"
+quote = "Fruit length ranged from 13.04 to 33.72 mm"

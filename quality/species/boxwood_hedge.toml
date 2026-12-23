@@ -1,0 +1,129 @@
+species = "Buxus sempervirens"
+genus = "Buxus"
+name = "Common box, clipped hedge"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Planted in parterres and as formal edging and boundary hedges; wild on dry, often chalky slopes and in woodland understorey."
+spacing_m = [0.2, 0.4]
+
+[look]
+habit = "A continuous clipped wall or low kerb, rectangular in section with crisp arrises: flat top, vertical or very slightly battered sides, leafy right down to the ground. Individual plants merge and cannot be told apart. Regular trimming keeps it no wider than about 0.6 m. The surface is tight but finely ragged: thousands of small leaf pairs and short new shoot tips stand a centimetre or two proud, more so on the top after the spring flush. Older or neglected hedges go wavy and lumpy and open at the base."
+branching = "Many upright stems from each base, forking densely. Twigs opposite, slender, green, square in section and slightly winged. Clipping makes each cut shoot fork again, so the outer 5 to 10 cm is a dense leafy shell; behind it the interior is mostly bare tan-grey twigs and dead leaves."
+bark = "Young shoots green and square; old stems light brown to grey-brown, finely grooved and cracked into very small squares. Barely visible except at the foot of the hedge."
+leaves = "Opposite pairs, small, stiff and leathery, oval to elliptic or oblong, about half as wide as long, widest near the middle, smooth untoothed margin slightly turned under, tip blunt and often notched. Very short stalk running down onto the angled twig. Glossy dark green above with a pale midrib; paler yellow-green beneath with a whitish midrib. Pairs sit close, mostly spread to the two sides of the shoot so a twig looks flat. No obvious side veins."
+flowers_fruit = "April: tiny pale yellow-green petalless flowers in tight round clusters in the leaf axils. Capsule about 8 mm, green then brown, with small horns (three horns per VT, six beaks per Trees and Shrubs Online). A clipped hedge loses most of them."
+seasons = "Evergreen. April flowers and a pale yellow-green flush at the tips (May); June or August clipping leaves a flat fresh face; winter leaves may turn orange-bronze, especially in exposed or dry spots."
+recognise = ["very small glossy oval leaves in opposite pairs, blunt or notched at the tip", "dense clipped geometric form with sharp edges, leafy to the ground", "fine-grained surface: no leaf bigger than a thumbnail", "lighter yellow-green new growth on the top against dark green sides"]
+confused_with = "Clipped yew (flat narrow needles, darker and matte), privet (larger pointed leaves, thinner and looser surface) or Japanese holly (leaves alternate, not opposite)."
+
+[build]
+closest = "boxwood_hedge"
+parts = ["stem", "leaf"]
+hard = "The crisp clipped planes made of real small leaves: a smooth textured box looks fake, loose scattered cards look like a shrub. Leaf counts per square metre are very high (no sourced figure), so Nanite and LOD paths need the shell built densely and the interior cheap. A hedge must tile along a line with no visible plant boundaries. Clipped width has only an upper figure (RHS: no need to exceed 0.6 m), so it is not a trait; no source was found for internode length or shell depth (the 5 to 10 cm above is from looking at photos). Recipe sizes outside the sources: crown_radius 1.15 m (a 2.3 m wide plant) against a clipped width of up to 0.6 m; leaf width 0.019 m against 0.0065 to 0.015 m. Height 1.15 m and leaf length 0.028 m are within range."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Diagonales_verdes_(7475944470).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Diagonales_verdes_%287475944470%29.jpg/1280px-Diagonales_verdes_%287475944470%29.jpg"
+license = "CC BY-SA 2.0"
+author = "@ondasderuido"
+sha256 = "b626fe13cdab06b2c4e2be713a73a1a765d308f0011e01ae3280be4e82d660e9"
+width = 1280
+height = 853
+note = "Low clipped hedges in long straight runs: flat tops, vertical sides, sharp corners, leafy to the gravel; yellow-green new growth on top, dark green sides, fine leaf grain."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Vrtbovsk%C3%A1_zahrada,_buxus_prvn%C3%ADho_parteru.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Vrtbovsk%C3%A1_zahrada%2C_buxus_prvn%C3%ADho_parteru.JPG/1280px-Vrtbovsk%C3%A1_zahrada%2C_buxus_prvn%C3%ADho_parteru.JPG"
+license = "CC BY-SA 3.0"
+author = "Juan de Vojníkov"
+sha256 = "dd70957db76cc8365993764509eb2da385254dc5730780f26a23b80de0bdae2f"
+width = 1280
+height = 960
+note = "A knot-garden hedge about knee to waist high, clipped into angled straight segments with square section and a smooth even face."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Buxus_sempervirens_C.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Buxus_sempervirens_C.jpg/1280px-Buxus_sempervirens_C.jpg"
+license = "CC BY-SA 3.0"
+author = "Wouter Hagens"
+sha256 = "e99554f87e7c167c986cf4b239a4953e07c2a79d47c05a018e568b1a0109ee5e"
+width = 1280
+height = 851
+note = "One twig in close-up: opposite oval leaves spread in a flat plane, pale midrib, blunt or notched tips, green angled stem, horned capsules and flower remains in the axils."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Buxus-sempervirens0815.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Buxus-sempervirens0815.JPG/1280px-Buxus-sempervirens0815.JPG"
+license = "CC BY-SA 3.0"
+author = "Bene16"
+sha256 = "5d921c00e54d8b7dad0febb6cef440a0fe9a24b83a99a6073afee0efe2aa6b7a"
+width = 1280
+height = 960
+note = "The face of a box bush filled with tiny glossy leaves in pairs along upright shoots, yellow-green to bronze, showing how dense the surface grain is."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Buxus_sempervirens_10866.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Buxus_sempervirens_10866.JPG/1280px-Buxus_sempervirens_10866.JPG"
+license = "CC0"
+author = "I.Sáček, senior"
+sha256 = "19310f2b3c10bbe1f88a88a2dd3d374a9e3794489b6aeff7dc1307415eda6180"
+width = 1280
+height = 852
+note = "A young clipped plant opened up: woody stems inside, each cut shoot forked into several short leafy tips, a few orange and brown damaged leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Boix_florit_CP.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Boix_florit_CP.JPG/1280px-Boix_florit_CP.JPG"
+license = "Public domain"
+author = "Victor M. Vicente Selvas"
+sha256 = "349d5fe38e24be8bf1e60ba3f4a2267956ea7985bc33e9dda0e67f150747ee7c"
+width = 1280
+height = 1247
+note = "Glossy dark leaves on a yellow-green square shoot with small yellowish flower clusters in the axils."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 2.0
+source = "https://www.ashridgetrees.co.uk/Box-Common-Buxus-sempervirens"
+quote = "Hedge height: 30cm to 2m"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.013
+max = 0.03
+source = "https://www.treesandshrubsonline.org/articles/buxus/buxus-sempervirens/"
+quote = "Leaves ovate, oval or oblong, notched at the apex, 1/2 to 1 in. long, about half as wide (Ashridge gives \"to 3cm long\", used for the max)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0065
+max = 0.015
+source = "https://www.treesandshrubsonline.org/articles/buxus/buxus-sempervirens/"
+quote = "1/2 to 1 in. long, about half as wide (width computed as half the 13 to 30 mm length range)"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.007
+max = 0.009
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=376"
+quote = "Dry, 3 parted capsule, 1/3 inch long, 3 small horns at the top (single value of 8 mm, given a 1 mm margin)"
+
+[[trait]]
+name = "plants_per_metre"
+unit = "per_m"
+min = 2.5
+max = 5.0
+source = "https://www.ashridgetrees.co.uk/Box-Common-Buxus-sempervirens"
+quote = "Plant at 5 plants per metre in a single row. (min from RHS https://www.rhs.org.uk/plants/box/growing-guide : \"about 30–40cm (12–16in) apart\", that is 2.5 per metre)"

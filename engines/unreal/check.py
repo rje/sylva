@@ -9,6 +9,7 @@ compared: Unreal's leaves, sky and exposure are its own.
 The project it uses is made in target/unreal on first use. UE_ROOT names another editor than the one in /Users/Shared/Epic Games/UE_5.7.
 """
 
+import concurrent.futures
 import array
 import json
 import os
@@ -156,16 +157,19 @@ def check(folder):
         print(f"IMPORT NOT RUN {folder.name}: {why}")
         return False
     if not done.exists():
-        print(f"IMPORT FAIL {folder.name}: {why or 'the editor stopped early'}; see {log}")
+        print(f"IMPORT FAIL {folder.name}: {why or f'the editor stopped early with code {run.returncode}'}; see {log}")
         return False
     r = json.loads(done.read_text())
     doc, views = json.loads((folder / "reference/views.json").read_text()), []
-    for k, view in enumerate(doc["views"] if r["over"] else []):
-        a, b = ours(folder / "reference" / view["images"]["full"]), []
-        for over in r["over"]:
-            raw = folder / f"reference/unreal_{k}_{over}.f32"
-            b.append(theirs(raw, doc["size"] * over, doc["size"]))
-            raw.unlink()
+    todo = [(folder / f"reference/unreal_{k}_{over}.f32", doc["size"] * over, doc["size"]) for k in range(len(doc["views"])) for over in r["over"]]
+    with concurrent.futures.ProcessPoolExecutor(4) as pool:
+        mine = pool.map(ours, [folder / "reference" / v["images"]["full"] for v in doc["views"]] if todo else [])
+        got = list(pool.map(theirs, *zip(*todo))) if todo else []
+        mine = list(mine)
+    for raw, *_ in todo:
+        raw.unlink()
+    for k, a in enumerate(mine):
+        b = got[2 * k : 2 * k + 2]
         # The height from the finer picture; the rest from the coarser one, where Nanite has to hold up.
         b = (b[1][0], *b[0][1:])
         views.append({"outline": b[0] / a[0], "coverage": b[1] / a[1], "light": [a[2], b[2]]})
@@ -178,6 +182,7 @@ def check(folder):
     return r["pass"]
 
 
-if len(sys.argv) < 2:
-    sys.exit(__doc__)
-sys.exit(0 if all([check(f) for f in sys.argv[1:]]) else 1)
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    sys.exit(0 if all([check(f) for f in sys.argv[1:]]) else 1)

@@ -57,25 +57,25 @@ note = "A low firm dome on bare stony ground, pink flowers crowded on one side a
 
 [[photo]]
 shows = "leaf"
-page = "https://www.inaturalist.org/observations/228132312"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327007316/large.jpg"
-license = "CC0 1.0"
-author = "Thompson Hyggen"
-sha256 = "f02261bec9ab27c6ef311624d6118195c5e90d66d4c6ed8a57d58dc667ecb13a"
-width = 1024
-height = 684
-note = "A single rosette pulled from a plant: opposite linear pointed leaves with tiny marginal hairs, brown dead leaves at the base."
+page = "https://www.inaturalist.org/observations/317408890"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/573550558/large.jpg"
+license = "CC BY 4.0"
+author = "Nick Kleinschmidt"
+sha256 = "8e03f23f8fc5cf752605239dc9afa145dfca3af8f259b3be8c4567224e5f4295"
+width = 771
+height = 1024
+note = "A cushion close up: hundreds of tiny rosettes packed edge to edge, opposite pointed triangular-lanceolate leaves, bright green with yellowing tips and brown dead leaves between."
 
 [[photo]]
 shows = "branching"
-page = "https://www.inaturalist.org/observations/228132312"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327007508/large.jpg"
-license = "CC0 1.0"
-author = "Thompson Hyggen"
-sha256 = "24b71d442b999974bda726c1bb4945ae03ad01d6b020cde5eff30938e66a540f"
+page = "https://www.inaturalist.org/observations/320883000"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/580236025/large.jpg"
+license = "CC BY 4.0"
+author = "Hungry-Sarracenia Photo"
+sha256 = "e3cdf9ffea4d3b650293b2e9e0cc1dec88024a422bddcc4aace55acda481b4f7"
 width = 1024
-height = 684
-note = "One uprooted shoot: thin woody base, a tuft of narrow leaves and one flower on a short stalk with a swollen tubular calyx."
+height = 805
+note = "A cushion lifted at the edge: a thick knotted woody taproot dividing into many bare branching stems that run under the mat of narrow pointed leaves; dry open capsules on top."
 
 [[photo]]
 shows = "detail"

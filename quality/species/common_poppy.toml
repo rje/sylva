@@ -1,0 +1,156 @@
+species = "Papaver rhoeas"
+genus = "Papaver"
+name = "Common poppy"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Disturbed soil in full sun: cereal fields, field edges, roadsides, fallow ground."
+spacing_m = [0.1, 0.5]
+
+[look]
+habit = "Slender erect annual, a loose open tuft of a few to many thin stems branching from near the base, each ending in one flower held clear above the leaves. A lone plant is bushy and about as wide as half its height or more; in a crowded field it is a single thin, few-branched stem."
+branching = "Wiry stems branch at narrow to medium angles, mostly low down. Each flower stalk is long, leafless and bristly, with coarse hairs standing out at right angles. Flower buds hang nodding on a hooked stalk tip and straighten as they open."
+bark = "none"
+leaves = "Irregularly pinnately cut and coarsely toothed, hairy, matt mid-green, thin. Lower leaves are stalked and in a loose rosette; stem leaves are alternate, smaller, cut into three or several narrow pointed lobes with a long end lobe; they do not clasp the stem."
+flowers_fruit = "One flower per stalk, 5 to 10 cm across: 4 thin, crinkled, broad petals, two outer and two inner, overlapping, vivid scarlet, usually with a black blotch at the base; a ring of many dark stamens round a ribbed ovary with a flat cap of radiating stigma lines. Two hairy green sepals cover the nodding bud and fall as it opens. Petals last about a day. Fruit a smooth, hairless egg-shaped capsule with a flat ridged lid, under 23 mm long, with a ring of pores under the lid."
+seasons = "Germinates autumn or spring; flowers May to October, heaviest in early summer; buds, open flowers and green capsules occur together; dries to brown stems and capsules and dies by autumn."
+recognise = ["4 broad crinkled scarlet petals, usually with a black basal blotch, around dark stamens", "nodding hairy oval bud on a hooked stalk", "thin stalks with hairs sticking straight out", "smooth egg-shaped capsule with a flat ridged cap"]
+confused_with = "Long-headed poppy (Papaver dubium): hairs pressed flat on the flower stalk, paler orange-red petals and a long club-shaped capsule more than twice as tall as wide."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Petals are very thin, translucent and crumpled, and back light shows through; a flat card looks like paper. Buds nod on a hooked stalk, which needs a curve that differs from open flowers. Stem bristles are too fine for geometry at distance. Flower, bud and capsule must appear together on one plant. Sources disagree on height (0.23-0.46 m NC State, 0.1-0.6 m Go Botany, up to about 0.7 m Wikipedia); the trait uses Go Botany's range. No source gave stem count or stem thickness."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_P1250324.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Papaver_rhoeas_P1250324.jpg/1280px-Papaver_rhoeas_P1250324.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Fischer.H"
+sha256 = "ef48fb5a8d7f7dac185068e95b82d361395ebc9f80708e7f9cb1f034deaba247"
+width = 1280
+height = 960
+note = "Plants among other herbs in a field: thin stems hold single scarlet flowers at uneven heights just above a knee-deep mass of green, with many nodding buds; flowers face all ways."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_in_Aveyron_(2).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Papaver_rhoeas_in_Aveyron_%282%29.jpg/1280px-Papaver_rhoeas_in_Aveyron_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Golik"
+sha256 = "2e41ef6a24e9b168f44444bd6c56da5e27b981ad81127e1dac9721d29697e03d"
+width = 1280
+height = 842
+note = "Stem leaf cut nearly to the midrib into several narrow toothed side lobes with a much longer lance-shaped end lobe; stem and margins hairy, bright green."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_-_Common_poppy_14.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Papaver_rhoeas_-_Common_poppy_14.jpg/1280px-Papaver_rhoeas_-_Common_poppy_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Zeynel Cebeci"
+sha256 = "13904699f70dba43537ef1143e2b242fa6ab06e88894c0e2980d68c528f7ada7"
+width = 1280
+height = 2078
+note = "Underside of a stem leaf: pairs of narrow pointed, toothed lobes spreading at wide angles from a narrow midrib, broader toothed tip, short white hairs all over."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_sl9.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Papaver_rhoeas_sl9.jpg/1280px-Papaver_rhoeas_sl9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "e33edfc05a336e78cdab70ad4c1296ba55250b1cc4548f049cc6b56c7c2529b6"
+width = 1280
+height = 1707
+note = "Stem against the sky with two alternate leaves and young shoots in their axils; long fine hairs stand out at right angles from the stem, lobes reddened at the tips."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Papaver_rhoeas_RF.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Papaver_rhoeas_RF.jpg/1280px-Papaver_rhoeas_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Robert Flogaus-Faust"
+sha256 = "9845496e3ce0110240d11ea55ebc1ff655c6a20c70021181ae0c41883606c453"
+width = 1280
+height = 1092
+note = "Open flower from above: four crumpled petals, two large outer and two inner, orange-red in sun, dark blotch at a petal base, a ring of many olive-dark stamens and a flat cream stigma disc with about a dozen rays."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Poster_Papaver_2a.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Poster_Papaver_2a.jpg/1280px-Poster_Papaver_2a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Alvesgaspar"
+sha256 = "120866c86569f771ebaa16e3af162e129eb4543fd9036667181f0bca4de635cb"
+width = 1280
+height = 511
+note = "Three stages: a bud splitting with red petals showing between bristly sepals on a bristly stalk; the open flower with black blotches; a smooth green capsule with a flat ribbed cap."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Fr%C3%B6belstra%C3%9Fe,_Mohn_am_Feldrand_--_2021_--_9174.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/D%C3%BClmen%2C_Fr%C3%B6belstra%C3%9Fe%2C_Mohn_am_Feldrand_--_2021_--_9174.jpg/1280px-D%C3%BClmen%2C_Fr%C3%B6belstra%C3%9Fe%2C_Mohn_am_Feldrand_--_2021_--_9174.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Dietmar Rabich"
+sha256 = "82ffab00c007397a43c5298493142fa71361896246a3686c761164d3da593515"
+width = 1280
+height = 960
+note = "Side view in low sun: a cup of thin creased petals that light passes through, bristly stalk, and a green capsule with purple-ribbed cap standing beside it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.6
+source = "https://gobotany.nativeplanttrust.org/species/papaver/rhoeas/"
+quote = "Plant height 10–60 cm (converted from cm) [Also https://plants.ces.ncsu.edu/plants/papaver-rhoeas/: \"Height: 0 ft. 9 in. - 1 ft. 6 in.\"] [Also https://en.wikipedia.org/wiki/Papaver_rhoeas: \"It grows up to about 70 centimetres (28 inches) in height.\"]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://plants.ces.ncsu.edu/plants/papaver-rhoeas/"
+quote = "Width: 0 ft. 6 in. - 1 ft. 0 in. (converted from feet and inches)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Papaver_rhoeas"
+quote = "which are large and showy, 5–10 cm (2–4 in) across"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.013
+max = 0.05
+source = "https://gobotany.nativeplanttrust.org/species/papaver/rhoeas/"
+quote = "Petal length 13–50 mm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.09
+source = "https://gobotany.nativeplanttrust.org/species/papaver/rhoeas/"
+quote = "Leaf blade length 20–90 mm [Also https://plants.ces.ncsu.edu/plants/papaver-rhoeas/: \"Hairy, coarsely-toothed leaves (to 6 inches long), irregularly pinnate\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.12
+source = "https://gobotany.nativeplanttrust.org/species/papaver/rhoeas/"
+quote = "Leaf blade width 10–120 mm"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.005
+max = 0.016
+source = "https://gobotany.nativeplanttrust.org/species/papaver/rhoeas/"
+quote = "Fruit length 5–16 mm"

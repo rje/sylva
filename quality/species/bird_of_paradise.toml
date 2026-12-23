@@ -1,0 +1,128 @@
+species = "Strelitzia reginae"
+genus = "Strelitzia"
+name = "Bird of paradise"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "River banks and scrub clearings in the Eastern Cape and KwaZulu-Natal, South Africa; widely planted in warm dry and subtropical gardens in sun."
+spacing_m = [0.9, 2.0]
+
+[look]
+habit = "A stemless clump of stiff, upright, long-stalked leaves rising straight from the ground and spreading into a fan or vase, about as wide as tall, with flower heads held level with or above the leaf blades. Young plants are one small fan; old clumps are many crowded fans forming a dense mound."
+branching = "No stem and no branches. Each fan has its leaves in two opposite ranks. Leaf stalks are thick, smooth, round, grey-green and nearly straight, the outer ones leaning out, the inner ones vertical. Flower stalks are similar, unbranched, sheathed, and end abruptly in the head."
+bark = "none."
+leaves = "Oblong-lanceolate paddle blades 25 to 70 cm long and 10 to 30 cm wide on stalks up to 1 m. Thick, leathery, stiff, grey-green to blue-green, folded slightly up like a shallow trough, margin smooth and a little wavy low down, often edged yellow or red. Strong pale or reddish midrib and close parallel side veins running obliquely to the edge. Old leaves split a little."
+flowers_fruit = "The crane head: a stiff boat-shaped beak (spathe) held horizontally, at right angles to the top of the stalk, green grading to purple-red at the neck and along the upper edge, pointed. Out of its upper slit rise the flowers one after another: each with 3 orange pointed sepals standing upright like a crest and a dark blue arrow of fused petals pointing forward. Spent flowers hang brown at the back. Fruit a woody three-part capsule with black seeds tufted orange."
+seasons = "Evergreen. Flowers on and off through the year, mostly autumn to spring in gardens; each head lasts weeks."
+recognise = [
+  "Horizontal beak with an orange crest and blue tongue, like a bird's head",
+  "Stiff grey-green paddle leaves on long straight stalks from ground level",
+  "Fan and clump habit with no trunk",
+]
+confused_with = "Strelitzia nicolai (tree-sized, woody trunks, white and blue flowers), Heliconia (red or yellow bracts, softer thin leaves), canna (soft leaves on leafy stems)."
+
+[build]
+closest = "agave"
+parts = ["stem", "leaf", "flower"]
+hard = "The flower head is a fixed, exact arrangement (beak, crest, blue arrow) that must be a modelled mesh; leaves are stiff, cupped blades on long cylinder stalks in two-ranked fans. No spathe length or leaf count was found from an opened source."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Trauttmansdorff_gardens_-_Strelitzia_reginae_01.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Trauttmansdorff_gardens_-_Strelitzia_reginae_01.JPG/1280px-Trauttmansdorff_gardens_-_Strelitzia_reginae_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Syrio"
+sha256 = "1bc42374b600f4c5b8e4566f9a3281a6933212d78ed212be8d8ad60f2fba740e"
+width = 1280
+height = 960
+note = "A large old clump against a wall: a dense mound of many upright grey-green paddle leaves with pale midribs, a dozen or more crane heads held level with and above the leaves, facing different ways."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Mkuze_Strelitzia_reginae_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Mkuze_Strelitzia_reginae_01.jpg/1280px-Mkuze_Strelitzia_reginae_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Ad Meskens You are free to use this picture for any purpose as long as you credi"
+sha256 = "97d1084fc0fe378b5ce7da6eac34dbafe71baad95268e636dd20d39a843ca0ec"
+width = 1280
+height = 960
+note = "Grey-green blades held upright, lanceolate, with pale midrib and fine oblique parallel veins, around one head with fresh and withered flowers."
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Strelitzia_reginae_River_of_Life_Church_240_Hamilton_Rd_Chermside_IMGP1905.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Strelitzia_reginae_River_of_Life_Church_240_Hamilton_Rd_Chermside_IMGP1905.jpg/1280px-Strelitzia_reginae_River_of_Life_Church_240_Hamilton_Rd_Chermside_IMGP1905.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "John Robert McPherson"
+sha256 = "ea6c7991ef0e61f4903ebfe187209095144ff7de713b4870966ef3c9315154f6"
+width = 1280
+height = 854
+note = "Dense fan of long dark leaves with thin yellowish midribs and edges, behind a head with a purple horizontal spathe, orange sepals and blue arrows."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Strelitzia_reginae_Porto_Covo_November_2025-1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Strelitzia_reginae_Porto_Covo_November_2025-1.jpg/1280px-Strelitzia_reginae_Porto_Covo_November_2025-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Alvesgaspar"
+sha256 = "d9c3f1ba82da7e9611e908d4d5d99d4477d65aa3b8090a69aebd4d258f468d7d"
+width = 1280
+height = 1509
+note = "One head from below: purple-red and green spathe, white bases, five orange sepals and the blue petal arrow."
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Strelitzia_reginae-20091014-RM-115622.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Strelitzia_reginae-20091014-RM-115622.jpg/1280px-Strelitzia_reginae-20091014-RM-115622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Reinhold Möller Ermell"
+sha256 = "67dfd743822ee7527bbb8015c43636f9a77f8e07e2b7bef79c879232e0a73c62"
+width = 1280
+height = 960
+note = "Side view: the long horizontal pointed spathe bent sharply from the stalk, live orange flowers in front, older ones brown and hanging back."
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Strelitzia_reginae_MHNT.BOT.2009.13.52.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Strelitzia_reginae_MHNT.BOT.2009.13.52.jpg/1280px-Strelitzia_reginae_MHNT.BOT.2009.13.52.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Roger Culos"
+sha256 = "31dc65ac1bdb2ef04be08e2aafabb99ae0120182e89e69fd06f8dd0bc2ec0c3d"
+width = 1280
+height = 1075
+note = "Dried fruit head: woody three-valved capsules on the bent stalk, black seeds with bright orange tufts, with a 1 cm scale bar."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Strelitzia_reginae"
+quote = "The plant grows to 2 m [Also https://plants.ces.ncsu.edu/plants/strelitzia-reginae/: \"Height: 3 ft. 0 in. - 4 ft. 0 in.\"] [Note: min is NC State's 3 ft, max the 2 m figure]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://plants.ces.ncsu.edu/plants/strelitzia-reginae/"
+quote = "Width: 3 ft. 0 in. - 4 ft. 0 in. [Also https://plantdatabase.kpu.ca/PlantPrint/stre: \"Mature Size: 1.3 - 2.0m x 0.6 - 1.0m (height x width)\"] [Note: min from KPU, max from NC State]"
+
+[[trait]]
+name = "leaf_blade_length"
+unit = "m"
+min = 0.25
+max = 0.7
+source = "https://plantdatabase.kpu.ca/PlantPrint/stre"
+quote = "Leaves 25–70cm long x 10–30cm wide, petioles up to 1m long"
+
+[[trait]]
+name = "leaf_blade_width"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://plantdatabase.kpu.ca/PlantPrint/stre"
+quote = "Leaves 25–70cm long x 10–30cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.6
+max = 1.0
+source = "https://plantdatabase.kpu.ca/PlantPrint/stre"
+quote = "petioles up to 1m long [Also https://hort.extension.wisc.edu/articles/bird-of-paradise-strelitzia-reginae/: \"a long stalk that sometimes reaches up to 2 feet in length\"] [Note: both are upper figures; the range spans them]"

@@ -1,0 +1,126 @@
+species = "Leucobryum glaucum"
+genus = "Leucobryum"
+name = "Pincushion moss"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Acid soil, rotting logs, stumps, tree bases and rock ledges in shaded woods and bogs."
+spacing_m = [0.1, 1.0]
+
+[look]
+habit = "A firm, smooth, rounded dome like a pincushion, sharply bounded at the edge, from coin-sized to more than a forearm across; larger ones are lumpy or heart-shaped from several domes merging, and groups of domes cover humps in the forest floor. Old cushions crack or lift off."
+branching = "Thousands of upright stems, 1-12 cm, packed side by side and radiating out to the dome surface, usually unforked. Only the tips show, as little star tufts."
+bark = "none"
+leaves = "Narrow lance-shaped leaves 3-9 mm long, about 1 mm wide, thick, the edges rolled into a tube toward the pointed tip, no teeth, erect to spreading, crowded all round the stem. Pale whitish grey-green when dry (almost white), fresher apple to yellow-green when wet. Matt, slightly silvery."
+flowers_fruit = "Rarely fruits. When it does, reddish stalks 8-18 mm carry small curved red-brown capsules 1.5-2 mm. Leave them off."
+seasons = "Evergreen; only colour changes with moisture: grey-white in dry spells, green after rain. Fallen leaves and needles collect on it."
+recognise = ["tight rounded cushion with a crisp edge", "pale whitish green colour", "fine even bristly surface of short spiky leaf tips", "sits on acid litter, rotten wood or tree bases"]
+confused_with = "Leucobryum albidum is a smaller, flatter version with 2-4 mm leaves. Dicranum makes looser, darker, glossy tufts with long curved leaves. Polytrichum has upright star shoots standing apart."
+
+[build]
+closest = "forest_moss_cushion"
+parts = ["stem", "leaf", "thallus"]
+hard = "Leaves are millimetres: needs a dome shell with a dense tuft surface or cards of shoot tips, not leaves one by one; keep a crisp silhouette fuzz. Wet and dry colours differ strongly. Leaf width is the genus value (no species figure found). Recipe sizes against sources: height 0.14 m is above the 0.125 m extreme (usual 0.03-0.06 m); width 0.84 m (radius 0.42) is above the usual 0.6 m; leaf length 0.06 m is about ten times 0.004-0.009 m; leaf width 0.015 m is ten times 0.001-0.0015 m."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Leucobryum_glaucum_172975719.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Leucobryum_glaucum_172975719.jpg/1280px-Leucobryum_glaucum_172975719.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Christian Grenier"
+sha256 = "fb3ce9f460fd2c49b9b308ef3f0e8d5e91428a5d9ea96800108607bf094c926e"
+width = 1280
+height = 960
+note = "A single dome on wet soil: hemisphere of thousands of pale-tipped shoot tufts, sharp edge, leaf litter around."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Leucobryum_glaucum_148778151.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Leucobryum_glaucum_148778151.jpg/1280px-Leucobryum_glaucum_148778151.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Tomas Pocius"
+sha256 = "8e83bbf3cc08dc8b59aa9ae33d8b218835ae3e01e2912c95c0624c9e993a4ae1"
+width = 1280
+height = 960
+note = "A free cushion on a rotten log: rounded oval, whitish green, even fur of leaf tips."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Leucobryum_glaucum_155256879.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Leucobryum_glaucum_155256879.jpg/1280px-Leucobryum_glaucum_155256879.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Sean Grasing"
+sha256 = "13a5bb82ec7f552977f42834ffb04712ead6ac818e22eb44c47c990c18ee40e5"
+width = 1280
+height = 1707
+note = "Macro: thick whitish-green pointed leaves, tubular toward the tip, in little rosette-like tufts with dark gaps between."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Leucobryum_glaucum_171950407.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Leucobryum_glaucum_171950407.jpg/1280px-Leucobryum_glaucum_171950407.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Christian Grenier"
+sha256 = "1a264839bd8ed0027d609d6cf60b626e4404c160d70dc179f3785371136dbaa3"
+width = 1280
+height = 960
+note = "Edge-on close view of a dome showing the spiky surface and neighbouring cushions."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Leucobryum_glaucum_kz07.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Leucobryum_glaucum_kz07.jpg/1280px-Leucobryum_glaucum_kz07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "62e619973163109f30fa255df9dc1741bb11029fe4a132a6808797d25fa6e683"
+width = 1280
+height = 853
+note = "Dry woodland: many pale cushions of different sizes heaped over roots at a spruce foot, among cones and needles."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.012
+max = 0.125
+source = "https://illinoiswildflowers.info/mosses/plants/pincushion.html"
+quote = "they are ½\" (12 mm.) to 5\" (12.5 cm.) tall or more."
+
+[[trait]]
+name = "usual_height"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://www.minnesotaseasons.com/Plants/pincushion_moss.html"
+quote = "The cushion is usually 1 3 ⁄ 16 ″ to 2 ⅜ ″ (3 to 6 cm) tall and up to 23 ⅝ ″ (60 cm) in diameter"
+
+[[trait]]
+name = "cushion_diameter"
+unit = "m"
+min = 0.012
+max = 0.6
+source = "https://illinoiswildflowers.info/mosses/plants/pincushion.html"
+quote = "dense cushions of plants from ½\" (12 mm.) to 2' (60 cm.) across or more."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.004
+max = 0.009
+source = "https://illinoiswildflowers.info/mosses/plants/pincushion.html"
+quote = "Individual leaves are 4-9 mm. long, lanceolate in shape"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.001
+max = 0.0015
+source = "https://uses.plantnet-project.org/en/Leucobryum_(PROSEA)"
+quote = "Leaves dense, mostly turned to one side, about 3-10(-15) mm long and 1-1.5 mm wide (genus description)"
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.01
+max = 0.12
+source = "https://illinoiswildflowers.info/mosses/plants/pincushion.html"
+quote = "The stems are 1-12 cm."

@@ -24,14 +24,14 @@ hard = "Leaves hang vertically and the crown is clumped and see-through; two lea
 
 [[photo]]
 shows = "whole"
-page = "https://www.inaturalist.org/observations/325581936"
-file = "https://inaturalist-open-data.s3.amazonaws.com/photos/589506396/large.jpg"
+page = "https://www.inaturalist.org/observations/9915792"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/13601383/large.jpeg"
 license = "CC BY 4.0"
-author = "Max Campbell"
-sha256 = "8eb41ece62fb8c7ec36c1e71e3e0634dcb2917b080b2639c1140a275d8b88149"
+author = "whichchick"
+sha256 = "7b322cce4eb33ab8a80537966dae12ae73eae693be01511d1cf197028e326ce3"
 width = 1024
-height = 1024
-note = "An open-grown tree: broad rounded crown of separate hanging clumps with many gaps, pale limbs visible inside, branching from low down."
+height = 768
+note = "An open-grown tree: broad rounded crown of dense hanging clumps with gaps, many pale ascending limbs from a short very thick trunk, foliage nearly to the ground."
 
 [[photo]]
 shows = "whole"

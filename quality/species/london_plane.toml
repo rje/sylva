@@ -1,0 +1,167 @@
+species = "Platanus × hispanica"
+genus = "Platanus"
+name = "London plane"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Garden hybrid planted as a street, avenue and park tree on deep moist soil; sometimes self-sown along rivers."
+spacing_m = [10.0, 18.0]
+
+[look]
+habit = "A very big, long-lived deciduous tree. Young: a straight single leader with a narrow to broadly pyramidal, open crown and branches in loose tiers. Grown: a stout bole, often 3 to 8 m clear, dividing into a few very large ascending limbs that carry a broad, domed, open crown, often still taller than wide in Britain. Lower limbs run out nearly level and then turn up. Street trees are often pollarded into knuckled stubs; model the unpruned form first. In a stand or avenue the bole is longer and the crown narrower."
+branching = "Alternate. Few, heavy main limbs leave the bole at about 30 to 60 degrees and twist and crook as they rise; limbs stay thick a long way out. Fine branches are sparse, angular and zigzag, the outer ones sometimes drooping. Young twigs are grey-green, bent at each node, with reddish conical buds covered by a single cap scale; the leaf stalk base hides the bud in summer."
+bark = "The signature. Thin plates flake off the trunk and limbs in irregular jigsaw patches a hand or less across, leaving a camouflage of grey-green, cream, olive-yellow and brown; fresh patches are palest, curling old flakes are purplish brown. Upper limbs look almost white. Very old or some cultivars' boles turn rugged, dark brown and cracked into small squares. Saplings are smooth grey-green."
+leaves = "Alternate, simple, maple-like and large, broader than long, with 3 to 5 (rarely 7) pointed triangular lobes cut a third to half way, a few large sharp teeth on the lobe edges (some leaves almost entire), 3 to 5 main veins fanning from the base of the blade, each running into a lobe tip, pale and clear. Leathery, mid to dark green above, paler below with fine down that wears off. Long pale stalk; leaves hang loosely so both sides show."
+flowers_fruit = "Inconspicuous round flower heads in April and May (male yellowish, female reddish). Fruit is the second signature: bristly brown balls about the size of a large marble, usually 2 (up to 4 or more) strung along one long hanging stalk, staying on the bare tree all winter."
+seasons = "Leafs out April to May, pale and downy. Summer dull dark green. October to November yellow-brown, dropping as large tough brown leaves. December to March bare, mottled limbs and hanging balls."
+recognise = ["mottled flaking bark in cream, olive, grey and brown patches", "large 3 to 5 lobed maple-like leaves set alternately", "round bristly fruit balls hanging in strings of 2 or more through winter", "huge twisting pale limbs in a broad open crown"]
+confused_with = "Maples (especially Norway maple and sycamore): they have opposite leaves, winged paired seeds and no jigsaw bark. American sycamore has shallower lobes and fruit balls mostly single; oriental plane has much deeper lobes."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "fruit"]
+hard = "The flaking multi-colour bark needs a patch-based material that keeps real patch size and goes paler up the limbs. Long-stalked palmate leaves hanging at varied angles, and hanging strings of balls, need a fruit part on a dangling stalk. No source gave a usual trunk diameter, so none is listed (Trees and Shrubs Online cites big old trees of 1.58 to 2.4 m dbh, which are far above average); no crown branch angle was sourced (the 30 to 60 degrees above is read from photos)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Platanus_xhispanica.habit.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/7/7f/Platanus_xhispanica.habit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "Georges Jansoone"
+sha256 = "17318c8436badef866f66d294a7e0234c2c2fe1da1e1dcaea2d0b5352e8f9b3c"
+width = 960
+height = 1280
+note = "Young park tree just leafing: one straight leader to the top, thin branches rising at 40 to 60 degrees from a short clear bole, a very open ovoid crown."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:20180227Platanus_x_hispanica.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/20180227Platanus_x_hispanica.jpg/1280px-20180227Platanus_x_hispanica.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "AnRo0002"
+sha256 = "a7e3f3d902429ec198beda033929c364b26cf86ed80832aa94a12e02a8150ea7"
+width = 1280
+height = 960
+note = "Mature park trees in winter: a short stout buttressed bole forks low into several massive ascending limbs; long lower limbs arch out nearly level, twigs form a fine fan at the rim."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Bark_of_Platanus_x_hispanica_(1).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Bark_of_Platanus_x_hispanica_%281%29.jpg/1280px-Bark_of_Platanus_x_hispanica_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Golik"
+sha256 = "7a15c3c0d9a9cd2bf760a921177594a171a6713d6db29641da7cdc5f2bc72c89"
+width = 1280
+height = 1768
+note = "Young trunk: smooth grey surface with large rounded cream patches and loose purplish-brown curling flakes."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Platanus_%C3%97_hispanica_leaf_Franciszka%C5%84skie_Housing_Estate_Katowice_Poland.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Platanus_%C3%97_hispanica_leaf_Franciszka%C5%84skie_Housing_Estate_Katowice_Poland.jpg/1280px-Platanus_%C3%97_hispanica_leaf_Franciszka%C5%84skie_Housing_Estate_Katowice_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Abraham"
+sha256 = "ab5fddd2f3826427441c8f2780cc0e2b2edfe278257e5ed1b1dad3a223856a02"
+width = 1280
+height = 1707
+note = "Underside of a shallow-lobed leaf: broader than long, five pointed lobes with large hooked teeth, pale veins fanning from just above the stalk, long stalk."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Platanus_%C3%97_hispanica_Columbia_single_leaf.png"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Platanus_%C3%97_hispanica_Columbia_single_leaf.png/1280px-Platanus_%C3%97_hispanica_Columbia_single_leaf.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Eric Polk"
+sha256 = "213f148c70eda48140802dc1e21d00f3461d3a95b01719ba69bd220c898a41f7"
+width = 1280
+height = 1242
+note = "Upper side of a deeper-lobed leaf ('Columbia'): five long pointed lobes with rounded sinuses and a few coarse teeth; each main vein ends in a lobe tip."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Bare_London_planetree_(Platanus_%C3%97_hispanica)_in_winter,_Campo_dos_M%C3%A1rtires_da_P%C3%A1tria,_Lisbon,_Portugal_julesvernex2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Bare_London_planetree_%28Platanus_%C3%97_hispanica%29_in_winter%2C_Campo_dos_M%C3%A1rtires_da_P%C3%A1tria%2C_Lisbon%2C_Portugal_julesvernex2.jpg/1280px-Bare_London_planetree_%28Platanus_%C3%97_hispanica%29_in_winter%2C_Campo_dos_M%C3%A1rtires_da_P%C3%A1tria%2C_Lisbon%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Jules Verne Times Two"
+sha256 = "d469a081def0980a163c7fd1c41b3929155dcdd50393725162672282a639f72c"
+width = 1280
+height = 875
+note = "Winter crown from below: pale smooth limbs that snake and crook, forking unevenly into sparse fine twigs dotted with hanging balls."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:London_plane_tree_(Platanus_%C3%97_hispanica)_seen_from_below,_Pra%C3%A7a_Francisco_S%C3%A1_Carneiro,_Cascais,_Portugal_julesvernex2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/London_plane_tree_%28Platanus_%C3%97_hispanica%29_seen_from_below%2C_Pra%C3%A7a_Francisco_S%C3%A1_Carneiro%2C_Cascais%2C_Portugal_julesvernex2.jpg/1280px-London_plane_tree_%28Platanus_%C3%97_hispanica%29_seen_from_below%2C_Pra%C3%A7a_Francisco_S%C3%A1_Carneiro%2C_Cascais%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Jules Verne Times Two"
+sha256 = "63db1ffd47ba9f1de30d4a28a99b5dbd0c06cf0f4fcf159a01276ca8bfc4c772"
+width = 1280
+height = 1511
+note = "Looking up a trunk: mottled cream and tan bark continues onto the limbs, side limbs leave at wide angles with knuckled swellings, balls all over the crown."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Plane_tree_fruits.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Plane_tree_fruits.jpg/1280px-Plane_tree_fruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "ValentinaLitvintseva"
+sha256 = "4c51fb5ffef313051451a65dad379c4ca11aa56c63b06174f78f306a54e7a8c8"
+width = 1280
+height = 853
+note = "Bristly round fruit balls hanging singly on long thin stalks from zigzag grey twigs with small pointed red-brown buds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 21.3
+max = 30.5
+source = "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+quote = "It may grow to a height of 70 to 100 feet tall and 60 to 75 feet wide. (converted from feet; https://www.ebben.nl/en/treeebb/plhispan-platanus-x-hispanica/ gives twenty to forty metres)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 18.3
+max = 22.9
+source = "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+quote = "It may grow to a height of 70 to 100 feet tall and 60 to 75 feet wide. (converted from feet)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.18
+source = "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+quote = "The leaves are large, 3 to 5 lobed, triangular-ovate, medium to dark green, maple-shaped, alternate, simple, and measure 6 to 7 inches long and 8 to10 inches wide. (converted from inches)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.2
+max = 0.25
+source = "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+quote = "measure 6 to 7 inches long and 8 to10 inches wide. (converted from inches; https://www.treesandshrubsonline.org/articles/platanus/platanus-x-hispanica/ gives \"usually large (to at least 18 × 25 cm)\")"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+quote = "The petiole is 2 to 4 inches long. (converted from inches)"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 5
+source = "https://www.treesandshrubsonline.org/articles/platanus/platanus-x-hispanica/"
+quote = "Leaves with 3–5(–7) lobes, variably deep, with variable secondary toothing"
+
+[[trait]]
+name = "fruit_ball_diameter"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://plants.ces.ncsu.edu/plants/platanus-x-acerifolia/"
+quote = "There are usually two fruiting balls per stalk. The fruiting ball measures 1 to 1.5 inches in diameter (converted from inches)"

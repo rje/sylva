@@ -1,0 +1,153 @@
+species = "Leucanthemum vulgare"
+genus = "Leucanthemum"
+name = "Oxeye daisy"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Meadows, pastures, roadsides and waste ground in sun, on mesic to slightly dry soil; often in dense colonies."
+spacing_m = [0.15, 0.6]
+
+[look]
+habit = "Erect perennial forming a clump from short rhizomes: a low tuft of dark spoon-shaped basal leaves and from 1 to 40 thin, little-branched stems, each with one flower head at the top, so the heads make a loose flat-topped drift above sparse stem leaves. Young plants are a single stem or a flat rosette; old ones are wide mats."
+branching = "Stems rise nearly vertically, angled or furrowed, unbranched or forking once or twice; the top of each stem is a long almost naked stalk."
+bark = "none"
+leaves = "Dark green, rather glossy, hairless or nearly so. Basal leaves spoon-shaped on long stalks, with coarse rounded teeth. Stem leaves alternate, sparse, getting smaller upward, narrow oblong, stalkless, coarsely toothed, clasping the stem with several narrow finger-like teeth at the base."
+flowers_fruit = "Flower head 2.5 to 5 cm across: 15 to 35 white ray florets with rounded, finely notched tips, each with two faint grooves, flat or slightly drooping, around a flattened yellow disc of many tiny florets, often dimpled in the middle. Below, overlapping green bracts with brown papery edges. Fruit small dark ribbed seeds with no parachute."
+seasons = "Rosette leaves all year in mild places; flowers May to August, peaking in early summer; stems then brown and die back, new rosettes in autumn."
+recognise = ["single large white-rayed head with a flat yellow disc on each long bare stalk", "spoon-shaped toothed basal leaves", "small narrow toothed stem leaves clasping sparsely up a little-branched stem", "bracts with brown margins under the head"]
+confused_with = "Shasta daisy (Leucanthemum x superbum), larger with heads over 5 cm and stouter stems; scentless mayweed and chamomile have thread-like cut leaves and branching stems; lawn daisy (Bellis perennis) is much smaller with no stem leaves."
+
+[build]
+closest = "sunflower"
+parts = ["stem", "leaf", "flower"]
+hard = "Heads must tilt and face different ways or a colony looks stamped. White rays blow out in strong light and alias at distance, so the impostor needs care. Flower heights in a clump should be uneven. Sources give only an overall range for height. No source gave stem thickness."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_habit4_(14609961126).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Leucanthemum_vulgare_habit4_%2814609961126%29.jpg/1280px-Leucanthemum_vulgare_habit4_%2814609961126%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "936960e29640160408f43a41b1fc2e8efd164acf04f604d83f352dda2c2ec2ec"
+width = 1280
+height = 1707
+note = "A whole clump in a meadow: many thin nearly unbranched stems rise together, heads in a loose flat-topped layer at uneven heights, some past flower with bare yellow domes; narrow leaves low down."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_leaf5_(14446324630).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Leucanthemum_vulgare_leaf5_%2814446324630%29.jpg/1280px-Leucanthemum_vulgare_leaf5_%2814446324630%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "317cdadc9fe560599796af374ab365a63f88c1bf89f8bfef1147bc763f6894d7"
+width = 1280
+height = 960
+note = "Basal leaves laid on the ground: spoon-shaped with long narrow stalks and coarse rounded teeth, dark glossy above, paler below."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_stem_leaf4_(14630835574).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Leucanthemum_vulgare_stem_leaf4_%2814630835574%29.jpg/1280px-Leucanthemum_vulgare_stem_leaf4_%2814630835574%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "Harry Rose from South West Rocks, Australia"
+sha256 = "e0fced241c4a2da825330f0206aad3ef6c7a2a81cb852874c70269a70f793fb3"
+width = 1280
+height = 1707
+note = "Stem leaf: narrow, stalkless, clasping the ridged stem with a fringe of narrow pointed lobes at the base and a few spreading teeth above."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_in_Aveyron_(3).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Leucanthemum_vulgare_in_Aveyron_%283%29.jpg/1280px-Leucanthemum_vulgare_in_Aveyron_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Tournasol7"
+sha256 = "3b721c9a90d04c2ec11a30e46c79d1378ef370a8fac386ada9c9ec9654961741"
+width = 1280
+height = 1078
+note = "Small toothed leaves set alternately on a hairy ridged stem, each with finger-like teeth at its clasping base."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:20210612_Leucanthemum_vulgare.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/20210612_Leucanthemum_vulgare.jpg/1280px-20210612_Leucanthemum_vulgare.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Flocci Nivis"
+sha256 = "9edb0943d126d01d0d3ab4165967b016906a13f5d8767cca69aae4c97067d3b1"
+width = 1280
+height = 856
+note = "Several heads: about two dozen white rays of slightly unequal length, narrow, with gaps at the tips, around a broad domed-to-flat yellow disc."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Leucanthemum_vulgare_18.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Leucanthemum_vulgare_18.jpg/1280px-Leucanthemum_vulgare_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Golik"
+sha256 = "a7a58fdf13cbd3181fca68eec334464516c8b8e07c8aebbe477ec817564eae64"
+width = 1280
+height = 853
+note = "Single head from above: white rays with two grooves and notched tips, disc of packed small florets with a central dimple."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://plants.ces.ncsu.edu/plants/leucanthemum-vulgare/"
+quote = "It grows 1-3 feet tall, 1-2 feet wide, and a single plant produces 1-40 flowering stems. (converted from feet)"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/leucanthemum-vulgare/"
+quote = "It grows 1-3 feet tall, 1-2 feet wide (converted from feet)"
+
+[[trait]]
+name = "flower_stems_per_plant"
+unit = "count"
+min = 1
+max = 40
+source = "https://plants.ces.ncsu.edu/plants/leucanthemum-vulgare/"
+quote = "a single plant produces 1-40 flowering stems"
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://plants.ces.ncsu.edu/plants/leucanthemum-vulgare/"
+quote = "A single bloom measures 1-2 inches in diameter, and the central disc is up to 0.75 inches in diameter. (converted from inches)"
+
+[[trait]]
+name = "disc_diameter"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://gobotany.nativeplanttrust.org/species/leucanthemum/vulgare/"
+quote = "Disk width 10–20 mm"
+
+[[trait]]
+name = "ray_florets_per_head"
+unit = "count"
+min = 15
+max = 35
+source = "https://www.illinoiswildflowers.info/weeds/plants/oxeye_daisy.htm"
+quote = "It consists of 15-35 white ray florets surrounding numerous tiny disk florets that are yellow."
+
+[[trait]]
+name = "basal_leaf_length"
+unit = "m"
+min = 0.012
+max = 0.127
+source = "https://plants.ces.ncsu.edu/plants/leucanthemum-vulgare/"
+quote = "The dark green, basal leaves are serrate to dentate, spatulate to ovate, measuring up to 5 inches long and up to 1.5 inches wide, with petioles. (max converted; min from https://gobotany.nativeplanttrust.org/species/leucanthemum/vulgare/ \"Leaf blade length 12–80 mm\")"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.008
+max = 0.038
+source = "https://gobotany.nativeplanttrust.org/species/leucanthemum/vulgare/"
+quote = "Leaf blade width 8–30 mm (min; max is \"up to 1.5 inches wide\" for basal leaves, https://plants.ces.ncsu.edu/plants/leucanthemum-vulgare/)"

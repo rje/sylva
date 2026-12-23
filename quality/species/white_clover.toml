@@ -1,0 +1,134 @@
+species = "Trifolium repens"
+genus = "Trifolium"
+name = "white clover"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Lawns, pastures, roadsides and fields in sun to part shade on moist soil; tolerates mowing and grazing."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "A low creeping mat: stolons run along the ground and root at the nodes, sending up single leaves and flower heads on their own bare stalks. Mats spread into patches among grass; mown turf keeps leaves tiny, lush ungrazed plants are much larger."
+branching = "Branching prostrate stems rooting at nodes; nothing else stands up except leaf stalks and flower stalks, one from each node; small pointed membranous stipules at the leaf-stalk base."
+bark = "none"
+leaves = "Three leaflets from one point on a long stalk, each obovate to almost circular or heart-shaped with a notched or rounded tip, finely toothed edge, fine parallel side veins, a midrib fold, hairless, mid green usually with a pale V-shaped crescent across it."
+flowers_fruit = "Round heads of narrow pea-like florets, white or pinkish, on leafless stalks a little above the leaves. Old florets turn brown and bend down, giving the head a ragged two-tone look."
+seasons = "Perennial, largely green through mild winters. Flowers intermittently late spring to autumn (March-November in Missouri)."
+recognise = ["Leaves of three rounded leaflets", "Pale crescent mark on each leaflet", "Round white pompom heads on their own leafless stalks", "Low rooting mat"]
+confused_with = "Red clover (upright, pink-purple heads with leaves right under them), alsike clover (does not root at nodes, no crescent), wood sorrel (heart-shaped folding leaflets, five-petalled flowers)."
+
+[build]
+closest = "meadow_grass"
+parts = ["stem", "leaf", "leaflet", "flower"]
+hard = "Creeping rooting stolons with separate leaf and flower stalks, three leaflets with a painted crescent, and round heads of many tiny florets at very small scale."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/22655873"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/35104390/large.jpg"
+license = "CC BY 4.0"
+author = "Leila Dasher"
+sha256 = "14b5e68837d5895a99987f8f712e6a161de3154cdadec5df5507577d5380f859"
+width = 768
+height = 1024
+note = "Lush patch: crowded three-leaflet leaves at one level, each leaflet with a pale V, and a single round white head just above them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/256986356"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/460901915/large.jpg"
+license = "CC0"
+author = "no rights reserved"
+sha256 = "f5a5f4b0098fed0650d3522070ab3a8b2d37fea374c8d558fd8f913425ffb7f8"
+width = 768
+height = 1024
+note = "Lawn plant: white and browning heads on bare stalks among grass, old florets turned down."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/48588712"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/77103478/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg"
+sha256 = "3c234644f280edd81320822e35daa9c55d54235279b36fea58372d7778aa6b35"
+width = 768
+height = 1024
+note = "Leaves beside a head: rounded obovate leaflets with a pale crescent, midrib fold and fine side veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/24224414"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/37459079/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg"
+sha256 = "3fddba9dc0b01772ff27644a1c17818639e1e0295b1f63e4b34df0b4eaad85ec"
+width = 768
+height = 1024
+note = "One picked leaf on concrete (a freak with a small fourth leaflet): broad notched-tip leaflets, finely toothed edge, clear pale chevron."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/106397808"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/178725362/large.jpg"
+license = "CC0"
+author = "no rights reserved"
+sha256 = "9f88ef4209dc5eaa0933c84cda59ca8c4bcc15106ab8d1b1103f3e3525fe9bda"
+width = 768
+height = 1024
+note = "Head close up: dozens of narrow white pea-like florets radiating from one point on a bare stalk, green-veined at the base."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://plants.ces.ncsu.edu/plants/trifolium-repens/"
+quote = "about four to six inches tall and spreading 12 inches or more by stems that root freely [converted from inches]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.006
+max = 0.04
+source = "https://www.utas.edu.au/dicotkey/dicotkey/FAB/sTrifolium_repens.htm"
+quote = "The leaflets are about as wide as long, almost circular or somewhat wider above the middle, 6-40 mm long by 10-30 mm wide."
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://www.utas.edu.au/dicotkey/dicotkey/FAB/sTrifolium_repens.htm"
+quote = "6-40 mm long by 10-30 mm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Trifolium_repens_(PROSEA)"
+quote = "Leaves trifoliolate, long-petioled (1-30 cm)"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.015
+max = 0.035
+source = "https://uses.plantnet-project.org/en/Trifolium_repens_(PROSEA)"
+quote = "inflorescence umbellate, globose, 1.5-3.5 cm in diameter"
+
+[[trait]]
+name = "peduncle_length"
+unit = "m"
+min = 0.02
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Trifolium_repens_(PROSEA)"
+quote = "Peduncle 2-30 cm long, glabrous"
+
+[[trait]]
+name = "florets_per_head"
+unit = "count"
+min = 20
+max = 50
+source = "https://mdc.mo.gov/discover-nature/field-guide/white-clover"
+quote = "There are usually 20–50 florets per flower head. [PROSEA says up to 40; NC State 40 to 100]"
