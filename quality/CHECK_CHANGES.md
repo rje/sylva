@@ -91,3 +91,6 @@ the same assets.
   the new check: oak 33 of 36 plants faulty, 358 feet on the worst, up to 158 mm; spruce 5 of 36. New mesher: 0 of 36 on both. While it was
   being written the check was narrowed three times, each time for bark that was no foot: a crooked branch growing back across
   its parent further out, a neighbour touching the branch, and a limb that leaves sideways and swings round later. One planted case.
+- **Gate 6, 23 December 2026: the pictures it compares use new mips.** The check, its views and limits are unchanged, but levels are drawn with mips
+  that keep coverage region by region (see `LOG.md`). Those same mips must ship with the textures, or an engine that makes its own will
+  not look like the pictures judged here. Not shipped yet: due with KTX2 export.

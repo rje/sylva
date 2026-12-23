@@ -3,7 +3,7 @@
 
 use glam::{Mat4, Vec2, Vec3};
 use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
-use crate::light::{luma, solve_light, solve_tint, Sent, Stage};
+use crate::light::{luma, solve_light, Sent, Stage, Tint};
 use crate::raster::{BakeMaterial, MipTex};
 use crate::impostor::bake_impostor;
 use sylva_core::{GeneratedAsset, LodLevel, LodSet, MeshData, StyleProfile};
@@ -113,8 +113,9 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
     let (mut levels, mut atlas) = if direct {
         (build_specialized_lod_chain(asset), None)
     } else {
-        let boughs = crate::boughs::plan(asset, crate::cards::card_budgets(asset));
-        let mut atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs.templates);
+        let cards = crate::cards::card_budgets(asset);
+        let boughs = if stage.all_body { crate::boughs::plan_rows(asset, cards) } else { crate::boughs::plan(asset, cards) };
+        let mut atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs);
         let mut levels = build_card_lods(asset, recipe, &atlas, &boughs);
         match_light(asset, &src, &mut atlas, &stage, &shine, &mut levels);
         (levels, Some(atlas))
@@ -190,19 +191,40 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
         }
         body
     };
-    let shells = crate::simplify::simplify_chain(&whole, &FAR.map(|l| levels[l].target_tris));
+    // Cards that stand off the skin have their part of the budget.
+    let room = |l: usize| {
+        let cards = levels[l].mesh.mat_ids.iter().filter(|m| **m == 1).count() / 2;
+        levels[l].target_tris.saturating_sub(cards).max(levels[l].target_tris / 4)
+    };
+    let shells = crate::simplify::simplify_chain(&whole, &FAR.map(room));
     let size = atlas.as_ref().map_or(1024, |a| a.albedo.width as usize);
     let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
     let mut skins = crate::skin::bake(asset, [&bark, &leaf, &accent], &shells, &FAR.map(|l| sylva_core::LOD_SCREEN_SIZES[l]), stage, size);
     let tex = [MipTex::colour(&skins.albedo), MipTex::new(&skins.normal), MipTex::new(&skins.orm), MipTex::new(&skins.sss)];
-    let mat = BakeMaterial { albedo: Some(&tex[0]), normal: Some(&tex[1]), orm: Some(&tex[2]), sss: Some(&tex[3]), alpha_cut: CARD_ALPHA_CUTOFF, ..leaf };
+    let mat = BakeMaterial { albedo: Some(&tex[0]), normal: Some(&tex[1]), orm: Some(&tex[2]), sss: Some(&tex[3]), alpha_cut: CARD_ALPHA_CUTOFF, tint_range: (0.0, 4.2), ..leaf };
+    // What stands off the skin stays: it catches the light where the skin already lies in shade.
+    let own = atlas.as_ref().map(|a| [MipTex::colour(&a.albedo), MipTex::new(&a.normal), MipTex::new(&a.orm), MipTex::new(&a.sss)]);
+    let on_skin = own.as_ref().map(|t| {
+        let card = BakeMaterial { albedo: Some(&t[0]), normal: Some(&t[1]), orm: Some(&t[2]), sss: Some(&t[3]), alpha_cut: CARD_ALPHA_CUTOFF, tint_range: (0.0, 4.2), two_sided: true, ..src.leaf(asset) };
+        (levels.iter().map(|l| l.mesh.split_by_material(1)).collect::<Vec<_>>(), card)
+    });
     let height = asset.graph.height().max(0.1);
     for (l, mesh) in FAR.into_iter().zip(&mut skins.meshes) {
         let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[l] * 2160.0).clamp(128.0, 1024.0) as usize;
-        let draw = |gb: &mut crate::raster::GBuffer| gb.draw(mesh, None, Mat4::IDENTITY, Vec3::ONE, &mat);
-        let k = solve_tint(shine, &stage.stand_in(px, &draw, &stage.shadows(&draw)), 1.0).clamp(Vec3::splat(0.6), Vec3::splat(1.6));
-        for c in &mut mesh.colors {
-            *c *= k;
+        let light = |skin: &MeshData, cards: Option<&MeshData>| {
+            let draw = |gb: &mut crate::raster::GBuffer| {
+                gb.draw(skin, None, Mat4::IDENTITY, Vec3::ONE, &mat);
+                if let (Some(cards), Some((_, card))) = (cards, &on_skin) {
+                    gb.draw(cards, None, Mat4::IDENTITY, Vec3::ONE, card);
+                }
+            };
+            stage.stand_in(px, &draw, &stage.shadows(&draw))
+        };
+        let cards = on_skin.as_ref().map(|c| &c.0[l]);
+        let tint = Tint::solve(shine, &light(mesh, cards), &light(&Tint::upward(mesh), cards.map(Tint::upward).as_ref()), 1.0);
+        let far = &mut levels[l].mesh;
+        for (c, n) in mesh.colors.iter_mut().zip(&mesh.normals).chain(far.colors.iter_mut().zip(&far.normals)) {
+            *c *= tint.at(*n);
         }
     }
     if let Some(a) = atlas {
@@ -222,7 +244,8 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
     } else {
         *atlas = Some(CardAtlas { albedo: skins.albedo, normal: skins.normal, orm: skins.orm, sss: skins.sss, protos: Vec::new() });
     }
-    for (l, mesh) in FAR.into_iter().zip(skins.meshes) {
+    for (l, mut mesh) in FAR.into_iter().zip(skins.meshes) {
+        mesh.append(&levels[l].mesh.split_by_material(1));
         levels[l].mesh = mesh;
     }
 }
@@ -257,48 +280,53 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
             })
             .sum()
     };
-    let (_, flat, through, sent) = {
+    let (_, flat, through, sent, sent_up) = {
         let tex = [MipTex::colour(&atlas.albedo), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss)];
         let bark = src.bark(asset);
         let parts: Vec<_> = levels.iter().map(|l| (l.mesh.split_by_material(0), l.mesh.split_by_material(1))).collect();
         let draw = |gb: &mut crate::raster::GBuffer, (wood, cards): &(MeshData, MeshData), normal: Option<&MipTex>| {
             gb.draw(wood, None, Mat4::IDENTITY, Vec3::ONE, &bark);
             let card = BakeMaterial {
-                albedo: Some(&tex[0]), normal, orm: Some(&tex[1]), sss: Some(&tex[2]), alpha_cut: CARD_ALPHA_CUTOFF, two_sided: true, ..src.leaf(asset)
+                tint_range: (0.0, 4.2), albedo: Some(&tex[0]), normal, orm: Some(&tex[1]), sss: Some(&tex[2]), alpha_cut: CARD_ALPHA_CUTOFF, two_sided: true, ..src.leaf(asset)
             };
             gb.draw(cards, None, Mat4::IDENTITY, Vec3::ONE, &card);
         };
         let shadows: Vec<_> = parts.iter().map(|p| stage.shadows(&|gb| draw(gb, p, None))).collect();
-        FLATNESS
-            .iter()
-            .map(|&flat| {
-                let normal = MipTex::new(&flatten(&atlas.normal, flat));
-                let sent: Vec<Vec<Sent>> = (0..parts.len())
+        let light = |flat: f32, parts: &[(MeshData, MeshData)]| -> Vec<Vec<Sent>> {
+            let normal = MipTex::new(&flatten(&atlas.normal, flat));
+            (0..parts.len())
                     .map(|li| {
                         // Normals and alpha change with the mip, so look at the size the level is drawn at.
                         let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(128.0, 1024.0) as usize;
                         stage.stand_in(px, &|gb| draw(gb, &parts[li], Some(&normal)), &shadows[li])
                     })
-                    .collect();
+                    .collect()
+        };
+        let (off, flat, through, sent) = FLATNESS
+            .iter()
+            .map(|&flat| {
+                let sent = light(flat, &parts);
                 // All levels share one texture, so they share one transmission.
                 let leafy = sent.iter().flatten().any(|g| g.through.y > 1e-6);
                 let through = if leafy { (0..=26).map(|i| 0.3 + 0.05 * i as f32).min_by(|a, b| miss(&sent, *a).total_cmp(&miss(&sent, *b))).unwrap() } else { 1.0 };
                 (miss(&sent, through), flat, through, sent)
             })
             .min_by(|a, b| a.0.total_cmp(&b.0))
-            .unwrap()
+            .unwrap();
+        let upward: Vec<_> = parts.iter().map(|(wood, cards)| (if stage.all_body { Tint::upward(wood) } else { wood.clone() }, Tint::upward(cards))).collect();
+        (off, flat, through, sent, light(flat, &upward))
     };
     atlas.normal = flatten(&atlas.normal, flat);
     for v in atlas.sss.data.as_chunks_mut::<4>().0.iter_mut().flat_map(|p| &mut p[..3]) {
         *v = (*v as f32 * through).round().min(255.0) as u8;
     }
-    for (level, got) in levels.iter_mut().zip(&sent) {
+    for ((level, got), got_up) in levels.iter_mut().zip(&sent).zip(&sent_up) {
         // What is not tinted sends the rest of the light, so the tint answers only for its own share.
         let share = got.iter().map(|g| 1.0 - luma(g.shine) / luma(g.total()).max(1e-6)).sum::<f32>() / got.len() as f32;
-        let k = Vec3::ONE + (solve_tint(shine, got, through).clamp(Vec3::splat(0.6), Vec3::splat(1.6)) - 1.0) * (share * 2.0).min(1.0);
-        for (c, m) in level.mesh.colors.iter_mut().zip(&level.mesh.mat_ids) {
+        let tint = Tint::solve(shine, got, got_up, through);
+        for ((c, m), n) in level.mesh.colors.iter_mut().zip(&level.mesh.mat_ids).zip(&level.mesh.normals) {
             if *m == 1 || stage.all_body {
-                *c *= k;
+                *c *= Vec3::ONE + (tint.at(*n) - 1.0) * (share * 2.0).min(1.0);
             }
         }
     }

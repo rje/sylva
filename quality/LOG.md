@@ -254,3 +254,19 @@ was also laid flat on that leaf's plane; a card now always holds the length of w
 2, 3, impostor): grass 12 14 2 4 3 -> 0 0 0 0 0; spruce 4 4 1 5 8 -> 2 4 0 5 8; oak 0 0 0 3 0 -> 0 0 0 4 0; fern 0 0 0 0 1, unchanged.
 - Tried and dropped: simplifying branchless plants directly instead of using cards. It kept the stems but broke the fern at every level.
 - Simplifying: small pieces are now covered for by their neighbours of the same size, not by anything of the same material anywhere.
+
+**Detail levels of the saguaro, and better mips for all.** Gate 6 at a glance, bad views of 30 (LOD0, 1, 2, 3, impostor), 8a2b41e -> now:
+grass 0 0 0 0 0, unchanged; fern 0 0 0 0 1, unchanged; fly agaric 0 0 0 0 1, unchanged; oak 0 0 0 4 0 -> 0 0 0 0 0; spruce 2 4 0 5 8 ->
+0 2 0 5 3; saguaro 7 9 17 16 13 -> 4 7 12 17 14. **Gate 6 still fails**, on the saguaro and the spruce and on two impostors. This is the quick
+pass; the full one, with every seed and season, has not been run on this code.
+- Cause on the saguaro: spines stand 3 to 7 cm off the skin and catch a low sun where the skin already lies in shade. Levels showed dark
+  skin there. Spines now get rows of cards along the ribs, three planes to a row, and keep them over the baked skin of the far levels.
+- Mips of cutout textures keep coverage region by region (Yuksel 2017). Before, one factor for a whole texture gave everything to its dense
+  parts and thin things vanished. An engine only gets this if it uses our mips, so exported textures must carry them (step 5).
+- Every level's tint is now solved under every pairing of 4 views and 6 suns, not 14 of 20, and may differ between surfaces that
+  face up and sideways. Cards across a body are sized so that its spines cover as much from above as on the plant.
+- Worse: the saguaro's LOD3 and impostor have one more bad view each. Baking the levels takes 14 to 46% longer (oak 7.2 to 9.8 s, saguaro 2.2 to
+  3.2 s, one run each).
+- Left on the saguaro: levels come out about 5% darker in the renderer than the baker predicts, probably because the renderer's
+  softer shadows shade thin cards. Finer shadows in the baker (4096 px) took LOD0 from 7 to 3 bad views but doubled the bake, so they were left out.
+- Clippy clean, 39 tests pass, gate 4 passes on the six. Gates 1 and 5 were not rerun for this change, which touches no plant shape.

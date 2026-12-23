@@ -121,13 +121,60 @@ pub(crate) fn solve_tint(want: &[Vec3], got: &[Sent], through: f32) -> Vec3 {
     Vec3::new(channel(0), channel(1), channel(2))
 }
 
+/// A tint that may differ between surfaces that face up and surfaces that face sideways.
+#[derive(Clone, Copy)]
+pub(crate) struct Tint {
+    base: Vec3,
+    up: Vec3,
+}
+
+impl Tint {
+    /// Solves for the tint that brings `got` to `want` in every colour channel, with `through` times the transmission.
+    /// `got_up` is the light of the same thing with every colour scaled by how far its surface faces up or down.
+    ///
+    /// Seen from above a plant shows other cards than from the side, and one tint cannot suit both.
+    pub fn solve(want: &[Vec3], got: &[Sent], got_up: &[Sent], through: f32) -> Self {
+        let mut out = Self { base: Vec3::ONE, up: Vec3::ZERO };
+        for c in 0..3 {
+            // The slope is held back a little, so that it only moves for a clear gain.
+            let hold = 0.02 * want.len() as f32;
+            let (mut a, mut b, mut d, mut p, mut q) = (0.0f32, 0.0, hold, 0.0, 0.0);
+            for ((w, g), u) in want.iter().zip(got).zip(got_up) {
+                let k = 1.0 / w[c].max(1e-5);
+                let (x, y, t) = ((g.reflected[c] + through * g.through[c]) * k, (u.reflected[c] + through * u.through[c]) * k, (w[c] - g.shine[c]) * k);
+                (a, b, d, p, q) = (a + x * x, b + x * y, d + y * y, p + x * t, q + y * t);
+            }
+            let det = (a * d - b * b).max(1e-9);
+            (out.base[c], out.up[c]) = ((p * d - q * b) / det, (a * q - b * p) / det);
+        }
+        out
+    }
+
+    pub fn at(&self, normal: Vec3) -> Vec3 {
+        (self.base + self.up * normal.y.abs()).clamp(Vec3::splat(0.6), Vec3::splat(1.6))
+    }
+
+    /// Colours scaled by how far each surface faces up or down, for [`Tint::solve`].
+    pub fn upward(m: &sylva_core::MeshData) -> sylva_core::MeshData {
+        let mut m = m.clone();
+        m.colors.iter_mut().zip(&m.normals).for_each(|(c, n)| *c *= n.y.abs());
+        m
+    }
+}
+
 /// Directions to look from, as cells of the impostor grid: three level views and one from well above.
 pub(crate) const VIEWS: [(usize, usize); 4] = [(7, 3), (3, 0), (0, 4), (3, 2)];
-/// Suns to look under, as azimuth from +X towards +Z and elevation in degrees: morning, forenoon and noon.
-const SUNS: [(f32, f32); 5] = [(60.0, 45.0), (130.0, 15.0), (250.0, 15.0), (330.0, 45.0), (200.0, 68.0)];
-/// (index into `VIEWS`, index into `SUNS`): each view with the sun behind the camera, beside it and against it.
-pub(crate) const LOOKS: [(usize, usize); 14] =
-    [(0, 0), (0, 1), (0, 2), (0, 4), (1, 3), (1, 2), (1, 1), (2, 2), (2, 3), (2, 0), (2, 4), (3, 0), (3, 2), (3, 4)];
+/// Suns to look under, as azimuth from +X towards +Z and elevation in degrees: morning, forenoon, and noon on either side.
+const SUNS: [(f32, f32); 6] = [(60.0, 45.0), (130.0, 15.0), (250.0, 15.0), (330.0, 45.0), (200.0, 68.0), (20.0, 68.0)];
+/// (index into `VIEWS`, index into `SUNS`): every view under every sun.
+pub(crate) const LOOKS: [(usize, usize); 24] = {
+    let (mut out, mut i) = ([(0, 0); 24], 0);
+    while i < out.len() {
+        out[i] = (i / SUNS.len(), i % SUNS.len());
+        i += 1;
+    }
+    out
+};
 
 pub(crate) fn sun_dir(i: usize) -> Vec3 {
     let ((sa, ca), (se, ce)) = (SUNS[i].0.to_radians().sin_cos(), SUNS[i].1.to_radians().sin_cos());

@@ -7,6 +7,7 @@
 
 use crate::cards::{cluster, eigen_sym, instance_tint, outer};
 use glam::{Mat3, Mat4, Vec3};
+use rayon::prelude::*;
 use std::collections::BTreeMap;
 use sylva_core::{BranchId, GeneratedAsset, MeshData};
 
@@ -22,6 +23,10 @@ pub struct Template {
     pub wood: MeshData,
     /// The level it is drawn at.
     pub level: usize,
+    /// Cards it is drawn with: its flat side, then its long side, then across it.
+    pub cards: usize,
+    /// Spines or hairs with gaps between them, not leaves.
+    pub sparse: bool,
 }
 
 /// One group as drawn.
@@ -114,7 +119,8 @@ fn cut(asset: &GeneratedAsset, size: usize) -> Vec<Bunch> {
 }
 
 /// The frame a group is matched in: x across, y along its length and outward, z out of its flat side and upward.
-fn measure(asset: &GeneratedAsset, samples: &[Vec<Vec3>], bunch: Bunch) -> Option<Group> {
+/// `frame` sets it when the group has a natural one.
+fn fit(asset: &GeneratedAsset, samples: &[Vec<Vec3>], bunch: Bunch, frame: Option<Mat3>) -> Option<Group> {
     let Bunch { organs, wood } = bunch;
     let org = &asset.graph.organs;
     let pts: Vec<Vec3> = organs
@@ -139,7 +145,7 @@ fn measure(asset: &GeneratedAsset, samples: &[Vec<Vec3>], bunch: Bunch) -> Optio
     if z.y < 0.0 {
         z = -z;
     }
-    let frame = Mat3::from_cols(y.cross(z), y, z);
+    let frame = frame.unwrap_or(Mat3::from_cols(y.cross(z), y, z));
     let (mut lo, mut hi) = (Vec3::INFINITY, Vec3::NEG_INFINITY);
     for p in &pts {
         let q = frame.transpose() * *p;
@@ -163,6 +169,92 @@ fn tubes(asset: &GeneratedAsset, wood: &[(BranchId, f32, f32)], xf: Mat4) -> Mes
     m
 }
 
+/// Cards per group for LOD0..LOD3. One holds up while there are thousands of groups turned every way. Crossing them costs
+/// overdraw and makes the crown too dark against the light, so only the levels with few groups do it.
+const CARDS_PER_GROUP: [usize; 4] = [1, 1, 2, 2];
+/// The same for rows on a body: a fin along the row, one flat against the body, and one across for views along the body.
+const CARDS_PER_ROW: [usize; 4] = [3, 3, 3, 3];
+/// Fewest parts in a stretch of a row, for each level.
+const ROW: [usize; 4] = [2, 4, 8, 20];
+
+/// The rows that small parts stand in on a body, such as the spines along the ribs of a cactus.
+fn rows(asset: &GeneratedAsset) -> Vec<Vec<usize>> {
+    let at = &asset.graph.organs.position;
+    let n = at.len();
+    // Each part's nearest neighbour, and the nearest on the opposite side of it.
+    let sides: Vec<[usize; 2]> = (0..n)
+        .into_par_iter()
+        .map(|i| {
+            let nearest = |ok: &dyn Fn(Vec3) -> bool| {
+                let near = (0..n).filter(|&j| j != i && at[j] != at[i] && ok((at[j] - at[i]).normalize_or_zero()));
+                near.min_by(|&a, &b| at[a].distance_squared(at[i]).total_cmp(&at[b].distance_squared(at[i]))).unwrap_or(usize::MAX)
+            };
+            let first = nearest(&|_| true);
+            if first == usize::MAX {
+                return [first; 2];
+            }
+            let away = (at[first] - at[i]).normalize_or_zero();
+            [first, nearest(&|d| d.dot(away) < -0.7)]
+        })
+        .collect();
+    let next = |i: usize, from: usize| sides[i].into_iter().find(|&j| j != from && j != usize::MAX && sides[j].contains(&i));
+    let mut seen = vec![false; n];
+    let mut out = Vec::new();
+    for i in 0..n {
+        if seen[i] {
+            continue;
+        }
+        seen[i] = true;
+        let mut row = std::collections::VecDeque::from([i]);
+        for forward in [true, false] {
+            let (mut last, mut from) = (i, usize::MAX);
+            while let Some(j) = next(last, from).filter(|&j| !seen[j]) {
+                seen[j] = true;
+                if forward { row.push_back(j) } else { row.push_front(j) }
+                (from, last) = (last, j);
+            }
+        }
+        out.push(row.into());
+    }
+    out
+}
+
+/// Stretches of rows for a plant that is all body, each on a card that stands on edge: what sticks out catches the light where
+/// the skin behind it already lies in shade.
+pub fn plan_rows(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
+    let (org, mut plan) = (&asset.graph.organs, Plan::default());
+    let samples = sample(asset);
+    let rows = rows(asset);
+    for (level, &avail) in cards.iter().enumerate() {
+        let mut size = ROW[level];
+        while rows.iter().map(|r| r.len().div_ceil(size)).sum::<usize>() * CARDS_PER_ROW[level] > avail && size < org.len() {
+            size += 1;
+        }
+        let groups = rows.iter().flat_map(|row| row.chunks(size)).filter_map(|organs| {
+            let mean = |f: &dyn Fn(usize) -> Vec3| organs.iter().map(|&i| f(i)).sum::<Vec3>() / organs.len() as f32;
+            let out = mean(&|i| org.matrix(i).y_axis.truncate().normalize_or_zero()).normalize_or(Vec3::Y);
+            let along = org.position[organs[organs.len() - 1]] - org.position[organs[0]];
+            let along = (along - out * along.dot(out)).normalize_or(out.any_orthonormal_vector());
+            let frame = Mat3::from_cols(out, along, out.cross(along));
+            fit(asset, &samples, Bunch { organs: organs.to_vec(), wood: Vec::new() }, Some(frame))
+        });
+        place(asset, groups.collect(), level, CARDS_PER_ROW[level], true, &mut plan);
+    }
+    plan
+}
+
+/// Some points of each prototype.
+fn sample(asset: &GeneratedAsset) -> Vec<Vec<Vec3>> {
+    asset
+        .prototypes
+        .iter()
+        .map(|p| {
+            let m = [&p.foliage, &p.wood, &p.accent].into_iter().find(|m| !m.is_empty()).unwrap_or(&p.wood);
+            m.positions.iter().step_by((m.positions.len() / 48).max(1)).copied().collect()
+        })
+        .collect()
+}
+
 /// Group the twigs of every level whose budget cannot hold two cards for each of them.
 /// `cards[l]` is how many cards level `l` can draw.
 pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
@@ -171,14 +263,7 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
     if asset.graph.branches.len() < 2 {
         return plan;
     }
-    let samples: Vec<Vec<Vec3>> = asset
-        .prototypes
-        .iter()
-        .map(|p| {
-            let m = if p.foliage.is_empty() { &p.wood } else { &p.foliage };
-            m.positions.iter().step_by((m.positions.len() / 48).max(1)).copied().collect()
-        })
-        .collect();
+    let samples = sample(asset);
     for (level, &avail) in cards.iter().enumerate() {
         if org.len() * 2 <= avail {
             continue;
@@ -191,7 +276,19 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
             size += (size / 5).max(1);
             groups = cut(asset, size);
         }
-        let groups: Vec<Group> = groups.into_iter().filter_map(|g| measure(asset, &samples, g)).collect();
+        let groups: Vec<Group> = groups.into_iter().filter_map(|g| fit(asset, &samples, g, None)).collect();
+        place(asset, groups, level, CARDS_PER_GROUP[level], false, &mut plan);
+    }
+    plan
+}
+
+/// Bakes a few typical groups for a level and draws every group with the most similar one.
+fn place(asset: &GeneratedAsset, groups: Vec<Group>, level: usize, cards: usize, sparse: bool, plan: &mut Plan) {
+    let org = &asset.graph.organs;
+    if groups.is_empty() {
+        return;
+    }
+    {
         let shape: Vec<(Vec3, f32)> = groups.iter().map(|g| (Vec3::new(g.half.x.ln(), g.half.y.ln(), g.half.z.ln()), g.organs.len() as f32)).collect();
         let (centres, assign) = cluster(&shape, TEMPLATES.min(groups.len()));
         let mut typical: BTreeMap<usize, usize> = BTreeMap::new();
@@ -207,21 +304,22 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
                 parts: g.organs.iter().map(|&i| (org.proto_id[i].0 as usize, back * org.matrix(i))).collect(),
                 wood: tubes(asset, &g.wood, back),
                 level,
+                cards,
+                sparse,
             });
         }
         plan.levels[level] = groups
             .iter()
             .zip(&assign)
             .map(|(g, c)| {
-                let fit = g.half / groups[typical[c]].half;
+                let stretch = g.half / groups[typical[c]].half;
                 Placed {
                     template: first + slot[c],
-                    xf: Mat4::from_translation(g.center) * Mat4::from_mat3(g.frame) * Mat4::from_scale(fit),
+                    xf: Mat4::from_translation(g.center) * Mat4::from_mat3(g.frame) * Mat4::from_scale(stretch),
                     tint: g.organs.iter().map(|&i| instance_tint(org.seasonal_tint[i])).sum::<Vec3>() / g.organs.len() as f32,
                     lead: g.organs[0],
                 }
             })
             .collect();
     }
-    plan
 }

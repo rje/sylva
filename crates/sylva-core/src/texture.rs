@@ -149,24 +149,42 @@ impl ImageBuf {
         chain
     }
 
-    /// Colour mip chain whose alpha is rescaled per level so alpha-tested coverage at `cutoff` stays constant.
-    /// Plain box mips make cutout foliage dissolve with distance.
+    /// Colour mip chain for alpha-tested textures. Every region keeps its coverage at every level: the share of texels that
+    /// pass is spread by error diffusion (Yuksel, "Alpha Distribution for Alpha Testing", 2017). Plain box mips make
+    /// cutout foliage dissolve with distance, and scaling alpha for the texture as a whole gives everything to its dense parts:
+    /// leaves swell while thin things like spines, needles and stems vanish.
     pub fn generate_mip_chain_cutout(&self, cutoff: f32) -> Vec<ImageBuf> {
         let mut chain = self.generate_mip_chain_srgb();
         let cut = (cutoff * 255.0).ceil() as u8;
-        let covered = self.data.as_chunks::<4>().0.iter().filter(|p| p[3] >= cut).count();
-        let target = covered as f32 / (self.data.len() / 4).max(1) as f32;
-        if target <= 0.0 || target >= 1.0 {
-            return chain;
-        }
+        let (mut w, mut h) = (self.width as usize, self.height as usize);
+        let mut cover: Vec<f32> = self.data.as_chunks::<4>().0.iter().map(|p| f32::from(u8::from(p[3] >= cut))).collect();
         for m in chain.iter_mut().skip(1) {
-            let n = m.data.len() / 4;
-            let mut a: Vec<u8> = m.data.as_chunks::<4>().0.iter().map(|p| p[3]).collect();
-            a.sort_unstable_by(|x, y| y.cmp(x));
-            let t = a[((target * n as f32).round() as usize).clamp(1, n) - 1].max(1) as f32;
-            let k = cut as f32 / t;
-            for p in m.data.as_chunks_mut::<4>().0 {
-                p[3] = (p[3] as f32 * k).round().min(255.0) as u8;
+            let (nw, nh) = (m.width as usize, m.height as usize);
+            cover = (0..nw * nh)
+                .map(|i| {
+                    let (x, y) = (i % nw * 2, i / nw * 2);
+                    let at = |dx: usize, dy: usize| cover[(y + dy).min(h - 1) * w + (x + dx).min(w - 1)];
+                    (at(0, 0) + at(1, 0) + at(0, 1) + at(1, 1)) * 0.25
+                })
+                .collect();
+            (w, h) = (nw, nh);
+            let mut left = cover.clone();
+            for y in 0..h {
+                // Alternate rows run the other way, so that errors do not all drift to one side.
+                let ahead: isize = if y % 2 == 0 { 1 } else { -1 };
+                for k in 0..w {
+                    let x = if ahead > 0 { k } else { w - 1 - k };
+                    let want = left[y * w + x];
+                    let on = want >= 0.5 && cover[y * w + x] > 0.0;
+                    m.data[(y * w + x) * 4 + 3] = if on { 255 } else { 0 };
+                    let off = want - f32::from(u8::from(on));
+                    for (dx, dy, share) in [(ahead, 0, 7.0), (-ahead, 1, 3.0), (0, 1, 5.0), (ahead, 1, 1.0)] {
+                        let (nx, ny) = (x as isize + dx, y + dy);
+                        if (0..w as isize).contains(&nx) && ny < h && cover[ny * w + nx as usize] > 0.0 {
+                            left[ny * w + nx as usize] += off * share / 16.0;
+                        }
+                    }
+                }
             }
         }
         chain
