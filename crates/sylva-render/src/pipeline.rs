@@ -166,7 +166,8 @@ pub struct GpuAsset {
     /// Bark, foliage and accent parts of each discrete LOD.
     lods: Vec<[GpuMesh; 3]>,
     card_bind: Option<wgpu::BindGroup>,
-    impostor: Option<(wgpu::BindGroup, [f32; 4])>,
+    /// Textures, then centre and radius, then the share of depth-map shading.
+    impostor: Option<(wgpu::BindGroup, [f32; 4], f32)>,
 }
 
 impl GpuAsset {
@@ -906,7 +907,7 @@ impl SylvaRenderer {
                 }
                 let bg = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [a, &nd, &o, sun]);
                 let c = set.impostor_meta.center_m;
-                impostor = Some((bg, [c[0], c[1], c[2], set.impostor_meta.radius_m]));
+                impostor = Some((bg, [c[0], c[1], c[2], set.impostor_meta.radius_m], set.impostor_meta.depth_shadow));
             }
         }
 
@@ -989,7 +990,7 @@ impl SylvaRenderer {
                 cam_pos: [cam.eye.x, cam.eye.y, cam.eye.z, settings.wind_time],
                 sss_color: [gpu.sss_color.x, gpu.sss_color.y, gpu.sss_color.z, settings.wind_amp],
                 flags: [is_fol, is_gnd, gpu.bark_rough, gpu.leaf_rough],
-                diag: [diag_f, is_acc, 0.0, iso],
+                diag: [diag_f, is_acc, gpu.impostor.as_ref().map_or(0.0, |i| i.2), iso],
                 bark_base: [ref_col.x, ref_col.y, ref_col.z, 1.0],
                 crown_c,
                 crown_h,
@@ -1062,7 +1063,7 @@ impl SylvaRenderer {
                     draw_mesh(&mut rp, fol, &gpu.identity_inst, 1);
                 }
                 Representation::Impostor => {
-                    if let Some((bg, _)) = &gpu.impostor {
+                    if let Some((bg, ..)) = &gpu.impostor {
                         rp.set_pipeline(&self.impostor_shadow_pipe);
                         rp.set_bind_group(1, bg, &[]);
                         rp.draw(0..6, 0..1);
@@ -1157,7 +1158,7 @@ impl SylvaRenderer {
                     }
                 }
                 Representation::Impostor => {
-                    if let Some((bg, _)) = &gpu.impostor {
+                    if let Some((bg, ..)) = &gpu.impostor {
                         rp.set_pipeline(&self.impostor_pipe);
                         rp.set_bind_group(0, &self.globals_bg_foliage, &[]);
                         rp.set_bind_group(1, bg, &[]);

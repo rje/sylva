@@ -85,6 +85,94 @@ struct Work<'a> {
     piece: Vec<u32>,
     piece_tris: Vec<u32>,
     piece_mat: Vec<u8>,
+    /// How much of each piece shows from outside, 0..1.
+    piece_shows: Vec<f32>,
+    /// The same from level and above only. Pieces seen just from below, such as gills, must not grow past what covers them.
+    piece_open: Vec<f32>,
+}
+
+/// How much of each triangle shows, 0 (never seen) to 1 (in plain view from some side): from all around, and from above the
+/// horizon only.
+fn visibility(mesh: &MeshData, tris: &[[u32; 3]]) -> Vec<[f32; 2]> {
+    use rayon::prelude::*;
+    const PX: usize = 512;
+    let (lo, hi) = mesh.bounds();
+    let (c, r) = ((lo + hi) * 0.5, ((hi - lo).length() * 0.5).max(1e-6));
+    // A ring a little below the horizon, one above it, one high up, and straight down.
+    let views: Vec<Vec3> = (0..19)
+        .map(|k| {
+            let (a, y) = (k as f32 * std::f32::consts::FRAC_PI_3 + (k / 6) as f32 * 0.5, [-0.15f32, 0.25, 1.0][(k / 6).min(2)]);
+            if k == 18 { Vec3::Y } else { Vec3::new(a.cos(), y, a.sin()).normalize() }
+        })
+        .collect();
+    let best: Vec<Vec<f32>> = views
+        .par_iter()
+        .map(|&fwd| {
+            let (right, up) = crate::cards::basis(fwd);
+            let k = PX as f32 * 0.5 / r;
+            let at: Vec<Vec3> = mesh.positions.iter().map(|p| *p - c).map(|d| Vec3::new(d.dot(right) * k + PX as f32 * 0.5, d.dot(up) * k + PX as f32 * 0.5, d.dot(fwd))).collect();
+            let mut near = vec![f32::NEG_INFINITY; PX * PX];
+            let mut each = |t: &[u32; 3], f: &mut dyn FnMut(&mut f32, f32)| {
+                let [a, b, c] = t.map(|i| at[i as usize]);
+                let area = (b - a).truncate().perp_dot((c - a).truncate());
+                let (lo, hi) = (a.min(b).min(c), a.max(b).max(c));
+                for y in (lo.y - 0.5).ceil().max(0.0) as usize..((hi.y - 0.5).floor() + 1.0).clamp(0.0, PX as f32) as usize {
+                    for x in (lo.x - 0.5).ceil().max(0.0) as usize..((hi.x - 0.5).floor() + 1.0).clamp(0.0, PX as f32) as usize {
+                        let q = glam::Vec2::new(x as f32 + 0.5, y as f32 + 0.5);
+                        let wb = (q - a.truncate()).perp_dot((c - a).truncate()) / area;
+                        let wc = (b - a).truncate().perp_dot(q - a.truncate()) / area;
+                        if wb >= 0.0 && wc >= 0.0 && wb + wc <= 1.0 {
+                            f(&mut near[y * PX + x], a.z + (b.z - a.z) * wb + (c.z - a.z) * wc);
+                        }
+                    }
+                }
+                // Triangles between pixel centres are judged by their middle.
+                let m = (a + b + c) / 3.0;
+                if (0.0..PX as f32).contains(&m.x) && (0.0..PX as f32).contains(&m.y) {
+                    f(&mut near[m.y as usize * PX + m.x as usize], m.z);
+                }
+            };
+            for t in tris {
+                each(t, &mut |near, z| *near = near.max(z));
+            }
+            let slack = 3.0 / k;
+            tris.iter()
+                .map(|t| {
+                    let (mut seen, mut all) = (0.0f32, 0.0f32);
+                    each(t, &mut |near, z| {
+                        all += 1.0;
+                        seen += f32::from(u8::from(z >= *near - slack));
+                    });
+                    seen / all.max(1.0)
+                })
+                .collect()
+        })
+        .collect();
+    let most = |t: usize, from: usize| best[from..].iter().map(|v| v[t]).fold(0.0, f32::max);
+    // The first six views look up from below the horizon.
+    (0..tris.len()).map(|t| [most(t, 0), most(t, 6)]).collect()
+}
+
+/// The surface without what is small enough (within `size`) or hidden enough to be baked into its texture.
+pub(crate) fn body(mesh: &MeshData, size: f32) -> MeshData {
+    let mut w = Work::new(mesh);
+    let area = w.piece_areas();
+    let total: f64 = area.iter().sum();
+    let n = w.pos.len();
+    let (mut lo, mut hi) = (vec![DVec3::INFINITY; n], vec![DVec3::NEG_INFINITY; n]);
+    for t in &w.tri {
+        let p = w.piece[t[0] as usize] as usize;
+        for i in t {
+            lo[p] = lo[p].min(w.pos[*i as usize]);
+            hi[p] = hi[p].max(w.pos[*i as usize]);
+        }
+    }
+    for t in 0..w.tri.len() {
+        let p = w.piece[w.tri[t][0] as usize] as usize;
+        let small = (hi[p] - lo[p]).length() * 0.5 < size as f64 || w.piece_open[p] < 0.25;
+        w.alive[t] &= !(small && area[p] < total * 0.01);
+    }
+    w.emit(&area, &vec![false; n])
 }
 
 fn find(p: &mut [u32], mut x: u32) -> u32 {
@@ -130,22 +218,30 @@ impl<'a> Work<'a> {
         let piece: Vec<u32> = (0..n as u32).map(|i| find(&mut parent, i)).collect();
         let mut piece_tris = vec![0u32; n];
         let mut quad = vec![Quadric::default(); n];
+        let shows = visibility(mesh, &wedge);
+        let (mut seen, mut open, mut whole) = (vec![0.0f64; n], vec![0.0f64; n], vec![0.0f64; n]);
         let mut piece_mat = vec![0u8; n];
         for (t, w) in tri.iter().zip(&wedge) {
             piece_mat[piece[t[0] as usize] as usize] = mesh.mat_ids.get(w[0] as usize).copied().unwrap_or(0);
         }
-        for t in &tri {
+        for (t, [shows, above]) in tri.iter().zip(&shows) {
             piece_tris[piece[t[0] as usize] as usize] += 1;
             let [a, b, c] = t.map(|i| pos[i as usize]);
             let cr = (b - a).cross(c - a);
             let area = cr.length() * 0.5;
-            let q = Quadric::plane(cr.normalize_or_zero(), a, area);
+            // What nobody sees may go first, but never for free: it can still cast shade or close a gap.
+            let q = Quadric::plane(cr.normalize_or_zero(), a, area * (0.1 + 0.9 * *shows as f64));
+            seen[piece[t[0] as usize] as usize] += area * *shows as f64;
+            open[piece[t[0] as usize] as usize] += area * *above as f64;
+            whole[piece[t[0] as usize] as usize] += area;
             for k in t {
                 quad[*k as usize].add(&q);
             }
         }
+        let share = |part: &[f64]| part.iter().zip(&whole).map(|(s, w)| (s / w.max(1e-20)) as f32).collect();
+        let (piece_shows, piece_open) = (share(&seen), share(&open));
         let alive = vec![true; tri.len()];
-        let mut w = Self { mesh, pos, quad, stamp: vec![0; n], wedge, tri, alive, faces, piece, piece_tris, piece_mat };
+        let mut w = Self { mesh, pos, quad, stamp: vec![0; n], wedge, tri, alive, faces, piece, piece_tris, piece_mat, piece_shows, piece_open };
         // Open edges resist moving inwards: a leaf's outline is its silhouette.
         for ti in 0..w.tri.len() {
             for k in 0..3 {
@@ -311,12 +407,13 @@ impl<'a> Work<'a> {
         // Per material: the area small pieces had, and what the surviving ones still have.
         let mat = |p: usize| self.piece_mat[p] as usize % 4;
         let (mut had, mut have) = ([0.0f64; 4], [0.0f64; 4]);
-        for p in (0..n).filter(|&p| removable[p]) {
+        for p in (0..n).filter(|&p| removable[p] && self.piece_open[p] > 0.25) {
             had[mat(p)] += original[p];
             have[mat(p)] += now[p];
         }
         let scale: Vec<f32> = (0..n)
-            .map(|p| if removable[p] { (had[mat(p)] / have[mat(p)].max(1e-12)).sqrt().clamp(1.0, 1.9) as f32 } else { 1.0 })
+            // Hidden pieces, such as the gills under a cap, have nothing to cover for and would poke out.
+            .map(|p| if removable[p] && self.piece_open[p] > 0.25 { (had[mat(p)] / have[mat(p)].max(1e-12)).sqrt().clamp(1.0, 1.9) as f32 } else { 1.0 })
             .collect();
         let mut centre = vec![Vec3::ZERO; n];
         let mut corners = vec![0u32; n];
@@ -461,7 +558,7 @@ pub(crate) fn simplify_chain(mesh: &MeshData, budgets: &[usize]) -> Vec<MeshData
             // Losing a piece is an error of its area times its size squared, like a quadric, less what the rest of its
             // kind makes up for by growing. The jitter spreads losses among equal leaves.
             let u = (sylva_core::splitmix64(p as u64 ^ 0x51_3F1F) >> 40) as f64 / (1u64 << 24) as f64;
-            heap.push(Collapse { cost: original[p] * original[p] * (0.3 + 1.4 * u) * REGROWN, from: p as u32, to: REMOVE, stamp: 0 });
+            heap.push(Collapse { cost: original[p] * original[p] * (0.3 + 1.4 * u) * REGROWN * (0.1 + 0.9 * w.piece_shows[p] as f64).powi(2), from: p as u32, to: REMOVE, stamp: 0 });
         }
         for a in 0..w.pos.len() as u32 {
             for b in w.neighbours(a) {

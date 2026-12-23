@@ -34,4 +34,4 @@ jobs:
       - name: Tests, lints and Python bindings
         run: ./target/release/sylva verify --gates 2 --known-red 21
       - name: Quick gates
-        run: ./target/release/sylva verify --quick --known-red 4,6
+        run: ./target/release/sylva verify --quick --known-red 4

@@ -3,7 +3,7 @@
 
 use glam::{Mat4, Vec2, Vec3};
 use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
-use crate::light::Stage;
+use crate::light::{luma, solve_light, solve_tint, Sent, Stage};
 use crate::raster::{BakeMaterial, MipTex};
 use crate::impostor::bake_impostor;
 use sylva_core::{GeneratedAsset, LodLevel, LodSet, MeshData, StyleProfile};
@@ -108,9 +108,9 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
     let direct = asset.graph.organs.len() <= 64 || asset.prototypes.is_empty();
     let src = SourceTextures::new(asset);
     let bounds = crate::impostor::measure_bounds(asset);
-    let stage = Stage { center: bounds.center, radius: bounds.radius, crown: sylva_core::CrownField::measure(asset) };
+    let stage = Stage { center: bounds.center, radius: bounds.radius, crown: sylva_core::CrownField::measure(asset), all_body: asset.graph.branches.len() <= 1 };
     let shine = stage.plant(asset, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
-    let (levels, atlas) = if direct {
+    let (mut levels, mut atlas) = if direct {
         (build_specialized_lod_chain(asset), None)
     } else {
         let boughs = crate::boughs::plan(asset, crate::cards::card_budgets(asset));
@@ -119,7 +119,8 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
         match_light(asset, &src, &mut atlas, &stage, &shine, &mut levels);
         (levels, Some(atlas))
     };
-    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().map(|a| (&levels[0].mesh, a)), bounds, &shine);
+    skin_far_levels(asset, &src, &stage, &shine, &mut levels, &mut atlas);
+    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine);
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
         None => (None, None, None, None, None),
@@ -155,6 +156,64 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
     }
 }
 
+/// Give the two far levels of a plant that is mostly solid a baked skin in place of its small parts.
+fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, shine: &[Vec3], levels: &mut [LodLevel], atlas: &mut Option<CardAtlas>) {
+    const FAR: [usize; 2] = [2, 3];
+    let whole = if atlas.is_some() {
+        // Cards on a body without branches are only what grows on its skin.
+        if !stage.all_body || asset.skeleton_mesh.is_empty() {
+            return;
+        }
+        asset.skeleton_mesh.clone()
+    } else {
+        // Leaves keep their own texture, and a level has only one.
+        if levels.iter().any(|l| l.mesh.mat_ids.contains(&1)) {
+            return;
+        }
+        let full = whole_mesh(asset);
+        let body = crate::simplify::body(&full, crate::skin::LAYER * stage.radius);
+        if body.is_empty() || body.triangle_count() * 4 > full.triangle_count() * 3 {
+            return;
+        }
+        body
+    };
+    let shells = crate::simplify::simplify_chain(&whole, &FAR.map(|l| levels[l].target_tris));
+    let size = atlas.as_ref().map_or(1024, |a| a.albedo.width as usize);
+    let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
+    let mut skins = crate::skin::bake(asset, [&bark, &leaf, &accent], &shells, &FAR.map(|l| sylva_core::LOD_SCREEN_SIZES[l]), stage, size);
+    let tex = [MipTex::colour(&skins.albedo), MipTex::new(&skins.normal), MipTex::new(&skins.orm), MipTex::new(&skins.sss)];
+    let mat = BakeMaterial { albedo: Some(&tex[0]), normal: Some(&tex[1]), orm: Some(&tex[2]), sss: Some(&tex[3]), alpha_cut: CARD_ALPHA_CUTOFF, ..leaf };
+    let height = asset.graph.height().max(0.1);
+    for (l, mesh) in FAR.into_iter().zip(&mut skins.meshes) {
+        let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[l] * 2160.0).clamp(128.0, 1024.0) as usize;
+        let draw = |gb: &mut crate::raster::GBuffer| gb.draw(mesh, None, Mat4::IDENTITY, Vec3::ONE, &mat);
+        let k = solve_tint(shine, &stage.stand_in(px, &draw, &stage.shadows(&draw)), 1.0).clamp(Vec3::splat(0.6), Vec3::splat(1.6));
+        for c in &mut mesh.colors {
+            *c *= k;
+        }
+    }
+    if let Some(a) = atlas {
+        for (img, skin) in [(&mut a.albedo, &skins.albedo), (&mut a.normal, &skins.normal), (&mut a.orm, &skins.orm), (&mut a.sss, &skins.sss)] {
+            *img = crate::skin::beside(img, skin);
+        }
+        for q in a.protos.iter_mut().flat_map(|p| p.sets.iter_mut().flatten()) {
+            q.uv_min.x *= 0.5;
+            q.uv_max.x *= 0.5;
+        }
+        for (uv, _) in levels.iter_mut().flat_map(|l| l.mesh.uvs.iter_mut().zip(&l.mesh.mat_ids)).filter(|(_, m)| **m == 1) {
+            uv.x *= 0.5;
+        }
+        for uv in skins.meshes.iter_mut().flat_map(|m| &mut m.uvs) {
+            uv.x = 0.5 + uv.x * 0.5;
+        }
+    } else {
+        *atlas = Some(CardAtlas { albedo: skins.albedo, normal: skins.normal, orm: skins.orm, sss: skins.sss, protos: Vec::new() });
+    }
+    for (l, mesh) in FAR.into_iter().zip(skins.meshes) {
+        levels[l].mesh = mesh;
+    }
+}
+
 /// Card normals pulled this far towards the way the card faces.
 fn flatten(normal: &sylva_core::ImageBuf, share: f32) -> sylva_core::ImageBuf {
     let mut out = normal.clone();
@@ -172,15 +231,16 @@ fn flatten(normal: &sylva_core::ImageBuf, share: f32) -> sylva_core::ImageBuf {
 /// Matching the cards twig by twig is not enough. The leaves one sees of a plant face the viewer, and against the light
 /// they show their shaded side; a card keeps the leaves it was drawn with. From most sides that evens the light out: too
 /// dark with the sun behind the camera, too bright against it. Flatter normals give the contrast back.
-fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtlas, stage: &Stage, shine: &[f32], levels: &mut [LodLevel]) {
+fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtlas, stage: &Stage, shine: &[Vec3], levels: &mut [LodLevel]) {
     const FLATNESS: [f32; 5] = [0.0, 0.2, 0.35, 0.5, 0.65];
     let height = asset.graph.height().max(0.1);
-    let gain = |got: &[Vec3], through: f32| crate::light::solve_light(shine, got, (through, through)).0;
-    let miss = |sent: &[Vec<Vec3>], through: f32| -> f32 {
+    let bright: Vec<f32> = shine.iter().map(|c| luma(*c)).collect();
+    let miss = |sent: &[Vec<Sent>], through: f32| -> f32 {
         sent.iter()
             .map(|got| {
-                let k = gain(got, through);
-                shine.iter().zip(got).map(|(w, g)| ((k * (g.x + through * g.y) + g.z) / w.max(1e-5) - 1.0).powi(2)).sum::<f32>()
+                let got: Vec<Vec3> = got.iter().map(Sent::lumas).collect();
+                let k = solve_light(&bright, &got, (through, through)).0;
+                bright.iter().zip(&got).map(|(w, g)| ((k * (g.x + through * g.y) + g.z) / w.max(1e-5) - 1.0).powi(2)).sum::<f32>()
             })
             .sum()
     };
@@ -200,7 +260,7 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
             .iter()
             .map(|&flat| {
                 let normal = MipTex::new(&flatten(&atlas.normal, flat));
-                let sent: Vec<Vec<Vec3>> = (0..parts.len())
+                let sent: Vec<Vec<Sent>> = (0..parts.len())
                     .map(|li| {
                         // Normals and alpha change with the mip, so look at the size the level is drawn at.
                         let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(128.0, 1024.0) as usize;
@@ -208,7 +268,7 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
                     })
                     .collect();
                 // All levels share one texture, so they share one transmission.
-                let leafy = sent.iter().flatten().any(|g| g.y > 1e-6);
+                let leafy = sent.iter().flatten().any(|g| g.through.y > 1e-6);
                 let through = if leafy { (0..=26).map(|i| 0.3 + 0.05 * i as f32).min_by(|a, b| miss(&sent, *a).total_cmp(&miss(&sent, *b))).unwrap() } else { 1.0 };
                 (miss(&sent, through), flat, through, sent)
             })
@@ -220,20 +280,19 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
         *v = (*v as f32 * through).round().min(255.0) as u8;
     }
     for (level, got) in levels.iter_mut().zip(&sent) {
-        // Only the cards are tinted, so they answer only for the light that comes from them.
-        let share = got.iter().map(|g| (g.x + g.y) / g.element_sum().max(1e-6)).sum::<f32>() / got.len() as f32;
-        let k = 1.0 + (gain(got, through).clamp(0.6, 1.6) - 1.0) * (share * 2.0).min(1.0);
+        // What is not tinted sends the rest of the light, so the tint answers only for its own share.
+        let share = got.iter().map(|g| 1.0 - luma(g.shine) / luma(g.total()).max(1e-6)).sum::<f32>() / got.len() as f32;
+        let k = Vec3::ONE + (solve_tint(shine, got, through).clamp(Vec3::splat(0.6), Vec3::splat(1.6)) - 1.0) * (share * 2.0).min(1.0);
         for (c, m) in level.mesh.colors.iter_mut().zip(&level.mesh.mat_ids) {
-            if *m == 1 {
+            if *m == 1 || stage.all_body {
                 *c *= k;
             }
         }
     }
 }
 
-/// LOD0-LOD3 for plants modelled as one mesh (ferns, shrubs, flowers, grasses, palms, fungi, succulents,
-/// deadwood): real geometry simplified by `simplify_chain`, no cards.
-fn build_specialized_lod_chain(asset: &GeneratedAsset) -> Vec<LodLevel> {
+/// The plant as one mesh, each part with its material.
+fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
     let mut full = asset.skeleton_mesh.clone();
     let n_skel = full.positions.len();
     if n_skel > 0 && full.bone_ids.len() != n_skel {
@@ -292,7 +351,12 @@ fn build_specialized_lod_chain(asset: &GeneratedAsset) -> Vec<LodLevel> {
             append_xformed(&mut full, &proto.accent, glam::Mat4::IDENTITY, 2, 0, 0);
         }
     }
-
+    full
+}
+/// LOD0-LOD3 for plants modelled as one mesh (ferns, shrubs, flowers, grasses, palms, fungi, succulents,
+/// deadwood): real geometry simplified by `simplify_chain`, no cards.
+fn build_specialized_lod_chain(asset: &GeneratedAsset) -> Vec<LodLevel> {
+    let full = whole_mesh(asset);
     let n = full.triangle_count();
     let cap = |pct: usize, max: usize| (n * pct / 100).max(60).min(max);
     let budgets = [cap(100, 32_000), cap(58, 20_000), cap(34, 11_000), cap(18, 4_800)];

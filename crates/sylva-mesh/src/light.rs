@@ -35,9 +35,31 @@ pub(crate) struct Lit {
     pub sky: f32,
 }
 
-/// What `shade` in the runtime shader sends towards `view`: light the surface reflects, light that comes through the
-/// blade, and highlights. The first two grow with albedo, the last does not.
-pub(crate) fn shade(s: &Lit, view: Vec3, sun: Vec3) -> Vec3 {
+/// Light sent towards the camera, by how it got there: reflected, through the blade, and as highlights. The first two grow
+/// with albedo, the last does not.
+#[derive(Clone, Copy, Default)]
+pub(crate) struct Sent {
+    pub reflected: Vec3,
+    pub through: Vec3,
+    pub shine: Vec3,
+}
+
+impl Sent {
+    pub fn total(&self) -> Vec3 {
+        self.reflected + self.through + self.shine
+    }
+    pub fn lumas(&self) -> Vec3 {
+        Vec3::new(luma(self.reflected), luma(self.through), luma(self.shine))
+    }
+    pub fn add(&mut self, o: &Sent, k: f32) {
+        self.reflected += o.reflected * k;
+        self.through += o.through * k;
+        self.shine += o.shine * k;
+    }
+}
+
+/// What `shade` in the runtime shader sends towards `view`.
+pub(crate) fn shade(s: &Lit, view: Vec3, sun: Vec3) -> Sent {
     let sun_col = Vec3::new(1.0, 0.93, 0.80) * 2.8;
     let sky = Vec3::new(0.21, 0.29, 0.42);
     let leaf = s.foliage > 0.5;
@@ -63,7 +85,7 @@ pub(crate) fn shade(s: &Lit, view: Vec3, sun: Vec3) -> Vec3 {
         let wrap = (-s.normal.dot(sun) * 0.45 + 0.45).max(0.0);
         through = s.albedo * Vec3::new(1.9, 2.0, 0.9) * sun_col * ((back * 0.80 + wrap * 0.16) * s.sss * (0.12 + 0.88 * s.sun) * (0.5 + 0.5 * s.sky));
     }
-    Vec3::new(luma(reflected), luma(through), luma(shine))
+    Sent { reflected, through, shine }
 }
 
 /// How much more a surface must reflect, and how much more it must let through relative to that, to match `want` in every
@@ -88,6 +110,15 @@ pub(crate) fn solve_light(want: &[f32], got: &[Vec3], through_range: (f32, f32))
         1.0f32.clamp(through_range.0, through_range.1)
     };
     (((p + through * q) / (a + 2.0 * through * b + through * through * c).max(1e-9)), through)
+}
+
+/// The tint that, with `through` times the transmission, brings `got` to `want` in every colour channel.
+pub(crate) fn solve_tint(want: &[Vec3], got: &[Sent], through: f32) -> Vec3 {
+    let channel = |c: usize| {
+        let (w, g): (Vec<f32>, Vec<Vec3>) = want.iter().zip(got).map(|(w, g)| (w[c], Vec3::new(g.reflected[c], g.through[c], g.shine[c]))).unzip();
+        solve_light(&w, &g, (through, through)).0
+    };
+    Vec3::new(channel(0), channel(1), channel(2))
 }
 
 /// Directions to look from, as cells of the impostor grid: three level views and one from well above.
@@ -117,6 +148,8 @@ pub(crate) struct Stage {
     pub center: Vec3,
     pub radius: f32,
     pub crown: Option<CrownField>,
+    /// A plant that is all body, such as a cactus: its wood is tinted along with its cards.
+    pub all_body: bool,
 }
 
 impl Stage {
@@ -126,7 +159,7 @@ impl Stage {
 
     /// Mean light towards the camera in every look, split as [`shade`] does. Light from wood all counts as the last part,
     /// the one that does not change with the leaves.
-    fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), shadows: &[Vec<f32>]) -> Vec<Vec3> {
+    fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), shadows: &[Vec<f32>]) -> Vec<Sent> {
         let views: Vec<GBuffer> = VIEWS
             .par_iter()
             .map(|&v| {
@@ -139,7 +172,7 @@ impl Stage {
             .par_iter()
             .map(|&(v, s)| {
                 let (gb, (sx, sy, sun)) = (&views[v], frame_of(sun_dir(s)));
-                let (mut sum, mut n) = (Vec3::ZERO, 0.0f32);
+                let (mut sum, mut n) = (Sent::default(), 0.0f32);
                 for (i, p) in gb.px.iter().enumerate().filter(|p| p.1.z.is_finite()) {
                     let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * self.radius;
                     let q = gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
@@ -150,16 +183,18 @@ impl Stage {
                     let sun_in = if near > q.dot(sun) + STEP * self.radius { 0.0 } else { 1.0 };
                     let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: sun_in, sky };
                     let light = shade(&lit, gb.view.fwd, sun);
-                    sum += if p.foliage > 0.5 { light } else { Vec3::new(0.0, 0.0, light.element_sum()) };
+                    sum.add(&if self.all_body || p.foliage > 0.5 { light } else { Sent { shine: light.total(), ..Default::default() } }, 1.0);
                     n += 1.0;
                 }
-                sum / n.max(1.0)
+                let mut mean = Sent::default();
+                mean.add(&sum, 1.0 / n.max(1.0));
+                mean
             })
             .collect()
     }
 
     /// Light from the plant itself, every twig in full. `mats` are wood, leaves, flowers and fruit.
-    pub fn plant(&self, asset: &GeneratedAsset, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<f32> {
+    pub fn plant(&self, asset: &GeneratedAsset, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<Vec3> {
         const PX: usize = 256;
         let org = &asset.graph.organs;
         let draw = |gb: &mut GBuffer| {
@@ -186,7 +221,7 @@ impl Stage {
         let shadows: Vec<Vec<f32>> = (0..SUNS.len())
             .map(|s| plant_visibility(asset, self.center, self.radius, frame_of(sun_dir(s)), SHADOW_PX, foliage).iter().map(|s| s.z).collect())
             .collect();
-        self.measure(PX, &draw, &shadows).iter().map(|l| l.element_sum()).collect()
+        self.measure(PX, &draw, &shadows).iter().map(Sent::total).collect()
     }
 
     /// How far each sun reaches into anything that can be drawn.
@@ -202,7 +237,7 @@ impl Stage {
     }
 
     /// Light from anything that can be drawn, seen at `px` pixels.
-    pub fn stand_in(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), shadows: &[Vec<f32>]) -> Vec<Vec3> {
+    pub fn stand_in(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), shadows: &[Vec<f32>]) -> Vec<Sent> {
         self.measure(px, draw, shadows)
     }
 }

@@ -168,6 +168,8 @@ pub struct GBuffer {
     pub ss: usize,
     pub view: OrthoView,
     pub px: Vec<GSample>,
+    /// Only what lies this close to a given depth is drawn: one depth for each pixel, and the distance allowed.
+    pub layer: Option<(Vec<f32>, f32)>,
 }
 
 /// One resolved output pixel.
@@ -188,7 +190,7 @@ pub struct Resolved {
 
 impl GBuffer {
     pub fn new(w: usize, h: usize, ss: usize, view: OrthoView) -> Self {
-        Self { w: w * ss, h: h * ss, ss, view, px: vec![EMPTY; w * h * ss * ss] }
+        Self { w: w * ss, h: h * ss, ss, view, px: vec![EMPTY; w * h * ss * ss], layer: None }
     }
 
     /// World to (pixel x, pixel y, depth).
@@ -268,7 +270,7 @@ impl GBuffer {
                     }
                     let z = b0 * s[0].z + b1 * s[1].z + b2 * s[2].z;
                     let i = py as usize * self.w + px as usize;
-                    if z <= self.px[i].z {
+                    if z <= self.px[i].z || self.layer.as_ref().is_some_and(|(at, reach)| (z - at[i]).abs() > *reach) {
                         continue;
                     }
                     let st = uv[0] * b0 + uv[1] * b1 + uv[2] * b2;

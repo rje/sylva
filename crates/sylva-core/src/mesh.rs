@@ -314,6 +314,12 @@ pub struct ImpostorMeta {
     pub cell_pad_fraction: f32,
     #[serde(default)]
     pub alpha_cutoff: f32,
+    /// How much of the impostor's shade comes from testing its depth map towards the sun (1), rather than from the smooth
+    /// sun map (0). Solid shapes need the first, leafy crowns the second.
+    #[serde(default)]
+    pub depth_shadow: f32,
+    #[serde(default)]
+    pub depth_shadow_winter: f32,
     /// Crown model for analytic self-shadowing (all zero for plants without a canopy).
     #[serde(default)]
     pub crown: CrownField,
@@ -341,7 +347,7 @@ pub struct LodSet {
     pub impostor_orm: Option<ImageBuf>,
     pub impostor_orm_winter: Option<ImageBuf>,
     pub impostor_sss: Option<ImageBuf>,
-    /// Sunlight reaching each texel: `a + rgb · direction to the sun`, every channel stored as `0.5 + 0.5 * value`.
+    /// Sunlight reaching each texel: `a + rgb · direction to the sun`, every channel stored as `0.5 + 0.25 * value`.
     pub impostor_sun: Option<ImageBuf>,
     pub impostor_sun_winter: Option<ImageBuf>,
     pub impostor_meta: ImpostorMeta,

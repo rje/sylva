@@ -480,6 +480,27 @@ fn imp_hit(cell: vec2<f32>, ro: vec3<f32>, rd: vec3<f32>, lod: f32) -> ImpHit {
     return ImpHit(imp_uv(cell, q), p, select(0.0, 1.0, ok));
 }
 
+// Sun reaching `p`, by looking at the three baked views nearest the sun: is anything in front of `p` there?
+fn imp_shadow(p: vec3<f32>, n: vec3<f32>, l: vec3<f32>, lod: f32) -> f32 {
+    let gp = imp_grid(normalize(vec3<f32>(l.x, max(l.y, 0.0), l.z)));
+    let b = min(floor(gp), vec2<f32>(IMP_GRID - 2.0));
+    let fr = gp - b;
+    var cells = array<vec2<f32>, 3>(b, b + select(vec2<f32>(0.0, 1.0), vec2<f32>(1.0, 0.0), fr.x > fr.y), b + 1.0);
+    var ws = array<f32, 3>(min(1.0 - fr.x, 1.0 - fr.y), abs(fr.x - fr.y), min(fr.x, fr.y));
+    let texel = 2.0 * g.imp.w * IMP_GRID / f32(textureDimensions(mat_tex).x) * exp2(lod);
+    let q0 = p + n * (1.5 * texel * select(-1.0, 1.0, dot(n, l) >= 0.0));
+    var sum = 0.0;
+    for (var i = 0; i < 3; i++) {
+        let f = imp_frame(cells[i]);
+        let uv = imp_uv(cells[i], vec2<f32>(dot(q0, f.r), dot(q0, f.u)) / g.imp.w * 0.5 + 0.5);
+        let there = textureSampleLevel(mat_tex, mat_smp, uv, lod).a;
+        let h = (textureSampleLevel(norm_tex, mat_smp, uv, lod).a * 2.0 - 1.0) * g.imp.w;
+        let dark = smoothstep(1.0, 4.0, (h - dot(q0, f.f)) / texel) * step(0.45, there);
+        sum += ws[i] * (1.0 - dark);
+    }
+    return sum;
+}
+
 struct ImpFragOut {
     @location(0) color: vec4<f32>,
     @builtin(frag_depth) depth: f32,
@@ -513,7 +534,7 @@ fn fs_impostor(in: ImpOut) -> ImpFragOut {
         col += c.rgb * w;
         nrm += (textureSampleLevel(norm_tex, mat_smp, hit.uv, lod).xyz * 2.0 - 1.0) * w;
         orm += textureSampleLevel(orm_tex, mat_smp, hit.uv, lod).rgb * w;
-        sun += (textureSampleLevel(sss_tex, mat_smp, hit.uv, lod) * 2.0 - 1.0) * w;
+        sun += (textureSampleLevel(sss_tex, mat_smp, hit.uv, lod) * 4.0 - 2.0) * w;
         pos += hit.p * w;
     }
     if alpha < 0.45 {
@@ -526,7 +547,11 @@ fn fs_impostor(in: ImpOut) -> ImpFragOut {
     let sky_vis = crown_ambient(wp);
     let ao = clamp(orm.r * k / sky_vis, 0.0, 1.0);
     let mask = orm.b * k;
-    let shadow = clamp((sun.a + dot(sun.rgb, normalize(g.sun_dir.xyz))) * k, 0.0, 1.0);
+    let l = normalize(g.sun_dir.xyz);
+    var shadow = clamp((sun.a + dot(sun.rgb, l)) * k, 0.0, 1.0);
+    if g.diag.z > 0.0 {
+        shadow = mix(shadow, imp_shadow(pos * k, n / max(length(n), 1e-4), l, lod), g.diag.z);
+    }
     let lit = shade(col * k, n, v, ao, sky_vis, orm.g * k, mask, shadow, select(0, 1, mask > 0.25));
     let clip = g.view_proj * vec4<f32>(wp, 1.0);
     return ImpFragOut(vec4<f32>(finish(lit, wp), 1.0), clamp(clip.z / clip.w, 0.0, 1.0));

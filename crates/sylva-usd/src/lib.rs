@@ -3432,6 +3432,8 @@ mod tests {
                 half_extent_m: 1.0,
                 cell_pad_fraction: 0.05,
                 alpha_cutoff: 0.45,
+                depth_shadow: 0.0,
+                depth_shadow_winter: 0.0,
                 crown: Default::default(),
                 normal_space: "view_tangent_opengl_y_up".into(),
                 albedo_lighting: "unlit_soft_ao".into(),

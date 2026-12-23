@@ -82,7 +82,7 @@ reference has to be right. Bake and renderer were compared look by look in scene
 - Preview, three faults: distant plants were drawn with their normal maps off; the depth buffer could not tell the near
   side of a distant twig from its far side, so lit backs showed through; samples were tone-mapped before averaging.
 - Baker: now uses the renderer's whole light model, low suns as well as high ones, sky light inside the crown and the
-  surface's own normal for shadows. It agrees with the renderer within about 3% on oak, spruce, saguaro and grass.
+  surface's own normal for shadows. It usually agrees with the renderer within 3%, and within 8% in the worst of 14 looks at four plants.
 - Every level and the impostor are matched to the plant itself. Three things are solved: a tint per level, how much light
   the cards let through, and how flat their normals are.
 - Cactus bodies are simplified by edge collapse instead of welding, and normals are refitted to the simpler surface.
@@ -94,3 +94,23 @@ reference has to be right. Bake and renderer were compared look by look in scene
 - Worse: spruce LOD1 and saguaro LOD1 and LOD2. Winter oak LOD3 covers too little from above (0.70).
 - Tried and dropped: normals bent away from the crown's centre (spruce from above 0.87 -> 0.76), and keeping the upper
   side of leaves in card textures (spruce LOD3 from the front 0.87 -> 0.73).
+
+**Far levels get baked skins; impostors shade themselves; tints work per colour channel.**
+- The two far levels of solid plants (fly agaric, saguaro) no longer keep a few enlarged warts or spines. Each patch of a
+  simple surface gets a picture of what really sits in a thin layer around it: colour, normals and occlusion. A test checks
+  that patches cover the surface and never share texels.
+- Impostors of plants without a crown mix the smooth sun map with a test of their depth map towards the sun; the baker
+  picks the share (`depth_shadow`). Leafy crowns keep the smooth map: there the depth test was worse. The sun map now
+  stores -2..2.
+- Tints for levels and impostors are solved for red, green and blue, not brightness alone. The body of a plant without
+  branches is tinted too.
+- The simplifier weighs surfaces by how much they show, and pieces seen only from below no longer grow.
+- Bad views out of 85 (LOD0, 1, 2, 3, impostor), last push -> now:
+  fly agaric 0 0 0 24 33 -> 0 0 0 0 10; saguaro 13 26 46 39 31 -> 0 7 16 21 28; spruce 6 27 37 44 9 -> 7 27 40 45 5;
+  oak 1 1 7 26 2 -> 1 1 7 26 8; meadow grass 11 14 1 0 10 -> 11 14 1 0 10; sword fern passes as before.
+- Worse: the oak impostor (2 -> 8) and spruce LOD0, 2 and 3 (by 1 to 3 views). Saguaro LOD2 and 3 cover slightly less from above
+  (.86 at worst) without their spines.
+- Wrong guess: the saguaro is not too dark from above because spines are thinned out. With every spine in the skin it still
+  is (.77 to .81 at worst). Open.
+- Not checked: the other 28 species under gate 6, and how the skins look in Unreal, Unity or Blender.
+- CI: gate 6 (sword fern) left the list of gates known to fail, because it passes.
