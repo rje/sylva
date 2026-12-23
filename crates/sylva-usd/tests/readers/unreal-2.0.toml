@@ -1,0 +1,67 @@
+# What engines/unreal/sylva_import.py takes from an export, itself and through Unreal's own USD importer. Format: `Reader` in ../contract.rs.
+
+# The manifest field that names the stage. Every layer and texture the stage refers to must be there.
+stage = "/root_usda"
+
+field = [
+  { file = "manifest.json", at = "/schema_version", is = "text", starts_with = "2." },
+  { file = "manifest.json", at = "/species_id", is = "text" },
+  { file = "manifest.json", at = "/seed", is = "whole" },
+  { file = "manifest.json", at = "/root_usda", is = "file" },
+  # Point colours are divided by these.
+  { file = "manifest.json", at = "/tint_reference/bark", is = "three", min = 0.001 },
+  { file = "manifest.json", at = "/tint_reference/foliage", is = "three", min = 0.001, when = "leafy" },
+  { file = "manifest.json", at = "/tint_reference/accent", is = "three", min = 0.001, when = "accent" },
+]
+
+# A missing picture leaves the engine's default texture in the material, with no error.
+image = [
+  { png = ["bark_albedo"] },
+  { png = ["bark_normal"] },
+  { png = ["bark_orm"] },
+  { png = ["leaf_albedo"], when = "leafy" },
+  { png = ["leaf_normal"], when = "leafy" },
+  { png = ["leaf_orm"], when = "leafy" },
+  { png = ["leaf_sss"], when = "leafy" },
+  { png = ["accent_albedo"], when = "accent" },
+  { png = ["accent_normal"], when = "accent" },
+  { png = ["accent_orm"], when = "accent" },
+]
+
+# It finds the surfaces to replace by these words in the names of materials.
+prim = [
+  { file = "layers/mtl.usda", path = "/Looks/Bark", type = "Material" },
+  { file = "layers/mtl.usda", path = "/Looks/Foliage", type = "Material", when = "leafy" },
+  { file = "layers/mtl.usda", path = "/Looks/Accent", type = "Material", when = "accent" },
+]
+
+# The profile that opens first is `nanite`. Fungi have no trunk, and dead wood has no parts.
+[[mesh]]
+file = "layers/geo_nanite.usdc"
+under = ""
+groups = ["Assembly"]
+parts = ["TrunkAndBoughs"]
+may_lack = true
+attribute = [
+  { name = "points", is = "float3", per = "vertex" },
+  { name = "faceVertexCounts", is = "int", per = "face", min = 3.0 },
+  { name = "faceVertexIndices", is = "int", per = "corner" },
+  { name = "normals", is = "float3", per = "vertex" },
+  { name = "primvars:st", is = "float2", per = "vertex" },
+  { name = "primvars:displayColor", is = "float3", per = "vertex", min = 0.0, max = 1.0 },
+]
+
+[[mesh]]
+file = "layers/prototypes.usdc"
+under = "/Prototypes"
+groups = ["*"]
+parts = ["Wood", "Foliage", "Accent"]
+may_lack = true
+attribute = [
+  { name = "points", is = "float3", per = "vertex" },
+  { name = "faceVertexCounts", is = "int", per = "face", min = 3.0 },
+  { name = "faceVertexIndices", is = "int", per = "corner" },
+  { name = "normals", is = "float3", per = "vertex" },
+  { name = "primvars:st", is = "float2", per = "vertex" },
+  { name = "primvars:displayColor", is = "float3", per = "vertex", min = 0.0, max = 1.0 },
+]

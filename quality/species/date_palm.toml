@@ -1,0 +1,183 @@
+species = "Phoenix dactylifera"
+genus = "Phoenix"
+name = "Date palm"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Desert oases and irrigated groves with hot dry air and water at the roots."
+spacing_m = [9.0, 10.0]
+
+[look]
+habit = "One straight, upright, columnar trunk of the same girth all the way up, topped by a dense rounded crown of stiff, grey-green to dark green feather leaves. The centre leaves stand steeply upright, the outer ones arch to horizontal and below, so a grown crown reads as a ball. Young palms are low, wide, spiny rosettes, often with suckers from the base that make a clump; cultivated palms have suckers and dead leaves removed, leaving a single trunk with a neat knob of cut leaf bases under the crown."
+branching = "None in the normal plant (basal suckers aside). Leaves sit in 13 nearly vertical spiralling columns, which shows as a diamond pattern of leaf bases on the trunk."
+bark = "No true bark. Brown, woody, very rough trunk covered for years in the diamond-shaped stubs of old leaf bases, with fibre between them; very old parts weather to smoother scars."
+leaves = "Pinnate, stiff leaf with a short bare leafstalk and a stout midrib, triangular in section. Leaflets narrow, pointed, folded lengthwise into a V, set obliquely, often in groups of 2 to 5 at different angles so the leaf looks bristly rather than flat. The lowest leaflets are hard long spines. Dull grey-green to dark green, not shiny. A leaf lives 3 to 7 years."
+flowers_fruit = "Male and female on separate palms. Waxy cream flower sprays burst from a tough brown sheath among the leaf bases in spring. Female palms then carry heavy hanging bunches on long bright orange-yellow stalks, with oblong dates yellow to red, ripening brown."
+seasons = "Evergreen. February to April flowering; fruit swells through summer (yellow or red), ripens brown late summer to autumn. Dead grey-tan leaves hang below the crown until cut."
+recognise = ["A stout straight trunk with a diamond pattern of old leaf stubs", "A dense rounded crown of stiff grey-green feather leaves, many of them pointing up", "V-folded leaflets in irregular groups, with long spines at the leaf base", "Orange-stalked bunches of dates hanging under the crown (female)"]
+confused_with = "Canary Island date palm: much thicker trunk and a far denser, bright green crown with more, longer drooping leaves. Coconut palm has a curved smooth ringed trunk and drooping yellow-green flat leaflets."
+
+[build]
+closest = "date_palm"
+parts = ["trunk", "frond", "leaflet", "spine", "flower", "fruit"]
+hard = "Needs about 100 or more stiff leaves in a spherical spread, V-folded leaflets in groups at differing angles, basal spines and the diamond leaf-base relief on the trunk (not rings). The recipe's height 10.5 m is below the sourced grown range 15-25 m (it suits a middle-aged grove palm). Its trunk_radius 0.36 m (0.72 m diameter) is above the sourced 0.32-0.6 m. Its leaflet leaf_length 0.58 m is above the NParks 0.2-0.4 m, though FAO allows 0.15 to over 1 m. No sourced crown width."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:%D9%86%D8%AE%D9%8A%D9%84_3.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%D9%86%D8%AE%D9%8A%D9%84_3.jpg/1280px-%D9%86%D8%AE%D9%8A%D9%84_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Kadimi hasna"
+sha256 = "ea2f183a7112df35f8438cca8af8b88f18d9dad782fd859b38a08801d377e754"
+width = 1280
+height = 960
+note = "Wild-looking oasis stand in Morocco: tall trunks rough with old leaf stubs, ball-shaped grey-green crowns, young clumping suckers at the base and a leaning trunk in the foreground."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Date_palm_tree_landscape.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Date_palm_tree_landscape.jpg/1280px-Date_palm_tree_landscape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Srianix"
+sha256 = "fa4efa9217a6f6f0f390bdc1859473ba1c2a7c277e33b3f89fe332bc7dbe38c1"
+width = 1280
+height = 960
+note = "Planted row: thick straight trunks with a clear diamond pattern of leaf-base stubs, a knob of cut bases under the crown and wide arching grey-green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Phoenix_dactylifera_L.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Phoenix_dactylifera_L.jpg/1280px-Phoenix_dactylifera_L.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Asima Bibi"
+sha256 = "e1f96c74e862af722a23a7cf480e980dbfae31f2c2d7e577f60b41d18db14c18"
+width = 1280
+height = 1707
+note = "Young plant before it has a trunk: a ground rosette of stiff silvery leaves, upright in the middle and lying on the sand outside, leaflets in a V."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Date_palm_leaf.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Date_palm_leaf.jpg/1280px-Date_palm_leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Ahmed1251985"
+sha256 = "c57589c9409e35645f43f9d50a942722d91d866d402e0bf0e4fc53b71f41472a"
+width = 1280
+height = 720
+note = "One arching leaf: long narrow stiff pointed leaflets set obliquely in irregular groups along a yellowish midrib, grey-green."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Phoenix_dactylifera100_4209.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Phoenix_dactylifera100_4209.JPG/1280px-Phoenix_dactylifera100_4209.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Mmcknight4"
+sha256 = "32180a181d6ce839fc0b7c2ec39b187256807760b7f06d41b062394209036011"
+width = 1280
+height = 960
+note = "Looking up the trunk: dozens of stiff leaves radiate like spokes, each with a long bare stalk carrying short spine-like leaflets near its base, fruit bunches between them (the green fern on the trunk is another plant)."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Date_palm_bark.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Date_palm_bark.jpg/1280px-Date_palm_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Ahmed1251985"
+sha256 = "1304b167f94dd17476387fc07b23bb4f0e3c706553fe5c4ee7e7bd047e1209f7"
+width = 1280
+height = 720
+note = "Upper trunk close up: cut leaf bases with pale fibrous cut faces wrapped in a thick net of brown fibre."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Phoenix_dactylifera_Daktylowiec_w%C5%82a%C5%9Bciwy_2023-02-24_08.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Phoenix_dactylifera_Daktylowiec_w%C5%82a%C5%9Bciwy_2023-02-24_08.jpg/1280px-Phoenix_dactylifera_Daktylowiec_w%C5%82a%C5%9Bciwy_2023-02-24_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "fb17ef5be5af64362b8aec48d56b6a778b58ae9f1aaa827f4714e58586a40ca2"
+width = 1280
+height = 1706
+note = "Female palm: heavy orange bunches on bright stalks hang just under the crown, above cut grey leaf stubs and matted fibre on the trunk."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Arecales_-_Phoenix_dactylifera_-_10.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Arecales_-_Phoenix_dactylifera_-_10.jpg/1280px-Arecales_-_Phoenix_dactylifera_-_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Emőke Dénes"
+sha256 = "66eabe98abd1aaf0be91a1f10eff539eeb64283082c006de8a124aba0f7f3dfb"
+width = 1280
+height = 720
+note = "Ripening bunch on a thick curved yellow stalk: oblong dates yellow to dark brown; spine leaflets line the leafstalk behind."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 25.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/3/4/3414"
+quote = "It is a palm that reaches up to 15 - 25 m (rarely 30 m) tall [Also https://www.fao.org/4/y4360e/y4360e05.htm: \"its height could reach 20 metres\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.32
+max = 0.6
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/3/4/3414"
+quote = "The trunk is 40 - 60 cm in diameter, often with a much broader base. [Also https://www.fao.org/4/y4360e/y4360e05.htm: \"Its average circumference is about 1 to 1.10 m.\"] [Note: min 0.32 m is FAO's 1 m circumference divided by pi]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 3.0
+max = 6.0
+source = "https://www.fao.org/4/y4360e/y4360e05.htm"
+quote = "leaves of a date palm are 3 to 6 m long (4 m average) and have a normal life of 3 to 7 years. [Also https://www.nparks.gov.sg/florafaunaweb/flora/3/4/3414: \"up to 3 - 5 m long\"] [Also https://apps.worldagroforestry.org/treedb2/AFTPDFS/Phoenix_dactylifera.PDF: \"Leaves enormous, up to 7 m long\"]"
+
+[[trait]]
+name = "green_fronds_per_crown"
+unit = "count"
+min = 100
+max = 125
+source = "https://www.fao.org/4/y4360e/y4360e05.htm"
+quote = "An adult date palm has approximately 100 to 125 green leaves with an annual formation of 10 to 26 new leaves."
+
+[[trait]]
+name = "leaflets_per_frond"
+unit = "count"
+min = 120
+max = 240
+source = "https://www.fao.org/4/y4360e/y4360e05.htm"
+quote = "Leaflets or pinnae are between 120 to 240 per frond, entirely lanceolate, folded longitudinally and oblically attached to the petiole."
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/3/4/3414"
+quote = "The leaflet can be 20 - 40 cm long and closely spaced along the rachis. [Also https://www.fao.org/4/y4360e/y4360e05.htm: \"Their length ranges from 15 to over 100 cm and in width from 1 to 6.3 cm.\"]"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.01
+max = 0.063
+source = "https://www.fao.org/4/y4360e/y4360e05.htm"
+quote = "Their length ranges from 15 to over 100 cm and in width from 1 to 6.3 cm."
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.03
+max = 0.24
+source = "https://www.fao.org/4/y4360e/y4360e05.htm"
+quote = "Spines, also called thorns, vary from a few cm to 24 cm in length and from a few mm to 1 cm in thickness. [Note: 'a few cm' taken as 3 cm]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/3/4/3414"
+quote = "The fruit is highly variable in shape and size, measuring 4-7 cm long × 2-3 cm wide"

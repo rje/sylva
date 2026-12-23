@@ -50,7 +50,7 @@ pub struct SylvaExtension {
     #[texture(101)]
     #[sampler(102)]
     pub through_texture: Option<Handle<Image>>,
-    /// Open sky around each twig, found by its [`MeshTag`].
+    /// Open sky around each twig and its own shade of colour, found by its [`MeshTag`].
     #[storage(103, read_only)]
     pub twig_sky: Handle<ShaderBuffer>,
 }
@@ -144,7 +144,7 @@ impl GltfExtensionHandler for Handler {
         }
         self.unread = file.nodes().any(|n| n.extension_value(INSTANCING).is_some());
         if !self.unread {
-            context.add_labeled_asset(TWIG_SKY, ShaderBuffer::from(vec![OPEN]));
+            context.add_labeled_asset(TWIG_SKY, ShaderBuffer::from(vec![OPEN, Vec4::ONE]));
         }
         self.levels = file.nodes().filter_map(|n| Some((n.index(), levels(file, &n, self.fov_y)?))).collect();
     }
@@ -200,7 +200,7 @@ impl GltfExtensionHandler for Handler {
         _: &mut Option<Mesh>,
     ) -> impl ConditionalSendFuture<Output = ()> {
         if std::mem::take(&mut self.unread) {
-            let mut sky = vec![OPEN];
+            let mut sky = vec![OPEN, Vec4::ONE];
             for node in file.nodes() {
                 let Some(extension) = node.extension_value(INSTANCING) else { continue };
                 match twigs(file, buffers, &extension["attributes"], &mut sky) {
@@ -329,7 +329,7 @@ fn part(mesh: &gltf::Mesh, primitive: &gltf::Primitive) -> Part {
     }
 }
 
-/// Places the twigs of a node and adds the sky they see to the table.
+/// Places the twigs of a node and adds the sky they see and their colour to the table.
 fn twigs(
     file: &gltf::Gltf,
     buffers: &[Vec<u8>],
@@ -340,16 +340,14 @@ fn twigs(
     let turns: Vec<[f32; 4]> = read(file, buffers, &attributes["ROTATION"])?;
     let sizes: Vec<[f32; 3]> = read(file, buffers, &attributes["SCALE"])?;
     let seen: Option<Vec<[f32; 4]>> = read(file, buffers, &attributes["_SKY"]);
+    let tints: Option<Vec<[f32; 4]>> = read(file, buffers, &attributes["_TINT"]);
     let twig = |(i, ((place, turn), size)): (usize, ((&[f32; 3], &[f32; 4]), &[f32; 3]))| {
         let rotation = Quat::from_array(*turn).normalize();
-        let tag = match seen.as_ref().and_then(|s| s.get(i)) {
-            Some(&[x, y, z, w]) => {
-                // Turned with the twig, so that it stays right when the whole plant is turned.
-                sky.push((rotation.inverse() * Vec3::new(x, y, z)).extend(w));
-                sky.len() - 1
-            }
-            None => 0,
-        };
+        let tag = sky.len() / 2;
+        // Turned with the twig, so that it stays right when the whole plant is turned.
+        let open = |&[x, y, z, w]: &[f32; 4]| (rotation.inverse() * Vec3::new(x, y, z)).extend(w);
+        sky.push(seen.as_ref().and_then(|s| s.get(i)).map_or(OPEN, open));
+        sky.push(tints.as_ref().and_then(|t| t.get(i)).map_or(Vec4::ONE, |t| Vec4::from_array(*t)));
         let place = Transform { translation: (*place).into(), rotation, scale: (*size).into() };
         (place, tag as u32)
     };

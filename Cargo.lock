@@ -2333,6 +2333,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7da8b5736845d9f2fcb837ea5d9e2628564b3b043a70948a3f0b778838c5fb4f"
 
 [[package]]
+name = "structured-zstd"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f781d7a4b17e058535872a45177501004415aa83dc28bcef77200ca3add993da"
+
+[[package]]
 name = "strum"
 version = "0.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2366,6 +2372,7 @@ dependencies = [
  "sylva-core",
  "sylva-gltf",
  "sylva-growth",
+ "sylva-ktx",
  "sylva-mesh",
  "sylva-render",
  "sylva-species",
@@ -2399,6 +2406,17 @@ name = "sylva-growth"
 version = "0.1.0"
 dependencies = [
  "glam",
+ "sylva-core",
+]
+
+[[package]]
+name = "sylva-ktx"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "rayon",
+ "serde",
+ "structured-zstd",
  "sylva-core",
 ]
 
@@ -2472,7 +2490,12 @@ dependencies = [
  "serde",
  "serde_json",
  "sylva-core",
+ "sylva-gltf",
+ "sylva-growth",
+ "sylva-mesh",
+ "sylva-species",
  "thiserror 2.0.21",
+ "toml",
 ]
 
 [[package]]

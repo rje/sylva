@@ -1,0 +1,164 @@
+species = "Pteridium aquilinum"
+genus = "Pteridium"
+name = "Bracken"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Open woods, heaths, moors and disturbed acid soils in sun or light shade, forming large colonies from deep rhizomes."
+spacing_m = [0.2, 0.8]
+
+[look]
+habit = "Not a clump: single fronds spring one by one from a creeping underground rhizome, giving an open colony, about knee to chest high, of erect stalks each holding a broad triangular blade bent back nearly flat, so the colony forms a layered horizontal canopy. In shade blades are flatter and thinner; in the open shorter and tighter."
+branching = "Frond branching only: a bare erect stipe, then the rachis with pinnae in opposite-to-near-opposite pairs; the lowest pair is often so large the frond looks three-parted."
+bark = "none"
+leaves = "Blade broadly triangular, 2 to 3 times pinnate, leathery to herbaceous, dull mid to dark green, hairy beneath. Ultimate pinnules small, narrow, blunt-pointed, slightly sickle-shaped, smooth-edged with the margin rolled under. Stipe stout, grooved, rigid, green turning straw-brown, dark and hairy at the very base."
+flowers_fruit = "No flowers. Brown spores July to September in a continuous line under the rolled leaflet edges."
+seasons = "March to May: hairy crooked croziers like an eagle's claw push up and unroll from the base of the blade to the tip. June to August: full green. September to October: yellow to rusty brown. Winter: frost-killed rusty-brown fronds stay, collapsing into a mat."
+recognise = ["Triangular blade held nearly horizontal on a bare erect stalk", "Fronds rising singly in a colony, not in a rosette", "Large lowest pinnae making a three-part outline", "Rusty-brown dead fronds in autumn and winter"]
+confused_with = "Lady fern or male fern: these grow as shuttlecock clumps from one crown with lance-shaped fronds tapering at the base."
+
+[build]
+closest = "bracken_fern"
+parts = ["stem", "frond", "leaflet"]
+hard = "Needs scattered single fronds over a patch, a long bare stipe and a flat bent-back triangular blade with 2 to 3 levels of division. A radial fern rosette will look wrong. The recipe's height 1.15 m is inside the sourced frond length range 0.3-1.8 m (no sourced height); its 0.035 m stem radius (0.07 m diameter) is far above the sourced stipe 3-7 mm diameter; its leaf 0.22 x 0.045 m is far above the pinnule 6-25 x 3-5 mm. No sourced frond density per square metre."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_(subsp._aquilinum)_sl48.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Pteridium_aquilinum_%28subsp._aquilinum%29_sl48.jpg/1280px-Pteridium_aquilinum_%28subsp._aquilinum%29_sl48.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Stefan.lefnaer"
+sha256 = "dfaa34d7d80adc05a62e14b5e25867085e8246dc93aa2bf16b8f34c35ce087fd"
+width = 1280
+height = 960
+note = "A dense summer colony: broad triangular blades on long bare stalks, held at a slant and overlapping into one layered canopy."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Lothar_Path_-_Black_Forest_National_Park_-_Pteridium_aquilinum_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Lothar_Path_-_Black_Forest_National_Park_-_Pteridium_aquilinum_01.jpg/1280px-Lothar_Path_-_Black_Forest_National_Park_-_Pteridium_aquilinum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "H. Zell"
+sha256 = "9d107e5d4c5e4e051afed774c32b79ecab5eb6ee8a05326706243d16d8c9c9e3"
+width = 1280
+height = 853
+note = "Bracken filling a slope round a dead stump: single fronds on thin erect stalks, about chest high at the back, no rosettes."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_california_kz01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Pteridium_aquilinum_california_kz01.jpg/1280px-Pteridium_aquilinum_california_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "dec88143835f43b78bcdb63a86381dc336c78b6b808a9359e372cb3385438c58"
+width = 1280
+height = 1792
+note = "One young frond from above: near-opposite pairs of pinnae on a pale rachis, the lowest largest, shrinking to a pointed tip, outline triangular."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_(northern_bracken_fern)_2024-06-25.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Pteridium_aquilinum_%28northern_bracken_fern%29_2024-06-25.jpg/1280px-Pteridium_aquilinum_%28northern_bracken_fern%29_2024-06-25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Suntooooth"
+sha256 = "a9f624d3f3ed4418e69220a1daab9c76021188f761a411b7ab8e13c2cc9cab76"
+width = 1280
+height = 1709
+note = "Upper part of a frond: long narrow pinnae hanging from the rachis, each cut into blunt oblong pinnules that shorten to a toothed point."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_kz14.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Pteridium_aquilinum_kz14.jpg/1280px-Pteridium_aquilinum_kz14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "b414aebae316edc7062b8bacecff88e978b2d81443d0b131449f8d972cc0bee9"
+width = 1280
+height = 960
+note = "Underside: blunt oblong smooth-edged segments attached by their full base, rolled margins, a fine pale down and a green hairy midrib."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_kz07.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Pteridium_aquilinum_kz07.jpg/1280px-Pteridium_aquilinum_kz07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "93bb32a3244fb8af4b85ac17e6536836755ac7e6a4ac28a82d19eda8b629f923"
+width = 1280
+height = 1921
+note = "Spring: a hairy green stalk forking into tightly coiled, brown-tipped young pinnae like small fists."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Pteridium_aquilinum_kz11.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Pteridium_aquilinum_kz11.jpg/1280px-Pteridium_aquilinum_kz11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "659a11843dad2ac58605923e15b39d5c3d443f9a5c86db02607ecb775d180242"
+width = 1280
+height = 960
+note = "Late autumn: the whole colony dry tan to rusty brown, fronds still standing with segments curled."
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.3
+max = 1.8
+source = "https://www.delta-intkey.com/britfe/www/pteraqui.htm"
+quote = "Leaves distributed along the rhizomes; to 30–180(–500) cm long [Also https://extension.usu.edu/rangeplants/forbs-herbaceous/western-brackenfern: \"from 1 to 10 feet (3-30 dm) long including a stipe\"] [Also https://mdc.mo.gov/discover-nature/field-guide/bracken: \"Leaf length: 14 to 60 inches\" and \"colonies of the plants are a little over knee-high\"] [Note: stalk included; the bracketed 500 cm is the extreme]"
+
+[[trait]]
+name = "stipe_length"
+unit = "m"
+min = 0.25
+max = 0.6
+source = "https://apps.lucidcentral.org/ferns/text/entities/pteridium_aquilinum.htm"
+quote = "stipe 25–60 cm long, 3–6 mm diam., woody"
+
+[[trait]]
+name = "stipe_diameter"
+unit = "m"
+min = 0.003
+max = 0.007
+source = "https://apps.lucidcentral.org/ferns/text/entities/pteridium_aquilinum.htm"
+quote = "stipe 25–60 cm long, 3–6 mm diam., woody [Also https://www.delta-intkey.com/britfe/www/pteraqui.htm: \"up to 2 m long and more than 7 mm in diameter\"]"
+
+[[trait]]
+name = "blade_length"
+unit = "m"
+min = 0.4
+max = 1.0
+source = "https://apps.lucidcentral.org/ferns/text/entities/pteridium_aquilinum.htm"
+quote = "Lamina broadly ovate or triangular to broader than long, 40–c. 100 cm long, 30–90 cm wide"
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://apps.lucidcentral.org/ferns/text/entities/pteridium_aquilinum.htm"
+quote = "40–c. 100 cm long, 30–90 cm wide"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.18
+max = 0.6
+source = "https://apps.lucidcentral.org/ferns/text/entities/pteridium_aquilinum.htm"
+quote = "Longest primary pinnae 18–60 cm long, 8–45 cm wide."
+
+[[trait]]
+name = "pinnule_length"
+unit = "m"
+min = 0.006
+max = 0.025
+source = "https://apps.lucidcentral.org/ferns/text/entities/pteridium_aquilinum.htm"
+quote = "longest 6–25 mm long, 3–5 mm wide; ultimate pinnules linear, slightly sickle-shaped"
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 5
+max = 15
+source = "https://www.delta-intkey.com/britfe/www/pteraqui.htm"
+quote = "Pinnae (2–)5–15(–20) on each side of the leaf"

@@ -3,12 +3,14 @@
     import sylva_import
     objects = sylva_import.load("/path/to/english_oak/english_oak.gltf")
 
-Blender's own importer reads everything but the light that passes through leaves (KHR_materials_diffuse_transmission).
-This adds it, after which the plant needs no manual step.
+Blender's own importer reads everything but the light that passes through leaves (KHR_materials_diffuse_transmission) and the
+shade of colour that each placed twig has of its own (_TINT). This adds both, after which the plant needs no manual step.
 """
 
+import array
 import json
 import os
+import re
 
 import bpy
 
@@ -21,12 +23,51 @@ def load(path):
     with open(path) as f:
         doc = json.load(f)
     folder = os.path.dirname(os.path.abspath(path))
+    new = [o for o in bpy.data.objects if o not in before]
+    tinted = _twig_colors(new, doc, folder)
     for mat in set(bpy.data.materials) - known:
+        if tinted:
+            _own_color(mat)
         source = next((m for m in doc["materials"] if m["name"] == mat.name.split(".")[0]), None)
         ext = (source or {}).get("extensions", {}).get("KHR_materials_diffuse_transmission")
         if ext:
             _light_through(mat, doc, ext, source["extras"]["sylva_leaf_through"], folder)
-    return [o for o in bpy.data.objects if o not in before]
+    return new
+
+
+def _twig_colors(objects, doc, folder):
+    """Gives each placed twig its colour. Returns whether there are any."""
+    tints = {}
+    for i, node in enumerate(doc["nodes"]):
+        at = node.get("extensions", {}).get("EXT_mesh_gpu_instancing", {}).get("attributes", {}).get("_TINT")
+        if at is not None:
+            accessor = doc["accessors"][at]
+            view = doc["bufferViews"][accessor["bufferView"]]
+            tints[i] = array.array("f")
+            with open(os.path.join(folder, doc["buffers"][view["buffer"]]["uri"]), "rb") as f:
+                f.seek(view.get("byteOffset", 0) + accessor.get("byteOffset", 0))
+                tints[i].fromfile(f, 4 * accessor["count"])
+    for o in objects:
+        # The importer's name for the k-th part placed by node i.
+        named = re.fullmatch(r"Node_(\d+)\.(\d+)", o.name)
+        if named and int(named[1]) in tints:
+            k = 4 * int(named[2])
+            o.color = tints[int(named[1])][k : k + 4]
+    return bool(tints)
+
+
+def _own_color(mat):
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    color = next(n for n in nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"]
+    own, mix = nodes.new("ShaderNodeObjectInfo"), nodes.new("ShaderNodeMix")
+    mix.data_type, mix.blend_type = "RGBA", "MULTIPLY"
+    mix.inputs[0].default_value = 1.0
+    if color.is_linked:
+        links.new(color.links[0].from_socket, mix.inputs[6])
+    else:
+        mix.inputs[6].default_value = color.default_value
+    links.new(own.outputs["Color"], mix.inputs[7])
+    links.new(mix.outputs[2], color)
 
 
 def _light_through(mat, doc, ext, extra, folder):

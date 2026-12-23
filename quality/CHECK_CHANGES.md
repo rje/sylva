@@ -158,3 +158,10 @@ the ratios for sun, sky and surface colour separately, to tell a light error fro
 
 ## Sources of species definitions (new, not a gate)
 - `tools/species/audit.py` looks for each quoted measurement on the page it names; `tools/species/photos.py` compares each photo's license and species name with its site.
+
+## Gates 1, 3 and 13: glTF files are checked
+- **Gate 13, new, first part only:** the Khronos validator (2.0.0-dev.3.10, hash in `inputs.toml`) runs on both glTF files of every species that is due. Any error or warning
+  fails. It does not know `MSFT_lod`, `EXT_mesh_gpu_instancing` and `KHR_materials_diffuse_transmission`, so our own code checks levels, screen sizes, instance attributes, rotations
+  and leaf light textures. Other notes are printed and do not fail. The engine parts are missing, so the gate never says PASS: NOT DUE until M3, MISSING from then on.
+- **Gate 3, stricter:** builds with `--gltf`. No glTF file had been compared between processes before. Same processes and threads.
+- **Gate 1, stricter:** 15 faults planted in glTF exports of fern, saguaro and fly agaric. Without node or the validator's archive the gate says MISSING.

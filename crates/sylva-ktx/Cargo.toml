@@ -1,0 +1,13 @@
+[package]
+name = "sylva-ktx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sylva-core.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+rayon.workspace = true
+# Pure Rust, all levels of the C library. Pinned: another version may write other bytes.
+structured-zstd = { version = "=0.5.0", default-features = false, features = ["std", "kernel-scalar"] }

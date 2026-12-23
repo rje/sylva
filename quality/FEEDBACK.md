@@ -38,3 +38,12 @@ What lost, for step 8 or when the user asks:
 Each definition in `quality/species/` lists its recipe's mismatches under `build.hard` ("Recipe ..."). The large ones: moss leaves ten times too long and wide; echeveria leaf twice too long, over three
 times too wide, rosette 0.56 m across instead of 0.10 to 0.15; lavender leaf twice too long, about three times too wide; sagebrush leaf 0.09 m instead of 0.005 to 0.05; wisteria leaflet 0.13 m
 instead of 0.03 to 0.10; box hedge 2.3 m wide instead of up to 0.6; too short: agave, rhododendron, pampas grass.
+
+## Found while writing the delivery contract, 23 December 2026
+- **Seasons, before more species:** the impostor map called `summer` holds whatever season was built, so `--season autumn` makes no summer picture and USD colours the leaves twice. USD and the impostor
+  recolour by different rules, so colours would jump at the switch.
+- The colour of light through leaves is only in glTF's extras; USD uses another. `UsdPreviewSurface` ignores the tint.
+- `orm_channels` says blue is metallic; in the packed KTX2 surfaces blue is transmission, as their own `channels` say.
+- Files of an earlier build stay in a reused folder. The manifest names the glTF files only if this build wrote them.
+- `lod_triangles.Impostor` is 6 (three crossed quads in USD), `cost_traditional` counts the 2 of one quad that turns to the camera.
+- Opaque skins of simplified plants count as masked triangles in `cost_traditional`.

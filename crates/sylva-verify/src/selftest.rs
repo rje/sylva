@@ -6,7 +6,7 @@
 
 use crate::geometry::{GeometryLimits, GeometryReport, check};
 use crate::traits::{self, Trait, TraitLimits};
-use crate::{Limits, LodGate, Status, generate, lods, repeat};
+use crate::{Limits, LodGate, Status, generate, gltf, lods, repeat};
 use anyhow::{Context, Result};
 use glam::{Quat, Vec3};
 use sylva_core::{GeneratedAsset, MeshData};
@@ -271,6 +271,11 @@ fn damage_samples(lim: &TraitLimits) -> Vec<(bool, String)> {
 }
 
 pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
+    judge(limits, true)
+}
+
+/// `exports`: also break glTF files. A test cannot, since only the `sylva` program can write them.
+fn judge(limits: &Limits, exports: bool) -> Result<(Status, String, Vec<String>)> {
     let lim = limits.geometry.measures();
     let (mut right, mut total, mut details) = (0, 0, Vec::new());
     let mut tally = |ok: bool, what: String| {
@@ -334,8 +339,23 @@ pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
         tally(repeat::differences(&files, &changed).len() == 1, format!("{id}: a changed byte was missed"));
         tally(repeat::differences(&files, &Default::default()).len() == 1, format!("{id}: a missing file was missed"));
     }
+    let mut lacking = String::new();
+    if exports {
+        match gltf::Tool::open("quality".as_ref(), "target/inputs".as_ref()) {
+            Ok(tool) => {
+                // Three are enough here: every case needs its own copy on disk.
+                for id in &SPECIES[1..] {
+                    for (ok, what) in gltf::planted(&tool, id)? {
+                        tally(ok, format!("{id}: glTF, {what}"));
+                    }
+                }
+            }
+            Err(why) => lacking = format!("; faults in glTF files not planted: {why}"),
+        }
+    }
     // The checks that exist are proven here; gates without a check still fail on their own line.
-    Ok((Status::of(right == total), format!("{right} of {total} planted cases judged correctly"), details))
+    let status = if right == total && !lacking.is_empty() { Status::Missing } else { Status::of(right == total) };
+    Ok((status, format!("{right} of {total} planted cases judged correctly{lacking}"), details))
 }
 
 #[cfg(test)]
@@ -343,7 +363,7 @@ mod tests {
     #[test]
     fn checks_catch_planted_defects() {
         let limits = crate::Limits::load(concat!(env!("CARGO_MANIFEST_DIR"), "/../../quality/gates.toml").as_ref()).unwrap();
-        let (status, measured, details) = super::run(&limits).unwrap();
+        let (status, measured, details) = super::judge(&limits, false).unwrap();
         assert_eq!(status, crate::Status::Pass, "{measured}\n{}", details.join("\n"));
     }
 }

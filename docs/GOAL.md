@@ -35,8 +35,8 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - LOD and impostor baking takes about 9 s for a spruce on a busy machine.
 - Outside `sylva-species`, roughly 60 source lines compare against species names, mostly in `sylva-render/src/lib.rs` and `collar_sdf.rs`, and over 20 more in `families.rs` branch on `variant`. New species therefore need Rust changes.
 - `families.rs` is 4,239 lines of per-plant code. There are 11 leaf shapes and 11 bark styles, all hard-coded. The `weber_penn` solver only runs another solver.
-- There is no glTF export, collision, or compressed textures.
-- The manifest still says `schema_version` 1.0 even though texture orientation, tint and fields have changed.
+- glTF, collision capsules and compressed textures (`--ktx2`) are written since manifest 2.1; see `docs/05-delivery-contract.md`.
+- The manifest is at `schema_version` 2.1; `docs/05-delivery-contract.md` describes it.
 - Wind data is exported, but nobody has checked it in motion.
 - Some claims are still fixed text rather than measurements: the gallery's "0% ALPHA-MASKED TRIANGLES" badge and `nanite_alpha_masked_triangles: 0` in the manifest.
 - A 4K oak export takes over 100 MB on disk.

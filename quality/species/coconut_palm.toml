@@ -1,0 +1,199 @@
+species = "Cocos nucifera"
+genus = "Cocos"
+name = "Coconut palm"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Sandy tropical shores and lowlands in full sun, wild-looking on beaches and widely planted in groves and gardens."
+spacing_m = [7.0, 10.0]
+
+[look]
+habit = "One slender unbranched trunk, rarely straight: it leans out of vertical, often toward open water, and curves back upward, swollen at the very base. On top a single broad open crown of very long feather leaves: the youngest stand nearly upright, middle ones arch out level with drooping ends, the oldest hang below. No side shoots. Young palms are a ground-level fountain of leaves with no visible trunk; with age the bare ringed trunk lengthens and the crown stays about the same size. In groves the trunks stand straighter and crowns barely touch."
+branching = "None. All growth is from one bud at the tip. Leaves leave the crown in a spiral, one after another, so their angles to vertical range from about 0 (unopened spear) through 90 to well below horizontal. Each leaf is a single stiff-based midrib that bends more toward its tip under its own weight."
+bark = "No true bark. Smoothish light grey-brown trunk with close horizontal ring-shaped leaf scars and slight vertical cracks. Under the crown, a sheet of coarse brown woven fibre wraps the leaf bases."
+leaves = "Pinnate (feather) leaf: a yellowish, slightly concave leafstalk about a quarter of the leaf, then 80 to 100 pairs of very narrow, leathery, long-pointed, parallel-veined leaflets set regularly in one flat plane along both sides of the midrib, shorter toward the tip, their ends drooping. Shiny yellow-green above, dull lighter green beneath. Dead leaves turn tan-brown and hang against the trunk before falling cleanly."
+flowers_fruit = "Branched cream to pale yellow flower clusters about 1 to 1.5 m long emerge from a pointed woody sheath among the leaf bases, at any time of year. Coconuts hang in tight bunches at the base of the crown, among and below the leaf bases: large egg-shaped, bluntly three-angled fruits with a smooth skin, green or yellow turning brown."
+seasons = "Evergreen, flowering and fruiting all year; bunches of different ripeness and a few brown dead leaves are present at once."
+recognise = ["A slender, curved or leaning ringed grey trunk, swollen at the base", "A crown of very long feather leaves with many narrow leaflets in one flat plane, drooping at the ends", "Bunches of large green, yellow or brown coconuts tucked under the leaf bases", "Brown fibrous sheaths at the top of the trunk"]
+confused_with = "Royal and queen palms: a royal palm has a smooth green crownshaft and a straight grey column, a queen palm small orange fruits and leaflets sticking out in several planes. Date palm has stiff grey-green V-folded leaflets, spines at the leaf base and a thicker straight trunk."
+
+[build]
+closest = "coconut_palm"
+parts = ["trunk", "frond", "leaflet", "flower", "fruit"]
+hard = "The crown is only a few dozen huge leaves, so each needs a true midrib with two rows of long separate hanging leaflets, not a cluster of small leaf cards. The recipe's leaflet-like leaf_length 0.65 m is inside the sourced 0.5-1.1 m; its height 11.5 m is inside 9-24 m; its trunk_radius 0.26 m (0.52 m diameter) is above the sourced 0.2-0.4 m trunk and only matches the swollen base (0.4-0.5 m). Recipe crown_radius 4.6 m (9.2 m across) is above the NParks maximum crown width of 6 m, though 3.7-6 m leaves allow more. Coconut bunches and the fibre mat at the crown base are separate parts. No source gave the number of green leaves in a crown; judge it from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Cocos_nucifera_(coconut_palm_tree)_(Sanibel_Island,_Florida,_USA)_1_(23632928554).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Cocos_nucifera_%28coconut_palm_tree%29_%28Sanibel_Island%2C_Florida%2C_USA%29_1_%2823632928554%29.jpg/1280px-Cocos_nucifera_%28coconut_palm_tree%29_%28Sanibel_Island%2C_Florida%2C_USA%29_1_%2823632928554%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 2.0"
+author = "James St. John"
+sha256 = "28ceb12ad7371e77087f2108c12466776318d2cd33ab5ffde65ea89092a8551f"
+width = 1280
+height = 960
+note = "Grown palm: straight-to-slightly-curved ringed trunk, round open crown of long arching feather leaves with leaflets hanging from the midrib, young leaves upright at the centre and old browning ones hanging below the fruit."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Koh_Samui_Lipa_Noi2.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/8/80/Koh_Samui_Lipa_Noi2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "Manfred Werner"
+sha256 = "949fbe6d2acde0cef81092791d99b2a3e69cb2dc56703ed691f8983ba40042cc"
+width = 1024
+height = 768
+note = "Beach palm in silhouette next to people: the trunk leans strongly, curves back up and is swollen at the base; the crown is small compared with the trunk length."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Starr-091026-8587-Cocos_nucifera-trunk-Waihee-Maui_(24360061003).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Starr-091026-8587-Cocos_nucifera-trunk-Waihee-Maui_%2824360061003%29.jpg/1280px-Starr-091026-8587-Cocos_nucifera-trunk-Waihee-Maui_%2824360061003%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0 us"
+author = "Forest and Kim Starr"
+sha256 = "02943c893ff3e576c0ddc5358cf62e19df8b941a947cfd748b67de4daaccef13"
+width = 1280
+height = 960
+note = "Trunk close up: smooth pale grey surface between two horizontal leaf-scar rings, split by narrow vertical cracks."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Starr-150327-0377-Cocos_nucifera-trunk_with_lichens-Old_Cannon_School_Sand_Island-Midway_Atoll_(25268039285).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Starr-150327-0377-Cocos_nucifera-trunk_with_lichens-Old_Cannon_School_Sand_Island-Midway_Atoll_%2825268039285%29.jpg/1280px-Starr-150327-0377-Cocos_nucifera-trunk_with_lichens-Old_Cannon_School_Sand_Island-Midway_Atoll_%2825268039285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0 us"
+author = "Forest and Kim Starr"
+sha256 = "5156e69f1888ff39ba701d84f1774cc398f703a700c1efad031dd079bea5d520"
+width = 1280
+height = 960
+note = "Old weathered trunk: dark, finely checked surface with long cracks and large pale green-grey lichen patches."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:A_palm_tree_captured_from_bottom.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/A_palm_tree_captured_from_bottom.jpg/1280px-A_palm_tree_captured_from_bottom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "iMahesh"
+sha256 = "05d5383d45dacca085ad2d1c5c23bafd0a01ee04d24406d19ae4300d991ad3c7"
+width = 1280
+height = 853
+note = "From below: leaves radiate evenly all round, each on a stout pale stalk bare for its first part, leaflets in two flat rows, older leaves orange-brown at the tips, green fruit bunches at the centre."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Cocos_nucifera_crown.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Cocos_nucifera_crown.jpg/1280px-Cocos_nucifera_crown.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Sanfy"
+sha256 = "55eafff1c2ccd1cbc67036a6de03c64e016bcacc3a1e02a0b49fa69b22ce8ecf"
+width = 1280
+height = 853
+note = "Crown base: bunches of brown three-angled coconuts sit between the thick green leafstalks, with dark fibrous sheaths and bare flower stalks; the trunk below is closely ringed."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Starr_081230-0504_Cocos_nucifera.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Starr_081230-0504_Cocos_nucifera.jpg/1280px-Starr_081230-0504_Cocos_nucifera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0"
+author = "Forest & Kim Starr"
+sha256 = "f699b0637b0025750415281890b6891e09b97c015b8b93def14c2a6c07525273"
+width = 1280
+height = 1707
+note = "Leaf ends in silhouette: very narrow leaflets, spaced apart and curving from a slender midrib, with fine split tips."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Starr-130110-1400-Cocos_nucifera-leaves_with_Omiodes_blackburni_native_palm_moth-Waihee_Beach_Park-Maui_(25204396285).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Starr-130110-1400-Cocos_nucifera-leaves_with_Omiodes_blackburni_native_palm_moth-Waihee_Beach_Park-Maui_%2825204396285%29.jpg/1280px-Starr-130110-1400-Cocos_nucifera-leaves_with_Omiodes_blackburni_native_palm_moth-Waihee_Beach_Park-Maui_%2825204396285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0 us"
+author = "Forest and Kim Starr"
+sha256 = "e814db9cdbba33cf2d77fefb7aa568869757ec9e5445833002ce93324a79a13c"
+width = 1280
+height = 960
+note = "One living leaf close up: yellow midrib, stiff-based narrow leaflets set regularly and drooping in parallel. The grey patches and holes are insect damage, not the plant's pattern."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 24.0
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "Medium-sized palm, usually 30–60 ft (9–18 m) high, sometimes taller and rarely almost 100 ft (30 m). [Also https://apps.worldagroforestry.org/treedb/AFTPDFS/Cocos_nucifera.PDF: \"Tall selections may attain a height of 24-30 m; dwarf selections also exist.\"] [Note: max 24 m is the lower end of the tall selections]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "Trunk 16–20 inches (0.4–0.5 m) in diameter at enlarged base and 8–12 inches (0.2–0.3 m) above [Also https://apps.worldagroforestry.org/treedb/AFTPDFS/Cocos_nucifera.PDF: \"with a mean diameter of 30-40 cm at breast height\"] [Note: the range is above the swollen base]"
+
+[[trait]]
+name = "trunk_base_diameter"
+unit = "m"
+min = 0.4
+max = 0.5
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "Trunk 16–20 inches (0.4–0.5 m) in diameter at enlarged base"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 3.7
+max = 6.0
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "Leaves many, alternate, 12–20 ft (3.7–6 m) long [Also https://apps.worldagroforestry.org/treedb/AFTPDFS/Cocos_nucifera.PDF: \"Leaves pinnate, feather shaped, 4-7m long\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.9
+max = 1.5
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "Leafstalk stout, 3–5 ft (0.9–1.5 m) long, yellowish and slightly concave."
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.9
+max = 1.5
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "Blade 9–15 ft (2.7–4.6 m) long and 3–5 ft (0.9–1.5 m) wide"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 80
+max = 100
+source = "https://nparks.gov.sg/florafaunaweb/flora/5/6/5618"
+quote = "bearing 80 to 100 pairs of leaflets that taper to a split tip"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.5
+max = 1.1
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "Segments or leaflets very narrow (linear), 2–3½ ft (0.5–1.1 m) long and 2 inches (5 cm) wide, shorter toward apex [Also https://nparks.gov.sg/florafaunaweb/flora/5/6/5618: \"1.5 to 5 cm wide, 50 to 150 cm long\"]"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.015
+max = 0.05
+source = "https://nparks.gov.sg/florafaunaweb/flora/5/6/5618"
+quote = "leaflets simple, lanceolate, 1.5 to 5 cm wide, 50 to 150 cm long."
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.9
+max = 1.6
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "Flower clusters (panicles) 3–4 ft (0.9–1.2 m) long at leaf bases [Also https://nparks.gov.sg/florafaunaweb/flora/5/6/5618: \"Inflorescences spreading, 1.2 to 1.6 m long\"]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://www.ctahr.hawaii.edu/gsp/doc/Forestry/Little_Skolmen_CFT/CFT_Cocos_nucifera.pdf"
+quote = "The fruit has an egg-shaped or elliptical light brown fibrous husk 8–12 inches (20–30 cm) long, bluntly three-angled"

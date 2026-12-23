@@ -219,6 +219,8 @@ pub(crate) fn bake_impostor(
         half_extent_m: b.radius,
         cell_pad_fraction: 0.0,
         alpha_cutoff: CARD_ALPHA_CUTOFF,
+        sun_range: SUN_RANGE,
+        max_level: sylva_core::IMPOSTOR_LEVEL_MAX,
         depth_shadow: gain.2,
         depth_shadow_winter: winter.as_ref().map_or(gain.2, |w| w.1),
         crown: c,
@@ -246,7 +248,7 @@ pub(crate) fn bake_impostor(
 
 /// The sun map stores -2..2: a stem under a cap is lit by a low sun and dark under one only a little higher, which takes a
 /// steep slope.
-const SUN_RANGE: f32 = 2.0;
+use sylva_core::SUN_RANGE;
 
 /// Share of the sun that reaches a texel: `w + xyz · direction to the sun`, clamped to 0..1.
 fn reach(s: Vec4, sun: Vec3) -> f32 {

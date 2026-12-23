@@ -19,7 +19,8 @@ import bevy_pbr::render::pbr_functions::visibility_range_dither;
 // The alpha channel says how much light each spot lets through.
 @group(constants::MATERIAL_BIND_GROUP) @binding(101) var through_texture: texture_2d<f32>;
 @group(constants::MATERIAL_BIND_GROUP) @binding(102) var through_sampler: sampler;
-// How open the sky is around each twig: w on average, xyz more of it in that direction. Entry 0 is wide open.
+// Two for each twig: how open the sky is around it (w on average, xyz more of it in that direction), and its own shade of
+// colour. The first twig is wide open and has none.
 @group(constants::MATERIAL_BIND_GROUP) @binding(103) var<storage, read> twig_sky: array<vec4<f32>>;
 
 @fragment
@@ -34,6 +35,7 @@ fn fragment(in: VertexOutput, @builtin(front_facing) is_front: bool) -> Fragment
     visibility_range_dither(in.position, in.visibility_range_dither);
 
     var pbr = pbr_input_from_standard_material(in, is_front);
+    pbr.material.base_color *= twig_sky[2u * get_tag(in.instance_index) + 1u];
     pbr.material.base_color = alpha_discard(pbr.material.flags, pbr.material.alpha_cutoff, pbr.material.base_color);
 
     var out: FragmentOutput;
@@ -52,7 +54,7 @@ fn fragment(in: VertexOutput, @builtin(front_facing) is_front: bool) -> Fragment
     var own = vec2<f32>(1.0);
 @if(VERTEX_UVS_B)
     own = select(in.uv_b.yx, in.uv_b, front);
-    let twig = twig_sky[get_tag(in.instance_index)];
+    let twig = twig_sky[2u * get_tag(in.instance_index)];
     let m = get_world_from_local(in.instance_index);
     let local = normalize(surface * mat3x3<f32>(m[0].xyz, m[1].xyz, m[2].xyz));
     let toward = dot(twig.xyz, local);

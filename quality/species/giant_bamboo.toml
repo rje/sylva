@@ -1,0 +1,137 @@
+species = "Phyllostachys bambusoides"
+genus = "Phyllostachys"
+name = "Giant timber bamboo (madake)"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Warm-temperate groves on deep moist soil in China and Japan, spreading by running rhizomes into pure stands."
+spacing_m = [0.3, 1.5]
+
+[look]
+habit = "A grove of separate, straight, evenly green poles (culms) rising singly from running rhizomes, not a tight clump. Each culm is bare in its lower half or more, then carries branches that form a light feathery head; the tops curve over slightly. Culms reach full height in one season and never thicken, so a grove holds thin young-grove poles and fat mature ones only by the age of the stand. Edge culms lean toward light."
+branching = "Each node in the upper part bears typically two branches of unequal size at about 45 degrees; the culm is flattened or grooved on the side above the buds, alternating left and right from node to node. Branches fork into fine twigs carrying a few leaves in flat sprays. Lowest internodes are short, the longest sit around a third to half of the way up."
+bark = "No bark. Glossy smooth deep green culm, no white powder, yellowing with age; at each node two raised rings (the ridge and the sheath scar). Shoots are wrapped in greenish to buff sheaths densely spotted dark brown, which fall off."
+leaves = "Narrow lance-shaped blades with a long point and a short stalk, parallel veins, one margin finely toothed; bright green above, bluish-grey beneath. Several per twig, spread flat and drooping a little."
+flowers_fruit = "Flowers only at intervals of many decades, a whole stand at once, then largely dies back; do not model."
+seasons = "Evergreen. New spotted shoots rise in late spring and reach full height within weeks; some older leaves yellow and drop as new ones open in spring."
+recognise = ["Tall straight smooth green poles divided by ringed nodes", "Internodes long, with a groove on alternating sides", "Light sprays of small narrow leaves only high up", "Many separate culms spaced like a grove"]
+confused_with = "Moso bamboo (Phyllostachys edulis): velvety grey-green culms, single ring at lower nodes and tiny leaves. Golden bamboo (P. aurea) is smaller with crowded swollen nodes at the base. Black bamboo has dark culms."
+
+[build]
+closest = "giant_bamboo"
+parts = ["stem", "leaf"]
+hard = "Wants a grove of many single culms with node rings, internode lengths that change up the culm, an alternating groove, paired branches and thousands of small leaves. The recipe's height 8.5 m is below the sourced grown range 9-22 m (it matches cool-climate plants). Its stem radius 0.068 m (0.136 m diameter) is inside the upper part of 0.03-0.15 m but too thick for a culm only 8.5 m tall (a 14.7 m USDA culm was 0.073 m). Recipe leaves 0.22 x 0.036 m are longer than the usual 0.04-0.17 m. No sourced culm spacing or branch count figures: spacing_m is judged from the grove photos."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Phyllostachys_bambusoides_MS3497.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Phyllostachys_bambusoides_MS3497.JPG/1280px-Phyllostachys_bambusoides_MS3497.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Marco Schmidt [1]"
+sha256 = "b9717deeebddb092fc840b18f1ff23e8d1d5eb2282e51c01a9a48363a037e709"
+width = 1280
+height = 1920
+note = "Tall grove in South Korea from below: many separate straight culms with even node rings, bare for most of their height, under a light canopy of small leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Phyllostachys_bambusoides_-_Trebah_Garden_-_Cornwall,_England_-_DSC01440.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Phyllostachys_bambusoides_-_Trebah_Garden_-_Cornwall%2C_England_-_DSC01440.jpg/1280px-Phyllostachys_bambusoides_-_Trebah_Garden_-_Cornwall%2C_England_-_DSC01440.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Daderot"
+sha256 = "80c22379ffed3278fb8f2a5eeaa78ae4fe78cb803e110c3dc113257b76c9e4a5"
+width = 1280
+height = 1920
+note = "Stand in a Cornish garden: crowded but separate deep green culms, straight or slightly leaning, leaves only in the upper part."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Phyllostachys_bambusoides_%27Madake%27_-_Huntington_Botanical_Gardens_-_San_Marino,_CA_-_DSC01214.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Phyllostachys_bambusoides_%27Madake%27_-_Huntington_Botanical_Gardens_-_San_Marino%2C_CA_-_DSC01214.jpg/1280px-Phyllostachys_bambusoides_%27Madake%27_-_Huntington_Botanical_Gardens_-_San_Marino%2C_CA_-_DSC01214.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Daderot"
+sha256 = "58e80d3df8b2ba64de8a36aaee1df72f83446f5801e02ce605bda6ad4c86e2ea"
+width = 1280
+height = 1920
+note = "Labelled 'Madake' stand: thinner grove with yellow-green culms, drooping leafy sprays over much of the upper half and fallen sheaths and leaves on the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Trunks_of_Phyllostachys_bambusoides_-_2025-02-20_-_Pisa.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Trunks_of_Phyllostachys_bambusoides_-_2025-02-20_-_Pisa.jpg/1280px-Trunks_of_Phyllostachys_bambusoides_-_2025-02-20_-_Pisa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Harlock81"
+sha256 = "621fe0bce78ebcc889b7893be4740c6492eebbc27432f40dfd9e86b70e077fb9"
+width = 1280
+height = 960
+note = "Trunks in a botanic garden: glossy culms from deep green to yellow-tan, each node a double ring, some with a white band, internodes several times longer than wide."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Poaceae_-_Phyllostachis_bambusoides-001.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Poaceae_-_Phyllostachis_bambusoides-001.JPG/1280px-Poaceae_-_Phyllostachis_bambusoides-001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Hectonichus"
+sha256 = "9045b0b8837e3fe8ec679322417db663992033dd23b495abc6b49f65696e09af"
+width = 1280
+height = 851
+note = "Leafy spray: narrow lance-shaped blades with long fine points, several per twig, held in a flat drooping fan; some tips brown and one leaf yellowing."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Pousses_de_Phyllostachys_Bambuso%C3%AFdes.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Pousses_de_Phyllostachys_Bambuso%C3%AFdes.jpg/1280px-Pousses_de_Phyllostachys_Bambuso%C3%AFdes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Legmiche"
+sha256 = "b88e8270ba08c7a57d19506ff2a04ddf8eb82e8ce473024e51b9353a63af3dc2"
+width = 1280
+height = 851
+note = "New shoots in late June: thick pointed cones wrapped in overlapping buff sheaths blotched dark brown, among cut stubs and green culms."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 22.0
+source = "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/OF-18.pdf"
+quote = "Phyllostachys bambusoides (syn: Phyllostachys reticulata , P. quilioi); Japanese timber bamboo, madake 30–70 1–6 [Note: columns are height in ft and diameter in inches; converted. Also https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo19320/pdf/GOVPUB-A-PURL-gpo19320.pdf: \"Culms up to 72 ft. tall\"; https://floraseries.landcareresearch.co.nz/taxa/1c4dd88e-1417-478c-b232-2930b9147fe3: \"Culm 10-12 m\"]"
+
+[[trait]]
+name = "culm_diameter"
+unit = "m"
+min = 0.03
+max = 0.15
+source = "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/OF-18.pdf"
+quote = "madake 30–70 1–6 [Note: column 1–6 is diameter in inches; also https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo19320/pdf/GOVPUB-A-PURL-gpo19320.pdf: \"Culms up to 72 ft. tall and 5¾ in. in diameter at the base\"; https://fieldreport.caes.uga.edu/publications/B1357/growing-bamboo-in-georgia/: \"Maximum Diameter – 6 inches\"]"
+
+[[trait]]
+name = "internode_length"
+unit = "m"
+min = 0.1
+max = 0.42
+source = "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo19320/pdf/GOVPUB-A-PURL-gpo19320.pdf"
+quote = "internodes (No. 1: 4 in. long; No. 5: 9⅝ in. long; No. 22—the longest in a culm 48 ft. long, with 60 internodes—16¾ in. long) [Note: converted from inches]"
+
+[[trait]]
+name = "first_branch_height_fraction"
+unit = "ratio"
+min = 0.55
+max = 0.65
+source = "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo19320/pdf/GOVPUB-A-PURL-gpo19320.pdf"
+quote = "In a culm 48 ft. 2 in. tall, 2⅞ in. in diameter, with 60 internodes, taken from the midst of a grove, the first bud occurred at node 24 (25 ft. 4 in. above the ground) and the first branches developed at node 28 (30 ft. 4 in. above the ground). [Note: 30 ft 4 in / 48 ft 2 in = 0.63; range around one grove culm]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.041
+max = 0.175
+source = "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo19320/pdf/GOVPUB-A-PURL-gpo19320.pdf"
+quote = "leaf blades up to 7½×1¼ in., with 1⅝×½ in. to 6⅞×1 in. a common range [Also https://floraseries.landcareresearch.co.nz/taxa/1c4dd88e-1417-478c-b232-2930b9147fe3: \"Leaf-blade 8-14-(20) × 1-2.7-(4.5) cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0127
+max = 0.027
+source = "https://www.govinfo.gov/content/pkg/GOVPUB-A-PURL-gpo19320/pdf/GOVPUB-A-PURL-gpo19320.pdf"
+quote = "with 1⅝×½ in. to 6⅞×1 in. a common range [Also https://floraseries.landcareresearch.co.nz/taxa/1c4dd88e-1417-478c-b232-2930b9147fe3: \"1-2.7-(4.5) cm\"]"

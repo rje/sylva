@@ -31,17 +31,23 @@ pub fn differences(a: &BTreeMap<PathBuf, Vec<u8>>, b: &BTreeMap<PathBuf, Vec<u8>
     names.into_iter().filter(|n| a.get(*n) != b.get(*n)).map(|n| n.display().to_string()).collect()
 }
 
-/// What `sylva build` writes for a species, by a process of its own.
-pub fn export(id: &str, threads: usize, dir: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>> {
+/// Has a process of its own build a species into `dir`. `--ktx2` goes in here once `sylva build` has it.
+pub fn build(id: &str, threads: usize, dir: &Path) -> Result<()> {
     let _ = std::fs::remove_dir_all(dir);
     let out = Command::new(std::env::current_exe()?)
-        .args(["build", id, "--tex-res", "256", "--force-impostor", "--out"])
+        .args(["build", id, "--tex-res", "256", "--gltf", "--force-impostor", "--out"])
         .arg(dir)
         .env("RAYON_NUM_THREADS", threads.to_string())
         .output()?;
     if !out.status.success() {
         bail!("building {id} failed: {}", String::from_utf8_lossy(&out.stderr));
     }
+    Ok(())
+}
+
+/// What `sylva build` writes for a species.
+pub fn export(id: &str, threads: usize, dir: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>> {
+    build(id, threads, dir)?;
     let files = contents(dir)?;
     std::fs::remove_dir_all(dir)?;
     Ok(files)

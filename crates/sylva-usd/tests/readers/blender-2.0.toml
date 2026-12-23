@@ -1,0 +1,40 @@
+# What engines/blender/check_import.py and the sylva_import.py it calls take from an export. Format: `Reader` in ../contract.rs.
+# `*` stands for every entry of a list, `*name` for those that have `name`.
+
+field = [
+  { file = "manifest.json", at = "/height_m", is = "number", min = 0.001 },
+
+  # The levels of detail.
+  { file = "{species_id}.gltf", at = "/buffers/*/uri", is = "file", some = true },
+  { file = "{species_id}.gltf", at = "/images/*/uri", is = "file", some = true },
+  { file = "{species_id}.gltf", at = "/textures/*/source", is = "index", into = "/images", some = true },
+  # Blender adds `.001` to a name it has already, so what follows a dot is ignored.
+  { file = "{species_id}.gltf", at = "/materials/*/name", is = "text", lacks = ".", some = true },
+  { file = "{species_id}.gltf", at = "/materials/*extensions/extensions/KHR_materials_diffuse_transmission/diffuseTransmissionTexture/index", is = "index", into = "/textures", some = true, when = "leafy" },
+  { file = "{species_id}.gltf", at = "/materials/*extensions/extras/sylva_leaf_through", is = "three", min = 0.0, some = true, when = "leafy" },
+
+  # The whole plant.
+  { file = "{species_id}_full.gltf", at = "/buffers/*/uri", is = "file", some = true },
+  { file = "{species_id}_full.gltf", at = "/images/*/uri", is = "file", some = true },
+  { file = "{species_id}_full.gltf", at = "/textures/*/source", is = "index", into = "/images", some = true },
+  { file = "{species_id}_full.gltf", at = "/materials/*/name", is = "text", lacks = ".", some = true },
+  { file = "{species_id}_full.gltf", at = "/materials/*extensions/extensions/KHR_materials_diffuse_transmission/diffuseTransmissionTexture/index", is = "index", into = "/textures" },
+  { file = "{species_id}_full.gltf", at = "/materials/*extensions/extras/sylva_leaf_through", is = "three", min = 0.0 },
+
+  # Only with `--reference`, which draws on the graphics card. The exports of contract.rs have none, so nothing checks these rows yet.
+  { file = "reference/views.json", at = "/species_id", is = "text", when = "reference" },
+  { file = "reference/views.json", at = "/size", is = "whole", min = 1.0, when = "reference" },
+  { file = "reference/views.json", at = "/fov_y_deg", is = "number", min = 1.0, max = 179.0, when = "reference" },
+  { file = "reference/views.json", at = "/light/to_sun", is = "three", when = "reference" },
+  { file = "reference/views.json", at = "/light/sun", is = "three", min = 0.0, when = "reference" },
+  { file = "reference/views.json", at = "/light/sky_up", is = "three", min = 0.0, when = "reference" },
+  { file = "reference/views.json", at = "/light/sky_down", is = "three", min = 0.0, when = "reference" },
+  { file = "reference/views.json", at = "/views/*/eye", is = "three", some = true, when = "reference" },
+  { file = "reference/views.json", at = "/views/*/target", is = "three", some = true, when = "reference" },
+  { file = "reference/views.json", at = "/views/*/images/levels", is = "file", some = true, when = "reference" },
+  { file = "reference/views.json", at = "/views/*/images/levels_sky", is = "file", some = true, when = "reference" },
+  { file = "reference/views.json", at = "/views/*/images/levels_color", is = "file", some = true, when = "reference" },
+  { file = "reference/views.json", at = "/views/*/images/full", is = "file", some = true, when = "reference" },
+  { file = "reference/views.json", at = "/views/*/images/full_sky", is = "file", some = true, when = "reference" },
+  { file = "reference/views.json", at = "/views/*/images/full_color", is = "file", some = true, when = "reference" },
+]

@@ -13,7 +13,7 @@ use anyhow::{Context, Result};
 use glam::{Vec2, Vec3};
 use serde_json::{Map, Value, json};
 use std::path::{Path, PathBuf};
-use sylva_core::{ALPHA_CUTOFF, GeneratedAsset, ImageBuf, LOD_SCREEN_SIZES, MeshData, collision::Capsule, srgb_eotf, srgb_oetf};
+use sylva_core::{ALPHA_CUTOFF, GeneratedAsset, ImageBuf, Impostor, LOD_SCREEN_SIZES, MeshData, collision::Capsule, srgb_eotf, srgb_oetf};
 
 const FLOAT: u32 = 5126;
 const UINT: u32 = 5125;
@@ -22,16 +22,13 @@ const VERTICES: u32 = 34962;
 const INDICES: u32 = 34963;
 
 /// Writes both files into `dir` and returns their paths. The PNGs named in them must already be in `dir/textures`.
-pub fn export(asset: &GeneratedAsset, collision: &[Capsule], dir: &Path) -> Result<Vec<PathBuf>> {
+pub fn export(asset: &GeneratedAsset, collision: &[Capsule], impostor: Option<&Impostor>, dir: &Path) -> Result<Vec<PathBuf>> {
     let tex = dir.join("textures");
     let sss = |name: &str, img: &ImageBuf, color: &ImageBuf| transmission(img, color).write_png(&tex.join(name)).map_err(|e| anyhow::anyhow!("{name}: {e}"));
     let mut out = Vec::new();
     let gains = SURFACES.map(|s| gain(asset, s));
-    for (s, g) in SURFACES.into_iter().zip(&gains) {
-        if let (Some(img), Some(g)) = (albedo(asset, s), g) {
-            let name = format!("{}_base_color.png", s.name());
-            brighten(img, *g).write_png(&tex.join(&name)).map_err(|e| anyhow::anyhow!("{name}: {e}"))?;
-        }
+    for (name, img) in base_colors(asset) {
+        img.write_png(&tex.join(format!("{name}.png"))).map_err(|e| anyhow::anyhow!("{name}: {e}"))?;
     }
     if asset.prototypes.iter().any(|p| !p.foliage.is_empty()) {
         sss("leaf_transmission.png", &asset.textures.leaf_sss, &asset.textures.leaf_albedo)?;
@@ -40,10 +37,15 @@ pub fn export(asset: &GeneratedAsset, collision: &[Capsule], dir: &Path) -> Resu
         sss("lod_card_transmission.png", mask, color)?;
     }
     if asset.lods.as_ref().is_some_and(|l| !l.levels.is_empty()) {
-        out.extend(levels(asset, collision, gains).write(dir, &asset.species_id)?);
+        out.extend(levels(asset, collision, impostor, gains).write(dir, &asset.species_id)?);
     }
-    out.extend(full(asset, collision, gains).write(dir, &format!("{}_full", asset.species_id))?);
+    out.extend(full(asset, collision, impostor, gains).write(dir, &format!("{}_full", asset.species_id))?);
     Ok(out)
+}
+
+/// Colour maps as glTF needs them: brighter by what its point colours, which end at 1, cannot hold. Names without `.png`.
+pub fn base_colors(asset: &GeneratedAsset) -> Vec<(String, ImageBuf)> {
+    SURFACES.into_iter().filter_map(|s| Some((format!("{}_base_color", s.name()), brighten(albedo(asset, s)?, gain(asset, s)?)))).collect()
 }
 
 /// The four textured surfaces a plant can have.
@@ -147,9 +149,9 @@ fn transmission(mask: &ImageBuf, color: &ImageBuf) -> ImageBuf {
     out
 }
 
-fn levels<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], gains: Gains) -> Doc<'a> {
+fn levels<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Option<&'a Impostor>, gains: Gains) -> Doc<'a> {
     let lods = asset.lods.as_ref().expect("levels");
-    let mut doc = Doc::new(asset, collision, gains);
+    let mut doc = Doc::new(asset, collision, impostor, gains);
     let cards = has_cards(asset);
     let mut nodes = Vec::new();
     for level in &lods.levels {
@@ -171,8 +173,8 @@ fn levels<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], gains: Gains)
     doc
 }
 
-fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], gains: Gains) -> Doc<'a> {
-    let mut doc = Doc::new(asset, collision, gains);
+fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Option<&'a Impostor>, gains: Gains) -> Doc<'a> {
+    let mut doc = Doc::new(asset, collision, impostor, gains);
     let mut roots = Vec::new();
     let parts: Vec<_> = (0..3u8).map(|m| (m, asset.skeleton_mesh.split_by_material(m))).filter(|(_, m)| !m.is_empty()).collect();
     if !parts.is_empty() {
@@ -194,6 +196,8 @@ fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], gains: Gains) -
         let s = doc.floats(of.iter().flat_map(|&k| org.scale[k].to_array()), "VEC3", None, false);
         let phase = doc.floats(of.iter().map(|&k| org.wind_phase[k]), "SCALAR", None, false);
         let mut attributes = json!({ "TRANSLATION": t, "ROTATION": r, "SCALE": s, "_WIND_PHASE": phase });
+        // Four numbers like `_SKY`: Blender mixes up custom attributes of different width.
+        attributes["_TINT"] = json!(doc.floats(of.iter().flat_map(|&k| sylva_core::instance_tint(org.seasonal_tint[k]).extend(1.0).to_array()), "VEC4", None, false));
         if org.sky.len() == org.len() {
             attributes["_SKY"] = json!(doc.floats(of.iter().flat_map(|&k| org.sky[k].to_array()), "VEC4", None, false));
         }
@@ -210,6 +214,7 @@ fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], gains: Gains) -
 struct Doc<'a> {
     asset: &'a GeneratedAsset,
     collision: &'a [Capsule],
+    impostor: Option<&'a Impostor>,
     gains: Gains,
     bin: Vec<u8>,
     lists: Map<String, Value>,
@@ -220,11 +225,12 @@ struct Doc<'a> {
 }
 
 impl<'a> Doc<'a> {
-    fn new(asset: &'a GeneratedAsset, collision: &'a [Capsule], gains: Gains) -> Self {
+    fn new(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Option<&'a Impostor>, gains: Gains) -> Self {
         let lists = ["accessors", "bufferViews", "images", "materials", "meshes", "nodes", "textures"];
         Self {
             asset,
             collision,
+            impostor,
             gains,
             bin: Vec::new(),
             lists: lists.into_iter().map(|k| (k.to_owned(), json!([]))).collect(),
@@ -365,12 +371,14 @@ impl<'a> Doc<'a> {
     }
 
     fn scene(&mut self, asset: &GeneratedAsset, nodes: Vec<usize>) {
+        let mut sylva = json!({ "manifest": "manifest.json", "collision": self.collision });
+        if let Some(i) = self.impostor {
+            sylva["impostor"] = json!(i);
+        }
         self.root = json!({
             "asset": { "version": "2.0", "generator": concat!("Sylva ", env!("CARGO_PKG_VERSION")) },
             "scene": 0,
-            "scenes": [{ "name": asset.display_name, "nodes": nodes, "extras": {
-                "sylva": { "manifest": "manifest.json", "collision": self.collision },
-            } }],
+            "scenes": [{ "name": asset.display_name, "nodes": nodes, "extras": { "sylva": sylva } }],
             "samplers": [{ "magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497 }],
         });
     }

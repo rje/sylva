@@ -101,6 +101,15 @@ impl ImageBuf {
         .map_err(|e| e.to_string())
     }
 
+    /// The levels every renderer, baker and export uses. `colour`: sRGB, with or without a cutout; otherwise plain numbers.
+    pub fn mips(&self, colour: bool) -> Vec<ImageBuf> {
+        match colour {
+            true if self.has_cutout() => self.generate_mip_chain_cutout(crate::ALPHA_CUTOFF),
+            true => self.generate_mip_chain_srgb(),
+            false => self.generate_mip_chain(),
+        }
+    }
+
     /// Generate a box-filtered mipmap chain (level 0 = self down to 1×1), averaging the stored values.
     pub fn generate_mip_chain(&self) -> Vec<ImageBuf> {
         self.mip_chain(|v| v as f32, |v| v.round() as u8)

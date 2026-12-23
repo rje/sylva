@@ -5,6 +5,7 @@
 pub mod bvh;
 pub mod freeze;
 pub mod geometry;
+pub mod gltf;
 pub mod inputs;
 pub mod lods;
 pub mod repeat;
@@ -95,7 +96,7 @@ impl Limits {
 pub enum Status {
     Pass,
     Fail,
-    /// Due, but nobody has written the check yet.
+    /// Due, but nobody has written the check yet, or something it needs is absent.
     Missing,
     /// Belongs to a later milestone, and has no check yet.
     NotDue,
@@ -151,7 +152,7 @@ const NAMES: [&str; 21] = [
     "Close-up",
     "Runtime cost",
 ];
-const CHECKED: [u8; 10] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 20];
+const CHECKED: [u8; 11] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 20];
 
 pub fn generate(r: &SpeciesRecipe, opts: MeshOptions) -> GeneratedAsset {
     generate_as(r, r.default_seed, r.season, opts)
@@ -200,6 +201,11 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                         (status, format!("{measured}; reviewers: {said}"), details)
                     }
                     7..=9 | 20 => review(number)?,
+                    13 => {
+                        let (status, measured, details) = gltf::run(&due)?;
+                        // Clean files are all there is to say until the engines are checked too.
+                        (if status == Status::Missing && !req.limits.due.contains(&13) { Status::NotDue } else { status }, measured, details)
+                    }
                     _ => {
                         let o = lods::run(&due, &req.limits.lod, req.glance)?;
                         let status = if req.glance && o.status == Status::Pass { Status::NotRun } else { o.status };

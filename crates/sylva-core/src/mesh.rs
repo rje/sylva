@@ -343,6 +343,12 @@ pub struct ImpostorMeta {
     pub cell_pad_fraction: f32,
     #[serde(default)]
     pub alpha_cutoff: f32,
+    /// The sun map holds minus to plus this much.
+    #[serde(default)]
+    pub sun_range: f32,
+    /// The deepest mip level in which tiles stay apart.
+    #[serde(default)]
+    pub max_level: u32,
     /// How much of the impostor's shade comes from testing its depth map towards the sun (1), rather than from the smooth
     /// sun map (0). Solid shapes need the first, leafy crowns the second.
     #[serde(default)]
@@ -436,6 +442,12 @@ pub struct GeneratedAsset {
 }
 
 impl GeneratedAsset {
+    /// From the lowest point to the highest, everything included.
+    pub fn drawn_height(&self) -> f32 {
+        let (lo, hi) = self.drawn_bounds();
+        hi.y - lo.y
+    }
+
     /// The exact box around the plant at full detail, everything it is made of included.
     pub fn drawn_bounds(&self) -> (Vec3, Vec3) {
         let (mut lo, mut hi) = (Vec3::INFINITY, Vec3::NEG_INFINITY);

@@ -1,0 +1,164 @@
+species = "Washingtonia robusta"
+genus = "Washingtonia"
+name = "Mexican fan palm"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Canyons and washes of north-west Mexico; very widely planted along streets in warm dry cities."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "Extremely tall, very slender, straight or gently curved trunk carrying a small, compact round head of fan leaves, so the crown looks tiny for the height. The base flares. Young palms have a short thick trunk hidden by a full skirt of dead leaves and split leaf stubs; old tall ones often shed or are trimmed, leaving a clean trunk with a shag skirt only just below the crown."
+branching = "None. Leaves spiral from one tip bud: upper ones upright, middle ones level, lowest drooping, then dead ones folding flat down against the trunk as a 'petticoat'."
+bark = "No true bark. Young trunk covered in crossed split leaf bases; older bare trunk reddish-brown weathering to grey, with closely set ring scars and fine vertical splits."
+leaves = "Fan-shaped (costapalmate), bright glossy green: a pleated blade, undivided in the middle and split about halfway into many narrow pointed segments whose tips droop. Long stout leafstalk with a row of sharp reddish-brown curved teeth on both margins and a brown stripe underneath at its base. White threads along segment edges mostly on young plants. Dead leaves turn straw-tan."
+flowers_fruit = "Arching cream flower clusters 2 to 3 m long reaching out beyond the leaves in late spring and summer; then masses of small round black fruits."
+seasons = "Evergreen. Flowers late spring, fruit ripens black by autumn; the dead-leaf skirt is present all year unless trimmed."
+recognise = ["A very tall, thin trunk with a small round head", "Fan-shaped pleated leaves split into many drooping-tipped segments", "A thatch skirt of dead tan leaves under the crown", "Toothed leafstalks"]
+confused_with = "California fan palm (Washingtonia filifera): much thicker grey trunk, grey-green leaves with many white threads, and a larger, more open crown. Windmill palm is far shorter with a hairy trunk."
+
+[build]
+closest = "fan_palm"
+parts = ["trunk", "frond", "flower", "fruit"]
+hard = "The leaf is a pleated round blade split halfway on a long toothed stalk, not separate leaflets: the recipe's willow-shaped leaves 0.55 x 0.08 m cannot make it (blade is 1-1.5 x 1-1.2 m). Recipe height 13 m is just below the sourced 15-30 m. Its trunk_radius 0.29 m (0.58 m diameter) is above the NCSU/NParks bare-trunk 0.3 m and within VicFlora's 0.5-0.8 m, which includes leaf bases. The hanging dead-leaf skirt is a main identifying feature. Recipe crown_radius 3.2 m (6.4 m across) is well above the NCSU width 2.4-3.0 m. No source opened gave a segment count per leaf or a number of leaves per crown."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Washingtonia_robusta_lined_street,_Los_Angeles.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Washingtonia_robusta_lined_street%2C_Los_Angeles.jpg/1280px-Washingtonia_robusta_lined_street%2C_Los_Angeles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Downtowngal"
+sha256 = "117db50b955559ebf2d1bf3b3f834f5cd4e581c1715ec390e2f3ceb7b304bb63"
+width = 1280
+height = 1434
+note = "Old street palms: extremely tall thin trunks, slightly curved and flared at the foot, each carrying a small round head with a short tan skirt."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:2023-03-29_Washingtonia_robusta,_Catavi%C3%B1a,_Ensenada,_Baja_California,_Mexico.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/2023-03-29_Washingtonia_robusta%2C_Catavi%C3%B1a%2C_Ensenada%2C_Baja_California%2C_Mexico.jpg/1280px-2023-03-29_Washingtonia_robusta%2C_Catavi%C3%B1a%2C_Ensenada%2C_Baja_California%2C_Mexico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "rbelshee"
+sha256 = "792cb0d96439a08dac1b757433556a9e830989fdb463164dae430d9e979aae64"
+width = 1280
+height = 1707
+note = "Wild palm in Baja California: full round crown over a long hanging skirt of dead leaves, with the lower trunk bare (dark from fire)."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Washingtonia_Robusta_-_Nizip,_Gaziantep,_Turkey.IMG_1587.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Washingtonia_Robusta_-_Nizip%2C_Gaziantep%2C_Turkey.IMG_1587.jpg/1280px-Washingtonia_Robusta_-_Nizip%2C_Gaziantep%2C_Turkey.IMG_1587.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "YG01"
+sha256 = "b24d9ec0fc998673e94e2ddb180d70c6c8ec2c6f0be557335ccaa27e40a97851"
+width = 1280
+height = 1596
+note = "Planted palm next to a person: compact crown of stiff-based, droop-tipped fan leaves with a brown skirt, rough upper trunk and a smoother flared base."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Washingtonia_robusta_(Tenerife).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Washingtonia_robusta_%28Tenerife%29.jpg/1280px-Washingtonia_robusta_%28Tenerife%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Uvtarex"
+sha256 = "3f2c80ed72ed65da303a0611f0b96737d6785d58e43848589b94068ee5a2e1c5"
+width = 1280
+height = 2846
+note = "Two trunks covered in crossed, split leaf bases in a lattice, with a straw-coloured skirt under the crowns."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:2023-03-19_Washingtonia_robusta,_Comond%C3%BA,_Baja_California_Sur,_Mexico.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/2/21/2023-03-19_Washingtonia_robusta%2C_Comond%C3%BA%2C_Baja_California_Sur%2C_Mexico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC0"
+author = "rbelshee"
+sha256 = "3d1624289d804eb1959be8372f2ad0b5b9ae5d8939ca3134186bb1b123d48d04"
+width = 1153
+height = 2048
+note = "Young plant: pleated round bright green blades split into many narrow segments from a central point, with curly white threads and drooping tips."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:2014-10-28_Washingtonia_robusta,_Oasis_Los_Comond%C3%BA,_Baja_California_Sur,_Mexico.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/2014-10-28_Washingtonia_robusta%2C_Oasis_Los_Comond%C3%BA%2C_Baja_California_Sur%2C_Mexico.jpg/1280px-2014-10-28_Washingtonia_robusta%2C_Oasis_Los_Comond%C3%BA%2C_Baja_California_Sur%2C_Mexico.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "ignacio_march"
+sha256 = "fe2b338553e716c9459f974d96b2e7d9135b7c372b09093be0ed374b8a731a87"
+width = 1280
+height = 1273
+note = "Oasis in Baja California: young palms with fan leaves in all directions from one centre, behind them old trunks wholly wrapped in grey dead leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Washingtonia_robusta_leaves.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Washingtonia_robusta_leaves.jpg/1280px-Washingtonia_robusta_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Downtowngal"
+sha256 = "06ed39d6b48a33c3ee5d291a59a570a612c695278690156afb622260061bd434"
+width = 1280
+height = 766
+note = "Cut dead leaves: tan folded blades, long stalks and glossy red-brown leaf bases."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 30.0
+source = "https://plants.ces.ncsu.edu/plants/washingtonia-robusta/"
+quote = "Height: 50 ft. 0 in. - 100 ft. 0 in. [Note: converted from feet; also https://vicflora.rbg.vic.gov.au/flora/taxon/7f29780e-0e7f-418a-96ba-a4ba7e118552: \"to 30 metres high\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/washingtonia-robusta/"
+quote = "Width: 8 ft. 0 in. - 10 ft. 0 in."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 0.3
+source = "https://plants.ces.ncsu.edu/plants/washingtonia-robusta/"
+quote = "Trunk is up to 12 inches in diameter with not clothed with old leaves or leafbases. [Also https://www.nparks.gov.sg/FloraFaunaWeb/Flora/2/6/2690: \"up to 30 cm in diameter\"] [Also https://vicflora.rbg.vic.gov.au/flora/taxon/7f29780e-0e7f-418a-96ba-a4ba7e118552: \"50–80 cm diam, partly or completely covered with old leaf bases\"] [Note: min 0.25 m is chosen just under the quoted 'up to' figure; the range is for the bare trunk]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.75
+max = 1.0
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/7f29780e-0e7f-418a-96ba-a4ba7e118552"
+quote = "Petiole to 100 cm long, conspicuously armed with reddish brown teeth along margins [Note: min 0.75 m chosen under the quoted 'to' figure]"
+
+[[trait]]
+name = "blade_length"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/7f29780e-0e7f-418a-96ba-a4ba7e118552"
+quote = "Leaf lamina 1–1.5 metres long, 1–1.2 metres wide"
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 1.0
+max = 1.2
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/7f29780e-0e7f-418a-96ba-a4ba7e118552"
+quote = "Leaf lamina 1–1.5 metres long, 1–1.2 metres wide, plane in undivided section, glossy mid green."
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 2.0
+max = 3.0
+source = "https://www.nparks.gov.sg/FloraFaunaWeb/Flora/2/6/2690"
+quote = "Inflorescence can reach up 2 to 3 m long, cream, originating from among the leaf bases"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.008
+max = 0.013
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=599"
+quote = "Fleshy black drupe, nearly round, 1/3 to 1/2 inch across [Also https://www.nparks.gov.sg/FloraFaunaWeb/Flora/2/6/2690: \"Fruit is globular, about 10 mm in diameter\"]"

@@ -1,0 +1,148 @@
+species = "Cupressus sempervirens"
+genus = "Cupressus"
+name = "Italian cypress"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry Mediterranean hillsides; the columnar form is planted in rows, avenues and by churches, farms and cemeteries. Wild trees are spreading."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "This definition is the columnar (fastigiate) form. A very narrow dense column or spindle, many times taller than wide, widest in the lower third to middle and tapering to a pointed or slightly blunt top; foliage reaches nearly to the ground on young and middle-aged trees. Old trees broaden into a tall tapered flame, may show a bare short trunk (often from clipping or shade), several tips and gaps between upright masses. Young trees are pencil-thin. The wild form, with level branches and a conic crown, is not this one."
+branching = "One straight central trunk. Very many thin limbs leave it and turn almost straight up, lying close to the trunk (about 10 to 25 degrees from vertical). Shoots are short, dense, held upright, so the surface is made of small vertical tufts."
+bark = "Young: thin, smooth, grey. Old: grey to grey-brown, fibrous, in long narrow peeling strips and shallow vertical furrows that twist round knots."
+leaves = "Tiny scale leaves, 2 to 5 mm, blunt, pressed flat in opposite pairs and hiding the twig, so each shoot is a round or four-sided green cord about 1 mm thick. Cords branch in all directions, not in flat fans. Dull dark green."
+flowers_fruit = "Male cones tiny, yellowish, at shoot tips in late winter. Seed cones round to oval woody balls, 2 to 4 cm, of 8 to 14 shield-shaped scales meeting edge to edge, each with a small point; green, then glossy grey-brown, staying on the tree for years, usually in clusters."
+seasons = "Evergreen, nearly unchanged. Late winter: pollen gives a yellow-brown cast. Old cones remain all year; dead brown patches can show."
+recognise = ["Tall narrow dark column with a pointed top", "Dense upright tufts, no visible limbs, foliage almost to the ground", "Scale leaves on thin round cords, not flat sprays", "Round woody cones with shield-shaped scales"]
+confused_with = "Lombardy poplar: deciduous, pale green broad leaves. Irish juniper: much smaller, prickly needles, berry-like cones. Columnar arborvitae or Lawson cypress: foliage in flat fans and much smaller cones."
+
+[build]
+closest = "italian_cypress"
+parts = ["trunk", "leaf", "cone"]
+hard = "A dense opaque column whose surface is many small upright tufts, not a smooth cone or separate tiers; the limbs must stay nearly vertical. Scale-leaf cords are very fine. Trunk diameter figures come from native-range trees of the species, not columnar garden trees, which are usually slimmer. Recipe sizes outside sources: crown width 5.5 m (radius 2.75) against 0.9 to 1.8 m for the columnar form (old trees in the photos are broader than that, but 5.5 m is very wide); leaf_length 0.088 m and width 0.016 m describe a spray, not the 0.002 to 0.005 m scale leaf."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Viale_con_cipresso_in_Valdorcia.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Viale_con_cipresso_in_Valdorcia.jpg/1280px-Viale_con_cipresso_in_Valdorcia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Camillo Granchelli"
+sha256 = "bd9cd7cb0903bd0596f3752ddbf0ff23e16ab1ce787ed7608cc2adb06f9ebffc"
+width = 1280
+height = 854
+note = "Lone Tuscan cypress: a slender, dense, near-parallel-sided column with a pointed, slightly split top and foliage to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Abbazia_di_Sant%27Andrea_(Borzone,_Borzonasca)_-_cipresso_2022-06-09.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Abbazia_di_Sant%27Andrea_%28Borzone%2C_Borzonasca%29_-_cipresso_2022-06-09.jpg/1280px-Abbazia_di_Sant%27Andrea_%28Borzone%2C_Borzonasca%29_-_cipresso_2022-06-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Parma1983"
+sha256 = "754407b62b60e31346f6ab06e3489b5b6ae451ca2384c3259e7a71a22663c6d9"
+width = 1280
+height = 1760
+note = "Very old columnar tree: tall tapering dense crown broadest low down, short fibrous fused trunk, many steeply rising limbs visible beneath, one dead brown patch."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Cupressus_sempervirens,_Saint-R%C3%A9my-de-Provence_cf01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Cupressus_sempervirens%2C_Saint-R%C3%A9my-de-Provence_cf01.jpg/1280px-Cupressus_sempervirens%2C_Saint-R%C3%A9my-de-Provence_cf01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Christian Ferrer"
+sha256 = "ac2d129cdff5c42ba01eaed0a8e24957cb218acc362b22a225f6a585d11bc162"
+width = 1280
+height = 1891
+note = "A spreading-crowned seed-grown form for contrast: conic, ragged, level limbs ending in upturned tufts on a bare lower trunk. Not the columnar shape."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Cupressus_sempervirens_bark_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Cupressus_sempervirens_bark_1.jpg/1280px-Cupressus_sempervirens_bark_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Spiritia"
+sha256 = "b5d1550b7461e705dc66d06eeb0f4601a84696b509fed4ec1f6d69aa16592c84"
+width = 1280
+height = 2269
+note = "Grey fibrous bark with fine long strips swirling round a knot."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Mediterranean_cypress_(Cupressus_sempervirens)_bark,_Jardim_da_Pra%C3%A7a_de_Londres,_Lisbon,_Portugal_julesvernex2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Mediterranean_cypress_%28Cupressus_sempervirens%29_bark%2C_Jardim_da_Pra%C3%A7a_de_Londres%2C_Lisbon%2C_Portugal_julesvernex2.jpg/1280px-Mediterranean_cypress_%28Cupressus_sempervirens%29_bark%2C_Jardim_da_Pra%C3%A7a_de_Londres%2C_Lisbon%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Jules Verne Times Two"
+sha256 = "72903e25586749d0742975c233dd217625a8349a9bbf6859b8f0b8840e7ffc44"
+width = 1280
+height = 2051
+note = "Old bark: stringy peeling vertical fibres, grey outside and red-brown within."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Brewbooks_-_Cupressus_sempervirens_John_M%27s_garden.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Brewbooks_-_Cupressus_sempervirens_John_M%27s_garden.jpg/1280px-Brewbooks_-_Cupressus_sempervirens_John_M%27s_garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "brewbooks from near Seattle, USA"
+sha256 = "798760f2e2e36238beeb6a6c76b9d1568f82d94b4b82aa9356c3ca3751244a0d"
+width = 1280
+height = 1120
+note = "Fine round green cords of pressed scale leaves branching in several directions, with one mature grey-brown cone of shield scales."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Fresh_Cupressus_sempervirens_cones.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/e/eb/Fresh_Cupressus_sempervirens_cones.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "Public domain"
+author = "Rosendahl"
+sha256 = "a43a563335aa6f81e9cc7c8f8132a0e11e3a48aef0af4148bd42da1adf685fb9"
+width = 960
+height = 1280
+note = "Cluster of green immature round cones, each scale with a small central point, among upright sprays."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12
+max = 21
+source = "https://plants.ces.ncsu.edu/plants/cupressus-sempervirens/"
+quote = "\"Height: 40 ft. 0 in. - 70 ft. 0 in.\" (converted)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.9
+max = 1.8
+source = "https://plants.ces.ncsu.edu/plants/cupressus-sempervirens/"
+quote = "\"Width: 3 ft. 0 in. - 6 ft. 0 in.\" (converted; columnar form)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://www.conifers.org/cu/Cupressus_sempervirens.php"
+quote = "In native stands a big tree would be some 20-25 m tall and 50 cm dbh [...] trees grow to approximately 30-33 m high and 1 m dbh"
+
+[[trait]]
+name = "scale_leaf_length"
+unit = "m"
+min = 0.002
+max = 0.005
+source = "https://en.wikipedia.org/wiki/Cupressus_sempervirens"
+quote = "The leaves are scale-like, 2–5 mm long, and produced on rounded (not flattened) shoots."
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://landscapeplants.oregonstate.edu/plants/cupressus-sempervirens"
+quote = "\"Cones subglobose or ellipsoid, 2-3 cm across\" (min). Max from https://en.wikipedia.org/wiki/Cupressus_sempervirens: \"ovoid or oblong and 25–40 mm long\"."
+
+[[trait]]
+name = "cone_scales"
+unit = "count"
+min = 8
+max = 14
+source = "https://landscapeplants.oregonstate.edu/plants/cupressus-sempervirens"
+quote = "Cones subglobose or ellipsoid, 2-3 cm across, 8-14 scales"

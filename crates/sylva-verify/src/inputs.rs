@@ -9,6 +9,9 @@ use std::process::Command;
 #[derive(Debug, Deserialize)]
 struct Models {
     model: Vec<Model>,
+    /// Programs that checks run.
+    #[serde(default)]
+    tool: Vec<Model>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -97,12 +100,12 @@ pub fn list(quality: &Path, store: &Path) -> Result<Vec<Input>> {
     let read = |p: &Path| std::fs::read_to_string(p).with_context(|| format!("read {}", p.display()));
     let mut out = Vec::new();
     let models: Models = toml::from_str(&read(&quality.join("inputs.toml"))?)?;
-    for m in models.model {
+    for (kind, m) in models.model.into_iter().map(|m| ("models", m)).chain(models.tool.into_iter().map(|m| ("tools", m))) {
         for f in m.files {
             if !plain(&m.name) || !plain(&f.path) {
                 bail!("{}/{} is not a plain relative path", m.name, f.path);
             }
-            out.push(Input { local: store.join("models").join(&m.name).join(f.path), url: f.url, sha256: f.sha256 });
+            out.push(Input { local: store.join(kind).join(&m.name).join(f.path), url: f.url, sha256: f.sha256 });
         }
     }
     let mut files: Vec<_> = std::fs::read_dir(quality.join("references"))?.map(|e| Ok(e?.path())).collect::<Result<_>>()?;

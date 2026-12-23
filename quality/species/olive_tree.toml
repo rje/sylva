@@ -8,7 +8,7 @@ habitat = "Dry, rocky Mediterranean slopes and groves with hot dry summers and m
 spacing_m = [6.0, 12.0]
 
 [look]
-habit = "A low, broad, rounded tree on a very thick short trunk; crown usually wider than the trunk is tall, often reaching down to about 1 m or lower. Young trees are slender with smooth trunks and open upright crowns. Old trees have huge twisted, ridged, hollow or split trunks, often broader than 1 m, carrying a comparatively small, dense or ragged crown, sometimes with dead wood sticking out of the top. Grown in spaced groves, never in closed forest."
+habit = "A low, broad, rounded tree on a very thick short trunk; crown usually wider than the trunk is tall, often reaching down to about 1 m or lower. Young trees are slender with smooth trunks and open upright crowns. Old trees have huge twisted, ridged, hollow or split trunks, carrying a comparatively small, dense or ragged crown, sometimes with dead wood sticking out of the top. Grown in spaced groves, never in closed forest."
 branching = "Trunk divides low into a few thick crooked limbs. Secondary branches twist; the outer shoots are many, slender, pale grey, long and slightly drooping or erect, set in opposite pairs at wide angles."
 bark = "Young: smooth pale grey. Grown: grey, rough, finely cracked. Old: silver-grey to grey-brown, deeply fluted with rope-like twisted ridges, knobbly burls and holes right through; fine fibrous surface cracks follow the twist."
 leaves = "Small, narrow, elliptic to lance-shaped, pointed, edge untoothed and slightly rolled under. Thick and leathery, one midrib, no visible side veins. Dark grey-green above, silvery white-green below with tiny scales. Opposite pairs on short stalks."
@@ -20,7 +20,7 @@ confused_with = "Weeping or willow-leaved pear (Pyrus salicifolia): alternate, h
 [build]
 closest = "olive_tree"
 parts = ["trunk", "leaf", "flower", "fruit"]
-hard = "The old trunk is the plant: twisted ribs, fusions, cavities and through-holes that bark noise on a round tube cannot give. Leaves need two different sides. No trunk diameter range for an ordinary grown tree was found, so the trait is left out; veteran trunks in genetic studies run from about 0.6 to over 2 m. Recipe sizes outside sources: crown width 9.2 m (radius 4.6) against 4.6 to 7.6 m; leaf_width 0.024 m just over 0.023 m."
+hard = "The old trunk is the plant: twisted ribs, fusions, cavities and through-holes that bark noise on a round tube cannot give. Leaves need two different sides. No trunk diameter range for an ordinary grown tree was found, so the trait is left out. Recipe sizes outside sources: crown width 9.2 m (radius 4.6) against 4.6 to 7.6 m; leaf_width 0.024 m just over 0.023 m."
 
 [[photo]]
 shows = "whole"

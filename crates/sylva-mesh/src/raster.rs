@@ -53,12 +53,12 @@ pub struct MipTex {
 impl MipTex {
     /// Normals, roughness and other plain numbers.
     pub fn new(img: &ImageBuf) -> Self {
-        Self { levels: img.generate_mip_chain() }
+        Self { levels: img.mips(false) }
     }
 
     /// Colour, with or without a cutout.
     pub fn colour(img: &ImageBuf) -> Self {
-        Self { levels: if img.has_cutout() { img.generate_mip_chain_cutout(sylva_core::ALPHA_CUTOFF) } else { img.generate_mip_chain_srgb() } }
+        Self { levels: img.mips(true) }
     }
 
     pub fn texel_count(&self) -> f32 {

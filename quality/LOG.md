@@ -350,4 +350,28 @@ the crown's outline. Values go out on vertices and instances (glTF `TEXCOORD_1` 
 
 **Definitions and plans.** `docs/species-plan.md` lists 175 species, 60 of them for 1.0; `quality/species/` holds a definition for each new one (sizes with sources, photos, what makes it
 recognisable), checked by `tools/species/check.py`. Plans for steps 5 to 7 in `docs/plans/`. New `sylva freeze` remembers what every species comes out as, so that moving code can be shown to change nothing.
-`engines/unreal/check.py` imports a plant into Unreal in one command; `engines/bevy` does the same for Bevy. **Neither has completed a run yet.**
+`engines/unreal/check.py` imports a plant into Unreal in one command (first results below); `engines/bevy` does the same for Bevy and has not completed a run yet.
+
+## The export: manifest 2.1, compressed textures, engine tests (23 December 2026)
+
+**Unreal 5.7.4 import test.** Five of the six pass, on exports from before this section. Outline and covered area against our own pictures, three views:
+
+| Plant | Parts | Outline | Area | |
+|---|---|---|---|---|
+| Fly agaric | | 1.000 1.000 0.996 | 1.000 to 1.001 | PASS |
+| Sword fern | 88 | 1.000 1.000 1.000 | 0.989 0.991 0.976 | PASS |
+| Meadow grass | 227 | 0.998 1.002 0.997 | 1.003 1.004 0.997 | PASS |
+| Saguaro | 7,546 | 1.002 1.000 1.000 | 1.000 1.001 1.001 | PASS |
+| English oak | 5,141 | 1.000 1.000 1.000 | 0.98 0.98 0.97 | Within limits, measured by hand from the pictures of a run whose script failed at the end. To be run again |
+| Norway spruce | 11,081 | 0.988 | 1.023 | FAIL in the first run, by sampling (see `CHECK_CHANGES.md`). In the second the editor stopped while starting. To be run again |
+
+White specks in the pictures are single pixels up to a thousand times too bright; one of them turned the grass picture white through Unreal's glow, which the test now switches off. The oak's files give no
+reason for them (`FEEDBACK.md`).
+
+**Written, tests to follow:**
+- Manifest 2.1: how to use the impostor, the same block in glTF; light inside the plant in USD (`primvars:sylva:sky`).
+- `sylva build --ktx2`: BC7 and BC5 in KTX2 with our own mip levels (`crates/sylva-ktx`, no C or C++). Blocks in which a leaf's edge would move are encoded again: 8,589 texels -> 0 on the oak's cards.
+- Contract tests: what MAGE, Unreal and Blender read from an export (`crates/sylva-usd/tests`).
+- Gate 13, first part: the Khronos validator. Gate 3 compares glTF files too.
+- `sylva-core/src/wind.rs`: the motion of section 4 of the wind plan, with unit tests on made-up trees only. The plan's own script had used eight times the leaf area it says, so the gain of 6 has to be judged again.
+- Definitions: all 144 new species of the plan have one. 25 species with a recipe do not yet.

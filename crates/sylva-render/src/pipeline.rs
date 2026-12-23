@@ -1467,13 +1467,7 @@ fn upload_material_bg(
     [albedo, normal, orm, sss]: [&ImageBuf; 4],
 ) -> wgpu::BindGroup {
     let mk_view = |img: &ImageBuf, fmt: wgpu::TextureFormat| {
-        let mips = if fmt == wgpu::TextureFormat::Rgba8UnormSrgb && img.has_cutout() {
-            img.generate_mip_chain_cutout(sylva_core::ALPHA_CUTOFF)
-        } else if fmt == wgpu::TextureFormat::Rgba8UnormSrgb {
-            img.generate_mip_chain_srgb()
-        } else {
-            img.generate_mip_chain()
-        };
+        let mips = img.mips(fmt == wgpu::TextureFormat::Rgba8UnormSrgb);
         let mip_count = mips.len() as u32;
         let tex = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("mat_tex"),

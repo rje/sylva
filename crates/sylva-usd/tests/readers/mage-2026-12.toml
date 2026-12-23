@@ -1,0 +1,71 @@
+# What MAGE takes from an export. Read from mage-bake/src/sylva_import.rs, sha256 a0387ff7…bcced. Format: `Reader` in ../contract.rs.
+
+# Flags of `sylva build` that it uses.
+flags = ["--target", "--force-impostor", "--tex-res", "--out", "--seed", "--age", "--season", "--density"]
+
+field = [
+  { file = "manifest.json", at = "/display_name", is = "text" },
+  { file = "manifest.json", at = "/family", is = "text" },
+  { file = "manifest.json", at = "/tint_primvar", is = "text" },
+  { file = "manifest.json", at = "/impostor_recommended", is = "bool" },
+  { file = "manifest.json", at = "/has_accent", is = "bool" },
+  # Blossoms and fungi would be drawn without their textures.
+  { file = "manifest.json", at = "/has_accent", is = "bool", one_of = [true], when = "accent_mesh" },
+  # Any other word than `alpha_cards` means leaves without a cut-out.
+  { file = "manifest.json", at = "/lod_foliage_mode", is = "text", one_of = ["alpha_cards"], when = "cards" },
+  { file = "manifest.json", at = "/lod_foliage_mode", is = "text", one_of = ["opaque_decimated_3d"], when = "no_cards" },
+  { file = "manifest.json", at = "/lod_alpha_threshold", is = "number", min = 0.0, max = 1.0 },
+  { file = "manifest.json", at = "/lod_alpha_threshold", is = "number", min = 0.01, max = 0.99, when = "cards" },
+  { file = "manifest.json", at = "/lod_max_screen_height_fraction/LOD0", is = "number", min = 0.001, max = 1.0 },
+  { file = "manifest.json", at = "/lod_max_screen_height_fraction/LOD1", is = "number", min = 0.001, max = 1.0 },
+  { file = "manifest.json", at = "/lod_max_screen_height_fraction/LOD2", is = "number", min = 0.001, max = 1.0 },
+  { file = "manifest.json", at = "/lod_max_screen_height_fraction/LOD3", is = "number", min = 0.001, max = 1.0 },
+  # Without this one the impostor is left out, with no error.
+  { file = "manifest.json", at = "/lod_max_screen_height_fraction/Impostor", is = "number", min = 0.001, max = 1.0 },
+  { file = "manifest.json", at = "/wind_sway_recommended/amplitude_m", is = "number", min = 0.0 },
+  { file = "impostor_meta.json", at = "/projection", is = "text", one_of = ["hemi_octahedral"] },
+  { file = "impostor_meta.json", at = "/grid_size", is = "whole", min = 1.0 },
+  { file = "impostor_meta.json", at = "/radius_m", is = "number", min = 0.001 },
+  { file = "impostor_meta.json", at = "/center_m", is = "three" },
+  { file = "impostor_meta.json", at = "/crown/center", is = "three" },
+  { file = "impostor_meta.json", at = "/crown/half", is = "three", min = 0.0 },
+  # Without these words it takes the sun map's range for 1, with no error.
+  { file = "impostor_meta.json", at = "/normal_space", is = "text", contains = "4x-2" },
+]
+
+# Pictures in one row must have one size.
+image = [
+  { png = ["bark_albedo"] },
+  { png = ["bark_normal"] },
+  { png = ["bark_orm"] },
+  { png = ["leaf_albedo"], when = "opaque_leaves" },
+  { png = ["leaf_normal"], when = "opaque_leaves" },
+  { png = ["leaf_orm", "leaf_sss"], when = "opaque_leaves" },
+  { png = ["lod_card_albedo"], when = "cards", alpha = true },
+  { png = ["lod_card_normal"], when = "cards" },
+  { png = ["lod_card_orm", "lod_card_sss"], when = "cards" },
+  { png = ["accent_albedo"], when = "accent" },
+  { png = ["accent_normal"], when = "accent" },
+  { png = ["accent_orm"], when = "accent" },
+  { png = ["impostor_atlas"], alpha = true },
+  { png = ["impostor_normal_os", "impostor_depth"] },
+  { png = ["impostor_orm", "impostor_sss"] },
+  { png = ["impostor_sun"], alpha = true },
+]
+
+[[mesh]]
+file = "layers/lod_meshes.usdc"
+under = "/LODAssembly"
+groups = ["LOD0", "LOD1", "LOD2", "LOD3"]
+parts = ["Bark", "Foliage", "Accent"]
+attribute = [
+  { name = "points", is = "float3", per = "vertex" },
+  { name = "faceVertexCounts", is = "int", per = "face", min = 3.0, max = 3.0 },
+  { name = "faceVertexIndices", is = "int", per = "corner" },
+  { name = "normals", is = "float3", per = "vertex" },
+  { name = "primvars:st", is = "float2", per = "vertex" },
+  { name = "primvars:tangents", is = "float4", per = "vertex" },
+  { name = "primvars:{tint_primvar}", is = "float3", per = "vertex", min = 0.0 },
+  # Missing weights would mean a stiff plant, with no error.
+  { name = "primvars:sylva:windWeight", is = "float", per = "vertex", min = 0.0, max = 1.01 },
+]

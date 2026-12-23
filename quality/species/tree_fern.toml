@@ -1,0 +1,156 @@
+species = "Dicksonia antarctica"
+genus = "Dicksonia"
+name = "Soft tree fern"
+biome = "temperate"
+layer = "shrub"
+tree = true
+habitat = "Shaded wet gullies and creek banks in the forests of south-eastern Australia and Tasmania, under taller trees."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "A single thick upright trunk topped by one wide, flat-topped umbrella of very long lacy fronds that rise from the apex, arch out and droop at the tips. Young plants are a ground rosette; with age the trunk rises and thickens from its mat of roots, sometimes with buttresses at the base. Old plants in gullies may lean."
+branching = "No branches. Fronds come from the trunk tip in flushes (tiers): the new tier stands up as the older one droops and dies, clinging as a brown skirt below the crown."
+bark = "No bark. A rough, very thick mass of matted brown fibrous roots over persistent frond bases; soft, dark red-brown to near black when wet, often mossy. Near the crown, stubs of stipes and dense dark red-brown hairs."
+leaves = "Frond narrowly oblong, tapering to both ends, three times divided (3-pinnate), leathery and harsh to touch, dark glossy green above, paler below. Short stout dark-brown stipe, smooth with a clump of red-brown hairs at base; pale straw-coloured rachis. Pinnae oblong and pointed; ultimate segments small, toothed. Unrolling croziers are thick, covered in brown hair."
+flowers_fruit = "No flowers. Small round brown sori on the underside at the margins of fertile segments, one per lobe."
+seasons = "Evergreen. New croziers unroll in a ring in spring (September to November in its native southern hemisphere; spring in northern gardens); oldest fronds brown and hang."
+recognise = ["A thick, soft, fibrous brown trunk", "One crown of huge, finely divided dark green fronds spreading like an umbrella", "Hairy brown stipe bases and big coiled croziers at the centre", "A skirt of dead brown fronds"]
+confused_with = "Cyathea tree ferns (e.g. C. australis): slender hard trunk, scaly rough stipe bases that stay visible, often taller. A palm has coarse parallel-veined leaflets."
+
+[build]
+closest = "tree_fern"
+parts = ["trunk", "frond", "leaflet"]
+hard = "Fronds need three levels of division to look lacy, with a pale rachis; flat willow-shaped leaflets 0.28 x 0.055 m will read as a palm (ultimate segments are only 25-50 mm). Recipe height 4.2 m and trunk_radius 0.24 m (0.48 m diameter) are inside or just above the sourced 2-6 m and 0.3-0.46 m: the diameter is slightly over. Crown radius 2.4 m is within the sourced crown width up to 6 m. No sourced frond count per crown."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Dicksonia_antarctica_(Tasmanian_Tree_Fern)_-_Flickr_-_brewbooks.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Dicksonia_antarctica_%28Tasmanian_Tree_Fern%29_-_Flickr_-_brewbooks.jpg/1280px-Dicksonia_antarctica_%28Tasmanian_Tree_Fern%29_-_Flickr_-_brewbooks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "brewbooks from near Seattle, USA"
+sha256 = "6690f8879e528e91bedab72067ebe3e81371a30d73eeb36ed3e1ccddaa5b85ea"
+width = 1280
+height = 853
+note = "Low-trunked wild plant in Tasmania: a wide dome of very long arching 3-times divided fronds reaching the ground, brown dead fronds beneath."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Dicksonia_antarctica_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Dicksonia_antarctica_01.jpg/1280px-Dicksonia_antarctica_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "LBM1948"
+sha256 = "da22d99189b84263b66a331a77aa6aea02036550918eb1de07f4adba8c5907b0"
+width = 1280
+height = 841
+note = "Plant in forest: one crown spreading flat from the trunk top, a brown curtain of dead fronds hanging below it."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Dicksonia_antarctica_02.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Dicksonia_antarctica_02.jpg/1280px-Dicksonia_antarctica_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "LBM1948"
+sha256 = "d984ecc27e90ff91662697a8fe10ed46b9a3adf6b8e8825fc79a30ecaa4e67db"
+width = 1280
+height = 850
+note = "Trunks in a gully: thick, dark, rough and fibrous, one coated in moss, with dark stipes radiating from the top like umbrella ribs."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Wielangta_Dicksonia_antarctica_leaves_2.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Wielangta_Dicksonia_antarctica_leaves_2.jpg/1280px-Wielangta_Dicksonia_antarctica_leaves_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "JJ Harrison (https://www.jjharrison.com.au/)"
+sha256 = "34767c2538210368b4b21ab11c53dca10d6a7830ce846922eefe670bd6c118cf"
+width = 1280
+height = 853
+note = "Backlit frond part: a pale rachis carries long pinnae of small toothed pinnules joined along their bases, leaving a lacy pattern of gaps."
+
+[[photo]]
+shows = "branching"
+page = "https://commons.wikimedia.org/wiki/File:Dicksonia_antarctica_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Dicksonia_antarctica_03.jpg/1280px-Dicksonia_antarctica_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "LBM1948"
+sha256 = "47098975492a1bd4afdc6c5d02a36751c5d57b3cbef0071a50f642cc51ae364c"
+width = 1280
+height = 850
+note = "Several crowns in forest: many long dark stipes rise steeply from each centre and bend to hold the blades nearly flat, layered over one another."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Dicksonia_antarctica_Shoot.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Dicksonia_antarctica_Shoot.jpg/1280px-Dicksonia_antarctica_Shoot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "JJ Harrison (https://www.jjharrison.com.au/)"
+sha256 = "ada090afde2ba7fb85d58b42191126dfdd93613715b01b988d0cb8df6642ca8d"
+width = 1280
+height = 853
+note = "Unrolling crozier: a thick coil covered in pale and rust-red hair, pinnae coiled inside it, the lowest pinna already open."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Dicksonia_antarctica_(sorus).jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/2/20/Dicksonia_antarctica_%28sorus%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Wim de Winter"
+sha256 = "55e2cb1da14b1fbe264f5d89a7e70b179b4eb62d4cfe19d3197e9f275119a8de"
+width = 548
+height = 385
+note = "Underside of fertile segments: round sori packed in rows along the margins of small lobed segments."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 6.0
+source = "https://treesandshrubsonline.org/articles/dicksonia/dicksonia-antarctica/"
+quote = "Tasmania, where 10 to 20 ft is the usual height [Also https://vicflora.rbg.vic.gov.au/flora/taxon/9c9ecf70-9027-490a-b26e-add18d163bf7: \"Trunk erect, 2–12 m tall, thick\"] [Also https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Dicksonia~antarctica: \"commonly to 30 cm diam. and 4.5 m high but may get considerably larger\"] [Note: min from VicFlora's lower bound, max from the usual Tasmanian 20 ft]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.46
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Dicksonia~antarctica"
+quote = "Trunk thick, commonly to 30 cm diam. and 4.5 m high but may get considerably larger [Also https://treesandshrubsonline.org/articles/dicksonia/dicksonia-antarctica/: \"the tallest has a stem 14½ ft high and 4¾ ft in girth\"] [Note: max is that 4¾ ft girth divided by pi]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 6.0
+source = "https://anbg.gov.au/gnp/interns-2003/dicksonia-antarctica.html"
+quote = "large dark green roughly textured fronds in a spreading canopy of up to 6m in diameter [Note: min 3 m chosen for a grown plant with 1.5 m fronds]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 1.5
+max = 3.5
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Dicksonia~antarctica"
+quote = "Fronds mostly 1–3 m long, spreading; stipe to 30 cm long [...] lamina to 3.5 m long [Also https://vicflora.rbg.vic.gov.au/flora/taxon/9c9ecf70-9027-490a-b26e-add18d163bf7: \"up to 4 m long\"]"
+
+[[trait]]
+name = "stipe_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Dicksonia~antarctica"
+quote = "stipe to 30 cm long, green to yellowish brown [Note: min 0.15 m chosen under the quoted 'to' figure]"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.3
+max = 0.45
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/9c9ecf70-9027-490a-b26e-add18d163bf7"
+quote = "pinnae gradually reducing in length from 30–40 cm near mid-lamina to 10 cm at base [Also https://treesandshrubsonline.org/articles/dicksonia/dicksonia-antarctica/: \"the primary divisions up to 18 in. long\"]"
+
+[[trait]]
+name = "ultimate_segment_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://treesandshrubsonline.org/articles/dicksonia/dicksonia-antarctica/"
+quote = "The ultimate divisions are 1 to 2 in. long, 1⁄4 to 3⁄8 in. wide, pinnately lobed"

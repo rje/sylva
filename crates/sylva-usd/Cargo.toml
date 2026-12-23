@@ -13,3 +13,10 @@ serde_json.workspace = true
 image.workspace = true
 anyhow.workspace = true
 thiserror.workspace = true
+
+[dev-dependencies]
+sylva-gltf.workspace = true
+sylva-growth.workspace = true
+sylva-mesh.workspace = true
+sylva-species.workspace = true
+toml.workspace = true

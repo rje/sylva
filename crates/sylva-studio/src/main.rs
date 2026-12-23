@@ -350,7 +350,7 @@ impl StudioState {
             target,
             export_tex_res: 4096,
             write_usdz: false,
-            include_impostor: sylva_core::impostor_recommended(&recipe, asset.graph.height()),
+            include_impostor: sylva_core::impostor_recommended(&recipe, asset.drawn_height()),
             sun_azimuth: 42.0,
             sun_elevation: 44.0,
             show_mannequin: true,
@@ -904,7 +904,7 @@ fn draw_studio_ui(
                         fmt_commas(state.last_asset.nanite_cost().stored_triangles / 1000),
                         state.last_asset.nanite_cost().parts,
                         fmt_commas(state.last_asset.organs().len()),
-                        state.last_asset.traditional_cost().map_or("LODs: not built".to_string(), |t| {
+                        state.last_asset.traditional_cost(true).map_or("LODs: not built".to_string(), |t| {
                             let k: Vec<String> = t.levels.iter().take(4).map(|l| format!("{:.1}", l.triangles as f32 / 1000.0)).collect();
                             format!("LODs: {}K tris + impostor", k.join(" / "))
                         }),
@@ -3163,7 +3163,7 @@ fn run_mcp_server(initial_recipe: SpeciesRecipe) -> Result<()> {
                                 } else if force_imp {
                                     true
                                 } else {
-                                    sylva_core::impostor_recommended(&recipe, asset.graph.height())
+                                    sylva_core::impostor_recommended(&recipe, asset.drawn_height())
                                 };
                                 match export_asset_with_options(&asset, &recipe, &PathBuf::from(out_dir), ExportOptions { target, write_usdz, include_impostor: inc_imp, ue_external_refs: false }) {
                                     Ok(rep) => {

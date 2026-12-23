@@ -15,6 +15,7 @@ sylva-growth.workspace = true
 sylva-mesh.workspace = true
 sylva-usd.workspace = true
 sylva-gltf.workspace = true
+sylva-ktx.workspace = true
 sylva-render.workspace = true
 sylva-verify.workspace = true
 clap.workspace = true

@@ -49,6 +49,9 @@ enum Cmd {
         /// Also write glTF: `<id>.gltf` with levels of detail and `<id>_full.gltf` with every twig placed.
         #[arg(long)]
         gltf: bool,
+        /// Also write the textures block-compressed, with all mip levels (BC7 and BC5 in KTX2), for game engines.
+        #[arg(long)]
+        ktx2: bool,
         /// Also write pictures with their camera and light, for `engines/*` import tests.
         #[arg(long)]
         reference: bool,
@@ -412,7 +415,7 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Build { species, seed, age, season, target, tex_res, usdz, gltf, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
+        Cmd::Build { species, seed, age, season, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
             if !(128..=8192).contains(&tex_res) || !tex_res.is_power_of_two() {
                 anyhow::bail!("--tex-res must be a power of two in 128..=8192 (got {tex_res})");
             }
@@ -466,7 +469,7 @@ fn main() -> Result<()> {
             } else if force_impostor {
                 true
             } else {
-                sylva_core::impostor_recommended(&recipe, asset.graph.height())
+                sylva_core::impostor_recommended(&recipe, asset.drawn_height())
             };
             let out_dir = out.unwrap_or_else(|| PathBuf::from(format!("out/{}", recipe.id)));
             let t_usd = Instant::now();
@@ -478,9 +481,18 @@ fn main() -> Result<()> {
             )?;
             let usd_ms = t_usd.elapsed().as_secs_f32() * 1000.0;
             if gltf {
-                for p in sylva_gltf::export(&asset, &sylva_core::collision::capsules(&asset.graph), &out_dir)? {
+                let impostor = sylva_core::impostor(&asset, &recipe).filter(|_| include_impostor);
+                for p in sylva_gltf::export(&asset, &sylva_core::collision::capsules(&asset.graph), impostor.as_ref(), &out_dir)? {
                     println!("wrote {}", p.display());
                 }
+                let files = serde_json::json!({ "levels": format!("{}.gltf", recipe.id), "full": format!("{}_full.gltf", recipe.id) });
+                sylva_usd::add_to_manifest(&out_dir, "gltf", files)?;
+            }
+            if ktx2 {
+                let colours = if gltf { sylva_gltf::base_colors(&asset) } else { Vec::new() };
+                let made = sylva_ktx::plant::export(&asset, include_impostor, colours, &sylva_ktx::Modes56::default(), &out_dir)?;
+                println!("wrote {} compressed textures", made.len());
+                sylva_usd::add_to_manifest(&out_dir, "textures", serde_json::json!(made))?;
             }
             println!(
                 "Built {} (seed {}, target={}, tex={}px) -> {} | eff={:.2}M tris | uniq={}K tris | protos={} | bones={} | inst={} | gen={:.1}ms | usd={:.1}ms | size={:.2}MB",
@@ -680,7 +692,7 @@ fn main() -> Result<()> {
                         ExportOptions {
                             target: TargetProfile::Ue57,
                             write_usdz: false,
-                            include_impostor: sylva_core::impostor_recommended(r, a.graph.height()),
+                            include_impostor: sylva_core::impostor_recommended(r, a.drawn_height()),
                             ue_external_refs: false,
                         },
                     )?;
@@ -781,7 +793,7 @@ fn main() -> Result<()> {
                     n.stored_triangles / 1000, n.trunk_triangles / 1000, n.parts, n.largest_part_triangles as f32 / 1000.0,
                     n.instances, n.bones, n.vertices_per_triangle, n.placed_triangles as f32 / 1e6
                 );
-                if let Some(t) = a.traditional_cost() {
+                if let Some(t) = a.traditional_cost(true) {
                     let levels: Vec<String> = t.levels.iter().map(|l| format!("{} {:.1}K/{}", l.name, l.triangles as f32 / 1000.0, l.materials)).collect();
                     println!("    traditional  {} (triangles/draw calls) | {:.0} MB of maps", levels.join(" | "), t.texture_mb);
                 }

@@ -126,11 +126,7 @@ pub fn leaf_ref(asset: &GeneratedAsset) -> Vec3 {
     asset.leaf_tint.max(Vec3::splat(0.025))
 }
 
-/// Per-instance hue shift, identical to the instanced (Nanite) path.
-pub fn instance_tint(seasonal_tint: f32) -> Vec3 {
-    let t = seasonal_tint * 2.0 - 1.0;
-    Vec3::new(1.0 + t * 0.16, 1.0 + t * 0.07, 1.0 - t * 0.10)
-}
+pub(crate) use sylva_core::instance_tint;
 
 /// Eigenvectors (columns, ascending eigenvalue) of a symmetric 3x3 matrix by Jacobi rotation.
 pub(crate) fn eigen_sym(m: Mat3) -> [Vec3; 3] {

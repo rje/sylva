@@ -66,8 +66,8 @@ impl GeneratedAsset {
         }
     }
 
-    /// `None` until the detail levels have been built.
-    pub fn traditional_cost(&self) -> Option<TraditionalCost> {
+    /// `None` until the detail levels have been built. `impostor`: whether one goes with them.
+    pub fn traditional_cost(&self, impostor: bool) -> Option<TraditionalCost> {
         let l = self.lods.as_ref()?;
         let mut levels: Vec<LevelCost> = l
             .levels
@@ -88,11 +88,14 @@ impl GeneratedAsset {
                 }
             })
             .collect();
-        levels.push(LevelCost { name: "Impostor".into(), triangles: 2, masked_triangles: 2, materials: 1, screen_size: LOD_SCREEN_SIZES[4] });
+        let impostor = impostor && l.impostor_atlas.is_some();
+        if impostor {
+            levels.push(LevelCost { name: "Impostor".into(), triangles: 2, masked_triangles: 2, materials: 1, screen_size: LOD_SCREEN_SIZES[4] });
+        }
         // What one season needs at a time.
         let maps: [&Option<ImageBuf>; 8] =
             [&l.lod_card_albedo, &l.lod_card_normal, &l.lod_card_orm, &l.lod_card_sss, &l.impostor_atlas, &l.impostor_normal_os, &l.impostor_orm, &l.impostor_sun];
-        let texels: f32 = maps.iter().filter_map(|m| m.as_ref()).map(|m| m.width as f32 * m.height as f32).sum();
+        let texels: f32 = maps[..if impostor { 8 } else { 4 }].iter().filter_map(|m| m.as_ref()).map(|m| m.width as f32 * m.height as f32).sum();
         Some(TraditionalCost { levels, texture_mb: texels * 4.0 / 3.0 / 1_048_576.0 })
     }
 }

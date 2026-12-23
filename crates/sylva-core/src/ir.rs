@@ -187,6 +187,12 @@ pub fn curve_at(pts: &[Vec3], i: usize, t: f32) -> (Vec3, Vec3) {
     (p, d)
 }
 
+/// What the colour of a placed part, its wood included, is multiplied by. `shader.wgsl` has the same.
+pub fn instance_tint(seasonal_tint: f32) -> Vec3 {
+    let t = seasonal_tint * 2.0 - 1.0;
+    Vec3::new(1.0 + t * 0.16, 1.0 + t * 0.07, 1.0 - t * 0.10)
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct OrganInstanceTable {
     pub lineage: Vec<LineageId>,

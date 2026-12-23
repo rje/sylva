@@ -7,6 +7,7 @@ members = [
     "crates/sylva-species",
     "crates/sylva-usd",
     "crates/sylva-gltf",
+    "crates/sylva-ktx",
     "crates/sylva-render",
     "crates/sylva-verify",
     "crates/sylva-cli",
@@ -41,6 +42,7 @@ sylva-growth = { path = "crates/sylva-growth" }
 sylva-mesh = { path = "crates/sylva-mesh" }
 sylva-species = { path = "crates/sylva-species" }
 sylva-usd = { path = "crates/sylva-usd" }
+sylva-ktx = { path = "crates/sylva-ktx" }
 sylva-gltf = { path = "crates/sylva-gltf" }
 sylva-render = { path = "crates/sylva-render" }
 sylva-verify = { path = "crates/sylva-verify" }
@@ -49,6 +51,10 @@ sylva-verify = { path = "crates/sylva-verify" }
 opt-level = 3
 lto = "thin"
 codegen-units = 1
+
+# Line numbers in backtraces are enough; full debug symbols take gigabytes.
+[profile.dev]
+debug = "line-tables-only"
 
 # Tests grow whole plants; unoptimised they take ten minutes.
 [profile.test]

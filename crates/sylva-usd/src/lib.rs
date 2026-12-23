@@ -522,6 +522,15 @@ pub fn export_asset_with_options(
     })
 }
 
+/// Adds a field to the manifest in `dir`, for files written after it.
+pub fn add_to_manifest(dir: &Path, key: &str, value: serde_json::Value) -> Result<()> {
+    let path = dir.join("manifest.json");
+    let mut manifest: serde_json::Value = serde_json::from_slice(&std::fs::read(&path)?)?;
+    manifest[key] = value;
+    std::fs::write(&path, serde_json::to_string_pretty(&manifest)?)?;
+    Ok(())
+}
+
 /// Which impostor textures were baked.
 #[derive(Clone, Copy)]
 struct ImpostorMaps {
@@ -608,8 +617,9 @@ fn build_manifest_json(
         "weathered_snag" | "fallen_log" | "forest_floor_debris"
     );
     let emitted_bone_count = if is_static_deadwood { 0 } else { asset.graph.skeleton.len() };
-    let manifest = serde_json::json!({
-        "schema_version": "2.0",
+    let impostor = sylva_core::impostor(asset, recipe).filter(|_| maps.atlas);
+    let mut manifest = serde_json::json!({
+        "schema_version": "2.1",
         "species_id": asset.species_id,
         "display_name": asset.display_name,
         "family": recipe.family,
@@ -628,7 +638,7 @@ fn build_manifest_json(
         "instance_count": asset.graph.organs.len(),
         "bone_count": emitted_bone_count,
         "cost_nanite": asset.nanite_cost(),
-        "cost_traditional": asset.traditional_cost(),
+        "cost_traditional": asset.traditional_cost(maps.atlas),
         "lod_triangles": lod_tris,
         "lod_max_screen_height_fraction": lod_screen,
         "uv_convention": "v_up (OpenUSD st: v = 0 is the bottom image row)",
@@ -669,7 +679,32 @@ fn build_manifest_json(
             "frequency_hz": wind_freq,
             "gust_strength": wind_gust,
         },
+        "wind_sway_basis": "family_table",
+        // Seasons whose impostor has colours of its own. The others look like summer.
+        "season_maps": impostor.iter().flat_map(|i| i.maps.keys()).collect::<Vec<_>>(),
     });
+    let lit = |p: &sylva_core::PrototypeMesh| [&p.wood, &p.foliage, &p.accent].iter().any(|m| !m.sky.is_empty());
+    if !asset.graph.organs.sky.is_empty() || !asset.skeleton_mesh.sky.is_empty() || asset.prototypes.iter().any(lit) {
+        // Share of the open sky's light that reaches a surface with normal n. A placed part multiplies two of them: its own, with n in
+        // the part's space, and its instance's, with n in the plant's.
+        manifest["sky"] = serde_json::json!({
+            "usd_primvar": "sylva:sky",
+            // Already worked out for the vertex: x for its normal, y for the opposite one.
+            "gltf_vertex": "TEXCOORD_1",
+            // USD, and placed parts in glTF.
+            "formula": "max(0, w + dot(xyz, n))",
+        });
+        if !asset.graph.organs.sky.is_empty() {
+            manifest["sky"]["gltf_instance"] = "_SKY".into();
+        }
+    }
+    if !asset.graph.organs.is_empty() {
+        // Multiplies the colour of a placed part, wood and all. Detail levels and the impostor have it in their pictures.
+        manifest["instance_tint"] = serde_json::json!({ "usd_primvar": "sylva:instanceTint", "gltf_instance": "_TINT" });
+    }
+    if let Some(i) = impostor {
+        manifest["impostor"] = serde_json::json!(i);
+    }
     serde_json::to_string_pretty(&manifest).context("serialize manifest.json")
 }
 
@@ -848,6 +883,10 @@ struct MeshLinks<'a> {
     skel_weights: bool,
 }
 
+fn sky_values(sky: &[glam::Vec4]) -> Vec<gf::Vec4f> {
+    sky.iter().map(|s| gf::vec4f(s.x, s.y, s.z, s.w)).collect()
+}
+
 fn write_mesh_prim(
     data: &mut sdf::Data,
     path: &str,
@@ -912,6 +951,10 @@ fn write_mesh_prim(
             "vertex",
             &mut props,
         )?;
+    }
+
+    if !mesh.sky.is_empty() && mesh.sky.len() == mesh.positions.len() {
+        add_attr_with_interp(data, path, "primvars:sylva:sky", "float4[]", Value::Vec4fVec(sky_values(&mesh.sky)), "vertex", &mut props)?;
     }
 
     if !mesh.positions.is_empty() && !mesh.bone_ids.is_empty() && mesh.bone_ids.len() == mesh.positions.len() {
@@ -2322,6 +2365,11 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
         add_attr(&mut data, &inst_path, "positions", "point3f[]", Value::Vec3fVec(positions.clone()), false, &mut iprops)?;
         add_attr(&mut data, &inst_path, "orientations", "quath[]", Value::QuathVec(orientations), false, &mut iprops)?;
         add_attr(&mut data, &inst_path, "scales", "float3[]", Value::Vec3fVec(scales), false, &mut iprops)?;
+        let tints = org.seasonal_tint.iter().map(|&t| sylva_core::instance_tint(t)).map(|c| gf::vec3f(c.x, c.y, c.z)).collect();
+        add_attr_with_interp(&mut data, &inst_path, "primvars:sylva:instanceTint", "color3f[]", Value::Vec3fVec(tints), "varying", &mut iprops)?;
+        if org.sky.len() == org.len() {
+            add_attr_with_interp(&mut data, &inst_path, "primvars:sylva:sky", "float4[]", Value::Vec4fVec(sky_values(&org.sky)), "varying", &mut iprops)?;
+        }
         if is_ue57 && has_skel {
             add_rel(&mut data, &inst_path, "skel:skeleton", &[&skel_path], &mut iprops)?;
             add_attr(&mut data, &inst_path, "unreal:naniteAssembly:bindJoints", "int[]", Value::IntVec(bind_joints), false, &mut iprops)?;
@@ -3395,6 +3443,8 @@ mod tests {
                 half_extent_m: 1.0,
                 cell_pad_fraction: 0.05,
                 alpha_cutoff: sylva_core::ALPHA_CUTOFF,
+                sun_range: sylva_core::SUN_RANGE,
+                max_level: sylva_core::IMPOSTOR_LEVEL_MAX,
                 depth_shadow: 0.0,
                 depth_shadow_winter: 0.0,
                 crown: Default::default(),
