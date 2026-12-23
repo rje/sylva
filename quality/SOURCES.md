@@ -1,6 +1,21 @@
 # Sources
 
-Everything from outside that is shipped, or used for comparison. Nothing here is shipped yet.
+Everything from outside that is shipped, or used for comparison.
+
+## Shipped
+
+Surfaces in `crates/sylva-mesh/surfaces`, made from these with `tools/surfaces/prepare.py`. All are in the public domain (CC0),
+so exports carry no conditions. Growth, shape and placement stay generated; only bark and leaf surfaces come from scans.
+
+| Surface | Source | License | What we changed |
+|---|---|---|---|
+| `oak_bark` | [ambientCG Bark001](https://ambientcg.com/a/Bark001) | CC0 | strips joined into a tile of one square metre, broad shading evened out |
+| `oak_leaves` | [*Quercus robur*, sheet QFA0654641](https://www.gbif.org/occurrence/6391696407), Herbier Louis-Marie, Université Laval | CC0, stated for the record and for the image | six leaves cut out, outlines traced to meshes, colour kept only relative to each leaf's average, relief taken from the veins. File hash (SHA-256) starts f8aed543c53e94df |
+
+The leaf sheet was downloaded from the herbarium's own server. Collections that refuse automated downloads, or that state no
+license for the image itself, are not used.
+
+## For comparison only
 
 | Item | Source | License | How it was made | Used for |
 |---|---|---|---|---|

@@ -148,7 +148,28 @@ def meshes(actor):
     return found
 
 
-def place(folder, location=None):
+def keep_thin_parts(actor, how=None):
+    """Stops Nanite from dropping needles and blades that are thinner than a pixel, which is what it does by default.
+
+    Voxels keep a crown full at any distance, but need "Nanite Foliage" (r.Nanite.Foliage) in the project's settings.
+    Without it, triangles that remain are widened instead."""
+    if how is None:
+        foliage = unreal.SystemLibrary.get_console_variable_int_value("r.Nanite.Foliage") > 0
+        how = unreal.NaniteShapePreservation.VOXELIZE if foliage else unreal.NaniteShapePreservation.PRESERVE_AREA
+    editor = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    done = set()
+    for comp in meshes(actor):
+        mesh = comp.static_mesh if isinstance(comp, unreal.StaticMeshComponent) else None
+        if not mesh or mesh in done or not any(m and "Foliage" in m.get_name() for m in comp.get_materials()):
+            continue
+        done.add(mesh)
+        settings = editor.get_nanite_settings(mesh)
+        settings.set_editor_property("shape_preservation", how)
+        editor.set_nanite_settings(mesh, settings, apply_changes=True)
+    return len(done)
+
+
+def place(folder, location=None, thin_parts=None):
     """Puts the plant in the open level and returns its actor."""
     with open(os.path.join(folder, "manifest.json")) as f:
         manifest = json.load(f)
@@ -162,4 +183,5 @@ def place(folder, location=None):
             for kind, inst in made.items():
                 if now and kind in now.get_name():
                     comp.set_material(slot, inst)
+    keep_thin_parts(actor, thin_parts)
     return actor

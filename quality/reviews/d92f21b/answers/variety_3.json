@@ -1,0 +1,10 @@
+[
+{"image":"01","same":[],"odd":[3],"because":"3 is a narrow conical spruce-like conifer; the other seven are broad-crowned broadleaf trees (oak-like), each with its own crown outline and low limbs."},
+{"image":"02","same":[],"odd":[],"because":"All eight are the same kind of sword-fern-like clump. The upright fronds, the arching side fronds and the brown fronds on the ground lie differently in each."},
+{"image":"03","same":[],"odd":[],"because":"All eight are groups of fly agarics. The number, ages, positions and lean of the mushrooms differ in every group; 3 and 5 have a similar mix but the mushrooms themselves differ."},
+{"image":"04","same":[],"odd":[],"because":"All eight are saguaro cacti. Number, height and position of the arms differ; 1 and 2 both have one right-hand arm, but it leaves the trunk at a different height and has a different length."},
+{"image":"05","same":[],"odd":[],"because":"All eight are the same kind of tufted grass with open seed heads. The stems, seed heads and leaf tufts are arranged differently in each, including the similar-looking 6 and 7."},
+{"image":"06","same":[],"odd":[],"because":"All eight are narrow conical spruces and look much alike, but the branch tips, gaps and lowest branches do not match between any two."},
+{"image":"07","same":[],"odd":[],"because":"All eight are broad-crowned oak-like trees. Crown outline, trunk lean and the low limbs differ in each."},
+{"image":"08","same":[[2,7]],"odd":[],"because":"2 and 7 are the same picture: the arm in front, the bulge on the right, the spines and the shadow match exactly, with no pixel difference when overlaid. All eight are saguaro cacti and the others differ in their arms."}
+]

@@ -1,0 +1,299 @@
+[
+ {
+  "image": "01",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "skin between the ribs, lower trunk",
+    "what": "fine horizontal smearing across the ribs instead of speckled, corky skin"
+   }
+  ],
+  "worst": "horizontally smeared skin on the brown corky base"
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "hanging shoots throughout",
+    "what": "needles are tiny and sparse on long thread-like twigs, so the foliage reads as larch or tamarisk rather than dense spruce shoots"
+   }
+  ],
+  "worst": "wispy thread-like shoots with tiny sparse needles"
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles on the twigs in the foreground",
+    "what": "needles are broad flat triangular blades, wide at the base and tapering to a long point, like bamboo leaves or thorns rather than narrow four-sided spruce needles"
+   },
+   {
+    "kind": "streaks",
+    "where": "trunk bark, upper centre right below the branch",
+    "what": "fine bark grain is pulled out into stretched dimples around the branch base"
+   },
+   {
+    "kind": "plastic",
+    "where": "trunk bark plates",
+    "what": "bark is soft, smooth and evenly dimpled like leather or clay, without crisp flaking scales"
+   }
+  ],
+  "worst": "needles are flat triangular blades"
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk and the side branch",
+    "what": "the same small bark block repeats in a regular grid of rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "side branch at left, a little way out from the trunk",
+    "what": "a hard line runs around the branch where two pieces meet and the bark does not line up"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "trunk bark",
+    "what": "bark forms small square knobs like woven or reptile skin instead of long vertical ridges and furrows"
+   }
+  ],
+  "worst": "bark block repeating in an obvious grid"
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "08",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaves in the foreground, centre",
+    "what": "lobes are many, narrow and tooth-like, making a saw-edged outline instead of a few broad rounded oak lobes"
+   }
+  ],
+  "worst": "saw-toothed leaf outline with too many small lobes"
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "undersides of the upright central fronds",
+    "what": "sori are small separate beads scattered in loose rows across the leaflet instead of large, crowded round sori in a row either side of the midrib"
+   }
+  ],
+  "worst": "tiny bead-like sori scattered over flat leaflets"
+ },
+ {
+  "image": "10",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "caps and warts",
+    "what": "warts are smooth rounded pebbles like melted wax or icing, and the caps look like painted vinyl; the real warts are rough, crumbly and angular"
+   },
+   {
+    "kind": "streaks",
+    "where": "cap skin, most visible on the front right cap",
+    "what": "colour and relief are drawn out in radial lines from the top to the rim"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "rim of the front right cap",
+    "what": "a clean flat white band runs round the edge like a painted stripe instead of ragged veil remains"
+   }
+  ],
+  "worst": "smooth pebble-like warts that look like wax"
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles on the near branch, left to centre",
+    "what": "needles are flat, wide-based triangular spikes like thorns, not slim blunt needles of even width"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "shoot tip at the far left edge",
+    "what": "needles burst from one point as a flat star-shaped rosette"
+   }
+  ],
+  "worst": "thorn-like triangular needles and the star-shaped tuft at the left"
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "side twigs across the picture",
+    "what": "needles are short, thin and sparse on long bare brown twigs, giving a feathery look unlike dense spruce shoots"
+   }
+  ],
+  "worst": "sparse feathery needles on long bare twigs"
+ },
+ {
+  "image": "13",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "green skin between the spine rows, strongest centre and right",
+    "what": "skin texture is smeared sideways into long blurred strokes"
+   },
+   {
+    "kind": "seams",
+    "where": "middle of the rib faces, centre and lower centre",
+    "what": "the smeared strokes meet at an angle along a visible line, making a herringbone join"
+   },
+   {
+    "kind": "plastic",
+    "where": "skin and oval scars",
+    "what": "skin looks like soft moulded rubber or clay, with clean oval dents for scars"
+   }
+  ],
+  "worst": "sideways smeared skin texture"
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "acorns and their cups",
+    "what": "acorn cups are smooth faceted lumps without scales and look like moulded clay"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "acorns at centre left and upper right",
+    "what": "cups are angular low-detail polygons, and the acorns are threaded along a straight stalk like beads"
+   }
+  ],
+  "worst": "smooth, faceted acorn cups without scales"
+ },
+ {
+  "image": "15",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "skin between the ribs, centre right",
+    "what": "fine horizontal smearing across the rib faces"
+   },
+   {
+    "kind": "plastic",
+    "where": "rib surfaces and oval scars",
+    "what": "even green skin with soft dents looks like moulded rubber"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "centre, where a rib ends",
+    "what": "the spined rib stops abruptly and continues as a thin bare sharp fold with no spines"
+   }
+  ],
+  "worst": "rib that ends abruptly in a bare fold, with smeared skin around it"
+ },
+ {
+  "image": "16",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "flowering stems",
+    "what": "stems are smooth, evenly coloured straight tubes like plastic rods or wire"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "joints on the stems",
+    "what": "nodes are small red-brown beads stuck on the stem rather than slight swellings with a leaf sheath"
+   }
+  ],
+  "worst": "smooth rod-like stems with red bead joints"
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk and branch",
+    "what": "bark is stretched into continuous vertical lines from top to bottom with no cracks or plates"
+   },
+   {
+    "kind": "seams",
+    "where": "branch at upper left, near the trunk",
+    "what": "the branch ends in a hard step where a thicker piece meets the collar"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "trunk surface",
+    "what": "straight parallel flutes like a column or curtain instead of broken oak ridges"
+   }
+  ],
+  "worst": "bark stretched into long vertical stripes"
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "tan skin on all ribs",
+    "what": "texture is smeared horizontally into blurred bands"
+   },
+   {
+    "kind": "plastic",
+    "where": "skin and oval scars",
+    "what": "surface looks like soft clay or moulded rubber with neat oval dimples instead of rough cork"
+   },
+   {
+    "kind": "seams",
+    "where": "vertical edge right of centre",
+    "what": "a hard straight vertical line where two rib surfaces meet with different shading"
+   }
+  ],
+  "worst": "clay-like, sideways smeared skin with neat oval dimples"
+ },
+ {
+  "image": "19",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "left and right edges of the trunk",
+    "what": "bark is drawn out into long thin vertical lines near the outline, unlike the plates in the middle"
+   }
+  ],
+  "worst": "bark stretched into thin lines along the trunk edges"
+ },
+ {
+  "image": "20",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "all ridges",
+    "what": "ridges are soft, rounded and smooth like melted wax or draped cloth, without crisp broken edges or grain"
+   },
+   {
+    "kind": "streaks",
+    "where": "ridge faces, left and centre",
+    "what": "fine detail is pulled into wavy flowing lines like smeared paint"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "bark ridges",
+    "what": "ridges flow and curl like folds of fabric instead of breaking into angular blocky plates"
+   }
+  ],
+  "worst": "melted, wax-like bark ridges"
+ }
+]

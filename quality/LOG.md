@@ -187,3 +187,16 @@ Answers, order, hashes and small pictures are in `quality/reviews/eeadaf0`; ever
 **Young broadleaves.** Their leaves were scaled so that a small crown had about three times the leaves per area of a grown
 one: a solid ball. Now the number goes with the crown's area, and young stems are slender. Grown trees are unchanged (oak gates
 4 and 5 as before). `sylva views --age` draws any age.
+
+**Second blind review (d92f21b), and a second method: surfaces from scans.** 15 fresh reviewers and one second look; every
+planted fault was caught. Gates 5 and 7 pass (18 of 18 names). Gate 8 fails: the artist's model was picked 120 of 120 times.
+Gate 9 fails on one real slit in the saguaro's skin. Gate 20 fails with 29 majority faults. The words that came back most were
+"plastic", "flat colour", "smeared" for ours, and "photographic" for the other. Drawing surfaces with noise has now failed twice,
+so bark and leaves come from public-domain scans instead; growth and shape stay ours.
+- Oak: bark from a scanned trunk, and six real leaves from a herbarium sheet with their veins, lobes and ears at the base. Traced
+  meshes use about 63 triangles a leaf where the drawn ones used about 100, so the tree draws 56M triangles instead of 75M.
+  Gate 4 clean, gate 5 99 of 100, lobes a side 4.5 to 6.25 (published 3 to 7).
+- `tools/surfaces/prepare.py` makes the surfaces, `quality/SOURCES.md` lists the sources.
+- Unreal: Nanite drops anything thinner than a pixel by default, which left the spruce bare. The importer now turns on voxels
+  where the project allows "Nanite Foliage", and otherwise widens the triangles that remain. All six exemplars are drawn by 5.7.
+- Worse: the program grows by 9 MB of pictures. Every oak has the same six leaf shapes, turned over, resized and bent.

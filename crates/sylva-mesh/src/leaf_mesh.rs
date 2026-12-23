@@ -205,13 +205,13 @@ fn build_blade_edges(rows: &[Edges], rib: usize, petiole: f32, length: f32, widt
     }
     m.recompute_normals();
     if !draft {
-        add_petiole(&mut m, pet, (width * 0.022).clamp(0.0008, 0.0028), tint * 0.45 + Vec3::new(0.06, 0.05, 0.028));
+        add_petiole(&mut m, pet, (width * 0.022).clamp(0.0008, 0.0028), tint * 0.45 + Vec3::new(0.06, 0.05, 0.028), Vec2::new(0.5, 0.04));
     }
     m
 }
 
-/// Closed 3-sided petiole from inside the twig to just past the blade base (8 triangles).
-fn add_petiole(m: &mut MeshData, len: f32, r0: f32, color: Vec3) {
+/// Closed 3-sided petiole from inside the twig to just past the blade base (8 triangles), textured with one point.
+pub(crate) fn add_petiole(m: &mut MeshData, len: f32, r0: f32, color: Vec3, uv: Vec2) {
     if len < 0.002 {
         return;
     }
@@ -220,7 +220,7 @@ fn add_petiole(m: &mut MeshData, len: f32, r0: f32, color: Vec3) {
         for k in 0..3 {
             let a = k as f32 * TAU / 3.0;
             let d = Vec3::new(a.cos(), a.sin(), 0.0);
-            push_vert(m, d * r + Vec3::Z * z, Vec2::new(0.5, 0.04), color, 0.7);
+            push_vert(m, d * r + Vec3::Z * z, uv, color, 0.7);
             // Rounded over the ends, so that the caps are lit from their own side.
             *m.normals.last_mut().unwrap() = (d + Vec3::Z * end).normalize();
         }
@@ -269,7 +269,7 @@ fn build_maple_palmate_leaf(length: f32, width: f32, curl: f32, fold: f32, tint:
     }
     m.recompute_normals();
     if !draft {
-        add_petiole(&mut m, pet, (width * 0.018).clamp(0.0010, 0.0020), tint * 0.34 + Vec3::new(0.08, 0.046, 0.026));
+        add_petiole(&mut m, pet, (width * 0.018).clamp(0.0010, 0.0020), tint * 0.34 + Vec3::new(0.08, 0.046, 0.026), Vec2::new(0.5, 0.04));
     }
     m
 }

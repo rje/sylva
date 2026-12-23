@@ -778,12 +778,22 @@ pub fn passes(rows: &[Row], inside: usize, lim: &TraitLimits) -> bool {
     inside as u64 >= lim.inside_min && rows.iter().all(|r| r.spread >= lim.spread_min)
 }
 
+/// Gives scanned leaves, which share one picture, texture coordinates of their own, as drawn leaves have.
+fn lay_out_leaves(a: &mut GeneratedAsset, r: &SpeciesRecipe) {
+    let Some(name) = r.foliage.scan.as_deref() else { return };
+    let mut known = std::collections::HashMap::new();
+    for uv in a.prototypes.iter_mut().flat_map(|p| &mut p.foliage.uvs) {
+        *uv = *known.entry([uv.x.to_bits(), uv.y.to_bits()]).or_insert_with(|| sylva_mesh::surfaces::on_leaf(name, *uv).unwrap_or(*uv));
+    }
+}
+
 pub fn sample(r: &SpeciesRecipe, traits: &[Trait], seeds: u64) -> Vec<Vec<Option<f32>>> {
     (0..seeds)
         .into_par_iter()
         .map(|k| {
             let seed = sylva_core::splitmix64(r.default_seed ^ (k << 32)) >> 16;
-            let a = generate_as(r, seed, Season::Summer, options());
+            let mut a = generate_as(r, seed, Season::Summer, options());
+            lay_out_leaves(&mut a, r);
             traits.iter().map(|t| measure(&t.name, &a, r, seed)).collect()
         })
         .collect()

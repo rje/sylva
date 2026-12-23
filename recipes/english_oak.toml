@@ -60,6 +60,7 @@ whip_length = 3.6                 # drooping whip strand length (m) [0.5..9.0], 
 exposed_roots = 6                 # ground-hugging buttress roots [0..10]
 
 [bark]
+scan = "oak_bark"                 # scanned surface used in place of the drawn style
 style = "furrowed_oak"            # furrowed_oak | birch_lenticel | willow_ridged | scots_pine_plated | spruce_scaly | palm_ringed | smooth_grey | weathered_grey | green_culm | fibrous_fern | cypress_fibrous
 base_color = [0.21, 0.16, 0.11]   # lower trunk linear RGB [0..1] (NOT sRGB hex!)
 crevice_color = [0.05, 0.04, 0.03]# deep furrow linear RGB [0..1]
@@ -71,6 +72,7 @@ displacement_freq = 12.0          # circumferential ridge frequency [4..24]
 base_moss = 0.34                  # lower trunk/root moss tint [0..1]
 
 [foliage]
+scan = "oak_leaves"               # scanned leaves used in place of the drawn shape
 leaf_shape = "oak_lobed"          # oak_lobed | birch_serrate | willow_lanceolate | pine_needle_fascicle | spruce_needle_spray | maple_palmate | olive_narrow | cypress_scale | ivy_lobed | rhododendron_oblong | buxus_oval
 deciduous = true                  # true = drops foliage in winter variant
 prototype_count = 12              # requested twig modules [4..32] (unreferenced buckets pruned in USD)
@@ -80,7 +82,7 @@ leaf_width = 0.063                # individual leaf blade width (m) [0.005..0.25
 twig_length = 0.80                # twig prototype length (m) [0.35..2.2]
 twig_color = [0.13, 0.095, 0.060]
 canopy_density = 1.35             # terminal socket instance density multiplier [0.10..3.20] (airy sky holes!)
-summer_color = [0.042, 0.092, 0.024] # deep matt green
+summer_color = [0.052, 0.094, 0.027] # deep matt green
 spring_color = [0.11, 0.26, 0.05] # natural tender spring green (linear RGB [0..1])
 autumn_color = [0.38, 0.18, 0.04] # russet-bronze oak autumn (linear RGB [0..1])
 sss_color = [0.28, 0.44, 0.08]    # backlit translucency linear RGB [0..1]
@@ -94,7 +96,7 @@ crown_radius = [9.0, 12.5]
 trunk_radius = [0.38, 0.58]
 leaf_length = [0.085, 0.15]
 leaf_width = [0.045, 0.075]
-lobes = [3.5, 6.4]
+lobes = [2.6, 4.4]
 acorn_length = [0.0212, 0.0285]
 acorn_stalk_length = [0.035, 0.11]
 petiole_length = [0.0035, 0.0072]

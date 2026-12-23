@@ -1,0 +1,165 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": []
+ },
+ {
+  "image": "03",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.5,
+    "y": 0.41,
+    "what": "The bottom of the cactus stem is missing: it ends in a ragged, saw-toothed edge in mid-air, well above the ground where its shadow starts"
+   },
+   {
+    "kind": "floating",
+    "x": 0.445,
+    "y": 0.402,
+    "what": "Spine clusters hang in the air below the cut end of the stem, attached to nothing"
+   }
+  ]
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": []
+ },
+ {
+  "image": "06",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.543,
+    "y": 0.056,
+    "what": "Black jagged slit in the stem skin between two ribs, a hole through the surface"
+   }
+  ]
+ },
+ {
+  "image": "07",
+  "faults": []
+ },
+ {
+  "image": "08",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.48,
+    "y": 0.74,
+    "what": "All the leaf blades are flat blank white, while the stems are green"
+   },
+   {
+    "kind": "untextured",
+    "x": 0.45,
+    "y": 0.2,
+    "what": "The seed heads are also blank white/grey with no proper surface"
+   }
+  ]
+ },
+ {
+  "image": "09",
+  "faults": []
+ },
+ {
+  "image": "10",
+  "faults": []
+ },
+ {
+  "image": "11",
+  "faults": []
+ },
+ {
+  "image": "12",
+  "faults": []
+ },
+ {
+  "image": "13",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.494,
+    "y": 0.168,
+    "what": "A band of foliage is missing below the top of the tree: bare trunk and bare branch stubs between the leafy tip and the rest of the crown"
+   }
+  ]
+ },
+ {
+  "image": "14",
+  "faults": [
+   {
+    "kind": "other",
+    "x": 0.585,
+    "y": 0.747,
+    "what": "A dead straight, dark, horizontal bar sticks out from the trunk and changes abruptly to a thin twig at its right end; it does not look like a natural branch"
+   }
+  ]
+ },
+ {
+  "image": "15",
+  "faults": []
+ },
+ {
+  "image": "16",
+  "faults": []
+ },
+ {
+  "image": "17",
+  "faults": []
+ },
+ {
+  "image": "18",
+  "faults": []
+ },
+ {
+  "image": "19",
+  "faults": []
+ },
+ {
+  "image": "20",
+  "faults": []
+ },
+ {
+  "image": "21",
+  "faults": []
+ },
+ {
+  "image": "22",
+  "faults": []
+ },
+ {
+  "image": "23",
+  "faults": []
+ },
+ {
+  "image": "24",
+  "faults": []
+ },
+ {
+  "image": "25",
+  "faults": []
+ },
+ {
+  "image": "26",
+  "faults": []
+ },
+ {
+  "image": "27",
+  "faults": []
+ },
+ {
+  "image": "28",
+  "faults": []
+ },
+ {
+  "image": "29",
+  "faults": []
+ }
+]

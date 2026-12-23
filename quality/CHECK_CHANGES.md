@@ -75,3 +75,7 @@ the same assets.
   on the needles of commit 3141773 the new one gives 13 to 22 mm (published 1 to 2 mm), 100 of 100 seeds outside. On the
   new needles it gives 1.2 to 1.6 mm, none outside. Test: `a_needle_is_as_wide_as_its_broadest_section`.
 - **Gate 4 notes:** an inverted triangle is now reported with its place. The count is unchanged.
+- **Gate 5, scanned leaves:** the leaf measures find the midrib at the middle of the leaf's texture. Scanned leaves share one
+  picture, so `sample` first gives them coordinates of their own from the traced outline. Drawn leaves are measured as before.
+  Oak before (drawn leaves) 99 of 100 inside; after (scanned leaves) 99 of 100. A first set of leaves with too few lobes was
+  correctly refused (`too alike`, spread 0.12).

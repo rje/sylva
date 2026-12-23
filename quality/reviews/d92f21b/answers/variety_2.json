@@ -1,0 +1,10 @@
+[
+{"image":"01","same":[],"odd":[3],"because":"3 is a narrow conical evergreen with tiered branches (spruce); the other seven are broad-crowned leafy trees like oak. Among those seven the crown outlines, trunk leans and low limbs all differ."},
+{"image":"02","same":[],"odd":[],"because":"All eight are the same kind of once-divided clump fern with brown fronds at the base. They look much alike, but the positions of the upright fronds, the hanging front fronds and the brown fronds differ in every one."},
+{"image":"03","same":[],"odd":[],"because":"All eight are groups of red, white-warted fly agarics. The number, heights, ages and placement of the mushrooms differ in every group."},
+{"image":"04","same":[],"odd":[],"because":"All eight are saguaro-type ribbed columnar cacti. 1 and 2 both have a single arm on the right, but its height and length differ; the rest differ in arm number, length and position."},
+{"image":"05","same":[],"odd":[],"because":"All eight are the same kind of clump grass with open seed heads. The size of the leaf tuft and the number and placement of the flowering stems differ in each."},
+{"image":"06","same":[],"odd":[],"because":"All eight are narrow conical spruces with very similar outlines. Compared closely, the branch tips, gaps, lowest branches and shadow edges differ in every pair, so none is a repeat."},
+{"image":"07","same":[],"odd":[],"because":"All eight are broad-crowned oak-like trees. Crown outline, trunk lean and the lowest limbs differ in each."},
+{"image":"08","same":[[2,7]],"odd":[],"because":"2 and 7 are the same picture: same front arm, same second arm behind on the right, same spines, shadow and ground lines, with no difference on direct comparison. The others differ in arm number, length and position, and all eight are saguaro-type cacti."}
+]

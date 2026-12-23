@@ -17,6 +17,7 @@ pub mod light;
 pub mod raster;
 mod simplify;
 mod skin;
+pub mod surfaces;
 pub mod textures;
 mod twigs;
 mod wrap;

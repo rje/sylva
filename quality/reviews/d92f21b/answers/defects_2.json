@@ -1,0 +1,172 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": []
+ },
+ {
+  "image": "03",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.52,
+    "y": 0.41,
+    "what": "The bottom of the cactus stem is missing: it ends in a cut edge with a ragged fringe of thin spikes, and one side stops higher than the other"
+   },
+   {
+    "kind": "floating",
+    "x": 0.5,
+    "y": 0.4,
+    "what": "The whole cactus stem hangs above the ground with a clear gap under it; a few spine clusters at the lower left also hang loose below the cut edge"
+   }
+  ]
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": []
+ },
+ {
+  "image": "06",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.544,
+    "y": 0.056,
+    "what": "Jagged black hole in the skin of the stem between two ribs"
+   }
+  ]
+ },
+ {
+  "image": "07",
+  "faults": []
+ },
+ {
+  "image": "08",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.48,
+    "y": 0.75,
+    "what": "All the leaf blades in the tuft are flat blank white, with no leaf colour or texture"
+   },
+   {
+    "kind": "untextured",
+    "x": 0.45,
+    "y": 0.42,
+    "what": "The leaves on the stalks and the seed heads above are also blank white, while the stalks are green"
+   }
+  ]
+ },
+ {
+  "image": "09",
+  "faults": []
+ },
+ {
+  "image": "10",
+  "faults": []
+ },
+ {
+  "image": "11",
+  "faults": []
+ },
+ {
+  "image": "12",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.495,
+    "y": 0.105,
+    "what": "The top of the tree looks cut off: the crown ends blunt and wide with no leading shoot or pointed tip"
+   }
+  ]
+ },
+ {
+  "image": "13",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.495,
+    "y": 0.165,
+    "what": "A band near the top has no foliage: bare trunk and bare branch stubs between the full crown below and a separate tuft on top"
+   }
+  ]
+ },
+ {
+  "image": "14",
+  "faults": [
+   {
+    "kind": "other",
+    "x": 0.59,
+    "y": 0.747,
+    "what": "A stiff, perfectly straight horizontal bar sticks out of the trunk and changes abruptly to a much thinner branch at its end; it does not look like a natural limb"
+   }
+  ]
+ },
+ {
+  "image": "15",
+  "faults": []
+ },
+ {
+  "image": "16",
+  "faults": []
+ },
+ {
+  "image": "17",
+  "faults": []
+ },
+ {
+  "image": "18",
+  "faults": []
+ },
+ {
+  "image": "19",
+  "faults": []
+ },
+ {
+  "image": "20",
+  "faults": []
+ },
+ {
+  "image": "21",
+  "faults": []
+ },
+ {
+  "image": "22",
+  "faults": []
+ },
+ {
+  "image": "23",
+  "faults": []
+ },
+ {
+  "image": "24",
+  "faults": []
+ },
+ {
+  "image": "25",
+  "faults": []
+ },
+ {
+  "image": "26",
+  "faults": []
+ },
+ {
+  "image": "27",
+  "faults": []
+ },
+ {
+  "image": "28",
+  "faults": []
+ },
+ {
+  "image": "29",
+  "faults": []
+ }
+]

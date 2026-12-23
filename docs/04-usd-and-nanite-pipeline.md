@@ -13,7 +13,6 @@ assets/quercus_robur/
 ├── quercus_robur.usda          # Tiny human-readable entry point (Kind, AssetInfo, VariantSets)
 ├── recipe.toml                 # Embedded/adjacent Sylva recipe for regeneration & CI
 ├── layers/
-│   ├── proxy.usdc              # Ultra-light bounding hull / stylized low-poly preview
 │   ├── geo_nanite.usdc         # High-detail trunk/bough mesh + PointInstancer arrays
 │   ├── geo_lod.usdc            # Budget-solved LOD0-LOD3 fallback meshes (optional)
 │   ├── prototypes.usdc         # Shared opaque 3D twig/frond/leaf prototypes 
@@ -30,7 +29,8 @@ assets/quercus_robur/
 
 ### Design Principles
 * **Lazy loading:** Heavy geometry lives strictly behind a **`payload`**, so opening a forest of 5,000 trees in `usdview` or Solaris is instant until payloads are loaded.
-* **Purpose separation:** `proxy` prims carry `purpose = "proxy"`; full meshes/instancers carry `purpose = "render"`.
+* **No stand-in shape:** engines such as Unreal draw every purpose at once, so a rough stand-in would cover the plant.
+* **Parts inside the instancer:** prototypes are children of the `PointInstancer`, or an importer draws each one again at the origin. `orientations` is `quath[]`, as the schema says; with any other type Unreal ignores the rotations.
 * **VariantSets:**
   * `profile`: `nanite` (default, opaque 3D assembly) | `lod` (budget-solved classic meshes + cards)
   * `season`: `spring` | `summer` | `autumn` | `winter` (swaps material bindings and leaf density/tint without duplicating bark!)
@@ -69,13 +69,6 @@ def Xform "Oak" (
     custom string sylva:species = "quercus_robur"
     custom uint64 sylva:seed = 4201
     custom string sylva:generatorVersion = "0.1.0"
-
-    def Mesh "Proxy" (
-        prepend payload = @./layers/proxy.usdc@
-    )
-    {
-        uniform token purpose = "proxy"
-    }
 
     variantSet "profile" = {
         "nanite" (

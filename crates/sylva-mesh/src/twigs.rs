@@ -368,7 +368,9 @@ pub fn leafy(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draft
             let tint = if season == Season::Summer && t.rng.chance(0.04) { withered(tint * Vec3::new(1.5, 1.25, 0.8), t.rng.range(0.05, 0.55)) } else { tint };
             // Leaves at the end of a bunch are the biggest.
             let s = size * t.rng.range(0.72, 1.08) * if k < bunch { 1.0 } else { 0.82 };
-            let mut leaf = lobed_leaf(&mut t.rng, f.leaf_length * s, f.leaf_width * s, lobes, stalk, tint, draft);
+            let (length, width) = (f.leaf_length * s, f.leaf_width * s);
+            let scanned = f.scan.as_deref().and_then(|name| crate::surfaces::leaf(name, &mut t.rng, length, width, lobes, stalk, tint));
+            let mut leaf = scanned.unwrap_or_else(|| lobed_leaf(&mut t.rng, length, width, lobes, stalk, tint, draft));
             transform_mesh(&mut leaf, Mat4::from_rotation_translation(Quat::from_mat3(&Mat3::from_cols(y.cross(d), y, d)), at));
             t.out.foliage.append(&leaf);
         }

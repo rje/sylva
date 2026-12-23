@@ -412,6 +412,9 @@ pub struct ConiferParams {
 #[serde(deny_unknown_fields)]
 pub struct BarkParams {
     pub style: BarkStyle,
+    /// A scanned surface from `sylva-mesh/surfaces` to use in place of the drawn `style`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scan: Option<String>,
     /// Base lower-trunk linear-ish RGB albedo (0..1).
     pub base_color: [f32; 3],
     /// Secondary crevice / fissure RGB albedo.
@@ -444,6 +447,9 @@ fn default_moss() -> f32 { 0.18 }
 #[serde(deny_unknown_fields)]
 pub struct FoliageParams {
     pub leaf_shape: LeafShape,
+    /// Scanned leaves from `sylva-mesh/surfaces` to use in place of the drawn `leaf_shape`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub scan: Option<String>,
     /// Whether this species sheds leaves in winter (false for evergreen conifers).
     #[serde(default = "default_deciduous")]
     pub deciduous: bool,
@@ -490,6 +496,7 @@ impl Default for FoliageParams {
     fn default() -> Self {
         Self {
             leaf_shape: LeafShape::OakLobed,
+            scan: None,
             deciduous: false,
             prototype_count: 0,
             leaves_per_prototype: 0,

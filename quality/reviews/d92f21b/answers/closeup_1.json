@@ -1,0 +1,319 @@
+[
+ {
+  "image": "01",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "skin between the ribs, mostly the tan lower trunk",
+    "what": "fine grain is smeared sideways into horizontal streaks instead of corky, scarred skin"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "dark marks scattered over the ribs",
+    "what": "scars are near-identical, smooth-rimmed oval slots, like punched holes, not irregular dark scabs"
+   }
+  ],
+  "worst": "smooth horizontally smeared tan skin with identical oval slots where the old base should be rough and corky"
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "hanging foliage across the whole picture",
+    "what": "needles are too short and sparse on long thread-like twigs, so it reads as feathery larch or tamarisk rather than dense spruce shoots"
+   }
+  ],
+  "worst": "wispy thread-like foliage instead of densely needled spruce twigs"
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles on the twigs in front, clearest on the lower right twig and at top centre",
+    "what": "needles are flat, wide-based triangular blades tapering to a long point, like thorns or bamboo leaves, not slim four-sided needles of even width"
+   },
+   {
+    "kind": "plastic",
+    "where": "bark plates on the trunk behind",
+    "what": "plates are soft and rounded with an even pebbled, leather-like grain and lack crisp flaky edges"
+   }
+  ],
+  "worst": "flat triangular blades in place of needles"
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk and the branch on the left",
+    "what": "the same small bark block repeats in a regular grid of rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "left branch, near the left edge of the picture",
+    "what": "a hard line runs across the branch where two pieces meet and the bark does not continue"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "bark over the whole trunk",
+    "what": "small square knobs like woven basket or scales instead of long vertical ridges and deep furrows"
+   }
+  ],
+  "worst": "the bark block repeating in an obvious grid over the whole trunk"
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "08",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaves on the lit hanging branch, centre and lower centre",
+    "what": "lobes are too many, narrow and evenly spaced, like saw teeth, where oak has a few broad rounded lobes"
+   }
+  ],
+  "worst": "leaf edges with many regular comb-like teeth instead of a few round lobes"
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "lit leaflets on the left and right fronds",
+    "what": "leaflets are flat, even green with almost no veins or surface relief, like cut plastic sheet"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "undersides of the upper centre frond",
+    "what": "spore dots are tiny and thinly scattered instead of large round dots packed in rows beside the midrib"
+   }
+  ],
+  "worst": "flat, veinless, evenly coloured leaflets that look cut from plastic sheet"
+ },
+ {
+  "image": "10",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "white warts on the caps and stem bases",
+    "what": "warts are smooth, rounded pebbles like wax or putty drops, not rough, crumbly, angular flakes"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "cap rims, clearest on the front right and left caps",
+    "what": "caps end in a thin sharp shell-like edge, and the front right one has a clean painted white band round the rim"
+   },
+   {
+    "kind": "streaks",
+    "where": "orange lower half of the caps",
+    "what": "fine lines are drawn from the crown down to the rim where the real skin is smooth"
+   }
+  ],
+  "worst": "smooth pebble-like warts that look like blobs of wax stuck on"
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "near branch from the left edge to the centre, and the tuft at the far left",
+    "what": "needles are flat, wide-based triangular spikes like thorns, and the tuft is a starburst of flat blades; real needles are slim and of even width"
+   },
+   {
+    "kind": "plastic",
+    "where": "pale green needles on the near branch",
+    "what": "flat, even light green with no ridges or sheen lines, like moulded plastic"
+   }
+  ],
+  "worst": "thorn-like flat triangular needles on the near branch"
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "large sunlit branch in the centre",
+    "what": "bark is smooth and softly mottled with a faint scale pattern, without raised flaky edges"
+   }
+  ],
+  "worst": "smooth, blotchy branch bark without real flakes"
+ },
+ {
+  "image": "13",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "green skin between the ribs, strongest in the centre and lower right",
+    "what": "surface grain is smeared into slanting brush-like streaks"
+   },
+   {
+    "kind": "seams",
+    "where": "middle of the valley right of the central spine row, running down to the bottom",
+    "what": "streaks from the two sides meet at a visible chevron line"
+   },
+   {
+    "kind": "plastic",
+    "where": "skin over all the ribs",
+    "what": "soft dented surface like rubber or modelling clay, with smooth oval slots pressed in"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "spine clusters on all ribs",
+    "what": "spines mostly fan downwards from a clean white button, where real clusters radiate all round from a dark base"
+   }
+  ],
+  "worst": "smeared streaks across the skin that meet in a chevron line"
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "acorn cups, left centre and upper right",
+    "what": "cups are smooth, faceted low-detail caps with visible corners and no scales"
+   },
+   {
+    "kind": "plastic",
+    "where": "large leaves in the foreground",
+    "what": "leaves are smooth flat sheets with a few painted pale veins and no fine vein net or puckering"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "leaves at centre left and upper left",
+    "what": "some leaves have many pointed saw-like teeth instead of broad rounded lobes"
+   }
+  ],
+  "worst": "faceted, scaleless acorn cups"
+ },
+ {
+  "image": "15",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "skin between the ribs",
+    "what": "smooth rubbery green with soft ripples and repeated clean oval slots"
+   },
+   {
+    "kind": "streaks",
+    "where": "valleys between the ribs, right half of the trunk",
+    "what": "grain is stretched sideways into horizontal lines"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "centre of the trunk, where a rib ends at mid height",
+    "what": "the rib stops abruptly in a smooth pinched fold with a bare sharp ridge below it, and ribs are few and wide"
+   }
+  ],
+  "worst": "the rib that ends abruptly in a smooth pinched fold"
+ },
+ {
+  "image": "16",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "tall stems and the wider blades at the bottom",
+    "what": "smooth, even green tubes and strips with no visible lengthwise ribs"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "tall stems",
+    "what": "stems are ruler-straight rods, with nodes shown as small red-brown beads"
+   }
+  ],
+  "worst": "ruler-straight smooth stems with bead-like red nodes"
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk and the branch",
+    "what": "bark is stretched into unbroken vertical stripes from the ground to the top, with no cracks or plates"
+   },
+   {
+    "kind": "seams",
+    "where": "branch at upper left, just before it joins the trunk",
+    "what": "an open step: the branch ends in a thicker sleeve with a cut edge around a thinner stub"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "bark over the whole trunk",
+    "what": "long parallel flutes like a curtain or corrugated sheet instead of broken ridges and furrows"
+   }
+  ],
+  "worst": "bark pulled into continuous vertical stripes"
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "tan skin on all the ribs",
+    "what": "grain is smeared sideways into horizontal streaks"
+   },
+   {
+    "kind": "plastic",
+    "where": "whole trunk base",
+    "what": "looks like smooth clay or cast plaster with pressed-in oval craters, not corky scarred skin"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "spine clusters on the ribs",
+    "what": "few thick, smooth cones meeting at a point, with no woolly pad"
+   },
+   {
+    "kind": "seams",
+    "where": "hard vertical edge right of the centre rib",
+    "what": "a straight line where two differently shaded pieces of skin meet without blending"
+   }
+  ],
+  "worst": "smooth, sideways-smeared clay-like skin with oval craters"
+ },
+ {
+  "image": "19",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "left and right sides of the trunk, near the outline",
+    "what": "bark is squeezed and stretched into long thin vertical lines, unlike the cracked plates in the middle"
+   }
+  ],
+  "worst": "stretched vertical lines along the sides of the trunk"
+ },
+ {
+  "image": "20",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "whole surface, clearest on the lit ridges",
+    "what": "ridges are soft, rounded and glossy-looking like melted wax or wet clay, without crisp cracks or grain"
+   },
+   {
+    "kind": "streaks",
+    "where": "lit ridges at left, centre and lower left",
+    "what": "detail is drawn out into wavy flowing lines, as if smeared downwards"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "ridges and furrows across the picture",
+    "what": "drooping, flowing folds instead of angular broken plates with sharp-edged furrows"
+   }
+  ],
+  "worst": "the melted-wax look of the bark ridges"
+ }
+]

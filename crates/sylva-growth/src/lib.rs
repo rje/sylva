@@ -234,13 +234,13 @@ mod tests {
                 self_prune_light: 0.2, trunk_lean: [0.0; 3], pendulous_whips: 0.0,
                 whip_length: 3.0, exposed_roots: 4,
             },
-            bark: BarkParams {
+            bark: BarkParams { scan: None,
                 style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.07, 0.06, 0.04], upper_color: [0.23, 0.19, 0.15],
                 upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,
                 displacement_freq: 10.0, base_moss: 0.2,
             },
-            foliage: FoliageParams {
+            foliage: FoliageParams { scan: None,
                 leaf_shape: LeafShape::OakLobed, deciduous: true, prototype_count: 12,
                 leaves_per_prototype: 24, leaf_length: 0.14, leaf_width: 0.09,
                 twig_length: 1.1, twig_color: None, canopy_density: 1.0, summer_color: [0.18, 0.32, 0.09],

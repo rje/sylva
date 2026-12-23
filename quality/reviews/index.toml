@@ -3,3 +3,8 @@
 commit = "eeadaf0"
 state = "complete"
 note = "First batch. Three reviewers per question, none of whom had seen the code or notes."
+
+[[batch]]
+commit = "d92f21b"
+state = "complete"
+note = "Second batch, after the shapes the first one faulted were reworked. Fifteen new reviewers and one for the second look."
