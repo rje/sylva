@@ -83,3 +83,5 @@ the same assets.
   its place on the scanned strip before it is measured. Test: `leaflets_have_an_ear_on_one_side_and_are_found_again`.
   Fern before (drawn) 98 of 100 inside; after (scanned) 98 of 100. A first version with ears of 4.9 to 6.3 mm (published 3 to 5)
   was correctly refused, 7 of 100.
+- **Gate 5, scanned grass blades:** the same again: blades get their own coordinates back before they are measured.
+  Before (drawn) 95 or more of 100 inside; after (scanned) 100 of 100.

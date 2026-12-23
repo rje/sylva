@@ -217,3 +217,8 @@ so bark and leaves come from public-domain scans instead; growth and shape stay 
 - Tests are built optimised: the gate tests take 65 seconds instead of 540.
 - Worse: spruce draws 99M triangles if every part were drawn in full (was 77M). Saguaro at a glance fails gate 6 on 7, 9, 17 and
   16 of 30 views (LOD0 to LOD3; was 4, 7, 18, 20), spruce on 0, 2, 0 and 6 (was 2, 4, 0, 4). Step 3 deals with both.
+
+**Grass and oak, before the third blind review.**
+- Grass: ribbed blades from a scan; joints are green and only a little swollen, not red-brown beads; stems change direction at
+  each joint. Gate 4 clean, gate 5 100 of 100.
+- Oak: low limbs spring back up instead of running on dead level; acorn cups have scales. Gate 4 clean, gate 5 98 of 100.

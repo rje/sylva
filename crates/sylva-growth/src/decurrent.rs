@@ -261,7 +261,8 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
             }
             d = (d + bend * 0.45 + level * 0.12 + Vec3::Y * 0.05).normalize();
             // However crooked, a main limb holds itself up.
-            d = d.with_y(d.y.max(0.06)).normalize();
+            // It springs back up from a dip rather than running on level.
+            d = d.with_y(d.y + (0.20 - d.y).max(0.0) * rng.range(0.45, 1.1)).normalize();
             let at = nodes[limb].at + d * step;
             limb = add(&mut nodes, limb, at);
         }

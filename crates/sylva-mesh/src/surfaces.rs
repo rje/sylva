@@ -54,6 +54,11 @@ fn leaf_files(name: &str) -> Option<LeafFiles> {
             normal: file!("oak_leaves_normal.jpg"),
             mesh: include_str!("../surfaces/oak_leaves.mesh"),
         },
+        "grass_blades" => LeafFiles {
+            color: file!("grass_blades_color.jpg"),
+            normal: file!("grass_blades_normal.jpg"),
+            mesh: include_str!("../surfaces/grass_blades.mesh"),
+        },
         "fern_leaflets" => LeafFiles {
             color: file!("fern_leaflets_color.jpg"),
             normal: file!("fern_leaflets_normal.jpg"),
@@ -371,9 +376,24 @@ pub fn strips(name: &str) -> Option<&'static [Strip]> {
     Some(set)
 }
 
+/// Straightened blades side by side in one picture.
+pub const BLADES: u32 = 8;
+/// Share of a column left free on either side of its blade.
+const MARGIN: f32 = 0.05;
+
+/// Puts a blade's own coordinates (across, and foot to tip) on column `k` of the picture.
+pub fn on_blade(k: u32, uv: Vec2) -> Vec2 {
+    Vec2::new((k as f32 + MARGIN + uv.x * (1.0 - 2.0 * MARGIN)) / BLADES as f32, 0.002 + uv.y * 0.996)
+}
+
 /// Where a corner of a leaf's mesh lies on that leaf, from its place in the set's picture: 0.5 is the midrib, and `y` runs
 /// from foot to tip.
 pub fn on_leaf(name: &str, uv: Vec2) -> Option<Vec2> {
+    if name == "grass_blades" {
+        let tidy = |v: f32| (v * 4096.0).round() / 4096.0;
+        let across = ((uv.x * BLADES as f32).fract() - MARGIN) / (1.0 - 2.0 * MARGIN);
+        return Some(Vec2::new(tidy(across), tidy((uv.y - 0.002) / 0.996)));
+    }
     if let Some(set) = strips(name) {
         return set.iter().find_map(|s| on_strip(s, uv));
     }

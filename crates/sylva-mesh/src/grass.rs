@@ -71,6 +71,7 @@ fn blade(m: &mut MeshData, collar: &Collar, from: Vec3, yaw: f32, rise: f32, ben
     let steps = if draft { 5 } else { 10 };
     let pts = arch(rise, bend, 1.5, len, steps);
     let turn = Quat::from_rotation_y(yaw);
+    let scanned = collar.scanned;
     let (twist, sway) = (rng.range(-1.1, 1.1), rng.range(-0.10, 0.10) * len);
     let rows: Vec<Row> = (0..=steps)
         .map(|i| {
@@ -83,12 +84,19 @@ fn blade(m: &mut MeshData, collar: &Collar, from: Vec3, yaw: f32, rise: f32, ben
         })
         .collect();
     let c = |t: f32, s: f32| withered(color * (0.72 + 0.34 * t + 0.05 * s.abs()), tip_dead * ((t - 0.55) / 0.45).max(0.0));
+    let first = m.uvs.len();
     lamina(m, &rows, 0.32, 1, c, |t| 0.1 + 0.9 * t);
-    if draft {
-        return;
+    if !draft {
+        collar_parts(m, collar, &rows[0], color);
     }
+    if scanned {
+        let column = rng.range_u32(0, crate::surfaces::BLADES - 1);
+        m.uvs[first..].iter_mut().for_each(|uv| *uv = crate::surfaces::on_blade(column, *uv));
+    }
+}
+
+fn collar_parts(m: &mut MeshData, collar: &Collar, foot: &Row, color: Vec3) {
     // Where blade meets sheath: a low membrane across the base, and a claw at either edge that clasps the stem.
-    let foot = &rows[0];
     let pale = |_: f32, _: f32| color.lerp(Vec3::new(0.40, 0.42, 0.22), 0.6);
     let edge = |lift: f32| Row { at: foot.at + foot.up * (0.0002 + lift), side: foot.side, up: foot.up, left: foot.left * 0.95, right: foot.right * 0.95 };
     lamina(m, &[edge(0.0), edge(collar.ligule)], 0.0, 1, pale, |_| 0.1);
@@ -105,11 +113,13 @@ fn blade(m: &mut MeshData, collar: &Collar, from: Vec3, yaw: f32, rise: f32, ben
 struct Collar {
     ligule: f32,
     auricle: f32,
+    /// Whether blades wear the scanned ones.
+    scanned: bool,
 }
 
 impl Collar {
     fn of(recipe: &SpeciesRecipe) -> Self {
-        Self { ligule: recipe.own("ligule_length", 0.00035), auricle: recipe.own("auricle_length", 0.0009) }
+        Self { ligule: recipe.own("ligule_length", 0.00035), auricle: recipe.own("auricle_length", 0.0009), scanned: recipe.foliage.scan.is_some() }
     }
 }
 
@@ -148,17 +158,24 @@ fn flowering_stem(recipe: &SpeciesRecipe, wide: f32, leaf: Vec3, dry: f32, draft
         let t = i as f32 / steps as f32;
         p.x = side * t * t;
     }
+    let joints = ((recipe.own("node_count", 3.0) + rng.range(-0.3, 0.3)).round() as usize).clamp(2, 4);
+    let places: &[f32] = [&[0.13, 0.38][..], &[0.10, 0.27, 0.47], &[0.08, 0.20, 0.34, 0.50]][joints - 2];
+    // A stem is straight between its joints and sets off in a slightly new direction at each.
+    for place in places {
+        let (a, by) = (rng.range(0.0, TAU), rng.range(0.03, 0.09));
+        for (i, p) in pts.iter_mut().enumerate() {
+            *p += Vec3::new(a.sin(), 0.0, a.cos()) * ((i as f32 / steps as f32 - place).max(0.0) * by * height);
+        }
+    }
     let radius = |t: f32| 0.0013 * (1.0 - 0.72 * t);
     let radii: Vec<f32> = (0..=steps).map(|i| radius(i as f32 / steps as f32)).collect();
     add_tube(&mut stem, &pts, &radii, green.lerp(Vec3::new(0.24, 0.09, 0.08), 0.35), green * 1.12, 5, 0, true);
-    // Swollen dark joints, each with a sheath and a short blade above it.
-    let joints = ((recipe.own("node_count", 3.0) + rng.range(-0.3, 0.3)).round() as usize).clamp(2, 4);
-    let places: &[f32] = [&[0.13, 0.38][..], &[0.10, 0.27, 0.47], &[0.08, 0.20, 0.34, 0.50]][joints - 2];
+    // Joints, a little swollen and darker, each with a sheath and a short blade above it.
     for (j, place) in places.iter().enumerate() {
         let t = place * rng.range(0.9, 1.1);
         let (p, d) = along(&pts, t);
         let r = radius(t);
-        add_tube(&mut stem, &[p - d * 0.003, p, p + d * 0.003], &[r * 0.95, r * 1.6, r * 0.95], Vec3::new(0.10, 0.05, 0.03), Vec3::new(0.12, 0.07, 0.03), 5, 0, false);
+        add_tube(&mut stem, &[p - d * 0.0042, p - d * 0.0012, p + d * 0.0014, p + d * 0.0042], &[r * 0.98, r * 1.42, r * 1.36, r * 0.98], green * 0.62, green * 0.70, 6, 0, false);
         let top = t + rng.range(0.11, 0.15);
         let (q, _) = along(&pts, top);
         let (mid, _) = along(&pts, (t + top) * 0.5);

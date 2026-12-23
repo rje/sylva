@@ -413,7 +413,7 @@ fn acorns(t: &mut Twig, tip: Vec3, tan: Vec3, season: Season) {
         let (len, r) = (t.recipe.own("acorn_length", 0.0245) * t.rng.range(0.92, 1.08), t.rng.range(0.0065, 0.0080));
         let turn = Quat::from_rotation_arc(Vec3::Y, dir);
         let mut lathe = |profile: &[(f32, f32)], ends: [f32; 2], color: Vec3, bumps: f32| {
-            let sides = 9;
+            let sides = if bumps > 0.0 { 16 } else { 12 };
             shell(
                 &mut t.out.accent, profile.len(), sides, ends.map(|y| at + turn * (Vec3::Y * y)), 2,
                 |i, s| {
@@ -421,14 +421,32 @@ fn acorns(t: &mut Twig, tip: Vec3, tan: Vec3, season: Season) {
                     let k = 1.0 + bumps * if (i + s) % 2 == 0 { 1.0 } else { -1.0 };
                     at + turn * Vec3::new(a.cos() * profile[i].1 * k, profile[i].0, a.sin() * profile[i].1 * k)
                 },
-                |i, s| color * if bumps > 0.0 && (i + s) % 2 == 0 { 1.25 } else { 1.0 - 0.25 * bumps.signum().max(0.0) },
+                |i, s| {
+                    if bumps > 0.0 {
+                        // Grey-brown scales with dark gaps between them.
+                        color * if (i + s) % 2 == 0 { 1.45 } else { 0.55 }
+                    } else {
+                        // Fine stripes from end to end, paler where the cup covered it.
+                        color * (1.0 + 0.07 * (s as f32 * 2.4).sin()) * (1.18 - 0.30 * i as f32 / profile.len() as f32)
+                    }
+                },
                 |i, s| Vec2::new(s as f32 / sides as f32, i as f32 / profile.len() as f32),
                 |_| 0.9,
             );
         };
         // The nut, then the scaly cup over its base.
-        lathe(&[(len * 0.10, r * 0.6), (len * 0.28, r * 0.95), (len * 0.55, r), (len * 0.80, r * 0.78), (len * 0.95, r * 0.34)], [len * 0.05, len * 1.06], nut, 0.0);
-        lathe(&[(0.0, r * 0.55), (len * 0.10, r * 1.02), (len * 0.24, r * 1.18), (len * 0.36, r * 1.14), (len * 0.345, r * 0.94)], [-0.001, len * 0.30], Vec3::new(0.17, 0.14, 0.08), 0.05);
+        lathe(
+            &[(len * 0.10, r * 0.6), (len * 0.28, r * 0.95), (len * 0.50, r), (len * 0.70, r * 0.91), (len * 0.86, r * 0.66), (len * 0.95, r * 0.36), (len * 0.98, r * 0.13)],
+            [len * 0.05, len * 1.06],
+            nut,
+            0.0,
+        );
+        lathe(
+            &[(0.0, r * 0.45), (len * 0.045, r * 0.80), (len * 0.10, r * 1.00), (len * 0.16, r * 1.12), (len * 0.22, r * 1.18), (len * 0.28, r * 1.19), (len * 0.34, r * 1.15), (len * 0.335, r * 0.94)],
+            [-0.001, len * 0.30],
+            Vec3::new(0.19, 0.16, 0.105),
+            0.045,
+        );
     }
 }
 

@@ -645,6 +645,48 @@ def leaves(name, sheets, grid, detail=0.008):
     store(name, color, normal, lines)
 
 
+def blades(name, color, cover, normal, keep, columns=8):
+    """Grass blades pulled straight and to one width, side by side, tips up: the mesh gives each its shape back. `keep` picks
+    whole ones, counted from the left; they are used as they are and turned over."""
+    img, mask, bump = linear(load(color)), load(cover)[..., 0] > 0.5, load(normal)
+    w = SIZE // columns
+    out, rough = np.zeros((SIZE, SIZE, 3), np.float32), np.zeros((SIZE, SIZE, 3), np.float32)
+    parts = [c for c in components(mask) if len(c) > 9000]
+    parts = sorted(parts, key=lambda c: c[:, 1].mean())
+    parts = [parts[i] for i in keep]
+    for k in range(columns):
+        cells, turned = parts[k % len(parts)], k >= len(parts)
+        ys = np.arange(cells[:, 0].min() + 40, cells[:, 0].max() - 12)
+        lo, hi = np.zeros(len(ys)), np.zeros(len(ys))
+        for i, y in enumerate(ys):
+            row = cells[cells[:, 0] == y][:, 1]
+            lo[i], hi[i] = row.min(), row.max()
+        # Bites in the edge would smear: follow the blade as it was before.
+        middle = (lo + hi) / 2
+        half = np.array([np.percentile((hi - lo)[max(i - 30, 0):i + 31], 50) for i in range(len(ys))]) / 2 - 3
+        at = np.linspace(0, len(ys) - 1, SIZE)
+        y = np.interp(at, np.arange(len(ys)), ys)
+        c, h = np.interp(at, np.arange(len(ys)), middle), np.maximum(np.interp(at, np.arange(len(ys)), half), 1.0)
+        t = np.clip(np.linspace(-1.09, 1.09, w), -1, 1)[None, :]
+        xs = c[:, None] + h[:, None] * t
+        x0, y0 = np.clip(np.floor(xs).astype(int), 0, SIZE - 2), np.clip(np.floor(y).astype(int), 0, SIZE - 2)
+        fx, fy = (xs - x0)[..., None], (y - y0)[:, None, None]
+        for src, dst in ((img, out), (bump, rough)):
+            a = src[y0[:, None], x0] * (1 - fx) + src[y0[:, None], x0 + 1] * fx
+            b = src[y0[:, None] + 1, x0] * (1 - fx) + src[y0[:, None] + 1, x0 + 1] * fx
+            v = a * (1 - fy) + b * fy
+            if src is img:
+                usual = np.median(v[SIZE // 3:].reshape(-1, 3), 0)
+                light = v.sum(2, keepdims=True) / usual.sum()
+                v = light * np.clip(v / usual / np.maximum(light, 1e-3), 0.3, 3) ** 0.3 * 0.5
+            if turned:
+                v = v[:, ::-1].copy()
+                if src is bump:
+                    v[..., 0] = 1 - v[..., 0]
+            dst[:, k * w:(k + 1) * w] = v
+    store(name, display(np.clip(out, 0, 1)), rough, ["# From tools/surfaces/prepare.py. Columns of straightened blades; no outlines."])
+
+
 def strips(name, sheets, grid, under, rows=28):
     """Long narrow leaflets, as rows across a midrib. The last `under` of them show the lower side."""
     color, normal, found = pack(sheets, grid, stalk=0.05)
@@ -730,6 +772,7 @@ def main():
     d, want = Path(sys.argv[1]), sys.argv[2:]
     todo = {
         "oak_bark": lambda n: bark(n, *(scan(d, "Bark001", m) for m in ("Color", "NormalGL", "Displacement")), metres=0.5),
+        "grass_blades": lambda n: blades(n, *(scan(d, "Foliage001", m) for m in ("Color", "Opacity", "NormalGL")), keep=(1, 3, 0, 7)),
         "fly_agaric": lambda n: fly_agaric(n, Path(sys.argv[1]) / "fly_agaric"),
         "saguaro_skin": lambda n: skin(n, Path(sys.argv[1]) / "saguaro"),
         "spruce_bark": lambda n: bark(n, *(scan(d, "Bark014", m) for m in ("Color", "NormalGL", "Displacement")), metres=1.0),
