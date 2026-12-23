@@ -2472,6 +2472,7 @@ dependencies = [
  "image",
  "rayon",
  "serde",
+ "serde_json",
  "sha2",
  "sylva-core",
  "sylva-growth",

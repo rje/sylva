@@ -1,0 +1,57 @@
+[
+ {
+  "image": "01",
+  "same": [],
+  "odd": [
+   7
+  ],
+  "because": "Seven are saguaro cacti with different arm counts, positions and heights; 7 is a fern."
+ },
+ {
+  "image": "02",
+  "same": [],
+  "odd": [],
+  "because": "All broadleaf trees of one kind; crown outline, low limbs, trunk base and shadow differ in every one."
+ },
+ {
+  "image": "03",
+  "same": [
+   [
+    3,
+    4
+   ]
+  ],
+  "odd": [],
+  "because": "All narrow spruces. 3 and 4 match branch for branch: same tip, same side branches, same gaps by the trunk, same lowest boughs and same shadow. The other six differ in detail."
+ },
+ {
+  "image": "04",
+  "same": [],
+  "odd": [],
+  "because": "All narrow spruces with very similar outlines, but enlarged, the tips, the gaps along the trunk and the lowest boughs differ in every one."
+ },
+ {
+  "image": "05",
+  "same": [],
+  "odd": [],
+  "because": "All clumps of one grass; number and placement of the flowering stems and size of the leaf tuft differ in every one."
+ },
+ {
+  "image": "06",
+  "same": [],
+  "odd": [],
+  "because": "All one kind of fern and much alike in size and shape, but the upright fronds, the dead fronds at the base and the shadows differ in every one."
+ },
+ {
+  "image": "07",
+  "same": [],
+  "odd": [],
+  "because": "All groups of fly agaric; number, size, cap shape and placement of the mushrooms differ in every one."
+ },
+ {
+  "image": "08",
+  "same": [],
+  "odd": [],
+  "because": "All saguaro cacti; number, height and placement of the arms and the shadows differ in every one."
+ }
+]

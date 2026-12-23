@@ -1,0 +1,171 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.5,
+    "y": 0.41,
+    "what": "the bottom of the cactus stem is missing; it ends in a ragged, saw-toothed edge with sky showing between the teeth"
+   },
+   {
+    "kind": "floating",
+    "x": 0.5,
+    "y": 0.43,
+    "what": "the whole cactus hangs above the ground; its base does not reach the ground or the start of its shadow"
+   }
+  ]
+ },
+ {
+  "image": "03",
+  "faults": []
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": []
+ },
+ {
+  "image": "06",
+  "faults": []
+ },
+ {
+  "image": "07",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.48,
+    "y": 0.4,
+    "what": "the bottom of the stem is an open hole, showing it is a hollow tube with no base"
+   },
+   {
+    "kind": "other",
+    "x": 0.14,
+    "y": 0.56,
+    "what": "warts from the top of the cap poke through its underside, all around the rim among the gills"
+   }
+  ]
+ },
+ {
+  "image": "08",
+  "faults": []
+ },
+ {
+  "image": "09",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.49,
+    "y": 0.17,
+    "what": "a band of foliage is missing below the top of the tree, leaving bare branches between the tip and the rest of the crown"
+   }
+  ]
+ },
+ {
+  "image": "10",
+  "faults": []
+ },
+ {
+  "image": "11",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.5,
+    "y": 0.42,
+    "what": "all the leaves are flat blank white, with no leaf colour or detail"
+   }
+  ]
+ },
+ {
+  "image": "12",
+  "faults": []
+ },
+ {
+  "image": "13",
+  "faults": []
+ },
+ {
+  "image": "14",
+  "faults": []
+ },
+ {
+  "image": "15",
+  "faults": []
+ },
+ {
+  "image": "16",
+  "faults": []
+ },
+ {
+  "image": "17",
+  "faults": []
+ },
+ {
+  "image": "18",
+  "faults": []
+ },
+ {
+  "image": "19",
+  "faults": []
+ },
+ {
+  "image": "20",
+  "faults": []
+ },
+ {
+  "image": "21",
+  "faults": []
+ },
+ {
+  "image": "22",
+  "faults": []
+ },
+ {
+  "image": "23",
+  "faults": []
+ },
+ {
+  "image": "24",
+  "faults": []
+ },
+ {
+  "image": "25",
+  "faults": [
+   {
+    "kind": "other",
+    "x": 0.66,
+    "y": 0.66,
+    "what": "jagged triangular shards and a broken seam where the right root meets the trunk"
+   },
+   {
+    "kind": "other",
+    "x": 0.155,
+    "y": 0.48,
+    "what": "jagged saw-toothed seam in the bark where the left root meets the trunk"
+   }
+  ]
+ },
+ {
+  "image": "26",
+  "faults": []
+ },
+ {
+  "image": "27",
+  "faults": []
+ },
+ {
+  "image": "28",
+  "faults": []
+ },
+ {
+  "image": "29",
+  "faults": []
+ }
+]

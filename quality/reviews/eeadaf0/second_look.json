@@ -1,0 +1,4 @@
+[
+  {"image": "07", "kind": "torn", "real": false, "why": "The dark area at the stem's end is a solid surface with a continuous ring texture, set inside a textured rim, not a view into an empty tube. This agrees with the mesh having 0 open edges; it is just a shaded, closed underside."},
+  {"image": "25", "kind": "torn", "real": true, "why": "Both close-ups show hard triangular teeth and shards along the root-trunk joins, with abrupt breaks in the bark and small slivers between them. The mesh is closed, but the root and trunk surfaces cut through each other, so the join is visibly broken rather than just rough bark."}
+]

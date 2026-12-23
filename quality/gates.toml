@@ -42,3 +42,14 @@ switch_jump_max = 2.0
 seeds = 100
 inside_min = 95
 spread_min = 0.25
+
+[reviews]
+# Gates 5 (its reviewers' half), 7, 8, 9 and 20, all from docs/GOAL.md. Results are in quality/reviews.
+reviewers = 3
+# Share of planted faults that may be missed before a question's answers are void.
+missed_max = 0.20
+named_min = 0.90
+# How often the artist's model may be told apart: over all pairs, and in any one.
+picked_max = 0.60
+picked_pair_max = 0.70
+judgements_per_pair = 30

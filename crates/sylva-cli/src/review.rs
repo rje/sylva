@@ -12,15 +12,13 @@ use std::path::{Path, PathBuf};
 use sylva_core::{GeneratedAsset, ImageBuf, LineageId, LineageRng, MeshData, SpeciesRecipe};
 use sylva_mesh::MeshOptions;
 use sylva_render::{Camera, RenderSceneSettings, Representation, SylvaRenderer};
+use sylva_verify::reviews::TASKS;
 use sylva_verify::views::{Light, fixed};
 
-pub const TASKS: [&str; 6] = ["name", "variety", "defects", "closeup", "yardstick", "better"];
 /// Sylva plants and the Poly Haven models they are compared with (gate 8).
 const PAIRS: [(&str, &str); 4] = [("sword_fern", "fern_02"), ("norway_spruce", "fir_sapling"), ("norway_spruce", "pine_sapling_small"), ("english_oak", "island_tree_02")];
 /// Pictures of each pair; three reviewers make 30 judgements.
 const PER_PAIR: usize = 10;
-/// A batch in which reviewers miss more of the planted faults than this is void.
-const MISSED_MAX: f32 = 0.2;
 
 struct Shoot<'a> {
     renderer: &'a SylvaRenderer,
@@ -349,8 +347,13 @@ pub fn make(out: &Path, exemplars: &[String], only: &[String], trial: bool) -> R
             image::DynamicImage::ImageRgba8(item.image.clone()).to_rgb8().save(&path)?;
             let (w, h) = item.image.dimensions();
             let k = 480.0 / w.max(h) as f32;
-            let small = imageops::resize(&item.image, (w as f32 * k) as u32, (h as f32 * k) as u32, imageops::FilterType::Lanczos3);
-            image::DynamicImage::ImageRgba8(small).to_rgb8().save(out.join("small").join(task).join(format!("{name}.jpg")))?;
+            // Reference photos stay out of git: keep our half of a close-up, and leave photo controls out.
+            if item.key["planted"] != "photo" {
+                let ours = if task == "closeup" { (w - 12) / 2 } else { w };
+                let kept = imageops::crop_imm(&item.image, 0, 0, ours, h).to_image();
+                let small = imageops::resize(&kept, (ours as f32 * k) as u32, (h as f32 * k) as u32, imageops::FilterType::Lanczos3);
+                image::DynamicImage::ImageRgba8(small).to_rgb8().save(out.join("small").join(task).join(format!("{name}.jpg")))?;
+            }
             let old = LineageId::root(std::fs::read(&path)?.iter().fold(0u64, |h, b| sylva_core::splitmix64(h ^ u64::from(*b))));
             item.key["image"] = json!(name);
             item.key["hash"] = json!(format!("{:?}", old));
@@ -360,71 +363,5 @@ pub fn make(out: &Path, exemplars: &[String], only: &[String], trial: bool) -> R
         key[task] = Value::Array(keys);
     }
     std::fs::write(out.join("key.json"), serde_json::to_string_pretty(&key)?)?;
-    Ok(())
-}
-
-// ------------------------------------------------------------------------------------------------- reading the answers
-
-/// Reads `answers/<task>_<reviewer>.json` in `dir` against its key.
-pub fn score(dir: &Path) -> Result<()> {
-    let read = |p: &Path| -> Result<Value> { serde_json::from_str(&std::fs::read_to_string(p).with_context(|| p.display().to_string())?).with_context(|| p.display().to_string()) };
-    let key = read(&dir.join("key.json"))?;
-    let names: BTreeMap<String, Vec<String>> = toml::from_str(&std::fs::read_to_string("quality/prompts/names.toml")?)?;
-    if key["trial"] == true {
-        println!("TRIAL: made from uncommitted code, so it decides nothing");
-    }
-    for task in TASKS {
-        let Some(items) = key[task].as_array() else { continue };
-        let mut sheets: Vec<PathBuf> = std::fs::read_dir(dir.join("answers"))?.filter_map(|e| Some(e.ok()?.path())).filter(|p| p.file_name().is_some_and(|n| n.to_string_lossy().starts_with(&format!("{task}_")))).collect();
-        sheets.sort();
-        let answers: Vec<Value> = sheets.iter().map(|p| read(p)).collect::<Result<_>>()?;
-        println!("\n== {task}: {} reviewers", answers.len());
-        let (mut planted, mut caught) = (0, 0);
-        let mut right: BTreeMap<&str, (usize, usize)> = BTreeMap::new();
-        for item in items {
-            let (image, species) = (item["image"].as_str().unwrap_or(""), item["species"].as_str().unwrap_or(""));
-            let given: Vec<&Value> = answers.iter().filter_map(|a| a.as_array()?.iter().find(|x| x["image"].as_str() == Some(image))).collect();
-            ensure!(given.len() == answers.len(), "{task} {image}: only {} of {} reviewers answered", given.len(), answers.len());
-            let list = |v: &Value, k: &str| v[k].as_array().cloned().unwrap_or_default();
-            let kinds = |v: &Value, k: &str| -> Vec<String> { list(v, k).iter().filter_map(|f| f["kind"].as_str().map(String::from)).collect() };
-            let known = &item["planted"];
-            let hits = given.iter().filter(|v| match task {
-                "name" => names[species].iter().any(|n| v["name"].as_str().unwrap_or("").to_lowercase().contains(n)),
-                "variety" => match (known["same"].as_array(), known["odd"].as_u64()) {
-                    (Some(pair), _) => list(v, "same").iter().any(|s| s.as_array().is_some_and(|s| pair.iter().all(|p| s.contains(p)))),
-                    (_, Some(odd)) => list(v, "odd").iter().any(|o| o.as_u64() == Some(odd)),
-                    _ => list(v, "same").is_empty() && list(v, "odd").is_empty(),
-                },
-                "yardstick" => v["artist"] == item["artist"],
-                "better" => v["better"] == item["new"],
-                // A fault may be given another name, as long as it is seen.
-                "defects" => kinds(v, "faults").is_empty() == known.is_null(),
-                _ => known.as_str().map_or_else(|| kinds(v, "problems").is_empty(), |k| kinds(v, "problems").iter().any(|p| p == k)),
-            }).count();
-            if known.is_null() {
-                let e = right.entry(item["against"].as_str().unwrap_or(species)).or_default();
-                *e = (e.0 + hits, e.1 + given.len());
-            } else {
-                planted += given.len();
-                caught += hits;
-            }
-            let what = if known.is_null() { String::new() } else { format!(" planted {known}") };
-            println!("{image} {species:<18}{:<10}{hits}/{}{what}", item["view"].as_str().unwrap_or(""), given.len());
-            for v in &given {
-                match task {
-                    "name" => println!("      {}", v["name"].as_str().unwrap_or("")),
-                    "variety" if hits < given.len() => println!("      same {} odd {}: {}", v["same"], v["odd"], v["because"].as_str().unwrap_or("")),
-                    "variety" => {}
-                    "yardstick" | "better" => println!("      {} {}", v["artist"].as_str().or(v["better"].as_str()).unwrap_or(""), v["because"].as_str().unwrap_or("")),
-                    _ => list(v, if task == "defects" { "faults" } else { "problems" }).iter().for_each(|f| println!("      {} {} {}: {}", f["kind"].as_str().unwrap_or(""), f["x"], f["y"], f["what"].as_str().unwrap_or(""))),
-                }
-            }
-        }
-        println!("-- {}", right.iter().map(|(s, (h, n))| format!("{s} {h}/{n}")).collect::<Vec<_>>().join(", "));
-        if planted > 0 {
-            let missed = 1.0 - caught as f32 / planted as f32;
-            println!("-- planted faults seen {caught} of {planted}{}", if missed > MISSED_MAX { ": BATCH VOID" } else { "" });
-        }
-    }
     Ok(())
 }

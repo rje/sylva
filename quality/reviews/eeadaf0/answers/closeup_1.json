@@ -1,0 +1,344 @@
+[
+ {
+  "image": "01",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "upper right of the trunk, on the bulge near the top",
+    "what": "bark detail is pulled into smooth vertical smears where the trunk swells"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "left and right of the trunk base",
+    "what": "roots are short pointed stubs that stick out above the ground instead of flaring into it"
+   },
+   {
+    "kind": "seams",
+    "where": "trunk base where the roots join",
+    "what": "jagged broken edges where the root bark meets the trunk bark"
+   }
+  ],
+  "worst": "smeared bark on the upper right bulge, with stubby spike-like roots at the base"
+ },
+ {
+  "image": "02",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "side shoots along all the branches",
+    "what": "long, thin, straight shoots hang in feathery curtains with tiny sparse needles, more like larch or tamarisk than dense stiff spruce sprays"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "centre, end of the branch pointing at the viewer",
+    "what": "thick branch stops abruptly in a blunt end and only thin twigs continue from it"
+   }
+  ],
+  "worst": "feathery, wispy foliage that does not read as spruce"
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "green skin between the spine rows",
+    "what": "skin looks like soft moulded rubber or clay with dents and horizontal wrinkles; the real skin is smooth, taut and finely matte"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "ribs of the arm and stem",
+    "what": "ribs are broad and flat with thin raised cords in the grooves, instead of narrow rounded ridges with clean V-shaped valleys"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "spine clusters",
+    "what": "thin straight spines fan from a single point with no woolly dark areole and no stout central spines, and the clusters sit far apart"
+   },
+   {
+    "kind": "streaks",
+    "where": "skin of the lower arm and right arm",
+    "what": "horizontal wrinkles are drawn out into long stretched ripples"
+   }
+  ],
+  "worst": "wrinkled, rubbery skin"
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "broad leaf blades in the middle and right",
+    "what": "blades are smooth flat green with no lengthwise ribs or veins, like cut plastic strips"
+   }
+  ],
+  "worst": "flat, featureless blades without the parallel ribs"
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole surface, most visible on the lit plates",
+    "what": "bark detail is blurred and smeared into flowing, swirling lines"
+   },
+   {
+    "kind": "plastic",
+    "where": "lit plates at left and lower right",
+    "what": "plates look soft and waxy, like melted wax or draped cloth, with none of the hard, crumbly grain of oak bark"
+   }
+  ],
+  "worst": "soft, melted-looking bark without crisp grain"
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "08",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "ribs along the whole stem",
+    "what": "broad flat ribs with thin raised cords running down the grooves, instead of regular rounded ridges and valleys"
+   },
+   {
+    "kind": "plastic",
+    "where": "tan lower stem",
+    "what": "evenly wrinkled surface looks like moulded clay, without the speckled, scarred corky skin"
+   }
+  ],
+  "worst": "thin cords in the grooves and flat, wrinkled ribs"
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "white warts on all caps",
+    "what": "warts are hard-edged faceted blocks like pebbles or gravel, not soft, ragged, fluffy flakes"
+   },
+   {
+    "kind": "plastic",
+    "where": "red and orange cap skin",
+    "what": "cap looks like dimpled moulded plastic or leather rather than smooth moist skin"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "stem bases and ring",
+    "what": "rings of regular pointed teeth around the bulb and a stiff skirt-like ring, instead of crumbly scales and a thin hanging veil"
+   }
+  ],
+  "worst": "pebble-like polygonal warts"
+ },
+ {
+  "image": "10",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles on the near twigs",
+    "what": "needles are flat, wide-based, sharply tapered spikes set far apart, instead of slim, even-width, four-sided needles packed densely around the twig"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "twigs in the foreground",
+    "what": "long bare-looking twigs with needles mostly in two flat rows, like a comb"
+   }
+  ],
+  "worst": "sparse, flat, thorn-like needles"
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaflets on all the fronds",
+    "what": "leaflets are plain narrow strips without the toothed edge or the ear at the base, and are packed so that they overlap"
+   },
+   {
+    "kind": "plastic",
+    "where": "large fronds in the centre and at right",
+    "what": "leaflets are flat even green without veins or surface texture, like cut plastic or paper"
+   },
+   {
+    "kind": "tiling",
+    "where": "undersides of the upper fronds",
+    "what": "identical orange spore dots in perfectly regular rows on every leaflet"
+   }
+  ],
+  "worst": "smooth strip-like leaflets without teeth or veins"
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "whole tan stem",
+    "what": "surface looks like moulded clay or melted wax with soft dents and wrinkles"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "ribs",
+    "what": "ribs are wide flat slabs with thin square-edged strips standing in the grooves, instead of rounded ridges"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "spine clusters",
+    "what": "few, widely spaced, thin star-shaped clusters stuck on the surface without areoles"
+   },
+   {
+    "kind": "streaks",
+    "where": "skin between the spines",
+    "what": "horizontal wrinkles are stretched sideways across each rib"
+   }
+  ],
+  "worst": "clay-like wrinkled slabs with thin strips between them"
+ },
+ {
+  "image": "13",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles across the picture",
+    "what": "needles are flat, wide, grass-like blades tapering to a long point, not slim stiff needles"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "twig at right centre",
+    "what": "twig ends in a flat, cut-off, open-looking stump"
+   },
+   {
+    "kind": "streaks",
+    "where": "bark in the background",
+    "what": "bark plates are soft and blurred, without crisp flaky edges"
+   }
+  ],
+  "worst": "needles that look like flat blades of grass"
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "where the arms join the trunk, top left and right",
+    "what": "arms attach through thin, pinched brown stubs, so they look stuck on"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "trunk ribs",
+    "what": "ribs are uneven in width, with thin cords running in some grooves"
+   },
+   {
+    "kind": "plastic",
+    "where": "green skin of trunk and arms",
+    "what": "wrinkled skin looks like soft rubber"
+   }
+  ],
+  "worst": "arms joined to the trunk by thin pinched stubs"
+ },
+ {
+  "image": "15",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small square bark patch with the same dark crack repeats in a regular grid"
+   },
+   {
+    "kind": "seams",
+    "where": "whole trunk and roots",
+    "what": "hard horizontal and vertical edges show around every patch, like shingles"
+   },
+   {
+    "kind": "streaks",
+    "where": "top of the trunk",
+    "what": "bark is stretched into vertical smears near the top"
+   }
+  ],
+  "worst": "the bark patch repeated in an obvious grid"
+ },
+ {
+  "image": "16",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk, roots and branch",
+    "what": "bark is stretched into long unbroken vertical stripes with no plates or cross cracks"
+   },
+   {
+    "kind": "seams",
+    "where": "top centre, root tops and the branch at right",
+    "what": "jagged stepped edges where stripe patterns meet and do not line up"
+   }
+  ],
+  "worst": "bark drawn out into long parallel stripes"
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "lower left of the trunk",
+    "what": "a thin branch leaves the trunk sideways and bends up in a smooth S like a hose, with even thickness"
+   },
+   {
+    "kind": "seams",
+    "where": "where that branch meets the trunk",
+    "what": "branch lies on or pokes into the trunk with no collar or blending"
+   }
+  ],
+  "worst": "the hose-like curved branch stuck on the lower trunk"
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles, clearest on the twigs at upper left",
+    "what": "needles are sparse, long, flat spikes in two comb-like rows, not dense short needles all around the twig"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "hanging foliage in the centre and at right",
+    "what": "long straight shoots make feathery, fern-like sprays rather than compact spruce twigs"
+   }
+  ],
+  "worst": "sparse comb-like needles"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaf edges, clearest on the large leaves at the bottom",
+    "what": "lobes are angular and pointed with straight polygon edges and sharp notches, instead of smooth rounded lobes"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "twigs",
+    "what": "twigs are angular, with sharp kinks between straight segments, and end in a cut spike"
+   },
+   {
+    "kind": "plastic",
+    "where": "large leaves in the foreground",
+    "what": "smooth, flat, blurry surface without the fine vein network or puckering"
+   },
+   {
+    "kind": "streaks",
+    "where": "twigs in the foreground",
+    "what": "bark is stretched into long parallel lines along each segment"
+   }
+  ],
+  "worst": "angular, saw-like leaf lobes with straight edges"
+ }
+]

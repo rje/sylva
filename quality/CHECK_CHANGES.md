@@ -65,3 +65,8 @@ the same assets.
 - **Gate 8 inputs: cut-out masks added** for `fern_02`, `pine_sapling_small`, `island_tree_02` and `shrub_03`. Their glTF files name a
   colour texture without transparency, so the leaves would have been drawn as solid cards, in Sylva's favour.
 - **New reviewer prompts** in `quality/prompts`. No earlier version to compare with.
+- **Gates 5 (reviewers' half), 7, 8, 9, 20: read from the latest complete batch in `quality/reviews/index.toml`.** Before,
+  these gates were NOT RUN. Limits are the ones in `docs/GOAL.md`, now in `quality/gates.toml` under `[reviews]`. First
+  result, commit eeadaf0: 5 and 7 pass; 8, 9 and 20 fail. New prompt `second_look.md` for reported defects.
+- **Saved review pictures leave out reference photos.** The small copies of close-ups keep only our half, and the photo
+  controls of the name question are not saved. Reviewers still see both. No effect on results.

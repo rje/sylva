@@ -322,7 +322,13 @@ fn main() -> Result<()> {
         }
         Cmd::Review { dir, score, trial, only } => {
             if score {
-                review::score(&dir)?;
+                let limits = sylva_verify::Limits::load("quality/gates.toml".as_ref())?;
+                let batch = sylva_verify::reviews::Batch::read(&dir, "quality/prompts/names.toml".as_ref())?;
+                sylva_verify::reviews::TASKS.iter().flat_map(|t| batch.table(t)).for_each(|l| println!("{l}"));
+                for gate in [5, 7, 8, 9, 20] {
+                    let (status, measured, _) = batch.judge(gate, &limits.reviews);
+                    println!("{gate:>3}  {:<8} {measured}", status.label());
+                }
             } else {
                 let limits = sylva_verify::Limits::load("quality/gates.toml".as_ref())?;
                 review::make(&dir, &limits.exemplars, &only, trial)?;

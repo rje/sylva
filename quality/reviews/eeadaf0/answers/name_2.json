@@ -1,0 +1,56 @@
+[
+ {
+  "image": "01",
+  "name": "saguaro cactus (Carnegiea gigantea)",
+  "sure": true,
+  "because": "Photo of a very large columnar ribbed cactus with many upturned arms from one level, woodpecker holes and rows of spines on the ribs; the shrub behind looks like ocotillo."
+ },
+ {
+  "image": "02",
+  "name": "oak, probably English oak (Quercus robur)",
+  "sure": false,
+  "because": "Broad rounded crown, short thick flared trunk with furrowed grey-brown bark, heavy low limbs and small leaves in tufts that look lobed; the leaves are too small to settle the species."
+ },
+ {
+  "image": "03",
+  "name": "western sword fern (Polystichum munitum)",
+  "sure": false,
+  "because": "Shuttlecock of long once-divided fronds with narrow close-set pinnae, dark stalks from a short crown, orange dots (sori) under some fronds and dead tan fronds lying at the base."
+ },
+ {
+  "image": "04",
+  "name": "fly agaric (Amanita muscaria)",
+  "sure": true,
+  "because": "Red to orange caps with white warts, white gills, a skirt ring, a swollen base with rings of scales, and a young button covered in warts."
+ },
+ {
+  "image": "05",
+  "name": "tall fescue (Festuca arundinacea)",
+  "sure": false,
+  "because": "Clumping grass with a low tuft of narrow arching blades and tall thin culms ending in open, narrow panicles of plump several-flowered spikelets; clearly a grass, species is a guess."
+ },
+ {
+  "image": "06",
+  "name": "English oak (Quercus robur)",
+  "sure": true,
+  "because": "Photo of an old field tree with a massive short trunk, deeply furrowed bark, broad domed crown, twisting limbs and tufted lobed leaves."
+ },
+ {
+  "image": "07",
+  "name": "fly agaric (Amanita muscaria)",
+  "sure": true,
+  "because": "Photo of a red cap with remnants of white warts, crowded white free gills, a hanging ring and a stout whitish stem."
+ },
+ {
+  "image": "08",
+  "name": "Norway spruce (Picea abies)",
+  "sure": false,
+  "because": "Narrow conical conifer with whorled branches that sag and turn up at the tips, and short needled twigs hanging like curtains from them."
+ },
+ {
+  "image": "09",
+  "name": "saguaro cactus (Carnegiea gigantea)",
+  "sure": true,
+  "because": "Tall ribbed column with spines along the ribs, a few arms that leave sideways and bend straight up, and a brown corky base."
+ }
+]

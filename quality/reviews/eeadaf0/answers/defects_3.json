@@ -1,0 +1,159 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.5,
+    "y": 0.41,
+    "what": "The base of the cactus trunk is missing: the stem ends in a ragged, saw-toothed edge above the ground instead of reaching it, so the whole cactus hangs in the air (its shadow starts lower down, at about 0.5,0.495)"
+   }
+  ]
+ },
+ {
+  "image": "03",
+  "faults": []
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": []
+ },
+ {
+  "image": "06",
+  "faults": []
+ },
+ {
+  "image": "07",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.475,
+    "y": 0.4,
+    "what": "The stem of the central mushroom ends in an open hole and is hollow inside; the bottom of the stem is missing or not closed"
+   },
+   {
+    "kind": "other",
+    "x": 0.32,
+    "y": 0.61,
+    "what": "Warts from the top of the cap poke through to the underside, all around the rim between the gills and the edge"
+   }
+  ]
+ },
+ {
+  "image": "08",
+  "faults": []
+ },
+ {
+  "image": "09",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.492,
+    "y": 0.175,
+    "what": "A band of the crown just below the top has lost all its needles: only bare trunk and bare branches between the leafy tip and the rest of the tree"
+   }
+  ]
+ },
+ {
+  "image": "10",
+  "faults": []
+ },
+ {
+  "image": "11",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.5,
+    "y": 0.42,
+    "what": "All the foliage is flat, blown-out white with no leaf colour or detail, as if the leaf texture is missing"
+   }
+  ]
+ },
+ {
+  "image": "12",
+  "faults": []
+ },
+ {
+  "image": "13",
+  "faults": []
+ },
+ {
+  "image": "14",
+  "faults": []
+ },
+ {
+  "image": "15",
+  "faults": []
+ },
+ {
+  "image": "16",
+  "faults": []
+ },
+ {
+  "image": "17",
+  "faults": []
+ },
+ {
+  "image": "18",
+  "faults": []
+ },
+ {
+  "image": "19",
+  "faults": []
+ },
+ {
+  "image": "20",
+  "faults": []
+ },
+ {
+  "image": "21",
+  "faults": []
+ },
+ {
+  "image": "22",
+  "faults": []
+ },
+ {
+  "image": "23",
+  "faults": []
+ },
+ {
+  "image": "24",
+  "faults": []
+ },
+ {
+  "image": "25",
+  "faults": [
+   {
+    "kind": "other",
+    "x": 0.66,
+    "y": 0.65,
+    "what": "Bark surface breaks into jagged, saw-toothed shards along the seam where the root meets the trunk; the same broken seam shows on the left at about 0.16,0.47"
+   }
+  ]
+ },
+ {
+  "image": "26",
+  "faults": []
+ },
+ {
+  "image": "27",
+  "faults": []
+ },
+ {
+  "image": "28",
+  "faults": []
+ },
+ {
+  "image": "29",
+  "faults": []
+ }
+]

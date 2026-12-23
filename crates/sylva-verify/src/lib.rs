@@ -9,6 +9,7 @@ pub mod lods;
 pub mod repeat;
 pub mod suite;
 pub mod traits;
+pub mod reviews;
 pub mod views;
 mod selftest;
 
@@ -30,6 +31,7 @@ pub struct Limits {
     pub geometry: GeometryGate,
     pub lod: LodGate,
     pub traits: traits::TraitLimits,
+    pub reviews: reviews::ReviewLimits,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -141,7 +143,7 @@ const NAMES: [&str; 21] = [
     "Close-up",
     "Runtime cost",
 ];
-const CHECKED: [u8; 6] = [1, 2, 3, 4, 5, 6];
+const CHECKED: [u8; 10] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 20];
 
 pub fn generate(r: &SpeciesRecipe, opts: MeshOptions) -> GeneratedAsset {
     generate_as(r, r.default_seed, r.season, opts)
@@ -167,6 +169,8 @@ pub struct Request<'a> {
 pub fn run(req: &Request) -> Result<Vec<Gate>> {
     let wanted = |n: u8| req.gates.is_empty() || req.gates.contains(&n);
     let due: Vec<SpeciesRecipe> = req.recipes.iter().filter(|r| req.named || req.limits.exemplars.contains(&r.id)).cloned().collect();
+    let batch = reviews::latest(Path::new("quality"))?;
+    let review = |gate| -> Result<_> { Ok(batch.as_ref().map_or_else(|| (Status::Missing, "no complete review".to_string(), Vec::new()), |b| b.judge(gate, &req.limits.reviews))) };
     let mut out = Vec::new();
     for (i, name) in NAMES.into_iter().enumerate() {
         let number = i as u8 + 1;
@@ -179,7 +183,15 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                     2 => suite::run(&req.limits.tests)?,
                     3 => repeat::run(req.recipes, &req.limits.repeat)?,
                     4 => check_geometry(req, &due),
-                    5 => traits::run(&due, &req.limits.traits, Path::new("quality/references"))?,
+                    5 => {
+                        let (numbers, measured, mut details) = traits::run(&due, &req.limits.traits, Path::new("quality/references"))?;
+                        let (seen, said, more) = review(5)?;
+                        details.extend(more);
+                        // Both halves have to pass; one that fails says more than one that is missing.
+                        let status = if numbers == Status::Pass { seen } else { numbers };
+                        (status, format!("{measured}; reviewers: {said}"), details)
+                    }
+                    7..=9 | 20 => review(number)?,
                     _ => {
                         let o = lods::run(&due, &req.limits.lod, req.glance)?;
                         let status = if req.glance && o.status == Status::Pass { Status::NotRun } else { o.status };

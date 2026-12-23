@@ -1,0 +1,10 @@
+[
+{"image":"01","same":[],"odd":[7],"because":"7 is a fern clump; the other seven are saguaro cacti. The cacti differ in number, height and place of arms and in trunk thickness."},
+{"image":"02","same":[],"odd":[],"because":"All eight are the same kind of broadleaf tree. Crown outline, low limbs, root flare and shadow differ in each."},
+{"image":"03","same":[[3,4]],"odd":[],"because":"3 and 4 match branch for branch when enlarged: same top, same gaps, same low boughs and foot, same shadow. The other spruces differ in branch layout. All are the same kind of conifer."},
+{"image":"04","same":[],"odd":[],"because":"All eight are the same narrow spruce and look much alike, but enlarged side by side the boughs, gaps, tops and lowest branches differ in each."},
+{"image":"05","same":[],"odd":[],"because":"All eight are the same tufted grass with open panicles. Number and position of the flowering stems and size of the leaf clump differ in each."},
+{"image":"06","same":[],"odd":[],"because":"All eight are the same once-pinnate fern with dead fronds at the base. The upright fronds and the brown fronds are placed differently in each."},
+{"image":"07","same":[],"odd":[],"because":"All eight are groups of fly agaric. Number, age, size and arrangement of the mushrooms differ in each."},
+{"image":"08","same":[],"odd":[],"because":"All eight are saguaro cacti. Number, height and attachment of the arms differ; 4 and 8 both show one arm, but it sits at a different side and height and the shadows differ."}
+]

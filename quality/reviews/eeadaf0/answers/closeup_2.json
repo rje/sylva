@@ -1,0 +1,335 @@
+[
+ {
+  "image": "01",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "upper right of the trunk, around the bulge",
+    "what": "bark texture is pulled into smooth vertical smears where the trunk swells"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "root flare, lower left and lower right",
+    "what": "roots stick out as short pointed spikes above the ground instead of running into the soil"
+   }
+  ],
+  "worst": "root spikes that end in mid-air beside the trunk"
+ },
+ {
+  "image": "02",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "foliage across the whole picture",
+    "what": "needles are tiny and sparse on long thread-like straight twigs, so the foliage reads as feathery larch or asparagus fern, not dense spruce shoots"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "centre, end of the branch facing the viewer",
+    "what": "thick branch stops abruptly in a blunt end and thin twigs fan out from it"
+   }
+  ],
+  "worst": "wispy, feathery foliage with a thick branch ending abruptly in the centre"
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "green skin between the spine rows",
+    "what": "soft, dented, shiny-looking skin like moulded rubber or clay; the real skin is smooth, taut and matt"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "skin of the ribs",
+    "what": "strong horizontal wrinkles and pits that the real ribs do not have"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "grooves between ribs, e.g. right of centre and far left",
+    "what": "a thin raised cord runs down the groove where the real plant has a plain valley"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "spine clusters",
+    "what": "spines fan out flat from a tiny pale point, without the dark woolly areole and stout central spines"
+   }
+  ],
+  "worst": "wrinkled, rubbery skin between the spines"
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "broad blades in the middle and lower part",
+    "what": "blades are flat, uniform bright green with almost no visible veins or ridges, like cut plastic strips"
+   }
+  ],
+  "worst": "flat, evenly coloured blades without the ribbed leaf surface"
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole surface, clearest on the lit plates at left and lower right",
+    "what": "bark detail is blurred and smeared into flowing wisps with no crisp grain"
+   },
+   {
+    "kind": "plastic",
+    "where": "lit bark plates",
+    "what": "plates look soft and smooth like melted wax or draped cloth instead of rough, crumbly bark"
+   }
+  ],
+  "worst": "blurry, melted-looking bark with no fine rough detail"
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "base of the plant, centre",
+    "what": "fronds rise from a clean-cut, flat-topped woody disc sitting on the ground"
+   }
+  ],
+  "worst": "the neat cut-off stump at the base"
+ },
+ {
+  "image": "08",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "grooves between ribs along the trunk",
+    "what": "thin raised cords run straight down the grooves, which a real saguaro does not have"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "skin of the ribs, whole trunk",
+    "what": "regular horizontal wrinkles ring every rib like stacked folds"
+   }
+  ],
+  "worst": "horizontal wrinkling and thin cords between the ribs"
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "white warts on all caps",
+    "what": "warts are smooth, hard-edged faceted pebbles rather than ragged, fluffy flakes"
+   },
+   {
+    "kind": "plastic",
+    "where": "caps and warts",
+    "what": "cap skin looks like embossed moulded plastic and the warts like plaster chips"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "stem bases and rings",
+    "what": "rings of regular pointed teeth instead of soft, shaggy scales"
+   }
+  ],
+  "worst": "warts that look like faceted stones stuck on the cap"
+ },
+ {
+  "image": "10",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles on the near twigs, centre and lower left",
+    "what": "needles are flat, thin, sharply tapered slivers set wide apart in two rows; real ones are stout, blunt, four-sided and densely packed around the twig"
+   },
+   {
+    "kind": "plastic",
+    "where": "near needles",
+    "what": "flat, single-tone light green with no shine or pale lines, like cut plastic"
+   }
+  ],
+  "worst": "sparse, flat, spiky needles in two rows"
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaflets on all near fronds",
+    "what": "leaflets are plain narrow blades with smooth edges, without the toothed margin and the ear-like lobe at the base"
+   },
+   {
+    "kind": "plastic",
+    "where": "large fronds in the centre and right",
+    "what": "leaflets are flat and uniform with no visible veins, like cut plastic sheet"
+   },
+   {
+    "kind": "tiling",
+    "where": "undersides at the top, centre and left",
+    "what": "identical orange dots sit in evenly spaced rows on every leaflet"
+   }
+  ],
+  "worst": "smooth-edged, veinless leaflets"
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "whole trunk surface",
+    "what": "surface looks like modelled clay or melted wax, with soft rounded folds and no fine grain"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "ribs",
+    "what": "ribs are wide flat columns with stacked horizontal folds instead of narrow rounded ridges"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "grooves between ribs, centre and left",
+    "what": "a thin square-edged strip stands up in the groove like a wooden batten"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "spines",
+    "what": "few, widely scattered small stars set directly on the skin, without areoles"
+   }
+  ],
+  "worst": "the clay-like, horizontally folded surface"
+ },
+ {
+  "image": "13",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles across the picture",
+    "what": "needles are flat, wide, grass-like blades tapering to a long point, not stout four-sided needles"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "twigs, e.g. the one at upper right ending near the centre",
+    "what": "twigs are straight angular sticks with sharp kinks and a cut-off end"
+   },
+   {
+    "kind": "streaks",
+    "where": "bark in the background",
+    "what": "bark plates are blurred and smeared, without crisp cracks"
+   }
+  ],
+  "worst": "needles that look like flat blades of grass"
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "grooves between ribs on the trunk",
+    "what": "thin raised cords run down the grooves"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "skin between the spine rows",
+    "what": "close horizontal wrinkles cover the ribs; the real skin is smooth"
+   },
+   {
+    "kind": "plastic",
+    "where": "arms and lit side of the trunk",
+    "what": "soft, rubbery-looking green skin"
+   }
+  ],
+  "worst": "horizontally wrinkled, rubbery skin with cords in the grooves"
+ },
+ {
+  "image": "15",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small square of bark with the same dark crack repeats in a regular grid"
+   },
+   {
+    "kind": "seams",
+    "where": "whole trunk and root flare",
+    "what": "hard straight edges show around every square, like overlapping shingles"
+   }
+  ],
+  "worst": "the grid of identical bark squares"
+ },
+ {
+  "image": "16",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk, branch and roots",
+    "what": "bark is stretched into long, unbroken parallel stripes with no plates or cross cracks"
+   },
+   {
+    "kind": "seams",
+    "where": "tops of the roots at the bottom, the top centre of the trunk and the branch at right",
+    "what": "jagged stepped edges where pieces of surface meet and the stripes do not line up"
+   }
+  ],
+  "worst": "bark stretched into long vertical stripes"
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "lower left of the trunk",
+    "what": "a smooth, hose-like branch leaves the trunk sideways and bends up in an S-curve with even thickness"
+   },
+   {
+    "kind": "seams",
+    "where": "where that branch meets the trunk, bottom centre",
+    "what": "the branch lies on or pokes into the trunk with no collar or blending"
+   }
+  ],
+  "worst": "the hose-like curved branch stuck onto the trunk"
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles, clearest at upper left and centre",
+    "what": "needles are thin, flat and widely spaced in two comb-like rows; spruce shoots are dense with stout needles all round"
+   }
+  ],
+  "worst": "sparse comb-like needle rows"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaf edges, large leaves at the bottom and left",
+    "what": "lobes are pointed or cut off with straight, angular edges instead of broad rounded lobes"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "twigs in the centre and lower left",
+    "what": "twigs are made of straight segments with sharp kinks and end in a sharpened point"
+   },
+   {
+    "kind": "plastic",
+    "where": "large leaves in the foreground",
+    "what": "leaves are flat and smooth with only a few painted-looking veins and no fine vein network"
+   },
+   {
+    "kind": "streaks",
+    "where": "twigs in the centre",
+    "what": "twig bark is stretched into long parallel lines along the twig"
+   }
+  ],
+  "worst": "angular, jagged leaf lobes with straight-cut edges"
+ }
+]

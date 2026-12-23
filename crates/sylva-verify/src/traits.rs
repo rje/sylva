@@ -818,5 +818,5 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &TraitLimits, references: &Path) -> R
             details.push(format!("    {:<28}{:>9} {:>9} {:>9}   published {} to {}   spread {:.2}  {}", row.name, n(row.low), n(row.mid), n(row.high), n(t.min), n(t.max), row.spread, notes.join(", ")));
         }
     }
-    Ok((Status::of(good == recipes.len()), format!("{good} of {} species inside their ranges ({judged} have ranges); reviewers' half not run", recipes.len()), details))
+    Ok((Status::of(good == recipes.len()), format!("{good} of {} species inside their ranges ({judged} have ranges)", recipes.len()), details))
 }

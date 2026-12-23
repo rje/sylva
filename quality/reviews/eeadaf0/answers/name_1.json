@@ -1,0 +1,56 @@
+[
+ {
+  "image": "01",
+  "name": "Saguaro (Carnegiea gigantea)",
+  "sure": true,
+  "because": "Photo of a huge ribbed columnar cactus with a single thick trunk and many upturned arms with rounded tips; woodpecker holes. The shrub behind it looks like an ocotillo."
+ },
+ {
+  "image": "02",
+  "name": "English oak (Quercus robur)",
+  "sure": false,
+  "because": "Broad rounded crown, short stout flared trunk with deeply fissured grey-brown bark, heavy low spreading limbs, small leaves in clumps at twig ends that seem lobed. Oak is likely; the species is a guess, since single leaves are too small to read."
+ },
+ {
+  "image": "03",
+  "name": "Western sword fern (Polystichum munitum)",
+  "sure": false,
+  "because": "Shuttlecock clump of long, narrow, once-divided fronds with many narrow undivided pinnae, tapering tips, brown stalks from a short scaly crown, old brown fronds lying at the base. Clearly a fern; the species is the best fit."
+ },
+ {
+  "image": "04",
+  "name": "Fly agaric (Amanita muscaria)",
+  "sure": true,
+  "because": "Red to orange caps with white warts, white gills, skirt ring on a white stem, and a swollen base with rings of scales; one young button covered in warts."
+ },
+ {
+  "image": "05",
+  "name": "Tall fescue (Festuca arundinacea / Lolium arundinaceum)",
+  "sure": false,
+  "because": "Clumped grass with a dense tuft of narrow arching leaves, tall thin culms with nodes and small leaves, and loose narrow panicles with short branches of oblong several-flowered spikelets. Clearly a grass; fescue is the best fit."
+ },
+ {
+  "image": "06",
+  "name": "English oak (Quercus robur)",
+  "sure": true,
+  "because": "Photo of an old open-grown tree with a very thick short furrowed trunk, broad domed crown, twisting limbs and dense clumps of lobed dark green leaves."
+ },
+ {
+  "image": "07",
+  "name": "Fly agaric (Amanita muscaria)",
+  "sure": true,
+  "because": "Photo of a red flat cap with pale wart remains, crowded white gills and a white stem with a hanging ring."
+ },
+ {
+  "image": "08",
+  "name": "Norway spruce (Picea abies)",
+  "sure": false,
+  "because": "Tall narrow conical conifer with one straight trunk, tiered branches that sag and turn up at the tips, and thin branchlets hanging below them. Spruce is likely; the species rests on the hanging branchlets."
+ },
+ {
+  "image": "09",
+  "name": "Saguaro (Carnegiea gigantea)",
+  "sure": true,
+  "because": "Tall ribbed spiny column with a few thick arms that leave the trunk sideways and bend straight up, rounded tips, and a brown corky base."
+ }
+]

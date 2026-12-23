@@ -146,3 +146,16 @@ reference has to be right. Bake and renderer were compared look by look in scene
   follow the camera, so many views meant to be lit from the front were lit from behind.
 - Six exemplars: gates 1, 4 and 5 pass (spruce 96 or more of 100 seeds). Gate 6 at a glance fails, 15 of 30 rows, as before.
 - Known and not fixed: `add_exposed_roots` picks broadleaf roots by a list of species names, which gate 12 forbids.
+
+**First blind reviews, on commit eeadaf0.** Three reviewers a question, who saw only the pictures and the stored prompt.
+Answers, order, hashes and small pictures are in `quality/reviews/eeadaf0`; every planted fault and control was caught.
+- Pass: variety 6 of 6 species, names 18 of 18.
+- Fail, yardstick: the artist's model was picked 120 times of 120 (limit 60 %). Reasons given: even, repeated shapes and
+  one flat green against lopsided plants with blotched, curled leaves; the young oak is a solid ball of leaves; the
+  spruce trunk has a visible step below the leader. Two reasons are not about our plants: the scanned tree brings a
+  disc of real ground with it, and its textures are photographs.
+- Fail, defects: torn seam where the oak's roots cross its trunk (confirmed on second look). The "hollow" stem end of the
+  fly agaric was rejected on second look; it is closed.
+- Fail, close-ups: 27 faults named by a majority over 18 close-ups. Most: oak roots, leaf outline, twig kinks, bark grain;
+  spruce needles; saguaro ribs, skin and areoles; fern leaflets; fly agaric warts.
+- New against the first version (febed74): all three prefer the new plant in 12 of 12 real pairs, controls 2 of 2.

@@ -1,0 +1,57 @@
+[
+ {
+  "image": "01",
+  "same": [],
+  "odd": [
+   7
+  ],
+  "because": "Render 7 is a fern clump; the other seven are saguaro cacti. The cacti differ in arm count, arm height, trunk thickness and shadow, so none repeats."
+ },
+ {
+  "image": "02",
+  "same": [],
+  "odd": [],
+  "because": "All eight are the same kind of broad-crowned tree (oak-like). Crown outline, low limbs, root flare and shadow differ in every one."
+ },
+ {
+  "image": "03",
+  "same": [
+   [
+    3,
+    4
+   ]
+  ],
+  "odd": [],
+  "because": "Renders 3 and 4 match branch for branch when enlarged: same tips, same gaps by the trunk, same lower boughs and same shadow. The other spruces have different branch layouts. All are the same kind of conifer."
+ },
+ {
+  "image": "04",
+  "same": [],
+  "odd": [],
+  "because": "All eight are the same kind of narrow conifer and look much alike, but enlarged, the branch tiers, gaps, tops and lowest boughs differ in every one."
+ },
+ {
+  "image": "05",
+  "same": [],
+  "odd": [],
+  "because": "All eight are the same kind of clumped grass. Number and position of the flowering stems, and size of the leaf tuft, differ in every one."
+ },
+ {
+  "image": "06",
+  "same": [],
+  "odd": [],
+  "because": "All eight are the same kind of fern. The upright fronds, the brown fronds at the base and the shadows are arranged differently in every one."
+ },
+ {
+  "image": "07",
+  "same": [],
+  "odd": [],
+  "because": "All eight are groups of red, white-warted mushrooms (fly agaric). Number, size, place and cap shape differ in every group."
+ },
+ {
+  "image": "08",
+  "same": [],
+  "odd": [],
+  "because": "All eight are saguaro cacti. Arm count, height and position, and the shadows, differ in every one; 2 and 6 are alike in outline but their arms differ."
+ }
+]

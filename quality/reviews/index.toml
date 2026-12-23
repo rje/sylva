@@ -1,0 +1,5 @@
+# Every blind review that was started. state: complete, abandoned or void (reviewers missed too many planted faults).
+[[batch]]
+commit = "eeadaf0"
+state = "complete"
+note = "First batch. Three reviewers per question, none of whom had seen the code or notes."
