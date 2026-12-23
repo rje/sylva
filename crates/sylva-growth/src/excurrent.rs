@@ -47,6 +47,9 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let base_t = c.bare_lower_fraction.clamp(0.0, 0.8);
     let tiers = c.whorl_tiers.max(4);
     let mut turn = rng.range(0.0, TAU);
+    // No tree grows evenly: one side gets more light, and good and poor years leave the outline ragged.
+    let (sunny, lopsided, ragged) = (rng.range(0.0, TAU), rng.range(0.02, 0.24), rng.range(0.03, 0.20));
+    let mut luck = 0.0f32;
     for tier in 0..tiers {
         // Years get shorter toward the top of an old tree, and no two are alike.
         let k = (tier as f32 + rng.range(-0.18, 0.18)).max(0.0) / tiers as f32;
@@ -55,6 +58,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         // A few weaker boughs stand between the rings.
         let between = if k < 0.9 { rng.range_u32(2, 4) } else { 0 };
         turn += 0.9 + rng.range(-0.4, 0.4);
+        luck = luck * 0.55 + rng.signed() * ragged;
         for b in 0..in_tier + between {
             let lin = root.child(tier * 32 + b, 0xB0);
             let mut r = lin.rng(1);
@@ -63,7 +67,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
             let az = turn + if weak { r.range(0.0, TAU) } else { b as f32 / in_tier as f32 * TAU + r.range(-0.25, 0.25) };
             let up = (at - base_t) / (1.0 - base_t);
             // A cone with slightly hollow sides, full almost to the ground.
-            let reach = spread * (1.0 - up).powf(c.crown_shape) * (0.86 + 0.14 * (up * 8.0).min(1.0)) + 0.012 * height;
+            let reach = spread * (1.0 - up).powf(c.crown_shape) * (0.86 + 0.14 * (up * 8.0).min(1.0)) * (1.0 + luck) * (1.0 + lopsided * (az - sunny).cos()) + 0.012 * height;
             // A bough that sags or rises has to be longer to reach as far.
             let len = reach * 1.12 * r.range(0.82, 1.10) * if weak { r.range(0.45, 0.75) } else { 1.0 };
             bough(&mut graph, recipe, &c, &kinds, trunk, lin, &mut r, Bough { at, az, up, len, weak });

@@ -52,3 +52,10 @@ the same assets.
   oak 9 9 21 29 12 -> 10 8 15 31 1; spruce 9 24 45 51 7 -> 25 37 39 51 7; saguaro 8 27 44 37 36 -> 22 32 46 41 36;
   fern 0 0 1 2 0 -> 0 0 0 0 0; grass 18 18 0 0 26 -> 15 19 0 0 10; fly agaric LOD1 to LOD3 and impostor
   0 0 15 61 -> 0 0 24 33. Stricter on spruce and saguaro cards, looser on the oak, grass and fly agaric impostors.
+- **Gate 5 added, 22 December 2026:** published ranges from `quality/references`, 100 seeds, at least 95 inside every range, middle 90%
+  of seeds spanning at least a quarter of each. Planted cases: plants resized to 3% inside and outside each range, a frond too few, samples one
+  plant short and just too alike. First version ignored how parts are scaled into place; the planted cases caught that.
+- **Gate 4 stricter:** 24 seeds per exemplar instead of 1. Same code: oak 5, fly agaric 2 of 24 plants faulty where the old check saw none on
+  the fly agaric. Later milestones' species are listed as "not due" and no longer decide the gate.
+- **Gate 1:** 105 -> 208 planted cases, on four species.
+- **`--glance`:** gate 6 on each recipe's own plant only, for use between full runs. It can fail but never pass.

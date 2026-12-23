@@ -47,6 +47,8 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let power = (r_base / r_tip).ln() / nodes[0].ends.max(2.0).ln();
     let radius = |n: &Node| (r_tip * n.ends.max(1.0).powf(power)).min(r_base);
 
+    straighten(&mut nodes, &radius);
+
     // Follow the thickest child as the same branch; the others start branches of their own.
     let up_hint = |d: Vec3| if d.y.abs() < 0.9 { Vec3::Y } else { Vec3::Z };
     let mut queue = std::collections::VecDeque::from([(0usize, 1usize, None::<(BranchId, f32)>, 0u8)]);
@@ -99,6 +101,29 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         }
     }
     graph
+}
+
+/// Thick wood cannot turn as sharply as a shoot: moves corners inward until each bend is wider than the limb.
+fn straighten(nodes: &mut [Node], radius: &impl Fn(&Node) -> f32) {
+    let next: Vec<Option<usize>> = nodes.iter().map(|n| n.kids.iter().copied().max_by(|a, b| nodes[*a].ends.total_cmp(&nodes[*b].ends))).collect();
+    for _ in 0..24 {
+        let mut moved = false;
+        for i in 1..nodes.len() {
+            let Some(k) = next[i] else { continue };
+            let (a, b) = (nodes[i].at - nodes[nodes[i].parent].at, nodes[k].at - nodes[i].at);
+            let turn = a.normalize_or(Vec3::Y).distance(b.normalize_or(Vec3::Y));
+            if turn * radius(&nodes[i]) * 2.4 > a.length().min(b.length()) {
+                nodes[i].at += (b - a) * 0.2;
+                moved = true;
+            }
+        }
+        if !moved {
+            break;
+        }
+    }
+    for i in 1..nodes.len() {
+        nodes[i].dir = (nodes[i].at - nodes[nodes[i].parent].at).normalize_or(nodes[i].dir);
+    }
 }
 
 /// Leafy (in winter: bare) twigs on the thin outer wood.
@@ -261,6 +286,9 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
             let want = pull[&n].normalize_or(nodes[n].dir);
             let rise = Vec3::Y * (g.phototropism * 0.25 - 0.05);
             let d = (want + nodes[n].dir * 0.45 + rise + rng.unit_vec3() * (0.62 * g.gnarl)).normalize_or(want);
+            // Wood never doubles back on itself: the sharpest turn is square.
+            let back = d.dot(nodes[n].dir);
+            let d = if back < 0.0 { (d - nodes[n].dir * back).normalize_or(nodes[n].dir) } else { d };
             let at = nodes[n].at + d * (step * rng.range(0.8, 1.2));
             // A node pulled both ways at once would grow the same shoot again and again.
             if nodes[n].kids.len() < 3 && at.y > skirt(recipe, height, spread, at) && nodes[n].kids.iter().all(|&k| nodes[k].at.distance(at) > step * 0.55) {

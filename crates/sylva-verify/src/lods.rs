@@ -64,7 +64,8 @@ pub struct Outcome {
     pub details: Vec<String>,
 }
 
-pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate) -> Result<Outcome> {
+/// `quick` looks at each recipe's own plant only: a warning light between full runs, never a pass.
+pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, quick: bool) -> Result<Outcome> {
     if lim.sun_directions != SUNS.len() {
         anyhow::bail!("gates.toml asks for {} sun directions, the check has {}", lim.sun_directions, SUNS.len());
     }
@@ -73,6 +74,9 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate) -> Result<Outcome> {
         for s in 0..lim.seeds {
             for (k, season) in SEASONS.into_iter().enumerate() {
                 let main = s == 0 && season == r.season;
+                if quick && !main {
+                    continue;
+                }
                 jobs.push(Job { species, seed: r.default_seed + s * 7919, season, main, turn: s as usize * 4 + k });
             }
         }
@@ -152,4 +156,21 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate) -> Result<Outcome> {
         measured: format!("{good} of {total} rows, {moves_good} of {moves_total} switches"),
         details,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    /// Ferns and grasses once lost everything but their rootstock at a distance.
+    #[test]
+    fn far_levels_keep_the_whole_plant() {
+        for id in ["sword_fern", "meadow_grass", "saguaro_cactus"] {
+            let r = sylva_species::load_builtin(id).unwrap();
+            let a = crate::generate(&r, sylva_mesh::MeshOptions::hero_with_tex(128));
+            let tall = |m: &sylva_core::MeshData| m.positions.iter().map(|p| p.y).fold(0.0, f32::max);
+            let levels = &a.lods.as_ref().unwrap().levels;
+            for (i, l) in levels.iter().enumerate() {
+                assert!(tall(&l.mesh) > 0.8 * tall(&levels[0].mesh), "{id} LOD{i} is {} m tall", tall(&l.mesh));
+            }
+        }
+    }
 }

@@ -141,6 +141,9 @@ enum Cmd {
         /// Only the fast gates (1 and 4) on every species, plus the LOD gate on one small plant. About a minute.
         #[arg(long, conflicts_with_all = ["gates", "species"])]
         quick: bool,
+        /// The LOD gate looks at each recipe's own plant only: a warning light while working, never a pass.
+        #[arg(long, conflicts_with = "quick")]
+        glance: bool,
         /// Fetch and check the outside files listed in quality/inputs.toml and quality/references, then stop.
         #[arg(long, conflicts_with_all = ["gates", "species", "quick"])]
         setup: bool,
@@ -245,7 +248,7 @@ fn main() -> Result<()> {
                 anyhow::bail!("{failed} representation(s) out of tolerance");
             }
         }
-        Cmd::Verify { species, gates, quick, limits, known_red, setup, json } => {
+        Cmd::Verify { species, gates, quick, glance, limits, known_red, setup, json } => {
             if setup {
                 let (ready, total, problems) = sylva_verify::inputs::setup("quality".as_ref(), "target/inputs".as_ref())?;
                 problems.iter().for_each(|p| println!("{p}"));
@@ -258,10 +261,11 @@ fn main() -> Result<()> {
                 species.iter().map(|s| load_from_path_or_id(s)).collect::<Result<Vec<_>, _>>()?
             };
             let limits = sylva_verify::Limits::load(&limits)?;
-            let run = |recipes: &[_], gates: &[u8]| sylva_verify::run(&sylva_verify::Request { recipes, limits: &limits, gates });
-            let mut card = run(&recipes, if quick { &[1, 4] } else { &gates })?;
+            let named = !species.is_empty();
+            let run = |recipes: &[_], named: bool, gates: &[u8]| sylva_verify::run(&sylva_verify::Request { recipes, named, glance, limits: &limits, gates });
+            let mut card = run(&recipes, named, if quick { &[1, 4] } else { &gates })?;
             if quick {
-                let lod = run(&[load_from_path_or_id("sword_fern")?], &[6])?;
+                let lod = run(&[load_from_path_or_id("sword_fern")?], true, &[6])?;
                 card[5] = lod.into_iter().nth(5).expect("gate 6");
                 card[5].measured += " (sword fern only)";
             }
@@ -274,25 +278,28 @@ fn main() -> Result<()> {
                 println!("{:>3}  {:<24}{:<10}{}", g.number, g.name, g.status.label(), g.measured);
             }
             let passed = card.iter().filter(|g| g.status == sylva_verify::Status::Pass).count();
-            println!("{passed} of {} gates pass", card.len());
+            let due = card.iter().filter(|g| g.status != sylva_verify::Status::NotDue).count();
+            println!("{passed} of {due} gates due now pass");
             let species = recipes.iter().map(|r| r.id.as_str()).collect();
             if !quick && gates.is_empty() {
                 let saved = sylva_verify::Scorecard { species, gates: &card };
                 std::fs::write(&json, serde_json::to_string_pretty(&saved)? + "\n")?;
             }
             if !known_red.is_empty() {
-                use sylva_verify::Status::{Fail, NoCheck, NotRun, Pass};
+                use sylva_verify::Status::{Fail, Missing, NotDue, NotRun, Pass};
                 let surprises: Vec<_> = card.iter().filter(|g| match g.status {
                     Pass => known_red.contains(&g.number),
                     Fail => !known_red.contains(&g.number),
-                    NoCheck | NotRun => false,
+                    Missing | NotDue | NotRun => false,
                 }).collect();
                 for g in &surprises {
                     println!("unexpected: gate {} is {}", g.number, g.status.label());
                 }
                 std::process::exit(i32::from(!surprises.is_empty()));
             }
-            if passed < card.len() {
+            // A run of chosen gates answers only for those.
+            let all = !quick && gates.is_empty();
+            if card.iter().any(|g| g.status == sylva_verify::Status::Fail) || (all && passed < due) {
                 std::process::exit(1);
             }
         }

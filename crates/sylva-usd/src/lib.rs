@@ -3356,6 +3356,7 @@ mod tests {
             accent_color: None,
             accent_roughness: 0.72,
             variation: 1.0,
+            individuals: Default::default(),
             authored_seed: None,
             edits: vec![],
         };
@@ -3483,6 +3484,7 @@ mod tests {
             accent_color: None,
             accent_roughness: 0.72,
             variation: 1.0,
+            individuals: Default::default(),
             authored_seed: None,
             edits: vec![],
         };

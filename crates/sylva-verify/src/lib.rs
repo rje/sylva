@@ -8,6 +8,7 @@ pub mod inputs;
 pub mod lods;
 pub mod repeat;
 pub mod suite;
+pub mod traits;
 pub mod views;
 mod selftest;
 
@@ -21,11 +22,14 @@ use sylva_mesh::MeshOptions;
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct Limits {
+    /// Gates that must pass at the current milestone.
+    pub due: Vec<u8>,
     pub exemplars: Vec<String>,
     pub tests: suite::TestLimits,
     pub repeat: RepeatLimits,
     pub geometry: GeometryGate,
     pub lod: LodGate,
+    pub traits: traits::TraitLimits,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -46,6 +50,7 @@ pub struct RepeatLimits {
 
 #[derive(Clone, Debug, Deserialize)]
 pub struct GeometryGate {
+    pub seeds: u64,
     pub inverted_max: usize,
     pub degenerate_max: usize,
     pub non_manifold_max: usize,
@@ -80,8 +85,10 @@ impl Limits {
 pub enum Status {
     Pass,
     Fail,
-    /// Nobody has written a check for this gate yet.
-    NoCheck,
+    /// Due, but nobody has written the check yet.
+    Missing,
+    /// Belongs to a later milestone, and has no check yet.
+    NotDue,
     /// The check exists but was not asked for in this run.
     NotRun,
 }
@@ -91,7 +98,8 @@ impl Status {
         match self {
             Status::Pass => "PASS",
             Status::Fail => "FAIL",
-            Status::NoCheck => "NO CHECK",
+            Status::Missing => "MISSING",
+            Status::NotDue => "NOT DUE",
             Status::NotRun => "NOT RUN",
         }
     }
@@ -133,7 +141,7 @@ const NAMES: [&str; 21] = [
     "Close-up",
     "Runtime cost",
 ];
-const CHECKED: [u8; 5] = [1, 2, 3, 4, 6];
+const CHECKED: [u8; 6] = [1, 2, 3, 4, 5, 6];
 
 pub fn generate(r: &SpeciesRecipe, opts: MeshOptions) -> GeneratedAsset {
     generate_as(r, r.default_seed, r.season, opts)
@@ -147,6 +155,10 @@ pub fn generate_as(r: &SpeciesRecipe, seed: u64, season: sylva_core::Season, opt
 
 pub struct Request<'a> {
     pub recipes: &'a [SpeciesRecipe],
+    /// The species were asked for by name, so every gate answers for all of them.
+    pub named: bool,
+    /// Gate 6 looks at each recipe's own plant only, which can fail but not pass.
+    pub glance: bool,
     pub limits: &'a Limits,
     /// Gates to run. Empty runs every gate that has a check.
     pub gates: &'a [u8],
@@ -154,10 +166,11 @@ pub struct Request<'a> {
 
 pub fn run(req: &Request) -> Result<Vec<Gate>> {
     let wanted = |n: u8| req.gates.is_empty() || req.gates.contains(&n);
+    let due: Vec<SpeciesRecipe> = req.recipes.iter().filter(|r| req.named || req.limits.exemplars.contains(&r.id)).cloned().collect();
     let mut out = Vec::new();
     for (i, name) in NAMES.into_iter().enumerate() {
         let number = i as u8 + 1;
-        let mut gate = Gate { number, name, status: Status::NoCheck, measured: String::new(), details: Vec::new() };
+        let mut gate = Gate { number, name, status: if req.limits.due.contains(&number) { Status::Missing } else { Status::NotDue }, measured: String::new(), details: Vec::new() };
         if CHECKED.contains(&number) {
             gate.status = Status::NotRun;
             if wanted(number) {
@@ -165,10 +178,12 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                     1 => selftest::run(req.limits)?,
                     2 => suite::run(&req.limits.tests)?,
                     3 => repeat::run(req.recipes, &req.limits.repeat)?,
-                    4 => check_geometry(req),
+                    4 => check_geometry(req, &due),
+                    5 => traits::run(&due, &req.limits.traits, Path::new("quality/references"))?,
                     _ => {
-                        let o = lods::run(req.recipes, &req.limits.lod)?;
-                        (o.status, o.measured, o.details)
+                        let o = lods::run(&due, &req.limits.lod, req.glance)?;
+                        let status = if req.glance && o.status == Status::Pass { Status::NotRun } else { o.status };
+                        (status, o.measured + if req.glance { ", at a glance" } else { "" }, o.details)
                     }
                 };
             }
@@ -178,17 +193,29 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
     Ok(out)
 }
 
-fn check_geometry(req: &Request) -> (Status, String, Vec<String>) {
+fn check_geometry(req: &Request, due: &[SpeciesRecipe]) -> (Status, String, Vec<String>) {
     let lim = &req.limits.geometry;
-    // Two plants at a time: each check already uses every core.
+    let is_due = |id: &str| due.iter().any(|d| d.id == id);
+    let look = |r: &SpeciesRecipe, k: u64| {
+        let asset = generate_as(r, r.default_seed + k * 7919, r.season, MeshOptions::hero_with_tex(128).without_lods());
+        geometry::check(&asset, lim.measures())
+    };
+    // A few plants at a time: each check already uses every core.
     let mut rows = Vec::new();
-    for pair in req.recipes.chunks(2) {
-        rows.par_extend(pair.par_iter().map(|r| {
-            let asset = generate(r, MeshOptions::hero_with_tex(128).without_lods());
-            (r.id.clone(), geometry::check(&asset, lim.measures()))
-        }));
+    for r in req.recipes {
+        let seeds: Vec<u64> = (0..if is_due(&r.id) { lim.seeds } else { 1 }).collect();
+        let mut all: Vec<GeometryReport> = Vec::new();
+        seeds.chunks(4).for_each(|some| all.par_extend(some.par_iter().map(|&k| look(r, k))));
+        let faulty = all.iter().filter(|g| !lim.accepts(g)).count();
+        // The table shows the first plant with a defect.
+        let first = all.iter().position(|g| !lim.accepts(g)).unwrap_or(0);
+        let mut shown = all.swap_remove(first);
+        if faulty > 0 && seeds.len() > 1 {
+            shown.notes.insert(0, format!("{faulty} of {} plants have defects, first seed {}", seeds.len(), r.default_seed + first as u64 * 7919));
+        }
+        rows.push((r.id.clone(), shown));
     }
-    let good = rows.iter().filter(|r| lim.accepts(&r.1)).count();
+    let clean = |only_due: bool| rows.iter().filter(|r| lim.accepts(&r.1) && (is_due(&r.0) || !only_due)).count();
     let mut details = vec![format!(
         "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}",
         "species", "tris", "inverted", "degenerate", "non-manifold", "open edges", "floating"
@@ -197,11 +224,12 @@ fn check_geometry(req: &Request) -> (Status, String, Vec<String>) {
         details.push(format!(
             "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}{}",
             id, r.triangles, r.inverted, r.degenerate, r.non_manifold, r.open_edges, r.floating,
-            if lim.accepts(r) { "" } else { "  <-" }
+            if lim.accepts(r) { "" } else if is_due(id) { "  <-" } else { "  not due" }
         ));
         details.extend(r.notes.iter().take(4).map(|n| format!("    {n}")));
     }
-    (Status::of(good == rows.len()), format!("{good} of {} species clean", rows.len()), details)
+    let measured = format!("{} of {} species clean; {} of {} in the catalog", clean(true), due.len(), clean(false), rows.len());
+    (Status::of(clean(true) == due.len()), measured, details)
 }
 
 /// The scorecard as saved for later comparison: what ran, on what, and how it went.

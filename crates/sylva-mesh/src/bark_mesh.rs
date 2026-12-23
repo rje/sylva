@@ -96,6 +96,26 @@ pub(crate) fn resample_curve(pts: &[Vec3], rads: &[f32], subdiv: usize) -> (Vec<
     (out_p, out_r, out_s)
 }
 
+/// Rounds corners that are sharper than the branch is thick, whose rings would cross on the inner side.
+/// Points stay within the bark that was there, so whatever grows on it keeps its hold.
+fn ease_kinks(pts: &mut [Vec3], rads: &[f32]) {
+    let was = pts.to_vec();
+    for _ in 0..6 {
+        let tangent = |p: &[Vec3], k: usize| (p[(k + 1).min(p.len() - 1)] - p[k.saturating_sub(1)]).normalize_or(Vec3::Y);
+        let tight: Vec<usize> = (1..pts.len() - 1)
+            .filter(|&k| [k - 1, k].iter().any(|&j| tangent(pts, j).distance(tangent(pts, j + 1)) * rads[k] * 1.6 > pts[j].distance(pts[j + 1])))
+            .collect();
+        if tight.is_empty() {
+            break;
+        }
+        let now = pts.to_vec();
+        for k in tight {
+            let eased = now[k].lerp((now[k - 1] + now[k + 1]) * 0.5, 0.6);
+            pts[k] = was[k] + (eased - was[k]).clamp_length_max(rads[k] * 0.6);
+        }
+    }
+}
+
 pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bool) -> MeshData {
     let bcount = graph.branches.len();
     if bcount == 0 {
@@ -373,6 +393,9 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             if r_pts.len() < 2 {
                 continue;
             }
+            if !is_trunk {
+                ease_kinks(&mut r_pts, &r_rads);
+            }
             let up_hint = if is_trunk {
                 Vec3::X
             } else {
@@ -384,7 +407,6 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             let frames: Vec<(Vec3, Vec3, Vec3)> = placed.iter().map(|(r, s, _)| (r.cross(*s), *r, *s)).collect();
             let total_s = r_s.last().copied().unwrap_or(1.0).max(0.01);
             let bumps = &fork_bumps[i];
-
             let mut m = MeshData::default();
             // Taper continuing RMF bough entry gently inside SDF collar sleeve (eliminates triangular crotch flap!)
             let is_bough_sdf_trim = sdf_trimmed && !is_trunk;

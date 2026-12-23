@@ -28,7 +28,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - All 34 exports pass `usdchecker`. 21 tests pass.
 
 **Broken or weak**
-- Every exemplar still fails gate 6, and 16 of 34 species fail gate 4. Current numbers are in `quality/LOG.md`.
+- Five of the six exemplars still fail gate 6 (sword fern passes), and 16 of 34 species fail gate 4. Current numbers are in `quality/LOG.md`.
 - Oak leaves lost veins and rounded lobes when triangle counts were cut. They look angular up close.
 - Saguaro arm joints show tan patches from LOD1 down. Succulents, fungi and ferns look like plastic. Willow, olive and cypress bark is streaky.
 - The spruce stores 897K triangles, 864K of them trunk and boughs.

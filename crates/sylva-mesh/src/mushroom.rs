@@ -52,12 +52,13 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
     let flesh = Vec3::from_array(recipe.bark.base_color);
     let soil = Vec3::new(0.085, 0.058, 0.036);
     let height = recipe.growth.height * size * (0.30 + 0.70 * smooth(g / 0.75));
-    let cap_r = recipe.growth.height * size * (0.155 + 0.285 * smooth(g / 0.85));
-    let foot_r = recipe.growth.height * size * 0.050;
+    let tall = recipe.growth.height;
+    let cap_r = recipe.own("cap_diameter", tall * 0.88) * 0.5 * size * (0.35 + 0.65 * smooth(g / 0.85));
+    let foot_r = recipe.own("stem_diameter", tall * 0.091) * 0.55 * size;
 
     // Stem: a bulb in the ground, a slight waist and a flare under the cap.
     let (bow, dir) = (rng.range(0.0, 0.10) * height, rng.range(0.0, TAU));
-    let bulb = foot_r * (1.72 + 0.5 * (1.0 - g));
+    let bulb = recipe.own("bulb_diameter", tall * 0.174) * 0.5 * size * (1.0 + 0.3 * (1.0 - g));
     let axis = |t: f32| Vec3::new(dir.cos(), 0.0, dir.sin()) * (bow * (t * 2.6).sin() * t) + Vec3::Y * (-0.014 * size + (height + 0.014 * size) * t);
     let stem_r = |t: f32| {
         let y = t * height;
@@ -154,7 +155,7 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
     if g > 0.22 {
         let count = if draft { 40 } else { 168 };
         let inner = foot_r * 1.25;
-        let deep = (0.0062 + 0.0030 * smooth(g)) * size;
+        let deep = recipe.own("gill_depth", 0.0092) * (0.67 + 0.33 * smooth(g)) * size;
         for k in 0..count {
             let a = (k as f32 + rng.range(-0.18, 0.18)) * TAU / count as f32;
             let from = match k % 4 {
@@ -168,8 +169,9 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
                 let t = i as f32 / steps as f32;
                 let r = from + (rim.x * 0.985 - from) * t;
                 // Follow the underside at this radius.
-                let j = under.iter().position(|p| p.x <= r).unwrap_or(under.len() - 1).max(1);
-                let (p, q) = (under[j - 1], under[j]);
+                // Seen from the stem: a young cap's rim curls in, and its outline passes the same radius twice.
+                let j = under.iter().rposition(|p| p.x >= r).unwrap_or(0).min(under.len() - 2);
+                let (p, q) = (under[j], under[j + 1]);
                 let f = if (p.x - q.x).abs() > 1e-6 { ((p.x - r) / (p.x - q.x)).clamp(0.0, 1.0) } else { 0.0 };
                 let at = p.lerp(q, f);
                 let d = deep * (0.10 + 0.90 * (1.0 - (2.0 * t - 0.9).abs().powf(2.6)).max(0.0));
@@ -209,8 +211,12 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
 
     // Veil remains: broken rings of scales on the bulb, and warts on the cap that thin out with age.
     let cream = flesh * Vec3::new(0.95, 0.90, 0.78);
-    for band in 0..3 {
+    for band in 0..recipe.own("volva_rings", 3.0).round() as i32 {
         let t = (bulb * (0.75 + 0.62 * band as f32) + 0.004 * size) / height;
+        // On a squat button the upper rings are still part of the veil under the cap.
+        if t > 0.8 {
+            break;
+        }
         let around = 26 - band * 4;
         for k in 0..around {
             if rng.chance(0.18) {

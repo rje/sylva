@@ -161,6 +161,10 @@ pub struct SpeciesRecipe {
     /// How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand.
     #[serde(default = "default_variation")]
     pub variation: f32,
+    /// Ranges that individuals are drawn from, by trait: growth and leaf sizes, or counts and sizes the plant's builder
+    /// knows (`arm_count`, `cone_length`…). Lengths are in metres. These replace `variation` for the traits they name.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub individuals: std::collections::BTreeMap<String, [f32; 2]>,
     /// The seed whose plant is exactly this recipe, with no individual variation. Filled in on load with
     /// `default_seed`, and kept when tools later change `default_seed`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -181,6 +185,13 @@ fn default_seed() -> u64 {
 }
 fn default_age() -> f32 {
     1.0
+}
+
+/// A draw that leans on `a` with weight `w` (at least a half) and on `b` for the rest, still even over 0 to 1.
+fn blend(a: f32, b: f32, w: f32) -> f32 {
+    let (x, v) = (a * w + b * (1.0 - w), 1.0 - w);
+    let tail = |x: f32| x * x / (2.0 * w * v);
+    if x < v { tail(x) } else if x < w { (x - v * 0.5) / w } else { 1.0 - tail(1.0 - x) }
 }
 
 impl SpeciesRecipe {
@@ -205,9 +216,12 @@ impl SpeciesRecipe {
             GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
         );
         let k = self.variation.clamp(0.0, 1.5) * if is_tree { 1.0 } else { 0.55 };
-        if seed == self.authored_seed.unwrap_or(self.default_seed) || k <= 0.0 {
+        let authored = seed == self.authored_seed.unwrap_or(self.default_seed);
+        r.draw_individual(seed, authored);
+        if authored || k <= 0.0 {
             return r;
         }
+        let drawn = r.clone();
         let mut rng = crate::LineageId::root(seed).rng(0x1D1F);
         let mut vary = |amount: f32| 1.0 + rng.signed() * amount * k;
         // `vigour` moves everything together (site and luck); `build` trades height against spread.
@@ -238,7 +252,60 @@ impl SpeciesRecipe {
             c.tip_upturn *= vary(0.25);
             c.bare_lower_fraction = (c.bare_lower_fraction * vary(0.30)).clamp(0.02, 0.72);
         }
+        for name in self.individuals.keys() {
+            if let (Some(to), Some(from)) = (r.field(name), drawn.clone().field(name)) {
+                *to = *from;
+            }
+        }
         r
+    }
+
+    /// Settings that `individuals` may name directly.
+    fn field(&mut self, name: &str) -> Option<&mut f32> {
+        Some(match name {
+            "height" => &mut self.growth.height,
+            "crown_radius" => &mut self.growth.crown_radius,
+            "crown_base" => &mut self.growth.crown_base,
+            "trunk_radius" => &mut self.growth.trunk_radius,
+            "leaf_length" => &mut self.foliage.leaf_length,
+            "leaf_width" => &mut self.foliage.leaf_width,
+            _ => return None,
+        })
+    }
+
+    /// Settles every range in `individuals` on this seed's own value.
+    fn draw_individual(&mut self, seed: u64, authored: bool) {
+        let (tall, leaf_area) = (self.growth.height, self.foliage.leaf_length * self.foliage.leaf_width);
+        let shared = |salt: u64| crate::LineageId::root(seed ^ salt).rng(0x5A3E).next_f32();
+        // Large plants are large in every part, and long leaves are wide ones.
+        let (vigour, leaf) = (shared(0x51), shared(0x1EAF));
+        let mut ranges = std::mem::take(&mut self.individuals);
+        for (name, range) in &mut ranges {
+            let own = crate::LineageId::root(name.bytes().fold(seed, |h, b| crate::splitmix64(h ^ u64::from(b)))).rng(0x07A1).next_f32();
+            let u = match name.as_str() {
+                "height" | "crown_radius" | "trunk_radius" | "cap_diameter" => blend(vigour, own, 0.6),
+                "leaf_length" | "leaf_width" => blend(leaf, own, 0.75),
+                _ => own,
+            };
+            let mut v = range[0] + (range[1] - range[0]) * if authored { 0.5 } else { u };
+            if let Some(f) = self.field(name) {
+                if authored { v = *f } else { *f = v }
+            }
+            *range = [v; 2];
+        }
+        self.individuals = ranges;
+        // Plants with small leaves carry more of them, and a taller conifer is an older one, with more yearly rings of boughs.
+        let area = self.foliage.leaf_length * self.foliage.leaf_width;
+        let count = &mut self.foliage.leaves_per_prototype;
+        *count = (*count as f32 * (leaf_area / area.max(1e-9)).clamp(0.6, 1.8)).round() as _;
+        if let Some(c) = &mut self.conifer {
+            c.whorl_tiers = (c.whorl_tiers as f32 * self.growth.height / tall.max(1e-3)).round() as _;
+        }
+    }
+
+    /// This individual's value for a trait its builder knows, or `usual` if the recipe gives no range for it.
+    pub fn own(&self, name: &str, usual: f32) -> f32 {
+        self.individuals.get(name).map_or(usual, |r| 0.5 * (r[0] + r[1]))
     }
 }
 

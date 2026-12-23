@@ -32,3 +32,12 @@ spring_color = [0.100, 0.230, 0.045] # spring flush linear RGB [0..1]
 autumn_color = [0.075, 0.160, 0.040] # autumn albedo linear RGB [0..1]
 sss_color = [0.38, 0.62, 0.12]    # backlit translucency linear RGB [0..1]
 roughness = 0.36                  # PBR roughness [0.2..1.0]
+
+# Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
+[individuals]
+height = [1.01, 1.238]
+frond_count = [78, 98]
+frond_width = [0.13, 0.22]
+pinna_width = [0.0083, 0.0097]
+auricle_length = [0.0036, 0.0046]
+stipe_diameter = [0.0032, 0.0039]

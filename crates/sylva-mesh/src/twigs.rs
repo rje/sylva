@@ -137,7 +137,7 @@ pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, dra
                 let hang = (Vec3::Y + out * 0.22).normalize();
                 let foot = at + out * 0.012 + Vec3::Y * 0.012;
                 t.wood(&[at, foot, foot + hang * 0.012], 0.0032, 0.0032, wood_color(recipe));
-                let (l, r) = (t.rng.range(0.105, 0.155), t.rng.range(0.0150, 0.0195));
+                let (l, r) = (recipe.own("cone_length", 0.13) * t.rng.range(0.93, 1.07), recipe.own("cone_width", 0.0345) * 0.5 * t.rng.range(0.93, 1.07));
                 let shade = t.rng.range(0.85, 1.15);
                 cone(&mut t.out.accent, foot + hang * 0.006, hang, l, r, color * shade, draft);
             }
@@ -292,6 +292,7 @@ pub fn leafy(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draft
     let bare = f.deciduous && season == Season::Winter;
     let keep = if f.deciduous { season.leaf_density_mult().clamp(0.0, 1.0) } else { 1.0 };
     let base = f.color_for_season(season);
+    let (lobes, stalk) = (recipe.own("lobes", 4.5), recipe.own("petiole_length", f.leaf_length * 0.05) / f.leaf_length);
     let per_end = (f.leaves_per_prototype as f32 * (0.55 + 0.45 * spec.light_exposure) / ends.len() as f32).max(3.0);
     for (i, (p, size)) in ends.iter().enumerate() {
         let tip = *p.last().unwrap();
@@ -326,7 +327,7 @@ pub fn leafy(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draft
             let tint = leaf_tint(f, season, base, u, false, &mut t.rng);
             // Leaves at the end of a bunch are the biggest.
             let s = size * t.rng.range(0.72, 1.08) * if k < bunch { 1.0 } else { 0.82 };
-            let mut leaf = lobed_leaf(&mut t.rng, f.leaf_length * s, f.leaf_width * s, tint, draft);
+            let mut leaf = lobed_leaf(&mut t.rng, f.leaf_length * s, f.leaf_width * s, lobes, stalk, tint, draft);
             transform_mesh(&mut leaf, Mat4::from_rotation_translation(Quat::from_mat3(&Mat3::from_cols(y.cross(d), y, d)), at));
             t.out.foliage.append(&leaf);
         }
@@ -343,7 +344,7 @@ pub fn leafy(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draft
 
 /// One to three acorns at the end of a long bare stalk.
 fn acorns(t: &mut Twig, tip: Vec3, tan: Vec3, season: Season) {
-    let l = t.rng.range(0.03, 0.09);
+    let l = t.recipe.own("acorn_stalk_length", 0.06) * t.rng.range(0.8, 1.2);
     let d = (tan * 0.7 - SKY * 0.7 + t.rng.unit_vec3() * 0.3).normalize_or(-SKY);
     let stalk = t.path(tip - tan * 0.003, d, l, 4, 0.06, 0.8);
     let green = Vec3::new(0.16, 0.20, 0.05);
@@ -353,7 +354,7 @@ fn acorns(t: &mut Twig, tip: Vec3, tan: Vec3, season: Season) {
         let at = sample_poly(&stalk, 1.0 - 0.28 * k as f32);
         let a = t.rng.range(0.0, TAU);
         let dir = (-SKY * 0.6 + Vec3::new(a.cos(), a.sin(), 0.0) * 0.7).normalize();
-        let (len, r) = (t.rng.range(0.021, 0.028), t.rng.range(0.0065, 0.0080));
+        let (len, r) = (t.recipe.own("acorn_length", 0.0245) * t.rng.range(0.92, 1.08), t.rng.range(0.0065, 0.0080));
         let turn = Quat::from_rotation_arc(Vec3::Y, dir);
         let mut lathe = |profile: &[(f32, f32)], ends: [f32; 2], color: Vec3, bumps: f32| {
             let sides = 9;

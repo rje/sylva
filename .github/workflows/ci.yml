@@ -32,6 +32,6 @@ jobs:
           key: ci-${{ runner.os }}-${{ hashFiles('**/Cargo.lock') }}
       - run: cargo build --release -p sylva-cli
       - name: Tests, lints and Python bindings
-        run: ./target/release/sylva verify --gates 2 --known-red 21
+        run: ./target/release/sylva verify --gates 2
       - name: Quick gates
-        run: ./target/release/sylva verify --quick --known-red 4
+        run: ./target/release/sylva verify --quick

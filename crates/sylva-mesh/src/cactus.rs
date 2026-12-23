@@ -46,16 +46,17 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         let swell = 0.74 + 0.26 * smooth(t / 0.34) - 0.16 * smooth((t - 0.45) / 0.55);
         (lean * (y * t) + Vec3::Y * (y - 0.06 * (1.0 - t).powi(8)), radius * swell * (1.0 + 0.018 * (y * 5.1 + waist).sin() + 0.012 * (y * 11.7).sin()))
     });
-    let ribs = (rng.range(17.0, 24.0) * (0.7 + 0.3 * age)) as usize;
+    let ribs = (recipe.own("rib_count", 20.5) * (0.7 + 0.3 * age)).round() as usize;
     stem(&mut plant.body, &trunk, ribs, 0.0, &skin, &mut areoles, &mut rng);
 
     // Arms leave from about one level, once the plant is tall enough.
-    let grown = ((height - 2.6) / 2.4).clamp(0.0, 1.0);
-    let arms = (rng.range(1.0, 5.9) * grown).ceil() as usize;
+    let grown = (height - recipe.own("height_at_first_arms", 2.6)) / 2.4;
+    let arms = if grown < 0.0 { 0 } else { 1 + ((recipe.own("arm_count", 3.0).round() - 1.0) * grown.min(1.0)).round() as usize };
+    let level = recipe.own("arm_start_height", 2.4).min(height * 0.75);
     let first = rng.range(0.0, TAU);
     for k in 0..arms {
         let az = first + (k as f32 + rng.range(-0.22, 0.22)) * TAU / arms as f32;
-        let y = (height * recipe.growth.crown_base).clamp(2.1, 2.7) + rng.range(0.0, 0.55) * k as f32 * 0.6;
+        let y = level + rng.signed() * 0.12 * (1.0 + k as f32 * 0.5);
         let (core, r) = trunk.iter().copied().min_by(|a, b| (a.0.y - y).abs().total_cmp(&(b.0.y - y).abs())).unwrap_or((Vec3::Y * y, radius));
         let out = Vec3::new(az.cos(), 0.0, az.sin());
         let thick = r * rng.range(0.66, 0.84);
@@ -68,7 +69,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         .enumerate()
         .map(|(i, (name, kind))| {
             let mut r = plant.lineage.child(i as u32, 0x591E).rng(1);
-            let mesh = spines(kind, draft, &mut r);
+            let mesh = spines(kind, recipe.own("spine_length", 0.030) / 0.030, recipe.own("spines_per_areole", 25.0) / 25.0, draft, &mut r);
             plant.part(name, MeshData::default(), MeshData::default(), mesh)
         })
         .collect();
@@ -193,8 +194,8 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
 /// An arm: a pinched corky joint, a sudden swell, and a tight upward curve.
 #[allow(clippy::too_many_arguments)]
 fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32, skin: &Skin, draft: bool, areoles: &mut Vec<Areole>, rng: &mut LineageRng) {
-    let reach = r * rng.range(1.25, 2.1);
-    let bend = reach.max(r * 1.1);
+    // Any tighter and the inside of the bend folds over itself.
+    let bend = r * rng.range(1.45, 2.2);
     let start = core + out * (trunk_r * 0.62);
     let straight = trunk_r * 0.38 + 0.03;
     let arc = bend * PI * 0.5;
@@ -220,14 +221,17 @@ fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32,
 
 /// One spine cluster on its woolly cushion: outward is +Y, up the stem is +Z.
 /// 0 = soft growing bristles, 1 = full armour, 2 = worn stubs.
-fn spines(kind: usize, draft: bool, rng: &mut LineageRng) -> MeshData {
+/// `long` and `many` scale the spines' length and number.
+fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) -> MeshData {
     let mut m = MeshData::default();
     let wool = [Vec3::new(0.52, 0.42, 0.26), Vec3::new(0.30, 0.27, 0.21), Vec3::new(0.12, 0.10, 0.08)][kind] * rng.range(0.9, 1.1);
     // The foot of the cushion is the part's origin.
     let r = [0.0056, 0.0046, 0.0044][kind];
     crumb(&mut m, Vec3::Y * (r * 0.5), Vec3::Y, r, 0.0030, true, wool, rng);
-    let (flat, long) = if draft { (6, 2) } else { [(18, 10), (17, 8), (9, 4)][kind] };
+    let count = |n: f32| (n * many).round() as usize;
+    let (flat, centre) = if draft { (6, 2) } else { [(count(18.0), count(10.0)), (count(17.0), count(8.0)), (count(9.0), count(4.0))][kind] };
     let mut spine = |around: f32, raise: f32, len: f32, r: f32| {
+        let len = len * long;
         let d = Vec3::new(around.cos() * raise.cos(), raise.sin(), around.sin() * raise.cos());
         let x = d.any_orthonormal_vector();
         let z = d.cross(x);
@@ -259,9 +263,9 @@ fn spines(kind: usize, draft: bool, rng: &mut LineageRng) -> MeshData {
         let a = (i as f32 + rng_at(i, 0.25)) * TAU / flat as f32;
         spine(a, [0.75, 0.22, 0.25][kind] + rng_at(i + 40, 0.14), [0.028, 0.026, 0.019][kind] * (1.0 + rng_at(i + 80, 0.32)), [0.00045, 0.00065, 0.00065][kind]);
     }
-    for i in 0..long {
+    for i in 0..centre {
         // The longest spines point outward and down.
-        let a = -PI * 0.5 + (i as f32 / long as f32 - 0.4) * 4.4 + rng_at(i + 120, 0.3);
+        let a = -PI * 0.5 + (i as f32 / centre as f32 - 0.4) * 4.4 + rng_at(i + 120, 0.3);
         spine(a, 0.75 + rng_at(i + 160, 0.35), [0.041, 0.043, 0.032][kind] * (1.0 + rng_at(i + 200, 0.22)), [0.00060, 0.00120, 0.00110][kind]);
     }
     m

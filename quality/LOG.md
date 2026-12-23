@@ -114,3 +114,24 @@ reference has to be right. Bake and renderer were compared look by look in scene
   is (.77 to .81 at worst). Open.
 - Not checked: the other 28 species under gate 6, and how the skins look in Unreal, Unity or Blender.
 - CI: gate 6 (sword fern) left the list of gates known to fail, because it passes.
+
+**Every seed is its own plant, measured against botany (gate 5).**
+- New check: 100 seeds per exemplar, 9 to 12 published traits each, measured on the finished mesh and never read from the
+  recipe. First run: 0 of 6 species inside their ranges. Now 6 of 6 (100, 98, 98, 96, 100 and 99 seeds of 100 inside every range, at least 95 needed).
+- The cause was structural: seeds changed height, spread and trunk, never leaves, needles, cones, spines, nodes, florets or gills. Recipes
+  now have an `[individuals]` table of ranges and each seed draws its own values. Small leaves come in larger numbers,
+  and taller conifers have more rings of boughs.
+- Wrong before: spruce crowns too wide (14.6 m, published 7.6 to 12.2), up to 6 saguaro arms and arms starting up to 3 m, grass
+  spikelets too short (10.8 mm, published 12 to 15.5), oak acorn stalks reported too long (that one was the check's
+  mistake). Grass had no ligules or auricles; it does now.
+- Gate 4 looks at 24 individuals of each exemplar instead of one. That showed faults the single seed hid, all fixed where the shape
+  is made: oak limbs that doubled back or turned sharper than they are thick, gills hanging free under curled
+  mushroom caps, veil scales above the stem's top, cactus arms folded over on themselves in the bend.
+- **Regression, shipped in 40c82f3 and reported as passing:** ferns and grasses lost everything but their rootstock at LOD2 and
+  LOD3. The rule for "a plant that is all body" also matched plants with a stub and no branches. The fern had been measured
+  before that rule went in. CI caught it. Fixed, with a test; all six exemplars are now checked after every change.
+- Gate 6, bad views of 85 before the last spruce and oak changes (LOD0, 1, 2, 3, impostor): fern 0 0 0 0 0; fly agaric 0 0 0 0 1; saguaro 0 5 15 19 24;
+  oak 1 4 9 21 6; spruce 8 28 30 41 9; grass 18 17 0 4 9. Worse than last time: oak LOD1 and LOD2, spruce LOD0, LOD1 and impostor, grass LOD0,
+  LOD1 and LOD3. Different plants: sizes changed.
+- The scorecard now says MISSING for a check that is due and does not exist, and NOT DUE for later milestones.
+- Repeatability: 34 of 34 species identical over three processes on 40c82f3; the six exemplars again on this commit.

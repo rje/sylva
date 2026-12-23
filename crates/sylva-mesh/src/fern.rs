@@ -23,6 +23,14 @@ struct Stage {
     sori: bool,
 }
 
+/// Sizes that differ from plant to plant, relative to the usual ones; `wide` is a frond's width over its length.
+struct Part {
+    wide: f32,
+    leaflet: f32,
+    thumb: f32,
+    stalk: f32,
+}
+
 pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     let mut plant = Plant::new(recipe, seed, age);
     let mut rng = plant.lineage.rng(0xFE27);
@@ -39,13 +47,20 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         Stage { name: "FrondOld",    rise: 0.62, bend: 1.10, late: 1.1, share: 0.13, size: (0.72, 0.95), wither: 0.28, bright: 0.74, sori: false },
         Stage { name: "FrondDead",   rise: 0.34, bend: 0.85, late: 0.9, share: 0.11, size: (0.55, 0.85), wither: 1.0, bright: 0.8, sori: false },
     ];
-    let count = rng.range(77.0, 99.0) * (0.3 + 0.7 * age);
+    let count = recipe.own("frond_count", 88.0) * (0.3 + 0.7 * age);
+    // Sizes of a grown plant's parts, relative to the usual ones.
+    let part = Part {
+        wide: recipe.own("frond_width", length * 0.152) / length.max(1e-3) * (0.35 + 0.65 * age),
+        leaflet: recipe.own("pinna_width", 0.0088) / 0.0088,
+        thumb: recipe.own("auricle_length", 0.0031) / 0.0031,
+        stalk: recipe.own("stipe_diameter", 0.0031) / 0.0031,
+    };
     let crown = recipe.growth.trunk_radius * (0.5 + 0.5 * age);
     let mut placed = 0usize;
     let kinds = if draft { 1 } else { 3 };
     let built: Vec<_> = (0..stages.len() * kinds)
         .into_par_iter()
-        .map(|i| frond(&stages[i / kinds], length, leaf, brown, draft, &mut plant.lineage.child(i as u32, 0xF20D).rng(1)))
+        .map(|i| frond(&stages[i / kinds], &part, length, leaf, brown, draft, &mut plant.lineage.child(i as u32, 0xF20D).rng(1)))
         .collect();
     let mut fronds = built.into_iter();
     for s in &stages {
@@ -76,7 +91,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
 }
 
 /// A frond lying in the YZ plane, stalk at the origin. Returns stalk, blade and spore cases.
-fn frond(s: &Stage, len: f32, leaf: Vec3, brown: Vec3, draft: bool, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
+fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
     let (mut stem, mut blade, mut spores) = (MeshData::default(), MeshData::default(), MeshData::default());
     let mut pts = arch(s.rise, s.bend * rng.range(0.72, 1.25), s.late * rng.range(0.85, 1.2), len, 18);
     let sway = rng.range(-0.15, 0.15) * len;
@@ -86,7 +101,7 @@ fn frond(s: &Stage, len: f32, leaf: Vec3, brown: Vec3, draft: bool, rng: &mut Li
         p.y = p.y.max(-0.012 + 0.02 * t);
     }
     let stalk = rng.range(0.20, 0.25);
-    let radius = |t: f32| 0.0018 * (1.0 - 0.8 * t) * (1.0 + 0.8 * (1.0 - t / 0.06).max(0.0));
+    let radius = |t: f32| 0.0018 * part.stalk * (1.0 - 0.8 * t) * (1.0 + 0.8 * (1.0 - t / 0.06).max(0.0));
     let radii: Vec<f32> = (0..=18).map(|i| radius(i as f32 / 18.0)).collect();
     let straw = withered(leaf, 0.55 + 0.45 * s.wither);
     add_tube(&mut stem, &pts, &radii, brown.lerp(straw, 0.35), straw * 1.1, 6, 0, true);
@@ -111,7 +126,7 @@ fn frond(s: &Stage, len: f32, leaf: Vec3, brown: Vec3, draft: bool, rng: &mut Li
         lamina(&mut stem, &rows, 0.0, 0, |_, _| c, |_| t * 0.4);
     }
 
-    let widest = len * rng.range(0.068, 0.084);
+    let widest = len * part.wide * rng.range(0.45, 0.55);
     let green = withered(leaf * s.bright, s.wither);
     let (mut t, mut k) = (stalk, 0usize);
     while t < 0.995 {
@@ -131,14 +146,14 @@ fn frond(s: &Stage, len: f32, leaf: Vec3, brown: Vec3, draft: bool, rng: &mut Li
         let tipward = dir.cross(up).normalize() * sgn;
         let tipward = if tipward.dot(d) < 0.0 { -tipward } else { tipward };
         let l = widest * size * rng.range(0.94, 1.05);
-        let half = (0.0047 * size.powf(0.4)).min(l * 0.2);
+        let half = (0.0047 * part.leaflet * size.powf(0.4)).min(l * 0.2);
         let teeth = if draft { 6 } else { ((l / 0.0052) as usize).clamp(7, 14) };
         let mut rows = vec![Row { at: p, side: tipward, up, left: half * 0.12, right: half * 0.12 }];
         for i in 1..=teeth {
             let v = i as f32 / teeth as f32;
             let body = half * (1.0 - v.powf(2.2)).max(0.0).powf(0.8) * if i % 2 == 0 { 0.86 } else { 1.06 };
             // The thumb-like lobe at the base points toward the frond's tip.
-            let thumb = (1.0 - ((v - 0.07) / 0.09).abs()).max(0.0) * half * 0.85 * size.min(1.0);
+            let thumb = (1.0 - ((v - 0.07) / 0.09).abs()).max(0.0) * 0.0040 * part.thumb * size.powf(1.4).min(1.0);
             let sag = up * (-l * (0.10 + curl * 0.7) * v * v) + tipward * (l * 0.05 * v * v);
             let done = i == teeth;
             rows.push(Row { at: p + dir * (l * v) + sag, side: tipward, up, left: if done { 0.0 } else { body }, right: if done { 0.0 } else { body + thumb } });

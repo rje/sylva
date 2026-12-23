@@ -111,12 +111,13 @@ fn push_vert(m: &mut MeshData, p: Vec3, uv: Vec2, c: Vec3, wind: f32) {
 }
 
 /// Oak leaf: widest above the middle, with rounded lobes that never mirror left to right.
-pub fn lobed_leaf(rng: &mut LineageRng, length: f32, width: f32, tint: Vec3, draft: bool) -> MeshData {
+/// `lobes` a side, and a stalk `petiole` times as long as the blade.
+pub fn lobed_leaf(rng: &mut LineageRng, length: f32, width: f32, lobes: f32, petiole: f32, tint: Vec3, draft: bool) -> MeshData {
     let (curl, fold) = (rng.range(0.02, 0.22), rng.range(0.10, 0.38));
     if draft {
-        return build_blade(&outline(LeafShape::OakLobed, true), 0.05, length, width, curl, fold, tint, true);
+        return build_blade(&outline(LeafShape::OakLobed, true), petiole, length, width, curl, fold, tint, true);
     }
-    let lobes = rng.range_u32(4, 5);
+    let lobes = (lobes + rng.range(-0.5, 0.5)).round().max(2.0) as u32;
     let wide = |z: f32| ((z / 0.62).min(1.0) * PI * 0.5).sin().powf(1.15) * (1.0 - ((z - 0.62).max(0.0) / 0.38).powi(2) * 0.42);
     let mut side = || -> Vec<(f32, f32)> {
         // Small ears at the base.
@@ -141,7 +142,7 @@ pub fn lobed_leaf(rng: &mut LineageRng, length: f32, width: f32, tint: Vec3, dra
     // Lobes ride a little higher than the bays between them.
     let wave = |i: usize| if (2..n - 2).contains(&i) { [0.0, 0.07, 0.10, 0.07, 0.0, -0.10][(i - 2) % 6] } else { 0.0 };
     let rows: Vec<Edges> = (0..n).map(|i| Edges { wave: wave(i), mid: (0.02 + 0.95 * i as f32 / (n - 1) as f32).lerp((l[i].0 + r[i].0) * 0.5, 0.75), sides: [l[i], r[i]] }).collect();
-    build_blade_edges(&rows, 6, 0.05, length, width, curl, fold, tint, false)
+    build_blade_edges(&rows, 6, petiole, length, width, curl, fold, tint, false)
 }
 
 /// A cross-section whose two margins need not mirror each other: (position along the blade, half width).
@@ -213,12 +214,13 @@ fn add_petiole(m: &mut MeshData, len: f32, r0: f32, color: Vec3) {
         return;
     }
     let b = m.positions.len() as u32;
-    for (z, r) in [(-0.002, r0), (len * 1.06, r0 * 0.7)] {
+    for (z, r, end) in [(-0.002, r0, -0.5), (len * 1.06, r0 * 0.7, 0.5)] {
         for k in 0..3 {
             let a = k as f32 * TAU / 3.0;
             let d = Vec3::new(a.cos(), a.sin(), 0.0);
             push_vert(m, d * r + Vec3::Z * z, Vec2::new(0.5, 0.04), color, 0.7);
-            *m.normals.last_mut().unwrap() = d;
+            // Rounded over the ends, so that the caps are lit from their own side.
+            *m.normals.last_mut().unwrap() = (d + Vec3::Z * end).normalize();
         }
     }
     for k in 0..3u32 {

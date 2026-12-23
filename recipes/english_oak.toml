@@ -8,7 +8,7 @@ solver = "decurrent"              # palubicki_self_org | conifer_whorled | weber
 default_seed = 4319
 age = 1.0                         # maturity multiplier [0.25..1.50]
 season = "summer"                 # spring | summer | autumn | winter
-variation = 0.45                  # published sizes span about 1.4 to 1
+variation = 0.9                   # shape only; sizes are drawn from [individuals]
 # Optional fields:
 # style = "nanite_realistic"      # nanite_realistic | realtime_cards | stylized_painterly | toon | low_poly | voxel
 # target = "ue5.7"                # standard | lod | ue5.7
@@ -37,10 +37,10 @@ variation = 0.45                  # published sizes span about 1.4 to 1
 # strength = 0.6                  # [0.0..1.0]
 
 [growth]
-height = 20.2                     # full height (m)
+height = 21.8                     # full height (m)
 crown_radius = 10.8               # target horizontal crown radius (m) [1.5..12.0]
 crown_base = 0.13                 # normalized height [0..1] where primary boughs begin
-trunk_radius = 0.56               # base trunk radius (m) [0.10..1.50], blended with Pipe Model
+trunk_radius = 0.50               # base trunk radius (m) [0.10..1.50], blended with Pipe Model
 pipe_exponent = 2.25              # Da Vinci area exponent [2.0..2.6]
 root_flare = 0.72                 # basal buttress flute multiplier [0.0..1.2]
 flare_lobes = 7                   # harmonic buttress lobe count [3..12]
@@ -86,3 +86,15 @@ autumn_color = [0.38, 0.18, 0.04] # russet-bronze oak autumn (linear RGB [0..1])
 sss_color = [0.28, 0.44, 0.08]    # backlit translucency linear RGB [0..1]
 roughness = 0.50                  # matte-waxy Quercus robur cuticle PBR roughness [0.2..0.9]
 cone_chance = 0.0                 # conifer cone spawn probability [0..1] on sunlit outer twigs
+
+# Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
+[individuals]
+height = [20.9, 24.6]
+crown_radius = [9.0, 12.5]
+trunk_radius = [0.38, 0.58]
+leaf_length = [0.085, 0.15]
+leaf_width = [0.045, 0.075]
+lobes = [3.5, 6.4]
+acorn_length = [0.0212, 0.0285]
+acorn_stalk_length = [0.035, 0.11]
+petiole_length = [0.0035, 0.0072]

@@ -108,7 +108,7 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
     let direct = asset.graph.organs.len() <= 64 || asset.prototypes.is_empty();
     let src = SourceTextures::new(asset);
     let bounds = crate::impostor::measure_bounds(asset);
-    let stage = Stage { center: bounds.center, radius: bounds.radius, crown: sylva_core::CrownField::measure(asset), all_body: asset.graph.branches.len() <= 1 };
+    let stage = Stage { center: bounds.center, radius: bounds.radius, crown: sylva_core::CrownField::measure(asset), all_body: is_all_body(asset) };
     let shine = stage.plant(asset, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
     let (mut levels, mut atlas) = if direct {
         (build_specialized_lod_chain(asset), None)
@@ -154,6 +154,19 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
         lod_card_sss,
         uses_alpha_cards,
     }
+}
+
+/// Whether the plant is one stout body, like a cactus, that everything else merely grows on. The stub of rootstock under a
+/// fern or a tuft of grass has no branches either, but it is not the plant.
+fn is_all_body(asset: &GeneratedAsset) -> bool {
+    let size = |lo: Vec3, hi: Vec3| (hi - lo).max(Vec3::splat(1e-4));
+    let body = asset.skeleton_mesh.positions.iter().fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), p| (l.min(*p), h.max(*p)));
+    let whole = asset.graph.organs.position.iter().fold(body, |(l, h), p| (l.min(*p), h.max(*p)));
+    let reach = crate::impostor::measure_bounds(asset);
+    asset.graph.branches.len() <= 1
+        && !asset.skeleton_mesh.is_empty()
+        && (size(body.0, body.1) / size(whole.0, whole.1)).min_element() > 0.8
+        && size(body.0, body.1).length() > 1.4 * reach.radius
 }
 
 /// Give the two far levels of a plant that is mostly solid a baked skin in place of its small parts.

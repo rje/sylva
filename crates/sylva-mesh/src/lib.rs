@@ -114,6 +114,22 @@ fn sanitize_tris(mesh: &mut sylva_core::MeshData) {
     drop_broken_tris(mesh, true);
 }
 
+/// Whether every edge has a triangle on each side that agree about the outside. Points at one place count as one.
+fn is_closed(mesh: &sylva_core::MeshData) -> bool {
+    let at = |i: u32| (mesh.positions[i as usize] * 2e4).round().as_i64vec3();
+    let mut open: std::collections::HashMap<(glam::I64Vec3, glam::I64Vec3), i32> = std::collections::HashMap::new();
+    for t in mesh.indices.as_chunks::<3>().0 {
+        for k in 0..3 {
+            let (a, b) = (at(t[k]), at(t[(k + 1) % 3]));
+            if a != b {
+                let forward = (a.x, a.y, a.z) < (b.x, b.y, b.z);
+                *open.entry(if forward { (a, b) } else { (b, a) }).or_default() += if forward { 1 } else { -1 };
+            }
+        }
+    }
+    open.values().all(|n| *n == 0)
+}
+
 /// With `turn` off, winding stays as built: closed bark knows its outside, while its normals are blended at forks.
 fn drop_broken_tris(mesh: &mut sylva_core::MeshData, turn: bool) {
     if mesh.indices.is_empty() {
@@ -131,6 +147,11 @@ fn drop_broken_tris(mesh: &mut sylva_core::MeshData, turn: bool) {
         let p2 = mesh.positions[c];
         let face = (p1 - p0).cross(p2 - p0);
         if face.length_squared() < 1e-16 {
+            continue;
+        }
+        // A sliver this thin has no direction worth lighting. Closed skins keep theirs, or they would leak.
+        let long = p0.distance_squared(p1).max(p1.distance_squared(p2)).max(p2.distance_squared(p0));
+        if turn && face.length() < long * 1.2e-4 {
             continue;
         }
         // Normals around a thin end cap cancel out and say nothing about its winding, so that stays as built.
@@ -154,7 +175,9 @@ pub fn mesh_plant(
         build_tree_asset(graph, recipe, season, opts, growth_ms)
     };
     lod::apply_style_profile(&mut asset, recipe.style);
-    drop_broken_tris(&mut asset.skeleton_mesh, families::is_specialized(recipe.solver));
+    // Normals smoothed across a steep groove lean away from its walls, so a closed skin keeps the winding it was built with.
+    let turn = families::is_specialized(recipe.solver) && !is_closed(&asset.skeleton_mesh);
+    drop_broken_tris(&mut asset.skeleton_mesh, turn);
     for p in &mut asset.prototypes {
         for m in [&mut p.wood, &mut p.foliage, &mut p.accent] {
             sanitize_tris(m);

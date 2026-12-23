@@ -5,6 +5,7 @@
 //! has defects can still be used.
 
 use crate::geometry::{GeometryLimits, GeometryReport, check};
+use crate::traits::{self, Trait, TraitLimits};
 use crate::{Limits, LodGate, Status, generate, lods, repeat};
 use anyhow::{Context, Result};
 use glam::{Quat, Vec3};
@@ -13,7 +14,13 @@ use sylva_mesh::MeshOptions;
 use sylva_render::lodcheck::{Match, switch_jump};
 use sylva_render::{Camera, RenderSceneSettings, SylvaRenderer};
 
-const SPECIES: [&str; 3] = ["japanese_maple", "sword_fern", "saguaro_cactus"];
+const SPECIES: [&str; 4] = ["japanese_maple", "sword_fern", "saguaro_cactus", "amanita_mushroom"];
+
+/// The published ranges, also when run as a test from the crate's own folder.
+fn references() -> std::path::PathBuf {
+    let here = std::path::PathBuf::from("quality/references");
+    if here.exists() { here } else { concat!(env!("CARGO_MANIFEST_DIR"), "/../../quality/references").into() }
+}
 
 type Damage = fn(&mut GeneratedAsset, bool, GeometryLimits);
 type Count = fn(&GeometryReport) -> usize;
@@ -168,6 +175,67 @@ fn damage_pictures(renderer: &SylvaRenderer, plant: &GeneratedAsset, lim: &LodGa
     Ok(out)
 }
 
+/// Resizes a plant until one trait lies just outside or just inside its published range.
+fn damage_sizes(plant: &GeneratedAsset, recipe: &sylva_core::SpeciesRecipe, ranges: &[Trait]) -> Vec<(bool, String)> {
+    let mut out = Vec::new();
+    for t in ranges {
+        let read = |a: &GeneratedAsset| traits::measure(&t.name, a, recipe, recipe.default_seed);
+        let Some(now) = read(plant) else {
+            out.push((false, format!("{} could not be measured", t.name)));
+            continue;
+        };
+        let mut case = |a: &GeneratedAsset, what: &str, bad: bool| {
+            let found = !read(a).is_some_and(|v| t.contains(v));
+            out.push((found == bad, format!("{} {what}, bad = {bad}, measured {:?}", t.name, read(a))));
+        };
+        if t.name == "fronds_per_clump" {
+            for (bad, n) in [(true, t.min as usize - 1), (false, t.min as usize)] {
+                let mut a = plant.clone();
+                a.graph.organs.lineage.truncate(n);
+                case(&a, "with fronds pulled out", bad);
+            }
+        }
+        // Counts do not change with size, and arms are looked for on younger plants.
+        if t.min >= 1.0 && (t.name.contains("count") || t.name.contains("per") || t.name.contains("rings") || t.name.contains("first")) {
+            continue;
+        }
+        // Trunks are measured at a fixed height, so they only get thicker.
+        let up = if t.name == "trunk_diameter" || t.name == "stem_diameter" { 0.0 } else { 1.0 };
+        for (bad, limit) in [(true, t.min * 0.97), (false, t.min * 1.03), (false, t.max * 0.97), (true, t.max * 1.03)] {
+            let k = limit / now;
+            let size = Vec3::new(k, 1.0 + (k - 1.0) * up, k);
+            let mut a = plant.clone();
+            a.skeleton_mesh.positions.iter_mut().for_each(|p| *p *= size);
+            a.graph.organs.position.iter_mut().for_each(|p| *p *= size);
+            a.graph.organs.scale.iter_mut().for_each(|p| *p *= k);
+            case(&a, "resized", bad);
+        }
+    }
+    out
+}
+
+/// Samples of plants with too few inside a range, or too alike.
+fn damage_samples(lim: &TraitLimits) -> Vec<(bool, String)> {
+    let t = [Trait { name: "size".into(), min: 1.0, max: 2.0 }];
+    let n = lim.seeds as usize;
+    let judged = |v: Vec<f32>| {
+        let (rows, inside) = traits::judge(&t, &v.into_iter().map(|v| vec![Some(v)]).collect::<Vec<_>>());
+        traits::passes(&rows, inside, lim)
+    };
+    let mut out = Vec::new();
+    for (bad, short) in [(true, 1), (false, 0)] {
+        let inside = lim.inside_min as usize - short;
+        let v = (0..n).map(|i| if i < inside { 1.01 + 0.98 * i as f32 / inside as f32 } else { 2.1 }).collect();
+        out.push((judged(v) != bad, format!("{inside} plants inside the range, bad = {bad}")));
+    }
+    for (bad, k) in [(true, 0.95), (false, 1.05)] {
+        let wide = lim.spread_min * k / 0.9;
+        let v = (0..n).map(|i| 1.2 + wide * i as f32 / (n - 1) as f32).collect();
+        out.push((judged(v) != bad, format!("plants too alike, bad = {bad}")));
+    }
+    out
+}
+
 pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
     let lim = limits.geometry.measures();
     let (mut right, mut total, mut details) = (0, 0, Vec::new());
@@ -178,6 +246,9 @@ pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
             details.push(what);
         }
     };
+    for (ok, what) in damage_samples(&limits.traits) {
+        tally(ok, what);
+    }
     let renderer = SylvaRenderer::new_headless()?;
     for id in SPECIES {
         let recipe = sylva_species::load_builtin(id)?;
@@ -185,6 +256,11 @@ pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
         let before = check(&whole, lim);
         for (ok, what) in damage_pictures(&renderer, &whole, &limits.lod)? {
             tally(ok, format!("{id}: {what}"));
+        }
+        if let Some(ranges) = traits::ranges(&references(), id)? {
+            for (ok, what) in damage_sizes(&whole, &recipe.individual(recipe.default_seed), &ranges) {
+                tally(ok, format!("{id}: {what}"));
+            }
         }
         for (name, damage, count) in CASES {
             for bad in [true, false] {

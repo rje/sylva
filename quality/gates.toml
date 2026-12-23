@@ -2,11 +2,14 @@
 # anyone may tighten a limit; only the owner may loosen one or remove a check.
 # A limit needs a source or a measurement. Everything else is reported without one.
 
+# Gates that must pass at the current milestone (M2). Gates 4 to 9 and 20 answer for the exemplars; the rest of the catalog is
+# measured too, and due from M4.
+due = [1, 2, 3, 4, 5, 6, 7, 8, 9, 20]
 exemplars = ["english_oak", "norway_spruce", "saguaro_cactus", "sword_fern", "meadow_grass", "amanita_mushroom"]
 
 [tests]
 # Rust tests plus Python binding tests. Raise it when tests are added.
-count_min = 28
+count_min = 33
 warnings_max = 0
 
 [repeat]
@@ -14,6 +17,8 @@ processes = 3
 threads = [10, 10, 1]
 
 [geometry]
+# Individuals checked per species that is due; the rest of the catalog is checked on its own seed.
+seeds = 24
 inverted_max = 0
 degenerate_max = 0
 non_manifold_max = 0
@@ -31,3 +36,9 @@ seeds = 3
 sun_directions = 6
 # Largest frame-to-frame change during a switch, relative to ordinary frames of the same camera move.
 switch_jump_max = 2.0
+
+[traits]
+# Gate 5: published ranges are in quality/references. The numbers here are the goal's own.
+seeds = 100
+inside_min = 95
+spread_min = 0.25
