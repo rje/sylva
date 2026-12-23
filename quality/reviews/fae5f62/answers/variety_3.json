@@ -1,0 +1,10 @@
+[
+  {"image": "01", "same": [], "odd": [], "because": "All eight are saguaro cacti. They differ in the number, height, side and lean of the arms and in trunk thickness; 5 and 8 both have one arm, but it leaves the trunk at a different height and leans differently."},
+  {"image": "02", "same": [], "odd": [], "because": "All eight are the same narrow spruce-like conifer. They look much alike, but the outlines, gaps between branch tiers and longest side branches do not match in any pair I compared."},
+  {"image": "03", "same": [], "odd": [], "because": "All eight are the same sword-shaped fern. The upright fronds, the yellowing fronds and the dead fronds on the ground are placed differently in each."},
+  {"image": "04", "same": [], "odd": [6], "because": "6 is a tall clumped grass with seed heads on long stems; the other seven are ferns. The seven ferns each have a different arrangement of fronds."},
+  {"image": "05", "same": [], "odd": [], "because": "All eight are groups of red, white-warted fly agarics. The number, size, stage and position of the mushrooms differ in every group."},
+  {"image": "06", "same": [], "odd": [], "because": "All eight are the same clumped grass with branched seed heads. Clump width and the number, height and position of the flowering stems differ in each."},
+  {"image": "07", "same": [[5, 8]], "odd": [], "because": "5 and 8 match in outline branch for branch, including the same long branch on the right in the upper crown, the same low branch reaching right near the ground, and the same trunk gaps and shadow. The others are the same kind of conifer with different outlines."},
+  {"image": "08", "same": [], "odd": [], "because": "All eight are the same broad-crowned oak-like tree. Crown outline, gaps, trunk lean and the low limbs differ in each."}
+]

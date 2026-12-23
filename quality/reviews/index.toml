@@ -8,3 +8,8 @@ note = "First batch. Three reviewers per question, none of whom had seen the cod
 commit = "d92f21b"
 state = "complete"
 note = "Second batch, after the shapes the first one faulted were reworked. Fifteen new reviewers and one for the second look."
+
+[[batch]]
+commit = "fae5f62"
+state = "complete"
+note = "Third batch, after surfaces from scans of real plants. Fifteen new reviewers. The defects question alone is void: all three missed a planted floating crown top, 3 of 9 controls."

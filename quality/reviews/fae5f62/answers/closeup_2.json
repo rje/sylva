@@ -1,0 +1,22 @@
+[
+{"image":"01","problems":[],"worst":""},
+{"image":"02","problems":[{"kind":"wrong_shape","where":"foliage over the whole crown","what":"needles and shoots are thin, sparse and feathery like larch or cypress, not the dense, stout, brush-like shoots of spruce"}],"worst":"wispy, feathery foliage that does not read as spruce"},
+{"image":"03","problems":[{"kind":"streaks","where":"trunk bark, whole surface and most clearly the lit right side","what":"bark colour and relief are drawn out vertically into long smears instead of small flaky scales"}],"worst":"vertically smeared bark with no spruce scales"},
+{"image":"04","problems":[{"kind":"plastic","where":"skin between the spine rows on the near arm","what":"smooth, softly shaded skin with small dents looks like moulded rubber or wax"}],"worst":"rubbery, moulded-looking skin on the arm"},
+{"image":"05","problems":[{"kind":"wrong_shape","where":"thick limb at the left, beside the trunk","what":"the limb folds back in a tight loop with a sharp angular corner, unlike a naturally bent oak branch"}],"worst":"the sharply kinked, folded limb at the left"},
+{"image":"06","problems":[{"kind":"tiling","where":"whole trunk","what":"the same small bark patch repeats in regular rows and columns, with hard horizontal edges between rows"}],"worst":"the bark patch repeating in a grid all over the trunk"},
+{"image":"07","problems":[{"kind":"wrong_shape","where":"caps of the two tallest mushrooms","what":"caps are thin flat slabs with angular corners instead of thick, gently domed discs"}],"worst":"flat, slab-like caps on the tall mushrooms"},
+{"image":"08","problems":[{"kind":"wrong_shape","where":"needles on the near shoots, centre and lower right","what":"needles are flat, wide-based triangles tapering to long points, like blades or thorns, not slim, even-width, four-sided spruce needles"}],"worst":"flat triangular needles on the near shoots"},
+{"image":"09","problems":[],"worst":""},
+{"image":"10","problems":[],"worst":""},
+{"image":"11","problems":[{"kind":"plastic","where":"caps and stems","what":"smooth, even, matt surfaces look like painted plastic or clay, without the moist skin and fibrous stem of the real one"},{"kind":"wrong_shape","where":"ring on the stem of the front tall mushroom","what":"the ring is a short stiff collar with a zigzag cut edge instead of a soft hanging skirt"}],"worst":"smooth toy-like caps and stems"},
+{"image":"12","problems":[],"worst":""},
+{"image":"13","problems":[{"kind":"streaks","where":"whole trunk and the limbs","what":"bark is stretched into continuous parallel stripes running the full length, with no plates or cracks"},{"kind":"seams","where":"limb at the upper left","what":"a hard step and line across the limb where two pieces meet"}],"worst":"bark stretched into long stripes"},
+{"image":"14","problems":[{"kind":"wrong_shape","where":"foliage across the picture","what":"needles are sparse, thin and splayed on long bare-looking twigs, more like larch than densely needled spruce"}],"worst":"sparse, feathery foliage that does not read as spruce"},
+{"image":"15","problems":[{"kind":"seams","where":"vertical lines in the grooves, right of centre and at the centre-left groove","what":"the corky texture stops or changes abruptly along a straight vertical line"},{"kind":"wrong_shape","where":"spine clusters on all ribs","what":"each cluster has only a few thick spikes from a smooth knob, instead of a dense burst of many spines from a woolly pad"}],"worst":"sparse, simple spine clusters on smooth knobs"},
+{"image":"16","problems":[],"worst":""},
+{"image":"17","problems":[],"worst":""},
+{"image":"18","problems":[{"kind":"wrong_shape","where":"leaflets on all the near fronds","what":"leaflets are narrow straps with wavy, ragged edges, lacking the fine bristle teeth and the lobe at the base"}],"worst":"strap-like leaflets with wavy edges instead of sharp teeth"},
+{"image":"19","problems":[],"worst":""},
+{"image":"20","problems":[{"kind":"wrong_shape","where":"near leaves, especially upper centre and lower left","what":"lobes are angular and pointed with straight cut edges, not the smooth rounded lobes of this oak"},{"kind":"streaks","where":"near twigs, centre and lower right","what":"twig bark is a blurred, blotchy texture stretched along the twig"}],"worst":"angular, pointed leaf lobes"}
+]

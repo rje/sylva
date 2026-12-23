@@ -224,3 +224,15 @@ so bark and leaves come from public-domain scans instead; growth and shape stay 
 - Oak: low limbs spring back up instead of running on dead level; acorn cups have scales. Gate 4 clean, gate 5 98 of 100.
 - Fly agaric: Unreal's picture showed gills hanging under the cap like icicles, because each short gill had its own bulge at the
   rim. All gill edges now lie on one surface that meets the rim. Gate 4 clean, gate 5 99 of 100.
+
+**Third blind review (fae5f62).** 15 fresh reviewers, none abandoned.
+- Gate 5 passes (6 of 6 species, 6 of 6 controls), gate 7 passes (18 of 18, 9 of 9 controls).
+- Gate 8 fails: the artist's model was picked 120 of 120 times. Two different methods have now been tried, surfaces drawn from
+  formulas and surfaces from scans. What reviewers name now is shape: young spruces are stuffed columns with thick pale limbs,
+  collars at the joints and a tuft on a pole; ferns are too even; the other model also stands on a scanned disc of ground.
+- Gate 9 is void, not passed: reviewers named no fault of ours, but all three missed one of three planted faults (a crown top
+  lifted a little), and a third missed is more than the fifth allowed.
+- Gate 20 fails with 15 majority faults over 18 close-ups; it was 29. Clear now: all of the grass, the oak's bark, two of the
+  saguaro's four, one of the fern's two. Left: spruce needles and shoots (too thin, too flat), oak lobes with corners, thin caps
+  on the fly agaric, smooth saguaro skin with too few spines, a cut in the cork along the saguaro's grooves.
+- Seen by us, not by them: near levels of the grass drop the stems and leave the seed heads in the air.

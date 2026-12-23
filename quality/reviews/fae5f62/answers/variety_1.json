@@ -1,0 +1,10 @@
+[
+{"image":"01","same":[],"odd":[],"because":"All eight are saguaros. Arm number, height, thickness and where the arms leave the trunk differ in each; 5 and 8 both show one arm on the right, but 8's leaves lower and leans outward while 5's is upright on a clear elbow."},
+{"image":"02","same":[],"odd":[],"because":"All eight are the same kind of narrow spruce. They look much alike, but the outline, the gaps between tiers and the longest branches differ in every pair I compared."},
+{"image":"03","same":[],"odd":[],"because":"All eight are the same sword-fern type. The upright fronds, the yellowing ones and the dead ones on the ground are placed differently in each."},
+{"image":"04","same":[],"odd":[6],"because":"6 is a tussock grass with thin blades and tall seed heads; the other seven are ferns with once-divided fronds. The ferns all differ in frond arrangement."},
+{"image":"05","same":[],"odd":[],"because":"All eight are groups of fly agaric. The number of mushrooms, their ages and their positions differ in every group."},
+{"image":"06","same":[],"odd":[],"because":"All eight are the same tussock grass with open seed heads. Tuft size and the number, height and lean of the flowering stems differ in each."},
+{"image":"07","same":[[5,8]],"odd":[],"because":"5 and 8 match in outline branch for branch: the same projecting branches on the right near the top and at the middle, the same gaps showing trunk, the same long low branch at bottom right and the same shadow. The others differ, and all are the same kind of spruce."},
+{"image":"08","same":[],"odd":[],"because":"All eight are the same kind of broad-crowned oak-like tree. Crown outline, trunk lean and the lowest limbs differ in each."}
+]

@@ -1,0 +1,10 @@
+[
+  {"image": "01", "same": [], "odd": [], "because": "All are saguaro-like ribbed columns. The number, height, position and lean of the arms differ in each; 5 and 8 both have one arm on the right, but in 5 it is thin and parallel to the trunk and in 8 it is thicker, starts lower in the picture and leans outward."},
+  {"image": "02", "same": [], "odd": [], "because": "All are narrow spruce-like conifers of similar size. The outlines, gaps along the trunk and lowest branches differ in each; no pair matches branch for branch."},
+  {"image": "03", "same": [], "odd": [], "because": "All are the same kind of sword-fern-like clump. The upright fronds, side fronds and brown fronds on the ground are arranged differently in each."},
+  {"image": "04", "same": [], "odd": [6], "because": "6 is a tufted grass with tall flowering stems, while the others are ferns with once-divided fronds. The seven ferns all differ in frond arrangement."},
+  {"image": "05", "same": [], "odd": [], "because": "All are groups of fly agarics with red warty caps and white stems. The number, sizes and placing of the mushrooms differ in each."},
+  {"image": "06", "same": [], "odd": [], "because": "All are tufted grasses with tall stems and loose seed heads. The clump width and the number and position of the stems differ in each."},
+  {"image": "07", "same": [[5, 8]], "odd": [], "because": "5 and 8 match in outline, in the gaps showing the trunk, in the branches sticking out on the right near the upper third and at the base, and in the shadow. The other conifers have different outlines, and all are the same kind."},
+  {"image": "08", "same": [], "odd": [], "because": "All are broad-crowned oak-like trees with short stout trunks. The crown outlines and the low limbs differ in each."}
+]
