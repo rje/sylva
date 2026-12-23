@@ -183,6 +183,9 @@ enum Cmd {
         light: String,
         #[arg(long)]
         seed: Option<u64>,
+        /// Age from 0 to 1, in place of the recipe's own.
+        #[arg(long)]
+        age: Option<f32>,
         #[arg(long)]
         season: Option<String>,
         /// Walk around the plant by this many degrees.
@@ -334,7 +337,7 @@ fn main() -> Result<()> {
                 review::make(&dir, &limits.exemplars, &only, trial)?;
             }
         }
-        Cmd::Views { species, only, light, seed, season, turn, size, tex_res, out } => {
+        Cmd::Views { species, only, light, seed, age, season, turn, size, tex_res, out } => {
             use sylva_verify::views::{Light, fixed};
             let light = match light.as_str() {
                 "front" => Light::Front,
@@ -345,7 +348,8 @@ fn main() -> Result<()> {
             std::fs::create_dir_all(&out)?;
             let renderer = SylvaRenderer::new_headless()?;
             for id in &species {
-                let r = load_from_path_or_id(id)?;
+                let mut r = load_from_path_or_id(id)?;
+                r.age = age.unwrap_or(r.age);
                 let season = season.as_deref().map(parse_season).transpose()?.unwrap_or(r.season);
                 let opts = MeshOptions::hero_with_tex(tex_res).without_lods();
                 let asset = sylva_verify::generate_as(&r, seed.unwrap_or(r.default_seed), season, opts);

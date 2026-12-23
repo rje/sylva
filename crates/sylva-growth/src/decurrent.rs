@@ -27,7 +27,8 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let kinds = crate::parts::prototypes(&mut graph, recipe, root, &MIX);
     let g = &recipe.growth;
     let grown = crate::grown(age);
-    let (height, spread, r_base) = (g.height * grown, g.crown_radius * grown, g.trunk_radius * grown);
+    // A stem must thicken faster than it lengthens to carry its own weight, so young ones are slender.
+    let (height, spread, r_base) = (g.height * grown, g.crown_radius * grown, g.trunk_radius * grown.powf(1.3));
     let share = crate::twig_share(grown);
     graph.youth = 1.0 - share;
     let twig = recipe.foliage.twig_length * share;
@@ -190,7 +191,8 @@ fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread
     let gaps = 0.45 * (1.0 - crate::twig_share(grown));
     billows.retain(|_| !rng.chance(gaps));
     let area: f32 = billows.iter().map(|b| b.1 * b.1).sum();
-    let total = g.max_branches as f32 * 3.0 * grown.min(1.0).powf(1.2);
+    // Leaves live in the crown's outer shell, so their number goes with its area.
+    let total = g.max_branches as f32 * 3.0 * grown.min(1.0).powf(1.9);
     let mut out = Vec::new();
     // Some light reaches the inside, so limbs fork on their way out instead of running bare to the surface.
     let middle = belt;

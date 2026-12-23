@@ -183,3 +183,7 @@ Answers, order, hashes and small pictures are in `quality/reviews/eeadaf0`; ever
 - Worse: triangles if every part were drawn in full, oak 45.8M to 75.5M, spruce 65.7M to 77.1M (151M before trimming).
   Saguaro LODs seen from above.
 - Hosted CI is gone at the owner's request. Tests and gates run on this machine before each push.
+
+**Young broadleaves.** Their leaves were scaled so that a small crown had about three times the leaves per area of a grown
+one: a solid ball. Now the number goes with the crown's area, and young stems are slender. Grown trees are unchanged (oak gates
+4 and 5 as before). `sylva views --age` draws any age.
