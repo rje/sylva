@@ -11,6 +11,7 @@ leaves  single leaves, trimmed and packed side by side: colour relative to each 
         whose outline is traced from the scan
 """
 import sys
+from itertools import chain
 from pathlib import Path
 
 import numpy as np
@@ -114,6 +115,243 @@ def bark(name, color, normal, height, metres):
     save(out[1], OUT / f"{name}_normal.jpg", 86)
     save(out[2], OUT / f"{name}_height.jpg", 86)
     print(name, "average colour, linear:", lin.mean((0, 1)).round(3))
+
+
+# ------------------------------------------------------------------------------------------------- cactus skin
+
+LEVELS = [(0, 0), (1, 0), (1, 1), (2, 1), (2, 2)]
+AREOLES = 18
+
+
+def skin(name, folder):
+    """Skin for the ribs of a cactus: five strips side by side, each one rib wide (valley, crest, valley) and half a metre
+    tall. A strip goes from one amount of cork at its foot to another at its top. All use the same noise, which repeats
+    up the stem, so a rib can pass from any strip to one that starts with the same amount."""
+    rng = np.random.default_rng(7)
+    w, h, n = SIZE // 5, SIZE, SIZE // 5 * 5
+    photo = {p.stem: linear(load(p)) for p in Path(folder).glob("*.jpg")}
+
+    def blur(a, r):
+        """Broad average; wraps up the stem, not across it."""
+        big = np.pad(np.atleast_3d(a), ((r * 3, r * 3), (0, 0), (0, 0)), mode="wrap")
+        big = np.pad(big, ((0, 0), (r * 3, r * 3), (0, 0)), mode="reflect")
+        for _ in range(3):
+            for ax in (0, 1):
+                c = np.cumsum(big, ax, dtype=np.float64)
+                big = np.roll((np.roll(c, -r, ax) - np.roll(c, r, ax)) / (2 * r), 0, ax)
+        out = big[r * 3:-r * 3, r * 3:-r * 3].astype(np.float32)
+        return out if a.ndim == 3 else out[..., 0]
+
+    def noise(cells_x, cells_y):
+        g = rng.random((cells_y, cells_x + 1)).astype(np.float32)
+        g = np.pad(g, ((2, 2), (2, 2)), mode="wrap")
+        im = Image.fromarray(g).resize((int((cells_x + 5) * w / cells_x), int((cells_y + 4) * h / cells_y)), Image.BICUBIC)
+        a = np.asarray(im)
+        y, x = int(2 * h / cells_y), int(2 * w / cells_x)
+        return a[y:y + h, x:x + w]
+
+    # One side of a rib without spines, straightened between its crest and its valley; its shading is taken out.
+    src = photo["252198166"]
+    ys = np.linspace(760, 1650, h // 2)
+    crest = np.interp(ys, [330, 900, 1300, 1790], [650, 655, 660, 690])
+    valley = np.interp(ys, [330, 640, 900, 1180, 1790], [1160, 1148, 1120, 1085, 1066])
+    t = np.linspace(0, 1, w // 2)[None, :]
+    xs = crest[:, None] + (valley - crest)[:, None] * t
+    side = src[ys.astype(int)[:, None], xs.astype(int)]
+    side = np.concatenate([side, side[::-1]])
+    broad = blur(side, 60)
+    detail = np.clip(side / np.maximum(broad, 1e-3), 0.55, 1.7)
+    hue = side.reshape(-1, 3).mean(0)
+    mottle = np.clip(blur(side, 14) / np.maximum(blur(side, 110), 1e-3), 0.8, 1.25)
+    half = detail * mottle ** 0.5
+    green = np.concatenate([np.roll(half, h // 3, 0)[:, ::-1], half], 1)
+    green = np.pad(green, ((0, 0), (0, w - green.shape[1]), (0, 0)), mode="edge") * hue
+    # The two sides meet at the crest without a line.
+    mid = w // 2
+    m = 0.5 * np.clip(1 - np.abs(np.arange(-24, 24) + 0.5) / 24, 0, 1)[None, :, None]
+    green[:, mid - 24:mid + 24] = green[:, mid - 24:mid + 24] * (1 - m) + green[:, mid - 24:mid + 24][:, ::-1] * m
+    # Paler and yellower on the light-struck crest.
+    x = np.abs(np.linspace(-1, 1, w))[None, :, None]
+    green = green ** 0.9 * hue ** 0.1 * (0.94 + 0.16 * (1 - x)) * (1 + (1 - x) * np.array([0.07, 0.03, -0.03]))
+
+    # Cork: feathered patches of the real thing, at random.
+    plain = [("46719695", (200, 440, 330, 770)), ("46719695", (215, 995, 345, 1185)), ("46719695", (325, 1360, 455, 1600)),
+             ("46719663", (425, 120, 565, 740)), ("28394341", (730, 1250, 905, 1600)), ("28394341", (650, 1560, 800, 1890))]
+    total, weight = np.zeros((h, w, 3), np.float32), np.full((h, w, 1), 1e-6, np.float32)
+    for k in range(700):
+        pick = rng.integers(len(plain))
+        key, (x0, y0, x1, y1) = plain[pick]
+        s = 124
+        a, b = rng.integers(x0, max(x1 - s, x0 + 1)), rng.integers(y0, max(y1 - s, y0 + 1))
+        p = photo[key][b:b + s, a:a + s]
+        p = p / p.mean((0, 1)) * (0.88 * np.array([0.215, 0.150, 0.112]) + 0.12 * p.mean((0, 1)))
+        if rng.random() < 0.5:
+            p = p[:, ::-1]
+        r = np.hypot(*np.meshgrid(np.linspace(-1, 1, p.shape[1]), np.linspace(-1, 1, p.shape[0])))
+        m = np.clip((1 - r) * 5, 0, 1)[..., None] ** 2 * (0.3 + rng.random())
+        yy, xx = (rng.integers(h) + np.arange(p.shape[0])) % h, rng.integers(-s // 2, w - s // 2) + np.arange(p.shape[1])
+        ok = (xx >= 0) & (xx < w)
+        q = weight[yy[:, None], xx[ok][None]]
+        # The newest patch covers what lies below, so the grain is not averaged away.
+        total[yy[:, None], xx[ok][None]] = total[yy[:, None], xx[ok][None]] * (1 - m[:, ok]) + p[:, ok] * m[:, ok]
+        weight[yy[:, None], xx[ok][None]] = q * (1 - m[:, ok]) + m[:, ok]
+    cork = total / np.maximum(weight, 0.05)
+    cork = np.where(weight > 0.05, cork, np.array([0.215, 0.150, 0.112]))
+
+    # How soon each place turns to cork: near the crest and round the areoles first.
+    f = 0.50 * noise(3, 12) + 0.28 * noise(8, 34) + 0.14 * noise(20, 90) + 0.08 * noise(50, 230)
+    f = (f - f.mean()) / f.std()
+    yy = (np.arange(h) + 0.5) / h
+    along = (yy * AREOLES % 1 - 0.5) / AREOLES * 0.5
+    across = np.linspace(-0.06, 0.06, w)
+    near = np.hypot(along[:, None], across[None, :])
+    f = f + 3.4 * np.exp(-(across[None, :] / 0.021) ** 2) + 2.2 * np.exp(-(near / 0.0085) ** 2)
+    limit = np.array([5.0, 2.3, -0.75])
+    # Rows run down the picture and v up the stem.
+    up = 1 - yy
+    ease = up * up * (3 - 2 * up)
+
+    # Small ringed spots cut from the photos, and pale pinpricks.
+    stamps = [("252198166", 1039, 505, 38), ("252198166", 722, 996, 26), ("614065814", 618, 830, 30), ("252198166", 1000, 574, 22)]
+    spots = []
+    for _ in range(15):
+        key, cx, cy, r = stamps[rng.integers(len(stamps))]
+        spots.append((key, cx, cy, r, int(rng.integers(h)), int(rng.integers(30, w - 30)), 0.35 + 0.55 * rng.random(), rng.random() * 6.28, rng.random()))
+    line = noise(2, 9)[:, :1] * 0.6 + noise(2, 40)[:, :1] * 0.4
+
+    cushions = [(440, 215), (450, 460), (440, 1110), (452, 1118), (440, 1385), (460, 1640), (472, 1868)]
+    colors, reliefs = [], []
+    for lo, hi in LEVELS:
+        cut = limit[lo] + (limit[hi] - limit[lo]) * ease[:, None]
+        over = f - cut
+        c, z = green.copy(), 0.00010 * (green.mean(2) / hue.mean() - 1) * 6
+        for key, cx, cy, r, py, px, size, turn, _ in spots:
+            q = int(r * size)
+            gx, gy = np.meshgrid(np.arange(-q, q + 1), np.arange(-q, q + 1))
+            sx, sy = (gx * np.cos(turn) - gy * np.sin(turn)) / size, (gx * np.sin(turn) + gy * np.cos(turn)) / size
+            rr = np.hypot(sx, sy) / r
+            stamp = photo[key][(cy + sy).astype(int), (cx + sx).astype(int)]
+            ring = photo[key][cy - r - 6:cy + r + 6, cx - r - 6:cx + r + 6].reshape(-1, 3)
+            stamp = stamp / np.median(ring, 0) * hue
+            m = np.clip((1 - rr) * 4, 0, 1)
+            rows, cols = (py + gy) % h, np.clip(px + gx, 0, w - 1)
+            c[rows, cols] = c[rows, cols] * (1 - m[..., None]) + stamp * m[..., None]
+            z[rows, cols] += 0.00022 * m
+        # A thin corky line runs along the floor of the valley, broken here and there.
+        edge = np.minimum(np.arange(w), w - 1 - np.arange(w))[None, :]
+        wide = 3.0 + 5.0 * np.clip(line - 0.35, 0, 1)
+        m = np.clip(wide - edge, 0, 1) * np.clip((line - 0.33) * 12, 0, 1)
+        c = c * (1 - m[..., None]) + np.array([0.42, 0.37, 0.33]) * m[..., None]
+        # Cork with a sharp edge, a pale rim inside it, and a thin darker line of drying skin outside.
+        inside = np.clip(over / 0.05 + 0.5, 0, 1)
+        rim = np.exp(-((over - 0.12) / 0.13) ** 2) * np.clip(noise(12, 60) * 1.6 - 0.1, 0.15, 1)
+        dry = np.exp(-((over + 0.07) / 0.07) ** 2)
+        c = c * (1 - 0.35 * dry[..., None] * np.array([0.6, 1.0, 1.0]))
+        c = c * (1 - inside[..., None]) + cork * inside[..., None]
+        c = c * (1 - 0.72 * rim[..., None]) + np.array([0.50, 0.42, 0.36]) * 0.72 * rim[..., None]
+        grain = np.clip(cork.mean(2) / np.maximum(blur(cork.mean(2), 20), 1e-3), 0.4, 2) - 1
+        z = z + inside * (0.00035 + 0.00030 * grain) + 0.00025 * rim
+        # The old cushion under each cluster of spines.
+        q = near * (1 + 0.25 * (noise(16, 200) - 0.5))
+        for k in range(AREOLES):
+            cx, cy = cushions[k * 3 % len(cushions)]
+            grown = 0.62 + 0.38 * (lo + (hi - lo) * (1 - k / AREOLES)) / 2
+            qx, qy = int(60 * 0.42 * grown), int(74 * 0.51 * grown)
+            gx, gy = np.meshgrid(np.arange(-qx, qx + 1), np.arange(-qy, qy + 1))
+            stamp = photo["28394341"][(cy + gy / 0.51 / grown).astype(int), (cx + gx / 0.42 / grown).astype(int)]
+            m = np.clip((1 - np.hypot(gx / qx, gy / qy)) * 5, 0, 1)[..., None]
+            rows, cols = (int((k + 0.5) / AREOLES * h) + gy) % h, w // 2 + gx
+            c[rows, cols] = c[rows, cols] * (1 - m) + stamp * 0.8 * m
+        z = z + 0.0009 * np.clip((0.0065 - q) / 0.004, 0, 1)
+        colors.append(c)
+        reliefs.append(z)
+    full = lambda a: np.pad(np.concatenate(a, 1), ((0, 0), (0, SIZE - n)) + ((0, 0),) * (a[0].ndim - 2), mode="edge")
+    color, z = full(colors), full(reliefs)
+    dy = (np.roll(z, 1, 0) - np.roll(z, -1, 0)) / (2 * 0.5 / h)
+    dx = np.gradient(z, axis=1) / (0.12 / w)
+    normal = np.stack([-dx, -dy, np.ones_like(z)], 2)
+    normal /= np.linalg.norm(normal, axis=2, keepdims=True)
+    save(display(color), OUT / f"{name}_color.jpg", 88)
+    save(normal * 0.5 + 0.5, OUT / f"{name}_normal.jpg", 88)
+    save(np.repeat(np.clip(0.5 + (z - z.mean()) / 0.004, 0, 1)[..., None], 3, 2), OUT / f"{name}_height.jpg", 86)
+    print(name, "average colour, linear:", color.mean((0, 1)).round(3))
+
+
+# ----------------------------------------------------------------------------------------------------- fungi
+
+def fly_agaric(name, folder):
+    """One picture for a mushroom: the cap from above (left, true colour), the stem with its scaly foot (right), and four
+    warts (below). Stem and warts are relative to their average, which lies at half brightness: 0.5 leaves a colour as is."""
+    n = 1024
+    photo = {p.stem: linear(load(p)) for p in Path(folder).glob("*.jpg")}
+
+    def soften(a, r):
+        im = [Image.fromarray(a[..., k]).resize((max(1, a.shape[1] // r), max(1, a.shape[0] // r)), Image.BOX).resize((a.shape[1], a.shape[0]), Image.BICUBIC) for k in range(a.shape[2])]
+        return np.stack([np.asarray(k) for k in im], 2)
+
+    def scaled(a, w, h):
+        return np.stack([np.asarray(Image.fromarray(a[..., k].astype(np.float32)).resize((w, h), Image.LANCZOS)) for k in range(a.shape[2])], 2).clip(0, None)
+
+    # The cap: light falls off toward its edge, so even out the red skin between the warts.
+    cap = photo["627187824"][240:960, 60:770]
+    red = (cap[..., 1] < 0.22 * cap[..., 0]).astype(np.float32)[..., None]
+    broad = soften(cap * red, 90) / np.maximum(soften(red, 90), 0.05)
+    middle = np.median(cap[red[..., 0] > 0], 0)
+    gain = middle.sum() / np.maximum(broad.sum(2, keepdims=True), 1e-3)
+    cap = cap * np.clip(gain, 0.4, 2.2)
+    # Warts are modelled, and tinting the skin would dye these: cover them with skin from elsewhere in the picture.
+    bare = grow(~((cap[..., 1] < 0.20 * cap[..., 0]) & (cap[..., 0] > 0.55 * middle[0])), 5)
+    for dx, dy in [(97, 41), (-83, 120), (171, -66), (-140, -150), (60, 210), (230, 90), (-35, -260), (300, 170), (-210, 20)]:
+        other = np.roll(cap, (dy, dx), (0, 1))
+        free = bare & ~np.roll(bare, (dy, dx), (0, 1))
+        cap[free] = other[free]
+        bare = bare & ~free
+    cap[bare] = middle
+    soft = soften(cap, 3)
+    seam = grow(cap[..., 1] > 0.2 * cap[..., 0], 2)[..., None]
+    cap = np.where(seam, soft, cap)
+    # The fill comes from places lit differently: keep the grain, and little of the hue.
+    light = cap.sum(2, keepdims=True)
+    hue = (cap / np.maximum(light, 1e-3)) / (middle / middle.sum())
+    grain = np.clip(light / np.maximum(soften(light, 14), 1e-3), 0.6, 1.4) * np.clip(soften(light, 40) / middle.sum(), 0.85, 1.15)
+    cap = scaled(middle * grain * hue ** 0.25, 640, 640)
+    print(name, "skin, linear:", middle.round(3))
+
+    # The stem was photographed upside down: scaly foot at the top, smooth neck below.
+    src = photo["621963239"]
+    # Between the two lies a band of soil and needles, which is left out.
+    ys = np.concatenate([np.linspace(8, 236, 240), np.linspace(470, 800, 400)])
+    at = [0, 150, 240, 320, 400, 480, 600, 700, 800]
+    lo = np.interp(ys, at, [1065, 1065, 1075, 1065, 1045, 1045, 1020, 1005, 985]) + 14
+    hi = np.interp(ys, at, [1490, 1440, 1390, 1330, 1315, 1285, 1265, 1255, 1230]) - 14
+    t = np.linspace(0, 1, 192)[None, :]
+    half = src[ys.astype(int)[:, None], (lo[:, None] + (hi - lo)[:, None] * t).astype(int)]
+    column = np.stack([np.convolve(np.pad(half.mean(0)[:, k], 12, mode="edge"), np.ones(25) / 25, "valid") for k in range(3)], 1)
+    half = half / column[None]
+    row = np.stack([np.convolve(np.pad(half.mean(1)[:, k], 60, mode="edge"), np.ones(121) / 121, "valid") for k in range(3)], 1)
+    half = half / row[:, None] ** 0.8
+    fade = np.linspace(0, 1, 60)[:, None, None]
+    half[180:240] = half[180:240] * (1 - fade) + half[240:300][::-1] * fade
+    stem = np.concatenate([half, half[:, ::-1]], 1) * 0.5
+
+    cells = []
+    for x0, y0, x1, y1 in [(72, 1700 - 600 + 5, 198, 1288), (238, 1075, 348, 1258), (330 + 45, 1130, 505, 1290), (120, 1290, 290, 1500)]:
+        w = scaled(photo["627188893"][y0:y1, x0:x1], 256, 384)
+        inner = w[90:-90, 60:-60].reshape(-1, 3).mean(0)
+        # Red skin shows at the corners of the cut; a wart covers only the middle.
+        w = w / inner
+        bad = (w[..., 1] < 0.45 * w[..., 0])[..., None]
+        cells.append(np.where(bad, 0.8, w) * 0.5)
+    img = np.concatenate([np.concatenate([cap, stem], 1), np.concatenate(cells, 1)], 0)
+    grey = img.mean(2)
+    fine = grey / np.maximum(soften(grey[..., None], 24)[..., 0], 1e-3)
+    z = np.clip(fine, 0.3, 2.0)
+    z[:640, :640] = np.clip(grey[:640, :640] / 0.5, 0, 1) * 1.6
+    dy, dx = np.gradient(z)
+    normal = np.stack([-dx * 1.4, dy * 1.4, np.ones_like(z)], 2)
+    normal /= np.linalg.norm(normal, axis=2, keepdims=True)
+    save(display(img), OUT / f"{name}_color.jpg", 90)
+    save(normal * 0.5 + 0.5, OUT / f"{name}_normal.jpg", 90)
 
 
 # -------------------------------------------------------------------------------------------------- leaves
@@ -259,10 +497,11 @@ def bleed(img, known, want):
     return img
 
 
-def pressed(sheet, cuts, size=1000):
+def pressed(sheet, cuts, size=1000, paper=0.55):
     """Leaves from a photographed herbarium sheet, cut out by hand: (foot, tip, rough outline), in pixels of the sheet.
 
-    The outline only has to be exact where a leaf lies against another; elsewhere the pale paper marks the edge. A dried leaf
+    The outline only has to be exact where a leaf lies against another; elsewhere the paper, paler than `paper`, marks the
+    edge. A dried leaf
     is lit evenly, so its relief comes from the veins: they are pale, and in life they lie in furrows of the upper side."""
     im = Image.open(sheet).convert("RGB")
     for foot, tip, outline in cuts:
@@ -279,7 +518,7 @@ def pressed(sheet, cuts, size=1000):
         at = np.stack([rel @ right, -(rel @ up)], 1)
         inside = Image.new("1", (w, h))
         ImageDraw.Draw(inside).polygon([tuple(p) for p in at], fill=1)
-        leaf = np.asarray(inside) & (c.max(2) - 0.6 * (c.max(2) - c.min(2)) < 0.55)
+        leaf = np.asarray(inside) & (c.max(2) - 0.6 * (c.max(2) - c.min(2)) < paper)
         leaf = grow(grow(leaf, 1), -2)
         big = np.zeros(leaf.shape, bool)
         big[tuple(components(leaf)[0].T)] = True
@@ -305,24 +544,24 @@ def scanned(col, opa, nor, turns):
     yield c, a, n
 
 
-def leaves(name, sheets, grid, detail=0.008):
-    """`sheets` gives colour, cover and normals of pictures that hold one or more leaves, tips up."""
+def pack(sheets, grid, stalk=0.075):
+    """Lays the leaves of `sheets` side by side. Gives the pictures, and for each leaf its mask with foot, axis, length."""
     cols, rows = grid
     cw, ch = SIZE // cols, SIZE // rows
     color = np.full((SIZE, SIZE, 3), 0.5, np.float32)
     normal = np.tile(np.array([0.5, 0.5, 1.0], np.float32), (SIZE, SIZE, 1))
     cover = np.zeros((SIZE, SIZE), bool)
-    lines, cell = [], 0
+    found = []
     for c, a, n in sheets:
         a = filled(grow(grow(a, 2), -4))
         for comp in components(a):
-            if len(comp) < a.size * 0.008 or cell >= cols * rows:
+            if len(comp) < a.size * 0.008 or len(found) >= cols * rows:
                 continue
             m = np.zeros(a.shape, bool)
             m[tuple(comp.T)] = True
             # Drop the stalk: rows at the foot that are only a few pixels wide.
             y1, y0 = comp[:, 0].max(), comp[:, 0].min()
-            while m[y1].sum() < 0.075 * (y1 - y0):
+            while m[y1].sum() < stalk * (y1 - y0):
                 m[y1] = False
                 y1 -= 1
             comp = np.argwhere(m)
@@ -338,6 +577,7 @@ def leaves(name, sheets, grid, detail=0.008):
             res = lambda x: np.stack([np.asarray(Image.fromarray(x[..., k].astype(np.float32)).resize(size, Image.LANCZOS)) for k in range(3)], -1)
             cc, nn = res(cc), res(nn)
             m = np.asarray(Image.fromarray(m).resize(size)) > 0
+            cell = len(found)
             ox, oy = (cell % cols) * cw + (cw - size[0]) // 2, (cell // cols) * ch + (ch - size[1]) // 2
             put = (slice(oy, oy + size[1]), slice(ox, ox + size[0]))
             color[put][m] = display(np.clip(cc * 0.5, 0, 1))[m]
@@ -348,33 +588,8 @@ def leaves(name, sheets, grid, detail=0.008):
             base = np.array([edge[edge[:, 1] > foot_row - 2][:, 0].mean(), foot_row])
             top = edge[edge[:, 1] < edge[:, 1].min() + size[1] * 0.02]
             tip = top[np.abs(top[:, 0] - top[:, 0].mean()).argmin()]
-            axis = (tip - base) / np.hypot(*(tip - base))
-            length = np.hypot(*(tip - base))
-            side = np.array([-axis[1], axis[0]])
-            local = np.stack([(edge - base) @ side, (edge - base) @ axis], 1) / length
-            start = int(np.hypot(*(edge - base).T).argmin())
-            local = np.roll(local, -start, 0)
-            t = int(np.hypot(local[:, 0], local[:, 1] - 1).argmin())
-            one, two = simplify(local[: t + 1], detail), simplify(local[t:], detail)[::-1]
-            if one[:, 0].mean() > two[:, 0].mean():
-                one, two = two, one
-            one[1:-1, 0] = np.minimum(one[1:-1, 0], -0.012)
-            two[1:-1, 0] = np.maximum(two[1:-1, 0], 0.012)
-            rib = np.array([[0.0, z] for z in (0.16, 0.33, 0.5, 0.67, 0.84)])
-            verts = np.vstack([[0, 0], rib, [0, 1], one[1:-1], two[1:-1]])
-            nr, no, nt = len(rib) + 2, len(one) - 2, len(two) - 2
-            half1 = [0, *range(nr, nr + no), nr - 1, *range(nr - 2, 0, -1)]
-            half2 = [0, *range(nr + no, nr + no + nt), nr - 1, *range(nr - 2, 0, -1)]
-            tris = []
-            for half in (half1, half2):
-                tris += [tuple(half[k] for k in e) for e in ears([verts[i] for i in half])]
-            place = base + verts[:, 1:2] * length * axis + verts[:, 0:1] * length * side + [ox, oy]
-            wide = max(two[:, 0].max(), 0) - min(one[:, 0].min(), 0)
-            lines.append(f"leaf {lobes(one, two)} {wide:.4f}")
-            lines += [f"v {x:.4f} {z:.4f} {u / SIZE:.5f} {1 - v / SIZE:.5f}" for (x, z), (u, v) in zip(verts, place)]
-            lines += [f"t {i} {j} {k}" for i, j, k in tris]
-            print(name, "leaf", cell, "lobes", lobes(one, two), "width", round(wide, 3), "points", len(verts), "triangles", len(tris))
-            cell += 1
+            # Pictures from `pressed` have foot and tip on their middle column.
+            found.append((m, edge, base, tip, np.array([ox, oy]), (a.shape[1] / 2 - box[1].start) * s))
     # Colour bleeds past the edge, so that no background shows in the smaller mip levels. The edge itself is already mixed.
     cover = grow(cover, -2)
     for _ in range(40):
@@ -386,11 +601,95 @@ def leaves(name, sheets, grid, detail=0.008):
         for img, src in ((color, p), (normal, pn)):
             img[edge] = (sum(src[s] * q[s][..., None] for s in near) / np.maximum(count, 1)[..., None])[edge]
         cover |= edge
-    grey = np.full(3, display(np.float32(0.5)), np.float32)
-    color[~cover] = grey
+    color[~cover] = np.full(3, display(np.float32(0.5)), np.float32)
+    return color, normal, found
+
+
+def store(name, color, normal, lines):
     save(color, OUT / f"{name}_color.jpg", 88)
     save(normal, OUT / f"{name}_normal.jpg", 86)
-    (OUT / f"{name}.mesh").write_text("# From tools/surfaces/prepare.py. leaf lobes width | v across along u v | t corners\n" + "\n".join(lines) + "\n")
+    (OUT / f"{name}.mesh").write_text("\n".join(lines) + "\n")
+
+
+def leaves(name, sheets, grid, detail=0.008):
+    """`sheets` gives colour, cover and normals of pictures that hold one or more leaves, tips up."""
+    color, normal, found = pack(sheets, grid)
+    lines = ["# From tools/surfaces/prepare.py. leaf lobes width | v across along u v | t corners"]
+    for cell, (_, edge, base, tip, at, _) in enumerate(found):
+        axis = (tip - base) / np.hypot(*(tip - base))
+        length = np.hypot(*(tip - base))
+        side = np.array([-axis[1], axis[0]])
+        local = np.stack([(edge - base) @ side, (edge - base) @ axis], 1) / length
+        start = int(np.hypot(*(edge - base).T).argmin())
+        local = np.roll(local, -start, 0)
+        t = int(np.hypot(local[:, 0], local[:, 1] - 1).argmin())
+        one, two = simplify(local[: t + 1], detail), simplify(local[t:], detail)[::-1]
+        if one[:, 0].mean() > two[:, 0].mean():
+            one, two = two, one
+        one[1:-1, 0] = np.minimum(one[1:-1, 0], -0.012)
+        two[1:-1, 0] = np.maximum(two[1:-1, 0], 0.012)
+        rib = np.array([[0.0, z] for z in (0.16, 0.33, 0.5, 0.67, 0.84)])
+        verts = np.vstack([[0, 0], rib, [0, 1], one[1:-1], two[1:-1]])
+        nr, no, nt = len(rib) + 2, len(one) - 2, len(two) - 2
+        half1 = [0, *range(nr, nr + no), nr - 1, *range(nr - 2, 0, -1)]
+        half2 = [0, *range(nr + no, nr + no + nt), nr - 1, *range(nr - 2, 0, -1)]
+        tris = []
+        for half in (half1, half2):
+            tris += [tuple(half[k] for k in e) for e in ears([verts[i] for i in half])]
+        place = base + verts[:, 1:2] * length * axis + verts[:, 0:1] * length * side + at
+        wide = max(two[:, 0].max(), 0) - min(one[:, 0].min(), 0)
+        lines.append(f"leaf {lobes(one, two)} {wide:.4f}")
+        lines += [f"v {x:.4f} {z:.4f} {u / SIZE:.5f} {1 - v / SIZE:.5f}" for (x, z), (u, v) in zip(verts, place)]
+        lines += [f"t {i} {j} {k}" for i, j, k in tris]
+        print(name, "leaf", cell, "lobes", lobes(one, two), "width", round(wide, 3), "points", len(verts), "triangles", len(tris))
+    store(name, color, normal, lines)
+
+
+def strips(name, sheets, grid, under, rows=28):
+    """Long narrow leaflets, as rows across a midrib. The last `under` of them show the lower side."""
+    color, normal, found = pack(sheets, grid, stalk=0.05)
+    lines = ["# From tools/surfaces/prepare.py. upper or under, then r along | across: left, midrib, right | u: left, midrib, right | v"]
+    for cell, (m, _, base, tip, at, middle) in enumerate(found):
+        base[0] = middle
+        top, foot = tip[1], base[1]
+        n = 480
+        z = (np.arange(n) + 0.5) / n
+        ys = np.clip(np.round(foot + z * (top - foot)).astype(int), 0, m.shape[0] - 1)
+        left = np.array([np.nonzero(m[y])[0].min() if m[y].any() else np.nan for y in ys], float)
+        right = np.array([np.nonzero(m[y])[0].max() + 1 if m[y].any() else np.nan for y in ys], float)
+        for e in (left, right):
+            e[np.isnan(e)] = tip[0]
+        # The midrib runs from foot to tip in an even curve through the middle of the leaflet, clear of the ear at its foot.
+        mid = (left + right) / 2 - (base[0] + z * (tip[0] - base[0]))
+        shape = np.stack([z * (1 - z), z * (1 - z) * (1 - 2 * z)], 1)
+        clear = z > 0.28
+        fit = np.linalg.lstsq(shape[clear], mid[clear], rcond=None)[0]
+        rib = base[0] + z * (tip[0] - base[0]) + shape @ fit
+        # Rows where either margin turns: the points of the teeth and the notches between them.
+        length = foot - top
+        pick = {0, n - 1}
+        for e in (left, right):
+            line = np.stack([e / length, z], 1)
+            lo, hi = 0.0, 0.05
+            for _ in range(18):
+                eps = (lo + hi) / 2
+                lo, hi = (eps, hi) if len(simplify(line, eps)) > rows * 0.62 else (lo, eps)
+            pick |= {int(round(p[1] * n - 0.5)) for p in simplify(line, hi)}
+        keep = []
+        for i in sorted(pick):
+            if not keep or i - keep[-1] >= 4:
+                keep.append(i)
+        lines.append("under" if cell >= len(found) - under else "upper")
+        for k, i in enumerate(keep):
+            l, r = min(left[i], rib[i] - 1), max(right[i], rib[i] + 1)
+            if k == len(keep) - 1:
+                l = r = rib[i]
+            across = " ".join(f"{(x - rib[i]) / length:.4f}" for x in (l, r))
+            us = " ".join(f"{(x + at[0]) / SIZE:.5f}" for x in (l, rib[i], r))
+            bow = (rib[i] - base[0]) / length
+            lines.append(f"r {z[i] if k < len(keep) - 1 else 1.0:.4f} {bow:.4f} {across} {us} {1 - (ys[i] + at[1]) / SIZE:.5f}")
+        print(name, lines[-len(keep) - 1], cell, "rows", len(keep), "widest", round(float((right - left).max() / length), 3), "length", round(length))
+    store(name, color, normal, lines)
 
 
 # The leaves of a sheet of Quercus robur that lie on top, whole.
@@ -406,6 +705,23 @@ OAK = {
 }
 
 
+# Leaflets of Polystichum munitum from two sheets, seen from above and from below.
+FERN_UPPER = [
+    ((2445, 1315), (1795, 1170), [(2450, 1318), (2450, 1290), (2420, 1230), (2100, 1080), (1900, 1090), (1770, 1170), (1900, 1190), (2060, 1240), (2320, 1335), (2380, 1405), (2415, 1400), (2440, 1340)]),
+    ((2360, 1565), (1680, 1495), [(2366, 1568), (2360, 1540), (2320, 1480), (2100, 1400), (1900, 1390), (1660, 1495), (1950, 1520), (2150, 1580), (2270, 1640), (2290, 1670), (2320, 1665), (2350, 1580)]),
+    ((1592, 3508), (790, 3520), [(1597, 3510), (1580, 3470), (1530, 3435), (1200, 3410), (950, 3400), (870, 3450), (770, 3515), (850, 3520), (930, 3500), (1100, 3540), (1480, 3570), (1510, 3625), (1545, 3600), (1585, 3520)]),
+    ((1488, 3718), (685, 3710), [(1494, 3722), (1480, 3690), (1430, 3650), (1100, 3590), (850, 3585), (670, 3720), (840, 3680), (980, 3700), (1250, 3770), (1390, 3790), (1430, 3850), (1450, 3835), (1480, 3750)]),
+    ((1393, 3945), (607, 4115), [(1400, 3948), (1385, 3930), (1330, 3890), (1130, 3870), (900, 3885), (590, 4110), (620, 4115), (720, 4030), (880, 4000), (1300, 4015), (1320, 4065), (1350, 4060), (1392, 3960)]),
+    ((1195, 4366), (460, 4545), [(1202, 4368), (1190, 4350), (1130, 4315), (800, 4300), (650, 4340), (560, 4420), (440, 4550), (480, 4550), (640, 4450), (850, 4425), (1140, 4430), (1160, 4460), (1180, 4420), (1198, 4385)]),
+    ((1110, 4568), (385, 4695), [(1116, 4570), (1105, 4550), (1060, 4515), (800, 4500), (550, 4560), (370, 4695), (400, 4695), (580, 4620), (780, 4620), (1030, 4630), (1070, 4680), (1090, 4650), (1112, 4590)]),
+]
+FERN_UNDER = [
+    ((1578, 3362), (808, 2965), [(1584, 3366), (1590, 3330), (1590, 3230), (1540, 3280), (1400, 3170), (1000, 3050), (800, 2950), (830, 3020), (1000, 3170), (1300, 3310), (1510, 3385), (1545, 3375)]),
+    ((1478, 3700), (620, 3255), [(1484, 3704), (1492, 3660), (1500, 3550), (1420, 3590), (1200, 3470), (800, 3320), (610, 3240), (700, 3350), (900, 3480), (1100, 3570), (1200, 3625), (1290, 3650), (1420, 3692)]),
+    ((1600, 3202), (862, 2690), [(1608, 3206), (1620, 3130), (1618, 3070), (1570, 3110), (1490, 3090), (1400, 2985), (1360, 2965), (1250, 2890), (1000, 2755), (930, 2720), (855, 2665), (870, 2710), (950, 2790), (1150, 2960), (1350, 3110), (1500, 3190), (1590, 3210)]),
+]
+
+
 def scan(d, a, m):
     return d / a / f"{a}_2K-JPG_{m}.jpg"
 
@@ -414,7 +730,13 @@ def main():
     d, want = Path(sys.argv[1]), sys.argv[2:]
     todo = {
         "oak_bark": lambda n: bark(n, *(scan(d, "Bark001", m) for m in ("Color", "NormalGL", "Displacement")), metres=0.5),
+        "fly_agaric": lambda n: fly_agaric(n, Path(sys.argv[1]) / "fly_agaric"),
+        "saguaro_skin": lambda n: skin(n, Path(sys.argv[1]) / "saguaro"),
+        "spruce_bark": lambda n: bark(n, *(scan(d, "Bark014", m) for m in ("Color", "NormalGL", "Displacement")), metres=1.0),
         "oak_leaves": lambda n: leaves(n, (l for sheet, cuts in OAK.items() for l in pressed(d / "sheets" / sheet, cuts)), (3, 2)),
+        "fern_leaflets": lambda n: strips(n, chain(
+            pressed(d / "sheets/KHD00053351.jpg", FERN_UPPER, paper=0.5),
+            pressed(d / "sheets/KHD00053350.jpg", FERN_UNDER, paper=0.74)), (5, 2), under=3),
     }
     for name, make in todo.items():
         if not want or name in want:

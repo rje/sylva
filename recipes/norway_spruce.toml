@@ -40,10 +40,11 @@ bare_lower_fraction = 0.035       # fraction of bare lower bole [0..1]
 dead_stub_count = 7               # lower deadwood stub count
 
 [bark]
+scan = "spruce_bark"
 style = "spruce_scaly"            # procedural bark micro-texture style
-base_color = [0.26, 0.16, 0.11]   # lower albedo linear RGB [0..1]
+base_color = [0.165, 0.125, 0.098]  # lower albedo linear RGB [0..1]
 crevice_color = [0.09, 0.05, 0.04] # fissure/crevice linear RGB [0..1]
-upper_color = [0.095, 0.072, 0.054]  # upper bole and boughs linear RGB [0..1]
+upper_color = [0.080, 0.064, 0.052]  # upper bole and boughs linear RGB [0..1]
 upper_transition_t = 0.45         # normalized height of base->upper blend [0..1]
 roughness = 0.89                  # PBR roughness [0.2..1.0]
 displacement_amp = 0.016          # macro vertex displacement depth (m)
@@ -54,12 +55,12 @@ base_moss = 0.18                  # basal moss blend [0..1]
 leaf_shape = "spruce_needle_spray" # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 prototype_count = 16              # unique twig/spray prototypes [4..32]
-leaves_per_prototype = 585        # needles per metre of shoot
+leaves_per_prototype = 1500       # needles per metre of shoot, counted on the reference photo of one shoot
 leaf_length = 0.0217              # needle length (m)
 leaf_width = 0.0020               # individual needle width (m)
 twig_length = 0.95                # prototype twig length (m)
-canopy_density = 1.28             # side sprays per 0.2 m of bough
-twig_color = [0.150, 0.072, 0.030]  # orange-brown young wood
+canopy_density = 0.95             # side sprays per 0.2 m of bough
+twig_color = [0.105, 0.058, 0.030]  # orange-brown young wood
 summer_color = [0.062, 0.114, 0.035] # deep olive green
 spring_color = [0.14, 0.28, 0.07] # bright spring flush tips
 autumn_color = [0.055, 0.125, 0.038] # evergreen autumn
@@ -70,9 +71,9 @@ cone_chance = 0.40                # cone spawn probability [0..1]
 # Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
 [individuals]
 height = [23.9, 31.8]
-crown_radius = [3.8, 4.45]
+crown_radius = [3.5, 4.3]
 trunk_radius = [0.26, 0.305]
 leaf_length = [0.0155, 0.0265]
-leaf_width = [0.00145, 0.0021]
+leaf_width = [0.00125, 0.0019]
 cone_length = [0.101, 0.135]
 cone_width = [0.0285, 0.0445]

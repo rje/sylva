@@ -22,22 +22,23 @@ upper_color = [0.22, 0.15, 0.08]  # upper albedo linear RGB [0..1]
 roughness = 0.92                  # PBR roughness [0.2..1.0]
 
 [foliage]
+scan = "fern_leaflets"             # leaflets from pressed fronds
 leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.09                # individual leaf/blade length (m)
 leaf_width = 0.009                 # individual leaf/blade width (m)
 twig_length = 0.8                 # prototype twig length (m)
-summer_color = [0.070, 0.175, 0.040] # summer albedo linear RGB [0..1]
-spring_color = [0.100, 0.230, 0.045] # spring flush linear RGB [0..1]
-autumn_color = [0.075, 0.160, 0.040] # autumn albedo linear RGB [0..1]
+summer_color = [0.046, 0.108, 0.030] # summer albedo linear RGB [0..1]
+spring_color = [0.075, 0.165, 0.038] # spring flush linear RGB [0..1]
+autumn_color = [0.052, 0.104, 0.030] # autumn albedo linear RGB [0..1]
 sss_color = [0.38, 0.62, 0.12]    # backlit translucency linear RGB [0..1]
 roughness = 0.36                  # PBR roughness [0.2..1.0]
 
 # Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
 [individuals]
-height = [1.01, 1.238]
+height = [0.99, 1.19]
 frond_count = [78, 98]
 frond_width = [0.13, 0.22]
 pinna_width = [0.0083, 0.0097]
-auricle_length = [0.0036, 0.0046]
+auricle_length = [0.0031, 0.0038]
 stipe_diameter = [0.0032, 0.0039]

@@ -33,6 +33,16 @@ fn bark_files(name: &str) -> Option<BarkFiles> {
         "oak_bark" => {
             BarkFiles { color: file!("oak_bark_color.jpg"), normal: file!("oak_bark_normal.jpg"), height: file!("oak_bark_height.jpg") }
         }
+        "saguaro_skin" => BarkFiles {
+            color: file!("saguaro_skin_color.jpg"),
+            normal: file!("saguaro_skin_normal.jpg"),
+            height: file!("saguaro_skin_height.jpg"),
+        },
+        "spruce_bark" => BarkFiles {
+            color: file!("spruce_bark_color.jpg"),
+            normal: file!("spruce_bark_normal.jpg"),
+            height: file!("spruce_bark_height.jpg"),
+        },
         _ => return None,
     })
 }
@@ -43,6 +53,11 @@ fn leaf_files(name: &str) -> Option<LeafFiles> {
             color: file!("oak_leaves_color.jpg"),
             normal: file!("oak_leaves_normal.jpg"),
             mesh: include_str!("../surfaces/oak_leaves.mesh"),
+        },
+        "fern_leaflets" => LeafFiles {
+            color: file!("fern_leaflets_color.jpg"),
+            normal: file!("fern_leaflets_normal.jpg"),
+            mesh: include_str!("../surfaces/fern_leaflets.mesh"),
         },
         _ => return None,
     })
@@ -120,6 +135,23 @@ pub fn bark(recipe: &SpeciesRecipe, res: u32) -> Option<(ImageBuf, ImageBuf, Ima
         relief.data[at].copy_from_slice(&[h, h, h, 255]);
     }
     Some((albedo, copy(&picture(files.normal, res)), orm, relief))
+}
+
+/// Albedo, normal, packed occlusion and roughness for flesh, petals and fruit. The picture is used as it is: vertex colours
+/// of `ACCENT_REF` leave it unchanged. `None` if the recipe names no scan for them.
+pub fn accent(recipe: &SpeciesRecipe, res: u32) -> Option<(ImageBuf, ImageBuf, ImageBuf)> {
+    let (color, normal): (&'static [u8], &'static [u8]) = match recipe.accent_scan.as_deref()? {
+        "fly_agaric" => (file!("fly_agaric_color.jpg"), file!("fly_agaric_normal.jpg")),
+        _ => return None,
+    };
+    let color = picture(color, res);
+    let mut orm = ImageBuf::new(res, res);
+    for (o, c) in orm.data.as_chunks_mut::<4>().0.iter_mut().zip(color.pixels()) {
+        // Dark cracks are deep and dry.
+        let light = c.0.iter().copied().max().unwrap_or(0) as f32 / 255.0;
+        *o = [byte(0.6 + 0.4 * smoothstep(0.1, 0.5, light)), byte(recipe.accent_roughness + 0.1 * (1.0 - light)), 0, 255];
+    }
+    Some((copy(&color), copy(&picture(normal, res)), orm))
 }
 
 /// Albedo, normal, packed occlusion and roughness, transmission, for blades of the average colour `base`.
@@ -240,11 +272,133 @@ pub fn leaf(name: &str, rng: &mut LineageRng, length: f32, width: f32, lobes: f3
     Some(m)
 }
 
+/// A long narrow leaflet, from its foot (0) to its tip (1), as cross-sections in order.
+pub struct Strip {
+    /// It shows the lower side.
+    pub under: bool,
+    rows: Vec<Section>,
+    /// The widest half away from the ear at the foot.
+    half: f32,
+    /// How far the ear reaches past that.
+    ear: f32,
+}
+
+/// Lengths are relative to the leaflet's. The first of each pair is the side with the ear, which faces the frond's tip.
+#[derive(Clone, Copy)]
+pub struct Section {
+    along: f32,
+    /// Sideways bend of the midrib, toward the ear's side.
+    pub bow: f32,
+    half: [f32; 2],
+    u: [f32; 3],
+    v: f32,
+}
+
+impl Section {
+    /// The place in the picture of the margin on the ear's side (-1), the midrib (0) or the other margin (1).
+    pub fn uv(&self, side: i32) -> Vec2 {
+        Vec2::new(self.u[(side + 1) as usize], self.v)
+    }
+}
+
+impl Strip {
+    pub fn at(&self, along: f32) -> Section {
+        let k = self.rows.partition_point(|r| r.along < along).clamp(1, self.rows.len() - 1);
+        let (a, b) = (&self.rows[k - 1], &self.rows[k]);
+        let t = ((along - a.along) / (b.along - a.along).max(1e-6)).clamp(0.0, 1.0);
+        let mix = |x: f32, y: f32| x + (y - x) * t;
+        Section {
+            along,
+            bow: mix(a.bow, b.bow),
+            half: [0, 1].map(|i| mix(a.half[i], b.half[i])),
+            u: [0, 1, 2].map(|i| mix(a.u[i], b.u[i])),
+            v: mix(a.v, b.v),
+        }
+    }
+
+    /// Half widths on the ear's side and the other: of the blade, for a blade of half width one, and of the ear alone, for an
+    /// ear that reaches out by one.
+    pub fn half(&self, along: f32) -> ([f32; 2], f32) {
+        let s = self.at(along);
+        let [near, far] = s.half.map(|h| h / self.half);
+        // The other side has no ear, so it tells how wide the blade itself is there.
+        let blade = if along < 0.25 { near.min(far.max(0.6 * near)) } else { near };
+        ([blade, far], (near - blade) * self.half / self.ear.max(1e-3))
+    }
+}
+
+/// The leaflets of the set `name`, upper sides first.
+pub fn strips(name: &str) -> Option<&'static [Strip]> {
+    type Sets = Mutex<HashMap<String, &'static [Strip]>>;
+    static SETS: OnceLock<Sets> = OnceLock::new();
+    let mut sets = SETS.get_or_init(Default::default).lock().unwrap();
+    if let Some(hit) = sets.get(name) {
+        return Some(hit);
+    }
+    let mut all: Vec<Strip> = Vec::new();
+    for line in leaf_files(name)?.mesh.lines() {
+        let n: Vec<f32> = line.split_whitespace().skip(1).filter_map(|w| w.parse().ok()).collect();
+        match (line.split_whitespace().next(), all.last_mut()) {
+            (Some("upper" | "under"), _) => all.push(Strip { under: line.starts_with("under"), rows: vec![], half: 0.0, ear: 0.0 }),
+            (Some("r"), Some(s)) => {
+                s.rows.push(Section { along: n[0], bow: n[1], half: [-n[2], n[3]], u: [n[4], n[5], n[6]], v: n[7] });
+            }
+            _ => {}
+        }
+    }
+    all.retain(|s| s.rows.len() > 3);
+    for s in &mut all {
+        let foot = |s: &Strip, i: usize| s.rows.iter().filter(|r| r.along < 0.2).map(|r| r.half[i]).fold(0.0, f32::max);
+        // Seen from below, the ear is on the other hand.
+        if foot(s, 1) > foot(s, 0) {
+            for r in &mut s.rows {
+                r.half.swap(0, 1);
+                r.u.swap(0, 2);
+                r.bow = -r.bow;
+            }
+        }
+        s.half = s.rows.iter().filter(|r| r.along > 0.25).map(|r| 0.5 * (r.half[0] + r.half[1])).fold(1e-3, f32::max);
+        s.ear = foot(s, 0) - foot(s, 1).min(foot(s, 0));
+        // Straight beside the stalk, whatever way the leaflet was pressed.
+        s.rows[0].along = 0.0;
+        s.rows[0].bow = 0.0;
+    }
+    if all.is_empty() {
+        return None;
+    }
+    let set: &'static [Strip] = Box::leak(all.into_boxed_slice());
+    sets.insert(name.into(), set);
+    Some(set)
+}
+
 /// Where a corner of a leaf's mesh lies on that leaf, from its place in the set's picture: 0.5 is the midrib, and `y` runs
 /// from foot to tip.
 pub fn on_leaf(name: &str, uv: Vec2) -> Option<Vec2> {
+    if let Some(set) = strips(name) {
+        return set.iter().find_map(|s| on_strip(s, uv));
+    }
     let corners = traced(name)?.iter().flat_map(|l| l.uv.iter().zip(&l.at).map(|(uv, at)| (*uv, Vec2::new(0.5 + at.x / l.width, at.y))));
     corners.min_by(|a, b| a.0.distance_squared(uv).total_cmp(&b.0.distance_squared(uv))).map(|c| c.1)
+}
+
+fn on_strip(s: &Strip, uv: Vec2) -> Option<Vec2> {
+    let (first, last) = (&s.rows[0], &s.rows[s.rows.len() - 1]);
+    let along = first.along + (uv.y - first.v) / (last.v - first.v) * (last.along - first.along);
+    if !(-0.02..=1.02).contains(&along) {
+        return None;
+    }
+    let k = s.rows.partition_point(|r| r.v < uv.y).clamp(1, s.rows.len() - 1);
+    let (a, b) = (&s.rows[k - 1], &s.rows[k]);
+    let along = a.along + (uv.y - a.v) / (b.v - a.v) * (b.along - a.along);
+    let u = s.at(along).u;
+    let (lo, hi) = (u[0].min(u[2]), u[0].max(u[2]));
+    if uv.x < lo - 0.004 || uv.x > hi + 0.004 {
+        return None;
+    }
+    // Only margins and midribs carry points.
+    let side = (0..3).min_by(|&i, &j| (u[i] - uv.x).abs().total_cmp(&(u[j] - uv.x).abs()))?;
+    let side = if hi - lo < 1e-4 { 1 } else { side };
+    Some(Vec2::new(side as f32 * 0.5, (along * 4096.0).round() / 4096.0))
 }
 
 #[cfg(test)]
@@ -264,6 +418,23 @@ mod tests {
                 (b - a).cross(c - a).y > 0.0
             });
             assert!(up.count() * 10 > m.indices.len() / 3 * 7);
+        }
+    }
+
+    #[test]
+    fn leaflets_have_an_ear_on_one_side_and_are_found_again() {
+        let set = strips("fern_leaflets").unwrap();
+        assert!(set.iter().any(|s| s.under) && set.iter().any(|s| !s.under));
+        for s in set {
+            assert!(s.ear > 0.02 && s.half > 0.04, "ear {} half {}", s.ear, s.half);
+            for i in 1..20 {
+                let along = i as f32 / 20.0;
+                for side in [-1, 0, 1] {
+                    let p = on_leaf("fern_leaflets", s.at(along).uv(side)).unwrap();
+                    assert!((p.y - along).abs() < 0.002, "{along} {p}");
+                    assert_eq!(p.x, 0.5 + 0.5 * side as f32, "at {along}");
+                }
+            }
         }
     }
 

@@ -62,6 +62,7 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
     recipe.foliage.roughness.to_bits().hash(&mut h);
     recipe.bark.base_moss.to_bits().hash(&mut h);
     recipe.accent_roughness.to_bits().hash(&mut h);
+    recipe.accent_scan.hash(&mut h);
     h.finish()
 }
 
@@ -81,7 +82,8 @@ pub fn bake_textures(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32
         crate::surfaces::leaves(recipe, recipe.foliage.color_for_season(season), leaf_res)
             .unwrap_or_else(|| bake_leaf_set(recipe, season, s32.wrapping_add(555), leaf_res));
 
-    let (accent_albedo, accent_normal, accent_orm) = bake_accent_set(recipe.accent_roughness, s32.wrapping_add(901), res.min(512));
+    let (accent_albedo, accent_normal, accent_orm) =
+        crate::surfaces::accent(recipe, res.min(1024)).unwrap_or_else(|| bake_accent_set(recipe.accent_roughness, s32.wrapping_add(901), res.min(512)));
 
     let set = TextureSet {
         bark_albedo,

@@ -79,3 +79,7 @@ the same assets.
   picture, so `sample` first gives them coordinates of their own from the traced outline. Drawn leaves are measured as before.
   Oak before (drawn leaves) 99 of 100 inside; after (scanned leaves) 99 of 100. A first set of leaves with too few lobes was
   correctly refused (`too alike`, spread 0.12).
+- **Gate 5, scanned leaflets:** ferns get the same treatment as scanned leaves: a leaflet's own coordinates are worked out from
+  its place on the scanned strip before it is measured. Test: `leaflets_have_an_ear_on_one_side_and_are_found_again`.
+  Fern before (drawn) 98 of 100 inside; after (scanned) 98 of 100. A first version with ears of 4.9 to 6.3 mm (published 3 to 5)
+  was correctly refused, 7 of 100.

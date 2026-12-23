@@ -156,6 +156,9 @@ pub struct SpeciesRecipe {
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
     /// Roughness of flowers, fruit, spines and mushroom flesh.
+    /// Name of a built-in scan for the accent material, laid out for the plant that uses it.
+    #[serde(default)]
+    pub accent_scan: Option<String>,
     #[serde(default = "default_accent_roughness")]
     pub accent_roughness: f32,
     /// How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand.

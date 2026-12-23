@@ -16,8 +16,9 @@ trunk_radius = 0.25               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
 [bark]
+scan = "saguaro_skin"
 style = "succulent_skin"              # procedural bark micro-texture style
-base_color = [0.130, 0.170, 0.082]   # lower albedo linear RGB [0..1]
+base_color = [0.150, 0.168, 0.106]   # lower albedo linear RGB [0..1]
 crevice_color = [0.175, 0.138, 0.098] # fissure/crevice linear RGB [0..1]
 upper_color = [0.165, 0.235, 0.095]  # upper albedo linear RGB [0..1]
 roughness = 0.56                  # PBR roughness [0.2..1.0]

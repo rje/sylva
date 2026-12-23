@@ -25,6 +25,12 @@ struct Skin {
     cork_top: f32,
 }
 
+/// The scanned skin: strips one rib wide side by side, each from one amount of cork (0, 1, 2) at its foot to another.
+const STRIPS: [(u8, u8); 5] = [(0, 0), (1, 0), (1, 1), (2, 1), (2, 2)];
+/// Height of a strip, and how many cushions it shows.
+const TILE: f32 = 0.5;
+const CUSHIONS: f32 = 18.0;
+
 pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     let mut plant = Plant::new(recipe, seed, age);
     let mut rng = plant.lineage.rng(0xCAC7);
@@ -117,6 +123,9 @@ fn column(steps: usize, height: f32, dome: f32, shape: impl Fn(f32) -> (Vec3, f3
 }
 
 /// A pleated stem through `loops`. `neck` is how much of its length is the corky joint to the trunk.
+///
+/// Ribs multiply upward: here and there one splits in two along its crest. Each rib is a strip of its own, from valley to
+/// valley, so that the skin lies on it undistorted.
 #[allow(clippy::needless_range_loop)]
 fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &Skin, areoles: &mut Vec<Areole>, rng: &mut LineageRng) {
     let pts: Vec<Vec3> = loops.iter().map(|l| l.0).collect();
@@ -125,76 +134,181 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
     for w in pts.windows(2) {
         run.push(run[run.len() - 1] + w[0].distance(w[1]));
     }
-    let total = run[run.len() - 1];
-    // About a third of the ribs begin part of the way up, wedged between two others.
-    let starts: Vec<f32> = (0..ribs).map(|i| if i % 3 == 1 { total * rng.range(0.06, 0.42) } else { -9.0 }).collect();
-    let weight = |i: usize, k: usize| 0.11 + 0.89 * smooth((run[i] - starts[k]) / 0.55);
+    let (last, total) = (pts.len() - 1, run[run.len() - 1]);
+    // Every third pair of ribs is a single one lower down. Twins are (k, k + 1); the height is where they part.
+    let mut parts = vec![(0i32, -9.0f32); ribs];
+    for k in (0..ribs.saturating_sub(1)).step_by(3) {
+        let at = total * rng.range(0.06, 0.42);
+        (parts[k], parts[k + 1]) = ((1, at), (-1, at));
+    }
+    let apart = |i: usize, k: usize| if parts[k].0 == 0 { 1.0 } else { smooth((run[i] - parts[k].1) / 0.22) };
     let edges: Vec<Vec<f32>> = (0..pts.len())
         .map(|i| {
             let mut e = vec![0.0f32];
-            (0..ribs).for_each(|k| e.push(e[k] + weight(i, k)));
+            // Twins widen slowly, or their neighbours would be pushed aside with a kink.
+            let wide = |k: usize| if parts[k].0 == 0 { 1.0 } else { smooth((run[i] - parts[k].1 + 0.35) / 1.1) };
+            (0..ribs).for_each(|k| e.push(e[k] + 0.56 + 0.44 * wide(k)));
             let sum = e[ribs];
             e.iter().map(|x| x / sum * TAU).collect()
         })
         .collect();
     let wobble: Vec<f32> = (0..ribs).map(|_| rng.range(0.0, TAU)).collect();
-    let point = |i: usize, s: usize| {
-        let (k, q) = (s / ACROSS, (s % ACROSS) as f32 / ACROSS as f32);
+    // Where across a rib its crest lies: twins that have yet to part share one between them.
+    let ridge = |i: usize, k: usize| 0.5 + 0.36 * parts[k].0 as f32 * (1.0 - apart(i, k));
+    let place = |i: usize, k: usize, s: usize| {
+        let (c, half) = (ridge(i, k), ACROSS / 2);
+        if s <= half { c * s as f32 / half as f32 } else { c + (1.0 - c) * (s - half) as f32 / half as f32 }
+    };
+    let point = |i: usize, k: usize, s: usize| {
+        let (c, q) = (ridge(i, k), place(i, k, s));
         let a = edges[i][k] + (edges[i][k + 1] - edges[i][k]) * q;
         // Narrow rounded crest between clean V-shaped valleys. Ribs flatten out toward the joint and the tip.
-        let x = (2.0 * q - 1.0).abs();
+        let x = if q < c { (c - q) / c } else { (q - c) / (1.0 - c) };
         let crest = 1.0 - (x * x + 0.012).sqrt().min(1.0).powf(1.25);
-        // A rib that has yet to start is just the floor of the valley it will grow in.
-        let grown = smooth((weight(i, k) - 0.11) / 0.6);
-        let crest = crest * grown;
+        // Between twins there is no valley yet, only the round back of the rib they come from.
+        let shared = (parts[k].0 > 0 && q > c) || (parts[k].0 < 0 && q < c);
+        let crest = if shared { crest.max((1.0 - apart(i, k)) * (0.90 + 0.10 * (1.0 - (1.0 - x) * (1.0 - x)))) } else { crest };
         let flat = smooth(run[i] / (neck * 0.7).max(0.02)).max(if neck > 0.0 { 0.0 } else { 0.8 });
         let depth = 0.23 * flat * (0.45 + 0.55 * smooth((total - run[i]) / 0.25));
-        let r = loops[i].1 * (1.0 - depth * (1.0 - crest)) * (1.0 + 0.012 * (run[i] * 9.0 + wobble[k]).sin());
+        // Both sides of a valley must meet, so what sets one rib apart fades out toward its edges.
+        let own = 0.012 * (run[i] * 9.0 + wobble[k]).sin() * (PI * q).sin();
+        let r = loops[i].1 * (1.0 - depth * (1.0 - crest)) * (1.0 + own);
         let (_, x, y) = frames[i];
         pts[i] + (x * a.cos() + y * a.sin()) * r
     };
-    let color = |i: usize, s: usize| {
-        let (k, q) = (s / ACROSS, (s % ACROSS) as f32 / ACROSS as f32);
-        let crest = 1.0 - (2.0 * q - 1.0).abs();
+    let color = |i: usize, k: usize, s: usize| {
+        let crest = 1.0 - (2.0 * s as f32 / ACROSS as f32 - 1.0).abs();
         let y = pts[i].y;
         let patch = 0.5 + 0.28 * (y * 6.3 + wobble[k] * 2.0).sin() + 0.22 * (y * 17.0 + wobble[k] * 5.0).sin();
-        let mut c = skin.green * (0.72 + 0.34 * crest) * (0.94 + 0.12 * patch);
+        let mut c = skin.green * (0.84 + 0.20 * crest) * (0.92 + 0.16 * patch);
         // The newest growth is a fresher green.
-        c = c.lerp(skin.green * Vec3::new(1.15, 1.35, 1.0), smooth(1.0 - (total - run[i]) / 0.5) * 0.6);
-        // Cork climbs the ribs first.
-        let cork = smooth((skin.cork_top * (0.55 + 0.6 * crest * patch + 0.25 * patch) - y) / (skin.cork_top * 0.35));
-        c = c.lerp(skin.cork * (0.65 + 0.6 * patch), cork * 0.92);
+        c = c.lerp(skin.green * Vec3::new(0.92, 1.12, 0.80), smooth(1.0 - (total - run[i]) / 0.5) * 0.7);
         if neck > 0.0 {
             c = c.lerp(skin.cork * 0.34, 1.0 - smooth((run[i] - neck * 0.55) / (neck * 0.5)));
         }
         c
     };
-    let around = (ribs as f32 / 8.0).round().max(1.0);
-    let last = pts.len() - 1;
-    // The hidden end is a cone: a flat one would turn the normals along its rim away from the sides.
+
+    // Loops are evenly spaced below the dome; whole numbers of them make up a strip of skin.
+    let step = run[1].max(1e-4);
+    let per = (TILE / step).round().max(1.0) as usize;
+    // The skin's normals ignore where one rib ends and the next begins.
+    let around = ribs * ACROSS;
+    let mut bend = vec![Vec3::ZERO; pts.len() * around];
+    let at = |i: usize, k: usize, s: usize| i * around + (k * ACROSS + s) % around;
+    let grid: Vec<Vec3> = (0..pts.len()).flat_map(|i| (0..ribs).flat_map(move |k| (0..ACROSS).map(move |s| (i, k, s)))).map(|(i, k, s)| point(i, k, s)).collect();
     let ends = [pts[0] - frames[0].0 * (loops[0].1 * 0.4), pts[last] + frames[last].0 * (loops[last].1 * 0.25)];
-    let sides = ribs * ACROSS;
-    let uv = |i: usize, s: usize| Vec2::new(s as f32 / sides as f32 * around, run[i] / 0.55);
-    shell(m, pts.len(), sides, ends, 0, point, color, uv, |i| 0.04 * run[i] / total);
+    let outward = {
+        let (a, b, c) = (grid[at(1, 0, 4)], grid[at(1, 0, 5)], grid[at(2, 0, 4)]);
+        (b - a).cross(c - a).dot(a - pts[1]) > 0.0
+    };
+    for i in 0..last {
+        for k in 0..ribs {
+            for s in 0..ACROSS {
+                let q = [at(i, k, s), at(i, k, s + 1), at(i + 1, k, s + 1), at(i + 1, k, s)];
+                let n = (grid[q[2]] - grid[q[0]]).cross(grid[q[3]] - grid[q[1]]) * if outward { 1.0 } else { -1.0 };
+                q.iter().for_each(|&j| bend[j] += n);
+            }
+        }
+    }
+    // Twins wear one pattern, which they share out between them until they part.
+    let lead = |k: usize| if parts[k].0 < 0 { k - 1 } else { k };
+    let shift = |k: usize| lead(k) * 7 % per;
+    let (mut feet, mut tops) = (Vec::new(), Vec::new());
+    for k in 0..ribs {
+        let turned = parts[k].0 == 0 && rng.chance(0.5);
+        let lay = |m: &mut MeshData, i: usize, strip: usize| -> Vec<u32> {
+            let straight = i.min(last - 10);
+            let v = (straight + shift(k)) as f32 / per as f32 + (run[i] - run[straight]) / TILE;
+            let share = 0.5 + 0.5 * apart(i, k);
+            (0..=ACROSS)
+                .map(|s| {
+                    let q = place(i, k, s);
+                    let u = if parts[k].0 < 0 { 1.0 - (1.0 - q) * share } else { q * share };
+                    let u = if turned { 1.0 - u } else { u };
+                    m.positions.push(grid[at(i, k, s)]);
+                    m.normals.push(bend[at(i, k, s)].normalize_or(Vec3::Y));
+                    m.uvs.push(Vec2::new((strip as f32 + 0.012 + u * 0.976) / STRIPS.len() as f32, v));
+                    m.colors.push(color(i, k, s));
+                    m.wind_weights.push(0.04 * run[i] / total);
+                    m.mat_ids.push(0);
+                    m.positions.len() as u32 - 1
+                })
+                .collect()
+        };
+        // How much cork a height has, a little different from rib to rib.
+        let cork_at = |i: usize| {
+            let y = pts[i.min(last)].y + 0.22 * (wobble[lead(k)] * 3.0).sin() * skin.cork_top;
+            if y < skin.cork_top * 0.45 { 2 } else if y < skin.cork_top * 1.35 { 1 } else { 0u8 }
+        };
+        let pick = |cork: u8, i: usize| {
+            let goal = cork_at(i + per).clamp(cork.saturating_sub(1), cork);
+            (STRIPS.iter().position(|&s| s == (cork, goal)).unwrap_or(0), goal)
+        };
+        let (mut strip, mut cork) = pick(cork_at(0), 0);
+        let mut row = lay(m, 0, strip);
+        feet.push(row.clone());
+        for i in 1..=last {
+            let next = lay(m, i, strip);
+            for s in 0..ACROSS {
+                let (a, b, c, d) = (row[s], row[s + 1], next[s + 1], next[s]);
+                m.indices.extend(if outward { [a, b, c, a, c, d] } else { [a, c, b, a, d, c] });
+            }
+            row = next;
+            // Where the pattern starts over, a rib may pass to another strip.
+            if i + 10 <= last && (i + shift(k)) % per == 0 {
+                let (new, goal) = pick(cork, i);
+                cork = goal;
+                if new != strip {
+                    strip = new;
+                    row = lay(m, i, strip);
+                }
+            }
+        }
+        tops.push(row);
+    }
+    for (rows, e, up) in [(feet, 0, false), (tops, 1, true)] {
+        let tip = m.positions.len() as u32;
+        let axis = if up { frames[last].0 } else { -frames[0].0 };
+        m.positions.push(ends[e]);
+        m.normals.push(axis);
+        m.uvs.push(m.uvs[rows[0][ACROSS / 2] as usize]);
+        m.colors.push(m.colors[rows[0][ACROSS / 2] as usize]);
+        m.wind_weights.push(m.wind_weights[rows[0][0] as usize]);
+        m.mat_ids.push(0);
+        for row in &rows {
+            for s in 0..ACROSS {
+                let (a, b) = (row[s], row[s + 1]);
+                m.indices.extend(if outward == up { [a, b, tip] } else { [b, a, tip] });
+            }
+        }
+    }
 
     for k in 0..ribs {
-        let mut next = starts[k].max(neck) + 0.05 + rng.range(0.0, 0.03);
+        // Below the fork the first twin carries the cushions of both, on the back they share.
+        let from = if parts[k].0 < 0 { parts[k].1 + 0.05 } else { neck + 0.03 };
+        let shift = shift(k) as f32 / per as f32;
+        let mut n = ((from.max(neck + 0.03) / (step * per as f32) + shift) * CUSHIONS).ceil();
         for i in 0..last {
-            while next < run[i + 1] {
-                let f = (next - run[i]) / (run[i + 1] - run[i]);
-                let s = k * ACROSS + ACROSS / 2;
-                if weight(i, k) < 0.45 {
-                    next += 0.02;
+            loop {
+                let next = ((n + 0.5) / CUSHIONS - shift) * step * per as f32;
+                if next >= run[i + 1] {
+                    break;
+                }
+                n += 1.0;
+                if next < run[i] {
                     continue;
                 }
-                let at = point(i, s).lerp(point(i + 1, s), f);
+                let f = (next - run[i]) / (run[i + 1] - run[i]);
+                // From the shared back over to the twin's own crest, always on an edge of the mesh.
+                let over = if parts[k].0 > 0 { ((1.0 - apart(i, k)) * (ACROSS / 2) as f32).round() as usize } else { 0 };
+                let crest = |i: usize| grid[at(i, k, ACROSS / 2 + over)];
+                let at = crest(i).lerp(crest(i + 1), f);
                 let core = pts[i].lerp(pts[i + 1], f);
-                let up = (point(i + 1, s) - point(i, s)).normalize_or(Vec3::Y);
+                let up = (crest(i + 1) - crest(i)).normalize_or(Vec3::Y);
                 let out = (at - core).normalize_or(Vec3::X);
                 let out = (out - up * out.dot(up)).normalize_or(Vec3::X);
                 areoles.push(Areole { at, out, up, to_tip: total - next, rib: k });
-                // Closer together where the stem is still growing.
-                next += (0.019 + 0.013 * smooth((total - next) / 0.8)) * rng.range(0.9, 1.1);
             }
         }
     }
@@ -233,7 +347,7 @@ fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32,
 /// `long` and `many` scale the spines' length and number.
 fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) -> MeshData {
     let mut m = MeshData::default();
-    let wool = [Vec3::new(0.50, 0.42, 0.28), Vec3::new(0.36, 0.33, 0.27), Vec3::new(0.15, 0.13, 0.11)][kind] * rng.range(0.9, 1.1);
+    let wool = [Vec3::new(0.34, 0.28, 0.20), Vec3::new(0.105, 0.095, 0.085), Vec3::new(0.050, 0.045, 0.042)][kind] * rng.range(0.9, 1.1);
     // The foot of the cushion is the part's origin.
     let r = [0.0078, 0.0070, 0.0058][kind];
     let tall = [0.0052, 0.0044, 0.0036][kind];

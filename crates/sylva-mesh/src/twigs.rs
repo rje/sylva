@@ -198,7 +198,8 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
     let spin = t.rng.next_f32();
     // In the shade inside the crown a needle is a sliver; out in the light it has its true shape.
     let whole = t.lush > 0.92 && !t.draft;
-    let n = if whole { n * 5 / 4 } else { n };
+    // Slivers in the shade are widened a little to stand for their neighbours.
+    let n = if whole { n } else { n * 3 / 5 };
     for i in 0..n {
         let u = bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / n as f32;
         let (at, tan) = (sample_poly(pts, u), tangent(pts, u));
@@ -212,10 +213,10 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
             // The new year's growth.
             c = c.lerp(f.color_for_season(Season::Spring) * 1.7, 0.8);
         }
-        let d = (tan * (0.55 + 0.9 * end + 0.35 * a.sin().max(0.0)) + ring * 0.85 + up * 0.12 + t.rng.unit_vec3() * 0.14).normalize_or(tan);
+        let d = (tan * (0.85 + 0.9 * end + 0.25 * a.sin().max(0.0)) + ring * 0.80 + up * 0.12 + t.rng.unit_vec3() * 0.14).normalize_or(tan);
         let l = f.leaf_length * t.rng.range(0.78, 1.15) * (1.0 - 0.25 * end);
         let side = d.cross(ring).normalize_or(flat);
-        needle(&mut t.out.foliage, at, d * l, side * (f.leaf_width * 0.5), up, c, 0.55 + 0.45 * u, whole);
+        needle(&mut t.out.foliage, at, d * l, side * (f.leaf_width * if whole { 0.5 } else { 0.62 }), up, c, 0.55 + 0.45 * u, whole);
     }
 }
 
@@ -238,13 +239,14 @@ fn needle(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wi
         m.mat_ids.push(1);
     };
     if whole {
-        // Two long triangles whose shoulders lie at opposite ends: an even width in between, for two triangles.
+        // Even in width almost to the blunt, pale tip.
         let lean = side.normalize_or(up) * 0.7;
-        push(at, n, Vec2::new(0.5, 0.0), 0.72);
-        push(at + d * 0.16 + side * 1.5 - n * (side.length() * 0.6), n + lean, Vec2::new(0.8, 0.16), 0.95);
-        push(at + d, n, Vec2::new(0.5, 1.0), 1.10);
-        push(at + d * 0.88 - side * 1.5 - n * (side.length() * 0.6), n - lean, Vec2::new(0.2, 0.88), 1.02);
-        m.indices.extend([b, b + 1, b + 2, b, b + 2, b + 3]);
+        for (e, normal) in [(-1.0, n - lean), (1.0, n + lean)] {
+            push(at + side * (e * 0.7), normal, Vec2::new(0.5 + 0.15 * e, 0.0), 0.70);
+            push(at + d * 0.84 + side * e, normal, Vec2::new(0.5 + 0.3 * e, 0.84), 1.0);
+        }
+        push(at + d, n, Vec2::new(0.5, 1.0), 1.45);
+        m.indices.extend([b, b + 2, b + 3, b, b + 3, b + 1, b + 1, b + 3, b + 4]);
     } else {
         push(at - side, n, Vec2::new(0.32, 0.0), 0.78);
         push(at + side, n, Vec2::new(0.68, 0.0), 0.78);

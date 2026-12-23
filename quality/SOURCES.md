@@ -11,8 +11,12 @@ so exports carry no conditions. Growth, shape and placement stay generated; only
 |---|---|---|---|
 | `oak_bark` | [ambientCG Bark001](https://ambientcg.com/a/Bark001) | CC0 | strips joined into a tile of one square metre, broad shading evened out |
 | `oak_leaves` | [*Quercus robur*, sheet QFA0654641](https://www.gbif.org/occurrence/6391696407), Herbier Louis-Marie, Université Laval | CC0, stated for the record and for the image | six leaves cut out, outlines traced to meshes, colour kept only relative to each leaf's average, relief taken from the veins. File hash (SHA-256) starts f8aed543c53e94df |
+| `fern_leaflets` | *Polystichum munitum*, sheets [KHD00053351](https://www.gbif.org/occurrence/2242414166) and [KHD00053350](https://www.gbif.org/occurrence/2242415234), Kathryn Kalmbach Herbarium, Denver Botanic Gardens | CC0, stated for the record and for the image | seven leaflets from above and three from below, straightened along the midrib. File hashes start 79134f4be3adc4fdeb7d and 10c634689c3a0f97b788 |
+| `spruce_bark` | [ambientCG Bark014](https://ambientcg.com/a/Bark014) | CC0 | as `oak_bark` |
+| `saguaro_skin` | five photos of *Carnegiea gigantea* on iNaturalist: [146660547](https://www.inaturalist.org/observations/146660547) (Theo Summer), [337752445](https://www.inaturalist.org/observations/337752445) (Tia Tyler), [29919023](https://www.inaturalist.org/observations/29919023) (Alan Weakley, two photos), [18559086](https://www.inaturalist.org/observations/18559086) (Rosie Bell) | CC0, stated for each photo | green skin straightened between crest and valley, shading removed; patches of cork, ringed spots and old spine cushions cut out and laid over it, where noise says cork would grow. File hashes start 8feb05fe788c3d8a, 6a6e20bbdd6fbf7c, 28617ddeb5e9eb28, 6b05d4eded388f30, aa7d06270375f31e |
+| `fly_agaric` | three photos of *Amanita muscaria* on iNaturalist: [344236635](https://www.inaturalist.org/observations/344236635) (Paula Zermoglio, two photos), [341629140](https://www.inaturalist.org/observations/341629140) (Damien Wallace) | CC0, stated for each photo | cap skin with the veil's remains covered over, stem straightened, four warts cut out. File hashes start b33c684e23452243, 53b589311c24a950, 62bfd8afeac5ec60 |
 
-The leaf sheet was downloaded from the herbarium's own server. Collections that refuse automated downloads, or that state no
+The leaf sheets were downloaded from the herbaria's own servers, the photos from iNaturalist's open data. Collections that refuse automated downloads, or that state no
 license for the image itself, are not used.
 
 ## For comparison only

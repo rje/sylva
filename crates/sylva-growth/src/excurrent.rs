@@ -60,7 +60,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let mut luck = 0.0f32;
     for tier in 0..tiers {
         // Years get shorter toward the top of an old tree, and no two are alike.
-        let k = (tier as f32 + rng.range(-0.18, 0.18)).max(0.0) / tiers as f32;
+        let k = (tier as f32 + rng.range(-0.38, 0.38)).max(0.0) / tiers as f32;
         let t = base_t + (0.992 - base_t) * k.powf(0.94);
         let in_tier = (c.branches_per_whorl as f32 + rng.range(-1.2, 1.2)).round().max(2.0) as u32;
         // A few weaker boughs stand between the rings.
@@ -74,13 +74,13 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
                 continue;
             }
             let weak = b >= in_tier;
-            let at = if weak { t + (0.992 - base_t) / tiers as f32 * r.range(0.25, 0.8) } else { t + r.range(-0.0015, 0.0015) }.min(0.985);
+            let at = if weak { t + (0.992 - base_t) / tiers as f32 * r.range(0.25, 0.8) } else { t + r.range(-0.22, 0.22) * (0.992 - base_t) / tiers as f32 }.min(0.985);
             let az = turn + if weak { r.range(0.0, TAU) } else { b as f32 / in_tier as f32 * TAU + r.range(-0.25, 0.25) };
             let up = (at - base_t) / (1.0 - base_t);
             // A cone with slightly hollow sides, full almost to the ground.
-            let reach = spread * (1.0 - up).powf(c.crown_shape) * (0.86 + 0.14 * (up * 8.0).min(1.0)) * (1.0 + luck) * (1.0 + lopsided * (az - sunny).cos()) + 0.012 * height;
+            let reach = spread * (1.0 - up).powf(c.crown_shape) * (0.86 + 0.14 * (up * 8.0).min(1.0)) * (1.0 + luck) * (1.0 + lopsided * (az - sunny).cos()) + 0.012 * height * (1.0 - 0.75 * up.powi(6));
             // A bough that sags or rises has to be longer to reach as far.
-            let len = reach * 1.12 * r.range(0.88 - 0.35 * (1.0 - mature), 1.06) * if weak { r.range(0.45, 0.75) } else { 1.0 };
+            let len = reach * 1.12 * r.range(0.74 - 0.21 * (1.0 - mature), 1.06) * if weak { r.range(0.45, 0.75) } else { 1.0 };
             bough(&mut graph, recipe, &c, &kinds, trunk, lin, &mut r, Bough { at, az, up, len, weak, mature, share });
         }
     }

@@ -200,3 +200,20 @@ so bark and leaves come from public-domain scans instead; growth and shape stay 
 - Unreal: Nanite drops anything thinner than a pixel by default, which left the spruce bare. The importer now turns on voxels
   where the project allows "Nanite Foliage", and otherwise widens the triangles that remain. All six exemplars are drawn by 5.7.
 - Worse: the program grows by 9 MB of pictures. Every oak has the same six leaf shapes, turned over, resized and bent.
+
+**Four more exemplars from scans: fern, spruce, saguaro, fly agaric.** Public-domain sources only, listed in `quality/SOURCES.md`.
+- Fern: ten real leaflets with their ears and teeth, darker greens, uneven fronds, spores on the scanned underside. Gate 4
+  clean, gate 5 98 of 100, gate 6 at a glance no failing views.
+- Spruce: scanned bark; needles of even width with a blunt pale tip, 1500 to the metre (counted on the reference photo, was
+  585); uneven rings; the crown ends in a point. Gate 4 clean, gate 5 100 of 100.
+- Saguaro: ribs now fork at the crest, as on real plants; before, new ribs wedged up out of the valleys, which made the slit
+  that failed gate 9. Each rib is its own strip, so the skin is no longer stretched. Skin, cork, spots and spine cushions come
+  from photos. Gate 4 clean, gate 5 98 of 100.
+- Fly agaric: skin, stem and warts from photos; warts are angular scraps; the underside no longer shows through the rim of
+  a young cap. Gate 4 clean, gate 5 99 of 100, gate 6 at a glance fails only on the impostor row.
+- **Correction:** commit c027171 was recorded as passing all tests. It did not: `normals_follow_the_simpler_surface` failed.
+  The fault was real. Thin triangles left by simplification stand on edge and were lit by their own meaningless direction;
+  now they are lit like their neighbours. The test is unchanged.
+- Tests are built optimised: the gate tests take 65 seconds instead of 540.
+- Worse: spruce draws 99M triangles if every part were drawn in full (was 77M). Saguaro at a glance fails gate 6 on 7, 9, 17 and
+  16 of 30 views (LOD0 to LOD3; was 4, 7, 18, 20), spruce on 0, 2, 0 and 6 (was 2, 4, 0, 4). Step 3 deals with both.

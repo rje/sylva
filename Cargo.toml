@@ -48,5 +48,9 @@ opt-level = 3
 lto = "thin"
 codegen-units = 1
 
+# Tests grow whole plants; unoptimised they take ten minutes.
+[profile.test]
+opt-level = 2
+
 [profile.dev.package."*"]
 opt-level = 2

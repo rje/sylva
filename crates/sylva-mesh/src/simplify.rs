@@ -490,7 +490,12 @@ fn settle_normals(m: &mut MeshData, points: &[u32]) {
         if m.mat_ids[v] == 1 {
             continue;
         }
-        let own = faces[k / 3].normalize_or_zero();
+        let corners = [0, 1, 2].map(|i| m.positions[m.indices[k / 3 * 3 + i] as usize]);
+        let longest = (0..3).map(|i| corners[i].distance_squared(corners[(i + 1) % 3])).fold(0.0, f32::max);
+        // Three points along one smooth curve make a thin triangle that may stand on edge, so its own direction means
+        // nothing: it is lit like the faces around it. A curve turning 30 degrees gives a height of tan(15°) / 2.
+        let sliver = faces[k / 3].length() < 0.134 * longest;
+        let own = if sliver { around[p as usize].iter().map(|&f| faces[f as usize]).sum::<Vec3>() } else { faces[k / 3] }.normalize_or_zero();
         // Faces that meet at more than 60 degrees form an edge and are lit apart.
         let smooth = around[p as usize].iter().map(|&f| faces[f as usize]).filter(|f| f.normalize_or_zero().dot(own) > 0.5).sum::<Vec3>().normalize_or(own);
         let authored = m.normals[v];

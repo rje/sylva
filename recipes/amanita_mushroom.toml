@@ -8,6 +8,7 @@ solver = "fungi"
 variant = "amanita"
 default_seed = 9111
 accent_roughness = 0.58
+accent_scan = "fly_agaric"
 accent_color = [0.48, 0.02, 0.015] # deep crimson-scarlet cap linear RGB [0..1]
 
 [growth]

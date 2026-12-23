@@ -1,11 +1,24 @@
 //! Gilled mushrooms with a ring and a warty veil, in every stage from button to upturned old cap.
 
-use crate::parts::{Plant, flake, shell, strip};
+use crate::parts::{Plant, shell, smooth_normals, strip};
 use glam::{Quat, Vec2, Vec3};
 use std::f32::consts::TAU;
 use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, SpeciesRecipe};
 
 const SIDES: usize = 56;
+
+/// The scanned picture: the skin of the cap in true colour, the stem beside it with its foot at the top, warts below.
+/// Everything but the cap is relative, so its colour comes from here.
+const SKIN: Vec3 = Vec3::new(0.539, 0.048, 0.089);
+const REF: f32 = sylva_core::ACCENT_REF;
+/// Half the width of the cap's square, and its middle.
+const CAP: (f32, Vec2) = (0.3075, Vec2::new(0.3125, 0.6875));
+
+/// A place on the stem's picture: `a` in turns around it, `t` from the ground to the cap.
+fn on_stem(a: f32, t: f32) -> Vec2 {
+    let across = 1.0 - (2.0 * a.rem_euclid(1.0) - 1.0).abs();
+    Vec2::new(0.630 + 0.180 * across, 0.995 - 0.610 * t.clamp(0.0, 1.0))
+}
 
 pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     let mut plant = Plant::new(recipe, seed, age);
@@ -83,14 +96,14 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
         2,
         |i, s| {
             let (t, a) = (ring_t(i), s as f32 * TAU / sides as f32);
-            axis(t) + Vec3::new(a.cos(), 0.0, a.sin()) * (stem_r(t) * (1.0 + 0.022 * fibre(s, t)))
+            axis(t) + Vec3::new(a.cos(), 0.0, a.sin()) * (stem_r(t) * (1.0 + 0.010 * fibre(s, t)))
         },
         |i, s| {
             let t = ring_t(i);
             let dirt = (1.0 - smooth(t * height / (0.020 * size))) * (0.65 + 0.35 * fibre(s, t));
             (flesh * (0.88 + 0.08 * fibre(s, t))).lerp(soil, dirt.clamp(0.0, 0.92))
         },
-        |i, s| Vec2::new(s as f32 / sides as f32 * 2.0, ring_t(i) * height / 0.06),
+        |i, s| on_stem(s as f32 / sides as f32, ring_t(i)),
         |i| ring_t(i) * 0.05,
     );
 
@@ -109,12 +122,17 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
     let widest = top.iter().map(|p| p.x).fold(0.0, f32::max);
     top.iter_mut().for_each(|p| *p *= cap_r / widest);
     let rim = top[n];
-    let thick = |r: f32| cap_r * (0.018 + 0.15 * (1.0 - r / cap_r).max(0.0).powf(0.7));
+    let thick = |r: f32| cap_r * (0.034 + 0.15 * (1.0 - r / cap_r).max(0.0).powf(0.7));
     // The underside runs back to the stem a flesh's thickness below the skin.
-    let below: Vec<Vec2> = (0..=n).rev().map(|i| top[i] - Vec2::Y * thick(top[i].x)).collect();
+    // Measured at right angles to it, for the rim of a young cap hangs straight down.
+    let along = |i: usize| (top[(i + 1).min(n)] - top[i.saturating_sub(1)]).normalize_or(Vec2::X);
+    let below: Vec<Vec2> = (0..=n).rev().map(|i| top[i] - along(i).perp() * thick(top[i].x)).collect();
     let under: Vec<Vec2> = below.iter().copied().filter(|p| p.x > foot_r * 0.4).collect();
     let mut line: Vec<Vec2> = top[1..].to_vec();
-    line.push(rim + Vec2::new(cap_r * 0.004, -thick(rim.x) * 0.5));
+    // A rounded rim: the skin folds a little way under.
+    let (d, t) = (along(n), thick(rim.x));
+    line.push(rim + d * (t * 0.24) - d.perp() * (t * 0.38));
+    line.push(rim + d * (t * 0.05) - d.perp() * (t * 0.85));
     line.extend(&under);
     let seat = axis(1.0) + Vec3::Y * (thick(0.0) * 0.75);
     let lobes = (rng.range(0.0, TAU), rng.range(0.012, 0.045) * smooth(g * 1.4));
@@ -124,13 +142,17 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
         seat + tilt * Vec3::new(a.cos() * p.x * wave, p.y + lift, a.sin() * p.x * wave)
     };
     let fade = smooth((g - 0.78) / 0.22);
+    // What turns the scan's red into this mushroom's.
+    let tone = |c: Vec3| (c / SKIN * REF).min(Vec3::splat(REF * 2.2));
     let ripe = red.lerp(Vec3::new(0.56, 0.20, 0.055), fade * 0.7);
     let blotch = rng.range(0.0, TAU);
+    let spun = rng.range(0.0, TAU);
+    let first = m.positions.len();
     let skin = |p: Vec2, a: f32| {
         let t = p.x / cap_r;
         let mottle = 0.5 + 0.25 * (a * 3.0 + t * 5.0 + blotch).sin() + 0.25 * (a * 7.0 - t * 11.0).sin();
         let rim = ripe.lerp(Vec3::new(0.62, 0.17, 0.025), 0.55);
-        (ripe * (0.82 + 0.3 * mottle)).lerp(rim, t.powi(5) * 0.85)
+        tone((ripe * (0.82 + 0.3 * mottle)).lerp(rim, t.powi(5) * 0.6))
     };
     shell(
         &mut m,
@@ -145,13 +167,18 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
             place(line[i] + Vec2::Y * groove, a)
         },
         |i, s| match i {
-            _ if i < n => skin(line[i], s as f32 * TAU / sides as f32),
-            _ if i == n => Vec3::new(0.66, 0.36, 0.09),
+            _ if i <= n + 1 => skin(line[i], s as f32 * TAU / sides as f32),
             _ => flesh * Vec3::new(0.92, 0.86, 0.72),
         },
-        |i, s| Vec2::new(s as f32 / sides as f32 * 4.0, i as f32 / n as f32 * cap_r / 0.06),
+        |i, s| {
+            let a = s as f32 * TAU / sides as f32 + spun;
+            if i <= n + 1 { CAP.1 + Vec2::from_angle(a) * (CAP.0 * (line[i].x / cap_r).min(1.0)) } else { on_stem(a / TAU, 0.75) }
+        },
         |_| 0.05,
     );
+
+    // The top is one point, right in the middle of the picture.
+    m.uvs[first + line.len() * (sides + 1)] = CAP.1;
 
     // Gills: deep crowded blades that stop short of the stem, with short ones between them at the rim.
     if g > 0.22 {
@@ -176,12 +203,14 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
                 let (p, q) = (under[j], under[j + 1]);
                 let f = if (p.x - q.x).abs() > 1e-6 { ((p.x - r) / (p.x - q.x)).clamp(0.0, 1.0) } else { 0.0 };
                 let at = p.lerp(q, f);
-                let d = deep * (0.10 + 0.90 * (1.0 - (2.0 * t - 0.9).abs().powf(2.6)).max(0.0));
+                let d = deep * (0.10 + 0.90 * (1.0 - (2.0 * t - 0.9).abs().powf(2.6)).max(0.0) * smooth((1.02 - t) / 0.42));
                 hi.push(place(at + Vec2::Y * 0.0006, a));
                 lo.push(place(at - Vec2::Y * d, a));
             }
             let c = flesh * Vec3::new(0.98, 0.93, 0.80) * rng.range(0.92, 1.05);
+            let from = m.positions.len();
             strip(&mut m, &hi, &lo, 2, |_, low| if low { c * 1.04 } else { c * 0.55 });
+            m.uvs[from..].iter_mut().for_each(|uv| *uv = on_stem(k as f32 * 0.37 + uv.x * 0.05, 0.55 + 0.4 * uv.y));
         }
     }
 
@@ -208,7 +237,7 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
             let v = 1.0 - (i as f32 - rows as f32 + 0.5).abs() / rows as f32;
             flesh.lerp(Vec3::new(0.66, 0.50, 0.20), v.powi(6) * 0.8) * (0.96 - 0.12 * v)
         };
-        shell(&mut m, 2 * rows, sides, [at + Vec3::Y * (foot_r * 0.05), at - Vec3::Y * (foot_r * 0.05)], 2, skirt, shade, |i, s| Vec2::new(s as f32 / sides as f32 * 2.0, i as f32 * 0.05), |_| 0.05);
+        shell(&mut m, 2 * rows, sides, [at + Vec3::Y * (foot_r * 0.05), at - Vec3::Y * (foot_r * 0.05)], 2, skirt, shade, |i, s| on_stem(s as f32 / sides as f32, 0.5 + 0.03 * i as f32), |_| 0.05);
     }
 
     // Veil remains: broken rings of scales on the bulb, and warts on the cap that thin out with age.
@@ -227,7 +256,7 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
             let a = (k as f32 + rng.range(-0.3, 0.3)) * TAU / around as f32;
             let out = Vec3::new(a.cos(), 0.35, a.sin()).normalize();
             let at = axis(t + rng.range(-0.012, 0.012)) + Vec3::new(a.cos(), 0.0, a.sin()) * (stem_r(t) * 0.97);
-            flake(&mut m, at, out, bulb * rng.range(0.09, 0.21), bulb * rng.range(0.07, 0.13), cream * rng.range(0.85, 1.05), rng);
+            wart(&mut m, at, out, bulb * rng.range(0.10, 0.24), bulb * rng.range(0.07, 0.13), 0.3, cream * rng.range(0.85, 1.05), rng);
         }
     }
     let warts = if draft { 40 } else { (190.0 - 95.0 * smooth((g - 0.7) / 0.3)) as usize };
@@ -247,7 +276,59 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
         let w = cap_r * (0.105 - 0.052 * grown) * (1.12 - 0.50 * t * grown) * rng.range(0.55, 1.25);
         // Thin at the rim, where the flesh below is thin too and a deep foot would come out underneath.
         let tall = (w * rng.range(0.32, 0.62) * (1.0 - 0.25 * grown)).min(thick(p.x) * 2.2);
-        flake(&mut m, at, out, w, tall, cream * rng.range(0.88, 1.06), rng);
+        wart(&mut m, at, out, w, tall, 1.0 - grown, cream * rng.range(0.88, 1.06), rng);
     }
     (m, cap_r)
+}
+
+/// A scrap of the torn veil: an angular plate with a ragged edge and steep sides. While the cap is young (`peak` = 1) it
+/// rises to a point; later it is flat or curls up at the edge.
+#[allow(clippy::too_many_arguments)]
+fn wart(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, peak: f32, color: Vec3, rng: &mut LineageRng) {
+    let x = Quat::from_axis_angle(out, rng.range(0.0, TAU)) * out.any_orthonormal_vector();
+    let z = out.cross(x);
+    let n = rng.range_u32(6, 9) as usize;
+    let squash = rng.range(0.55, 0.95);
+    let rim: Vec<(Vec2, f32)> = (0..n)
+        .map(|k| {
+            let a = (k as f32 + rng.range(-0.28, 0.28)) * TAU / n as f32;
+            (Vec2::new(a.cos(), a.sin() * squash) * rng.range(0.72, 1.22), rng.range(0.45, 1.05))
+        })
+        .collect();
+    let mid = Vec2::new(rng.range(-0.2, 0.2), rng.range(-0.2, 0.2));
+    let (cell, turn) = (rng.range_u32(0, 3) as f32, Vec2::from_angle(rng.range(0.0, TAU)));
+    let world = |p: Vec2, h: f32| at + (x * p.x + z * p.y) * r + out * (tall * h);
+    let uv = |p: Vec2| Vec2::new((cell + 0.5) * 0.25, 0.1875) + p.rotate(turn) * Vec2::new(0.066, 0.100);
+    let push = |m: &mut MeshData, p: Vec2, h: f32, spread: f32, shade: f32| {
+        m.positions.push(world(p, h));
+        m.normals.push(Vec3::ZERO);
+        m.uvs.push(uv(p * spread));
+        m.colors.push(color * shade);
+        m.wind_weights.push(0.05);
+        m.mat_ids.push(2);
+    };
+    // The top, from the edge over an inner ring to the middle.
+    let (v0, i0) = (m.positions.len(), m.indices.len());
+    rim.iter().for_each(|&(p, h)| push(m, p, h * (1.0 - 0.35 * peak), 1.0, 0.92));
+    for &(p, h) in &rim {
+        let h = 0.35 * h + 0.35 + 0.35 * peak + rng.range(-0.18, 0.18);
+        push(m, p.lerp(mid, rng.range(0.40, 0.62)), h, 1.0, 1.0);
+    }
+    push(m, mid, 0.65 + 0.75 * peak + rng.range(-0.15, 0.15), 1.0, 1.06);
+    let n32 = n as u32;
+    let at = |ring: u32, k: u32| v0 as u32 + ring * n32 + k % n32;
+    for k in 0..n32 {
+        m.indices.extend([at(0, k), at(0, k + 1), at(1, k + 1), at(0, k), at(1, k + 1), at(1, k), at(1, k), at(1, k + 1), at(2, 0)]);
+    }
+    smooth_normals(m, v0, i0);
+    // Steep sides, with an edge of their own so that they are lit apart from the top, and a foot sunk into the skin.
+    let (v1, i1) = (m.positions.len(), m.indices.len());
+    rim.iter().for_each(|&(p, h)| push(m, p, h * (1.0 - 0.35 * peak), 1.0, 0.80));
+    rim.iter().for_each(|&(p, _)| push(m, p * 0.86, -0.3, 0.8, 0.58));
+    push(m, Vec2::ZERO, -0.42, 1.0, 0.5);
+    let at = |ring: u32, k: u32| v1 as u32 + ring * n32 + k % n32;
+    for k in 0..n32 {
+        m.indices.extend([at(1, k), at(1, k + 1), at(0, k + 1), at(1, k), at(0, k + 1), at(0, k), at(1, k + 1), at(1, k), at(2, 0)]);
+    }
+    smooth_normals(m, v1, i1);
 }
