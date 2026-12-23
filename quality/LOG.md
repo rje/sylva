@@ -222,3 +222,5 @@ so bark and leaves come from public-domain scans instead; growth and shape stay 
 - Grass: ribbed blades from a scan; joints are green and only a little swollen, not red-brown beads; stems change direction at
   each joint. Gate 4 clean, gate 5 100 of 100.
 - Oak: low limbs spring back up instead of running on dead level; acorn cups have scales. Gate 4 clean, gate 5 98 of 100.
+- Fly agaric: Unreal's picture showed gills hanging under the cap like icicles, because each short gill had its own bulge at the
+  rim. All gill edges now lie on one surface that meets the rim. Gate 4 clean, gate 5 99 of 100.

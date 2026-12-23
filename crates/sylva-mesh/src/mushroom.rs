@@ -190,7 +190,7 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
             let from = match k % 4 {
                 0 => inner,
                 2 => inner + (cap_r - inner) * rng.range(0.02, 0.25),
-                _ => inner + (cap_r - inner) * rng.range(0.45, 0.80),
+                _ => inner + (cap_r - inner) * rng.range(0.35, 0.68),
             };
             let steps = if draft { 3 } else { 6 };
             let (mut hi, mut lo) = (Vec::new(), Vec::new());
@@ -203,7 +203,9 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
                 let (p, q) = (under[j], under[j + 1]);
                 let f = if (p.x - q.x).abs() > 1e-6 { ((p.x - r) / (p.x - q.x)).clamp(0.0, 1.0) } else { 0.0 };
                 let at = p.lerp(q, f);
-                let d = deep * (0.10 + 0.90 * (1.0 - (2.0 * t - 0.9).abs().powf(2.6)).max(0.0) * smooth((1.02 - t) / 0.42));
+                // The edges of all gills lie on one surface, which meets the cap at its rim; short ones rise to it at once.
+                let x = (r - inner) / (rim.x * 0.985 - inner);
+                let d = deep * (0.04 + 0.96 * smooth(x / 0.22 + 0.25) * smooth((1.0 - x) / 0.55)) * (0.15 + 0.85 * smooth(t / 0.17));
                 hi.push(place(at + Vec2::Y * 0.0006, a));
                 lo.push(place(at - Vec2::Y * d, a));
             }
