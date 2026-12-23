@@ -674,7 +674,7 @@ fn build_manifest_json(
         "lod_max_screen_height_fraction": lod_screen,
         "uv_convention": "v_up (OpenUSD st: v = 0 is the bottom image row)",
         "lod_foliage_mode": if uses_alpha_cards { "alpha_cards" } else { "opaque_decimated_3d" },
-        "lod_alpha_threshold": if uses_alpha_cards { 0.45 } else { 0.0 },
+        "lod_alpha_threshold": if uses_alpha_cards { sylva_core::ALPHA_CUTOFF } else { 0.0 },
         "has_accent": has_accent,
         "deciduous": recipe.foliage.deciduous,
         "seasons": ["spring", "summer", "autumn", "winter"],
@@ -1867,7 +1867,7 @@ fn write_mtl_impostor_layer(
             add_attr(&mut data, &cs, "inputs:roughness", "float", Value::Float(card_rough), false, &mut csp)?;
         }
         add_attr(&mut data, &cs, "inputs:metallic", "float", Value::Float(0.0), false, &mut csp)?;
-        add_attr(&mut data, &cs, "inputs:opacityThreshold", "float", Value::Float(0.45), false, &mut csp)?;
+        add_attr(&mut data, &cs, "inputs:opacityThreshold", "float", Value::Float(sylva_core::ALPHA_CUTOFF), false, &mut csp)?;
         add_port(&mut data, &cs, "inputs:diffuseColor", "color3f", &mut csp)?;
         connect_attr(&mut data, &cs, "inputs:diffuseColor", &format!("{ctp}.outputs:rgb"));
         add_port(&mut data, &cs, "inputs:normal", "normal3f", &mut csp)?;
@@ -1938,7 +1938,7 @@ fn write_mtl_impostor_layer(
         add_attr(&mut data, &c_cut, "info:id", "token", Value::Token("ND_ifgreater_float".into()), true, &mut p)?;
         add_port(&mut data, &c_cut, "inputs:value1", "float", &mut p)?;
         connect_attr(&mut data, &c_cut, "inputs:value1", &format!("{c_sep}.outputs:outa"));
-        add_attr(&mut data, &c_cut, "inputs:value2", "float", Value::Float(0.45), false, &mut p)?;
+        add_attr(&mut data, &c_cut, "inputs:value2", "float", Value::Float(sylva_core::ALPHA_CUTOFF), false, &mut p)?;
         add_attr(&mut data, &c_cut, "inputs:in1", "float", Value::Float(1.0), false, &mut p)?;
         add_attr(&mut data, &c_cut, "inputs:in2", "float", Value::Float(0.0), false, &mut p)?;
         add_port(&mut data, &c_cut, "outputs:out", "float", &mut p)?;
@@ -3438,7 +3438,7 @@ mod tests {
                 bounds_min_y_m: 0.0,
                 half_extent_m: 1.0,
                 cell_pad_fraction: 0.05,
-                alpha_cutoff: 0.45,
+                alpha_cutoff: sylva_core::ALPHA_CUTOFF,
                 depth_shadow: 0.0,
                 depth_shadow_winter: 0.0,
                 crown: Default::default(),

@@ -284,3 +284,12 @@ its bulb. Stems are a little stouter and caps wider within the published ranges.
 wore cork to nearly 3 m, and had dark pads and spines too thin to cover it. Now greener, cork to 1.4 m at most and higher on one side, valleys darker, pale woolly
 pads, spines about a third stouter. Gate 4 clean, gate 5 98 of 100. The pointed corner reviewers saw on an oak limb was a branch foot, gone since d174137.
 - Worse: detail levels at a glance 4 7 12 17 14 -> 6 7 16 18 13 of 30.
+
+**Coverage of detail levels.** The bare winter oak lost up to 27 % of its twigs at LOD3. Four causes, all in how the baker measures itself, none in the plant:
+the baker took one alpha sample where a GPU averages several along a slanted card (thin twigs then fall below the cutoff); large levels were measured at a capped size;
+crowns were matched from the side only; and at a cutoff of 0.45 a band of sizes shows two mips' twigs at once (1.7 times too many), which 0.5 cannot do.
+The baker now predicts what the renderer draws: winter oak 0.96 to 1.06 at every level.
+Full gate 6, bad of 85, before -> after (LOD0 1 2 3 impostor), 17 of 30 rows pass, was 14; no coverage fault is left:
+- oak 0 2 5 8 0 -> 0 1 0 2 0; grass 0 0 0 0 0 -> same; fern 0 0 0 0 2 -> 0 0 0 0 1; fly agaric 0 0 0 0 1 -> 0 0 0 0 0
+- worse: spruce 3 4 0 15 9 -> 6 3 1 17 13; saguaro 12 15 31 45 36 -> 14 21 48 50 37 (its new skin and stouter spines; all brightness and colour)
+- bake time: oak 9.8 -> 11.1 s, saguaro 3.2 -> 4.2 s

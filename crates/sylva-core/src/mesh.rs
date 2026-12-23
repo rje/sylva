@@ -212,6 +212,10 @@ pub struct BuildTimingsMs {
     pub lods: f32,
 }
 
+/// Alpha below which a cutout is empty. At one half, a blend of two mips shows either the one or the other; at any other
+/// value there are sizes at which it shows what is in both, and thin twigs would swell by up to 70 % there.
+pub const ALPHA_CUTOFF: f32 = 0.5;
+
 /// Largest fraction of the viewport height at which LOD0, LOD1, LOD2, LOD3 and the impostor should be used.
 /// `sylva lodcheck` measures every representation at exactly these sizes.
 pub const LOD_SCREEN_SIZES: [f32; 5] = [1.0, 0.5, 0.25, 0.12, 0.06];

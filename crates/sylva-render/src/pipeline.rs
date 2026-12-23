@@ -1436,7 +1436,7 @@ fn upload_material_bg(
 ) -> wgpu::BindGroup {
     let mk_view = |img: &ImageBuf, fmt: wgpu::TextureFormat| {
         let mips = if fmt == wgpu::TextureFormat::Rgba8UnormSrgb && img.has_cutout() {
-            img.generate_mip_chain_cutout(0.45)
+            img.generate_mip_chain_cutout(sylva_core::ALPHA_CUTOFF)
         } else if fmt == wgpu::TextureFormat::Rgba8UnormSrgb {
             img.generate_mip_chain_srgb()
         } else {

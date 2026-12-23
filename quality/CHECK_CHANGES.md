@@ -98,3 +98,7 @@ the same assets.
   as the limb is thick. That is geometry, not taste: past it the bark on the inside runs into itself. One planted case, a turn at 0.85 of the radius (caught)
   and at 1.25 (let through). All 34 species pass it today, so no result changes. It was written for a corner reviewers saw on an oak limb; that
   turned out to be a branch foot sticking out, cured by the joints of d174137. The tightest bend on the 24 full-grown and 12 young oaks checked is 1.66 radii.
+
+## Alpha cutoff 0.45 -> 0.5 in the preview renderer and the exports
+One constant, `sylva_core::ALPHA_CUTOFF`, now sets the cutoff in the bakes, the renderer and the USD files. The gate's limits, views and seeds are unchanged.
+Before/after on oak and grass at the change alone: oak 0 0 0 6 0 -> 0 1 0 6 2, grass 7 0 0 0 0 -> 7 0 0 0 1 of 85, so it did not itself make anything pass.

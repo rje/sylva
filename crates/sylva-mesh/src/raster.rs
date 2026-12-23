@@ -58,7 +58,7 @@ impl MipTex {
 
     /// Colour, with or without a cutout.
     pub fn colour(img: &ImageBuf) -> Self {
-        Self { levels: if img.has_cutout() { img.generate_mip_chain_cutout(0.45) } else { img.generate_mip_chain_srgb() } }
+        Self { levels: if img.has_cutout() { img.generate_mip_chain_cutout(sylva_core::ALPHA_CUTOFF) } else { img.generate_mip_chain_srgb() } }
     }
 
     pub fn texel_count(&self) -> f32 {
@@ -257,6 +257,21 @@ impl GBuffer {
             let major = 0.5 * (sum + (sum * sum - 4.0 * det2).max(0.0).sqrt());
             let minor = (det2 / major.max(1e-20)).max(major / 64.0);
             let lod = mat.albedo.map_or(0.0, |a| 0.5 * (minor * a.texel_count()).max(1e-9).log2());
+            // Along the other direction it averages several samples (placed as EXT_texture_filter_anisotropic suggests), which can take thin things below the cutoff.
+            let taps = (major / minor.max(1e-20)).sqrt().ceil().clamp(1.0, 8.0);
+            let across = du.x * du.y + dv.x * dv.y;
+            let long = if across.abs() > 1e-20 {
+                Vec2::new(major - du.y * du.y - dv.y * dv.y, across).normalize_or_zero()
+            } else if du.x.hypot(dv.x) > du.y.hypot(dv.y) {
+                Vec2::X
+            } else {
+                Vec2::Y
+            } * major.sqrt();
+            let filtered = |tex: &MipTex, st: Vec2| {
+                // Where a texel lies between pixels nothing is squeezed, and one sample will do.
+                let n = if lod > -1.0 { taps } else { 1.0 };
+                (0..n as usize).map(|k| tex.alpha(st + long * ((k as f32 + 1.0) / (n + 1.0) - 0.5), lod)).sum::<f32>() / n
+            };
 
             for py in y0..=y1 {
                 let fy = py as f32 + 0.5;
@@ -276,7 +291,7 @@ impl GBuffer {
                     let st = uv[0] * b0 + uv[1] * b1 + uv[2] * b2;
                     let vcol = cs[0] * b0 + cs[1] * b1 + cs[2] * b2;
                     let albedo = if let Some(tex) = mat.albedo {
-                        if mat.alpha_cut > 0.0 && tex.alpha(st, lod) < mat.alpha_cut {
+                        if mat.alpha_cut > 0.0 && filtered(tex, st) < mat.alpha_cut {
                             continue;
                         }
                         let c = tex.color(st, lod);

@@ -82,7 +82,7 @@ fn vs_shadow(v: VertIn, inst: InstIn) -> ShadowOut {
 @fragment
 fn fs_shadow_alpha(in: ShadowOut) {
     let a = textureSample(mat_tex, mat_smp, in.uv).a;
-    if a < 0.45 {
+    if a < 0.5 {
         discard;
     }
 }
@@ -293,7 +293,7 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         rough = 0.95;
     } else if is_foliage {
         let tex_rgba = textureSample(mat_tex, mat_smp, in.uv);
-        if tex_rgba.a < 0.45 {
+        if tex_rgba.a < 0.5 {
             discard;
         }
         let tex = tex_rgba.rgb;
@@ -537,7 +537,7 @@ fn fs_impostor(in: ImpOut) -> ImpFragOut {
         sun += (textureSampleLevel(sss_tex, mat_smp, hit.uv, lod) * 4.0 - 2.0) * w;
         pos += hit.p * w;
     }
-    if alpha < 0.45 {
+    if alpha < 0.5 {
         discard;
     }
     let k = 1.0 / alpha;
@@ -576,7 +576,7 @@ fn vs_impostor_shadow(@builtin(vertex_index) i: u32) -> ImpShadowOut {
 
 @fragment
 fn fs_impostor_shadow(in: ImpShadowOut) {
-    if textureSample(mat_tex, mat_smp, in.uv).a < 0.45 {
+    if textureSample(mat_tex, mat_smp, in.uv).a < 0.5 {
         discard;
     }
 }
