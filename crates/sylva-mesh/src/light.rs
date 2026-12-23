@@ -126,9 +126,7 @@ impl Stage {
 
     /// Mean light towards the camera in every look, split as [`shade`] does. Light from wood all counts as the last part,
     /// the one that does not change with the leaves.
-    fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), depth: &(dyn Fn((Vec3, Vec3, Vec3)) -> Vec<f32> + Sync)) -> Vec<Vec3> {
-        // One at a time: each of these is already drawn in parallel, or is large.
-        let shadows: Vec<Vec<f32>> = (0..SUNS.len()).map(|s| depth(frame_of(sun_dir(s)))).collect();
+    fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), shadows: &[Vec<f32>]) -> Vec<Vec3> {
         let views: Vec<GBuffer> = VIEWS
             .par_iter()
             .map(|&v| {
@@ -184,16 +182,27 @@ impl Stage {
                 gb.draw([&p.wood, &p.foliage, &p.accent][part as usize], Some(&tris), org.matrix(i), tint, mats[part as usize]);
             }
         };
-        let depth = |s: (Vec3, Vec3, Vec3)| plant_visibility(asset, self.center, self.radius, s, SHADOW_PX, foliage).iter().map(|s| s.z).collect();
-        self.measure(PX, &draw, &depth).iter().map(|l| l.element_sum()).collect()
+        // One at a time: each is already drawn in parallel.
+        let shadows: Vec<Vec<f32>> = (0..SUNS.len())
+            .map(|s| plant_visibility(asset, self.center, self.radius, frame_of(sun_dir(s)), SHADOW_PX, foliage).iter().map(|s| s.z).collect())
+            .collect();
+        self.measure(PX, &draw, &shadows).iter().map(|l| l.element_sum()).collect()
     }
 
-    /// Light from anything else that can be drawn, seen at `px` pixels.
-    pub fn stand_in(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync)) -> Vec<Vec3> {
-        self.measure(px, draw, &|s| {
-            let mut gb = self.frame(s, SHADOW_PX);
-            draw(&mut gb);
-            gb.px.iter().map(|p| p.z).collect()
-        })
+    /// How far each sun reaches into anything that can be drawn.
+    pub fn shadows(&self, draw: &(dyn Fn(&mut GBuffer) + Sync)) -> Vec<Vec<f32>> {
+        (0..SUNS.len())
+            .into_par_iter()
+            .map(|s| {
+                let mut gb = self.frame(frame_of(sun_dir(s)), SHADOW_PX);
+                draw(&mut gb);
+                gb.px.iter().map(|p| p.z).collect()
+            })
+            .collect()
+    }
+
+    /// Light from anything that can be drawn, seen at `px` pixels.
+    pub fn stand_in(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), shadows: &[Vec<f32>]) -> Vec<Vec3> {
+        self.measure(px, draw, shadows)
     }
 }

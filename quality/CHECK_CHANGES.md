@@ -46,3 +46,9 @@ the same assets.
   cypress, the studio's rule of 32 to 128 bones, and `sylva bench` failing when slow. Unchanged: every limit in `gates.toml` on
   coverage, brightness, colour, switches, geometry, repeatability and tests, and the review thresholds in the goal.
   Same pictures, same counts of bad views before and after.
+- **Gate 6, reference pictures, 22 December 2026:** the preview renderer now averages samples as scene light before tone
+  mapping, uses reversed depth, keeps normal maps on distant plants, and averages colour mips as light. Limits unchanged.
+  Same plants (commit 7daed3c), old renderer -> new, bad views of 85, LOD0 to LOD3 then impostor:
+  oak 9 9 21 29 12 -> 10 8 15 31 1; spruce 9 24 45 51 7 -> 25 37 39 51 7; saguaro 8 27 44 37 36 -> 22 32 46 41 36;
+  fern 0 0 1 2 0 -> 0 0 0 0 0; grass 18 18 0 0 26 -> 15 19 0 0 10; fly agaric LOD1 to LOD3 and impostor
+  0 0 15 61 -> 0 0 24 33. Stricter on spruce and saguaro cards, looser on the oak, grass and fly agaric impostors.

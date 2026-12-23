@@ -880,18 +880,24 @@ fn match_brightness(asset: &GeneratedAsset, subjects: &[Subject], src: &SourceTe
 }
 
 /// Fraction of a fixed frame covered by `mesh` over a few horizontal and elevated views.
-fn tree_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize) -> f32 {
+fn tree_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize, cards: bool) -> f32 {
     let (bark, fol) = (mesh.split_by_material(0), mesh.split_by_material(1));
-    let (solid, cut) = (plain(None, 0.0), plain(Some(tex), CARD_ALPHA_CUTOFF));
-    covered(center, r, px, &|gb| {
+    let (solid, cut) = (BakeMaterial { is_foliage: false, ..plain(None, 0.0) }, plain(Some(tex), CARD_ALPHA_CUTOFF));
+    covered(center, r, px, cards, &|gb| {
         gb.draw(&bark, None, Mat4::IDENTITY, Vec3::ONE, &solid);
         gb.draw(&fol, None, Mat4::IDENTITY, Vec3::ONE, &cut);
     })
 }
 
 /// The same for the real plant.
-fn true_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, px: usize) -> f32 {
-    (0..3).map(|k| crate::raster::plant_coverage(asset, center, r, crown_view(k), px, true)).sum::<f32>().max(1e-6)
+fn true_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, px: usize, cards: bool) -> f32 {
+    let seen = |k: usize| {
+        let fwd = crown_view(k);
+        let (right, up) = basis(fwd);
+        let seen = crate::raster::plant_visibility(asset, center, r, (right, up, fwd), px, true);
+        seen.iter().filter(|s| s.z.is_finite() && (!cards || s.organ != u32::MAX)).count() as f32 / (px * px) as f32
+    };
+    (0..3).map(seen).sum::<f32>().max(1e-6)
 }
 
 /// Directions a crown's coverage is matched from.
@@ -909,7 +915,8 @@ fn plain(albedo: Option<&MipTex>, alpha_cut: f32) -> BakeMaterial<'_> {
     }
 }
 
-fn covered(center: Vec3, r: f32, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync)) -> f32 {
+/// `cards` counts only what the cards show, leaving out the body behind them.
+fn covered(center: Vec3, r: f32, px: usize, cards: bool, draw: &(dyn Fn(&mut GBuffer) + Sync)) -> f32 {
     (0..3usize)
         .into_par_iter()
         .map(|k| {
@@ -917,7 +924,7 @@ fn covered(center: Vec3, r: f32, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync)
             let (right, up) = basis(fwd);
             let mut gb = GBuffer::new(px, px, 1, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
             draw(&mut gb);
-            gb.px.iter().filter(|s| s.z.is_finite()).count() as f32 / (px * px) as f32
+            gb.px.iter().filter(|s| s.z.is_finite() && (!cards || s.foliage > 0.5)).count() as f32 / (px * px) as f32
         })
         .sum::<f32>()
         .max(1e-6)
@@ -1100,8 +1107,8 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
             add_cards(&mut full, &order, 0, usize::MAX, 1.0);
             let (lo, hi) = full.bounds();
             frame = ((lo + hi) * 0.5, (hi - lo).length() * 0.5);
-            target = true_coverage(asset, frame.0, frame.1, 900);
-            near = true_coverage(asset, frame.0, frame.1 * CLOSE, 900);
+            target = true_coverage(asset, frame.0, frame.1, 900, !branched);
+            near = true_coverage(asset, frame.0, frame.1 * CLOSE, 900, !branched);
         }
         // Texture minification changes alpha coverage, so solve at the size this level is actually seen.
         let height = asset.graph.height().max(0.1);
@@ -1121,7 +1128,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
             }
             // Boughs already have their true size; stretching them much would blur the outline.
             let max_grow = if grouped { 1.35 } else { max_grow };
-            let r = if li == 0 { near / tree_coverage(&mesh, &tex, frame.0, frame.1 * CLOSE, px) } else { target / tree_coverage(&mesh, &tex, frame.0, frame.1, px) };
+            let r = if li == 0 { near / tree_coverage(&mesh, &tex, frame.0, frame.1 * CLOSE, px, !branched) } else { target / tree_coverage(&mesh, &tex, frame.0, frame.1, px, !branched) };
             let next = (grow * r.powf(0.8)).clamp(0.8, max_grow);
             if (next - grow).abs() < 0.01 {
                 break;

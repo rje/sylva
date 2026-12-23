@@ -114,9 +114,9 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
         (build_specialized_lod_chain(asset), None)
     } else {
         let boughs = crate::boughs::plan(asset, crate::cards::card_budgets(asset));
-        let atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs.templates);
+        let mut atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs.templates);
         let mut levels = build_card_lods(asset, recipe, &atlas, &boughs);
-        match_light(asset, &src, &atlas, &stage, &shine, &mut levels);
+        match_light(asset, &src, &mut atlas, &stage, &shine, &mut levels);
         (levels, Some(atlas))
     };
     let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().map(|a| (&levels[0].mesh, a)), bounds, &shine);
@@ -155,28 +155,74 @@ pub fn build_lod_set_with_recipe(asset: &GeneratedAsset, recipe: Option<&sylva_c
     }
 }
 
-/// Tint the cards of each level so that the whole tree sends out as much light as the plant itself.
+/// Card normals pulled this far towards the way the card faces.
+fn flatten(normal: &sylva_core::ImageBuf, share: f32) -> sylva_core::ImageBuf {
+    let mut out = normal.clone();
+    for p in out.data.as_chunks_mut::<4>().0 {
+        for (c, to) in p[..3].iter_mut().zip([127.5, 127.5, 255.0]) {
+            *c = (*c as f32 + (to - *c as f32) * share).round() as u8;
+        }
+    }
+    out
+}
+
+/// Make every level send out as much light as the plant itself, wherever the sun stands: solve how flat the card normals
+/// are, how much light the cards let through, and a tint for each level.
 ///
-/// The card textures are matched twig by twig, which cannot tell how much the cards of a whole crown shade each other.
-fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &CardAtlas, stage: &Stage, shine: &[f32], levels: &mut [LodLevel]) {
-    let tex = [MipTex::colour(&atlas.albedo), MipTex::new(&atlas.normal), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss)];
-    let card = BakeMaterial {
-        albedo: Some(&tex[0]), normal: Some(&tex[1]), orm: Some(&tex[2]), sss: Some(&tex[3]), alpha_cut: CARD_ALPHA_CUTOFF, two_sided: true, ..src.leaf(asset)
-    };
-    let bark = src.bark(asset);
+/// Matching the cards twig by twig is not enough. The leaves one sees of a plant face the viewer, and against the light
+/// they show their shaded side; a card keeps the leaves it was drawn with. From most sides that evens the light out: too
+/// dark with the sun behind the camera, too bright against it. Flatter normals give the contrast back.
+fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtlas, stage: &Stage, shine: &[f32], levels: &mut [LodLevel]) {
+    const FLATNESS: [f32; 5] = [0.0, 0.2, 0.35, 0.5, 0.65];
     let height = asset.graph.height().max(0.1);
-    for (li, level) in levels.iter_mut().enumerate() {
-        let (wood, cards) = (level.mesh.split_by_material(0), level.mesh.split_by_material(1));
-        // Normals and alpha change with the mip, so look at the size the level is drawn at.
-        let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(128.0, 1024.0) as usize;
-        let got = stage.stand_in(px, &|gb| {
-            gb.draw(&wood, None, Mat4::IDENTITY, Vec3::ONE, &bark);
-            gb.draw(&cards, None, Mat4::IDENTITY, Vec3::ONE, &card);
-        });
+    let gain = |got: &[Vec3], through: f32| crate::light::solve_light(shine, got, (through, through)).0;
+    let miss = |sent: &[Vec<Vec3>], through: f32| -> f32 {
+        sent.iter()
+            .map(|got| {
+                let k = gain(got, through);
+                shine.iter().zip(got).map(|(w, g)| ((k * (g.x + through * g.y) + g.z) / w.max(1e-5) - 1.0).powi(2)).sum::<f32>()
+            })
+            .sum()
+    };
+    let (_, flat, through, sent) = {
+        let tex = [MipTex::colour(&atlas.albedo), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss)];
+        let bark = src.bark(asset);
+        let parts: Vec<_> = levels.iter().map(|l| (l.mesh.split_by_material(0), l.mesh.split_by_material(1))).collect();
+        let draw = |gb: &mut crate::raster::GBuffer, (wood, cards): &(MeshData, MeshData), normal: Option<&MipTex>| {
+            gb.draw(wood, None, Mat4::IDENTITY, Vec3::ONE, &bark);
+            let card = BakeMaterial {
+                albedo: Some(&tex[0]), normal, orm: Some(&tex[1]), sss: Some(&tex[2]), alpha_cut: CARD_ALPHA_CUTOFF, two_sided: true, ..src.leaf(asset)
+            };
+            gb.draw(cards, None, Mat4::IDENTITY, Vec3::ONE, &card);
+        };
+        let shadows: Vec<_> = parts.iter().map(|p| stage.shadows(&|gb| draw(gb, p, None))).collect();
+        FLATNESS
+            .iter()
+            .map(|&flat| {
+                let normal = MipTex::new(&flatten(&atlas.normal, flat));
+                let sent: Vec<Vec<Vec3>> = (0..parts.len())
+                    .map(|li| {
+                        // Normals and alpha change with the mip, so look at the size the level is drawn at.
+                        let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(128.0, 1024.0) as usize;
+                        stage.stand_in(px, &|gb| draw(gb, &parts[li], Some(&normal)), &shadows[li])
+                    })
+                    .collect();
+                // All levels share one texture, so they share one transmission.
+                let leafy = sent.iter().flatten().any(|g| g.y > 1e-6);
+                let through = if leafy { (0..=26).map(|i| 0.3 + 0.05 * i as f32).min_by(|a, b| miss(&sent, *a).total_cmp(&miss(&sent, *b))).unwrap() } else { 1.0 };
+                (miss(&sent, through), flat, through, sent)
+            })
+            .min_by(|a, b| a.0.total_cmp(&b.0))
+            .unwrap()
+    };
+    atlas.normal = flatten(&atlas.normal, flat);
+    for v in atlas.sss.data.as_chunks_mut::<4>().0.iter_mut().flat_map(|p| &mut p[..3]) {
+        *v = (*v as f32 * through).round().min(255.0) as u8;
+    }
+    for (level, got) in levels.iter_mut().zip(&sent) {
         // Only the cards are tinted, so they answer only for the light that comes from them.
         let share = got.iter().map(|g| (g.x + g.y) / g.element_sum().max(1e-6)).sum::<f32>() / got.len() as f32;
-        let k = crate::light::solve_light(shine, &got, (1.0, 1.0)).0;
-        let k = 1.0 + (k.clamp(0.6, 1.5) - 1.0) * (share * 2.0).min(1.0);
+        let k = 1.0 + (gain(got, through).clamp(0.6, 1.6) - 1.0) * (share * 2.0).min(1.0);
         for (c, m) in level.mesh.colors.iter_mut().zip(&level.mesh.mat_ids) {
             if *m == 1 {
                 *c *= k;

@@ -76,3 +76,21 @@ how plants look, correct geometry, repeatability, the research papers, and the s
 and used that for the whole ring. A low fern covers far more from 25 degrees up than from 5, and a saguaro changes as one
 walks around it. Coverage in five probe views, before -> after: fern 1.25 1.31 1.25 1.32 1.06 -> 0.94 0.98 0.94 0.99 1.01;
 saguaro 0.80 0.80 0.80 0.91 0.81 -> 1.01 1.01 1.01 1.02 0.97; fly agaric 1.06 1.13 1.06 1.09 1.00 -> 0.91 0.96 0.91 0.91 0.99.
+
+**The preview was wrong from far away, and the LODs were matched to the wrong light.** Gate 6 compares pictures, so its
+reference has to be right. Bake and renderer were compared look by look in scene light until they agreed.
+- Preview, three faults: distant plants were drawn with their normal maps off; the depth buffer could not tell the near
+  side of a distant twig from its far side, so lit backs showed through; samples were tone-mapped before averaging.
+- Baker: now uses the renderer's whole light model, low suns as well as high ones, sky light inside the crown and the
+  surface's own normal for shadows. It agrees with the renderer within about 3% on oak, spruce, saguaro and grass.
+- Every level and the impostor are matched to the plant itself. Three things are solved: a tint per level, how much light
+  the cards let through, and how flat their normals are.
+- Cactus bodies are simplified by edge collapse instead of welding, and normals are refitted to the simpler surface.
+  Spines are sized by how many are visible, not by the outline alone.
+- Gate 6, bad views of 85, LOD0 to LOD3 then impostor, before -> after:
+  oak 9 19 34 36 68 -> 1 1 7 26 2; spruce 12 19 52 56 32 -> 6 27 37 44 9; saguaro 24 21 39 74 64 -> 13 26 46 39 31;
+  fern 0 0 8 14 68 -> 0 0 0 0 0 (passes); grass 30 25 10 29 12 -> 11 14 1 0 10; fly agaric 0 0 4 34 47 -> 0 0 0 24 33.
+  Part of this is the corrected reference; CHECK_CHANGES.md has the same plants under both renderers.
+- Worse: spruce LOD1 and saguaro LOD1 and LOD2. Winter oak LOD3 covers too little from above (0.70).
+- Tried and dropped: normals bent away from the crown's centre (spruce from above 0.87 -> 0.76), and keeping the upper
+  side of leaves in card textures (spruce LOD3 from the front 0.87 -> 0.73).
