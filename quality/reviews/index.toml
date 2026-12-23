@@ -13,3 +13,15 @@ note = "Second batch, after the shapes the first one faulted were reworked. Fift
 commit = "fae5f62"
 state = "complete"
 note = "Third batch, after surfaces from scans of real plants. Fifteen new reviewers. The defects question alone is void: all three missed a planted floating crown top, 3 of 9 controls."
+
+[[batch]]
+commit = "639c915"
+state = "complete"
+note = "Fourth batch, after the reworked fly agaric, saguaro, fern, oak leaves and spruce bark. Fifteen new reviewers. All planted faults of every question were seen by the majority. One defect report went to a second look and was judged not real."
+
+# An extra question on the pictures of batch 639c915, asked because the user doubted the artist comparison. Not a gate.
+[[extra]]
+commit = "639c915"
+question = "prefer"
+state = "complete"
+note = "Same 40 pairs as `yardstick`. Ten new reviewers, each sees every artist model once and is not told where either plant comes from. Ours chosen in 28 of 40; 2 of 2 planted faults seen."

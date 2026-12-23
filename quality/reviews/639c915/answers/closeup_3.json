@@ -1,0 +1,59 @@
+[
+{"image":"01","problems":[],"worst":""},
+{"image":"02","problems":[
+{"kind":"plastic","where":"rings (skirts) and stems of the two tall mushrooms","what":"smooth, thick white surface like moulded wax or glazed clay, without the fibrous, torn flesh of the real stem"},
+{"kind":"wrong_shape","where":"rings on the two tall mushrooms","what":"large stiff bell-shaped skirts with a scalloped hem, instead of a thin ragged ring close under the cap"},
+{"kind":"wrong_shape","where":"two small button mushrooms at right","what":"cap sits on a squat cylinder of stacked horizontal folds, like a cup, and a clean white hoop runs around the top of the cap"}],
+"worst":"the big smooth bell-shaped skirts that look moulded"},
+{"image":"03","problems":[
+{"kind":"seams","where":"left limb, a short way out from the trunk","what":"a stepped ring where the branch collar ends and the limb begins; the bark breaks off and the outline jumps"}],
+"worst":"the stepped joint on the left limb"},
+{"image":"04","problems":[],"worst":""},
+{"image":"05","problems":[
+{"kind":"streaks","where":"arching fronds in the centre and upper left","what":"leaflet surface and brown spots are drawn out into long smears along the leaflets"},
+{"kind":"wrong_shape","where":"arching fronds in the centre and upper left","what":"leaflets are long, thin and strap-like and merge into a feather-like sheet, instead of separate toothed blades with a lobe at the base"}],
+"worst":"the central fronds read as smeared feathers rather than separate toothed leaflets"},
+{"image":"06","problems":[
+{"kind":"wrong_shape","where":"acorns at top right","what":"cups are smooth with coiled bands like a snail shell, instead of small overlapping scales"}],
+"worst":"the acorn cups with smooth spiral bands"},
+{"image":"07","problems":[
+{"kind":"wrong_shape","where":"spine clusters on all ribs","what":"a few thick, straight, smooth cones spread in a flat star from one point, instead of many slender spines from a woolly pad"},
+{"kind":"seams","where":"valley lines between ribs, left of centre and right of centre","what":"straight vertical lines where the brown corky patches are cut off abruptly against green skin"},
+{"kind":"streaks","where":"brown corky patches, mostly on the right ribs","what":"blurred, smeared areas next to sharp grainy ones"}],
+"worst":"the thick, smooth cone-like spines in identical stars"},
+{"image":"08","problems":[
+{"kind":"wrong_shape","where":"hanging shoots and foliage throughout","what":"shoots are thin and wispy with sparse fine needles, more like larch or asparagus fern than the dense, thick spruce shoots"}],
+"worst":"the thin, feathery foliage without the density of spruce shoots"},
+{"image":"09","problems":[],"worst":""},
+{"image":"10","problems":[
+{"kind":"wrong_shape","where":"spine clusters on the upper, larger stem","what":"spines mostly sweep downward in a fan from smooth pale knobs, instead of radiating in all directions from dark woolly pads"},
+{"kind":"seams","where":"where the large arm meets the stem below, centre","what":"the arm's ribs end abruptly and push into the stem's ribs with no joining tissue"}],
+"worst":"spines fanning downward from smooth white knobs"},
+{"image":"11","problems":[
+{"kind":"seams","where":"front arm base on the trunk, centre, and the left arm where it meets the trunk","what":"the arm simply intersects the trunk; ribs stop at a hard line without the narrowed, corky joint of the real plant"}],
+"worst":"arms that push into the trunk without a real joint"},
+{"image":"12","problems":[
+{"kind":"seams","where":"vertical line down the right side of the trunk","what":"a thin straight line from top to bottom where the bark pattern and colour do not match across it"},
+{"kind":"streaks","where":"dark groove at left and patches right of centre above the branch","what":"bark is blurred and pulled out into fine stretched lines"},
+{"kind":"seams","where":"base of the branch at lower right","what":"the branch is a smooth cylinder stuck into the trunk, with no collar or bark transition"}],
+"worst":"the straight vertical seam down the right side of the trunk"},
+{"image":"13","problems":[],"worst":""},
+{"image":"14","problems":[],"worst":""},
+{"image":"15","problems":[
+{"kind":"streaks","where":"whole trunk and the limb at top left","what":"bark is stretched into continuous vertical stripes from bottom to top, with no plates, cracks or cross breaks"}],
+"worst":"the bark is nothing but long vertical stripes"},
+{"image":"16","problems":[
+{"kind":"wrong_shape","where":"needles on the near branch at centre and lower right","what":"needles are flat, thin, straight strips set sparsely in comb-like rows, instead of dense, stout, slightly curved four-sided needles"}],
+"worst":"the sparse, flat, strip-like needles"},
+{"image":"17","problems":[
+{"kind":"wrong_shape","where":"rings on the two tall mushrooms","what":"oversized bell-shaped skirts standing off the stem, instead of a small ragged ring under the cap"},
+{"kind":"wrong_shape","where":"two small button mushrooms at left","what":"caps sit on squat cylinders of stacked horizontal folds"}],
+"worst":"the oversized bell-shaped skirts"},
+{"image":"18","problems":[],"worst":""},
+{"image":"19","problems":[
+{"kind":"tiling","where":"whole trunk and the limb","what":"the same small block of bark repeats in a regular grid of rows and columns, like shingles"},
+{"kind":"seams","where":"horizontal edges between the repeated blocks, all over the trunk","what":"cracks are cut off at straight horizontal lines where one block meets the next"},
+{"kind":"seams","where":"limb at upper right, a short way out from the trunk","what":"a stepped edge where the collar and the limb meet, with a square notch in the lower outline"}],
+"worst":"the bark block repeating in a grid over the whole trunk"},
+{"image":"20","problems":[],"worst":""}
+]

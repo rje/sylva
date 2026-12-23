@@ -303,3 +303,15 @@ Full gate 6, bad of 85, before -> after (LOD0 1 2 3 impostor), 17 of 30 rows pas
 - The "floating" control of the defect review lifted the leaves of a crown's top but not its wood, so nothing floated and all three reviewers missed it. Wood goes with it now.
 - Gate 6, bad of 85: oak 0 2 0 1 0, fern 0 0 0 0 1, spruce 4 3 0 17 14.
 - Decided by the user, 23 December 2026: wear and damage is deferred. M2 closes with what fails written down, then M3.
+
+**Fourth blind review, 639c915. M2 closes here, with what fails written down.**
+- 5 PASS 6 of 6; 7 PASS 18 of 18; 8 FAIL, artist's model told apart 120 of 120; 20 FAIL, 17 majority faults over 18 close-ups (15 before). All controls seen.
+- What reviewers name close up: fly agaric rings too large and stiff, buttons on stacked rings; oak branch collar steps, acorn cups with spiral grooves; fern
+  leaflets too thin and streaky; saguaro grooves where cork stops dead, star-shaped smooth spines, arms that only intersect; spruce needles flat, a seam down the trunk.
+- The user doubted gate 8. The question measured telling apart, not quality. Asked "which is more believable", new reviewers chose ours 28 of 40 (`CHECK_CHANGES.md`).
+- 9 PASS after the second look: the one report, a fern frond that ends in a flat cut, was the camera leaving out what is nearer than 44 mm.
+
+**M3 begins: glTF and collision.** `sylva build <species> --gltf` writes `<id>.gltf` (LOD0 to LOD3 through `MSFT_lod`) and `<id>_full.gltf` (every twig, through
+`EXT_mesh_gpu_instancing`). `tools/gltf/validate.mjs` runs the Khronos validator: 0 errors and 0 warnings on all twelve files of the six exemplars.
+- The manifest and both files list collision capsules for wood of 4 cm radius and up: oak 173, spruce 8, saguaro 2, fern, grass and fly agaric none.
+- Not in yet: impostors, KTX2, the wind layers of step 6, and MAGE's three wishes (`FEEDBACK.md`).

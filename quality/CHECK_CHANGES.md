@@ -114,3 +114,18 @@ with 6 to 10.5 lobes, new measure 98 of 100 with 3 to 4; `tools/surfaces/prepare
   and the batch was void. The wood is lifted too now, which leaves a real gap. Limits and prompt unchanged.
 - **Artist's oak (gate 8):** `island_tree_02` stands on a disc of scanned ground, which most oak answers of the third batch gave as a reason. The disc is cut off.
   Before: artist's model picked 30 of 30 for the oak. Limits and prompt unchanged.
+
+## Gate 8: what the artist comparison measures (open, for the user to decide)
+The user doubted the test on 23 December 2026, since we never win. They were right. The prompt asks which side is the artist's model and says that one side
+was built from scans, so it measures whether the two can be told apart, not which is better. Each reviewer sees the same four sets of models about ten times.
+Faults of the artist's models counted as proof of the artist. And no pair shows the same species.
+- New question `quality/prompts/prefer.md`: which is the more believable plant of its own kind? Nothing is said about where either comes from, and
+  each reviewer sees each artist model once. On the same 40 pictures: ours chosen 28 of 40, against 0 of 120 under the old question.
+- Proposed: this question becomes gate 8 with the limits as they are (artist's picked at most 60% overall, 70% for a pair, 30 answers a pair), and the
+  old one is only reported. **Not changed yet: gate 8 still counts the old question and fails.**
+- Still weak: ten answers a pair, and different species in every pair.
+
+## Preview camera: draws from 5 mm on, was 44 mm
+The view from below stands inside a fern. The camera left out everything nearer than 44 mm, so a frond that passes close looked cut off, and all three
+reviewers of the fourth batch reported it as torn. With depth stored reversed in 32-bit floats, 5 mm costs no precision. Same plant, same place: the frond runs on.
+A fresh second reviewer judged the report not real (`quality/reviews/639c915/second_look.json`), so gate 9 passes on that batch. Nothing was changed in the mesh.

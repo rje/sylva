@@ -229,6 +229,11 @@ pub struct LodLevel {
     pub mesh: MeshData,
 }
 
+/// What a surface's point colours are measured against. Very dark references are lifted, or the ratio would explode.
+pub fn tint_reference(base: Vec3) -> Vec3 {
+    base.max(Vec3::splat(0.025))
+}
+
 /// Ellipsoidal canopy model shared by every representation (instances, cards, impostor).
 ///
 /// One smooth function of position gives canopy sky-visibility and sun transmittance, so lighting does

@@ -1,0 +1,6 @@
+[
+  {"image": "01", "better": "right", "close": true, "because": "The oak's lobed, veined leaves with varied tilt and colour, plus acorns on woody twigs, read as a real oak; the left has good bark, but its limbs bend and kink like tubes, the bark looks stretched along them, and the small leaves are uniformly scattered."},
+  {"image": "02", "better": "left", "close": false, "because": "Full rosette of arching fronds with fine regular pinnae, natural yellowing and a visible crown; the right is sparse, with fronds that are twisted and creased, pinnae of uneven, blobby width, and a muddled centre."},
+  {"image": "03", "better": "left", "close": true, "because": "Reads as a coherent open young pine: tapering trunk, upswept branches and needle tufts toward the shoot ends; the right has richer foliage, but its leader joins the trunk at an abrupt step, its sprays are flat slabs, and there are bare gaps between the tiers."},
+  {"image": "04", "better": "left", "close": true, "because": "Dense fine needles, tiered branches and a conical outline make a convincing young fir or spruce despite the bare stretch below the leader; the right has oversized coarse needles, a tangled top without a clear leader, and lopsided, sparse branches."}
+]

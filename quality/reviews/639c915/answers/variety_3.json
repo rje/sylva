@@ -1,0 +1,10 @@
+[
+{"image":"01","same":[],"odd":[],"because":"All eight are the same kind of sword-fern-like clump. The upright fronds, the dead brown fronds and the shadows are arranged differently in each."},
+{"image":"02","same":[],"odd":[3],"because":"Number 3 is a tufted grass with tall flowering stems; the other seven are ferns. The seven ferns all differ in frond layout."},
+{"image":"03","same":[],"odd":[],"because":"All are saguaro cacti. The number, height and position of the arms, and the shadows, differ in every one."},
+{"image":"04","same":[],"odd":[],"because":"All are the same kind of broad-crowned, oak-like tree. Crown outline, low limbs, trunk and shadow differ in each."},
+{"image":"05","same":[],"odd":[],"because":"All are groups of fly agaric. The number, size, stage and placing of the mushrooms differ in each."},
+{"image":"06","same":[],"odd":[],"because":"All are the same kind of tufted grass with open panicles. The flowering stems and the size of the leaf tuft differ in each."},
+{"image":"07","same":[],"odd":[],"because":"All are narrow spruces and look much alike, but the gaps between branch tiers, the longest side branches and the base outline differ in each."},
+{"image":"08","same":[[1,8]],"odd":[],"because":"1 and 8 match in every detail: left arm, shorter right arm, short front arm, ribs, brown patch at the base, and shadow. 4 and 6 look alike, but 4 has a short arm at the back left and different arm heights, so they are different plants. All are saguaros."}
+]

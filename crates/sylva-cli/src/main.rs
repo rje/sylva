@@ -45,6 +45,9 @@ enum Cmd {
         /// Also package a self-contained `.usdz` archive beside the layered directory.
         #[arg(long)]
         usdz: bool,
+        /// Also write glTF: `<id>.gltf` with levels of detail and `<id>_full.gltf` with every twig placed.
+        #[arg(long)]
+        gltf: bool,
         /// Skip baking/exporting 8x8 hemi-octahedral impostor atlases and metadata (saves ~20-25 MB for understory/deadwood).
         #[arg(long)]
         no_impostor: bool,
@@ -387,7 +390,7 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Build { species, seed, age, season, target, tex_res, usdz, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
+        Cmd::Build { species, seed, age, season, target, tex_res, usdz, gltf, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
             if !(128..=8192).contains(&tex_res) || !tex_res.is_power_of_two() {
                 anyhow::bail!("--tex-res must be a power of two in 128..=8192 (got {tex_res})");
             }
@@ -452,6 +455,11 @@ fn main() -> Result<()> {
                 ExportOptions { target: tgt, write_usdz: usdz, include_impostor, ue_external_refs },
             )?;
             let usd_ms = t_usd.elapsed().as_secs_f32() * 1000.0;
+            if gltf {
+                for p in sylva_gltf::export(&asset, &sylva_core::collision::capsules(&asset.graph), &out_dir)? {
+                    println!("wrote {}", p.display());
+                }
+            }
             println!(
                 "Built {} (seed {}, target={}, tex={}px) -> {} | eff={:.2}M tris | uniq={}K tris | protos={} | bones={} | inst={} | gen={:.1}ms | usd={:.1}ms | size={:.2}MB",
                 asset.species_id,

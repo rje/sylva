@@ -1,0 +1,159 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": []
+ },
+ {
+  "image": "03",
+  "faults": []
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": []
+ },
+ {
+  "image": "06",
+  "faults": []
+ },
+ {
+  "image": "07",
+  "faults": []
+ },
+ {
+  "image": "08",
+  "faults": []
+ },
+ {
+  "image": "09",
+  "faults": []
+ },
+ {
+  "image": "10",
+  "faults": []
+ },
+ {
+  "image": "11",
+  "faults": []
+ },
+ {
+  "image": "12",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.305,
+    "y": 0.34,
+    "what": "The brown-green frond in front stops dead: its midrib ends in a thick, flat-cut stub with full-size leaflets beside it, and the tapering tip is missing."
+   }
+  ]
+ },
+ {
+  "image": "13",
+  "faults": []
+ },
+ {
+  "image": "14",
+  "faults": [
+   {
+    "kind": "other",
+    "x": 0.03,
+    "y": 0.085,
+    "what": "A wart on the cap rim is cut through by the rim: the red surface shows through its middle, leaving a separate crescent-shaped sliver on the rim."
+   }
+  ]
+ },
+ {
+  "image": "15",
+  "faults": []
+ },
+ {
+  "image": "16",
+  "faults": []
+ },
+ {
+  "image": "17",
+  "faults": []
+ },
+ {
+  "image": "18",
+  "faults": []
+ },
+ {
+  "image": "19",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.5,
+    "y": 0.42,
+    "what": "All the leaves are flat, blank white, with no leaf colour or detail, while the trunk and branches have normal bark."
+   }
+  ]
+ },
+ {
+  "image": "20",
+  "faults": []
+ },
+ {
+  "image": "21",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.55,
+    "y": 0.09,
+    "what": "The top of the crown, several clumps of leafy branches, hangs in the sky with a clear gap below it and no limb joining it to the tree."
+   }
+  ]
+ },
+ {
+  "image": "22",
+  "faults": []
+ },
+ {
+  "image": "23",
+  "faults": []
+ },
+ {
+  "image": "24",
+  "faults": []
+ },
+ {
+  "image": "25",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.5,
+    "y": 0.4,
+    "what": "The cactus trunk ends in a flat cut above the ground and hovers there: sky shows under the base, and its shadow starts well away from it."
+   },
+   {
+    "kind": "floating",
+    "x": 0.48,
+    "y": 0.405,
+    "what": "Spine clusters hang in the air just below the cut base, attached to no stem surface."
+   }
+  ]
+ },
+ {
+  "image": "26",
+  "faults": []
+ },
+ {
+  "image": "27",
+  "faults": []
+ },
+ {
+  "image": "28",
+  "faults": []
+ },
+ {
+  "image": "29",
+  "faults": []
+ }
+]

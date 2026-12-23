@@ -26,7 +26,7 @@ use openusd::usdz::ArchiveWriter;
 use openusd::vt::{self, Value};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use sylva_core::{GeneratedAsset, MeshData, Season, SpeciesRecipe, TargetProfile};
+use sylva_core::{GeneratedAsset, MeshData, Season, SpeciesRecipe, TargetProfile, tint_reference};
 
 #[derive(Clone, Copy, Debug)]
 pub struct ExportOptions {
@@ -692,6 +692,8 @@ fn build_manifest_json(
             "foliage": tint_reference(asset.leaf_tint).to_array(),
             "accent": tint_reference(glam::Vec3::splat(sylva_core::ACCENT_REF)).to_array(),
         },
+        // Solid wood as capsules in metres: two ends and a radius. Empty for plants one walks through.
+        "collision": sylva_core::collision::capsules(&asset.graph),
         "has_impostor": maps.atlas,
         "impostor_recommended": impostor_recommended,
         "impostor_projection": imp_proj,
@@ -2051,11 +2053,6 @@ fn write_mtl_impostor_layer(
     TextWriter::write_to_file(&data, path.to_str().unwrap())
         .map_err(|e| anyhow::anyhow!("TextWriter failed for {}: {e}", path.display()))?;
     Ok(())
-}
-
-/// What a surface's point colours are measured against. Very dark references are lifted, or the ratio would explode.
-fn tint_reference(base: glam::Vec3) -> glam::Vec3 {
-    base.max(glam::Vec3::splat(0.025))
 }
 
 fn write_skel_layer(asset: &GeneratedAsset, path: &Path) -> Result<()> {

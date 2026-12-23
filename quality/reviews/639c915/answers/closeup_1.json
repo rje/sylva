@@ -1,0 +1,55 @@
+[
+{"image": "01", "problems": [], "worst": ""},
+{"image": "02", "problems": [
+ {"kind": "plastic", "where": "skirts and stems of the two tall mushrooms", "what": "smooth, evenly white surface like moulded plastic or wax, without the fibrous, torn look of the real stem"},
+ {"kind": "wrong_shape", "where": "skirts on the two tall mushrooms and bases of the two small ones", "what": "the ring is a large thick bell-shaped skirt like draped cloth instead of a thin ragged collar; the small ones sit on straight cylinders of stacked folds cut off flat at the ground, with no rounded bulb"},
+ {"kind": "seams", "where": "tops of the two small caps", "what": "a clean white circular line runs round the crown, like the edge of a separate lid"}],
+ "worst": "the thick smooth bell-shaped skirts that look like moulded plastic"},
+{"image": "03", "problems": [
+ {"kind": "seams", "where": "left branch, a short way out from the trunk", "what": "a raised, stepped ring around the branch where the flared base meets the rest of the branch, with the bark pattern breaking across it"}],
+ "worst": "the stepped joint on the left branch"},
+{"image": "04", "problems": [], "worst": ""},
+{"image": "05", "problems": [
+ {"kind": "wrong_shape", "where": "leaflets of the large fronds in the centre and lower right", "what": "leaflets are long, thin and packed so tightly that they merge into a feather-like sheet; edges are only shallowly wavy, without the sharp bristle teeth of the real fern"},
+ {"kind": "streaks", "where": "undersides of the centre and upper left fronds", "what": "the brown spore dots and leaf texture are drawn out into fine smeared dashes along the leaflets instead of round spots"}],
+ "worst": "the centre fronds read as smeared feathers instead of separate toothed leaflets"},
+{"image": "06", "problems": [
+ {"kind": "wrong_shape", "where": "acorn cups at upper right", "what": "the cups have smooth spiral grooves like a snail shell or turned wood instead of small overlapping scales"}],
+ "worst": "the spiral-grooved acorn cups"},
+{"image": "07", "problems": [
+ {"kind": "seams", "where": "grooves between the ribs, clearest right of centre, and along the rib to its right", "what": "straight vertical lines where the green skin and brown corky patches stop dead and do not continue on the other side"},
+ {"kind": "wrong_shape", "where": "spine clusters on all ribs", "what": "spines are few, thick, straight smooth cones meeting at one point like a star, without the woolly pad and slender varied spines of the real plant"},
+ {"kind": "plastic", "where": "spines and pale green skin", "what": "spines are uniformly grey-pink and smooth like moulded plastic, and the green skin is smooth like painted rubber"}],
+ "worst": "the hard vertical seam where the bark patches are cut off between ribs"},
+{"image": "08", "problems": [], "worst": ""},
+{"image": "09", "problems": [], "worst": ""},
+{"image": "10", "problems": [
+ {"kind": "plastic", "where": "spines and the pads they grow from", "what": "pads are smooth white blobs like putty and the spines are evenly beige smooth cones, without the dark woolly pads and the banded colour of real spines"},
+ {"kind": "wrong_shape", "where": "spine clusters on the upper ribs", "what": "most spines sweep downwards in a fan like a shuttlecock instead of radiating in all directions"}],
+ "worst": "the smooth white blobs at the base of the spines"},
+{"image": "11", "problems": [
+ {"kind": "wrong_shape", "where": "middle of the trunk, below the arm joint", "what": "the thick upper ribs end abruptly as overhanging points over a narrower trunk with different ribs, as if one cactus were pushed into another"}],
+ "worst": "the upper ribs ending in an overhanging step on the trunk"},
+{"image": "12", "problems": [
+ {"kind": "seams", "where": "right side of the trunk, full height", "what": "a thin, dead-straight vertical line where the bark pattern breaks off, with a stretched pale edge"},
+ {"kind": "streaks", "where": "dark groove at left and the narrow edge at right", "what": "the bark texture is pulled into long vertical smears, and it is soft and blurred over much of the trunk"},
+ {"kind": "wrong_shape", "where": "branch at lower right", "what": "the branch is a smooth straight pipe stuck into the trunk with no collar or swelling at its base"}],
+ "worst": "the straight vertical seam down the right side of the trunk"},
+{"image": "13", "problems": [], "worst": ""},
+{"image": "14", "problems": [], "worst": ""},
+{"image": "15", "problems": [
+ {"kind": "streaks", "where": "whole trunk and the branch at upper left", "what": "the bark is stretched into continuous parallel vertical stripes from top to bottom, with no plates, cracks or cross breaks"}],
+ "worst": "the bark is smeared into long vertical stripes"},
+{"image": "16", "problems": [
+ {"kind": "wrong_shape", "where": "needles on the nearest twigs, bottom centre and right", "what": "needles are flat, straight strips with blunt cut ends, some vanishing edge-on to hairlines, instead of stout, slightly curved four-sided needles with pointed tips"}],
+ "worst": "the needles look like flat strips of paper"},
+{"image": "17", "problems": [
+ {"kind": "wrong_shape", "where": "skirts of the two tall mushrooms and bases of the two small ones", "what": "the skirts are oversized stiff bells standing off the stem, and the small ones sit on wide stacked-ring cylinders"}],
+ "worst": "the oversized bell-shaped skirts"},
+{"image": "18", "problems": [], "worst": ""},
+{"image": "19", "problems": [
+ {"kind": "tiling", "where": "whole trunk and the branch", "what": "the same small block of bark repeats in a regular grid of rows and columns, like shingles or brickwork"},
+ {"kind": "seams", "where": "edges of every repeated block, and the underside of the branch near the trunk", "what": "hard horizontal lines where the cracks are cut off at each block edge; the branch also has a sharp square step where its two parts meet"}],
+ "worst": "the bark repeats in an obvious grid"},
+{"image": "20", "problems": [], "worst": ""}
+]

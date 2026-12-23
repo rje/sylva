@@ -949,7 +949,7 @@ impl SylvaRenderer {
         let proj = {
             let far = ((cam.eye - cam.target).length() * 3.0).max(220.0);
             // Reversed: 1 at the eye, 0 far away. Otherwise the far side of a distant twig shows through its near side.
-            perspective_rh(cam.fov_y_deg.to_radians(), aspect, far, (far * 2e-4).max(0.05))
+            perspective_rh(cam.fov_y_deg.to_radians(), aspect, far, 0.005)
         };
         let view_proj = proj * view;
 

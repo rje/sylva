@@ -1,0 +1,159 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": []
+ },
+ {
+  "image": "03",
+  "faults": []
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": []
+ },
+ {
+  "image": "06",
+  "faults": []
+ },
+ {
+  "image": "07",
+  "faults": []
+ },
+ {
+  "image": "08",
+  "faults": []
+ },
+ {
+  "image": "09",
+  "faults": []
+ },
+ {
+  "image": "10",
+  "faults": []
+ },
+ {
+  "image": "11",
+  "faults": []
+ },
+ {
+  "image": "12",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.31,
+    "y": 0.34,
+    "what": "The brown-green frond ends abruptly: its midrib is cut off square with a blunt pale end while the leaflets there are still full size, so the tapering tip is missing"
+   }
+  ]
+ },
+ {
+  "image": "13",
+  "faults": []
+ },
+ {
+  "image": "14",
+  "faults": [
+   {
+    "kind": "other",
+    "x": 0.03,
+    "y": 0.08,
+    "what": "Wart on the cap rim looks like a hollow open shell cutting through the rim, with the red cap showing through its middle"
+   }
+  ]
+ },
+ {
+  "image": "15",
+  "faults": []
+ },
+ {
+  "image": "16",
+  "faults": []
+ },
+ {
+  "image": "17",
+  "faults": []
+ },
+ {
+  "image": "18",
+  "faults": []
+ },
+ {
+  "image": "19",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.5,
+    "y": 0.42,
+    "what": "All the leaves of the crown are blank flat white, with no leaf colour or texture"
+   }
+  ]
+ },
+ {
+  "image": "20",
+  "faults": []
+ },
+ {
+  "image": "21",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.54,
+    "y": 0.09,
+    "what": "The top of the crown hangs in the air above the tree, with clear sky between and no branch joining it; separate clumps at left (0.36,0.09) and right (0.76,0.13) as well"
+   }
+  ]
+ },
+ {
+  "image": "22",
+  "faults": []
+ },
+ {
+  "image": "23",
+  "faults": []
+ },
+ {
+  "image": "24",
+  "faults": []
+ },
+ {
+  "image": "25",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.5,
+    "y": 0.4,
+    "what": "The whole cactus hangs above the ground: the stem ends in a flat cut with sky below it, and its shadow starts away from the base"
+   },
+   {
+    "kind": "floating",
+    "x": 0.48,
+    "y": 0.405,
+    "what": "Spine clusters hang below the cut end of the stem, attached to nothing"
+   }
+  ]
+ },
+ {
+  "image": "26",
+  "faults": []
+ },
+ {
+  "image": "27",
+  "faults": []
+ },
+ {
+  "image": "28",
+  "faults": []
+ },
+ {
+  "image": "29",
+  "faults": []
+ }
+]

@@ -1,0 +1,6 @@
+[
+  {"image": "01", "better": "right", "close": false, "because": "Right is a full fern rosette with many arching, tapering fronds from a visible crown and dead tan fronds at the base; left has only a few thick, twisted fronds with oversized leaflets, kinks and no convincing crown, and seems to float."},
+  {"image": "02", "better": "right", "close": false, "because": "Right has a gnarled, flared trunk, natural forking limbs and an open crown with leaves in scale, despite a few bare shoots poking out and an odd looping stem; left is a dense ball of oversized oak leaves on a thin short trunk with no visible branch structure."},
+  {"image": "03", "better": "left", "close": true, "because": "Left has dense, fine needles in layered sprays with varied green that read as a real young fir or spruce, though some boughs are clumpy; right has natural pine branching but its needles are coarse, pale and sparse, with bare stubs."},
+  {"image": "04", "better": "right", "close": false, "because": "Right has a full tapering conifer outline with tiered boughs and fine dense needles; left is sparse with oversized flat needles, bare wire-like twigs and long awkward branches with gaps between them."}
+]

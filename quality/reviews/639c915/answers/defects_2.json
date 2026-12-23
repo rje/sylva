@@ -1,0 +1,165 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": []
+ },
+ {
+  "image": "03",
+  "faults": []
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": []
+ },
+ {
+  "image": "06",
+  "faults": []
+ },
+ {
+  "image": "07",
+  "faults": []
+ },
+ {
+  "image": "08",
+  "faults": []
+ },
+ {
+  "image": "09",
+  "faults": []
+ },
+ {
+  "image": "10",
+  "faults": []
+ },
+ {
+  "image": "11",
+  "faults": []
+ },
+ {
+  "image": "12",
+  "faults": [
+   {
+    "kind": "torn",
+    "x": 0.31,
+    "y": 0.34,
+    "what": "The front yellow-brown frond is cut off: its stalk ends in a blunt, open stump with full-size leaflets beside it, and the tapering tip is missing."
+   }
+  ]
+ },
+ {
+  "image": "13",
+  "faults": []
+ },
+ {
+  "image": "14",
+  "faults": []
+ },
+ {
+  "image": "15",
+  "faults": []
+ },
+ {
+  "image": "16",
+  "faults": []
+ },
+ {
+  "image": "17",
+  "faults": []
+ },
+ {
+  "image": "18",
+  "faults": []
+ },
+ {
+  "image": "19",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.5,
+    "y": 0.42,
+    "what": "All the leaves of the crown are plain blank white, with no leaf colour or texture, while the trunk and branches look normal."
+   }
+  ]
+ },
+ {
+  "image": "20",
+  "faults": []
+ },
+ {
+  "image": "21",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.55,
+    "y": 0.09,
+    "what": "A large band of leafy crown hangs in the air above the tree, with clear sky between it and the crown below and no branches joining them."
+   },
+   {
+    "kind": "floating",
+    "x": 0.36,
+    "y": 0.08,
+    "what": "A separate clump of leaves and twigs at upper left hangs in the sky, attached to nothing."
+   }
+  ]
+ },
+ {
+  "image": "22",
+  "faults": []
+ },
+ {
+  "image": "23",
+  "faults": []
+ },
+ {
+  "image": "24",
+  "faults": []
+ },
+ {
+  "image": "25",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.5,
+    "y": 0.4,
+    "what": "The whole cactus hangs in the air: the trunk ends in a flat cut above the horizon, with sky under it, and its shadow starts on the ground well below, not touching the base."
+   },
+   {
+    "kind": "floating",
+    "x": 0.48,
+    "y": 0.405,
+    "what": "A few spine clusters hang just below the cut base of the trunk, attached to no surface."
+   }
+  ]
+ },
+ {
+  "image": "26",
+  "faults": []
+ },
+ {
+  "image": "27",
+  "faults": []
+ },
+ {
+  "image": "28",
+  "faults": [
+   {
+    "kind": "other",
+    "x": 0.26,
+    "y": 0.91,
+    "what": "The tip of the dead brown frond sinks through the ground, so only a few loose leaflet scraps show, cut off from the rest of the frond."
+   }
+  ]
+ },
+ {
+  "image": "29",
+  "faults": []
+ }
+]

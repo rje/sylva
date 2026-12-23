@@ -1,0 +1,10 @@
+[
+{"image":"01","same":[],"odd":[],"because":"All eight are the same kind of fern. The upright fronds, the brown fronds at the base and the shadows are arranged differently in each."},
+{"image":"02","same":[],"odd":[3],"because":"Number 3 is a tussock grass with tall flowering stems; the other seven are ferns, each with a different arrangement of fronds."},
+{"image":"03","same":[],"odd":[],"because":"All are saguaro cacti. The number, height and position of the arms, and the shadows, differ in each."},
+{"image":"04","same":[],"odd":[],"because":"All are the same kind of broad-crowned tree. Crown outline, low limbs, trunk and shadow differ in each."},
+{"image":"05","same":[],"odd":[],"because":"All are groups of fly agaric. The number, size, position and age of the mushrooms differ in each."},
+{"image":"06","same":[],"odd":[],"because":"All are the same kind of tussock grass. The placing of the flower heads and the size and shape of the leaf clump differ in each."},
+{"image":"07","same":[],"odd":[],"because":"All are the same kind of spruce and look much alike, but the gaps showing the trunk, the longest branches and the outline differ in each."},
+{"image":"08","same":[[1,8]],"odd":[],"because":"Numbers 1 and 8 are the same saguaro: same left arm, shorter right arm, short front arm, trunk and shadow. The others have different arms. Numbers 4 and 6 are alike but differ in arm heights and in the extra arm at the left of 4."}
+]

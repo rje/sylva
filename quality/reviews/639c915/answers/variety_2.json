@@ -1,0 +1,10 @@
+[
+{"image":"01","same":[],"odd":[],"because":"All eight are the same kind of sword fern; the frond positions, dead fronds and shadows differ in every one."},
+{"image":"02","same":[],"odd":[3],"because":"3 is a tussock grass with tall flowering stems; the rest are sword ferns, each with a different frond layout."},
+{"image":"03","same":[],"odd":[],"because":"All are saguaros; the number, height and position of the arms and the shadows differ in every one."},
+{"image":"04","same":[],"odd":[],"because":"All are broad-crowned oak-like trees; crown outline, low limbs and shadow differ in every one."},
+{"image":"05","same":[],"odd":[],"because":"All are fly agaric groups; the number, size, stage and placing of the mushrooms differ in every one."},
+{"image":"06","same":[],"odd":[],"because":"All are the same kind of tussock grass; the flowering stems, tuft size and shadows differ in every one."},
+{"image":"07","same":[],"odd":[],"because":"All are narrow spruces that look very alike, but enlarged the branch tiers, gaps showing the trunk, side tips and base outline differ in every one."},
+{"image":"08","same":[[1,8]],"odd":[],"because":"1 and 8 match in every detail: tall trunk, left arm, shorter right arm, small front arm, and the same shadow. The others are saguaros with different arms."}
+]

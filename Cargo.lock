@@ -2364,6 +2364,7 @@ dependencies = [
  "rayon",
  "serde_json",
  "sylva-core",
+ "sylva-gltf",
  "sylva-growth",
  "sylva-mesh",
  "sylva-render",
@@ -2381,6 +2382,16 @@ dependencies = [
  "image",
  "serde",
  "toml",
+]
+
+[[package]]
+name = "sylva-gltf"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "glam",
+ "serde_json",
+ "sylva-core",
 ]
 
 [[package]]

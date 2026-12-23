@@ -6,6 +6,7 @@ members = [
     "crates/sylva-mesh",
     "crates/sylva-species",
     "crates/sylva-usd",
+    "crates/sylva-gltf",
     "crates/sylva-render",
     "crates/sylva-verify",
     "crates/sylva-cli",
@@ -40,6 +41,7 @@ sylva-growth = { path = "crates/sylva-growth" }
 sylva-mesh = { path = "crates/sylva-mesh" }
 sylva-species = { path = "crates/sylva-species" }
 sylva-usd = { path = "crates/sylva-usd" }
+sylva-gltf = { path = "crates/sylva-gltf" }
 sylva-render = { path = "crates/sylva-render" }
 sylva-verify = { path = "crates/sylva-verify" }
 

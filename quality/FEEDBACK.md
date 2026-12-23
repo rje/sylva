@@ -17,3 +17,9 @@ All three reviewers name the same thing: our plants are too perfect. Theirs have
 leaflets that each curl their own way, blotches and browning. Ours have straight smooth limbs, repeated clean leaves, identical acorns, even crowns.
 - **Deferred by the user on 23 December 2026: wear and damage.** Do not start it before they ask. When built, once for all species: crooked growth, dead twigs and stubs, gaps, blemished and varied leaves.
 - The comparison itself: `island_tree_02` stands on a disc of scanned ground, which most oak answers mention. Cut off from the fourth review on.
+
+## Which plant is more believable (fourth review, 40 answers)
+Ours chosen: fern 10 of 10, young spruce 9 of 10 against a fir and 3 of 10 against a pine, young oak 6 of 10 (5 of 5 close up, 1 of 5 whole).
+What lost, for step 8 or when the user asks:
+- **Young oak:** leaves far too large for the crown, which becomes a ball that hides trunk and branches; foliage hangs to the ground.
+- **Young spruce:** a bare gap in the stem below the leader, with a tuft on top that looks like another plant; a visible step where the leader starts.

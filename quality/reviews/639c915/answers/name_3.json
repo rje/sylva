@@ -1,0 +1,11 @@
+[
+{"image":"01","name":"Fly agaric (Amanita muscaria)","sure":true,"because":"Photograph: bright red caps with raised white warts, white stem with ring, and warty round buttons in grass under fallen leaves."},
+{"image":"02","name":"Western sword fern (Polystichum munitum)","sure":false,"because":"Shuttlecock clump of long, once-pinnate, dark green arching fronds with many narrow simple pinnae, brown dead fronds lying at the base. Clearly a fern; the species is a best guess, as Boston fern looks similar."},
+{"image":"03","name":"Norway spruce (Picea abies)","sure":false,"because":"Narrow conical conifer with a single straight trunk, tiered branches with upswept tips, hanging branchlets, and brown hanging cones near the top. Spruce is clear; the species is a best guess from the drooping twigs."},
+{"image":"04","name":"Saguaro (Carnegiea gigantea)","sure":true,"because":"Tall ribbed, spiny columnar cactus with a thick trunk, arms that leave at mid height and turn straight up, and a brown corky base."},
+{"image":"05","name":"Tall fescue (Festuca arundinacea)","sure":false,"because":"Dense tuft of narrow arching blades with tall upright stems bearing loose, open panicles of long narrow spikelets. A bunch grass for certain; fescue is a best guess from the spikelets and panicle."},
+{"image":"06","name":"English oak (Quercus robur)","sure":false,"because":"Broad rounded crown, short thick trunk with furrowed grey-brown bark, heavy low spreading limbs, and small leaves in tufts at the twig ends. Leaf lobes cannot be made out at this size, so oak is a best guess from the habit."},
+{"image":"07","name":"Saguaro (Carnegiea gigantea)","sure":true,"because":"Photograph: giant ribbed columnar cactus with many upturned arms, much taller than the person beside it, in a desert planting with an ocotillo behind."},
+{"image":"08","name":"Fly agaric (Amanita muscaria)","sure":true,"because":"Red to orange caps with white warts, white gills, a skirt-like ring, a swollen scaly stem base, and young button stages."},
+{"image":"09","name":"English oak (Quercus robur)","sure":true,"because":"Photograph: very stout, deeply furrowed short trunk, huge broad domed crown, crooked limbs, and tufted lobed-looking foliage, standing alone in a meadow."}
+]

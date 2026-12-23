@@ -1,3 +1,4 @@
+pub mod collision;
 pub mod cost;
 pub mod ir;
 pub mod mesh;

@@ -1,0 +1,338 @@
+{
+ "01/01": {
+  "image": "33",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "01/02": {
+  "image": "14",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": false,
+  "artist": "left",
+  "planted": "untextured"
+ },
+ "01/03": {
+  "image": "40",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "01/04": {
+  "image": "11",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "01/05": {
+  "image": "17",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "02/01": {
+  "image": "21",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": true,
+  "artist": "right",
+  "planted": "untextured"
+ },
+ "02/02": {
+  "image": "13",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "02/03": {
+  "image": "18",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "02/04": {
+  "image": "38",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "02/05": {
+  "image": "35",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "03/01": {
+  "image": "26",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "03/02": {
+  "image": "31",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "03/03": {
+  "image": "15",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "03/04": {
+  "image": "19",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "04/01": {
+  "image": "24",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "04/02": {
+  "image": "30",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "04/03": {
+  "image": "20",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "04/04": {
+  "image": "16",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "05/01": {
+  "image": "10",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "05/02": {
+  "image": "39",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "05/03": {
+  "image": "36",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "05/04": {
+  "image": "09",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "06/01": {
+  "image": "12",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "06/02": {
+  "image": "02",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "06/03": {
+  "image": "22",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "06/04": {
+  "image": "34",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "07/01": {
+  "image": "23",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "07/02": {
+  "image": "04",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "07/03": {
+  "image": "08",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "07/04": {
+  "image": "32",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "08/01": {
+  "image": "01",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "08/02": {
+  "image": "27",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "08/03": {
+  "image": "25",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "08/04": {
+  "image": "06",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "09/01": {
+  "image": "37",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "09/02": {
+  "image": "42",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "09/03": {
+  "image": "29",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": true,
+  "artist": "left",
+  "planted": null
+ },
+ "09/04": {
+  "image": "41",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "10/01": {
+  "image": "03",
+  "species": "sword_fern",
+  "against": "fern_02",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ },
+ "10/02": {
+  "image": "07",
+  "species": "english_oak",
+  "against": "island_tree_02",
+  "near": false,
+  "artist": "right",
+  "planted": null
+ },
+ "10/03": {
+  "image": "05",
+  "species": "norway_spruce",
+  "against": "pine_sapling_small",
+  "near": true,
+  "artist": "right",
+  "planted": null
+ },
+ "10/04": {
+  "image": "28",
+  "species": "norway_spruce",
+  "against": "fir_sapling",
+  "near": false,
+  "artist": "left",
+  "planted": null
+ }
+}
