@@ -135,3 +135,14 @@ reference has to be right. Bake and renderer were compared look by look in scene
   LOD1 and LOD3. Different plants: sizes changed.
 - The scorecard now says MISSING for a check that is due and does not exist, and NOT DUE for later milestones.
 - Repeatability: 34 of 34 species identical over three processes on 40c82f3; the six exemplars again on this commit.
+
+## Blind review tool, young trees, broader spruce
+
+- New: `sylva review <dir>` draws a batch of pictures from the commit's hash, and `--score` reads the answers. Six questions: name the
+  plant, eight seeds, defects, close-ups beside photos, artist's model or ours, new or old version. Prompts are in `quality/prompts`.
+- Trying it out showed three things at once. The spruce had become a thin dark column; it now has shorter outliers, a wider body and
+  brighter needles, still inside the published width. A small tree was a shrunken old one with shrunken needles; young spruces and oaks
+  now have fewer, shorter shoots with full-size leaves, a bare stem (oak) and rising boughs (spruce). And the fixed views' sun did not
+  follow the camera, so many views meant to be lit from the front were lit from behind.
+- Six exemplars: gates 1, 4 and 5 pass (spruce 96 or more of 100 seeds). Gate 6 at a glance fails, 15 of 30 rows, as before.
+- Known and not fixed: `add_exposed_roots` picks broadleaf roots by a list of species names, which gate 12 forbids.

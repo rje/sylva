@@ -59,3 +59,9 @@ the same assets.
   the fly agaric. Later milestones' species are listed as "not due" and no longer decide the gate.
 - **Gate 1:** 105 -> 208 planted cases, on four species.
 - **`--glance`:** gate 6 on each recipe's own plant only, for use between full runs. It can fail but never pass.
+- **Fixed views: the sun now follows the camera.** `views::fixed` measured the camera's direction from +x and the renderer measures the
+  sun's from +z, so "front" light came from any side once the camera turned. Only pictures for people and reviewers use these views; no
+  gate had used them. Seen on: saguaro bark at a random turn, nearly black before, lit after.
+- **Gate 8 inputs: cut-out masks added** for `fern_02`, `pine_sapling_small`, `island_tree_02` and `shrub_03`. Their glTF files name a
+  colour texture without transparency, so the leaves would have been drawn as solid cards, in Sylva's favour.
+- **New reviewer prompts** in `quality/prompts`. No earlier version to compare with.

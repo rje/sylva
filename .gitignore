@@ -8,3 +8,4 @@ __pycache__/
 /renders/
 
 .DS_Store
+/tools/*/target/

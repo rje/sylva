@@ -1,5 +1,8 @@
 //! Sylva headless CLI: `build`, `render`, `bench`, `list-species`.
 
+mod review;
+mod yardstick;
+
 use anyhow::Result;
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
@@ -155,6 +158,20 @@ enum Cmd {
         #[arg(long, default_value = "quality/scorecard.json")]
         json: PathBuf,
     },
+    /// Blind reviews: draw a batch of pictures from the commit's hash, or read the answers to one.
+    Review {
+        /// Folder of the batch.
+        dir: PathBuf,
+        /// Compare the answers in `<dir>/answers` with the key instead of making pictures.
+        #[arg(long)]
+        score: bool,
+        /// Allow uncommitted changes, to look at the pictures. Such a batch decides nothing.
+        #[arg(long)]
+        trial: bool,
+        /// Only these questions: name, variety, defects, closeup, yardstick, better.
+        #[arg(long, value_delimiter = ',')]
+        only: Vec<String>,
+    },
     /// Render the fixed views that every species is judged by.
     Views {
         species: Vec<String>,
@@ -301,6 +318,14 @@ fn main() -> Result<()> {
             let all = !quick && gates.is_empty();
             if card.iter().any(|g| g.status == sylva_verify::Status::Fail) || (all && passed < due) {
                 std::process::exit(1);
+            }
+        }
+        Cmd::Review { dir, score, trial, only } => {
+            if score {
+                review::score(&dir)?;
+            } else {
+                let limits = sylva_verify::Limits::load("quality/gates.toml".as_ref())?;
+                review::make(&dir, &limits.exemplars, &only, trial)?;
             }
         }
         Cmd::Views { species, only, light, seed, season, turn, size, tex_res, out } => {

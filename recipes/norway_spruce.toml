@@ -10,8 +10,8 @@ season = "summer"                 # default preview season
 variation = 1.0                   # shape only; sizes are drawn from [individuals]
 
 [growth]
-height = 30.0                     # target height (m)
-crown_radius = 4.0                # target horizontal crown/footprint radius (m)
+height = 28.0                     # target height (m)
+crown_radius = 4.4                # target horizontal crown/footprint radius (m)
 crown_base = 0.03                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.36               # base trunk/stem radius (m)
 pipe_exponent = 2.30              # Pipe Model taper exponent [2.0..2.6]
@@ -33,7 +33,7 @@ exposed_roots = 4                 # surface buttress root count [0..10]
 [conifer]
 whorl_tiers = 46                  # yearly rings of boughs
 branches_per_whorl = 5            # base limbs per tier (+/-1 jitter)
-crown_shape = 0.66                # crown taper exponent (1=cone, <0.6=umbrella)
+crown_shape = 0.54                # crown taper exponent (1=cone, <0.6=umbrella)
 droop_deg = 22.0                  # heavy alpine drooping limb skirts (deg)
 tip_upturn = 0.72                 # distal tip upward curl [0..1]
 bare_lower_fraction = 0.035       # fraction of bare lower bole [0..1]
@@ -60,7 +60,7 @@ leaf_width = 0.0020               # individual needle width (m)
 twig_length = 0.95                # prototype twig length (m)
 canopy_density = 1.28             # side sprays per 0.2 m of bough
 twig_color = [0.150, 0.072, 0.030]  # orange-brown young wood
-summer_color = [0.050, 0.098, 0.034] # deep olive green
+summer_color = [0.062, 0.114, 0.035] # deep olive green
 spring_color = [0.14, 0.28, 0.07] # bright spring flush tips
 autumn_color = [0.055, 0.125, 0.038] # evergreen autumn
 sss_color = [0.16, 0.32, 0.09]    # backlit translucency linear RGB [0..1]
@@ -69,9 +69,9 @@ cone_chance = 0.40                # cone spawn probability [0..1]
 
 # Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
 [individuals]
-height = [26.0, 34.5]
-crown_radius = [3.3, 4.05]
-trunk_radius = [0.26, 0.345]
+height = [23.9, 31.8]
+crown_radius = [3.8, 4.45]
+trunk_radius = [0.26, 0.305]
 leaf_length = [0.0155, 0.0265]
 leaf_width = [0.00145, 0.0021]
 cone_length = [0.101, 0.135]

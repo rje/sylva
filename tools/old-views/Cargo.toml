@@ -1,0 +1,20 @@
+# Draws plants with the code of commit febed74, for the control pictures of blind reviews. Needs that commit checked out:
+#   git worktree add --detach target/febed74 febed74
+#   CARGO_TARGET_DIR=target/old-views cargo build --release --manifest-path tools/old-views/Cargo.toml
+[package]
+name = "old-views"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+sylva-core = { path = "../../target/febed74/crates/sylva-core" }
+sylva-species = { path = "../../target/febed74/crates/sylva-species" }
+sylva-growth = { path = "../../target/febed74/crates/sylva-growth" }
+sylva-mesh = { path = "../../target/febed74/crates/sylva-mesh" }
+sylva-render = { path = "../../target/febed74/crates/sylva-render" }
+anyhow = "1"
+glam = "0.34"
+image = { version = "0.25", default-features = false, features = ["png"] }

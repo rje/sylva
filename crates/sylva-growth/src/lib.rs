@@ -13,9 +13,21 @@ use sylva_core::{
     GrowthSolver, LineageId, PlantGraph, PrototypeSpec, ProtoId, Season, SpeciesRecipe,
 };
 
+/// Size of a tree of this age as a share of the recipe's: fast at first, slower later.
+pub(crate) fn grown(age: f32) -> f32 {
+    if age < 0.25 { age * 2.05 } else { 0.35 + 0.65 * age }
+}
+
+/// Twig length of a tree that has reached `grown`, as a share of the recipe's.
+pub(crate) fn twig_share(grown: f32) -> f32 {
+    (grown * 1.6).sqrt().clamp(0.18, 1.0)
+}
+
 /// Build a deterministic `PlantGraph` from a `SpeciesRecipe` and seed.
 pub fn grow_plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -> PlantGraph {
-    let age = age.clamp(0.2, 1.5);
+    // Only the newer solvers know what a sapling looks like.
+    let least = if matches!(recipe.solver, GrowthSolver::Excurrent | GrowthSolver::Decurrent) { 0.01 } else { 0.2 };
+    let age = age.clamp(least, 1.5);
     let mut graph = match recipe.solver {
         GrowthSolver::PalubickiSelfOrg => palubicki::grow_broadleaf(recipe, seed, age, season),
         GrowthSolver::ConiferWhorled => conifer::grow_conifer(recipe, seed, age, season),

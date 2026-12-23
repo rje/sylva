@@ -19,8 +19,12 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let c = recipe.conifer.clone().unwrap_or(ConiferParams {
         whorl_tiers: 30, branches_per_whorl: 5, crown_shape: 1.0, droop_deg: 24.0, tip_upturn: 0.6, bare_lower_fraction: 0.05, dead_stub_count: 6,
     });
-    let grown = 0.35 + 0.65 * age;
-    let (height, spread) = (g.height * grown, g.crown_radius * grown);
+    let grown = crate::grown(age);
+    // Young trees are wider for their height, with fewer rings of shorter, livelier boughs.
+    let (height, spread) = (g.height * grown, g.crown_radius * grown.min(1.0).powf(-0.12) * grown);
+    let mature = grown.min(1.0).sqrt();
+    let share = crate::twig_share(grown);
+    graph.youth = 1.0 - share;
 
     let kinds = crate::parts::prototypes(&mut graph, recipe, root, &MIX);
 
@@ -38,17 +42,19 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         .map(|i| {
             let t = i as f32 / segs as f32;
             let flare = 1.0 + g.root_flare * 0.45 * (-t * height * 1.6).exp();
-            (r0 * (1.0 - t).powf(0.86) * flare).max(0.009)
+            (r0 * (1.0 - t).powf(0.86) * flare).max(0.009 * share)
         })
         .collect();
     let trunk = graph.branches.push_branch(root.child(0, 1), None, 0.0, 0, BranchRole::Trunk, age, 1.0, 1.0, &pts, &rads, &vec![Vec3::Z; segs + 1]);
-    crate::add_exposed_roots(&mut graph, recipe, root, age);
+    if grown > 0.3 {
+        crate::add_exposed_roots(&mut graph, recipe, root, age);
+    }
 
     let base_t = c.bare_lower_fraction.clamp(0.0, 0.8);
-    let tiers = c.whorl_tiers.max(4);
+    let tiers = (c.whorl_tiers as f32 * grown.min(1.0).powf(0.6)).round().max(5.0) as u32;
     let mut turn = rng.range(0.0, TAU);
     // No tree grows evenly: one side gets more light, and good and poor years leave the outline ragged.
-    let (sunny, lopsided, ragged) = (rng.range(0.0, TAU), rng.range(0.02, 0.24), rng.range(0.03, 0.20));
+    let (sunny, lopsided, ragged) = (rng.range(0.0, TAU), rng.range(0.02, 0.14), rng.range(0.03, 0.12));
     let mut luck = 0.0f32;
     for tier in 0..tiers {
         // Years get shorter toward the top of an old tree, and no two are alike.
@@ -69,15 +75,15 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
             // A cone with slightly hollow sides, full almost to the ground.
             let reach = spread * (1.0 - up).powf(c.crown_shape) * (0.86 + 0.14 * (up * 8.0).min(1.0)) * (1.0 + luck) * (1.0 + lopsided * (az - sunny).cos()) + 0.012 * height;
             // A bough that sags or rises has to be longer to reach as far.
-            let len = reach * 1.12 * r.range(0.82, 1.10) * if weak { r.range(0.45, 0.75) } else { 1.0 };
-            bough(&mut graph, recipe, &c, &kinds, trunk, lin, &mut r, Bough { at, az, up, len, weak });
+            let len = reach * 1.12 * r.range(0.88, 1.06) * if weak { r.range(0.45, 0.75) } else { 1.0 };
+            bough(&mut graph, recipe, &c, &kinds, trunk, lin, &mut r, Bough { at, az, up, len, weak, mature, share });
         }
     }
 
     // The leading shoot, and dead stubs below the living crown.
     let tip = kinds.of(TwigKind::Tip);
     place(&mut graph, Placed { proto: tip.pick(1.0, &mut rng), lineage: root.child(1, 0x11), branch: trunk, t: 1.0, turn: Quat::from_rotation_y(rng.range(0.0, TAU)), size: 0.85, light: 1.0 });
-    for i in 0..c.dead_stub_count {
+    for i in 0..(c.dead_stub_count as f32 * grown).round() as u32 {
         let lin = root.child(i, 0xDEAD);
         let mut r = lin.rng(1);
         let t = r.range(0.035, base_t.max(0.08) + 0.12);
@@ -99,13 +105,17 @@ struct Bough {
     up: f32,
     len: f32,
     weak: bool,
+    /// 1 on a full-grown tree.
+    mature: f32,
+    /// Twig length as a share of the recipe's.
+    share: f32,
 }
 
 #[allow(clippy::too_many_arguments)]
 fn bough(graph: &mut PlantGraph, recipe: &SpeciesRecipe, c: &ConiferParams, kinds: &crate::parts::Kinds, trunk: BranchId, lin: LineageId, r: &mut LineageRng, b: Bough) {
     let (p0, _, pr) = graph.branches.sample(trunk, b.at);
     let out = Vec3::new(b.az.cos(), 0.0, b.az.sin());
-    let old = (1.0 - b.up).powf(1.3);
+    let old = (1.0 - b.up).powf(1.3) * b.mature;
     // Angle above level where the bough leaves the trunk, then what its own weight and its tip do to it.
     let rise = (52.0 - (52.0 + c.droop_deg * 0.55) * old.powf(0.75) + r.range(-7.0, 7.0)).to_radians();
     let sag = c.droop_deg.to_radians() * old * r.range(0.8, 1.3);
@@ -120,19 +130,19 @@ fn bough(graph: &mut PlantGraph, recipe: &SpeciesRecipe, c: &ConiferParams, kind
         yaw += r.signed() * 0.30 * recipe.growth.gnarl;
         p += Vec3::new(yaw.cos() * el.cos(), el.sin(), yaw.sin() * el.cos()) * step;
         // Old boughs come to rest on the ground rather than in it.
-        p.y = p.y.max(0.25 + 0.1 * t);
+        p.y = p.y.max((0.25 + 0.1 * t) * b.share * b.share);
         pts.push(p);
     }
     let r0 = ((0.009 + 0.0080 * b.len) * if b.weak { 0.8 } else { 1.0 }).min(pr * 0.62);
-    let rads = radius_along(n + 1, r0, 0.0045, 0.8);
+    let rads = radius_along(n + 1, r0, r0.min(0.0045), 0.8);
     let light = 0.70 + 0.30 * b.up;
     let id = graph.branches.push_branch(lin, Some(trunk), b.at, 1, BranchRole::Bough, 1.0 - b.up, 1.0, light, &pts, &rads, &vec![Vec3::Y; n + 1]);
 
-    let twig = recipe.foliage.twig_length;
+    let twig = recipe.foliage.twig_length * b.share;
     let density = recipe.foliage.canopy_density.max(0.05);
     // Side sprays: longest a third of the way out, in a flat fan. The shaded inner part of the bough is bare.
     let bare = (0.06 + 0.10 * old).min(0.35 / b.len.max(0.8));
-    let gap = 0.20 / density;
+    let gap = 0.20 * b.share / density;
     let live = b.len * (1.0 - bare);
     let pairs = (live / gap).round().max(1.0) as u32;
     let put = |graph: &mut PlantGraph, kind, slot: u32, t: f32, turn: Quat, size: f32, r: &mut LineageRng| {
@@ -149,7 +159,7 @@ fn bough(graph: &mut PlantGraph, recipe: &SpeciesRecipe, c: &ConiferParams, kind
             let (_, tan, _) = graph.branches.sample(id, t);
             let flat = Vec3::new(-tan.z, 0.0, tan.x).normalize_or(out);
             // Length left to the bough's own outline, so the fan narrows to its tip.
-            let want = (b.len * (1.0 - t) * 0.62 + 0.24).min(b.len * 0.42 + 0.16).min(twig * 1.25) * r.range(0.82, 1.15);
+            let want = (b.len * (1.0 - t) * 0.62 + 0.24 * b.share).min(b.len * 0.42 + 0.16 * b.share).min(twig * 1.25) * r.range(0.82, 1.15);
             let aim = (tan * 0.72 + flat * side * r.range(0.70, 0.95) - Vec3::Y * (0.10 + 0.42 * old) * r.range(0.6, 1.3)).normalize();
             put(graph, TwigKind::Spray, i * 4 + u32::from(side > 0.0), t, crate::orient_twig(aim, Vec3::ZERO, r.range(-0.25, 0.25)), want / twig, r);
         }
@@ -159,21 +169,21 @@ fn bough(graph: &mut PlantGraph, recipe: &SpeciesRecipe, c: &ConiferParams, kind
             let (_, tan, _) = graph.branches.sample(id, t);
             let flat = Vec3::new(-tan.z, 0.0, tan.x).normalize_or(out);
             let aim = (tan + flat * r.range(-0.40, 0.40) + Vec3::Y * r.range(0.12, 0.34)).normalize();
-            put(graph, TwigKind::Spray, i * 4 + 0x4000, t, crate::orient_twig(aim, Vec3::ZERO, r.range(-0.4, 0.4)), (0.26 + 0.05 * b.len) * r.range(0.8, 1.2) / twig, r);
+            put(graph, TwigKind::Spray, i * 4 + 0x4000, t, crate::orient_twig(aim, Vec3::ZERO, r.range(-0.4, 0.4)), (0.26 * b.share + 0.05 * b.len) * r.range(0.8, 1.2) / twig, r);
         }
         // Shoots hanging under the bough, longer on older ones.
-        let hang = 0.35 + 0.60 * old;
+        let hang = (0.35 + 0.60 * old) * b.mature;
         if r.chance(hang) {
             let t = (t0 + r.range(-0.3, 0.3) / pairs as f32).clamp(0.03, 0.95);
             let swing = Quat::from_rotation_y(r.range(0.0, TAU)) * Quat::from_rotation_x(std::f32::consts::PI - r.range(0.02, 0.30));
             put(graph, TwigKind::Hanging, i * 4 + 2, t, swing, ((0.45 + 0.75 * old) * r.range(0.7, 1.3)).min(0.35 + 0.25 * b.len), r);
         }
         // Cones ripen in the sunlit top, near the ends of the boughs.
-        if b.up > 0.62 && t0 > 0.45 && r.chance(recipe.foliage.cone_chance * 0.6) {
+        if b.mature > 0.6 && b.up > 0.62 && t0 > 0.45 && r.chance(recipe.foliage.cone_chance * 0.6) {
             let turn = Quat::from_rotation_y(r.range(0.0, TAU)) * Quat::from_rotation_x(std::f32::consts::PI - r.range(0.0, 0.2));
             put(graph, TwigKind::Fruiting, i * 4 + 3, t0, turn, 1.0, r);
         }
     }
     let (_, tan, _) = graph.branches.sample(id, 1.0);
-    put(graph, TwigKind::Spray, 0xFFFF, 1.0, crate::orient_twig(tan, Vec3::ZERO, 0.0), (0.30 + 0.10 * b.len).min(twig) / twig, r);
+    put(graph, TwigKind::Spray, 0xFFFF, 1.0, crate::orient_twig(tan, Vec3::ZERO, 0.0), (0.30 * b.share + 0.10 * b.len).min(twig) / twig, r);
 }

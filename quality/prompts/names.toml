@@ -1,0 +1,7 @@
+# Answers that count as recognising a plant for gate 7: species or genus, and the family for grasses, mosses and fungi.
+english_oak = ["oak", "quercus"]
+norway_spruce = ["spruce", "picea"]
+saguaro_cactus = ["saguaro", "carnegiea"]
+sword_fern = ["sword fern", "polystichum", "holly fern", "christmas fern"]
+meadow_grass = ["grass", "fescue", "festuca", "poa", "poaceae"]
+amanita_mushroom = ["fly agaric", "amanita", "toadstool"]

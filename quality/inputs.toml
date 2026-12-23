@@ -9,6 +9,7 @@ license = "CC0-1.0"
 made = "modelled, with scanned leaves"
 gates = [8, 20]
 files = [
+  { path = "textures/fern_02_alpha_2k.png", url = "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/fern_02/fern_02_alpha_2k.png", sha256 = "f51eb9b8f9f4b25a882f8fe12d1ef53ba69448bac7e71396ec1f05b684e9ea75" },
   { path = "fern_02_2k.gltf", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/fern_02/fern_02_2k.gltf", sha256 = "50540d37531f93fd693d5340d5b3095c9d6d2834fa05c74bea797d54f290cb6a" },
   { path = "textures/fern_02_diff_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_diff_2k.jpg", sha256 = "9ee18172170728050871772e2cd6d8d37b52f9138e61b49b04486623f9caf84b" },
   { path = "textures/fern_02_arm_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_arm_2k.jpg", sha256 = "1eaf9bd29e2d83a77ca5d89bdddebcd9216b8b4ba244644580fe5b89bbe713f1" },
@@ -40,6 +41,7 @@ license = "CC0-1.0"
 made = "scan, cleaned up"
 gates = [8]
 files = [
+  { path = "textures/island_tree_02_leaves_alpha_2k.png", url = "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/island_tree_02/island_tree_02_leaves_alpha_2k.png", sha256 = "30c36ae0d9023400035f0af9d336ed5f73a84bf8a88c8e2bec8faa07d725992b" },
   { path = "island_tree_02_2k.gltf", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/island_tree_02/island_tree_02_2k.gltf", sha256 = "134b85d69f89fa6ad84555999ea02ae28ddf4713d4672e18e03d5917fd43ae62" },
   { path = "textures/island_tree_02_nor_gl_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/island_tree_02/island_tree_02_nor_gl_2k.jpg", sha256 = "3b088058cd9c8759f1ee223fad90f860257f574ae2ba7401cd4982c687b853cf" },
   { path = "textures/island_tree_02_diff_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/island_tree_02/island_tree_02_diff_2k.jpg", sha256 = "2ca2706adc5bde6bc46fa4a4680041a1797cf6684a31629259559935a97e0057" },
@@ -60,6 +62,7 @@ license = "CC0-1.0"
 made = "modelled from photographs"
 gates = [8]
 files = [
+  { path = "textures/pine_sapling_small_twig_alpha_2k.png", url = "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/pine_sapling_small/pine_sapling_small_twig_alpha_2k.png", sha256 = "0d471fe538f67d85fb5d4d19b02ad88a5c31b18f83bdb5b9c40eb2f3e16e98f6" },
   { path = "pine_sapling_small_2k.gltf", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/pine_sapling_small/pine_sapling_small_2k.gltf", sha256 = "1869e078ec82aaa9cad002ad5be76538dac77bf5efd9ad98b2a0e6c11cca7c18" },
   { path = "textures/pine_sapling_small_bark_arm_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_sapling_small/pine_sapling_small_bark_arm_2k.jpg", sha256 = "7afccadf4d239dfbcb99338067bf1b4d0c3316b42021ac2d7cdf17f8dddb7346" },
   { path = "textures/pine_sapling_small_twig_nor_gl_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/pine_sapling_small/pine_sapling_small_twig_nor_gl_2k.jpg", sha256 = "b28ea2a70a480b1931f328315fbe65a57e3db723c506839f670ced2626482a26" },
@@ -77,6 +80,7 @@ license = "CC0-1.0"
 made = "modelled"
 gates = [8]
 files = [
+  { path = "textures/shrub_03_alpha_2k.png", url = "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/shrub_03/shrub_03_alpha_2k.png", sha256 = "250606877093a81e791cc52e434f271a843838e6bed460a1c88a1955f52af50c" },
   { path = "shrub_03_2k.gltf", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/shrub_03/shrub_03_2k.gltf", sha256 = "68c6c0d1f0866a08ade5cdcd0e7db4c70416415c95e719d4ae38d119402d1fd4" },
   { path = "shrub_03.bin", url = "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/shrub_03/shrub_03.bin", sha256 = "bf4df21e6d2a2bc5f00b4c9142f776171fe7da00cf960001825748067af542b6" },
   { path = "textures/shrub_03_nor_gl_2k.jpg", url = "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/shrub_03/shrub_03_nor_gl_2k.jpg", sha256 = "d6ca015d7a283c772be266925fa4a4de6b133791c1f54a7606f6349f2fd9d451" },

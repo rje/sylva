@@ -47,7 +47,8 @@ fn fork_spot(a: &GeneratedAsset) -> Option<Vec3> {
 }
 
 fn settings(light: Light, sight: Vec3) -> RenderSceneSettings {
-    let azimuth = sight.z.atan2(sight.x).to_degrees();
+    // The renderer measures azimuth from +z towards +x.
+    let azimuth = sight.x.atan2(sight.z).to_degrees();
     let (turn, elevation, intensity) = match light {
         Light::Front => (35.0, 42.0, 2.8),
         Light::Back => (160.0, 28.0, 2.8),

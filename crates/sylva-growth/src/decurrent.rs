@@ -26,13 +26,15 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let mut rng = root.rng(0xDEC0);
     let kinds = crate::parts::prototypes(&mut graph, recipe, root, &MIX);
     let g = &recipe.growth;
-    let grown = 0.35 + 0.65 * age;
+    let grown = crate::grown(age);
     let (height, spread, r_base) = (g.height * grown, g.crown_radius * grown, g.trunk_radius * grown);
-    let twig = recipe.foliage.twig_length;
+    let share = crate::twig_share(grown);
+    graph.youth = 1.0 - share;
+    let twig = recipe.foliage.twig_length * share;
 
-    let step = (spread * 0.045).clamp(0.12, 0.45);
-    let light = light_cloud(recipe, &mut rng, height, spread, twig);
-    let mut nodes = colonise(recipe, &mut rng, height, spread, step, &light);
+    let step = (spread * 0.045).clamp(0.12 * share, 0.45);
+    let light = light_cloud(recipe, &mut rng, height, spread, twig, grown);
+    let mut nodes = colonise(recipe, &mut rng, height, spread, step, &light, crown_base(recipe, grown));
 
     // Children always follow their parent, so one pass back to front adds up the ends.
     for i in (1..nodes.len()).rev() {
@@ -43,7 +45,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         nodes[p].ends += e;
     }
     // Area rule: thickness follows the ends a limb feeds, from a twig's own up to the trunk's.
-    let r_tip = 0.0065f32;
+    let r_tip = 0.0065 * share;
     let power = (r_base / r_tip).ln() / nodes[0].ends.max(2.0).ln();
     let radius = |n: &Node| (r_tip * n.ends.max(1.0).powf(power)).min(r_base);
 
@@ -86,7 +88,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         let ups: Vec<Vec3> = path.iter().map(|&i| nodes.get(i).map_or(Vec3::Y, |n| up_hint(n.dir))).collect();
         let sun = (pts.last().unwrap().y / height).clamp(0.0, 1.0);
         let id = graph.branches.push_branch(lin, on.map(|o| o.0), on.map_or(0.0, |o| o.1), order, role, age, 1.0, sun, &pts, &rads, &ups);
-        if order == 0 {
+        if order == 0 && grown > 0.3 {
             crate::add_exposed_roots(&mut graph, recipe, root, age);
         }
 
@@ -97,7 +99,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
             for &kid in node.kids.iter().filter(|&&n| path.get(k + 1) != Some(&n)) {
                 queue.push_back((i, kid, Some((id, t)), order.saturating_add(1)));
             }
-            twigs(&mut graph, recipe, &kinds, lin, id, node, t, k as u32, height);
+            twigs(&mut graph, recipe, &kinds, lin, id, node, t, k as u32, [height, spread]);
         }
     }
     graph
@@ -128,7 +130,7 @@ fn straighten(nodes: &mut [Node], radius: &impl Fn(&Node) -> f32) {
 
 /// Leafy (in winter: bare) twigs on the thin outer wood.
 #[allow(clippy::too_many_arguments)]
-fn twigs(graph: &mut PlantGraph, recipe: &SpeciesRecipe, kinds: &crate::parts::Kinds, lin: LineageId, id: BranchId, node: &Node, t: f32, slot: u32, height: f32) {
+fn twigs(graph: &mut PlantGraph, recipe: &SpeciesRecipe, kinds: &crate::parts::Kinds, lin: LineageId, id: BranchId, node: &Node, t: f32, slot: u32, [height, spread]: [f32; 2]) {
     let mut r = lin.child(slot, 0x7D).rng(1);
     let end = node.kids.is_empty();
     // Full density at the ends, thinning out within a few forks.
@@ -150,16 +152,21 @@ fn twigs(graph: &mut PlantGraph, recipe: &SpeciesRecipe, kinds: &crate::parts::K
         let kind = if r.chance(0.25) { TwigKind::Fruiting } else { TwigKind::Spray };
         let turn = crate::orient_twig(aim, out, r.range(-0.5, 0.5));
         let depth = Vec3::new(node.at.x, 0.0, node.at.z).length();
-        let light = (0.4 * node.at.y / height + 0.6 * depth / recipe.growth.crown_radius).clamp(0.0, 1.0);
+        let light = (0.4 * node.at.y / height + 0.6 * depth / spread).clamp(0.0, 1.0);
         let proto = kinds.of(kind).pick(light, &mut r);
         place(graph, Placed { proto, lineage: lin.child(slot * 8 + k, 0x7E), branch: id, t, turn, size: r.range(0.8, 1.2), light });
     }
 }
 
+/// Where the crown starts, as a share of the height. A young tree shows its stem; the low limbs of an old one have sunk.
+fn crown_base(recipe: &SpeciesRecipe, grown: f32) -> f32 {
+    recipe.growth.crown_base + 0.30 * (1.0 - grown.min(1.0).sqrt())
+}
+
 /// Points of light: billows heaped into a dome, mostly in their outer shells, with sky between them.
-fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f32, twig: f32) -> Vec<Vec3> {
+fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f32, twig: f32, grown: f32) -> Vec<Vec3> {
     let g = &recipe.growth;
-    let low = height * g.crown_base;
+    let low = height * crown_base(recipe, grown);
     // Leave room for the twigs, so the finished tree has the height and width asked for.
     let (top, wide) = (height - twig * 0.75, spread - twig * 0.75);
     let half = (top - low) * 0.5;
@@ -179,7 +186,7 @@ fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread
         billows.push((c, size * wide.min(half * 1.25)));
     }
     let area: f32 = billows.iter().map(|b| b.1 * b.1).sum();
-    let total = g.max_branches as f32 * 3.0;
+    let total = g.max_branches as f32 * 3.0 * grown.min(1.0).powf(1.2);
     let mut out = Vec::new();
     // Some light reaches the inside, so limbs fork on their way out instead of running bare to the surface.
     let middle = belt;
@@ -195,7 +202,7 @@ fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread
             let p = *c + rng.unit_vec3() * (r * rng.next_f32().powf(0.28));
             let flat = Vec3::new(p.x, 0.0, p.z).length();
             // Leaves hang low at the rim of the crown, not beside the bole.
-            if p.y > skirt(recipe, height, spread, p) && p.y < top && flat < wide {
+            if p.y > skirt(crown_base(recipe, grown), height, spread, p) && p.y < top && flat < wide {
                 out.push(p);
             }
         }
@@ -204,11 +211,11 @@ fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread
 }
 
 /// Lowest height at which leafy wood grows: down near the ground at the rim of the crown, well up beside the bole.
-fn skirt(recipe: &SpeciesRecipe, height: f32, spread: f32, p: Vec3) -> f32 {
-    height * recipe.growth.crown_base * (1.6 - 1.05 * (p.x.hypot(p.z) / spread).min(1.0))
+fn skirt(base: f32, height: f32, spread: f32, p: Vec3) -> f32 {
+    height * base * (1.6 - 1.05 * (p.x.hypot(p.z) / spread).min(1.0))
 }
 
-fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f32, step: f32, light: &[Vec3]) -> Vec<Node> {
+fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f32, step: f32, light: &[Vec3], base: f32) -> Vec<Node> {
     let g = &recipe.growth;
     let mut nodes = vec![Node { at: Vec3::ZERO, dir: Vec3::Y, parent: 0, kids: vec![], ends: 0.0 }];
     let add = |nodes: &mut Vec<Node>, parent: usize, at: Vec3| {
@@ -291,7 +298,7 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
             let d = if back < 0.0 { (d - nodes[n].dir * back).normalize_or(nodes[n].dir) } else { d };
             let at = nodes[n].at + d * (step * rng.range(0.8, 1.2));
             // A node pulled both ways at once would grow the same shoot again and again.
-            if nodes[n].kids.len() < 3 && at.y > skirt(recipe, height, spread, at) && nodes[n].kids.iter().all(|&k| nodes[k].at.distance(at) > step * 0.55) {
+            if nodes[n].kids.len() < 3 && at.y > skirt(base, height, spread, at) && nodes[n].kids.iter().all(|&k| nodes[k].at.distance(at) > step * 0.55) {
                 add(&mut nodes, n, at);
             }
         }

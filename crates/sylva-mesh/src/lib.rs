@@ -169,6 +169,13 @@ pub fn mesh_plant(
     opts: MeshOptions,
     growth_ms: f32,
 ) -> GeneratedAsset {
+    // A sapling's shoots are shorter than its species' usual ones, with the same leaves.
+    let young = (graph.youth > 0.0).then(|| {
+        let mut r = recipe.clone();
+        r.foliage.twig_length *= 1.0 - graph.youth;
+        r
+    });
+    let recipe = young.as_ref().unwrap_or(recipe);
     let mut asset = if families::is_specialized(recipe.solver) {
         families::build_specialized_asset(recipe, graph.species_seed, season, opts.draft, opts.texture_res)
     } else {

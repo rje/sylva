@@ -343,6 +343,9 @@ pub struct PlantGraph {
     pub details: Vec<SurfaceDetail>,
     /// Crown height captured before declarative `[[edits]]` (anchors PrunePlane overlay accurately).
     pub unpruned_height: f32,
+    /// How much shorter than the recipe's this plant's twigs are, `[0, 1)`: a sapling bears the same needles and leaves as
+    /// an old tree, on shorter shoots.
+    pub youth: f32,
 }
 
 impl PlantGraph {
