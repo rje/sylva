@@ -134,6 +134,18 @@ fn foot(a: &mut GeneratedAsset, bad: bool, lim: GeometryLimits) {
     push(Some(limb), [base + Vec3::Y, base + Vec3::new(1.0, 1.0, 0.0)], 0.04);
 }
 
+/// A limb with a quarter turn in it, a little tighter or wider than the limb is thick.
+fn kink(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
+    let (r, base) = (0.1, Vec3::new(50.0, 0.0, 0.0));
+    let bend = r * if bad { 0.85 } else { 1.25 };
+    let mut points = vec![base, base + Vec3::Y * 0.5, base + Vec3::Y * (1.0 - bend * 0.5)];
+    points.extend((0..=8).map(|k| (k as f32 / 8.0 * 1.4 * std::f32::consts::FRAC_PI_2).sin_cos()).map(|(s, c)| base + Vec3::new(bend * (1.0 - c), 1.0 + bend * s, 0.0)));
+    let (end, d) = (points[points.len() - 1], (points[points.len() - 1] - points[points.len() - 2]).normalize());
+    points.extend([end + d * 0.3, end + d * 0.6]);
+    let n = points.len();
+    a.graph.branches.push_branch(sylva_core::LineageId(0), None, 0.0, 0, sylva_core::BranchRole::Branch, 1.0, 1.0, 1.0, &points, &vec![r; n], &vec![Vec3::Z; n]);
+}
+
 /// One face of a closed shape turned inside out, normals and all.
 fn turn_face(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
     let p = tetra(Vec3::new(50.0, 0.0, 0.0), 0.1);
@@ -142,7 +154,7 @@ fn turn_face(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
     add(&mut a.skeleton_mesh, &[x, y, z], &[[0, 1, 2]]);
 }
 
-const CASES: [(&str, Damage, Count); 9] = [
+const CASES: [(&str, Damage, Count); 10] = [
     ("normals turned away from the face", turn_normals, |r| r.inverted),
     ("face turned inside out with its normals", turn_face, |r| r.inverted),
     ("triangle squashed flat", squash_triangle, |r| r.degenerate),
@@ -152,6 +164,7 @@ const CASES: [(&str, Damage, Count); 9] = [
     ("part beside a shape instead of buried in it", bury, |r| r.floating),
     ("part lifted off its neighbour", lift_off_part, |r| r.floating),
     ("foot of a branch sticking out behind its parent", foot, |r| r.exposed_feet),
+    ("limb bent tighter than it is thick", kink, |r| r.kinks),
 ];
 
 /// Renders a plant and changes the picture by known amounts. Returns what was judged wrongly.

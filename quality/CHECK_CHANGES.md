@@ -94,3 +94,7 @@ the same assets.
 - **Gate 6, 23 December 2026: the pictures it compares use new mips.** The check, its views and limits are unchanged, but levels are drawn with mips
   that keep coverage region by region (see `LOG.md`). Those same mips must ship with the textures, or an engine that makes its own will
   not look like the pictures judged here. Not shipped yet: due with KTX2 export.
+- **Gate 4 stricter, 23 December 2026: kinked limbs.** Wood may not bend tighter than its own radius, measured along the drawn curve over a stretch as long
+  as the limb is thick. That is geometry, not taste: past it the bark on the inside runs into itself. One planted case, a turn at 0.85 of the radius (caught)
+  and at 1.25 (let through). All 34 species pass it today, so no result changes. It was written for a corner reviewers saw on an oak limb; that
+  turned out to be a branch foot sticking out, cured by the joints of d174137. The tightest bend on the 24 full-grown and 12 young oaks checked is 1.66 radii.

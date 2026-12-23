@@ -59,6 +59,7 @@ pub struct GeometryGate {
     pub open_edges_max: usize,
     pub floating_max: usize,
     pub exposed_feet_max: usize,
+    pub kinks_max: usize,
     /// Younger plants checked besides the full-grown ones, as shares of full age, each on this many seeds.
     pub young_ages: Vec<f32>,
     pub young_seeds: u64,
@@ -78,6 +79,7 @@ impl GeometryGate {
             && r.open_edges <= self.open_edges_max
             && r.floating <= self.floating_max
             && r.exposed_feet <= self.exposed_feet_max
+            && r.kinks <= self.kinks_max
     }
 }
 
@@ -238,13 +240,13 @@ fn check_geometry(req: &Request, due: &[SpeciesRecipe]) -> (Status, String, Vec<
     }
     let clean = |only_due: bool| rows.iter().filter(|r| lim.accepts(&r.1) && (is_due(&r.0) || !only_due)).count();
     let mut details = vec![format!(
-        "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}{:>7}",
-        "species", "tris", "inverted", "degenerate", "non-manifold", "open edges", "floating", "feet"
+        "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}{:>7}{:>7}",
+        "species", "tris", "inverted", "degenerate", "non-manifold", "open edges", "floating", "feet", "kinks"
     )];
     for (id, r) in &rows {
         details.push(format!(
-            "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}{:>7}{}",
-            id, r.triangles, r.inverted, r.degenerate, r.non_manifold, r.open_edges, r.floating, r.exposed_feet,
+            "{:<22}{:>9}{:>10}{:>12}{:>14}{:>12}{:>10}{:>7}{:>7}{}",
+            id, r.triangles, r.inverted, r.degenerate, r.non_manifold, r.open_edges, r.floating, r.exposed_feet, r.kinks,
             if lim.accepts(r) { "" } else if is_due(id) { "  <-" } else { "  not due" }
         ));
         details.extend(r.notes.iter().take(4).map(|n| format!("    {n}")));

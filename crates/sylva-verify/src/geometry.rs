@@ -28,6 +28,8 @@ pub struct GeometryReport {
     pub floating: usize,
     /// Branches whose foot shows on the far side of the branch it grows from.
     pub exposed_feet: usize,
+    /// Places where wood bends tighter than it is thick, so that the bark on the inside runs into itself.
+    pub kinks: usize,
     /// Where the floating parts are, worst first.
     pub notes: Vec<String>,
 }
@@ -214,6 +216,44 @@ pub fn exposed_feet(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
     out
 }
 
+/// Places where a limb turns so sharply that its bark folds: its curve is tighter than its own radius. Returns each place
+/// and the radius of the curve there as a share of the limb's, tightest first.
+pub fn kinks(asset: &GeneratedAsset) -> Vec<(Vec3, f32)> {
+    const PER_SEGMENT: usize = 12;
+    let b = &asset.graph.branches;
+    let mut out = Vec::new();
+    for i in (0..b.len()).filter(|&i| !b.severed.get(i).copied().unwrap_or(false)) {
+        let id = sylva_core::BranchId(i as u32);
+        let n = (b.points(id).len().max(2) - 1) * PER_SEGMENT;
+        let along: Vec<(Vec3, Vec3, f32)> = (0..=n).map(|k| b.sample(id, k as f32 / n as f32)).collect();
+        // The first stretch lies inside the branch it grows from.
+        let hidden = b.parent[i].map_or(0.0, |p| b.sample(p, b.parent_t[i]).2);
+        let mut walked = vec![0.0f32];
+        along.windows(2).for_each(|w| walked.push(walked[walked.len() - 1] + w[0].0.distance(w[1].0)));
+        let mut worst: Option<(Vec3, f32)> = None;
+        let mut to = 0;
+        for from in 0..=n {
+            let (_, d, r) = along[from];
+            // Direction is compared over a stretch as long as the limb is thick across.
+            while to < n && walked[to] - walked[from] < 2.0 * r {
+                to += 1;
+            }
+            let run = walked[to] - walked[from];
+            if walked[from] < hidden || run < 2.0 * r {
+                continue;
+            }
+            let turn: f32 = (from..to).map(|k| along[k].1.angle_between(along[k + 1].1)).sum::<f32>().min(d.angle_between(along[to].1) * 1.05);
+            let tight = run / turn.max(1e-6) / r;
+            if tight < worst.map_or(1.0, |w| w.1) {
+                worst = Some((along[(from + to) / 2].0, tight));
+            }
+        }
+        out.extend(worst);
+    }
+    out.sort_by(|a, b| a.1.total_cmp(&b.1));
+    out
+}
+
 /// Groups of triangles that touch neither each other's group nor anything for which `anchored` holds.
 /// Returns the size and centre of each, largest first.
 pub fn floating(m: &MeshData, tol: f32, anchored: impl Fn(&Tri) -> bool) -> Vec<(usize, Vec3)> {
@@ -357,6 +397,11 @@ pub fn check(asset: &GeneratedAsset, lim: GeometryLimits) -> GeometryReport {
     r.exposed_feet = feet.len();
     if let Some((p, d)) = feet.first() {
         r.notes.push(format!("{} branch feet show, worst by {:.1} mm near ({:.2}, {:.2}, {:.2})", feet.len(), d * 1000.0, p.x, p.y, p.z));
+    }
+    let bends = kinks(asset);
+    r.kinks = bends.len();
+    if let Some((p, k)) = bends.first() {
+        r.notes.push(format!("{} limbs bend tighter than they are thick, tightest {k:.2} of their radius near ({:.2}, {:.2}, {:.2})", bends.len(), p.x, p.y, p.z));
     }
     let organs = &asset.graph.organs;
     let mut note = |what: String, parts: &[(usize, Vec3)]| {

@@ -270,3 +270,12 @@ pass; the full one, with every seed and season, has not been run on this code.
 - Left on the saguaro: levels come out about 5% darker in the renderer than the baker predicts, probably because the renderer's
   softer shadows shade thin cards. Finer shadows in the baker (4096 px) took LOD0 from 7 to 3 bad views but doubled the bake, so they were left out.
 - Clippy clean, 39 tests pass, gate 4 passes on the six. Gates 1 and 5 were not rerun for this change, which touches no plant shape.
+
+**Full detail pass, 9629083.** All seeds and seasons, bad views of 85 (LOD0, 1, 2, 3, impostor): grass 0 0 0 0 0; fern 0 0 0 0 2; fly agaric 0 0 0 0 1; oak 0 2 5 8 0;
+spruce 3 4 0 15 9; saguaro 12 15 31 45 36. Gate 6 fails, 16 of 30 rows clean; 24 of 24 switches pass. The quick pass had missed the oak: in winter its bare
+twigs lose up to 27% of their cover at LOD3.
+
+**Fly agaric, after the third review.** Reviewers named caps like thin plates, a stiff zigzag ring, flat chips for warts and a plastic look. Caps are now solid, with a nearly
+level underside; the ring hangs like a lampshade and has a crumbly hem; warts are lumps of uneven size; the stem has torn fibres, scales and the veil's ridges on
+its bulb. Stems are a little stouter and caps wider within the published ranges. Gate 4 clean, gate 5 99 of 100, gate 6 unchanged (one impostor view of 85).
+- Worse: 133K triangles stored, was 83K.

@@ -26,6 +26,8 @@ open_edges_max = 0
 floating_max = 0
 # Branches whose foot shows behind the branch it grows from.
 exposed_feet_max = 0
+# Limbs that bend tighter than their own radius. That is where a round limb's bark starts to run into itself.
+kinks_max = 0
 # Saplings are part of the product too: shares of full age, and seeds checked at each.
 young_ages = [0.05, 0.15, 0.4]
 young_seeds = 4
