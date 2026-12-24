@@ -85,7 +85,8 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         }
         if let Some(form) = &form.legs && order < 2 {
             // The trunk flows into its limbs, however thin the shoots they feed.
-            let mut wide = if order == 0 { 0.0 } else { r_base * form.shoulder };
+            // Further up the trunk is thin itself, and a limb is never stouter than what carries it.
+            let mut wide = on.filter(|_| order > 0).map_or(0.0, |(on, t)| (r_base * form.shoulder).min(graph.branches.sample(on, t).2 * 0.84));
             for k in 1..rads.len() {
                 if order == 0 && pts[k].y > form.join * grown.min(1.0) * 1.3 {
                     wide = f32::max(wide, rads[k - 1]);

@@ -168,13 +168,14 @@ impl Core {
 }
 
 /// Whether a point of a branch's foot is where it may be: past the parent's middle it has to stay inside the parent's bark, and
-/// in front of that the foot widens no faster than the parent's side falls away.
-fn seated(parent: &Core, s: f32, reach: f32, out: Vec3, pos: Vec3) -> bool {
+/// in front of that the foot widens no faster than the parent's side falls away. Where the parent bends, its middle is taken
+/// at the joint (`foot`, and the way the branch leaves there) as well as beside the point.
+fn seated(parent: &Core, s: f32, reach: f32, out: Vec3, (foot, away): (Vec3, Vec3), pos: Vec3) -> bool {
     let (axis, tan, room) = parent.near(s, reach, pos);
     let flat = pos - axis - tan * (pos - axis).dot(tan);
     let ahead = (out - tan * out.dot(tan)).normalize_or(out);
-    let x = flat.dot(ahead);
-    if x <= 0.0 { flat.length() <= room } else { (flat - ahead * x).length() <= room + 0.5 * x }
+    let x = flat.dot(ahead).min((pos - foot).dot(away)).max(0.0);
+    (flat - ahead * x).length() <= room + 0.5 * x
 }
 
 /// The share of its size at which a ring of bark round `middle` is seated in the parent. Whole rings shrink, so none can fold.
@@ -368,10 +369,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             if let Some(ref sdf) = sdf_union {
                 if is_trunk {
                     let cut_y = (sdf.trunk_cut_y - 0.08).max(raw_pts[0].y);
-                    // At the top a trunk can bend over and carry on downwards as a limb. `seamless` recipes keep all of it; the
-                    // others lose what lies more than a metre above its end, as they always have.
-                    let end = raw_pts.last().copied().unwrap().y;
-                    let top_y = if recipe.collar.seamless > 0.0 { raw_pts.iter().fold(end, |top, p| top.max(p.y)) } else { end } + 1.0;
+                    // At the top a trunk can bend over and carry on downwards as a limb, so its end is not its highest point.
+                    let top_y = raw_pts.iter().fold(f32::MIN, |top, p| top.max(p.y)) + 1.0;
                     if let Some((fy0, fy1)) = sdf.fork_y_range {
                         let (p_lo, r_lo) = slice_y(raw_pts, raw_rads, cut_y, fy0 + 0.08);
                         if p_lo.len() >= 2 {
@@ -466,12 +465,14 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
 
             let host = graph.branches.parent[i].filter(|_| !sdf_trimmed && !is_trunk && !is_root).and_then(|p| {
                 let (t, known) = (graph.branches.parent_t[i], &cores[p.0 as usize]);
-                let (foot, _, thick) = graph.branches.sample(p, t);
+                let (foot, axis, thick) = graph.branches.sample(p, t);
                 let at = known.first()?.place(foot);
                 let core = known[1..].iter().find(|c| c.covers(at)).unwrap_or(&known[0]);
                 // Which side it leaves on shows best where it comes clear of its parent.
                 let clear = pts.iter().find(|q| core.near(at, thick * 4.0, **q).0.distance(**q) > thick).unwrap_or(&pts[pts.len() - 1]);
-                Some((core, at, (*clear - pts[0]).normalize_or(Vec3::X), thick * 4.0))
+                let out = (*clear - pts[0]).normalize_or(Vec3::X);
+                let away = (out - axis * out.dot(axis)).normalize_or(out);
+                Some((core, at, out, thick * 4.0, (foot, away)))
             });
             // Smooth single-point recessed collar root inside parent (eliminates artificial p_neck S-bend kink!)
             let mut hidden_root: Option<(Vec3, f32)> = None;
@@ -494,7 +495,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     graph.branches.sample(pid, graph.branches.parent_t[i]);
                 let r0 = rads[0].max(0.004);
                 // The bark that is there to hide in can be thinner than planned, most of all near a tip.
-                let deep = host.map_or(prad, |(core, at, _, near)| prad.min(core.near(at, near, pts[0]).2 * 1.3));
+                let deep = host.map_or(prad, |(core, at, _, near, _)| prad.min(core.near(at, near, pts[0]).2 * 1.3));
                 let out_dir = (pts[1] - pts[0]).normalize_or(Vec3::X);
                 let p_out_n = (out_dir - ptan * out_dir.dot(ptan)).normalize_or(out_dir);
                 parent_tan_opt = Some(ptan);
@@ -504,6 +505,11 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                 let p_root = pts[0]
                     - out_dir * (deep * if is_acute { 0.30 } else { 0.55 }).min(r0 * 1.65)
                     - ptan * (deep * if is_acute { 0.14 } else { 0.28 }).min(r0 * 0.90);
+                // Where the parent is pinched, a foot of full length would come out on its other side.
+                let p_root = host.map_or(p_root, |(core, at, out, near, foot)| {
+                    let back = |k: f32| pts[0].lerp(p_root, k);
+                    [1.0, 0.75, 0.55, 0.4].into_iter().map(back).find(|&p| seated(core, at, near, out, foot, p)).unwrap_or(back(0.3))
+                });
                 let r_root = if is_acute {
                     (r0 * 1.12).min(prad * 0.94).max(r0 * 1.04)
                 } else {
@@ -952,11 +958,11 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     m.bone_ids2.push(v_b1);
                     m.bone_weights2.push(v_w0);
                 }
-                if let Some((parent, at, out, near)) = host
+                if let Some((parent, at, out, near, foot)) = host
                     && r_s[ri] < near
                 {
                     let (middle, from) = (p + origin_shift, m.positions.len() - ring_stride);
-                    let k = fit(&m.positions[from..], middle, |q| seated(parent, at, near, out, q));
+                    let k = fit(&m.positions[from..], middle, |q| seated(parent, at, near, out, foot, q));
                     m.positions[from..].iter_mut().for_each(|q| *q = middle + (*q - middle) * k);
                 }
             }
@@ -1375,4 +1381,29 @@ pub fn build_proxy_mesh(graph: &PlantGraph, _recipe: &SpeciesRecipe) -> MeshData
         m.indices.extend_from_slice(&[a, b, cc]);
     }
     m
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The top of this birch bends over and hangs well below its highest point. All of it has bark.
+    #[test]
+    fn a_trunk_that_bends_over_is_drawn_whole() {
+        let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/silver_birch.toml")).unwrap();
+        let seed = recipe.default_seed + 3 * 7919;
+        let recipe = recipe.individual(seed);
+        let graph = sylva_growth::grow_plant(&recipe, seed, recipe.age, recipe.season);
+        let (pts, rads) = (graph.branches.points(BranchId(0)), graph.branches.radii(BranchId(0)));
+        let highest = pts.iter().fold(0.0f32, |top, p| top.max(p.y));
+        assert!(highest > pts.last().unwrap().y + 1.0, "this birch no longer bends over");
+        let wind = WindTable::new(&graph, &[]);
+        let bark = build_skeleton_mesh(&graph, &recipe, &wind, false);
+        for (p, r) in pts.iter().zip(rads).filter(|(p, _)| p.y > highest * 0.6) {
+            // A trunk's own bark goes all the way round it, where a twig that starts there leaves to one side.
+            let near: Vec<Vec3> = bark.positions.iter().map(|q| *q - *p).filter(|d| d.length() < r * 3.0 + 0.08).collect();
+            let round = [Vec3::X, Vec3::NEG_X, Vec3::Z, Vec3::NEG_Z].iter().all(|d| near.iter().any(|q| q.dot(*d) > r * 0.4));
+            assert!(near.len() > 40 && round, "no bark round the trunk at {p}: {} points", near.len());
+        }
+    }
 }

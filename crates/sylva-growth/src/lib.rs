@@ -302,6 +302,24 @@ mod tests {
     }
 
     #[test]
+    fn limbs_are_no_stouter_than_what_carries_them() {
+        for text in [include_str!("../../../recipes/twisted_hollow_tree.toml"), include_str!("../../../recipes/world_tree.toml")] {
+            let recipe = SpeciesRecipe::from_toml(text).unwrap();
+            for k in 0..4 {
+                let b = grow_plant(&recipe, recipe.default_seed + k * 7919, 1.0, Season::Summer).branches;
+                for i in 1..b.len() {
+                    let (id, on, t) = (sylva_core::BranchId(i as u32), b.parent[i].unwrap(), b.parent_t[i]);
+                    let (foot, _, thick) = b.sample(on, t);
+                    // The legs run beside the trunk; only what starts in the middle of its parent grows out of it.
+                    if t < 0.97 && b.role[i] != sylva_core::BranchRole::Root && b.points(id)[0].distance(foot) < 1e-3 {
+                        assert!(b.radii(id)[0] <= thick * 1.001, "{} {k}: limb {i} is {} thick on {thick}", recipe.id, b.radii(id)[0]);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
     fn growth_is_deterministic_across_seeds_and_runs() {
         let r = test_recipe(GrowthSolver::PalubickiSelfOrg);
         let a = grow_plant(&r, 77, 1.0, Season::Summer);
