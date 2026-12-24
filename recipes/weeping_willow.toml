@@ -44,6 +44,7 @@ base_moss = 0.26                  # basal moss blend [0..1]
 
 [collar]
 top = { fixed = 3.8 }             # height of the sculpted base (m)
+second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape

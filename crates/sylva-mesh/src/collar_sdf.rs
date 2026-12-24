@@ -1066,11 +1066,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     }
 
     // 3b. Union low `order == 2` branches attaching onto unioned primary boughs within `stub_target`
-    // so hero BL/BR forks on maple, olive, oak, willow, and birch have seamless SDF collars!
-    if matches!(
-        recipe.id.as_str(),
-        "japanese_maple" | "olive_tree" | "english_oak" | "weeping_willow" | "silver_birch"
-    ) {
+    // so forks close to the trunk have seamless SDF collars!
+    if recipe.collar.second_order {
         let base_unioned: Vec<(usize, f32)> = unioned_bough_stubs.iter().map(|(&k, &v)| (k, v)).collect();
         for i in 1..graph.branches.len() {
             if graph.branches.order[i] != 2

@@ -512,6 +512,8 @@ pub struct CollarParams {
     /// Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub blend: Option<[f32; 4]>,
+    /// Whether second-order branches near the trunk are sculpted into the boughs they grow on.
+    pub second_order: bool,
 }
 
 impl Default for CollarParams {
@@ -526,6 +528,7 @@ impl Default for CollarParams {
             flare_decay: 9.0,
             limbs_from: None,
             blend: None,
+            second_order: false,
         }
     }
 }
