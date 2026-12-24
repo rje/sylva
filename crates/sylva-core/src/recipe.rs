@@ -158,6 +158,8 @@ pub struct SpeciesRecipe {
     pub is_static: bool,
     #[serde(default, skip_serializing_if = "is_default")]
     pub wind: WindParams,
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub lod: LodParams,
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
     /// Roughness of flowers, fruit, spines and mushroom flesh.
@@ -319,6 +321,23 @@ impl SpeciesRecipe {
     pub fn own(&self, name: &str, usual: f32) -> f32 {
         self.individuals.get(name).map_or(usual, |r| 0.5 * (r[0] + r[1]))
     }
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImpostorUse {
+    /// For plants of 2.5 m and up.
+    #[default]
+    Auto,
+    Always,
+    Never,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct LodParams {
+    /// Whether a picture of the plant replaces it in the distance.
+    pub impostor: ImpostorUse,
 }
 
 /// Suggested motion for engines with a simple wind shader, passed on in the manifest.
@@ -583,12 +602,11 @@ impl FoliageParams {
 
 /// Whether an 8×8 hemi-octahedral impostor atlas is recommended for distant rendering.
 pub fn impostor_recommended(recipe: &SpeciesRecipe, height_m: f32) -> bool {
-    height_m >= 2.5
-        && !matches!(
-            recipe.family.as_str(),
-            "fern" | "fungi" | "grass" | "herbaceous" | "shrub" | "vine"
-        )
-        && recipe.id != "fallen_log"
+    match recipe.lod.impostor {
+        ImpostorUse::Auto => height_m >= 2.5,
+        ImpostorUse::Always => true,
+        ImpostorUse::Never => false,
+    }
 }
 
 impl TargetProfile {

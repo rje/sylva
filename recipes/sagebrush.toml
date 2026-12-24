@@ -19,6 +19,9 @@ sway = 0.08                       # how far the plant swings (m)
 rate = 0.85                       # swings per second
 gust = 0.28                       # strength of gusts [0..1]
 
+[lod]
+impostor = "never"         # auto | always | never
+
 [bark]
 style = "weathered_grey"          # procedural bark micro-texture style
 base_color = [0.32, 0.29, 0.25]   # lower albedo linear RGB [0..1]

@@ -251,6 +251,7 @@ mod tests {
             variant: None,
             is_static: false,
             wind: Default::default(),
+            lod: Default::default(),
             accent_color: None,
             accent_scan: None,
             accent_roughness: 0.72,

@@ -19,6 +19,9 @@ sway = 0.10                       # how far the plant swings (m)
 rate = 0.95                       # swings per second
 gust = 0.30                       # strength of gusts [0..1]
 
+[lod]
+impostor = "never"         # auto | always | never
+
 [bark]
 style = "fibrous_fern"            # procedural bark micro-texture style
 base_color = [0.20, 0.16, 0.08]   # lower albedo linear RGB [0..1]
