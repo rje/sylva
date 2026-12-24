@@ -716,7 +716,7 @@ In Unreal and Unity the importers turn them into the plant's collision.
 
 ### Wind
 
-**Not engine-tested.** Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
+**Tested in Unreal 5.7.4 only.** Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
 grows on, then the trunk. `crates/sylva-render/src/wind.wgsl` is the formula; `sylva-core/src/wind.rs` is the same in Rust.
 
 **The table** is `wind.rows` in the manifest, `extras.sylva.wind` of the glTF scene, and `sylva:wind:rows` on `/Assembly` and `/LODAssembly`. Groups of four numbers:
@@ -744,7 +744,8 @@ Motion fades with the plant's height on the screen, as a share of the screen's: 
 
 **In Unreal**, `sylva_import.py` builds this motion into the materials (`MF_Sylva_Wind`, World Position Offset); speed, direction and clock are in the parameter
 collection `MPC_Sylva_Wind`. Nanite keeps only 15 significant bits of a UV, too few for the leaf's 16, and mixes the UVs of neighbours when it simplifies. So the
-importer takes the numbers apart into three UV sets and switches that mixing off (`Lerp UVs`). The impostor stands still there.
+importer takes the numbers apart into three UV sets and switches that mixing off (`Lerp UVs`). Unreal does not move Nanite's voxels, so plants that move keep
+triangles with Preserve Area. The impostor stands still there.
 
 `windWeight`, `windPhase`, `wind_sway_recommended` and the bones are older and do not describe the same motion. A vertex moved by its weight alone leaves the part it hangs on.
 
