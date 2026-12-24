@@ -1,6 +1,7 @@
 pub mod bark_mesh;
 pub mod boughs;
 pub mod cards;
+mod carry;
 pub mod collar_sdf;
 mod cactus;
 mod fern;
@@ -238,13 +239,8 @@ fn build_tree_asset(
 ) -> GeneratedAsset {
     let t_total = Instant::now();
 
-    let t_bark = Instant::now();
-    let skeleton_mesh = bark_mesh::build_skeleton_mesh(&graph, recipe, opts.draft);
-    let proxy_mesh = bark_mesh::build_proxy_mesh(&graph, recipe);
-    let bark_ms = t_bark.elapsed().as_secs_f32() * 1000.0;
-
     let t_proto = Instant::now();
-    let prototypes: Vec<_> = graph
+    let mut prototypes: Vec<_> = graph
         .prototypes
         .par_iter()
         .map(|spec| match recipe.solver {
@@ -262,7 +258,14 @@ fn build_tree_asset(
             _ => prototypes::build_twig_prototype(spec, recipe, season, opts.draft),
         })
         .collect();
+    // How far a limb bends depends on the leaves it carries.
+    let wind = carry::table(&graph, &mut prototypes);
     let proto_ms = t_proto.elapsed().as_secs_f32() * 1000.0;
+
+    let t_bark = Instant::now();
+    let skeleton_mesh = bark_mesh::build_skeleton_mesh(&graph, recipe, &wind, opts.draft);
+    let proxy_mesh = bark_mesh::build_proxy_mesh(&graph, recipe);
+    let bark_ms = t_bark.elapsed().as_secs_f32() * 1000.0;
 
     let t_tex = Instant::now();
     let textures = textures::bake_textures(recipe, season, graph.species_seed, opts.texture_res);
@@ -320,6 +323,7 @@ fn build_tree_asset(
         },
         debris_mesh,
         lods: None,
+        wind,
     }
 }
 
@@ -492,6 +496,7 @@ mod tests {
                 wood: sylva_core::MeshData::default(),
                 foliage: skel,
                 accent: sylva_core::MeshData::default(),
+                stem: None,
             }],
             textures: sylva_core::TextureSet {
                 bark_albedo: img.clone(),
@@ -515,6 +520,7 @@ mod tests {
             timings: Default::default(),
             debris_mesh: sylva_core::MeshData::default(),
             lods: None,
+            wind: Default::default(),
         };
         let sky = sky::measure(&mut asset);
         let lods = lod::build_lod_set(&asset, None, &sky);
@@ -649,6 +655,7 @@ mod tests {
             timings: Default::default(),
             debris_mesh: sylva_core::MeshData::default(),
             lods: None,
+            wind: Default::default(),
         };
         let sky = sky::measure(&mut asset);
         let lods = lod::build_lod_set(&asset, None, &sky);

@@ -35,7 +35,7 @@ impl<'a> Twig<'a> {
             rng: LineageRng::new(spec.seed),
             lush: 0.28 + 0.78 * spec.light_exposure,
             fine: 1,
-            out: PrototypeMesh { name: spec.name.clone(), wood: empty(), foliage: empty(), accent: empty() },
+            out: PrototypeMesh { name: spec.name.clone(), wood: empty(), foliage: empty(), accent: empty(), stem: None },
         }
     }
 

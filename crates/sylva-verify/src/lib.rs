@@ -13,6 +13,7 @@ pub mod suite;
 pub mod traits;
 pub mod reviews;
 pub mod views;
+pub mod wind;
 mod selftest;
 
 use anyhow::{Context, Result};
@@ -28,6 +29,7 @@ pub struct Limits {
     /// Gates that must pass at the current milestone.
     pub due: Vec<u8>,
     pub exemplars: Vec<String>,
+    pub wind: wind::WindLimits,
     pub tests: suite::TestLimits,
     pub repeat: RepeatLimits,
     pub geometry: GeometryGate,
@@ -152,7 +154,7 @@ const NAMES: [&str; 21] = [
     "Close-up",
     "Dropped (runtime cost)",
 ];
-const CHECKED: [u8; 10] = [1, 2, 3, 4, 5, 6, 7, 9, 13, 20];
+const CHECKED: [u8; 11] = [1, 2, 3, 4, 5, 6, 7, 9, 13, 15, 20];
 
 pub fn generate(r: &SpeciesRecipe, opts: MeshOptions) -> GeneratedAsset {
     generate_as(r, r.default_seed, r.season, opts)
@@ -205,6 +207,11 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                         let (status, measured, details) = gltf::run(&due)?;
                         // Clean files are all there is to say until the engines are checked too.
                         (if status == Status::Missing && !req.limits.due.contains(&13) { Status::NotDue } else { status }, measured, details)
+                    }
+                    15 => {
+                        let lim = &req.limits.wind;
+                        let (status, measured, details) = wind::run(&due, &wind::WindLimits { seeds: if req.glance { 2 } else { lim.seeds }, ..lim.clone() });
+                        (if status == Status::Missing && !req.limits.due.contains(&15) { Status::NotDue } else { status }, measured, details)
                     }
                     _ => {
                         let o = lods::run(&due, &req.limits.lod, req.glance)?;

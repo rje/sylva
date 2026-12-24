@@ -5,7 +5,7 @@ struct Globals {
     light_view_proj: mat4x4<f32>,
     sun_dir: vec4<f32>,        // xyz normalized direction TO sun, w = sun intensity
     cam_pos: vec4<f32>,        // xyz camera pos, w = wind_time
-    sss_color: vec4<f32>,      // xyz foliage SSS linear tint, w = wind_amp
+    sss_color: vec4<f32>,      // xyz foliage SSS linear tint, w unused
     flags: vec4<f32>,          // x = is_foliage, y = is_ground, z = bark_rough, w = leaf_rough
     diag: vec4<f32>,           // x = diag_mode (0=PBR,1=Wire/Density,2=ProtoID,3=Order/Skel,4=Light/Occ), y = is_accent
     bark_base: vec4<f32>,      // xyz species base bark linear tint (for normalized relative tinting)
@@ -30,6 +30,8 @@ struct VertIn {
     @location(2) uv: vec2<f32>,
     @location(3) color: vec3<f32>,
     @location(4) wind_w: f32,
+    @location(12) carry: vec2<f32>,
+    @location(13) fine: vec2<f32>,
     @location(10) sky: vec4<f32>,
 };
 
@@ -40,6 +42,7 @@ struct InstIn {
     @location(8) m3: vec4<f32>,
     @location(9) tint_phase: vec4<f32>, // x = tint shift, y = wind_phase, z = occ_rank, w = proto_id
     @location(11) sky: vec4<f32>,
+    @location(14) wind: vec4<f32>, // row, g, twig share at the foot and what is gained along the part; below 0 for a mesh in the plant's space
 };
 
 struct VertOut {
@@ -60,6 +63,33 @@ fn build_inst_mat(inst: InstIn) -> mat4x4<f32> {
     return mat4x4<f32>(inst.m0, inst.m1, inst.m2, inst.m3);
 }
 
+@group(2) @binding(1) var<uniform> wind: SylvaWind;
+
+/// Where the wind takes a vertex, and its normal there.
+fn blown(v: VertIn, inst: InstIn) -> SylvaPoint {
+    let m = build_inst_mat(inst);
+    let at_rest = SylvaPoint((m * vec4<f32>(v.pos, 1.0)).xyz, normalize((m * vec4<f32>(v.normal, 0.0)).xyz), vec3<f32>(1.0, 0.0, 0.0));
+    let bits = u32(round(v.fine.y * 65535.0));
+    var row = u32(round(v.carry.x * 65535.0));
+    if wind.speed <= 0.0 || row == 65535u {
+        return at_rest;
+    }
+    var g = v.carry.y;
+    var twig = v.fine.x;
+    var leaf = f32(bits & 1023u) / 1023.0;
+    var across = sylva_across(bits >> 10u);
+    if inst.wind.x >= 0.0 {
+        // A placed part: its vertices know their place on the part, the instance knows the part's place on the plant.
+        row = u32(inst.wind.x);
+        g = min(inst.wind.y + g, 1.0);
+        twig = clamp(inst.wind.z + inst.wind.w * twig, 0.0, 1.0);
+        leaf = min(leaf * max(length(inst.m0.xyz), max(length(inst.m1.xyz), length(inst.m2.xyz))), 1.0);
+        across = normalize((m * vec4<f32>(across, 0.0)).xyz);
+    }
+    let beat = sylva_hash(row * 4096u + u32(g * 4095.0), bits >> 10u);
+    return sylva_move(at_rest, row, g, twig, leaf, across, beat, wind);
+}
+
 struct ShadowOut {
     @builtin(position) clip: vec4<f32>,
     @location(0) uv: vec2<f32>,
@@ -67,8 +97,7 @@ struct ShadowOut {
 
 @vertex
 fn vs_shadow(v: VertIn, inst: InstIn) -> ShadowOut {
-    let m = build_inst_mat(inst);
-    let wp = (m * vec4<f32>(v.pos, 1.0)).xyz;
+    let wp = blown(v, inst).pos;
     var out: ShadowOut;
     out.clip = g.light_view_proj * vec4<f32>(wp, 1.0);
     out.uv = vec2<f32>(v.uv.x, 1.0 - v.uv.y); // textures and UVs are v-up
@@ -85,19 +114,9 @@ fn fs_shadow_alpha(in: ShadowOut) {
 
 @vertex
 fn vs_main(v: VertIn, inst: InstIn) -> VertOut {
-    let m = build_inst_mat(inst);
-    var local_p = v.pos;
-
-    let w_amp = g.sss_color.w;
-    if w_amp > 0.001 && v.wind_w > 0.001 {
-        let t = g.cam_pos.w + inst.tint_phase.y;
-        let sway = sin(t * 1.45 + v.pos.y * 0.7) * 0.08 + sin(t * 3.1 + local_p.x * 2.2) * 0.025;
-        local_p.x += sway * v.wind_w * w_amp;
-        local_p.z += sway * 0.45 * v.wind_w * w_amp;
-    }
-
-    let wp = (m * vec4<f32>(local_p, 1.0)).xyz;
-    let wn = normalize((m * vec4<f32>(v.normal, 0.0)).xyz);
+    let moved = blown(v, inst);
+    let wp = moved.pos;
+    let wn = moved.nrm;
 
     var out: VertOut;
     out.clip = g.view_proj * vec4<f32>(wp, 1.0);

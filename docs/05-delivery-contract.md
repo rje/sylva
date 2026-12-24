@@ -1,7 +1,7 @@
 # Delivery contract
 
 What `sylva build` writes into a plant's folder. Written for someone who builds an importer and has not seen the code.
-Describes `schema_version` **2.1**.
+Describes `schema_version` **2.2**.
 
 - **Not engine-tested** marks what no engine has confirmed. Section 13 lists all of it.
 - "Share" means a number from 0 to 1.
@@ -143,14 +143,14 @@ Size = drawn height of the plant ÷ height of the picture.
 
 ## 5. Manifest fields
 
-`manifest.json` is one JSON object. Fields marked **2.1** are new in that version. All others exist since 2.0 or earlier.
+`manifest.json` is one JSON object. Fields marked **2.1** or **2.2** are new in that version. All others exist since 2.0 or earlier.
 Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a tolerance.
 
 ### Identity
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | string | `"2.1"` |
+| `schema_version` | string | `"2.2"` |
 | `species_id` | string | Also the base of file names |
 | `display_name` | string | For people |
 | `family` | string | `broadleaf`, `conifer`, `palm`, `fern`, `shrub`, `vine`, `grass`, `herbaceous`, `succulent`, `fungi`, `deadwood` |
@@ -283,6 +283,10 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 | `collision` | object[] | Capsules: `a` number[3], `b` number[3], `radius` number. Metres, plant space |
 | `deciduous` | boolean | Loses its leaves in winter |
 | `seasons` | string[] | Always all four. Names of the USD variants |
+| `wind` | object | **2.2**. Missing if the plant stands still. Section 12 |
+| `wind.rows` | number[] | The table of limbs, four numbers after four |
+| `wind.gltf_vertex`, `wind.gltf_instance` | string[], string | `TEXCOORD_2` and `TEXCOORD_3`; `_WIND` |
+| `wind.usd_vertex`, `wind.usd_instance`, `wind.usd_rows` | string[], string, string | `st2` and `st3`; `sylva:wind`; `sylva:wind:rows` |
 | `wind_sway_recommended` | object | `amplitude_m`, `frequency_hz`, `gust_strength`: numbers |
 | `wind_sway_basis` | string | **2.1**. `family_table`: the numbers in the recipe's `[wind]`, today one set per family, not computed for this plant |
 
@@ -323,7 +327,8 @@ One value per vertex.
 | `primvars:sylva:tint` | color3f | Factor for the colour texture. Can exceed 1 |
 | `primvars:displayColor` | color3f | Final average colour. Do not multiply it with the texture |
 | `primvars:sylva:sky` | float4 | Section 9. Missing if not measured |
-| `primvars:sylva:windWeight` | float | 0 fixed, 1 loose |
+| `primvars:st2`, `primvars:st3` | float2 | **2.2**. What the wind does with the vertex, **not UVs**. Section 12 |
+| `primvars:sylva:windWeight` | float | 0 fixed, 1 loose. The old way, for engines without section 12 |
 | `primvars:sylva:hostBoneIndex` | int | Bone the vertex follows |
 | `primvars:skel:jointIndices`, `jointWeights` | int, float | Two per vertex. Trunk and levels only, not parts |
 
@@ -339,10 +344,11 @@ One value per placed part.
 | `primvars:sylva:hostBoneIndex`, `parentBoneIndex` | int | Bone it sits on, and that bone's parent |
 | `primvars:sylva:branchExtent` | float | Metres |
 | `primvars:sylva:branchOrder` | int | |
-| `primvars:sylva:windPhase` | float | Radians, 0 to 2π |
+| `primvars:sylva:wind` | float4 | **2.2**. What carries the part in the wind. Section 12 |
+| `primvars:sylva:windPhase` | float | Radians, 0 to 2π. Goes with `windWeight` |
 | `primvars:sylva:occlusionRank` | float | 0 inside the crown, 1 outside |
 
-All but `sky` need a skeleton. The instancer's `extent` is approximate and starts at y = 0. Use the manifest's bounds.
+All but `sky` and `wind` need a skeleton. The instancer's `extent` is approximate and starts at y = 0. Use the manifest's bounds.
 
 ## 7. glTF
 
@@ -362,7 +368,8 @@ glTF 2.0 with a `.bin` file and PNG textures. There are no bones, seasons or imp
 | Instance attribute | Type | Meaning |
 |---|---|---|
 | `TRANSLATION`, `ROTATION`, `SCALE` | VEC3, VEC4, VEC3 | Placement |
-| `_WIND_PHASE` | SCALAR | Radians |
+| `_WIND` | VEC4 | **2.2**. What carries the part in the wind. Section 12 |
+| `_WIND_PHASE` | SCALAR | Radians. Goes with `_WIND_WEIGHT` |
 | `_SKY` | VEC4 | Section 9. Only on plants with more than 64 placed parts |
 | `_TINT` | VEC4 | Section 8. The part's own shade, linear. The fourth number is 1 |
 
@@ -373,8 +380,10 @@ glTF 2.0 with a `.bin` file and PNG textures. There are no bones, seasons or imp
 | `POSITION`, `NORMAL`, `TANGENT` | float | |
 | `TEXCOORD_0` | VEC2 float | UV, v down |
 | `COLOR_0` | VEC4, 16-bit normalised | Tint, linear. Matches the `*_base_color` textures. Alpha is 1 |
-| `TEXCOORD_1` | VEC2 float | Stored light, **not a UV**. Section 9. Missing if not measured |
-| `_WIND_WEIGHT` | SCALAR float | 0 to 1 |
+| `TEXCOORD_1` | VEC2 float | Stored light, **not a UV**. Section 9. (1, 1), open sky, if the plant moves but no light was measured; missing if neither |
+| `TEXCOORD_2` | VEC2, 16-bit normalised | **2.2**. Limb and place on it, **not a UV**. Section 12. Missing if the plant stands still |
+| `TEXCOORD_3` | VEC2, 16-bit normalised | **2.2**. Motion of twig and leaf, **not a UV**. Only in `LOD0` and the full plant |
+| `_WIND_WEIGHT` | SCALAR float | 0 to 1. The old way, for engines without section 12 |
 
 | Material | Alpha | Sides | Extra |
 |---|---|---|---|
@@ -706,10 +715,33 @@ whips are left out. The wood's surface lies within about a quarter of its radius
 
 ### Wind
 
-`windWeight` says how freely a vertex moves, `windPhase` shifts the motion of each part, and the USD files have bones.
-`wind_sway_recommended` comes from the recipe, with the same numbers for a whole family; none of this has been checked in motion.
+**Not engine-tested.** Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
+grows on, then the trunk. `crates/sylva-render/src/wind.wgsl` is the formula; `sylva-core/src/wind.rs` is the same in Rust.
 
-Being replaced, see [plans/wind.md](plans/wind.md).
+**The table** is `wind.rows` in the manifest, `extras.sylva.wind` of the glTF scene, and `sylva:wind:rows` on `/Assembly` and `/LODAssembly`. Groups of four numbers:
+
+| Group | First three | Fourth |
+|---|---|---|
+| 0 | height in m, longest leaf stroke in m, largest turn of a twig in radians | number of limbs |
+| 1, 2 | all eight numbers: where on the trunk the foliage hangs, 0 to 1, at eight heights from the ground up | |
+| 3 + 4i | foot of limb i, metres | turn of the tip for each unit of force |
+| 4 + 4i | q1 | frequency, Hz |
+| 5 + 4i | q2 | limb that carries this one; −1: this is a trunk; −2: a stem without a trunk |
+| 6 + 4i | q3 | place on that limb, 0 to 1 |
+
+A limb's centre line at g, from 0 at its foot to 1 at its tip, is foot + 2 q1 g + 3 q2 g² + 4 q3 g³.
+
+**Per vertex**, each number from 0 to 1. `TEXCOORD_2` and `st2`: limb / 65535, then g. `TEXCOORD_3` and `st3`: share of the twig's turn, then 16 bits (65535 × the number):
+the upper 6 say which way the leaf flutters, the lower 10 how far, as a share of the longest stroke. Importers may flip the second number of a UV set; roots have g = 0.
+A mesh without these sets has 0 for all of them. **Keep them in 32-bit floats.** Half floats still hold limb numbers up to 2047, but shift g by up to 1 in 4096 and destroy the 16 bits of the leaf.
+
+**Per placed part**, `_WIND` and `sylva:wind`: limb, g, twig share at the part's foot, and what the part's farthest point adds. For a placed vertex:
+limb = the part's; g = the part's + its own; twig share = foot + gain × its own; its leaf stroke grows with the part's scale and its flutter direction turns with the part.
+
+Motion fades with the plant's height on the screen, as a share of the screen's: twigs from 0.75 to 0.5, single limbs once they are about 2% to 1% of the screen long, all limbs from 0.12 to
+0.06. Below that only the trunk moves, as the impostor should: `sylva_move_far`. Engines that change levels at other sizes have to change these numbers too.
+
+`windWeight`, `windPhase`, `wind_sway_recommended` and the bones are older and do not describe the same motion. A vertex moved by its weight alone leaves the part it hangs on.
 
 ### Seasons
 
@@ -752,8 +784,8 @@ Readers must:
 
 - accept every `2.x` and refuse other first numbers;
 - ignore fields, files and attributes they do not know;
-- treat every field marked 2.1 as optional, since 2.0 folders lack it.
+- treat every field marked 2.1 or 2.2 as optional, since older folders lack it.
 
-A reader written for 2.0 works with 2.1. Versions below 2.0 have other texture and tint rules: build those plants again.
+A reader written for 2.0 works with 2.1 and 2.2. Versions below 2.0 have other texture and tint rules: build those plants again.
 
 The version covers the whole folder. Version numbers inside the USD and glTF files are not part of this promise.

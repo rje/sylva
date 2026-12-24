@@ -156,7 +156,7 @@ fn levels<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Opt
     let mut nodes = Vec::new();
     for level in &lods.levels {
         let parts: Vec<_> = (0..3u8).map(|m| (m, level.mesh.split_by_material(m))).filter(|(_, m)| !m.is_empty()).collect();
-        let prims: Vec<Value> = parts.iter().map(|(m, mesh)| doc.primitive(mesh, *m, cards && *m == 1)).collect();
+        let prims: Vec<Value> = parts.iter().map(|(m, mesh)| doc.primitive(mesh, *m, cards && *m == 1, level.name == "LOD0")).collect();
         let mesh = doc.push("meshes", json!({ "name": level.name, "primitives": prims }));
         nodes.push(doc.push("nodes", json!({ "name": level.name, "mesh": mesh })));
     }
@@ -178,7 +178,7 @@ fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Optio
     let mut roots = Vec::new();
     let parts: Vec<_> = (0..3u8).map(|m| (m, asset.skeleton_mesh.split_by_material(m))).filter(|(_, m)| !m.is_empty()).collect();
     if !parts.is_empty() {
-        let prims: Vec<Value> = parts.iter().map(|(m, mesh)| doc.primitive(mesh, *m, false)).collect();
+        let prims: Vec<Value> = parts.iter().map(|(m, mesh)| doc.primitive(mesh, *m, false, true)).collect();
         let mesh = doc.push("meshes", json!({ "name": "Wood", "primitives": prims }));
         roots.push(doc.push("nodes", json!({ "name": "Wood", "mesh": mesh })));
     }
@@ -189,7 +189,7 @@ fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Optio
         if of.is_empty() || parts.is_empty() {
             continue;
         }
-        let prims: Vec<Value> = parts.iter().map(|(m, mesh)| doc.primitive(mesh, *m, false)).collect();
+        let prims: Vec<Value> = parts.iter().map(|(m, mesh)| doc.primitive(mesh, *m, false, true)).collect();
         let mesh = doc.push("meshes", json!({ "name": proto.name, "primitives": prims }));
         let t = doc.floats(of.iter().flat_map(|&k| org.position[k].to_array()), "VEC3", None, false);
         let r = doc.floats(of.iter().flat_map(|&k| org.orientation[k].normalize().to_array()), "VEC4", None, false);
@@ -198,6 +198,9 @@ fn full<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Optio
         let mut attributes = json!({ "TRANSLATION": t, "ROTATION": r, "SCALE": s, "_WIND_PHASE": phase });
         // Four numbers like `_SKY`: Blender mixes up custom attributes of different width.
         attributes["_TINT"] = json!(doc.floats(of.iter().flat_map(|&k| sylva_core::instance_tint(org.seasonal_tint[k]).extend(1.0).to_array()), "VEC4", None, false));
+        if !asset.wind.is_still() {
+            attributes["_WIND"] = json!(doc.floats(of.iter().flat_map(|&k| asset.wind.organ(k).to_vec4().to_array()), "VEC4", None, false));
+        }
         if org.sky.len() == org.len() {
             attributes["_SKY"] = json!(doc.floats(of.iter().flat_map(|&k| org.sky[k].to_array()), "VEC4", None, false));
         }
@@ -283,7 +286,17 @@ impl<'a> Doc<'a> {
         self.push("bufferViews", v)
     }
 
-    fn primitive(&mut self, m: &MeshData, mat: u8, card: bool) -> Value {
+    /// Pairs of 16-bit numbers for 0 to 1.
+    fn pairs(&mut self, v: impl Iterator<Item = [u16; 2]>, target: Option<u32>) -> usize {
+        let start = self.bin.len();
+        self.bin.extend(v.flatten().flat_map(u16::to_le_bytes));
+        let count = (self.bin.len() - start) / 4;
+        let view = self.view(start, target);
+        self.push("accessors", json!({ "bufferView": view, "componentType": USHORT, "normalized": true, "count": count, "type": "VEC2" }))
+    }
+
+    /// `near`: seen from close enough for twigs to turn and leaves to flutter by themselves.
+    fn primitive(&mut self, m: &MeshData, mat: u8, card: bool, near: bool) -> Value {
         let material = self.material(mat, card);
         let surface = Surface::of(mat, card);
         let full = surface.base(self.asset) * self.gains[surface as usize].unwrap_or(Vec3::ONE);
@@ -303,10 +316,21 @@ impl<'a> Doc<'a> {
         let color = self.push("accessors", color);
         let wind = self.floats(m.wind_weights.iter().copied(), "SCALAR", at, false);
         let mut attributes = json!({ "POSITION": position, "NORMAL": normal, "TANGENT": tangent, "TEXCOORD_0": uv, "COLOR_0": color, "_WIND_WEIGHT": wind });
-        if m.sky.len() == m.positions.len() {
+        let lit = m.sky.len() == m.positions.len();
+        let moves = !self.asset.wind.is_still() && m.wind.len() == m.positions.len();
+        if lit {
             // Blender mixes up custom attributes when a mesh has several, and engines read a second UV set without being told how.
             let sides = m.sky.iter().zip(&m.normals).flat_map(|(s, n)| [*n, -*n].map(|n| sylva_core::open_to_sky(*s, n).min(4.0)));
             attributes["TEXCOORD_1"] = json!(self.floats(sides, "VEC2", at, false));
+        } else if moves {
+            // The sets of glTF must have no gaps. This one says that the whole sky is open.
+            attributes["TEXCOORD_1"] = json!(self.floats(m.positions.iter().flat_map(|_| [1.0; 2]), "VEC2", at, false));
+        }
+        if moves {
+            attributes["TEXCOORD_2"] = json!(self.pairs(m.wind.iter().map(|a| a.pack()[0]), at));
+            if near {
+                attributes["TEXCOORD_3"] = json!(self.pairs(m.wind.iter().map(|a| a.pack()[1]), at));
+            }
         }
         let start = self.bin.len();
         self.bin.extend(m.indices.iter().flat_map(|i| i.to_le_bytes()));
@@ -374,6 +398,9 @@ impl<'a> Doc<'a> {
         let mut sylva = json!({ "manifest": "manifest.json", "collision": self.collision });
         if let Some(i) = self.impostor {
             sylva["impostor"] = json!(i);
+        }
+        if !asset.wind.is_still() {
+            sylva["wind"] = json!(asset.wind.flat());
         }
         self.root = json!({
             "asset": { "version": "2.0", "generator": concat!("Sylva ", env!("CARGO_PKG_VERSION")) },

@@ -22,6 +22,8 @@ struct Vertex {
     color: [f32; 3],
     wind_w: f32,
     sky: [f32; 4],
+    /// `TEXCOORD_2` and `TEXCOORD_3` of the exports. Row 65535 stands for something that is not part of the plant and never moves.
+    held: [[u16; 2]; 2],
 }
 
 #[repr(C)]
@@ -33,6 +35,23 @@ struct Instance {
     m3: [f32; 4],
     tint_phase: [f32; 4],
     sky: [f32; 4],
+    /// How the wind carries a placed part. Below 0 for a mesh whose vertices know that themselves.
+    wind: [f32; 4],
+}
+
+/// Twin of `SylvaWind` in wind.wgsl.
+#[repr(C)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct WindUniform {
+    dir: [f32; 3],
+    speed: f32,
+    delay: f32,
+    time: f32,
+    size: f32,
+    gain: f32,
+    seed: u32,
+    base: u32,
+    pad: [u32; 2],
 }
 
 impl Instance {
@@ -44,6 +63,7 @@ impl Instance {
             m3: [0.0, 0.0, 0.0, 1.0],
             tint_phase: [0.0, 0.0, 1.0, 0.0],
             sky: [0.0, 0.0, 0.0, 1.0],
+            wind: [-1.0, 0.0, 0.0, 0.0],
         }
     }
 
@@ -56,6 +76,7 @@ impl Instance {
             m3: cols[3],
             tint_phase: [tint, phase, occ, proto_id],
             sky: sky.to_array(),
+            wind: [-1.0, 0.0, 0.0, 0.0],
         }
     }
 }
@@ -115,8 +136,10 @@ pub struct RenderSceneSettings {
     pub show_mannequin: bool,
     pub show_ground: bool,
     pub hide_foliage: bool,
+    /// Seconds.
     pub wind_time: f32,
-    pub wind_amp: f32,
+    /// Metres per second, blowing toward +X.
+    pub wind_speed: f32,
     pub diag_mode: DiagMode,
     pub dark_backdrop: bool,
     pub representation: Representation,
@@ -134,7 +157,7 @@ impl Default for RenderSceneSettings {
             show_ground: true,
             hide_foliage: false,
             wind_time: 0.0,
-            wind_amp: 0.0,
+            wind_speed: 0.0,
             diag_mode: DiagMode::PbrSss,
             dark_backdrop: false,
             representation: Representation::Instanced,
@@ -177,6 +200,9 @@ pub struct GpuAsset {
     card_bind: Option<wgpu::BindGroup>,
     /// Textures, then centre and radius, then the share of depth-map shading.
     impostor: Option<(wgpu::BindGroup, [f32; 4], f32)>,
+    /// The table of limbs, and the moment.
+    wind_bind: wgpu::BindGroup,
+    wind_buf: wgpu::Buffer,
 }
 
 impl GpuAsset {
@@ -204,6 +230,7 @@ pub struct SylvaRenderer {
     #[allow(dead_code)]
     globals_bgl: wgpu::BindGroupLayout,
     mat_bgl: wgpu::BindGroupLayout,
+    wind_bgl: wgpu::BindGroupLayout,
     globals_buf: wgpu::Buffer,
     globals_buf_foliage: wgpu::Buffer,
     globals_buf_accent: wgpu::Buffer,
@@ -272,7 +299,7 @@ impl SylvaRenderer {
     ) -> Result<Self> {
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("sylva_shader"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("shader.wgsl").into()),
+            source: wgpu::ShaderSource::Wgsl(concat!(include_str!("wind.wgsl"), include_str!("shader.wgsl")).into()),
         });
 
         let globals_bgl = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
@@ -454,19 +481,30 @@ impl SylvaRenderer {
         let globals_bg_ground = mk_gbg(&globals_buf_ground);
         let globals_bg_ref = mk_gbg(&globals_buf_ref);
 
+        let buffer = |binding: u32, ty: wgpu::BufferBindingType| wgpu::BindGroupLayoutEntry {
+            binding,
+            visibility: wgpu::ShaderStages::VERTEX,
+            ty: wgpu::BindingType::Buffer { ty, has_dynamic_offset: false, min_binding_size: None },
+            count: None,
+        };
+        let wind_bgl = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+            label: Some("wind_bgl"),
+            entries: &[buffer(0, wgpu::BufferBindingType::Storage { read_only: true }), buffer(1, wgpu::BufferBindingType::Uniform)],
+        });
+
         let shadow_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
             label: Some("shadow_pl"),
-            bind_group_layouts: &[Some(&shadow_bgl)],
+            bind_group_layouts: &[Some(&shadow_bgl), None, Some(&wind_bgl)],
             immediate_size: 0,
         });
         let shadow_alpha_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
             label: Some("shadow_alpha_pl"),
-            bind_group_layouts: &[Some(&shadow_bgl), Some(&mat_bgl)],
+            bind_group_layouts: &[Some(&shadow_bgl), Some(&mat_bgl), Some(&wind_bgl)],
             immediate_size: 0,
         });
         let main_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
             label: Some("main_pl"),
-            bind_group_layouts: &[Some(&globals_bgl), Some(&mat_bgl)],
+            bind_group_layouts: &[Some(&globals_bgl), Some(&mat_bgl), Some(&wind_bgl)],
             immediate_size: 0,
         });
         let sky_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
@@ -486,6 +524,8 @@ impl SylvaRenderer {
                     3 => Float32x3,
                     4 => Float32,
                     10 => Float32x4,
+                    12 => Unorm16x2,
+                    13 => Unorm16x2,
                 ],
             }),
             Some(wgpu::VertexBufferLayout {
@@ -498,6 +538,7 @@ impl SylvaRenderer {
                     8 => Float32x4,
                     9 => Float32x4,
                     11 => Float32x4,
+                    14 => Float32x4,
                 ],
             }),
         ];
@@ -730,6 +771,7 @@ impl SylvaRenderer {
             target_format,
             globals_bgl,
             mat_bgl,
+            wind_bgl,
             globals_buf,
             globals_buf_foliage,
             globals_buf_accent,
@@ -819,14 +861,16 @@ impl SylvaRenderer {
         for i in 0..org.len() {
             let pid = org.proto_id[i].0 as usize;
             if pid < pcount {
-                buckets[pid].push(Instance::from_mat4_proto(
+                let part = Instance::from_mat4_proto(
                     org.matrix(i),
                     org.seasonal_tint[i] * 2.0 - 1.0,
                     org.wind_phase[i],
                     org.occlusion_rank[i],
                     pid as f32,
                     org.sky.get(i).copied().or(crown.map(|c| glam::Vec4::W * c.ambient(org.position[i]))).unwrap_or(glam::Vec4::W),
-                ));
+                );
+                let wind = if asset.wind.is_still() { part.wind } else { asset.wind.organ(i).to_vec4().to_array() };
+                buckets[pid].push(Instance { wind, ..part });
             }
         }
 
@@ -909,7 +953,29 @@ impl SylvaRenderer {
             }
         }
 
+        let wind_buf = self.device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("wind"),
+            size: std::mem::size_of::<WindUniform>() as u64,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        let rows = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("wind_rows"),
+            contents: bytemuck::cast_slice(&asset.wind.flat()),
+            usage: wgpu::BufferUsages::STORAGE,
+        });
+        let wind_bind = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("wind_bind"),
+            layout: &self.wind_bgl,
+            entries: &[
+                wgpu::BindGroupEntry { binding: 0, resource: rows.as_entire_binding() },
+                wgpu::BindGroupEntry { binding: 1, resource: wind_buf.as_entire_binding() },
+            ],
+        });
+
         GpuAsset {
+            wind_bind,
+            wind_buf,
             crown,
             lods,
             card_bind,
@@ -992,7 +1058,7 @@ impl SylvaRenderer {
                 light_view_proj: light_vp.to_cols_array_2d(),
                 sun_dir: [sun_dir.x, sun_dir.y, sun_dir.z, settings.sun_intensity],
                 cam_pos: [cam.eye.x, cam.eye.y, cam.eye.z, settings.wind_time],
-                sss_color: [gpu.sss_color.x, gpu.sss_color.y, gpu.sss_color.z, settings.wind_amp],
+                sss_color: [gpu.sss_color.x, gpu.sss_color.y, gpu.sss_color.z, 0.0],
                 flags: [is_fol, is_gnd, gpu.bark_rough, gpu.leaf_rough],
                 diag: [diag_f, is_acc, gpu.impostor.as_ref().map_or(0.0, |i| i.2), iso],
                 bark_base: [ref_col.x, ref_col.y, ref_col.z, 1.0],
@@ -1022,6 +1088,20 @@ impl SylvaRenderer {
         };
         self.queue.write_buffer(&self.globals_buf_ref, 0, bytemuck::bytes_of(&g_ref));
 
+        let height = gpu.bounds_max.y - gpu.bounds_min.y;
+        let wind = WindUniform {
+            dir: [1.0, 0.0, 0.0],
+            speed: settings.wind_speed,
+            delay: 0.0,
+            time: settings.wind_time.rem_euclid(1024.0),
+            size: height / (2.0 * (cam.eye - mid).length().max(1e-3) * (cam.fov_y_deg.to_radians() * 0.5).tan()),
+            gain: sylva_core::wind::GAIN,
+            seed: 1,
+            base: 0,
+            pad: [0; 2],
+        };
+        self.queue.write_buffer(&gpu.wind_buf, 0, bytemuck::bytes_of(&wind));
+
         let repr = if gpu.supports(settings.representation) { settings.representation } else { Representation::Instanced };
         let mut enc = self.device.create_command_encoder(&Default::default());
 
@@ -1040,6 +1120,7 @@ impl SylvaRenderer {
                 }),
                 ..Default::default()
             });
+            rp.set_bind_group(2, &gpu.wind_bind, &[]);
             rp.set_pipeline(&self.shadow_pipe);
             rp.set_bind_group(0, &self.globals_bg_shadow, &[]);
             match repr {
@@ -1112,6 +1193,7 @@ impl SylvaRenderer {
                 ..Default::default()
             });
 
+            rp.set_bind_group(2, &gpu.wind_bind, &[]);
             // Sky backdrop (suppressed for high-contrast dark slate Leaf/Prototype Lab!)
             if !settings.dark_backdrop && !settings.isolate {
                 rp.set_pipeline(&self.sky_pipe);
@@ -1388,6 +1470,8 @@ fn upload_lit(device: &wgpu::Device, mesh: &MeshData, crown: Option<sylva_core::
     }
 }
 
+const LOOSE: [[u16; 2]; 2] = [[u16::MAX, 0], [0; 2]];
+
 fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
     let mut verts = Vec::with_capacity(mesh.positions.len());
     for i in 0..mesh.positions.len() {
@@ -1398,6 +1482,7 @@ fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
             color: mesh.colors.get(i).copied().unwrap_or(Vec3::ONE).to_array(),
             wind_w: mesh.wind_weights.get(i).copied().unwrap_or(0.0),
             sky: mesh.sky.get(i).map_or([0.0, 0.0, 0.0, 1.0], |s| s.to_array()),
+            held: mesh.wind.get(i).map_or(LOOSE, |a| a.pack()),
         });
     }
     if verts.is_empty() {
@@ -1408,6 +1493,7 @@ fn upload_mesh(device: &wgpu::Device, mesh: &MeshData) -> GpuMesh {
             color: [1.0; 3],
             wind_w: 0.0,
             sky: [0.0, 0.0, 0.0, 1.0],
+            held: LOOSE,
         });
     }
     let indices: &[u32] = if mesh.indices.is_empty() { &[0, 0, 0] } else { &mesh.indices };

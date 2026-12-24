@@ -8,6 +8,7 @@ use crate::rays::Solid;
 use crate::raster::{BakeMaterial, GBuffer, MipTex};
 use crate::regions::Glows;
 use crate::impostor::bake_impostor;
+use sylva_core::wind::{Address, Placed};
 use sylva_core::{GeneratedAsset, LodLevel, LodSet, MeshData, StyleProfile};
 
 /// Apply non-destructive stylized/game-ready transformations to a generated asset.
@@ -407,6 +408,7 @@ fn fit_regions(stage: &Stage, height: f32, glows: &Glows, px: usize, parts: &mut
 fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
     let mut full = asset.skeleton_mesh.clone();
     let n_skel = full.positions.len();
+    full.wind.resize(n_skel, Address::STILL);
     if n_skel > 0 && full.bone_ids.len() != n_skel {
         full.bone_ids.resize(n_skel, 0);
     }
@@ -416,7 +418,7 @@ fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
     }
 
     let org = &asset.graph.organs;
-    let append_xformed = |dst: &mut MeshData, src: &MeshData, xf: glam::Mat4, mat_id: u8, bone_id: u16, parent_bone: u16| {
+    let append_xformed = |dst: &mut MeshData, src: &MeshData, xf: glam::Mat4, how: Placed, mat_id: u8, bone_id: u16, parent_bone: u16| {
         if src.is_empty() {
             return;
         }
@@ -429,6 +431,7 @@ fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
             dst.uvs.push(src.uvs.get(i).copied().unwrap_or(Vec2::ZERO));
             dst.colors.push(src.colors.get(i).copied().unwrap_or(Vec3::ONE));
             dst.wind_weights.push(src.wind_weights.get(i).copied().unwrap_or(0.0));
+            dst.wind.push(how.vertex(src.wind.get(i).copied().unwrap_or_default()));
             dst.mat_ids.push(mat_id);
             dst.bone_ids.push(bone_id);
             dst.bone_ids2.push(parent_bone);
@@ -441,7 +444,7 @@ fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
         for oi in 0..org.len() {
             let pid = org.proto_id[oi].0 as usize;
             let Some(proto) = asset.prototypes.get(pid) else { continue };
-            let xf = org.matrix(oi);
+            let (xf, how) = (org.matrix(oi), asset.wind.organ(oi));
             let b0 = if org.bone_id[oi].is_valid() { org.bone_id[oi].0 } else { 0 };
             let p0 = asset
                 .graph
@@ -452,15 +455,15 @@ fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
                 .filter(|&p| p >= 0)
                 .map(|p| p as u16)
                 .unwrap_or(b0);
-            append_xformed(&mut full, &proto.wood, xf, 0, b0, p0);
-            append_xformed(&mut full, &proto.foliage, xf, 1, b0, p0);
-            append_xformed(&mut full, &proto.accent, xf, 2, b0, p0);
+            append_xformed(&mut full, &proto.wood, xf, how, 0, b0, p0);
+            append_xformed(&mut full, &proto.foliage, xf, how, 1, b0, p0);
+            append_xformed(&mut full, &proto.accent, xf, how, 2, b0, p0);
         }
     } else {
         for proto in &asset.prototypes {
-            append_xformed(&mut full, &proto.wood, glam::Mat4::IDENTITY, 0, 0, 0);
-            append_xformed(&mut full, &proto.foliage, glam::Mat4::IDENTITY, 1, 0, 0);
-            append_xformed(&mut full, &proto.accent, glam::Mat4::IDENTITY, 2, 0, 0);
+            append_xformed(&mut full, &proto.wood, glam::Mat4::IDENTITY, Placed::default(), 0, 0, 0);
+            append_xformed(&mut full, &proto.foliage, glam::Mat4::IDENTITY, Placed::default(), 1, 0, 0);
+            append_xformed(&mut full, &proto.accent, glam::Mat4::IDENTITY, Placed::default(), 2, 0, 0);
         }
     }
     full

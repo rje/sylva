@@ -243,6 +243,7 @@ pub fn build_twig_prototype(
         wood,
         foliage,
         accent,
+        stem: None,
     }
 }
 

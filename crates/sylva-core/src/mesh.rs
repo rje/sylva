@@ -3,6 +3,7 @@
 use crate::ir::{OrganInstanceTable, PlantGraph};
 use crate::recipe::Season;
 use crate::texture::{ImageBuf, TextureSet};
+use crate::wind::{Address, Stem, WindTable};
 use glam::{Vec2, Vec3, Vec4};
 
 /// Share of the open sky's light that reaches a surface facing `n`, given what was measured there.
@@ -19,6 +20,8 @@ pub struct MeshData {
     pub colors: Vec<Vec3>,
     /// Wind weight in `[0, 1]`: 0 = rigid root, 1 = flexible twig tip/leaf tip.
     pub wind_weights: Vec<f32>,
+    /// Which limb carries the vertex in the wind, and where on it. On a prototype in its own space, for `Placed::vertex`. Empty until worked out.
+    pub wind: Vec<Address>,
     /// Material tag: 0 = bark/wood, 1 = foliage (opaque leaf/needle), 2 = flower/cone/fruit/fungi accent.
     pub mat_ids: Vec<u8>,
     /// Structural `UsdSkel` primary bone index per vertex (optional; empty on unskinned prototypes).
@@ -110,6 +113,11 @@ impl MeshData {
         self.colors.extend_from_slice(&other.colors);
         self.wind_weights.extend_from_slice(&other.wind_weights);
         self.mat_ids.extend_from_slice(&other.mat_ids);
+        if !self.wind.is_empty() || !other.wind.is_empty() {
+            self.wind.resize(base as usize, Address::STILL);
+            self.wind.extend_from_slice(&other.wind);
+            self.wind.resize(self.positions.len(), Address::STILL);
+        }
         if !self.sky.is_empty() || !other.sky.is_empty() {
             self.sky.resize(base as usize, Vec4::W);
             self.sky.extend_from_slice(&other.sky);
@@ -197,6 +205,9 @@ impl MeshData {
                     out.colors.push(self.colors.get(old_i).copied().unwrap_or(Vec3::ONE));
                     out.wind_weights.push(self.wind_weights.get(old_i).copied().unwrap_or(0.0));
                     out.mat_ids.push(self.mat_ids.get(old_i).copied().unwrap_or(target_mat));
+                    if let Some(wind) = self.wind.get(old_i) {
+                        out.wind.push(*wind);
+                    }
                     if let Some(sky) = self.sky.get(old_i) {
                         out.sky.push(*sky);
                     }
@@ -403,6 +414,8 @@ pub struct PrototypeMesh {
     pub foliage: MeshData,
     /// Optional cones / berries / fruit / flowers (material 2).
     pub accent: MeshData,
+    /// Set where the whole part bends along a line: fronds, shoots, small plants.
+    pub stem: Option<Stem>,
 }
 
 impl PrototypeMesh {
@@ -439,6 +452,8 @@ pub struct GeneratedAsset {
     pub debris_mesh: MeshData,
     /// Optional budget-solved LOD0-LOD3 chain & octahedral impostor (generated in Phase 3).
     pub lods: Option<LodSet>,
+    /// The limbs that `MeshData::wind` speaks of.
+    pub wind: WindTable,
 }
 
 impl GeneratedAsset {

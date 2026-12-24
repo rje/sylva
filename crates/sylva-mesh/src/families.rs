@@ -129,6 +129,7 @@ pub fn build_specialized(
             wood: MeshData::default(),
             foliage: fol,
             accent: acc,
+            stem: None,
         }]
     } else {
         Vec::new()
@@ -1353,7 +1354,7 @@ pub fn build_specialized_asset(
     texture_res: u32,
 ) -> GeneratedAsset {
     let t0 = std::time::Instant::now();
-    let (mut graph, skeleton_mesh, prototypes) = build_specialized(recipe, seed, recipe.age, season, draft);
+    let (mut graph, mut skeleton_mesh, mut prototypes) = build_specialized(recipe, seed, recipe.age, season, draft);
     // Preserve specialized articulated rigs (e.g., 48–52 bone palm skeletons!) when already built.
     if graph.skeleton.is_empty() {
         let mut rig = sylva_core::SkeletonRig::default();
@@ -1387,6 +1388,8 @@ pub fn build_specialized_asset(
         }
         graph.skeleton = rig;
     }
+    let wind = crate::carry::table(&graph, &mut prototypes);
+    crate::carry::body(&mut skeleton_mesh, &wind);
     let build_ms = t0.elapsed().as_secs_f32() * 1000.0;
 
     let t_tex = std::time::Instant::now();
@@ -1433,5 +1436,6 @@ pub fn build_specialized_asset(
         },
         debris_mesh: MeshData::default(),
         lods: None,
+        wind,
     }
 }

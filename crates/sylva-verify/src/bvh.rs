@@ -104,6 +104,11 @@ impl Bvh {
 
     /// Like `nearest`, among the triangles that `keep` accepts.
     pub fn nearest_of(&self, tris: &[Tri], p: Vec3, keep: impl Fn(usize) -> bool) -> Option<(usize, Vec3, f32)> {
+        self.nearest_by(tris, p, |i| keep(i).then_some(0.0))
+    }
+
+    /// The triangle with the smallest sum of its distance and what `extra` adds, which is None for those that do not count.
+    pub fn nearest_by(&self, tris: &[Tri], p: Vec3, extra: impl Fn(usize) -> Option<f32>) -> Option<(usize, Vec3, f32)> {
         let mut best: Option<(usize, Vec3, f32)> = None;
         let gap = |n: &Node| (n.lo - p).max(p - n.hi).max(Vec3::ZERO).length();
         let mut stack = if self.nodes.is_empty() { vec![] } else { vec![0u32] };
@@ -119,11 +124,9 @@ impl Bvh {
                 continue;
             }
             for &i in &self.order[n.link as usize..(n.link + n.count) as usize] {
-                if !keep(i as usize) {
-                    continue;
-                }
+                let Some(more) = extra(i as usize) else { continue };
                 let q = closest_on_triangle(p, &tris[i as usize]);
-                let d = q.distance(p);
+                let d = q.distance(p) + more;
                 if best.is_none_or(|b| d < b.2) {
                     best = Some((i as usize, q, d));
                 }

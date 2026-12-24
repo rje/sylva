@@ -402,3 +402,26 @@ pictures of the three worst (birch, wisteria, sunflower), so nothing is being fi
 - Loose: ivy rootlets (their stem is not part of the measured piece), a leaf or a few on olive and willow twigs, 3 pieces on two young date palms.
 - Wisteria: the wall itself is counted as a twig off the bark. Sunflower: open edges, looks whole.
 - Old versions, not rebuilt: fallen log, forest floor debris, weathered snag.
+
+## Wind: motion, exports and preview (23 December 2026, unfinished)
+
+**Gate 15 fails**, at a glance (2 plants a species, not 24). First version -> now. The check was corrected in between (`CHECK_CHANGES.md`), so not all of the difference is the plants':
+
+| Plant | Roots, 1 mm | Stretch, 5% | Joints, 1 mm | Levels, 1 px | Impostor, 1 px | Plants at fault |
+|---|---|---|---|---|---|---|
+| Meadow grass | 0.82 -> 0.91 | 6.51 -> **5.17** | 0.30 -> 0.30 | 2.40 -> 0.86 | 0 -> 0 | 1 of 2 |
+| Sword fern | 0.01 -> 0.00 | 7.04 -> 4.87 | 0.50 -> 0.39 | 10.28 -> 0.83 | 0 -> 0 | 0 of 2 |
+| English oak | 0.76 -> 0.76 | 10.22 -> 4.37 | 3026 -> **42.8** | 28.66 -> **3.46** | 1.73 -> 0.62 | 2 of 2 |
+| Norway spruce | 0.17 -> 0.17 | 6.07 -> 4.09 | 313 -> **313** | 4.33 -> **1.44** | 0.97 -> 0.98 | 2 of 2 |
+
+- Fly agaric and saguaro were clean in the first version and have not been measured since.
+- Grass: four edges of flower stem cards on LOD3. A stem's own line changes length by about 1.5% at full bend, which the rule for cutting cards leaves out.
+- Oak: cards on LOD1 stand off the bark by up to 43 mm, about 1 px where LOD1 starts, because bark has few rings there. Some cards of short side limbs jump by up to 3.5 px at the change to LOD1 in the strongest gust.
+- **Spruce: the 313 mm (11 px with the tree as tall as a 1080 screen) is not explained.** Another spruce reached 467 mm. It is in the second plant, of which the gate prints no details.
+
+**Exports, manifest 2.2.** Limb addresses on vertices and parts and the table of limbs, in glTF and USD; section 12 of the delivery contract. The glTF files of the grass were read back: table of the right
+length, limb numbers in range, roots at 0. The USD file was written but not read back, and no engine has moved a plant yet.
+
+**Preview.** Moves plants by the same formula. Grass and oak drawn at full detail at 9 m/s, two moments each: they move, and nothing comes apart in the pictures. Its impostor stands still.
+
+**Never run on this state:** gate 15 with 24 seeds, gates 1, 3, 4, 5, 6 and 13 (the shapes of cards along stems have changed), pictures of the other levels in wind, spruce or fern in wind, moving pictures.
