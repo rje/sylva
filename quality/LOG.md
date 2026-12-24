@@ -492,3 +492,14 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 - It named 13 gaps in the guide. New for them: `docs/fields.md` (832 fields, made from the source comments), a table of what gate 4 counts, five more starting plants, and corrections on sheets,
   height, `ripe_dry`, lobes and fruit. Still open: a name in `[individuals]` that no builder knows is ignored without a word.
 
+**Geometry of the new plants, and limbs that floated (24 December 2026, 08:57).** Gate 4 on 147 plants: the 144 new ones and the three rebuilt kinds of dead wood, 36 plants each.
+- 57 clean, 89 with faults, 1 not finished: `alien_umbrella_tree` was stopped after 4 minutes. With 14 clean ones among the 31 older plants, 71 of 178 are clean. Gate 4 fails.
+- Limbs near the top of 21 plants hung beside the trunk, on the blue gum by up to 52 cm. Where a trunk bends over at the top, its bark was cut 1 m above its end instead of above its highest point.
+  Corrected for the 48 new trees; 13 plants still show a foot, mostly by millimetres. Still plain: world tree 1.8 m (on a tree of 153 m), twisted hollow tree 47 cm, red mangrove 44 cm,
+  sweet chestnut 12 cm, jacaranda 7 cm.
+- The silver birch, an older plant, has the same fault in one seed (+2). It was left as it is, so that accepted plants stay unchanged.
+- Most of the rest are single inverted triangles at forks (48 plants), or loose parts a few millimetres off their bearer. The figures for prickly pear (2.4 m) look wrong: the check
+  seems to measure pads against a trunk that the plant does not have. Not looked into.
+- Gate 5 on the saguaro passes after d989f4a: 98 of 100 seeds inside every range. Its geometry still fails by loose spines.
+- Program 0e39936: 119 tests pass, 0 fail, the same 3 are skipped; no lint warnings. Older plants against 4014d37: identical except the saguaro (its spines) and the olive (spring blossom).
+
