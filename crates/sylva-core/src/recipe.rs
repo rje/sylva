@@ -509,6 +509,9 @@ pub struct CollarParams {
     /// Second-order limbs from this radius in metres up are sculpted into the base too.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limbs_from: Option<f32>,
+    /// Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<[f32; 4]>,
 }
 
 impl Default for CollarParams {
@@ -522,6 +525,7 @@ impl Default for CollarParams {
             flare: None,
             flare_decay: 9.0,
             limbs_from: None,
+            blend: None,
         }
     }
 }

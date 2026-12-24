@@ -1001,9 +1001,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             .or_else(|| graph.branches.bone_id.get(i).copied())
             .unwrap_or(sylva_core::BoneId(0));
         let cb_id = if cb.is_valid() { cb.0 } else { 0 };
-        let k_bough = if recipe.id == "japanese_maple" {
-            // Smooth natural anatomical crotch ridge (avoids pinched dark crease or bloated webbing)
-            (r0 * 1.18 + trunk_r0 * 0.11).clamp(0.085, 0.165)
+        let k_bough = if let Some([bough, trunk, least, most]) = recipe.collar.blend {
+            (r0 * bough + trunk_r0 * trunk).max(least).min(most)
         } else if r0 < 0.08 {
             (r0 * 1.45 + trunk_r0 * 0.12).clamp(0.07, 0.22)
         } else {
