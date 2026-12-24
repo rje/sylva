@@ -181,6 +181,9 @@ pub struct SpeciesRecipe {
     pub vine: crate::VineForm,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rosette: Option<crate::RosetteParams>,
+    /// A plant put together from described parts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub assembly: Option<crate::AssemblyForm>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub palm: Option<crate::PalmForm>,
     #[serde(default)]

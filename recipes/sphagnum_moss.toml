@@ -1,0 +1,112 @@
+# Sylva Species Recipe — Blunt-leaved Bog Moss (Sphagnum palustre)
+# Sizes come from the sources in quality/species/sphagnum_moss.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "sphagnum_moss"
+display_name = "Blunt-leaved Bog Moss (Sphagnum palustre)"
+family = "fungi"
+solver = "fungi"
+default_seed = 8506
+accent_roughness = 0.6
+
+[growth]
+height = 0.085
+crown_radius = 0.14
+crown_base = 0.0
+trunk_radius = 0.05
+exposed_roots = 0
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "fibrous_fern"
+base_color = [0.105, 0.095, 0.045]
+crevice_color = [0.05, 0.045, 0.025]
+upper_color = [0.105, 0.095, 0.045]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.0155
+leaf_width = 0.0026
+twig_length = 0.031
+summer_color = [0.3, 0.36, 0.11]
+spring_color = [0.26, 0.38, 0.09]
+autumn_color = [0.36, 0.31, 0.13]
+sss_color = [0.5, 0.6, 0.2]
+roughness = 0.42
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+plant_width = [0.20, 0.34]
+plant_length = [0.05, 0.09]
+
+[assembly]
+veins = "plain"
+seedling = 0.4
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.070
+width = 0.26
+profile = [[0.0, -0.1], [0.97, -0.1], [1.0, 0.05], [0.93, 0.38], [0.74, 0.70], [0.42, 0.92], [0.0, 1.0]]
+lobes = { count = [3, 4], depth = 0.16, gap = 0.95 }
+lumps = [0.06, 6]
+sides = 48
+rings = 24
+color = [0.105, 0.095, 0.045]
+grows = [
+  { part = "head", arrange = "surface", spacing = 0.0125, from = 0.44, to = 0.995, upright = 0.35, size = [0.8, 1.2], sink = 0.02, jitter = 0.9 },
+]
+
+# The top of a shoot: a dense star of young branches.
+[[assembly.part]]
+name = "head"
+shape = "stem"
+material = "flesh"
+variants = 9
+length = 0.008
+width = 0.0012
+color = [0.20, 0.12, 0.06]
+grows = [
+  { part = "young", count = [[26, 30]], from = 0.55, to = 1.0, lean = [4, 72], size = [0.5, 1.0], sink = 0.5, jitter = 0.6, bake = true },
+  { part = "branch", arrange = "whorl", count = [[5, 6]], rows = 2, from = 0.05, to = 0.5, lean = [70, 100], size = [0.85, 1.1], jitter = 1.0, sink = 0.5, bake = true },
+]
+
+[[assembly.part]]
+name = "young"
+shape = "stem"
+length = 0.0072
+width = 0.0024
+uneven = 0.6
+outline = [[0.0, 0.55], [0.35, 1.0], [0.75, 0.8], [1.0, 0.25]]
+joints = { every = [0.0010, 0.0013], depth = 0.30, wide = 0.9 }
+curl = [35, -25]
+sides = 6
+rings = 12
+color = [0.40, 0.34, 0.135]
+old_color = [0.30, 0.36, 0.10]
+mottle = 0.4
+
+[[assembly.part]]
+name = "branch"
+shape = "stem"
+length = 0.0155
+width = 0.0026
+uneven = 0.6
+outline = [[0.0, 0.5], [0.25, 1.0], [0.6, 0.75], [1.0, 0.12]]
+joints = { every = [0.0014, 0.0018], depth = 0.30, wide = 0.9 }
+curl = [-45, -70]
+sides = 6
+rings = 14
+color = [0.28, 0.36, 0.11]
+old_color = [0.33, 0.38, 0.16]
+mottle = 0.4

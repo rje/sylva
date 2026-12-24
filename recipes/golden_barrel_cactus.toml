@@ -1,0 +1,182 @@
+# Sylva Species Recipe — Golden Barrel Cactus (Echinocactus grusonii)
+# Sizes come from the sources in quality/species/golden_barrel_cactus.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "golden_barrel_cactus"
+display_name = "Golden Barrel Cactus (Echinocactus grusonii)"
+family = "succulent"
+solver = "succulent"
+default_seed = 8509
+accent_roughness = 0.6
+
+[growth]
+height = 0.62
+crown_radius = 0.34
+crown_base = 0.0
+trunk_radius = 0.25
+exposed_roots = 0
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[bark]
+style = "succulent_skin"
+base_color = [0.085, 0.155, 0.05]
+crevice_color = [0.045, 0.085, 0.03]
+upper_color = [0.085, 0.155, 0.05]
+roughness = 0.45
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.03
+leaf_width = 0.001
+twig_length = 0.06
+summer_color = [0.085, 0.155, 0.05]
+spring_color = [0.085, 0.155, 0.05]
+autumn_color = [0.085, 0.155, 0.05]
+sss_color = [0.166, 0.278, 0.11]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.52, 0.86]
+ball_width = [0.52, 0.72]
+
+[assembly]
+veins = "plain"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "ball", arrange = "ground", count = [[1, 1]], lean = [0, 4], jitter = 0.2 },
+  { part = "offset", arrange = "ground", count = [[1, 3]], reach = [0.36, 0.40], lean = [4, 12], jitter = 0.6, chance = 0.35, clear = 0.8, age = 0.9 },
+]
+
+[[assembly.part]]
+name = "ball"
+shape = "turned"
+material = "bark"
+variants = 0
+stretch = true
+length = 0.62
+width = 0.60
+profile = [[0.0, 0.0], [0.55, 0.0], [0.78, 0.08], [0.94, 0.25], [1.0, 0.45], [0.96, 0.66], [0.82, 0.84], [0.60, 0.95], [0.36, 1.0], [0.18, 0.985], [0.0, 0.965]]
+ribs = { count = [22, 34], depth = 0.17, sharp = 0.85 }
+sides = 240
+rings = 60
+color = [0.085, 0.155, 0.050]
+foot_color = [0.24, 0.19, 0.11]
+foot_to = 0.16
+valley_color = [0.045, 0.085, 0.030]
+mottle = 0.2
+grows = [
+  { part = "spines", arrange = "crests", spacing = 0.0175, from = 0.05, to = 0.985, sink = 0.0, lean = [0, 0], jitter = 0.5, size = [0.85, 1.0] },
+  { part = "wool", arrange = "surface", spacing = 0.0085, from = 0.86, to = 0.995, sink = 0.0, jitter = 1.0, lean = [0, 20] },
+  { part = "flower", arrange = "surface", count = [[9, 15]], from = 0.86, to = 0.90, sink = 0.0, upright = 0.4, seasons = ["summer"], chance = 0.8, age = 0.9 },
+]
+
+[[assembly.part]]
+name = "offset"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.26
+width = 0.27
+uneven = 1.0
+profile = [[0.0, 0.0], [0.55, 0.0], [0.78, 0.08], [0.94, 0.25], [1.0, 0.45], [0.96, 0.66], [0.82, 0.84], [0.60, 0.95], [0.36, 1.0], [0.0, 0.985]]
+ribs = { count = [15, 18], depth = 0.17, sharp = 0.85 }
+sides = 120
+rings = 36
+color = [0.09, 0.165, 0.052]
+valley_color = [0.045, 0.085, 0.030]
+grows = [
+  { part = "spines", arrange = "crests", spacing = 0.0165, from = 0.05, to = 0.98, sink = 0.0, jitter = 0.5, size = [0.62, 0.72], inherit = false },
+  { part = "wool", arrange = "surface", spacing = 0.008, from = 0.90, to = 0.995, sink = 0.0, jitter = 1.0, inherit = false },
+]
+
+# Nine spread like a star, four longer ones in the middle.
+[[assembly.part]]
+name = "spines"
+shape = "turned"
+material = "flesh"
+variants = 8
+length = 0.003
+width = 0.009
+profile = [[0.0, -0.5], [1.0, -0.5], [0.8, 0.6], [0.0, 1.0]]
+sides = 7
+rings = 4
+color = [0.52, 0.42, 0.22]
+grows = [
+  { part = "spine", arrange = "tip", count = [[8, 10]], turn = 137.5, lean = [62, 82], jitter = 0.8, sink = 0.2, bake = true },
+  { part = "long_spine", arrange = "tip", count = [[3, 5]], turn = 137.5, lean = [8, 44], jitter = 0.9, sink = 0.2, bake = true },
+]
+
+[[assembly.part]]
+name = "spine"
+shape = "stem"
+material = "flesh"
+length = 0.030
+width = 0.0011
+uneven = 1.0
+outline = [[0.0, 1.0], [0.6, 0.8], [1.0, 0.08]]
+curl = [-14, -14]
+sides = 4
+rings = 4
+color = [0.80, 0.60, 0.17]
+foot_color = [0.60, 0.30, 0.08]
+
+[[assembly.part]]
+name = "long_spine"
+shape = "stem"
+material = "flesh"
+length = 0.044
+width = 0.0017
+uneven = 0.8
+outline = [[0.0, 1.0], [0.6, 0.85], [1.0, 0.08]]
+curl = [-18, 8]
+sides = 4
+rings = 5
+color = [0.84, 0.62, 0.16]
+foot_color = [0.62, 0.30, 0.07]
+
+[[assembly.part]]
+name = "wool"
+shape = "turned"
+material = "flesh"
+variants = 4
+length = 0.012
+width = 0.014
+uneven = 1.0
+profile = [[0.0, -0.3], [0.9, -0.3], [1.0, 0.3], [0.6, 0.8], [0.0, 1.0]]
+lumps = [0.15, 5]
+sides = 10
+rings = 7
+color = [0.62, 0.55, 0.36]
+
+[[assembly.part]]
+name = "flower"
+shape = "stem"
+material = "flesh"
+variants = 2
+length = 0.030
+width = 0.016
+outline = [[0.0, 0.7], [1.0, 1.0]]
+sides = 9
+rings = 5
+color = [0.42, 0.33, 0.10]
+grows = [{ part = "petal", arrange = "whorl", count = [[11, 11]], rows = 2, from = 0.9, to = 0.98, lean = [22, 48], sink = 0.3, bake = true }]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.022
+width = 0.007
+outline = [[0.0, 0.7], [0.5, 1.0], [1.0, 0.1]]
+thickness = [[0.0, 0.0]]
+hollow = [40, 40]
+rings = 5
+sides = 4
+color = [0.90, 0.66, 0.05]
