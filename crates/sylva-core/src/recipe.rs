@@ -150,6 +150,8 @@ pub struct SpeciesRecipe {
     /// Where roots and boughs grow out of the trunk of a tree.
     #[serde(default, skip_serializing_if = "CollarParams::is_default")]
     pub collar: CollarParams,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub herb: Option<crate::HerbForm>,
     /// Shape of an `excurrent` tree's crown.
     #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
     pub crown: crate::CrownParams,
