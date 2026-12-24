@@ -880,16 +880,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         let f1 = (p1.y / trunk_top_y.max(0.5)).clamp(0.0, 1.0);
         let b0 = ((f0 * spine_n.saturating_sub(1) as f32).round() as usize).min(spine_n.saturating_sub(1)) as u16;
         let b1 = ((f1 * spine_n.saturating_sub(1) as f32).round() as usize).min(spine_n.saturating_sub(1)) as u16;
-        let flare0 = if recipe.id == "silver_birch" {
-            1.0 + 0.52 * (-f0 * 7.5).exp()
-        } else {
-            1.0 + recipe.growth.root_flare * 0.22 * (-f0 * 9.0).exp()
-        };
-        let flare1 = if recipe.id == "silver_birch" {
-            1.0 + 0.52 * (-f1 * 7.5).exp()
-        } else {
-            1.0 + recipe.growth.root_flare * 0.22 * (-f1 * 9.0).exp()
-        };
+        let flare = recipe.collar.flare.unwrap_or(recipe.growth.root_flare * 0.22);
+        let flare0 = 1.0 + flare * (-f0 * recipe.collar.flare_decay).exp();
+        let flare1 = 1.0 + flare * (-f1 * recipe.collar.flare_decay).exp();
         let (end_p, end_r, taper_top) = if p1.y > trunk_cut_y {
             let tt = ((trunk_cut_y - p0.y) / (p1.y - p0.y).max(1e-4)).clamp(0.0, 1.0);
             (

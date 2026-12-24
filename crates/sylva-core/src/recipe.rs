@@ -501,6 +501,11 @@ pub struct CollarParams {
     /// Twisted hollows running up the lower trunk.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flutes: Option<CollarFlutes>,
+    /// Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flare: Option<f32>,
+    /// How fast the swelling dies away up the trunk.
+    pub flare_decay: f32,
 }
 
 impl Default for CollarParams {
@@ -511,6 +516,8 @@ impl Default for CollarParams {
             top: None,
             whole_trunk: true,
             flutes: None,
+            flare: None,
+            flare_decay: 9.0,
         }
     }
 }
