@@ -1,0 +1,849 @@
+//! Shrubs: several stems that fork toward leafy shoots, in a mound of heaps or clipped to a box.
+//!
+//! The shoots are set out over the crown's surface first. The wood then grows to them from the inside, a fork at a time, so every
+//! shoot ends a branch and the inside stays bare.
+
+use crate::bark_mesh::compute_rmf_frames;
+use crate::families::add_tube;
+use crate::leaf_mesh::{add_petiole, transform_mesh};
+use crate::leaf_outline::{blade, facing};
+use crate::parts::{Plant, along, shell, smooth_normals, withered};
+use crate::prototypes::leaf_tint;
+use glam::{Mat3, Mat4, Quat, Vec2, Vec3};
+use std::f32::consts::{PI, TAU};
+use sylva_core::{
+    ClippedRow, EditOp, FlowerForm, FlowerStage, LeafOrder, LeafOutline, LineageRng, MeshData, PlantGraph, PrototypeMesh, Season,
+    ShrubFlowers, ShrubParams, SpeciesRecipe,
+};
+
+const GOLDEN: f32 = 2.399_963;
+
+/// Where a leafy shoot stands.
+struct Shoot {
+    at: Vec3,
+    dir: Vec3,
+    /// Takes one of the special parts: a flowering shoot, or the longer growth on top of a hedge.
+    special: bool,
+}
+
+pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+    let usual = ShrubParams::default();
+    let form = recipe.shrub.as_ref().unwrap_or(&usual);
+    let mut plant = Plant::new(recipe, seed, age);
+    let mut rng = plant.lineage.rng(0x5B0B);
+    let kit = Kit::new(recipe, form, season, draft);
+    let g = &recipe.growth;
+    let grown = 0.35 + 0.65 * age;
+    let height = g.height * grown;
+    let spacing = form.spacing * if draft { 1.35 } else { 1.0 };
+
+    let (shoots, feet) = match &form.clipped {
+        Some(row) => {
+            let cuts = recipe.edits.iter().filter_map(|e| match e {
+                EditOp::PrunePlane { t, .. } => Some(*t),
+                _ => None,
+            });
+            let cut = cuts.fold(1.0f32, f32::min);
+            clipped(recipe, row, height * cut, g.crown_radius * grown.min(1.0), spacing, age, &mut rng)
+        }
+        None => {
+            let flowers = kit.flowers.map(|f| f.0);
+            (mound(recipe, form, flowers, height, g.crown_radius * grown, spacing, age, &mut rng), vec![0.0])
+        }
+    };
+
+    let stems = (form.stems * (0.5 + 0.5 * age.min(1.2)) * rng.range(0.8, 1.2)).round().max(1.0) as usize;
+    let thick = (g.trunk_radius * grown.powf(1.3)).max(form.shoot_radius * 1.5);
+    let old = Vec3::from_array(recipe.bark.base_color);
+    let bark = Bark { old, young: kit.wood, thin: form.shoot_radius, shreds: form.shreds, height, draft };
+    for path in branches(&shoots, &feet, stems, thick, form, g.gnarl, &mut rng) {
+        bark.limb(&mut plant.body, &path, &mut rng);
+    }
+
+    let mut set = |name: &str, count: u32, salt: u64, special: bool| -> Vec<_> {
+        (0..if draft { 1 } else { count })
+            .map(|k| {
+                let mut r = plant.lineage.child(k, salt).rng(1);
+                let part = kit.twig(special, k, &mut r);
+                plant.part(name, part.wood, part.foliage, part.accent)
+            })
+            .collect()
+    };
+    let plain = set("Shoot", 3, 0x5B01, false);
+    let special = match (form.clipped.is_some(), kit.flowers.is_some()) {
+        (true, _) => set("TopShoot", 2, 0x5B02, true),
+        (_, true) => set("FloweringShoot", 2, 0x5B03, true),
+        _ => plain.clone(),
+    };
+    // Shoots of a clipped face all lean to the sky; elsewhere they stand any way round.
+    let (spin, size) = if form.clipped.is_some() { (0.25, 0.06) } else { (PI, 0.14) };
+    for s in &shoots {
+        let parts = if s.special { &special } else { &plain };
+        let part = parts[rng.range_u32(0, parts.len() as u32 - 1) as usize];
+        let turn = aim(s.dir) * Quat::from_rotation_y(rng.range(-spin, spin));
+        plant.place(part, s.at, turn, rng.range(1.0 - size, 1.0 + size), rng.range(-0.7, 0.7), rng.range(0.0, TAU));
+    }
+    plant.finish(thick)
+}
+
+/// Turns `+Y` along `dir` and keeps `+Z` toward the sky.
+fn aim(dir: Vec3) -> Quat {
+    let y = dir.normalize_or(Vec3::Y);
+    let z = (Vec3::Y - y * y.y).try_normalize().unwrap_or(Vec3::Z);
+    Quat::from_mat3(&Mat3::from_cols(y.cross(z), y, z))
+}
+
+/// Unit vector square to `axis`, `a` radians round it.
+fn around(axis: Vec3, a: f32) -> Vec3 {
+    let x = axis.any_orthonormal_vector();
+    x * a.cos() + axis.cross(x) * a.sin()
+}
+
+/// A smooth curve that leaves `from` along `out` and arrives at `to` along `into`.
+fn bow(from: Vec3, out: Vec3, to: Vec3, into: Vec3, steps: usize) -> Vec<Vec3> {
+    let pull = from.distance(to) * 0.35;
+    let (a, b) = (from + out * pull, to - into * pull);
+    (0..=steps)
+        .map(|i| {
+            let t = i as f32 / steps as f32;
+            let s = 1.0 - t;
+            from * (s * s * s) + a * (3.0 * s * s * t) + b * (3.0 * s * t * t) + to * (t * t * t)
+        })
+        .collect()
+}
+
+// ------------------------------------------------------------------------------------------------- where the shoots stand
+
+/// Heaps of foliage piled into a mound, its shoots evenly spread over their open surface.
+#[allow(clippy::too_many_arguments)]
+fn mound(
+    recipe: &SpeciesRecipe,
+    form: &ShrubParams,
+    flowers: Option<&ShrubFlowers>,
+    height: f32,
+    radius: f32,
+    spacing: f32,
+    age: f32,
+    rng: &mut LineageRng,
+) -> Vec<Shoot> {
+    let reach = recipe.foliage.twig_length;
+    let (top, wide) = ((height - reach).max(reach), (radius - reach * 0.8).max(reach * 0.5));
+    let low = (height * recipe.growth.crown_base).clamp(0.04, top * 0.8);
+    let belt = low + (top - low) * 0.30;
+    // Young plants are single dense domes; with age the heaps drift apart.
+    let apart = (form.apart * age).min(1.0);
+    let uneven = 0.35 * form.uneven * (0.4 + 0.6 * age.min(1.3));
+    let mut heaps = vec![(Vec3::Y * belt, Vec3::new(wide, top - belt, wide) * (0.92 - 0.5 * apart), 0.5)];
+    let n = (form.heaps as f32 * (0.4 + 0.6 * age)).max(4.0) as usize;
+    for i in 0..n {
+        let y = 1.0 - 1.45 * (i as f32 + 0.5) / n as f32;
+        let a = i as f32 * GOLDEN + rng.range(-0.35, 0.35);
+        let size = wide.min(top * 0.6) * rng.range(0.24, 0.42) * (1.0 - 0.3 * apart);
+        let tall = (size * form.tall).min((top - low) * 0.45);
+        // The mound is widest from its belt down to the ground.
+        let flank = if y > 0.0 { (1.0 - y * y).powf(0.45) } else { 1.0 };
+        let out = flank * (wide - size) * rng.range(1.0 - uneven, 1.0);
+        let up = if y > 0.0 { y * (top - belt - tall) } else { y / 0.45 * (belt - low - tall * 0.5) };
+        let short = if i > 0 && y > 0.1 { rng.range(1.0 - uneven, 1.0) } else { 1.0 };
+        let at = Vec3::new(a.cos() * out, low + (belt + up - low) * short, a.sin() * out);
+        // Some heaps flower far more than others.
+        heaps.push((at, Vec3::new(size, tall, size), rng.range(0.2, 1.8)));
+    }
+
+    let mut shoots: Vec<Shoot> = Vec::new();
+    for (h, (centre, size, bloom)) in heaps.iter().enumerate() {
+        let area = 4.0 * PI * (size.x * size.y * size.z).powf(2.0 / 3.0);
+        for _ in 0..(area / (spacing * spacing) * 4.0) as usize {
+            let u = rng.unit_vec3();
+            let inner = rng.chance(form.inside);
+            let at = *centre + u * *size * if inner { rng.range(0.45, 0.85) } else { 1.0 };
+            let normal = (u / *size).normalize_or(Vec3::Y);
+            let covered = |(k, (c, s, _)): (usize, &(Vec3, Vec3, f32))| k != h && ((at - *c) / *s).length_squared() < 0.88;
+            if at.y < low || (!inner && (normal.y < -0.35 || heaps.iter().enumerate().any(covered))) {
+                continue;
+            }
+            if shoots.iter().any(|s| s.at.distance_squared(at) < spacing * spacing) {
+                continue;
+            }
+            let out = at.with_y(0.0).normalize_or_zero();
+            let mut dir = normal * (1.0 - form.upright) + Vec3::Y * form.upright + out * 0.2 + rng.unit_vec3() * 0.18;
+            let share = flowers.map_or(0.0, |f| f.share * bloom * ((age - 0.3) / 0.5).clamp(0.0, 1.0));
+            let special = !inner && at.y > height * 0.25 && rng.chance(share);
+            if special && flowers.is_some_and(|f| f.form == FlowerForm::Panicle) {
+                dir = dir.normalize_or(Vec3::Y) + Vec3::Y * 1.3;
+            }
+            shoots.push(Shoot { at, dir: dir.normalize_or(Vec3::Y), special });
+        }
+    }
+    shoots
+}
+
+/// Shoots just behind the faces of a clipped box, and where along the row its plants stand.
+fn clipped(
+    recipe: &SpeciesRecipe,
+    row: &ClippedRow,
+    height: f32,
+    half: f32,
+    spacing: f32,
+    age: f32,
+    rng: &mut LineageRng,
+) -> (Vec<Shoot>, Vec<f32>) {
+    let deep = recipe.foliage.twig_length;
+    let half = half.max(deep * 1.2);
+    let plants = (row.length * row.plants_per_metre).round().max(1.0);
+    let apart = row.length / plants;
+    let feet: Vec<f32> = (0..plants as usize).map(|i| (i as f32 + 0.5) * apart - row.length * 0.5).collect();
+    // Young plants have not closed up into one hedge yet.
+    let blocks: Vec<(f32, f32)> = if age >= 0.6 {
+        vec![(0.0, row.length * 0.5)]
+    } else {
+        feet.iter().map(|x| (*x, (apart * 0.5 * (age / 0.6)).max(deep * 1.2))).collect()
+    };
+    let (p1, p2, p3) = (rng.range(0.0, TAU), rng.range(0.0, TAU), rng.range(0.0, TAU));
+    // The older the hedge, the wavier its faces.
+    let wave = 0.004 + 0.005 * age;
+    let ground = 0.02;
+    let mut shoots = Vec::new();
+    let mut face = |corner: Vec3, a: Vec3, b: Vec3, normal: Vec3| {
+        let (na, nb) = ((a.length() / spacing).round().max(1.0), (b.length() / spacing).round().max(1.0));
+        for i in 0..na as usize {
+            for j in 0..nb as usize {
+                let mut place = |k: usize, n: f32| {
+                    let edge = k == 0 || k + 1 == n as usize;
+                    (k as f32 + 0.5 + if edge { 0.0 } else { rng.range(-0.3, 0.3) }) / n
+                };
+                let q = corner + a * place(i, na) + b * place(j, nb);
+                let bulge = wave * ((q.x * 5.0 + p1).sin() + (q.y * 6.0 + p2).sin() + (q.z * 7.0 + q.x * 3.0 + p3).sin());
+                let at = q + normal * (bulge + rng.range(-0.005, 0.005) - deep);
+                shoots.push(Shoot { at, dir: (normal + rng.unit_vec3() * 0.06).normalize(), special: normal.y > 0.5 });
+            }
+        }
+    };
+    for (x, long) in blocks {
+        let (a, up, deep) = (Vec3::X * (2.0 * long), Vec3::Y * (height - ground), Vec3::Z * (2.0 * half));
+        let foot = Vec3::new(x - long, ground, -half);
+        face(foot + deep, a, up, Vec3::Z);
+        face(foot, a, up, -Vec3::Z);
+        face(foot + a, deep, up, Vec3::X);
+        face(foot, deep, up, -Vec3::X);
+        face(foot + up, a, deep, Vec3::Y);
+    }
+    (shoots, feet)
+}
+
+// ------------------------------------------------------------------------------------------------- the wood that carries them
+
+/// A limb's points and its radius at each.
+type Path = Vec<(Vec3, f32)>;
+
+struct Wood<'a> {
+    limbs: Vec<Path>,
+    rng: &'a mut LineageRng,
+    /// Radius of wood that feeds `n` shoots: `thin * n^power`, at most `thick`.
+    thin: f32,
+    power: f32,
+    thick: f32,
+    gnarl: f32,
+    fork: f32,
+}
+
+fn branches(shoots: &[Shoot], feet: &[f32], stems: usize, thick: f32, form: &ShrubParams, gnarl: f32, rng: &mut LineageRng) -> Vec<Path> {
+    let mut plants: Vec<Vec<&Shoot>> = feet.iter().map(|_| Vec::new()).collect();
+    for s in shoots {
+        let x = s.at.x + rng.range(-0.03, 0.03);
+        let near = (0..feet.len()).min_by(|&a, &b| (feet[a] - x).abs().total_cmp(&(feet[b] - x).abs())).unwrap_or(0);
+        plants[near].push(s);
+    }
+    // Each stem feeds the shoots on its own side.
+    let mut groups: Vec<(Vec3, Vec<&Shoot>)> = Vec::new();
+    for (x, mut own) in feet.iter().zip(plants) {
+        let foot = Vec3::X * *x;
+        let from = rng.range(0.0, TAU);
+        let side = |s: &Shoot| ((s.at.z).atan2(s.at.x - x) - from).rem_euclid(TAU);
+        own.sort_by(|a, b| side(a).total_cmp(&side(b)));
+        let mut taken = 0;
+        for k in 1..=stems {
+            let share = if k == stems { 1.0 } else { (k as f32 + rng.range(-0.25, 0.25)) / stems as f32 };
+            let to = ((own.len() as f32 * share) as usize).clamp(taken, own.len());
+            if to > taken {
+                groups.push((foot, own[taken..to].to_vec()));
+            }
+            taken = to;
+        }
+    }
+    let most = groups.iter().map(|g| g.1.len()).max().unwrap_or(1).max(2);
+    let power = (thick / form.shoot_radius).ln() / (most as f32).ln();
+    let mut wood = Wood { limbs: Vec::new(), rng, thin: form.shoot_radius, power, thick, gnarl, fork: form.fork };
+    for (foot, mut own) in groups {
+        let out = (middle(&own) - foot).with_y(0.0).normalize_or_zero();
+        let at = foot + out * (form.base * wood.rng.range(0.5, 1.1));
+        let r = wood.radius(own.len());
+        let path = vec![
+            (at - Vec3::Y * 0.05, r * 1.5),
+            (at + Vec3::Y * 0.004, r * 1.3),
+            (at + Vec3::Y * (0.03 + r) + out * 0.008, r * 1.05),
+        ];
+        wood.grow(path, (Vec3::Y + out * 0.35).normalize(), &mut own);
+    }
+    wood.limbs
+}
+
+fn middle(shoots: &[&Shoot]) -> Vec3 {
+    shoots.iter().map(|s| s.at).sum::<Vec3>() / shoots.len().max(1) as f32
+}
+
+impl Wood<'_> {
+    fn radius(&self, shoots: usize) -> f32 {
+        (self.thin * (shoots as f32).powf(self.power)).min(self.thick)
+    }
+
+    /// Carries the limb on to where its shoots part, then splits them in two: the larger half stays with it.
+    fn grow(&mut self, mut path: Path, mut dir: Vec3, shoots: &mut [&Shoot]) {
+        let r = self.radius(shoots.len());
+        if let [only] = shoots {
+            self.extend(&mut path, dir, only.at, only.dir, r);
+            self.limbs.push(path);
+            return;
+        }
+        let far = |from: Vec3| {
+            let away = |p: &Vec3| p.distance_squared(from);
+            shoots.iter().map(|s| s.at).max_by(|a, b| away(a).total_cmp(&away(b))).unwrap_or(from)
+        };
+        let centre = middle(shoots);
+        let end = far(centre);
+        let other = far(end);
+        let (axis, spread) = ((end - other).normalize_or(Vec3::X), end.distance(other));
+        let way = centre - path[path.len() - 1].0;
+        let run = way.length() - (way.length() * 0.72).min(spread * self.fork);
+        if run > r * 4.0 {
+            let ahead = way.normalize_or(Vec3::Y);
+            let goal = path[path.len() - 1].0 + ahead * run;
+            dir = self.extend(&mut path, dir, goal, (ahead + Vec3::Y * 0.25).normalize_or(Vec3::Y), r);
+        }
+        shoots.sort_by(|a, b| a.at.dot(axis).total_cmp(&b.at.dot(axis)));
+        let n = shoots.len();
+        let half = ((n as f32 * self.rng.range(0.34, 0.66)).round() as usize).clamp(1, n - 1);
+        let (a, b) = shoots.split_at_mut(half);
+        let (main, side) = if a.len() >= b.len() { (a, b) } else { (b, a) };
+        let start = (path[path.len() - 1].0, self.radius(side.len()));
+        self.grow(vec![start], dir, side);
+        self.grow(path, dir, main);
+    }
+
+    /// Adds a crooked stretch that ends at `goal` heading `into`. Returns its last direction.
+    fn extend(&mut self, path: &mut Path, dir: Vec3, goal: Vec3, into: Vec3, r: f32) -> Vec3 {
+        let (from, r0) = path[path.len() - 1];
+        let len = from.distance(goal);
+        if len < 0.002 {
+            return dir;
+        }
+        let ahead = (goal - from) / len;
+        let steps = ((len / (r * 5.0).max(0.035)) as usize).clamp(2, 9);
+        let curve = bow(from, (dir * 0.55 + ahead * 0.45).normalize_or(ahead), goal, into, steps);
+        let sway = self.gnarl * len * 0.11;
+        let (a, b) = (self.rng.unit_vec3() * sway, self.rng.unit_vec3() * (sway * 0.7));
+        for (i, p) in curve.iter().enumerate().skip(1) {
+            let t = i as f32 / steps as f32;
+            let off = if i < steps { a * (PI * t).sin() + b * (TAU * t).sin() } else { Vec3::ZERO };
+            let mut p = *p + off - ahead * off.dot(ahead);
+            // Low limbs lie on the ground, not in it. The last point is where the shoot stands.
+            if i < steps {
+                p.y = p.y.max(r * 0.8);
+            }
+            path.push((p, r0 + (r - r0) * (t * 2.5).min(1.0)));
+        }
+        let n = path.len();
+        (path[n - 1].0 - path[n - 2].0).normalize_or(ahead)
+    }
+}
+
+struct Bark {
+    old: Vec3,
+    young: Vec3,
+    thin: f32,
+    shreds: f32,
+    height: f32,
+    draft: bool,
+}
+
+impl Bark {
+    fn limb(&self, m: &mut MeshData, path: &[(Vec3, f32)], rng: &mut LineageRng) {
+        if path.len() < 2 {
+            return;
+        }
+        let pts: Vec<Vec3> = path.iter().map(|p| p.0).collect();
+        let frames = compute_rmf_frames(&pts, Vec3::Z);
+        let mut run = vec![0.0f32];
+        for w in pts.windows(2) {
+            run.push(run[run.len() - 1] + w[0].distance(w[1]));
+        }
+        let (last, thick) = (pts.len() - 1, path[0].1);
+        let sides: usize = match thick {
+            _ if self.draft => 5,
+            r if r > 0.012 => 12,
+            r if r > 0.005 => 7,
+            _ => 5,
+        };
+        // Old stringy stems are ropes of twisted ridges.
+        let ridge = if thick > 0.008 && sides > 5 { 0.16 * self.shreds } else { 0.0 };
+        let (p1, p2, shift) = (rng.range(0.0, TAU), rng.range(0.0, TAU), rng.next_f32());
+        let groove = |i: usize, k: usize| {
+            let a = k as f32 / sides as f32 * TAU;
+            (a * 3.0 + p1 + run[i] * 5.0).sin() + 0.6 * (a * 5.0 + p2 - run[i] * 8.0).sin()
+        };
+        let point = |i: usize, k: usize| {
+            let (a, (_, u, v)) = (k as f32 / sides as f32 * TAU, frames[i]);
+            pts[i] + (u * a.cos() + v * a.sin()) * (path[i].1 * (1.0 + ridge * groove(i, k)))
+        };
+        let color = |i: usize, k: usize| {
+            let old = ((path[i].1 / self.thin - 1.0) / 4.0).clamp(0.0, 1.0);
+            self.young.lerp(self.old, old) * (1.0 + 1.2 * ridge * groove(i, k))
+        };
+        let ends = [pts[0] - frames[0].0 * (path[0].1 * 0.4), pts[last] + frames[last].0 * (path[last].1 * 0.6)];
+        let uv = |i: usize, k: usize| Vec2::new(k as f32 / sides as f32, shift + run[i] * 3.0);
+        shell(m, pts.len(), sides, ends, 0, point, color, uv, |i| 0.05 + 0.3 * (pts[i].y / self.height).clamp(0.0, 1.0));
+        if self.shreds > 0.0 && thick > 0.007 && !self.draft {
+            self.strips(m, path, &pts, run[last], rng);
+        }
+    }
+
+    /// Long flat strips of bark that have come loose at one end.
+    fn strips(&self, m: &mut MeshData, path: &[(Vec3, f32)], pts: &[Vec3], len: f32, rng: &mut LineageRng) {
+        const ROWS: usize = 5;
+        for _ in 0..(len * 45.0 * self.shreds) as usize {
+            let from = rng.range(0.04, 0.80);
+            let to = (from + rng.range(0.05, 0.16) / len).min(0.98);
+            let (from, to) = if rng.chance(0.5) { (from, to) } else { (to, from) };
+            let (a, wide, lift) = (rng.range(0.0, TAU), rng.range(0.0015, 0.0032), rng.range(0.001, 0.011));
+            let across = around(along(pts, (from + to) * 0.5).1, a);
+            let rows: Vec<[Vec3; 4]> = (0..ROWS)
+                .map(|i| {
+                    let t = i as f32 / (ROWS - 1) as f32;
+                    let u = from + (to - from) * t;
+                    let (p, d) = along(pts, u);
+                    let r = path[((u * (pts.len() - 1) as f32).round() as usize).min(pts.len() - 1)].1;
+                    let out = (across - d * across.dot(d)).normalize_or(across);
+                    let (side, w) = (d.cross(out), wide * (1.0 - 0.7 * t * t));
+                    let mid = p + out * (r * (0.78 + 0.25 * t) + lift * t * t);
+                    [mid + side * w, mid + out * 0.0005, mid - side * w, mid - out * 0.0005]
+                })
+                .collect();
+            let centre = |i: usize| (rows[i][0] + rows[i][2]) * 0.5;
+            let ends = [centre(0) * 1.3 - centre(1) * 0.3, centre(ROWS - 1) * 1.3 - centre(ROWS - 2) * 0.3];
+            let tone = self.old * rng.range(0.9, 1.6);
+            let shift = rng.next_f32();
+            let uv = |i: usize, k: usize| Vec2::new(shift + k as f32 * 0.02, shift + i as f32 * 0.08);
+            shell(m, ROWS, 4, ends, 0, |i, k| rows[i][k], |_, _| tone, uv, |_| 0.1);
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------- shoots
+
+/// What all shoots of one plant share. They grow along `+Y` from the origin; `+Z` is their upper side.
+struct Kit<'a> {
+    recipe: &'a SpeciesRecipe,
+    form: &'a ShrubParams,
+    season: Season,
+    leaf: Vec3,
+    fresh: Vec3,
+    flush: f32,
+    wood: Vec3,
+    flowers: Option<(&'a ShrubFlowers, FlowerStage)>,
+    /// Leaves get five cuts instead of nine. A leaf described by six rows needs no more: every cut falls on a row.
+    coarse: bool,
+    draft: bool,
+}
+
+#[derive(Default)]
+struct Twig {
+    wood: MeshData,
+    foliage: MeshData,
+    accent: MeshData,
+}
+
+impl<'a> Kit<'a> {
+    fn new(recipe: &'a SpeciesRecipe, form: &'a ShrubParams, season: Season, draft: bool) -> Self {
+        let now = match season {
+            Season::Spring => 0,
+            Season::Summer => 1,
+            Season::Autumn => 2,
+            Season::Winter => 3,
+        };
+        Self {
+            recipe,
+            form,
+            season,
+            leaf: recipe.foliage.color_for_season(season),
+            fresh: Vec3::from_array(form.fresh_color),
+            flush: form.flush[now],
+            wood: Vec3::from_array(recipe.foliage.twig_color.unwrap_or(recipe.bark.upper_color)),
+            flowers: form.flowers.as_ref().map(|f| (f, f.seasons[now])).filter(|f| f.1 != FlowerStage::None),
+            coarse: draft || matches!(&form.leaf.outline, LeafOutline::Rows { rows } if rows.len() <= 6),
+            draft,
+        }
+    }
+
+    fn twig(&self, special: bool, k: u32, rng: &mut LineageRng) -> Twig {
+        let mut t = Twig::default();
+        let tip = match self.form.leaves {
+            LeafOrder::Opposite => self.pairs(&mut t, special && self.form.clipped.is_some(), rng),
+            LeafOrder::Rosette => self.rosette(&mut t, special, rng),
+            LeafOrder::Tufted => self.tufts(&mut t, rng),
+        };
+        if let (true, Some((flowers, stage))) = (special, self.flowers) {
+            match flowers.form {
+                // While buds open, every other truss is already out.
+                FlowerForm::Truss if stage == FlowerStage::Open || (stage == FlowerStage::Bud && k % 2 == 1) => {
+                    self.truss(&mut t, tip, rng);
+                }
+                FlowerForm::Truss => self.cluster(&mut t, tip, stage, Vec3::from_array(flowers.seed_color), rng),
+                FlowerForm::Panicle => self.panicle(&mut t, tip, stage, Vec3::from_array(flowers.seed_color), rng),
+            }
+        }
+        t
+    }
+
+    fn stick(&self, m: &mut MeshData, pts: &[Vec3], r0: f32, r1: f32, color: Vec3) {
+        let last = (pts.len() - 1) as f32;
+        let radii: Vec<f32> = (0..pts.len()).map(|i| r0 + (r1 - r0) * i as f32 / last).collect();
+        let sides = if self.draft || r0 < 0.0012 { 3 } else if r0 < 0.003 { 4 } else { 6 };
+        add_tube(m, pts, &radii, color, color, sides, 0, true);
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn leaf(&self, m: &mut MeshData, at: Vec3, dir: Vec3, face: Vec3, size: [f32; 2], color: Vec3, rng: &mut LineageRng) {
+        let mut leaf = blade(&self.form.leaf, rng, size, [Some(color), self.form.leaf.under.map(Vec3::from_array)], self.coarse);
+        let stalk = self.form.leaf.petiole * size[0] / self.recipe.foliage.leaf_length;
+        leaf.positions.iter_mut().for_each(|p| p.z += stalk);
+        if !self.draft {
+            let tone = self.form.leaf.petiole_color.map_or(color * 1.3, Vec3::from_array);
+            add_petiole(&mut leaf, stalk, (size[1] * 0.032).clamp(0.0004, 0.0018), tone, Vec2::new(0.5, 0.04));
+        }
+        transform_mesh(&mut leaf, Mat4::from_rotation_translation(facing(dir.normalize_or(Vec3::Y), face), at));
+        m.append(&leaf);
+    }
+
+    fn size(&self, scale: f32) -> [f32; 2] {
+        [self.recipe.foliage.leaf_length * scale, self.recipe.foliage.leaf_width * scale]
+    }
+
+    fn tint(&self, u: f32, rng: &mut LineageRng) -> Vec3 {
+        leaf_tint(&self.recipe.foliage, self.season, self.leaf, u, false, rng) * rng.range(0.86, 1.14)
+    }
+
+    /// A tuft of upright shoots that end together at one level, as clipping leaves them, with leaves in opposite pairs.
+    fn pairs(&self, t: &mut Twig, top: bool, rng: &mut LineageRng) -> Vec3 {
+        let (len, r) = (self.recipe.foliage.twig_length, self.form.shoot_radius);
+        // On a side face growth turns up to the light.
+        let lean = if top || self.form.clipped.is_none() { 0.0 } else { 0.45 };
+        let fresh = self.flush * if top { 1.0 } else { 0.35 };
+        let core = bow(Vec3::ZERO, Vec3::Y, Vec3::new(0.0, len * 0.5, lean * len * 0.1), Vec3::Y, 3);
+        self.stick(&mut t.wood, &core, r, r * 0.7, self.wood);
+        let n = self.form.side_shoots.max(1);
+        for i in 0..n {
+            let q = ((i as f32 + 0.35) / n as f32).sqrt() * self.form.spacing * 0.62;
+            let a = i as f32 * GOLDEN + rng.range(-0.3, 0.3);
+            let side = Vec3::new(a.cos(), 0.0, a.sin());
+            // New shoots stand a little proud of the cut.
+            let proud = if rng.chance(0.5) { fresh * rng.range(0.0, 0.02) } else { 0.0 };
+            let tip = side * q + Vec3::Y * (len * rng.range(0.93, 1.07) + proud);
+            let foot = along(&core, rng.range(0.25, 0.95)).0;
+            let into = (Vec3::Y + side * 0.15 + Vec3::Z * lean).normalize();
+            let shoot = bow(foot, (tip - foot).normalize_or(Vec3::Y), tip, into, 4);
+            self.stick(&mut t.wood, &shoot, r * 0.6, r * 0.35, self.wood.lerp(self.fresh, 0.4 * fresh));
+            let pairs = ((foot.distance(tip) * 0.8 / self.form.internode) as u32).max(3);
+            let spin = rng.range(0.0, TAU);
+            for k in 0..=pairs {
+                let (at, d) = along(&shoot, 1.0 - 0.8 * k as f32 / pairs as f32);
+                let young = (1.0 - k as f32 / 2.5).max(0.0) * fresh;
+                let (grown, open) = [(0.55, 0.5), (0.85, 0.95), (1.0, 1.25), (1.0, 1.4)][k.min(3) as usize];
+                // Pairs stand crosswise, but twist toward one plane.
+                let turn = spin + (k % 2) as f32 * 1.25;
+                for half in [0.0, PI] {
+                    let out = around(d, turn + half + rng.range(-0.2, 0.2));
+                    let color = self.tint(0.5, rng).lerp(self.fresh * rng.range(0.85, 1.15), young);
+                    let size = self.size(grown * rng.range(0.80, 1.12));
+                    self.leaf(&mut t.foliage, at, out * f32::sin(open) + d * f32::cos(open), d + Vec3::Z * (lean * 0.6), size, color, rng);
+                }
+            }
+        }
+        core[core.len() - 1]
+    }
+
+    /// A bare shoot with a ring of leaves at its end, round a bud or a tuft of new leaves.
+    fn rosette(&self, t: &mut Twig, flowering: bool, rng: &mut LineageRng) -> Vec3 {
+        let (len, r) = (self.recipe.foliage.twig_length, self.form.shoot_radius);
+        let tip = Vec3::new(rng.range(-0.1, 0.1), 1.0, rng.range(-0.1, 0.1)) * len;
+        let axis = bow(Vec3::ZERO, (Vec3::Y + rng.unit_vec3() * 0.3).normalize(), tip, Vec3::Y, 4);
+        self.stick(&mut t.wood, &axis, r, r * 0.8, self.wood);
+        let hang = if self.season == Season::Winter { self.form.winter_droop } else { 0.0 };
+        let n = (self.recipe.foliage.leaves_per_prototype as f32 * rng.range(0.88, 1.12)).round().max(4.0) as u32;
+        let old = n * 2 / 5;
+        let spin = rng.range(0.0, TAU);
+        for i in 0..n + old {
+            // Last year's leaves stand below this year's ring and hang lower.
+            let last_year = i >= n;
+            let u = if last_year { 1.0 } else { i as f32 / n as f32 };
+            let at = if last_year { along(&axis, rng.range(0.55, 0.80)).0 } else { tip - Vec3::Y * (0.14 * len * u) };
+            let rise = if last_year { rng.range(-0.55, -0.10) } else { 0.75 - u + rng.range(-0.15, 0.15) } - hang;
+            let a = spin + i as f32 * GOLDEN + rng.range(-0.2, 0.2);
+            let out = Vec3::new(a.cos(), 0.0, a.sin());
+            let scale = if last_year { 0.95 } else { 0.72 + 0.35 * u } * rng.range(0.85, 1.10);
+            let mut color = self.tint(0.4, rng) * if last_year { 0.85 } else { 1.0 };
+            // The oldest leaves turn yellow before they drop.
+            if last_year && self.season == Season::Autumn && rng.chance(0.14) {
+                color = withered(Vec3::new(0.42, 0.34, 0.05), rng.range(0.0, 0.4));
+            }
+            let face = Vec3::Y * rise.cos() - out * rise.sin() + rng.unit_vec3() * 0.18;
+            self.leaf(&mut t.foliage, at, out * rise.cos() + Vec3::Y * rise.sin(), face, self.size(scale), color, rng);
+        }
+        if flowering {
+            return tip;
+        }
+        if rng.chance(self.flush) {
+            for i in 0..6 {
+                let (a, rise) = (spin + i as f32 * GOLDEN, 1.28 - 0.06 * i as f32);
+                let out = Vec3::new(a.cos(), 0.0, a.sin());
+                let [l, w] = self.size(rng.range(0.32, 0.48));
+                let face = Vec3::Y * rise.cos() - out * rise.sin();
+                let color = self.fresh * rng.range(0.85, 1.15);
+                self.leaf(&mut t.foliage, tip, out * rise.cos() + Vec3::Y * rise.sin(), face, [l, w * 0.8], color, rng);
+            }
+        } else {
+            bead(&mut t.accent, tip - Vec3::Y * 0.002, Vec3::Y, r * 5.0, r * 1.15, self.leaf.lerp(self.fresh, 0.5), 5);
+        }
+        tip
+    }
+
+    /// A stiff shoot with short side shoots, and a tight tuft of leaves at every node.
+    fn tufts(&self, t: &mut Twig, rng: &mut LineageRng) -> Vec3 {
+        let (len, r) = (self.recipe.foliage.twig_length, self.form.shoot_radius);
+        let dir = (Vec3::Y + rng.unit_vec3() * 0.12).normalize();
+        let axis = self.tufted_shoot(t, Vec3::ZERO, dir, len, r, rng);
+        let n = self.form.side_shoots;
+        for i in 0..n {
+            let u = 0.12 + 0.68 * (i as f32 + rng.range(0.0, 0.6)) / n as f32;
+            let out = around(Vec3::Y, i as f32 * GOLDEN + rng.range(-0.4, 0.4));
+            let side = (Vec3::Y + out * rng.range(0.5, 1.0)).normalize();
+            self.tufted_shoot(t, along(&axis, u).0, side, len * rng.range(0.22, 0.45) * (1.0 - 0.35 * u), r * 0.6, rng);
+        }
+        axis[axis.len() - 1]
+    }
+
+    fn tufted_shoot(&self, t: &mut Twig, foot: Vec3, dir: Vec3, len: f32, r: f32, rng: &mut LineageRng) -> Vec<Vec3> {
+        let out = (dir + rng.unit_vec3() * 0.35).normalize_or(dir);
+        let axis = bow(foot, out, foot + dir * len, (dir + Vec3::Y * 0.4).normalize_or(dir), 4);
+        self.stick(&mut t.wood, &axis, r, r * 0.6, self.wood);
+        let nodes = ((len * 0.85 / self.form.internode) as u32).max(1);
+        let spin = rng.range(0.0, TAU);
+        for k in 0..=nodes {
+            let (at, d) = along(&axis, 1.0 - 0.8 * k as f32 / nodes as f32);
+            let end = k == 0;
+            for i in 0..self.recipe.foliage.leaves_per_prototype + if end { 2 } else { 0 } {
+                let ring = around(d, spin + (k * 7 + i) as f32 * GOLDEN + rng.range(-0.25, 0.25));
+                let open: f32 = if end { rng.range(0.12, 0.65) } else { rng.range(0.35, 0.95) };
+                let scale = rng.range(0.6, 1.2) * if i % 3 == 0 { 0.7 } else { 1.0 };
+                let young = if end { self.flush * rng.next_f32() } else { 0.0 };
+                let color = self.tint(0.5, rng).lerp(self.fresh, young);
+                let face = d * open.sin() - ring * open.cos() + rng.unit_vec3() * 0.35;
+                self.leaf(&mut t.foliage, at, ring * open.sin() + d * open.cos(), face, self.size(scale), color, rng);
+            }
+        }
+        axis
+    }
+
+    // --------------------------------------------------------------------------------------------- flowers
+
+    fn accent(&self) -> Vec3 {
+        Vec3::from_array(self.recipe.accent_color.unwrap_or([0.80, 0.78, 0.70]))
+    }
+
+    /// A dome of funnel flowers, facing outward from a short axis.
+    fn truss(&self, t: &mut Twig, tip: Vec3, rng: &mut LineageRng) {
+        let green = self.leaf.lerp(self.fresh, 0.6);
+        let n = self.recipe.own("flowers_per_truss", 13.0).round().max(1.0) as u32;
+        let tall = 0.032;
+        self.stick(&mut t.wood, &[tip - Vec3::Y * 0.004, tip + Vec3::Y * tall], 0.0028, 0.0020, green);
+        for i in 0..n {
+            let u = i as f32 / n as f32;
+            let tilt = 0.25 + 1.45 * (u + 0.2 / n as f32).powf(0.62);
+            let a = i as f32 * GOLDEN;
+            let out = Vec3::new(a.cos(), 0.0, a.sin());
+            let dir = (out * tilt.sin() + Vec3::Y * tilt.cos() + rng.unit_vec3() * 0.12).normalize();
+            let foot = tip + Vec3::Y * (tall * (1.0 - 0.8 * u));
+            let base = foot + dir * 0.026;
+            self.stick(&mut t.wood, &[foot, foot + dir * 0.014 - Vec3::Y * 0.002, base], 0.0011, 0.0014, green);
+            let len = self.recipe.own("corolla_length", 0.0425) * rng.range(0.92, 1.06);
+            let up = if tilt > 0.4 { Vec3::Y } else { out };
+            let (face, color) = ((dir + out * (0.25 * tilt.sin())).normalize(), self.accent() * rng.range(0.9, 1.1));
+            funnel(&mut t.accent, base - dir * 0.001, face, up, len, color, self.draft, rng);
+        }
+    }
+
+    /// Closed buds in their pale scales, or upright seed capsules.
+    fn cluster(&self, t: &mut Twig, tip: Vec3, stage: FlowerStage, dry: Vec3, rng: &mut LineageRng) {
+        let bud = stage == FlowerStage::Bud;
+        let green = self.leaf.lerp(self.fresh, 0.7);
+        let stem = if bud { green } else { dry * 1.2 };
+        self.stick(&mut t.wood, &[tip - Vec3::Y * 0.004, tip + Vec3::Y * 0.025], 0.0026, 0.0018, stem);
+        for i in 0..11 {
+            let u = (i as f32 + 0.3) / 11.0;
+            let a = i as f32 * GOLDEN;
+            let spread = u.sqrt() * if bud { 0.75 } else { 0.60 };
+            let dir = (Vec3::Y + Vec3::new(a.cos(), 0.0, a.sin()) * spread + rng.unit_vec3() * 0.08).normalize();
+            let foot = tip + Vec3::Y * (0.024 * (1.0 - u));
+            if bud {
+                let deep = self.accent() * Vec3::new(0.65, 0.35, 0.75);
+                bead(&mut t.accent, foot + dir * 0.006, dir, 0.032 * rng.range(0.85, 1.1), 0.0070, deep * rng.range(0.85, 1.2), 6);
+                bead(&mut t.accent, foot, dir, 0.016, 0.0074, green * 1.2, 5);
+            } else {
+                let top = foot + dir * 0.024;
+                self.stick(&mut t.wood, &[foot, top], 0.0010, 0.0010, stem);
+                bead(&mut t.accent, top - Vec3::Y * 0.001, (dir + Vec3::Y * 0.8).normalize(), 0.018, 0.0027, dry * rng.range(0.8, 1.2), 5);
+            }
+        }
+    }
+
+    /// A straight stalk above the leaves with short branches full of tiny heads.
+    fn panicle(&self, t: &mut Twig, foot: Vec3, stage: FlowerStage, dry: Vec3, rng: &mut LineageRng) {
+        let green = self.leaf * 0.9;
+        let (stem, heads) = match stage {
+            FlowerStage::Seed => (dry, dry * 0.9),
+            FlowerStage::Open => (green.lerp(dry, 0.25), self.accent()),
+            _ => (green, self.leaf.lerp(self.accent(), 0.2) * 1.1),
+        };
+        let tall = self.recipe.own("flower_stalk_length", 0.24) * rng.range(0.85, 1.15);
+        let sway = Vec3::new(rng.range(-0.1, 0.1), 0.0, rng.range(-0.1, 0.1));
+        let stalk = bow(foot, Vec3::Y, foot + (Vec3::Y + sway) * tall, Vec3::Y, 6);
+        self.stick(&mut t.wood, &stalk, 0.0012, 0.0005, stem);
+        let n = if self.draft { 7 } else { 16 };
+        for i in 0..n {
+            let u = i as f32 / n as f32;
+            let at = along(&stalk, 0.22 + 0.76 * u).0;
+            let dir = (Vec3::Y + around(Vec3::Y, i as f32 * GOLDEN) * 0.5).normalize();
+            let len = tall * 0.20 * (1.0 - 0.75 * u) * rng.range(0.7, 1.2);
+            let twig = bow(at, dir, at + dir * len, Vec3::Y, 2);
+            self.stick(&mut t.wood, &twig, 0.0005, 0.0004, stem);
+            for _ in 0..2 + (len / 0.007) as usize {
+                // Each head sits on the side of its twig.
+                let d = (Vec3::Y + rng.unit_vec3() * 0.8).normalize_or(Vec3::Y);
+                let p = along(&twig, rng.range(0.2, 1.0)).0;
+                bead(&mut t.accent, p, d, 0.0036, 0.0013, heads * rng.range(0.75, 1.25), 4);
+            }
+        }
+    }
+}
+
+/// A small pointed oval body: bud, capsule or flower head, its foot at `at`.
+fn bead(m: &mut MeshData, at: Vec3, dir: Vec3, len: f32, r: f32, color: Vec3, sides: usize) {
+    let rows: &[(f32, f32)] = if sides > 4 { &[(0.12, 0.62), (0.42, 1.0), (0.78, 0.62)] } else { &[(0.25, 1.0), (0.70, 0.85)] };
+    let point = |i: usize, k: usize| at + dir * (len * rows[i].0) + around(dir, k as f32 / sides as f32 * TAU) * (r * rows[i].1);
+    let uv = |i: usize, k: usize| Vec2::new(k as f32 / sides as f32, rows[i].0);
+    shell(m, rows.len(), sides, [at, at + dir * len], 2, point, |i, _| color * (0.8 + 0.4 * rows[i].0), uv, |_| 0.9);
+}
+
+/// A funnel-shaped flower with five wavy lobes, the upper one spotted, and long curved stamens. `d` is where it faces.
+#[allow(clippy::too_many_arguments)]
+fn funnel(m: &mut MeshData, at: Vec3, d: Vec3, up: Vec3, len: f32, color: Vec3, draft: bool, rng: &mut LineageRng) {
+    const LOBES: usize = 5;
+    let (rows, seg) = if draft { (3, 2) } else { (5, 4) };
+    let up = (up - d * up.dot(d)).normalize_or(d.any_orthonormal_vector());
+    let side = d.cross(up);
+    // Out from the axis at the angle `a`, a share `t` of the way from the foot to the end of a lobe.
+    let surface = |a: f32, t: f32| {
+        at + (up * a.cos() + side * a.sin()) * (len * (0.06 + 0.24 * t + 0.36 * t.powf(3.2))) + d * (len * (t - 0.30 * t.powi(4)))
+    };
+    let n = LOBES * seg;
+    let ruffle: Vec<f32> = (0..n).map(|_| rng.signed() * 0.05 * len).collect();
+    let pale = color.lerp(Vec3::splat(0.85), 0.55);
+    let (v0, i0) = (m.positions.len(), m.indices.len());
+    let mut push = |p: Vec3, uv: Vec2, c: Vec3, wind: f32| {
+        m.positions.push(p);
+        m.normals.push(Vec3::ZERO);
+        m.uvs.push(uv);
+        m.colors.push(c);
+        m.wind_weights.push(wind);
+        m.mat_ids.push(2);
+    };
+    push(at, Vec2::new(0.5, 0.0), color, 0.9);
+    for i in 0..rows {
+        let out = i as f32 / (rows - 1) as f32;
+        for j in 0..=n {
+            let k = j % n;
+            // -1 and 1 in the notches between lobes, 0 along the middle of one.
+            let across = ((k + seg / 2) % seg) as f32 / (seg / 2) as f32 - 1.0;
+            let t = (i as f32 + 0.35) / (rows as f32 - 0.65) * (1.0 - 0.40 * across.abs().powf(2.6));
+            let a = k as f32 * TAU / n as f32;
+            let mut c = pale.lerp(color, out);
+            if k == 0 && (0.4..0.9).contains(&out) {
+                c = c.lerp(Vec3::new(0.62, 0.30, 0.10), 0.45);
+            }
+            push(surface(a, t) + d * (ruffle[k] * out.powi(4)), Vec2::new(j as f32 / n as f32, t), c, 0.9);
+        }
+    }
+    let id = |i: usize, j: usize| (v0 + 1 + i * (n + 1) + j) as u32;
+    for j in 0..n {
+        m.indices.extend([v0 as u32, id(0, j), id(0, j + 1)]);
+        for i in 0..rows - 1 {
+            m.indices.extend([id(i, j), id(i + 1, j + 1), id(i, j + 1), id(i, j), id(i + 1, j), id(i + 1, j + 1)]);
+        }
+    }
+    smooth_normals(m, v0, i0);
+    for i in 0..rows {
+        let (a, b) = (id(i, 0) as usize, id(i, n) as usize);
+        let normal = (m.normals[a] + m.normals[b]).normalize_or(d);
+        (m.normals[a], m.normals[b]) = (normal, normal);
+    }
+    if draft {
+        return;
+    }
+    // Spots lie a hair above the inside of the upper lobe.
+    for _ in 0..7 {
+        let (a, t) = (rng.range(-0.30, 0.30), rng.range(0.42, 0.78));
+        let (v0, i0) = (m.positions.len(), m.indices.len());
+        for (x, y) in [(-0.035, -0.02), (0.035, -0.02), (0.035, 0.03), (-0.035, 0.03)] {
+            m.positions.push(surface(a + x, t + y) + d * 0.0005);
+            m.normals.push(Vec3::ZERO);
+            m.uvs.push(Vec2::new(0.5 + x, 0.5 + y));
+            m.colors.push(Vec3::new(0.50, 0.17, 0.03));
+            m.wind_weights.push(0.9);
+            m.mat_ids.push(2);
+        }
+        let v = v0 as u32;
+        m.indices.extend([v, v + 2, v + 1, v, v + 3, v + 2]);
+        smooth_normals(m, v0, i0);
+    }
+    // Stamens sag along the lower lobe and curl up at the end; the style reaches furthest.
+    for k in 0..6 {
+        let style = k == 0;
+        let long = if style { 1.30 } else { rng.range(0.80, 1.12) };
+        let fan = if style { 0.0 } else { (k as f32 - 3.0) * 0.07 };
+        let line: Vec<Vec3> = (0..4)
+            .map(|i| {
+                let t = i as f32 / 3.0;
+                at + (d * (long * t) + up * (0.30 * t.powi(3) - 0.16 * (t * 2.6).sin()) + side * (fan * t)) * len
+            })
+            .collect();
+        let r = if style { 0.0007 } else { 0.0005 };
+        let end = if style { Vec3::new(0.55, 0.05, 0.10) } else { Vec3::new(0.78, 0.62, 0.66) };
+        add_tube(m, &line, &[r, r, r, r * 1.8], Vec3::new(0.55, 0.12, 0.40), end, 3, 2, true);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_shoot_ends_a_branch() {
+        let mut rng = LineageRng::new(5);
+        let mut shoot = || Shoot { at: Vec3::Y + rng.unit_vec3() * 0.6, dir: Vec3::Y, special: false };
+        let shoots: Vec<Shoot> = (0..90).map(|_| shoot()).collect();
+        let limbs = branches(&shoots, &[0.0], 3, 0.03, &ShrubParams::default(), 0.6, &mut rng);
+        for s in &shoots {
+            assert!(limbs.iter().any(|l| l[l.len() - 1].0.distance(s.at) < 0.003), "no wood at {}", s.at);
+        }
+        assert_eq!(limbs.iter().filter(|l| l[0].0.y < 0.0).count(), 3);
+    }
+}
