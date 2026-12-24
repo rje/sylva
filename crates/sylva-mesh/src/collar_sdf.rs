@@ -960,12 +960,13 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             break;
         }
         if graph.branches.parent[i] != Some(BranchId(0)) {
-            // Also union major rear `order == 2` limbs on olive_tree attaching below `trunk_cut_y` (kills BL rear pipe cuts!)
-            let is_olive_sec = recipe.id == "olive_tree"
-                && graph.branches.order[i] == 2
-                && graph.branches.radii(BranchId(i as u32)).first().copied().unwrap_or(0.0) >= 0.045
+            // Also union major rear `order == 2` limbs attaching below `trunk_cut_y` (kills rear pipe cuts!)
+            let is_stout_limb = graph.branches.order[i] == 2
+                && recipe.collar.limbs_from.is_some_and(|from| {
+                    graph.branches.radii(BranchId(i as u32)).first().copied().unwrap_or(0.0) >= from
+                })
                 && graph.branches.points(BranchId(i as u32)).first().is_some_and(|p| p.y <= trunk_cut_y - 0.10);
-            if !is_olive_sec {
+            if !is_stout_limb {
                 continue;
             }
         }

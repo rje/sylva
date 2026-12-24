@@ -506,6 +506,9 @@ pub struct CollarParams {
     pub flare: Option<f32>,
     /// How fast the swelling dies away up the trunk.
     pub flare_decay: f32,
+    /// Second-order limbs from this radius in metres up are sculpted into the base too.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub limbs_from: Option<f32>,
 }
 
 impl Default for CollarParams {
@@ -518,6 +521,7 @@ impl Default for CollarParams {
             flutes: None,
             flare: None,
             flare_decay: 9.0,
+            limbs_from: None,
         }
     }
 }
