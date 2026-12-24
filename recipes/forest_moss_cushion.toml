@@ -14,6 +14,11 @@ crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.08               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
+[wind]
+sway = 0.0                        # how far the plant swings (m)
+rate = 0.0                        # swings per second
+gust = 0.0                        # strength of gusts [0..1]
+
 [bark]
 style = "weathered_grey"          # procedural bark micro-texture style
 base_color = [0.16, 0.20, 0.10]   # lower albedo linear RGB [0..1]

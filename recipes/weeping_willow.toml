@@ -31,6 +31,11 @@ pendulous_whips = 0.95            # drooping whip probability [0..1]
 whip_length = 6.8                 # average drooping whip length (m)
 exposed_roots = 5                 # surface buttress root count [0..10]
 
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
+
 [bark]
 style = "willow_ridged"           # procedural bark micro-texture style
 base_color = [0.24, 0.20, 0.15]   # lower albedo linear RGB [0..1]

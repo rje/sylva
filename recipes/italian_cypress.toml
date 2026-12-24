@@ -37,6 +37,11 @@ tip_upturn = 0.90                  # upward curl at distal branch tips [0..1]
 bare_lower_fraction = 0.15         # velvety Tuscan flame column reaching close to ground
 dead_stub_count = 0                # lower deadwood stub count
 
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
+
 [bark]
 style = "cypress_fibrous"          # stringy vertical fibrous cypress bark
 base_color = [0.22, 0.19, 0.16]    # grey-brown outer fiber ridges (linear RGB)

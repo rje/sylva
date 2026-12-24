@@ -156,6 +156,8 @@ pub struct SpeciesRecipe {
     /// Never moves: exported without bones, wind and seasonal tint.
     #[serde(default, rename = "static", skip_serializing_if = "is_default")]
     pub is_static: bool,
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub wind: WindParams,
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
     /// Roughness of flowers, fruit, spines and mushroom flesh.
@@ -316,6 +318,24 @@ impl SpeciesRecipe {
     /// This individual's value for a trait its builder knows, or `usual` if the recipe gives no range for it.
     pub fn own(&self, name: &str, usual: f32) -> f32 {
         self.individuals.get(name).map_or(usual, |r| 0.5 * (r[0] + r[1]))
+    }
+}
+
+/// Suggested motion for engines with a simple wind shader, passed on in the manifest.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct WindParams {
+    /// How far the plant swings, in metres.
+    pub sway: f32,
+    /// Swings per second.
+    pub rate: f32,
+    /// Strength of gusts, 0 to 1.
+    pub gust: f32,
+}
+
+impl Default for WindParams {
+    fn default() -> Self {
+        Self { sway: 0.08, rate: 0.70, gust: 0.25 }
     }
 }
 

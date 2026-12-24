@@ -31,6 +31,11 @@ pendulous_whips = 0.80            # graceful drooping outer birch twigs [0..1]
 whip_length = 2.9                 # average drooping whip length (m)
 exposed_roots = 5                 # low grounded birch surface roots
 
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
+
 [bark]
 style = "birch_lenticel"          # procedural bark micro-texture style
 base_color = [0.76, 0.74, 0.70]   # lower albedo linear RGB [0..1]

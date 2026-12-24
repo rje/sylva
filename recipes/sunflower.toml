@@ -15,6 +15,11 @@ crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.028              # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
+[wind]
+sway = 0.12                       # how far the plant swings (m)
+rate = 1.35                       # swings per second
+gust = 0.55                       # strength of gusts [0..1]
+
 [bark]
 style = "green_culm"              # procedural bark micro-texture style
 base_color = [0.18, 0.28, 0.06]   # lower albedo linear RGB [0..1]

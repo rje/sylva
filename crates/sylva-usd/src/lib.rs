@@ -581,16 +581,6 @@ fn build_manifest_json(
         ("", 0, 0.0, 0.0)
     };
 
-    let (wind_amp, wind_freq, wind_gust) = match recipe.family.as_str() {
-        "broadleaf" | "conifer" => (0.18f32, 0.45f32, 0.35f32),
-        "palm" => (0.28, 0.55, 0.45),
-        "grass" | "herbaceous" => (0.12, 1.35, 0.55),
-        "fern" => (0.10, 0.95, 0.30),
-        "shrub" | "vine" => (0.08, 0.85, 0.28),
-        "succulent" | "fungi" | "deadwood" => (0.0, 0.0, 0.0),
-        _ => (0.08, 0.70, 0.25),
-    };
-
     let solver_snake = match recipe.solver {
         sylva_core::GrowthSolver::PalubickiSelfOrg => "palubicki_self_org",
         sylva_core::GrowthSolver::ConiferWhorled => "conifer_whorled",
@@ -667,9 +657,9 @@ fn build_manifest_json(
         "impostor_has_orm": maps.orm,
         "impostor_has_sss": maps.sss,
         "wind_sway_recommended": {
-            "amplitude_m": wind_amp,
-            "frequency_hz": wind_freq,
-            "gust_strength": wind_gust,
+            "amplitude_m": recipe.wind.sway,
+            "frequency_hz": recipe.wind.rate,
+            "gust_strength": recipe.wind.gust,
         },
         "wind_sway_basis": "family_table",
         // Seasons whose impostor has colours of its own. The others look like summer.
@@ -3320,6 +3310,7 @@ mod tests {
             conifer: None,
             variant: None,
             is_static: false,
+            wind: Default::default(),
             accent_color: None,
             accent_scan: None,
             accent_roughness: 0.72,
@@ -3469,6 +3460,7 @@ mod tests {
             conifer: None,
             variant: None,
             is_static: false,
+            wind: Default::default(),
             accent_color: None,
             accent_scan: None,
             accent_roughness: 0.72,

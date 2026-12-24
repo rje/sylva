@@ -15,6 +15,11 @@ trunk_radius = 0.29               # base trunk/stem radius (m)
 trunk_lean = [0.22, 0.0, -0.10]   # normalized trunk lean offset
 exposed_roots = 0                 # surface buttress root count [0..10]
 
+[wind]
+sway = 0.28                       # how far the plant swings (m)
+rate = 0.55                       # swings per second
+gust = 0.45                       # strength of gusts [0..1]
+
 [bark]
 style = "cypress_fibrous"          # fibrous shredded grey-brown Washingtonia palm trunk (distinct from coconut_palm!)
 base_color = [0.28, 0.25, 0.21]   # lower weathered grey-brown albedo linear RGB [0..1]
