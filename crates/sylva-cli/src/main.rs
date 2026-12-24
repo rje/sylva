@@ -725,7 +725,7 @@ fn main() -> Result<()> {
                 for mut recipe in load_all_builtin()? {
                     apply_render_overrides(&mut recipe)?;
                     let s = seed.unwrap_or(recipe.default_seed);
-                    let asset = generate_hero(&recipe, s, recipe.age, recipe.season, tex_res);
+                    let asset = generate_with(&recipe, s, recipe.age, recipe.season, MeshOptions::hero_with_tex(tex_res).without_lods());
                     let img = render_contact_sheet(&renderer, &asset)?;
                     let p = out.join(format!("{}_sheet.png", recipe.id));
                     img.save(&p)?;
@@ -740,7 +740,8 @@ fn main() -> Result<()> {
                 let mut recipe = load_from_path_or_id(&sp)?;
                 apply_render_overrides(&mut recipe)?;
                 let s = seed.unwrap_or(recipe.default_seed);
-                let asset = generate_hero(&recipe, s, recipe.age, recipe.season, tex_res);
+                // The sheet shows no detail levels, and they take most of the time.
+                let asset = generate_with(&recipe, s, recipe.age, recipe.season, MeshOptions::hero_with_tex(tex_res).without_lods());
                 let img = render_contact_sheet(&renderer, &asset)?;
                 let p = out.join(format!("{}_sheet.png", recipe.id));
                 img.save(&p)?;
