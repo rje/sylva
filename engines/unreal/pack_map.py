@@ -18,6 +18,24 @@ def finish(result):
     unreal.SystemLibrary.quit_editor()
 
 
+def ground_colour():
+    """A plain ground, so that plants and names stand out."""
+    path = MAP + "_Ground"
+    if unreal.EditorAssetLibrary.does_asset_exist(path):
+        return unreal.EditorAssetLibrary.load_asset(path)
+    edit, prop = unreal.MaterialEditingLibrary, unreal.MaterialProperty
+    mat = unreal.AssetToolsHelpers.get_asset_tools().create_asset(path.rsplit("/", 1)[1], path.rsplit("/", 1)[0], unreal.Material, unreal.MaterialFactoryNew())
+    colour = edit.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -300, 0)
+    colour.set_editor_property("constant", unreal.LinearColor(0.20, 0.18, 0.15, 1))
+    rough = edit.create_material_expression(mat, unreal.MaterialExpressionConstant, -300, 200)
+    rough.set_editor_property("r", 1.0)
+    edit.connect_material_property(colour, "", prop.MP_BASE_COLOR)
+    edit.connect_material_property(rough, "", prop.MP_ROUGHNESS)
+    edit.recompile_material(mat)
+    unreal.EditorAssetLibrary.save_loaded_asset(mat)
+    return mat
+
+
 def rows(plants):
     """Low plants in front. Each row holds plants of like height: (depth, [(plant, room across)])."""
     out = []
@@ -62,19 +80,22 @@ def build():
             if not bp:
                 raise RuntimeError(f"{p['name']} is not in the project")
             actors.spawn_actor_from_object(bp, unreal.Vector(x, y, 0)).set_actor_label(p["name"])
-            size = max(6.0, min(room / 14, 60.0))
-            sign = put(unreal.TextRenderActor, x - room / 2, y, size * 0.7, unreal.Rotator(roll=0, pitch=0, yaw=180), f"{p['name']} name")
+            title = p["title"].split(" (")[0]
+            size = max(4.0, min(room / 8, 1.6 * room / len(title), 80.0))
+            sign = put(unreal.TextRenderActor, x - deep / 2, y, size * 0.7, unreal.Rotator(roll=0, pitch=0, yaw=180), f"{p['name']} name")
             text = sign.text_render
-            text.set_text(p["title"].split(" (")[0])
+            text.set_text(title)
+            text.set_text_material(unreal.load_asset("/Engine/EngineMaterials/UnlitText"))
             text.set_world_size(size)
             text.set_horizontal_alignment(unreal.HorizTextAligment.EHTA_CENTER)
-            text.set_text_render_color(unreal.Color(r=20, g=20, b=20, a=255))
+            text.set_text_render_color(unreal.Color(r=0, g=0, b=0, a=255))
             y += room / 2
             placed += 1
         x += deep / 2 + max(150.0, 50 * max(p["height"] for p, _ in row))
         back = x
     ground = put(unreal.StaticMeshActor, back / 2, 0, 0, label="Ground")
     ground.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Plane"))
+    ground.static_mesh_component.set_material(0, ground_colour())
     ground.set_actor_scale3d(unreal.Vector(1000, 1000, 1))
     put(unreal.PlayerStart, -400, 0, 120, label="Start")
     if not levels.save_current_level():

@@ -2,15 +2,18 @@
 """Fills one Unreal 5.7 project with plants, ready to open: target/unreal/SylvaPlants.
 
     python3 engines/unreal/pack.py add --sylva target/release/sylva english_oak silver_birch
+    python3 engines/unreal/pack.py add --sylva target/release/sylva all
     python3 engines/unreal/pack.py map
 
-`add` takes a built-in name or a recipe. It exports the plant with 2K textures, imports it, measures it as check.py does, and deletes the export. The
+`add` takes built-in names, recipes, or `all` for every built-in plant, trees last. It exports the plant with 2K textures, imports it, measures it as check.py does, and deletes the export. The
 project keeps what works and what is flawed; a plant that fails is taken out again. `map` puts all of them in rows on one map, tallest at the back, each
 with its name, and makes it the map the project opens with. PLANTS.txt in the project has one line per plant, written after each:
 
     works    all parts, materials and Nanite meshes arrived, and the picture matches Sylva's within check.py's limits
     flawed   it arrived and can be used, but misses one of those; the line says which
     fails    no export, or no usable import
+
+"no wind" means that the plant stands still: its export has no wind table.
 
 A plant that is already in is skipped, so a stopped batch can be started again. `add` stops by itself when less than 13 GB of disk are free.
 UE_ROOT names another editor than the one in /Users/Shared/Epic Games/UE_5.7.
@@ -29,9 +32,10 @@ import check
 PROJECT = check.PROJECT = check.PROJECT.with_name("SylvaPlants")
 EXPORTS = PROJECT.with_name("SylvaPlants-exports")
 CACHE = PROJECT.with_name("ddc")
-CACHE_MB = 2000  # Emptied before a batch when it is larger.
 OWN_CACHE = {name: str(CACHE) for name in ("UE-LocalDataCachePath", "UE_LocalDataCachePath")}  # The second is what Unreal reads on a Mac.
 check.FREE_GB = 13
+AT_ONCE = 6  # Exports that wait on the disk, and plants for one start of the editor.
+TREES = ("broadleaf", "conifer")
 RECORD, LIST = PROJECT / "plants.json", PROJECT / "PLANTS.txt"
 CHECKOUT = check.HERE.parents[1]
 MAP = "/Game/Plants"
@@ -46,11 +50,23 @@ def record():
     return json.loads(RECORD.read_text()) if RECORD.exists() else {}
 
 
-def keep(plants):
+def head(sylva):
+    """How to go on, for whoever opens the list."""
+    me = f"python3 {check.HERE / 'pack.py'}"
+    return ("Plants in this project. To add the ones that are missing, then renew the map (close the editor first; plants that are in are skipped):\n\n"
+            f"    {me} add --sylva {sylva} all\n    {me} map\n\n")
+
+
+def keep(plants, sylva):
     RECORD.write_text(json.dumps(plants, indent=1, sort_keys=True))
     order = ("works", "flawed", "fails")
     rows = sorted(plants.items(), key=lambda i: (order.index(i[1]["state"]), i[0]))
-    LIST.write_text("".join(f"{r['state']:8} {name:28} {'; '.join(w for w in (r['why'], '1K textures' if r.get('textures') == 1024 else '') if w)}".rstrip() + "\n" for name, r in rows))
+    lines = []
+    for name, r in rows:
+        still = r["state"] != "fails" and not (PROJECT / "Content/Sylva" / r["home"] / f"T_{r['plant']}_Wind.uasset").exists()
+        notes = [r["why"], "1K textures" if r.get("textures") == 1024 else ""]
+        lines.append(f"{r['state'] + (', no wind' if still else ''):16} {name:28} {'; '.join(n for n in notes if n)}".rstrip())
+    LIST.write_text(head(sylva) + "\n".join(lines) + "\n")
 
 
 def judge(result):
@@ -68,8 +84,8 @@ def judge(result):
     return ("flawed", "; ".join(why)) if why else ("works", "")
 
 
-def note(name, result):
-    keep(record() | {name: result})
+def note(name, result, sylva):
+    keep(record() | {name: result}, sylva)
     print(f"PLANT {result['state']} {name}: {result['why'] or 'all within limits'}; {result.get('mb', 0)} MB in the project, "
           f"export {result.get('export_mb', 0)} MB in {result.get('export_s', 0)} s, import {result.get('import_s', 0)} s", flush=True)
 
@@ -98,28 +114,44 @@ def enough():
     return True
 
 
-def add(sylva, wanted, textures):
+def every(sylva):
+    """All built-in plants. Trees take longest, so they come last."""
+    rows = [line.split("|") for line in subprocess.run([sylva, "list-species"], capture_output=True, text=True, check=True).stdout.splitlines() if line.count("|") >= 2]
+    return [r[0].strip() for r in sorted(rows, key=lambda r: r[1].strip() in TREES)]
+
+
+def add(sylva, wanted, textures, minutes):
+    end = time.time() + minutes * 60
+    if wanted == ["all"]:
+        wanted = every(sylva)
+    have = record()
+    left = [w for w in wanted if have.get(os.path.basename(w).removesuffix(".toml"), {}).get("state") not in ("works", "flawed")]
     check.project()
     if not check.EDITOR.exists():
         sys.exit(f"PACK NOT RUN: no Unreal editor in {check.ROOT}")
     if " " in str(check.HERE):
         sys.exit(f"PACK NOT RUN: the path of this script must not contain a space: {check.HERE}")
-    # Unreal's cache only saves time; what the project needs is in the project.
-    if CACHE.exists() and megabytes(CACHE) > CACHE_MB:
+    # Unreal's cache only saves time, minutes at each start; what the project needs is in the project.
+    if CACHE.exists() and check.free_gb() < check.FREE_GB + 2:
         shutil.rmtree(CACHE)
     CACHE.mkdir(parents=True, exist_ok=True)
-    have, todo = record(), []
+    while left and time.time() < end and enough():
+        some_plants(sylva, left[:AT_ONCE], textures)
+        left = left[AT_ONCE:]
+    print(f"PACK {len(left)} not tried; Unreal's cache {megabytes(CACHE)} MB, free disk {check.free_gb():.1f} GB", flush=True)
+
+
+def some_plants(sylva, wanted, textures):
+    todo = []
     for species in wanted:
         name = os.path.basename(species).removesuffix(".toml")
-        if have.get(name, {}).get("state") in ("works", "flawed"):
-            continue
         if not enough():
             break
         folder, about = export(sylva, name, species, textures)
         if folder:
             todo.append((name, folder, about))
         else:
-            note(name, about)
+            note(name, about, sylva)
     clock = [time.time()]
 
     def arrived(folder):
@@ -137,7 +169,7 @@ def add(sylva, wanted, textures):
             (EXPORTS / "pictures").mkdir(exist_ok=True)
             shutil.copy(folder / "reference/unreal.png", EXPORTS / "pictures" / f"{name}.png")
         about["import_s"], clock[0] = round(time.time() - clock[0]), time.time()
-        note(name, about)
+        note(name, about, sylva)
         shutil.rmtree(folder)
         todo.remove((name, folder, about))
 
@@ -152,8 +184,7 @@ def add(sylva, wanted, textures):
             shutil.copy(EXPORTS / "import.log", EXPORTS / f"{name}.log")
             shutil.rmtree(PROJECT / "Content/Sylva" / about["home"], ignore_errors=True)
             shutil.rmtree(folder)
-            note(name, about | {"state": "fails", "why": why})
-    print(f"PACK {len(todo)} left; Unreal's cache {megabytes(CACHE)} MB, free disk {check.free_gb():.1f} GB")
+            note(name, about | {"state": "fails", "why": why}, sylva)
 
 
 def build_map():
@@ -186,8 +217,9 @@ if __name__ == "__main__":
     more.add_argument("species", nargs="+")
     todo.add_parser("map")
     more.add_argument("--textures", type=int, choices=(1024, 2048), default=2048)
+    more.add_argument("--minutes", type=float, default=1e6, help="start no further group of plants after this time")
     asked = ask.parse_args()
     if asked.todo == "map":
         build_map()
     else:
-        add(os.path.abspath(asked.sylva), asked.species, asked.textures)
+        add(os.path.abspath(asked.sylva), asked.species, asked.textures, asked.minutes)
