@@ -458,6 +458,20 @@ fn bake_bark_set(
                     let h_val = 0.55 + (wrinkle - 0.5) * 0.045 + (fine - 0.5) * 0.10 - scar * (0.24 + 0.2 * (chip_h - 0.5)) + lip * 0.12 + fleck * 0.05;
                     (h_val, fleck, scar.max(lip * 0.45), chip_h)
                 }
+                BarkStyle::Mottled => {
+                    // Thin plates drop off one by one. Two layers of them, large and small, show bark of three ages.
+                    let warp = |k: u32| (grad_fbm2_tile(u, v, 9, 7, 3, seed + k) - 0.5) * 0.10;
+                    let (wu, wv) = (u + warp(11), v + warp(13));
+                    let (a1, a2, ida) = worley2_ext_tile(wu, wv, 6, 4, seed + 17);
+                    let (b1, b2, idb) = worley2_ext_tile(wu + 0.31, wv + 0.17, 13, 8, seed + 19);
+                    let fallen = idb > 0.62;
+                    let age = if fallen { (idb - 0.62) / 0.38 } else { ida };
+                    let gap = if fallen { b2 - b1 } else { a2 - a1 };
+                    let rim = 1.0 - smoothstep(0.0, 0.07, gap);
+                    let pore = smoothstep(0.76, 0.90, grad_fbm2_tile(u, v, 70, 50, 2, seed + 23));
+                    let h_val = 0.45 + 0.22 * age - 0.10 * rim - 0.05 * pore + (micro - 0.5) * 0.05;
+                    (h_val, age, rim * 0.35 + pore * 0.25, grad_fbm2_tile(u, v, 24, 12, 3, seed + 29))
+                }
                 BarkStyle::GreenCulm => {
                     let streak = grad_fbm2_tile(u, v, 56, 3, 3, seed + 83);
                     let h_val = 0.60 + streak * 0.26 + micro * 0.10;
@@ -553,6 +567,7 @@ fn bake_bark_set(
         BarkStyle::PalmRinged => 4.4,
         BarkStyle::GreenCulm => 1.5,
         BarkStyle::SmoothGrey => 1.4,
+        BarkStyle::Mottled => 2.6,
         BarkStyle::SucculentSkin => 3.2,
     };
 
@@ -742,6 +757,14 @@ fn bake_bark_set(
                     });
                     (c[0], c[1], c[2])
                 }
+                BarkStyle::Mottled => {
+                    // Fresh bark is palest, the oldest plates are darkest.
+                    let pale = bc.map(|c| c * 1.45 + 0.05);
+                    let (young, old) = (smoothstep(0.36, 0.40, pid), smoothstep(0.70, 0.74, pid));
+                    let tone = (0.86 + 0.28 * fib) * grunge_mod * (1.0 - 0.45 * fis);
+                    let c: [f32; 3] = std::array::from_fn(|k| lerp(lerp(pale[k], bc[k], young), cc[k], old) * tone);
+                    (c[0], c[1], c[2])
+                }
                 BarkStyle::GreenCulm => {
                     let shade = (0.72 + h * 0.42) * grunge_mod;
                     (bc[0] * shade, bc[1] * shade, bc[2] * shade)
@@ -787,7 +810,7 @@ fn bake_bark_set(
             };
 
             // Sun-bleached weathered ash-grey / silver-tan highlights strictly on convex ridge crests!
-            if !matches!(style, BarkStyle::BirchLenticel | BarkStyle::GreenCulm | BarkStyle::SucculentSkin) {
+            if !matches!(style, BarkStyle::BirchLenticel | BarkStyle::GreenCulm | BarkStyle::SucculentSkin | BarkStyle::Mottled) {
                 let crest = smoothstep(0.03, 0.22, curv) * (1.0 - fis * 0.7);
                 if crest > 0.01 {
                     let luma = r * 0.299 + g * 0.587 + b * 0.114;

@@ -1,0 +1,133 @@
+# River Birch (Betula nigra). Several stems from one foot in salmon and cinnamon bark, airy crown with fine drooping twigs.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "river_birch"
+display_name = "River Birch (Betula nigra)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 24509
+age = 1.0
+season = "summer"
+
+[growth]
+height = 19.0                     # full height (m)
+crown_radius = 6.4                # horizontal crown radius (m)
+crown_base = 0.1                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.33               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.36                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1150               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "birch_lenticel"          # drawn bark
+base_color = [0.42, 0.255, 0.185] # lower trunk, linear RGB [0..1]
+crevice_color = [0.12, 0.07, 0.05] # cracks, linear RGB [0..1]
+upper_color = [0.56, 0.4, 0.31]   # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.35         # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.012          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 15.0                # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 40         # leaves per metre of shoot
+leaf_length = 0.068               # leaf or needle length (m)
+leaf_width = 0.045                # leaf or needle width (m)
+twig_length = 0.5                 # length of a twig (m)
+canopy_density = 0.95             # twigs per fork of the outer branches
+summer_color = [0.065, 0.14, 0.036] # linear RGB [0..1]
+spring_color = [0.17, 0.3, 0.07]
+autumn_color = [0.58, 0.43, 0.07]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.48
+twig_color = [0.18, 0.1, 0.065]
+
+[broadleaf.crown]
+fork = 0.25                       # lowest limb at this share of crown_base
+limbs = [4, 5]                    # main limbs
+limb_gap = [0, 0]
+limb_rise = [1.9, 1.4]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [1.1, 1.5]
+limb_taper = 0.1
+limb_lift = 0.05
+limb_hold = 0.4
+arch = 0.2
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.42                       # below 0.5 a full dome, above it a cone
+billows = 30
+billow_size = [0.16, 0.3]
+gaps = 0.24                       # share of missing billows
+inner = 0.1
+skirt = [2.6, 1.5]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0042
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.35, 0.75]
+radius = [0.0024, 0.0009]
+wander = 0.1
+hanging = 0.42                    # share of hanging whips
+whip = 2.4
+clear = [0.9, 2.2]
+whip_shoots = 4
+leaf_angle = 55.0
+leaf_hang = 0.35
+flat = 0.4                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.12, 0.1, 0.36], [0.26, 0.23, 0.8], [0.38, 0.36, 1.0], [0.54, 0.54, 0.78], [0.72, 0.72, 0.44], [0.88, 0.88, 0.16], [1.0, 1.0, 0]] }
+petiole = 0.012
+fold = [0.03, 0.16]
+sag = [0.02, 0.14]
+teeth = { count = 8, depth = 0.22, lean = 0.9, double = true }
+under = [0.16, 0.22, 0.13]        # paler or coloured lower side
+veins = [8.5, 0.95, 1.0]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.062
+width = 0.007
+count = [2, 3]
+stalk = 0.003
+every = 3.0
+everywhere = 0.4
+spring = [0.4, 0.28, 0.1]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.031
+width = 0.012
+count = [1, 1]
+stalk = 0.01
+upright = true
+every = 3.0
+everywhere = 0.25
+summer = [0.2, 0.24, 0.09]
+
+[individuals]
+height = [16.0, 23.0]
+crown_radius = [6.1, 8.2]
+trunk_radius = [0.31, 0.42]
+leaf_length = [0.055, 0.084]
+leaf_width = [0.035, 0.056]

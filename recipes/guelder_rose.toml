@@ -1,0 +1,151 @@
+# Guelder Rose (Viburnum opulus). Rounded thicket of grey stems, three-lobed leaves, heavy bunches of glossy red berries.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "guelder_rose"
+display_name = "Guelder Rose (Viburnum opulus)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 27109
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 3.6                      # full height (m)
+crown_radius = 1.75               # horizontal crown radius (m)
+crown_base = 0.07                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.034              # base trunk radius (m)
+root_flare = 0.2                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.34                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 400                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"             # drawn bark
+base_color = [0.27, 0.25, 0.22]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.14, 0.12, 0.1] # cracks, linear RGB [0..1]
+upper_color = [0.28, 0.25, 0.2]   # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.001          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.12                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "maple_palmate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 26         # leaves per metre of shoot
+leaf_length = 0.074               # leaf or needle length (m)
+leaf_width = 0.078                # leaf or needle width (m)
+twig_length = 0.36                # length of a twig (m)
+canopy_density = 0.95             # twigs per fork of the outer branches
+summer_color = [0.056, 0.122, 0.034] # linear RGB [0..1]
+spring_color = [0.12, 0.24, 0.05]
+autumn_color = [0.42, 0.07, 0.045]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.5
+twig_color = [0.22, 0.15, 0.1]
+
+[broadleaf.crown]
+fork = 0.3                        # lowest limb at this share of crown_base
+limbs = [9, 13]                   # main limbs
+limb_gap = [0, 0]
+limb_rise = [1.1, 1.6]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.85, 1.1]
+limb_taper = 0.15
+arch = 0.35
+belt = 0.45                       # height of the widest part of the crown
+dome = 0.42                       # below 0.5 a full dome, above it a cone
+billows = 24
+billow_size = [0.22, 0.36]
+gaps = 0.08                       # share of missing billows
+inner = 0.14
+skirt = [1.8, 1.2]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.003
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.0027, 0.0014]
+wander = 0.08
+opposite = true
+leaf_angle = 60.0
+leaf_hang = 0.2
+flat = 0.3                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { lobes = [[-62, 0.8, 0.46], [0, 1.0, 0.5], [62, 0.8, 0.46]], web = 0.52 }
+petiole = 0.019
+fold = [0.03, 0.14]
+sag = [0.03, 0.2]
+teeth = { count = 4, depth = 0.2, lean = 0.6 }
+petiole_color = [0.28, 0.09, 0.05]
+under = [0.1, 0.17, 0.07]         # paler or coloured lower side
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.0083
+width = 0.0082
+count = [14, 26]
+stalk = 0.036
+every = 1.0
+chance = 0.8
+everywhere = 0.55
+autumn = [0.62, 0.015, 0.012]
+summer = [0.4, 0.1, 0.03]
+winter = [0.5, 0.015, 0.012]
+
+[[broadleaf.fruit]]
+kind = "blossom"
+hold = "umbel"
+length = 0.0032
+width = 0.0026
+petals = 5
+count = [24, 34]
+stalk = 0.026
+upright = true
+every = 1.0
+chance = 0.9
+everywhere = 0.7
+spring = [0.7, 0.7, 0.46]
+center = [0.6, 0.58, 0.2]
+
+[[broadleaf.fruit]]
+kind = "blossom"
+hold = "umbel"
+length = 0.0095
+width = 0.0105
+petals = 5
+count = [9, 12]
+stalk = 0.04
+upright = true
+every = 1.0
+chance = 0.9
+everywhere = 0.7
+spring = [0.9, 0.9, 0.86]
+center = [0.62, 0.66, 0.3]
+
+[individuals]
+height = [3.1, 4.4]
+crown_radius = [1.4, 2.15]
+trunk_radius = [0.026, 0.042]
+leaf_length = [0.058, 0.093]
+leaf_width = [0.06, 0.096]
+petiole_length = [0.014, 0.024]

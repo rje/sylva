@@ -1,0 +1,92 @@
+# Mountain Pine (Pinus mugo). A low wide thicket of stems that lie along the ground and turn up, all tips at one height.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "mountain_pine"
+display_name = "Mountain Pine (Pinus mugo)"
+family = "conifer"
+solver = "decurrent"
+default_seed = 27509
+age = 1.0
+season = "summer"
+accent_color = [0.115, 0.07, 0.042]
+
+[growth]
+height = 2.1                      # full height (m)
+crown_radius = 2.0                # horizontal crown radius (m)
+crown_base = 0.05                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.075              # base trunk radius (m)
+root_flare = 0.2                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 1.0                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.42                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 330                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"            # drawn bark
+base_color = [0.17, 0.15, 0.13]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.06, 0.05, 0.045] # cracks, linear RGB [0..1]
+upper_color = [0.18, 0.155, 0.135] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.003          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.1                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "pine_needle_fascicle" # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 2100       # leaves per metre of shoot
+leaf_length = 0.045               # leaf or needle length (m)
+leaf_width = 0.0016               # leaf or needle width (m)
+twig_length = 0.32                # length of a twig (m)
+canopy_density = 0.7              # twigs per fork of the outer branches
+summer_color = [0.05, 0.11, 0.036] # linear RGB [0..1]
+spring_color = [0.07, 0.14, 0.045]
+autumn_color = [0.05, 0.108, 0.036]
+sss_color = [0.16, 0.3, 0.09]     # light through the leaf, linear RGB [0..1]
+roughness = 0.45
+twig_color = [0.17, 0.11, 0.07]
+
+[broadleaf.crown]
+fork = 0.2                        # lowest limb at this share of crown_base
+limbs = [10, 14]                  # main limbs
+limb_gap = [0, 0]
+limb_rise = [0.08, 0.95]          # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.35
+limb_lift = 0.06
+limb_hold = 0.03
+belt = 0.25                       # height of the widest part of the crown
+dome = 0.34                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.22, 0.34]
+gaps = 0.05                       # share of missing billows
+inner = 0.08
+skirt = [1.6, 0.9]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0062
+
+[individuals]
+height = [1.5, 2.8]
+crown_radius = [1.6, 2.4]
+trunk_radius = [0.06, 0.09]
+leaf_length = [0.034, 0.058]
+leaf_width = [0.0012, 0.0019]
+cone_length = [0.028, 0.048]
+cone_width = [0.0165, 0.026]

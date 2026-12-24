@@ -1,0 +1,137 @@
+# Rain Tree (Samanea saman). An enormous shallow umbrella on a short thick trunk, a thin roof of ferny leaves with pink powder-puffs.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "rain_tree"
+display_name = "Rain Tree (Samanea saman)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 26627
+age = 1.0
+season = "summer"
+
+[growth]
+height = 20.0                     # full height (m)
+crown_radius = 15.0               # horizontal crown radius (m)
+crown_base = 0.17                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.75               # base trunk radius (m)
+root_flare = 0.6                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.36                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 2600               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 6                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"           # drawn bark
+base_color = [0.23, 0.21, 0.185]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.08, 0.07, 0.06] # cracks, linear RGB [0..1]
+upper_color = [0.27, 0.25, 0.225] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.014          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.2                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 12
+leaves_per_prototype = 13         # leaves per metre of shoot
+leaf_length = 0.27                # leaf or needle length (m)
+leaf_width = 0.22                 # leaf or needle width (m)
+twig_length = 1.05                # length of a twig (m)
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.056, 0.126, 0.032] # linear RGB [0..1]
+spring_color = [0.12, 0.23, 0.05]
+autumn_color = [0.36, 0.33, 0.07]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.21, 0.18, 0.14]
+
+[broadleaf.crown]
+fork = 0.95                       # lowest limb at this share of crown_base
+limbs = [6, 8]                    # main limbs
+limb_gap = [0, 1]
+limb_rise = [0.62, 0.95]          # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.75, 0.98]
+limb_taper = 0.2
+limb_lift = -0.012
+limb_hold = 0.1
+arch = 0.28
+level = 0.3                       # foliage spread in level tiers
+belt = 0.36                       # height of the widest part of the crown
+dome = 0.26                       # below 0.5 a full dome, above it a cone
+billows = 46
+billow_size = [0.11, 0.2]
+billow_flat = 0.6                 # height of a billow against its width
+gaps = 0.04                       # share of missing billows
+inner = 0.01
+skirt = [3.6, 2.0]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0085
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.65]
+radius = [0.0056, 0.003]
+wander = 0.13
+leaf_angle = 58.0
+leaf_hang = 0.06
+flat = 0.7                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { curve = "sine", power = 0.75, base = 1.0, gain = 0.0 }
+petiole = 0.04
+fold = [0.03, 0.18]
+sag = [0.04, 0.2]
+divided = { pairs = [3, 5], twice = [5, 7], side = 0.52, leaflet = [0.031, 0.0155], angle = 58.0, droop = 0.08, taper = 0.3 }
+veins = [5.0, 1.0, 0.3]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.01
+width = 0.012
+spines = [150, 0.026]
+count = [1, 3]
+stalk = 0.06
+upright = true
+every = 1.6
+everywhere = 0.4
+spring = [0.78, 0.24, 0.34]
+summer = [0.78, 0.24, 0.34]
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.15
+width = 0.017
+flat = 0.45
+bend = 0.08
+count = [1, 3]
+stalk = 0.015
+every = 0.6
+chance = 0.5
+autumn = [0.06, 0.035, 0.025]
+winter = [0.055, 0.03, 0.022]
+
+[individuals]
+height = [17.0, 23.5]
+crown_radius = [13.2, 16.8]
+trunk_radius = [0.58, 0.92]
+leaf_length = [0.23, 0.32]
+leaf_width = [0.19, 0.26]
+leaflet_length = [0.024, 0.037]
+leaflet_width = [0.012, 0.0185]

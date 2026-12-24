@@ -1,0 +1,136 @@
+# Black Alder (Alnus glutinosa). Straight dark stem kept to the top, round notched leaves, small black cones all year.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "black_alder"
+display_name = "Black Alder (Alnus glutinosa)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 21213
+age = 1.0
+season = "summer"
+
+[growth]
+height = 18.5                     # full height (m)
+crown_radius = 4.1                # horizontal crown radius (m)
+crown_base = 0.17                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.23               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.3                       # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 800                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 4                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"            # drawn bark
+base_color = [0.105, 0.092, 0.078] # lower trunk, linear RGB [0..1]
+crevice_color = [0.035, 0.03, 0.025] # cracks, linear RGB [0..1]
+upper_color = [0.15, 0.135, 0.11] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.1                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 23.5                # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 27         # leaves (or leaf nodes times leaves) per metre of shoot
+leaf_length = 0.077               # leaf or needle length (m)
+leaf_width = 0.068                # leaf or needle width (m)
+twig_length = 0.55                # length of a twig (m)
+canopy_density = 1.05             # twigs per fork of the outer branches
+summer_color = [0.042, 0.098, 0.026] # linear RGB [0..1]
+spring_color = [0.11, 0.22, 0.045]
+autumn_color = [0.05, 0.095, 0.026]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.36
+twig_color = [0.1, 0.075, 0.055]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0.9                      # height share up to which one stem runs
+taper = 0.4
+limbs = [15, 19]                  # main limbs
+limb_rise = [0.12, 0.75]          # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.75, 0.95]
+limb_taper = 0.62
+limb_lift = 0.05
+limb_hold = 0.05
+arch = 0.05
+belt = 0.36                       # height of the widest part of the crown
+dome = 0.55                       # below 0.5 a full dome, above it a cone
+billows = 34
+billow_size = [0.16, 0.3]
+gaps = 0.14                       # share of missing billows
+inner = 0.1
+skirt = [1.1, 0.3]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0045
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.3, 0.6]
+radius = [0.0032, 0.0013]
+wander = 0.1
+leaf_angle = 58.0
+leaf_hang = 0.12
+flat = 0.7                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.16, 0.14, 0.32], [0.36, 0.34, 0.72], [0.58, 0.58, 0.98], [0.76, 0.79, 0.98], [0.9, 0.95, 0.72], [0.955, 1.0, 0.36], [0.93, 0.97, 0.1], [0.92, 0.92, 0]] }
+petiole = 0.027
+fold = [0.02, 0.14]
+sag = [0.02, 0.14]
+teeth = { count = 8, depth = 0.08, lean = 0.5, double = true }
+under = [0.075, 0.13, 0.045]      # paler or coloured lower side
+veins = [6.5, 0.9, 1.0]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.014
+width = 0.0105
+count = [3, 6]
+stalk = 0.018
+every = 3.0
+everywhere = 0.45
+summer = [0.12, 0.17, 0.05]
+autumn = [0.045, 0.032, 0.024]
+winter = [0.035, 0.026, 0.02]
+spring = [0.035, 0.026, 0.02]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.07
+width = 0.007
+count = [2, 4]
+stalk = 0.01
+every = 2.0
+everywhere = 0.3
+spring = [0.4, 0.28, 0.09]
+autumn = [0.16, 0.09, 0.075]
+winter = [0.15, 0.08, 0.075]
+
+[individuals]
+height = [14.0, 23.0]
+crown_radius = [3.3, 5.4]
+trunk_radius = [0.17, 0.3]
+leaf_length = [0.058, 0.096]
+leaf_width = [0.052, 0.086]
+petiole_length = [0.022, 0.036]
+cone_length = [0.01, 0.016]

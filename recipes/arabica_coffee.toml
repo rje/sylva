@@ -1,0 +1,145 @@
+# Arabica Coffee (Coffea arabica). Tiers of long level branches with glossy opposite leaves and beads of red berries along them.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "arabica_coffee"
+display_name = "Arabica Coffee (Coffea arabica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 26701
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 2.7                      # full height (m)
+crown_radius = 1.15               # horizontal crown radius (m)
+crown_base = 0.06                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.032              # base trunk radius (m)
+root_flare = 0.3                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.25               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.14                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 230                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0.0, 0.01]    # normalized trunk lean offset
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"             # drawn bark
+base_color = [0.25, 0.23, 0.19]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.12, 0.1, 0.085] # cracks, linear RGB [0..1]
+upper_color = [0.26, 0.26, 0.17]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.001          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.06                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 27         # leaves per metre of shoot
+leaf_length = 0.11                # leaf or needle length (m)
+leaf_width = 0.049                # leaf or needle width (m)
+twig_length = 0.36                # length of a twig (m)
+canopy_density = 0.9              # twigs per fork of the outer branches
+summer_color = [0.036, 0.1, 0.022] # linear RGB [0..1]
+spring_color = [0.055, 0.15, 0.03]
+autumn_color = [0.036, 0.1, 0.022]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.24
+twig_color = [0.17, 0.2, 0.1]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0.94                     # height share up to which one stem runs
+taper = 0.5
+limbs = [24, 30]                  # main limbs
+limb_rise = [0.12, 0.45]          # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.85, 1.0]
+limb_taper = 0.6
+limb_lift = 0.0
+limb_hold = 0.0
+arch = 0.18
+belt = 0.26                       # height of the widest part of the crown
+dome = 0.54                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.2, 0.32]
+gaps = 0.1                        # share of missing billows
+inner = 0.15
+skirt = [1.1, 0.5]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0028
+
+[broadleaf.twig]
+shoots = 1
+shoot_length = [0.3, 0.5]
+radius = [0.0026, 0.0016]
+wander = 0.05
+opposite = true
+leaf_angle = 66.0
+leaf_hang = 0.12
+flat = 0.95                       # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.08, 0.06, 0.36], [0.26, 0.24, 0.85], [0.46, 0.45, 1.0], [0.66, 0.65, 0.8], [0.8, 0.8, 0.42], [0.9, 0.9, 0.12], [1.0, 1.0, 0]] }
+petiole = 0.008
+fold = [0.05, 0.22]
+sag = [0.08, 0.3]
+teeth = { count = 6, depth = 0.05, lean = 0.0 }
+under = [0.075, 0.15, 0.045]      # paler or coloured lower side
+veins = [9.5, 0.8, 1.0]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.0135
+width = 0.0115
+count = [4, 8]
+stalk = 0.004
+every = 16.0
+everywhere = 0.55
+summer = [0.15, 0.24, 0.05]
+autumn = [0.42, 0.018, 0.015]
+winter = [0.36, 0.06, 0.02]
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.012
+width = 0.0105
+count = [2, 4]
+stalk = 0.004
+every = 10.0
+everywhere = 0.4
+autumn = [0.38, 0.3, 0.04]
+
+[[broadleaf.fruit]]
+kind = "blossom"
+hold = "umbel"
+length = 0.0068
+width = 0.0026
+petals = 5
+count = [4, 9]
+stalk = 0.008
+every = 20.0
+everywhere = 0.9
+spring = [0.9, 0.9, 0.86]
+center = [0.75, 0.68, 0.45]
+
+[individuals]
+height = [2.0, 3.8]
+crown_radius = [0.95, 1.5]
+trunk_radius = [0.026, 0.039]
+leaf_length = [0.085, 0.14]
+leaf_width = [0.0415, 0.062]

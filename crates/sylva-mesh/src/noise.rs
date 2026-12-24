@@ -370,7 +370,7 @@ pub fn bark_cyl_displacement(
             let ring = (height_v * 14.0).sin();
             ring * 0.45
         }
-        sylva_core::BarkStyle::SmoothGrey | sylva_core::BarkStyle::GreenCulm | sylva_core::BarkStyle::SucculentSkin => 0.0,
+        sylva_core::BarkStyle::SmoothGrey | sylva_core::BarkStyle::Mottled | sylva_core::BarkStyle::GreenCulm | sylva_core::BarkStyle::SucculentSkin => 0.0,
         sylva_core::BarkStyle::CypressFibrous => {
             // Strips a few millimetres wide belong to the texture; the stem itself only swells in long, low waves.
             (value3(cx * 0.6, y_s * 0.5, cz * 0.6, seed + 33) - 0.5) * 0.5

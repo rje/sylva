@@ -1,0 +1,83 @@
+# European Larch (Larix decidua). Thin airy crown of drooping boughs with upturned ends, soft needle rosettes on spurs, bare in winter.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "european_larch"
+display_name = "European Larch (Larix decidua)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 27319
+age = 1.0
+season = "summer"
+accent_color = [0.25, 0.17, 0.1]
+
+[growth]
+height = 29.0                     # full height (m)
+crown_radius = 4.0                # horizontal crown radius (m)
+crown_base = 0.18                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.54               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.88
+gnarl = 0.24                      # crookedness [0..1]
+branch_angle_deg = 70.0
+max_branches = 480                # detail of the crown: about three points of light each
+max_order = 3
+trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
+exposed_roots = 4                 # buttress roots at the foot
+
+[conifer]
+whorl_tiers = 34                  # rings of boughs
+branches_per_whorl = 4            # boughs per ring
+crown_shape = 0.66                # bluntness of the top: low = flat, 1 = pointed
+droop_deg = 22.0                  # how far old boughs sag (deg)
+tip_upturn = 0.75                 # how far their ends turn up
+bare_lower_fraction = 0.18        # bare share of the trunk
+dead_stub_count = 9
+
+[crown]
+needles = { bundle = 30, gap = 0.024, spur = 0.006, cone = "upright", cones_from = 0.2 } # how needles are set, and the cones
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "scots_pine_plated"       # drawn bark
+base_color = [0.215, 0.165, 0.135] # lower trunk, linear RGB [0..1]
+crevice_color = [0.11, 0.055, 0.035] # cracks, linear RGB [0..1]
+upper_color = [0.21, 0.165, 0.13] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.9
+displacement_amp = 0.008          # relief of the mesh (m)
+displacement_freq = 10.0
+base_moss = 0.1                   # moss at the foot [0..1]
+
+[collar]
+flare_decay = 38.3                # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "spruce_needle_spray" # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 1000       # needles per metre of shoot
+leaf_length = 0.028               # leaf or needle length (m)
+leaf_width = 0.0009               # leaf or needle width (m)
+twig_length = 0.85                # length of a twig (m)
+canopy_density = 0.62             # twigs per fork of the outer branches
+twig_color = [0.36, 0.27, 0.15]
+summer_color = [0.105, 0.195, 0.055] # linear RGB [0..1]
+spring_color = [0.18, 0.34, 0.07]
+autumn_color = [0.66, 0.42, 0.05]
+sss_color = [0.3, 0.46, 0.12]     # light through the leaf, linear RGB [0..1]
+roughness = 0.5
+cone_chance = 0.5
+
+[individuals]
+height = [24.0, 37.0]
+crown_radius = [3.75, 4.4]
+trunk_radius = [0.51, 0.75]
+leaf_length = [0.0245, 0.033]
+leaf_width = [0.0007, 0.00098]
+cone_length = [0.028, 0.042]
+cone_width = [0.017, 0.027]

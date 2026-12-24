@@ -1,0 +1,88 @@
+# Swiss Stone Pine (Pinus cembra). Dense dark column with a blunt top, thick brushes of five-needle bundles down to low height.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "swiss_stone_pine"
+display_name = "Swiss Stone Pine (Pinus cembra)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 27611
+age = 1.0
+season = "summer"
+accent_color = [0.13, 0.075, 0.085]
+
+[growth]
+height = 16.5                     # full height (m)
+crown_radius = 2.7                # horizontal crown radius (m)
+crown_base = 0.08                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.3                # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.88
+gnarl = 0.32                      # crookedness [0..1]
+branch_angle_deg = 70.0
+max_branches = 480                # detail of the crown: about three points of light each
+max_order = 3
+trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
+exposed_roots = 4                 # buttress roots at the foot
+
+[conifer]
+whorl_tiers = 24                  # rings of boughs
+branches_per_whorl = 5            # boughs per ring
+crown_shape = 0.42                # bluntness of the top: low = flat, 1 = pointed
+droop_deg = 0.0                   # how far old boughs sag (deg)
+tip_upturn = 0.85                 # how far their ends turn up
+bare_lower_fraction = 0.08        # bare share of the trunk
+dead_stub_count = 4
+
+[crown]
+habit = "open"                    # how limbs are set
+rise = [4.0, 46.0]
+widest = 0.34
+bare_when_young = 0.03
+cushion = 0.34
+needles = { bundle = 5 }          # how needles are set, and the cones
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"            # drawn bark
+base_color = [0.2, 0.17, 0.145]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.075, 0.05, 0.04] # cracks, linear RGB [0..1]
+upper_color = [0.22, 0.195, 0.17] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.9
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 10.0
+base_moss = 0.1                   # moss at the foot [0..1]
+
+[collar]
+flare_decay = 39.2                # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "pine_needle_fascicle" # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 2100       # needles per metre of shoot
+leaf_length = 0.07                # leaf or needle length (m)
+leaf_width = 0.0011               # leaf or needle width (m)
+twig_length = 0.38                # length of a twig (m)
+canopy_density = 1.05             # twigs per fork of the outer branches
+twig_color = [0.26, 0.14, 0.065]
+summer_color = [0.04, 0.088, 0.046] # linear RGB [0..1]
+spring_color = [0.06, 0.125, 0.055]
+autumn_color = [0.04, 0.088, 0.046]
+sss_color = [0.13, 0.26, 0.1]     # light through the leaf, linear RGB [0..1]
+roughness = 0.45
+cone_chance = 0.35
+
+[individuals]
+height = [12.0, 21.5]
+crown_radius = [2.2, 3.3]
+trunk_radius = [0.22, 0.42]
+leaf_length = [0.056, 0.084]
+leaf_width = [0.0009, 0.0013]
+cone_length = [0.05, 0.072]
+cone_width = [0.042, 0.056]

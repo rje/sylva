@@ -1,0 +1,135 @@
+# Yoshino Cherry (Prunus x yedoensis). Wide flat-domed crown that flowers near-white on bare wood.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "yoshino_cherry"
+display_name = "Yoshino Cherry (Prunus x yedoensis)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 21421
+age = 1.0
+season = "spring"
+
+[growth]
+height = 10.4                     # full height (m)
+crown_radius = 6.0                # horizontal crown radius (m)
+crown_base = 0.17                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.3                # base trunk radius (m)
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.42                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1500               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.1, 0.0, 0.04]     # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "birch_lenticel"          # drawn bark
+base_color = [0.16, 0.115, 0.095] # lower trunk, linear RGB [0..1]
+crevice_color = [0.06, 0.045, 0.04] # cracks, linear RGB [0..1]
+upper_color = [0.17, 0.125, 0.105] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.7
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.03                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.5                # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 36         # leaves (or leaf nodes times leaves) per metre of shoot
+leaf_length = 0.088               # leaf or needle length (m)
+leaf_width = 0.049                # leaf or needle width (m)
+twig_length = 0.55                # length of a twig (m)
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.055, 0.125, 0.034] # linear RGB [0..1]
+spring_color = [0.22, 0.26, 0.07]
+autumn_color = [0.52, 0.17, 0.04]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.15, 0.095, 0.075]
+
+[broadleaf.crown]
+fork = 0.8                        # lowest limb at this share of crown_base
+limbs = [5, 7]                    # main limbs
+limb_rise = [0.75, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.3
+limb_lift = 0.03
+limb_hold = 0.06
+arch = 0.42
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.18, 0.32]
+billow_flat = 0.6                 # height of a billow against its width
+gaps = 0.14                       # share of missing billows
+inner = 0.1
+skirt = [1.7, 0.85]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0042
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.35, 0.7]
+radius = [0.0028, 0.0012]
+wander = 0.1
+leaf_angle = 55.0
+leaf_hang = 0.2
+flat = 0.4                        # 1 = leaves and shoots in one plane
+spring_leaves = 0.06              # share of the leaves out at flowering time
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.06, 0.04, 0.42], [0.2, 0.17, 0.82], [0.42, 0.4, 1.0], [0.64, 0.63, 0.9], [0.84, 0.84, 0.5], [1.0, 1.0, 0]] }
+petiole = 0.024
+fold = [0.04, 0.2]
+sag = [0.03, 0.2]
+teeth = { count = 9, depth = 0.13, lean = 0.8, double = true }
+petiole_color = [0.3, 0.12, 0.05]
+veins = [8.0, 1.0, 0.8]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "blossom"
+hold = "umbel"
+length = 0.0155
+width = 0.0135
+petals = 5
+cup = 0.12
+count = [4, 6]
+stalk = 0.034
+every = 24.0
+chance = 0.92
+everywhere = 1.0
+spring = [0.9, 0.74, 0.77]
+center = [0.62, 0.3, 0.28]
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.009
+width = 0.009
+count = [1, 2]
+stalk = 0.02
+every = 1.0
+chance = 0.3
+summer = [0.1, 0.012, 0.015]
+
+[individuals]
+height = [9.4, 11.8]
+crown_radius = [4.8, 7.2]
+trunk_radius = [0.23, 0.36]
+leaf_length = [0.068, 0.108]
+leaf_width = [0.04, 0.06]
+petiole_length = [0.018, 0.03]

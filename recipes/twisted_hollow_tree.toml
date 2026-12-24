@@ -1,0 +1,134 @@
+# Twisted Hollow Tree. The trunk is an open cage of straps that all wind the same way; above its neck, limbs carry thin level pads of bronze leaves.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "twisted_hollow_tree"
+display_name = "Twisted Hollow Tree"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 29207
+age = 1.0
+season = "summer"
+
+[growth]
+height = 8.8                      # full height (m)
+crown_radius = 4.5                # horizontal crown radius (m)
+crown_base = 0.54                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.33               # base trunk radius (m)
+root_flare = 0.0                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.5                       # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 430                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.0, 0.0, 0.0]      # normalized trunk lean offset
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "weathered_grey"          # drawn bark
+base_color = [0.24, 0.23, 0.21]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.13, 0.04, 0.035] # cracks, linear RGB [0..1]
+upper_color = [0.24, 0.23, 0.21]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.008          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = false              # branches near the trunk are sculpted into their boughs
+boughs = false
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 70         # leaves per metre of shoot
+leaf_length = 0.047               # leaf or needle length (m)
+leaf_width = 0.051                # leaf or needle width (m)
+twig_length = 0.42                # length of a twig (m)
+canopy_density = 1.3              # twigs per fork of the outer branches
+summer_color = [0.13, 0.12, 0.03] # linear RGB [0..1]
+spring_color = [0.2, 0.19, 0.05]
+autumn_color = [0.32, 0.12, 0.03]
+sss_color = [0.34, 0.3, 0.08]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.16, 0.13, 0.06]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+limbs = [5, 6]                    # main limbs
+limb_gap = [0, 0]
+limb_rise = [0.22, 0.55]          # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.72, 0.98]
+limb_taper = 0.1
+limb_lift = 0.01
+limb_hold = 0.1
+level = 0.8                       # foliage spread in level tiers
+belt = 0.45                       # height of the widest part of the crown
+dome = 0.25                       # below 0.5 a full dome, above it a cone
+billows = 16
+billow_size = [0.22, 0.32]
+billow_flat = 0.16                # height of a billow against its width
+gaps = 0.1                        # share of missing billows
+inner = 0.0
+skirt = [1.0, 0.0]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0042
+bowl = 0.35                       # 0 = dome, near 1 = foliage lies in a bowl
+legs = { count = 5, lanes = 3, radius = 0.092, join = 3.7, top = 4.4, ring = [0.7, 0.24], belly = 0.55, arch = 1.2, turn = 230.0 }
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.3, 0.55]
+radius = [0.0036, 0.0018]
+wander = 0.25
+leaf_angle = 60.0
+leaf_hang = 0.0
+flat = 0.9                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.0, -0.06, 0.45], [0.08, 0.0, 0.8], [0.28, 0.24, 1.0], [0.55, 0.55, 0.98], [0.8, 0.82, 0.7], [0.94, 0.95, 0.36], [1.0, 1.0, 0]] }
+petiole = 0.01
+fold = [0.0, 0.1]
+sag = [0.0, 0.1]
+under = [0.25, 0.11, 0.05]        # paler or coloured lower side
+veins = [3.0, 1.2, 0.8]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "blossom"
+hold = "umbel"
+length = 0.012
+width = 0.007
+petals = 5
+cup = 0.8
+count = [5, 9]
+stalk = 0.012
+every = 5.0
+everywhere = 0.7
+spring = [0.7, 0.62, 0.4]
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.01
+width = 0.01
+count = [1, 1]
+stalk = 0.006
+every = 5.0
+everywhere = 0.6
+autumn = [0.015, 0.012, 0.015]
+
+[individuals]
+height = [7.5, 10.4]
+crown_radius = [3.7, 5.3]
+trunk_radius = [0.28, 0.38]
+leaf_length = [0.038, 0.057]
+leaf_width = [0.04, 0.06]

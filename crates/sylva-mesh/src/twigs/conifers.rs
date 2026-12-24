@@ -81,7 +81,11 @@ fn brush(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
     let whole = t.lush > 0.80 && !t.draft;
     // In the shade fewer and slightly wider needles stand for all.
     let share = t.lush * if t.draft { 0.4 } else if whole { 1.0 } else { 0.65 };
-    let pairs = (length(pts) * (1.0 - bare) * f.leaves_per_prototype as f32 * 0.5 * share).ceil() as u32;
+    let bundle = match t.recipe.crown.needles.bundle {
+        0 => 2,
+        n => n,
+    };
+    let pairs = (length(pts) * (1.0 - bare) * f.leaves_per_prototype as f32 / bundle as f32 * share).ceil() as u32;
     let half = f.leaf_width * if whole { 0.5 } else { 0.72 };
     let base = f.color_for_season(t.season);
     let spin = t.rng.range(0.0, TAU);
@@ -101,8 +105,10 @@ fn brush(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         let tint = if old { withered(tint, 0.85) * Vec3::new(1.35, 0.95, 0.65) } else { tint };
         let wide = d.cross(ring).normalize_or(flat);
         let r = r0 + (r1 - r0) * u;
-        for s in [-1.0f32, 1.0] {
-            let own = (d + wide * (s * t.rng.range(0.06, 0.17)) + ring * (s * 0.04)).normalize_or(d);
+        for k in 0..bundle {
+            // Two needles part to the sides, more of them spread like a brush.
+            let (s, q) = if bundle == 2 { ([-1.0f32, 1.0][k as usize], 0.0) } else { let a = (k as f32 + 0.5) / bundle as f32 * TAU; (a.cos(), a.sin() * 0.12) };
+            let own = (d + wide * (s * t.rng.range(0.06, 0.17)) + ring * (s * 0.04 + q)).normalize_or(d);
             let turn = t.rng.range(0.5, 1.4) * s;
             let curl = tan * (l * t.rng.range(0.04, 0.16));
             let needle = Needle { foot: at + ring * (r * 0.7), along: own * l, curl, side: wide, half, turn };
@@ -246,6 +252,7 @@ pub fn scaled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draf
     let len = recipe.foliage.twig_length * if fruiting { 0.6 } else { 0.9 + 0.2 * spec.vigor };
     let axis = t.path(Vec3::ZERO, Vec3::Y, len, 9, 0.07, 0.0);
     let thick = recipe.foliage.leaf_width * 0.5;
+    let flat = recipe.crown.needles.flat;
     let wood = wood_color(recipe) * t.rng.range(0.85, 1.12);
     // Brown below, green where the scales are still alive.
     let green = 5;
@@ -261,7 +268,7 @@ pub fn scaled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draf
         let (foot, tan) = (sample_poly(&axis, u), tangent(&axis, u));
         let (x, y) = across(tan);
         let a = i as f32 * GOLDEN + t.rng.range(-0.3, 0.3);
-        let out = x * a.cos() + y * a.sin();
+        let out = in_plane(x * a.cos() + y * a.sin(), x, i, flat);
         let l = len * (0.12 + 0.40 * (1.0 - u)) * t.rng.range(0.75, 1.2);
         let d = (tan * t.rng.range(0.75, 1.05) + out * 0.70).normalize_or(tan);
         // Every shoot turns up as it grows.
@@ -289,6 +296,15 @@ pub fn scaled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draf
     t.out
 }
 
+/// Turns shoot `i` from the direction `out` toward the plane of a flat spray, left and right by turns.
+fn in_plane(out: Vec3, sideways: Vec3, i: usize, flat: f32) -> Vec3 {
+    if flat <= 0.0 {
+        return out;
+    }
+    let side = if i % 2 == 0 { sideways } else { -sideways };
+    out.lerp(side, flat).normalize_or(side)
+}
+
 /// A side shoot: a cord with shorter cords on all sides, the longer ones forked again.
 fn spray(t: &mut Twig, pts: &[Vec3], thick: f32) {
     let scale = t.recipe.foliage.leaf_length;
@@ -298,12 +314,13 @@ fn spray(t: &mut Twig, pts: &[Vec3], thick: f32) {
     let forks = t.recipe.foliage.leaves_per_prototype as f32 * if t.draft { 0.35 } else if whole { 1.0 } else { 0.6 };
     let n = (len * forks).round().max(1.0) as u32;
     let spin = t.rng.range(0.0, TAU);
+    let flat = t.recipe.crown.needles.flat;
     for i in 0..n {
         let u = (0.10 + 0.86 * (i as f32 + t.rng.range(0.2, 0.8)) / n as f32).min(0.97);
         let (foot, tan) = (sample_poly(pts, u), tangent(pts, u));
         let (x, y) = across(tan);
         let a = spin + i as f32 * GOLDEN;
-        let out = x * a.cos() + y * a.sin();
+        let out = in_plane(x * a.cos() + y * a.sin(), x, i as usize, flat);
         let l = (len * (1.0 - u) * 0.42 + 0.009).min(0.045) * t.rng.range(0.65, 1.2);
         let d = (tan * 0.95 + out * 0.75 + Vec3::Y * 0.15).normalize_or(tan);
         let sub = [foot, foot + d * (l * 0.5), foot + d * l + Vec3::Y * (l * 0.14)];
@@ -315,7 +332,7 @@ fn spray(t: &mut Twig, pts: &[Vec3], thick: f32) {
                 let at = sample_poly(&sub, v);
                 let (x, y) = across(d);
                 let b = a + k as f32 * GOLDEN + 1.2;
-                let e = (d * 0.95 + (x * b.cos() + y * b.sin()) * 0.75).normalize_or(d);
+                let e = (d * 0.95 + in_plane(x * b.cos() + y * b.sin(), x, k as usize, flat) * 0.75).normalize_or(d);
                 let s = t.rng.range(0.005, 0.011);
                 cord(t, &[at, at + e * s], thick, thick * 0.9, s);
             }
@@ -386,7 +403,7 @@ fn cord(t: &mut Twig, pts: &[Vec3], r0: f32, r1: f32, step: f32) {
 }
 
 /// A woody ball of shields that meet edge to edge, each with a small point in its middle. It hangs on `foot`, facing `dir`.
-fn shield_cone(t: &mut Twig, foot: Vec3, dir: Vec3, len: f32, shields: usize, color: Vec3) {
+pub(super) fn shield_cone(t: &mut Twig, foot: Vec3, dir: Vec3, len: f32, shields: usize, color: Vec3) {
     let turn = Quat::from_rotation_arc(Vec3::Y, dir);
     let spin = t.rng.range(0.0, TAU);
     let middles: Vec<(Vec3, f32)> = (0..shields).map(|i| {

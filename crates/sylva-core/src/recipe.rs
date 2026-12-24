@@ -108,6 +108,8 @@ pub enum BarkStyle {
     CypressFibrous,
     /// Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
     SucculentSkin,
+    /// Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
+    Mottled,
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
