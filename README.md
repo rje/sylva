@@ -45,6 +45,7 @@ Requirement by requirement: [quality/requirements.toml](quality/requirements.tom
 | | |
 |---|---|
 | [Guide](docs/guide.md) | From nothing to a plant in your engine |
+| [Fields](docs/fields.md) | Every field of a recipe, with its default |
 | [Delivery contract](docs/05-delivery-contract.md) | Every file, field and formula of an export |
 | [Studio](docs/06-interactive-studio-ui.md) | What the window can and cannot do |
 | [Architecture](docs/02-system-architecture.md) | How the code is laid out |

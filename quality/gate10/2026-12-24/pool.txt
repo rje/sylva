@@ -1,0 +1,40 @@
+goat_willow | Temperate broadleaf | Understory
+common_medlar | Temperate broadleaf | Understory
+field_maple | Temperate broadleaf | Canopy
+rowan | Temperate broadleaf | Canopy
+sessile_oak | Temperate broadleaf | Canopy
+lily_of_the_valley | Temperate broadleaf | Ground
+lesser_celandine | Temperate broadleaf | Ground
+lady_fern | Temperate broadleaf | Ground
+black_spruce | Boreal and alpine | Canopy
+siberian_larch | Boreal and alpine | Canopy
+alpine_rose | Boreal and alpine | Understory
+cloudberry | Boreal and alpine | Ground
+mountain_avens | Boreal and alpine | Ground
+aleppo_pine | Mediterranean and dry | Canopy
+holm_oak | Mediterranean and dry | Canopy
+pomegranate | Mediterranean and dry | Understory
+thyme | Mediterranean and dry | Understory
+barrel_medick | Mediterranean and dry | Ground
+organ_pipe_cactus | Mediterranean and dry | Ground
+avocado_tree | Tropical | Canopy
+cacao_tree | Tropical | Canopy
+papaya | Tropical | Canopy
+elephant_ear | Tropical | Understory
+bird_nest_fern | Tropical | Ground
+pineapple | Tropical | Ground
+crack_willow | Wetland, river and coast | Canopy
+alder_buckthorn | Wetland, river and coast | Understory
+marsh_marigold | Wetland, river and coast | Ground
+bulrush | Wetland, river and coast | Ground
+purple_loosestrife | Wetland, river and coast | Ground
+pear_tree | Grassland, farm and garden | Canopy
+horse_chestnut | Grassland, farm and garden | Canopy
+butterfly_bush | Grassland, farm and garden | Understory
+gooseberry | Grassland, farm and garden | Understory
+barley | Grassland, farm and garden | Ground
+potato_plant | Grassland, farm and garden | Ground
+yarrow | Grassland, farm and garden | Ground
+bone_tree | Fantasy and stylized | Canopy
+giant_thistle | Fantasy and stylized | Understory
+glowing_moss | Fantasy and stylized | Ground

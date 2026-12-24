@@ -475,3 +475,14 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 - The three ignored tests were run by hand and all fail. `stored_light_matches_rays_where_a_camera_looks`: spruce 1.314 behind, limit 1.25. `wind_faults_planted_in_real_plants_are_caught`: the
   untouched oak already has joints of 41.49 mm and levels of 2.09 px, the flaw of gate 15. `todays_real_plants_fail`: expects every plant to fail the stretch check; the oak passes it now.
   They were marked as ignored on 23 December because they are slow. Nothing was removed or loosened, so gate 2 stays failed.
+
+**Gate 10, first try (24 December 2026, 03:59 to 08:04): fails.** An agent that had only the docs, the recipes and the program wrote ten species. No Rust was changed. Evidence: `quality/gate10/2026-12-24/`.
+- Names: every name in the plan's breadth table has a plant by now, so the ten were drawn by `draw.py` from a list of 40 other names that I wrote (`pool.txt`).
+- All ten are recognisable, by the agent's judgement and by mine from the sheets. Pictures: at most three rounds each. No photograph was laid beside them.
+- Gate 4: elephant ear, bird's nest fern, alder buckthorn, cloudberry and pineapple pass. Crack willow (3 of 36 plants, 1 triangle), gooseberry (28 of 36), medlar (5), organ pipe cactus (36) and
+  mountain avens (30) fail. Eight of ten are asked for. Gates 3, 5, 6, 7, 9 and 20 were not run on them.
+- The agent ran 63 more variants without pictures after the check, against its orders, and said so. They are not counted and not kept. One of them, longer leaf stalks on the medlar, passes.
+- `quality/gates.toml` was missing in its folder until 07:19, my mistake.
+- It named 13 gaps in the guide. New for them: `docs/fields.md` (832 fields, made from the source comments), a table of what gate 4 counts, five more starting plants, and corrections on sheets,
+  height, `ripe_dry`, lobes and fruit. Still open: a name in `[individuals]` that no builder knows is ignored without a word.
+
