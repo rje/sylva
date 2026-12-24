@@ -364,7 +364,11 @@ impl<'a> Builder<'a> {
                     let p = solid.point(t, a);
                     p.lerp((p + solid.point(t, a + PI)) * 0.5, g.sink)
                 }
-                PartShape::Turned => c + out * ((solid.point(solid.up_to(t), a) - c).dot(out).max(0.0) * (1.0 - g.sink)),
+                PartShape::Turned => {
+                    // The rim may be wavy, so its height counts too.
+                    let p = solid.point(solid.up_to(t), a);
+                    p - out * ((p - c).dot(out).max(0.0) * g.sink)
+                }
                 _ => c,
             };
             Seat { at, axis: dir, out, face: up, old }
@@ -541,7 +545,8 @@ impl<'a> Builder<'a> {
         let roll = rng.range(g.roll[0], g.roll[1]).to_radians() * if rng.chance(0.5) { 1.0 } else { -1.0 };
         let turn = Quat::from_mat3(&Mat3::from_cols(up.cross(way), up, way)) * Quat::from_rotation_z(roll);
         let scale = mix(g.size[0], g.size[1], s.old) * g.shrink * (1.0 + rng.signed() * 0.18 * g.jitter);
-        let foot = s.at + s.axis * (rng.range(g.raise[0], g.raise[1]) / world.map_or(1.0, |w| w.scale));
+        // In metres on a grown plant, and less on a young one, like every other length.
+        let foot = s.at + s.axis * (rng.range(g.raise[0], g.raise[1]) * world.map_or(1.0, |w| self.grown / w.scale));
         Place { foot, turn: turn.normalize(), scale }
     }
 }
@@ -1305,6 +1310,24 @@ mod tests {
                     assert_eq!(folded.count(), 0, "{name}");
                 }
             });
+        }
+    }
+
+    #[test]
+    fn young_plants_hold_together_like_grown_ones() {
+        let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/ember_tree.toml")).unwrap();
+        for age in [0.05, 0.4, 1.0] {
+            let (_, body, _) = build(&recipe.individual(1), 1, age, Season::Summer, true);
+            let high = body.positions.iter().map(|p| p.y).fold(0.0, f32::max);
+            // The urn at the bottom and the chimneys on it: no height between them without bark.
+            for k in 0..40 {
+                let y = high * k as f32 / 40.0;
+                let crossed = body.indices.as_chunks::<3>().0.iter().any(|t| {
+                    let h = t.map(|i| body.positions[i as usize].y);
+                    h.iter().any(|h| *h <= y) && h.iter().any(|h| *h > y)
+                });
+                assert!(crossed, "a gap at {y} m of {high} m at age {age}");
+            }
         }
     }
 

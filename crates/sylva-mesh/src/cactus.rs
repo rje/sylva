@@ -346,6 +346,17 @@ fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32,
     stem(m, &loops, ribs, neck, skin, areoles, rng);
 }
 
+/// Height of the highest of `faces` over the place `x`, `z`.
+fn top_at(faces: &[[Vec3; 3]], x: f32, z: f32) -> Option<f32> {
+    let over = |[a, b, c]: &[Vec3; 3]| {
+        let whole = (b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z);
+        let u = ((x - a.x) * (c.z - a.z) - (c.x - a.x) * (z - a.z)) / whole;
+        let v = ((b.x - a.x) * (z - a.z) - (x - a.x) * (b.z - a.z)) / whole;
+        (whole.abs() > 1e-14 && u >= 0.0 && v >= 0.0 && u + v <= 1.0).then(|| a.y + u * (b.y - a.y) + v * (c.y - a.y))
+    };
+    faces.iter().filter_map(over).max_by(f32::total_cmp)
+}
+
 /// One spine cluster on its woolly cushion: outward is +Y, up the stem is +Z.
 /// 0 = soft growing bristles, 1 = full armour, 2 = worn stubs.
 /// `long` and `many` scale the spines' length and number.
@@ -356,6 +367,7 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
     let r = [0.0084, 0.0082, 0.0066][kind];
     let tall = [0.0060, 0.0052, 0.0040][kind];
     flake(&mut m, Vec3::Y * (0.3 * tall + 0.0003), Vec3::Y, r, tall, wool, rng);
+    let cushion: Vec<[Vec3; 3]> = m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| m.positions[i as usize])).collect();
     let count = |n: f32| (n * many).round() as usize;
     let (flat, centre) = if draft { (6, 2) } else { [(count(18.0), count(10.0)), (count(19.0), count(6.0)), (count(10.0), count(3.0))][kind] };
     let turn = rng.range(0.0, TAU);
@@ -363,7 +375,9 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
     for i in 0..if draft { 0 } else { 46 } {
         let (a, q) = (i as f32 * GOLDEN, ((i as f32 + 0.5) / 46.0).sqrt());
         let out = Vec3::new(a.cos(), 0.0, a.sin());
-        let foot = out * (r * 0.86 * q) + Vec3::Y * (tall * (0.82 - 0.75 * q * q));
+        // It stands on the cushion as drawn, whose rim is ragged.
+        let foot = (0..12).map(|k| out * (r * 0.86 * q * (1.0 - 0.08 * k as f32))).find_map(|p| Some(p.with_y(top_at(&cushion, p.x, p.z)? - 0.0002)));
+        let foot = foot.unwrap_or(Vec3::Y * tall * 0.6);
         let way = (out * (0.35 + 0.9 * q) + Vec3::Y * 0.7 + rng.unit_vec3() * 0.5).normalize_or(Vec3::Y);
         let side = way.any_orthonormal_vector() * 0.00045;
         let v = m.positions.len() as u32;
@@ -467,4 +481,26 @@ fn flower(rng: &mut LineageRng) -> (MeshData, MeshData) {
         crate::parts::strip(&mut petals, &[foot - x, foot - x + Vec3::Y * 0.015], &[foot + x, foot + x + Vec3::Y * 0.015], 2, |_, _| Vec3::new(0.7, 0.68, 0.45));
     }
     (tube, petals)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn felt_stands_on_its_cushion() {
+        for seed in 0..12 {
+            for kind in 0..3 {
+                let m = spines(kind, 1.0, 1.0, false, &mut LineageRng::new(seed));
+                let faces: Vec<_> = m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| m.positions[i as usize])).collect();
+                // The cushion's 80 faces come first, then 46 hairs of one face each.
+                let (cushion, hairs) = (&faces[..80], &faces[80..126]);
+                for h in hairs {
+                    let foot = (h[0] + h[1]) * 0.5;
+                    let top = top_at(cushion, foot.x, foot.z).expect("a hair beside its cushion");
+                    assert!((0.0..0.0005).contains(&(top - foot.y)), "a hair {} m under the felt", top - foot.y);
+                }
+            }
+        }
+    }
 }

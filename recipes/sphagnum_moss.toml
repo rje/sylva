@@ -64,7 +64,7 @@ sides = 48
 rings = 24
 color = [0.085, 0.10, 0.032]
 grows = [
-  { part = "head", arrange = "surface", spacing = 0.0098, from = 0.40, to = 0.995, upright = 0.35, size = [0.8, 1.2], sink = 0.02, jitter = 0.9 },
+  { part = "head", arrange = "surface", spacing = 0.0098, from = 0.47, to = 0.995, upright = 0.35, size = [0.8, 1.2], sink = 0.002, jitter = 0.9 },
 ]
 
 # The top of a shoot: a dense star of young branches.

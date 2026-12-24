@@ -6,7 +6,7 @@ use crate::families::add_tube;
 use crate::leaf_mesh::transform_mesh;
 use crate::noise::{grad_fbm2_tile, worley2_ext_tile};
 use crate::parts::{Plant, Row, along, arch, is_growing, lamina, shell, smooth_normals};
-use crate::prototypes::leaf_tint;
+use crate::prototypes::{leaf_tint, sample_poly};
 use glam::{Mat3, Mat4, Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{BoneId, BranchId, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, Season, SpeciesRecipe, VineForm, VineHabit};
@@ -899,7 +899,7 @@ fn flower_chain(l: &Look, long: f32, rng: &mut LineageRng) -> Bits {
     let n = (long * if l.draft { 90.0 } else { 300.0 }) as usize;
     for i in 0..n {
         let t = (i as f32 + 0.5) / n as f32;
-        let (at, _) = along(&pts[3..], t);
+        let at = sample_poly(&pts[3..], t);
         let a = i as f32 * GOLDEN + rng.range(-0.3, 0.3);
         let open = 1.0 - ease((t - 0.45 + rng.range(-0.08, 0.08)) / 0.5);
         let dir = Vec3::new(a.sin(), rng.range(-0.15, 0.25) - 0.35 * (1.0 - open), a.cos()).normalize();
