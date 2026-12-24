@@ -266,12 +266,9 @@ mod tests {
             fams.insert(r.family.as_str());
         }
         assert_eq!(fams.len(), 11, "Expected 11 families, got {:?}", fams);
-        let fl = load_builtin("fallen_log").expect("fallen_log parses");
-        assert_eq!(
-            fl.accent_color,
-            Some([0.64, 0.48, 0.30]),
-            "fallen_log accent_color must sit in top-level TOML table"
-        );
+        // Fields after a table's header would silently belong to that table.
+        let cap = load_builtin("amanita_mushroom").expect("the fly agaric parses").accent_color;
+        assert_eq!(cap, Some([0.48, 0.02, 0.015]), "accent_color must stand above the first table");
     }
 
     #[test]

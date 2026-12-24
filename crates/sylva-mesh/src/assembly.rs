@@ -28,6 +28,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     let mut rng = plant.lineage.rng(0x71E7);
     for item in &items {
         match &item.what {
+            // A part that only says where others stand has no surface of its own.
+            What::Shared(key) if b.models[key].mesh.iter().all(|m| m.is_empty()) => {}
             What::Shared(key) => {
                 let id = *names.entry(*key).or_insert_with(|| {
                     let [wood, foliage, accent] = b.models[key].mesh.clone();

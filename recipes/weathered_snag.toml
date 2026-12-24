@@ -7,6 +7,7 @@ family = "deadwood"
 solver = "deadwood"
 default_seed = 9901
 accent_roughness = 0.6
+static = true
 
 [growth]
 height = 8.4
@@ -16,9 +17,9 @@ trunk_radius = 0.18
 exposed_roots = 0
 
 [wind]
-sway = 0.005
-rate = 0.4
-gust = 0.1
+sway = 0
+rate = 0
+gust = 0
 
 [bark]
 style = "weathered_grey"
