@@ -58,6 +58,9 @@ displacement_amp = 0.006          # relief of the mesh (m)
 displacement_freq = 10.0
 base_moss = 0.1                   # moss at the foot [0..1]
 
+[collar]
+flare_decay = 41.6                # how fast the swelling of the foot dies away upwards
+
 [foliage]
 leaf_shape = "pine_needle_fascicle" # which vein map and twig builder
 deciduous = false                 # true drops foliage in winter

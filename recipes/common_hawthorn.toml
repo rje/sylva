@@ -34,7 +34,7 @@ gust = 0.35
 
 [bark]
 style = "willow_ridged"           # drawn bark
-base_color = [0.21, 0.185, 0.155] # lower trunk, linear RGB [0..1]
+base_color = [0.15, 0.12, 0.092]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.09, 0.055, 0.035] # cracks, linear RGB [0..1]
 upper_color = [0.23, 0.21, 0.185] # upper trunk and limbs, linear RGB [0..1]
 upper_transition_t = 0.5          # height share of the lower->upper change
@@ -46,6 +46,7 @@ base_moss = 0.25                  # moss at the foot [0..1]
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 flutes = { count = 5, twist = 0.35, depth = 0.09, top = 1.4, fade = 0.9 } # hollows running up the lower trunk
+flare_decay = 18.5                # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder

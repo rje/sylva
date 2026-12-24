@@ -45,6 +45,7 @@ base_moss = 0.0                   # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 25.6                # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder
@@ -66,10 +67,10 @@ twig_color = [0.17, 0.1, 0.07]
 fork = 0.8                        # lowest limb at this share of crown_base
 limbs = [6, 9]                    # main limbs
 limb_gap = [0, 1]
-limb_rise = [1.35, 0.5]           # slope of the lowest limb, and how much steeper the topmost is
-limb_reach = [0.9, 1.15]
-limb_taper = 0.12
-limb_lift = -0.035
+limb_rise = [2.0, 0.6]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [1.05, 1.25]
+limb_taper = 0.1
+limb_lift = 0.0
 limb_hold = 0.05
 arch = 0.55
 level = 0.6                       # foliage spread in level tiers
@@ -80,7 +81,7 @@ billow_size = [0.13, 0.24]
 billow_flat = 0.35                # height of a billow against its width
 gaps = 0.08                       # share of missing billows
 inner = 0.0
-skirt = [4.7, 0.0]                # lowest foliage beside the stem, and how much lower at the rim
+skirt = [3.85, 0.0]               # lowest foliage beside the stem, and how much lower at the rim
 tip_radius = 0.0036
 
 [broadleaf.twig]

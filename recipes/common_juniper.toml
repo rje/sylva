@@ -63,6 +63,7 @@ boughs = false
 top = { radii = 4.2, min = 0.3 }  # height of the sculpted base (m)
 whole_trunk = false
 second_order = false              # branches near the trunk are sculpted into their boughs
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "spruce_needle_spray" # which vein map and twig builder

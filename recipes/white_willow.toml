@@ -45,6 +45,7 @@ base_moss = 0.2                   # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 35.1                # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "willow_lanceolate"  # which vein map and twig builder

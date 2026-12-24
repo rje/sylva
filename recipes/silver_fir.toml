@@ -11,8 +11,8 @@ season = "summer"
 accent_color = [0.2, 0.12, 0.06]
 
 [growth]
-height = 38.0                     # full height (m)
-crown_radius = 4.3                # horizontal crown radius (m)
+height = 36.0                     # full height (m)
+crown_radius = 6.2                # horizontal crown radius (m)
 crown_base = 0.2                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.8                # base trunk radius (m)
 root_flare = 0.3                  # basal flare strength [0..1.2]
@@ -53,6 +53,9 @@ displacement_amp = 0.004          # relief of the mesh (m)
 displacement_freq = 10.0
 base_moss = 0.2                   # moss at the foot [0..1]
 
+[collar]
+flare_decay = 34.0                # how fast the swelling of the foot dies away upwards
+
 [foliage]
 leaf_shape = "spruce_needle_spray" # which vein map and twig builder
 deciduous = false                 # true drops foliage in winter
@@ -72,7 +75,7 @@ cone_chance = 0.45
 
 [individuals]
 height = [32.0, 45.0]
-crown_radius = [3.6, 5.6]
+crown_radius = [5.0, 7.4]
 trunk_radius = [0.76, 1.0]
 leaf_length = [0.018, 0.027]
 leaf_width = [0.0017, 0.0024]

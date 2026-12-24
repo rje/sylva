@@ -23,7 +23,7 @@ gravitropism = 0.1
 gnarl = 0.36                      # crookedness [0..1]
 branch_angle_deg = 50.0
 branch_angle_var_deg = 15.0
-max_branches = 820                # detail of the crown: about three points of light each
+max_branches = 900                # detail of the crown: about three points of light each
 max_order = 4
 trunk_lean = [0.16, 0.0, 0.06]    # normalized trunk lean offset
 exposed_roots = 4                 # buttress roots at the foot
@@ -46,6 +46,7 @@ base_moss = 0.03                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 43.0                # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "pine_needle_fascicle" # which vein map and twig builder
@@ -55,7 +56,7 @@ leaves_per_prototype = 900        # leaves per metre of shoot
 leaf_length = 0.135               # leaf or needle length (m)
 leaf_width = 0.0016               # leaf or needle width (m)
 twig_length = 0.46                # length of a twig (m)
-canopy_density = 0.8              # twigs per fork of the outer branches
+canopy_density = 1.1              # twigs per fork of the outer branches
 summer_color = [0.062, 0.125, 0.034] # linear RGB [0..1]
 spring_color = [0.085, 0.16, 0.045]
 autumn_color = [0.062, 0.122, 0.034]
@@ -68,8 +69,9 @@ cone_chance = 0.3
 fork = 1.0                        # lowest limb at this share of crown_base
 limbs = [6, 9]                    # main limbs
 limb_gap = [0, 1]
-limb_rise = [0.75, 0.75]          # slope of the lowest limb, and how much steeper the topmost is
-limb_reach = [0.65, 0.9]
+limb_rise = [1.0, 0.9]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.8, 1.0]
+taper = 0.25
 limb_taper = 0.2
 limb_lift = 0.0
 limb_hold = 0.18
@@ -81,7 +83,7 @@ billow_size = [0.2, 0.32]
 billow_flat = 0.55                # height of a billow against its width
 gaps = 0.03                       # share of missing billows
 inner = 0.02
-skirt = [1.42, 0.1]               # lowest foliage beside the stem, and how much lower at the rim
+skirt = [1.18, 0.12]              # lowest foliage beside the stem, and how much lower at the rim
 tip_radius = 0.0065
 
 [individuals]

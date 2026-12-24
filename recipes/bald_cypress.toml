@@ -15,7 +15,7 @@ height = 27.0                     # full height (m)
 crown_radius = 3.9                # horizontal crown radius (m)
 crown_base = 0.18                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.58               # base trunk radius (m)
-root_flare = 1.2                  # basal flare strength [0..1.2]
+root_flare = 0.95                 # basal flare strength [0..1.2]
 flare_lobes = 8
 apical_dominance = 0.88
 gnarl = 0.2                       # crookedness [0..1]
@@ -23,7 +23,7 @@ branch_angle_deg = 70.0
 max_branches = 480                # detail of the crown: about three points of light each
 max_order = 3
 trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
-exposed_roots = 9                 # buttress roots at the foot
+exposed_roots = 6                 # buttress roots at the foot
 
 [conifer]
 whorl_tiers = 40                  # rings of boughs
@@ -55,20 +55,20 @@ base_moss = 0.2                   # moss at the foot [0..1]
 
 [collar]
 top = { fixed = 4.2 }             # height of the sculpted base (m)
-flutes = { count = 8, twist = 0.0, depth = 0.2, top = 4.0, fade = 0.8 } # hollows running up the lower trunk
+flutes = { count = 8, twist = 0.0, depth = 0.12, top = 4.0, fade = 0.8 } # hollows running up the lower trunk
 flare = 0.75
-flare_decay = 2.2
+flare_decay = 21.9                # how fast the swelling of the foot dies away upwards
 boughs = false
 
 [foliage]
 leaf_shape = "spruce_needle_spray" # which vein map and twig builder
 deciduous = true                  # true drops foliage in winter
 prototype_count = 16
-leaves_per_prototype = 520        # needles per metre of shoot
+leaves_per_prototype = 1100
 leaf_length = 0.014               # leaf or needle length (m)
 leaf_width = 0.0016               # leaf or needle width (m)
 twig_length = 0.75                # length of a twig (m)
-canopy_density = 0.85             # twigs per fork of the outer branches
+canopy_density = 1.0              # twigs per fork of the outer branches
 twig_color = [0.24, 0.13, 0.075]
 summer_color = [0.095, 0.175, 0.055] # linear RGB [0..1]
 spring_color = [0.17, 0.29, 0.06]
