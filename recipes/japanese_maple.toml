@@ -40,6 +40,9 @@ displacement_amp = 0.004          # macro vertex displacement depth (m)
 displacement_freq = 6.0           # circumferential furrow frequency
 base_moss = 0.16                  # basal moss blend [0..1]
 
+[collar]
+top = { above_bough = 2.2, min = 4.0, max_share = 0.96, without_bough = 3.8 } # one sculpted piece over the whole fork (m)
+
 [foliage]
 leaf_shape = "maple_palmate"      # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant

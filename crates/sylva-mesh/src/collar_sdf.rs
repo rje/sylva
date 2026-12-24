@@ -729,25 +729,18 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         && lowest_bough_y.is_finite()
         && lowest_bough_y <= (trunk_r0 * 11.5).max(3.6);
     let mut max_fork_y = (trunk_r0 * 4.5).max(1.25);
-    if recipe.id == "japanese_maple" || recipe.id == "olive_tree" {
-        // Cover the entire primary crown bifurcation in ONE unified base SDF (zero mid-fork seam or shard!)
-        max_fork_y = if lowest_bough_y.is_finite() {
-            (lowest_bough_y + 2.2).max(4.0).min(trunk_top_y * 0.96)
-        } else {
-            3.8
-        };
-    } else if recipe.id == "italian_cypress" {
-        // Keep Italian Cypress SDF tight strictly around root flare (kills bulbous goblet lower trunk!)
-        max_fork_y = (trunk_r0 * 4.2).max(1.1);
-    } else if recipe.id == "scots_pine" || recipe.id == "weeping_willow" {
-        // Cover primary fork / BL camera top (~3.8m) in ONE single main SDF
-        max_fork_y = 3.8;
-    } else if recipe.id == "silver_birch" {
-        // Cover primary BL fork + basal charcoal diamond flare in one seamless SDF!
-        max_fork_y = if lowest_bough_y.is_finite() {
-            (lowest_bough_y + 1.25).clamp(3.6, 5.5)
-        } else {
-            3.6
+    if let Some(top) = recipe.collar.top {
+        max_fork_y = match top {
+            sylva_core::CollarTop::Fixed { fixed } => fixed,
+            sylva_core::CollarTop::Radii { radii, min } => (trunk_r0 * radii).max(min),
+            sylva_core::CollarTop::AboveBough { above_bough, min, max, max_share, without_bough } => {
+                if lowest_bough_y.is_finite() {
+                    let most = max.unwrap_or(f32::INFINITY).min(max_share.map_or(f32::INFINITY, |s| trunk_top_y * s));
+                    (lowest_bough_y + above_bough).max(min).min(most)
+                } else {
+                    without_bough
+                }
+            }
         };
     } else if include_boughs {
         let bough_ceil = (lowest_bough_y + 1.85).min(4.2).min(total_h * 0.56);

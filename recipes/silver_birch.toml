@@ -42,6 +42,9 @@ displacement_amp = 0.008          # macro vertex displacement depth (m)
 displacement_freq = 8.0           # circumferential furrow frequency
 base_moss = 0.10                  # basal moss blend [0..1]
 
+[collar]
+top = { above_bough = 1.25, min = 3.6, max = 5.5, without_bough = 3.6 } # sculpted base reaches past the first fork (m)
+
 [foliage]
 leaf_shape = "birch_serrate"      # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant

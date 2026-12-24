@@ -49,6 +49,9 @@ displacement_amp = 0.032          # macro vertex displacement depth (m)
 displacement_freq = 10.0          # circumferential furrow frequency
 base_moss = 0.12                  # basal moss blend [0..1]
 
+[collar]
+top = { fixed = 3.8 }             # height of the sculpted base (m)
+
 [foliage]
 leaf_shape = "pine_needle_fascicle" # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant

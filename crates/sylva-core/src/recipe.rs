@@ -449,6 +449,26 @@ fn default_disp() -> f32 { 0.018 }
 fn default_disp_freq() -> f32 { 10.0 }
 fn default_moss() -> f32 { 0.18 }
 
+/// How far up the sculpted base of a tree reaches, in metres.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged, deny_unknown_fields)]
+pub enum CollarTop {
+    /// Always the same height.
+    Fixed { fixed: f32 },
+    /// A number of trunk radii, but at least `min`.
+    Radii { radii: f32, min: f32 },
+    /// Above the lowest bough, within `min`, `max` and a share of the trunk's height; `without_bough` if there is none.
+    AboveBough {
+        above_bough: f32,
+        min: f32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<f32>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_share: Option<f32>,
+        without_bough: f32,
+    },
+}
+
 /// The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -457,6 +477,9 @@ pub struct CollarParams {
     pub acute: bool,
     /// Whether boughs that leave the trunk low down are sculpted into its base.
     pub boughs: bool,
+    /// How far up the sculpted base reaches; if absent, just past the lowest boughs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top: Option<CollarTop>,
 }
 
 impl Default for CollarParams {
@@ -464,6 +487,7 @@ impl Default for CollarParams {
         Self {
             acute: false,
             boughs: true,
+            top: None,
         }
     }
 }
