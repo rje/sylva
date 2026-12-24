@@ -186,7 +186,8 @@ and the oldest.
 #### Ferns, grasses, palms
 
 - `[fern]`: `stand` = `colony` or `crown`, `fronds`, `rise`, `droop`, `pinna` (side branches), `widest`, `spacing`, `leaflet`. The frond's length follows from `growth.height`.
-- `meadow_grass` and `sword_fern` have no table of their own; sizes, colours and `[individuals]` are all there is. For another grass or a cereal take a `[forb]`.
+- `meadow_grass` and `sword_fern` have no table of their own; sizes, colours and `[individuals]` are all there is. A sword fern does not follow `height` exactly and lies flatter the larger
+  it is: 0.7 gave 0.81 m, 1.6 gave 2.05 m. For another grass or a cereal take a `[forb]`.
 - `[palm]`: `blade` = `feather` or `fan`, `leaves`, `blade_length`, `petiole_length`, `droop`, `dead_leaves`, `boot_share` (old leaf feet on the trunk), and `[palm.fruit]`.
 
 ### Leaf outlines
@@ -217,7 +218,7 @@ If `watch` says `these values cannot be grown`, the file is well formed, but a b
 
 ## 4. Look for mistakes
 
-    sylva verify downy_oak.toml --gates 4            # inverted, thin, open or loose pieces, on 36 plants
+    sylva verify downy_oak.toml --gates 4            # inverted, thin, open or loose pieces, on 36 plants; only works in Sylva's own folder
     sylva lodcheck downy_oak.toml                    # each detail level against the full plant
 
 Do not expect zero: many built-in species have a few such faults too, and `lodcheck` is strict. Compare with the species you started from. The numbers only find what

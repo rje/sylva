@@ -810,7 +810,7 @@ fn draw_studio_ui(
                 state.show_bottom_drawer = true;
                 state.drawer_tab = DrawerTab::EditStack;
             }
-            ui.toggle_value(&mut state.show_right_panel, "Lab/Profiles").on_hover_text("Show/hide Leaf Lab & Macro Profile drawer");
+            ui.toggle_value(&mut state.show_right_panel, "Lab").on_hover_text("Show/hide Leaf Lab & Macro Profile drawer");
             ui.toggle_value(&mut state.show_bottom_drawer, "Drawer").on_hover_text("Show/hide Edit Stack / Seed Carousel / USD drawer");
             ui.add_enabled_ui(!state.photo.files.is_empty(), |ui| ui.toggle_value(&mut state.photo.show, "Photo"))
                 .response
@@ -892,16 +892,16 @@ fn draw_studio_ui(
                 let exp_lbl = if state.pending_export {
                     "Exporting...".to_string()
                 } else {
-                    format!("Export USD ({tgt_lbl} {res_lbl})")
+                    format!("Export ({tgt_lbl} {res_lbl})")
                 };
                 if ui.add_enabled(!state.pending_export, egui::Button::new(RichText::new(exp_lbl).strong()).fill(Color32::from_rgb(46, 108, 66))).clicked() {
                     act.export_clicked = true;
                 }
-                if ui.button("Frame (F)").clicked() {
+                if ui.button("Frame").on_hover_text("Frame camera on asset — hotkey F").clicked() {
                     state.frame_camera();
                 }
-                ui.checkbox(&mut state.show_mannequin, "Ref (M)").on_hover_text("Toggle 1.8m scale mannequin (or 0.5m rod on small flora) — hotkey M").changed();
-                ui.checkbox(&mut state.show_ground, "Grid (G)").on_hover_text("Toggle ground plane & meter grid — hotkey G");
+                ui.checkbox(&mut state.show_mannequin, "Ref").on_hover_text("Toggle 1.8m scale mannequin (or 0.5m rod on small flora) — hotkey M").changed();
+                ui.checkbox(&mut state.show_ground, "Grid").on_hover_text("Toggle ground plane & meter grid — hotkey G");
             });
         });
     });
@@ -2039,7 +2039,9 @@ fn draw_level_row(ui: &mut egui::Ui, state: &mut StudioState) {
         for i in 0..levels {
             ui.selectable_value(&mut state.level, Representation::Lod(i), format!("LOD{i}"));
         }
-        ui.add_enabled_ui(impostor, |ui| ui.selectable_value(&mut state.level, Representation::Impostor, "Impostor"));
+        if impostor {
+            ui.selectable_value(&mut state.level, Representation::Impostor, "Impostor");
+        }
     });
     let size = match state.shown_level() {
         Representation::Instanced => return,

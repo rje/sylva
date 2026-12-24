@@ -272,39 +272,39 @@ id = "J1"
 what = "Studio: every field, photo beside, comparison, LOD, wind, undo, measured values only"
 proof = "studio tests, timing"
 gates = [16, 17, 18]
-status = "open"
+status = "partial: every field, undo, photo beside, levels, wind and measured values are in, tested without a window and seen in snapshots; no two plants side by side; dragging not timed"
 
 [[requirement]]
 id = "J2"
 what = "sylva new, sylva watch, newcomer guide"
 proof = "fresh-agent authoring"
 gates = [17]
-status = "open"
+status = "partial: both commands and most of the guide tried by script on the merged program; no fresh agent has made a plant from the guide yet"
 
 [[requirement]]
 id = "J3"
 what = "MCP tools to create, render, compare and revise"
 proof = "fresh-agent authoring"
 gates = [17]
-status = "open"
+status = "partial: a scripted session created, changed, rendered, compared, checked and exported a plant; no fresh agent yet"
 
 [[requirement]]
 id = "K1"
 what = "Speed and memory reported"
 proof = "speed check"
 gates = [16]
-status = "open"
+status = "partial: sylva speed measures time and memory of each species; the run over all is not finished"
 
 [[requirement]]
 id = "K2"
 what = "Split oversized files; no warnings"
 proof = "lints"
 gates = [2]
-status = "no warnings; files open"
+status = "open: sylva-studio/src/main.rs has 3,700 lines, sylva-usd/src/lib.rs 3,600; warnings to be counted again on the final state"
 
 [[requirement]]
 id = "K3"
 what = "Checks run locally before every push, license files, true README"
 proof = "gates 1, 2 and 4, claim check"
 gates = [2, 18]
-status = "licenses done; README claims open"
+status = "partial: licenses done; README and docs corrected on 24 December 2026; nothing starts the checks by itself before a push"
