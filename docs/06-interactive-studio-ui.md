@@ -31,6 +31,7 @@ A window for looking at plants and changing their recipes.
 
 ## What is missing
 
+- Sliders that know the builder. Angle, apical, gravitropism and taper belong to older tree builders and change nothing on today's trees.
 - Two plants side by side. `sylva mcp` and `sylva lodcheck --pictures` make such pictures.
 - Picking a branch in the picture; drawing guide lines, volumes or cuts by hand. Cuts have a height slider only.
 - Curves over the length of a branch. The four curve widgets each set one number.
