@@ -6,30 +6,70 @@ family = "herbaceous"             # botanical family taxonomy id
 solver = "herbaceous"             # procedural morphological solver
 variant = "lavender"              # solver species sub-variant
 default_seed = 7044               # deterministic default RNG seed
-accent_color = [0.42, 0.22, 0.72] # blossom/fruit/cap accent linear RGB [0..1]
+accent_color = [0.31, 0.17, 0.66] # blossom/fruit/cap accent linear RGB [0..1]
 
 [growth]
-height = 0.68                     # target height (m)
-crown_radius = 0.46               # target horizontal crown/footprint radius (m)
+height = 0.50                     # target height (m)
+crown_radius = 0.38               # target horizontal crown/footprint radius (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.012              # base trunk/stem radius (m)
+trunk_radius = 0.008              # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.12                       # how far the plant swings (m)
+rate = 1.35                       # swings per second
+gust = 0.55                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
 
 [bark]
 style = "green_culm"              # procedural bark micro-texture style
-base_color = [0.22, 0.28, 0.18]   # lower albedo linear RGB [0..1]
-crevice_color = [0.11, 0.14, 0.09] # fissure/crevice linear RGB [0..1]
-upper_color = [0.28, 0.34, 0.22]  # upper albedo linear RGB [0..1]
+base_color = [0.16, 0.12, 0.09]   # lower albedo linear RGB [0..1]
+crevice_color = [0.08, 0.06, 0.045] # fissure/crevice linear RGB [0..1]
+upper_color = [0.16, 0.24, 0.07]  # upper albedo linear RGB [0..1]
 roughness = 0.68                  # PBR roughness [0.2..1.0]
 
 [foliage]
 leaf_shape = "olive_narrow"       # unused by herbaceous solver (kept for schema uniformity)
 deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.09                # individual leaf/blade length (m)
-leaf_width = 0.015                # individual leaf/blade width (m)
+leaf_length = 0.040               # individual leaf/blade length (m)
+leaf_width = 0.005                # individual leaf/blade width (m)
 twig_length = 0.4                 # unused by herbaceous solver (kept for schema uniformity)
-summer_color = [0.24, 0.34, 0.22] # summer albedo linear RGB [0..1]
-spring_color = [0.28, 0.38, 0.24] # spring flush linear RGB [0..1]
-autumn_color = [0.26, 0.30, 0.20] # autumn albedo linear RGB [0..1]
+summer_color = [0.17, 0.22, 0.135] # summer albedo linear RGB [0..1]
+spring_color = [0.21, 0.28, 0.16] # spring flush linear RGB [0..1]
+autumn_color = [0.19, 0.23, 0.15] # autumn albedo linear RGB [0..1]
 sss_color = [0.42, 0.50, 0.32]    # backlit translucency linear RGB [0..1]
 roughness = 0.86                  # matte velvety sage/lavender (kills glossy spheres)
+
+# A grey-green cushion on a woody base, with hundreds of thin bare flower stalks.
+[herb]
+stems = 300.0
+shoots = 230.0
+shoot_length = 0.18
+seasons = ["leafy", "bloom", "ripe", "leafy"]
+winter_color = [0.27, 0.31, 0.27]
+dry_color = [0.26, 0.20, 0.13]
+
+[herb.leaf]
+kind = "narrow"
+count = 26.0                      # leaves on a shoot
+
+[herb.spike]
+length = 0.05
+spacing = 0.0082
+gap = 0.017                       # below the second whorl (m)
+flowers = 10.0
+calyx_length = 0.0065
+calyx_color = [0.10, 0.062, 0.25]
+open = 0.25
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.42, 0.60]
+crown_radius = [0.31, 0.45]
+leaf_length = [0.030, 0.045]
+leaf_width = [0.004, 0.006]
+stem_count = [220.0, 380.0]
+shoot_count = [190.0, 270.0]
+spike_length = [0.040, 0.060]

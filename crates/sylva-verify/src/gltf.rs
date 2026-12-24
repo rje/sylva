@@ -15,7 +15,7 @@ const SCRIPT: &str = "tools/gltf/validate.mjs";
 const LEVELS: &str = "MSFT_lod";
 const INSTANCES: &str = "EXT_mesh_gpu_instancing";
 const LIGHT: &str = "KHR_materials_diffuse_transmission";
-const ENGINES: &str = "MAGE, Bevy, Blender: MISSING";
+const ENGINES: &str = "import into Blender: MISSING";
 /// How far a rotation's length may be from 1.
 const ROTATION_SLACK: f32 = 0.001;
 

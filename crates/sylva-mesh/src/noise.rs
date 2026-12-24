@@ -245,6 +245,39 @@ pub fn worley2_tile(u: f32, v: f32, freq_x: i32, freq_y: i32, seed: u32) -> (f32
     (f1, f2)
 }
 
+/// Share of the upper colour on bark that changes from thick plates to thin flakes within a short, ragged stretch of trunk.
+/// `None` for bark that changes slowly.
+pub fn flaking(style: sylva_core::BarkStyle, angle: f32, y: f32, height_share: f32, change_at: f32) -> Option<f32> {
+    if style != sylva_core::BarkStyle::ScotsPinePlated {
+        return None;
+    }
+    let ragged = (angle * 2.0 + y * 1.7).sin() * 0.030 + (angle * 5.0 - y * 3.1).cos() * 0.025 + (angle * 11.0 + y * 6.3).sin() * 0.020;
+    let t = ((height_share + ragged - change_at) / 0.14 + 0.5).clamp(0.0, 1.0);
+    Some(t * t * (3.0 - 2.0 * t))
+}
+
+/// The black, cracked base of a birch: how far it has replaced the white bark (0 to 1), and the height of its ridges (0 in a crack, 1 on top).
+/// It climbs higher on a thicker trunk and ends in ragged tongues. `None` for bark without such a base.
+pub fn corky_base(style: sylva_core::BarkStyle, angle: f32, y: f32, trunk_radius: f32) -> Option<(f32, f32)> {
+    if style != sylva_core::BarkStyle::BirchLenticel {
+        return None;
+    }
+    let top = trunk_radius * 6.0;
+    let tongues = (angle * 3.0 + 0.7).sin() * 0.24 + (angle * 7.0 + y * 1.9).sin() * 0.16 + (angle * 13.0 - y * 4.1).cos() * 0.10;
+    let t = ((1.0 + tongues - y / top) / 0.35).clamp(0.0, 1.0);
+    // Cracks along two crossing spirals leave diamonds, about three times as tall as wide.
+    let bend = (angle * 2.0 + y * 3.3).sin() * 0.5 + (angle * 5.0 - y * 7.9).sin() * 0.35;
+    let climb = y * 1.6 / trunk_radius;
+    let gap = (angle * 5.0 + climb + bend).sin().abs().min((angle * 5.0 - climb + bend * 0.6).sin().abs());
+    let ridge = (gap / 0.55).clamp(0.0, 1.0);
+    Some((t * t * (3.0 - 2.0 * t), ridge * (2.0 - ridge)))
+}
+
+/// Colour of that base at the given ridge height.
+pub fn corky_color(ridge: f32) -> glam::Vec3 {
+    glam::Vec3::new(0.022, 0.020, 0.018).lerp(glam::Vec3::new(0.115, 0.102, 0.090), ridge)
+}
+
 /// Seamless cylindrical 3D bark displacement sample wrapping cleanly around `angle in [0, TAU)`.
 pub fn bark_cyl_displacement(
     angle: f32,
@@ -269,9 +302,8 @@ pub fn bark_cyl_displacement(
             ((ridge * 0.75 + value3(cx * 1.6, y_s * 1.5, cz * 1.6, seed + 29) * 0.25) - 0.45) * 2.0
         }
         sylva_core::BarkStyle::BirchLenticel => {
-            // Very subtle horizontal bands, rougher near dark base
-            let hband = value3(cx * 0.4, y_s * 6.0, cz * 0.4, seed + 51);
-            (hband - 0.5) * 0.42
+            // White birch bark is a smooth sheet: only slow swellings. Its lines are colour, and its rough base is `corky_base`.
+            (value3(cx * 0.4, y_s * 0.8, cz * 0.4, seed + 51) - 0.5) * 0.42
         }
         sylva_core::BarkStyle::ScotsPinePlated | sylva_core::BarkStyle::SpruceScaly => {
             let warp = value3(cx * 0.4, y_s * 0.6, cz * 0.4, seed + 7) * 0.9;

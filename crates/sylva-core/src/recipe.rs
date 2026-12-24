@@ -147,12 +147,52 @@ pub struct SpeciesRecipe {
 
     pub growth: GrowthParams,
     pub bark: BarkParams,
+    /// Where roots and boughs grow out of the trunk of a tree.
+    #[serde(default, skip_serializing_if = "CollarParams::is_default")]
+    pub collar: CollarParams,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub herb: Option<crate::HerbForm>,
+    /// Shape of an `excurrent` tree's crown.
+    #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
+    pub crown: crate::CrownParams,
+    /// Domes of moss shoots.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub cushion: crate::CushionParams,
+    /// Funnel-shaped mushrooms.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub funnel: crate::FunnelParams,
+    /// A stand of jointed culms.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub cane: crate::CaneForm,
+    /// A fountain of long blades with plumes.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub tussock: crate::TussockForm,
+    /// Fronds divided two or three times, and how they stand.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fern: Option<crate::FernForm>,
+    /// How a broadleaf tree differs from an oak.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub broadleaf: crate::BroadleafForm,
+    /// A shrub: its stems, shoots, leaves and flowers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shrub: Option<crate::ShrubParams>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rosette: Option<crate::RosetteParams>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub palm: Option<crate::PalmForm>,
     #[serde(default)]
     pub foliage: FoliageParams,
     #[serde(default)]
     pub conifer: Option<ConiferParams>,
     #[serde(default)]
     pub variant: Option<String>,
+    /// Never moves: exported without bones, wind and seasonal tint.
+    #[serde(default, rename = "static", skip_serializing_if = "is_default")]
+    pub is_static: bool,
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub wind: WindParams,
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub lod: LodParams,
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
     /// Roughness of flowers, fruit, spines and mushroom flesh.
@@ -174,6 +214,10 @@ pub struct SpeciesRecipe {
     pub authored_seed: Option<u64>,
     #[serde(default)]
     pub edits: Vec<EditOp>,
+}
+
+fn is_default<T: Default + PartialEq>(v: &T) -> bool {
+    *v == T::default()
 }
 
 fn default_accent_roughness() -> f32 {
@@ -208,16 +252,21 @@ impl SpeciesRecipe {
         toml::to_string_pretty(self)
     }
 
+    /// Grown as a trunk with branches, rather than put together by a builder.
+    pub fn is_tree(&self) -> bool {
+        matches!(
+            self.solver,
+            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
+        )
+    }
+
     /// The recipe for one individual: height, spread, lean, limb angles and crown shape vary with `seed`.
     ///
     /// `authored_seed` gives the recipe exactly as written. Use the result for both growing and meshing.
     pub fn individual(&self, seed: u64) -> Self {
         let mut r = self.clone();
         r.variation = 0.0;
-        let is_tree = matches!(
-            self.solver,
-            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
-        );
+        let is_tree = self.is_tree();
         let k = self.variation.clamp(0.0, 1.5) * if is_tree { 1.0 } else { 0.55 };
         let authored = seed == self.authored_seed.unwrap_or(self.default_seed);
         r.draw_individual(seed, authored);
@@ -309,6 +358,41 @@ impl SpeciesRecipe {
     /// This individual's value for a trait its builder knows, or `usual` if the recipe gives no range for it.
     pub fn own(&self, name: &str, usual: f32) -> f32 {
         self.individuals.get(name).map_or(usual, |r| 0.5 * (r[0] + r[1]))
+    }
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImpostorUse {
+    /// For plants of 2.5 m and up.
+    #[default]
+    Auto,
+    Always,
+    Never,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct LodParams {
+    /// Whether a picture of the plant replaces it in the distance.
+    pub impostor: ImpostorUse,
+}
+
+/// Suggested motion for engines with a simple wind shader, passed on in the manifest.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct WindParams {
+    /// How far the plant swings, in metres.
+    pub sway: f32,
+    /// Swings per second.
+    pub rate: f32,
+    /// Strength of gusts, 0 to 1.
+    pub gust: f32,
+}
+
+impl Default for WindParams {
+    fn default() -> Self {
+        Self { sway: 0.08, rate: 0.70, gust: 0.25 }
     }
 }
 
@@ -446,6 +530,121 @@ fn default_disp() -> f32 { 0.018 }
 fn default_disp_freq() -> f32 { 10.0 }
 fn default_moss() -> f32 { 0.18 }
 
+/// How far up the sculpted base of a tree reaches, in metres.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged, deny_unknown_fields)]
+pub enum CollarTop {
+    /// Always the same height.
+    Fixed { fixed: f32 },
+    /// A number of trunk radii, but at least `min`.
+    Radii { radii: f32, min: f32 },
+    /// Above the lowest bough, within `min`, `max` and a share of the trunk's height; `without_bough` if there is none.
+    AboveBough {
+        above_bough: f32,
+        min: f32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<f32>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_share: Option<f32>,
+        without_bough: f32,
+    },
+}
+
+/// Twisted hollows running up the lower trunk.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CollarFlutes {
+    /// Hollows around the trunk.
+    pub count: u32,
+    /// Turn in radians per metre of height, shared between the hollows.
+    pub twist: f32,
+    /// Depth at the ground, as a share of the trunk's radius.
+    pub depth: f32,
+    /// Height in metres at which they have faded out.
+    pub top: f32,
+    /// Exponent of the fade: below 1 the hollows stay deep for longer.
+    pub fade: f32,
+}
+
+/// A second sculpted piece round the boughs above the base.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CollarUpper {
+    /// Takes in boughs from this far below the lowest one, in metres.
+    pub below: f32,
+    /// Takes in boughs up to this far above the lowest one, in metres.
+    pub above: f32,
+    /// The most boughs it takes in, counted from the lowest.
+    pub boughs: u32,
+    /// Width of the blend between bough and trunk: share of the bough's radius, least and most in metres.
+    #[serde(default = "default_upper_blend")]
+    pub blend: [f32; 3],
+    /// Size of the sculpting grid's cells in metres.
+    #[serde(default = "default_upper_cell")]
+    pub cell: f32,
+}
+
+fn default_upper_blend() -> [f32; 3] { [1.85, 0.11, 0.24] }
+fn default_upper_cell() -> f32 { 0.028 }
+
+/// The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct CollarParams {
+    /// Every branch joins its parent with the slim collar of a sharp angle, whatever its angle is.
+    pub acute: bool,
+    /// Whether boughs that leave the trunk low down are sculpted into its base.
+    pub boughs: bool,
+    /// How far up the sculpted base reaches; if absent, just past the lowest boughs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top: Option<CollarTop>,
+    /// Whether a trunk of up to 6.5 m may be sculpted in one piece.
+    pub whole_trunk: bool,
+    /// Twisted hollows running up the lower trunk.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flutes: Option<CollarFlutes>,
+    /// Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flare: Option<f32>,
+    /// How fast the swelling dies away up the trunk.
+    pub flare_decay: f32,
+    /// Second-order limbs from this radius in metres up are sculpted into the base too.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub limbs_from: Option<f32>,
+    /// Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<[f32; 4]>,
+    /// Whether second-order branches near the trunk are sculpted into the boughs they grow on.
+    pub second_order: bool,
+    /// A second sculpted piece round the boughs higher up.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub upper: Option<CollarUpper>,
+}
+
+impl Default for CollarParams {
+    fn default() -> Self {
+        Self {
+            acute: false,
+            boughs: true,
+            top: None,
+            whole_trunk: true,
+            flutes: None,
+            flare: None,
+            flare_decay: 9.0,
+            limbs_from: None,
+            blend: None,
+            second_order: false,
+            upper: None,
+        }
+    }
+}
+
+impl CollarParams {
+    fn is_default(&self) -> bool {
+        *self == Self::default()
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct FoliageParams {
@@ -556,12 +755,11 @@ impl FoliageParams {
 
 /// Whether an 8×8 hemi-octahedral impostor atlas is recommended for distant rendering.
 pub fn impostor_recommended(recipe: &SpeciesRecipe, height_m: f32) -> bool {
-    height_m >= 2.5
-        && !matches!(
-            recipe.family.as_str(),
-            "fern" | "fungi" | "grass" | "herbaceous" | "shrub" | "vine"
-        )
-        && recipe.id != "fallen_log"
+    match recipe.lod.impostor {
+        ImpostorUse::Auto => height_m >= 2.5,
+        ImpostorUse::Always => true,
+        ImpostorUse::Never => false,
+    }
 }
 
 impl TargetProfile {
@@ -659,5 +857,39 @@ mod tests {
         let back = SpeciesRecipe::from_toml(&saved.to_toml().unwrap()).unwrap();
         assert_eq!(back.individual(8).growth.height, h);
         assert_eq!(back.individual(7).growth.height, 10.0);
+    }
+
+    #[test]
+    fn export_fields_are_optional_but_not_free_text() {
+        let r = SpeciesRecipe::from_toml(TOML).unwrap();
+        assert!(!r.is_static && r.wind == WindParams { sway: 0.08, rate: 0.70, gust: 0.25 });
+        assert!(impostor_recommended(&r, 2.5) && !impostor_recommended(&r, 2.4));
+        let text = r.to_toml().unwrap();
+        assert!(!text.contains("static") && !text.contains("[wind]") && !text.contains("[lod]"), "{text}");
+        let with = |more: &str| SpeciesRecipe::from_toml(&format!("{TOML}\n{more}"));
+        assert!(impostor_recommended(&with("[lod]\nimpostor = \"always\"").unwrap(), 0.1));
+        assert!(!impostor_recommended(&with("[lod]\nimpostor = \"never\"").unwrap(), 30.0));
+        assert_eq!(with("[wind]\nsway = 0.5").unwrap().wind, WindParams { sway: 0.5, ..Default::default() });
+        for wrong in ["[lod]\nimpostor = \"sometimes\"", "[lod]\ncards = 1", "[wind]\nspeed = 1.0"] {
+            assert!(with(wrong).is_err(), "{wrong}");
+        }
+    }
+
+    #[test]
+    fn a_collar_table_survives_saving_and_only_shows_when_it_says_something() {
+        let plain = SpeciesRecipe::from_toml(TOML).unwrap();
+        assert!(!plain.to_toml().unwrap().contains("collar"));
+        let with = |lines: &str| SpeciesRecipe::from_toml(&format!("{TOML}\n[collar]\n{lines}"));
+        for top in [
+            "{ fixed = 3.8 }",
+            "{ radii = 4.2, min = 1.1 }",
+            "{ above_bough = 2.2, min = 4.0, max_share = 0.96, without_bough = 3.8 }",
+        ] {
+            let r = with(&format!("top = {top}\nsecond_order = true")).unwrap();
+            assert!(r.collar.top.is_some() && r.collar.second_order && r.collar.boughs);
+            assert_eq!(SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap().collar, r.collar);
+        }
+        assert!(with("tpo = 1.0").is_err());
+        assert!(with("top = { fixed = 3.8, min = 1.0 }").is_err());
     }
 }

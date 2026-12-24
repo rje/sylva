@@ -4,32 +4,60 @@ id = "pampas_grass"
 display_name = "Pampas Grass (Cortaderia selloana)"
 family = "grass"                  # botanical family taxonomy id
 solver = "grass"                  # procedural morphological solver
-variant = "pampas"                # solver species sub-variant
+variant = "tussock"               # solver species sub-variant
 default_seed = 6055               # deterministic default RNG seed
-accent_color = [0.92, 0.88, 0.76] # blossom/fruit/cap accent linear RGB [0..1]
+accent_color = [0.80, 0.71, 0.56] # blossom/fruit/cap accent linear RGB [0..1]
 
 [growth]
-height = 1.65                     # target height (m)
-crown_radius = 0.95               # target horizontal crown/footprint radius (m)
+height = 2.9                      # target height (m)
+crown_radius = 1.2                # target horizontal crown/footprint radius (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.015              # base trunk/stem radius (m)
+trunk_radius = 0.0065             # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.12                       # how far the plant swings (m)
+rate = 1.35                       # swings per second
+gust = 0.55                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
 
 [bark]
 style = "green_culm"              # procedural bark micro-texture style
-base_color = [0.28, 0.27, 0.15]   # lower albedo linear RGB [0..1]
+base_color = [0.44, 0.35, 0.17]   # lower albedo linear RGB [0..1]
 crevice_color = [0.14, 0.13, 0.07] # fissure/crevice linear RGB [0..1]
-upper_color = [0.38, 0.35, 0.19]  # upper albedo linear RGB [0..1]
+upper_color = [0.44, 0.35, 0.17]  # upper albedo linear RGB [0..1]
 roughness = 0.65                  # PBR roughness [0.2..1.0]
 
 [foliage]
+scan = "grass_blades"             # scanned blades to wear
 leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.65                # individual leaf/blade length (m)
-leaf_width = 0.03                 # individual leaf/blade width (m)
+leaf_length = 1.5                 # individual leaf/blade length (m)
+leaf_width = 0.014                # individual leaf/blade width (m)
 twig_length = 0.8                 # prototype twig length (m)
-summer_color = [0.22, 0.34, 0.11] # summer albedo linear RGB [0..1]
-spring_color = [0.28, 0.42, 0.13] # spring flush linear RGB [0..1]
-autumn_color = [0.54, 0.44, 0.15] # autumn albedo linear RGB [0..1]
+summer_color = [0.110, 0.170, 0.060] # summer albedo linear RGB [0..1]
+spring_color = [0.130, 0.215, 0.065] # spring flush linear RGB [0..1]
+autumn_color = [0.135, 0.170, 0.062] # autumn albedo linear RGB [0..1]
 sss_color = [0.52, 0.60, 0.22]    # backlit translucency linear RGB [0..1]
 roughness = 0.48                  # PBR roughness [0.2..1.0]
+
+[tussock]
+shoots = 420                      # leafy shoots of a grown clump, nine blades each
+base = 0.3                        # radius the shoots stand on, share of crown_radius
+weep = 1.0                        # 1 = blades weep to the ground, 0.5 = they stand up
+dead = 0.15                       # share of dry shoots round the foot
+canes = 26                        # canes with plumes
+plume_length = 0.65               # length of a plume (m)
+plume_open = 0.46                 # angle of the plume's branches when open (radians)
+nod = 0.25                        # how far canes lean over at the top (radians)
+
+# Each seed draws its own clump from these ranges, inside those of quality/species.
+[individuals]
+height = [2.3, 3.6]
+crown_radius = [1.0, 1.4]
+leaf_length = [1.25, 1.75]
+leaf_width = [0.011, 0.018]
+plume_length = [0.5, 0.85]
+cane_count = [14.0, 42.0]

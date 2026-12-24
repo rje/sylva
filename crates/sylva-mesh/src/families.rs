@@ -27,6 +27,15 @@ pub fn build_specialized(
     draft: bool,
 ) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     match (recipe.solver, recipe.variant.as_deref()) {
+        _ if recipe.herb.is_some() => return crate::herb::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Shrub, _) => return crate::shrub::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Fern, _) if recipe.fern.is_some() => return crate::fronds::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Fungi, Some("cushion")) => return crate::cushion::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Fungi, Some("funnel")) => return crate::funnel::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Grass, Some("cane")) => return crate::cane::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Grass, Some("tussock")) => return crate::tussock::build(recipe, seed, age, season, draft),
+        _ if recipe.rosette.is_some() => return crate::rosette::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Palm, _) => return crate::palm::build(recipe, seed, age, season, draft),
         (GrowthSolver::Fern, Some("rosette")) => return crate::fern::build(recipe, seed, age, season, draft),
         (GrowthSolver::Succulent, Some("saguaro")) => return crate::cactus::build(recipe, seed, age, season, draft),
         (GrowthSolver::Fungi, Some("amanita")) => return crate::mushroom::build(recipe, seed, age, draft),
@@ -1045,7 +1054,7 @@ fn build_shrub(
     let r = recipe.growth.crown_radius;
     let is_hedge = variant == "hedge";
     let is_bloom = variant == "rhododendron";
-    let is_sage = variant == "sagebrush" || recipe.id == "sagebrush";
+    let is_sage = variant == "sagebrush";
     let half_x = r;
     let half_z = r * 0.36;
     let clamp_hedge = |mut p: Vec3| -> Vec3 {
@@ -3729,10 +3738,7 @@ pub fn build_specialized_asset(
             rig.rest_local.push(l);
             rig.bind_world.push(w);
             let r_est = recipe.growth.trunk_radius.max(0.03);
-            let is_solid_wood = matches!(
-                recipe.id.as_str(),
-                "fallen_log" | "weathered_snag" | "forest_floor_debris"
-            ) || recipe.growth.trunk_radius >= 0.08;
+            let is_solid_wood = recipe.growth.trunk_radius >= 0.08;
             let seg_len = (h / 3.0).max(0.10);
             let cyl_mass = std::f32::consts::PI * r_est * r_est * seg_len * 650.0 * (1.0 - t * 0.45);
             let mass = if is_solid_wood {

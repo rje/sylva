@@ -6,30 +6,77 @@ family = "herbaceous"             # botanical family taxonomy id
 solver = "herbaceous"             # procedural morphological solver
 variant = "sunflower"             # solver species sub-variant
 default_seed = 7011               # deterministic default RNG seed
-accent_color = [1.0, 0.78, 0.06]  # golden blossom accent linear RGB [0..1]
+accent_color = [0.92, 0.48, 0.012] # golden blossom accent linear RGB [0..1]
 
 [growth]
-height = 1.85                     # target height (m)
-crown_radius = 0.55               # target horizontal crown/footprint radius (m)
+height = 1.70                     # target height (m)
+crown_radius = 0.36               # target horizontal crown/footprint radius (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.028              # base trunk/stem radius (m)
+trunk_radius = 0.016              # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.12                       # how far the plant swings (m)
+rate = 1.35                       # swings per second
+gust = 0.55                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
 
 [bark]
 style = "green_culm"              # procedural bark micro-texture style
-base_color = [0.18, 0.28, 0.06]   # lower albedo linear RGB [0..1]
-crevice_color = [0.09, 0.15, 0.03] # fissure/crevice linear RGB [0..1]
-upper_color = [0.22, 0.34, 0.08]  # upper albedo linear RGB [0..1]
+base_color = [0.14, 0.21, 0.055]  # lower albedo linear RGB [0..1]
+crevice_color = [0.07, 0.11, 0.03] # fissure/crevice linear RGB [0..1]
+upper_color = [0.16, 0.25, 0.06]  # upper albedo linear RGB [0..1]
 roughness = 0.65                  # PBR roughness [0.2..1.0]
 
 [foliage]
 leaf_shape = "birch_serrate"      # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant
 leaf_length = 0.28                # individual leaf/blade length (m)
-leaf_width = 0.22                 # individual leaf/blade width (m)
+leaf_width = 0.20                 # individual leaf/blade width (m)
 twig_length = 0.5                 # prototype twig length (m)
-summer_color = [0.16, 0.34, 0.06] # summer albedo linear RGB [0..1]
-spring_color = [0.24, 0.46, 0.08] # spring flush linear RGB [0..1]
-autumn_color = [0.48, 0.34, 0.08] # autumn albedo linear RGB [0..1]
+summer_color = [0.075, 0.15, 0.035] # summer albedo linear RGB [0..1]
+spring_color = [0.10, 0.20, 0.04] # spring flush linear RGB [0..1]
+autumn_color = [0.24, 0.17, 0.06] # autumn albedo linear RGB [0..1]
 sss_color = [0.42, 0.62, 0.12]    # backlit translucency linear RGB [0..1]
-roughness = 0.48                  # PBR roughness [0.2..1.0]
+roughness = 0.62                  # PBR roughness [0.2..1.0]
+
+# One stout, bristly stem with a single head.
+[herb]
+stems = 1.0
+bristles = 2.0                    # stiff hairs per square centimetre
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.30, 0.21, 0.10]
+
+[herb.leaf]
+kind = "broad"
+count = 21.0
+stalk = 0.11
+heart = 1.0
+teeth = 18
+
+[herb.head]
+diameter = 0.25                   # ray tip to ray tip (m)
+ray_length = 0.05
+rays = 30.0
+florets = 800
+bract_length = 0.024
+bracts = 44
+disc_color = [0.55, 0.24, 0.02]
+eye_color = [0.13, 0.17, 0.03]
+anther_color = [0.05, 0.026, 0.015]
+tilt = [0.5, 1.35, 2.1]           # in bud, in bloom, ripe (radians from the stem)
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.3, 2.1]
+trunk_radius = [0.0125, 0.0195]
+leaf_length = [0.23, 0.33]
+leaf_width = [0.16, 0.20]
+leaf_count = [17.0, 25.0]
+petiole_length = [0.09, 0.125]
+head_diameter = [0.21, 0.29]
+ray_length = [0.045, 0.05]
+ray_count = [26.0, 30.0]
+bract_length = [0.021, 0.025]

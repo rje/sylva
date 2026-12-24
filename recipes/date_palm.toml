@@ -6,31 +6,89 @@ family = "palm"                   # botanical family taxonomy id
 solver = "palm"                   # procedural morphological solver
 variant = "date"                  # solver species sub-variant
 default_seed = 2088               # deterministic default RNG seed
-accent_color = [0.78, 0.50, 0.08] # blossom/fruit/cap accent linear RGB [0..1]
+accent_color = [0.60, 0.52, 0.32] # blossom/fruit/cap accent linear RGB [0..1]
 
 [growth]
-height = 10.5                     # target height (m)
-crown_radius = 4.2                # target horizontal crown/footprint radius (m)
-crown_base = 0.85                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.36               # base trunk/stem radius (m)
-trunk_lean = [0.12, 0.0, 0.06]    # normalized trunk lean offset
+height = 17.5                     # target height (m)
+crown_radius = 3.8                # target horizontal crown/footprint radius (m)
+crown_base = 0.78                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.22               # trunk radius above the swollen foot (m)
+trunk_lean = [0.03, 0.0, 0.01]    # how far the crown stands from above the foot, as a share of the height
 exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.28                       # how far the plant swings (m)
+rate = 0.55                       # swings per second
+gust = 0.45                       # strength of gusts [0..1]
 
 [bark]
 style = "palm_ringed"             # procedural bark micro-texture style
-base_color = [0.30, 0.22, 0.15]   # lower albedo linear RGB [0..1]
-crevice_color = [0.12, 0.08, 0.05] # fissure/crevice linear RGB [0..1]
-upper_color = [0.34, 0.24, 0.16]  # upper albedo linear RGB [0..1]
+base_color = [0.21, 0.145, 0.095] # lower albedo linear RGB [0..1]
+crevice_color = [0.085, 0.055, 0.035] # fissure/crevice linear RGB [0..1]
+upper_color = [0.25, 0.175, 0.115] # upper albedo linear RGB [0..1]
 roughness = 0.94                  # PBR roughness [0.2..1.0]
 
 [foliage]
 leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.58                # individual leaf/blade length (m)
-leaf_width = 0.06                 # individual leaf/blade width (m)
+leaf_length = 0.37                # leaflet length (m)
+leaf_width = 0.028                # leaflet width (m)
 twig_length = 1.0                 # prototype twig length (m)
-summer_color = [0.18, 0.29, 0.14] # summer albedo linear RGB [0..1]
-spring_color = [0.22, 0.34, 0.16] # spring flush linear RGB [0..1]
-autumn_color = [0.18, 0.29, 0.14] # autumn albedo linear RGB [0..1]
-sss_color = [0.36, 0.50, 0.20]    # backlit translucency linear RGB [0..1]
-roughness = 0.46                  # PBR roughness [0.2..1.0]
+summer_color = [0.088, 0.122, 0.064] # summer albedo linear RGB [0..1]
+spring_color = [0.096, 0.134, 0.068] # spring flush linear RGB [0..1]
+autumn_color = [0.088, 0.120, 0.064] # autumn albedo linear RGB [0..1]
+sss_color = [0.28, 0.38, 0.16]    # backlit translucency linear RGB [0..1]
+roughness = 0.52                  # PBR roughness [0.2..1.0]
+
+# How this palm differs from others: crates/sylva-core/src/form_palm.rs
+[palm]
+blade = "feather"
+leaves = 112.0
+petiole_length = 0.45
+blade_length = 3.6
+leaflet_pairs = 88.0
+leaflet_fold = 0.55               # like a V
+droop = 0.12
+bristly = 0.75
+thorns = 0.13
+rise_deg = [86.0, -40.0]
+sag = 0.80
+stalk_width = [0.13, 0.046]
+stalk_color = [[0.24, 0.19, 0.055], [0.215, 0.215, 0.090]]
+crown_depth = 1.15
+dead_leaves = 5.0
+skirt_length = 0.35
+boot_share = 1.0
+boot_size = [0.165, 0.150]
+fibre = 85.0
+ring_spacing = 0.0
+taper = 0.92
+foot = 1.25
+foot_height = 0.45
+
+[palm.fruit]
+clusters = 7.0
+length = 1.25
+bare = 0.72
+rise_deg = 42.0
+sag = 1.8
+strands = 46.0
+strand_length = 0.52
+stalk_color = [0.62, 0.30, 0.025]
+count = 370.0
+size = [0.048, 0.026]
+colors = [[0.56, 0.29, 0.030], [0.16, 0.050, 0.022]]
+flower_seasons = ["spring"]
+fruit_seasons = ["summer", "autumn"]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species/date_palm.toml.
+[individuals]
+height = [15.2, 20.5]
+trunk_radius = [0.175, 0.27]
+green_fronds = [101, 124]
+petiole_length = [0.35, 0.58]
+blade_length = [3.0, 4.3]
+leaflet_pairs = [66, 112]
+leaf_length = [0.31, 0.40]
+leaf_width = [0.022, 0.035]
+cluster_count = [4, 11]

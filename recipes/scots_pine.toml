@@ -1,25 +1,28 @@
 # Sylva Species Recipe — Scots Pine (Pinus sylvestris) (conifer family)
 # Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes and look follow quality/species/scots_pine.toml.
 id = "scots_pine"
 display_name = "Scots Pine (Pinus sylvestris)"
 family = "conifer"                # botanical family taxonomy id
-solver = "conifer_whorled"        # procedural morphological solver
+solver = "excurrent"              # procedural morphological solver
 default_seed = 9001               # deterministic default RNG seed
 age = 1.0                         # maturity multiplier [0.25..1.50]
 season = "summer"                 # default preview season
+variation = 1.0                   # shape only; sizes are drawn from [individuals]
+accent_color = [0.205, 0.150, 0.100] # dull brown cones
 
 [growth]
-height = 17.5                     # target height (m)
-crown_radius = 6.8                # target horizontal crown/footprint radius (m)
-crown_base = 0.58                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.36               # base trunk/stem radius (m)
+height = 21.0                     # target height (m)
+crown_radius = 4.9                # target horizontal crown/footprint radius (m)
+crown_base = 0.52                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.27               # base trunk/stem radius (m)
 pipe_exponent = 2.28              # Pipe Model taper exponent [2.0..2.6]
-root_flare = 0.68                 # grounded basal buttress flare strength [0..1.2]
+root_flare = 0.50                 # grounded basal buttress flare strength [0..1.2]
 flare_lobes = 6                   # buttress flute lobe count [3..12]
 apical_dominance = 0.72           # leader bias [0.1..0.98]
 phototropism = 0.40               # upward light-seeking bias [0..1]
 gravitropism = 0.18               # +upward / -weeping gravity bias [-0.5..0.8]
-gnarl = 0.56                      # organic upper-trunk sweep & axial curvature [0..1]
+gnarl = 0.62                      # crookedness of the limbs and of the trunk inside the crown [0..1]
 branch_angle_deg = 62.0           # lateral fork angle (deg)
 branch_angle_var_deg = 16.0       # fork angle jitter (deg)
 epochs = 8                        # growth solver iterations
@@ -27,40 +30,68 @@ max_branches = 320                # branch count budget
 max_order = 3                     # max branching order [1..5]
 self_prune_light = 0.22           # light threshold for inner twig pruning [0..1]
 trunk_lean = [0.10, 0.0, 0.05]    # normalized trunk lean offset
-exposed_roots = 5                 # surface buttress root count [0..10]
+exposed_roots = 4                 # surface buttress root count [0..10]
 
 [conifer]
-whorl_tiers = 7                   # vertical branch whorl tiers
-branches_per_whorl = 3            # base limbs per tier (+/-1 jitter)
-crown_shape = 0.30                # crown taper exponent (1=cone, <0.6=umbrella)
-droop_deg = 6.0                   # limb droop angle (deg; negative=ascending)
-tip_upturn = 0.28                 # distal tip upward curl [0..1]
-bare_lower_fraction = 0.54        # fraction of bare lower bole [0..1] (overrides crown_base inside conifer_whorled solver)
-dead_stub_count = 2               # lower deadwood stub count
+whorl_tiers = 10                  # rings of limbs in the crown
+branches_per_whorl = 3            # limbs per ring of an old tree (young ones have 5)
+crown_shape = 0.36                # bluntness of the top: 0.3 = flat, 1 = pointed
+droop_deg = 0.0                   # not used by an open crown
+tip_upturn = 0.45                 # how far the ends of the limbs turn up (radians)
+bare_lower_fraction = 0.52        # fraction of bare lower bole of an old tree [0..1]
+dead_stub_count = 0               # lower deadwood stub count
+
+[crown]
+habit = "open"                    # a few crooked limbs that hold up cushions of foliage
+rise = [6.0, 48.0]                # angle above level of the lowest and highest limbs (deg)
+widest = 0.40                     # height of the widest part, as a share of the crown's
+bare_when_young = 0.06            # bare fraction of a young tree's trunk
+cushion = 0.30                    # radius of a cushion as a share of its limb's length
+
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
 
 [bark]
-style = "scots_pine_plated"       # procedural bark micro-texture style
-base_color = [0.16, 0.12, 0.09]   # lower albedo linear RGB [0..1]
+scan = "spruce_bark"              # fine grey scales, close to the pine's lower trunk
+style = "scots_pine_plated"       # turns from grey plates to orange flakes within a short, ragged stretch
+base_color = [0.130, 0.108, 0.092] # grey-brown plates of the lower trunk linear RGB [0..1]
 crevice_color = [0.04, 0.03, 0.02] # fissure/crevice linear RGB [0..1]
-upper_color = [0.68, 0.27, 0.09]  # vibrant flaky terracotta-salmon upper pine bark linear RGB [0..1]
-upper_transition_t = 0.28         # normalized height of base->upper blend [0..1]
-roughness = 0.86                  # PBR roughness [0.2..1.0]
-displacement_amp = 0.032          # macro vertex displacement depth (m)
+upper_color = [0.50, 0.215, 0.090] # orange flakes of the upper trunk and limbs linear RGB [0..1]
+upper_transition_t = 0.44         # normalized height at which grey turns to orange [0..1]
+roughness = 0.88                  # PBR roughness [0.2..1.0]
+displacement_amp = 0.014          # macro vertex displacement depth (m)
 displacement_freq = 10.0          # circumferential furrow frequency
-base_moss = 0.12                  # basal moss blend [0..1]
+base_moss = 0.08                  # basal moss blend [0..1]
+
+[collar]
+top = { fixed = 2.6 }             # height of the sculpted base (m)
+upper = { below = 0.4, above = 7.5, boughs = 18, blend = [1.70, 0.07, 0.20], cell = 0.030 } # second sculpted piece, round the lower limbs (m)
 
 [foliage]
-leaf_shape = "pine_needle_fascicle" # 3D opaque leaf/needle geometry shape
+leaf_shape = "pine_needle_fascicle" # needles in pairs
 deciduous = false                 # true drops foliage in winter variant
 prototype_count = 18              # unique twig/spray prototypes [4..32]
-leaves_per_prototype = 190        # 3D leaves/fascicles per prototype
-leaf_length = 0.115               # individual leaf/blade length (m)
-leaf_width = 0.011                # individual leaf/blade width (m)
-twig_length = 1.18                # prototype twig length (m)
-canopy_density = 2.85             # instance density multiplier [0.10..3.20]
-summer_color = [0.072, 0.142, 0.052] # natural glaucous olive-pine needles (zero teal)
-spring_color = [0.10, 0.18, 0.060] # spring flush linear RGB [0..1]
-autumn_color = [0.068, 0.136, 0.048] # autumn albedo linear RGB [0..1]
+leaves_per_prototype = 1700       # needles per metre of shoot
+leaf_length = 0.050               # needle length (m)
+leaf_width = 0.0013               # individual needle width (m)
+twig_length = 0.42                # prototype twig length (m)
+canopy_density = 1.0              # twigs per area of cushion
+twig_color = [0.200, 0.130, 0.075] # light brown young wood
+summer_color = [0.068, 0.126, 0.070] # blue-green to grey-green
+spring_color = [0.078, 0.142, 0.072] # spring flush linear RGB [0..1]
+autumn_color = [0.070, 0.120, 0.060] # autumn albedo linear RGB [0..1]
 sss_color = [0.16, 0.30, 0.10]    # backlit translucency linear RGB [0..1]
 roughness = 0.48                  # PBR roughness [0.2..1.0]
-cone_chance = 0.28                # subtle woody pine cones on sunlit outer shoots [0..1]
+cone_chance = 0.45                # share of sunlit twigs with cones, times 0.4 [0..1]
+
+# Each seed draws its own plant from these ranges, inside the measured traits.
+[individuals]
+height = [16.5, 26.0]
+crown_radius = [4.4, 5.4]
+trunk_radius = [0.20, 0.34]
+leaf_length = [0.040, 0.062]
+leaf_width = [0.0011, 0.0015]
+cone_length = [0.035, 0.060]
+cone_width = [0.020, 0.029]

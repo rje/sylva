@@ -11,24 +11,64 @@ default_seed = 3099               # deterministic default RNG seed
 height = 4.2                      # target height (m)
 crown_radius = 2.4                # target horizontal crown/footprint radius (m)
 crown_base = 0.65                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.24               # base trunk/stem radius (m)
+trunk_radius = 0.185              # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.10                       # how far the plant swings (m)
+rate = 0.95                       # swings per second
+gust = 0.30                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
 
 [bark]
 style = "fibrous_fern"            # procedural bark micro-texture style
-base_color = [0.20, 0.12, 0.07]   # lower albedo linear RGB [0..1]
-crevice_color = [0.07, 0.04, 0.02] # fissure/crevice linear RGB [0..1]
-upper_color = [0.24, 0.14, 0.08]  # upper albedo linear RGB [0..1]
+base_color = [0.115, 0.065, 0.038]   # lower albedo linear RGB [0..1]
+crevice_color = [0.040, 0.022, 0.012] # fissure/crevice linear RGB [0..1]
+upper_color = [0.210, 0.105, 0.048]  # upper albedo linear RGB [0..1]
 roughness = 0.96                  # PBR roughness [0.2..1.0]
 
 [foliage]
 leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.28                # individual leaf/blade length (m)
-leaf_width = 0.055                # individual leaf/blade width (m)
+leaf_length = 0.045               # individual leaf/blade length (m)
+leaf_width = 0.010                # individual leaf/blade width (m)
 twig_length = 1.0                 # prototype twig length (m)
-summer_color = [0.14, 0.34, 0.06] # summer albedo linear RGB [0..1]
-spring_color = [0.28, 0.52, 0.10] # spring flush linear RGB [0..1]
-autumn_color = [0.14, 0.34, 0.06] # autumn albedo linear RGB [0..1]
-sss_color = [0.44, 0.68, 0.14]    # backlit translucency linear RGB [0..1]
-roughness = 0.36                  # PBR roughness [0.2..1.0]
+summer_color = [0.040, 0.100, 0.026] # summer albedo linear RGB [0..1]
+spring_color = [0.060, 0.140, 0.032] # spring flush linear RGB [0..1]
+autumn_color = [0.040, 0.100, 0.026] # autumn albedo linear RGB [0..1]
+sss_color = [0.38, 0.62, 0.12]    # backlit translucency linear RGB [0..1]
+roughness = 0.40                  # PBR roughness [0.2..1.0]
+
+[fern]
+stand = "crown"                   # fronds spread from the top of a trunk
+fronds = 34
+skirt = 14                        # dead fronds that hang around the trunk
+croziers = 9                      # rolled-up fronds in spring; a few show all year
+rise = 1.00                       # one long even arch
+nod = 0.0
+droop = 1.15
+stalk = 0.09
+stalk_radius = 0.011
+stalk_color = [0.110, 0.080, 0.035]
+rachis_color = [0.200, 0.205, 0.075]
+hair_color = [0.260, 0.110, 0.040]
+pinna = 0.165                     # a long blade that narrows to both ends
+widest = 0.42
+foot = 0.28
+tip = 2.0
+lowest = 0.0
+spacing = 0.20
+lean = 0.22
+pinna_tip = 2.6
+pinnule = [0.11, 0.11]            # lobed pinnules, 4 to 5 cm long
+divided_from = 1.0
+leaflet = [0.006, 0.0044]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.0, 5.4]
+crown_radius = [2.0, 2.8]
+trunk_radius = [0.150, 0.215]
+frond_count = [27, 42]

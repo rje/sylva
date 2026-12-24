@@ -18,6 +18,14 @@ crown_base = 0.0                   # grounded at y=0
 trunk_radius = 0.03                # representative stipe radius in meters
 exposed_roots = 0
 
+[wind]
+sway = 0.0                        # how far the plant swings (m)
+rate = 0.0                        # swings per second
+gust = 0.0                        # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
 [bark]
 style = "smooth_grey"              # stipe micro-texture style
 base_color = [0.62, 0.58, 0.49]    # creamy-white stipe linear RGB [0..1]

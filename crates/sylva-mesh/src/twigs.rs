@@ -8,8 +8,12 @@ use glam::{Mat3, Mat4, Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{LineageRng, MeshData, PrototypeMesh, PrototypeSpec, Season, SpeciesRecipe, TwigKind};
 
+pub mod along;
+
 /// Dorsal direction of every twig: the side turned to the sky.
 const SKY: Vec3 = Vec3::Z;
+
+pub mod conifers;
 
 struct Twig<'a> {
     recipe: &'a SpeciesRecipe,

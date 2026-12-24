@@ -4,19 +4,29 @@ id = "sagebrush"
 display_name = "Desert Sagebrush (Artemisia tridentata)"
 family = "shrub"                  # botanical family taxonomy id
 solver = "shrub"                  # procedural morphological solver
-variant = "bush"                  # solver species sub-variant
+variant = "sagebrush"             # solver species sub-variant
 default_seed = 4099               # deterministic default RNG seed
+accent_color = [0.45, 0.42, 0.18] # flower heads linear RGB [0..1]
 
 [growth]
-height = 1.35                     # target height (m)
-crown_radius = 1.15               # target horizontal crown/footprint radius (m)
-crown_base = 0.12                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.07               # base trunk/stem radius (m)
+height = 1.15                     # target height without flower stalks (m)
+crown_radius = 0.50               # target horizontal crown/footprint radius (m)
+crown_base = 0.10                 # normalized height [0..1] where foliage begins
+trunk_radius = 0.023              # radius of a stem at the ground (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
+gnarl = 1.0                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
 
 [bark]
 style = "weathered_grey"          # procedural bark micro-texture style
-base_color = [0.32, 0.29, 0.25]   # lower albedo linear RGB [0..1]
+base_color = [0.17, 0.14, 0.11]   # old wood linear RGB [0..1]
 crevice_color = [0.14, 0.12, 0.10] # fissure/crevice linear RGB [0..1]
 upper_color = [0.38, 0.35, 0.30]  # upper albedo linear RGB [0..1]
 roughness = 0.94                  # PBR roughness [0.2..1.0]
@@ -24,11 +34,54 @@ roughness = 0.94                  # PBR roughness [0.2..1.0]
 [foliage]
 leaf_shape = "olive_narrow"       # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.09                # individual leaf/blade length (m)
-leaf_width = 0.032                # individual leaf/blade width (m)
-twig_length = 0.45                # prototype twig length (m)
-summer_color = [0.22, 0.27, 0.21] # muted silvery sage-grey linear RGB [0..1]
-spring_color = [0.26, 0.31, 0.24] # spring flush linear RGB [0..1]
-autumn_color = [0.24, 0.26, 0.20] # autumn linear RGB [0..1]
+leaf_length = 0.0185              # individual leaf length (m)
+leaf_width = 0.0058               # individual leaf width (m)
+twig_length = 0.13                # leafy shoot length (m)
+summer_color = [0.27, 0.33, 0.27] # silver-grey felted leaves linear RGB [0..1]
+spring_color = [0.28, 0.35, 0.28] # spring albedo linear RGB [0..1]
+autumn_color = [0.27, 0.32, 0.25] # autumn linear RGB [0..1]
 sss_color = [0.46, 0.52, 0.38]    # backlit translucency linear RGB [0..1]
 roughness = 0.62                  # PBR roughness [0.2..1.0]
+twig_color = [0.30, 0.28, 0.22]   # young shoots linear RGB [0..1]
+leaves_per_prototype = 5          # leaves in a tuft
+
+[shrub]
+stems = 3.0
+base = 0.03
+fork = 0.62
+shreds = 1.0                      # old bark comes off in long strips
+heaps = 18
+apart = 0.90                      # upright clumps with gaps between them
+uneven = 1.0
+tall = 1.8
+spacing = 0.057
+upright = 0.62
+inside = 0.10
+shoot_radius = 0.0019
+side_shoots = 6
+internode = 0.012
+leaves = "tufted"
+fresh_color = [0.40, 0.46, 0.40]
+flush = [0.6, 0.3, 0.1, 0.0]
+
+[shrub.leaf]
+# A narrow wedge that ends in three teeth; the felt hides its veins.
+outline = { rows = [[0.0, 0.0, 0.12], [0.48, 0.78, 0.82], [0.54, 0.97, 0.80], [0.64, 0.83, 0.36], [0.86, 0.96, 0.24], [1.0, 1.0, 0.0]] }
+petiole = 0.001
+fold = [0.05, 0.30]
+sag = [-0.10, 0.15]
+veins = [3.0, 1.0, 0.0]
+
+[shrub.flowers]
+form = "panicle"
+share = 0.30
+seasons = ["none", "bud", "open", "seed"]
+seed_color = [0.26, 0.18, 0.10]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.90, 1.40]
+crown_radius = [0.42, 0.56]
+leaf_length = [0.015, 0.023]
+leaf_width = [0.0048, 0.0070]
+flower_stalk_length = [0.18, 0.30]

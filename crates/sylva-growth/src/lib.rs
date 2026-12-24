@@ -2,6 +2,7 @@ pub mod conifer;
 pub mod decurrent;
 pub mod edits;
 pub mod excurrent;
+mod limbs;
 pub mod palubicki;
 mod parts;
 pub mod pipe_model;
@@ -247,8 +248,23 @@ mod tests {
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },
+            collar: Default::default(),
+            herb: None,
+            crown: Default::default(),
+            cushion: Default::default(),
+            funnel: Default::default(),
+            cane: Default::default(),
+            tussock: Default::default(),
+            fern: None,
+            broadleaf: Default::default(),
+            shrub: None,
+            rosette: None,
+            palm: None,
             conifer: None,
             variant: None,
+            is_static: false,
+            wind: Default::default(),
+            lod: Default::default(),
             accent_color: None,
             accent_scan: None,
             accent_roughness: 0.72,

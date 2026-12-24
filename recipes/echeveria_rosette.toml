@@ -6,30 +6,89 @@ family = "succulent"              # botanical family taxonomy id
 solver = "succulent"              # procedural morphological solver
 variant = "echeveria"             # solver species sub-variant
 default_seed = 8011               # deterministic default RNG seed
-accent_color = [0.72, 0.24, 0.34] # blossom/fruit/cap accent linear RGB [0..1]
+accent_color = [0.72, 0.17, 0.20] # blossom/fruit/cap accent linear RGB [0..1]
 
 [growth]
-height = 0.22                     # target height (m)
-crown_radius = 0.28               # target horizontal crown/footprint radius (m)
+height = 0.062                     # target height (m)
+crown_radius = 0.095               # target horizontal crown/footprint radius (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.04               # base trunk/stem radius (m)
+trunk_radius = 0.012               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.0                        # how far the plant swings (m)
+rate = 0.0                        # swings per second
+gust = 0.0                        # strength of gusts [0..1]
 
 [bark]
 style = "smooth_grey"             # procedural bark micro-texture style
-base_color = [0.22, 0.30, 0.26]   # lower albedo linear RGB [0..1]
-crevice_color = [0.12, 0.18, 0.15] # fissure/crevice linear RGB [0..1]
-upper_color = [0.30, 0.40, 0.35]  # upper albedo linear RGB [0..1]
-roughness = 0.42                  # PBR roughness [0.2..1.0]
+base_color = [0.25, 0.18, 0.12]   # lower albedo linear RGB [0..1]
+crevice_color = [0.14, 0.10, 0.07] # fissure/crevice linear RGB [0..1]
+upper_color = [0.30, 0.23, 0.16]  # upper albedo linear RGB [0..1]
+roughness = 0.80                  # PBR roughness [0.2..1.0]
 
 [foliage]
 leaf_shape = "rhododendron_oblong" # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.14                # individual leaf/blade length (m)
-leaf_width = 0.07                 # individual leaf/blade width (m)
+leaf_length = 0.049                # individual leaf/blade length (m)
+leaf_width = 0.020                 # individual leaf/blade width (m)
 twig_length = 0.3                 # prototype twig length (m)
-summer_color = [0.24, 0.46, 0.40] # summer albedo linear RGB [0..1]
-spring_color = [0.26, 0.48, 0.42] # spring flush linear RGB [0..1]
-autumn_color = [0.30, 0.42, 0.40] # autumn albedo linear RGB [0..1]
+summer_color = [0.36, 0.47, 0.41] # summer albedo linear RGB [0..1]
+spring_color = [0.35, 0.48, 0.41] # spring flush linear RGB [0..1]
+autumn_color = [0.37, 0.45, 0.40] # autumn albedo linear RGB [0..1]
 sss_color = [0.46, 0.66, 0.56]    # backlit translucency linear RGB [0..1]
-roughness = 0.36                  # PBR roughness [0.2..1.0]
+roughness = 0.64                  # PBR roughness [0.2..1.0]
+
+# Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/species.
+[individuals]
+height = [0.056, 0.068]
+leaf_length = [0.045, 0.054]
+leaf_width = [0.0185, 0.020]
+leaf_count = [46, 66]
+offset_count = [1.6, 5.4]
+flower_stalk_length = [0.12, 0.22]
+flowers_per_stalk = [6, 9]
+flower_length = [0.0102, 0.0118]
+
+# Pairs: the youngest leaf, in the middle, and the oldest, at the rim. Angles in degrees.
+[rosette]
+leaves = 56
+matures = 1.4
+rise = [84, 8]
+upright = 0.72
+curl = [62, 30]
+hollow = [110, 50]
+size = [0.40, 1.0, 0.95]          # youngest, full-grown, oldest
+bud_width = 1.3
+outline = [[0.0, 0.44], [0.20, 0.50], [0.45, 0.82], [0.70, 1.0], [0.84, 0.95], [0.92, 0.74], [0.965, 0.42], [0.985, 0.15], [1.0, 0.04]]
+thickness = [[0.0, 0.24], [0.30, 0.27], [0.65, 0.30], [0.90, 0.22], [1.0, 0.05]]
+edge = 0.8
+keel = 0.6
+uneven = 0.5
+bud_color = [0.25, 0.42, 0.31]
+old_color = [0.36, 0.43, 0.38]
+edge_color = [0.55, 0.38, 0.36]
+blush = 0.5
+tip_color = [0.55, 0.10, 0.10]
+tip_from = 0.972
+foot = 0.85
+bloom = 0.9
+dry = 6
+
+[rosette.seedling]
+length = 0.35
+leaves = 0.25
+
+[rosette.offsets]
+count = 3
+size = [0.38, 0.62]
+leaves = 0.8
+
+[rosette.flowers]
+seasons = ["spring"]
+stalks = 3
+length = 0.17
+flowers = 7
+flower_length = 0.011
+stalk_color = [0.52, 0.20, 0.23]
+mouth_color = [0.85, 0.50, 0.10]

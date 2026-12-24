@@ -5,6 +5,7 @@ display_name = "Forest Floor Debris & Fallen Log"
 family = "deadwood"               # botanical family taxonomy id
 solver = "deadwood"               # procedural morphological solver
 variant = "debris"                # solver species sub-variant
+static = true                      # no bones, wind or seasonal tint
 default_seed = 9955               # deterministic default RNG seed
 
 [growth]
@@ -13,6 +14,11 @@ crown_radius = 1.65               # target horizontal crown/footprint radius (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.18               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.0                        # how far the plant swings (m)
+rate = 0.0                        # swings per second
+gust = 0.0                        # strength of gusts [0..1]
 
 [bark]
 style = "weathered_grey"          # procedural bark micro-texture style

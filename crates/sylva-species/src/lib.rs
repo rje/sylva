@@ -121,6 +121,21 @@ mod tests {
     }
 
     #[test]
+    fn collar_tables_survive_an_export() {
+        let mut shaped = Vec::new();
+        for r in load_all_builtin().unwrap() {
+            let back = SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap();
+            assert_eq!(back.collar, r.collar, "{}", r.id);
+            if r.collar != Default::default() {
+                shaped.push(r.id);
+            }
+        }
+        shaped.sort();
+        let trees = ["english_oak", "italian_cypress", "japanese_maple", "olive_tree", "scots_pine", "silver_birch", "weeping_willow"];
+        assert_eq!(shaped, trees);
+    }
+
+    #[test]
     fn english_oak_documented_edits_parse_cleanly() {
         let base = include_str!("../../../recipes/english_oak.toml");
         let snippet = format!(
@@ -148,5 +163,31 @@ strength = 0.6
         );
         let parsed = SpeciesRecipe::from_toml(&snippet).expect("documented [[edits]] must parse cleanly");
         assert_eq!(parsed.edits.len(), 3);
+    }
+
+    /// The recipes took these over from tables in the code; the numbers must be the same to the last bit.
+    #[test]
+    fn export_fields_hold_what_the_code_used_to_say() {
+        for r in load_all_builtin().unwrap() {
+            let id = r.id.as_str();
+            assert_eq!(r.is_static, matches!(id, "weathered_snag" | "fallen_log" | "forest_floor_debris"), "{id}");
+            assert_eq!(r.is_tree(), matches!(r.family.as_str(), "broadleaf" | "conifer"), "{id}");
+            let wind: [f32; 3] = match r.family.as_str() {
+                "broadleaf" | "conifer" => [0.18, 0.45, 0.35],
+                "palm" => [0.28, 0.55, 0.45],
+                "grass" | "herbaceous" => [0.12, 1.35, 0.55],
+                "fern" => [0.10, 0.95, 0.30],
+                "shrub" | "vine" => [0.08, 0.85, 0.28],
+                _ => [0.0; 3],
+            };
+            assert_eq!([r.wind.sway, r.wind.rate, r.wind.gust].map(f32::to_bits), wind.map(f32::to_bits), "{id}");
+            let small = matches!(r.family.as_str(), "fern" | "fungi" | "grass" | "herbaceous" | "shrub" | "vine");
+            for height in [2.4, 2.5, 30.0] {
+                assert_eq!(sylva_core::impostor_recommended(&r, height), height >= 2.5 && !small, "{id} at {height} m");
+            }
+            // An exported recipe says the same.
+            let back = SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap();
+            assert_eq!((back.is_static, back.wind, back.lod), (r.is_static, r.wind, r.lod), "{id}");
+        }
     }
 }

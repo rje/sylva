@@ -36,6 +36,11 @@ fn tex_cache() -> &'static Mutex<HashMap<u64, TextureSet>> {
     CACHE.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
+/// Pairs, lean and strength of the side veins.
+fn leaf_veins(recipe: &SpeciesRecipe) -> [f32; 3] {
+    recipe.shrub.as_ref().map_or(recipe.broadleaf.leaf.veins, |s| s.leaf.veins)
+}
+
 fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64 {
     let mut h = std::collections::hash_map::DefaultHasher::new();
     (recipe.bark.style as u8).hash(&mut h);
@@ -63,6 +68,9 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
     recipe.bark.base_moss.to_bits().hash(&mut h);
     recipe.accent_roughness.to_bits().hash(&mut h);
     recipe.accent_scan.hash(&mut h);
+    for c in leaf_veins(recipe) {
+        c.to_bits().hash(&mut h);
+    }
     h.finish()
 }
 
@@ -374,7 +382,24 @@ fn bake_bark_set(
                     let h_val = 0.56 + (mott - 0.5) * 0.08 + (silk - 0.5) * 0.05 - lent_mark * 0.04 + (micro - 0.5) * 0.03;
                     (h_val, mott, lent_mark * 0.06 + (1.0 - mott) * 0.05, silk * 0.65 + mott * 0.35)
                 }
-                BarkStyle::WeatheredGrey | BarkStyle::FibrousFern | BarkStyle::CypressFibrous => {
+                BarkStyle::CypressFibrous => {
+                    // Long thin strips with pointed ends, each split into threads and parted by narrow dark gaps.
+                    let s = u + (grad_fbm2_tile(u, v, 3, 2, 2, seed + 37) - 0.5) * 0.09 + (grad_fbm2_tile(u, v, 8, 5, 3, seed + 41) - 0.5) * 0.035;
+                    // Neighbouring fibres are shifted along each other, or the strips would end in smooth arcs.
+                    let w = v + (grad_fbm2_tile(u, v, 70, 3, 2, seed + 67) - 0.5) * 0.42;
+                    let (a1, a2, ida) = worley2_ext_tile(s, w, 17, 3, seed + 43);
+                    let (b1, b2, idb) = worley2_ext_tile(s + 0.37, w + 0.21, 46, 7, seed + 47);
+                    let thread = grad_ridged2_tile(s, v, 90, 6, 3, seed + 53);
+                    let hair = grad_fbm2_tile(s, v, 210, 14, 2, seed + 59);
+                    let gap = 1.0 - smoothstep(0.03, 0.24, a2 - a1);
+                    let part = 1.0 - smoothstep(0.02, 0.30, b2 - b1);
+                    let frayed = smoothstep(0.35, 0.65, grad_fbm2_tile(s, v, 14, 6, 2, seed + 61));
+                    let h_val = (0.34 + 0.22 * ida + 0.20 * idb + 0.30 * thread + 0.26 * (hair - 0.5))
+                        * (1.0 - 0.62 * gap)
+                        * (1.0 - 0.40 * part * (0.4 + 0.6 * frayed));
+                    (h_val, ida * 0.45 + idb * 0.55, gap * 0.8 + part * 0.45, thread * 0.55 + hair * 0.45)
+                }
+                BarkStyle::WeatheredGrey | BarkStyle::FibrousFern => {
                     // Straight interwoven shredded vertical bark strips (100% periodic in U and V -> ZERO horizontal v=1 seam!)
                     let wave_v = (v * std::f32::consts::TAU).sin() * 0.008;
                     let u_p = u + drift_u * 1.05 + chip_u + wave_v;
@@ -388,14 +413,18 @@ fn bake_bark_set(
                     (h_val, id_s, 1.0 - strip, fiber)
                 }
                 BarkStyle::PalmRinged => {
-                    // Stepped horizontal leaf-scar rings + coarse woven fibrous matting (100% periodic in V!)
-                    let wobble = (grad_fbm2_tile(u, v, 6, 4, 2, seed + 15) - 0.5) * 0.05;
-                    let ring_p = ((v + wobble) * 18.0).fract();
-                    let ring = smoothstep(0.0, 0.20, ring_p) * (1.0 - smoothstep(0.75, 1.0, ring_p) * 0.65);
-                    let weave1 = grad_ridged2_tile(u + v, v, 28, 14, 3, seed + 39);
-                    let weave2 = grad_ridged2_tile(u - v, v, 28, 14, 3, seed + 67);
-                    let h_val = ring * 0.36 + (weave1 + weave2) * 0.24 + fiber * 0.22 + micro * 0.08;
-                    (h_val, ring, 1.0 - ring * 0.75, fiber)
+                    // Bare palm wood: fine checks and long upright cracks. The rings are in the mesh, since their distance differs.
+                    // The lowest tenth stays free of cracks: leafstalks wear it.
+                    let bend = (grad_fbm2_tile(u, v, 7, 9, 3, seed + 15) - 0.5) * 0.05;
+                    let gap = (grad_fbm2_tile(u + bend, v, 13, 2, 3, seed + 39) - 0.5).abs() * 2.0;
+                    let open = smoothstep(0.40, 0.60, grad_fbm2_tile(u, v, 8, 6, 2, seed + 67));
+                    let clear = smoothstep(0.10, 0.17, v) * (1.0 - smoothstep(0.96, 1.0, v));
+                    let crack = (1.0 - smoothstep(0.008, 0.045, gap)) * open * clear;
+                    let (c1, c2, id) = worley2_ext_tile(u + bend, v, 52, 30, seed + 71);
+                    let check = (1.0 - smoothstep(0.02, 0.14, c2 - c1)) * clear;
+                    let blotch = grad_fbm2_tile(u, v, 5, 4, 3, seed + 73);
+                    let h_val = 0.62 + (fiber - 0.5) * 0.22 + (micro - 0.5) * 0.10 + (sand - 0.5) * 0.08 - check * 0.10 - crack * 0.55;
+                    (h_val, blotch * 0.7 + id * 0.3 * clear, (crack + check * 0.22).min(1.0), fiber)
                 }
                 BarkStyle::SucculentSkin => {
                     // Wrinkles run across the stem; scars are round, sunken and ringed.
@@ -874,6 +903,10 @@ fn bake_leaf_set(
         for x in 0..w {
             let u = x as f32 / (w - 1).max(1) as f32;
             let cx = (u - 0.5) * 2.0;
+            if let Some(form) = &recipe.rosette {
+                [v_row[x], c_row[x], a_row[x]] = crate::rosette::skin(recipe, form, u, v, seed);
+                continue;
+            }
             if is_fleshy {
                 let farina = grad_fbm2_tile(u, v, 10, 10, 2, seed + 29) * 0.06;
                 v_row[x] = 0.0;
@@ -927,7 +960,7 @@ fn bake_leaf_set(
                 continue;
             }
             // Side veins along the leaf: a narrow fern leaflet has many, and they lean less.
-            let (pairs, steep) = if recipe.solver == GrowthSolver::Fern { (17.0, 0.34) } else { (5.2, 1.0) };
+            let [pairs, steep, strength] = if recipe.solver == GrowthSolver::Fern { [17.0, 0.34, 1.0] } else { leaf_veins(recipe) };
             let mid_w = 52.0 + 135.0 * v;
             let warp = (grad_fbm2_tile(u, v, 3, 3, 3, seed) - 0.5) * 0.18;
             // Subtle organic S-curve midrib (never a dead-straight laser line!)
@@ -946,11 +979,12 @@ fn bake_leaf_set(
             let mid_fade = smoothstep(0.008, 0.022, cx_w.abs());
             let sec_c = v * pairs + side_shift - arch * steep + warp_lat * 0.58 + warp2 * 0.28;
             let sec_taper = (1.0 - ax * 0.18).max(0.0) * (v * 3.0).min(1.0);
-            let sec = (-(sec_c - sec_c.round()).abs() * sec_sharp).exp() * sec_taper;
+            let sec = (-(sec_c - sec_c.round()).abs() * sec_sharp).exp() * sec_taper * strength;
             let pillow = (sec_c * std::f32::consts::PI).sin().abs().powf(0.62)
                 * mid_fade
                 * 0.14
-                * (1.0 - ax * 0.28).max(0.0);
+                * (1.0 - ax * 0.28).max(0.0)
+                * strength;
 
             // Omit periodic crossing `fork_c` lines; fine high-frequency capillary web provides organic anastomoses!
             let fork = 0.0f32;
@@ -1053,7 +1087,8 @@ fn bake_leaf_set(
 
             // Rich botanical albedo: chlorophyll mottling (std >= 12), darker margin tint, micro-blemishes, crisp Runions veins
             let edge_d = ((uf - 0.5).abs() * 2.0).max(vf * 0.96);
-            let edge_smooth = smoothstep(0.58, 0.94, edge_d);
+            // The leaves of a rosette bring the colour of their margins with them.
+            let edge_smooth = if recipe.rosette.is_some() { 0.0 } else { smoothstep(0.58, 0.94, edge_d) };
             let speck = if am < 0.20 { (0.20 - am) * 1.6 * (0.40 + 0.60 * edge_smooth) } else { 0.0 };
             let mottle = (am - 0.5) * 0.55;
             let margin_dark = 1.0 - edge_smooth * 0.22;
@@ -1080,6 +1115,8 @@ fn bake_leaf_set(
             let base_thick = (1.0 - smoothstep(0.0, 0.28, vf)) * 0.12;
             let edge_thin = smoothstep(0.45, 0.96, edge_d) * 0.12;
             let trans = (0.82 + (am - 0.5) * 0.12 - vh * 0.14 - base_thick + edge_thin).clamp(0.56, 0.94);
+            // Thick leaves pass light only at their thin margins.
+            let trans = if recipe.rosette.is_some() { 0.08 + 0.40 * smoothstep(0.80, 1.0, (uf - 0.5).abs() * 2.0) } else { trans };
             let tu8 = to_u8(trans);
             s_row[px] = tu8;
             s_row[px + 1] = tu8;

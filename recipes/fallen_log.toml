@@ -5,6 +5,7 @@ display_name = "Mossy Fallen Log (Deadwood)"
 family = "deadwood"                # deadwood | fungi | broadleaf | conifer | ...
 solver = "deadwood"
 variant = "fallen_log"             # horizontal mossy decaying oak nurse log with hollow end
+static = true                      # no bones, wind or seasonal tint
 default_seed = 9927
 age = 1.0                          # maturity multiplier [0.25..1.50]
 season = "summer"                  # spring | summer | autumn | winter
@@ -16,6 +17,11 @@ crown_radius = 2.0                 # half-length of fallen log along X (m)
 crown_base = 0.0                   # grounded at y=0
 trunk_radius = 0.28                # thick buttress end base radius (m)
 exposed_roots = 0                  # custom broken root prongs built by deadwood solver
+
+[wind]
+sway = 0.0                        # how far the plant swings (m)
+rate = 0.0                        # swings per second
+gust = 0.0                        # strength of gusts [0..1]
 
 [bark]
 style = "furrowed_oak"             # bark micro-texture style

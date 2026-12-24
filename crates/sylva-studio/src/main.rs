@@ -518,14 +518,14 @@ impl StudioState {
             0
         };
         let zero_alpha = alpha_masked_tris == 0;
-        let is_tree_fam = matches!(self.recipe.family.as_str(), "broadleaf" | "conifer");
-        let bones_ok = if is_tree_fam {
+        let is_tree = self.recipe.is_tree();
+        let bones_ok = if is_tree {
             self.last_asset.graph.skeleton.len() >= 12
         } else {
             self.last_asset.graph.skeleton.len() >= 4
         };
         let proto_ok = (!self.last_asset.prototypes.is_empty() && !self.last_asset.organs().is_empty())
-            || self.recipe.family == "deadwood";
+            || self.recipe.is_static;
         zero_alpha && bones_ok && proto_ok
     }
 
@@ -1539,7 +1539,7 @@ fn draw_studio_ui(
                 + state.last_asset.prototypes.iter().map(|p| p.wood.vertex_count() + p.foliage.vertex_count() + p.accent.vertex_count()).sum::<usize>();
             let proto_cnt = state.last_asset.prototypes.len();
             let bone_cnt = state.last_asset.graph.skeleton.len();
-            let is_tree_fam = matches!(state.recipe.family.as_str(), "broadleaf" | "conifer");
+            let is_tree = state.recipe.is_tree();
             let alpha_masked_tris = if state.style == StyleProfile::RealtimeCards
                 || (state.target == TargetProfile::Lod
                     && state.last_asset.lods.as_ref().is_some_and(|l| l.uses_alpha_cards))
@@ -1561,8 +1561,8 @@ fn draw_studio_ui(
             };
             let zero_alpha = alpha_masked_tris == 0;
             let inst_cnt = state.last_asset.organs().len();
-            let bones_ok = if is_tree_fam { bone_cnt >= 12 } else { bone_cnt >= 4 };
-            let proto_ok = (proto_cnt > 0 && inst_cnt > 0) || state.recipe.family == "deadwood";
+            let bones_ok = if is_tree { bone_cnt >= 12 } else { bone_cnt >= 4 };
+            let proto_ok = (proto_cnt > 0 && inst_cnt > 0) || state.recipe.is_static;
             let inst_reuse = if proto_cnt > 0 { inst_cnt as f32 / proto_cnt as f32 } else { 0.0 };
             let proto_msg = if inst_cnt == 0 {
                 format!("Prototypes: {proto_cnt} (0 inst)")
@@ -1599,7 +1599,7 @@ fn draw_studio_ui(
                 (None, uniq_eff_msg),
                 (
                     Some(bones_ok),
-                    if is_tree_fam && !bones_ok {
+                    if is_tree && !bones_ok {
                         format!("UsdSkel Bones: {bone_cnt} (expected 12 or more)")
                     } else {
                         format!("UsdSkel Bones: {bone_cnt}")

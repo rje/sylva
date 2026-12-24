@@ -5,7 +5,7 @@ use anyhow::{Context, Result};
 use bytemuck::{Pod, Zeroable};
 use glam::{Mat4, Vec3, Vec4};
 use image::RgbaImage;
-use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
+use sylva_core::{GeneratedAsset, ImageBuf, MeshData, PlantGraph};
 use wgpu::util::DeviceExt;
 
 /// Pictures get a finer shadow map than the studio's live view. In a coarse one the needles of a tall tree do not shade each other.
@@ -860,23 +860,7 @@ impl SylvaRenderer {
         white.set_rgba(0, 0, 255, 255, 255, 255);
         let accent_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&t.accent_albedo, &t.accent_normal, &t.accent_orm, &white]);
 
-        // Honest real-world metric scale:
-        // - `h >= 0.70m`: true 1.0x 1.8m human mannequin placed cleanly inside BOTH TL & TR frames.
-        // - `h < 0.70m`: true 1.0x 0.50m alternating orange/white metric scale rod (never shrink the human!).
-        let r_x = (asset.graph.bounds_max.x - asset.graph.bounds_min.x) * 0.5;
-        let r_z = (asset.graph.bounds_max.z - asset.graph.bounds_min.z) * 0.5;
-        let h = asset.graph.height().max(0.08);
-        let is_wall = (asset.graph.bounds_max.x - asset.graph.bounds_min.x)
-            > (asset.graph.bounds_max.z - asset.graph.bounds_min.z) * 2.0;
-        let use_scale_rod = h < 0.70;
-        let m_pos = if use_scale_rod {
-            Vec3::new(-r_x * 0.45 - 0.14, 0.0, (r_z * 0.65 + 0.10).clamp(0.14, 0.75))
-        } else if is_wall {
-            Vec3::new(-r_x - 0.75, 0.0, 0.55)
-        } else {
-            let r_drip = r_x.max(r_z).max(0.35);
-            Vec3::new(-(r_drip * 0.25).min(1.8), 0.0, (r_drip * 0.96 + 0.55).clamp(0.75, 5.4))
-        };
+        let (m_pos, use_scale_rod, _) = scale_reference(&asset.graph);
         let m_mat = Mat4::from_translation(m_pos);
         let mannequin_inst = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("mannequin_inst"),
@@ -1544,6 +1528,23 @@ fn build_ground_plane(half: f32) -> MeshData {
     indices: vec![0, 2, 1, 0, 3, 2],
     ..Default::default()
     }
+}
+
+/// Where the scale reference stands, whether it is the 0.5 m rod for small plants instead of the 1.8 m person, and whether the plant is
+/// broad: much wider than deep, so that it is seen from +z.
+pub(crate) fn scale_reference(graph: &PlantGraph) -> (Vec3, bool, bool) {
+    let half = (graph.bounds_max - graph.bounds_min) * 0.5;
+    let broad = half.x > half.z * 2.0;
+    let rod = graph.height() < 0.70;
+    let at = if rod {
+        Vec3::new(-half.x * 0.45 - 0.14, 0.0, (half.z * 0.65 + 0.10).clamp(0.14, 0.75))
+    } else if broad {
+        Vec3::new(-half.x - 0.75, 0.0, 0.55)
+    } else {
+        let r_drip = half.x.max(half.z).max(0.35);
+        Vec3::new(-(r_drip * 0.25).min(1.8), 0.0, (r_drip * 0.96 + 0.55).clamp(0.75, 5.4))
+    };
+    (at, rod, broad)
 }
 
 /// 1.80 m high-contrast human silhouette mannequin for unmistakable real-world scale.

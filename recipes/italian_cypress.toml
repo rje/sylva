@@ -1,64 +1,95 @@
 # Italian Cypress (Cupressus sempervirens) — fastigiate columnar conifer recipe
 # All colors are linear RGB [0..1]; lengths/radii are meters; angles are degrees.
+# Sizes and look follow quality/species/italian_cypress.toml.
 id = "italian_cypress"
 display_name = "Italian Cypress (Cupressus sempervirens)"
 family = "conifer"
-solver = "conifer_whorled"
+solver = "excurrent"
 default_seed = 4421
 age = 1.0
 season = "summer"
+variation = 1.0                    # shape only; sizes are drawn from [individuals]
+accent_color = [0.200, 0.160, 0.120] # grey-brown ripe cones
 
 [growth]
-height = 14.5                      # mature target height (m)
-crown_radius = 2.75                # lush Mediterranean Tuscan flame radius (m)
-crown_base = 0.04                  # fraction of trunk below lowest foliage tier [0..1]
-trunk_radius = 0.22                # base trunk radius (m)
+height = 15.0                      # mature target height (m)
+crown_radius = 0.72                # radius of the column at its widest (m)
+crown_base = 0.03                  # fraction of trunk below lowest foliage tier [0..1]
+trunk_radius = 0.19                # base trunk radius (m)
 pipe_exponent = 2.25               # Pipe Model tapering exponent [2.0..2.6]
-root_flare = 0.58                  # grounded rounded buttress flare strength [0..1.2]
+root_flare = 0.45                  # grounded rounded buttress flare strength [0..1.2]
 flare_lobes = 5                    # root buttress lobe count [3..12]
 apical_dominance = 0.94            # strong single central leader [0.1..0.98]
 phototropism = 0.65                # upward light-seeking bend [0..1]
 gravitropism = 0.55                # vertical limb alignment [0..1]
 gnarl = 0.12                       # gentle axial curvature noise [0..1]
-branch_angle_deg = 14.0            # tight ascending fastigiate angle from trunk (deg)
+branch_angle_deg = 18.0            # tight ascending fastigiate angle from trunk (deg)
 branch_angle_var_deg = 4.0         # per-branch angular jitter (deg)
 epochs = 8                         # growth solver iterations
 max_branches = 240                 # upper cap on generated branch segments
 max_order = 3                      # maximum branching order [1..5]
 self_prune_light = 0.16            # light threshold below which inner twigs prune [0..1]
-exposed_roots = 4                  # visible surface buttress roots [0..8]
+exposed_roots = 3                  # visible surface buttress roots [0..8]
 
 [conifer]
-whorl_tiers = 18                   # number of vertical branch whorl tiers
-branches_per_whorl = 5             # base limbs per tier (+/-1 jitter)
-crown_shape = 0.65                 # flame taper exponent (>1 narrow cone, <1 column/dome)
-droop_deg = -68.0                  # negative droop pitches limbs steeply upward (fastigiate column)
-tip_upturn = 0.90                  # upward curl at distal branch tips [0..1]
-bare_lower_fraction = 0.15         # velvety Tuscan flame column reaching close to ground
+whorl_tiers = 44                   # rows of limbs up the trunk
+branches_per_whorl = 5             # limbs per row, spread over its height
+crown_shape = 0.62                 # taper of the top: lower = blunter
+droop_deg = 0.0                    # not used by a columnar crown
+tip_upturn = 0.0                   # not used by a columnar crown
+bare_lower_fraction = 0.02         # foliage reaches almost to the ground
 dead_stub_count = 0                # lower deadwood stub count
 
+[crown]
+habit = "columnar"                 # thin limbs run up beside the trunk, covered in upright tufts
+rise = [62.0, 78.0]                # angle above level of the lowest and highest limbs where they leave the trunk (deg)
+widest = 0.33                      # height of the widest part, as a share of the tree's
+bare_when_young = 0.02             # bare fraction of a young tree's trunk
+
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
+
 [bark]
-style = "cypress_fibrous"          # stringy vertical fibrous cypress bark
-base_color = [0.22, 0.19, 0.16]    # grey-brown outer fiber ridges (linear RGB)
-crevice_color = [0.08, 0.07, 0.06] # deep vertical fissure shadow (linear RGB)
-upper_color = [0.24, 0.20, 0.17]   # upper bole tint (linear RGB)
+style = "cypress_fibrous"          # long thin fibrous strips
+base_color = [0.27, 0.235, 0.20]   # grey-brown outer fiber ridges (linear RGB)
+crevice_color = [0.085, 0.050, 0.032] # red-brown gaps between the strips (linear RGB)
+upper_color = [0.24, 0.195, 0.16]  # upper bole tint (linear RGB)
 roughness = 0.90                   # matte dry bark roughness [0.2..1.0]
-displacement_amp = 0.022           # macro vertex bark relief (m)
+displacement_amp = 0.010           # macro vertex bark relief (m)
 displacement_freq = 12.0           # circumferential furrow frequency
 base_moss = 0.05                   # basal moss blend [0..1]
 
+[collar]
+acute = true                       # slim branch collars at every angle
+boughs = false                     # low boughs stay out of the sculpted base
+top = { radii = 4.2, min = 0.9 }   # tight round the root flare (trunk radii, m)
+whole_trunk = false                # never sculpt the whole trunk in one piece
+
 [foliage]
-leaf_shape = "cypress_scale"       # tightly appressed diamond-scale foliage cords
+leaf_shape = "cypress_scale"       # cords hidden by pressed scales
 deciduous = false                  # evergreen year-round
-prototype_count = 16               # unique spray prototypes [4..32]
-leaves_per_prototype = 48          # dense overlapping cypress scale sprays per prototype
-leaf_length = 0.088                # scale spray length (m)
-leaf_width = 0.016                 # slender cypress scale cord width (m)
-twig_length = 0.88                 # spray shoot length (m)
-canopy_density = 1.65              # dense velvety Tuscan cypress flame coverage [0.10..3.20]
-summer_color = [0.048, 0.095, 0.034] # somber deep olive-green cypress (zero teal)
-spring_color = [0.062, 0.118, 0.042] # slightly brighter spring flush (linear RGB)
-autumn_color = [0.052, 0.105, 0.036] # evergreen autumn (linear RGB)
+prototype_count = 16               # unique twig prototypes [4..32]
+leaves_per_prototype = 100         # forks per metre of shoot
+leaf_length = 0.0035               # length of one scale (m)
+leaf_width = 0.0016                # thickness of a cord with its scales (m)
+twig_length = 0.34                 # length of an upright tuft (m)
+canopy_density = 1.0               # side branches per 0.3 m of limb
+twig_color = [0.170, 0.105, 0.065] # red-brown young wood
+summer_color = [0.042, 0.083, 0.031] # dark dull green
+spring_color = [0.050, 0.098, 0.036] # slightly brighter spring flush (linear RGB)
+autumn_color = [0.043, 0.082, 0.031] # evergreen autumn (linear RGB)
 sss_color = [0.16, 0.30, 0.10]     # backlit translucency (linear RGB)
-roughness = 0.48                   # waxy foliage roughness [0.2..0.9]
-cone_chance = 0.0                  # cone probability on outer shoots [0..1]
+roughness = 0.52                   # waxy foliage roughness [0.2..0.9]
+cone_chance = 0.22                 # share of twigs below the surface with cones, times 0.5 [0..1]
+
+# Each seed draws its own plant from these ranges, inside the measured traits.
+[individuals]
+height = [12.8, 18.0]
+crown_radius = [0.56, 0.80]
+trunk_radius = [0.15, 0.25]
+leaf_length = [0.0030, 0.0040]
+leaf_width = [0.0014, 0.0018]
+cone_length = [0.024, 0.036]
+cone_scales = [8.0, 14.0]

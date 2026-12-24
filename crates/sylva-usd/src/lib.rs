@@ -89,16 +89,12 @@ pub fn export_asset_with_options(
     let recipe_path = out_dir.join("recipe.toml");
     let has_protos = !asset.prototypes.is_empty();
     let has_lods = asset.lods.is_some();
-    let is_static_deadwood = matches!(
-        asset.species_id.as_str(),
-        "weathered_snag" | "fallen_log" | "forest_floor_debris"
-    );
     let has_any_foliage = asset.prototypes.iter().any(|p| !p.foliage.is_empty())
         || asset
             .lods
             .as_ref()
             .is_some_and(|l| l.levels.iter().any(|lvl| lvl.mesh.mat_ids.contains(&1)));
-    let write_skel = !is_static_deadwood && !asset.graph.skeleton.is_empty();
+    let write_skel = !recipe.is_static && !asset.graph.skeleton.is_empty();
     let foliage_tiles_uv = has_any_foliage
         && asset
             .prototypes
@@ -359,17 +355,17 @@ pub fn export_asset_with_options(
                 Ok(())
             }
         });
-        let h_geo = s.spawn(|| write_geo_nanite_layer(asset, opts.target, opts.ue_external_refs, &geo_path));
+        let h_geo = s.spawn(|| write_geo_nanite_layer(asset, recipe.is_static, opts.target, opts.ue_external_refs, &geo_path));
         let h_lod_m = s.spawn(|| {
             if has_lods {
-                write_lod_meshes_layer(asset, accent_base, opts.target, opts.include_impostor, &lod_meshes_path)
+                write_lod_meshes_layer(asset, recipe.is_static, accent_base, opts.target, opts.include_impostor, &lod_meshes_path)
             } else {
                 Ok(())
             }
         });
         let h_lod = s.spawn(|| {
             if has_lods {
-                write_geo_lod_layer(asset, opts.target, opts.include_impostor, &lod_path)
+                write_geo_lod_layer(asset, recipe.is_static, opts.target, opts.include_impostor, &lod_path)
             } else {
                 Ok(())
             }
@@ -585,16 +581,6 @@ fn build_manifest_json(
         ("", 0, 0.0, 0.0)
     };
 
-    let (wind_amp, wind_freq, wind_gust) = match recipe.family.as_str() {
-        "broadleaf" | "conifer" => (0.18f32, 0.45f32, 0.35f32),
-        "palm" => (0.28, 0.55, 0.45),
-        "grass" | "herbaceous" => (0.12, 1.35, 0.55),
-        "fern" => (0.10, 0.95, 0.30),
-        "shrub" | "vine" => (0.08, 0.85, 0.28),
-        "succulent" | "fungi" | "deadwood" => (0.0, 0.0, 0.0),
-        _ => (0.08, 0.70, 0.25),
-    };
-
     let solver_snake = match recipe.solver {
         sylva_core::GrowthSolver::PalubickiSelfOrg => "palubicki_self_org",
         sylva_core::GrowthSolver::ConiferWhorled => "conifer_whorled",
@@ -612,11 +598,7 @@ fn build_manifest_json(
         sylva_core::GrowthSolver::Deadwood => "deadwood",
     };
     let uses_alpha_cards = asset.lods.as_ref().is_some_and(|l| l.uses_alpha_cards);
-    let is_static_deadwood = matches!(
-        asset.species_id.as_str(),
-        "weathered_snag" | "fallen_log" | "forest_floor_debris"
-    );
-    let emitted_bone_count = if is_static_deadwood { 0 } else { asset.graph.skeleton.len() };
+    let emitted_bone_count = if recipe.is_static { 0 } else { asset.graph.skeleton.len() };
     let impostor = sylva_core::impostor(asset, recipe).filter(|_| maps.atlas);
     let mut manifest = serde_json::json!({
         "schema_version": "2.1",
@@ -675,9 +657,9 @@ fn build_manifest_json(
         "impostor_has_orm": maps.orm,
         "impostor_has_sss": maps.sss,
         "wind_sway_recommended": {
-            "amplitude_m": wind_amp,
-            "frequency_hz": wind_freq,
-            "gust_strength": wind_gust,
+            "amplitude_m": recipe.wind.sway,
+            "frequency_hz": recipe.wind.rate,
+            "gust_strength": recipe.wind.gust,
         },
         "wind_sway_basis": "family_table",
         // Seasons whose impostor has colours of its own. The others look like summer.
@@ -2141,7 +2123,7 @@ fn write_prototypes_layer(asset: &GeneratedAsset, accent_base: glam::Vec3, path:
     Ok(())
 }
 
-fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_external_refs: bool, path: &Path) -> Result<()> {
+fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: TargetProfile, ue_external_refs: bool, path: &Path) -> Result<()> {
     let mut data = sdf::Data::new();
     let assembly_name = "Assembly";
     let is_ue57 = target == TargetProfile::Ue57;
@@ -2150,15 +2132,11 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
 
     let root_path = format!("/{assembly_name}");
     let has_protos = !asset.prototypes.is_empty() && !asset.graph.organs.is_empty();
-    let is_static_deadwood = matches!(
-        asset.species_id.as_str(),
-        "weathered_snag" | "fallen_log" | "forest_floor_debris"
-    );
-    let has_skel = !is_static_deadwood && !asset.graph.skeleton.is_empty();
+    let has_skel = !is_static && !asset.graph.skeleton.is_empty();
     // Standard OpenUSD UsdSkel (SkelRoot + Skeleton + SkelBindingAPI) is preserved across BOTH standard & ue5.7!
     // Static non-instanced deadwood/debris export cleanly as Xform + staticMesh.
     create_prim(&mut data, &root_path, Some(if has_skel { "SkelRoot" } else { "Xform" }), Specifier::Def)?;
-    if is_ue57 && has_protos && !is_static_deadwood {
+    if is_ue57 && has_protos && !is_static {
         apply_api_schemas(&mut data, &root_path, &["NaniteAssemblyRootAPI"]);
         let mut rprops = Vec::new();
         let mesh_type = if has_skel { "skeletalMesh" } else { "staticMesh" };
@@ -2248,7 +2226,7 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
         for proto in &asset.prototypes {
             let pp = format!("{protos_path}/{}", proto.name);
             create_prim(&mut data, &pp, None, Specifier::Over)?;
-            if is_ue57 && !is_static_deadwood && ue_external_refs {
+            if is_ue57 && !is_static && ue_external_refs {
                 apply_api_schemas(&mut data, &pp, &["NaniteAssemblyExternalRefAPI"]);
                 let mut eprops = Vec::new();
                 add_attr(
@@ -2461,17 +2439,14 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, target: TargetProfile, ue_exte
 /// zero external `material:binding`/`skel:skeleton` target paths) so `openusd 0.9.0`'s `CrateWriter` stays 100% clean.
 fn write_lod_meshes_layer(
     asset: &GeneratedAsset,
+    is_static: bool,
     accent_base: glam::Vec3,
     _target: TargetProfile,
     include_impostor: bool,
     path: &Path,
 ) -> Result<()> {
     let Some(lods) = &asset.lods else { return Ok(()) };
-    let is_static_deadwood = matches!(
-        asset.species_id.as_str(),
-        "weathered_snag" | "fallen_log" | "forest_floor_debris"
-    );
-    let emit_skel = !is_static_deadwood && !asset.graph.skeleton.is_empty();
+    let emit_skel = !is_static && !asset.graph.skeleton.is_empty();
     let mut data = sdf::Data::new();
     add_stage_meta(&mut data, "LODAssembly", "Sylva binary LOD0-LOD3 fallback meshes + impostor");
     set_prim_children(&mut data, "/", &["LODAssembly"]);
@@ -2518,13 +2493,9 @@ fn write_lod_meshes_layer(
 
 /// Tiny ASCII assembler `layers/geo_lod.usda` referencing binary `./lod_meshes.usdc` + `./mtl.usda`
 /// and authoring per-material `Bark`/`Foliage`/`Impostor` bindings via `over` prims.
-fn write_geo_lod_layer(asset: &GeneratedAsset, _target: TargetProfile, include_impostor: bool, path: &Path) -> Result<()> {
+fn write_geo_lod_layer(asset: &GeneratedAsset, is_static: bool, _target: TargetProfile, include_impostor: bool, path: &Path) -> Result<()> {
     let Some(lods) = &asset.lods else { return Ok(()) };
-    let is_static_deadwood = matches!(
-        asset.species_id.as_str(),
-        "weathered_snag" | "fallen_log" | "forest_floor_debris"
-    );
-    let bind_skel = !is_static_deadwood && !asset.graph.skeleton.is_empty();
+    let bind_skel = !is_static && !asset.graph.skeleton.is_empty();
     let mut data = sdf::Data::new();
     add_stage_meta(&mut data, "LODAssembly", "Sylva LOD0-LOD3 material-bound assembly with nested `lod` VariantSet");
     set_prim_children(&mut data, "/", &["LODAssembly"]);
@@ -2770,16 +2741,12 @@ fn write_root_entry_layer(
         sylva_core::StyleProfile::LowPoly => "low_poly",
         sylva_core::StyleProfile::Voxel => "voxel",
     };
-    let is_static_deadwood = matches!(
-        asset.species_id.as_str(),
-        "weathered_snag" | "fallen_log" | "forest_floor_debris"
-    );
     let doc = format!(
         "Sylva asset '{}' (seed: {}, target: {}, bones: {}, bark: {}px, leaf: {}px, impostor: {}x{}px, effective tris: {}, alpha-masked: {})",
         asset.display_name,
         asset.seed,
         tgt_str,
-        if is_static_deadwood { 0 } else { asset.graph.skeleton.len() },
+        if recipe.is_static { 0 } else { asset.graph.skeleton.len() },
         asset.textures.bark_albedo.width,
         asset.textures.leaf_albedo.width,
         imp_w,
@@ -2794,13 +2761,13 @@ fn write_root_entry_layer(
     create_prim(
         &mut data,
         &rpath,
-        Some(if !is_static_deadwood && !asset.graph.skeleton.is_empty() { "SkelRoot" } else { "Xform" }),
+        Some(if !recipe.is_static && !asset.graph.skeleton.is_empty() { "SkelRoot" } else { "Xform" }),
         Specifier::Def,
     )?;
 
     {
         let spec = data.spec_mut(&sdf::Path::new(&rpath).unwrap()).unwrap();
-        spec.add(FieldKey::Kind, Value::Token(if target == TargetProfile::Ue57 && !asset.prototypes.is_empty() && !is_static_deadwood { "assembly" } else { "component" }.into()));
+        spec.add(FieldKey::Kind, Value::Token(if target == TargetProfile::Ue57 && !asset.prototypes.is_empty() && !recipe.is_static { "assembly" } else { "component" }.into()));
         let mut ainfo = vt::Dictionary::new();
         ainfo.insert("identifier".into(), Value::AssetPath(AssetPath::new(format!("./{}.usda", asset.species_id))));
         ainfo.insert("name".into(), Value::String(root_name.to_string()));
@@ -2848,7 +2815,7 @@ fn write_root_entry_layer(
     add_attr(&mut data, &rpath, "sylva:density", "float", Value::Float(recipe.foliage.canopy_density), true, &mut rprops)?;
     add_attr(&mut data, &rpath, "sylva:style", "string", Value::String(style_str.to_string()), true, &mut rprops)?;
     add_attr(&mut data, &rpath, "sylva:alphaMaskedTriangles", "int", Value::Int(alpha_masked_tris), true, &mut rprops)?;
-    let emitted_bones = if is_static_deadwood { 0 } else { asset.graph.skeleton.len() as i32 };
+    let emitted_bones = if recipe.is_static { 0 } else { asset.graph.skeleton.len() as i32 };
     add_attr(&mut data, &rpath, "sylva:boneCount", "int", Value::Int(emitted_bones), true, &mut rprops)?;
     add_attr(&mut data, &rpath, "sylva:textureResolution", "int", Value::Int(asset.textures.bark_albedo.width as i32), true, &mut rprops)?;
     add_attr(&mut data, &rpath, "sylva:barkTextureResolution", "int", Value::Int(asset.textures.bark_albedo.width as i32), true, &mut rprops)?;
@@ -2956,10 +2923,7 @@ fn write_root_entry_layer(
         };
         let mut v_children: Vec<String> = Vec::new();
         let has_any_foliage = asset.prototypes.iter().any(|p| !p.foliage.is_empty())
-            && !matches!(
-                asset.species_id.as_str(),
-                "weathered_snag" | "fallen_log" | "forest_floor_debris"
-            );
+            && !recipe.is_static;
         if has_any_foliage {
             let looks_ov = format!("{vpath}Looks");
             let fol_ov = format!("{looks_ov}/Foliage");
@@ -3345,8 +3309,23 @@ mod tests {
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },
+            collar: Default::default(),
+            herb: None,
+            crown: Default::default(),
+            cushion: Default::default(),
+            funnel: Default::default(),
+            cane: Default::default(),
+            tussock: Default::default(),
+            fern: None,
+            broadleaf: Default::default(),
+            shrub: None,
+            rosette: None,
+            palm: None,
             conifer: None,
             variant: None,
+            is_static: false,
+            wind: Default::default(),
+            lod: Default::default(),
             accent_color: None,
             accent_scan: None,
             accent_roughness: 0.72,
@@ -3396,7 +3375,7 @@ mod tests {
         let dir = std::env::temp_dir().join("sylva_instancer_schema");
         std::fs::create_dir_all(&dir).unwrap();
         let file = dir.join("geo_nanite.usdc");
-        write_geo_nanite_layer(&dummy_asset(), TargetProfile::Ue57, false, &file).unwrap();
+        write_geo_nanite_layer(&dummy_asset(), false, TargetProfile::Ue57, false, &file).unwrap();
         let stage = openusd::usd::Stage::open(file.to_str().unwrap()).unwrap();
         let root = stage.root_prims().unwrap()[0].as_str().to_string();
         let text = |path: String, field: FieldKey| format!("{:?}", stage.field::<Value>(sdf::Path::new(&path).unwrap(), field).unwrap());
@@ -3493,8 +3472,23 @@ mod tests {
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },
+            collar: Default::default(),
+            herb: None,
+            crown: Default::default(),
+            cushion: Default::default(),
+            funnel: Default::default(),
+            cane: Default::default(),
+            tussock: Default::default(),
+            fern: None,
+            broadleaf: Default::default(),
+            shrub: None,
+            rosette: None,
+            palm: None,
             conifer: None,
             variant: None,
+            is_static: false,
+            wind: Default::default(),
+            lod: Default::default(),
             accent_color: None,
             accent_scan: None,
             accent_roughness: 0.72,

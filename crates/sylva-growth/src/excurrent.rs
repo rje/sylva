@@ -6,12 +6,15 @@
 use crate::parts::{place, radius_along, Placed};
 use glam::{Quat, Vec3};
 use std::f32::consts::TAU;
-use sylva_core::{BranchId, BranchRole, ConiferParams, LineageId, LineageRng, PlantGraph, SpeciesRecipe, TwigKind};
+use sylva_core::{BranchId, BranchRole, ConiferParams, CrownHabit, LineageId, LineageRng, PlantGraph, SpeciesRecipe, TwigKind};
 
 /// How many of the prototypes show each kind of twig, in the order they are stored.
 const MIX: [(TwigKind, f32); 4] = [(TwigKind::Spray, 0.45), (TwigKind::Hanging, 0.30), (TwigKind::Tip, 0.10), (TwigKind::Fruiting, 0.15)];
 
 pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
+    if recipe.crown.habit != CrownHabit::Tiered {
+        return crate::limbs::grow(recipe, seed, age);
+    }
     let mut graph = PlantGraph { species_id: recipe.id.clone(), species_seed: seed, ..Default::default() };
     let root = LineageId::root(seed);
     let mut rng = root.rng(0xE8C0);

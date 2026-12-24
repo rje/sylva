@@ -39,6 +39,11 @@ tip_upturn = 0.72                 # distal tip upward curl [0..1]
 bare_lower_fraction = 0.035       # fraction of bare lower bole [0..1]
 dead_stub_count = 7               # lower deadwood stub count
 
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
+
 [bark]
 scan = "spruce_bark"
 style = "spruce_scaly"            # procedural bark micro-texture style

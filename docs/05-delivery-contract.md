@@ -84,8 +84,8 @@ The manifest does not name the glTF files. Build the names from `species_id`.
 | `--force-impostor`, `--no-impostor` | | Override the automatic choice |
 | `--check` | | Runs `usdchecker` on the result |
 
-Without an override, the impostor is written for plants at least 2.5 m high whose family is not `fern`, `fungi`, `grass`,
-`herbaceous`, `shrub` or `vine`. `fallen_log` gets none.
+Without an override, the recipe decides with `[lod] impostor`: `"always"`, `"never"`, or `"auto"`, the default, which writes one for
+plants at least 2.5 m high. The built-in ferns, fungi, grasses, herbs, shrubs and vines say `"never"`.
 
 ## 3. Conventions
 
@@ -284,7 +284,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 | `deciduous` | boolean | Loses its leaves in winter |
 | `seasons` | string[] | Always all four. Names of the USD variants |
 | `wind_sway_recommended` | object | `amplitude_m`, `frequency_hz`, `gust_strength`: numbers |
-| `wind_sway_basis` | string | **2.1**. `family_table`: one value per family, not computed for this plant |
+| `wind_sway_basis` | string | **2.1**. `family_table`: the numbers in the recipe's `[wind]`, today one set per family, not computed for this plant |
 
 ## 6. USD
 
@@ -707,7 +707,7 @@ whips are left out. The wood's surface lies within about a quarter of its radius
 ### Wind
 
 `windWeight` says how freely a vertex moves, `windPhase` shifts the motion of each part, and the USD files have bones.
-`wind_sway_recommended` is a table by family; none of this has been checked in motion.
+`wind_sway_recommended` comes from the recipe, with the same numbers for a whole family; none of this has been checked in motion.
 
 Being replaced, see [plans/wind.md](plans/wind.md).
 

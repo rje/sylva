@@ -3,33 +3,36 @@
 id = "silver_birch"
 display_name = "Silver Birch (Betula pendula)"
 family = "broadleaf"              # botanical family taxonomy id
-solver = "palubicki_self_org"     # procedural morphological solver
+solver = "decurrent"              # limbs that fork toward the light
 default_seed = 7713               # deterministic default RNG seed
 age = 1.0                         # maturity multiplier [0.25..1.50]
 season = "summer"                 # default preview season
 
 [growth]
-height = 14.2                     # target height (m)
-crown_radius = 3.2                # target horizontal crown/footprint radius (m)
-crown_base = 0.30                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.21               # base trunk/stem radius (m)
+height = 15.5                     # target height (m)
+crown_radius = 3.8                # target horizontal crown/footprint radius (m)
+crown_base = 0.20                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.15               # base trunk/stem radius (m)
 pipe_exponent = 2.18              # Pipe Model taper exponent [2.0..2.6]
 root_flare = 0.72                 # grounded basal buttress flare strength [0..1.2]
 flare_lobes = 5                   # buttress flute lobe count [3..12]
 apical_dominance = 0.76           # leader bias [0.1..0.98]
-phototropism = 0.52               # upward light-seeking bias [0..1]
+phototropism = 0.55               # upward light-seeking bias [0..1]
 gravitropism = 0.26               # +upward / -weeping gravity bias [-0.5..0.8]
-gnarl = 0.28                      # axial curvature noise [0..1]
+gnarl = 0.26                      # axial curvature noise [0..1]
 branch_angle_deg = 38.0           # lateral fork angle (deg)
 branch_angle_var_deg = 12.0       # fork angle jitter (deg)
 epochs = 9                        # growth solver iterations
-max_branches = 340                # branch count budget
+max_branches = 430                # detail of the crown: about three points of light each
 max_order = 4                     # max branching order [1..5]
 self_prune_light = 0.34           # light threshold for inner twig pruning [0..1]
-trunk_lean = [0.06, 0.0, -0.04]   # subtle balanced trunk lean offset
-pendulous_whips = 0.80            # graceful drooping outer birch twigs [0..1]
-whip_length = 2.9                 # average drooping whip length (m)
-exposed_roots = 5                 # low grounded birch surface roots
+trunk_lean = [0.05, 0.0, -0.03]   # subtle balanced trunk lean offset
+exposed_roots = 3                 # low grounded birch surface roots
+
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
 
 [bark]
 style = "birch_lenticel"          # procedural bark micro-texture style
@@ -42,17 +45,94 @@ displacement_amp = 0.008          # macro vertex displacement depth (m)
 displacement_freq = 8.0           # circumferential furrow frequency
 base_moss = 0.10                  # basal moss blend [0..1]
 
+[collar]
+top = { above_bough = 1.25, min = 3.6, max = 5.5, without_bough = 3.6 } # sculpted base reaches past the first fork (m)
+flare = 0.52                      # swelling of the trunk at the ground (share of its radius)
+flare_decay = 7.5                 # how fast the swelling dies away up the trunk
+second_order = true               # branches near the trunk are sculpted into their boughs
+upper = { below = 0.55, above = 4.4, boughs = 12, blend = [2.45, 0.14, 0.30], cell = 0.028 } # second sculpted piece above the base (m)
+
 [foliage]
 leaf_shape = "birch_serrate"      # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant
-prototype_count = 18              # unique twig/spray prototypes [4..32]
-leaves_per_prototype = 40         # 3D leaves/fascicles per prototype
-leaf_length = 0.11                # individual leaf/blade length (m)
-leaf_width = 0.088                # individual leaf/blade width (m)
-twig_length = 1.05                # prototype twig length (m)
-canopy_density = 0.50             # airy mid-crown birch foliage revealing white stems [0.10..3.20]
-summer_color = [0.10, 0.22, 0.055] # summer albedo linear RGB [0..1]
+prototype_count = 22              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 40         # leaves per metre of shoot
+leaf_length = 0.054               # individual leaf/blade length (m)
+leaf_width = 0.043                # individual leaf/blade width (m)
+twig_length = 0.42                # prototype twig length (m)
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.085, 0.185, 0.040] # summer albedo linear RGB [0..1]
 spring_color = [0.19, 0.34, 0.075] # spring flush linear RGB [0..1]
-autumn_color = [0.68, 0.46, 0.06] # autumn albedo linear RGB [0..1]
+autumn_color = [0.60, 0.41, 0.05] # autumn albedo linear RGB [0..1]
 sss_color = [0.30, 0.48, 0.11]    # backlit translucency linear RGB [0..1]
 roughness = 0.40                  # PBR roughness [0.2..1.0]
+twig_color = [0.080, 0.048, 0.038]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0.86                     # one white stem runs nearly to the top
+taper = 0.35
+limbs = [11, 14]
+limb_rise = [1.0, 0.8]            # steep limbs that arch over at their ends
+limb_reach = [0.7, 0.95]
+limb_taper = 0.66
+limb_lift = 0.08
+limb_hold = 0.05
+arch = 0.6
+dome = 0.55
+billows = 30
+billow_size = [0.14, 0.27]
+gaps = 0.25                       # airy, with sky between the sprays
+inner = 0.06
+skirt = [1.25, 0.55]
+tip_radius = 0.004
+
+[broadleaf.twig]
+hanging = 0.72
+whip = 3.4                        # longest hanging twigs: 1.4 m
+clear = [0.9, 2.2]
+whip_shoots = 4
+shoots = 5
+shoot_length = [0.35, 0.8]
+radius = [0.0022, 0.0009]         # fine as string
+wander = 0.10
+leaf_angle = 55.0
+leaf_hang = 0.65
+flat = 0.3
+
+[broadleaf.leaf]
+# Triangular: broad flat foot, widest a quarter of the way up, long drawn-out tip.
+outline = { rows = [[0.0, 0.0, 0.0], [0.04, 0.02, 0.46], [0.12, 0.09, 0.86], [0.24, 0.22, 1.0], [0.40, 0.40, 0.76], [0.58, 0.58, 0.42], [0.78, 0.78, 0.15], [1.0, 1.0, 0.0]] }
+teeth = { count = 8, depth = 0.22, lean = 0.9, double = true }
+petiole = 0.016
+fold = [0.02, 0.14]
+sag = [0.02, 0.14]
+veins = [6.2, 0.8, 1.0]
+
+# Tassels at the shoot tips: firm through winter, long and loose in spring; seed cones in summer.
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.042
+width = 0.0062
+count = [2, 3]
+stalk = 0.002
+spring = [0.42, 0.32, 0.09]
+winter = [0.16, 0.10, 0.06]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.026
+width = 0.0085
+count = [1, 1]
+stalk = 0.012
+summer = [0.20, 0.26, 0.08]
+autumn = [0.24, 0.15, 0.07]
+
+# Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
+[individuals]
+height = [12.5, 18.5]
+crown_radius = [3.0, 4.6]
+trunk_radius = [0.115, 0.185]
+leaf_length = [0.042, 0.066]
+leaf_width = [0.033, 0.052]
+petiole_length = [0.012, 0.021]

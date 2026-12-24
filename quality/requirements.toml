@@ -236,7 +236,7 @@ status = "open"
 id = "I2"
 what = "KTX2 and PNG, sizes by plant size, shared atlases"
 proof = "export tests"
-gates = [13, 21]
+gates = [13]
 status = "open"
 
 [[requirement]]
