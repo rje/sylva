@@ -368,8 +368,10 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             if let Some(ref sdf) = sdf_union {
                 if is_trunk {
                     let cut_y = (sdf.trunk_cut_y - 0.08).max(raw_pts[0].y);
-                    // Above its highest point, not its end: at the top a trunk can bend over and carry on downwards as a limb.
-                    let top_y = raw_pts.iter().fold(f32::MIN, |top, p| top.max(p.y)) + 1.0;
+                    // At the top a trunk can bend over and carry on downwards as a limb. `seamless` recipes keep all of it; the
+                    // others lose what lies more than a metre above its end, as they always have.
+                    let end = raw_pts.last().copied().unwrap().y;
+                    let top_y = if recipe.collar.seamless > 0.0 { raw_pts.iter().fold(end, |top, p| top.max(p.y)) } else { end } + 1.0;
                     if let Some((fy0, fy1)) = sdf.fork_y_range {
                         let (p_lo, r_lo) = slice_y(raw_pts, raw_rads, cut_y, fy0 + 0.08);
                         if p_lo.len() >= 2 {
