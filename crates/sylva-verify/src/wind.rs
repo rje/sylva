@@ -9,7 +9,7 @@ use serde::Deserialize;
 use std::collections::BTreeMap;
 use std::f32::consts::TAU;
 use std::time::Instant;
-use sylva_core::wind::{Address, Placed, Point, Pose, STEM, TRUNK, Wind, WindTable, limb_share, move_far, move_point};
+use sylva_core::wind::{Address, Placed, Point, Pose, STEM, TRUNK, Wind, WindTable, move_far, move_point};
 use sylva_core::{BranchId, BranchRole, GeneratedAsset, LOD_SCREEN_SIZES, LodSet, MeshData, PlantGraph, PrototypeMesh, SpeciesRecipe};
 use sylva_mesh::MeshOptions;
 
@@ -312,10 +312,19 @@ impl Drawn {
             if b.severed[i] {
                 return None;
             }
-            let on = |t: f32| all.tree.nearest_of(&all.tris, b.sample(id, t).0, |k| d.mat(k) == 0).map(|n| piece[n.0]);
-            let near: Vec<u32> = [0.3, 0.45, 0.6, 0.75, 0.9].into_iter().filter_map(on).collect();
-            let votes = |g: u32| near.iter().filter(|n| **n == g).count();
-            let own = near.iter().copied().max_by_key(|g| votes(*g)).filter(|g| votes(*g) >= 3)?;
+            // The piece that is this branch's bark, if this mesh draws it.
+            let bark = |id: BranchId| {
+                let on = |t: f32| {
+                    let (p, _, r) = b.sample(id, t);
+                    all.tree.nearest_of(&all.tris, p, |k| d.mat(k) == 0).filter(|n| n.2 <= 1.5 * r + 0.005).map(|n| piece[n.0])
+                };
+                let near: Vec<u32> = [0.3, 0.45, 0.6, 0.75, 0.9].into_iter().filter_map(on).collect();
+                let votes = |g: u32| near.iter().filter(|n| **n == g).count();
+                near.iter().copied().max_by_key(|g| votes(*g)).filter(|g| votes(*g) >= 3)
+            };
+            let own = bark(id)?;
+            // Another limb may cross right at the foot, so not simply the nearest one.
+            let host = bark(parent).filter(|h| *h != own)?;
             let (foot, axis, thick) = b.sample(parent, b.parent_t[i]);
             let out = |t: f32| (b.sample(id, t).0 - foot).reject_from_normalized(axis).length() >= thick;
             let past = (0..=40).map(|k| k as f32 / 40.0).find(|t| out(*t))?;
@@ -329,7 +338,7 @@ impl Drawn {
             let one = |k: u32| {
                 let at = at + Quat::from_axis_angle(dir, k as f32 * TAU / 4.0) * side;
                 let (part, _) = all.near(d, at, |i| d.mat(i) == 0 && piece[i] == own)?;
-                let (on, _) = all.near(d, at, |i| d.mat(i) == 0 && piece[i] != own).filter(|n| n.1 <= r + TOUCH)?;
+                let (on, _) = all.near(d, at, |i| d.mat(i) == 0 && piece[i] == host).filter(|n| n.1 <= r + TOUCH)?;
                 Some(Joint { kind: "branch", at, part, on })
             };
             Some((0..4).filter_map(one).collect())
@@ -619,7 +628,7 @@ impl Plant {
             d.finish()
         };
         let levels: Vec<Drawn> = m.lods.map_or(&[][..], |l| &l.levels[..]).par_iter().enumerate().map(build).collect();
-        let strips = m.lods.map_or(Vec::new(), |l| strips(&l.impostor_mesh, m.graph.bounds_min.y, table.height, given.is_some()));
+        let strips = m.lods.map_or(Vec::new(), |l| strips(&l.impostor_mesh, table.height, given.is_some()));
         let mut plant = Self {
             block: table.block(),
             whole: assemble(m, &table, given),
@@ -636,8 +645,8 @@ impl Plant {
     /// Finds for places all over each level the nearest one of the same material on the finer level.
     fn pair(&mut self) {
         let high = self.table.height;
-        let pairs = |w: &[Drawn]| {
-            let (fine, coarse) = (&w[0], &w[1]);
+        let pairs = |(k, w): (usize, &[Drawn])| {
+            let (fine, coarse, size) = (&w[0], &w[1], LOD_SCREEN_SIZES[k + 1]);
             let all = Surface::of(fine);
             let one = |i: usize| {
                 let of = INSIDE.map(|s| (coarse.tris[i], s));
@@ -646,7 +655,8 @@ impl Plant {
                     // In a tuft the nearest surface may be another frond, which sways its own way. A coarse triangle on the wrong
                     // row finds nothing near on that row, and is then compared with whatever is there.
                     let row = |d: &Drawn, k: usize| match d.by[d.tris[k][0] as usize] {
-                        Carrier::By(a) => a.row,
+                        // The row that moves it at this size.
+                        Carrier::By(a) => self.table.holder(a.row, a.g, size).0,
                         _ => 0,
                     };
                     let alike = |k: usize| fine.mat(k) == coarse.mat(i);
@@ -658,7 +668,7 @@ impl Plant {
             };
             (0..coarse.tris.len()).into_par_iter().flat_map_iter(one).collect::<Vec<_>>()
         };
-        self.pairs = self.levels.windows(2).map(pairs).collect();
+        self.pairs = self.levels.windows(2).enumerate().map(pairs).collect();
     }
 
     /// The plant at one moment, drawn at `size`, its height as a share of the screen's.
@@ -671,14 +681,7 @@ impl Plant {
             }
             When::Limit(way) => {
                 let (time, dir) = (way as f32, dir(way as f32 * TAU / WAYS as f32));
-                let mut p = Pose::at_limit(&self.block, Wind { dir, speed: SPEEDS[2], time, size, seed: way, ..Default::default() });
-                // `at_limit` leaves out that limbs come to rest as the plant gets small.
-                for (r, tip) in p.tips.iter_mut().enumerate() {
-                    if self.block[5 + 4 * r].w != TRUNK as f32 {
-                        *tip *= limb_share(size);
-                    }
-                }
-                p
+                Pose::at_limit(&self.block, Wind { dir, speed: SPEEDS[2], time, size, seed: way, ..Default::default() })
             }
         }
     }
@@ -816,10 +819,10 @@ fn assemble(m: Meshes, table: &WindTable, given: Option<&Addresses>) -> Drawn {
 }
 
 /// The heights at which the upright cards of an impostor have vertices.
-fn strips(m: &MeshData, bottom: f32, height: f32, addressed: bool) -> Vec<(f32, Carrier)> {
+fn strips(m: &MeshData, height: f32, addressed: bool) -> Vec<(f32, Carrier)> {
     let by = |i: usize| {
         if addressed {
-            Carrier::Far((m.positions[i].y - bottom) / height)
+            Carrier::Far(m.positions[i].y / height)
         } else {
             Carrier::Weight { weight: m.wind_weights[i], leaf: true }
         }
@@ -1095,7 +1098,7 @@ mod tests {
         lods.impostor_mesh = far.0;
         let skeleton = bark(&g, &table, 8, 49);
         given.skeleton = skeleton.1;
-        let prototypes = vec![PrototypeMesh { name: "twig".into(), wood: wood.0, foliage: leaves.0, accent: MeshData::default() }];
+        let prototypes = vec![PrototypeMesh { name: "twig".into(), wood: wood.0, foliage: leaves.0, accent: MeshData::default(), stem: None }];
         Small { graph: g, skeleton: skeleton.0, prototypes, lods, table, given }
     }
 
