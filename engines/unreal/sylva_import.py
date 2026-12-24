@@ -694,12 +694,16 @@ def _thin_parts(manifest):
     return unreal.NaniteShapePreservation.VOXELIZE if foliage and not _moves(manifest) else unreal.NaniteShapePreservation.PRESERVE_AREA
 
 
+def _ends(capsule):
+    return (unreal.Vector(p[0], p[2], p[1]) * 100 for p in (capsule["a"], capsule["b"]))
+
+
 def _collide(mesh, capsules):
     """Replaces what players bump into by the manifest's capsules."""
     body = mesh.get_editor_property("body_setup")
     shapes = []
     for c in capsules:
-        a, b = (unreal.Vector(p[0], p[2], p[1]) * 100 for p in (c["a"], c["b"]))
+        a, b = _ends(c)
         shape = unreal.KSphylElem()
         shape.set_editor_property("center", (a + b) * 0.5)
         shape.set_editor_property("rotation", unreal.MathLibrary.make_rot_from_z(b - a))
@@ -753,9 +757,11 @@ def load(folder, thin_parts=None):
     for mesh in set(found.values()):
         _dress(mesh, made, how, _moves(manifest))
     trunk = next((m for p, m in found.items() if p.endswith("/TrunkAndBoughs")), None)
+    if not trunk and not placed and len(found) == 1:
+        trunk = next(iter(found.values()))  # Unreal gives a plant of one mesh the name of the whole.
     if manifest["cost_nanite"]["trunk_triangles"] and not trunk:
         raise RuntimeError(f"The trunk did not arrive, only {sorted(found)}")
-    if manifest["collision"]:
+    if manifest["collision"] and trunk:
         _collide(trunk, manifest["collision"])
     switch = switch_distance(manifest) if "Impostor" in made else 0.0
 
@@ -771,6 +777,14 @@ def load(folder, thin_parts=None):
             comp.set_custom_data_value(i // PART_DATA, i % PART_DATA, value)
         return comp
 
+    # A plant of placed parts alone has no trunk to carry its capsules.
+    for i, c in enumerate(manifest["collision"] if not trunk else ()):
+        a, b = _ends(c)
+        solid = add(unreal.CapsuleComponent, f"Collision_{i}")
+        for key, value in (("capsule_radius", c["radius"] * 100), ("capsule_half_height", (b - a).length() / 2 + c["radius"] * 100),
+                           ("relative_location", (a + b) * 0.5), ("relative_rotation", unreal.MathLibrary.make_rot_from_z(b - a))):
+            solid.set_editor_property(key, value)
+        solid.set_collision_profile_name("BlockAll")
     for prim, mesh in sorted(found.items()):
         owner = next((t for t in placed if prim == t or prim.startswith(t + "/")), None)
         if mesh is trunk:

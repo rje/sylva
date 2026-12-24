@@ -136,17 +136,18 @@ def add(sylva, wanted, textures, minutes):
         shutil.rmtree(CACHE)
     CACHE.mkdir(parents=True, exist_ok=True)
     while left and time.time() < end and enough():
-        some_plants(sylva, left[:AT_ONCE], textures)
-        left = left[AT_ONCE:]
+        left = left[some_plants(sylva, left[:AT_ONCE], textures, end):]
     print(f"PACK {len(left)} not tried; Unreal's cache {megabytes(CACHE)} MB, free disk {check.free_gb():.1f} GB", flush=True)
 
 
-def some_plants(sylva, wanted, textures):
-    todo = []
+def some_plants(sylva, wanted, textures, end):
+    """Exports plants until `end`, then imports them. Returns how many were tried."""
+    todo, tried = [], 0
     for species in wanted:
         name = os.path.basename(species).removesuffix(".toml")
-        if not enough():
+        if time.time() > end or not enough():
             break
+        tried += 1
         folder, about = export(sylva, name, species, textures)
         if folder:
             todo.append((name, folder, about))
@@ -185,6 +186,7 @@ def some_plants(sylva, wanted, textures):
             shutil.rmtree(PROJECT / "Content/Sylva" / about["home"], ignore_errors=True)
             shutil.rmtree(folder)
             note(name, about | {"state": "fails", "why": why}, sylva)
+    return tried
 
 
 def build_map():
