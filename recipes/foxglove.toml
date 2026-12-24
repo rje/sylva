@@ -128,9 +128,9 @@ color = [0.17, 0.24, 0.09]
 grid = [5, 3]
 [[forb.bloom.bell.florets]]          # the dark spots on its lower side
 count = 26.0
-core = [0.0100, 0.0]
+core = [0.0111, 0.0]
 height = 0.030
-from = 70.0
+from = 80.0
 to = 90.0
 fan = 0.0
 length = [0.020, 0.008]
