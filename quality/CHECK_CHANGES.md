@@ -165,3 +165,8 @@ the ratios for sun, sky and surface colour separately, to tell a light error fro
   and leaf light textures. Other notes are printed and do not fail. The engine parts are missing, so the gate never says PASS: NOT DUE until M3, MISSING from then on.
 - **Gate 3, stricter:** builds with `--gltf`. No glTF file had been compared between processes before. Same processes and threads.
 - **Gate 1, stricter:** 15 faults planted in glTF exports of fern, saguaro and fly agaric. Without node or the validator's archive the gate says MISSING.
+
+## Gates 8 and 21 dropped, gate 13 without MAGE and Bevy (the user's decision, 23 December 2026)
+- The user: "I didn't ask for mage or bevy tests, you keep adding gates I didn't ask for. The artist test also seems to be diminishing returns".
+- Gate 8, the comparison with artists' models, was failing when it was dropped: 120 of 120 picked out under its own question.
+- Gate 21 was only a MAGE scene and a Bevy scene. Gate 13 keeps the glTF validator and Blender.
