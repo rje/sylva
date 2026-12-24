@@ -123,8 +123,10 @@ fn perturb_normal(n: vec3<f32>, wp: vec3<f32>, uv: vec2<f32>, map_n: vec3<f32>, 
     let duv2 = dpdy(uv);
     let dp2perp = cross(dp2, n);
     let dp1perp = cross(n, dp1);
-    let t = dp2perp * duv1.x + dp1perp * duv2.x;
-    let b = dp2perp * duv1.y + dp1perp * duv2.y;
+    // Which way u and v grow. Rows of pixels run down the screen, so on a surface that faces us both sums alone point backwards.
+    let side = select(-1.0, 1.0, dot(dp1, dp2perp) >= 0.0);
+    let t = (dp2perp * duv1.x + dp1perp * duv2.x) * side;
+    let b = (dp2perp * duv1.y + dp1perp * duv2.y) * side;
     let max_len = max(dot(t, t), dot(b, b));
     // Only where there are no coordinates at all: seen from afar these are tiny but still say which way the texture runs.
     if max_len < 1e-24 {

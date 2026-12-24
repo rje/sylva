@@ -1,0 +1,8 @@
+{
+    "name": "Sylva.Editor",
+    "rootNamespace": "Sylva",
+    "references": ["Sylva.Runtime"],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["Newtonsoft.Json.dll"]
+}

@@ -1715,6 +1715,53 @@ fn build_scale_rod_50cm() -> MeshData {
 mod tests {
     use super::*;
 
+    /// A plate whose map leans one way must catch the light like a plate that really leans that way, seen from either side.
+    #[test]
+    fn bumps_lean_the_way_their_map_says() {
+        let renderer = SylvaRenderer::new_headless().unwrap();
+        let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../recipes/amanita_mushroom.toml")).unwrap();
+        let season = sylva_core::Season::Summer;
+        let mut opts = sylva_mesh::MeshOptions::hero_with_tex(64);
+        (opts.lods, opts.draft) = (false, true);
+        let mut asset = sylva_mesh::mesh_plant(sylva_growth::grow_plant(&recipe, 1, recipe.age, season), &recipe, season, opts, 0.0);
+        asset.graph.organs = Default::default();
+        asset.prototypes.clear();
+        let mut light = |lean: Vec3, by_map: bool| {
+            let turn = if by_map { glam::Quat::IDENTITY } else { glam::Quat::from_rotation_arc(Vec3::Z, lean) };
+            let corners = [(-1.0, -1.0), (1.0, -1.0), (1.0, 1.0), (-1.0, 1.0)].map(|(x, y)| Vec3::new(x, y, 0.0));
+            asset.skeleton_mesh = MeshData {
+                positions: corners.map(|c| turn * c + Vec3::Y * 3.0).to_vec(),
+                normals: vec![turn * Vec3::Z; 4],
+                uvs: corners.map(|c| c.truncate() * 0.5 + 0.5).to_vec(),
+                colors: vec![asset.bark_tint; 4],
+                wind_weights: vec![0.0; 4],
+                mat_ids: vec![0; 4],
+                indices: vec![0, 1, 2, 0, 2, 3],
+                ..Default::default()
+            };
+            let n = ((if by_map { lean } else { Vec3::Z }) * 0.5 + 0.5) * 255.0;
+            for (img, c) in [
+                (&mut asset.textures.bark_albedo, [128, 128, 128]),
+                (&mut asset.textures.bark_normal, n.to_array().map(|v| v.round() as u8)),
+                (&mut asset.textures.bark_orm, [255, 230, 0]),
+            ] {
+                img.data.as_chunks_mut::<4>().0.fill([c[0], c[1], c[2], 255]);
+            }
+            let gpu = renderer.upload_asset(&asset);
+            let set = RenderSceneSettings { isolate: true, show_ground: false, show_mannequin: false, ..Default::default() };
+            [4.0, -4.0].map(|z| {
+                let cam = Camera { eye: Vec3::new(0.0, 3.0, z), target: Vec3::Y * 3.0, fov_y_deg: 20.0 };
+                f32::from(renderer.render_to_image(&gpu, &cam, 64, 64, &set).unwrap().get_pixel(32, 32)[1])
+            })
+        };
+        for lean in [Vec3::X, Vec3::NEG_X, Vec3::Y, Vec3::NEG_Y] {
+            let lean = (Vec3::Z + lean * 0.5).normalize();
+            let (map, real, other) = (light(lean, true), light(lean, false), light(lean * Vec3::new(-1.0, -1.0, 1.0), false));
+            println!("{lean}: by its map {map:?}, really leaning {real:?}, the other way {other:?}");
+            assert!((map[0] - real[0]).abs() < 0.25 * (other[0] - real[0]).abs(), "{lean}: {map:?} {real:?} {other:?}");
+        }
+    }
+
     #[test]
     fn half_floats_decode() {
         for (bits, v) in [(0x0000, 0.0), (0x3C00, 1.0), (0xC000, -2.0), (0x3555, 0.333_251_95), (0x7BFF, 65504.0), (0x0001, 5.960_464_5e-8)] {
