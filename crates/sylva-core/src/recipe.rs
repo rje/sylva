@@ -150,6 +150,24 @@ pub struct SpeciesRecipe {
     /// Where roots and boughs grow out of the trunk of a tree.
     #[serde(default, skip_serializing_if = "CollarParams::is_default")]
     pub collar: CollarParams,
+    /// Shape of an `excurrent` tree's crown.
+    #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
+    pub crown: crate::CrownParams,
+    /// Domes of moss shoots.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub cushion: crate::CushionParams,
+    /// Funnel-shaped mushrooms.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub funnel: crate::FunnelParams,
+    /// A stand of jointed culms.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub cane: crate::CaneForm,
+    /// A fountain of long blades with plumes.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub tussock: crate::TussockForm,
+    /// Fronds divided two or three times, and how they stand.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fern: Option<crate::FernForm>,
     /// How a broadleaf tree differs from an oak.
     #[serde(default, skip_serializing_if = "is_default")]
     pub broadleaf: crate::BroadleafForm,

@@ -2,6 +2,7 @@ pub mod conifer;
 pub mod decurrent;
 pub mod edits;
 pub mod excurrent;
+mod limbs;
 pub mod palubicki;
 mod parts;
 pub mod pipe_model;
@@ -248,6 +249,12 @@ mod tests {
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },
             collar: Default::default(),
+            crown: Default::default(),
+            cushion: Default::default(),
+            funnel: Default::default(),
+            cane: Default::default(),
+            tussock: Default::default(),
+            fern: None,
             broadleaf: Default::default(),
             rosette: None,
             palm: None,

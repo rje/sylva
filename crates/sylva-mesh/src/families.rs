@@ -27,6 +27,11 @@ pub fn build_specialized(
     draft: bool,
 ) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     match (recipe.solver, recipe.variant.as_deref()) {
+        (GrowthSolver::Fern, _) if recipe.fern.is_some() => return crate::fronds::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Fungi, Some("cushion")) => return crate::cushion::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Fungi, Some("funnel")) => return crate::funnel::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Grass, Some("cane")) => return crate::cane::build(recipe, seed, age, season, draft),
+        (GrowthSolver::Grass, Some("tussock")) => return crate::tussock::build(recipe, seed, age, season, draft),
         _ if recipe.rosette.is_some() => return crate::rosette::build(recipe, seed, age, season, draft),
         (GrowthSolver::Palm, _) => return crate::palm::build(recipe, seed, age, season, draft),
         (GrowthSolver::Fern, Some("rosette")) => return crate::fern::build(recipe, seed, age, season, draft),

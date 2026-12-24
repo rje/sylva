@@ -354,7 +354,8 @@ impl Tree<'_> {
             // Never in rings: each limb a golden angle on from the last.
             turn += GOLDEN;
             let at = (self.base + (0.965 - self.base) * (i as f32 + r.next_f32()) / (tiers * around) as f32).min(0.97);
-            self.upright(graph, lin, &mut r, at, turn + r.range(-0.3, 0.3));
+            let turn = turn + r.range(-0.3, 0.3);
+            self.upright(graph, lin, &mut r, at, turn);
         }
         let proto = self.kinds.of(TwigKind::Spray).pick(1.0, rng);
         let turn = Quat::from_rotation_y(rng.range(0.0, TAU));
