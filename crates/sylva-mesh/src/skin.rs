@@ -284,6 +284,9 @@ fn unwrap<'a>(m: &MeshData, charts: impl Iterator<Item = &'a Chart>, size: usize
                 out.colors.push(tint);
                 out.wind_weights.push(m.wind_weights.get(i).copied().unwrap_or(0.0));
                 out.mat_ids.push(1);
+                if m.wind.len() == n {
+                    out.wind.push(m.wind[i]);
+                }
                 if m.bone_ids.len() == n {
                     out.bone_ids.push(m.bone_ids[i]);
                 }

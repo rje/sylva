@@ -92,7 +92,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
 
     // The stem is as tall as it takes for the topmost leaf tips to reach the plant's height.
     let height = recipe.growth.height * grown;
-    let stem = (height - reach_up(&form, sizes.length)).clamp(0.12 * height, 0.45 * height);
+    let stem = stem_for(&form, sizes.length, height).clamp(0.12 * height, 0.65 * height);
     let radius = recipe.growth.trunk_radius * grown;
     let count = recipe.own("leaf_count", form.leaves) * mix(young.leaves, 1.0, age);
     let kit = Kit { form, leaves, dry, length: sizes.length, width: sizes.width, stem, radius };
@@ -177,8 +177,13 @@ fn share_of_length(form: &RosetteParams, x: f32) -> f32 {
     mix(form.size[0], form.size[1], ripeness(form, x)) * mix(1.0, form.size[2] / form.size[1], smooth((x - 0.5) / 0.5))
 }
 
-/// How far the highest leaf tip stands above the stem.
-fn reach_up(form: &RosetteParams, length: f32) -> f32 {
+/// Where on the stem, from 0 at the ground to 1 at the top, the leaf at `x` sits.
+fn seat(x: f32) -> f32 {
+    0.02 + 0.90 * (1.0 - x).powf(0.8)
+}
+
+/// The stem on which the highest leaf tip stands at `height`.
+fn stem_for(form: &RosetteParams, length: f32, height: f32) -> f32 {
     let top = |x: f32| {
         let (mut y, mut top) = (0.0f32, 0.0f32);
         for k in 0..8 {
@@ -187,7 +192,7 @@ fn reach_up(form: &RosetteParams, length: f32) -> f32 {
         }
         top * share_of_length(form, x) * length
     };
-    (0..20).map(|i| top(i as f32 / 19.0)).fold(0.0, f32::max)
+    (0..20).map(|i| i as f32 / 19.0).map(|x| (height - top(x)) / seat(x)).fold(f32::MAX, f32::min)
 }
 
 /// Radius of the stem at `h` of its height.
@@ -214,7 +219,7 @@ fn rosette(plant: &mut Plant, kit: &Kit, centre: Vec3, scale: f32, count: f32, b
         let x = if old { 1.0 } else { 1.0 - (i - dry) as f32 / (count - 1) as f32 };
         let shrunk = if old { rng.range(0.7, 0.95) } else { 1.0 };
         let size = share_of_length(form, x) * scale * (1.0 + form.uneven * rng.range(-0.09, 0.05)) * shrunk;
-        let h = 0.02 + 0.90 * (1.0 - x).powf(0.8);
+        let h = seat(x);
         let az = first + i as f32 * GOLDEN + rng.signed() * 0.10 * form.uneven;
         let away = radius * stem_radius(h) * 0.65;
         let foot = Vec3::new(az.sin() * away, h * stem, az.cos() * away);

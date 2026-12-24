@@ -488,6 +488,9 @@ impl<'a> Work<'a> {
                     out.uvs.push(m.uvs[i]);
                     out.colors.push(m.colors[i]);
                     out.wind_weights.push(m.wind_weights[i]);
+                    if m.wind.len() == n {
+                        out.wind.push(m.wind[i]);
+                    }
                     out.mat_ids.push(m.mat_ids[i]);
                     if m.bone_ids.len() == n {
                         out.bone_ids.push(m.bone_ids[i]);
@@ -550,6 +553,9 @@ fn settle_normals(m: &mut MeshData, points: &[u32]) {
             m.uvs.push(m.uvs[v]);
             m.colors.push(m.colors[v]);
             m.wind_weights.push(m.wind_weights[v]);
+            if !m.wind.is_empty() {
+                m.wind.push(m.wind[v]);
+            }
             m.mat_ids.push(m.mat_ids[v]);
             if !m.bone_ids.is_empty() {
                 m.bone_ids.push(m.bone_ids[v]);
@@ -580,6 +586,7 @@ fn drop_unused(m: &mut MeshData) {
     keep(&mut m.uvs, &used);
     keep(&mut m.colors, &used);
     keep(&mut m.wind_weights, &used);
+    keep(&mut m.wind, &used);
     keep(&mut m.mat_ids, &used);
     keep(&mut m.bone_ids, &used);
     keep(&mut m.bone_ids2, &used);

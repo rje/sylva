@@ -4,6 +4,7 @@ use crate::families::add_tube;
 use crate::parts::{Plant, Row, along, arch, is_growing, lamina, withered};
 use glam::{Quat, Vec3};
 use std::f32::consts::TAU;
+use sylva_core::wind::Stem;
 use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
 
 pub(crate) const GOLDEN: f32 = 2.399_963;
@@ -20,14 +21,14 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         .map(|k| {
             let mut r = plant.lineage.child(k, 0x5007).rng(1);
             let (sheath, blades) = shoot(recipe, long, wide, leaf, 0.0, draft, &mut r);
-            plant.part("Shoot", sheath, blades, MeshData::default())
+            plant.stem("Shoot", fan(&blades, wide), sheath, blades, MeshData::default())
         })
         .collect();
     let old: Vec<_> = (0..2)
         .map(|k| {
             let mut r = plant.lineage.child(k, 0x01D5).rng(1);
             let (sheath, blades) = shoot(recipe, long * 0.8, wide * 0.8, leaf, 1.0, draft, &mut r);
-            plant.part("OldShoot", sheath, blades, MeshData::default())
+            plant.stem("OldShoot", fan(&blades, wide * 0.8), sheath, blades, MeshData::default())
         })
         .collect();
     let n = (rng.range(150.0, 210.0) * (0.25 + 0.75 * age)) as usize;
@@ -49,8 +50,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         let stems: Vec<_> = (0..if draft { 1 } else { 5 })
             .map(|k| {
                 let mut r = plant.lineage.child(k, 0xC017).rng(1);
-                let (stem, blades, ear) = flowering_stem(recipe, wide, leaf, dry, draft, &mut r);
-                plant.part("FloweringStem", stem, blades, ear)
+                let (line, stem, blades, ear) = flowering_stem(recipe, wide, leaf, dry, draft, &mut r);
+                plant.stem("FloweringStem", line, stem, blades, ear)
             })
             .collect();
         for i in 0..rng.range(15.0, 32.0) as usize {
@@ -63,6 +64,20 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     }
     add_tube(&mut plant.body, &[Vec3::Y * -0.03, Vec3::Y * -0.012, Vec3::Y * 0.002], &[tuft * 0.8, tuft * 0.95, tuft * 0.7], leaf * 0.3, withered(leaf, 1.0) * 0.5, 14, 0, true);
     plant.finish(recipe.growth.trunk_radius)
+}
+
+/// How a shoot bends: along a line up its middle, as stiff as one of its blades.
+fn fan(blades: &MeshData, wide: f32) -> Stem {
+    let middle = blades.positions.iter().sum::<Vec3>().normalize_or(Vec3::Y);
+    let reach = blades.positions.iter().fold(0.0f32, |r, p| r.max(p.length()));
+    let at = |i: usize| i as f32 / 8.0;
+    Stem {
+        line: (0..=8).map(|i| middle * (reach * at(i))).collect(),
+        // A rod as stiff as a folded blade.
+        radius: (0..=8).map(|i| wide * 0.18 * (1.0 - 0.8 * at(i))).collect(),
+        leaves: Vec::new(),
+        fan: true,
+    }
 }
 
 /// One blade leaving `from` toward +Z, turned by `yaw` around the stem.
@@ -158,7 +173,7 @@ fn shoot(recipe: &SpeciesRecipe, long: f32, wide: f32, leaf: Vec3, dead: f32, dr
 }
 
 /// A flowering stem `height` tall: joints, stem leaves and an open, one-sided flower head.
-fn flowering_stem(recipe: &SpeciesRecipe, wide: f32, leaf: Vec3, dry: f32, draft: bool, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
+fn flowering_stem(recipe: &SpeciesRecipe, wide: f32, leaf: Vec3, dry: f32, draft: bool, rng: &mut LineageRng) -> (Stem, MeshData, MeshData, MeshData) {
     let (mut stem, mut blades, mut ear) = (MeshData::default(), MeshData::default(), MeshData::default());
     let green = withered(leaf, dry);
     let height = recipe.growth.height;
@@ -224,7 +239,7 @@ fn flowering_stem(recipe: &SpeciesRecipe, wide: f32, leaf: Vec3, dry: f32, draft
     }
     let (tip, d) = along(&pts, 1.0);
     spikelet(&mut ear, tip - d * 0.001, d, &kind, green, dry, draft, rng);
-    (stem, blades, ear)
+    (Stem { line: pts, radius: radii, ..Default::default() }, stem, blades, ear)
 }
 
 /// The usual spikelet of one plant, before the part is scaled into place.
