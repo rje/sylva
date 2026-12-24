@@ -36,6 +36,11 @@ fn tex_cache() -> &'static Mutex<HashMap<u64, TextureSet>> {
     CACHE.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
+/// Pairs, lean and strength of the side veins.
+fn leaf_veins(recipe: &SpeciesRecipe) -> [f32; 3] {
+    recipe.shrub.as_ref().map_or(recipe.broadleaf.leaf.veins, |s| s.leaf.veins)
+}
+
 fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64 {
     let mut h = std::collections::hash_map::DefaultHasher::new();
     (recipe.bark.style as u8).hash(&mut h);
@@ -63,7 +68,7 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
     recipe.bark.base_moss.to_bits().hash(&mut h);
     recipe.accent_roughness.to_bits().hash(&mut h);
     recipe.accent_scan.hash(&mut h);
-    for c in recipe.broadleaf.leaf.veins {
+    for c in leaf_veins(recipe) {
         c.to_bits().hash(&mut h);
     }
     h.finish()
@@ -955,7 +960,7 @@ fn bake_leaf_set(
                 continue;
             }
             // Side veins along the leaf: a narrow fern leaflet has many, and they lean less.
-            let [pairs, steep, strength] = if recipe.solver == GrowthSolver::Fern { [17.0, 0.34, 1.0] } else { recipe.broadleaf.leaf.veins };
+            let [pairs, steep, strength] = if recipe.solver == GrowthSolver::Fern { [17.0, 0.34, 1.0] } else { leaf_veins(recipe) };
             let mid_w = 52.0 + 135.0 * v;
             let warp = (grad_fbm2_tile(u, v, 3, 3, 3, seed) - 0.5) * 0.18;
             // Subtle organic S-curve midrib (never a dead-straight laser line!)
