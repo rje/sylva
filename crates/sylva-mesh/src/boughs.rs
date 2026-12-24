@@ -10,7 +10,7 @@ use glam::{Mat3, Mat4, Vec3};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
 use sylva_core::wind::Address;
-use sylva_core::{BranchId, GeneratedAsset, MeshData};
+use sylva_core::{BranchId, GeneratedAsset, LOD_SCREEN_SIZES, MeshData};
 
 /// Typical groups baked per level.
 const TEMPLATES: usize = 10;
@@ -63,8 +63,9 @@ struct Group {
     half: Vec3,
 }
 
-/// Cut the hierarchy into groups of about `size` organs that hang on the same wood.
-fn cut(asset: &GeneratedAsset, size: usize) -> Vec<Bunch> {
+/// Cut the hierarchy into groups of about `size` organs that hang on the same wood and that one card can follow in the wind: all on
+/// one limb of those that still move by themselves at this level, and not too far apart on it.
+fn cut(asset: &GeneratedAsset, size: usize, level: usize) -> Vec<Bunch> {
     let (org, br) = (&asset.graph.organs, &asset.graph.branches);
     let n = br.len();
     let mut own: Vec<Vec<usize>> = vec![Vec::new(); n];
@@ -88,16 +89,25 @@ fn cut(asset: &GeneratedAsset, size: usize) -> Vec<Bunch> {
         }
         out
     };
+    let on = |a: (u32, f32)| asset.wind.holder(a.0, a.1, LOD_SCREEN_SIZES[level]);
+    let held: Vec<(u32, f32)> = (0..org.len()).map(|i| asset.wind.organ(i)).map(|p| on((p.row, p.g))).collect();
+    let metres = crate::cards::stray(level, asset.graph.height());
+    let one = |v: &[usize]| {
+        let (lo, hi) = v.iter().fold((f32::MAX, f32::MIN), |(l, h), &i| (l.min(held[i].1), h.max(held[i].1)));
+        v.iter().all(|&i| held[i].0 == held[v[0]].0) && (v.len() < 2 || hi - lo <= asset.wind.span(held[v[0]].0, metres))
+    };
     let mut groups = Vec::new();
     let mut stack = roots;
     while let Some(b) = stack.pop() {
+        let tip = asset.wind.wood(BranchId(b as u32), 1.0);
+        let home = on((tip.row, tip.g)).0;
         // What sits directly on this branch, and side branches too small to stand alone, in order along it.
         let mut along: Vec<(f32, Bunch)> = own[b].iter().map(|&i| (org.host_t[i], Bunch { organs: vec![i], wood: Vec::new() })).collect();
         for &k in &kids[b] {
             let below = all_below(k);
-            if below.organs.len() * 5 > size * 7 {
+            if below.organs.len() * 5 > size * 7 || !one(&below.organs) {
                 stack.push(k);
-            } else if below.organs.len() * 2 > size {
+            } else if below.organs.len() * 2 > size || below.organs.first().is_some_and(|&i| held[i].0 != home) {
                 groups.push(below);
             } else if !below.organs.is_empty() {
                 along.push((br.parent_t[k], below));
@@ -109,6 +119,11 @@ fn cut(asset: &GeneratedAsset, size: usize) -> Vec<Bunch> {
         let (mut run, mut from) = (Bunch::default(), 0.0f32);
         let last = along.len().saturating_sub(1);
         for (k, (t, items)) in along.into_iter().enumerate() {
+            if !run.organs.is_empty() && !one(&[&run.organs[..], &items.organs].concat()) {
+                run.wood.push((BranchId(b as u32), from, t));
+                from = t;
+                groups.push(std::mem::take(&mut run));
+            }
             run.organs.extend(items.organs);
             run.wood.extend(items.wood);
             if run.organs.len() * runs >= total || k == last {
@@ -273,11 +288,11 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
         }
         let count = (avail / 3).max(MIN_GROUPS);
         let mut size = org.len().div_ceil(count).max(2);
-        let mut groups = cut(asset, size);
+        let mut groups = cut(asset, size, level);
         // Uneven branching leaves more groups than asked for.
         while groups.len() * 3 > avail && size < org.len() {
             size += (size / 5).max(1);
-            groups = cut(asset, size);
+            groups = cut(asset, size, level);
         }
         let groups: Vec<Group> = groups.into_iter().filter_map(|g| fit(asset, &samples, g, None)).collect();
         place(asset, groups, level, CARDS_PER_GROUP[level], false, &mut plan);
@@ -286,11 +301,12 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
 }
 
 /// A card moves as one, with the middle of its twigs on the limb that carries most of them.
-fn held(asset: &GeneratedAsset, organs: &[usize]) -> Address {
+fn held(asset: &GeneratedAsset, organs: &[usize], level: usize) -> Address {
     let mut rows: BTreeMap<u32, (f32, f32, f32)> = BTreeMap::new();
     for p in organs.iter().map(|&i| asset.wind.organ(i)) {
-        let r = rows.entry(p.row).or_default();
-        *r = (r.0 + 1.0, r.1 + p.g, r.2 + p.foot + 0.5 * p.gain);
+        let (row, g) = asset.wind.holder(p.row, p.g, LOD_SCREEN_SIZES[level]);
+        let r = rows.entry(row).or_default();
+        *r = (r.0 + 1.0, r.1 + g, r.2 + p.foot + 0.5 * p.gain);
     }
     let most = rows.iter().max_by(|a, b| a.1.0.total_cmp(&b.1.0));
     most.map_or(Address::STILL, |(row, (n, g, twig))| Address::new(*row, g / n, twig / n))
@@ -332,7 +348,7 @@ fn place(asset: &GeneratedAsset, groups: Vec<Group>, level: usize, cards: usize,
                     xf: Mat4::from_translation(g.center) * Mat4::from_mat3(g.frame) * Mat4::from_scale(stretch),
                     tint: g.organs.iter().map(|&i| instance_tint(org.seasonal_tint[i])).sum::<Vec3>() / g.organs.len() as f32,
                     lead: g.organs[0],
-                    held: held(asset, &g.organs),
+                    held: held(asset, &g.organs, level),
                 }
             })
             .collect();

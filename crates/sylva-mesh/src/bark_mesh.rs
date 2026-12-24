@@ -980,7 +980,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                 m.uvs.push(Vec2::new(0.5, v_base_uv));
                 m.colors.push(b_col);
                 m.wind_weights.push(m.wind_weights.get(base_v).copied().unwrap_or(0.0));
-m.wind.push(m.wind[base_v]);
+                m.wind.push(m.wind[base_v]);
                 m.mat_ids.push(0);
                 m.bone_ids.push(b_b0);
                 m.bone_ids2.push(b_b1);
@@ -993,7 +993,7 @@ m.wind.push(m.wind[base_v]);
                     m.uvs.push(Vec2::new(0.5 + ang.cos() * cap_uv_r, (v_base_uv + ang.sin() * cap_uv_r).max(0.0)));
                     m.colors.push(b_col);
                     m.wind_weights.push(m.wind_weights.get(vi).copied().unwrap_or(0.0));
-m.wind.push(m.wind[vi]);
+                    m.wind.push(m.wind[vi]);
                     m.mat_ids.push(0);
                     m.bone_ids.push(b_b0);
                     m.bone_ids2.push(b_b1);
@@ -1020,7 +1020,7 @@ m.wind.push(m.wind[vi]);
             m.uvs.push(Vec2::new(0.5, v_tip_uv));
             m.colors.push(tip_col);
             m.wind_weights.push(m.wind_weights[last_ring_start]);
-m.wind.push(m.wind[last_ring_start]);
+            m.wind.push(m.wind[last_ring_start]);
             m.mat_ids.push(0);
             m.bone_ids.push(tip_b0);
             m.bone_ids2.push(tip_b1);
@@ -1033,7 +1033,7 @@ m.wind.push(m.wind[last_ring_start]);
                 m.uvs.push(Vec2::new(0.5 + ang.cos() * tip_uv_r, (v_tip_uv + ang.sin() * tip_uv_r).max(0.0)));
                 m.colors.push(tip_col);
                 m.wind_weights.push(m.wind_weights[vi]);
-m.wind.push(m.wind[vi]);
+                m.wind.push(m.wind[vi]);
                 m.mat_ids.push(0);
                 m.bone_ids.push(tip_b0);
                 m.bone_ids2.push(tip_b1);
@@ -1125,17 +1125,32 @@ pub fn build_lod_bark_mesh(
         } else {
             (pts.len() / 6).max(axial_step.max(1))
         };
-        let mut s_pts = Vec::with_capacity(pts.len() / step + 2);
-        let mut s_rads = Vec::with_capacity(pts.len() / step + 2);
-        let mut idx = 0usize;
-        while idx < pts.len() {
+        let last = pts.len() - 1;
+        let (mut at, mut s_pts, mut s_rads) = (Vec::new(), Vec::new(), Vec::new());
+        for idx in (0..last).step_by(step).chain([last]) {
+            let t = idx as f32 / last as f32;
+            if let Some(&from) = at.last().filter(|_| !wind.is_still()) {
+                let more = if is_trunk {
+                    // Twigs and limbs hang all along it, so between rings it may not stray from its real bend by more than what gate
+                    // 15 allows a joint, 1 mm.
+                    let (a, b) = (wind.wood(bid, from), wind.wood(bid, t));
+                    ((b.g - a.g) / wind.span(b.row, 0.0009)).ceil().max(1.0) as usize
+                } else {
+                    // Where a limb is crooked, a straight piece gets longer or shorter as the limb bends.
+                    let [a, mid, b] = [from, 0.5 * (from + t), t].map(|t| graph.branches.sample(bid, t).0);
+                    let arch = mid.distance(0.5 * (a + b)) / a.distance(b).max(1e-6);
+                    (sylva_core::wind::LIMB_LIMIT * arch * 0.67 / 0.035).sqrt().ceil().clamp(1.0, 4.0) as usize
+                };
+                for t in (1..more).map(|k| from + (t - from) * k as f32 / more as f32) {
+                    let (p, _, r) = graph.branches.sample(bid, t);
+                    at.push(t);
+                    s_pts.push(p);
+                    s_rads.push(r);
+                }
+            }
+            at.push(t);
             s_pts.push(pts[idx]);
             s_rads.push(rads[idx]);
-            idx += step;
-        }
-        if s_pts.last() != pts.last() {
-            s_pts.push(*pts.last().unwrap());
-            s_rads.push(*rads.last().unwrap());
         }
         let up_hint = graph.branches.up_hints(bid).first().copied().unwrap_or(Vec3::Z);
         let wrap = BranchWrap::new(graph, bid);
@@ -1144,7 +1159,7 @@ pub fn build_lod_bark_mesh(
         let base_v = out.positions.len();
         let stride = sides + 1;
         for (ri, &p) in s_pts.iter().enumerate() {
-            let t = ri as f32 / (s_pts.len() - 1).max(1) as f32;
+            let t = at[ri];
             let rad = s_rads[ri].max(0.004);
             let p_pos = if is_trunk && ri == 0 {
                 Vec3::new(p.x, p.y.max(-0.08), p.z)
@@ -1202,7 +1217,7 @@ pub fn build_lod_bark_mesh(
                 out.uvs.push(wrap.ring_uv(placed[ri].2, u, vp));
                 out.colors.push(col);
                 out.wind_weights.push(wind_w);
-out.wind.push(held);
+                out.wind.push(held);
                 out.mat_ids.push(0);
                 out.bone_ids.push(v_b0);
                 out.bone_ids2.push(v_b1);
@@ -1225,7 +1240,7 @@ out.wind.push(held);
         out.uvs.push(Vec2::new(0.5, 0.0));
         out.colors.push(out.colors[base_v]);
         out.wind_weights.push(out.wind_weights[base_v]);
-out.wind.push(out.wind[base_v]);
+        out.wind.push(out.wind[base_v]);
         out.mat_ids.push(0);
         out.bone_ids.push(out.bone_ids[base_v]);
         out.bone_ids2.push(out.bone_ids2[base_v]);
@@ -1241,7 +1256,7 @@ out.wind.push(out.wind[base_v]);
         out.uvs.push(Vec2::new(0.5, placed.last().unwrap().2.v));
         out.colors.push(out.colors[last_ring] * 0.72);
         out.wind_weights.push(out.wind_weights[last_ring]);
-out.wind.push(out.wind[last_ring]);
+        out.wind.push(out.wind[last_ring]);
         out.mat_ids.push(0);
         out.bone_ids.push(out.bone_ids[last_ring]);
         out.bone_ids2.push(out.bone_ids2[last_ring]);

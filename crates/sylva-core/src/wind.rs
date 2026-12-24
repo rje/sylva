@@ -120,6 +120,11 @@ impl Row {
         self.foot + g * (2.0 * self.q[0] + g * (3.0 * self.q[1] + g * 4.0 * self.q[2]))
     }
 
+    /// From the foot to the tip in a straight line.
+    fn reach(&self) -> f32 {
+        (2.0 * self.q[0] + 3.0 * self.q[1] + 4.0 * self.q[2]).length()
+    }
+
     pub fn limit(&self) -> f32 {
         if self.parent == TRUNK { TRUNK_LIMIT } else { LIMB_LIMIT }
     }
@@ -241,6 +246,11 @@ pub fn arc_share(line: &[Vec3], t: f32) -> f32 {
     l.arc_at(t) / l.total().max(1e-9)
 }
 
+/// A limb whose tip turns by `turn` strays by turn · length · share² / 8 from a straight line over that share of it.
+pub fn arc_span(turn_length: f32, metres: f32) -> f32 {
+    (8.0 * metres / turn_length.max(1e-9)).sqrt()
+}
+
 /// The limbs of one plant, and who carries what.
 #[derive(Clone, Debug, Default)]
 pub struct WindTable {
@@ -249,7 +259,7 @@ pub struct WindTable {
     pub height: f32,
     /// Longest leaf stroke in metres.
     pub stroke: f32,
-    /// Where on the trunk the foliage hangs, averaged at 8 heights from the bottom of the bounds to the top.
+    /// Where on the trunk the foliage hangs, averaged at 8 heights from the ground up.
     pub profile: [f32; 8],
     limbs: Vec<Limb>,
     placed: Vec<Placed>,
@@ -653,12 +663,25 @@ impl WindTable {
             };
         }
         let weight = |k: usize| (o.matrix(k).transform_point3(part(k).middle).y, part(k).leaves.max(1e-9) * scale(k).powi(2));
-        out.profile = profile(&out, graph.bounds_min.y, weight);
+        out.profile = profile(&out, weight);
         out
     }
 
     pub fn is_still(&self) -> bool {
         self.rows.is_empty()
+    }
+
+    /// Where something is held once the plant is drawn at `size`: limbs that rest by then hand it on to what carries them.
+    pub fn holder(&self, mut row: u32, mut g: f32, size: f32) -> (u32, f32) {
+        while let Some(r) = self.rows.get(row as usize).filter(|r| r.parent >= 0 && own_share(size, r.reach() / self.height) == 0.0) {
+            (row, g) = (r.parent as u32, r.on_parent);
+        }
+        (row, g)
+    }
+
+    /// The longest share of a row that may move as one piece, or in a straight line, and stay within `metres` of the real arc.
+    pub fn span(&self, row: u32, metres: f32) -> f32 {
+        self.rows.get(row as usize).map_or(1.0, |r| arc_span(r.limit() * r.length, metres))
     }
 
     /// Bark of a branch at the position `t` of `BranchTable::sample`. Inside its parent's bark a branch has the parent's address.
@@ -742,7 +765,7 @@ fn conifer_line(diameter: f32, height: f32) -> f32 {
     (0.0948 + 3.4317 * diameter * 100.0 / (height * height).max(1e-6)).clamp(HERTZ[0], HERTZ[1])
 }
 
-fn profile(t: &WindTable, bottom: f32, weight: impl Fn(usize) -> (f32, f32)) -> [f32; 8] {
+fn profile(t: &WindTable, weight: impl Fn(usize) -> (f32, f32)) -> [f32; 8] {
     let mut band = [Vec2::ZERO; 8];
     for (k, p) in t.placed.iter().enumerate() {
         let (mut row, mut g) = (p.row as i32, p.g);
@@ -751,7 +774,7 @@ fn profile(t: &WindTable, bottom: f32, weight: impl Fn(usize) -> (f32, f32)) -> 
         }
         if row >= 0 && t.rows[row as usize].parent == TRUNK {
             let (y, w) = weight(k);
-            band[(((y - bottom) / t.height * 8.0).max(0.0) as usize).min(7)] += Vec2::new(g * w, w);
+            band[((y / t.height * 8.0).max(0.0) as usize).min(7)] += Vec2::new(g * w, w);
         }
     }
     // Heights without foliage lie between their neighbours.
@@ -825,7 +848,8 @@ impl<'a> Pose<'a> {
                 way = 1.0 + (way - 1.0) * own_time(wind.size);
             }
             let most = if rows[at + 2].w == TRUNK as f32 { TRUNK_LIMIT } else { LIMB_LIMIT };
-            if rows[at].w > 0.0 { axis(rows, at).cross(wind.dir * way).clamp_length_max(1.0).try_normalize().unwrap_or_default() * most * way.abs().min(1.0) } else { Vec3::ZERO }
+            let most = most * way.abs().min(1.0) * share(rows, at, wind.size);
+            if rows[at].w > 0.0 { axis(rows, at).cross(wind.dir * way).try_normalize().unwrap_or_default() * most } else { Vec3::ZERO }
         };
         Self { rows, wind, tips: (0..rows[0].w as u32).map(tip).collect() }
     }
@@ -859,6 +883,25 @@ pub fn limb_share(size: f32) -> f32 {
     smoothstep(0.06, 0.12, size)
 }
 
+/// A limb that is `length` of the plant's height long. One that is only a few pixels long rests on what carries it, so that coarse
+/// levels can draw it and its neighbours as one.
+pub fn own_share(size: f32, length: f32) -> f32 {
+    smoothstep(0.01, 0.02, size * length)
+}
+
+/// How much of its own motion a row keeps at this size.
+fn share(rows: &[Vec4], at: usize, size: f32) -> f32 {
+    let parent = rows[at + 2].w;
+    let length = (2.0 * rows[at + 1].truncate() + 3.0 * rows[at + 2].truncate() + 4.0 * rows[at + 3].truncate()).length();
+    if parent > -1.5 && parent < -0.5 {
+        1.0
+    } else if parent < 0.0 || length == 0.0 {
+        limb_share(size)
+    } else {
+        limb_share(size) * own_share(size, length / rows[0].x)
+    }
+}
+
 /// Fronds and shoots sway each in their own time, until the plant is so small that one card stands for several of them.
 pub fn own_time(size: f32) -> f32 {
     smoothstep(0.25, 0.5, size)
@@ -875,7 +918,7 @@ pub fn sway(rows: &[Vec4], row: u32, w: &Wind) -> Vec3 {
     let at = 3 + 4 * row as usize;
     let (r0, r1, r2) = (rows[at], rows[at + 1], rows[at + 2]);
     let trunk = r2.w > -1.5 && r2.w < -0.5;
-    let share = if trunk { 1.0 } else { limb_share(w.size) };
+    let share = share(rows, at, w.size);
     let axis = axis(rows, at);
     let lean = w.gain * r0.w * w.speed * w.speed / (1.0 + w.speed / 5.0);
     let t = w.time - w.delay;
@@ -910,6 +953,7 @@ pub fn move_point(p: Point, [at, fine]: [Vec2; 2], pose: &Pose) -> Point {
     let (rows, w) = (pose.rows, &pose.wind);
     let mut p = p;
     let head = rows[0];
+    let height01 = p.pos.y / head.x;
     let mut row = (at.x * 65535.0).round_ties_even() as i32;
     let mut g = at.y;
     let gale = (w.speed / 9.0).clamp(0.0, 1.0);
@@ -925,7 +969,7 @@ pub fn move_point(p: Point, [at, fine]: [Vec2; 2], pose: &Pose) -> Point {
     p.pos += across(bits >> 10) * (stroke * osc(3.0 + 3.0 * beat, w.time, beat + hash(w.seed, 77)));
 
     // Twig: turns about the point of the limb that carries it.
-    let twig = fine.x * head.z * gale * smoothstep(0.25, 0.35, w.size);
+    let twig = fine.x * head.z * gale * smoothstep(0.5, 0.75, w.size);
     if twig > 0.0 {
         let r = &rows[3 + 4 * row as usize..];
         let c = r[0].truncate() + g * (2.0 * r[1].truncate() + g * (3.0 * r[2].truncate() + g * 4.0 * r[3].truncate()));
@@ -934,10 +978,16 @@ pub fn move_point(p: Point, [at, fine]: [Vec2; 2], pose: &Pose) -> Point {
         let v = twig * 0.4 * Vec3::new(a * w.dir.z, 0.5 * (a + b), b - a * w.dir.x);
         p = Point { pos: c + turn(p.pos - c, v), nrm: turn(p.nrm, v), tan: turn(p.tan, v) };
     }
-    // Limb, then what carries the limb, then the trunk.
+    // Limb, then what carries the limb, then the trunk. The smaller the plant, the more its trunk moves everything at one height alike,
+    // as the impostor does.
+    let near = limb_share(w.size);
     for _ in 0..4 {
         if row < 0 {
             break;
+        }
+        if near < 1.0 && rows[5 + 4 * row as usize].w == TRUNK as f32 {
+            let far = far_share(rows, height01);
+            g = far + (g - far) * near;
         }
         p = carry(p, row as u32, g, pose);
         let at = 3 + 4 * row as usize;
@@ -947,18 +997,22 @@ pub fn move_point(p: Point, [at, fine]: [Vec2; 2], pose: &Pose) -> Point {
     p
 }
 
-/// The impostor and any other far stand-in. `height01` is the height above the bottom of the bounds as a share of the plant's.
+/// Where on the trunk hangs what is seen at this height, on average.
+fn far_share(rows: &[Vec4], height01: f32) -> f32 {
+    let x = (height01 * 8.0 - 0.5).clamp(0.0, 7.0);
+    let k = (x as usize).min(6);
+    let lo = rows[1 + k / 4][k % 4];
+    let hi = rows[1 + (k + 1) / 4][(k + 1) % 4];
+    // Nothing at the foot moves, whatever the profile says there.
+    (lo + (hi - lo) * (x - k as f32)) * smoothstep(0.0, 0.06, height01)
+}
+
+/// The impostor and any other far stand-in. `height01` is the height above the ground as a share of the plant's.
 pub fn move_far(pos: Vec3, height01: f32, pose: &Pose) -> Vec3 {
     if pose.rows[5].w < -1.5 {
         return pos;
     }
-    let x = (height01 * 8.0 - 0.5).clamp(0.0, 7.0);
-    let k = (x as usize).min(6);
-    let lo = pose.rows[1 + k / 4][k % 4];
-    let hi = pose.rows[1 + (k + 1) / 4][(k + 1) % 4];
-    let p = Point { pos, nrm: Vec3::Y, tan: Vec3::X };
-    // Nothing at the foot moves, whatever the profile says there.
-    carry(p, 0, (lo + (hi - lo) * (x - k as f32)) * smoothstep(0.0, 0.06, height01), pose).pos
+    carry(Point { pos, nrm: Vec3::Y, tan: Vec3::X }, 0, far_share(pose.rows, height01), pose).pos
 }
 
 #[cfg(test)]
@@ -1358,7 +1412,7 @@ mod tests {
             leaves,
             reach: len,
             leaf: 0.05,
-            stem: Some(Stem { radius: (0..=12).map(|i| r * (1.0 - 0.06 * i as f32)).collect(), line, leaves: vec![] }),
+            stem: Some(Stem { radius: (0..=12).map(|i| r * (1.0 - 0.06 * i as f32)).collect(), line, ..Default::default() }),
             ..Default::default()
         }
     }
@@ -1485,11 +1539,16 @@ mod tests {
         let block = w.block();
         let at = |size: f32| Pose::new(&block, Wind { size, time: 2.0, ..Default::default() });
         assert!(at(0.06).tips[1..].iter().all(|t| *t == Vec3::ZERO) && at(0.06).tips[0] == at(1.0).tips[0]);
-        assert!(at(0.09).tips[1].length() < at(0.12).tips[1].length() && at(0.12).tips == at(1.0).tips);
-        // Below 0.25 a twig's turn is gone.
+        assert!(at(0.09).tips[1].length() < at(0.12).tips[1].length() && at(0.12).tips[1] == at(1.0).tips[1]);
+        // A side branch of a metre rests while its limb still moves, and what hangs on it is held by that limb.
+        let short = (2..w.rows.len()).find(|&r| w.rows[r].parent > 0 && w.rows[r].reach() < 1.0).unwrap();
+        assert!(at(0.12).tips[short] == Vec3::ZERO && at(0.5).tips[short] == at(1.0).tips[short]);
+        assert_eq!(w.holder(short as u32, 0.7, 0.12), (w.rows[short].parent as u32, w.rows[short].on_parent));
+        assert_eq!(w.holder(short as u32, 0.7, 0.5), (short as u32, 0.7));
+        // Below 0.5 a twig's turn is gone.
         let own = w.organ(40);
         let x = g.organs.position[40] + Vec3::X * 0.3;
-        assert_eq!(moved(x, own.vertex(Address::new(0, 0.0, 1.0)), &at(0.25)), moved(x, own.vertex(Address::STILL), &at(0.25)));
+        assert_eq!(moved(x, own.vertex(Address::new(0, 0.0, 1.0)), &at(0.5)), moved(x, own.vertex(Address::STILL), &at(0.5)));
         assert_ne!(moved(x, own.vertex(Address::new(0, 0.0, 1.0)), &at(1.0)), moved(x, own.vertex(Address::STILL), &at(1.0)));
         // The impostor against the twigs it stands for, once only the trunk moves.
         let (mut far, mut own_height) = (0.0f32, 0.0f32);
@@ -1500,13 +1559,13 @@ mod tests {
             for k in 0..g.organs.len() {
                 let x = g.organs.position[k];
                 let is = moved(x, w.organ(k).vertex(Address::STILL), &pose);
-                far = far.max(is.distance(move_far(x, (x.y - g.bounds_min.y) / w.height, &pose)));
+                far = far.max(is.distance(move_far(x, x.y / w.height, &pose)));
                 own_height = own_height.max(is.distance(moved(x, w.body(BranchId(0), Vec3::Y * x.y), &pose)));
             }
             assert_eq!(move_far(Vec3::X, 0.0, &pose), Vec3::X);
         }
         let px = w.height / (0.06 * 1080.0);
         println!("impostor: {:.0} mm, {:.2} px; by height alone {:.2} px", far * 1e3, far / px, own_height / px);
-        assert!(far < px);
+        assert!(far < 0.1 * px);
     }
 }

@@ -4,7 +4,7 @@ use crate::cards::eigen_sym;
 use glam::{IVec3, Mat3, Vec3};
 use rayon::prelude::*;
 use std::collections::HashMap;
-use sylva_core::wind::{Address, LEAF_STROKE, Part, Stem, WindTable, arc_share};
+use sylva_core::wind::{Address, LEAF_STROKE, LIMB_LIMIT, Part, Stem, WindTable, arc_share, arc_span};
 use sylva_core::{BranchId, MeshData, PlantGraph, PrototypeMesh};
 
 /// Works out what holds what: the table of limbs, and the address of every vertex of the prototypes.
@@ -33,10 +33,39 @@ pub(crate) struct Way<'a> {
     reach: f32,
 }
 
+/// Largest strain that flutter may cause, less what rounding adds: a stored direction is off by up to `TILT`, the sine of 16°.
+const STRAIN: f32 = 0.038;
+const TILT: f32 = 0.28;
+
 impl<'a> Way<'a> {
     pub fn of(p: &'a PrototypeMesh) -> Self {
         let reach = [&p.wood, &p.foliage, &p.accent].iter().flat_map(|m| &m.positions).fold(1e-6f32, |r, v| r.max(v.length()));
         Self { stem: p.stem.as_ref(), reach }
+    }
+
+    /// The longest share of the stem that a straight strip may stand for and stay within `metres` of it in the wind.
+    pub fn span(&self, metres: f32) -> f32 {
+        self.stem.map_or(1.0, |s| {
+            let long: f32 = s.line.windows(2).map(|w| w[0].distance(w[1])).sum();
+            // Turn and distance from the foot both grow along a fan, over a `g` of only 0.2: ten times the error for the same share.
+            arc_span(LIMB_LIMIT * long * if s.fan { 10.0 } else { 1.0 }, metres)
+        })
+    }
+
+    /// Lifts a point of a card along the card's normal until it is level with the stem at the same place `along` the card. A card
+    /// that shows a whole frond is then arched as the frond is, and bends like it.
+    pub fn follow(&self, p: Vec3, along: Vec3, normal: Vec3) -> Vec3 {
+        let Some(s) = self.stem.filter(|s| !s.fan) else { return p };
+        let off = |q: Vec3| (q - p).dot(along);
+        let mut best = (f32::INFINITY, p);
+        for w in s.line.windows(2) {
+            let (a, b) = (off(w[0]), off(w[1]));
+            let q = w[0].lerp(w[1], if a == b { 0.0 } else { (a / (a - b)).clamp(0.0, 1.0) });
+            if off(q).abs() < best.0 - 1e-6 {
+                best = (off(q).abs(), q);
+            }
+        }
+        p + normal * (best.1 - p).dot(normal)
     }
 
     /// Along a stem: the place on its line. Otherwise the way from the foot, as a share of the longest.
@@ -128,6 +157,19 @@ struct Piece {
     /// 1 = foliage, 2 = accent.
     mesh: usize,
     corners: Vec<u32>,
+    tris: Vec<[u32; 3]>,
+}
+
+impl Piece {
+    /// How steeply the leaf's surface rises toward `thin` on its way along `long`, 0 when flat and at most a half. An edge there
+    /// changes its length when the leaf flutters.
+    fn steep(&self, m: &MeshData, long: Vec3, thin: Vec3) -> f32 {
+        let edge = |a: u32, b: u32| {
+            let d = m.positions[a as usize] - m.positions[b as usize];
+            (d.dot(long) * d.dot(thin)).abs() / (d.length() * d.length().max(1e-3)).max(1e-12)
+        };
+        self.tris.iter().flat_map(|&[a, b, c]| [edge(a, b), edge(b, c), edge(c, a)]).fold(0.0, f32::max)
+    }
 }
 
 /// The leaf or fruit each vertex belongs to: what triangles or a shared place join. Numbered in order of first vertex.
@@ -168,12 +210,16 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
     let mut loose: Vec<Piece> = Vec::new();
     for mesh in [1, 2] {
         let mut slot: HashMap<u32, usize> = HashMap::new();
-        for (i, k) in pieces(meshes[mesh]).into_iter().enumerate() {
-            let at = *slot.entry(k).or_insert_with(|| {
-                loose.push(Piece { mesh, corners: Vec::new() });
+        let own = pieces(meshes[mesh]);
+        for (i, k) in own.iter().enumerate() {
+            let at = *slot.entry(*k).or_insert_with(|| {
+                loose.push(Piece { mesh, corners: Vec::new(), tris: Vec::new() });
                 loose.len() - 1
             });
             loose[at].corners.push(i as u32);
+        }
+        for t in meshes[mesh].indices.as_chunks::<3>().0 {
+            loose[slot[&own[t[0] as usize]]].tris.push(*t);
         }
     }
     if p.wood.is_empty() {
@@ -204,11 +250,12 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
             // What hangs on a leaf goes along with it and does not flutter by itself.
             let flutters = piece.mesh == 1 && on.stroke == 0.0;
             let (long, thin) = axes(m, &piece.corners, foot);
+            let rate = if flutters { LEAF_STROKE.min(STRAIN / (piece.steep(m, long, thin) + TILT)) } else { 0.0 };
             let leaf = if flutters { on.at.with_leaf(thin, 0.0) } else { on.at };
             for &i in &piece.corners {
                 let v = m.positions[i as usize];
                 // Growing along the leaf only: a folded leaf would be pulled wide if it grew across as well.
-                let stroke = if flutters { LEAF_STROKE * (v - foot).dot(long).max(0.0) } else { on.stroke };
+                let stroke = if flutters { rate * (v - foot).dot(long).max(0.0) } else { on.stroke };
                 let held = Held { at: leaf, stroke };
                 out[piece.mesh][i as usize] = held;
                 near.add(v, held);
