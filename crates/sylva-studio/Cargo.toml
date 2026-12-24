@@ -21,6 +21,7 @@ pollster.workspace = true
 image.workspace = true
 clap.workspace = true
 serde_json.workspace = true
+toml.workspace = true
 anyhow.workspace = true
 
 # eframe leaves the choice of window system on Linux to the application.
