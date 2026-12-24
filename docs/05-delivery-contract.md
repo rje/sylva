@@ -769,14 +769,15 @@ triangles with Preserve Area. The impostor stands still there.
 |---|---|
 | Full plant, glTF, Blender 5.1.1 | Confirmed on six species: outline, coverage, brightness |
 | Detail levels, glTF, Blender 5.1.1 | Load. Grass and fly agaric pass. Oak, spruce, fern and saguaro come out 1.1 to 1.35 times too bright |
-| Full plant, USD, Unreal 5.7.4 | Outline and area confirmed for fly agaric, sword fern, meadow grass and saguaro, with folders older than 2.1. Oak checked by hand. Spruce not confirmed |
+| Full plant, USD, Unreal 5.7.4 | `check.py` passes for oak, saguaro, sword fern, meadow grass and fly agaric. The spruce fails: its outline is right, but it covers 0.82 of Sylva's area (limit 0.90) |
 | glTF files, Khronos validator | No errors. It does not check the three extensions |
 | Bevy, Unity, MAGE with 2.1 | **Not engine-tested** |
 | Detail levels in Unreal | **Not engine-tested** |
-| Impostor of section 10 | **Not engine-tested** |
+| Impostor of section 10 | Unreal 5.7.4: oak and spruce, looked at from far and near; it stands still. Elsewhere **not engine-tested** |
 | Stored light through `sylva:sky` and `_SKY` | **Not engine-tested** |
 | KTX2 | **Not engine-tested** |
-| Collision, wind, bones, seasons | **Not engine-tested** |
+| Collision, wind | Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway. Elsewhere **not engine-tested** |
+| Bones, seasons | **Not engine-tested** |
 | `--target ue5.7`: assembly and skinning | **Not engine-tested** |
 
 ## 14. What the version number promises
