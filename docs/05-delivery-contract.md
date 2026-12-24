@@ -733,6 +733,7 @@ A limb's centre line at g, from 0 at its foot to 1 at its tip, is foot + 2 q1 g 
 
 **Per vertex**, each number from 0 to 1. `TEXCOORD_2` and `st2`: limb / 65535, then g. `TEXCOORD_3` and `st3`: share of the twig's turn, then 16 bits (65535 × the number):
 the upper 6 say which way the leaf flutters, the lower 10 how far, as a share of the longest stroke. Importers may flip the second number of a UV set; roots have g = 0.
+A mesh without these sets has 0 for all of them. **Keep them in 32-bit floats.** Half floats still hold limb numbers up to 2047, but shift g by up to 1 in 4096 and destroy the 16 bits of the leaf.
 
 **Per placed part**, `_WIND` and `sylva:wind`: limb, g, twig share at the part's foot, and what the part's farthest point adds. For a placed vertex:
 limb = the part's; g = the part's + its own; twig share = foot + gain × its own; its leaf stroke grows with the part's scale and its flutter direction turns with the part.
