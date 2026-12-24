@@ -1557,8 +1557,7 @@ mod tests {
             let mut pose = Pose::at_limit(&block, m);
             pose.wind.size = 0.06;
             pose.tips[1..].fill(Vec3::ZERO);
-            for k in 0..g.organs.len() {
-                let x = g.organs.position[k];
+            for (k, &x) in g.organs.position.iter().enumerate() {
                 let is = moved(x, w.organ(k).vertex(Address::STILL), &pose);
                 far = far.max(is.distance(move_far(x, x.y / w.height, &pose)));
                 own_height = own_height.max(is.distance(moved(x, w.body(BranchId(0), Vec3::Y * x.y), &pose)));
