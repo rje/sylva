@@ -1,0 +1,151 @@
+# Sylva Species Recipe — Southern Maidenhair Fern (Adiantum capillus-veneris)
+# Sizes come from the sources in quality/species/maidenhair_fern.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "maidenhair_fern"
+display_name = "Southern Maidenhair Fern (Adiantum capillus-veneris)"
+family = "fern"
+solver = "fern"
+default_seed = 8515
+accent_roughness = 0.6
+
+[growth]
+height = 0.34
+crown_radius = 0.26
+crown_base = 0.0
+trunk_radius = 0.02
+exposed_roots = 0
+
+[wind]
+sway = 0.02
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "fibrous_fern"
+base_color = [0.09, 0.065, 0.045]
+crevice_color = [0.1, 0.09, 0.07]
+upper_color = [0.09, 0.065, 0.045]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.0165
+leaf_width = 0.0185
+twig_length = 0.033
+summer_color = [0.15, 0.31, 0.062]
+spring_color = [0.18, 0.34, 0.065]
+autumn_color = [0.16, 0.27, 0.06]
+sss_color = [0.4, 0.62, 0.14]
+roughness = 0.62
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+frond_length = [0.32, 0.46]
+frond_count = [22, 34]
+fan_length = [0.014, 0.020]
+
+[assembly]
+veins = "along"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.012
+width = 0.05
+outline = [[0.0, 1.0], [0.7, 0.8], [1.0, 0.3]]
+lumps = [0.15, 5]
+color = [0.09, 0.065, 0.045]
+grows = [
+  { part = "frond", arrange = "ground", count = [[24, 34]], reach = [0.0, 0.035], lean = [6, 62], size = [1.0, 0.92], jitter = 1.0 },
+  { part = "crozier", arrange = "ground", count = [[2, 4]], reach = [0.0, 0.03], lean = [5, 25], jitter = 1.0, seasons = ["spring", "summer"] },
+]
+
+# A wiry black stalk, half of it bare, whose thread-like branches carry separate leaflets.
+[[assembly.part]]
+name = "frond"
+shape = "stem"
+material = "flesh"
+variants = 12
+length = 0.38
+width = 0.0016
+uneven = 1.0
+outline = [[0.0, 1.2], [0.5, 0.8], [1.0, 0.25]]
+curl = [-45, -95]
+curl_at = [0.25, 1.0]
+wiggle = 9
+sides = 5
+rings = 26
+color = [0.025, 0.014, 0.012]
+grows = [
+  { part = "branch", count = [[8, 11]], from = 0.42, to = 0.90, turn = 180, flat = true, lean = [40, 55], size = [0.35, 1.0], sink = 0.5, jitter = 0.6, bake = true },
+  { part = "leaflet", count = [[4, 5]], from = 0.88, to = 1.0, turn = 180, flat = true, lean = [15, 55], size = [0.75, 0.9], sink = 0.5, jitter = 0.7, bake = true },
+]
+
+[[assembly.part]]
+name = "branch"
+shape = "stem"
+material = "flesh"
+length = 0.085
+width = 0.0009
+uneven = 0.6
+outline = [[0.0, 1.0], [1.0, 0.4]]
+curl = [-25, -45]
+wiggle = 10
+sides = 4
+rings = 10
+color = [0.03, 0.016, 0.013]
+grows = [
+  { part = "leaflet", count = [[7, 10]], from = 0.16, to = 1.0, turn = 180, flat = true, lean = [18, 62], size = [0.8, 1.05], sink = 0.5, jitter = 0.8, bake = true, inherit = true },
+]
+
+[[assembly.part]]
+name = "leaflet"
+shape = "stem"
+material = "flesh"
+length = 0.006
+width = 0.0006
+sides = 3
+rings = 3
+color = [0.03, 0.016, 0.013]
+grows = [{ part = "fan", arrange = "tip", flat = true, lean = [0, 0], jitter = 0.8, sink = 0.5, bake = true }]
+
+# Fan-shaped, wedge-based, its outer edge cut into lobes.
+[[assembly.part]]
+name = "fan"
+shape = "paddle"
+length = 0.0165
+width = 0.0185
+uneven = 1.0
+outline = [[0.0, 0.05], [0.25, 0.40], [0.55, 0.85], [0.75, 1.0], [0.9, 0.86], [1.0, 0.42]]
+thickness = [[0.0, 0.0]]
+hollow = [30, 30]
+curl = [-20, -20]
+wave = [3, 0.05]
+cuts = { count = [2, 3], depth = [0.35, 0.45], gap = 0.22, round = 0.0, slant = [55, 20] }
+sides = 6
+rings = 9
+color = [0.15, 0.31, 0.062]
+edge_color = [0.24, 0.30, 0.10]
+edge = 0.06
+mottle = 0.2
+
+[[assembly.part]]
+name = "crozier"
+shape = "stem"
+material = "flesh"
+variants = 3
+length = 0.15
+width = 0.0022
+curl = [560, 560]
+curl_at = [0.72, 1.0]
+sides = 5
+rings = 50
+color = [0.09, 0.03, 0.025]
+tip_color = [0.32, 0.24, 0.10]
+tip_from = 0.7
