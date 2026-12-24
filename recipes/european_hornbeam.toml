@@ -1,0 +1,134 @@
+# European Hornbeam (Carpinus betulus). Muscular fluted grey trunk, many steep slender limbs, flat sprays of pleated leaves.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "european_hornbeam"
+display_name = "European Hornbeam (Carpinus betulus)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 23633
+age = 1.0
+season = "summer"
+
+[growth]
+height = 17.5                     # full height (m)
+crown_radius = 5.2                # horizontal crown radius (m)
+crown_base = 0.13                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.25               # base trunk radius (m)
+root_flare = 0.7                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.55               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.38                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1600               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 6                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"             # drawn bark
+base_color = [0.3, 0.295, 0.27]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.15, 0.145, 0.13] # cracks, linear RGB [0..1]
+upper_color = [0.33, 0.325, 0.3]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.2                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+top = { fixed = 2.9 }             # height of the sculpted base (m)
+flutes = { count = 6, twist = 0.12, depth = 0.16, top = 2.8, fade = 0.5 } # hollows running up the lower trunk
+flare_decay = 11.7                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 44         # leaves per metre of shoot
+leaf_length = 0.071               # leaf or needle length (m)
+leaf_width = 0.038                # leaf or needle width (m)
+twig_length = 0.55                # length of a twig (m)
+canopy_density = 1.2              # twigs per fork of the outer branches
+summer_color = [0.055, 0.128, 0.034] # linear RGB [0..1]
+spring_color = [0.17, 0.32, 0.06]
+autumn_color = [0.55, 0.4, 0.06]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.5
+twig_color = [0.15, 0.115, 0.09]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+leader = 0.35                     # height share up to which one stem runs
+limbs = [11, 15]                  # main limbs
+limb_gap = [0, 1]
+limb_rise = [0.95, 1.3]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+limb_taper = 0.3
+limb_lift = 0.06
+arch = 0.2
+level = 0.2                       # foliage spread in level tiers
+belt = 0.45                       # height of the widest part of the crown
+dome = 0.42                       # below 0.5 a full dome, above it a cone
+billows = 30
+billow_size = [0.2, 0.34]
+billow_flat = 0.8                 # height of a billow against its width
+gaps = 0.05                       # share of missing billows
+inner = 0.12
+skirt = [1.35, 0.75]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0042
+
+[broadleaf.twig]
+shoots = 6
+shoot_length = [0.3, 0.6]
+radius = [0.0025, 0.001]
+wander = 0.12
+leaf_angle = 55.0
+leaf_hang = 0.08
+flat = 0.95                       # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.06, 0.04, 0.42], [0.2, 0.17, 0.82], [0.42, 0.4, 1.0], [0.64, 0.63, 0.9], [0.84, 0.84, 0.5], [1.0, 1.0, 0]] }
+petiole = 0.009
+fold = [0.03, 0.18]
+sag = [0.02, 0.14]
+teeth = { count = 10, depth = 0.12, lean = 0.8, double = true }
+veins = [11.5, 1.0, 1.0]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.065
+width = 0.032
+count = [1, 1]
+stalk = 0.018
+every = 2.0
+everywhere = 0.3
+summer = [0.24, 0.34, 0.09]
+autumn = [0.36, 0.28, 0.13]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.04
+width = 0.007
+count = [1, 2]
+stalk = 0.004
+every = 5.0
+everywhere = 0.5
+spring = [0.38, 0.42, 0.1]
+
+[individuals]
+height = [13.0, 23.0]
+crown_radius = [4.7, 6.0]
+trunk_radius = [0.205, 0.295]
+leaf_length = [0.052, 0.092]
+leaf_width = [0.028, 0.047]
+petiole_length = [0.0065, 0.0115]

@@ -1,0 +1,253 @@
+# Sylva Species Recipe — Cavendish Banana (Musa acuminata)
+# Sizes come from the sources in quality/species/banana_plant.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "banana_plant"
+display_name = "Cavendish Banana (Musa acuminata)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 8502
+accent_roughness = 0.6
+
+[growth]
+height = 3.55
+crown_radius = 2.0
+crown_base = 0.0
+trunk_radius = 0.12
+exposed_roots = 0
+
+[wind]
+sway = 0.12
+rate = 0.45
+gust = 0.4
+
+[bark]
+style = "green_culm"
+base_color = [0.22, 0.25, 0.09]
+crevice_color = [0.1, 0.07, 0.04]
+upper_color = [0.22, 0.25, 0.09]
+roughness = 0.5
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 1.95
+leaf_width = 0.85
+twig_length = 3.9
+summer_color = [0.115, 0.225, 0.042]
+spring_color = [0.125, 0.24, 0.045]
+autumn_color = [0.115, 0.225, 0.042]
+sss_color = [0.36, 0.55, 0.1]
+roughness = 0.42
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.3, 3.75]
+stem_width = [0.235, 0.258]
+blade_length = [1.75, 2.1]
+blade_width = [0.82, 0.89]
+
+[assembly]
+veins = "across"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "stem", arrange = "ground", count = [[1, 1]], lean = [0, 4] },
+  { part = "sucker", arrange = "ground", count = [[2, 4]], reach = [0.28, 0.55], lean = [4, 14], size = [0.75, 0.35], jitter = 1.0 },
+]
+
+# Leaf sheaths wrapped round each other.
+[[assembly.part]]
+name = "stem"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 2.3
+width = 0.245
+outline = [[0.0, 1.12], [0.08, 1.0], [0.5, 0.9], [0.9, 0.72], [1.0, 0.45]]
+lumps = [0.035, 5]
+sides = 36
+rings = 40
+wiggle = 3
+color = [0.225, 0.285, 0.085]
+foot_color = [0.20, 0.135, 0.07]
+foot_to = 0.35
+valley_color = [0.12, 0.085, 0.045]
+mottle = 0.9
+grows = [
+  { part = "sheath", count = [[7, 9]], from = 0.03, to = 0.75, lean = [2, 3], sink = 0.0, jitter = 0.8 },
+  { part = "dead_leaf", count = [[3, 5]], from = 0.80, to = 0.90, lean = [166, 174], jitter = 0.3, sink = 0.0 },
+  { part = "leaf", count = [[9, 11]], from = 0.90, to = 0.99, turn = 152, lean = [6, 62], size = [0.92, 1.0], sink = 0.4, jitter = 0.7 },
+  { part = "cigar", arrange = "tip", sink = 0.5, lean = [2, 2] },
+  { part = "bunch", arrange = "tip", lean = [28, 28], sink = 0.6, chance = 0.85, age = 0.8 },
+]
+
+[[assembly.part]]
+name = "sucker"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 1.5
+width = 0.17
+outline = [[0.0, 1.2], [0.15, 1.0], [0.9, 0.6], [1.0, 0.4]]
+lumps = [0.03, 5]
+sides = 24
+rings = 20
+color = [0.24, 0.30, 0.09]
+foot_color = [0.21, 0.14, 0.08]
+mottle = 0.8
+grows = [
+  { part = "leaf", count = [[5, 7]], from = 0.82, to = 0.99, turn = 152, lean = [6, 50], size = [0.8, 0.95], sink = 0.4, jitter = 0.7 },
+  { part = "cigar", arrange = "tip", sink = 0.5 },
+]
+
+# A dry strip of old sheath that peels off the stem.
+[[assembly.part]]
+name = "sheath"
+shape = "blade"
+material = "bark"
+variants = 4
+length = 0.75
+width = 0.20
+uneven = 0.9
+outline = [[0.0, 1.0], [0.4, 0.85], [0.8, 0.4], [1.0, 0.05]]
+thickness = [[0.0, 0.02], [1.0, 0.01]]
+curl = [-6, -14]
+hollow = [120, 120]
+wave = [3, 0.05]
+sides = 14
+rings = 14
+color = [0.24, 0.16, 0.085]
+tip_color = [0.34, 0.24, 0.13]
+tip_from = 0.4
+mottle = 0.7
+
+# Stalk and blade.
+[[assembly.part]]
+name = "leaf"
+shape = "stem"
+variants = 10
+length = 0.45
+width = 0.055
+outline = [[0.0, 1.5], [0.25, 1.0], [1.0, 0.62]]
+flat = 0.75
+curl = [-4, -22]
+sides = 10
+rings = 8
+color = [0.24, 0.33, 0.10]
+grows = [{ part = "blade", arrange = "tip", jitter = 0.1, sink = 0.6, bake = true }]
+
+[[assembly.part]]
+name = "blade"
+shape = "paddle"
+length = 1.95
+width = 0.85
+uneven = 0.6
+outline = [[0.0, 0.42], [0.05, 0.72], [0.18, 0.95], [0.4, 1.0], [0.7, 0.95], [0.88, 0.76], [0.97, 0.42], [1.0, 0.18]]
+thickness = [[0.0, 0.045]]
+curl = [-22, -95]
+hollow = [70, -10]
+wave = [4, 0.018]
+cuts = { count = [10, 18], depth = [0.0, 0.95], gap = 0.07, droop = 75, slant = [78, 58] }
+sides = 12
+rings = 46
+color = [0.115, 0.225, 0.042]
+old_color = [0.125, 0.20, 0.045]
+edge_color = [0.26, 0.24, 0.08]
+edge = 0.05
+foot_color = [0.26, 0.36, 0.13]
+foot_to = 0.02
+mottle = 0.2
+
+[[assembly.part]]
+name = "cigar"
+shape = "blade"
+variants = 2
+length = 1.25
+width = 0.07
+outline = [[0.0, 0.8], [0.3, 1.0], [0.8, 0.8], [1.0, 0.1]]
+thickness = [[0.0, 0.8], [0.6, 0.8], [1.0, 0.1]]
+curl = [-8, -12]
+hollow = [30, 30]
+sides = 12
+rings = 18
+color = [0.24, 0.36, 0.09]
+
+[[assembly.part]]
+name = "dead_leaf"
+shape = "paddle"
+variants = 3
+length = 1.5
+width = 0.45
+uneven = 0.8
+outline = [[0.0, 0.2], [0.15, 0.7], [0.5, 1.0], [0.85, 0.8], [1.0, 0.2]]
+thickness = [[0.0, 0.06]]
+curl = [10, 30]
+hollow = [150, 170]
+wave = [5, 0.05]
+cuts = { count = [6, 10], depth = [0.8, 0.95], gap = 0.25, droop = 30, slant = [70, 45] }
+rings = 30
+color = [0.26, 0.17, 0.085]
+old_color = [0.20, 0.13, 0.07]
+mottle = 0.6
+
+[[assembly.part]]
+name = "bunch"
+shape = "stem"
+material = "flesh"
+variants = 2
+length = 1.35
+width = 0.05
+curl = [-168, -168]
+curl_at = [0.0, 0.42]
+outline = [[0.0, 1.2], [0.5, 1.0], [1.0, 0.6]]
+sides = 10
+rings = 26
+color = [0.20, 0.28, 0.08]
+grows = [
+  { part = "finger", arrange = "whorl", count = [[15, 15]], rows = 9, from = 0.42, to = 0.74, lean = [105, 95], size = [0.8, 1.0], sink = 0.2, jitter = 0.35, bake = true },
+  { part = "bud", arrange = "tip", sink = 0.2, bake = true },
+]
+
+[[assembly.part]]
+name = "finger"
+shape = "stem"
+material = "flesh"
+length = 0.19
+width = 0.036
+outline = [[0.0, 0.35], [0.12, 0.45], [0.25, 0.95], [0.7, 1.0], [0.92, 0.6], [1.0, 0.3]]
+curl = [-75, -75]
+sides = 7
+rings = 9
+color = [0.20, 0.31, 0.055]
+tip_color = [0.05, 0.05, 0.03]
+tip_from = 0.94
+
+[[assembly.part]]
+name = "bud"
+shape = "turned"
+material = "flesh"
+length = 0.25
+width = 0.12
+profile = [[0.0, 0.0], [0.5, 0.0], [0.95, 0.25], [1.0, 0.4], [0.75, 0.7], [0.3, 0.93], [0.0, 1.0]]
+ribs = { count = [5, 5], depth = 0.12, sharp = 0.5 }
+sides = 30
+rings = 14
+color = [0.16, 0.030, 0.055]
+tip_color = [0.10, 0.02, 0.04]
+grows = [{ part = "bract", arrange = "whorl", count = [[2, 2]], from = 0.12, to = 0.12, lean = [70, 95], bake = true }]
+
+[[assembly.part]]
+name = "bract"
+shape = "blade"
+material = "flesh"
+length = 0.17
+width = 0.09
+outline = [[0.0, 0.7], [0.5, 1.0], [0.85, 0.6], [1.0, 0.1]]
+thickness = [[0.0, 0.04]]
+hollow = [70, 70]
+curl = [-60, -60]
+sides = 10
+rings = 10
+color = [0.20, 0.035, 0.05]

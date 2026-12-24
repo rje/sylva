@@ -1,0 +1,153 @@
+# Sylva Species Recipe — Star Moss (invented)
+# Sizes come from the sources in quality/species/star_moss.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "star_moss"
+display_name = "Star Moss (invented)"
+family = "fungi"
+solver = "fungi"
+default_seed = 8522
+accent_roughness = 0.7
+
+[growth]
+height = 0.15
+crown_radius = 0.22
+crown_base = 0.0
+trunk_radius = 0.05
+exposed_roots = 0
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "fibrous_fern"
+base_color = [0.012, 0.036, 0.036]
+crevice_color = [0.006, 0.02, 0.02]
+upper_color = [0.012, 0.036, 0.036]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.002
+leaf_width = 0.0009
+twig_length = 0.01
+summer_color = [0.013, 0.045, 0.045]
+spring_color = [0.013, 0.045, 0.045]
+autumn_color = [0.013, 0.045, 0.045]
+sss_color = [0.03, 0.1, 0.09]
+roughness = 0.75
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+plant_width = [0.30, 0.58]
+plant_length = [0.075, 0.125]
+stalk_length = [0.040, 0.055]
+arm_length = [0.0108, 0.0145]
+
+[assembly]
+veins = "plain"
+seedling = 0.3
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.100
+width = 0.42
+profile = [[0.0, -0.1], [0.97, -0.1], [1.0, 0.05], [0.93, 0.38], [0.74, 0.70], [0.42, 0.92], [0.0, 1.0]]
+lumps = [0.02, 4]
+sides = 72
+rings = 40
+color = [0.007, 0.022, 0.022]
+grows = [
+  { part = "tuft", arrange = "surface", spacing = 0.0043, from = 0.10, to = 0.997, sink = 0.0, size = [0.85, 1.15], jitter = 0.9 },
+  { part = "stalk", arrange = "surface", spacing = 0.028, from = 0.30, to = 0.985, sink = 0.0, facing = 0.12, lean = [0, 0], jitter = 0.35, seasons = ["spring", "summer"] },
+  { part = "stubble", arrange = "surface", spacing = 0.028, from = 0.30, to = 0.985, sink = 0.0, facing = 0.12, jitter = 0.8, seasons = ["autumn", "winter"] },
+]
+
+[[assembly.part]]
+name = "tuft"
+shape = "stem"
+variants = 6
+length = 0.0016
+width = 0.0008
+sides = 3
+rings = 2
+color = [0.012, 0.040, 0.040]
+grows = [{ part = "leaflet", count = [[7, 7]], from = 0.2, to = 1.0, lean = [10, 66], sink = 0.4, jitter = 0.7, bake = true }]
+
+[[assembly.part]]
+name = "leaflet"
+shape = "paddle"
+length = 0.0030
+width = 0.0013
+outline = [[0.0, 0.8], [0.4, 1.0], [1.0, 0.05]]
+thickness = [[0.0, 0.0]]
+hollow = [60, 60]
+sides = 2
+rings = 2
+color = [0.013, 0.047, 0.047]
+
+# Hair-thin, dark red, all of one length; the star lies flat on its end.
+[[assembly.part]]
+name = "stalk"
+shape = "stem"
+material = "flesh"
+variants = 6
+length = 0.047
+width = 0.0010
+uneven = 0.12
+curl = [-3, 3]
+sides = 5
+rings = 5
+color = [0.12, 0.015, 0.015]
+grows = [
+  { part = "disc", arrange = "tip", sink = 0.0, jitter = 0.35, bake = true },
+]
+
+[[assembly.part]]
+name = "stubble"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.014
+width = 0.0010
+uneven = 1.0
+sides = 4
+rings = 3
+color = [0.12, 0.015, 0.015]
+
+[[assembly.part]]
+name = "disc"
+shape = "turned"
+material = "flesh"
+length = 0.0010
+width = 0.0048
+uneven = 0.1
+profile = [[0.0, 0.0], [1.0, 0.0], [1.0, 0.7], [0.62, 0.8], [0.5, 1.4], [0.0, 1.7]]
+sides = 12
+rings = 9
+color = [0.70, 0.62, 0.22]
+under_color = [0.78, 0.78, 0.74]
+grows = [{ part = "arm", arrange = "whorl", count = [[6, 6]], from = 0.3, to = 0.3, lean = [87, 87], sink = 0.3, jitter = 0.05, bake = true }]
+
+[[assembly.part]]
+name = "arm"
+shape = "blade"
+material = "flesh"
+length = 0.0125
+width = 0.0040
+uneven = 0.1
+outline = [[0.0, 1.0], [0.35, 0.72], [1.0, 0.04]]
+thickness = [[0.0, 0.14], [1.0, 0.1]]
+hollow = [30, 30]
+curl = [6, 6]
+sides = 6
+rings = 6
+color = [0.80, 0.80, 0.76]
+mottle = 0.02

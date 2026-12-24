@@ -1,0 +1,166 @@
+# Sylva Species Recipe — Yellow Iris (Iris pseudacorus) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "yellow_iris"
+display_name = "Yellow Iris (Iris pseudacorus)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 7225
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.2                      # top of the tallest stem (m)
+crown_radius = 0.32
+crown_base = 0.0
+trunk_radius = 0.0052                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 1.1
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.15, 0.23, 0.08]
+crevice_color = [0.0825, 0.1265, 0.044]
+upper_color = [0.15, 0.23, 0.08]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.78
+leaf_width = 0.022
+twig_length = 0.3
+summer_color = [0.105, 0.185, 0.068]
+spring_color = [0.12, 0.225, 0.062]
+autumn_color = [0.34, 0.28, 0.1]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# Flat fans of sword leaves; branched stems among them carry yellow flowers with three hanging falls.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.38, 0.27, 0.13]
+ripe_dry = 0.3
+foot = 0.19
+
+[forb.leaf.sword]
+outline = [[0.0, 0.0, 0.85], [0.25, 0.25, 1.0], [0.6, 0.6, 0.94], [0.85, 0.85, 0.55], [1.0, 1.0, 0.0]]
+bend = 30.0
+late = 2.8
+fold = 5.0
+twist = 28.0
+rib_color = [0.20, 0.30, 0.13]
+rib = [0.7, 0.4]
+grid = [16, 2]
+
+[[forb.tuft]]
+leaf = "sword"
+count = 15.0
+leaves = 8.0
+order = "ranks"
+rise = [70.0, 88.0]
+scale = [0.72, 1.05]
+radius = 0.020
+lean = [1.0, 8.0]
+variants = 6
+
+[[forb.stem]]
+count = 5.0
+height = [0.80, 0.97]
+radius = [1.0, 0.6]
+lean = [1.0, 7.0]
+ring = [0.0, 0.8]
+bow = 6.0
+crooked = 0.010
+variants = 5
+leaves = [{ leaf = "sword", count = 4.0, order = "ranks", span = [0.22, 0.80], rise = [70.0, 72.0], scale = [0.55, 0.30, 0.13] }]
+branches = { count = 2.0, span = [0.56, 0.78], angle = 24.0, lift = 14.0, length = [0.30, 0.20] }
+[[forb.stem.head]]
+kind = "single"
+open = "iris"
+bud = "bud"
+fruit = "pod"
+shown = [0.0, 0.76]
+droop = 0.0
+stray = 8.0
+
+[[forb.bloom.iris.solid]]            # green ovary and tube
+profile = [[0.0036, -0.002], [0.0046, 0.006], [0.0044, 0.018], [0.0028, 0.026], [0.0034, 0.034]]
+sides = 12
+ribs = [3.0, 0.08]
+color = [0.15, 0.25, 0.07]
+top_color = [0.42, 0.44, 0.07]
+[[forb.bloom.iris.petals]]           # green sheath
+at = [40.0, 220.0]
+leafy = true
+size = [0.052, 0.020]
+radius = [0.0036, 0.0036]
+height = [-0.001, -0.001]
+rise = [84.0, 84.0]
+bend = [-4.0, -4.0]
+cup = 70.0
+color = [0.16, 0.25, 0.08]
+grid = [7, 5]
+[[forb.bloom.iris.petals]]           # falls
+at = [0.0, 120.0, 240.0]
+size = [0.066, 0.039]
+shape = [[0.0, 0.22], [0.28, 0.32], [0.48, 0.82], [0.68, 1.0], [0.88, 0.76], [1.0, 0.25]]
+radius = [0.0024, 0.0024]
+height = [0.032, 0.032]
+rise = [42.0, 42.0]
+bend = [128.0, 128.0]
+late = 0.9
+cup = -26.0
+ruffle = 0.05
+color = [0.84, 0.62, 0.015]
+foot_color = [0.56, 0.24, 0.02]
+foot = 0.55
+grid = [15, 9]
+[[forb.bloom.iris.petals]]           # style arms arching over the falls
+at = [0.0, 120.0, 240.0]
+size = [0.040, 0.013]
+shape = [[0.0, 0.45], [0.4, 0.75], [0.8, 1.0], [1.0, 0.85]]
+cut = [2.0, 0.25]
+radius = [0.0014, 0.0014]
+height = [0.033, 0.033]
+rise = [66.0, 66.0]
+bend = [72.0, 72.0]
+cup = -45.0
+color = [0.86, 0.68, 0.06]
+grid = [10, 5]
+[[forb.bloom.iris.petals]]           # small upright inner petals
+at = [60.0, 180.0, 300.0]
+size = [0.027, 0.0085]
+radius = [0.0022, 0.0022]
+height = [0.032, 0.032]
+rise = [70.0, 70.0]
+bend = [8.0, 8.0]
+cup = 30.0
+color = [0.84, 0.64, 0.03]
+grid = [7, 5]
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0036, -0.002], [0.0050, 0.010], [0.0066, 0.032], [0.0050, 0.052], [0.0010, 0.070]]
+sides = 12
+color = [0.15, 0.25, 0.075]
+top_color = [0.70, 0.56, 0.05]
+[[forb.bloom.pod.solid]]
+profile = [[0.0034, -0.002], [0.0075, 0.008], [0.0098, 0.024], [0.0094, 0.042], [0.0050, 0.056], [0.0012, 0.064]]
+sides = 15
+ribs = [3.0, 0.14]
+color = [0.17, 0.24, 0.075]
+top_color = [0.24, 0.21, 0.08]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [1.03, 1.4]
+leaf_length = [0.65, 0.85]
+leaf_width = [0.017, 0.028]
+shoot_count = [11, 21]
+stem_count = [4, 7]

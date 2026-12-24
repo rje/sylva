@@ -28,11 +28,50 @@ pub struct CrownParams {
     pub bare_when_young: f32,
     /// Radius of a cushion of foliage in an `open` crown, as a share of the length of the limb that carries it.
     pub cushion: f32,
+    pub needles: NeedleForm,
+}
+
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConeForm {
+    /// Long cones of thin scales that hang (spruce).
+    #[default]
+    Hanging,
+    /// The same, standing on the boughs (fir, larch).
+    Upright,
+    /// Round ones made of a few shields, or berries.
+    Ball,
+}
+
+/// Needles and scale leaves of conifer twigs. The defaults are those of a spruce, a pine or a cypress, as the leaf shape says.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct NeedleForm {
+    /// 0 = all round the shoot, 1 = combed into two flat ranks; for scale leaves, shoots that fork in one plane.
+    pub flat: f32,
+    /// Colour of the underside of needles whose two sides differ.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub under: Option<[f32; 3]>,
+    /// Needles that spring from one point; 0 = one, or two on a pine.
+    pub bundle: u32,
+    /// Distance between those points along the shoot (m); not used by pines.
+    pub gap: f32,
+    /// Length of the spurs that carry them (m); 0 = they ring the shoot itself.
+    pub spur: f32,
+    pub cone: ConeForm,
+    /// Height in the crown from which cones grow, as a share.
+    pub cones_from: f32,
+}
+
+impl Default for NeedleForm {
+    fn default() -> Self {
+        Self { flat: 0.0, under: None, bundle: 0, gap: 0.01, spur: 0.0, cone: ConeForm::Hanging, cones_from: 0.62 }
+    }
 }
 
 impl Default for CrownParams {
     fn default() -> Self {
-        Self { habit: CrownHabit::Tiered, rise: [10.0, 50.0], widest: 0.35, bare_when_young: 0.05, cushion: 0.30 }
+        Self { habit: CrownHabit::Tiered, rise: [10.0, 50.0], widest: 0.35, bare_when_young: 0.05, cushion: 0.30, needles: NeedleForm::default() }
     }
 }
 

@@ -260,6 +260,8 @@ mod tests {
             shrub: None,
             vine: Default::default(),
             rosette: None,
+            assembly: None,
+            forb: None,
             palm: None,
             conifer: None,
             variant: None,

@@ -1,0 +1,96 @@
+# Sylva Species Recipe — Garden Croton (Codiaeum variegatum) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "garden_croton"
+display_name = "Garden Croton (Codiaeum variegatum)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "garden_croton"
+default_seed = 4232
+accent_roughness = 0.6          # flowers and fruit
+
+[growth]
+height = 1.35                      # target height (m)
+crown_radius = 0.58                # half the width (m)
+crown_base = 0.18                 # share of the height where foliage begins
+trunk_radius = 0.016               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.5                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "smooth_grey"
+base_color = [0.27, 0.23, 0.18]   # old wood
+crevice_color = [0.13, 0.11, 0.09]
+upper_color = [0.28, 0.27, 0.15]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.165
+leaf_width = 0.058
+twig_length = 0.24                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.04, 0.09, 0.022]
+spring_color = [0.09, 0.115, 0.03]
+autumn_color = [0.085, 0.1, 0.028]
+sss_color = [0.4, 0.36, 0.08]    # light through a leaf
+roughness = 0.16
+twig_color = [0.17, 0.22, 0.07]   # young shoots
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.24, 0.33, 0.04]
+flush = [0.4, 0.35, 0.3, 0.25]
+stems = 6.0
+base = 0.09
+fork = 0.4
+heaps = 14
+apart = 0.35
+uneven = 0.7
+tall = 1.3
+spacing = 0.19
+upright = 0.68
+inside = 0.1
+shoot_radius = 0.004
+side_shoots = 1
+internode = 0.0125
+leaves = "spray"
+aged_color = [0.42, 0.045, 0.030]
+
+[shrub.ribbed]
+ribs = 9
+pillow = 0.02
+vein_color = [0.62, 0.38, 0.030]
+blotch = 0.24
+blotch_color = [0.52, 0.32, 0.03]
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.12], [0.15, 0.15, 0.62], [0.38, 0.38, 1.0], [0.65, 0.65, 0.82], [0.88, 0.88, 0.34], [1.0, 1.0, 0.0]] }
+petiole_color = [0.35, 0.2, 0.05]
+petiole = 0.014
+fold = [0.05, 0.35]
+sag = [0.05, 0.4]
+veins = [9.0, 1.0, 0.0]
+
+[shrub.spray]
+per_node = 1
+open = [35.0, 85.0]
+bare = 0.4
+crowd = 0.25
+side_angle = 40.0
+side_length = 0.7
+hang = 0.22
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.85, 2.0]
+crown_radius = [0.42, 0.8]
+leaf_length = [0.13, 0.2]
+leaf_width = [0.046, 0.072]

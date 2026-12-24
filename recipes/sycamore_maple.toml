@@ -1,0 +1,130 @@
+# Sycamore Maple (Acer pseudoplatanus). Heavy dense dome of big five-lobed leaves on red stalks, winged seed pairs.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "sycamore_maple"
+display_name = "Sycamore Maple (Acer pseudoplatanus)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 23209
+age = 1.0
+season = "summer"
+
+[growth]
+height = 24.0                     # full height (m)
+crown_radius = 5.2                # horizontal crown radius (m)
+crown_base = 0.18                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.25               # base trunk radius (m)
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.4                       # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1350               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"            # drawn bark
+base_color = [0.25, 0.205, 0.175] # lower trunk, linear RGB [0..1]
+crevice_color = [0.17, 0.09, 0.055] # cracks, linear RGB [0..1]
+upper_color = [0.27, 0.25, 0.225] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.25                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 29.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "maple_palmate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 23         # leaves per metre of shoot
+leaf_length = 0.132               # leaf or needle length (m)
+leaf_width = 0.14                 # leaf or needle width (m)
+twig_length = 0.65                # length of a twig (m)
+canopy_density = 1.05             # twigs per fork of the outer branches
+summer_color = [0.04, 0.092, 0.026] # linear RGB [0..1]
+spring_color = [0.15, 0.25, 0.05]
+autumn_color = [0.48, 0.33, 0.06]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.24, 0.18, 0.14]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+leader = 0.45                     # height share up to which one stem runs
+limbs = [7, 10]                   # main limbs
+limb_rise = [0.6, 1.2]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+limb_taper = 0.4
+arch = 0.12
+belt = 0.42                       # height of the widest part of the crown
+dome = 0.4                        # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.22, 0.38]
+gaps = 0.06                       # share of missing billows
+inner = 0.12
+skirt = [1.3, 0.7]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.6]
+radius = [0.0045, 0.0026]
+wander = 0.08
+opposite = true
+leaf_angle = 62.0
+leaf_hang = 0.2
+flat = 0.35                       # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { lobes = [[-96, 0.52, 0.3], [-48, 0.88, 0.42], [0, 1.0, 0.46], [48, 0.88, 0.42], [96, 0.52, 0.3]], web = 0.56 }
+petiole = 0.11
+fold = [0.02, 0.12]
+sag = [0.03, 0.18]
+teeth = { count = 5, depth = 0.13, lean = 0.7 }
+petiole_color = [0.3, 0.085, 0.05]
+under = [0.13, 0.185, 0.1]        # paler or coloured lower side
+
+[[broadleaf.fruit]]
+kind = "key"
+length = 0.04
+width = 0.012
+count = [8, 14]
+stalk = 0.05
+every = 1.0
+everywhere = 0.1
+summer = [0.24, 0.28, 0.07]
+autumn = [0.3, 0.17, 0.08]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.15
+width = 0.016
+count = [1, 1]
+stalk = 0.03
+every = 1.0
+everywhere = 0.3
+spring = [0.38, 0.42, 0.09]
+
+[individuals]
+height = [19.5, 30.0]
+crown_radius = [4.2, 6.0]
+trunk_radius = [0.205, 0.295]
+leaf_length = [0.128, 0.15]
+leaf_width = [0.115, 0.149]
+petiole_length = [0.075, 0.16]

@@ -32,7 +32,6 @@ What lost, for step 8 or when the user asks:
 - `sylva:tint` stops at 4.0; the dead snag's brightest bark needs about 4.75 and comes out up to 16% too dark in MAGE, and the fern touches the limit too.
 - `has_accent` is true for a young oak although no detail level holds an acorn, so engines load three textures for nothing.
 - `bone_count` is 0 for the dead snag while `cost_nanite.bones` is 4. No reader uses either.
-- `engines/unreal/sylva_import.py` takes every texture that does not end in `_albedo` or `_normal` for a linear mask, also `impostor_atlas*` and `*_base_color`. Its materials do not use them yet.
 
 ## Recipe sizes against sources, for step 8
 Each definition in `quality/species/` lists its recipe's mismatches under `build.hard` ("Recipe ..."). The large ones: moss leaves ten times too long and wide; echeveria leaf twice too long, over three

@@ -5,7 +5,7 @@
 
 A folder comes from `sylva build <species> --gltf --reference`. Prints one IMPORT line per plant: PASS, FAIL, or NOT RUN when there is no editor.
 Passes when every part arrives with its material and as a Nanite mesh, the outline is within 1% and coverage within 10% of Sylva's in every view. Light is not
-compared: Unreal's leaves, sky and exposure are its own.
+compared: Unreal's leaves, sky and exposure are its own. The number of capsules is printed, not judged.
 The project it uses is made in target/unreal on first use. UE_ROOT names another editor than the one in /Users/Shared/Epic Games/UE_5.7.
 """
 
@@ -177,7 +177,7 @@ def check(folder):
             r["problems"].append(f"view {k} does not match")
     r["views"], r["pass"] = views, bool(views) and not r["problems"]
     done.write_text(json.dumps(r, indent=1))
-    print(f"IMPORT {'PASS' if r['pass'] else 'FAIL'} {folder.name} in Unreal {r['engine']}: {r['instances']} parts placed; "
+    print(f"IMPORT {'PASS' if r['pass'] else 'FAIL'} {folder.name} in Unreal {r['engine']}: {r['instances']} parts placed, {r['capsules']} capsules; "
           + "; ".join(f"outline {v['outline']:.3f} coverage {v['coverage']:.3f}" for v in views) + "".join(f"; {p}" for p in r["problems"]))
     return r["pass"]
 

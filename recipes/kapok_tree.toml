@@ -1,0 +1,134 @@
+# Kapok Tree (Ceiba pentandra). Plank buttresses under a clean pale bole, level limbs in tiers that make a wide flat crown, hand-shaped leaves.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "kapok_tree"
+display_name = "Kapok Tree (Ceiba pentandra)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 26513
+age = 1.0
+season = "summer"
+
+[growth]
+height = 38.0                     # full height (m)
+crown_radius = 14.0               # horizontal crown radius (m)
+crown_base = 0.5                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.86               # base trunk radius (m)
+root_flare = 1.2                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.3                       # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1350               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 8                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"             # drawn bark
+base_color = [0.42, 0.405, 0.36]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.24, 0.22, 0.19] # cracks, linear RGB [0..1]
+upper_color = [0.44, 0.43, 0.38]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.08                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+top = { fixed = 5.2 }             # height of the sculpted base (m)
+flare = 0.5
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+flutes = { count = 6, twist = 0.03, depth = 0.42, top = 5.0, fade = 1.3 } # hollows running up the lower trunk
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 16         # leaves per metre of shoot
+leaf_length = 0.155               # leaf or needle length (m)
+leaf_width = 0.24                 # leaf or needle width (m)
+twig_length = 1.15                # length of a twig (m)
+canopy_density = 0.95             # twigs per fork of the outer branches
+summer_color = [0.058, 0.13, 0.034] # linear RGB [0..1]
+spring_color = [0.13, 0.24, 0.05]
+autumn_color = [0.4, 0.33, 0.07]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.28, 0.27, 0.2]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0.88                     # height share up to which one stem runs
+taper = 0.3
+limbs = [9, 12]                   # main limbs
+limb_rise = [0.1, 0.35]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.75, 0.95]
+limb_taper = 0.25
+limb_lift = 0.01
+limb_hold = 0.08
+arch = 0.08
+level = 0.75                      # foliage spread in level tiers
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.32                       # below 0.5 a full dome, above it a cone
+billows = 34
+billow_size = [0.14, 0.25]
+billow_flat = 0.42                # height of a billow against its width
+gaps = 0.12                       # share of missing billows
+inner = 0.08
+skirt = [1.05, 0.08]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.011
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.6]
+radius = [0.0092, 0.0058]
+wander = 0.1
+leaf_angle = 62.0
+leaf_hang = 0.15
+flat = 0.2                        # 1 = leaves and shoots in one plane
+bunched = 0.55                    # leaves crowd at the ends of shoots
+spring_leaves = 0.4               # share of the leaves out at flowering time
+thorns = { length = [0.01, 0.015], every = 12.0, color = [0.27, 0.25, 0.2] }
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.08, 0.07, 0.4], [0.24, 0.23, 0.85], [0.42, 0.42, 1.0], [0.62, 0.62, 0.82], [0.8, 0.8, 0.46], [0.92, 0.92, 0.17], [1.0, 1.0, 0]] }
+petiole = 0.16
+fold = [0.03, 0.18]
+sag = [0.05, 0.28]
+divided = { fingers = true, pairs = [6, 8], leaflet = [0.145, 0.04], angle = 128.0, droop = 0.28, taper = 0.35 }
+under = [0.1, 0.18, 0.07]         # paler or coloured lower side
+veins = [12.0, 1.0, 0.5]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.17
+width = 0.052
+count = [1, 3]
+stalk = 0.06
+every = 0.3
+chance = 0.5
+everywhere = 0.12
+summer = [0.17, 0.25, 0.06]
+autumn = [0.22, 0.145, 0.085]
+spring = [0.2, 0.13, 0.08]
+
+[individuals]
+height = [29.0, 50.0]
+crown_radius = [11.0, 17.0]
+trunk_radius = [0.65, 1.0]
+leaf_length = [0.125, 0.19]
+leaf_width = [0.2, 0.29]
+leaflet_length = [0.11, 0.185]
+leaflet_width = [0.03, 0.052]
+petiole_length = [0.1, 0.22]

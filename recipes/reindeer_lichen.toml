@@ -1,0 +1,119 @@
+# Sylva Species Recipe — Grey Reindeer Lichen (Cladonia rangiferina)
+# Sizes come from the sources in quality/species/reindeer_lichen.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "reindeer_lichen"
+display_name = "Grey Reindeer Lichen (Cladonia rangiferina)"
+family = "fungi"
+solver = "fungi"
+default_seed = 8505
+accent_roughness = 0.9
+
+[growth]
+height = 0.068
+crown_radius = 0.16
+crown_base = 0.0
+trunk_radius = 0.05
+exposed_roots = 0
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "fibrous_fern"
+base_color = [0.14, 0.135, 0.11]
+crevice_color = [0.07, 0.065, 0.05]
+upper_color = [0.14, 0.135, 0.11]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.02
+leaf_width = 0.0015
+twig_length = 0.04
+summer_color = [0.36, 0.37, 0.33]
+spring_color = [0.36, 0.37, 0.33]
+autumn_color = [0.36, 0.37, 0.33]
+sss_color = [0.606, 0.622, 0.558]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+plant_width = [0.22, 0.38]
+stalk_length = [0.017, 0.026]
+
+[assembly]
+veins = "plain"
+seedling = 0.45
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.020
+width = 0.30
+profile = [[0.0, -0.6], [0.9, -0.6], [1.0, -0.1], [0.8, 0.55], [0.4, 0.9], [0.0, 1.0]]
+lobes = { count = [3, 5], depth = 0.14, gap = 0.9 }
+lumps = [0.03, 8]
+sides = 48
+rings = 20
+color = [0.16, 0.155, 0.13]
+grows = [
+  { part = "stalk", arrange = "surface", spacing = 0.0088, from = 0.40, to = 0.99, facing = 0.0, lean = [0, 14], upright = 0.4, size = [0.82, 1.15], jitter = 1.0 },
+]
+
+# Each stalk forks into three or four, again and again; the last twigs nod.
+[[assembly.part]]
+name = "stalk"
+shape = "stem"
+material = "flesh"
+variants = 9
+length = 0.021
+width = 0.0015
+uneven = 0.6
+outline = [[0.0, 1.0], [1.0, 0.72]]
+curl = [-20, 20]
+wiggle = 12
+sides = 5
+rings = 4
+color = [0.36, 0.37, 0.33]
+foot_color = [0.20, 0.20, 0.17]
+grows = [
+  { part = "stalk", arrange = "tip", count = [[3, 4]], lean = [22, 46], shrink = 0.72, sink = 0.6, jitter = 1.0, generations = [0, 1], bake = true },
+  { part = "twig", arrange = "tip", count = [[4, 4]], lean = [25, 60], size = [0.8, 1.1], sink = 0.6, jitter = 1.0, ends = true, bake = true },
+]
+
+[[assembly.part]]
+name = "twig"
+shape = "stem"
+material = "flesh"
+length = 0.0105
+width = 0.0012
+uneven = 1.0
+outline = [[0.0, 1.0], [0.8, 0.7], [1.0, 0.4]]
+curl = [-85, -40]
+sides = 4
+rings = 5
+color = [0.43, 0.44, 0.39]
+tip_color = [0.17, 0.11, 0.075]
+tip_from = 0.86
+grows = [{ part = "twiglet", arrange = "along", count = [[2, 3]], from = 0.45, to = 0.8, lean = [40, 60], sink = 0.5, jitter = 1.0, bake = true }]
+
+[[assembly.part]]
+name = "twiglet"
+shape = "stem"
+material = "flesh"
+length = 0.0055
+width = 0.0010
+outline = [[0.0, 1.0], [1.0, 0.4]]
+curl = [-60, -60]
+sides = 3
+rings = 3
+color = [0.44, 0.45, 0.40]
+tip_color = [0.17, 0.11, 0.075]
+tip_from = 0.8

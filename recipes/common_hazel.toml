@@ -1,0 +1,122 @@
+# Sylva Species Recipe — Common Hazel (Corylus avellana) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "common_hazel"
+display_name = "Common Hazel (Corylus avellana)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "common_hazel"
+default_seed = 4201
+accent_roughness = 0.6          # flowers and fruit
+
+[growth]
+height = 4.2                      # target height (m)
+crown_radius = 2.1                # half the width (m)
+crown_base = 0.28                 # share of the height where foliage begins
+trunk_radius = 0.034               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.4                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "smooth_grey"
+base_color = [0.27, 0.21, 0.15]   # old wood
+crevice_color = [0.15, 0.11, 0.08]
+upper_color = [0.33, 0.26, 0.18]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true
+leaf_length = 0.085
+leaf_width = 0.074
+twig_length = 0.4                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.075, 0.145, 0.034]
+spring_color = [0.1, 0.19, 0.04]
+autumn_color = [0.36, 0.27, 0.04]
+sss_color = [0.2, 0.36, 0.08]    # light through a leaf
+roughness = 0.45
+twig_color = [0.21, 0.14, 0.085]   # young shoots
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.17, 0.304, 0.052]
+flush = [0.6, 0.25, 0.0, 0.0]
+stems = 17.0
+base = 0.30
+fork = 0.28
+heaps = 22
+apart = 0.55
+uneven = 0.8
+tall = 1.2
+spacing = 0.25
+upright = 0.45
+inside = 0.18
+shoot_radius = 0.0034
+side_shoots = 4
+internode = 0.046
+leaves = "spray"
+leafy = [0.85, 1.0, 0.8, 0.0]
+
+[shrub.leaf]
+# Nearly round, with a heart-shaped foot and a short sudden point.
+outline = { rows = [[0.0, 0.0, 0.12], [0.05, -0.03, 0.55], [0.22, 0.2, 0.9], [0.48, 0.48, 1.0], [0.72, 0.73, 0.9], [0.88, 0.88, 0.5], [0.94, 0.94, 0.18], [1.0, 1.0, 0.0]] }
+teeth = { count = 9, depth = 0.13, lean = 0.5, double = true }
+petiole = 0.009
+fold = [0.0, 0.18]
+sag = [0.05, 0.25]
+veins = [6.5, 1.0, 1.0]
+
+[shrub.spray]
+per_node = 1
+open = [55.0, 80.0]
+flat = 1.0
+hang = 0.22
+bare = 0.12
+side_angle = 46.0
+side_length = 0.55
+
+[[shrub.bears]]                   # male catkins on bare twigs
+kind = "catkin"
+place = "nodes"
+seasons = ["winter"]
+share = 0.75
+heads = 4
+count = 3
+foot_stalk = 0.006
+hang = true
+length = 0.075
+width = 0.009
+color = [0.56, 0.48, 0.15]
+center_color = [0.70, 0.60, 0.20]
+stalk_color = [0.30, 0.26, 0.10]
+
+[[shrub.bears]]                   # nuts in ragged husks
+kind = "berry"
+place = "nodes"
+seasons = ["autumn"]
+share = 0.30
+heads = 1
+count = 3
+stalk = 0.012
+foot_stalk = 0.004
+hang = true
+length = 0.018
+width = 0.016
+sepals = 5
+sepal = 0.021
+color = [0.34, 0.19, 0.08]
+stalk_color = [0.20, 0.27, 0.08]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.4, 5.2]
+crown_radius = [1.7, 2.6]
+leaf_length = [0.07, 0.10]
+leaf_width = [0.062, 0.09]

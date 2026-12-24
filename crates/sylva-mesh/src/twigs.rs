@@ -175,6 +175,11 @@ pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, dra
                 t.wood(&[at, foot, foot + hang * 0.012], 0.0032, 0.0032, wood_color(recipe));
                 let (l, r) = (recipe.own("cone_length", 0.13) * t.rng.range(0.93, 1.07), recipe.own("cone_width", 0.0345) * 0.5 * t.rng.range(0.93, 1.07));
                 let shade = t.rng.range(0.85, 1.15);
+                if recipe.crown.needles.cone == sylva_core::ConeForm::Ball {
+                    let shields = recipe.own("cone_scales", 12.0).round().max(3.0) as usize;
+                    conifers::shield_cone(&mut t, foot, hang, l, shields, color * shade);
+                    continue;
+                }
                 cone(&mut t.out.accent, foot + hang * 0.006, hang, l, r, color * shade, draft);
             }
             for k in 0..4 {
@@ -197,6 +202,13 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
     let f = &t.recipe.foliage;
     let wood = wood_color(t.recipe) * t.rng.range(0.85, 1.12);
     t.wood(pts, r0, 0.0005, wood);
+    let form = &t.recipe.crown.needles;
+    if f.deciduous && t.season == Season::Winter && form.spur <= 0.0 {
+        return;
+    }
+    if form.bundle > 0 {
+        return bundles(t, pts, r0, bare, wood);
+    }
     let len: f32 = pts.windows(2).map(|w| w[0].distance(w[1])).sum();
     // Leaves per metre of shoot.
     let n = (len * f.leaves_per_prototype as f32 * t.lush * if t.draft { 0.5 } else { 1.0 }).ceil() as u32;
@@ -215,16 +227,73 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         // They stand closest along the top, where they hide the shoot.
         let a = a + 0.55 * a.cos();
         let ring = (flat * a.cos() + up * if a.sin() < 0.0 { a.sin() * 0.45 } else { a.sin() }).normalize_or(up);
+        // Combed into two ranks: every needle swings out to the side it is on, the upper ones less.
+        let ring = if form.flat > 0.0 { ring.lerp(flat * a.cos().signum() + up * (0.22 * a.sin()), form.flat).normalize_or(flat) } else { ring };
         let end = ((u - 0.90) / 0.10).max(0.0);
         let mut c = leaf_tint(f, t.season, base, u, true, &mut t.rng);
         if t.season == Season::Spring && u > 0.55 {
             // The new year's growth.
             c = c.lerp(f.color_for_season(Season::Spring) * 1.7, 0.8);
         }
-        let d = (tan * (0.80 + 0.9 * end + 0.45 * a.sin().max(0.0)) + ring * 0.80 + up * 0.12 + t.rng.unit_vec3() * 0.14).normalize_or(tan);
+        let d = (tan * ((0.80 + 0.9 * end + 0.45 * a.sin().max(0.0)) * (1.0 - 0.55 * form.flat)) + ring * 0.80 + up * 0.12 + t.rng.unit_vec3() * 0.14).normalize_or(tan);
         let l = f.leaf_length * t.rng.range(0.78, 1.15) * (1.0 - 0.25 * end);
-        let side = d.cross(ring).normalize_or(flat);
-        needle(&mut t.out.foliage, at, d * l, side * (f.leaf_width * if whole { 0.5 } else { 0.75 }), up, c, 0.55 + 0.45 * u, whole);
+        // Flat needles turn their upper side to the sky.
+        let side = d.cross(if form.flat > 0.0 { ring.lerp(up, form.flat) } else { ring }).normalize_or(flat);
+        let side = side * (f.leaf_width * if whole { 0.5 } else { 0.75 });
+        needle(&mut t.out.foliage, at, d * l, side, up, c, 0.55 + 0.45 * u, whole);
+        if let (Some(under), true) = (form.under, whole) {
+            needle(&mut t.out.foliage, at - up * 0.0005, d * l, side, -up, Vec3::from_array(under), 0.55 + 0.45 * u, false);
+        }
+    }
+}
+
+/// Needles that spring together from one point: whorls round the shoot, or rosettes on short spurs, which stay in winter.
+fn bundles(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32, wood: Vec3) {
+    let f = &t.recipe.foliage;
+    let form = &t.recipe.crown.needles;
+    let len: f32 = pts.windows(2).map(|w| w[0].distance(w[1])).sum();
+    let gone = f.deciduous && t.season == Season::Winter;
+    let whole = t.lush > 0.62 && !t.draft;
+    // In the shade fewer, wider needles stand for all.
+    let count = if whole { form.bundle } else { (form.bundle * 3).div_ceil(5).max(2) };
+    let half = f.leaf_width * if whole { 0.5 } else { 0.8 };
+    let nodes = ((len * (1.0 - bare) / form.gap.max(0.001) * if t.draft { 0.5 } else { 1.0 }) as u32).max(1);
+    let base = f.color_for_season(t.season);
+    for i in 0..nodes {
+        let u = bare + (1.0 - bare) * (i as f32 + t.rng.range(0.3, 0.9)) / nodes as f32;
+        let (at, tan) = (sample_poly(pts, u), tangent(pts, u));
+        let (flat, up) = across(tan);
+        let turn = i as f32 * if form.spur > 0.0 { 2.399_963 } else { PI / form.bundle as f32 };
+        let out = (flat * turn.cos() + up * turn.sin()).normalize_or(up);
+        let c = leaf_tint(f, t.season, base, u, true, &mut t.rng);
+        let (hub, axis) = if form.spur > 0.0 {
+            let s = form.spur * t.rng.range(0.7, 1.2);
+            t.wood(&[at, at + out * (s * 0.5), at + out * s], r0.min(0.0016) + 0.0004, 0.0014, wood);
+            (at + out * s, (out + tan * 0.25 + up * 0.25).normalize_or(out))
+        } else {
+            (at, tan)
+        };
+        if gone {
+            continue;
+        }
+        let (x, y) = axis.any_orthonormal_pair();
+        let spin = if form.spur > 0.0 { t.rng.range(0.0, TAU) } else { turn };
+        for k in 0..count {
+            // On a spur they fill a wide bowl; round a shoot they stand off at one angle.
+            let (a, open) = if form.spur > 0.0 {
+                (spin + k as f32 * 2.399_963, 0.25 + 1.5 * ((k as f32 + 0.5) / count as f32).sqrt())
+            } else {
+                (spin + k as f32 / count as f32 * TAU, 1.0)
+            };
+            let d = if form.spur > 0.0 {
+                (axis + (x * a.cos() + y * a.sin()) * open + t.rng.unit_vec3() * 0.12).normalize_or(axis)
+            } else {
+                (tan * 0.62 + (flat * a.cos() + up * a.sin()) + t.rng.unit_vec3() * 0.10).normalize_or(axis)
+            };
+            let l = f.leaf_length * t.rng.range(0.8, 1.12);
+            let side = d.cross(axis).normalize_or(flat) * half;
+            needle(&mut t.out.foliage, hub, d * l, side, up, c * t.rng.range(0.9, 1.1), 0.55 + 0.45 * u, whole);
+        }
     }
 }
 

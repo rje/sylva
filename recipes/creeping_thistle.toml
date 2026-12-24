@@ -1,0 +1,133 @@
+# Sylva Species Recipe — Creeping Thistle (Cirsium arvense) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "creeping_thistle"
+display_name = "Creeping Thistle (Cirsium arvense)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7222
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.95                      # top of the tallest stem (m)
+crown_radius = 0.28
+crown_base = 0.0
+trunk_radius = 0.0034                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.09
+rate = 1.2
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.14, 0.18, 0.065]
+crevice_color = [0.077, 0.099, 0.0358]
+upper_color = [0.14, 0.18, 0.065]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.135
+leaf_width = 0.04
+twig_length = 0.3
+summer_color = [0.07, 0.13, 0.04]
+spring_color = [0.08, 0.15, 0.04]
+autumn_color = [0.24, 0.17, 0.075]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# Leafy shoots that branch at the top into a loose cluster of small lilac brushes; the leaves are crisped and spiny.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.30, 0.21, 0.11]
+ripe_dry = 0.45
+foot = 0.15
+veins = [6.0, 0.9, 0.8]
+
+[forb.leaf.spiny]
+outline = [[0.0, 0.0, 0.40], [0.15, 0.15, 0.80], [0.4, 0.4, 1.0], [0.65, 0.65, 0.82], [0.86, 0.86, 0.42], [1.0, 1.0, 0.0]]
+teeth = { count = 7, depth = 0.62, lean = 0.45, double = true }
+bend = 44.0
+fold = 16.0
+cup = 14.0
+wave = [7.0, 0.42]
+twist = 20.0
+rib_color = [0.32, 0.36, 0.18]
+rib = [0.9, 0.5]
+grid = [16, 3]
+
+[[forb.stem]]
+count = 6.0
+height = [0.76, 1.0]
+radius = [1.0, 0.45]
+lean = [1.0, 6.0]
+bow = 8.0
+crooked = 0.014
+always = true
+leaves = [{ leaf = "spiny", count = 24.0, span = [0.06, 0.92], rise = [22.0, 46.0], scale = [0.9, 1.0, 0.36], on_branches = 4.0 }]
+branches = { count = 7.0, span = [0.58, 0.93], angle = 40.0, lift = 24.0, length = [0.30, 0.12] }
+[[forb.stem.head]]
+kind = "umbel"
+count = 3.0
+stalk = [0.008, 0.030]
+stalk_radius = 0.0009
+angle = [50.0, 5.0]
+open = "brush"
+bud = "bud"
+fruit = "fluff"
+shown = [0.0, 0.70]
+stray = 8.0
+
+[[forb.bloom.brush.solid]]
+profile = [[0.0010, -0.001], [0.0042, 0.0015], [0.0055, 0.0060], [0.0046, 0.0105], [0.0040, 0.0135], [0.0016, 0.0145]]
+sides = 14
+ribs = [7.0, 0.08]
+rough = 0.05
+color = [0.14, 0.17, 0.07]
+top_color = [0.22, 0.12, 0.17]
+[[forb.bloom.brush.florets]]
+count = 70.0
+core = [0.0038, 0.0010]
+height = 0.0128
+fan = 0.42
+length = [0.0095, 0.0105]
+width = 0.0012
+shape = [0.6, 0.6, 0.9]
+color = [0.46, 0.25, 0.47]
+tip_color = [0.62, 0.37, 0.62]
+sides = 3
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0010, -0.001], [0.0038, 0.0015], [0.0050, 0.0055], [0.0036, 0.0105], [0.0010, 0.0130]]
+sides = 14
+ribs = [7.0, 0.08]
+color = [0.14, 0.18, 0.07]
+top_color = [0.26, 0.14, 0.22]
+[[forb.bloom.fluff.solid]]
+profile = [[0.0010, -0.001], [0.0042, 0.0015], [0.0058, 0.0060], [0.0054, 0.0105], [0.0050, 0.0125]]
+sides = 14
+ribs = [7.0, 0.08]
+color = [0.24, 0.16, 0.08]
+[[forb.bloom.fluff.florets]]
+count = 150.0
+core = [0.0042, 0.0014]
+height = 0.0115
+fan = 0.75
+length = [0.0150, 0.0130]
+width = 0.00055
+color = [0.62, 0.55, 0.43]
+sides = 3
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.65, 1.3]
+leaf_length = [0.1, 0.18]
+leaf_width = [0.029, 0.054]
+stem_count = [4, 9]
+branch_count = [5, 9]

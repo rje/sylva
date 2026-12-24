@@ -1,0 +1,154 @@
+# Sylva Species Recipe — Common Dandelion (Taraxacum officinale) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "common_dandelion"
+display_name = "Common Dandelion (Taraxacum officinale)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7219
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.2                      # top of the tallest stem (m)
+crown_radius = 0.18
+crown_base = 0.0
+trunk_radius = 0.0021                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.04
+rate = 1.7
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.21, 0.24, 0.1]
+crevice_color = [0.1155, 0.132, 0.055]
+upper_color = [0.21, 0.24, 0.1]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.19
+leaf_width = 0.046
+twig_length = 0.3
+summer_color = [0.08, 0.165, 0.03]
+spring_color = [0.085, 0.18, 0.03]
+autumn_color = [0.085, 0.16, 0.032]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A flat rosette of jagged leaves; bare hollow stalks carry yellow heads, buds and white clocks together.
+[forb]
+seasons = ["bloom", "bloom", "leafy", "leafy"]
+foot = 0.010
+
+[forb.leaf.jagged]
+outline = [[0.0, 0.0, 0.14], [0.15, 0.15, 0.30], [0.38, 0.38, 0.62], [0.6, 0.6, 0.90], [0.78, 0.78, 1.0], [0.92, 0.92, 0.62], [1.0, 1.0, 0.0]]
+teeth = { count = 7, depth = 0.72, lean = -0.85, double = false }
+bend = 36.0
+fold = 14.0
+wave = [5.0, 0.10]
+rib_color = [0.38, 0.40, 0.22]
+rib = [0.95, 0.4]
+grid = [16, 3]
+
+[[forb.tuft]]
+leaf = "jagged"
+leaves = 21.0
+rise = [6.0, 40.0]
+scale = [1.0, 0.62]
+radius = 0.007
+
+[[forb.stem]]
+count = 7.0
+height = [0.60, 1.0]
+radius = [1.0, 0.8]
+lean = [4.0, 24.0]
+bow = -14.0
+crooked = 0.03
+variants = 7
+[[forb.stem.head]]
+kind = "single"
+open = "head"
+bud = "bud"
+fruit = "clock"
+shown = [0.30, 0.86]
+stray = 14.0
+
+[[forb.bloom.head.solid]]
+profile = [[0.0018, -0.001], [0.0055, 0.002], [0.0062, 0.008], [0.0068, 0.0150], [0.0030, 0.0165]]
+sides = 14
+ribs = [7.0, 0.05]
+color = [0.10, 0.16, 0.045]
+top_color = [0.50, 0.42, 0.03]
+[[forb.bloom.head.petals]]           # outer bracts, curled back
+count = 11.0
+leafy = true
+size = [0.0130, 0.0032]
+radius = [0.0045, 0.0045]
+height = [0.0025, 0.0025]
+rise = [-5.0, -5.0]
+bend = [95.0, 95.0]
+color = [0.13, 0.19, 0.06]
+grid = [6, 3]
+[[forb.bloom.head.petals]]           # strap-shaped florets, the outermost longest
+count = 175.0
+spiral = true
+size = [0.0205, 0.0044]
+scale = [1.0, 0.42]
+shape = [[0.0, 0.6], [0.3, 0.9], [0.85, 1.0], [1.0, 0.8]]
+radius = [0.0062, 0.0006]
+height = [0.0138, 0.0168]
+rise = [16.0, 86.0]
+bend = [16.0, -8.0]
+color = [0.84, 0.56, 0.008]
+foot_color = [0.78, 0.48, 0.006]
+grid = [4, 3]
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0018, -0.001], [0.0056, 0.002], [0.0064, 0.008], [0.0050, 0.015], [0.0030, 0.020], [0.0010, 0.022]]
+sides = 14
+ribs = [7.0, 0.07]
+color = [0.11, 0.17, 0.05]
+top_color = [0.46, 0.38, 0.05]
+
+[[forb.bloom.clock.solid]]
+profile = [[0.0018, -0.001], [0.0036, 0.001], [0.0048, 0.0035], [0.0040, 0.0065], [0.0012, 0.0080]]
+sides = 12
+color = [0.36, 0.38, 0.20]
+[[forb.bloom.clock.petals]]
+count = 14.0
+leafy = true
+size = [0.0170, 0.0030]
+radius = [0.0034, 0.0034]
+height = [0.0005, 0.0005]
+rise = [-30.0, -30.0]
+bend = [55.0, 55.0]
+color = [0.17, 0.20, 0.08]
+grid = [6, 3]
+[[forb.bloom.clock.florets]]         # seeds, each with its parachute
+count = 130.0
+core = [0.0046, 0.0044]
+height = 0.0036
+to = 158.0
+fan = 1.0
+length = [0.0140, 0.0140]
+width = 0.00045
+shape = [2.6, 0.5, 0.5]
+color = [0.44, 0.38, 0.26]
+tip_color = [0.80, 0.79, 0.74]
+plume = [16.0, 0.0050]
+sides = 3
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.13, 0.32]
+leaf_length = [0.13, 0.26]
+leaf_width = [0.034, 0.06]
+stem_count = [5, 11]
+leaves_per_shoot = [15, 28]

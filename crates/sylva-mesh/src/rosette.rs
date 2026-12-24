@@ -144,7 +144,7 @@ fn smooth(t: f32) -> f32 {
 }
 
 /// A smooth curve through `points` that never swings past them.
-fn curve(points: &[[f32; 2]], t: f32) -> f32 {
+pub(crate) fn curve(points: &[[f32; 2]], t: f32) -> f32 {
     let Some(i) = points.windows(2).position(|w| t <= w[1][0]) else {
         return points.last().map_or(1.0, |p| p[1]);
     };

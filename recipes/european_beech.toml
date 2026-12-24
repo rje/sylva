@@ -1,0 +1,124 @@
+# European Beech (Fagus sylvatica). Smooth silver-grey bole, flat layered sprays, dense shading dome.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "european_beech"
+display_name = "European Beech (Fagus sylvatica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 21107
+age = 1.0
+season = "summer"
+
+[growth]
+height = 30.5                     # full height (m)
+crown_radius = 9.0                # horizontal crown radius (m)
+crown_base = 0.16                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.6                # base trunk radius (m)
+root_flare = 0.85                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.34                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 3300               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 7                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"             # drawn bark
+base_color = [0.27, 0.275, 0.255] # lower trunk, linear RGB [0..1]
+crevice_color = [0.17, 0.165, 0.15] # cracks, linear RGB [0..1]
+upper_color = [0.31, 0.315, 0.29] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.15                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 17.5                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 18
+leaves_per_prototype = 42
+leaf_length = 0.074               # leaf or needle length (m)
+leaf_width = 0.047                # leaf or needle width (m)
+twig_length = 0.75                # length of a twig (m)
+canopy_density = 1.6              # twigs per fork of the outer branches
+summer_color = [0.052, 0.118, 0.026] # linear RGB [0..1]
+spring_color = [0.2, 0.36, 0.06]
+autumn_color = [0.5, 0.2, 0.04]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.36
+twig_color = [0.12, 0.085, 0.06]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+leader = 0.62                     # height share up to which one stem runs
+taper = 0.3
+limbs = [9, 12]                   # main limbs
+limb_rise = [0.55, 1.3]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+limb_taper = 0.5
+limb_lift = 0.06
+arch = 0.25
+level = 0.2                       # foliage spread in level tiers
+belt = 0.38                       # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 34
+billow_size = [0.2, 0.36]
+billow_flat = 0.8                 # height of a billow against its width
+gaps = 0.0                        # share of missing billows
+inner = 0.12
+skirt = [1.35, 0.75]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.005
+
+[broadleaf.twig]
+shoots = 6
+shoot_length = [0.3, 0.6]
+radius = [0.0032, 0.0011]
+wander = 0.1
+leaf_angle = 52.0
+leaf_hang = 0.08
+flat = 0.65                       # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.06, 0.04, 0.42], [0.2, 0.17, 0.82], [0.42, 0.4, 1.0], [0.64, 0.63, 0.9], [0.84, 0.84, 0.5], [1.0, 1.0, 0]] }
+petiole = 0.007
+fold = [0.02, 0.14]
+sag = [0.02, 0.14]
+under = [0.085, 0.15, 0.05]       # paler or coloured lower side
+veins = [7.0, 1.0, 1.0]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.024
+width = 0.021
+count = [1, 2]
+stalk = 0.018
+every = 1.5
+chance = 0.5
+spines = [60, 0.004]
+summer = [0.16, 0.2, 0.06]
+autumn = [0.2, 0.11, 0.05]
+winter = [0.13, 0.08, 0.045]
+
+[individuals]
+height = [26.5, 33.5]
+crown_radius = [7.2, 10.0]
+trunk_radius = [0.52, 0.7]
+leaf_length = [0.058, 0.092]
+leaf_width = [0.037, 0.058]
+petiole_length = [0.004, 0.0095]

@@ -108,6 +108,8 @@ pub enum BarkStyle {
     CypressFibrous,
     /// Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
     SucculentSkin,
+    /// Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
+    Mottled,
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
@@ -152,6 +154,9 @@ pub struct SpeciesRecipe {
     pub collar: CollarParams,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub herb: Option<crate::HerbForm>,
+    /// Soft plants put together from named leaves and flowers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub forb: Option<crate::ForbForm>,
     /// Shape of an `excurrent` tree's crown.
     #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
     pub crown: crate::CrownParams,
@@ -181,6 +186,9 @@ pub struct SpeciesRecipe {
     pub vine: crate::VineForm,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rosette: Option<crate::RosetteParams>,
+    /// A plant put together from described parts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub assembly: Option<crate::AssemblyForm>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub palm: Option<crate::PalmForm>,
     #[serde(default)]
@@ -611,6 +619,10 @@ pub struct CollarParams {
     pub flare: Option<f32>,
     /// How fast the swelling dies away up the trunk.
     pub flare_decay: f32,
+    /// Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and
+    /// what limbs add to its width sets in over this many metres.
+    #[serde(skip_serializing_if = "nothing")]
+    pub seamless: f32,
     /// Second-order limbs from this radius in metres up are sculpted into the base too.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limbs_from: Option<f32>,
@@ -634,12 +646,18 @@ impl Default for CollarParams {
             flutes: None,
             flare: None,
             flare_decay: 9.0,
+            seamless: 0.0,
             limbs_from: None,
             blend: None,
             second_order: false,
             upper: None,
         }
     }
+}
+
+/// Settings that are off are left out of a written recipe.
+fn nothing(v: &f32) -> bool {
+    *v == 0.0
 }
 
 impl CollarParams {

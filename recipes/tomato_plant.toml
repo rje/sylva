@@ -1,0 +1,172 @@
+# Sylva Species Recipe — Tomato Plant (Solanum lycopersicum) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "tomato_plant"
+display_name = "Tomato Plant (Solanum lycopersicum)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7226
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.32
+
+[growth]
+height = 1.25                      # top of the tallest stem (m)
+crown_radius = 0.36
+crown_base = 0.0
+trunk_radius = 0.0068                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.06
+rate = 1.2
+gust = 0.35
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.17, 0.25, 0.085]
+crevice_color = [0.0935, 0.1375, 0.0468]
+upper_color = [0.17, 0.25, 0.085]
+roughness = 0.72
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.225
+leaf_width = 0.2
+twig_length = 0.3
+summer_color = [0.07, 0.135, 0.036]
+spring_color = [0.08, 0.155, 0.038]
+autumn_color = [0.2, 0.18, 0.05]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.72
+
+# A soft hairy stem with ragged divided leaves, and hanging trusses with red and green fruit and yellow flowers.
+[forb]
+seasons = ["leafy", "bloom", "bloom", "dead"]
+dry_color = [0.26, 0.19, 0.09]
+ripe_dry = 0.3
+foot = 0.02
+veins = [5.5, 0.9, 1.0]
+
+[forb.leaf.ragged]
+outline = [[0.0, 0.0, 0.12], [0.12, 0.10, 0.70], [0.35, 0.33, 1.0], [0.62, 0.62, 0.74], [0.85, 0.85, 0.34], [1.0, 1.0, 0.0]]
+leaflets = [[0.16, 58.0, 0.12], [0.20, -60.0, 0.14], [0.38, 60.0, 0.40], [0.42, -58.0, 0.38], [0.56, 62.0, 0.13], [0.55, -60.0, 0.12], [0.72, 52.0, 0.42], [0.75, -54.0, 0.44], [1.0, 0.0, 0.50]]
+teeth = { count = 5, depth = 0.44, lean = 0.6, double = true }
+stalk = 0.045
+stalk_radius = 0.0024
+stalk_bend = 14.0
+bend = 62.0
+late = 0.9
+fold = 12.0
+cup = -20.0
+pucker = [6.0, 0.9, 0.10]
+wave = [3.0, 0.12]
+rib_color = [0.20, 0.27, 0.10]
+rib = [0.7, 0.3]
+grid = [14, 3]
+
+[[forb.stem]]
+count = 1.0
+height = [1.0, 1.0]
+radius = [1.0, 0.45]
+lean = [2.0, 4.0]
+bow = 14.0
+crooked = 0.03
+always = true
+leaves = [{ leaf = "ragged", count = 22.0, span = [0.10, 0.985], rise = [18.0, 50.0], scale = [0.95, 1.08, 0.45], on_branches = 8.0 }]
+branches = { count = 6.0, span = [0.10, 0.50], angle = 46.0, lift = 30.0, length = [0.55, 0.40] }
+[[forb.stem.head]]
+kind = "panicle"
+count = 6.0
+length = 0.84
+below = 0.12
+stalk = [0.165, 0.110]
+stalk_radius = 0.0022
+stalk_color = [0.20, 0.28, 0.09]
+angle = [68.0, 55.0]
+droop = 85.0
+grains = 32.0
+open = "green"
+fruit = "red"
+bud = "flower"
+shown = [0.45, 0.78]
+scale = [1.0, 0.82]
+stray = 14.0
+on_branches = false
+
+[[forb.bloom.red.solid]]
+profile = [[0.0030, 0.0060], [0.0120, 0.0040], [0.0220, 0.0075], [0.0292, 0.0170], [0.0300, 0.0280], [0.0250, 0.0400], [0.0140, 0.0480], [0.0030, 0.0502]]
+sides = 24
+ribs = [5.0, 0.012]
+color = [0.60, 0.050, 0.012]
+top_color = [0.56, 0.026, 0.010]
+[[forb.bloom.red.solid]]
+profile = [[0.0018, -0.004], [0.0020, 0.004], [0.0024, 0.0085]]
+sides = 7
+color = [0.15, 0.22, 0.06]
+[[forb.bloom.red.petals]]
+count = 6.0
+leafy = true
+size = [0.024, 0.0055]
+radius = [0.0016, 0.0016]
+height = [0.0045, 0.0045]
+rise = [-14.0, -14.0]
+bend = [-40.0, -40.0]
+color = [0.12, 0.20, 0.05]
+grid = [7, 3]
+[[forb.bloom.green.solid]]
+profile = [[0.0026, 0.0055], [0.0105, 0.0036], [0.0195, 0.0068], [0.0256, 0.0152], [0.0262, 0.0250], [0.0218, 0.0355], [0.0120, 0.0425], [0.0026, 0.0445]]
+sides = 24
+ribs = [5.0, 0.012]
+color = [0.13, 0.21, 0.050]
+top_color = [0.30, 0.36, 0.13]
+[[forb.bloom.green.solid]]
+profile = [[0.0018, -0.004], [0.0020, 0.004], [0.0024, 0.0080]]
+sides = 7
+color = [0.15, 0.22, 0.06]
+[[forb.bloom.green.petals]]
+count = 6.0
+leafy = true
+size = [0.022, 0.0055]
+radius = [0.0016, 0.0016]
+height = [0.0042, 0.0042]
+rise = [-14.0, -14.0]
+bend = [-40.0, -40.0]
+color = [0.12, 0.20, 0.05]
+grid = [7, 3]
+[[forb.bloom.flower.petals]]
+count = 6.0
+size = [0.0125, 0.0046]
+shape = [[0.0, 0.8], [0.3, 1.0], [0.7, 0.5], [1.0, 0.0]]
+radius = [0.0012, 0.0012]
+height = [0.006, 0.006]
+rise = [10.0, 10.0]
+bend = [70.0, 70.0]
+color = [0.80, 0.62, 0.02]
+grid = [6, 5]
+[[forb.bloom.flower.solid]]
+profile = [[0.0013, -0.003], [0.0016, 0.004], [0.0022, 0.0065], [0.0019, 0.011], [0.0005, 0.0150]]
+sides = 10
+color = [0.30, 0.34, 0.06]
+top_color = [0.80, 0.52, 0.02]
+[[forb.bloom.flower.petals]]
+count = 6.0
+leafy = true
+size = [0.0110, 0.0024]
+radius = [0.0012, 0.0012]
+height = [0.0045, 0.0045]
+rise = [15.0, 15.0]
+bend = [30.0, 30.0]
+color = [0.14, 0.22, 0.06]
+grid = [5, 3]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.9, 1.75]
+leaf_length = [0.19, 0.248]
+leaf_width = [0.16, 0.225]
+leaf_count = [18, 26]
+trunk_radius = [0.0055, 0.0085]

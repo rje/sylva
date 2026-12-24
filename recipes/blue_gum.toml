@@ -1,0 +1,136 @@
+# Tasmanian Blue Gum (Eucalyptus globulus). Very tall pale mottled trunk, open crown in separate clumps, long sickle leaves hanging edge-on.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "blue_gum"
+display_name = "Tasmanian Blue Gum (Eucalyptus globulus)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 25717
+age = 1.0
+season = "summer"
+
+[growth]
+height = 41.0                     # full height (m)
+crown_radius = 6.6                # horizontal crown radius (m)
+crown_base = 0.42                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.62               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.5                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.22                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 950                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "mottled"                 # drawn bark
+base_color = [0.42, 0.4, 0.34]    # lower trunk, linear RGB [0..1]
+crevice_color = [0.23, 0.225, 0.21] # cracks, linear RGB [0..1]
+upper_color = [0.54, 0.52, 0.44]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.2          # height share of the lower->upper change
+roughness = 0.7
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.02                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 19.3                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 20         # leaves per metre of shoot
+leaf_length = 0.215               # leaf or needle length (m)
+leaf_width = 0.024                # leaf or needle width (m)
+twig_length = 0.95                # length of a twig (m)
+canopy_density = 1.25             # twigs per fork of the outer branches
+summer_color = [0.062, 0.118, 0.052] # linear RGB [0..1]
+spring_color = [0.085, 0.15, 0.065]
+autumn_color = [0.062, 0.118, 0.052]
+sss_color = [0.24, 0.38, 0.12]    # light through the leaf, linear RGB [0..1]
+roughness = 0.36
+twig_color = [0.24, 0.2, 0.1]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0.9                      # height share up to which one stem runs
+taper = 0.4
+limbs = [10, 13]                  # main limbs
+limb_rise = [0.75, 0.6]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 1.0]
+limb_taper = 0.4
+limb_lift = 0.05
+limb_hold = 0.15
+arch = 0.12
+belt = 0.55                       # height of the widest part of the crown
+dome = 0.42                       # below 0.5 a full dome, above it a cone
+billows = 20
+billow_size = [0.24, 0.38]
+gaps = 0.32                       # share of missing billows
+inner = 0.03
+skirt = [1.05, 0.12]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.65]
+radius = [0.0036, 0.0016]
+wander = 0.1
+hanging = 0.45                    # share of hanging whips
+whip = 1.3
+clear = [3.0, 6.0]
+whip_shoots = 4
+leaf_angle = 48.0
+leaf_hang = 0.85
+flat = 0.1                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.08, 0.08, 0.55], [0.22, 0.22, 0.95], [0.4, 0.4, 1.0], [0.6, 0.6, 0.8], [0.8, 0.8, 0.45], [0.92, 0.92, 0.18], [1.0, 1.0, 0]] }
+petiole = 0.028
+fold = [0.0, 0.14]
+sag = [0.05, 0.3]
+petiole_color = [0.3, 0.28, 0.1]
+veins = [14.0, 0.8, 0.2]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.018
+width = 0.026
+count = [1, 1]
+stalk = 0.003
+every = 3.0
+summer = [0.22, 0.26, 0.22]
+autumn = [0.16, 0.13, 0.1]
+winter = [0.24, 0.28, 0.24]
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.012
+width = 0.018
+spines = [130, 0.017]
+count = [1, 1]
+stalk = 0.003
+every = 3.0
+everywhere = 0.25
+spring = [0.72, 0.72, 0.58]
+
+[individuals]
+height = [33.0, 51.0]
+crown_radius = [5.4, 8.6]
+trunk_radius = [0.45, 0.85]
+leaf_length = [0.17, 0.27]
+leaf_width = [0.019, 0.0285]
+petiole_length = [0.018, 0.038]

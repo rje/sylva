@@ -68,6 +68,70 @@ pub struct CrownForm {
     pub strands: u32,
     /// Turn of the strands between the ground and the fork, in radians.
     pub strand_twist: f32,
+    /// Roots in the air that prop up trunk and limbs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub props: Option<PropForm>,
+    /// A trunk that stands on several legs with air between them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub legs: Option<LegForm>,
+    /// Hollows the crown from above: 0 = a dome, near 1 = a thin layer of foliage lying in a bowl, highest at the rim and open in the middle.
+    pub bowl: f32,
+}
+
+/// Legs that stand in a ring, lean or wind round the empty middle, and run together into one trunk. Lengths in metres.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct LegForm {
+    pub count: u32,
+    /// Ribs of wood side by side in each leg: 1 = a round leg, 3 = a flat strap.
+    pub lanes: u32,
+    /// Radius of a rib.
+    pub radius: f32,
+    /// Height at which the legs come together.
+    pub join: f32,
+    /// Height up to which they can be followed as ridges on the trunk.
+    pub top: f32,
+    /// Radius of the ring of legs on the ground, and from `join` upwards.
+    pub ring: [f32; 2],
+    /// How far the ring bulges out half way up.
+    pub belly: f32,
+    /// How late a leg turns in towards the trunk: 1 = a straight line, 2 = an arch.
+    pub arch: f32,
+    /// Turn round the middle between ground and `join`, in degrees.
+    pub turn: f32,
+    /// Radius with which limbs leave the trunk, as a share of the trunk's.
+    pub shoulder: f32,
+}
+
+impl Default for LegForm {
+    fn default() -> Self {
+        Self { count: 5, lanes: 1, radius: 0.15, join: 3.0, top: 3.5, ring: [0.7, 0.3], belly: 0.0, arch: 1.5, turn: 0.0, shoulder: 0.4 }
+    }
+}
+
+/// Roots that leave the wood above the ground and grow down into it. Lengths in metres.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct PropForm {
+    /// Roots that arch out from the trunk like stilts.
+    pub stilts: u32,
+    /// Least and most height at which they leave the trunk.
+    pub stilt_from: [f32; 2],
+    /// Least and most distance from the trunk at which they enter the ground.
+    pub stilt_reach: [f32; 2],
+    pub stilt_radius: f32,
+    /// Roots that hang down from the limbs.
+    pub hanging: u32,
+    /// Share of those that have reached the ground and thickened into pillars.
+    pub rooted: f32,
+    /// Radius of a loose root and of the stoutest pillar.
+    pub hanging_radius: [f32; 2],
+}
+
+impl Default for PropForm {
+    fn default() -> Self {
+        Self { stilts: 0, stilt_from: [0.8, 2.0], stilt_reach: [1.0, 2.5], stilt_radius: 0.05, hanging: 0, rooted: 0.7, hanging_radius: [0.015, 0.08] }
+    }
 }
 
 impl Default for CrownForm {
@@ -96,6 +160,9 @@ impl Default for CrownForm {
             tip_radius: 0.0065,
             strands: 0,
             strand_twist: 1.6,
+            props: None,
+            legs: None,
+            bowl: 0.0,
         }
     }
 }
@@ -128,6 +195,30 @@ pub struct TwigForm {
     pub leaf_hang: f32,
     /// 0 = leaves and side shoots all round the shoot, 1 = all in one plane.
     pub flat: f32,
+    /// 0 = leaves stand all along the shoot, 1 = crowded in a rosette at its end.
+    pub bunched: f32,
+    /// Leaves that spring from one point, on short spurs; 1 = single leaves (or pairs, if `opposite`).
+    pub cluster: u32,
+    /// Share of the summer's leaves that is out while the tree flowers in spring.
+    pub spring_leaves: f32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thorns: Option<ThornForm>,
+}
+
+/// Sharp spines on the shoots.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ThornForm {
+    /// Least and most length (m).
+    pub length: [f32; 2],
+    /// Thorns, or pairs of them, per metre of shoot.
+    pub every: f32,
+    #[serde(default)]
+    pub pairs: bool,
+    /// A shoot ends in a thorn.
+    #[serde(default)]
+    pub tip: bool,
+    pub color: [f32; 3],
 }
 
 impl Default for TwigForm {
@@ -145,6 +236,10 @@ impl Default for TwigForm {
             leaf_angle: 50.0,
             leaf_hang: 0.2,
             flat: 0.5,
+            bunched: 0.0,
+            cluster: 1,
+            spring_leaves: 1.0,
+            thorns: None,
         }
     }
 }
@@ -170,8 +265,22 @@ pub enum FruitKind {
     Key,
     /// Fleshy fruit with a stone.
     Drupe,
-    /// Loose sprays of small flowers with four petals.
+    /// Flowers with `petals` petals.
     Blossom,
+}
+
+/// How the flowers or fruit of one bunch are held.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FruitHold {
+    /// One after another along a common stalk.
+    Spray,
+    /// Each on its own stalk from one point, spreading like the ribs of an umbrella.
+    Umbel,
+    /// A cone of side stalks round a common one.
+    Panicle,
+    /// Each hangs on its own stalk.
+    Loose,
 }
 
 /// One kind of flower or fruit. It is there in the seasons that have a colour.
@@ -186,6 +295,39 @@ pub struct FruitForm {
     pub count: [u32; 2],
     /// Length of the stalk (m).
     pub stalk: f32,
+    /// If absent, a spray for blossom and loose for everything else.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hold: Option<FruitHold>,
+    /// It stands up instead of hanging down.
+    #[serde(default)]
+    pub upright: bool,
+    /// Bunches per metre of shoot, besides the one at its end.
+    #[serde(default = "default_every")]
+    pub every: f32,
+    /// How likely each of those bunches is.
+    #[serde(default = "default_chance")]
+    pub chance: f32,
+    /// Share of the ordinary twigs that bear too; a quarter of all twigs bear anyway.
+    #[serde(default)]
+    pub everywhere: f32,
+    /// Thickness against width: well below 1 for pods and winged seeds.
+    #[serde(default = "default_one")]
+    pub flat: f32,
+    /// How far a fruit is bent sideways, as a share of its length.
+    #[serde(default)]
+    pub bend: f32,
+    /// Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers.
+    #[serde(default)]
+    pub spines: (u32, f32),
+    /// Petals of a blossom.
+    #[serde(default = "default_petals")]
+    pub petals: u32,
+    /// 0 = petals spread flat, 1 = they stand up in a cup.
+    #[serde(default)]
+    pub cup: f32,
+    /// Colour of a blossom's middle.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub center: Option<[f32; 3]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub spring: Option<[f32; 3]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -195,6 +337,11 @@ pub struct FruitForm {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub winter: Option<[f32; 3]>,
 }
+
+fn default_every() -> f32 { 5.0 }
+fn default_chance() -> f32 { 0.75 }
+fn default_one() -> f32 { 1.0 }
+fn default_petals() -> u32 { 4 }
 
 impl FruitForm {
     pub fn color(&self, season: Season) -> Option<Vec3> {

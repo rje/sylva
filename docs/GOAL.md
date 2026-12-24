@@ -56,7 +56,7 @@ In priority order:
 
 For Unreal and Unity, build the importer, materials and an automated import test that runs with one command. Until an editor has run it, report the result as **NOT RUN**, never as a pass. The Unity editor is still missing.
 
-Unreal: `engines/unreal/sylva_import.py` places a plant with its materials and Nanite (23 December 2026). Still open for step 6: assets that are saved in the project, wind, collision, impostors, and the automated test for gate 14.
+Unreal: `engines/unreal/sylva_import.py` saves a plant in the project with materials, Nanite, collision, impostor and wind (24 December 2026). `engines/unreal/check.py` tests the import in one command. It does not import the detail levels.
 
 ## 4. Rules
 

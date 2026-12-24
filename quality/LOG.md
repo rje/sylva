@@ -430,3 +430,14 @@ length, limb numbers in range, roots at 0. The USD file was written but not read
 moments, one wind direction), all 11,080 part feet stay within 7 mm of the wood they sit on, and for 12 parts the nearest wood belongs to another limb.
 Oak: 3,167 parts, at most 6 mm. Two boughs were also looked at in Unreal. The check itself is not corrected yet, so gate 15 still fails.
 Unreal: far needles drawn as voxels ignore World Position Offset, so the crown stood still while the trunk leaned. Plants that move keep triangles.
+
+**Milestone 3 closed by the user's condition (24 December 2026, 01:50).** The condition, given on 23 December: Unreal shots of the six main plants work and are in the changelog,
+and the wind is verified to work there; small unmet limits are listed as known flaws. All six were photographed in Unreal 5.7.4 and looked at. Oak, spruce, fern and grass sway in a 15 m/s
+wind with their parts attached; saguaro and fly agaric stand still, as designed. Known flaws, which gates 13 to 15 still report where they measure them:
+- Spruce: its crown covers 0.83 of Sylva's in Unreal (limit 0.90), so gate 14 fails for it. Oak and saguaro measured 1.00 in one view; the full import check was not run again for them.
+- Gate 15 fails: grass blades stretch 5.17% (limit 5%), oak 42.8 mm between parts and 3.46 px between levels, spruce 313 mm, most likely the check's own error (see above).
+- The oak's top moves 2.2 m at 15 m/s, perhaps too much for a 20 m tree. The far impostor stands still.
+- The fern's shadow follows its fronds. The still shadows seen before came from pictures taken before Unreal's shaders were ready. Not measured again for the grass yet.
+- Detail levels come out too bright in Blender. Unity was not run: no editor is installed.
+- **Not run on the current exports (manifest 2.2) with the final importer:** the Unreal import check for all six (the passes of oak, fern, grass and agaric are older than the wind
+  material, the oak's also had the impostor showing), the Khronos validator, Blender, and Unity's own check script. They are to run during the night.

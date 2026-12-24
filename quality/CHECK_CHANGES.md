@@ -194,3 +194,9 @@ changed since the first version. These parts of the check were wrong and are cor
 - Its message still calls the frame strips for reviewers MISSING, though the user dropped them; so the gate cannot say PASS. Left for whoever decides about the gate.
 - **Suspected, not settled:** a twig's joint is measured on the nearest bark, whichever limb that belongs to. The one large spruce gap that was printed (77 mm) is between a part of limb 177 and
   bark of limb 179. This may be the same mistake as with the oak's crossing shoot, or a real gap. The test that would tell was stopped before it ran.
+
+## Gate 14: the Unreal import check (24 December 2026)
+- Limits unchanged: outline within 1%, coverage within 10%.
+- It sets the wind to zero first, because Sylva's own pictures show the plant at rest. It counts placed parts without the trunk and the impostor, and prints the number of capsules
+  without judging it.
+- Passes of trees and cacti before commit 1f0dffc do not count: the impostor was drawn inside the plant at close range and may have filled gaps in the crown.
