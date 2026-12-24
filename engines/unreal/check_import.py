@@ -105,6 +105,7 @@ def run():
             actor.light_component.set_editor_property("real_time_capture", True)
             actor.light_component.recapture_sky()
     plant = sylva_import.place(FOLDER)
+    sylva_import.wind(speed=0)  # Sylva's own pictures show the plant at rest.
     placed, problems = structure(plant, manifest, sylva_import)
     solid = capsules(plant, sylva_import)
     parts = everything(plant)

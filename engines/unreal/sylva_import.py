@@ -10,15 +10,18 @@ In the editor's Python console, with this folder on the path:
 parts as instances, capsules that stop a player where there is thick wood, and, for tall plants, a flat stand-in for the distance.
 Loading a plant again renews it, also where it stands in levels.
 
-Wind: nothing moves yet, but the data is there for a material. The function MF_Sylva_Wind gives, for each vertex, how freely it moves (0 to 1) and the
-phase of the part it belongs to (radians).
+Wind: plants move by the formula of docs/05-delivery-contract.md, section 12, in World Position Offset. The parameter collection MPC_Sylva_Wind holds the
+speed (m/s, averaged over minutes), the direction it blows to, and the clock; a game sets them there, `wind(speed=9)` does so for the open level.
+A material of your own gets the same motion from the function MF_Sylva_Wind. The flat stand-in for the distance stands still.
 
 Needs the plugins Python Editor Script Plugin, Editor Scripting Utilities and USD Importer.
 """
 
+import array
 import json
 import math
 import os
+import struct
 
 import unreal
 
@@ -26,14 +29,16 @@ ROOT = "/Game/Sylva"
 EDIT = unreal.MaterialEditingLibrary
 ASSETS = unreal.EditorAssetLibrary
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "2"  # Raise it when a shared material changes: projects then get the new one.
+VERSION = "4"  # Raise it when a shared material changes: projects then get the new one.
 # Material slot -> texture prefix. Point colours are stored relative to `tint_reference` in the manifest.
 KINDS = {"Bark": "bark", "Foliage": "leaf", "Accent": "accent"}
 MAPS = {"Albedo": ("albedo", "colour"), "Normal": ("normal", "normal"), "ORM": ("orm", "mask"), "Transmission": ("sss", "mask")}
 IMPOSTOR_MAPS = {"Colour": ("colour", "cutout"), "Normals": ("normal", "picture"), "Depth": ("depth", "picture"), "ORM": ("orm", "picture"),
                  "Transmission": ("transmission", "picture"), "Sunlight": ("sun", "picture")}
-# What each placed part carries for its material: the wind's phase, and its own shade of colour.
-PHASE, SHADE, PART_DATA = 0, 1, 4
+# What each placed part carries for its material: limb, place on it, twig share at the foot and gain, size; then its own shade of colour.
+HELD, SIZE, SHADE, PART_DATA = 0, 4, 5, 8
+ALONE = (-1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0)  # What is not a placed part: its vertices know their limb themselves.
+IMPOSTOR_CODE = {"file": "sylva_impostor.hlsl", "start": "SylvaImpostor s;\n"}
 TRUNK, IMPOSTOR = "Trunk", "Impostor"  # The components that are not placed parts.
 WARM = unreal.LinearColor(0.95, 1.0, 0.45, 1)  # Light through a blade is yellower than its face.
 
@@ -140,6 +145,12 @@ def master(kind):
     if leaf:
         sss = _texture_param(mat, "Transmission", 600, kinds.SAMPLERTYPE_MASKS, "/Engine/EngineMaterials/DefaultNormal")
         EDIT.connect_material_property(_through(mat, base, "", sss, "R"), "", prop.MP_SUBSURFACE_COLOR)
+    # Off for plants that stand still, which then cost nothing.
+    blown = _node(mat, unreal.MaterialExpressionMaterialFunctionCall, -600, 1000, material_function=wind_function())
+    still = _node(mat, unreal.MaterialExpressionConstant3Vector, -600, 1100)
+    choice = _node(mat, unreal.MaterialExpressionStaticSwitchParameter, -300, 1000, parameter_name="Wind", default_value=False)
+    _join((blown, "Offset", choice, "True"), (still, "", choice, "False"))
+    EDIT.connect_material_property(choice, "", prop.MP_WORLD_POSITION_OFFSET)
     EDIT.recompile_material(mat)
     return _finish(mat)
 
@@ -152,22 +163,162 @@ def _through(mat, base, base_pin, mask, mask_pin):
     return b
 
 
+def _wind_settings():
+    """MPC_Sylva_Wind. Made once; what a project sets there stays."""
+    name = "MPC_Sylva_Wind"
+    if ASSETS.does_asset_exist(f"{ROOT}/{name}"):
+        return ASSETS.load_asset(f"{ROOT}/{name}")
+    mpc = _new(name, ROOT, unreal.MaterialParameterCollection, unreal.MaterialParameterCollectionFactoryNew())
+    scalars = []
+    # The wind's time in seconds is Run * the game's time + Moment.
+    for key, value in (("Speed", 5.0), ("Run", 1.0), ("Moment", 0.0)):
+        one = unreal.CollectionScalarParameter()
+        one.set_editor_property("parameter_name", key)
+        one.set_editor_property("default_value", value)
+        scalars.append(one)
+    way = unreal.CollectionVectorParameter()
+    way.set_editor_property("parameter_name", "Direction")
+    way.set_editor_property("default_value", unreal.LinearColor(1, 0, 0, 0))
+    mpc.set_editor_property("scalar_parameters", scalars)
+    mpc.set_editor_property("vector_parameters", [way])
+    ASSETS.save_loaded_asset(mpc)
+    return mpc
+
+
+def wind(speed=None, direction=None, run=None, moment=None):
+    """Sets the wind of the open level until it is closed. The defaults are in MPC_Sylva_Wind."""
+    world, mpc = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world(), _wind_settings()
+    for key, value in (("Speed", speed), ("Run", run), ("Moment", moment)):
+        if value is not None:
+            unreal.MaterialLibrary.set_scalar_parameter_value(world, mpc, key, value)
+    if direction is not None:
+        unreal.MaterialLibrary.set_vector_parameter_value(world, mpc, "Direction", unreal.LinearColor(*direction, 0))
+
+
 def wind_function():
-    """MF_Sylva_Wind: hands a material what the wind has to know. Read it in the vertex shader, such as for World Position Offset."""
+    """MF_Sylva_Wind: the World Position Offset of a plant's vertex. Its texture parameter `Limbs` is the plant's T_<species>_Wind."""
     fn, new = _shared("MF_Sylva_Wind", unreal.MaterialFunction, unreal.MaterialFunctionFactoryNew)
     if not new:
         return fn
-    fn.set_editor_property("description", "How freely a vertex moves (0 to 1) and the phase of its part (radians)")
+    fn.set_editor_property("description", "Moves a Sylva plant in the wind of MPC_Sylva_Wind")
     fn.set_editor_property("expose_to_library", True)
-    uv = _node(fn, unreal.MaterialExpressionTextureCoordinate, -600, 0, coordinate_index=1)
-    weight = _node(fn, unreal.MaterialExpressionComponentMask, -400, 0, r=True, g=False)
-    phase = _node(fn, unreal.MaterialExpressionPerInstanceCustomData, -400, 200, data_index=PHASE, const_default_value=0.0)
-    for k, (name, source) in enumerate((("Weight", weight), ("Phase", phase))):
-        out = _node(fn, unreal.MaterialExpressionFunctionOutput, 0, 200 * k, output_name=name, sort_priority=k)
-        _join((source, "", out, ""))
-    _join((uv, "", weight, ""))
+    turns, places = unreal.MaterialVectorCoordTransformSource, unreal.MaterialPositionTransformSource
+    to = unreal.MaterialVectorCoordTransform
+
+    def turn(source, pin, start, end, y):
+        node = _node(fn, unreal.MaterialExpressionTransform, -700, y, transform_source_type=start, transform_type=end)
+        _join((source, pin, node, ""))
+        return node
+
+    def local(source, y):
+        node = _node(fn, unreal.MaterialExpressionTransformPosition, -700, y, transform_source_type=places.TRANSFORMPOSSOURCE_WORLD,
+                     transform_type=places.TRANSFORMPOSSOURCE_LOCAL)
+        _join((source, "", node, ""))
+        return node
+
+    settings, inputs = _wind_settings(), {}
+    for k, key in enumerate(("Speed", "Run", "Moment", "Direction")):
+        node = _node(fn, unreal.MaterialExpressionCollectionParameter, -1300, 100 * k, collection=settings)
+        node.set_editor_property("parameter_name", key)
+        inputs[key] = (node, "")
+    # The formula's clock turns round after 1024 s without a jump.
+    inputs["Clock"] = (_node(fn, unreal.MaterialExpressionTime, -1300, 400, override_period=True, period=1024.0), "")
+    rest = _node(fn, unreal.MaterialExpressionWorldPosition, -1300, 500,
+                 world_position_shader_offset=unreal.WorldPositionIncludedOffsets.WPT_EXCLUDE_ALL_SHADER_OFFSETS)
+    inputs["At"] = (local(rest, 500), "")
+    inputs["Eye"] = (local(_node(fn, unreal.MaterialExpressionCameraPositionWS, -1300, 600), 600), "")
+    actor, short = _node(fn, unreal.MaterialExpressionActorPositionWS, -1300, 700), _node(fn, unreal.MaterialExpressionTruncateLWC, -700, 700)
+    _join((actor, "", short, ""))
+    inputs["Actor"] = (short, "")
+    way = _node(fn, unreal.MaterialExpressionComponentMask, -1000, 300, r=True, g=True, b=True)
+    _join((inputs["Direction"][0], "", way, ""))
+    inputs["WorldDirection"], inputs["Direction"] = (way, ""), (turn(way, "", turns.TRANSFORMSOURCE_WORLD, to.TRANSFORM_LOCAL, 300), "")
+    for k, key in enumerate(("Limb", "Twig", "Way")):
+        inputs[key] = (_node(fn, unreal.MaterialExpressionTextureCoordinate, -1300, 800 + 100 * k, coordinate_index=1 + k), "")
+    for k, key in enumerate(("PartLimb", "PartPlace", "PartTwig", "PartGain", "PartSize")):
+        inputs[key] = (_node(fn, unreal.MaterialExpressionPerInstanceCustomData, -1300, 1100 + 100 * k, data_index=HELD + k,
+                             const_default_value=ALONE[k]), "")
+    # Which way a leaf flutters: the upper half of an octahedron, eight steps each way, in the part's own space.
+    code = """
+uint bits = uint(round(Way.x));
+float2 q = float2(bits >> 3u, bits & 7u) * (2.0 / 7.0) - 1.0, p = float2(q.x + q.y, q.x - q.y) * 0.5;
+return normalize(float3(p.x, p.y, 1.0 - abs(p.x) - abs(p.y)));"""
+    across = _custom(fn, -1000, 1000, code, 3, ("Way",))
+    _join((*inputs["Way"], across, "Way"))
+    placed = turn(across, "", turns.TRANSFORMSOURCE_INSTANCE, to.TRANSFORM_WORLD, 1000)
+    inputs["Across"] = (turn(placed, "", turns.TRANSFORMSOURCE_WORLD, to.TRANSFORM_LOCAL, 1100), "")
+    inputs["Limbs"] = (_node(fn, unreal.MaterialExpressionTextureObjectParameter, -1300, 1700, parameter_name="Limbs",
+                             sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR,
+                             texture=_table("T_Sylva_Wind", ROOT, [0.0] * 4)), "")
+    code = """
+if (Speed <= 0.0) return 0.0;
+w.Limbs = Limbs;
+float height = w.Row(0u).x;
+w.dir = normalize(float3(Direction.x, 0.0, Direction.y) + float3(1e-6, 0.0, 0.0));
+w.speed = Speed;
+w.delay = dot(Actor, normalize(WorldDirection + float3(1e-6, 0.0, 0.0))) * 0.01 / max(Speed, 1.0);
+w.time = Run * Clock + Moment;
+int3 spot = int3(round(Actor));
+w.seed = asuint(spot.x) * 73856093u ^ asuint(spot.y) * 19349663u ^ asuint(spot.z) * 83492791u;
+float3 at = At.xzy * 0.01;
+// The plant's height as a share of the screen's.
+w.size = 0.5 * height * abs(ResolvedView.ViewToClip._m11) / max(length(Eye.xzy * 0.01 - float3(0.0, 0.5 * height, 0.0)), 0.001);
+// A view without perspective, such as the sun's, has no such size: its shadows show the whole motion.
+if (ResolvedView.ViewToClip._m33 > 0.5) w.size = 1.0;
+uint row = uint(round(Limb.x));
+float g = Limb.y, twig = Twig.x, leaf = Twig.y;
+if (PartLimb >= 0.0)
+{
+    // A placed part: its vertices know their place on the part, the part knows its place on the plant.
+    row = uint(round(PartLimb));
+    g = min(PartPlace + g, 1.0);
+    twig = saturate(PartTwig + PartGain * twig);
+    leaf = min(leaf * PartSize, 1.0);
+}
+float3 moved = w.Move(at, row, g, twig, leaf, normalize(Across.xzy), uint(round(Way.x)));
+return (moved - at).xzy * 100.0;"""
+    move = _custom(fn, -400, 500, code, 3, inputs, file="sylva_wind.hlsl", start="SylvaWind w;\n")
+    _join(*((node, pin, move, key) for key, (node, pin) in inputs.items()))
+    out = _node(fn, unreal.MaterialExpressionFunctionOutput, 200, 500, output_name="Offset")
+    _join((turn(move, "", turns.TRANSFORMSOURCE_LOCAL, to.TRANSFORM_WORLD, 1300), "", out, ""))
     EDIT.update_material_function(fn)
     return _finish(fn)
+
+
+def _moves(manifest):
+    return bool(manifest.get("wind", {}).get("rows"))
+
+
+def _table(name, dest, rows):
+    """The table of limbs as a picture of 32-bit floats, 256 groups of four to a row."""
+    wide, high = 256, -(-len(rows) // 1024)
+    path = os.path.join(_temp(), name + ".dds")
+    head = struct.pack("<4s7I44x", b"DDS ", 124, 0x100F, high, wide, wide * 16, 0, 1) + struct.pack("<2I4s5I", 32, 4, b"DX10", 0, 0, 0, 0, 0)
+    head += struct.pack("<5I", 0x1000, 0, 0, 0, 0) + struct.pack("<5I", 2, 3, 0, 1, 0)
+    with open(path, "wb") as f:
+        f.write(head + array.array("f", rows + [0.0] * (1024 * high - len(rows))).tobytes())
+    task = unreal.AssetImportTask()
+    for key, value in (("filename", path), ("destination_path", dest), ("automated", True), ("replace_existing", True), ("save", False)):
+        task.set_editor_property(key, value)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    os.remove(path)
+    if not task.get_objects():
+        raise RuntimeError("Unreal did not take the table of limbs")
+    tex = task.get_objects()[0]
+    for key, value in (("compression_settings", unreal.TextureCompressionSettings.TC_HDR_F32), ("srgb", False), ("filter", unreal.TextureFilter.TF_NEAREST),
+                       ("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_NO_MIPMAPS), ("never_stream", True)):
+        tex.set_editor_property(key, value)
+    ASSETS.save_loaded_asset(tex)
+    return tex
+
+
+def _farthest(manifest):
+    """Centimetres that no vertex moves beyond, so that Nanite does not drop what the wind carries into view."""
+    rows = manifest["wind"]["rows"]
+    reach = 0.0
+    for i in range(12, 12 + 16 * int(rows[3]), 16):
+        reach = max(reach, math.sqrt(sum((2 * rows[i + 4 + k] + 3 * rows[i + 8 + k] + 4 * rows[i + 12 + k]) ** 2 for k in range(3))))
+    return 100 * (0.12 * rows[0] + 2 * 0.3 * reach + rows[1] + 0.1)
 
 
 def _texture_names(manifest):
@@ -224,6 +375,7 @@ def materials(folder):
     manifest = _manifest(folder)
     plant, dest = manifest["species_id"], _home(manifest)
     tex = _textures(folder, dest, _texture_names(manifest))
+    limbs = _table(f"T_{plant}_Wind", dest, manifest["wind"]["rows"]) if _moves(manifest) else None
     out = {}
     for kind, prefix in KINDS.items():
         if f"{prefix}_albedo" not in tex:
@@ -234,6 +386,14 @@ def materials(folder):
                 EDIT.set_material_instance_texture_parameter_value(inst, param, tex[f"{prefix}_{end}"])
         r, g, b = manifest["tint_reference"][kind.lower()]
         EDIT.set_material_instance_vector_parameter_value(inst, "TintReference", unreal.LinearColor(r, g, b, 1))
+        if limbs:
+            EDIT.set_material_instance_texture_parameter_value(inst, "Limbs", limbs)
+            EDIT.set_material_instance_static_switch_parameter_value(inst, "Wind", True)
+            own = inst.get_editor_property("base_property_overrides")
+            own.set_editor_property("override_max_world_position_offset_displacement", True)
+            own.set_editor_property("max_world_position_offset_displacement", _farthest(manifest))
+            inst.set_editor_property("base_property_overrides", own)
+            EDIT.update_material_instance(inst)
         out[kind] = inst
     if _impostor_pictures(manifest):
         out["Impostor"] = _impostor_material(manifest, dest, tex)
@@ -252,7 +412,7 @@ def _impostor_pictures(manifest):
     return {key: os.path.splitext(os.path.basename(path))[0] for key, path in found.get("png", {}).items()}
 
 
-def _custom(mat, x, y, code, result, inputs, outputs=()):
+def _custom(mat, x, y, code, result, inputs, outputs=(), file=None, start=""):
     kinds = {1: unreal.CustomMaterialOutputType.CMOT_FLOAT1, 3: unreal.CustomMaterialOutputType.CMOT_FLOAT3}
     pins, extra = [], []
     for name in inputs:
@@ -264,9 +424,10 @@ def _custom(mat, x, y, code, result, inputs, outputs=()):
         pin.set_editor_property("output_name", name)
         pin.set_editor_property("output_type", kinds[size])
         extra.append(pin)
-    with open(os.path.join(HERE, "sylva_impostor.hlsl")) as f:
-        code = f.read() + "SylvaImpostor s;\n" + code
-    return _node(mat, unreal.MaterialExpressionCustom, x, y, code=code, output_type=kinds[result], description="Sylva impostor", inputs=pins,
+    if file:
+        with open(os.path.join(HERE, file)) as f:
+            code = f.read() + start + code
+    return _node(mat, unreal.MaterialExpressionCustom, x, y, code=code, output_type=kinds[result], description="Sylva", inputs=pins,
                  additional_outputs=extra)
 
 
@@ -292,7 +453,7 @@ def _impostor_master():
     # The mesh is four corners; this places them across the view, or across the sun where the shadow is drawn.
     uv = _node(mat, unreal.MaterialExpressionTextureCoordinate, -1300, 500)
     corner = _custom(mat, -1000, 500, "return s.Corner(Uv * 2.0 - 1.0, Eye, dot(Sun, Sun) > 0.0 ? normalize(Sun.xzy) : 0.0);", 3,
-                     ("Uv", "Eye", "Sun"))
+                     ("Uv", "Eye", "Sun"), **IMPOSTOR_CODE)
     placed = _node(mat, unreal.MaterialExpressionTransformPosition, -700, 500, transform_source_type=spaces.TRANSFORMPOSSOURCE_LOCAL,
                    transform_type=spaces.TRANSFORMPOSSOURCE_WORLD)
     rest = _node(mat, unreal.MaterialExpressionWorldPosition, -700, 650,
@@ -321,7 +482,7 @@ Through = surface.z;
 Back = back * Away;
 return alpha + 0.3333 - Cutoff;"""
     look = _custom(mat, -1000, -100, code, 1, ("Local", "Eye", "Sun", "Away", *IMPOSTOR_MAPS, *numbers),
-                   (("Albedo", 3), ("NormalLocal", 3), ("Occlusion", 1), ("Roughness", 1), ("Through", 1), ("Back", 1)))
+                   (("Albedo", 3), ("NormalLocal", 3), ("Occlusion", 1), ("Roughness", 1), ("Through", 1), ("Back", 1)), **IMPOSTOR_CODE)
     _join((local, "", look, "Local"), (eye, "", look, "Eye"), (sun, "", look, "Sun"), (away, "", look, "Away"))
     for k, name in enumerate(IMPOSTOR_MAPS):
         colour = name == "Colour"
@@ -406,16 +567,26 @@ def switch_distance(manifest, fov_y_deg=60.0):
 # Meshes and instances, from USD
 
 
+def _temp():
+    path = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_intermediate_dir()), "Sylva")
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
 def _prepared(folder, manifest):
-    """Writes a USD file on top of the plant's own that keeps the wind's data as a second set of UVs, since Unreal drops attributes it does not know,
-    and leaves out the bones.
+    """Writes a USD file on top of the plant's own that lays out the wind's data for Unreal and leaves out the bones.
+    Nanite keeps 15 significant bits of a UV, so the leaf's packed 16 bits are taken apart here: st1 is limb and place on it, st2 the shares of the
+    twig's turn and the leaf's stroke, st3 which way the leaf flutters. Unreal turns V round, which is undone here.
     Returns its path and what is placed where: prim path -> (transforms, data for the material), or None for what stands there once."""
     from pxr import Gf, Sdf, Usd, UsdGeom, Vt
 
     root = os.path.join(os.path.abspath(folder), manifest["root_usda"])
-    temp = os.path.join(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_intermediate_dir()), "Sylva")
-    os.makedirs(temp, exist_ok=True)
-    path = os.path.join(temp, manifest["species_id"] + ".usdc")
+    def listed(source):
+        # USD's own vectors end in a C++ exception each time one takes them apart, which costs minutes in an editor of this size.
+        values = source.Get() if source else None
+        return memoryview(values).tolist() if values else None
+
+    path = os.path.join(_temp(), manifest["species_id"] + ".usdc")
     if os.path.exists(path):
         os.remove(path)
     layer = Sdf.Layer.CreateNew(path)
@@ -431,13 +602,14 @@ def _prepared(folder, manifest):
             prim.SetTypeName("Xform")
         elif prim.GetTypeName() == "Skeleton":
             prim.SetActive(False)
-        elif prim.IsA(UsdGeom.Mesh):
-            api = UsdGeom.PrimvarsAPI(prim)
-            weight = api.GetPrimvar("sylva:windWeight")
-            values = weight.Get() if weight else None
-            if values:
-                uv = api.CreatePrimvar("st1", Sdf.ValueTypeNames.TexCoord2fArray, weight.GetInterpolation())
-                uv.Set(Vt.Vec2fArray([Gf.Vec2f(v, 0) for v in values]))
+        elif prim.IsA(UsdGeom.Mesh) and _moves(manifest):
+            api, count = UsdGeom.PrimvarsAPI(prim), len(UsdGeom.Mesh(prim).GetPointsAttr().Get())
+            held, fine = (listed(api.GetPrimvar(name)) or [(0.0, 0.0)] * count for name in ("st2", "st3"))
+            leaf = [round(f[1] * 65535) for f in fine]
+            for name, values in (("st1", [Gf.Vec2f(round(h[0] * 65535), 1 - h[1]) for h in held]),
+                                 ("st2", [Gf.Vec2f(f[0], 1 - (b & 1023) / 1023) for f, b in zip(fine, leaf)]),
+                                 ("st3", [Gf.Vec2f(b >> 10, 1) for b in leaf])):
+                api.CreatePrimvar(name, Sdf.ValueTypeNames.TexCoord2fArray, "vertex").Set(Vt.Vec2fArray(values))
     layer.Save()
 
     placed = {}
@@ -448,17 +620,16 @@ def _prepared(folder, manifest):
             targets = [str(p) for p in of.GetPrototypesRel().GetForwardedTargets()]
             placed.update((t, ([], [])) for t in targets)  # Some parts are never placed.
             which = of.GetProtoIndicesAttr().Get()
-            # As plain lists: taking USD's own vectors apart ends in a C++ exception each time, which costs minutes in an editor of this size.
-            where, sizes, shade = (memoryview(v).tolist() if v else None
-                                   for v in (of.GetPositionsAttr().Get(), of.GetScalesAttr().Get(), api.GetPrimvar("sylva:instanceTint").Get()))
-            turned, phase = of.GetOrientationsAttr().Get(), api.GetPrimvar("sylva:windPhase").Get()
+            where, sizes = listed(of.GetPositionsAttr()), listed(of.GetScalesAttr())
+            shade, held = listed(api.GetPrimvar("sylva:instanceTint")), listed(api.GetPrimvar("sylva:wind"))
+            turned = of.GetOrientationsAttr().Get()
             for i, k in enumerate(which):
                 (x, y, z), q, (a, b, c) = where[i], turned[i], sizes[i]
                 v = q.GetImaginary()
                 transforms, data = placed[targets[k]]
                 # Swapping y and z mirrors the space, which turns every rotation round.
                 transforms.append(unreal.Transform(unreal.Vector(x, z, y) * 100, unreal.Quat(-v[0], -v[2], -v[1], q.GetReal()).rotator(), unreal.Vector(a, c, b)))
-                data += (phase[i] if phase else 0.0, *(shade[i] if shade else (1.0, 1.0, 1.0)))
+                data += (*(held[i] if held else ALONE[:SIZE]), max(a, b, c), *(shade[i] if shade else ALONE[SHADE:]))
     return path, placed
 
 
@@ -482,7 +653,7 @@ def _meshes(path, dest):
     return out
 
 
-def _dress(mesh, made, how):
+def _dress(mesh, made, how, moves):
     """Gives a mesh its materials and Nanite's treatment of thin parts."""
     about = mesh.get_asset_user_data_of_class(unreal.UsdMeshAssetUserData)
     kinds = {}
@@ -493,10 +664,17 @@ def _dress(mesh, made, how):
     for slot, kind in kinds.items():
         slots[slot] = unreal.StaticMaterial(material_interface=made[kind], material_slot_name=kind)
     mesh.set_editor_property("static_materials", slots)
-    if "Foliage" in kinds.values():
-        editor = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    editor = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
+    if moves:
+        build = editor.get_lod_build_settings(mesh, 0)
+        build.set_editor_property("use_full_precision_u_vs", True)
+        editor.set_lod_build_settings(mesh, 0, build)
+    if moves or "Foliage" in kinds.values():
         settings = editor.get_nanite_settings(mesh)
-        settings.set_editor_property("shape_preservation", how)
+        if "Foliage" in kinds.values():
+            settings.set_editor_property("shape_preservation", how)
+        # A vertex halfway between two limbs is on neither.
+        settings.set_editor_property("lerp_u_vs", not moves)
         editor.set_nanite_settings(mesh, settings, apply_changes=True)
 
 
@@ -562,12 +740,11 @@ def load(folder, thin_parts=None):
     manifest = _manifest(folder)
     dest, plant = _home(manifest), manifest["species_id"]
     made = materials(folder)
-    wind_function()
     path, placed = _prepared(folder, manifest)
     found = _meshes(path, dest)
     how = thin_parts or _thin_parts()
     for mesh in set(found.values()):
-        _dress(mesh, made, how)
+        _dress(mesh, made, how, _moves(manifest))
     trunk = next((m for p, m in found.items() if p.endswith("/TrunkAndBoughs")), None)
     if manifest["cost_nanite"]["trunk_triangles"] and not trunk:
         raise RuntimeError(f"The trunk did not arrive, only {sorted(found)}")
@@ -587,11 +764,10 @@ def load(folder, thin_parts=None):
             comp.set_custom_data_value(i // PART_DATA, i % PART_DATA, value)
         return comp
 
-    alone = (0.0, 1.0, 1.0, 1.0)
     for prim, mesh in sorted(found.items()):
         owner = next((t for t in placed if prim == t or prim.startswith(t + "/")), None)
         if mesh is trunk:
-            comp = show(TRUNK, mesh, [unreal.Transform()], alone, "BlockAll" if manifest["collision"] else "NoCollision")
+            comp = show(TRUNK, mesh, [unreal.Transform()], ALONE, "BlockAll" if manifest["collision"] else "NoCollision")
         elif owner and placed[owner][0]:
             comp = show(prim.rsplit("/", 1)[-1], mesh, *placed[owner])
         elif owner:
@@ -604,8 +780,10 @@ def load(folder, thin_parts=None):
             comp.set_cull_distances(end, end)
     if switch:
         (x, y, z), size = manifest["impostor"]["center_m"], manifest["impostor"]["radius_m"]
-        where = unreal.Transform(unreal.Vector(x, z, y) * 100, unreal.Rotator(), unreal.Vector(size, size, size))
-        comp = show(IMPOSTOR, _impostor_mesh(), [where], alone)
+        comp = show(IMPOSTOR, _impostor_mesh(), [unreal.Transform()], ALONE)
+        # The component carries place and size, not its one instance: the material works in the component's space.
+        comp.set_editor_property("relative_location", unreal.Vector(x, z, y) * 100)
+        comp.set_editor_property("relative_scale3d", unreal.Vector(size, size, size))
         comp.set_material(0, made["Impostor"])
         comp.set_editor_property("instance_min_draw_distance", int(switch))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
