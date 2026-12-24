@@ -2,10 +2,10 @@
 
 use crate::families::add_tube;
 use crate::noise::{bark_cyl_displacement, value3};
-use crate::parts::{Plant, shell, smooth_normals};
+use crate::parts::{Plant, shell, smooth_normals, uncross};
 use crate::rosette::curve;
 use glam::{Mat3, Quat, Vec2, Vec3};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
 use sylva_core::{
     Arrange, GrowthForm, LineageRng, MeshData, PartForm, PartMaterial, PartShape, PlantGraph, ProtoId, PrototypeMesh, Season, SpeciesRecipe,
@@ -97,6 +97,7 @@ fn carry_over(m: &mut MeshData, at: &Place) {
 fn top_coat(m: &mut MeshData, solid: &Solid) {
     let Some(c) = solid.form.top_color.map(Vec3::from_array) else { return };
     let full = 2.0 * solid.half;
+    let mut thick = Vec::with_capacity(m.positions.len());
     for i in 0..m.positions.len() {
         let p = m.positions[i] / full.clamp(0.02, 0.6);
         let patch = 0.6 * value3(p.x * 1.7, p.y * 1.7, p.z * 1.7, solid.seed) + 0.4 * value3(p.x * 6.0, p.y * 6.0, p.z * 6.0, solid.seed + 5);
@@ -104,9 +105,24 @@ fn top_coat(m: &mut MeshData, solid: &Solid) {
         let w = smooth((up * 0.6 + patch - 1.25 + mix(solid.form.top[0], solid.form.top[1], solid.old) * 1.1) / 0.22) * smooth((up + 0.1) / 0.4);
         m.colors[i] = m.colors[i].lerp(c * (0.7 + 0.6 * patch), w);
         // It has some thickness.
-        let n = m.normals[i];
-        m.positions[i] += n * (w * (0.03 * solid.half).min(0.02));
+        thick.push(m.normals[i] * (w * (0.03 * solid.half).min(0.02)));
     }
+    // But not where that would push the faces of a narrow furrow through one another.
+    let key = |p: Vec3| p.to_array().map(f32::to_bits);
+    for _ in 0..12 {
+        let at = |i: u32| m.positions[i as usize] + thick[i as usize];
+        let folded = m.indices.as_chunks::<3>().0.iter().filter(|t| {
+            let way = (at(t[1]) - at(t[0])).cross(at(t[2]) - at(t[0])).normalize_or_zero();
+            way.dot(t.iter().map(|&i| m.normals[i as usize]).sum()) < 0.0 && t.iter().any(|&i| thick[i as usize] != Vec3::ZERO)
+        });
+        // Points that lie in the same place, as along a seam, stay together.
+        let low: HashSet<[u32; 3]> = folded.flatten().map(|&i| key(m.positions[i as usize])).collect();
+        if low.is_empty() {
+            break;
+        }
+        m.positions.iter().zip(&mut thick).filter(|(p, _)| low.contains(&key(**p))).for_each(|(_, t)| *t = Vec3::ZERO);
+    }
+    m.positions.iter_mut().zip(thick).for_each(|(p, t)| *p += t);
 }
 
 enum What<'a> {
@@ -342,12 +358,16 @@ impl<'a> Builder<'a> {
         let ring = |t: f32, a: f32, old: f32| {
             let (c, dir, side, up) = solid.middle(t);
             let out = side * a.cos() + up * a.sin();
-            let far = match form.shape {
-                PartShape::Stem => solid.point(t, a).distance(c),
-                PartShape::Turned => solid.radius_at(t),
-                _ => 0.0,
+            // Between the skin and the middle, both as drawn.
+            let at = match form.shape {
+                PartShape::Stem => {
+                    let p = solid.point(t, a);
+                    p.lerp((p + solid.point(t, a + PI)) * 0.5, g.sink)
+                }
+                PartShape::Turned => c + out * ((solid.point(solid.up_to(t), a) - c).dot(out).max(0.0) * (1.0 - g.sink)),
+                _ => c,
             };
-            Seat { at: c + out * (far * (1.0 - g.sink)), axis: dir, out, face: up, old }
+            Seat { at, axis: dir, out, face: up, old }
         };
         let count = if g.arrange == Arrange::Along && g.spacing > 0.0 { (solid.length * (g.to - g.from) / g.spacing).round() as usize + 1 } else { count };
         let share = |i: usize| if count > 1 { i as f32 / (count - 1) as f32 } else { 0.5 };
@@ -412,7 +432,7 @@ impl<'a> Builder<'a> {
             }
             Arrange::Crests => {
                 let (a0, a1) = (solid.up_to(g.from), solid.up_to(g.to));
-                let way: f32 = (0..40).map(|i| solid.sweep(mix(a0, a1, i as f32 / 40.0), 0.0).0.distance(solid.sweep(mix(a0, a1, (i + 1) as f32 / 40.0), 0.0).0)).sum();
+                let way: f32 = (0..40).map(|i| solid.sweep(mix(a0, a1, i as f32 / 40.0), 0.0, true).0.distance(solid.sweep(mix(a0, a1, (i + 1) as f32 / 40.0), 0.0, true).0)).sum();
                 let n = (way / g.spacing.max(1e-4)) as usize;
                 for k in 0..solid.ribs {
                     let a = (k as f32 + 0.5) * TAU / solid.ribs as f32;
@@ -548,6 +568,91 @@ struct Solid<'a> {
     seed: u32,
     /// Colour of the season against the summer's.
     turned: Vec3,
+    /// The surface as it is drawn. Parts stand on this one.
+    drawn: Option<Skin>,
+}
+
+/// Loops of points round a closed part, the loop `r` at `rows[r]` along the outline and its point `s` at `angles[s]` round it.
+struct Skin {
+    rows: Vec<f32>,
+    angles: Vec<f32>,
+    /// Loop after loop, with how deep in a valley each point lies.
+    points: Vec<(Vec3, f32)>,
+    ends: [Vec3; 2],
+}
+
+impl Skin {
+    /// Lowers the relief where it is so steep that the skin folds over: at sharp corners of an outline bumps push the points of
+    /// one loop past those of the next. `plain` holds the same points without relief.
+    fn settle(&mut self, plain: &[Vec3]) {
+        let sides = self.angles.len();
+        let last = (self.rows.len() - 1) * sides;
+        // The faces as `shell` makes them, with the two ends after the points.
+        let poles = self.points.len();
+        let mut faces: Vec<[usize; 3]> = Vec::with_capacity(2 * poles);
+        for s in 0..sides {
+            let t = (s + 1) % sides;
+            faces.extend([[poles, t, s], [poles + 1, last + s, last + t]]);
+            for r in (0..last).step_by(sides) {
+                faces.extend([[r + s, r + t, r + sides + t], [r + s, r + sides + t, r + sides + s]]);
+            }
+        }
+        let full: Vec<Vec3> = self.points.iter().map(|p| p.0).collect();
+        let mut keep = vec![1.0f32; poles];
+        let ends = self.ends;
+        let folded = |at: &[Vec3], faces: &[[usize; 3]]| -> Vec<bool> {
+            let at = |i: usize| if i < poles { at[i] } else { ends[i - poles] };
+            let ways: Vec<Vec3> = faces.iter().map(|t| (at(t[1]) - at(t[0])).cross(at(t[2]) - at(t[0]))).collect();
+            let mut out = vec![Vec3::ZERO; poles + 2];
+            faces.iter().zip(&ways).for_each(|(t, n)| t.iter().for_each(|&i| out[i] += n));
+            out.iter_mut().for_each(|n| *n = n.normalize_or_zero());
+            faces.iter().zip(&ways).map(|(t, n)| n.normalize_or_zero().dot(t.iter().map(|&i| out[i]).sum()) < -0.3).collect()
+        };
+        // Some outlines fold back even without relief; those faces are not its doing.
+        let own = folded(plain, &faces);
+        for _ in 0..40 {
+            let now: Vec<Vec3> = self.points.iter().map(|p| p.0).collect();
+            let bad = folded(&now, &faces);
+            let mut low: Vec<usize> = (0..faces.len()).filter(|&f| bad[f] && !own[f]).flat_map(|f| faces[f]).filter(|&i| i < poles).collect();
+            if low.is_empty() {
+                return;
+            }
+            low.sort_unstable();
+            low.dedup();
+            low.iter().for_each(|&i| keep[i] *= 0.6);
+            // The relief comes back over a few points, or a single low one would be a pit with folds of its own.
+            while let Some(i) = low.pop() {
+                let (r, s) = (i / sides, i % sides);
+                let beside = [Some(r * sides + (s + 1) % sides), Some(r * sides + (s + sides - 1) % sides), i.checked_sub(sides), Some(i + sides).filter(|&k| k < poles)];
+                for k in beside.into_iter().flatten().filter(|&k| k < poles) {
+                    if keep[k] > keep[i] + 0.2 {
+                        keep[k] = keep[i] + 0.2;
+                        low.push(k);
+                    }
+                }
+                self.points[i].0 = plain[i].lerp(full[i], keep[i]);
+            }
+        }
+    }
+
+    /// The place at `u` and `a` on the flat faces that `shell` makes of these points.
+    fn at(&self, u: f32, a: f32) -> Vec3 {
+        let (a, sides, last) = (a.rem_euclid(TAU), self.angles.len(), self.rows.len() - 1);
+        let s = self.angles.partition_point(|x| *x <= a).max(1) - 1;
+        let next = if s + 1 < sides { self.angles[s + 1] } else { TAU };
+        let g = ((a - self.angles[s]) / (next - self.angles[s]).max(1e-6)).clamp(0.0, 1.0);
+        let point = |r: usize, k: usize| self.points[r * sides + (s + k) % sides].0;
+        if u <= self.rows[0] {
+            return self.ends[0].lerp(point(0, 0).lerp(point(0, 1), g), (u / self.rows[0].max(1e-6)).clamp(0.0, 1.0));
+        }
+        if u >= self.rows[last] {
+            return point(last, 0).lerp(point(last, 1), g).lerp(self.ends[1], ((u - self.rows[last]) / (1.0 - self.rows[last]).max(1e-6)).clamp(0.0, 1.0));
+        }
+        let r = self.rows.partition_point(|x| *x <= u).clamp(1, last) - 1;
+        let f = (u - self.rows[r]) / (self.rows[r + 1] - self.rows[r]).max(1e-6);
+        let [p, q, x, y] = [point(r, 0), point(r, 1), point(r + 1, 1), point(r + 1, 0)];
+        if g >= f { p + (q - p) * g + (x - q) * f } else { p + (y - p) * f + (x - y) * g }
+    }
 }
 
 impl<'a> Solid<'a> {
@@ -654,7 +759,67 @@ impl<'a> Solid<'a> {
                 joints.push(at / length);
             }
         }
-        Self { form, recipe: b.recipe, length, half, old, line, frames, wide, tall, joints, ribs, lobes, phase, beside: if form.fit.is_some() { b.beside.clone() } else { Vec::new() }, seed: rng.next_u64() as u32 >> 4, turned }
+        let beside = if form.fit.is_some() { b.beside.clone() } else { Vec::new() };
+        let mut solid = Self { form, recipe: b.recipe, length, half, old, line, frames, wide, tall, joints, ribs, lobes, phase, beside, seed: rng.next_u64() as u32 >> 4, turned, drawn: None };
+        solid.drawn = matches!(form.shape, PartShape::Stem | PartShape::Turned | PartShape::Blade).then(|| solid.loops(b.draft));
+        solid
+    }
+
+    /// The points between which the part is drawn.
+    fn loops(&self, draft: bool) -> Skin {
+        let form = self.form;
+        let few = if draft { 0.5 } else { 1.0 };
+        let mut sides = ((form.sides as f32 * few) as usize).max(3);
+        if self.ribs > 0 {
+            // Crests and valleys lie on edges of the mesh.
+            let per = (sides / self.ribs as usize).max(if form.ribs.is_some_and(|r| r.sharp < 0.7) { 6 } else { 4 });
+            sides = per * self.ribs as usize;
+        }
+        let (turned, blade) = (!self.tall.is_empty(), form.shape == PartShape::Blade);
+        let mut rings = ((form.rings as f32 * few) as usize).max(if blade || turned { 6 } else { 2 });
+        if form.coil.is_some() {
+            rings = self.line.len();
+        }
+        rings = rings.max(self.joints.len() * 5);
+        let row = |i: usize| {
+            let q = i as f32 / (rings - 1) as f32;
+            if blade {
+                1.0 - (1.0 - q).powf(1.5)
+            } else if turned {
+                mix(0.35 / rings as f32, 1.0 - 0.35 / rings as f32, q)
+            } else {
+                q
+            }
+        };
+        let angle = |s: usize| {
+            let Some([open, _]) = form.notch else { return s as f32 * TAU / sides as f32 };
+            let w = open.to_radians() * 0.5;
+            if s == 0 { 0.0 } else { w + (TAU - 2.0 * w) * (s - 1) as f32 / (sides - 2) as f32 }
+        };
+        let (rows, angles): (Vec<f32>, Vec<f32>) = ((0..rings).map(row).collect(), (0..sides).map(angle).collect());
+        let all = || rows.iter().flat_map(|&u| angles.iter().map(move |&a| (u, a)));
+        let mut points: Vec<(Vec3, f32)> = all().map(|(u, a)| if blade { (self.leaf_point(u, a), 0.0) } else { self.sweep(u, a, true) }).collect();
+        if form.shape == PartShape::Stem {
+            // Where it bends more tightly than it is thick. The outline of a turned part may fold back on purpose.
+            let middle: Vec<Vec3> = rows.iter().map(|&u| self.middle(u).0).collect();
+            let mut only: Vec<Vec3> = points.iter().map(|p| p.0).collect();
+            uncross(&mut only, &middle);
+            points.iter_mut().zip(only).for_each(|(p, q)| p.0 = q);
+        }
+        let ends = if turned {
+            [self.middle(self.profile(0.0).1).0, self.middle(self.profile(1.0).1).0]
+        } else {
+            let (a, b) = (self.middle(0.0), self.middle(1.0));
+            let blunt = curve(&self.wide, 1.0) * self.half;
+            [a.0, b.0 + b.1 * (blunt * 0.25)]
+        };
+        let rough = !blade && (form.lumps[0] != 0.0 || form.furrows[0] != 0.0 || form.ragged != 0.0);
+        let plain: Vec<Vec3> = if rough { all().map(|(u, a)| self.sweep(u, a, false).0).collect() } else { Vec::new() };
+        let mut skin = Skin { rows, angles, points, ends };
+        if rough {
+            skin.settle(&plain);
+        }
+        skin
     }
 
     /// Distance from the axis and height, as shares, at `u` of the way along the outline.
@@ -696,22 +861,28 @@ impl<'a> Solid<'a> {
         (self.line[i].lerp(self.line[i + 1], f) + d * past, d, s, d.cross(s))
     }
 
-    /// The surface at `u` along the outline and `a` round the axis: 0 is to the right, a quarter turn is up.
+    /// The surface as drawn at `u` along the outline and `a` round the axis: 0 is to the right, a quarter turn is up.
     fn point(&self, u: f32, a: f32) -> Vec3 {
-        if self.form.shape == PartShape::Blade { self.leaf_point(u, a) } else { self.sweep(u, a).0 }
+        self.drawn.as_ref().map_or_else(|| self.round_point(u, a), |s| s.at(u, a))
+    }
+
+    /// The same on the round shape that the drawn one follows.
+    fn round_point(&self, u: f32, a: f32) -> Vec3 {
+        if self.form.shape == PartShape::Blade { self.leaf_point(u, a) } else { self.sweep(u, a, true).0 }
     }
 
     /// The same, the way out of it, and the way along it.
     fn skin(&self, u: f32, a: f32) -> (Vec3, Vec3, Vec3) {
         let (e, da) = (0.004, 0.02);
         let p = self.point(u, a);
-        let along = (self.point((u + e).min(1.0), a) - self.point((u - e).max(0.0), a)).normalize_or(Vec3::Z);
-        let round = (self.point(u, a + da) - self.point(u, a - da)).normalize_or(Vec3::X);
+        let along = (self.round_point((u + e).min(1.0), a) - self.round_point((u - e).max(0.0), a)).normalize_or(Vec3::Z);
+        let round = (self.round_point(u, a + da) - self.round_point(u, a - da)).normalize_or(Vec3::X);
         (p, round.cross(along).normalize_or(Vec3::Y), along)
     }
 
-    /// The surface of a stem or a turned part, and how deep in a valley it lies.
-    fn sweep(&self, u: f32, a: f32) -> (Vec3, f32) {
+    /// The surface of a stem or a turned part, and how deep in a valley it lies. Without `relief` it has no lumps, furrows or
+    /// ragged end.
+    fn sweep(&self, u: f32, a: f32, relief: bool) -> (Vec3, f32) {
         let form = self.form;
         let (r0, z) = self.profile(u);
         let turned = !self.tall.is_empty();
@@ -787,7 +958,7 @@ impl<'a> Solid<'a> {
                 r *= 1.0 - d;
             }
         }
-        if form.lumps[0] != 0.0 {
+        if relief && form.lumps[0] != 0.0 {
             let k = form.lumps[1] / TAU * 2.0;
             let h = z * self.length / self.half.max(1e-4) * k;
             let v = value3(a.cos() * k * r0 + 9.0, a.sin() * k * r0 + 9.0, h + 9.0, self.seed) * 2.0 - 1.0;
@@ -796,14 +967,14 @@ impl<'a> Solid<'a> {
             r += d * nr;
             lift += d * nz;
         }
-        if form.furrows[0] != 0.0 {
+        if relief && form.furrows[0] != 0.0 {
             let h = z * self.length;
             let b = &self.recipe.bark;
             let v = bark_cyl_displacement(a + form.furrows[1].to_radians() * h, h * 2.2, b.displacement_freq, b.style, self.seed % 997);
             r += form.furrows[0] * v * solid;
             deep = deep.max((-v * 0.6).clamp(0.0, 1.0));
         }
-        if form.ragged != 0.0 {
+        if relief && form.ragged != 0.0 {
             let end = smooth((z - 0.93) / 0.07);
             let s = value3(a.cos() * 2.4 + 5.0, a.sin() * 2.4 + 5.0, 0.5, self.seed) * 0.6 + (value3(a.cos() * 9.0 + 20.0, a.sin() * 9.0 + 20.0, 0.5, self.seed + 3)).powi(2) * 0.8;
             lift += form.ragged * 2.0 * self.half * end * (s - 0.35);
@@ -866,7 +1037,6 @@ impl<'a> Solid<'a> {
         let mut m = MeshData::default();
         let form = self.form;
         let mat = form.material as u8;
-        let few = if b.draft { 0.5 } else { 1.0 };
         match form.shape {
             PartShape::Point => {}
             PartShape::Scan => {
@@ -878,40 +1048,14 @@ impl<'a> Solid<'a> {
             }
             PartShape::Paddle => self.paddle(&mut m, b.draft),
             _ => {
-                let mut sides = ((form.sides as f32 * few) as usize).max(3);
-                if self.ribs > 0 {
-                    // Crests and valleys lie on edges of the mesh.
-                    let per = (sides / self.ribs as usize).max(if form.ribs.is_some_and(|r| r.sharp < 0.7) { 6 } else { 4 });
-                    sides = per * self.ribs as usize;
-                }
-                let turned = !self.tall.is_empty();
-                let mut rings = ((form.rings as f32 * few) as usize).max(if form.shape == PartShape::Blade || turned { 6 } else { 2 });
-                if form.coil.is_some() {
-                    rings = self.line.len();
-                }
-                rings = rings.max(self.joints.len() * 5);
-                let us: Vec<f32> = (0..rings)
-                    .map(|i| {
-                        let q = i as f32 / (rings - 1) as f32;
-                        match form.shape {
-                            PartShape::Blade => 1.0 - (1.0 - q).powf(1.5),
-                            _ if turned => mix(0.35 / rings as f32, 1.0 - 0.35 / rings as f32, q),
-                            _ => q,
-                        }
-                    })
-                    .collect();
-                let angle = |s: usize| {
-                    let Some([open, _]) = form.notch else { return s as f32 * TAU / sides as f32 };
-                    let w = open.to_radians() * 0.5;
-                    if s == 0 { 0.0 } else { w + (TAU - 2.0 * w) * (s - 1) as f32 / (sides - 2) as f32 }
-                };
+                let Some(Skin { rows: us, angles, points: grid, ends }) = &self.drawn else { return m };
+                let (rings, sides, turned) = (us.len(), angles.len(), !self.tall.is_empty());
                 // Up to its widest place a turned part shows its lower or outer side.
                 let rim = self.wide.iter().fold([0.0f32; 2], |m, p| if p[1] > m[1] { *p } else { m })[0];
                 let blade = form.shape == PartShape::Blade;
-                let grid: Vec<(Vec3, f32)> = us.iter().flat_map(|&u| (0..sides).map(move |s| (u, s))).map(|(u, s)| if blade { (self.leaf_point(u, angle(s)), 0.0) } else { self.sweep(u, angle(s)) }).collect();
                 let color = |r: usize, s: usize| {
                     let (p, deep) = grid[r * sides + s];
-                    let (u, a) = (us[r], angle(s));
+                    let (u, a) = (us[r], angles[s]);
                     let (edge, under) = if blade {
                         (a.cos().abs(), f32::from(a.sin() < -0.05))
                     } else if turned {
@@ -928,18 +1072,10 @@ impl<'a> Solid<'a> {
                     _ => (1.0, 1.0),
                 };
                 let uv = |r: usize, s: usize| match form.shape {
-                    PartShape::Blade => Vec2::new(0.5 + 0.5 * angle(s % sides).cos(), us[r]),
-                    _ => Vec2::new(if s == sides { cu } else { angle(s) / TAU * cu }, us[r] * cv),
+                    PartShape::Blade => Vec2::new(0.5 + 0.5 * angles[s % sides].cos(), us[r]),
+                    _ => Vec2::new(if s == sides { cu } else { angles[s] / TAU * cu }, us[r] * cv),
                 };
-                let ends = if turned {
-                    let last = self.profile(1.0).1;
-                    [self.middle(self.profile(0.0).1).0, self.middle(last).0]
-                } else {
-                    let (a, b) = (self.middle(0.0), self.middle(1.0));
-                    let blunt = curve(&self.wide, 1.0) * self.half;
-                    [a.0, b.0 + b.1 * (blunt * 0.25)]
-                };
-                shell(&mut m, rings, sides, ends, mat, |r, s| grid[r * sides + s].0, color, uv, |r| 0.1 * us[r]);
+                shell(&mut m, rings, sides, *ends, mat, |r, s| grid[r * sides + s].0, color, uv, |r| 0.1 * us[r]);
                 if form.facets {
                     m = faceted(&m);
                 }
@@ -1055,4 +1191,79 @@ fn faceted(m: &MeshData) -> MeshData {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn with<R>(text: &str, age: f32, f: impl FnOnce(&Builder, &mut LineageRng) -> R) -> R {
+        let recipe = SpeciesRecipe::from_toml(text).unwrap();
+        let parts = &recipe.assembly.as_ref().unwrap().part;
+        let b = Builder { recipe: &recipe, parts, age, season: Season::Summer, draft: false, grown: 1.0, seed: 1, stretch: 1.0, models: HashMap::new(), beside: Vec::new() };
+        f(&b, &mut LineageRng::new(3))
+    }
+
+    fn off(p: Vec3, m: &MeshData) -> f32 {
+        let mut least = f32::MAX;
+        for t in m.indices.as_chunks::<3>().0 {
+            let [a, b, c] = t.map(|i| m.positions[i as usize]);
+            let n = (b - a).cross(c - a);
+            if n.length_squared() < 1e-20 {
+                continue;
+            }
+            let q = p - n * ((p - a).dot(n) / n.length_squared());
+            let inside = [(a, b), (b, c), (c, a)].iter().all(|(x, y)| (*y - *x).cross(q - *x).dot(n) >= -1e-2 * n.length_squared());
+            if inside {
+                least = least.min(p.distance(q));
+            }
+        }
+        least
+    }
+
+    #[test]
+    fn seats_lie_on_the_skin_as_drawn() {
+        for (text, name) in [
+            (include_str!("../../../recipes/golden_barrel_cactus.toml"), "ball"),
+            (include_str!("../../../recipes/joshua_tree.toml"), "trunk"),
+            (include_str!("../../../recipes/star_moss.toml"), "plant"),
+            (include_str!("../../../recipes/moss_campion.toml"), "plant"),
+        ] {
+            with(text, 1.0, |b, rng| {
+                let form = &b.parts[b.find(name).unwrap()];
+                let solid = Solid::new(b, form, 0.5, None, rng);
+                let m = solid.mesh(b);
+                for i in 0..60 {
+                    let p = solid.point(0.03 + 0.94 * (i as f32 * 0.618).fract(), i as f32 * 2.4);
+                    assert!(off(p, &m) < 0.0002 * solid.length.max(solid.half), "{}: a seat {} off the skin", form.name, off(p, &m));
+                }
+            });
+        }
+    }
+
+    #[test]
+    fn rough_parts_do_not_fold_over() {
+        for (text, name) in [
+            (include_str!("../../../recipes/fallen_log.toml"), "log"),
+            (include_str!("../../../recipes/weathered_snag.toml"), "trunk"),
+            (include_str!("../../../recipes/weathered_snag.toml"), "limb"),
+            (include_str!("../../../recipes/tendril_shrub.toml"), "plant"),
+            (include_str!("../../../recipes/spore_shrub.toml"), "plant"),
+        ] {
+            with(text, 1.0, |b, rng| {
+                let form = &b.parts[b.find(name).unwrap()];
+                for _ in 0..3 {
+                    let solid = Solid::new(b, form, 0.5, None, rng);
+                    let mut m = solid.mesh(b);
+                    top_coat(&mut m, &solid);
+                    let folded = m.indices.as_chunks::<3>().0.iter().filter(|t| {
+                        let [p, q, r] = t.map(|i| m.positions[i as usize]);
+                        let n = t.iter().map(|&i| m.normals[i as usize]).sum::<Vec3>() / 3.0;
+                        (q - p).cross(r - p).normalize_or_zero().dot(n) < -0.2
+                    });
+                    assert_eq!(folded.count(), 0, "{name}");
+                }
+            });
+        }
+    }
 }
