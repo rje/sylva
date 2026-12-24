@@ -120,11 +120,11 @@ def every(sylva):
     return [r[0].strip() for r in sorted(rows, key=lambda r: r[1].strip() in TREES)]
 
 
-def add(sylva, wanted, textures, minutes):
+def add(sylva, wanted, textures, minutes, again):
     end = time.time() + minutes * 60
     if wanted == ["all"]:
         wanted = every(sylva)
-    have = record()
+    have = {} if again else record()
     left = [w for w in wanted if have.get(os.path.basename(w).removesuffix(".toml"), {}).get("state") not in ("works", "flawed")]
     check.project()
     if not check.EDITOR.exists():
@@ -220,8 +220,9 @@ if __name__ == "__main__":
     todo.add_parser("map")
     more.add_argument("--textures", type=int, choices=(1024, 2048), default=2048)
     more.add_argument("--minutes", type=float, default=1e6, help="start no further group of plants after this time")
+    more.add_argument("--again", action="store_true", help="also plants that are in the project already")
     asked = ask.parse_args()
     if asked.todo == "map":
         build_map()
     else:
-        add(os.path.abspath(asked.sylva), asked.species, asked.textures, asked.minutes)
+        add(os.path.abspath(asked.sylva), asked.species, asked.textures, asked.minutes, asked.again)
