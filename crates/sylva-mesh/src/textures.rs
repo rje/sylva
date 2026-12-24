@@ -874,6 +874,10 @@ fn bake_leaf_set(
         for x in 0..w {
             let u = x as f32 / (w - 1).max(1) as f32;
             let cx = (u - 0.5) * 2.0;
+            if let Some(form) = &recipe.rosette {
+                [v_row[x], c_row[x], a_row[x]] = crate::rosette::skin(recipe, form, u, v, seed);
+                continue;
+            }
             if is_fleshy {
                 let farina = grad_fbm2_tile(u, v, 10, 10, 2, seed + 29) * 0.06;
                 v_row[x] = 0.0;
@@ -1053,7 +1057,8 @@ fn bake_leaf_set(
 
             // Rich botanical albedo: chlorophyll mottling (std >= 12), darker margin tint, micro-blemishes, crisp Runions veins
             let edge_d = ((uf - 0.5).abs() * 2.0).max(vf * 0.96);
-            let edge_smooth = smoothstep(0.58, 0.94, edge_d);
+            // The leaves of a rosette bring the colour of their margins with them.
+            let edge_smooth = if recipe.rosette.is_some() { 0.0 } else { smoothstep(0.58, 0.94, edge_d) };
             let speck = if am < 0.20 { (0.20 - am) * 1.6 * (0.40 + 0.60 * edge_smooth) } else { 0.0 };
             let mottle = (am - 0.5) * 0.55;
             let margin_dark = 1.0 - edge_smooth * 0.22;
@@ -1080,6 +1085,8 @@ fn bake_leaf_set(
             let base_thick = (1.0 - smoothstep(0.0, 0.28, vf)) * 0.12;
             let edge_thin = smoothstep(0.45, 0.96, edge_d) * 0.12;
             let trans = (0.82 + (am - 0.5) * 0.12 - vh * 0.14 - base_thick + edge_thin).clamp(0.56, 0.94);
+            // Thick leaves pass light only at their thin margins.
+            let trans = if recipe.rosette.is_some() { 0.08 + 0.40 * smoothstep(0.80, 1.0, (uf - 0.5).abs() * 2.0) } else { trans };
             let tu8 = to_u8(trans);
             s_row[px] = tu8;
             s_row[px + 1] = tu8;
