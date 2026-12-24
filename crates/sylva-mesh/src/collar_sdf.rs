@@ -549,14 +549,14 @@ fn voxelize_caps(
         } else {
             0.0
         };
-        // Twisted gnarled axial fluted hollows on lower Olive trunk
-        let olive_flute = if recipe.id == "olive_tree" && p.y < 2.8 {
-            let fade = (1.0 - (p.y / 2.8).clamp(0.0, 1.0)).powf(0.8);
-            (ang_raw * 3.0 + p.y * 1.35).sin() * 0.055 * trunk_r0 * fade
+        // Twisted gnarled axial fluted hollows on the lower trunk
+        let flute = if let Some(f) = &recipe.collar.flutes && p.y < f.top {
+            let fade = (1.0 - (p.y / f.top).clamp(0.0, 1.0)).powf(f.fade);
+            (ang_raw * f.count as f32 + p.y * f.twist).sin() * f.depth * trunk_r0 * fade
         } else {
             0.0
         };
-        let position = p + n * ((disp * disp_amp * birch_basal_mul + birch_diamond + root_ridge) * calm + olive_flute);
+        let position = p + n * ((disp * disp_amp * birch_basal_mul + birch_diamond + root_ridge) * calm + flute);
         let uv = Vec2::new(place.u, place.v);
 
         let h_frac = (p.y / total_h).clamp(0.0, 1.0);

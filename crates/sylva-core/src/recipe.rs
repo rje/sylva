@@ -469,6 +469,22 @@ pub enum CollarTop {
     },
 }
 
+/// Twisted hollows running up the lower trunk.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CollarFlutes {
+    /// Hollows around the trunk.
+    pub count: u32,
+    /// Turn in radians per metre of height, shared between the hollows.
+    pub twist: f32,
+    /// Depth at the ground, as a share of the trunk's radius.
+    pub depth: f32,
+    /// Height in metres at which they have faded out.
+    pub top: f32,
+    /// Exponent of the fade: below 1 the hollows stay deep for longer.
+    pub fade: f32,
+}
+
 /// The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -482,6 +498,9 @@ pub struct CollarParams {
     pub top: Option<CollarTop>,
     /// Whether a trunk of up to 6.5 m may be sculpted in one piece.
     pub whole_trunk: bool,
+    /// Twisted hollows running up the lower trunk.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flutes: Option<CollarFlutes>,
 }
 
 impl Default for CollarParams {
@@ -491,6 +510,7 @@ impl Default for CollarParams {
             boughs: true,
             top: None,
             whole_trunk: true,
+            flutes: None,
         }
     }
 }
