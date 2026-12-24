@@ -127,7 +127,7 @@ impl Kit<'_> {
                     // Open only where the stalk comes in.
                     let h = 1.0 - 1.86 * (i as f32 + 0.5) / n as f32;
                     let way = (dir * h + ring(spin + i as f32 * GOLDEN) * (1.0 - h * h).max(0.0).sqrt()).normalize_or(dir);
-                    let deep = core * rng.range(0.94, 1.04);
+                    let deep = core * rng.range(0.80, 0.92);
                     seats.push(Seat { at: mid + way * deep, dir: (way + rng.unit_vec3() * 0.12).normalize(), size: rng.range(0.88, 1.08) });
                 }
             }
@@ -329,7 +329,7 @@ fn lipped(b: &ShrubBears, m: &mut MeshData, s: &Seat, color: Vec3, rng: &mut Lin
     let throat = s.at + s.dir * tube - up * (long * 0.05);
     let pipe = bow(s.at, (s.dir + up * 0.25).normalize(), throat, (s.dir - up * 0.2).normalize(), 3);
     let r = wide * 0.13;
-    add_tube(m, &pipe, &[r * 0.6, r * 0.7, r * 0.9, r * 1.5], b.inner_color.map_or(color, v), color, 5, 2, false);
+    add_tube(m, &pipe, &[r * 0.15, r * 0.7, r * 0.9, r * 1.5], b.inner_color.map_or(color, v), color, 5, 2, false);
     let lobe = long - tube;
     let hood = bow(throat + up * r, (s.dir + up * 0.5).normalize(), throat + s.dir * (lobe * 0.45) + up * (lobe * 0.95), (up - s.dir * 0.8).normalize(), 4);
     lamina(m, &petal_rows(&hood, side, wide * 0.32, &[0.45, 0.85, 1.0, 0.9, 0.45]), -0.2, 2, |_, _| color, |_| 0.9);
