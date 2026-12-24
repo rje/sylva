@@ -34,12 +34,12 @@ roughness = 0.88
 [foliage]
 leaf_shape = "willow_lanceolate"
 deciduous = true
-leaf_length = 0.052
-leaf_width = 0.024
+leaf_length = 0.058
+leaf_width = 0.0275
 twig_length = 0.36                # length of a leafy shoot, or of a big leaf's stalk (m)
-summer_color = [0.105, 0.145, 0.075]
+summer_color = [0.075, 0.128, 0.05]
 spring_color = [0.15, 0.2, 0.1]
-autumn_color = [0.33, 0.28, 0.07]
+autumn_color = [0.3, 0.27, 0.06]
 sss_color = [0.28, 0.38, 0.16]    # light through a leaf
 roughness = 0.6
 twig_color = [0.24, 0.24, 0.17]   # young shoots
@@ -55,19 +55,19 @@ heaps = 26
 apart = 0.35
 uneven = 0.6
 tall = 1.0
-spacing = 0.205
+spacing = 0.190
 upright = 0.5
 inside = 0.18
 shoot_radius = 0.0030
 side_shoots = 5
-internode = 0.024
+internode = 0.020
 leaves = "spray"
 leafy = [0.0, 1.0, 0.7, 0.0]
 
 [shrub.leaf]
 # Widest past the middle, grey felt beneath.
 outline = { rows = [[0.0, 0.0, 0.05], [0.25, 0.24, 0.5], [0.48, 0.48, 0.86], [0.68, 0.69, 1.0], [0.88, 0.89, 0.66], [1.0, 1.0, 0.0]] }
-under = [0.27, 0.29, 0.23]
+under = [0.19, 0.225, 0.15]
 petiole = 0.007
 fold = [0.0, 0.25]
 sag = [0.0, 0.25]
@@ -97,5 +97,5 @@ center_color = [0.70, 0.62, 0.20]
 [individuals]
 height = [4.0, 4.8]
 crown_radius = [1.75, 1.99]
-leaf_length = [0.040, 0.065]
-leaf_width = [0.018, 0.030]
+leaf_length = [0.048, 0.068]
+leaf_width = [0.022, 0.032]
