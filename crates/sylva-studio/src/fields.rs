@@ -154,6 +154,10 @@ pub fn keep_comments(old: &str, recipe: &SpeciesRecipe) -> Option<String> {
     let after = Value::try_from(recipe).ok()?;
     let mut changes = Vec::new();
     differences("", &before, &after, &mut changes);
+    // Reading a file without `authored_seed` fills it in, so a changed seed needs the old one written down.
+    if recipe.authored_seed != Some(recipe.default_seed) && !changes.iter().any(|c| c.1 == "authored_seed") {
+        changes.extend(recipe.authored_seed.map(|s| (String::new(), "authored_seed".to_string(), Some(s.to_string()))));
+    }
     let mut lines: Vec<String> = old.lines().map(str::to_string).collect();
     for (path, key, value) in changes {
         // The lines of this table, up to the next one.

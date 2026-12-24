@@ -66,7 +66,7 @@ An existing folder is not emptied. Files from an earlier build can remain. The m
 | `reference/views.json`, `reference/*.png` | `--reference` | Sylva's own pictures, to compare an import with |
 | `<species_id>.usdz` | `--usdz` | USD layers, their PNGs and `recipe.toml` in one file. No manifest, glTF, KTX2 or `impostor_meta.json` |
 
-The manifest does not name the glTF files. Build the names from `species_id`.
+The manifest names the glTF files in `gltf` since 2.1. For older folders, build the names from `species_id`.
 
 ### Flags
 
@@ -235,10 +235,10 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 | `sky.usd_primvar` | string | `sylva:sky` |
 | `sky.gltf_vertex` | string | `TEXCOORD_1` |
 | `sky.gltf_instance` | string | `_SKY`. Missing if the placed parts have none |
+| `sky.formula` | string | `max(0, w + dot(xyz, n))`. Does not apply to `TEXCOORD_1`. Section 9 |
 | `instance_tint.usd_primvar` | string | **2.1**. `sylva:instanceTint`. Section 8 |
 | `instance_tint.gltf_instance` | string | **2.1**. `_TINT`. Section 8 |
 | `gltf.levels`, `gltf.full` | string | **2.1**. The glTF files, only with `--gltf` |
-| `sky.formula` | string | `max(0, w + dot(xyz, n))`. Does not apply to `TEXCOORD_1`. Section 9 |
 
 ### Impostor
 

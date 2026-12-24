@@ -491,6 +491,8 @@ impl StudioState {
     fn apply_fields(&mut self, next: SpeciesRecipe, dragging: bool, act: &mut UiActions) {
         if dragging {
             self.begin_drag_snapshot();
+        } else if self.pre_drag_recipe.is_some() {
+            self.commit_drag_snapshot();
         } else {
             self.push_undo();
         }
