@@ -1,6 +1,7 @@
 pub mod collision;
 pub mod cost;
 pub mod delivery;
+pub mod form_palm;
 pub mod ir;
 pub mod mesh;
 pub mod rng;
@@ -10,6 +11,7 @@ pub mod wind;
 
 pub use cost::*;
 pub use delivery::*;
+pub use form_palm::*;
 pub use ir::*;
 pub use mesh::*;
 pub use rng::*;

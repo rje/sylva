@@ -7,6 +7,7 @@ mod fern;
 mod grass;
 mod mushroom;
 mod parts;
+mod palm;
 pub mod families;
 pub mod impostor;
 pub mod leaf_mesh;

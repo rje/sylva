@@ -248,6 +248,7 @@ mod tests {
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },
             collar: Default::default(),
+            palm: None,
             conifer: None,
             variant: None,
             is_static: false,
