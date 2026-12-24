@@ -368,7 +368,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             if let Some(ref sdf) = sdf_union {
                 if is_trunk {
                     let cut_y = (sdf.trunk_cut_y - 0.08).max(raw_pts[0].y);
-                    let top_y = raw_pts.last().copied().unwrap().y + 1.0;
+                    // Above its highest point, not its end: at the top a trunk can bend over and carry on downwards as a limb.
+                    let top_y = raw_pts.iter().fold(f32::MIN, |top, p| top.max(p.y)) + 1.0;
                     if let Some((fy0, fy1)) = sdf.fork_y_range {
                         let (p_lo, r_lo) = slice_y(raw_pts, raw_rads, cut_y, fy0 + 0.08);
                         if p_lo.len() >= 2 {
