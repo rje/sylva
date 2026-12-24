@@ -3,7 +3,7 @@
 use super::{GOLDEN, Kit, Twig, bow};
 use crate::leaf_outline::{blade, facing};
 use crate::leaf_mesh::transform_mesh;
-use crate::parts::{along, arch, shell, smooth_normals};
+use crate::parts::{along, arch, seat, shell, smooth_normals};
 use glam::{Mat4, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{CompoundLeaf, LineageRng, MeshData, RibbedBlade, Season};
@@ -43,7 +43,7 @@ impl Kit<'_> {
                 (2, _) => spin + row as f32 * PI * 0.5 + i as f32 * PI + rng.range(-0.2, 0.2),
                 _ => spin + i as f32 * GOLDEN + rng.range(-0.3, 0.3),
             };
-            let (at, d) = along(&axis, u);
+            let (at, d) = seat(&axis, u);
             let open = (s.side_angle * rng.range(0.8, 1.2)).to_radians();
             let out = side_way(a).normalize_or(Vec3::X);
             let dir = (d * open.cos() + out * open.sin()).normalize();
@@ -60,7 +60,7 @@ impl Kit<'_> {
         let s = &self.form.spray;
         let long: f32 = axis.windows(2).map(|w| w[0].distance(w[1])).sum();
         let n = ((long * (end - bare) / (self.form.internode * if self.draft { 2.0 } else { 1.0 })).round() as u32).max(1);
-        let (tip, tip_dir) = along(axis, 1.0);
+        let (tip, tip_dir) = seat(axis, 1.0);
         seats.tips.push((tip, tip_dir));
         let spin = rng.range(0.0, TAU);
         let per = s.per_node.max(1);
@@ -68,7 +68,7 @@ impl Kit<'_> {
         let sky = Vec3::new(0.0, 0.62, 0.78);
         for k in 0..=n {
             let back = (k as f32 / n as f32).powf(1.0 + s.crowd);
-            let (at, d) = along(axis, end - (end - bare) * back);
+            let (at, d) = seat(axis, end - (end - bare) * back);
             let x = (Vec3::X - d * d.x).normalize_or(d.any_orthonormal_vector());
             let z = x.cross(d);
             let near = [0.45, 0.72, 0.90, 1.0][k.min(3) as usize];
@@ -128,13 +128,13 @@ impl Kit<'_> {
             if self.has_leaf(rng) {
                 shell(&mut t.foliage, rows, 4, ends, 1, point, shade, |i, k| Vec2::new(0.3 + 0.1 * k as f32, 0.2 + 0.6 * i as f32 / rows as f32), |_| 0.9);
             }
-            let (tip, d) = along(pts, 1.0);
+            let (tip, d) = seat(pts, 1.0);
             seats.tips.push((tip, d));
         };
         cord(&axis, s.bare, rng);
         for i in 0..self.form.side_shoots {
             let u = 0.15 + 0.7 * (i as f32 + rng.next_f32()) / self.form.side_shoots as f32;
-            let (at, d) = along(&axis, u);
+            let (at, d) = seat(&axis, u);
             let (x, z) = d.any_orthonormal_pair();
             let a = i as f32 * GOLDEN;
             let open = (s.side_angle * rng.range(0.8, 1.2)).to_radians();
@@ -193,7 +193,7 @@ impl Kit<'_> {
             transform_mesh(&mut one, Mat4::from_rotation_translation(facing(dir.normalize_or(Vec3::Z), face), at));
             m.append(&one);
         };
-        let (tip, tan) = along(&axis, 1.0);
+        let (tip, tan) = seat(&axis, 1.0);
         let up = tan.cross(Vec3::X).normalize_or(Vec3::Y);
         if form.palmate {
             for i in 0..n {
@@ -207,7 +207,7 @@ impl Kit<'_> {
         let pairs = n / 2;
         for k in 0..pairs {
             let u = 1.0 - 0.62 * (k as f32 + if n % 2 == 1 { 0.75 } else { 0.05 }) / pairs as f32;
-            let (at, tan) = along(&axis, u);
+            let (at, tan) = seat(&axis, u);
             let up = tan.cross(Vec3::X).normalize_or(Vec3::Y);
             for s in [-1.0, 1.0] {
                 let dir = Vec3::X * s + tan * rng.range(0.30, 0.60) - up * rng.range(0.0, 0.25);
@@ -219,7 +219,7 @@ impl Kit<'_> {
         }
         if form.wing > 0.0 && !self.draft {
             let rows: Vec<crate::parts::Row> = (0..5).map(|i| {
-                let (at, tan) = along(&axis, 0.35 + 0.65 * i as f32 / 4.0);
+                let (at, tan) = seat(&axis, 0.35 + 0.65 * i as f32 / 4.0);
                 let half = form.wing * 0.5 * scale;
                 crate::parts::Row { at: at + Vec3::Y * r, side: Vec3::X, up: tan.cross(Vec3::X), left: half, right: half }
             }).collect();

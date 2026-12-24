@@ -275,6 +275,14 @@ pub fn along(pts: &[Vec3], t: f32) -> (Vec3, Vec3) {
     (p, d.normalize_or(Vec3::Y))
 }
 
+/// Point and direction at `t` on a tube drawn straight from point to point, as `add_tube` and `shell` draw them. Whatever grows
+/// on such a tube stands here: the smooth curve of `along` leaves it where the points are far apart.
+pub fn seat(pts: &[Vec3], t: f32) -> (Vec3, Vec3) {
+    let u = t.clamp(0.0, 1.0) * (pts.len() - 1) as f32;
+    let i = (u as usize).min(pts.len() - 2);
+    (pts[i].lerp(pts[i + 1], u - i as f32), along(pts, t).1)
+}
+
 /// A plant made of one solid body and many placed parts.
 pub struct Plant {
     pub lineage: LineageId,

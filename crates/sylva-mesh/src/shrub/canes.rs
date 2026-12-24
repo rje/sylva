@@ -1,7 +1,7 @@
 //! Canes that arch from one root or trail over the ground, and carpets of small stems.
 
 use super::{Bark, Path, Shoot, around};
-use crate::parts::{along, shell};
+use crate::parts::{along, seat, shell, uncross};
 use glam::{Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{LineageRng, MeshData, ShrubParams};
@@ -101,7 +101,7 @@ pub(super) fn canes(form: &ShrubParams, height: f32, radius: f32, reach: f32, th
                 let len: f32 = pts.windows(2).map(|w| w[0].distance(w[1])).sum();
                 for i in 0..n {
                     let t = 0.08 + 0.72 * (i as f32 + rng.next_f32()) / n as f32;
-                    let (at, d) = along(&pts, t);
+                    let (at, d) = seat(&pts, t);
                     let open = (c.rod_angle * rng.range(0.7, 1.3)).to_radians();
                     let away = around(d, i as f32 * super::GOLDEN + rng.range(-0.4, 0.4)) + Vec3::Y * 0.5 + at.with_y(0.0).normalize_or_zero() * 0.4;
                     let away = (away - d * away.dot(d)).normalize_or(d.any_orthonormal_vector());
@@ -134,6 +134,15 @@ pub(super) fn canes(form: &ShrubParams, height: f32, radius: f32, reach: f32, th
                 ground = true;
             }
         }
+        // One that comes down past the upright would turn back under itself: it ends where it stops getting on.
+        let path = &mut cane.path;
+        let lying = path.iter().skip(2).position(|(p, r)| p.y <= *r).map_or(path.len(), |i| i + 2);
+        let long: f32 = path.windows(2).map(|w| w[0].0.distance(w[1].0)).sum::<f32>() / path.len() as f32;
+        let stop = (lying + 1..path.len()).find(|&i| {
+            let (step, before) = (path[i].0 - path[i - 1].0, path[i - 1].0 - path[i - 2].0);
+            step.length() < long * 0.35 || step.dot(before.with_y(0.0)) <= 0.0
+        });
+        path.truncate(stop.unwrap_or(path.len()));
     }
     out
 }
@@ -179,7 +188,7 @@ pub(super) fn dress(form: &ShrubParams, canes: &[Cane], tips: bool, per_node: u3
         let spin = rng.range(0.0, TAU);
         for i in 0..n {
             let t = bare + (1.0 - bare) * (i as f32 + rng.range(0.2, 0.8)) / n as f32;
-            let (at, d) = along(&pts, t);
+            let (at, d) = seat(&pts, t);
             for j in 0..per_node.clamp(1, 2) {
                 let step = if per_node == 2 { PI * 0.5 } else { super::GOLDEN };
                 let ring = around(d, spin + i as f32 * step + j as f32 * PI + rng.range(-0.3, 0.3));
@@ -194,7 +203,7 @@ pub(super) fn dress(form: &ShrubParams, canes: &[Cane], tips: bool, per_node: u3
             }
         }
         if tips {
-            let (at, d) = along(&pts, 1.0);
+            let (at, d) = seat(&pts, 1.0);
             shoots.push(Shoot { at, dir: if d.y < -0.2 { (d + Vec3::Y * 0.5).normalize_or(Vec3::Y) } else { d }, special: true, size: 0.8 });
         }
     }
@@ -209,7 +218,7 @@ impl Bark {
         let n = if self.draft { 0 } else { (run / gap) as usize };
         for i in 0..n {
             let t = 0.04 + 0.92 * (i as f32 + rng.next_f32()) / n as f32;
-            let (at, d) = along(&pts, t);
+            let (at, d) = seat(&pts, t);
             let r = path[((t * (path.len() - 1) as f32) as usize).min(path.len() - 1)].1;
             let out = around(d, i as f32 * super::GOLDEN + rng.range(-0.3, 0.3));
             let size = long * rng.range(0.65, 1.1);
@@ -225,34 +234,46 @@ impl Bark {
         }
     }
 
-    /// A flat stem that turns about its own length like a screw.
+    /// A flat stem that turns about its own length like a screw, on a path from `smooth`.
     pub(super) fn ribbon(&self, m: &mut MeshData, path: &Path, flat: f32, turns: f32, rng: &mut LineageRng) {
-        let coarse: Vec<Vec3> = path.iter().map(|p| p.0).collect();
-        let long: f32 = coarse.windows(2).map(|w| w[0].distance(w[1])).sum();
-        let n = ((long / (path[0].1 * 0.9).max(0.02)) as usize).clamp(8, 400);
-        let pts: Vec<Vec3> = (0..=n).map(|i| along(&coarse, i as f32 / n as f32).0).collect();
+        let pts: Vec<Vec3> = path.iter().map(|p| p.0).collect();
+        let long: f32 = pts.windows(2).map(|w| w[0].distance(w[1])).sum();
+        let n = pts.len() - 1;
         let frames = crate::bark_mesh::compute_rmf_frames(&pts, Vec3::Z);
         let sides = if self.draft { 6 } else { 14 };
         let phase = rng.range(0.0, TAU);
-        let radius = |i: usize| {
-            let x = i as f32 / n as f32 * (path.len() - 1) as f32;
-            let k = (x as usize).min(path.len() - 2);
-            path[k].1 + (path[k + 1].1 - path[k].1) * (x - k as f32)
-        };
         let point = |i: usize, k: usize| {
             let run = long * i as f32 / n as f32;
             let turn = phase + run * turns * TAU;
             let a = k as f32 / sides as f32 * TAU;
-            let (r, (_, u, v)) = (radius(i), frames[i]);
+            let (r, (_, u, v)) = (path[i].1, frames[i]);
             let (ca, sa) = (a.cos(), a.sin() / flat);
             let (x, y) = (ca * turn.cos() - sa * turn.sin(), ca * turn.sin() + sa * turn.cos());
             pts[i] + (u * x + v * y) * (r * (1.0 + 0.07 * (run * 23.0 + a).sin()))
         };
+        let mut loops: Vec<Vec3> = (0..=n).flat_map(|i| (0..sides).map(move |k| (i, k))).map(|(i, k)| point(i, k)).collect();
+        uncross(&mut loops, &pts);
         let old = self.old;
         let shade = |i: usize, k: usize| old * (0.86 + 0.2 * ((i as f32 * 0.7 + k as f32 * 1.3).sin() * 0.5 + 0.5));
         let ends = [pts[0], pts[n]];
-        shell(m, n + 1, sides, ends, 0, point, shade, |i, k| Vec2::new(k as f32 / sides as f32, long * i as f32 / n as f32 * 1.5), |_| 0.05);
+        shell(m, n + 1, sides, ends, 0, |i, k| loops[i * sides + k], shade, |i, k| Vec2::new(k as f32 / sides as f32, long * i as f32 / n as f32 * 1.5), |_| 0.05);
     }
+}
+
+/// The same path with points close enough together for a stem that turns like a screw.
+pub(super) fn smooth(path: &Path) -> Path {
+    let coarse: Vec<Vec3> = path.iter().map(|p| p.0).collect();
+    let long: f32 = coarse.windows(2).map(|w| w[0].distance(w[1])).sum();
+    let n = ((long / (path[0].1 * 0.9).max(0.02)) as usize).clamp(8, 400);
+    let last = path.len() - 1;
+    (0..=n)
+        .map(|i| {
+            let t = i as f32 / n as f32;
+            let x = t * last as f32;
+            let k = (x as usize).min(last - 1);
+            (along(&coarse, t).0, path[k].1 + (path[k + 1].1 - path[k].1) * (x - k as f32))
+        })
+        .collect()
 }
 
 /// Pale rings where scale leaves fell from a cane.
@@ -262,7 +283,7 @@ pub(super) fn rings(m: &mut MeshData, path: &Path, gap: f32, rng: &mut LineageRn
     let mut run = gap * rng.range(0.5, 1.5);
     while run < long * 0.96 {
         let t = run / long;
-        let (at, d) = along(&pts, t);
+        let (at, d) = seat(&pts, t);
         let r = path[((t * (path.len() - 1) as f32) as usize).min(path.len() - 1)].1 * 1.02;
         let point = |i: usize, k: usize| at + d * [-0.0022, 0.0, 0.0022][i] + around(d, k as f32 * TAU / 9.0) * (r * [0.98, 1.10, 0.98][i]);
         shell(m, 3, 9, [at - d * 0.0022, at + d * 0.0022], 0, point, |_, _| Vec3::new(0.34, 0.29, 0.24), |i, k| Vec2::new(k as f32 * 0.1, i as f32 * 0.02), |_| 0.05);
@@ -275,7 +296,7 @@ pub(super) fn roots(m: &mut MeshData, path: &Path, [longest, per_metre]: [f32; 2
     let pts: Vec<Vec3> = path.iter().map(|p| p.0).collect();
     let long: f32 = pts.windows(2).map(|w| w[0].distance(w[1])).sum();
     for _ in 0..(long * per_metre).round() as usize {
-        let (at, d) = along(&pts, rng.range(0.15, 0.95));
+        let (at, d) = seat(&pts, rng.range(0.15, 0.95));
         let out = (d.cross(Vec3::Y) * rng.signed() - Vec3::Y * 0.3).normalize_or(-Vec3::Y);
         let drop = (longest * rng.range(0.3, 1.0)).min(at.y);
         let end = at + out.with_y(0.0) * rng.range(0.03, 0.12) + Vec3::new(rng.signed(), 0.0, rng.signed()) * 0.05 - Vec3::Y * drop;

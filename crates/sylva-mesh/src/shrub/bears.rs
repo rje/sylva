@@ -3,7 +3,7 @@
 use super::leaves::Seats;
 use super::{GOLDEN, Kit, Twig, around, bead, bow};
 use crate::families::add_tube;
-use crate::parts::{Row, along, lamina, shell};
+use crate::parts::{Row, lamina, seat, shell};
 use glam::{Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{BearHead, BearKind, BearPlace, LineageRng, MeshData, ShrubBears};
@@ -139,7 +139,7 @@ impl Kit<'_> {
                     let u = (i as f32 + 0.5) / n as f32;
                     // A cone is widest a little above its foot, so more flowers stand there.
                     let u = if b.head == BearHead::Cone { 1.0 - (1.0 - u).sqrt() } else { u };
-                    let (p, d) = along(&axis, 0.04 + 0.96 * u);
+                    let (p, d) = seat(&axis, 0.04 + 0.96 * u);
                     let half = match b.head {
                         BearHead::Cone => wide * 0.5 * (1.0 - u).powf(0.8) * (u * 9.0 + 0.45).min(1.0),
                         _ => wide * 0.5 * (1.0 - 0.4 * u * u),
@@ -147,8 +147,11 @@ impl Kit<'_> {
                     let out = d.any_orthonormal_vector();
                     let out = (out * (spin + i as f32 * GOLDEN).cos() + d.cross(out) * (spin + i as f32 * GOLDEN).sin()).normalize();
                     let deep = if b.head == BearHead::Cone { rng.range(0.55, 1.0) } else { rng.range(0.9, 1.05) };
-                    let at = p + out * (half - b.length).max(0.0004) * deep + d * (half * 0.25);
-                    if (half - b.length) > 0.002 && !self.draft {
+                    let off = out * (half - b.length).max(0.0004) * deep + d * (half * 0.25);
+                    let stalked = (half - b.length) > 0.002;
+                    // Without a stalk of its own a flower sits on the axis.
+                    let at = p + if stalked { off } else { off.clamp_length_max(0.0006) };
+                    if stalked && !self.draft {
                         add_tube(&mut t.wood, &[p, at], &[thin * 0.6, thin * 0.6], green, green, 3, 0, false);
                     }
                     // Flowers open from the foot up; the last ones are still small.

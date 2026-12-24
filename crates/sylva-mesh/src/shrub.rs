@@ -11,7 +11,7 @@ use crate::bark_mesh::compute_rmf_frames;
 use crate::families::add_tube;
 use crate::leaf_mesh::{add_petiole, transform_mesh};
 use crate::leaf_outline::{blade, facing};
-use crate::parts::{Plant, along, shell, smooth_normals, uncross, withered};
+use crate::parts::{Plant, seat, shell, smooth_normals, uncross, withered};
 use crate::prototypes::leaf_tint;
 use glam::{Mat3, Mat4, Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
@@ -46,6 +46,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     let thick = (g.trunk_radius * grown.powf(1.3)).max(form.shoot_radius * 1.5);
     let old = Vec3::from_array(recipe.bark.base_color);
     let bark = Bark { old, young: kit.wood, thin: form.shoot_radius, shreds: form.shreds, old_wood: form.old_wood, height, draft };
+    // Flat stems, which are drawn as ribbons.
+    let flat = |c: &canes::Cane| form.canes.ribbon[0] > 1.0 && c.path[0].1 > form.shoot_radius * 2.5;
     let mut canes = Vec::new();
     let (mut shoots, feet) = match (&form.clipped, form.habit) {
         (Some(row), _) => {
@@ -65,6 +67,9 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             let reach = if form.spacing > 0.0 { recipe.foliage.twig_length * if form.canes.trail { 1.0 } else { 0.5 } } else { 0.0 };
             let count = stems(&mut rng);
             canes = canes::canes(form, height, g.crown_radius * grown, reach, thick, draft, count, &mut rng);
+            for cane in canes.iter_mut().filter(|c| flat(c)) {
+                cane.path = canes::smooth(&cane.path);
+            }
             let tips = !kit.bears.iter().any(|b| b.place == BearPlace::Canes);
             (canes::dress(form, &canes, tips, form.spray.per_node, &mut rng), vec![0.0])
         }
@@ -79,7 +84,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     }
     if form.habit == ShrubHabit::Canes {
         for cane in &canes {
-            if form.canes.ribbon[0] > 1.0 && cane.path[0].1 > form.shoot_radius * 2.5 {
+            if flat(cane) {
                 bark.ribbon(&mut plant.body, &cane.path, form.canes.ribbon[0], form.canes.ribbon[1], &mut rng);
             } else {
                 bark.limb(&mut plant.body, &cane.path, &mut rng);
@@ -164,11 +169,11 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             let yaw = Quat::from_rotation_y(rng.range(-PI, PI));
             let size = rng.range(0.85, 1.12);
             let (at, turn) = if b.place == BearPlace::Ground {
-                let (p, d) = along(&pts, rng.range(0.35, 0.9));
+                let (p, d) = seat(&pts, rng.range(0.35, 0.9));
                 let beside = d.cross(Vec3::Y).normalize_or(Vec3::X) * (b.width * 0.35 * if rng.chance(0.5) { 1.0 } else { -1.0 });
                 ((p + beside).with_y((b.length * 0.985 + b.stalk * 0.9) * size), yaw)
             } else {
-                let (p, d) = along(&pts, 1.0);
+                let (p, d) = seat(&pts, 1.0);
                 (p, if b.hang { yaw } else { aim(d) * yaw })
             };
             plant.place(part, at, turn, size, rng.range(-0.5, 0.5), rng.range(0.0, TAU));
@@ -208,15 +213,14 @@ fn around(axis: Vec3, a: f32) -> Vec3 {
     x * a.cos() + axis.cross(x) * a.sin()
 }
 
-/// `dir`, or where it turns away from `ahead` the nearest direction that still makes headway. Wood that sets out or arrives
+/// `dir`, or where it turns away from `ahead` the nearest direction that still makes `least` headway. Wood that sets out or arrives
 /// against its own way makes a hook.
-fn onward(dir: Vec3, ahead: Vec3) -> Vec3 {
-    const LEAST: f32 = 0.3;
-    if dir.dot(ahead) >= LEAST {
+fn onward(dir: Vec3, ahead: Vec3, least: f32) -> Vec3 {
+    if dir.dot(ahead) >= least {
         return dir;
     }
     let side = (dir - ahead * dir.dot(ahead)).normalize_or(ahead.any_orthonormal_vector());
-    ahead * LEAST + side * (1.0 - LEAST * LEAST).sqrt()
+    ahead * least + side * (1.0 - least * least).sqrt()
 }
 
 /// A smooth curve that leaves `from` along `out` and arrives at `to` along `into`.
@@ -400,10 +404,12 @@ fn branches(shoots: &[Shoot], feet: &[f32], stems: usize, thick: f32, form: &Shr
         let out = (middle(&own) - foot).with_y(0.0).normalize_or_zero();
         let at = foot + out * (form.base * wood.rng.range(0.5, 1.1));
         let r = wood.radius(own.len());
+        // Stems of plants that lie on the ground barely rise from it.
+        let rise = (0.03 + r).min(middle(&own).y * 0.5 + r);
         let path = vec![
             (at - Vec3::Y * 0.05, r * 1.5),
-            (at + Vec3::Y * 0.004, r * 1.3),
-            (at + Vec3::Y * (0.03 + r) + out * 0.008, r * 1.05),
+            (at + Vec3::Y * (0.004f32).min(rise * 0.3), r * 1.3),
+            (at + Vec3::Y * rise + out * 0.008, r * 1.05),
         ];
         wood.grow(path, (Vec3::Y + out * 0.35).normalize(), &mut own);
     }
@@ -466,7 +472,9 @@ impl Wood<'_> {
         }
         let ahead = (goal - from) / len;
         let steps = ((len / (r * 5.0).max(0.035)) as usize).clamp(2, 9);
-        let curve = bow(from, onward((dir * 0.55 + ahead * 0.45).normalize_or(ahead), ahead), goal, onward(into, ahead), steps);
+        // A short thick piece has no room to turn.
+        let least = (1.0 - len / (r.max(r0) * 12.0)).max(0.3);
+        let curve = bow(from, onward((dir * 0.55 + ahead * 0.45).normalize_or(ahead), ahead, least), goal, onward(into, ahead, least), steps);
         let sway = self.gnarl * len * 0.11;
         let (a, b) = (self.rng.unit_vec3() * sway, self.rng.unit_vec3() * (sway * 0.7));
         for (i, p) in curve.iter().enumerate().skip(1) {
@@ -545,12 +553,12 @@ impl Bark {
             let to = (from + rng.range(0.05, 0.16) / len).min(0.98);
             let (from, to) = if rng.chance(0.5) { (from, to) } else { (to, from) };
             let (a, wide, lift) = (rng.range(0.0, TAU), rng.range(0.0015, 0.0032), rng.range(0.001, 0.011));
-            let across = around(along(pts, (from + to) * 0.5).1, a);
+            let across = around(seat(pts, (from + to) * 0.5).1, a);
             let rows: Vec<[Vec3; 4]> = (0..ROWS)
                 .map(|i| {
                     let t = i as f32 / (ROWS - 1) as f32;
                     let u = from + (to - from) * t;
-                    let (p, d) = along(pts, u);
+                    let (p, d) = seat(pts, u);
                     let r = path[((u * (pts.len() - 1) as f32).round() as usize).min(pts.len() - 1)].1;
                     let out = (across - d * across.dot(d)).normalize_or(across);
                     let (side, w) = (d.cross(out), wide * (1.0 - 0.7 * t * t));
@@ -671,7 +679,8 @@ impl<'a> Kit<'a> {
             Some(b) => leaves::ribbed(b, self.form.leaf.fold, self.form.leaf.sag, size, color, 1.0, self.draft, rng),
             None => blade(&self.form.leaf, rng, size, tints, self.coarse),
         };
-        let stalk = self.form.leaf.petiole * size[0] / self.recipe.foliage.leaf_length;
+        // Stalks too short to draw are left out, so the blade starts on the wood.
+        let stalk = Some(self.form.leaf.petiole * size[0] / self.recipe.foliage.leaf_length).filter(|s| *s >= 0.002).unwrap_or(0.0);
         leaf.positions.iter_mut().for_each(|p| p.z += stalk);
         if !self.draft {
             let tone = self.form.leaf.petiole_color.map_or(color * 1.3, Vec3::from_array);
@@ -705,14 +714,14 @@ impl<'a> Kit<'a> {
             // New shoots stand a little proud of the cut.
             let proud = if rng.chance(0.5) { fresh * rng.range(0.0, 0.02) } else { 0.0 };
             let tip = side * q + Vec3::Y * (len * rng.range(0.93, 1.07) + proud);
-            let foot = along(&core, rng.range(0.25, 0.95)).0;
+            let foot = seat(&core, rng.range(0.25, 0.95)).0;
             let into = (Vec3::Y + side * 0.15 + Vec3::Z * lean).normalize();
             let shoot = bow(foot, (tip - foot).normalize_or(Vec3::Y), tip, into, 4);
             self.stick(&mut t.wood, &shoot, r * 0.6, r * 0.35, self.wood.lerp(self.fresh, 0.4 * fresh));
             let pairs = ((foot.distance(tip) * 0.8 / self.form.internode) as u32).max(3);
             let spin = rng.range(0.0, TAU);
             for k in 0..=pairs {
-                let (at, d) = along(&shoot, 1.0 - 0.8 * k as f32 / pairs as f32);
+                let (at, d) = seat(&shoot, 1.0 - 0.8 * k as f32 / pairs as f32);
                 let young = (1.0 - k as f32 / 2.5).max(0.0) * fresh;
                 let (grown, open) = [(0.55, 0.5), (0.85, 0.95), (1.0, 1.25), (1.0, 1.4)][k.min(3) as usize];
                 // Pairs stand crosswise, but twist toward one plane.
@@ -742,7 +751,7 @@ impl<'a> Kit<'a> {
             // Last year's leaves stand below this year's ring and hang lower.
             let last_year = i >= n;
             let u = if last_year { 1.0 } else { i as f32 / n as f32 };
-            let at = if last_year { along(&axis, rng.range(0.55, 0.80)).0 } else { tip - Vec3::Y * (0.14 * len * u) };
+            let at = if last_year { seat(&axis, rng.range(0.55, 0.80)).0 } else { tip - Vec3::Y * (0.14 * len * u) };
             let rise = if last_year { rng.range(-0.55, -0.10) } else { 0.75 - u + rng.range(-0.15, 0.15) } - hang;
             let a = spin + i as f32 * GOLDEN + rng.range(-0.2, 0.2);
             let out = Vec3::new(a.cos(), 0.0, a.sin());
@@ -783,7 +792,7 @@ impl<'a> Kit<'a> {
             let u = 0.12 + 0.68 * (i as f32 + rng.range(0.0, 0.6)) / n as f32;
             let out = around(Vec3::Y, i as f32 * GOLDEN + rng.range(-0.4, 0.4));
             let side = (Vec3::Y + out * rng.range(0.5, 1.0)).normalize();
-            self.tufted_shoot(t, along(&axis, u).0, side, len * rng.range(0.22, 0.45) * (1.0 - 0.35 * u), r * 0.6, rng);
+            self.tufted_shoot(t, seat(&axis, u).0, side, len * rng.range(0.22, 0.45) * (1.0 - 0.35 * u), r * 0.6, rng);
         }
         axis[axis.len() - 1]
     }
@@ -795,7 +804,7 @@ impl<'a> Kit<'a> {
         let nodes = ((len * 0.85 / self.form.internode) as u32).max(1);
         let spin = rng.range(0.0, TAU);
         for k in 0..=nodes {
-            let (at, d) = along(&axis, 1.0 - 0.8 * k as f32 / nodes as f32);
+            let (at, d) = seat(&axis, 1.0 - 0.8 * k as f32 / nodes as f32);
             let end = k == 0;
             for i in 0..self.recipe.foliage.leaves_per_prototype + if end { 2 } else { 0 } {
                 let ring = around(d, spin + (k * 7 + i) as f32 * GOLDEN + rng.range(-0.25, 0.25));
@@ -877,7 +886,7 @@ impl<'a> Kit<'a> {
         let n = if self.draft { 7 } else { 16 };
         for i in 0..n {
             let u = i as f32 / n as f32;
-            let at = along(&stalk, 0.22 + 0.76 * u).0;
+            let at = seat(&stalk, 0.22 + 0.76 * u).0;
             let dir = (Vec3::Y + around(Vec3::Y, i as f32 * GOLDEN) * 0.5).normalize();
             let len = tall * 0.20 * (1.0 - 0.75 * u) * rng.range(0.7, 1.2);
             let twig = bow(at, dir, at + dir * len, Vec3::Y, 2);
@@ -885,7 +894,7 @@ impl<'a> Kit<'a> {
             for _ in 0..2 + (len / 0.007) as usize {
                 // Each head sits on the side of its twig.
                 let d = (Vec3::Y + rng.unit_vec3() * 0.8).normalize_or(Vec3::Y);
-                let p = along(&twig, rng.range(0.2, 1.0)).0;
+                let p = seat(&twig, rng.range(0.2, 1.0)).0;
                 bead(&mut t.accent, p, d, 0.0036, 0.0013, heads * rng.range(0.75, 1.25), 4);
             }
         }
@@ -912,6 +921,12 @@ fn funnel(m: &mut MeshData, at: Vec3, d: Vec3, up: Vec3, len: f32, color: Vec3, 
         at + (up * a.cos() + side * a.sin()) * (len * (0.06 + 0.24 * t + 0.36 * t.powf(3.2))) + d * (len * (t - 0.30 * t.powi(4)))
     };
     let n = LOBES * seg;
+    // How far the skin goes out at each step round, as a share of a lobe's middle.
+    let reach = |k: usize| {
+        // -1 and 1 in the notches between lobes, 0 along the middle of one.
+        let across = ((k + seg / 2) % seg) as f32 / (seg / 2) as f32 - 1.0;
+        1.0 - 0.40 * across.abs().powf(2.6)
+    };
     let ruffle: Vec<f32> = (0..n).map(|_| rng.signed() * 0.05 * len).collect();
     let pale = color.lerp(Vec3::splat(0.85), 0.55);
     let (v0, i0) = (m.positions.len(), m.indices.len());
@@ -928,9 +943,7 @@ fn funnel(m: &mut MeshData, at: Vec3, d: Vec3, up: Vec3, len: f32, color: Vec3, 
         let out = i as f32 / (rows - 1) as f32;
         for j in 0..=n {
             let k = j % n;
-            // -1 and 1 in the notches between lobes, 0 along the middle of one.
-            let across = ((k + seg / 2) % seg) as f32 / (seg / 2) as f32 - 1.0;
-            let t = (i as f32 + 0.35) / (rows as f32 - 0.65) * (1.0 - 0.40 * across.abs().powf(2.6));
+            let t = (i as f32 + 0.35) / (rows as f32 - 0.65) * reach(k);
             let a = k as f32 * TAU / n as f32;
             let mut c = pale.lerp(color, out);
             if k == 0 && (0.4..0.9).contains(&out) {
@@ -955,12 +968,22 @@ fn funnel(m: &mut MeshData, at: Vec3, d: Vec3, up: Vec3, len: f32, color: Vec3, 
     if draft {
         return;
     }
-    // Spots lie a hair above the inside of the upper lobe.
+    // Spots lie a hair above the inside of the upper lobe: on the skin as drawn, which cuts the corners of `surface`.
+    let skin = m.positions[v0 + 1..].to_vec();
+    let on_skin = |a: f32, t: f32| {
+        let x = (a / TAU).rem_euclid(1.0) * n as f32;
+        let (j, across) = ((x as usize).min(n - 1), x.fract());
+        let reach = reach(j) + (reach((j + 1) % n) - reach(j)) * across;
+        let y = (t / reach * (rows as f32 - 0.65) - 0.35).clamp(0.0, rows as f32 - 1.0);
+        let i = (y as usize).min(rows - 2);
+        let row = |i: usize| skin[i * (n + 1) + j].lerp(skin[i * (n + 1) + j + 1], across);
+        row(i).lerp(row(i + 1), y - i as f32)
+    };
     for _ in 0..7 {
         let (a, t) = (rng.range(-0.30, 0.30), rng.range(0.42, 0.78));
         let (v0, i0) = (m.positions.len(), m.indices.len());
         for (x, y) in [(-0.035, -0.02), (0.035, -0.02), (0.035, 0.03), (-0.035, 0.03)] {
-            m.positions.push(surface(a + x, t + y) + d * 0.0005);
+            m.positions.push(on_skin(a + x, t + y) + d * 0.0005);
             m.normals.push(Vec3::ZERO);
             m.uvs.push(Vec2::new(0.5 + x, 0.5 + y));
             m.colors.push(Vec3::new(0.50, 0.17, 0.03));
