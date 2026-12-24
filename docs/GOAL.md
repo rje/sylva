@@ -32,7 +32,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 
 **Broken or weak**
 - Gate 6 fails. Spruce, saguaro and impostors are worst. The owner accepted the levels from pictures on 23 December 2026.
-- Gate 4 failed for 20 of the first 34 species, mostly by a few triangles or loose leaves. No full run over all 178 is recorded.
+- Gate 4 failed for 20 of the first 34 species, mostly by a few triangles or loose leaves. On 24 December 71 of all 178 were clean.
 - Gate 15 fails for grass, oak and spruce; most of the spruce's fault is probably the check's.
 - Gate 20 fails with 17 faults. The owner accepted the close-ups on 23 December 2026.
 - Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.

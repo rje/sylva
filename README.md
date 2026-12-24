@@ -33,7 +33,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 | Unity, Bevy | Importers are written. Neither has ever been run |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
 | USD | `usdchecker` is run by hand, not for every version |
-| Geometry (gate 4) | 14 of the first 34 species had no fault, 23 December 2026. No full run over all 178 is recorded |
+| Geometry (gate 4) | 71 of 178 species had no fault, 24 December 2026. Most faults are too small to see |
 | Detail levels (gate 6) | Fails. The owner has looked at the pictures and accepted them for now |
 | Wind (gate 15) | Fails for grass, oak and spruce |
 | Close-ups (gate 20) | Fails. The owner has looked at the pictures and accepted them for now |
