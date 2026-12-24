@@ -437,5 +437,7 @@ wind with their parts attached; saguaro and fly agaric stand still, as designed.
 - Spruce: its crown covers 0.83 of Sylva's in Unreal (limit 0.90), so gate 14 fails for it. Oak and saguaro measured 1.00 in one view; the full import check was not run again for them.
 - Gate 15 fails: grass blades stretch 5.17% (limit 5%), oak 42.8 mm between parts and 3.46 px between levels, spruce 313 mm, most likely the check's own error (see above).
 - The oak's top moves 2.2 m at 15 m/s, perhaps too much for a 20 m tree. The far impostor stands still.
-- Whether the shadows of grass and fern follow them was not measured again.
+- The fern's shadow follows its fronds. The still shadows seen before came from pictures taken before Unreal's shaders were ready. Not measured again for the grass yet.
 - Detail levels come out too bright in Blender. Unity was not run: no editor is installed.
+- **Not run on the current exports (manifest 2.2) with the final importer:** the Unreal import check for all six (the passes of oak, fern, grass and agaric are older than the wind
+  material, the oak's also had the impostor showing), the Khronos validator, Blender, and Unity's own check script. They are to run during the night.
