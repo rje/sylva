@@ -3,30 +3,30 @@
 id = "japanese_maple"
 display_name = "Japanese Maple (Acer palmatum)"
 family = "broadleaf"              # botanical family taxonomy id
-solver = "palubicki_self_org"     # procedural morphological solver
+solver = "decurrent"              # limbs that fork toward the light
 default_seed = 8123               # deterministic default RNG seed
 age = 1.0                         # maturity multiplier [0.25..1.50]
 season = "autumn"                 # default preview season
 
 [growth]
-height = 5.4                      # target height (m)
-crown_radius = 4.4                # target horizontal crown/footprint radius (m)
-crown_base = 0.24                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.22               # base trunk/stem radius (m)
+height = 7.0                      # target height (m)
+crown_radius = 3.8                # target horizontal crown/footprint radius (m)
+crown_base = 0.15                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.13               # base trunk/stem radius (m)
 pipe_exponent = 2.18              # Pipe Model taper exponent [2.0..2.6]
 root_flare = 0.45                 # basal buttress flare strength [0..1.2]
 flare_lobes = 5                   # buttress flute lobe count [3..12]
 apical_dominance = 0.36           # leader bias [0.1..0.98]
-phototropism = 0.28               # upward light-seeking bias [0..1]
+phototropism = 0.25               # upward light-seeking bias [0..1]
 gravitropism = -0.08              # horizontal tiered cloud pads [-0.5..0.8]
-gnarl = 0.62                      # axial curvature noise [0..1]
+gnarl = 0.34                      # axial curvature noise [0..1]
 branch_angle_deg = 58.0           # lateral fork angle (deg)
 branch_angle_var_deg = 16.0       # fork angle jitter (deg)
 epochs = 8                        # growth solver iterations
-max_branches = 360                # branch count budget
+max_branches = 900                # detail of the crown: about three points of light each
 max_order = 4                     # max branching order [1..5]
 self_prune_light = 0.40           # open layered horizontal cloud pads [0..1]
-trunk_lean = [0.16, 0.0, 0.08]    # normalized trunk lean offset
+trunk_lean = [0.08, 0.0, 0.04]    # normalized trunk lean offset
 exposed_roots = 4                 # surface buttress root count [0..10]
 
 [wind]
@@ -46,21 +46,79 @@ displacement_freq = 6.0           # circumferential furrow frequency
 base_moss = 0.16                  # basal moss blend [0..1]
 
 [collar]
-top = { above_bough = 2.2, min = 4.0, max_share = 0.96, without_bough = 3.8 } # one sculpted piece over the whole fork (m)
+top = { above_bough = 2.0, min = 2.6, max_share = 0.96, without_bough = 3.0 } # one sculpted piece over the whole fork (m)
 blend = [1.18, 0.11, 0.085, 0.165] # narrow crotch: share of bough and trunk radius, least and most (m)
 second_order = true               # branches near the trunk are sculpted into their boughs
 
 [foliage]
 leaf_shape = "maple_palmate"      # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant
-prototype_count = 18              # unique twig/spray prototypes [4..32]
-leaves_per_prototype = 42         # 3D leaves/fascicles per prototype
-leaf_length = 0.12                # individual leaf/blade length (m)
-leaf_width = 0.115                # individual leaf/blade width (m)
-twig_length = 0.92                # prototype twig length (m)
-canopy_density = 0.46             # open asymmetric tiered cloud layers [0.10..3.20]
-summer_color = [0.24, 0.035, 0.03] # Acer palmatum Atropurpureum burgundy (linear RGB [0..1])
-spring_color = [0.38, 0.06, 0.04] # spring crimson-red flush (linear RGB [0..1])
-autumn_color = [0.42, 0.065, 0.025] # natural russet-crimson autumn linear RGB [0..1]
-sss_color = [0.68, 0.18, 0.06]    # backlit translucency linear RGB [0..1]
+prototype_count = 16              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 36         # leaves per metre of shoot
+leaf_length = 0.072               # individual leaf/blade length (m)
+leaf_width = 0.084                # individual leaf/blade width (m)
+twig_length = 0.42                # prototype twig length (m)
+canopy_density = 0.8              # twigs per fork of the outer branches
+summer_color = [0.105, 0.195, 0.045] # fresh green of the wild form, linear RGB [0..1]
+spring_color = [0.240, 0.200, 0.060] # young leaves flushed with red, linear RGB [0..1]
+autumn_color = [0.460, 0.032, 0.018] # crimson, linear RGB [0..1]
+sss_color = [0.68, 0.14, 0.05]    # backlit translucency linear RGB [0..1]
 roughness = 0.38                  # PBR roughness [0.2..1.0]
+twig_color = [0.170, 0.075, 0.045]
+
+[broadleaf.crown]
+fork = 0.5                        # splits at knee height
+limbs = [7, 10]                   # many slim stems in a vase
+limb_gap = [0, 1]
+limb_rise = [0.8, 1.8]
+limb_reach = [0.8, 1.1]
+limb_lift = 0.10
+limb_hold = 0.25
+level = 0.75                      # foliage spread in level tiers
+belt = 0.42
+dome = 0.40
+billows = 22
+billow_size = [0.24, 0.40]
+billow_flat = 0.3
+gaps = 0.15
+inner = 0.06
+skirt = [2.0, 1.1]
+tip_radius = 0.004
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.6]
+radius = [0.0028, 0.0011]
+wander = 0.09
+opposite = true
+leaf_angle = 62.0
+leaf_hang = 0.15
+flat = 0.85
+
+[broadleaf.leaf]
+# Seven narrow pointed lobes, the two beside the stalk small.
+outline = { lobes = [[-118, 0.42, 0.15], [-76, 0.72, 0.21], [-38, 0.93, 0.25], [0, 1.0, 0.26], [38, 0.93, 0.25], [76, 0.72, 0.21], [118, 0.42, 0.15]], web = 0.33 }
+teeth = { count = 5, depth = 0.30, lean = 0.9, double = true }
+petiole = 0.032
+petiole_color = [0.32, 0.045, 0.030]
+fold = [0.02, 0.16]
+sag = [0.03, 0.20]
+
+# Winged seeds in pairs.
+[[broadleaf.fruit]]
+kind = "key"
+length = 0.017
+width = 0.007
+count = [2, 4]
+stalk = 0.026
+summer = [0.42, 0.10, 0.06]
+autumn = [0.34, 0.20, 0.10]
+
+# Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
+[individuals]
+height = [5.6, 8.4]
+crown_radius = [2.9, 4.7]
+trunk_radius = [0.10, 0.16]
+leaf_length = [0.056, 0.088]
+leaf_width = [0.066, 0.102]
+petiole_length = [0.022, 0.042]

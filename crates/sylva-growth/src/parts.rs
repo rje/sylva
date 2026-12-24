@@ -16,6 +16,12 @@ impl Pool {
         let at = (light + 0.18 * rng.signed()).clamp(0.0, 0.999) * f32::from(self.count);
         ProtoId(self.first + at as u16)
     }
+
+    /// The twig that grew in the amount of light closest to this, and that amount.
+    pub fn nearest(self, light: f32) -> (ProtoId, f32) {
+        let i = ((light * f32::from(self.count)) as u16).min(self.count - 1);
+        (ProtoId(self.first + i), (f32::from(i) + 0.5) / f32::from(self.count))
+    }
 }
 
 pub struct Kinds(Vec<(TwigKind, Pool)>);
