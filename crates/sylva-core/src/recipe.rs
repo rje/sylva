@@ -150,6 +150,13 @@ pub struct SpeciesRecipe {
     /// Where roots and boughs grow out of the trunk of a tree.
     #[serde(default, skip_serializing_if = "CollarParams::is_default")]
     pub collar: CollarParams,
+    /// How a broadleaf tree differs from an oak.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub broadleaf: crate::BroadleafForm,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rosette: Option<crate::RosetteParams>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub palm: Option<crate::PalmForm>,
     #[serde(default)]
     pub foliage: FoliageParams,
     #[serde(default)]

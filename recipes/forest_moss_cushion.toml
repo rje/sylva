@@ -1,18 +1,32 @@
-# Sylva Species Recipe — Forest Moss Cushion (Leucobryum) (fungi family)
-# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sylva Species Recipe — Pincushion Moss (Leucobryum glaucum)
+# Units: lengths/heights/radii in meters; angles in radians; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/forest_moss_cushion.toml.
 id = "forest_moss_cushion"
 display_name = "Forest Moss Cushion (Leucobryum)"
 family = "fungi"                  # botanical family taxonomy id
 solver = "fungi"                  # procedural morphological solver
-variant = "moss"                  # solver species sub-variant
+variant = "cushion"               # the form: domes packed with leafy shoots
 default_seed = 9199               # deterministic default RNG seed
+accent_color = [0.16, 0.045, 0.018] # red-brown spore capsules and stalks
+accent_roughness = 0.55
 
 [growth]
-height = 0.14                     # target height (m)
-crown_radius = 0.42               # target horizontal crown/footprint radius (m)
+height = 0.05                     # top of the cushion (m)
+crown_radius = 0.085              # half the cushion's width (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.08               # base trunk/stem radius (m)
+trunk_radius = 0.03               # radius of the axis that rigs use (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
+
+[cushion]
+domes = 4                         # most domes merged into one cushion
+spacing = 0.0044                  # distance between shoots (m)
+leaves = 26                       # leaves on the visible part of a shoot
+splay = 0.95                      # lean of the outer leaves (radians)
+curl = 0.7                        # outward bend of a leaf (radians)
+channel = 1.4                     # rolled margins: the leaf is nearly a tube
+tip_color = [0.52, 0.61, 0.32]    # whitish leaf points
+stalk_length = 0.013              # capsule stalk (m)
+capsule_length = 0.00175          # capsule (m)
 
 [wind]
 sway = 0.0                        # how far the plant swings (m)
@@ -23,20 +37,28 @@ gust = 0.0                        # strength of gusts [0..1]
 impostor = "never"                # auto | always | never
 
 [bark]
-style = "weathered_grey"          # procedural bark micro-texture style
-base_color = [0.16, 0.20, 0.10]   # lower albedo linear RGB [0..1]
-crevice_color = [0.06, 0.09, 0.04] # fissure/crevice linear RGB [0..1]
-upper_color = [0.18, 0.24, 0.11]  # upper albedo linear RGB [0..1]
+style = "fibrous_fern"            # the peaty cushion under the shoots
+base_color = [0.060, 0.062, 0.022] # lower albedo linear RGB [0..1]
+crevice_color = [0.035, 0.032, 0.014] # fissure/crevice linear RGB [0..1]
+upper_color = [0.075, 0.080, 0.028] # upper albedo linear RGB [0..1]
 roughness = 0.94                  # PBR roughness [0.2..1.0]
 
 [foliage]
-leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
-deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.06                # individual leaf/blade length (m)
-leaf_width = 0.015                # individual leaf/blade width (m)
-twig_length = 0.2                 # prototype twig length (m)
-summer_color = [0.14, 0.34, 0.06] # summer albedo linear RGB [0..1]
-spring_color = [0.22, 0.44, 0.08] # spring flush linear RGB [0..1]
-autumn_color = [0.18, 0.32, 0.06] # autumn albedo linear RGB [0..1]
-sss_color = [0.36, 0.62, 0.12]    # backlit translucency linear RGB [0..1]
-roughness = 0.72                  # PBR roughness [0.2..1.0]
+leaf_shape = "willow_lanceolate"  # only names the texture; the shape is in [cushion]
+deciduous = false                 # evergreen: only the colour follows the weather
+leaf_length = 0.0065              # individual leaf/blade length (m)
+leaf_width = 0.0012               # leaf laid flat (m)
+twig_length = 0.01                # prototype twig length (m)
+summer_color = [0.27, 0.38, 0.105] # dry: pale grey-green
+spring_color = [0.23, 0.39, 0.070] # wet: apple green
+autumn_color = [0.22, 0.36, 0.075] # wet again
+sss_color = [0.42, 0.60, 0.20]    # backlit translucency linear RGB [0..1]
+roughness = 0.80                  # PBR roughness [0.2..1.0]
+
+# Each seed draws its own cushion from these ranges.
+[individuals]
+height = [0.033, 0.062]
+crown_radius = [0.050, 0.125]
+leaf_length = [0.005, 0.008]
+leaf_width = [0.0010, 0.0014]
+capsules = [0.0, 24.0]

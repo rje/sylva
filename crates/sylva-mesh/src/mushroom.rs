@@ -53,7 +53,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, draft: bool) -> (Plant
     plant.finish(recipe.growth.trunk_radius)
 }
 
-fn smooth(t: f32) -> f32 {
+pub(crate) fn smooth(t: f32) -> f32 {
     let t = t.clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
 }

@@ -3,7 +3,7 @@
 //! longitudinal bark UVs, procedural macro bark displacement, and parallel `rayon` assembly.
 
 use crate::wrap::{BranchWrap, Wrapped};
-use crate::noise::bark_cyl_displacement;
+use crate::noise::{bark_cyl_displacement, flaking};
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::TAU;
@@ -762,6 +762,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                         + (world_ang * 13.0 + p.y * 0.7).sin() * 0.03;
                     let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
                     let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
+                    let upper_blend = flaking(recipe.bark.style, world_ang, p.y, h_frac, upper_t).unwrap_or(upper_blend);
                     // Per-vertex species bark coloration (dark crevices, white/copper upper, basal moss)
                     let mut col = bark_base.lerp(bark_upper, upper_blend);
                     // Smooth collar bark blend into parent stem at non-SDF junctions (eliminates sharp color cut!)
@@ -773,6 +774,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                             + (world_ang * 13.0 + pts[0].y * 0.7).sin() * 0.03;
                         let pu_raw = (((p_h_frac + p_noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
                         let p_upper_b = pu_raw * pu_raw * (3.0 - 2.0 * pu_raw);
+                        let p_upper_b = flaking(recipe.bark.style, world_ang, pts[0].y, p_h_frac, upper_t).unwrap_or(p_upper_b);
                         let mut p_col = bark_base.lerp(bark_upper, p_upper_b);
                         if recipe.bark.style == BarkStyle::BirchLenticel && p_h_frac < 0.24 {
                             let dark_f = (1.0 - (p_h_frac / 0.24).min(1.0)).powf(0.52);
@@ -1167,6 +1169,7 @@ pub fn build_lod_bark_mesh(
                     + (world_ang * 13.0 + p_pos.y * 0.7).sin() * 0.03;
                 let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
                 let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
+                let upper_blend = flaking(recipe.bark.style, world_ang, p_pos.y, h_frac, upper_t).unwrap_or(upper_blend);
                 let mut col = bark_base.lerp(bark_upper, upper_blend);
                 // Match Nanite dark corky basal birch bark + moss + cavity/crown AO so LOD0-3 never pops brighter!
                 if recipe.bark.style == BarkStyle::BirchLenticel && h_frac < 0.24 {

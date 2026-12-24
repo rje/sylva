@@ -6,7 +6,7 @@ use glam::{Quat, Vec3};
 use std::f32::consts::TAU;
 use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
 
-const GOLDEN: f32 = 2.399_963;
+pub(crate) const GOLDEN: f32 = 2.399_963;
 
 pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     let mut plant = Plant::new(recipe, seed, age);
@@ -90,9 +90,21 @@ fn blade(m: &mut MeshData, collar: &Collar, from: Vec3, yaw: f32, rise: f32, ben
         collar_parts(m, collar, &rows[0], color);
     }
     if scanned {
-        let column = rng.range_u32(0, crate::surfaces::BLADES - 1);
-        m.uvs[first..].iter_mut().for_each(|uv| *uv = crate::surfaces::on_blade(column, *uv));
+        wear_scan(m, first, rng);
     }
+}
+
+/// Lays the blade added since the corner `first` on over one of the scanned ones.
+pub(crate) fn wear_scan(m: &mut MeshData, first: usize, rng: &mut LineageRng) {
+    let column = rng.range_u32(0, crate::surfaces::BLADES - 1);
+    m.uvs[first..].iter_mut().for_each(|uv| *uv = crate::surfaces::on_blade(column, *uv));
+}
+
+/// Position and direction at `t` in 0..1 on the straight pieces between evenly spaced points, where a tube is drawn.
+pub(crate) fn on_line(pts: &[Vec3], t: f32) -> (Vec3, Vec3) {
+    let u = t.clamp(0.0, 1.0) * (pts.len() - 1) as f32;
+    let i = (u as usize).min(pts.len() - 2);
+    (pts[i].lerp(pts[i + 1], u - i as f32), (pts[i + 1] - pts[i]).normalize_or(Vec3::Y))
 }
 
 fn collar_parts(m: &mut MeshData, collar: &Collar, foot: &Row, color: Vec3) {

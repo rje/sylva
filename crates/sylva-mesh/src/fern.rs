@@ -8,7 +8,7 @@ use rayon::prelude::*;
 use std::f32::consts::TAU;
 use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
 
-const GOLDEN: f32 = 2.399_963;
+pub(crate) const GOLDEN: f32 = 2.399_963;
 
 /// How one generation of fronds stands.
 struct Stage {

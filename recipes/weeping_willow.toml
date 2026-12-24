@@ -3,33 +3,31 @@
 id = "weeping_willow"
 display_name = "Weeping Willow (Salix babylonica)"
 family = "broadleaf"              # botanical family taxonomy id
-solver = "palubicki_self_org"     # procedural morphological solver
+solver = "decurrent"              # limbs that fork toward the light
 default_seed = 3109               # deterministic default RNG seed
 age = 1.0                         # maturity multiplier [0.25..1.50]
 season = "summer"                 # default preview season
 
 [growth]
-height = 12.2                     # target height (m)
+height = 13.7                     # target height (m)
 crown_radius = 6.2                # target horizontal crown/footprint radius (m)
-crown_base = 0.36                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.58               # base trunk/stem radius (m)
+crown_base = 0.24                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.34               # base trunk/stem radius (m)
 pipe_exponent = 2.22              # Pipe Model taper exponent [2.0..2.6]
 root_flare = 0.58                 # basal buttress flare strength [0..1.2]
 flare_lobes = 6                   # buttress flute lobe count [3..12]
 apical_dominance = 0.46           # leader bias [0.1..0.98]
-phototropism = 0.32               # upward light-seeking bias [0..1]
+phototropism = 0.35               # upward light-seeking bias [0..1]
 gravitropism = -0.10              # +upward / -weeping gravity bias [-0.5..0.8]
-gnarl = 0.48                      # axial curvature noise [0..1]
+gnarl = 0.42                      # axial curvature noise [0..1]
 branch_angle_deg = 44.0           # lateral fork angle (deg)
 branch_angle_var_deg = 14.0       # fork angle jitter (deg)
 epochs = 8                        # growth solver iterations
-max_branches = 290                # branch count budget
+max_branches = 620                # detail of the crown: about three points of light each
 max_order = 3                     # max branching order [1..5]
 self_prune_light = 0.20           # light threshold for inner twig pruning [0..1]
-trunk_lean = [0.24, 0.0, 0.08]    # normalized trunk lean offset
-pendulous_whips = 0.95            # drooping whip probability [0..1]
-whip_length = 6.8                 # average drooping whip length (m)
-exposed_roots = 5                 # surface buttress root count [0..10]
+trunk_lean = [0.20, 0.0, 0.08]    # normalized trunk lean offset
+exposed_roots = 4                 # surface buttress root count [0..10]
 
 [wind]
 sway = 0.18                       # how far the plant swings (m)
@@ -54,14 +52,68 @@ second_order = true               # branches near the trunk are sculpted into th
 [foliage]
 leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant
-prototype_count = 18              # unique twig/spray prototypes [4..32]
-leaves_per_prototype = 56         # 3D leaves/fascicles per prototype
-leaf_length = 0.165               # individual leaf/blade length (m)
-leaf_width = 0.015                # individual leaf/blade width (m)
-twig_length = 1.18                # prototype twig length (m)
-canopy_density = 1.05             # instance density multiplier [0.10..3.20]
-summer_color = [0.14, 0.28, 0.06] # summer albedo linear RGB [0..1]
+prototype_count = 22              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 46         # leaves per metre of shoot
+leaf_length = 0.118               # individual leaf/blade length (m)
+leaf_width = 0.012                # individual leaf/blade width (m)
+twig_length = 0.80                # prototype twig length (m)
+canopy_density = 0.9              # twigs per fork of the outer branches
+summer_color = [0.125, 0.225, 0.045] # summer albedo linear RGB [0..1]
 spring_color = [0.28, 0.46, 0.09] # spring flush linear RGB [0..1]
 autumn_color = [0.56, 0.42, 0.07] # autumn albedo linear RGB [0..1]
 sss_color = [0.42, 0.60, 0.12]    # backlit translucency linear RGB [0..1]
 roughness = 0.42                  # PBR roughness [0.2..1.0]
+twig_color = [0.235, 0.210, 0.070]
+
+[broadleaf.crown]
+fork = 0.7
+limbs = [4, 6]                    # a few heavy limbs that rise, then arch over
+limb_rise = [0.7, 0.9]
+limb_reach = [0.6, 0.85]
+limb_hold = 0.05
+arch = 0.45
+belt = 0.45
+dome = 0.45
+billow_size = [0.2, 0.36]
+gaps = 0.2                        # the whips hang in tresses
+inner = 0.12
+skirt = [1.25, 0.35]
+tip_radius = 0.005
+
+[broadleaf.twig]
+hanging = 0.88
+whip = 4.8                        # longest whips: 3.8 m
+clear = [0.3, 1.6]
+whip_shoots = 5
+shoots = 4
+shoot_length = [0.4, 1.1]
+radius = [0.0032, 0.0010]
+wander = 0.09
+leaf_angle = 32.0
+leaf_hang = 0.35
+flat = 0.4
+
+[broadleaf.leaf]
+# A narrow blade, widest below the middle, with a long fine point.
+outline = { curve = "sine", power = 0.85, base = 1.0, gain = -0.72 }
+petiole = 0.004
+under = [0.20, 0.27, 0.15]
+fold = [0.05, 0.25]
+sag = [0.03, 0.22]
+veins = [14.0, 0.7, 0.35]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.036
+width = 0.0075
+count = [1, 1]
+stalk = 0.006
+spring = [0.50, 0.50, 0.12]
+
+# Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/references.
+[individuals]
+height = [11.5, 16.0]
+crown_radius = [5.7, 6.7]
+trunk_radius = [0.31, 0.37]
+leaf_length = [0.090, 0.145]
+leaf_width = [0.009, 0.015]

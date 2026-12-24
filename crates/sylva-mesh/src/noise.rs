@@ -245,6 +245,17 @@ pub fn worley2_tile(u: f32, v: f32, freq_x: i32, freq_y: i32, seed: u32) -> (f32
     (f1, f2)
 }
 
+/// Share of the upper colour on bark that changes from thick plates to thin flakes within a short, ragged stretch of trunk.
+/// `None` for bark that changes slowly.
+pub fn flaking(style: sylva_core::BarkStyle, angle: f32, y: f32, height_share: f32, change_at: f32) -> Option<f32> {
+    if style != sylva_core::BarkStyle::ScotsPinePlated {
+        return None;
+    }
+    let ragged = (angle * 2.0 + y * 1.7).sin() * 0.030 + (angle * 5.0 - y * 3.1).cos() * 0.025 + (angle * 11.0 + y * 6.3).sin() * 0.020;
+    let t = ((height_share + ragged - change_at) / 0.14 + 0.5).clamp(0.0, 1.0);
+    Some(t * t * (3.0 - 2.0 * t))
+}
+
 /// Seamless cylindrical 3D bark displacement sample wrapping cleanly around `angle in [0, TAU)`.
 pub fn bark_cyl_displacement(
     angle: f32,
