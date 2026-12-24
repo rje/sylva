@@ -458,3 +458,11 @@ wind with their parts attached; saguaro and fly agaric stand still, as designed.
 the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 0.963 to 1.019. Still to run: the MCP session with pictures, studio snapshots, the speed report for all species.
 
 **Unreal pack.** `engines/unreal/pack.py` fills one project with many plants and runs `check.py`'s measurement on each. First plant: fly agaric, PASS with the final importer (outline and cover 1.000).
+
+**Closing state of the night (24 December 2026, 05:35).** All 144 new plants are drawn; 130 are judged good first versions from their pictures, 14 have a visible fault or a correction not drawn again.
+- Program 6d6f3c8: 118 tests pass, 0 fail; no lint warnings.
+- Unreal, `check.py`'s measurement with the final importer: oak, saguaro, fern, grass and fly agaric pass; the spruce fails (cover 0.82, limit 0.90). This closes the gap noted when milestone 3
+  was closed. Dragon tree, foxglove and poppy, the first plants of the new kinds, pass too.
+- Assembled plants (`[assembly]`) export no wind table, so about 16 that should sway stand still in engines.
+- One attempt to remove the inverted triangles of cane forks was dropped: it halved them (bramble 75 -> 42, lilac 38 -> 19) and changed three older shrubs.
+- Milestone 6: the trial of `new`, `watch`, `mcp`, the guide's commands, Blender and the studio's pictures ran through on the merged program. An unknown leaf name still crashes `render` and `build`.
