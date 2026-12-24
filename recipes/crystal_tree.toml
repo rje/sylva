@@ -50,7 +50,10 @@ veins = "plain"
 seedling = 0.25
 [[assembly.part]]
 name = "plant"
-grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], jitter = 0.0 }]
+grows = [
+  { part = "trunk", arrange = "ground", count = [[1, 1]], jitter = 0.0 },
+  { part = "plate", arrange = "ground", count = [[22, 34]], reach = [1.6, 3.2], lean = [0, 7], sink = 0.0, jitter = 1.0, inherit = false },
+]
 
 [[assembly.part]]
 name = "trunk"
@@ -108,7 +111,7 @@ rings = 2
 facets = true
 color = [0.092, 0.112, 0.142]
 grows = [
-  { part = "level", arrange = "tip", count = [[2, 2], [2, 3]], turn = 60, rise = [0, 0], compass = 6, shrink = 0.78, sink = 0.4, jitter = 0.2, generations = [0, 2] },
+  { part = "level", arrange = "tip", count = [[2, 2], [1, 2]], turn = 60, rise = [0, 0], compass = 6, shrink = 0.78, sink = 0.4, jitter = 0.2, generations = [0, 2] },
   { part = "slope", arrange = "tip", count = [[0, 1]], turn = 60, rise = [60, 60], compass = 6, shrink = 0.75, sink = 0.4, jitter = 0.2, generations = [0, 1] },
   { part = "crust", arrange = "tip", sink = 0.0, size = [0.66, 0.66], jitter = 0.0 },
   { part = "plate", arrange = "tip", upright = 1.0, compass = 6, sink = -0.1, jitter = 0.7, inherit = false, ends = true },
@@ -130,8 +133,8 @@ grows = [
   { part = "slope", arrange = "tip", count = [[1, 2], [1, 2], [0, 1]], turn = 60, rise = [60, 60], compass = 6, shrink = 0.78, sink = 0.4, jitter = 0.2, generations = [0, 2] },
   { part = "level", arrange = "tip", count = [[1, 1], [1, 1], [0, 1]], turn = 60, rise = [0, 0], compass = 6, shrink = 0.8, sink = 0.4, jitter = 0.2, generations = [0, 2] },
   { part = "crust", arrange = "tip", sink = 0.0, size = [0.55, 0.55], jitter = 0.0 },
-  { part = "twig", arrange = "tip", count = [[3, 3]], turn = 60, rise = [0, 0], compass = 6, sink = 0.4, jitter = 0.4, inherit = false },
-  { part = "twig", count = [[3, 5]], from = 0.3, to = 0.9, turn = 180, flat = true, rise = [0, 0], compass = 6, sink = 0.6, jitter = 0.4, inherit = false },
+  { part = "twig", arrange = "tip", count = [[2, 3]], turn = 60, rise = [0, 0], compass = 6, sink = 0.4, jitter = 0.4, inherit = false },
+  { part = "twig", count = [[0, 1]], from = 0.5, to = 0.9, turn = 180, flat = true, rise = [0, 0], compass = 6, sink = 0.6, jitter = 0.4, inherit = false },
 ]
 
 [[assembly.part]]
