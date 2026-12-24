@@ -778,4 +778,22 @@ mod tests {
         assert_eq!(back.individual(8).growth.height, h);
         assert_eq!(back.individual(7).growth.height, 10.0);
     }
+
+    #[test]
+    fn a_collar_table_survives_saving_and_only_shows_when_it_says_something() {
+        let plain = SpeciesRecipe::from_toml(TOML).unwrap();
+        assert!(!plain.to_toml().unwrap().contains("collar"));
+        let with = |lines: &str| SpeciesRecipe::from_toml(&format!("{TOML}\n[collar]\n{lines}"));
+        for top in [
+            "{ fixed = 3.8 }",
+            "{ radii = 4.2, min = 1.1 }",
+            "{ above_bough = 2.2, min = 4.0, max_share = 0.96, without_bough = 3.8 }",
+        ] {
+            let r = with(&format!("top = {top}\nsecond_order = true")).unwrap();
+            assert!(r.collar.top.is_some() && r.collar.second_order && r.collar.boughs);
+            assert_eq!(SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap().collar, r.collar);
+        }
+        assert!(with("tpo = 1.0").is_err());
+        assert!(with("top = { fixed = 3.8, min = 1.0 }").is_err());
+    }
 }
