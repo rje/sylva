@@ -310,20 +310,17 @@ fn bake_bark_set(
                     (h_val + (sand - 0.5) * 0.14, f.id * 0.55 + g.id * 0.45, fis, fiber * 0.35 + g.id * 0.30 + sand * 0.35)
                 }
                 BarkStyle::BirchLenticel => {
-                    // Layered papery chalk-white sheets + crisp horizontal peel steps + dark lenticels + knot eyes
+                    // A smooth white sheet with scattered short dark lenticels and a few knot eyes.
                     let paper = grad_fbm2_tile(u, v, 6, 28, 3, seed + 7);
-                    let peel_wave = grad_fbm2_tile(u, v, 3, 18, 2, seed + 13);
-                    // Crisp papery horizontal sheet step shadow
-                    let peel_step = ((v * 14.0 + (peel_wave - 0.5) * 1.4).fract() - 0.90).max(0.0) * 6.0;
                     // Irregular varied-length horizontal dark lenticels (breaks uniform stripe cadence)
                     let lent_warp = (grad_fbm2_tile(u, v, 4, 16, 2, seed + 17) - 0.5) * 0.022;
                     let lent_gate = smoothstep(0.32, 0.68, grad_fbm2_tile(u + 0.19, v, 7, 22, 2, seed + 29));
                     let l1 = grad_fbm2_tile(u, v + lent_warp, 5, 76, 2, seed + 23);
                     let l2 = grad_fbm2_tile(u + 0.37, v - lent_warp, 13, 152, 2, seed + 37);
                     let l3 = grad_fbm2_tile(u + 0.61, v + lent_warp * 0.6, 21, 112, 2, seed + 53);
-                    let d1 = smoothstep(0.61, 0.74, l1) * (0.45 + 0.55 * lent_gate);
-                    let d2 = smoothstep(0.65, 0.78, l2) * (0.35 + 0.65 * (1.0 - lent_gate));
-                    let d3 = smoothstep(0.68, 0.80, l3) * 0.55;
+                    let d1 = smoothstep(0.68, 0.78, l1) * lent_gate;
+                    let d2 = smoothstep(0.70, 0.82, l2) * (1.0 - lent_gate);
+                    let d3 = smoothstep(0.74, 0.86, l3) * 0.55;
                     let mut eye = 0.0f32;
                     for (ku, kv, kw, kh, kseed) in [
                         (0.22f32, 0.28f32, 0.032f32, 0.011f32, 61u32),
@@ -344,8 +341,8 @@ fn bake_bark_set(
                             eye = eye.max((1.0 - diam).powf(0.55) * 0.92);
                         }
                     }
-                    let dark_marks = (d1 * 0.78 + d2 * 0.52 + d3 * 0.42 + peel_step * 0.38).min(0.88).max(eye);
-                    let h_val = 0.86 + (paper - 0.5) * 0.18 - dark_marks * 0.76 + micro * 0.05;
+                    let dark_marks = (d1 * 0.78 + d2 * 0.52 + d3 * 0.42).min(0.88).max(eye);
+                    let h_val = 0.86 + (paper - 0.5) * 0.10 - dark_marks * 0.40 + micro * 0.03;
                     (h_val, paper, dark_marks, paper)
                 }
                 BarkStyle::WillowRidged => {
@@ -534,7 +531,7 @@ fn bake_bark_set(
     let _rough_base = recipe.bark.roughness;
     let moss_amt = recipe.bark.base_moss;
     let normal_str = match style {
-        BarkStyle::BirchLenticel => 2.6,
+        BarkStyle::BirchLenticel => 1.6,
         BarkStyle::FurrowedOak => 9.2,
         BarkStyle::WillowRidged
         | BarkStyle::WeatheredGrey

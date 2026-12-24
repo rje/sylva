@@ -14,8 +14,6 @@ const ALLOWED: [(&str, &str); 6] = [
     // The studio asks whether another plant was opened, not which.
     ("sylva-studio/src/main.rs", "recipe.id"),
 ];
-/// Words of `variant` that are ids too; they go in steps 10 to 16 of docs/plans/parts.md. Only ever lower this.
-const LATER: (&str, usize) = ("sylva-mesh/src/families.rs", 7);
 
 #[test]
 fn no_code_names_a_species() {
@@ -34,11 +32,7 @@ fn no_code_names_a_species() {
                 .filter(|(_, l)| !ALLOWED.iter().any(|(f, part)| *f == name && l.contains(part)))
                 .map(|(i, l)| format!("{name}:{}: {}", i + 1, l.trim()))
                 .collect();
-            if name == LATER.0 {
-                assert_eq!(found.len(), LATER.1, "{found:#?}");
-            } else {
-                left.extend(found);
-            }
+            left.extend(found);
         }
     }
     assert!(left.is_empty(), "{left:#?}");

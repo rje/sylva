@@ -265,17 +265,17 @@ pub fn corky_base(style: sylva_core::BarkStyle, angle: f32, y: f32, trunk_radius
     let top = trunk_radius * 6.0;
     let tongues = (angle * 3.0 + 0.7).sin() * 0.24 + (angle * 7.0 + y * 1.9).sin() * 0.16 + (angle * 13.0 - y * 4.1).cos() * 0.10;
     let t = ((1.0 + tongues - y / top) / 0.35).clamp(0.0, 1.0);
-    // Cracks along two crossing spirals leave diamonds, about three times as tall as wide.
+    // Cracks along two crossing spirals leave diamonds, about three times as tall as wide: eight around the trunk, wide enough for its mesh.
     let bend = (angle * 2.0 + y * 3.3).sin() * 0.5 + (angle * 5.0 - y * 7.9).sin() * 0.35;
-    let climb = y * 1.6 / trunk_radius;
-    let gap = (angle * 5.0 + climb + bend).sin().abs().min((angle * 5.0 - climb + bend * 0.6).sin().abs());
-    let ridge = (gap / 0.55).clamp(0.0, 1.0);
+    let climb = y * 1.3 / trunk_radius;
+    let gap = (angle * 4.0 + climb + bend).sin().abs().min((angle * 4.0 - climb + bend * 0.6).sin().abs());
+    let ridge = ((gap - 0.12) / 0.55).clamp(0.0, 1.0);
     Some((t * t * (3.0 - 2.0 * t), ridge * (2.0 - ridge)))
 }
 
 /// Colour of that base at the given ridge height.
 pub fn corky_color(ridge: f32) -> glam::Vec3 {
-    glam::Vec3::new(0.022, 0.020, 0.018).lerp(glam::Vec3::new(0.115, 0.102, 0.090), ridge)
+    glam::Vec3::new(0.012, 0.011, 0.010).lerp(glam::Vec3::new(0.075, 0.066, 0.058), ridge)
 }
 
 /// Seamless cylindrical 3D bark displacement sample wrapping cleanly around `angle in [0, TAU)`.

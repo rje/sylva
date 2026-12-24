@@ -154,7 +154,7 @@ fn build_deadwood(
     fol: &mut MeshData,
     acc: &mut MeshData,
 ) {
-    if variant == "fallen_log" {
+    if variant == "log" {
         let half_len = (recipe.growth.crown_radius * 0.98).clamp(1.2, 2.6);
         let r_start = (recipe.growth.trunk_radius * 1.22).clamp(0.24, 0.44) * (0.75 + 0.25 * age);
         let r_end = r_start * 0.72;
