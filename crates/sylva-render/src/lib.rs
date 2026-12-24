@@ -10,7 +10,7 @@ pub use pipeline::{
     Camera, DiagMode, GpuAsset, RenderSceneSettings, Representation, SylvaRenderer, ViewportTarget,
 };
 
-pub use lodcheck::{check_lods, render_lod_strip, LodReport};
+pub use lodcheck::{check_lods, pairs, render_lod_strip, LodReport};
 
 use anyhow::Result;
 use glam::Vec3;

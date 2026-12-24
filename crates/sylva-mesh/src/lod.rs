@@ -206,7 +206,7 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
     let shells = crate::simplify::simplify_chain(&whole, &FAR.map(room));
     let size = atlas.as_ref().map_or(1024, |a| a.albedo.width as usize);
     let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
-    let mut skins = crate::skin::bake(asset, [&bark, &leaf, &accent], &shells, &FAR.map(|l| sylva_core::LOD_SCREEN_SIZES[l]), stage, size);
+    let Some(mut skins) = crate::skin::bake(asset, [&bark, &leaf, &accent], &shells, &FAR.map(|l| sylva_core::LOD_SCREEN_SIZES[l]), stage, size) else { return };
     let tex = [MipTex::colour(&skins.albedo), MipTex::new(&skins.normal), MipTex::new(&skins.orm), MipTex::new(&skins.sss)];
     let mat = BakeMaterial { albedo: Some(&tex[0]), normal: Some(&tex[1]), orm: Some(&tex[2]), sss: Some(&tex[3]), alpha_cut: CARD_ALPHA_CUTOFF, tint_range: (0.0, 4.2), ..leaf };
     // What stands off the skin stays: it catches the light where the skin already lies in shade.

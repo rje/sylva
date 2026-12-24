@@ -141,6 +141,9 @@ enum Cmd {
         /// Exit with an error when any representation is out of tolerance.
         #[arg(long)]
         strict: bool,
+        /// Instead of measuring, save the plant and each level side by side here, in a typical view and in the worst one.
+        #[arg(long)]
+        pictures: Option<PathBuf>,
     },
     /// Remember what every species comes out as (quality/frozen.json), or compare with it. For changes that must not change a plant.
     Freeze {
@@ -259,13 +262,26 @@ fn generate_with(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, op
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Lodcheck { species, tex_res, strict } => {
+        Cmd::Lodcheck { species, tex_res, strict, pictures } => {
             let recipes = if species.is_empty() {
                 load_all_builtin()?
             } else {
                 species.iter().map(|s| load_from_path_or_id(s)).collect::<Result<Vec<_>, _>>()?
             };
             let renderer = SylvaRenderer::new_headless()?;
+            if let Some(dir) = pictures {
+                std::fs::create_dir_all(&dir)?;
+                for r in &recipes {
+                    let asset = generate_hero(r, r.default_seed, r.age, r.season, tex_res);
+                    for p in sylva_render::pairs(&renderer, &asset, &sylva_verify::lods::all_views())? {
+                        let stem = format!("{}-{}-{}", r.id, p.name.to_lowercase(), p.which);
+                        p.plant.save(dir.join(format!("{stem}-plant.png")))?;
+                        p.level.save(dir.join(format!("{stem}-level.png")))?;
+                        println!("{stem} {} px, brightness {:.2}", p.level.width(), p.brightness);
+                    }
+                }
+                return Ok(());
+            }
             println!(
                 "{:<20} {:<9} {:>8} {:>5} {:>9} {:>6} {:>7} {:>6}",
                 "species", "lod", "tris", "px", "coverage", "IoU", "colour", "luma"

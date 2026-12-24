@@ -23,6 +23,11 @@ fn view(camera: usize, sun: usize) -> View {
     View { azimuth, elevation, sun_azimuth, sun_elevation }
 }
 
+/// Every camera under every sun.
+pub fn all_views() -> Vec<View> {
+    (0..SUNS.len() * CAMERAS.len()).map(|i| view(i % CAMERAS.len(), i / CAMERAS.len())).collect()
+}
+
 /// Which limits a measurement breaks. Silhouette overlap and card layers are reported without a limit.
 pub fn broken(m: &Match, lim: &LodGate) -> Vec<String> {
     let within = |v: f32, r: [f32; 2]| (r[0]..=r[1]).contains(&v);
@@ -90,7 +95,7 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, quick: bool) -> Result<Outc
             while let Some(job) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) {
                 let asset = generate_as(&recipes[job.species], job.seed, job.season, MeshOptions::hero_with_tex(512));
                 let views: Vec<View> = if job.main {
-                    (0..SUNS.len() * CAMERAS.len()).map(|i| view(i % CAMERAS.len(), i / CAMERAS.len())).collect()
+                    all_views()
                 } else {
                     (0..CAMERAS.len()).map(|c| view(c, c + job.turn)).collect()
                 };

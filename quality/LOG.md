@@ -384,4 +384,12 @@ strangers still counts 17 faults, no limit was changed, and there was no new rev
 - Only a little better: fern leaflets from below, the folds of oak leaves, the spruce's hanging shoots from three metres.
 - After the pictures, the saguaro's outer spines went back from 21 to 25.5 mm, so that they stay inside the published range.
 - Spruce trunks no longer have ridges of their own (relief 16 -> 2 mm), because real ones have scales, not furrows.
-- A plant of very many small leaf cards, such as the ivy, now gets a larger texture sheet instead of crashing the bake.
+- The ivy crashed the bake of far levels: it was taken for one solid body, and fell into more patches than the sheet holds.
+  Such plants now keep their ordinary far levels.
+
+**Detail levels accepted by the user (23 December 2026).** Light is now fitted per region of the plant (24 of them) at the size each
+level is drawn. Quick check of spruce, saguaro, oak and fern, failing views: mesh levels 83 -> 41 of 480, impostors 35 -> 34 of 120,
+16 of 16 switches pass. Gate 6 still fails by its own limits, which are unchanged. The user saw the full plant beside each level of
+spruce and saguaro and accepted them for now. Known flaws, not being worked on: the spruce's LOD1 and LOD2 boughs are ragged and lose
+their drooping layers, the saguaro's far levels are speckled, impostors are up to 32% too bright from above.
+`sylva lodcheck <species> --pictures <folder>` draws such pairs.

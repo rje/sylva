@@ -35,11 +35,13 @@ pub(crate) struct Skins {
 }
 
 /// Bake what `asset` shows around each of `shells` into one square texture. `density` holds the texels per metre each shell
-/// needs, relative to the others.
-pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[MeshData], density: &[f32], stage: &Stage, size: usize) -> Skins {
+/// needs, relative to the others. None when they fall into more patches than the texture can hold: then they are no solid body.
+pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[MeshData], density: &[f32], stage: &Stage, size: usize) -> Option<Skins> {
     let layer = LAYER * stage.radius;
     let mut charts: Vec<Chart> = shells.iter().zip(density).enumerate().flat_map(|(i, (m, d))| cut(m, i, *d)).collect();
-    pack_best(&mut charts, size);
+    if !pack_best(&mut charts, size) {
+        return None;
+    }
 
     let org = &asset.graph.organs;
     let reach: Vec<f32> = asset
@@ -139,7 +141,7 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
 
     let tint = crate::cards::leaf_ref(asset);
     out.meshes = shells.iter().enumerate().map(|(i, m)| unwrap(m, charts.iter().filter(|c| c.shell == i), size, tint)).collect();
-    out
+    Some(out)
 }
 
 /// Put `right` beside `left`, both square: UVs of the first go to the left half, of the second to the right.
@@ -234,8 +236,8 @@ fn cut(m: &MeshData, shell: usize, density: f32) -> Vec<Chart> {
     out
 }
 
-/// Fill the texture as well as rows of tiles can.
-fn pack_best(charts: &mut [Chart], size: usize) {
+/// Fill the texture as well as rows of tiles can. False when they do not fit however small they are.
+fn pack_best(charts: &mut [Chart], size: usize) -> bool {
     let mut order: Vec<usize> = (0..charts.len()).collect();
     order.sort_by(|&a, &b| {
         let h = |i: usize| charts[i].view.half.y * charts[i].density;
@@ -264,7 +266,7 @@ fn pack_best(charts: &mut [Chart], size: usize) {
         let mid = (lo * hi).sqrt();
         if pack(mid) { lo = mid } else { hi = mid }
     }
-    pack(lo);
+    pack(lo)
 }
 
 /// `m` with its own vertices for every patch, mapped to the texture.

@@ -186,6 +186,38 @@ pub fn match_views(renderer: &SylvaRenderer, asset: &GeneratedAsset, views: &[Vi
     Ok(out)
 }
 
+/// The plant and one of its levels in the same view, on the ground and under the sky as in a game, at the size it has on screen.
+pub struct Pair {
+    pub name: String,
+    /// "typical": half of all views match better, half worse. "worst": none matches worse.
+    pub which: &'static str,
+    /// Brightness of the level relative to the plant.
+    pub brightness: f32,
+    pub plant: RgbaImage,
+    pub level: RgbaImage,
+}
+
+/// Pictures for people to judge the levels by: for each of them the typical view and the worst one.
+pub fn pairs(renderer: &SylvaRenderer, asset: &GeneratedAsset, views: &[View]) -> Result<Vec<Pair>> {
+    let found = match_views(renderer, asset, views)?;
+    let gpu = renderer.upload_asset(asset);
+    let f = framing(asset);
+    let mut out = Vec::new();
+    for (r, frac) in representations(&gpu) {
+        let name = describe(asset, r).0;
+        let off = |m: &&ViewMatch| (m.result.brightness() - 1.0).abs().max((m.result.coverage() - 1.0).abs());
+        let mut of_level: Vec<&ViewMatch> = found.iter().filter(|m| m.representation == name).collect();
+        of_level.sort_by(|a, b| off(a).total_cmp(&off(b)));
+        for (which, k) in [("typical", of_level.len() / 2), ("worst", of_level.len() - 1)] {
+            let (m, v) = (of_level[k], views[of_level[k].view]);
+            let (cam, px) = switch_camera(&f, frac, v.azimuth, v.elevation);
+            let draw = |r: Representation, ss: u32| renderer.render_supersampled(&gpu, &cam, px, px, ss, &RenderSceneSettings { isolate: false, ..v.settings(r) });
+            out.push(Pair { name: name.clone(), which, brightness: m.result.brightness(), plant: draw(Representation::Instanced, (2048 / px).clamp(2, 8))?, level: draw(r, 2)? });
+        }
+    }
+    Ok(out)
+}
+
 /// Frames before, during and after a crossfade, in a camera move that backs away and circles the plant.
 const FADE_FRAMES: usize = 12;
 const STEADY_FRAMES: usize = 6;
