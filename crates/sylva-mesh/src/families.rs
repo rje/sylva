@@ -3726,10 +3726,7 @@ pub fn build_specialized_asset(
             rig.rest_local.push(l);
             rig.bind_world.push(w);
             let r_est = recipe.growth.trunk_radius.max(0.03);
-            let is_solid_wood = matches!(
-                recipe.id.as_str(),
-                "fallen_log" | "weathered_snag" | "forest_floor_debris"
-            ) || recipe.growth.trunk_radius >= 0.08;
+            let is_solid_wood = recipe.growth.trunk_radius >= 0.08;
             let seg_len = (h / 3.0).max(0.10);
             let cyl_mass = std::f32::consts::PI * r_est * r_est * seg_len * 650.0 * (1.0 - t * 0.45);
             let mass = if is_solid_wood {
