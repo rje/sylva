@@ -1042,7 +1042,7 @@ fn build_shrub(
     let r = recipe.growth.crown_radius;
     let is_hedge = variant == "hedge";
     let is_bloom = variant == "rhododendron";
-    let is_sage = variant == "sagebrush" || recipe.id == "sagebrush";
+    let is_sage = variant == "sagebrush";
     let half_x = r;
     let half_z = r * 0.36;
     let clamp_hedge = |mut p: Vec3| -> Vec3 {

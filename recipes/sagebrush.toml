@@ -4,7 +4,7 @@ id = "sagebrush"
 display_name = "Desert Sagebrush (Artemisia tridentata)"
 family = "shrub"                  # botanical family taxonomy id
 solver = "shrub"                  # procedural morphological solver
-variant = "bush"                  # solver species sub-variant
+variant = "sagebrush"             # solver species sub-variant
 default_seed = 4099               # deterministic default RNG seed
 
 [growth]
