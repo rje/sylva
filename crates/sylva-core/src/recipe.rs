@@ -219,16 +219,21 @@ impl SpeciesRecipe {
         toml::to_string_pretty(self)
     }
 
+    /// Grown as a trunk with branches, rather than put together by a builder.
+    pub fn is_tree(&self) -> bool {
+        matches!(
+            self.solver,
+            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
+        )
+    }
+
     /// The recipe for one individual: height, spread, lean, limb angles and crown shape vary with `seed`.
     ///
     /// `authored_seed` gives the recipe exactly as written. Use the result for both growing and meshing.
     pub fn individual(&self, seed: u64) -> Self {
         let mut r = self.clone();
         r.variation = 0.0;
-        let is_tree = matches!(
-            self.solver,
-            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
-        );
+        let is_tree = self.is_tree();
         let k = self.variation.clamp(0.0, 1.5) * if is_tree { 1.0 } else { 0.55 };
         let authored = seed == self.authored_seed.unwrap_or(self.default_seed);
         r.draw_individual(seed, authored);
