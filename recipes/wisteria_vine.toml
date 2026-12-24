@@ -4,13 +4,13 @@ id = "wisteria_vine"
 display_name = "Wisteria Vine (Wisteria sinensis)"
 family = "vine"                   # botanical family taxonomy id
 solver = "vine"                   # procedural morphological solver
-variant = "wisteria"              # solver species sub-variant
+season = "spring"                 # flowers in spring
 default_seed = 5088               # deterministic default RNG seed
-accent_color = [0.46, 0.32, 0.78] # blossom/fruit/cap accent linear RGB [0..1]
+accent_color = [0.40, 0.31, 0.74] # blossom/fruit/cap accent linear RGB [0..1]
 
 [growth]
 height = 3.6                      # target height (m)
-crown_radius = 2.6                # target horizontal crown/footprint radius (m)
+crown_radius = 2.1                # half the width it covers (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.05               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
@@ -25,19 +25,43 @@ impostor = "never"                # auto | always | never
 
 [bark]
 style = "weathered_grey"          # procedural bark micro-texture style
-base_color = [0.28, 0.24, 0.19]   # lower albedo linear RGB [0..1]
-crevice_color = [0.11, 0.09, 0.07] # fissure/crevice linear RGB [0..1]
-upper_color = [0.32, 0.27, 0.21]  # upper albedo linear RGB [0..1]
+base_color = [0.20, 0.175, 0.14]  # lower albedo linear RGB [0..1]
+crevice_color = [0.09, 0.075, 0.06] # fissure/crevice linear RGB [0..1]
+upper_color = [0.24, 0.21, 0.165] # upper albedo linear RGB [0..1]
 roughness = 0.90                  # PBR roughness [0.2..1.0]
 
 [foliage]
 leaf_shape = "olive_narrow"       # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant
-leaf_length = 0.13                # individual leaf/blade length (m)
-leaf_width = 0.048                # individual leaf/blade width (m)
+leaf_length = 0.064               # individual leaf/blade length (m)
+leaf_width = 0.028                # individual leaf/blade width (m)
 twig_length = 0.6                 # prototype twig length (m)
-summer_color = [0.16, 0.32, 0.08] # summer albedo linear RGB [0..1]
-spring_color = [0.28, 0.46, 0.12] # spring flush linear RGB [0..1]
-autumn_color = [0.64, 0.46, 0.08] # autumn albedo linear RGB [0..1]
-sss_color = [0.38, 0.56, 0.14]    # backlit translucency linear RGB [0..1]
+summer_color = [0.085, 0.175, 0.040] # summer albedo linear RGB [0..1]
+spring_color = [0.16, 0.25, 0.045] # spring flush linear RGB [0..1]
+autumn_color = [0.50, 0.42, 0.035] # autumn albedo linear RGB [0..1]
+sss_color = [0.30, 0.46, 0.10]    # backlit translucency linear RGB [0..1]
 roughness = 0.42                  # PBR roughness [0.2..1.0]
+
+# Each seed draws its own plant from these ranges, in metres. A leaf here is one leaflet.
+[individuals]
+leaf_length = [0.05, 0.08]
+leaf_width = [0.022, 0.034]
+whole_leaf_length = [0.23, 0.30]
+chain_length = [0.20, 0.30]
+flower_length = [0.021, 0.026]
+pod_length = [0.10, 0.15]
+
+[vine]
+support = true                    # false leaves out the wall, for games that bring their own
+habit = "twine"
+stems = 3                         # stems wound into one trunk
+cover = 1.0                       # how thickly leaves cover the plant
+leaflets = [9, 13]                # leaflets of one leaf, odd
+whole_leaf = 0.265                # length of a leaf with its stalk (m)
+twist = 1.6                       # turns per metre, counter-clockwise seen from above
+chains = 13.0                     # flower chains per metre of branch
+summer_chains = 0.08              # share of them that flowers again in summer
+chain = 0.245                     # length of a flower chain (m)
+flower = 0.0235                   # length of a flower (m)
+pod = 0.125                       # length of a pod (m)
+bud_color = [0.24, 0.05, 0.36]    # closed buds, linear RGB [0..1]
