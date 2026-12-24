@@ -13,7 +13,7 @@
 //! - `leaf_orm.png` (linear packed: R = AO, G = Cuticle Roughness, B = Metallic=0)
 //! - `leaf_sss.png` (linear inverse-thickness transmission mask for Two-Sided Foliage SSS)
 
-use crate::noise::{grad_fbm2_tile, grad_ridged2_tile, hash3, worley2_ext_tile};
+use crate::noise::{grad_fbm2_tile, grad_ridged2_tile, hash3, upright_cells, worley2_ext_tile};
 use rayon::prelude::*;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
@@ -280,22 +280,26 @@ fn bake_bark_set(
                     (h_val + (sand - 0.5) * 0.07, idb * 0.4 + f.id * 0.35 + g.id * 0.25, fis, grain * 0.30 + thread * 0.34 + grit * 0.20 + sand * 0.16)
                 }
                 BarkStyle::ScotsPinePlated => {
-                    // Long plates parted by deep wandering furrows; each plate is a stack of thin flakes.
-                    let wu = u + drift_u * 1.6 + chip_u;
-                    let wv = v + chip_v;
-                    let net = grad_fbm2_tile(wu, wv, 10, 2, 3, seed + 13);
-                    let net2 = grad_fbm2_tile(wu + 0.31, wv + 0.17, 16, 7, 3, seed + 41);
-                    let gap = (net - 0.5).abs() * 2.0;
-                    let gap2 = (net2 - 0.5).abs() * 2.0;
-                    let furrow = (1.0 - smoothstep(0.015, 0.11, gap)) * (0.55 + 0.45 * chip_h);
-                    let minor = (1.0 - smoothstep(0.0, 0.05, gap2)) * 0.6;
-                    let cut = furrow.max(minor);
-                    let f = flakes(wu, wv, 13, 6, seed + 71);
-                    let g = flakes(wu + 0.13, wv + 0.29, 30, 13, seed + 97);
-                    let stack = f.height * 0.62 + g.height * 0.38;
-                    let h_val = (0.30 + 0.60 * stack) * (1.0 - cut * 0.88) + fiber * 0.06 + micro * 0.05;
-                    let pid = f.id * 0.6 + g.id * 0.4;
-                    (h_val, pid, (cut + f.rim * 0.22 + g.rim * 0.14).min(1.0), fiber * 0.4 + g.id * 0.6)
+                    // Upright plates with chipped edges between dark cracks, some wide open and some nearly shut.
+                    // Each plate is a stack of thin flakes that lap over one another.
+                    let fbm = |fx: i32, fy: i32, octaves: u32, k: u32| grad_fbm2_tile(u, v, fx, fy, octaves, seed + k);
+                    let x = u + (fbm(5, 4, 2, 11) - 0.5) * 0.07 + (fbm(24, 12, 4, 13) - 0.5) * 0.050;
+                    let y = v + (fbm(7, 5, 2, 17) - 0.5) * 0.08 + (fbm(22, 18, 4, 19) - 0.5) * 0.080;
+                    let (gap, id) = upright_cells(x * 14.0, y * 6.0, 14, 6, 2.33, seed);
+                    let gap = gap / 14.0;
+                    let (wu, wv) = (u + (fbm(9, 6, 2, 31) - 0.5) * 0.03, v + (fbm(9, 7, 2, 33) - 0.5) * 0.03);
+                    let f = flakes(wu, wv, 26, 11, seed + 71);
+                    let g = flakes(wu + 0.13, wv + 0.29, 58, 25, seed + 97);
+                    let grain = fbm(150, 60, 3, 101);
+                    let open = smoothstep(0.30, 0.66, fbm(9, 6, 3, 107));
+                    let edge = 0.006 + 0.011 * open + 0.008 * (fbm(60, 40, 2, 109) - 0.5);
+                    let cut = (1.0 - smoothstep(0.001, edge, gap)) * (0.45 + 0.55 * open);
+                    let stack = f.height * 0.55 + g.height * 0.45;
+                    let h_val = (0.10 + 0.80 * stack + 0.20 * smoothstep(0.0, 0.030, gap) + 0.06 * id) * (1.0 - 0.86 * cut)
+                        + (grain - 0.5) * 0.09
+                        + (sand - 0.5) * 0.07;
+                    let rim = (f.rim * 0.55 + g.rim * 0.45) * (1.0 - cut);
+                    (h_val, f.id * 0.45 + g.id * 0.40 + id * 0.15, cut * 0.9 + rim * 0.5, grain * 0.5 + g.id * 0.5)
                 }
                 BarkStyle::SpruceScaly => {
                     // Thin papery scales lapping over one another, lifted along their lower edge.
@@ -384,21 +388,25 @@ fn bake_bark_set(
                     (h_val, mott, lent_mark * 0.06 + (1.0 - mott) * 0.05, silk * 0.65 + mott * 0.35)
                 }
                 BarkStyle::CypressFibrous => {
-                    // Long thin strips with pointed ends, each split into threads and parted by narrow dark gaps.
-                    let s = u + (grad_fbm2_tile(u, v, 3, 2, 2, seed + 37) - 0.5) * 0.09 + (grad_fbm2_tile(u, v, 8, 5, 3, seed + 41) - 0.5) * 0.035;
+                    // Long strips one or two centimetres wide with pointed ends, each split into threads and parted by thin dark gaps.
+                    let fbm = |fx: i32, fy: i32, octaves: u32, k: u32| grad_fbm2_tile(u, v, fx, fy, octaves, seed + k);
+                    let s = u + (fbm(3, 2, 2, 37) - 0.5) * 0.07 + (fbm(9, 5, 3, 41) - 0.5) * 0.022;
                     // Neighbouring fibres are shifted along each other, or the strips would end in smooth arcs.
-                    let w = v + (grad_fbm2_tile(u, v, 70, 3, 2, seed + 67) - 0.5) * 0.42;
-                    let (a1, a2, ida) = worley2_ext_tile(s, w, 17, 3, seed + 43);
-                    let (b1, b2, idb) = worley2_ext_tile(s + 0.37, w + 0.21, 46, 7, seed + 47);
-                    let thread = grad_ridged2_tile(s, v, 90, 6, 3, seed + 53);
-                    let hair = grad_fbm2_tile(s, v, 210, 14, 2, seed + 59);
-                    let gap = 1.0 - smoothstep(0.03, 0.24, a2 - a1);
-                    let part = 1.0 - smoothstep(0.02, 0.30, b2 - b1);
-                    let frayed = smoothstep(0.35, 0.65, grad_fbm2_tile(s, v, 14, 6, 2, seed + 61));
-                    let h_val = (0.34 + 0.22 * ida + 0.20 * idb + 0.30 * thread + 0.26 * (hair - 0.5))
-                        * (1.0 - 0.62 * gap)
-                        * (1.0 - 0.40 * part * (0.4 + 0.6 * frayed));
-                    (h_val, ida * 0.45 + idb * 0.55, gap * 0.8 + part * 0.45, thread * 0.55 + hair * 0.45)
+                    let w = v + (fbm(130, 4, 2, 67) - 0.5) * 0.34;
+                    let (a1, a2, ida) = worley2_ext_tile(s, w, 40, 4, seed + 43);
+                    let (b1, b2, idb) = worley2_ext_tile(s + 0.37, w + 0.21, 105, 9, seed + 47);
+                    let thread = grad_ridged2_tile(s, v, 230, 10, 2, seed + 53);
+                    let hair = grad_fbm2_tile(s, v, 420, 24, 2, seed + 59);
+                    let gap = 1.0 - smoothstep(0.04, 0.26, a2 - a1);
+                    let part = 1.0 - smoothstep(0.03, 0.32, b2 - b1);
+                    let deep = smoothstep(0.42, 0.66, grad_fbm2_tile(s, v, 11, 3, 2, seed + 61));
+                    // Here and there a whole bundle of strips has worn thin.
+                    let worn = 1.0 - smoothstep(0.10, 0.42, grad_ridged2_tile(s, v, 9, 2, 2, seed + 63));
+                    let h_val = (0.34 + 0.30 * ida + 0.22 * idb + 0.24 * thread + 0.20 * (hair - 0.5))
+                        * (1.0 - gap * (0.35 + 0.45 * deep))
+                        * (1.0 - 0.34 * part)
+                        * (1.0 - 0.45 * worn);
+                    (h_val, idb, gap * (0.45 + 0.5 * deep) + part * 0.35, thread * 0.55 + hair * 0.45)
                 }
                 BarkStyle::WeatheredGrey | BarkStyle::FibrousFern => {
                     // Straight interwoven shredded vertical bark strips (100% periodic in U and V -> ZERO horizontal v=1 seam!)
@@ -697,23 +705,20 @@ fn bake_bark_set(
                     }
                 }
                 BarkStyle::ScotsPinePlated => {
-                    // Authentic dark smoky grey-brown armored outer plates + warm cinnamon inner-bark crevices!
-                    let t = h.clamp(0.0, 1.0).powf(0.88);
-                    let inner_cinn = [
-                        lerp(cc[0] * 0.78, 0.16, fis * 0.48),
-                        lerp(cc[1] * 0.72, 0.075, fis * 0.48),
-                        lerp(cc[2] * 0.68, 0.038, fis * 0.48),
-                    ];
-                    let plate_c = [
-                        bc[0] * 1.38 * plate_val * (1.0 + plate_warm),
-                        bc[1] * 1.28 * plate_val,
-                        bc[2] * 1.20 * plate_val * (1.0 - plate_warm * 0.5),
-                    ];
-                    (
-                        lerp(inner_cinn[0], plate_c[0], t) * grain_mod * grunge_mod,
-                        lerp(inner_cinn[1], plate_c[1], t) * grain_mod * grunge_mod,
-                        lerp(inner_cinn[2], plate_c[2], t) * grain_mod * grunge_mod,
-                    )
+                    // Old flakes weather grey; where one has dropped, the reddish layer below shows.
+                    let fresh = smoothstep(0.52, 0.74, pid + (grunge - 0.5) * 0.5);
+                    let tone = (0.50 + 0.75 * h) * (0.58 + 0.84 * fib) * (0.80 + 0.40 * grunge);
+                    let (grey, red) = ([1.10, 1.10, 1.12], [1.28, 0.90, 0.74]);
+                    let c: [f32; 3] = std::array::from_fn(|k| lerp(bc[k] * lerp(grey[k], red[k], fresh) * tone, cc[k] * 0.75, fis));
+                    (c[0], c[1], c[2])
+                }
+                BarkStyle::CypressFibrous => {
+                    // Silvery grey-brown on top, red-brown on a few fresh strips and down in the gaps.
+                    let red = if pid < 0.15 { [1.08, 0.90, 0.77] } else { [1.0; 3] };
+                    let tone = (0.66 + 0.55 * h) * (0.80 + 0.38 * fib) * (0.84 + 0.32 * grunge);
+                    let gap = fis * (1.0 - smoothstep(0.35, 0.80, h));
+                    let c: [f32; 3] = std::array::from_fn(|k| lerp(bc[k] * red[k] * tone, cc[k] * 0.8, gap));
+                    (c[0], c[1], c[2])
                 }
                 BarkStyle::SucculentSkin => {
                     // Dusty wax lies in patches; flecks are pale and scars are grey-brown cork.

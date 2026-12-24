@@ -54,15 +54,14 @@ rate = 0.45                       # swings per second
 gust = 0.35                       # strength of gusts [0..1]
 
 [bark]
-scan = "spruce_bark"              # fine grey scales, close to the pine's lower trunk
-style = "scots_pine_plated"       # turns from grey plates to orange flakes within a short, ragged stretch
+style = "scots_pine_plated"       # thick grey plates below, thin orange flakes above, with a short, ragged change between
 base_color = [0.130, 0.108, 0.092] # grey-brown plates of the lower trunk linear RGB [0..1]
 crevice_color = [0.04, 0.03, 0.02] # fissure/crevice linear RGB [0..1]
 upper_color = [0.50, 0.215, 0.090] # orange flakes of the upper trunk and limbs linear RGB [0..1]
 upper_transition_t = 0.44         # normalized height at which grey turns to orange [0..1]
 roughness = 0.88                  # PBR roughness [0.2..1.0]
-displacement_amp = 0.014          # macro vertex displacement depth (m)
-displacement_freq = 10.0          # circumferential furrow frequency
+displacement_amp = 0.014          # slow swellings of the stem (m); the plates have their own depth
+displacement_freq = 10.0          # how close together those swellings are
 base_moss = 0.08                  # basal moss blend [0..1]
 
 [collar]

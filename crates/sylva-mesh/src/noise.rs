@@ -278,6 +278,60 @@ pub fn corky_color(ridge: f32) -> glam::Vec3 {
     glam::Vec3::new(0.022, 0.020, 0.018).lerp(glam::Vec3::new(0.115, 0.102, 0.090), ridge)
 }
 
+/// Upright cells, one per unit of `x` and `y`, `tall` times as high as wide: how far a point is from the nearest border, in cell
+/// widths, and a number (0 to 1) that tells its cell from the others. Repeats after `nx` by `ny` cells.
+pub fn upright_cells(x: f32, y: f32, nx: i32, ny: i32, tall: f32, seed: u32) -> (f32, f32) {
+    let (cx, cy) = (x.floor() as i32, y.floor() as i32);
+    let mut middles = [(0.0f32, 0.0f32, 0.0f32); 15];
+    for (k, middle) in middles.iter_mut().enumerate() {
+        let (gx, gy) = (cx + k as i32 % 5 - 2, cy + k as i32 / 5 - 1);
+        let own = |z: i32| hash3(gx.rem_euclid(nx), gy.rem_euclid(ny), z, seed);
+        *middle = (gx as f32 + 0.5 + (own(1) - 0.5) * 0.8 - x, gy as f32 + 0.5 + (own(2) - 0.5) * 0.95 - y, own(7));
+    }
+    let far = |m: &(f32, f32, f32)| m.0 * m.0 + m.1 * m.1;
+    let own = middles.iter().copied().min_by(|a, b| far(a).total_cmp(&far(b))).unwrap_or_default();
+    let mut gap = f32::MAX;
+    for m in &middles {
+        let (dx, dy) = (m.0 - own.0, m.1 - own.1);
+        if dx * dx + dy * dy > 1e-6 {
+            // Measured square to the border as it lies on the bark, not in the squashed cells.
+            let across = dy / tall;
+            let n = dx.hypot(across);
+            // Borders that run across the cells are tighter, as cracks in bark are.
+            gap = gap.min((far(m) - far(&own)) * 0.5 / n + 0.17 * (across / n).powi(2));
+        }
+    }
+    (gap, own.2)
+}
+
+/// The thick bark low on an old pine: height of its plates (0 in a crack, 1 on top) and a number (0 to 1) that tells one plate from
+/// the next. Plates are about 13 cm wide. `None` for bark without them.
+pub fn thick_plates(style: sylva_core::BarkStyle, angle: f32, y: f32, radius: f32) -> Option<(f32, f32)> {
+    if style != sylva_core::BarkStyle::ScotsPinePlated {
+        return None;
+    }
+    const TALL: f32 = 2.6;
+    let around = (TAU * radius / 0.13).round().max(5.0);
+    let wide = TAU * radius / around;
+    let bend = (angle * 3.0 + y * 5.1).sin() * 0.16 + (angle * 7.0 - y * 11.0).sin() * 0.12 + (angle * 4.0 + y * 23.0).sin() * 0.08;
+    let shift = (angle * 5.0 - y * 3.7).cos() * 0.14 + (angle * 11.0 + y * 6.1).sin() * 0.09;
+    let (gap, id) = upright_cells(angle / TAU * around + bend, y / (wide * TALL) + shift, around as i32, 1 << 20, TALL, 613);
+    let t = (gap / 0.26).clamp(0.0, 1.0);
+    Some((t * (2.0 - t), id))
+}
+
+/// How far those plates stand out on a stem of the given radius, from the bottom of a crack to the top of a plate.
+pub fn plate_depth(radius: f32) -> f32 {
+    radius * 0.085
+}
+
+/// Colour of those plates: black-brown in the cracks, grey-brown on top, and reddish where a plate has lately lost its outer layers.
+pub fn plate_color(base: glam::Vec3, crack: glam::Vec3, ridge: f32, id: f32) -> glam::Vec3 {
+    let red = ((id - 0.62) / 0.25).clamp(0.0, 1.0) * 0.8;
+    let top = base * glam::Vec3::ONE.lerp(glam::Vec3::new(1.28, 0.95, 0.78), red) * (0.84 + 0.34 * (id * 7.0).fract());
+    (crack * 0.8).lerp(top, 0.12 + 0.88 * ridge)
+}
+
 /// Seamless cylindrical 3D bark displacement sample wrapping cleanly around `angle in [0, TAU)`.
 pub fn bark_cyl_displacement(
     angle: f32,
@@ -301,11 +355,12 @@ pub fn bark_cyl_displacement(
             let ridge = (angle * (freq.round().max(8.0)) + warp * 3.0).sin().abs();
             ((ridge * 0.75 + value3(cx * 1.6, y_s * 1.5, cz * 1.6, seed + 29) * 0.25) - 0.45) * 2.0
         }
-        sylva_core::BarkStyle::BirchLenticel => {
-            // White birch bark is a smooth sheet: only slow swellings. Its lines are colour, and its rough base is `corky_base`.
+        sylva_core::BarkStyle::BirchLenticel | sylva_core::BarkStyle::ScotsPinePlated => {
+            // Papery bark is a smooth sheet: only slow swellings. A birch's lines are colour; the rough lower bark
+            // of both has its own functions, `corky_base` and `thick_plates`.
             (value3(cx * 0.4, y_s * 0.8, cz * 0.4, seed + 51) - 0.5) * 0.42
         }
-        sylva_core::BarkStyle::ScotsPinePlated | sylva_core::BarkStyle::SpruceScaly => {
+        sylva_core::BarkStyle::SpruceScaly => {
             let warp = value3(cx * 0.4, y_s * 0.6, cz * 0.4, seed + 7) * 0.9;
             let plate = (angle * (freq.round().max(9.0)) + warp * 2.4).sin() * 0.5 + 0.5;
             let break_h = value3(cx * 1.1, y_s * 2.4, cz * 1.1, seed + 71);
@@ -316,7 +371,11 @@ pub fn bark_cyl_displacement(
             ring * 0.45
         }
         sylva_core::BarkStyle::SmoothGrey | sylva_core::BarkStyle::GreenCulm | sylva_core::BarkStyle::SucculentSkin => 0.0,
-        sylva_core::BarkStyle::WeatheredGrey | sylva_core::BarkStyle::FibrousFern | sylva_core::BarkStyle::CypressFibrous => {
+        sylva_core::BarkStyle::CypressFibrous => {
+            // Strips a few millimetres wide belong to the texture; the stem itself only swells in long, low waves.
+            (value3(cx * 0.6, y_s * 0.5, cz * 0.6, seed + 33) - 0.5) * 0.5
+        }
+        sylva_core::BarkStyle::WeatheredGrey | sylva_core::BarkStyle::FibrousFern => {
             let warp = value3(cx * 0.8, y_s * 1.1, cz * 0.8, seed + 33) * 1.1;
             let r = (angle * 10.0 + warp * 3.0).sin() * 0.5 + 0.5;
             (r - 0.5) * 2.1

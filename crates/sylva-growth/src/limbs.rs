@@ -406,9 +406,11 @@ impl Tree<'_> {
             for z in 0..5u32 {
                 let s = 1.0 - 0.17 * z as f32;
                 let a = side + z as f32 * GOLDEN;
+                // The outermost two tufts make the skin of the column. Those behind only close the gaps.
+                let light = [1.0, 0.9, 0.42, 0.28, 0.16][z as usize];
                 let lean = if z == 0 { out } else { (out + Vec3::new(a.cos(), 0.0, a.sin())).normalize_or(out) };
                 let aim = (Vec3::Y + lean * r.range(0.15, 0.50)).normalize();
-                self.upright_twig(graph, own.child(z, 0x5D), r, id, s, aim, out, 1.0 - 0.20 * z as f32);
+                self.upright_twig(graph, own.child(z, 0x5D), r, id, s, aim, out, light);
             }
         }
         let tip = (pts[n] - pts[n - 1]).normalize_or(Vec3::Y);
@@ -419,7 +421,7 @@ impl Tree<'_> {
     fn upright_twig(
         &self, graph: &mut PlantGraph, lineage: LineageId, r: &mut LineageRng, branch: BranchId, t: f32, aim: Vec3, out: Vec3, light: f32,
     ) {
-        let fruit = self.old > 0.3 && light < 0.9 && r.chance(self.recipe.foliage.cone_chance * 0.5);
+        let fruit = self.old > 0.3 && light < 0.95 && r.chance(self.recipe.foliage.cone_chance * 0.5);
         let proto = self.kinds.of(if fruit { TwigKind::Fruiting } else { TwigKind::Spray }).pick(light, r);
         let turn = crate::orient_twig(aim, out, r.range(-0.6, 0.6));
         place(graph, Placed { proto, lineage, branch, t, turn, size: r.range(0.75, 1.1), light });
