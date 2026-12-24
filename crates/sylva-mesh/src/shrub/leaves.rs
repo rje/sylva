@@ -312,7 +312,9 @@ pub(super) fn ribbed(
                 let (g0, g1) = (0.5 * gap(j, *s), 0.5 * gap(j + 1, *s));
                 for (c, q) in across.iter().enumerate() {
                     let at = a.lerp(b, g0 + (1.0 - g0 - g1) * q);
-                    let lift = form.pillow * (q * PI).sin() * (s * 4.0).min(1.0) * (1.0 - 0.5 * s);
+                    // A whole blade is flat again at its edge, so that the edge runs smoothly past the veins.
+                    let level = if open { 1.0 - 0.5 * s } else { 1.0 - s * s };
+                    let lift = form.pillow * (q * PI).sin() * (s * 4.0).min(1.0) * level;
                     let mut p = place(Vec3::new(at.x * half, at.y, 0.0), *s, lift);
                     // Both halves meet in the midrib.
                     if *s == 0.0 {

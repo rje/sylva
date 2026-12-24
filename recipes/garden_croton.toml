@@ -37,7 +37,7 @@ deciduous = false
 leaf_length = 0.165
 leaf_width = 0.058
 twig_length = 0.24                # length of a leafy shoot, or of a big leaf's stalk (m)
-summer_color = [0.085, 0.105, 0.028]
+summer_color = [0.04, 0.09, 0.022]
 spring_color = [0.09, 0.115, 0.03]
 autumn_color = [0.085, 0.1, 0.028]
 sss_color = [0.4, 0.36, 0.08]    # light through a leaf
@@ -46,8 +46,8 @@ twig_color = [0.17, 0.22, 0.07]   # young shoots
 leaves_per_prototype = 10
 
 [shrub]
-fresh_color = [0.3, 0.38, 0.045]
-flush = [0.9, 0.9, 0.8, 0.6]
+fresh_color = [0.24, 0.33, 0.04]
+flush = [0.4, 0.35, 0.3, 0.25]
 stems = 6.0
 base = 0.09
 fork = 0.4
@@ -62,13 +62,13 @@ shoot_radius = 0.004
 side_shoots = 1
 internode = 0.0125
 leaves = "spray"
-aged_color = [0.34, 0.040, 0.035]
+aged_color = [0.42, 0.045, 0.030]
 
 [shrub.ribbed]
 ribs = 9
 pillow = 0.02
 vein_color = [0.62, 0.38, 0.030]
-blotch = 0.30
+blotch = 0.24
 blotch_color = [0.52, 0.32, 0.03]
 
 [shrub.leaf]

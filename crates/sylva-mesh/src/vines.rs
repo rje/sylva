@@ -791,7 +791,10 @@ fn dress(l: &Look, plant: &mut Plant, limbs: &[Limb], trunk: &[Vec3], rng: &mut 
         let turn = Quat::from_rotation_y(b.side * rng.range(0.9, 1.3));
         plant.place(shoots[0], b.pts[b.pts.len() - 1], turn, rng.range(0.7, 0.95), 0.0, rng.range(0.0, TAU));
     }
-    for _ in 0..rng.range_u32(2, 5) {
+    // Where the recipe describes the shoots, its `cover` also says how leafy the wound stems are.
+    let low = rng.range_u32(2, 5);
+    let low = if l.recipe.shrub.is_some() { (low as f32 * l.form.cover * 2.0).round() as u32 } else { low };
+    for _ in 0..low {
         let (at, _) = along(trunk, rng.range(0.25, 0.95));
         let part = shoots[rng.range_u32(0, shoots.len() as u32 - 1) as usize];
         plant.place(part, at, Quat::from_rotation_y(rng.range(-0.7, 0.7)), rng.range(0.7, 1.0), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
