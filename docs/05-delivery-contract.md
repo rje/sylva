@@ -710,8 +710,9 @@ There is no KTX2 file for `bark_height`, `impostor_normal` and `*_transmission`.
 
 ### Collision
 
-**Not engine-tested.** `collision` lists capsules for solid wood of at least 4 cm radius. Roots, vine stems, leaf stalks and
+`collision` lists capsules for solid wood of at least 4 cm radius. Roots, vine stems, leaf stalks and
 whips are left out. The wood's surface lies within about a quarter of its radius of the capsule. An empty list means one walks through the plant.
+In Unreal and Unity the importers turn them into the plant's collision.
 
 ### Wind
 
@@ -740,6 +741,10 @@ limb = the part's; g = the part's + its own; twig share = foot + gain × its own
 
 Motion fades with the plant's height on the screen, as a share of the screen's: twigs from 0.75 to 0.5, single limbs once they are about 2% to 1% of the screen long, all limbs from 0.12 to
 0.06. Below that only the trunk moves, as the impostor should: `sylva_move_far`. Engines that change levels at other sizes have to change these numbers too.
+
+**In Unreal**, `sylva_import.py` builds this motion into the materials (`MF_Sylva_Wind`, World Position Offset); speed, direction and clock are in the parameter
+collection `MPC_Sylva_Wind`. Nanite keeps only 15 significant bits of a UV, too few for the leaf's 16, and mixes the UVs of neighbours when it simplifies. So the
+importer takes the numbers apart into three UV sets and switches that mixing off (`Lerp UVs`). The impostor stands still there.
 
 `windWeight`, `windPhase`, `wind_sway_recommended` and the bones are older and do not describe the same motion. A vertex moved by its weight alone leaves the part it hangs on.
 

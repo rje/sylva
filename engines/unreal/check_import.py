@@ -42,7 +42,7 @@ def structure(actor, manifest, importer):
     problems, placed = [], 0
     for comp in importer.meshes(actor):
         mesh = comp.static_mesh if isinstance(comp, unreal.StaticMeshComponent) else None
-        if isinstance(comp, unreal.InstancedStaticMeshComponent):
+        if isinstance(comp, unreal.InstancedStaticMeshComponent) and comp.get_name() not in (importer.TRUNK, importer.IMPOSTOR):
             placed += comp.get_instance_count()
         names = [m.get_name() if m else "none" for m in comp.get_materials()]
         if not all(n.startswith("MI_" + manifest["species_id"]) for n in names):
@@ -52,6 +52,16 @@ def structure(actor, manifest, importer):
     if placed != manifest["instance_count"]:
         problems.append(f"{placed} parts placed, the manifest says {manifest['instance_count']}")
     return placed, problems
+
+
+def capsules(actor, importer):
+    """How many shapes stop a player."""
+    count = 0
+    for comp in importer.meshes(actor):
+        if comp.get_collision_profile_name() != "NoCollision":
+            body = comp.static_mesh.get_editor_property("body_setup")
+            count += len(body.get_editor_property("agg_geom").get_editor_property("sphyl_elems"))
+    return count
 
 
 def camera(world, actors, view, doc, source, over=OVER):
@@ -95,7 +105,9 @@ def run():
             actor.light_component.set_editor_property("real_time_capture", True)
             actor.light_component.recapture_sky()
     plant = sylva_import.place(FOLDER)
+    sylva_import.wind(speed=0)  # Sylva's own pictures show the plant at rest.
     placed, problems = structure(plant, manifest, sylva_import)
+    solid = capsules(plant, sylva_import)
     parts = everything(plant)
     sources = unreal.SceneCaptureSource
     raw = [camera(world, parts, v, doc, sources.SCS_SCENE_COLOR_HDR, over) for v in doc["views"] for over in (OVER, FINE)]
@@ -117,13 +129,13 @@ def run():
                 with open(os.path.join(REF, f"unreal_{k // 2}_{(OVER, FINE)[k % 2]}.f32"), "wb") as f:
                     array.array("f", (c for p in px for c in (p.r, p.g, p.b, p.a))).tofile(f)
             unreal.RenderingLibrary.export_render_target(world, pretty.texture_target, REF, "unreal.png")
-            finish({"engine": unreal.SystemLibrary.get_engine_version(), "instances": placed, "problems": problems, "over": [OVER, FINE]})
+            finish({"engine": unreal.SystemLibrary.get_engine_version(), "instances": placed, "capsules": solid, "problems": problems, "over": [OVER, FINE]})
         except Exception:
             stop()
 
     def stop():
         unreal.unregister_slate_post_tick_callback(handle)
-        finish({"engine": "", "instances": placed, "problems": problems + [traceback.format_exc()], "over": []})
+        finish({"engine": "", "instances": placed, "capsules": solid, "problems": problems + [traceback.format_exc()], "over": []})
 
     handle = unreal.register_slate_post_tick_callback(tick)
 
@@ -131,4 +143,4 @@ def run():
 try:
     run()
 except Exception:
-    finish({"engine": "", "instances": 0, "problems": [traceback.format_exc()], "over": []})
+    finish({"engine": "", "instances": 0, "capsules": 0, "problems": [traceback.format_exc()], "over": []})
