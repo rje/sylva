@@ -95,7 +95,8 @@ impl Dome {
     fn new(at: Vec3, radius: f32, height: f32, rng: &mut LineageRng) -> Self {
         // Widest a little above the ground, so that the edge is crisp.
         let low = height * 0.25;
-        Self { middle: at + Vec3::Y * low, axes: Vec3::new(radius, height - low, radius), phase: std::array::from_fn(|_| rng.range(0.0, TAU)) }
+        let phase = std::array::from_fn(|_| rng.range(0.0, TAU));
+        Self { middle: at + Vec3::Y * low, axes: Vec3::new(radius, height - low, radius), phase }
     }
 
     /// The surface in the direction `q` from the middle.
@@ -165,7 +166,8 @@ fn shoot(recipe: &SpeciesRecipe, long: f32, season: Season, draft: bool, rng: &m
     };
     let tall = long * 0.45;
     let peat = Vec3::from_array(recipe.bark.base_color);
-    add_tube(&mut stem, &[Vec3::Y * (-0.35 * long), Vec3::Y * (tall * 0.4), Vec3::Y * tall], &[long * 0.06, long * 0.055, long * 0.035], peat, green * 0.6, 5, 0, true);
+    let line = [-0.35 * long, tall * 0.4, tall].map(|y| Vec3::Y * y);
+    add_tube(&mut stem, &line, &[long * 0.06, long * 0.055, long * 0.035], peat, green * 0.6, 5, 0, true);
     let count = if draft { form.leaves / 2 } else { form.leaves }.max(3);
     let steps = if draft { 3 } else { 5 };
     for k in 0..count {
@@ -204,9 +206,9 @@ fn capsule(recipe: &SpeciesRecipe, long: f32, rng: &mut LineageRng) -> MeshData 
     let form = &recipe.cushion;
     let mut m = MeshData::default();
     let brown = Vec3::from_array(recipe.accent_color.unwrap_or([0.16, 0.045, 0.018]));
-    // It grows out of the tip of a shoot.
-    let foot = Vec3::Y * (long * 0.35);
-    let height = form.stalk_length * rng.range(0.7, 1.3);
+    // It stands in the cushion, and its length counts from the tips of the shoots' stems.
+    let foot = Vec3::Y * (long * -0.2);
+    let height = form.stalk_length * rng.range(0.7, 1.3) + long * 0.65;
     let stalk: Vec<Vec3> = arch(FRAC_PI_2, rng.range(0.5, 1.0), 3.5, height, 8).into_iter().map(|p| foot + p).collect();
     add_tube(&mut m, &stalk, &[0.00014; 9], brown * 1.5, brown * 1.2, 5, 2, false);
     let (top, d) = along(&stalk, 1.0);

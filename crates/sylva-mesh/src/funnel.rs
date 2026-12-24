@@ -53,7 +53,8 @@ struct Standing {
 fn find_place(standing: &[Standing], size: Size, spread: f32, rng: &mut LineageRng) -> Option<Standing> {
     let firsts: Vec<&Standing> = standing.iter().filter(|s| s.first).collect();
     for k in 0..90 {
-        let (turn, lone) = (rng.range(0.0, TAU), standing.is_empty() || k > 50 || (standing.len() > 1 && firsts.len() < 3 && rng.chance(0.3)));
+        let turn = rng.range(0.0, TAU);
+        let lone = standing.is_empty() || k > 50 || (standing.len() > 1 && firsts.len() < 3 && rng.chance(0.3));
         let out = Vec3::new(turn.cos(), 0.0, turn.sin());
         let (foot, lean) = if standing.is_empty() {
             (Vec3::ZERO, rng.range(0.0, 0.15))
@@ -96,7 +97,7 @@ struct Outline {
 
 impl Outline {
     fn new(points: Vec<Vec2>) -> Self {
-        let mut lengths = vec![0.0];
+        let mut lengths = vec![0.0f32];
         for w in points.windows(2) {
             lengths.push(lengths[lengths.len() - 1] + w[0].distance(w[1]));
         }
@@ -179,7 +180,9 @@ fn fruit_body(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut 
     // What makes each one lopsided: a waved and lobed rim, folds, an off-centre cap and a bent stem.
     let phase: [f32; 8] = std::array::from_fn(|_| rng.range(0.0, TAU));
     let wave = form.wave * smooth((g - 0.2) / 0.6) * rng.range(0.75, 1.2);
-    let folds: Vec<[f32; 3]> = (0..rng.range_u32(0, 3)).map(|_| [rng.range(0.0, TAU), rng.range(0.18, 0.36), rng.range(0.07, 0.20)]).collect();
+    let folds: Vec<[f32; 3]> = (0..rng.range_u32(0, 3))
+        .map(|_| [rng.range(0.0, TAU), rng.range(0.18, 0.36), rng.range(0.07, 0.20)])
+        .collect();
     let (bow, bow_to) = (rng.range(0.0, 0.16) * height, Vec2::from_angle(rng.range(0.0, TAU)));
     let (tilt, tilt_to, aside) = (rng.range(0.02, 0.20), Vec2::from_angle(rng.range(0.0, TAU)), rng.range(0.0, 0.16));
     let oval = rng.range(0.86, 1.0);
@@ -276,7 +279,10 @@ impl Ridges {
         let first = ((TAU * stem_r / (self.spacing * 1.15)).round() as usize).max(12);
         let share = TAU / first as f32;
         let mut todo: Vec<Branch> = (0..first)
-            .map(|k| Branch { at: (k as f32 + rng.range(-0.2, 0.2)) * share, from: None, share, start: self.start + rng.range(0.0, 0.5) * self.run })
+            .map(|k| {
+                let at = (k as f32 + rng.range(-0.2, 0.2)) * share;
+                Branch { at, from: None, share, start: self.start + rng.range(0.0, 0.5) * self.run }
+            })
             .collect();
         let end = self.outer.lengths[self.outer.lengths.len() - 1];
         while let Some(b) = todo.pop() {
@@ -291,8 +297,9 @@ impl Ridges {
             let places: Vec<f32> = (0..=fork.unwrap_or(steps)).map(along).collect();
             self.ridge(m, &b, &places, if fork.is_some() { f32::INFINITY } else { end + 0.0004 }, place, rng.range(0.93, 1.05));
             if fork.is_some() {
+                let start = places[places.len() - 2];
                 for side in [-0.25, 0.25] {
-                    todo.push(Branch { at: b.at + side * b.share, from: Some(b.at), share: b.share * 0.5, start: places[places.len() - 2] });
+                    todo.push(Branch { at: b.at + side * b.share, from: Some(b.at), share: b.share * 0.5, start });
                 }
             }
         }
