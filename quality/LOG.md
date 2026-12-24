@@ -393,3 +393,11 @@ level is drawn. Quick check of spruce, saguaro, oak and fern, failing views: mes
 spruce and saguaro and accepted them for now. Known flaws, not being worked on: the spruce's LOD1 and LOD2 boughs are ragged and lose
 their drooping layers, the saguaro's far levels are speckled, impostors are up to 32% too bright from above.
 `sylva lodcheck <species> --pictures <folder>` draws such pairs.
+
+**Geometry of all 34 species (23 December 2026, on 3442a72).** Gate 4, run on its own in two minutes: 14 of 34 clean. Nothing visible in the
+pictures of the three worst (birch, wisteria, sunflower), so nothing is being fixed beyond the saguaro. Known flaws:
+- Oak: 1 inverted triangle in 2 of 36 plants, new since the collars changed. Saguaro: one loose hair, its foot now sits deeper.
+- Inverted: boxwood 13, rhododendron 16, sagebrush 39, lavender 2 (young). Feet of branches: cypress 5 mm, pine 2 mm, birch reported at 430 mm but not seen.
+- Loose: ivy rootlets (their stem is not part of the measured piece), a leaf or a few on olive and willow twigs, 3 pieces on two young date palms.
+- Wisteria: the wall itself is counted as a twig off the bark. Sunflower: open edges, looks whole.
+- Old versions, not rebuilt: fallen log, forest floor debris, weathered snag.

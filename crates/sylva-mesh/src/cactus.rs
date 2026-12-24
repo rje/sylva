@@ -363,7 +363,7 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
     for i in 0..if draft { 0 } else { 46 } {
         let (a, q) = (i as f32 * GOLDEN, ((i as f32 + 0.5) / 46.0).sqrt());
         let out = Vec3::new(a.cos(), 0.0, a.sin());
-        let foot = out * (r * 0.86 * q) + Vec3::Y * (tall * (0.95 - 0.75 * q * q));
+        let foot = out * (r * 0.86 * q) + Vec3::Y * (tall * (0.82 - 0.75 * q * q));
         let way = (out * (0.35 + 0.9 * q) + Vec3::Y * 0.7 + rng.unit_vec3() * 0.5).normalize_or(Vec3::Y);
         let side = way.any_orthonormal_vector() * 0.00045;
         let v = m.positions.len() as u32;
