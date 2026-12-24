@@ -480,6 +480,8 @@ pub struct CollarParams {
     /// How far up the sculpted base reaches; if absent, just past the lowest boughs.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub top: Option<CollarTop>,
+    /// Whether a trunk of up to 6.5 m may be sculpted in one piece.
+    pub whole_trunk: bool,
 }
 
 impl Default for CollarParams {
@@ -488,6 +490,7 @@ impl Default for CollarParams {
             acute: false,
             boughs: true,
             top: None,
+            whole_trunk: true,
         }
     }
 }

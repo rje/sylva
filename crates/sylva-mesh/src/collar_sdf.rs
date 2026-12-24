@@ -760,9 +760,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     }
     let grid = (trunk_r0 * 0.12).clamp(0.020, 0.052);
     // A leader thinner than the grid would vanish from the sculpted part and leave an open sleeve round the stem.
-    let whole_trunk_in_sdf = trunk_top_y <= 6.5 && recipe.id != "italian_cypress" && t_rads.iter().all(|r| *r > grid);
+    let whole_trunk_in_sdf = trunk_top_y <= 6.5 && recipe.collar.whole_trunk && t_rads.iter().all(|r| *r > grid);
     let trunk_cut_y = if whole_trunk_in_sdf {
-        // Union the ENTIRE decurrent trunk (english_oak, japanese_maple, olive_tree, weeping_willow)
+        // Union the ENTIRE trunk of a small decurrent tree
         // so ZERO sawed-off tip cap or un-unioned fork seam ever appears!
         trunk_top_y + 0.50
     } else {
