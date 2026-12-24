@@ -491,7 +491,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 let p_out_n = (out_dir - ptan * out_dir.dot(ptan)).normalize_or(out_dir);
                 parent_tan_opt = Some(ptan);
                 parent_out_n_opt = Some(p_out_n);
-                let is_acute = out_dir.dot(ptan).abs() > 0.72 || recipe.id == "italian_cypress";
+                let is_acute = out_dir.dot(ptan).abs() > 0.72 || recipe.collar.acute;
                 collar_len = (r0 * if is_acute { 2.0 } else { 4.5 }).min(prad * 2.6).max(0.06);
                 let p_root = pts[0]
                     - out_dir * (deep * if is_acute { 0.30 } else { 0.55 }).min(r0 * 1.65)
@@ -666,7 +666,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     if fillet_applied && collar_len > 0.0 && r_s[ri] < collar_len {
                         let sw = (1.0 - r_s[ri] / collar_len).powf(1.70);
                         collar_sw = sw;
-                        let is_acute_f = recipe.id == "italian_cypress"
+                        let is_acute_f = recipe.collar.acute
                             || parent_tan_opt.is_some_and(|ptan| frames[0].0.dot(ptan).abs() > 0.72);
                         if is_acute_f {
                             local_r *= 1.0 + 0.12 * sw;

@@ -47,6 +47,9 @@ displacement_amp = 0.022           # macro vertex bark relief (m)
 displacement_freq = 12.0           # circumferential furrow frequency
 base_moss = 0.05                   # basal moss blend [0..1]
 
+[collar]
+acute = true                       # slim branch collars at every angle
+
 [foliage]
 leaf_shape = "cypress_scale"       # tightly appressed diamond-scale foliage cords
 deciduous = false                  # evergreen year-round

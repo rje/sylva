@@ -147,6 +147,9 @@ pub struct SpeciesRecipe {
 
     pub growth: GrowthParams,
     pub bark: BarkParams,
+    /// Where roots and boughs grow out of the trunk of a tree.
+    #[serde(default, skip_serializing_if = "CollarParams::is_default")]
+    pub collar: CollarParams,
     #[serde(default)]
     pub foliage: FoliageParams,
     #[serde(default)]
@@ -445,6 +448,28 @@ fn default_roughness() -> f32 { 0.88 }
 fn default_disp() -> f32 { 0.018 }
 fn default_disp_freq() -> f32 { 10.0 }
 fn default_moss() -> f32 { 0.18 }
+
+/// The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct CollarParams {
+    /// Every branch joins its parent with the slim collar of a sharp angle, whatever its angle is.
+    pub acute: bool,
+}
+
+impl Default for CollarParams {
+    fn default() -> Self {
+        Self {
+            acute: false,
+        }
+    }
+}
+
+impl CollarParams {
+    fn is_default(&self) -> bool {
+        *self == Self::default()
+    }
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
