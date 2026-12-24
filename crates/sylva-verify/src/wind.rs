@@ -211,8 +211,12 @@ impl Surface {
 
     /// The place nearest to `p` on the triangles that `keep` accepts, and its distance.
     fn near(&self, d: &Drawn, p: Vec3, keep: impl Fn(usize) -> bool) -> Option<(Hold, f32)> {
-        let (i, q, gap) = self.tree.nearest_of(&self.tris, p, keep)?;
-        Some(((d.tris[i], shares(q, &self.tris[i])), gap))
+        self.near_by(d, p, |i| keep(i).then_some(0.0))
+    }
+
+    fn near_by(&self, d: &Drawn, p: Vec3, extra: impl Fn(usize) -> Option<f32>) -> Option<(Hold, f32)> {
+        let (i, q, _) = self.tree.nearest_by(&self.tris, p, extra)?;
+        Some(((d.tris[i], shares(q, &self.tris[i])), q.distance(p)))
     }
 }
 
@@ -437,6 +441,18 @@ impl Drawn {
         self
     }
 
+    /// The row a triangle belongs to at this size. Where a limb starts, some corners are still on what carries it, whose row comes first.
+    fn row(&self, tri: usize, table: &WindTable, size: f32) -> u32 {
+        let of = |v: u32| if let Carrier::By(a) = self.by[v as usize] { table.holder(a.row, a.g, size).0 } else { 0 };
+        self.tris[tri].map(of).into_iter().max().unwrap_or(0)
+    }
+
+    /// Where on its row a card is held that moves as one.
+    fn held(&self, tri: usize, table: &WindTable, size: f32) -> Option<f32> {
+        let [a, b, c] = self.tris[tri].map(|v| if let Carrier::By(a) = self.by[v as usize] { Some(table.holder(a.row, a.g, size)) } else { None });
+        a.filter(|_| a == b && b == c).map(|a| a.1)
+    }
+
     fn carry(&self, vertex: u32, at: Vec3, pose: &Pose) -> Vec3 {
         let i = vertex as usize;
         self.by[i].carry(Point { pos: at, nrm: self.normals[i], tan: Vec3::X }, pose)
@@ -448,6 +464,12 @@ impl Drawn {
 
     fn shift(&self, now: &[Vec3], at: Hold) -> Vec3 {
         blend(now, at) - blend(&self.positions, at)
+    }
+
+    /// How much farther than the point `on` a point `at` beside it goes, held the same way.
+    fn beside(&self, on: Hold, at: Vec3, pose: &Pose) -> Vec3 {
+        let from = blend(&self.positions, on);
+        (0..3).map(|k| (self.carry(on.0[k], at, pose) - self.carry(on.0[k], from, pose) - (at - from)) * on.1[k]).sum()
     }
 
     /// How far apart one point gets when both sides of the joint carry it. At least as much as the growth of their distance, and it
@@ -612,9 +634,9 @@ impl Plant {
             if m.lods.is_some_and(|l| l.uses_alpha_cards) {
                 for &(at, v) in given.and_then(|g| g.feet.get(k)).into_iter().flatten() {
                     // Far levels leave thin limbs out. A card whose limb is not drawn has nothing to come loose from.
-                    let row = |i: u32| if let Carrier::By(a) = d.by[i as usize] { a.row } else { 0 };
-                    let on = all.near(&d, at, |i| d.mat(i) == 0 && row(d.tris[i][0]) == row(v));
-                    if let Some((on, _)) = on.filter(|n| n.1 <= DRAWN * table.rows[row(v) as usize].length) {
+                    let row = if let Carrier::By(a) = d.by[v as usize] { a.row } else { 0 };
+                    let on = all.near(&d, at, |i| d.mat(i) == 0 && d.row(i, &table, 1.0) == row);
+                    if let Some((on, _)) = on.filter(|n| n.1 <= DRAWN * table.rows[row as usize].length) {
                         d.joints.push(Joint { kind: "card", at, part: ([v; 3], [1.0, 0.0, 0.0]), on });
                     }
                 }
@@ -648,19 +670,19 @@ impl Plant {
         let pairs = |(k, w): (usize, &[Drawn])| {
             let (fine, coarse, size) = (&w[0], &w[1], LOD_SCREEN_SIZES[k + 1]);
             let all = Surface::of(fine);
+            let fine_rows: Vec<u32> = (0..fine.tris.len()).map(|k| fine.row(k, &self.table, size)).collect();
             let one = |i: usize| {
                 let of = INSIDE.map(|s| (coarse.tris[i], s));
+                let (row, held) = (coarse.row(i, &self.table, size), coarse.held(i, &self.table, size));
+                let long = self.table.rows.get(row as usize).map_or(0.0, |r| r.length);
                 let near = |at: Hold| {
                     let p = blend(&coarse.positions, at);
                     // In a tuft the nearest surface may be another frond, which sways its own way. A coarse triangle on the wrong
                     // row finds nothing near on that row, and is then compared with whatever is there.
-                    let row = |d: &Drawn, k: usize| match d.by[d.tris[k][0] as usize] {
-                        // The row that moves it at this size.
-                        Carrier::By(a) => self.table.holder(a.row, a.g, size).0,
-                        _ => 0,
-                    };
                     let alike = |k: usize| fine.mat(k) == coarse.mat(i);
-                    let own = all.near(fine, p, |k| alike(k) && row(fine, k) == row(coarse, i)).filter(|n| n.1 <= NEAR * high);
+                    // Two branches that leave a limb far apart can cross. So the way along the limb between their holds counts as well.
+                    let apart = |k: usize| held.zip(fine.held(k, &self.table, size)).map_or(0.0, |(a, b)| (a - b).abs() * long);
+                    let own = all.near_by(fine, p, |k| (alike(k) && fine_rows[k] == row).then(|| apart(k))).filter(|n| n.1 <= NEAR * high);
                     let same = own.or_else(|| all.near(fine, p, alike));
                     same.or_else(|| all.near(fine, p, |_| true)).map(|(on, _)| Pair { coarse: at, fine: on })
                 };
@@ -710,12 +732,11 @@ impl Plant {
             out = worse(out, level.strain(&now, &p).map(|w| Worst { mesh: k + 1, ..w }));
             if k > 0 {
                 let (fine, px) = (&self.levels[k - 1], pixels(size));
+                let before = fine.moved(&p);
                 for pair in &self.pairs[k - 1] {
-                    // The same point, carried by either level. That the levels differ in shape is for gate 6.
+                    // The same point on either level, as drawn: flat between its corners. That the levels differ in shape is for gate 6.
                     let at = blend(&level.positions, pair.coarse);
-                    let (corners, shares) = pair.fine;
-                    let then: Vec3 = (0..3).map(|k| (fine.carry(corners[k], at, &p) - at) * shares[k]).sum();
-                    let off = level.shift(&now, pair.coarse).distance(then);
+                    let off = level.shift(&now, pair.coarse).distance(fine.shift(&before, pair.fine) + fine.beside(pair.fine, at, &p));
                     let sides = [level.by[pair.coarse.0[0] as usize], fine.by[pair.fine.0[0] as usize]];
                     let apart = at.distance(blend(&fine.positions, pair.fine));
                     out[LEVELS] = out[LEVELS].max(Worst { value: off * px, at, when: None, mesh: k + 1, sides: Some((sides, apart)) });
@@ -921,6 +942,7 @@ pub fn run(due: &[SpeciesRecipe], lim: &WindLimits) -> (Status, String, Vec<Stri
 #[cfg(test)]
 mod tests {
     use super::*;
+    use sylva_core::wind::Part;
     use sylva_core::{BoneId, LineageId, LodLevel, ProtoId};
 
     /// The limits of docs/GOAL.md, gate 15.
@@ -1042,9 +1064,9 @@ mod tests {
 
         let own = |y: f32| Address::new(0, 0.0, y / 0.5);
         let (mut wood, mut leaves) = (Mesh::default(), Mesh::default());
-        tube(&mut wood, 4, 10, |s| (Vec3::Y * 0.45 * s, Vec3::Y, 0.006, 0.55 + 0.2 * s, own(0.45 * s)));
+        tube(&mut wood, 4, 9, |s| (Vec3::Y * 0.45 * s, Vec3::Y, 0.006, 0.55 + 0.2 * s, own(0.45 * s)));
         for (k, y) in [0.2f32, 0.4].into_iter().enumerate() {
-            // The foot lies on an edge of the stick.
+            // The foot lies on an edge of the stick, between two rings: on a vertex it would be one piece with the stick.
             let (u, base) = (Vec3::Y.cross(Vec3::new(0.3, 0.2, 0.9)).normalize(), leaves.0.positions.len() as u32);
             let (out, side) = (if k == 0 { u } else { -u }, u.cross(Vec3::Y));
             let foot = Vec3::Y * y + out * 0.006;
