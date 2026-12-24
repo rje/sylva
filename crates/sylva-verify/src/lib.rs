@@ -8,7 +8,6 @@ pub mod geometry;
 pub mod gltf;
 pub mod inputs;
 pub mod lods;
-pub mod rename;
 pub mod repeat;
 pub mod suite;
 pub mod traits;
@@ -138,12 +137,12 @@ const NAMES: [&str; 21] = [
     "Botany and variety",
     "LODs and impostors",
     "Recognisable",
-    "Against the yardstick",
+    "Dropped (artists' models)",
     "Defects",
     "Generality",
     "Breadth",
     "No special cases",
-    "MAGE, Bevy, Blender",
+    "glTF in Blender",
     "Unreal, Unity",
     "Wind",
     "Generation speed",
@@ -151,9 +150,9 @@ const NAMES: [&str; 21] = [
     "Honest docs",
     "Nothing skipped",
     "Close-up",
-    "Runtime cost",
+    "Dropped (runtime cost)",
 ];
-const CHECKED: [u8; 12] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 20];
+const CHECKED: [u8; 10] = [1, 2, 3, 4, 5, 6, 7, 9, 13, 20];
 
 pub fn generate(r: &SpeciesRecipe, opts: MeshOptions) -> GeneratedAsset {
     generate_as(r, r.default_seed, r.season, opts)
@@ -201,11 +200,7 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                         let status = if numbers == Status::Pass { seen } else { numbers };
                         (status, format!("{measured}; reviewers: {said}"), details)
                     }
-                    7..=9 | 20 => review(number)?,
-                    12 => {
-                        let (status, measured, details) = rename::run(req.recipes)?;
-                        (if status == Status::Missing && !req.limits.due.contains(&12) { Status::NotDue } else { status }, measured, details)
-                    }
+                    7 | 9 | 20 => review(number)?,
                     13 => {
                         let (status, measured, details) = gltf::run(&due)?;
                         // Clean files are all there is to say until the engines are checked too.

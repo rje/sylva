@@ -49,8 +49,6 @@ In priority order:
 
 | Consumer | Where | Status on this machine |
 |---|---|---|
-| **MAGE**, my Rust/wgpu engine | `/Users/rje/src/rust/mage`; importer in `crates/mage-bake/src/sylva_import.rs`; plant list in `models/flora.json` | Can be tested. `wilds` already uses 6 Sylva species, but its baked files predate the current output |
-| **Bevy 0.19.1** | `/Users/rje/src/rust/souls/court` | Can be tested with a small viewer. Needs glTF |
 | **Blender 5.1.1** | `/Applications/Blender.app` | Can be tested headless with `--background --python` |
 | **Unreal 5.7** | `/Users/rje/src/unreal/package_test` | 5.7.4 installed 23 December 2026. Runs Python and draws pictures without a window (`-RenderOffscreen -ExecCmds="py script.py"`) |
 | **Unity 6000.4.9f1** | `/Users/rje/src/unity/package_test` | **Editor not installed** |
@@ -86,7 +84,6 @@ Unreal: `engines/unreal/sylva_import.py` places a plant with its materials and N
 - Add `sylva verify`: one command that runs every gate, prints the scorecard and writes `quality/scorecard.json`. A `--quick` mode finishes in about a minute. `sylva verify --setup` finds or fetches every outside input listed in `quality/inputs.toml` (scans, photos, validators, engine copies) and checks its hash. An input that is absent reports **MISSING**, which is not a pass.
 - Keep `quality/requirements.toml`: every bullet in this section, with the check or review that proves it.
 - Build a reference library: for each species, at least 5 photos (whole plant, bark, leaf, branching, season) and published ranges, with sources, for at least four traits that suit its form. For an oak that means height, crown width, trunk diameter and leaf length; for a mushroom, cap width, stem height, stem width and gill spacing. Fantasy plants and deadwood use a written design brief with ranges, committed before the recipe.
-- Use realistic CC0 plants made by others as a yardstick. Several from Poly Haven are already in `mage/assets_cache/polyhaven`: `fern_02`, `fir_sapling`, `island_tree_02`, `pine_sapling_small`, `shrub_03`, `dead_tree_trunk`, `rock_moss_set_02`. Confirm each one's source, license and whether it is a scan or modelled, then render them in Sylva's renderer under the same light and camera.
 - Fixed views for every species: 0.5 m, 3 m, whole plant, 50 m and 300 m; front-lit, back-lit and overcast; from the side, below and above.
 
 ### B. Close-up quality
@@ -138,7 +135,7 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 
 ### H. Wind and interaction
 - Wind has layers: trunk sway, branch sway, twig and leaf flutter. Stiffness comes from thickness and length, and all LODs move together.
-- Ship working shader code for MAGE (WGSL), Bevy, Unreal and Unity, plus a plain description of the data.
+- Ship working shader code for Unreal and Unity, plus a plain description of the data.
 - Verify by rendering 5-second clips in calm, breezy and stormy wind. No tearing, stretching, sliding roots or detached leaves.
 - Provide game states: stump, felled trunk and branches for chopping (`wilds` already fells trees, so match what it needs), plus broken, burnt, dead, harvested, snowy and wet. Add bend data for characters walking through grass.
 
@@ -165,14 +162,14 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 **Order.** Finish each milestone's gates (section 7) before starting the next.
 
 1. **M1, truth** (gates 1–3): `sylva verify`, defect-injection tests, reference library for the M2 species. Record the baseline.
-2. **M2, six exemplars at final quality** (4–9 and 20 for these six): English oak, Norway spruce, saguaro, sword fern, meadow grass, fly agaric. This proves the bar can be reached before scaling up.
-3. **M3, delivery** (13 for the exemplars, 14, 15): glTF, collision, KTX2 and wind, working in MAGE, Bevy and Blender.
-4. **M4, generality** (10, 12, and 4–9 and 20 for all 34 existing species): remove special cases and build the parts system.
-5. **M5, breadth** (11, 21, and 13 for a full biome pack): 60 species, then 150, with ages and game states.
+2. **M2, six exemplars at final quality** (4–7, 9 and 20 for these six): English oak, Norway spruce, saguaro, sword fern, meadow grass, fly agaric. This proves the bar can be reached before scaling up.
+3. **M3, delivery** (13 for the exemplars, 14, 15): glTF, collision, KTX2 and wind, working in Unreal and Blender.
+4. **M4, generality** (10, 12, and 4–7, 9 and 20 for all 34 existing species): remove special cases and build the parts system.
+5. **M5, breadth** (11): 60 species, then 150, with ages and game states.
 6. **M6, authoring and polish** (16–19): studio, guide, MCP, performance.
 7. **M7, final acceptance:** every gate again, from a fresh clone.
 
-If a gate is still red after two fundamentally different methods, you may start the next milestone, but list that gate first in every status message and retry it at the end of each milestone. Breadth may not start while any exemplar fails gates 4–9 or 20.
+If a gate is still red after two fundamentally different methods, you may start the next milestone, but list that gate first in every status message and retry it at the end of each milestone. Breadth may not start while any exemplar fails gates 4–7, 9 or 20.
 
 ### Plan to 1.0
 
@@ -181,15 +178,15 @@ If a gate is still red after two fundamentally different methods, you may start 
 | Step | Work | Done when |
 |---|---|---|
 | 1 | Finish the exemplar shapes the first blind review faulted; no other species | Gates 4 and 5 pass on the six, triangle counts logged |
-| 2 | Commit, then a second blind review. Fix what a majority names, repeat | Gates 7, 9 and 20 pass; gate 8 passes or has had two different methods |
+| 2 | Commit, then a second blind review. Fix what a majority names, repeat | Gates 7, 9 and 20 pass |
 | 3 | Detail levels of the five exemplars that fail, one full measurement a round | Gate 6 passes or has had two different methods |
 | 4 | Gate 3 on all 34, baseline scorecard, fresh-clone run | M1 and M2 reported in the artifact |
 | 5 | glTF with LODs, instances and wind data; collision; KTX2; versioned manifest | Khronos validator clean for the six |
-| 6 | Wind measured in motion; import tests in Blender, Bevy and a copy of MAGE; one-command tests for Unreal and Unity | Gates 13 and 15 for the six; gate 14 passes for Unreal, and for Unity or says NOT RUN |
+| 6 | Wind measured in motion; import test in Blender; one-command tests for Unreal and Unity | Gates 13 and 15 for the six; gate 14 passes for Unreal, and for Unity or says NOT RUN |
 | 7 | Take species names out of the code; split `families.rs` into parts that recipes combine | Gate 12 |
-| 8 | Bring the other 28 species to the bar, one family at a time, weakest first | Gates 4 to 9 and 20 for all 34 |
+| 8 | Bring the other 28 species to the bar, one family at a time, weakest first | Gates 4 to 7, 9 and 20 for all 34 |
 | 9 | A fresh agent makes 10 species from the docs alone | Gate 10 |
-| 10 | New species, one biome at a time, each biome shipped as a pack | Gate 11 at 60 species, gates 13 and 21 for one pack |
+| 10 | New species, one biome at a time, each biome shipped as a pack | Gate 11 at 60 species |
 | 11 | Studio, guide, MCP, honest docs, speed report | Gates 16 to 19 |
 | 12 | Everything again from a fresh clone | The final report |
 
@@ -225,7 +222,7 @@ To keep reviews honest:
 
 ## 7. Scorecard
 
-Every row must pass on a fresh clone after `sylva verify --setup`. MISSING and NOT RUN are not passes. Two exceptions: gate 14 may say NOT RUN, and gate 13 may say PASS WITH PATCH.
+Every row must pass on a fresh clone after `sylva verify --setup`. MISSING and NOT RUN are not passes. One exception: gate 14 may say NOT RUN. Gates 8 and 21 were dropped. Add no gate that I did not ask for.
 
 | # | Gate | Passes when |
 |---|---|---|
@@ -236,12 +233,12 @@ Every row must pass on a fresh clone after `sylva verify --setup`. MISSING and N
 | 5 | Botany and variety | At least 95 of 100 seeds fall inside all of the species' ranges. The middle 90% of seeds spans at least a quarter of each range. Shown 8 seeds, reviewers call no two the same plant and agree they are one species |
 | 6 | LODs and impostors | Every strict `lodcheck` row and every camera-move test passes |
 | 7 | Recognisable | From whole-plant views, at least 90% of all answers name the species or its genus (family for grasses, mosses and fungi), and at least 2 of 3 reviewers do so for every species. Fantasy plants are matched to their brief from five options |
-| 8 | Against the yardstick | Matched pairs only: sword fern with `fern_02`; young conifers with `fir_sapling` and `pine_sapling_small`; deadwood with `dead_tree_trunk`; a shrub with `shrub_03`; a broadleaf with `island_tree_02`. At least 30 judgements per pair, each from a different seed or view. The Poly Haven plant is picked out at most 60% of the time overall and 70% in any pair |
+| 8 | Dropped | Was a blind comparison with artists' models. I stopped it on 23 December 2026: diminishing returns |
 | 9 | Defects | No confirmed floating, torn, inverted or untextured part in any species. A second fresh reviewer checks each report with a close-up and mesh measurements; rejected reports stay in the log |
 | 10 | Generality | A fresh agent, using only the docs and no Rust changes, writes 10 species drawn at random from unbuilt names in the breadth table; at least 8 pass gates 3–7, 9 and 20. Every attempt is reported |
 | 11 | Breadth | At least 150 species and 60 trees pass gates 3–7, 9 and 20, and the counting rules below are met |
 | 12 | No special cases | Changing any recipe's id, display name and file name to random text changes nothing in the output except those names. No code path serves only one recipe |
-| 13 | MAGE, Bevy, Blender | The six exemplars and one full biome pack import with no manual step. The same plant, light and camera in Sylva and in the engine agree within 10% on coverage and 15% on brightness, and height matches the manifest within 1% |
+| 13 | glTF in Blender | The exported glTF is valid, and the six exemplars import into Blender with no manual step. The same plant, light and camera agree within 10% on coverage and 15% on brightness, and height matches the manifest within 1% |
 | 14 | Unreal, Unity | The automated import test passes, or says NOT RUN because no editor is installed |
 | 15 | Wind | Measured over 5 s at three wind speeds: roots move under 1 mm, no edge stretches more than 5%, attached parts stay within 1 mm of their parent, and LODs differ by under 1 pixel at their switch distance. Reviewers see no fault in frame strips |
 | 16 | Generation speed | Time and memory are reported for every species, and none got slower without a logged reason |
@@ -249,7 +246,7 @@ Every row must pass on a fresh clone after `sylva verify --setup`. MISSING and N
 | 18 | Honest docs | Every claim in the README, docs, badges and manifest is true and comes from, or names, its check |
 | 19 | Nothing skipped | Every bullet in section 5 has a check or review in `quality/requirements.toml`, and all of them pass |
 | 20 | Close-up | Shown the 0.5 m and 3 m views beside a reference photo, no majority of reviewers reports a plastic look, wrong leaf shape, streaks, seams or visible tiling, for any species |
-| 21 | Runtime cost | Reported, with limits only once I set them: a MAGE scene and a Bevy scene, each with 2,000 trees, 10,000 shrubs and a dense grass field from one biome pack: frame time, draw calls, texture memory and download size at 1440p on this machine |
+| 21 | Dropped | Was a MAGE scene and a Bevy scene, which I never asked for |
 
 **Counting rules for gate 11.** A species is a distinct botanical species, or a fantasy design with its own brief. Cultivars, ages, presets, game states and level-building parts do not count. Trees are woody plants over 5 m tall when mature, plus palms. Every plant named in the table is included, each cell has at least 4 species, and no genus supplies more than 4. Shown whole plant, leaf and bark, reviewers can tell apart any two species of one genus.
 

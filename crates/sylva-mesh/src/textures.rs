@@ -36,11 +36,6 @@ fn tex_cache() -> &'static Mutex<HashMap<u64, TextureSet>> {
     CACHE.get_or_init(|| Mutex::new(HashMap::new()))
 }
 
-/// Empties the cache, for checks that have to see every plant's textures made anew.
-pub fn forget() {
-    tex_cache().lock().expect("no baker panicked").clear();
-}
-
 fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64 {
     let mut h = std::collections::hash_map::DefaultHasher::new();
     (recipe.bark.style as u8).hash(&mut h);

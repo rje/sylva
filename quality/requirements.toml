@@ -23,13 +23,6 @@ gates = [5]
 status = "exemplars only"
 
 [[requirement]]
-id = "A4"
-what = "Realistic CC0 plants as a yardstick, source and license confirmed"
-proof = "quality/SOURCES.md, --setup"
-gates = [8]
-status = "confirmed, not rendered yet"
-
-[[requirement]]
 id = "A5"
 what = "Fixed views: five distances, three lights, side, below and above"
 proof = "review picture script"
@@ -213,7 +206,7 @@ status = "open"
 
 [[requirement]]
 id = "H2"
-what = "Shaders for MAGE, Bevy, Unreal and Unity, and a data description"
+what = "Shaders for Unreal and Unity, and a data description"
 proof = "engine tests"
 gates = [13, 14, 15]
 status = "open"
@@ -243,7 +236,7 @@ status = "open"
 id = "I2"
 what = "KTX2 and PNG, sizes by plant size, shared atlases"
 proof = "export tests"
-gates = [13, 21]
+gates = [13]
 status = "open"
 
 [[requirement]]

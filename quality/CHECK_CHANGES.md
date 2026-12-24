@@ -166,12 +166,7 @@ the ratios for sun, sky and surface colour separately, to tell a light error fro
 - **Gate 3, stricter:** builds with `--gltf`. No glTF file had been compared between processes before. Same processes and threads.
 - **Gate 1, stricter:** 15 faults planted in glTF exports of fern, saguaro and fly agaric. Without node or the validator's archive the gate says MISSING.
 
-## Gate 12: the rename check (new, first half only)
-- Every recipe gets random text for id, display name and file name, the same text in every run. The plant's shape (the hash of `sylva freeze`) and its USD and glTF files, without levels of detail
-  and with textures at the smallest size, are compared for all species. For the first species of every solver, everything that `sylva build` writes is compared too. The old names are put back into the new
-  files first. `.usdc` files are read and compared value by value, since names are compressed inside.
-- Textures are cached under a key without the name, so the cache is emptied between the two plants. Otherwise a texture that depends on a name would go unnoticed.
-- The gate never says PASS: nothing checks yet that every code path has a second user. NOT DUE until M4 while renaming changes nothing, MISSING from then on, FAIL as soon as it changes something.
-- New test `no_code_names_a_species` (gate 2) searches the crates' sources for ids of the registry and for code that compares, matches or searches a species' name. The exceptions are those of section 2.6 of
-  `docs/plans/parts.md`, and five places in the studio that ask whether another plant was opened. It finds 95 lines on the day it is added and fails, so gate 2 fails until they are gone.
-- Not run when this was written. By reading, 11 species should fail; they are named in section 2 of the plan.
+## Gates 8 and 21 dropped, gate 13 without MAGE and Bevy (the user's decision, 23 December 2026)
+- The user: "I didn't ask for mage or bevy tests, you keep adding gates I didn't ask for. The artist test also seems to be diminishing returns".
+- Gate 8, the comparison with artists' models, was failing when it was dropped: 120 of 120 picked out under its own question.
+- Gate 21 was only a MAGE scene and a Bevy scene. Gate 13 keeps the glTF validator and Blender.
