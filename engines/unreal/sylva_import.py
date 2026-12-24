@@ -34,6 +34,7 @@ IMPOSTOR_MAPS = {"Colour": ("colour", "cutout"), "Normals": ("normal", "picture"
                  "Transmission": ("transmission", "picture"), "Sunlight": ("sun", "picture")}
 # What each placed part carries for its material: the wind's phase, and its own shade of colour.
 PHASE, SHADE, PART_DATA = 0, 1, 4
+TRUNK, IMPOSTOR = "Trunk", "Impostor"  # The components that are not placed parts.
 WARM = unreal.LinearColor(0.95, 1.0, 0.45, 1)  # Light through a blade is yellower than its face.
 
 
@@ -575,32 +576,38 @@ def load(folder, thin_parts=None):
     switch = switch_distance(manifest) if "Impostor" in made else 0.0
 
     bp, add = _blueprint(f"BP_{plant}", dest)
+    # Everything is an instance, the trunk too: Nanite heeds a distance only there.
+    def show(label, mesh, transforms, data, profile="NoCollision"):
+        comp = add(unreal.InstancedStaticMeshComponent, label)
+        comp.set_editor_property("static_mesh", mesh)
+        comp.set_collision_profile_name(profile)
+        comp.add_instances(transforms, False, False, False)
+        comp.set_num_custom_data_floats(PART_DATA)
+        for i, value in enumerate(data):
+            comp.set_custom_data_value(i // PART_DATA, i % PART_DATA, value)
+        return comp
+
+    alone = (0.0, 1.0, 1.0, 1.0)
     for prim, mesh in sorted(found.items()):
         owner = next((t for t in placed if prim == t or prim.startswith(t + "/")), None)
-        if owner and not placed[owner][0]:
+        if mesh is trunk:
+            comp = show(TRUNK, mesh, [unreal.Transform()], alone, "BlockAll" if manifest["collision"] else "NoCollision")
+        elif owner and placed[owner][0]:
+            comp = show(prim.rsplit("/", 1)[-1], mesh, *placed[owner])
+        elif owner:
             continue
-        label = "Trunk" if mesh is trunk else prim.rsplit("/", 1)[-1]
-        comp = add(unreal.InstancedStaticMeshComponent if owner else unreal.StaticMeshComponent, label)
-        comp.set_editor_property("static_mesh", mesh)
-        comp.set_collision_profile_name("BlockAll" if mesh is trunk and manifest["collision"] else "NoCollision")
-        if owner:
-            transforms, data = placed[owner]
-            comp.add_instances(transforms, False, False, False)
-            comp.set_num_custom_data_floats(PART_DATA)
-            for i, value in enumerate(data):
-                comp.set_custom_data_value(i // PART_DATA, i % PART_DATA, value)
+        else:
+            raise RuntimeError(f"{prim} is neither the trunk nor a placed part")
         if switch:
             # A little longer than up to the switch: each part measures from its own middle.
-            comp.set_editor_property("ld_max_draw_distance", switch + 100 * manifest["impostor"]["radius_m"])
+            end = int(switch + 100 * manifest["impostor"]["radius_m"])
+            comp.set_cull_distances(end, end)
     if switch:
-        comp = add(unreal.StaticMeshComponent, "Impostor")
-        comp.set_editor_property("static_mesh", _impostor_mesh())
-        comp.set_material(0, made["Impostor"])
         (x, y, z), size = manifest["impostor"]["center_m"], manifest["impostor"]["radius_m"]
-        comp.set_editor_property("relative_location", unreal.Vector(x, z, y) * 100)
-        comp.set_editor_property("relative_scale3d", unreal.Vector(size, size, size))
-        comp.set_collision_profile_name("NoCollision")
-        comp.set_editor_property("min_draw_distance", switch)
+        where = unreal.Transform(unreal.Vector(x, z, y) * 100, unreal.Rotator(), unreal.Vector(size, size, size))
+        comp = show(IMPOSTOR, _impostor_mesh(), [where], alone)
+        comp.set_material(0, made["Impostor"])
+        comp.set_editor_property("instance_min_draw_distance", int(switch))
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     ASSETS.save_directory(dest, only_if_is_dirty=False)
     os.remove(path)

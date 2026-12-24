@@ -701,13 +701,17 @@ There is no KTX2 file for `bark_height`, `impostor_normal` and `*_transmission`.
 
 ### Collision
 
-**Not engine-tested.** `collision` lists capsules for solid wood of at least 4 cm radius. Roots, vine stems, leaf stalks and
+`collision` lists capsules for solid wood of at least 4 cm radius. Roots, vine stems, leaf stalks and
 whips are left out. The wood's surface lies within about a quarter of its radius of the capsule. An empty list means one walks through the plant.
+In Unreal and Unity the importers turn them into the plant's collision.
 
 ### Wind
 
 `windWeight` says how freely a vertex moves, `windPhase` shifts the motion of each part, and the USD files have bones.
 `wind_sway_recommended` comes from the recipe, with the same numbers for a whole family; none of this has been checked in motion.
+
+In Unreal, `sylva_import.py` keeps the data where a material can read it: `windWeight` in the second UV set (U), `windPhase` in the first number of the
+per-instance data. The material function `MF_Sylva_Wind` gives both. No material moves with them yet. Unreal turns V of every UV set round (1 - v).
 
 Being replaced, see [plans/wind.md](plans/wind.md).
 
