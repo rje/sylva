@@ -2505,15 +2505,18 @@ dependencies = [
  "anyhow",
  "glam",
  "image",
+ "openusd",
  "rayon",
  "serde",
  "serde_json",
  "sha2",
  "sylva-core",
+ "sylva-gltf",
  "sylva-growth",
  "sylva-mesh",
  "sylva-render",
  "sylva-species",
+ "sylva-usd",
  "toml",
 ]
 
