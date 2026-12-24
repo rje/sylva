@@ -619,6 +619,10 @@ pub struct CollarParams {
     pub flare: Option<f32>,
     /// How fast the swelling dies away up the trunk.
     pub flare_decay: f32,
+    /// Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and
+    /// what limbs add to its width sets in over this many metres.
+    #[serde(skip_serializing_if = "nothing")]
+    pub seamless: f32,
     /// Second-order limbs from this radius in metres up are sculpted into the base too.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub limbs_from: Option<f32>,
@@ -642,12 +646,18 @@ impl Default for CollarParams {
             flutes: None,
             flare: None,
             flare_decay: 9.0,
+            seamless: 0.0,
             limbs_from: None,
             blend: None,
             second_order: false,
             upper: None,
         }
     }
+}
+
+/// Settings that are off are left out of a written recipe.
+fn nothing(v: &f32) -> bool {
+    *v == 0.0
 }
 
 impl CollarParams {

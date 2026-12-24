@@ -60,6 +60,7 @@ base_moss = 0.1                   # moss at the foot [0..1]
 
 [collar]
 flare_decay = 39.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 leaf_shape = "pine_needle_fascicle" # which vein map and twig builder
