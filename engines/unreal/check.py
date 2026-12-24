@@ -144,7 +144,8 @@ def run_editor(folders, log, more=None, each=lambda folder: None):
     for folder in left:
         (folder / "reference/unreal.json").unlink(missing_ok=True)
     env = os.environ | (more or {}) | {"SYLVA_PLANT": os.pathsep.join(str(f) for f in folders)}
-    args = [str(EDITOR), str(project()), f'-ExecCmds=py {HERE / "check_import.py"}', "-RenderOffscreen", "-unattended", "-nosplash", "-nopause", "-stdout", "-FullStdOutLogOutput"]
+    # Unreal's own empty scene, also where the project opens on a map of its own.
+    args = [str(EDITOR), str(project()), "/Engine/Maps/Templates/OpenWorld", f'-ExecCmds=py {HERE / "check_import.py"}', "-RenderOffscreen", "-unattended", "-nosplash", "-nopause", "-stdout", "-FullStdOutLogOutput"]
     why = ""
     with open(log, "w") as out:
         run = subprocess.Popen(args, env=env, stdout=out, stderr=subprocess.STDOUT)

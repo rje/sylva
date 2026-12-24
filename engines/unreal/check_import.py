@@ -64,7 +64,7 @@ def structure(actor, manifest, importer):
 
 def capsules(actor, importer):
     """How many shapes stop a player."""
-    count = 0
+    count = len(actor.get_components_by_class(unreal.CapsuleComponent))
     for comp in importer.meshes(actor):
         if comp.get_collision_profile_name() != "NoCollision":
             body = comp.static_mesh.get_editor_property("body_setup")

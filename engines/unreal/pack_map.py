@@ -81,8 +81,8 @@ def build():
                 raise RuntimeError(f"{p['name']} is not in the project")
             actors.spawn_actor_from_object(bp, unreal.Vector(x, y, 0)).set_actor_label(p["name"])
             title = p["title"].split(" (")[0]
-            size = max(4.0, min(room / 8, 1.6 * room / len(title), 80.0))
-            sign = put(unreal.TextRenderActor, x - deep / 2, y, size * 0.7, unreal.Rotator(roll=0, pitch=0, yaw=180), f"{p['name']} name")
+            size = max(4.0, min(room / 12, 1.4 * room / len(title), 60.0))
+            sign = put(unreal.TextRenderActor, x - deep / 2 - size, y, size * 0.7, unreal.Rotator(roll=0, pitch=0, yaw=180), f"{p['name']} name")
             text = sign.text_render
             text.set_text(title)
             text.set_text_material(unreal.load_asset("/Engine/EngineMaterials/UnlitText"))
