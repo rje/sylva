@@ -256,6 +256,7 @@ mod tests {
             tussock: Default::default(),
             fern: None,
             broadleaf: Default::default(),
+            shrub: None,
             rosette: None,
             palm: None,
             conifer: None,

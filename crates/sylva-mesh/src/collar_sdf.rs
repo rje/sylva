@@ -4,7 +4,7 @@
 //! Replaces overlapping cylinder intersections in the hero closeup zone with a
 //! single smooth, watertight, manifold, Taubin-smoothed organic surface.
 
-use crate::noise::{bark_cyl_displacement, flaking};
+use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking};
 use crate::wrap::BranchWrap;
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
@@ -530,25 +530,9 @@ fn voxelize_caps(
         } else {
             0.0
         };
-        // Rugged diamond-fissured basal relief on Silver Birch (fades smoothly to smooth chalk-white above 1.55m!)
-        let birch_basal_mul = if recipe.bark.style == BarkStyle::BirchLenticel {
-            if p.y < 1.35 {
-                3.0
-            } else if p.y < 1.55 {
-                3.0 - 2.0 * ((p.y - 1.35) / 0.20)
-            } else {
-                1.0
-            }
-        } else {
-            1.0
-        };
-        let birch_diamond = if recipe.bark.style == BarkStyle::BirchLenticel && p.y < 1.55 {
-            let fade = (1.0 - ((p.y - 1.25).max(0.0) / 0.30)).clamp(0.0, 1.0);
-            let d_pat = (ang_raw * 7.0 + p.y * 6.2).sin() * (ang_raw * 11.0 - p.y * 7.8).cos();
-            d_pat * disp_amp * 2.2 * fade
-        } else {
-            0.0
-        };
+        // Ridges of a corky base stand out by up to a twelfth of the trunk's radius, as far as the cells can carry it.
+        let corky = corky_base(recipe.bark.style, ang_raw, p.y, trunk_r0);
+        let corky_relief = corky.map_or(0.0, |(share, ridge)| share * (ridge - 0.35) * (trunk_r0 * 0.085).min(dx * 0.85));
         // Twisted gnarled axial fluted hollows on the lower trunk
         let flute = if let Some(f) = &recipe.collar.flutes && p.y < f.top {
             let fade = (1.0 - (p.y / f.top).clamp(0.0, 1.0)).powf(f.fade);
@@ -556,7 +540,7 @@ fn voxelize_caps(
         } else {
             0.0
         };
-        let position = p + n * ((disp * disp_amp * birch_basal_mul + birch_diamond + root_ridge) * calm + flute);
+        let position = p + n * ((disp * disp_amp + corky_relief + root_ridge) * calm + flute);
         let uv = Vec2::new(place.u, place.v);
 
         let h_frac = (p.y / total_h).clamp(0.0, 1.0);
@@ -568,11 +552,8 @@ fn voxelize_caps(
         let upper_blend = flaking(recipe.bark.style, ang_raw, p.y, h_frac, upper_t).unwrap_or(upper_blend);
         let mut col = bark_base.lerp(bark_upper, upper_blend);
         if recipe.bark.style == BarkStyle::BirchLenticel {
-            if p.y < 1.90 {
-                let dark_f = (1.0 - (p.y / 1.90).clamp(0.0, 1.0)).powf(0.50);
-                let crack = ((ang_raw * 9.0 + p.y * 5.8).sin() * (ang_raw * 14.0 - p.y * 9.2).cos() * 0.5 + 0.5).powf(1.6);
-                let base_dark = Vec3::new(0.022, 0.020, 0.018).lerp(Vec3::new(0.10, 0.088, 0.076), crack * 0.48);
-                col = col.lerp(base_dark, dark_f * 0.98);
+            if let Some((share, ridge)) = corky {
+                col = col.lerp(corky_color(ridge), share * 0.96);
             }
             // Iconic dark charcoal birch "eyebrow / mustache" collar scarring beneath/flanking every primary/secondary fork!
             for &(bp, br) in &bough_origins {

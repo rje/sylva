@@ -7,6 +7,7 @@ mod fern;
 mod grass;
 mod mushroom;
 mod parts;
+mod shrub;
 mod fronds;
 mod cushion;
 mod funnel;

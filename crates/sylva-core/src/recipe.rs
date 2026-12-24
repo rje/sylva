@@ -171,6 +171,9 @@ pub struct SpeciesRecipe {
     /// How a broadleaf tree differs from an oak.
     #[serde(default, skip_serializing_if = "is_default")]
     pub broadleaf: crate::BroadleafForm,
+    /// A shrub: its stems, shoots, leaves and flowers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub shrub: Option<crate::ShrubParams>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rosette: Option<crate::RosetteParams>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

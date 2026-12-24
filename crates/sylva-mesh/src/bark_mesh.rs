@@ -3,7 +3,7 @@
 //! longitudinal bark UVs, procedural macro bark displacement, and parallel `rayon` assembly.
 
 use crate::wrap::{BranchWrap, Wrapped};
-use crate::noise::{bark_cyl_displacement, flaking};
+use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking};
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::TAU;
@@ -573,6 +573,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             let bark_crev = Vec3::from_array(recipe.bark.crevice_color);
             let bark_upper = Vec3::from_array(recipe.bark.upper_color);
             let upper_t = recipe.bark.upper_transition_t;
+    let trunk_r0 = graph.branches.radii(BranchId(0)).first().copied().unwrap_or(0.05).max(0.05);
             let disp_amp = if draft {
                 0.0
             } else {
@@ -776,20 +777,16 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                         let p_upper_b = pu_raw * pu_raw * (3.0 - 2.0 * pu_raw);
                         let p_upper_b = flaking(recipe.bark.style, world_ang, pts[0].y, p_h_frac, upper_t).unwrap_or(p_upper_b);
                         let mut p_col = bark_base.lerp(bark_upper, p_upper_b);
-                        if recipe.bark.style == BarkStyle::BirchLenticel && p_h_frac < 0.24 {
-                            let dark_f = (1.0 - (p_h_frac / 0.24).min(1.0)).powf(0.52);
-                            p_col = p_col.lerp(Vec3::new(0.07, 0.06, 0.055), dark_f * 0.92);
+                        if let Some((share, ridge)) = corky_base(recipe.bark.style, world_ang, pts[0].y, trunk_r0) {
+                            p_col = p_col.lerp(corky_color(ridge), share * 0.96);
                         }
                         col = col.lerp(p_col, cb_w);
                     }
                     // Deep dark-grey diamond-fissured corky bark on Birch base + dark charcoal collar eyebrow scars + reddish-brown twigs!
                     // (Applied AFTER cb_w so parent-white blending NEVER erases the iconic dark birch fork collar!)
                     if recipe.bark.style == BarkStyle::BirchLenticel {
-                        if h_frac < 0.24 {
-                            let dark_f = (1.0 - (h_frac / 0.24).min(1.0)).powf(0.52);
-                            let crack = ((ang * 7.0 + r_s[ri] * 5.0).sin() * 0.5 + 0.5).powf(2.0);
-                            let base_dark = Vec3::new(0.04, 0.035, 0.03).lerp(Vec3::new(0.14, 0.12, 0.10), crack * 0.45);
-                            col = col.lerp(base_dark, dark_f * 0.96);
+                        if let Some((share, ridge)) = corky_base(recipe.bark.style, world_ang, p.y, trunk_r0) {
+                            col = col.lerp(corky_color(ridge), share * 0.96);
                         }
                         if fork_scar_w > 0.04 {
                             // Classic dark birch knot-scar chevron below/around primary bough junctions
@@ -1077,6 +1074,7 @@ pub fn build_lod_bark_mesh(
     let bark_base = Vec3::from_array(recipe.bark.base_color);
     let bark_upper = Vec3::from_array(recipe.bark.upper_color);
     let upper_t = recipe.bark.upper_transition_t;
+    let trunk_r0 = graph.branches.radii(BranchId(0)).first().copied().unwrap_or(0.05).max(0.05);
 
     let mut kept = vec![false; graph.branches.len()];
     let mut out = MeshData::default();
@@ -1171,10 +1169,9 @@ pub fn build_lod_bark_mesh(
                 let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
                 let upper_blend = flaking(recipe.bark.style, world_ang, p_pos.y, h_frac, upper_t).unwrap_or(upper_blend);
                 let mut col = bark_base.lerp(bark_upper, upper_blend);
-                // Match Nanite dark corky basal birch bark + moss + cavity/crown AO so LOD0-3 never pops brighter!
-                if recipe.bark.style == BarkStyle::BirchLenticel && h_frac < 0.24 {
-                    let dark_f = (1.0 - (h_frac / 0.24).min(1.0)).powf(0.52);
-                    col = col.lerp(Vec3::new(0.06, 0.055, 0.05), dark_f * 0.94);
+                // These rings are too far apart for single ridges, so they take the average of ridge and crack.
+                if let Some((share, _)) = corky_base(recipe.bark.style, world_ang, p_pos.y, trunk_r0) {
+                    col = col.lerp(corky_color(0.68), share * 0.96);
                 }
                 if (h_frac < 0.20 || is_root) && recipe.bark.base_moss > 0.01 {
                     let moss_h = (1.0 - (h_frac / 0.20).min(1.0)).powf(1.4);
