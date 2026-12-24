@@ -54,7 +54,7 @@ displacement_freq = 10.0
 base_moss = 0.2                   # moss at the foot [0..1]
 
 [collar]
-flare_decay = 34.0                # how fast the swelling of the foot dies away upwards
+flare_decay = 30.8                # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "spruce_needle_spray" # which vein map and twig builder

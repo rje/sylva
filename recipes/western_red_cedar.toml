@@ -57,7 +57,7 @@ base_moss = 0.2                   # moss at the foot [0..1]
 top = { fixed = 3.6 }             # height of the sculpted base (m)
 flutes = { count = 8, twist = 0.0, depth = 0.14, top = 3.4, fade = 0.8 } # hollows running up the lower trunk
 flare = 0.42
-flare_decay = 31.2                # how fast the swelling of the foot dies away upwards
+flare_decay = 49.0                # how fast the swelling of the foot dies away upwards
 boughs = false
 
 [foliage]

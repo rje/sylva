@@ -13,7 +13,7 @@ season = "summer"
 height = 16.5                     # full height (m)
 crown_radius = 6.6                # horizontal crown radius (m)
 crown_base = 0.38                 # normalized height [0..1] where limbs begin
-trunk_radius = 1.18               # base trunk radius (m)
+trunk_radius = 1.3                # base trunk radius (m)
 root_flare = 0.3                  # basal flare strength [0..1.2]
 flare_lobes = 5
 apical_dominance = 0.4
@@ -25,7 +25,7 @@ branch_angle_var_deg = 15.0
 max_branches = 330                # detail of the crown: about three points of light each
 max_order = 4
 trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
-exposed_roots = 4                 # buttress roots at the foot
+exposed_roots = 0                 # buttress roots at the foot
 
 [wind]
 sway = 0.18
@@ -46,8 +46,8 @@ base_moss = 0.0                   # moss at the foot [0..1]
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 top = { fixed = 4.8 }             # height of the sculpted base (m)
-flutes = { count = 5, twist = 0.05, depth = 0.09, top = 6.0, fade = 0.35 } # hollows running up the lower trunk
-flare_decay = 11.7                # how fast the swelling of the foot dies away upwards
+flutes = { count = 5, twist = 0.05, depth = 0.09, top = 4.6, fade = 0.5 } # hollows running up the lower trunk
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder

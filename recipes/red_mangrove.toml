@@ -46,7 +46,7 @@ base_moss = 0.05                  # moss at the foot [0..1]
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 top = { fixed = 2.6 }             # height of the sculpted base (m)
-flare_decay = 12.4                # how fast the swelling of the foot dies away upwards
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "rhododendron_oblong" # which vein map and twig builder

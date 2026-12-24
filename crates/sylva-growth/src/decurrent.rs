@@ -6,7 +6,7 @@
 use crate::parts::{place, Placed};
 use glam::Vec3;
 use std::collections::HashMap;
-use std::f32::consts::TAU;
+use std::f32::consts::{PI, TAU};
 use sylva_core::{BranchId, BranchRole, LineageId, LineageRng, PlantGraph, SpeciesRecipe, TwigKind};
 
 const MIX: [(TwigKind, f32); 2] = [(TwigKind::Spray, 0.8), (TwigKind::Fruiting, 0.2)];
@@ -36,7 +36,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     graph.youth = 1.0 - share;
     let twig = recipe.foliage.twig_length * share;
 
-    let step = (spread * 0.045).clamp(0.12 * share, 0.45);
+    let step = (spread * 0.045).clamp(0.12 * share, 0.45f32.max(spread * 0.02));
     let light = light_cloud(recipe, &mut rng, height, spread, twig, grown);
     let mut nodes = colonise(recipe, &mut rng, height, spread, step, &light, crown_base(recipe, grown));
 
@@ -73,6 +73,16 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
                 *r *= (1.0 - form.taper * (p.y / height).clamp(0.0, 1.0)) * (1.0 + g.root_flare * 0.45 * (-p.y / (r_base * 2.2)).exp());
             }
         }
+        if on.is_none() && let Some(form) = &form.legs {
+            // The trunk itself is the first leg, up to where the legs meet.
+            let (scale, start) = (grown.min(1.0), leg_start(root));
+            for (p, r) in pts.iter_mut().zip(&mut rads) {
+                let s = p.y / (form.join * scale);
+                let away = 1.0 - smooth((s - 1.0) * 4.0);
+                *p += leg_offset(form, scale, start, p.y) * away;
+                *r = lerp(leg_radius(form, scale, p.y), *r, smooth((s - 0.8) * 2.5));
+            }
+        }
         if let Some(r) = rads.last_mut() {
             *r *= 0.7;
         }
@@ -95,6 +105,10 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         if order == 0 && grown > 0.3 {
             crate::add_exposed_roots(&mut graph, recipe, root, age);
             strands(&mut graph, recipe, root, r_base, age);
+            if let Some(form) = &form.legs {
+                let axis: Vec<Vec3> = path.iter().filter_map(|&i| nodes.get(i)).map(|n| n.at).collect();
+                legs(&mut graph, form, root, &axis, grown.min(1.0), age);
+            }
         }
 
         let last = path.len() - 1;
@@ -111,6 +125,70 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         props(&mut graph, form, root, r_base, height, grown.min(1.0));
     }
     graph
+}
+
+fn smooth(t: f32) -> f32 {
+    let t = t.clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+fn leg_start(root: LineageId) -> f32 {
+    root.rng(0x1E60).range(0.0, TAU)
+}
+
+/// Where the leg that starts at the angle `start` stands at height `y`, from the middle of the ring.
+fn leg_offset(form: &sylva_core::LegForm, scale: f32, start: f32, y: f32) -> Vec3 {
+    let s = (y / (form.join * scale)).clamp(0.0, 1.0);
+    let ring = form.ring[1] + (form.ring[0] - form.ring[1]) * (1.0 - s.powf(form.arch)) + form.belly * (s * PI).sin();
+    let a = start + form.turn.to_radians() * s;
+    Vec3::new(a.cos(), 0.0, a.sin()) * (ring * scale)
+}
+
+/// Legs are stoutest at the ground and thin out as ridges of the trunk.
+fn leg_radius(form: &sylva_core::LegForm, scale: f32, y: f32) -> f32 {
+    let (join, top) = (form.join * scale, form.top.max(form.join * 1.01) * scale);
+    let ridge = ((y - join) / (top - join)).clamp(0.0, 1.0);
+    form.radius * scale * (1.0 + 0.4 * (1.0 - y / join).clamp(0.0, 1.0).powi(3)) * (1.0 - 0.45 * ridge)
+}
+
+/// The legs beside the first one, which is the trunk itself. Each runs from the trunk down into the ground.
+fn legs(graph: &mut PlantGraph, form: &sylva_core::LegForm, root: LineageId, axis: &[Vec3], scale: f32, age: f32) {
+    let start = leg_start(root);
+    let (join, high) = (form.join * scale, axis.last().map_or(0.0, |p| p.y));
+    let top = (form.top * scale).min(high * 0.95);
+    let middle = |y: f32| {
+        let k = axis.iter().position(|p| p.y > y).unwrap_or(axis.len() - 1).max(1);
+        axis[k - 1].lerp(axis[k], ((y - axis[k - 1].y) / (axis[k].y - axis[k - 1].y).max(1e-4)).clamp(0.0, 1.0))
+    };
+    let steps = 28;
+    for i in 0..form.count {
+        let mut r = root.child(i, 0x1E61).rng(1);
+        let at = start + (i as f32 + if i > 0 { r.range(-0.12, 0.12) } else { 0.0 }) / form.count as f32 * TAU;
+        let (wave, stout) = (r.range(0.0, TAU), r.range(0.85, 1.15));
+        for lane in 0..form.lanes {
+            let aside = lane as f32 - (form.lanes - 1) as f32 * 0.5;
+            // The trunk is the middle rib of the first leg; without a middle one, its first.
+            if i == 0 && (aside == 0.0 || form.lanes % 2 == 0 && lane == 0) {
+                continue;
+            }
+            let (mut pts, mut rads) = (Vec::with_capacity(steps), Vec::with_capacity(steps));
+            for k in 0..steps {
+                let y = top - (top + form.radius * scale * 1.5) * (k as f32 / (steps - 1) as f32);
+                let above = y.max(0.0);
+                let out = leg_offset(form, scale, at, above);
+                let away = out.normalize_or(Vec3::X);
+                let thick = leg_radius(form, scale, above) * stout;
+                // At its upper end a ridge sinks into the trunk.
+                let sink = 1.0 - smooth((y - join) / (top - join).max(0.01) * 1.6 - 0.6);
+                let sway = (above / join * 4.0 + wave).sin() * 0.25 * form.radius * scale;
+                let side = Vec3::new(-away.z, 0.0, away.x) * (aside * thick * 1.45 + sway);
+                pts.push(middle(above).with_y(y) + out * sink + side);
+                rads.push(thick);
+            }
+            let t = (top / high.max(0.01)).clamp(0.0, 1.0);
+            graph.branches.push_branch(root.child(i * 8 + lane, 0x1E62), Some(BranchId(0)), t, 1, BranchRole::Bough, age, 0.5, 0.2, &pts, &rads, &vec![Vec3::X; steps]);
+        }
+    }
 }
 
 /// Roots that arch out of the trunk like stilts, and others that hang from the limbs until they reach the ground.
@@ -360,6 +438,16 @@ fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread
             let p = *c + rng.unit_vec3() * (r * rng.next_f32().powf(0.28)) * Vec3::new(1.0, form.billow_flat, 1.0);
             let flat = Vec3::new(p.x, 0.0, p.z).length();
             // Leaves hang low at the rim of the crown, not beside the bole.
+            let p = if form.bowl > 0.0 {
+                // A layer that follows the bowl, with nothing over the middle.
+                let out = (flat / wide).min(1.0);
+                if out < 0.6 * form.bowl {
+                    continue;
+                }
+                p.with_y(low + (top - low) * form.bowl * out * out + (p.y - low) * (1.0 - form.bowl))
+            } else {
+                p
+            };
             if p.y > skirt(form.skirt, crown_base(recipe, grown), height, spread, p) && p.y < top && flat < wide {
                 out.push(p);
             }

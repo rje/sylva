@@ -45,7 +45,7 @@ base_moss = 0.05                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 25.5                # how fast the swelling of the foot dies away upwards
+flare_decay = 9.9                 # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder
@@ -55,7 +55,7 @@ leaves_per_prototype = 62         # leaves per metre of shoot
 leaf_length = 0.05                # leaf or needle length (m)
 leaf_width = 0.028                # leaf or needle width (m)
 twig_length = 0.5                 # length of a twig (m)
-canopy_density = 1.1              # twigs per fork of the outer branches
+canopy_density = 1.6              # twigs per fork of the outer branches
 summer_color = [0.044, 0.085, 0.03] # linear RGB [0..1]
 spring_color = [0.09, 0.15, 0.045]
 autumn_color = [0.044, 0.083, 0.03]

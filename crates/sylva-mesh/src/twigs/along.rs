@@ -307,7 +307,9 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                         left: r * w,
                         right: r * w,
                     };
-                    lamina(m, &[row(0.0, 0.4), row(0.55, 1.0), row(1.0, 0.0)], 0.1, 2, |_, _| color, |_| 1.0);
+                    // Five or more petals are rounded, with a small notch left between them.
+                    let rows: &[Row] = if form.petals > 4 { &[row(0.0, 0.3), row(0.5, 0.9), row(0.8, 0.85), row(1.0, 0.25)] } else { &[row(0.0, 0.4), row(0.55, 1.0), row(1.0, 0.0)] };
+                    lamina(m, rows, 0.1, 2, |_, _| color, |_| 1.0);
                 }
                 bead(m, foot, open, [len * 0.6, len * 0.22], [3, 5], 0.0, form.center.map_or(Vec3::new(0.62, 0.48, 0.10), Vec3::from_array));
             }

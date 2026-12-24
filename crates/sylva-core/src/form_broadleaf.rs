@@ -71,6 +71,40 @@ pub struct CrownForm {
     /// Roots in the air that prop up trunk and limbs.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub props: Option<PropForm>,
+    /// A trunk that stands on several legs with air between them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub legs: Option<LegForm>,
+    /// Hollows the crown from above: 0 = a dome, near 1 = a thin layer of foliage lying in a bowl, highest at the rim and open in the middle.
+    pub bowl: f32,
+}
+
+/// Legs that stand in a ring, lean or wind round the empty middle, and run together into one trunk. Lengths in metres.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct LegForm {
+    pub count: u32,
+    /// Ribs of wood side by side in each leg: 1 = a round leg, 3 = a flat strap.
+    pub lanes: u32,
+    /// Radius of a rib.
+    pub radius: f32,
+    /// Height at which the legs come together.
+    pub join: f32,
+    /// Height up to which they can be followed as ridges on the trunk.
+    pub top: f32,
+    /// Radius of the ring of legs on the ground, and from `join` upwards.
+    pub ring: [f32; 2],
+    /// How far the ring bulges out half way up.
+    pub belly: f32,
+    /// How late a leg turns in towards the trunk: 1 = a straight line, 2 = an arch.
+    pub arch: f32,
+    /// Turn round the middle between ground and `join`, in degrees.
+    pub turn: f32,
+}
+
+impl Default for LegForm {
+    fn default() -> Self {
+        Self { count: 5, lanes: 1, radius: 0.15, join: 3.0, top: 3.5, ring: [0.7, 0.3], belly: 0.0, arch: 1.5, turn: 0.0 }
+    }
 }
 
 /// Roots that leave the wood above the ground and grow down into it. Lengths in metres.
@@ -125,6 +159,8 @@ impl Default for CrownForm {
             strands: 0,
             strand_twist: 1.6,
             props: None,
+            legs: None,
+            bowl: 0.0,
         }
     }
 }

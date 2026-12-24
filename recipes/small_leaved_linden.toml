@@ -45,7 +45,7 @@ base_moss = 0.25                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 63.9                # how fast the swelling of the foot dies away upwards
+flare_decay = 28.5                # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder
@@ -104,10 +104,11 @@ under = [0.13, 0.19, 0.125]       # paler or coloured lower side
 veins = [5.0, 1.1, 0.8]           # pairs of side veins, lean, strength
 
 [[broadleaf.fruit]]
-kind = "catkin"
+kind = "drupe"
 length = 0.06
 width = 0.014
-flat = 0.15
+flat = 0.12
+bend = 0.08
 count = [1, 1]
 stalk = 0.006
 every = 5.0

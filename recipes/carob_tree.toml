@@ -46,7 +46,7 @@ base_moss = 0.05                  # moss at the foot [0..1]
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 flutes = { count = 5, twist = 0.5, depth = 0.08, top = 1.6, fade = 0.8 } # hollows running up the lower trunk
-flare_decay = 20.8                # how fast the swelling of the foot dies away upwards
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder

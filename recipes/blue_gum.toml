@@ -19,7 +19,7 @@ flare_lobes = 6
 apical_dominance = 0.4
 phototropism = 0.5                # upward light-seeking bias [0..1]
 gravitropism = 0.1
-gnarl = 0.34                      # crookedness [0..1]
+gnarl = 0.22                      # crookedness [0..1]
 branch_angle_deg = 50.0
 branch_angle_var_deg = 15.0
 max_branches = 950                # detail of the crown: about three points of light each
@@ -45,7 +45,7 @@ base_moss = 0.02                  # moss at the foot [0..1]
 
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
-flare_decay = 50.0                # how fast the swelling of the foot dies away upwards
+flare_decay = 19.3                # how fast the swelling of the foot dies away upwards
 
 [foliage]
 leaf_shape = "willow_lanceolate"  # which vein map and twig builder
@@ -55,7 +55,7 @@ leaves_per_prototype = 20         # leaves per metre of shoot
 leaf_length = 0.215               # leaf or needle length (m)
 leaf_width = 0.024                # leaf or needle width (m)
 twig_length = 0.95                # length of a twig (m)
-canopy_density = 1.0              # twigs per fork of the outer branches
+canopy_density = 1.25             # twigs per fork of the outer branches
 summer_color = [0.062, 0.118, 0.052] # linear RGB [0..1]
 spring_color = [0.085, 0.15, 0.065]
 autumn_color = [0.062, 0.118, 0.052]
