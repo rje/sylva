@@ -51,15 +51,15 @@ veins = [4.5, 0.9, 1.0]
 
 # The stalk joins the blade inside its edge, so the outline starts behind it.
 [forb.leaf.shield]
-outline = [[-0.10, -0.115, 0.05], [-0.09, -0.30, 0.22], [-0.05, -0.37, 0.52], [0.02, -0.24, 0.84], [0.16, 0.02, 1.0], [0.36, 0.26, 0.93], [0.60, 0.54, 0.64], [0.82, 0.80, 0.30], [1.0, 1.0, 0.0]]
-stalk = 0.88
+outline = [[-0.10, -0.115, 0.04], [-0.09, -0.32, 0.24], [-0.05, -0.42, 0.52], [0.02, -0.30, 0.86], [0.16, 0.0, 1.0], [0.36, 0.26, 0.93], [0.60, 0.54, 0.64], [0.82, 0.80, 0.30], [1.0, 1.0, 0.0]]
+stalk = 0.96
 stalk_radius = 0.0095
 stalk_color = [0.18, 0.21, 0.10]
-stalk_bend = 26.0
-hinge = 92.0
-bend = 16.0
-fold = 10.0
-cup = -20.0
+stalk_bend = 18.0
+hinge = 100.0
+bend = 24.0
+fold = 5.0
+cup = -9.0
 wave = [2.5, 0.09]
 pucker = [5.0, 1.0, 0.05]
 twist = 14.0
@@ -70,7 +70,7 @@ grid = [28, 7]
 [[forb.tuft]]
 leaf = "shield"
 leaves = 8.0
-rise = [66.0, 88.0]
+rise = [68.0, 88.0]
 scale = [0.90, 1.05]
 radius = 0.030
 
@@ -78,5 +78,5 @@ radius = 0.030
 [individuals]
 leaf_length = [0.46, 0.6]
 leaf_width = [0.43, 0.56]
-petiole_length = [0.74, 0.95]
+petiole_length = [0.9, 1]
 leaves_per_shoot = [6, 10]

@@ -34,8 +34,8 @@ roughness = 0.72
 [foliage]
 leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
 deciduous = true
-leaf_length = 0.215
-leaf_width = 0.15
+leaf_length = 0.225
+leaf_width = 0.2
 twig_length = 0.3
 summer_color = [0.07, 0.135, 0.036]
 spring_color = [0.08, 0.155, 0.038]
@@ -76,12 +76,12 @@ lean = [2.0, 4.0]
 bow = 14.0
 crooked = 0.03
 always = true
-leaves = [{ leaf = "ragged", count = 17.0, span = [0.10, 0.985], rise = [18.0, 50.0], scale = [0.95, 1.08, 0.45], on_branches = 6.0 }]
-branches = { count = 4.0, span = [0.10, 0.50], angle = 46.0, lift = 30.0, length = [0.55, 0.40] }
+leaves = [{ leaf = "ragged", count = 22.0, span = [0.10, 0.985], rise = [18.0, 50.0], scale = [0.95, 1.08, 0.45], on_branches = 8.0 }]
+branches = { count = 6.0, span = [0.10, 0.50], angle = 46.0, lift = 30.0, length = [0.55, 0.40] }
 [[forb.stem.head]]
 kind = "panicle"
-count = 5.0
-length = 0.78
+count = 6.0
+length = 0.84
 below = 0.12
 stalk = [0.165, 0.110]
 stalk_radius = 0.0022
@@ -166,7 +166,7 @@ grid = [5, 3]
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]
 height = [0.9, 1.75]
-leaf_length = [0.17, 0.245]
-leaf_width = [0.115, 0.175]
-leaf_count = [14, 21]
+leaf_length = [0.19, 0.248]
+leaf_width = [0.16, 0.225]
+leaf_count = [18, 26]
 trunk_radius = [0.0055, 0.0085]

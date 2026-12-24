@@ -108,7 +108,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     let lee = rng.range(0.0, TAU);
     let stub = (foot * 0.4).min(recipe.growth.trunk_radius * 1.5).max(0.001);
     let earth = look.dry_color * 0.4;
-    add_tube(&mut plant.body, &[Vec3::Y * -0.02, Vec3::Y * -0.008, Vec3::Y * 0.001], &[stub * 0.7, stub, stub * 0.8], earth, earth, 8, 0, true);
+    add_tube(&mut plant.body, &[Vec3::Y * -0.03, Vec3::Y * -0.018, Vec3::Y * -0.006], &[stub * 0.7, stub, stub * 0.8], earth, earth, 8, 0, true);
     for i in 0..form.runners[0].round() as usize {
         runner(&mut plant.body, &look, foot, i, form.runners[1], &mut rng);
     }
@@ -392,6 +392,8 @@ fn blade(m: &mut MeshData, look: &Look, kind: &ForbLeaf, mid: &[Vec3], size: Vec
     let (roll, sway) = (rng.range(-1.0, 1.0) * kind.twist.to_radians() * (1.0 + dry), rng.range(-0.05, 0.05) * long);
     let (fold, cup) = (kind.fold.to_radians() * rng.range(0.8, 1.2) + 0.5 * dry, kind.cup.to_radians());
     let phase = [rng.range(0.0, TAU), rng.range(0.0, TAU)];
+    // 1 on a strand and 0 between two; the outermost runs a little inside the edge.
+    let strand = |a: f32| if kind.strands[0] > 0.0 { (0.5 + 0.5 * (TAU * a * (kind.strands[0] + 0.5)).cos()).powi(3) } else { 0.0 };
     let slack: Vec<f32> = (0..cuts.len()).scan(0.0, |s, i| {
         if cuts[i].keep[0].min(cuts[i].keep[1]) < 0.5 {
             *s = if kind.torn > 0 { rng.range(0.0, 0.35) } else { 0.0 };
@@ -401,7 +403,7 @@ fn blade(m: &mut MeshData, look: &Look, kind: &ForbLeaf, mid: &[Vec3], size: Vec
     let half = 0.5 * wide;
     let pads = |a: f32, z: f32| (PI * (kind.pucker[0] * z - kind.pucker[1] * a * kind.pucker[0] * 0.3)).sin().abs();
     let point = |i: usize, j: usize| {
-        let (p, _) = flat(i, j);
+        let (p, share) = flat(i, j);
         let a = p.x.abs();
         let (at, d) = if p.y < 0.0 { (start * (p.y * long), start) } else { along(mid, p.y.min(1.0)) };
         let turn = Quat::from_axis_angle(d, roll * p.y.max(0.0));
@@ -409,7 +411,7 @@ fn blade(m: &mut MeshData, look: &Look, kind: &ForbLeaf, mid: &[Vec3], size: Vec
         let (out, lift) = if cup.abs() > 0.01 { ((cup * a).sin() / cup, (1.0 - (cup * a).cos()) / cup) } else { (a, 0.0) };
         let ripple = kind.wave[1] * a * a * (TAU * kind.wave[0] * p.y + phase[usize::from(p.x > 0.0)]).sin();
         let pad = kind.pucker[2] * (pads(a, p.y) - 0.5) * (a * 6.0).min(1.0) * (1.0 - a * a * 0.7);
-        let lift = lift + ripple + pad - slack[i] * a * a;
+        let lift = lift + ripple - kind.strands[1] * strand(share) * (1.0 - p.y.max(0.0)) + pad - slack[i] * a * a;
         let (x, y) = (out * fold.cos() - lift * fold.sin(), out * fold.sin() + lift * fold.cos());
         let v = turn * (Vec3::X * (x * p.x.signum()) + up * y) * half;
         let q = at + v + Vec3::X * (sway * p.y * p.y);
@@ -425,6 +427,9 @@ fn blade(m: &mut MeshData, look: &Look, kind: &ForbLeaf, mid: &[Vec3], size: Vec
         let mut c = color * (tone + 0.06 * a);
         if kind.pucker[2] > 0.0 {
             c = c.lerp(rib, 0.22 * (1.0 - pads(p.x.abs(), z)).powi(3));
+        }
+        if kind.strands[1] > 0.0 {
+            c = c.lerp(rib, 0.45 * strand(a) * (1.0 - z));
         }
         if kind.mark[2] > 0.0 {
             let off = (z - (kind.mark[0] - 0.22 * p.x.abs())).abs() / kind.mark[1].max(1e-3);

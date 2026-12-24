@@ -6,6 +6,7 @@ family = "grass"
 solver = "grass"
 variant = "forb"
 default_seed = 7210
+season = "spring"                 # when it flowers
 accent_color = [0.8, 0.8, 0.8]
 
 [growth]
@@ -45,7 +46,7 @@ roughness = 0.55
 # A few bulbs together: strap leaves that flop outward, and bare stalks whose tips bend over with bells on one side.
 [forb]
 seasons = ["bloom", "ripe", "dead", "dead"]
-dry_color = [0.40, 0.31, 0.16]
+dry_color = [0.30, 0.31, 0.16]
 ripe_dry = 0.7
 foot = 0.055
 

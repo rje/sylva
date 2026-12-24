@@ -34,8 +34,8 @@ roughness = 0.6
 [foliage]
 leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
 deciduous = true
-leaf_length = 0.8
-leaf_width = 0.088
+leaf_length = 0.82
+leaf_width = 0.108
 twig_length = 0.3
 summer_color = [0.085, 0.18, 0.038]
 spring_color = [0.1, 0.22, 0.04]
@@ -46,7 +46,7 @@ roughness = 0.55
 # One jointed stem with strap leaves in two rows, husked ears at mid height and a branched tassel on top.
 [forb]
 seasons = ["leafy", "bloom", "ripe", "dead"]
-dry_color = [0.46, 0.34, 0.16]
+dry_color = [0.34, 0.24, 0.105]
 ripe_dry = 0.55
 foot = 0.01
 
@@ -54,9 +54,9 @@ foot = 0.01
 outline = [[0.0, 0.0, 0.70], [0.1, 0.1, 0.92], [0.35, 0.35, 1.0], [0.65, 0.65, 0.80], [0.88, 0.88, 0.36], [1.0, 1.0, 0.0]]
 bend = 112.0
 late = 1.15
-fold = 22.0
-cup = -22.0
-wave = [5.5, 0.30]
+fold = 15.0
+cup = -12.0
+wave = [5.0, 0.22]
 twist = 30.0
 rib_color = [0.50, 0.56, 0.32]
 rib = [0.95, 0.35]
@@ -77,7 +77,7 @@ crooked = 0.004
 joint = 0.12
 always = true
 leaves = [
-    { leaf = "strap", count = 13.0, order = "ranks", span = [0.07, 0.76], rise = [48.0, 66.0], scale = [0.62, 1.08, 0.58], sheath = 0.85 },
+    { leaf = "strap", count = 16.0, order = "ranks", span = [0.07, 0.76], rise = [48.0, 66.0], scale = [0.72, 1.08, 0.66], sheath = 0.85 },
     { leaf = "root", count = 9.0, order = "ring", span = [0.022, 0.022], rise = [-38.0, -38.0], scale = [1.0, 1.0, 1.0] },
 ]
 [[forb.stem.head]]                   # side spikes of the tassel
@@ -104,17 +104,17 @@ fruit = "dry"
 [[forb.stem.head]]
 kind = "raceme"
 count = 2.0
-length = 0.20
+length = 0.26
 below = 1.02
 order = "ranks"
 stalk = [0.030, 0.030]
 stalk_radius = 0.009
 stalk_color = [0.18, 0.28, 0.08]
-angle = [26.0, 22.0]
+angle = [36.0, 32.0]
 open = "ear"
 fruit = "ripe_ear"
 stray = 3.0
-scale = [0.88, 1.0]
+scale = [1.05, 1.22]
 
 [forb.bloom.tassel]
 solid = [{ profile = [[0.0006, -0.0005], [0.0019, 0.003], [0.0016, 0.007], [0.0004, 0.010]], sides = 5, color = [0.40, 0.40, 0.14], top_color = [0.52, 0.44, 0.19] }]
@@ -125,8 +125,8 @@ solid = [{ profile = [[0.0006, -0.0005], [0.0018, 0.003], [0.0015, 0.007], [0.00
 profile = [[0.009, -0.004], [0.020, 0.018], [0.0265, 0.060], [0.0265, 0.105], [0.0200, 0.160], [0.0105, 0.195], [0.0045, 0.212]]
 sides = 22
 ribs = [11.0, 0.035]
-color = [0.20, 0.31, 0.085]
-top_color = [0.30, 0.40, 0.14]
+color = [0.36, 0.46, 0.16]
+top_color = [0.50, 0.56, 0.26]
 [[forb.bloom.ear.petals]]
 count = 5.0
 spiral = true
@@ -138,7 +138,7 @@ height = [0.004, 0.012]
 rise = [82.0, 86.0]
 bend = [-6.0, -8.0]
 cup = 60.0
-color = [0.17, 0.28, 0.075]
+color = [0.34, 0.45, 0.16]
 grid = [9, 5]
 [[forb.bloom.ear.florets]]
 count = 90.0
@@ -150,8 +150,8 @@ droop = 1.1
 length = [0.075, 0.055]
 width = 0.0011
 shape = [0.8, 0.8, 0.5]
-color = [0.46, 0.34, 0.12]
-tip_color = [0.26, 0.11, 0.05]
+color = [0.50, 0.26, 0.09]
+tip_color = [0.24, 0.07, 0.03]
 sides = 3
 
 [[forb.bloom.ripe_ear.solid]]
@@ -189,6 +189,6 @@ sides = 3
 [individuals]
 height = [1.85, 2.8]
 leaf_length = [0.65, 0.95]
-leaf_width = [0.07, 0.108]
-leaf_count = [10, 16.4]
+leaf_width = [0.088, 0.132]
+leaf_count = [12, 19.4]
 trunk_radius = [0.011, 0.016]

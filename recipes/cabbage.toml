@@ -54,12 +54,12 @@ bend = 26.0
 late = 1.6
 fold = 14.0
 cup = 26.0
-wave = [4.0, 0.15]
+wave = [3.5, 0.10]
 pucker = [5.0, 1.1, 0.06]
 twist = 8.0
 rib_color = [0.46, 0.52, 0.38]
 rib = [1.0, 0.45]
-grid = [26, 7]
+grid = [32, 8]
 
 [[forb.tuft]]
 leaf = "outer"

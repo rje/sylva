@@ -45,7 +45,7 @@ roughness = 0.34
 
 # A few thick leaves in two rows, silvery roots, and arching spikes with flowers in two rows that face outward.
 [forb]
-seasons = ["bloom", "leafy", "bloom", "bloom"]
+seasons = ["bloom", "bloom", "leafy", "bloom"]
 foot = 0.012
 veins = [5.0, 1.0, 0.12]
 
@@ -64,7 +64,7 @@ size = [0.75, 0.062]
 rolled = true
 bend = 75.0
 late = 0.6
-color = [0.36, 0.38, 0.31]
+color = [0.27, 0.27, 0.23]
 
 [[forb.tuft]]
 leaf = "paddle"

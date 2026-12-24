@@ -6,6 +6,7 @@ family = "herbaceous"
 solver = "herbaceous"
 variant = "forb"
 default_seed = 7212
+season = "spring"                 # when it flowers
 accent_color = [0.8, 0.8, 0.8]
 
 [growth]

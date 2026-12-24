@@ -46,7 +46,7 @@ roughness = 0.55
 # A patch of a bed: straight canes of much the same height, leafy all the way up, most with a plume.
 [forb]
 seasons = ["leafy", "bloom", "ripe", "dead"]
-dry_color = [0.42, 0.32, 0.16]
+dry_color = [0.33, 0.235, 0.105]
 ripe_dry = 0.35
 foot = 0.45
 lee = 0.75
@@ -85,7 +85,7 @@ stalk_radius = 0.0005
 stalk_color = [0.20, 0.13, 0.08]
 angle = [42.0, 22.0]
 droop = 55.0
-grains = 300.0
+grains = 230.0
 open = "spikelet"
 fruit = "silk"
 stray = 14.0

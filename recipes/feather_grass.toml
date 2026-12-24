@@ -45,7 +45,7 @@ roughness = 0.55
 # A tuft of wire-thin leaves; each stem trails a few long awns with soft white hairs along them.
 [forb]
 seasons = ["leafy", "bloom", "ripe", "dead"]
-dry_color = [0.46, 0.36, 0.19]
+dry_color = [0.36, 0.265, 0.13]
 ripe_dry = 0.8
 foot = 0.045
 lee = 0.85
@@ -96,12 +96,12 @@ stalk_radius = 0.00035
 stalk_color = [0.36, 0.27, 0.15]
 angle = [22.0, 14.0]
 droop = 92.0
-grains = 520.0
+grains = 560.0
 open = "hairs"
 stray = 10.0
 
 [forb.bloom.hairs]
-petals = [{ at = [0.0, 90.0, 180.0, 270.0], size = [0.0066, 0.0011], shape = [[0.0, 1.0], [1.0, 0.0]], radius = [0.0, 0.0], rise = [40.0, 40.0], bend = [10.0, 10.0], cup = 0.0, color = [0.80, 0.78, 0.70], grid = [2, 3] }]
+petals = [{ at = [0.0, 90.0, 180.0, 270.0], size = [0.0068, 0.0008], shape = [[0.0, 1.0], [1.0, 0.0]], radius = [0.0, 0.0], rise = [30.0, 30.0], bend = [10.0, 10.0], cup = 0.0, color = [0.80, 0.78, 0.70], grid = [2, 3] }]
 
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]

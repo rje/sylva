@@ -6,6 +6,7 @@ family = "grass"
 solver = "grass"
 variant = "forb"
 default_seed = 7211
+season = "spring"                 # when it flowers
 accent_color = [0.8, 0.8, 0.8]
 
 [growth]
@@ -37,7 +38,7 @@ leaf_length = 0.175
 leaf_width = 0.05
 twig_length = 0.3
 summer_color = [0.26, 0.27, 0.07]
-spring_color = [0.075, 0.175, 0.03]
+spring_color = [0.058, 0.135, 0.026]
 autumn_color = [0.34, 0.28, 0.12]
 sss_color = [0.42, 0.68, 0.14]
 roughness = 0.55
@@ -45,7 +46,7 @@ roughness = 0.55
 # Broad pointed leaves on thin stalks, and bare stalks that each hold a half-round head of white stars above them.
 [forb]
 seasons = ["bloom", "ripe", "dead", "dead"]
-dry_color = [0.42, 0.34, 0.16]
+dry_color = [0.32, 0.34, 0.16]
 ripe_dry = 0.5
 foot = 0.075
 
@@ -61,10 +62,11 @@ late = 1.1
 fold = 14.0
 cup = -16.0
 wave = [2.5, 0.08]
+strands = [3.0, 0.03]
 twist = 45.0
 rib_color = [0.20, 0.32, 0.09]
 rib = [0.6, 0.25]
-grid = [15, 3]
+grid = [15, 7]
 
 [[forb.tuft]]
 leaf = "blade"

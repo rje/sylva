@@ -79,7 +79,7 @@ leaves = [{ leaf = "blade", count = 2.0, span = [0.2, 0.5], rise = [62.0, 68.0],
 [[forb.stem.head]]
 kind = "umbel"
 count = 4.0
-stalk = [0.010, 0.042]
+stalk = [0.008, 0.034]
 stalk_radius = 0.0004
 angle = [75.0, 25.0]
 droop = 105.0
@@ -91,18 +91,23 @@ stray = 10.0
 profile = [[0.0012, -0.001], [0.0028, 0.003], [0.0026, 0.007], [0.0008, 0.010]]
 sides = 6
 color = [0.16, 0.09, 0.05]
+[[forb.bloom.cotton.solid]]            # the wool itself, a drop-shaped tuft
+profile = [[0.0022, 0.003], [0.0085, 0.008], [0.0130, 0.015], [0.0142, 0.022], [0.0108, 0.029], [0.0040, 0.033]]
+sides = 14
+rough = 0.10
+color = [0.93, 0.93, 0.90]
 [[forb.bloom.cotton.florets]]
-count = 330.0
+count = 240.0
 core = [0.0026, 0.005]
 height = 0.004
 from = 0.0
-to = 105.0
-fan = 0.62
-droop = 0.55
-length = [0.027, 0.021]
+to = 128.0
+fan = 0.80
+droop = 0.42
+length = [0.020, 0.0135]
 width = 0.00075
 shape = [0.8, 0.9, 0.5]
-color = [0.84, 0.83, 0.77]
+color = [0.95, 0.95, 0.92]
 sides = 3
 
 [[forb.bloom.flower.solid]]

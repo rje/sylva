@@ -87,7 +87,7 @@ stalk_radius = 0.0005
 stalk_color = [0.20, 0.25, 0.08]
 angle = [68.0, 50.0]
 droop = 95.0
-grains = 1000.0
+grains = 650.0
 open = "speck"
 stray = 40.0
 

@@ -45,7 +45,7 @@ roughness = 0.55
 # Stiff tufts of rolled, wiry leaves, green and straw mixed, with pale tail-like heads just above them.
 [forb]
 seasons = ["leafy", "bloom", "ripe", "leafy"]
-dry_color = [0.47, 0.36, 0.18]
+dry_color = [0.36, 0.265, 0.125]
 ripe_dry = 0.45
 foot = 0.10
 lee = 0.55

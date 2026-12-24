@@ -6,6 +6,7 @@ family = "herbaceous"
 solver = "herbaceous"
 variant = "forb"
 default_seed = 7215
+season = "spring"                 # when it flowers
 accent_color = [0.8, 0.8, 0.8]
 
 [growth]
@@ -37,7 +38,7 @@ leaf_length = 0.125
 leaf_width = 0.043
 twig_length = 0.3
 summer_color = [0.085, 0.165, 0.035]
-spring_color = [0.09, 0.185, 0.035]
+spring_color = [0.068, 0.14, 0.028]
 autumn_color = [0.1, 0.165, 0.04]
 sss_color = [0.42, 0.6, 0.16]
 roughness = 0.66

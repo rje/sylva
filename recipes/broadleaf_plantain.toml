@@ -36,7 +36,7 @@ deciduous = true
 leaf_length = 0.105
 leaf_width = 0.068
 twig_length = 0.3
-summer_color = [0.085, 0.165, 0.038]
+summer_color = [0.066, 0.132, 0.03]
 spring_color = [0.1, 0.2, 0.04]
 autumn_color = [0.16, 0.19, 0.05]
 sss_color = [0.42, 0.6, 0.16]
@@ -59,10 +59,11 @@ stalk_bend = 14.0
 bend = 34.0
 fold = 8.0
 cup = 16.0
-wave = [2.5, 0.10]
+wave = [2.5, 0.08]
+strands = [3.0, 0.045]
 rib_color = [0.22, 0.32, 0.12]
 rib = [0.6, 0.2]
-grid = [16, 4]
+grid = [16, 10]
 
 [[forb.tuft]]
 leaf = "oval"
@@ -81,7 +82,7 @@ crooked = 0.02
 variants = 6
 [[forb.stem.head]]
 kind = "raceme"
-count = 340.0
+count = 420.0
 length = 0.135
 stalk = [0.0, 0.0]
 angle = [58.0, 40.0]
@@ -93,9 +94,9 @@ scale = [1.0, 0.70]
 stray = 8.0
 
 [forb.bloom.flower]
-solid = [{ profile = [[0.0009, -0.0008], [0.0012, 0.0010], [0.0004, 0.0024]], sides = 5, color = [0.17, 0.21, 0.075], top_color = [0.36, 0.24, 0.26] }]
+solid = [{ profile = [[0.0007, -0.0008], [0.0010, 0.0009], [0.0003, 0.0022]], sides = 5, color = [0.17, 0.21, 0.075], top_color = [0.27, 0.20, 0.17] }]
 [forb.bloom.bud]
-solid = [{ profile = [[0.0009, -0.0008], [0.0012, 0.0010], [0.0003, 0.0021]], sides = 5, color = [0.14, 0.22, 0.06], top_color = [0.19, 0.27, 0.08] }]
+solid = [{ profile = [[0.0007, -0.0008], [0.0010, 0.0009], [0.0003, 0.0019]], sides = 5, color = [0.14, 0.22, 0.06], top_color = [0.19, 0.27, 0.08] }]
 [forb.bloom.capsule]
 solid = [{ profile = [[0.0008, -0.0008], [0.0014, 0.0012], [0.0010, 0.0026], [0.0002, 0.0033]], sides = 5, color = [0.19, 0.12, 0.055], top_color = [0.25, 0.15, 0.07] }]
 

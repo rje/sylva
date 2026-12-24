@@ -40,6 +40,8 @@ pub struct ForbLeaf {
     pub wave: [f32; 2],
     /// Pads between the side veins: pairs of veins, how far they lean forward, and height as a share of the half width.
     pub pucker: [f32; 3],
+    /// Strong veins that run from foot to tip: how many on each half, and their depth as a share of the half width.
+    pub strands: [f32; 2],
     /// Turn about the midrib by the tip, to either side.
     pub twist: f32,
     /// Tears from the edge to near the midrib.
@@ -75,6 +77,7 @@ impl Default for ForbLeaf {
             cup: 0.0,
             wave: [0.0, 0.0],
             pucker: [0.0, 0.5, 0.0],
+            strands: [0.0, 0.0],
             twist: 10.0,
             torn: 0,
             rolled: false,
