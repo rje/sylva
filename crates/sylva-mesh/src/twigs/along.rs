@@ -214,6 +214,8 @@ fn leaves(t: &mut Twig, form: &TwigForm, pts: &[Vec3], down: Vec3, wood: Vec3) {
                 None => blade(leaf, &mut t.rng, [f.leaf_length * size, f.leaf_width * size], [Some(tint), under], t.draft),
             };
             let long = recipe.own("petiole_length", leaf.petiole) * size;
+            // `add_petiole` leaves out the shortest stalks. Such a leaf sits on the shoot itself.
+            let long = if long < 0.002 { 0.0 } else { long };
             transform_mesh(&mut b, Mat4::from_rotation_translation(facing(along, face), at + stalk * long));
             t.out.foliage.append(&b);
             if !t.draft {
@@ -267,6 +269,8 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
         }
         let m = &mut t.out.accent;
         let hang = (down + ring * 0.25).normalize_or(down);
+        // Fruit the size of an orange needs more sides to look round.
+        let sides = if r > 0.02 && !t.draft { [11, 18] } else { [6, 9] };
         match form.kind {
             FruitKind::Catkin => {
                 // Overlapping scales show as beads in a spiral.
@@ -275,8 +279,6 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
             }
             FruitKind::Drupe if form.flat < 1.0 || form.bend != 0.0 => pod(m, foot - hang * 0.0008, hang, ring, [len, r], form.flat, form.bend, color),
             FruitKind::Drupe => {
-                // Fruit the size of an orange needs more sides to look round.
-                let sides = if r > 0.02 && !t.draft { [11, 18] } else { [6, 9] };
                 bead(m, foot - hang * 0.0008, hang, [len, r], sides, 0.0, color);
             }
             FruitKind::Key => {
@@ -320,19 +322,36 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
         }
         let (n, long) = form.spines;
         if n > 0 && form.kind != FruitKind::Blossom {
-            spines(m, foot + hang * (len * 0.5), hang, [len * 0.46, r * 0.9], if t.draft { n / 3 } else { n }, long, color * 1.25);
+            spines(m, foot + hang * (len * 0.5), hang, [len * 0.46, r], sides, if t.draft { n / 3 } else { n }, long, color * 1.25);
         }
     }
 }
 
-/// Fine spines all over an egg of the half length and radius `[half, r]` round `middle`.
-fn spines(m: &mut MeshData, middle: Vec3, dir: Vec3, [half, r]: [f32; 2], n: u32, long: f32, color: Vec3) {
+/// Girth of a `bead` at `t` of its length, as a share of its radius: that of its flat faces, which lie inside the round shape.
+fn drawn_girth(t: f32, [rings, sides]: [usize; 2]) -> f32 {
+    let ring = |i: i32| if i < 0 || i >= rings as i32 { (i.max(0) as f32 / rings as f32, 0.0) } else { (part(i as usize, rings), bead_girth(part(i as usize, rings))) };
+    let i = (t * rings as f32 - 0.5).floor() as i32;
+    let ((t0, g0), (t1, g1)) = (ring(i), ring(i + 1));
+    (g0 + (g1 - g0) * ((t - t0) / (t1 - t0)).clamp(0.0, 1.0)) * (PI / sides as f32).cos()
+}
+
+/// Where the ring `i` of `rings` lies along a closed body.
+fn part(i: usize, rings: usize) -> f32 {
+    (i as f32 + 0.5) / rings as f32
+}
+
+fn bead_girth(t: f32) -> f32 {
+    (t * PI).sin().powf(0.55)
+}
+
+/// Fine spines all over a `bead` of radius `r` and `sides` = [rings, sides] round `middle`, up to `half` its length from there.
+fn spines(m: &mut MeshData, middle: Vec3, dir: Vec3, [half, r]: [f32; 2], sides: [usize; 2], n: u32, long: f32, color: Vec3) {
     let (x, z) = dir.any_orthonormal_pair();
     for i in 0..n {
         let y = 1.0 - 2.0 * (i as f32 + 0.5) / n as f32;
         let (q, a) = ((1.0 - y * y).sqrt(), i as f32 * 2.399_963);
         let out = x * (a.cos() * q) + z * (a.sin() * q) + dir * y;
-        let foot = middle + dir * (y * half) + (x * a.cos() + z * a.sin()) * (q * r);
+        let foot = middle + dir * (y * half) + (x * a.cos() + z * a.sin()) * (r * drawn_girth(0.5 + 0.46 * y, sides));
         let side = out.any_orthonormal_vector() * (0.0004 + long * 0.035);
         let b = m.positions.len() as u32;
         for (p, shade) in [(foot - side, 0.7), (foot + side, 0.7), (foot + out * long, 1.2)] {
@@ -368,14 +387,39 @@ fn pod(m: &mut MeshData, foot: Vec3, dir: Vec3, side: Vec3, [len, r]: [f32; 2], 
 /// A closed round body from `foot` along `dir`: `[length, radius]`, `[rings, sides]`, and how far its scales stand out.
 fn bead(m: &mut MeshData, foot: Vec3, dir: Vec3, [len, r]: [f32; 2], [rings, sides]: [usize; 2], rough: f32, color: Vec3) {
     let (x, z) = dir.any_orthonormal_pair();
-    let part = |i: usize| (i as f32 + 0.5) / rings as f32;
+    let part = |i: usize| part(i, rings);
     let scale = |i: usize, s: usize| if (i + s).is_multiple_of(2) { 1.0 } else { -1.0 };
     let point = |i: usize, s: usize| {
         let a = s as f32 / sides as f32 * TAU;
-        let girth = r * (part(i) * PI).sin().powf(0.55) * (1.0 + rough * scale(i, s));
+        let girth = r * bead_girth(part(i)) * (1.0 + rough * scale(i, s));
         foot + dir * (part(i) * len) + (x * a.cos() + z * a.sin()) * girth
     };
     let shade = |i: usize, s: usize| color * (1.0 + 1.6 * rough * scale(i, s));
     let uv = |i: usize, s: usize| Vec2::new(s as f32 / sides as f32, part(i));
     shell(m, rings, sides, [foot, foot + dir * len], 2, point, shade, uv, |_| 0.9);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn spines_stand_on_the_fruit_as_drawn() {
+        for sides in [[6, 9], [11, 18]] {
+            let (mut fruit, mut on) = (MeshData::default(), MeshData::default());
+            bead(&mut fruit, Vec3::ZERO, Vec3::Y, [0.05, 0.02], sides, 0.0, Vec3::ONE);
+            spines(&mut on, Vec3::Y * 0.025, Vec3::Y, [0.023, 0.02], sides, 200, 0.004, Vec3::ONE);
+            for s in on.positions.as_chunks::<3>().0 {
+                let foot = (s[0] + s[1]) * 0.5;
+                // How far the nearest face lies outside the foot, measured from the middle of the fruit.
+                let clear = fruit.indices.as_chunks::<3>().0.iter().map(|t| {
+                    let [a, b, c] = t.map(|i| fruit.positions[i as usize]);
+                    let n = (b - a).cross(c - a).normalize_or_zero();
+                    let n = if n.dot(a - Vec3::Y * 0.025) < 0.0 { -n } else { n };
+                    n.dot(a - foot)
+                }).fold(f32::MAX, f32::min);
+                assert!((-0.0002..0.0016).contains(&clear), "{sides:?}: {clear} at {foot}");
+            }
+        }
+    }
 }

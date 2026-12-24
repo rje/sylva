@@ -24,7 +24,11 @@ pub fn compound(leaf: &LeafForm, form: &LeafDivision, rng: &mut LineageRng, long
             let a = s * angle;
             let dir = Vec3::new(a.sin(), 0.0, a.cos());
             let size = (1.0 - form.taper * s.abs().powf(1.5)) * rng.range(0.92, 1.05);
-            put(&mut m, rng, dir * (0.03 * leaflet[0]), dir, Vec3::Y + dir * 0.15, size);
+            let foot = dir * (0.03 * leaflet[0]);
+            if !draft {
+                cord(&mut m, &[Vec3::ZERO, foot * 1.1], 0.024 * leaflet[1], 0.016 * leaflet[1], stalk);
+            }
+            put(&mut m, rng, foot, dir, Vec3::Y + dir * 0.15, size);
         }
         return m;
     }
@@ -133,6 +137,15 @@ fn cord(m: &mut MeshData, pts: &[Vec3], r0: f32, r1: f32, color: Vec3) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn fingers_reach_the_end_of_the_stalk() {
+        let leaf = LeafForm::default();
+        let form = LeafDivision { fingers: true, pairs: [5, 5], ..Default::default() };
+        let m = compound(&leaf, &form, &mut LineageRng::new(3), 0.2, [0.12, 0.04], [Some(Vec3::ONE), None], Vec3::ONE, false);
+        // Each leaflet's own stalk starts at the origin, where the leaf's stalk ends.
+        assert_eq!(m.positions.iter().filter(|p| p.length() < 0.0011).count(), 5 * 3);
+    }
 
     #[test]
     fn compound_leaves_have_their_size() {
