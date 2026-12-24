@@ -18,27 +18,28 @@ For any plant my games need, from pasture grass to a hero oak, I reach for Sylva
 
 Quality comes before count. Forty superb species beat two hundred mediocre ones, and a species that misses the bar does not count.
 
-## 2. Where things stand (22 December 2026)
+## 2. Where things stand (24 December 2026)
 
 Confirm these before relying on them. If one is wrong, correct it here.
 
 **Works**
-- 34 recipes in 11 families, 8 of them real trees. Same input gives identical output on repeated runs.
-- LOD0–3 plus an 8×8 hemi-octahedral impostor for every species. `sylva verify --gates 6` judges each view separately.
-- All 34 exports pass `usdchecker`. 21 tests pass.
+- 34 recipes in 11 families, 10 of them trees without counting palms; more are being written. Same input gives identical files (gate 3, last on 639c915).
+- LOD0–3 for every species, and a hemi-octahedral impostor for those of 2.5 m and more.
+- USD, glTF, collision capsules, compressed textures (`--ktx2`) and wind data are exported, described by `docs/05-delivery-contract.md` at `schema_version` 2.2.
+- Full plants of the six exemplars match Sylva's pictures in Blender; four of them have the right outline in Unreal.
+- No code names a species; a test looks for it.
+- `sylva new`, `sylva watch`, `sylva mcp`, `sylva speed` and [a guide](guide.md).
 
 **Broken or weak**
-- Five of the six exemplars still fail gate 6 (sword fern passes), and 16 of 34 species fail gate 4. Current numbers are in `quality/LOG.md`.
-- Oak leaves lost veins and rounded lobes when triangle counts were cut. They look angular up close.
-- Saguaro arm joints show tan patches from LOD1 down. Succulents, fungi and ferns look like plastic. Willow, olive and cypress bark is streaky.
-- The spruce stores 897K triangles, 864K of them trunk and boughs.
-- LOD and impostor baking takes about 9 s for a spruce on a busy machine.
-- Outside `sylva-species`, roughly 60 source lines compare against species names, mostly in `sylva-render/src/lib.rs` and `collar_sdf.rs`, and over 20 more in `families.rs` branch on `variant`. New species therefore need Rust changes.
-- `families.rs` is 4,239 lines of per-plant code. There are 11 leaf shapes and 11 bark styles, all hard-coded. The `weber_penn` solver only runs another solver.
-- glTF, collision capsules and compressed textures (`--ktx2`) are written since manifest 2.1; see `docs/05-delivery-contract.md`.
-- The manifest is at `schema_version` 2.2; `docs/05-delivery-contract.md` describes it.
-- Wind data is exported, but nobody has checked it in motion.
-- Some claims are still fixed text rather than measurements: the gallery's "0% ALPHA-MASKED TRIANGLES" badge and `nanite_alpha_masked_triangles: 0` in the manifest.
+- Gate 6 fails. Spruce, saguaro and impostors are worst. The owner accepted the levels from pictures on 23 December 2026.
+- Gate 4 fails for 20 of 34 species, mostly by a few triangles or loose leaves.
+- Gate 15 fails for grass, oak and spruce; most of the spruce's fault is probably the check's.
+- Gate 20 fails with 17 faults. The owner accepted the close-ups on 23 December 2026.
+- Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.
+- Unity and Bevy importers have never been run. No engine has drawn the impostor or the compressed textures.
+- Log, snag and forest litter are the old versions. Species without a scan look simpler from close by.
+- `weber_penn` still only runs another builder. A new form of plant needs Rust.
+- `nanite_alpha_masked_triangles: 0` in the manifest is fixed text. It is true by construction, but nothing counts.
 - A 4K oak export takes over 100 MB on disk.
 
 **Lessons from the first 37 rounds.** The earlier agent scored its own work with four critic personas and finished at 7.25/10 while impostors were never rendered, LODs were never compared with their source, about 20 species had triangles facing the wrong way, leaf textures were upside down, and two "PASS" badges were hard-coded. The preview shader hid several of these. **Self-awarded scores are not evidence.**

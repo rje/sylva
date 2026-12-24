@@ -1,7 +1,7 @@
 # Performance: two measures, not one
 
-Engines draw plants in two different ways, so Sylva measures them separately. `sylva bench`, the export manifest
-(`cost_nanite`, `cost_traditional`) and the studio all report both.
+Engines draw plants in two different ways, so Sylva measures them separately. `sylva bench` and the export manifest
+(`cost_nanite`, `cost_traditional`) report both; the studio shows what is on screen.
 
 ## Nanite-style engines
 
@@ -28,7 +28,7 @@ So the count with every part drawn in full describes how fine the source is, not
 | Vertices per triangle | memory, and how well clusters simplify |
 | Bones | wind |
 | Masked triangles | must be 0 |
-| GPU time in Unreal | the only real answer; gate 14 |
+| GPU time in Unreal | the only real answer; not measured yet |
 
 ## Traditional engines
 
@@ -48,6 +48,15 @@ How Sylva builds the chain:
    covers what the plant covers.
 
 Each level is matched to the real plant, not to the level above it.
+
+## Time and memory to make a plant
+
+`sylva speed [species ...] --write docs/08-performance.md` measures each species in a process of its own and replaces this table; without names, every built-in species.
+Times are of one run and depend on what else the machine is doing. *Geometry* is growth and meshing. *Levels* are LOD0 to LOD3, stored light and the impostor.
+`sylva bench` times the same steps several times over, without memory.
+
+<!-- sylva speed: begin -->
+<!-- sylva speed: end -->
 
 [nf]: https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage
 [na]: https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-assemblies

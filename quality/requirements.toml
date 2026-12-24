@@ -6,266 +6,266 @@ id = "A1"
 what = "One command runs every gate, prints and saves the scorecard; quick mode; setup of outside inputs"
 proof = "sylva verify, --quick, --setup"
 gates = [1]
-status = "partial: gates 5 and 7-21 have no check yet"
+status = "partial: gates 1 to 7, 9, 13, 15 and 20 have a check; 10 to 12, 14 and 16 to 19 have none in sylva verify"
 
 [[requirement]]
 id = "A2"
 what = "This file lists every bullet with its proof"
 proof = "gate 19"
 gates = [19]
-status = "done"
+status = "partial: the file is kept by hand; gate 19 does not exist as a check"
 
 [[requirement]]
 id = "A3"
 what = "Reference library: 5 photos and 4 sourced trait ranges per species"
 proof = "gate 5 reads it"
 gates = [5]
-status = "exemplars only"
+status = "partial: six exemplars; the planned species have sizes with sources and photo links in quality/species, which no gate reads"
 
 [[requirement]]
 id = "A5"
 what = "Fixed views: five distances, three lights, side, below and above"
 proof = "review picture script"
 gates = [7, 20]
-status = "open"
+status = "done: sylva views draws ten fixed views, lit from the front, the back or overcast"
 
 [[requirement]]
 id = "B1"
 what = "Leaves: outline, veins, thickness, curl, petioles, two sides, translucency, blemishes"
 proof = "close-up review"
 gates = [20]
-status = "open"
+status = "partial: gate 20 fails for the six exemplars, whose pictures the owner accepted for now; other species are drawn by formula and not reviewed"
 
 [[requirement]]
 id = "B2"
 what = "Bark: 10 px/cm at 4K, no tiling over 8 m, no seams or streaks, changes with height and age"
 proof = "texel density check, close-up review"
 gates = [20]
-status = "open"
+status = "partial: as B1; nothing measures texel density or tiling"
 
 [[requirement]]
 id = "B3"
 what = "Small plants: own material per surface, none reads as plastic"
 proof = "close-up review"
 gates = [20]
-status = "open"
+status = "partial: as B1"
 
 [[requirement]]
 id = "B4"
 what = "Joins without gaps or floating parts; bark closed and manifold"
 proof = "geometry check"
 gates = [4, 9]
-status = "check exists, failing"
+status = "check exists, failing: 14 of 34 species without a fault on 3442a72"
 
 [[requirement]]
 id = "C1"
 what = "Proportions inside published ranges over 100 seeds"
 proof = "trait measurement"
 gates = [5]
-status = "open"
+status = "partial: gate 5 passed for the six exemplars; not measured for the others"
 
 [[requirement]]
 id = "C2"
 what = "Age changes structure, seedling to veteran"
 proof = "trait measurement at five ages, review"
 gates = [5, 7]
-status = "open"
+status = "partial: trees change their structure with age, other plants mostly their size; not measured at five ages"
 
 [[requirement]]
 id = "C3"
 what = "Growing conditions, open field to clipped"
 proof = "review of each condition"
 gates = [5]
-status = "open"
+status = "not started"
 
 [[requirement]]
 id = "C4"
 what = "Continuous seasons with timing per species"
 proof = "season sweep check"
 gates = [5, 6]
-status = "open"
+status = "partial: four fixed seasons, no timing per species"
 
 [[requirement]]
 id = "C5"
 what = "weber_penn real or removed"
 proof = "no code path serves only one recipe"
 gates = [12]
-status = "open"
+status = "open: weber_penn still runs another builder; no built-in recipe uses it"
 
 [[requirement]]
 id = "D1"
 what = "No dependence on species names outside recipes, registry and tests"
 proof = "rename check"
 gates = [12]
-status = "open"
+status = "partial: a test keeps species names out of the code; the rename check of gate 12 does not exist"
 
 [[requirement]]
 id = "D2"
 what = "families.rs broken into reusable parts"
 proof = "fresh-agent species"
 gates = [10, 12]
-status = "open"
+status = "partial: most builders are files of their own, families.rs is down from 4,239 to 1,441 lines; no fresh agent has tried"
 
 [[requirement]]
 id = "D3"
 what = "Leaves, veins, flowers, fruit and bark described by data; image masks and scanned textures"
 proof = "fresh-agent species"
 gates = [10]
-status = "open"
+status = "partial: recipes choose from built-in shapes, styles and seven scanned surfaces; no image masks or scans of one's own"
 
 [[requirement]]
 id = "D4"
 what = "Recipe JSON Schema, docs, clear errors, versions with migration"
 proof = "schema and migration tests"
 gates = [2, 17]
-status = "open"
+status = "partial: errors name the line and the known fields; no JSON Schema, no recipe version, no migration"
 
 [[requirement]]
 id = "E1"
 what = "150 passing species, 60 trees, every cell of the table"
 proof = "species count"
 gates = [11]
-status = "open"
+status = "open: 34 built-in species on this branch"
 
 [[requirement]]
 id = "E2"
 what = "Level-building parts"
 proof = "pack check"
 gates = [11, 13]
-status = "open"
+status = "not started"
 
 [[requirement]]
 id = "F1"
 what = "Seeds differ but stay recognisable"
 proof = "seed review"
 gates = [5]
-status = "open"
+status = "partial: gate 5 passed for the six exemplars"
 
 [[requirement]]
 id = "F2"
 what = "200 trees from 8 variants show no obvious repeats"
 proof = "forest review"
 gates = [5]
-status = "open"
+status = "not started"
 
 [[requirement]]
 id = "F3"
 what = "Named presets within a species"
 proof = "preset tests"
 gates = [2, 5]
-status = "open"
+status = "not started"
 
 [[requirement]]
 id = "G1"
 what = "Strict lodcheck: per view, 3 seeds, all seasons, 6 suns, five rows"
 proof = "LOD check"
 gates = [6]
-status = "check exists, failing"
+status = "check exists, failing; the owner accepted the levels of spruce and saguaro from pictures for now"
 
 [[requirement]]
 id = "G2"
 what = "Camera moving through every switch"
 proof = "camera-move check"
 gates = [6]
-status = "check exists"
+status = "check exists; passed at a glance on four species, never run in full on this state"
 
 [[requirement]]
 id = "G3"
 what = "Impostors from every angle, including above, with shadows and no ghosting"
 proof = "LOD check, close-up review"
 gates = [6, 20]
-status = "angles and suns checked; shadows open"
+status = "partial: angles and suns checked, failing; shadows open; no engine has drawn one"
 
 [[requirement]]
 id = "G4"
 what = "Overdraw reported per level"
 proof = "layers per covered pixel"
 gates = [6]
-status = "reported"
+status = "reported by gate 6"
 
 [[requirement]]
 id = "G5"
 what = "Grass patches with LODs and a density fade"
 proof = "patch LOD check, review"
 gates = [6]
-status = "open"
+status = "not started"
 
 [[requirement]]
 id = "G6"
 what = "Fewer stored triangles, parts and instances with no visible loss"
 proof = "bench figures, picture comparison"
 gates = [6]
-status = "open"
+status = "partial: fewer stored triangles on the exemplars, logged round by round"
 
 [[requirement]]
 id = "H1"
 what = "Layered wind, all LODs together"
 proof = "wind check"
 gates = [15]
-status = "open"
+status = "check exists, failing for grass, oak and spruce"
 
 [[requirement]]
 id = "H2"
 what = "Shaders for Unreal and Unity, and a data description"
 proof = "engine tests"
 gates = [13, 14, 15]
-status = "open"
+status = "partial: the data is described in section 12 of the contract and moves plants in the preview; no shader for Unreal or Unity here"
 
 [[requirement]]
 id = "H3"
 what = "Clips in calm, breezy and stormy wind"
 proof = "wind check, frame-strip review"
 gates = [15]
-status = "open"
+status = "partial: gate 15 measures at three wind speeds; no clips and no review"
 
 [[requirement]]
 id = "H4"
 what = "Game states and bend data"
 proof = "state tests, review"
 gates = [9, 13]
-status = "open"
+status = "not started"
 
 [[requirement]]
 id = "I1"
 what = "glTF with LODs, instancing, tangents, translucency, wind; Khronos validator"
 proof = "validator run"
 gates = [13]
-status = "open"
+status = "partial: the validator finds no errors in the six exemplars, but does not know the extensions; detail levels too bright in Blender for four of six"
 
 [[requirement]]
 id = "I2"
 what = "KTX2 and PNG, sizes by plant size, shared atlases"
 proof = "export tests"
 gates = [13]
-status = "open"
+status = "partial: --ktx2 writes BC7 and BC5 with all mips, checked by unit tests, by no engine; no shared atlases"
 
 [[requirement]]
 id = "I3"
 what = "Collision for trunks and large branches"
 proof = "engine tests"
 gates = [13]
-status = "open"
+status = "partial: capsules are exported; no engine has used them"
 
 [[requirement]]
 id = "I4"
 what = "Packs, incremental, with scattering hints"
 proof = "pack tests"
 gates = [13, 16]
-status = "open"
+status = "not started"
 
 [[requirement]]
 id = "I5"
 what = "Versioned contract, tested against old readers"
 proof = "contract tests"
 gates = [2, 18]
-status = "open"
+status = "done: schema 2.2, docs/05-delivery-contract.md, tests against the readers in crates/sylva-usd/tests"
 
 [[requirement]]
 id = "I6"
 what = "USD passes usdchecker and imports in Blender"
 proof = "usdchecker, Blender import test"
 gates = [13]
-status = "usdchecker by hand; Blender open"
+status = "partial: usdchecker by hand (sylva build --check); USD never imported in Blender"
 
 [[requirement]]
 id = "J1"

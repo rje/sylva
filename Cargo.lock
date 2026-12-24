@@ -2367,7 +2367,9 @@ dependencies = [
  "clap",
  "glam",
  "image",
+ "libc",
  "rayon",
+ "serde",
  "serde_json",
  "sylva-core",
  "sylva-gltf",
@@ -2475,6 +2477,7 @@ dependencies = [
  "sylva-render",
  "sylva-species",
  "sylva-usd",
+ "toml",
  "wgpu",
  "winit",
 ]
