@@ -160,7 +160,7 @@ pub fn build_specialized(
                 droop: 0.1,
                 seed: seed + pi as u64,
             });
-            pmeshes.push(PrototypeMesh { name: format!("BuxusShoot_{pi:02}"), wood: pw, foliage: pf, accent: MeshData::default() });
+            pmeshes.push(PrototypeMesh { name: format!("BuxusShoot_{pi:02}"), wood: pw, foliage: pf, accent: MeshData::default(), stem: None });
         }
         graph.prototypes = pspecs;
         let h_val = recipe.growth.height * (0.55 + 0.45 * age);
@@ -262,6 +262,7 @@ pub fn build_specialized(
                 wood: MeshData::default(),
                 foliage: MeshData::default(),
                 accent: acc,
+                stem: None,
             });
             graph.organs.push(
                 t_rng.child(1, 0xCA00),
@@ -352,6 +353,7 @@ pub fn build_specialized(
                 wood: MeshData::default(),
                 foliage: pf,
                 accent: MeshData::default(),
+                stem: None,
             });
         }
         // Build an articulated 48–64+ bone wind rig: 8-bone trunk spine + 2-bone chain per frond
@@ -521,6 +523,7 @@ pub fn build_specialized(
             wood: MeshData::default(),
             foliage: fol,
             accent: acc,
+            stem: None,
         }]
     } else {
         Vec::new()
@@ -3708,7 +3711,7 @@ pub fn build_specialized_asset(
     texture_res: u32,
 ) -> GeneratedAsset {
     let t0 = std::time::Instant::now();
-    let (mut graph, skeleton_mesh, prototypes) = build_specialized(recipe, seed, recipe.age, season, draft);
+    let (mut graph, mut skeleton_mesh, mut prototypes) = build_specialized(recipe, seed, recipe.age, season, draft);
     // Preserve specialized articulated rigs (e.g., 48–52 bone palm skeletons!) when already built.
     if graph.skeleton.is_empty() {
         let mut rig = sylva_core::SkeletonRig::default();
@@ -3745,6 +3748,8 @@ pub fn build_specialized_asset(
         }
         graph.skeleton = rig;
     }
+    let wind = crate::carry::table(&graph, &mut prototypes);
+    crate::carry::body(&mut skeleton_mesh, &wind);
     let build_ms = t0.elapsed().as_secs_f32() * 1000.0;
 
     let t_tex = std::time::Instant::now();
@@ -3791,5 +3796,6 @@ pub fn build_specialized_asset(
         },
         debris_mesh: MeshData::default(),
         lods: None,
+        wind,
     }
 }

@@ -10,6 +10,7 @@ use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::collections::HashMap;
 use std::f32::consts::PI;
+use sylva_core::wind::WindTable;
 use sylva_core::{BarkStyle, BranchId, BranchRole, MeshData, PlantGraph, SpeciesRecipe};
 
 pub struct SdfUnionResult {
@@ -207,6 +208,7 @@ fn voxelize_caps(
     y_fade_bot: Option<f32>,
     clamp_ground: bool,
     wraps: &[BranchWrap],
+    wind: &WindTable,
 ) -> Option<MeshData> {
     if caps.is_empty() {
         return None;
@@ -454,6 +456,7 @@ fn voxelize_caps(
         bone_ids2: Vec::with_capacity(vcount),
         bone_weights2: Vec::with_capacity(vcount),
         sky: Vec::new(),
+        wind: Vec::with_capacity(vcount),
         indices,
     };
     m.recompute_normals();
@@ -637,6 +640,7 @@ fn voxelize_caps(
         m.uvs.push(v.uv);
         m.colors.push(v.color);
         m.wind_weights.push(v.wind);
+        m.wind.push(wind.body(BranchId(v.owner), smooth[vi]));
         m.bone_ids.push(v.bones.0);
         m.bone_ids2.push(v.bones.1);
         m.bone_weights2.push(v.bones.2);
@@ -668,6 +672,7 @@ fn voxelize_caps(
                 m.uvs.push(uv[k] + Vec2::X * if far { wrap.around } else { 0.0 });
                 m.colors.push(m.colors[from]);
                 m.wind_weights.push(m.wind_weights[from]);
+                m.wind.push(m.wind[from]);
                 m.mat_ids.push(0);
                 m.bone_ids.push(m.bone_ids[from]);
                 m.bone_ids2.push(m.bone_ids2[from]);
@@ -682,7 +687,7 @@ fn voxelize_caps(
 
 /// Build a smooth watertight SDF Surface Nets union of the lower trunk, all
 /// exposed roots, and primary `order == 1` bough collars attaching below `trunk_cut_y`.
-pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: &[BranchWrap]) -> Option<SdfUnionResult> {
+pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: &[BranchWrap], wind: &WindTable) -> Option<SdfUnionResult> {
     if graph.branches.len() < 2 {
         return None;
     }
@@ -1167,6 +1172,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         None,
         true,
         wraps,
+        wind,
     )?;
 
     // Optional compact secondary local fork SDF for `silver_birch` and `scots_pine`
@@ -1341,7 +1347,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                             }
                         }
                     }
-                    if let Some(fmesh) = voxelize_caps(&fcaps, graph, recipe, trunk_r0, total_h, f_dx, Some(fy1), Some(fy0), false, wraps) {
+                    if let Some(fmesh) = voxelize_caps(&fcaps, graph, recipe, trunk_r0, total_h, f_dx, Some(fy1), Some(fy0), false, wraps, wind) {
                         m.append(&fmesh);
                         for (bi, acc_s) in f_stubs {
                             unioned_bough_stubs.insert(bi, acc_s);

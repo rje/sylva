@@ -9,6 +9,7 @@ use crate::cards::{cluster, eigen_sym, instance_tint, outer};
 use glam::{Mat3, Mat4, Vec3};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
+use sylva_core::wind::Address;
 use sylva_core::{BranchId, GeneratedAsset, MeshData};
 
 /// Typical groups baked per level.
@@ -36,6 +37,8 @@ pub struct Placed {
     pub tint: Vec3,
     /// The organ whose bones the group follows.
     pub lead: usize,
+    /// What carries it in the wind.
+    pub held: Address,
 }
 
 #[derive(Default)]
@@ -282,6 +285,17 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
     plan
 }
 
+/// A card moves as one, with the middle of its twigs on the limb that carries most of them.
+fn held(asset: &GeneratedAsset, organs: &[usize]) -> Address {
+    let mut rows: BTreeMap<u32, (f32, f32, f32)> = BTreeMap::new();
+    for p in organs.iter().map(|&i| asset.wind.organ(i)) {
+        let r = rows.entry(p.row).or_default();
+        *r = (r.0 + 1.0, r.1 + p.g, r.2 + p.foot + 0.5 * p.gain);
+    }
+    let most = rows.iter().max_by(|a, b| a.1.0.total_cmp(&b.1.0));
+    most.map_or(Address::STILL, |(row, (n, g, twig))| Address::new(*row, g / n, twig / n))
+}
+
 /// Bakes a few typical groups for a level and draws every group with the most similar one.
 fn place(asset: &GeneratedAsset, groups: Vec<Group>, level: usize, cards: usize, sparse: bool, plan: &mut Plan) {
     let org = &asset.graph.organs;
@@ -318,6 +332,7 @@ fn place(asset: &GeneratedAsset, groups: Vec<Group>, level: usize, cards: usize,
                     xf: Mat4::from_translation(g.center) * Mat4::from_mat3(g.frame) * Mat4::from_scale(stretch),
                     tint: g.organs.iter().map(|&i| instance_tint(org.seasonal_tint[i])).sum::<Vec3>() / g.organs.len() as f32,
                     lead: g.organs[0],
+                    held: held(asset, &g.organs),
                 }
             })
             .collect();

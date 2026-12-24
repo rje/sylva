@@ -2489,6 +2489,7 @@ fn build_lab_gpu_asset(renderer: &SylvaRenderer, asset: &GeneratedAsset, idx: us
         timings: asset.timings.clone(),
         debris_mesh: sylva_core::MeshData::default(),
         lods: None,
+        wind: Default::default(),
     };
     let mut cam = Camera {
         eye: Vec3::new(0.85, 0.82, 0.92),
@@ -2524,6 +2525,7 @@ fn build_lab_gpu_asset(renderer: &SylvaRenderer, asset: &GeneratedAsset, idx: us
             wood: sylva_core::MeshData::default(),
             foliage: p.foliage,
             accent: p.accent,
+            stem: p.stem,
         }];
         lab.graph.organs = sylva_core::OrganInstanceTable::default();
         lab.graph.organs.push(

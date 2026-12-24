@@ -12,6 +12,8 @@ use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuf
 use crate::boughs::Plan;
 use glam::{Mat3, Mat4, Vec2, Vec3};
 use rayon::prelude::*;
+use crate::carry::Way;
+use sylva_core::wind::Address;
 use sylva_core::{GeneratedAsset, ImageBuf, LodLevel, MeshData, PrototypeMesh, SpeciesRecipe};
 
 /// Alpha-test threshold the cards are authored for.
@@ -820,7 +822,7 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
                     }
                     let mut m = MeshData::default();
                     for q in set {
-                        push_quad(&mut m, q, Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), (0.0, 0.0));
+                        push_quad(&mut m, q, FLAT, Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), |_| Address::STILL);
                     }
                     truth[pi] / measure(pi, &|gb| gb.draw(&m, None, Mat4::IDENTITY, Vec3::ONE, &mat))
                 })
@@ -904,7 +906,7 @@ fn match_brightness(asset: &GeneratedAsset, subjects: &[Subject], src: &SourceTe
                 }
                 let mut m = MeshData::default();
                 for q in set {
-                    push_quad(&mut m, q, Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), (0.0, 0.0));
+                    push_quad(&mut m, q, FLAT, Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), |_| Address::STILL);
                 }
                 let got = lit_brightness(c, r, 160, &|gb| gb.draw(&m, None, Mat4::IDENTITY, Vec3::ONE, &card));
                 // Whole-twig cards also lose the shadows between clusters: measured at about 5 %.
@@ -991,29 +993,45 @@ fn plain(albedo: Option<&MipTex>, alpha_cut: f32) -> BakeMaterial<'_> {
     }
 }
 
-/// Append one card as two triangles.
-fn push_quad(m: &mut MeshData, q: &CardQuad, xf: Mat4, scale: f32, color: Vec3, bone: (u16, u16, f32), wind: (f32, f32)) {
+/// Into how many strips a card is cut so that it can bend, and whether they follow each other along its `ax`.
+type Strips = (usize, bool);
+const FLAT: Strips = (1, false);
+
+/// A twig's card turns as one. On a stem it bends: each strip spans at most `span` of the way from foot to tip.
+fn strips(way: &Way, q: &CardQuad, scale: f32, span: f32) -> Strips {
+    let run = |a: Vec3| (way.at(q.center + a * scale).g - way.at(q.center - a * scale).g).abs();
+    let (x, y) = (run(q.ax), run(q.ay));
+    (((x.max(y) / span).ceil() as usize).max(1), x > y)
+}
+
+/// Append one card, two triangles to a strip.
+#[allow(clippy::too_many_arguments)]
+fn push_quad(m: &mut MeshData, q: &CardQuad, (cuts, sideways): Strips, xf: Mat4, scale: f32, color: Vec3, bone: (u16, u16, f32), held: impl Fn(Vec3) -> Address) {
     let b = m.positions.len() as u32;
     let (ax, ay) = (q.ax * scale, q.ay * scale);
     let n = (Mat3::from_mat4(xf).inverse().transpose() * q.normal).normalize_or(Vec3::Y);
-    for (sx, sy, uv) in [
-        (-1.0, -1.0, q.uv_min),
-        (1.0, -1.0, Vec2::new(q.uv_max.x, q.uv_min.y)),
-        (1.0, 1.0, q.uv_max),
-        (-1.0, 1.0, Vec2::new(q.uv_min.x, q.uv_max.y)),
-    ] {
-        let p = q.center + ax * sx + ay * sy;
-        m.positions.push(xf.transform_point3(p));
-        m.normals.push(n);
-        m.uvs.push(uv);
-        m.colors.push(color);
-        m.wind_weights.push((wind.0 + wind.1 * p.length()).clamp(0.0, 1.0));
-        m.mat_ids.push(1);
-        m.bone_ids.push(bone.0);
-        m.bone_ids2.push(bone.1);
-        m.bone_weights2.push(bone.2);
+    for line in 0..=cuts {
+        let t = line as f32 / cuts as f32 * 2.0 - 1.0;
+        for s in if line == 0 { [-1.0, 1.0] } else { [1.0, -1.0] } {
+            let (x, y) = if sideways { (t, -s) } else { (s, t) };
+            let p = q.center + ax * x + ay * y;
+            m.positions.push(xf.transform_point3(p));
+            m.normals.push(n);
+            m.uvs.push(q.uv_min + (q.uv_max - q.uv_min) * (Vec2::new(x, y) * 0.5 + 0.5));
+            m.colors.push(color);
+            m.wind_weights.push((0.55 + 0.35 * p.length()).clamp(0.0, 1.0));
+            m.wind.push(held(p));
+            m.mat_ids.push(1);
+            m.bone_ids.push(bone.0);
+            m.bone_ids2.push(bone.1);
+            m.bone_weights2.push(bone.2);
+        }
     }
-    m.indices.extend_from_slice(&[b, b + 1, b + 2, b, b + 2, b + 3]);
+    for k in 0..cuts as u32 {
+        let (l0, r0) = if k == 0 { (b, b + 1) } else { (b + 2 * k + 1, b + 2 * k) };
+        let (l1, r1) = (b + 2 * k + 3, b + 2 * k + 2);
+        m.indices.extend_from_slice(&[l0, r0, r1, l0, r1, l1]);
+    }
 }
 
 /// Triangle budgets for LOD0..LOD3.
@@ -1050,6 +1068,10 @@ pub fn cluster_counts(asset: &GeneratedAsset) -> [usize; 2] {
 /// Part of the crown, from its middle, that LOD0 is matched on.
 const CLOSE: f32 = 0.4;
 
+/// Share of a stem's length that one strip of a card may span, for each level. A curve cut into straight strips is off by the
+/// square of this.
+const SPAN: [f32; 4] = [0.25, 0.34, 0.5, 0.5];
+
 /// Build the LOD0..LOD3 meshes from baked cards plus tapered branch tubes.
 pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, atlas: &CardAtlas, boughs: &Plan) -> Vec<LodLevel> {
     let org = &asset.graph.organs;
@@ -1075,6 +1097,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         (1, [6, 4, 3], 3),
         (1, [5, 3, 3], 4),
     ];
+    let ways: Vec<_> = asset.prototypes.iter().map(Way::of).collect();
     let budgets = lod_budgets(asset);
     let mut levels: Vec<LodLevel> = Vec::with_capacity(4);
     let mut prev_bark = usize::MAX;
@@ -1087,7 +1110,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let share = BARK_SHARE[li];
         let mut mesh = MeshData::default();
         if let (Some(r), true) = (recipe, branched) {
-            let build = |c: &BarkCfg, min_r: f32| crate::bark_mesh::build_lod_bark_mesh(&asset.graph, r, c.0, c.1, min_r, c.2).0;
+            let build = |c: &BarkCfg, min_r: f32| crate::bark_mesh::build_lod_bark_mesh(&asset.graph, r, &asset.wind, c.0, c.1, min_r, c.2).0;
             let fits = |t: usize| t as f32 <= budget as f32 * share && t <= prev_bark;
             for cfg in &BARK[li.min(BARK.len() - 1)..] {
                 mesh = build(cfg, 0.0);
@@ -1115,7 +1138,11 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let avail = budget.saturating_sub(prev_bark) / 2;
         let count = |set: usize, planes: usize| -> usize {
             (0..n_org)
-                .map(|i| atlas.protos.get(org.proto_id[i].0 as usize).map_or(0, |p| p.sets[set].len().min(planes)))
+                .map(|i| {
+                    let pi = org.proto_id[i].0 as usize;
+                    let cards = atlas.protos.get(pi).map_or(&[][..], |p| &p.sets[set]);
+                    cards.iter().take(planes).map(|q| strips(&ways[pi], q, 1.0, SPAN[li]).0).sum::<usize>()
+                })
                 .sum()
         };
         let mut choice = (2usize, 1usize);
@@ -1134,7 +1161,9 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let max_grow = [1.4f32, 1.9, 2.6, 3.4][li];
         let add_cards = |mesh: &mut MeshData, organs: &[usize], set: usize, planes: usize, grow: f32| {
             for &oi in organs {
-                let Some(p) = atlas.protos.get(org.proto_id[oi].0 as usize) else { continue };
+                let pi = org.proto_id[oi].0 as usize;
+                let Some(p) = atlas.protos.get(pi) else { continue };
+                let placed = asset.wind.organ(oi);
                 let xf = org.matrix(oi);
                 let b0 = if org.bone_id[oi].is_valid() { org.bone_id[oi].0 } else { 0 };
                 let parent = asset.graph.skeleton.parents.get(b0 as usize).copied().unwrap_or(-1);
@@ -1145,7 +1174,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                 // With a single plane per twig, alternate which one so no view goes edge-on everywhere.
                 let skip = if planes == 1 && cards.len() > 1 { (org.lineage[oi].0 >> 7) as usize % 2 } else { 0 };
                 for q in cards.iter().skip(skip).take(planes) {
-                    push_quad(mesh, q, xf, grow, color, bone, (0.55, 0.35));
+                    push_quad(mesh, q, strips(&ways[pi], q, grow, SPAN[li]), xf, grow, color, bone, |p| placed.vertex(ways[pi].at(p)));
                 }
             }
         };
@@ -1159,7 +1188,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                     // On a body the third card lies across it. On a crown it depends on how each bough hangs.
                     let level = (Mat3::from_mat4(g.xf).inverse().transpose() * q.normal).normalize_or(Vec3::Y).y.powi(2);
                     let up = if branched { level } else if k == 2 { 1.0 } else { 0.0 };
-                    push_quad(mesh, q, g.xf, grow + (grow_across - grow) * up, reference * g.tint, bone, (0.55, 0.35));
+                    push_quad(mesh, q, FLAT, g.xf, grow + (grow_across - grow) * up, reference * g.tint, bone, |_| g.held);
                 }
             }
         };

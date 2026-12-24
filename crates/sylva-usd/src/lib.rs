@@ -3283,6 +3283,7 @@ mod tests {
                 wood: m.clone(),
                 foliage: m,
                 accent: MeshData::default(),
+                stem: None,
             }],
             textures: TextureSet {
                 bark_albedo: img.clone(),
@@ -3306,6 +3307,7 @@ mod tests {
             timings: Default::default(),
             debris_mesh: MeshData::default(),
             lods: None,
+            wind: Default::default(),
         }
     }
 

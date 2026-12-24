@@ -6,6 +6,7 @@ use crate::surfaces::{Strip, strips};
 use glam::{Quat, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::TAU;
+use sylva_core::wind::Stem;
 use sylva_core::{LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
 
 const GOLDEN: f32 = 2.399_963;
@@ -90,7 +91,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         .collect();
     let mut fronds = built.into_iter();
     for s in &stages {
-        let parts: Vec<_> = fronds.by_ref().take(kinds).map(|(stem, blade, spores)| plant.part(s.name, stem, blade, spores)).collect();
+        let parts: Vec<_> = fronds.by_ref().take(kinds).map(|(line, stem, blade, spores)| plant.stem(s.name, line, stem, blade, spores)).collect();
         for k in 0..(count * s.share).round() as usize {
             let mut pick = rng.next_f32() * heads.iter().map(|h| h.share).sum::<f32>();
             let h = heads.iter().position(|h| { pick -= h.share; pick <= 0.0 }).unwrap_or(0);
@@ -111,7 +112,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     if spring {
         let mut r = plant.lineage.child(7, 0xF1DD).rng(1);
         let part = crozier(length, leaf, brown, &mut r);
-        let part = plant.part("Crozier", part.0, part.1, MeshData::default());
+        let part = plant.stem("Crozier", part.0, part.1, part.2, MeshData::default());
         for k in 0..9 {
             let az = k as f32 * GOLDEN;
             let at = Vec3::new(az.sin(), 0.0, az.cos()) * (crown * rng.range(0.1, 0.4)) + Vec3::Y * 0.02;
@@ -127,8 +128,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     plant.finish(crown)
 }
 
-/// A frond lying in the YZ plane, stalk at the origin. Returns stalk, blade and spore cases.
-fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
+/// A frond lying in the YZ plane, stalk at the origin. Returns its line, stalk, blade and spore cases.
+fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool, rng: &mut LineageRng) -> (Stem, MeshData, MeshData, MeshData) {
     let (mut stem, mut blade, mut spores) = (MeshData::default(), MeshData::default(), MeshData::default());
     let mut pts = arch(s.rise, s.bend * rng.range(0.72, 1.25), s.late * rng.range(0.85, 1.2), len, 18);
     let sway = rng.range(0.03, 0.24) * len * if rng.chance(0.5) { -1.0 } else { 1.0 };
@@ -251,7 +252,7 @@ fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool,
         }
         t += (0.0062 * size.powf(0.45)).max(0.0022) / len;
     }
-    (stem, blade, spores)
+    (Stem { line: pts, radius: radii, ..Default::default() }, stem, blade, spores)
 }
 
 /// Lays the corners that `lamina` made from `first` on over a scanned leaflet.
@@ -297,7 +298,7 @@ fn smooth_normals_facing(m: &mut MeshData, v0: usize, i0: usize, out: Vec3) {
 }
 
 /// A frond still rolled up, clothed in golden scales.
-fn crozier(len: f32, leaf: Vec3, brown: Vec3, rng: &mut LineageRng) -> (MeshData, MeshData) {
+fn crozier(len: f32, leaf: Vec3, brown: Vec3, rng: &mut LineageRng) -> (Stem, MeshData, MeshData) {
     let (mut stem, mut blade) = (MeshData::default(), MeshData::default());
     let h = len * 0.30;
     let r0 = 0.030;
@@ -324,5 +325,6 @@ fn crozier(len: f32, leaf: Vec3, brown: Vec3, rng: &mut LineageRng) -> (MeshData
         let c = Vec3::new(0.46, 0.27, 0.09) * rng.range(0.7, 1.25);
         lamina(&mut blade, &rows, 0.0, 1, |_, _| c, |_| 0.05);
     }
-    (stem, blade)
+    // The coil goes along with the top of the upright stalk.
+    (Stem { line: pts[..11].to_vec(), radius: radii[..11].to_vec(), ..Default::default() }, stem, blade)
 }

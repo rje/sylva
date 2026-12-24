@@ -2,6 +2,7 @@
 
 use glam::{Quat, Vec2, Vec3};
 use std::f32::consts::TAU;
+use sylva_core::wind::Stem;
 use sylva_core::{BoneId, BranchId, BranchRole, LineageId, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, Season, SpeciesRecipe};
 
 /// One cross-section of a flat blade: `left` and `right` are the distances from the midrib to each margin.
@@ -251,7 +252,14 @@ impl Plant {
             droop: 0.1,
             seed: self.graph.species_seed + u64::from(id.0),
         });
-        self.protos.push(PrototypeMesh { name, wood, foliage, accent });
+        self.protos.push(PrototypeMesh { name, wood, foliage, accent, stem: None });
+        id
+    }
+
+    /// A part that bends along a line in the wind.
+    pub fn stem(&mut self, name: &str, stem: Stem, wood: MeshData, foliage: MeshData, accent: MeshData) -> ProtoId {
+        let id = self.part(name, wood, foliage, accent);
+        self.protos[id.0 as usize].stem = Some(stem);
         id
     }
 

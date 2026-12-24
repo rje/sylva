@@ -125,7 +125,7 @@ pub fn load(name: &str, which: usize, like: &GeneratedAsset) -> Result<Generated
         }
     }
     let blade = MeshData { positions: vec![Vec3::ZERO, Vec3::X * 0.01, Vec3::Y * 0.01], normals: vec![Vec3::Z; 3], uvs: vec![Vec2::ZERO; 3], colors: vec![Vec3::ONE; 3], wind_weights: vec![0.0; 3], mat_ids: vec![1; 3], indices: vec![0, 1, 2], ..Default::default() };
-    out.prototypes = vec![PrototypeMesh { name: "blade".into(), wood: MeshData::default(), foliage: blade, accent: MeshData::default() }];
+    out.prototypes = vec![PrototypeMesh { name: "blade".into(), wood: MeshData::default(), foliage: blade, accent: MeshData::default(), stem: None }];
     out.graph.branches = BranchTable::default();
     set.levels.push(LodLevel { name: name.into(), target_tris: all.triangle_count(), occ_threshold: 0.0, mesh: all });
     out.lods = Some(set);

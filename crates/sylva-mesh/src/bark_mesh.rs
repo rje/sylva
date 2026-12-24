@@ -7,6 +7,7 @@ use crate::noise::bark_cyl_displacement;
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::TAU;
+use sylva_core::wind::WindTable;
 use sylva_core::{BarkStyle, BranchId, BranchRole, MeshData, PlantGraph, SpeciesRecipe};
 
 /// Compute twist-free Rotation-Minimizing Frames along a polyline using the
@@ -246,7 +247,7 @@ fn ease_crossed_rings(m: &mut MeshData, base: usize, stride: usize, rings: usize
     }
 }
 
-pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bool) -> MeshData {
+pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &WindTable, draft: bool) -> MeshData {
     let bcount = graph.branches.len();
     if bcount == 0 {
         return MeshData::default();
@@ -289,7 +290,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
 
     let wraps: Vec<BranchWrap> = (0..bcount).into_par_iter().map(|i| BranchWrap::new(graph, BranchId(i as u32))).collect();
     let sdf_union = if !draft {
-        crate::collar_sdf::build_hero_collar_sdf(graph, recipe, &wraps)
+        crate::collar_sdf::build_hero_collar_sdf(graph, recipe, &wraps, wind)
     } else {
         None
     };
@@ -632,6 +633,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 let wind_w = ((h_frac * 0.55) + (order as f32 * 0.18) + (if is_whip { 0.45 + 0.45 * t } else { 0.0 }))
                     .clamp(0.0, 1.0)
                     * if is_root { 0.0 } else { 1.0 };
+                let held = wind.body(bid, p);
 
                 for si in 0..=sides {
                     let u_coord = si as f32 / sides as f32;
@@ -901,6 +903,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     };
                     m.colors.push(col);
                     m.wind_weights.push(wind_w);
+                    m.wind.push(held);
                     m.mat_ids.push(0);
                     m.bone_ids.push(v_b0);
                     m.bone_ids2.push(v_b1);
@@ -977,6 +980,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 m.uvs.push(Vec2::new(0.5, v_base_uv));
                 m.colors.push(b_col);
                 m.wind_weights.push(m.wind_weights.get(base_v).copied().unwrap_or(0.0));
+m.wind.push(m.wind[base_v]);
                 m.mat_ids.push(0);
                 m.bone_ids.push(b_b0);
                 m.bone_ids2.push(b_b1);
@@ -989,6 +993,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     m.uvs.push(Vec2::new(0.5 + ang.cos() * cap_uv_r, (v_base_uv + ang.sin() * cap_uv_r).max(0.0)));
                     m.colors.push(b_col);
                     m.wind_weights.push(m.wind_weights.get(vi).copied().unwrap_or(0.0));
+m.wind.push(m.wind[vi]);
                     m.mat_ids.push(0);
                     m.bone_ids.push(b_b0);
                     m.bone_ids2.push(b_b1);
@@ -1015,6 +1020,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             m.uvs.push(Vec2::new(0.5, v_tip_uv));
             m.colors.push(tip_col);
             m.wind_weights.push(m.wind_weights[last_ring_start]);
+m.wind.push(m.wind[last_ring_start]);
             m.mat_ids.push(0);
             m.bone_ids.push(tip_b0);
             m.bone_ids2.push(tip_b1);
@@ -1027,6 +1033,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 m.uvs.push(Vec2::new(0.5 + ang.cos() * tip_uv_r, (v_tip_uv + ang.sin() * tip_uv_r).max(0.0)));
                 m.colors.push(tip_col);
                 m.wind_weights.push(m.wind_weights[vi]);
+m.wind.push(m.wind[vi]);
                 m.mat_ids.push(0);
                 m.bone_ids.push(tip_b0);
                 m.bone_ids2.push(tip_b1);
@@ -1065,6 +1072,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
 pub fn build_lod_bark_mesh(
     graph: &PlantGraph,
     recipe: &SpeciesRecipe,
+    wind: &WindTable,
     max_order: u8,
     [trunk_sides, bough_sides, branch_sides]: [usize; 3],
     min_radius: f32,
@@ -1157,6 +1165,7 @@ pub fn build_lod_bark_mesh(
                 (c_idx, c_idx, 1.0)
             };
             let (_, rv, sv) = frames[ri];
+            let held = wind.body(bid, p);
             for si in 0..=sides {
                 let u = si as f32 / sides as f32;
                 let ang = u * TAU;
@@ -1193,6 +1202,7 @@ pub fn build_lod_bark_mesh(
                 out.uvs.push(wrap.ring_uv(placed[ri].2, u, vp));
                 out.colors.push(col);
                 out.wind_weights.push(wind_w);
+out.wind.push(held);
                 out.mat_ids.push(0);
                 out.bone_ids.push(v_b0);
                 out.bone_ids2.push(v_b1);
@@ -1215,6 +1225,7 @@ pub fn build_lod_bark_mesh(
         out.uvs.push(Vec2::new(0.5, 0.0));
         out.colors.push(out.colors[base_v]);
         out.wind_weights.push(out.wind_weights[base_v]);
+out.wind.push(out.wind[base_v]);
         out.mat_ids.push(0);
         out.bone_ids.push(out.bone_ids[base_v]);
         out.bone_ids2.push(out.bone_ids2[base_v]);
@@ -1230,6 +1241,7 @@ pub fn build_lod_bark_mesh(
         out.uvs.push(Vec2::new(0.5, placed.last().unwrap().2.v));
         out.colors.push(out.colors[last_ring] * 0.72);
         out.wind_weights.push(out.wind_weights[last_ring]);
+out.wind.push(out.wind[last_ring]);
         out.mat_ids.push(0);
         out.bone_ids.push(out.bone_ids[last_ring]);
         out.bone_ids2.push(out.bone_ids2[last_ring]);

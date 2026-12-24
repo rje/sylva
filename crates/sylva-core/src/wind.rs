@@ -3,7 +3,7 @@
 //! The motion has a twin in WGSL. [`hash`] to [`move_far`] follow it line for line, so change both or neither.
 
 use crate::{BranchId, BranchRole, BranchTable, PlantGraph, PrototypeMesh, curve_at};
-use glam::{DMat3, DVec3, Vec2, Vec3, Vec4};
+use glam::{DMat3, DVec3, Quat, Vec2, Vec3, Vec4};
 use std::f32::consts::{PI, TAU};
 
 /// Multiplies the compliance that follows from the wood. Taste, one number for all plants.
@@ -59,11 +59,22 @@ pub struct Stem {
     pub radius: Vec<f32>,
     /// How the leaves share out over the points of `line`; empty if evenly.
     pub leaves: Vec<f32>,
+    /// Several blades that fan out from the foot. Bent along one line, those that arch away from it would stretch, so the part
+    /// rocks about its foot instead, a little more at the top: see [`Stem::rocks`].
+    pub fan: bool,
+}
+
+impl Stem {
+    /// The `g` of a point of a fan: how much of the row's turn it takes. The span between foot and top is what may stretch.
+    pub fn rocks(&self, p: Vec3) -> f32 {
+        let tip = self.line[self.line.len() - 1];
+        0.4 + 0.2 * (p.dot(tip) / tip.length_squared()).clamp(0.0, 1.0)
+    }
 }
 
 impl Part {
     pub fn of(mesh: &PrototypeMesh, leaf: f32) -> Self {
-        let mut p = Part { leaf, ..Default::default() };
+        let mut p = Part { leaf, stem: mesh.stem.clone(), ..Default::default() };
         let (mut skin, mut volume, mut sum) = (0.0, 0.0, 0.0);
         for (m, wood) in [(&mesh.wood, true), (&mesh.foliage, false), (&mesh.accent, false)] {
             p.reach = m.positions.iter().fold(p.reach, |r, v| r.max(v.length()));
@@ -127,28 +138,32 @@ pub struct Address {
     pub g: f32,
     /// 0 at the foot of a twig, 1 at its tip. A leaf takes the value at its own foot.
     pub twig: f32,
-    /// The leaf's place in the beat, 0 to 1.
-    pub phase: f32,
+    /// The way the leaf flutters: across its blade, the same for all its vertices, so that a folded leaf stays whole. Upwards, or
+    /// zero for what is no leaf.
+    pub across: Vec3,
     /// Share of the plant's longest leaf stroke, 0 at the leaf's foot. See [`WindTable::stroke_share`].
     pub stroke: f32,
 }
 
 impl Address {
     /// Never moves: the first row has no parent, and nothing moves at a foot.
-    pub const STILL: Self = Self { row: 0, g: 0.0, twig: 0.0, phase: 0.0, stroke: 0.0 };
+    pub const STILL: Self = Self { row: 0, g: 0.0, twig: 0.0, across: Vec3::ZERO, stroke: 0.0 };
 
     pub fn new(row: u32, g: f32, twig: f32) -> Self {
         Self { row, g: snap(g), twig: twig.clamp(0.0, 1.0), ..Self::STILL }
     }
 
-    pub fn with_leaf(self, phase: f32, stroke: f32) -> Self {
-        Self { phase: phase.rem_euclid(1.0), stroke: stroke.clamp(0.0, 1.0), ..self }
+    pub fn with_leaf(self, across: Vec3, stroke: f32) -> Self {
+        Self { across: if across.y < 0.0 { -across } else { across }, stroke: stroke.clamp(0.0, 1.0), ..self }
     }
 
     /// `TEXCOORD_2` (row, g) and `TEXCOORD_3` (twig share, leaf), as normalised 16-bit numbers.
     pub fn pack(&self) -> [[u16; 2]; 2] {
-        let phase = (self.phase * 256.0) as u16 & 255;
-        [[self.row as u16, unorm(self.g)], [unorm(self.twig), (phase << 8) | (self.stroke * 255.0).round() as u16]]
+        let leaf = match (self.stroke * 1023.0).round() as u16 {
+            0 => 0,
+            stroke => across_bits(self.across) << 10 | stroke,
+        };
+        [[self.row as u16, unorm(self.g)], [unorm(self.twig), leaf]]
     }
 
     pub fn unpack([carry, fine]: [[u16; 2]; 2]) -> Self {
@@ -157,8 +172,8 @@ impl Address {
             row: carry[0].into(),
             g: share(carry[1]),
             twig: share(fine[0]),
-            phase: f32::from(fine[1] >> 8) / 256.0,
-            stroke: f32::from(fine[1] & 255) / 255.0,
+            across: across(u32::from(fine[1] >> 10)),
+            stroke: f32::from(fine[1] & 1023) / 1023.0,
         }
     }
 
@@ -166,6 +181,19 @@ impl Address {
     pub fn attributes(&self) -> [Vec2; 2] {
         self.pack().map(|p| Vec2::new(f32::from(p[0]), f32::from(p[1])) / 65535.0)
     }
+}
+
+/// An upward direction in six bits: the upper half of an octahedron, eight steps each way.
+fn across_bits(d: Vec3) -> u16 {
+    let p = Vec2::new(d.x, d.z) / d.abs().element_sum().max(1e-9);
+    let step = |v: f32| ((v * 0.5 + 0.5) * 7.0).round().clamp(0.0, 7.0) as u16;
+    step(p.x + p.y) << 3 | step(p.x - p.y)
+}
+
+pub fn across(bits: u32) -> Vec3 {
+    let q = Vec2::new((bits >> 3 & 7) as f32, (bits & 7) as f32) * (2.0 / 7.0) - 1.0;
+    let p = Vec2::new(q.x + q.y, q.x - q.y) * 0.5;
+    Vec3::new(p.x, 1.0 - p.x.abs() - p.y.abs(), p.y).normalize_or(Vec3::Y)
 }
 
 fn unorm(v: f32) -> u16 {
@@ -191,13 +219,14 @@ pub struct Placed {
     pub foot: f32,
     pub gain: f32,
     pub scale: f32,
+    pub turn: Quat,
 }
 
 impl Placed {
     /// The address of a vertex that has `own` in the prototype. `own.g` is 0 except on parts that bend along a line, and
     /// strokes are lengths, so they grow with the part.
     pub fn vertex(&self, own: Address) -> Address {
-        Address::new(self.row, self.g + own.g, self.foot + self.gain * own.twig).with_leaf(own.phase, own.stroke * self.scale)
+        Address::new(self.row, self.g + own.g, self.foot + self.gain * own.twig).with_leaf(self.turn * own.across, own.stroke * self.scale)
     }
 
     pub fn to_vec4(&self) -> Vec4 {
@@ -541,7 +570,7 @@ impl WindTable {
         for k in 0..o.len() {
             let (scale, r) = (scale(k), part(k).reach * scale(k));
             out.stroke = out.stroke.max(LEAF_STROKE * part(k).leaf * scale.max(1.0));
-            let still = Placed { scale, ..Default::default() };
+            let still = Placed { scale, turn: o.orientation[k], ..Default::default() };
             let l = seats[k].filter(|_| !axis_only).map(|(h, (s, _))| (&out.limbs[h], out.limbs[h].hold(s)));
             if let Some(stem) = &part(k).stem {
                 let m = o.matrix(k);
@@ -571,6 +600,10 @@ impl WindTable {
                 let stiff =
                     || Row { foot: line.pts[0], parent: under, on_parent: g, length: line.total(), frequency: 1.0, ..Default::default() };
                 let mut r = row(&line, 0.0, &load, under, g).unwrap_or_else(stiff);
+                if stem.fan {
+                    // Every point turns about the foot.
+                    (r.q, r.misfit) = ([Vec3::ZERO; 3], 0.0);
+                }
                 if let Some((k, line)) = tune {
                     r.frequency = (r.frequency * k).clamp(line, (2.0 * line).min(HERTZ[1]));
                 }
@@ -589,7 +622,7 @@ impl WindTable {
                         None if g == 0.0 && out.rows[row as usize].parent < 0 => (0.0, 0.0),
                         None => (0.0, r * per_metre(r, o.position[k].distance(out.rows[row as usize].at(g)))),
                     };
-                    Placed { row, g: snap(g), foot, gain, scale }
+                    Placed { row, g: snap(g), foot, gain, ..still }
                 }
                 _ => still,
             });
@@ -615,7 +648,7 @@ impl WindTable {
         if out.rows.iter().all(|r| r.shift(FRESH) * 1080.0 < out.height) {
             return Self {
                 height: out.height,
-                placed: out.placed.iter().map(|p| Placed { scale: p.scale, ..Default::default() }).collect(),
+                placed: out.placed.iter().map(|p| Placed { scale: p.scale, turn: p.turn, ..Default::default() }).collect(),
                 ..Default::default()
             };
         }
@@ -787,9 +820,12 @@ impl<'a> Pose<'a> {
     pub fn at_limit(rows: &'a [Vec4], wind: Wind) -> Self {
         let tip = |r: u32| {
             let at = 3 + 4 * r as usize;
-            let way = if hash(wind.seed, r + 1) < 0.5 { -1.0 } else { 1.0 };
+            let mut way = if hash(wind.seed, r + 1) < 0.5 { -1.0 } else { 1.0 };
+            if rows[at + 2].w < -1.5 {
+                way = 1.0 + (way - 1.0) * own_time(wind.size);
+            }
             let most = if rows[at + 2].w == TRUNK as f32 { TRUNK_LIMIT } else { LIMB_LIMIT };
-            if rows[at].w > 0.0 { axis(rows, at).cross(wind.dir * way).normalize_or_zero() * most } else { Vec3::ZERO }
+            if rows[at].w > 0.0 { axis(rows, at).cross(wind.dir * way).clamp_length_max(1.0).try_normalize().unwrap_or_default() * most * way.abs().min(1.0) } else { Vec3::ZERO }
         };
         Self { rows, wind, tips: (0..rows[0].w as u32).map(tip).collect() }
     }
@@ -823,6 +859,11 @@ pub fn limb_share(size: f32) -> f32 {
     smoothstep(0.06, 0.12, size)
 }
 
+/// Fronds and shoots sway each in their own time, until the plant is so small that one card stands for several of them.
+pub fn own_time(size: f32) -> f32 {
+    smoothstep(0.25, 0.5, size)
+}
+
 /// Direction from a row's foot to its tip.
 fn axis(rows: &[Vec4], at: usize) -> Vec3 {
     let (r1, r2, r3) = (rows[at + 1], rows[at + 2], rows[at + 3]);
@@ -840,10 +881,15 @@ pub fn sway(rows: &[Vec4], row: u32, w: &Wind) -> Vec3 {
     let t = w.time - w.delay;
     let own = hash(w.seed, 0);
     let gust = 0.5 + 0.3 * osc(0.084, t, own) + 0.2 * osc(0.202, t, 2.0 * own + 0.27);
-    let ph = hash(w.seed, row.wrapping_add(1));
-    let along = 0.6 * osc(r1.w, w.time, ph) + 0.4 * osc(1.37 * r1.w, w.time, 2.1 * ph);
-    let across = osc(0.91 * r1.w, w.time, 3.7 * ph);
-    let bob = osc(1.13 * r1.w, w.time, 5.3 * ph);
+    let beat = |rate: f32, ph: f32| {
+        let along = 0.6 * osc(rate, w.time, ph) + 0.4 * osc(1.37 * rate, w.time, 2.1 * ph);
+        Vec3::new(along, osc(0.91 * rate, w.time, 3.7 * ph), osc(1.13 * rate, w.time, 5.3 * ph))
+    };
+    let mut b = beat(r1.w, hash(w.seed, row.wrapping_add(1)));
+    if r2.w < -1.5 {
+        b = beat(rows[4].w, own).lerp(b, own_time(w.size));
+    }
+    let (along, across, bob) = (b.x, b.y, b.z);
     let side = Vec3::new(-w.dir.z, 0.0, w.dir.x);
     let push = w.dir * (0.4 + 0.6 * gust + 0.5 * gust * along) + side * (0.35 * gust * across) + Vec3::new(0.0, 0.35 * gust * bob, 0.0);
     let v = axis.cross(push) * lean;
@@ -868,21 +914,21 @@ pub fn move_point(p: Point, [at, fine]: [Vec2; 2], pose: &Pose) -> Point {
     let mut g = at.y;
     let gale = (w.speed / 9.0).clamp(0.0, 1.0);
 
-    // Leaf: along its own normal, so its outline hardly changes length. Never more than 0.4 px once the plant is small.
+    // Leaf: across its blade, so its outline hardly changes length. Never more than 0.4 px once the plant is small.
     let bits = (fine.y * 65535.0).round_ties_even() as u32;
-    let beat = (bits >> 8) as f32 / 256.0;
+    let id = (row as u32).wrapping_mul(4096).wrapping_add((g * 4095.0) as u32);
+    let beat = hash(id, bits >> 10);
     let cap = 0.4 * head.x / (1080.0 * w.size.max(0.01));
-    let full = (bits & 255) as f32 / 255.0 * head.y * gale;
+    let full = (bits & 1023) as f32 / 1023.0 * head.y * gale;
     let low = full.min(cap);
     let stroke = low + (full - low) * smoothstep(0.5, 0.75, w.size);
-    p.pos += p.nrm * (stroke * osc(3.0 + 3.0 * beat, w.time, beat + hash(w.seed, 77)));
+    p.pos += across(bits >> 10) * (stroke * osc(3.0 + 3.0 * beat, w.time, beat + hash(w.seed, 77)));
 
     // Twig: turns about the point of the limb that carries it.
     let twig = fine.x * head.z * gale * smoothstep(0.25, 0.35, w.size);
     if twig > 0.0 {
         let r = &rows[3 + 4 * row as usize..];
         let c = r[0].truncate() + g * (2.0 * r[1].truncate() + g * (3.0 * r[2].truncate() + g * 4.0 * r[3].truncate()));
-        let id = (row as u32).wrapping_mul(4096).wrapping_add((g * 4095.0) as u32);
         let a = osc(1.6 + 0.8 * hash(id, 1), w.time, hash(id, w.seed));
         let b = osc(1.3 + 0.8 * hash(id, 2), w.time, hash(id, w.seed.wrapping_add(1)));
         let v = twig * 0.4 * Vec3::new(a * w.dir.z, 0.5 * (a + b), b - a * w.dir.x);
@@ -1261,13 +1307,13 @@ mod tests {
     #[test]
     fn wind_packs_and_unpacks() {
         for i in 0..5000u32 {
-            let a = Address::new(i * 13 % 65535, hash(i, 1), hash(i, 2)).with_leaf(hash(i, 3), hash(i, 4));
+            let a = Address::new(i * 13 % 65535, hash(i, 1), hash(i, 2)).with_leaf(Vec3::new(hash(i, 3) - 0.5, hash(i, 5), hash(i, 6) - 0.5).normalize(), hash(i, 4));
             let b = Address::unpack(a.pack());
             assert_eq!((a.row, a.g.to_bits(), b.pack()), (b.row, b.g.to_bits(), a.pack()));
             assert!(
                 (a.twig - b.twig).abs() <= 0.51 / 65535.0
-                    && (a.phase - b.phase).abs() <= 1.0 / 256.0
-                    && (a.stroke - b.stroke).abs() <= 0.51 / 255.0
+                    && (b.stroke == 0.0 || a.across.dot(b.across) > 0.96)
+                    && (a.stroke - b.stroke).abs() <= 0.51 / 1023.0
             );
             // One step of the last bit must not change which twig this is.
             let edge = a.g * 4095.0;
@@ -1421,8 +1467,8 @@ mod tests {
         }
         println!("shoot: stretch {:.2}%, gap {:.3} mm; twigs: stretch {:.2}%, foot {:.4} mm", s * 100.0, j * 1e3, leaf * 100.0, foot * 1e3);
         assert!(s < 0.05 && j < 1e-3 && leaf < 0.05 && foot < 1e-3);
-        // A leaf moves along its normal by its stroke, and by 0.4 px once the plant is small.
-        let a = Address::STILL.with_leaf(0.4, w.stroke_share(0.012));
+        // A leaf moves across its blade by its stroke, and by 0.4 px once the plant is small.
+        let a = Address::STILL.with_leaf(Vec3::Y, w.stroke_share(0.012));
         let most = |size: f32| {
             (0..200)
                 .map(|i| moved(Vec3::ZERO, a, &Pose::new(&block, Wind { time: i as f32 * 0.02, size, ..Default::default() })).length())
