@@ -377,7 +377,24 @@ fn bake_bark_set(
                     let h_val = 0.56 + (mott - 0.5) * 0.08 + (silk - 0.5) * 0.05 - lent_mark * 0.04 + (micro - 0.5) * 0.03;
                     (h_val, mott, lent_mark * 0.06 + (1.0 - mott) * 0.05, silk * 0.65 + mott * 0.35)
                 }
-                BarkStyle::WeatheredGrey | BarkStyle::FibrousFern | BarkStyle::CypressFibrous => {
+                BarkStyle::CypressFibrous => {
+                    // Long thin strips with pointed ends, each split into threads and parted by narrow dark gaps.
+                    let s = u + (grad_fbm2_tile(u, v, 3, 2, 2, seed + 37) - 0.5) * 0.09 + (grad_fbm2_tile(u, v, 8, 5, 3, seed + 41) - 0.5) * 0.035;
+                    // Neighbouring fibres are shifted along each other, or the strips would end in smooth arcs.
+                    let w = v + (grad_fbm2_tile(u, v, 70, 3, 2, seed + 67) - 0.5) * 0.42;
+                    let (a1, a2, ida) = worley2_ext_tile(s, w, 17, 3, seed + 43);
+                    let (b1, b2, idb) = worley2_ext_tile(s + 0.37, w + 0.21, 46, 7, seed + 47);
+                    let thread = grad_ridged2_tile(s, v, 90, 6, 3, seed + 53);
+                    let hair = grad_fbm2_tile(s, v, 210, 14, 2, seed + 59);
+                    let gap = 1.0 - smoothstep(0.03, 0.24, a2 - a1);
+                    let part = 1.0 - smoothstep(0.02, 0.30, b2 - b1);
+                    let frayed = smoothstep(0.35, 0.65, grad_fbm2_tile(s, v, 14, 6, 2, seed + 61));
+                    let h_val = (0.34 + 0.22 * ida + 0.20 * idb + 0.30 * thread + 0.26 * (hair - 0.5))
+                        * (1.0 - 0.62 * gap)
+                        * (1.0 - 0.40 * part * (0.4 + 0.6 * frayed));
+                    (h_val, ida * 0.45 + idb * 0.55, gap * 0.8 + part * 0.45, thread * 0.55 + hair * 0.45)
+                }
+                BarkStyle::WeatheredGrey | BarkStyle::FibrousFern => {
                     // Straight interwoven shredded vertical bark strips (100% periodic in U and V -> ZERO horizontal v=1 seam!)
                     let wave_v = (v * std::f32::consts::TAU).sin() * 0.008;
                     let u_p = u + drift_u * 1.05 + chip_u + wave_v;

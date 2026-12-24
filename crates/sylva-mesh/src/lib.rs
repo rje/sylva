@@ -239,6 +239,12 @@ fn build_tree_asset(
         .prototypes
         .par_iter()
         .map(|spec| match recipe.solver {
+            sylva_core::GrowthSolver::Excurrent if recipe.foliage.leaf_shape == sylva_core::LeafShape::PineNeedleFascicle => {
+                twigs::conifers::tufted(spec, recipe, season, opts.draft)
+            }
+            sylva_core::GrowthSolver::Excurrent if recipe.foliage.leaf_shape == sylva_core::LeafShape::CypressScale => {
+                twigs::conifers::scaled(spec, recipe, season, opts.draft)
+            }
             sylva_core::GrowthSolver::Excurrent => twigs::needled(spec, recipe, season, opts.draft),
             sylva_core::GrowthSolver::Decurrent => match &recipe.broadleaf.twig {
                 Some(form) => twigs::along::leafy(form, spec, recipe, season, opts.draft),

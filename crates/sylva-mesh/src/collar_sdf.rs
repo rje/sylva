@@ -4,7 +4,7 @@
 //! Replaces overlapping cylinder intersections in the hero closeup zone with a
 //! single smooth, watertight, manifold, Taubin-smoothed organic surface.
 
-use crate::noise::bark_cyl_displacement;
+use crate::noise::{bark_cyl_displacement, flaking};
 use crate::wrap::BranchWrap;
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
@@ -565,6 +565,7 @@ fn voxelize_caps(
             + (ang_raw * 13.0 + p.y * 0.7).sin() * 0.03;
         let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
         let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
+        let upper_blend = flaking(recipe.bark.style, ang_raw, p.y, h_frac, upper_t).unwrap_or(upper_blend);
         let mut col = bark_base.lerp(bark_upper, upper_blend);
         if recipe.bark.style == BarkStyle::BirchLenticel {
             if p.y < 1.90 {
