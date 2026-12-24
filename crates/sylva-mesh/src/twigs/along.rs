@@ -274,7 +274,11 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                 bead(m, foot - hang * 0.001, hang, [len, r], [rings, 6], 0.16, color);
             }
             FruitKind::Drupe if form.flat < 1.0 || form.bend != 0.0 => pod(m, foot - hang * 0.0008, hang, ring, [len, r], form.flat, form.bend, color),
-            FruitKind::Drupe => bead(m, foot - hang * 0.0008, hang, [len, r], [6, 9], 0.0, color),
+            FruitKind::Drupe => {
+                // Fruit the size of an orange needs more sides to look round.
+                let sides = if r > 0.02 && !t.draft { [11, 18] } else { [6, 9] };
+                bead(m, foot - hang * 0.0008, hang, [len, r], sides, 0.0, color);
+            }
             FruitKind::Key => {
                 let side = hang.cross(ring).normalize_or(hang.any_orthonormal_vector());
                 for s in [-1.0f32, 1.0] {

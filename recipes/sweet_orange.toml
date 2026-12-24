@@ -99,14 +99,14 @@ kind = "drupe"
 length = 0.073
 width = 0.075
 count = [1, 1]
-stalk = 0.012
-every = 0.3
-chance = 0.5
-everywhere = 0.25
+stalk = 0.02
+every = 0.1
+chance = 0.34
+everywhere = 0.07
 summer = [0.2, 0.3, 0.05]
-autumn = [0.72, 0.235, 0.015]
-winter = [0.8, 0.25, 0.012]
-spring = [0.76, 0.25, 0.015]
+autumn = [0.7, 0.18, 0.012]
+winter = [0.74, 0.17, 0.01]
+spring = [0.7, 0.18, 0.012]
 
 [[broadleaf.fruit]]
 kind = "blossom"
