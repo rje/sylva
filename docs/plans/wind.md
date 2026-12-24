@@ -220,9 +220,10 @@ All levels take their addresses from the same graph, so the same place has the s
 | Share of screen height | What moves | Why |
 |---|---|---|
 | above 0.75 | everything | |
-| 0.75 → 0.5 | leaf stroke is capped at 0.4 px | level 1 may show cards that have no single leaves |
-| 0.35 → 0.25 | twig turn fades to 0 | levels 2 and 3 do not carry `TEXCOORD_3` |
-| 0.12 → 0.06 | limbs and stems fade to 0 | the impostor can only follow the trunk |
+| 0.75 → 0.5 | leaf stroke is capped at 0.4 px, twig turn fades to 0 | from level 1 on a card may stand for several twigs, and `TEXCOORD_3` is not needed |
+| limb 2% → 1% of the screen long | the limb's own motion fades to 0, and it rests on what carries it | a coarse card may then cover it and its neighbours |
+| 0.5 → 0.25 | fronds and shoots fall into step | one card may stand for several |
+| 0.12 → 0.06 | limbs and stems fade to 0; the trunk moves everything at one height alike | the impostor can only follow the trunk |
 | below 0.06 | trunk | impostor |
 
 One pixel at the switch is height / (share × 1080): 28, 56, 116 and 231 mm for a 15 m oak, but 1.9 mm for a 1 m fern at the first switch. The fern's levels must share their addresses exactly.
@@ -230,9 +231,10 @@ One pixel at the switch is height / (share × 1080): 28, 56, 116 and 231 mm for 
 **Grouped cards.** Bough cards follow only the group's first organ today (`boughs.rs`, `lead`). A card over ten twigs of one side branch, at one mean *g*, is off by 50 mm at full bend: 1.13 px at level 2, 0.54 px at
 level 3. A card over two side branches is off by 54 mm, 1.22 px and 0.58 px (measured, 12 m tree). So:
 
-- a card holds organs of one row only, or of rows hanging within the same span on one parent;
-- at level 2 that span is at most 0.35 of the row's length. The error falls with the span, to about 0.6 px (estimate). This costs cards; count them against the triangle budget;
-- the card's address is the mean by leaf area.
+- a card holds organs of one row only, where rows that rest at that size count as part of what carries them (built 23 December 2026, as are the next three points);
+- the span on the row is as long as 0.6 px at the size where the level takes over allows: a limb that turns by ω strays by ω · length · span² / 8;
+- the card's address is the mean of its organs;
+- a card for a whole frond or stem is cut into strips by the same rule, and is arched as the frond is.
 
 **Impostor.** It moves with the trunk row only. At one height, twigs hang at different points of the trunk, so the export stores the mean trunk bend of the foliage at 8 heights. **Measured**: worst error 82 mm or 0.44 px at
 the switch, against 0.68 px if it bends by its height alone. The quad needs 8 strips instead of one. Plants without a trunk stand still there; reviewers must judge whether a meadow
@@ -285,137 +287,9 @@ add 15 to `CHECKED` (`sylva-verify/src/lib.rs:154`) and, at M3, to `due`.
 
 ## 8. Shaders
 
-### WGSL draft
+### WGSL
 
-For MAGE, Bevy and Sylva's own preview. It was translated to GLSL by a script, and `glslangValidator` accepted that: types and calls are right. It has **not** been compiled as WGSL or drawn. The sway, turn and
-carrying formulas are the ones measured in section 4; hash, clock and fades were not run.
-
-```wgsl
-// sylva_wind.wgsl: moves a vertex of a Sylva plant. No state: the same inputs always give the same place,
-// so every pass and the previous frame can ask again.
-struct SylvaWind {
-    dir: vec3f,     // horizontal unit vector, already turned into the plant's own space
-    speed: f32,     // metres per second, averaged over some minutes
-    delay: f32,     // seconds until the gust reaches this plant: dot(world position, world dir) / max(speed, 1)
-    time: f32,      // seconds, wrapped at 1024
-    size: f32,      // the plant's height as a share of the screen's height
-    gain: f32,      // 1 = as computed from the wood
-    seed: u32,      // one per placed plant
-    base: u32,      // first element of this plant's block in sylva_rows
-};
-struct SylvaPoint { pos: vec3f, nrm: vec3f, tan: vec3f };
-
-// Block: [0] = height, longest leaf stroke (m), twig angle (rad), row count
-//        [1],[2] = the impostor's bend at 8 heights
-//        [3 + 4i ..] = row i: (foot, compliance) (q1, frequency) (q2, parent) (q3, g on the parent)
-// parent: -1 trunk, -2 a stem of a plant without a trunk
-@group(3) @binding(0) var<storage, read> sylva_rows: array<vec4f>;
-
-const SYLVA_TAU: f32 = 6.2831853;
-
-fn sylva_hash(a: u32, b: u32) -> f32 {
-    let s: u32 = (a * 1664525u + b) * 747796405u + 2891336453u;
-    let w: u32 = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
-    return f32(((w >> 22u) ^ w) >> 8u) / 16777216.0;
-}
-// A sine whose rate is a whole number of turns per 1024 s, so wrapping the clock does not show.
-fn sylva_osc(rate: f32, t: f32, phase: f32) -> f32 {
-    let turns: f32 = round(rate * 1024.0) / 1024.0 * t;
-    return sin(SYLVA_TAU * (fract(turns) + phase));
-}
-// Rotates v by the rotation vector w. Exact rotation for any w; the angle is right to third order.
-fn sylva_turn(v: vec3f, w: vec3f) -> vec3f {
-    let h: vec3f = 0.5 * w * (1.0 + dot(w, w) / 12.0);
-    let c: vec3f = cross(h, v);
-    return v + 2.0 / (1.0 + dot(h, h)) * (c + cross(h, c));
-}
-fn sylva_limb_share(size: f32) -> f32 { return smoothstep(0.06, 0.12, size); }
-
-// Rotation vector of a row's tip.
-fn sylva_sway(row: u32, w: SylvaWind) -> vec3f {
-    let at: u32 = w.base + 3u + 4u * row;
-    let r0: vec4f = sylva_rows[at];
-    let r1: vec4f = sylva_rows[at + 1u];
-    let r2: vec4f = sylva_rows[at + 2u];
-    let r3: vec4f = sylva_rows[at + 3u];
-    let trunk: bool = r2.w > -1.5 && r2.w < -0.5;
-    let share: f32 = select(sylva_limb_share(w.size), 1.0, trunk);
-    let axis: vec3f = normalize(2.0 * r1.xyz + 3.0 * r2.xyz + 4.0 * r3.xyz + vec3f(0.0, 1e-6, 0.0));
-    let lean: f32 = w.gain * r0.w * w.speed * w.speed / (1.0 + w.speed / 5.0);
-    let t: f32 = w.time - w.delay;
-    let own: f32 = sylva_hash(w.seed, 0u);
-    let gust: f32 = 0.5 + 0.3 * sylva_osc(0.084, t, own) + 0.2 * sylva_osc(0.202, t, 2.0 * own + 0.27);
-    let ph: f32 = sylva_hash(w.seed, row + 1u);
-    let along: f32 = 0.6 * sylva_osc(r1.w, w.time, ph) + 0.4 * sylva_osc(1.37 * r1.w, w.time, 2.1 * ph);
-    let across: f32 = sylva_osc(0.91 * r1.w, w.time, 3.7 * ph);
-    let bob: f32 = sylva_osc(1.13 * r1.w, w.time, 5.3 * ph);
-    let side: vec3f = vec3f(-w.dir.z, 0.0, w.dir.x);
-    let push: vec3f = w.dir * (0.4 + 0.6 * gust + 0.5 * gust * along)
-        + side * (0.35 * gust * across) + vec3f(0.0, 0.35 * gust * bob, 0.0);
-    let v: vec3f = cross(axis, push) * lean;
-    let most: f32 = select(0.30, 0.12, trunk);
-    return v / sqrt(1.0 + dot(v, v) / (most * most)) * share;
-}
-
-fn sylva_carry(p: SylvaPoint, row: u32, g: f32, w: SylvaWind) -> SylvaPoint {
-    let at: u32 = w.base + 3u + 4u * row;
-    let q: vec3f = sylva_rows[at].xyz
-        + g * (sylva_rows[at + 1u].xyz + g * (sylva_rows[at + 2u].xyz + g * sylva_rows[at + 3u].xyz));
-    let turn: vec3f = g * sylva_sway(row, w);
-    return SylvaPoint(q + sylva_turn(p.pos - q, turn), sylva_turn(p.nrm, turn), sylva_turn(p.tan, turn));
-}
-
-// carry = TEXCOORD_2 (row / 65535, g), fine = TEXCOORD_3 (twig, leaf: high byte phase, low byte stroke)
-fn sylva_move(p_in: SylvaPoint, carry: vec2f, fine: vec2f, w: SylvaWind) -> SylvaPoint {
-    var p: SylvaPoint = p_in;
-    let head: vec4f = sylva_rows[w.base];
-    var row: i32 = i32(round(carry.x * 65535.0));
-    var g: f32 = carry.y;
-    let gale: f32 = clamp(w.speed / 9.0, 0.0, 1.0);
-
-    // Leaf: along its own normal, so its outline hardly changes length. Never more than 0.4 px once the plant is small.
-    let bits: u32 = u32(round(fine.y * 65535.0));
-    let beat: f32 = f32(bits >> 8u) / 256.0;
-    let cap: f32 = 0.4 * head.x / (1080.0 * max(w.size, 0.01));
-    let full: f32 = f32(bits & 255u) / 255.0 * head.y * gale;
-    let stroke: f32 = mix(min(full, cap), full, smoothstep(0.5, 0.75, w.size));
-    p.pos = p.pos + p.nrm * (stroke * sylva_osc(3.0 + 3.0 * beat, w.time, beat + sylva_hash(w.seed, 77u)));
-
-    // Twig: turns about the point of the limb that carries it.
-    let twig: f32 = fine.x * head.z * gale * smoothstep(0.25, 0.35, w.size);
-    if (twig > 0.0) {
-        let at: u32 = w.base + 3u + 4u * u32(row);
-        let c: vec3f = sylva_rows[at].xyz + g * (2.0 * sylva_rows[at + 1u].xyz
-            + g * (3.0 * sylva_rows[at + 2u].xyz + g * 4.0 * sylva_rows[at + 3u].xyz));
-        let id: u32 = u32(row) * 4096u + u32(g * 4095.0);
-        let a: f32 = sylva_osc(1.6 + 0.8 * sylva_hash(id, 1u), w.time, sylva_hash(id, w.seed));
-        let b: f32 = sylva_osc(1.3 + 0.8 * sylva_hash(id, 2u), w.time, sylva_hash(id, w.seed + 1u));
-        let turn: vec3f = twig * 0.4 * vec3f(a * w.dir.z, 0.5 * (a + b), b - a * w.dir.x);
-        p = SylvaPoint(c + sylva_turn(p.pos - c, turn), sylva_turn(p.nrm, turn), sylva_turn(p.tan, turn));
-    }
-    // Limb, then what carries the limb, then the trunk.
-    for (var i: i32 = 0; i < 4; i = i + 1) {
-        if (row < 0) { break; }
-        p = sylva_carry(p, u32(row), g, w);
-        let at: u32 = w.base + 3u + 4u * u32(row);
-        g = sylva_rows[at + 3u].w;
-        row = i32(round(sylva_rows[at + 2u].w));
-    }
-    return p;
-}
-
-// The impostor and any other far stand-in. height01 = height in the plant / plant height.
-fn sylva_move_far(pos: vec3f, height01: f32, w: SylvaWind) -> vec3f {
-    if (sylva_rows[w.base + 5u].w < -1.5) { return pos; }
-    let x: f32 = clamp(height01 * 8.0 - 0.5, 0.0, 7.0);
-    let k: u32 = min(u32(x), 6u);
-    let lo: f32 = sylva_rows[w.base + 1u + k / 4u][k % 4u];
-    let hi: f32 = sylva_rows[w.base + 1u + (k + 1u) / 4u][(k + 1u) % 4u];
-    let p: SylvaPoint = SylvaPoint(pos, vec3f(0.0, 1.0, 0.0), vec3f(1.0, 0.0, 0.0));
-    // Nothing at the foot moves, whatever the profile says there.
-    return sylva_carry(p, 0u, mix(lo, hi, x - f32(k)) * smoothstep(0.0, 0.06, height01), w).pos;
-}
-```
+For Sylva's own preview and any engine that takes WGSL. The code is `crates/sylva-render/src/wind.wgsl`.
 
 Notes:
 
