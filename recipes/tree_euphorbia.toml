@@ -104,7 +104,7 @@ grows = [
 [[assembly.part]]
 name = "column"
 shape = "stem"
-material = "leaf"
+material = "bark"
 variants = 0
 length = 1.2
 width = 0.072
@@ -127,7 +127,7 @@ grows = [{ part = "twin", count = [[1, 3]], from = 0.25, to = 0.75, lean = [35, 
 [[assembly.part]]
 name = "twin"
 shape = "stem"
-material = "leaf"
+material = "bark"
 variants = 0
 length = 0.7
 width = 0.068

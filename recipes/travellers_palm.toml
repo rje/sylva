@@ -85,7 +85,7 @@ sides = 16
 rings = 10
 color = [0.24, 0.26, 0.12]
 grows = [
-  { part = "leaf", count = [[21, 27]], from = 0.0, to = 1.0, turn = 180, lean = [2, 84], ease = 0.9, size = [0.92, 1.0], sink = 0.75, jitter = 0.12 },
+  { part = "leaf", count = [[21, 27]], from = 0.0, to = 1.0, turn = 180, lean = [2, 76], ease = 0.8, size = [0.92, 1.0], sink = 0.75, jitter = 0.12 },
   { part = "flower", count = [[1, 3]], from = 0.1, to = 0.5, turn = 180, lean = [35, 60], sink = 0.0, chance = 0.6, jitter = 0.4, seasons = ["summer"], age = 0.9 },
 ]
 
@@ -98,7 +98,7 @@ width = 0.115
 uneven = 0.25
 flat = 0.7
 outline = [[0.0, 1.9], [0.10, 1.75], [0.24, 1.0], [1.0, 0.62]]
-curl = [-2, -14]
+curl = [-1, -5]
 sides = 12
 rings = 18
 color = [0.225, 0.29, 0.11]
@@ -114,10 +114,10 @@ width = 0.88
 uneven = 0.4
 outline = [[0.0, 0.30], [0.05, 0.70], [0.18, 0.95], [0.45, 1.0], [0.75, 0.95], [0.92, 0.70], [1.0, 0.25]]
 thickness = [[0.0, 0.06]]
-curl = [-12, -62]
+curl = [-10, -30]
 hollow = [80, 30]
 wave = [5, 0.015]
-cuts = { count = [16, 28], depth = [0.35, 0.95], gap = 0.07, droop = 60, slant = [78, 60] }
+cuts = { count = [16, 28], depth = [0.35, 0.95], gap = 0.07, droop = 40, slant = [78, 60] }
 sides = 10
 rings = 60
 color = [0.095, 0.175, 0.045]

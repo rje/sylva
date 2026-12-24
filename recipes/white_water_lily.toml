@@ -57,7 +57,7 @@ seedling = 0.2
 name = "plant"
 grows = [
   { part = "rhizome", arrange = "ground", count = [[2, 3]], reach = [0.0, 0.03], lean = [88, 92], jitter = 0.8 },
-  { part = "leaf_stalk", arrange = "ground", count = [[15, 21]], reach = [0.02, 0.07], lean = [3, 42], jitter = 0.45 },
+  { part = "leaf_stalk", arrange = "ground", count = [[15, 21]], reach = [0.02, 0.07], lean = [3, 50], jitter = 0.45 },
   { part = "flower_stalk", arrange = "ground", count = [[2, 4]], reach = [0.03, 0.05], lean = [10, 30], jitter = 1.0, seasons = ["summer"] },
   { part = "bud_stalk", arrange = "ground", count = [[1, 2]], reach = [0.03, 0.05], lean = [8, 26], jitter = 1.0, seasons = ["summer", "spring"] },
 ]
@@ -88,7 +88,7 @@ seek = 0.35
 wiggle = 9
 sides = 8
 rings = 20
-color = [0.17, 0.15, 0.06]
+color = [0.12, 0.13, 0.05]
 tip_color = [0.20, 0.13, 0.07]
 grows = [{ part = "pad", arrange = "tip", upright = 0.97, roll = [0, 180], sink = 0.0, jitter = 0.5, size = [1.05, 0.85], inherit = false }]
 
@@ -122,7 +122,7 @@ seek = 0.35
 wiggle = 9
 sides = 8
 rings = 20
-color = [0.17, 0.15, 0.06]
+color = [0.12, 0.13, 0.05]
 grows = [{ part = "flower", arrange = "tip", upright = 0.95, sink = 0.0, inherit = false }]
 
 [[assembly.part]]
@@ -136,7 +136,7 @@ seek = 0.35
 wiggle = 9
 sides = 8
 rings = 20
-color = [0.17, 0.15, 0.06]
+color = [0.12, 0.13, 0.05]
 grows = [{ part = "bud", arrange = "tip", upright = 0.9, sink = 0.0, inherit = false }]
 
 [[assembly.part]]

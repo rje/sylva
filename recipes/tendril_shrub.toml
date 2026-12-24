@@ -21,11 +21,11 @@ rate = 1.5
 gust = 0.3
 
 [bark]
-style = "fibrous_fern"
-base_color = [0.14, 0.09, 0.055]
+style = "smooth_grey"
+base_color = [0.12, 0.075, 0.05]
 crevice_color = [0.06, 0.04, 0.025]
-upper_color = [0.14, 0.09, 0.055]
-roughness = 0.85
+upper_color = [0.12, 0.075, 0.05]
+roughness = 0.4
 
 [foliage]
 leaf_shape = "rhododendron_oblong" # only names the texture
@@ -83,6 +83,7 @@ color = [0.15, 0.10, 0.06]
 [[assembly.part]]
 name = "tendril"
 shape = "stem"
+material = "bark"
 variants = 0
 stretch = true
 length = 1.25

@@ -52,7 +52,7 @@ seedling = 0.2
 name = "plant"
 grows = [
   { part = "rosette", arrange = "ground", count = [[1, 1]], lean = [0, 4] },
-  { part = "offset", arrange = "ground", count = [[2, 5]], reach = [0.13, 0.24], lean = [8, 24], size = [0.62, 0.30], jitter = 1.0, clear = 0.4 },
+  { part = "offset", arrange = "ground", count = [[2, 5]], reach = [0.13, 0.24], raise = [-0.02, -0.015], lean = [8, 24], size = [0.62, 0.30], jitter = 1.0, clear = 0.4 },
 ]
 
 [[assembly.part]]

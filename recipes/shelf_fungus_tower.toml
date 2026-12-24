@@ -22,10 +22,10 @@ rate = 0
 gust = 0
 
 [bark]
-style = "fibrous_fern"
-base_color = [0.075, 0.043, 0.027]
-crevice_color = [0.03, 0.018, 0.012]
-upper_color = [0.075, 0.043, 0.027]
+style = "smooth_grey"
+base_color = [0.2, 0.15, 0.085]
+crevice_color = [0.1, 0.07, 0.04]
+upper_color = [0.2, 0.15, 0.085]
 roughness = 0.85
 
 [foliage]
@@ -89,7 +89,7 @@ grows = [{ part = "shelf", spacing = 0.17, from = 0.45, to = 0.96, turn = 45, le
 [[assembly.part]]
 name = "shelf"
 shape = "turned"
-material = "flesh"
+material = "bark"
 variants = 0
 length = 0.155
 width = 1.70

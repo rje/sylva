@@ -79,7 +79,7 @@ length = 0.02
 grows = [
   { part = "old_shield", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [0, 14], sink = 0.0, jitter = 1.0 },
   { part = "shield", arrange = "tip", count = [[1, 2]], turn = 137.5, lean = [2, 12], sink = 0.0, jitter = 1.0 },
-  { part = "antler", arrange = "tip", count = [[4, 6]], turn = 137.5, lean = [12, 62], sink = 0.0, jitter = 0.9 },
+  { part = "antler", arrange = "tip", count = [[5, 7]], turn = 30, rise = [-25, 60], sink = 0.0, jitter = 0.9 },
 ]
 
 [[assembly.part]]
@@ -125,7 +125,7 @@ uneven = 0.8
 outline = [[0.0, 0.24], [0.4, 0.42], [0.85, 0.95], [1.0, 0.9]]
 thickness = [[0.0, 0.10], [0.5, 0.05], [1.0, 0.04]]
 hollow = [30, 10]
-curl = [-55, -80]
+curl = [-22, -45]
 sides = 12
 rings = 16
 color = [0.185, 0.245, 0.140]
@@ -143,7 +143,7 @@ width = 0.040
 uneven = 1.0
 outline = [[0.0, 0.85], [0.3, 0.72], [0.85, 0.95], [1.0, 0.8]]
 thickness = [[0.0, 0.06], [1.0, 0.05]]
-curl = [-30, -45]
+curl = [-14, -26]
 sides = 10
 rings = 10
 color = [0.185, 0.245, 0.140]
@@ -160,7 +160,7 @@ width = 0.026
 uneven = 1.0
 outline = [[0.0, 0.8], [0.4, 0.8], [0.8, 0.6], [1.0, 0.15]]
 thickness = [[0.0, 0.08], [1.0, 0.06]]
-curl = [-25, -50]
+curl = [-8, -26]
 sides = 8
 rings = 9
 color = [0.18, 0.24, 0.135]

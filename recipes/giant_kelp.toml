@@ -97,7 +97,7 @@ color = [0.20, 0.13, 0.06]
 [[assembly.part]]
 name = "frond"
 shape = "stem"
-material = "leaf"
+material = "bark"
 variants = 0
 length = 12.5
 width = 0.013
@@ -116,7 +116,7 @@ grows = [
 [[assembly.part]]
 name = "short_frond"
 shape = "stem"
-material = "leaf"
+material = "bark"
 variants = 0
 length = 7.0
 width = 0.013

@@ -25,9 +25,9 @@ impostor = "never"
 
 [bark]
 style = "fibrous_fern"
-base_color = [0.105, 0.095, 0.045]
-crevice_color = [0.05, 0.045, 0.025]
-upper_color = [0.105, 0.095, 0.045]
+base_color = [0.085, 0.1, 0.032]
+crevice_color = [0.04, 0.05, 0.018]
+upper_color = [0.085, 0.1, 0.032]
 roughness = 0.85
 
 [foliage]
@@ -62,9 +62,9 @@ lobes = { count = [3, 4], depth = 0.16, gap = 0.95 }
 lumps = [0.06, 6]
 sides = 48
 rings = 24
-color = [0.105, 0.095, 0.045]
+color = [0.085, 0.10, 0.032]
 grows = [
-  { part = "head", arrange = "surface", spacing = 0.0125, from = 0.44, to = 0.995, upright = 0.35, size = [0.8, 1.2], sink = 0.02, jitter = 0.9 },
+  { part = "head", arrange = "surface", spacing = 0.0098, from = 0.40, to = 0.995, upright = 0.35, size = [0.8, 1.2], sink = 0.02, jitter = 0.9 },
 ]
 
 # The top of a shoot: a dense star of young branches.
@@ -77,7 +77,7 @@ length = 0.008
 width = 0.0012
 color = [0.20, 0.12, 0.06]
 grows = [
-  { part = "young", count = [[26, 30]], from = 0.55, to = 1.0, lean = [4, 72], size = [0.5, 1.0], sink = 0.5, jitter = 0.6, bake = true },
+  { part = "young", count = [[30, 34]], from = 0.40, to = 1.0, lean = [4, 84], size = [0.5, 1.0], sink = 0.5, jitter = 0.6, bake = true },
   { part = "branch", arrange = "whorl", count = [[5, 6]], rows = 2, from = 0.05, to = 0.5, lean = [70, 100], size = [0.85, 1.1], jitter = 1.0, sink = 0.5, bake = true },
 ]
 
@@ -85,13 +85,13 @@ grows = [
 name = "young"
 shape = "stem"
 length = 0.0072
-width = 0.0024
+width = 0.0030
 uneven = 0.6
 outline = [[0.0, 0.55], [0.35, 1.0], [0.75, 0.8], [1.0, 0.25]]
-joints = { every = [0.0010, 0.0013], depth = 0.30, wide = 0.9 }
+joints = { every = [0.0019, 0.0024], depth = 0.16, wide = 0.7 }
 curl = [35, -25]
-sides = 6
-rings = 12
+sides = 5
+rings = 8
 color = [0.40, 0.34, 0.135]
 old_color = [0.30, 0.36, 0.10]
 mottle = 0.4
@@ -100,13 +100,13 @@ mottle = 0.4
 name = "branch"
 shape = "stem"
 length = 0.0155
-width = 0.0026
+width = 0.0032
 uneven = 0.6
 outline = [[0.0, 0.5], [0.25, 1.0], [0.6, 0.75], [1.0, 0.12]]
-joints = { every = [0.0014, 0.0018], depth = 0.30, wide = 0.9 }
+joints = { every = [0.0026, 0.0034], depth = 0.16, wide = 0.7 }
 curl = [-45, -70]
-sides = 6
-rings = 14
+sides = 5
+rings = 10
 color = [0.28, 0.36, 0.11]
 old_color = [0.33, 0.38, 0.16]
 mottle = 0.4

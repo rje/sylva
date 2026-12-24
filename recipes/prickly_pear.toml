@@ -98,7 +98,7 @@ mottle = 0.22
 grows = [
   { part = "areole", arrange = "faces", spacing = 0.032, from = 0.10, to = 0.97, sink = 0.0, bake = true },
   { part = "areole", arrange = "rim", count = [[22, 22]], from = 0.15, sink = 0.0, bake = true },
-  { part = "pad", arrange = "rim", count = [[2, 3], [2, 3], [2, 3], [1, 2], [1, 2], [0, 2]], from = 0.72, lean = [0, 0], roll = [15, 90], shrink = 0.98, jitter = 1.0, sink = 0.14, clear = 0.72, generations = [0, 5] },
+  { part = "pad", arrange = "rim", count = [[2, 3], [2, 3], [2, 3], [1, 2], [1, 2], [0, 2]], from = 0.72, lean = [0, 0], roll = [15, 90], shrink = 0.98, jitter = 1.0, sink = 0.14, upright = 0.12, clear = 0.72, generations = [0, 5] },
   { part = "fruit", arrange = "rim", count = [[4, 8]], from = 0.80, sink = 0.06, jitter = 0.6, generations = [2, 99], ends = true, chance = 0.45, seasons = ["summer", "autumn"] },
   { part = "flower", arrange = "rim", count = [[3, 7]], from = 0.80, sink = 0.06, jitter = 0.6, generations = [2, 99], ends = true, chance = 0.45, seasons = ["spring"] },
 ]
@@ -111,8 +111,8 @@ material = "flesh"
 length = 0.0022
 width = 0.0055
 profile = [[0.0, -0.3], [1.0, -0.3], [0.8, 0.6], [0.0, 1.0]]
-sides = 6
-rings = 4
+sides = 5
+rings = 6
 color = [0.20, 0.13, 0.065]
 grows = [{ part = "spine", arrange = "tip", count = [[0, 1]], lean = [15, 60], jitter = 1.0, bake = true }]
 

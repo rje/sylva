@@ -25,9 +25,9 @@ impostor = "never"
 
 [bark]
 style = "fibrous_fern"
-base_color = [0.075, 0.062, 0.045]
-crevice_color = [0.03, 0.025, 0.02]
-upper_color = [0.075, 0.062, 0.045]
+base_color = [0.14, 0.135, 0.11]
+crevice_color = [0.07, 0.065, 0.05]
+upper_color = [0.14, 0.135, 0.11]
 roughness = 0.85
 
 [foliage]
@@ -62,9 +62,9 @@ lobes = { count = [3, 5], depth = 0.14, gap = 0.9 }
 lumps = [0.03, 8]
 sides = 48
 rings = 20
-color = [0.075, 0.062, 0.045]
+color = [0.16, 0.155, 0.13]
 grows = [
-  { part = "stalk", arrange = "surface", spacing = 0.0112, from = 0.42, to = 0.99, facing = 0.1, lean = [0, 14], upright = 0.4, size = [0.82, 1.15], jitter = 1.0 },
+  { part = "stalk", arrange = "surface", spacing = 0.0088, from = 0.40, to = 0.99, facing = 0.0, lean = [0, 14], upright = 0.4, size = [0.82, 1.15], jitter = 1.0 },
 ]
 
 # Each stalk forks into three or four, again and again; the last twigs nod.
@@ -85,15 +85,15 @@ color = [0.36, 0.37, 0.33]
 foot_color = [0.20, 0.20, 0.17]
 grows = [
   { part = "stalk", arrange = "tip", count = [[3, 4]], lean = [22, 46], shrink = 0.72, sink = 0.6, jitter = 1.0, generations = [0, 1], bake = true },
-  { part = "twig", arrange = "tip", count = [[3, 4]], lean = [25, 55], size = [0.8, 1.1], sink = 0.6, jitter = 1.0, ends = true, bake = true },
+  { part = "twig", arrange = "tip", count = [[4, 4]], lean = [25, 60], size = [0.8, 1.1], sink = 0.6, jitter = 1.0, ends = true, bake = true },
 ]
 
 [[assembly.part]]
 name = "twig"
 shape = "stem"
 material = "flesh"
-length = 0.0085
-width = 0.00095
+length = 0.0105
+width = 0.0012
 uneven = 1.0
 outline = [[0.0, 1.0], [0.8, 0.7], [1.0, 0.4]]
 curl = [-85, -40]
@@ -108,8 +108,8 @@ grows = [{ part = "twiglet", arrange = "along", count = [[2, 3]], from = 0.45, t
 name = "twiglet"
 shape = "stem"
 material = "flesh"
-length = 0.0042
-width = 0.0008
+length = 0.0055
+width = 0.0010
 outline = [[0.0, 1.0], [1.0, 0.4]]
 curl = [-60, -60]
 sides = 3

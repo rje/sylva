@@ -46,7 +46,7 @@ roughness = 0.62
 [individuals]
 frond_length = [0.32, 0.46]
 frond_count = [22, 34]
-fan_length = [0.014, 0.020]
+fan_length = [0.0175, 0.0215]
 
 [assembly]
 veins = "along"
@@ -62,7 +62,7 @@ outline = [[0.0, 1.0], [0.7, 0.8], [1.0, 0.3]]
 lumps = [0.15, 5]
 color = [0.09, 0.065, 0.045]
 grows = [
-  { part = "frond", arrange = "ground", count = [[24, 34]], reach = [0.0, 0.035], lean = [6, 62], size = [1.0, 0.92], jitter = 1.0 },
+  { part = "frond", arrange = "ground", count = [[24, 34]], reach = [0.0, 0.035], lean = [3, 46], size = [1.05, 0.92], jitter = 1.0 },
   { part = "crozier", arrange = "ground", count = [[2, 4]], reach = [0.0, 0.03], lean = [5, 25], jitter = 1.0, seasons = ["spring", "summer"] },
 ]
 
@@ -76,14 +76,14 @@ length = 0.38
 width = 0.0016
 uneven = 1.0
 outline = [[0.0, 1.2], [0.5, 0.8], [1.0, 0.25]]
-curl = [-45, -95]
+curl = [-35, -80]
 curl_at = [0.25, 1.0]
 wiggle = 9
 sides = 5
 rings = 26
 color = [0.025, 0.014, 0.012]
 grows = [
-  { part = "branch", count = [[8, 11]], from = 0.42, to = 0.90, turn = 180, flat = true, lean = [40, 55], size = [0.35, 1.0], sink = 0.5, jitter = 0.6, bake = true },
+  { part = "branch", count = [[10, 13]], from = 0.36, to = 0.90, turn = 180, flat = true, lean = [40, 55], size = [0.35, 1.0], sink = 0.5, jitter = 0.6, bake = true },
   { part = "leaflet", count = [[4, 5]], from = 0.88, to = 1.0, turn = 180, flat = true, lean = [15, 55], size = [0.75, 0.9], sink = 0.5, jitter = 0.7, bake = true },
 ]
 
@@ -92,7 +92,7 @@ name = "branch"
 shape = "stem"
 material = "flesh"
 length = 0.085
-width = 0.0009
+width = 0.0012
 uneven = 0.6
 outline = [[0.0, 1.0], [1.0, 0.4]]
 curl = [-25, -45]
@@ -101,7 +101,7 @@ sides = 4
 rings = 10
 color = [0.03, 0.016, 0.013]
 grows = [
-  { part = "leaflet", count = [[7, 10]], from = 0.16, to = 1.0, turn = 180, flat = true, lean = [18, 62], size = [0.8, 1.05], sink = 0.5, jitter = 0.8, bake = true, inherit = true },
+  { part = "leaflet", count = [[9, 12]], from = 0.14, to = 1.0, turn = 180, flat = true, lean = [18, 62], size = [0.8, 1.05], sink = 0.5, jitter = 0.8, bake = true, inherit = true },
 ]
 
 [[assembly.part]]
@@ -109,7 +109,7 @@ name = "leaflet"
 shape = "stem"
 material = "flesh"
 length = 0.006
-width = 0.0006
+width = 0.0009
 sides = 3
 rings = 3
 color = [0.03, 0.016, 0.013]
@@ -119,8 +119,8 @@ grows = [{ part = "fan", arrange = "tip", flat = true, lean = [0, 0], jitter = 0
 [[assembly.part]]
 name = "fan"
 shape = "paddle"
-length = 0.0165
-width = 0.0185
+length = 0.0195
+width = 0.0215
 uneven = 1.0
 outline = [[0.0, 0.05], [0.25, 0.40], [0.55, 0.85], [0.75, 1.0], [0.9, 0.86], [1.0, 0.42]]
 thickness = [[0.0, 0.0]]
