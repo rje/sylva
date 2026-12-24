@@ -180,7 +180,7 @@ If a gate is still red after two fundamentally different methods, you may start 
 | 1 | Finish the exemplar shapes the first blind review faulted; no other species | Gates 4 and 5 pass on the six, triangle counts logged |
 | 2 | Commit, then a second blind review. Fix what a majority names, repeat | Gates 7, 9 and 20 pass |
 | 3 | Detail levels of the five exemplars that fail, one full measurement a round | Gate 6 passes or has had two different methods |
-| 4 | Gate 3 on all 34, baseline scorecard, fresh-clone run | M1 and M2 reported in the artifact |
+| 4 | Gate 3 on the six, baseline scorecard, fresh-clone run | M1 and M2 reported in the artifact |
 | 5 | glTF with LODs, instances and wind data; collision; KTX2; versioned manifest | Khronos validator clean for the six |
 | 6 | Wind measured in motion; import test in Blender; one-command tests for Unreal and Unity | Gates 13 and 15 for the six; gate 14 passes for Unreal, and for Unity or says NOT RUN |
 | 7 | Take species names out of the code; split `families.rs` into parts that recipes combine | Gate 12 |
@@ -228,7 +228,7 @@ Every row must pass on a fresh clone after `sylva verify --setup`. MISSING and N
 |---|---|---|
 | 1 | Checks are real | Every automated check catches a defect just past its limit and accepts one just inside it, on at least 3 species |
 | 2 | Tests and lints | All pass with no warnings, including `sylva-py`; the test count never falls without a logged reason |
-| 3 | Repeatable | Hashes of all exported files match across 3 separate processes, and across 1 and 10 threads, for every species |
+| 3 | Repeatable | Hashes of all exported files of the six exemplars match between two processes, one with 1 thread and one with 10. Run when a milestone closes, not while working |
 | 4 | Geometry | Normals agree with winding; no degenerate triangles, floating parts or non-manifold bark |
 | 5 | Botany and variety | At least 95 of 100 seeds fall inside all of the species' ranges. The middle 90% of seeds spans at least a quarter of each range. Shown 8 seeds, reviewers call no two the same plant and agree they are one species |
 | 6 | LODs and impostors | Every strict `lodcheck` row and every camera-move test passes |

@@ -170,3 +170,9 @@ the ratios for sun, sky and surface colour separately, to tell a light error fro
 - The user: "I didn't ask for mage or bevy tests, you keep adding gates I didn't ask for. The artist test also seems to be diminishing returns".
 - Gate 8, the comparison with artists' models, was failing when it was dropped: 120 of 120 picked out under its own question.
 - Gate 21 was only a MAGE scene and a Bevy scene. Gate 13 keeps the glTF validator and Blender.
+
+## Gate 3 made smaller (the user's decision, 23 December 2026)
+- Before: all 34 species, 3 processes with 10, 10 and 1 threads, 102 exports. Now: the six exemplars, 2 processes with 10 and 1 threads, 12 exports, when a milestone closes.
+- The user asked whether the test helps and whether a code review could not tell; I proposed this size and the user said yes.
+- Lost: a species outside the six whose own code depends on thread order or on the process goes unnoticed, and two runs with the same number of threads are no longer compared.
+- The one bug of this kind on record, detail levels that differed with the thread order, was found by `sylva bench`, not by this gate. Last full result: 34 of 34 on 639c915, and 9 of 9 on 3442a72.

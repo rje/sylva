@@ -190,7 +190,7 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                 (gate.status, gate.measured, gate.details) = match number {
                     1 => selftest::run(req.limits)?,
                     2 => suite::run(&req.limits.tests)?,
-                    3 => repeat::run(req.recipes, &req.limits.repeat)?,
+                    3 => repeat::run(&due, &req.limits.repeat)?,
                     4 => check_geometry(req, &due),
                     5 => {
                         let (numbers, measured, mut details) = traits::run(&due, &req.limits.traits, Path::new("quality/references"))?;

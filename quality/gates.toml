@@ -13,8 +13,9 @@ count_min = 33
 warnings_max = 0
 
 [repeat]
-processes = 3
-threads = [10, 10, 1]
+# The exemplars only, when a milestone closes: the owner's decision of 23 December 2026.
+processes = 2
+threads = [10, 1]
 
 [geometry]
 # Individuals checked per species that is due; the rest of the catalog is checked on its own seed.
