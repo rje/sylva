@@ -4,14 +4,13 @@ id = "english_ivy"
 display_name = "English Ivy (Hedera helix)"
 family = "vine"                   # botanical family taxonomy id
 solver = "vine"                   # procedural morphological solver
-variant = "ivy"                   # solver species sub-variant
 default_seed = 5011               # deterministic default RNG seed
 
 [growth]
 height = 3.2                      # target height (m)
-crown_radius = 2.4                # target horizontal crown/footprint radius (m)
+crown_radius = 1.6                # half the width it covers (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.03               # base trunk/stem radius (m)
+trunk_radius = 0.014              # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
@@ -24,19 +23,38 @@ impostor = "never"                # auto | always | never
 
 [bark]
 style = "weathered_grey"          # procedural bark micro-texture style
-base_color = [0.22, 0.18, 0.13]   # lower albedo linear RGB [0..1]
-crevice_color = [0.09, 0.07, 0.05] # fissure/crevice linear RGB [0..1]
-upper_color = [0.25, 0.21, 0.15]  # upper albedo linear RGB [0..1]
+base_color = [0.17, 0.13, 0.09]   # lower albedo linear RGB [0..1]
+crevice_color = [0.08, 0.06, 0.04] # fissure/crevice linear RGB [0..1]
+upper_color = [0.20, 0.155, 0.105] # upper albedo linear RGB [0..1]
 roughness = 0.88                  # PBR roughness [0.2..1.0]
 
 [foliage]
 leaf_shape = "ivy_lobed"          # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant
-leaf_length = 0.14                # individual leaf/blade length (m)
-leaf_width = 0.12                 # individual leaf/blade width (m)
+leaf_length = 0.074               # individual leaf/blade length (m)
+leaf_width = 0.066                # individual leaf/blade width (m)
 twig_length = 0.6                 # prototype twig length (m)
-summer_color = [0.07, 0.20, 0.05] # summer albedo linear RGB [0..1]
-spring_color = [0.16, 0.34, 0.08] # spring flush linear RGB [0..1]
-autumn_color = [0.08, 0.18, 0.05] # autumn albedo linear RGB [0..1]
-sss_color = [0.24, 0.44, 0.10]    # backlit translucency linear RGB [0..1]
+summer_color = [0.042, 0.100, 0.034] # summer albedo linear RGB [0..1]
+spring_color = [0.055, 0.125, 0.036] # spring flush linear RGB [0..1]
+autumn_color = [0.044, 0.095, 0.034] # autumn albedo linear RGB [0..1]
+sss_color = [0.16, 0.30, 0.07]    # backlit translucency linear RGB [0..1]
 roughness = 0.30                  # PBR roughness [0.2..1.0]
+
+# Each seed draws its own plant from these ranges, in metres.
+[individuals]
+leaf_length = [0.055, 0.09]
+leaf_width = [0.05, 0.07]
+petiole_length = [0.03, 0.06]
+fruit_diameter = [0.006, 0.009]
+
+[vine]
+support = true                    # false leaves out the wall, for games that bring their own
+habit = "cling"
+stems = 7                         # stems that rise from the ground
+cover = 1.0                       # how thickly leaves cover the wall
+lobing = 0.5                      # depth of the bays between lobes [0..1]
+pale_veins = 0.4                  # paleness of the veins [0..1]
+petiole = 0.042                   # length of a leaf's stalk (m)
+rootlets = 0.9                    # fur of clinging rootlets on old stems [0..1]
+bushy_shoots = 14                 # flowering shoots with unlobed leaves at the top
+berry = 0.0075                    # diameter of a berry (m)

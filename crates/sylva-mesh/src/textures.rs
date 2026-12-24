@@ -71,6 +71,7 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
     for c in leaf_veins(recipe) {
         c.to_bits().hash(&mut h);
     }
+    recipe.vine.pale_veins.to_bits().hash(&mut h);
     h.finish()
 }
 
@@ -907,6 +908,7 @@ fn bake_leaf_set(
     );
     let is_fleshy = matches!(recipe.solver, GrowthSolver::Succulent | GrowthSolver::Fungi);
     let is_monocot = matches!(recipe.solver, GrowthSolver::Grass | GrowthSolver::Palm);
+    let ivy = recipe.foliage.leaf_shape == sylva_core::LeafShape::IvyLobed;
 
     let eval_leaf = |y: usize, v_row: &mut [f32], c_row: &mut [f32], a_row: &mut [f32]| {
         let v = 1.0 - y as f32 / (w - 1).max(1) as f32;
@@ -943,6 +945,15 @@ fn bake_leaf_set(
                 v_row[x] = (ridge + stomata.max(0.0) * 0.45).clamp(0.0, 1.0);
                 c_row[x] = (0.40 + ridge * 0.42 + stomata * 0.5 + waxy * 0.28).clamp(0.0, 1.0);
                 a_row[x] = waxy;
+                continue;
+            }
+
+            if ivy {
+                let meso = grad_fbm2_tile(u, v, 9, 9, 3, seed + 79);
+                let veins = crate::vines::fanned_veins(u, v, seed);
+                v_row[x] = veins;
+                c_row[x] = (0.45 + (meso - 0.5) * 0.10 - veins * 0.22).clamp(0.0, 1.0);
+                a_row[x] = meso.clamp(0.0, 1.0);
                 continue;
             }
 
@@ -1052,6 +1063,7 @@ fn bake_leaf_set(
     let a_ref = &areole_id;
     let row_stride = w * 4;
 
+    let pale = if ivy { recipe.vine.pale_veins } else { 0.0 };
     let pack_leaf = |y: usize, a_row: &mut [u8], n_row: &mut [u8], o_row: &mut [u8], s_row: &mut [u8]| {
         let ym1 = y.saturating_sub(1);
         let yp1 = (y + 1).min(w - 1);
@@ -1103,9 +1115,9 @@ fn bake_leaf_set(
             let mottle = (am - 0.5) * 0.55;
             let margin_dark = 1.0 - edge_smooth * 0.22;
             let vein_col = [
-                (base.x * 1.55 + 0.035).min(0.86),
-                (base.y * 1.40 + 0.035).min(0.88),
-                (base.z * 1.05 + 0.015).min(0.46),
+                lerp((base.x * 1.55 + 0.035).min(0.86), 0.34, pale),
+                lerp((base.y * 1.40 + 0.035).min(0.88), 0.42, pale),
+                lerp((base.z * 1.05 + 0.015).min(0.46), 0.22, pale),
             ];
             let lam_r = (base.x * (0.96 + mottle) + edge_smooth * 0.012 + speck * 0.14) * margin_dark;
             let lam_g = (base.y * (0.98 + mottle * 0.92) - speck * 0.05) * margin_dark;

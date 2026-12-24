@@ -176,6 +176,9 @@ pub struct SpeciesRecipe {
     /// A shrub: its stems, shoots, leaves and flowers.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub shrub: Option<crate::ShrubParams>,
+    /// Climbers: stems, how they hold on, leaves and flowers.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub vine: crate::VineForm,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rosette: Option<crate::RosetteParams>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

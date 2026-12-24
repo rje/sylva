@@ -258,6 +258,7 @@ mod tests {
             fern: None,
             broadleaf: Default::default(),
             shrub: None,
+            vine: Default::default(),
             rosette: None,
             palm: None,
             conifer: None,
