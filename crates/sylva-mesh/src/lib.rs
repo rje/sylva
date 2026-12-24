@@ -7,6 +7,7 @@ mod fern;
 mod grass;
 mod mushroom;
 mod parts;
+mod leaf_outline;
 mod rosette;
 mod palm;
 pub mod families;
