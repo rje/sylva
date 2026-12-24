@@ -58,10 +58,6 @@ pub fn build_specialized(
     let bark_col = Vec3::from_array(recipe.bark.base_color);
     let upper_col = Vec3::from_array(recipe.bark.upper_color);
     let leaf_col = recipe.foliage.color_for_season(season);
-    let acc_col = recipe
-        .accent_color
-        .map(Vec3::from_array)
-        .unwrap_or(Vec3::new(0.85, 0.62, 0.14));
 
     match recipe.solver {
         GrowthSolver::Deadwood => {
