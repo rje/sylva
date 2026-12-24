@@ -212,6 +212,9 @@ mod tests {
         ("sylva-studio/src/main.rs", "let sp_changed = next.id != state.recipe.id;"),
     ];
 
+    /// Lines that go in steps 10 to 16 of docs/plans/parts.md: words of `variant` that are ids too. This may only get smaller.
+    const LATER: (&str, usize) = ("sylva-mesh/src/families.rs", 7);
+
     /// A source file without its tests, which come last. Comments are left empty, so that line numbers stay right.
     fn code(text: &str) -> String {
         let end = text.find("\n#[cfg(test)]\nmod ").map_or(text.len(), |n| n + 1);
@@ -329,7 +332,9 @@ mod tests {
                 let lines: Vec<&str> = text.lines().collect();
                 let allowed = |line: &str| ALLOWED.iter().any(|(f, part)| *f == file && line.contains(part));
                 let found: Vec<usize> = named(&text).into_iter().filter(|n| !allowed(lines[n - 1])).collect();
-                if !found.is_empty() {
+                let known = if file == LATER.0 { LATER.1 } else { 0 };
+                assert!(found.len() >= known, "{file} names fewer species than LATER says: lower it to {}", found.len());
+                if found.len() > known {
                     list += &format!("\ncrates/{file}: {}\n", found.len());
                     list.extend(found.iter().map(|n| format!("{n:>6}  {}\n", lines[n - 1].trim())));
                     total += found.len();
