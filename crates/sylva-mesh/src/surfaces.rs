@@ -239,7 +239,7 @@ pub fn leaf(name: &str, rng: &mut LineageRng, length: f32, width: f32, lobes: f3
     let l = &set[pick];
     let flip = if rng.chance(0.5) { -1.0 } else { 1.0 };
     // No two leaves dry, sag or fold alike.
-    let (fold, sag, arch) = (rng.range(0.05, 0.42), rng.range(-0.04, 0.34), rng.range(0.03, 0.13));
+    let (fold, sag, arch) = (rng.range(0.03, 0.34), rng.range(-0.04, 0.34), rng.range(0.03, 0.13));
     let (sway, twist) = (rng.range(-0.10, 0.10), rng.range(-0.30, 0.30));
     let (wave, phase, turns) = (rng.range(0.02, 0.10), rng.range(0.0, PI * 2.0), rng.range(1.5, 3.2));
     let stalk = length * petiole;
@@ -249,7 +249,8 @@ pub fn leaf(name: &str, rng: &mut LineageRng, length: f32, width: f32, lobes: f3
         let (x, z) = (p.x * flip * across, p.y);
         let out = x.abs() / width;
         let y = length * (arch * (z * PI).sin() - sag * z * z)
-            + x.abs() * fold * (1.0 - 0.4 * z)
+            // A rounded valley along the midrib, open wider in some places than in others.
+            + x * x / (x.abs() + width * 0.14) * fold * (1.0 - 0.4 * z) * (1.0 + 0.45 * (z * turns * PI + phase).cos())
             + x * twist * z
             + length * wave * out * 2.0 * (z * turns * PI + phase + if x > 0.0 { 1.7 } else { 0.0 }).sin();
         m.positions.push(Vec3::new(x + length * sway * z * z, y, stalk + z * length));
@@ -307,6 +308,11 @@ impl Section {
 }
 
 impl Strip {
+    /// Half its width, as a share of its length.
+    pub fn slim(&self) -> f32 {
+        self.half
+    }
+
     pub fn at(&self, along: f32) -> Section {
         let k = self.rows.partition_point(|r| r.along < along).clamp(1, self.rows.len() - 1);
         let (a, b) = (&self.rows[k - 1], &self.rows[k]);

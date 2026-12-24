@@ -200,7 +200,7 @@ fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool,
         let mut ways = vec![0.0];
         for i in 1..=teeth {
             let v = if draft { i as f32 } else { i as f32 - if i % 2 == 0 { 0.62 } else { 0.0 } * f32::from(u8::from(i < teeth)) } / teeth as f32;
-            let tooth = if i % 2 == 0 { 0.86 } else { 1.06 };
+            let tooth = if i % 2 == 0 { 0.82 } else { 1.10 };
             let done = i == teeth;
             // The thumb-like lobe at the base points toward the frond's tip.
             let reach = 0.0045 * part.thumb * size.powf(1.4).min(1.0);
@@ -225,13 +225,13 @@ fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool,
         let (first, fold) = (blade.uvs.len(), if s.wither > 0.9 { 0.8 } else { 0.10 });
         lamina(&mut blade, &rows, fold, 1, c, |v| t * 0.6 + 0.12 * v);
         if let Some((upper, under)) = scan {
-            on_scan(&mut blade, first, upper, &ways);
+            on_scan(&mut blade, first, upper, &ways, half / l);
             if s.sori && !draft && u > 0.35 && size > 0.12 {
                 // Spore cases line the lower side, which is paler. It hangs a hair below the upper one.
                 let first = blade.uvs.len();
                 let below: Vec<Row> = rows.iter().map(|r| Row { at: r.at - up * 0.0005, side: r.side, up: -up, left: r.left * 0.985, right: r.right * 0.985 }).collect();
                 lamina(&mut blade, &below, -fold, 1, |v, e| c(v, e) * Vec3::new(2.0, 1.6, 2.0), |v| t * 0.6 + 0.12 * v);
-                on_scan(&mut blade, first, under, &ways);
+                on_scan(&mut blade, first, under, &ways, half / l);
             }
         } else if s.sori && !draft && u > 0.45 && size > 0.12 {
             let dots = (l / 0.0055) as usize;
@@ -249,18 +249,23 @@ fn frond(s: &Stage, part: &Part, len: f32, leaf: Vec3, brown: Vec3, draft: bool,
                 }
             }
         }
-        t += (0.0062 * size.powf(0.45)).max(0.0022) / len;
+        t += (0.0073 * size.powf(0.45)).max(0.0024) / len;
     }
     (stem, blade, spores)
 }
 
 /// Lays the corners that `lamina` made from `first` on over a scanned leaflet.
-fn on_scan(m: &mut MeshData, first: usize, leaflet: &Strip, ways: &[f32]) {
+///
+/// A leaflet narrower for its length (`slim`: half its width over its length) than the scanned one shows only the middle
+/// of it, so that the picture is not drawn out lengthwise.
+fn on_scan(m: &mut MeshData, first: usize, leaflet: &Strip, ways: &[f32], slim: f32) {
+    let share = (slim / leaflet.slim()).min(1.0);
     for (i, uv) in m.uvs[first..].iter_mut().enumerate() {
         // `lamina` puts the margin away from the frond's tip first, and ends in a single point.
         let row = (i / 3).min(ways.len() - 1);
         let side = if row + 1 == ways.len() { 0 } else { 1 - (i % 3) as i32 };
-        *uv = leaflet.at(ways[row]).uv(side);
+        let s = leaflet.at(ways[row]);
+        *uv = s.uv(0).lerp(s.uv(side), share);
     }
 }
 

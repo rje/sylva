@@ -19,7 +19,9 @@ const ALLOWED: [(&str, &str); 6] = [
 fn no_code_names_a_species() {
     let crates = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let ids: Vec<String> = sylva_species::list_builtin_ids().iter().map(|id| format!("\"{id}\"")).collect();
-    let asks = |l: &str| ["species_id", "recipe.id"].iter().any(|n| l.contains(n)) && ["==", "!=", ".contains(", "_with("].iter().any(|c| l.contains(c));
+    // Whole words: `species_idx` is a place in the studio's list.
+    let word = |l: &str, n: &str| l.match_indices(n).any(|(i, _)| !l[i + n.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_'));
+    let asks = |l: &str| ["species_id", "recipe.id"].iter().any(|n| word(l, n)) && ["==", "!=", ".contains(", "_with("].iter().any(|c| l.contains(c));
     let mut left = Vec::new();
     for source in std::fs::read_dir(crates).unwrap().map(|e| e.unwrap().path().join("src")).filter(|p| p.is_dir()) {
         for file in std::fs::read_dir(source).unwrap().map(|e| e.unwrap().path()).filter(|p| p.extension().is_some_and(|e| e == "rs")) {

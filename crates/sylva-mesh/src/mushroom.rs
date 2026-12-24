@@ -82,6 +82,9 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
     };
     // The bulb is round underneath.
     let stem_r = |t: f32| stem_r(t) * (0.35 + 0.65 * (t * (height + 0.014 * size) / (0.006 * size)).min(1.0).sqrt());
+    // A button's bulb is as wide as its cap, but stays inside the dome where the two meet.
+    let dome = |t: f32| cap_r * 0.90 * (1.0 - (0.90 - (1.0 - t) * height / cap_r).max(0.0).powi(2)).sqrt();
+    let stem_r = |t: f32| stem_r(t).min(dome(t));
     let (rings, around) = if draft { (12, 24) } else { (84, 80) };
     let seed = rng.range_u32(0, 1 << 30);
     let bands = recipe.own("volva_rings", 3.0).round();
@@ -93,8 +96,13 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
         let scales = fbm2_tile(u, t, 13, 22, 3, seed ^ 0x51) - 0.5;
         let y = t * height / (bulb * 2.3);
         let ragged = fbm2_tile(u, t, 9, 30, 3, seed ^ 0xA7);
-        let ridge = ((y * bands + 0.35 * (ragged - 0.5)).fract() * 1.25).min(1.0).powi(2) * (1.0 - smooth((y - 0.75) / 0.4)) * smooth(y * 6.0);
-        0.050 * fibres + 0.10 * scales * smooth((ring_at - t) / 0.15) + ridge * (0.05 + 0.16 * ragged)
+        // The veil tears unevenly: its ridges rise and sink on the way round, and are missing for a stretch here and there.
+        let tilt = 0.55 * (fbm2_tile(u, 0.3, 4, 3, 2, seed ^ 0xB1) - 0.5) + 0.35 * (ragged - 0.5);
+        let whole = smooth((fbm2_tile(u, (y * bands + tilt).floor() * 0.37, 6, 5, 2, seed ^ 0xC3) - 0.40) / 0.16);
+        let ridge = ((y * bands + tilt).rem_euclid(1.0) * 1.25).min(1.0).powi(2) * (1.0 - smooth((y - 0.75) / 0.4)) * smooth(y * 6.0);
+        // Loose woolly fibres all the way up, and flocks that stand off the stem below the ring.
+        let wool = fbm2_tile(u, t, 34, 14, 3, seed ^ 0x6D) - 0.5;
+        0.085 * fibres + 0.07 * wool + 0.13 * scales * smooth((ring_at - t) / 0.15) + ridge * whole * (0.03 + 0.20 * ragged)
     };
     // Half the rings go to the lowest third, where the ridges are.
     let ring_t = |i: usize| (i as f32 / (rings - 1) as f32).powf(1.45);
@@ -229,33 +237,37 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
         }
     }
 
-    // The ring: a soft skirt that hangs from the stem like a lampshade, pleated, with a crumbly yellowish hem.
+    // The ring: what is left of a thin skin that covered the gills. It hangs limp against the stem, torn at the hem.
     if g > 0.30 {
         let (at, r) = (axis(ring_at), stem_r(ring_at));
-        let drop = foot_r * rng.range(1.5, 2.6);
-        let wide = r + foot_r * rng.range(0.50, 1.10);
+        let drop = foot_r * rng.range(1.0, 1.7);
+        let wide = r + foot_r * rng.range(0.16, 0.40);
         let (pleat, sag) = (rng.range(9.0, 15.0).round(), rng.range(0.0, TAU));
         let (rows, around) = if draft { (5, 24) } else { (12, 112) };
-        let notch = |u: f32| (fbm2_tile(u, 0.0, 24, 4, 3, seed ^ 0x33) - 0.42).max(0.0) + 0.5 * (fbm2_tile(u, 0.5, 5, 4, 2, seed ^ 0x34) - 0.55).max(0.0);
+        // Frayed all round, with a few tears that reach far up.
+        let notch = |u: f32| {
+            (fbm2_tile(u, 0.0, 30, 4, 3, seed ^ 0x33) - 0.38).max(0.0) + 2.6 * (fbm2_tile(u, 0.5, 7, 4, 2, seed ^ 0x34) - 0.56).max(0.0)
+        };
         // Down the outside, round the hem and back up the inside.
         let skirt = |i: usize, s: usize| {
             let inside = i >= rows;
             let v = if inside { (2 * rows - 1 - i) as f32 } else { i as f32 } / (rows - 1) as f32;
             let (u, a) = ((s % around) as f32 / around as f32, s as f32 * TAU / around as f32);
-            let fold = 0.055 * (a * pleat + sag).sin() + 0.09 * (a * 3.0 - sag).sin() + 0.10 * (grad_fbm2_tile(u, v * 0.5, 9, 3, 2, seed ^ 0x35) - 0.5);
-            // Bulges out below its seat, then falls nearly straight.
-            let open = (v * 1.9).min(1.0);
-            let q = r * 0.93 + (wide - r * 0.93) * (0.62 * smooth(open) + 0.38 * v);
-            let hem = smooth((v - 0.80) / 0.20);
-            let thin = 0.0006 + 0.0008 * hem;
-            let q = q * (1.0 + fold * v) + if inside { -thin } else { hem * 0.0004 };
-            let y = -drop * v * (1.0 - 0.55 * notch(u) * v * v) + (0.13 * (a * 2.0 + sag).sin() + 0.05 * (a * 5.0 + sag).sin()) * drop * v;
+            let crease = grad_fbm2_tile(u, v * 0.5, 13, 3, 3, seed ^ 0x35) - 0.5;
+            let fold = 0.018 * (a * pleat + sag).sin() + 0.05 * (a * 3.0 - sag).sin() + 0.26 * crease;
+            // Stands off a little below its seat, then sinks back onto the stem.
+            let q = r * 0.93 + (wide - r * 0.93) * (smooth(v * 2.4) - 0.30 * smooth((v - 0.45) / 0.55));
+            let hem = smooth((v - 0.86) / 0.14);
+            let thin = 0.0004 + 0.0004 * hem;
+            // Never through the stem.
+            let q = (q * (1.0 + fold * v)).max(r * 1.05 + 0.0008) + if inside { -thin } else { hem * 0.0002 };
+            let y = -drop * v * (1.0 - (0.75 * notch(u) * v * v).min(0.7)) + (0.13 * (a * 2.0 + sag).sin() + 0.05 * (a * 5.0 + sag).sin()) * drop * v;
             at + Vec3::new(a.cos() * q, y, a.sin() * q)
         };
         let shade = |i: usize, s: usize| {
             let v = 1.0 - (i as f32 - rows as f32 + 0.5).abs() / rows as f32;
             let a = s as f32 * TAU / around as f32;
-            flesh.lerp(Vec3::new(0.66, 0.50, 0.20), v.powi(8) * 0.75) * (0.98 - 0.10 * v + 0.05 * (a * pleat + sag).sin() * v)
+            flesh.lerp(Vec3::new(0.66, 0.50, 0.20), v.powi(8) * 0.55) * (0.98 - 0.10 * v + 0.05 * (a * pleat + sag).sin() * v)
         };
         let ends = [at + Vec3::Y * (foot_r * 0.05), at - Vec3::Y * (foot_r * 0.05)];
         shell(&mut m, 2 * rows, around, ends, 2, skirt, shade, |i, s| on_stem(s as f32 / around as f32, 0.45 + 0.015 * i as f32), |_| 0.05);

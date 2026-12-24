@@ -3,9 +3,10 @@
 
 use glam::{Mat4, Vec2, Vec3};
 use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
-use crate::light::{luma, solve_light, Sent, Stage, Tint};
+use crate::light::{luma, solve_light, Blocked, Sent, Stage, Tint};
 use crate::rays::Solid;
-use crate::raster::{BakeMaterial, MipTex};
+use crate::raster::{BakeMaterial, GBuffer, MipTex};
+use crate::regions::Glows;
 use crate::impostor::bake_impostor;
 use sylva_core::{GeneratedAsset, LodLevel, LodSet, MeshData, StyleProfile};
 
@@ -107,6 +108,11 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     let bounds = crate::impostor::measure_bounds(asset);
     let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset) };
     let shine = stage.plant(asset, &sky.scene, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
+    let tall = [0.0, asset.graph.height().max(0.1)];
+    let glows = {
+        let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
+        crate::regions::measure(&stage, tall, crate::light::PLANT_PX, &stage.draw_plant(asset, [&bark, &leaf, &accent], true), &|p, sun| sky.scene.blocks(p, sun), &|_| true)
+    };
     let (mut levels, mut atlas) = if direct {
         let mut levels = build_specialized_lod_chain(asset);
         levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, false));
@@ -117,10 +123,10 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         let mut atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs);
         let mut levels = build_card_lods(asset, recipe, &atlas, &boughs);
         levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, true));
-        match_light(asset, &src, &mut atlas, &stage, &shine, &mut levels);
+        match_light(asset, &src, &mut atlas, &stage, &shine, &glows, &mut levels);
         (levels, Some(atlas))
     };
-    skin_far_levels(asset, &src, &stage, &shine, &mut levels, &mut atlas);
+    skin_far_levels(asset, &src, &stage, &shine, &glows, &mut levels, &mut atlas);
     let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, &sky.scene);
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
@@ -171,7 +177,8 @@ fn is_all_body(asset: &GeneratedAsset) -> bool {
 }
 
 /// Give the two far levels of a plant that is mostly solid a baked skin in place of its small parts.
-fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, shine: &[Vec3], levels: &mut [LodLevel], atlas: &mut Option<CardAtlas>) {
+#[allow(clippy::too_many_arguments)]
+fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, shine: &[Vec3], glows: &Glows, levels: &mut [LodLevel], atlas: &mut Option<CardAtlas>) {
     const FAR: [usize; 2] = [2, 3];
     let whole = if atlas.is_some() {
         // Cards on a body without branches are only what grows on its skin.
@@ -228,6 +235,22 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
         for (c, n) in mesh.colors.iter_mut().zip(&mesh.normals).chain(far.colors.iter_mut().zip(&far.normals)) {
             *c *= tint.at(*n);
         }
+        // The cards that stand off the skin are the level's own; its wood is about to be replaced.
+        let mut parts = vec![std::mem::take(mesh)];
+        parts.extend(on_skin.as_ref().map(|_| far.split_by_material(1)));
+        let mut solid = vec![Solid::new(&[&parts[0]])];
+        solid.extend(parts.get(1).zip(on_skin.as_ref()).map(|(m, (_, card))| Solid::cut_out(m, card.albedo.unwrap(), CARD_ALPHA_CUTOFF)));
+        let draw = |gb: &mut GBuffer, parts: &[MeshData]| {
+            gb.draw(&parts[0], None, Mat4::IDENTITY, Vec3::ONE, &mat);
+            if let (Some(cards), Some((_, card))) = (parts.get(1), &on_skin) {
+                gb.draw(cards, None, Mat4::IDENTITY, Vec3::ONE, card);
+            }
+        };
+        fit_regions(stage, height, glows, px, &mut parts, true, &draw, &|p, sun| solid.iter().any(|s| s.blocks(p.into(), sun.into())));
+        if on_skin.is_some() {
+            *far = parts.pop().unwrap();
+        }
+        *mesh = parts.pop().unwrap();
     }
     if let Some(a) = atlas {
         for (img, skin) in [(&mut a.albedo, &skins.albedo), (&mut a.normal, &skins.normal), (&mut a.orm, &skins.orm), (&mut a.sss, &skins.sss)] {
@@ -269,7 +292,7 @@ fn flatten(normal: &sylva_core::ImageBuf, share: f32) -> sylva_core::ImageBuf {
 /// Matching the cards twig by twig is not enough. The leaves one sees of a plant face the viewer, and against the light
 /// they show their shaded side; a card keeps the leaves it was drawn with. From most sides that evens the light out: too
 /// dark with the sun behind the camera, too bright against it. Flatter normals give the contrast back.
-fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtlas, stage: &Stage, shine: &[Vec3], levels: &mut [LodLevel]) {
+fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtlas, stage: &Stage, shine: &[Vec3], glows: &Glows, levels: &mut [LodLevel]) {
     const FLATNESS: [f32; 5] = [0.0, 0.2, 0.35, 0.5, 0.65];
     let height = asset.graph.height().max(0.1);
     let bright: Vec<f32> = shine.iter().map(|c| luma(*c)).collect();
@@ -334,6 +357,52 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
             }
         }
     }
+
+    // Now region by region.
+    let tex = [MipTex::colour(&atlas.albedo), MipTex::new(&atlas.normal), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss)];
+    let bark = src.bark(asset);
+    let card = BakeMaterial { tint_range: (0.0, 4.2), albedo: Some(&tex[0]), normal: Some(&tex[1]), orm: Some(&tex[2]), sss: Some(&tex[3]), alpha_cut: CARD_ALPHA_CUTOFF, two_sided: true, ..src.leaf(asset) };
+    let draw = |gb: &mut GBuffer, parts: &[MeshData]| {
+        gb.draw(&parts[0], None, Mat4::IDENTITY, Vec3::ONE, &bark);
+        gb.draw(&parts[1], None, Mat4::IDENTITY, Vec3::ONE, &card);
+    };
+    for (li, level) in levels.iter_mut().enumerate() {
+        let px = (2.0 * stage.radius / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(128.0, 1024.0) as usize;
+        let mut parts = [level.mesh.split_by_material(0), level.mesh.split_by_material(1)];
+        let other = level.mesh.split_by_material(2);
+        let solid = [Solid::new(&[&parts[0]]), Solid::cut_out(&parts[1], &tex[0], CARD_ALPHA_CUTOFF)];
+        fit_regions(stage, height, glows, px, &mut parts, stage.all_body, &draw, &|p, sun| solid.iter().any(|s| s.blocks(p.into(), sun.into())));
+        let [mut mesh, cards] = parts;
+        mesh.append(&cards);
+        mesh.append(&other);
+        level.mesh = mesh;
+    }
+}
+
+/// Fits the light of `parts`, wood first, to the plant's region by region. Each round measures what the last one did, and
+/// the round whose worst look is best counts.
+#[allow(clippy::too_many_arguments)]
+fn fit_regions(stage: &Stage, height: f32, glows: &Glows, px: usize, parts: &mut [MeshData], wood_too: bool, draw: &(dyn Fn(&mut GBuffer, &[MeshData]) + Sync), blocked: Blocked) {
+    const ROUNDS: usize = 4;
+    let px = px.min(384);
+    let tall = [0.0, height];
+    let scale = (crate::light::PLANT_PX as f32 / px as f32).powi(2);
+    let mut best: Option<(f32, Vec<MeshData>)> = None;
+    for round in 0..=ROUNDS {
+        let got = crate::regions::measure(stage, tall, px, &|gb| draw(gb, parts), blocked, &|p| wood_too || p.foliage > 0.5);
+        let off = crate::regions::worst(glows, &got);
+        if std::env::var_os("SYLVA_LOD_LIGHT").is_some() {
+            eprintln!("  round {round}: worst look off by {:.1}%", off * 100.0);
+        }
+        if best.as_ref().is_none_or(|b| off < b.0) {
+            best = Some((off, parts.to_vec()));
+        }
+        if round < ROUNDS {
+            let fit = crate::regions::Fit::solve(glows, &got, scale);
+            parts.iter_mut().for_each(|m| fit.onto(stage, tall, m, |mat| wood_too || mat == 1));
+        }
+    }
+    parts.clone_from_slice(&best.unwrap().1);
 }
 
 /// The plant as one mesh, each part with its material.

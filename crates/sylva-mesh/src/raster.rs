@@ -135,6 +135,8 @@ pub struct GSample {
     pub normal: Vec3,
     /// The mesh's own normal: bumps in the texture do not move the surface.
     pub surface: Vec3,
+    /// A two-sided surface seen from behind: both normals are the mesh's turned round.
+    pub turned: bool,
     pub ao: f32,
     /// Share of the open sky's light on the side that is seen, and on the other.
     pub sky: [f32; 2],
@@ -148,6 +150,7 @@ const EMPTY: GSample = GSample {
     albedo: Vec3::ZERO,
     normal: Vec3::ZERO,
     surface: Vec3::ZERO,
+    turned: false,
     ao: 1.0,
     sky: [1.0; 2],
     rough: 0.8,
@@ -329,6 +332,7 @@ impl GBuffer {
                         albedo,
                         normal: n,
                         surface,
+                        turned: mat.two_sided && area > 0.0,
                         ao: orm.x,
                         rough: orm.y,
                         sss: mat.sss.map_or(if mat.is_foliage { 0.7 } else { 0.0 }, |t| t.data(st, lod).x),

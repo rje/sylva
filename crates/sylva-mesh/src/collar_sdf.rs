@@ -19,6 +19,8 @@ pub struct SdfUnionResult {
     pub fork_y_range: Option<(f32, f32)>,
     /// Maps branch index `i` -> arc length along branch `i` where SDF stub ends.
     pub unioned_bough_stubs: HashMap<usize, f32>,
+    /// How far the bark's ridges stand out at the foot of the trunk. Thinner stems have them in proportion.
+    pub relief: f32,
 }
 
 #[derive(Clone, Copy)]
@@ -1316,5 +1318,6 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         trunk_cut_y,
         fork_y_range,
         unioned_bough_stubs,
+        relief: (recipe.bark.displacement_amp * 2.25).min(dx_hint * 0.85),
     })
 }

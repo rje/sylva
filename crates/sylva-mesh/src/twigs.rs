@@ -203,15 +203,17 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
     let base = f.color_for_season(t.season);
     let spin = t.rng.next_f32();
     // In the shade inside the crown a needle is a sliver; out in the light it has its true shape.
-    let whole = t.lush > 0.92 && !t.draft;
+    let whole = t.lush > 0.62 && !t.draft;
     // Slivers in the shade are widened a little to stand for their neighbours.
-    let n = if whole { n } else { n / 2 };
+    let n = if whole { n } else { n * 3 / 4 };
     for i in 0..n {
         let u = bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / n as f32;
         let (at, tan) = (sample_poly(pts, u), tangent(pts, u));
         let (flat, up) = across(tan);
         // All round the shoot; those from the underside curve out to the sides.
         let a = (spin + i as f32 * 0.618_034).fract() * TAU;
+        // They stand closest along the top, where they hide the shoot.
+        let a = a + 0.55 * a.cos();
         let ring = (flat * a.cos() + up * if a.sin() < 0.0 { a.sin() * 0.45 } else { a.sin() }).normalize_or(up);
         let end = ((u - 0.90) / 0.10).max(0.0);
         let mut c = leaf_tint(f, t.season, base, u, true, &mut t.rng);
@@ -219,7 +221,7 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
             // The new year's growth.
             c = c.lerp(f.color_for_season(Season::Spring) * 1.7, 0.8);
         }
-        let d = (tan * (0.85 + 0.9 * end + 0.25 * a.sin().max(0.0)) + ring * 0.80 + up * 0.12 + t.rng.unit_vec3() * 0.14).normalize_or(tan);
+        let d = (tan * (0.80 + 0.9 * end + 0.45 * a.sin().max(0.0)) + ring * 0.80 + up * 0.12 + t.rng.unit_vec3() * 0.14).normalize_or(tan);
         let l = f.leaf_length * t.rng.range(0.78, 1.15) * (1.0 - 0.25 * end);
         let side = d.cross(ring).normalize_or(flat);
         needle(&mut t.out.foliage, at, d * l, side * (f.leaf_width * if whole { 0.5 } else { 0.75 }), up, c, 0.55 + 0.45 * u, whole);
@@ -419,19 +421,18 @@ fn acorns(t: &mut Twig, tip: Vec3, tan: Vec3, season: Season) {
         let dir = (-SKY * 0.6 + Vec3::new(a.cos(), a.sin(), 0.0) * 0.7).normalize();
         let (len, r) = (t.recipe.own("acorn_length", 0.0245) * t.rng.range(0.92, 1.08), t.rng.range(0.0065, 0.0080));
         let turn = Quat::from_rotation_arc(Vec3::Y, dir);
-        let mut lathe = |profile: &[(f32, f32)], ends: [f32; 2], color: Vec3, bumps: f32| {
-            let sides = if bumps > 0.0 { 16 } else { 12 };
+        let mut lathe = |profile: &[(f32, f32)], ends: [f32; 2], color: Vec3, cup: bool| {
+            let sides = 12;
             shell(
                 &mut t.out.accent, profile.len(), sides, ends.map(|y| at + turn * (Vec3::Y * y)), 2,
                 |i, s| {
                     let a = s as f32 / sides as f32 * TAU;
-                    let k = 1.0 + bumps * if (i + s) % 2 == 0 { 1.0 } else { -1.0 };
-                    at + turn * Vec3::new(a.cos() * profile[i].1 * k, profile[i].0, a.sin() * profile[i].1 * k)
+                    at + turn * Vec3::new(a.cos() * profile[i].1, profile[i].0, a.sin() * profile[i].1)
                 },
                 |i, s| {
-                    if bumps > 0.0 {
-                        // Grey-brown scales with dark gaps between them.
-                        color * if (i + s) % 2 == 0 { 1.45 } else { 0.55 }
+                    if cup {
+                        // Dark between the scales that cover it.
+                        color * 0.5
                     } else {
                         // Fine stripes from end to end, paler where the cup covered it.
                         color * (1.0 + 0.07 * (s as f32 * 2.4).sin()) * (1.18 - 0.30 * i as f32 / profile.len() as f32)
@@ -446,14 +447,43 @@ fn acorns(t: &mut Twig, tip: Vec3, tan: Vec3, season: Season) {
             &[(len * 0.10, r * 0.6), (len * 0.28, r * 0.95), (len * 0.50, r), (len * 0.70, r * 0.91), (len * 0.86, r * 0.66), (len * 0.95, r * 0.36), (len * 0.98, r * 0.13)],
             [len * 0.05, len * 1.06],
             nut,
-            0.0,
+            false,
         );
-        lathe(
-            &[(0.0, r * 0.45), (len * 0.045, r * 0.80), (len * 0.10, r * 1.00), (len * 0.16, r * 1.12), (len * 0.22, r * 1.18), (len * 0.28, r * 1.19), (len * 0.34, r * 1.15), (len * 0.335, r * 0.94)],
-            [-0.001, len * 0.30],
-            Vec3::new(0.19, 0.16, 0.105),
-            0.045,
-        );
+        let felt = Vec3::new(0.19, 0.16, 0.105);
+        let cup = [(0.0, r * 0.45), (len * 0.045, r * 0.80), (len * 0.10, r * 1.00), (len * 0.16, r * 1.12), (len * 0.22, r * 1.18), (len * 0.28, r * 1.19), (len * 0.34, r * 1.15), (len * 0.335, r * 0.94)];
+        lathe(&cup, [-0.001, len * 0.30], felt, true);
+        if t.draft {
+            continue;
+        }
+        // Small pointed scales pressed flat, each row covering the feet of the next, crowded toward the rim.
+        let wall = |y: f32| {
+            let i = cup[..7].partition_point(|c| c.0 < y).clamp(1, 6);
+            let (a, b) = (cup[i - 1], cup[i]);
+            a.1 + (b.1 - a.1) * ((y - a.0) / (b.0 - a.0)).clamp(0.0, 1.0)
+        };
+        for i in 0..84 {
+            let u = (i as f32 + 0.5) / 84.0;
+            let a = i as f32 * 2.399_963 + t.rng.range(-0.12, 0.12);
+            let (y, long) = (len * (0.012 + 0.29 * u.powf(0.8)), len * (0.085 - 0.030 * u) * t.rng.range(0.85, 1.15));
+            let wide = (wall(y) * 0.30).min(long * 0.62);
+            let (out, side) = (Vec3::new(a.cos(), 0.0, a.sin()), Vec3::new(-a.sin(), 0.0, a.cos()));
+            let (v0, i0) = (t.out.accent.positions.len(), t.out.accent.indices.len());
+            let shade = t.rng.range(0.85, 1.2);
+            for (x, along, lift, tone) in [(0.0f32, -0.10f32, 0.01f32, 0.55f32), (-1.0, 0.30, 0.015, 0.95), (1.0, 0.30, 0.015, 0.95), (0.0, 0.35, 0.085, 1.25), (0.0, 1.0, 0.055, 1.55)] {
+                let h = y + long * along;
+                let p = out * (wall(h) + r * lift) + side * (wide * x) + Vec3::Y * h;
+                let m = &mut t.out.accent;
+                m.positions.push(at + turn * p);
+                m.normals.push(Vec3::ZERO);
+                m.uvs.push(Vec2::new(0.5 + 0.5 * x, along.max(0.0)));
+                m.colors.push(felt * (shade * tone));
+                m.wind_weights.push(0.9);
+                m.mat_ids.push(2);
+            }
+            let b = v0 as u32;
+            t.out.accent.indices.extend([b, b + 1, b + 3, b, b + 3, b + 2, b + 1, b + 4, b + 3, b + 3, b + 4, b + 2]);
+            smooth_normals(&mut t.out.accent, v0, i0);
+        }
     }
 }
 

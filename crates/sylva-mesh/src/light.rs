@@ -206,6 +206,9 @@ pub(crate) const STEP: f32 = 0.0005;
 /// Does anything keep the sun, which stands in this direction, from this point?
 pub(crate) type Blocked<'a> = &'a (dyn Fn(Vec3, Vec3) -> bool + Sync);
 
+/// Size the plant itself is drawn at to be measured.
+pub(crate) const PLANT_PX: usize = 256;
+
 /// The frame a plant is measured in.
 pub(crate) struct Stage {
     pub center: Vec3,
@@ -256,9 +259,14 @@ impl Stage {
 
     /// Light from the plant itself, every twig in full. `mats` are wood, leaves, flowers and fruit.
     pub fn plant(&self, asset: &GeneratedAsset, scene: &Scene, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<Vec3> {
-        const PX: usize = 256;
+        self.measure(PLANT_PX, &self.draw_plant(asset, mats, foliage), &|p, sun| scene.blocks(p, sun)).iter().map(Sent::total).collect()
+    }
+
+    /// Draws the plant itself into a frame [`PLANT_PX`] wide.
+    pub fn draw_plant<'a>(&'a self, asset: &'a GeneratedAsset, mats: [&'a BakeMaterial<'a>; 3], foliage: bool) -> impl Fn(&mut GBuffer) + Sync + 'a {
+        const PX: usize = PLANT_PX;
         let org = &asset.graph.organs;
-        let draw = |gb: &mut GBuffer| {
+        move |gb: &mut GBuffer| {
             let v = gb.view;
             // Find the visible triangles first, then shade only those.
             let mut parts: BTreeMap<(u32, u8), Vec<u32>> = BTreeMap::new();
@@ -279,7 +287,6 @@ impl Stage {
                 let tint = crate::cards::instance_tint(org.seasonal_tint[i]);
                 gb.draw([&p.wood, &p.foliage, &p.accent][part as usize], Some(&tris), org.matrix(i), tint, mats[part as usize]);
             }
-        };
-        self.measure(PX, &draw, &|p, sun| scene.blocks(p, sun)).iter().map(Sent::total).collect()
+        }
     }
 }

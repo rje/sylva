@@ -475,6 +475,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
             let mut parent_tan_opt: Option<Vec3> = None;
             let mut parent_out_n_opt: Option<Vec3> = None;
             let mut collar_len = 0.0f32;
+            // Where the branch comes out of its parent's bark: the collar swells from there, not from the pith.
+            let mut collar_from = 0.0f32;
             if !sdf_trimmed
                 && !is_trunk
                 && !is_root
@@ -484,7 +486,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 && let Some(pid) = graph.branches.parent[i]
                 && (pid.0 as usize) < bcount
             {
-                let (_, ptan, prad) =
+                let (pith, ptan, prad) =
                     graph.branches.sample(pid, graph.branches.parent_t[i]);
                 let r0 = rads[0].max(0.004);
                 // The bark that is there to hide in can be thinner than planned, most of all near a tip.
@@ -505,7 +507,23 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 };
                 hidden_root = Some((p_root, r_root));
                 fillet_applied = true;
+                if graph.branches.role[pid.0 as usize] == BranchRole::Trunk && !is_acute {
+                    let off = |p: Vec3| ((p - pith) - ptan * (p - pith).dot(ptan)).length();
+                    let mut s = p_root.distance(pts[0]);
+                    let mut k = 0;
+                    while k + 1 < pts.len() && off(pts[k + 1]) < prad {
+                        s += pts[k].distance(pts[k + 1]);
+                        k += 1;
+                    }
+                    if k + 1 < pts.len() {
+                        let (a, b) = (off(pts[k]), off(pts[k + 1]));
+                        collar_from = s + pts[k].distance(pts[k + 1]) * ((prad - a) / (b - a).max(1e-4)).clamp(0.0, 1.0);
+                        collar_len = collar_from + (r0 * 3.5).max(0.05);
+                    }
+                }
             }
+            // 1 at the parent's bark, 0 where the collar ends.
+            let in_collar = move |s: f32| 1.0 - ((s - collar_from) / (collar_len - collar_from).max(1e-4)).clamp(0.0, 1.0);
 
             let (mut raw_rp, mut raw_rr, mut raw_rs) = resample_curve(pts, rads, subdiv);
             if let Some((p, r)) = hidden_root {
@@ -595,11 +613,11 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 let t = ri as f32 / (r_pts.len() - 1).max(1) as f32;
                 let (_tan, r_vec, s_vec) = frames[ri];
                 let mut rad = r_rads[ri];
-                // Flush splice ramp (0.97 -> 1.00 over 0.10m): eliminates dark circular ring crease at SDF-to-RMF seam!
-                if (is_bough_sdf_trim || (sdf_trimmed && is_trunk)) && r_s[ri] < 0.10 {
-                    let tf = (r_s[ri] / 0.10).clamp(0.0, 1.0);
-                    let smooth_tf = tf * tf * (3.0 - 2.0 * tf);
-                    rad *= 0.97 + 0.03 * smooth_tf;
+                // The tube starts well inside the sculpted sleeve and widens while the sleeve narrows, so that they cross at
+                // a shallow angle and the tube's open end stays hidden.
+                if (is_bough_sdf_trim || (sdf_trimmed && is_trunk)) && r_s[ri] < 0.16 {
+                    let tf = (r_s[ri] / 0.16).clamp(0.0, 1.0);
+                    rad *= 0.84 + 0.16 * tf * (2.0 - tf);
                 }
                 // Smooth elliptical branch collar flare nestling child organically inside parent (zero deadwood bloat!)
                 if !fillet_applied && !sdf_trimmed && !is_trunk && !is_root && !is_whip && !graph.branches.dead[i] && t < 0.44 {
@@ -667,7 +685,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     // Sculpted organic trumpet-bell collar flare + raised upper crotch bark ridge (kills pipe-into-pipe look!)
                     let mut collar_sw = 0.0f32;
                     if fillet_applied && collar_len > 0.0 && r_s[ri] < collar_len {
-                        let sw = (1.0 - r_s[ri] / collar_len).powf(1.70);
+                        let sw = in_collar(r_s[ri]).powf(1.70);
                         collar_sw = sw;
                         let is_acute_f = recipe.collar.acute
                             || parent_tan_opt.is_some_and(|ptan| frames[0].0.dot(ptan).abs() > 0.72);
@@ -729,19 +747,25 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
 
                     // Seamless centerline-relative bark macro-displacement (ZERO horizontal UV or groove seam across SDF splice!)
                     let world_ang = radial.z.atan2(radial.x);
-                    let eff_disp_amp = if is_bough_sdf_trim && r_s[ri] < 0.24 {
-                        let df = (r_s[ri] / 0.24).clamp(0.0, 1.0);
-                        recipe.bark.displacement_amp * (1.0 - 0.28 * df)
-                    } else {
-                        disp_amp
-                    };
+                    // A thinner stem has the same number of ridges, each narrower, so they stand out less. Where a tube
+                    // carries on from a sculpted fork it starts with the fork's own relief.
+                    let girth = (r_rads[ri] / trunk_r0).min(1.0);
+                    let own = disp_amp * 2.15;
+                    let eff_disp_amp = girth
+                        * match &sdf_union {
+                            Some(sdf) if sdf_trimmed && !draft => {
+                                let t = ((r_s[ri] - 0.10) / 0.60).clamp(0.0, 1.0);
+                                sdf.relief + (own - sdf.relief) * t * t * (3.0 - 2.0 * t)
+                            }
+                            _ => own,
+                        };
                     let disp = if eff_disp_amp > 0.0 && rad >= 0.04 {
                         bark_cyl_displacement(
                             ang,
                             place.along * 1.35,
                             recipe.bark.displacement_freq,
                             recipe.bark.style,
-                            seed.wrapping_add(i as u32 * 13),
+                            if sdf_trimmed { seed } else { seed.wrapping_add(i as u32 * 13) },
                         ) * ((rad - 0.04) / 0.04).clamp(0.0, 1.0)
                     } else {
                         0.0
@@ -754,7 +778,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                         (Some((ridge, _)), Some(orange)) if !draft => (1.0 - orange) * (ridge - 0.5) * plate_depth(rad),
                         _ => 0.0,
                     };
-                    local_r = (local_r + disp * eff_disp_amp * 2.15 + plate_relief).max(0.002);
+                    local_r = (local_r + disp * eff_disp_amp + plate_relief).max(0.002);
 
                     let pos = p + origin_shift + radial * local_r;
                     m.positions.push(pos);
@@ -779,7 +803,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     let mut col = lower.lerp(bark_upper, upper_blend);
                     // Smooth collar bark blend into parent stem at non-SDF junctions (eliminates sharp color cut!)
                     if fillet_applied && collar_len > 0.0 && r_s[ri] < collar_len {
-                        let cb_w = (1.0 - r_s[ri] / collar_len).powf(1.6) * 0.82;
+                        let cb_w = in_collar(r_s[ri]).powf(1.6) * 0.82;
                         let p_h_frac = (pts[0].y / total_h).clamp(0.0, 1.0);
                         let p_noise_t = (world_ang * 3.0 + pts[0].y * 1.1).sin() * 0.10
                             + (world_ang * 7.0 - pts[0].y * 2.3).cos() * 0.055
@@ -956,7 +980,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 m.normals[i1] = avg;
                 if fillet_applied && collar_len > 0.0 && along < collar_len
                     && let Some(p_out_n) = parent_out_n_opt {
-                        let w = (1.0 - along / collar_len).powf(1.6) * 0.65;
+                        let w = in_collar(along).powf(1.6) * 0.65;
                         for si in 0..=sides {
                             let vi = base_v + ri * ring_stride + si;
                             let n = m.normals[vi];

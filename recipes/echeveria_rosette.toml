@@ -41,8 +41,8 @@ roughness = 0.64                  # PBR roughness [0.2..1.0]
 
 # Each seed draws its own plant from these ranges, chosen so that finished plants measure inside quality/species.
 [individuals]
-height = [0.056, 0.068]
-leaf_length = [0.045, 0.054]
+height = [0.056, 0.066]
+leaf_length = [0.047, 0.054]
 leaf_width = [0.0185, 0.020]
 leaf_count = [46, 66]
 offset_count = [1.6, 5.4]

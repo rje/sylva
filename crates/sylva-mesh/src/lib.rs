@@ -29,6 +29,7 @@ pub mod raster;
 mod simplify;
 mod skin;
 mod rays;
+mod regions;
 mod sky;
 pub mod surfaces;
 pub mod textures;

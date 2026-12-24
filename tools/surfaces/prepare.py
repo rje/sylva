@@ -178,9 +178,9 @@ def skin(name, folder):
     x = np.abs(np.linspace(-1, 1, w))[None, :, None]
     green = green ** 0.9 * hue ** 0.1 * (0.94 + 0.16 * (1 - x)) * (1 + (1 - x) * np.array([0.07, 0.03, -0.03]))
 
-    # Cork: feathered patches of the real thing, at random.
-    plain = [("46719695", (200, 440, 330, 770)), ("46719695", (215, 995, 345, 1185)), ("46719695", (325, 1360, 455, 1600)),
-             ("46719663", (425, 120, 565, 740)), ("28394341", (730, 1250, 905, 1600)), ("28394341", (650, 1560, 800, 1890))]
+    # Cork: feathered patches of the real thing, at random. All from the one photo that is sharp at this size; patches of
+    # the others beside them looked smeared.
+    plain = [("46719695", (200, 440, 330, 770)), ("46719695", (215, 995, 345, 1185)), ("46719695", (325, 1360, 455, 1600))]
     total, weight = np.zeros((h, w, 3), np.float32), np.full((h, w, 1), 1e-6, np.float32)
     for k in range(700):
         pick = rng.integers(len(plain))
@@ -191,6 +191,8 @@ def skin(name, folder):
         p = p / p.mean((0, 1)) * (0.88 * np.array([0.215, 0.150, 0.112]) + 0.12 * p.mean((0, 1)))
         if rng.random() < 0.5:
             p = p[:, ::-1]
+        if rng.random() < 0.5:
+            p = p[::-1]
         r = np.hypot(*np.meshgrid(np.linspace(-1, 1, p.shape[1]), np.linspace(-1, 1, p.shape[0])))
         m = np.clip((1 - r) * 5, 0, 1)[..., None] ** 2 * (0.3 + rng.random())
         yy, xx = (rng.integers(h) + np.arange(p.shape[0])) % h, rng.integers(-s // 2, w - s // 2) + np.arange(p.shape[1])
@@ -209,6 +211,9 @@ def skin(name, folder):
     along = (yy * AREOLES % 1 - 0.5) / AREOLES * 0.5
     across = np.linspace(-0.06, 0.06, w)
     near = np.hypot(along[:, None], across[None, :])
+    # Cork closes before the floor of a valley: the next rib wears another strip, where it could not go on.
+    side = np.minimum(np.arange(w), w - 1 - np.arange(w))[None, :] / w
+    f = f - 5.0 * np.exp(-(side / (0.045 + 0.05 * noise(2, 26))) ** 2)
     f = f + 3.4 * np.exp(-(across[None, :] / 0.021) ** 2) + 2.2 * np.exp(-(near / 0.0085) ** 2)
     limit = np.array([5.0, 2.3, -0.75])
     # Rows run down the picture and v up the stem.
@@ -241,11 +246,6 @@ def skin(name, folder):
             rows, cols = (py + gy) % h, np.clip(px + gx, 0, w - 1)
             c[rows, cols] = c[rows, cols] * (1 - m[..., None]) + stamp * m[..., None]
             z[rows, cols] += 0.00022 * m
-        # A thin corky line runs along the floor of the valley, broken here and there.
-        edge = np.minimum(np.arange(w), w - 1 - np.arange(w))[None, :]
-        wide = 3.0 + 5.0 * np.clip(line - 0.35, 0, 1)
-        m = np.clip(wide - edge, 0, 1) * np.clip((line - 0.33) * 12, 0, 1)
-        c = c * (1 - m[..., None]) + np.array([0.42, 0.37, 0.33]) * m[..., None]
         # Cork with a sharp edge, a pale rim inside it, and a thin darker line of drying skin outside.
         inside = np.clip(over / 0.05 + 0.5, 0, 1)
         rim = np.exp(-((over - 0.12) / 0.13) ** 2) * np.clip(noise(12, 60) * 1.6 - 0.1, 0.15, 1)
@@ -267,6 +267,11 @@ def skin(name, folder):
             rows, cols = (int((k + 0.5) / AREOLES * h) + gy) % h, w // 2 + gx
             c[rows, cols] = c[rows, cols] * (1 - m) + stamp * 0.8 * m
         z = z + 0.0009 * np.clip((0.0065 - q) / 0.004, 0, 1)
+        # The floor of a valley looks the same on every strip: dark, dry skin.
+        m = np.clip(1.25 - side / (0.030 + 0.035 * line), 0, 1)
+        m = m * m * (3 - 2 * m)
+        c = c * (1 - m[..., None]) + np.array([0.200, 0.180, 0.125]) * m[..., None]
+        z = z * (1 - m)
         colors.append(c)
         reliefs.append(z)
     full = lambda a: np.pad(np.concatenate(a, 1), ((0, 0), (0, SIZE - n)) + ((0, 0),) * (a[0].ndim - 2), mode="edge")

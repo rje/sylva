@@ -31,6 +31,9 @@ const STRIPS: [(u8, u8); 5] = [(0, 0), (1, 0), (1, 1), (2, 1), (2, 2)];
 const TILE: f32 = 0.5;
 const CUSHIONS: f32 = 18.0;
 
+/// The turn from one part to the next in a spiral.
+const GOLDEN: f32 = 2.399_963;
+
 pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     let mut plant = Plant::new(recipe, seed, age);
     let mut rng = plant.lineage.rng(0xCAC7);
@@ -168,7 +171,7 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
         // Between twins there is no valley yet, only the round back of the rib they come from.
         let shared = (parts[k].0 > 0 && q > c) || (parts[k].0 < 0 && q < c);
         let crest = if shared { crest.max((1.0 - apart(i, k)) * (0.90 + 0.10 * (1.0 - (1.0 - x) * (1.0 - x)))) } else { crest };
-        let flat = smooth(run[i] / (neck * 0.7).max(0.02)).max(if neck > 0.0 { 0.0 } else { 0.8 });
+        let flat = if neck > 0.0 { smooth((run[i] - neck * 0.65) / (neck * 0.6)) } else { 0.8 + 0.2 * smooth(run[i] / 0.02) };
         let depth = 0.23 * flat * (0.45 + 0.55 * smooth((total - run[i]) / 0.25));
         // Both sides of a valley must meet, so what sets one rib apart fades out toward its edges.
         let own = 0.012 * (run[i] * 9.0 + wobble[k]).sin() * (PI * q).sin();
@@ -185,7 +188,7 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
         // The newest growth is a fresher green.
         c = c.lerp(skin.green * Vec3::new(0.92, 1.12, 0.80), smooth(1.0 - (total - run[i]) / 0.5) * 0.7);
         if neck > 0.0 {
-            c = c.lerp(skin.cork * 0.34, 1.0 - smooth((run[i] - neck * 0.55) / (neck * 0.5)));
+            c = c.lerp(skin.cork * 0.55, 1.0 - smooth((run[i] - neck * 0.80) / (neck * 0.45)));
         }
         c
     };
@@ -321,20 +324,20 @@ fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32,
     // Any tighter and the inside of the bend folds over itself.
     let bend = r * rng.range(1.45, 2.2);
     let start = core + out * (trunk_r * 0.62);
-    let straight = trunk_r * 0.38 + 0.03;
+    let straight = trunk_r * 0.38 + 0.08;
     let arc = bend * PI * 0.5;
     let length = straight + arc + tall;
     let tilt = rng.range(-0.02, 0.10);
     let across = out.cross(Vec3::Y);
     let sway = rng.range(-0.06, 0.06);
-    let neck = straight + 0.05;
+    let neck = straight + 0.02;
     let waist = rng.range(0.0, TAU);
     let shape = |s: f32| {
         let past = (s - straight).clamp(0.0, arc) / bend;
         let up = (s - straight - arc).max(0.0);
         let p = start + out * (s.min(straight) + bend * past.sin() + up * tilt) + Vec3::Y * (bend * (1.0 - past.cos()) + up - 0.05 * smooth(s / arc) * (1.0 - smooth(s / length))) + across * (sway * up * up / tall);
-        // Pinched where it joins the trunk, then full width almost at once.
-        let full = 0.70 + 0.30 * smooth((s - neck * 0.6) / (r * 1.3));
+        // A narrow woody neck where it joins the trunk, then full width almost at once.
+        let full = 0.50 + 0.50 * smooth((s - straight * 0.80) / (r * 1.25));
         (p, r * full * (1.0 + 0.022 * (s * 6.0 + waist).sin()) * (1.0 - 0.10 * smooth((s - length * 0.6) / (length * 0.4))))
     };
     let steps = if draft { 14 } else { (length / 0.055) as usize + 6 };
@@ -348,29 +351,51 @@ fn arm(m: &mut MeshData, core: Vec3, trunk_r: f32, out: Vec3, r: f32, tall: f32,
 /// `long` and `many` scale the spines' length and number.
 fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) -> MeshData {
     let mut m = MeshData::default();
-    let wool = [Vec3::new(0.34, 0.28, 0.20), Vec3::new(0.300, 0.275, 0.235), Vec3::new(0.150, 0.138, 0.120)][kind] * rng.range(0.9, 1.1);
+    let wool = [Vec3::new(0.24, 0.185, 0.115), Vec3::new(0.150, 0.128, 0.098), Vec3::new(0.085, 0.076, 0.064)][kind] * rng.range(0.9, 1.1);
     // The foot of the cushion is the part's origin.
     let r = [0.0084, 0.0082, 0.0066][kind];
-    let tall = [0.0066, 0.0070, 0.0050][kind];
+    let tall = [0.0060, 0.0052, 0.0040][kind];
     flake(&mut m, Vec3::Y * (0.3 * tall + 0.0003), Vec3::Y, r, tall, wool, rng);
     let count = |n: f32| (n * many).round() as usize;
-    let (flat, centre) = if draft { (6, 2) } else { [(count(18.0), count(10.0)), (count(17.0), count(8.0)), (count(9.0), count(4.0))][kind] };
+    let (flat, centre) = if draft { (6, 2) } else { [(count(18.0), count(10.0)), (count(19.0), count(6.0)), (count(10.0), count(3.0))][kind] };
+    let turn = rng.range(0.0, TAU);
+    // Felt: short hairs all over the cushion, so that its outline is soft.
+    for i in 0..if draft { 0 } else { 46 } {
+        let (a, q) = (i as f32 * GOLDEN, ((i as f32 + 0.5) / 46.0).sqrt());
+        let out = Vec3::new(a.cos(), 0.0, a.sin());
+        let foot = out * (r * 0.86 * q) + Vec3::Y * (tall * (0.95 - 0.75 * q * q));
+        let way = (out * (0.35 + 0.9 * q) + Vec3::Y * 0.7 + rng.unit_vec3() * 0.5).normalize_or(Vec3::Y);
+        let side = way.any_orthonormal_vector() * 0.00045;
+        let v = m.positions.len() as u32;
+        for (p, shade) in [(foot - side, 0.8), (foot + side, 0.8), (foot + way * rng.range(0.0018, 0.0040), 1.5)] {
+            m.positions.push(p);
+            m.normals.push((way + Vec3::Y).normalize());
+            m.uvs.push(Vec2::new(0.5, 0.5));
+            m.colors.push(wool * shade);
+            m.wind_weights.push(0.0);
+            m.mat_ids.push(2);
+        }
+        m.indices.extend([v, v + 1, v + 2]);
+    }
     let mut spine = |around: f32, raise: f32, len: f32, r: f32| {
-        let len = len * long;
+        // Every cluster is its own: no two have the same star.
+        let (around, raise, len) = (around + rng.range(-0.16, 0.16), raise + rng.range(-0.13, 0.13), len * long * rng.range(0.80, 1.15));
         let d = Vec3::new(around.cos() * raise.cos(), raise.sin(), around.sin() * raise.cos());
         let x = d.any_orthonormal_vector();
         let z = d.cross(x);
         let (v, tone) = (m.positions.len() as u32, rng.range(0.75, 1.2));
         let (foot, tip) = match kind {
             0 => (Vec3::new(0.40, 0.27, 0.13), Vec3::new(0.62, 0.48, 0.27)),
-            1 => (Vec3::new(0.070, 0.050, 0.040), Vec3::new(0.44, 0.34, 0.24)),
-            _ => (Vec3::new(0.06, 0.05, 0.045), Vec3::new(0.20, 0.18, 0.16)),
+            1 => (Vec3::new(0.075, 0.045, 0.032), Vec3::new(0.20, 0.105, 0.060)),
+            _ => (Vec3::new(0.06, 0.05, 0.045), Vec3::new(0.10, 0.085, 0.075)),
         };
-        let sag = Vec3::Z * (-len * 0.08);
+        // Dark at the foot, pale along the middle, reddish toward the point.
+        let middle = [Vec3::new(0.55, 0.42, 0.22), Vec3::new(0.42, 0.33, 0.225), Vec3::new(0.21, 0.19, 0.165)][kind];
+        let sag = Vec3::Z * (-len * 0.10);
         for k in 0..3 {
             let a = k as f32 * TAU / 3.0;
             let n = x * a.cos() + z * a.sin();
-            for (p, c, t) in [(d * 0.001 + Vec3::Y * 0.0050 + n * r, foot, 0.0), (d * len + Vec3::Y * 0.0050 + sag + n * (r * 0.10), tip, 1.0)] {
+            for (p, c, t) in [(d * 0.001 + Vec3::Y * 0.0036 + n * r, foot, 0.0), (d * (len * 0.45) + Vec3::Y * 0.0036 + sag * 0.2 + n * (r * 0.72), middle, 0.45), (d * len + Vec3::Y * 0.0036 + sag + n * (r * 0.06), tip, 1.0)] {
                 m.positions.push(p);
                 m.normals.push(n);
                 m.uvs.push(Vec2::new(k as f32 / 3.0, t));
@@ -380,20 +405,21 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
             }
         }
         for k in 0..3u32 {
-            let (a, b) = (v + k * 2, v + (k + 1) % 3 * 2);
-            m.indices.extend([a, a + 1, b, b, a + 1, b + 1]);
+            let (a, b) = (v + k * 3, v + (k + 1) % 3 * 3);
+            for (a, b) in [(a, b), (a + 1, b + 1)] {
+                m.indices.extend([a, a + 1, b, b, a + 1, b + 1]);
+            }
         }
     };
     for i in 0..flat {
-        let a = (i as f32 + rng_at(i, 0.25)) * TAU / flat as f32;
-        spine(a, [0.75, 0.22, 0.25][kind] + rng_at(i + 40, 0.14), [0.028, 0.026, 0.019][kind] * (1.0 + rng_at(i + 80, 0.32)), [0.00055, 0.00085, 0.00085][kind]);
+        let a = turn + (i as f32 + rng_at(i, 0.25)) * TAU / flat as f32;
+        spine(a, [0.75, 0.22, 0.25][kind] + rng_at(i + 40, 0.14), [0.028, 0.021, 0.016][kind] * (1.0 + rng_at(i + 80, 0.32)), [0.00055, 0.00055, 0.00060][kind]);
     }
     for i in 0..centre {
-        // The longest spines point outward and down.
-        let a = -PI * 0.5 + (i as f32 / centre as f32 - 0.4) * 4.4 + rng_at(i + 120, 0.3);
-        // A few stout ones stand well clear of the rest.
-        let stout = if i < 4 { 1.0 } else { 0.0 };
-        spine(a, 0.75 + 0.2 * stout + rng_at(i + 160, 0.35), [0.041, 0.040, 0.030][kind] * (1.0 + 0.2 * stout + rng_at(i + 200, 0.22)), [0.00075, 0.0013, 0.0013][kind] * (1.0 + 0.8 * stout));
+        // One or two of the longest hang down; the others stand out every which way.
+        let stout = if i < 2 { 1.0 } else { 0.0 };
+        let a = if i < 2 { -PI * 0.5 + (i as f32 - 0.5) * 0.9 } else { turn + i as f32 * GOLDEN };
+        spine(a, 0.95 - 0.25 * stout + rng_at(i + 160, 0.35), [0.041, 0.040, 0.030][kind] * (1.0 + 0.2 * stout + rng_at(i + 200, 0.22)), [0.00075, 0.00085, 0.00085][kind] * (1.0 + 0.45 * stout));
     }
     m
 }
