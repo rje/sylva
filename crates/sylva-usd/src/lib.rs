@@ -601,7 +601,7 @@ fn build_manifest_json(
     let emitted_bone_count = if recipe.is_static { 0 } else { asset.graph.skeleton.len() };
     let impostor = sylva_core::impostor(asset, recipe).filter(|_| maps.atlas);
     let mut manifest = serde_json::json!({
-        "schema_version": "2.1",
+        "schema_version": "2.2",
         "species_id": asset.species_id,
         "display_name": asset.display_name,
         "family": recipe.family,
@@ -665,6 +665,17 @@ fn build_manifest_json(
         // Seasons whose impostor has colours of its own. The others look like summer.
         "season_maps": impostor.iter().flat_map(|i| i.maps.keys()).collect::<Vec<_>>(),
     });
+    if !asset.wind.is_still() {
+        // docs/05-delivery-contract.md, section 12.
+        manifest["wind"] = serde_json::json!({
+            "rows": asset.wind.flat(),
+            "gltf_vertex": ["TEXCOORD_2", "TEXCOORD_3"],
+            "gltf_instance": "_WIND",
+            "usd_vertex": ["st2", "st3"],
+            "usd_instance": "sylva:wind",
+            "usd_rows": "sylva:wind:rows",
+        });
+    }
     let lit = |p: &sylva_core::PrototypeMesh| [&p.wood, &p.foliage, &p.accent].iter().any(|m| !m.sky.is_empty());
     if !asset.graph.organs.sky.is_empty() || !asset.skeleton_mesh.sky.is_empty() || asset.prototypes.iter().any(lit) {
         // Share of the open sky's light that reaches a surface with normal n. A placed part multiplies two of them: its own, with n in
@@ -847,6 +858,15 @@ fn finish_props(data: &mut sdf::Data, prim_path: &str, props: Vec<tf::Token>) {
     }
 }
 
+/// The table of limbs that `primvars:st2` and `primvars:sylva:wind` point into. A plant that stands still has none.
+fn write_wind_rows(data: &mut sdf::Data, path: &str, asset: &GeneratedAsset, props: &mut Vec<tf::Token>) -> Result<()> {
+    if asset.wind.is_still() {
+        return Ok(());
+    }
+    let rows = asset.wind.block().iter().map(|v| gf::vec4f(v.x, v.y, v.z, v.w)).collect();
+    add_attr(data, path, "sylva:wind:rows", "float4[]", Value::Vec4fVec(rows), true, props)
+}
+
 fn apply_api_schemas(data: &mut sdf::Data, prim_path: &str, schemas: &[&str]) {
     let p = sdf::Path::new(prim_path).unwrap();
     if let Some(spec) = data.spec_mut(&p) {
@@ -933,6 +953,13 @@ fn write_mesh_prim(
             "vertex",
             &mut props,
         )?;
+    }
+
+    if mesh.wind.len() == mesh.positions.len() && mesh.wind.iter().any(|a| *a != sylva_core::wind::Address::STILL) {
+        for (k, name) in ["primvars:st2", "primvars:st3"].into_iter().enumerate() {
+            let v = mesh.wind.iter().map(|a| a.attributes()[k]).map(|v| gf::vec2f(v.x, v.y)).collect();
+            add_attr_with_interp(data, path, name, "texCoord2f[]", Value::Vec2fVec(v), "vertex", &mut props)?;
+        }
     }
 
     if !mesh.sky.is_empty() && mesh.sky.len() == mesh.positions.len() {
@@ -2136,13 +2163,14 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: Targe
     // Standard OpenUSD UsdSkel (SkelRoot + Skeleton + SkelBindingAPI) is preserved across BOTH standard & ue5.7!
     // Static non-instanced deadwood/debris export cleanly as Xform + staticMesh.
     create_prim(&mut data, &root_path, Some(if has_skel { "SkelRoot" } else { "Xform" }), Specifier::Def)?;
+    let mut rprops = Vec::new();
+    write_wind_rows(&mut data, &root_path, asset, &mut rprops)?;
     if is_ue57 && has_protos && !is_static {
         apply_api_schemas(&mut data, &root_path, &["NaniteAssemblyRootAPI"]);
-        let mut rprops = Vec::new();
         let mesh_type = if has_skel { "skeletalMesh" } else { "staticMesh" };
         add_attr(&mut data, &root_path, "unreal:naniteAssembly:meshType", "token", Value::Token(mesh_type.into()), true, &mut rprops)?;
-        finish_props(&mut data, &root_path, rprops);
     }
+    finish_props(&mut data, &root_path, rprops);
 
     let has_wood = !asset.skeleton_mesh.is_empty();
     let mut kids: Vec<&str> = Vec::new();
@@ -2416,6 +2444,10 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: Targe
                 }
             })
             .collect();
+        if !asset.wind.is_still() {
+            let held = (0..org.len()).map(|k| asset.wind.organ(k).to_vec4()).map(|v| gf::vec4f(v.x, v.y, v.z, v.w)).collect();
+            add_attr_with_interp(&mut data, &inst_path, "primvars:sylva:wind", "float4[]", Value::Vec4fVec(held), "varying", &mut iprops)?;
+        }
         // Pivot Painter 2.0 universal shader primvars (omitted cleanly on static deadwood `!has_skel`!)
         if has_skel {
             add_attr_with_interp(&mut data, &inst_path, "primvars:sylva:pivotPos", "float3[]", Value::Vec3fVec(pivot_positions), "varying", &mut iprops)?;
@@ -2451,6 +2483,10 @@ fn write_lod_meshes_layer(
     add_stage_meta(&mut data, "LODAssembly", "Sylva binary LOD0-LOD3 fallback meshes + impostor");
     set_prim_children(&mut data, "/", &["LODAssembly"]);
     create_prim(&mut data, "/LODAssembly", Some(if emit_skel { "SkelRoot" } else { "Xform" }), Specifier::Def)?;
+
+    let mut rprops = Vec::new();
+    write_wind_rows(&mut data, "/LODAssembly", asset, &mut rprops)?;
+    finish_props(&mut data, "/LODAssembly", rprops);
 
     let mut kids: Vec<String> = Vec::new();
     for lvl in &lods.levels {

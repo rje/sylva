@@ -197,7 +197,7 @@ fn extensions(doc: &Value, bin: &[u8], levels: bool, exists: &dyn Fn(&str) -> bo
                 let a = &doc["accessors"][index(id)];
                 let want = match key.as_str() {
                     "TRANSLATION" | "SCALE" => "VEC3",
-                    "ROTATION" | "_SKY" | "_TINT" => "VEC4",
+                    "ROTATION" | "_SKY" | "_TINT" | "_WIND" => "VEC4",
                     _ => "SCALAR",
                 };
                 if a["type"] != want || a["componentType"] != 5126 {
