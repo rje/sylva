@@ -460,6 +460,11 @@ impl Wood<'_> {
         let (main, side) = if a.len() >= b.len() { (a, b) } else { (b, a) };
         let start = (path[path.len() - 1].0, self.radius(side.len()));
         self.grow(vec![start], dir, side);
+        // Where the larger half turns back too, the limb ends in a fork.
+        if path.len() > 1 && (middle(main) - start.0).normalize_or(dir).dot(dir) < 0.15 {
+            let r = self.radius(main.len());
+            self.limbs.push(std::mem::replace(&mut path, vec![(start.0, r)]));
+        }
         self.grow(path, dir, main);
     }
 
@@ -554,16 +559,28 @@ impl Bark {
             let (from, to) = if rng.chance(0.5) { (from, to) } else { (to, from) };
             let (a, wide, lift) = (rng.range(0.0, TAU), rng.range(0.0015, 0.0032), rng.range(0.001, 0.011));
             let across = around(seat(pts, (from + to) * 0.5).1, a);
-            let rows: Vec<[Vec3; 4]> = (0..ROWS)
+            let mids: Vec<(Vec3, Vec3, f32)> = (0..ROWS)
                 .map(|i| {
                     let t = i as f32 / (ROWS - 1) as f32;
                     let u = from + (to - from) * t;
                     let (p, d) = seat(pts, u);
                     let r = path[((u * (pts.len() - 1) as f32).round() as usize).min(pts.len() - 1)].1;
                     let out = (across - d * across.dot(d)).normalize_or(across);
-                    let (side, w) = (d.cross(out), wide * (1.0 - 0.7 * t * t));
-                    let mid = p + out * (r * (0.78 + 0.25 * t) + lift * t * t);
-                    [mid + side * w, mid + out * 0.0005, mid - side * w, mid - out * 0.0005]
+                    (p + out * (r * (0.78 + 0.25 * t) + lift * t * t), out, wide * (1.0 - 0.7 * t * t))
+                })
+                .collect();
+            // Round a sharp bend a strip would fold.
+            let step = |i: usize| (mids[i + 1].0 - mids[i].0).normalize_or_zero();
+            if (1..ROWS - 1).any(|i| step(i - 1).dot(step(i)) < 0.8) {
+                continue;
+            }
+            let rows: Vec<[Vec3; 4]> = (0..ROWS)
+                .map(|i| {
+                    let (mid, out, w) = mids[i];
+                    let d = (mids[(i + 1).min(ROWS - 1)].0 - mids[i.saturating_sub(1)].0).normalize_or(out.any_orthonormal_vector());
+                    let side = d.cross(out).normalize_or(out.any_orthonormal_vector());
+                    let up = side.cross(d) * 0.0005;
+                    [mid + side * w, mid + up, mid - side * w, mid - up]
                 })
                 .collect();
             let centre = |i: usize| (rows[i][0] + rows[i][2]) * 0.5;
@@ -1091,6 +1108,29 @@ mod tests {
             assert!(limbs.iter().any(|l| l[l.len() - 1].0.distance(s.at) < 0.003), "no wood at {}", s.at);
         }
         assert_eq!(limbs.iter().filter(|l| l[0].0.y < 0.0).count(), 3);
+    }
+
+    /// Shoots used to stand on a smooth curve, up to 2 cm off a cane drawn straight from point to point.
+    #[test]
+    fn shoots_stand_on_the_cane_as_drawn() {
+        let r = SpeciesRecipe::from_toml(include_str!("../../../recipes/bramble.toml")).unwrap();
+        let form = r.shrub.as_ref().unwrap();
+        let mut rng = LineageRng::new(5);
+        let canes = canes::canes(form, 2.5, 3.5, 0.1, 0.012, false, 12, &mut rng);
+        let shoots = canes::dress(form, &canes, true, 1, &mut rng);
+        assert!(shoots.len() > 100);
+        for s in &shoots {
+            let off = canes
+                .iter()
+                .flat_map(|c| c.path.windows(2))
+                .map(|w| {
+                    let (a, b) = (w[0].0, w[1].0);
+                    let t = ((s.at - a).dot(b - a) / (b - a).length_squared().max(1e-12)).clamp(0.0, 1.0);
+                    s.at.distance(a.lerp(b, t))
+                })
+                .fold(f32::INFINITY, f32::min);
+            assert!(off < 1e-4, "a shoot stands {off} m off its cane");
+        }
     }
 
     /// Limbs used to run past a shoot and come back for it in a hook a few centimetres long.

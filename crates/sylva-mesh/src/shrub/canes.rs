@@ -1,7 +1,7 @@
 //! Canes that arch from one root or trail over the ground, and carpets of small stems.
 
 use super::{Bark, Path, Shoot, around};
-use crate::parts::{along, seat, shell, uncross};
+use crate::parts::{seat, shell, uncross};
 use glam::{Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{LineageRng, MeshData, ShrubParams};
@@ -85,7 +85,9 @@ pub(super) fn canes(form: &ShrubParams, height: f32, radius: f32, reach: f32, th
         let foot = Vec3::new(head.cos(), 0.0, head.sin()) * (form.base * q * rng.range(0.6, 1.1));
         let long = goal / high;
         let r = thick * rng.range(0.65, 1.0);
-        let mut path = vec![(foot - Vec3::Y * 0.05, r * 1.15)];
+        // On below the ground the way it leaves it.
+        let root = (pts[1] - pts[0]).normalize_or(Vec3::Y);
+        let mut path = vec![(foot - root * (0.05 / root.y.max(0.4)), r * 1.15)];
         for (i, p) in pts.iter().enumerate() {
             let t = i as f32 / steps as f32;
             path.push((*p * long + foot, r * (1.0 - (1.0 - c.taper) * t)));
@@ -152,7 +154,9 @@ fn trail(out: &mut Vec<Cane>, from: Vec3, mut head: f32, long: f32, thick: f32, 
     let step = 0.05f32.max(long / 40.0);
     let n = ((long / step) as usize).max(4);
     let rod = from != Vec3::ZERO;
-    let mut path = if rod { Vec::new() } else { vec![(from - Vec3::Y * 0.04, thick)] };
+    // Stems from one root start side by side.
+    let beside = Vec3::new(head.cos(), 0.0, head.sin()) * (thick * 0.4);
+    let mut path = if rod { Vec::new() } else { vec![(from + beside - Vec3::Y * 0.04, thick)] };
     let (mut p, home, phase) = (from, head, rng.range(0.0, TAU));
     for i in 0..=n {
         let t = i as f32 / n as f32;
@@ -264,16 +268,17 @@ impl Bark {
 pub(super) fn smooth(path: &Path) -> Path {
     let coarse: Vec<Vec3> = path.iter().map(|p| p.0).collect();
     let long: f32 = coarse.windows(2).map(|w| w[0].distance(w[1])).sum();
-    let n = ((long / (path[0].1 * 0.9).max(0.02)) as usize).clamp(8, 400);
-    let last = path.len() - 1;
-    (0..=n)
-        .map(|i| {
-            let t = i as f32 / n as f32;
-            let x = t * last as f32;
-            let k = (x as usize).min(last - 1);
-            (along(&coarse, t).0, path[k].1 + (path[k + 1].1 - path[k].1) * (x - k as f32))
-        })
-        .collect()
+    let step = (path[0].1 * 0.9).max(0.02).max(long / 400.0);
+    let mut fine = Path::new();
+    for (i, w) in path.windows(2).enumerate() {
+        let n = ((w[0].0.distance(w[1].0) / step).round() as usize).max(1);
+        fine.extend((0..n).map(|k| {
+            let t = k as f32 / n as f32;
+            (sylva_core::curve_at(&coarse, i, t).0, w[0].1 + (w[1].1 - w[0].1) * t)
+        }));
+    }
+    fine.extend(path.last());
+    fine
 }
 
 /// Pale rings where scale leaves fell from a cane.

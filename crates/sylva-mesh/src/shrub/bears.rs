@@ -62,7 +62,9 @@ impl Kit<'_> {
             let stray = (dir + rng.unit_vec3() * 0.18).normalize_or(dir);
             hub = at + stray * long;
             let r = thin.max(b.size[1] * 0.008).max(b.stalk * 0.012);
-            self.stick(&mut t.wood, &bow(at, dir, hub, dir, 3), r, r * 0.85, green);
+            // It goes on into the hollow at the foot of a ribbed fruit.
+            let sunk = if b.kind == BearKind::Berry && b.ribs > 0 && b.count <= 1 { b.length * (DIP + 0.01) } else { 0.0 };
+            self.stick(&mut t.wood, &bow(at, dir, hub + dir * sunk, dir, 3), r, r * 0.85, green);
         }
         let n = if self.draft { b.count.min(8) } else { b.count }.max(1);
         let [long, wide] = b.size;
@@ -120,14 +122,15 @@ impl Kit<'_> {
                 self.stick(&mut t.wood, &[hub - dir * 0.001, mid], thin * 1.5, thin, green);
                 let around_core = |i: usize, k: usize| {
                     let h = [-0.75f32, 0.0, 0.75][i];
-                    mid + (dir * h + ring(k as f32 * TAU / 7.0) * (1.0 - h * h).sqrt()) * (core * 0.96)
+                    mid + (dir * h + ring(k as f32 * TAU / 7.0) * (1.0 - h * h).sqrt()) * core
                 };
                 shell(&mut t.accent, 3, 7, [mid - dir * core, mid + dir * core], 2, around_core, |_, _| green.lerp(v(b.color), 0.35) * 0.7, |i, k| Vec2::new(k as f32 / 7.0, i as f32 * 0.3), |_| 0.9);
                 for i in 0..n {
                     // Open only where the stalk comes in.
                     let h = 1.0 - 1.86 * (i as f32 + 0.5) / n as f32;
                     let way = (dir * h + ring(spin + i as f32 * GOLDEN) * (1.0 - h * h).max(0.0).sqrt()).normalize_or(dir);
-                    let deep = core * rng.range(0.80, 0.92);
+                    // Below the flat sides of the core.
+                    let deep = core * rng.range(0.70, 0.80);
                     seats.push(Seat { at: mid + way * deep, dir: (way + rng.unit_vec3() * 0.12).normalize(), size: rng.range(0.88, 1.08) });
                 }
             }
@@ -334,14 +337,18 @@ fn lipped(b: &ShrubBears, m: &mut MeshData, s: &Seat, color: Vec3, rng: &mut Lin
     let r = wide * 0.13;
     add_tube(m, &pipe, &[r * 0.15, r * 0.7, r * 0.9, r * 1.5], b.inner_color.map_or(color, v), color, 5, 2, false);
     let lobe = long - tube;
-    let hood = bow(throat + up * r, (s.dir + up * 0.5).normalize(), throat + s.dir * (lobe * 0.45) + up * (lobe * 0.95), (up - s.dir * 0.8).normalize(), 4);
+    // Both lips start in the wall of the tube, a little way down it.
+    let wall = |out: Vec3| throat - s.dir * (r * 0.5) + out * (r * 1.3);
+    let hood = bow(wall(up), (s.dir + up * 0.5).normalize(), throat + s.dir * (lobe * 0.45) + up * (lobe * 0.95), (up - s.dir * 0.8).normalize(), 4);
     lamina(m, &petal_rows(&hood, side, wide * 0.32, &[0.45, 0.85, 1.0, 0.9, 0.45]), -0.2, 2, |_, _| color, |_| 0.9);
-    let lip = bow(throat - up * r, s.dir, throat + s.dir * (lobe * 0.75) - up * (lobe * 0.95), (-up - s.dir * 0.5).normalize(), 4);
+    let lip = bow(wall(-up), s.dir, throat + s.dir * (lobe * 0.75) - up * (lobe * 0.95), (-up - s.dir * 0.5).normalize(), 4);
     lamina(m, &petal_rows(&lip, side, wide * 0.36, &[0.35, 0.55, 1.0, 1.0, 0.5]), 0.2, 2, |t, _| color * (1.08 - 0.1 * t), |_| 0.9);
+    // Stamens stand on the lower wall of the tube.
+    let root = pipe[2] - up * (r * 0.8);
     for i in 0..b.stamens {
         let fan = side * ((i as f32 - (b.stamens - 1) as f32 * 0.5) * 0.22);
         let end = throat + (s.dir * 0.95 + up * 0.25 + fan) * (b.stamen * s.size) * rng.range(0.9, 1.1);
-        let line = bow(throat, (s.dir + up * 0.6 + fan).normalize(), end, (s.dir - up * 0.5).normalize(), 3);
+        let line = bow(root, (s.dir + up * 0.6 + fan).normalize(), end, (s.dir - up * 0.5).normalize(), 3);
         let r = (long * 0.012).clamp(0.00016, 0.0005);
         let tone = color.lerp(Vec3::splat(0.7), 0.4);
         add_tube(m, &line, &[r, r, r, r * 2.2], tone, v(b.center_color), 3, 2, true);
@@ -358,6 +365,9 @@ fn pea(m: &mut MeshData, at: Vec3, d: Vec3, wide: f32, color: Vec3, keel: Vec3) 
     rows.iter_mut().for_each(|r| r.up = -up);
     lamina(m, &rows, 0.9, 2, |_, _| keel, |_| 0.9);
 }
+
+/// How far the poles of a ribbed fruit sink in, as a share of its length.
+const DIP: f32 = 0.07;
 
 fn berry(b: &ShrubBears, m: &mut MeshData, at: Vec3, d: Vec3, [long, wide]: [f32; 2], color: Vec3, draft: bool) {
     let sides = if draft { 5 } else if b.ribs > 0 { (b.ribs * 4) as usize } else if wide > 0.012 { 10 } else { 7 };
@@ -379,7 +389,7 @@ fn berry(b: &ShrubBears, m: &mut MeshData, at: Vec3, d: Vec3, [long, wide]: [f32
         let dark = if b.ribs > 0 { 1.0 - 0.35 * (0.5 + 0.5 * (a * b.ribs as f32).cos()).powi(4) } else { 1.0 };
         color.lerp(tip, ((h - 0.80) * 8.0).clamp(0.0, 1.0)) * dark
     };
-    let dip = if b.ribs > 0 { 0.07 } else { 0.0 };
+    let dip = if b.ribs > 0 { DIP } else { 0.0 };
     let ends = [at + d * (long * dip), at + d * (long * (1.0 - dip))];
     shell(m, rings, sides, ends, 2, point, shade, |i, k| Vec2::new(k as f32 / sides as f32, i as f32 / rings as f32), |_| 0.9);
 }
@@ -475,7 +485,8 @@ fn lantern(b: &ShrubBears, m: &mut MeshData, s: &Seat, [long, wide]: [f32; 2], c
     let mouth: Vec<Vec3> = (0..=16).map(|k| place(profile.len() - 1, k as f32 * TAU / 16.0, 0.0)).collect();
     add_tube(m, &mouth, &[wide * 0.012; 17], dark, dark, 4, 2, false);
     let spindle = s.at + d * (long * 0.10);
-    add_tube(m, &[s.at, spindle], &[wide * 0.01; 2], dark, dark, 4, 2, false);
+    // Its cord goes on into it.
+    add_tube(m, &[s.at, spindle + d * (long * 0.03)], &[wide * 0.01; 2], dark, dark, 4, 2, false);
     let rows = [(0.05f32, 0.3f32), (0.3, 0.9), (0.6, 1.0), (0.9, 0.4)];
     let body = |i: usize, k: usize| spindle + d * (long * 0.66 * rows[i].0) + around(d, k as f32 * TAU / 7.0) * (wide * 0.13 * rows[i].1);
     shell(m, 4, 7, [spindle, spindle + d * (long * 0.66)], 2, body, |i, k| dark * (1.0 + 0.6 * ((i + k) % 2) as f32), |i, k| Vec2::new(k as f32 / 7.0, i as f32 * 0.3), |_| 0.9);
