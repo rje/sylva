@@ -460,9 +460,18 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 **Unreal pack.** `engines/unreal/pack.py` fills one project with many plants and runs `check.py`'s measurement on each. First plant: fly agaric, PASS with the final importer (outline and cover 1.000).
 
 **Closing state of the night (24 December 2026, 05:35).** All 144 new plants are drawn; 130 are judged good first versions from their pictures, 14 have a visible fault or a correction not drawn again.
-- Program 6d6f3c8: 118 tests pass, 0 fail; no lint warnings.
+- Program 6d6f3c8: 118 tests pass, 0 fail, 3 are skipped; no lint warnings. The three skipped tests fail when they run, see below.
 - Unreal, `check.py`'s measurement with the final importer: oak, saguaro, fern, grass and fly agaric pass; the spruce fails (cover 0.82, limit 0.90). This closes the gap noted when milestone 3
   was closed. Dragon tree, foxglove and poppy, the first plants of the new kinds, pass too.
 - Assembled plants (`[assembly]`) export no wind table, so about 16 that should sway stand still in engines.
 - One attempt to remove the inverted triangles of cane forks was dropped: it halved them (bramble 75 -> 42, lilac 38 -> 19) and changed three older shrubs.
 - Milestone 6: the trial of `new`, `watch`, `mcp`, the guide's commands, Blender and the studio's pictures ran through on the merged program. An unknown leaf name still crashes `render` and `build`.
+
+**Closing run for milestones 1 and 2 (24 December 2026, 06:23 to 07:01).** Fresh copy of 8de477c, built from nothing, six exemplars.
+- Pass: gate 1 (287 of 287 planted cases), 3 (6 of 6 identical, 256 files), 7 (18 of 18), 9 (no confirmed defect).
+- Fail: gate 2 (122 pass, 0 fail, 3 ignored, and none may be ignored), 4 (oak: 1 inverted triangle in 2 of 36 plants; saguaro: 1 or 2 loose spines in 35 of 36), 5 (saguaro: 13 of 100 seeds with
+  spines under 25 mm; the recipe's range is corrected in d989f4a and not measured again yet), 20 (17 faults; the user accepted the close-ups on 23 December).
+- Gate 6 has not run yet in this copy. The user accepted the detail levels on 23 December.
+- The three ignored tests were run by hand and all fail. `stored_light_matches_rays_where_a_camera_looks`: spruce 1.314 behind, limit 1.25. `wind_faults_planted_in_real_plants_are_caught`: the
+  untouched oak already has joints of 41.49 mm and levels of 2.09 px, the flaw of gate 15. `todays_real_plants_fail`: expects every plant to fail the stretch check; the oak passes it now.
+  They were marked as ignored on 23 December because they are slow. Nothing was removed or loosened, so gate 2 stays failed.
