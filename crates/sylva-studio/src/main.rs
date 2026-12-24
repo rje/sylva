@@ -2703,18 +2703,22 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, args: &Args, out_path: &PathB
     };
 
     let mut deltas_acc = Vec::new();
-    let out1 = egui_ctx.run_ui(raw_input.clone(), |ui| {
+    let mut out1 = egui_ctx.run_ui(raw_input.clone(), |ui| {
         let _ = draw_studio_ui(ui, &mut state, vp_tex_id, Some(lab_tex_id));
     });
-    for (id, ds) in &out1.textures_delta.set {
-        for d in ds { deltas_acc.push((*id, d.clone())); }
+    for (id, ds) in std::mem::take(&mut out1.textures_delta.set) {
+        deltas_acc.extend(ds.into_iter().map(|d| (id, d)));
     }
-    let full_out = egui_ctx.run_ui(raw_input, |ui| {
+    // One picture is drawn, so nothing has to be freed.
+    out1.textures_delta.clear();
+    let mut full_out = egui_ctx.run_ui(raw_input, |ui| {
         let _ = draw_studio_ui(ui, &mut state, vp_tex_id, Some(lab_tex_id));
     });
-    for (id, ds) in &full_out.textures_delta.set {
-        for d in ds { deltas_acc.push((*id, d.clone())); }
+    for (id, ds) in std::mem::take(&mut full_out.textures_delta.set) {
+        deltas_acc.extend(ds.into_iter().map(|d| (id, d)));
     }
+    // One picture is drawn, so nothing has to be freed.
+    full_out.textures_delta.clear();
     let clipped = egui_ctx.tessellate(full_out.shapes, SCALE as f32);
     let (out_w, out_h) = (win_w * SCALE, win_h * SCALE);
     let screen = egui_wgpu::ScreenDescriptor { size_in_pixels: [out_w, out_h], pixels_per_point: SCALE as f32 };
