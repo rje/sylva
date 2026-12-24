@@ -3,7 +3,7 @@
 Sylva grows plants for games. You describe a species in a text file, and it makes the plant: geometry, textures, detail levels, an impostor, collision and wind data.
 It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
-**Not finished.** Six species have had most of the work. Several of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
+**Not finished.** 178 species are built in. Six of them have had most of the work; 144 are first versions made in one night. Several of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
     cargo build --release
     target/release/sylva render --species english_oak              # a picture
@@ -15,7 +15,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
 ## What it does
 
-- **Recipes.** Trees, shrubs, ferns, palms, vines, grasses, herbs, succulents, fungi and deadwood, each a commented TOML file. `sylva list-species` shows the built-in ones.
+- **Recipes.** Trees, shrubs, ferns, palms, vines, grasses, herbs, succulents, fungi, deadwood and fantasy plants, each a commented TOML file. `sylva list-species` shows the built-in ones.
 - **Individuals.** Every seed gives another plant of the species. The same recipe, seed and version give the same files.
 - **Full plants without cut-outs.** Leaves are geometry, stored once and placed many times. Made for Nanite, close pictures and offline rendering.
 - **Detail levels for other engines.** LOD0 to LOD3, partly with cut-out cards, and an impostor for tall plants.
@@ -29,11 +29,11 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 | | |
 |---|---|
 | Blender 5.1.1 | Full plants of six species look as in Sylva. Detail levels of four of them come out too bright |
-| Unreal 5.7.4 | Full plants of four species arrive with the right outline. No detail levels, impostor or collision |
+| Unreal 5.7.4 | Full plants of six species, with materials, Nanite, collision and a far stand-in; oak, spruce, fern and grass sway. The spruce's crown covers 17% too little. No detail levels. The whole import check was not run again with the final importer |
 | Unity, Bevy | Importers are written. Neither has ever been run |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
 | USD | `usdchecker` is run by hand, not for every version |
-| Geometry (gate 4) | 14 of 34 species had no fault, 23 December 2026 |
+| Geometry (gate 4) | 14 of the first 34 species had no fault, 23 December 2026. No full run over all 178 is recorded |
 | Detail levels (gate 6) | Fails. The owner has looked at the pictures and accepted them for now |
 | Wind (gate 15) | Fails for grass, oak and spruce |
 | Close-ups (gate 20) | Fails. The owner has looked at the pictures and accepted them for now |

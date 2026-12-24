@@ -55,7 +55,7 @@ id = "B4"
 what = "Joins without gaps or floating parts; bark closed and manifold"
 proof = "geometry check"
 gates = [4, 9]
-status = "check exists, failing: 14 of 34 species without a fault on 3442a72"
+status = "check exists, failing: 14 of the first 34 species without a fault on 3442a72; no full run over all 178"
 
 [[requirement]]
 id = "C1"
@@ -125,7 +125,7 @@ id = "E1"
 what = "150 passing species, 60 trees, every cell of the table"
 proof = "species count"
 gates = [11]
-status = "open: 34 built-in species on this branch"
+status = "open: 178 built-in species, 56 grown as trees; how many pass every check was not measured"
 
 [[requirement]]
 id = "E2"
@@ -174,7 +174,7 @@ id = "G3"
 what = "Impostors from every angle, including above, with shadows and no ghosting"
 proof = "LOD check, close-up review"
 gates = [6, 20]
-status = "partial: angles and suns checked, failing; shadows open; no engine has drawn one"
+status = "partial: angles and suns checked, failing; shadows open; Unreal draws one, not compared by the check"
 
 [[requirement]]
 id = "G4"
@@ -209,7 +209,7 @@ id = "H2"
 what = "Shaders for Unreal and Unity, and a data description"
 proof = "engine tests"
 gates = [13, 14, 15]
-status = "partial: the data is described in section 12 of the contract and moves plants in the preview; no shader for Unreal or Unity here"
+status = "partial: Unreal has it, oak, spruce, fern and grass sway there; the impostor stands still; none for Unity"
 
 [[requirement]]
 id = "H3"
@@ -244,7 +244,7 @@ id = "I3"
 what = "Collision for trunks and large branches"
 proof = "engine tests"
 gates = [13]
-status = "partial: capsules are exported; no engine has used them"
+status = "partial: capsules are exported, and the Unreal importer makes collision from them; Unity not run"
 
 [[requirement]]
 id = "I4"

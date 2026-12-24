@@ -1,20 +1,22 @@
 # Families
 
-Which builder makes which plants. `family` in a recipe is a label for people; `solver`, and for most plants `variant`, choose the code.
+Which builder makes which plants. `family` in a recipe is a label for people. For trees `solver` chooses the code. For all others a table does, whatever the solver: first `[forb]`, then
+`[assembly]`, then `[herb]`; without them `solver` and, for some, `variant`. [The guide](guide.md#which-plant-to-start-from) says what to start from and which fields matter.
 
-| `solver` | Makes | Built-in examples |
+| `solver` or table | Makes | Built-in examples |
 |---|---|---|
+| `[forb]` | Soft plants from named leaves, stems and flowers: herbs, reeds, cereals | oxeye daisy, foxglove, common reed |
+| `[assembly]` | Parts that grow on parts: cacti, succulents, water plants, deadwood, fungi, fantasy | prickly pear, joshua tree, fallen log, giant glowcap |
 | `decurrent` | Trees whose trunk dissolves into a crown | oak, birch, willow, olive, maple |
 | `excurrent` | Trees with one leader | spruce, pine, cypress |
 | `palm` | Palms, with feather or fan leaves | coconut, date, fan palm |
 | `fern` | Ferns, with or without a trunk | sword fern, bracken, tree fern |
-| `shrub` | Shrubs and clipped hedges | boxwood, rhododendron, sagebrush |
+| `shrub` | Mounds, canes, creeping stems, low carpets, clipped hedges | common hazel, dog rose, golden pothos, bilberry, boxwood |
 | `vine` | Climbers on a wall | ivy, wisteria |
-| `grass` | Grasses, tussocks and canes | meadow grass, pampas, bamboo |
-| `herbaceous` | Flowers and crops | sunflower, lavender, wheat |
+| `grass` | Meadow grass, tussocks and canes | meadow grass, pampas, bamboo |
+| `[herb]` | An older builder for three crops | sunflower, lavender, wheat |
 | `succulent` | Cacti and rosettes | saguaro, agave, echeveria |
 | `fungi` | Mushrooms and moss cushions | fly agaric, chanterelle, moss |
-| `deadwood` | Logs, snags, litter | fallen log, snag, forest floor |
 
 `palubicki_self_org`, `conifer_whorled` and `weber_penn` are older tree builders that no built-in recipe used on 24 December 2026. `weber_penn` is not the published method of that name:
 it runs `palubicki_self_org` with fewer steps.
@@ -23,10 +25,9 @@ The recipe closest to your plant shows which tables and fields its builder reads
 
 ## What limits it
 
-- A form that no builder makes needs Rust.
+- A way of growing that no builder knows needs Rust.
 - Climbers grow on a wall that Sylva makes itself, not on your geometry.
-- Fungi and moss stand alone. They are not put onto logs or trunks.
-- Deadwood is older code and simpler than the rest.
+- Fungi and moss cannot be put onto another plant's trunk; they can be parts of the same assembly.
 - Age changes the structure of trees; for other plants it is mostly size.
 
 ## Styles

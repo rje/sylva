@@ -23,22 +23,22 @@ Quality comes before count. Forty superb species beat two hundred mediocre ones,
 Confirm these before relying on them. If one is wrong, correct it here.
 
 **Works**
-- 34 recipes in 11 families, 10 of them trees without counting palms; more are being written. Same input gives identical files (gate 3, last on 639c915).
+- 178 recipes in 11 families, 56 of them grown as trees without counting palms; 144 are first versions of 24 December. Same input gives identical files (gate 3, last on 639c915, with 34 species).
 - LOD0–3 for every species, and a hemi-octahedral impostor for those of 2.5 m and more.
 - USD, glTF, collision capsules, compressed textures (`--ktx2`) and wind data are exported, described by `docs/05-delivery-contract.md` at `schema_version` 2.2.
-- Full plants of the six exemplars match Sylva's pictures in Blender; four of them have the right outline in Unreal.
+- Full plants of the six exemplars match Sylva's pictures in Blender. All six were photographed in Unreal; oak, spruce, fern and grass sway there.
 - No code names a species; a test looks for it.
 - `sylva new`, `sylva watch`, `sylva mcp`, `sylva speed` and [a guide](guide.md).
 
 **Broken or weak**
 - Gate 6 fails. Spruce, saguaro and impostors are worst. The owner accepted the levels from pictures on 23 December 2026.
-- Gate 4 fails for 20 of 34 species, mostly by a few triangles or loose leaves.
+- Gate 4 failed for 20 of the first 34 species, mostly by a few triangles or loose leaves. No full run over all 178 is recorded.
 - Gate 15 fails for grass, oak and spruce; most of the spruce's fault is probably the check's.
 - Gate 20 fails with 17 faults. The owner accepted the close-ups on 23 December 2026.
 - Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.
-- Unity and Bevy importers have never been run. No engine has drawn the impostor or the compressed textures.
-- Log, snag and forest litter are the old versions. Species without a scan look simpler from close by.
-- `weber_penn` still only runs another builder. A new form of plant needs Rust.
+- Unity and Bevy importers have never been run. No engine has drawn the compressed textures. In Unreal the impostor stands still, and the spruce's crown covers 0.83 of Sylva's (limit 0.90).
+- Species without a scan look simpler from close by.
+- `weber_penn` still only runs another builder. A new way of growing needs Rust; most forms can be described in a recipe.
 - `nanite_alpha_masked_triangles: 0` in the manifest is fixed text. It is true by construction, but nothing counts.
 - A 4K oak export takes over 100 MB on disk.
 
