@@ -388,14 +388,18 @@ fn bake_bark_set(
                     (h_val, id_s, 1.0 - strip, fiber)
                 }
                 BarkStyle::PalmRinged => {
-                    // Stepped horizontal leaf-scar rings + coarse woven fibrous matting (100% periodic in V!)
-                    let wobble = (grad_fbm2_tile(u, v, 6, 4, 2, seed + 15) - 0.5) * 0.05;
-                    let ring_p = ((v + wobble) * 18.0).fract();
-                    let ring = smoothstep(0.0, 0.20, ring_p) * (1.0 - smoothstep(0.75, 1.0, ring_p) * 0.65);
-                    let weave1 = grad_ridged2_tile(u + v, v, 28, 14, 3, seed + 39);
-                    let weave2 = grad_ridged2_tile(u - v, v, 28, 14, 3, seed + 67);
-                    let h_val = ring * 0.36 + (weave1 + weave2) * 0.24 + fiber * 0.22 + micro * 0.08;
-                    (h_val, ring, 1.0 - ring * 0.75, fiber)
+                    // Bare palm wood: fine checks and long upright cracks. The rings are in the mesh, since their distance differs.
+                    // The lowest tenth stays free of cracks: leafstalks wear it.
+                    let bend = (grad_fbm2_tile(u, v, 7, 9, 3, seed + 15) - 0.5) * 0.05;
+                    let gap = (grad_fbm2_tile(u + bend, v, 13, 2, 3, seed + 39) - 0.5).abs() * 2.0;
+                    let open = smoothstep(0.40, 0.60, grad_fbm2_tile(u, v, 8, 6, 2, seed + 67));
+                    let clear = smoothstep(0.10, 0.17, v) * (1.0 - smoothstep(0.96, 1.0, v));
+                    let crack = (1.0 - smoothstep(0.008, 0.045, gap)) * open * clear;
+                    let (c1, c2, id) = worley2_ext_tile(u + bend, v, 52, 30, seed + 71);
+                    let check = (1.0 - smoothstep(0.02, 0.14, c2 - c1)) * clear;
+                    let blotch = grad_fbm2_tile(u, v, 5, 4, 3, seed + 73);
+                    let h_val = 0.62 + (fiber - 0.5) * 0.22 + (micro - 0.5) * 0.10 + (sand - 0.5) * 0.08 - check * 0.10 - crack * 0.55;
+                    (h_val, blotch * 0.7 + id * 0.3 * clear, (crack + check * 0.22).min(1.0), fiber)
                 }
                 BarkStyle::SucculentSkin => {
                     // Wrinkles run across the stem; scars are round, sunken and ringed.
