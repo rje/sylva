@@ -97,6 +97,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
 
     let n = (5.0 + (recipe.own("green_fronds", form.leaves) - 5.0) * leafy).round().max(4.0) as usize;
     let turn = rng.range(0.0, TAU);
+    let mut stalks = Vec::with_capacity(n);
     for i in 0..n {
         let u = (i as f32 + 0.5) / n as f32;
         let k = ((u * AGES as f32) as usize).min(AGES - 1);
@@ -105,12 +106,14 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         let higher = rise_at(u) - stages[k + 1].rise + rng.range(-0.07, 0.07);
         let pose = Quat::from_rotation_y(az) * Quat::from_rotation_x(-higher) * Quat::from_rotation_z(rng.range(-0.18, 0.18));
         let scale = (0.80 + 0.20 * (u / 0.15).min(1.0)) * rng.range(0.90, 1.07);
+        let (sin, cos) = stages[k + 1].rise.sin_cos();
+        stalks.push((at, pose * Vec3::new(0.0, sin, cos)));
         plant.place(leaves[(k + 1) * kinds + i % kinds], at, pose, scale, rng.range(-0.4, 0.4), rng.range(0.0, TAU));
     }
     for i in 0..1 + usize::from(rng.chance(0.5)) {
         let az = turn - (i + 1) as f32 * GOLDEN;
         let pose = Quat::from_rotation_y(az) * Quat::from_rotation_x(0.05 + 0.10 * i as f32);
-        plant.place(leaves[i % kinds], trunk.side(trunk.len - 0.02, az, 0.3), pose, 0.92 - 0.12 * i as f32, 0.2, 0.0);
+        plant.place(leaves[i % kinds], trunk.side(trunk.len - 0.02, az, 0.3), pose, 0.80 - 0.12 * i as f32, 0.2, 0.0);
     }
 
     // Dry leaves hang against the trunk, once it is tall enough to hang from.
@@ -141,7 +144,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             })
             .collect();
         for i in 0..(form.fibre * leafy) as usize {
-            let s = trunk.len - trunk.depth * rng.range(0.25, 1.5);
+            let s = trunk.len - trunk.depth * rng.range(0.25, 1.8);
             if s > 0.05 {
                 let az = rng.range(0.0, TAU);
                 plant.place(
@@ -156,7 +159,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         }
     }
     if age > 0.45 {
-        clusters(&mut plant, &trunk, recipe, &form.fruit, season, draft, &mut rng);
+        clusters(&mut plant, &trunk, &stalks, recipe, &form.fruit, season, draft, &mut rng);
     }
 
     let (mut graph, body, protos) = plant.finish(radius);
@@ -208,6 +211,8 @@ struct Loop {
     tilt: f32,
     turn: f32,
     shade: f32,
+    /// Moves the texture around the trunk.
+    shift: f32,
 }
 
 impl Trunk {
@@ -260,8 +265,9 @@ impl Trunk {
     /// The bare skin, with a ring for every lost leaf up to `boots_from`.
     fn body(&self, m: &mut MeshData, recipe: &SpeciesRecipe, form: &PalmForm, boots_from: f32, draft: bool, rng: &mut LineageRng) {
         let sides = if draft { 12 } else { 30 };
-        let plain = |s: f32| Loop { s, out: 0.0, tilt: 0.0, turn: 0.0, shade: 1.0 };
-        let mut loops = vec![plain(-0.06 - 0.3 * self.radius)];
+        let plain = |s: f32, shift: f32| Loop { s, out: 0.0, tilt: 0.0, turn: 0.0, shade: 1.0, shift };
+        let mut shift = 0.0;
+        let mut loops = vec![plain(-0.06 - 0.3 * self.radius, shift)];
         let mut s = 0.0;
         while s < self.len - 0.012 {
             if !draft && form.ring_spacing > 0.0 && s < boots_from {
@@ -269,15 +275,19 @@ impl Trunk {
                 let step = form.ring_spacing * (1.35 - 0.7 * s / self.len) * rng.range(0.7, 1.3);
                 let (tilt, turn, lip) = (step * rng.range(0.0, 0.2), rng.range(0.0, TAU), self.thick(s) * 0.022 * rng.range(0.5, 1.3));
                 for (f, out, shade) in [(0.0, 1.0, 1.08), (0.10, -1.0, 0.58), (0.32, -0.8, 0.74), (0.44, 0.35, 1.0)] {
-                    loops.push(Loop { s: s + f * step, out: out * lip, tilt, turn, shade });
+                    loops.push(Loop { s: s + f * step, out: out * lip, tilt, turn, shade, shift });
+                    // The jump hides in the groove, and no crack comes back at the same place higher up.
+                    if f == 0.0 {
+                        shift = rng.next_f32();
+                    }
                 }
                 s += step;
             } else {
-                loops.push(plain(s));
+                loops.push(plain(s, shift));
                 s += (self.len * 0.12).min(if draft { 0.35 } else { 0.10 });
             }
         }
-        loops.push(plain(self.len));
+        loops.push(plain(self.len, shift));
         let frames: Vec<_> = loops
             .iter()
             .map(|l| {
@@ -305,7 +315,7 @@ impl Trunk {
             base.lerp(upper, smooth(s / (self.len * recipe.bark.upper_transition_t).max(0.1))) * (1.25 * loops[i].shade * weathered * damp)
         };
         let tiles = (TAU * self.radius / TILE).round().max(1.0);
-        let uv = |i: usize, k: usize| Vec2::new(k as f32 / sides as f32 * tiles, loops[i].s / TILE);
+        let uv = |i: usize, k: usize| Vec2::new(k as f32 / sides as f32 * tiles + loops[i].shift, loops[i].s / TILE);
         let last = loops.len() - 1;
         let ends = [frames[0].0 - Vec3::Y * 0.02, frames[last].0 + frames[last].3 * (0.4 * frames[last].4)];
         shell(m, loops.len(), sides, ends, 0, point, color, uv, |i| 0.04 * (loops[i].s / self.len).max(0.0));
@@ -535,7 +545,7 @@ impl Leaf<'_> {
         // A spread blade nods a little against its stalk.
         let ahead = Quat::from_rotation_x(0.28 * stage.open * f32::from(u8::from(!dry))) * d;
         let up = ahead.cross(x);
-        let spread = if dry { 0.26 } else { mix(0.03, 1.0, stage.open) };
+        let spread = if dry { 0.33 } else { mix(0.03, 1.0, stage.open) };
         let cup = if dry { 0.0 } else { rng.range(0.10, 0.26) + 0.5 * (1.0 - stage.open) };
         let place = |a: f32, r: f32| {
             let (sin, cos) = (a * spread).sin_cos();
@@ -654,12 +664,12 @@ fn boots(
         return;
     }
     let root = plant.lineage;
-    let kinds = if draft { 1 } else { 4 };
-    // Those just below the crown are long and freshly cut; further down they have worn short.
+    let kinds = if draft { 1 } else { 6 };
+    // Those just below the crown are long and freshly cut; further down they have weathered and worn short.
     let mut parts = Vec::new();
-    for (g, name) in ["BootOld", "BootFresh"].into_iter().enumerate() {
+    for (g, name) in ["BootWorn", "BootOld", "BootFresh"].into_iter().enumerate() {
         for k in 0..kinds {
-            let mesh = boot(recipe, form, wide, long * [0.8, 1.7][g], g == 1, draft, &mut root.child((g * 8 + k) as u32, 0xB007).rng(1));
+            let mesh = boot(recipe, form, wide, long, g, draft, &mut root.child((g * 8 + k) as u32, 0xB007).rng(1));
             parts.push(plant.part(name, mesh, MeshData::default(), MeshData::default()));
         }
     }
@@ -667,24 +677,43 @@ fn boots(
     let start = rng.range(0.0, TAU);
     let (mut s, mut i) = (from.max(0.02), 0usize);
     while s < to {
-        let fresh = s + rng.range(-0.15, 0.15) > fresh_from;
-        let az = start + i as f32 * GOLDEN + rng.range(-0.05, 0.05);
-        let (_, d) = trunk.at(s);
-        let r = trunk.thick(s);
-        let pose = Quat::from_rotation_arc(Vec3::Y, d) * Quat::from_rotation_y(az) * Quat::from_rotation_z(rng.range(-0.10, 0.10));
-        let part = parts[usize::from(fresh) * kinds + i % kinds];
-        plant.place(part, trunk.side(s, az, 0.93 - 0.008 / r), pose, rng.range(0.86, 1.12), rng.range(-0.8, 0.8), 0.0);
-        s += wide * wide * 0.66 / (TAU * r);
+        let grade =
+            if s + rng.range(-0.15, 0.15) > fresh_from { 2 } else { usize::from((s - from) / (to - from) + rng.range(-0.25, 0.25) > 0.30) };
+        let az = start + i as f32 * GOLDEN + rng.range(-0.11, 0.11);
+        let foot = (s + rng.range(-0.12, 0.12) * wide).max(0.01);
+        let (_, d) = trunk.at(foot);
+        let r = trunk.thick(foot);
+        let pose = Quat::from_rotation_arc(Vec3::Y, d) * Quat::from_rotation_y(az) * Quat::from_rotation_z(rng.range(-0.17, 0.17));
+        let sink = if form.boot_split { 0.07 * r + 0.008 } else { 0.19 * wide };
+        // Picked at random, since any fixed order would show as spiral stripes.
+        let part = parts[grade * kinds + rng.range_u32(0, kinds as u32 - 1) as usize];
+        plant.place(part, trunk.side(foot, az, (1.0 - sink / r).max(0.3)), pose, rng.range(0.82, 1.18), rng.range(-1.0, 1.0), 0.0);
+        s += wide * wide * 0.52 / (TAU * r);
         i += 1;
     }
 }
 
-/// One stub: its foot at the origin, inside the trunk, growing up (+Y) and out (+Z).
-fn boot(recipe: &SpeciesRecipe, form: &PalmForm, wide: f32, long: f32, fresh: bool, draft: bool, rng: &mut LineageRng) -> MeshData {
+/// One stub: its foot at the origin, inside the trunk, growing up (+Y) and out (+Z). `grade` is 0 = worn, 1 = old, 2 = fresh.
+fn boot(recipe: &SpeciesRecipe, form: &PalmForm, wide: f32, long: f32, grade: usize, draft: bool, rng: &mut LineageRng) -> MeshData {
     let mut m = MeshData::default();
-    let [side, dark] = [recipe.bark.upper_color, recipe.bark.crevice_color].map(rgb);
-    let foot = if fresh { rgb(form.stalk_color[0]).lerp(side, 0.5) } else { side };
-    let cut = side.lerp(Vec3::new(0.50, 0.40, 0.27), if fresh { 0.75 } else { 0.25 });
+    let long = long * [0.7, 0.9, 1.9][grade];
+    let weathered = rng.range(0.68, 1.12);
+    let [side, dark] = [recipe.bark.upper_color, recipe.bark.crevice_color].map(|c| rgb(c) * weathered);
+    let foot = [side.lerp(dark, 0.35), side, rgb(form.stalk_color[0]).lerp(side, 0.5)][grade];
+    let cut = side.lerp(Vec3::new(0.50, 0.40, 0.27), [0.10, 0.28, 0.80][grade]);
+    if !form.boot_split {
+        let lean = rng.range(0.55, 0.80);
+        cut_base(
+            &mut m,
+            [wide, wide * 0.36, long * rng.range(0.75, 1.3)],
+            lean,
+            grade == 0,
+            [dark, foot, cut].map(|c| c * 1.3),
+            draft,
+            rng,
+        );
+        return m;
+    }
     let grain = [rng.range(0.15, 0.4), rng.range(0.6, 0.9)];
     let steps = if draft { 3 } else { 6 };
     let sides = if draft { 6 } else { 10 };
@@ -702,16 +731,59 @@ fn boot(recipe: &SpeciesRecipe, form: &PalmForm, wide: f32, long: f32, fresh: bo
         let color = |t: f32, y: f32| if t > 1.0 { cut * 1.3 } else { dark.lerp(foot, smooth(t * 1.8)) * (1.25 - 0.15 * y) };
         beam(m, &line, Vec3::X, sides, 0, grain, half, color);
     };
-    if form.boot_split {
-        // As the trunk thickens, a leaf's broad foot tears down the middle and the halves cross those of its neighbours.
-        for sign in [-1.0, 1.0] {
-            let l = long * rng.range(0.8, 1.15);
-            shape(rng.range(0.16, 0.34), sign * wide * rng.range(0.42, 0.62), wide * 0.52, 0.016, l, &mut m);
-        }
-    } else {
-        shape(rng.range(0.45, 0.70), wide * rng.range(-0.05, 0.05), wide, wide * 0.42, long, &mut m);
+    // As the trunk thickens, a leaf's broad foot tears down the middle and the halves cross those of its neighbours.
+    for sign in [-1.0, 1.0] {
+        let l = long * rng.range(0.8, 1.15);
+        shape(rng.range(0.16, 0.34), sign * wide * rng.range(0.42, 0.62), wide * 0.52, 0.016, l, &mut m);
     }
     m
+}
+
+/// The foot of a leaf cut off close to the trunk: a flat, keeled body of `size` (width, thickness, length) that leans out, and a
+/// diamond-shaped cut that faces away from the trunk. `colors` are those of its foot, its sides and the cut.
+fn cut_base(m: &mut MeshData, size: [f32; 3], lean: f32, worn: bool, colors: [Vec3; 3], draft: bool, rng: &mut LineageRng) {
+    let [wide, thick, long] = size;
+    let d = Vec3::new(rng.range(-0.12, 0.12), lean.cos(), lean.sin()).normalize();
+    let out = (Vec3::Z - d * d.z).normalize();
+    let x = d.cross(out);
+    let corners = [(-1.0, 0.0), (-0.58, -0.24), (0.58, -0.24), (1.0, 0.0), (0.32, 0.58), (-0.32, 0.58)]
+        .map(|(a, b): (f32, f32)| Vec2::new(a * 0.5 * wide * rng.range(0.90, 1.08), (b + rng.range(-0.09, 0.09)) * thick));
+    // Two points at each corner keep the edge between them sharp.
+    let blunt = if worn { 0.20 } else { 0.06 };
+    let outline: Vec<Vec2> = (0..6)
+        .flat_map(|k| {
+            let c = corners[k];
+            [c.lerp(corners[(k + 5) % 6], blunt), c.lerp(corners[(k + 1) % 6], blunt)]
+        })
+        .collect();
+    let n = Vec3::new(rng.range(-0.28, 0.28), rng.range(0.05, 0.50), 1.0).normalize();
+    let steps: &[f32] = if draft { &[0.0, 1.0] } else { &[0.0, 0.3, 0.65, 1.0] };
+    let mut loops: Vec<Vec<Vec3>> = steps
+        .iter()
+        .map(|&f| {
+            let place = |c: &Vec2| {
+                let q = x * c.x + out * c.y;
+                let reach = ((d * long - q).dot(n) / d.dot(n)).max(long * 0.2);
+                q * (1.0 + 0.22 * (1.0 - f).powi(2)) + d * (reach * f)
+            };
+            let rough = if f == 1.0 { 0.0 } else { 0.012 * wide };
+            outline.iter().map(place).map(|p| p + out * (rough * rng.signed())).collect()
+        })
+        .collect();
+    // The cut starts right behind its rim, so that the light breaks there. Its fibres have torn unevenly.
+    let rim = loops[loops.len() - 1].clone();
+    let middle = rim.iter().sum::<Vec3>() / rim.len() as f32;
+    for (inward, uneven) in [(if worn { 0.08 } else { 0.025 }, 0.0), (0.45, 0.014)] {
+        loops.push(rim.iter().map(|p| p.lerp(middle, inward) + n * (0.0012 + uneven * wide * rng.signed())).collect());
+    }
+    let sides = outline.len();
+    let color = |i: usize, _: usize| match steps.get(i) {
+        Some(&f) => colors[0].lerp(colors[1], smooth(f * 1.6)),
+        None => colors[2],
+    };
+    let from = rng.range(0.2, 0.6);
+    let uv = |i: usize, k: usize| Vec2::new(k as f32 / sides as f32, from + (i as f32 / loops.len() as f32) * long / TILE);
+    shell(m, loops.len(), sides, [Vec3::ZERO, middle + n * 0.0012], 0, |i, k| loops[i][k], color, uv, |_| 0.05);
 }
 
 /// A torn piece of the brown cloth between leaf bases, its foot at the origin, inside the trunk.
@@ -738,8 +810,19 @@ fn fibre(wide: f32, draft: bool, rng: &mut LineageRng) -> MeshData {
     m
 }
 
-/// Hangs the clusters of flowers and fruit that the season has among the lower leaf bases.
-fn clusters(plant: &mut Plant, trunk: &Trunk, recipe: &SpeciesRecipe, f: &PalmFruit, season: Season, draft: bool, rng: &mut LineageRng) {
+/// Hangs the clusters of flowers and fruit that the season has among the lower leaf bases. `stalks` are the foot and the direction
+/// of each leaf.
+#[allow(clippy::too_many_arguments)]
+fn clusters(
+    plant: &mut Plant,
+    trunk: &Trunk,
+    stalks: &[(Vec3, Vec3)],
+    recipe: &SpeciesRecipe,
+    f: &PalmFruit,
+    season: Season,
+    draft: bool,
+    rng: &mut LineageRng,
+) {
     let mut kinds: Vec<(&str, Option<f32>)> = Vec::new();
     if let Some(at) = f.fruit_seasons.iter().position(|s| *s == season) {
         match f.fruit_seasons.len() {
@@ -768,29 +851,66 @@ fn clusters(plant: &mut Plant, trunk: &Trunk, recipe: &SpeciesRecipe, f: &PalmFr
         .iter()
         .enumerate()
         .map(|(k, (name, ripe))| {
-            let mesh = cluster(f, len, *ripe, flower, draft, &mut root.child(k as u32, 0xF2D7).rng(1));
-            plant.part(name, MeshData::default(), MeshData::default(), mesh)
+            let (mesh, nuts) = cluster(f, len, *ripe, flower, draft, &mut root.child(k as u32, 0xF2D7).rng(1));
+            (plant.part(name, MeshData::default(), MeshData::default(), mesh), nuts)
         })
         .collect();
     let start = rng.range(0.0, TAU);
+    let near = |gap: f32, room: f32| (1.0 - gap / room).max(0.0);
+    let mut hung: Vec<Vec3> = Vec::new();
     for i in 0..n {
-        let az = start + (i as f32 + rng.range(-0.25, 0.25)) * TAU / n as f32;
-        let at = trunk.side(trunk.len - trunk.depth * rng.range(0.62, 0.88), az, 0.85);
-        let pose = Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.18, 0.18));
-        plant.place(parts[i % parts.len()], at, pose, rng.range(0.85, 1.12), rng.range(-0.4, 0.4), rng.range(0.0, TAU));
+        let (part, nuts) = &parts[i % parts.len()];
+        let scale = rng.range(0.88, 1.08);
+        // Large fruits hang where they are least in the way of other bunches and of leafstalks.
+        let mut best = (f32::INFINITY, Vec3::ZERO, Quat::IDENTITY);
+        for _ in 0..if nuts.is_empty() { 1 } else { 80 } {
+            let az = start + (i as f32 + rng.range(-0.4, 0.4)) * TAU / n as f32;
+            let at = trunk.side(trunk.len - trunk.depth * rng.range(0.55, 0.92), az, 0.85);
+            let pose = Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.22, 0.22));
+            let crowd: f32 = nuts
+                .iter()
+                .map(|&c| {
+                    let p = at + pose * (c * scale);
+                    let others: f32 = hung.iter().map(|h| 4.0 * near(p.distance(*h), f.size[0])).sum();
+                    let leaves: f32 = stalks
+                        .iter()
+                        .map(|&(foot, d)| near(p.distance(foot + d * (p - foot).dot(d).clamp(0.0, 1.3)), 0.5 * f.size[1] + 0.035))
+                        .sum();
+                    others + leaves
+                })
+                .sum();
+            if crowd < best.0 {
+                best = (crowd, at, pose);
+            }
+        }
+        let (_, at, pose) = best;
+        hung.extend(nuts.iter().map(|&c| at + pose * (c * scale)));
+        plant.place(*part, at, pose, scale, rng.range(-0.4, 0.4), rng.range(0.0, TAU));
     }
 }
 
+/// A twig of `len` that starts at `at` and sinks by `weight`.
+fn sinking(at: Vec3, dir: Vec3, len: f32, steps: usize, weight: f32, rng: &mut LineageRng) -> Vec<Vec3> {
+    let mut dir = dir.normalize_or(Vec3::Y);
+    let mut path = vec![at];
+    for i in 0..steps {
+        dir = (dir - Vec3::Y * (weight / steps as f32) + rng.unit_vec3() * 0.10).normalize_or(-Vec3::Y);
+        path.push(path[i] + dir * (len / steps as f32));
+    }
+    path
+}
+
 /// A cluster whose stalk starts at the origin toward +Z. `ripe` runs from 0 to 1; without it the cluster is in flower.
+/// Also returns the centres of its fruits if they are large ones in a bunch.
 #[allow(clippy::needless_range_loop)]
-fn cluster(f: &PalmFruit, len: f32, ripe: Option<f32>, flower: Vec3, draft: bool, rng: &mut LineageRng) -> MeshData {
+fn cluster(f: &PalmFruit, len: f32, ripe: Option<f32>, flower: Vec3, draft: bool, rng: &mut LineageRng) -> (MeshData, Vec<Vec3>) {
     let mut m = MeshData::default();
     let bunch = ripe.is_some() && f.count < f.strands;
     let len = if bunch { len * 0.62 } else { len };
     let rise = f.rise_deg.to_radians();
     // Fruit weighs more than flowers.
     let pts =
-        midrib(rise + if ripe.is_some() { 0.0 } else { 0.25 }, f.sag * if ripe.is_some() { 1.0 } else { 0.6 }, len, f32::NEG_INFINITY);
+        midrib(rise + if ripe.is_some() { 0.0 } else { 0.12 }, f.sag * if ripe.is_some() { 1.0 } else { 0.8 }, len, f32::NEG_INFINITY);
     let stalk = if ripe.is_some() { rgb(f.stalk_color) } else { flower * 0.8 };
     let thick = 0.010 + 0.006 * len;
     let line: Vec<(f32, Vec3)> = pts.iter().enumerate().step_by(2).map(|(i, p)| (i as f32 / RIB as f32, *p)).collect();
@@ -817,65 +937,89 @@ fn cluster(f: &PalmFruit, len: f32, ripe: Option<f32>, flower: Vec3, draft: bool
         .collect();
     lamina(&mut m, &rows, 0.65, 2, |t, s| Vec3::new(0.21, 0.115, 0.055) * (0.8 + 0.3 * t + 0.1 * s), |t| 0.3 * t);
 
-    let ripeness =
-        |rng: &mut LineageRng| rgb(f.colors[0]).lerp(rgb(f.colors[1]), smooth(ripe.unwrap_or(0.0) * 1.3 - 0.15 + rng.signed() * 0.30));
-    let around = |t: f32, k: usize| {
-        let (p, d) = on(&pts, t);
+    let ripeness = |rng: &mut LineageRng| {
+        rgb(f.colors[0]).lerp(rgb(f.colors[1]), smooth(ripe.unwrap_or(0.0) * 1.3 - 0.15 + rng.signed() * if bunch { 0.12 } else { 0.30 }))
+    };
+    let around = |path: &[Vec3], t: f32, k: usize| {
+        let (p, d) = on(path, t);
         let (sin, cos) = (k as f32 * GOLDEN).sin_cos();
-        (p, d, Vec3::X * cos + d.cross(Vec3::X) * sin)
+        let x = (Vec3::X - d * d.x).normalize_or(d.any_orthonormal_vector());
+        (p, d, x * cos + d.cross(x) * sin)
     };
     let twig = 0.0010 + 0.0030 * f.strand_length;
+    let mut nuts = Vec::new();
     if bunch {
         let n = (f.count * rng.range(0.75, 1.15)).round().max(1.0) as usize;
         let spot = |k: usize| mix(f.bare, 1.0, (k as f32 + 0.5) / n as f32);
         let [long, wide] = f.size;
         let mut at: Vec<Vec3> = (0..n)
             .map(|k| {
-                let (p, _, out) = around(spot(k), k);
+                let (p, _, out) = around(&pts, spot(k), k);
                 p + out * (wide * 0.7) - Vec3::Y * (long * 0.45)
             })
             .collect();
-        // Push them apart until they only touch. They are longer than wide, and hang upright.
+        // Push them apart, and off the stalk, until they only touch. They are longer than wide, and hang upright.
         let squash = Vec3::new(1.0, wide / long, 1.0);
-        for _ in 0..60 {
-            for i in 1..n {
+        for _ in 0..200 {
+            for i in 0..n {
                 for j in 0..i {
                     let gap = (at[i] - at[j]) * squash;
-                    let near = wide * 0.98 - gap.length();
+                    let near = wide * 1.10 - gap.length();
                     if near > 0.0 {
                         let push = gap.normalize_or(Vec3::X) * (near * 0.5);
                         at[i] += push;
                         at[j] -= push;
                     }
                 }
+                for p in &pts {
+                    let gap = (at[i] - *p) * squash;
+                    let near = wide * 0.54 + thick - gap.length();
+                    if near > 0.0 {
+                        at[i] += gap.normalize_or(-Vec3::Y) * near;
+                    }
+                }
             }
         }
+        nuts.clone_from(&at);
         for (k, c) in at.into_iter().enumerate() {
-            let (p, _, out) = around(spot(k), k);
-            let top = (Vec3::Y * 1.6 - out * 0.7 + (p - c).normalize_or(Vec3::Y)).normalize();
+            let (p, _, out) = around(&pts, spot(k), k);
+            let top = (Vec3::Y * 2.6 - out * 0.5 + (p - c).normalize_or(Vec3::Y) * 0.8).normalize_or(Vec3::Y);
             let color = ripeness(rng);
-            fruit(&mut m, c, top, f, rng.range(0.88, 1.08), color, if draft { [4, 7] } else { [11, 18] }, rng);
+            fruit(&mut m, c, top, f, rng.range(0.86, 1.0), color, if draft { [4, 6] } else { [14, 24] }, rng);
             let tip = c + top * (long * 0.44);
             flake(&mut m, tip, top, wide * 0.30, wide * 0.10, Vec3::new(0.24, 0.15, 0.07), rng);
             let bow = p.lerp(tip, 0.5) + Vec3::Y * (p.distance(tip) * 0.2);
             beam(&mut m, &[(0.0, p), (0.5, bow), (1.0, tip)], Vec3::X, 5, 2, [0.0, 0.3], |_| [wide * 0.035; 2], |_, _| stalk * 0.9);
         }
-        return m;
     }
 
-    let n = if draft { 8 } else { f.strands as usize };
-    let each = (f.count / f.strands).round().max(1.0) as usize;
+    // The stalks that carry the strands: the main one and its branches.
+    let mut carriers = vec![(pts.clone(), f.bare)];
+    for b in 0..f.branches as usize {
+        let u = (b as f32 + 0.5) / f.branches;
+        let (p, d, out) = around(&pts, mix(f.bare, 0.95, u), b);
+        let path = sinking(p, d + out * 0.75, f.branch_length * (1.0 - 0.45 * u) * rng.range(0.85, 1.1), 12, 1.3, rng);
+        let line: Vec<(f32, Vec3)> = path.iter().enumerate().map(|(i, p)| (i as f32 / 12.0, *p)).collect();
+        beam(&mut m, &line, d.any_orthonormal_vector(), 5, 2, [0.0, 0.8], |t| [thick * 0.32 * (1.0 - 0.6 * t); 2], |_, _| stalk);
+        carriers.push((path, 0.12));
+    }
+
+    // Besides its large fruits, a bunch keeps some strands that bear none.
+    let n = if draft {
+        8
+    } else if bunch {
+        14
+    } else {
+        f.strands as usize
+    };
+    let each = if bunch { 0 } else { (f.count / f.strands).round().max(1.0) as usize };
     for k in 0..n {
-        let u = (k as f32 + 0.5) / n as f32;
-        let (p, d, out) = around(mix(f.bare, 0.99, u), k);
+        let (carrier, bare) = &carriers[k % carriers.len()];
+        let place = k / carriers.len();
+        let u = ((place as f32 + 0.5) * carriers.len() as f32 / n as f32).min(1.0);
+        let (p, d, out) = around(carrier, mix(*bare, 0.99, u), place);
         let l = f.strand_length * rng.range(0.72, 1.12) * (1.0 - 0.3 * u);
-        let mut dir = (out + d * 0.7).normalize();
-        let weight = if ripe.is_some() { 3.0 } else { 1.6 };
-        let mut path = vec![p];
-        for i in 0..6 {
-            dir = (dir - Vec3::Y * (weight / 6.0) + rng.unit_vec3() * 0.10).normalize_or(-Vec3::Y);
-            path.push(path[i] + dir * (l / 6.0));
-        }
+        let path = sinking(p, out + d * 0.7, l, 6, if ripe.is_some() { 3.0 } else { 1.6 }, rng);
         let line: Vec<(f32, Vec3)> = path.iter().enumerate().map(|(i, p)| (i as f32 / 6.0, *p)).collect();
         let side = d.any_orthonormal_vector();
         beam(&mut m, &line, side, 4, 2, [0.0, 0.5], |t| [twig * (1.0 - 0.4 * t); 2], |_, _| stalk * 1.05);
@@ -892,14 +1036,16 @@ fn cluster(f: &PalmFruit, len: f32, ripe: Option<f32>, flower: Vec3, draft: bool
                 fruit(&mut m, c, top, f, rng.range(0.85, 1.12), color, fine, rng);
             }
         } else {
-            let beads = ((l / 0.012) as usize).clamp(2, if draft { 4 } else { 30 });
+            // Flowers sit all round the strand, close enough to hide it.
+            let beads = ((l / 0.0065) as usize).clamp(2, if draft { 4 } else { 40 });
             for j in 0..beads {
-                let (p, _) = on(&path, mix(0.12, 1.0, (j as f32 + 0.5) / beads as f32));
-                bead(&mut m, p, twig + rng.range(0.0018, 0.0034), flower * rng.range(0.85, 1.15));
+                let (p, _) = on(&path, mix(0.06, 1.0, (j as f32 + 0.5) / beads as f32));
+                let r = twig + rng.range(0.0014, 0.0032);
+                bead(&mut m, p + rng.unit_vec3() * (0.7 * r), r, flower * rng.range(0.80, 1.15));
             }
         }
     }
-    m
+    (m, nuts)
 }
 
 /// An egg with its stalk end toward `top`. `fine` is the number of loops and of sides.
@@ -911,10 +1057,14 @@ fn fruit(m: &mut MeshData, at: Vec3, top: Vec3, f: &PalmFruit, scale: f32, color
     let [loops, sides] = fine;
     let (spin, bruise) = (rng.range(0.0, TAU), rng.range(0.0, TAU));
     let point = |i: usize, k: usize| {
-        let (sin, cos) = ((i + 1) as f32 / (loops + 1) as f32 * PI).sin_cos();
-        let a = k as f32 * TAU / sides as f32 + spin;
+        let v = (i + 1) as f32 / (loops + 1) as f32;
+        let (sin, cos) = (v * PI).sin_cos();
+        let a = k as f32 * TAU / sides as f32;
+        // Three keels with flat sides between them, clearest toward the tip, which they draw out to a blunt point.
+        let keel = 1.0 + f.edges * (1.6 * (1.0 - (1.5 * a).sin().abs()) - 0.58) * (0.6 + 0.8 * v);
         // Broadest a little below the stalk.
-        let r = wide * sin * (1.0 + 0.10 * cos) * (1.0 + f.edges * (3.0 * a).cos());
+        let r = wide * sin * (1.0 + 0.10 * cos) * (1.0 - 2.2 * f.edges * v * v) * keel;
+        let a = a + spin;
         at + turn * Vec3::new(a.cos() * r, long * cos, a.sin() * r)
     };
     let shade = |i: usize, k: usize| {

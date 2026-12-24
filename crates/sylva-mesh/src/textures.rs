@@ -413,18 +413,28 @@ fn bake_bark_set(
                     (h_val, id_s, 1.0 - strip, fiber)
                 }
                 BarkStyle::PalmRinged => {
-                    // Bare palm wood: fine checks and long upright cracks. The rings are in the mesh, since their distance differs.
+                    // Bare palm wood: fine checks and nearly straight upright cracks. The mesh has the rings.
                     // The lowest tenth stays free of cracks: leafstalks wear it.
-                    let bend = (grad_fbm2_tile(u, v, 7, 9, 3, seed + 15) - 0.5) * 0.05;
-                    let gap = (grad_fbm2_tile(u + bend, v, 13, 2, 3, seed + 39) - 0.5).abs() * 2.0;
-                    let open = smoothstep(0.40, 0.60, grad_fbm2_tile(u, v, 8, 6, 2, seed + 67));
                     let clear = smoothstep(0.10, 0.17, v) * (1.0 - smoothstep(0.96, 1.0, v));
-                    let crack = (1.0 - smoothstep(0.008, 0.045, gap)) * open * clear;
+                    let mut crack = 0.0f32;
+                    let column = (u * 14.0).floor() as i32;
+                    for i in column - 1..=column + 1 {
+                        let own = |k: i32| hash3(i.rem_euclid(14), k, 0, seed + 39);
+                        let t = (v - own(1)).rem_euclid(1.0) / (0.10 + 0.32 * own(2));
+                        if t < 1.0 {
+                            let wander = (grad_fbm2_tile(own(3), v, 5, 11, 3, seed + 67) - 0.5) * 0.030;
+                            let middle = (i as f32 + 0.15 + 0.7 * own(4)) / 14.0 + wander;
+                            let half = (0.0008 + 0.0020 * own(5)) * (4.0 * t * (1.0 - t)).sqrt();
+                            crack = crack.max(1.0 - smoothstep(half * 0.5, half * 1.6 + 0.0005, (u - middle).abs()));
+                        }
+                    }
+                    let crack = crack * clear;
+                    let bend = (grad_fbm2_tile(u, v, 7, 9, 3, seed + 15) - 0.5) * 0.05;
                     let (c1, c2, id) = worley2_ext_tile(u + bend, v, 52, 30, seed + 71);
                     let check = (1.0 - smoothstep(0.02, 0.14, c2 - c1)) * clear;
                     let blotch = grad_fbm2_tile(u, v, 5, 4, 3, seed + 73);
-                    let h_val = 0.62 + (fiber - 0.5) * 0.22 + (micro - 0.5) * 0.10 + (sand - 0.5) * 0.08 - check * 0.10 - crack * 0.55;
-                    (h_val, blotch * 0.7 + id * 0.3 * clear, (crack + check * 0.22).min(1.0), fiber)
+                    let h_val = 0.62 + (fiber - 0.5) * 0.22 + (micro - 0.5) * 0.10 + (sand - 0.5) * 0.08 - check * 0.06 - crack * 0.50;
+                    (h_val, blotch * 0.7 + id * 0.3 * clear, (crack + check * 0.14).min(1.0), fiber)
                 }
                 BarkStyle::SucculentSkin => {
                     // Wrinkles run across the stem; scars are round, sunken and ringed.
@@ -531,7 +541,7 @@ fn bake_bark_set(
         | BarkStyle::CypressFibrous => 6.0,
         BarkStyle::ScotsPinePlated => 8.6,
         BarkStyle::SpruceScaly => 6.8,
-        BarkStyle::PalmRinged => 5.6,
+        BarkStyle::PalmRinged => 4.4,
         BarkStyle::GreenCulm => 1.5,
         BarkStyle::SmoothGrey => 1.4,
         BarkStyle::SucculentSkin => 3.2,

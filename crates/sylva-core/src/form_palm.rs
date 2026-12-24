@@ -87,7 +87,10 @@ pub struct PalmFruit {
     /// Angle above the horizon at which clusters leave the trunk, in degrees, and how far their weight bends them, in radians.
     pub rise_deg: f32,
     pub sag: f32,
-    /// Side strands of a cluster, and their length in metres.
+    /// Branches of the main stalk, and their length in metres. 0 = the strands sit on the main stalk.
+    pub branches: f32,
+    pub branch_length: f32,
+    /// Strands of a cluster, and their length in metres.
     pub strands: f32,
     pub strand_length: f32,
     /// Colour of stalk and strands once the fruit is set. Flowers have the recipe's accent colour.
@@ -96,7 +99,7 @@ pub struct PalmFruit {
     pub count: f32,
     /// Length and width of a fruit in metres.
     pub size: [f32; 2],
-    /// Depth of the three blunt edges of a fruit, as a share of its width.
+    /// Height of the three keels of a fruit, as a share of its width. 0 = round.
     pub edges: f32,
     /// Colour of unripe and of ripe fruit.
     pub colors: [[f32; 3]; 2],
@@ -147,6 +150,8 @@ impl Default for PalmFruit {
             bare: 0.4,
             rise_deg: 40.0,
             sag: 1.6,
+            branches: 0.0,
+            branch_length: 0.5,
             strands: 40.0,
             strand_length: 0.35,
             stalk_color: [0.36, 0.26, 0.08],
