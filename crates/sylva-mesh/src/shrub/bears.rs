@@ -389,10 +389,10 @@ fn catkin(m: &mut MeshData, at: Vec3, d: Vec3, [long, wide]: [f32; 2], color: Ve
     let point = |i: usize, k: usize| {
         let h = (i as f32 + 0.5) / rings as f32;
         let a = (k as f32 + 0.5 * (i % 2) as f32) * TAU / sides as f32;
-        let r = wide * 0.5 * (h * PI).sin().max(0.0).powf(0.35) * (if i % 2 == 0 { 0.86 } else { 1.06 }) * bumps[i * sides + k];
+        let r = wide * 0.5 * (h * PI).sin().max(0.0).powf(0.35) * (if i.is_multiple_of(2) { 0.86 } else { 1.06 }) * bumps[i * sides + k];
         at + d * (long * h) + bend * (h * h) + around(d, a) * r
     };
-    let shade = |i: usize, k: usize| color.lerp(pollen, ((bumps[i * sides + k] - 0.86) * 4.0).clamp(0.0, 1.0)) * if i % 2 == 0 { 0.85 } else { 1.08 };
+    let shade = |i: usize, k: usize| color.lerp(pollen, ((bumps[i * sides + k] - 0.86) * 4.0).clamp(0.0, 1.0)) * if i.is_multiple_of(2) { 0.85 } else { 1.08 };
     shell(m, rings, sides, [at, at + d * long + bend], 2, point, shade, |i, k| Vec2::new(k as f32 / sides as f32, i as f32 * 0.1), |_| 0.9);
 }
 
@@ -434,26 +434,26 @@ fn lantern(b: &ShrubBears, m: &mut MeshData, s: &Seat, [long, wide]: [f32; 2], c
         // Skin bulges a little between the ribs. Seen from below through the mouth, its inner side closes it.
         for inner in [false, true] {
             let (v0, i0) = (m.positions.len(), m.indices.len());
-            for i in 0..profile.len() {
+            for (i, ring) in profile.iter().enumerate() {
                 for k in 0..=sides {
                     let a = k as f32 * TAU / sides as f32;
                     let between = (k % per) as f32 / per as f32;
                     let puff = (between * PI).sin() * wide * 0.022 - if inner { 0.0012 } else { 0.0 };
                     m.positions.push(place(i, a, puff));
                     m.normals.push(Vec3::ZERO);
-                    m.uvs.push(Vec2::new(k as f32 / sides as f32, profile[i].0));
+                    m.uvs.push(Vec2::new(k as f32 / sides as f32, ring.0));
                     let near = if k % per == 0 { 0.72 } else { 1.0 };
-                    m.colors.push(color * (near * if inner { 0.65 } else { 0.82 + 0.25 * profile[i].1 }));
+                    m.colors.push(color * (near * if inner { 0.65 } else { 0.82 + 0.25 * ring.1 }));
                     m.wind_weights.push(0.9);
                     m.mat_ids.push(2);
                 }
             }
             let w = sides + 1;
-            for i in 0..profile.len() - 1 {
+            for (i, ring) in profile.iter().enumerate().take(profile.len() - 1) {
                 for k in 0..sides {
                     let [a, c, e, f] = [i * w + k, i * w + k + 1, (i + 1) * w + k + 1, (i + 1) * w + k].map(|q| (v0 + q) as u32);
                     let t = [[a, c, e], [a, e, f]];
-                    let out = (m.positions[a as usize] - s.at - d * (long * profile[i].0)).normalize_or(x);
+                    let out = (m.positions[a as usize] - s.at - d * (long * ring.0)).normalize_or(x);
                     for t in t {
                         let [p, q, r] = t.map(|q| m.positions[q as usize]);
                         let away = (q - p).cross(r - p).dot(out) > 0.0;

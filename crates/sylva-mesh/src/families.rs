@@ -61,11 +61,8 @@ pub fn build_specialized(
     let upper_col = Vec3::from_array(recipe.bark.upper_color);
     let leaf_col = recipe.foliage.color_for_season(season);
 
-    match recipe.solver {
-        GrowthSolver::Deadwood => {
-            build_deadwood(recipe, variant, age, bark_col, upper_col, leaf_col, &mut rng, draft, &mut wood, &mut fol, &mut acc);
-        }
-        _ => {}
+    if recipe.solver == GrowthSolver::Deadwood {
+        build_deadwood(recipe, variant, age, bark_col, upper_col, leaf_col, &mut rng, draft, &mut wood, &mut fol, &mut acc);
     }
 
     // Populate representative trunk bounds branch so camera/mannequin/USD tools know exact height

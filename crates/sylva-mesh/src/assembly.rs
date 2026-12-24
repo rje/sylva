@@ -98,7 +98,7 @@ fn top_coat(m: &mut MeshData, solid: &Solid) {
     let Some(c) = solid.form.top_color.map(Vec3::from_array) else { return };
     let full = 2.0 * solid.half;
     for i in 0..m.positions.len() {
-        let p = m.positions[i] / full.max(0.02).min(0.6);
+        let p = m.positions[i] / full.clamp(0.02, 0.6);
         let patch = 0.6 * value3(p.x * 1.7, p.y * 1.7, p.z * 1.7, solid.seed) + 0.4 * value3(p.x * 6.0, p.y * 6.0, p.z * 6.0, solid.seed + 5);
         let up = m.normals[i].y;
         let w = smooth((up * 0.6 + patch - 1.25 + mix(solid.form.top[0], solid.form.top[1], solid.old) * 1.1) / 0.22) * smooth((up + 0.1) / 0.4);

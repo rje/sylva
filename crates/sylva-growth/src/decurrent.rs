@@ -182,7 +182,7 @@ fn legs(graph: &mut PlantGraph, form: &sylva_core::LegForm, root: LineageId, axi
         for lane in 0..form.lanes {
             let aside = lane as f32 - (form.lanes - 1) as f32 * 0.5;
             // The trunk is the middle rib of the first leg; without a middle one, its first.
-            if i == 0 && (aside == 0.0 || form.lanes % 2 == 0 && lane == 0) {
+            if i == 0 && (aside == 0.0 || form.lanes.is_multiple_of(2) && lane == 0) {
                 continue;
             }
             let (mut pts, mut rads) = (Vec::with_capacity(steps), Vec::with_capacity(steps));

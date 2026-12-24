@@ -973,7 +973,7 @@ fn pod(l: &Look, rng: &mut LineageRng) -> Bits {
         let thick = if [4, 7].contains(&i) { 0.42 } else { 0.28 };
         place(t, a.cos() * half * w, a.sin() * half * w * thick)
     };
-    let color = |i: usize, s: usize| velvet * (0.92 + 0.10 * (i as f32 * 1.7).sin()) * if s % 5 == 0 { 1.25 } else { 1.0 };
+    let color = |i: usize, s: usize| velvet * (0.92 + 0.10 * (i as f32 * 1.7).sin()) * if s.is_multiple_of(5) { 1.25 } else { 1.0 };
     let ends = [place(-0.02, 0.0, 0.0), place(1.0, 0.0, 0.0)];
     shell(&mut b.accent, 9, 10, ends, 2, point, color, |i, s| Vec2::new(s as f32 / 10.0 * 0.4, along_pod[i]), |_| 0.8);
     b

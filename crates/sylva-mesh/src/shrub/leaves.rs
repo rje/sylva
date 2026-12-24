@@ -118,11 +118,11 @@ impl Kit<'_> {
                 let (x, z) = d.any_orthonormal_pair();
                 let a = k as f32 * TAU / 4.0 + (i / 2 % 2) as f32 * PI / 4.0;
                 let grown = 1.0 - 0.45 * (i as f32 / rows as f32).powi(3);
-                p + (x * a.cos() + z * a.sin()) * (wide * grown * if i % 2 == 0 { 0.62 } else { 1.05 })
+                p + (x * a.cos() + z * a.sin()) * (wide * grown * if i.is_multiple_of(2) { 0.62 } else { 1.05 })
             };
             let shade = |i: usize, _: usize| {
                 let young = self.flush * ((i as f32 / rows as f32 - 0.7) / 0.3).clamp(0.0, 1.0);
-                color.lerp(self.fresh, young) * if i % 2 == 0 { 0.72 } else { 1.12 }
+                color.lerp(self.fresh, young) * if i.is_multiple_of(2) { 0.72 } else { 1.12 }
             };
             let ends = [place(0).0, place(rows - 1).0 + place(rows - 1).1 * wide];
             if self.has_leaf(rng) {
@@ -301,7 +301,7 @@ pub(super) fn ribbed(
         let line = |j: usize, s: f32| {
             let u = j as f32 / n as f32;
             let (a, b) = (Vec3::new(0.0, 0.9 * u.powf(1.15), 0.0), rim(0.045 + 0.955 * u));
-            a.lerp(b, s) + Vec3::Y * (0.10 * (s * (1.0 - s)) * -1.0 * (1.0 - u))
+            a.lerp(b, s) + Vec3::Y * (-(0.10 * (s * (1.0 - s))) * (1.0 - u))
         };
         for j in 0..n {
             let (v0, i0) = (m.positions.len(), m.indices.len());

@@ -301,7 +301,7 @@ fn in_plane(out: Vec3, sideways: Vec3, i: usize, flat: f32) -> Vec3 {
     if flat <= 0.0 {
         return out;
     }
-    let side = if i % 2 == 0 { sideways } else { -sideways };
+    let side = if i.is_multiple_of(2) { sideways } else { -sideways };
     out.lerp(side, flat).normalize_or(side)
 }
 
