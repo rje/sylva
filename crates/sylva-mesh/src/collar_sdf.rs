@@ -4,7 +4,7 @@
 //! Replaces overlapping cylinder intersections in the hero closeup zone with a
 //! single smooth, watertight, manifold, Taubin-smoothed organic surface.
 
-use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking};
+use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking, plate_color, plate_depth, thick_plates};
 use crate::wrap::BranchWrap;
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
@@ -513,13 +513,14 @@ fn voxelize_caps(
         let girth = own.2.ra + (own.2.rb - own.2.ra) * own.1;
         let calm = ((next - own.0) / SEAM).clamp(0.0, 1.0) * if own.2.is_root { 1.0 } else { (girth / trunk_r0).clamp(0.0, 1.0) };
         // Add craggy organic root-ridge micro-sculpting so roots never read as smooth Play-Doh cones!
-        let root_ridge = if p.y < 1.35 && r_xz > trunk_r0 * 0.80 && (own.2.is_root || own.2.is_trunk) {
+        let ridged = !matches!(recipe.bark.style, BarkStyle::ScotsPinePlated | BarkStyle::CypressFibrous);
+        let root_ridge = if ridged && p.y < 1.35 && r_xz > trunk_r0 * 0.80 && (own.2.is_root || own.2.is_trunk) {
             let crag = (theta * 11.0 + v * 2.5).sin() * 0.55 + (theta * 5.0 - v * 3.5).cos() * 0.45;
             crag * disp_amp * 0.72 * (1.0 - (p.y / 1.35).clamp(0.0, 1.0))
         } else {
             0.0
         };
-        let disp = if disp_amp > 0.0 && p.y > 0.01 {
+        let disp = if disp_amp > 0.0 && (p.y > 0.01 || !ridged) {
             bark_cyl_displacement(
                 theta,
                 v * 1.35,
@@ -540,9 +541,6 @@ fn voxelize_caps(
         } else {
             0.0
         };
-        let position = p + n * ((disp * disp_amp + corky_relief + root_ridge) * calm + flute);
-        let uv = Vec2::new(place.u, place.v);
-
         let h_frac = (p.y / total_h).clamp(0.0, 1.0);
         let noise_t = (ang_raw * 3.0 + p.y * 1.1).sin() * 0.10
             + (ang_raw * 7.0 - p.y * 2.3).cos() * 0.055
@@ -550,7 +548,14 @@ fn voxelize_caps(
         let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
         let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
         let upper_blend = flaking(recipe.bark.style, ang_raw, p.y, h_frac, upper_t).unwrap_or(upper_blend);
-        let mut col = bark_base.lerp(bark_upper, upper_blend);
+        // Plates on a root follow the root, on the trunk the trunk.
+        let (plate_ang, plate_y, plate_r) = if own.2.is_root { (theta, v, trunk_r0 * 0.4) } else { (ang_raw, p.y, trunk_r0) };
+        let plate = thick_plates(recipe.bark.style, plate_ang, plate_y, plate_r);
+        let plate_relief = plate.map_or(0.0, |(ridge, _)| (1.0 - upper_blend) * (ridge - 0.5) * plate_depth(plate_r).min(dx * 0.85));
+        let position = p + n * ((disp * disp_amp + corky_relief + plate_relief + root_ridge) * calm + flute);
+        let uv = Vec2::new(place.u, place.v);
+        let lower = plate.map_or(bark_base, |(ridge, id)| plate_color(bark_base, bark_crev, ridge, id));
+        let mut col = lower.lerp(bark_upper, upper_blend);
         if recipe.bark.style == BarkStyle::BirchLenticel {
             if let Some((share, ridge)) = corky {
                 col = col.lerp(corky_color(ridge), share * 0.96);

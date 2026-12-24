@@ -3,7 +3,7 @@
 //! longitudinal bark UVs, procedural macro bark displacement, and parallel `rayon` assembly.
 
 use crate::wrap::{BranchWrap, Wrapped};
-use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking};
+use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking, plate_color, plate_depth, thick_plates};
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::TAU;
@@ -438,6 +438,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                 let r_max = raw_rads.first().copied().unwrap_or(0.02);
                 let order_i = graph.branches.order.get(i).copied().unwrap_or(1);
                 match role {
+                    // Thick plates need a few sides each; the thin top of the trunk has none.
+                    BranchRole::Trunk if recipe.bark.style == BarkStyle::ScotsPinePlated && rads[0] > r_max * 0.6 => (3, 56),
                     BranchRole::Trunk => (3, 24),
                     BranchRole::Bough => (4, 14),
                     BranchRole::Root => (3, 12),
@@ -744,7 +746,15 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                     } else {
                         0.0
                     };
-                    local_r = (local_r + disp * eff_disp_amp * 2.15).max(0.002);
+                    let plate = thick_plates(recipe.bark.style, world_ang, p.y, trunk_r0).filter(|_| is_trunk);
+                    // A draft has too few sides for single plates, so it takes the average of plate and crack.
+                    let plate = if draft { plate.map(|_| (0.75, 0.5)) } else { plate };
+                    let orange = flaking(recipe.bark.style, world_ang, p.y, h_frac, upper_t);
+                    let plate_relief = match (plate, orange) {
+                        (Some((ridge, _)), Some(orange)) if !draft => (1.0 - orange) * (ridge - 0.5) * plate_depth(rad),
+                        _ => 0.0,
+                    };
+                    local_r = (local_r + disp * eff_disp_amp * 2.15 + plate_relief).max(0.002);
 
                     let pos = p + origin_shift + radial * local_r;
                     m.positions.push(pos);
@@ -763,9 +773,10 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, draft: bo
                         + (world_ang * 13.0 + p.y * 0.7).sin() * 0.03;
                     let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
                     let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
-                    let upper_blend = flaking(recipe.bark.style, world_ang, p.y, h_frac, upper_t).unwrap_or(upper_blend);
+                    let upper_blend = orange.unwrap_or(upper_blend);
                     // Per-vertex species bark coloration (dark crevices, white/copper upper, basal moss)
-                    let mut col = bark_base.lerp(bark_upper, upper_blend);
+                    let lower = plate.map_or(bark_base, |(ridge, id)| plate_color(bark_base, bark_crev, ridge, id));
+                    let mut col = lower.lerp(bark_upper, upper_blend);
                     // Smooth collar bark blend into parent stem at non-SDF junctions (eliminates sharp color cut!)
                     if fillet_applied && collar_len > 0.0 && r_s[ri] < collar_len {
                         let cb_w = (1.0 - r_s[ri] / collar_len).powf(1.6) * 0.82;
@@ -1168,8 +1179,10 @@ pub fn build_lod_bark_mesh(
                 let u_raw = (((h_frac + noise_t) - (upper_t - 0.14)) / 0.56).clamp(0.0, 1.0);
                 let upper_blend = u_raw * u_raw * (3.0 - 2.0 * u_raw);
                 let upper_blend = flaking(recipe.bark.style, world_ang, p_pos.y, h_frac, upper_t).unwrap_or(upper_blend);
-                let mut col = bark_base.lerp(bark_upper, upper_blend);
-                // These rings are too far apart for single ridges, so they take the average of ridge and crack.
+                // These rings are too far apart for single plates or ridges, so they take the average of top and crack.
+                let plate = thick_plates(recipe.bark.style, world_ang, p_pos.y, trunk_r0).filter(|_| is_trunk);
+                let lower = plate.map_or(bark_base, |_| plate_color(bark_base, Vec3::from_array(recipe.bark.crevice_color), 0.75, 0.5));
+                let mut col = lower.lerp(bark_upper, upper_blend);
                 if let Some((share, _)) = corky_base(recipe.bark.style, world_ang, p_pos.y, trunk_r0) {
                     col = col.lerp(corky_color(0.68), share * 0.96);
                 }
