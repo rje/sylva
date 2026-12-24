@@ -44,7 +44,8 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let (g, crown) = (&recipe.growth, &recipe.crown);
     let columnar = crown.habit == CrownHabit::Columnar;
     let c = recipe.conifer.clone().unwrap_or(ConiferParams {
-        whorl_tiers: 10, branches_per_whorl: 3, crown_shape: 0.5, droop_deg: 0.0, tip_upturn: 0.4, bare_lower_fraction: 0.4, dead_stub_count: 0,
+        whorl_tiers: 10, branches_per_whorl: 3, crown_shape: 0.5, droop_deg: 0.0, tip_upturn: 0.4,
+        bare_lower_fraction: 0.4, dead_stub_count: 0,
     });
     let grown = crate::grown(age);
     let mature = grown.min(1.0);
@@ -136,7 +137,7 @@ struct Limb {
 }
 
 impl Tree<'_> {
-    /// Distance from the trunk to the crown's edge, `up` the crown and `yaw` round it.
+    /// Distance from the trunk to the crown's edge, `up` the crown and `yaw` round it; `low` is its share at the very bottom.
     fn edge(&self, up: f32, yaw: f32, low: f32) -> f32 {
         let (up, w) = (up.clamp(0.0, 1.0), self.widest);
         let full = if up < w {
@@ -145,7 +146,10 @@ impl Tree<'_> {
             (1.0 - ((up - w) / (1.0 - w)).powi(2)).max(0.0).powf(self.c.crown_shape)
         };
         // Bulges and hollows, each a different number of times round the tree.
-        let lumps: f32 = self.lumps.iter().enumerate().map(|(i, (turn, deep))| deep * ((i + 1) as f32 * yaw + up * (8.0 + 4.0 * i as f32) + turn).sin()).sum();
+        let mut lumps = 0.0;
+        for (i, (turn, deep)) in self.lumps.iter().enumerate() {
+            lumps += deep * ((i + 1) as f32 * yaw + up * (8.0 + 4.0 * i as f32) + turn).sin();
+        }
         self.spread * full * (1.0 + lumps)
     }
 
@@ -184,12 +188,14 @@ impl Tree<'_> {
         }
         // The last shoots of the leader.
         let tip = self.kinds.of(TwigKind::Tip);
-        place(graph, Placed { proto: tip.pick(1.0, rng), lineage: root.child(1, 0x11), branch: self.trunk, t: 1.0, turn: Quat::from_rotation_y(rng.range(0.0, TAU)), size: 0.9, light: 1.0 });
+        let (proto, turn) = (tip.pick(1.0, rng), Quat::from_rotation_y(rng.range(0.0, TAU)));
+        place(graph, Placed { proto, lineage: root.child(1, 0x11), branch: self.trunk, t: 1.0, turn, size: 0.9, light: 1.0 });
         for i in 0..6 {
             let aim = heading(i as f32 * GOLDEN, rng.range(0.5, 1.0));
             let proto = self.kinds.of(TwigKind::Spray).pick(1.0, rng);
             let turn = crate::orient_twig(aim, Vec3::ZERO, rng.range(-0.3, 0.3));
-            place(graph, Placed { proto, lineage: root.child(i, 0x12), branch: self.trunk, t: 0.94 + 0.009 * i as f32, turn, size: 0.8, light: 1.0 });
+            let t = 0.94 + 0.009 * i as f32;
+            place(graph, Placed { proto, lineage: root.child(i, 0x12), branch: self.trunk, t, turn, size: 0.8, light: 1.0 });
         }
     }
 
@@ -210,6 +216,8 @@ impl Tree<'_> {
             let rise = l.rise * (1.0 - 0.35 * t * old) + bend.1 + self.c.tip_upturn * ((t - 0.45).max(0.0) / 0.55).powf(1.5);
             yaw += bend.0 + (l.yaw - yaw) * 0.18;
             p += heading(yaw, rise) * step;
+            // A sapling's lowest limbs rest on the ground.
+            p.y = p.y.max(0.2 * self.share * self.share);
             nodes.add(i, p, None);
         }
 
@@ -255,7 +263,8 @@ impl Tree<'_> {
             };
             slot += 1;
             let own = lin.child(slot, 0xB7);
-            let id = graph.branches.push_branch(own, Some(on), on_t, order, role, 1.0 - l.up, 1.0, 0.7 + 0.3 * l.up, &pts, &rads, &vec![Vec3::Y; pts.len()]);
+            let (ups, light) = (vec![Vec3::Y; pts.len()], 0.7 + 0.3 * l.up);
+            let id = graph.branches.push_branch(own, Some(on), on_t, order, role, 1.0 - l.up, 1.0, light, &pts, &rads, &ups);
             let last = path.len() - 1;
             for (k, &i) in path.iter().enumerate().skip(1) {
                 let Some(node) = nodes.0.get(i) else { continue };
@@ -270,7 +279,11 @@ impl Tree<'_> {
                     // Side shoots of the limb itself.
                     let flat = Vec3::new(-along.z, 0.0, along.x).normalize_or(out);
                     for (s, side) in [-1.0f32, 1.0].into_iter().enumerate() {
-                        self.tuft(graph, own.child((k * 2 + s) as u32, 0x5C), id, t, along * 1.4, (flat * side + Vec3::Y * 0.2).normalize());
+                        let face = (flat * side + Vec3::Y * 0.2).normalize();
+                        self.tuft(graph, own.child((k * 2 + s) as u32, 0x5C), id, t, along * 1.4, face);
+                    }
+                    if k == last {
+                        self.tuft(graph, own.child(0, 0x5F), id, t, along * 1.8, along);
                     }
                 }
             }
@@ -290,7 +303,8 @@ impl Tree<'_> {
             for _ in 0..(l.len / 1.5).round().min(4.0) as u32 {
                 let t = r.range(0.48, 0.86);
                 side = -side;
-                let shift = flat * (side * r.range(0.16, 0.34) * (1.15 - 0.4 * t)) + out * r.range(0.0, 0.12) + Vec3::Y * r.range(0.0, 0.16);
+                let aside = side * r.range(0.16, 0.34) * (1.15 - 0.4 * t);
+                let shift = flat * aside + out * r.range(0.0, 0.12) + Vec3::Y * r.range(0.0, 0.16);
                 cushions.push((at(t) + shift * l.len, size * r.range(0.60, 1.0)));
             }
         }
@@ -304,7 +318,8 @@ impl Tree<'_> {
                 let y = 1.0 - 1.2 * (i as f32 + 0.5) / count as f32;
                 let (q, a) = ((1.0 - y * y).max(0.0).sqrt(), spin + i as f32 * GOLDEN);
                 let d = Vec3::new(a.cos() * q, y, a.sin() * q);
-                seats.push((middle + d * Vec3::new(wide, tall, wide) * r.range(0.72, 1.05), (d * Vec3::new(1.0, 1.6, 1.0)).normalize_or(Vec3::Y)));
+                let face = (d * Vec3::new(1.0, 1.6, 1.0)).normalize_or(Vec3::Y);
+                seats.push((middle + d * Vec3::new(wide, tall, wide) * r.range(0.72, 1.05), face));
             }
         }
         seats
@@ -314,10 +329,11 @@ impl Tree<'_> {
     fn tuft(&self, graph: &mut PlantGraph, lin: LineageId, branch: BranchId, t: f32, along: Vec3, face: Vec3) {
         let mut r = lin.rng(1);
         let aim = (along * 0.45 + face * 0.6 + Vec3::Y * 0.4 + r.unit_vec3() * 0.15).normalize_or(Vec3::Y);
-        let light = (0.72 + 0.28 * face.y).clamp(0.0, 1.0);
+        let light = (0.35 + 0.65 * face.y).clamp(0.1, 1.0);
         let fruit = self.old > 0.5 && r.chance(self.recipe.foliage.cone_chance * 0.4);
         let proto = self.kinds.of(if fruit { TwigKind::Fruiting } else { TwigKind::Spray }).pick(light, &mut r);
-        place(graph, Placed { proto, lineage: lin, branch, t, turn: crate::orient_twig(aim, Vec3::ZERO, r.range(-0.4, 0.4)), size: r.range(0.8, 1.2), light });
+        let turn = crate::orient_twig(aim, Vec3::ZERO, r.range(-0.4, 0.4));
+        place(graph, Placed { proto, lineage: lin, branch, t, turn, size: r.range(0.8, 1.2), light });
     }
 
     // ------------------------------------------------------------------------------------------ columns
@@ -341,7 +357,8 @@ impl Tree<'_> {
             self.upright(graph, lin, &mut r, at, turn + r.range(-0.3, 0.3));
         }
         let proto = self.kinds.of(TwigKind::Spray).pick(1.0, rng);
-        place(graph, Placed { proto, lineage: root.child(1, 0x11), branch: self.trunk, t: 1.0, turn: Quat::from_rotation_y(rng.range(0.0, TAU)), size: 1.0, light: 1.0 });
+        let turn = Quat::from_rotation_y(rng.range(0.0, TAU));
+        place(graph, Placed { proto, lineage: root.child(1, 0x11), branch: self.trunk, t: 1.0, turn, size: 1.0, light: 1.0 });
     }
 
     /// A thin limb that leaves the trunk, turns up beside it, and carries short branches ending in tufts at the column's skin.
@@ -366,7 +383,8 @@ impl Tree<'_> {
         }
         let r0 = (0.0075 * tall).max(0.0032 * share).min(pr * 0.6);
         let rads = radius_along(n + 1, r0, r0.min(0.0028), 0.9);
-        let limb = graph.branches.push_branch(lin, Some(self.trunk), at, 1, BranchRole::Bough, 1.0 - at, 1.0, 0.6, &pts, &rads, &vec![Vec3::Y; n + 1]);
+        let (on, ups) = (Some(self.trunk), vec![Vec3::Y; n + 1]);
+        let limb = graph.branches.push_branch(lin, on, at, 1, BranchRole::Bough, 1.0 - at, 1.0, 0.6, &pts, &rads, &ups);
 
         let density = self.recipe.foliage.canopy_density.max(0.05);
         let count = ((tall / (0.30 * share) * density).round() as u32).max(2);
@@ -382,13 +400,14 @@ impl Tree<'_> {
             let line = [foot, (foot + end) * 0.5 - Vec3::Y * (0.03 * share), end];
             let own = lin.child(k, 0xB3);
             let r1 = (0.0034 * share).min(thick * 0.9);
-            let id = graph.branches.push_branch(own, Some(limb), t, 2, BranchRole::Branch, 1.0 - at, 1.0, 0.8, &line, &[r1, r1 * 0.85, r1 * 0.6], &[Vec3::Y; 3]);
+            let (rads, ups) = ([r1, r1 * 0.85, r1 * 0.6], [Vec3::Y; 3]);
+            let id = graph.branches.push_branch(own, Some(limb), t, 2, BranchRole::Branch, 1.0 - at, 1.0, 0.8, &line, &rads, &ups);
             for z in 0..5u32 {
                 let s = 1.0 - 0.17 * z as f32;
                 let a = side + z as f32 * GOLDEN;
                 let lean = if z == 0 { out } else { (out + Vec3::new(a.cos(), 0.0, a.sin())).normalize_or(out) };
                 let aim = (Vec3::Y + lean * r.range(0.15, 0.50)).normalize();
-                self.upright_twig(graph, own.child(z, 0x5D), r, id, s, aim, out, 1.0 - 0.16 * z as f32);
+                self.upright_twig(graph, own.child(z, 0x5D), r, id, s, aim, out, 1.0 - 0.20 * z as f32);
             }
         }
         let tip = (pts[n] - pts[n - 1]).normalize_or(Vec3::Y);
@@ -396,10 +415,13 @@ impl Tree<'_> {
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn upright_twig(&self, graph: &mut PlantGraph, lineage: LineageId, r: &mut LineageRng, branch: BranchId, t: f32, aim: Vec3, out: Vec3, light: f32) {
+    fn upright_twig(
+        &self, graph: &mut PlantGraph, lineage: LineageId, r: &mut LineageRng, branch: BranchId, t: f32, aim: Vec3, out: Vec3, light: f32,
+    ) {
         let fruit = self.old > 0.3 && light < 0.9 && r.chance(self.recipe.foliage.cone_chance * 0.5);
         let proto = self.kinds.of(if fruit { TwigKind::Fruiting } else { TwigKind::Spray }).pick(light, r);
-        place(graph, Placed { proto, lineage, branch, t, turn: crate::orient_twig(aim, out, r.range(-0.6, 0.6)), size: r.range(0.75, 1.1), light });
+        let turn = crate::orient_twig(aim, out, r.range(-0.6, 0.6));
+        place(graph, Placed { proto, lineage, branch, t, turn, size: r.range(0.75, 1.1), light });
     }
 }
 
@@ -446,7 +468,8 @@ mod tests {
         for i in 0..4 {
             nodes.add(i, Vec3::X * (i + 1) as f32, None);
         }
-        let seats: Vec<(Vec3, Vec3)> = (0..30).map(|i| (Vec3::new(2.0 + 0.07 * i as f32, 0.6, (i as f32 * GOLDEN).sin()), Vec3::Y)).collect();
+        let seat = |i: u32| (Vec3::new(2.0 + 0.07 * i as f32, 0.6, (i as f32 * GOLDEN).sin()), Vec3::Y);
+        let seats: Vec<(Vec3, Vec3)> = (0..30).map(seat).collect();
         fork(&mut nodes, &seats, 2, &mut LineageRng::new(7));
         assert_eq!(nodes.0.iter().filter(|n| n.face.is_some()).count(), seats.len());
         for (i, n) in nodes.0.iter().enumerate().skip(1) {

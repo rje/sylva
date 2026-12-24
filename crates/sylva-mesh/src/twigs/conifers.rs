@@ -24,7 +24,7 @@ pub fn tufted(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draf
     // Side twigs curve up toward the light; a leader has its light straight ahead.
     let axis = t.path(Vec3::ZERO, Vec3::Y, len, 8, 0.06, if upright { 0.0 } else { -0.50 });
     brush(&mut t, &axis, 0.0042, 0.34);
-    for (u, reach) in [(0.32, 0.46), (0.64, 0.33)] {
+    for (u, reach) in [(0.32f32, 0.46f32), (0.64, 0.33)] {
         let count = if draft { 2 } else { t.rng.range_u32(3, 4) };
         let spin = t.rng.range(0.0, TAU);
         for k in 0..count {
@@ -92,7 +92,8 @@ fn brush(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         let a = spin + i as f32 * GOLDEN;
         let ring = flat * a.cos() + up * a.sin();
         let end = ((u - 0.86) / 0.14).max(0.0);
-        let d = (tan * (0.72 + 0.95 * end + t.rng.range(0.0, 0.3)) + ring * (0.82 - 0.40 * end) + t.rng.unit_vec3() * 0.12).normalize_or(tan);
+        let forward = tan * (0.72 + 0.95 * end + t.rng.range(0.0, 0.3));
+        let d = (forward + ring * (0.82 - 0.40 * end) + t.rng.unit_vec3() * 0.12).normalize_or(tan);
         let l = f.leaf_length * t.rng.range(0.80, 1.14) * (1.0 - 0.18 * end);
         // The oldest needles sit furthest back; in autumn they turn and fall.
         let old = u < 0.5 && t.rng.chance(if t.season == Season::Autumn { 0.40 } else { 0.03 });
@@ -103,7 +104,8 @@ fn brush(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         for s in [-1.0f32, 1.0] {
             let own = (d + wide * (s * t.rng.range(0.06, 0.17)) + ring * (s * 0.04)).normalize_or(d);
             let turn = t.rng.range(0.5, 1.4) * s;
-            let needle = Needle { foot: at + ring * (r * 0.7), along: own * l, curl: tan * (l * t.rng.range(0.04, 0.16)), side: wide, half, turn };
+            let curl = tan * (l * t.rng.range(0.04, 0.16));
+            let needle = Needle { foot: at + ring * (r * 0.7), along: own * l, curl, side: wide, half, turn };
             needle.draw(&mut t.out.foliage, up, tint, 0.55 + 0.45 * u, whole);
         }
     }
@@ -118,7 +120,7 @@ fn brush(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
 /// The new year's shoot in spring: pale, upright, its needles still short and pressed to it.
 fn candle(t: &mut Twig, tip: Vec3, tan: Vec3) {
     let l = t.rng.range(0.035, 0.085);
-    let up = if t.recipe.foliage.deciduous { tan } else { (tan * 0.6 + SKY * 0.7).normalize_or(tan) };
+    let up = (tan * 0.9 + SKY * 0.5).normalize_or(tan);
     let pts = t.path(tip - tan * 0.002, up, l, 3, 0.05, 0.0);
     t.wood(&pts, 0.0030, 0.0020, Vec3::new(0.36, 0.32, 0.16));
     let f = &t.recipe.foliage;
@@ -131,7 +133,8 @@ fn candle(t: &mut Twig, tip: Vec3, tan: Vec3) {
         let a = i as f32 * GOLDEN;
         let ring = flat * a.cos() + up * a.sin();
         let d = (tan + ring * 0.28).normalize_or(tan) * (f.leaf_length * t.rng.range(0.16, 0.30));
-        let needle = Needle { foot: at + ring * 0.0016, along: d, curl: Vec3::ZERO, side: d.cross(ring).normalize_or(flat), half: f.leaf_width * 0.5, turn: 0.0 };
+        let side = d.cross(ring).normalize_or(flat);
+        let needle = Needle { foot: at + ring * 0.0016, along: d, curl: Vec3::ZERO, side, half: f.leaf_width * 0.5, turn: 0.0 };
         needle.draw(&mut t.out.foliage, up, base * t.rng.range(0.85, 1.15), 1.0, false);
     }
     // Pollen cones crowd the foot of some of them.
@@ -216,7 +219,8 @@ fn pointed_cone(m: &mut MeshData, foot: Vec3, dir: Vec3, len: f32, radius: f32, 
         // Wide enough to meet the neighbours.
         let (da, dt) = ((radius * 0.38 * (0.4 + 0.6 * g / radius) / g).min(0.9), 0.085);
         let (v0, i0) = (m.positions.len(), m.indices.len());
-        let corners = [(t, a, 1.10, 1.30), (t, a + da, 0.94, 0.62), (t + dt, a, 0.94, 0.70), (t, a - da, 0.94, 0.62), (t - dt, a, 0.94, 0.50)];
+        let rim = 0.94;
+        let corners = [(t, a, 1.10, 1.30), (t, a + da, rim, 0.62), (t + dt, a, rim, 0.70), (t, a - da, rim, 0.62), (t - dt, a, rim, 0.50)];
         for (k, (t, a, off, shade)) in corners.into_iter().enumerate() {
             m.positions.push(surface(t.clamp(0.012, 0.988), a, off));
             m.normals.push(Vec3::ZERO);
@@ -321,7 +325,7 @@ fn spray(t: &mut Twig, pts: &[Vec3], thick: f32) {
 fn cord(t: &mut Twig, pts: &[Vec3], r0: f32, r1: f32) {
     let f = &t.recipe.foliage;
     let whole = t.lush > 0.80 && !t.draft;
-    let (sides, step, fat) = if whole { (4u32, f.leaf_length * 0.8, 1.0) } else { (3, f.leaf_length * 3.0, 1.3) };
+    let (sides, step, fat) = if whole { (4u32, f.leaf_length, 1.0) } else { (3, f.leaf_length * 3.0, 1.3) };
     let n = (length(pts) / step).round().max(2.0) as u32;
     let base = f.color_for_season(t.season);
     let tint = leaf_tint(f, t.season, base, 0.5, false, &mut t.rng);

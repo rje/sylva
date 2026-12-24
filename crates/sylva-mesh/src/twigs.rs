@@ -11,6 +11,8 @@ use sylva_core::{LineageRng, MeshData, PrototypeMesh, PrototypeSpec, Season, Spe
 /// Dorsal direction of every twig: the side turned to the sky.
 const SKY: Vec3 = Vec3::Z;
 
+pub mod conifers;
+
 struct Twig<'a> {
     recipe: &'a SpeciesRecipe,
     season: Season,
