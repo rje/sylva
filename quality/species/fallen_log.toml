@@ -1,0 +1,134 @@
+species = "Quercus robur"
+genus = "Quercus"
+name = "Fallen oak log"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Floor of old broadleaved forest and wood pasture, in shade or in the gap the tree left; ferns, seedlings and leaf litter against its sides."
+spacing_m = [5.0, 30.0]
+
+[look]
+habit = "A thick trunk lying on the ground, whole or in a few pieces, thicker at the butt. A fresh log is round and rests on a few points; with decay it settles until its whole length touches the ground and its section sinks to an oval. Very rotten conifer logs measured in Oregon were only 0.43 as high as wide. The butt is often a ragged hollow, since old oaks rot inside before they fall."
+branching = "Decay classes: 1, bark, twigs and round shape intact; 2, twigs gone, bark mostly there; 3, only stubs of limbs, bark partly lost; 4, bark mostly gone, wood soft, section oval; 5, a low mossy mound of crumbling wood. The recipe's log is class 3: a few thick broken stubs, no twigs."
+bark = "Thick grey-brown oak bark with long ridges and deep furrows, coming off in stiff curved slabs that pile up along the log. Bare wood below is pale grey and smooth on top, red-brown and crumbling where wet. Moss covers the top and upper sides in patches, thin or missing on the undersides and on loose bark."
+leaves = "None of its own. Brown fallen leaves collect along the sides and in the hollow; moss gives the green."
+flowers_fruit = "Bracket fungi in short tiers on the sides and ends: oak mazegill (Daedalea quercina), thick, tan, with a coarse maze of slots below; artist's bracket (Ganoderma applanatum), wide, flat, brown with a pale rim."
+seasons = "Moss stays green all year, brightest in the wet half of the year and dull olive in dry summers. Fresh brown leaves on and around the log from November."
+recognise = ["thick furrowed trunk lying along the ground", "patchy moss on the upper side", "hollow ragged end with dark rotten wood", "slabs of loose bark beside it", "tiers of tan or brown bracket fungi"]
+confused_with = "Fallen beech: smooth thin grey bark, many small hoof-shaped brackets. Fallen conifer: straight, even taper, flaky or no bark, wood that breaks into red-brown cubes."
+
+[build]
+closest = "fallen_log"
+parts = ["trunk", "stem", "thallus", "cap"]
+hard = "Kind chosen: pedunculate oak, as the recipe says (decaying oak nurse log, furrowed oak bark). The join of log and ground: a decayed log touches along its length and is partly sunk. Moss must be a patchy skin with thickness, not tufts standing on bark. Loose bark slabs need real thickness and curl. The length, moss and soil figures stand in a table in a PDF inside a zip file, which audit.py cannot open: its NUMBERS for them means nothing, they were read by hand. That study chose large trunks, so its lengths are of whole trees; a shorter log is a broken piece. No source for the width of bark plates was found. The photo marked 'leaf' shows bracket fungi and a green film on oak wood, since a log has no leaves and the recipe builds moss and brackets as its foliage. Recipe crown_radius 2.0 m is a log 4 m long; the shortest measured trunk is 8 m. Recipe trunk_radius 0.28 m (0.56 m across) is inside 0.38 to 1.15 m but below the 0.60 m minimum of the other study and the 0.73 m mean of this one. Recipe displacement_amp 0.026 m is deeper than the deepest furrow, 0.019 m. Recipe leaf_length 0.04 m and leaf_width 0.02 m for moss are far too large: moss leaves are millimetres long. Recipe base_moss 0.55 agrees. The builder's brackets, 0.16 to 0.29 m wide, are at the top of or above oak mazegill and fit artist's bracket."
+
+[[trait]]
+name = "length"
+unit = "m"
+min = 8
+max = 34
+source = "https://czechmycology.org/_cmo/CM71105_suppl.zip"
+quote = "Electronic supplement B, Parameters of studied oak trunks (Quercus robur), column \"Length (m)\": shortest BW7, 8; longest BW22, 34 (32 fallen trunks)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.38
+max = 1.15
+source = "https://pmc.ncbi.nlm.nih.gov/articles/PMC4751154/"
+quote = "Downed trunks (N = 40) Largest diameter (cm) 73 cm 22 38 115 (average, SD, minimum, maximum). [Also https://czechmycology.org/_cmo/CM71105.pdf : \"larger diameters (60–130 cm at breast height)\"]"
+
+[[trait]]
+name = "moss_cover"
+unit = "ratio"
+min = 0.1
+max = 0.75
+source = "https://czechmycology.org/_cmo/CM71105_suppl.zip"
+quote = "Electronic supplement B, column \"Mosses cover (%)\": least BW23, 10; most BW9, 75"
+
+[[trait]]
+name = "soil_contact"
+unit = "ratio"
+min = 0.1
+max = 1.0
+source = "https://czechmycology.org/_cmo/CM71105_suppl.zip"
+quote = "Electronic supplement B, column \"Contact with the soil (%)\": least BW3, 10; ten or more trunks, 100"
+
+[[trait]]
+name = "bark_fissure_depth"
+unit = "m"
+min = 0.001
+max = 0.019
+source = "https://stud.epsilon.slu.se/18832/2/siegel_j_20230510.pdf"
+quote = "Bark fissure depth mm Average depth of bark fissures along ... 7 (1 – 19) (living oaks; mean and range)"
+
+[[trait]]
+name = "bracket_width"
+unit = "m"
+min = 0.03
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Daedalea_quercina"
+quote = "fan-shaped fruiting bodies are typically 3–20 centimetres (1–8 in) wide and up to 8 cm thick."
+
+[[trait]]
+name = "bracket_thickness"
+unit = "m"
+min = 0.01
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Ganoderma_applanatum"
+quote = "It forms fruiting bodies that are 3–30 centimetres (1–12 inches) wide, 5–50 cm (2–19+1⁄2 in) long and 1–10 cm (1⁄2–4 in) thick"
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Umgest%C3%BCrzte_Stieleiche_am_Herschel,_Herongen_(Seite).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Umgest%C3%BCrzte_Stieleiche_am_Herschel%2C_Herongen_%28Seite%29.jpg/1280px-Umgest%C3%BCrzte_Stieleiche_am_Herschel%2C_Herongen_%28Seite%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Roggenstubs"
+sha256 = "27b96d1ba748e77b146943ad3b1628b9660a2adea6ca883e5cfd6b0e8ac3a42d"
+width = 1280
+height = 642
+note = "A huge pedunculate oak down in a beech wood: a forked furrowed trunk, one arm on the ground and one propped up, bark mostly on, a strip of pale wood bare along the top. Broken limbs, twigs and brown leaves around it."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Umgest%C3%BCrzte_Stieleiche_am_Herschel,_Herongen_(Wurzel).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Umgest%C3%BCrzte_Stieleiche_am_Herschel%2C_Herongen_%28Wurzel%29.jpg/1280px-Umgest%C3%BCrzte_Stieleiche_am_Herschel%2C_Herongen_%28Wurzel%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Roggenstubs"
+sha256 = "4d74d0ce6eaf2a8566620d8f6a3ea01e97c89933977db2d1690d086058bce1cc"
+width = 1280
+height = 720
+note = "The broken butt of the same oak: no root plate, but a ragged hollow of dark brown rotten wood in ridges and flakes, long upright splinters at the rim, loose bark slabs with moss at the side, ferns in front."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Epping_Forest_rotting_oak_trunk,_High_Beach_Essex_England_detail_1.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Epping_Forest_rotting_oak_trunk%2C_High_Beach_Essex_England_detail_1.jpg/1280px-Epping_Forest_rotting_oak_trunk%2C_High_Beach_Essex_England_detail_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Acabashi"
+sha256 = "5503a037536fdf8dbf667e8c738c70c37caa6f4e32a8698a993d604ce2d57c03"
+width = 1280
+height = 1707
+note = "Side of a rotting oak trunk: lumpy grey burred bark at left giving way to bare silver wood with wavy grain at right, with orange-brown crumbling wood in the gap and a tinge of green algae."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Daedalea_quercina_-_Eichen-Wirrling_-_oak_mazegill_-_maze-gill_fungus_-_d%C3%A9dal%C3%A9e_du_ch%C3%AAne_-_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Daedalea_quercina_-_Eichen-Wirrling_-_oak_mazegill_-_maze-gill_fungus_-_d%C3%A9dal%C3%A9e_du_ch%C3%AAne_-_03.jpg/1280px-Daedalea_quercina_-_Eichen-Wirrling_-_oak_mazegill_-_maze-gill_fungus_-_d%C3%A9dal%C3%A9e_du_ch%C3%AAne_-_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Norbert Nagel"
+sha256 = "68f4fcb51b8aefacee88dc80051a9e4227d272506026fae5d75ecec257260584"
+width = 1280
+height = 848
+note = "Marked leaf because a log has no leaves: this is the growth on the wood that the recipe builds in their place. Oak mazegill on a cut stump, not on a log: thick tan brackets in tiers, wedge-shaped in side view, with a coarse maze of slots below, on dark cracked wood under a thin green film of moss and algae."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Trunk_of_fallen_oak_in_Churchland_Wood,_Sedlescombe_-_geograph.org.uk_-_7285508.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Trunk_of_fallen_oak_in_Churchland_Wood%2C_Sedlescombe_-_geograph.org.uk_-_7285508.jpg/1280px-Trunk_of_fallen_oak_in_Churchland_Wood%2C_Sedlescombe_-_geograph.org.uk_-_7285508.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "Patrick Roper"
+sha256 = "c52c60ebfa3292916b7400239508040c76133537caa27fe2764559c1adba855f"
+width = 1280
+height = 853
+note = "A broken length of fallen oak in an English wood (its page says only oak): split open along its side, a pale outer shell round crumbling red-brown wood with cracks along the grain and a knot hole, furrowed bark left at the thick end. Red-brown crumbs, splinters and brown leaves lie along it."

@@ -1,0 +1,118 @@
+species = "Pinus sylvestris"
+genus = "Pinus"
+name = "Scots pine snag (kelo)"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Old unmanaged pine forest of northern Europe, mostly on flat ground and middle slopes, also bog edges and lake shores; often several near each other. A pine that died slowly and then stood for decades."
+spacing_m = [3.0, 17.0]
+
+[look]
+habit = "One bare, straight or slightly leaning silver-grey trunk that tapers little, standing among living trees. About half are snapped: a blunt or splintered top at any height. The others keep a whole pointed top and a thin crown of dead limbs. The foot widens gently into the ground, without big buttresses."
+branching = "Decay classes of the US Forest Service: 1, all limbs and a pointed top; 2, few limbs and no fine twigs; 3, only limb stubs, top broken; 4, few or no stubs; 5, no limbs, top broken, wood falling away. A kelo sits at 2 to 4: crooked, drooping grey limbs in the upper half or short broken stubs, bare trunk below."
+bark = "Mostly gone; 40% of measured trees had none. What is left clings in patches: thick grey-brown scaly plates low down, thin orange-brown flakes higher up. Bare wood is hard, silver-grey, with fine cracks that follow the grain and so often wind round the trunk; swirls round old knots, ochre worn patches, woodpecker holes in a line, sometimes a charred hollow at the foot."
+leaves = "None. Needles are lost early and the fine twigs over decades."
+flowers_fruit = "None. Grey-green and white lichens sit on limbs and bark; bracket fungi are few on wood this dry and hard."
+seasons = "The same all year; darker grey when wet, snow on limbs in winter."
+recognise = ["silver-grey bare trunk without bark", "cracks and grain that wind round the trunk", "splintered broken top or crooked dead limbs in the upper half only", "a few patches of scaly bark"]
+confused_with = "Dead spruce: many thin straight limbs down the whole trunk and bark that falls in small round scales. Douglas-fir snag: thicker, and keeps its deeply furrowed bark for a long time. Dead oak: heavy forked limbs, brown furrowed bark."
+
+[build]
+closest = "weathered_snag"
+parts = ["trunk", "stem"]
+hard = "Kind chosen: Scots pine, because the recipe asks for weathered grey bark, a pale grey top colour and a splintered top; its leaf shape oak_lobed is left over and must not be used. Cracks must follow a winding grain, not run straight down. The break needs long upright slivers and a hollow or red-brown core. Bark patches need a real step of thickness. No measured width or spacing of drying cracks and no plate size was found that could be read, so neither is a trait. The usual American decay classes for snags do not fit pines that harden into a grey shell. The photo marked 'leaf' shows the last dead needles of a dead pine in its first years; build none, an old snag has no leaves. Recipe trunk_radius 0.50 m (1.0 m across) is more than twice the largest measured kelo, 0.44 m across; the largest dead pine in the other study was 0.56 m. Recipe height 7.4 m agrees with 2.5 to 13.7 m (mean 8.9 m), but with that trunk the tree is far too stout. Recipe base_color (0.16, 0.145, 0.13) is dark brown-grey; the photos show pale silver wood. Recipe leaf_length 0.12 m and leaf_width 0.08 m have no meaning here."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.5
+max = 13.7
+source = "https://stud.epsilon.slu.se/21536/1/S_Qualm_250812.pdf"
+quote = "The height of kelo trees was between 2.5 and 13.7 m."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.123
+max = 0.44
+source = "https://stud.epsilon.slu.se/21536/1/S_Qualm_250812.pdf"
+quote = "I found a DBH range between 12.3 cm and 44 cm with a mean DBH of 26.32 cm"
+
+[[trait]]
+name = "dead_pine_diameter"
+unit = "m"
+min = 0.1
+max = 0.56
+source = "https://forestecosyst.springeropen.com/articles/10.1186/s40663-017-0098-7"
+quote = "The mean dbh was 25.8 cm and the maximum 56 cm. (all standing dead pines, kelo or not; min is the smallest size counted: \"standing dead trees larger than 10 cm at dbh\")"
+
+[[trait]]
+name = "bark_cover"
+unit = "ratio"
+min = 0.0
+max = 0.8
+source = "https://stud.epsilon.slu.se/21536/1/S_Qualm_250812.pdf"
+quote = "40 % of the kelo trees had no bark remaining (Table 3: 0, 20, 40, 60 and 80% bark on 40.0, 21.8, 13.6, 10.9 and 13.6% of the trees)"
+
+[[trait]]
+name = "snapped_share"
+unit = "ratio"
+min = 0.48
+max = 0.52
+source = "https://forestecosyst.springeropen.com/articles/10.1186/s40663-017-0098-7"
+quote = "171 trees (48.0%) were broken or snapped, and 166 (52%) dead pines were snapped"
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Lavaj%C3%A4rven_kelo.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Lavaj%C3%A4rven_kelo.JPG/1280px-Lavaj%C3%A4rven_kelo.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "SeppVei"
+sha256 = "29c5940c263273d30c16c6c8bfcc4985bffb42524a91530e0867c04a6584683f"
+width = 1280
+height = 1707
+note = "A standing dead pine beside a lake: straight silver-white trunk, bare but for a brown strip of bark halfway up, with rot and woodpecker holes in a line. The top is whole and the upper half still carries crooked, drooping grey limbs with twigs. Living pines around it for scale."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Berge_urskog_avbrutet_tr%C3%A4d.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Berge_urskog_avbrutet_tr%C3%A4d.jpg/1280px-Berge_urskog_avbrutet_tr%C3%A4d.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Jonny Hansson"
+sha256 = "cb7fd0c75c09fe1a5912975b3fa1733fa86784bb832ec1a31e35ae64c02c9fd2"
+width = 1280
+height = 1927
+note = "A trunk snapped low down in old forest; the page files it under dead Scots pine but does not name the tree in its text. Grey scaly bark plates with pale crusts of lichen still cover the foot; the break is a tall splintered face of red-brown wood with long upright slivers. The fallen top lies beside it."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:TyrTR0-dry_pine.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/TyrTR0-dry_pine.JPG/1280px-TyrTR0-dry_pine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC0"
+author = "Taxelson"
+sha256 = "2749495f8323ddc8265090cffffdba41d72200165b67512bda513ca99c1a8200"
+width = 1280
+height = 1912
+note = "View up a very old barkless pine (last ring measured 1709): silver-grey wood with wavy, spiralling grain, fine cracks that follow the grain, swirls round old knots, ochre patches where the surface has worn, charred hollows at the foot, and a few short broken limbs at the top."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Brown_rot_-_Ida_Brennodden.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Brown_rot_-_Ida_Brennodden.jpg/1280px-Brown_rot_-_Ida_Brennodden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "Ida Brennodden"
+sha256 = "9dce83839c1a9d09a7f8c3eb13f977c3b6715477f6ef030f542f1eba76cb377e"
+width = 1280
+height = 853
+note = "Dead pine wood opened up: a thin, hard, grey lichen-spotted shell over orange-brown rotten wood broken into small cubes by cracks along and across the grain."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Dried_pine.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Dried_pine.jpg/1280px-Dried_pine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Sergei Lapun"
+sha256 = "98a6b6a7f98c591ce2aef006f0099d4a1e30c17c62f6bd10fe3b0503426e23ca"
+width = 1280
+height = 960
+note = "Not from an old grey snag, which has no leaves: the last dead needles of a dead pine in its first years. Grey-brown needles hang straight down in limp tufts from bent twigs that are rough with the scars of fallen ones."
