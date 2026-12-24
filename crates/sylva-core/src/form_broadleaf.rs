@@ -99,11 +99,13 @@ pub struct LegForm {
     pub arch: f32,
     /// Turn round the middle between ground and `join`, in degrees.
     pub turn: f32,
+    /// Radius with which limbs leave the trunk, as a share of the trunk's.
+    pub shoulder: f32,
 }
 
 impl Default for LegForm {
     fn default() -> Self {
-        Self { count: 5, lanes: 1, radius: 0.15, join: 3.0, top: 3.5, ring: [0.7, 0.3], belly: 0.0, arch: 1.5, turn: 0.0 }
+        Self { count: 5, lanes: 1, radius: 0.15, join: 3.0, top: 3.5, ring: [0.7, 0.3], belly: 0.0, arch: 1.5, turn: 0.0, shoulder: 0.4 }
     }
 }
 

@@ -22,7 +22,7 @@ gravitropism = 0.1
 gnarl = 0.36                      # crookedness [0..1]
 branch_angle_deg = 50.0
 branch_angle_var_deg = 15.0
-max_branches = 2600               # detail of the crown: about three points of light each
+max_branches = 3800               # detail of the crown: about three points of light each
 max_order = 4
 trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
 exposed_roots = 6                 # buttress roots at the foot
@@ -46,6 +46,7 @@ base_moss = 0.2                   # moss at the foot [0..1]
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder
@@ -76,10 +77,10 @@ arch = 0.28
 level = 0.3                       # foliage spread in level tiers
 belt = 0.36                       # height of the widest part of the crown
 dome = 0.26                       # below 0.5 a full dome, above it a cone
-billows = 46
-billow_size = [0.11, 0.2]
-billow_flat = 0.6                 # height of a billow against its width
-gaps = 0.04                       # share of missing billows
+billows = 60
+billow_size = [0.15, 0.25]
+billow_flat = 0.55                # height of a billow against its width
+gaps = 0.0                        # share of missing billows
 inner = 0.01
 skirt = [3.6, 2.0]                # lowest foliage beside the stem, and how much lower at the rim
 tip_radius = 0.0085

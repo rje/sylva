@@ -83,6 +83,20 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
                 *r = lerp(leg_radius(form, scale, p.y), *r, smooth((s - 0.8) * 2.5));
             }
         }
+        if let Some(form) = &form.legs && order < 2 {
+            // The trunk flows into its limbs, however thin the shoots they feed.
+            let mut wide = if order == 0 { 0.0 } else { r_base * form.shoulder };
+            for k in 1..rads.len() {
+                if order == 0 && pts[k].y > form.join * grown.min(1.0) * 1.3 {
+                    wide = f32::max(wide, rads[k - 1]);
+                }
+                wide -= pts[k].distance(pts[k - 1]) * 0.22;
+                rads[k] = rads[k].max(wide);
+            }
+            if order == 1 {
+                rads[0] = rads[1];
+            }
+        }
         if let Some(r) = rads.last_mut() {
             *r *= 0.7;
         }

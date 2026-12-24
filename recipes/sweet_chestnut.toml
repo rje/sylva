@@ -48,6 +48,7 @@ second_order = true               # branches near the trunk are sculpted into th
 top = { fixed = 3.9 }             # height of the sculpted base (m)
 flutes = { count = 9, twist = 0.9, depth = 0.055, top = 3.8, fade = 0.6 } # hollows running up the lower trunk
 flare_decay = 12.4                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder

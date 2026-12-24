@@ -670,6 +670,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                         t
                     };
                     let mut fork_scar_w = 0.0f32;
+                    let seamless = if is_trunk && sdf_trimmed { recipe.collar.seamless } else { 0.0 };
+                    let set_in = if seamless > 0.0 { crate::mushroom::smooth((r_s[ri] - 0.1) / seamless) } else { 1.0 };
                     for &(bt, cr, exit_dir) in bumps {
                         let d = (t_orig - bt).abs();
                         // A limb swells its parent for a few of its own widths, not for a share of the whole tree.
@@ -678,7 +680,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                             let side_w = radial.dot(exit_dir).max(0.0).powi(2);
                             if side_w > 0.001 {
                                 let w = (1.0 - d / span).powi(2) * side_w;
-                                local_r += cr * 0.92 * w;
+                                local_r += cr * 0.92 * w * set_in;
                                 fork_scar_w = fork_scar_w.max(w);
                             }
                         }
@@ -734,7 +736,11 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     } else if is_trunk && sdf_trimmed {
                         // Match the exact smooth scalar bole flare used in `collar_sdf.rs` (zero mid-trunk lip!)
                         let f_world = (p.y / trunk_top_y).clamp(0.0, 1.0);
-                        local_r *= 1.0 + recipe.growth.root_flare * 0.22 * (-f_world * 9.0).exp();
+                        local_r *= if seamless > 0.0 {
+                            1.0 + recipe.collar.flare.unwrap_or(recipe.growth.root_flare * 0.22) * (-f_world * recipe.collar.flare_decay).exp()
+                        } else {
+                            1.0 + recipe.growth.root_flare * 0.22 * (-f_world * 9.0).exp()
+                        };
                     }
                     // Palm leaf-scar ring banding
                     if is_trunk && recipe.bark.style == BarkStyle::PalmRinged {

@@ -47,6 +47,7 @@ base_moss = 0.05                  # moss at the foot [0..1]
 second_order = false              # branches near the trunk are sculpted into their boughs
 boughs = false
 flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder
@@ -84,7 +85,7 @@ inner = 0.0
 skirt = [1.0, 0.0]                # lowest foliage beside the stem, and how much lower at the rim
 tip_radius = 0.0042
 bowl = 0.35                       # 0 = dome, near 1 = foliage lies in a bowl
-legs = { count = 5, lanes = 3, radius = 0.092, join = 3.7, top = 4.4, ring = [0.7, 0.24], belly = 0.55, arch = 1.2, turn = 230.0 }
+legs = { count = 5, lanes = 3, radius = 0.092, join = 3.7, top = 4.4, ring = [0.7, 0.24], belly = 0.55, arch = 1.2, turn = 230.0, shoulder = 0.45 }
 
 [broadleaf.twig]
 shoots = 5

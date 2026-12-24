@@ -46,6 +46,7 @@ base_moss = 0.25                  # moss at the foot [0..1]
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 flare_decay = 18.1                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
 [foliage]
 leaf_shape = "birch_serrate"      # which vein map and twig builder
