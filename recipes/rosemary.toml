@@ -1,0 +1,106 @@
+# Sylva Species Recipe — Rosemary (Salvia rosmarinus) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "rosemary"
+display_name = "Rosemary (Salvia rosmarinus)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "rosemary"
+default_seed = 4203
+accent_roughness = 0.6          # flowers and fruit
+
+[growth]
+height = 0.95                      # target height (m)
+crown_radius = 0.52                # half the width (m)
+crown_base = 0.1                 # share of the height where foliage begins
+trunk_radius = 0.013               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.9                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "weathered_grey"
+base_color = [0.22, 0.16, 0.11]   # old wood
+crevice_color = [0.12, 0.09, 0.06]
+upper_color = [0.3, 0.27, 0.19]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "olive_narrow"
+deciduous = false
+leaf_length = 0.028
+leaf_width = 0.0027
+twig_length = 0.17                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.055, 0.095, 0.045]
+spring_color = [0.075, 0.125, 0.055]
+autumn_color = [0.055, 0.09, 0.045]
+sss_color = [0.25, 0.36, 0.16]    # light through a leaf
+roughness = 0.42
+twig_color = [0.3, 0.32, 0.2]   # young shoots
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.1275, 0.2, 0.0715]
+flush = [0.6, 0.25, 0.0, 0.0]
+stems = 6.0
+base = 0.05
+fork = 0.5
+shreds = 0.3
+heaps = 20
+apart = 0.85
+uneven = 1.0
+tall = 1.7
+spacing = 0.060
+upright = 0.75
+inside = 0.10
+shoot_radius = 0.0016
+side_shoots = 4
+internode = 0.0058
+leaves = "spray"
+
+[shrub.leaf]
+# A needle with a blunt tip, dark above and white felted beneath.
+outline = { rows = [[0.0, 0.0, 0.75], [0.35, 0.35, 1.0], [0.75, 0.75, 1.0], [0.95, 0.95, 0.75], [1.0, 1.0, 0.0]] }
+under = [0.36, 0.38, 0.32]
+petiole = 0.0
+fold = [-0.45, -0.15]
+sag = [-0.05, 0.15]
+veins = [1.0, 1.0, 0.0]
+
+[shrub.spray]
+per_node = 3
+open = [32.0, 62.0]
+bare = 0.06
+side_angle = 24.0
+side_length = 0.62
+hang = 0.0
+
+[[shrub.bears]]                   # two-lipped flowers among the leaves
+kind = "lipped"
+place = "nodes"
+seasons = ["spring"]
+share = 0.75
+heads = 16
+count = 2
+foot_stalk = 0.002
+length = 0.012
+width = 0.0105
+stamens = 2
+stamen = 0.009
+color = [0.30, 0.34, 0.70]
+other_color = [0.42, 0.44, 0.76]
+inner_color = [0.16, 0.12, 0.26]
+center_color = [0.34, 0.28, 0.50]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.70, 1.25]
+crown_radius = [0.46, 0.60]
+leaf_length = [0.022, 0.034]
+leaf_width = [0.0022, 0.0032]
