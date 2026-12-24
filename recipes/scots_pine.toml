@@ -51,6 +51,7 @@ base_moss = 0.12                  # basal moss blend [0..1]
 
 [collar]
 top = { fixed = 3.8 }             # height of the sculpted base (m)
+upper = { below = 0.4, above = 7.5, boughs = 18, blend = [2.10, 0.10, 0.26], cell = 0.036 } # second sculpted piece above the base (m)
 
 [foliage]
 leaf_shape = "pine_needle_fascicle" # 3D opaque leaf/needle geometry shape

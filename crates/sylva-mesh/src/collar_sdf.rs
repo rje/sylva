@@ -1152,17 +1152,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         wraps,
     )?;
 
-    // Optional compact secondary local fork SDF for `silver_birch` and `scots_pine`
-    // (Japanese Maple now uses ONE unified base SDF -> zero overlapping seam fold!)
+    // Optional compact secondary local fork SDF. A tree whose base already covers its fork must not have one: they would overlap.
     let mut fork_y_range: Option<(f32, f32)> = None;
-    let is_birch_fork = recipe.id == "silver_birch";
-    let is_pine_fork = recipe.id == "scots_pine";
-    if (is_birch_fork || is_pine_fork) && lowest_bough_y.is_finite() {
-        let (y_lo, y_hi, max_boughs) = if is_pine_fork {
-            (lowest_bough_y - 0.4, lowest_bough_y + 7.5, 18usize)
-        } else {
-            (lowest_bough_y - 0.55, lowest_bough_y + 4.4, 12usize)
-        };
+    if let Some(upper) = &recipe.collar.upper && lowest_bough_y.is_finite() {
+        let (y_lo, y_hi, max_boughs) = (lowest_bough_y - upper.below, lowest_bough_y + upper.above, upper.boughs as usize);
         let mut fork_boughs: Vec<(f32, usize)> = Vec::new();
         for i in 1..graph.branches.len() {
             if graph.branches.parent[i] == Some(BranchId(0))
@@ -1230,13 +1223,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                         .or_else(|| graph.branches.bone_id.get(bi).copied())
                         .unwrap_or(sylva_core::BoneId(0));
                     let cb_id = if cb.is_valid() { cb.0 } else { 0 };
-                    let k_bough = if is_birch_fork {
-                        (r0 * 2.45).clamp(0.14, 0.30)
-                    } else if is_pine_fork {
-                        (r0 * 2.10).clamp(0.10, 0.26)
-                    } else {
-                        (r0 * 1.85).clamp(0.11, 0.24)
-                    };
+                    let [bough, least, most] = upper.blend;
+                    let k_bough = (r0 * bough).max(least).min(most);
                     let mut acc_s = 0.0f32;
                     for s in 0..(bpts.len() - 1) {
                         let seg_len = (bpts[s + 1] - bpts[s]).length();
@@ -1261,11 +1249,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                         f_stubs.push((bi, acc_s));
                     }
                 }
-                let f_dx = if is_pine_fork { 0.036 } else { 0.028 };
+                let f_dx = upper.cell;
                 if !f_stubs.is_empty() {
-                    // For Scots Pine (and Birch), also union `order == 2` limbs attaching inside `stub_target`
-                    // so lower-center orange limbs have seamless SDF collars (fixes AF #2 on scots_pine BR!).
-                    if is_pine_fork || is_birch_fork {
+                    // Also union `order == 2` limbs attaching inside `stub_target`, so they have seamless SDF collars.
+                    {
                         let f_base = f_stubs.clone();
                         for i in 1..graph.branches.len() {
                             if graph.branches.order[i] != 2

@@ -485,6 +485,27 @@ pub struct CollarFlutes {
     pub fade: f32,
 }
 
+/// A second sculpted piece round the boughs above the base.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CollarUpper {
+    /// Takes in boughs from this far below the lowest one, in metres.
+    pub below: f32,
+    /// Takes in boughs up to this far above the lowest one, in metres.
+    pub above: f32,
+    /// The most boughs it takes in, counted from the lowest.
+    pub boughs: u32,
+    /// Width of the blend between bough and trunk: share of the bough's radius, least and most in metres.
+    #[serde(default = "default_upper_blend")]
+    pub blend: [f32; 3],
+    /// Size of the sculpting grid's cells in metres.
+    #[serde(default = "default_upper_cell")]
+    pub cell: f32,
+}
+
+fn default_upper_blend() -> [f32; 3] { [1.85, 0.11, 0.24] }
+fn default_upper_cell() -> f32 { 0.028 }
+
 /// The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -514,6 +535,9 @@ pub struct CollarParams {
     pub blend: Option<[f32; 4]>,
     /// Whether second-order branches near the trunk are sculpted into the boughs they grow on.
     pub second_order: bool,
+    /// A second sculpted piece round the boughs higher up.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub upper: Option<CollarUpper>,
 }
 
 impl Default for CollarParams {
@@ -529,6 +553,7 @@ impl Default for CollarParams {
             limbs_from: None,
             blend: None,
             second_order: false,
+            upper: None,
         }
     }
 }
