@@ -121,7 +121,7 @@ First attempt, dropped: letting the turn follow the computed bending moment. Thi
 | Twig | the point `C(g)` on its row | Turns as a whole, growing from its foot to its tip | 0.06 rad |
 | Leaf | its twig | Moves along its own normal, 0 at the leaf's foot | 10% of its length |
 
-The order is leaf, twig, limb, the limb's parent, trunk. Each step is applied in the plant's rest pose, and the outer ones carry the inner ones whole. Depth is at most four rows.
+The order is leaf, twig, limb, the limb's parent, trunk. Each step is applied in the plant's rest pose, and the outer ones carry the inner ones whole. Depth is at most four rows; on the fourth level only whips and branches longer than a tenth of the plant have one.
 
 ### Stiffness
 
@@ -233,8 +233,9 @@ level 3. A card over two side branches is off by 54 mm, 1.22 px and 0.58 px (mea
 
 - a card holds organs of one row only, where rows that rest at that size count as part of what carries them (built 23 December 2026, as are the next three points);
 - the span on the row is as long as 0.6 px at the size where the level takes over allows: a limb that turns by ω strays by ω · length · span² / 8;
-- the card's address is the mean of its organs;
-- a card for a whole frond or stem is cut into strips by the same rule, and is arched as the frond is.
+- a twig held at the middle of its group instead of its own place turns wrongly by ω · Δg · its distance from the limb, which has to stay within the same 0.6 px;
+- the card's address is the mean of its organs. If a level has too few cards for all this, the 0.6 px give way, not the crown;
+- a card for a whole frond or stem is cut into strips by the same rule and lies along it like a ribbon, folded as the stem is and only as wide as what grows there. There is no card across it.
 
 **Impostor.** It moves with the trunk row only. At one height, twigs hang at different points of the trunk, so the export stores the mean trunk bend of the foliage at 8 heights. **Measured**: worst error 82 mm or 0.44 px at
 the switch, against 0.68 px if it bends by its height alone. The quad needs 8 strips instead of one. Plants without a trunk stand still there; reviewers must judge whether a meadow

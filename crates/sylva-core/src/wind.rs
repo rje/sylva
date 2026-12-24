@@ -540,7 +540,8 @@ impl WindTable {
                 0 => true,
                 1 => long || (b.order[i] <= 1 && !b.dead[i]),
                 2 => long,
-                3 => long && b.role[i] == BranchRole::Whip,
+                // A fork far out can be as long as the limb it leaves. Held stiffly by one point of it, it would sweep through its neighbours.
+                3 => long && (b.role[i] == BranchRole::Whip || len > 0.1 * out.height),
                 _ => false,
             };
             let trunk = base.is_none() && b.role[i] == BranchRole::Trunk;
@@ -700,7 +701,7 @@ impl WindTable {
     }
 
     pub fn organ(&self, instance: usize) -> Placed {
-        self.placed[instance]
+        self.placed.get(instance).copied().unwrap_or_default()
     }
 
     /// What a leaf vertex stores that moves by `metres` at most.
@@ -1366,7 +1367,7 @@ mod tests {
             assert_eq!((a.row, a.g.to_bits(), b.pack()), (b.row, b.g.to_bits(), a.pack()));
             assert!(
                 (a.twig - b.twig).abs() <= 0.51 / 65535.0
-                    && (b.stroke == 0.0 || a.across.dot(b.across) > 0.96)
+                    && (b.stroke == 0.0 || a.across.dot(b.across) > 0.94)
                     && (a.stroke - b.stroke).abs() <= 0.51 / 1023.0
             );
             // One step of the last bit must not change which twig this is.

@@ -65,7 +65,7 @@ struct Group {
 
 /// Cut the hierarchy into groups of about `size` organs that hang on the same wood and that one card can follow in the wind: all on
 /// one limb of those that still move by themselves at this level, and not too far apart on it.
-fn cut(asset: &GeneratedAsset, size: usize, level: usize) -> Vec<Bunch> {
+fn cut(asset: &GeneratedAsset, size: usize, level: usize, metres: f32) -> Vec<Bunch> {
     let (org, br) = (&asset.graph.organs, &asset.graph.branches);
     let n = br.len();
     let mut own: Vec<Vec<usize>> = vec![Vec::new(); n];
@@ -91,10 +91,15 @@ fn cut(asset: &GeneratedAsset, size: usize, level: usize) -> Vec<Bunch> {
     };
     let on = |a: (u32, f32)| asset.wind.holder(a.0, a.1, LOD_SCREEN_SIZES[level]);
     let held: Vec<(u32, f32)> = (0..org.len()).map(|i| asset.wind.organ(i)).map(|p| on((p.row, p.g))).collect();
-    let metres = crate::cards::stray(level, asset.graph.height());
     let one = |v: &[usize]| {
+        let Some(row) = v.first().map(|&i| held[i].0) else { return true };
         let (lo, hi) = v.iter().fold((f32::MAX, f32::MIN), |(l, h), &i| (l.min(held[i].1), h.max(held[i].1)));
-        v.iter().all(|&i| held[i].0 == held[v[0]].0) && (v.len() < 2 || hi - lo <= asset.wind.span(held[v[0]].0, metres))
+        // Held at the middle instead of its own place, a twig turns a little too far or not far enough, and more so the farther out it is.
+        let near = |&i: &usize| {
+            let Some(r) = asset.wind.rows.get(row as usize) else { return true };
+            (held[i].1 - 0.5 * (lo + hi)).abs() * r.limit() * org.position[i].distance(r.at(held[i].1)) <= metres
+        };
+        v.iter().all(|&i| held[i].0 == row) && hi - lo <= asset.wind.span(row, metres) && v.iter().all(near)
     };
     let mut groups = Vec::new();
     let mut stack = roots;
@@ -288,11 +293,17 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
         }
         let count = (avail / 3).max(MIN_GROUPS);
         let mut size = org.len().div_ceil(count).max(2);
-        let mut groups = cut(asset, size, level);
-        // Uneven branching leaves more groups than asked for.
-        while groups.len() * 3 > avail && size < org.len() {
-            size += (size / 5).max(1);
-            groups = cut(asset, size, level);
+        // Two groups side by side may stray in opposite ways.
+        let mut metres = 0.7 * crate::cards::stray(level, asset.graph.height());
+        let mut groups = cut(asset, size, level, metres);
+        // Uneven branching leaves more groups than asked for. Too few cards are worse than cards that stray a little in the wind.
+        while groups.len() * 3 > avail && metres < asset.graph.height() {
+            if size < org.len() {
+                size += (size / 5).max(1);
+            } else {
+                metres *= 1.5;
+            }
+            groups = cut(asset, size, level, metres);
         }
         let groups: Vec<Group> = groups.into_iter().filter_map(|g| fit(asset, &samples, g, None)).collect();
         place(asset, groups, level, CARDS_PER_GROUP[level], false, &mut plan);

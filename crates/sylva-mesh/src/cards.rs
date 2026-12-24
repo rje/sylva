@@ -7,6 +7,9 @@
 //! Nothing here looks at species names: cluster counts come from the triangle budget, plane counts
 //! from measured leaf planarity, and card size from measured projected coverage.
 
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::rc::Rc;
 use crate::light::{shade, solve_light, Lit};
 use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView};
 use crate::boughs::Plan;
@@ -29,6 +32,8 @@ pub struct CardQuad {
     pub normal: Vec3,
     pub uv_min: Vec2,
     pub uv_max: Vec2,
+    /// How much larger the card is than what it shows, to make up for coverage.
+    pub grown: f32,
 }
 
 /// Card sets for one prototype, from finest to coarsest.
@@ -379,6 +384,7 @@ fn fit_quad(pts: &[Vec3], n: Vec3, along: Option<Vec3>) -> CardQuad {
                     normal: n,
                     uv_min: Vec2::ZERO,
                     uv_max: Vec2::ONE,
+                    grown: 1.0,
                 },
             ));
         }
@@ -570,7 +576,9 @@ fn plan_proto(pi: usize, proto: &PrototypeMesh, counts: [usize; 2]) -> Vec<CardJ
     let (n, _) = best_plane(&proto.foliage, &f);
     let n0 = (n - axis * n.dot(axis)).normalize_or(basis(axis).0);
     let n1 = axis.cross(n0).normalize_or(Vec3::X);
-    for (nn, along) in [(n0, axis), (n1, axis), (axis, n0)] {
+    // The first two are bent as a stem is, so they show its end as well. A flat one there would hang far below an arched frond.
+    let bent = proto.stem.as_ref().is_some_and(|s| !s.fan);
+    for (nn, along) in [(n0, axis), (n1, axis), (axis, n0)].into_iter().take(if bent { 2 } else { 3 }) {
         jobs.push(job(2, f.clone(), w.clone(), a.clone(), fit_quad(&p, nn, Some(along)), 0.55));
     }
     jobs
@@ -822,7 +830,7 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
                     }
                     let mut m = MeshData::default();
                     for q in set {
-                        push_quad(&mut m, q, FLAT, Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), |p| (p, Address::STILL));
+                        push_quad(&mut m, q, &Strips::one(), Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), |_, _| Address::STILL);
                     }
                     truth[pi] / measure(pi, &|gb| gb.draw(&m, None, Mat4::IDENTITY, Vec3::ONE, &mat))
                 })
@@ -837,6 +845,7 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
                     for q in &mut atlas.protos[pi].sets[si] {
                         q.ax *= k;
                         q.ay *= k;
+                        q.grown *= k;
                     }
                 }
             }
@@ -906,7 +915,7 @@ fn match_brightness(asset: &GeneratedAsset, subjects: &[Subject], src: &SourceTe
                 }
                 let mut m = MeshData::default();
                 for q in set {
-                    push_quad(&mut m, q, FLAT, Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), |p| (p, Address::STILL));
+                    push_quad(&mut m, q, &Strips::one(), Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), |_, _| Address::STILL);
                 }
                 let got = lit_brightness(c, r, 160, &|gb| gb.draw(&m, None, Mat4::IDENTITY, Vec3::ONE, &card));
                 // Whole-twig cards also lose the shadows between clusters: measured at about 5 %.
@@ -993,15 +1002,89 @@ fn plain(albedo: Option<&MipTex>, alpha_cut: f32) -> BakeMaterial<'_> {
     }
 }
 
-/// Into how many strips a card is cut so that it can bend, and whether they follow each other along its `ax`.
-type Strips = (usize, bool);
-const FLAT: Strips = (1, false);
+/// A line across a card, from `lo` to `hi` of its half width, at `t` of its half length. The card is folded there.
+#[derive(Clone, Copy, Debug)]
+struct Rung {
+    t: f32,
+    lo: f32,
+    hi: f32,
+    /// Metres off the card's plane.
+    lift: f32,
+    /// Set on a card that follows a stem.
+    held: Option<Address>,
+}
 
-/// A twig's card turns as one. On a stem it bends, in strips that stay within `metres` of the stem in the wind.
-fn strips(way: &Way, q: &CardQuad, scale: f32, metres: f32) -> Strips {
-    let run = |a: Vec3| (way.at(q.center + a * scale).g - way.at(q.center - a * scale).g).abs();
+/// The lines that cut a card into strips, whether they follow each other along its `ax`, and how much wider the card may get.
+struct Strips(Vec<Rung>, bool, f32);
+
+impl Strips {
+    fn flat(cuts: usize, sideways: bool) -> Self {
+        let at = |k: usize| Rung { t: k as f32 / cuts as f32 * 2.0 - 1.0, lo: -1.0, hi: 1.0, lift: 0.0, held: None };
+        Self((0..=cuts).map(at).collect(), sideways, f32::INFINITY)
+    }
+
+    fn one() -> Self {
+        Self::flat(1, false)
+    }
+}
+
+/// Into how many strips a card has to be cut to stay within `metres` of what carries it in the wind, and in which direction.
+/// A twig's card turns as one.
+fn cuts(way: &Way, q: &CardQuad, metres: f32) -> (usize, bool) {
+    let run = |a: Vec3| {
+        let ends = [q.center - a / q.grown, q.center + a / q.grown];
+        let [from, to] = if way.beside(a) { ends.map(|p| way.level(p, a).1.g) } else { ends.map(|p| way.at(p).g) };
+        (to - from).abs()
+    };
     let (x, y) = (run(q.ax), run(q.ay));
-    (((x.max(y) / way.span(metres)).ceil() as usize).max(1), x > y)
+    let sideways = if way.beside(q.ax) != way.beside(q.ay) { way.beside(q.ax) } else { x > y };
+    (((if sideways { x } else { y } / way.span(metres)).ceil() as usize).max(1), sideways)
+}
+
+/// A card along a stem lies on it like a ribbon: folded as the stem is, and only as wide as what grows on it. Flat, its far corners
+/// would be so far from the stem that they stretch when it bends.
+fn ribbon(way: &Way, points: &[Vec3], q: &CardQuad, (cuts, sideways): (usize, bool), most: usize) -> Strips {
+    let (long, wide) = if sideways { (q.ax / q.grown, q.ay / q.grown) } else { (q.ay / q.grown, q.ax / q.grown) };
+    if !way.beside(long) {
+        return Strips::flat(cuts, sideways);
+    }
+    let side = |p: Vec3| (p - q.center).dot(wide) / wide.length_squared();
+    let mut strips = Strips::flat(cuts, sideways);
+    for r in &mut strips.0 {
+        let flat = q.center + long * r.t;
+        let (on, held) = way.level(flat, long.normalize());
+        (r.lo, r.hi, r.lift, r.held) = (side(on), side(on), (on - flat).dot(q.normal), Some(held));
+    }
+    let (mut lo, mut hi) = (0.0f32, 0.0f32);
+    for p in points {
+        let t = (*p - q.center).dot(long) / long.length_squared();
+        if t.abs() <= 1.0 {
+            let at = (t + 1.0) * 0.5 * cuts as f32;
+            let k = (at as usize).min(cuts - 1);
+            let off = side(*p) - (strips.0[k].lo + (strips.0[k + 1].lo - strips.0[k].lo) * (at - k as f32));
+            (lo, hi) = (lo.min(off), hi.max(off));
+        }
+    }
+    for r in &mut strips.0 {
+        (r.lo, r.hi) = ((r.lo + lo).clamp(-1.0, 1.0), (r.hi + hi).clamp(-1.0, 1.0));
+        if r.hi - r.lo < 0.1 {
+            (r.lo, r.hi) = (-1.0, 1.0);
+        }
+    }
+    // Where the stem turns sharply, the middle of a long strip lies off it, and its edges stretch.
+    let strain = |w: &[Rung]| {
+        let at = |r: &Rung, x: f32| q.center + long * r.t + wide * (x * q.grown) + q.normal * r.lift;
+        let (on, _) = way.level(q.center + long * (0.5 * (w[0].t + w[1].t)), long.normalize());
+        let turn = w[0].held.zip(w[1].held).map_or(0.0, |(a, b)| (a.g - b.g).abs() * sylva_core::wind::LIMB_LIMIT);
+        let edge = |a: Vec3, b: Vec3| turn * (0.5 * (a + b)).distance(on) / a.distance(b).max(1e-6);
+        edge(at(&w[0], w[0].lo), at(&w[1], w[1].lo)).max(edge(at(&w[0], w[0].hi), at(&w[1], w[1].hi)))
+    };
+    let worst = strips.0.windows(2).map(strain).fold(1e-6, f32::max);
+    if cuts < most && worst > 0.036 {
+        return ribbon(way, points, q, (cuts + 1, sideways), most);
+    }
+    strips.2 = (0.042 / worst).max(1.0);
+    strips
 }
 
 /// How far a level's cards may stray from the real motion, in metres: 0.6 px at the size where the level takes over, of the 1 px that
@@ -1010,30 +1093,33 @@ pub(crate) fn stray(level: usize, height: f32) -> f32 {
     0.6 * height / (1080.0 * sylva_core::LOD_SCREEN_SIZES[level.max(1)])
 }
 
-/// Append one card, two triangles to a strip. `place` says where a point of the flat card goes, and what carries it.
+/// Append one card, two triangles to a strip. `held` says what carries a point, for a rung that does not know it.
 #[allow(clippy::too_many_arguments)]
-fn push_quad(m: &mut MeshData, q: &CardQuad, (cuts, sideways): Strips, xf: Mat4, scale: f32, color: Vec3, bone: (u16, u16, f32), place: impl Fn(Vec3) -> (Vec3, Address)) {
+fn push_quad(m: &mut MeshData, q: &CardQuad, Strips(rungs, sideways, widest): &Strips, xf: Mat4, scale: f32, color: Vec3, bone: (u16, u16, f32), held: impl Fn(Vec3, Option<Address>) -> Address) {
     let b = m.positions.len() as u32;
-    let (ax, ay) = (q.ax * scale, q.ay * scale);
+    // A card along a stem keeps the stem's length. Longer, its end would swing about a tip far below it.
+    let ribbon = rungs[0].held.is_some();
+    let size = |a: Vec3, long: bool| if ribbon && long { a / q.grown } else { a * scale.min(*widest) };
+    let (ax, ay) = (size(q.ax, *sideways), size(q.ay, !*sideways));
     let n = (Mat3::from_mat4(xf).inverse().transpose() * q.normal).normalize_or(Vec3::Y);
-    for line in 0..=cuts {
-        let t = line as f32 / cuts as f32 * 2.0 - 1.0;
+    for (line, r) in rungs.iter().enumerate() {
         for s in if line == 0 { [-1.0, 1.0] } else { [1.0, -1.0] } {
-            let (x, y) = if sideways { (t, -s) } else { (s, t) };
-            let (p, held) = place(q.center + ax * x + ay * y);
+            let side = |s: f32| if s < 0.0 { r.lo } else { r.hi };
+            let (x, y) = if *sideways { (r.t, side(-s)) } else { (side(s), r.t) };
+            let p = q.center + ax * x + ay * y + q.normal * r.lift;
             m.positions.push(xf.transform_point3(p));
             m.normals.push(n);
             m.uvs.push(q.uv_min + (q.uv_max - q.uv_min) * (Vec2::new(x, y) * 0.5 + 0.5));
             m.colors.push(color);
             m.wind_weights.push((0.55 + 0.35 * p.length()).clamp(0.0, 1.0));
-            m.wind.push(held);
+            m.wind.push(held(p, r.held));
             m.mat_ids.push(1);
             m.bone_ids.push(bone.0);
             m.bone_ids2.push(bone.1);
             m.bone_weights2.push(bone.2);
         }
     }
-    for k in 0..cuts as u32 {
+    for k in 0..rungs.len() as u32 - 1 {
         let (l0, r0) = if k == 0 { (b, b + 1) } else { (b + 2 * k + 1, b + 2 * k) };
         let (l1, r1) = (b + 2 * k + 3, b + 2 * k + 2);
         m.indices.extend_from_slice(&[l0, r0, r1, l0, r1, l1]);
@@ -1100,6 +1186,15 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         (1, [5, 3, 3], 4),
     ];
     let ways: Vec<_> = asset.prototypes.iter().map(Way::of).collect();
+    let corners: Vec<Vec<Vec3>> =
+        asset.prototypes.iter().map(|p| [&p.wood, &p.foliage, &p.accent].iter().flat_map(|m| m.positions.iter().copied()).collect()).collect();
+    // Many placed parts share a shape: the k-th card of a prototype's set, cut into so many strips.
+    let shapes: RefCell<HashMap<_, Rc<Strips>>> = RefCell::default();
+    let folded = |(pi, set, k): (usize, usize, usize), q: &CardQuad, metres: f32| {
+        let cut = cuts(&ways[pi], q, metres);
+        let shape = || Rc::new(ribbon(&ways[pi], &corners[pi], q, cut, cut.0 + 4));
+        shapes.borrow_mut().entry((pi, set, k, cut.0)).or_insert_with(shape).clone()
+    };
     let budgets = lod_budgets(asset);
     let mut levels: Vec<LodLevel> = Vec::with_capacity(4);
     let mut prev_bark = usize::MAX;
@@ -1147,7 +1242,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                 .map(|i| {
                     let pi = org.proto_id[i].0 as usize;
                     let cards = atlas.protos.get(pi).map_or(&[][..], |p| &p.sets[set]);
-                    cards.iter().take(planes).map(|q| strips(&ways[pi], q, 1.0, metres(i)).0).sum::<usize>()
+                    cards.iter().take(planes).enumerate().map(|(k, q)| folded((pi, set, k), q, metres(i)).0.len() - 1).sum::<usize>()
                 })
                 .sum()
         };
@@ -1180,17 +1275,12 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                 // With a single plane per twig, alternate which one so no view goes edge-on everywhere.
                 let skip = if planes == 1 && cards.len() > 1 { (org.lineage[oi].0 >> 7) as usize % 2 } else { 0 };
                 for (k, q) in cards.iter().enumerate().skip(skip).take(planes) {
-                    let cuts = strips(&ways[pi], q, grow, metres(oi));
-                    let along = if cuts.1 { q.ax } else { q.ay }.normalize_or(Vec3::Y);
-                    // Of a whole part the first two cards lie along it, the third across.
-                    let arched = set == 2 && k < 2 && cuts.0 > 1;
-                    push_quad(mesh, q, cuts, xf, grow, color, bone, |p| {
-                        let p = if arched { ways[pi].follow(p, along, q.normal) } else { p };
-                        (p, placed.vertex(ways[pi].at(p)))
-                    });
+                    let strips = folded((pi, set, k), q, metres(oi));
+                    push_quad(mesh, q, &strips, xf, grow, color, bone, |p, on| placed.vertex(on.unwrap_or_else(|| ways[pi].at(p))));
                 }
             }
         };
+        let one = Strips::one();
         let add_boughs = |mesh: &mut MeshData, grow: f32, grow_across: f32| {
             for g in &boughs.levels[li] {
                 let b0 = if org.bone_id[g.lead].is_valid() { org.bone_id[g.lead].0 } else { 0 };
@@ -1201,7 +1291,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                     // On a body the third card lies across it. On a crown it depends on how each bough hangs.
                     let level = (Mat3::from_mat4(g.xf).inverse().transpose() * q.normal).normalize_or(Vec3::Y).y.powi(2);
                     let up = if branched { level } else if k == 2 { 1.0 } else { 0.0 };
-                    push_quad(mesh, q, FLAT, g.xf, grow + (grow_across - grow) * up, reference * g.tint, bone, |p| (p, g.held));
+                    push_quad(mesh, q, &one, g.xf, grow + (grow_across - grow) * up, reference * g.tint, bone, |_, _| g.held);
                 }
             }
         };
