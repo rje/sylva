@@ -160,8 +160,15 @@ pub fn keep_comments(old: &str, recipe: &SpeciesRecipe) -> Option<String> {
     }
     let mut lines: Vec<String> = old.lines().map(str::to_string).collect();
     for (path, key, value) in changes {
+        let find = |lines: &[String]| lines.iter().position(|l| l.split('#').next().unwrap_or("").trim() == format!("[{path}]"));
+        // A table the file leaves out is written whole at the end, because some of its fields may be needed.
+        if !path.is_empty() && find(&lines).is_none() {
+            let table = path.split('.').try_fold(&after, |v, k| v.get(k))?.as_table()?;
+            lines.extend([String::new(), format!("[{path}]")]);
+            lines.extend(table.iter().filter(|(_, v)| !v.is_table()).map(|(k, v)| format!("{k} = {}", plain(v))));
+        }
         // The lines of this table, up to the next one.
-        let head = if path.is_empty() { None } else { Some(lines.iter().position(|l| l.split('#').next().unwrap_or("").trim() == format!("[{path}]"))?) };
+        let head = if path.is_empty() { None } else { Some(find(&lines)?) };
         let first = head.map_or(0, |h| h + 1);
         let last = lines[first..].iter().position(|l| l.starts_with('[')).map_or(lines.len(), |n| first + n);
         let at = lines[first..last].iter().position(|l| l.split('=').next().unwrap_or("").trim() == key).map(|n| first + n);
@@ -180,7 +187,7 @@ pub fn keep_comments(old: &str, recipe: &SpeciesRecipe) -> Option<String> {
         }
     }
     let text = lines.join("\n") + "\n";
-    // Values over several lines, and tables that come or go, are left to the plain way.
+    // What this cannot do, such as values over several lines, is left to the plain way.
     same(&text).then_some(text)
 }
 
