@@ -1,7 +1,8 @@
 //! Settings of woody grasses: a stand of jointed culms with leafy branches from their upper joints.
 //!
 //! `growth.crown_base` is where the branches begin, `growth.trunk_radius` the foot of the thickest culm, `bark.crevice_color`
-//! the rings at the joints and `bark.upper_color` the leafy branches.
+//! the rings at the joints and `bark.upper_color` the leafy branches. `bark.base_color` is the average of green, white and
+//! yellow skin: exported colours are stored relative to it and may be 4.5 times as bright at most.
 
 use serde::{Deserialize, Serialize};
 
@@ -22,6 +23,9 @@ pub struct CaneForm {
     pub groove: f32,
     /// Strength of the white ring under the joints of young culms, 0 to 1.
     pub bloom: f32,
+    /// Colour of grown culms, and of this year's.
+    pub color: [f32; 3],
+    pub fresh_color: [f32; 3],
     /// Share of the culms that are old and have changed colour.
     pub aged: f32,
     /// Colour of old culms.
@@ -44,6 +48,8 @@ impl Default for CaneForm {
             nod: 1.1,
             groove: 0.13,
             bloom: 0.75,
+            color: [0.075, 0.150, 0.040],
+            fresh_color: [0.047, 0.130, 0.046],
             aged: 0.25,
             aged_color: [0.34, 0.27, 0.075],
             sheaths: 4,

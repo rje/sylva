@@ -54,7 +54,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         })
         .collect();
 
-    let green = Vec3::from_array(recipe.bark.base_color);
+    let green = Vec3::from_array(form.color);
     let sides = if draft { 8 } else { 20 };
     let mut feet = vec![Vec3::ZERO];
     while feet.len() < count {
@@ -69,7 +69,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         let fresh = sort < 0.3;
         let old = sort > 1.0 - form.aged;
         let color = if fresh {
-            green * Vec3::new(0.62, 0.86, 1.15)
+            Vec3::from_array(form.fresh_color)
         } else if old {
             green.lerp(Vec3::from_array(form.aged_color), rng.range(0.35, 1.0))
         } else {
@@ -216,11 +216,11 @@ impl Culm {
         let n = lengths.len();
         // Straight from joint to joint.
         let (mut pts, mut dirs, mut ts) = (vec![foot - Vec3::Y * SUNK], Vec::new(), vec![0.0f32]);
-        for (i, len) in lengths.iter().enumerate() {
+        for (i, &len) in lengths.iter().enumerate() {
             let mid = ts[i] + 0.5 * len / self.height;
             let bend = self.nod * ((mid - 0.45) / 0.55).max(0.0).powi(2);
             let dir = (Vec3::Y * bend.cos() + self.toward * bend.sin() + self.lean).normalize();
-            pts.push(pts[i] + dir * *len);
+            pts.push(pts[i] + dir * len);
             dirs.push(dir);
             ts.push(ts[i] + len / self.height);
         }
@@ -246,7 +246,8 @@ impl Culm {
             let waxed = self.bloom > 0.0;
             for (k, (up, wide, color, deep)) in below.into_iter().enumerate() {
                 if k != 1 || waxed {
-                    rings.push(Ring { at: at + dir * (e * up), dir, r: r * wide, color, groove: hollow(j - 1) * deep, flank: flank(j - 1) });
+                    let groove = hollow(j - 1) * deep;
+                    rings.push(Ring { at: at + dir * (e * up), dir, r: r * wide, color, groove, flank: flank(j - 1) });
                 }
             }
             for (up, wide, color, deep) in above {
