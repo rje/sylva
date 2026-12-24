@@ -425,3 +425,8 @@ length, limb numbers in range, roots at 0. The USD file was written but not read
 **Preview.** Moves plants by the same formula. Grass and oak drawn at full detail at 9 m/s, two moments each: they move, and nothing comes apart in the pictures. Its impostor stands still.
 
 **Never run on this state:** gate 15 with 24 seeds, gates 1, 3, 4, 5, 6 and 13 (the shapes of cards along stems have changed), pictures of the other levels in wind, spruce or fern in wind, moving pictures.
+
+**Wind on the spruce (24 December 2026).** The 313 mm gap of gate 15 is most likely the check's: computed from the export (seed 5517, 15 m/s, five
+moments, one wind direction), all 11,080 part feet stay within 7 mm of the wood they sit on, and for 12 parts the nearest wood belongs to another limb.
+Oak: 3,167 parts, at most 6 mm. Two boughs were also looked at in Unreal. The check itself is not corrected yet, so gate 15 still fails.
+Unreal: far needles drawn as voxels ignore World Position Offset, so the crown stood still while the trunk leaned. Plants that move keep triangles.
