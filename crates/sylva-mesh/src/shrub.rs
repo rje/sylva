@@ -11,7 +11,7 @@ use crate::bark_mesh::compute_rmf_frames;
 use crate::families::add_tube;
 use crate::leaf_mesh::{add_petiole, transform_mesh};
 use crate::leaf_outline::{blade, facing};
-use crate::parts::{Plant, along, shell, smooth_normals, withered};
+use crate::parts::{Plant, along, shell, smooth_normals, uncross, withered};
 use crate::prototypes::leaf_tint;
 use glam::{Mat3, Mat4, Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
@@ -507,13 +507,15 @@ impl Bark {
             let (a, (_, u, v)) = (k as f32 / sides as f32 * TAU, frames[i]);
             pts[i] + (u * a.cos() + v * a.sin()) * (path[i].1 * (1.0 + ridge * groove(i, k)))
         };
+        let mut loops: Vec<Vec3> = (0..pts.len() * sides).map(|j| point(j / sides, j % sides)).collect();
+        uncross(&mut loops, &pts);
         let color = |i: usize, k: usize| {
             let old = ((path[i].1 / self.thin - 1.0) / (self.old_wood - 1.0).max(0.1)).clamp(0.0, 1.0);
             self.young.lerp(self.old, old) * (1.0 + 1.2 * ridge * groove(i, k))
         };
         let ends = [pts[0] - frames[0].0 * (path[0].1 * 0.4), pts[last] + frames[last].0 * (path[last].1 * 0.6)];
         let uv = |i: usize, k: usize| Vec2::new(k as f32 / sides as f32, shift + run[i] * 3.0);
-        shell(m, pts.len(), sides, ends, 0, point, color, uv, |i| 0.05 + 0.3 * (pts[i].y / self.height).clamp(0.0, 1.0));
+        shell(m, pts.len(), sides, ends, 0, |i, k| loops[i * sides + k], color, uv, |i| 0.05 + 0.3 * (pts[i].y / self.height).clamp(0.0, 1.0));
         if self.shreds > 0.0 && thick > 0.007 && !self.draft {
             self.strips(m, path, &pts, run[last], rng);
         }
@@ -1008,6 +1010,35 @@ mod tests {
                 let flowers = parts.iter().any(|p| !p.accent.indices.is_empty());
                 assert_eq!(flowers, season == Season::Spring, "{habit} {season:?}");
             }
+        }
+    }
+
+    /// Bark turned inside out where a limb bends more tightly than it is thick, on most shrubs.
+    #[test]
+    fn bark_faces_outward_on_limbs_that_bend_sharply() {
+        let bark = Bark { old: Vec3::ONE, young: Vec3::ONE, thin: 0.002, shreds: 0.0, old_wood: 4.0, height: 2.0, draft: false };
+        for (r, step, turn) in [(0.02f32, 0.03f32, 0.4f32), (0.02, 0.01, 0.5), (0.03, 0.006, 0.35), (0.004, 0.003, 0.9)] {
+            let (mut at, mut heading) = (Vec3::ZERO, 0.0f32);
+            let mut path = vec![(at, r)];
+            for i in 0..12 {
+                // Straight, a hook of a few points, then straight on.
+                heading += if (4..7).contains(&i) { turn } else { 0.0 };
+                at += Vec3::new(heading.sin(), heading.cos(), 0.0) * step;
+                path.push((at, r));
+            }
+            let mut m = MeshData::default();
+            bark.limb(&mut m, &path, &mut LineageRng::new(3));
+            let wrong = m
+                .indices
+                .as_chunks::<3>()
+                .0
+                .iter()
+                .filter(|t| {
+                    let [a, b, c] = t.map(|i| m.positions[i as usize]);
+                    (b - a).cross(c - a).normalize_or_zero().dot(t.iter().map(|&i| m.normals[i as usize]).sum::<Vec3>() / 3.0) < -0.2
+                })
+                .count();
+            assert_eq!(wrong, 0, "limb {r} m thick, turning {turn} every {step} m");
         }
     }
 

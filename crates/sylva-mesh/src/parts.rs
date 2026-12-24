@@ -188,6 +188,56 @@ pub fn flake(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, color: Ve
     shell(m, 4, n, [at - out * (tall * 0.4), at + out * tall], 2, point, shade, |i, k| Vec2::new(turn + k as f32 / n as f32 * 0.3, turn + i as f32 * 0.08), |_| 0.05);
 }
 
+/// Where a tube bends more tightly than it is thick, its loops cross on the inside of the bend and the skin there turns inside
+/// out. Draws the points that cross in toward the middle, as a crease, and those before and after them a little less.
+/// `loops` holds `sides` points for each of `middle`, which stays where it is, and so does every loop far from a crossing.
+pub fn uncross(loops: &mut [Vec3], middle: &[Vec3]) {
+    /// Least progress of every line along the tube, as a share of the middle's.
+    const AHEAD: f32 = 0.4;
+    /// How much of its thickness the tube may win back over a length of one radius. Steeper, and the skin folds there.
+    const EASE: f32 = 0.6;
+    let n = middle.len();
+    if n < 2 {
+        return;
+    }
+    let sides = loops.len() / n;
+    let out: Vec<Vec3> = loops.iter().enumerate().map(|(j, p)| p - middle[j / sides]).collect();
+    // The share of its distance from the middle that each point keeps.
+    let mut keep = vec![1.0f32; loops.len()];
+    let steps: Vec<(Vec3, f32)> = middle.windows(2).map(|w| (w[1] - w[0], w[0].distance(w[1]))).collect();
+    for _ in 0..20 {
+        let mut crossed = false;
+        for (i, &(step, long)) in steps.iter().enumerate().filter(|(_, s)| s.1 > 1e-7) {
+            for a in i * sides..(i + 1) * sides {
+                let b = a + sides;
+                // How far the line falls behind the middle's, from the one loop to the next.
+                let behind = (out[a] * keep[a] - out[b] * keep[b]).dot(step) / long;
+                let room = long * (1.0 - AHEAD);
+                if behind > room {
+                    let less = room * 0.98 / behind;
+                    keep[a] *= less;
+                    keep[b] *= less;
+                    crossed = true;
+                }
+            }
+        }
+        if !crossed {
+            break;
+        }
+        let mut ease = |from: usize, to: usize, long: f32| {
+            for k in 0..sides {
+                let r = out[to * sides + k].length().max(1e-6);
+                keep[to * sides + k] = keep[to * sides + k].min(keep[from * sides + k] + EASE * long / r);
+            }
+        };
+        (1..n).for_each(|i| ease(i - 1, i, steps[i - 1].1));
+        (0..n - 1).rev().for_each(|i| ease(i + 1, i, steps[i].1));
+    }
+    for (j, &k) in keep.iter().enumerate().filter(|(_, k)| **k < 1.0) {
+        loops[j] = middle[j / sides] + out[j] * k;
+    }
+}
+
 /// Area-weighted normals for everything added since `v0` and `i0`.
 pub fn smooth_normals(m: &mut MeshData, v0: usize, i0: usize) {
     for k in (i0..m.indices.len()).step_by(3) {
