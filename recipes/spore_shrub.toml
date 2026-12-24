@@ -107,7 +107,7 @@ grows = [
   { part = "dust", arrange = "along", from = 0.45, to = 0.45, sink = 1.0, jitter = 0.0, bake = true },
   { part = "stalk", arrange = "whorl", count = [[2, 3]], from = 1.0, to = 1.0, lean = [3, 8], size = [0.62, 0.62], sink = 0.06, chance = 0.16, generations = [1, 2], jitter = 0.5 },
   { part = "stalk", count = [[1, 1], [1, 1], [0, 1], [0, 1]], from = 0.40, to = 0.40, lean = [2, 9], shrink = 0.81, sink = 1.0, generations = [0, 3], ends = true, jitter = 0.4 },
-  { part = "bead", arrange = "whorl", count = [[18, 18]], from = 1.0, to = 1.0, lean = [25, 25], sink = -0.03, jitter = 0.3, ends = true },
+  { part = "bead", arrange = "whorl", count = [[18, 18]], from = 1.0, to = 1.0, lean = [25, 25], sink = 0.0, jitter = 0.3, ends = true },
 ]
 
 [[assembly.part]]

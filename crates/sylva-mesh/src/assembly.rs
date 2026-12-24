@@ -606,11 +606,13 @@ impl Skin {
             let mut out = vec![Vec3::ZERO; poles + 2];
             faces.iter().zip(&ways).for_each(|(t, n)| t.iter().for_each(|&i| out[i] += n));
             out.iter_mut().for_each(|n| *n = n.normalize_or_zero());
-            faces.iter().zip(&ways).map(|(t, n)| n.normalize_or_zero().dot(t.iter().map(|&i| out[i]).sum()) < -0.3).collect()
+            // Or so thin that it would be dropped later, and leave a hole.
+            let thin = |t: &[usize; 3], n: &Vec3| n.length() < 1e-3 * at(t[0]).distance_squared(at(t[1])).max(at(t[1]).distance_squared(at(t[2]))).max(at(t[2]).distance_squared(at(t[0])));
+            faces.iter().zip(&ways).map(|(t, n)| n.normalize_or_zero().dot(t.iter().map(|&i| out[i]).sum()) < -0.3 || thin(t, n)).collect()
         };
         // Some outlines fold back even without relief; those faces are not its doing.
         let own = folded(plain, &faces);
-        for _ in 0..40 {
+        for _ in 0..120 {
             let now: Vec<Vec3> = self.points.iter().map(|p| p.0).collect();
             let bad = folded(&now, &faces);
             let mut low: Vec<usize> = (0..faces.len()).filter(|&f| bad[f] && !own[f]).flat_map(|f| faces[f]).filter(|&i| i < poles).collect();
@@ -625,8 +627,8 @@ impl Skin {
                 let (r, s) = (i / sides, i % sides);
                 let beside = [Some(r * sides + (s + 1) % sides), Some(r * sides + (s + sides - 1) % sides), i.checked_sub(sides), Some(i + sides).filter(|&k| k < poles)];
                 for k in beside.into_iter().flatten().filter(|&k| k < poles) {
-                    if keep[k] > keep[i] + 0.2 {
-                        keep[k] = keep[i] + 0.2;
+                    if keep[k] > keep[i] + 0.08 {
+                        keep[k] = keep[i] + 0.08;
                         low.push(k);
                     }
                 }
@@ -765,6 +767,37 @@ impl<'a> Solid<'a> {
         solid
     }
 
+    /// Moves the rows of a turned part so that one lies on every corner of its outline. A corner between two rows would be cut
+    /// off, and a thin rim would lose its edge altogether.
+    fn meet_corners(&self, rows: &mut [f32]) {
+        let last = rows.len() - 1;
+        let at = |i: usize| Vec2::new(self.wide[i][1] * self.half, self.tall[i][1] * self.length);
+        let corners = (1..self.tall.len().max(1) - 1).filter(|&i| {
+            let (a, b) = ((at(i) - at(i - 1)).normalize_or_zero(), (at(i + 1) - at(i)).normalize_or_zero());
+            a.dot(b) < 0.82
+        });
+        // Rows that stay in place, and where they come from.
+        let mut fixed = vec![(0, rows[0])];
+        for i in corners {
+            let u = self.wide[i][0];
+            let near = rows.partition_point(|r| *r < u).clamp(1, last);
+            let near = if u - rows[near - 1] < rows[near] - u { near - 1 } else { near };
+            let (k, before) = fixed[fixed.len() - 1];
+            let near = near.max(k + 1);
+            if near < last && u > before && u < rows[last] {
+                fixed.push((near, u));
+            }
+        }
+        fixed.push((last, rows[last]));
+        let old = rows.to_vec();
+        for w in fixed.windows(2) {
+            let ((a, from), (b, to)) = (w[0], w[1]);
+            for k in a..=b {
+                rows[k] = mix(from, to, (old[k] - old[a]) / (old[b] - old[a]).max(1e-9));
+            }
+        }
+    }
+
     /// The points between which the part is drawn.
     fn loops(&self, draft: bool) -> Skin {
         let form = self.form;
@@ -796,7 +829,8 @@ impl<'a> Solid<'a> {
             let w = open.to_radians() * 0.5;
             if s == 0 { 0.0 } else { w + (TAU - 2.0 * w) * (s - 1) as f32 / (sides - 2) as f32 }
         };
-        let (rows, angles): (Vec<f32>, Vec<f32>) = ((0..rings).map(row).collect(), (0..sides).map(angle).collect());
+        let (mut rows, angles): (Vec<f32>, Vec<f32>) = ((0..rings).map(row).collect(), (0..sides).map(angle).collect());
+        self.meet_corners(&mut rows);
         let all = || rows.iter().flat_map(|&u| angles.iter().map(move |&a| (u, a)));
         let mut points: Vec<(Vec3, f32)> = all().map(|(u, a)| if blade { (self.leaf_point(u, a), 0.0) } else { self.sweep(u, a, true) }).collect();
         if form.shape == PartShape::Stem {
@@ -813,7 +847,7 @@ impl<'a> Solid<'a> {
             let blunt = curve(&self.wide, 1.0) * self.half;
             [a.0, b.0 + b.1 * (blunt * 0.25)]
         };
-        let rough = !blade && (form.lumps[0] != 0.0 || form.furrows[0] != 0.0 || form.ragged != 0.0);
+        let rough = !blade && (self.ribs > 0 || form.lumps[0] != 0.0 || form.furrows[0] != 0.0 || form.ragged != 0.0);
         let plain: Vec<Vec3> = if rough { all().map(|(u, a)| self.sweep(u, a, false).0).collect() } else { Vec::new() };
         let mut skin = Skin { rows, angles, points, ends };
         if rough {
@@ -880,8 +914,8 @@ impl<'a> Solid<'a> {
         (p, round.cross(along).normalize_or(Vec3::Y), along)
     }
 
-    /// The surface of a stem or a turned part, and how deep in a valley it lies. Without `relief` it has no lumps, furrows or
-    /// ragged end.
+    /// The surface of a stem or a turned part, and how deep in a valley it lies. Without `relief` it has no ribs, lumps,
+    /// furrows or ragged end.
     fn sweep(&self, u: f32, a: f32, relief: bool) -> (Vec3, f32) {
         let form = self.form;
         let (r0, z) = self.profile(u);
@@ -922,7 +956,10 @@ impl<'a> Solid<'a> {
             let off = (x - x.round()).abs() * 2.0;
             let cut = 1.0 - smooth(off / l.gap.max(1e-3));
             let own = 0.75 + 0.5 * value3(k as f32 * 1.7 + 0.3, 0.5, 0.5, self.seed);
-            r *= 1.0 - l.depth * own * cut * rim;
+            // A gap never reaches the axis, where the skin would have no width, and is nowhere wider than at its end, or the skin
+            // would double back.
+            let left = |rim: f32| (1.0 - l.depth * own * cut * rim).max(0.12);
+            r = (r * left(rim)).min(self.half * left(1.0));
             lift += l.lift * 2.0 * self.half * rim * rim * smooth(off) * own;
         }
         if form.wave[1] != 0.0 {
@@ -937,6 +974,7 @@ impl<'a> Solid<'a> {
             }
         }
         if let Some(rib) = form.ribs
+            && relief
             && self.ribs > 0
         {
             let q = (a * self.ribs as f32 / TAU).rem_euclid(1.0);
@@ -1249,6 +1287,9 @@ mod tests {
             (include_str!("../../../recipes/weathered_snag.toml"), "limb"),
             (include_str!("../../../recipes/tendril_shrub.toml"), "plant"),
             (include_str!("../../../recipes/spore_shrub.toml"), "plant"),
+            (include_str!("../../../recipes/ember_tree.toml"), "chimney"),
+            (include_str!("../../../recipes/golden_barrel_cactus.toml"), "ball"),
+            (include_str!("../../../recipes/forest_floor_debris.toml"), "plant"),
         ] {
             with(text, 1.0, |b, rng| {
                 let form = &b.parts[b.find(name).unwrap()];
@@ -1265,5 +1306,36 @@ mod tests {
                 }
             });
         }
+    }
+
+    #[test]
+    fn turned_parts_keep_the_corners_of_their_outline() {
+        with(include_str!("../../../recipes/spore_shrub.toml"), 1.0, |b, rng| {
+            let solid = Solid::new(b, &b.parts[b.find("cup").unwrap()], 0.5, None, rng);
+            let rows = &solid.drawn.as_ref().unwrap().rows;
+            assert!(rows.is_sorted_by(|a, b| a < b), "{rows:?}");
+            // Where the foot begins, and the top of the rim.
+            for i in [1, 7] {
+                let corner = solid.wide[i][0];
+                assert!(rows.iter().any(|r| (r - corner).abs() < 1e-5), "no row at {corner}: {rows:?}");
+            }
+        });
+    }
+
+    #[test]
+    fn a_gap_in_a_shelf_leaves_no_holes() {
+        with(include_str!("../../../recipes/shelf_fungus_tower.toml"), 1.0, |b, rng| {
+            let form = &b.parts[b.find("shelf").unwrap()];
+            for _ in 0..4 {
+                let m = Solid::new(b, form, 0.5, None, rng).mesh(b);
+                let thin = m.indices.as_chunks::<3>().0.iter().filter(|t| {
+                    let [p, q, r] = t.map(|i| m.positions[i as usize]);
+                    let long = p.distance(q).max(q.distance(r)).max(r.distance(p));
+                    (q - p).cross(r - p).length() < 1e-3 * long * long
+                });
+                // Thinner ones are dropped later, and each leaves a hole.
+                assert_eq!(thin.count(), 0);
+            }
+        });
     }
 }

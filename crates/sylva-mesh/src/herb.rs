@@ -386,7 +386,10 @@ fn bristles(m: &mut MeshData, pts: &[Vec3], radii: &[f32], per_cm2: f32, color: 
         let out = Quat::from_axis_angle(d, rng.range(0.0, TAU)) * d.any_orthonormal_vector();
         let long = rng.range(0.0012, 0.0030);
         let hair = Spire { at: p + out * (r * 0.88), up: out + d * rng.range(-0.4, 0.4), across: d, flat: 1.0, sides: 3, mat: 0 };
+        // Closed at the foot, like the stem that it stands in.
+        let foot = m.positions.len() as u32;
         hair.build(m, &[(0.00013, 0.0), (0.0, long)], |_| pale, 0.45 * t);
+        m.indices.extend([foot, foot + 2, foot + 1]);
     }
 }
 
@@ -798,6 +801,19 @@ impl Spire {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bristles_are_closed() {
+        let mut m = MeshData::default();
+        bristles(&mut m, &[Vec3::ZERO, Vec3::Y * 0.1], &[0.01, 0.01], 4.0, Vec3::ONE, &mut LineageRng::new(1));
+        let mut edges = std::collections::HashMap::new();
+        for t in m.indices.as_chunks::<3>().0 {
+            for k in 0..3 {
+                *edges.entry((t[k], t[(k + 1) % 3])).or_insert(0) += 1;
+            }
+        }
+        assert!(edges.len() > 100 && edges.iter().all(|(e, n)| *n == 1 && edges.contains_key(&(e.1, e.0))));
+    }
 
     #[test]
     fn herbs_are_whole_in_every_season_and_at_every_age() {
