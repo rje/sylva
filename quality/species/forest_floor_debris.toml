@@ -1,0 +1,134 @@
+species = "Quercus robur"
+genus = "Quercus"
+name = "Oak and pine wood floor"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Ground under a mixed wood of pedunculate oak and Scots pine on poor sandy soil, thickest in hollows, against logs and at the foot of trunks."
+spacing_m = [1.0, 3.3]
+
+[look]
+habit = "A low flat mat, a few centimetres thick, not a heap: overlapping leaves and needles at the bottom, twigs and sticks lying across them, cones and acorns scattered singly or in loose groups. It thins to dark soil in places. Pieces lie flat or lean on each other; nothing stands up."
+branching = "Sizes used by the US Forest Service: twigs under 0.6 cm thick, sticks 0.6 to 2.3 cm, branches 2.5 to 7.4 cm, and logs above that. Thin twigs are by far the most common. Oak twigs are crooked and knobbly with short side spurs; pine sticks straighter, often without bark and silver-grey."
+bark = "Loose flakes: thin orange-brown papery scales and thicker grey-brown plates from pine; stiff furrowed grey-brown pieces from oak."
+leaves = "Oak: oblong, widest above the middle, 3 to 6 rounded lobes, very short stalk, two small ears at the base; tan to dark brown, leathery, flat or curled along the midrib, many torn. Pine: needles in pairs held by a short sheath, slightly twisted, straw to orange-brown, lying in all directions."
+flowers_fruit = "Pine cones: small, egg-shaped to conical, dull grey-brown, scales open when dry and closed when wet. Acorns: glossy brown with darker stripes, in or beside a shallow scaly cup on a long thin stalk."
+seasons = "Fresh yellow-brown oak leaves in November, dark brown and flattened by spring, broken up by late summer. Pine needles fall mostly in autumn; acorns September to November; open cones in spring."
+recognise = ["round-lobed brown oak leaves lying flat", "paired straw-coloured needles between them", "small open pine cones", "thin crooked twigs lying across the leaves", "acorns with scaly cups"]
+confused_with = "Beech litter: smaller, oval, unlobed copper leaves and spiny husks. Spruce floor: short single needles and long, soft, hanging-type cones. Pure pine floor: needles only, no broad leaves."
+
+[build]
+closest = "forest_floor_debris"
+parts = ["stem", "leaf", "needle", "cone", "fruit"]
+hard = "Kind chosen: oak with Scots pine, because the recipe has oak leaves and the builder adds pine cones and acorns; the needles are missing there. Hundreds of thin overlapping flat pieces: they must touch the ground and each other without floating or flickering, and far away become a ground texture. No measured length of fallen twigs was found, so there is no such trait. Litter depth comes from oak and pine woods on Long Island, not Europe. No free photo of the European mix was found: four photos show its parts in Europe, and the one of mixed litter is of an American pine wood. Recipe height 0.36 m is about six times the measured litter depth of 0.05 to 0.06 m; it comes from the log and stump. Recipe trunk_radius 0.18 m (0.36 m across) is a log, about five times the 0.074 m limit for fine debris; it belongs in fallen_log. Recipe leaf_length 0.15 m is above 0.05 to 0.10 m and leaf_width 0.10 m above 0.02 to 0.064 m. The builder's cones, 0.095 m long, are above 0.025 to 0.075 m; its acorns, about 0.02 m, agree."
+
+[[trait]]
+name = "litter_depth"
+unit = "m"
+min = 0.0482
+max = 0.0603
+source = "https://www.bnl.gov/esd/wildlife/files/research/pdf/tievsky_paper_2006.pdf"
+quote = "Pine-Oak forests have an average litter depth of 6.03 cm and standard deviation of 2.66 cm. Oak-Pine and Coastal Oak ... litter depth of 4.82 cm and standard deviation of 1 cm"
+
+[[trait]]
+name = "twig_diameter"
+unit = "m"
+min = 0.003
+max = 0.074
+source = "https://webarchive.library.unt.edu/eot2008/20081204192942id_/http://www.nrs.fs.fed.us/fia/topics/dwm/glossary"
+quote = "Fine Woody Debris (FWD) Dead branches, twigs, wood splinters 0.1 to 2.9 inches (0.3 - 7.4 cm) in diameter."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.051
+max = 0.102
+source = "http://www.treesandshrubsonline.org/articles/quercus/quercus-robur/"
+quote = "obovate or oblong, ordinarily 2 to 4 in. long, 3⁄4 to 2 1⁄2 in. wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.019
+max = 0.064
+source = "http://www.treesandshrubsonline.org/articles/quercus/quercus-robur/"
+quote = "obovate or oblong, ordinarily 2 to 4 in. long, 3⁄4 to 2 1⁄2 in. wide"
+
+[[trait]]
+name = "acorn_length"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Quercus_robur"
+quote = "Each acorn is 1.5–4 cm long, ovoid with a pointed tip"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.025
+max = 0.075
+source = "https://www.conifers.org/pi/Pinus_sylvestris.php"
+quote = "Seed cones (2.5-)3-6(-7.5) cm long, conic, symmetrical or nearly so"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.025
+max = 0.09
+source = "https://www.conifers.org/pi/Pinus_sylvestris.php"
+quote = "Leaves in fascicles of two, (2.5-)4-6(-9) cm long, 1.5-2 mm wide"
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Fagales_-_Quercus_robur_-_016.jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/8/8e/Fagales_-_Quercus_robur_-_016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 4.0"
+author = "Emőke Dénes"
+sha256 = "3e60c9b27b3b85401c95f5d6cdbcfa8741c413b5760a1c189757e623f410e503"
+width = 800
+height = 600
+note = "Straight down on deep oak litter in an English garden: lobed leaves lying over each other in every direction, pale grey-brown to tan with a few fresh orange-brown ones, most flat, some curled along the midrib; no soil shows."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Fallen_leaves_of_Quercus_robur.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Fallen_leaves_of_Quercus_robur.jpg/1280px-Fallen_leaves_of_Quercus_robur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "Public domain"
+author = "Tangopaso"
+sha256 = "2459adac2076607cbe8abf23b5e19520a7e5663a1897f2a7bab9c2cf42dc45bf"
+width = 1280
+height = 960
+note = "Fallen pedunculate oak leaves spread singly on a tarred path in France, so each outline shows: rounded lobes, widest above the middle, very short stalks; pale tan undersides and orange-brown upper sides, many with rolled edges, sizes differing by about three times."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Cones_and_Needles_03.png"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Cones_and_Needles_03.png/1280px-Cones_and_Needles_03.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Kahvilokki"
+sha256 = "627c486675864dc524f70e479776ac0e6cb0f56a2e87de9e8c812b74612335cb"
+width = 1280
+height = 720
+note = "Pine wood floor in Helsinki from above: one closed grey-brown Scots pine cone with diamond-shaped scales, straw-coloured needles, bits of twig and split wood, on moss with a few living green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Acorn_(50554336561).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Acorn_%2850554336561%29.jpg/1280px-Acorn_%2850554336561%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.0"
+author = "hedera.baltica"
+sha256 = "270cd02001f055ff14ca8d02227a563bb59e2d9b7928727de50df52f3092a11d"
+width = 1280
+height = 968
+note = "A fallen pedunculate oak acorn on a yellowing leaf: glossy brown nut with darker lengthwise stripes and a small point, in a shallow grey-brown cup of tiny pressed scales with its long stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Pine_cones_and_pine_straw.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Pine_cones_and_pine_straw.jpg/1280px-Pine_cones_and_pine_straw.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 4.0"
+author = "NinjaRobotPirate"
+sha256 = "2f55236dc3de26b81ee0a63def4071af1b808171495aa6739f9438a0fba8eeb0"
+width = 1280
+height = 1700
+note = "Mixed litter at the foot of a pine, not a European one (long slender cones): orange-brown needles, flat pale and brown lobed leaves, many torn, dark open cones half buried, thin forked twigs lying across. The litter thins to dark soil in front."
