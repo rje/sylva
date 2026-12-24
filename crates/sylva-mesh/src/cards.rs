@@ -642,7 +642,7 @@ pub fn bake_card_atlas(asset: &GeneratedAsset, src: &SourceTextures, counts: [us
         .map(|pi| Subject::new(asset, vec![(pi, Mat4::IDENTITY)], None))
         .chain(boughs.iter().map(|b| Subject::new(asset, b.parts.clone(), Some(&b.wood))))
         .collect();
-    let size = match asset.textures.leaf_albedo.width {
+    let mut size = match asset.textures.leaf_albedo.width {
         0..=256 => 512usize,
         257..=512 => 1024,
         513..=2048 => 2048,
@@ -664,6 +664,10 @@ pub fn bake_card_atlas(asset: &GeneratedAsset, src: &SourceTextures, counts: [us
         h(b).total_cmp(&h(a)).then(a.cmp(&b))
     });
     let (mut lo, mut hi) = (1.0f32, 4000.0f32);
+    // A plant of very many small cards needs a larger sheet to hold them at all.
+    while !pack(&mut jobs, &order, size, lo) {
+        size *= 2;
+    }
     for _ in 0..18 {
         let mid = (lo * hi).sqrt();
         if pack(&mut jobs, &order, size, mid) {

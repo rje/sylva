@@ -4,6 +4,7 @@
 //! One correction for a whole level can only get the average right. Seen against the sun, or from the side the crown is
 //! thin on, the level is then too bright or too dark, because its cards do not face the way the leaves they stand for do.
 
+use crate::impostor::cell_frame;
 use crate::light::{Blocked, Lit, STEP, Stage, luma, shade, sun_dir};
 use crate::raster::{GBuffer, GSample, OrthoView};
 use glam::{Vec2, Vec3, Vec4};
@@ -14,9 +15,11 @@ use sylva_core::MeshData;
 const TIERS: usize = 4;
 const SECTORS: usize = 6;
 const REGIONS: usize = TIERS * SECTORS;
-/// Directions to look from, as azimuth and elevation in degrees.
-const VIEWS: [(f32, f32); 7] = [(10.0, 8.0), (70.0, 20.0), (130.0, 8.0), (190.0, 20.0), (250.0, 8.0), (310.0, 20.0), (40.0, 62.0)];
-const SUNS: usize = 6;
+/// Directions to look from, as cells of the impostor grid: all round, a little from above, and one from high up.
+pub(crate) const VIEWS: [(usize, usize); 7] = [(7, 3), (6, 5), (4, 7), (1, 5), (0, 2), (4, 1), (3, 5)];
+pub(crate) const SUNS: usize = 6;
+/// Texels across a view that are looked at.
+const WIDE: usize = 256;
 /// Regions with fewer texels than this in a view are left out of it.
 const FEWEST: f32 = 12.0;
 
@@ -43,15 +46,48 @@ fn place(stage: &Stage, tall: [f32; 2], p: Vec3) -> [(usize, f32); 4] {
     [(at(t, s), (1.0 - u) * (1.0 - v)), (at(t, s + 1), (1.0 - u) * v), (at(t + 1, s), u * (1.0 - v)), (at(t + 1, s + 1), u * v)]
 }
 
-/// Measures every region in every look. `changes` tells which texels can be changed.
+/// Adds one lit surface at `q`, seen from `fwd`. `turned` says that its normal is the mesh's turned round.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn add(out: &mut [Glow; REGIONS], stage: &Stage, tall: [f32; 2], q: Vec3, lit: &Lit, fwd: Vec3, sun: Vec3, turned: bool, changes: bool, weight: f32) {
+    let sent = |normal: Vec3| {
+        let s = shade(&Lit { normal, ..*lit }, fwd, sun);
+        (luma(s.reflected + s.through), luma(s.shine))
+    };
+    let (body, shine) = sent(lit.normal);
+    let mut g = Glow { rest: body + shine, ..Default::default() };
+    if changes {
+        (g.own, g.rest) = (body, shine);
+        // A card seen from behind shows its normal turned round, and any lean with it.
+        let (e, long) = (if turned { -0.25 } else { 0.25 }, lit.normal.length());
+        let n = lit.normal / long.max(1e-4);
+        let step = |axis: Vec3| (sent((n + axis * e).normalize_or(n) * long).0 - body) / 0.25;
+        g.lean = Vec3::new(step(Vec3::X), step(Vec3::Y), step(Vec3::Z));
+    }
+    for (r, share) in place(stage, tall, q) {
+        let (o, k) = (&mut out[r], share * weight);
+        (o.own, o.rest) = (o.own + g.own * k, o.rest + g.rest * k);
+        (o.lean, o.texels) = (o.lean + g.lean * k, o.texels + k);
+    }
+}
+
+/// Turns sums into means. `texels` are counted as if each view were [`WIDE`] texels wide.
+pub(crate) fn settle(out: &mut [Glow; REGIONS], wide: usize) {
+    for o in out {
+        let k = 1.0 / o.texels.max(1e-3);
+        (o.own, o.rest, o.lean) = (o.own * k, o.rest * k, o.lean * k);
+        o.texels *= (WIDE as f32 / wide as f32).powi(2);
+    }
+}
+
+/// Measures every region in every look, on a view `px` texels wide. `changes` tells which texels can be changed.
 pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), blocked: Blocked, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Glows {
+    // The view has the size the level is really drawn at, or its textures would be read too coarsely. A part of its texels is enough.
+    let step = (px / WIDE).max(1);
     let seen: Vec<GBuffer> = VIEWS
         .par_iter()
-        .map(|&(az, el)| {
-            let ((sa, ca), (se, ce)) = (az.to_radians().sin_cos(), el.to_radians().sin_cos());
-            let fwd = Vec3::new(ca * ce, se, sa * ce);
-            let right = Vec3::Y.cross(fwd).normalize();
-            let mut gb = GBuffer::new(px, px, 1, OrthoView { center: stage.center, right, up: fwd.cross(right), fwd, half: Vec2::splat(stage.radius) });
+        .map(|&(col, row)| {
+            let (right, up, fwd) = cell_frame(col, row);
+            let mut gb = GBuffer::new(px, px, 1, OrthoView { center: stage.center, right, up, fwd, half: Vec2::splat(stage.radius) });
             gb.sky = Some(Vec4::W);
             draw(&mut gb);
             gb
@@ -62,34 +98,19 @@ pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&
         .map(|look| {
             let (gb, sun) = (&seen[look / SUNS], sun_dir(look % SUNS));
             let mut out = [Glow::default(); REGIONS];
-            for (i, p) in gb.px.iter().enumerate().filter(|p| p.1.z.is_finite()) {
+            for i in (0..px).step_by(step).flat_map(|y| (0..px).step_by(step).map(move |x| y * px + x)) {
+                let p = &gb.px[i];
+                if !p.z.is_finite() {
+                    continue;
+                }
                 let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * stage.radius;
                 let q = stage.center + gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
                 let from = q + p.surface * (STEP * stage.radius * p.surface.dot(sun).signum());
                 let arrives = if blocked(from, sun) { 0.0 } else { 1.0 };
-                let sent = |normal: Vec3| {
-                    let s = shade(&Lit { albedo: p.albedo, normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: arrives, sky: p.sky }, gb.view.fwd, sun);
-                    (luma(s.reflected + s.through), luma(s.shine))
-                };
-                let (body, shine) = sent(p.normal);
-                let mut g = Glow { rest: body + shine, texels: 1.0, ..Default::default() };
-                if changes(p) {
-                    (g.own, g.rest) = (body, shine);
-                    // A card seen from behind shows its normal turned round, and any lean with it.
-                    let (e, long) = (if p.turned { -0.25 } else { 0.25 }, p.normal.length());
-                    let step = |axis: Vec3| (sent((p.normal + axis * (e * long)).normalize_or(p.normal) * long).0 - body) / 0.25;
-                    g.lean = Vec3::new(step(Vec3::X), step(Vec3::Y), step(Vec3::Z));
-                }
-                for (r, share) in place(stage, tall, q) {
-                    let o = &mut out[r];
-                    (o.own, o.rest) = (o.own + g.own * share, o.rest + g.rest * share);
-                    (o.lean, o.texels) = (o.lean + g.lean * share, o.texels + share);
-                }
+                let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: arrives, sky: p.sky };
+                add(&mut out, stage, tall, q, &lit, gb.view.fwd, sun, p.turned, changes(p), 1.0);
             }
-            for o in &mut out {
-                let k = 1.0 / o.texels.max(1e-3);
-                (o.own, o.rest, o.lean) = (o.own * k, o.rest * k, o.lean * k);
-            }
+            settle(&mut out, px.div_ceil(step));
             out
         })
         .collect()
@@ -99,15 +120,14 @@ pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&
 pub(crate) struct Fit([(f32, Vec3); REGIONS]);
 
 impl Fit {
-    /// What brings `got` closest to `want`, both from [`measure`], in all looks at once. `scale` is how many texels of `want`
-    /// one of `got` covers.
-    pub fn solve(want: &Glows, got: &Glows, scale: f32) -> Self {
+    /// What brings `got` closest to `want`, both from [`measure`], in all looks at once.
+    pub fn solve(want: &Glows, got: &Glows) -> Self {
         Self(std::array::from_fn(|r| {
             // Normal equations for (gain - 1, lean). Both are held back, so that they only move for a clear gain.
             let mut a = [[0.0f32; 5]; 4];
             let mut sum = 0.0;
             for (w, g) in want.iter().zip(got).map(|(w, g)| (w[r], g[r])) {
-                let seen = w.texels.min(g.texels * scale);
+                let seen = w.texels.min(g.texels);
                 if seen < FEWEST {
                     continue;
                 }
@@ -134,19 +154,19 @@ impl Fit {
         }))
     }
 
+    /// Brightness and lean at one point.
+    pub fn at(&self, stage: &Stage, tall: [f32; 2], p: Vec3) -> (f32, Vec3) {
+        place(stage, tall, p).iter().fold((0.0, Vec3::ZERO), |(gain, lean), &(r, share)| (gain + self.0[r].0 * share, lean + self.0[r].1 * share))
+    }
+
     /// Changes the corners `which` picks by their material.
     pub fn onto(&self, stage: &Stage, tall: [f32; 2], m: &mut MeshData, which: impl Fn(u8) -> bool) {
         for i in 0..m.positions.len() {
-            if !which(m.mat_ids[i]) {
-                continue;
+            if which(m.mat_ids[i]) {
+                let (gain, lean) = self.at(stage, tall, m.positions[i]);
+                m.colors[i] = (m.colors[i] * gain).clamp(Vec3::ZERO, Vec3::splat(4.2));
+                m.normals[i] = (m.normals[i] + lean).normalize_or(m.normals[i]);
             }
-            let (mut gain, mut lean) = (0.0, Vec3::ZERO);
-            for (r, share) in place(stage, tall, m.positions[i]) {
-                gain += self.0[r].0 * share;
-                lean += self.0[r].1 * share;
-            }
-            m.colors[i] = (m.colors[i] * gain).clamp(Vec3::ZERO, Vec3::splat(4.2));
-            m.normals[i] = (m.normals[i] + lean).normalize_or(m.normals[i]);
         }
     }
 }
@@ -168,10 +188,11 @@ fn eliminate(mut a: [[f32; 5]; 4]) -> [f32; 4] {
     x
 }
 
-/// How far the whole plant is off in the worst look.
-pub(crate) fn worst(want: &Glows, got: &Glows) -> f32 {
+/// How far the whole plant is off over all looks. Large errors weigh most, but not a single one alone.
+pub(crate) fn off(want: &Glows, got: &Glows) -> f32 {
     let mean = |g: &[Glow; REGIONS]| g.iter().map(|g| (g.own + g.rest) * g.texels).sum::<f32>() / g.iter().map(|g| g.texels).sum::<f32>().max(1e-3);
-    want.iter().zip(got).map(|(w, g)| (mean(g) / mean(w).max(1e-5) - 1.0).abs()).fold(0.0, f32::max)
+    let sum: f32 = want.iter().zip(got).map(|(w, g)| (mean(g) / mean(w).max(1e-5) - 1.0).powi(4)).sum();
+    (sum / want.len() as f32).powf(0.25)
 }
 
 #[cfg(test)]
@@ -192,7 +213,7 @@ mod tests {
         let want: Glows = vec![[glow(1.0); REGIONS]; 6];
         let mut got = want.clone();
         got.iter_mut().for_each(|g| g[5] = glow(0.8));
-        let fit = Fit::solve(&want, &got, 1.0);
+        let fit = Fit::solve(&want, &got);
         assert!((fit.0[5].0 - 1.25).abs() < 0.03, "{}", fit.0[5].0);
         assert!((fit.0[4].0 - 1.0).abs() < 1e-3);
     }

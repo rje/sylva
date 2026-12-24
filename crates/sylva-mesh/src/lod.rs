@@ -127,7 +127,7 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         (levels, Some(atlas))
     };
     skin_far_levels(asset, &src, &stage, &shine, &glows, &mut levels, &mut atlas);
-    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, &sky.scene);
+    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, &glows, &sky.scene);
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
         None => (None, None, None, None, None),
@@ -380,25 +380,23 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
 }
 
 /// Fits the light of `parts`, wood first, to the plant's region by region. Each round measures what the last one did, and
-/// the round whose worst look is best counts.
+/// the round that comes closest counts.
 #[allow(clippy::too_many_arguments)]
 fn fit_regions(stage: &Stage, height: f32, glows: &Glows, px: usize, parts: &mut [MeshData], wood_too: bool, draw: &(dyn Fn(&mut GBuffer, &[MeshData]) + Sync), blocked: Blocked) {
     const ROUNDS: usize = 4;
-    let px = px.min(384);
     let tall = [0.0, height];
-    let scale = (crate::light::PLANT_PX as f32 / px as f32).powi(2);
     let mut best: Option<(f32, Vec<MeshData>)> = None;
     for round in 0..=ROUNDS {
         let got = crate::regions::measure(stage, tall, px, &|gb| draw(gb, parts), blocked, &|p| wood_too || p.foliage > 0.5);
-        let off = crate::regions::worst(glows, &got);
+        let off = crate::regions::off(glows, &got);
         if std::env::var_os("SYLVA_LOD_LIGHT").is_some() {
-            eprintln!("  round {round}: worst look off by {:.1}%", off * 100.0);
+            eprintln!("  {px} px, round {round}: off by {:.1}%", off * 100.0);
         }
         if best.as_ref().is_none_or(|b| off < b.0) {
             best = Some((off, parts.to_vec()));
         }
         if round < ROUNDS {
-            let fit = crate::regions::Fit::solve(glows, &got, scale);
+            let fit = crate::regions::Fit::solve(glows, &got);
             parts.iter_mut().for_each(|m| fit.onto(stage, tall, m, |mat| wood_too || mat == 1));
         }
     }

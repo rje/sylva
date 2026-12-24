@@ -413,7 +413,7 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
     };
     for i in 0..flat {
         let a = turn + (i as f32 + rng_at(i, 0.25)) * TAU / flat as f32;
-        spine(a, [0.75, 0.22, 0.25][kind] + rng_at(i + 40, 0.14), [0.028, 0.021, 0.016][kind] * (1.0 + rng_at(i + 80, 0.32)), [0.00055, 0.00055, 0.00060][kind]);
+        spine(a, [0.75, 0.22, 0.25][kind] + rng_at(i + 40, 0.14), [0.028, 0.0255, 0.019][kind] * (1.0 + rng_at(i + 80, 0.32)), [0.00055, 0.00055, 0.00060][kind]);
     }
     for i in 0..centre {
         // One or two of the longest hang down; the others stand out every which way.

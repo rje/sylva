@@ -375,3 +375,13 @@ reason for them (`FEEDBACK.md`).
 - Gate 13, first part: the Khronos validator. Gate 3 compares glTF files too.
 - `sylva-core/src/wind.rs`: the motion of section 4 of the wind plan, with unit tests on made-up trees only. The plan's own script had used eight times the leaf area it says, so the gain of 6 has to be judged again.
 - Definitions: all 144 new species of the plan have one. 25 species with a recipe do not yet.
+
+**Close-ups accepted by the user (23 December 2026).** The 17 faults that at least two of three reviewers named in batch 639c915
+were worked on as a fixed list. The user saw the 18 close-ups before and after and accepted them for now. The last review by
+strangers still counts 17 faults, no limit was changed, and there was no new review.
+- Clearly better by eye: the oak limb's step, acorn cups, the spruce's trunk line, branch collars, needles, the saguaro's skin,
+  pads, spines and arm joints, the fly agaric's ring, foot and young caps.
+- Only a little better: fern leaflets from below, the folds of oak leaves, the spruce's hanging shoots from three metres.
+- After the pictures, the saguaro's outer spines went back from 21 to 25.5 mm, so that they stay inside the published range.
+- Spruce trunks no longer have ridges of their own (relief 16 -> 2 mm), because real ones have scales, not furrows.
+- A plant of very many small leaf cards, such as the ivy, now gets a larger texture sheet instead of crashing the bake.

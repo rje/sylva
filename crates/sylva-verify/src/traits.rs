@@ -147,6 +147,9 @@ impl Piece {
     }
 }
 
+/// Triangles of one cactus spine: three sides in two lengths. The hairs of the cushion have one.
+const SPINE: usize = 12;
+
 fn mean(p: &[Vec3]) -> Vec3 {
     p.iter().sum::<Vec3>() / p.len().max(1) as f32
 }
@@ -687,8 +690,8 @@ pub fn measure(name: &str, a: &GeneratedAsset, r: &SpeciesRecipe, seed: u64) -> 
         "cone_length" => twig(|p| median(cones(&p.accent).iter().map(|c| c.0).collect())),
         "cone_width" => twig(|p| median(cones(&p.accent).iter().map(|c| c.1).collect())),
         "rib_count" => ribs(a),
-        "spine_length" => over_parts(a, "SpinesPrime", true, |p| over_pieces(&p.accent, |s| s.tris.len() == 6, |s| s.extents()[0])),
-        "spines_per_areole" => over_parts(a, "SpinesPrime", false, |p| Some(pieces(&p.accent).iter().filter(|s| s.tris.len() == 6).count() as f32)),
+        "spine_length" => over_parts(a, "SpinesPrime", true, |p| over_pieces(&p.accent, |s| s.tris.len() == SPINE, |s| s.extents()[0])),
+        "spines_per_areole" => over_parts(a, "SpinesPrime", false, |p| Some(pieces(&p.accent).iter().filter(|s| s.tris.len() == SPINE).count() as f32)),
         "arm_count" => Some(arms(a).len() as f32),
         "arm_start_height" => median(arms(a)),
         "plant_height_at_first_arms" => first_arms(r, seed),

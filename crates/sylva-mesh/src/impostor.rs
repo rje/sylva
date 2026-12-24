@@ -7,6 +7,7 @@
 
 use crate::cards::{leaf_ref, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
 use crate::light;
+use crate::regions::{self, Glows};
 use crate::rays::{Scene, Solid};
 use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, plant_coverage, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView, Resolved};
 use glam::{Mat4, Vec2, Vec3, Vec4};
@@ -97,6 +98,8 @@ pub(crate) fn bake_impostor(
     b: Bounds,
     // Light from the plant itself, one colour for each of `light::LOOKS`.
     shine: &[Vec3],
+    // The same region by region.
+    glows: &Glows,
     scene: &Scene,
 ) -> ImpostorSet {
     let crown = CrownField::measure(asset);
@@ -166,7 +169,7 @@ pub(crate) fn bake_impostor(
             .unzip()
     };
 
-    let (summer, depths) = render(false);
+    let (mut summer, depths) = render(false);
     // What was drawn also casts the shadows.
     let solid = card_tex.as_ref().map(|(m, t)| [Solid::new(&[&asset.skeleton_mesh]), Solid::cut_out(m, &t[0], CARD_ALPHA_CUTOFF)]);
     let sun = sun_reach(&summer, &depths, cell, ss, b.radius, &|p, sun| match &solid {
@@ -178,6 +181,7 @@ pub(crate) fn bake_impostor(
     let stage = light::Stage { center: b.center, radius: b.radius, all_body: false };
     let alpha = solve_alpha(&summer, cell, &b, &|d| covers(d, false));
     let gain = light_gain(shine, &summer, &sun, cell, &b, crown);
+    fit_regions(glows, &mut summer, &sun, cell, &light::Stage { center: b.center, ..stage }, [0.0, asset.graph.height().max(0.1)], gain);
     let maps = write_maps(asset, &summer, &sun, size, cell, &b, gain, &alpha);
 
     let seasonal = recipe.filter(|r| r.foliage.deciduous && !asset.prototypes.is_empty() && !org.is_empty());
@@ -429,6 +433,73 @@ fn light_gain(want: &[Vec3], tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec
         .min_by(|a, b| a.0.total_cmp(&b.0))
         .map(|(_, tint, through, share)| (tint, through, share))
         .unwrap()
+}
+
+/// Fits the light of the baked views to the plant's region by region, as [`crate::regions`] does for the other levels.
+/// `gain` is what [`light_gain`] found for the whole.
+fn fit_regions(glows: &Glows, tiles: &mut [Vec<Option<Resolved>>], reaches: &[Vec<Vec4>], cell: usize, stage: &light::Stage, tall: [f32; 2], gain: (Vec3, f32, f32)) {
+    const ROUNDS: usize = 3;
+    let step = (cell / 128).max(1);
+    let sw = cell / step;
+    let place = |(right, up, view): (Vec3, Vec3, Vec3), i: usize, w: usize, z: f32| {
+        let at = |i: usize| ((i as f32 + 0.5) / w as f32 * 2.0 - 1.0) * stage.radius;
+        right * at(i % w) - up * at(i / w) + view * z
+    };
+    let mut best: Option<(f32, Vec<Vec<Option<Resolved>>>)> = None;
+    for round in 0..=ROUNDS {
+        let small: Vec<_> = tiles.par_iter().map(|t| shrink(t, cell, step)).collect();
+        let got: Glows = (0..regions::VIEWS.len() * regions::SUNS)
+            .into_par_iter()
+            .map(|look| {
+                let ((col, row), sun) = (regions::VIEWS[look / regions::SUNS], light::sun_dir(look % regions::SUNS));
+                let (k, frame) = (row * GRID + col, cell_frame(col, row));
+                let mut out = Default::default();
+                for (i, p) in small[k].iter().enumerate() {
+                    let Some(p) = p else { continue };
+                    let here = place(frame, i, sw, p.z);
+                    let (mut s, mut c) = (Vec4::ZERO, 0.0);
+                    for j in 0..step * step {
+                        let t = (i / sw * step + j / step) * cell + i % sw * step + j % step;
+                        if let Some(p) = &tiles[k][t] {
+                            s += reaches[k][t] * p.coverage;
+                            c += p.coverage;
+                        }
+                    }
+                    let smooth = reach(s / c.max(1e-6), sun);
+                    let sharp = if gain.2 > 0.0 { depth_reach(&small, sw, stage.radius, here, p.normal, sun) } else { 0.0 };
+                    let mask = p.sss * p.foliage;
+                    let lit = light::Lit {
+                        albedo: p.albedo * gain.0, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: (mask * gain.1).min(1.0),
+                        foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: smooth + (sharp - smooth) * gain.2, sky: [1.0; 2],
+                    };
+                    regions::add(&mut out, stage, tall, stage.center + here, &lit, frame.2, sun, false, true, p.coverage);
+                }
+                regions::settle(&mut out, sw);
+                out
+            })
+            .collect();
+        let off = regions::off(glows, &got);
+        if std::env::var_os("SYLVA_LOD_LIGHT").is_some() {
+            eprintln!("  impostor, round {round}: off by {:.1}%", off * 100.0);
+        }
+        if best.as_ref().is_none_or(|b| off < b.0) {
+            best = Some((off, tiles.to_vec()));
+        }
+        if round == ROUNDS {
+            break;
+        }
+        let fit = regions::Fit::solve(glows, &got);
+        tiles.par_iter_mut().enumerate().for_each(|(k, tile)| {
+            let frame = cell_frame(k % GRID, k / GRID);
+            for (i, p) in tile.iter_mut().enumerate() {
+                let Some(p) = p else { continue };
+                let (bright, lean) = fit.at(stage, tall, stage.center + place(frame, i, cell, p.z));
+                p.albedo *= bright;
+                p.normal = (p.normal + lean).normalize_or(p.normal);
+            }
+        });
+    }
+    tiles.clone_from_slice(&best.unwrap().1);
 }
 
 fn shrink(tile: &[Option<Resolved>], w: usize, k: usize) -> Vec<Option<Resolved>> {
