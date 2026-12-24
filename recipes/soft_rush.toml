@@ -1,0 +1,115 @@
+# Sylva Species Recipe — Soft Rush (Juncus effusus) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "soft_rush"
+display_name = "Soft Rush (Juncus effusus)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 7207
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.8                      # top of the tallest stem (m)
+crown_radius = 0.3
+crown_base = 0.0
+trunk_radius = 0.0012                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 1.4
+gust = 0.5
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.13, 0.22, 0.05]
+crevice_color = [0.0715, 0.121, 0.0275]
+upper_color = [0.13, 0.22, 0.05]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.78
+leaf_width = 0.0023
+twig_length = 0.3
+summer_color = [0.115, 0.205, 0.045]
+spring_color = [0.13, 0.24, 0.05]
+autumn_color = [0.15, 0.2, 0.055]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A dense round tussock of bare green stems; many carry a brown spray that bursts from the side below the tip.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "leafy"]
+dry_color = [0.32, 0.22, 0.10]
+ripe_dry = 0.0
+foot = 0.085
+
+[forb.leaf.stem]
+rolled = true
+bend = 14.0
+late = 1.5
+grid = [9, 1]
+
+[[forb.tuft]]
+leaf = "stem"
+count = 46.0
+leaves = 6.0
+rise = [80.0, 89.0]
+scale = [0.75, 1.0]
+radius = 0.004
+lean = [1.0, 24.0]
+variants = 6
+
+[[forb.tuft]]
+leaf = "stem"
+count = 8.0
+leaves = 4.0
+rise = [70.0, 86.0]
+scale = [0.6, 0.9]
+ring = [0.3, 1.0]
+lean = [4.0, 30.0]
+dry = 1.0
+variants = 2
+
+[[forb.stem]]
+count = 70.0
+height = [0.76, 1.0]
+radius = [1.0, 0.25]
+lean = [1.0, 24.0]
+bow = 9.0
+bow_span = [0.3, 1.0]
+crooked = 0.008
+variants = 8
+[[forb.stem.head]]
+kind = "panicle"
+count = 9.0
+length = 0.010
+below = 0.18
+one_sided = 0.55
+stalk = [0.055, 0.030]
+stalk_radius = 0.0003
+stalk_color = [0.20, 0.20, 0.07]
+angle = [75.0, 25.0]
+droop = 30.0
+grains = 260.0
+open = "flower"
+fruit = "capsule"
+stray = 30.0
+
+[forb.bloom.flower]
+solid = [{ profile = [[0.0004, -0.0005], [0.0014, 0.0012], [0.0010, 0.0024], [0.0002, 0.0032]], sides = 5, color = [0.22, 0.19, 0.07], top_color = [0.28, 0.17, 0.07] }]
+[forb.bloom.capsule]
+solid = [{ profile = [[0.0004, -0.0005], [0.0015, 0.0012], [0.0013, 0.0026], [0.0003, 0.0030]], sides = 5, color = [0.17, 0.085, 0.035] }]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.6, 1.05]
+leaf_length = [0.62, 0.98]
+leaf_width = [0.0018, 0.0029]
+foot_radius = [0.07, 0.11]
+shoot_count = [36, 60]

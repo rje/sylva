@@ -1,0 +1,112 @@
+# Sylva Species Recipe — Feather Grass (Stipa pennata) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "feather_grass"
+display_name = "Feather Grass (Stipa pennata)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 7204
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.44                      # top of the tallest stem (m)
+crown_radius = 0.12
+crown_base = 0.0
+trunk_radius = 0.0009                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.1
+rate = 1.2
+gust = 0.6
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.24, 0.25, 0.11]
+crevice_color = [0.132, 0.1375, 0.0605]
+upper_color = [0.24, 0.25, 0.11]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.3
+leaf_width = 0.0009
+twig_length = 0.3
+summer_color = [0.17, 0.2, 0.1]
+spring_color = [0.15, 0.21, 0.08]
+autumn_color = [0.4, 0.32, 0.17]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A tuft of wire-thin leaves; each stem trails a few long awns with soft white hairs along them.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.46, 0.36, 0.19]
+ripe_dry = 0.8
+foot = 0.045
+lee = 0.85
+
+[forb.leaf.wire]
+rolled = true
+bend = 85.0
+late = 1.3
+grid = [10, 1]
+
+[[forb.tuft]]
+leaf = "wire"
+count = 75.0
+leaves = 8.0
+rise = [52.0, 84.0]
+scale = [0.75, 1.0]
+radius = 0.001
+lean = [2.0, 16.0]
+variants = 6
+
+[[forb.tuft]]
+leaf = "wire"
+count = 22.0
+leaves = 7.0
+rise = [30.0, 70.0]
+scale = [0.6, 0.85]
+radius = 0.001
+ring = [0.5, 1.0]
+lean = [4.0, 20.0]
+dry = 1.0
+variants = 2
+
+[[forb.stem]]
+count = 13.0
+height = [0.72, 1.0]
+radius = [1.0, 0.45]
+lean = [3.0, 12.0]
+bow = 26.0
+bow_span = [0.4, 1.0]
+variants = 6
+[[forb.stem.head]]
+kind = "panicle"
+count = 6.0
+length = 0.05
+one_sided = 0.75
+stalk = [0.33, 0.29]
+stalk_radius = 0.00035
+stalk_color = [0.36, 0.27, 0.15]
+angle = [22.0, 14.0]
+droop = 92.0
+grains = 520.0
+open = "hairs"
+stray = 10.0
+
+[forb.bloom.hairs]
+petals = [{ at = [0.0, 90.0, 180.0, 270.0], size = [0.0066, 0.0011], shape = [[0.0, 1.0], [1.0, 0.0]], radius = [0.0, 0.0], rise = [40.0, 40.0], bend = [10.0, 10.0], cup = 0.0, color = [0.80, 0.78, 0.70], grid = [2, 3] }]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.36, 0.5]
+leaf_length = [0.24, 0.36]
+leaf_width = [0.0007, 0.00098]
+stem_count = [9, 18]
+flower_count = [4, 7.6]

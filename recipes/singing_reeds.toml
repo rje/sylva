@@ -1,0 +1,108 @@
+# Sylva Species Recipe — Singing Reeds (fantasy: Sylva original) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "singing_reeds"
+display_name = "Singing Reeds (fantasy: Sylva original)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 7231
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.5
+
+[growth]
+height = 2.6                      # top of the tallest stem (m)
+crown_radius = 0.48
+crown_base = 0.0
+trunk_radius = 0.024                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 1.0
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.46, 0.33, 0.1]
+crevice_color = [0.253, 0.1815, 0.055]
+upper_color = [0.46, 0.33, 0.1]
+roughness = 0.42
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.35
+leaf_width = 0.02
+twig_length = 0.3
+summer_color = [0.62, 0.55, 0.38]
+spring_color = [0.62, 0.55, 0.38]
+autumn_color = [0.62, 0.55, 0.38]
+sss_color = [0.7, 0.62, 0.42]
+roughness = 0.6
+
+# Bare golden pipes in a single file that winds inward like a snail shell, each taller than the last, open and cut at a slant.
+[forb]
+seasons = ["bloom", "bloom", "bloom", "bloom"]
+foot = 0.42
+
+[[forb.stem]]
+count = 27.0
+height = [0.20, 1.0]                 # the outermost and the one in the middle
+file = 540.0                         # one line that winds inward through this angle
+radius = [1.0, 0.94]
+old_color = [0.36, 0.34, 0.29]
+young_color = [0.20, 0.28, 0.06]
+lean = [0.5, 2.0]
+bow = 1.5
+crooked = 0.003
+joint = 0.10
+joint_color = [0.16, 0.020, 0.015]
+always = true
+variants = 40
+leaves = [{ leaf = "none", count = 6.0, order = "spiral", span = [0.03, 0.80] }]
+[[forb.stem.head]]
+kind = "single"
+open = "mouth"
+fit = 0.0226
+stray = 0.0
+
+[[forb.bloom.mouth.bell]]            # the open top
+length = 0.085
+profile = [[0.0226, 0.0], [0.0226, 0.3], [0.0228, 1.0]]
+lobes = 1
+cut = 0.0
+slant = 43.0
+color = [0.46, 0.33, 0.10]
+inner_color = [0.030, 0.020, 0.012]
+grid = [6, 20]
+[[forb.bloom.mouth.petals]]          # the ribbon that hangs from its lower lip
+at = [0.0]
+size = [0.36, 0.021]
+shape = [[0.0, 0.8], [0.2, 1.0], [0.75, 0.85], [1.0, 0.0]]
+radius = [0.0222, 0.0222]
+height = [0.0425, 0.0425]
+rise = [38.0, 38.0]
+bend = [140.0, 140.0]
+late = 0.35
+twist = 70.0
+color = [0.62, 0.55, 0.38]
+grid = [18, 3]
+[[forb.bloom.mouth.solid]]           # its dark floor
+profile = [[0.0214, -0.001], [0.0214, 0.001], [0.010, 0.0015]]
+sides = 16
+color = [0.030, 0.020, 0.012]
+[[forb.bloom.mouth.solid]]           # the slit that sounds, on the outer side
+profile = [[0.0010, -0.040], [0.0075, -0.034], [0.0010, -0.027]]
+ring = [1.0, 0.0205]
+sides = 8
+color = [0.030, 0.020, 0.012]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [2.2, 3.1]
+trunk_radius = [0.019, 0.029]
+stem_count = [21.6, 33.4]
+foot_radius = [0.36, 0.55]

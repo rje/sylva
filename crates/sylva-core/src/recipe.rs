@@ -152,6 +152,9 @@ pub struct SpeciesRecipe {
     pub collar: CollarParams,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub herb: Option<crate::HerbForm>,
+    /// Soft plants put together from named leaves and flowers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub forb: Option<crate::ForbForm>,
     /// Shape of an `excurrent` tree's crown.
     #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
     pub crown: crate::CrownParams,

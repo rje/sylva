@@ -1,0 +1,156 @@
+# Sylva Species Recipe — Wood Anemone (Anemonoides nemorosa) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "wood_anemone"
+display_name = "Wood Anemone (Anemonoides nemorosa)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7212
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.165                      # top of the tallest stem (m)
+crown_radius = 0.16
+crown_base = 0.0
+trunk_radius = 0.0009                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 1.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.17, 0.1, 0.055]
+crevice_color = [0.0935, 0.055, 0.0303]
+upper_color = [0.17, 0.1, 0.055]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.044
+leaf_width = 0.04
+twig_length = 0.3
+summer_color = [0.13, 0.17, 0.045]
+spring_color = [0.085, 0.165, 0.04]
+autumn_color = [0.34, 0.26, 0.1]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# Separate thin shoots: a collar of three deeply cut leaves, and one white flower above it.
+[forb]
+seasons = ["bloom", "ripe", "dead", "dead"]
+dry_color = [0.36, 0.26, 0.12]
+ripe_dry = 0.35
+foot = 0.13
+
+[forb.leaf.cut]
+outline = [[0.0, 0.0, 0.08], [0.2, 0.2, 0.5], [0.45, 0.45, 1.0], [0.72, 0.74, 0.80], [0.9, 0.9, 0.4], [1.0, 1.0, 0.0]]
+leaflets = [[0.0, 0.0, 1.0], [0.0, 48.0, 0.72], [0.0, -48.0, 0.72], [0.0, 88.0, 0.70], [0.0, -88.0, 0.70]]
+size = [1.0, 0.72]
+teeth = { count = 4, depth = 0.62, lean = 0.7, double = true }
+stalk = 0.014
+stalk_radius = 0.0007
+stalk_color = [0.19, 0.12, 0.06]
+stalk_bend = 12.0
+hinge = 14.0
+bend = 30.0
+fold = 10.0
+rib = [0.25, 0.1]
+grid = [14, 2]
+
+[forb.leaf.ground]
+outline = [[0.0, 0.0, 0.08], [0.2, 0.2, 0.5], [0.45, 0.45, 1.0], [0.72, 0.74, 0.80], [0.9, 0.9, 0.4], [1.0, 1.0, 0.0]]
+leaflets = [[0.0, 0.0, 1.0], [0.0, 48.0, 0.75], [0.0, -48.0, 0.75], [0.0, 88.0, 0.72], [0.0, -88.0, 0.72]]
+size = [1.1, 0.80]
+teeth = { count = 4, depth = 0.62, lean = 0.7, double = true }
+stalk = 0.108
+stalk_radius = 0.0008
+stalk_color = [0.19, 0.12, 0.06]
+stalk_bend = 16.0
+hinge = 62.0
+bend = 28.0
+fold = 10.0
+rib = [0.25, 0.1]
+grid = [14, 2]
+
+[[forb.tuft]]
+leaf = "ground"
+count = 9.0
+leaves = 1.0
+rise = [70.0, 84.0]
+radius = 0.001
+ring = [0.2, 1.05]
+variants = 5
+
+[[forb.stem]]
+count = 10.0
+height = [0.80, 1.0]
+radius = [1.0, 0.7]
+lean = [1.0, 6.0]
+bow = 14.0
+bow_span = [0.7, 1.0]
+crooked = 0.02
+leaves = [{ leaf = "cut", count = 3.0, order = "ring", span = [0.64, 0.64], rise = [28.0, 28.0], scale = [0.92, 0.92, 0.92] }]
+variants = 6
+[[forb.stem.head]]
+kind = "single"
+open = "star"
+bud = "bud"
+fruit = "seeds"
+shown = [0.0, 0.85]
+droop = 100.0
+stray = 16.0
+
+[[forb.bloom.star.petals]]
+count = 7.0
+size = [0.0180, 0.0108]
+shape = [[0.0, 0.35], [0.25, 0.8], [0.55, 1.0], [0.85, 0.72], [0.97, 0.3], [1.0, 0.0]]
+radius = [0.0008, 0.0008]
+rise = [26.0, 26.0]
+bend = [16.0, 16.0]
+cup = 20.0
+vary = 0.08
+color = [0.86, 0.85, 0.84]
+foot_color = [0.80, 0.78, 0.72]
+grid = [8, 7]
+[[forb.bloom.star.solid]]
+profile = [[0.0010, -0.0008], [0.0020, 0.0008], [0.0017, 0.0024], [0.0004, 0.0036]]
+sides = 8
+rough = 0.12
+color = [0.28, 0.34, 0.08]
+[[forb.bloom.star.florets]]
+count = 48.0
+core = [0.0021, 0.0006]
+from = 45.0
+fan = 0.75
+length = [0.0052, 0.0062]
+width = 0.0008
+shape = [0.4, 0.4, 1.1]
+color = [0.78, 0.76, 0.62]
+tip_color = [0.80, 0.60, 0.08]
+sides = 3
+
+[[forb.bloom.bud.petals]]
+count = 6.0
+size = [0.0130, 0.0080]
+radius = [0.0010, 0.0010]
+rise = [84.0, 84.0]
+bend = [-22.0, -22.0]
+cup = 60.0
+color = [0.78, 0.66, 0.72]
+[forb.bloom.seeds]
+solid = [{ profile = [[0.0010, -0.0008], [0.0040, 0.002], [0.0042, 0.005], [0.0012, 0.008]], sides = 9, rough = 0.2, color = [0.20, 0.25, 0.08] }]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.12, 0.22]
+leaf_length = [0.036, 0.052]
+leaf_width = [0.034, 0.046]
+petiole_length = [0.1035, 0.1125]
+stem_count = [7, 14]

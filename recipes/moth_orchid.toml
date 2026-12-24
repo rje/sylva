@@ -1,0 +1,193 @@
+# Sylva Species Recipe — Moth Orchid (Phalaenopsis amabilis) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "moth_orchid"
+display_name = "Moth Orchid (Phalaenopsis amabilis)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7202
+accent_color = [0.86, 0.86, 0.82]
+accent_roughness = 0.6
+
+[growth]
+height = 0.5                      # top of the tallest stem (m)
+crown_radius = 0.28
+crown_base = 0.0
+trunk_radius = 0.0026                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 1.6
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.13, 0.15, 0.045]
+crevice_color = [0.0715, 0.0825, 0.0248]
+upper_color = [0.13, 0.15, 0.045]
+roughness = 0.55
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.25
+leaf_width = 0.08
+twig_length = 0.3
+summer_color = [0.055, 0.115, 0.03]
+spring_color = [0.065, 0.135, 0.032]
+autumn_color = [0.055, 0.115, 0.03]
+sss_color = [0.34, 0.5, 0.12]
+roughness = 0.34
+
+# A few thick leaves in two rows, silvery roots, and arching spikes with flowers in two rows that face outward.
+[forb]
+seasons = ["bloom", "leafy", "bloom", "bloom"]
+foot = 0.012
+veins = [5.0, 1.0, 0.12]
+
+[forb.leaf.paddle]
+outline = [[0.0, 0.0, 0.42], [0.1, 0.1, 0.55], [0.3, 0.3, 0.86], [0.6, 0.6, 1.0], [0.82, 0.82, 0.86], [0.95, 0.94, 0.5], [0.985, 1.0, 0.12]]
+bend = 48.0
+late = 1.1
+fold = 15.0
+cup = -14.0
+twist = 14.0
+rib = [0.0, 0.0]
+grid = [18, 4]
+
+[forb.leaf.root]
+size = [0.75, 0.062]
+rolled = true
+bend = 75.0
+late = 0.6
+color = [0.36, 0.38, 0.31]
+
+[[forb.tuft]]
+leaf = "paddle"
+leaves = 5.0
+order = "ranks"
+rise = [16.0, 62.0]
+scale = [1.0, 0.72]
+radius = 0.006
+
+[[forb.tuft]]
+leaf = "root"
+leaves = 11.0
+rise = [20.0, 30.0]
+scale = [1.0, 0.6]
+radius = 0.004
+
+[[forb.stem]]
+count = 2.0
+height = [0.86, 1.0]
+radius = [1.0, 0.5]
+ring = [0.3, 1.0]
+lean = [8.0, 14.0]
+bow = 118.0
+bow_span = [0.30, 1.0]
+crooked = 0.02
+variants = 2
+
+[[forb.stem.head]]
+kind = "raceme"
+count = 11.0
+length = 0.42
+order = "ranks"
+stalk = [0.036, 0.018]
+stalk_radius = 0.0011
+stalk_color = [0.24, 0.27, 0.12]
+angle = [62.0, 50.0]
+face = 0.80
+stray = 7.0
+open = "moth"
+bud = "bud"
+shown = [0.0, 0.72]
+scale = [1.0, 0.85]
+
+# Azimuth 0 is the top of the flower.
+[[forb.bloom.moth.petals]]           # sepals
+at = [0.0, 137.0, 223.0]
+size = [0.036, 0.024]
+shape = [[0.0, 0.3], [0.25, 0.75], [0.55, 1.0], [0.85, 0.62], [1.0, 0.0]]
+rise = [6.0, 6.0]
+bend = [14.0, 14.0]
+cup = -16.0
+color = [0.80, 0.80, 0.74]
+grid = [10, 7]
+
+[[forb.bloom.moth.petals]]           # the two broad petals
+at = [76.0, 284.0]
+size = [0.040, 0.048]
+shape = [[0.0, 0.14], [0.12, 0.36], [0.35, 0.86], [0.6, 1.0], [0.82, 0.82], [0.95, 0.42], [1.0, 0.1]]
+height = [0.0012, 0.0012]
+rise = [14.0, 14.0]
+bend = [24.0, 24.0]
+cup = -18.0
+ruffle = 0.03
+color = [0.86, 0.86, 0.82]
+grid = [12, 9]
+
+[[forb.bloom.moth.petals]]           # side lobes of the lip, curled up
+at = [118.0, 242.0]
+size = [0.013, 0.012]
+height = [0.002, 0.002]
+rise = [58.0, 58.0]
+bend = [-25.0, -25.0]
+cup = 55.0
+color = [0.84, 0.80, 0.66]
+edge_color = [0.80, 0.50, 0.03]
+foot_color = [0.62, 0.16, 0.03]
+foot = 0.4
+grid = [7, 7]
+
+[[forb.bloom.moth.petals]]           # middle lobe of the lip
+at = [180.0]
+size = [0.021, 0.013]
+shape = [[0.0, 0.45], [0.25, 0.5], [0.5, 1.0], [0.75, 0.55], [1.0, 0.12]]
+height = [0.002, 0.002]
+rise = [48.0, 48.0]
+bend = [70.0, 70.0]
+cup = 25.0
+color = [0.84, 0.80, 0.62]
+foot_color = [0.74, 0.40, 0.02]
+foot = 0.55
+grid = [9, 5]
+
+[[forb.bloom.moth.petals]]           # the two curling threads at its tip
+at = [176.0, 184.0]
+size = [0.040, 0.0016]
+shape = [[0.0, 1.0], [0.8, 0.8], [1.0, 0.0]]
+height = [0.0022, 0.0022]
+rise = [48.0, 48.0]
+bend = [-120.0, -120.0]
+late = 2.6
+twist = 30.0
+color = [0.80, 0.68, 0.30]
+grid = [14, 3]
+
+[[forb.bloom.moth.solid]]            # the column, with a yellow callus at its foot
+profile = [[0.0030, -0.0010], [0.0036, 0.002], [0.0030, 0.006], [0.0032, 0.009], [0.0014, 0.0115]]
+sides = 10
+color = [0.72, 0.50, 0.12]
+top_color = [0.86, 0.86, 0.84]
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0010, 0.0], [0.0055, 0.004], [0.0078, 0.010], [0.0062, 0.017], [0.0014, 0.021]]
+sides = 12
+ribs = [3.0, 0.04]
+color = [0.42, 0.50, 0.22]
+top_color = [0.66, 0.70, 0.50]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.42, 0.6]
+leaf_length = [0.21, 0.31]
+leaf_width = [0.065, 0.092]
+flower_count = [8, 14]
+spike_length = [0.34, 0.48]
+stem_count = [1, 2.6]
+leaves_per_shoot = [3.6, 6.4]

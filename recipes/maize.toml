@@ -1,0 +1,194 @@
+# Sylva Species Recipe — Maize (Zea mays) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "maize"
+display_name = "Maize (Zea mays)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 7209
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.8
+
+[growth]
+height = 2.25                      # top of the tallest stem (m)
+crown_radius = 0.55
+crown_base = 0.0
+trunk_radius = 0.0135                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.12
+rate = 1.0
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.16, 0.25, 0.07]
+crevice_color = [0.088, 0.1375, 0.0385]
+upper_color = [0.16, 0.25, 0.07]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.8
+leaf_width = 0.088
+twig_length = 0.3
+summer_color = [0.085, 0.18, 0.038]
+spring_color = [0.1, 0.22, 0.04]
+autumn_color = [0.4, 0.3, 0.12]
+sss_color = [0.45, 0.66, 0.13]
+roughness = 0.55
+
+# One jointed stem with strap leaves in two rows, husked ears at mid height and a branched tassel on top.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.46, 0.34, 0.16]
+ripe_dry = 0.55
+foot = 0.01
+
+[forb.leaf.strap]
+outline = [[0.0, 0.0, 0.70], [0.1, 0.1, 0.92], [0.35, 0.35, 1.0], [0.65, 0.65, 0.80], [0.88, 0.88, 0.36], [1.0, 1.0, 0.0]]
+bend = 112.0
+late = 1.15
+fold = 22.0
+cup = -22.0
+wave = [5.5, 0.30]
+twist = 30.0
+rib_color = [0.50, 0.56, 0.32]
+rib = [0.95, 0.35]
+grid = [30, 3]
+
+[forb.leaf.root]
+size = [0.10, 0.075]
+rolled = true
+bend = 25.0
+color = [0.20, 0.17, 0.07]
+
+[[forb.stem]]
+count = 1.0
+height = [1.0, 1.0]
+radius = [1.0, 0.28]
+bow = 3.0
+crooked = 0.004
+joint = 0.12
+always = true
+leaves = [
+    { leaf = "strap", count = 13.0, order = "ranks", span = [0.07, 0.76], rise = [48.0, 66.0], scale = [0.62, 1.08, 0.58], sheath = 0.85 },
+    { leaf = "root", count = 9.0, order = "ring", span = [0.022, 0.022], rise = [-38.0, -38.0], scale = [1.0, 1.0, 1.0] },
+]
+[[forb.stem.head]]                   # side spikes of the tassel
+kind = "panicle"
+count = 11.0
+length = 0.10
+below = 0.20
+stalk = [0.21, 0.17]
+stalk_radius = 0.0011
+stalk_color = [0.36, 0.36, 0.13]
+angle = [48.0, 28.0]
+droop = 28.0
+grains = 210.0
+open = "tassel"
+fruit = "dry"
+[[forb.stem.head]]                   # its middle spike
+kind = "raceme"
+count = 90.0
+length = 0.24
+stalk = [0.0, 0.0]
+angle = [30.0, 18.0]
+open = "tassel"
+fruit = "dry"
+[[forb.stem.head]]
+kind = "raceme"
+count = 2.0
+length = 0.20
+below = 1.02
+order = "ranks"
+stalk = [0.030, 0.030]
+stalk_radius = 0.009
+stalk_color = [0.18, 0.28, 0.08]
+angle = [26.0, 22.0]
+open = "ear"
+fruit = "ripe_ear"
+stray = 3.0
+scale = [0.88, 1.0]
+
+[forb.bloom.tassel]
+solid = [{ profile = [[0.0006, -0.0005], [0.0019, 0.003], [0.0016, 0.007], [0.0004, 0.010]], sides = 5, color = [0.40, 0.40, 0.14], top_color = [0.52, 0.44, 0.19] }]
+[forb.bloom.dry]
+solid = [{ profile = [[0.0006, -0.0005], [0.0018, 0.003], [0.0015, 0.007], [0.0004, 0.010]], sides = 5, color = [0.44, 0.31, 0.14] }]
+
+[[forb.bloom.ear.solid]]
+profile = [[0.009, -0.004], [0.020, 0.018], [0.0265, 0.060], [0.0265, 0.105], [0.0200, 0.160], [0.0105, 0.195], [0.0045, 0.212]]
+sides = 22
+ribs = [11.0, 0.035]
+color = [0.20, 0.31, 0.085]
+top_color = [0.30, 0.40, 0.14]
+[[forb.bloom.ear.petals]]
+count = 5.0
+spiral = true
+leafy = true
+size = [0.200, 0.055]
+shape = [[0.0, 0.55], [0.3, 1.0], [0.7, 0.62], [1.0, 0.0]]
+radius = [0.0185, 0.016]
+height = [0.004, 0.012]
+rise = [82.0, 86.0]
+bend = [-6.0, -8.0]
+cup = 60.0
+color = [0.17, 0.28, 0.075]
+grid = [9, 5]
+[[forb.bloom.ear.florets]]
+count = 90.0
+core = [0.0045, 0.003]
+height = 0.208
+fan = 0.55
+to = 80.0
+droop = 1.1
+length = [0.075, 0.055]
+width = 0.0011
+shape = [0.8, 0.8, 0.5]
+color = [0.46, 0.34, 0.12]
+tip_color = [0.26, 0.11, 0.05]
+sides = 3
+
+[[forb.bloom.ripe_ear.solid]]
+profile = [[0.009, -0.004], [0.022, 0.018], [0.0290, 0.060], [0.0290, 0.105], [0.0210, 0.160], [0.0105, 0.195], [0.0045, 0.212]]
+sides = 22
+ribs = [11.0, 0.035]
+color = [0.46, 0.36, 0.17]
+top_color = [0.52, 0.42, 0.22]
+[[forb.bloom.ripe_ear.petals]]
+count = 5.0
+spiral = true
+leafy = true
+size = [0.200, 0.055]
+shape = [[0.0, 0.55], [0.3, 1.0], [0.7, 0.62], [1.0, 0.0]]
+radius = [0.020, 0.017]
+height = [0.004, 0.012]
+rise = [80.0, 84.0]
+bend = [-4.0, -8.0]
+cup = 60.0
+color = [0.48, 0.38, 0.19]
+grid = [9, 5]
+[[forb.bloom.ripe_ear.florets]]
+count = 70.0
+core = [0.0045, 0.003]
+height = 0.208
+fan = 0.6
+to = 80.0
+droop = 1.3
+length = [0.055, 0.040]
+width = 0.0011
+color = [0.10, 0.045, 0.02]
+sides = 3
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [1.85, 2.8]
+leaf_length = [0.65, 0.95]
+leaf_width = [0.07, 0.108]
+leaf_count = [10, 16.4]
+trunk_radius = [0.011, 0.016]

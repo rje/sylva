@@ -1,0 +1,166 @@
+# Sylva Species Recipe — Common Poppy (Papaver rhoeas) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "common_poppy"
+display_name = "Common Poppy (Papaver rhoeas)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7220
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.5
+
+[growth]
+height = 0.48                      # top of the tallest stem (m)
+crown_radius = 0.2
+crown_base = 0.0
+trunk_radius = 0.0015                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.07
+rate = 1.5
+gust = 0.5
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.15, 0.18, 0.075]
+crevice_color = [0.0825, 0.099, 0.0413]
+upper_color = [0.15, 0.18, 0.075]
+roughness = 0.66
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.08
+leaf_width = 0.04
+twig_length = 0.3
+summer_color = [0.095, 0.155, 0.06]
+spring_color = [0.105, 0.175, 0.06]
+autumn_color = [0.24, 0.19, 0.085]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.66
+
+# Wiry bristly stems, each with one crinkled scarlet flower; nodding buds and capsules stand among them.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "leafy"]
+dry_color = [0.36, 0.27, 0.13]
+ripe_dry = 0.8
+foot = 0.035
+
+[forb.leaf.cut]
+outline = [[0.0, 0.0, 0.14], [0.2, 0.2, 0.42], [0.42, 0.42, 0.85], [0.6, 0.6, 1.0], [0.8, 0.8, 0.62], [1.0, 1.0, 0.0]]
+teeth = { count = 5, depth = 0.82, lean = 0.75, double = true }
+stalk = 0.018
+stalk_radius = 0.0009
+bend = 40.0
+fold = 12.0
+wave = [4.0, 0.10]
+grid = [14, 2]
+
+[[forb.tuft]]
+leaf = "cut"
+count = 3.0
+leaves = 9.0
+rise = [14.0, 62.0]
+scale = [1.05, 0.8]
+radius = 0.005
+
+[[forb.stem]]
+count = 8.0
+height = [0.70, 1.0]
+radius = [1.0, 0.65]
+lean = [3.0, 17.0]
+bow = 10.0
+crooked = 0.035
+variants = 8
+leaves = [{ leaf = "cut", count = 7.0, span = [0.05, 0.50], rise = [30.0, 48.0], scale = [1.0, 0.85, 0.5] }]
+branches = { count = 1.6, span = [0.16, 0.42], angle = 38.0, lift = 32.0, length = [0.62, 0.42] }
+[[forb.stem.head]]
+kind = "single"
+open = "poppy"
+bud = "bud"
+fruit = "capsule"
+shown = [0.20, 0.72]
+droop = 165.0
+face = 0.15
+stray = 16.0
+
+[[forb.bloom.poppy.petals]]          # two outer petals
+at = [0.0, 180.0]
+size = [0.040, 0.062]
+shape = [[0.0, 0.16], [0.18, 0.55], [0.45, 0.92], [0.7, 1.0], [0.9, 0.78], [1.0, 0.50]]
+radius = [0.0012, 0.0012]
+height = [-0.0004, -0.0004]
+rise = [34.0, 34.0]
+bend = [26.0, 26.0]
+cup = 24.0
+ruffle = 0.10
+color = [0.74, 0.022, 0.012]
+foot_color = [0.045, 0.004, 0.008]
+foot = 0.20
+grid = [12, 15]
+[[forb.bloom.poppy.petals]]          # two inner ones
+at = [90.0, 270.0]
+size = [0.036, 0.054]
+shape = [[0.0, 0.16], [0.18, 0.55], [0.45, 0.92], [0.7, 1.0], [0.9, 0.78], [1.0, 0.50]]
+radius = [0.0012, 0.0012]
+height = [0.0006, 0.0006]
+rise = [46.0, 46.0]
+bend = [26.0, 26.0]
+cup = 30.0
+ruffle = 0.12
+color = [0.70, 0.018, 0.010]
+foot_color = [0.045, 0.004, 0.008]
+foot = 0.22
+grid = [12, 15]
+[[forb.bloom.poppy.solid]]
+profile = [[0.0014, -0.001], [0.0032, 0.002], [0.0042, 0.0065], [0.0046, 0.0085], [0.0020, 0.0095]]
+sides = 14
+ribs = [7.0, 0.05]
+color = [0.20, 0.27, 0.12]
+top_color = [0.15, 0.08, 0.06]
+[[forb.bloom.poppy.florets]]
+count = 80.0
+core = [0.0026, 0.0008]
+height = 0.0006
+from = 50.0
+fan = 0.55
+length = [0.0090, 0.0110]
+width = 0.0013
+shape = [0.3, 0.3, 1.1]
+color = [0.045, 0.012, 0.02]
+tip_color = [0.035, 0.03, 0.05]
+sides = 3
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0014, -0.001], [0.0046, 0.003], [0.0058, 0.009], [0.0046, 0.0155], [0.0010, 0.0195]]
+sides = 12
+color = [0.14, 0.20, 0.075]
+top_color = [0.17, 0.21, 0.09]
+[[forb.bloom.bud.florets]]           # its hairs
+count = 70.0
+core = [0.0054, 0.0092]
+height = 0.0090
+to = 170.0
+fan = 1.0
+length = [0.0032, 0.0032]
+width = 0.00030
+shape = [1.0, 0.8, 0.4]
+color = [0.42, 0.42, 0.30]
+sides = 3
+[[forb.bloom.capsule.solid]]
+profile = [[0.0014, -0.001], [0.0030, 0.002], [0.0050, 0.0065], [0.0058, 0.0110], [0.0050, 0.0128], [0.0064, 0.0136], [0.0058, 0.0148], [0.0016, 0.0154]]
+sides = 18
+ribs = [9.0, 0.03]
+color = [0.24, 0.29, 0.14]
+top_color = [0.27, 0.19, 0.09]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.34, 0.59]
+leaf_length = [0.06, 0.088]
+leaf_width = [0.028, 0.055]
+stem_count = [5, 12]

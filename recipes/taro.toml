@@ -1,0 +1,82 @@
+# Sylva Species Recipe — Taro (Colocasia esculenta) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "taro"
+display_name = "Taro (Colocasia esculenta)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7228
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.35                      # top of the tallest stem (m)
+crown_radius = 0.75
+crown_base = 0.0
+trunk_radius = 0.012                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.12
+rate = 0.8
+gust = 0.35
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.24, 0.1]
+crevice_color = [0.11, 0.132, 0.055]
+upper_color = [0.2, 0.24, 0.1]
+roughness = 0.55
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.5
+leaf_width = 0.46
+twig_length = 0.3
+summer_color = [0.07, 0.15, 0.05]
+spring_color = [0.08, 0.175, 0.05]
+autumn_color = [0.1, 0.155, 0.045]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.6
+
+# A loose vase of long stalks from the ground, each with one great heart-shaped shield that hangs tip down.
+[forb]
+seasons = ["leafy", "leafy", "leafy", "dead"]
+dry_color = [0.32, 0.23, 0.10]
+foot = 0.02
+veins = [4.5, 0.9, 1.0]
+
+# The stalk joins the blade inside its edge, so the outline starts behind it.
+[forb.leaf.shield]
+outline = [[-0.10, -0.115, 0.05], [-0.09, -0.30, 0.22], [-0.05, -0.37, 0.52], [0.02, -0.24, 0.84], [0.16, 0.02, 1.0], [0.36, 0.26, 0.93], [0.60, 0.54, 0.64], [0.82, 0.80, 0.30], [1.0, 1.0, 0.0]]
+stalk = 0.88
+stalk_radius = 0.0095
+stalk_color = [0.18, 0.21, 0.10]
+stalk_bend = 26.0
+hinge = 92.0
+bend = 16.0
+fold = 10.0
+cup = -20.0
+wave = [2.5, 0.09]
+pucker = [5.0, 1.0, 0.05]
+twist = 14.0
+rib_color = [0.30, 0.38, 0.17]
+rib = [0.95, 0.45]
+grid = [28, 7]
+
+[[forb.tuft]]
+leaf = "shield"
+leaves = 8.0
+rise = [66.0, 88.0]
+scale = [0.90, 1.05]
+radius = 0.030
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+leaf_length = [0.46, 0.6]
+leaf_width = [0.43, 0.56]
+petiole_length = [0.74, 0.95]
+leaves_per_shoot = [6, 10]
