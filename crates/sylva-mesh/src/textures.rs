@@ -18,7 +18,7 @@ use rayon::prelude::*;
 use std::collections::HashMap;
 use std::hash::{Hash, Hasher};
 use std::sync::{Mutex, OnceLock};
-use sylva_core::{BarkStyle, GrowthSolver, ImageBuf, Season, SpeciesRecipe, TextureSet};
+use sylva_core::{BarkStyle, GrowthSolver, ImageBuf, Season, SpeciesRecipe, TextureSet, VeinStyle};
 
 #[inline]
 fn smoothstep(e0: f32, e1: f32, x: f32) -> f32 {
@@ -75,6 +75,7 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
         c.to_bits().hash(&mut h);
     }
     recipe.vine.pale_veins.to_bits().hash(&mut h);
+    recipe.assembly.as_ref().map(|a| a.veins as u8).hash(&mut h);
     h.finish()
 }
 
@@ -934,8 +935,9 @@ fn bake_leaf_set(
             | sylva_core::LeafShape::SpruceNeedleSpray
             | sylva_core::LeafShape::CypressScale
     );
-    let is_fleshy = matches!(recipe.solver, GrowthSolver::Succulent | GrowthSolver::Fungi);
-    let is_monocot = matches!(recipe.solver, GrowthSolver::Grass | GrowthSolver::Palm);
+    let style = recipe.assembly.as_ref().map(|a| a.veins);
+    let is_fleshy = style.map_or(matches!(recipe.solver, GrowthSolver::Succulent | GrowthSolver::Fungi), |s| s == VeinStyle::Plain);
+    let is_monocot = style.map_or(matches!(recipe.solver, GrowthSolver::Grass | GrowthSolver::Palm), |s| s == VeinStyle::Along);
     let ivy = recipe.foliage.leaf_shape == sylva_core::LeafShape::IvyLobed;
 
     let eval_leaf = |y: usize, v_row: &mut [f32], c_row: &mut [f32], a_row: &mut [f32]| {
@@ -952,6 +954,17 @@ fn bake_leaf_set(
                 v_row[x] = 0.0;
                 c_row[x] = (0.50 + farina).clamp(0.0, 1.0);
                 a_row[x] = 0.5 + farina;
+                continue;
+            }
+            if style == Some(VeinStyle::Across) {
+                // Fine veins side by side, a few of them stronger, that leave a stout midrib.
+                let lines = grad_fbm2_tile(v, u, 90, 2, 2, seed + 31);
+                let strong = (1.0 - (2.0 * (v * 34.0).fract() - 1.0).abs()).powi(4);
+                let blotch = grad_fbm2_tile(u, v, 5, 7, 3, seed + 79);
+                let keel = (-(cx.abs() - 0.02).max(0.0) * 40.0).exp();
+                v_row[x] = (lines * 0.22 + strong * 0.20 + keel * 0.7).clamp(0.0, 1.0);
+                c_row[x] = (0.25 + lines * 0.16 + strong * 0.14 + keel * 0.2).clamp(0.0, 1.0);
+                a_row[x] = 0.3 + 0.4 * blotch;
                 continue;
             }
             if is_monocot {
@@ -1138,7 +1151,7 @@ fn bake_leaf_set(
             // Rich botanical albedo: chlorophyll mottling (std >= 12), darker margin tint, micro-blemishes, crisp Runions veins
             let edge_d = ((uf - 0.5).abs() * 2.0).max(vf * 0.96);
             // The leaves of a rosette bring the colour of their margins with them.
-            let edge_smooth = if recipe.rosette.is_some() { 0.0 } else { smoothstep(0.58, 0.94, edge_d) };
+            let edge_smooth = if recipe.rosette.is_some() || style.is_some_and(|s| s != VeinStyle::Net) { 0.0 } else { smoothstep(0.58, 0.94, edge_d) };
             let speck = if am < 0.20 { (0.20 - am) * 1.6 * (0.40 + 0.60 * edge_smooth) } else { 0.0 };
             let mottle = (am - 0.5) * 0.55;
             let margin_dark = 1.0 - edge_smooth * 0.22;
@@ -1166,6 +1179,7 @@ fn bake_leaf_set(
             let edge_thin = smoothstep(0.45, 0.96, edge_d) * 0.12;
             let trans = (0.82 + (am - 0.5) * 0.12 - vh * 0.14 - base_thick + edge_thin).clamp(0.56, 0.94);
             // Thick leaves pass light only at their thin margins.
+            let trans = if style == Some(VeinStyle::Plain) { 0.10 } else { trans };
             let trans = if recipe.rosette.is_some() { 0.08 + 0.40 * smoothstep(0.80, 1.0, (uf - 0.5).abs() * 2.0) } else { trans };
             let tu8 = to_u8(trans);
             s_row[px] = tu8;

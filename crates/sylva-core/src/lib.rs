@@ -1,6 +1,7 @@
 pub mod collision;
 pub mod cost;
 pub mod delivery;
+pub mod form_assembly;
 pub mod form_palm;
 pub mod form_rosette;
 pub mod form_leaf;
@@ -24,6 +25,7 @@ pub mod wind;
 
 pub use cost::*;
 pub use delivery::*;
+pub use form_assembly::*;
 pub use form_palm::*;
 pub use form_rosette::*;
 pub use form_leaf::*;

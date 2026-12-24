@@ -1,6 +1,7 @@
 pub mod bark_mesh;
 pub mod boughs;
 pub mod cards;
+mod assembly;
 mod carry;
 pub mod collar_sdf;
 mod cactus;

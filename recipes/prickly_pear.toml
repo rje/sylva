@@ -1,0 +1,189 @@
+# Sylva Species Recipe — Prickly Pear (Opuntia ficus-indica)
+# Sizes come from the sources in quality/species/prickly_pear.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "prickly_pear"
+display_name = "Prickly Pear (Opuntia ficus-indica)"
+family = "succulent"
+solver = "succulent"
+default_seed = 8501
+accent_roughness = 0.6
+
+[growth]
+height = 4.2
+crown_radius = 1.9
+crown_base = 0.0
+trunk_radius = 0.16
+exposed_roots = 0
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[bark]
+style = "succulent_skin"
+base_color = [0.25, 0.18, 0.11]
+crevice_color = [0.12, 0.08, 0.05]
+upper_color = [0.25, 0.18, 0.11]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.4
+leaf_width = 0.21
+twig_length = 0.8
+summer_color = [0.165, 0.235, 0.105]
+spring_color = [0.175, 0.265, 0.1]
+autumn_color = [0.165, 0.235, 0.105]
+sss_color = [0.294, 0.406, 0.198]
+roughness = 0.55
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.75, 4.9]
+pad_length = [0.34, 0.45]
+pad_width = [0.18, 0.235]
+
+[assembly]
+veins = "plain"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[2, 3]], reach = [0.0, 0.35], lean = [4, 28] }]
+
+# Old pads grown together into a corky stem.
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 0.7
+width = 0.26
+outline = [[0.0, 1.15], [0.2, 1.0], [0.8, 0.85], [0.93, 0.7], [1.0, 0.35]]
+lumps = [0.10, 4]
+joints = { every = [0.25, 0.4], depth = 0.16, wide = 0.35 }
+wiggle = 14
+sides = 28
+rings = 26
+color = [0.27, 0.19, 0.115]
+tip_color = [0.17, 0.20, 0.09]
+tip_from = 0.6
+valley_color = [0.15, 0.10, 0.06]
+mottle = 0.5
+grows = [
+  { part = "pad", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [18, 45], roll = [20, 90], sink = 0.3, jitter = 0.8, clear = 0.55, inherit = false },
+  { part = "pad", arrange = "along", count = [[2, 3]], from = 0.55, to = 0.92, lean = [35, 60], roll = [20, 90], jitter = 1.0, clear = 0.55, inherit = false },
+]
+
+[[assembly.part]]
+name = "pad"
+shape = "turned"
+variants = 8
+length = 0.40
+width = 0.21
+uneven = 0.8
+flat = 0.135
+foot_flat = 0.62
+profile = [[0.0, 0.0], [0.24, 0.0], [0.27, 0.05], [0.42, 0.17], [0.74, 0.38], [0.96, 0.58], [1.0, 0.70], [0.90, 0.85], [0.62, 0.96], [0.3, 0.995], [0.0, 1.0]]
+curl = [-14, 14]
+sides = 30
+rings = 30
+lumps = [0.006, 9]
+color = [0.165, 0.235, 0.105]
+foot_color = [0.20, 0.19, 0.10]
+foot_to = 0.10
+mottle = 0.22
+grows = [
+  { part = "areole", arrange = "faces", spacing = 0.032, from = 0.10, to = 0.97, sink = 0.0, bake = true },
+  { part = "areole", arrange = "rim", count = [[22, 22]], from = 0.15, sink = 0.0, bake = true },
+  { part = "pad", arrange = "rim", count = [[2, 3], [2, 3], [2, 3], [1, 2], [1, 2], [0, 2]], from = 0.72, lean = [0, 0], roll = [15, 90], shrink = 0.98, jitter = 1.0, sink = 0.14, upright = 0.12, clear = 0.72, generations = [0, 5] },
+  { part = "fruit", arrange = "rim", count = [[4, 8]], from = 0.80, sink = 0.06, jitter = 0.6, generations = [2, 99], ends = true, chance = 0.45, seasons = ["summer", "autumn"] },
+  { part = "flower", arrange = "rim", count = [[3, 7]], from = 0.80, sink = 0.06, jitter = 0.6, generations = [2, 99], ends = true, chance = 0.45, seasons = ["spring"] },
+]
+
+# A brown woolly dot, with a spine on some.
+[[assembly.part]]
+name = "areole"
+shape = "turned"
+material = "flesh"
+length = 0.0022
+width = 0.0055
+profile = [[0.0, -0.3], [1.0, -0.3], [0.8, 0.6], [0.0, 1.0]]
+sides = 5
+rings = 6
+color = [0.20, 0.13, 0.065]
+grows = [{ part = "spine", arrange = "tip", count = [[0, 1]], lean = [15, 60], jitter = 1.0, bake = true }]
+
+[[assembly.part]]
+name = "spine"
+shape = "stem"
+material = "flesh"
+length = 0.014
+width = 0.0009
+uneven = 1.0
+outline = [[0.0, 1.0], [1.0, 0.1]]
+sides = 3
+rings = 2
+color = [0.62, 0.57, 0.44]
+
+[[assembly.part]]
+name = "fruit"
+shape = "turned"
+material = "flesh"
+variants = 4
+length = 0.07
+width = 0.05
+uneven = 0.6
+profile = [[0.0, 0.0], [0.45, 0.0], [0.85, 0.25], [1.0, 0.6], [0.88, 0.93], [0.72, 1.0], [0.5, 0.93], [0.0, 0.90]]
+sides = 16
+rings = 14
+lumps = [0.02, 7]
+color = [0.42, 0.13, 0.05]
+foot_color = [0.30, 0.26, 0.06]
+foot_to = 0.7
+mottle = 0.3
+grows = [{ part = "areole", arrange = "surface", count = [[22, 26]], from = 0.12, to = 0.6, sink = 0.0, size = [0.7, 0.7], bake = true }]
+
+[[assembly.part]]
+name = "flower"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.05
+width = 0.034
+profile = [[0.0, 0.0], [0.45, 0.0], [0.85, 0.3], [1.0, 0.8], [0.9, 1.0], [0.0, 1.0]]
+sides = 14
+rings = 10
+color = [0.17, 0.25, 0.09]
+grows = [
+  { part = "petal", arrange = "whorl", count = [[8, 8]], rows = 3, from = 0.98, to = 0.99, lean = [22, 62], size = [0.8, 1.0], sink = 0.35, bake = true },
+  { part = "stamen", arrange = "tip", count = [[26, 26]], turn = 140.1, lean = [0, 45], jitter = 0.8, sink = 0.2, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.045
+width = 0.026
+outline = [[0.0, 0.4], [0.5, 0.95], [0.75, 1.0], [0.95, 0.6], [1.0, 0.25]]
+thickness = [[0.0, 0.0]]
+hollow = [50, 40]
+curl = [30, 15]
+rings = 6
+sides = 4
+color = [0.85, 0.52, 0.04]
+foot_color = [0.62, 0.42, 0.05]
+
+[[assembly.part]]
+name = "stamen"
+shape = "stem"
+material = "flesh"
+length = 0.022
+width = 0.0016
+outline = [[0.0, 0.5], [0.8, 0.5], [0.9, 1.4], [1.0, 1.0]]
+sides = 4
+rings = 5
+color = [0.72, 0.55, 0.12]

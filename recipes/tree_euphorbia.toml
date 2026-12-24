@@ -1,0 +1,144 @@
+# Sylva Species Recipe — Giant Tree Euphorbia (Euphorbia ingens)
+# Sizes come from the sources in quality/species/tree_euphorbia.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "tree_euphorbia"
+display_name = "Giant Tree Euphorbia (Euphorbia ingens)"
+family = "succulent"
+solver = "succulent"
+default_seed = 8510
+accent_roughness = 0.6
+
+[growth]
+height = 6.4
+crown_radius = 2.9
+crown_base = 0.0
+trunk_radius = 0.24
+exposed_roots = 0
+
+[wind]
+sway = 0.02
+rate = 0.4
+gust = 0.2
+
+[bark]
+style = "weathered_grey"
+base_color = [0.18, 0.17, 0.14]
+crevice_color = [0.07, 0.06, 0.05]
+upper_color = [0.18, 0.17, 0.14]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.12
+leaf_width = 0.07
+twig_length = 0.24
+summer_color = [0.08, 0.13, 0.052]
+spring_color = [0.08, 0.13, 0.052]
+autumn_color = [0.08, 0.13, 0.052]
+sss_color = [0.158, 0.238, 0.1132]
+roughness = 0.55
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [5.0, 8.6]
+crown_radius = [2.3, 3.5]
+
+[assembly]
+veins = "plain"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], lean = [0, 4] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 1.5
+width = 0.46
+outline = [[0.0, 1.35], [0.12, 1.05], [0.6, 0.92], [1.0, 0.80]]
+furrows = [0.018, 0]
+lumps = [0.05, 4]
+wiggle = 6
+sides = 48
+rings = 44
+color = [0.19, 0.175, 0.15]
+valley_color = [0.08, 0.07, 0.06]
+mottle = 0.4
+grows = [
+  { part = "limb", arrange = "tip", count = [[4, 5]], turn = 137.5, lean = [18, 34], sink = 0.6, jitter = 0.7, clear = 0.2 },
+  { part = "limb", count = [[5, 7]], from = 0.62, to = 0.96, lean = [38, 52], size = [0.95, 0.9], sink = 0.6, jitter = 0.7, clear = 0.2 },
+]
+
+# Grey, still ribbed.
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 1.15
+width = 0.17
+uneven = 1.0
+outline = [[0.0, 1.0], [1.0, 0.72]]
+ribs = { count = [4, 5], depth = 0.22, sharp = 0.9 }
+joints = { every = [0.16, 0.3], depth = 0.16, wide = 0.5 }
+seek = 0.35
+wiggle = 4
+sides = 20
+rings = 24
+color = [0.17, 0.165, 0.13]
+tip_color = [0.10, 0.14, 0.065]
+tip_from = 0.45
+valley_color = [0.09, 0.085, 0.065]
+mottle = 0.4
+grows = [
+  { part = "limb", arrange = "tip", count = [[2, 3], [2, 3]], turn = 137.5, lean = [14, 30], shrink = 0.80, sink = 0.5, jitter = 0.8, clear = 0.22, generations = [0, 1] },
+  { part = "limb", count = [[1, 2], [0, 1]], from = 0.5, to = 0.85, lean = [30, 45], shrink = 0.75, sink = 0.5, jitter = 1.0, clear = 0.22, generations = [0, 1] },
+  { part = "column", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [10, 26], sink = 0.6, jitter = 0.8, inherit = false },
+  { part = "column", count = [[2, 4]], from = 0.35, to = 0.95, lean = [28, 46], sink = 0.6, jitter = 1.0, inherit = false },
+]
+
+# Green, four-winged, pinched into segments; all end on one dome.
+[[assembly.part]]
+name = "column"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 1.2
+width = 0.072
+uneven = 1.0
+level = [1.0, 0.72]
+outline = [[0.0, 0.75], [0.1, 1.0], [0.96, 1.0], [0.99, 0.7], [1.0, 0.3]]
+ribs = { count = [4, 5], depth = 0.62, sharp = 1.25 }
+joints = { every = [0.09, 0.15], depth = 0.42, wide = 0.62 }
+seek = 0.8
+wiggle = 2
+sides = 16
+rings = 20
+color = [0.075, 0.125, 0.050]
+foot_color = [0.13, 0.14, 0.085]
+foot_to = 0.12
+valley_color = [0.105, 0.155, 0.07]
+mottle = 0.3
+grows = [{ part = "twin", count = [[1, 3]], from = 0.25, to = 0.75, lean = [35, 50], sink = 0.4, jitter = 1.0, inherit = false }]
+
+[[assembly.part]]
+name = "twin"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.7
+width = 0.068
+uneven = 1.0
+level = [0.99, 0.70]
+outline = [[0.0, 0.5], [0.1, 1.0], [0.96, 1.0], [0.99, 0.7], [1.0, 0.3]]
+ribs = { count = [4, 5], depth = 0.62, sharp = 1.25 }
+joints = { every = [0.09, 0.15], depth = 0.42, wide = 0.62 }
+seek = 1.3
+sides = 16
+rings = 20
+color = [0.08, 0.135, 0.052]
+valley_color = [0.105, 0.155, 0.07]
+mottle = 0.3
