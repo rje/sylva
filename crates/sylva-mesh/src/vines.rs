@@ -734,17 +734,22 @@ fn along_radii(radii: &[f32], t: f32) -> f32 {
 /// Hangs leafy shoots, flower chains and pods on the branches of a twiner.
 fn dress(l: &Look, plant: &mut Plant, limbs: &[Limb], trunk: &[Vec3], rng: &mut LineageRng) {
     let kinds = |most: u32| if l.draft { 1 } else { most };
-    let shoots: Vec<ProtoId> = (0..kinds(8)).map(|k| {
+    // A recipe with a `[shrub]` table describes the shoots there, with their leaves, flowers and fruit.
+    let shoots: Vec<ProtoId> = if let Some(form) = &l.recipe.shrub {
+        crate::shrub::side_shoots(plant, l.recipe, form, l.season, l.draft, kinds(8))
+    } else {
+        (0..kinds(8)).map(|k| {
         let mut r = plant.lineage.child(k, 0x5007).rng(1);
         let (long, rise) = (r.range(0.25, 0.42), [0.9, 0.6, 0.4, 0.2][k as usize % 4]);
         let leaves = if l.draft { 3 } else { 6 };
         shoot(l, long, rise, leaves, 0.12, &mut r).into_part(plant, "LeafyShoot")
-    }).collect();
-    let leaders: Vec<ProtoId> = (0..kinds(3)).map(|k| {
+    }).collect()
+    };
+    let leaders: Vec<ProtoId> = if l.recipe.shrub.is_some() { Vec::new() } else { (0..kinds(3)).map(|k| {
         let mut r = plant.lineage.child(k, 0x1EAD).rng(1);
         let (long, rise) = (r.range(0.6, 0.95), r.range(0.8, 1.2));
         shoot(l, long, rise, 5, 0.5, &mut r).into_part(plant, "Leader")
-    }).collect();
+    }).collect() };
     // Young plants do not flower.
     let grown = ((l.age - 0.35) / 0.4).clamp(0.0, 1.0);
     let bloom = grown * match l.season {

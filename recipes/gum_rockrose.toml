@@ -1,0 +1,117 @@
+# Sylva Species Recipe — Gum Rockrose (Cistus ladanifer) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "gum_rockrose"
+display_name = "Gum Rockrose (Cistus ladanifer)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "gum_rockrose"
+default_seed = 4223
+accent_roughness = 0.6          # flowers and fruit
+
+[growth]
+height = 1.7                      # target height (m)
+crown_radius = 0.6                # half the width (m)
+crown_base = 0.25                 # share of the height where foliage begins
+trunk_radius = 0.015               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.5                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "weathered_grey"
+base_color = [0.13, 0.09, 0.07]   # old wood
+crevice_color = [0.07, 0.05, 0.04]
+upper_color = [0.24, 0.13, 0.08]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "olive_narrow"
+deciduous = false
+leaf_length = 0.072
+leaf_width = 0.0125
+twig_length = 0.23                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.04, 0.085, 0.03]
+spring_color = [0.06, 0.12, 0.036]
+autumn_color = [0.05, 0.075, 0.028]
+sss_color = [0.14, 0.28, 0.06]    # light through a leaf
+roughness = 0.16
+twig_color = [0.26, 0.14, 0.07]   # young shoots
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.102, 0.192, 0.0468]
+flush = [0.6, 0.25, 0.0, 0.0]
+stems = 8.0
+base = 0.1
+fork = 0.35
+heaps = 16
+apart = 0.65
+uneven = 0.9
+tall = 1.6
+spacing = 0.135
+upright = 0.75
+inside = 0.08
+shoot_radius = 0.0024
+side_shoots = 3
+internode = 0.021
+leaves = "spray"
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.12], [0.15, 0.15, 0.62], [0.38, 0.38, 1.0], [0.65, 0.65, 0.82], [0.88, 0.88, 0.34], [1.0, 1.0, 0.0]] }
+under = [0.3, 0.32, 0.27]
+petiole = 0.0
+fold = [-0.25, 0.2]
+sag = [0.0, 0.3]
+veins = [3.0, 2.2, 0.5]
+
+[shrub.spray]
+per_node = 2
+open = [25.0, 60.0]
+bare = 0.12
+side_angle = 30.0
+side_length = 0.65
+hang = 0.1
+
+[[shrub.bears]]                   # large white flowers with a crimson blotch on each petal
+place = "tips"
+seasons = ["spring"]
+share = 0.6
+heads = 2
+foot_stalk = 0.015
+width = 0.086
+petals = 5
+petal_width = 1.12
+open = 74.0
+stamens = 70
+stamen = 0.0095
+sepals = 3
+sepal = 0.016
+color = [0.82, 0.81, 0.78]
+inner_color = [0.22, 0.008, 0.025]
+center_color = [0.72, 0.48, 0.05]
+
+[[shrub.bears]]                   # round brown capsules
+kind = "berry"
+place = "tips"
+seasons = ["summer", "autumn", "winter"]
+share = 0.6
+heads = 3
+foot_stalk = 0.012
+length = 0.0125
+width = 0.013
+color = [0.21, 0.12, 0.065]
+stalk_color = [0.22, 0.13, 0.07]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.2, 2.35]
+crown_radius = [0.52, 0.73]
+leaf_length = [0.055, 0.092]
+leaf_width = [0.0095, 0.0165]
