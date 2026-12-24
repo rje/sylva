@@ -255,6 +255,9 @@ fn blend(a: f32, b: f32, w: f32) -> f32 {
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
         let mut r: Self = toml::from_str(text)?;
+        if let Some(wrong) = r.forb.as_ref().and_then(crate::ForbForm::unknown_name) {
+            return Err(serde::de::Error::custom(wrong));
+        }
         r.authored_seed.get_or_insert(r.default_seed);
         Ok(r)
     }
@@ -912,5 +915,16 @@ mod tests {
         }
         assert!(with("tpo = 1.0").is_err());
         assert!(with("top = { fixed = 3.8, min = 1.0 }").is_err());
+    }
+
+    #[test]
+    fn names_of_leaves_and_flowers_must_exist() {
+        let with = |lines: &str| SpeciesRecipe::from_toml(&format!("{TOML}\n[forb]\n{lines}"));
+        assert!(with("leaf.blade = {}\ntuft = [{ leaf = \"blade\" }]").is_ok());
+        assert!(with("stem = [{ leaves = [{ leaf = \"none\" }] }]").is_ok());
+        let e = with("leaf.blade = {}\ntuft = [{ leaf = \"balde\" }]").unwrap_err().to_string();
+        assert!(e.contains("'balde'") && e.contains("blade"), "{e}");
+        let e = with("bloom.star = {}\nstem = [{ head = [{ open = \"star\", bud = \"knob\" }] }]").unwrap_err().to_string();
+        assert!(e.contains("'knob'") && e.contains("star"), "{e}");
     }
 }

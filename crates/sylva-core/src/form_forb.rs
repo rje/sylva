@@ -610,3 +610,19 @@ impl Default for ForbForm {
         }
     }
 }
+
+impl ForbForm {
+    /// What is wrong with the first leaf or flower that a tuft or a stem asks for and the recipe does not describe.
+    pub fn unknown_name(&self) -> Option<String> {
+        let leaves = self.stem.iter().flat_map(|s| &s.leaves).map(|l| &l.leaf).filter(|n| *n != "none");
+        let heads = self.stem.iter().flat_map(|s| &s.head).flat_map(|h| [Some(&h.open), h.bud.as_ref(), h.fruit.as_ref()]);
+        let blooms = heads.flatten().filter(|n| !n.is_empty() && *n != "none");
+        let list = |names: Vec<&String>| names.iter().map(|n| n.as_str()).collect::<Vec<_>>().join(", ");
+        let say = |kind: &str, name: &str, names: String| {
+            format!("no [forb.{kind}.*] is called '{name}'; there {}", if names.is_empty() { "are none".into() } else { format!("are {names}") })
+        };
+        let leaf = self.tuft.iter().map(|t| &t.leaf).chain(leaves).find(|n| !self.leaf.contains_key(*n));
+        leaf.map(|n| say("leaf", n, list(self.leaf.keys().collect())))
+            .or_else(|| blooms.into_iter().find(|n| !self.bloom.contains_key(*n)).map(|n| say("bloom", n, list(self.bloom.keys().collect()))))
+    }
+}
