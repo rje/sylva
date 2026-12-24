@@ -1,5 +1,6 @@
 //! Recipe table `[shrub]`: several stems from the ground, forking toward leafy shoots that cover the crown's surface.
 
+use crate::LeafForm;
 use serde::{Deserialize, Serialize};
 
 /// How leaves sit on a shoot.
@@ -101,16 +102,12 @@ pub struct ShrubParams {
     /// Distance between neighbouring leaf pairs or tufts, in metres.
     pub internode: f32,
     pub leaves: LeafOrder,
-    /// Margin of a leaf from base to tip, as [position on the midrib, position of the margin point, half width], all 0 to 1.
-    /// The last point is the tip.
-    pub outline: Vec<[f32; 3]>,
-    /// How strongly the midrib and the side veins show, 0 to 1.
-    pub veins: [f32; 2],
+    pub leaf: LeafForm,
     /// Colour of the newest leaves.
     pub fresh_color: [f32; 3],
     /// How much new growth shows in spring, summer, autumn and winter, 0 to 1.
     pub flush: [f32; 4],
-    /// How far leaves hang in winter, in radians.
+    /// How far the leaves of a rosette hang in winter, in radians.
     pub winter_droop: f32,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flowers: Option<ShrubFlowers>,
@@ -135,9 +132,7 @@ impl Default for ShrubParams {
             side_shoots: 5,
             internode: 0.012,
             leaves: LeafOrder::Opposite,
-            #[rustfmt::skip]
-            outline: vec![[0.05, 0.03, 0.18], [0.15, 0.13, 0.50], [0.30, 0.28, 0.85], [0.48, 0.47, 1.0], [0.66, 0.67, 0.88], [0.82, 0.84, 0.55], [0.94, 0.95, 0.20], [1.0, 1.0, 0.0]],
-            veins: [1.0, 1.0],
+            leaf: LeafForm::default(),
             fresh_color: [0.24, 0.32, 0.08],
             flush: [0.8, 0.3, 0.0, 0.0],
             winter_droop: 0.0,
