@@ -39,6 +39,7 @@ IMPOSTOR_MAPS = {"Colour": ("colour", "cutout"), "Normals": ("normal", "picture"
 HELD, SIZE, SHADE, PART_DATA = 0, 4, 5, 8
 ALONE = (-1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0)  # What is not a placed part: its vertices know their limb themselves.
 IMPOSTOR_CODE = {"file": "sylva_impostor.hlsl", "start": "SylvaImpostor s;\n"}
+ENDLESS = 100_000_000  # Centimetres: a thousand kilometres.
 TRUNK, IMPOSTOR = "Trunk", "Impostor"  # The components that are not placed parts.
 WARM = unreal.LinearColor(0.95, 1.0, 0.45, 1)  # Light through a blade is yellower than its face.
 
@@ -314,11 +315,17 @@ def _table(name, dest, rows):
 
 def _farthest(manifest):
     """Centimetres that no vertex moves beyond, so that Nanite does not drop what the wind carries into view."""
-    rows = manifest["wind"]["rows"]
-    reach = 0.0
+    rows, sway = manifest["wind"]["rows"], []
+    # Each limb's tip turns by at most 0.3 radians, a trunk's by 0.12, on top of what carries it.
     for i in range(12, 12 + 16 * int(rows[3]), 16):
-        reach = max(reach, math.sqrt(sum((2 * rows[i + 4 + k] + 3 * rows[i + 8 + k] + 4 * rows[i + 12 + k]) ** 2 for k in range(3))))
-    return 100 * (0.12 * rows[0] + 2 * 0.3 * reach + rows[1] + 0.1)
+        reach = math.sqrt(sum((2 * rows[i + 4 + k] + 3 * rows[i + 8 + k] + 4 * rows[i + 12 + k]) ** 2 for k in range(3)))
+        sway.append((reach * (0.12 if rows[i + 11] == -1 else 0.3), round(rows[i + 11])))
+
+    def whole(k):
+        own, carrier = sway[k]
+        return own + (whole(carrier) if carrier >= 0 else 0.0)
+
+    return 100 * (max(map(whole, range(len(sway)))) + rows[1] + 0.1)
 
 
 def _texture_names(manifest):
@@ -678,13 +685,13 @@ def _dress(mesh, made, how, moves):
         editor.set_nanite_settings(mesh, settings, apply_changes=True)
 
 
-def _thin_parts():
+def _thin_parts(manifest):
     """How Nanite keeps needles and blades that are thinner than a pixel, which it drops by default.
 
-    Voxels keep a crown full at any distance, but need "Nanite Foliage" (r.Nanite.Foliage) in the project's settings.
-    Without it, triangles that remain are widened instead."""
+    Voxels keep a crown full at any distance, but need "Nanite Foliage" (r.Nanite.Foliage) in the project's settings, and Unreal 5.7 does not move
+    them: a crown of voxels stands still while its trunk sways. So plants that move keep triangles, and those that remain are widened instead."""
     foliage = unreal.SystemLibrary.get_console_variable_int_value("r.Nanite.Foliage") > 0
-    return unreal.NaniteShapePreservation.VOXELIZE if foliage else unreal.NaniteShapePreservation.PRESERVE_AREA
+    return unreal.NaniteShapePreservation.VOXELIZE if foliage and not _moves(manifest) else unreal.NaniteShapePreservation.PRESERVE_AREA
 
 
 def _collide(mesh, capsules):
@@ -742,7 +749,7 @@ def load(folder, thin_parts=None):
     made = materials(folder)
     path, placed = _prepared(folder, manifest)
     found = _meshes(path, dest)
-    how = thin_parts or _thin_parts()
+    how = thin_parts or _thin_parts(manifest)
     for mesh in set(found.values()):
         _dress(mesh, made, how, _moves(manifest))
     trunk = next((m for p, m in found.items() if p.endswith("/TrunkAndBoughs")), None)
@@ -785,7 +792,9 @@ def load(folder, thin_parts=None):
         comp.set_editor_property("relative_location", unreal.Vector(x, z, y) * 100)
         comp.set_editor_property("relative_scale3d", unreal.Vector(size, size, size))
         comp.set_material(0, made["Impostor"])
+        # Unreal heeds the nearest distance only where a farthest one is set as well; without it the impostor stands inside the plant.
         comp.set_editor_property("instance_min_draw_distance", int(switch))
+        comp.set_cull_distances(ENDLESS, ENDLESS)
     unreal.BlueprintEditorLibrary.compile_blueprint(bp)
     ASSETS.save_directory(dest, only_if_is_dirty=False)
     os.remove(path)
