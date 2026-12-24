@@ -38,10 +38,10 @@ deciduous = false
 leaf_length = 0.085
 leaf_width = 0.052
 twig_length = 0.17
-summer_color = [0.27, 0.145, 0.058]
-spring_color = [0.27, 0.145, 0.058]
-autumn_color = [0.27, 0.145, 0.058]
-sss_color = [0.462, 0.262, 0.1228]
+summer_color = [0.205, 0.108, 0.046]
+spring_color = [0.205, 0.108, 0.046]
+autumn_color = [0.205, 0.108, 0.046]
+sss_color = [0.358, 0.2028, 0.1036]
 roughness = 0.62
 
 # Each seed draws its own plant from these ranges.
@@ -71,8 +71,8 @@ grows = [
   { part = "leaf", arrange = "surface", spacing = 0.050, from = 0.36, to = 0.998, raise = [0.004, 0.010], lean = [85, 95], roll = [0, 12], jitter = 0.5, sink = 0.0, bare = 0.15, patch = 0.3 },
   { part = "leaf", arrange = "surface", spacing = 0.062, from = 0.42, to = 0.998, raise = [0.012, 0.026], lean = [82, 98], roll = [0, 24], jitter = 0.8, sink = 0.0, bare = 0.25, patch = 0.35 },
   { part = "needles", arrange = "surface", spacing = 0.085, from = 0.40, to = 0.998, raise = [0.018, 0.030], lean = [84, 96], jitter = 0.5, sink = 0.0 },
-  { part = "twig", arrange = "ground", count = [[26, 36]], reach = [0.05, 0.82], raise = [0.026, 0.036], lean = [88, 91], jitter = 0.5 },
-  { part = "stick", arrange = "ground", count = [[4, 6]], reach = [0.05, 0.6], raise = [0.034, 0.042], lean = [89, 91], jitter = 0.2 },
+  { part = "twig", arrange = "ground", count = [[26, 36]], reach = [0.05, 0.70], raise = [0.026, 0.036], lean = [88, 91], jitter = 0.5 },
+  { part = "stick", arrange = "ground", count = [[4, 6]], reach = [-0.55, 0.40], raise = [0.034, 0.042], lean = [89, 91], jitter = 0.2 },
   { part = "cone", arrange = "ground", count = [[7, 11]], reach = [0.1, 0.8], raise = [0.040, 0.045], lean = [80, 100], jitter = 0.8 },
   { part = "acorn", arrange = "ground", count = [[14, 22]], reach = [0.05, 0.85], raise = [0.034, 0.038], lean = [85, 95], jitter = 1.0 },
   { part = "flake", arrange = "ground", count = [[22, 30]], reach = [0.05, 0.85], raise = [0.030, 0.034], lean = [86, 94], jitter = 0.6 },
@@ -85,8 +85,8 @@ variants = 12
 length = 0.085
 width = 0.052
 uneven = 1.0
-color = [0.27, 0.145, 0.058]
-old_color = [0.13, 0.072, 0.036]
+color = [0.205, 0.108, 0.046]
+old_color = [0.10, 0.056, 0.030]
 
 # Two needles in one sheath.
 [[assembly.part]]

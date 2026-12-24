@@ -52,25 +52,11 @@ seedling = 0.2
 [[assembly.part]]
 name = "plant"
 grows = [
-  { part = "rhizome", arrange = "ground", count = [[3, 4]], reach = [0.0, 0.1], lean = [88, 91], jitter = 0.6 },
   { part = "leaf_stalk", arrange = "ground", count = [[9, 13]], reach = [0.10, 0.80], lean = [0, 9], jitter = 1.0 },
   { part = "low_stalk", arrange = "ground", count = [[3, 5]], reach = [0.45, 0.90], lean = [2, 14], jitter = 1.0 },
   { part = "flower_stalk", arrange = "ground", count = [[2, 3]], reach = [0.10, 0.62], lean = [0, 7], jitter = 1.0, seasons = ["summer"] },
   { part = "pod_stalk", arrange = "ground", count = [[1, 2]], reach = [0.2, 0.7], lean = [0, 8], jitter = 1.0, seasons = ["summer", "autumn"] },
 ]
-
-[[assembly.part]]
-name = "rhizome"
-shape = "stem"
-material = "bark"
-variants = 0
-length = 0.85
-width = 0.036
-joints = { every = [0.18, 0.28], depth = 0.35, wide = 0.12 }
-wiggle = 14
-sides = 12
-rings = 40
-color = [0.26, 0.21, 0.14]
 
 [[assembly.part]]
 name = "leaf_stalk"
@@ -137,7 +123,7 @@ mottle = 0.2
 name = "flower_stalk"
 shape = "stem"
 variants = 0
-level = [0.92, 0.90]
+level = [0.89, 0.87]
 uneven = 0.8
 length = 1.2
 width = 0.012
