@@ -21,7 +21,7 @@ rate = 0.85                       # swings per second
 gust = 0.28                       # strength of gusts [0..1]
 
 [lod]
-impostor = "never"         # auto | always | never
+impostor = "never"                # auto | always | never
 
 [bark]
 style = "weathered_grey"          # procedural bark micro-texture style

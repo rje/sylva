@@ -710,4 +710,20 @@ mod tests {
         assert_eq!(back.individual(8).growth.height, h);
         assert_eq!(back.individual(7).growth.height, 10.0);
     }
+
+    #[test]
+    fn export_fields_are_optional_but_not_free_text() {
+        let r = SpeciesRecipe::from_toml(TOML).unwrap();
+        assert!(!r.is_static && r.wind == WindParams { sway: 0.08, rate: 0.70, gust: 0.25 });
+        assert!(impostor_recommended(&r, 2.5) && !impostor_recommended(&r, 2.4));
+        let text = r.to_toml().unwrap();
+        assert!(!text.contains("static") && !text.contains("[wind]") && !text.contains("[lod]"), "{text}");
+        let with = |more: &str| SpeciesRecipe::from_toml(&format!("{TOML}\n{more}"));
+        assert!(impostor_recommended(&with("[lod]\nimpostor = \"always\"").unwrap(), 0.1));
+        assert!(!impostor_recommended(&with("[lod]\nimpostor = \"never\"").unwrap(), 30.0));
+        assert_eq!(with("[wind]\nsway = 0.5").unwrap().wind, WindParams { sway: 0.5, ..Default::default() });
+        for wrong in ["[lod]\nimpostor = \"sometimes\"", "[lod]\ncards = 1", "[wind]\nspeed = 1.0"] {
+            assert!(with(wrong).is_err(), "{wrong}");
+        }
+    }
 }
