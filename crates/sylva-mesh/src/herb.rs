@@ -13,7 +13,7 @@ use sylva_core::{
     HerbForm, HerbLeafKind, HerbStage, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, Season, SpeciesRecipe,
 };
 
-const GOLDEN: f32 = 2.399_963;
+pub(crate) const GOLDEN: f32 = 2.399_963;
 
 /// Season, age and colours, shared by all parts of a plant.
 struct Look<'a> {
@@ -687,13 +687,13 @@ fn straw(look: &Look, tall: f32, rng: &mut LineageRng) -> Meshes {
     out
 }
 
-fn smooth(t: f32) -> f32 {
+pub(crate) fn smooth(t: f32) -> f32 {
     let t = t.clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
 }
 
 /// Value at `t` on straight lines through `keys`, whose first numbers rise.
-fn profile(keys: &[(f32, f32)], t: f32) -> f32 {
+pub(crate) fn profile(keys: &[(f32, f32)], t: f32) -> f32 {
     for w in keys.windows(2) {
         if t <= w[1].0 {
             return w[0].1 + (w[1].1 - w[0].1) * ((t - w[0].0) / (w[1].0 - w[0].0)).max(0.0);
@@ -704,7 +704,7 @@ fn profile(keys: &[(f32, f32)], t: f32) -> f32 {
 
 /// A sheet through a grid of points, its upper side toward `up`. Cells that shrink to nothing are left out.
 #[allow(clippy::too_many_arguments)]
-fn sheet(
+pub(crate) fn sheet(
     m: &mut MeshData,
     rows: usize,
     cols: usize,
@@ -749,19 +749,19 @@ fn sheet(
 }
 
 /// A small solid that stands on `at` and closes in a tip. Its foot is open and hidden in what carries it.
-struct Spire {
-    at: Vec3,
-    up: Vec3,
-    across: Vec3,
+pub(crate) struct Spire {
+    pub(crate) at: Vec3,
+    pub(crate) up: Vec3,
+    pub(crate) across: Vec3,
     /// Thickness at right angles to `across`, relative to the width.
-    flat: f32,
-    sides: usize,
-    mat: u8,
+    pub(crate) flat: f32,
+    pub(crate) sides: usize,
+    pub(crate) mat: u8,
 }
 
 impl Spire {
     /// `rows` holds radii and heights from the foot up; the last is the tip. `color` takes the row.
-    fn build(&self, m: &mut MeshData, rows: &[(f32, f32)], color: impl Fn(usize) -> Vec3, wind: f32) {
+    pub(crate) fn build(&self, m: &mut MeshData, rows: &[(f32, f32)], color: impl Fn(usize) -> Vec3, wind: f32) {
         let up = self.up.normalize_or(Vec3::Y);
         let x = (self.across - up * self.across.dot(up)).normalize_or(up.any_orthonormal_vector());
         let z = up.cross(x) * self.flat;

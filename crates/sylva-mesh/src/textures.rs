@@ -38,6 +38,9 @@ fn tex_cache() -> &'static Mutex<HashMap<u64, TextureSet>> {
 
 /// Pairs, lean and strength of the side veins.
 fn leaf_veins(recipe: &SpeciesRecipe) -> [f32; 3] {
+    if let Some(f) = &recipe.forb {
+        return f.veins;
+    }
     recipe.shrub.as_ref().map_or(recipe.broadleaf.leaf.veins, |s| s.leaf.veins)
 }
 
