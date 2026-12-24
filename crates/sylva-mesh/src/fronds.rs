@@ -92,36 +92,62 @@ fn colony(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: 
     let mut plant = Plant::new(recipe, seed, age);
     let mut rng = plant.lineage.rng(0xB2AC);
     let f = &recipe.foliage;
-    let (summer, brown) = (Vec3::from_array(f.summer_color), Vec3::from_array(if f.deciduous { f.autumn_color } else { recipe.bark.upper_color }));
+    let (summer, brown) =
+        (Vec3::from_array(f.summer_color), Vec3::from_array(if f.deciduous { f.autumn_color } else { recipe.bark.upper_color }));
     let (spring, fallen) = (season == Season::Spring, f.deciduous && season == Season::Winter);
     let turning = f.deciduous && season == Season::Autumn;
-    let top = Pose { rise: form.rise, nod: form.nod, droop: form.droop }.curve(form.stalk, 1.0).iter().map(|p| p.y).fold(0.1, f32::max);
-    let length = recipe.growth.height / top * (0.35 + 0.65 * age);
     let thick = recipe.own("stipe_diameter", form.stalk_radius * 2.0) * 0.5 * (0.5 + 0.5 * age);
 
-    let kinds = if draft { 1 } else { 6 };
-    let stages: Vec<Stage> = (0..kinds)
+    let kinds: usize = if draft { 1 } else { 6 };
+    let mut stages: Vec<Stage> = (0..kinds)
         .map(|i| {
-            let (down, over) = if fallen { (rng.range(0.35, 0.85), 0.5) } else { (0.0, 0.0) };
             Stage {
-                name: if spring { "FrondYoung" } else if fallen { "FrondDead" } else { "Frond" },
-                pose: Pose { rise: form.rise - down + rng.range(-0.10, 0.08), nod: form.nod * rng.range(0.65, 1.20), droop: form.droop * rng.range(0.7, 1.4) + over },
+                name: if spring {
+                    "FrondYoung"
+                } else if fallen {
+                    "FrondDead"
+                } else {
+                    "Frond"
+                },
+                pose: Pose {
+                    rise: form.rise + rng.range(-0.10, 0.08),
+                    nod: form.nod * rng.range(0.80, 1.20),
+                    droop: form.droop * rng.range(0.7, 1.4),
+                },
                 share: 0.0,
                 size: if spring { (0.45, 0.85) } else { (0.62, 1.04) },
                 // In autumn some fronds are still turning when others are long brown.
-                dry: if fallen { 1.0 } else if turning { 0.35 + 0.65 * (i as f32 + 0.5) / kinds as f32 } else { 0.0 },
+                dry: if fallen {
+                    1.0
+                } else if turning {
+                    0.35 + 0.65 * (i as f32 + 0.5) / kinds as f32
+                } else {
+                    0.0
+                },
                 live: if spring { Vec3::from_array(f.spring_color) } else { summer * rng.range(0.88, 1.14) },
                 sag: rng.range(0.15, 0.60),
                 off: 0.0,
             }
         })
         .collect();
+    let top = stages.iter().flat_map(|s| s.pose.curve(form.stalk, 1.0)).map(|p| p.y).fold(0.1, f32::max);
+    let length = recipe.growth.height / top * (0.35 + 0.65 * age);
+    let root = recipe.growth.trunk_radius;
+    // Feet are up to four stem radii deep in the soil. The rest makes up for fronds placed smaller.
+    let floor = root * 6.5 + 0.012;
+    if fallen {
+        for s in &mut stages {
+            s.pose.rise -= rng.range(0.35, 0.85);
+            s.pose.droop += 0.5;
+        }
+    }
     let coarse = if draft { 4.0 } else { 1.0 };
     let built: Vec<_> = (0..kinds)
         .into_par_iter()
-        .map(|i| frond(form, &stages[i], length, thick, brown, coarse, 0.012, &mut plant.lineage.child(i as u32, 0xF20D).rng(1)))
+        .map(|i| frond(form, &stages[i], length, thick, brown, coarse, floor, &mut plant.lineage.child(i as u32, 0xF20D).rng(1)))
         .collect();
-    let parts: Vec<_> = built.into_iter().zip(&stages).map(|((stem, blade), s)| plant.part(s.name, stem, blade, MeshData::default())).collect();
+    let parts: Vec<_> =
+        built.into_iter().zip(&stages).map(|((stem, blade), s)| plant.part(s.name, stem, blade, MeshData::default())).collect();
     let rolled: Vec<_> = (0..if spring { 3 } else { 0 })
         .map(|i| {
             let mut r = plant.lineage.child(i, 0xF1DD).rng(1);
@@ -134,7 +160,6 @@ fn colony(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: 
     // Feet keep their distance from one another, since each stands on its own stretch of the stem below.
     let spread = recipe.growth.crown_radius * 0.6 * (0.4 + 0.6 * age);
     let count = (recipe.own("frond_count", form.fronds) * (0.2 + 0.8 * age)).round().max(1.0) as usize;
-    let root = recipe.growth.trunk_radius;
     let mut feet: Vec<Vec3> = Vec::new();
     for _ in 0..count * 30 {
         let (az, r) = (rng.range(0.0, TAU), spread * rng.next_f32().sqrt());
@@ -148,14 +173,23 @@ fn colony(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: 
         // Blades bend outward, where there is room, and toward the light.
         let stray = rng.range(0.0, TAU);
         let way = at / spread * 0.8 + Vec3::new(bright.sin(), 0.0, bright.cos()) * 0.35 + Vec3::new(stray.sin(), 0.0, stray.cos()) * 0.55;
-        let turn = Quat::from_rotation_y(way.x.atan2(way.z)) * Quat::from_rotation_x(rng.range(-0.08, 0.14)) * Quat::from_rotation_z(rng.range(-0.12, 0.12));
+        let (nod, roll) = if fallen { (0.0, 0.0) } else { (rng.range(-0.08, 0.14), rng.range(-0.12, 0.12)) };
+        let turn = Quat::from_rotation_y(way.x.atan2(way.z)) * Quat::from_rotation_x(nod) * Quat::from_rotation_z(roll);
         let size = rng.range(stages[0].size.0, stages[0].size.1);
-        let (part, size) = if !rolled.is_empty() && rng.chance(form.croziers) { (rolled[k % rolled.len()], rng.range(0.45, 1.15)) } else { (parts[k % kinds], size) };
+        let (part, size) = if !rolled.is_empty() && rng.chance(form.croziers) {
+            (rolled[k % rolled.len()], rng.range(0.45, 1.15))
+        } else {
+            (parts[k % kinds], size)
+        };
         plant.place(part, at, turn, size, rng.range(-0.6, 0.6), rng.range(0.0, TAU));
     }
     // The stem under the ground runs from each foot to the nearest one that is older.
     for (k, &to) in feet.iter().enumerate() {
-        let from = feet[..k].iter().copied().min_by(|a, b| a.distance(to).total_cmp(&b.distance(to))).unwrap_or(to + Vec3::new(0.0, -root, spread * 0.3));
+        let from = feet[..k]
+            .iter()
+            .copied()
+            .min_by(|a, b| a.distance(to).total_cmp(&b.distance(to)))
+            .unwrap_or(to + Vec3::new(0.0, -root, spread * 0.3));
         let bend = Vec3::new(rng.signed(), -0.2, rng.signed()) * (from.distance(to) * 0.12);
         let pts: Vec<Vec3> = (0..=6).map(|i| i as f32 / 6.0).map(|t| from.lerp(to, t) + bend * (4.0 * t * (1.0 - t))).collect();
         let bark = Vec3::from_array(recipe.bark.base_color);
@@ -183,12 +217,12 @@ fn crown(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: S
     let length = grown * (0.45 + 0.55 * age.min(1.1));
     let trunk = Trunk { height, radius, lean: Vec3::new(rng.signed(), 0.0, rng.signed()) * (0.05 * height), seed: seed as u32 ^ 0x5EED };
 
-    #[rustfmt::skip]
+    let alive = |name, pose, share, size, live, sag, off| Stage { name, pose, share, size, dry: 0.0, live, sag, off };
     let mut stages = vec![
-        Stage { name: "FrondYoung",  pose: pose(0.30, 0.95),  share: 0.18, size: (0.70, 0.90), dry: 0.0, live: fresh,       sag: 0.20, off: 0.25 },
-        Stage { name: "FrondPrime",  pose: pose(0.06, 1.00),  share: 0.27, size: (0.88, 1.05), dry: 0.0, live,              sag: 0.28, off: 0.45 },
-        Stage { name: "FrondPrime",  pose: pose(-0.12, 1.10), share: 0.30, size: (0.85, 1.04), dry: 0.0, live: live * 0.95, sag: 0.34, off: 0.62 },
-        Stage { name: "FrondOld",    pose: pose(-0.42, 1.12), share: 0.25, size: (0.75, 0.98), dry: 0.0, live: live * 0.82, sag: 0.50, off: 0.78 },
+        alive("FrondYoung", pose(0.30, 0.95), 0.18, (0.70, 0.90), fresh, 0.20, 0.25),
+        alive("FrondPrime", pose(0.06, 1.00), 0.27, (0.88, 1.05), live, 0.28, 0.45),
+        alive("FrondPrime", pose(-0.12, 1.10), 0.30, (0.85, 1.04), live * 0.95, 0.34, 0.62),
+        alive("FrondOld", pose(-0.42, 1.12), 0.25, (0.75, 0.98), live * 0.82, 0.50, 0.78),
     ];
     let living = stages.len();
     // Dead fronds hang down along the trunk once there is one.
@@ -196,7 +230,16 @@ fn crown(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: S
     let skirt = (form.skirt * smooth((height - 0.5) / 1.2) * rng.range(0.7, 1.3)).round() as usize;
     if skirt > 0 {
         for (nod, sag) in [(1.45, 0.5), (1.25, 0.8)] {
-            stages.push(Stage { name: "FrondDead", pose: Pose { rise: 0.20, nod, droop: 0.22 }, share: 0.0, size: (0.32, 0.72), dry: 1.0, live, sag, off: 0.94 });
+            stages.push(Stage {
+                name: "FrondDead",
+                pose: Pose { rise: 0.20, nod, droop: 0.22 },
+                share: 0.0,
+                size: (0.32, 0.72),
+                dry: 1.0,
+                live,
+                sag,
+                off: 0.94,
+            });
         }
     }
     let thick = recipe.own("stipe_diameter", form.stalk_radius * 2.0) * 0.5 * (0.45 + 0.55 * age.min(1.0));
@@ -204,20 +247,30 @@ fn crown(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: S
         .par_iter()
         .enumerate()
         .map(|(i, s)| {
-            let coarse = if draft { 5.0 } else if s.dry > 0.0 { 2.0 } else { 1.0 };
+            let coarse = if draft {
+                5.0
+            } else if s.dry > 0.0 {
+                2.0
+            } else {
+                1.0
+            };
             frond(form, s, length, thick, brown, coarse, 0.02 - height, &mut plant.lineage.child(i as u32, 0xF20D).rng(1))
         })
         .collect();
-    let parts: Vec<_> = built.into_iter().zip(&stages).map(|((stem, blade), s)| plant.part(s.name, stem, blade, MeshData::default())).collect();
+    let parts: Vec<_> =
+        built.into_iter().zip(&stages).map(|((stem, blade), s)| plant.part(s.name, stem, blade, MeshData::default())).collect();
 
     let count = recipe.own("frond_count", form.fronds) * (0.30 + 0.70 * age.min(1.15));
     let (top, mut k) = (trunk.axis(height), rng.range_u32(0, 90) as usize);
-    let on_top = |az: f32, off: f32| top + Vec3::new(az.sin(), 0.0, az.cos()) * (radius * off) + Vec3::Y * (radius * DOME * (1.0 - off * off).sqrt() - 0.02);
+    let on_top = |az: f32, off: f32| {
+        top + Vec3::new(az.sin(), 0.0, az.cos()) * (radius * off) + Vec3::Y * (radius * DOME * (1.0 - off * off).sqrt() - 0.02)
+    };
     for (s, &part) in stages[..living].iter().zip(&parts) {
         for _ in 0..(count * s.share).round().max(1.0) as usize {
             k += 1;
             let az = k as f32 * GOLDEN + rng.range(-0.25, 0.25);
-            let turn = Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.14, 0.16)) * Quat::from_rotation_z(rng.range(-0.16, 0.16));
+            let turn =
+                Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.14, 0.16)) * Quat::from_rotation_z(rng.range(-0.16, 0.16));
             let at = on_top(az, s.off * rng.range(0.85, 1.12));
             plant.place(part, at, turn, rng.range(s.size.0, s.size.1), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
         }
@@ -226,7 +279,8 @@ fn crown(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: S
         let s = &stages[living + i % 2];
         let az = i as f32 * GOLDEN + rng.range(-0.5, 0.5);
         let at = trunk.surface(az, height - rng.range(0.03, 0.22), 0.94);
-        let turn = Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.18, 0.12)) * Quat::from_rotation_z(rng.range(-0.22, 0.22));
+        let turn =
+            Quat::from_rotation_y(az) * Quat::from_rotation_x(rng.range(-0.18, 0.12)) * Quat::from_rotation_z(rng.range(-0.22, 0.22));
         plant.place(parts[living + i % 2], at, turn, rng.range(s.size.0, s.size.1).min(room), rng.range(-0.9, 0.6), rng.range(0.0, TAU));
     }
 
@@ -261,7 +315,7 @@ fn crown(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: S
 /// Clothes the trunk: matted roots all over, the feet of old fronds toward the top, wool around the growing point.
 fn dress(plant: &mut Plant, trunk: &Trunk, recipe: &SpeciesRecipe, form: &FernForm, draft: bool, rng: &mut LineageRng) {
     let (bark, hair) = (Vec3::from_array(recipe.bark.base_color), Vec3::from_array(form.hair_color));
-    let kinds = if draft { 1 } else { 4 };
+    let kinds: u32 = if draft { 1 } else { 4 };
     let own = |plant: &Plant, i: u32, salt: u64| plant.lineage.child(i, salt).rng(1);
     let mats: Vec<_> = (0..kinds)
         .map(|i| {
@@ -301,7 +355,14 @@ fn dress(plant: &mut Plant, trunk: &Trunk, recipe: &SpeciesRecipe, form: &FernFo
         }
         let az = k as f32 * GOLDEN + rng.range(-0.12, 0.12);
         let turn = Quat::from_rotation_y(az) * Quat::from_rotation_z(rng.range(-0.18, 0.18));
-        plant.place(stubs[k % stubs.len()], trunk.surface(az, h - down, 0.93), turn, rng.range(0.75, 1.15) * (1.0 - 0.3 * down / zone), rng.range(-0.8, 0.8), 0.0);
+        plant.place(
+            stubs[k % stubs.len()],
+            trunk.surface(az, h - down, 0.93),
+            turn,
+            rng.range(0.75, 1.15) * (1.0 - 0.3 * down / zone),
+            rng.range(-0.8, 0.8),
+            0.0,
+        );
     }
     for k in 0..if draft { 8 } else { 64 } {
         let az = k as f32 * GOLDEN;
@@ -334,7 +395,12 @@ impl Pose {
 impl Look {
     fn of(form: &FernForm, live: Vec3, brown: Vec3, dry: f32) -> Self {
         let faded = |c: [f32; 3], by: f32| Vec3::from_array(c).lerp(brown * by, dry);
-        Self { green: live.lerp(brown, dry), stalk: faded(form.stalk_color, 0.8), rachis: faded(form.rachis_color, 1.15), hair: Vec3::from_array(form.hair_color) }
+        Self {
+            green: live.lerp(brown, dry),
+            stalk: faded(form.stalk_color, 0.8),
+            rachis: faded(form.rachis_color, 1.15),
+            hair: Vec3::from_array(form.hair_color),
+        }
     }
 }
 
@@ -365,7 +431,16 @@ fn hair(m: &mut MeshData, at: Vec3, way: Vec3, across: Vec3, len: f32, color: Ve
 
 /// A frond lying in the YZ plane, foot at the origin. Returns its midribs and its blade.
 #[allow(clippy::too_many_arguments)]
-fn frond(form: &FernForm, stage: &Stage, len: f32, thick: f32, brown: Vec3, coarse: f32, floor: f32, rng: &mut LineageRng) -> (MeshData, MeshData) {
+fn frond(
+    form: &FernForm,
+    stage: &Stage,
+    len: f32,
+    thick: f32,
+    brown: Vec3,
+    coarse: f32,
+    floor: f32,
+    rng: &mut LineageRng,
+) -> (MeshData, MeshData) {
     let (mut stem, mut blade) = (MeshData::default(), MeshData::default());
     let mut pts = stage.pose.curve(form.stalk, len);
     let sway = rng.signed() * 0.09 * len;
@@ -397,7 +472,15 @@ fn frond(form: &FernForm, stage: &Stage, len: f32, thick: f32, brown: Vec3, coar
         let t = 0.11 * (k as f32 / 130.0).powf(1.3);
         let ((p, d, up, x), a) = (frame(t), k as f32 * GOLDEN);
         let out = x * a.cos() + up * a.sin();
-        hair(&mut stem, p + out * (radius(t) * 0.85), (d * 0.7 + out * 0.6).normalize(), out, thick * rng.range(0.9, 2.4), look.hair * rng.range(0.6, 1.3), 0.45 * t);
+        hair(
+            &mut stem,
+            p + out * (radius(t) * 0.85),
+            (d * 0.7 + out * 0.6).normalize(),
+            out,
+            thick * rng.range(0.9, 2.4),
+            look.hair * rng.range(0.6, 1.3),
+            0.45 * t,
+        );
     }
 
     let long = len * (1.0 - form.stalk);
@@ -481,7 +564,8 @@ fn pinna(stem: &mut MeshData, blade: &mut MeshData, cut: &Cut, shoot: &Shoot, se
     }
     let (at, dir) = (pts[steps] - dirs[steps - 1] * 0.0005, dirs[steps - 1]);
     let up = (shoot.up - dir * shoot.up.dot(dir)).normalize_or(Vec3::Y);
-    let end = Leaflet { at, dir, up, main: shoot.main, len: (reach * 0.12).max(0.003), width: (reach * 0.06).max(0.0015), lobes: 0, curl: 0.0 };
+    let end =
+        Leaflet { at, dir, up, main: shoot.main, len: (reach * 0.12).max(0.003), width: (reach * 0.06).max(0.0015), lobes: 0, curl: 0.0 };
     end.draw(blade, green, shoot.sway + 0.09);
 }
 
@@ -491,7 +575,8 @@ impl Leaflet {
         let side = self.up.cross(self.dir).normalize_or(Vec3::X);
         let (side, half) = (if side.dot(self.main) < 0.0 { -side } else { side }, self.width * 0.5);
         let row = |v: f32, half: f32| {
-            let at = self.at + self.dir * (self.len * v) + side * (self.len * 0.10 * v * v) - self.up * (self.len * (0.10 + self.curl) * v * v);
+            let at =
+                self.at + self.dir * (self.len * v) + side * (self.len * 0.10 * v * v) - self.up * (self.len * (0.10 + self.curl) * v * v);
             Row { at, side, up: self.up, left: half, right: half }
         };
         let mut rows = vec![row(0.0, half * if self.lobes > 2 { 0.5 } else { 0.92 })];
@@ -522,8 +607,10 @@ fn crozier(height: f32, thick: f32, form: &FernForm, look: &Look, rng: &mut Line
     if form.foot > 0.6 && form.widest < 0.2 {
         for sgn in [1.0, -1.0] {
             let t = rng.range(0.72, 0.84);
-            let (from, out, up) = (Vec3::new(0.0, height * t, nod * t * t), height * rng.range(0.08, 0.14) * sgn, height * rng.range(0.12, 0.20));
-            let path: Vec<Vec3> = (0..=6).map(|i| i as f32 / 6.0).map(|t| from + Vec3::new(out * (1.0 - (1.0 - t).powi(2)), up * t, 0.0)).collect();
+            let (from, out, up) =
+                (Vec3::new(0.0, height * t, nod * t * t), height * rng.range(0.08, 0.14) * sgn, height * rng.range(0.12, 0.20));
+            let path: Vec<Vec3> =
+                (0..=6).map(|i| i as f32 / 6.0).map(|t| from + Vec3::new(out * (1.0 - (1.0 - t).powi(2)), up * t, 0.0)).collect();
             scroll(&mut stem, &mut blade, &path, Vec3::new(-0.8 * sgn, 0.0, 0.5), coil * rng.range(0.8, 1.0), thick * 0.68, look, rng);
         }
     }
@@ -532,7 +619,16 @@ fn crozier(height: f32, thick: f32, form: &FernForm, look: &Look, rng: &mut Line
 
 /// A stalk along `path` that ends in a coil turning over to the side `toward`, filled with small coils that are its pinnae.
 #[allow(clippy::too_many_arguments)]
-fn scroll(stem: &mut MeshData, blade: &mut MeshData, path: &[Vec3], toward: Vec3, coil: f32, thick: f32, look: &Look, rng: &mut LineageRng) {
+fn scroll(
+    stem: &mut MeshData,
+    blade: &mut MeshData,
+    path: &[Vec3],
+    toward: Vec3,
+    coil: f32,
+    thick: f32,
+    look: &Look,
+    rng: &mut LineageRng,
+) {
     const ROUND: usize = 36;
     let foot = path.len() - 1;
     let ahead = (path[foot] - path[foot - 1]).normalize_or(Vec3::Y);
@@ -588,7 +684,15 @@ fn scroll(stem: &mut MeshData, blade: &mut MeshData, path: &[Vec3], toward: Vec3
             y * a.cos() + d.cross(y) * a.sin()
         };
         let out = (out - d * out.dot(d)).normalize_or(x);
-        hair(stem, p + out * (radii[i] * 0.8), (out + d * 0.8).normalize(), out, thick * rng.range(0.5, 1.2), look.hair * rng.range(0.7, 1.5), 0.45 * t);
+        hair(
+            stem,
+            p + out * (radii[i] * 0.8),
+            (out + d * 0.8).normalize(),
+            out,
+            thick * rng.range(0.5, 1.2),
+            look.hair * rng.range(0.7, 1.5),
+            0.45 * t,
+        );
     }
 }
 
@@ -683,7 +787,8 @@ fn root_mat(r: f32, bark: Vec3, rng: &mut LineageRng) -> MeshData {
 fn frond_foot(form: &FernForm, bark: Vec3, rng: &mut LineageRng) -> MeshData {
     let mut m = MeshData::default();
     let (len, thick, bow) = (rng.range(0.05, 0.11), form.stalk_radius * rng.range(0.95, 1.2), rng.range(0.4, 0.8));
-    let pts: Vec<Vec3> = (0..=5).map(|i| i as f32 / 5.0).map(|t| Vec3::new(0.0, len * t * (0.55 + 0.45 * t), len * bow * t * (1.0 - 0.35 * t))).collect();
+    let pts: Vec<Vec3> =
+        (0..=5).map(|i| i as f32 / 5.0).map(|t| Vec3::new(0.0, len * t * (0.55 + 0.45 * t), len * bow * t * (1.0 - 0.35 * t))).collect();
     let radii: Vec<f32> = (0..=5).map(|i| thick * (1.25 - 0.45 * i as f32 / 5.0)).collect();
     let hair_color = Vec3::from_array(form.hair_color);
     add_tube(&mut m, &pts, &radii, bark * 0.8, bark * rng.range(1.2, 2.0), 8, 0, true);
@@ -693,7 +798,15 @@ fn frond_foot(form: &FernForm, bark: Vec3, rng: &mut LineageRng) -> MeshData {
         let y = d.cross(Vec3::X).normalize_or(Vec3::Y);
         let out = Vec3::X * a.cos() + y * a.sin();
         let base = p + out * (thick * (1.25 - 0.45 * t) * 0.8);
-        hair(&mut m, base, (d + out * rng.range(0.2, 0.9)).normalize(), out, rng.range(0.012, 0.035), hair_color * rng.range(0.4, 1.1), 0.0);
+        hair(
+            &mut m,
+            base,
+            (d + out * rng.range(0.2, 0.9)).normalize(),
+            out,
+            rng.range(0.012, 0.035),
+            hair_color * rng.range(0.4, 1.1),
+            0.0,
+        );
     }
     m.wind_weights.fill(0.0);
     m
@@ -706,7 +819,15 @@ fn tuft(color: Vec3, rng: &mut LineageRng) -> MeshData {
         let (a, open) = (k as f32 * GOLDEN, 0.9 * (k as f32 / 46.0).sqrt());
         let across = Vec3::new(a.cos(), 0.0, a.sin());
         let way = (Vec3::Y + across * open).normalize();
-        hair(&mut m, Vec3::ZERO, way, (across - way * across.dot(way)).normalize_or(Vec3::X), rng.range(0.018, 0.045), color * rng.range(0.6, 1.4), 0.0);
+        hair(
+            &mut m,
+            Vec3::ZERO,
+            way,
+            (across - way * across.dot(way)).normalize_or(Vec3::X),
+            rng.range(0.018, 0.045),
+            color * rng.range(0.6, 1.4),
+            0.0,
+        );
     }
     m.wind_weights.fill(0.0);
     m
