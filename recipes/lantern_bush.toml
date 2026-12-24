@@ -34,9 +34,9 @@ roughness = 0.45
 [foliage]
 leaf_shape = "birch_serrate"
 deciduous = true
-leaf_length = 0.31
-leaf_width = 0.155
-twig_length = 0.36                # length of a leafy shoot, or of a big leaf's stalk (m)
+leaf_length = 0.32
+leaf_width = 0.165
+twig_length = 0.5                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.022, 0.052, 0.036]
 spring_color = [0.032, 0.075, 0.048]
 autumn_color = [0.05, 0.05, 0.03]
@@ -74,11 +74,11 @@ pillow = 0.055                    # puckered like seersucker
 [shrub.leaf]
 under = [0.10, 0.04, 0.09]
 fold = [0.05, 0.25]
-sag = [0.10, 0.40]
+sag = [0.05, 0.25]
 veins = [8.0, 1.0, 0.6]
 
 [shrub.spray]
-hang = 0.15
+hang = 0.02
 
 [[shrub.bears]]                   # small hard green lanterns
 kind = "lantern"
