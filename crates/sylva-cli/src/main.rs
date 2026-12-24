@@ -115,7 +115,7 @@ enum Cmd {
         /// Render 5-panel LOD comparison strip (Nanite + LOD0-LOD3) for `<SPECIES_OR_RECIPE>`.
         #[arg(long)]
         lods: Option<String>,
-        /// Render 11-family ecosystem gallery sheet.
+        /// Render the gallery: one plant of each family on one sheet.
         #[arg(long)]
         gallery: bool,
         /// Output directory for rendered PNGs.
