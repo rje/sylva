@@ -724,8 +724,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             }
         }
     }
-    // Include low primary boughs below 3.6m in main base SDF; keep Italian Cypress tight on root flare so zero bulbous neck!
-    let include_boughs = recipe.id != "italian_cypress"
+    // Include low primary boughs below 3.6m in main base SDF; without them the base stays tight on the root flare, with no bulbous neck.
+    let include_boughs = recipe.collar.boughs
         && lowest_bough_y.is_finite()
         && lowest_bough_y <= (trunk_r0 * 11.5).max(3.6);
     let mut max_fork_y = (trunk_r0 * 4.5).max(1.25);
@@ -967,10 +967,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     }
     let _ = has_roots;
 
-    // 3. Basal collars of primary boughs attaching to trunk 0 below `trunk_cut_y - 0.15` (skip on italian_cypress)
+    // 3. Basal collars of primary boughs attaching to trunk 0 below `trunk_cut_y - 0.15`
     let mut unioned_bough_stubs: HashMap<usize, f32> = HashMap::new();
     for i in 1..graph.branches.len() {
-        if recipe.id == "italian_cypress" {
+        if !recipe.collar.boughs {
             break;
         }
         if graph.branches.parent[i] != Some(BranchId(0)) {

@@ -455,12 +455,15 @@ fn default_moss() -> f32 { 0.18 }
 pub struct CollarParams {
     /// Every branch joins its parent with the slim collar of a sharp angle, whatever its angle is.
     pub acute: bool,
+    /// Whether boughs that leave the trunk low down are sculpted into its base.
+    pub boughs: bool,
 }
 
 impl Default for CollarParams {
     fn default() -> Self {
         Self {
             acute: false,
+            boughs: true,
         }
     }
 }

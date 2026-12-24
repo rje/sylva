@@ -49,6 +49,7 @@ base_moss = 0.05                   # basal moss blend [0..1]
 
 [collar]
 acute = true                       # slim branch collars at every angle
+boughs = false                     # low boughs stay out of the sculpted base
 
 [foliage]
 leaf_shape = "cypress_scale"       # tightly appressed diamond-scale foliage cords
