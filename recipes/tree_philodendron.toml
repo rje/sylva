@@ -30,7 +30,7 @@ roughness = 0.85
 [foliage]
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
-leaf_length = 0.8
+leaf_length = 0.85
 leaf_width = 0.74
 twig_length = 1.6
 summer_color = [0.048, 0.13, 0.025]
