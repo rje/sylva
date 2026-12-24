@@ -208,6 +208,17 @@ fn around(axis: Vec3, a: f32) -> Vec3 {
     x * a.cos() + axis.cross(x) * a.sin()
 }
 
+/// `dir`, or where it turns away from `ahead` the nearest direction that still makes headway. Wood that sets out or arrives
+/// against its own way makes a hook.
+fn onward(dir: Vec3, ahead: Vec3) -> Vec3 {
+    const LEAST: f32 = 0.3;
+    if dir.dot(ahead) >= LEAST {
+        return dir;
+    }
+    let side = (dir - ahead * dir.dot(ahead)).normalize_or(ahead.any_orthonormal_vector());
+    ahead * LEAST + side * (1.0 - LEAST * LEAST).sqrt()
+}
+
 /// A smooth curve that leaves `from` along `out` and arrives at `to` along `into`.
 fn bow(from: Vec3, out: Vec3, to: Vec3, into: Vec3, steps: usize) -> Vec<Vec3> {
     let pull = from.distance(to) * 0.35;
@@ -425,10 +436,15 @@ impl Wood<'_> {
         let other = far(end);
         let (axis, spread) = ((end - other).normalize_or(Vec3::X), end.distance(other));
         let way = centre - path[path.len() - 1].0;
-        let run = way.length() - (way.length() * 0.72).min(spread * self.fork);
+        let (from, ahead) = (path[path.len() - 1].0, way.normalize_or(Vec3::Y));
+        // It parts before it has passed any of them, or that one's wood would have to double back.
+        let clear = |s: &&Shoot| {
+            let to = s.at - from;
+            to.dot(ahead) - (to - ahead * to.dot(ahead)).length() * 0.4
+        };
+        let run = (way.length() - (way.length() * 0.72).min(spread * self.fork)).min(shoots.iter().map(clear).fold(f32::INFINITY, f32::min));
         if run > r * 4.0 {
-            let ahead = way.normalize_or(Vec3::Y);
-            let goal = path[path.len() - 1].0 + ahead * run;
+            let goal = from + ahead * run;
             dir = self.extend(&mut path, dir, goal, (ahead + Vec3::Y * 0.25).normalize_or(Vec3::Y), r);
         }
         shoots.sort_by(|a, b| a.at.dot(axis).total_cmp(&b.at.dot(axis)));
@@ -450,7 +466,7 @@ impl Wood<'_> {
         }
         let ahead = (goal - from) / len;
         let steps = ((len / (r * 5.0).max(0.035)) as usize).clamp(2, 9);
-        let curve = bow(from, (dir * 0.55 + ahead * 0.45).normalize_or(ahead), goal, into, steps);
+        let curve = bow(from, onward((dir * 0.55 + ahead * 0.45).normalize_or(ahead), ahead), goal, onward(into, ahead), steps);
         let sway = self.gnarl * len * 0.11;
         let (a, b) = (self.rng.unit_vec3() * sway, self.rng.unit_vec3() * (sway * 0.7));
         for (i, p) in curve.iter().enumerate().skip(1) {
@@ -1052,5 +1068,27 @@ mod tests {
             assert!(limbs.iter().any(|l| l[l.len() - 1].0.distance(s.at) < 0.003), "no wood at {}", s.at);
         }
         assert_eq!(limbs.iter().filter(|l| l[0].0.y < 0.0).count(), 3);
+    }
+
+    /// Limbs used to run past a shoot and come back for it in a hook a few centimetres long.
+    #[test]
+    fn limbs_do_not_double_back() {
+        let mut hooks = 0;
+        let mut all = 0;
+        for seed in 0..20 {
+            let mut rng = LineageRng::new(seed);
+            let shoots: Vec<Shoot> = (0..120)
+                .map(|_| {
+                    let out = (rng.unit_vec3() + Vec3::Y * 0.4).normalize();
+                    Shoot { at: Vec3::Y * 1.5 + out * rng.range(0.7, 1.2), dir: (out + Vec3::Y * 0.4).normalize(), special: false, size: 1.0 }
+                })
+                .collect();
+            for limb in branches(&shoots, &[0.0], 5, 0.03, &ShrubParams::default(), 0.4, &mut rng) {
+                let steps: Vec<Vec3> = limb.windows(2).map(|w| (w[1].0 - w[0].0).normalize_or_zero()).collect();
+                all += 1;
+                hooks += usize::from(steps.windows(2).any(|w| w[0].dot(w[1]) < -0.2));
+            }
+        }
+        assert!(hooks * 200 <= all, "{hooks} of {all} limbs double back");
     }
 }
