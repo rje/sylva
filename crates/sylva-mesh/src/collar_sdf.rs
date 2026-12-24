@@ -542,7 +542,8 @@ fn voxelize_caps(
         // Twisted gnarled axial fluted hollows on the lower trunk
         let flute = if let Some(f) = &recipe.collar.flutes && p.y < f.top {
             let fade = (1.0 - (p.y / f.top).clamp(0.0, 1.0)).powf(f.fade);
-            (ang_raw * f.count as f32 + p.y * f.twist).sin() * f.depth * trunk_r0 * fade
+            let side = if recipe.collar.seamless > 0.0 { 1.0 - n.y * n.y } else { 1.0 };
+            (ang_raw * f.count as f32 + p.y * f.twist).sin() * f.depth * trunk_r0 * fade * side
         } else {
             0.0
         };

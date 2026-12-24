@@ -1,0 +1,124 @@
+# Sylva Species Recipe — Common Lilac (Syringa vulgaris) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "common_lilac"
+display_name = "Common Lilac (Syringa vulgaris)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "common_lilac"
+default_seed = 4228
+accent_roughness = 0.6          # flowers and fruit
+
+[growth]
+height = 3.8                      # target height (m)
+crown_radius = 1.4                # half the width (m)
+crown_base = 0.26                 # share of the height where foliage begins
+trunk_radius = 0.04               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.55                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "weathered_grey"
+base_color = [0.24, 0.21, 0.17]   # old wood
+crevice_color = [0.13, 0.11, 0.09]
+upper_color = [0.28, 0.23, 0.17]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true
+leaf_length = 0.088
+leaf_width = 0.058
+twig_length = 0.32                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.065, 0.13, 0.052]
+spring_color = [0.09, 0.175, 0.055]
+autumn_color = [0.24, 0.24, 0.06]
+sss_color = [0.2, 0.36, 0.08]    # light through a leaf
+roughness = 0.45
+twig_color = [0.24, 0.18, 0.11]   # young shoots
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.153, 0.28, 0.0715]
+flush = [0.6, 0.25, 0.0, 0.0]
+stems = 12.0
+base = 0.3
+fork = 0.35
+shreds = 0.25
+heaps = 20
+apart = 0.45
+uneven = 0.7
+tall = 1.2
+spacing = 0.245
+upright = 0.6
+inside = 0.12
+shoot_radius = 0.0038
+side_shoots = 2
+internode = 0.068
+leaves = "spray"
+leafy = [1.0, 1.0, 0.7, 0.0]
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.16], [0.05, -0.03, 0.66], [0.2, 0.18, 1.0], [0.42, 0.42, 0.92], [0.66, 0.67, 0.6], [0.86, 0.87, 0.24], [1.0, 1.0, 0.0]] }
+under = [0.12, 0.2, 0.1]
+petiole = 0.025
+fold = [0.05, 0.35]
+sag = [0.05, 0.35]
+veins = [5.0, 1.5, 0.7]
+
+[shrub.spray]
+per_node = 2
+open = [50.0, 80.0]
+bare = 0.15
+side_angle = 38.0
+side_length = 0.7
+hang = 0.35
+
+[[shrub.bears]]                   # paired plumes of lilac flowers
+place = "tips"
+head = "cone"
+seasons = ["spring"]
+share = 0.92
+heads = 3
+count = 300
+size = [0.195, 0.115]
+stalk = 0.02
+length = 0.0095
+width = 0.015
+petals = 4
+petal_width = 0.8
+open = 80.0
+color = [0.36, 0.15, 0.58]
+other_color = [0.52, 0.32, 0.7]
+inner_color = [0.36, 0.18, 0.52]
+center_color = [0.5, 0.4, 0.3]
+stalk_color = [0.2, 0.24, 0.09]
+
+[[shrub.bears]]                   # brown seed capsules
+kind = "berry"
+place = "tips"
+head = "cone"
+seasons = ["summer", "autumn", "winter"]
+share = 0.42
+heads = 2
+count = 34
+size = [0.13, 0.05]
+stalk = 0.02
+length = 0.0125
+width = 0.005
+color = [0.22, 0.14, 0.08]
+stalk_color = [0.2, 0.14, 0.08]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [2.9, 4.7]
+crown_radius = [1.0, 1.75]
+leaf_length = [0.068, 0.115]
+leaf_width = [0.045, 0.072]

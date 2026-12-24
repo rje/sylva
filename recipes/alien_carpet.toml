@@ -1,0 +1,140 @@
+# Sylva Species Recipe — Alien Carpet (invented)
+# Sizes come from the sources in quality/species/alien_carpet.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "alien_carpet"
+display_name = "Alien Carpet (invented)"
+family = "fungi"
+solver = "fungi"
+default_seed = 8525
+accent_roughness = 0.25
+static = true
+
+[growth]
+height = 0.07
+crown_radius = 1.1
+crown_base = 0.0
+trunk_radius = 0.05
+exposed_roots = 0
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.085, 0.04, 0.04]
+crevice_color = [0.1, 0.09, 0.07]
+upper_color = [0.085, 0.04, 0.04]
+roughness = 0.22
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.17
+leaf_width = 0.17
+twig_length = 0.34
+summer_color = [0.022, 0.019, 0.055]
+spring_color = [0.022, 0.019, 0.055]
+autumn_color = [0.022, 0.019, 0.055]
+sss_color = [0.05, 0.03, 0.08]
+roughness = 0.22
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+cushion_length = [0.048, 0.066]
+
+[assembly]
+veins = "plain"
+seedling = 0.3
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "gel", arrange = "ground", count = [[1, 1]], jitter = 0.0 },
+  { part = "cushion", arrange = "ground", count = [[185, 205]], reach = [0.0, 1.0], raise = [-0.004, 0.0], jitter = 0.13, size = [1.0, 1.0] },
+  { part = "button", arrange = "ground", count = [[90, 110]], reach = [1.02, 1.07], jitter = 1.0, clear = 0.70, size = [0.8, 1.2] },
+  { part = "runner", arrange = "ground", count = [[16, 26]], reach = [1.06, 1.10], raise = [0.004, 0.006], lean = [90, 90], jitter = 0.4 },
+]
+
+# The gel in the seams.
+[[assembly.part]]
+name = "gel"
+shape = "turned"
+material = "flesh"
+variants = 0
+length = 0.034
+width = 2.10
+uneven = 0.0
+profile = [[0.0, -0.3], [1.0, -0.3], [1.0, 0.3], [0.985, 0.8], [0.97, 1.0], [0.5, 1.0], [0.0, 1.0]]
+wave = [9, 0.0]
+lobes = { count = [15, 17], depth = 0.03, gap = 0.9 }
+sides = 160
+rings = 24
+color = [0.45, 0.55, 0.03]
+mottle = 0.10
+
+# As wide as its neighbours let it be.
+[[assembly.part]]
+name = "cushion"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.063
+width = 0.19
+uneven = 0.6
+fit = 0.012
+profile = [[0.0, 0.0], [0.93, 0.0], [0.985, 0.22], [1.0, 0.48], [0.965, 0.72], [0.86, 0.92], [0.66, 1.02], [0.36, 1.0], [0.17, 0.90], [0.10, 0.80], [0.06, 0.80], [0.0, 0.84]]
+lumps = [0.006, 20]
+sides = 48
+rings = 30
+color = [0.018, 0.015, 0.045]
+foot_color = [0.42, 0.12, 0.015]
+foot_to = 0.80
+mottle = 0.3
+grows = [{ part = "pore", arrange = "along", from = 0.80, to = 0.80, sink = 1.0, jitter = 0.0 }]
+
+[[assembly.part]]
+name = "pore"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.005
+width = 0.013
+profile = [[0.0, 0.0], [1.0, 0.0], [1.0, 0.7], [0.8, 1.0], [0.5, 0.9], [0.2, 0.5], [0.0, 0.4]]
+sides = 14
+rings = 10
+color = [0.40, 0.33, 0.25]
+foot_color = [0.10, 0.07, 0.06]
+foot_to = 0.7
+
+[[assembly.part]]
+name = "button"
+shape = "turned"
+material = "bark"
+variants = 6
+length = 0.036
+width = 0.042
+uneven = 1.0
+profile = [[0.0, -0.1], [0.9, -0.1], [1.0, 0.3], [0.88, 0.72], [0.5, 0.98], [0.15, 0.95], [0.0, 0.88]]
+sides = 20
+rings = 14
+color = [0.030, 0.024, 0.065]
+foot_color = [0.42, 0.13, 0.02]
+foot_to = 0.75
+
+[[assembly.part]]
+name = "runner"
+shape = "stem"
+material = "flesh"
+variants = 6
+length = 0.15
+width = 0.005
+uneven = 1.0
+outline = [[0.0, 1.0], [0.9, 0.8], [1.0, 0.4]]
+wiggle = 14
+sides = 6
+rings = 14
+color = [0.66, 0.64, 0.56]

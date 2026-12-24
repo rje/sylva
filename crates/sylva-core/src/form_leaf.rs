@@ -36,10 +36,43 @@ pub struct LeafTeeth {
     pub double: bool,
 }
 
+/// Leaflets of a compound leaf. `foliage.leaf_length` is then the whole leaf without its stalk, and the `outline` that of one leaflet.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct LeafDivision {
+    /// Leaflets spread like fingers from the end of the stalk; otherwise they stand in pairs along it.
+    pub fingers: bool,
+    /// Fewest and most pairs of leaflets, or of side stalks if the leaf is divided twice. With `fingers`, the number of leaflets.
+    pub pairs: [u32; 2],
+    /// A single leaflet closes the end of the leaf.
+    pub end: bool,
+    /// Fewest and most pairs of leaflets on each side stalk; `[0, 0]` = divided once.
+    pub twice: [u32; 2],
+    /// Length of the longest side stalk as a share of the leaf's.
+    pub side: f32,
+    /// Usual length and width of a leaflet in metres; `individuals.leaflet_length` and `leaflet_width` override it.
+    pub leaflet: [f32; 2],
+    /// Angle between leaflet or side stalk and the leaf's stalk, in degrees. With `fingers`, that of the outermost ones.
+    pub angle: f32,
+    /// How far leaflets hang: 0 = level, 1 = steeply down.
+    pub droop: f32,
+    /// How much smaller the leaflets nearest the foot are.
+    pub taper: f32,
+}
+
+impl Default for LeafDivision {
+    fn default() -> Self {
+        Self { fingers: false, pairs: [4, 5], end: true, twice: [0, 0], side: 0.35, leaflet: [0.07, 0.03], angle: 62.0, droop: 0.15, taper: 0.2 }
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct LeafForm {
     pub outline: LeafOutline,
+    /// For leaves made of leaflets.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub divided: Option<LeafDivision>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub teeth: Option<LeafTeeth>,
     /// Usual length of the stalk in metres; `individuals.petiole_length` overrides it.
@@ -62,6 +95,7 @@ impl Default for LeafForm {
     fn default() -> Self {
         Self {
             outline: LeafOutline::Curve { curve: LeafCurve::Sine, power: 0.75, base: 1.0, gain: 0.0 },
+            divided: None,
             teeth: None,
             petiole: 0.008,
             petiole_color: None,

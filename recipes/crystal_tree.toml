@@ -1,0 +1,201 @@
+# Sylva Species Recipe — Crystal Tree (invented)
+# Sizes come from the sources in quality/species/crystal_tree.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "crystal_tree"
+display_name = "Crystal Tree (invented)"
+family = "broadleaf"
+solver = "succulent"
+default_seed = 8528
+accent_roughness = 0.08
+static = true
+
+[growth]
+height = 6.4
+crown_radius = 3.2
+crown_base = 0.0
+trunk_radius = 0.18
+exposed_roots = 0
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[bark]
+style = "smooth_grey"
+base_color = [0.09, 0.11, 0.14]
+crevice_color = [0.05, 0.06, 0.08]
+upper_color = [0.09, 0.11, 0.14]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.3
+leaf_width = 0.3
+twig_length = 0.6
+summer_color = [0.6, 0.55, 0.42]
+spring_color = [0.6, 0.55, 0.42]
+autumn_color = [0.6, 0.55, 0.42]
+sss_color = [0.99, 0.91, 0.702]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [5.4, 7.6]
+trunk_width = [0.28, 0.42]
+
+[assembly]
+veins = "plain"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "trunk", arrange = "ground", count = [[1, 1]], jitter = 0.0 },
+  { part = "plate", arrange = "ground", count = [[22, 34]], reach = [1.6, 3.2], lean = [0, 7], sink = 0.0, jitter = 1.0, inherit = false },
+]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.5
+width = 0.36
+uneven = 0.0
+sides = 6
+rings = 26
+facets = true
+joints = { every = [0.10, 0.16], depth = 0.012, wide = 0.3 }
+color = [0.092, 0.112, 0.142]
+mottle = 0.3
+grows = [
+  { part = "slope", arrange = "tip", count = [[3, 3]], turn = 120, rise = [60, 60], compass = 6, sink = 0.4, jitter = 0.0 },
+  { part = "level", count = [[2, 3]], from = 0.55, to = 0.85, turn = 180, rise = [0, 0], compass = 6, sink = 0.6, jitter = 0.0, clear = 0.2 },
+  { part = "leader", arrange = "tip", rise = [90, 90], sink = 0.4, jitter = 0.0 },
+  { part = "crust", arrange = "tip", sink = 0.0, size = [1.25, 1.25], jitter = 0.0 },
+]
+
+[[assembly.part]]
+name = "leader"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.0
+width = 0.23
+uneven = 0.6
+sides = 6
+rings = 2
+facets = true
+color = [0.092, 0.112, 0.142]
+grows = [
+  { part = "leader", arrange = "tip", count = [[1, 1]], rise = [90, 90], shrink = 0.80, sink = 0.4, jitter = 0.0, generations = [0, 1] },
+  { part = "slope", arrange = "tip", count = [[2, 3]], turn = 120, rise = [60, 60], compass = 6, size = [0.72, 0.72], sink = 0.4, jitter = 0.0 },
+  { part = "level", arrange = "tip", count = [[2, 3]], turn = 120, rise = [0, 0], compass = 6, size = [0.75, 0.75], sink = 0.4, jitter = 0.0 },
+  { part = "crust", arrange = "tip", sink = 0.0, size = [0.8, 0.8], jitter = 0.0 },
+]
+
+# Steep and level pieces follow each other like stairs.
+[[assembly.part]]
+name = "slope"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.88
+width = 0.19
+uneven = 0.9
+sides = 6
+rings = 2
+facets = true
+color = [0.092, 0.112, 0.142]
+grows = [
+  { part = "level", arrange = "tip", count = [[2, 2], [1, 2]], turn = 60, rise = [0, 0], compass = 6, shrink = 0.78, sink = 0.4, jitter = 0.2, generations = [0, 2] },
+  { part = "slope", arrange = "tip", count = [[0, 1]], turn = 60, rise = [60, 60], compass = 6, shrink = 0.75, sink = 0.4, jitter = 0.2, generations = [0, 1] },
+  { part = "crust", arrange = "tip", sink = 0.0, size = [0.66, 0.66], jitter = 0.0 },
+  { part = "plate", arrange = "tip", upright = 1.0, compass = 6, sink = -0.1, jitter = 0.7, inherit = false, ends = true },
+]
+
+[[assembly.part]]
+name = "level"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.86
+width = 0.15
+uneven = 0.9
+sides = 6
+rings = 2
+facets = true
+color = [0.092, 0.112, 0.142]
+grows = [
+  { part = "slope", arrange = "tip", count = [[1, 2], [1, 2], [0, 1]], turn = 60, rise = [60, 60], compass = 6, shrink = 0.78, sink = 0.4, jitter = 0.2, generations = [0, 2] },
+  { part = "level", arrange = "tip", count = [[1, 1], [1, 1], [0, 1]], turn = 60, rise = [0, 0], compass = 6, shrink = 0.8, sink = 0.4, jitter = 0.2, generations = [0, 2] },
+  { part = "crust", arrange = "tip", sink = 0.0, size = [0.55, 0.55], jitter = 0.0 },
+  { part = "twig", arrange = "tip", count = [[2, 3]], turn = 60, rise = [0, 0], compass = 6, sink = 0.4, jitter = 0.4, inherit = false },
+  { part = "twig", count = [[0, 1]], from = 0.5, to = 0.9, turn = 180, flat = true, rise = [0, 0], compass = 6, sink = 0.6, jitter = 0.4, inherit = false },
+]
+
+[[assembly.part]]
+name = "twig"
+shape = "stem"
+material = "bark"
+variants = 4
+length = 0.32
+width = 0.030
+uneven = 1.0
+sides = 6
+rings = 3
+facets = true
+color = [0.082, 0.102, 0.132]
+grows = [{ part = "plate", arrange = "tip", upright = 1.0, sink = -0.2, jitter = 0.9, inherit = false }]
+
+# White mineral on the corners.
+[[assembly.part]]
+name = "crust"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.10
+width = 0.36
+profile = [[0.0, -0.9], [0.7, -0.9], [1.0, -0.3], [1.0, 0.3], [0.7, 0.8], [0.0, 0.9]]
+lumps = [0.05, 6]
+sides = 7
+rings = 6
+facets = true
+color = [0.72, 0.71, 0.67]
+mottle = 0.3
+
+# Clear in the brief; Sylva has no see-through material, so it is a pale, glossy tea colour with the green film below.
+[[assembly.part]]
+name = "plate"
+shape = "turned"
+material = "flesh"
+variants = 8
+length = 0.016
+width = 0.31
+uneven = 1.6
+profile = [[0.0, 0.0], [0.88, 0.0], [1.0, 0.45], [0.94, 1.0], [0.0, 1.0]]
+sides = 6
+rings = 9
+facets = true
+color = [0.66, 0.60, 0.47]
+under_color = [0.20, 0.24, 0.085]
+edge_color = [0.82, 0.80, 0.72]
+edge = 0.10
+mottle = 0.10
+grows = [{ part = "needle", arrange = "tip", sink = 0.0, seasons = ["summer"], chance = 0.35 }]
+
+[[assembly.part]]
+name = "needle"
+shape = "stem"
+material = "flesh"
+variants = 2
+length = 0.05
+width = 0.008
+outline = [[0.0, 1.0], [0.7, 0.9], [1.0, 0.05]]
+sides = 6
+rings = 4
+facets = true
+color = [0.80, 0.80, 0.78]

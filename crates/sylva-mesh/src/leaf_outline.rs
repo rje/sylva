@@ -211,7 +211,7 @@ mod tests {
             let m = blade(&form, &mut LineageRng::new(3), [0.08, 0.06], [Some(Vec3::ONE), None], false);
             let (lo, hi) = m.positions.iter().fold((Vec3::MAX, Vec3::MIN), |(l, h), p| (l.min(*p), h.max(*p)));
             assert!((hi.x - lo.x - 0.06).abs() < 0.008 && (hi.z - 0.08).abs() < 0.004, "{lo} {hi}");
-            for t in m.indices.chunks_exact(3) {
+            for t in m.indices.as_chunks::<3>().0 {
                 let [a, b, c] = [0, 1, 2].map(|k| m.positions[t[k] as usize]);
                 let up = (b - a).cross(c - a);
                 assert!(up.y > 0.0, "{a} {b} {c}");

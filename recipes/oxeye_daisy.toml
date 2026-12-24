@@ -1,0 +1,142 @@
+# Sylva Species Recipe — Oxeye Daisy (Leucanthemum vulgare) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "oxeye_daisy"
+display_name = "Oxeye Daisy (Leucanthemum vulgare)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7218
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.52                      # top of the tallest stem (m)
+crown_radius = 0.2
+crown_base = 0.0
+trunk_radius = 0.0016                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.07
+rate = 1.4
+gust = 0.45
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.13, 0.19, 0.055]
+crevice_color = [0.0715, 0.1045, 0.0303]
+upper_color = [0.13, 0.19, 0.055]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.085
+leaf_width = 0.021
+twig_length = 0.3
+summer_color = [0.055, 0.12, 0.028]
+spring_color = [0.07, 0.145, 0.03]
+autumn_color = [0.06, 0.115, 0.028]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A low tuft of spoon-shaped toothed leaves and thin stems, each with one white daisy on a long bare top.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "leafy"]
+dry_color = [0.30, 0.21, 0.11]
+ripe_dry = 0.6
+foot = 0.055
+
+[forb.leaf.spoon]
+outline = [[0.0, 0.0, 0.16], [0.25, 0.25, 0.28], [0.48, 0.48, 0.72], [0.7, 0.7, 1.0], [0.88, 0.88, 0.74], [1.0, 1.0, 0.0]]
+teeth = { count = 7, depth = 0.38, lean = 0.3, double = false }
+stalk = 0.035
+stalk_radius = 0.0009
+bend = 40.0
+fold = 12.0
+grid = [14, 2]
+[forb.leaf.stem]
+size = [0.62, 0.42]
+outline = [[0.0, 0.0, 0.85], [0.12, 0.12, 0.55], [0.4, 0.4, 0.72], [0.7, 0.7, 1.0], [0.88, 0.88, 0.66], [1.0, 1.0, 0.0]]
+teeth = { count = 8, depth = 0.36, lean = 0.3, double = false }
+bend = 36.0
+fold = 14.0
+grid = [14, 2]
+
+[[forb.tuft]]
+leaf = "spoon"
+count = 7.0
+leaves = 9.0
+rise = [16.0, 66.0]
+scale = [1.0, 0.7]
+radius = 0.004
+
+[[forb.stem]]
+count = 13.0
+height = [0.66, 1.0]
+radius = [1.0, 0.65]
+lean = [2.0, 15.0]
+bow = 12.0
+crooked = 0.022
+variants = 7
+leaves = [{ leaf = "stem", count = 9.0, span = [0.06, 0.62], rise = [36.0, 52.0], scale = [1.1, 0.95, 0.45] }]
+[[forb.stem.head]]
+kind = "single"
+open = "daisy"
+bud = "bud"
+fruit = "spent"
+shown = [0.0, 0.88]
+face = 0.18
+stray = 20.0
+
+[[forb.bloom.daisy.solid]]           # the green cup of bracts
+profile = [[0.0010, -0.0010], [0.0040, 0.0006], [0.0068, 0.0030], [0.0074, 0.0052], [0.0066, 0.0064], [0.0030, 0.0072]]
+sides = 18
+ribs = [9.0, 0.05]
+color = [0.10, 0.15, 0.045]
+top_color = [0.62, 0.42, 0.02]
+[[forb.bloom.daisy.petals]]
+count = 23.0
+size = [0.0175, 0.0056]
+shape = [[0.0, 0.5], [0.3, 0.85], [0.75, 1.0], [0.94, 0.85], [1.0, 0.55]]
+cut = [3.0, 0.05]
+radius = [0.0062, 0.0062]
+height = [0.0050, 0.0050]
+rise = [10.0, 10.0]
+bend = [22.0, 22.0]
+cup = -12.0
+color = [0.85, 0.86, 0.84]
+grid = [6, 7]
+[[forb.bloom.daisy.florets]]
+count = 210.0
+core = [0.0070, 0.0022]
+height = 0.0056
+length = [0.0011, 0.0019]
+fan = 0.35
+width = 0.0011
+shape = [0.8, 0.9, 1.0]
+color = [0.74, 0.47, 0.015]
+eye_color = [0.56, 0.42, 0.03]
+sides = 4
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0010, -0.0010], [0.0044, 0.001], [0.0062, 0.004], [0.0050, 0.007], [0.0016, 0.0085]]
+sides = 14
+ribs = [7.0, 0.07]
+color = [0.12, 0.17, 0.05]
+top_color = [0.50, 0.50, 0.30]
+[[forb.bloom.spent.solid]]
+profile = [[0.0010, -0.0010], [0.0040, 0.0006], [0.0068, 0.0030], [0.0076, 0.0055], [0.0062, 0.0082], [0.0020, 0.0100]]
+sides = 14
+rough = 0.08
+color = [0.17, 0.12, 0.06]
+top_color = [0.13, 0.085, 0.04]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.38, 0.78]
+leaf_length = [0.06, 0.118]
+leaf_width = [0.015, 0.03]
+stem_count = [8, 24]

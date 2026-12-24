@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 34 curated recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 178 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -50,6 +50,160 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("weathered_snag", include_str!("../../../recipes/weathered_snag.toml")),
     ("fallen_log", include_str!("../../../recipes/fallen_log.toml")),
     ("forest_floor_debris", include_str!("../../../recipes/forest_floor_debris.toml")),
+    // Added on 24 December 2026: broadleaf
+    ("apple_tree", include_str!("../../../recipes/apple_tree.toml")),
+    ("arabica_coffee", include_str!("../../../recipes/arabica_coffee.toml")),
+    ("banyan_fig", include_str!("../../../recipes/banyan_fig.toml")),
+    ("baobab", include_str!("../../../recipes/baobab.toml")),
+    ("black_alder", include_str!("../../../recipes/black_alder.toml")),
+    ("black_poplar", include_str!("../../../recipes/black_poplar.toml")),
+    ("blue_gum", include_str!("../../../recipes/blue_gum.toml")),
+    ("breadfruit", include_str!("../../../recipes/breadfruit.toml")),
+    ("carob_tree", include_str!("../../../recipes/carob_tree.toml")),
+    ("common_ash", include_str!("../../../recipes/common_ash.toml")),
+    ("common_hawthorn", include_str!("../../../recipes/common_hawthorn.toml")),
+    ("common_walnut", include_str!("../../../recipes/common_walnut.toml")),
+    ("cork_oak", include_str!("../../../recipes/cork_oak.toml")),
+    ("crystal_tree", include_str!("../../../recipes/crystal_tree.toml")),
+    ("european_beech", include_str!("../../../recipes/european_beech.toml")),
+    ("european_hornbeam", include_str!("../../../recipes/european_hornbeam.toml")),
+    ("european_spindle", include_str!("../../../recipes/european_spindle.toml")),
+    ("ginkgo", include_str!("../../../recipes/ginkgo.toml")),
+    ("guelder_rose", include_str!("../../../recipes/guelder_rose.toml")),
+    ("jacaranda", include_str!("../../../recipes/jacaranda.toml")),
+    ("kapok_tree", include_str!("../../../recipes/kapok_tree.toml")),
+    ("london_plane", include_str!("../../../recipes/london_plane.toml")),
+    ("mango_tree", include_str!("../../../recipes/mango_tree.toml")),
+    ("quaking_aspen", include_str!("../../../recipes/quaking_aspen.toml")),
+    ("rain_tree", include_str!("../../../recipes/rain_tree.toml")),
+    ("red_mangrove", include_str!("../../../recipes/red_mangrove.toml")),
+    ("river_birch", include_str!("../../../recipes/river_birch.toml")),
+    ("sea_buckthorn", include_str!("../../../recipes/sea_buckthorn.toml")),
+    ("small_leaved_linden", include_str!("../../../recipes/small_leaved_linden.toml")),
+    ("southern_magnolia", include_str!("../../../recipes/southern_magnolia.toml")),
+    ("sweet_chestnut", include_str!("../../../recipes/sweet_chestnut.toml")),
+    ("sweet_orange", include_str!("../../../recipes/sweet_orange.toml")),
+    ("sycamore_maple", include_str!("../../../recipes/sycamore_maple.toml")),
+    ("twisted_hollow_tree", include_str!("../../../recipes/twisted_hollow_tree.toml")),
+    ("umbrella_thorn", include_str!("../../../recipes/umbrella_thorn.toml")),
+    ("white_willow", include_str!("../../../recipes/white_willow.toml")),
+    ("wild_cherry", include_str!("../../../recipes/wild_cherry.toml")),
+    ("world_tree", include_str!("../../../recipes/world_tree.toml")),
+    ("wych_elm", include_str!("../../../recipes/wych_elm.toml")),
+    ("yoshino_cherry", include_str!("../../../recipes/yoshino_cherry.toml")),
+    // Added on 24 December 2026: conifer
+    ("bald_cypress", include_str!("../../../recipes/bald_cypress.toml")),
+    ("common_juniper", include_str!("../../../recipes/common_juniper.toml")),
+    ("douglas_fir", include_str!("../../../recipes/douglas_fir.toml")),
+    ("european_larch", include_str!("../../../recipes/european_larch.toml")),
+    ("mountain_pine", include_str!("../../../recipes/mountain_pine.toml")),
+    ("silver_fir", include_str!("../../../recipes/silver_fir.toml")),
+    ("stone_pine", include_str!("../../../recipes/stone_pine.toml")),
+    ("swiss_stone_pine", include_str!("../../../recipes/swiss_stone_pine.toml")),
+    ("western_red_cedar", include_str!("../../../recipes/western_red_cedar.toml")),
+    // Added on 24 December 2026: fern
+    ("maidenhair_fern", include_str!("../../../recipes/maidenhair_fern.toml")),
+    ("staghorn_fern", include_str!("../../../recipes/staghorn_fern.toml")),
+    // Added on 24 December 2026: fungi
+    ("alien_carpet", include_str!("../../../recipes/alien_carpet.toml")),
+    ("giant_glowcap", include_str!("../../../recipes/giant_glowcap.toml")),
+    ("reindeer_lichen", include_str!("../../../recipes/reindeer_lichen.toml")),
+    ("shelf_fungus_tower", include_str!("../../../recipes/shelf_fungus_tower.toml")),
+    ("sphagnum_moss", include_str!("../../../recipes/sphagnum_moss.toml")),
+    ("spore_shrub", include_str!("../../../recipes/spore_shrub.toml")),
+    ("star_moss", include_str!("../../../recipes/star_moss.toml")),
+    // Added on 24 December 2026: grass
+    ("asian_rice", include_str!("../../../recipes/asian_rice.toml")),
+    ("broadleaf_cattail", include_str!("../../../recipes/broadleaf_cattail.toml")),
+    ("broadleaf_plantain", include_str!("../../../recipes/broadleaf_plantain.toml")),
+    ("common_bluebell", include_str!("../../../recipes/common_bluebell.toml")),
+    ("common_reed", include_str!("../../../recipes/common_reed.toml")),
+    ("cotton_grass", include_str!("../../../recipes/cotton_grass.toml")),
+    ("feather_grass", include_str!("../../../recipes/feather_grass.toml")),
+    ("maize", include_str!("../../../recipes/maize.toml")),
+    ("marram_grass", include_str!("../../../recipes/marram_grass.toml")),
+    ("singing_reeds", include_str!("../../../recipes/singing_reeds.toml")),
+    ("soft_rush", include_str!("../../../recipes/soft_rush.toml")),
+    ("wild_garlic", include_str!("../../../recipes/wild_garlic.toml")),
+    ("yellow_iris", include_str!("../../../recipes/yellow_iris.toml")),
+    // Added on 24 December 2026: herbaceous
+    ("banana_plant", include_str!("../../../recipes/banana_plant.toml")),
+    ("bird_of_paradise", include_str!("../../../recipes/bird_of_paradise.toml")),
+    ("cabbage", include_str!("../../../recipes/cabbage.toml")),
+    ("common_dandelion", include_str!("../../../recipes/common_dandelion.toml")),
+    ("common_poppy", include_str!("../../../recipes/common_poppy.toml")),
+    ("cornflower", include_str!("../../../recipes/cornflower.toml")),
+    ("creeping_thistle", include_str!("../../../recipes/creeping_thistle.toml")),
+    ("edelweiss", include_str!("../../../recipes/edelweiss.toml")),
+    ("fireweed", include_str!("../../../recipes/fireweed.toml")),
+    ("foxglove", include_str!("../../../recipes/foxglove.toml")),
+    ("giant_kelp", include_str!("../../../recipes/giant_kelp.toml")),
+    ("lobster_claw_heliconia", include_str!("../../../recipes/lobster_claw_heliconia.toml")),
+    ("moss_campion", include_str!("../../../recipes/moss_campion.toml")),
+    ("moth_orchid", include_str!("../../../recipes/moth_orchid.toml")),
+    ("oxeye_daisy", include_str!("../../../recipes/oxeye_daisy.toml")),
+    ("primrose", include_str!("../../../recipes/primrose.toml")),
+    ("pumpkin_vine", include_str!("../../../recipes/pumpkin_vine.toml")),
+    ("sacred_lotus", include_str!("../../../recipes/sacred_lotus.toml")),
+    ("stinging_nettle", include_str!("../../../recipes/stinging_nettle.toml")),
+    ("taro", include_str!("../../../recipes/taro.toml")),
+    ("tomato_plant", include_str!("../../../recipes/tomato_plant.toml")),
+    ("torch_ginger", include_str!("../../../recipes/torch_ginger.toml")),
+    ("tree_philodendron", include_str!("../../../recipes/tree_philodendron.toml")),
+    ("water_hyacinth", include_str!("../../../recipes/water_hyacinth.toml")),
+    ("white_clover", include_str!("../../../recipes/white_clover.toml")),
+    ("white_water_lily", include_str!("../../../recipes/white_water_lily.toml")),
+    ("wood_anemone", include_str!("../../../recipes/wood_anemone.toml")),
+    // Added on 24 December 2026: palm
+    ("alien_umbrella_tree", include_str!("../../../recipes/alien_umbrella_tree.toml")),
+    ("dragon_tree", include_str!("../../../recipes/dragon_tree.toml")),
+    ("joshua_tree", include_str!("../../../recipes/joshua_tree.toml")),
+    ("travellers_palm", include_str!("../../../recipes/travellers_palm.toml")),
+    // Added on 24 December 2026: shrub
+    ("bigleaf_hydrangea", include_str!("../../../recipes/bigleaf_hydrangea.toml")),
+    ("bilberry", include_str!("../../../recipes/bilberry.toml")),
+    ("black_elder", include_str!("../../../recipes/black_elder.toml")),
+    ("blackthorn", include_str!("../../../recipes/blackthorn.toml")),
+    ("bog_myrtle", include_str!("../../../recipes/bog_myrtle.toml")),
+    ("bramble", include_str!("../../../recipes/bramble.toml")),
+    ("buttonbush", include_str!("../../../recipes/buttonbush.toml")),
+    ("common_hazel", include_str!("../../../recipes/common_hazel.toml")),
+    ("common_lilac", include_str!("../../../recipes/common_lilac.toml")),
+    ("common_myrtle", include_str!("../../../recipes/common_myrtle.toml")),
+    ("crowberry", include_str!("../../../recipes/crowberry.toml")),
+    ("dog_rose", include_str!("../../../recipes/dog_rose.toml")),
+    ("dwarf_birch", include_str!("../../../recipes/dwarf_birch.toml")),
+    ("european_holly", include_str!("../../../recipes/european_holly.toml")),
+    ("forsythia", include_str!("../../../recipes/forsythia.toml")),
+    ("garden_croton", include_str!("../../../recipes/garden_croton.toml")),
+    ("garden_privet", include_str!("../../../recipes/garden_privet.toml")),
+    ("glass_thornbush", include_str!("../../../recipes/glass_thornbush.toml")),
+    ("grey_willow", include_str!("../../../recipes/grey_willow.toml")),
+    ("gum_rockrose", include_str!("../../../recipes/gum_rockrose.toml")),
+    ("heather", include_str!("../../../recipes/heather.toml")),
+    ("japanese_camellia", include_str!("../../../recipes/japanese_camellia.toml")),
+    ("labrador_tea", include_str!("../../../recipes/labrador_tea.toml")),
+    ("lantern_bush", include_str!("../../../recipes/lantern_bush.toml")),
+    ("lingonberry", include_str!("../../../recipes/lingonberry.toml")),
+    ("mastic_shrub", include_str!("../../../recipes/mastic_shrub.toml")),
+    ("ocotillo", include_str!("../../../recipes/ocotillo.toml")),
+    ("oleander", include_str!("../../../recipes/oleander.toml")),
+    ("red_osier_dogwood", include_str!("../../../recipes/red_osier_dogwood.toml")),
+    ("rosemary", include_str!("../../../recipes/rosemary.toml")),
+    ("spanish_broom", include_str!("../../../recipes/spanish_broom.toml")),
+    ("tendril_shrub", include_str!("../../../recipes/tendril_shrub.toml")),
+    // Added on 24 December 2026: succulent
+    ("aloe_vera", include_str!("../../../recipes/aloe_vera.toml")),
+    ("ember_tree", include_str!("../../../recipes/ember_tree.toml")),
+    ("golden_barrel_cactus", include_str!("../../../recipes/golden_barrel_cactus.toml")),
+    ("prickly_pear", include_str!("../../../recipes/prickly_pear.toml")),
+    ("tank_bromeliad", include_str!("../../../recipes/tank_bromeliad.toml")),
+    ("tree_euphorbia", include_str!("../../../recipes/tree_euphorbia.toml")),
+    // Added on 24 December 2026: vine
+    ("golden_pothos", include_str!("../../../recipes/golden_pothos.toml")),
+    ("honeysuckle", include_str!("../../../recipes/honeysuckle.toml")),
+    ("monkey_ladder_liana", include_str!("../../../recipes/monkey_ladder_liana.toml")),
+    ("monstera", include_str!("../../../recipes/monstera.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -104,20 +258,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn all_34_recipes_parse_and_cover_11_families() {
+    fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 34, "Expected 34 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 178, "Expected 178 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());
         }
         assert_eq!(fams.len(), 11, "Expected 11 families, got {:?}", fams);
-        let fl = load_builtin("fallen_log").expect("fallen_log parses");
-        assert_eq!(
-            fl.accent_color,
-            Some([0.64, 0.48, 0.30]),
-            "fallen_log accent_color must sit in top-level TOML table"
-        );
+        // Fields after a table's header would silently belong to that table.
+        let cap = load_builtin("amanita_mushroom").expect("the fly agaric parses").accent_color;
+        assert_eq!(cap, Some([0.48, 0.02, 0.015]), "accent_color must stand above the first table");
     }
 
     #[test]
@@ -126,7 +277,7 @@ mod tests {
         for r in load_all_builtin().unwrap() {
             let back = SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap();
             assert_eq!(back.collar, r.collar, "{}", r.id);
-            if r.collar != Default::default() {
+            if r.collar != Default::default() && BUILTIN_RECIPES[..FIRST].iter().any(|(id, _)| *id == r.id) {
                 shaped.push(r.id);
             }
         }
@@ -165,11 +316,20 @@ strength = 0.6
         assert_eq!(parsed.edits.len(), 3);
     }
 
+    /// The plants that existed when tables in the code moved into the recipes. Later plants choose their own numbers.
+    const FIRST: usize = 34;
+
     /// The recipes took these over from tables in the code; the numbers must be the same to the last bit.
     #[test]
     fn export_fields_hold_what_the_code_used_to_say() {
         for r in load_all_builtin().unwrap() {
             let id = r.id.as_str();
+            // An exported recipe says the same.
+            let back = SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap();
+            assert_eq!((back.is_static, back.wind, back.lod), (r.is_static, r.wind, r.lod), "{id}");
+            if !BUILTIN_RECIPES[..FIRST].iter().any(|(first, _)| *first == id) {
+                continue;
+            }
             assert_eq!(r.is_static, matches!(id, "weathered_snag" | "fallen_log" | "forest_floor_debris"), "{id}");
             assert_eq!(r.is_tree(), matches!(r.family.as_str(), "broadleaf" | "conifer"), "{id}");
             let wind: [f32; 3] = match r.family.as_str() {
@@ -185,9 +345,6 @@ strength = 0.6
             for height in [2.4, 2.5, 30.0] {
                 assert_eq!(sylva_core::impostor_recommended(&r, height), height >= 2.5 && !small, "{id} at {height} m");
             }
-            // An exported recipe says the same.
-            let back = SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap();
-            assert_eq!((back.is_static, back.wind, back.lod), (r.is_static, r.wind, r.lod), "{id}");
         }
     }
 }

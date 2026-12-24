@@ -1,0 +1,224 @@
+# Sylva Species Recipe — Water Hyacinth (Pontederia crassipes)
+# Sizes come from the sources in quality/species/water_hyacinth.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "water_hyacinth"
+display_name = "Water Hyacinth (Pontederia crassipes)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 8520
+accent_roughness = 0.6
+
+[growth]
+height = 0.78
+crown_radius = 0.42
+crown_base = 0.0
+trunk_radius = 0.03
+exposed_roots = 0
+
+[wind]
+sway = 0.01
+rate = 0.6
+gust = 0.2
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.17, 0.2, 0.08]
+crevice_color = [0.1, 0.09, 0.07]
+upper_color = [0.17, 0.2, 0.08]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.25
+leaf_width = 0.14
+twig_length = 0.25
+summer_color = [0.115, 0.255, 0.045]
+spring_color = [0.115, 0.255, 0.045]
+autumn_color = [0.115, 0.255, 0.045]
+sss_color = [0.35, 0.6, 0.1]
+roughness = 0.28
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+blade_length = [0.105, 0.150]
+blade_width = [0.115, 0.165]
+leaf_length = [0.20, 0.33]
+plant_length = [0.26, 0.38]
+
+[assembly]
+veins = "along"
+seedling = 0.2
+# growth.height counts from the lowest root tips; the water would stand at about 0.4 of it.
+[[assembly.part]]
+name = "plant"
+shape = "stem"
+variants = 0
+length = 0.33
+width = 0.002
+outline = [[0.0, 0.3], [1.0, 1.0]]
+sides = 3
+rings = 6
+color = [0.05, 0.03, 0.045]
+grows = [
+  { part = "rosette", arrange = "tip", sink = 0.0, lean = [0, 3] },
+]
+
+[[assembly.part]]
+name = "rosette"
+shape = "stem"
+variants = 0
+length = 0.030
+width = 0.030
+outline = [[0.0, 0.7], [0.5, 1.0], [1.0, 0.5]]
+color = [0.17, 0.20, 0.08]
+grows = [
+  { part = "leaf", count = [[10, 14]], from = 0.1, to = 0.95, lean = [4, 50], size = [0.72, 1.0], sink = 0.5, jitter = 0.7 },
+  { part = "spike", arrange = "tip", sink = 0.4, lean = [4, 4], seasons = ["summer", "autumn"], age = 0.6 },
+  { part = "root", count = [[46, 58]], from = 0.0, to = 0.4, lean = [150, 176], size = [0.7, 1.0], sink = 0.5, jitter = 1.0 },
+  { part = "runner", count = [[2, 3]], from = 0.3, to = 0.4, lean = [92, 98], sink = 0.5, jitter = 0.5, generations = [0, 0] },
+]
+
+[[assembly.part]]
+name = "runner"
+shape = "stem"
+variants = 0
+length = 0.25
+width = 0.009
+curl = [10, 20]
+sides = 8
+rings = 14
+color = [0.17, 0.10, 0.12]
+grows = [{ part = "rosette", arrange = "tip", upright = 1.0, size = [0.55, 0.8], sink = 0.0, jitter = 0.8, inherit = true }]
+
+# Swollen below the middle like a balloon.
+[[assembly.part]]
+name = "leaf"
+shape = "stem"
+variants = 10
+length = 0.25
+width = 0.042
+uneven = 0.8
+outline = [[0.0, 0.40], [0.10, 0.55], [0.30, 1.0], [0.45, 0.92], [0.65, 0.40], [0.85, 0.24], [1.0, 0.20]]
+curl = [-4, -14]
+sides = 14
+rings = 22
+color = [0.20, 0.32, 0.080]
+foot_color = [0.27, 0.26, 0.13]
+foot_to = 0.2
+grows = [{ part = "blade", arrange = "tip", lean = [-28, -28], turn = 0, sink = 0.4, jitter = 0.5, bake = true }]
+
+[[assembly.part]]
+name = "blade"
+shape = "paddle"
+length = 0.125
+width = 0.140
+uneven = 0.7
+outline = [[0.0, 0.45], [0.08, 0.78], [0.3, 1.0], [0.55, 0.98], [0.8, 0.72], [0.94, 0.38], [1.0, 0.12]]
+thickness = [[0.0, 0.03]]
+hollow = [70, 45]
+curl = [-15, -45]
+wave = [2, 0.02]
+cuts = { count = [1, 1], depth = [0.0, 0.0], gap = 0.0, slant = [100, 40] }
+sides = 12
+rings = 18
+color = [0.115, 0.255, 0.045]
+foot_color = [0.20, 0.32, 0.08]
+foot_to = 0.05
+mottle = 0.12
+
+[[assembly.part]]
+name = "spike"
+shape = "stem"
+material = "flesh"
+variants = 2
+length = 0.36
+width = 0.009
+outline = [[0.0, 1.2], [1.0, 0.5]]
+sides = 8
+rings = 14
+color = [0.20, 0.28, 0.10]
+grows = [{ part = "flower", count = [[11, 14]], from = 0.60, to = 0.98, lean = [35, 82], size = [0.85, 1.0], sink = 0.3, jitter = 0.5, bake = true }]
+
+[[assembly.part]]
+name = "flower"
+shape = "stem"
+material = "flesh"
+length = 0.020
+width = 0.005
+outline = [[0.0, 0.6], [1.0, 1.0]]
+sides = 6
+rings = 4
+color = [0.33, 0.25, 0.42]
+grows = [
+  { part = "petal", arrange = "whorl", count = [[5, 5]], from = 0.98, to = 0.98, lean = [62, 74], sink = 0.5, jitter = 0.3, bake = true },
+  { part = "eye_petal", arrange = "tip", turn = 180, lean = [-62, -62], sink = 0.3, jitter = 0.2, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.030
+width = 0.017
+outline = [[0.0, 0.35], [0.45, 0.95], [0.7, 1.0], [0.92, 0.6], [1.0, 0.2]]
+thickness = [[0.0, 0.0]]
+hollow = [25, 25]
+curl = [-25, -25]
+rings = 8
+sides = 6
+color = [0.50, 0.40, 0.74]
+foot_color = [0.36, 0.26, 0.62]
+mottle = 0.08
+
+[[assembly.part]]
+name = "eye_petal"
+shape = "paddle"
+material = "flesh"
+length = 0.032
+width = 0.022
+outline = [[0.0, 0.35], [0.45, 0.95], [0.7, 1.0], [0.92, 0.6], [1.0, 0.2]]
+thickness = [[0.0, 0.0]]
+hollow = [25, 25]
+curl = [-25, -25]
+rings = 14
+sides = 6
+color = [0.80, 0.60, 0.06]
+edge_color = [0.42, 0.32, 0.72]
+edge = 0.55
+tip_color = [0.47, 0.37, 0.74]
+tip_from = 0.55
+foot_color = [0.16, 0.13, 0.55]
+foot_to = 0.35
+mottle = 0.05
+
+# Feathered with fine side roots.
+[[assembly.part]]
+name = "root"
+shape = "stem"
+material = "flesh"
+variants = 6
+length = 0.27
+width = 0.0016
+uneven = 1.0
+outline = [[0.0, 1.0], [1.0, 0.3]]
+curl = [-14, 14]
+wiggle = 14
+sides = 4
+rings = 14
+color = [0.055, 0.032, 0.055]
+grows = [{ part = "hair", count = [[110, 120]], from = 0.05, to = 1.0, lean = [55, 75], size = [0.5, 1.0], sink = 0.5, jitter = 1.0, bake = true }]
+
+[[assembly.part]]
+name = "hair"
+shape = "stem"
+material = "flesh"
+length = 0.019
+width = 0.0008
+outline = [[0.0, 1.0], [1.0, 0.2]]
+sides = 3
+rings = 2
+color = [0.075, 0.045, 0.075]

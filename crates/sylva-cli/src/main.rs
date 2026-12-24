@@ -1,7 +1,12 @@
-//! Sylva headless CLI: `build`, `render`, `bench`, `list-species`.
+//! The `sylva` command.
 
+mod export;
+mod mcp;
+mod new;
 mod reference;
 mod review;
+mod speed;
+mod watch;
 mod yardstick;
 
 use anyhow::Result;
@@ -19,7 +24,7 @@ use sylva_species::{load_all_builtin, load_builtin, load_from_path_or_id, GALLER
 use sylva_usd::{export_asset_with_options, ExportOptions};
 
 #[derive(Parser)]
-#[command(name = "sylva", about = "Pure-Rust Nanite-quality procedural foliage generator with OpenUSD output")]
+#[command(name = "sylva", about = "Grows plants from recipes and exports them for game engines, Blender and USD")]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
@@ -221,6 +226,62 @@ enum Cmd {
         #[arg(long, default_value = "renders/views")]
         out: PathBuf,
     },
+    /// Start a recipe of your own from an existing one.
+    New {
+        /// Its id: small letters, digits and _, such as `downy_oak`.
+        name: String,
+        /// Built-in species ID or recipe file to start from.
+        #[arg(long)]
+        from: String,
+        /// Name for people. Default: made from the id.
+        #[arg(long)]
+        display_name: Option<String>,
+        /// File to write (default: `<name>.toml` here).
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
+    /// Draw a recipe again whenever its file is saved.
+    Watch {
+        recipe: PathBuf,
+        /// `sheet`, or a view of `sylva views`: plant, above, below, leaf_0.5m, leaf_3m, bark_0.5m, bark_3m, fork_3m.
+        #[arg(long, default_value = "sheet")]
+        view: String,
+        /// Pixels. A sheet is always 1600.
+        #[arg(long, default_value_t = 1000)]
+        size: u32,
+        #[arg(long, default_value_t = 512)]
+        tex_res: u32,
+        #[arg(long)]
+        seed: Option<u64>,
+        #[arg(long)]
+        age: Option<f32>,
+        #[arg(long)]
+        season: Option<String>,
+        /// Picture to write (default: `<recipe>.png` beside the recipe).
+        #[arg(long)]
+        out: Option<PathBuf>,
+        /// Draw once and stop. Exits with an error if the recipe has a mistake.
+        #[arg(long)]
+        once: bool,
+    },
+    /// Serve AI agents over stdin and stdout (Model Context Protocol).
+    Mcp {
+        /// The only folder it reads and writes files in.
+        folder: PathBuf,
+    },
+    /// Measure time and memory of each species, each in a process of its own.
+    Speed {
+        /// Species IDs or recipe paths (default: every built-in recipe).
+        species: Vec<String>,
+        #[arg(long, default_value_t = 2048)]
+        tex_res: u32,
+        /// Put the table into this file, between its two marks.
+        #[arg(long)]
+        write: Option<PathBuf>,
+        /// Measure one species in this process and print JSON.
+        #[arg(long, hide = true)]
+        one: bool,
+    },
     /// List built-in species recipe IDs.
     ListSpecies {
         /// Optional botanical family filter (e.g. broadleaf, conifer, fern, palm, fungi).
@@ -406,6 +467,34 @@ fn main() -> Result<()> {
                 }
             }
         }
+        Cmd::New { name, from, display_name, out } => {
+            let file = out.unwrap_or_else(|| PathBuf::from(format!("{name}.toml")));
+            anyhow::ensure!(!file.exists(), "{} exists already", file.display());
+            std::fs::write(&file, new::derive(&new::text_of(&from)?, &name, display_name.as_deref())?)?;
+            let f = file.display();
+            println!("Wrote {f}, a copy of {from} with its own id and seed.\n\nNext:");
+            println!("  sylva watch {f}            draws it each time you save the file");
+            println!("  sylva render --seeds {f}   four individuals side by side");
+            println!("  sylva verify {f} --gates 4 looks for holes and loose pieces");
+            println!("  sylva build {f} --gltf     exports it to out/{name}\n");
+            println!("Start with [growth] height and crown_radius. [individuals], if there is one, holds the ranges that other seeds draw from:");
+            println!("change both. The comments in the file explain the fields; docs/guide.md shows the whole way.");
+        }
+        Cmd::Watch { recipe, view, size, tex_res, seed, age, season, out, once } => {
+            anyhow::ensure!((128..=8192).contains(&tex_res) && tex_res.is_power_of_two(), "--tex-res must be a power of two in 128..=8192");
+            anyhow::ensure!((64..=4096).contains(&size), "--size must be from 64 to 4096");
+            let shot = watch::Shot { view, size, tex_res, seed, age, season: season.as_deref().map(parse_season).transpose()? };
+            watch::run(&recipe, &out.unwrap_or_else(|| recipe.with_extension("png")), &shot, once)?;
+        }
+        Cmd::Mcp { folder } => mcp::serve(&folder, std::io::stdin().lock(), std::io::stdout().lock())?,
+        Cmd::Speed { species, tex_res, write, one } => {
+            if one {
+                speed::one(&load_from_path_or_id(species.first().map_or("", String::as_str))?, tex_res)?;
+            } else {
+                let all = || sylva_species::list_builtin_ids().into_iter().map(String::from).collect();
+                speed::all(&if species.is_empty() { all() } else { species }, tex_res, write.as_deref())?;
+            }
+        }
         Cmd::ListSpecies { family, json } => {
             let mut recipes = load_all_builtin()?;
             recipes.sort_by(|a, b| a.family.cmp(&b.family).then_with(|| a.id.cmp(&b.id)));
@@ -480,35 +569,14 @@ fn main() -> Result<()> {
             recipe.season = sea;
             recipe.target = tgt;
             let asset = generate_hero(&recipe, s, a, sea, tex_res);
-            let include_impostor = if no_impostor {
-                false
-            } else if force_impostor {
-                true
-            } else {
-                sylva_core::impostor_recommended(&recipe, asset.drawn_height())
-            };
             let out_dir = out.unwrap_or_else(|| PathBuf::from(format!("out/{}", recipe.id)));
-            let t_usd = Instant::now();
-            let rep = export_asset_with_options(
-                &asset,
-                &recipe,
-                &out_dir,
-                ExportOptions { target: tgt, write_usdz: usdz, include_impostor, ue_external_refs },
-            )?;
-            let usd_ms = t_usd.elapsed().as_secs_f32() * 1000.0;
-            if gltf {
-                let impostor = sylva_core::impostor(&asset, &recipe).filter(|_| include_impostor);
-                for p in sylva_gltf::export(&asset, &sylva_core::collision::capsules(&asset.graph), impostor.as_ref(), &out_dir)? {
-                    println!("wrote {}", p.display());
-                }
-                let files = serde_json::json!({ "levels": format!("{}.gltf", recipe.id), "full": format!("{}_full.gltf", recipe.id) });
-                sylva_usd::add_to_manifest(&out_dir, "gltf", files)?;
+            let impostor = if no_impostor { Some(false) } else { force_impostor.then_some(true) };
+            let (rep, spent) = export::write(&asset, &recipe, &export::Order { target: tgt, usdz, gltf, ktx2, impostor, ue_external_refs }, &out_dir)?;
+            for p in rep.files.iter().filter(|p| p.extension().is_some_and(|e| e == "gltf")) {
+                println!("wrote {}", p.display());
             }
             if ktx2 {
-                let colours = if gltf { sylva_gltf::base_colors(&asset) } else { Vec::new() };
-                let made = sylva_ktx::plant::export(&asset, include_impostor, colours, &sylva_ktx::Modes56::default(), &out_dir)?;
-                println!("wrote {} compressed textures", made.len());
-                sylva_usd::add_to_manifest(&out_dir, "textures", serde_json::json!(made))?;
+                println!("wrote compressed textures to {}", out_dir.join("textures/ktx2").display());
             }
             println!(
                 "Built {} (seed {}, target={}, tex={}px) -> {} | eff={:.2}M tris | uniq={}K tris | protos={} | bones={} | inst={} | gen={:.1}ms | usd={:.1}ms | size={:.2}MB",
@@ -523,7 +591,7 @@ fn main() -> Result<()> {
                 asset.graph.skeleton.len(),
                 asset.organs().len(),
                 asset.timings.total,
-                usd_ms,
+                spent.usd,
                 rep.bytes_total as f32 / 1_048_576.0
             );
             if reference {
@@ -657,7 +725,7 @@ fn main() -> Result<()> {
                 for mut recipe in load_all_builtin()? {
                     apply_render_overrides(&mut recipe)?;
                     let s = seed.unwrap_or(recipe.default_seed);
-                    let asset = generate_hero(&recipe, s, recipe.age, recipe.season, tex_res);
+                    let asset = generate_with(&recipe, s, recipe.age, recipe.season, MeshOptions::hero_with_tex(tex_res).without_lods());
                     let img = render_contact_sheet(&renderer, &asset)?;
                     let p = out.join(format!("{}_sheet.png", recipe.id));
                     img.save(&p)?;
@@ -672,7 +740,8 @@ fn main() -> Result<()> {
                 let mut recipe = load_from_path_or_id(&sp)?;
                 apply_render_overrides(&mut recipe)?;
                 let s = seed.unwrap_or(recipe.default_seed);
-                let asset = generate_hero(&recipe, s, recipe.age, recipe.season, tex_res);
+                // The sheet shows no detail levels, and they take most of the time.
+                let asset = generate_with(&recipe, s, recipe.age, recipe.season, MeshOptions::hero_with_tex(tex_res).without_lods());
                 let img = render_contact_sheet(&renderer, &asset)?;
                 let p = out.join(format!("{}_sheet.png", recipe.id));
                 img.save(&p)?;

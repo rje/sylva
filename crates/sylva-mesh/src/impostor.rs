@@ -90,6 +90,7 @@ pub fn measure_bounds(asset: &GeneratedAsset) -> Bounds {
     Bounds { min_y, max_y, center, radius, radius_xz: rxz2.sqrt().max(0.02) }
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn bake_impostor(
     asset: &GeneratedAsset,
     recipe: Option<&SpeciesRecipe>,

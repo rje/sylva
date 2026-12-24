@@ -1,13 +1,9 @@
-//! Full Phase 4 `sylva-studio` — pure-Rust `eframe` + `egui` + `wgpu 30` interactive
-//! foliage authoring suite:
-//! - Quick Mode (11-family categorized browser, Style/Target/4K export, live Nanite Health)
-//! - Graph / Hierarchy DAG Mode (`Root → Trunk → Boughs → Branches → Twigs → 3D Leaves` + Forces)
-//! - Right Inspector w/ interactive Spline Curve Editors & isolated `wgpu` Leaf/Prototype Lab
-//! - Diagnostic Overlays (`PBR | Wire | Proto | Skel | Light`) + Wind presets
-//! - Gardener Scissor Tool (`prune_plane` w/ regrowth/debris preview) + Undo/Redo Edit Stack
-//! - Bottom Drawer (`Edit Stack | Seed Carousel | USD & usdchecker` + `Sync to usdview`)
-//! - Headless `--snapshot <out.png> --mode quick|graph|leaf_lab|sculpt`
-//! - Live stdio JSON-RPC 2.0 MCP server (`--mcp`)
+//! `sylva-studio`: a window for looking at plants and changing their recipes, made with `egui` and `wgpu`.
+//! docs/06-interactive-studio-ui.md lists what it can do. `--snapshot` draws the window into a file, `--mcp` serves AI agents
+//! (an older and smaller server than `sylva mcp`).
+
+mod fields;
+mod photo;
 
 use anyhow::{Context, Result};
 use clap::Parser;
@@ -21,7 +17,7 @@ use std::time::Instant;
 use sylva_core::{EditOp, GeneratedAsset, LeafShape, Season, SpeciesRecipe, StyleProfile, TargetProfile};
 use sylva_growth::grow_plant;
 use sylva_mesh::{mesh_plant, MeshOptions};
-use sylva_render::{Camera, DiagMode, GpuAsset, RenderSceneSettings, SylvaRenderer, ViewportTarget};
+use sylva_render::{Camera, DiagMode, GpuAsset, RenderSceneSettings, Representation, SylvaRenderer, ViewportTarget};
 use sylva_species::{list_builtin_ids, load_builtin, load_from_path_or_id};
 use sylva_usd::{export_asset_with_options, ExportOptions};
 
@@ -29,6 +25,8 @@ use sylva_usd::{export_asset_with_options, ExportOptions};
 enum StudioMode {
     Quick,
     Graph,
+    /// Every field of the recipe, and a reference photo if there is one.
+    Fields,
     #[value(name = "leaf_lab")]
     LeafLab,
     Sculpt,
@@ -43,6 +41,7 @@ impl StudioMode {
         match self {
             Self::Quick => "quick",
             Self::Graph => "graph",
+            Self::Fields => "fields",
             Self::LeafLab => "leaf_lab",
             Self::Sculpt => "sculpt",
             Self::SeedCarousel => "seed_carousel",
@@ -63,18 +62,28 @@ struct Args {
     /// Render the actual egui UI + live wgpu viewport headlessly to PNG and exit.
     #[arg(long)]
     snapshot: Option<PathBuf>,
-    /// UI mode for startup / `--snapshot`: `quick`, `graph`, `leaf_lab`, `sculpt`, `seed_carousel` (`seeds`), `usd_export` (`usd`).
+    /// UI mode for startup / `--snapshot`: `quick`, `graph`, `fields`, `leaf_lab`, `sculpt`, `seed_carousel` (`seeds`), `usd_export` (`usd`).
     #[arg(long, value_enum, default_value_t = StudioMode::Quick)]
     mode: StudioMode,
     /// Run as a stdio JSON-RPC 2.0 MCP server for AI-assisted foliage authoring.
     #[arg(long)]
     mcp: bool,
+    /// Folder with reference photos (JPEG or PNG) to show beside the plant. Default: `target/inputs/photos/<species>`.
+    #[arg(long)]
+    photos: Option<PathBuf>,
+    /// Start with this level of detail: `full`, `LOD0` to `LOD3` or `impostor`.
+    #[arg(long, default_value = "full")]
+    level: String,
+    /// Start with this wind, in metres per second as in the four buttons: 0, 2.5, 9 or 19.
+    #[arg(long, default_value_t = 0.0)]
+    wind: f32,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum UiMode {
     Quick,
     Graph,
+    Fields,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -243,6 +252,12 @@ struct StudioState {
     lock_leaf_aspect: bool,
     diag_mode: DiagMode,
     wind_preset: WindPreset,
+    /// The form of the plant to show, if it has it.
+    level: Representation,
+    fields: fields::Fields,
+    /// A value of the field tree is being dragged.
+    fields_dragging: bool,
+    photo: photo::Photo,
     seed: u64,
     age: f32,
     season: Season,
@@ -312,13 +327,14 @@ impl StudioState {
         let target = recipe.target;
         let asset = generate_sync(&recipe, seed, age, season, canopy_density, style, false);
         let carousel_seeds = [seed, seed + 17, seed + 101, seed + 307, seed + 773, seed + 1231];
-        let mut carousel_stats = [(asset.organs().len(), asset.graph.height()); 6];
+        let mut carousel_stats = [(0, 0.0); 6];
         carousel_stats[0] = (asset.organs().len(), asset.graph.height());
         let mut carousel_thumbs = vec![SeedThumb::default(); 6];
         carousel_thumbs[0] = build_seed_thumb(&asset.graph);
 
         let (ui_mode, show_right, show_bottom, scissor_active, drawer_tab) = match initial_mode {
             "graph" => (UiMode::Graph, true, true, false, DrawerTab::EditStack),
+            "fields" => (UiMode::Fields, false, false, false, DrawerTab::EditStack),
             "leaf_lab" => (UiMode::Quick, true, false, false, DrawerTab::SeedCarousel),
             "sculpt" => (UiMode::Quick, true, true, true, DrawerTab::EditStack),
             "seed_carousel" | "seeds" => (UiMode::Quick, false, true, false, DrawerTab::SeedCarousel),
@@ -343,6 +359,10 @@ impl StudioState {
             lock_leaf_aspect: true,
             diag_mode: DiagMode::PbrSss,
             wind_preset: WindPreset::Calm,
+            level: Representation::Instanced,
+            fields: fields::Fields::default(),
+            fields_dragging: false,
+            photo: photo::Photo::default(),
             seed,
             age,
             season,
@@ -395,6 +415,20 @@ impl StudioState {
         s
     }
 
+    fn start_with(&mut self, args: &Args) -> Result<()> {
+        self.level = match args.level.to_ascii_lowercase().as_str() {
+            "full" => Representation::Instanced,
+            "impostor" => Representation::Impostor,
+            other => Representation::Lod(other.strip_prefix("lod").and_then(|n| n.parse().ok()).context("--level must be full, LOD0 to LOD3 or impostor")?),
+        };
+        let winds = [WindPreset::Calm, WindPreset::Breeze, WindPreset::Gust, WindPreset::Storm];
+        self.wind_preset = winds.into_iter().find(|w| w.speed() == args.wind).context("--wind must be 0, 2.5, 9 or 19")?;
+        self.photo.folder = args.photos.clone();
+        self.photo.look_for(&self.recipe.id);
+        self.photo.show = !self.photo.files.is_empty() && matches!(args.mode, StudioMode::Fields);
+        Ok(())
+    }
+
     fn frame_camera(&mut self) {
         let h = self.last_asset.graph.height().max(0.15);
         let r = ((self.last_asset.graph.bounds_max.x - self.last_asset.graph.bounds_min.x)
@@ -437,7 +471,63 @@ impl StudioState {
             wind_speed: self.wind_preset.speed(),
             diag_mode: self.diag_mode,
             dark_backdrop: false,
+            representation: self.shown_level(),
             ..Default::default()
+        }
+    }
+
+    /// The chosen level, or the full plant where there is none: drafts have no levels.
+    fn shown_level(&self) -> Representation {
+        let lods = self.last_asset.lods.as_ref();
+        let has = match self.level {
+            Representation::Instanced => true,
+            Representation::Lod(i) => lods.is_some_and(|l| i < l.levels.len()),
+            Representation::Impostor => lods.is_some_and(|l| l.impostor_atlas.is_some()),
+        };
+        if has { self.level } else { Representation::Instanced }
+    }
+
+    /// Takes over a recipe whose fields were edited.
+    fn apply_fields(&mut self, next: SpeciesRecipe, dragging: bool, act: &mut UiActions) {
+        if dragging {
+            self.begin_drag_snapshot();
+        } else if self.pre_drag_recipe.is_some() {
+            self.commit_drag_snapshot();
+        } else {
+            self.push_undo();
+        }
+        let before = self.pre_drag_recipe.take();
+        self.recipe = next;
+        self.sync_ui_from_recipe();
+        self.pre_drag_recipe = before;
+        self.fields_dragging = dragging;
+        self.mark_carousel_dirty();
+        self.refresh_dirty();
+        if dragging { act.changed_draft = true } else { act.changed_hero = true }
+    }
+
+    fn save(&mut self) {
+        let path = self.recipe_path.clone().unwrap_or_else(|| {
+            PathBuf::from(std::env::var("SYLVA_RECIPE_DIR").unwrap_or_else(|_| "out".into())).join(format!("{}.toml", self.recipe.id))
+        });
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let old = std::fs::read_to_string(&path).unwrap_or_default();
+        let kept = fields::keep_comments(&old, &self.recipe);
+        let lost = kept.is_none() && old.contains('#');
+        let saved = self.recipe.to_toml().map_err(|e| e.to_string()).and_then(|plain| {
+            std::fs::write(&path, kept.as_ref().unwrap_or(&plain)).map_err(|e| e.to_string())?;
+            Ok(plain)
+        });
+        match saved {
+            Ok(plain) => {
+                self.status_msg = format!("Saved recipe -> {}{}", path.display(), if lost { " (without the comments it had)" } else { "" });
+                self.recipe_path = Some(path);
+                self.saved_recipe_toml = plain;
+                self.dirty = false;
+            }
+            Err(e) => self.status_msg = format!("Save failed: {e}"),
         }
     }
 
@@ -498,38 +588,6 @@ impl StudioState {
         self.last_asset.graph.bounds_min.y + self.reference_height() * self.scissor_cut_y
     }
 
-    fn nanite_health_ok(&self) -> bool {
-        let alpha_masked_tris = if self.style == StyleProfile::RealtimeCards
-            || (self.target == TargetProfile::Lod
-                && self.last_asset.lods.as_ref().is_some_and(|l| l.uses_alpha_cards))
-        {
-            self.last_asset
-                .lods
-                .as_ref()
-                .and_then(|l| l.levels.first())
-                .map(|lvl| {
-                    lvl.mesh
-                        .indices
-                        .as_chunks::<3>().0.iter()
-                        .filter(|t| lvl.mesh.mat_ids.get(t[0] as usize).copied().unwrap_or(0) == 1)
-                        .count()
-                })
-                .unwrap_or(self.last_asset.effective_triangles())
-        } else {
-            0
-        };
-        let zero_alpha = alpha_masked_tris == 0;
-        let is_tree = self.recipe.is_tree();
-        let bones_ok = if is_tree {
-            self.last_asset.graph.skeleton.len() >= 12
-        } else {
-            self.last_asset.graph.skeleton.len() >= 4
-        };
-        let proto_ok = (!self.last_asset.prototypes.is_empty() && !self.last_asset.organs().is_empty())
-            || self.recipe.is_static;
-        zero_alpha && bones_ok && proto_ok
-    }
-
     fn mark_carousel_dirty(&mut self) {
         let sd0 = self.seed;
         self.carousel_seeds = [sd0, sd0 + 17, sd0 + 101, sd0 + 307, sd0 + 773, sd0 + 1231];
@@ -574,6 +632,7 @@ impl StudioState {
         if seed_or_sp_changed {
             self.mark_carousel_dirty();
         }
+        self.photo.look_for(&self.recipe.id);
     }
 }
 
@@ -625,6 +684,11 @@ struct UiActions {
     run_usdchecker: bool,
 }
 
+/// A slider that leaves a value outside its range alone until someone moves it. The usual one would change the plant by being drawn.
+fn slider<N: egui::emath::Numeric>(value: &mut N, range: std::ops::RangeInclusive<N>) -> egui::Slider<'_> {
+    egui::Slider::new(value, range).clamping(egui::SliderClamping::Edits)
+}
+
 fn lab_viewport_height(panel_w: f32, show_bottom_drawer: bool) -> f32 {
     if show_bottom_drawer {
         (panel_w * 0.36).clamp(92.0, 108.0)
@@ -652,22 +716,7 @@ fn draw_studio_ui(
     let wants_kb = ctx.egui_wants_keyboard_input();
     let has_mod = ctx.input(|i| i.modifiers.command || i.modifiers.ctrl || i.modifiers.alt);
     if ctx.input(|i| (i.modifiers.command || i.modifiers.ctrl) && i.key_pressed(egui::Key::S)) && !wants_kb {
-        let save_dir = std::env::var("SYLVA_RECIPE_DIR").unwrap_or_else(|_| "out".into());
-        let p = state.recipe_path.clone().unwrap_or_else(|| PathBuf::from(&save_dir).join(format!("{}.toml", state.recipe.id)));
-        if let Some(parent) = p.parent() {
-            let _ = std::fs::create_dir_all(parent);
-        }
-        match state.recipe.to_toml().map_err(|e| e.to_string()).and_then(|s| std::fs::write(&p, &s).map(|()| s).map_err(|e| e.to_string())) {
-            Ok(s) => {
-                state.recipe_path = Some(p.clone());
-                state.saved_recipe_toml = s;
-                state.dirty = false;
-                state.status_msg = format!("Saved recipe -> {}", p.display());
-            }
-            Err(e) => {
-                state.status_msg = format!("Save failed: {e}");
-            }
-        }
+        state.save();
     }
     if ctx.input(|i| (i.modifiers.command || i.modifiers.ctrl) && !i.modifiers.shift && i.key_pressed(egui::Key::Z)) && !wants_kb
         && let Some(prev) = state.undo_stack.pop() {
@@ -742,7 +791,8 @@ fn draw_studio_ui(
             ui.label(RichText::new("SYLVA STUDIO").strong().color(Color32::from_rgb(132, 206, 126)).size(14.0));
             ui.separator();
             ui.selectable_value(&mut state.ui_mode, UiMode::Quick, "Quick").on_hover_text("Quick preset authoring mode");
-            ui.selectable_value(&mut state.ui_mode, UiMode::Graph, "Graph DAG").on_hover_text("Procedural node-graph mode");
+            ui.selectable_value(&mut state.ui_mode, UiMode::Graph, "Graph DAG").on_hover_text("The steps from root to leaf, and the main numbers of each");
+            ui.selectable_value(&mut state.ui_mode, UiMode::Fields, "All fields").on_hover_text("Every field of the recipe, and its text");
             ui.separator();
             for (m, lbl, tip) in [
                 (DiagMode::PbrSss, "PBR", "PBR + Backlit SSS shaded view"),
@@ -760,8 +810,11 @@ fn draw_studio_ui(
                 state.show_bottom_drawer = true;
                 state.drawer_tab = DrawerTab::EditStack;
             }
-            ui.toggle_value(&mut state.show_right_panel, "Lab/Profiles").on_hover_text("Show/hide Leaf Lab & Macro Profile drawer");
+            ui.toggle_value(&mut state.show_right_panel, "Lab").on_hover_text("Show/hide Leaf Lab & Macro Profile drawer");
             ui.toggle_value(&mut state.show_bottom_drawer, "Drawer").on_hover_text("Show/hide Edit Stack / Seed Carousel / USD drawer");
+            ui.add_enabled_ui(!state.photo.files.is_empty(), |ui| ui.toggle_value(&mut state.photo.show, "Photo"))
+                .response
+                .on_hover_text("Reference photo beside the plant. Looked for in target/inputs/photos/<species>, or the folder given with --photos");
             if ui.small_button("?").on_hover_text("Keyboard shortcuts").clicked() {
                 state.show_hotkeys = !state.show_hotkeys;
             }
@@ -803,18 +856,7 @@ fn draw_studio_ui(
                 egui::Button::new(save_lbl)
             };
             if ui.add(save_btn).on_hover_text(format!("Save recipe -> {}", default_save.display())).clicked() {
-                if let Some(parent) = default_save.parent() {
-                    let _ = std::fs::create_dir_all(parent);
-                }
-                match state.recipe.to_toml().map_err(|e| e.to_string()).and_then(|s| std::fs::write(&default_save, &s).map(|()| s).map_err(|e| e.to_string())) {
-                    Ok(saved) => {
-                        state.recipe_path = Some(default_save.clone());
-                        state.saved_recipe_toml = saved;
-                        state.dirty = false;
-                        state.status_msg = format!("Saved recipe -> {}", default_save.display());
-                    }
-                    Err(e) => state.status_msg = format!("Save failed: {e}"),
-                }
+                state.save();
             }
             if ui.button("Reload").on_hover_text("Reload active recipe from saved file or built-in preset").clicked() {
                 let loaded = if let Some(ref rp) = state.recipe_path {
@@ -850,16 +892,16 @@ fn draw_studio_ui(
                 let exp_lbl = if state.pending_export {
                     "Exporting...".to_string()
                 } else {
-                    format!("Export USD ({tgt_lbl} {res_lbl})")
+                    format!("Export ({tgt_lbl} {res_lbl})")
                 };
                 if ui.add_enabled(!state.pending_export, egui::Button::new(RichText::new(exp_lbl).strong()).fill(Color32::from_rgb(46, 108, 66))).clicked() {
                     act.export_clicked = true;
                 }
-                if ui.button("Frame (F)").clicked() {
+                if ui.button("Frame").on_hover_text("Frame camera on asset — hotkey F").clicked() {
                     state.frame_camera();
                 }
-                ui.checkbox(&mut state.show_mannequin, "Ref (M)").on_hover_text("Toggle 1.8m scale mannequin (or 0.5m rod on small flora) — hotkey M").changed();
-                ui.checkbox(&mut state.show_ground, "Grid (G)").on_hover_text("Toggle ground plane & meter grid — hotkey G");
+                ui.checkbox(&mut state.show_mannequin, "Ref").on_hover_text("Toggle 1.8m scale mannequin (or 0.5m rod on small flora) — hotkey M").changed();
+                ui.checkbox(&mut state.show_ground, "Grid").on_hover_text("Toggle ground plane & meter grid — hotkey G");
             });
         });
     });
@@ -1088,7 +1130,7 @@ fn draw_studio_ui(
                         let lbl = if state.carousel_dirty {
                             "Updating variants..."
                         } else {
-                            "Click any variant to apply; thumbnails project live PlantGraph branch silhouettes."
+                            "Click a variant to use its seed. The little pictures show branches and leaf places only."
                         };
                         ui.label(RichText::new(lbl).small().color(if state.carousel_dirty { Color32::from_rgb(245, 186, 72) } else { Color32::GRAY }));
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -1141,8 +1183,8 @@ fn draw_studio_ui(
                                 }
                             }
                             p.text(Pos2::new(txt_x, card_r.top() + 12.0), egui::Align2::LEFT_TOP, format!("Seed {sd}"), egui::FontId::proportional(11.5), Color32::from_rgb(232, 240, 234));
-                            p.text(Pos2::new(txt_x, card_r.top() + 31.0), egui::Align2::LEFT_TOP, format!("{inst} inst"), egui::FontId::proportional(10.5), Color32::from_rgb(172, 192, 180));
-                            p.text(Pos2::new(txt_x, card_r.top() + 48.0), egui::Align2::LEFT_TOP, format!("H={h:.1}m"), egui::FontId::proportional(10.5), Color32::from_rgb(152, 176, 164));
+                            p.text(Pos2::new(txt_x, card_r.top() + 31.0), egui::Align2::LEFT_TOP, if inst > 0 || h > 0.0 { format!("{inst} inst") } else { "not grown yet".into() }, egui::FontId::proportional(10.5), Color32::from_rgb(172, 192, 180));
+                            p.text(Pos2::new(txt_x, card_r.top() + 48.0), egui::Align2::LEFT_TOP, if h > 0.0 { format!("H={h:.1}m") } else { String::new() }, egui::FontId::proportional(10.5), Color32::from_rgb(152, 176, 164));
                             if resp.clicked() && state.seed != sd {
                                 state.push_undo();
                                 state.seed = sd;
@@ -1157,7 +1199,7 @@ fn draw_studio_ui(
                     ui.horizontal_wrapped(|ui| {
                         ui.label("Target:");
                         let prev_t = state.target;
-                        ui.selectable_value(&mut state.target, TargetProfile::Nanite, "Standard").on_hover_text("OpenUSD Nanite profile (0% alpha-masked triangles)");
+                        ui.selectable_value(&mut state.target, TargetProfile::Nanite, "Standard").on_hover_text("The full plant first; detail levels as a variant");
                         ui.selectable_value(&mut state.target, TargetProfile::Lod, "LOD").on_hover_text("LOD0–LOD3 fallback cards + hemi-octahedral impostor");
                         ui.selectable_value(&mut state.target, TargetProfile::Ue57, "UE5.7").on_hover_text("Adds UE5.7 NaniteAssembly*API & unreal:* metadata");
                         if state.target != prev_t {
@@ -1237,9 +1279,13 @@ fn draw_studio_ui(
                 draw_graph_dag_panel(ui, state, &mut act);
                 return;
             }
+            if state.ui_mode == UiMode::Fields {
+                draw_fields_panel(ui, state, &mut act);
+                return;
+            }
             ui.add_space(2.0);
             ui.heading(RichText::new("Quick Mode").size(15.0));
-            ui.label(RichText::new(format!("11 Families | {} Oneshot Presets", state.species_ids.len())).small().color(Color32::GRAY));
+            ui.label(RichText::new(format!("{} built-in species", state.species_ids.len())).small().color(Color32::GRAY));
             ui.separator();
 
             ui.label("Species Preset");
@@ -1315,7 +1361,7 @@ fn draw_studio_ui(
             ui.add_space(2.0);
             egui::Grid::new("macro_sliders").num_columns(2).spacing([8.0, 3.0]).show(ui, |ui| {
                 ui.label("Age");
-                let ar = ui.add(egui::Slider::new(&mut state.age, sylva_core::AGE_MIN..=sylva_core::AGE_MAX).fixed_decimals(2));
+                let ar = ui.add(slider(&mut state.age, sylva_core::AGE_MIN..=sylva_core::AGE_MAX).fixed_decimals(2));
                 if ar.dragged() && ar.changed() {
                     state.begin_drag_snapshot();
                     state.recipe.age = state.age;
@@ -1332,7 +1378,7 @@ fn draw_studio_ui(
                 }
                 ui.end_row();
                 ui.label("Density");
-                let dr = ui.add(egui::Slider::new(&mut state.canopy_density, sylva_core::CANOPY_DENSITY_MIN..=sylva_core::CANOPY_DENSITY_MAX).fixed_decimals(2));
+                let dr = ui.add(slider(&mut state.canopy_density, sylva_core::CANOPY_DENSITY_MIN..=sylva_core::CANOPY_DENSITY_MAX).fixed_decimals(2));
                 if dr.dragged() && dr.changed() {
                     state.begin_drag_snapshot();
                     state.recipe.foliage.canopy_density = state.canopy_density;
@@ -1386,15 +1432,15 @@ fn draw_studio_ui(
                         }
                     };
                     ui.label("Height (m)").on_hover_text("Target scaffold height (realized apex height can overshoot ~15–45% with crown limbs).");
-                    let hr = ui.add(egui::Slider::new(&mut state.recipe.growth.height, 0.15..=32.0).fixed_decimals(2));
+                    let hr = ui.add(slider(&mut state.recipe.growth.height, 0.15..=32.0).fixed_decimals(2));
                     record_shape(state, &hr, &before_shape, &mut act);
                     ui.end_row();
                     ui.label("Crown Rad (m)");
-                    let cr = ui.add(egui::Slider::new(&mut state.recipe.growth.crown_radius, 0.12..=14.0).fixed_decimals(2));
+                    let cr = ui.add(slider(&mut state.recipe.growth.crown_radius, 0.12..=14.0).fixed_decimals(2));
                     record_shape(state, &cr, &before_shape, &mut act);
                     ui.end_row();
                     ui.label("Crown Base");
-                    let cbr = ui.add(egui::Slider::new(&mut state.recipe.growth.crown_base, 0.0..=0.92).fixed_decimals(2));
+                    let cbr = ui.add(slider(&mut state.recipe.growth.crown_base, 0.0..=0.92).fixed_decimals(2));
                     record_shape(state, &cbr, &before_shape, &mut act);
                     ui.end_row();
                     ui.label("Bark Style");
@@ -1454,7 +1500,7 @@ fn draw_studio_ui(
                     }
                     ui.end_row();
                     ui.label("Base Moss");
-                    let mr = ui.add(egui::Slider::new(&mut state.recipe.bark.base_moss, 0.0..=1.0).fixed_decimals(2));
+                    let mr = ui.add(slider(&mut state.recipe.bark.base_moss, 0.0..=1.0).fixed_decimals(2));
                     record_shape(state, &mr, &before_shape, &mut act);
                     ui.end_row();
                 });
@@ -1520,9 +1566,11 @@ fn draw_studio_ui(
                 }
             });
 
+            draw_level_row(ui, state);
+
             ui.add_space(4.0);
             ui.separator();
-            ui.heading(RichText::new("Nanite Health (Live)").size(13.0));
+            ui.heading(RichText::new("Measured").size(13.0));
             let ok_col = Color32::from_rgb(112, 214, 122);
             let warn_col = Color32::from_rgb(235, 185, 80);
             let reuse = state.last_asset.effective_triangles() as f32
@@ -1540,30 +1588,7 @@ fn draw_studio_ui(
                 + state.last_asset.prototypes.iter().map(|p| p.wood.vertex_count() + p.foliage.vertex_count() + p.accent.vertex_count()).sum::<usize>();
             let proto_cnt = state.last_asset.prototypes.len();
             let bone_cnt = state.last_asset.graph.skeleton.len();
-            let is_tree = state.recipe.is_tree();
-            let alpha_masked_tris = if state.style == StyleProfile::RealtimeCards
-                || (state.target == TargetProfile::Lod
-                    && state.last_asset.lods.as_ref().is_some_and(|l| l.uses_alpha_cards))
-            {
-                state.last_asset
-                    .lods
-                    .as_ref()
-                    .and_then(|l| l.levels.first())
-                    .map(|lvl| {
-                        lvl.mesh
-                            .indices
-                            .as_chunks::<3>().0.iter()
-                            .filter(|t| lvl.mesh.mat_ids.get(t[0] as usize).copied().unwrap_or(0) == 1)
-                            .count()
-                    })
-                    .unwrap_or(state.last_asset.effective_triangles())
-            } else {
-                0
-            };
-            let zero_alpha = alpha_masked_tris == 0;
             let inst_cnt = state.last_asset.organs().len();
-            let bones_ok = if is_tree { bone_cnt >= 12 } else { bone_cnt >= 4 };
-            let proto_ok = (proto_cnt > 0 && inst_cnt > 0) || state.recipe.is_static;
             let inst_reuse = if proto_cnt > 0 { inst_cnt as f32 / proto_cnt as f32 } else { 0.0 };
             let proto_msg = if inst_cnt == 0 {
                 format!("Prototypes: {proto_cnt} (0 inst)")
@@ -1580,32 +1605,18 @@ fn draw_studio_ui(
             );
             let info_col = Color32::from_rgb(122, 168, 214);
             let checks: [(Option<bool>, String); 5] = [
-                (
-                    Some(zero_alpha),
-                    if zero_alpha {
-                        "0 alpha-masked tris (opaque 3D)".to_string()
-                    } else {
-                        format!("{} alpha-masked card tris", fmt_commas(alpha_masked_tris))
-                    },
-                ),
+                (None, shown_msg(state)),
                 (
                     Some(skel_ok),
                     if skel_ok {
-                        format!("Normals/UVs OK ({} v, incl. protos)", fmt_commas(total_verts))
+                        format!("Normals and UVs finite on all {} vertices", fmt_commas(total_verts))
                     } else {
-                        format!("Normals/UVs INVALID ({total_verts} v)")
+                        "Some normals or UVs are missing or not finite".to_string()
                     },
                 ),
-                (Some(proto_ok), proto_msg),
+                (None, proto_msg),
                 (None, uniq_eff_msg),
-                (
-                    Some(bones_ok),
-                    if is_tree && !bones_ok {
-                        format!("UsdSkel Bones: {bone_cnt} (expected 12 or more)")
-                    } else {
-                        format!("UsdSkel Bones: {bone_cnt}")
-                    },
-                ),
+                (None, format!("Bones: {bone_cnt}")),
             ];
             for (ok_opt, msg) in checks {
                 ui.horizontal(|ui| {
@@ -1717,14 +1728,7 @@ fn draw_studio_ui(
                         }
                     });
                 }
-                let shape_active = matches!(
-                    state.recipe.solver,
-                    sylva_core::GrowthSolver::PalubickiSelfOrg
-                        | sylva_core::GrowthSolver::ConiferWhorled
-                        | sylva_core::GrowthSolver::WeberPenn
-                        | sylva_core::GrowthSolver::Shrub
-                        | sylva_core::GrowthSolver::Vine
-                );
+                let shape_active = state.recipe.is_tree() || matches!(state.recipe.solver, sylva_core::GrowthSolver::Shrub | sylva_core::GrowthSolver::Vine);
                 let shape_row = ui.add_enabled_ui(shape_active, |ui| {
                 ui.spacing_mut().slider_width = (panel_w * 0.44).clamp(112.0, 155.0);
                 ui.horizontal(|ui| {
@@ -1766,16 +1770,16 @@ fn draw_studio_ui(
                     ui.spacing_mut().slider_width = (panel_w * 0.44).clamp(112.0, 155.0);
                     let before_lab = state.recipe.clone();
                     let prev_ll = state.recipe.foliage.leaf_length;
-                    let r_tl = ui.add(egui::Slider::new(&mut state.recipe.foliage.twig_length, 0.35..=2.2).text("Twig Len (m)"));
-                    let r_lp = ui.add(egui::Slider::new(&mut state.recipe.foliage.leaves_per_prototype, 12..=240).text("Leaves/Proto"));
+                    let r_tl = ui.add(slider(&mut state.recipe.foliage.twig_length, 0.35..=2.2).text("Twig Len (m)"));
+                    let r_lp = ui.add(slider(&mut state.recipe.foliage.leaves_per_prototype, 12..=240).text("Leaves/Proto"));
                     let prev_lw = state.recipe.foliage.leaf_width;
-                    let r_ll = ui.add(egui::Slider::new(&mut state.recipe.foliage.leaf_length, sylva_core::LEAF_LEN_MIN..=sylva_core::LEAF_LEN_MAX).text("Leaf Len (m)"));
+                    let r_ll = ui.add(slider(&mut state.recipe.foliage.leaf_length, sylva_core::LEAF_LEN_MIN..=sylva_core::LEAF_LEN_MAX).text("Leaf Len (m)"));
                     if r_ll.changed() && state.lock_leaf_aspect && prev_ll > 1e-4 {
                         let ratio = state.recipe.foliage.leaf_length / prev_ll;
                         state.recipe.foliage.leaf_width = (state.recipe.foliage.leaf_width * ratio)
                             .clamp(sylva_core::LEAF_WIDTH_MIN, sylva_core::LEAF_WIDTH_MAX);
                     }
-                    let r_lw = ui.add(egui::Slider::new(&mut state.recipe.foliage.leaf_width, sylva_core::LEAF_WIDTH_MIN..=sylva_core::LEAF_WIDTH_MAX).text("Leaf Width (m)"));
+                    let r_lw = ui.add(slider(&mut state.recipe.foliage.leaf_width, sylva_core::LEAF_WIDTH_MIN..=sylva_core::LEAF_WIDTH_MAX).text("Leaf Width (m)"));
                     if r_lw.changed() && state.lock_leaf_aspect && prev_lw > 1e-4 {
                         let ratio = state.recipe.foliage.leaf_width / prev_lw;
                         state.recipe.foliage.leaf_length = (state.recipe.foliage.leaf_length * ratio)
@@ -1925,6 +1929,9 @@ fn draw_studio_ui(
         });
     }
 
+    photo::panel(root_ui, &mut state.photo);
+    draw_text_window(&ctx, state, &mut act);
+
     // Center 3D viewport
     egui::CentralPanel::default().frame(egui::Frame::NONE.fill(Color32::from_rgb(18, 22, 26))).show(root_ui, |ui| {
         let avail = ui.available_size();
@@ -1946,7 +1953,7 @@ fn draw_studio_ui(
         }
         let scroll = ui.input(|i| i.smooth_scroll_delta.y);
         if scroll.abs() > 0.1 && resp.hovered() {
-            state.orbit_dist = (state.orbit_dist * (1.0 - scroll * 0.002)).clamp(0.45, 70.0);
+            state.orbit_dist = (state.orbit_dist * (1.0 - scroll * 0.002)).clamp(0.1, 900.0);
         }
         // True 3D perspective Gardener Scissor cutting ring + crosshairs projected at y = cut_world.y!
         if state.scissor_active {
@@ -2008,6 +2015,91 @@ fn draw_studio_ui(
     act
 }
 
+/// What the picture shows, counted on its meshes.
+fn shown_msg(state: &StudioState) -> String {
+    let cost = state.last_asset.traditional_cost(true);
+    let level = |i: usize| cost.as_ref().and_then(|c| c.levels.get(i));
+    match state.shown_level() {
+        Representation::Instanced => format!("Shown: full plant, {} tris placed", fmt_commas(state.last_asset.effective_triangles())),
+        Representation::Lod(i) => level(i).map_or(String::new(), |l| {
+            format!("Shown: {}, {} tris, {} of them cards", l.name, fmt_commas(l.triangles), fmt_commas(l.masked_triangles))
+        }),
+        Representation::Impostor => "Shown: impostor, 2 tris".into(),
+    }
+}
+
+/// Buttons for the plant's forms, and the distance at which an engine changes to the one shown.
+fn draw_level_row(ui: &mut egui::Ui, state: &mut StudioState) {
+    ui.add_space(4.0);
+    ui.separator();
+    ui.heading(RichText::new("Level of detail").size(13.0));
+    let (levels, impostor) = state.last_asset.lods.as_ref().map_or((0, false), |l| (l.levels.len(), l.impostor_atlas.is_some()));
+    ui.horizontal_wrapped(|ui| {
+        ui.selectable_value(&mut state.level, Representation::Instanced, "Full");
+        for i in 0..levels {
+            ui.selectable_value(&mut state.level, Representation::Lod(i), format!("LOD{i}"));
+        }
+        if impostor {
+            ui.selectable_value(&mut state.level, Representation::Impostor, "Impostor");
+        }
+    });
+    let size = match state.shown_level() {
+        Representation::Instanced => return,
+        Representation::Lod(i) => sylva_core::LOD_SCREEN_SIZES[i],
+        Representation::Impostor => sylva_core::LOD_SCREEN_SIZES[4],
+    };
+    let away = state.last_asset.drawn_height() / (2.0 * (state.camera().fov_y_deg.to_radians() * 0.5).tan() * size);
+    if ui.button(format!("Go to {away:.1} m, where it takes over")).on_hover_text(format!("The plant is then {:.0}% as tall as the picture", size * 100.0)).clicked() {
+        state.orbit_dist = away;
+        state.pan_offset = Vec3::ZERO;
+    }
+}
+
+fn draw_fields_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut UiActions) {
+    ui.add_space(2.0);
+    ui.heading(RichText::new("All fields").size(15.0));
+    if ui.button("Edit as text").on_hover_text("For fields that are not set yet, and everything else").clicked() {
+        state.fields.text = state.recipe.to_toml().ok();
+        state.fields.error.clear();
+    }
+    if !state.recipe.individuals.is_empty() && state.recipe.authored_seed != Some(state.seed) {
+        ui.label(RichText::new("This seed draws its sizes from [individuals], not from the fields of the same name.").small().color(Color32::from_rgb(235, 185, 80)));
+    }
+    ui.separator();
+    let held = ui.input(|i| i.pointer.any_down());
+    if let Some(next) = fields::tree(ui, &state.recipe, &mut state.fields) {
+        state.apply_fields(next, held, act);
+    } else if state.fields_dragging && !held {
+        state.fields_dragging = false;
+        state.commit_drag_snapshot();
+        act.changed_hero = true;
+    }
+}
+
+/// The recipe as text, with what is wrong with it.
+fn draw_text_window(ctx: &egui::Context, state: &mut StudioState, act: &mut UiActions) {
+    let Some(mut text) = state.fields.text.take() else { return };
+    let mut open = true;
+    egui::Window::new("Recipe").open(&mut open).default_size([560.0, 560.0]).show(ctx, |ui| {
+        if ui.button("Apply").clicked() {
+            match SpeciesRecipe::from_toml(&text) {
+                Ok(r) => {
+                    state.fields.error.clear();
+                    state.apply_fields(r, false, act);
+                }
+                Err(e) => state.fields.error = e.to_string(),
+            }
+        }
+        if !state.fields.error.is_empty() {
+            ui.label(RichText::new(&state.fields.error).monospace().color(Color32::from_rgb(245, 96, 86)));
+        }
+        egui::ScrollArea::vertical().show(ui, |ui| ui.add(egui::TextEdit::multiline(&mut text).code_editor().desired_width(f32::INFINITY).desired_rows(30)));
+    });
+    if open {
+        state.fields.text = Some(text);
+    }
+}
+
 fn human_bark_style(s: sylva_core::BarkStyle) -> &'static str {
     use sylva_core::BarkStyle as BS;
     match s {
@@ -2023,6 +2115,7 @@ fn human_bark_style(s: sylva_core::BarkStyle) -> &'static str {
         BS::FibrousFern => "Fibrous Fern",
         BS::CypressFibrous => "Cypress Fibrous",
         BS::SucculentSkin => "Succulent Skin",
+        BS::Mottled => "Mottled",
     }
 }
 
@@ -2127,7 +2220,6 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
             }
         }
     });
-    // Compact Seed/Age + Nanite Health parity strip in Graph Mode
     ui.horizontal(|ui| {
         ui.label(RichText::new(format!("Seed {} | Age {:.2}", state.seed, state.age)).small().color(Color32::from_rgb(174, 198, 184)));
         if ui.small_button("New Seed").clicked() {
@@ -2137,22 +2229,9 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
             state.mark_carousel_dirty();
             act.changed_hero = true;
         }
-        let ok_g = state.nanite_health_ok();
-        ui.label(
-            RichText::new(if ok_g { "Nanite OK" } else { "Check Health" })
-                .small()
-                .strong()
-                .color(if ok_g { Color32::from_rgb(112, 214, 122) } else { Color32::from_rgb(235, 185, 80) }),
-        )
-        .on_hover_text(if ok_g {
-            "0% alpha-masked, valid bones & prototypes"
-        } else {
-            "Switch to Quick Mode -> Nanite Health (Live) to inspect failing check"
-        });
     });
     ui.separator();
 
-    let alpha_lbl = if state.style == StyleProfile::RealtimeCards { "cards" } else { "0% alpha" };
     // Family-aware DAG node labels + side-channel Forces & Edits modifier branch!
     let (n0_t, n1_t, n2_t, n4_t, n6_t) = match state.recipe.solver {
         sylva_core::GrowthSolver::Fungi => ("Mycelium Base", "Stipe / Mound", "Cap & Gill Solver", "Colony Layout", "3D Sporocarps / Moss"),
@@ -2169,7 +2248,7 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
         ("Forces & Edits", format!("{} active edits (modifier)", state.recipe.edits.len()), Color32::from_rgb(164, 122, 72)),
         (n4_t, format!("{} total branches", state.last_asset.graph.branches.len()), Color32::from_rgb(76, 148, 86)),
         ("Twig Prototypes", format!("{}/{} active modules", state.last_asset.prototypes.len(), state.recipe.foliage.prototype_count), Color32::from_rgb(64, 164, 112)),
-        (n6_t, format!("{} inst | {alpha_lbl}", state.last_asset.organs().len()), Color32::from_rgb(96, 192, 116)),
+        (n6_t, format!("{} placed", state.last_asset.organs().len()), Color32::from_rgb(96, 192, 116)),
     ];
 
     let dag_w = (ui.available_width() - 8.0).max(160.0);
@@ -2250,29 +2329,29 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
     };
     match state.selected_dag_node {
         0 => {
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.root_flare, 0.0..=1.2).text("Flare")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.flare_lobes, 3..=12).text("Lobes")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.root_flare, 0.0..=1.2).text("Flare")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.flare_lobes, 3..=12).text("Lobes")), &mut any_drag, &mut any_stop, &mut any_typed);
         }
         1 => {
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.trunk_radius, 0.05..=1.2).text("Radius (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.pipe_exponent, 2.0..=2.6).text("Pipe Exp")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.bark.displacement_amp, 0.0..=0.08).fixed_decimals(3).text("Bark Disp")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.bark.roughness, 0.25..=1.0).fixed_decimals(2).text("Bark Rough")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.trunk_radius, 0.05..=1.2).text("Radius (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.pipe_exponent, 2.0..=2.6).text("Pipe Exp")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.bark.displacement_amp, 0.0..=0.08).fixed_decimals(3).text("Bark Disp")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.bark.roughness, 0.25..=1.0).fixed_decimals(2).text("Bark Rough")), &mut any_drag, &mut any_stop, &mut any_typed);
         }
         2 => {
-            let ar = ui.add(egui::Slider::new(&mut state.age, sylva_core::AGE_MIN..=sylva_core::AGE_MAX).fixed_decimals(2).text("Age"));
+            let ar = ui.add(slider(&mut state.age, sylva_core::AGE_MIN..=sylva_core::AGE_MAX).fixed_decimals(2).text("Age"));
             if ar.dragged() && ar.changed() { state.recipe.age = state.age; any_drag = true; }
             if ar.drag_stopped() { state.recipe.age = state.age; any_stop = true; }
             if ar.changed() && !ar.dragged() { state.recipe.age = state.age; any_typed = true; }
             let real_h = state.last_asset.graph.height();
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.height, 0.25..=32.0).fixed_decimals(2).text(format!("H (apex {real_h:.1}m)"))).on_hover_text("Target scaffold height; parentheses show realized apex height including crown overshoot."), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.branch_angle_deg, 18.0..=78.0).fixed_decimals(2).text("Angle (deg)")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.gnarl, 0.0..=1.0).fixed_decimals(2).text("Gnarl")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.apical_dominance, 0.1..=0.95).fixed_decimals(2).text("Apical")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.phototropism, 0.0..=1.0).fixed_decimals(2).text("Phototrop.")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.gravitropism, -0.5..=0.8).fixed_decimals(2).text("Gravitrop.")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.crown_radius, 0.12..=14.0).fixed_decimals(2).text("Crown Rad (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.crown_base, 0.0..=0.92).fixed_decimals(2).text("Crown Base")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.height, 0.25..=32.0).fixed_decimals(2).text(format!("H (apex {real_h:.1}m)"))).on_hover_text("Target scaffold height; parentheses show realized apex height including crown overshoot."), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.branch_angle_deg, 18.0..=78.0).fixed_decimals(2).text("Angle (deg)")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.gnarl, 0.0..=1.0).fixed_decimals(2).text("Gnarl")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.apical_dominance, 0.1..=0.95).fixed_decimals(2).text("Apical")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.phototropism, 0.0..=1.0).fixed_decimals(2).text("Phototrop.")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.gravitropism, -0.5..=0.8).fixed_decimals(2).text("Gravitrop.")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.crown_radius, 0.12..=14.0).fixed_decimals(2).text("Crown Rad (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.crown_base, 0.0..=0.92).fixed_decimals(2).text("Crown Base")), &mut any_drag, &mut any_stop, &mut any_typed);
         }
         3 => {
             ui.label(RichText::new(format!("Active edits: {}", state.recipe.edits.len())).small());
@@ -2302,23 +2381,16 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
             });
         }
         4 => {
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.max_branches, 80..=800).text("Max Br.")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.growth.self_prune_light, 0.05..=0.6).text("Prune Light")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.max_branches, 80..=800).text("Max Br.")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.growth.self_prune_light, 0.05..=0.6).text("Prune Light")), &mut any_drag, &mut any_stop, &mut any_typed);
         }
         5 => {
-            track(ui.add(egui::Slider::new(&mut state.recipe.foliage.prototype_count, 4..=32).text("Proto Count")), &mut any_drag, &mut any_stop, &mut any_typed);
-            track(ui.add(egui::Slider::new(&mut state.recipe.foliage.twig_length, 0.35..=2.2).text("Twig Len (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.foliage.prototype_count, 4..=32).text("Proto Count")), &mut any_drag, &mut any_stop, &mut any_typed);
+            track(ui.add(slider(&mut state.recipe.foliage.twig_length, 0.35..=2.2).text("Twig Len (m)")), &mut any_drag, &mut any_stop, &mut any_typed);
         }
         _ => {
-            let shape_active = matches!(
-                state.recipe.solver,
-                sylva_core::GrowthSolver::PalubickiSelfOrg
-                    | sylva_core::GrowthSolver::ConiferWhorled
-                    | sylva_core::GrowthSolver::WeberPenn
-                    | sylva_core::GrowthSolver::Shrub
-                    | sylva_core::GrowthSolver::Vine
-            );
-            let dr = ui.add(egui::Slider::new(&mut state.canopy_density, sylva_core::CANOPY_DENSITY_MIN..=sylva_core::CANOPY_DENSITY_MAX).text("Density"));
+            let shape_active = state.recipe.is_tree() || matches!(state.recipe.solver, sylva_core::GrowthSolver::Shrub | sylva_core::GrowthSolver::Vine);
+            let dr = ui.add(slider(&mut state.canopy_density, sylva_core::CANOPY_DENSITY_MIN..=sylva_core::CANOPY_DENSITY_MAX).text("Density"));
             if dr.dragged() && dr.changed() { state.recipe.foliage.canopy_density = state.canopy_density; any_drag = true; }
             if dr.drag_stopped() { state.recipe.foliage.canopy_density = state.canopy_density; any_stop = true; }
             if dr.changed() && !dr.dragged() { state.recipe.foliage.canopy_density = state.canopy_density; any_typed = true; }
@@ -2327,14 +2399,14 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
                     .on_hover_text("Keep Leaf Len / Leaf Width aspect ratio locked while adjusting either slider");
                 let prev_ll = state.recipe.foliage.leaf_length;
                 let prev_lw = state.recipe.foliage.leaf_width;
-                let r_ll = ui.add(egui::Slider::new(&mut state.recipe.foliage.leaf_length, sylva_core::LEAF_LEN_MIN..=sylva_core::LEAF_LEN_MAX).text("Leaf Len (m)"));
+                let r_ll = ui.add(slider(&mut state.recipe.foliage.leaf_length, sylva_core::LEAF_LEN_MIN..=sylva_core::LEAF_LEN_MAX).text("Leaf Len (m)"));
                 if r_ll.changed() && state.lock_leaf_aspect && prev_ll > 1e-4 {
                     let ratio = state.recipe.foliage.leaf_length / prev_ll;
                     state.recipe.foliage.leaf_width = (state.recipe.foliage.leaf_width * ratio)
                         .clamp(sylva_core::LEAF_WIDTH_MIN, sylva_core::LEAF_WIDTH_MAX);
                 }
                 track(r_ll, &mut any_drag, &mut any_stop, &mut any_typed);
-                let r_lw = ui.add(egui::Slider::new(&mut state.recipe.foliage.leaf_width, sylva_core::LEAF_WIDTH_MIN..=sylva_core::LEAF_WIDTH_MAX).text("Leaf Width (m)"));
+                let r_lw = ui.add(slider(&mut state.recipe.foliage.leaf_width, sylva_core::LEAF_WIDTH_MIN..=sylva_core::LEAF_WIDTH_MAX).text("Leaf Width (m)"));
                 if r_lw.changed() && state.lock_leaf_aspect && prev_lw > 1e-4 {
                     let ratio = state.recipe.foliage.leaf_width / prev_lw;
                     state.recipe.foliage.leaf_length = (state.recipe.foliage.leaf_length * ratio)
@@ -2344,7 +2416,7 @@ fn draw_graph_dag_panel(ui: &mut egui::Ui, state: &mut StudioState, act: &mut Ui
             });
             let is_conifer = state.recipe.solver == sylva_core::GrowthSolver::ConiferWhorled;
             if is_conifer {
-                track(ui.add(egui::Slider::new(&mut state.recipe.foliage.cone_chance, 0.0..=1.0).fixed_decimals(2).text("Cone Chance")), &mut any_drag, &mut any_stop, &mut any_typed);
+                track(ui.add(slider(&mut state.recipe.foliage.cone_chance, 0.0..=1.0).fixed_decimals(2).text("Cone Chance")), &mut any_drag, &mut any_stop, &mut any_typed);
             }
             let lin_to_srgb_u8 = |v: f32| -> u8 {
                 let c = v.clamp(0.0, 1.0);
@@ -2549,11 +2621,12 @@ fn build_lab_gpu_asset(renderer: &SylvaRenderer, asset: &GeneratedAsset, idx: us
     (renderer.upload_asset(&lab), cam)
 }
 
-fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result<()> {
+fn run_snapshot(recipe: SpeciesRecipe, mode: &str, args: &Args, out_path: &PathBuf) -> Result<()> {
     let renderer = SylvaRenderer::new_headless_display()?;
     // Pre-warm procedural texture cache once so snapshot UI reflects true interactive cached timings!
     let _ = sylva_mesh::textures::bake_textures(&recipe, recipe.season, recipe.default_seed, 512);
     let mut state = StudioState::new(recipe, mode);
+    state.start_with(args)?;
     if mode == "sculpt" {
         state.push_undo();
         state.recipe.edits.push(EditOp::PrunePlane {
@@ -2589,12 +2662,12 @@ fn run_snapshot(recipe: SpeciesRecipe, mode: &str, out_path: &PathBuf) -> Result
     const SCALE: u32 = 2;
     let win_w = 1440u32;
     let win_h = 860u32;
-    let vp_w = (win_w - 278 - if state.show_right_panel { 295 } else { 0 }).max(400);
+    let vp_w = (win_w - 278 - if state.show_right_panel { 295 } else { 0 } - if state.photo.show { photo::WIDTH as u32 } else { 0 }).max(400);
     let vp_h = (win_h - 65 - if state.show_bottom_drawer { 140 } else { 0 }).max(320);
 
     let gpu = renderer.upload_asset(&state.last_asset);
     let vp_target = renderer.create_target(vp_w * SCALE, vp_h * SCALE);
-    renderer.render_to_target(&gpu, &state.camera(), &vp_target, &state.scene_settings(0.0));
+    renderer.render_to_target(&gpu, &state.camera(), &vp_target, &state.scene_settings(1.0));
 
     // Match Leaf / Prototype Lab target aspect ratio EXACTLY to draw_studio_ui() (zero stretch!)
     let est_panel_w = 295.0f32 - 22.0;
@@ -2766,7 +2839,7 @@ fn run_mcp_server(initial_recipe: SpeciesRecipe) -> Result<()> {
                 "tools": [
                     {
                         "name": "list_species",
-                        "description": "List all 34 built-in botanical species IDs",
+                        "description": "List the built-in species IDs",
                         "inputSchema": { "type": "object", "properties": {} }
                     },
                     {
@@ -3492,12 +3565,13 @@ fn main() -> Result<()> {
     if args.mcp {
         return run_mcp_server(recipe);
     }
-    if let Some(snap) = args.snapshot {
-        return run_snapshot(recipe, args.mode.as_str(), &snap);
+    if let Some(snap) = &args.snapshot {
+        return run_snapshot(recipe, args.mode.as_str(), &args, snap);
     }
 
     let mut state = StudioState::new(recipe, args.mode.as_str());
     state.recipe_path = args.recipe.clone();
+    state.start_with(&args)?;
     let (tx_req, rx_req) = channel::<BuildRequest>();
     let (tx_res, rx_res) = channel::<BuildResult>();
     let (tx_exp, rx_exp) = channel::<ExportRequest>();

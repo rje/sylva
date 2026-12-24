@@ -1,0 +1,147 @@
+# Sylva Species Recipe — Spore Shrub (invented)
+# Sizes come from the sources in quality/species/spore_shrub.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "spore_shrub"
+display_name = "Spore Shrub (invented)"
+family = "fungi"
+solver = "fungi"
+default_seed = 8523
+accent_roughness = 0.8
+
+[growth]
+height = 1.2
+crown_radius = 0.62
+crown_base = 0.0
+trunk_radius = 0.05
+exposed_roots = 0
+
+[wind]
+sway = 0.004
+rate = 1.2
+gust = 0.2
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.22, 0.17]
+crevice_color = [0.1, 0.11, 0.09]
+upper_color = [0.2, 0.22, 0.17]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.1
+twig_length = 0.2
+summer_color = [0.33, 0.42, 0.35]
+spring_color = [0.33, 0.42, 0.35]
+autumn_color = [0.33, 0.42, 0.35]
+sss_color = [0.558, 0.702, 0.59]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.0, 1.42]
+cup_width = [0.155, 0.195]
+
+[assembly]
+veins = "plain"
+seedling = 0.3
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.08
+width = 0.62
+profile = [[0.0, -0.2], [0.98, -0.2], [1.0, 0.1], [0.7, 0.6], [0.0, 1.0]]
+lumps = [0.10, 5]
+sides = 40
+rings = 16
+color = [0.095, 0.08, 0.06]
+top_color = [0.20, 0.075, 0.022]
+top = [0.35, 0.35]
+grows = [{ part = "stalk", arrange = "ground", count = [[14, 22]], reach = [0.02, 0.30], lean = [2, 21], raise = [0.0, 0.03], jitter = 0.7, size = [1.05, 0.9] }]
+
+[[assembly.part]]
+name = "stalk"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.225
+width = 0.031
+uneven = 1.0
+stretch = true
+outline = [[0.0, 1.25], [0.15, 1.0], [0.75, 0.85], [1.0, 1.25]]
+lumps = [0.04, 7]
+wiggle = 4
+sides = 12
+rings = 14
+color = [0.33, 0.42, 0.35]
+foot_color = [0.23, 0.24, 0.18]
+foot_to = 0.25
+mottle = 0.45
+grows = [{ part = "cup", arrange = "tip", upright = 1.0, sink = 0.6, jitter = 0.35 }]
+
+# The next stalk rises from the middle of the cup, or two or three from its rim.
+[[assembly.part]]
+name = "cup"
+shape = "turned"
+material = "flesh"
+variants = 6
+length = 0.092
+width = 0.185
+uneven = 0.6
+profile = [[0.0, 0.0], [0.17, 0.0], [0.26, 0.10], [0.55, 0.32], [0.78, 0.62], [0.92, 0.92], [1.0, 1.0], [0.97, 1.05], [0.88, 1.02], [0.72, 0.70], [0.50, 0.46], [0.0, 0.42]]
+lumps = [0.012, 9]
+wave = [3, 0.012]
+sides = 48
+rings = 34
+color = [0.50, 0.56, 0.46]
+under_color = [0.31, 0.40, 0.33]
+foot_color = [0.26, 0.115, 0.045]
+foot_to = 0.75
+mottle = 0.4
+grows = [
+  { part = "tooth", arrange = "whorl", count = [[28, 28]], from = 1.0, to = 1.0, lean = [28, 28], sink = 0.01, jitter = 0.4, bake = true },
+  { part = "dust", arrange = "along", from = 0.45, to = 0.45, sink = 1.0, jitter = 0.0, bake = true },
+  { part = "stalk", arrange = "whorl", count = [[2, 3]], from = 1.0, to = 1.0, lean = [3, 8], size = [0.62, 0.62], sink = 0.06, chance = 0.16, generations = [1, 2], jitter = 0.5 },
+  { part = "stalk", count = [[1, 1], [1, 1], [0, 1], [0, 1]], from = 0.40, to = 0.40, lean = [2, 9], shrink = 0.81, sink = 1.0, generations = [0, 3], ends = true, jitter = 0.4 },
+  { part = "bead", arrange = "whorl", count = [[18, 18]], from = 1.0, to = 1.0, lean = [25, 25], sink = -0.03, jitter = 0.3, ends = true },
+]
+
+[[assembly.part]]
+name = "tooth"
+shape = "stem"
+material = "flesh"
+length = 0.008
+width = 0.007
+outline = [[0.0, 1.0], [0.6, 0.7], [1.0, 0.2]]
+sides = 5
+rings = 3
+color = [0.42, 0.50, 0.41]
+
+[[assembly.part]]
+name = "dust"
+shape = "turned"
+material = "flesh"
+length = 0.016
+width = 0.094
+profile = [[0.0, -0.4], [0.98, -0.4], [1.0, 0.2], [0.6, 0.75], [0.0, 1.0]]
+lumps = [0.03, 6]
+sides = 28
+rings = 9
+color = [0.28, 0.090, 0.020]
+mottle = 0.35
+
+[[assembly.part]]
+name = "bead"
+shape = "turned"
+material = "flesh"
+variants = 1
+length = 0.008
+width = 0.008
+profile = [[0.0, 0.0], [0.7, 0.15], [1.0, 0.5], [0.7, 0.85], [0.0, 1.0]]
+sides = 8
+rings = 6
+color = [0.18, 0.012, 0.012]

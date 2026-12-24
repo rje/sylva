@@ -1,0 +1,99 @@
+# Sylva Species Recipe — Asian Rice (Oryza sativa) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "asian_rice"
+display_name = "Asian Rice (Oryza sativa)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 7208
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.95                      # top of the tallest stem (m)
+crown_radius = 0.22
+crown_base = 0.0
+trunk_radius = 0.0024                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.1
+rate = 1.3
+gust = 0.5
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.17, 0.25, 0.07]
+crevice_color = [0.0935, 0.1375, 0.0385]
+upper_color = [0.17, 0.25, 0.07]
+roughness = 0.6
+
+[foliage]
+scan = "grass_blades"
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.42
+leaf_width = 0.013
+twig_length = 0.3
+summer_color = [0.125, 0.245, 0.045]
+spring_color = [0.12, 0.26, 0.045]
+autumn_color = [0.42, 0.36, 0.09]
+sss_color = [0.5, 0.7, 0.14]
+roughness = 0.55
+
+# One hill: a tuft of tillers whose loose panicles bow over with their grain.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "cut"]
+dry_color = [0.50, 0.38, 0.14]
+ripe_dry = 0.45
+foot = 0.035
+lee = 0.3
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.7], [0.2, 0.2, 1.0], [0.6, 0.6, 0.85], [0.85, 0.85, 0.4], [1.0, 1.0, 0.0]]
+bend = 62.0
+late = 2.0
+fold = 16.0
+twist = 25.0
+rib = [0.35, 0.1]
+grid = [12, 1]
+
+[[forb.stem]]
+count = 17.0
+height = [0.80, 1.0]
+radius = [1.0, 0.4]
+lean = [2.0, 13.0]
+bow = 105.0
+bow_span = [0.66, 1.0]
+joint = 0.25
+always = true
+variants = 7
+leaves = [{ leaf = "blade", count = 5.0, order = "ranks", span = [0.05, 0.56], rise = [58.0, 74.0], scale = [0.7, 1.05, 0.75], sheath = 0.95 }]
+[[forb.stem.head]]
+kind = "panicle"
+count = 13.0
+length = 0.20
+stalk = [0.105, 0.045]
+stalk_radius = 0.0004
+stalk_color = [0.30, 0.34, 0.10]
+angle = [24.0, 14.0]
+droop = 75.0
+grains = 190.0
+open = "green"
+fruit = "gold"
+stray = 5.0
+
+[forb.bloom.green]
+solid = [{ profile = [[0.0005, -0.0005], [0.0015, 0.0022], [0.0016, 0.0050], [0.0004, 0.0086]], sides = 6, ribs = [2.0, 0.2], color = [0.26, 0.34, 0.09], top_color = [0.38, 0.42, 0.14] }]
+[forb.bloom.gold]
+solid = [{ profile = [[0.0005, -0.0005], [0.0017, 0.0022], [0.0018, 0.0050], [0.0004, 0.0086]], sides = 6, ribs = [2.0, 0.2], color = [0.52, 0.36, 0.11], top_color = [0.62, 0.45, 0.17] }]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.72, 1.18]
+leaf_length = [0.32, 0.54]
+leaf_width = [0.009, 0.018]
+stem_count = [10, 25]
+spike_length = [0.16, 0.27]

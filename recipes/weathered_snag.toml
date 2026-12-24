@@ -1,41 +1,151 @@
-# Sylva Species Recipe — Weathered Standing Snag (Deadwood) (deadwood family)
-# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sylva Species Recipe — Weathered Standing Snag (Deadwood)
+# Sizes come from the sources in quality/species/weathered_snag.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
 id = "weathered_snag"
 display_name = "Weathered Standing Snag (Deadwood)"
-family = "deadwood"               # botanical family taxonomy id
-solver = "deadwood"               # procedural morphological solver
-variant = "snag"                  # solver species sub-variant
-static = true                      # no bones, wind or seasonal tint
-default_seed = 9901               # deterministic default RNG seed
+family = "deadwood"
+solver = "deadwood"
+default_seed = 9901
+accent_roughness = 0.6
+static = true
 
 [growth]
-height = 7.4                      # target height (m)
-crown_radius = 2.6                # target horizontal crown/footprint radius (m)
-crown_base = 0.35                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.50               # base trunk/stem radius (m)
-exposed_roots = 0                 # surface buttress root count [0..10]
+height = 8.4
+crown_radius = 1.6
+crown_base = 0.0
+trunk_radius = 0.18
+exposed_roots = 0
 
 [wind]
-sway = 0.0                        # how far the plant swings (m)
-rate = 0.0                        # swings per second
-gust = 0.0                        # strength of gusts [0..1]
+sway = 0
+rate = 0
+gust = 0
 
 [bark]
-style = "weathered_grey"          # procedural bark micro-texture style
-base_color = [0.16, 0.145, 0.13]  # lower albedo linear RGB [0..1]
-crevice_color = [0.045, 0.04, 0.035] # fissure/crevice linear RGB [0..1]
-upper_color = [0.26, 0.24, 0.21]  # upper albedo linear RGB [0..1]
-roughness = 0.96                  # PBR roughness [0.2..1.0]
-displacement_amp = 0.025          # macro vertex displacement depth (m)
+style = "weathered_grey"
+base_color = [0.33, 0.315, 0.29]
+crevice_color = [0.1, 0.09, 0.08]
+upper_color = [0.33, 0.315, 0.29]
+roughness = 0.9
+displacement_freq = 22.0
 
 [foliage]
-leaf_shape = "oak_lobed"          # 3D opaque leaf/needle geometry shape
-deciduous = true                  # true drops foliage in winter variant
-leaf_length = 0.12                # individual leaf/blade length (m)
-leaf_width = 0.08                 # individual leaf/blade width (m)
-twig_length = 0.4                 # prototype twig length (m)
-summer_color = [0.28, 0.22, 0.16] # summer albedo linear RGB [0..1]
-spring_color = [0.28, 0.22, 0.16] # spring flush linear RGB [0..1]
-autumn_color = [0.28, 0.22, 0.16] # autumn albedo linear RGB [0..1]
-sss_color = [0.32, 0.26, 0.18]    # backlit translucency linear RGB [0..1]
-roughness = 0.92                  # PBR roughness [0.2..1.0]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.2, 0.2, 0.18]
+spring_color = [0.2, 0.2, 0.18]
+autumn_color = [0.2, 0.2, 0.18]
+sss_color = [0.35, 0.35, 0.318]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [5.2, 11.8]
+trunk_width = [0.27, 0.42]
+
+[assembly]
+veins = "plain"
+seedling = 0.3
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], lean = [1, 5] }]
+
+# Hard, silver-grey, its cracks winding with the grain; snapped off.
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 8.2
+width = 0.36
+outline = [[0.0, 1.55], [0.02, 1.32], [0.06, 1.08], [0.15, 1.0], [0.6, 0.82], [1.0, 0.60]]
+lumps = [0.05, 3]
+furrows = [0.010, 34]
+ragged = 1.5
+wiggle = 2.5
+sides = 110
+rings = 360
+color = [0.38, 0.37, 0.345]
+valley_color = [0.115, 0.105, 0.095]
+foot_color = [0.27, 0.235, 0.195]
+foot_to = 0.16
+tip_color = [0.33, 0.25, 0.17]
+tip_from = 0.985
+mottle = 0.35
+grows = [
+  { part = "limb", count = [[9, 14]], from = 0.52, to = 0.965, lean = [70, 104], size = [0.55, 1.0], sink = 0.35, jitter = 1.0 },
+  { part = "stub", count = [[8, 12]], from = 0.40, to = 0.95, lean = [72, 96], sink = 0.35, jitter = 1.0 },
+  { part = "plate", count = [[16, 24]], from = 0.02, to = 0.34, lean = [1, 3], sink = 0.0, jitter = 1.0, chance = 0.75 },
+]
+
+# Crooked and drooping, without fine twigs.
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 1.15
+width = 0.072
+uneven = 1.6
+outline = [[0.0, 1.4], [0.1, 1.0], [0.9, 0.42], [1.0, 0.25]]
+lumps = [0.06, 4]
+seek = -0.55
+wiggle = 24
+ragged = 0.8
+sides = 14
+rings = 40
+color = [0.36, 0.35, 0.325]
+valley_color = [0.17, 0.16, 0.145]
+grows = [
+  { part = "limblet", count = [[2, 4]], from = 0.35, to = 0.95, lean = [35, 65], sink = 0.4, jitter = 1.0 },
+]
+
+[[assembly.part]]
+name = "limblet"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.42
+width = 0.026
+uneven = 1.6
+outline = [[0.0, 1.2], [1.0, 0.35]]
+wiggle = 26
+seek = -0.3
+sides = 8
+rings = 20
+color = [0.35, 0.34, 0.315]
+
+[[assembly.part]]
+name = "stub"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.13
+width = 0.050
+uneven = 1.6
+outline = [[0.0, 1.5], [0.3, 1.0], [1.0, 0.8]]
+ragged = 0.9
+sides = 12
+rings = 12
+color = [0.34, 0.32, 0.29]
+
+# What is left of the bark.
+[[assembly.part]]
+name = "plate"
+shape = "blade"
+material = "bark"
+variants = 6
+length = 0.34
+width = 0.17
+uneven = 1.4
+outline = [[0.0, 0.45], [0.2, 0.9], [0.55, 1.0], [0.85, 0.75], [1.0, 0.35]]
+thickness = [[0.0, 0.13]]
+hollow = [62, 62]
+sides = 14
+rings = 18
+color = [0.155, 0.115, 0.085]
+mottle = 0.7

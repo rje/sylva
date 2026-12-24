@@ -1,0 +1,215 @@
+# Sylva Species Recipe — White Water Lily (Nymphaea alba)
+# Sizes come from the sources in quality/species/white_water_lily.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "white_water_lily"
+display_name = "White Water Lily (Nymphaea alba)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 8504
+accent_roughness = 0.6
+
+[growth]
+height = 0.62
+crown_radius = 0.62
+crown_base = 0.0
+trunk_radius = 0.02
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 0.6
+gust = 0.25
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.085, 0.062, 0.038]
+crevice_color = [0.03, 0.02, 0.015]
+upper_color = [0.085, 0.062, 0.038]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.205
+leaf_width = 0.205
+twig_length = 0.41
+summer_color = [0.062, 0.135, 0.032]
+spring_color = [0.085, 0.15, 0.035]
+autumn_color = [0.16, 0.15, 0.03]
+sss_color = [0.2, 0.35, 0.07]
+roughness = 0.3
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.45, 0.8]
+pad_width = [0.17, 0.235]
+petal_length = [0.056, 0.078]
+petal_width = [0.022, 0.029]
+
+[assembly]
+veins = "along"
+seedling = 0.2
+# growth.height is the depth of the water: leaves and flowers lie at that height, without a surface to show it.
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "rhizome", arrange = "ground", count = [[2, 3]], reach = [0.0, 0.03], lean = [88, 92], jitter = 0.8 },
+  { part = "leaf_stalk", arrange = "ground", count = [[15, 21]], reach = [0.02, 0.07], lean = [3, 50], jitter = 0.45 },
+  { part = "flower_stalk", arrange = "ground", count = [[2, 4]], reach = [0.03, 0.05], lean = [10, 30], jitter = 1.0, seasons = ["summer"] },
+  { part = "bud_stalk", arrange = "ground", count = [[1, 2]], reach = [0.03, 0.05], lean = [8, 26], jitter = 1.0, seasons = ["summer", "spring"] },
+]
+
+[[assembly.part]]
+name = "rhizome"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.26
+width = 0.042
+outline = [[0.0, 0.9], [0.8, 1.0], [0.95, 0.75], [1.0, 0.4]]
+lumps = [0.12, 6]
+wiggle = 12
+sides = 18
+rings = 20
+color = [0.085, 0.062, 0.038]
+valley_color = [0.035, 0.026, 0.017]
+
+[[assembly.part]]
+name = "leaf_stalk"
+shape = "stem"
+variants = 0
+level = [0.965, 0.955]
+length = 0.7
+width = 0.0075
+seek = 0.35
+wiggle = 9
+sides = 8
+rings = 20
+color = [0.12, 0.13, 0.05]
+tip_color = [0.20, 0.13, 0.07]
+grows = [{ part = "pad", arrange = "tip", upright = 0.97, roll = [0, 180], sink = 0.0, jitter = 0.5, size = [1.05, 0.85], inherit = false }]
+
+[[assembly.part]]
+name = "pad"
+shape = "turned"
+variants = 8
+length = 0.0045
+width = 0.205
+uneven = 1.0
+profile = [[0.0, 0.0], [0.6, 0.0], [0.985, 0.15], [1.0, 0.5], [0.985, 0.9], [0.6, 1.0], [0.0, 0.75]]
+notch = [15, 0.93]
+wave = [3, 0.008]
+sides = 72
+rings = 24
+color = [0.062, 0.135, 0.032]
+old_color = [0.105, 0.135, 0.030]
+under_color = [0.17, 0.075, 0.055]
+edge_color = [0.10, 0.12, 0.035]
+edge = 0.05
+mottle = 0.45
+
+[[assembly.part]]
+name = "flower_stalk"
+shape = "stem"
+variants = 0
+level = [0.955, 0.95]
+length = 0.7
+width = 0.008
+seek = 0.35
+wiggle = 9
+sides = 8
+rings = 20
+color = [0.12, 0.13, 0.05]
+grows = [{ part = "flower", arrange = "tip", upright = 0.95, sink = 0.0, inherit = false }]
+
+[[assembly.part]]
+name = "bud_stalk"
+shape = "stem"
+variants = 0
+level = [0.93, 0.93]
+length = 0.7
+width = 0.007
+seek = 0.35
+wiggle = 9
+sides = 8
+rings = 20
+color = [0.12, 0.13, 0.05]
+grows = [{ part = "bud", arrange = "tip", upright = 0.9, sink = 0.0, inherit = false }]
+
+[[assembly.part]]
+name = "flower"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.012
+width = 0.030
+profile = [[0.0, 0.0], [0.5, 0.0], [1.0, 0.5], [0.8, 0.95], [0.45, 1.0], [0.0, 0.9]]
+sides = 16
+rings = 8
+color = [0.70, 0.50, 0.06]
+uneven = 0.5
+grows = [
+  { part = "sepal", arrange = "whorl", count = [[4, 4]], from = 0.3, to = 0.3, lean = [84, 84], sink = 0.3, bake = true },
+  { part = "petal", arrange = "whorl", count = [[6, 6]], rows = 4, from = 0.4, to = 0.85, lean = [24, 74], size = [0.68, 1.0], sink = 0.25, jitter = 0.35, bake = true },
+  { part = "stamen", arrange = "whorl", count = [[17, 17]], rows = 3, from = 0.85, to = 0.98, lean = [10, 42], sink = 0.35, jitter = 0.5, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "blade"
+material = "flesh"
+length = 0.066
+width = 0.026
+outline = [[0.0, 0.35], [0.3, 0.85], [0.55, 1.0], [0.8, 0.7], [0.95, 0.28], [1.0, 0.06]]
+thickness = [[0.0, 0.10], [0.5, 0.05], [1.0, 0.03]]
+hollow = [80, 65]
+curl = [28, 14]
+sides = 12
+rings = 12
+color = [0.86, 0.86, 0.82]
+foot_color = [0.80, 0.80, 0.62]
+mottle = 0.03
+
+[[assembly.part]]
+name = "sepal"
+shape = "blade"
+material = "flesh"
+length = 0.062
+width = 0.024
+outline = [[0.0, 0.5], [0.35, 1.0], [0.75, 0.75], [1.0, 0.08]]
+thickness = [[0.0, 0.10], [0.5, 0.06], [1.0, 0.03]]
+hollow = [60, 60]
+curl = [14, 14]
+sides = 12
+rings = 12
+color = [0.74, 0.78, 0.62]
+under_color = [0.13, 0.20, 0.06]
+
+[[assembly.part]]
+name = "stamen"
+shape = "blade"
+material = "flesh"
+length = 0.017
+width = 0.0026
+outline = [[0.0, 1.0], [0.7, 0.8], [1.0, 0.3]]
+thickness = [[0.0, 0.3]]
+curl = [35, 35]
+sides = 6
+rings = 6
+color = [0.82, 0.55, 0.05]
+
+[[assembly.part]]
+name = "bud"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.055
+width = 0.028
+profile = [[0.0, 0.0], [0.6, 0.05], [1.0, 0.35], [0.75, 0.72], [0.25, 0.96], [0.0, 1.0]]
+ribs = { count = [4, 4], depth = 0.10, sharp = 0.4 }
+sides = 24
+rings = 12
+color = [0.15, 0.20, 0.07]

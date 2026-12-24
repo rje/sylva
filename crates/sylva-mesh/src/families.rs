@@ -27,6 +27,8 @@ pub fn build_specialized(
     draft: bool,
 ) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
     match (recipe.solver, recipe.variant.as_deref()) {
+        _ if recipe.forb.is_some() => return crate::forb::build(recipe, seed, age, season, draft),
+        _ if recipe.assembly.is_some() => return crate::assembly::build(recipe, seed, age, season, draft),
         _ if recipe.herb.is_some() => return crate::herb::build(recipe, seed, age, season, draft),
         (GrowthSolver::Vine, _) => return crate::vines::build(recipe, seed, age, season, draft),
         (GrowthSolver::Shrub, _) => return crate::shrub::build(recipe, seed, age, season, draft),
@@ -59,11 +61,8 @@ pub fn build_specialized(
     let upper_col = Vec3::from_array(recipe.bark.upper_color);
     let leaf_col = recipe.foliage.color_for_season(season);
 
-    match recipe.solver {
-        GrowthSolver::Deadwood => {
-            build_deadwood(recipe, variant, age, bark_col, upper_col, leaf_col, &mut rng, draft, &mut wood, &mut fol, &mut acc);
-        }
-        _ => {}
+    if recipe.solver == GrowthSolver::Deadwood {
+        build_deadwood(recipe, variant, age, bark_col, upper_col, leaf_col, &mut rng, draft, &mut wood, &mut fol, &mut acc);
     }
 
     // Populate representative trunk bounds branch so camera/mannequin/USD tools know exact height

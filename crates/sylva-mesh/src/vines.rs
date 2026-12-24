@@ -734,17 +734,22 @@ fn along_radii(radii: &[f32], t: f32) -> f32 {
 /// Hangs leafy shoots, flower chains and pods on the branches of a twiner.
 fn dress(l: &Look, plant: &mut Plant, limbs: &[Limb], trunk: &[Vec3], rng: &mut LineageRng) {
     let kinds = |most: u32| if l.draft { 1 } else { most };
-    let shoots: Vec<ProtoId> = (0..kinds(8)).map(|k| {
+    // A recipe with a `[shrub]` table describes the shoots there, with their leaves, flowers and fruit.
+    let shoots: Vec<ProtoId> = if let Some(form) = &l.recipe.shrub {
+        crate::shrub::side_shoots(plant, l.recipe, form, l.season, l.draft, kinds(8))
+    } else {
+        (0..kinds(8)).map(|k| {
         let mut r = plant.lineage.child(k, 0x5007).rng(1);
         let (long, rise) = (r.range(0.25, 0.42), [0.9, 0.6, 0.4, 0.2][k as usize % 4]);
         let leaves = if l.draft { 3 } else { 6 };
         shoot(l, long, rise, leaves, 0.12, &mut r).into_part(plant, "LeafyShoot")
-    }).collect();
-    let leaders: Vec<ProtoId> = (0..kinds(3)).map(|k| {
+    }).collect()
+    };
+    let leaders: Vec<ProtoId> = if l.recipe.shrub.is_some() { Vec::new() } else { (0..kinds(3)).map(|k| {
         let mut r = plant.lineage.child(k, 0x1EAD).rng(1);
         let (long, rise) = (r.range(0.6, 0.95), r.range(0.8, 1.2));
         shoot(l, long, rise, 5, 0.5, &mut r).into_part(plant, "Leader")
-    }).collect();
+    }).collect() };
     // Young plants do not flower.
     let grown = ((l.age - 0.35) / 0.4).clamp(0.0, 1.0);
     let bloom = grown * match l.season {
@@ -786,7 +791,10 @@ fn dress(l: &Look, plant: &mut Plant, limbs: &[Limb], trunk: &[Vec3], rng: &mut 
         let turn = Quat::from_rotation_y(b.side * rng.range(0.9, 1.3));
         plant.place(shoots[0], b.pts[b.pts.len() - 1], turn, rng.range(0.7, 0.95), 0.0, rng.range(0.0, TAU));
     }
-    for _ in 0..rng.range_u32(2, 5) {
+    // Where the recipe describes the shoots, its `cover` also says how leafy the wound stems are.
+    let low = rng.range_u32(2, 5);
+    let low = if l.recipe.shrub.is_some() { (low as f32 * l.form.cover * 2.0).round() as u32 } else { low };
+    for _ in 0..low {
         let (at, _) = along(trunk, rng.range(0.25, 0.95));
         let part = shoots[rng.range_u32(0, shoots.len() as u32 - 1) as usize];
         plant.place(part, at, Quat::from_rotation_y(rng.range(-0.7, 0.7)), rng.range(0.7, 1.0), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
@@ -965,7 +973,7 @@ fn pod(l: &Look, rng: &mut LineageRng) -> Bits {
         let thick = if [4, 7].contains(&i) { 0.42 } else { 0.28 };
         place(t, a.cos() * half * w, a.sin() * half * w * thick)
     };
-    let color = |i: usize, s: usize| velvet * (0.92 + 0.10 * (i as f32 * 1.7).sin()) * if s % 5 == 0 { 1.25 } else { 1.0 };
+    let color = |i: usize, s: usize| velvet * (0.92 + 0.10 * (i as f32 * 1.7).sin()) * if s.is_multiple_of(5) { 1.25 } else { 1.0 };
     let ends = [place(-0.02, 0.0, 0.0), place(1.0, 0.0, 0.0)];
     shell(&mut b.accent, 9, 10, ends, 2, point, color, |i, s| Vec2::new(s as f32 / 10.0 * 0.4, along_pod[i]), |_| 0.8);
     b

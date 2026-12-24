@@ -441,3 +441,20 @@ wind with their parts attached; saguaro and fly agaric stand still, as designed.
 - Detail levels come out too bright in Blender. Unity was not run: no editor is installed.
 - **Not run on the current exports (manifest 2.2) with the final importer:** the Unreal import check for all six (the passes of oak, fern, grass and agaric are older than the wind
   material, the oak's also had the impostor showing), the Khronos validator, Blender, and Unity's own check script. They are to run during the night.
+
+**First versions of 144 new plants, and the last three old ones rebuilt (24 December 2026).** 34 -> 178 recipes. Four groups wrote them from the measured definitions in
+`quality/species`; pictures were looked at in at most three rounds. They are first versions, not passed species.
+- New building blocks, all chosen by recipes: `[forb]` (herbs), `[assembly]` (parts that grow on parts; also the dead wood), shrub canes and carpets, stilt and strangler roots.
+- Tests on the merged program (78a8dce): 118 pass, 0 fail, 3 ignored because they are slow.
+- The 31 plants that were not to change were compared with 4014d37 file by file: 30 are bit-identical, the six exemplars among them. The olive's spring output differs, because blossom is
+  drawn differently now.
+- The merge found that every assembled plant had an empty root part, which the USD export refuses. 20 plants could not have been exported. Fixed in `assembly.rs`.
+- Two tests that compared every recipe with old values from the code now do so only for the first 34. A third looked for the old fallen log's accent colour and now looks at the fly agaric's.
+- Worse or open: 35 of 36 shrubs failed gate 4 before the merge, mostly by a few inverted triangles where canes fork, half of them also by small loose parts, since seated deeper. Of 31 herbs 25
+  passed. Four of the other six are clumps whose shoots stand on the ground: above 400K placed triangles gate 4 only tests whether each shoot touches the bark. The check was not changed.
+- Not checked: gates 5, 6, 7, 9, 13, 14, 15 and 20 for the new plants.
+
+**Milestone 6 tools (24 December 2026).** `sylva new`, `sylva watch`, `sylva mcp`, `sylva speed`, `docs/guide.md`, docs corrected. A plant made only with the guide's commands (a changed oak) passes
+the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 0.963 to 1.019. Still to run: the MCP session with pictures, studio snapshots, the speed report for all species.
+
+**Unreal pack.** `engines/unreal/pack.py` fills one project with many plants and runs `check.py`'s measurement on each. First plant: fly agaric, PASS with the final importer (outline and cover 1.000).

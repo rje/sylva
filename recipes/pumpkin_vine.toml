@@ -1,0 +1,129 @@
+# Sylva Species Recipe — Pumpkin Vine (Cucurbita pepo) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "pumpkin_vine"
+display_name = "Pumpkin Vine (Cucurbita pepo)"
+family = "herbaceous"
+solver = "shrub"                  # procedural morphological solver
+variant = "pumpkin_vine"
+default_seed = 4237
+accent_roughness = 0.42          # flowers and fruit
+
+[growth]
+height = 0.55                      # target height (m)
+crown_radius = 1.9                # half the width (m)
+crown_base = 0.0                 # share of the height where foliage begins
+trunk_radius = 0.0085               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.4                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "green_culm"
+base_color = [0.13, 0.2, 0.06]   # old wood
+crevice_color = [0.09, 0.12, 0.05]
+upper_color = [0.16, 0.25, 0.08]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "maple_palmate"
+deciduous = true
+leaf_length = 0.27
+leaf_width = 0.29
+twig_length = 0.235                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.06, 0.13, 0.034]
+spring_color = [0.08, 0.165, 0.04]
+autumn_color = [0.16, 0.17, 0.05]
+sss_color = [0.2, 0.36, 0.08]    # light through a leaf
+roughness = 0.62
+twig_color = [0.15, 0.25, 0.08]   # young shoots
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.136, 0.264, 0.052]
+flush = [0.3, 0.2, 0.0, 0.0]
+habit = "canes"
+stems = 5.0
+base = 0.05
+spacing = 0.2
+uneven = 0.5
+upright = 1.5
+shoot_radius = 0.0046
+leaves = "stalked"
+leafy = [1.0, 1.0, 0.6, 0.0]
+
+[shrub.canes]
+taper = 0.55
+wander = 0.5
+bare = 0.03
+trail = true
+rods = 2
+shoot_angle = 70.0
+
+[shrub.leaf]
+outline = { lobes = [[-128.0, 0.62, 0.62], [-64.0, 0.82, 0.62], [0.0, 1.0, 0.66], [64.0, 0.82, 0.62], [128.0, 0.62, 0.62]], web = 0.74 }
+teeth = { count = 6, depth = 0.1, lean = 0.3 }
+petiole = 0.0
+fold = [0.0, 0.15]
+sag = [0.05, 0.3]
+veins = [5.0, 1.0, 0.8]
+
+[shrub.spray]
+hang = 0.45
+
+[[shrub.bears]]                   # ripe pumpkins on the soil
+seasons = ["autumn", "winter"]
+share = 0.45
+length = 0.275
+width = 0.33
+color = [0.66, 0.2, 0.018]
+inner_color = [0.4, 0.17, 0.03]
+stalk_color = [0.2, 0.21, 0.09]
+kind = "berry"
+place = "ground"
+stalk = 0.05
+ribs = 11
+
+[[shrub.bears]]                   # young green fruit
+seasons = ["summer"]
+share = 0.35
+length = 0.17
+width = 0.2
+color = [0.13, 0.22, 0.045]
+inner_color = [0.2, 0.26, 0.08]
+stalk_color = [0.15, 0.25, 0.08]
+kind = "berry"
+place = "ground"
+stalk = 0.05
+ribs = 11
+
+[[shrub.bears]]                   # big yellow trumpets
+place = "nodes"
+seasons = ["summer"]
+share = 0.22
+heads = 1
+stalk = 0.2
+length = 0.045
+width = 0.115
+petals = 5
+petal_width = 0.85
+open = 48.0
+color = [0.8, 0.42, 0.01]
+inner_color = [0.76, 0.44, 0.02]
+center_color = [0.78, 0.5, 0.04]
+stalk_color = [0.15, 0.25, 0.08]
+sepals = 5
+sepal = 0.03
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.42, 0.7]
+crown_radius = [1.4, 2.6]
+leaf_length = [0.23, 0.31]
+leaf_width = [0.25, 0.33]

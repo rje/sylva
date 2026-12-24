@@ -1,0 +1,237 @@
+# Sylva Species Recipe — Sacred Lotus (Nelumbo nucifera)
+# Sizes come from the sources in quality/species/sacred_lotus.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "sacred_lotus"
+display_name = "Sacred Lotus (Nelumbo nucifera)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 8519
+accent_roughness = 0.6
+
+[growth]
+height = 1.45
+crown_radius = 0.95
+crown_base = 0.0
+trunk_radius = 0.04
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.6
+gust = 0.3
+
+[bark]
+style = "smooth_grey"
+base_color = [0.26, 0.21, 0.14]
+crevice_color = [0.1, 0.08, 0.05]
+upper_color = [0.26, 0.21, 0.14]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.58
+leaf_width = 0.58
+twig_length = 1.16
+summer_color = [0.105, 0.205, 0.115]
+spring_color = [0.105, 0.205, 0.115]
+autumn_color = [0.22, 0.17, 0.07]
+sss_color = [0.3, 0.5, 0.18]
+roughness = 0.62
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.15, 1.7]
+leaf_width = [0.50, 0.72]
+petal_length = [0.12, 0.148]
+crown_radius = [0.85, 1.1]
+
+[assembly]
+veins = "along"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "leaf_stalk", arrange = "ground", count = [[9, 13]], reach = [0.10, 0.80], lean = [0, 9], jitter = 1.0 },
+  { part = "low_stalk", arrange = "ground", count = [[3, 5]], reach = [0.45, 0.90], lean = [2, 14], jitter = 1.0 },
+  { part = "flower_stalk", arrange = "ground", count = [[2, 3]], reach = [0.10, 0.62], lean = [0, 7], jitter = 1.0, seasons = ["summer"] },
+  { part = "pod_stalk", arrange = "ground", count = [[1, 2]], reach = [0.2, 0.7], lean = [0, 8], jitter = 1.0, seasons = ["summer", "autumn"] },
+]
+
+[[assembly.part]]
+name = "leaf_stalk"
+shape = "stem"
+variants = 0
+level = [0.84, 0.66]
+uneven = 1.0
+length = 1.1
+width = 0.011
+wiggle = 4
+sides = 8
+rings = 18
+color = [0.15, 0.21, 0.08]
+grows = [{ part = "leaf", arrange = "tip", lean = [4, 20], roll = [0, 180], upright = 0.4, sink = 0.0, size = [0.85, 1.05], jitter = 1.0, inherit = false }]
+
+[[assembly.part]]
+name = "low_stalk"
+shape = "stem"
+variants = 0
+level = [0.30, 0.26]
+length = 0.4
+width = 0.009
+wiggle = 6
+sides = 8
+rings = 14
+color = [0.15, 0.21, 0.08]
+grows = [{ part = "flat_leaf", arrange = "tip", upright = 0.97, roll = [0, 180], sink = 0.0, size = [0.8, 1.05], jitter = 1.0, inherit = false }]
+
+# A shallow bowl on a stalk that joins it in the middle.
+[[assembly.part]]
+name = "leaf"
+shape = "turned"
+variants = 7
+length = 0.085
+width = 0.58
+uneven = 0.9
+profile = [[0.0, 0.0], [0.12, 0.10], [0.45, 0.42], [0.80, 0.78], [0.99, 0.96], [1.0, 1.0], [0.985, 1.03], [0.80, 0.86], [0.45, 0.50], [0.12, 0.18], [0.0, 0.12]]
+wave = [3, 0.040]
+lobes = { count = [2, 2], depth = 0.05, gap = 0.8 }
+sides = 72
+rings = 34
+color = [0.105, 0.205, 0.115]
+under_color = [0.17, 0.255, 0.13]
+edge_color = [0.18, 0.21, 0.08]
+edge = 0.03
+mottle = 0.18
+
+[[assembly.part]]
+name = "flat_leaf"
+shape = "turned"
+variants = 4
+length = 0.010
+width = 0.48
+uneven = 0.6
+profile = [[0.0, 0.0], [0.6, 0.0], [0.99, 0.6], [1.0, 1.0], [0.985, 1.4], [0.6, 0.9], [0.0, 0.6]]
+wave = [3, 0.010]
+sides = 72
+rings = 24
+color = [0.10, 0.20, 0.105]
+under_color = [0.17, 0.235, 0.12]
+mottle = 0.2
+
+[[assembly.part]]
+name = "flower_stalk"
+shape = "stem"
+variants = 0
+level = [0.89, 0.87]
+uneven = 0.8
+length = 1.2
+width = 0.012
+wiggle = 3
+sides = 8
+rings = 18
+color = [0.16, 0.22, 0.085]
+grows = [{ part = "flower", arrange = "tip", upright = 0.75, sink = 0.0, inherit = false }]
+
+[[assembly.part]]
+name = "pod_stalk"
+shape = "stem"
+variants = 0
+level = [0.80, 0.78]
+uneven = 1.0
+length = 1.1
+width = 0.012
+wiggle = 4
+curl = [-60, -100]
+curl_at = [0.86, 1.0]
+sides = 8
+rings = 26
+color = [0.19, 0.17, 0.09]
+grows = [{ part = "pod", arrange = "tip", sink = 0.2, inherit = false }]
+
+[[assembly.part]]
+name = "flower"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.050
+width = 0.064
+uneven = 0.4
+profile = [[0.0, 0.0], [0.28, 0.0], [0.45, 0.3], [0.9, 0.85], [1.0, 0.97], [0.94, 1.0], [0.0, 0.985]]
+sides = 28
+rings = 14
+color = [0.72, 0.60, 0.10]
+grows = [
+  { part = "petal", arrange = "whorl", count = [[7, 7]], rows = 3, from = 0.02, to = 0.14, lean = [30, 66], size = [0.92, 1.0], sink = 0.4, jitter = 0.4, bake = true },
+  { part = "stamen", arrange = "whorl", count = [[34, 34]], rows = 2, from = 0.12, to = 0.2, lean = [34, 58], sink = 0.3, jitter = 0.8, bake = true },
+  { part = "bump", arrange = "surface", count = [[22, 22]], from = 0.72, to = 0.98, sink = 0.0, jitter = 0.2, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "blade"
+material = "flesh"
+length = 0.135
+width = 0.075
+uneven = 0.4
+outline = [[0.0, 0.25], [0.25, 0.70], [0.55, 1.0], [0.8, 0.82], [0.95, 0.35], [1.0, 0.06]]
+thickness = [[0.0, 0.05], [0.5, 0.025], [1.0, 0.012]]
+hollow = [105, 85]
+curl = [48, 30]
+sides = 14
+rings = 16
+color = [0.82, 0.50, 0.58]
+foot_color = [0.84, 0.76, 0.62]
+tip_color = [0.78, 0.20, 0.36]
+tip_from = 0.6
+mottle = 0.05
+
+[[assembly.part]]
+name = "stamen"
+shape = "stem"
+material = "flesh"
+length = 0.026
+width = 0.0022
+outline = [[0.0, 0.5], [0.45, 0.5], [0.55, 1.2], [0.9, 1.1], [1.0, 0.6]]
+curl = [-20, 20]
+sides = 4
+rings = 7
+color = [0.86, 0.62, 0.12]
+
+[[assembly.part]]
+name = "bump"
+shape = "turned"
+material = "flesh"
+length = 0.003
+width = 0.0055
+profile = [[0.0, -0.4], [1.0, -0.4], [0.8, 0.6], [0.0, 1.0]]
+sides = 7
+rings = 5
+color = [0.62, 0.58, 0.16]
+
+[[assembly.part]]
+name = "pod"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.075
+width = 0.10
+profile = [[0.0, 0.0], [0.14, 0.0], [0.22, 0.2], [0.62, 0.65], [0.97, 0.93], [1.0, 1.0], [0.93, 1.02], [0.0, 0.97]]
+wave = [5, 0.02]
+sides = 36
+rings = 18
+color = [0.20, 0.17, 0.085]
+under_color = [0.17, 0.175, 0.075]
+grows = [{ part = "hole", arrange = "surface", count = [[23, 23]], from = 0.70, to = 0.98, sink = 0.0, jitter = 0.2, bake = true }]
+
+[[assembly.part]]
+name = "hole"
+shape = "turned"
+material = "flesh"
+length = 0.002
+width = 0.012
+profile = [[0.0, -0.8], [1.0, -0.8], [1.0, 0.6], [0.8, 0.8], [0.7, 0.1], [0.0, 0.0]]
+sides = 9
+rings = 9
+color = [0.030, 0.022, 0.014]
+under_color = [0.15, 0.125, 0.06]

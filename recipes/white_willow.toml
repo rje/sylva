@@ -1,0 +1,123 @@
+# White Willow (Salix alba). Silvery crown of upswept limbs whose outer ends droop; narrow leaves white beneath.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "white_willow"
+display_name = "White Willow (Salix alba)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 24419
+age = 1.0
+season = "summer"
+
+[growth]
+height = 19.5                     # full height (m)
+crown_radius = 7.2                # horizontal crown radius (m)
+crown_base = 0.13                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.42               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.55               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.42                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1700               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.18, 0.0, -0.06]   # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"           # drawn bark
+base_color = [0.235, 0.205, 0.165] # lower trunk, linear RGB [0..1]
+crevice_color = [0.075, 0.06, 0.05] # cracks, linear RGB [0..1]
+upper_color = [0.26, 0.24, 0.19]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.018          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.2                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 13.6                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 64         # leaves per metre of shoot
+leaf_length = 0.078               # leaf or needle length (m)
+leaf_width = 0.0125               # leaf or needle width (m)
+twig_length = 0.75                # length of a twig (m)
+canopy_density = 1.1              # twigs per fork of the outer branches
+summer_color = [0.125, 0.18, 0.095] # linear RGB [0..1]
+spring_color = [0.22, 0.33, 0.12]
+autumn_color = [0.45, 0.4, 0.12]
+sss_color = [0.36, 0.48, 0.2]     # light through the leaf, linear RGB [0..1]
+roughness = 0.5
+twig_color = [0.2, 0.185, 0.1]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [4, 6]                    # main limbs
+limb_rise = [1.0, 1.0]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.65, 0.9]
+limb_taper = 0.2
+limb_lift = 0.06
+limb_hold = 0.15
+arch = 0.18
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.4                        # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.2, 0.36]
+gaps = 0.16                       # share of missing billows
+inner = 0.1
+skirt = [1.3, 0.7]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0048
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.35, 0.75]
+radius = [0.0028, 0.001]
+wander = 0.09
+hanging = 0.3                     # share of hanging whips
+whip = 1.7
+clear = [0.8, 2.4]
+whip_shoots = 4
+leaf_angle = 34.0
+leaf_hang = 0.12
+flat = 0.2                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { curve = "sine", power = 0.85, base = 1.0, gain = -0.4 }
+petiole = 0.006
+fold = [0.03, 0.2]
+sag = [0.02, 0.16]
+under = [0.36, 0.42, 0.34]        # paler or coloured lower side
+veins = [14.0, 0.7, 0.25]         # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.044
+width = 0.0085
+count = [1, 1]
+stalk = 0.006
+upright = true
+every = 6.0
+everywhere = 0.6
+spring = [0.55, 0.5, 0.12]
+
+[individuals]
+height = [16.0, 24.0]
+crown_radius = [6.2, 9.2]
+trunk_radius = [0.34, 0.52]
+leaf_length = [0.058, 0.095]
+leaf_width = [0.009, 0.0148]
+petiole_length = [0.004, 0.01]

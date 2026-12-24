@@ -6,7 +6,7 @@
 use crate::parts::{place, Placed};
 use glam::Vec3;
 use std::collections::HashMap;
-use std::f32::consts::TAU;
+use std::f32::consts::{PI, TAU};
 use sylva_core::{BranchId, BranchRole, LineageId, LineageRng, PlantGraph, SpeciesRecipe, TwigKind};
 
 const MIX: [(TwigKind, f32); 2] = [(TwigKind::Spray, 0.8), (TwigKind::Fruiting, 0.2)];
@@ -36,7 +36,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     graph.youth = 1.0 - share;
     let twig = recipe.foliage.twig_length * share;
 
-    let step = (spread * 0.045).clamp(0.12 * share, 0.45);
+    let step = (spread * 0.045).clamp(0.12 * share, 0.45f32.max(spread * 0.02));
     let light = light_cloud(recipe, &mut rng, height, spread, twig, grown);
     let mut nodes = colonise(recipe, &mut rng, height, spread, step, &light, crown_base(recipe, grown));
 
@@ -73,6 +73,30 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
                 *r *= (1.0 - form.taper * (p.y / height).clamp(0.0, 1.0)) * (1.0 + g.root_flare * 0.45 * (-p.y / (r_base * 2.2)).exp());
             }
         }
+        if on.is_none() && let Some(form) = &form.legs {
+            // The trunk itself is the first leg, up to where the legs meet.
+            let (scale, start) = (grown.min(1.0), leg_start(root));
+            for (p, r) in pts.iter_mut().zip(&mut rads) {
+                let s = p.y / (form.join * scale);
+                let away = 1.0 - smooth((s - 1.0) * 4.0);
+                *p += leg_offset(form, scale, start, p.y) * away;
+                *r = lerp(leg_radius(form, scale, p.y), *r, smooth((s - 0.8) * 2.5));
+            }
+        }
+        if let Some(form) = &form.legs && order < 2 {
+            // The trunk flows into its limbs, however thin the shoots they feed.
+            let mut wide = if order == 0 { 0.0 } else { r_base * form.shoulder };
+            for k in 1..rads.len() {
+                if order == 0 && pts[k].y > form.join * grown.min(1.0) * 1.3 {
+                    wide = f32::max(wide, rads[k - 1]);
+                }
+                wide -= pts[k].distance(pts[k - 1]) * 0.22;
+                rads[k] = rads[k].max(wide);
+            }
+            if order == 1 {
+                rads[0] = rads[1];
+            }
+        }
         if let Some(r) = rads.last_mut() {
             *r *= 0.7;
         }
@@ -95,6 +119,10 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         if order == 0 && grown > 0.3 {
             crate::add_exposed_roots(&mut graph, recipe, root, age);
             strands(&mut graph, recipe, root, r_base, age);
+            if let Some(form) = &form.legs {
+                let axis: Vec<Vec3> = path.iter().filter_map(|&i| nodes.get(i)).map(|n| n.at).collect();
+                legs(&mut graph, form, root, &axis, grown.min(1.0), age);
+            }
         }
 
         let last = path.len() - 1;
@@ -107,7 +135,159 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
             twigs(&mut graph, recipe, &kinds, lin, id, node, t, k as u32, [height, spread, grown]);
         }
     }
+    if let Some(form) = &form.props && grown > 0.3 {
+        props(&mut graph, form, root, r_base, height, grown.min(1.0));
+    }
     graph
+}
+
+fn smooth(t: f32) -> f32 {
+    let t = t.clamp(0.0, 1.0);
+    t * t * (3.0 - 2.0 * t)
+}
+
+fn leg_start(root: LineageId) -> f32 {
+    root.rng(0x1E60).range(0.0, TAU)
+}
+
+/// Where the leg that starts at the angle `start` stands at height `y`, from the middle of the ring.
+fn leg_offset(form: &sylva_core::LegForm, scale: f32, start: f32, y: f32) -> Vec3 {
+    let s = (y / (form.join * scale)).clamp(0.0, 1.0);
+    let ring = form.ring[1] + (form.ring[0] - form.ring[1]) * (1.0 - s.powf(form.arch)) + form.belly * (s * PI).sin();
+    let a = start + form.turn.to_radians() * s;
+    Vec3::new(a.cos(), 0.0, a.sin()) * (ring * scale)
+}
+
+/// Legs are stoutest at the ground and thin out as ridges of the trunk.
+fn leg_radius(form: &sylva_core::LegForm, scale: f32, y: f32) -> f32 {
+    let (join, top) = (form.join * scale, form.top.max(form.join * 1.01) * scale);
+    let ridge = ((y - join) / (top - join)).clamp(0.0, 1.0);
+    form.radius * scale * (1.0 + 0.4 * (1.0 - y / join).clamp(0.0, 1.0).powi(3)) * (1.0 - 0.45 * ridge)
+}
+
+/// The legs beside the first one, which is the trunk itself. Each runs from the trunk down into the ground.
+fn legs(graph: &mut PlantGraph, form: &sylva_core::LegForm, root: LineageId, axis: &[Vec3], scale: f32, age: f32) {
+    let start = leg_start(root);
+    let (join, high) = (form.join * scale, axis.last().map_or(0.0, |p| p.y));
+    let top = (form.top * scale).min(high * 0.95);
+    let middle = |y: f32| {
+        let k = axis.iter().position(|p| p.y > y).unwrap_or(axis.len() - 1).max(1);
+        axis[k - 1].lerp(axis[k], ((y - axis[k - 1].y) / (axis[k].y - axis[k - 1].y).max(1e-4)).clamp(0.0, 1.0))
+    };
+    let steps = 28;
+    for i in 0..form.count {
+        let mut r = root.child(i, 0x1E61).rng(1);
+        let at = start + (i as f32 + if i > 0 { r.range(-0.12, 0.12) } else { 0.0 }) / form.count as f32 * TAU;
+        let (wave, stout) = (r.range(0.0, TAU), r.range(0.85, 1.15));
+        for lane in 0..form.lanes {
+            let aside = lane as f32 - (form.lanes - 1) as f32 * 0.5;
+            // The trunk is the middle rib of the first leg; without a middle one, its first.
+            if i == 0 && (aside == 0.0 || form.lanes.is_multiple_of(2) && lane == 0) {
+                continue;
+            }
+            let (mut pts, mut rads) = (Vec::with_capacity(steps), Vec::with_capacity(steps));
+            for k in 0..steps {
+                let y = top - (top + form.radius * scale * 1.5) * (k as f32 / (steps - 1) as f32);
+                let above = y.max(0.0);
+                let out = leg_offset(form, scale, at, above);
+                let away = out.normalize_or(Vec3::X);
+                let thick = leg_radius(form, scale, above) * stout;
+                // At its upper end a ridge sinks into the trunk.
+                let sink = 1.0 - smooth((y - join) / (top - join).max(0.01) * 1.6 - 0.6);
+                let sway = (above / join * 4.0 + wave).sin() * 0.25 * form.radius * scale;
+                let side = Vec3::new(-away.z, 0.0, away.x) * (aside * thick * 1.45 + sway);
+                pts.push(middle(above).with_y(y) + out * sink + side);
+                rads.push(thick);
+            }
+            let t = (top / high.max(0.01)).clamp(0.0, 1.0);
+            graph.branches.push_branch(root.child(i * 8 + lane, 0x1E62), Some(BranchId(0)), t, 1, BranchRole::Bough, age, 0.5, 0.2, &pts, &rads, &vec![Vec3::X; steps]);
+        }
+    }
+}
+
+/// Roots that arch out of the trunk like stilts, and others that hang from the limbs until they reach the ground.
+fn props(graph: &mut PlantGraph, form: &sylva_core::PropForm, root: LineageId, bole: f32, height: f32, grown: f32) {
+    let own = graph.branches.len();
+    let trunk = BranchId(0);
+    let top = graph.branches.points(trunk).last().map_or(0.0, |p| p.y);
+    let mut turn = root.rng(0x5711).range(0.0, TAU);
+    for i in 0..form.stilts {
+        let mut r = root.child(i, 0x5712).rng(1);
+        turn += 2.399_963 + r.range(-0.4, 0.4);
+        let from = (r.range(form.stilt_from[0], form.stilt_from[1]) * grown).min(top * 0.9);
+        let reach = bole + r.range(form.stilt_reach[0], form.stilt_reach[1]) * grown * (0.55 + 0.45 * from / (form.stilt_from[1] * grown).max(0.01));
+        let thick = form.stilt_radius * grown * r.range(0.7, 1.2);
+        // One root, then sometimes a second that leaves it on its way down.
+        let mut on = (trunk, (from / top.max(0.01)).clamp(0.0, 1.0));
+        let (mut foot, mut high, mut way, mut far, mut wide) = (along_trunk(graph, from), from, turn, reach, thick);
+        for part in 0..3u32 {
+            let (out, n) = (Vec3::new(way.cos(), 0.0, way.sin()), 11);
+            let aside = Vec3::new(-out.z, 0.0, out.x) * r.range(-0.25, 0.25) * far;
+            let arch = r.range(0.25, 0.8);
+            let pts: Vec<Vec3> = (0..=n).map(|k| {
+                let s = k as f32 / n as f32;
+                // Rises a little, bends over, and goes steeply into the ground.
+                let y = high * (1.0 + arch * s - (1.0 + arch) * s.powf(2.3)) - 0.35 * grown * s.powi(8);
+                Vec3::new(foot.x, 0.0, foot.z) + out * (far * s.powf(0.85)) + aside * (s * s) + Vec3::Y * y
+            }).collect();
+            let rads: Vec<f32> = (0..=n).map(|k| wide * (1.0 - 0.35 * (k as f32 / n as f32))).collect();
+            let id = graph.branches.push_branch(root.child(i * 4 + part, 0x5713), Some(on.0), on.1, 1 + part as u8, BranchRole::Bough, 1.0, 0.5, 0.2, &pts, &rads, &vec![Vec3::Y; pts.len()]);
+            let t = r.range(0.45, 0.65);
+            foot = graph.branches.sample(id, t).0;
+            on = (id, t);
+            high = foot.y;
+            way += r.range(0.4, 0.9) * if r.chance(0.5) { 1.0 } else { -1.0 };
+            far *= r.range(0.45, 0.7);
+            wide *= 0.72;
+            if high < 0.4 * grown || !r.chance(0.6) {
+                break;
+            }
+        }
+    }
+    // Places on the limbs, well clear of the trunk and of one another.
+    let mut spots = Vec::new();
+    for b in 1..own {
+        let id = BranchId(b as u32);
+        if matches!(graph.branches.role[b], BranchRole::Bough | BranchRole::Branch) {
+            let (pts, rads) = (graph.branches.points(id), graph.branches.radii(id));
+            for k in 1..pts.len().saturating_sub(1) {
+                let away = pts[k].x.hypot(pts[k].z);
+                if rads[k] > 0.03 && away > bole * 2.2 && pts[k].y < height * 0.75 {
+                    spots.push((id, k as f32 / (pts.len() - 1) as f32, pts[k], rads[k]));
+                }
+            }
+        }
+    }
+    let mut taken: Vec<Vec3> = Vec::new();
+    let mut r = root.rng(0x5714);
+    for i in 0..form.hanging {
+        if spots.is_empty() {
+            break;
+        }
+        let near = (0..12).map(|_| spots[r.range_u32(0, spots.len() as u32 - 1) as usize]).find(|s| taken.iter().all(|t| t.with_y(0.0).distance(s.2.with_y(0.0)) > bole * 0.8));
+        let Some((id, t, at, limb)) = near else { continue };
+        taken.push(at);
+        let down = r.chance(form.rooted);
+        let thick = if down { lerp(form.hanging_radius[0], form.hanging_radius[1], r.next_f32().powi(2)) } else { form.hanging_radius[0] };
+        let end = if down { -0.3 } else { at.y * r.range(0.25, 0.75) };
+        let n = 12;
+        let (px, pz, loose) = (r.range(0.0, TAU), r.range(0.0, TAU), 0.05 * (at.y - end) / n as f32);
+        let mut p = at;
+        let pts: Vec<Vec3> = (0..=n).map(|k| {
+            let s = k as f32 / n as f32;
+            if k > 0 {
+                p = Vec3::new(p.x + (s * 9.0 + px).sin() * loose, at.y + (end - at.y) * s, p.z + (s * 7.0 + pz).cos() * loose);
+            }
+            p
+        }).collect();
+        // Pillars are stoutest at the ground.
+        let rads: Vec<f32> = (0..=n).map(|k| k as f32 / n as f32).map(|s| if down { thick * (0.75 + 0.55 * s.powi(3)) } else { thick * (1.0 - 0.6 * s) }).map(|x| x.min(limb * 1.2)).collect();
+        graph.branches.push_branch(root.child(i, 0x5715), Some(id), t, 2, BranchRole::Branch, 1.0, 0.5, 0.2, &pts, &rads, &vec![Vec3::X; n + 1]);
+    }
+}
+
+fn lerp(a: f32, b: f32, t: f32) -> f32 {
+    a + (b - a) * t
 }
 
 /// Strands of living wood that wind up the lower trunk and run together with it again at the fork.
@@ -272,6 +452,16 @@ fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread
             let p = *c + rng.unit_vec3() * (r * rng.next_f32().powf(0.28)) * Vec3::new(1.0, form.billow_flat, 1.0);
             let flat = Vec3::new(p.x, 0.0, p.z).length();
             // Leaves hang low at the rim of the crown, not beside the bole.
+            let p = if form.bowl > 0.0 {
+                // A layer that follows the bowl, with nothing over the middle.
+                let out = (flat / wide).min(1.0);
+                if out < 0.6 * form.bowl {
+                    continue;
+                }
+                p.with_y(low + (top - low) * form.bowl * out * out + (p.y - low) * (1.0 - form.bowl))
+            } else {
+                p
+            };
             if p.y > skirt(form.skirt, crown_base(recipe, grown), height, spread, p) && p.y < top && flat < wide {
                 out.push(p);
             }

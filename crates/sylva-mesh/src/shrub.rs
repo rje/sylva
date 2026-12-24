@@ -3,6 +3,10 @@
 //! The shoots are set out over the crown's surface first. The wood then grows to them from the inside, a fork at a time, so every
 //! shoot ends a branch and the inside stays bare.
 
+mod bears;
+mod canes;
+mod leaves;
+
 use crate::bark_mesh::compute_rmf_frames;
 use crate::families::add_tube;
 use crate::leaf_mesh::{add_petiole, transform_mesh};
@@ -12,8 +16,8 @@ use crate::prototypes::leaf_tint;
 use glam::{Mat3, Mat4, Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{
-    ClippedRow, EditOp, FlowerForm, FlowerStage, LeafOrder, LeafOutline, LineageRng, MeshData, PlantGraph, PrototypeMesh, Season,
-    ShrubFlowers, ShrubParams, SpeciesRecipe,
+    BearPlace, ClippedRow, EditOp, FlowerForm, FlowerStage, LeafOrder, LeafOutline, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh,
+    Season, ShrubBears, ShrubFlowers, ShrubHabit, ShrubParams, SpeciesRecipe,
 };
 
 const GOLDEN: f32 = 2.399_963;
@@ -24,6 +28,7 @@ struct Shoot {
     dir: Vec3,
     /// Takes one of the special parts: a flowering shoot, or the longer growth on top of a hedge.
     special: bool,
+    size: f32,
 }
 
 pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
@@ -37,8 +42,13 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     let height = g.height * grown;
     let spacing = form.spacing * if draft { 1.35 } else { 1.0 };
 
-    let (shoots, feet) = match &form.clipped {
-        Some(row) => {
+    let stems = |rng: &mut LineageRng| (form.stems * (0.5 + 0.5 * age.min(1.2)) * rng.range(0.8, 1.2)).round().max(1.0) as usize;
+    let thick = (g.trunk_radius * grown.powf(1.3)).max(form.shoot_radius * 1.5);
+    let old = Vec3::from_array(recipe.bark.base_color);
+    let bark = Bark { old, young: kit.wood, thin: form.shoot_radius, shreds: form.shreds, old_wood: form.old_wood, height, draft };
+    let mut canes = Vec::new();
+    let (mut shoots, feet) = match (&form.clipped, form.habit) {
+        (Some(row), _) => {
             let cuts = recipe.edits.iter().filter_map(|e| match e {
                 EditOp::PrunePlane { t, .. } => Some(*t),
                 _ => None,
@@ -46,44 +56,143 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             let cut = cuts.fold(1.0f32, f32::min);
             clipped(recipe, row, height * cut, g.crown_radius * grown.min(1.0), spacing, age, &mut rng)
         }
-        None => {
+        (None, ShrubHabit::Mound) => {
             let flowers = kit.flowers.map(|f| f.0);
             (mound(recipe, form, flowers, height, g.crown_radius * grown, spacing, age, &mut rng), vec![0.0])
         }
+        (None, ShrubHabit::Patch) => (canes::patch(form, g.crown_radius * grown, height / recipe.foliage.twig_length, &mut rng), vec![0.0]),
+        (None, ShrubHabit::Canes) => {
+            let reach = if form.spacing > 0.0 { recipe.foliage.twig_length * if form.canes.trail { 1.0 } else { 0.5 } } else { 0.0 };
+            let count = stems(&mut rng);
+            canes = canes::canes(form, height, g.crown_radius * grown, reach, thick, draft, count, &mut rng);
+            let tips = !kit.bears.iter().any(|b| b.place == BearPlace::Canes);
+            (canes::dress(form, &canes, tips, form.spray.per_node, &mut rng), vec![0.0])
+        }
     };
-
-    let stems = (form.stems * (0.5 + 0.5 * age.min(1.2)) * rng.range(0.8, 1.2)).round().max(1.0) as usize;
-    let thick = (g.trunk_radius * grown.powf(1.3)).max(form.shoot_radius * 1.5);
-    let old = Vec3::from_array(recipe.bark.base_color);
-    let bark = Bark { old, young: kit.wood, thin: form.shoot_radius, shreds: form.shreds, height, draft };
-    for path in branches(&shoots, &feet, stems, thick, form, g.gnarl, &mut rng) {
-        bark.limb(&mut plant.body, &path, &mut rng);
+    // Which of the outer shoots carry the season's flowers and fruit.
+    let share = kit.on_shoots().map(|b| b.share).fold(0.0, f32::max) * ((age - 0.3) / 0.5).clamp(0.0, 1.0);
+    if !kit.bears.is_empty() {
+        let outer = form.habit != ShrubHabit::Mound;
+        for s in &mut shoots {
+            s.special = rng.chance(share) && (outer || s.at.y > height * 0.12);
+        }
+    }
+    if form.habit == ShrubHabit::Canes {
+        for cane in &canes {
+            if form.canes.ribbon[0] > 1.0 && cane.path[0].1 > form.shoot_radius * 2.5 {
+                bark.ribbon(&mut plant.body, &cane.path, form.canes.ribbon[0], form.canes.ribbon[1], &mut rng);
+            } else {
+                bark.limb(&mut plant.body, &cane.path, &mut rng);
+            }
+            if form.canes.prickles[0] > 0.0 {
+                let [long, gap] = form.canes.prickles;
+                bark.prickles(&mut plant.body, &cane.path, long, gap, Vec3::from_array(form.canes.prickle_color), &mut rng);
+            }
+            if form.canes.rings > 0.0 && !draft {
+                canes::rings(&mut plant.body, &cane.path, form.canes.rings, &mut rng);
+            }
+        }
+        for cane in canes.iter().filter(|_| form.canes.roots[0] > 0.0) {
+            canes::roots(&mut plant.body, &cane.path, form.canes.roots, &mut rng);
+        }
+        // A heap of leaves round the foot, those outside leaning out.
+        for i in 0..(form.canes.skirt as f32 * grown).round() as usize {
+            let q = (i as f32 + 0.5) / form.canes.skirt as f32;
+            let a = i as f32 * GOLDEN + rng.range(-0.2, 0.2);
+            let out = Vec3::new(a.cos(), 0.0, a.sin());
+            let lean = 0.10 + 0.85 * q;
+            let at = out * (form.base * (0.4 + 0.8 * q)) - Vec3::Y * 0.003;
+            shoots.push(Shoot { at, dir: Vec3::Y * lean.cos() + out * lean.sin(), special: false, size: rng.range(0.85, 1.05) });
+        }
+    } else {
+        let stems = stems(&mut rng);
+        for path in branches(&shoots, &feet, stems, thick, form, g.gnarl, &mut rng) {
+            bark.limb(&mut plant.body, &path, &mut rng);
+        }
     }
 
-    let mut set = |name: &str, count: u32, salt: u64, special: bool| -> Vec<_> {
-        (0..if draft { 1 } else { count })
+    let mut set = |name: &str, count: u32, salt: u64, special: bool| -> Vec<(ProtoId, Vec<(usize, Vec3)>)> {
+        let count = if draft { 1 } else { count };
+        (0..count)
             .map(|k| {
                 let mut r = plant.lineage.child(k, salt).rng(1);
-                let part = kit.twig(special, k, &mut r);
-                plant.part(name, part.wood, part.foliage, part.accent)
+                let part = kit.twig(special, k, count, &mut r);
+                (plant.part(name, part.wood, part.foliage, part.accent), part.hooks)
             })
             .collect()
     };
-    let plain = set("Shoot", 3, 0x5B01, false);
-    let special = match (form.clipped.is_some(), kit.flowers.is_some()) {
+    let stalked = form.leaves == LeafOrder::Stalked;
+    let plain = set("Shoot", if stalked { 6 } else { 3 }, 0x5B01, false);
+    let special = match (form.clipped.is_some(), kit.flowers.is_some() || share > 0.0) {
         (true, _) => set("TopShoot", 2, 0x5B02, true),
         (_, true) => set("FloweringShoot", 2, 0x5B03, true),
         _ => plain.clone(),
     };
-    // Shoots of a clipped face all lean to the sky; elsewhere they stand any way round.
-    let (spin, size) = if form.clipped.is_some() { (0.25, 0.06) } else { (PI, 0.14) };
-    for s in &shoots {
+    // Heads that hang from shoots, sit on canes or lie on the ground are parts of their own, so that down is down.
+    let alone: Vec<Vec<ProtoId>> = kit.bears.iter().enumerate().map(|(i, b)| {
+        let n = if b.hang || matches!(b.place, BearPlace::Canes | BearPlace::Ground) { if draft { 1 } else { 3 } } else { 0 };
+        (0..n).map(|k| {
+            let mut r = plant.lineage.child(k, 0x5B10 + i as u64).rng(1);
+            let mut t = Twig::default();
+            let way = if b.hang || b.place == BearPlace::Ground { -Vec3::Y } else { Vec3::Y };
+            kit.head(b, &mut t, Vec3::ZERO, way, &mut r);
+            plant.part("Head", t.wood, t.foliage, t.accent)
+        }).collect()
+    }).collect();
+    // Shoots of a clipped face all lean to the sky, and so do flat sprays and stalked leaves; others stand any way round.
+    let level = form.leaves == LeafOrder::Spray && form.spray.flat > 0.5;
+    let (spin, size) = if form.clipped.is_some() { (0.25, 0.06) } else if level || stalked { (0.4, 0.14) } else { (PI, 0.14) };
+    for (i, s) in shoots.iter().enumerate() {
         let parts = if s.special { &special } else { &plain };
-        let part = parts[rng.range_u32(0, parts.len() as u32 - 1) as usize];
+        let (part, hooks) = &parts[rng.range_u32(0, parts.len() as u32 - 1) as usize];
         let turn = aim(s.dir) * Quat::from_rotation_y(rng.range(-spin, spin));
-        plant.place(part, s.at, turn, rng.range(1.0 - size, 1.0 + size), rng.range(-0.7, 0.7), rng.range(0.0, TAU));
+        let scale = rng.range(1.0 - size, 1.0 + size) * s.size;
+        plant.place(*part, s.at, turn, scale, rng.range(-0.7, 0.7), rng.range(0.0, TAU));
+        for (b, at) in hooks {
+            let own = &alone[*b];
+            let yaw = Quat::from_rotation_y(rng.range(-PI, PI));
+            plant.place(own[i % own.len()], s.at + turn * (*at * scale), yaw, rng.range(0.88, 1.08), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
+        }
+    }
+    for (b, own) in kit.bears.iter().zip(&alone) {
+        for cane in canes.iter().filter(|_| matches!(b.place, BearPlace::Canes | BearPlace::Ground)) {
+            if !rng.chance(b.share * ((age - 0.3) / 0.5).clamp(0.0, 1.0)) {
+                continue;
+            }
+            let pts = cane.points();
+            let part = own[rng.range_u32(0, own.len() as u32 - 1) as usize];
+            let yaw = Quat::from_rotation_y(rng.range(-PI, PI));
+            let size = rng.range(0.85, 1.12);
+            let (at, turn) = if b.place == BearPlace::Ground {
+                let (p, d) = along(&pts, rng.range(0.35, 0.9));
+                let beside = d.cross(Vec3::Y).normalize_or(Vec3::X) * (b.width * 0.35 * if rng.chance(0.5) { 1.0 } else { -1.0 });
+                ((p + beside).with_y((b.length * 0.985 + b.stalk * 0.9) * size), yaw)
+            } else {
+                let (p, d) = along(&pts, 1.0);
+                (p, if b.hang { yaw } else { aim(d) * yaw })
+            };
+            plant.place(part, at, turn, size, rng.range(-0.5, 0.5), rng.range(0.0, TAU));
+        }
     }
     plant.finish(thick)
+}
+
+/// Leafy and flowering shoots for a climber, `count` of them. They leave its stem along `+Z`, a little upward.
+pub(crate) fn side_shoots(plant: &mut Plant, recipe: &SpeciesRecipe, form: &ShrubParams, season: Season, draft: bool, count: u32) -> Vec<ProtoId> {
+    let kit = Kit::new(recipe, form, season, draft);
+    let share = kit.on_shoots().map(|b| b.share).fold(0.0, f32::max);
+    (0..count)
+        .map(|k| {
+            let mut rng = plant.lineage.child(k, 0x5B20).rng(1);
+            let mut t = kit.twig((k as f32 + 0.5) / (count as f32) < share, 0, 1, &mut rng);
+            // From `+Y` with the sky at `+Z` to `+Z` with the sky at `+Y`.
+            let turn = Quat::from_rotation_x(-rng.range(0.1, 0.9)) * Quat::from_mat3(&Mat3::from_cols(-Vec3::X, Vec3::Z, Vec3::Y));
+            for m in [&mut t.wood, &mut t.foliage, &mut t.accent] {
+                transform_mesh(m, Mat4::from_quat(turn));
+            }
+            plant.part("LeafyShoot", t.wood, t.foliage, t.accent)
+        })
+        .collect()
 }
 
 /// Turns `+Y` along `dir` and keeps `+Z` toward the sky.
@@ -133,7 +242,8 @@ fn mound(
     // Young plants are single dense domes; with age the heaps drift apart.
     let apart = (form.apart * age).min(1.0);
     let uneven = 0.35 * form.uneven * (0.4 + 0.6 * age.min(1.3));
-    let mut heaps = vec![(Vec3::Y * belt, Vec3::new(wide, top - belt, wide) * (0.92 - 0.5 * apart), 0.5)];
+    let core = wide * (1.0 - 0.5 * form.cone);
+    let mut heaps = vec![(Vec3::Y * belt, Vec3::new(core, top - belt, core) * (0.92 - 0.5 * apart), 0.5)];
     let n = (form.heaps as f32 * (0.4 + 0.6 * age)).max(4.0) as usize;
     for i in 0..n {
         let y = 1.0 - 1.45 * (i as f32 + 0.5) / n as f32;
@@ -141,7 +251,8 @@ fn mound(
         let size = wide.min(top * 0.6) * rng.range(0.24, 0.42) * (1.0 - 0.3 * apart);
         let tall = (size * form.tall).min((top - low) * 0.45);
         // The mound is widest from its belt down to the ground.
-        let flank = if y > 0.0 { (1.0 - y * y).powf(0.45) } else { 1.0 };
+        let flank = if y > 0.0 { (1.0 - y * y).powf(0.45) * (1.0 - form.cone) + (1.0 - y).powf(0.9) * form.cone } else { 1.0 };
+        let size = size * (1.0 - 0.45 * form.cone * y.max(0.0));
         let out = flank * (wide - size) * rng.range(1.0 - uneven, 1.0);
         let up = if y > 0.0 { y * (top - belt - tall) } else { y / 0.45 * (belt - low - tall * 0.5) };
         let short = if i > 0 && y > 0.1 { rng.range(1.0 - uneven, 1.0) } else { 1.0 };
@@ -172,7 +283,7 @@ fn mound(
             if special && flowers.is_some_and(|f| f.form == FlowerForm::Panicle) {
                 dir = dir.normalize_or(Vec3::Y) + Vec3::Y * 1.3;
             }
-            shoots.push(Shoot { at, dir: dir.normalize_or(Vec3::Y), special });
+            shoots.push(Shoot { at, dir: dir.normalize_or(Vec3::Y), special, size: 1.0 });
         }
     }
     shoots
@@ -215,7 +326,7 @@ fn clipped(
                 let q = corner + a * place(i, na) + b * place(j, nb);
                 let bulge = wave * ((q.x * 5.0 + p1).sin() + (q.y * 6.0 + p2).sin() + (q.z * 7.0 + q.x * 3.0 + p3).sin());
                 let at = q + normal * (bulge + rng.range(-0.005, 0.005) - deep);
-                shoots.push(Shoot { at, dir: (normal + rng.unit_vec3() * 0.06).normalize(), special: normal.y > 0.5 });
+                shoots.push(Shoot { at, dir: (normal + rng.unit_vec3() * 0.06).normalize(), special: normal.y > 0.5, size: 1.0 });
             }
         }
     };
@@ -362,6 +473,7 @@ struct Bark {
     young: Vec3,
     thin: f32,
     shreds: f32,
+    old_wood: f32,
     height: f32,
     draft: bool,
 }
@@ -396,7 +508,7 @@ impl Bark {
             pts[i] + (u * a.cos() + v * a.sin()) * (path[i].1 * (1.0 + ridge * groove(i, k)))
         };
         let color = |i: usize, k: usize| {
-            let old = ((path[i].1 / self.thin - 1.0) / 4.0).clamp(0.0, 1.0);
+            let old = ((path[i].1 / self.thin - 1.0) / (self.old_wood - 1.0).max(0.1)).clamp(0.0, 1.0);
             self.young.lerp(self.old, old) * (1.0 + 1.2 * ridge * groove(i, k))
         };
         let ends = [pts[0] - frames[0].0 * (path[0].1 * 0.4), pts[last] + frames[last].0 * (path[last].1 * 0.6)];
@@ -450,6 +562,10 @@ struct Kit<'a> {
     flush: f32,
     wood: Vec3,
     flowers: Option<(&'a ShrubFlowers, FlowerStage)>,
+    /// What the plant bears in this season.
+    bears: Vec<&'a ShrubBears>,
+    /// Share of its leaves that are on the plant.
+    leafy: f32,
     /// Leaves get five cuts instead of nine. A leaf described by six rows needs no more: every cut falls on a row.
     coarse: bool,
     draft: bool,
@@ -460,16 +576,13 @@ struct Twig {
     wood: MeshData,
     foliage: MeshData,
     accent: MeshData,
+    /// Where hanging heads start, and which of the plant's heads.
+    hooks: Vec<(usize, Vec3)>,
 }
 
 impl<'a> Kit<'a> {
     fn new(recipe: &'a SpeciesRecipe, form: &'a ShrubParams, season: Season, draft: bool) -> Self {
-        let now = match season {
-            Season::Spring => 0,
-            Season::Summer => 1,
-            Season::Autumn => 2,
-            Season::Winter => 3,
-        };
+        let now = leaves::quarter(season);
         Self {
             recipe,
             form,
@@ -479,18 +592,31 @@ impl<'a> Kit<'a> {
             flush: form.flush[now],
             wood: Vec3::from_array(recipe.foliage.twig_color.unwrap_or(recipe.bark.upper_color)),
             flowers: form.flowers.as_ref().map(|f| (f, f.seasons[now])).filter(|f| f.1 != FlowerStage::None),
+            bears: form.bears.iter().filter(|b| b.seasons.contains(&season)).collect(),
+            leafy: form.leafy[now],
             coarse: draft || matches!(&form.leaf.outline, LeafOutline::Rows { rows } if rows.len() <= 6),
             draft,
         }
     }
 
-    fn twig(&self, special: bool, k: u32, rng: &mut LineageRng) -> Twig {
+    /// The `k`th of `count` parts of its kind.
+    fn twig(&self, special: bool, k: u32, count: u32, rng: &mut LineageRng) -> Twig {
         let mut t = Twig::default();
+        let mut seats = leaves::Seats::default();
         let tip = match self.form.leaves {
             LeafOrder::Opposite => self.pairs(&mut t, special && self.form.clipped.is_some(), rng),
             LeafOrder::Rosette => self.rosette(&mut t, special, rng),
             LeafOrder::Tufted => self.tufts(&mut t, rng),
+            LeafOrder::Spray => self.spray(&mut t, &mut seats, rng),
+            LeafOrder::Scaly => self.scaly(&mut t, &mut seats, rng),
+            LeafOrder::Stalked => self.stalked(&mut t, &mut seats, (k as f32 + 0.5) / count as f32, rng),
         };
+        if seats.tips.is_empty() {
+            seats.tips.push((tip, Vec3::Y));
+        }
+        if special {
+            t.hooks = self.adorn(&mut t, &seats, rng);
+        }
         if let (true, Some((flowers, stage))) = (special, self.flowers) {
             match flowers.form {
                 // While buds open, every other truss is already out.
@@ -513,7 +639,20 @@ impl<'a> Kit<'a> {
 
     #[allow(clippy::too_many_arguments)]
     fn leaf(&self, m: &mut MeshData, at: Vec3, dir: Vec3, face: Vec3, size: [f32; 2], color: Vec3, rng: &mut LineageRng) {
-        let mut leaf = blade(&self.form.leaf, rng, size, [Some(color), self.form.leaf.under.map(Vec3::from_array)], self.coarse);
+        if !self.has_leaf(rng) {
+            return;
+        }
+        if let Some(c) = &self.form.compound {
+            let mut leaf = self.compound(c, size, color, rng);
+            transform_mesh(&mut leaf, Mat4::from_rotation_translation(facing(dir.normalize_or(Vec3::Y), face), at));
+            m.append(&leaf);
+            return;
+        }
+        let tints = [Some(color), self.form.leaf.under.map(Vec3::from_array)];
+        let mut leaf = match &self.form.ribbed {
+            Some(b) => leaves::ribbed(b, self.form.leaf.fold, self.form.leaf.sag, size, color, 1.0, self.draft, rng),
+            None => blade(&self.form.leaf, rng, size, tints, self.coarse),
+        };
         let stalk = self.form.leaf.petiole * size[0] / self.recipe.foliage.leaf_length;
         leaf.positions.iter_mut().for_each(|p| p.z += stalk);
         if !self.draft {
@@ -835,10 +974,47 @@ fn funnel(m: &mut MeshData, at: Vec3, d: Vec3, up: Vec3, len: f32, color: Vec3, 
 mod tests {
     use super::*;
 
+    /// Every habit, leaf order and kind of flower and fruit, in all seasons.
+    #[test]
+    fn recipes_choose_how_a_shrub_grows_and_what_it_bears() {
+        let plain = include_str!("../../../recipes/boxwood_hedge.toml");
+        let clipped = plain.find("[shrub.clipped]").unwrap();
+        let after = plain.find("[shrub.leaf]").unwrap();
+        let base = format!("{}{}", &plain[..clipped], &plain[after..]);
+        let bears = |kind: &str, place: &str, head: &str| {
+            format!("\n[[shrub.bears]]\nkind = \"{kind}\"\nplace = \"{place}\"\nhead = \"{head}\"\nseasons = [\"spring\"]\nshare = 1.0\nheads = 2\ncount = 5\nribs = 5\nstamens = 3\nsepals = 3\nlength = 0.02\nwidth = 0.02\nstalk = 0.01\n")
+        };
+        let forms = [
+            ("mound", "spray", bears("flower", "tips", "plate") + &bears("bell", "nodes", "cluster")),
+            ("canes", "scaly", bears("lipped", "canes", "spike") + &bears("berry", "ground", "cluster")),
+            ("patch", "stalked", bears("lantern", "tips", "cone") + &bears("pea", "tips", "ball")),
+            ("canes", "tufted", bears("catkin", "nodes", "cluster") + &bears("pod", "canes", "cluster") + &bears("bristle", "tips", "ball")),
+        ];
+        for (habit, leaves, extra) in forms {
+            let mut r = SpeciesRecipe::from_toml(&(base.clone() + &extra)).unwrap();
+            let s = r.shrub.as_mut().unwrap();
+            s.habit = if habit == "canes" { ShrubHabit::Canes } else if habit == "patch" { ShrubHabit::Patch } else { ShrubHabit::Mound };
+            s.leaves = match leaves { "spray" => LeafOrder::Spray, "scaly" => LeafOrder::Scaly, "stalked" => LeafOrder::Stalked, _ => LeafOrder::Tufted };
+            s.leafy = [1.0, 0.5, 0.0, 0.0];
+            r.growth.crown_radius = 0.6;
+            for season in Season::ALL {
+                let (graph, body, parts) = build(&r, 3, 1.0, season, false);
+                assert!(!graph.organs.is_empty() && graph.bounds_max.is_finite(), "{habit}");
+                for m in parts.iter().flat_map(|p| [&p.wood, &p.foliage, &p.accent]).chain([&body]) {
+                    assert!(m.positions.iter().chain(&m.normals).all(|p| p.is_finite()) && m.indices.iter().all(|i| (*i as usize) < m.positions.len()));
+                }
+                let leaves: usize = parts.iter().map(|p| p.foliage.indices.len()).sum();
+                assert!((season == Season::Spring) == (leaves > 0) || season == Season::Summer, "{habit} {season:?}");
+                let flowers = parts.iter().any(|p| !p.accent.indices.is_empty());
+                assert_eq!(flowers, season == Season::Spring, "{habit} {season:?}");
+            }
+        }
+    }
+
     #[test]
     fn every_shoot_ends_a_branch() {
         let mut rng = LineageRng::new(5);
-        let mut shoot = || Shoot { at: Vec3::Y + rng.unit_vec3() * 0.6, dir: Vec3::Y, special: false };
+        let mut shoot = || Shoot { at: Vec3::Y + rng.unit_vec3() * 0.6, dir: Vec3::Y, special: false, size: 1.0 };
         let shoots: Vec<Shoot> = (0..90).map(|_| shoot()).collect();
         let limbs = branches(&shoots, &[0.0], 3, 0.03, &ShrubParams::default(), 0.6, &mut rng);
         for s in &shoots {

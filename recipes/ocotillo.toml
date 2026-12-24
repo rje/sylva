@@ -1,0 +1,108 @@
+# Sylva Species Recipe — Ocotillo (Fouquieria splendens) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "ocotillo"
+display_name = "Ocotillo (Fouquieria splendens)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "ocotillo"
+default_seed = 4226
+accent_roughness = 0.6          # flowers and fruit
+
+[growth]
+height = 4.3                      # target height (m)
+crown_radius = 1.75                # half the width (m)
+crown_base = 0.0                 # share of the height where foliage begins
+trunk_radius = 0.021               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.3                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "weathered_grey"
+base_color = [0.24, 0.21, 0.17]   # old wood
+crevice_color = [0.09, 0.075, 0.06]
+upper_color = [0.3, 0.27, 0.21]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true
+leaf_length = 0.04
+leaf_width = 0.0083
+twig_length = 0.014                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.075, 0.19, 0.03]
+spring_color = [0.08, 0.21, 0.034]
+autumn_color = [0.3, 0.27, 0.05]
+sss_color = [0.2, 0.36, 0.08]    # light through a leaf
+roughness = 0.45
+twig_color = [0.26, 0.24, 0.17]   # young shoots
+leaves_per_prototype = 11
+
+[shrub]
+fresh_color = [0.136, 0.336, 0.0442]
+flush = [0.6, 0.25, 0.0, 0.0]
+habit = "canes"
+stems = 26.0
+base = 0.14
+spacing = 0.036
+uneven = 0.4
+upright = 0.0
+old_wood = 3.0
+shoot_radius = 0.003
+side_shoots = 0
+internode = 0.01
+leaves = "tufted"
+leafy = [1.0, 1.0, 0.3, 0.0]
+
+[shrub.canes]
+lean = [3.0, 40.0]
+bend = [-12.0, 16.0]
+late = 1.0
+shortest = 0.66
+bare = 0.05
+taper = 0.28
+wander = 0.75
+rods = 0
+shoot_angle = 80.0
+prickles = [0.026, 0.036]
+prickle_color = [0.36, 0.32, 0.27]
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.12], [0.3, 0.29, 0.5], [0.55, 0.55, 0.88], [0.75, 0.76, 1.0], [0.92, 0.93, 0.62], [1.0, 1.0, 0.0]] }
+petiole = 0.001
+fold = [0.0, 0.3]
+sag = [0.0, 0.2]
+veins = [3.0, 1.0, 0.3]
+
+[[shrub.bears]]                   # flames of red tubes at the ends of the canes
+place = "canes"
+head = "cone"
+seasons = ["spring"]
+share = 0.85
+count = 120
+size = [0.25, 0.105]
+length = 0.026
+width = 0.018
+petals = 5
+petal_width = 0.6
+open = 98.0
+stamens = 4
+stamen = 0.01
+color = [0.66, 0.055, 0.018]
+inner_color = [0.6, 0.07, 0.02]
+center_color = [0.62, 0.42, 0.06]
+stalk_color = [0.36, 0.1, 0.04]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.0, 5.6]
+crown_radius = [1.15, 2.3]
+leaf_length = [0.032, 0.047]
+leaf_width = [0.0072, 0.0085]

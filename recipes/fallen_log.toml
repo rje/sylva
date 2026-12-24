@@ -1,46 +1,171 @@
 # Sylva Species Recipe — Mossy Fallen Log (Deadwood)
-# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/fallen_log.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
 id = "fallen_log"
 display_name = "Mossy Fallen Log (Deadwood)"
-family = "deadwood"                # deadwood | fungi | broadleaf | conifer | ...
+family = "deadwood"
 solver = "deadwood"
-variant = "log"             # horizontal mossy decaying oak nurse log with hollow end
-static = true                      # no bones, wind or seasonal tint
 default_seed = 9927
-age = 1.0                          # maturity multiplier [0.25..1.50]
-season = "summer"                  # spring | summer | autumn | winter
-accent_color = [0.64, 0.48, 0.30]  # shelf bracket fungi rim linear RGB [0..1]
+accent_roughness = 0.75
+static = true
 
 [growth]
-height = 0.72                      # nominal nurse-log crest height (m)
-crown_radius = 2.0                 # half-length of fallen log along X (m)
-crown_base = 0.0                   # grounded at y=0
-trunk_radius = 0.28                # thick buttress end base radius (m)
-exposed_roots = 0                  # custom broken root prongs built by deadwood solver
+height = 0.72
+crown_radius = 4.3
+crown_base = 0.0
+trunk_radius = 0.36
+exposed_roots = 0
 
 [wind]
-sway = 0.0                        # how far the plant swings (m)
-rate = 0.0                        # swings per second
-gust = 0.0                        # strength of gusts [0..1]
+sway = 0
+rate = 0
+gust = 0
 
 [bark]
-style = "furrowed_oak"             # bark micro-texture style
-base_color = [0.16, 0.125, 0.09]   # damp decaying oak bark linear RGB [0..1]
-crevice_color = [0.04, 0.03, 0.02] # deep bark furrow shadow linear RGB [0..1]
-upper_color = [0.22, 0.18, 0.13]   # weathered upper log bark linear RGB [0..1]
-roughness = 0.94                   # matte damp decaying bark roughness [0.25..1.0]
-displacement_amp = 0.026           # macro vertex bark relief depth (m) [0.0..0.08]
-base_moss = 0.55                   # dorsal moss blend weight [0..1]
+style = "furrowed_oak"
+base_color = [0.165, 0.135, 0.105]
+crevice_color = [0.055, 0.042, 0.032]
+upper_color = [0.165, 0.135, 0.105]
+roughness = 0.85
+displacement_freq = 14.0
 
 [foliage]
-leaf_shape = "oak_lobed"           # placeholder shape for dorsal moss tufts
-deciduous = false                  # evergreen moss/bracket fungi year-round
-leaf_length = 0.04                 # moss tuft blade length (m)
-leaf_width = 0.02                  # moss tuft blade width (m)
-twig_length = 0.25                 # moss cluster span (m)
-canopy_density = 0.6               # moss coverage multiplier [0.10..3.20]
-summer_color = [0.065, 0.165, 0.032] # damp woodland olive moss linear RGB [0..1]
-spring_color = [0.088, 0.210, 0.042] # fresh spring olive moss linear RGB [0..1]
-autumn_color = [0.075, 0.155, 0.034] # muted autumn olive moss linear RGB [0..1]
-sss_color = [0.16, 0.30, 0.06]       # moss translucency linear RGB [0..1]
-roughness = 0.85                   # velvety matte moss roughness [0.2..0.95]
+leaf_shape = "rhododendron_oblong" # only names the texture
+scan = "oak_leaves"
+deciduous = false
+leaf_length = 0.085
+leaf_width = 0.05
+twig_length = 0.17
+summer_color = [0.24, 0.125, 0.05]
+spring_color = [0.24, 0.125, 0.05]
+autumn_color = [0.24, 0.125, 0.05]
+sss_color = [0.414, 0.23, 0.11]
+roughness = 0.6
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+log_width = [0.60, 0.92]
+
+[assembly]
+veins = "plain"
+seedling = 0.6
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "log", arrange = "ground", count = [[1, 1]], reach = [-4.3, -4.3], raise = [0.25, 0.25], lean = [90, 90], jitter = 0.0 },
+  { part = "slab", arrange = "ground", count = [[7, 11]], reach = [0.3, 2.2], raise = [0.02, 0.05], lean = [90, 90], jitter = 1.0, roll = [140, 200] },
+  { part = "leaf", arrange = "ground", count = [[230, 290]], reach = [0.0, 3.0], raise = [0.004, 0.02], lean = [84, 96], roll = [0, 25], jitter = 1.0, seasons = ["autumn", "winter", "summer", "spring"] },
+]
+
+# Broken off at both ends; the butt is hollow.
+[[assembly.part]]
+name = "log"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 8.6
+width = 0.74
+uneven = 0.2
+flat = 0.86
+profile = [[0.0, 0.10], [0.50, 0.10], [0.62, 0.05], [0.74, 0.006], [0.93, 0.0], [1.08, 0.008], [1.0, 0.05], [0.88, 0.35], [0.80, 0.7], [0.74, 0.985], [0.66, 1.0], [0.0, 0.995]]
+wiggle = 2.5
+lumps = [0.05, 3]
+furrows = [0.019, 4]
+ragged = 0.30
+sides = 150
+rings = 420
+color = [0.165, 0.135, 0.105]
+valley_color = [0.055, 0.042, 0.032]
+top_color = [0.062, 0.095, 0.022]
+top = [0.47, 0.47]
+mottle = 0.5
+grows = [
+  { part = "stub", count = [[3, 5]], from = 0.42, to = 0.9, lean = [55, 85], sink = 0.35, jitter = 1.0 },
+  { part = "bracket", count = [[8, 13]], from = 0.08, to = 0.92, flat = true, turn = 180, lean = [90, 90], upright = 1.0, sink = 0.06, jitter = 1.0, size = [0.55, 1.1] },
+  { part = "loose", count = [[5, 8]], from = 0.1, to = 0.85, lean = [1, 3], sink = 0.05, jitter = 1.0 },
+]
+
+[[assembly.part]]
+name = "stub"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.42
+width = 0.17
+uneven = 1.0
+outline = [[0.0, 1.5], [0.2, 1.05], [1.0, 0.8]]
+furrows = [0.008, 0]
+ragged = 0.6
+sides = 36
+rings = 30
+color = [0.17, 0.14, 0.11]
+tip_color = [0.30, 0.24, 0.17]
+tip_from = 0.9
+valley_color = [0.06, 0.045, 0.035]
+top_color = [0.085, 0.135, 0.028]
+top = [0.5, 0.5]
+
+# Tiers of tan shelves with a pale rim.
+[[assembly.part]]
+name = "bracket"
+shape = "turned"
+material = "flesh"
+variants = 6
+length = 0.045
+width = 0.19
+uneven = 1.0
+profile = [[0.0, -0.4], [0.6, 0.0], [0.95, 0.25], [1.0, 0.45], [0.92, 0.62], [0.5, 0.9], [0.0, 1.3]]
+lobes = { count = [1, 1], depth = 0.85, gap = 0.6 }
+wave = [6, 0.012]
+sides = 40
+rings = 24
+color = [0.26, 0.165, 0.085]
+bands = { count = 13, color = [0.15, 0.085, 0.045], wide = 0.45, uneven = 0.3 }
+under_color = [0.50, 0.40, 0.26]
+edge_color = [0.55, 0.46, 0.31]
+edge = 0.10
+
+[[assembly.part]]
+name = "loose"
+shape = "blade"
+material = "bark"
+variants = 4
+length = 0.55
+width = 0.20
+uneven = 1.0
+outline = [[0.0, 0.4], [0.1, 0.8], [0.35, 1.0], [0.6, 0.85], [0.85, 0.9], [1.0, 0.3]]
+thickness = [[0.0, 0.14]]
+hollow = [60, 60]
+curl = [-10, -10]
+sides = 16
+rings = 20
+color = [0.15, 0.12, 0.09]
+under_color = [0.17, 0.09, 0.05]
+mottle = 0.6
+
+# Bark that has come off and lies beside the log.
+[[assembly.part]]
+name = "slab"
+shape = "blade"
+material = "bark"
+variants = 4
+length = 0.62
+width = 0.22
+uneven = 1.0
+outline = [[0.0, 0.45], [0.08, 0.85], [0.3, 1.0], [0.55, 0.82], [0.8, 0.95], [1.0, 0.3]]
+thickness = [[0.0, 0.13]]
+hollow = [70, 70]
+sides = 16
+rings = 20
+color = [0.145, 0.115, 0.085]
+under_color = [0.18, 0.095, 0.052]
+mottle = 0.6
+
+[[assembly.part]]
+name = "leaf"
+shape = "scan"
+variants = 8
+length = 0.085
+width = 0.05
+uneven = 1.0
+color = [0.24, 0.125, 0.050]
