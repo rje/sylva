@@ -247,6 +247,7 @@ mod tests {
                 spring_color: [0.35, 0.5, 0.15], autumn_color: [0.55, 0.28, 0.08],
                 sss_color: [0.4, 0.6, 0.15], roughness: 0.45, cone_chance: 0.0,
             },
+            collar: Default::default(),
             conifer: None,
             variant: None,
             is_static: false,

@@ -47,6 +47,13 @@ displacement_amp = 0.008          # macro vertex displacement depth (m)
 displacement_freq = 8.0           # circumferential furrow frequency
 base_moss = 0.10                  # basal moss blend [0..1]
 
+[collar]
+top = { above_bough = 1.25, min = 3.6, max = 5.5, without_bough = 3.6 } # sculpted base reaches past the first fork (m)
+flare = 0.52                      # swelling of the trunk at the ground (share of its radius)
+flare_decay = 7.5                 # how fast the swelling dies away up the trunk
+second_order = true               # branches near the trunk are sculpted into their boughs
+upper = { below = 0.55, above = 4.4, boughs = 12, blend = [2.45, 0.14, 0.30], cell = 0.028 } # second sculpted piece above the base (m)
+
 [foliage]
 leaf_shape = "birch_serrate"      # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant

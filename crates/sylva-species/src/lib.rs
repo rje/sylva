@@ -121,6 +121,21 @@ mod tests {
     }
 
     #[test]
+    fn collar_tables_survive_an_export() {
+        let mut shaped = Vec::new();
+        for r in load_all_builtin().unwrap() {
+            let back = SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap();
+            assert_eq!(back.collar, r.collar, "{}", r.id);
+            if r.collar != Default::default() {
+                shaped.push(r.id);
+            }
+        }
+        shaped.sort();
+        let trees = ["english_oak", "italian_cypress", "japanese_maple", "olive_tree", "scots_pine", "silver_birch", "weeping_willow"];
+        assert_eq!(shaped, trees);
+    }
+
+    #[test]
     fn english_oak_documented_edits_parse_cleanly() {
         let base = include_str!("../../../recipes/english_oak.toml");
         let snippet = format!(

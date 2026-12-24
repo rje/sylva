@@ -45,6 +45,12 @@ displacement_amp = 0.028          # macro vertex displacement depth (m)
 displacement_freq = 11.0          # circumferential furrow frequency
 base_moss = 0.08                  # basal moss blend [0..1]
 
+[collar]
+top = { above_bough = 2.2, min = 4.0, max_share = 0.96, without_bough = 3.8 } # one sculpted piece over the whole fork (m)
+flutes = { count = 3, twist = 1.35, depth = 0.055, top = 2.8, fade = 0.8 } # twisted hollows up the lower trunk
+limbs_from = 0.045                # second-order limbs from this radius join the base (m)
+second_order = true               # branches near the trunk are sculpted into their boughs
+
 [foliage]
 leaf_shape = "olive_narrow"       # 3D opaque leaf/needle geometry shape
 deciduous = false                 # true drops foliage in winter variant

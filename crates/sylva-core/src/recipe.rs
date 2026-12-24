@@ -147,6 +147,9 @@ pub struct SpeciesRecipe {
 
     pub growth: GrowthParams,
     pub bark: BarkParams,
+    /// Where roots and boughs grow out of the trunk of a tree.
+    #[serde(default, skip_serializing_if = "CollarParams::is_default")]
+    pub collar: CollarParams,
     #[serde(default)]
     pub foliage: FoliageParams,
     #[serde(default)]
@@ -497,6 +500,121 @@ fn default_disp() -> f32 { 0.018 }
 fn default_disp_freq() -> f32 { 10.0 }
 fn default_moss() -> f32 { 0.18 }
 
+/// How far up the sculpted base of a tree reaches, in metres.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged, deny_unknown_fields)]
+pub enum CollarTop {
+    /// Always the same height.
+    Fixed { fixed: f32 },
+    /// A number of trunk radii, but at least `min`.
+    Radii { radii: f32, min: f32 },
+    /// Above the lowest bough, within `min`, `max` and a share of the trunk's height; `without_bough` if there is none.
+    AboveBough {
+        above_bough: f32,
+        min: f32,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max: Option<f32>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        max_share: Option<f32>,
+        without_bough: f32,
+    },
+}
+
+/// Twisted hollows running up the lower trunk.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CollarFlutes {
+    /// Hollows around the trunk.
+    pub count: u32,
+    /// Turn in radians per metre of height, shared between the hollows.
+    pub twist: f32,
+    /// Depth at the ground, as a share of the trunk's radius.
+    pub depth: f32,
+    /// Height in metres at which they have faded out.
+    pub top: f32,
+    /// Exponent of the fade: below 1 the hollows stay deep for longer.
+    pub fade: f32,
+}
+
+/// A second sculpted piece round the boughs above the base.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CollarUpper {
+    /// Takes in boughs from this far below the lowest one, in metres.
+    pub below: f32,
+    /// Takes in boughs up to this far above the lowest one, in metres.
+    pub above: f32,
+    /// The most boughs it takes in, counted from the lowest.
+    pub boughs: u32,
+    /// Width of the blend between bough and trunk: share of the bough's radius, least and most in metres.
+    #[serde(default = "default_upper_blend")]
+    pub blend: [f32; 3],
+    /// Size of the sculpting grid's cells in metres.
+    #[serde(default = "default_upper_cell")]
+    pub cell: f32,
+}
+
+fn default_upper_blend() -> [f32; 3] { [1.85, 0.11, 0.24] }
+fn default_upper_cell() -> f32 { 0.028 }
+
+/// The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct CollarParams {
+    /// Every branch joins its parent with the slim collar of a sharp angle, whatever its angle is.
+    pub acute: bool,
+    /// Whether boughs that leave the trunk low down are sculpted into its base.
+    pub boughs: bool,
+    /// How far up the sculpted base reaches; if absent, just past the lowest boughs.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub top: Option<CollarTop>,
+    /// Whether a trunk of up to 6.5 m may be sculpted in one piece.
+    pub whole_trunk: bool,
+    /// Twisted hollows running up the lower trunk.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flutes: Option<CollarFlutes>,
+    /// Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flare: Option<f32>,
+    /// How fast the swelling dies away up the trunk.
+    pub flare_decay: f32,
+    /// Second-order limbs from this radius in metres up are sculpted into the base too.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub limbs_from: Option<f32>,
+    /// Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blend: Option<[f32; 4]>,
+    /// Whether second-order branches near the trunk are sculpted into the boughs they grow on.
+    pub second_order: bool,
+    /// A second sculpted piece round the boughs higher up.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub upper: Option<CollarUpper>,
+}
+
+impl Default for CollarParams {
+    fn default() -> Self {
+        Self {
+            acute: false,
+            boughs: true,
+            top: None,
+            whole_trunk: true,
+            flutes: None,
+            flare: None,
+            flare_decay: 9.0,
+            limbs_from: None,
+            blend: None,
+            second_order: false,
+            upper: None,
+        }
+    }
+}
+
+impl CollarParams {
+    fn is_default(&self) -> bool {
+        *self == Self::default()
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct FoliageParams {
@@ -725,5 +843,23 @@ mod tests {
         for wrong in ["[lod]\nimpostor = \"sometimes\"", "[lod]\ncards = 1", "[wind]\nspeed = 1.0"] {
             assert!(with(wrong).is_err(), "{wrong}");
         }
+    }
+
+    #[test]
+    fn a_collar_table_survives_saving_and_only_shows_when_it_says_something() {
+        let plain = SpeciesRecipe::from_toml(TOML).unwrap();
+        assert!(!plain.to_toml().unwrap().contains("collar"));
+        let with = |lines: &str| SpeciesRecipe::from_toml(&format!("{TOML}\n[collar]\n{lines}"));
+        for top in [
+            "{ fixed = 3.8 }",
+            "{ radii = 4.2, min = 1.1 }",
+            "{ above_bough = 2.2, min = 4.0, max_share = 0.96, without_bough = 3.8 }",
+        ] {
+            let r = with(&format!("top = {top}\nsecond_order = true")).unwrap();
+            assert!(r.collar.top.is_some() && r.collar.second_order && r.collar.boughs);
+            assert_eq!(SpeciesRecipe::from_toml(&r.to_toml().unwrap()).unwrap().collar, r.collar);
+        }
+        assert!(with("tpo = 1.0").is_err());
+        assert!(with("top = { fixed = 3.8, min = 1.0 }").is_err());
     }
 }

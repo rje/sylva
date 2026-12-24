@@ -76,6 +76,9 @@ displacement_amp = 0.028          # macro vertex displacement depth (m) [0.0..0.
 displacement_freq = 12.0          # circumferential ridge frequency [4..24]
 base_moss = 0.34                  # lower trunk/root moss tint [0..1]
 
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+
 [foliage]
 scan = "oak_leaves"               # scanned leaves used in place of the drawn shape
 leaf_shape = "oak_lobed"          # oak_lobed | birch_serrate | willow_lanceolate | pine_needle_fascicle | spruce_needle_spray | maple_palmate | olive_narrow | cypress_scale | ivy_lobed | rhododendron_oblong | buxus_oval

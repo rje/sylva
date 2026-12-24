@@ -549,14 +549,14 @@ fn voxelize_caps(
         } else {
             0.0
         };
-        // Twisted gnarled axial fluted hollows on lower Olive trunk
-        let olive_flute = if recipe.id == "olive_tree" && p.y < 2.8 {
-            let fade = (1.0 - (p.y / 2.8).clamp(0.0, 1.0)).powf(0.8);
-            (ang_raw * 3.0 + p.y * 1.35).sin() * 0.055 * trunk_r0 * fade
+        // Twisted gnarled axial fluted hollows on the lower trunk
+        let flute = if let Some(f) = &recipe.collar.flutes && p.y < f.top {
+            let fade = (1.0 - (p.y / f.top).clamp(0.0, 1.0)).powf(f.fade);
+            (ang_raw * f.count as f32 + p.y * f.twist).sin() * f.depth * trunk_r0 * fade
         } else {
             0.0
         };
-        let position = p + n * ((disp * disp_amp * birch_basal_mul + birch_diamond + root_ridge) * calm + olive_flute);
+        let position = p + n * ((disp * disp_amp * birch_basal_mul + birch_diamond + root_ridge) * calm + flute);
         let uv = Vec2::new(place.u, place.v);
 
         let h_frac = (p.y / total_h).clamp(0.0, 1.0);
@@ -724,30 +724,23 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             }
         }
     }
-    // Include low primary boughs below 3.6m in main base SDF; keep Italian Cypress tight on root flare so zero bulbous neck!
-    let include_boughs = recipe.id != "italian_cypress"
+    // Include low primary boughs below 3.6m in main base SDF; without them the base stays tight on the root flare, with no bulbous neck.
+    let include_boughs = recipe.collar.boughs
         && lowest_bough_y.is_finite()
         && lowest_bough_y <= (trunk_r0 * 11.5).max(3.6);
     let mut max_fork_y = (trunk_r0 * 4.5).max(1.25);
-    if recipe.id == "japanese_maple" || recipe.id == "olive_tree" {
-        // Cover the entire primary crown bifurcation in ONE unified base SDF (zero mid-fork seam or shard!)
-        max_fork_y = if lowest_bough_y.is_finite() {
-            (lowest_bough_y + 2.2).max(4.0).min(trunk_top_y * 0.96)
-        } else {
-            3.8
-        };
-    } else if recipe.id == "italian_cypress" {
-        // Keep Italian Cypress SDF tight strictly around root flare (kills bulbous goblet lower trunk!)
-        max_fork_y = (trunk_r0 * 4.2).max(1.1);
-    } else if recipe.id == "scots_pine" || recipe.id == "weeping_willow" {
-        // Cover primary fork / BL camera top (~3.8m) in ONE single main SDF
-        max_fork_y = 3.8;
-    } else if recipe.id == "silver_birch" {
-        // Cover primary BL fork + basal charcoal diamond flare in one seamless SDF!
-        max_fork_y = if lowest_bough_y.is_finite() {
-            (lowest_bough_y + 1.25).clamp(3.6, 5.5)
-        } else {
-            3.6
+    if let Some(top) = recipe.collar.top {
+        max_fork_y = match top {
+            sylva_core::CollarTop::Fixed { fixed } => fixed,
+            sylva_core::CollarTop::Radii { radii, min } => (trunk_r0 * radii).max(min),
+            sylva_core::CollarTop::AboveBough { above_bough, min, max, max_share, without_bough } => {
+                if lowest_bough_y.is_finite() {
+                    let most = max.unwrap_or(f32::INFINITY).min(max_share.map_or(f32::INFINITY, |s| trunk_top_y * s));
+                    (lowest_bough_y + above_bough).max(min).min(most)
+                } else {
+                    without_bough
+                }
+            }
         };
     } else if include_boughs {
         let bough_ceil = (lowest_bough_y + 1.85).min(4.2).min(total_h * 0.56);
@@ -767,9 +760,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     }
     let grid = (trunk_r0 * 0.12).clamp(0.020, 0.052);
     // A leader thinner than the grid would vanish from the sculpted part and leave an open sleeve round the stem.
-    let whole_trunk_in_sdf = trunk_top_y <= 6.5 && recipe.id != "italian_cypress" && t_rads.iter().all(|r| *r > grid);
+    let whole_trunk_in_sdf = trunk_top_y <= 6.5 && recipe.collar.whole_trunk && t_rads.iter().all(|r| *r > grid);
     let trunk_cut_y = if whole_trunk_in_sdf {
-        // Union the ENTIRE decurrent trunk (english_oak, japanese_maple, olive_tree, weeping_willow)
+        // Union the ENTIRE trunk of a small decurrent tree
         // so ZERO sawed-off tip cap or un-unioned fork seam ever appears!
         trunk_top_y + 0.50
     } else {
@@ -887,16 +880,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         let f1 = (p1.y / trunk_top_y.max(0.5)).clamp(0.0, 1.0);
         let b0 = ((f0 * spine_n.saturating_sub(1) as f32).round() as usize).min(spine_n.saturating_sub(1)) as u16;
         let b1 = ((f1 * spine_n.saturating_sub(1) as f32).round() as usize).min(spine_n.saturating_sub(1)) as u16;
-        let flare0 = if recipe.id == "silver_birch" {
-            1.0 + 0.52 * (-f0 * 7.5).exp()
-        } else {
-            1.0 + recipe.growth.root_flare * 0.22 * (-f0 * 9.0).exp()
-        };
-        let flare1 = if recipe.id == "silver_birch" {
-            1.0 + 0.52 * (-f1 * 7.5).exp()
-        } else {
-            1.0 + recipe.growth.root_flare * 0.22 * (-f1 * 9.0).exp()
-        };
+        let flare = recipe.collar.flare.unwrap_or(recipe.growth.root_flare * 0.22);
+        let flare0 = 1.0 + flare * (-f0 * recipe.collar.flare_decay).exp();
+        let flare1 = 1.0 + flare * (-f1 * recipe.collar.flare_decay).exp();
         let (end_p, end_r, taper_top) = if p1.y > trunk_cut_y {
             let tt = ((trunk_cut_y - p0.y) / (p1.y - p0.y).max(1e-4)).clamp(0.0, 1.0);
             (
@@ -967,19 +953,20 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     }
     let _ = has_roots;
 
-    // 3. Basal collars of primary boughs attaching to trunk 0 below `trunk_cut_y - 0.15` (skip on italian_cypress)
+    // 3. Basal collars of primary boughs attaching to trunk 0 below `trunk_cut_y - 0.15`
     let mut unioned_bough_stubs: HashMap<usize, f32> = HashMap::new();
     for i in 1..graph.branches.len() {
-        if recipe.id == "italian_cypress" {
+        if !recipe.collar.boughs {
             break;
         }
         if graph.branches.parent[i] != Some(BranchId(0)) {
-            // Also union major rear `order == 2` limbs on olive_tree attaching below `trunk_cut_y` (kills BL rear pipe cuts!)
-            let is_olive_sec = recipe.id == "olive_tree"
-                && graph.branches.order[i] == 2
-                && graph.branches.radii(BranchId(i as u32)).first().copied().unwrap_or(0.0) >= 0.045
+            // Also union major rear `order == 2` limbs attaching below `trunk_cut_y` (kills rear pipe cuts!)
+            let is_stout_limb = graph.branches.order[i] == 2
+                && recipe.collar.limbs_from.is_some_and(|from| {
+                    graph.branches.radii(BranchId(i as u32)).first().copied().unwrap_or(0.0) >= from
+                })
                 && graph.branches.points(BranchId(i as u32)).first().is_some_and(|p| p.y <= trunk_cut_y - 0.10);
-            if !is_olive_sec {
+            if !is_stout_limb {
                 continue;
             }
         }
@@ -1014,9 +1001,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             .or_else(|| graph.branches.bone_id.get(i).copied())
             .unwrap_or(sylva_core::BoneId(0));
         let cb_id = if cb.is_valid() { cb.0 } else { 0 };
-        let k_bough = if recipe.id == "japanese_maple" {
-            // Smooth natural anatomical crotch ridge (avoids pinched dark crease or bloated webbing)
-            (r0 * 1.18 + trunk_r0 * 0.11).clamp(0.085, 0.165)
+        let k_bough = if let Some([bough, trunk, least, most]) = recipe.collar.blend {
+            (r0 * bough + trunk_r0 * trunk).max(least).min(most)
         } else if r0 < 0.08 {
             (r0 * 1.45 + trunk_r0 * 0.12).clamp(0.07, 0.22)
         } else {
@@ -1080,11 +1066,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     }
 
     // 3b. Union low `order == 2` branches attaching onto unioned primary boughs within `stub_target`
-    // so hero BL/BR forks on maple, olive, oak, willow, and birch have seamless SDF collars!
-    if matches!(
-        recipe.id.as_str(),
-        "japanese_maple" | "olive_tree" | "english_oak" | "weeping_willow" | "silver_birch"
-    ) {
+    // so forks close to the trunk have seamless SDF collars!
+    if recipe.collar.second_order {
         let base_unioned: Vec<(usize, f32)> = unioned_bough_stubs.iter().map(|(&k, &v)| (k, v)).collect();
         for i in 1..graph.branches.len() {
             if graph.branches.order[i] != 2
@@ -1169,17 +1152,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         wraps,
     )?;
 
-    // Optional compact secondary local fork SDF for `silver_birch` and `scots_pine`
-    // (Japanese Maple now uses ONE unified base SDF -> zero overlapping seam fold!)
+    // Optional compact secondary local fork SDF. A tree whose base already covers its fork must not have one: they would overlap.
     let mut fork_y_range: Option<(f32, f32)> = None;
-    let is_birch_fork = recipe.id == "silver_birch";
-    let is_pine_fork = recipe.id == "scots_pine";
-    if (is_birch_fork || is_pine_fork) && lowest_bough_y.is_finite() {
-        let (y_lo, y_hi, max_boughs) = if is_pine_fork {
-            (lowest_bough_y - 0.4, lowest_bough_y + 7.5, 18usize)
-        } else {
-            (lowest_bough_y - 0.55, lowest_bough_y + 4.4, 12usize)
-        };
+    if let Some(upper) = &recipe.collar.upper && lowest_bough_y.is_finite() {
+        let (y_lo, y_hi, max_boughs) = (lowest_bough_y - upper.below, lowest_bough_y + upper.above, upper.boughs as usize);
         let mut fork_boughs: Vec<(f32, usize)> = Vec::new();
         for i in 1..graph.branches.len() {
             if graph.branches.parent[i] == Some(BranchId(0))
@@ -1247,13 +1223,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                         .or_else(|| graph.branches.bone_id.get(bi).copied())
                         .unwrap_or(sylva_core::BoneId(0));
                     let cb_id = if cb.is_valid() { cb.0 } else { 0 };
-                    let k_bough = if is_birch_fork {
-                        (r0 * 2.45).clamp(0.14, 0.30)
-                    } else if is_pine_fork {
-                        (r0 * 2.10).clamp(0.10, 0.26)
-                    } else {
-                        (r0 * 1.85).clamp(0.11, 0.24)
-                    };
+                    let [bough, least, most] = upper.blend;
+                    let k_bough = (r0 * bough).max(least).min(most);
                     let mut acc_s = 0.0f32;
                     for s in 0..(bpts.len() - 1) {
                         let seg_len = (bpts[s + 1] - bpts[s]).length();
@@ -1278,11 +1249,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                         f_stubs.push((bi, acc_s));
                     }
                 }
-                let f_dx = if is_pine_fork { 0.036 } else { 0.028 };
+                let f_dx = upper.cell;
                 if !f_stubs.is_empty() {
-                    // For Scots Pine (and Birch), also union `order == 2` limbs attaching inside `stub_target`
-                    // so lower-center orange limbs have seamless SDF collars (fixes AF #2 on scots_pine BR!).
-                    if is_pine_fork || is_birch_fork {
+                    // Also union `order == 2` limbs attaching inside `stub_target`, so they have seamless SDF collars.
+                    {
                         let f_base = f_stubs.clone();
                         for i in 1..graph.branches.len() {
                             if graph.branches.order[i] != 2
