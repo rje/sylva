@@ -53,15 +53,15 @@ shape = "turned"
 material = "bark"
 variants = 0
 length = 0.08
-width = 0.44
+width = 0.62
 profile = [[0.0, -0.2], [0.98, -0.2], [1.0, 0.1], [0.7, 0.6], [0.0, 1.0]]
 lumps = [0.10, 5]
 sides = 40
 rings = 16
 color = [0.095, 0.08, 0.06]
 top_color = [0.20, 0.075, 0.022]
-top = [0.6, 0.6]
-grows = [{ part = "stalk", arrange = "ground", count = [[14, 22]], reach = [0.02, 0.42], lean = [2, 19], raise = [0.03, 0.05], jitter = 0.7, size = [1.05, 0.9] }]
+top = [0.35, 0.35]
+grows = [{ part = "stalk", arrange = "ground", count = [[14, 22]], reach = [0.02, 0.30], lean = [2, 21], raise = [0.0, 0.03], jitter = 0.7, size = [1.05, 0.9] }]
 
 [[assembly.part]]
 name = "stalk"
@@ -99,11 +99,12 @@ sides = 48
 rings = 34
 color = [0.50, 0.56, 0.46]
 under_color = [0.31, 0.40, 0.33]
+foot_color = [0.26, 0.115, 0.045]
+foot_to = 0.75
 mottle = 0.4
 grows = [
   { part = "tooth", arrange = "whorl", count = [[28, 28]], from = 1.0, to = 1.0, lean = [28, 28], sink = 0.01, jitter = 0.4, bake = true },
-  { part = "dust", arrange = "along", from = 0.42, to = 0.42, sink = 1.0, jitter = 0.0, bake = true },
-  { part = "stain", arrange = "surface", count = [[16, 16]], from = 0.12, to = 0.42, sink = -0.004, jitter = 1.0, bake = true },
+  { part = "dust", arrange = "along", from = 0.45, to = 0.45, sink = 1.0, jitter = 0.0, bake = true },
   { part = "stalk", arrange = "whorl", count = [[2, 3]], from = 1.0, to = 1.0, lean = [3, 8], size = [0.62, 0.62], sink = 0.06, chance = 0.16, generations = [1, 2], jitter = 0.5 },
   { part = "stalk", count = [[1, 1], [1, 1], [0, 1], [0, 1]], from = 0.40, to = 0.40, lean = [2, 9], shrink = 0.81, sink = 1.0, generations = [0, 3], ends = true, jitter = 0.4 },
   { part = "bead", arrange = "whorl", count = [[18, 18]], from = 1.0, to = 1.0, lean = [25, 25], sink = -0.03, jitter = 0.3, ends = true },
@@ -125,27 +126,13 @@ name = "dust"
 shape = "turned"
 material = "flesh"
 length = 0.016
-width = 0.128
+width = 0.094
 profile = [[0.0, -0.4], [0.98, -0.4], [1.0, 0.2], [0.6, 0.75], [0.0, 1.0]]
 lumps = [0.03, 6]
 sides = 28
 rings = 9
 color = [0.28, 0.090, 0.020]
 mottle = 0.35
-
-# Dust that has run down the outside.
-[[assembly.part]]
-name = "stain"
-shape = "turned"
-material = "flesh"
-length = 0.0010
-width = 0.017
-uneven = 1.0
-flat = 2.0
-profile = [[0.0, -2.0], [1.0, -2.0], [0.8, 0.6], [0.0, 1.0]]
-sides = 10
-rings = 5
-color = [0.27, 0.12, 0.045]
 
 [[assembly.part]]
 name = "bead"

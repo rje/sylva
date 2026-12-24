@@ -60,7 +60,7 @@ sides = 36
 rings = 20
 color = [0.13, 0.085, 0.040]
 grows = [
-  { part = "frond", arrange = "surface", count = [[13, 17]], from = 0.80, to = 0.98, lean = [0, 25], upright = 0.7, sink = 0.2, jitter = 0.6, size = [0.96, 1.04] },
+  { part = "frond", arrange = "surface", count = [[13, 17]], from = 0.80, to = 0.98, rise = [70, 87], compass = 1, sink = 0.2, jitter = 0.6, size = [0.96, 1.04] },
   { part = "short_frond", arrange = "surface", count = [[6, 9]], from = 0.75, to = 0.95, lean = [0, 40], upright = 0.6, sink = 0.2, jitter = 1.0, size = [0.35, 0.85] },
   { part = "holdfast", arrange = "surface", count = [[60, 70]], from = 0.42, to = 0.92, lean = [100, 150], sink = 0.1, jitter = 0.7, size = [0.7, 1.1] },
   { part = "sporophyll", arrange = "surface", count = [[12, 18]], from = 0.8, to = 0.97, lean = [0, 40], sink = 0.1, jitter = 1.0, upright = 0.2 },
@@ -103,13 +103,13 @@ length = 12.5
 width = 0.013
 uneven = 0.6
 curl = [-88, -88]
-curl_at = [0.56, 0.66]
+curl_at = [0.50, 0.70]
 wiggle = 5
 sides = 7
 rings = 120
 color = [0.20, 0.155, 0.035]
 grows = [
-  { part = "blade", count = [[78, 86]], from = 0.05, to = 0.985, turn = 0, lean = [40, 78], size = [0.55, 1.0], sink = 0.0, jitter = 1.0, inherit = false },
+  { part = "blade", count = [[150, 165]], from = 0.05, to = 0.985, turn = 47, lean = [40, 78], size = [0.85, 1.05], sink = 0.0, jitter = 1.0, inherit = false },
   { part = "tip_blade", arrange = "tip", sink = 0.5, inherit = false },
 ]
 
@@ -126,7 +126,7 @@ sides = 7
 rings = 50
 color = [0.20, 0.155, 0.035]
 grows = [
-  { part = "blade", count = [[30, 38]], from = 0.06, to = 0.97, turn = 0, lean = [35, 72], size = [0.5, 1.0], sink = 0.0, jitter = 1.0, inherit = false },
+  { part = "blade", count = [[62, 74]], from = 0.06, to = 0.97, turn = 47, lean = [35, 72], size = [0.75, 1.0], sink = 0.0, jitter = 1.0, inherit = false },
   { part = "tip_blade", arrange = "tip", sink = 0.5, inherit = false },
 ]
 
@@ -147,7 +147,7 @@ grows = [{ part = "leaf", arrange = "tip", sink = 0.6, jitter = 0.4, lean = [0, 
 name = "leaf"
 shape = "paddle"
 length = 0.32
-width = 0.062
+width = 0.082
 uneven = 1.0
 outline = [[0.0, 0.22], [0.12, 0.8], [0.3, 1.0], [0.6, 0.72], [0.85, 0.34], [1.0, 0.04]]
 thickness = [[0.0, 0.0]]
@@ -155,7 +155,7 @@ hollow = [20, 20]
 curl = [-50, 10]
 wave = [6, 0.075]
 sides = 6
-rings = 26
+rings = 20
 color = [0.215, 0.150, 0.026]
 edge_color = [0.27, 0.20, 0.045]
 mottle = 0.35

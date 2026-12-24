@@ -22,9 +22,9 @@ gust = 0.35
 
 [bark]
 style = "scots_pine_plated"
-base_color = [0.03, 0.027, 0.025]
-crevice_color = [0.013, 0.012, 0.011]
-upper_color = [0.03, 0.027, 0.025]
+base_color = [0.019, 0.018, 0.0175]
+crevice_color = [0.009, 0.0085, 0.008]
+upper_color = [0.019, 0.018, 0.0175]
 roughness = 0.95
 displacement_freq = 9.0
 
@@ -93,7 +93,8 @@ tip_from = 0.92
 mottle = 0.5
 grows = [
   { part = "coals", from = 0.90, to = 0.90, sink = 1.0, jitter = 0.0 },
-  { part = "plume", arrange = "whorl", count = [[10, 11]], rows = 2, from = 0.955, to = 0.968, lean = [34, 58], sink = 0.12, jitter = 0.9 },
+  { part = "plume", arrange = "whorl", count = [[11, 12]], from = 0.955, to = 0.955, lean = [20, 34], sink = 0.12, jitter = 0.9 },
+  { part = "plume", arrange = "whorl", count = [[9, 11]], from = 0.965, to = 0.965, rise = [38, 74], compass = 1, sink = 0.12, jitter = 0.9 },
 ]
 
 [[assembly.part]]
@@ -119,7 +120,8 @@ tip_from = 0.92
 mottle = 0.5
 grows = [
   { part = "coals", from = 0.90, to = 0.90, sink = 1.0, jitter = 0.0, size = [0.95, 0.95] },
-  { part = "plume", arrange = "whorl", count = [[8, 10]], rows = 2, from = 0.945, to = 0.962, lean = [34, 58], sink = 0.12, jitter = 0.9 },
+  { part = "plume", arrange = "whorl", count = [[8, 10]], from = 0.945, to = 0.945, lean = [20, 34], sink = 0.12, jitter = 0.9 },
+  { part = "plume", arrange = "whorl", count = [[8, 10]], from = 0.96, to = 0.96, rise = [38, 74], compass = 1, sink = 0.12, jitter = 0.9 },
 ]
 
 # The glow deep in a mouth, painted: Sylva has no light of its own.
@@ -151,7 +153,7 @@ profile = [[0.0, -1.0], [1.0, -1.0], [1.0, 0.1], [0.85, 0.75], [0.68, 1.0], [0.5
 sides = 40
 rings = 24
 color = [0.045, 0.040, 0.037]
-grows = [{ part = "slit", from = 0.2, to = 0.2, sink = 1.0, jitter = 0.0, bake = true }]
+grows = [{ part = "slit", from = 0.2, to = 0.2, flat = true, sink = 1.0, jitter = 0.0, bake = true }]
 
 [[assembly.part]]
 name = "slit"
@@ -172,18 +174,19 @@ mottle = 0.6
 [[assembly.part]]
 name = "plume"
 shape = "paddle"
+material = "flesh"
 variants = 8
 length = 1.10
-width = 0.17
+width = 0.15
 uneven = 0.8
 outline = [[0.0, 0.10], [0.12, 0.45], [0.35, 0.95], [0.6, 1.0], [0.85, 0.75], [1.0, 0.25]]
 thickness = [[0.0, 0.05]]
-curl = [-45, -110]
+curl = [-28, -75]
 hollow = [30, 50]
-cuts = { count = [30, 36], depth = [0.93, 0.95], gap = 0.42, droop = 35, slant = [42, 28] }
+cuts = { count = [44, 50], depth = [0.93, 0.95], gap = 0.42, droop = 35, slant = [42, 28] }
 sides = 6
-rings = 70
-color = [0.45, 0.43, 0.41]
+rings = 100
+color = [0.34, 0.325, 0.31]
 foot_color = [0.15, 0.10, 0.08]
 foot_to = 0.22
 mottle = 0.12

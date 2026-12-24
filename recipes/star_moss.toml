@@ -63,7 +63,7 @@ profile = [[0.0, -0.1], [0.97, -0.1], [1.0, 0.05], [0.93, 0.38], [0.74, 0.70], [
 lumps = [0.02, 4]
 sides = 72
 rings = 40
-color = [0.010, 0.034, 0.034]
+color = [0.007, 0.022, 0.022]
 grows = [
   { part = "tuft", arrange = "surface", spacing = 0.0043, from = 0.10, to = 0.997, sink = 0.0, size = [0.85, 1.15], jitter = 0.9 },
   { part = "stalk", arrange = "surface", spacing = 0.028, from = 0.30, to = 0.985, sink = 0.0, facing = 0.12, lean = [0, 0], jitter = 0.35, seasons = ["spring", "summer"] },
@@ -84,8 +84,8 @@ grows = [{ part = "leaflet", count = [[7, 7]], from = 0.2, to = 1.0, lean = [10,
 [[assembly.part]]
 name = "leaflet"
 shape = "paddle"
-length = 0.0020
-width = 0.0009
+length = 0.0030
+width = 0.0013
 outline = [[0.0, 0.8], [0.4, 1.0], [1.0, 0.05]]
 thickness = [[0.0, 0.0]]
 hollow = [60, 60]

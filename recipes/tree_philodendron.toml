@@ -72,7 +72,7 @@ tip_color = [0.14, 0.19, 0.075]
 tip_from = 0.7
 mottle = 0.5
 grows = [
-  { part = "leaf", count = [[14, 18]], from = 0.72, to = 1.0, lean = [8, 98], size = [0.8, 1.0], sink = 0.3, jitter = 0.6 },
+  { part = "leaf", count = [[14, 18]], from = 0.72, to = 1.0, lean = [6, 74], size = [0.8, 1.0], sink = 0.3, jitter = 0.6 },
   { part = "root", count = [[5, 8]], from = 0.12, to = 0.65, lean = [80, 100], sink = 0.4, jitter = 1.0, rise = [-15, 15] },
 ]
 
@@ -102,7 +102,7 @@ curl = [-12, 6]
 sides = 9
 rings = 14
 color = [0.135, 0.205, 0.062]
-grows = [{ part = "blade", arrange = "tip", lean = [52, 72], turn = 0, sink = 0.5, jitter = 0.4, bake = true }]
+grows = [{ part = "blade", arrange = "tip", lean = [30, 52], turn = 0, sink = 0.5, jitter = 0.4, bake = true }]
 
 # Cut deeply into fingers that are waved themselves; the lowest point back beside the stalk.
 [[assembly.part]]
@@ -113,10 +113,10 @@ width = 0.74
 uneven = 0.6
 outline = [[0.0, 0.92], [0.12, 1.0], [0.35, 0.95], [0.6, 0.76], [0.8, 0.50], [0.94, 0.24], [1.0, 0.06]]
 thickness = [[0.0, 0.034]]
-curl = [-20, -48]
+curl = [-14, -34]
 hollow = [28, 12]
 wave = [11, 0.035]
-cuts = { count = [8, 9], depth = [0.70, 0.84], gap = 0.34, round = 0.75, droop = 22, slant = [138, 30] }
+cuts = { count = [8, 9], depth = [0.78, 0.90], gap = 0.34, round = 0.75, droop = 22, slant = [138, 30] }
 sides = 14
 rings = 60
 color = [0.045, 0.130, 0.024]
