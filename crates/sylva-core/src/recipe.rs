@@ -151,6 +151,8 @@ pub struct SpeciesRecipe {
     #[serde(default, skip_serializing_if = "CollarParams::is_default")]
     pub collar: CollarParams,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rosette: Option<crate::RosetteParams>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub palm: Option<crate::PalmForm>,
     #[serde(default)]
     pub foliage: FoliageParams,
