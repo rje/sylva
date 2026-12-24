@@ -101,7 +101,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             let a = i as f32 * GOLDEN + rng.range(-0.2, 0.2);
             let out = Vec3::new(a.cos(), 0.0, a.sin());
             let lean = 0.10 + 0.85 * q;
-            let at = out * (form.base * (0.4 + 0.8 * q)) + Vec3::Y * 0.004;
+            let at = out * (form.base * (0.4 + 0.8 * q)) - Vec3::Y * 0.003;
             shoots.push(Shoot { at, dir: Vec3::Y * lean.cos() + out * lean.sin(), special: false, size: rng.range(0.85, 1.05) });
         }
     } else {

@@ -213,7 +213,7 @@ impl Bark {
             let r = path[((t * (path.len() - 1) as f32) as usize).min(path.len() - 1)].1;
             let out = around(d, i as f32 * super::GOLDEN + rng.range(-0.3, 0.3));
             let size = long * rng.range(0.65, 1.1);
-            let foot = at + out * (r * 0.7);
+            let foot = at + out * (r * 0.45);
             // Broad at the foot, its point turned back down the cane.
             let hook = [foot, foot + out * (size * 0.55) - d * (size * 0.08), foot + out * (size * 0.9) - d * (size * 0.42)];
             let wide = [size * 0.20, size * 0.09, 0.0];
