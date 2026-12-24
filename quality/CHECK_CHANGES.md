@@ -170,3 +170,21 @@ the ratios for sun, sky and surface colour separately, to tell a light error fro
 - The user: "I didn't ask for mage or bevy tests, you keep adding gates I didn't ask for. The artist test also seems to be diminishing returns".
 - Gate 8, the comparison with artists' models, was failing when it was dropped: 120 of 120 picked out under its own question.
 - Gate 21 was only a MAGE scene and a Bevy scene. Gate 13 keeps the glTF validator and Blender.
+
+## Gate 15 (new): motion in the wind
+`crates/sylva-verify/src/wind.rs` moves whole plants, all levels and the impostor with the formula the exports describe, and measures against `[wind]` in `gates.toml`. The limits have not
+changed since the first version. These parts of the check were wrong and are corrected. The first four went in together with changes to the plants, so their numbers hold both:
+- **A branch's joint is measured on its parent's bark**, not on the nearest other bark. The oak's 3026 mm was a shoot of another limb that crosses 8 mm away; with the parent's bark it is 85.5 mm.
+- Levels are compared on the limb that moves a part at that size: short limbs rest at a distance. The impostor's heights count from the ground, not from the lowest root.
+- The strongest wind treats limbs at rest as the shader does.
+- **Levels are compared as both are drawn**, flat between corners. The fine level was moved exactly and the coarse one as drawn, so the fern's LOD0 and LOD1, which are the same mesh, came
+  out 1.10 px apart, and the grass 1.06 px. Now 0.00 and 0.11 px.
+- **A triangle belongs to the limb of its outermost corner**, not of its first. Where a limb starts, some corners are still on what carries it: spruce bark was compared with another limb 0.36 m
+  away (3.37 px), and an oak card's joint with bark that leads to a side limb (85.5 mm).
+- **Looser in one case:** where a limb passes close to itself, a card is compared with the part that is nearest in space and along the limb together. Before, only space counted, and two cards 2 cm apart, held at
+  14% and 80% of the same limb, gave the oak 23 px.
+- Made-up test plants: the stick's rings no longer fall on the feet of its leaves, which made both one piece without a joint. The bound for the packed flutter direction is 0.94, was 0.96:
+  six bits cannot do better than 0.9416 (20 degrees), so the test could not pass.
+- Its message still calls the frame strips for reviewers MISSING, though the user dropped them; so the gate cannot say PASS. Left for whoever decides about the gate.
+- **Suspected, not settled:** a twig's joint is measured on the nearest bark, whichever limb that belongs to. The one large spruce gap that was printed (77 mm) is between a part of limb 177 and
+  bark of limb 179. This may be the same mistake as with the oak's crossing shoot, or a real gap. The test that would tell was stopped before it ran.
