@@ -191,8 +191,9 @@ fn bough(graph: &mut PlantGraph, recipe: &SpeciesRecipe, c: &ConiferParams, kind
             put(graph, TwigKind::Hanging, i * 4 + 2, t, swing, ((0.45 + 0.75 * old) * r.range(0.7, 1.3)).min(0.35 + 0.25 * b.len), r);
         }
         // Cones ripen in the sunlit top, near the ends of the boughs.
-        if b.mature > 0.6 && b.up > 0.62 && t0 > 0.45 && r.chance(recipe.foliage.cone_chance * 0.6) {
-            let turn = Quat::from_rotation_y(r.range(0.0, TAU)) * Quat::from_rotation_x(std::f32::consts::PI - r.range(0.0, 0.2));
+        if b.mature > 0.6 && b.up > recipe.crown.needles.cones_from && t0 > 0.45 && r.chance(recipe.foliage.cone_chance * 0.6) {
+            let down = if recipe.crown.needles.cone == sylva_core::ConeForm::Upright { 0.0 } else { std::f32::consts::PI };
+            let turn = Quat::from_rotation_y(r.range(0.0, TAU)) * Quat::from_rotation_x(down - r.range(0.0, 0.2));
             put(graph, TwigKind::Fruiting, i * 4 + 3, t0, turn, 1.0, r);
         }
     }

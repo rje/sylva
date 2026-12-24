@@ -1,0 +1,80 @@
+# Douglas Fir (Pseudotsuga menziesii). A huge straight column of thick furrowed bark with a short narrow crown high up and hanging cones.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "douglas_fir"
+display_name = "Douglas Fir (Pseudotsuga menziesii)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 27407
+age = 1.0
+season = "summer"
+accent_color = [0.27, 0.17, 0.09]
+
+[growth]
+height = 46.0                     # full height (m)
+crown_radius = 2.75               # horizontal crown radius (m)
+crown_base = 0.3                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.8                # base trunk radius (m)
+root_flare = 0.35                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.88
+gnarl = 0.15                      # crookedness [0..1]
+branch_angle_deg = 70.0
+max_branches = 480                # detail of the crown: about three points of light each
+max_order = 3
+trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[conifer]
+whorl_tiers = 50                  # rings of boughs
+branches_per_whorl = 5            # boughs per ring
+crown_shape = 0.5                 # bluntness of the top: low = flat, 1 = pointed
+droop_deg = 20.0                  # how far old boughs sag (deg)
+tip_upturn = 0.45                 # how far their ends turn up
+bare_lower_fraction = 0.34        # bare share of the trunk
+dead_stub_count = 16
+
+[crown]
+needles = { flat = 0.35, under = [0.2, 0.27, 0.19], cones_from = 0.5 } # how needles are set, and the cones
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "furrowed_oak"            # drawn bark
+base_color = [0.2, 0.155, 0.12]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.075, 0.045, 0.03] # cracks, linear RGB [0..1]
+upper_color = [0.21, 0.18, 0.155] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.9
+displacement_amp = 0.032          # relief of the mesh (m)
+displacement_freq = 10.0
+base_moss = 0.2                   # moss at the foot [0..1]
+
+[foliage]
+leaf_shape = "spruce_needle_spray" # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 900        # needles per metre of shoot
+leaf_length = 0.026               # leaf or needle length (m)
+leaf_width = 0.0014               # leaf or needle width (m)
+twig_length = 0.8                 # length of a twig (m)
+canopy_density = 0.85             # twigs per fork of the outer branches
+twig_color = [0.2, 0.16, 0.09]
+summer_color = [0.048, 0.105, 0.036] # linear RGB [0..1]
+spring_color = [0.13, 0.26, 0.06]
+autumn_color = [0.048, 0.105, 0.036]
+sss_color = [0.16, 0.32, 0.09]    # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+cone_chance = 0.45
+
+[individuals]
+height = [36.0, 57.0]
+crown_radius = [2.2, 3.0]
+trunk_radius = [0.755, 0.89]
+leaf_length = [0.019, 0.032]
+leaf_width = [0.00122, 0.00148]
+cone_length = [0.055, 0.09]
+cone_width = [0.024, 0.036]

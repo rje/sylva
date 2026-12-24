@@ -1,0 +1,124 @@
+# Carob (Ceratonia siliqua). Low dense dark dome on a short gnarled trunk; leathery rounded leaflets without an end one; long brown pods.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "carob_tree"
+display_name = "Carob (Ceratonia siliqua)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 25819
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 8.8                      # full height (m)
+crown_radius = 4.7                # horizontal crown radius (m)
+crown_base = 0.15                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.32               # base trunk radius (m)
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.68                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1150               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 4                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "weathered_grey"          # drawn bark
+base_color = [0.25, 0.215, 0.18]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.09, 0.075, 0.06] # cracks, linear RGB [0..1]
+upper_color = [0.31, 0.29, 0.26]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.018          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flutes = { count = 5, twist = 0.5, depth = 0.08, top = 1.6, fade = 0.8 } # hollows running up the lower trunk
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 18         # leaves per metre of shoot
+leaf_length = 0.175               # leaf or needle length (m)
+leaf_width = 0.11                 # leaf or needle width (m)
+twig_length = 0.45                # length of a twig (m)
+canopy_density = 1.15             # twigs per fork of the outer branches
+summer_color = [0.036, 0.08, 0.022] # linear RGB [0..1]
+spring_color = [0.12, 0.085, 0.03]
+autumn_color = [0.036, 0.08, 0.022]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.3
+twig_color = [0.24, 0.15, 0.11]
+
+[broadleaf.crown]
+fork = 0.75                       # lowest limb at this share of crown_base
+limbs = [4, 6]                    # main limbs
+limb_rise = [0.4, 1.0]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.8]
+belt = 0.36                       # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.24, 0.4]
+gaps = 0.02                       # share of missing billows
+inner = 0.1
+skirt = [1.3, 1.0]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0058
+strands = 3
+strand_twist = 0.7
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.004, 0.0024]
+wander = 0.15
+leaf_angle = 56.0
+leaf_hang = 0.08
+flat = 0.1                        # 1 = leaves and shoots in one plane
+bunched = 0.2                     # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.07, 0.05, 0.45], [0.24, 0.21, 0.86], [0.5, 0.49, 1.0], [0.74, 0.75, 0.92], [0.9, 0.93, 0.58], [0.97, 1.0, 0.22], [0.965, 0.965, 0]] }
+petiole = 0.02
+fold = [0.02, 0.18]
+sag = [0.03, 0.18]
+divided = { pairs = [3, 5], end = false, leaflet = [0.05, 0.036], angle = 74.0, droop = 0.06, taper = 0.2 }
+petiole_color = [0.24, 0.075, 0.045]
+under = [0.12, 0.19, 0.08]        # paler or coloured lower side
+veins = [7.0, 1.0, 0.4]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.17
+width = 0.022
+flat = 0.35
+bend = 0.06
+count = [2, 4]
+stalk = 0.01
+every = 0.4
+chance = 0.4
+everywhere = 0.12
+summer = [0.15, 0.2, 0.05]
+autumn = [0.075, 0.035, 0.025]
+winter = [0.065, 0.03, 0.022]
+
+[individuals]
+height = [7.0, 11.0]
+crown_radius = [3.9, 6.2]
+trunk_radius = [0.24, 0.42]
+leaf_length = [0.13, 0.24]
+leaf_width = [0.09, 0.13]
+leaflet_length = [0.036, 0.064]
+leaflet_width = [0.027, 0.044]

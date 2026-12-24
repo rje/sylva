@@ -2023,6 +2023,7 @@ fn human_bark_style(s: sylva_core::BarkStyle) -> &'static str {
         BS::FibrousFern => "Fibrous Fern",
         BS::CypressFibrous => "Cypress Fibrous",
         BS::SucculentSkin => "Succulent Skin",
+        BS::Mottled => "Mottled",
     }
 }
 

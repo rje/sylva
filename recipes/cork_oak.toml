@@ -1,0 +1,128 @@
+# Cork Oak (Quercus suber). Thick deeply furrowed grey cork on a short crooked trunk, irregular low dome of small cupped leaves.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "cork_oak"
+display_name = "Cork Oak (Quercus suber)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 25603
+age = 1.0
+season = "summer"
+
+[growth]
+height = 13.5                     # full height (m)
+crown_radius = 6.5                # horizontal crown radius (m)
+crown_base = 0.2                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.4                # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.68                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1450               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.14, 0.0, -0.06]   # normalized trunk lean offset
+exposed_roots = 4                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "furrowed_oak"            # drawn bark
+base_color = [0.36, 0.335, 0.29]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.13, 0.07, 0.045] # cracks, linear RGB [0..1]
+upper_color = [0.36, 0.34, 0.3]   # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.7          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.04           # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 62         # leaves per metre of shoot
+leaf_length = 0.05                # leaf or needle length (m)
+leaf_width = 0.028                # leaf or needle width (m)
+twig_length = 0.5                 # length of a twig (m)
+canopy_density = 1.1              # twigs per fork of the outer branches
+summer_color = [0.044, 0.085, 0.03] # linear RGB [0..1]
+spring_color = [0.09, 0.15, 0.045]
+autumn_color = [0.044, 0.083, 0.03]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.38
+twig_color = [0.24, 0.22, 0.19]
+
+[broadleaf.crown]
+fork = 0.92                       # lowest limb at this share of crown_base
+limbs = [3, 5]                    # main limbs
+limb_rise = [0.45, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+limb_lift = 0.03
+limb_hold = 0.12
+arch = 0.08
+belt = 0.42                       # height of the widest part of the crown
+dome = 0.4                        # below 0.5 a full dome, above it a cone
+billows = 20
+billow_size = [0.24, 0.4]
+gaps = 0.16                       # share of missing billows
+inner = 0.1
+skirt = [1.35, 0.55]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0055
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.3, 0.6]
+radius = [0.0028, 0.0012]
+wander = 0.16
+leaf_angle = 52.0
+leaf_hang = 0.12
+flat = 0.2                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.05, 0.02, 0.55], [0.16, 0.12, 0.92], [0.32, 0.3, 1.0], [0.52, 0.52, 0.82], [0.72, 0.72, 0.5], [0.88, 0.88, 0.18], [1.0, 1.0, 0]] }
+petiole = 0.01
+fold = [-0.32, -0.04]
+sag = [0.05, 0.25]
+teeth = { count = 4, depth = 0.14, lean = 0.5 }
+under = [0.3, 0.32, 0.26]         # paler or coloured lower side
+veins = [5.5, 1.0, 0.7]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.03
+width = 0.015
+count = [1, 2]
+stalk = 0.012
+every = 1.5
+chance = 0.5
+everywhere = 0.2
+autumn = [0.22, 0.11, 0.035]
+summer = [0.16, 0.22, 0.06]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.045
+width = 0.005
+count = [2, 4]
+stalk = 0.002
+every = 5.0
+everywhere = 0.5
+spring = [0.42, 0.42, 0.11]
+
+[individuals]
+height = [10.8, 17.0]
+crown_radius = [5.3, 8.2]
+trunk_radius = [0.3, 0.48]
+leaf_length = [0.036, 0.066]
+leaf_width = [0.02, 0.037]
+petiole_length = [0.007, 0.013]

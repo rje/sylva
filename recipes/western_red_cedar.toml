@@ -1,0 +1,87 @@
+# Western Red Cedar (Thuja plicata). Broad cone on a flared fluted foot; boughs sweep down and up again, hung with flat ferny sprays.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "western_red_cedar"
+display_name = "Western Red Cedar (Thuja plicata)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 27701
+age = 1.0
+season = "summer"
+accent_color = [0.2, 0.13, 0.07]
+
+[growth]
+height = 33.0                     # full height (m)
+crown_radius = 3.1                # horizontal crown radius (m)
+crown_base = 0.04                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.66               # base trunk radius (m)
+root_flare = 1.0                  # basal flare strength [0..1.2]
+flare_lobes = 8
+apical_dominance = 0.88
+gnarl = 0.14                      # crookedness [0..1]
+branch_angle_deg = 70.0
+max_branches = 480                # detail of the crown: about three points of light each
+max_order = 3
+trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
+exposed_roots = 7                 # buttress roots at the foot
+
+[conifer]
+whorl_tiers = 46                  # rings of boughs
+branches_per_whorl = 5            # boughs per ring
+crown_shape = 0.74                # bluntness of the top: low = flat, 1 = pointed
+droop_deg = 30.0                  # how far old boughs sag (deg)
+tip_upturn = 0.95                 # how far their ends turn up
+bare_lower_fraction = 0.05        # bare share of the trunk
+dead_stub_count = 4
+
+[crown]
+needles = { flat = 1.0 }          # how needles are set, and the cones
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "cypress_fibrous"         # drawn bark
+base_color = [0.27, 0.18, 0.13]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.1, 0.045, 0.028] # cracks, linear RGB [0..1]
+upper_color = [0.25, 0.15, 0.105] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.9
+displacement_amp = 0.01           # relief of the mesh (m)
+displacement_freq = 10.0
+base_moss = 0.2                   # moss at the foot [0..1]
+
+[collar]
+top = { fixed = 3.6 }             # height of the sculpted base (m)
+flutes = { count = 8, twist = 0.0, depth = 0.14, top = 3.4, fade = 0.8 } # hollows running up the lower trunk
+flare = 0.42
+flare_decay = 2.6
+boughs = false
+
+[foliage]
+leaf_shape = "cypress_scale"      # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 95         # needles per metre of shoot
+leaf_length = 0.004               # leaf or needle length (m)
+leaf_width = 0.0024               # leaf or needle width (m)
+twig_length = 0.62                # length of a twig (m)
+canopy_density = 0.75             # twigs per fork of the outer branches
+twig_color = [0.19, 0.115, 0.07]
+summer_color = [0.048, 0.11, 0.03] # linear RGB [0..1]
+spring_color = [0.065, 0.14, 0.036]
+autumn_color = [0.05, 0.105, 0.03]
+sss_color = [0.16, 0.32, 0.09]    # light through the leaf, linear RGB [0..1]
+roughness = 0.38
+cone_chance = 0.3
+
+[individuals]
+height = [25.0, 43.0]
+crown_radius = [2.5, 3.6]
+trunk_radius = [0.5, 0.9]
+leaf_length = [0.003, 0.005]
+leaf_width = [0.0021, 0.0027]
+cone_length = [0.0102, 0.0118]
+cone_scales = [6.0, 8.0]

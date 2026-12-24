@@ -107,7 +107,95 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
             twigs(&mut graph, recipe, &kinds, lin, id, node, t, k as u32, [height, spread, grown]);
         }
     }
+    if let Some(form) = &form.props && grown > 0.3 {
+        props(&mut graph, form, root, r_base, height, grown.min(1.0));
+    }
     graph
+}
+
+/// Roots that arch out of the trunk like stilts, and others that hang from the limbs until they reach the ground.
+fn props(graph: &mut PlantGraph, form: &sylva_core::PropForm, root: LineageId, bole: f32, height: f32, grown: f32) {
+    let own = graph.branches.len();
+    let trunk = BranchId(0);
+    let top = graph.branches.points(trunk).last().map_or(0.0, |p| p.y);
+    let mut turn = root.rng(0x5711).range(0.0, TAU);
+    for i in 0..form.stilts {
+        let mut r = root.child(i, 0x5712).rng(1);
+        turn += 2.399_963 + r.range(-0.4, 0.4);
+        let from = (r.range(form.stilt_from[0], form.stilt_from[1]) * grown).min(top * 0.9);
+        let reach = bole + r.range(form.stilt_reach[0], form.stilt_reach[1]) * grown * (0.55 + 0.45 * from / (form.stilt_from[1] * grown).max(0.01));
+        let thick = form.stilt_radius * grown * r.range(0.7, 1.2);
+        // One root, then sometimes a second that leaves it on its way down.
+        let mut on = (trunk, (from / top.max(0.01)).clamp(0.0, 1.0));
+        let (mut foot, mut high, mut way, mut far, mut wide) = (along_trunk(graph, from), from, turn, reach, thick);
+        for part in 0..3u32 {
+            let (out, n) = (Vec3::new(way.cos(), 0.0, way.sin()), 11);
+            let aside = Vec3::new(-out.z, 0.0, out.x) * r.range(-0.25, 0.25) * far;
+            let arch = r.range(0.25, 0.8);
+            let pts: Vec<Vec3> = (0..=n).map(|k| {
+                let s = k as f32 / n as f32;
+                // Rises a little, bends over, and goes steeply into the ground.
+                let y = high * (1.0 + arch * s - (1.0 + arch) * s.powf(2.3)) - 0.35 * grown * s.powi(8);
+                Vec3::new(foot.x, 0.0, foot.z) + out * (far * s.powf(0.85)) + aside * (s * s) + Vec3::Y * y
+            }).collect();
+            let rads: Vec<f32> = (0..=n).map(|k| wide * (1.0 - 0.35 * (k as f32 / n as f32))).collect();
+            let id = graph.branches.push_branch(root.child(i * 4 + part, 0x5713), Some(on.0), on.1, 1 + part as u8, BranchRole::Bough, 1.0, 0.5, 0.2, &pts, &rads, &vec![Vec3::Y; pts.len()]);
+            let t = r.range(0.45, 0.65);
+            foot = graph.branches.sample(id, t).0;
+            on = (id, t);
+            high = foot.y;
+            way += r.range(0.4, 0.9) * if r.chance(0.5) { 1.0 } else { -1.0 };
+            far *= r.range(0.45, 0.7);
+            wide *= 0.72;
+            if high < 0.4 * grown || !r.chance(0.6) {
+                break;
+            }
+        }
+    }
+    // Places on the limbs, well clear of the trunk and of one another.
+    let mut spots = Vec::new();
+    for b in 1..own {
+        let id = BranchId(b as u32);
+        if matches!(graph.branches.role[b], BranchRole::Bough | BranchRole::Branch) {
+            let (pts, rads) = (graph.branches.points(id), graph.branches.radii(id));
+            for k in 1..pts.len().saturating_sub(1) {
+                let away = pts[k].x.hypot(pts[k].z);
+                if rads[k] > 0.03 && away > bole * 2.2 && pts[k].y < height * 0.75 {
+                    spots.push((id, k as f32 / (pts.len() - 1) as f32, pts[k], rads[k]));
+                }
+            }
+        }
+    }
+    let mut taken: Vec<Vec3> = Vec::new();
+    let mut r = root.rng(0x5714);
+    for i in 0..form.hanging {
+        if spots.is_empty() {
+            break;
+        }
+        let near = (0..12).map(|_| spots[r.range_u32(0, spots.len() as u32 - 1) as usize]).find(|s| taken.iter().all(|t| t.with_y(0.0).distance(s.2.with_y(0.0)) > bole * 0.8));
+        let Some((id, t, at, limb)) = near else { continue };
+        taken.push(at);
+        let down = r.chance(form.rooted);
+        let thick = if down { lerp(form.hanging_radius[0], form.hanging_radius[1], r.next_f32().powi(2)) } else { form.hanging_radius[0] };
+        let end = if down { -0.3 } else { at.y * r.range(0.25, 0.75) };
+        let n = 12;
+        let (px, pz, loose) = (r.range(0.0, TAU), r.range(0.0, TAU), 0.05 * (at.y - end) / n as f32);
+        let mut p = at;
+        let pts: Vec<Vec3> = (0..=n).map(|k| {
+            let s = k as f32 / n as f32;
+            if k > 0 {
+                p = Vec3::new(p.x + (s * 9.0 + px).sin() * loose, at.y + (end - at.y) * s, p.z + (s * 7.0 + pz).cos() * loose);
+            }
+            p
+        }).collect();
+        // Pillars are stoutest at the ground.
+        let rads: Vec<f32> = (0..=n).map(|k| k as f32 / n as f32).map(|s| if down { thick * (0.75 + 0.55 * s.powi(3)) } else { thick * (1.0 - 0.6 * s) }).map(|x| x.min(limb * 1.2)).collect();
+        graph.branches.push_branch(root.child(i, 0x5715), Some(id), t, 2, BranchRole::Branch, 1.0, 0.5, 0.2, &pts, &rads, &vec![Vec3::X; n + 1]);
+    }
+}
+
+fn lerp(a: f32, b: f32, t: f32) -> f32 {
+    a + (b - a) * t
 }
 
 /// Strands of living wood that wind up the lower trunk and run together with it again at the fork.

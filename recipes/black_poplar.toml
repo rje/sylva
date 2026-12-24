@@ -1,0 +1,116 @@
+# Black Poplar (Populus nigra). Leaning near-black furrowed trunk, heavy limbs that arch down and turn up, diamond leaves that flutter.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "black_poplar"
+display_name = "Black Poplar (Populus nigra)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 24317
+age = 1.0
+season = "summer"
+
+[growth]
+height = 25.0                     # full height (m)
+crown_radius = 6.6                # horizontal crown radius (m)
+crown_base = 0.18                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.8                # base trunk radius (m)
+root_flare = 0.45                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.55                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1500               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.3, 0.0, 0.1]      # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "furrowed_oak"            # drawn bark
+base_color = [0.135, 0.12, 0.1]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.035, 0.03, 0.026] # cracks, linear RGB [0..1]
+upper_color = [0.24, 0.225, 0.18] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.026          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.2                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 34         # leaves per metre of shoot
+leaf_length = 0.076               # leaf or needle length (m)
+leaf_width = 0.068                # leaf or needle width (m)
+twig_length = 0.62                # length of a twig (m)
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.06, 0.14, 0.034] # linear RGB [0..1]
+spring_color = [0.2, 0.26, 0.06]
+autumn_color = [0.58, 0.44, 0.06]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.34
+twig_color = [0.26, 0.175, 0.075]
+
+[broadleaf.crown]
+fork = 0.8                        # lowest limb at this share of crown_base
+limbs = [4, 6]                    # main limbs
+limb_rise = [0.4, 1.2]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.65, 0.95]
+limb_lift = 0.03
+limb_hold = 0.05
+arch = 0.3
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.42                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.2, 0.36]
+gaps = 0.22                       # share of missing billows
+inner = 0.1
+skirt = [1.5, 1.0]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0058
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.3, 0.6]
+radius = [0.0036, 0.0018]
+wander = 0.14
+leaf_angle = 60.0
+leaf_hang = 0.42
+flat = 0.2                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.1, 0.07, 0.42], [0.22, 0.18, 0.86], [0.32, 0.3, 1.0], [0.48, 0.48, 0.72], [0.66, 0.66, 0.4], [0.84, 0.84, 0.14], [1.0, 1.0, 0]] }
+petiole = 0.05
+fold = [0.01, 0.12]
+sag = [0.02, 0.12]
+petiole_color = [0.22, 0.17, 0.06]
+under = [0.1, 0.175, 0.07]        # paler or coloured lower side
+veins = [5.0, 1.1, 0.8]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.043
+width = 0.009
+count = [1, 2]
+stalk = 0.006
+every = 4.0
+everywhere = 0.6
+spring = [0.36, 0.05, 0.045]
+
+[individuals]
+height = [21.0, 29.0]
+crown_radius = [5.2, 7.3]
+trunk_radius = [0.77, 0.89]
+leaf_length = [0.058, 0.093]
+leaf_width = [0.0605, 0.078]
+petiole_length = [0.035, 0.065]
