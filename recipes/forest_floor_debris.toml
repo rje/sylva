@@ -5,6 +5,7 @@ display_name = "Forest Floor Debris & Fallen Log"
 family = "deadwood"               # botanical family taxonomy id
 solver = "deadwood"               # procedural morphological solver
 variant = "debris"                # solver species sub-variant
+static = true                      # no bones, wind or seasonal tint
 default_seed = 9955               # deterministic default RNG seed
 
 [growth]

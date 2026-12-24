@@ -5,6 +5,7 @@ display_name = "Weathered Standing Snag (Deadwood)"
 family = "deadwood"               # botanical family taxonomy id
 solver = "deadwood"               # procedural morphological solver
 variant = "snag"                  # solver species sub-variant
+static = true                      # no bones, wind or seasonal tint
 default_seed = 9901               # deterministic default RNG seed
 
 [growth]

@@ -525,7 +525,7 @@ impl StudioState {
             self.last_asset.graph.skeleton.len() >= 4
         };
         let proto_ok = (!self.last_asset.prototypes.is_empty() && !self.last_asset.organs().is_empty())
-            || self.recipe.family == "deadwood";
+            || self.recipe.is_static;
         zero_alpha && bones_ok && proto_ok
     }
 
@@ -1562,7 +1562,7 @@ fn draw_studio_ui(
             let zero_alpha = alpha_masked_tris == 0;
             let inst_cnt = state.last_asset.organs().len();
             let bones_ok = if is_tree_fam { bone_cnt >= 12 } else { bone_cnt >= 4 };
-            let proto_ok = (proto_cnt > 0 && inst_cnt > 0) || state.recipe.family == "deadwood";
+            let proto_ok = (proto_cnt > 0 && inst_cnt > 0) || state.recipe.is_static;
             let inst_reuse = if proto_cnt > 0 { inst_cnt as f32 / proto_cnt as f32 } else { 0.0 };
             let proto_msg = if inst_cnt == 0 {
                 format!("Prototypes: {proto_cnt} (0 inst)")

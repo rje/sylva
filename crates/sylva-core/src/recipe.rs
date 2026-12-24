@@ -153,6 +153,9 @@ pub struct SpeciesRecipe {
     pub conifer: Option<ConiferParams>,
     #[serde(default)]
     pub variant: Option<String>,
+    /// Never moves: exported without bones, wind and seasonal tint.
+    #[serde(default, rename = "static", skip_serializing_if = "is_default")]
+    pub is_static: bool,
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
     /// Roughness of flowers, fruit, spines and mushroom flesh.
@@ -174,6 +177,10 @@ pub struct SpeciesRecipe {
     pub authored_seed: Option<u64>,
     #[serde(default)]
     pub edits: Vec<EditOp>,
+}
+
+fn is_default<T: Default + PartialEq>(v: &T) -> bool {
+    *v == T::default()
 }
 
 fn default_accent_roughness() -> f32 {

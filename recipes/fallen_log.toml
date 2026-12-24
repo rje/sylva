@@ -5,6 +5,7 @@ display_name = "Mossy Fallen Log (Deadwood)"
 family = "deadwood"                # deadwood | fungi | broadleaf | conifer | ...
 solver = "deadwood"
 variant = "fallen_log"             # horizontal mossy decaying oak nurse log with hollow end
+static = true                      # no bones, wind or seasonal tint
 default_seed = 9927
 age = 1.0                          # maturity multiplier [0.25..1.50]
 season = "summer"                  # spring | summer | autumn | winter

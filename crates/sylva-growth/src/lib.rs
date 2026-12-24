@@ -249,6 +249,7 @@ mod tests {
             },
             conifer: None,
             variant: None,
+            is_static: false,
             accent_color: None,
             accent_scan: None,
             accent_roughness: 0.72,
