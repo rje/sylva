@@ -1,4 +1,4 @@
-"""Runs inside the editor for check.py: loads one plant, checks what arrived, and measures it in the pictures' cameras."""
+"""Runs inside the editor for check.py: loads plants one after the other, checks what arrived, and measures it in the pictures' cameras."""
 
 import array
 import json
@@ -9,20 +9,28 @@ import traceback
 import unreal
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FOLDER = os.environ["SYLVA_PLANT"]
-REF = os.path.join(FOLDER, "reference")
+FOLDERS = os.environ["SYLVA_PLANT"].split(os.pathsep)
 SETTLE = 400  # Frames before the first picture: shaders and Nanite data are built while the editor idles.
 OVER = 2  # Pixels per pixel of the reference pictures, each way.
 FINE = 4  # The same for the outline: a top shoot thinner than a pixel falls between coarser samples.
+ADDED = []  # What stands in the level because of the plant being checked.
 sys.path.insert(0, HERE)
 
 
-def finish(result):
-    path = os.path.join(REF, "unreal.json")
+def finish(ref, result):
+    """Writes down what came out, clears the level, and goes on to the next plant."""
+    path = os.path.join(ref, "unreal.json")
     with open(path + ".part", "w") as f:
         json.dump(result, f, indent=1)
     os.replace(path + ".part", path)
-    unreal.SystemLibrary.quit_editor()
+    FOLDERS.pop(0)
+    if not FOLDERS:
+        unreal.SystemLibrary.quit_editor()
+        return
+    unreal.get_editor_subsystem(unreal.EditorActorSubsystem).destroy_actors(ADDED)
+    ADDED.clear()
+    unreal.SystemLibrary.collect_garbage()
+    start()
 
 
 def to_unreal(v):
@@ -72,6 +80,7 @@ def camera(world, actors, view, doc, source, over=OVER):
     cap = spawn(unreal.SceneCapture2D, eye, unreal.MathLibrary.find_look_at_rotation(eye, target))
     size = doc["size"] * over
     kind = unreal.TextureRenderTargetFormat.RTF_RGBA32F if scene else unreal.TextureRenderTargetFormat.RTF_RGBA8_SRGB
+    ADDED.append(cap)
     comp = cap.capture_component2d
     comp.texture_target = unreal.RenderingLibrary.create_render_target2d(world, size, size, kind)
     comp.capture_source, comp.fov_angle = source, doc["fov_y_deg"]
@@ -90,11 +99,11 @@ def camera(world, actors, view, doc, source, over=OVER):
     return comp
 
 
-def run():
+def run(folder, ref):
     import sylva_import
 
-    manifest = json.load(open(os.path.join(FOLDER, "manifest.json")))
-    doc = json.load(open(os.path.join(REF, "views.json")))
+    manifest = json.load(open(os.path.join(folder, "manifest.json")))
+    doc = json.load(open(os.path.join(ref, "views.json")))
     level = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     x, y, z = doc["light"]["to_sun"]
@@ -104,7 +113,8 @@ def run():
         elif isinstance(actor, unreal.SkyLight):
             actor.light_component.set_editor_property("real_time_capture", True)
             actor.light_component.recapture_sky()
-    plant = sylva_import.place(FOLDER)
+    plant = sylva_import.place(folder)
+    ADDED.append(plant)
     sylva_import.wind(speed=0)  # Sylva's own pictures show the plant at rest.
     placed, problems = structure(plant, manifest, sylva_import)
     solid = capsules(plant, sylva_import)
@@ -126,21 +136,26 @@ def run():
             for k, comp in enumerate(raw):
                 comp.capture_scene()
                 px = unreal.RenderingLibrary.read_render_target_raw(world, comp.texture_target, False)
-                with open(os.path.join(REF, f"unreal_{k // 2}_{(OVER, FINE)[k % 2]}.f32"), "wb") as f:
+                with open(os.path.join(ref, f"unreal_{k // 2}_{(OVER, FINE)[k % 2]}.f32"), "wb") as f:
                     array.array("f", (c for p in px for c in (p.r, p.g, p.b, p.a))).tofile(f)
-            unreal.RenderingLibrary.export_render_target(world, pretty.texture_target, REF, "unreal.png")
-            finish({"engine": unreal.SystemLibrary.get_engine_version(), "instances": placed, "capsules": solid, "problems": problems, "over": [OVER, FINE]})
+            unreal.RenderingLibrary.export_render_target(world, pretty.texture_target, ref, "unreal.png")
+            finish(ref, {"engine": unreal.SystemLibrary.get_engine_version(), "instances": placed, "capsules": solid, "problems": problems, "over": [OVER, FINE]})
         except Exception:
             stop()
 
     def stop():
         unreal.unregister_slate_post_tick_callback(handle)
-        finish({"engine": "", "instances": placed, "capsules": solid, "problems": problems + [traceback.format_exc()], "over": []})
+        finish(ref, {"engine": "", "instances": placed, "capsules": solid, "problems": problems + [traceback.format_exc()], "over": []})
 
     handle = unreal.register_slate_post_tick_callback(tick)
 
 
-try:
-    run()
-except Exception:
-    finish({"engine": "", "instances": 0, "capsules": 0, "problems": [traceback.format_exc()], "over": []})
+def start():
+    ref = os.path.join(FOLDERS[0], "reference")
+    try:
+        run(FOLDERS[0], ref)
+    except Exception:
+        finish(ref, {"engine": "", "instances": 0, "capsules": 0, "problems": [traceback.format_exc()], "over": []})
+
+
+start()

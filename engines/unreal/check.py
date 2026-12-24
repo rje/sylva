@@ -39,7 +39,7 @@ r.Nanite.Foliage=True
 
 
 def project():
-    path = PROJECT / "SylvaCheck.uproject"
+    path = PROJECT / f"{PROJECT.name}.uproject"
     if not path.exists():
         (PROJECT / "Config").mkdir(parents=True, exist_ok=True)
         (PROJECT / "Content").mkdir(exist_ok=True)
@@ -124,41 +124,54 @@ def theirs(path, big, size):
     return measure(size, rows)
 
 
-def check(folder):
-    folder = Path(folder).resolve()
+def ready(folder):
+    """Whether the folder can be checked; says so if not. None when there is nothing to run it with."""
     if not EDITOR.exists():
         print(f"IMPORT NOT RUN {folder.name}: no Unreal editor in {ROOT}")
         return True
     if not (folder / "reference/views.json").exists():
         print(f"IMPORT FAIL {folder.name}: no reference pictures; build with --reference")
         return False
-    done, log = folder / "reference/unreal.json", folder / "reference/unreal.log"
-    done.unlink(missing_ok=True)
-    env = os.environ | {"SYLVA_PLANT": str(folder)}
     if " " in str(HERE):
         # The editor ends the command at an inner quote, so such a path cannot be handed over.
         print(f"IMPORT NOT RUN {folder.name}: the path of this script must not contain a space: {HERE}")
-        return None
+    return None
+
+
+def run_editor(folders, log, more=None, each=lambda folder: None):
+    """One editor for all folders. Calls `each` when a folder has its result. Returns why it was stopped, if it was. MINUTES count for each plant."""
+    left = list(folders)
+    for folder in left:
+        (folder / "reference/unreal.json").unlink(missing_ok=True)
+    env = os.environ | (more or {}) | {"SYLVA_PLANT": os.pathsep.join(str(f) for f in folders)}
     args = [str(EDITOR), str(project()), f'-ExecCmds=py {HERE / "check_import.py"}', "-RenderOffscreen", "-unattended", "-nosplash", "-nopause", "-stdout", "-FullStdOutLogOutput"]
     why = ""
     with open(log, "w") as out:
         run = subprocess.Popen(args, env=env, stdout=out, stderr=subprocess.STDOUT)
         end = time.time() + MINUTES * 60
-        while run.poll() is None and not why:
+        while left and not why:
+            over = run.poll() is not None
+            while left and (left[0] / "reference/unreal.json").exists():
+                each(left.pop(0))
+                end = time.time() + MINUTES * 60
+            if over:
+                break
             time.sleep(2)
             if time.time() > end:
                 why = f"not finished after {MINUTES} minutes"
             elif free_gb() < FREE_GB:
                 why = f"less than {FREE_GB} GB of disk left"
-        if why:
+        try:
+            run.wait(0 if why else 60)
+        except subprocess.TimeoutExpired:
             run.kill()
         run.wait()
-    if why.startswith("less than"):
-        print(f"IMPORT NOT RUN {folder.name}: {why}")
-        return False
-    if not done.exists():
-        print(f"IMPORT FAIL {folder.name}: {why or f'the editor stopped early with code {run.returncode}'}; see {log}")
-        return False
+    return why or (f"the editor stopped early with code {run.returncode}" if left else "")
+
+
+def compare(folder):
+    """Judges what the editor left in the folder, prints the line and writes the result back."""
+    done = folder / "reference/unreal.json"
     r = json.loads(done.read_text())
     doc, views = json.loads((folder / "reference/views.json").read_text()), []
     todo = [(folder / f"reference/unreal_{k}_{over}.f32", doc["size"] * over, doc["size"]) for k in range(len(doc["views"])) for over in r["over"]]
@@ -180,6 +193,22 @@ def check(folder):
     print(f"IMPORT {'PASS' if r['pass'] else 'FAIL'} {folder.name} in Unreal {r['engine']}: {r['instances']} parts placed, {r['capsules']} capsules; "
           + "; ".join(f"outline {v['outline']:.3f} coverage {v['coverage']:.3f}" for v in views) + "".join(f"; {p}" for p in r["problems"]))
     return r["pass"]
+
+
+def check(folder):
+    folder = Path(folder).resolve()
+    answer = ready(folder)
+    if answer is not None or " " in str(HERE):
+        return answer
+    log = folder / "reference/unreal.log"
+    why = run_editor([folder], log)
+    if (folder / "reference/unreal.json").exists():
+        return compare(folder)
+    if why.startswith("less than"):
+        print(f"IMPORT NOT RUN {folder.name}: {why}")
+    else:
+        print(f"IMPORT FAIL {folder.name}: {why}; see {log}")
+    return False
 
 
 if __name__ == "__main__":
