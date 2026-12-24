@@ -93,12 +93,13 @@ enum WindPreset {
 }
 
 impl WindPreset {
-    fn amp(self) -> f32 {
+    /// Metres per second: the middles of Beaufort 2, 5 and 8.
+    fn speed(self) -> f32 {
         match self {
             WindPreset::Calm => 0.0,
-            WindPreset::Breeze => 0.35,
-            WindPreset::Gust => 0.78,
-            WindPreset::Storm => 1.35,
+            WindPreset::Breeze => 2.5,
+            WindPreset::Gust => 9.0,
+            WindPreset::Storm => 19.0,
         }
     }
     fn label(self) -> &'static str {
@@ -433,7 +434,7 @@ impl StudioState {
             show_ground: self.show_ground,
             hide_foliage: self.diag_mode == DiagMode::BranchOrderSkel,
             wind_time: time_s,
-            wind_amp: self.wind_preset.amp(),
+            wind_speed: self.wind_preset.speed(),
             diag_mode: self.diag_mode,
             dark_backdrop: false,
             ..Default::default()
