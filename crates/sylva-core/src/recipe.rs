@@ -624,6 +624,7 @@ pub struct CollarParams {
     pub flare_decay: f32,
     /// Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and
     /// what limbs add to its width sets in over this many metres.
+    /// It also stays whole where it bends over at the top.
     #[serde(skip_serializing_if = "nothing")]
     pub seamless: f32,
     /// Second-order limbs from this radius in metres up are sculpted into the base too.
