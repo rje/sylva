@@ -12,6 +12,7 @@ mod palm;
 pub mod families;
 pub mod impostor;
 pub mod leaf_mesh;
+mod leaf_outline;
 pub mod lod;
 pub mod noise;
 pub mod prototypes;
@@ -179,7 +180,7 @@ pub fn mesh_plant(
         let mut r = recipe.clone();
         r.foliage.twig_length *= 1.0 - graph.youth;
         // Leaves counted per twig, not per metre, go down with its length.
-        if recipe.solver == sylva_core::GrowthSolver::Decurrent {
+        if recipe.solver == sylva_core::GrowthSolver::Decurrent && recipe.broadleaf.twig.is_none() {
             r.foliage.leaves_per_prototype = (recipe.foliage.leaves_per_prototype as f32 * (1.0 - graph.youth).powf(1.7)).ceil() as u32;
         }
         r
@@ -239,7 +240,10 @@ fn build_tree_asset(
         .par_iter()
         .map(|spec| match recipe.solver {
             sylva_core::GrowthSolver::Excurrent => twigs::needled(spec, recipe, season, opts.draft),
-            sylva_core::GrowthSolver::Decurrent => twigs::leafy(spec, recipe, season, opts.draft),
+            sylva_core::GrowthSolver::Decurrent => match &recipe.broadleaf.twig {
+                Some(form) => twigs::along::leafy(form, spec, recipe, season, opts.draft),
+                None => twigs::leafy(spec, recipe, season, opts.draft),
+            },
             _ => prototypes::build_twig_prototype(spec, recipe, season, opts.draft),
         })
         .collect();

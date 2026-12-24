@@ -63,6 +63,9 @@ fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64
     recipe.bark.base_moss.to_bits().hash(&mut h);
     recipe.accent_roughness.to_bits().hash(&mut h);
     recipe.accent_scan.hash(&mut h);
+    for c in recipe.broadleaf.leaf.veins {
+        c.to_bits().hash(&mut h);
+    }
     h.finish()
 }
 
@@ -935,7 +938,7 @@ fn bake_leaf_set(
                 continue;
             }
             // Side veins along the leaf: a narrow fern leaflet has many, and they lean less.
-            let (pairs, steep) = if recipe.solver == GrowthSolver::Fern { (17.0, 0.34) } else { (5.2, 1.0) };
+            let [pairs, steep, strength] = if recipe.solver == GrowthSolver::Fern { [17.0, 0.34, 1.0] } else { recipe.broadleaf.leaf.veins };
             let mid_w = 52.0 + 135.0 * v;
             let warp = (grad_fbm2_tile(u, v, 3, 3, 3, seed) - 0.5) * 0.18;
             // Subtle organic S-curve midrib (never a dead-straight laser line!)
@@ -954,11 +957,12 @@ fn bake_leaf_set(
             let mid_fade = smoothstep(0.008, 0.022, cx_w.abs());
             let sec_c = v * pairs + side_shift - arch * steep + warp_lat * 0.58 + warp2 * 0.28;
             let sec_taper = (1.0 - ax * 0.18).max(0.0) * (v * 3.0).min(1.0);
-            let sec = (-(sec_c - sec_c.round()).abs() * sec_sharp).exp() * sec_taper;
+            let sec = (-(sec_c - sec_c.round()).abs() * sec_sharp).exp() * sec_taper * strength;
             let pillow = (sec_c * std::f32::consts::PI).sin().abs().powf(0.62)
                 * mid_fade
                 * 0.14
-                * (1.0 - ax * 0.28).max(0.0);
+                * (1.0 - ax * 0.28).max(0.0)
+                * strength;
 
             // Omit periodic crossing `fork_c` lines; fine high-frequency capillary web provides organic anastomoses!
             let fork = 0.0f32;
