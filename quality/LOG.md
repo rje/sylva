@@ -457,4 +457,8 @@ wind with their parts attached; saguaro and fly agaric stand still, as designed.
 **Milestone 6 tools (24 December 2026).** `sylva new`, `sylva watch`, `sylva mcp`, `sylva speed`, `docs/guide.md`, docs corrected. A plant made only with the guide's commands (a changed oak) passes
 the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 0.963 to 1.019. Still to run: the MCP session with pictures, studio snapshots, the speed report for all species.
 
-**Unreal pack.** `engines/unreal/pack.py` fills one project with many plants and runs `check.py`'s measurement on each. First plant: fly agaric, PASS with the final importer (outline and cover 1.000).
+**Unreal pack.** `engines/unreal/pack.py` fills one project with many plants and runs `check.py`'s measurement on each, with the final importer.
+- Five of the six main plants pass. The spruce fails: cover 0.82, limit 0.90.
+- Two of the new plants did not import, both through faults in the importer: the giant glowcap (collision, but no trunk to carry it) and the shelf fungus tower (a single mesh, which Unreal
+  files under the plant's name). Both corrected; the pack's next run shows whether that is enough.
+- Assembled plants have no wind data and stand still in Unreal; `PLANTS.txt` says "no wind".

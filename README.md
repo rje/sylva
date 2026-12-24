@@ -29,7 +29,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 | | |
 |---|---|
 | Blender 5.1.1 | Full plants of six species look as in Sylva. Detail levels of four of them come out too bright |
-| Unreal 5.7.4 | Full plants of six species, with materials, Nanite, collision and a far stand-in; oak, spruce, fern and grass sway. The spruce's crown covers 17% too little. No detail levels. The whole import check was not run again with the final importer |
+| Unreal 5.7.4 | Full plants of six species, with materials, Nanite, collision and a far stand-in; oak, spruce, fern and grass sway. Five pass the import check; the spruce's crown covers 18% too little. No detail levels |
 | Unity, Bevy | Importers are written. Neither has ever been run |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
 | USD | `usdchecker` is run by hand, not for every version |
