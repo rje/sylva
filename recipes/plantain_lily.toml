@@ -1,0 +1,144 @@
+# Sylva Species Recipe — Plantain Lily (Hosta sieboldiana) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/plantain_lily.toml.
+id = "plantain_lily"
+display_name = "Plantain Lily (Hosta sieboldiana)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 4673
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.75                      # top of the tallest stem (m)
+crown_radius = 0.68
+crown_base = 0.0
+trunk_radius = 0.0042                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 0.7
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.19, 0.27, 0.14]
+crevice_color = [0.1045, 0.1485, 0.077]
+upper_color = [0.19, 0.27, 0.14]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.345
+leaf_width = 0.262
+twig_length = 0.3
+summer_color = [0.105, 0.185, 0.135]
+spring_color = [0.12, 0.21, 0.145]
+autumn_color = [0.45, 0.36, 0.08]
+sss_color = [0.34, 0.55, 0.26]
+roughness = 0.5
+
+# A wide mound of big heart-shaped, blue-green leaves, deeply ribbed and puckered, with short spikes of pale trumpets just above it.
+[forb]
+seasons = ["leafy", "bloom", "leafy", "cut"]
+dry_color = [0.27, 0.23, 0.10]
+foot = 0.13
+veins = [2.0, 2.0, 0.1]
+
+[forb.leaf.heart]
+outline = [[0.0, 0.0, 0.02], [0.008, -0.07, 0.2], [0.02, -0.125, 0.42], [0.045, -0.13, 0.66], [0.09, -0.07, 0.86], [0.17, 0.06, 0.98], [0.3, 0.24, 1.0], [0.48, 0.45, 0.93], [0.66, 0.65, 0.74], [0.82, 0.82, 0.45], [0.93, 0.93, 0.18], [1.0, 1.0, 0.0]]
+stalk = 0.31
+stalk_radius = 0.0062
+stalk_color = [0.20, 0.29, 0.15]
+stalk_bend = 26.0
+hinge = 26.0
+bend = 40.0
+late = 1.2
+fold = 13.0
+cup = 14.0
+wave = [2.5, 0.05]
+strands = [8.0, 0.055]
+twist = 14.0
+rib_color = [0.14, 0.23, 0.15]
+rib = [0.35, 0.1]
+grid = [32, 17]
+
+[[forb.tuft]]
+leaf = "heart"
+count = 7.0
+leaves = 5.0
+rise = [40.0, 82.0]
+scale = [1.0, 0.86]
+radius = 0.02
+lean = [0.0, 14.0]
+variants = 5
+
+[[forb.stem]]
+count = 4.0
+height = [0.9, 1.0]
+radius = [1.0, 0.55]
+color = [0.24, 0.33, 0.18]
+ring = [0.0, 0.8]
+lean = [2.0, 12.0]
+bow = 12.0
+crooked = 0.01
+[[forb.stem.head]]
+kind = "raceme"
+count = 20.0
+length = 0.16
+one_sided = 0.35
+stalk = [0.010, 0.004]
+stalk_radius = 0.0011
+stalk_color = [0.4, 0.45, 0.34]
+angle = [72.0, 38.0]
+droop = 62.0
+open = "trumpet"
+bud = "bud"
+fruit = "bud"
+shown = [0.0, 0.5]
+scale = [1.0, 0.62]
+
+[[forb.bloom.trumpet.bell]]
+length = 0.05
+profile = [[0.0014, 0.0], [0.0019, 0.28], [0.0036, 0.48], [0.0085, 0.72], [0.0125, 1.0]]
+lobes = 6
+cut = 0.24
+curl = 32.0
+color = [0.78, 0.76, 0.84]
+foot_color = [0.68, 0.68, 0.72]
+inner_color = [0.84, 0.83, 0.88]
+grid = [14, 24]
+[[forb.bloom.trumpet.florets]]
+count = 6.0
+core = [0.0012, 0.0002]
+from = 60.0
+fan = 0.06
+length = [0.05, 0.053]
+width = 0.0008
+color = [0.82, 0.82, 0.8]
+tip_color = [0.45, 0.33, 0.12]
+[[forb.bloom.trumpet.petals]]        # the pale bract below each flower
+at = [180.0]
+size = [0.022, 0.0085]
+rise = [30.0, 30.0]
+color = [0.52, 0.6, 0.5]
+[[forb.bloom.bud.solid]]
+profile = [[0.0014, 0.0], [0.0018, 0.012], [0.0046, 0.026], [0.0038, 0.037], [0.0003, 0.044]]
+sides = 10
+color = [0.6, 0.62, 0.6]
+top_color = [0.8, 0.78, 0.84]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.72, 0.79]
+leaf_length = [0.33, 0.395]
+leaf_width = [0.245, 0.29]
+stem_count = [2, 6]
+shoot_count = [6, 9]
+petiole_length = [0.3, 0.36]
