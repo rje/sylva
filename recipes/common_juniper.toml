@@ -76,12 +76,12 @@ leaf_width = 0.0014               # leaf or needle width (m)
 twig_length = 0.24                # length of a twig (m)
 canopy_density = 1.1              # twigs per fork of the outer branches
 twig_color = [0.2, 0.105, 0.06]
-summer_color = [0.085, 0.145, 0.085] # linear RGB [0..1]
+summer_color = [0.095, 0.145, 0.100] # linear RGB [0..1]
 spring_color = [0.13, 0.21, 0.1]
 autumn_color = [0.085, 0.14, 0.08]
 sss_color = [0.16, 0.28, 0.12]    # light through the leaf, linear RGB [0..1]
 roughness = 0.5
-cone_chance = 0.35
+cone_chance = 0.6
 
 [individuals]
 height = [2.1, 3.5]

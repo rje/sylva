@@ -26,9 +26,9 @@ impostor = "never"                # auto | always | never
 
 [bark]
 style = "smooth_grey"
-base_color = [0.33, 0.035, 0.028]   # old wood
-crevice_color = [0.24, 0.03, 0.025]
-upper_color = [0.4, 0.04, 0.03]
+base_color = [0.21, 0.020, 0.022]   # old wood
+crevice_color = [0.15, 0.018, 0.02]
+upper_color = [0.26, 0.022, 0.024]
 roughness = 0.55
 
 [foliage]
@@ -42,7 +42,7 @@ spring_color = [0.1, 0.19, 0.045]
 autumn_color = [0.34, 0.055, 0.055]
 sss_color = [0.2, 0.36, 0.08]    # light through a leaf
 roughness = 0.45
-twig_color = [0.42, 0.032, 0.026]   # young shoots
+twig_color = [0.27, 0.022, 0.024]   # young shoots
 leaves_per_prototype = 10
 
 [shrub]
@@ -61,15 +61,15 @@ leaves = "spray"
 leafy = [0.85, 1.0, 0.85, 0.0]
 
 [shrub.canes]
-lean = [2.0, 42.0]
+lean = [2.0, 38.0]
 bend = [-14.0, 22.0]
 late = 1.2
 shortest = 0.62
-bare = 0.30
+bare = 0.16
 taper = 0.40
 wander = 0.22
 rods = 3
-rod_angle = 32.0
+rod_angle = 25.0
 shoot_angle = 42.0
 
 [shrub.leaf]

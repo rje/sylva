@@ -12,7 +12,7 @@ accent_color = [0.40, 0.31, 0.74] # blossom/fruit/cap accent linear RGB [0..1]
 height = 3.6                      # target height (m)
 crown_radius = 2.1                # half the width it covers (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.05               # base trunk/stem radius (m)
+trunk_radius = 0.075               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]

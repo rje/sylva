@@ -27,7 +27,7 @@ impostor = "never"                # auto | always | never
 style = "green_culm"              # procedural bark micro-texture style
 base_color = [0.16, 0.12, 0.09]   # lower albedo linear RGB [0..1]
 crevice_color = [0.08, 0.06, 0.045] # fissure/crevice linear RGB [0..1]
-upper_color = [0.16, 0.24, 0.07]  # upper albedo linear RGB [0..1]
+upper_color = [0.15, 0.205, 0.085]  # upper albedo linear RGB [0..1]
 roughness = 0.68                  # PBR roughness [0.2..1.0]
 
 [foliage]
@@ -57,10 +57,10 @@ count = 26.0                      # leaves on a shoot
 
 [herb.spike]
 length = 0.05
-spacing = 0.0082
-gap = 0.017                       # below the second whorl (m)
-flowers = 10.0
-calyx_length = 0.0065
+spacing = 0.0070
+gap = 0.012                       # below the second whorl (m)
+flowers = 9.0
+calyx_length = 0.0070
 calyx_color = [0.10, 0.062, 0.25]
 open = 0.25
 

@@ -9,10 +9,10 @@ default_seed = 4207
 accent_roughness = 0.6          # flowers and fruit
 
 [growth]
-height = 1.12                      # target height (m)
+height = 0.98                      # target height (m)
 crown_radius = 0.8                # half the width (m)
 crown_base = 0.0                 # share of the height where foliage begins
-trunk_radius = 0.03               # radius of a stem at the ground (m)
+trunk_radius = 0.022               # radius of a stem at the ground (m)
 exposed_roots = 0
 gnarl = 0.3                       # crookedness of stems and branches [0..1]
 
@@ -52,18 +52,18 @@ habit = "canes"                   # thick stems that sprawl and rise
 stems = 4.0
 base = 0.10
 spacing = 0.075
-upright = 0.9
+upright = 0.35
 uneven = 0.5
 old_wood = 5.0
 shoot_radius = 0.0068
 leaves = "stalked"
 
 [shrub.canes]
-lean = [8.0, 48.0]
-bend = [-25.0, 5.0]
+lean = [18.0, 48.0]
+bend = [20.0, 42.0]
 late = 1.0
-shortest = 0.55
-bare = 0.05
+shortest = 0.88
+bare = 0.12
 taper = 0.72
 wander = 0.35
 shoot_angle = 62.0
@@ -75,7 +75,7 @@ roots = [0.55, 7.0]
 ribs = 8
 heart = 0.17
 holes = 0.42
-cuts = 0.34
+cuts = 0.42
 pillow = 0.022
 
 [shrub.leaf]
@@ -88,7 +88,8 @@ hang = 0.45
 
 # Each seed draws its own plant from these ranges.
 [individuals]
-height = [0.95, 1.2]
+height = [0.92, 1.04]
+trunk_radius = [0.0200, 0.0225]  # thicker canes sink to the ground at their foot
 crown_radius = [0.65, 0.95]
 leaf_length = [0.42, 0.60]
 leaf_width = [0.37, 0.52]

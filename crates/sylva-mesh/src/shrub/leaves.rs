@@ -154,11 +154,12 @@ impl Kit<'_> {
         let axis = bow(Vec3::ZERO, Vec3::Y, end, (Vec3::Y + out * 0.5).normalize(), if self.draft { 3 } else { 7 });
         seats.tips.push((end, Vec3::Y));
         seats.nodes.push((Vec3::ZERO, (Vec3::Y + Vec3::X * 0.35).normalize()));
-        let r = self.form.shoot_radius;
-        self.stick(&mut t.wood, &axis, r * 1.5, r * 0.8, self.wood);
+        // The stalk falls with its leaf.
         if !self.has_leaf(rng) {
             return end;
         }
+        let r = self.form.shoot_radius;
+        self.stick(&mut t.wood, &axis, r * 1.5, r * 0.8, self.wood);
         let color = self.aged(self.tint(0.5, rng), stage, rng).lerp(self.fresh, self.flush * (1.0 - stage).powi(2));
         let drop = self.form.spray.hang * rng.range(0.7, 1.3);
         let side = Vec3::X * rng.range(-0.25, 0.25);

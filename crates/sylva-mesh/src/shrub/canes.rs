@@ -126,19 +126,20 @@ pub(super) fn canes(form: &ShrubParams, height: f32, radius: f32, reach: f32, th
     // Bends decide the shape, the recipe the width.
     let wide = ((radius - reach * 0.6).max(radius * 0.4) / far.max(0.01)).clamp(0.45, 2.2);
     for cane in &mut out {
-        let mut ground = false;
+        let (mut risen, mut ground) = (cane.rod, None);
         for (i, (p, r)) in cane.path.iter_mut().enumerate() {
             p.x *= wide;
             p.z *= wide;
-            // What comes down to the ground lies on it.
-            if (i > 1 || cane.rod) && (p.y < *r || ground) {
+            // What comes down to the ground lies on it. A thick cane is still lower than its own width just above its foot.
+            risen |= p.y > *r;
+            if ground.is_some() || (risen && p.y < *r) {
                 p.y = *r;
-                ground = true;
+                ground = ground.or(Some(i));
             }
         }
         // One that comes down past the upright would turn back under itself: it ends where it stops getting on.
         let path = &mut cane.path;
-        let lying = path.iter().skip(2).position(|(p, r)| p.y <= *r).map_or(path.len(), |i| i + 2);
+        let lying = ground.map_or(path.len(), |i| i.max(2));
         let long: f32 = path.windows(2).map(|w| w[0].0.distance(w[1].0)).sum::<f32>() / path.len() as f32;
         let stop = (lying + 1..path.len()).find(|&i| {
             let (step, before) = (path[i].0 - path[i - 1].0, path[i - 1].0 - path[i - 2].0);

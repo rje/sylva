@@ -10,7 +10,7 @@ accent_roughness = 0.45          # flowers and fruit
 
 [growth]
 height = 2.1                      # target height (m)
-crown_radius = 1.12                # half the width (m)
+crown_radius = 1.0                # half the width (m)
 crown_base = 0.05                 # share of the height where foliage begins
 trunk_radius = 0.011               # radius of a stem at the ground (m)
 exposed_roots = 0
@@ -61,15 +61,15 @@ leaves = "spray"
 leafy = [0.75, 1.0, 0.6, 0.0]
 
 [shrub.canes]
-lean = [4.0, 34.0]
-bend = [50.0, 145.0]
-late = 1.5
-shortest = 0.55
+lean = [4.0, 25.0]
+bend = [78.0, 132.0]
+late = 2.2
+shortest = 0.40
 bare = 0.14
 taper = 0.25
 wander = 0.45
 rods = 4
-rod_angle = 45.0
+rod_angle = 36.0
 shoot_angle = 58.0
 prickles = [0.0068, 0.030]
 prickle_color = [0.32, 0.15, 0.09]
@@ -100,7 +100,7 @@ count = 3
 foot_stalk = 0.030
 width = 0.0485
 petals = 5
-petal_width = 1.02
+petal_width = 0.90
 open = 78.0
 stamens = 34
 stamen = 0.0085
@@ -127,6 +127,6 @@ stalk_color = [0.26, 0.14, 0.06]
 # Each seed draws its own plant from these ranges.
 [individuals]
 height = [1.6, 2.7]
-crown_radius = [0.85, 1.22]
+crown_radius = [0.80, 1.10]
 leaf_length = [0.027, 0.038]
 leaf_width = [0.0175, 0.0235]

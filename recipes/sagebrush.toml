@@ -10,7 +10,7 @@ accent_color = [0.45, 0.42, 0.18] # flower heads linear RGB [0..1]
 
 [growth]
 height = 1.15                     # target height without flower stalks (m)
-crown_radius = 0.50               # target horizontal crown/footprint radius (m)
+crown_radius = 0.52               # target horizontal crown/footprint radius (m)
 crown_base = 0.10                 # normalized height [0..1] where foliage begins
 trunk_radius = 0.023              # radius of a stem at the ground (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
@@ -37,10 +37,10 @@ deciduous = false                 # true drops foliage in winter variant
 leaf_length = 0.0185              # individual leaf length (m)
 leaf_width = 0.0058               # individual leaf width (m)
 twig_length = 0.13                # leafy shoot length (m)
-summer_color = [0.27, 0.33, 0.27] # silver-grey felted leaves linear RGB [0..1]
+summer_color = [0.30, 0.345, 0.30] # silver-grey felted leaves linear RGB [0..1]
 spring_color = [0.28, 0.35, 0.28] # spring albedo linear RGB [0..1]
 autumn_color = [0.27, 0.32, 0.25] # autumn linear RGB [0..1]
-sss_color = [0.46, 0.52, 0.38]    # backlit translucency linear RGB [0..1]
+sss_color = [0.42, 0.46, 0.39]    # backlit translucency linear RGB [0..1]
 roughness = 0.62                  # PBR roughness [0.2..1.0]
 twig_color = [0.30, 0.28, 0.22]   # young shoots linear RGB [0..1]
 leaves_per_prototype = 5          # leaves in a tuft
@@ -52,9 +52,9 @@ fork = 0.62
 shreds = 1.0                      # old bark comes off in long strips
 heaps = 18
 apart = 0.90                      # upright clumps with gaps between them
-uneven = 1.0
+uneven = 0.6
 tall = 1.8
-spacing = 0.057
+spacing = 0.060
 upright = 0.62
 inside = 0.10
 shoot_radius = 0.0019
@@ -81,7 +81,7 @@ seed_color = [0.26, 0.18, 0.10]
 # Each seed draws its own plant from these ranges.
 [individuals]
 height = [0.90, 1.40]
-crown_radius = [0.42, 0.56]
+crown_radius = [0.45, 0.58]
 leaf_length = [0.015, 0.023]
 leaf_width = [0.0048, 0.0070]
 flower_stalk_length = [0.18, 0.30]

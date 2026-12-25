@@ -37,16 +37,16 @@ deciduous = false
 leaf_length = 0.028
 leaf_width = 0.0027
 twig_length = 0.17                # length of a leafy shoot, or of a big leaf's stalk (m)
-summer_color = [0.055, 0.095, 0.045]
+summer_color = [0.046, 0.078, 0.044]
 spring_color = [0.075, 0.125, 0.055]
 autumn_color = [0.055, 0.09, 0.045]
-sss_color = [0.25, 0.36, 0.16]    # light through a leaf
+sss_color = [0.16, 0.22, 0.12]    # light through a leaf
 roughness = 0.42
 twig_color = [0.3, 0.32, 0.2]   # young shoots
 leaves_per_prototype = 10
 
 [shrub]
-fresh_color = [0.1275, 0.2, 0.0715]
+fresh_color = [0.10, 0.15, 0.075]
 flush = [0.6, 0.25, 0.0, 0.0]
 stems = 6.0
 base = 0.05
@@ -101,6 +101,6 @@ center_color = [0.34, 0.28, 0.50]
 # Each seed draws its own plant from these ranges.
 [individuals]
 height = [0.70, 1.25]
-crown_radius = [0.46, 0.60]
+crown_radius = [0.475, 0.61]
 leaf_length = [0.022, 0.034]
 leaf_width = [0.0022, 0.0032]

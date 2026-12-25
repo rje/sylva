@@ -35,7 +35,7 @@ roughness = 0.45
 leaf_shape = "birch_serrate"
 deciduous = true
 leaf_length = 0.32
-leaf_width = 0.165
+leaf_width = 0.175
 twig_length = 0.5                # length of a leafy shoot, or of a big leaf's stalk (m)
 summer_color = [0.022, 0.052, 0.036]
 spring_color = [0.032, 0.075, 0.048]
@@ -64,7 +64,7 @@ shortest = 0.62
 taper = 0.26
 wander = 0.12
 rings = 0.15
-skirt = 34
+skirt = 40
 
 [shrub.ribbed]
 ribs = 8
@@ -78,7 +78,7 @@ sag = [0.05, 0.25]
 veins = [8.0, 1.0, 0.6]
 
 [shrub.spray]
-hang = 0.02
+hang = 0.30
 
 [[shrub.bears]]                   # small hard green lanterns
 kind = "lantern"
@@ -142,6 +142,6 @@ stalk_color = [0.05, 0.035, 0.03]
 # Each seed draws its own plant from these ranges.
 [individuals]
 height = [1.45, 2.05]
-crown_radius = [0.97, 1.4]
+crown_radius = [1.04, 1.4]
 leaf_length = [0.24, 0.35]
-leaf_width = [0.125, 0.175]
+leaf_width = [0.135, 0.18]
