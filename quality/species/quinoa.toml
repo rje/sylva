@@ -1,0 +1,146 @@
+species = "Chenopodium quinoa"
+genus = "Chenopodium"
+name = "Quinoa"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "A field crop of the Andean highlands of Peru, Bolivia and Ecuador, now grown on dry ground in many cool countries."
+spacing_m = [0.2, 0.5]
+
+[look]
+habit = "An upright annual, 1 to 2 m or more, with one stout main stem and a big, dense, heavy, coloured seed head on top; fields glow in red, magenta, orange, yellow and cream. In close stands it is a single rod, with space it branches from below, every branch ending in a smaller head."
+branching = "One central stem, simple or with ascending side branches from the leaf axils; short flowering side shoots all the way up under the main head."
+bark = "none; the stem is ribbed, green with paler, red or purple stripes, 1 to 2 cm thick."
+leaves = "Alternate, like a goose's foot: triangular to diamond-shaped, 6 to 10 cm long and nearly as wide, with a few coarse blunt teeth, on a stalk of 3 to 7 cm. Upper leaves narrow, lance-shaped, smooth-edged. Dull mid-green with a mealy white or purple dust on young leaves; they turn yellow, orange or red as seed ripens."
+flowers_fruit = "A dense plume 20 to 45 cm long and 11 to 28 cm thick, made of upright, knobbly fingers packed with small balls of tiny petal-less flowers, then round flat seeds of 2 mm. Colour by variety: green at first, then pink, red, purple, orange, yellow or white."
+seasons = "Sown in spring. Northern gardens: leafy to June, heads green in July, coloured August and September, dry and bare of leaves in October. In the Andes sown September to November, ripe in April and May."
+recognise = ["dense, knobbly, brightly coloured plume on top of a leafy stem", "leaves shaped like a goose's foot with few blunt teeth", "mealy dust on the young leaves", "striped, ribbed stem"]
+confused_with = "Amaranth has smooth-edged, pointed leaves with strong veins and softer, tail-like plumes. Fat hen (Chenopodium album) is a thin grey-green weed with small green heads. Sorghum has grass leaves."
+
+[build]
+closest = "sorghum"
+parts = ["stem", "leaf", "flower"]
+hard = "Thousands of tiny balls in the head without becoming heavy; mealy dust."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/311458738"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/562247253/large.jpg"
+license = "CC BY 4.0"
+author = "Barry Walter (bazwal)"
+sha256 = "74aa2a96c1a3f3a80987cdc9b2218b7bfc4c33b15770799af2f7707ddce8a11e"
+width = 1024
+height = 1024
+note = "Plant with a ripe orange seed head."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/258361244"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463521370/large.jpeg"
+license = "CC BY 4.0"
+author = "Humber Alberto (humber4)"
+sha256 = "f65eb51a82313325cf84b5a3f9e8c73dd5b28caab7ac259bea3caa1cd7ad023a"
+width = 1024
+height = 768
+note = "Young plants in a field."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/165488645"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/286469441/large.jpeg"
+license = "CC BY 4.0"
+author = "Steven Bodzin (steven-cyclist)"
+sha256 = "55dc3e45e63b031c1817e4a4917765bc69241fa7e38a268c786fc9458272d058"
+width = 1024
+height = 682
+note = "Green and red seed heads side by side."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/258361244"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463521401/large.jpeg"
+license = "CC BY 4.0"
+author = "Humber Alberto (humber4)"
+sha256 = "166090712c692efcff65f2a02170092e994d2869aea37cf76e4c3facaa3140c2"
+width = 1024
+height = 768
+note = "Broad toothed leaves with a young seed head in the middle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/311458738"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/562247258/large.jpg"
+license = "CC BY 4.0"
+author = "Barry Walter (bazwal)"
+sha256 = "2efd64a032a8931f0f9cfcaa3c966d3d06f7c2cf23d606b890c2be56b69cb3d4"
+width = 1024
+height = 1024
+note = "Balls of orange grain close up."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/87300594"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/143908949/large.jpeg"
+license = "CC0 1.0"
+author = "Philipp (phiro)"
+sha256 = "2fd4ad611fc13bc635715453e09182ebddeb4589e6f9735cdb26d5cf7ea96744"
+width = 1024
+height = 680
+note = "Ripe drooping head with yellowing leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 2.9
+source = "https://dialnet.unirioja.es/descarga/articulo/9179393.pdf"
+quote = "Mín. 1,70 1,10 3,43 5,78 6,46 22,00 11,00 [first column, plant height in m, largest 2,90; the lower end is \"usually about 1–2 m (3–7 ft) high\", Wikipedia]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.011
+max = 0.017
+source = "https://dialnet.unirioja.es/descarga/articulo/9179393.pdf"
+quote = "Mín. 1,70 1,10 3,43 5,78 6,46 22,00 11,00 [second column, stem diameter in cm; largest 1,70]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.034
+max = 0.074
+source = "https://dialnet.unirioja.es/descarga/articulo/9179393.pdf"
+quote = "Mín. 1,70 1,10 3,43 5,78 6,46 22,00 11,00 [third column, leaf stalk in cm; largest 7,44]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.058
+max = 0.0925
+source = "https://dialnet.unirioja.es/descarga/articulo/9179393.pdf"
+quote = "Mín. 1,70 1,10 3,43 5,78 6,46 22,00 11,00 [fourth column, greatest leaf width in cm; largest 9,25]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.065
+max = 0.0955
+source = "https://dialnet.unirioja.es/descarga/articulo/9179393.pdf"
+quote = "Mín. 1,70 1,10 3,43 5,78 6,46 22,00 11,00 [fifth column, greatest leaf length in cm; largest 9,55]"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.22
+max = 0.43
+source = "https://dialnet.unirioja.es/descarga/articulo/9179393.pdf"
+quote = "Mín. 1,70 1,10 3,43 5,78 6,46 22,00 11,00 [sixth column, length of the head in cm; largest 43,00]"
+
+[[trait]]
+name = "panicle_width"
+unit = "m"
+min = 0.11
+max = 0.28
+source = "https://dialnet.unirioja.es/descarga/articulo/9179393.pdf"
+quote = "Mín. 1,70 1,10 3,43 5,78 6,46 22,00 11,00 [seventh column, width of the head in cm; largest 28,00]"

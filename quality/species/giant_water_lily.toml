@@ -1,0 +1,157 @@
+species = "Victoria amazonica"
+genus = "Victoria"
+name = "Giant water lily"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Still backwaters, oxbow lakes and flooded grassland along the Amazon and its tributaries, in water up to 5 m deep; in heated pools of botanical gardens."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "Huge round leaves with upturned rims, like green trays, lying side by side on the water in a rosette up to 6 m or more across. The youngest are in the middle, still rolled into spiny balls or shallow bowls; the oldest and largest are farthest out. One or two flowers float or stand just above the water between them."
+branching = "All leaves and flowers rise from one thick rootstock in the mud on rope-like, spiny stalks several metres long."
+bark = "none"
+leaves = "Round, 1 to 3 m across, joined to the stalk at the middle, with a notch at two opposite places of the rim. The edge stands straight up as a rim of 10 to 20 cm, green inside, dark red and spiny outside. Upper side smooth, bright to yellowish green, with a fine quilted pattern. Lower side purple-red with a net of high, air-filled ribs and long spines."
+flowers_fruit = "One flower at a time, 25 to 40 cm wide, with 50 to 100 petals. It opens white in the evening, closes by day, and opens deep pink on the second evening, then sinks. Four large, spiny, dark red-green sepals. Fruit a big spiny berry under water."
+seasons = "Leaves all the year in the tropics; rosettes die when the water falls. In greenhouses of the north grown each year from seed, in flower from July to October."
+recognise = ["round floating leaves over a metre wide with an upturned rim", "red, spiny, ribbed outside of the rim", "many-petalled flower that is white on the first night and pink on the second", "leaves lying in a rosette with small ones in the middle"]
+confused_with = "The white water lily has flat leaves of 10 to 25 cm with a slit to the stalk. The Santa Cruz water lily (Victoria cruziana) has a higher rim, green outside. Sacred lotus holds its leaves above the water."
+
+[build]
+closest = "white_water_lily"
+parts = ["leaf", "flower", "spine", "stem"]
+hard = "The rim with its two notches: a turned part can have only one slit. Quilted upper side. No water surface is drawn."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/42986245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/68253999/large.jpg"
+license = "CC0 1.0"
+author = "David Bird (davidfbird)"
+sha256 = "b9e267a807319d20ab09838cef9b8f2be6d851aca08f9a3cb9446414b977ede0"
+width = 1024
+height = 740
+note = "One round floating leaf with its upturned, reddish, spiny rim."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/106402740"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/178734768/large.jpg"
+license = "CC BY 4.0"
+author = "Márcia Martins (marcia_martins)"
+sha256 = "8105864ba903688168a0456ba5a354d2388503738a45cd0c3d6088e80f2e743b"
+width = 1024
+height = 766
+note = "Several leaves on open water, the largest with its slit and ribs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/64037068"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/102881602/large.jpg"
+license = "CC BY 4.0"
+author = "Seig (seigmond)"
+sha256 = "8cf40956e93f3494f6e4a72630a0f186b32419191974e17a2f6bf8d511c37633"
+width = 1024
+height = 676
+note = "Leaves covering a forest channel."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/208420018"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/368761300/large.jpeg"
+license = "CC BY 4.0"
+author = "Rosario Douglas (argonauta)"
+sha256 = "edf764c40379f845a209994eab3e94a10f926f469072d2c404267251f25c5c8e"
+width = 1024
+height = 768
+note = "Round leaf from above with the notch in its rim, and a pink flower."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/413557795"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/761164620/large.jpg"
+license = "CC BY 4.0"
+author = "Loren Cassin Sackett (sacketlc)"
+sha256 = "b1a51174a0e7cdd5fb5502f30973378e5610fe312ae530aded21891376f724e0"
+width = 1024
+height = 683
+note = "Spiny rolled young leaf, a bud opening white, and the red outside of a rim."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/421400535"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/776991773/large.jpg"
+license = "CC BY 4.0"
+author = "Frank Dietze (frankdietze)"
+sha256 = "2ed3f3ef4f48085bb5c93a6669cb0a859fc388de56ee83c927cc74e1d5568880"
+width = 1024
+height = 683
+note = "White flower of the first evening."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/9174107"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12412457/large.jpeg"
+license = "CC BY 4.0"
+author = "Paul Prior (paul_prior)"
+sha256 = "831f99e493655c0e260b96067a81c3bbcf1a285e445e9c1af8c6e83a7f48325b"
+width = 1024
+height = 768
+note = "Older flower with white outer petals and pink inner ones."
+
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 1.0
+max = 2.6
+source = "https://en.wikipedia.org/wiki/Victoria_amazonica"
+quote = "found a leaf 2.6 m (8 ft 6 in) diameter weighed only 6.1 kg (13 lb) [the largest of all reach 3 m on the same page; the lower end is a judgement for a grown plant: NC State gives leaves of 4 to 8 feet, https://plants.ces.ncsu.edu/plants/victoria-amazonica]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 3.0
+max = 8.0
+source = "https://en.wikipedia.org/wiki/Victoria_amazonica"
+quote = "up to 3 m (10 ft) in diameter, that float on the water's surface on a submerged stalk [no published width of a whole plant was found: three to four leaves side by side, a judgement]"
+
+[[trait]]
+name = "rim_height"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Victoria_(plant)"
+quote = "The margin of the lamina is raised to form a rim 10–20 cm (4–8 in) high."
+
+[[trait]]
+name = "water_depth"
+unit = "m"
+min = 0.5
+max = 5.25
+source = "https://en.wikipedia.org/wiki/Victoria_amazonica"
+quote = "growing in water up to 5.25 m deep [lower end is a judgement: \"One to three feet of quiet, still waters\", NC State]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.23
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Victoria_amazonica"
+quote = "These flowers can grow up to 40 cm (16 in) in diameter [lower end: \"9 to 12 inch flowers\", NC State, converted]"
+
+[[trait]]
+name = "petals"
+unit = "count"
+min = 50
+max = 100
+source = "https://en.wikipedia.org/wiki/Victoria_(plant)"
+quote = "The 50-100 petals"
+
+[[trait]]
+name = "sepal_length"
+unit = "m"
+min = 0.1
+max = 0.13
+source = "https://en.wikipedia.org/wiki/Victoria_(plant)"
+quote = "petaloid, 12 cm long, and 7–8 cm wide sepals [one number on the page; the range round it is a judgement]"

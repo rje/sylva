@@ -1,0 +1,171 @@
+species = "Ilex paraguariensis"
+genus = "Ilex"
+name = "Yerba mate"
+biome = "tropical"
+layer = "shrub"
+tree = true
+habitat = "Understorey of the Paraná pine and Atlantic forests of southern Brazil, Paraguay and northeastern Argentina, near streams; grown there in plantations."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "Left alone, a small evergreen tree with a short, pale, straight trunk and a dense, oval to rounded, dark crown. Most people see it as a pruned bush of 3 to 6 m with many upright stems from a low stump."
+branching = "Limbs leave the trunk low and rise steeply; twigs are grey, stiff, leafy to the ends. Cut plants send up a sheaf of straight shoots."
+bark = "Pale grey to whitish, smooth, with lenticels and patches of lichen."
+leaves = "Alternate, broadest beyond the middle and narrowed to the foot, 5 to 12 cm long and 3 to 6 cm wide, blunt at the tip, with shallow round teeth along the edge. Thick, leathery, glossy, dark green with a paler midrib above, light dull green below. Stalk about 1 cm."
+flowers_fruit = "Small white flowers with four petals in dense bunches in the leaf axils. Round berries of 4 to 8 mm, green, then red to blackish, on short stalks close to the twig, on female trees only."
+seasons = "Evergreen. In its home flowers October to December and red berries January to April; new shoots are light green in spring."
+recognise = ["leathery leaves broadest beyond the middle with shallow teeth", "small red berries packed along the twigs in the leaf axils", "pale smooth grey bark", "dense dark evergreen crown of a small tree or cut bush"]
+confused_with = "European holly has spiny leaves. Tea (Camellia sinensis) has narrower, pointed leaves and white flowers with many yellow stamens. Coffee has opposite leaves."
+
+[build]
+closest = "european_holly"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Nothing special; berries must sit close to the twigs between the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/199623054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/352066764/large.jpeg"
+license = "CC BY 4.0"
+author = "Roderick Cameron (cameronr)"
+sha256 = "f0cfef4bb4b99011176218181c44e21b5b24173d3da899f4859f6209c0ab8ee4"
+width = 768
+height = 1024
+note = "Grown tree with a dense, dark, rounded crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/102164880"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170728895/large.jpg"
+license = "CC0 1.0"
+author = "Hugo Hulsberg (hhulsberg)"
+sha256 = "5f556083039143c4c59d3738c78a654a47b1fa449cf9779815b2e7d14f087e68"
+width = 1024
+height = 683
+note = "Dense leafy crown in the sun, palms behind."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/61151839"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/97827338/large.jpeg"
+license = "CC BY 4.0"
+author = "William G. Borges (williamborges)"
+sha256 = "27df79e946d0dddd6662e634007bc43430dc625111fd2d2884f3d02456b35122"
+width = 768
+height = 1024
+note = "Young tree with a leafy narrow crown."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/199553625"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/351936127/large.jpeg"
+license = "CC BY 4.0"
+author = "Roderick Cameron (cameronr)"
+sha256 = "c5178c72755e05c29020b54505f08dc9bc2d1fd696f19cc53750b3771cce3309"
+width = 768
+height = 1024
+note = "Rosette of leaves broadest beyond the middle, with shallow teeth."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/150263024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/259062196/large.jpeg"
+license = "CC BY 4.0"
+author = "Rony Ristow (ronyristow)"
+sha256 = "50a0b080c11b99885de4017ae5eed6ea3751dc5fea7178c8d5d81dc267ec0309"
+width = 768
+height = 1024
+note = "Dark green leathery leaves in a hand."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/102079255"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170573080/large.jpeg"
+license = "CC BY 4.0"
+author = "Benjamin Bender (jbb-bender)"
+sha256 = "4bfa6931d4a5d7b5800cf7e13cd87fda34322949fb60293ef562e2330b455a66"
+width = 1024
+height = 1024
+note = "Pale grey trunk with whitish patches, seen from below."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/390179765"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/714799105/large.jpg"
+license = "CC BY 4.0"
+author = "Martin Coronel Varela (m_coronel94)"
+sha256 = "30e856cc2f0b6fbb58201db8f01f5ebe898713a25818e1b23855208ac28fce7c"
+width = 768
+height = 1024
+note = "Whitish smooth trunk behind a leafy twig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/250887208"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/448798693/large.jpeg"
+license = "CC BY 4.0"
+author = "Fabrício Mil Homens Riella (bariza)"
+sha256 = "2f63db3db9b94a2af37258c779c9478dccbf75eb80668f9108f30888f7f18385"
+width = 1024
+height = 768
+note = "Small white four-petalled flowers and buds in the leaf axils."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/264108608"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/474558740/large.jpeg"
+license = "CC BY 4.0"
+author = "William G. Borges (williamborges)"
+sha256 = "fd83969bae84579443fedaee0807fe0594880537335cf4527a336c6774af1ab1"
+width = 1024
+height = 683
+note = "Dark red berries packed along a twig."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Yerba_mate"
+quote = "growing up to 15 meters (50 ft) tall [lower end: \"in cultivation pruned to a 3-6 m tall multi-stemmed and highly branched bush\", PROSEA]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.15
+max = 0.4
+source = "https://tropical.theferns.info/viewtropical.php?id=Ilex+paraguariensis"
+quote = "more likely to be 4 - 8 metres tall with a short bole 30 - 40cm in diameter [the lower end is a judgement for a small tree]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Ilex_paraguariensis_(PROSEA)"
+quote = "blade obovate, 10-12 cm × 5-6 cm [lower end is a judgement: Wikipedia gives leaves up to 110 mm, beginning at 7 mm]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://uses.plantnet-project.org/en/Ilex_paraguariensis_(PROSEA)"
+quote = "blade obovate, 10-12 cm × 5-6 cm [lower end: \"30–55 millimeters\", Wikipedia]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.007
+max = 0.015
+source = "https://uses.plantnet-project.org/en/Ilex_paraguariensis_(PROSEA)"
+quote = "petiole 1 cm long [one number on the page; the range round it is a judgement]"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.004
+max = 0.008
+source = "https://uses.plantnet-project.org/en/Ilex_paraguariensis_(PROSEA)"
+quote = "globular drupe, 0.5-0.8 cm in diameter [lower end: \"4–6 millimeters\", Wikipedia]"
