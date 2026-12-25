@@ -6,7 +6,7 @@ family = "herbaceous"             # botanical family taxonomy id
 solver = "herbaceous"             # procedural morphological solver
 variant = "sunflower"             # solver species sub-variant
 default_seed = 7011               # deterministic default RNG seed
-accent_color = [0.92, 0.48, 0.012] # golden blossom accent linear RGB [0..1]
+accent_color = [0.90, 0.38, 0.006] # golden blossom accent linear RGB [0..1]
 
 [growth]
 height = 1.70                     # target height (m)
@@ -33,10 +33,10 @@ roughness = 0.65                  # PBR roughness [0.2..1.0]
 [foliage]
 leaf_shape = "birch_serrate"      # 3D opaque leaf/needle geometry shape
 deciduous = true                  # true drops foliage in winter variant
-leaf_length = 0.28                # individual leaf/blade length (m)
+leaf_length = 0.30                # individual leaf/blade length (m)
 leaf_width = 0.20                 # individual leaf/blade width (m)
 twig_length = 0.5                 # prototype twig length (m)
-summer_color = [0.075, 0.15, 0.035] # summer albedo linear RGB [0..1]
+summer_color = [0.056, 0.118, 0.028] # summer albedo linear RGB [0..1]
 spring_color = [0.10, 0.20, 0.04] # spring flush linear RGB [0..1]
 autumn_color = [0.24, 0.17, 0.06] # autumn albedo linear RGB [0..1]
 sss_color = [0.42, 0.62, 0.12]    # backlit translucency linear RGB [0..1]
@@ -57,7 +57,7 @@ heart = 1.0
 teeth = 18
 
 [herb.head]
-diameter = 0.25                   # ray tip to ray tip (m)
+diameter = 0.23                   # ray tip to ray tip (m)
 ray_length = 0.05
 rays = 30.0
 florets = 800
@@ -72,11 +72,11 @@ tilt = [0.5, 1.35, 2.1]           # in bud, in bloom, ripe (radians from the ste
 [individuals]
 height = [1.3, 2.1]
 trunk_radius = [0.0125, 0.0195]
-leaf_length = [0.23, 0.33]
+leaf_length = [0.25, 0.33]
 leaf_width = [0.16, 0.20]
-leaf_count = [17.0, 25.0]
+leaf_count = [19.0, 25.0]
 petiole_length = [0.09, 0.125]
-head_diameter = [0.21, 0.29]
+head_diameter = [0.19, 0.27]
 ray_length = [0.045, 0.05]
 ray_count = [26.0, 30.0]
 bract_length = [0.021, 0.025]

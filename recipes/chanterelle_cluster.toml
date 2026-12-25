@@ -8,12 +8,12 @@ family = "fungi"                  # botanical family taxonomy id
 solver = "fungi"                  # procedural morphological solver
 variant = "funnel"                # the form: cap and stem in one, ridges in place of gills
 default_seed = 9144               # deterministic default RNG seed
-accent_color = [0.76, 0.37, 0.030] # egg-yolk yellow cap linear RGB [0..1]
+accent_color = [0.68, 0.225, 0.008] # egg-yolk yellow cap linear RGB [0..1]
 accent_roughness = 0.62           # smooth, matt
 
 [growth]
-height = 0.06                     # grown mushroom above the ground (m)
-crown_radius = 0.11               # radius of the group (m)
+height = 0.056                    # grown mushroom above the ground (m)
+crown_radius = 0.085              # radius of the group (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.012              # radius of the axis that rigs use (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
@@ -27,8 +27,8 @@ wave = 1.0                        # waves and lobes of the rim
 ridge_spacing = 0.0013            # distance between ridges (m)
 ridge_height = 0.0010             # height of the ridges (m)
 ridge_run = 0.45                  # share of the stem they run down
-ridge_color = [0.86, 0.52, 0.14]  # paler than the cap
-foot_color = [0.72, 0.58, 0.28]   # whitish foot
+ridge_color = [0.78, 0.38, 0.055]  # paler than the cap
+foot_color = [0.70, 0.50, 0.20]   # whitish foot
 
 [wind]
 sway = 0.0                        # how far the plant swings (m)
@@ -40,14 +40,14 @@ impostor = "never"                # auto | always | never
 
 [bark]
 style = "smooth_grey"             # procedural bark micro-texture style
-base_color = [0.76, 0.46, 0.085]  # stem linear RGB [0..1]
+base_color = [0.70, 0.29, 0.022]  # stem linear RGB [0..1]
 crevice_color = [0.46, 0.24, 0.03] # fissure/crevice linear RGB [0..1]
-upper_color = [0.86, 0.52, 0.08]  # upper albedo linear RGB [0..1]
+upper_color = [0.74, 0.31, 0.024]  # upper albedo linear RGB [0..1]
 roughness = 0.62                  # PBR roughness [0.2..1.0]
 
 # Each seed draws its own group from these ranges; the mushrooms in it are of all ages and sizes.
 [individuals]
-height = [0.048, 0.072]
-crown_radius = [0.08, 0.14]
+height = [0.044, 0.062]
+crown_radius = [0.065, 0.105]
 cap_diameter = [0.045, 0.078]
 stem_diameter = [0.010, 0.015]

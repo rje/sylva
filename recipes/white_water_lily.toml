@@ -36,9 +36,9 @@ deciduous = false
 leaf_length = 0.205
 leaf_width = 0.205
 twig_length = 0.41
-summer_color = [0.062, 0.135, 0.032]
-spring_color = [0.085, 0.15, 0.035]
-autumn_color = [0.16, 0.15, 0.03]
+summer_color = [0.034, 0.088, 0.018]
+spring_color = [0.045, 0.095, 0.021]
+autumn_color = [0.085, 0.098, 0.018]
 sss_color = [0.2, 0.35, 0.07]
 roughness = 0.3
 
@@ -57,7 +57,7 @@ seedling = 0.2
 name = "plant"
 grows = [
   { part = "rhizome", arrange = "ground", count = [[2, 3]], reach = [0.0, 0.03], lean = [88, 92], jitter = 0.8 },
-  { part = "leaf_stalk", arrange = "ground", count = [[15, 21]], reach = [0.02, 0.07], lean = [3, 50], jitter = 0.45 },
+  { part = "leaf_stalk", arrange = "ground", count = [[19, 25]], reach = [0.0, 0.05], lean = [3, 50], jitter = 0.45, seasons = ["spring", "summer", "autumn"] },
   { part = "flower_stalk", arrange = "ground", count = [[2, 4]], reach = [0.03, 0.05], lean = [10, 30], jitter = 1.0, seasons = ["summer"] },
   { part = "bud_stalk", arrange = "ground", count = [[1, 2]], reach = [0.03, 0.05], lean = [8, 26], jitter = 1.0, seasons = ["summer", "spring"] },
 ]
@@ -104,10 +104,10 @@ notch = [15, 0.93]
 wave = [3, 0.008]
 sides = 72
 rings = 24
-color = [0.062, 0.135, 0.032]
-old_color = [0.105, 0.135, 0.030]
+color = [0.029, 0.080, 0.021]
+old_color = [0.046, 0.092, 0.021]
 under_color = [0.17, 0.075, 0.055]
-edge_color = [0.10, 0.12, 0.035]
+edge_color = [0.075, 0.090, 0.025]
 edge = 0.05
 mottle = 0.45
 
@@ -115,7 +115,7 @@ mottle = 0.45
 name = "flower_stalk"
 shape = "stem"
 variants = 0
-level = [0.955, 0.95]
+level = [0.995, 0.985]
 length = 0.7
 width = 0.008
 seek = 0.35
@@ -153,8 +153,8 @@ color = [0.70, 0.50, 0.06]
 uneven = 0.5
 grows = [
   { part = "sepal", arrange = "whorl", count = [[4, 4]], from = 0.3, to = 0.3, lean = [84, 84], sink = 0.3, bake = true },
-  { part = "petal", arrange = "whorl", count = [[6, 6]], rows = 4, from = 0.4, to = 0.85, lean = [24, 74], size = [0.68, 1.0], sink = 0.25, jitter = 0.35, bake = true },
-  { part = "stamen", arrange = "whorl", count = [[17, 17]], rows = 3, from = 0.85, to = 0.98, lean = [10, 42], sink = 0.35, jitter = 0.5, bake = true },
+  { part = "petal", arrange = "whorl", count = [[6, 6]], rows = 4, from = 0.4, to = 0.85, lean = [36, 78], size = [0.62, 1.0], sink = 0.25, jitter = 0.35, bake = true },
+  { part = "stamen", arrange = "whorl", count = [[17, 17]], rows = 3, from = 0.85, to = 0.98, lean = [8, 50], sink = 0.35, jitter = 0.5, bake = true },
 ]
 
 [[assembly.part]]
@@ -192,8 +192,8 @@ under_color = [0.13, 0.20, 0.06]
 name = "stamen"
 shape = "blade"
 material = "flesh"
-length = 0.017
-width = 0.0026
+length = 0.021
+width = 0.0030
 outline = [[0.0, 1.0], [0.7, 0.8], [1.0, 0.3]]
 thickness = [[0.0, 0.3]]
 curl = [35, 35]

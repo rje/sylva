@@ -11,16 +11,16 @@ accent_color = [0.16, 0.045, 0.018] # red-brown spore capsules and stalks
 accent_roughness = 0.55
 
 [growth]
-height = 0.05                     # top of the cushion (m)
-crown_radius = 0.085              # half the cushion's width (m)
+height = 0.050                    # top of the cushion (m)
+crown_radius = 0.080              # half the cushion's width (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.03               # radius of the axis that rigs use (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
 [cushion]
 domes = 4                         # most domes merged into one cushion
-spacing = 0.0044                  # distance between shoots (m)
-leaves = 26                       # leaves on the visible part of a shoot
+spacing = 0.0040                  # distance between shoots (m)
+leaves = 21                       # leaves on the visible part of a shoot
 splay = 0.95                      # lean of the outer leaves (radians)
 curl = 0.7                        # outward bend of a leaf (radians)
 channel = 1.4                     # rolled margins: the leaf is nearly a tube
@@ -38,9 +38,9 @@ impostor = "never"                # auto | always | never
 
 [bark]
 style = "fibrous_fern"            # the peaty cushion under the shoots
-base_color = [0.060, 0.062, 0.022] # lower albedo linear RGB [0..1]
+base_color = [0.030, 0.036, 0.012] # lower albedo linear RGB [0..1]
 crevice_color = [0.035, 0.032, 0.014] # fissure/crevice linear RGB [0..1]
-upper_color = [0.075, 0.080, 0.028] # upper albedo linear RGB [0..1]
+upper_color = [0.036, 0.044, 0.015] # upper albedo linear RGB [0..1]
 roughness = 0.94                  # PBR roughness [0.2..1.0]
 
 [foliage]
@@ -57,8 +57,8 @@ roughness = 0.80                  # PBR roughness [0.2..1.0]
 
 # Each seed draws its own cushion from these ranges.
 [individuals]
-height = [0.033, 0.062]
-crown_radius = [0.050, 0.125]
+height = [0.034, 0.060]
+crown_radius = [0.050, 0.115]
 leaf_length = [0.005, 0.008]
 leaf_width = [0.0010, 0.0014]
-capsules = [0.0, 24.0]
+capsules = [0.0, 0.0]

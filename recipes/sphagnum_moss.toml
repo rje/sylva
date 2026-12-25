@@ -6,7 +6,7 @@ display_name = "Blunt-leaved Bog Moss (Sphagnum palustre)"
 family = "fungi"
 solver = "fungi"
 default_seed = 8506
-accent_roughness = 0.6
+accent_roughness = 0.82
 
 [growth]
 height = 0.085
@@ -40,7 +40,7 @@ summer_color = [0.3, 0.36, 0.11]
 spring_color = [0.26, 0.38, 0.09]
 autumn_color = [0.36, 0.31, 0.13]
 sss_color = [0.5, 0.6, 0.2]
-roughness = 0.42
+roughness = 0.6
 
 # Each seed draws its own plant from these ranges.
 [individuals]
@@ -59,12 +59,12 @@ length = 0.070
 width = 0.26
 profile = [[0.0, -0.1], [0.97, -0.1], [1.0, 0.05], [0.93, 0.38], [0.74, 0.70], [0.42, 0.92], [0.0, 1.0]]
 lobes = { count = [3, 4], depth = 0.16, gap = 0.95 }
-lumps = [0.06, 6]
+lumps = [0.045, 6]
 sides = 48
 rings = 24
-color = [0.085, 0.10, 0.032]
+color = [0.030, 0.036, 0.012]
 grows = [
-  { part = "head", arrange = "surface", spacing = 0.0098, from = 0.47, to = 0.995, upright = 0.35, size = [0.8, 1.2], sink = 0.002, jitter = 0.9 },
+  { part = "head", arrange = "surface", spacing = 0.0098, from = 0.44, to = 0.995, upright = 0.35, size = [0.8, 1.2], sink = 0.002, jitter = 0.9 },
 ]
 
 # The top of a shoot: a dense star of young branches.
@@ -77,23 +77,23 @@ length = 0.008
 width = 0.0012
 color = [0.20, 0.12, 0.06]
 grows = [
-  { part = "young", count = [[30, 34]], from = 0.40, to = 1.0, lean = [4, 84], size = [0.5, 1.0], sink = 0.5, jitter = 0.6, bake = true },
+  { part = "young", count = [[30, 34]], from = 0.62, to = 1.0, lean = [6, 88], size = [0.5, 1.1], sink = 0.5, jitter = 0.6, bake = true },
   { part = "branch", arrange = "whorl", count = [[5, 6]], rows = 2, from = 0.05, to = 0.5, lean = [70, 100], size = [0.85, 1.1], jitter = 1.0, sink = 0.5, bake = true },
 ]
 
 [[assembly.part]]
 name = "young"
 shape = "stem"
-length = 0.0072
-width = 0.0030
+length = 0.0080
+width = 0.0025
 uneven = 0.6
-outline = [[0.0, 0.55], [0.35, 1.0], [0.75, 0.8], [1.0, 0.25]]
+outline = [[0.0, 0.55], [0.3, 1.0], [0.7, 0.68], [1.0, 0.12]]
 joints = { every = [0.0019, 0.0024], depth = 0.16, wide = 0.7 }
-curl = [35, -25]
+curl = [25, -35]
 sides = 5
-rings = 8
-color = [0.40, 0.34, 0.135]
-old_color = [0.30, 0.36, 0.10]
+rings = 7
+color = [0.25, 0.24, 0.052]
+old_color = [0.135, 0.215, 0.030]
 mottle = 0.4
 
 [[assembly.part]]
@@ -107,6 +107,6 @@ joints = { every = [0.0026, 0.0034], depth = 0.16, wide = 0.7 }
 curl = [-45, -70]
 sides = 5
 rings = 10
-color = [0.28, 0.36, 0.11]
-old_color = [0.33, 0.38, 0.16]
+color = [0.145, 0.215, 0.030]
+old_color = [0.20, 0.25, 0.070]
 mottle = 0.4
