@@ -1,0 +1,146 @@
+species = "Cicer arietinum"
+genus = "Cicer"
+name = "Chickpea"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Dry-season field crop from India and Iran to the Mediterranean, Ethiopia, Mexico and Australia; first grown in south-eastern Turkey. Not found wild."
+spacing_m = [0.1, 0.5]
+
+[look]
+habit = "A low, bushy annual, knee-high or less, branched from the foot into several stiff, spreading or upright stems, grey-green and dense, about as wide as tall. In fields the plants close into a low feathery carpet."
+branching = "Main branches leave the stem near the ground, slightly zigzag, ribbed, covered in sticky glandular hairs; side branches higher up."
+bark = "none"
+leaves = "Pinnate, with 11 to 15 small oval leaflets along a stalk of 2.5 to 8 cm, mostly not quite opposite and with one at the end; each leaflet 6 to 20 mm long, sharply toothed in its upper two thirds, grey-green with fine glandular hairs. Small toothed stipules at the foot."
+flowers_fruit = "Single pea flowers of about 1 cm on thin stalks from the leaf axils, white, pink, purplish or blue. Then short, fat, inflated, downy pods 1.4 to 3 cm long with a pointed beak, hanging from a bent stalk, with one or two wrinkled seeds."
+seasons = "Sown in autumn or spring. Flowers 6 to 10 weeks later, with green pods below while flowers still open above. When ripe, leaves drop and the plant turns straw-yellow; then it is cut."
+recognise = ["feathery grey-green leaves of 11 to 15 small toothed leaflets, without tendrils", "short, fat, blown-up downy pods with a beak, hanging singly", "single small pea flowers on thin stalks", "low bush branched from the foot"]
+confused_with = "Garden pea has two or three pairs of large smooth leaflets with tendrils; lentil has many narrow untoothed leaflets and tiny flat pods; peanut has four large leaflets and yellow flowers."
+
+[build]
+closest = "peanut_plant"
+parts = ["stem", "leaflet", "flower", "fruit"]
+hard = "Hundreds of small toothed leaflets; hairs and the sticky shine cannot be shown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/28251860"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/44027299/large.jpg"
+license = "CC BY 4.0"
+author = "Вячеслав Юсупов (tomegatherion)"
+sha256 = "20b4641ce444ec873e3e7d341ed3ae6be3a9552ca49889b3e551d805c076363b"
+width = 1024
+height = 682
+note = "Whole bushy plant on red soil, grey-green and dense, yellowing below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/52851661"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/84036603/large.jpg"
+license = "CC BY 4.0"
+author = "Nico Hernandez (nickmaz)"
+sha256 = "e866853ed9a78df9b5584f48533157972abc31d73f4a6743c3380de379ea55da"
+width = 768
+height = 1024
+note = "Row in a field: upright feathery stems from above."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/186985249"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/326896992/large.jpeg"
+license = "CC BY 4.0"
+author = "Mirko Duimich (mirkoduimich)"
+sha256 = "d91c2253e36fe8eb67c9d7313d7d9347ad36ad0e965b4cc3950e09a4edc6763a"
+width = 771
+height = 1024
+note = "One leaf on fingers: small toothed leaflets along a thin stalk, hairy stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/319184619"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/576947943/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "c06b784e91cd093884435f44120f5713e56704be0bca830b3af7af5dd4ae85df"
+width = 1024
+height = 768
+note = "White flower on a thin stalk under a leaf with toothed leaflets."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/53247008"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/84680476/large.jpeg"
+license = "CC BY 4.0"
+author = "Nico Hernandez (nickmaz)"
+sha256 = "34a31ca7c648798c2281f868a0c0c36ea96dc875997ffaf7a362a5b39900f69e"
+width = 1024
+height = 678
+note = "Row of green, swollen, downy pods hanging under a branch."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/28251860"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/44027278/large.jpg"
+license = "CC BY 4.0"
+author = "Вячеслав Юсупов (tomegatherion)"
+sha256 = "9e1a55b969b1df27902677108677dc6f62d176081cdfa92f95add111b394a538"
+width = 1024
+height = 683
+note = "Two fat green pods below a spray of grey-green leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://plantuse.plantnet.org/en/Cicer_arietinum_(PROSEA)"
+quote = "usually 20-60(-100) cm tall with straight or bent stems"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.08
+source = "https://plantuse.plantnet.org/en/Cicer_arietinum_(PROTA)"
+quote = "rachis 2.5–8 cm long, grooved above"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.006
+max = 0.02
+source = "https://plantuse.plantnet.org/en/Cicer_arietinum_(PROSEA)"
+quote = "leaflets ovate to elliptic, 6-20 mm x 3-14 mm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.003
+max = 0.014
+source = "https://plantuse.plantnet.org/en/Cicer_arietinum_(PROSEA)"
+quote = "leaflets ovate to elliptic, 6-20 mm x 3-14 mm"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 11
+max = 15
+source = "https://plantuse.plantnet.org/en/Cicer_arietinum_(PROSEA)"
+quote = "Leaves alternate, with 11-15 toothed leaflets"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.014
+max = 0.029
+source = "https://plantuse.plantnet.org/en/Cicer_arietinum_(PROSEA)"
+quote = "Fruit an inflated rhomboid-ellipsoid pod, 14-29 mm x 8 -20 mm"
+
+[[trait]]
+name = "standard_length"
+unit = "m"
+min = 0.008
+max = 0.01
+source = "https://plantuse.plantnet.org/en/Cicer_arietinum_(PROTA)"
+quote = "standard obovate, 8–10 mm"
