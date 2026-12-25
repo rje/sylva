@@ -9,10 +9,10 @@ spacing_m = [3.0, 6.0]
 
 [look]
 habit = "A small, short-lived tree with a short trunk that forks low into a few spreading limbs, and a broad, rounded, rather open crown, about as wide as tall, that droops at the edge under leaves and fruit."
-branching = "Limbs from half a metre to a metre, rising then spreading; long thin smooth shoots, green on the shaded side and red in the sun, carrying flowers and fruit right along last year's wood."
+branching = "Limbs from low on the trunk, rising then spreading; long thin smooth shoots, green on the shaded side and red in the sun, carrying flowers and fruit right along last year's wood."
 bark = "Young: smooth, red-brown to grey with fine level pale marks. Old: dark grey-brown, rough, cracked and scaly, often with beads of amber gum."
 leaves = "Alternate, long and narrow, 7 to 15 cm long and 2 to 4.5 cm wide, widest at or beyond the middle, long-pointed, finely toothed, folded along the middle vein and curved downward; glossy mid green, on a stalk of about 1 cm with small glands."
-flowers_fruit = "March to April, before or with the first leaves: stalkless pink flowers, 2.5 to 4 cm across, mostly single, close along the bare twigs. Fruit round, 5 to 7 cm across, with a furrow down one side and a velvety skin, yellow flushed with orange to deep red, close to the branch; ripe from June to September."
+flowers_fruit = "March to April, before or with the first leaves: stalkless pink flowers, 2.5 to 4 cm across, mostly single, close along the bare twigs. Fruit round, 5 to 7 cm across, with a furrow down one side and a velvety skin, yellow flushed with orange to deep red, close to the branch; ripe in summer."
 seasons = "Early spring: pink blossom on bare twigs. Summer: drooping glossy green leaves, ripening fruits. Autumn: leaves turn yellow to orange-brown. Winter: low open crown of reddish twigs."
 recognise = ["long narrow leaves that hang in a curve, folded along the middle", "round velvety yellow and red fruits close to the branches", "bright pink single flowers along bare twigs", "low broad crown on a short trunk"]
 confused_with = "Almond (Prunus amygdalus) flowers earlier and paler, has shorter-toothed, greyer leaves on longer stalks and dry flat green fruits. Nectarines are peaches with a smooth skin. Apricot has round leaves."

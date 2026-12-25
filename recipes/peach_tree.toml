@@ -108,8 +108,8 @@ width = 0.066
 count = [1, 1]
 stalk = 0.006
 every = 0.35
-chance = 0.3
-everywhere = 0.22
+chance = 0.22
+everywhere = 0.13
 summer = [0.52, 0.085, 0.04]
 
 [[broadleaf.fruit]]               # the paler side of the crop
@@ -119,8 +119,8 @@ width = 0.063
 count = [1, 1]
 stalk = 0.006
 every = 0.2
-chance = 0.25
-everywhere = 0.14
+chance = 0.18
+everywhere = 0.08
 summer = [0.66, 0.24, 0.07]
 
 [[broadleaf.fruit]]

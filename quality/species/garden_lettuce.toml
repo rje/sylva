@@ -12,8 +12,8 @@ habit = "A low, soft, dense rosette of broad leaves on the ground, wider than ta
 branching = "No visible stem while young: all leaves come from one short stump, the outer ones spread, the inner ones upright. The flower stem branches only at the top."
 bark = "No bark; the short stem and the leaf foot are white and hold milky juice."
 leaves = "Broad egg-shaped to nearly round, 4 to 15 cm long and 3 to 12 cm wide, thin and tender, smooth and shiny, blistered between the veins, with a wavy or frilled edge and a broad pale middle rib; light yellow-green, inner ones paler, some kinds red."
-flowers_fruit = "Only on bolted plants in summer: many small pale yellow daisy-like heads, about 1 cm wide, in a flat-topped spray on a stem with small clasping leaves; then small grey-brown fruits with a white parachute."
-seasons = "Sown from spring to late summer; ready to cut after 6 to 10 weeks; bolts to flower in hot weather. Not hardy in cold winters."
+flowers_fruit = "Only on bolted plants in summer: many small pale yellow daisy-like heads in a flat-topped spray on a stem with small clasping leaves; then small grey-brown fruits with a white parachute."
+seasons = "Sown from spring to late summer; cut while still a rosette; bolts to flower in hot weather. Not hardy in cold winters."
 recognise = ["soft light green rosette flat on the soil", "thin wavy, blistered leaves with a broad pale rib", "inner leaves folded over a paler heart"]
 confused_with = "Cabbage has thick, waxy, blue-green leaves and a hard heart. Dandelion leaves are narrow and deeply toothed. Endive is bitter with deeply frilled narrow leaves."
 
