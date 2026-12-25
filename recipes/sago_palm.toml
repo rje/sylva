@@ -1,0 +1,81 @@
+# Sago Palm (Cycas revoluta), a cycad. Sizes come from the sources in quality/species/sago_palm.toml.
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "sago_palm"
+display_name = "Sago Palm (Cycas revoluta)"
+family = "palm"                   # botanical family taxonomy id
+solver = "palm"                   # procedural morphological solver
+variant = "cycad"                 # solver species sub-variant
+default_seed = 25814               # deterministic default RNG seed
+accent_color = [0.60, 0.52, 0.32] # blossom/fruit/cap accent linear RGB [0..1]
+
+[growth]
+height = 1.9                     # target height (m)
+crown_radius = 1.05                # target horizontal crown/footprint radius (m)
+crown_base = 0.78                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.125              # trunk radius above the swollen foot (m)
+trunk_lean = [0.05, 0.0, 0.03]   # how far the crown stands from above the foot, as a share of the height
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.02                       # how far the plant swings (m)
+rate = 0.55                       # swings per second
+gust = 0.45                       # strength of gusts [0..1]
+
+[bark]
+style = "palm_ringed"             # procedural bark micro-texture style
+base_color = [0.12, 0.09, 0.065] # lower albedo linear RGB [0..1]
+crevice_color = [0.05, 0.035, 0.025] # fissure/crevice linear RGB [0..1]
+upper_color = [0.17, 0.125, 0.08] # upper albedo linear RGB [0..1]
+roughness = 0.94                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
+deciduous = false                 # true drops foliage in winter variant
+leaf_length = 0.13                # leaflet length (m)
+leaf_width = 0.0062               # leaflet width (m)
+twig_length = 1.0                 # prototype twig length (m)
+summer_color = [0.026, 0.066, 0.018] # summer albedo linear RGB [0..1]
+spring_color = [0.05, 0.11, 0.028] # spring flush linear RGB [0..1]
+autumn_color = [0.026, 0.064, 0.018] # autumn albedo linear RGB [0..1]
+sss_color = [0.14, 0.26, 0.05]    # backlit translucency linear RGB [0..1]
+roughness = 0.28                  # PBR roughness [0.2..1.0]
+
+# How this palm differs from others: crates/sylva-core/src/form_palm.rs
+[palm]
+blade = "feather"
+leaves = 62.0
+petiole_length = 0.11
+blade_length = 0.98
+leaflet_pairs = 110.0
+leaflet_fold = 0.3               # like a V
+droop = 0.0
+bristly = 0.0
+thorns = 0.0
+rise_deg = [80.0, -14.0]
+sag = 0.75
+stalk_width = [0.035, 0.012]
+stalk_color = [[0.14, 0.09, 0.04], [0.24, 0.23, 0.05]]
+crown_depth = 0.24
+dead_leaves = 0.0
+skirt_length = 0.05
+boot_share = 1.0
+boot_size = [0.055, 0.045]
+fibre = 0.0
+ring_spacing = 0.0
+taper = 1.0
+foot = 1.05
+foot_height = 0.1
+
+[palm.fruit]
+clusters = 0.0
+
+# Each seed draws its own plant from these ranges, inside those of quality/species/sago_palm.toml.
+[individuals]
+height = [1.35, 2.5]
+trunk_radius = [0.105, 0.17]
+green_fronds = [48, 80]
+petiole_length = [0.08, 0.14]
+blade_length = [0.75, 1.15]
+leaflet_pairs = [90, 130]
+leaf_length = [0.105, 0.142]
+leaf_width = [0.0052, 0.0068]
