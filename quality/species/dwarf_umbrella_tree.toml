@@ -1,0 +1,145 @@
+species = "Heptapleurum arboricola"
+genus = "Heptapleurum"
+name = "Dwarf umbrella tree"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Wet forest and stream banks of Taiwan and Hainan, on the ground or on other trees; hedge and garden shrub in warm countries, and a very common pot plant."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "A dense evergreen shrub of many upright stems, leafy to near the ground when it stands in light, with an uneven rounded top; its whole surface is made of small green umbrellas facing the light. In pots a slim bush or a few stems tied together."
+branching = "Several stems rise from the foot, thin, a little crooked, sparsely forked, green, later grey-brown; leaves are crowded in the upper part of each shoot on long stalks that spread to all sides."
+bark = "Smooth, pale grey-brown with ring-shaped leaf scars and small warts; young stems green."
+leaves = "Alternate; each leaf a wheel of 7 to 9 (10) leaflets on a round stalk of 12 to 15 cm. Leaflets oblong to egg-shaped with the broad end outward, 6 to 12 cm by 1.5 to 4.5 cm, blunt or shortly pointed, smooth-edged, thick, glossy, on short stalks of their own, drooping a little. Dark green; the garden form most sold is splashed with yellow."
+flowers_fruit = "Summer to autumn: loose spikes up to 20 cm long at the shoot ends with many small round heads of tiny greenish flowers; then dense bunches of round berries 5 mm wide, golden orange, later black. Rare indoors."
+seasons = "Evergreen; new leaves light green and hanging folded at first. Orange berries in autumn and winter."
+recognise = ["leaves like small umbrellas or wheels of 7 to 9 leaflets", "leaflets glossy, thick, blunt, with smooth edges", "each wheel on a long thin round stalk", "bunches of orange berries on old plants"]
+confused_with = "Umbrella tree (Heptapleurum actinophyllum) is several times larger, with leaflets up to 30 cm and long red flower spikes; horse chestnut has toothed leaflets without stalks and is bare in winter; money tree (Pachira) has 5 to 7 longer leaflets."
+
+[build]
+closest = "garden_croton"
+parts = ["stem", "leaf", "leaflet", "fruit"]
+hard = "Wheels of leaflets that all face outward on long stalks and overlap without filling into a solid mass."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/407139560"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/748133175/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "8283d50d6d546a57b112257b7549ee5eb483321cc5db4a56863439163327d8f4"
+width = 1024
+height = 768
+note = "Large garden shrub, partly yellow-splashed, wider than high, leafy to the ground, with bunches of orange fruit."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/265364554"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/476639884/large.jpg"
+license = "CC BY-SA 4.0"
+author = "James K. Douch (douch)"
+sha256 = "b71a2c1a7bc4598f85f88bafa8d0ea69e1250f669809d07f6b1642c44a5ee4b0"
+width = 1024
+height = 1024
+note = "Growing on a palm trunk: several stems with dark wheels of leaflets facing the light."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/23315202"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/36116578/large.jpeg"
+license = "CC0 1.0"
+author = "Rafael Torres (rafael_towers)"
+sha256 = "315c36ce2e20639cea871a656bf50343a932a1856eb0e60875d90d57feba307b"
+width = 683
+height = 1024
+note = "Wheels of 7 to 9 blunt leaflets seen from above, dark and shining, flower buds in the middle."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/403185209"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/740242051/large.jpg"
+license = "CC BY-SA 4.0"
+author = "James K. Douch (douch)"
+sha256 = "0e958f4646b2baaebf495b118e4a7f0ae6455420db330ddf0758bd1ea3fa4124"
+width = 1024
+height = 1024
+note = "A fresh light green leaf with more leaflets than usual (over ten), each on its own short stalk, like the spokes of an umbrella."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/68896207"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/111670862/large.jpeg"
+license = "CC0 1.0"
+author = "Meng-Ying Tsai (mengyingtsai)"
+sha256 = "844dd0d7810bcbbc697794310bf68c5c934910178b41dedd046e7024777adf05"
+width = 768
+height = 1024
+note = "In fruit: dense spikes of small round orange berries at the ends of the shoots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/326414414"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/591170512/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "0ae61c66a07297a016c748a3cc96f7c4d4ede8f49511e8b38c7ef622049cd3a4"
+width = 1024
+height = 768
+note = "Fruit stalk with yellow-orange round berries and green unripe ones on a stout green stem with rings."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.91
+max = 4.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2432"
+quote = "Evergreen shrub, sometimes climber, able to grow up to 4 m tall. [The lower end is from https://plants.ces.ncsu.edu/plants/schefflera-arboricola/: \"3 to 6 feet tall, smaller ornamental when grown as a houseplant\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.5
+max = 2.44
+source = "https://plants.ces.ncsu.edu/plants/schefflera-arboricola/"
+quote = "Width: 4 ft. 0 in. - 8 ft. 0 in. [Converted: in the ground. The lower end is from https://www.rhs.org.uk/plants/187874/heptapleurum-arboricola/details for pot plants: \"Max Spread 0.1-0.5 metres\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.12
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2432"
+quote = "obovate-oblong to oblong or elliptic in shape and measuring 6 - 10(-12) cm long and 1.5 - 3.5(-4.5) cm wide [This is the size of one leaflet]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.045
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2432"
+quote = "obovate-oblong to oblong or elliptic in shape and measuring 6 - 10(-12) cm long and 1.5 - 3.5(-4.5) cm wide [This is the size of one leaflet]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.12
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Heptapleurum_arboricola"
+quote = "The stipules merge with the petiole , the length of which is 12-15 cm."
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 7
+max = 10
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2432"
+quote = "palmately compound, each leaf containing 7 - 9(or 10) leaflets"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.004
+max = 0.006
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2432"
+quote = "Fruit is subglobose, about 5 mm in diameter [A fifth either way]"

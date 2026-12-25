@@ -1,0 +1,137 @@
+species = "Streptocarpus ionanthus"
+genus = "Streptocarpus"
+name = "African violet"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Mossy shaded rocks and banks in the coastal and mountain rain forests of Tanzania and Kenya, where it is rare; millions are grown on window sills."
+spacing_m = [0.15, 0.3]
+
+[look]
+habit = "A low flat rosette of round, fleshy, velvety leaves on thick stalks, laid over each other like tiles, broader than high, with a posy of violet flowers standing just above its middle."
+branching = "No visible stem; leaves spiral from one crown, the oldest outermost and lying nearly flat. Several thin reddish flower stalks rise between the inner leaves and fork at the end into 2 to 8 flowers."
+bark = "none"
+leaves = "Nearly round to broad egg-shaped with a heart-shaped foot, 7 to 9 cm by 4 to 7 cm, thick, soft, covered with short upright hairs, shallowly blunt-toothed; mid to dark green above with sunken veins, paler or purple-red below; stalk 4 to 7 cm, round, hairy, often reddish."
+flowers_fruit = "Violet-blue, 2 to 3 cm wide, flat, with five round petals: two smaller ones above and three larger ones below, and two bright yellow anthers in the middle; garden forms are purple, pink or white, also double."
+seasons = "Evergreen; flowers all year round when warm and light enough."
+recognise = ["a flat rosette of round velvety leaves on thick stalks", "violet flowers with two bright yellow dots in the middle", "two small petals above, three larger ones below", "flowers in a bunch over the centre"]
+confused_with = "Primroses have puckered tongue-shaped leaves without stalks and notched petals; Cape primrose has long strap leaves and trumpet flowers; true violets have thin leaves and spurred nodding flowers."
+
+[build]
+closest = "primrose"
+parts = ["leaf", "flower"]
+hard = "Velvet: the soft shine of dense short hairs; petals of two sizes; the reddish leaf underside."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/304857134"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/549616863/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "4ca655223723881174f6fea44a83bf3b6c7be813c07c62f6ce57865c85505598"
+width = 1024
+height = 768
+note = "Planted in a glasshouse bed: low rosettes of dark round leaves with pale violet flowers in loose bunches above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/250059927"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/447128806/large.jpeg"
+license = "CC BY 4.0"
+author = "Valentin Moser (valentinmoser)"
+sha256 = "b5aa12e91d33aece87f2f9f74ed7ffcd3888cadd2fdac1cd746901f62ffe14d2"
+width = 1024
+height = 768
+note = "Wild plants on a rock: flat rosettes of round dark leaves on long stalks, a few violet flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/334061724"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/606573372/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Ewout Knoester (ewoutknoester)"
+sha256 = "81913f739c097406ccfcda91899a5365e23a530837b494f592a8089c5684ffff"
+width = 768
+height = 1024
+note = "Wild clump in shade with bunches of violet flowers on reddish stalks between hairy leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/265643272"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/477175817/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Field (tomfeild)"
+sha256 = "6ec10a84369426be115f240f37a6431fb4b18337e4190d7a34da1d324aaa0863"
+width = 1024
+height = 771
+note = "Leaves nearly round with blunt teeth and a rounded foot, on reddish stalks, and one violet flower with yellow anthers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/18538297"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28359660/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "6e13cb9492754f8126fc500e4a815e9df9583640d2248294c6d4438f46500a5c"
+width = 1024
+height = 768
+note = "One flower: deep blue-violet, two smaller petals above, three larger ones below, two joined yellow anthers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/258461474"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463726300/large.jpg"
+license = "CC BY 4.0"
+author = "Ong Jyh Seng (ongzi)"
+sha256 = "2bb4592fc99a2f674c8e4dcc1b9d9f753651dab69e21276ab000ad5c1f41f574"
+width = 1024
+height = 768
+note = "Pink double garden form with wavy petals; felted grey-green leaves with toothed edge."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.23
+source = "https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/"
+quote = "Height: 0 ft. 6 in. - 0 ft. 9 in. [Converted. The lower end is from https://www.rhs.org.uk/plants/16203/saintpaulia-ionantha/details: \"An evergreen, rosette-forming, frost-tender perennial to 10cm tall\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://plantdatabase.kpu.ca/Plant/saio"
+quote = "0.1 - 0.3m [Spread. The lower end, 6 inches, is from https://plants.ces.ncsu.edu/plants/streptocarpus-ionanthus/: \"Width: 0 ft. 6 in. - 0 ft. 9 in.\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.09
+source = "https://plantdatabase.kpu.ca/Plant/saio"
+quote = "Leaves basal, ovate, most blades 7-9cm long x 4-7cm wide, margin crenate, base cordate, fuzzy, fleshy"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://plantdatabase.kpu.ca/Plant/saio"
+quote = "Leaves basal, ovate, most blades 7-9cm long x 4-7cm wide, margin crenate, base cordate, fuzzy, fleshy"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://plantdatabase.kpu.ca/Plant/saio"
+quote = "petioles 4-7cm long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://plantdatabase.kpu.ca/Plant/saio"
+quote = "flowers 2-3cm wide, bilaterally symmetrical, on several separate cymes"

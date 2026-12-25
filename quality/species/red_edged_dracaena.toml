@@ -1,0 +1,129 @@
+species = "Dracaena reflexa var. angustifolia"
+genus = "Dracaena"
+name = "Red-edged dracaena"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Dry and moist woodland of Madagascar and nearby islands; garden shrub in frost-free countries and one of the commonest tall pot plants, sold as Dracaena marginata."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "Several bare, thin, slightly crooked canes of different heights, each with one round mop of narrow leaves at its end. The middle leaves of a mop point up, the outer ones stand out all round and the oldest hang over. Old garden plants are a sheaf of long forked canes over a thick foot."
+branching = "Canes fork seldom, mostly where they were cut, into two or three steep arms, hardly thinner than what bears them; no side twigs."
+bark = "Pale grey to grey-brown, smooth, with a tight pattern of ring- and diamond-shaped leaf scars; upper end greenish."
+leaves = "Sword-shaped and very narrow, 30 to 90 cm by 1.3 to 7 cm, tapering to a fine point, thin and leathery, without a stalk; glossy deep green with a narrow dark red edge. 'Tricolor' and 'Colorama' have cream and pink stripes."
+flowers_fruit = "Rare indoors: loose branched sprays of small, scented, whitish flowers at the ends of old canes, then orange berries."
+seasons = "Evergreen; the lowest leaves turn yellow and drop one by one, all year."
+recognise = ["thin bare grey canes with a mop of leaves only at the end", "very narrow sword leaves with a red edge", "canes of different height side by side", "ring- and diamond-shaped scars along the canes"]
+confused_with = "Ti plant has broad leaves on stalks; dragon tree (Dracaena draco) has a thick trunk and stiff blue-green leaves; corn plant (Dracaena fragrans) has broad arching leaves like maize; yuccas have stiffer leaves with a sharp tip."
+
+[build]
+closest = "ti_plant"
+parts = ["stem", "leaf"]
+hard = "A red edge only a millimetre wide on a very narrow leaf; no published thickness of the canes was found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/108313510"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/182340595/large.jpeg"
+license = "CC BY 4.0"
+author = "Douglas Caro Lopez (douglas_caro)"
+sha256 = "f31a1f7ddb71505ef6093f4b80d20b3786c2167a1e558bc67db72c7d42247021"
+width = 768
+height = 1024
+note = "Old garden plant: a sheaf of long pale canes from a thick foot, each with a round mop of narrow leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/67502622"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/109075550/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "6c265f6d14c951158bbf6da22c471893fab77b618d2b58274ba5c934acdb0937"
+width = 768
+height = 1024
+note = "Young planted group: thin canes of different height, mops of stiff arching leaves, lower ones hanging."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/30788865"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/48122652/large.jpeg"
+license = "CC BY 4.0"
+author = "Leon Perrie (leonperrie)"
+sha256 = "da62a485822e5fa2e5ff72120c9b918f1b51a52a309a8fa3f0affca7b32914d3"
+width = 768
+height = 1024
+note = "Pot plant in an office: arching, partly hanging narrow leaves, green with dark red edges."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/26569435"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/41265352/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "jmmaes (jmmaes)"
+sha256 = "59ffe432d91d21b1b99659af7a09f6755c00981ddf30d9e2ecc032017d6b6686"
+width = 768
+height = 1024
+note = "Pot of short canes with dense heads of narrow leaves standing out all round."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/22713239"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/35196344/large.jpeg"
+license = "CC0 1.0"
+author = "Lorenzo Hill (lorenzohill)"
+sha256 = "93e60eb4744fab69975ad78c67cba9679b0b461577921fc1986a6153aa62c79e"
+width = 576
+height = 1024
+note = "Head from close by: long narrow dark green leaves with a thin dark red margin, the outer ones hanging."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/259601080"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/466042789/large.jpeg"
+license = "CC0 1.0"
+author = "Damien Wallace (damienxw)"
+sha256 = "c8d63fefccda04f0326b7fb93ae82cb9f3053182d556c70bf83ed9ad8760cf13"
+width = 1024
+height = 771
+note = "Wild plant: a round head of narrow, pointed, glossy green leaves on a thin cane, a hand for scale."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.83
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/dracaena-marginata/"
+quote = "Height: 6 ft. 0 in. - 20 ft. 0 in. [Converted. https://www.rhs.org.uk/plants/31916/dracaena-marginata/details: \"An erect evergreen shrub to 4m\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.91
+max = 3.05
+source = "https://plants.ces.ncsu.edu/plants/dracaena-marginata/"
+quote = "Width: 3 ft. 0 in. - 10 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Dracaena_reflexa"
+quote = "typically 30–90 cm long and 2–7 cm broad, tapering to an acuminate point."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0127
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Dracaena_reflexa"
+quote = "typically 30–90 cm long and 2–7 cm broad, tapering to an acuminate point. [The lower end is from https://plants.ces.ncsu.edu/plants/dracaena-marginata/: \"2 ft. long and 1/2 inch wide glossy sword-shaped green leaves with reddish edges\"]"
+
+[[trait]]
+name = "height_in_pots"
+unit = "m"
+min = 0.6
+max = 1.83
+source = "https://plants.ces.ncsu.edu/plants/dracaena-marginata/"
+quote = "as houseplants, they grow to 6 feet but can be pruned to a smaller size. [Only a maximum is given; the lower end is judged from the photos]"

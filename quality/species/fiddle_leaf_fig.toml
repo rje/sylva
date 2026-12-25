@@ -1,0 +1,129 @@
+species = "Ficus lyrata"
+genus = "Ficus"
+name = "Fiddle-leaf fig"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Lowland rain forest of western and central Africa; planted in warm gardens and streets, and one of the best-known large pot plants."
+spacing_m = [4.0, 10.0]
+
+[look]
+habit = "Indoors a single straight stem, leafy from top to bottom with huge upright leaves. In the ground a small to middling tree with a short trunk and a dense rounded crown, in which every leaf can be seen; young trees look like a bunch of leafy torches with gaps between them."
+branching = "Few stout limbs at narrow angles; the shoots are thick, hardly branched, and clothed with leaves all round for half a metre or more. Brown papery sheaths stay on the shoots between the leaves."
+bark = "Grey to grey-brown, finely cracked lengthwise and slightly rough, with rings on younger limbs; young shoots brown and scaly."
+leaves = "Alternate, violin- or lyre-shaped: broadly rounded and often notched at the end, narrowed below the middle, then two small ears at the foot; up to 45 by 30 cm, thick, leathery, wavy, stiff; glossy green above with few strong pale yellow-green veins, paler and strongly veined below. Stalk short and stout."
+flowers_fruit = "Round green figs with white spots, 2.5 to 5 cm wide, singly or in pairs in the leaf corners, without stalks; seldom indoors."
+seasons = "Evergreen; new leaves come in bursts, light yellow-green and shining, and darken in some weeks."
+recognise = ["huge leaves with a waist, like a violin", "pale yellow-green veins in a few bold pairs", "leaves stiff, wavy, standing upright all round thick shoots", "light green new leaves at the ends"]
+confused_with = "Rubber plant (Ficus elastica) has smooth oval leaves with a point and red buds; breadfruit has deeply cut leaves; sea grape has round leaves with red veins."
+
+[build]
+closest = "breadfruit"
+parts = ["trunk", "leaf", "fruit"]
+hard = "The fiddle shape; leaves that stand up round stout shoots like torches; so few and large leaves that each one shows."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/14467252"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/21532756/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Ong Jyh Seng (ongzi)"
+sha256 = "bc70d063b14d002d84e0e038d88cca0908720b162b3c0cb6a9e5d6e708995724"
+width = 576
+height = 1024
+note = "Young street tree: slim trunk, few steep limbs, each a torch of upright leaves with light green ends, gaps between."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/326326537"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/590994177/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Dairon Cuevas Riveras (daironcuevasriveras)"
+sha256 = "d494d7f75dbf9ebb0ff04e0ba1e2322fcb2b2a9a4b5bc767bfb54b664f95089d"
+width = 768
+height = 1024
+note = "Free-standing planted tree: a dense round dome on a very short trunk, every leaf visible, new leaves light green."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/107623485"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/181047798/large.jpg"
+license = "CC BY 4.0"
+author = "Marc Riera (marcriera)"
+sha256 = "becd1da2c78d407f867ab0b770b213634e5932fd5ca0f41204669a74cd711871"
+width = 768
+height = 1024
+note = "The pot plant that people know: one straight stem with large leaves all along it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/221937662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/393081768/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Djibo Zanzot (matango)"
+sha256 = "d9043dcb37b92b17f580ddedbbd43e07be97608f280b21a3e4b5189ad1699b08"
+width = 768
+height = 1024
+note = "Glossy leaves close by: broad rounded end, narrow waist, heart-shaped foot, bold pale yellow-green veins."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/197600255"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/348073328/large.jpeg"
+license = "CC0 1.0"
+author = "Agnes Trekker (agnestrekker)"
+sha256 = "9bcbb49745276faee9804b097eb910d45d001b6495792350149d7eb3ea5513f5"
+width = 1024
+height = 683
+note = "Old trunk where it forks: grey-brown, finely cracked lengthwise, with cross rings on the limbs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/221937662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/393081730/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Djibo Zanzot (matango)"
+sha256 = "cdeec0e96d83ccea6b9fa09adcb551aabc158697d45d4515077673d4f40e3005"
+width = 768
+height = 1024
+note = "Round green figs with white spots in the leaf corners, seen from below, with the strong pale veins of the lower side."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 12.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2911"
+quote = "Maximum Height 3 m to 12 m [As planted. https://plants.ces.ncsu.edu/plants/ficus-lyrata/ on pot plants: \"As a houseplant, it will grow 2 to 10 feet tall\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.5
+max = 9.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2911"
+quote = "Maximum Plant Spread / Crown Width 9 m [Only a maximum is given; the lower end is judged from the photos of young planted trees]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Ficus_lyrata"
+quote = "they are up to 45 cm (18 in) long and 30 cm (12 in) broad (though usually smaller), with a leathery texture, prominent veins and a wavy margin. [The lower end is from https://plants.ces.ncsu.edu/plants/ficus-lyrata/: \"The leaf blade can measure 8 to 15 inches long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.127
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Ficus_lyrata"
+quote = "they are up to 45 cm (18 in) long and 30 cm (12 in) broad (though usually smaller) [The lower end is from https://plants.ces.ncsu.edu/plants/ficus-lyrata/: \"can grow 12 inches long and 5 inches wide\"]"
+
+[[trait]]
+name = "fig_diameter"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/9/2911"
+quote = "Globose, fleshy hollow synconiums, green with depressed yellow spots, very dense and hard, 3 - 5cm across [The lower end is from https://en.wikipedia.org/wiki/Ficus_lyrata: \"The fruit is a green fig 2.5–3 cm (1.0–1.2 in) diameter\"]"

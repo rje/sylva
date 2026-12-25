@@ -1,0 +1,129 @@
+species = "Euphorbia pulcherrima"
+genus = "Euphorbia"
+name = "Poinsettia"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Dry tropical forest on slopes of western Mexico and Guatemala; garden shrub in frost-free countries and pot plant at Christmas."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "Pot plants are a low, dense, flat-topped bush of upright stems, each with one great red star. Shrubs in the ground are taller, looser and leggy: many upright, sparsely forked stems, bare below, with a star at every end over large drooping leaves."
+branching = "Many straight stems from near the ground, forked a few times at middling angles, green and soft at the ends, bare and woody lower down."
+bark = "Smooth, grey-brown to light brown, with leaf scars; young stems green."
+leaves = "Alternate, broad egg-shaped to elliptic with a long point, 6 to 16 cm, entire or with one to three shallow pointed lobes on each side; thin, matt dark green with clear pale veins; on long, often red stalks of 2 to 5 cm, blade hanging."
+flowers_fruit = "November to January: 10 to 20 large bracts in a star 20 to 30 cm wide at each shoot end, shaped like narrower leaves, bright scarlet (garden forms pink or white), the outermost largest. In the middle a small cluster of yellow-green cups, the true flowers, each with a yellow gland like a lip."
+seasons = "Leaves fall in the dry or cold season, in pots kept. The bracts turn red when nights get long, from November on, and last into spring; plain green shrub in summer."
+recognise = ["a flat star of long red bracts at the end of every stem", "small yellow and green knobs in the middle of the star", "large dark green leaves, some with shallow pointed lobes", "red leaf stalks"]
+confused_with = "Mussaenda has one or a few white or pink sepals on small tubular flowers; bougainvillea has papery bracts in threes and thorns; mountain fire (Pieris) has narrow toothed leaves."
+
+[build]
+closest = "garden_croton"
+parts = ["stem", "leaf", "flower"]
+hard = "Bracts that are leaves in shape but red, only in winter; the cluster of cups in the middle; lobed leaves on the same plant as entire ones."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/367308930"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/670771901/large.jpg"
+license = "CC BY 4.0"
+author = "Jason Berger (jason_berger)"
+sha256 = "7882a53a110ffc256b9397517c0d3a3b1463839f2b8d185160755c937dca8f7d"
+width = 1024
+height = 768
+note = "Garden shrub: many upright leafy stems, each with a red star at its end, drooping dark leaves below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/91773946"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/151856448/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Dhrupad Das (dhrupaddas)"
+sha256 = "0450bef2cef958cb5223caf1b8d21f15cefd0485ffefd4c71f69c3e2bfa106bd"
+width = 1024
+height = 576
+note = "Old shrubs grown to small trees: crooked grey stems, bare below, red stars all over the outer twigs."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/32297797"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/50642414/large.jpeg"
+license = "CC0 1.0"
+author = "James Ray (jamesray)"
+sha256 = "582ee28265ae79579109e9fd2639ad9c619eefaa9ce3a36df9ced46a3ffaea9b"
+width = 1024
+height = 768
+note = "Three stars in winter sun: long pointed scarlet bracts all round, yellow knobs in the middle, green lobed leaves below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/288841381"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/519470056/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "44814e59709fb01f9e2ef8b2ed3919795982ffbe26d52bcc821f05636ab4d808"
+width = 1024
+height = 768
+note = "Star from the side: bracts in several tiers, some lobed, a cluster of yellow and green cups, large veined leaf behind."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/65719265"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/105822293/large.jpg"
+license = "CC BY 4.0"
+author = "Grete Pasch (gpasch)"
+sha256 = "821cef91886afcc72c80dbfd533b7956321bb36dd119139872d97c8aba9f7b3f"
+width = 1024
+height = 819
+note = "Stem with leaves on long red stalks: broad blades with one or two pointed lobes, hanging."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/254625613"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/456122717/large.jpeg"
+license = "CC BY 4.0"
+author = "Doreen (hadoe)"
+sha256 = "d4d417ccc4eb33604c80341a30d3f9eac8e8bdbf029ee39b98a5978c67af90ff"
+width = 1024
+height = 861
+note = "The true flowers: green cups with red tops, each with one yellow lip-shaped gland."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Poinsettia"
+quote = "Euphorbia pulcherrima is a shrub or small tree, typically reaching a height of 0.6–4 metres (2–13 ft) ."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.4
+max = 2.44
+source = "https://plants.ces.ncsu.edu/plants/euphorbia-pulcherrima/"
+quote = "Width: 3 ft. 0 in. - 8 ft. 0 in. [Converted: shrubs in the ground. The lower end is judged from the photos of small plants]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.16
+source = "https://en.wikipedia.org/wiki/Poinsettia"
+quote = "The plant bears dark green dentate leaves that measure 6–16 centimetres (2.4–6.3 in) in length."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://api.eol.org/pages/1144084/articles"
+quote = "[The page refused to open directly; the numbers are as a web search quoted them from it] ovate-elliptic, oblong, or lanceolate, often shallowly lobed, 6-25 × 4-10 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://api.eol.org/pages/1144084/articles"
+quote = "[The page refused to open directly; the numbers are as a web search quoted them from it] the petiole as 2-5 cm"

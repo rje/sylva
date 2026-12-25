@@ -1,0 +1,213 @@
+# Poinsettia (Euphorbia pulcherrima), a garden shrub. Upright stems, large dark drooping leaves on red stalks, and in winter a flat star of scarlet bracts at every end.
+# Sizes come from the sources in quality/species/poinsettia.toml.
+# Units: metres, degrees, linear RGB [0..1].
+id = "poinsettia"
+display_name = "Poinsettia (Euphorbia pulcherrima)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 61309
+season = "winter"
+accent_roughness = 0.55
+
+[growth]
+height = 1.6
+crown_radius = 0.75
+crown_base = 0.0
+trunk_radius = 0.014
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.3, 0.26, 0.19]
+crevice_color = [0.15, 0.13, 0.095]
+upper_color = [0.3, 0.26, 0.19]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.135
+leaf_width = 0.08
+twig_length = 0.3
+summer_color = [0.04, 0.115, 0.03]
+spring_color = [0.04, 0.115, 0.03]
+autumn_color = [0.04, 0.115, 0.03]
+sss_color = [0.2, 0.36, 0.07]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.3, 2.1]
+leaf_length = [0.118, 0.155]
+leaf_width = [0.072, 0.094]
+stalk_length = [0.034, 0.048]
+
+[assembly]
+veins = "across"
+seedling = 0.25
+
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "cane", arrange = "ground", count = [[8, 11]], reach = [0.0, 0.18], raise = [-0.03, -0.03], lean = [2, 19], size = [1.0, 0.72], jitter = 0.6, clear = 0.04 }]
+
+[[assembly.part]]
+name = "cane"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 0.95
+width = 0.022
+uneven = 0.4
+outline = [[0.0, 1.2], [0.06, 1.0], [1.0, 0.72]]
+wiggle = 4
+sides = 10
+rings = 20
+color = [0.30, 0.26, 0.19]
+tip_color = [0.18, 0.21, 0.09]
+tip_from = 0.7
+mottle = 0.3
+tile = 0.3
+grows = [
+  { part = "shoot", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [14, 32], sink = 0.6, jitter = 0.5, inherit = false },
+  { part = "shoot", count = [[1, 2]], from = 0.45, to = 0.9, lean = [30, 42], size = [0.8, 0.95], sink = 0.5, jitter = 0.6, inherit = false },
+]
+
+[[assembly.part]]
+name = "shoot"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.52
+width = 0.0105
+uneven = 0.5
+outline = [[0.0, 1.1], [0.8, 0.8], [1.0, 0.7]]
+seek = 0.55
+wiggle = 4
+sides = 8
+rings = 14
+color = [0.13, 0.22, 0.055]
+foot_color = [0.27, 0.24, 0.15]
+foot_to = 0.35
+grows = [
+  { part = "stalk", count = [[13, 16]], from = 0.22, to = 0.97, turn = 137.5, lean = [52, 84], size = [0.75, 1.0], sink = 0.3, jitter = 0.4, inherit = false },
+  { part = "star", arrange = "tip", lean = [4, 26], sink = 0.4, upright = 0.1, jitter = 0.4, inherit = false, seasons = ["winter", "spring"] },
+  { part = "stalk", arrange = "tip", count = [[5, 6]], turn = 137.5, lean = [24, 66], size = [0.45, 0.8], sink = 0.3, jitter = 0.4, inherit = false, seasons = ["summer", "autumn"] },
+]
+
+[[assembly.part]]
+name = "stalk"
+shape = "stem"
+material = "leaf"
+variants = 10
+length = 0.042
+width = 0.0034
+uneven = 0.4
+outline = [[0.0, 1.3], [0.15, 1.0], [1.0, 0.75]]
+curl = [-10, -30]
+sides = 5
+rings = 4
+color = [0.34, 0.05, 0.045]
+grows = [
+  { part = "leaf", arrange = "tip", lean = [6, 26], sink = 0.6, jitter = 0.3, chance = 0.5, bake = true },
+  { part = "lobed", arrange = "tip", lean = [6, 26], sink = 0.6, jitter = 0.3, ends = true, bake = true },
+]
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+length = 0.135
+width = 0.08
+uneven = 0.4
+outline = [[0.0, 0.05], [0.04, 0.24], [0.13, 0.60], [0.25, 0.90], [0.36, 1.0], [0.5, 0.92], [0.65, 0.68], [0.8, 0.38], [0.92, 0.13], [1.0, 0.0]]
+thickness = [[0.0, 0.03]]
+hollow = [30, 14]
+curl = [-10, -40]
+wave = [2, 0.02]
+sides = 6
+rings = 14
+color = [0.040, 0.118, 0.030]
+old_color = [0.030, 0.090, 0.025]
+mottle = 0.15
+[[assembly.part]]
+name = "lobed"
+shape = "paddle"
+length = 0.138
+width = 0.092
+uneven = 0.4
+outline = [[0.0, 0.05], [0.04, 0.26], [0.13, 0.62], [0.24, 0.88], [0.31, 1.0], [0.36, 0.86], [0.42, 0.74], [0.5, 0.78], [0.56, 0.80], [0.62, 0.62], [0.74, 0.42], [0.9, 0.15], [1.0, 0.0]]
+thickness = [[0.0, 0.03]]
+hollow = [30, 14]
+curl = [-10, -40]
+sides = 6
+rings = 20
+color = [0.040, 0.118, 0.030]
+old_color = [0.030, 0.090, 0.025]
+mottle = 0.15
+
+# Red leaves round a knot of yellow-green cups.
+[[assembly.part]]
+name = "star"
+shape = "stem"
+material = "leaf"
+variants = 8
+length = 0.022
+width = 0.0095
+outline = [[0.0, 0.8], [0.8, 1.0], [1.0, 0.8]]
+sides = 8
+rings = 5
+color = [0.20, 0.13, 0.05]
+grows = [
+  { part = "bract", count = [[7, 8]], from = 0.0, to = 0.45, lean = [80, 100], size = [0.92, 1.0], sink = 0.3, jitter = 0.35, bake = true },
+  { part = "bract", count = [[6, 7]], from = 0.5, to = 0.8, lean = [66, 80], size = [0.55, 0.85], sink = 0.3, jitter = 0.35, bake = true },
+  { part = "bract", count = [[4, 5]], from = 0.82, to = 0.95, lean = [52, 64], size = [0.28, 0.45], sink = 0.3, jitter = 0.35, bake = true },
+  { part = "cup", arrange = "tip", count = [[11, 13]], turn = 137.5, lean = [2, 58], ease = 0.6, sink = 0.2, jitter = 0.4, bake = true },
+]
+[[assembly.part]]
+name = "bract"
+shape = "paddle"
+material = "flesh"
+length = 0.135
+width = 0.054
+uneven = 0.5
+outline = [[0.0, 0.08], [0.06, 0.12], [0.16, 0.44], [0.32, 0.86], [0.46, 1.0], [0.62, 0.84], [0.8, 0.46], [0.93, 0.15], [1.0, 0.0]]
+thickness = [[0.0, 0.03]]
+hollow = [24, 12]
+curl = [-6, -26]
+sides = 5
+rings = 12
+color = [0.60, 0.008, 0.012]
+old_color = [0.48, 0.006, 0.010]
+foot_color = [0.36, 0.03, 0.025]
+foot_to = 0.15
+mottle = 0.12
+[[assembly.part]]
+name = "cup"
+shape = "stem"
+material = "flesh"
+length = 0.013
+width = 0.0062
+outline = [[0.0, 0.35], [0.35, 0.4], [0.5, 0.85], [0.75, 1.0], [0.93, 0.8], [1.0, 0.45]]
+sides = 7
+rings = 8
+color = [0.20, 0.30, 0.06]
+tip_color = [0.55, 0.12, 0.04]
+tip_from = 0.86
+grows = [{ part = "gland", from = 0.72, to = 0.76, lean = [60, 70], sink = 0.3, bake = true }]
+[[assembly.part]]
+name = "gland"
+shape = "turned"
+material = "flesh"
+length = 0.0032
+width = 0.0044
+profile = [[0.0, 0.0], [0.6, 0.1], [1.0, 0.7], [0.7, 1.0], [0.0, 0.7]]
+sides = 7
+rings = 5
+color = [0.80, 0.56, 0.03]

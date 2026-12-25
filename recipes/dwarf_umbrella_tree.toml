@@ -1,0 +1,180 @@
+# Dwarf Umbrella Tree (Heptapleurum arboricola, long sold as Schefflera arboricola). A leafy shrub of thin stems whose leaves are small umbrellas of seven to nine glossy leaflets.
+# Sizes come from the sources in quality/species/dwarf_umbrella_tree.toml.
+# Units: metres, degrees, linear RGB [0..1].
+id = "dwarf_umbrella_tree"
+display_name = "Dwarf Umbrella Tree (Heptapleurum arboricola)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 61310
+accent_roughness = 0.55
+
+[growth]
+height = 1.7
+crown_radius = 0.75
+crown_base = 0.0
+trunk_radius = 0.014
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.31, 0.28, 0.22]
+crevice_color = [0.155, 0.14, 0.11]
+upper_color = [0.31, 0.28, 0.22]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.036
+twig_length = 0.3
+summer_color = [0.04, 0.125, 0.026]
+spring_color = [0.04, 0.125, 0.026]
+autumn_color = [0.04, 0.125, 0.026]
+sss_color = [0.2, 0.42, 0.06]
+roughness = 0.3
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.35, 2.2]
+leaf_length = [0.088, 0.112]
+leaf_width = [0.031, 0.041]
+petiole_length = [0.122, 0.148]
+
+[assembly]
+veins = "across"
+seedling = 0.25
+
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "cane", arrange = "ground", count = [[8, 10]], reach = [0.0, 0.2], raise = [-0.03, -0.03], lean = [2, 21], size = [1.0, 0.6], jitter = 0.6, clear = 0.04 }]
+
+[[assembly.part]]
+name = "cane"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.55
+width = 0.022
+uneven = 0.4
+outline = [[0.0, 1.2], [0.06, 1.0], [1.0, 0.55]]
+joints = { every = [0.03, 0.05], depth = -0.05, wide = 0.2 }
+wiggle = 6
+seek = 0.12
+sides = 9
+rings = 44
+color = [0.31, 0.28, 0.22]
+tip_color = [0.13, 0.22, 0.06]
+tip_from = 0.6
+mottle = 0.35
+tile = 0.3
+grows = [
+  { part = "petiole", count = [[27, 32]], from = 0.24, to = 1.0, turn = 137.5, lean = [22, 88], ease = 0.6, size = [0.72, 1.0], sink = 0.3, jitter = 0.4, inherit = false },
+  { part = "side", count = [[1, 2]], from = 0.35, to = 0.7, lean = [28, 44], sink = 0.5, jitter = 0.6, chance = 0.8, age = 0.5 },
+  { part = "spray", arrange = "tip", count = [[1, 1]], lean = [4, 20], sink = 0.4, chance = 0.45, seasons = ["autumn", "winter"], inherit = false, age = 0.7 },
+]
+[[assembly.part]]
+name = "side"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.62
+width = 0.013
+uneven = 0.4
+outline = [[0.0, 1.1], [1.0, 0.65]]
+seek = 0.4
+wiggle = 5
+sides = 8
+rings = 16
+color = [0.29, 0.27, 0.20]
+tip_color = [0.13, 0.22, 0.06]
+tip_from = 0.4
+mottle = 0.3
+grows = [{ part = "petiole", count = [[14, 17]], from = 0.2, to = 1.0, turn = 137.5, lean = [14, 88], ease = 0.6, size = [0.62, 1.0], sink = 0.3, jitter = 0.4, inherit = false }]
+
+[[assembly.part]]
+name = "petiole"
+shape = "stem"
+material = "leaf"
+variants = 14
+length = 0.136
+width = 0.0036
+uneven = 0.4
+outline = [[0.0, 2.0], [0.08, 1.15], [1.0, 0.9]]
+curl = [6, 14]
+sides = 5
+rings = 5
+color = [0.12, 0.23, 0.05]
+grows = [{ part = "hub", arrange = "tip", upright = 0.45, sink = 0.5, jitter = 0.5 }]
+[[assembly.part]]
+name = "hub"
+shape = "turned"
+material = "leaf"
+variants = 10
+length = 0.003
+width = 0.0062
+profile = [[0.0, 0.0], [0.9, 0.0], [1.0, 0.5], [0.9, 1.0], [0.0, 1.0]]
+sides = 9
+rings = 3
+color = [0.11, 0.21, 0.05]
+grows = [{ part = "leaf", arrange = "whorl", count = [[7, 9]], from = 0.5, to = 0.52, size = [0.8, 1.0], lean = [84, 100], sink = 0.5, jitter = 0.22, bake = true }]
+# A leaflet; the narrow foot is its own short stalk.
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+length = 0.1
+width = 0.036
+uneven = 0.35
+outline = [[0.0, 0.10], [0.13, 0.08], [0.18, 0.2], [0.3, 0.6], [0.46, 0.92], [0.62, 1.0], [0.78, 0.9], [0.9, 0.62], [0.97, 0.28], [1.0, 0.0]]
+thickness = [[0.0, 0.04]]
+hollow = [30, 16]
+curl = [-14, -40]
+sides = 5
+rings = 10
+color = [0.036, 0.125, 0.024]
+old_color = [0.028, 0.098, 0.022]
+mottle = 0.12
+
+# Loose spikes with small heads of round orange berries.
+[[assembly.part]]
+name = "spray"
+shape = "stem"
+material = "leaf"
+variants = 3
+length = 0.05
+width = 0.008
+sides = 6
+rings = 4
+color = [0.25, 0.24, 0.07]
+grows = [{ part = "spike", count = [[8, 10]], from = 0.2, to = 1.0, lean = [16, 78], sink = 0.4, jitter = 0.5, bake = true }]
+[[assembly.part]]
+name = "spike"
+shape = "stem"
+material = "leaf"
+length = 0.16
+width = 0.0035
+curl = [-6, -24]
+sides = 5
+rings = 7
+color = [0.42, 0.26, 0.05]
+grows = [{ part = "berry", count = [[70, 80]], from = 0.12, to = 1.0, lean = [55, 95], raise = [0.002, 0.007], jitter = 0.8, sink = 0.0, bake = true }]
+[[assembly.part]]
+name = "berry"
+shape = "turned"
+material = "flesh"
+length = 0.0052
+width = 0.0052
+profile = [[0.0, 0.0], [0.7, 0.12], [1.0, 0.5], [0.7, 0.88], [0.0, 1.0]]
+sides = 6
+rings = 5
+color = [0.72, 0.24, 0.015]
+old_color = [0.60, 0.13, 0.012]

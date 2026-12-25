@@ -1,0 +1,137 @@
+species = "Schlumbergera truncata"
+genus = "Schlumbergera"
+name = "Christmas cactus"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "On mossy trunks and rocks in the cool, wet coastal mountains of south-eastern Brazil; a common flowering pot plant and hanging basket."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A tuft of flat jointed green ribbons that rise from one point, arch over and hang down all round like a fountain, wider than high, with bright flowers at the very ends in early winter."
+branching = "Every stem is a chain of flat segments, joined end to end at narrow waists; one to three new segments grow from the cut-off end of the last, so chains fork again and again and get heavy at the tips. Old lowest segments turn round, brown and woody."
+bark = "none; the oldest joints are thin, grey-brown and corky"
+leaves = "No leaves. The flat segments do their work: 4 to 6 cm by 1.5 to 3.5 cm, thin, smooth, with a raised midrib, cut straight at the end and with two to four sharp forward-pointing teeth on each side; mid green, reddish in strong light."
+flowers_fruit = "November and December: one or two flowers at each end, 6.5 to 8 cm long, held level, with two tiers of pointed petals bent back so that one flower seems to grow out of another; pink, red, magenta, white; a bundle of white stamens and a dark pink stigma stick out."
+seasons = "Evergreen. Buds form when days get short, flowers from late autumn to winter (in Brazil in May); reddish new segments in spring."
+recognise = ["stems made of flat segments joined end to end", "pointed teeth along the edges of the segments", "arching, hanging chains from one centre", "two-tiered flowers with bent-back petals at the ends"]
+confused_with = "Easter cactus (Schlumbergera gaertneri) has blunt segments with bristles and open starry flowers; the hybrid S. × buckleyi has rounded scallops instead of teeth; orchid cactus has long unjointed ribbons."
+
+[build]
+closest = "prickly_pear"
+parts = ["stem", "flower"]
+hard = "Flat toothed segments in hanging chains; slanted flowers in two tiers. It stands on the ground here and not on a branch or in a basket, so chains cannot hang below its foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/71065357"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/115640556/large.jpg"
+license = "CC BY 4.0"
+author = "Victor Farjalla Pontes (vfarjalla)"
+sha256 = "0317fb92a071e18d7a666bbfd30a8d5aaedbc1dc11aaa002404ee085da77a875"
+width = 960
+height = 640
+note = "Wild plant in a tree in bloom: long arching chains of flat segments to all sides, pink-red flowers at the ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/166306472"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/287978149/large.jpg"
+license = "CC BY 4.0"
+author = "Pedro Alvaro Neves (pedroalvaro)"
+sha256 = "990468a2998a4a827fd03cfb91aa2dde3d9da7157183ede30f3cb7008b34a5a4"
+width = 768
+height = 1024
+note = "Wild plant on a mossy trunk: chains hang in a curtain, each fork with two or three segments, tinged red."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/209229546"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/370264833/large.jpeg"
+license = "CC BY 4.0"
+author = "Roman A. Lagazyuk (Роман А. Лагазюк) (ro_ko)"
+sha256 = "a4aa31505a8dda633561990e435d189446ab22d56983377d550a9fe6c4fd18b4"
+width = 768
+height = 1024
+note = "Pot plant on a window sill: short arching chains in a flat tuft, one long chain hanging down with two-tiered flowers."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/277475212"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/498110335/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "dd640d39b8f1bcebfa3e658b02fdc60426171fa30b87b08dffb2e96c0254f902"
+width = 1024
+height = 768
+note = "Segments close by: cut straight at the end, two to four pointed teeth on each side, a raised midrib, glossy green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/72202197"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117673067/large.jpeg"
+license = "CC BY 4.0"
+author = "Victor Farjalla Pontes (vfarjalla)"
+sha256 = "f92ebe63f8727b4d3c6368b180d754911a91e5dd2a1d343bc5e7779af1dbd3a1"
+width = 768
+height = 1024
+note = "A flower of the magenta form with white middle: two tiers of bent-back petals, stamens and style in front."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/11644463"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/16636355/large.jpg"
+license = "CC BY-SA 4.0"
+author = "alessandradalia (alessandradalia)"
+sha256 = "e7131d37d85f601d2469493ed18b3ac9db40147791bf8ea020c527f40db83bf0"
+width = 1024
+height = 616
+note = "A red flower: pointed petals, white stamens and a violet stigma; beside it a reddish segment."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.23
+max = 0.305
+source = "https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/"
+quote = "Height: 0 ft. 9 in. - 1 ft. 0 in. [Converted; the same page: \"It grows up to 12 inches tall and 24 inches wide\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.305
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "segment_length"
+unit = "m"
+min = 0.038
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Schlumbergera_truncata"
+quote = "Individual segments are about 4–6 cm (1.6–2.4 in) long by 1.5–3.5 cm (0.6–1.4 in) wide at full maturity. [The lower end is from https://plants.ces.ncsu.edu/plants/schlumbergera-truncata/: \"about 1.5 to 2.25 inches long\"]"
+
+[[trait]]
+name = "segment_width"
+unit = "m"
+min = 0.015
+max = 0.035
+source = "https://en.wikipedia.org/wiki/Schlumbergera_truncata"
+quote = "Individual segments are about 4–6 cm (1.6–2.4 in) long by 1.5–3.5 cm (0.6–1.4 in) wide at full maturity."
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.065
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Schlumbergera_truncata"
+quote = "The flowers are about 6.5–8 cm (2.6–3.1 in) long by 4–6 cm (1.6–2.4 in) across."
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Schlumbergera_truncata"
+quote = "The flowers are about 6.5–8 cm (2.6–3.1 in) long by 4–6 cm (1.6–2.4 in) across."

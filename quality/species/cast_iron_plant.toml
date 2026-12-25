@@ -1,0 +1,129 @@
+species = "Aspidistra elatior"
+genus = "Aspidistra"
+name = "Cast-iron plant"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Deep shade under evergreen forest on small islands of southern Japan and in Taiwan; pots in dim rooms and shady borders in mild gardens."
+spacing_m = [0.4, 0.8]
+
+[look]
+habit = "A dense clump of large, plain, dark green leaves that each rise singly on their own stalk straight from the ground, stand up at first and then bow over at the upper half to all sides; knee-high, as wide as high, with no stem and no visible flowers."
+branching = "No stem: a creeping rhizome just at the surface sends up one leaf after another, close together, so that old clumps are a thicket of stalks at the foot."
+bark = "none"
+leaves = "Broad lance-shaped, pointed at both ends, 30 to 50 cm by 6 to 15 cm, leathery, glossy dark green with many fine parallel veins and shallow lengthwise folds; narrowed into a stiff grooved stalk of 5 to 35 cm."
+flowers_fruit = "Spring to early summer, hidden at soil level: fleshy cups 2 to 3 cm wide with eight thick lobes, dull purple inside and cream with purple dots outside, sitting on the ground between the stalks."
+seasons = "Evergreen and the same all year; new leaves come up in spring as tight pale green rolls."
+recognise = ["each big leaf on its own stalk straight from the ground", "broad pointed blades with fine parallel ribs", "leaves upright at first and bowing over at the end", "dark, glossy, plain green, no stem"]
+confused_with = "Peace lily has thinner leaves with curved side veins and white sails; hostas have heart-shaped ribbed leaves and die back; snake plant is thick and stiff; turmeric has leaves that sheathe each other."
+
+[build]
+closest = "peace_lily"
+parts = ["leaf", "flower"]
+hard = "Fine parallel ribs along a wide blade; a stand of single leaves without rosettes; the flowers lie on the ground, out of sight."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/357574311"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/652196518/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "38ef3556eedfedf8bee9b56c1f1b842d2290184db84d2639a8d9a686cc62d5b0"
+width = 768
+height = 1024
+note = "Pot plant: broad leaves on single stalks, the inner ones upright, the outer ones bowing over the rim."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/320395147"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/579279313/large.jpg"
+license = "CC BY 4.0"
+author = "Miha Jurić (miki421)"
+sha256 = "3f55eec92843f906e389237df8d5ac9a53cbbca89337953b4a0a20dd552b1e49"
+width = 1024
+height = 765
+note = "Clump on a woodland floor: knee-high, upright and leaning single leaves, no stem."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/285646919"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/513442311/large.jpg"
+license = "CC BY 4.0"
+author = "胡正恆(Jackson Hu) (deerjacksonhu)"
+sha256 = "e8b08871a72a3803ae3393ec5e19402ac8575b9762231d362b28679091051711"
+width = 577
+height = 1024
+note = "Blades close by: wide, leathery, many fine parallel ribs, bowed at the upper half, young ones lighter."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/265718349"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/477332839/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "846c817c5f6b4272ec282217d7b931155f3459cfde7a71abf008c4070371c8bd"
+width = 1024
+height = 768
+note = "Leaves after rain, from above: pointed lance shape, shallow lengthwise folds, glossy mid-green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/339292135"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/617192318/large.jpg"
+license = "CC BY-SA 4.0"
+author = "許文俊 (dona5831)"
+sha256 = "7537c5aa48dcf8398ea79dbc0be4338cc7d045e658b824a0e6099a976b270e67"
+width = 1024
+height = 682
+note = "Two flowers lying on the soil: fleshy cups with eight lobes, purple inside, pale with purple dots outside."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/320248906"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/578989550/large.jpg"
+license = "CC BY 4.0"
+author = "Lek Khauv (lek)"
+sha256 = "9a878f973df1a17518eb219a12d6a07cc7cec9e27c05b249055d4d401a016200"
+width = 1024
+height = 768
+note = "A flower at ground level between the stalks, dark red with paler lobe tips."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/aspidistra-elatior/"
+quote = "Height: 1 ft. 0 in. - 3 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.3
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/aspidistra-elatior/"
+quote = "Width: 1 ft. 0 in. - 3 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.5
+source = "https://en.wikipedia.org/wiki/Aspidistra_elatior"
+quote = "it is an evergreen rhizomatous perennial, with glossy dark-green leaves 30–50 cm (12–20 in) long"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.06
+max = 0.152
+source = "https://plants.ces.ncsu.edu/plants/aspidistra-elatior/"
+quote = "Leaf Width: 3-6 inches [Converted. The lower end is from the Flora of China, as a web search quoted it: \"20--45 × 6--10 cm\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.35
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/3/2/3224"
+quote = "Leaves are lanceolate, glossy, dark green, slightly leathery, petiole 5 - 35 cm long and stiff."
