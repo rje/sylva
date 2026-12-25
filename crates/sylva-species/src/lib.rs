@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 509 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 521 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -536,6 +536,18 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("pandan_plant", include_str!("../../../recipes/pandan_plant.toml")),
     ("titan_arum", include_str!("../../../recipes/titan_arum.toml")),
     ("ylang_ylang_tree", include_str!("../../../recipes/ylang_ylang_tree.toml")),
+    ("white_oak", include_str!("../../../recipes/white_oak.toml")),
+    ("norway_maple", include_str!("../../../recipes/norway_maple.toml")),
+    ("wild_service_tree", include_str!("../../../recipes/wild_service_tree.toml")),
+    ("bird_cherry", include_str!("../../../recipes/bird_cherry.toml")),
+    ("lombardy_poplar", include_str!("../../../recipes/lombardy_poplar.toml")),
+    ("balsam_fir", include_str!("../../../recipes/balsam_fir.toml")),
+    ("eastern_hemlock", include_str!("../../../recipes/eastern_hemlock.toml")),
+    ("witch_hazel", include_str!("../../../recipes/witch_hazel.toml")),
+    ("saucer_magnolia", include_str!("../../../recipes/saucer_magnolia.toml")),
+    ("paperbark_maple", include_str!("../../../recipes/paperbark_maple.toml")),
+    ("sweet_mock_orange", include_str!("../../../recipes/sweet_mock_orange.toml")),
+    ("firethorn", include_str!("../../../recipes/firethorn.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -592,7 +604,7 @@ mod tests {
     #[test]
     fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 509, "Expected 509 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 521, "Expected 521 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());
