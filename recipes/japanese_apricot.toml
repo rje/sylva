@@ -1,0 +1,134 @@
+# Japanese Apricot (Prunus mume). Small crooked dark tree whose bare green shoots are studded with stalkless pink-white flowers at the end of winter.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/japanese_apricot.toml.
+
+id = "japanese_apricot"
+display_name = "Japanese Apricot (Prunus mume)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 32099
+age = 1.0
+season = "spring"
+
+[growth]
+height = 5.4                      # full height (m)
+crown_radius = 2.45               # horizontal crown radius (m)
+crown_base = 0.2                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.12               # base trunk radius (m)
+root_flare = 0.6                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45
+gravitropism = 0.1
+gnarl = 0.8                       # crookedness [0..1]
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 520                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.12, 0, 0.06]      # normalized trunk lean offset
+exposed_roots = 4
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "furrowed_oak"
+base_color = [0.13, 0.115, 0.1]
+crevice_color = [0.045, 0.038, 0.033]
+upper_color = [0.16, 0.14, 0.12]
+upper_transition_t = 0.5
+roughness = 0.85
+displacement_amp = 0.007
+displacement_freq = 8
+base_moss = 0.2                   # moss at the foot [0..1]
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 34         # leaves per metre of shoot
+leaf_length = 0.064
+leaf_width = 0.038
+twig_length = 0.42
+canopy_density = 1                # twigs per fork of the outer branches
+summer_color = [0.06, 0.135, 0.032]# linear RGB [0..1]
+spring_color = [0.13, 0.25, 0.05]
+autumn_color = [0.5, 0.36, 0.05]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf
+roughness = 0.5
+twig_color = [0.1, 0.15, 0.045]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [4, 6]
+limb_rise = [0.45, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.65, 0.9]
+belt = 0.46                       # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 20
+billow_size = [0.22, 0.38]
+gaps = 0.16                       # share of missing billows
+inner = 0.12
+skirt = [1.3, 0.8]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0042
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.45, 0.9]
+radius = [0.0025, 0.0013]
+wander = 0.05
+leaf_angle = 54
+leaf_hang = 0.25
+flat = 0.1
+spring_leaves = 0
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.1], [0.1, 0.08, 0.68], [0.32, 0.32, 1.0], [0.54, 0.54, 0.8], [0.76, 0.76, 0.27], [1.0, 1.0, 0]] }
+petiole = 0.015
+fold = [0.05, 0.25]
+sag = [0.05, 0.25]
+under = [0.12, 0.2, 0.08]         # paler or coloured lower side
+veins = [7, 1, 0.7]               # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]   # flowers close on the bare shoots
+kind = "blossom"
+hold = "loose"
+length = 0.0112
+width = 0.0118
+petals = 5
+cup = 0.22
+count = [1, 2]
+stalk = 0.003
+every = 25
+chance = 0.75
+everywhere = 1
+spring = [0.88, 0.6, 0.66]
+center = [0.52, 0.1, 0.13]
+
+[[broadleaf.fruit]]   # round downy fruit
+kind = "drupe"
+length = 0.026
+width = 0.025
+furrow = 0.08
+blush = [0.42, 0.2, 0.05]
+count = [1, 1]
+stalk = 0.004
+every = 1.2
+chance = 0.5
+everywhere = 0.3
+summer = [0.42, 0.42, 0.09]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [4.4, 7.6]               # full height (m)
+crown_radius = [2.4, 2.95]       # horizontal crown radius (m)
+trunk_radius = [0.09, 0.17]       # base trunk radius (m)
+leaf_length = [0.054, 0.074]
+leaf_width = [0.031, 0.045]
+petiole_length = [0.0132, 0.0182]
