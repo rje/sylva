@@ -1,0 +1,173 @@
+species = "Azadirachta indica"
+genus = "Azadirachta"
+name = "Neem"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Dry deciduous and thorn forest of India and Burma; planted throughout the drier tropics along roads, on field edges and by houses for shade."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "A medium-sized, usually evergreen tree with a short, straight, stout trunk under a large, dense, rounded to oval crown that is often as wide as the tree is high. In the open the crown starts 2 to 4 m up; old trees have a few very thick limbs that spread wide."
+branching = "The trunk parts into several strong ascending and then spreading limbs. Leaves crowd toward the ends of the branches, so the outside of the crown is a heap of feathery tufts and its inside is open and bare."
+bark = "Smooth grey-brown on young trees; on old ones dark grey, hard, deeply fissured into long narrow scaly ridges, reddish inside."
+leaves = "Once pinnate, 20 to 40 cm long, crowded at the ends of branches, with 8 to 19 leaflets. Leaflets lance-shaped and curved like a sickle, 3.5 to 10 cm long and 1.2 to 4 cm wide, one side of the foot wider than the other, long pointed, coarsely saw-toothed, glossy mid to dark green, often hanging a little from the common stalk. The end leaflet is often missing. New leaves are copper red."
+flowers_fruit = "Loose, many-flowered, drooping sprays up to 30 cm long of small, white, sweet-scented, five-petalled flowers, among the leaves in spring. Smooth, olive-like fruits of 1 to 2 cm, green and then yellow, in hanging bunches in summer."
+seasons = "Evergreen, or nearly bare for a short time in the dry season (February and March), when the coppery new leaves come. Flowers March to May, fruit ripe June to August in northern India."
+recognise = ["feathery leaves whose leaflets are curved, saw-toothed and lopsided at the foot", "dense, broad, rounded crown on a short, stout trunk", "dark grey bark with long narrow ridges on old trees", "small yellow-green olive-like fruits in loose hanging bunches"]
+confused_with = "Chinaberry (Melia azedarach) has leaves divided two or three times, lilac flowers and round fruits that stay on the bare tree. Common ash has opposite leaves with straight leaflets that are not lopsided, and winged seeds."
+
+[build]
+closest = "common_ash"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "The lopsided foot of the leaflets: outlines are symmetrical here, so only the curve and teeth can be shown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/328289768"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594852270/large.jpg"
+license = "CC BY 4.0"
+author = "Tejas M (tejaspm)"
+sha256 = "1dd07626820c39177f3cecf49b7d005b6c38c4b2e5cb64ccde6c9363b8969259"
+width = 1024
+height = 768
+note = "Young-grown tree standing alone in a field: dense, dark, rounded crown of tufted foliage, wider than the short stout trunk is tall, bare trunk of about a quarter of the height."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/328161354"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594599036/large.jpg"
+license = "CC BY 4.0"
+author = "Ravuri Krishna Chaitanya (ravuri)"
+sha256 = "ea1371dae4f0b6b58c3d87226abbb44a96634885146fbf1ccfdeac05c4b85f94"
+width = 771
+height = 1024
+note = "Taller tree in dry-season light: crown of separate heaps of foliage on ascending limbs, sky between them."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/114153293"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192790081/large.jpg"
+license = "CC BY 4.0"
+author = "Yoav Daniel Bar-Ness (yoavdanielbarness)"
+sha256 = "da4d8f3513bf593e01624e2addc04081bf76f6f4658b303d5a928a8dfb47c0f1"
+width = 1024
+height = 768
+note = "Old tree: very thick, short, fissured trunk that parts into a few massive spreading limbs, feathery foliage only at the ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/257572050"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/462090025/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Sergei Maslov (ssm57)"
+sha256 = "cbbe3513d05ee4d9a5a8475b45ee7a5fa3095a03206eada6512493d64eb66837"
+width = 768
+height = 1024
+note = "Old trunk: dark brown-grey bark in long, narrow, scaly ridges with deep fissures; a spray of leaves for scale."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/56564409"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/90149524/large.jpg"
+license = "CC BY 4.0"
+author = "elawrey (elawrey)"
+sha256 = "5d3f65fcd374c914d1893a35939bc0b422f5c6be8acecd66a8f675d700872bf8"
+width = 768
+height = 1024
+note = "Upper side of whole leaves: curved, coarsely saw-toothed, long-pointed leaflets in pairs, hanging from the common stalk; glossy, with pale midribs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/122235417"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/206935142/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Juan Cruzado Cortés (juancruzado)"
+sha256 = "2d6720be03afc5356f959516b6e10960dbd04e39b8011c8354bc2639685dc83a"
+width = 1024
+height = 683
+note = "Leaflets from close by: the lopsided foot, coarse teeth and pale veins, with a ripe yellow olive-like fruit."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/109214415"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/184031841/large.jpeg"
+license = "CC BY 4.0"
+author = "Sunday Berlioz KAKPO (belsun)"
+sha256 = "98dda1b92dcf8c86963b020c98c5c69c65a9d6fc8ddd0ffda5a0007932b12ead"
+width = 768
+height = 1024
+note = "In bloom: loose, airy, cream-white sprays among the leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 8.0
+max = 20.0
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "A small to medium-sized, usually evergreen tree, up to 15(-30) m tall [the lower end is a judgement for a grown tree in the open; the upper one lies between the usual 15 and the extreme 30]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 8.0
+max = 20.0
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "round, large crown up to 10(-20) m in diameter"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "bole branchless for up to 7.5 m, up to 90 cm in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "simply pinnate, 20-40 cm long"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.035
+max = 0.1
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "(2-)3.5-10 cm × 1.2-4.0 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.012
+max = 0.04
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "(2-)3.5-10 cm × 1.2-4.0 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "petiole 2-7 cm long"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 8
+max = 19
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "leaflets 8-19"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://plantuse.plantnet.org/en/Azadirachta_indica_(PROSEA)"
+quote = "Fruit a 1(-2)-seeded drupe, ellipsoidal, 1-2 cm long"

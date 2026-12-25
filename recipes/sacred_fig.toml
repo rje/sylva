@@ -1,0 +1,127 @@
+# Sacred Fig (Ficus religiosa), the bodhi or peepal tree. Pale ribbed trunk, wide open crown of heart-shaped leaves with long tails that dangle on thin stalks.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/sacred_fig.toml.
+
+id = "sacred_fig"
+display_name = "Sacred Fig (Ficus religiosa)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 28211
+age = 1.0
+season = "summer"
+
+[growth]
+height = 17                     # full height (m)
+crown_radius = 7.6               # horizontal crown radius (m)
+crown_base = 0.2                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.62               # base trunk radius (m)
+root_flare = 0.42                  # basal flare strength [0..1.2]
+flare_lobes = 9
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.42                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 900               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.05, 0, 0.03]    # normalized trunk lean offset
+exposed_roots = 7                # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"             # drawn bark
+base_color = [0.35, 0.29, 0.235]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.19, 0.15, 0.12] # cracks, linear RGB [0..1]
+upper_color = [0.38, 0.325, 0.265]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.01           # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.05                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flutes = { count = 11, twist = 0.12, depth = 0.19, top = 3.5, fade = 0.9 } # hollows between the fused roots
+flare_decay = 11                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 21         # leaves per metre of shoot
+leaf_length = 0.145               # leaf or needle length (m)
+leaf_width = 0.1                # leaf or needle width (m)
+twig_length = 0.75                # length of a twig (m)
+canopy_density = 1.25             # twigs per fork of the outer branches
+summer_color = [0.045, 0.115, 0.032] # linear RGB [0..1]
+spring_color = [0.3, 0.13, 0.045]
+autumn_color = [0.065, 0.135, 0.036]
+sss_color = [0.34, 0.5, 0.1]    # light through the leaf, linear RGB [0..1]
+roughness = 0.26
+twig_color = [0.33, 0.29, 0.21]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+limbs = [6, 8]                    # main limbs
+limb_rise = [0.85, 1.1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.65, 0.95]
+limb_taper = 0.25
+limb_lift = 0.02
+limb_hold = 0.12
+arch = 0.2
+belt = 0.46                       # height of the widest part of the crown
+dome = 0.36                       # below 0.5 a full dome, above it a cone
+billows = 38
+billow_size = [0.16, 0.28]
+billow_flat = 0.6                 # height of a billow against its width
+gaps = 0.18                       # share of missing billows
+inner = 0.05
+skirt = [1.6, 0.7]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.008
+strands = 9
+strand_twist = 0.5
+leader = 0
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.007, 0.004]
+wander = 0.14
+leaf_angle = 62
+leaf_hang = 0.8
+flat = 0.1                        # 1 = leaves and shoots in one plane
+bunched = 0.1                    # leaves crowd at the ends of shoots
+opposite = false
+
+[broadleaf.leaf]
+outline = { rows = [[0.0, 0.0, 0.0], [0.01, -0.05, 0.42], [0.06, 0.02, 0.8], [0.17, 0.16, 1.0], [0.32, 0.33, 0.97], [0.48, 0.5, 0.74], [0.62, 0.64, 0.4], [0.74, 0.75, 0.13], [0.87, 0.87, 0.045], [1.0, 1.0, 0]] }
+petiole = 0.08
+fold = [0.04, 0.2]
+sag = [0.04, 0.2]
+veins = [7.5, 0.8, 0.9]           # pairs of side veins, lean, strength
+petiole_color = [0.36, 0.36, 0.13]
+
+[[broadleaf.fruit]]                # small figs in pairs, without stalks
+kind = "drupe"
+length = 0.0125
+width = 0.013
+count = [2, 2]
+stalk = 0.004
+every = 12.0
+chance = 0.55
+everywhere = 0.8
+summer = [0.2, 0.05, 0.06]
+autumn = [0.14, 0.22, 0.06]
+
+[individuals]
+height = [13.5, 23]
+crown_radius = [6.2, 10.5]
+trunk_radius = [0.48, 0.9]
+leaf_length = [0.115, 0.166]
+leaf_width = [0.094, 0.115]
+petiole_length = [0.072, 0.096]
