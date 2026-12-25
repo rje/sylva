@@ -711,6 +711,7 @@ Shoots whose leaves all come from the ground.
 |---|---|---|---|
 | `leaf` | text |  | Name in `[forb.leaf]`. |
 | `count` | number | `1.0` | `shoot_count` for the first kind. |
+| `stages` | list of [HerbStage](#herbstage) |  | The stages in which they are there, such as `["leafy"]` for a bulb that flowers without leaves. Empty: all. |
 | `leaves` | number | `8.0` | `leaves_per_shoot` for the first kind. |
 | `order` | [ForbOrder](#forborder) | `"spiral"` | After `leaves`. |
 | `rise` | 2 numbers | `[15.0, 60.0]` | Angle above the horizon of the outermost and the innermost leaf. |
@@ -728,6 +729,7 @@ Stems of one kind.
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
 | `count` | number | `5.0` | `stem_count` for the first kind. |
+| `stages` | list of [HerbStage](#herbstage) |  | The stages in which they stand. Empty: all but `leafy`, and that too with `always`. |
 | `height` | 2 numbers | `[0.75, 1.0]` | Height as a share of `growth.height`: least and most. |
 | `radius` | 2 numbers | `[1.0, 0.5]` | Radius of the foot relative to `growth.trunk_radius`, and of the tip relative to the foot. |
 | `color` | 3 numbers |  | After `radius`. |
@@ -1111,7 +1113,8 @@ Stalks bent over at the top, with hanging bells in `accent_color`.
 | `fit` | number |  | Parts beside each other on the ground share it out: each fills the cell between its neighbours, less a gap this wide. |
 | `ragged` | number | `0.0` | Jagged end of broken wood or a torn rim, as a share of the width. |
 | `cuts` | [CutForm](#cutform) |  | Splits from the margin toward the midrib. |
-| `color` | 3 numbers | `[0.2, 0.3, 0.1]` | After `ragged`. |
+| `teeth` | 2 numbers | `[0.0; 2]` | Teeth along each edge of a paddle: how many, and how deep, as a share of half its width. |
+| `color` | 3 numbers | `[0.2, 0.3, 0.1]` | After `teeth`. |
 | `old_color` | 3 numbers |  | Colour of the oldest, against `color` of the youngest. |
 | `foot_color` | 3 numbers |  | Colour at the foot, and up to which share of the length. |
 | `foot_to` | number | `0.3` | After `foot_color`. |

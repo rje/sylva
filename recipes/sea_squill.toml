@@ -67,6 +67,7 @@ grid = [16, 3]
 [[forb.tuft]]
 leaf = "withered"
 count = 1.0
+stages = ["leafy", "bloom"]          # gone once the new leaves are up
 leaves = 4.0
 rise = [2.0, 18.0]
 scale = [1.0, 0.8]

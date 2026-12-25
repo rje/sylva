@@ -8,7 +8,7 @@
 use crate::cards::{leaf_ref, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
 use crate::light;
 use crate::regions::{self, Glows};
-use crate::rays::{Scene, Solid};
+use crate::rays::{Caster, Scene, Solid, SunMaps};
 use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, plant_coverage, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView, Resolved};
 use glam::{Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
@@ -173,9 +173,9 @@ pub(crate) fn bake_impostor(
     let (mut summer, depths) = render(false);
     // What was drawn also casts the shadows.
     let solid = card_tex.as_ref().map(|(m, t)| [Solid::new(&[&asset.skeleton_mesh]), Solid::cut_out(m, &t[0], CARD_ALPHA_CUTOFF)]);
-    let sun = sun_reach(&summer, &depths, cell, ss, b.radius, &|p, sun| match &solid {
-        Some(s) => s.iter().any(|s| s.blocks((p + b.center).into(), sun.into())),
-        None => scene.blocks(p + b.center, sun),
+    let sun = sun_reach(&summer, &depths, cell, ss, &b, &match &solid {
+        Some([wood, cards]) => vec![wood as &dyn Caster, cards],
+        None => vec![scene as &dyn Caster],
     });
     // The plant itself, every twig in full, seen from `dir`.
     let covers = |dir: Vec3, winter: bool| plant_coverage(asset, b.center, b.radius, dir, 384, !winter);
@@ -196,9 +196,9 @@ pub(crate) fn bake_impostor(
     let winter = seasonal.filter(|_| card_tex.is_some()).map(|_| {
         let (bare, depths) = render(true);
         let scene = Scene::new(asset, false);
-        let sun = sun_reach(&bare, &depths, cell, ss, b.radius, &|p, sun| scene.blocks(p + b.center, sun));
+        let sun = sun_reach(&bare, &depths, cell, ss, &b, &[&scene]);
         let alpha = solve_alpha(&bare, cell, &b, &|d| covers(d, true));
-        let gain = light_gain(&stage.plant(asset, &scene, [&bark, &leaf, &accent], false), &bare, &sun, cell, &b, crown);
+        let gain = light_gain(&stage.plant(asset, &stage.shade(vec![&scene]), [&bark, &leaf, &accent], false), &bare, &sun, cell, &b, crown);
         let w = write_maps(asset, &bare, &sun, size, cell, &b, gain, &alpha);
         (WinterSet { albedo: w.albedo, normal: w.normal, depth: w.depth, orm: w.orm, sun: w.sun }, gain.2)
     });
@@ -264,12 +264,14 @@ fn reach(s: Vec4, sun: Vec3) -> f32 {
 ///
 /// A leaf on the south side of a crown is lit from the south and dark from the north; a linear function holds
 /// exactly that, survives mip-mapping, and unlike a shadow lookup cannot land on the wrong leaf.
-fn sun_reach(tiles: &[Vec<Option<Resolved>>], depths: &[Vec<f32>], cell: usize, ss: usize, r: f32, blocked: light::Blocked) -> Vec<Vec<Vec4>> {
+fn sun_reach(tiles: &[Vec<Option<Resolved>>], depths: &[Vec<f32>], cell: usize, ss: usize, b: &Bounds, casters: &[&dyn Caster]) -> Vec<Vec<Vec4>> {
+    let r = b.radius;
     let w = cell * ss;
     let suns: Vec<_> = (0..GRID * GRID)
         .filter(|k| (k % GRID + k / GRID).is_multiple_of(2))
         .map(|k| cell_frame(k % GRID, k / GRID).2)
         .collect();
+    let maps = SunMaps::new(b.center, r, &suns, casters.to_vec());
     let to_px = w as f32 * 0.5 / r;
     tiles
         .par_iter()
@@ -296,7 +298,7 @@ fn sun_reach(tiles: &[Vec<Option<Resolved>>], depths: &[Vec<f32>], cell: usize, 
                 for (j, sun) in suns.iter().enumerate() {
                     // Step off the surface on its sunny side: a thin blade must not shade its own back, which glows.
                     let q = pts[j % n.max(1)] + t.normal * (light::STEP * r * t.normal.dot(*sun).signum());
-                    let lit = if blocked(q, *sun) { 0.0 } else { 1.0 };
+                    let lit = if maps.blocks(q + b.center, *sun) { 0.0 } else { 1.0 };
                     let basis = sun.extend(1.0);
                     let weight = light::mean_sun(mean, *sun) + 0.1 * t.foliage + 0.02;
                     looks[j] = (basis, weight, lit);

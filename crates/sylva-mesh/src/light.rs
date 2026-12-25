@@ -2,7 +2,7 @@
 
 use crate::impostor::cell_frame;
 use crate::raster::{plant_visibility, BakeMaterial, GBuffer, OrthoView};
-use crate::rays::Scene;
+use crate::rays::{Caster, SunMaps};
 use glam::{Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
@@ -265,8 +265,8 @@ pub(crate) struct Stage {
 }
 
 impl Stage {
-    fn frame(&self, (right, up, fwd): (Vec3, Vec3, Vec3), px: usize) -> GBuffer {
-        let mut gb = GBuffer::new(px, px, 1, OrthoView { center: self.center, right, up, fwd, half: Vec2::splat(self.radius) });
+    fn frame(&self, (right, up, fwd): (Vec3, Vec3, Vec3), px: usize, every: usize) -> GBuffer {
+        let mut gb = GBuffer::sparse(px, every, OrthoView { center: self.center, right, up, fwd, half: Vec2::splat(self.radius) });
         gb.sky = Some(Vec4::W);
         gb
     }
@@ -274,10 +274,12 @@ impl Stage {
     /// Mean light towards the camera in every look, split as [`shade`] does. Light from wood all counts as the last part,
     /// the one that does not change with the leaves.
     pub fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), shadows: &Shadows) -> Vec<Sent> {
+        // Drawn at full size, or its textures would be read too coarsely. For the mean a part of its texels is enough.
+        let step = (px / crate::regions::WIDE).max(1);
         let views: Vec<GBuffer> = VIEWS
             .par_iter()
             .map(|&v| {
-                let mut gb = self.frame(cell_frame(v.0, v.1), px);
+                let mut gb = self.frame(cell_frame(v.0, v.1), px, step);
                 view(&mut gb);
                 gb
             })
@@ -289,12 +291,10 @@ impl Stage {
                 let mut shade_at = shadows.look(look);
                 let (gb, sun) = (&views[v], sun_dir(s));
                 let (mut sum, mut n) = (Sent::default(), 0.0f32);
-                // Drawn at full size, or its textures would be read too coarsely. For the mean a part of its texels is enough.
-                let step = (px / crate::regions::WIDE).max(1);
-                let texels = (0..px).step_by(step).flat_map(|y| (0..px).step_by(step).map(move |x| y * px + x));
-                for (i, p) in texels.map(|i| (i, &gb.px[i])).filter(|p| p.1.z.is_finite()) {
-                    let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * self.radius;
-                    let q = self.center + gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
+                let wide = px.div_ceil(step);
+                for (i, p) in gb.px.iter().enumerate().filter(|p| p.1.z.is_finite()) {
+                    let at = |i: usize| (((i * step) as f32 + 0.5) / px as f32 * 2.0 - 1.0) * self.radius;
+                    let q = self.center + gb.view.right * at(i % wide) - gb.view.up * at(i / wide) + gb.view.fwd * p.z;
                     let q = q + p.surface * (STEP * self.radius * p.surface.dot(sun).signum());
                     let sun_in = if shade_at.next(q, sun) { 0.0 } else { 1.0 };
                     let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: sun_in, sky: p.sky };
@@ -309,9 +309,14 @@ impl Stage {
             .collect()
     }
 
+    /// The shade of these things under each of the suns.
+    pub fn shade<'a>(&self, casters: Vec<&'a dyn Caster>) -> SunMaps<'a> {
+        SunMaps::new(self.center, self.radius, &std::array::from_fn::<_, { SUNS.len() }, _>(sun_dir), casters)
+    }
+
     /// Light from the plant itself, every twig in full. `mats` are wood, leaves, flowers and fruit.
-    pub fn plant(&self, asset: &GeneratedAsset, scene: &Scene, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<Vec3> {
-        self.measure(PLANT_PX, &self.draw_plant(asset, mats, foliage), &Shadows::new(&|p, sun| scene.blocks(p, sun), LOOKS.len())).iter().map(Sent::total).collect()
+    pub fn plant(&self, asset: &GeneratedAsset, maps: &SunMaps, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<Vec3> {
+        self.measure(PLANT_PX, &self.draw_plant(asset, mats, foliage), &Shadows::new(&|p, sun| maps.blocks(p, sun), LOOKS.len())).iter().map(Sent::total).collect()
     }
 
     /// Draws the plant itself into a frame [`PLANT_PX`] wide.

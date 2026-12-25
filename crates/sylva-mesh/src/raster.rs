@@ -100,6 +100,9 @@ impl MipTex {
             };
             (at(0, 0) * (1.0 - fx) + at(1, 0) * fx) * (1.0 - fy) + (at(0, 1) * (1.0 - fx) + at(1, 1) * fx) * fy
         };
+        if lod == l0 as f32 {
+            return bilinear(l0) / 255.0;
+        }
         let (a, b) = (bilinear(l0), bilinear(l0 + 1));
         (a + (b - a) * (lod - l0 as f32)) / 255.0
     }
@@ -168,11 +171,27 @@ pub struct OrthoView {
     pub half: Vec2,
 }
 
+/// Rounded up. Quicker than `f32::ceil`, which processors without an instruction for it work out in software.
+#[inline]
+pub(crate) fn round_up(x: f32) -> i32 {
+    let i = x as i32;
+    i + i32::from(x > i as f32)
+}
+
+/// Rounded down.
+#[inline]
+pub(crate) fn round_down(x: f32) -> i32 {
+    let i = x as i32;
+    i - i32::from(x < i as f32)
+}
+
 pub struct GBuffer {
     pub w: usize,
     pub h: usize,
     pub ss: usize,
     pub view: OrthoView,
+    /// Only every so many-th row and column is drawn and kept.
+    pub every: usize,
     pub px: Vec<GSample>,
     /// Only what lies this close to a given depth is drawn: one depth for each pixel, and the distance allowed.
     pub layer: Option<(Vec<f32>, f32)>,
@@ -198,7 +217,13 @@ pub struct Resolved {
 
 impl GBuffer {
     pub fn new(w: usize, h: usize, ss: usize, view: OrthoView) -> Self {
-        Self { w: w * ss, h: h * ss, ss, view, px: vec![EMPTY; w * h * ss * ss], layer: None, sky: None }
+        Self { w: w * ss, h: h * ss, ss, view, every: 1, px: vec![EMPTY; w * h * ss * ss], layer: None, sky: None }
+    }
+
+    /// A square view `w` wide of which only every `every`-th texel each way is wanted, drawn just as if all of them were.
+    pub fn sparse(w: usize, every: usize, view: OrthoView) -> Self {
+        let kept = w.div_ceil(every);
+        Self { w, h: w, ss: 1, view, every, px: vec![EMPTY; kept * kept], layer: None, sky: None }
     }
 
     /// World to (pixel x, pixel y, depth).
@@ -226,11 +251,15 @@ impl GBuffer {
         let to_px = self.projection() * Affine3A::from_mat4(xf);
         let count = tris.map_or(mesh.indices.len() / 3, <[u32]>::len);
         let (wf, hf) = (self.w as f32, self.h as f32);
+        let kept = self.w.div_ceil(self.every);
+        // Corners are shared: all are moved at once if all are needed.
+        let place = |p: &Vec3| Vec3::from(to_px.transform_point3a((*p).into()));
+        let moved: Vec<Vec3> = if tris.is_none() { mesh.positions.iter().map(place).collect() } else { Vec::new() };
         for k in 0..count {
             let t = tris.map_or(k, |l| l[k] as usize) * 3;
             let ix = [mesh.indices[t] as usize, mesh.indices[t + 1] as usize, mesh.indices[t + 2] as usize];
             // Most needles cover no pixel centre, so nothing else is worked out until one is known to be covered.
-            let s = ix.map(|i| Vec3::from(to_px.transform_point3a(mesh.positions[i].into())));
+            let s = if tris.is_none() { ix.map(|i| moved[i]) } else { ix.map(|i| place(&mesh.positions[i])) };
             let min_x = s[0].x.min(s[1].x).min(s[2].x);
             let max_x = s[0].x.max(s[1].x).max(s[2].x);
             let min_y = s[0].y.min(s[1].y).min(s[2].y);
@@ -243,10 +272,12 @@ impl GBuffer {
                 continue;
             }
             // Pixel centres covered by the bounding box; most needle triangles cover none.
-            let x0 = (min_x - 0.5).ceil().max(0.0) as i32;
-            let x1 = (max_x - 0.5).floor().min(wf - 1.0) as i32;
-            let y0 = (min_y - 0.5).ceil().max(0.0) as i32;
-            let y1 = (max_y - 0.5).floor().min(hf - 1.0) as i32;
+            let x0 = round_up((min_x - 0.5).max(0.0));
+            let x1 = round_down((max_x - 0.5).min(wf - 1.0));
+            let y0 = round_up((min_y - 0.5).max(0.0));
+            let y1 = round_down((max_y - 0.5).min(hf - 1.0));
+            let every = self.every as i32;
+            let (x0, y0) = ((x0 + every - 1) / every * every, (y0 + every - 1) / every * every);
             if x1 < x0 || y1 < y0 {
                 continue;
             }
@@ -293,9 +324,9 @@ impl GBuffer {
                 (0..n as usize).map(|k| tex.alpha(st + long * ((k as f32 + 1.0) / (n + 1.0) - 0.5), lod)).sum::<f32>() / n
             };
 
-            for py in y0..=y1 {
+            for py in (y0..=y1).step_by(self.every) {
                 let fy = py as f32 + 0.5;
-                for px in x0..=x1 {
+                for px in (x0..=x1).step_by(self.every) {
                     let fx = px as f32 + 0.5;
                     let b0 = ((s[1].x - fx) * (s[2].y - fy) - (s[2].x - fx) * (s[1].y - fy)) * inv;
                     let b1 = ((s[2].x - fx) * (s[0].y - fy) - (s[0].x - fx) * (s[2].y - fy)) * inv;
@@ -304,7 +335,7 @@ impl GBuffer {
                         continue;
                     }
                     let z = b0 * s[0].z + b1 * s[1].z + b2 * s[2].z;
-                    let i = py as usize * self.w + px as usize;
+                    let i = py as usize / self.every * kept + px as usize / self.every;
                     if z <= self.px[i].z || self.layer.as_ref().is_some_and(|(at, reach)| (z - at[i]).abs() > *reach) {
                         continue;
                     }
@@ -473,14 +504,15 @@ pub fn plant_visibility(asset: &GeneratedAsset, center: Vec3, r: f32, frame: (Ve
         for (triangle, t) in m.indices.as_chunks::<3>().0.iter().enumerate() {
             let [a, b, c] = t.map(|i| at[i as usize]);
             let [pa, pb, pc] = [a, b, c].map(Vec3::truncate);
-            let (lo, hi) = (pa.min(pb).min(pc).ceil().max(Vec2::ZERO), pa.max(pb).max(pc).floor().min(top));
-            if hi.x < lo.x || hi.y < lo.y {
+            let (lo, hi) = (pa.min(pb).min(pc).max(Vec2::ZERO), pa.max(pb).max(pc).min(top));
+            let (x0, x1, y0, y1) = (round_up(lo.x), round_down(hi.x), round_up(lo.y), round_down(hi.y));
+            if x1 < x0 || y1 < y0 {
                 continue;
             }
             let area = (pb - pa).perp_dot(pc - pa);
             let side = area.signum();
-            for y in lo.y as usize..=hi.y as usize {
-                for x in lo.x as usize..=hi.x as usize {
+            for y in y0 as usize..=y1 as usize {
+                for x in x0 as usize..=x1 as usize {
                     let q = Vec2::new(x as f32, y as f32);
                     let (wc, wa, wb) = ((pb - pa).perp_dot(q - pa), (pc - pb).perp_dot(q - pb), (pa - pc).perp_dot(q - pc));
                     if wc * side >= 0.0 && wa * side >= 0.0 && wb * side >= 0.0 && area != 0.0 {

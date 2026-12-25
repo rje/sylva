@@ -124,6 +124,8 @@ pub struct PartForm {
     /// Jagged end of broken wood or a torn rim, as a share of the width.
     pub ragged: f32,
     pub cuts: Option<CutForm>,
+    /// Teeth along each edge of a paddle: how many, and how deep, as a share of half its width.
+    pub teeth: [f32; 2],
 
     pub color: [f32; 3],
     /// Colour of the oldest, against `color` of the youngest.
@@ -379,6 +381,7 @@ impl Default for PartForm {
             fit: None,
             ragged: 0.0,
             cuts: None,
+            teeth: [0.0; 2],
             color: [0.2, 0.3, 0.1],
             old_color: None,
             foot_color: None,

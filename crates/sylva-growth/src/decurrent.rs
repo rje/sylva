@@ -31,14 +31,16 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let (g, form) = (&recipe.growth, &recipe.broadleaf.crown);
     let grown = crate::grown(age);
     // A stem must thicken faster than it lengthens to carry its own weight, so young ones are slender.
-    let (height, spread, r_base) = (g.height * grown, g.crown_radius * grown, g.trunk_radius * grown.powf(1.3));
+    let (height, spread, mut r_base) = (g.height * grown, g.crown_radius * grown, g.trunk_radius * grown.powf(1.3));
     let share = crate::twig_share(grown);
     graph.youth = 1.0 - share;
     let twig = recipe.foliage.twig_length * share;
 
     let step = (spread * 0.045).clamp(0.12 * share, 0.45f32.max(spread * 0.02));
     let light = light_cloud(recipe, &mut rng, height, spread, twig, grown);
-    let mut nodes = colonise(recipe, &mut rng, height, spread, step, &light, crown_base(recipe, grown));
+    let (mut nodes, trunks) = colonise(recipe, &mut rng, height, spread, step, &light, crown_base(recipe, grown));
+    // Several trunks share a low foot, not a bole as stout as a single trunk's.
+    r_base *= if trunks > 1 { 0.84 } else { 1.0 };
 
     // Children always follow their parent, so one pass back to front adds up the ends.
     for i in (1..nodes.len()).rev() {
@@ -505,7 +507,7 @@ fn skirt([inner, drop]: [f32; 2], base: f32, height: f32, spread: f32, p: Vec3) 
     height * base * (inner - drop * (p.x.hypot(p.z) / spread).min(1.0))
 }
 
-fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f32, step: f32, light: &[Vec3], base: f32) -> Vec<Node> {
+fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f32, step: f32, light: &[Vec3], base: f32) -> (Vec<Node>, u32) {
     let (g, form) = (&recipe.growth, &recipe.broadleaf.crown);
     let mut nodes = vec![Node { at: Vec3::ZERO, dir: Vec3::Y, parent: 0, kids: vec![], ends: 0.0 }];
     let add = |nodes: &mut Vec<Node>, parent: usize, at: Vec3| {
@@ -522,8 +524,8 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
     let mut dir = Vec3::Y;
     let mut top = 0;
     let trunks = if form.trunks[1] > 1 { rng.range_u32(form.trunks[0].max(1), form.trunks[1]) } else { 1 };
-    // They part above the swell of the roots, or the foot of one would show beside the other.
-    let foot = if trunks > 1 { (height * form.part).max(step * 0.5).max(g.trunk_radius * height / g.height).min(fork) } else { fork };
+    // They part where the foot is still wide enough to hide where each one starts.
+    let foot = if trunks > 1 { (height * form.part).max(step * 0.5).max(0.5 * g.trunk_radius * height / g.height).min(fork) } else { fork };
     while nodes[top].at.y < foot {
         dir = (dir + lean * 0.12 + rng.unit_vec3() * (0.10 * g.gnarl) + Vec3::Y * 0.1).normalize();
         let at = nodes[top].at + dir * step;
@@ -646,5 +648,5 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
             near[i].1 > eat * eat
         });
     }
-    nodes
+    (nodes, trunks)
 }

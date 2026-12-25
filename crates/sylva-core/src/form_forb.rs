@@ -490,6 +490,9 @@ impl Default for ForbBranches {
 pub struct ForbStem {
     /// `stem_count` for the first kind.
     pub count: f32,
+    /// The stages in which they stand. Empty: all but `leafy`, and that too with `always`.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub stages: Vec<HerbStage>,
     /// Height as a share of `growth.height`: least and most.
     pub height: [f32; 2],
     /// Radius of the foot relative to `growth.trunk_radius`, and of the tip relative to the foot.
@@ -534,6 +537,7 @@ impl Default for ForbStem {
     fn default() -> Self {
         Self {
             count: 5.0,
+            stages: Vec::new(),
             height: [0.75, 1.0],
             radius: [1.0, 0.5],
             color: None,
@@ -565,6 +569,9 @@ pub struct ForbTuft {
     pub leaf: String,
     /// `shoot_count` for the first kind.
     pub count: f32,
+    /// The stages in which they are there, such as `["leafy"]` for a bulb that flowers without leaves. Empty: all.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub stages: Vec<HerbStage>,
     /// `leaves_per_shoot` for the first kind.
     pub leaves: f32,
     pub order: ForbOrder,
@@ -588,6 +595,7 @@ impl Default for ForbTuft {
         Self {
             leaf: String::new(),
             count: 1.0,
+            stages: Vec::new(),
             leaves: 8.0,
             order: ForbOrder::Spiral,
             rise: [15.0, 60.0],

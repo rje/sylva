@@ -1323,6 +1323,9 @@ impl<'a> Solid<'a> {
             for w in splits.windows(2) {
                 let (from, to) = (w[0], w[1]);
                 let columns = (((to.0 - from.0) * form.rings as f32 * if draft { 0.5 } else { 1.0 }).ceil() as usize).max(if form.cuts.is_some_and(|c| c.round > 0.0) { 4 } else { 2 });
+                // Each tooth has a column at its foot and one at its tip.
+                let teeth = if draft { 0 } else { (form.teeth[0] * (to.0 - from.0)).round() as usize };
+                let columns = if teeth > 0 { 2 * teeth * columns.div_ceil(2 * teeth) } else { columns };
                 let cut = from.1.max(to.1) > 0.01;
                 let (hang, short, twist) = if cut { (rng.next_f32().powi(2), 1.0 - 0.16 * rng.next_f32() * form.uneven, rng.signed()) } else { (0.0, 1.0, 0.0) };
                 let c = form.cuts;
@@ -1333,14 +1336,17 @@ impl<'a> Solid<'a> {
                     let t = mix(from.0, to.0, q);
                     let depth = mix(from.1, to.1, q);
                     let half = curve(&form.outline, t).max(0.0) * self.half * short;
+                    let notch = if teeth > 0 { form.teeth[1] * (2.0 * (q * teeth as f32).fract() - 1.0).abs() } else { 0.0 };
                     let (mut x, mut y) = (0.0f32, 0.0f32);
                     let mut s0 = 0.0;
                     for j in 0..=across {
                         let s = (j as f32 / across as f32).powf(0.85);
                         let open = if depth > 0.0 { smooth((s - 1.0 + depth) / depth.max(0.05) * 1.3) } else { 0.0 };
                         let angle = fold * (1.0 - 0.35 * s) - droop * open * s;
-                        x += (s - s0) * half * angle.cos();
-                        y += (s - s0) * half * angle.sin();
+                        // Only the rim is toothed.
+                        let reach = half * (s - s0) * (1.0 - if j == across { notch * s / (s - s0) } else { 0.0 }).max(0.05);
+                        x += reach * angle.cos();
+                        y += reach * angle.sin();
                         s0 = s;
                         // Toward its end a strip narrows.
                         let narrow = c.map_or(0.0, |c| c.gap * open + c.round * (1.0 - c.gap) * (((s - 0.6) / 0.4).clamp(0.0, 1.0)).powi(3) * f32::from(u8::from(cut)));

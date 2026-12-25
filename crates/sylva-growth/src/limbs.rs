@@ -454,8 +454,11 @@ fn fork(nodes: &mut Nodes, seats: &[(Vec3, Vec3)], from: usize, r: &mut LineageR
         // Nothing grows back the way it came: it leaves from further down instead.
         while on > from {
             let (at, before) = (nodes.0[on].at, nodes.0[nodes.0[on].parent].at);
-            let turn = (at - before).normalize_or_zero().dot((seat - at).normalize_or_zero());
-            if turn > -0.4 || before.distance(seat) < 0.03 {
+            let to = (seat - at).normalize_or_zero();
+            // At an elbow both the wood that leads here and the wood that goes on have a say.
+            let on_from_here = nodes.0[on].kids.first().map_or(1.0, |&k| (nodes.0[k].at - at).normalize_or_zero().dot(to));
+            let turn = (at - before).normalize_or_zero().dot(to).min(on_from_here);
+            if turn > -0.35 || before.distance(seat) < 0.03 {
                 break;
             }
             on = nodes.0[on].parent;

@@ -114,7 +114,11 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         runner(&mut plant.body, &look, foot, i, form.runners[1], &mut rng);
     }
 
+    let there = |stages: &[HerbStage]| stages.is_empty() || stages.contains(&look.stage);
     for (k, t) in form.tuft.iter().enumerate() {
+        if !there(&t.stages) {
+            continue;
+        }
         let n = look.count((k == 0).then_some("shoot_count"), t.count);
         let variants = (t.variants as usize).min(n).clamp(1, if draft { 2 } else { 12 });
         let parts: Vec<_> = (0..variants)
@@ -137,7 +141,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
 
     for (k, s) in form.stem.iter().enumerate() {
         let bare = matches!(look.stage, HerbStage::Leafy | HerbStage::Cut);
-        if look.stage == HerbStage::Cut || (bare && !s.always) {
+        if look.stage == HerbStage::Cut || !there(&s.stages) || (bare && !s.always && s.stages.is_empty()) {
             continue;
         }
         let n = look.count((k == 0).then_some("stem_count"), s.count);

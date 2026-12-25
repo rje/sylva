@@ -4,7 +4,7 @@
 use glam::{Mat4, Vec2, Vec3};
 use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
 use crate::light::{luma, solve_light, Blocked, Sent, Shadows, Stage, Tint};
-use crate::rays::Solid;
+use crate::rays::{Caster, Solid};
 use crate::raster::{BakeMaterial, GBuffer, MipTex};
 use crate::regions::Glows;
 use crate::impostor::bake_impostor;
@@ -109,11 +109,12 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     let src = SourceTextures::new(asset);
     let bounds = crate::impostor::measure_bounds(asset);
     let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset) };
-    let shine = stage.plant(asset, &sky.scene, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
+    let maps = stage.shade(vec![&sky.scene]);
+    let shine = stage.plant(asset, &maps, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
     let tall = [0.0, asset.graph.height().max(0.1)];
     let glows = {
         let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
-        crate::regions::measure(&stage, tall, crate::light::PLANT_PX, &stage.draw_plant(asset, [&bark, &leaf, &accent], true), &Shadows::new(&|p, sun| sky.scene.blocks(p, sun), crate::regions::LOOKS), &|_| true)
+        crate::regions::measure(&stage, tall, crate::light::PLANT_PX, &stage.draw_plant(asset, [&bark, &leaf, &accent], true), &Shadows::new(&|p, sun| maps.blocks(p, sun), crate::regions::LOOKS), &|_| true)
     };
     let (mut levels, mut atlas) = if direct {
         let mut levels = build_specialized_lod_chain(asset);
@@ -234,7 +235,8 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
             };
             let mut solid = vec![Solid::new(&[skin])];
             solid.extend(cards.zip(on_skin.as_ref()).map(|(m, (_, card))| Solid::cut_out(m, card.albedo.unwrap(), CARD_ALPHA_CUTOFF)));
-            stage.measure(px, &draw, &Shadows::new(&|p, sun| solid.iter().any(|s| s.blocks(p.into(), sun.into())), crate::light::LOOKS.len()))
+            let maps = stage.shade(solid.iter().map(|s| s as &dyn Caster).collect());
+            stage.measure(px, &draw, &Shadows::new(&|p, sun| maps.blocks(p, sun), crate::light::LOOKS.len()))
         };
         let cards = on_skin.as_ref().map(|c| &c.0[l]);
         let tint = Tint::solve(shine, &light(mesh, cards), &light(&Tint::upward(mesh), cards.map(Tint::upward).as_ref()), 1.0);
@@ -253,7 +255,8 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
                 gb.draw(cards, None, Mat4::IDENTITY, Vec3::ONE, card);
             }
         };
-        fit_regions(stage, height, glows, px, &mut parts, true, &draw, &|p, sun| solid.iter().any(|s| s.blocks(p.into(), sun.into())));
+        let maps = stage.shade(solid.iter().map(|s| s as &dyn Caster).collect());
+        fit_regions(stage, height, glows, px, &mut parts, true, &draw, &|p, sun| maps.blocks(p, sun));
         if on_skin.is_some() {
             *far = parts.pop().unwrap();
         }
@@ -324,7 +327,8 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
             gb.draw(cards, None, Mat4::IDENTITY, Vec3::ONE, &card);
         };
         let solid: Vec<_> = parts.iter().map(|(wood, cards)| [Solid::new(&[wood]), Solid::cut_out(cards, &tex[0], CARD_ALPHA_CUTOFF)]).collect();
-        let dark: Vec<_> = solid.iter().map(|two| |p: Vec3, sun: Vec3| two.iter().any(|s| s.blocks(p.into(), sun.into()))).collect();
+        let maps: Vec<_> = solid.iter().map(|[wood, cards]| stage.shade(vec![wood, cards])).collect();
+        let dark: Vec<_> = maps.iter().map(|m| |p: Vec3, sun: Vec3| m.blocks(p, sun)).collect();
         let shadows: Vec<Shadows> = dark.iter().map(|d| Shadows::new(d, crate::light::LOOKS.len())).collect();
         let light = |flat: f32, parts: &[(MeshData, MeshData)]| -> Vec<Vec<Sent>> {
             let normal = MipTex::new(&flatten(&atlas.normal, flat));
@@ -380,7 +384,8 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
         let mut parts = [level.mesh.split_by_material(0), level.mesh.split_by_material(1)];
         let other = level.mesh.split_by_material(2);
         let solid = [Solid::new(&[&parts[0]]), Solid::cut_out(&parts[1], &tex[0], CARD_ALPHA_CUTOFF)];
-        fit_regions(stage, height, glows, px, &mut parts, stage.all_body, &draw, &|p, sun| solid.iter().any(|s| s.blocks(p.into(), sun.into())));
+        let maps = stage.shade(vec![&solid[0], &solid[1]]);
+        fit_regions(stage, height, glows, px, &mut parts, stage.all_body, &draw, &|p, sun| maps.blocks(p, sun));
         let [mut mesh, cards] = parts;
         mesh.append(&cards);
         mesh.append(&other);

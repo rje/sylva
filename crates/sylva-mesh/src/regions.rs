@@ -88,7 +88,7 @@ pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&
         .par_iter()
         .map(|&(col, row)| {
             let (right, up, fwd) = cell_frame(col, row);
-            let mut gb = GBuffer::new(px, px, 1, OrthoView { center: stage.center, right, up, fwd, half: Vec2::splat(stage.radius) });
+            let mut gb = GBuffer::sparse(px, step, OrthoView { center: stage.center, right, up, fwd, half: Vec2::splat(stage.radius) });
             gb.sky = Some(Vec4::W);
             draw(&mut gb);
             gb
@@ -100,13 +100,13 @@ pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&
             let (gb, sun) = (&seen[look / SUNS], sun_dir(look % SUNS));
             let mut out = [Glow::default(); REGIONS];
             let mut shade_at = shadows.look(look);
-            for i in (0..px).step_by(step).flat_map(|y| (0..px).step_by(step).map(move |x| y * px + x)) {
-                let p = &gb.px[i];
+            let wide = px.div_ceil(step);
+            for (i, p) in gb.px.iter().enumerate() {
                 if !p.z.is_finite() {
                     continue;
                 }
-                let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * stage.radius;
-                let q = stage.center + gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
+                let at = |i: usize| (((i * step) as f32 + 0.5) / px as f32 * 2.0 - 1.0) * stage.radius;
+                let q = stage.center + gb.view.right * at(i % wide) - gb.view.up * at(i / wide) + gb.view.fwd * p.z;
                 let from = q + p.surface * (STEP * stage.radius * p.surface.dot(sun).signum());
                 let arrives = if shade_at.next(from, sun) { 0.0 } else { 1.0 };
                 let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: arrives, sky: p.sky };

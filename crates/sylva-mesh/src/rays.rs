@@ -1,6 +1,6 @@
 //! Does anything stand between a point and the light? Rays against the plant itself, or against the cards that stand in for it.
 
-use crate::raster::MipTex;
+use crate::raster::{round_down, round_up, MipTex};
 use glam::{Affine3A, Vec2, Vec3, Vec3A};
 use rayon::prelude::*;
 use sylva_core::{GeneratedAsset, MeshData};
@@ -52,8 +52,8 @@ impl Tree {
         self.split(boxes, from + half, to);
     }
 
-    /// Whether `hit` holds for any item whose box the ray passes.
-    fn any(&self, from: Vec3A, dir: Vec3A, mut hit: impl FnMut(u32) -> bool) -> bool {
+    /// Whether `hit` holds for any item whose box the ray passes before `most` times `dir`.
+    fn any(&self, from: Vec3A, dir: Vec3A, most: f32, mut hit: impl FnMut(u32) -> bool) -> bool {
         if self.nodes.is_empty() {
             return false;
         }
@@ -65,7 +65,7 @@ impl Tree {
             let i = stack[n];
             let node = &self.nodes[i as usize];
             let (a, b) = ((node.lo - from) * inv, (node.hi - from) * inv);
-            if a.min(b).max_element().max(0.0) > a.max(b).min_element() {
+            if a.min(b).max_element().max(0.0) > a.max(b).min_element().min(most) {
                 continue;
             }
             if node.count > 0 {
@@ -86,6 +86,8 @@ impl Tree {
 pub(crate) struct Solid<'a> {
     tree: Tree,
     tris: Vec<[Vec3A; 3]>,
+    /// The same triangles by their corners, to move each corner only once.
+    corners: (Vec<Vec3A>, Vec<[u32; 3]>),
     /// Cards let light through where their texture is empty: a coordinate and two edges for each triangle, the texture, and the least alpha that blocks.
     holes: Option<(Vec<[Vec2; 3]>, &'a MipTex, f32)>,
 }
@@ -98,16 +100,26 @@ impl<'a> Solid<'a> {
 
     pub fn new(meshes: &[&MeshData]) -> Self {
         let mut tris = Vec::new();
+        let mut corners = (Vec::new(), Vec::new());
         for m in meshes {
+            let first = corners.0.len() as u32;
+            corners.0.extend(m.positions.iter().map(|p| Vec3A::from(*p)));
+            corners.1.extend(m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| i + first)));
             tris.extend(m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| Vec3A::from(m.positions[i as usize]))));
         }
         let boxes: Vec<_> = tris.iter().map(|t| (t[0].min(t[1]).min(t[2]), t[0].max(t[1]).max(t[2]))).collect();
         let tris = tris.iter().map(|t| [t[0], t[1] - t[0], t[2] - t[0]]).collect();
-        Self { tree: Tree::new(&boxes), tris, holes: None }
+        Self { tree: Tree::new(&boxes), tris, corners, holes: None }
     }
 
+    #[cfg(test)]
     pub fn blocks(&self, from: Vec3A, dir: Vec3A) -> bool {
-        self.tree.any(from, dir, |k| {
+        self.within(from, dir, f32::INFINITY)
+    }
+
+    /// Whether anything stands in the way before `most` times `dir`.
+    fn within(&self, from: Vec3A, dir: Vec3A, most: f32) -> bool {
+        self.tree.any(from, dir, most, |k| {
             // Möller and Trumbore.
             let [a, e1, e2] = self.tris[k as usize];
             let p = dir.cross(e2);
@@ -116,7 +128,8 @@ impl<'a> Solid<'a> {
             let u = s.dot(p) * inv;
             let q = s.cross(e1);
             let v = dir.dot(q) * inv;
-            u >= 0.0 && v >= 0.0 && u + v <= 1.0 && e2.dot(q) * inv > 0.0 && self.holes.as_ref().is_none_or(|(uvs, tex, cut)| {
+            let t = e2.dot(q) * inv;
+            u >= 0.0 && v >= 0.0 && u + v <= 1.0 && t > 0.0 && t < most && self.holes.as_ref().is_none_or(|(uvs, tex, cut)| {
                 let [at, eu, ev] = uvs[k as usize];
                 tex.alpha(at + eu * u + ev * v, 0.0) >= *cut
             })
@@ -155,12 +168,130 @@ impl Scene {
     }
 
     pub fn blocks(&self, from: Vec3, dir: Vec3) -> bool {
-        let (from, dir) = (Vec3A::from(from), Vec3A::from(dir));
-        self.body.blocks(from, dir)
-            || self.tree.any(from, dir, |i| {
+        self.within(from.into(), dir.into(), f32::INFINITY)
+    }
+
+    fn within(&self, from: Vec3A, dir: Vec3A, most: f32) -> bool {
+        self.body.within(from, dir, most)
+            || self.tree.any(from, dir, most, |i| {
                 let (k, back) = &self.placed[i as usize];
-                self.parts[*k].blocks(back.transform_point3a(from), back.transform_vector3a(dir))
+                self.parts[*k].within(back.transform_point3a(from), back.transform_vector3a(dir), most)
             })
+    }
+}
+
+/// What can stand in the light.
+pub(crate) trait Caster: Sync {
+    fn within(&self, from: Vec3A, dir: Vec3A, most: f32) -> bool;
+    fn cast(&self, onto: &mut SunMap);
+}
+
+impl Caster for Solid<'_> {
+    fn within(&self, from: Vec3A, dir: Vec3A, most: f32) -> bool {
+        self.within(from, dir, most)
+    }
+
+    fn cast(&self, onto: &mut SunMap) {
+        onto.draw(self, &Affine3A::IDENTITY);
+    }
+}
+
+impl Caster for Scene {
+    fn within(&self, from: Vec3A, dir: Vec3A, most: f32) -> bool {
+        self.within(from, dir, most)
+    }
+
+    fn cast(&self, onto: &mut SunMap) {
+        self.body.cast(onto);
+        for (k, back) in &self.placed {
+            onto.draw(&self.parts[*k], &back.inverse());
+        }
+    }
+}
+
+/// The height of the surface nearest one sun, over a square that holds the whole plant.
+pub(crate) struct SunMap {
+    sun: Vec3,
+    /// From the world to a column, a row and a height toward the sun.
+    to_px: Affine3A,
+    high: Vec<f32>,
+}
+
+impl SunMap {
+    fn draw(&mut self, s: &Solid, place: &Affine3A) {
+        let xf = self.to_px * *place;
+        // Points of the grid stand in the middle of its squares.
+        let moved: Vec<Vec3A> = s.corners.0.iter().map(|p| xf.transform_point3a(*p) - Vec3A::new(0.5, 0.5, 0.0)).collect();
+        let last = Vec3A::splat(SunMaps::PX as f32 - 1.0);
+        for (k, t) in s.corners.1.iter().enumerate() {
+            let [a, b, c] = t.map(|i| moved[i as usize]);
+            let (lo, hi) = (a.min(b).min(c).max(Vec3A::ZERO), a.max(b).max(c).min(last));
+            let (x0, x1, y0, y1) = (round_up(lo.x), round_down(hi.x), round_up(lo.y), round_down(hi.y));
+            // Most needles cover no point of the grid.
+            if x1 < x0 || y1 < y0 {
+                continue;
+            }
+            let (e1, e2) = (b - a, c - a);
+            let area = e1.x * e2.y - e2.x * e1.y;
+            if area.abs() < 1e-9 {
+                continue;
+            }
+            for y in y0 as usize..=y1 as usize {
+                for x in x0 as usize..=x1 as usize {
+                    let (dx, dy) = (x as f32 - a.x, y as f32 - a.y);
+                    let (u, v) = ((dx * e2.y - e2.x * dy) / area, (e1.x * dy - dx * e1.y) / area);
+                    if u < 0.0 || v < 0.0 || u + v > 1.0 {
+                        continue;
+                    }
+                    let (at, z) = (&mut self.high[y * SunMaps::PX + x], a.z + e1.z * u + e2.z * v);
+                    if z > *at && s.holes.as_ref().is_none_or(|(uvs, tex, cut)| tex.alpha(uvs[k][0] + uvs[k][1] * u + uvs[k][2] * v, 0.0) >= *cut) {
+                        *at = z;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/// Tells for a few suns, and for any number of points, whether anything stands in the light.
+///
+/// What is far in front of a point is looked up in a map of the surfaces nearest the sun. Only the last bit of the way is
+/// searched ray by ray, where a map would mistake a surface for its own shadow.
+pub(crate) struct SunMaps<'a> {
+    casters: Vec<&'a dyn Caster>,
+    maps: Vec<SunMap>,
+    near: f32,
+}
+
+impl<'a> SunMaps<'a> {
+    const PX: usize = 1024;
+
+    pub fn new(center: Vec3, radius: f32, suns: &[Vec3], casters: Vec<&'a dyn Caster>) -> Self {
+        let half = Self::PX as f32 * 0.5;
+        let maps = suns
+            .par_iter()
+            .map(|&sun| {
+                let (x, y) = sun.any_orthonormal_pair();
+                let turn = glam::Mat3::from_cols(x * (half / radius), y * (half / radius), sun).transpose();
+                let to_px = Affine3A::from_mat3_translation(turn, Vec3::new(half, half, 0.0) - turn * center);
+                let mut map = SunMap { sun, to_px, high: vec![f32::NEG_INFINITY; Self::PX * Self::PX] };
+                casters.iter().for_each(|c| c.cast(&mut map));
+                map
+            })
+            .collect();
+        Self { casters, maps, near: 4.0 * radius / half }
+    }
+
+    pub fn blocks(&self, from: Vec3, sun: Vec3) -> bool {
+        let map = self.maps.iter().find(|m| m.sun == sun).expect("a map for every sun");
+        let at = map.to_px.transform_point3(from);
+        let side = 0.0..Self::PX as f32;
+        let mapped = side.contains(&at.x) && side.contains(&at.y);
+        if mapped && map.high[at.y as usize * Self::PX + at.x as usize] > at.z + self.near {
+            return true;
+        }
+        let most = if mapped { self.near } else { f32::INFINITY };
+        self.casters.iter().any(|c| c.within(from.into(), sun.into(), most))
     }
 }
 
@@ -187,7 +318,7 @@ mod tests {
             m.indices.extend([i * 3, i * 3 + 1, i * 3 + 2]);
         }
         let s = Solid::new(&[&m]);
-        let plain = Solid { tree: Tree { nodes: vec![Node { lo: Vec3A::splat(-9.0), hi: Vec3A::splat(9.0), at: 0, count: 300 }], order: (0..300).collect() }, tris: s.tris.clone(), holes: None };
+        let plain = Solid { tree: Tree { nodes: vec![Node { lo: Vec3A::splat(-9.0), hi: Vec3A::splat(9.0), at: 0, count: 300 }], order: (0..300).collect() }, tris: s.tris.clone(), corners: s.corners.clone(), holes: None };
         let mut hits = 0;
         for i in 0..40 {
             for d in directions() {
@@ -197,6 +328,32 @@ mod tests {
             }
         }
         assert!(hits > 100);
+    }
+
+    #[test]
+    fn maps_of_the_sun_agree_with_rays() {
+        let mut m = MeshData::default();
+        for i in 0..400u32 {
+            let f = |k: u32| (((i * 7 + k) as f32 * 12.9898).sin() * 43.7).rem_euclid(1.0) - 0.5;
+            let p = Vec3::new(f(0), f(1), f(2));
+            m.positions.extend([p, p + Vec3::new(f(3), f(4), 0.0) * 0.3, p + Vec3::new(0.0, f(5), f(6)) * 0.3]);
+            m.indices.extend([i * 3, i * 3 + 1, i * 3 + 2]);
+        }
+        let s = Solid::new(&[&m]);
+        let suns: Vec<Vec3> = directions().step_by(9).collect();
+        let maps = SunMaps::new(Vec3::ZERO, 1.0, &suns, vec![&s]);
+        let (mut dark, mut wrong, mut all) = (0, 0, 0);
+        for (i, sun) in (0..400).flat_map(|i| suns.iter().map(move |s| (i, s))) {
+            // Just off the middle of a triangle, as when it is lit.
+            let [a, b, c] = [0, 1, 2].map(|k| m.positions[i * 3 + k]);
+            let n = (b - a).cross(c - a).normalize_or_zero();
+            let from = (a + b + c) / 3.0 + n * (0.0005 * n.dot(*sun).signum());
+            let truth = s.blocks(from.into(), (*sun).into());
+            (dark, wrong, all) = (dark + truth as u32, wrong + (truth != maps.blocks(from, *sun)) as u32, all + 1);
+        }
+        assert!(dark > all / 5 && dark < all * 4 / 5, "{dark} of {all}");
+        // They may differ within half a step of the grid from an edge.
+        assert!(wrong * 100 < all * 3, "{wrong} of {all}");
     }
 
     #[test]
