@@ -1,0 +1,137 @@
+species = "Hosta sieboldiana"
+genus = "Hosta"
+name = "Siebold's plantain lily"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Damp, shady slopes and wood edges in Japan; a common plant of shady gardens and tubs."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A wide, low mound of large leaves that overlap like roof tiles, outermost leaves hanging to the ground, about twice as wide as high. In summer, straight flower stalks rise just above the leaves."
+branching = "None. All leaves and flower stalks rise from the ground."
+bark = "none"
+leaves = "Very broad egg shape to nearly round with a heart-shaped foot and a short sudden point, 30 to 43 cm long and 23 to 25 cm wide, thick, blue-green to grey-green with a waxy bloom, puckered between 14 to 18 pairs of deep veins that run in arches from foot to tip. On thick, channelled, upright to spreading stalks."
+flowers_fruit = "June to July: straight stalks about 75 cm high with a dense one-sided bunch of nodding, funnel-shaped, near-white to pale lilac flowers, 6 cm long. Green three-part capsules follow."
+seasons = "April to May: pointed shoots unroll into blue-green leaves. June to July: flowers. Late summer: greener as the bloom wears off. October: clear yellow, then the leaves collapse. Winter: nothing above ground."
+recognise = ["mound of very large, overlapping, heart-shaped leaves", "deep arching veins from foot to tip", "blue-grey, puckered, thick leaves", "pale nodding funnels on straight stalks"]
+confused_with = "Other hostas have smaller, thinner or variegated leaves. Greater plantain has flat leaves of a hand's length and thin green spikes. Elephant ear holds single arrow-shaped leaves on long stalks."
+
+[build]
+closest = "broadleaf_plantain"
+parts = ["leaf", "stem", "flower"]
+hard = "Deep arched veins and puckering that show in the shape of the leaf; a waxy blue-grey colour; leaves overlapping without cutting through each other."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/369009963"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/674017068/large.jpg"
+license = "CC0 1.0"
+author = "dinomariobob (dinomariobob)"
+sha256 = "f09214b1cf9f7b521fcf2737d93e7516525946d62e3a1e1430a3755f056dd10f"
+width = 576
+height = 1024
+note = "Grown mound from the front: big blue-green leaves overlapping like tiles, lower ones resting on the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/362210066"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/661081993/large.jpg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "e3d32025c0bed633dbf184cb89411bcc1477f834d69bf14ee86e741d7b3614bf"
+width = 768
+height = 1024
+note = "Young plant in a wood: about ten heart-shaped leaves on separate stalks, arched ribs, fresh green."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/338258185"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/615100111/large.jpg"
+license = "CC BY 4.0"
+author = "Emily McGoldrick (emily_mcgoldrick)"
+sha256 = "e6fca3c0ba2fe4e1bf21da3f4e345219725f1c01c5d021b47c7dad577ab88924"
+width = 768
+height = 1024
+note = "Leaves from above: heart-shaped base, short point, deep arching veins with puckered surface between."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/233558946"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/415086256/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "cbb7ae4bba88c1d08f7c2665a3add379661dcf82acf924c10a58eb6e0b81185d"
+width = 768
+height = 1024
+note = "Small plant beside a wall with strongly blue-grey, waxy leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/227494739"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/403583288/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "684cd6a9cc20e33f8a9e3ac5841c4acbec76ec21d9f59221005254efafcb7d7b"
+width = 683
+height = 1024
+note = "Upper part of a flower stalk: pale nodding funnels in the middle, buds above, wilted ones below, small green bracts."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/229256847"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/406921382/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "15abc47c8821788c4ea383eb5db6bbf8ccfdd2f8d2088510e2a3462cac80c37c"
+width = 683
+height = 1024
+note = "Late in flower: one stalk rising far above the leaves, dead flowers below the last open ones."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.305
+max = 0.61
+source = "https://mortonarb.org/plant-and-protect/trees-and-plants/siebolds-hosta/"
+quote = "Medium plant (12-24 inches) [feet and inches converted; the leaf mound]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.22
+max = 1.52
+source = "https://plantfinder.mobot.org/PlantFinderDetails.aspx?taxonid=248944&isprofile=0&pt=8&mv=11"
+quote = "4.00 to 5.00 feet [feet and inches converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.305
+max = 0.43
+source = "https://myhostas.be/db/view/%3Ci%3Esieboldiana%3C/i%3E"
+quote = "Leaf length x width 43 x 25 cm (17 x 10 in.) [the lower value is from the same page: \"Grey-green, slightly pruinose leaves, cordate and 12\" x 9\".\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.229
+max = 0.305
+source = "https://mortonarb.org/plant-and-protect/trees-and-plants/siebolds-hosta/"
+quote = "dark bluish-grayish-green leaves that are up to 14 inches long and 12 inches wide [feet and inches converted; the lower value is the 9 inches of https://myhostas.be]"
+
+[[trait]]
+name = "scape_height"
+unit = "m"
+min = 0.75
+max = 0.813
+source = "https://myhostas.be/db/view/%3Ci%3Esieboldiana%3C/i%3E"
+quote = "Scape height 75 cm (30 in.) [the upper value is from the same page: \"32\" scapes with white or very light purple flowers.\"]"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 14
+max = 18
+source = "https://myhostas.be/db/view/%3Ci%3Esieboldiana%3C/i%3E"
+quote = "Vein pairs 14-18"

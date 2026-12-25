@@ -1,0 +1,129 @@
+species = "Asplenium scolopendrium"
+genus = "Asplenium"
+name = "Hart's-tongue fern"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Shady, damp woods and ravines, banks, rocks, walls and wells, mostly on lime; Europe, Asia, a few places in North America."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A rosette of undivided, shiny, strap-like fronds from one point: young ones upright, old ones arching over with hanging tips. On walls and banks all of them hang."
+branching = "None. The fronds rise from a short upright root stock."
+bark = "none"
+leaves = "Each frond is one long strap, 30 to 75 cm long and a few centimetres wide, with parallel sides, a pointed tip and two round ear-like lobes at the base; edge smooth but wavy. Bright, glossy green, leathery, with a strong pale to brown midrib. The stalk is brown, scaly and shorter than the blade."
+flowers_fruit = "No flowers. On the underside, slanting brown stripes of spores in pairs, like the legs of a centipede, along both sides of the midrib."
+seasons = "Evergreen. April to May: new fronds unroll, covered in pale scales. Summer: bright green, spore stripes turn brown. Winter: dark green, some old fronds brown at the tip."
+recognise = ["undivided strap-shaped fronds", "two rounded ears at the foot of the frond", "glossy green with a wavy edge", "slanting brown stripes on the underside"]
+confused_with = "Bird's nest fern (Asplenium nidus) is a much larger, tropical funnel without ears at the base and with a black midrib. Other native ferns have divided fronds."
+
+[build]
+closest = "bird_nest_fern"
+parts = ["frond"]
+hard = "Two round ears at the base of the blade, wavy edges, and spore stripes on the underside only."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/78215722"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/127975414/large.jpeg"
+license = "CC BY 4.0"
+author = "J Castillo (tabernus)"
+sha256 = "f2234016a85d2a69a03f27702970e45f6af72a38c8a6774e45e832ab3d3bc998"
+width = 768
+height = 1024
+note = "One plant from above in ivy: about a dozen straps spreading like a star, bright glossy green, last year's brown ones below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/403946486"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/741740184/large.jpg"
+license = "CC BY 4.0"
+author = "Christophe (chrismoss)"
+sha256 = "874439a6e0c98184ec421330fd190dd73ab062b465f4850795d37b180637d508"
+width = 768
+height = 1024
+note = "Large plant on a bank: long straps arching over and hanging, edges wavy, divided ferns behind."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/195266288"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/343475392/large.jpg"
+license = "CC BY 4.0"
+author = "りなべる (re_nebel)"
+sha256 = "6fc59f3ca5340fc674c7d5720db9aa7eded8c68e579cde73418268e4a527bb65"
+width = 768
+height = 1024
+note = "Plant on a mossy rock face: all fronds hang, pointed at the tip."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/78215722"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/127975384/large.jpeg"
+license = "CC BY 4.0"
+author = "J Castillo (tabernus)"
+sha256 = "19a7566471689405193ade8b4a2433cb439c13240364004b33bece166c163f26"
+width = 768
+height = 1024
+note = "Centre from above: each strap has two round lobes at its foot, a dark midrib, a slightly wavy edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/316989212"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572756875/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "b474b0a7e0201913fb4d2b32d912ddb049e53f5a07f82d5795cede6d8c109ed4"
+width = 1024
+height = 575
+note = "Underside of a frond: close, slanting, rust-brown stripes on both sides of the midrib."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/354853430"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/647288037/large.jpg"
+license = "CC0 1.0"
+author = "Gregory Wheeler (gwheelereb)"
+sha256 = "ce060515cc883e0cbffa55cb1994da3fea11ec70421212cd3f7208e50a1c2b6f"
+width = 1024
+height = 647
+note = "Spring: young fronds unrolling, stalks and midribs covered in pale hair-like scales."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.5
+source = "https://www.rhs.org.uk/plants/25910/asplenium-scolopendrium/details"
+quote = "0.1-0.5 metres Max Height"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.3
+max = 0.75
+source = "https://www.rhs.org.uk/plants/25910/asplenium-scolopendrium/details"
+quote = "arching, rich green, strap-shaped fronds 30-75cm in length, the margins often undulate"
+
+[[trait]]
+name = "frond_width"
+unit = "m"
+min = 0.018
+max = 0.047
+source = "https://www.nzflora.info/factsheet/Taxon/Asplenium-scolopendrium.html"
+quote = "Laminae entire, narrowly elliptic or narrowly oblong, 120–300 mm long, 18–47 mm wide [of plants grown wild in New Zealand, whose fronds are shorter than those the RHS gives]"
+
+[[trait]]
+name = "stipe_length"
+unit = "m"
+min = 0.03
+max = 0.2
+source = "https://www.nzflora.info/factsheet/Taxon/Asplenium-scolopendrium.html"
+quote = "Stipes 30–200 mm long, pale brown or sometimes dark brown proximally"
+
+[[trait]]
+name = "sorus_length"
+unit = "m"
+min = 0.005
+max = 0.02
+source = "https://www.nzflora.info/factsheet/Taxon/Asplenium-scolopendrium.html"
+quote = "indusia 5–20 mm long, straight, those of a pair opening towards each other"

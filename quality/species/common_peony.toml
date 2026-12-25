@@ -1,0 +1,148 @@
+species = "Paeonia officinalis"
+genus = "Paeonia"
+name = "Common peony"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Rocky slopes, open woods and meadows in the mountains of southern Europe; an old garden plant."
+spacing_m = [0.6, 1.0]
+
+[look]
+habit = "A bushy, rounded clump of stiff leafy stems from thick roots, as wide as high, each stem ending in one big flower just above the leaves."
+branching = "Stems unbranched, green or tinged red, leaning outward from the middle of the clump."
+bark = "none"
+leaves = "Large, divided twice in threes into 9 leaflets, most of them cut again into narrow lance-shaped segments, 3 to 12 cm long and 1 to 4.5 cm wide, with smooth edges and long points; glossy deep green above, paler and hairy beneath. The leaves stand out level from the stem in tiers."
+flowers_fruit = "Late April to June: single bowl-shaped flowers, 7 to 13 cm wide, with five to eight broad, rounded, crimson to purple-pink petals round a thick ring of golden yellow stamens and two to three woolly green-white pods with red tips. Late summer: two to three thick, downy pods that split to show shiny black and red seeds."
+seasons = "March: red shoots. May to June: flowers. Summer: green bushy mound. September: pods open, leaves turn yellow to reddish. Winter: nothing above ground."
+recognise = ["very large red to pink bowls, one to each stem", "dense golden ring of stamens", "leaves cut into long pointed segments", "rounded leafy clump about knee-high"]
+confused_with = "Chinese peony (Paeonia lactiflora) has several flowers to a stem and rough leaf edges; tree peonies have woody stems; poppies have crumpled petals and black middles on hairy leafless stalks."
+
+[build]
+closest = "cornflower"
+parts = ["stem", "leaf", "flower"]
+hard = "A bowl of broad overlapping petals round some hundred stamens; leaves divided twice, with segments of different length."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/159396109"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/275394091/large.jpeg"
+license = "CC BY 4.0"
+author = "Aljaž (ljazz)"
+sha256 = "33439a8ac022d44a8fb7b7733182bc04fb2c88123fcd8184016fb19acfd3d8fa"
+width = 768
+height = 1024
+note = "One stem from the front: tiers of large, divided, spreading leaves, one crimson bowl on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/333759557"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605936105/large.jpg"
+license = "CC BY 4.0"
+author = "Antoine Thivolle (antoine2684)"
+sha256 = "2130f5320fbe59d0ba4d2c5ca5bed46d38adf64391dcd84216b7e55a2d6e51db"
+width = 1024
+height = 768
+note = "Old clump in full flower: about a dozen red flowers just above dense, narrowly cut foliage."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/214586262"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/379307047/large.jpeg"
+license = "CC BY 4.0"
+author = "Aljaž (ljazz)"
+sha256 = "720455e7a0b367428a9f1078dc77b8d680059c066c9d4bec40c2203dacbaa38e"
+width = 768
+height = 1024
+note = "Tall leafy clump beside a stone wall, two pink flowers, leaves to the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/166549541"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/288428098/large.jpeg"
+license = "CC0 1.0"
+author = "Aaron Iemma (aaroniemma)"
+sha256 = "0c098df78959d9c383b6637a94b0affde0907a50c71bea5388da72b0fad0ab61"
+width = 768
+height = 1024
+note = "Foliage from above in summer: leaves in groups of lance-shaped leaflets, glossy, with sunken midribs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/159396109"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/275394104/large.jpeg"
+license = "CC BY 4.0"
+author = "Aljaž (ljazz)"
+sha256 = "2b8a7594a2824789388fa7246cc92ec5499893d3ec550d6e06759811ebb50531"
+width = 768
+height = 1024
+note = "Flower from the front: broad crimson petals, thick wreath of golden stamens, red tips of the pods in the middle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/163057892"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/281988362/large.jpg"
+license = "CC BY 4.0"
+author = "Don Loarie (dloarie)"
+sha256 = "d7ef0d162b3213d18a7df849849b1cfc2b8925083f3b119503e6ecf903d8564d"
+width = 1024
+height = 949
+note = "Flower from behind: broad rounded petals, green and reddish cupped sepals, a narrow leaf-like bract; ants."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/366780528"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/669752047/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "c0c3d22c8b741d08764a3120983715a5d54b557fff54b21aa1397b271121a66f"
+width = 1024
+height = 768
+note = "Fruit: three thick green pods joined at the foot, spread like a star."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.25
+max = 0.8
+source = "https://peonysociety.eu/?p=10127"
+quote = "Stems mostly hirsute, green or purple—red, 25—80 cm tall."
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.03
+max = 0.12
+source = "https://peonysociety.eu/?p=10127"
+quote = "lobed or entire, 3—12 cm long, 1-4.5 cm wide, glabrous above"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.01
+max = 0.045
+source = "https://peonysociety.eu/?p=10127"
+quote = "lobed or entire, 3—12 cm long, 1-4.5 cm wide, glabrous above"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.07
+max = 0.13
+source = "https://giardinocapracotta.unimol.it/en/flora-appenninica/paeonia-officinalis-l/"
+quote = "Flowers: 7–13 cm in diameter."
+
+[[trait]]
+name = "petals"
+unit = "count"
+min = 5
+max = 8
+source = "https://peonysociety.eu/?p=10127"
+quote = "petals 5—8 in number, pale violet-red or purple-red"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.06
+max = 0.12
+source = "https://peonysociety.eu/?p=10127"
+quote = "petioles 6-12 cm long, mostly hirsute"
