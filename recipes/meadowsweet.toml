@@ -65,7 +65,7 @@ fold = 14.0
 pucker = [8.0, 0.8, 0.05]
 rib_color = [0.20, 0.26, 0.11]
 rib = [0.6, 0.3]
-grid = [18, 2]
+grid = [12, 2]
 [forb.leaf.upper]
 size = [0.72, 0.72]
 outline = [[0.0, 0.0, 0.25], [0.10, 0.08, 0.72], [0.32, 0.32, 1.0], [0.6, 0.6, 0.85], [0.85, 0.85, 0.45], [1.0, 1.0, 0.0]]
@@ -78,7 +78,7 @@ bend = 30.0
 fold = 14.0
 rib_color = [0.20, 0.26, 0.11]
 rib = [0.6, 0.3]
-grid = [16, 2]
+grid = [11, 2]
 
 [[forb.tuft]]
 leaf = "divided"
@@ -88,7 +88,7 @@ rise = [30.0, 78.0]
 scale = [1.0, 0.8]
 radius = 0.005
 lean = [0.0, 10.0]
-variants = 4
+variants = 2
 
 [[forb.stem]]
 count = 5.0
@@ -97,15 +97,15 @@ radius = [1.0, 0.45]
 lean = [1.0, 8.0]
 bow = 5.0
 crooked = 0.012
-variants = 5
+variants = 3
 leaves = [
   { leaf = "divided", count = 4.0, span = [0.10, 0.50], rise = [36.0, 46.0], scale = [0.95, 0.85, 0.75] },
   { leaf = "upper", count = 3.0, span = [0.52, 0.82], rise = [40.0, 52.0], scale = [1.0, 0.8, 0.55] },
 ]
-branches = { count = 11.0, span = [0.84, 0.985], angle = 40.0, lift = 26.0, length = [0.19, 0.075], again = 3.0 }
+branches = { count = 10.0, span = [0.84, 0.985], angle = 40.0, lift = 26.0, length = [0.19, 0.075], again = 2.0 }
 [[forb.stem.head]]
 kind = "umbel"
-count = 34.0
+count = 22.0
 stalk = [0.019, 0.005]
 stalk_radius = 0.00035
 stalk_color = [0.30, 0.32, 0.17]
@@ -119,7 +119,7 @@ stray = 34.0
 
 [[forb.bloom.flower.petals]]
 count = 5.0
-size = [0.0036, 0.0028]
+size = [0.0040, 0.0032]
 vary = 0.12
 shape = [[0.0, 0.22], [0.6, 1.0], [1.0, 0.55]]
 radius = [0.0005, 0.0005]
@@ -129,13 +129,13 @@ bend = [20.0, 20.0]
 color = [0.80, 0.72, 0.48]
 grid = [2, 2]
 [[forb.bloom.flower.florets]]        # stamens longer than the petals
-count = 10.0
+count = 5.0
 core = [0.0008, 0.0004]
 height = 0.0004
 from = 20.0
 fan = 0.75
 length = [0.0040, 0.0046]
-width = 0.00042
+width = 0.0006
 shape = [0.6, 0.6, 1.8]
 color = [0.80, 0.74, 0.53]
 tip_color = [0.72, 0.58, 0.26]

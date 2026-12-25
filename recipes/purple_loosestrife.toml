@@ -69,7 +69,7 @@ lean = [1.0, 8.0]
 bow = 5.0
 crooked = 0.008
 always = true
-variants = 6
+variants = 4
 leaves = [
   { leaf = "lance", count = 42.0, order = "opposite", span = [0.05, 0.75], rise = [26.0, 50.0], scale = [0.85, 1.0, 0.65], on_branches = 10.0 },
   { leaf = "lance", count = 26.0, order = "opposite", span = [0.75, 0.985], rise = [22.0, 50.0], scale = [0.34, 0.24, 0.12] },

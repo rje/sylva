@@ -96,13 +96,13 @@ fn scatter(size: f32, spacing: f32, home: u64, seed: u64) -> Vec<Spot> {
     let mut grid: Vec<Vec<Vec2>> = vec![Vec::new(); cells * cells];
     let cell = |v: f32| ((v / size + 0.5) * cells as f32) as usize % cells;
     let rim = spacing.min(0.25 * size);
+    let near_edge = |at: Vec2| 0.5 * size - at.abs().max_element() < rim;
     for (edge, seed) in [(true, home), (false, seed)] {
         let mut rng = LineageId::root(seed).rng(if edge { 0x7E1 } else { 0x7E2 });
         for _ in 0..40 * cells * cells {
             let at = Vec2::new(rng.next_f32() - 0.5, rng.next_f32() - 0.5) * size;
             let chance = [rng.next_f32(), rng.next_f32(), rng.next_f32()];
-            let to_edge = 0.5 * size - at.abs().max_element();
-            if (to_edge < rim) != edge {
+            if !edge && near_edge(at) {
                 continue;
             }
             let (cx, cy) = (cell(at.x), cell(at.y));
@@ -112,6 +112,11 @@ fn scatter(size: f32, spacing: f32, home: u64, seed: u64) -> Vec<Spot> {
                 grid[cx + cy * cells].push(at);
                 out.push(Spot { at, chance });
             }
+        }
+        if edge {
+            // The edge was filled as part of a whole square, or it would be more crowded than the middle. Only the edge of that one stays.
+            grid.iter_mut().for_each(|g| g.retain(|p| near_edge(*p)));
+            out.retain(|s| near_edge(s.at));
         }
     }
     out

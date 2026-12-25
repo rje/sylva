@@ -990,6 +990,7 @@ mod tests {
 
     #[test]
     fn plants_from_recipes_are_whole_in_every_season_and_at_every_age() {
+        let mut heavy = Vec::new();
         let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../recipes");
         for file in std::fs::read_dir(folder).unwrap() {
             let recipe = SpeciesRecipe::from_toml(&std::fs::read_to_string(file.unwrap().path()).unwrap()).unwrap();
@@ -1006,9 +1007,12 @@ mod tests {
                         triangles += m.triangle_count();
                     }
                     assert!(!graph.organs.is_empty() || recipe.forb.as_ref().unwrap().tuft.is_empty(), "{what} is empty");
-                    assert!(triangles < 600_000, "{what} has {triangles} triangles");
+                    if triangles >= 600_000 {
+                        heavy.push(format!("{what} has {triangles} triangles"));
+                    }
                 }
             }
         }
+        assert!(heavy.is_empty(), "{heavy:#?}");
     }
 }
