@@ -76,7 +76,6 @@ pub enum GrowthSolver {
     #[default]
     PalubickiSelfOrg,
     ConiferWhorled,
-    WeberPenn,
     /// One leader, tiers of boughs, hanging twigs (spruce, fir, larch).
     Excurrent,
     /// A short trunk dissolving into a spreading crown (oak, lime).
@@ -274,7 +273,7 @@ impl SpeciesRecipe {
     pub fn is_tree(&self) -> bool {
         matches!(
             self.solver,
-            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
+            GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::Excurrent | GrowthSolver::Decurrent
         )
     }
 

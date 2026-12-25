@@ -18,8 +18,7 @@ Which builder makes which plants. `family` in a recipe is a label for people. Fo
 | `succulent` | Cacti and rosettes | saguaro, agave, echeveria |
 | `fungi` | Mushrooms and moss cushions | fly agaric, chanterelle, moss |
 
-`palubicki_self_org`, `conifer_whorled` and `weber_penn` are older tree builders that no built-in recipe used on 24 December 2026. `weber_penn` is not the published method of that name:
-it runs `palubicki_self_org` with fewer steps.
+`palubicki_self_org` and `conifer_whorled` are older tree builders that no built-in recipe used on 24 December 2026.
 
 The recipe closest to your plant shows which tables and fields its builder reads. `[individuals]` names further sizes that only one builder knows, such as `acorn_length`.
 

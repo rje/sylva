@@ -584,7 +584,6 @@ fn build_manifest_json(
     let solver_snake = match recipe.solver {
         sylva_core::GrowthSolver::PalubickiSelfOrg => "palubicki_self_org",
         sylva_core::GrowthSolver::ConiferWhorled => "conifer_whorled",
-        sylva_core::GrowthSolver::WeberPenn => "weber_penn",
         sylva_core::GrowthSolver::Excurrent => "excurrent",
         sylva_core::GrowthSolver::Decurrent => "decurrent",
         sylva_core::GrowthSolver::Palm => "palm",

@@ -1030,7 +1030,7 @@ fn draw_studio_ui(
                             }
                             if !has_prune {
                                 ui.checkbox(&mut state.spawn_regrowth, "Regrowth");
-                                let has_trees = matches!(state.recipe.solver, sylva_core::GrowthSolver::PalubickiSelfOrg | sylva_core::GrowthSolver::ConiferWhorled | sylva_core::GrowthSolver::WeberPenn);
+                                let has_trees = matches!(state.recipe.solver, sylva_core::GrowthSolver::PalubickiSelfOrg | sylva_core::GrowthSolver::ConiferWhorled);
                                 ui.add_enabled(has_trees, egui::Checkbox::new(&mut state.emit_debris, "Debris"))
                                     .on_disabled_hover_text("Branch debris is emitted for broadleaf/conifer trees");
                             }
@@ -1073,7 +1073,7 @@ fn draw_studio_ui(
                                 ui.horizontal(|ui| {
                                     ui.label(RichText::new(label).small().color(Color32::from_rgb(212, 228, 214)));
                                     if let EditOp::PrunePlane { spawn_regrowth, emit_debris, .. } = op {
-                                        let has_trees = matches!(state.recipe.solver, sylva_core::GrowthSolver::PalubickiSelfOrg | sylva_core::GrowthSolver::ConiferWhorled | sylva_core::GrowthSolver::WeberPenn);
+                                        let has_trees = matches!(state.recipe.solver, sylva_core::GrowthSolver::PalubickiSelfOrg | sylva_core::GrowthSolver::ConiferWhorled);
                                         if ui.small_button("-").on_hover_text("Lower cut 0.04").clicked() {
                                             nudge = Some((i, -0.04));
                                         }
@@ -2150,7 +2150,6 @@ fn human_solver_name(s: sylva_core::GrowthSolver) -> &'static str {
     match s {
         sylva_core::GrowthSolver::PalubickiSelfOrg => "Palubicki Self-Organizing",
         sylva_core::GrowthSolver::ConiferWhorled => "Whorled Conifer",
-        sylva_core::GrowthSolver::WeberPenn => "Weber-Penn Parametric",
         sylva_core::GrowthSolver::Excurrent => "Single Leader",
         sylva_core::GrowthSolver::Decurrent => "Spreading Crown",
         sylva_core::GrowthSolver::Palm => "Palm Frond Rosette",

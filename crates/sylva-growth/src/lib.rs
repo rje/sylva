@@ -8,7 +8,6 @@ mod parts;
 pub mod pipe_model;
 pub mod skeleton;
 pub mod voxel_light;
-pub mod weber_penn;
 
 use sylva_core::{
     GrowthSolver, LineageId, PlantGraph, PrototypeSpec, ProtoId, Season, SpeciesRecipe,
@@ -32,7 +31,6 @@ pub fn grow_plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -
     let mut graph = match recipe.solver {
         GrowthSolver::PalubickiSelfOrg => palubicki::grow_broadleaf(recipe, seed, age, season),
         GrowthSolver::ConiferWhorled => conifer::grow_conifer(recipe, seed, age, season),
-        GrowthSolver::WeberPenn => weber_penn::grow_weber_penn(recipe, seed, age, season),
         // These two place their own twigs and set their own thickness.
         GrowthSolver::Excurrent => return finish(excurrent::grow(recipe, seed, age), recipe),
         GrowthSolver::Decurrent => return finish(decurrent::grow(recipe, seed, age), recipe),
@@ -73,7 +71,7 @@ pub fn grow_plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -
 
     // Scatter foliage/shoot prototype instances onto terminal branches
     match recipe.solver {
-        GrowthSolver::PalubickiSelfOrg | GrowthSolver::WeberPenn => {
+        GrowthSolver::PalubickiSelfOrg => {
             palubicki::populate_broadleaf_organs(&mut graph, recipe, seed, season);
         }
         GrowthSolver::ConiferWhorled => {

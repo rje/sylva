@@ -15,7 +15,7 @@ use sylva_core::{
 pub fn is_specialized(solver: GrowthSolver) -> bool {
     !matches!(
         solver,
-        GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::WeberPenn | GrowthSolver::Excurrent | GrowthSolver::Decurrent
+        GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::Excurrent | GrowthSolver::Decurrent
     )
 }
 

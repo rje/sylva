@@ -38,7 +38,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.
 - Unity and Bevy importers have never been run. No engine has drawn the compressed textures. In Unreal the impostor stands still, and the spruce's crown covers 0.83 of Sylva's (limit 0.90).
 - Species without a scan look simpler from close by.
-- `weber_penn` still only runs another builder. A new way of growing needs Rust; most forms can be described in a recipe.
+- A new way of growing needs Rust; most forms can be described in a recipe.
 - `nanite_alpha_masked_triangles: 0` in the manifest is fixed text. It is true by construction, but nothing counts.
 - A 4K oak export takes over 100 MB on disk.
 

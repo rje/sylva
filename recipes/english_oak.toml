@@ -4,7 +4,7 @@
 id = "english_oak"
 display_name = "English Oak (Quercus robur)"
 family = "broadleaf"              # broadleaf | conifer | palm | fern | shrub | vine | grass | herbaceous | succulent | fungi | deadwood
-solver = "decurrent"              # palubicki_self_org | conifer_whorled | weber_penn | palm | fern | shrub | vine | grass | herbaceous | succulent | fungi | deadwood
+solver = "decurrent"              # palubicki_self_org | conifer_whorled | palm | fern | shrub | vine | grass | herbaceous | succulent | fungi | deadwood
 default_seed = 4319
 age = 1.0                         # maturity multiplier [0.25..1.50]
 season = "summer"                 # spring | summer | autumn | winter

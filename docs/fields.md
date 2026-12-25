@@ -54,7 +54,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 
 - `"palubicki_self_org"`
 - `"conifer_whorled"`
-- `"weber_penn"`
 - `"excurrent"`: One leader, tiers of boughs, hanging twigs (spruce, fir, larch).
 - `"decurrent"`: A short trunk dissolving into a spreading crown (oak, lime).
 - `"palm"`
