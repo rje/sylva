@@ -56,7 +56,7 @@ grows = [
   { part = "gel", arrange = "ground", count = [[1, 1]], jitter = 0.0 },
   { part = "cushion", arrange = "ground", count = [[185, 205]], reach = [0.0, 1.0], raise = [-0.004, 0.0], jitter = 0.13, size = [1.0, 1.0] },
   { part = "button", arrange = "ground", count = [[90, 110]], reach = [1.02, 1.07], jitter = 1.0, clear = 0.70, size = [0.8, 1.2] },
-  { part = "runner", arrange = "ground", count = [[16, 26]], reach = [1.06, 1.10], raise = [0.004, 0.006], lean = [90, 90], jitter = 0.4 },
+  { part = "runner", arrange = "ground", count = [[16, 26]], reach = [1.06, 1.10], raise = [0.0, 0.002], lean = [90, 90], jitter = 0.4 },
 ]
 
 # The gel in the seams.

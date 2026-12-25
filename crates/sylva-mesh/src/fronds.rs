@@ -344,7 +344,7 @@ fn dress(plant: &mut Plant, trunk: &Trunk, recipe: &SpeciesRecipe, form: &FernFo
         // Roots follow the trunk outward where it widens at the ground.
         let slope = (trunk.girth(y) - trunk.girth(y - 0.08)) / 0.08;
         let turn = Quat::from_rotation_y(az) * Quat::from_rotation_x(slope.atan()) * Quat::from_rotation_z(rng.range(-0.22, 0.22));
-        plant.place(mats[k % mats.len()], trunk.surface(az, y, 0.98), turn, rng.range(0.7, 1.15), rng.range(-1.0, 1.0), 0.0);
+        plant.place(mats[k % mats.len()], trunk.surface(az, y, 0.965), turn, rng.range(0.7, 1.15), rng.range(-1.0, 1.0), 0.0);
     }
     // Lower down they have sunk into the roots.
     let zone = (0.45 * h).min(1.3);

@@ -170,7 +170,7 @@ fn cushion(plant: &mut Plant, look: &Look, tall: f32, rng: &mut LineageRng) {
             let turn = Quat::from_rotation_y(k as f32 * TAU / n as f32 + rng.range(-0.2, 0.2));
             let mut pts = arch(rng.range(0.25, 0.70), -0.5, 1.0, wide * rng.range(0.25, 0.42), 5);
             for (i, p) in pts.iter_mut().enumerate() {
-                *p = turn * (*p + Vec3::X * (rng.range(-0.004, 0.004) * i as f32)) - Vec3::Y * 0.015;
+                *p = turn * (*p + Vec3::X * (rng.range(-0.004, 0.004) * look.grown * i as f32)) - Vec3::Y * 0.015;
             }
             let radii: Vec<f32> = (0..pts.len()).map(|i| thick * (1.0 - 0.11 * i as f32)).collect();
             add_tube(&mut plant.body, &pts, &radii, bark, bark * 0.8, if look.draft { 4 } else { 7 }, 0, true);

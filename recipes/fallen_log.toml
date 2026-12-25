@@ -53,8 +53,8 @@ seedling = 0.6
 name = "plant"
 grows = [
   { part = "log", arrange = "ground", count = [[1, 1]], reach = [-4.3, -4.3], raise = [0.25, 0.25], lean = [90, 90], jitter = 0.0 },
-  { part = "slab", arrange = "ground", count = [[7, 11]], reach = [0.3, 2.2], raise = [0.02, 0.05], lean = [90, 90], jitter = 1.0, roll = [140, 200] },
-  { part = "leaf", arrange = "ground", count = [[230, 290]], reach = [0.0, 3.0], raise = [0.004, 0.02], lean = [84, 96], roll = [0, 25], jitter = 1.0, seasons = ["autumn", "winter", "summer", "spring"] },
+  { part = "slab", arrange = "ground", count = [[7, 11]], reach = [0.3, 2.2], raise = [-0.01, 0.02], lean = [90, 90], jitter = 1.0, roll = [140, 200] },
+  { part = "leaf", arrange = "ground", count = [[230, 290]], reach = [0.0, 3.0], raise = [-0.002, 0.001], lean = [86, 98], roll = [0, 25], jitter = 1.0, seasons = ["autumn", "winter", "summer", "spring"] },
 ]
 
 # Broken off at both ends; the butt is hollow.

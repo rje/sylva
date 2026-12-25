@@ -528,7 +528,8 @@ impl<'a> Builder<'a> {
             };
             if g.compass > 0 {
                 let step = TAU / g.compass as f32;
-                az = (az / step).round() * step;
+                // A pair often stands halfway between two bearings, and must not end up on the same one.
+                az = (az / step - 0.01).round() * step;
             }
             let r = rng.range(rise[0], rise[1]).to_radians();
             let flat = Vec3::new(az.cos(), 0.0, az.sin());
@@ -1328,6 +1329,21 @@ mod tests {
                 });
                 assert!(crossed, "a gap at {y} m of {high} m at age {age}");
             }
+        }
+    }
+
+    #[test]
+    fn pairs_on_a_compass_part_ways() {
+        let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/crystal_tree.toml")).unwrap();
+        for seed in [recipe.default_seed, recipe.default_seed + 7919] {
+            let (_, body, _) = build(&recipe.individual(seed), seed, 1.0, Season::Summer, true);
+            let mut seen = HashMap::new();
+            for t in body.indices.as_chunks::<3>().0 {
+                let middle = t.iter().map(|&i| body.positions[i as usize]).sum::<Vec3>() / 3.0;
+                *seen.entry((middle * 2e4).round().as_ivec3()).or_insert(0) += 1;
+            }
+            let twice = seen.values().filter(|n| **n > 1).count();
+            assert!(twice < 4, "{twice} faces lie on another one");
         }
     }
 
