@@ -1,0 +1,140 @@
+species = "Punica granatum"
+genus = "Punica"
+name = "Pomegranate"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Dry stony slopes and river banks from Iran to northern India; planted since ancient times in gardens and orchards round the Mediterranean and in other warm dry countries."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "A dense, bushy large shrub or small crooked tree with many stems from the ground, rounded and about as high as wide; old plants have a few thick twisted trunks under a broad crown."
+branching = "Much branched near the ground; many thin, stiff, angular twigs, often ending in a spine, reddish when young. Leaves mostly opposite, or in tufts on short side twigs."
+bark = "Young twigs brown to red-brown; grown stems grey-brown, twisted, with shallow lengthwise cracks and thin small flakes."
+leaves = "Opposite, narrow oblong, 1.9 to 5 cm long (up to 9) and 0.8 to 1.5 cm wide, blunt, smooth-edged, glossy, bright green with a strong middle vein, on a very short reddish stalk; coppery red when young."
+flowers_fruit = "Early summer to autumn: bright orange-red flowers 3 to 5 cm across at the ends of the twigs, with crumpled petals that stick out of a thick, waxy red, tube-shaped calyx with 5 to 8 points. Fruit a round, leathery berry of 6 to 12 cm, yellow-green to deep red, that keeps the calyx as a crown at its lower end; ripe fruits split and show the red seeds."
+seasons = "Spring: coppery new leaves. Summer: glossy green with orange-red flowers. September to November: red fruits, then leaves turn clear yellow and fall. Winter: a thicket of bare grey-brown twigs, sometimes with old dark fruits."
+recognise = ["round red fruits with a crown of calyx points at the lower end", "orange-red crumpled flowers in a waxy red tube", "small narrow glossy opposite leaves", "dense bush with many stems and spiny twigs"]
+confused_with = "Common myrtle has similar leaves but white flowers and small black berries. Sweet orange has larger alternate leaves and fruits without a crown."
+
+[build]
+closest = "common_myrtle"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The crown of the fruit: berries of shrubs have none, so it is put together from a bell and a small star of petals at the same twig's end."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/198316140"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349510831/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "151e9f4e922dce130a049fc4bc209a38bc09ef0ede8c29064879c8f6345a3b03"
+width = 1024
+height = 768
+note = "Very old plant by a wall: a fan of a dozen crooked grey trunks from one foot, broad dense crown, orange-red fruits scattered on the outside."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/325855708"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/590058796/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "3cea005fc14d049609b316fee4de79f7e7acb2ca41342b0111c355d6f72aadef"
+width = 768
+height = 1024
+note = "Late autumn: a dense low round bush, wider than tall, all in clear yellow leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/333281151"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605037294/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "2905a41deb7c66a084f01e7cb68bf63f75149e71ae47694854caab74ad812cf6"
+width = 709
+height = 1024
+note = "Winter: many upright stems from the ground and a haze of thin grey-brown twigs, bare."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/3113975"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/3600582/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Daniel Capilla (dcapillae)"
+sha256 = "5288054850017f42eab70c0c80c163457b1d9a49879fa8db4ba9f16537c01181"
+width = 1024
+height = 768
+note = "One fruit at a twig's end, hanging: round, red-green, with a short neck and six pointed calyx tips at the lower end."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/134724475"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/229690763/large.jpeg"
+license = "CC BY 4.0"
+author = "carnifex (carnifex)"
+sha256 = "718960a42c2e613b9c4120b1db96bb24d2130991c110201d9f84302f6d1145d2"
+width = 768
+height = 1024
+note = "Shoot with pairs and tufts of narrow, blunt, glossy leaves with a pale middle vein on a red-brown twig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/143838780"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/246755925/large.jpg"
+license = "CC BY 4.0"
+author = "Proteros (proteros)"
+sha256 = "298574d948b8a0273010079ca6c41bc5a406ad23a882bcde3b6aac7bb86f710a"
+width = 1024
+height = 683
+note = "Three open flowers and two buds at a twig's end: waxy orange-red calyx tubes with pointed lobes, crumpled petals inside."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/347223667"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/633067213/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "808a66c65ea12015666aea345471e1362d88143109134dcf68afbef808fc3378"
+width = 576
+height = 1024
+note = "Old trunk: grey, with shallow cracks lengthwise and pale fresh lines; red young leaves sprout from it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 5.0
+source = "https://en.wikipedia.org/wiki/Pomegranate"
+quote = "The pomegranate is a shrub or small tree growing 1.5 to 5 m (5 to 16 ft) high, with multiple spiny branches."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.44
+max = 3.05
+source = "https://plants.ces.ncsu.edu/plants/punica-granatum/"
+quote = "The shrub is drought tolerant and will grow to be 10 to 12 feet tall and 8 to 10 feet wide [Note: feet converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.019
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Pomegranate"
+quote = "The leaves are opposite or subopposite, glossy, narrow oblong, entire, 1.9–5 cm (0.7–2.0 in) long, and 0.8–1.5 cm (0.3–0.6 in) broad."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.008
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Pomegranate"
+quote = "1.9–5 cm (0.7–2.0 in) long, and 0.8–1.5 cm (0.3–0.6 in) broad."
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.06
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Punica_granatum_(PROSEA)"
+quote = "Fruit a globose berry, 6-12 cm in diameter, crowned by the persistent calyx, very variable in colour from yellow-green to black-violet"
