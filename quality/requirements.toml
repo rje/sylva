@@ -293,7 +293,7 @@ id = "K1"
 what = "Speed and memory reported"
 proof = "speed check"
 gates = [16]
-status = "partial: sylva speed measures time and memory of each species; the run over all is not finished"
+status = "partial: time and memory of the 60 species of 1.0 are in docs/08-performance.md, measured on a busy machine; packs are reported by size only"
 
 [[requirement]]
 id = "K2"
