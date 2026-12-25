@@ -1,0 +1,167 @@
+species = "Ranunculus acris"
+genus = "Ranunculus"
+name = "Meadow buttercup"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Damp meadows, pastures and roadsides; the tall buttercup that turns hay meadows yellow in early summer."
+spacing_m = [0.1, 0.35]
+
+[look]
+habit = "A tall, airy, open plant: a tuft of deeply cut leaves at the ground and a few thin, wiry, much-forked stems with small shiny yellow cups scattered loosely at the top. Most of the plant is bare stem, so in a meadow only the yellow dots are seen above the grass."
+branching = "Stems slender, round, not grooved, finely hairy, upright, forking loosely in the upper half at narrow angles; every branch ends in one flower on a long thin stalk. No runners."
+bark = "none"
+leaves = "Basal leaves on long hairy stalks, rounded in outline, cut nearly to the middle into 3 to 7 wedge-shaped lobes, each cut again into narrow pointed teeth; the middle lobe has no stalk. Mid-green, softly hairy. Leaves up the stem few, smaller, stalkless, the uppermost a few narrow strips."
+flowers_fruit = "Open cups of five rounded, overlapping, brilliantly glossy yellow petals round a dense brush of yellow stamens and a green centre; sepals pressed against the petals, not bent back. Fruit a small round spiky head of flat green, later brown, beaked seeds."
+seasons = "Basal leaves from early spring, some through winter; flowers May to July, scattered until September; seed heads from June; stems die down in autumn."
+recognise = ["glossy yellow five-petalled cups", "tall, thin, forking, nearly leafless stems", "round basal leaves cut deep into narrow pointed lobes", "sepals not folded back"]
+confused_with = "Creeping buttercup (Ranunculus repens) has runners and a stalked middle leaflet; bulbous buttercup has sepals bent back against the stalk. Marsh marigold has undivided round leaves."
+
+[build]
+closest = "oxeye_daisy"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The mirror-like gloss of the petals; thin forking stems that stay connected; leaves cut deeply twice."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/58030945"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92612695/large.jpeg"
+license = "CC BY 4.0"
+author = "Christian Berg (ch_berg)"
+sha256 = "2bd409342f78ca822158622652a17c1bc17697a8ddc01abf765c74d898084768"
+width = 1024
+height = 768
+note = "Plant at a gravel edge: cut basal leaves in a low tuft, thin forking stems with small yellow flowers above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/259191725"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/465217461/large.jpg"
+license = "CC0 1.0"
+author = "Erik Schiff (erikschiff)"
+sha256 = "1a54377e5df7d64b9384cce4d53152d489e7349bf1a46be4b139c47a076a54a1"
+width = 1024
+height = 768
+note = "Side view in short grass: thin nearly leafless stems with scattered flowers at the top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/258516724"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463842138/large.jpg"
+license = "CC0 1.0"
+author = "Erik Schiff (erikschiff)"
+sha256 = "ebff14817855de3b5a99d7a880d25b42090a1c75df2244c704c6155c1d1ef334"
+width = 1024
+height = 768
+note = "Large stand on a wood edge: a cloud of small yellow flowers on thin stems over cut leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/251942074"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/450899906/large.jpeg"
+license = "CC0 1.0"
+author = "coniver (coniver)"
+sha256 = "52bb0f931054eb38c6aa8a3b22fce1d7f2be725cc1f506c1e8f6c6d4f24410f4"
+width = 768
+height = 1024
+note = "Large basal leaves with a hand: cut nearly to the middle into narrow pointed lobes that are cut again."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/253624689"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/454168099/large.jpeg"
+license = "CC0 1.0"
+author = "Charles Joynson (cjoynson)"
+sha256 = "3527aa6941832257a77fd8f155fd5a49cf6694868a3e7f4566f4a5a5fc45eb7c"
+width = 768
+height = 1024
+note = "Basal leaves from above: rounded outline, five deep wedge-shaped lobes with pointed teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/258378799"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463557354/large.jpg"
+license = "CC0 1.0"
+author = "Erik Schiff (erikschiff)"
+sha256 = "e13aa1c90b96ba0d193d7bed86b8c7a25d2d3278eeeb72b00040685a25fdffda"
+width = 1024
+height = 1024
+note = "Flower in sun: five wedge-shaped petals with mirror-like highlights, brush of stamens, thin stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/250810981"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/448649029/large.jpeg"
+license = "CC0 1.0"
+author = "coniver (coniver)"
+sha256 = "09944d073aea82954e2e6ff688556edbce0966546478bf9643e1a4727ee402d2"
+width = 768
+height = 1024
+note = "Flower in side view: shallow cup of broad overlapping petals, small spreading sepals, hairy round stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/63990191"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/102792039/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "929a84b8f5ff5677759ec6e60e8d5a3aba8bf8a8c8bdf074b178848e12c22223"
+width = 1024
+height = 768
+note = "Fruit head: a ball of flat green beaked seeds on a thin stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Ranunculus_acris"
+quote = "a herbaceous perennial plant that grows to a height of 30–100 cm (12–39 in)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://nzflora.info/factsheet/Taxon/Ranunculus-acris.html"
+quote = "lower lvs 4–12 × 5–15 cm on hairy petioles 10–50 cm long"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://nzflora.info/factsheet/Taxon/Ranunculus-acris.html"
+quote = "lower lvs 4–12 × 5–15 cm on hairy petioles 10–50 cm long"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.04
+max = 0.5
+source = "https://nzflora.info/factsheet/Taxon/Ranunculus-acris.html"
+quote = "hairy petioles 10–50 cm long [min from https://gobotany.nativeplanttrust.org/species/ranunculus/acris/: \"Leaf stalk length 40–160 mm\"]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://nzflora.info/factsheet/Taxon/Ranunculus-acris.html"
+quote = "Fls numerous per stem, 15–20–(30) mm diam."
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.008
+max = 0.017
+source = "https://gobotany.nativeplanttrust.org/species/ranunculus/acris/"
+quote = "Petal length 8–17 mm"
+
+[[trait]]
+name = "petals_per_flower"
+unit = "count"
+min = 4
+max = 6
+source = "https://nzflora.info/factsheet/Taxon/Ranunculus-acris.html"
+quote = "Petals 5, yellow, obovate, 10–12 × 8–10 mm [always 5 there; widened by one because a range is needed]"

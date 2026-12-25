@@ -1,0 +1,148 @@
+species = "Saccharum officinarum"
+genus = "Saccharum"
+name = "Sugarcane"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Tropical and subtropical plantations and village gardens on deep, moist soil in full sun."
+spacing_m = [0.5, 1.5]
+
+[look]
+habit = "A dense clump of thick, jointed, unbranched canes two to three times as tall as a person, upright or leaning outward, bare and shiny below, each with a fan of long arching leaves at the top. In a plantation it forms an impenetrable green wall; dead brown leaves hang along the canes and litter the ground."
+branching = "None above ground: new canes rise from the base of the old. Each cane is divided by ring-like joints, closer together near the foot, each with a small bud and a waxy pale band; between the joints it is slightly swollen, green, yellow, red or purple."
+bark = "none"
+leaves = "Two rows of very long, narrow, strap-like blades that rise steeply and then arch over with hanging tips; thick white midrib, saw-sharp edges, mid-green to slightly grey-green. The foot of each wraps the cane as a pale sheath. Old ones dry straw-brown and hang down before falling."
+flowers_fruit = "Not always seen: a large, loose, silvery to pinkish plume, broad at the foot and pointed at the top, on a long bare stalk above the leaves, silky with fine white hairs. Seeds tiny."
+seasons = "Evergreen in the tropics; plumes at the start of the dry season, about November to January north of the equator; harvested after 10 to 18 months (month and months from general knowledge, not sourced)."
+recognise = ["thick shiny canes ringed with joints like bamboo but solid and unbranched", "long arching strap leaves with a white midrib in two rows at the top", "dead leaves hanging below the green ones", "silky silvery plume"]
+confused_with = "Maize has one stem, broader wavy leaves and cobs. Giant reed (Arundo) has thinner hollow stems with leaves all the way up. Bamboo has side branches and small leaves."
+
+[build]
+closest = "maize"
+parts = ["stem", "leaf", "plume"]
+hard = "Many thick canes with joints of changing distance and colour, bare below, close together without passing through each other; hanging dead leaves; long arching leaves that do not look like plastic strips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/69002668"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/111868680/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "0d5b7b80ad14c99dfcebb2f97f4554620002baee5b7539ec980ad5979f35cda2"
+width = 768
+height = 1024
+note = "Garden clump: dark ringed bare canes below, long bright green leaves arching over from the top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/122666989"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/207711671/large.jpeg"
+license = "CC BY 4.0"
+author = "Zac Peterson (zacpeterson)"
+sha256 = "71f7f4c3bce34177bf079d1843ac635dc958aab2d540dfcfbfb9285fc2f5e960"
+width = 683
+height = 1024
+note = "Whole clump on a bank: fan of leaves at the top of each cane, dead brown leaves hanging around the foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/204545374"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/361563741/large.jpg"
+license = "CC0 1.0"
+author = "lalastan (lalastan)"
+sha256 = "6ed206db7230f0aae5522baa1dfd3dc47ffcd103f3e4d50057da0e30ddc65da4"
+width = 768
+height = 1024
+note = "Tall leaning canes against the sky, bare and ringed, with tufts of leaves at the ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/355413726"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/648191349/large.jpg"
+license = "CC BY 4.0"
+author = "Selvaganesh K (selvaganesh)"
+sha256 = "58bdbf0512a58329e054cc97500a85613107997d5d599e4608b9e279e92e0127"
+width = 1024
+height = 768
+note = "Edge of a field: a wall of steep canes and arching leaves, bare stem feet at the front."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/193539783"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/339994084/large.jpeg"
+license = "CC BY 4.0"
+author = "Maria Janeiro (maria1890)"
+sha256 = "8043ccd66fcfcaed81ee8326b7fe7d0a2d16cce843726b77b2995343882bf961"
+width = 768
+height = 1024
+note = "Leaves close: long narrow blades with a pale midrib, some brown and dry, hanging down over the pale waxy stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/19265749"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29606461/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Ong Jyh Seng (ongzi)"
+sha256 = "12d45cf7ad2af372195bbbb6c60bf8d924efab8d9d6d0b0a269dce3a899e883d"
+width = 1024
+height = 576
+note = "One cane close: yellow-brown, ringed joints, dry sheaths, leaves from two sides."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/255532674"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/457944975/large.jpeg"
+license = "CC BY 4.0"
+author = "Karim Haddad (karimhaddad)"
+sha256 = "b1303c13d6f52836d5e285404cb3a788677a76ffcee3b549866f8cd8732f0bc9"
+width = 437
+height = 1024
+note = "Cut cane in a hand: yellow-brown, slightly swollen between two ringed joints, a little thinner than a wrist."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3
+max = 6
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2411"
+quote = "Stems occur in culms and are about 3 – 6 m tall, 20 – 45 mm in diameter."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.02
+max = 0.045
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2411"
+quote = "Stems occur in culms and are about 3 – 6 m tall, 20 – 45 mm in diameter."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.7
+max = 1.5
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2411"
+quote = "Leaves are arching and linear or lanceolate (about 70 – 150 cm long, 3 – 6 cm wide)."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2411"
+quote = "Leaves are arching and linear or lanceolate (about 70 – 150 cm long, 3 – 6 cm wide)."
+
+[[trait]]
+name = "joints_per_cane"
+unit = "count"
+min = 20
+max = 40
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2411"
+quote = "Culms are jointed at nodes and have about 20 – 40 nodes. Internodes are often swollen and coloured."
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2411"
+quote = "Panicle is large (50 – 100 cm long), often hairless but pilose at nodes."
