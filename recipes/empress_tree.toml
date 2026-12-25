@@ -1,0 +1,144 @@
+# Empress Tree (Paulownia tomentosa). Bare, open, rather stout limbs carrying upright pyramids of large pale violet foxglove bells in spring, before the huge heart-shaped leaves.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/empress_tree.toml.
+
+id = "empress_tree"
+display_name = "Empress Tree (Paulownia tomentosa)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 31469
+age = 1.0
+season = "spring"
+
+[growth]
+height = 12.5                     # full height (m)
+crown_radius = 5.0               # horizontal crown radius (m)
+crown_base = 0.2
+trunk_radius = 0.27               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.4
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 330                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.12, 0.0, 0.05]    # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"            # drawn bark
+base_color = [0.25, 0.22, 0.19]
+crevice_color = [0.12, 0.1, 0.08]
+upper_color = [0.25, 0.21, 0.17]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.06                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 12.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 9         # leaves per metre of shoot
+leaf_length = 0.24                # leaf or needle length (m)
+leaf_width = 0.215                 # leaf or needle width (m)
+twig_length = 0.6                 # length of a twig (m)
+canopy_density = 0.42             # twigs per fork of the outer branches
+summer_color = [0.07, 0.155, 0.04]
+spring_color = [0.15, 0.26, 0.06]
+autumn_color = [0.17, 0.2, 0.05]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.7
+twig_color = [0.24, 0.19, 0.13]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+limbs = [5, 7]                    # main limbs
+limb_rise = [0.95, 0.7]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.25
+limb_lift = 0.03
+limb_hold = 0.1
+arch = 0.22
+belt = 0.45                       # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 22
+billow_size = [0.22, 0.36]
+billow_flat = 0.7                 # height of a billow against its width
+gaps = 0.22                        # share of missing billows
+inner = 0.06
+skirt = [1.8, 0.65]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.011
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.6]
+radius = [0.0085, 0.0055]
+wander = 0.14
+opposite = true
+leaf_angle = 62.0
+leaf_hang = 0.4
+flat = 0.2                        # 1 = leaves and shoots in one plane
+bunched = 0.2                    # leaves crowd at the ends of shoots
+spring_leaves = 0.03              # share of the leaves out at flowering time
+
+[broadleaf.leaf]
+outline = { rows = [[0.0, 0.0, 0.0], [0.03, -0.14, 0.4], [0.12, -0.02, 0.88], [0.28, 0.24, 1.0], [0.48, 0.47, 0.85], [0.68, 0.68, 0.55], [0.86, 0.86, 0.22], [1.0, 1.0, 0.0]] }
+petiole = 0.13
+fold = [0.03, 0.18]
+sag = [0.05, 0.22]
+veins = [4.5, 0.9, 1.0]           # pairs of side veins, lean, strength
+under = [0.17, 0.24, 0.11]
+
+[[broadleaf.fruit]]                # pale violet bells in a stiff upright pyramid
+kind = "blossom"
+hold = "panicle"
+upright = true
+length = 0.05
+width = 0.021
+petals = 5
+cup = 1.0
+count = [16, 24]
+stalk = 0.29
+every = 0.0
+chance = 0.9
+everywhere = 0.55
+spring = [0.42, 0.3, 0.62]
+center = [0.5, 0.4, 0.55]
+
+[[broadleaf.fruit]]                # sticky, pointed egg-shaped capsules
+kind = "drupe"
+hold = "panicle"
+upright = true
+length = 0.035
+width = 0.024
+count = [9, 16]
+stalk = 0.2
+every = 0.2
+chance = 0.8
+everywhere = 0.5
+summer = [0.2, 0.26, 0.08]
+autumn = [0.17, 0.11, 0.06]
+winter = [0.11, 0.07, 0.045]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [10.3, 17.0]
+crown_radius = [3.9, 6.0]
+trunk_radius = [0.17, 0.45]
+leaf_length = [0.18, 0.31]
+leaf_width = [0.165, 0.27]
+petiole_length = [0.09, 0.17]

@@ -1,0 +1,175 @@
+species = "Paulownia tomentosa"
+genus = "Paulownia"
+name = "Empress Tree"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Open, disturbed ground, roadsides and rocky slopes in central and western China; long grown in Japan and Korea and run wild in Europe and North America."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "A fast, coarse, low-forked tree with a short, thick, often crooked trunk and a wide, open, rounded crown; few and stout twigs."
+branching = "Thick limbs, few forks, twigs in opposite pairs, each year's shoot thick, brittle and ending in a flower spray."
+bark = "Grey-brown and thin, smooth with pale spots when young, later shallowly cracked lengthwise."
+leaves = "Very large, opposite, heart-shaped, with a short point, sometimes with three to five shallow corners, soft with hairs on both sides; 15 to 40 cm across, far bigger on young shoots."
+flowers_fruit = "Pale violet, foxglove-like bells 4 to 8 cm long with yellow-streaked throats and felted brown cups, in stiff upright pyramids at the ends of the twigs. Then sticky, pointed egg-shaped capsules 3 to 5 cm long that dry brown, split in two and stay on over winter."
+seasons = "Deciduous. Flowers in April and May on nearly bare twigs, before the leaves; next year's flower buds stand in brown felted sprays from autumn on. Leaves fall green or brown after the first frost."
+recognise = ["upright pyramids of pale violet bells on bare twigs in spring", "huge soft heart-shaped leaves in opposite pairs", "clusters of brown split capsules that stay on the tree", "short trunk with a wide open crown of thick twigs"]
+confused_with = "Catalpa has leaves in threes, white flowers in summer and long bean-like pods. Jacaranda has fern-like leaves."
+
+[build]
+closest = "jacaranda"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Upright pyramids of tubular bells: the blossom part has separate petals, not a tube with a flared mouth."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/360874933"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/658545122/large.jpg"
+license = "CC BY 4.0"
+author = "GobyHunter (gobyhunter)"
+sha256 = "67875d7d533c6e5c95e325828d8b1bb1cb1101b79835c91e82092f4ea30e1c1c"
+width = 768
+height = 1024
+note = "Tree in full flower above a wall in sunshine: short trunk, loose rounded crown covered in upright pale violet pyramids, hardly a leaf."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/212616167"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/375743129/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Jacob Malcom (jacobogre)"
+sha256 = "3d513436465d06bd93fafa82b9f4495fa43d545a863d69b72e59405e358e0b3e"
+width = 768
+height = 1024
+note = "Broad low tree in flower hanging over a pond, thin leafless branches with violet sprays at their ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/28210253"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/43959284/large.jpeg"
+license = "CC BY 4.0"
+author = "ml_ls (ml_ls)"
+sha256 = "ce27529b1322be6244f55f919715d3660d06a667fa1104f0698747e38a316372"
+width = 768
+height = 1024
+note = "Old short trunk of a tree in flower, forking low into thick crooked limbs; grey-brown, shallowly cracked, with lichen."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/25994739"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/40326507/large.jpg"
+license = "CC0 1.0"
+author = "sara (skuebbing)"
+sha256 = "ceb848e7b925d4af7ffc81d2bd2f5425f3033deded8c4b10c3d8e05384bf995f"
+width = 768
+height = 1024
+note = "Shoots with large opposite heart-shaped leaves with a short point and a smooth edge."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/411944575"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/757905815/large.jpg"
+license = "CC BY 4.0"
+author = "LBeltran (lbeltran)"
+sha256 = "e2c042a40259c5915f2743d16a638da888d2b4601d1725bc93752d93b2f67c6c"
+width = 768
+height = 1024
+note = "One very large leaf of a young shoot, nearly round, with shallow corners and strong pale veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/263860735"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/474098956/large.jpeg"
+license = "CC BY 4.0"
+author = "Clive Freedman (cf125)"
+sha256 = "00b2842bcf0cc437043a5e52ebe260a69f94e382c0923ee1e3e48bd5684170df"
+width = 768
+height = 1024
+note = "Upright flower spray: violet tubes that nod in pairs from brown felted cups, on a leafless twig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/271919508"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/489172018/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "88bde91fd04fafd63681fa6b420eec1326a2afd685a41ba2c5544d26ea07d29e"
+width = 1024
+height = 768
+note = "Open bells: pale violet to white, two-lipped, flared mouth with yellow-brown streaks inside."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/271919508"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/489172743/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "8d094db577be5055e27c6097e6cc6c9c58b4cce2439e43a64fec430197bbaea6"
+width = 1024
+height = 768
+note = "Dry capsules, brown, egg-shaped and pointed, split in two halves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10
+max = 25
+source = "https://en.wikipedia.org/wiki/Paulownia_tomentosa"
+quote = "This tree grows 10–25 m (33–82 ft) tall, with large heart-shaped to five-lobed leaves"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/paulownia-tomentosa/"
+quote = "Width: 20 ft. 0 in. - 30 ft. 0 in."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Paulownia+tomentosa"
+quote = "The bole can be around 100cm in diameter [the same page: \"mean diameter of the bole around 30 cm within 10 years of planting\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.127
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Paulownia_tomentosa"
+quote = "large heart-shaped to five-lobed leaves 15–40 cm (6–16 in) across [lower end from https://plants.ces.ncsu.edu/plants/paulownia-tomentosa/: \"Opposite simple oval or heart-shaped 5-12 inch\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.127
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Paulownia_tomentosa"
+quote = "large heart-shaped to five-lobed leaves 15–40 cm (6–16 in) across"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.1
+max = 0.5
+source = "https://en.wikipedia.org/wiki/Paulownia_tomentosa"
+quote = "on panicles 10–30 centimetres (4–12 in) long [upper end from https://www.treesandshrubsonline.org/articles/paulownia/paulownia-tomentosa/: \"Flowerheads to 50 cm tall, with many short branches\"]"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://www.treesandshrubsonline.org/articles/paulownia/paulownia-tomentosa/"
+quote = "Corolla whitish to purplish, 5–8 cm long [Wikipedia gives \"a tubular purple corolla 4–6 centimetres\"]"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/paulownia/paulownia-tomentosa/"
+quote = "Fruit-capsule ovoid, 3–5 cm long, dense with sticky hairs"

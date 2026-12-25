@@ -1,0 +1,167 @@
+species = "Zelkova serrata"
+genus = "Zelkova"
+name = "Japanese Zelkova"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Along streams and on moist lower slopes in the broadleaved forests of Japan, Korea and eastern China; the classic street and shrine tree of Japan."
+spacing_m = [7.0, 14.0]
+
+[look]
+habit = "A broom standing on its handle: a short trunk that splits low down, almost at one point, into many steep, straight limbs that spread like a fan to a wide, round or flat-topped crown. Finely twigged to the outside."
+branching = "Limbs fork again and again at narrow angles, getting thin evenly; the outer twigs are slender, slightly zigzag and spread or nod."
+bark = "Smooth and grey when young, with short level lines; on old trees it flakes in small round scales that leave orange to pinkish patches."
+leaves = "Simple, in two rows, egg-shaped to lance-shaped with a long point, 2.5 to 7.5 cm, on very short stalks. Large, single, curved saw teeth, each at the end of a straight parallel side vein."
+flowers_fruit = "Tiny greenish flowers with the leaves in spring; dry green to brown drupes 3 mm across at the leaf stalks. Neither is seen from afar."
+seasons = "Deciduous. Fresh green in April, dark green in summer, then yellow, orange to rusty red in October and November. The bare broom is as easy to know as the leafy tree."
+recognise = ["many steep limbs from one low point, like a broom or vase", "neat single saw teeth, one to each parallel side vein", "smooth grey bark, flaking in small orange-lined scales when old", "orange to rusty red autumn colour"]
+confused_with = "Elms have a lopsided leaf base and double teeth, and limbs that do not start from one point. Japanese cherries have a shiny bark with level bands and glands on the leaf stalk."
+
+[build]
+closest = "wych_elm"
+parts = ["trunk", "leaf"]
+hard = "The broom: many steep limbs from one point that stay straight, and a dense edge of fine twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/140957667"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/241371269/large.jpg"
+license = "CC BY 4.0"
+author = "Yoshihiro Tokue (tokue)"
+sha256 = "33f8771aad428a98409cd9db709abbb49ebfe8a6742ae0fe363506331e001f3b"
+width = 768
+height = 1024
+note = "Park tree in autumn: short grey trunk that splits at about two metres into a fan of long straight limbs under a dome of orange and yellow-green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/188339517"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/329612611/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "9c41b45421ebd33b8f544949ab2a6522581a648db01d0429c51ce5a5555b9cbc"
+width = 768
+height = 1024
+note = "Big street tree in summer: broad dense dome, wider than high, with fine foliage in layers."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/2455115"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2744956/large.JPG"
+license = "CC BY-SA 4.0"
+author = "harum.koh (harumkoh)"
+sha256 = "9dab6c6e690a77cbbf04d743223b848b6354c953863f38b75861406451eb2edb"
+width = 1024
+height = 683
+note = "Two old trees beside a road, wide low domes in full rusty orange and red."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/66601453"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/107403535/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "549600604f8596748a448d03143262f77193adb929068b19d2e6785bd5c62961"
+width = 768
+height = 1024
+note = "Two old trunks: grey bark that lifts in flakes and leaves reddish patches."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/80457006"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/131873396/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "7b6be2a183ac8afbf33c724dc3082505a8b7a27e23ac007fc1631cd24a6c0e8d"
+width = 768
+height = 1024
+note = "Two smooth grey-brown trunks with short level marks and small orange spots where scales fell."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/78547997"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/128565124/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "3aacce64f16eaaa5f6616fb9ef7751c5a3c6ef9d0bf709bb7766b0fc0b1ce0d1"
+width = 1024
+height = 768
+note = "Twig with leaves in two rows: long-pointed, with large single curved teeth and straight side veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/66601453"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/107403276/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "4161c0ec01679d14e62ffe8b59494d9dfa545329bdde4c7e3e2b40bae33800e9"
+width = 768
+height = 1024
+note = "One fallen yellow leaf: even teeth, about ten straight pairs of veins, very short stalk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/47242257"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74925542/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "704cd463ac8db713f6a1be073386639bf2a755ea1a4d1e067feb3a382845c3c2"
+width = 768
+height = 1024
+note = "Young tree in spring: grey trunk splits low into rising limbs with fresh green leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.2
+max = 30
+source = "https://en.wikipedia.org/wiki/Zelkova_serrata"
+quote = "medium-sized deciduous tree usually growing to 30 m (98 ft) tall [lower end from https://plants.ces.ncsu.edu/plants/zelkova-serrata/: \"up to 50 to 80 feet tall and wide\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 12
+max = 24.4
+source = "https://plants.ces.ncsu.edu/plants/zelkova-serrata/"
+quote = "up to 50 to 80 feet tall and wide [50 ft = 15.2 m; the lower end, 12 m, is an estimate for a younger tree]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 1.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Zelkova+serrata"
+quote = "The straight, cylindrical bole is usually up to 100cm in diameter [the lower end is an estimate]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.12
+source = "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-serrata/"
+quote = "Leaf elliptic to ovate-lanceolate, 3–12 × 1–4 cm, rounded to shallowly cordate at the base"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-serrata/"
+quote = "Leaf elliptic to ovate-lanceolate, 3–12 × 1–4 cm, rounded to shallowly cordate at the base"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.002
+max = 0.006
+source = "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-serrata/"
+quote = "petiole short (2–6 mm)"
+
+[[trait]]
+name = "side_vein_pairs"
+unit = "count"
+min = 6
+max = 15
+source = "https://www.treesandshrubsonline.org/articles/zelkova/zelkova-serrata/"
+quote = "major side veins in 6–15 pairs each"
