@@ -1,0 +1,137 @@
+species = "Dahlia pinnata"
+genus = "Dahlia"
+name = "Garden Dahlia"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "From the mountains of Mexico; grown in gardens everywhere, as many double-flowered kinds."
+spacing_m = [0.6, 0.9]
+
+[look]
+habit = "An upright, bushy, leafy perennial, usually 0.7 to 1.2 m tall, that stands as a clump of stout stems from tubers, with the flowers held clear above the leaves on long bare stalks."
+branching = "Several thick, hollow stems that branch in their upper half in opposite pairs."
+bark = "No bark: stems smooth or slightly rough, green to dark purple-brown."
+leaves = "Opposite, feather-shaped, with three to five broad, oval, coarsely toothed leaflets of 5 to 10 cm on a winged stalk; veins sunk; the uppermost are small and undivided. Deep green."
+flowers_fruit = "Heads 6 to 10 cm across that look outward or up: in the wild form eight broad pink to purple rays round a yellow middle, in garden kinds many layers of rays, rolled at the foot and shorter toward the middle. Buds are round and green."
+seasons = "Shoots in spring, flowers from July to October, blackens at the first frost and dies back to the tubers."
+recognise = ["large round double heads built of overlapping rolled rays", "opposite leaves of three to five broad toothed leaflets", "dark hollow stems with long bare flower stalks", "round green buds beside the open flowers"]
+confused_with = "Chrysanthemum has small lobed greyish leaves set one by one; zinnia has undivided leaves without teeth; peony has cut leaves and flowers in spring."
+
+[build]
+closest = "garden_chrysanthemum"
+parts = ["stem", "leaf", "leaflet", "flower"]
+hard = "Seventy or more rays laid in even spirals. No published length of the whole leaf was found, only of its leaflets."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/231167190"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/410541374/large.jpeg"
+license = "CC0 1.0"
+author = "polkwa (polkwa)"
+sha256 = "70c7deb98eafea161793553b24bfdbed2e5d8d776502c7b97e860b54488df0a3"
+width = 768
+height = 1024
+note = "Plant with flowers held above the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/315580386"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/570097945/large.jpg"
+license = "CC BY 4.0"
+author = "Cody Hinchliff (codiferous)"
+sha256 = "a67e1dbd55e9583083c6e9e12cbe098c3028cb9399d727fea846c9f3d52c62a1"
+width = 1024
+height = 768
+note = "Tall plants with double red and purple heads."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/260012245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/466857633/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Ecroyd (chrise)"
+sha256 = "497f2a8eafc4c528942221e0bb0e0ce89f9f26feadcf97f6b489d731e99eb411"
+width = 768
+height = 1024
+note = "Opposite leaves with broad toothed leaflets on a dark stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/260012245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/466857619/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Ecroyd (chrise)"
+sha256 = "fd9d450a4a0778c424828315245a5b56c2accdc17e928ad9ebb205d9308270cc"
+width = 768
+height = 1024
+note = "Pink double head from the side: overlapping rolled rays."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/255318587"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/457531953/large.jpeg"
+license = "CC BY 4.0"
+author = "biogeek (biogeek)"
+sha256 = "b9ce58fb292b96ab44dab2ae726c7af22ee301be800cfdd0d4fb3464e9d91013"
+width = 771
+height = 1024
+note = "Pink double head from the front."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/32255085"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/50573932/large.jpeg"
+license = "CC0 1.0"
+author = "geralg (geralg)"
+sha256 = "9809c35245dacd74107d0e4186f0259d00aac688d0f2e07160d97611eb7d5239"
+width = 1024
+height = 768
+note = "Dark stems, long flower stalks and round green buds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.7
+max = 1.6
+source = "https://en.wikipedia.org/wiki/Dahlia_pinnata"
+quote = "reaching a height of 70 to 120 centimetres (28 to 47 inches) , rarely 160 cm"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Dahlia_pinnata"
+quote = "The leaves are usually simple, with leaflets that are ovate and 5–10 centimetres (2–4 in) long"
+
+[[trait]]
+name = "flower_head_width"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Dahlia_pinnata"
+quote = "are two to eight flower heads, 6 to 10 cm in diameter"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Dahlia_pinnata"
+quote = "atop stems 5 to 15 cm in length are two to eight flower heads"
+
+[[trait]]
+name = "ray_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Dahlia_pinnata"
+quote = "The eight florets have a length of 3 to 5 cm, are ovate and coloured pink to deep purple"
+
+[[trait]]
+name = "flower_heads"
+unit = "count"
+min = 2
+max = 8
+source = "https://en.wikipedia.org/wiki/Dahlia_pinnata"
+quote = "are two to eight flower heads"

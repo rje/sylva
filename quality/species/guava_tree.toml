@@ -1,0 +1,148 @@
+species = "Psidium guajava"
+genus = "Psidium"
+name = "Guava"
+biome = "tropical"
+layer = "shrub"
+tree = true
+habitat = "Native to tropical America; grown in gardens and orchards in all warm countries and run wild in pastures and on roadsides."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A small, low, spreading tree or big shrub, 3 to 10 m tall, often forked or many-stemmed from the base, with an open, rounded, rather untidy crown about as wide as it is high."
+branching = "Crooked, smooth, wiry limbs leave the trunk low down and spread widely. Young twigs are four-angled and downy, with leaves in opposite pairs. Suckers often rise at the foot."
+bark = "The best mark: thin, smooth, copper-brown bark that peels in thin flakes and leaves pale greenish-grey patches, so that trunk and limbs look mottled and sinewy."
+leaves = "Opposite, oval to oblong, 5 to 15 cm long and 3 to 7 cm wide, leathery, dull mid green, blunt at the tip, with strongly marked parallel side veins sunk above and raised below; stalk 3 to 10 mm."
+flowers_fruit = "White flowers about 3 cm across, single or in twos and threes in the leaf axils, with four or five petals and a brush of very many white stamens. Fruit a round to pear-shaped berry, 4 to 12 cm long, green then yellow, with the dry calyx left as a small crown on its end."
+seasons = "Evergreen. Flowers and fruit come in one or two flushes a year, and green and yellow fruit often hang together."
+recognise = ["smooth copper-brown bark peeling to pale green-grey patches", "opposite oval leaves with ribbed parallel veins", "round to pear-shaped green and yellow fruit with a small dry crown at the end", "low forked trunk and open crown"]
+confused_with = "Crape myrtle has the same mottled bark but small leaves and crinkled pink flowers in panicles; strawberry guava (Psidium cattleyanum) has smooth glossy leaves without ribbed veins and small red fruit; lemon trees have glossy leaves, thorns and fine cracked grey bark."
+
+[build]
+closest = "crape_myrtle"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The bark: thin copper sheets over pale green-grey patches, on sinewy limbs. The remains of the calyx on the end of the fruit."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/126954783"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/215472028/large.jpeg"
+license = "CC BY 4.0"
+author = "Juan Antonino Sandoval (juanantonino-sandoval)"
+sha256 = "d1626b2fea1728acd6c79ba6dee38abbb543ac53c9e1b1faa6f2e039b85bbb19"
+width = 768
+height = 1024
+note = "Old tree on a hillside: low, forked, open rounded crown as wide as high."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/171193843"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/297690125/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "df9c952efb03f9c2989f91364fc4323ea1eec5e122bd1b10a96a3f95c7297ba1"
+width = 768
+height = 1024
+note = "Garden tree with fruit, branching near the ground."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/392280434"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/718885199/large.jpg"
+license = "CC0 1.0"
+author = "Gail Langellotto (gail61)"
+sha256 = "54b0a238d0dc9efb677633f50d37b101584d64080f23b5811364162d13cbc8b9"
+width = 768
+height = 1024
+note = "Several sinewy trunks from one foot with wiry spreading limbs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/392280434"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/718885146/large.jpg"
+license = "CC0 1.0"
+author = "Gail Langellotto (gail61)"
+sha256 = "242f5a240bef81993f4301f5cb5a2b165e18cfc20e61ff5c5011953638d90a7a"
+width = 768
+height = 1024
+note = "Copper-brown sheets peeling away over pale green-grey patches."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/74950104"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/122561399/large.jpg"
+license = "CC0 1.0"
+author = "Daniel Estabrooks (daniel_e)"
+sha256 = "5651e3054498526e46d7955eeb4cc986e3d25ec77d56d000a2486c0692a89162"
+width = 768
+height = 1024
+note = "Opposite oval leaves with strongly ribbed parallel veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/150662253"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/259834166/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Daniel Dias (danialdias)"
+sha256 = "dc1f8322840d834805e29b0781843eec31c42014621a66b9b6428da2bf14f4e2"
+width = 1024
+height = 1024
+note = "Yellow and green fruit with the dry calyx on the end."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/333834663"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/606109581/large.jpg"
+license = "CC0 1.0"
+author = "Rafael Duarte (rafaelduarte)"
+sha256 = "4d37c6f886eb531e2d3e37ef4a3c21da8af0ad614493bd814710730e8c3a263f"
+width = 1024
+height = 819
+note = "White flower with a brush of stamens."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3
+max = 10
+source = "https://tropical.theferns.info/viewtropical.php?id=Psidium+guajava"
+quote = "grows 3 - 10 metres tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://tropical.theferns.info/viewtropical.php?id=Psidium+guajava"
+quote = "The short, often crooked bole can be 20 - 30cm in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Psidium_guajava_(PROSEA)"
+quote = "blade elliptical to oblong, 5-15 cm × 3-7 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://uses.plantnet-project.org/en/Psidium_guajava_(PROSEA)"
+quote = "blade elliptical to oblong, 5-15 cm × 3-7 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.003
+max = 0.01
+source = "https://uses.plantnet-project.org/en/Psidium_guajava_(PROSEA)"
+quote = "petiole 3-10 mm long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Psidium_guajava_(PROSEA)"
+quote = "Fruit a berry, globose, ovoid or pyriform, 4-12 cm long, surmounted by the calyx lobes"

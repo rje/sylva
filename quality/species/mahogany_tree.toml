@@ -1,0 +1,164 @@
+species = "Swietenia macrophylla"
+genus = "Swietenia"
+name = "Big-leaf Mahogany"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Native to tropical America from Mexico to Bolivia, in seasonal lowland forest; planted for timber and along streets in the tropics."
+spacing_m = [10.0, 15.0]
+
+[look]
+habit = "A very large tree, usually 30 to 40 m tall, with a long, straight, bare trunk on a buttressed foot and a dome-shaped crown made of a few large limbs with dense clumps of leaves. Young street trees are narrow, dense and pointed."
+branching = "A few thick limbs leave the top of the trunk at a sharp angle, fork upwards and carry the leaves in dense masses on the outside."
+bark = "Brownish grey to reddish brown; on old trees scaly and shaggy with deep lengthwise furrows; smooth and grey on young ones."
+leaves = "Feather-shaped, up to 45 cm long, with 3 to 6 pairs of opposite leaflets and none at the end. Leaflets 8 to 18 cm long and 3 to 5.5 cm wide, shiny, pointed, slightly sickle-shaped with an unequal foot."
+flowers_fruit = "Very small greenish-yellow flowers in panicles 10 to 20 cm long. The fruit is a large, woody, grey-brown, egg-shaped capsule, 10 to 22 cm long, that stands upright on a stout stalk and opens from below by five valves; the winged seeds hang inside."
+seasons = "Evergreen or briefly bare in the dry season; new leaves come reddish and flowers with them. Capsules stand on the tree for most of the year."
+recognise = ["big woody egg-shaped capsules that stand upright", "feather-shaped leaves with paired, shiny, lopsided pointed leaflets and none at the end", "long straight trunk with buttresses and scaly bark", "dome crown on a few big limbs"]
+confused_with = "African tulip tree has a leaflet at the end and scarlet flowers; Spanish cedar (Cedrela odorata) has many more leaflets and small capsules; rain tree has a flat umbrella crown."
+
+[build]
+closest = "african_tulip_tree"
+parts = ["trunk", "leaflet", "flower", "fruit"]
+hard = "Capsules that stand upright whatever way the twig points. A leaf with paired leaflets and none at the end."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/63724915"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/102322545/large.jpg"
+license = "CC BY 4.0"
+author = "Aitor (agonzalo)"
+sha256 = "029bbaf3d14c491d8b52e24c410b295ccad0e25dabbe661e7379ef16c2f68186"
+width = 768
+height = 1024
+note = "Big tree with a straight trunk and dense dome crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/318891245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/576385212/large.jpg"
+license = "CC BY 4.0"
+author = "Ong Jyh Seng (ongzi)"
+sha256 = "dc7f1e56cf994f39c46e383374ffd2a218fe5ffe9b95bbe769b176733c2caf4c"
+width = 768
+height = 1024
+note = "Young street tree: narrow, with a few upright limbs in dense leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/58575427"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93528460/large.jpeg"
+license = "CC BY 4.0"
+author = "Francisco Emilio Roldán Velasco (emiliorv)"
+sha256 = "71a7ea75348d218d20617cab322c72bb527b8f4b211eda0e2279b453fd612ba6"
+width = 1024
+height = 768
+note = "Crooked branches with leaves in clumps and brown capsules, from below."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/63724915"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/102321304/large.jpeg"
+license = "CC BY 4.0"
+author = "Aitor (agonzalo)"
+sha256 = "62f4669e17b09cefe8121d8ad7dde5c2ac3d12b127839e120ca6be0b16227e0a"
+width = 1024
+height = 683
+note = "Dark, flaky, furrowed trunk behind a pale capsule that stands upright on the leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/232926209"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/413884373/large.jpeg"
+license = "CC BY 4.0"
+author = "renjus box (renju)"
+sha256 = "54793a433b14ab0303a042c073366a4285e3513924e445999758a498498ddf33"
+width = 1024
+height = 768
+note = "Feather leaves with shiny, pointed, slightly curved leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/58575427"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93528471/large.jpeg"
+license = "CC BY 4.0"
+author = "Francisco Emilio Roldán Velasco (emiliorv)"
+sha256 = "244dcbde36170e0d4c10387ae56769a38488fd1f305078b34dcc96c953172674"
+width = 1024
+height = 768
+note = "Brown egg-shaped capsules."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/67667947"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/109386130/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Carlos A. Padrón P. (carlospadron)"
+sha256 = "f4ab06e7b2ac8180be10e4dbe2866c715447537fa12c41f9813350aa9bdb1325"
+width = 1024
+height = 768
+note = "One woody valve of a fallen capsule and the core with the marks of the seeds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 20
+max = 40
+source = "https://tropical.theferns.info/viewtropical.php?id=Swietenia+macrophylla"
+quote = "It usually reaches a height of 30 - 40 metres, but specimens up to 60 metres tall can be found in favourable conditions [the least value stands for trees that are not full-grown]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.7
+max = 1.5
+source = "https://uses.plantnet-project.org/en/Swietenia_macrophylla_(PROSEA)"
+quote = "bole branchless for up to 18(-25) m with a diameter up to 150(-200) cm [greatest only; usually 100 - 120cm after Useful Tropical Plants]"
+
+[[trait]]
+name = "buttress_height"
+unit = "m"
+min = 0.5
+max = 5
+source = "https://uses.plantnet-project.org/en/Swietenia_macrophylla_(PROSEA)"
+quote = "buttresses broad and plank-like, up to 5 m high [greatest only]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.08
+max = 0.18
+source = "https://uses.plantnet-project.org/en/Swietenia_macrophylla_(PROTA)"
+quote = "leaflets opposite, ovate-elliptical, 8–18 cm × 3–5.5 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.03
+max = 0.055
+source = "https://uses.plantnet-project.org/en/Swietenia_macrophylla_(PROTA)"
+quote = "leaflets opposite, ovate-elliptical, 8–18 cm × 3–5.5 cm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Swietenia_macrophylla"
+quote = "characterised by its large leaves, up to 45 cm (17 in) long [greatest only]"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.1
+max = 0.22
+source = "https://uses.plantnet-project.org/en/Swietenia_macrophylla_(PROTA)"
+quote = "Fruit a woody, elongate-ovoid capsule 10–15(–22) cm long, greyish brown, opening by 5 valves"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 3
+max = 6
+source = "https://uses.plantnet-project.org/en/Swietenia_macrophylla_(PROTA)"
+quote = "paripinnate with (2–)3–6(–8) pairs of leaflets"

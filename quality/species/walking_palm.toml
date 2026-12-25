@@ -1,0 +1,137 @@
+species = "Socratea exorrhiza"
+genus = "Socratea"
+name = "Walking Palm"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Lowland rainforest from Nicaragua to Bolivia and Brazil, often on wet ground."
+spacing_m = [4.0, 7.0]
+
+[look]
+habit = "A slender, solitary palm, usually 15 to 20 m tall, that stands on an open cone of stilt roots, so that the thin trunk ends in the air above the ground. A smooth blue-green crownshaft carries a small crown of about seven leaves."
+branching = "One unbranched trunk. The stilt roots leave its foot one above the other and slant down stiffly to a wide ring, with new pale ones on the way to the ground."
+bark = "Smooth grey trunk with widely spaced leaf rings, often with pale lichen. Stilt roots brown to grey, set with short, blunt, whitish spines up to 2 cm long."
+leaves = "Feathers 1.5 to 2.5 m long, few and arching. The leaflets are wedges, narrow at the foot, widening to a ragged, bitten-off end, paler below, hanging or standing in several planes on old palms."
+flowers_fruit = "Cream-coloured spikes in a bunch below the crownshaft; yellow oval fruit, 2.5 to 3.5 cm long."
+seasons = "Evergreen all year; flowers mostly in the dry season."
+recognise = ["an open cone of prickly stilt roots with the trunk ending above ground", "wedge-shaped leaflets with a bitten-off ragged end", "thin smooth ringed trunk", "small crown of about seven leaves on a blue-green crownshaft"]
+confused_with = "Iriartea deltoidea has a dense, dark cone of many thin roots and a trunk swollen in the middle; screw pine has strap leaves in spirals; red mangrove is a branched tree in salt water."
+
+[build]
+closest = "royal_palm"
+parts = ["trunk", "root", "frond", "leaflet", "flower"]
+hard = "The stilt-root cone that carries the trunk, with spines on the roots. Wedge leaflets with a ragged end."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/201829286"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/356337761/large.jpg"
+license = "CC0 1.0"
+author = "Alfredo F. Fuentes Claros (alfredo_f_fuentes)"
+sha256 = "c0bd2f1071bdb105cb9da933d49bf6d2df0d0929a8ea5074ca4218199f4b1b92"
+width = 768
+height = 1024
+note = "Young palm on a tall cone of pale stilt roots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/52396775"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/83290539/large.jpeg"
+license = "CC0 1.0"
+author = "Leo Arias (elopio)"
+sha256 = "b86951be885fd8199341348c1bc62bc73486adcc5a8046854073dce8800e5deb"
+width = 768
+height = 1024
+note = "Cone of stilt roots with the trunk ending above the ground."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/148640642"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/256007993/large.jpeg"
+license = "CC BY 4.0"
+author = "Ian Adams (iadams)"
+sha256 = "a85b861da2fbbb05e586802d70f921e3d95217c8ea45a079bd189b4576239efe"
+width = 577
+height = 1024
+note = "Stilt roots set with short spines."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/151423685"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/261232228/large.jpeg"
+license = "CC BY 4.0"
+author = "Татьяна Максимова (naturalist25051)"
+sha256 = "13ac0fa3d2782fde94b06bce6aee915f685af28f2b7e301fd17a19d5b49b0d0f"
+width = 1024
+height = 907
+note = "Leaf from below: wedge-shaped leaflets with ragged ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/52396775"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/83290717/large.jpeg"
+license = "CC0 1.0"
+author = "Leo Arias (elopio)"
+sha256 = "290ac4b513c2a76cce1da85bad92a17ed6b888533981f23d3ba5936a733008c5"
+width = 768
+height = 1024
+note = "Pale smooth trunk in the forest, from below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/125493445"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/212819756/large.jpg"
+license = "CC BY 4.0"
+author = "Bruno de Medeiros (brunoasm)"
+sha256 = "ef1a46e62f800f78b292428bb1706d19fdcebe05291dc2f0c14ca0d607de529d"
+width = 576
+height = 1024
+note = "Flower branches below the crown."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 8
+max = 25
+source = "https://tropical.theferns.info/viewtropical.php?id=Socratea+exorrhiza"
+quote = "evergreen palm tree growing from 8 - 25 metres tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.12
+max = 0.18
+source = "https://tropical.theferns.info/viewtropical.php?id=Socratea+exorrhiza"
+quote = "The unbranched stem can be 12 - 18cm in diameter"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 1.5
+max = 2.5
+source = "https://de.wikipedia.org/wiki/Socratea_exorrhiza"
+quote = "Blättchen sind bis zu 2,5 Meter lang [greatest; the least value is from Useful Tropical Plants, 1.5 - 2 metres long]"
+
+[[trait]]
+name = "stilt_root_length"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Socratea+exorrhiza"
+quote = "it has stilt-like aerial roots near the base that can be up to 3 metres long [greatest only]"
+
+[[trait]]
+name = "frond_count"
+unit = "count"
+min = 5
+max = 9
+source = "https://tropical.theferns.info/viewtropical.php?id=Socratea+exorrhiza"
+quote = "is topped by a crown of about 7 leaves that can be 1.5 - 2 metres long"
+
+[[trait]]
+name = "root_spine_length"
+unit = "m"
+min = 0.004
+max = 0.02
+source = "https://de.wikipedia.org/wiki/Socratea_exorrhiza"
+quote = "Die Stacheln sind bis 2 Zentimeter lang [greatest only]"

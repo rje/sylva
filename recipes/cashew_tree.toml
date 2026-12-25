@@ -1,0 +1,278 @@
+# Cashew (Anacardium occidentale). A low, very wide dome on a short crooked trunk, rosettes of round-ended leathery leaves with pale veins, and red and yellow cashew apples that each carry one grey-green kidney-shaped nut below.
+# Sizes come from the sources in quality/species/cashew_tree.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "cashew_tree"
+display_name = "Cashew (Anacardium occidentale)"
+family = "broadleaf"
+solver = "palm"
+default_seed = 61304
+season = "spring"
+accent_roughness = 0.35
+
+[growth]
+height = 7.4
+crown_radius = 5.2
+crown_base = 0.0
+trunk_radius = 0.15
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 0.45
+gust = 0.3
+
+[bark]
+style = "smooth_grey"
+base_color = [0.26, 0.23, 0.18]
+crevice_color = [0.13, 0.115, 0.09]
+upper_color = [0.26, 0.23, 0.18]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.162
+leaf_width = 0.094
+twig_length = 0.3
+summer_color = [0.052, 0.118, 0.03]
+spring_color = [0.06, 0.13, 0.032]
+autumn_color = [0.052, 0.118, 0.03]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.38
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [6, 10.5]
+trunk_width = [0.27, 0.38]
+leaf_length = [0.13, 0.19]
+leaf_width = [0.077, 0.112]
+
+[assembly]
+veins = "net"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.03, -0.03], lean = [0, 6] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.35
+width = 0.31
+outline = [[0.0, 1.35], [0.09, 1.12], [0.25, 1.0], [0.85, 0.95], [0.95, 1.05], [1.0, 0.8]]
+lumps = [0.05, 4]
+wiggle = 9
+furrows = [0.004, 0.0]
+sides = 30
+rings = 42
+color = [0.25, 0.215, 0.17]
+valley_color = [0.12, 0.10, 0.075]
+top_color = [0.38, 0.37, 0.31]
+top = [0.25, 0.3]
+mottle = 0.5
+tile = 0.7
+grows = [{ part = "limb", arrange = "tip", count = [[6, 6]], turn = 137.5, lean = [10, 74], sink = 0.75, jitter = 0.35 }]
+
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 2.55
+width = 0.17
+uneven = 0.35
+outline = [[0.0, 1.0], [0.1, 0.85], [0.9, 0.56], [0.97, 0.46], [1.0, 0.14]]
+lumps = [0.03, 3]
+seek = 0.06
+wiggle = 14
+sides = 10
+rings = 16
+color = [0.25, 0.215, 0.17]
+valley_color = [0.15, 0.13, 0.1]
+top_color = [0.38, 0.37, 0.31]
+top = [0.2, 0.3]
+mottle = 0.45
+grows = [
+  { part = "limb", arrange = "tip", count = [[3, 3], [3, 3], [2, 3]], turn = 137.5, lean = [16, 42], shrink = 0.64, sink = 0.6, jitter = 0.5, generations = [0, 2] },
+  { part = "limb", count = [[2, 3], [2, 2], [1, 2]], from = 0.45, to = 0.88, turn = 137.5, lean = [40, 62], shrink = 0.6, sink = 0.5, jitter = 0.6, generations = [0, 2] },
+  { part = "twig", count = [[5, 6]], from = 0.2, to = 0.97, turn = 137.5, lean = [40, 66], sink = 0.4, jitter = 0.6, generations = [2, 3], upright = 0.25, inherit = false },
+  { part = "twig", arrange = "tip", count = [[3, 3]], turn = 137.5, ends = true, lean = [8, 46], sink = 0.4, upright = 0.2, inherit = false },
+]
+
+# A shoot with a rosette of leaves at its end; some carry fruit.
+[[assembly.part]]
+name = "twig"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.4
+width = 0.0125
+uneven = 0.5
+curl = [16, -8]
+wiggle = 9
+outline = [[0.0, 1.1], [1.0, 0.75]]
+sides = 5
+rings = 6
+color = [0.24, 0.2, 0.14]
+tip_color = [0.2, 0.2, 0.08]
+tip_from = 0.6
+grows = [
+  { part = "leaf", count = [[10, 12]], from = 0.42, to = 0.99, turn = 137.5, lean = [34, 84], size = [0.72, 1.0], sink = 0.3, jitter = 0.45, inherit = false },
+  { part = "flush", arrange = "tip", count = [[4, 5]], turn = 137.5, lean = [10, 46], sink = 0.3, jitter = 0.5, chance = 0.1, inherit = false },
+  { part = "bunch", arrange = "tip", lean = [20, 60], sink = 0.3, chance = 0.2, age = 0.5, inherit = false, seasons = ["spring", "summer"] },
+  { part = "panicle", arrange = "tip", lean = [0, 24], sink = 0.3, chance = 0.28, age = 0.5, inherit = false, seasons = ["winter"] },
+]
+
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+variants = 9
+length = 0.162
+width = 0.094
+uneven = 0.35
+outline = [[0.0, 0.07], [0.07, 0.08], [0.12, 0.24], [0.28, 0.66], [0.46, 0.93], [0.6, 1.0], [0.74, 0.92], [0.85, 0.72], [0.93, 0.45], [0.98, 0.2], [1.0, 0.04]]
+thickness = [[0.0, 0.03]]
+hollow = [22, 12]
+curl = [-4, -26]
+wave = [3, 0.03]
+sides = 4
+rings = 13
+color = [0.048, 0.115, 0.028]
+old_color = [0.06, 0.125, 0.032]
+under_color = [0.12, 0.19, 0.07]
+mottle = 0.14
+
+[[assembly.part]]
+name = "flush"
+shape = "paddle"
+variants = 3
+length = 0.1
+width = 0.056
+uneven = 0.4
+outline = [[0.0, 0.07], [0.1, 0.1], [0.3, 0.56], [0.52, 0.87], [0.7, 1.0], [0.85, 0.92], [0.95, 0.6], [1.0, 0.18]]
+thickness = [[0.0, 0.03]]
+hollow = [50, 30]
+curl = [0, -14]
+sides = 3
+rings = 7
+color = [0.24, 0.11, 0.045]
+under_color = [0.26, 0.16, 0.08]
+mottle = 0.12
+
+[[assembly.part]]
+name = "bunch"
+shape = "stem"
+material = "flesh"
+variants = 9
+length = 0.15
+width = 0.0055
+uneven = 0.4
+curl = [-60, -110]
+outline = [[0.0, 1.2], [1.0, 0.7]]
+sides = 5
+rings = 8
+color = [0.26, 0.2, 0.09]
+grows = [
+  { part = "apple", count = [[1, 2]], from = 0.72, to = 1.0, turn = 160, rise = [-88, -66], size = [0.85, 1.05], sink = 0.2, jitter = 0.4, inherit = false },
+  { part = "young_nut", count = [[2, 3]], from = 0.45, to = 0.95, turn = 137.5, rise = [-86, -40], size = [0.75, 1.0], sink = 0.2, jitter = 0.5, inherit = false },
+]
+
+# The swollen stalk, shaped like a pear or a bell pepper. The nut hangs at its far end.
+[[assembly.part]]
+name = "apple"
+shape = "turned"
+material = "flesh"
+variants = 7
+length = 0.075
+width = 0.054
+uneven = 0.35
+profile = [[0.0, 0.0], [0.16, 0.0], [0.42, 0.05], [0.62, 0.2], [0.8, 0.42], [0.98, 0.66], [1.0, 0.8], [0.86, 0.92], [0.5, 0.985], [0.2, 0.975], [0.0, 0.97]]
+lumps = [0.03, 3]
+sides = 18
+rings = 14
+color = [0.62, 0.055, 0.02]
+old_color = [0.7, 0.3, 0.02]
+foot_color = [0.62, 0.24, 0.03]
+foot_to = 0.25
+mottle = 0.3
+grows = [{ part = "nut", arrange = "tip", lean = [48, 58], sink = 0.0, bake = true }]
+
+[[assembly.part]]
+name = "nut"
+shape = "stem"
+material = "flesh"
+length = 0.044
+width = 0.021
+uneven = 0.1
+flat = 0.8
+curl = [-125, -125]
+outline = [[0.0, 0.62], [0.12, 0.95], [0.3, 1.0], [0.55, 0.94], [0.82, 0.86], [0.95, 0.55], [1.0, 0.15]]
+sides = 10
+rings = 14
+color = [0.17, 0.185, 0.115]
+mottle = 0.3
+
+[[assembly.part]]
+name = "young_nut"
+shape = "stem"
+material = "flesh"
+length = 0.03
+width = 0.006
+outline = [[0.0, 0.6], [1.0, 1.4]]
+sides = 5
+rings = 4
+color = [0.3, 0.27, 0.1]
+grows = [{ part = "green_nut", arrange = "tip", lean = [48, 58], sink = 0.2, bake = true }]
+
+[[assembly.part]]
+name = "green_nut"
+shape = "stem"
+material = "flesh"
+length = 0.036
+width = 0.017
+flat = 0.8
+curl = [-125, -125]
+outline = [[0.0, 0.62], [0.12, 0.95], [0.3, 1.0], [0.55, 0.94], [0.82, 0.86], [0.95, 0.55], [1.0, 0.15]]
+sides = 8
+rings = 10
+color = [0.18, 0.27, 0.07]
+
+[[assembly.part]]
+name = "panicle"
+shape = "stem"
+material = "flesh"
+variants = 5
+length = 0.18
+width = 0.005
+outline = [[0.0, 1.2], [1.0, 0.5]]
+sides = 5
+rings = 6
+color = [0.22, 0.25, 0.09]
+grows = [{ part = "branchlet", count = [[8, 10]], from = 0.3, to = 1.0, turn = 137.5, lean = [40, 66], size = [0.4, 1.0], sink = 0.2, jitter = 0.5, bake = true }]
+
+[[assembly.part]]
+name = "branchlet"
+shape = "stem"
+material = "flesh"
+length = 0.08
+width = 0.0026
+sides = 3
+rings = 4
+color = [0.24, 0.24, 0.1]
+grows = [{ part = "flower", count = [[8, 10]], from = 0.55, to = 1.0, turn = 137.5, lean = [20, 80], sink = 0.2, jitter = 0.6, bake = true }]
+
+[[assembly.part]]
+name = "flower"
+shape = "stem"
+material = "flesh"
+length = 0.013
+width = 0.007
+outline = [[0.0, 0.2], [0.4, 0.5], [0.8, 1.0], [1.0, 0.5]]
+sides = 5
+rings = 4
+color = [0.55, 0.2, 0.2]
+tip_color = [0.7, 0.5, 0.42]
+tip_from = 0.7

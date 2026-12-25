@@ -1,0 +1,174 @@
+# Balsa (Ochroma pyramidale). A fast, straight, smooth pale trunk, a few heavy limbs and an open crown of dinner-plate leaves with shallow lobes, big cream cup flowers that stand upright, and later hare's-foot pods full of brown floss.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/balsa_tree.toml.
+
+id = "balsa_tree"
+display_name = "Balsa (Ochroma pyramidale)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 61306
+age = 1.0
+season = "winter"
+
+[growth]
+height = 19                     # full height (m)
+crown_radius = 5.8               # horizontal crown radius (m)
+crown_base = 0.45
+trunk_radius = 0.24               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.36
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 380                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.03, 0, 0.02]    # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"            # drawn bark
+base_color = [0.36, 0.335, 0.29]
+crevice_color = [0.2, 0.18, 0.15]
+upper_color = [0.42, 0.4, 0.355]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.1                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 12.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 13         # leaves per metre of shoot
+leaf_length = 0.3                # leaf or needle length (m)
+leaf_width = 0.29                 # leaf or needle width (m)
+twig_length = 0.6                 # length of a twig (m)
+canopy_density = 0.7             # twigs per fork of the outer branches
+summer_color = [0.06, 0.135, 0.036]
+spring_color = [0.07, 0.15, 0.038]
+autumn_color = [0.06, 0.135, 0.036]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.6
+twig_color = [0.2, 0.13, 0.08]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+limbs = [5, 8]                    # main limbs
+limb_rise = [0.75, 1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.9]
+limb_taper = 0.25
+limb_lift = 0.03
+limb_hold = 0.1
+arch = 0.22
+belt = 0.5                       # height of the widest part of the crown
+dome = 0.36                       # below 0.5 a full dome, above it a cone
+billows = 22
+billow_size = [0.22, 0.36]
+billow_flat = 0.45                 # height of a billow against its width
+gaps = 0.3                        # share of missing billows
+inner = 0.06
+skirt = [1.4, 0.85]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0105
+leader = 0.2
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.6]
+radius = [0.0085, 0.006]
+wander = 0.14
+opposite = false
+leaf_angle = 64
+leaf_hang = 0.3
+flat = 0                        # 1 = leaves and shoots in one plane
+bunched = 0.55                    # leaves crowd at the ends of shoots
+spring_leaves = 1              # share of the leaves out at flowering time
+
+[broadleaf.leaf]
+outline = { lobes = [[-128, 0.62, 0.8], [-50, 0.77, 0.7], [0, 1, 0.62], [50, 0.77, 0.7], [128, 0.62, 0.8]], web = 0.93 }
+petiole = 0.16
+fold = [0.03, 0.18]
+sag = [0.05, 0.22]
+veins = [5, 0.9, 1.3]           # pairs of side veins, lean, strength
+under = [0.16, 0.2, 0.1]
+petiole_color = [0.22, 0.12, 0.06]
+
+[[broadleaf.fruit]]                # big cream cups, each upright on its own thick stalk
+kind = "blossom"
+hold = "loose"
+upright = true
+length = 0.125
+width = 0.092                     # across the mouth
+petals = 5
+tube = 0.7
+count = [1, 2]
+stalk = 0.085
+every = 0.0
+chance = 0.9
+everywhere = 0.55
+autumn = [0.74, 0.62, 0.38]
+winter = [0.74, 0.62, 0.38]
+center = [0.7, 0.55, 0.3]
+
+[[broadleaf.fruit]]                # velvety brown buds
+kind = "drupe"
+hold = "loose"
+upright = true
+length = 0.1
+width = 0.034
+neck = 0.3
+count = [1, 2]
+stalk = 0.08
+every = 0.0
+chance = 0.5
+everywhere = 0.2
+autumn = [0.2, 0.085, 0.06]
+winter = [0.2, 0.085, 0.06]
+
+[[broadleaf.fruit]]                # dark ribbed pods
+kind = "drupe"
+hold = "loose"
+upright = true
+length = 0.2
+width = 0.029
+count = [1, 2]
+stalk = 0.07
+every = 0.0
+chance = 0.8
+everywhere = 0.35
+spring = [0.07, 0.055, 0.035]
+
+[[broadleaf.fruit]]                # open pods: hare's feet of pale brown floss
+kind = "drupe"
+hold = "loose"
+upright = true
+length = 0.18
+width = 0.05
+spines = [420, 0.022]
+count = [1, 1]
+stalk = 0.07
+every = 0.0
+chance = 0.8
+everywhere = 0.35
+spring = [0.47, 0.33, 0.19]
+
+[individuals]
+height = [15, 26]
+crown_radius = [4.6, 7.2]
+trunk_radius = [0.19, 0.34]
+leaf_length = [0.24, 0.37]
+leaf_width = [0.23, 0.34]
+petiole_length = [0.12, 0.2]
+fruit_length = [0.112, 0.14]

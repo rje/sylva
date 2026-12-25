@@ -1,0 +1,298 @@
+# Hardy Fuchsia (Fuchsia magellanica). A twiggy shrub of long arching red-brown canes and small toothed leaves, hung all over with slim red flowers on thin stalks: four spread red sepals, a short purple skirt, long red stamens.
+# Sizes come from the sources in quality/species/hardy_fuchsia.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "hardy_fuchsia"
+display_name = "Hardy Fuchsia (Fuchsia magellanica)"
+family = "shrub"
+solver = "palm"
+default_seed = 61311
+season = "summer"
+accent_roughness = 0.55
+
+[growth]
+height = 1.75
+crown_radius = 1.1
+crown_base = 0.0
+trunk_radius = 0.012
+exposed_roots = 0
+
+[wind]
+sway = 0.07
+rate = 0.9
+gust = 0.4
+
+[bark]
+style = "smooth_grey"
+base_color = [0.25, 0.18, 0.12]
+crevice_color = [0.125, 0.09, 0.06]
+upper_color = [0.25, 0.18, 0.12]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = true
+leaf_length = 0.042
+leaf_width = 0.018
+twig_length = 0.3
+summer_color = [0.05, 0.115, 0.032]
+spring_color = [0.07, 0.15, 0.036]
+autumn_color = [0.09, 0.12, 0.03]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.42
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.35, 2.2]
+leaf_length = [0.034, 0.05]
+leaf_width = [0.0145, 0.0195]
+
+[assembly]
+veins = "net"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "cane", arrange = "ground", count = [[22, 26]], reach = [0.0, 0.16], raise = [-0.03, -0.03], lean = [0, 27], size = [1.0, 0.7], jitter = 0.5 }]
+
+[[assembly.part]]
+name = "cane"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.75
+width = 0.017
+uneven = 0.45
+outline = [[0.0, 1.2], [0.1, 1.0], [0.6, 0.6], [1.0, 0.24]]
+curl = [-16, -66]
+curl_at = [0.25, 1.0]
+wiggle = 7
+sides = 7
+rings = 22
+color = [0.25, 0.17, 0.115]
+tip_color = [0.26, 0.075, 0.055]
+tip_from = 0.55
+mottle = 0.4
+grows = [
+  { part = "branch", count = [[12, 14]], from = 0.16, to = 0.96, turn = 137.5, lean = [30, 64], size = [0.5, 1.0], sink = 0.4, jitter = 0.5, inherit = false },
+  { part = "spray", arrange = "tip", count = [[1, 1]], sink = 0.4, inherit = false },
+]
+
+[[assembly.part]]
+name = "branch"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.5
+width = 0.0055
+uneven = 0.5
+outline = [[0.0, 1.2], [1.0, 0.5]]
+curl = [-20, -70]
+wiggle = 9
+sides = 5
+rings = 9
+color = [0.25, 0.13, 0.085]
+tip_color = [0.28, 0.06, 0.05]
+tip_from = 0.4
+grows = [
+  { part = "spray", count = [[5, 6]], from = 0.12, to = 0.92, turn = 137.5, lean = [34, 66], size = [0.7, 1.0], sink = 0.3, jitter = 0.5, inherit = false },
+  { part = "spray", arrange = "tip", count = [[1, 1]], sink = 0.4, inherit = false },
+]
+
+# A leafy shoot: leaves in rings of three, a flower hanging from the upper joints.
+[[assembly.part]]
+name = "spray"
+shape = "stem"
+material = "leaf"
+variants = 14
+length = 0.17
+width = 0.0024
+uneven = 0.5
+outline = [[0.0, 1.2], [1.0, 0.5]]
+curl = [-14, -54]
+wiggle = 7
+sides = 4
+rings = 7
+color = [0.23, 0.06, 0.045]
+grows = [
+  { part = "leaf", arrange = "whorl", count = [[3, 3]], rows = 6, from = 0.12, to = 0.94, lean = [54, 80], size = [0.7, 1.0], sink = 0.2, jitter = 0.35, inherit = false, seasons = ["spring", "summer", "autumn"] },
+  { part = "tip_leaf", count = [[4, 4]], from = 0.97, to = 1.0, turn = 137.5, lean = [14, 36], sink = 0.2, jitter = 0.3, inherit = false, bake = true, seasons = ["spring", "summer", "autumn"] },
+  { part = "flower_stalk", count = [[2, 2]], from = 0.42, to = 0.9, turn = 150, rise = [-72, -36], sink = 0.2, jitter = 0.5, chance = 0.4, inherit = false, age = 0.35, seasons = ["summer"] },
+  { part = "flower_stalk", count = [[1, 1]], from = 0.5, to = 0.9, turn = 150, rise = [-72, -36], sink = 0.2, jitter = 0.5, chance = 0.25, inherit = false, age = 0.35, seasons = ["autumn"] },
+  { part = "bud_stalk", count = [[1, 1]], from = 0.7, to = 0.97, turn = 150, rise = [-74, -40], sink = 0.2, jitter = 0.5, chance = 0.35, inherit = false, age = 0.35, seasons = ["summer"] },
+  { part = "berry_stalk", count = [[1, 1]], from = 0.2, to = 0.7, turn = 150, rise = [-74, -40], sink = 0.2, jitter = 0.5, chance = 0.3, inherit = false, age = 0.35, seasons = ["autumn"] },
+]
+
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+variants = 7
+length = 0.045
+width = 0.019
+uneven = 0.4
+outline = [[0.0, 0.08], [0.1, 0.09], [0.17, 0.5], [0.32, 0.95], [0.46, 1.0], [0.65, 0.76], [0.84, 0.36], [1.0, 0.02]]
+teeth = [6, 0.1]
+thickness = [[0.0, 0.03]]
+hollow = [24, 14]
+curl = [-6, -34]
+sides = 2
+rings = 9
+color = [0.05, 0.115, 0.032]
+under_color = [0.10, 0.16, 0.07]
+mottle = 0.14
+
+[[assembly.part]]
+name = "tip_leaf"
+shape = "paddle"
+length = 0.02
+width = 0.0075
+outline = [[0.0, 0.2], [0.35, 1.0], [0.6, 0.8], [1.0, 0.02]]
+thickness = [[0.0, 0.03]]
+hollow = [40, 30]
+sides = 2
+rings = 4
+color = [0.10, 0.10, 0.035]
+
+[[assembly.part]]
+name = "flower_stalk"
+shape = "stem"
+material = "flesh"
+variants = 6
+length = 0.038
+width = 0.0011
+uneven = 0.3
+seek = -1.0
+sides = 3
+rings = 5
+color = [0.36, 0.05, 0.05]
+grows = [{ part = "ovary", arrange = "tip", rise = [-90, -84], sink = 0.3, bake = true }]
+
+[[assembly.part]]
+name = "ovary"
+shape = "stem"
+material = "flesh"
+length = 0.007
+width = 0.0036
+outline = [[0.0, 0.4], [0.5, 1.0], [1.0, 0.75]]
+sides = 6
+rings = 4
+color = [0.13, 0.14, 0.04]
+grows = [{ part = "tube", arrange = "tip", sink = 0.4, bake = true }]
+
+# Red tube, four spread sepals, the purple petals rolled into a skirt, and the long stamens and style.
+[[assembly.part]]
+name = "tube"
+shape = "stem"
+material = "flesh"
+length = 0.012
+width = 0.0062
+outline = [[0.0, 0.62], [0.4, 0.8], [1.0, 1.0]]
+sides = 8
+rings = 4
+color = [0.68, 0.016, 0.055]
+grows = [
+  { part = "sepal", arrange = "whorl", count = [[4, 4]], from = 0.96, to = 0.96, lean = [38, 58], sink = 0.4, jitter = 0.2, bake = true },
+  { part = "skirt", arrange = "tip", sink = 0.5, bake = true },
+  { part = "stamen", arrange = "whorl", count = [[7, 7]], from = 0.98, to = 0.98, lean = [2, 7], size = [0.85, 1.0], sink = 1.0, jitter = 0.3, bake = true },
+  { part = "style", arrange = "tip", lean = [0, 5], sink = 0.6, bake = true },
+]
+
+[[assembly.part]]
+name = "sepal"
+shape = "paddle"
+material = "flesh"
+length = 0.024
+width = 0.0082
+uneven = 0.12
+outline = [[0.0, 0.62], [0.3, 1.0], [0.6, 0.78], [0.85, 0.34], [1.0, 0.03]]
+thickness = [[0.0, 0.05]]
+hollow = [40, 34]
+curl = [-6, -26]
+sides = 2
+rings = 7
+color = [0.72, 0.018, 0.06]
+
+[[assembly.part]]
+name = "skirt"
+shape = "turned"
+material = "flesh"
+length = 0.0135
+width = 0.0105
+profile = [[0.0, 0.0], [0.5, 0.0], [0.86, 0.3], [1.0, 0.62], [0.96, 1.0], [0.84, 0.97], [0.84, 0.6], [0.0, 0.35]]
+sides = 12
+rings = 9
+color = [0.13, 0.018, 0.30]
+foot_color = [0.36, 0.02, 0.24]
+foot_to = 0.2
+
+[[assembly.part]]
+name = "stamen"
+shape = "stem"
+material = "flesh"
+length = 0.030
+width = 0.0009
+outline = [[0.0, 1.0], [0.9, 0.8], [0.93, 1.9], [1.0, 1.7]]
+sides = 3
+rings = 6
+color = [0.62, 0.02, 0.09]
+tip_color = [0.5, 0.2, 0.22]
+tip_from = 0.9
+
+[[assembly.part]]
+name = "style"
+shape = "stem"
+material = "flesh"
+length = 0.043
+width = 0.0011
+outline = [[0.0, 1.0], [0.94, 0.8], [0.96, 1.9], [1.0, 1.6]]
+sides = 3
+rings = 6
+color = [0.62, 0.02, 0.09]
+
+[[assembly.part]]
+name = "bud_stalk"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.032
+width = 0.0011
+seek = -1.0
+sides = 3
+rings = 5
+color = [0.36, 0.05, 0.05]
+grows = [{ part = "bud", arrange = "tip", rise = [-90, -84], sink = 0.3, bake = true }]
+[[assembly.part]]
+name = "bud"
+shape = "stem"
+material = "flesh"
+length = 0.032
+width = 0.0084
+uneven = 0.4
+outline = [[0.0, 0.3], [0.12, 0.42], [0.18, 0.5], [0.4, 0.66], [0.62, 1.0], [0.85, 0.62], [1.0, 0.06]]
+sides = 8
+rings = 9
+color = [0.68, 0.016, 0.05]
+foot_color = [0.16, 0.14, 0.04]
+foot_to = 0.2
+
+[[assembly.part]]
+name = "berry_stalk"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.034
+width = 0.0012
+seek = -1.0
+sides = 3
+rings = 5
+color = [0.34, 0.06, 0.05]
+grows = [{ part = "berry", arrange = "tip", rise = [-90, -84], sink = 0.3, bake = true }]
+[[assembly.part]]
+name = "berry"
+shape = "stem"
+material = "flesh"
+length = 0.0135
+width = 0.0085
+outline = [[0.0, 0.3], [0.3, 0.9], [0.6, 1.0], [0.9, 0.6], [1.0, 0.2]]
+sides = 7
+rings = 6
+color = [0.05, 0.012, 0.035]

@@ -1,0 +1,145 @@
+species = "Vanilla planifolia"
+genus = "Vanilla"
+name = "Vanilla"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Lowland rainforest of Mexico and Central America, climbing on trees; grown on posts and small shade trees in the wet tropics."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A fleshy evergreen climber. Grown on a post or small trunk, its thick green stems run up the bark, are led back over the top and hang down in long leafy loops."
+branching = "Stems are long and rarely branched, jointed, slightly bent to the other side at every joint. Opposite each leaf a pale root lies against the bark and holds on; free roots dangle from hanging stems."
+bark = "No bark of its own: stems are smooth, round, juicy and dark green, 1 to 2 cm thick."
+leaves = "One at each joint in two rows, flat, thick, stiff, shiny, oblong to lance-shaped with a point, 8 to 25 cm long and 2 to 8 cm wide, nearly without a stalk and without visible side veins."
+flowers_fruit = "Short racemes in the leaf axils with only one to three flowers open at a time: greenish yellow, with five narrow spreading parts and a trumpet-shaped lip with a frilled, yellower mouth. Pods hang in bunches like green beans, 10 to 25 cm long."
+seasons = "Evergreen. Flowers in spring, green pods for the following eight to nine months."
+recognise = ["thick green jointed stem that clings by pale roots", "flat fleshy leaves, one at each joint, in two rows", "bunches of long hanging green pods", "greenish-yellow flowers with a trumpet-shaped lip"]
+confused_with = "Golden pothos has heart-shaped, marbled leaves on stalks; other vanillas differ in leaf width and pod thickness only."
+
+[build]
+closest = "golden_pothos"
+parts = ["stem", "leaf", "root", "flower", "fruit"]
+hard = "A thick stem that follows the support and then hangs free. The orchid flower with its rolled lip."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/335993994"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/610487993/large.jpg"
+license = "CC BY 4.0"
+author = "Chris D Thomas (chrisdt)"
+sha256 = "52a394cdf11a136a228ae844ede75bb9f41e2204af7802774965958e382ae9ef"
+width = 768
+height = 1024
+note = "Dense plant climbing a trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/421538308"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/777272787/large.jpg"
+license = "CC BY 4.0"
+author = "Barry Stewart (moonmoths)"
+sha256 = "7a6956cb6d7a513d064064c5a897b061e6a28d87e5d87b9aae7dd4726ddc46a8"
+width = 1024
+height = 461
+note = "Stems and leaves climbing on several tree trunks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/335993994"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/610488029/large.jpg"
+license = "CC BY 4.0"
+author = "Chris D Thomas (chrisdt)"
+sha256 = "197399a47589eba6f08d6e323371dd98ce9cc80058f21869e515ba55a36857dc"
+width = 768
+height = 1024
+note = "Flat fleshy leaves, one at each joint of a thick green stem."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/419736198"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/773594507/large.jpg"
+license = "CC0 1.0"
+author = "Zoltán Stekkelpak (stekkelpak)"
+sha256 = "8b02f37da5c36b2168b503eb7bee4160d18dcfa127ee266936188b65e892b34c"
+width = 771
+height = 1024
+note = "Young shoot with clinging roots on the bark."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/203080062"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/358756634/large.jpg"
+license = "CC0 1.0"
+author = "Marco Díaz (marcodiazz)"
+sha256 = "836a939175f141df1ad877ac791a93845deb29d0b132c8cd78b3d77f4be5b172"
+width = 1024
+height = 768
+note = "Greenish-yellow flower with a trumpet-shaped lip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/203080062"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/358756641/large.jpg"
+license = "CC0 1.0"
+author = "Marco Díaz (marcodiazz)"
+sha256 = "645b8e85d200ffd18477d980cbb2b5e01039ffd2058e9ef4fa647cd70175efa1"
+width = 1024
+height = 768
+note = "Bunch of long green pods."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 15
+source = "https://uses.plantnet-project.org/en/Vanilla_planifolia_(PROSEA)"
+quote = "climbing up trees to a height of 10-15 m by means of long, whitish, adventitious roots, opposite the leaves [greatest height, on forest trees; the least value stands for plants led over a post, judged from the photos]"
+
+[[trait]]
+name = "climbing_stem_diameter"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://uses.plantnet-project.org/en/Vanilla_planifolia_(PROSEA)"
+quote = "Stem long, cylindrical, 1-2 cm in diameter, simple or branched, succulent, dark green"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Vanilla_planifolia_(PROSEA)"
+quote = "blade oblong-elliptical to lanceolate, 8-25 cm × 2-8 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://uses.plantnet-project.org/en/Vanilla_planifolia_(PROSEA)"
+quote = "blade oblong-elliptical to lanceolate, 8-25 cm × 2-8 cm"
+
+[[trait]]
+name = "sepal_length"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://uses.plantnet-project.org/en/Vanilla_planifolia_(PROSEA)"
+quote = "sepals 3, oblong, 4-7 cm × 1-1.5 cm"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Vanilla_planifolia_(PROSEA)"
+quote = "Fruit a pendulous, narrowly cylindrical capsule, 10-25 cm × 0.8-1.5 cm"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Vanilla_planifolia_(PROSEA)"
+quote = "Inflorescence a short axillary raceme, 5-10 cm long"

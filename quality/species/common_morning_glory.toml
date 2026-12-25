@@ -1,0 +1,129 @@
+species = "Ipomoea purpurea"
+genus = "Ipomoea"
+name = "Common Morning Glory"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Native to Mexico and Central America; grown on fences and trellises in all warm and temperate countries, and a weed of fields."
+spacing_m = [0.4, 1.0]
+
+[look]
+habit = "A thin annual vine that winds round stakes, wires and other plants to 2 or 3 m and clothes them in heart-shaped leaves, with the flowers standing out all over in the morning."
+branching = "Thin stems wind up the support, always the same way round, and send out loose side shoots that search for a hold."
+bark = "No bark: stems thin, green to brownish, covered with brown hairs."
+leaves = "Heart-shaped, with a pointed tip, an even edge and a deep notch at the stalk, up to 10 cm long and as wide, soft, hairy, mid green, one by one on long stalks."
+flowers_fruit = "Funnels 3 to 6 cm across with a flat, round mouth, purple, blue, pink or white, with a white throat and five darker or redder rays; they are rolled up like an umbrella in the bud. Later small round capsules on stalks that bend down."
+seasons = "Sown in spring, flowers from early summer to autumn, each flower for one morning; dies at the first frost."
+recognise = ["wide purple funnels with a white throat and five rays", "soft heart-shaped leaves on long stalks", "thin hairy stem that winds round its support", "buds rolled up like an umbrella"]
+confused_with = "Hedge bindweed (Calystegia) has white funnels with two big bracts and arrow-shaped leaves; ivy-leaved morning glory has three-lobed leaves; runner bean has leaves of three leaflets."
+
+[build]
+closest = "runner_bean"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Stems that wind round a support. A true heart-shaped leaf, and a round funnel with five coloured rays."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/93159291"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/154362280/large.jpeg"
+license = "CC0 1.0"
+author = "musicinmybrain (musicinmybrain)"
+sha256 = "f5cc808cd54642c269ca2e0ab4956b33826348c8457ce8d4e788f4ca7ab79743"
+width = 577
+height = 1024
+note = "Vine covering a wire fence with leaves and purple flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/97197600"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/161598352/large.jpeg"
+license = "CC0 1.0"
+author = "Tom Lazar (tom_lazar)"
+sha256 = "d786c5687d6f088e064087e218db9c2cdbc6a4bed649ccf60adae0a5a3a63a7c"
+width = 1024
+height = 768
+note = "Vine in flower on a wire screen."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/134612169"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/229477987/large.jpg"
+license = "CC BY 4.0"
+author = "Pavel Kacl (pavel_kacl)"
+sha256 = "6b00724a11f9c820d78cb297c5d3912fa16a97e1d4b86138315094f84d0fb81e"
+width = 1024
+height = 768
+note = "Creeping shoot with heart-shaped leaves and one flower."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/185158379"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/323328828/large.jpg"
+license = "CC0 1.0"
+author = "Ian Wolfe (ian-wolfe)"
+sha256 = "3cc6eede51eb1b273aebef657c2a61337be6efc312524d9822f3c5e575e2ccea"
+width = 768
+height = 1024
+note = "Purple funnel and heart-shaped leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/185158379"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/323328875/large.jpg"
+license = "CC0 1.0"
+author = "Ian Wolfe (ian-wolfe)"
+sha256 = "3ac4f7a4bc1bc25bc51220008a0792f63117aa911e4bb0e89734f729a1457dbd"
+width = 768
+height = 1024
+note = "Funnel from the side."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/31878954"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/49940811/large.jpg"
+license = "CC BY 4.0"
+author = "Seth G. Breeding (sgbreeding)"
+sha256 = "b09612b136494d33e544d364cf6262ed72a631b0faecf653efac4469a5903917"
+width = 1024
+height = 768
+note = "Purple funnel with a pink star."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 3.05
+source = "https://plants.ces.ncsu.edu/plants/ipomoea-purpurea/"
+quote = "It is a twining annual vine that can reach 6 to 10 feet tall and 3 to 6 feet wide in one season"
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 0.3
+max = 1.8
+source = "https://plants.ces.ncsu.edu/plants/ipomoea-purpurea/"
+quote = "It is a twining annual vine that can reach 6 to 10 feet tall and 3 to 6 feet wide in one season [greatest; on a single stake it stays narrower, judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.102
+source = "https://plants.ces.ncsu.edu/plants/ipomoea-purpurea/"
+quote = "They are broad cordate-ovate leaves up to 4 inches long and wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.102
+source = "https://plants.ces.ncsu.edu/plants/ipomoea-purpurea/"
+quote = "They are broad cordate-ovate leaves up to 4 inches long and wide"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Ipomoea_purpurea"
+quote = "predominantly blue to purple or white, and 3–6 cm (1.2–2.4 in) in diameter"

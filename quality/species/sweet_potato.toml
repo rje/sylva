@@ -1,0 +1,126 @@
+species = "Ipomoea batatas"
+genus = "Ipomoea"
+name = "Sweet Potato"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "From tropical America; grown in fields and gardens throughout the tropics and warm temperate countries for its swollen roots."
+spacing_m = [0.6, 1.0]
+
+[look]
+habit = "A creeping vine that covers the soil with a low, even carpet of leaves held up on long stalks, about 30 cm high, while the stems run out along the ground."
+branching = "Several long stems spread from the planted cutting, lie on the soil, root at the joints and branch."
+bark = "No bark: stems smooth, round, green to dark purple."
+leaves = "One by one, on upright stalks of 5 to 30 cm; blades 4 to 15 cm long, heart-shaped, three-cornered or lobed after the kind, pointed, smooth, mid to dark green, often with purple veins and purplish young leaves."
+flowers_fruit = "Not every kind flowers. Pale lilac to white funnels of 4 to 7 cm with a dark purple throat stand singly or a few together on stalks from the leaf axils. The swollen roots are below ground."
+seasons = "Planted in late spring or at the start of the rains; green until dug up or killed by frost."
+recognise = ["a low carpet of heart-shaped to three-cornered leaves on upright stalks", "purple-tinged stems that creep on the soil", "pale lilac funnel flowers with a dark purple throat", "young leaves tinged purple"]
+confused_with = "Common morning glory climbs and has soft hairy leaves; beach morning glory (Ipomoea pes-caprae) has leaves notched at the tip; pumpkin has rough round leaves and yellow flowers."
+
+[build]
+closest = "watermelon_vine"
+parts = ["stem", "leaf", "flower"]
+hard = "Creeping stems with every leaf turned level above them. Heart-shaped blades without a gap at the stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/145864347"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/250643903/large.jpeg"
+license = "CC BY 4.0"
+author = "Ricard Busquets Reverte (ricardelremate)"
+sha256 = "c5745c9aab242e0b14caa3986bda91646de750b4f5b315dd69f4ed5be614c2d1"
+width = 1024
+height = 683
+note = "Low carpet of leaves with pale flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/251154673"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/449067530/large.jpg"
+license = "CC0 1.0"
+author = "Quinn Campbell (salviadorrii)"
+sha256 = "b1f7c50945ab32332a8131a5e5f83926617dc31f775f1e445302043921a78bdc"
+width = 771
+height = 1024
+note = "Plants in a field."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/146861226"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/252592175/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Mesa (danielmesa1)"
+sha256 = "f62845ea73b5b4cd481c22a0f5ff9543b272afc3a2ec5f85bd4252df26657cda"
+width = 768
+height = 1024
+note = "Heart-shaped to angled leaf."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/103733477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173684573/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "551abb39ff32511c4e517683c69b767175d5270d223620ffba6d3e4b2b7d07f4"
+width = 1024
+height = 768
+note = "Lobed leaf and reddish creeping stems."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/103733477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173684581/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "58b3b7739452e2b46955230d78e69360a79953baf0557d54424aba214b9791b8"
+width = 1024
+height = 768
+note = "Pale funnel with a dark throat."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.45
+source = "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/"
+quote = "It can grow 3 to 5 feet in width and 12 inches in height [one value; the range is 12 inches with a third more or less]"
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 0.9
+max = 2.5
+source = "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/"
+quote = "It can grow 3 to 5 feet in width and 12 inches in height [the greatest value allows for longer stems, 1-8 m after PROSEA]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Ipomoea_batatas_(PROSEA)"
+quote = "petiole 5-30 cm long, with 2 small nectaries at the base"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Ipomoea_batatas_(PROSEA)"
+quote = "lamina usually ovate, 4-15 cm × 4-12 cm, entire, angular or palmately lobed"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Ipomoea_batatas_(PROSEA)"
+quote = "lamina usually ovate, 4-15 cm × 4-12 cm, entire, angular or palmately lobed"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Ipomoea_batatas"
+quote = "long, overgrown and funnel-shaped, folded crown, with a shorter hem, can be lavender to purple-lavender in color"

@@ -1,0 +1,151 @@
+# Guava (Psidium guajava). A small, low-forking crooked tree with smooth copper-brown bark that peels in thin flakes and leaves pale green patches, ribbed oblong leaves in pairs, and yellow-green fruit.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/guava_tree.toml.
+
+id = "guava_tree"
+display_name = "Guava (Psidium guajava)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 61301
+age = 1.0
+season = "summer"
+
+[growth]
+height = 5.6                      # full height (m)
+crown_radius = 2.75                # horizontal crown radius (m)
+crown_base = 0.24                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.155              # base trunk radius (m)
+root_flare = 0.3                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.6
+gravitropism = 0.1
+gnarl = 0.6                       # crookedness [0..1]
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 420                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.06, 0, 0.03]      # normalized trunk lean offset
+exposed_roots = 2
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "mottled"
+base_color = [0.118, 0.045, 0.02]
+crevice_color = [0.19, 0.21, 0.13]
+upper_color = [0.125, 0.062, 0.032]
+upper_transition_t = 0.5
+roughness = 0.6
+displacement_amp = 0.0015
+displacement_freq = 8
+base_moss = 0.02                  # moss at the foot [0..1]
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = false                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 22         # leaves per metre of shoot
+leaf_length = 0.128
+leaf_width = 0.058
+twig_length = 0.42
+canopy_density = 1                # twigs per fork of the outer branches
+summer_color = [0.068, 0.138, 0.036]
+spring_color = [0.08, 0.15, 0.04]
+autumn_color = [0.06, 0.12, 0.034]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf
+roughness = 0.5
+twig_color = [0.2, 0.15, 0.08]
+
+[broadleaf.crown]
+fork = 0.7                       # lowest limb at this share of crown_base
+limbs = [5, 8]
+limb_rise = [0.8, 1]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.36                       # below 0.5 a full dome, above it a cone
+billows = 24
+billow_size = [0.2, 0.34]
+gaps = 0.12                       # share of missing billows
+inner = 0.06
+skirt = [1.6, 0.9]                  # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0055
+trunks = [2, 3]                   # rise from one foot
+arch = 0.12
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.65]
+radius = [0.0038, 0.002]
+wander = 0.08
+leaf_angle = 62
+leaf_hang = 0.3
+flat = 0.4
+opposite = true
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.05, 0.04, 0.42], [0.2, 0.19, 0.86], [0.45, 0.45, 1.0], [0.7, 0.7, 0.88], [0.88, 0.88, 0.55], [0.96, 0.96, 0.26], [1.0, 1.0, 0]] }
+petiole = 0.006
+fold = [0.1, 0.34]
+sag = [0.06, 0.3]
+under = [0.15, 0.2, 0.1]        # paler or coloured lower side
+veins = [15, 0.75, 2.6]             # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]   # ripe and ripening fruit
+kind = "drupe"
+length = 0.066
+width = 0.058
+neck = 0.12
+tip = 0.03                        # what is left of the calyx
+blush = [0.3, 0.33, 0.055]
+count = [1, 2]
+stalk = 0.03
+every = 0.2
+chance = 0.32
+everywhere = 0.1
+summer = [0.13, 0.23, 0.05]
+autumn = [0.42, 0.4, 0.06]
+
+[[broadleaf.fruit]]   # white petals
+kind = "blossom"
+hold = "loose"
+length = 0.0165
+width = 0.013
+petals = 5
+cup = 0.12
+count = [1, 2]
+stalk = 0.03
+every = 3.0
+chance = 0.6
+everywhere = 0.5
+spring = [0.8, 0.8, 0.74]
+center = [0.72, 0.68, 0.45]
+
+[[broadleaf.fruit]]   # brushes of stamens
+kind = "drupe"
+length = 0.007
+width = 0.007
+spines = [90, 0.014]
+count = [1, 1]
+stalk = 0.03
+upright = true
+every = 2.0
+chance = 0.6
+everywhere = 0.5
+spring = [0.62, 0.6, 0.44]
+
+[individuals]
+height = [4, 8.5]
+crown_radius = [2.2, 3.6]
+trunk_radius = [0.13, 0.175]
+leaf_length = [0.1, 0.148]
+leaf_width = [0.046, 0.068]
+petiole_length = [0.004, 0.009]
+fruit_length = [0.055, 0.085]
