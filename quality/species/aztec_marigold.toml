@@ -1,0 +1,137 @@
+species = "Tagetes erecta"
+genus = "Tagetes"
+name = "Aztec Marigold"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Native to Mexico, in dry woods and on disturbed ground; grown in gardens and fields all over the world, and the flower of the Mexican Day of the Dead."
+spacing_m = [0.3, 0.5]
+
+[look]
+habit = "An erect, stiff, bushy annual, commonly 0.3 to 1 m tall, leafy all over, with large ball-shaped flower heads standing singly on stout stalks at the top."
+branching = "One stout ribbed stem with upright side branches from low down, each ending in one head."
+bark = "No bark: stem green, ribbed, smooth, slightly woody at the foot."
+leaves = "Feather-shaped, up to 20 cm long, with 11 to 17 narrow, pointed, saw-toothed leaflets up to 5 cm long; deep green, strongly scented; opposite below, one by one above."
+flowers_fruit = "Heads 5 to 12 cm across, orange or yellow, in garden kinds a dense ball of ruffled rays. They sit in a smooth, green, ribbed cup, and the stalk swells below it."
+seasons = "Sown in spring, flowers from early summer to frost, then dies."
+recognise = ["dense ruffled orange balls 5 to 12 cm across", "feather leaves with narrow saw-toothed leaflets", "a smooth green cup on a stalk that swells toward the flower", "one head on each stout stalk"]
+confused_with = "French marigold (Tagetes patula) is half as high with smaller, often red-brown heads; pot marigold (Calendula) has undivided leaves; chrysanthemum has lobed leaves and a scaly cup."
+
+[build]
+closest = "garden_chrysanthemum"
+parts = ["stem", "leaf", "leaflet", "flower"]
+hard = "Ruffled rays packed into a ball at a bearable number of triangles. Leaves with fifteen toothed leaflets."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/257075451"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/461084375/large.jpeg"
+license = "CC BY 4.0"
+author = "Colin Meurk (meurkc)"
+sha256 = "b976dce4cce287b5879a2dba3d9e727c17c697a11f22d29a7ca41f1b3e16a565"
+width = 768
+height = 1024
+note = "Plant from above with one large orange head and feather leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/63011142"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101058378/large.jpg"
+license = "CC BY 4.0"
+author = "Carlos Domínguez-Rodríguez (blakesito)"
+sha256 = "345407d7e84831622a341246d0dcff20963390313196c97161fdc0a431432702"
+width = 768
+height = 1024
+note = "Plants in flower."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/96508855"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/160340912/large.jpg"
+license = "CC BY 4.0"
+author = "Pavel Kacl (pavel_kacl)"
+sha256 = "36527f1fca279b94acb43d34078ce6742d25873e64ebdbe9ec3b35bdd7d34dda"
+width = 1024
+height = 768
+note = "Young plant: feather leaves with narrow saw-toothed leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/406435377"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/746723194/large.jpg"
+license = "CC BY 4.0"
+author = "Irving Merino (irvingmerino)"
+sha256 = "c5b948da09b731c10e74ac39fecb2b38fe054491c7efed47481cc00ccb92ccbc"
+width = 975
+height = 1024
+note = "Large orange head of ruffled rays."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/43155125"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/68470964/large.jpg"
+license = "CC BY 4.0"
+author = "Albertus Horn (albertus)"
+sha256 = "7f3c7289cbb7da289757a18ef852716937fbfc5b5d5e862c62ca86eb69c2be9d"
+width = 1024
+height = 576
+note = "Single heads of the wild form from the side, with their long green cups."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/410415477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/754811706/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "f25860d680ca6825b79b39f66b27c2a7a60896b414889c96c83f788316663880"
+width = 1024
+height = 510
+note = "Bed of plants in flower."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.1
+source = "https://en.wikipedia.org/wiki/Tagetes_erecta"
+quote = "whose height ranges from 30 to 110 cm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Tagetes_erecta"
+quote = "up to 20 cm long, pinnate, composed of 11 to 17 leaflets, lanceolate to linear-lanceolate [greatest only; 3-6 inches after the North Carolina plant toolbox]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.01
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Tagetes_erecta"
+quote = "lanceolate to linear-lanceolate, up to 5 cm long and 1.5 cm wide [the least value is from PROTA, 1–3 cm]"
+
+[[trait]]
+name = "leaflet_count"
+unit = "count"
+min = 11
+max = 17
+source = "https://en.wikipedia.org/wiki/Tagetes_erecta"
+quote = "composed of 11 to 17 leaflets"
+
+[[trait]]
+name = "flower_head_width"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Tagetes_erecta_(PROTA)"
+quote = "5–12 cm in diameter; peduncle 3–12 cm long, apex more or less swollen, hollow"
+
+[[trait]]
+name = "peduncle_length"
+unit = "m"
+min = 0.03
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Tagetes_erecta_(PROTA)"
+quote = "5–12 cm in diameter; peduncle 3–12 cm long, apex more or less swollen, hollow"
