@@ -1,0 +1,157 @@
+species = "Citrullus lanatus"
+genus = "Citrullus"
+name = "Watermelon"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Warm-season crop on open, sunny, sandy fields; vines run flat over bare soil or straw. Known mostly as a crop, native to Africa."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "A flat, wide mat of thin trailing stems that run out in all directions from one root, only a hand or two high, with grey-green, deeply cut leaves standing up from them and bare soil showing between; one or a few big striped fruits lie on the ground."
+branching = "Stems thin, angular and grooved, woolly at the tips, 1.5 to 5 m long, branching near the root and again along the way. A leaf, a forked tendril and often a flower at each joint; fruits sit on a short stalk on the side of a vine."
+bark = "none (green, ridged, hairy stem)"
+leaves = "Oblong egg-shaped in outline, 5 to 20 cm long and 4 to 19 cm wide, deeply cut into three to seven lobes that are themselves cut into rounded lobes, with wide round bays between them, the middle lobe largest. Dull grey-green with pale veins, rough. Stalk 2 to 14 cm, upright."
+flowers_fruit = "Single, pale yellow, five-parted flowers 2 to 3.5 cm wide in the leaf axils. Fruit a globe or oval, commonly 20 to 40 cm, smooth, light green with irregular dark green stripes from end to end and a pale yellow patch where it lies on the soil."
+seasons = "Annual. Sown May, vines run in June and July, flowers July, ripe fruit August to September; leaves wither from the root outward as fruit ripens."
+recognise = ["big smooth green fruit with darker jagged stripes, lying on the soil", "leaves cut into rounded lobes with round bays between", "thin, flat vines with bare soil between", "small pale yellow flowers"]
+confused_with = "Pumpkin has huge, hardly cut leaves on thick stalks and orange flowers; cucumber has five-cornered, toothed leaves; colocynth (Citrullus colocynthis) has the same leaves but fruit the size of an orange."
+
+[build]
+closest = "pumpkin_vine"
+parts = ["stem", "leaf", "flower", "fruit", "tendril"]
+hard = "Leaves cut twice over with round bays; jagged stripes that run from end to end of the fruit."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/47817657"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75855210/large.jpg"
+license = "CC BY 4.0"
+author = "Karim Haddad (karimhaddad)"
+sha256 = "bacbfd7dcd505a41efa8024f5be3187f708a55b3dcbe8f0f20f0c5384395e9b4"
+width = 500
+height = 375
+note = "Vines on sandy soil: grey-green, deep-cut leaves, a big round fruit with pale and green stripes and a small one beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/401545221"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/737021079/large.jpg"
+license = "CC BY 4.0"
+author = "Codrin Bucur (codrin_bucur)"
+sha256 = "37ce1aecc3e97aed77468cfdecfca6560c238fa4d253ae4e987bb9a583815a45"
+width = 375
+height = 500
+note = "Vine tips with upright, deep-cut leaves over pebbles, and a dark-striped fruit lying among them."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/418053644"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/770167346/large.jpg"
+license = "CC BY 4.0"
+author = "Anderson C. Porto (anderson_porto)"
+sha256 = "f573ffd721068b251fea9d52e7e29d9f1cbfccc5652573e27b47292b7b18506e"
+width = 333
+height = 500
+note = "A bed with thin vines spreading in all directions over bare soil, pale fruit and small yellow flowers between them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/419086584"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/772262494/large.jpg"
+license = "CC BY 4.0"
+author = "Anderson C. Porto (anderson_porto)"
+sha256 = "fd0df885c9b160a53752ccd2083db1e494455827aed5fdbe4aff80821586ea41"
+width = 281
+height = 500
+note = "One leaf on a hand: a long middle lobe and side lobes, each cut again into blunt lobes with round bays, pale veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/420590220"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/775318353/large.jpg"
+license = "CC BY 4.0"
+author = "Anderson C. Porto (anderson_porto)"
+sha256 = "c5987cdb90704a7d6636a3b96eacd42f75cd9e2ecd55837b93f837bceb3dad5d"
+width = 281
+height = 500
+note = "Young round fruit on a thick hairy stalk: dark green with broken, jagged, pale stripes from end to end."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/224851556"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/398575429/large.jpeg"
+license = "CC BY 4.0"
+author = "Oleksii Vasyliuk (vasyliuk1)"
+sha256 = "af3562635449f43ea298972663b6713e9b18b0b78b8d253b7dc6de5443f9b10e"
+width = 375
+height = 500
+note = "Flat, soft yellow flower with five broad, blunt, crinkled lobes."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/86100548"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/141783126/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Conboy (conboy)"
+sha256 = "d179879c4094a67f0f0ad47af213c00d792b90e737ebae4735df653e20c33fca"
+width = 375
+height = 500
+note = "Stretch of a pale, hairy, angled vine with cut leaves, a thread-like tendril and a marble-sized fruit."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.35
+source = "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/"
+quote = "Height: 0 ft. 4 in. - 0 ft. 8 in. [converted from feet; the upper end is raised to 0.35 m, because leaf stalks of up to 14 cm and blades of up to 20 cm stand above the vines and a fruit alone is often 0.25 m high]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 1.52
+max = 3.05
+source = "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/"
+quote = "Width: 5 ft. 0 in. - 10 ft. 0 in. [converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Citrullus_lanatus_(PROSEA)"
+quote = "5-20 cm × 2-19 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.19
+source = "https://uses.plantnet-project.org/en/Citrullus_lanatus_(PROSEA)"
+quote = "5-20 cm × 2-19 cm [the lower end is raised from 2 cm, which is that of the smallest leaves, to the 4 cm of https://en.wikipedia.org/wiki/Watermelon: \"4 to 15 cm\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.14
+source = "https://uses.plantnet-project.org/en/Citrullus_lanatus_(PROTA)"
+quote = "petiole 2–14 cm long, long-hairy"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "https://uses.plantnet-project.org/en/Citrullus_lanatus_(PROTA)"
+quote = "2–3.5 cm in diameter"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.15
+max = 0.7
+source = "https://uses.plantnet-project.org/en/Citrullus_lanatus_(PROTA)"
+quote = "usually globose to oblong or ellipsoid, sometimes ovoid, 5–70 cm long [the lower end is a judgement: ripe watermelons of the smallest common kinds, North Carolina State gives \"6-8 inch round fruits\"]"

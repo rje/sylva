@@ -1,0 +1,257 @@
+# Runner Bean (Phaseolus coccineus). Thin stems that wind up a garden pole, the part named post, under leaves of three broad leaflets, with scarlet flower spikes that stand out and long flat pods that hang.
+# Sizes come from the sources in quality/species/runner_bean.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "runner_bean"
+display_name = "Runner Bean (Phaseolus coccineus)"
+family = "herbaceous"
+solver = "palm"
+default_seed = 41207
+season = "summer"
+accent_roughness = 0.55
+
+[growth]
+height = 2.45
+crown_radius = 0.38
+crown_base = 0.0
+trunk_radius = 0.012
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.24, 0.18, 0.11]
+crevice_color = [0.12, 0.09, 0.055]
+upper_color = [0.24, 0.18, 0.11]
+roughness = 0.82
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = true
+leaf_length = 0.092
+leaf_width = 0.072
+twig_length = 0.15
+summer_color = [0.05, 0.12, 0.028]
+spring_color = [0.07, 0.16, 0.035]
+autumn_color = [0.2, 0.2, 0.05]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.6
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [2.2, 2.9]
+
+[assembly]
+veins = "net"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "post", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 0] },
+  { part = "vine", arrange = "ground", count = [[5, 5]], reach = [0.02, 0.05], raise = [-0.02, -0.02], lean = [0, 1], jitter = 0.3 },
+]
+
+# The support: a plain bean pole.
+[[assembly.part]]
+name = "post"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 2.25
+width = 0.034
+outline = [[0.0, 1.0], [0.995, 0.85], [1.0, 0.75]]
+sides = 14
+rings = 12
+color = [0.27, 0.20, 0.12]
+
+[[assembly.part]]
+name = "vine"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 2.2
+width = 0.0075
+uneven = 0.25
+outline = [[0.0, 1.3], [0.3, 1.0], [0.8, 0.7], [1.0, 0.4]]
+coil = { turns = [4.0, 6.0], width = [0.044, 0.060], free = 0.05 }
+sides = 6
+rings = 90
+color = [0.13, 0.19, 0.06]
+grows = [
+  { part = "leaf_stalk", count = [[31, 34]], from = 0.05, to = 1.0, turn = 137.5, rise = [12, 54], size = [0.78, 1.08], sink = 0.2, jitter = 0.6, inherit = false },
+  { part = "shoot", count = [[6, 8]], from = 0.12, to = 0.97, turn = 137.5, lean = [50, 90], size = [0.6, 1.0], sink = 0.2, jitter = 0.7, inherit = false },
+  { part = "raceme", count = [[9, 11]], from = 0.24, to = 0.99, turn = 137.5, rise = [16, 56], size = [0.9, 1.15], sink = 0.2, jitter = 0.7, inherit = false, age = 0.35, seasons = ["summer"] },
+  { part = "pod_stalk", count = [[5, 6]], from = 0.18, to = 0.66, turn = 137.5, rise = [5, 30], size = [0.75, 1.0], sink = 0.2, jitter = 0.7, inherit = false, age = 0.35, seasons = ["summer", "autumn"] },
+]
+
+# Leafy side shoots that wave out from the column.
+[[assembly.part]]
+name = "shoot"
+shape = "stem"
+material = "leaf"
+variants = 8
+length = 0.30
+width = 0.0040
+uneven = 0.5
+outline = [[0.0, 1.2], [0.5, 0.9], [1.0, 0.5]]
+curl = [40, -50]
+wiggle = 12
+sides = 4
+rings = 9
+color = [0.13, 0.20, 0.06]
+grows = [
+  { part = "leaf_stalk", count = [[5, 6]], from = 0.12, to = 1.0, turn = 137.5, lean = [40, 80], size = [0.5, 0.95], sink = 0.2, jitter = 0.6 },
+]
+
+[[assembly.part]]
+name = "leaf_stalk"
+shape = "stem"
+material = "leaf"
+variants = 10
+length = 0.125
+width = 0.0030
+uneven = 0.3
+curl = [-4, -34]
+sides = 4
+rings = 5
+color = [0.14, 0.20, 0.06]
+grows = [
+  { part = "leaflet", arrange = "tip", count = [[1, 1]], rise = [-52, -20], size = [1.0, 1.0], sink = 0.3, jitter = 0.2, bake = true },
+  { part = "leaflet", count = [[2, 2]], turn = 180, flat = true, from = 0.74, to = 0.77, lean = [76, 90], size = [0.94, 0.94], sink = 0.3, jitter = 0.2, bake = true },
+]
+
+[[assembly.part]]
+name = "leaflet"
+shape = "paddle"
+length = 0.092
+width = 0.072
+uneven = 0.15
+outline = [[0.0, 0.16], [0.06, 0.52], [0.18, 0.88], [0.34, 1.0], [0.52, 0.88], [0.70, 0.60], [0.85, 0.30], [0.95, 0.10], [1.0, 0.02]]
+thickness = [[0.0, 0.02]]
+hollow = [18, 8]
+curl = [-10, -44]
+wave = [2, 0.03]
+sides = 4
+rings = 8
+color = [0.045, 0.115, 0.026]
+under_color = [0.10, 0.18, 0.07]
+mottle = 0.1
+
+# Upright spike: scarlet pea flowers from the middle to the tip, small buds at the end.
+[[assembly.part]]
+name = "raceme"
+shape = "stem"
+material = "leaf"
+variants = 6
+length = 0.23
+width = 0.0034
+uneven = 0.25
+outline = [[0.0, 1.1], [0.6, 0.9], [1.0, 0.4]]
+curl = [22, 40]
+sides = 5
+rings = 8
+color = [0.16, 0.22, 0.07]
+grows = [
+  { part = "flower_stalk", count = [[13, 16]], from = 0.42, to = 0.90, turn = 137.5, lean = [54, 84], size = [0.8, 1.0], sink = 0.2, jitter = 0.4, bake = true },
+  { part = "bud", count = [[6, 7]], from = 0.90, to = 1.0, turn = 137.5, lean = [20, 60], size = [0.5, 1.0], sink = 0.2, jitter = 0.3, bake = true },
+]
+
+[[assembly.part]]
+name = "flower_stalk"
+shape = "stem"
+material = "leaf"
+length = 0.010
+width = 0.0012
+curl = [0, 20]
+sides = 3
+rings = 3
+color = [0.24, 0.10, 0.05]
+grows = [
+  { part = "calyx", arrange = "tip", lean = [0, 6], sink = 0.3, bake = true },
+  { part = "standard", arrange = "tip", lean = [12, 22], sink = 0.3, bake = true },
+  { part = "wing", count = [[2, 2]], turn = 180, flat = true, from = 0.98, to = 1.0, lean = [16, 26], sink = 0.3, jitter = 0.2, bake = true },
+]
+[[assembly.part]]
+name = "calyx"
+shape = "stem"
+material = "flesh"
+length = 0.005
+width = 0.0048
+outline = [[0.0, 0.4], [0.5, 1.0], [1.0, 0.8]]
+sides = 5
+rings = 3
+color = [0.16, 0.16, 0.05]
+[[assembly.part]]
+name = "standard"
+shape = "paddle"
+material = "flesh"
+length = 0.019
+width = 0.018
+outline = [[0.0, 0.25], [0.25, 0.75], [0.55, 1.0], [0.82, 0.86], [1.0, 0.35]]
+thickness = [[0.0, 0.0]]
+hollow = [40, 40]
+curl = [70, 70]
+sides = 4
+rings = 5
+color = [0.68, 0.030, 0.012]
+[[assembly.part]]
+name = "wing"
+shape = "paddle"
+material = "flesh"
+length = 0.022
+width = 0.014
+outline = [[0.0, 0.2], [0.3, 0.65], [0.65, 1.0], [0.88, 0.8], [1.0, 0.35]]
+thickness = [[0.0, 0.0]]
+hollow = [50, 50]
+curl = [-24, -24]
+sides = 2
+rings = 4
+color = [0.74, 0.045, 0.018]
+[[assembly.part]]
+name = "bud"
+shape = "stem"
+material = "flesh"
+length = 0.011
+width = 0.0056
+outline = [[0.0, 0.3], [0.4, 0.9], [0.75, 1.0], [1.0, 0.3]]
+curl = [40, 40]
+sides = 5
+rings = 4
+color = [0.58, 0.035, 0.014]
+foot_color = [0.16, 0.16, 0.05]
+foot_to = 0.4
+
+# Pods in twos and threes on a common stalk, flat, a little curved.
+[[assembly.part]]
+name = "pod_stalk"
+shape = "stem"
+material = "leaf"
+variants = 5
+length = 0.15
+width = 0.0034
+curl = [-30, -60]
+sides = 5
+rings = 6
+color = [0.15, 0.21, 0.07]
+grows = [{ part = "pod", count = [[2, 3]], from = 0.6, to = 1.0, turn = 160, rise = [-86, -72], size = [0.7, 1.0], sink = 0.2, jitter = 0.6 }]
+[[assembly.part]]
+name = "pod"
+shape = "stem"
+material = "flesh"
+variants = 6
+length = 0.195
+width = 0.019
+uneven = 0.4
+flat = 0.42
+outline = [[0.0, 0.12], [0.05, 0.30], [0.10, 0.70], [0.2, 0.92], [0.5, 1.0], [0.8, 0.95], [0.92, 0.6], [0.97, 0.22], [1.0, 0.06]]
+curl = [10, 34]
+lumps = [0.05, 2.0]
+sides = 8
+rings = 14
+color = [0.085, 0.175, 0.035]
+mottle = 0.12
