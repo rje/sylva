@@ -1,0 +1,167 @@
+species = "Achillea millefolium"
+genus = "Achillea"
+name = "Common yarrow"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Meadows, pastures, roadsides, dunes and lawns, mostly in sun on dry to moderately moist soil."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "A few stiff, straight, slender stems, each topped by a flat, plate-like head of tiny white flowers, over a low mat of soft, feathery leaves. Loose groups of stems rise from a creeping rootstock, all heads at nearly the same height. In mown grass only the feathery mat remains."
+branching = "Stems erect, tough, ridged, woolly-hairy, grey-green, unbranched below; near the top they fork into several ascending stalks that end level with one another."
+bark = "none"
+leaves = "Narrow and long like a feather, cut two or three times into hundreds of thread-fine pointed segments that do not lie in one plane, so the leaf looks fluffy. Dark grey-green, softly hairy, aromatic. Leaves at the ground have stalks and are longest; those on the stem are smaller, stalkless, spaced alternately up to the head."
+flowers_fruit = "A dense flat to slightly domed cluster (corymb) of many small heads. Each looks like one tiny flower with 4 to 6 broad, blunt, three-notched white petals (rays), sometimes pink, round a cream to yellowish centre with a few florets. After flowering the plates turn grey-brown and stand through winter."
+seasons = "Leaf mat green almost all year; stems rise in May; flowers June to October, sometimes November; brown seed plates stand through winter."
+recognise = ["flat plate of tiny white flowers at the top of a stiff stem", "feathery leaves cut into thread-fine bits", "each tiny flower with about five broad notched white rays", "grey-green, softly hairy stems and leaves"]
+confused_with = "Wild carrot and other umbellifers have flower stalks that all spring from one point like umbrella ribs, and true petals. Sneezewort (Achillea ptarmica) has undivided leaves and fewer, larger heads."
+
+[build]
+closest = "oxeye_daisy"
+parts = ["stem", "leaf", "flower"]
+hard = "Leaves cut into hundreds of thin segments; a level plate from branches of different length; hundreds of tiny flower heads kept light."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/368159995"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/672401240/large.jpg"
+license = "CC BY 4.0"
+author = "Jared Tholen (jared_tholen)"
+sha256 = "514ecd077717c5a54b6664c5c9a333eab00e8d1a83b2f00a1a33ecef471569d0"
+width = 768
+height = 1024
+note = "Plant in light shade: one straight stem with small feathery leaves and a flat white head."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/49768063"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/79131805/large.jpg"
+license = "CC0 1.0"
+author = "Glenn Berry (glennberry)"
+sha256 = "c6fe8ba2122676a6d5e3062c8cd8be6807708f953cada55ee118ae5157e549fe"
+width = 768
+height = 1024
+note = "Several stems in grass from above: flat white plates over feathery leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/77191642"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/126222917/large.jpeg"
+license = "CC0 1.0"
+author = "Daniel Atha (danielatha)"
+sha256 = "2aaab824fd875def32804b18eb755f984e7828787f3ebe0f4c5b53985d6fa384"
+width = 1024
+height = 768
+note = "Leaf mat: long narrow leaves cut into very fine segments, soft light green."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/259876634"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/466589900/large.jpg"
+license = "CC BY 4.0"
+author = "Glossysun (Sunny Pearce) (glossysun)"
+sha256 = "f796d269a3635c9bcde7e8eaa90f3a328c587f61b809b1751ed2c72b863e358b"
+width = 768
+height = 1024
+note = "Single leaf close: side segments split into pointed bits standing in several planes."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/602225"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/758272/large.jpg"
+license = "CC BY 4.0"
+author = "Justin (justin2)"
+sha256 = "cea526e360ab6930937ffbf6b08fd1bc40ba201e1489c237acc861379585c23b"
+width = 768
+height = 1024
+note = "One long narrow basal leaf along a hand."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/87477776"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/144230937/large.jpg"
+license = "CC0 1.0"
+author = "natalie (nat_t)"
+sha256 = "e42bf3936d779ff4ebcdf15066eb8fc08c3257afd9c4b2af563efe5e440a328e"
+width = 903
+height = 1024
+note = "Head from above on a finger: dozens of tiny flowers with about five broad white rays and yellowish centres."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/87477776"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/144230961/large.jpg"
+license = "CC0 1.0"
+author = "natalie (nat_t)"
+sha256 = "f18771acea5fda93584d2b6d3c4a4c83fb091816313305769463960d00dc5f64"
+width = 1024
+height = 1007
+note = "Head from the side: ascending hairy branches of different length that end level."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/374741028"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684980247/large.jpg"
+license = "CC BY 4.0"
+author = "olmagon (olmagon)"
+sha256 = "9681144c28c9848c6e9e0d73b39a7c5452968c09c5488be147e17e90d247182b"
+width = 1024
+height = 768
+note = "Head in side view: several domed clusters on ascending branches forming one uneven plate."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Achillea_millefolium"
+quote = "an erect, herbaceous , perennial plant that produces one to several stems 0.2–1 metre (8–40 inches) in height"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Achillea_millefolium"
+quote = "they are 5–20 centimetres (2–8 in) long and fernlike , divided bipinnately or tripinnately"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.035
+source = "https://gobotany.nativeplanttrust.org/species/achillea/millefolium/"
+quote = "Leaf blade width 5–35 mm"
+
+[[trait]]
+name = "corymb_width"
+unit = "m"
+min = 0.04
+max = 0.15
+source = "https://nzflora.info/factsheet/Taxon/Achillea-millefolium.html"
+quote = "Corymbs usually ± flat-topped or slightly convex, to c. 15 cm across, with numerous, closely packed capitula. [no smallest size is given there; the min is judged from the photos]"
+
+[[trait]]
+name = "capitulum_diameter"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://nzflora.info/factsheet/Taxon/Achillea-millefolium.html"
+quote = "Capitula (3.5)–5–10 mm diam.; ray florets 4–7; ligule and disc florets usually white, sometimes pink to deep red or purple."
+
+[[trait]]
+name = "rays_per_head"
+unit = "count"
+min = 4
+max = 7
+source = "https://nzflora.info/factsheet/Taxon/Achillea-millefolium.html"
+quote = "ray florets 4–7"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 18
+max = 30
+source = "https://nzflora.info/factsheet/Taxon/Achillea-millefolium.html"
+quote = "primary leaflets in 18–30–(37) pairs"

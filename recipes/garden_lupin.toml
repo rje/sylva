@@ -1,0 +1,156 @@
+# Sylva Species Recipe — Garden Lupin (Lupinus polyphyllus) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/garden_lupin.toml.
+id = "garden_lupin"
+display_name = "Garden Lupin (Lupinus polyphyllus)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7304
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+
+[growth]
+height = 1.05                      # top of the tallest stem (m)
+crown_radius = 0.4
+crown_base = 0.0
+trunk_radius = 0.0058                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.07
+rate = 1.1
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.17, 0.2, 0.08]
+crevice_color = [0.0935, 0.11, 0.044]
+upper_color = [0.17, 0.2, 0.08]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.105
+leaf_width = 0.0215
+twig_length = 0.3
+summer_color = [0.065, 0.15, 0.036]
+spring_color = [0.08, 0.18, 0.038]
+autumn_color = [0.16, 0.17, 0.05]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# A leafy clump of wheel-like leaves on long stalks, with dense tapering spires of pea flowers above it.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.30, 0.22, 0.12]
+ripe_dry = 0.3
+foot = 0.085
+
+[forb.leaf.wheel]
+outline = [[0.0, 0.0, 0.16], [0.18, 0.18, 0.46], [0.45, 0.45, 0.86], [0.68, 0.68, 1.0], [0.88, 0.88, 0.66], [1.0, 1.0, 0.0]]
+leaflets = [[0.0, 0.0, 1.08], [0.0, 27.0, 1.06], [0.0, -27.0, 1.06], [0.0, 54.0, 1.0], [0.0, -54.0, 1.0], [0.0, 81.0, 0.92], [0.0, -81.0, 0.92], [0.0, 108.0, 0.82], [0.0, -108.0, 0.82], [0.0, 135.0, 0.70], [0.0, -135.0, 0.70], [0.0, 160.0, 0.58], [0.0, -160.0, 0.58]]
+stalk = 0.24
+stalk_radius = 0.0021
+stalk_color = [0.17, 0.24, 0.08]
+stalk_bend = 26.0
+hinge = 46.0
+bend = 20.0
+fold = 20.0
+twist = 6.0
+rib_color = [0.24, 0.33, 0.14]
+rib = [0.6, 0.2]
+grid = [9, 2]
+
+[[forb.tuft]]
+leaf = "wheel"
+count = 5.0
+leaves = 7.0
+rise = [36.0, 74.0]
+scale = [1.0, 0.86]
+radius = 0.012
+variants = 4
+
+[[forb.stem]]
+count = 6.0
+height = [0.74, 1.0]
+radius = [1.0, 0.30]
+lean = [2.0, 13.0]
+bow = 6.0
+crooked = 0.012
+variants = 4
+leaves = [{ leaf = "wheel", count = 6.0, span = [0.12, 0.60], rise = [38.0, 52.0], scale = [0.86, 0.74, 0.42] }]
+[[forb.stem.head]]
+kind = "raceme"
+count = 105.0
+length = 0.36
+stalk = [0.0095, 0.0025]
+stalk_radius = 0.0006
+stalk_color = [0.16, 0.12, 0.22]
+angle = [62.0, 34.0]
+droop = 0.0
+open = "pea"
+bud = "bud"
+fruit = "pod"
+shown = [0.0, 0.84]
+scale = [1.0, 0.42]
+stray = 8.0
+
+[[forb.bloom.pea.petals]]            # the banner, folded back at the sides
+count = 1.0
+at = [0.0]
+size = [0.0172, 0.0170]
+shape = [[0.0, 0.30], [0.3, 0.86], [0.6, 1.0], [0.88, 0.70], [1.0, 0.30]]
+radius = [0.0010, 0.0010]
+rise = [40.0, 40.0]
+bend = [-46.0, -46.0]
+late = 0.6
+cup = -46.0
+color = [0.19, 0.10, 0.46]
+foot_color = [0.52, 0.42, 0.66]
+foot = 0.32
+grid = [5, 5]
+[[forb.bloom.pea.petals]]            # the two wings, closed over the keel
+count = 2.0
+at = [118.0, 242.0]
+size = [0.0170, 0.0112]
+shape = [[0.0, 0.30], [0.3, 0.90], [0.65, 1.0], [0.9, 0.64], [1.0, 0.2]]
+radius = [0.0012, 0.0012]
+rise = [62.0, 62.0]
+bend = [-34.0, -34.0]
+cup = 46.0
+twist = 0.0
+color = [0.115, 0.070, 0.44]
+foot_color = [0.20, 0.12, 0.42]
+grid = [5, 3]
+[[forb.bloom.pea.solid]]             # calyx
+profile = [[0.0008, -0.0008], [0.0022, 0.0008], [0.0026, 0.0034], [0.0014, 0.0054]]
+sides = 6
+color = [0.13, 0.13, 0.13]
+top_color = [0.17, 0.12, 0.26]
+[[forb.bloom.bud.solid]]
+profile = [[0.0010, -0.001], [0.0034, 0.0025], [0.0038, 0.0060], [0.0022, 0.0108], [0.0006, 0.0130]]
+sides = 6
+color = [0.15, 0.18, 0.12]
+top_color = [0.26, 0.20, 0.42]
+[[forb.bloom.pod.solid]]
+profile = [[0.0010, -0.001], [0.0036, 0.004], [0.0046, 0.014], [0.0046, 0.026], [0.0026, 0.036], [0.0004, 0.042]]
+sides = 6
+ribs = [2.0, 0.34]
+rough = 0.05
+color = [0.24, 0.25, 0.14]
+top_color = [0.22, 0.17, 0.10]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.78, 1.32]
+leaf_length = [0.085, 0.13]
+leaf_width = [0.0175, 0.0265]
+petiole_length = [0.18, 0.31]
+flower_count = [80, 130]
+spike_length = [0.27, 0.46]
+stem_count = [4, 9]

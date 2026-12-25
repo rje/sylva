@@ -1,0 +1,64 @@
+# Wetland, river and coast: the species of 1.0 in this row of docs/species-plan.md. `sylva pack wetland` builds it.
+# To change it, copy this file and give its path instead. docs/guide.md, section 12, explains the fields.
+# Layer, spacing and habitat come from quality/species. What is marked as an estimate or as chosen here has no source: it is a first value to try.
+# White water lilies stand in water: their number is per area of water.
+title = "Wetland, river and coast"
+season = "summer"
+
+[[plants]]
+species = "black_alder"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"
+density_per_ha = 100  # estimate
+spacing_m = [3.0, 8.0]
+habitat = "Wet ground with moving or high water: river and stream banks, lake shores, fens and swamp woods (alder carr), often in pure even stands."
+
+[[plants]]
+species = "bald_cypress"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"
+density_per_ha = 40  # estimate
+spacing_m = [4.0, 10.0]
+habitat = "Swamps, river floodplains, bayous and lake margins of the south-eastern United States, standing in water for part or all of the year; also planted on ordinary ground."
+
+[[plants]]
+species = "weeping_willow"
+variants = 2
+layer = "canopy"
+density_per_ha = 5  # estimate
+spacing_m = [10.0, 15.0]
+habitat = "Moist soil in full sun beside ponds and rivers; planted as a single specimen. Native to northern China, known mostly in cultivation."
+
+[[plants]]
+species = "grey_willow"
+variants = 2
+layer = "shrub"
+density_per_ha = 100  # estimate
+spacing_m = [2.0, 5.0]
+habitat = "Fens, marshes, wet hollows, pond and ditch margins, where it forms dense thickets (willow carr)."
+
+[[plants]]
+species = "red_osier_dogwood"
+variants = 2
+layer = "shrub"
+density_per_ha = 120  # estimate
+spacing_m = [1.5, 3.0]
+habitat = "Stream banks, floodplains, shrub swamps and damp woodland edges across northern and western North America, often in thickets."
+
+[[plants]]
+species = "common_reed"
+variants = 3
+layer = "ground"
+density_per_100m2 = 300  # estimate
+spacing_m = [0.05, 0.3]
+habitat = "Fens, lake and river margins and brackish marshes, rooted in mud or shallow water, in dense single-species beds spread by creeping rhizomes."
+
+[[plants]]
+species = "white_water_lily"
+variants = 3
+layer = "ground"
+density_per_100m2 = 10  # estimate
+spacing_m = [1.0, 2.0]
+habitat = "Still or slow water with a muddy bottom in full sun, in lakes, ponds and ditches, usually to about 2 m deep."

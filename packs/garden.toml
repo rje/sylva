@@ -1,0 +1,77 @@
+# Grassland, farm and garden: the species of 1.0 in this row of docs/species-plan.md. `sylva pack garden` builds it.
+# To change it, copy this file and give its path instead. docs/guide.md, section 12, explains the fields.
+# Layer, spacing and habitat come from quality/species. What is marked as an estimate or as chosen here has no source: it is a first value to try.
+title = "Grassland, farm and garden"
+# No season for all: each plant stands in the one of its recipe, such as cherry in flower and apple in fruit. `season = "summer"` here changes that.
+
+[[plants]]
+species = "apple_tree"
+variants = 2
+layer = "canopy"
+density_per_ha = 20  # estimate
+spacing_m = [8.0, 12.0]
+habitat = "Orchards, gardens and old farmsteads on deep well-drained soil in full sun; here a full-sized (standard) tree on a seedling rootstock."
+
+[[plants]]
+species = "yoshino_cherry"
+variants = 2
+layer = "canopy"
+density_per_ha = 10  # estimate
+spacing_m = [8.0, 12.0]
+habitat = "A planted ornamental of hybrid origin: parks, streets, riverbanks and gardens in full sun on well-drained soil."
+
+[[plants]]
+species = "wisteria_vine"
+variants = 2
+layer = "canopy"
+density_per_ha = 3  # estimate
+spacing_m = [3.0, 9.0]
+habitat = "Forest edges and thickets in China; grown on walls, pergolas and fences; escaped in the eastern United States, where it climbs into tree crowns."
+
+[[plants]]
+species = "boxwood_hedge"
+variants = 2
+layer = "shrub"
+density_per_ha = 100  # estimate
+spacing_m = [0.2, 0.4]
+habitat = "Planted in parterres and as formal edging and boundary hedges; wild on dry, often chalky slopes and in woodland understorey."
+
+[[plants]]
+species = "dog_rose"
+variants = 2
+layer = "shrub"
+density_per_ha = 30  # estimate
+spacing_m = [1.5, 3.0]
+habitat = "Hedgerows, woodland edges, scrub and rough grassland, often on heavy soils."
+
+[[plants]]
+species = "pampas_grass"
+variants = 2
+layer = "shrub"
+density_per_ha = 10  # estimate
+spacing_m = [2.0, 3.5]
+habitat = "Damp open ground by rivers in Argentina, Brazil and Uruguay; dunes, bluffs and waste ground where naturalised; gardens."
+
+[[plants]]
+species = "meadow_grass"
+variants = 3
+layer = "ground"  # chosen here
+density_per_100m2 = 500  # estimate
+spacing_m = [0.05, 0.3]  # estimate
+habitat = "Moist meadows, pastures and roadsides in full sun, in closed swards with other grasses and herbs."  # chosen here
+
+[[plants]]
+species = "sunflower"
+variants = 3
+layer = "ground"
+density_per_100m2 = 5  # estimate
+spacing_m = [0.3, 0.8]
+habitat = "Full sun on disturbed ground, roadsides and fields; grown as a crop in dense rows."
+
+[[plants]]
+species = "wheat_clump"
+variants = 3
+layer = "ground"
+density_per_100m2 = 20  # estimate
+spacing_m = [0.05, 0.2]
+habitat = "Cultivated fields in full sun; occasional on field edges and roadsides."

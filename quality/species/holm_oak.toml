@@ -1,0 +1,148 @@
+species = "Quercus ilex"
+genus = "Quercus"
+name = "Holm oak"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Mediterranean evergreen woodland, maquis and open pasture (dehesa) from sea level to 1800 m; planted in parks and avenues along mild Atlantic coasts."
+spacing_m = [8.0, 18.0]
+
+[look]
+habit = "A dark, heavy evergreen dome: a short thick trunk, often dividing low, under a broad, very dense rounded crown about as wide as the tree is tall, with little sky to be seen through it. In the open the foliage comes far down; the outermost shoots of old trees hang. In dry scrub it stays a many-stemmed bush. Young trees are rounded cones."
+branching = "Several strong ascending limbs from a low fork, dividing again and again into fine crooked grey twigs; the young shoots are thickly grey-felted. Leaves crowd toward the ends of short shoots, so the crown has a fine, even, tufted surface."
+bark = "Sapling: smooth and grey. Grown: dark grey-brown to blackish, thin and hard, cracked by shallow fissures into small square or oblong plates. Old: the same small plates, rougher, never the thick furrowed cork of the cork oak."
+leaves = "Very variable, mostly narrowly oval to lance-shaped, 4 to 8 cm by 2 to 5 cm, thick and stiff, pointed, the edge entire on old trees and with a few spiny teeth on young ones and on suckers. Dark glossy blackish green above, grey to whitish felt below. Alternate, on felted stalks of 3 to 16 mm."
+flowers_fruit = "April to June: many thin yellow-green male catkins hang among the pale new leaves. Autumn: one to three acorns together, slender and pointed, 12 to 20 mm long in Britain and up to 35 mm in the south, a third to a half in a cup of flat felted scales."
+seasons = "Evergreen. In spring the crown turns pale silvery green to yellowish with new felted leaves and catkins; by July it is dark again. Old leaves fall mostly in early summer. Acorns brown in October to December."
+recognise = ["A dense, dark, rounded evergreen crown as wide as it is high", "Small stiff leaves, blackish green above and grey-felted below", "Dark bark finely cracked into small square plates", "Short stout trunk that forks low"]
+confused_with = "Cork oak (Quercus suber) has a looser crown and thick, pale, deeply furrowed cork; the olive tree has silvery narrow opposite leaves and a hollow, twisted trunk."
+
+[build]
+closest = "cork_oak"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Bark in small square plates: the drawn styles are furrowed or flaky. The crown must be dense without becoming heavy to draw. The number and thickness of limbs were judged from the photos; no published numbers were found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/3514668"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4092977/large.JPG"
+license = "CC BY-SA 4.0"
+author = "Fabien Piednoir (fabienpiednoir)"
+sha256 = "a372f2d720881a2968499e984fa3dcc9575fa0df164894f1a19a05aee46b8df2"
+width = 683
+height = 1024
+note = "June, a young tree in a wood: a slightly crooked, forked, dark stem and a dense, dark grey-green, upright oval crown that starts low; not an old free-standing one."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/353853425"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/645579250/large.jpg"
+license = "CC BY 4.0"
+author = "Sylvain Montagner (sylvainm_53)"
+sha256 = "d74da6bd45f6adb5c697d840284c4a0675ebe1889a223608e43d0cb1306e7997"
+width = 1024
+height = 577
+note = "An old park tree: short, very thick trunk with spreading root feet, from which one limb as thick as the trunk runs out level above the ground before it rises; the other limbs crooked and dark."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/353853425"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/645579449/large.jpg"
+license = "CC BY 4.0"
+author = "Sylvain Montagner (sylvainm_53)"
+sha256 = "2735c85b254eaa5cadd22623a3aec56c6ca5511ce55f46ab98875e4e26912b16"
+width = 1024
+height = 577
+note = "The same trunk nearer: dark grey-brown, almost black bark, cracked all over into small, shallow, square plates, also on the big limbs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/347602851"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/633797334/large.jpg"
+license = "CC BY 4.0"
+author = "Louis Aureglia (louis_aureglia)"
+sha256 = "56c2cad4c902298bee859fd0a8983fcddbf542046ca5897001fd38c580ecf075"
+width = 1024
+height = 768
+note = "April, a leafy shoot: small, stiff leaves, some with sharp, widely spaced teeth, others nearly smooth-edged on the same twig, dull green above with a pale midrib; twigs grey and downy."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/183636150"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/320410088/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "4864f89f9572a0498c1801c25edeabf97ddb69adbd356b646b1740b9579a3c36"
+width = 788
+height = 1024
+note = "September: a half-grown green acorn sits deep in a pale, felted, close-scaled cup, among glossy dark green leaves with a yellowish midrib."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/248613855"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/444256665/large.jpeg"
+license = "CC BY 4.0"
+author = "Julien Fougeroux (julien_fgx)"
+sha256 = "7b7353639e6a007610af1b258abbfeeb4d6b47d3df2e445465b18d7d28028696"
+width = 768
+height = 1024
+note = "A leaf held up from below: the under side is covered with pale grey-white felt, side veins straight and raised; the other leaves show the dark upper side."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 28.0
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-ilex/"
+# Also https://en.wikipedia.org/wiki/Quercus_ilex: "attaining in favourable places a height of 21–28 metres (69–92 feet)"; the lower maximum is used
+quote = "Evergreen tree or shrub, 15–30 m in height, to over 2 m dbh"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 15.0
+max = 28.0
+source = "https://en.wikipedia.org/wiki/Quercus_ilex"
+# The source says the head is as wide as the tree is tall; applied to the height range above. Also https://worldfloradb.net/plants/quercus-ilex-l: "It grows to 20-25 m tall and spreads 18-22 m wide."
+quote = "attaining in favourable places a height of 21–28 metres (69–92 feet), and developing in open situations a huge head of densely leafy branches as much across"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Quercus_ilex"
+quote = "The leaves are very variable in shape, most frequently narrowly oval or ovate-lanceolate, 4–8 centimetres (1+1⁄2–3 inches) long (rarely to 10 cm long), 2–5 cm wide (rarely to 8 cm wide)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Quercus_ilex"
+quote = "4–8 centimetres (1+1⁄2–3 inches) long (rarely to 10 cm long), 2–5 cm wide (rarely to 8 cm wide)"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.003
+max = 0.016
+source = "https://en.wikipedia.org/wiki/Quercus_ilex"
+quote = "the petiole is 3–16 millimetres (1⁄8–5⁄8 in) long"
+
+[[trait]]
+name = "acorn_length"
+unit = "m"
+min = 0.012
+max = 0.035
+source = "https://en.wikipedia.org/wiki/Quercus_ilex"
+# Also https://worldfloradb.net/plants/quercus-ilex-l: "acorns 2 - 3.5 cm long"; the range covers both
+quote = "they are usually 12–20 mm long in the UK"
+
+[[trait]]
+name = "side_vein_pairs"
+unit = "count"
+min = 8
+max = 10
+source = "https://worldfloradb.net/plants/quercus-ilex-l"
+quote = "lateral veins 8-10 pairs, straight or curved, some forked"

@@ -1,0 +1,159 @@
+species = "Pinus halepensis"
+genus = "Pinus"
+name = "Aleppo pine"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Hot dry limestone hills and rocky coasts round the Mediterranean, mostly below 200 m but higher in the south; first to return after fire."
+spacing_m = [4.0, 9.0]
+
+[look]
+habit = "A light, open, untidy pine: a trunk that is often leaning or crooked and divides higher up, carrying an irregular, rounded or flat-topped crown of loose tufts with much sky between them. Young trees are open cones, bright green. On windy coasts trunk and crown lean away from the sea."
+branching = "Slender, irregular limbs that leave the trunk about level and turn up at their ends, dividing into many thin pale grey twigs. The needles stand only on the last few centimetres to decimetres of the twigs, so the crown is a haze of thin tufts and the pale limbs show through."
+bark = "Sapling and upper limbs: smooth, silvery grey. Grown: reddish brown to purple-brown at the foot, with long furrows and scaly plates, grey on the ridges. Old: thick and deeply fissured below, thin and flaky higher up."
+leaves = "Needles in twos, very thin (under 1 mm to 1 mm) and soft, 6 to 12 cm long, a little twisted, distinctly yellowish to light green, sparse along the twig, held in a short papery sheath."
+flowers_fruit = "Cones narrow, conical, 5 to 12 cm long, on thick bent-back stalks of 1 to 2 cm so that they hang or point back along the branch; singly or in twos and threes; green, then glossy red-brown, then grey, many years' cones staying on the branches. Yellow male cones at the shoot tips in spring."
+seasons = "Evergreen. March to May yellow pollen cones and pale new shoots; for the rest of the year light yellow-green. Old grey cones are there all year."
+recognise = ["Thin, airy, light yellow-green foliage that lets the sky through", "Leaning or crooked trunk with silvery grey upper limbs", "Glossy narrow cones on thick bent-back stalks, many old ones kept", "Short, very fine, soft needles in twos"]
+confused_with = "Stone pine (Pinus pinea) has a closed umbrella of dark, longer and stiffer needles and round cones; maritime pine (Pinus pinaster) has needles twice as long and thick; Turkish pine (Pinus brutia) has cones that point forward and have no long stalk."
+
+[build]
+closest = "stone_pine"
+parts = ["trunk", "needle", "cone"]
+hard = "An airy crown: tufts must stay separate at a distance. Cones on bent-back stalks and old grey cones along the branches; Sylva hangs cones only near the shoot tips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/69038174"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/111935367/large.jpeg"
+license = "CC BY 4.0"
+author = "Zac Peterson (zacpeterson)"
+sha256 = "4cb201a1590b3503e2d8487ed36709a26d21f7cc3756ab51fcf892932c2aaea0"
+width = 999
+height = 873
+note = "A lone wind-shaped tree on a rocky slope above the sea: short leaning dark trunk, loose rounded crown pushed to one side, yellow-green, fine and airy at the edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/73787779"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/120514513/large.jpg"
+license = "CC BY 4.0"
+author = "Falk Viczian Solarboot-Projekte gGmbH (solarboot-projekte)"
+sha256 = "0cc50988df69139b19ee110dd1d23733e8b1b3393bba29eda05efd219dd448e1"
+width = 1024
+height = 768
+note = "A grown tree by the sea in evening light: straight dark trunk, separate rounded masses of bright green foliage with gaps of sky between them, limbs turning up."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/137257575"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/234388061/large.jpg"
+license = "CC BY 4.0"
+author = "Oriol Sastre (sastreo)"
+sha256 = "56fcab829cd610d2e0d1dc26e65956e02a68aaa190a42ff52abfa7fde3142ca6"
+width = 768
+height = 1024
+note = "An old, very crooked tree: the pale grey trunk snakes over the ground before it rises into an open, broken crown."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/60332338"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/96463119/large.jpeg"
+license = "CC0 1.0"
+author = "dbmhartley (danielhartley)"
+sha256 = "9cdaab8d6d1c33b6b358cd70c28f173f384b2e02f55ea71d9fe7da7253154b1e"
+width = 768
+height = 1024
+note = "Old bark close: thick, short, scaly plates, grey outside, reddish brown to orange in the deep cracks between them."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/182180777"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/317599155/large.jpg"
+license = "CC BY 4.0"
+author = "Mark (markchandler)"
+sha256 = "d62817194598061ee58b0a937bbe83cd9cbb0addac22db371c1cc72d87b0dda5"
+width = 768
+height = 1024
+note = "A grown trunk: grey, with narrow scaly ridges running lengthwise and rusty tones in the furrows; a thinner, smoother trunk behind it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/401947798"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/737812176/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "1c4e60e62689eb1a4edba9778a1da494841e76d69bb7475b5b721b11a02ea522"
+width = 768
+height = 1024
+note = "A shoot end: thin, light yellow-green needles in twos, pointing forward, on a thin reddish-brown twig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/142659668"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/244619334/large.jpeg"
+license = "CC BY 4.0"
+author = "Eduardo Martínez (eduardomartnez)"
+sha256 = "dad1b6f9d3f23a807ec4bd1dae9fd5f55c5dceb644d14662a1986c06c1c4d108"
+width = 768
+height = 1024
+note = "Three ripe closed cones, narrow, glossy reddish brown with pale dots, on thick bent-back stalks along a smooth pale grey twig; sparse needles only at the twig ends."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 25.0
+source = "https://en.wikipedia.org/wiki/Pinus_halepensis"
+# Also https://www.conifers.org/pi/Pinus_halepensis.php: "Trees 15–25 m tall and up to 150 cm dbh."
+quote = "Pinus halepensis is a small to medium-sized tree, 15–25 metres (49–82 feet) tall, with a trunk diameter up to 60 centimetres (24 inches), exceptionally up to 1 m (3 ft 3 in)."
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.06
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Pinus_halepensis"
+quote = "The leaves ('needles') are very slender, 6–12 cm (2+1⁄4–4+3⁄4 in) long, distinctly yellowish green, and produced in pairs (rarely a few in threes)."
+
+[[trait]]
+name = "needles_per_bundle"
+unit = "count"
+min = 2
+max = 3
+source = "https://www.conifers.org/pi/Pinus_halepensis.php"
+quote = "Needles in fascicles of 2(–3), 5–12 cm × 1 mm, twisted, edges minutely serrate"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Pinus_halepensis"
+quote = "The cones are narrow conic, 5–12 cm (2–4+3⁄4 in) long and 2–3 cm (3⁄4–1+1⁄4 in) broad at the base when closed"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://www.conifers.org/pi/Pinus_halepensis.php"
+# Also https://en.wikipedia.org/wiki/Pinus_halepensis: "2–3 cm (3⁄4–1+1⁄4 in) broad at the base when closed ... The cones open 5–8 cm (2–3+1⁄4 in) wide"; the range runs from closed to ripe
+quote = "at maturity ovoid, pendant, 6–12 × 4–7 cm"
+
+[[trait]]
+name = "cone_stalk_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://worldfloradb.net/plants/pinus-halepensis-mill"
+quote = "Cone 5-12 x 4 cm, shining, brown; apophysis convex; peduncle 1-2 cm, recurved."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.0
+max = 6.0
+source = "https://worldfloradb.net/plants/pinus-halepensis-mill"
+# This fits trees that stand close; free-standing ones in the photos are wider, up to about two thirds of their height. No other published width was found.
+quote = "It grows to 12-20 m high and spreads to 4-6 m across."

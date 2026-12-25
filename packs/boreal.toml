@@ -1,0 +1,72 @@
+# Boreal and alpine forest: the species of 1.0 in this row of docs/species-plan.md. `sylva pack boreal` builds it.
+# To change it, copy this file and give its path instead. docs/guide.md, section 12, explains the fields.
+# Layer, spacing and habitat come from quality/species. What is marked as an estimate or as chosen here has no source: it is a first value to try.
+title = "Boreal and alpine forest"
+season = "summer"
+
+[[plants]]
+species = "norway_spruce"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"  # chosen here
+density_per_ha = 200  # estimate
+spacing_m = [3.0, 8.0]  # estimate
+habitat = "Cool, moist mountain and northern forests on acid soil, often in dense pure stands."  # chosen here
+
+[[plants]]
+species = "scots_pine"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"
+density_per_ha = 100  # estimate
+spacing_m = [4.0, 10.0]
+habitat = "Sandy, rocky or peaty poor soils in full light, often in large even-aged pure stands."
+
+[[plants]]
+species = "silver_fir"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"
+density_per_ha = 40  # estimate
+spacing_m = [4.0, 10.0]
+habitat = "Cool moist mountain forests on well-drained soil, 500 to 1500 m, mixed with beech lower down and Norway spruce higher up."
+
+[[plants]]
+species = "rhododendron"
+variants = 2
+layer = "shrub"
+density_per_ha = 30  # estimate
+spacing_m = [1.5, 3.5]
+habitat = "Moist, acid soils in woodland understorey (under oriental beech and alder around the Black Sea); invasive in Britain and Ireland, where it forms closed thickets."
+
+[[plants]]
+species = "common_juniper"
+variants = 2
+layer = "shrub"
+density_per_ha = 40  # estimate
+spacing_m = [1.5, 5.0]
+habitat = "Sunny open ground: heath, chalk downland, limestone hills, rocky slopes and open pine or birch woods."
+
+[[plants]]
+species = "bilberry"
+variants = 3
+layer = "ground"
+density_per_100m2 = 150  # estimate
+spacing_m = [0.05, 0.25]
+habitat = "Acid, well-drained soil in pine, spruce, birch and oak woods, on moors and heaths, forming wide patches; best in part shade."
+
+[[plants]]
+species = "reindeer_lichen"
+variants = 3
+layer = "ground"
+density_per_100m2 = 60  # estimate
+spacing_m = [0.05, 0.3]
+habitat = "Open ground with light and little competition: dry pine and spruce woodland floors, montane heath, moorland, acid woods, dunes and thin humus over rock, often in continuous pale carpets."
+
+[[plants]]
+species = "sphagnum_moss"
+variants = 3
+layer = "ground"
+density_per_100m2 = 100  # estimate
+spacing_m = [0.01, 0.03]
+habitat = "Wet, mildly acid ground: fens, wet alder, willow and conifer woodland, stream and ditch sides, flushes and bog margins; tolerates shade."

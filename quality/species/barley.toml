@@ -1,0 +1,159 @@
+species = "Hordeum vulgare"
+genus = "Hordeum"
+name = "Barley"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Cultivated fields in full sun, also on poor, dry or northern soils where wheat fails."
+spacing_m = [0.05, 0.2]
+
+[look]
+habit = "A small tuft of thin hollow straws from one base, each ending in one ear with a brush of very long bristles. In a field the bristles all lean one way and catch the light, so the crop looks silky and moves in waves. Green ears stand upright; ripe ears bend over and hang."
+branching = "Side shoots only at ground level. Each straw is smooth with a few swollen joints, one leaf per joint, alternately on two sides."
+bark = "none"
+leaves = "Flat grass blades, blue-green, rather broad and soft, arching, narrowing to a long fine tip; at the joint two large pale claw-like ears clasp the straw. Straw-coloured and shrivelled when ripe."
+flowers_fruit = "A flat, narrow ear: overlapping pointed grains in neat rows, two rows in most European barley, six in others, each grain ending in a straight rough bristle (awn) longer than the ear itself, all pointing forward in a fan. Pale green in early summer, golden to straw-white when ripe."
+seasons = "Winter barley: green tufts from autumn; ears in May; ripe, golden and nodding from late June to July. Spring barley about a month later. Stubble afterwards."
+recognise = ["bristles longer than the ear, all pointing forward like a brush", "flat ear with grains in two neat rows", "ripe ears bent over and nodding", "silky, shimmering field"]
+confused_with = "Wheat has plump upright ears with short bristles or none. Rye is taller, blue-grey, with bristles shorter than the ear."
+
+[build]
+closest = "wheat_clump"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Bristles thinner than a hair and 10 cm or more long must neither vanish nor turn to wire; the bend of a ripe ear with its bristles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/366799783"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/669786135/large.jpg"
+license = "CC BY 4.0"
+author = "Jeff Clark (jeffdc)"
+sha256 = "24262d7a828fe45689c3498416ac2fb51b718347c8ab880fe7b1956f67927230"
+width = 768
+height = 1024
+note = "Several green plants in a garden: broad arching leaves low down, straws with long-bristled ears above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/282389232"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/507344153/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Pere Barnola (perebarnola)"
+sha256 = "6336067466ce6ae76d2f5e1b2f488d8fc7985d03642022d4bc349f4713e5f9af"
+width = 768
+height = 1024
+note = "One plant against a wall: tuft of flat arching leaves, thin upright straws, narrow ears with bristles as long as the ear or longer."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/55823043"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/88914397/large.jpg"
+license = "CC BY 4.0"
+author = "kitkat22 (kitkat22)"
+sha256 = "30b0aabcd13ae45fd7c38808ed37cc08836824d963ace1e5df7adc0f18d5dcb5"
+width = 768
+height = 1024
+note = "Ripe field: pale straw-coloured ears hanging over in all directions, bristles like hair."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/366799783"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/669786131/large.jpg"
+license = "CC BY 4.0"
+author = "Jeff Clark (jeffdc)"
+sha256 = "f048f19e0f9e8b9a377d6fd2b2efe5d96ac8a8625fd92d15e7cb54cbe9fbcf94"
+width = 768
+height = 1024
+note = "Green ear in a hand with the broad flat leaf beside it: grains in neat rows, very long straight bristles."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/9271532"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12561713/large.jpg"
+license = "CC0 1.0"
+author = "Cecelia Alexander (aspidoscelis)"
+sha256 = "c4b0a6271a5a7933c3e713c0292c0529428935c540967b4b63af6c3fc30820b7"
+width = 1024
+height = 683
+note = "Leaf joint: two pale claw-like ears clasp the straw, the blade hangs down beside it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/123339477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/208935399/large.jpg"
+license = "CC BY 4.0"
+author = "Jochen Essig (jochenessig)"
+sha256 = "cc370cd41abebc0a469633149a43867b55fec0a5d662e53d3d65ab00b3f67e5d"
+width = 768
+height = 1024
+note = "Ripe ear bent right over: pale grains in rows, long stiff bristles fanning downward."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/375877886"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/687197096/large.jpg"
+license = "CC0 1.0"
+author = "M. B. (salix-babylonica)"
+sha256 = "020ee9d9bb09b50b7d6ebd45b878f190ec7e5b1602896674fea0ddacb49e7b66"
+width = 768
+height = 1024
+note = "Half-ripe ear along a hand, about four fingers long; bristles run far beyond it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/268525160"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/482687643/large.jpg"
+license = "CC BY 4.0"
+author = "Oriol Sastre (sastreo)"
+sha256 = "91be6cf0b028171bb9f0637e6e88eba569737937fc2022d0b5032d46cc8e0078"
+width = 1024
+height = 1024
+note = "Green ear in side view above the flag leaf: overlapping plump grains, bristles rising from every tip."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.5
+source = "https://gobotany.nativeplanttrust.org/species/hordeum/vulgare/"
+quote = "Plant height 50–150 cm [NC State: \"Height: 1 ft. 0 in. - 4 ft. 0 in.\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.35
+source = "https://nzflora.info/factsheet/Taxon/Hordeum-vulgare.html"
+quote = "Leaf-blade 5–35 cm × 3–15 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.003
+max = 0.015
+source = "https://nzflora.info/factsheet/Taxon/Hordeum-vulgare.html"
+quote = "Leaf-blade 5–35 cm × 3–15 mm"
+
+[[trait]]
+name = "ear_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://gobotany.nativeplanttrust.org/species/hordeum/vulgare/"
+quote = "Inflorescence length 50–100 mm"
+
+[[trait]]
+name = "ear_width"
+unit = "m"
+min = 0.008
+max = 0.02
+source = "https://gobotany.nativeplanttrust.org/species/hordeum/vulgare/"
+quote = "Inflorescence width 8–20 mm"
+
+[[trait]]
+name = "awn_length"
+unit = "m"
+min = 0
+max = 0.16
+source = "https://en.wikipedia.org/wiki/Barley"
+quote = "Each spikelet has a long thin awn (to 160 mm (6.3 in) long), making the ears look tufted. [https://gobotany.nativeplanttrust.org/species/hordeum/vulgare/: \"Lemma awn length 0–160 mm\"; some varieties have none]"

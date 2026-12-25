@@ -1,0 +1,156 @@
+species = "Galanthus nivalis"
+genus = "Galanthus"
+name = "Common snowdrop"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Damp deciduous woods, stream banks, churchyards and gardens, often in dense white drifts in late winter."
+spacing_m = [0.03, 0.15]
+
+[look]
+habit = "A tiny bulb plant: two narrow leaves and one thin stalk with a single white flower hanging from its tip. Bulbs crowd into tight tufts of ten or more, so what one sees is a small green brush of upright leaves with white drops hanging above and around it."
+branching = "None. Each stalk is unbranched and leafless; a green, papery-edged sheath stands up at the top like a small hook, and the flower hangs from under it on a hair-thin curved stalk."
+bark = "none"
+leaves = "Two to a bulb, linear, flat, blunt-tipped, smooth, grey-green to blue-green, upright at flowering, afterwards longer and spreading outward to the ground."
+flowers_fruit = "One nodding flower: three large white outer petals, spoon-shaped, closed to a drop in the cold and spread apart in sun; inside them three much shorter white petals pressed into a cup, each notched with a green mark like an upside-down V at the tip. A small oval dark green ovary sits above the petals. Fruit a small green capsule that sinks to the ground."
+seasons = "Leaves and buds push through litter or snow in January; flowers January to March; leaves lengthen in April, yellow in May; nothing above ground from June to December."
+recognise = ["one hanging white drop on a thread below a green hook-like sheath", "three long outer petals over a short green-marked inner cup", "narrow grey-green leaves in small tufts", "flowers in late winter, before anything else"]
+confused_with = "Spring snowflake (Leucojum vernum) has six equal petals, each with a green or yellow spot at the tip, and glossy leaves. Greater snowdrop (Galanthus elwesii) has leaves twice as broad, one wrapped round the other."
+
+[build]
+closest = "common_bluebell"
+parts = ["leaf", "stem", "flower"]
+hard = "A flower hanging from a hair-thin stalk under a rigid sheath; two unequal rings of white petals with a green mark only on the inner ones; very small parts."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336266796"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611030324/large.jpg"
+license = "CC BY 4.0"
+author = "olmagon (olmagon)"
+sha256 = "4b3f712e873fee5c40827728970438f1629325bf2c742267d278704c3f1f17b3"
+width = 1024
+height = 768
+note = "A tuft in dead leaves: about ten closed white drops hanging above short blue-green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/148758804"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/256231617/large.jpg"
+license = "CC BY 4.0"
+author = "mnauky (mnauky)"
+sha256 = "21daf595e68d368fb6d968cb0b1f62bee9e56d640a02d48c81a68deadbd0d1f3"
+width = 1024
+height = 768
+note = "A dense tuft just before flowering: many upright grey-green leaves with white buds between them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/20734121"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/31966317/large.jpeg"
+license = "CC BY 4.0"
+author = "Alexis Tinker-Tsavalas (alexis_orion)"
+sha256 = "fdfc938883efce7c209aa8190ca428a9eb456ad706d9514ee8c76c002c913aa0"
+width = 1024
+height = 769
+note = "Small group from ground level: thin arched stalks, each with one hanging flower."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/103014085"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/172320107/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "7f16e63cc4edb253c1afa92adaa9d4b65d1949b3a7da6344a9e1b6681c13ff4a"
+width = 1024
+height = 683
+note = "After flowering: long narrow flat leaves, blunt-tipped, spreading outward in a big tuft."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/103014085"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/172320074/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "f5e0c87973b2d050db94afe278049f25320fc68e7886a4a5e5d632146db60133"
+width = 683
+height = 1024
+note = "Two open flowers: outer petals spread, short inner cup with a green mark at each notch, oval green ovary, thin curved stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/336266796"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611030328/large.jpg"
+license = "CC BY 4.0"
+author = "olmagon (olmagon)"
+sha256 = "6f73f16f98548cab695e3f35b4fd824700776f2469fe4ee55f9840741a32dea4"
+width = 768
+height = 1024
+note = "One flower turned up between fingers: folded back outer petals, inner petal with a green upside-down V."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/265575124"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/477049519/large.jpeg"
+license = "CC BY 4.0"
+author = "hansi_27p (hansi_27p)"
+sha256 = "4db6f306b3e31d9dba2ec8f3f2c16eaf2481fe3dc9cd4fc003d6d3d6a5d07c9c"
+width = 768
+height = 1024
+note = "Two tufts in a lawn edge: grey-green leaves, flowers hanging at the top of upright stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Galanthus_nivalis"
+quote = "Common snowdrop Galanthus nivalis grows to around 7–15 cm tall [NC State: \"Height: 0 ft. 4 in. - 0 ft. 10 in.\", up to 25 cm]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://gobotany.nativeplanttrust.org/species/galanthus/nivalis/"
+quote = "Leaf blade length 50–150 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.003
+max = 0.007
+source = "https://gobotany.nativeplanttrust.org/species/galanthus/nivalis/"
+quote = "Leaf blade width 3–7 mm"
+
+[[trait]]
+name = "outer_tepal_length"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://gobotany.nativeplanttrust.org/species/galanthus/nivalis/"
+quote = "Sepal length 15–25 mm [the three outer petals; the key counts them as sepals]"
+
+[[trait]]
+name = "inner_tepal_length"
+unit = "m"
+min = 0.007
+max = 0.012
+source = "https://gobotany.nativeplanttrust.org/species/galanthus/nivalis/"
+quote = "Flower petal length 7–12 mm"
+
+[[trait]]
+name = "pedicel_length"
+unit = "m"
+min = 0.012
+max = 0.04
+source = "https://gobotany.nativeplanttrust.org/species/galanthus/nivalis/"
+quote = "Length of flower stalk 12–40 mm"
+
+[[trait]]
+name = "spathe_length"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "https://gobotany.nativeplanttrust.org/species/galanthus/nivalis/"
+quote = "Spathe length 20–35 mm"

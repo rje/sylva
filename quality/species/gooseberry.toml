@@ -1,0 +1,140 @@
+species = "Ribes uva-crispa"
+genus = "Ribes"
+name = "Gooseberry"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Gardens; wild and escaped in hedges, open woods and rocky slopes."
+spacing_m = [1.0, 2.0]
+
+[look]
+habit = "A dense, tangled, thorny low bush, about as wide as it is tall, with many stiff stems from the ground that spread and arch outward; outer shoots often lie on the ground. Lower inside is bare grey wood."
+branching = "Stems rise steeply and bend outward, with many short spurs. At each joint one to three sharp stiff thorns stand out below a small tuft of leaves."
+bark = "Pale grey-brown to straw-coloured on young wood, thin and peeling; old stems darker grey."
+leaves = "Small, rounded in outline, 2 to 5 cm across, cut about halfway into three or five lobes with blunt coarse teeth; heart-shaped or straight foot; in tufts of a few on short spurs, thin hairy stalks. Fresh mid-green, slightly glossy above."
+flowers_fruit = "March to May: small hanging bells, single or in pairs, greenish to dull red, sepals bent back. Berries round to egg-shaped, 1 to 2.5 cm, hanging singly along the underside of the stems, translucent green with paler stripes from end to end, ripening yellow-green or red, often with stiff hairs; the brown dry flower stays at the tip."
+seasons = "March: among the first shrubs to leaf. April: flowers. June to July: ripe berries. October: leaves yellow, then fall; thorny pale stems in winter."
+recognise = ["translucent striped round berries hanging singly under the stems", "one to three stiff thorns at each joint", "small rounded leaves with three to five blunt lobes in tufts", "low dense tangled bush"]
+confused_with = "Red and black currant have no thorns, larger leaves and berries in strings; hawthorn is a taller shrub with bunches of dry red haws."
+
+[build]
+closest = "dog_rose"
+parts = ["stem", "leaf", "spine", "fruit"]
+hard = "Berries that hang below arching stems; pale stripes on the berry; thorns in threes at the joints."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/126496429"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/214618562/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Emanuele Santarelli (esant)"
+sha256 = "02536a3f9d10554f5e2c4cf2d2f770326ecc622a722348cbbb2f3f2a07604f65"
+width = 1024
+height = 768
+note = "Whole wild bush on a stony slope: low, dense, wider than tall, leaves to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/355358134"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/648105050/large.jpg"
+license = "CC0 1.0"
+author = "Sarah Adamson (sauciepepper)"
+sha256 = "ca8656637dd506a23d6a0d77fa4be7127a8d81f5e914982bcfff1c526d6d5096"
+width = 771
+height = 1024
+note = "Upright bush in open woodland: many leafy stems that arch outward, tufts of leaves all along them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/126995521"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/215536192/large.jpeg"
+license = "CC BY 4.0"
+author = "Sarah Faulwetter (sarahfaulwetter)"
+sha256 = "2d1e8644ba95c9c0aee728d9229bc1b1d2e713d48ebfd1f737df9a0672ec8d98"
+width = 1024
+height = 768
+note = "Fruiting shoot: pale stem with stiff straw-coloured thorns, round hairy green berry with its dry flower, small lobed leaf."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/82422832"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/135269692/large.jpeg"
+license = "CC BY 4.0"
+author = "Florencia Grattarola (flo_grattarola)"
+sha256 = "221d4cdd95dab04b2f72d09bc68181c4afa0557b833c7a447ca55e29ddab6975"
+width = 1024
+height = 683
+note = "Ripe green berry: translucent with paler stripes from end to end, hanging on its own short stalk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/71728140"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/116816787/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "6f97dbb0720a322c54b2db291ac59c41964d0f1f37833ed604c1a028e33ccb35"
+width = 768
+height = 1024
+note = "Joint of a shoot: three stiff thorns spread below a tuft of leaves; stem pale and thin."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/158610333"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/274092964/large.jpeg"
+license = "CC BY 4.0"
+author = "davidhanks (davidhanks)"
+sha256 = "116f4909fd1d2f0ba57d2037977c8f9a08074e2480d9a3b8efa17f12724568d9"
+width = 768
+height = 1024
+note = "Leaves from above: rounded, three to five blunt lobes, coarse blunt teeth, fresh green, in tufts."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/309090428"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/557600219/large.jpg"
+license = "CC BY 4.0"
+author = "jonsense (jonsense)"
+sha256 = "0830f14fd72592e2ff7f46407bbee2eed8b84c5765576c809dc5f6a1f64399f7"
+width = 1024
+height = 1024
+note = "Late summer: red berry on bare grey wood."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://www.rhs.org.uk/plants/15898/ribes-uva-crispa/details"
+quote = "1-1.5 metres [Ultimate height. Also Wikipedia: \"a straggling bush growing to 1.5 metres (5 feet) in height and width\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://gobotany.nativeplanttrust.org/species/ribes/uva-crispa/"
+quote = "Leaf blade length 20–50 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://gobotany.nativeplanttrust.org/species/ribes/uva-crispa/"
+quote = "Leaf blade width 20–60 mm"
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://gobotany.nativeplanttrust.org/species/ribes/uva-crispa/"
+quote = "nodal spines stout, 10–15 mm long [In a comparison with a hybrid; VicFlora says: \"stout spines (often paired or in 3s) to c. 1 cm long\"]"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/52c0fb2f-005f-446a-87fd-27d7b25831ab"
+quote = "Fruit globular, 10–15 mm diam., dappled green and yellow or reddish when ripe [Upper end from https://www.nzpcn.org.nz/flora/species/ribes-uva-crispa/: \"Fruit to about 25 mm diameter\"]"

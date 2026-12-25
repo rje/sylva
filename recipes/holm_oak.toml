@@ -1,0 +1,130 @@
+# Holm Oak (Quercus ilex). A dense, dark, evergreen dome on a short stout trunk; small stiff leaves with grey felt below, bark in small plates.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "holm_oak"
+display_name = "Holm Oak (Quercus ilex)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 25811
+age = 1.0
+season = "summer"
+
+[growth]
+height = 16.5                     # full height (m)
+crown_radius = 8.4                # horizontal crown radius (m)
+crown_base = 0.17                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.45               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.5                       # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 2000               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.05, 0.0, -0.03]   # normalized trunk lean offset
+exposed_roots = 4                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "furrowed_oak"            # drawn bark
+base_color = [0.17, 0.15, 0.125]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.05, 0.042, 0.035] # cracks, linear RGB [0..1]
+upper_color = [0.21, 0.195, 0.17]   # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.7          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.010          # relief of the mesh (m)
+displacement_freq = 16.0
+base_moss = 0.08                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9.9                 # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 58         # leaves per metre of shoot
+leaf_length = 0.068               # leaf or needle length (m)
+leaf_width = 0.032                # leaf or needle width (m)
+twig_length = 0.5                 # length of a twig (m)
+canopy_density = 2.4              # twigs per fork of the outer branches
+summer_color = [0.019, 0.040, 0.0155] # linear RGB [0..1]
+spring_color = [0.075, 0.112, 0.045]
+autumn_color = [0.019, 0.039, 0.0155]
+sss_color = [0.09, 0.15, 0.04]     # light through the leaf, linear RGB [0..1]
+roughness = 0.38
+twig_color = [0.24, 0.22, 0.19]
+
+[broadleaf.crown]
+fork = 0.92                       # lowest limb at this share of crown_base
+limbs = [3, 5]                    # main limbs
+limb_rise = [0.45, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+limb_lift = 0.03
+limb_hold = 0.12
+arch = 0.08
+belt = 0.38                       # height of the widest part of the crown
+dome = 0.36                       # below 0.5 a full dome, above it a cone
+billows = 46
+billow_size = [0.2, 0.34]
+gaps = 0.0                       # share of missing billows
+inner = 0.16
+skirt = [1.25, 0.75]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0055
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.3, 0.6]
+radius = [0.0028, 0.0012]
+wander = 0.16
+leaf_angle = 52.0
+leaf_hang = 0.12
+flat = 0.2                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.12], [0.16, 0.16, 0.82], [0.38, 0.38, 1.0], [0.64, 0.64, 0.74], [0.86, 0.86, 0.3], [1.0, 1.0, 0]] }
+petiole = 0.009
+fold = [-0.18, 0.02]
+sag = [0.05, 0.25]
+teeth = { count = 4, depth = 0.05, lean = 0.6 }
+under = [0.3, 0.32, 0.26]         # paler or coloured lower side
+veins = [9.0, 1.0, 0.6]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.024
+width = 0.012
+count = [1, 2]
+stalk = 0.012
+every = 1.5
+chance = 0.5
+everywhere = 0.2
+autumn = [0.22, 0.11, 0.035]
+summer = [0.16, 0.22, 0.06]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.045
+width = 0.005
+count = [2, 4]
+stalk = 0.002
+every = 5.0
+everywhere = 0.5
+spring = [0.46, 0.42, 0.13]
+
+[individuals]
+height = [15.3, 21.0]
+crown_radius = [8.6, 10.4]
+trunk_radius = [0.36, 0.58]
+leaf_length = [0.056, 0.076]
+leaf_width = [0.026, 0.038]
+petiole_length = [0.006, 0.014]

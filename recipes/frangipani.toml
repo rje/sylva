@@ -1,0 +1,200 @@
+# Frangipani (Plumeria rubra). Sizes come from the sources in quality/species/frangipani.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "frangipani"
+display_name = "Frangipani (Plumeria rubra)"
+family = "broadleaf"
+solver = "palm"
+default_seed = 25816
+season = "summer"
+accent_roughness = 0.45
+
+[growth]
+height = 3.9
+crown_radius = 1.95
+crown_base = 0.0
+trunk_radius = 0.1
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.5
+gust = 0.3
+
+[bark]
+style = "smooth_grey"
+base_color = [0.34, 0.32, 0.28]
+crevice_color = [0.19, 0.175, 0.15]
+upper_color = [0.34, 0.32, 0.28]
+roughness = 0.82
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = true
+leaf_length = 0.27
+leaf_width = 0.082
+twig_length = 0.6
+summer_color = [0.060, 0.138, 0.034]
+spring_color = [0.095, 0.185, 0.045]
+autumn_color = [0.30, 0.25, 0.045]
+sss_color = [0.26, 0.44, 0.08]
+roughness = 0.42
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [2.9, 5.4]
+leaf_length = [0.22, 0.34]
+leaf_width = [0.068, 0.1]
+trunk_width = [0.15, 0.24]
+
+[assembly]
+veins = "across"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.03, -0.03], lean = [2, 10] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 0.85
+width = 0.19
+outline = [[0.0, 1.35], [0.1, 1.1], [0.4, 0.95], [0.9, 0.95], [1.0, 0.8]]
+lumps = [0.05, 4]
+wiggle = 9
+sides = 30
+rings = 30
+color = [0.33, 0.31, 0.27]
+foot_color = [0.25, 0.23, 0.19]
+valley_color = [0.21, 0.19, 0.16]
+mottle = 0.4
+grows = [{ part = "limb", arrange = "tip", count = [[3, 4]], turn = 137.5, lean = [44, 68], sink = 0.7, jitter = 0.5, clear = 0.25 }]
+
+# Every flowering ends in a fork; the pieces are blunt and hardly get thinner.
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.66
+width = 0.094
+uneven = 0.6
+outline = [[0.0, 0.76], [0.1, 0.88], [0.5, 0.82], [0.93, 0.84], [1.0, 0.62]]
+lumps = [0.05, 4]
+seek = 0.22
+wiggle = 8
+sides = 14
+rings = 16
+color = [0.345, 0.325, 0.285]
+valley_color = [0.22, 0.20, 0.17]
+mottle = 0.35
+grows = [
+  { part = "limb", arrange = "tip", count = [[2, 3], [2, 3], [2, 3], [1, 2]], turn = 137.5, lean = [28, 56], shrink = 0.80, sink = 0.6, jitter = 0.7, clear = 0.3, generations = [0, 3] },
+  { part = "shoot", arrange = "tip", ends = true, sink = 0.3, upright = 0.35, inherit = false },
+]
+
+[[assembly.part]]
+name = "shoot"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.17
+width = 0.029
+uneven = 0.4
+outline = [[0.0, 1.05], [0.8, 1.0], [0.95, 0.8], [1.0, 0.35]]
+joints = { every = [0.014, 0.020], depth = -0.05, wide = 0.5 }
+sides = 10
+rings = 18
+color = [0.30, 0.30, 0.22]
+tip_color = [0.17, 0.225, 0.085]
+tip_from = 0.55
+grows = [
+  { part = "leaf", count = [[15, 19]], from = 0.35, to = 0.98, lean = [22, 96], size = [0.55, 1.0], sink = 0.3, jitter = 0.5, seasons = ["spring", "summer", "autumn"] },
+  { part = "cluster", arrange = "tip", sink = 0.4, chance = 0.72, lean = [0, 14], age = 0.4, seasons = ["spring", "summer", "autumn"] },
+]
+
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+variants = 10
+length = 0.27
+width = 0.082
+uneven = 0.6
+outline = [[0.0, 0.12], [0.14, 0.12], [0.2, 0.3], [0.38, 0.8], [0.58, 1.0], [0.78, 0.78], [0.92, 0.34], [1.0, 0.03]]
+thickness = [[0.0, 0.05]]
+hollow = [40, 18]
+curl = [4, -44]
+wave = [3, 0.02]
+sides = 6
+rings = 16
+color = [0.060, 0.138, 0.034]
+under_color = [0.12, 0.195, 0.085]
+foot_color = [0.20, 0.27, 0.10]
+foot_to = 0.14
+mottle = 0.12
+
+[[assembly.part]]
+name = "cluster"
+shape = "stem"
+material = "leaf"
+variants = 6
+length = 0.12
+width = 0.012
+outline = [[0.0, 1.1], [1.0, 0.8]]
+curl = [0, -12]
+sides = 7
+rings = 6
+color = [0.19, 0.24, 0.09]
+grows = [
+  { part = "flower", count = [[7, 10]], from = 0.72, to = 1.0, turn = 137.5, lean = [12, 74], size = [0.9, 1.0], sink = 0.2, jitter = 0.5, bake = true },
+  { part = "bud", count = [[5, 8]], from = 0.8, to = 1.0, turn = 137.5, lean = [5, 60], size = [0.5, 1.0], sink = 0.2, jitter = 0.6, bake = true },
+]
+
+# The tube of the flower; the petals overlap like a pinwheel at its mouth.
+[[assembly.part]]
+name = "flower"
+shape = "stem"
+material = "flesh"
+length = 0.034
+width = 0.005
+outline = [[0.0, 0.8], [0.85, 1.0], [1.0, 0.5]]
+sides = 6
+rings = 5
+color = [0.70, 0.42, 0.05]
+foot_color = [0.30, 0.16, 0.10]
+foot_to = 0.6
+grows = [{ part = "petal", arrange = "whorl", count = [[5, 5]], from = 0.96, to = 0.97, lean = [58, 66], roll = [16, 20], sink = 0.5, jitter = 0.15, bake = true }]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.036
+width = 0.031
+uneven = 0.15
+outline = [[0.0, 0.25], [0.18, 0.55], [0.42, 0.9], [0.6, 1.0], [0.76, 0.88], [0.89, 0.58], [1.0, 0.1]]
+thickness = [[0.0, 0.0]]
+curl = [6, -16]
+hollow = [10, 14]
+sides = 6
+rings = 9
+color = [0.80, 0.74, 0.66]
+foot_color = [0.86, 0.46, 0.015]
+foot_to = 0.6
+tip_color = [0.80, 0.52, 0.52]
+tip_from = 0.75
+
+[[assembly.part]]
+name = "bud"
+shape = "stem"
+material = "flesh"
+length = 0.045
+width = 0.009
+outline = [[0.0, 0.3], [0.45, 0.4], [0.7, 1.0], [0.9, 0.6], [1.0, 0.1]]
+sides = 6
+rings = 7
+color = [0.70, 0.40, 0.38]
+foot_color = [0.20, 0.24, 0.09]
+foot_to = 0.4

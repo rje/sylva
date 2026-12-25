@@ -1,0 +1,178 @@
+species = "Equisetum arvense"
+genus = "Equisetum"
+name = "Field horsetail"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Damp fields, road and railway banks, ditches, river gravel and gardens, as a stubborn weed in loose colonies."
+spacing_m = [0.05, 0.3]
+
+[look]
+habit = "Loose colonies of single upright green stems like tiny Christmas trees or bottle brushes: a thin ribbed stalk with ring above ring of thread-thin branches that rise at an angle and get shorter to a long bare tip. In early spring, before these, pale brown leafless stems like thin asparagus with a cone on top."
+branching = "Stem hollow, grooved, jointed; at each joint a ring of 6 to 18 (judged from photos) simple, four-angled, wire-thin green branches, themselves jointed and rarely branched again."
+bark = "none"
+leaves = "No blades: at each joint a small green collar with fine brown-tipped teeth round the stem. The green stems and branches do the work of leaves. Fresh to grey-green, harsh to the touch."
+flowers_fruit = "No flowers. In early spring separate fertile stems, unbranched, fleshy, pale pinkish-brown, with loose dark-toothed collars and a blunt, brown, knobbly spore cone at the tip; they wither within weeks."
+seasons = "Brown cone stems March to April (May in the north); green stems from April, fullest June to September; turn yellow-brown and vanish with frost."
+recognise = ["rings of wire-thin upswept branches on a jointed, ribbed stem", "toothed collar instead of leaves at each joint", "thin bare tip above the last branches", "separate pale brown cone-bearing stems in spring"]
+confused_with = "Marsh horsetail (Equisetum palustre) carries its cone on the green branched stem. Wood horsetail has branches that branch again and droop. Mare's-tail (Hippuris) is a soft water plant with flat leaves. Young pines have woody stems and needles in pairs."
+
+[build]
+closest = "common_reed"
+parts = ["stem", "leaf", "cone"]
+hard = "Many rings of wire-thin branches per stem at a small mesh; joints and collars at this size; two kinds of stem in different seasons."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/166719372"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/288731535/large.jpeg"
+license = "CC BY 4.0"
+author = "Marilynn Miller (mmmiller)"
+sha256 = "0f6384ee687ab4a49d5ead90952e091d91839a3e9f23262485a74ca262c80982"
+width = 1024
+height = 576
+note = "Dense stand: hundreds of soft green upright brushes at one height, like small pine trees."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/278771113"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/500564905/large.jpg"
+license = "CC BY 4.0"
+author = "mrdace (mrdace)"
+sha256 = "618a2e95bbab1cceb2763a8ac05c9ae546e3b4a69d1a9f6445e47b7a282610cb"
+width = 768
+height = 1024
+note = "Several young shoots from the side: slim stems, slanting whorls of short branches, a bare pointed tip above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/24927385"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/38562466/large.jpg"
+license = "CC0 1.0"
+author = "mister_bumble (mister_bumble)"
+sha256 = "2231fef6163bc8ee2a4073d3e918cade0b9f8773b8cf3164495ce148f1185a95"
+width = 768
+height = 1024
+note = "One young shoot: bare spike at the top, whorls getting longer toward the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/242773037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/432810191/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Gyselinck (thomas--)"
+sha256 = "21e4169226e0663b89bb7059e2f67256af9f0f9230da4223c88fbe7002a93eeb"
+width = 1024
+height = 684
+note = "Older clump by a wall: long thin branches make a soft feathery mass."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/242773037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/432810176/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Gyselinck (thomas--)"
+sha256 = "9dcfe37f17d62284cde890f42b08798b195f4c8c81501deed3e4eb91fa8cb151"
+width = 1024
+height = 684
+note = "Leaves are only the small dark-toothed collar at each joint; above it stand rings of thread-thin green branches."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/272482232"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/490220774/large.jpeg"
+license = "CC0 1.0"
+author = "Guerric Haché (quillipede)"
+sha256 = "9d8964379148640686ede3a377cdfcfe6abdb5a55505d1d9b0627db51bc1ed73"
+width = 1024
+height = 768
+note = "From above and the side: ten or so thin branches stand out like spokes at each joint, some of them jointed again."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/75202463"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/122976684/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "594a517d610072486a3ba0a20881e7f5c6c62c878868f2ba922ed0145d854a2e"
+width = 768
+height = 1024
+note = "Spring cone stem: pale, unbranched, one loose sheath with dark teeth, brown cone at the end."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/355806878"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/648860425/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "79b5ef16dfe8fe42d41ffea0b1c231e788a8dc994d12dbd6d35bcdcc8e9fd0fb"
+width = 768
+height = 1024
+note = "April: a pale brown cone stem beside the first green shoot."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/244267046"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/435706724/large.jpeg"
+license = "CC BY 4.0"
+author = "Roman A. Lagazyuk (Роман А. Лагазюк) (ro_ko)"
+sha256 = "f553d27f11561901c99321fd5c24ebbd5eef9ffc42bef8756306b54c37b6c107"
+width = 768
+height = 1024
+note = "September: dead plants straw-yellow and brown, branches still attached."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.8
+source = "https://nzflora.info/factsheet/Taxon/Equisetum-arvense.html"
+quote = "Sterile stems erect, 100–800 mm high, 1–5 mm in diameter, green, usually regularly branched, with undivided lateral branches arising in whorls"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.001
+max = 0.005
+source = "https://nzflora.info/factsheet/Taxon/Equisetum-arvense.html"
+quote = "Sterile stems erect, 100–800 mm high, 1–5 mm in diameter, green"
+
+[[trait]]
+name = "joint_distance"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Equisetum_arvense"
+quote = "with jointed segments around 2–5 cm (0.79–1.97 in) long with whorls of side shoots at the segment joints"
+
+[[trait]]
+name = "branch_diameter"
+unit = "m"
+min = 0.0007
+max = 0.0013
+source = "https://en.wikipedia.org/wiki/Equisetum_arvense"
+quote = "the side shoots have a diameter of about 1 mm (0.039 in) [widened by 0.3 mm because a range is needed]"
+
+[[trait]]
+name = "leaf_sheath_length"
+unit = "m"
+min = 0.004
+max = 0.01
+source = "https://nzflora.info/factsheet/Taxon/Equisetum-arvense.html"
+quote = "leaf sheaths green with brown tips, 4–10 mm long."
+
+[[trait]]
+name = "fertile_stem_height"
+unit = "m"
+min = 0.095
+max = 0.275
+source = "https://nzflora.info/factsheet/Taxon/Equisetum-arvense.html"
+quote = "Fertile stems 95–275 mm high, 1–3 mm in diameter, pale brown, lacking chlorophyll, unbranched"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.004
+max = 0.04
+source = "https://nzflora.info/factsheet/Taxon/Equisetum-arvense.html"
+quote = "Strobili 4–40 mm long, 5–10 mm in diameter, apices obtuse."

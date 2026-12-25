@@ -1,0 +1,149 @@
+species = "Carica papaya"
+genus = "Carica"
+name = "Papaya"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Clearings, gardens and plantations of the wet and seasonal tropics; native to Central America, a fast-growing, short-lived plant of open ground."
+spacing_m = [2.0, 4.5]
+
+[look]
+habit = "A soft, tree-like herb: one straight, bare, slightly tapering trunk with a crown of huge leaves only at its top, like an umbrella, and a collar of large fruit pressed round the trunk below them. The upper leaves rise, the middle ones stand out level on their long stalks, the oldest droop. Plants flower from hip height; as they grow the bare trunk gets longer while the crown stays the same size."
+branching = "Normally none. A damaged or old plant may fork into a few upright stems, each with its own crown."
+bark = "Smooth, soft, pale grey to grey-brown, green near the top, with large, close, eye- or heart-shaped leaf scars in spirals. It never becomes woody or furrowed."
+leaves = "Nearly round in outline, 25 to 75 cm across, cut almost to the stalk into about seven (5 to 11) lobes that are themselves cut into pointed lobes, like a fancy snowflake. Thin, soft, dull mid-green above, paler below, with thick yellowish veins that spread from the stalk. Each stands on a straight, hollow, pale green or purplish stalk of 30 cm to 1 m."
+flowers_fruit = "Creamy to pale yellow, waxy flowers of 2 to 5 cm close to the trunk in the leaf angles, on male plants in long hanging sprays. Fruit on very short stalks straight from the trunk: round to pear-shaped or long, 15 to 45 cm, green, ripening yellow to orange from the end; the lowest are the largest and ripest."
+seasons = "Evergreen, growing, flowering and fruiting all year. Old leaves yellow and fall one by one."
+recognise = ["Unbranched trunk with a single crown of leaves at the top", "Huge, round, deeply and repeatedly cut leaves on long bare stalks", "Large green to orange fruits crowded on the trunk just under the leaves", "Smooth pale trunk patterned with big leaf scars"]
+confused_with = "Castor bean (Ricinus) has undivided, toothed lobes and branches; trumpet tree (Cecropia) is a branched tree with rounded lobes that are white below; cassava has small finger-like leaflets."
+
+[build]
+closest = "tree_philodendron"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "A blade that is cut twice, with lobes spreading like a hand and each lobe cut like a feather. Fruit must sit tight on the trunk without running into each other."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/415811721"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/765712433/large.jpg"
+license = "CC BY 4.0"
+author = "Bryce Watts-Parker (brycewattsparker)"
+sha256 = "1e6e034e69eac3abc18c18c6a18cc8f3528082dba02e05f17412da6c8057fd1d"
+width = 1024
+height = 683
+note = "A fruiting plant against the sky: one bare pale trunk, a tight collar of green fruits under the crown, leaves held out on long stalks like the ribs of an umbrella, the lowest yellowing."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/93819197"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/155547867/large.jpeg"
+license = "CC BY 4.0"
+author = "Vivaan jalan (vivaan12)"
+sha256 = "8b20325cd172bc93f1440646506437af6cd00390d439241c6101839f813dd006"
+width = 768
+height = 1024
+note = "A plant by a wall from above: slightly bent brown-grey trunk with rough scars, an umbrella of dark green deeply cut leaves in layers, dead leaves hanging under it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/37651559"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59733581/large.jpg"
+license = "CC BY 4.0"
+author = "Don Loarie (dloarie)"
+sha256 = "9f3689849e55c530edcd60cda684f18837000a88c2fc773ac37a0ffcad68acab"
+width = 1024
+height = 768
+note = "One leaf from above: about nine lobes spread all round from the pale centre, each cut again into pointed lobes; bright green with light yellowish veins; long smooth stalk."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/149146173"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/256958449/large.jpg"
+license = "CC BY 4.0"
+author = "Jane Weeden (janeweeden)"
+sha256 = "15f523e7b1fde22dc3546f4e3d855fbdeb833469ca5a09d87f7deb22eca4f9f8"
+width = 768
+height = 1024
+note = "A trunk close: pale grey-buff, fine lengthwise lines, covered with large heart- to shield-shaped leaf scars with a paler, raised edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/37651559"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59733565/large.jpg"
+license = "CC BY 4.0"
+author = "Don Loarie (dloarie)"
+sha256 = "00293865526e34d3ce22a2c08a2b1d45ff219daba8a62ecf8a28266c36e4ab2b"
+width = 768
+height = 1024
+note = "The top of a female plant from below: thick, smooth, pale green stalks leave the trunk in a spiral; creamy yellow flowers and dark green fruits of different ages directly on the trunk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/143287248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/245722070/large.jpeg"
+license = "CC BY 4.0"
+author = "Eileen Yayreth Pitti Samms (eileen_yayreth)"
+sha256 = "063cc298c8d92f30d0e654235eb14859ea2b7502f28531ccfd7643075d10f1d8"
+width = 768
+height = 1024
+note = "A cluster of about ten egg-shaped green fruits pressed together on the trunk, among light green and yellowing leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 10.0
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=442"
+quote = "Carica papaya is an evergreen, tree-like herb, 2-10 m tall, usually unbranched, although sometimes branched due to injury"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.10
+max = 0.30
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=442"
+quote = "Stem cylindrical, 10-30 cm in diameter, hollow with prominent leaf scars and spongy-fibrous tissue."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.25
+max = 0.75
+source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=442"
+# Also https://en.wikipedia.org/wiki/Papaya: "The leaves are large, 50–70 cm (20–28 in) in diameter, deeply palmately lobed, with seven lobes."
+quote = "petiole up to 1 m long, hollow, greenish or purplish-green; lamina orbicular, 25-75 cm in diameter, palmate, deeply 7-lobed"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.30
+max = 1.0
+source = "https://worldfloradb.net/plants/carica-papaya-l"
+# Same page, Flora of China: "Petiole hollow, 60-100 cm"; the range covers both
+quote = "petioles 30-90 cm long, hollow"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 5
+max = 11
+source = "https://worldfloradb.net/plants/carica-papaya-l"
+# Same page, another flora: "shallowly to deeply palmately 5-9-lobed"; most sources say seven
+quote = "palmately lobed (7-11 lobes)"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.15
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Papaya"
+quote = "The fruit is a large berry about 15–45 cm (6–17+3⁄4 in) long and 10–30 cm (4–11+3⁄4 in) in diameter."
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.05
+max = 0.30
+source = "https://en.wikipedia.org/wiki/Papaya"
+# The minimum is from https://worldfloradb.net/plants/carica-papaya-l: "5-45 x 5-15 cm"
+quote = "about 15–45 cm (6–17+3⁄4 in) long and 10–30 cm (4–11+3⁄4 in) in diameter"

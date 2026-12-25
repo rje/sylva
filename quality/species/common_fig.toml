@@ -1,0 +1,158 @@
+species = "Ficus carica"
+genus = "Ficus"
+name = "Common fig"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Rocky slopes, walls and stream sides from the Mediterranean to central Asia; planted in farmyards and gardens for its fruit since antiquity."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A low, broad, spreading tree or big shrub, as wide as tall or wider, usually with several smooth grey stems or a very short trunk that divides near the ground. The big leaves form a loose, open dome in which single leaves can be told apart from far away. Young plants are a few thick upright rods. In winter it is a bare candelabrum of thick, pale, upcurved branches."
+branching = "Few, thick, brittle branches, spreading low and curving up at their ends; twigs 4 to 7 mm thick, ringed with leaf scars, ending in a pointed green bud. Leaves stand in a spiral on the last part of the shoots."
+bark = "Smooth, pale silvery grey at every age, with fine lenticels and faint rings; old trunks get wrinkled and a little lumpy, never furrowed."
+leaves = "Large, 10 to 20 cm long and about as wide, hand-shaped with three to five (up to seven) deep, blunt lobes that widen toward their round ends, heart-shaped at the foot, edge bluntly toothed. Thick and rough like sandpaper above, dull mid to dark green, paler and downy below with raised pale veins. Stalk 2 to 12 cm, stout, pale green. Alternate."
+flowers_fruit = "No visible flowers. Figs sit singly in the leaf angles near the shoot tips: pear-shaped, 3 to 5 cm (some sorts to 8 cm), green, ripening brownish to purple or staying green, with a small hole at the end."
+seasons = "April to May: bright green leaves unfold, small green figs beside them. June to September: full leaf, figs ripening from July to October. October to November: leaves turn pale yellow and drop. Winter: bare, thick, pale grey branches, sometimes with a few small green figs at the tips."
+recognise = ["Big, rough, hand-shaped leaves with three to five blunt lobes", "Smooth, pale grey bark on thick crooked branches", "Pear-shaped figs in the leaf angles", "Low, wide, open crown, often from several stems"]
+confused_with = "White mulberry (Morus alba) has thin, glossy, irregularly lobed leaves and furrowed bark; maples have opposite, thinner, pointed lobes; papaya has far larger leaves on metre-long stalks."
+
+[build]
+closest = "breadfruit"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Several stems from the ground: tree recipes grow one trunk, so a very low fork has to stand for them. Leaves of one plant differ in the depth of their lobes; Sylva gives all the same outline."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/138617881"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236955328/large.jpg"
+license = "CC BY 4.0"
+author = "Claude Kolwelter (claudekolwelter)"
+sha256 = "5fcf21c727c850a2c118fdb30a2372a8c74a296c071dd4b5bfecac6298b4fd4b"
+width = 1024
+height = 697
+note = "A very old, leafless tree: a short, thick, almost white trunk, limbs that spread level just above the ground and turn up at their ends, much wider than high."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/309290977"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/558100963/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "02c11600a0a20737a0d1fb222244e68e94743a4ebcaaeeb5a7ca3c405f72139d"
+width = 1024
+height = 768
+note = "From above: a broad, low, closed dome of big leaves in an olive grove, wider than the olives beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/400319028"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/734586632/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "05ab5ae2756d316fb115acffdd45057c8ab3e739f3d3f170706c80ec83764192"
+width = 1024
+height = 768
+note = "A crown against the sky in September: large drooping leaves hang one by one, dark green, some yellow, many gaps, thick upcurved branch ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/138617881"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236955348/large.jpg"
+license = "CC BY 4.0"
+author = "Claude Kolwelter (claudekolwelter)"
+sha256 = "32681c6dfd62440ef416e720c732f9d278a371a8cfbcb0d355a09a65d1e96ffe"
+width = 1024
+height = 768
+note = "Pale, chalky grey, smooth bark on limbs and trunk; thick crooked branches ringed with leaf scars, green figs and fresh leaves on their brown ends."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/57493297"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/91700261/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "705274ba0c05e36edfcca687dec6c240054200824cfd9e0f79ab7552c1fe51a3"
+width = 1024
+height = 768
+note = "Leaves from close: three to five blunt, round-ended lobes with deep narrow bays, finely toothed, matt green with pale yellowish main veins and stout pale stalks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/415001932"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/764086030/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "62e7ba69193dd0fbd03069f01c22e997191389db5c0c63b0cc96af026635f918"
+width = 1024
+height = 768
+note = "November: the leaves turn clear yellow from the edge while others are still green, among bare grey twigs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 10.0
+source = "https://worldfloradb.net/plants/ficus-carica-l"
+# Also https://en.wikipedia.org/wiki/Common_fig: "grows up to 7–10 m (23–33 ft) tall, with smooth white bark"
+quote = "Shrubs, 3-10 m tall, many branched."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 9.2
+source = "https://plants.ces.ncsu.edu/plants/ficus-carica/"
+# Converted from feet
+quote = "quickly grows to a mature size of 10 to 30 feet tall and wide with a rounded habit"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.10
+max = 0.20
+source = "https://worldfloradb.net/plants/ficus-carica-l"
+# Also https://www.treesandshrubsonline.org/articles/ficus/ficus-carica/: "three- or five-lobed, 4 to 8 in. or even more in length and width"
+quote = "leaf blade broadly ovate, usually with 3-5 ovate lobes, 10-20 × 10-20 cm, thickly papery"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.10
+max = 0.20
+source = "https://worldfloradb.net/plants/ficus-carica-l"
+quote = "leaf blade broadly ovate, usually with 3-5 ovate lobes, 10-20 × 10-20 cm, thickly papery"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.12
+source = "https://worldfloradb.net/plants/ficus-carica-l"
+# Same page, another flora: "petiole strong, 2-5 cm"; the range covers both. Also https://www.treesandshrubsonline.org/articles/ficus/ficus-carica/: "stalk 1 to 4 in. long"
+quote = "petiole 4-12 cm long, puberulous"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 5
+source = "https://en.wikipedia.org/wiki/Common_fig"
+quote = "Its fragrant leaves are some 20 cm (8 in) long and 14 cm (5+1⁄2 in) wide, rough, and deeply lobed (three or five lobes)."
+
+[[trait]]
+name = "fig_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Common_fig"
+quote = "The mature fig is 3–5 cm (1–2 in) long, with a green skin that sometimes ripens toward purple or brown."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 0.9
+source = "https://www.treesandshrubsonline.org/articles/ficus/ficus-carica/"
+# Converted from feet; this is an old single-trunked tree, younger ones and those with several stems are thinner
+quote = "forming in the south of Europe and in the East a short, rugged trunk 2 to 3 ft in diameter, and a low, spreading head of branches"

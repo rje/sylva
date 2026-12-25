@@ -1,0 +1,116 @@
+# Sylva Species Recipe — Sugarcane (Saccharum officinarum) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/sugarcane.toml.
+id = "sugarcane"
+display_name = "Sugarcane (Saccharum officinarum)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 7310
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 3.9                      # top of the tallest stem (m)
+crown_radius = 1.3
+crown_base = 0.0
+trunk_radius = 0.0175                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.14
+rate = 0.6
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.27, 0.185, 0.055]
+crevice_color = [0.1485, 0.1018, 0.0303]
+upper_color = [0.27, 0.185, 0.055]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 1.25
+leaf_width = 0.05
+twig_length = 0.3
+summer_color = [0.07, 0.155, 0.034]
+spring_color = [0.075, 0.165, 0.036]
+autumn_color = [0.085, 0.15, 0.036]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.45
+
+# A clump of thick bare canes, ringed like bamboo, each with a fan of long arching leaves at its top and a skirt of dead ones below it.
+[forb]
+seasons = ["leafy", "leafy", "leafy", "leafy"]
+dry_color = [0.36, 0.25, 0.11]
+foot = 0.30
+
+[forb.leaf.strap]
+outline = [[0.0, 0.0, 0.70], [0.08, 0.08, 0.92], [0.35, 0.35, 1.0], [0.65, 0.65, 0.74], [0.88, 0.88, 0.30], [1.0, 1.0, 0.0]]
+bend = 104.0
+late = 1.35
+fold = 16.0
+twist = 26.0
+wave = [4.0, 0.10]
+rib_color = [0.46, 0.50, 0.30]
+rib = [0.9, 0.35]
+grid = [26, 2]
+[forb.leaf.spear]                    # the youngest, still upright in the middle
+size = [0.86, 0.62]
+outline = [[0.0, 0.0, 0.8], [0.3, 0.3, 1.0], [0.7, 0.7, 0.6], [1.0, 1.0, 0.0]]
+bend = 46.0
+late = 1.7
+fold = 50.0
+rib_color = [0.46, 0.50, 0.30]
+rib = [0.6, 0.3]
+grid = [16, 1]
+[forb.leaf.dead]                     # hanging down along the cane
+size = [0.72, 0.62]
+outline = [[0.0, 0.0, 0.9], [0.1, 0.1, 1.0], [0.5, 0.5, 0.75], [1.0, 1.0, 0.0]]
+color = [0.36, 0.25, 0.115]
+bend = 138.0
+late = 0.45
+fold = 40.0
+twist = 70.0
+wave = [3.0, 0.3]
+rib = [0.4, 0.2]
+grid = [16, 1]
+
+[[forb.stem]]
+count = 9.0
+height = [0.74, 0.95]
+radius = [1.0, 0.72]
+lean = [2.0, 15.0]
+bow = -5.0
+crooked = 0.010
+joint = 0.13
+always = true
+variants = 5
+leaves = [
+    { leaf = "none", count = 17.0, order = "ranks", span = [0.03, 0.60], rise = [60.0, 60.0], scale = [1.0, 1.0, 1.0] },
+    { leaf = "dead", count = 4.0, order = "ranks", span = [0.50, 0.66], rise = [18.0, 34.0], scale = [0.9, 1.0, 1.0], sheath = 0.9 },
+    { leaf = "strap", count = 9.0, order = "ranks", span = [0.67, 0.95], rise = [46.0, 72.0], scale = [0.92, 1.05, 0.82], sheath = 0.9 },
+    { leaf = "spear", count = 2.0, order = "ranks", span = [0.975, 0.995], rise = [80.0, 86.0], scale = [1.0, 1.0, 0.85] },
+]
+[[forb.stem]]                        # young shoots
+count = 4.0
+height = [0.22, 0.42]
+radius = [0.72, 0.5]
+lean = [4.0, 18.0]
+crooked = 0.01
+joint = 0.10
+always = true
+variants = 2
+leaves = [{ leaf = "strap", count = 8.0, order = "ranks", span = [0.10, 0.98], rise = [56.0, 82.0], scale = [0.5, 0.8, 0.72], sheath = 0.9 }]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [3.2, 5.0]
+trunk_radius = [0.0135, 0.0205]
+leaf_length = [1.0, 1.38]
+leaf_width = [0.038, 0.055]
+stem_count = [6, 13]

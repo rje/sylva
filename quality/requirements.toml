@@ -251,7 +251,7 @@ id = "I4"
 what = "Packs, incremental, with scattering hints"
 proof = "pack tests"
 gates = [13, 16]
-status = "not started"
+status = "done but for engines: sylva pack, seven built-in packs, pack.json; densities are estimates, and no importer reads pack.json"
 
 [[requirement]]
 id = "I5"

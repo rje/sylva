@@ -12,7 +12,7 @@ Every command here is run from Sylva's own folder. Lengths are in metres, angles
 | 6 | [Blender](#6-blender), [Unreal](#7-unreal), [Unity](#8-unity), [others](#9-other-engines) |
 | 10 | [Detail levels](#10-detail-levels) |
 | 11 | [Wind](#11-wind) |
-| 12 | [Seeds, ages, seasons](#12-seeds-ages-seasons) |
+| 12 | [Seeds, ages, seasons](#12-seeds-ages-seasons), [packs](#packs-many-plants-from-one-file) |
 | 13 | [Sylva Studio](#13-sylva-studio) |
 | 14 | [Letting an AI agent do it](#14-letting-an-ai-agent-do-it) |
 | 15 | [Known limits](#15-known-limits) |
@@ -363,6 +363,48 @@ older numbers. In a strong wind the oak's top may move too far: 2.2 m at 15 m/s.
 Each seed is another individual. The same recipe, seed and version give the same files. `--age` goes from 0.25 to 1.5, where 1 is grown up; young plants are mostly smaller
 versions of the old ones. Always give `--out`, or the next build overwrites the last. The USD file can switch its season; glTF holds the one it was built in.
 
+### Packs: many plants from one file
+
+    sylva pack temperate --gltf                      # a built-in pack, to out/packs/temperate
+    sylva pack my_wood.toml --gltf --out out/wood    # your own
+
+The built-in packs are `temperate`, `boreal`, `dry`, `tropical`, `wetland`, `garden` and `fantasy`: the 60 species that 1.0 is made of, by where they grow. To change one, copy its file
+from [packs](../packs) and give the copy's path. A pack file looks like this:
+
+```toml
+title = "My wood"
+season = "autumn"              # for all plants; without it each recipe's own
+
+[[plants]]
+species = "silver_birch"       # a built-in id
+ages = [0.4, 1.0]              # without it the recipe's own age
+variants = 3                   # three seeds, counted up from the recipe's own; with two ages, six plants
+layer = "canopy"               # canopy, shrub or ground
+density_per_ha = 40            # all variants together, on 10,000 square metres
+spacing_m = [3.0, 8.0]         # least and most distance between two of them
+habitat = "Clearings and heaths in full sun."
+
+[[plants]]
+species = "downy_oak.toml"     # or a recipe file, as seen from this file
+seeds = [12, 77]               # in place of variants
+season = "summer"
+density_per_100m2 = 0.2        # in place of density_per_ha
+```
+
+Only `title` and `species` have to be there, and a word that Sylva does not know is an error. Every plant gets a folder of its own, such as `silver_birch_seed7713_age040_autumn`, with the
+same files that `sylva build` writes. `pack.json` beside them lists all plants with size, files, layer, density, spacing and habitat, for the tool that scatters them;
+[section 15 of the contract](05-delivery-contract.md#15-packs) describes it. Sylva scatters nothing itself.
+**In the built-in packs all densities are estimates**, and so is each value marked so in the files.
+
+Run the command again after a change. Only plants whose recipe, seed, age, season or flags changed are built, and those with a missing or altered file. A new version of Sylva
+builds everything again. The folder of such a plant is replaced as a whole, so keep nothing of your own in it. Plants that you took out of the pack are named, and stay on disk until you delete them. If a plant cannot be built, the others still are;
+the command then ends with an error that names it. A stopped run goes on where it was.
+
+The first run takes long, because every plant gets its detail levels and most trees an impostor. Ten plants, none taller than 10 m, took 56 minutes and 660 MB with 256 pixel textures on a busy
+machine with four cores; the second run took a second. No built-in pack has been built from end to end yet.
+
+`--tex-res` (2048 if absent), `--gltf`, `--ktx2`, `--usdz`, `--reference` and `--target` mean the same as for `build`.
+
 ## 13. Sylva Studio
 
     cargo run --release -p sylva-studio -- --species english_oak
@@ -389,6 +431,6 @@ reads and writes only in that folder, starts no other program and uses no networ
 - Most built-in plants are first versions, made in one night. Expect flaws, also in one that you start from.
 - Far detail levels and impostors differ visibly from the full plant on some species: speckled, ragged or too bright.
 - Growing conditions such as wind-swept, browsed or pollarded do not exist, nor do game states such as stump, felled or burnt.
-- Packs of many plants only for Unreal; no shared texture atlases, no scattering data.
+- Packs share no texture atlases, and no engine importer reads `pack.json` yet: import its folders one by one.
 - A tree at `--tex-res 4096` takes over 100 MB on disk.
 - Tested in engines: Blender and Unreal, both with a few plants. Nothing else. See section 13 of the contract.

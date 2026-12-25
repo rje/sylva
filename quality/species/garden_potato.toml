@@ -1,0 +1,197 @@
+species = "Solanum tuberosum"
+genus = "Solanum"
+name = "Potato"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Fields and vegetable gardens on loose, deep, moist soil in cool summers; grown in rows, the soil heaped up round the stems."
+spacing_m = [0.3, 0.75]
+
+[look]
+habit = "A leafy bush about as wide as high: several soft, juicy, angled stems from one spot, upright at first, then spreading and leaning out, dense down to the soil."
+branching = "Stems green, often tinged purple, with narrow wavy wings along their edges; branched mostly low down. Leaves stand one by one, close together."
+bark = "No bark: fleshy green stems with sparse hairs."
+leaves = "Divided leaf up to 40 cm long: three to five pairs of broad oval, pointed, smooth-edged leaflets and a larger one at the end, with tiny round leaflets between the pairs. Dull mid to dark green, slightly wrinkled with sunken veins, softly hairy, arching."
+flowers_fruit = "June to August: loose bunches on long bare stalks above the leaves; flowers 2 to 4 cm wide, a flat to slightly folded five-cornered wheel, white, pink, or purple, with a cone of thick yellow stamens. Sometimes later green berries like small tomatoes. Tubers under the ground."
+seasons = "April to May: shoots break through the ridge. June to July: full green and in flower. August to September: leaves yellow, stems fall over and dry brown. Nothing above ground in winter."
+recognise = ["divided leaves with large smooth-edged leaflets and tiny ones between them", "white to purple five-cornered flowers with a yellow cone in the middle, on long stalks above the leaves", "low, dense, soft-stemmed bush in rows"]
+confused_with = "Tomato has jagged toothed leaflets, yellow flowers and a strong smell; other nightshades have undivided leaves."
+
+[build]
+closest = "tomato_plant"
+parts = ["leaf", "flower"]
+hard = "Tiny leaflets between the large ones; petals grown together into a five-cornered wheel."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/291265294"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/524033855/large.jpg"
+license = "CC BY 4.0"
+author = "georges3 (georges3)"
+sha256 = "b08f68c3aaa52838d0ee78fd85234fa0daba908b72969a0cf9db6e3091b337e2"
+width = 768
+height = 1024
+note = "Whole plant: dense, bushy, leafy to the ground, with flower heads above the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/380035037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/695225109/large.jpg"
+license = "CC0 1.0"
+author = "Pavel Kúr (kurpav00)"
+sha256 = "9a04b928d62a8df32ea7798730b40f2476aa6c3f31a85084aea49d759865c4bb"
+width = 1024
+height = 768
+note = "Rounded leafy mound of one plant."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/22073246"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/34184807/large.jpeg"
+license = "CC BY 4.0"
+author = "Alice Shanks (alice_shanks)"
+sha256 = "aab13bb015f05c13e869b86f16e556b1ae3145df01463832bf450d3aedbd605e"
+width = 1024
+height = 768
+note = "Patch of plants with overlapping leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/36734859"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/58116049/large.jpg"
+license = "CC0 1.0"
+author = "Peter de Lange (pjd1)"
+sha256 = "d3de9321b5549f0bb0344e31720a5ef1419ee69ebc38b97a8e82a9e8c4521d76"
+width = 814
+height = 1024
+note = "Flowers: white to pinkish five-cornered wheel with an upright yellow cone."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/291265294"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/524033758/large.jpg"
+license = "CC BY 4.0"
+author = "georges3 (georges3)"
+sha256 = "1a685ab682750a484ae36774cd4c75c003a3734c9c38c3021bee053614a47035"
+width = 768
+height = 1024
+note = "Loose flower head on a long stalk; pale flowers with yellow cones and hairy green buds."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/389294378"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/713067804/large.jpg"
+license = "CC BY 4.0"
+author = "Sergey Basalaev (sbasalaev)"
+sha256 = "dcb1eef62aaf779c437b047521c22597729507cf26bd08ff5a08d9dfb2cb1a9a"
+width = 1024
+height = 1024
+note = "One leaf held in a hand: pairs of broad oval leaflets, a larger end leaflet, tiny leaflets between."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/173376487"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/301085600/large.jpeg"
+license = "CC BY 4.0"
+author = "Maya Lodhiyal (maya318)"
+sha256 = "69b735d53e1c6f39afde1e3b867d822f930851e13b3426ecb2fdaa6a83e09e93"
+width = 768
+height = 1024
+note = "Leaves from above: broad, pointed, smooth-edged leaflets with sunken veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/193253167"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/339456646/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Ecroyd (chrise)"
+sha256 = "2d1b40c0402f5608265e3727eb5d59bd6b555c68aa61c558845c6dcbc89c9bce"
+width = 1024
+height = 485
+note = "Leaf with leaflets of very unequal size."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/294826471"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/530709499/large.jpg"
+license = "CC BY 4.0"
+author = "Chris Range (chris_range)"
+sha256 = "83f69d7cf9c3cf0c6dd0f6d605384861245dd5af25a84b497a70e670ee7cb380"
+width = 768
+height = 1024
+note = "Green round berries hanging in a bunch after flowering."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/22452271"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/34777612/large.jpeg"
+license = "CC0 1.0"
+author = "Paula Greer (pagreer)"
+sha256 = "e8698290cebc76cca21c5db1876eff05101380c170460fc69207a1bcd5696dc9"
+width = 1024
+height = 682
+note = "Dug-up tubers."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://nparks.gov.sg/florafaunaweb/flora/6/4/6493"
+quote = "0.3 m to 1 m"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.305
+max = 0.457
+source = "https://plants.ces.ncsu.edu/plants/solanum-tuberosum/"
+quote = "Width: 1 ft. 0 in. - 1 ft. 6 in. [Converted from feet.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.4
+source = "https://floraseries.landcareresearch.co.nz/documents/2f23a401-07ee-4953-b734-269a9f7c43cb"
+quote = "Lvs to c. 40 cm long, imparipinnate [Upper limit; the lower end is from the North Carolina State page: \"The leaf grows up to 10 in long\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://floraseries.landcareresearch.co.nz/documents/2f23a401-07ee-4953-b734-269a9f7c43cb"
+quote = "Petiole to 10 cm long [Only the upper limit is published; the lower end is our own.]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://floraseries.landcareresearch.co.nz/documents/2f23a401-07ee-4953-b734-269a9f7c43cb"
+quote = "Lamina of main leaflets usually to 12-(15) × 7-(8) cm, broad-ovate [Only the upper limit is published; the lower end is our own.]"
+
+[[trait]]
+name = "main_leaflets"
+unit = "count"
+min = 5
+max = 9
+source = "https://floraseries.landcareresearch.co.nz/documents/2f23a401-07ee-4953-b734-269a9f7c43cb"
+quote = "main leaflets 5-9"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://floraseries.landcareresearch.co.nz/documents/2f23a401-07ee-4953-b734-269a9f7c43cb"
+quote = "Corolla 2-4 cm diam., white to mauve or purple"
+
+[[trait]]
+name = "anther_length"
+unit = "m"
+min = 0.006
+max = 0.009
+source = "https://floraseries.landcareresearch.co.nz/documents/2f23a401-07ee-4953-b734-269a9f7c43cb"
+quote = "Anthers 6-9 mm long"

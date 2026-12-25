@@ -1,0 +1,167 @@
+species = "Cyperus papyrus"
+genus = "Cyperus"
+name = "Papyrus"
+biome = "wetland"
+layer = "shrub"
+tree = false
+habitat = "Shallow water of tropical African swamps, lake shores and slow rivers, sometimes as floating mats; planted at ponds in warm countries."
+spacing_m = [0.5, 1.5]
+
+[look]
+habit = "A dense stand of smooth, leafless, dark green stems, upright in the middle and leaning outward at the rim, each ending in a big round mop of hundreds of thread-thin green rays. Young mops are tight upright brushes, grown ones spheres, old ones hang brown. From afar: a row of green pompoms on poles over water."
+branching = "Stems never branch: straight, tapering, bluntly three-sided, rising from a thick creeping rootstock at or just under the water, wrapped at the foot in brown papery scales."
+bark = "none"
+leaves = "No leaves to see; only brown sheaths at the foot of each stem. The green rays of the mop do the work of leaves: smooth, bright green, thread-thin, arching outward and drooping at the tips. A ring of short, broad, pale brown bracts sits at the point where they start."
+flowers_fruit = "Near its end each ray splits into a few finer green threads with small brown spikes of flowers between them, so ripe mops look dusted with brown."
+seasons = "Evergreen where it is warm; flowers in summer, all year in the tropics; frost kills the stems to the water, in gardens they are cut in autumn."
+recognise = ["round mop of hundreds of thread-like green rays on top of each stem", "bare, smooth, three-sided dark green stems with no leaves", "rays forking at the tips with small brown spikes", "stands in water in dense clumps"]
+confused_with = "Umbrella sedge (Cyperus alternifolius) is lower and carries a flat wheel of broad leaf-like blades. Giant papyrus-like garden forms ('Nanus') are knee-high."
+
+[build]
+closest = "common_reed"
+parts = ["stem", "leaf", "flower"]
+hard = "Hundreds of hair-thin rays on every stem without a huge mesh, each forking at its tip; they must bend in soft arcs, not stand like needles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/148219984"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/255201820/large.jpeg"
+license = "CC BY 4.0"
+author = "Skyler Principe (bluebellprince)"
+sha256 = "27e0eff849ded76138a962e2fd826f023dbeaa007fdbf787f7cca9d5869cf960"
+width = 771
+height = 1024
+note = "Stand against the sky: bare dark stems, two round open mops, dry brown ones behind."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/148219984"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/255201806/large.jpeg"
+license = "CC BY 4.0"
+author = "Skyler Principe (bluebellprince)"
+sha256 = "3f808d235a9e2a969e4aacc7f7273e9cef30a2af59a4b552807afa465b631671"
+width = 771
+height = 1024
+note = "One young stem with a small upright brush of rays, among old stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/175917905"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/305780499/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "09b094e8a27589fbe987be2e361bfa8a889aca0458da5a6ffd20ed58167f1519"
+width = 1024
+height = 768
+note = "Edge of a big stand: overlapping mops of drooping rays, green to straw-coloured."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/9848468"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/13488403/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "77dd9bf38614bf2979502b9fa459ea3de08ddec5de9b91e109926e4fa5c1498f"
+width = 1024
+height = 577
+note = "Mop close, from the side: hundreds of thread-thin green rays rise from one point, arch over and hang at the tips."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/174644051"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/303425602/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Eales (tjeales)"
+sha256 = "8e976794361a67574d4a02f132c8e35e04be9bed88eeb75b040adeaf28a42b68"
+width = 1024
+height = 829
+note = "Bent thin stems, each ending in a tuft of rays with a small brown cup of bracts at the base."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/184098226"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/321302019/large.jpeg"
+license = "CC BY 4.0"
+author = "Natasha Taylor (natashataylor)"
+sha256 = "1eff7b48dec99b7f44eeeb79504d8c492b414f98cbd0e6508c1f2af9c9f01826"
+width = 1024
+height = 683
+note = "Older mops in side view: rays hang down all round like hair, with small brown spikes near their tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/382792231"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/700552884/large.jpg"
+license = "CC0 1.0"
+author = "Whaldener Endo (w_endo)"
+sha256 = "d2c33fd1f345d198df238a77f03577310a0b1a48f7c1f08ffb41519a4a3e47b1"
+width = 650
+height = 1024
+note = "Many small round heads from above, green and dry grey ones, rays standing out all round."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/173955061"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/302149059/large.jpeg"
+license = "CC BY 4.0"
+author = "Kobus Meyer (koos_the_reader)"
+sha256 = "9afa34ab061490e1a8dad5226750cf1f2af9109b9d1223cba2786a63fd58e821"
+width = 768
+height = 1024
+note = "Foot of a stand at the water: upright smooth green stems between dead leaning ones."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 5
+source = "https://uses.plantnet-project.org/en/Cyperus_papyrus_(PROTA)"
+quote = "stems up to 5(–9) m tall, trigonous, green. [min is \"Height: 5 ft. 0 in. - 8 ft. 0 in.\" converted, https://plants.ces.ncsu.edu/plants/cyperus-papyrus/]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.015
+max = 0.045
+source = "https://feedipedia.org/node/603"
+quote = "Papyrus culms are erect and roundly trigonous, smooth, 15-45 (-60) mm in diameter."
+
+[[trait]]
+name = "ray_length"
+unit = "m"
+min = 0.05
+max = 0.4
+source = "https://uses.plantnet-project.org/en/Cyperus_papyrus_(PROTA)"
+quote = "inflorescence branches 50–360 per stem, unequal, 5–40 cm × 1–1.5 mm, green, each with a simple umbel of 2–5 spikes"
+
+[[trait]]
+name = "rays_per_stem"
+unit = "count"
+min = 50
+max = 360
+source = "https://uses.plantnet-project.org/en/Cyperus_papyrus_(PROTA)"
+quote = "inflorescence branches 50–360 per stem, unequal, 5–40 cm × 1–1.5 mm, green"
+
+[[trait]]
+name = "ray_width"
+unit = "m"
+min = 0.001
+max = 0.0015
+source = "https://uses.plantnet-project.org/en/Cyperus_papyrus_(PROTA)"
+quote = "inflorescence branches 50–360 per stem, unequal, 5–40 cm × 1–1.5 mm, green"
+
+[[trait]]
+name = "umbel_width"
+unit = "m"
+min = 0.3
+max = 0.8
+source = "https://uses.plantnet-project.org/en/Cyperus_papyrus_(PROTA)"
+quote = "Inflorescence terminal, umbelliform, 30–60 cm × 30–80 cm"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.05
+max = 0.18
+source = "https://uses.plantnet-project.org/en/Cyperus_papyrus_(PROTA)"
+quote = "involucral bracts up to 12, lanceolate, major ones 5–18 cm × 1–3 cm, pale brown, never green"

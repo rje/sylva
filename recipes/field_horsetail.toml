@@ -1,0 +1,122 @@
+# Sylva Species Recipe — Field Horsetail (Equisetum arvense) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/field_horsetail.toml.
+id = "field_horsetail"
+display_name = "Field Horsetail (Equisetum arvense)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7313
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.42                      # top of the tallest stem (m)
+crown_radius = 0.2
+crown_base = 0.0
+trunk_radius = 0.0019                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.04
+rate = 1.4
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.105, 0.195, 0.055]
+crevice_color = [0.0578, 0.1073, 0.0303]
+upper_color = [0.105, 0.195, 0.055]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.01
+twig_length = 0.3
+summer_color = [0.085, 0.195, 0.045]
+spring_color = [0.105, 0.23, 0.05]
+autumn_color = [0.24, 0.21, 0.075]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.6
+
+# A loose colony of upright green brushes: at every joint of the stem a ring of wiry branches, shorter toward the bare tip. No leaves.
+[forb]
+seasons = ["bloom", "bloom", "ripe", "dead"]
+dry_color = [0.27, 0.19, 0.095]
+ripe_dry = 0.75
+foot = 0.13
+
+[[forb.stem]]
+count = 11.0
+height = [0.78, 1.0]
+radius = [1.0, 0.26]
+lean = [0.0, 12.0]
+bow = 7.0
+crooked = 0.012
+variants = 5
+[[forb.stem.head]]
+kind = "raceme"
+count = 15.0
+length = 0.285
+below = 0.030
+stalk = [0.0010, 0.0010]
+stalk_radius = 0.0004
+stalk_color = [0.085, 0.195, 0.045]
+angle = [0.0, 0.0]
+open = "whorl"
+bud = "whorl"
+fruit = "whorl"
+stray = 0.0
+scale = [1.0, 0.16]
+[[forb.stem]]                        # new shoots, branches still short
+count = 4.0
+height = [0.28, 0.52]
+radius = [1.0, 0.3]
+lean = [0.0, 14.0]
+bow = 5.0
+crooked = 0.012
+variants = 2
+[[forb.stem.head]]
+kind = "raceme"
+count = 9.0
+length = 0.13
+below = 0.022
+stalk = [0.0010, 0.0010]
+stalk_radius = 0.0004
+stalk_color = [0.085, 0.195, 0.045]
+angle = [0.0, 0.0]
+open = "whorl"
+bud = "whorl"
+fruit = "whorl"
+stray = 0.0
+scale = [0.42, 0.10]
+
+[[forb.bloom.whorl.florets]]
+count = 13.0
+core = [0.0012, 0.0004]
+height = 0.0
+from = 90.0
+to = 90.0
+fan = 0.84
+droop = -0.42
+length = [0.110, 0.104]
+width = 0.0011
+shape = [0.9, 0.9, 0.45]
+color = [0.085, 0.200, 0.045]
+tip_color = [0.125, 0.250, 0.060]
+sides = 4
+[[forb.bloom.whorl.solid]]           # toothed sheath
+profile = [[0.0017, -0.0034], [0.0023, -0.0018], [0.0027, 0.0006], [0.0024, 0.0028], [0.0014, 0.0032]]
+sides = 10
+ribs = [10.0, 0.10]
+color = [0.13, 0.22, 0.075]
+top_color = [0.075, 0.055, 0.030]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.28, 0.58]
+stem_count = [7, 16]

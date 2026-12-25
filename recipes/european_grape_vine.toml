@@ -1,0 +1,120 @@
+# Grape Vine (Vitis vinifera) as an old bush vine: short gnarled trunk without wires, arching leafy shoots, hanging bunches of grapes.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "european_grape_vine"
+display_name = "Grape Vine (Vitis vinifera)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 90244
+season = "summer"
+
+[growth]
+height = 1.25
+crown_radius = 0.8
+crown_base = 0.27
+trunk_radius = 0.05
+root_flare = 0.25
+flare_lobes = 5
+apical_dominance = 0.3
+phototropism = 0.35
+gravitropism = 0.12
+gnarl = 0.9
+branch_angle_deg = 52.0
+branch_angle_var_deg = 18.0
+max_branches = 130
+max_order = 4
+trunk_lean = [0.12, 0.0, 0.05]
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 0.8
+gust = 0.35
+
+[bark]
+style = "cypress_fibrous"         # peels in long shreds
+base_color = [0.19, 0.14, 0.1]
+crevice_color = [0.07, 0.05, 0.035]
+upper_color = [0.2, 0.145, 0.1]
+upper_transition_t = 0.5
+roughness = 0.9
+displacement_amp = 0.005
+displacement_freq = 12.0
+base_moss = 0.0
+
+[collar]
+second_order = true
+flare_decay = 10.0
+seamless = 0.3
+
+[foliage]
+leaf_shape = "maple_palmate"
+deciduous = true
+prototype_count = 14
+leaves_per_prototype = 17
+leaf_length = 0.098
+leaf_width = 0.138
+twig_length = 0.5
+canopy_density = 1.0
+summer_color = [0.06, 0.135, 0.03]
+spring_color = [0.13, 0.24, 0.05]
+autumn_color = [0.42, 0.26, 0.04]
+sss_color = [0.3, 0.48, 0.11]
+roughness = 0.42
+twig_color = [0.19, 0.13, 0.06]
+
+[broadleaf.crown]
+fork = 0.8
+limbs = [4, 6]
+limb_gap = [0, 0]
+limb_rise = [0.7, 0.9]
+limb_reach = [0.7, 1.0]
+limb_taper = 0.3
+arch = 0.4
+belt = 0.42
+dome = 0.4
+billows = 14
+billow_size = [0.24, 0.42]
+gaps = 0.16
+inner = 0.2
+skirt = [0.9, 0.2]
+tip_radius = 0.0034
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.4, 0.7]
+radius = [0.0036, 0.0018]
+wander = 0.12
+leaf_angle = 62.0
+leaf_hang = 0.32
+flat = 0.35
+
+[broadleaf.leaf]
+outline = { rows = [[0.0, 0.0, 0.02], [0.007, -0.532, 0.237], [0.02, -0.518, 0.326], [0.038, -0.513, 0.432], [0.061, -0.506, 0.553], [0.087, -0.485, 0.684], [0.116, -0.441, 0.811], [0.149, -0.371, 0.916], [0.185, -0.278, 0.98], [0.223, -0.165, 0.967], [0.264, -0.059, 0.903], [0.307, 0.033, 0.857], [0.353, 0.126, 0.873], [0.401, 0.24, 0.942], [0.452, 0.374, 1.0], [0.505, 0.5, 0.985], [0.56, 0.579, 0.872], [0.617, 0.598, 0.697], [0.676, 0.587, 0.529], [0.737, 0.603, 0.41], [0.8, 0.684, 0.335], [0.865, 0.819, 0.26], [0.931, 0.947, 0.148], [1.0, 1.0, 0.0]] }
+teeth = { count = 17, depth = 0.14, lean = 0.2 }
+petiole = 0.052
+petiole_color = [0.2, 0.15, 0.07]
+fold = [0.02, 0.16]
+sag = [0.04, 0.24]
+under = [0.13, 0.19, 0.09]
+
+[[broadleaf.fruit]]               # hanging bunches
+kind = "drupe"
+hold = "panicle"
+length = 0.0135
+width = 0.0128
+count = [44, 70]
+stalk = 0.13
+every = 0.8
+chance = 0.34
+everywhere = 0.1
+summer = [0.03, 0.02, 0.055]
+autumn = [0.03, 0.02, 0.055]
+
+[individuals]
+height = [1.05, 1.45]
+crown_radius = [0.65, 0.95]
+trunk_radius = [0.045, 0.07]
+leaf_length = [0.09, 0.11]
+leaf_width = [0.125, 0.148]
+petiole_length = [0.046, 0.066]

@@ -1,0 +1,70 @@
+# Tropical forest and shore: the species of 1.0 in this row of docs/species-plan.md. `sylva pack tropical` builds it.
+# To change it, copy this file and give its path instead. docs/guide.md, section 12, explains the fields.
+# Layer, spacing and habitat come from quality/species. What is marked as an estimate or as chosen here has no source: it is a first value to try.
+# Moth orchids, and often tank bromeliads, sit on trunks and branches: their numbers are per ground area all the same.
+title = "Tropical forest and shore"
+season = "summer"
+
+[[plants]]
+species = "banyan_fig"
+variants = 2
+layer = "canopy"
+density_per_ha = 1  # estimate
+spacing_m = [30.0, 60.0]
+habitat = "Tropical and subtropical monsoon and rain forest of the Indian subcontinent; very widely planted by temples, villages and roads as a shade tree."
+
+[[plants]]
+species = "coconut_palm"
+variants = 3
+layer = "canopy"
+density_per_ha = 20  # estimate
+spacing_m = [7.0, 10.0]
+habitat = "Sandy tropical shores and lowlands in full sun, wild-looking on beaches and widely planted in groves and gardens."
+
+[[plants]]
+species = "giant_bamboo"
+variants = 2
+layer = "canopy"
+density_per_ha = 100  # estimate
+spacing_m = [0.3, 1.5]
+habitat = "Warm-temperate groves on deep moist soil in China and Japan, spreading by running rhizomes into pure stands."
+
+[[plants]]
+species = "banana_plant"
+variants = 2
+layer = "shrub"
+density_per_ha = 80  # estimate
+spacing_m = [2.0, 3.0]
+habitat = "Cultivated in warm, humid, sunny places on deep well-drained soil, in gardens and plantations; the wild species grows in Southeast Asian forest edges and clearings."
+
+[[plants]]
+species = "tree_fern"
+variants = 2
+layer = "shrub"
+density_per_ha = 60  # estimate
+spacing_m = [2.0, 5.0]
+habitat = "Shaded wet gullies and creek banks in the forests of south-eastern Australia and Tasmania, under taller trees."
+
+[[plants]]
+species = "monstera"
+variants = 3
+layer = "shrub"
+density_per_ha = 150  # estimate
+spacing_m = [1.0, 3.0]
+habitat = "Humid tropical forest of southern Mexico to Panama; starts on the forest floor and climbs tree trunks in shade. Widely grown in gardens in warm climates and as a house plant."
+
+[[plants]]
+species = "moth_orchid"
+variants = 3
+layer = "ground"
+density_per_100m2 = 1  # estimate
+spacing_m = [0.3, 1.0]
+habitat = "Epiphyte on trunks and branches in shaded, humid lowland forest from Java and Borneo to New Guinea and Queensland, often overhanging water; grown as a pot plant."
+
+[[plants]]
+species = "tank_bromeliad"
+variants = 3
+layer = "ground"
+density_per_100m2 = 2  # estimate
+spacing_m = [0.3, 0.8]
+habitat = "Atlantic forest of south-eastern Brazil, growing on tree trunks, branches and rocks as well as on the ground; water and litter collect in the leaf funnel. Widely grown in pots and tropical gardens."

@@ -27,7 +27,12 @@ pub fn grow(recipe: &SpeciesRecipe, shot: &Shot) -> Result<GeneratedAsset> {
     r.age = shot.age.unwrap_or(r.age);
     let season = shot.season.unwrap_or(r.season);
     let opts = MeshOptions::hero_with_tex(shot.tex_res).without_lods();
-    std::panic::catch_unwind(|| sylva_verify::generate_as(&r, shot.seed.unwrap_or(r.default_seed), season, opts)).map_err(|p| {
+    caught(|| sylva_verify::generate_as(&r, shot.seed.unwrap_or(r.default_seed), season, opts))
+}
+
+/// What `make` returns, or an error if it panics.
+pub fn caught<T>(make: impl FnOnce() -> T) -> Result<T> {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(make)).map_err(|p| {
         let why = p.downcast_ref::<String>().cloned().or_else(|| p.downcast_ref::<&str>().map(|s| s.to_string()));
         anyhow::anyhow!("these values cannot be grown: {}", why.unwrap_or_default())
     })

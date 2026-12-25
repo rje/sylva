@@ -1,0 +1,167 @@
+species = "Frangula alnus"
+genus = "Frangula"
+name = "Alder buckthorn"
+biome = "wetland"
+layer = "shrub"
+tree = false
+habitat = "Damp open woods, alder and birch carr, fens, bog edges and wet heath on acid soil; often under or beside alders."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "A slender, open, upright shrub, mostly with several thin stems from the ground, seldom a small single-stemmed tree. Crown loose and see-through, taller than wide, with long thin shoots that reach up and out; never dense or thorny."
+branching = "Alternate, unlike common buckthorn: thin branches leave at 45 to 60 degrees and rise. Young shoots brown to purplish, covered with pale dashes. Buds without scales, brown and hairy."
+bark = "Smooth, dark grey-brown to blackish or purplish brown, dotted with many short pale level dashes (lenticels); no fissures. Bright lemon yellow under the skin."
+leaves = "Alternate, oval, widest at or above the middle, 3 to 7 cm long, with a short abrupt point and a smooth toothless edge, slightly waved. Six to ten pairs of straight parallel side veins, sunk above, that bend forward near the edge. Glossy dark green above, paler below, stalk about 1 cm."
+flowers_fruit = "May to July: tiny greenish-white star flowers, 3 to 5 mm, two to ten together where leaves join the shoot. Berries 6 to 10 mm, round, green, then red, then shiny black; all three colours are often on one shoot from July to September."
+seasons = "April: leaves open. May to July: small flowers. July to September: green, red and black berries together. October: clear lemon yellow leaves. Bare in winter with dark dotted stems."
+recognise = ["plain oval glossy leaves without teeth, with straight parallel side veins", "red and black berries on the same shoot, single or few together at the leaf joints", "dark bark with pale dashes", "thin, open, several-stemmed shrub without thorns"]
+confused_with = "Common buckthorn (Rhamnus cathartica) has toothed leaves, nearly opposite shoots and thorns; alder has round toothed leaves and cones; dogwood has opposite leaves."
+
+[build]
+closest = "european_spindle"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Several slender stems from the ground on a plant that is otherwise built like a tree; veins that curve at the edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/334672437"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/607811946/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "863ae6330912f6544426b2ca3e46260f4a3c497d82057c6bf3d06ef4436534ff"
+width = 1024
+height = 768
+note = "Whole shrub on a rock face: thin stems from one foot, loose, open sprays of small leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/313984175"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/567065519/large.jpg"
+license = "CC BY 4.0"
+author = "Bob Schwartz (rrschwartz2)"
+sha256 = "fadc8a94acf99e12b98bb5d08af1921d9343482c59e4f2bac989e757c63eade6"
+width = 768
+height = 1024
+note = "Young shrub at a field edge in autumn light: upright, open, leaves held out in sprays."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/82206245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/134904248/large.jpg"
+license = "CC0 1.0"
+author = "natalie (nat_t)"
+sha256 = "03db356b55d59095435a1afe27d7e91dd7dbbe072dce0356db8bffecba7c0c98"
+width = 1024
+height = 768
+note = "Leafy sprays: alternate oval leaves in flat rows along thin brown shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/82206245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/134904272/large.jpg"
+license = "CC0 1.0"
+author = "natalie (nat_t)"
+sha256 = "b3be2a04dba26911226fb69fbd0fab4c0b787914f1ffed97a916f3a64cce1a13"
+width = 886
+height = 1024
+note = "Close view: glossy toothless leaf with straight parallel sunken veins; one red and one green berry; shoot with pale dashes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/212562079"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/375462747/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "784a4cda22b5bf2e5a9f155a7fdfd1c9f237e47c9f4a6c52c7075d3741a71cb0"
+width = 686
+height = 1024
+note = "Ripe berry: round, shiny black, on a short stalk at the leaf joint."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/8556507"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11435099/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "7d64563a69ee82be3ab144e419620c6c4f0bfd3ecf017ae6e2d1e3469475c49a"
+width = 576
+height = 1024
+note = "Stem: smooth, very dark purplish brown with many pale level dashes."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/8556507"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11435093/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "475efbb29e4dcb186704f05bb76618b49ecb6e002e35db30658d72899c843984"
+width = 576
+height = 1024
+note = "Late autumn: leaves turned lemon yellow, black berries still on the dark shoot."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/212562079"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/375635424/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "103b54f46e1ffe4ce260328f313c3b90484bdabf98733ea2776dae10cf0a3637"
+width = 1024
+height = 686
+note = "Flower: tiny greenish-white star of five points on a green shoot with pale dashes."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 6.0
+source = "https://en.wikipedia.org/wiki/Frangula_alnus"
+quote = "growing to 3–6 m (10–20 ft), occasionally to 7 m (23 ft) tall"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 3.7
+source = "https://plants.ces.ncsu.edu/plants/frangula-alnus/"
+quote = "Width: 8 ft. 0 in. - 12 ft. 0 in. [Converted from feet.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Frangula_alnus"
+quote = "They are ovate, 3–7 cm (1+1⁄4–2+3⁄4 in) long by 2.5–4 cm (1–1+5⁄8 in) wide (rarely to 11 cm or 4+1⁄4 in by 6 cm or 2+1⁄4 in)."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Frangula_alnus"
+quote = "They are ovate, 3–7 cm (1+1⁄4–2+3⁄4 in) long by 2.5–4 cm (1–1+5⁄8 in) wide (rarely to 11 cm or 4+1⁄4 in by 6 cm or 2+1⁄4 in)."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.008
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Frangula_alnus"
+quote = "The leaves are arranged alternately on 8–15-millimetre (5⁄16–19⁄32-inch) petioles."
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://en.wikipedia.org/wiki/Frangula_alnus"
+quote = "The fruit is a small black berry 6–10 mm (1⁄4–13⁄32 inch) in diameter"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 6
+max = 10
+source = "https://en.wikipedia.org/wiki/Frangula_alnus"
+quote = "They have 6–10 pairs of prominently grooved and slightly downy veins and an entire margin."

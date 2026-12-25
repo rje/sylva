@@ -20,6 +20,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 - **Full plants without cut-outs.** Leaves are geometry, stored once and placed many times. Made for Nanite, close pictures and offline rendering.
 - **Detail levels for other engines.** LOD0 to LOD3, partly with cut-out cards, and an impostor for tall plants.
 - **Exports.** USD, glTF, PNG and block-compressed KTX2 textures, and a manifest with everything a program needs. [The delivery contract](docs/05-delivery-contract.md) describes them.
+- **Packs.** `sylva pack temperate` builds the plants of a biome in several ages and seeds, with hints for scattering them. Later runs build only what changed.
 - **Tools.** The `sylva` command, a window (`sylva-studio`) and a server for AI agents (`sylva mcp`).
 
 ## What has been checked

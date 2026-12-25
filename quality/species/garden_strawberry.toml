@@ -1,0 +1,148 @@
+species = "Fragaria × ananassa"
+genus = "Fragaria"
+name = "Garden strawberry"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Kitchen gardens, raised beds and fields in full sun on rich, moist, well-drained soil."
+spacing_m = [0.3, 0.75]
+
+[look]
+habit = "A low, dense, dome-shaped rosette of three-part leaves on upright and outward-arching stalks, wider than high, with white flowers and red fruit hanging out from under the leaves to the ground. Sends long thin runners over the soil that root into daughter plants."
+branching = "A short woody crown at the ground from which all leaf and flower stalks rise; stalks thin, green to reddish, covered in soft hairs. Flower stalks fork several times and bend down with the weight of the fruit."
+bark = "none"
+leaves = "Three broad oval to nearly round leaflets on one long stalk, firm, dark green and slightly glossy, with straight parallel side veins sunk into the surface so that the leaf looks pleated; coarse blunt teeth all round except at the wedge-shaped foot. Paler and hairy below. Outer leaves lie low, young ones in the middle are bright green and folded."
+flowers_fruit = "Flat white flowers with five (often more) round petals round a yellow dome with yellow stamens, in loose clusters. Fruit heart- to cone-shaped, first green-white, then glossy scarlet, dotted with small yellow seeds in pits, with a star of green sepals like a collar at the stalk end."
+seasons = "New leaves March to April; flowers April to June; fruit May to July, some varieties until October; runners in summer; old leaves turn red in autumn, part of them stay over winter."
+recognise = ["glossy red heart-shaped fruit dotted with yellow seeds under a green star", "leaves of three broad, pleated, coarsely toothed leaflets", "white five-petalled flowers with a yellow middle", "low rosette with runners"]
+confused_with = "Wild strawberry (Fragaria vesca) is smaller in every part with fingertip-sized fruit held above the leaves. Mock strawberry (Potentilla indica) has yellow flowers and upright, dry red fruit."
+
+[build]
+closest = "white_clover"
+parts = ["leaf", "leaflet", "flower", "fruit", "stem"]
+hard = "Pleated leaflets with coarse teeth; fruit with seeds in pits and a leafy collar, hanging on bent stalks among the leaves; runners on the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/106169210"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/178299364/large.jpg"
+license = "CC BY 4.0"
+author = "四角銅鑼 (xigotonglo)"
+sha256 = "d09e155accaca249a4c3824d19ea1b73c34913849df41897028b16e55100aeb3"
+width = 1024
+height = 768
+note = "One plant in a pot: dark three-part leaves on stalks all round, a few red conical fruits lying at the edge below them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/71965520"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117253078/large.jpg"
+license = "CC BY 4.0"
+author = "Tiziano Luka Pesci Rubilar (tizlukpesrub)"
+sha256 = "4e160d2101fc9dcfd0b306edcd61b105e28b60bb5faee4a2f00f8937f93ee7d1"
+width = 768
+height = 1024
+note = "Young plant in a bed: loose rosette of dark leaves, white flowers low among them, reddening fruit on the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/101588582"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/169676403/large.jpg"
+license = "CC BY 4.0"
+author = "Doug Miller (dougalm)"
+sha256 = "4b484a83bd895e9f5925108c3c955949ea785d7fa3a179d2a804c96274c7b659"
+width = 1024
+height = 576
+note = "Row on straw: broad dark leaflets, ripe fruit on the straw under the leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/279219406"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/501387507/large.jpeg"
+license = "CC0 1.0"
+author = "Batuhan Öztürk (b6154enid)"
+sha256 = "40b58a2835ce214714621225b8195be84e64e1e102483f41c6d5d31105ece2dc"
+width = 578
+height = 1024
+note = "Pot plant: short broad leaflets with coarse blunt teeth, folded along sunken side veins; pale and red fruit hang beside them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/81089869"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132960986/large.jpg"
+license = "CC BY 4.0"
+author = "Николай Соболев (nikolay_sobolev)"
+sha256 = "2bc63d3d0c62836c5058daa17b99f7bba34388272563000802490fccc4c6264d"
+width = 1024
+height = 791
+note = "Leaves close: three broad leaflets, straight parallel side veins, pale blue-green bloom."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/60645705"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/96986551/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Nicola van Berkel (nicky)"
+sha256 = "fad013cd22c8d48c8edde6ee7569eb9a09ef0b736fb52d50e61351264770fd87"
+width = 1006
+height = 1024
+note = "Fruit close: red cone, white at the shoulders, seeds sunk in small pits, a collar of narrow green sepals bent back."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/60645705"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/96986576/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Nicola van Berkel (nicky)"
+sha256 = "e04d3c16ca5e7a4b58299504732c7997122de82033ed2c838ebaa51bf7e956c6"
+width = 1024
+height = 979
+note = "Flower close: five round white petals that overlap, yellow dome in the middle with a ring of stamens, pointed sepals behind."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/"
+quote = "They grow 6 to 12 inches high and 1 to 2 feet wide [converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/"
+quote = "They grow 6 to 12 inches high and 1 to 2 feet wide [converted]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/"
+quote = "Leaf Length: 1-3 inches [converted; read as the size of one leaflet, since the page calls the leaf trifoliate and whole leaves in the photos are far larger]"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/"
+quote = "Leaf Width: 1-3 inches [converted; read as the width of one leaflet]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/"
+quote = "Fruit Length: 1-3 inches [converted]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.03
+source = "https://floraseries.landcareresearch.co.nz/taxa/d9916f88-6053-4e25-956a-78987d5e7b36"
+quote = "Fls c . 25-30 mm diam.; fr. up to 25-(50) mm diam., with sepals usually appressed; leaflets glabrous above or with scattered hairs"
