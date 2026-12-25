@@ -1,0 +1,141 @@
+# Pacific Madrone (Arbutus menziesii). Leaning evergreen with smooth, peeling, orange-red limbs over a dark cracked foot, large glossy oval leaves bunched at the twig ends, and orange-red berries.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/pacific_madrone.toml.
+
+id = "pacific_madrone"
+display_name = "Pacific Madrone (Arbutus menziesii)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 48533
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 12.5                     # full height (m)
+crown_radius = 4.6                # horizontal crown radius (m)
+crown_base = 0.24                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.27               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 5
+apical_dominance = 0.4
+phototropism = 0.5                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.6                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 800                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.2, 0, 0.1]    # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "scots_pine_plated"                 # drawn bark
+base_color = [0.17, 0.105, 0.08]    # lower trunk, linear RGB [0..1]
+crevice_color = [0.07, 0.042, 0.035] # cracks, linear RGB [0..1]
+upper_color = [0.46, 0.15, 0.055]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.12          # height share of the lower->upper change
+roughness = 0.55
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"  # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 24         # leaves per metre of shoot
+leaf_length = 0.112               # leaf or needle length (m)
+leaf_width = 0.057                # leaf or needle width (m)
+twig_length = 0.48                # length of a twig (m)
+canopy_density = 1.1             # twigs per fork of the outer branches
+summer_color = [0.05, 0.115, 0.032] # linear RGB [0..1]
+spring_color = [0.075, 0.15, 0.036]
+autumn_color = [0.05, 0.11, 0.032]
+sss_color = [0.24, 0.4, 0.09]    # light through the leaf, linear RGB [0..1]
+roughness = 0.26
+twig_color = [0.36, 0.13, 0.05]
+
+[broadleaf.crown]
+fork = 0.82                        # lowest limb at this share of crown_base
+leader = 0                      # height share up to which one stem runs
+limbs = [4, 6]                  # main limbs
+limb_rise = [0.85, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.72, 1]
+limb_taper = 0.2
+limb_lift = 0.09
+limb_hold = 0.3
+arch = 0.14
+belt = 0.5                       # height of the widest part of the crown
+dome = 0.36                       # below 0.5 a full dome, above it a cone
+billows = 24
+billow_size = [0.2, 0.34]
+gaps = 0.2                       # share of missing billows
+inner = 0.05
+skirt = [1.4, 0.6]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+limb_gap = [0, 1]
+level = 0.2
+billow_flat = 0.6
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.65]
+radius = [0.0046, 0.003]
+wander = 0.2
+hanging = 0                    # share of hanging whips
+leaf_angle = 56
+leaf_hang = 0.12
+flat = 0.05                        # 1 = leaves and shoots in one plane
+bunched = 0.6
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.06], [0.06, 0.045, 0.42], [0.2, 0.19, 0.84], [0.42, 0.42, 1.0], [0.64, 0.64, 0.93], [0.83, 0.84, 0.65], [0.94, 0.95, 0.32], [1.0, 1.0, 0]] }
+petiole = 0.03
+fold = [0.05, 0.2]
+sag = [0.02, 0.2]
+petiole_color = [0.24, 0.26, 0.09]
+veins = [9, 0.8, 0.45]          # pairs of side veins, lean, strength
+under = [0.16, 0.22, 0.14]
+
+[[broadleaf.fruit]]                # loose upright bunches of rough berries
+kind = "drupe"
+length = 0.0125
+width = 0.0130
+count = [16, 26]
+stalk = 0.11
+hold = "panicle"
+upright = true
+every = 0.6
+chance = 0.8
+everywhere = 0.2
+autumn = [0.56, 0.05, 0.012]
+
+[[broadleaf.fruit]]                # cream urn-shaped flowers
+kind = "drupe"
+length = 0.0068
+width = 0.0060
+count = [20, 28]
+stalk = 0.13
+hold = "panicle"
+upright = true
+every = 0.5
+chance = 0.85
+everywhere = 0.28
+spring = [0.80, 0.77, 0.60]
+
+[individuals]
+height = [10.8, 16.5]
+crown_radius = [3.4, 6.4]
+trunk_radius = [0.2, 0.42]
+leaf_length = [0.085, 0.14]
+leaf_width = [0.043, 0.07]
+petiole_length = [0.022, 0.042]
