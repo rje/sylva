@@ -50,6 +50,12 @@ fn far_levels_are_cards_over_the_whole_square() {
         // Cards have an empty margin.
         let (l, h) = level.mesh.bounds();
         assert!((l - lo).abs().max((h - hi).abs()).max_element() < 0.1, "{}: from {l} to {h}, plant from {lo} to {hi}", level.name);
+        // No plant is left out: that would be a hole in the ground cover.
+        let m = &level.mesh;
+        let drawn: Vec<Vec2> = m.indices.chunks(3).map(|t| t.iter().map(|&i| m.positions[i as usize]).sum::<glam::Vec3>() / 3.0).map(|p| Vec2::new(p.x, p.z)).collect();
+        for p in places(&a) {
+            assert!(drawn.iter().any(|q| q.distance(p) < 0.06), "{}: nothing drawn near {p}", level.name);
+        }
     }
     // The width sets the distance: at the size of LOD0 the square is as wide as the picture is high.
     assert!((a.graph.lod_sizes()[0] - a.graph.height() / SIZE).abs() < 1e-6);

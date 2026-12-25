@@ -228,6 +228,7 @@ mod tests {
             default_seed: 42,
             age: 1.0,
             season: Season::Summer,
+            patch: None,
             style: Default::default(),
             target: Default::default(),
             growth: GrowthParams {

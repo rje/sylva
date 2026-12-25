@@ -1253,14 +1253,15 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let mut choice = (2usize, 1usize);
         for (set, planes) in [(0, usize::MAX), (1, usize::MAX), (2, 3), (2, 2)] {
             let c = count(set, planes);
-            // Mild thinning beats dropping to a coarser card set.
-            if set >= li.min(2) && c > 0 && c as f32 * 0.7 <= avail as f32 {
+            // Mild thinning beats dropping to a coarser card set, but a plant missing from ground cover is a hole.
+            let thin = if asset.graph.patch.is_some() { 1.0 } else { 0.7 };
+            if set >= li.min(2) && c > 0 && c as f32 * thin <= avail as f32 {
                 choice = (set, planes);
                 break;
             }
         }
         let total = count(choice.0, choice.1).max(1);
-        let frac = (avail as f32 / total as f32).min(1.0);
+        let frac = if asset.graph.patch.is_some() { 1.0 } else { (avail as f32 / total as f32).min(1.0) };
         let keep = ((n_org as f32 * frac) as usize).min(n_org);
         let occ_thr = 1.0 - frac;
         let max_grow = [1.4f32, 1.9, 2.6, 3.4][li];

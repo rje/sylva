@@ -3341,6 +3341,7 @@ mod tests {
     fn phase0_usd_spike_roundtrips_and_passes_usdchecker() {
         let asset = dummy_asset();
         let recipe = SpeciesRecipe {
+            patch: None,
             id: "spike_oak".into(),
             display_name: "Spike Oak".into(),
             family: "broadleaf".into(),
@@ -3509,6 +3510,7 @@ mod tests {
             uses_alpha_cards: false,
         });
         let recipe = SpeciesRecipe {
+            patch: None,
             id: "spike_lod".into(),
             display_name: "Spike LOD".into(),
             family: "broadleaf".into(),
