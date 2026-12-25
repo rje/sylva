@@ -1,0 +1,135 @@
+# White Mulberry (Morus alba). Dense round crown on a short thick trunk with orange-brown ridged bark; glossy, coarsely toothed heart-shaped leaves; white to purple berries like small blackberries.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/white_mulberry.toml.
+
+id = "white_mulberry"
+display_name = "White Mulberry (Morus alba)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 50235
+age = 1.0
+season = "summer"
+
+[growth]
+height = 10.8                     # full height (m)
+crown_radius = 5.2                # horizontal crown radius (m)
+crown_base = 0.2                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.28                # base trunk radius (m)
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.5                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1080               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0, 0.03]     # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"          # drawn bark
+base_color = [0.185, 0.145, 0.105] # lower trunk, linear RGB [0..1]
+crevice_color = [0.13, 0.075, 0.04] # cracks, linear RGB [0..1]
+upper_color = [0.24, 0.185, 0.125] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.7
+displacement_amp = 0.01          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.03                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.5                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 21         # leaves (or leaf nodes times leaves) per metre of shoot
+leaf_length = 0.105               # leaf or needle length (m)
+leaf_width = 0.082                # leaf or needle width (m)
+twig_length = 0.55                # length of a twig (m)
+canopy_density = 1.05              # twigs per fork of the outer branches
+summer_color = [0.07, 0.155, 0.032] # linear RGB [0..1]
+spring_color = [0.17, 0.29, 0.06]
+autumn_color = [0.6, 0.46, 0.06]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.32
+twig_color = [0.3, 0.23, 0.14]
+
+[broadleaf.crown]
+fork = 0.8                        # lowest limb at this share of crown_base
+limbs = [5, 7]                    # main limbs
+limb_rise = [0.8, 1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.3
+limb_lift = 0.03
+limb_hold = 0.06
+arch = 0.15
+belt = 0.42                        # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 28
+billow_size = [0.2, 0.34]
+billow_flat = 1                 # height of a billow against its width
+gaps = 0.05                       # share of missing billows
+inner = 0.1
+skirt = [1.4, 0.7]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0042
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.7]
+radius = [0.0034, 0.0016]
+wander = 0.1
+leaf_angle = 55.0
+leaf_hang = 0.35
+flat = 0.4                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.01, -0.04, 0.25], [0.05, -0.05, 0.56], [0.14, 0.05, 0.86], [0.28, 0.24, 1.0], [0.46, 0.44, 0.95], [0.66, 0.66, 0.72], [0.84, 0.85, 0.36], [0.94, 0.94, 0.12], [1.0, 1.0, 0]] }
+petiole = 0.028
+fold = [0.04, 0.2]
+sag = [0.03, 0.2]
+teeth = { count = 13, depth = 0.12, lean = 0.6 }
+petiole_color = [0.24, 0.28, 0.1]
+veins = [4.5, 1.4, 1.1]           # pairs of side veins, lean, strength
+under = [0.12, 0.21, 0.075]
+
+[[broadleaf.fruit]]               # berries that ripen white, pink or purple
+kind = "drupe"
+length = 0.02
+width = 0.0115
+count = [1, 2]
+stalk = 0.013
+every = 9.0
+chance = 0.6
+everywhere = 0.6
+spines = [60, 0.0012]
+summer = [0.66, 0.5, 0.44]
+
+[[broadleaf.fruit]]               # the darker ones among them
+kind = "drupe"
+length = 0.019
+width = 0.0115
+count = [1, 1]
+stalk = 0.013
+every = 6.0
+chance = 0.45
+everywhere = 0.5
+spines = [60, 0.0012]
+summer = [0.2, 0.02, 0.05]
+
+[individuals]
+height = [9.8, 14.5]
+crown_radius = [5.1, 6.8]
+trunk_radius = [0.2, 0.4]
+leaf_length = [0.085, 0.125]
+leaf_width = [0.065, 0.1]
+petiole_length = [0.018, 0.04]

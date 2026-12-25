@@ -1,0 +1,165 @@
+species = "Cedrus libani"
+genus = "Cedrus"
+name = "Cedar of Lebanon"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Limestone mountains of Lebanon, Syria and southern Turkey, about 1300 to 2100 m up, in open forest; planted for three centuries in parks of Europe and North America."
+spacing_m = [10.0, 20.0]
+
+[look]
+habit = "Young trees are broad pointed cones like a fir. With age the leader stops, the top goes flat, and the crown becomes as wide as the tree is tall or wider: a stack of wide, level plates of foliage with sky between them, on a short massive trunk that often parts low into several upright stems."
+branching = "Very thick limbs leave the trunk low, rise a little and then run out level for many metres. Their side branches lie in one plane, so each limb carries a flat shelf, dense on top and bare below. Shoots are of two kinds: long ones that carry single needles, and short spurs with a rosette of needles each."
+bark = "Smooth and grey on young stems; on old trunks dark grey-brown to blackish, rough, cracked into small scaly plates by deep fissures."
+leaves = "Stiff needles, 2 to 3.5 cm long and 1 to 1.5 mm wide, four-sided and sharp, in rosettes of 20 to 35 on short spurs along the upper side of the shoots and single on the newest growth. Dark green to grey-green, on some trees blue-green. Evergreen."
+flowers_fruit = "Male cones like small upright candles, 4 to 5 cm, shed yellow pollen in autumn. Seed cones stand upright on the plates like barrels, 8 to 12 cm tall and 3 to 6 cm thick, flat or dented on top, green, then light brown with a purple tone; they fall apart on the tree after two years."
+seasons = "Evergreen. New needles pale green in April and May; pollen in September and October; cones ripen in the second or third autumn."
+recognise = ["flat level plates of foliage with sky between them", "flat top and a crown about as wide as the tree is tall", "short, massive, dark trunk with very thick low limbs", "needles in rosettes on short spurs", "barrel-shaped cones standing upright on the branches"]
+confused_with = "Atlas cedar has branches that rise at an angle, bluer needles and smaller cones; deodar has a drooping leader and hanging branch tips. Scots pine can be flat-topped too, but has orange upper bark and needles in pairs. Larches have the same rosettes, but are bare in winter."
+
+[build]
+closest = "stone_pine"
+parts = ["trunk", "needle", "cone"]
+hard = "Level plates: billows have to be very flat and the branches in them level. Rosettes of needles on spurs all over a big crown make many triangles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/245569599"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/438227790/large.jpeg"
+license = "CC BY 4.0"
+author = "AnimalObserverDeniz321 (animalobserverdeniz321)"
+sha256 = "48ec29e2fa6636eaf22427f84ca92b81cca81cd3ae5bb7a7e40f466acd7b4f90"
+width = 1024
+height = 989
+note = "Old park tree against a grey sky: thick dark trunk, massive low limbs, crown in separate level layers with sky between, blunt top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/51974653"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/82603358/large.jpg"
+license = "CC BY 4.0"
+author = "CK2AZ (ck2az)"
+sha256 = "6d6e90c8c70a8a1517b0229ac244ec374139c7a86564c5918413b3c4ca9125af"
+width = 768
+height = 1024
+note = "Middle-aged tree at a mountain road, a car for scale: broad crown of flat, dense, dark green layers, wider than high."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/161038211"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/278327977/large.jpg"
+license = "CC0 1.0"
+author = "John Kenrick Gibson (johngibson139)"
+sha256 = "3c7788b4a470ffc4442760357cf570059d91e345567bd44f972f5f76dd8b3737"
+width = 1024
+height = 768
+note = "End of a big limb from below: flat, dense shelves of foliage one above another, with many cones standing on them."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/28885895"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/45048251/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "41fb62be43ab8ea00ee0a7da92811f67421086872ea8836659f33cbdcf335148"
+width = 577
+height = 1024
+note = "Look up a tall old trunk: grey-brown, rough, finely cracked bark, stout limbs that leave it level."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/28885895"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/45048282/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "0fa5f35f7e721e2b59cce1ef63fe6d20bab6b254a8ae0d5db7c75f06a5585365"
+width = 1024
+height = 577
+note = "Old bark from close by with a garden's name plate: nearly black, broken into thick, curled plates with deep cracks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/38794344"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/61712221/large.jpg"
+license = "CC BY 4.0"
+author = "Sam J. Thomas (sjthomas)"
+sha256 = "e2aa30039b68ab36bca8926636a53e403b5fc59dd9d895657c6bffed9330b1ab"
+width = 682
+height = 1024
+note = "Foliage from above: blue-green needles in round rosettes on short spurs along the shoots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/241619574"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/430650296/large.jpeg"
+license = "CC BY 4.0"
+author = "Bob (bobglen)"
+sha256 = "86e3c1de25155a012acdc59a988680fb7680aa09e10f68526504f3a014ed883e"
+width = 1024
+height = 768
+note = "Green cones standing upright like barrels between rosettes of stiff dark needles."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.2
+max = 40.0
+source = "https://plants.ces.ncsu.edu/plants/cedrus-libani/"
+quote = "Height: 40 ft. 0 in. - 60 ft. 0 in. [40 ft converted for the lower end; the upper one from Trees and Shrubs Online: \"Tree to 40 m tall, to 2.5 m dbh, usually wider than tall in maturity.\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/cedrus-libani/"
+quote = "Width: 30 ft. 0 in. - 50 ft. 0 in. [converted]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "https://www.treesandshrubsonline.org/articles/cedrus/cedrus-libani/"
+quote = "2–2.5 cm (to 3.5 cm on long shoots) × 1–1.5 mm"
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.001
+max = 0.0015
+source = "https://www.treesandshrubsonline.org/articles/cedrus/cedrus-libani/"
+quote = "2–2.5 cm (to 3.5 cm on long shoots) × 1–1.5 mm"
+
+[[trait]]
+name = "needles_per_rosette"
+unit = "count"
+min = 20
+max = 35
+source = "https://www.treesandshrubsonline.org/articles/cedrus/cedrus-libani/"
+quote = "on short shoots arranged in false whorls, of 20–35 per whorl"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.08
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Cedrus_libani"
+quote = "The mature, woody cones are 8 to 12 cm (3.1 to 4.7 in) long and 3 to 6 cm (1.2 to 2.4 in) wide"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Cedrus_libani"
+quote = "The mature, woody cones are 8 to 12 cm (3.1 to 4.7 in) long and 3 to 6 cm (1.2 to 2.4 in) wide"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.8
+max = 2.5
+source = "https://en.wikipedia.org/wiki/Cedrus_libani"
+quote = "with a massive monopodial columnar trunk up to 2.5 m (8 ft 2 in) in diameter [the lower end is a judgement for a grown tree]"
