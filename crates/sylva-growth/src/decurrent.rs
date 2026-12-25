@@ -112,6 +112,12 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
                 rads[0] = rads[1];
             }
         }
+        if order == 0 && legs_of.is_none() {
+            // Where many limbs leave together a stout bole would end in a shelf; it has shoulders instead.
+            for k in 1..rads.len() {
+                rads[k] = rads[k].max(rads[k - 1] - 0.62 * pts[k].distance(pts[k - 1]));
+            }
+        }
         if let Some(r) = rads.last_mut() {
             *r *= 0.7;
         }
