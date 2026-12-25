@@ -1,0 +1,145 @@
+# Royal Poinciana (Delonix regia). A wide shallow umbrella of ferny leaves on a short pale trunk, its whole roof scarlet with blossom.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/royal_poinciana.toml.
+
+id = "royal_poinciana"
+display_name = "Royal Poinciana (Delonix regia)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 28513
+age = 1.0
+season = "spring"
+
+[growth]
+height = 9                     # full height (m)
+crown_radius = 6.2               # horizontal crown radius (m)
+crown_base = 0.26                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.27               # base trunk radius (m)
+root_flare = 0.7                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.42                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 780               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 7                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"           # drawn bark
+base_color = [0.33, 0.28, 0.22]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.17, 0.14, 0.11] # cracks, linear RGB [0..1]
+upper_color = [0.36, 0.32, 0.26] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.005          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.04                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 8                 # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 12
+leaves_per_prototype = 12         # leaves per metre of shoot
+leaf_length = 0.38                # leaf or needle length (m)
+leaf_width = 0.18                 # leaf or needle width (m)
+twig_length = 0.62                # length of a twig (m)
+canopy_density = 0.92              # twigs per fork of the outer branches
+summer_color = [0.07, 0.165, 0.036] # linear RGB [0..1]
+spring_color = [0.09, 0.2, 0.042]
+autumn_color = [0.3, 0.3, 0.06]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.26, 0.23, 0.17]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [5, 7]                    # main limbs
+limb_gap = [0, 1]
+limb_rise = [0.8, 0.8]          # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.75, 0.98]
+limb_taper = 0.2
+limb_lift = -0.012
+limb_hold = 0.1
+arch = 0.28
+level = 0.35                       # foliage spread in level tiers
+belt = 0.34                       # height of the widest part of the crown
+dome = 0.28                       # below 0.5 a full dome, above it a cone
+billows = 44
+billow_size = [0.15, 0.25]
+billow_flat = 0.5                # height of a billow against its width
+gaps = 0.05                        # share of missing billows
+inner = 0.01
+skirt = [2.3, 1.1]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0085
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.65]
+radius = [0.0075, 0.005]
+wander = 0.13
+leaf_angle = 58.0
+leaf_hang = 0.1
+flat = 0.4                        # 1 = leaves and shoots in one plane
+bunched = 0.45
+spring_leaves = 0.4
+
+[broadleaf.leaf]
+outline = { curve = "sine", power = 0.75, base = 1.0, gain = 0.0 }
+petiole = 0.06
+fold = [0.03, 0.18]
+sag = [0.04, 0.2]
+divided = { pairs = [11, 16], twice = [13, 18], side = 0.24, leaflet = [0.0105, 0.0038], angle = 70.0, droop = 0.08, taper = 0.3 }
+veins = [5.0, 1.0, 0.3]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]                # scarlet, spoon-petalled flowers in loose heads
+kind = "blossom"
+hold = "umbel"
+length = 0.052
+width = 0.029
+petals = 5
+cup = 0.2
+count = [7, 10]
+stalk = 0.085
+upright = true
+every = 2.6
+chance = 0.95
+everywhere = 1.0
+spring = [0.8, 0.045, 0.012]
+center = [0.62, 0.05, 0.03]
+
+[[broadleaf.fruit]]                # long woody strap-shaped pods
+kind = "drupe"
+length = 0.45
+width = 0.047
+flat = 0.16
+bend = 0.05
+count = [1, 2]
+stalk = 0.04
+every = 0.3
+chance = 0.45
+everywhere = 0.25
+summer = [0.17, 0.25, 0.06]
+autumn = [0.08, 0.045, 0.03]
+winter = [0.065, 0.038, 0.028]
+
+[individuals]
+height = [7, 12]
+crown_radius = [5.2, 8.2]
+trunk_radius = [0.2, 0.36]
+leaf_length = [0.32, 0.47]
+leaf_width = [0.15, 0.22]
+leaflet_length = [0.0085, 0.0125]
+leaflet_width = [0.0031, 0.0046]
