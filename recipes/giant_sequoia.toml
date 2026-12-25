@@ -1,0 +1,91 @@
+# Giant Sequoia (Sequoiadendron giganteum). A colossal cinnamon-red column with a flared foot, bare far up, under a billowing crown of cord-like shoots.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "giant_sequoia"
+display_name = "Giant Sequoia (Sequoiadendron giganteum)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 31091
+age = 1.0
+season = "summer"
+accent_color = [0.2, 0.13, 0.07]
+
+[growth]
+height = 66.0                     # full height (m)
+crown_radius = 7.4                # horizontal crown radius (m)
+crown_base = 0.48
+trunk_radius = 2.2                # base trunk radius (m)
+root_flare = 0.08                 # basal flare strength [0..1.2]
+flare_lobes = 9
+gnarl = 0.3                       # crookedness [0..1]
+max_branches = 420
+max_order = 3
+trunk_lean = [0.01, 0.0, 0.0]
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[conifer]
+whorl_tiers = 27                  # rings of boughs
+branches_per_whorl = 5            # boughs per ring
+crown_shape = 0.28                # bluntness of the top: low = flat, 1 = pointed
+droop_deg = 0.0                   # how far old boughs sag (deg)
+tip_upturn = 0.7                  # how far their ends turn up
+bare_lower_fraction = 0.48        # bare share of the trunk
+dead_stub_count = 8               # dead stubs below the crown
+
+[crown]
+habit = "open"
+rise = [-18.0, 55.0]              # angle above level of the lowest and highest limbs (deg)
+widest = 0.42                     # height of the widest part, as a share of the crown's
+bare_when_young = 0.02
+cushion = 0.48                    # radius of a cushion as a share of its limb's length
+needles = { flat = 0.0, cone = "ball", cones_from = 0.3 }# how needles are set, and the cones
+
+[bark]
+style = "cypress_fibrous"         # drawn bark
+base_color = [0.36, 0.165, 0.09]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.08, 0.032, 0.018]# cracks
+upper_color = [0.36, 0.18, 0.105] # upper trunk and limbs
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.92
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 12.0
+base_moss = 0.0                   # moss at the foot [0..1]
+
+[collar]
+top = { fixed = 7.0 }             # height of the sculpted base (m)
+flutes = { count = 11, twist = 0.0, depth = 0.17, top = 7.5, fade = 0.8 }
+flare = 0.62                      # swelling of the trunk at the ground (share of its radius)
+flare_decay = 13.0                # how fast the swelling dies away up the trunk
+boughs = false
+seamless = 2.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "cypress_scale"      # which twig builder
+deciduous = false
+prototype_count = 16
+leaves_per_prototype = 48         # needles per metre of shoot
+leaf_length = 0.0055              # needle length (m)
+leaf_width = 0.0042               # needle width (m)
+twig_length = 0.85                # length of a twig (m)
+canopy_density = 1.25              # number of twigs
+twig_color = [0.2, 0.11, 0.06]
+summer_color = [0.048, 0.098, 0.045]
+spring_color = [0.075, 0.145, 0.045]
+autumn_color = [0.06, 0.118, 0.042]
+sss_color = [0.16, 0.32, 0.09]    # light through the needles
+roughness = 0.45
+cone_chance = 0.35                # share of outer twigs with cones or fruit
+
+[individuals]
+height = [54.0, 80.0]
+crown_radius = [5.4, 7.2]
+trunk_radius = [1.75, 2.8]
+leaf_length = [0.0045, 0.006]
+leaf_width = [0.0036, 0.0048]
+cone_length = [0.045, 0.063]
+cone_scales = [20.0, 28.0]

@@ -1,0 +1,136 @@
+# Rowan (Sorbus aucuparia). Small light tree with narrow feather leaves, hung with bunches of orange-red berries.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "rowan"
+display_name = "Rowan (Sorbus aucuparia)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 31039
+age = 1.0
+season = "summer"
+
+[growth]
+height = 9.5                      # full height (m)
+crown_radius = 2.6                # horizontal crown radius (m)
+crown_base = 0.2                  # height share where limbs begin
+trunk_radius = 0.12               # base trunk radius (m)
+max_branches = 400                # detail of the crown: about three points of light each
+gnarl = 0.34                      # crookedness [0..1]
+exposed_roots = 4                 # buttress roots at the foot
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"             # drawn bark
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.87
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.2                   # moss at the foot [0..1]
+base_color = [0.25, 0.235, 0.215]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.13, 0.1, 0.07] # cracks
+upper_color = [0.29, 0.26, 0.215] # upper trunk and limbs
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 29.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true
+prototype_count = 14
+leaves_per_prototype = 13         # leaves per metre of shoot
+leaf_length = 0.185               # leaf length without its stalk (m)
+leaf_width = 0.125                # leaf width (m)
+twig_length = 0.45                # length of a twig (m)
+canopy_density = 0.95             # twigs per fork of the outer branches
+summer_color = [0.055, 0.125, 0.04]
+spring_color = [0.12, 0.23, 0.06]
+autumn_color = [0.5, 0.14, 0.03]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf
+roughness = 0.48
+twig_color = [0.17, 0.13, 0.105]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+leader = 0.4                      # height share up to which one stem runs
+limbs = [6, 9]                    # main limbs
+limb_rise = [1.05, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.9]
+limb_taper = 0.4
+arch = 0.32
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.44                       # below 0.5 a full dome, above it a cone
+billows = 24
+billow_size = [0.2, 0.32]
+gaps = 0.26                       # share of missing billows
+inner = 0.08
+skirt = [1.4, 0.6]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0045
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.0036, 0.0021]
+wander = 0.1
+leaf_angle = 52.0
+leaf_hang = 0.2
+flat = 0.2                        # 1 = leaves and shoots in one plane
+bunched = 0.35                    # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.07, 0.05, 0.5], [0.22, 0.2, 0.88], [0.45, 0.45, 1.0], [0.68, 0.68, 0.88], [0.86, 0.87, 0.52], [1.0, 1.0, 0]] }
+petiole = 0.032                   # leaf stalk (m)
+fold = [0.03, 0.2]
+sag = [0.05, 0.26]
+divided = { pairs = [6, 8], end = true, leaflet = [0.066, 0.0175], angle = 66.0, droop = 0.14, taper = 0.22 }
+teeth = { count = 5, depth = 0.15, lean = 0.8 }
+petiole_color = [0.22, 0.16, 0.07]
+under = [0.11, 0.17, 0.1]         # paler lower side
+veins = [9.0, 0.9, 0.6]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+hold = "umbel"
+length = 0.0092
+width = 0.0095
+count = [78, 96]
+stalk = 0.055
+every = 1.0
+chance = 0.4
+everywhere = 0.5
+summer = [0.66, 0.075, 0.012]
+autumn = [0.6, 0.045, 0.012]
+
+[[broadleaf.fruit]]
+kind = "blossom"
+hold = "umbel"
+length = 0.0048
+width = 0.0045
+petals = 5
+cup = 0.1
+count = [78, 96]
+stalk = 0.055
+every = 1.0
+chance = 0.4
+everywhere = 0.5
+spring = [0.86, 0.83, 0.7]
+center = [0.6, 0.58, 0.3]
+
+[individuals]
+height = [7.0, 13.0]
+crown_radius = [1.9, 3.4]
+trunk_radius = [0.09, 0.16]
+leaf_length = [0.155, 0.225]
+leaf_width = [0.115, 0.145]
+leaflet_length = [0.06, 0.076]
+leaflet_width = [0.0158, 0.018]
+petiole_length = [0.025, 0.04]
