@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 270 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 305 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -297,6 +297,41 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("martagon_lily", include_str!("../../../recipes/martagon_lily.toml")),
     ("hard_fern", include_str!("../../../recipes/hard_fern.toml")),
     ("great_mullein", include_str!("../../../recipes/great_mullein.toml")),
+    ("common_pear", include_str!("../../../recipes/common_pear.toml")),
+    ("peach_tree", include_str!("../../../recipes/peach_tree.toml")),
+    ("almond_tree", include_str!("../../../recipes/almond_tree.toml")),
+    ("lemon_tree", include_str!("../../../recipes/lemon_tree.toml")),
+    ("pomegranate", include_str!("../../../recipes/pomegranate.toml")),
+    ("upland_cotton", include_str!("../../../recipes/upland_cotton.toml")),
+    ("soybean", include_str!("../../../recipes/soybean.toml")),
+    ("oilseed_rape", include_str!("../../../recipes/oilseed_rape.toml")),
+    ("common_oat", include_str!("../../../recipes/common_oat.toml")),
+    ("garden_lettuce", include_str!("../../../recipes/garden_lettuce.toml")),
+    ("red_raspberry", include_str!("../../../recipes/red_raspberry.toml")),
+    ("highbush_blueberry", include_str!("../../../recipes/highbush_blueberry.toml")),
+    ("water_tupelo", include_str!("../../../recipes/water_tupelo.toml")),
+    ("black_mangrove", include_str!("../../../recipes/black_mangrove.toml")),
+    ("sea_holly", include_str!("../../../recipes/sea_holly.toml")),
+    ("sea_thrift", include_str!("../../../recipes/sea_thrift.toml")),
+    ("smooth_cordgrass", include_str!("../../../recipes/smooth_cordgrass.toml")),
+    ("common_glasswort", include_str!("../../../recipes/common_glasswort.toml")),
+    ("bladder_wrack", include_str!("../../../recipes/bladder_wrack.toml")),
+    ("broadleaf_arrowhead", include_str!("../../../recipes/broadleaf_arrowhead.toml")),
+    ("purple_loosestrife", include_str!("../../../recipes/purple_loosestrife.toml")),
+    ("meadowsweet", include_str!("../../../recipes/meadowsweet.toml")),
+    ("royal_fern", include_str!("../../../recipes/royal_fern.toml")),
+    ("japanese_cedar", include_str!("../../../recipes/japanese_cedar.toml")),
+    ("hinoki_cypress", include_str!("../../../recipes/hinoki_cypress.toml")),
+    ("camphor_tree", include_str!("../../../recipes/camphor_tree.toml")),
+    ("japanese_zelkova", include_str!("../../../recipes/japanese_zelkova.toml")),
+    ("empress_tree", include_str!("../../../recipes/empress_tree.toml")),
+    ("moso_bamboo", include_str!("../../../recipes/moso_bamboo.toml")),
+    ("tea_plant", include_str!("../../../recipes/tea_plant.toml")),
+    ("kaempfer_azalea", include_str!("../../../recipes/kaempfer_azalea.toml")),
+    ("heavenly_bamboo", include_str!("../../../recipes/heavenly_bamboo.toml")),
+    ("eulalia_grass", include_str!("../../../recipes/eulalia_grass.toml")),
+    ("garden_chrysanthemum", include_str!("../../../recipes/garden_chrysanthemum.toml")),
+    ("shiitake", include_str!("../../../recipes/shiitake.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -353,7 +388,7 @@ mod tests {
     #[test]
     fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 270, "Expected 270 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 305, "Expected 305 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());
