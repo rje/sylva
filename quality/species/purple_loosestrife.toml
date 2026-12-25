@@ -1,0 +1,145 @@
+species = "Lythrum salicaria"
+genus = "Lythrum"
+name = "Purple loosestrife"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "River banks, ditches, fens and lake shores of Europe and Asia; invasive in North American wetlands."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "A tall leafy clump of many stiff upright stems from one woody root, the upper third of each a long tapering spike of magenta flowers; side branches with shorter spikes below the main one. Narrower at the foot than at the top."
+branching = "Stems four-angled, reddish, upright, with opposite side shoots in the upper half that rise steeply beside the main spike."
+bark = "none"
+leaves = "Stalkless, lance-shaped, 3 to 10 cm long and 5 to 15 mm wide, with a rounded or heart-shaped foot that clasps the stem, in opposite pairs or threes, each pair crossing the last; downy, dull green, red in autumn."
+flowers_fruit = "June to September: dense spikes 15 to 35 cm long with whorls of flowers in the axils of small leaves. Each flower has six (five to seven) narrow, crumpled, magenta-purple petals 7 to 10 mm long."
+seasons = "May: leafy shoots. June to September: in flower from the bottom of the spike up. October: stems and leaves turn red. Winter: stiff brown stems with rows of small dark capsules."
+recognise = ["long dense magenta spikes, many on one clump", "narrow stalkless leaves in crossed pairs or threes", "six crumpled petals", "square reddish stems beside water"]
+confused_with = "Fireweed has four petals, long pods, and leaves set in a spiral; blue vervain has thin blue spikes; blazing star (Liatris) has fluffy heads and grassy leaves."
+
+[build]
+closest = "fireweed"
+parts = ["stem", "leaf", "flower"]
+hard = "Whorls of flowers with leafy bracts between them along the spike."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/299330107"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/539267919/large.jpg"
+license = "CC BY 4.0"
+author = "Kaamil Furtado (flowerwalker)"
+sha256 = "e7780cef799b3ff33990627415bbda11b22ffa8f3bd1dff05b03cd2ba3a43395"
+width = 768
+height = 1024
+note = "Clump between boulders with several leafy stems and magenta spikes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/87777762"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/144755937/large.jpeg"
+license = "CC BY 4.0"
+author = "rober025 (rober025)"
+sha256 = "5914a96f05addbea02d30d778d9c713c02d007c746e0131189dbc0bae4d1d95f"
+width = 1024
+height = 599
+note = "Wide old clump with many dozens of spikes."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/57737739"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92124690/large.jpg"
+license = "CC BY 4.0"
+author = "Виктор (zviruha)"
+sha256 = "bfe25cfd11dcce76e6a0787b414a125836b075df9c6c51a3801133380a1321e2"
+width = 768
+height = 1024
+note = "Stem with stalkless lance-shaped leaves in opposite pairs, each pair across the last."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/281222505"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/505161576/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "d97b3166c21e525ea132929e28f9143d2f3b01b265735dd6552474f4db870027"
+width = 686
+height = 1024
+note = "One flower with six narrow crumpled purple petals and a ribbed tube."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/299330107"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/539267881/large.jpg"
+license = "CC BY 4.0"
+author = "Kaamil Furtado (flowerwalker)"
+sha256 = "0759572bff1b51d49261c55d245e2308efb3c80e6d0b621985942b84c57c5499"
+width = 768
+height = 1024
+note = "Three spikes against a hand, flowers in dense rings, dark buds at the top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/138076069"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/235922050/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Henry \"Nick\" Robertson (henrythesick)"
+sha256 = "093a448b6cdbcf19f4b0ac941de11d2ff327ae4f6b4173c14360d60f0be33cd8"
+width = 1024
+height = 683
+note = "Stems in autumn, wholly dark red in a brown meadow."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.61
+max = 1.83
+source = "https://www.minnesotawildflowers.info/flower/purple-loosestrife"
+quote = "Plant height: 2 to 6 feet [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Lythrum_salicaria"
+quote = "The leaves are lanceolate, 3–10 centimetres (1–4 in) long and 5–15 millimetres (3⁄16 – 9⁄16 in) broad"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Lythrum_salicaria"
+quote = "The leaves are lanceolate, 3–10 centimetres (1–4 in) long and 5–15 millimetres (3⁄16 – 9⁄16 in) broad"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.15
+max = 0.35
+source = "https://gobotany.nativeplanttrust.org/species/lythrum/salicaria/"
+quote = "Inflorescence length: 150–350 mm"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.007
+max = 0.01
+source = "https://gobotany.nativeplanttrust.org/species/lythrum/salicaria/"
+quote = "Petal length: 7–10 mm"
+
+[[trait]]
+name = "petal_width"
+unit = "m"
+min = 0.0015
+max = 0.003
+source = "https://gobotany.nativeplanttrust.org/species/lythrum/salicaria/"
+quote = "Petal width: 1.5–3 mm"
+
+[[trait]]
+name = "petals"
+unit = "count"
+min = 5
+max = 7
+source = "https://www.minnesotawildflowers.info/flower/purple-loosestrife"
+quote = "Individual flowers are ½ to ¾ inch across, have 5 to 7 petals (6 is most common)"
