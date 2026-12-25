@@ -1,0 +1,148 @@
+species = "Stenocereus thurberi"
+genus = "Stenocereus"
+name = "Organ pipe cactus"
+biome = "dry"
+layer = "canopy"
+tree = false
+habitat = "Rocky south-facing slopes and flats of the Sonoran Desert, in Mexico and the far south of Arizona; frost-free places."
+spacing_m = [4.0, 12.0]
+
+[look]
+habit = "A big clump of many tall cylindrical columns from one point at the ground, without a visible trunk: they bend outward at the foot, then rise almost straight up side by side like the pipes of an organ. Outer columns are shorter and lean out more. Young plants have one or a few columns; old ones 20 and more, about as wide as tall."
+branching = "Columns branch at the base and hardly at all higher up; after frost damage a column may carry a short arm. Tips are round and blunt."
+bark = "No bark except for grey-brown corky skin at the foot of old columns. Skin otherwise olive to grey-green."
+leaves = "No leaves: each column has 12 to 19 low, rounded ribs that run its whole length. Along each rib, less than 2.5 cm apart, sit round cushions with 10 to 14 stiff spines, brown to black when young, then grey, the longest to 5 cm. Shallow rings mark yearly growth."
+flowers_fruit = "May to July: funnel-shaped flowers, about 7.5 cm, white to pale pink, near the column tips, open at night. Fruits round, about 4 to 7 cm, spiny, splitting to show red flesh."
+seasons = "Evergreen, no seasonal change apart from flowers in early summer and red fruit in July and August."
+recognise = ["many tall columns from one point at the ground, no trunk", "columns curve out at the foot and then stand upright side by side", "many low even ribs with close grey spine cushions", "round blunt tips"]
+confused_with = "Saguaro has one thick trunk with arms high up; senita (Lophocereus schottii) has only 5 to 9 ribs and shaggy grey tops; tree euphorbias have winged segments and milky sap."
+
+[build]
+closest = "tree_euphorbia"
+parts = ["stem", "spine"]
+hard = "Thousands of spines on rounded ribs; an even curve at the foot of every column."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/205026287"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/362463321/large.jpg"
+license = "CC0 1.0"
+author = "Jill DeVito, PhD (jilldevito)"
+sha256 = "da4e56f1fb889c4cb952cc395716d0e6e3288ab994d5d68e57bffa30f13df14c"
+width = 768
+height = 1024
+note = "Medium-sized clump in evening light: about a dozen straight columns of mixed height from one foot, upper two thirds upright."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/324951342"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/588257484/large.jpg"
+license = "CC0 1.0"
+author = "Daniel (gambolingquail)"
+sha256 = "ddc3dbcee22b937de6795ceaf8eacd04d5857c2ddc4b48c6ae8daaa949ad99a0"
+width = 768
+height = 1024
+note = "Large plant on a slope: more than thirty thin columns fanning out of one point, nearly as wide as tall."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/99660561"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/166183052/large.jpg"
+license = "CC BY 4.0"
+author = "Tayton Alvis (taytonalvis)"
+sha256 = "546604602763656d33e91ed50e6f60f426acb26bfad65ea3f4a8f65fef33df2e"
+width = 768
+height = 1024
+note = "Clump on flat ground from the side: outer columns curve strongly outward at the foot and then rise."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/184720222"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/322476420/large.jpeg"
+license = "CC BY 4.0"
+author = "Bill Levine (blevine)"
+sha256 = "3a727d61c73e60c5ebf9bfa293516dc7d98ad769b3013b5075cb814213fa3fea"
+width = 1024
+height = 1024
+note = "Column tops against the sky: blunt round ends, even low ribs edged with fine rows of spines, some short arms."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/184903604"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/322824938/large.jpeg"
+license = "CC BY 4.0"
+author = "Andrew Meeds (ameeds)"
+sha256 = "8d67362acc414194d9804fef44dd6991fe003a972b42e699fb6353c5d421dc6f"
+width = 768
+height = 1024
+note = "Column end at night: green ribs with close brown cushions, spines spread, white flowers beside it. (A cactus has no leaves; this shows its surface.)"
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/86613338"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/142715414/large.jpg"
+license = "CC BY 4.0"
+author = "Bill Levine (blevine)"
+sha256 = "9d38af311b92b43a30de6380cd418b86326894957c9849ec8c5bb6220ad64a07"
+width = 576
+height = 1024
+note = "Tip in daylight: about a dozen ribs in view, dark new spines on top, grey ones below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/219055360"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/387693986/large.jpg"
+license = "CC BY 4.0"
+author = "Melanie J. Davis (meljean)"
+sha256 = "9d0dc52262fc40955646b1a7b3eca06ded9d826eac0045009f1dea79c4dfb7be"
+width = 1024
+height = 768
+note = "Flower near the top: cream petals with pink outer ones, white-grey spine stars on olive ribs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 6.1
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=903"
+quote = "Clustered, unbranched column-like branches sweeping upward from a central point, to 20 feet tall [Converted. Only upper limits are published: this one, \"up to 4.5m (15ft)\" at https://arboretum.arizona.edu/snyder-preserve-stenocereus-thurberi and \"grow to a height of 5 m\" on Wikipedia; the lower end is our own, for a grown plant.]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 3.3
+max = 4.6
+source = "https://apps.cals.arizona.edu/arboretum/taxon.aspx?id=425"
+quote = "11 - 15 feet [Converted. Virginia Tech agrees: \"clumps to 15 feet wide\"]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.15
+max = 0.203
+source = "https://arboretum.arizona.edu/snyder-preserve-stenocereus-thurberi"
+quote = "Each stem is usually 15.2-20.3cm (6-8in) in diameter, but some can get nearly 30cm (12in) in diameter."
+
+[[trait]]
+name = "ribs"
+unit = "count"
+min = 12
+max = 19
+source = "https://en.wikipedia.org/wiki/Stenocereus_thurberi"
+quote = "Each stem has twelve to nineteen 10 mm (3⁄8 in) high ribs that bear dark brown to black spines that turn gray as it matures."
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.0127
+max = 0.0508
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=903"
+quote = "central spine(s) up to 2 inches and lateral spines 1/2 inch, displayed in vertical rows along the bark ridges [Converted.]"
+
+[[trait]]
+name = "spines_per_cushion"
+unit = "count"
+min = 10
+max = 14
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=903"
+quote = "areole clusters of 10-14 spines less than 1 inch apart"
