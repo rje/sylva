@@ -37,7 +37,8 @@ pub fn compound(leaf: &LeafForm, form: &LeafDivision, rng: &mut LineageRng, long
     let line = |t: f32| Vec3::new(swing * t * t, -sag * t * t, t) * long;
     let tan = |t: f32| (line(t + 0.02) - line(t - 0.02)).normalize_or(Vec3::Z);
     let steps = if draft { 2 } else { 5 };
-    let spine: Vec<Vec3> = (0..=steps).map(|i| line(i as f32 / steps as f32 * if form.end { 0.99 } else { 0.96 })).collect();
+    let tip = if form.end { 0.99 } else { 0.96 };
+    let spine: Vec<Vec3> = (0..=steps).map(|i| line(i as f32 / steps as f32 * tip)).collect();
     let thick = 0.0005 + 0.0045 * long;
     cord(&mut m, &spine, thick, thick * 0.45, stalk);
     let split = form.twice[1] > 0;
@@ -48,7 +49,7 @@ pub fn compound(leaf: &LeafForm, form: &LeafDivision, rng: &mut LineageRng, long
         let k = if n > 1 { i as f32 / (n - 1) as f32 } else { 1.0 };
         let t = first + (last - first) * k;
         for side in [-1.0f32, 1.0] {
-            let t = (t + rng.range(-0.12, 0.12) * (last - first) / n as f32).clamp(0.02, 0.99);
+            let t = (t + rng.range(-0.12, 0.12) * (last - first) / n as f32).clamp(0.02, tip - 0.005);
             let (at, along) = (line(t), tan(t));
             let a = angle * rng.range(0.9, 1.1);
             let dir = along * a.cos() + Vec3::X * (side * a.sin());
@@ -57,8 +58,18 @@ pub fn compound(leaf: &LeafForm, form: &LeafDivision, rng: &mut LineageRng, long
                 // Longest side stalks below the middle.
                 let reach = long * form.side * (0.45 + 0.55 * ((0.15 + 0.80 * k) * PI).sin()) * (1.0 - form.taper * (1.0 - k)) * rng.range(0.9, 1.08);
                 let droop = form.droop * reach;
-                let row = |s: f32| at + dir * (reach * s) - Vec3::Y * (droop * s * s);
-                cord(&mut m, &[row(0.0), row(0.5), row(0.98)], thick * 0.45, thick * 0.25, stalk);
+                // Enough pieces to follow the bend to 0.4 mm; the leaflets stand on those pieces, not on the true curve.
+                let pieces = if draft { 2 } else { ((droop.abs() * 625.0).sqrt().ceil() as usize).clamp(2, 6) };
+                let bend = |i: usize| {
+                    let s = i as f32 / pieces as f32;
+                    at + dir * (reach * s) - Vec3::Y * (droop * s * s)
+                };
+                let row = |s: f32| {
+                    let i = ((s * pieces as f32) as usize).min(pieces - 1);
+                    bend(i).lerp(bend(i + 1), s * pieces as f32 - i as f32)
+                };
+                let knots: Vec<Vec3> = (0..pieces).map(bend).chain([row(0.98)]).collect();
+                cord(&mut m, &knots, thick * 0.45, thick * 0.25, stalk);
                 small_leaflets(&mut m, rng, form, &row, up, leaflet, tints[0].unwrap_or(stalk), draft);
             } else {
                 let size = (1.0 - form.taper * (1.0 - k)) * rng.range(0.92, 1.06);

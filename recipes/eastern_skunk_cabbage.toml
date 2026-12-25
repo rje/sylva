@@ -47,7 +47,7 @@ roughness = 0.42
 # In late winter only fat, pointed, purple hoods with yellow streaks stand in the mud, each round a pale ball of flowers. In spring bright green leaves unroll beside them;
 # by summer the hoods are gone and the leaves are a rosette as wide as a table. In autumn all has withered.
 [forb]
-seasons = ["bud", "leafy", "cut", "bloom"]
+seasons = ["bud", "leafy", "dead", "bloom"]   # in autumn only the pointed buds of the next year stand
 dry_color = [0.18, 0.20, 0.06]
 foot = 0.115
 veins = [7.0, 1.0, 1.4]
@@ -128,6 +128,17 @@ rise = [72.0, 86.0]
 scale = [1.0, 0.7]
 radius = 0.012
 lean = [0.0, 12.0]
+variants = 3
+[[forb.tuft]]                        # next year's buds, a few centimetres high
+leaf = "spear"
+stages = ["dead"]
+count = 4.0
+leaves = 2.0
+ring = [0.0, 0.5]
+rise = [72.0, 88.0]
+scale = [0.55, 0.35]
+radius = 0.008
+lean = [0.0, 14.0]
 variants = 3
 
 [[forb.stem]]
