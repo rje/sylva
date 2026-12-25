@@ -1,0 +1,138 @@
+species = "Curcuma longa"
+genus = "Curcuma"
+name = "Turmeric"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Fields and home gardens in warm, wet, monsoon climates of India and Southeast Asia, on loose, well-drained soil; not known from the wild."
+spacing_m = [0.25, 0.45]
+
+[look]
+habit = "An upright clump of large, pleated, light green leaves about a metre high that rise steeply from the ground and arch outward at the tips, without a visible stem. In fields the clumps close into a waist-high green mass."
+branching = "No woody stem: each shoot is a short false stem of rolled leaf sheaths with 6 to 10 leaves in two rows. Shoots stand close together from the thick rootstock."
+bark = "none"
+leaves = "Oblong to lance-shaped with a drawn-out tip, up to 70 cm long and 18 cm wide, narrowed into a long, furrowed stalk; thin, with fine, close, slanting side veins that make it look pleated; bright to dark green above, very pale below, with a strong pale midrib, without any purple stripe."
+flowers_fruit = "A stout cone-like spike of up to 20 cm between the leaves, on a stalk of its own: overlapping, spoon-shaped, pale green bracts, those at the top white, often with a pink flush; a pale yellow, lipped flower looks out of each of the lower pockets. No seed."
+seasons = "Sprouts in April to June with the monsoon, flowers from July to September. Leaves turn yellow and dry from November to January, when the rootstocks are dug; nothing stands above the ground until spring."
+recognise = ["large, pleated, upright, light green leaves in a clump without a stem", "a pale green and white cone of bracts among the leaves", "small yellow flowers in the pockets of the bracts"]
+confused_with = "Zedoary (Curcuma zedoaria) and mango ginger relatives have a purple stripe along the leaf's middle, or flower before the leaves. Ginger has narrow leaves on tall cane-like stems. Canna has a real stem and thick round-edged leaves."
+
+[build]
+closest = "torch_ginger"
+parts = ["leaf", "flower"]
+hard = "The spike of pocket-shaped bracts. The pleated blade."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/403463801"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/740793367/large.jpg"
+license = "CC BY 4.0"
+author = "Yu-Huang Wang (yuhuangwang)"
+sha256 = "c010b717899507e9347c8f0ad6ca9df29e91a3302271869bbb6d141a417ea3fa"
+width = 780
+height = 1024
+note = "One clump in a meadow: steep, broad, fresh green leaves on a short false stem, tips arching outward."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/145264045"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/249502216/large.jpeg"
+license = "CC BY 4.0"
+author = "Arthur Bruck (arthur-bruck)"
+sha256 = "9313db2456f9c78c7c2648cb239daff38b63fe0b9ecb66d21355d3258ed319fc"
+width = 771
+height = 1024
+note = "Clump from above: broad pleated leaves in all directions, pale midribs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/208894775"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/369641804/large.jpeg"
+license = "CC BY 4.0"
+author = "Pablo Cauã da Silva Toledo (pablocauapc)"
+sha256 = "1879d6eb59290dea07756e0bd09f86057ca6d1b2dc4cc363322cfdb1df4d1f49"
+width = 1024
+height = 771
+note = "Leaf blades from close by: fine, slanting, parallel side veins, pointed tip, no purple stripe."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/198237574"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349351619/large.jpg"
+license = "CC0 1.0"
+author = "Paula Romano (paularomano)"
+sha256 = "c66ad3546ff63a35107ed9042e8a6e88d04a5a30b060c96ed4f6e9db9eea7cf1"
+width = 768
+height = 1024
+note = "Flower spike between the leaves: green, pocket-shaped lower bracts, white spreading ones on top."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/337304880"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/613144231/large.jpg"
+license = "CC BY 4.0"
+author = "Cristina Sininho Sa (cristinasininhosa)"
+sha256 = "eb16148a52a855278c393780f440a375986059e5c9a41d5d6b4a71afa74c57ad"
+width = 768
+height = 1024
+note = "Spike from the side: white star of upper bracts, green pockets below with small yellow flowers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/100768608"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/168216099/large.jpeg"
+license = "CC0 1.0"
+author = "Agnes Trekker (agnestrekker)"
+sha256 = "1179e36fe3e43a3adf2f22ab87b043e87f44756e457f205545c186aaa0d93665"
+width = 1024
+height = 705
+note = "Spike with pale green pockets and white top beside the thick, light green, ribbed leaf stalk."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.5
+source = "https://plantuse.plantnet.org/en/Curcuma_longa_(PROTA)"
+quote = "up to 1(–1.5) m tall [the lower end is a judgement for a grown plant]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.7
+source = "https://plantuse.plantnet.org/en/Curcuma_longa_(PROTA)"
+quote = "blade oblong-lanceolate, 7–70 cm × 3–18 cm [the lowest leaves of a shoot are far smaller; the lower end is that of a grown leaf]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.08
+max = 0.18
+source = "https://plantuse.plantnet.org/en/Curcuma_longa_(PROTA)"
+quote = "blade oblong-lanceolate, 7–70 cm × 3–18 cm [see leaf_length]"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://plantuse.plantnet.org/en/Curcuma_longa_(PROTA)"
+quote = "Inflorescence a terminal spike up to 20 cm long, erect, appearing between the leaf sheaths [the lower end from https://plants.ces.ncsu.edu/plants/curcuma-longa/: spikes of 4-6 inches]"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.05
+max = 0.075
+source = "https://plantuse.plantnet.org/en/Curcuma_longa_(PROTA)"
+quote = "bracts elliptical-lanceolate, 5–7.5 cm × 2.5 cm"
+
+[[trait]]
+name = "leaves_per_shoot"
+unit = "count"
+min = 6
+max = 10
+source = "https://tropical.theferns.info/viewtropical.php?id=Curcuma+longa"
+quote = "It has a short stem and 6 - 10 tufted leaves"

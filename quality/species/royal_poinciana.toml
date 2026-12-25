@@ -1,0 +1,157 @@
+species = "Delonix regia"
+genus = "Delonix"
+name = "Royal poinciana"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Dry forest on limestone in Madagascar; planted for shade and blossom in streets, parks and gardens all over the tropics, very commonly in South and Southeast Asia."
+spacing_m = [8.0, 14.0]
+
+[look]
+habit = "A flat-topped umbrella, wider than it is high, on a short trunk that parts low. In full bloom the whole roof of the crown is scarlet, with little green below it. Young trees are vase-shaped; old ones are wide shallow domes with drooping rims."
+branching = "A few long, strong, smooth limbs leave the trunk 1 to 3 m up, sweep outward in arches and divide into tiers of nearly level branches. Twigs are stout."
+bark = "Smooth, pale grey to light brown, slightly roughened and spotted with corky dots when old. The foot is swollen, with surface roots and low buttresses."
+leaves = "Twice pinnate and fern-like, 30 to 50 cm long, with 20 to 40 side stalks (pinnae) to a leaf, each with 10 to 25 pairs of small oblong leaflets of about 1 cm; light, bright green, paler below."
+flowers_fruit = "Loose upright clusters at the ends of twigs; each flower 8 to 11 cm across with four spreading, spoon-shaped, scarlet to orange-red petals with crinkled edges on thin stalks, and a fifth upright one that is white or yellow with red spots; ten long red stamens. Flat, woody, strap-shaped pods up to 60 cm long and 5 cm wide, green, then dark brown, that hang on the tree for months."
+seasons = "Bare or thin at the end of the dry season. Blooms April to June in South Asia, before and with the new leaves. Dense green in summer and autumn. Leaflets turn yellow and fall in the dry season; the long black-brown pods stay."
+recognise = ["a wide flat umbrella covered in scarlet blossom", "fern-like, twice-divided, bright green leaves", "long, hanging, woody, strap-shaped pods", "smooth pale grey trunk that parts low into sweeping limbs"]
+confused_with = "Jacaranda has similar leaves but lavender flowers and round flat capsules. African tulip tree (Spathodea) has once-divided leaves with big leaflets and is upright. Flame tree (Butea monosperma) has leaves of three round leaflets and beak-shaped orange flowers on bare, crooked branches."
+
+[build]
+closest = "rain_tree"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "The fifth, white-spotted petal: all petals of a tree blossom share one colour. The flower mass must sit on top of the crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/41000880"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/65005817/large.jpeg"
+license = "CC BY 4.0"
+author = "Frank Dietze (frankdietze)"
+sha256 = "2a7de58760f9407aa7ded4a3c45af010b9d1bb3685a7aaeb0caee0f336bd56f2"
+width = 1024
+height = 683
+note = "Tree in full bloom by a road: a wide, flat, scarlet roof on a short trunk that parts low, hardly any leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/148482423"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/255705856/large.jpg"
+license = "CC0 1.0"
+author = "Irene (aparrot1)"
+sha256 = "fcf957d2b582614d6d7b79be1e1230bc95f0299e976f5016e5ee6dfa03d3fb85"
+width = 1024
+height = 768
+note = "Grown tree in full leaf: much wider than high, feathery bright green tiers down to 2 m."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/13962376"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/20640235/large.jpeg"
+license = "CC BY 4.0"
+author = "Annika Lindqvist (annikaml)"
+sha256 = "e947e20bd78a79b5173db571528054c3dfc240c12a4d20acb5276117eb5616d5"
+width = 1024
+height = 768
+note = "Leafless old umbrella in the dry season with hundreds of dark hanging pods, short thick trunk with spreading surface roots."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/148337007"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/255423883/large.jpeg"
+license = "CC BY 4.0"
+author = "Rob Foster (rob21)"
+sha256 = "e335cde9ff0b2d992bc161a6228d057f0ab1d8c00e98f5cbbac9e4ee421d36f4"
+width = 683
+height = 1024
+note = "Smooth, pale grey trunks with faint spots, level grey limbs above."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/92086003"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/152416117/large.jpg"
+license = "CC0 1.0"
+author = "Bill Michalek (billmarkm)"
+sha256 = "d19bb5c246f3336b62d04105b4c91f403763b0019a257123219dc1972e4cf095"
+width = 768
+height = 1024
+note = "One leaf held by its tip: fern-like, twice divided, with over twenty pairs of narrow side stalks full of small oblong leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/92086003"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/152415915/large.jpg"
+license = "CC0 1.0"
+author = "Bill Michalek (billmarkm)"
+sha256 = "d90092a79de8a211dc6a6c050dad6409be8a40a070432c2d72957db92c749986"
+width = 768
+height = 1024
+note = "Flowers from close by: scarlet, spoon-shaped petals on thin stalks, one with a pale blotch, long red stamens, green buds."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/255182157"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/457252369/large.png"
+license = "CC BY 4.0"
+author = "smeckert (smeckert)"
+sha256 = "b218d6e1f9dedd641993a9a17305201b282daea8a58332bdd5c42335c9300ccf"
+width = 1024
+height = 658
+note = "Long, flat, woody, dark brown pods that hang under level sprays of feathery leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 14.0
+source = "https://en.wikipedia.org/wiki/Delonix_regia"
+quote = "it usually grows to a modest height (mostly 5 m or 15 ft , but it can reach a maximum height of 12 m or 40 ft ) but spreads widely [https://tropical.theferns.info gives 10 - 18 metres, so the upper end is set between]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.0
+max = 18.3
+source = "https://gardeningsolutions.ifas.ufl.edu/plants/trees-and-shrubs/trees/royal-poinciana/"
+quote = "Your tree could reach a mature height of 40 feet — with a canopy 40 to 60 feet wide. [converted; the lower end is lowered for trees that are not yet 12 m high]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.8
+source = "https://tropical.theferns.info/viewtropical.php?id=Delonix+regia"
+quote = "with a large, buttressed bole that can attain a girth of up to 2 metres [2 m girth is 0.64 m across; the rest is a judgement for the swollen foot]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.5
+source = "https://en.wikipedia.org/wiki/Delonix_regia"
+quote = "Each leaf is 30–50 cm (12–20 in) long with 20 to 40 pairs of primary leaflets or pinnae"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.08
+max = 0.11
+source = "https://en.wikipedia.org/wiki/Delonix_regia"
+quote = "four spreading scarlet or orange-red petals forming a diameter up to 8–11 cm (3–4 in) long"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://en.wikipedia.org/wiki/Delonix_regia"
+quote = "They can be up to 60 cm (24 in) long and 5 cm (2 in) wide. [the lower end is a judgement from the photos]"
+
+[[trait]]
+name = "leaflet_pairs_per_pinna"
+unit = "count"
+min = 10
+max = 20
+source = "https://en.wikipedia.org/wiki/Delonix_regia"
+quote = "each divided into 10–20 pairs of secondary"

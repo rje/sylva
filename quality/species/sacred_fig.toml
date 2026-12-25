@@ -1,0 +1,157 @@
+species = "Ficus religiosa"
+genus = "Ficus"
+name = "Sacred fig"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Foothill forest from the Himalaya to southern China and Vietnam; planted at temples, shrines and in village squares all over South and Southeast Asia."
+spacing_m = [10.0, 20.0]
+
+[look]
+habit = "A large, wide-crowned tree on a short and massive trunk that looks as if it were made of several fused columns. The crown is broad, irregular and rather open, with foliage in big heaps at the ends of long limbs and sky between them. Unlike the banyan it lets down no pillar roots."
+branching = "The trunk parts low into a handful of very thick, ascending limbs, which divide again and again and bend outward. Twigs are stout and smooth, each ending in a long pointed bud; leaves hang from them on long thin stalks."
+bark = "Smooth, pale grey, with a brownish or pinkish tone, flaking in thin irregular patches on old trees; the trunk is fluted by ribs that run up from the roots."
+leaves = "Heart-shaped, 10 to 17 cm long and 8 to 12 cm wide, drawn out into a thin tail (drip tip) that is a quarter to a third of the length. Edge smooth, slightly wavy. Thin leather, glossy green above with pale yellowish veins, paler below. The thin stalk of 6 to 10 cm is flexible, so the leaves dangle and flutter in the slightest wind."
+flowers_fruit = "Small round figs of 10 to 15 mm without stalk, in pairs in the leaf axils, green, ripening pink, purple or black. The flowers are hidden inside."
+seasons = "Briefly leafless or thin in the dry season, about February to April. New leaves come out glossy pink, copper and red, and turn pale green and then deep green within weeks. Figs in May and June and again in autumn."
+recognise = ["heart-shaped leaves with a long thin tail", "leaves dangling on long thin stalks", "pale, massive, fluted trunk that looks like fused columns", "coppery pink new leaves"]
+confused_with = "Banyan (Ficus benghalensis) has oval leaves with a blunt tip and pillar roots from its limbs. Black poplar and quaking aspen have dangling leaves too, but toothed, without the tail and on trees with a straight stem."
+
+[build]
+closest = "banyan_fig"
+parts = ["trunk", "leaf", "fruit"]
+hard = "The long drip tip needs an outline with many points near the end. The fluted trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/157441610"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/272226054/large.jpeg"
+license = "CC BY 4.0"
+author = "Malaika Mathew Chawla (malaika_mmc)"
+sha256 = "402abd9aca972f681790181e3402f2bc7b7b8f9d142b64eed29ef6fefc990416"
+width = 768
+height = 1024
+note = "Planted tree seen from below: ribbed pale trunk that parts into steep, thick limbs, leaves in heaps at the ends, sky between."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/113736804"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192134859/large.jpg"
+license = "CC BY 4.0"
+author = "Yoav Daniel Bar-Ness (yoavdanielbarness)"
+sha256 = "77f0a254cb8201909db09685c6ef860152cb174e901ae84abdadd536de9edad1"
+width = 1024
+height = 768
+note = "Very old tree at a shrine: a mass of long ascending limbs from one short trunk, people below for scale."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/69304413"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/112437040/large.jpeg"
+license = "CC BY 4.0"
+author = "Lauren McLaurin (mcferny)"
+sha256 = "185769296208bb47092db9f36c0347c45612e910dbd84bb6c800a0b6659b6139"
+width = 1024
+height = 683
+note = "Pale grey-brown, smooth bark with whitish flaking patches on trunk and limb, hanging sprays of leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/12520769"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/18078733/large.jpeg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "727fc7714f883ec127c4a46bc77f398d4db5e5f6aeeec646f4a8c176f94c3337"
+width = 1024
+height = 768
+note = "One leaf on a hand: heart-shaped, dark, with a thin tail of about a quarter of its length."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/280480426"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/503762465/large.jpeg"
+license = "CC0 1.0"
+author = "Alex G (alex67119)"
+sha256 = "5f639904098a7c9ca57266705f8a87f3511b570daf55dd0f6dcc32f380b1fb67"
+width = 576
+height = 1024
+note = "Fresh green leaves that hang from long, thin, pale stalks, pale midrib and side veins clear."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/102012303"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170447761/large.jpeg"
+license = "CC BY 4.0"
+author = "Suhel Quader (suhelq)"
+sha256 = "6c3a4dd07d2741281b83159b93801de3a58efa330cfd0d4710fb74a5d06c0b96"
+width = 1024
+height = 1024
+note = "New leaves in glossy red, copper and yellow-green, all hanging, on bare grey twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/12520769"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/18078692/large.jpeg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "a3835896015d3c802e4a4b3b899d1d0561d1a460b8a740dc4b4094fac680529a"
+width = 1024
+height = 768
+note = "Twig with stalkless figs in pairs at the leaf bases, green and ripe dark red; stout smooth twig, long pale leaf stalks."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 30.0
+source = "https://en.wikipedia.org/wiki/Ficus_religiosa"
+quote = "up to 30 m (98 ft) tall and with a trunk diameter of up to 3 m (9.8 ft) [the lower end is a judgement for a grown planted tree; PROSEA gives up to 20 m]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Ficus_religiosa"
+quote = "with a trunk diameter of up to 3 m (9.8 ft) [the lower end is a judgement]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.17
+source = "https://en.wikipedia.org/wiki/Ficus_religiosa"
+quote = "they are 10–17 cm (3.9–6.7 in) long and 8–12 cm (3.1–4.7 in) broad"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.08
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Ficus_religiosa"
+quote = "they are 10–17 cm (3.9–6.7 in) long and 8–12 cm (3.1–4.7 in) broad"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Ficus_religiosa"
+quote = "with a 6–10 cm (2.4–3.9 in) petiole"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://plantuse.plantnet.org/en/Ficus_religiosa_(PROSEA)"
+quote = "Figs axillary, paired, sessile, subglobose, 10-15 mm in diameter"
+
+[[trait]]
+name = "side_vein_pairs"
+unit = "count"
+min = 6
+max = 9
+source = "https://plantuse.plantnet.org/en/Ficus_religiosa_(PROSEA)"
+quote = "with 6-9 pairs of lateral veins"

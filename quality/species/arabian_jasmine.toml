@@ -1,0 +1,127 @@
+species = "Jasminum sambac"
+genus = "Jasminum"
+name = "Arabian jasmine"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Gardens, temple courts and flower fields in warm, humid climates; probably from India. National flower of the Philippines (sampaguita) and one of those of Indonesia (melati)."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A loose, leafy, evergreen shrub of many thin stems from one foot, half a metre to 1.5 m high when it stands alone, with long shoots that arch over or lean on their neighbours; with a support it scrambles to 3 m. Clipped in fields and pots it is a low dense mound."
+branching = "Thin, downy, green, round shoots with opposite leaves; long straggling shoots stand out from the outline and root where they touch the ground."
+bark = "Thin, pale grey-brown on old stems; young stems green and downy."
+leaves = "Opposite or in threes, simple, broadly oval, blunt or with a short point, 2.5 to 9 cm long and 2 to 6.5 cm wide, almost without stalk, smooth-edged and a little wavy, shiny dark to mid-green with sunken side veins."
+flowers_fruit = "Pure white, waxy, strongly scented flowers of 2 to 3 cm with 5 to 9 or more rounded, blunt petals, in groups of 3 to 12 at the ends of shoots; long pointed white buds; the thin green teeth of the calyx stand up round them. Many garden plants have double flowers like tiny roses. They fade to pinkish purple."
+seasons = "Evergreen. Flowers all year in the tropics, most from March to October; hardly in winter in cooler places."
+recognise = ["pure white, waxy flowers with blunt, rounded petals in small groups at the shoot ends", "broad, shiny, opposite, single leaves", "long pointed white buds among the open flowers", "loose shrub with long, thin, arching green shoots"]
+confused_with = "Common jasmine (Jasminum officinale) and Spanish jasmine have leaves of five to nine narrow leaflets. Orange jessamine (Murraya) has leaves of small alternate leaflets. Gardenia has much larger flowers and thicker, glossier leaves."
+
+[build]
+closest = "japanese_camellia"
+parts = ["stem", "leaf", "flower"]
+hard = "The straggling long shoots beyond a dense mound."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/16062042"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/24050739/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Ong Jyh Seng (ongzi)"
+sha256 = "acee2296a6b09ab364a4045db424f1e386ca7156a9923d1a4fe6e7b5ce722389"
+width = 1024
+height = 576
+note = "Bush in flower: broad, light green leaves in pairs all over, white flowers and buds in small groups."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/65316258"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/105105918/large.jpeg"
+license = "CC BY 4.0"
+author = "Sabarni Sarker (sabarnisarker)"
+sha256 = "ec9ea3aa148079fb9a8f5aef7908b7b2d221fc6dc9866ffdf524a79a7a49ee95"
+width = 1024
+height = 768
+note = "Dense, dark green, scrambling bush with a few white flowers."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/53695221"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/85413333/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Manoj Karingamadathil (manojkmohan)"
+sha256 = "b75cca82f858c99dd5fce3d5a3b0802bf4165e1ea07304585e12e6118bbe5eff"
+width = 768
+height = 1024
+note = "Young shoots with opposite, broadly oval, pointed leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/327917322"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594117745/large.jpg"
+license = "CC BY 4.0"
+author = "Pratyoosh S. (pratyoosh)"
+sha256 = "6680ac69b9963f8ce6a7d850fd5cf14ed4b2747788da1975a4436e61d082cbdb"
+width = 771
+height = 1024
+note = "Open flower: seven or eight blunt white petals, and seed heads with many long, thin sepal teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/58983162"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/94205318/large.jpeg"
+license = "CC BY 4.0"
+author = "Nathasha K V (nathasha_kv)"
+sha256 = "e6a10367172e931e3ce4ad50bfcd6626a52f8acd8da1014ad42abeacba6cc4ab"
+width = 1024
+height = 664
+note = "Two flowers and groups of fat white buds over glossy, dark, waxy leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Jasminum_sambac"
+quote = "evergreen vine or shrub reaching up to 0.5 to 3 m (1.6 to 9.8 ft) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.125
+source = "https://en.wikipedia.org/wiki/Jasminum_sambac"
+quote = "The leaves are ovate , 4 to 12.5 cm (1.6 to 4.9 in) long and 2 to 7.5 cm (0.79 to 2.95 in) wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.075
+source = "https://en.wikipedia.org/wiki/Jasminum_sambac"
+quote = "The leaves are ovate , 4 to 12.5 cm (1.6 to 4.9 in) long and 2 to 7.5 cm (0.79 to 2.95 in) wide"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Jasminum_sambac"
+quote = "with a white corolla 2 to 3 cm (0.79 to 1.18 in) in diameter with 5 to 9 lobes"
+
+[[trait]]
+name = "petals_per_flower"
+unit = "count"
+min = 5
+max = 9
+source = "https://en.wikipedia.org/wiki/Jasminum_sambac"
+quote = "with a white corolla 2 to 3 cm (0.79 to 1.18 in) in diameter with 5 to 9 lobes"
+
+[[trait]]
+name = "corolla_tube_length"
+unit = "m"
+min = 0.007
+max = 0.015
+source = "https://plantuse.plantnet.org/en/Jasminum_sambac_(PROSEA)"
+quote = "corolla tube 7-15 mm long, with 5-many lobes, oval or oblong, 8-15 mm long"

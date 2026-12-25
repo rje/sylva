@@ -1,0 +1,165 @@
+species = "Cassia fistula"
+genus = "Cassia"
+name = "Golden shower tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Deciduous monsoon forest of India, Sri Lanka and Southeast Asia; planted along streets, at temples and in gardens. National tree and flower of Thailand."
+spacing_m = [5.0, 9.0]
+
+[look]
+habit = "A small to medium, rather open tree with a slender, often forked trunk and an upright, loose, irregular to rounded crown. In bloom the whole crown is hung with long yellow chains, and the few young leaves hardly show."
+branching = "Limbs ascend and spread, thin and rather sparse; twigs are smooth and hang a little under the flowers."
+bark = "Smooth, pale grey to greenish grey when young; darker, brown-grey and rough with small scales on old trunks."
+leaves = "Pinnate without an end leaflet, 15 to 60 cm long, with 3 to 7 pairs of large, oval, pointed leaflets of 7 to 12 cm by 4 to 8 cm; smooth-edged, thin leather, bright shiny green above, paler below. New leaves are coppery to pale green."
+flowers_fruit = "Loose hanging chains, 20 to 40 cm long, sometimes 60, of bright golden-yellow flowers of 4 to 7 cm on long thin stalks, the round buds at the tip; five rounded petals and three long, curved, thread-like stamens. Straight, round, stick-like pods, 20 to 60 cm long and 1.5 to 2 cm thick, green, later black-brown, hang all winter."
+seasons = "Drops its leaves for a short time in the dry season (March and April); blooms from April to June with or just before the new leaves. Dense green from June. Black pods hang from autumn to spring."
+recognise = ["long, loose, hanging chains of golden-yellow flowers over the whole crown", "round, black, stick-like pods half a metre long", "leaves of few, large, oval leaflets without one at the end", "smooth pale bark and an open, light crown"]
+confused_with = "Laburnum has leaves of three leaflets, smaller pea flowers and short flat pods. Yellow poinciana (Peltophorum) has upright flower spikes and fine, twice-divided leaves. Siamese cassia has upright clusters and small leaflets."
+
+[build]
+closest = "black_locust"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Hanging chains with flowers of 5 cm: heavy in triangles. The three long, curved stamens cannot be drawn on a tree's blossom."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/153163153"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/264504318/large.jpeg"
+license = "CC BY 4.0"
+author = "Tejas M (tejaspm)"
+sha256 = "8efc1feeeb57631142af9faba2b783269ba13939f6caed7609ac0adbd5be3d42"
+width = 1024
+height = 766
+note = "Small tree in bloom in an open field: thin, dark, bent trunk, open crown hung with golden chains, few leaves, some old black pods."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/290649044"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/522877947/large.jpg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "1a1633761a72f62d56c14860dd71ea91b1292e5e2f1e20d1fccac10d4070ea28"
+width = 1024
+height = 768
+note = "Tree in full bloom in mist: the whole crown is yellow, upright and loose."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/151241188"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/260923061/large.jpg"
+license = "CC BY 4.0"
+author = "Lisa Hester (lisahester)"
+sha256 = "44433f0abf134f97d3799a17f281f803a80ec93920dc87bda654189266e612c0"
+width = 768
+height = 1024
+note = "Pale grey, smooth limb and trunk, and one hanging chain with open flowers above and round buds below."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/133278202"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/226996478/large.jpeg"
+license = "CC BY 4.0"
+author = "Caleb Catto (calebcatto)"
+sha256 = "22e0e5a1609d9155bbfa645ea55930b5dfa34e973c9c016263d1ff8270e5d949"
+width = 771
+height = 1024
+note = "Hanging leaves of four to six pairs of large, oval, pointed leaflets, fresh green, without one at the end."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/50350676"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/79950978/large.jpeg"
+license = "CC BY 4.0"
+author = "Ben Machado (bennypoo)"
+sha256 = "9278f9846d33df1abf19234e446ce9713e84530cc6eee5b00067000e7f1546f7"
+width = 1024
+height = 768
+note = "Open flower and round buds: five rounded, clear yellow petals, three long curved stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/162575218"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/281118609/large.jpg"
+license = "CC BY 4.0"
+author = "avocat (avocat)"
+sha256 = "aced6ae81fcaf4a2e3c660a84e7dd86b8cf94e05ce2950762489b5721d29ec2c"
+width = 1000
+height = 978
+note = "Winter: masses of straight, black, stick-like pods half a metre long on a thinly leaved crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/290649044"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/522877964/large.jpg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "50ebfa25d4691a0b8490fa377fb294fcf372332b07f96c6e801506bb19bc235b"
+width = 1024
+height = 768
+note = "Pale grey, nearly level branches with dense rows of hanging chains."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 8.0
+max = 20.0
+source = "https://en.wikipedia.org/wiki/Cassia_fistula"
+quote = "growing to 10–20 m (33–66 ft) tall with fast growth [the lower end after PROTA, a small tree up to 15 m tall, for a planted tree]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.5
+source = "https://tropical.theferns.info/viewtropical.php?id=Cassia+fistula"
+quote = "The bole can be 40 - 50cm in diameter [the lower end is a judgement for a planted tree]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.6
+source = "https://en.wikipedia.org/wiki/Cassia_fistula"
+quote = "The leaves are deciduous , 15–60 cm (6–24 in) long"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.07
+max = 0.12
+source = "https://plantuse.plantnet.org/en/Cassia_fistula_(PROTA)"
+quote = "leaflets ovate-oblong, 7–12 cm × 4–8 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://plantuse.plantnet.org/en/Cassia_fistula_(PROTA)"
+quote = "leaflets ovate-oblong, 7–12 cm × 4–8 cm"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://plantuse.plantnet.org/en/Cassia_fistula_(PROTA)"
+quote = "pendulous, lax raceme, 20–40(–60) cm long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Cassia_fistula"
+quote = "each flower 4–7 cm ( 1 + 5 ⁄ 8 – 2 + 3 ⁄ 4 in) diameter with five yellow petals of equal size"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://plantuse.plantnet.org/en/Cassia_fistula_(PROTA)"
+quote = "Fruit a pendulous cylindrical pod 20–60 cm × 1.5–2 cm"

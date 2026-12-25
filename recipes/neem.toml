@@ -1,0 +1,133 @@
+# Neem (Azadirachta indica). Dense round crown of drooping feathery leaves with curved saw-toothed leaflets, on a short stout dark trunk.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/neem.toml.
+
+id = "neem"
+display_name = "Neem (Azadirachta indica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 28111
+age = 1.0
+season = "summer"
+
+[growth]
+height = 12.5                     # full height (m)
+crown_radius = 5.3                # horizontal crown radius (m)
+crown_base = 0.24                 # height share where limbs begin
+trunk_radius = 0.3               # base trunk radius (m)
+max_branches = 560                # detail of the crown: about three points of light each
+gnarl = 0.4                       # crookedness [0..1]
+trunk_lean = [0.05, 0, 0.03]    # normalized trunk lean offset
+root_flare = 0.45                 # basal flare strength [0..1.2]
+flare_lobes = 6
+max_order = 4
+exposed_roots = 4                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"            # drawn bark
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.87
+displacement_amp = 0.012          # relief of the mesh (m)
+displacement_freq = 9.0
+base_moss = 0.04                   # moss at the foot [0..1]
+base_color = [0.17, 0.145, 0.12]
+crevice_color = [0.06, 0.048, 0.04]
+upper_color = [0.2, 0.175, 0.145]  # upper trunk and limbs
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 29.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false
+prototype_count = 14
+leaves_per_prototype = 12         # leaves per metre of shoot
+leaf_length = 0.3                # leaf length without its stalk (m)
+leaf_width = 0.145                # leaf width (m)
+twig_length = 0.55                 # length of a twig (m)
+canopy_density = 1.05             # twigs per fork of the outer branches
+summer_color = [0.036, 0.098, 0.024]
+spring_color = [0.085, 0.17, 0.035]
+autumn_color = [0.05, 0.115, 0.028]
+sss_color = [0.3, 0.48, 0.1]     # light through the leaf
+roughness = 0.34
+twig_color = [0.2, 0.16, 0.11]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+leader = 0                     # height share up to which one stem runs
+limbs = [5, 7]                    # main limbs
+limb_rise = [0.8, 0.95]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.65, 0.92]
+limb_taper = 0.25
+arch = 0.2
+belt = 0.36                        # height of the widest part of the crown
+dome = 0.44                       # below 0.5 a full dome, above it a cone
+billows = 36
+billow_size = [0.17, 0.3]
+gaps = 0.06                        # share of missing billows
+inner = 0.06
+skirt = [1.4, 0.6]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0065
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.65]
+radius = [0.0052, 0.0034]
+wander = 0.14
+leaf_angle = 58
+leaf_hang = 0.32
+flat = 0.05                        # 1 = leaves and shoots in one plane
+bunched = 0.55
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.05, 0.04, 0.4], [0.18, 0.18, 0.9], [0.34, 0.34, 1.0], [0.56, 0.56, 0.78], [0.78, 0.78, 0.42], [0.92, 0.92, 0.15], [1.0, 1.0, 0]] }
+petiole = 0.045                   # leaf stalk (m)
+fold = [0.03, 0.2]
+sag = [0.12, 0.34]
+divided = { pairs = [5, 7], end = true, leaflet = [0.081, 0.0245], angle = 62.0, droop = 0.4, taper = 0.12 }
+veins = [8, 1, 0.5]          # pairs of side veins, lean, strength
+teeth = { count = 6, depth = 0.22, lean = 0.85 }
+
+[[broadleaf.fruit]]                # airy sprays of tiny white stars
+kind = "blossom"
+hold = "panicle"
+length = 0.0055
+width = 0.0028
+petals = 5
+cup = 0.15
+count = [11, 16]
+stalk = 0.2
+every = 0.9
+chance = 0.45
+everywhere = 0.2
+spring = [0.8, 0.79, 0.68]
+center = [0.72, 0.7, 0.4]
+
+[[broadleaf.fruit]]                # olive-like fruit, green to yellow
+kind = "drupe"
+hold = "panicle"
+length = 0.0165
+width = 0.0115
+count = [5, 10]
+stalk = 0.15
+every = 0.7
+chance = 0.6
+everywhere = 0.35
+summer = [0.3, 0.36, 0.07]
+
+[individuals]
+height = [9.6, 16]
+crown_radius = [4.3, 7]
+trunk_radius = [0.22, 0.42]
+leaf_length = [0.23, 0.36]
+leaf_width = [0.115, 0.16]
+leaflet_length = [0.066, 0.095]
+leaflet_width = [0.02, 0.031]
+petiole_length = [0.032, 0.06]

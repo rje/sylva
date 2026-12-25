@@ -1,0 +1,129 @@
+# Arabian Jasmine (Jasminum sambac). Loose shrub of thin arching green shoots with broad opposite leaves and small groups of waxy white flowers.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/arabian_jasmine.toml.
+
+id = "arabian_jasmine"
+display_name = "Arabian Jasmine (Jasminum sambac)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "arabian_jasmine"
+default_seed = 29101
+accent_roughness = 0.5          # flowers and fruit
+season = "summer"
+
+[growth]
+height = 1.25                      # target height (m)
+crown_radius = 0.62                # half the width (m)
+crown_base = 0.04                 # share of the height where foliage begins
+trunk_radius = 0.012               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.4                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "smooth_grey"
+base_color = [0.28, 0.23, 0.16]   # old wood
+crevice_color = [0.15, 0.12, 0.09]
+upper_color = [0.2, 0.23, 0.1]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = false
+leaf_length = 0.075
+leaf_width = 0.051
+twig_length = 0.3                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.042, 0.108, 0.026]
+spring_color = [0.07, 0.165, 0.034]
+autumn_color = [0.05, 0.125, 0.028]
+sss_color = [0.26, 0.44, 0.09]    # light through a leaf
+roughness = 0.28
+twig_color = [0.15, 0.2, 0.07]   # young shoots
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.12, 0.24, 0.045]
+flush = [0.5, 0.3, 0.1, 0]
+stems = 8
+base = 0.09
+fork = 0.6
+cone = 0
+heaps = 20
+apart = 0.3
+uneven = 0.95
+tall = 1.15
+spacing = 0.115
+upright = 0.5
+inside = 0.15
+shoot_radius = 0.0016
+side_shoots = 2
+internode = 0.04
+leaves = "spray"
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.1], [0.04, 0.03, 0.42], [0.12, 0.11, 0.76], [0.25, 0.24, 0.97], [0.4, 0.4, 1.0], [0.56, 0.56, 0.92], [0.71, 0.72, 0.73], [0.85, 0.86, 0.44], [0.94, 0.95, 0.19], [1.0, 1.0, 0.0]] }
+under = [0.075, 0.155, 0.042]
+petiole = 0.005
+fold = [0.03, 0.22]
+sag = [0.05, 0.3]
+veins = [5, 1, 0.8]
+
+[shrub.spray]
+per_node = 2
+open = [50.0, 80.0]
+bare = 0.08
+flat = 0.25
+side_angle = 46
+side_length = 0.55
+hang = 0.25
+
+[[shrub.bears]]                   # waxy white stars with blunt petals
+kind = "flower"
+place = "tips"
+seasons = ["spring", "summer", "autumn"]
+share = 0.75
+heads = 1
+count = 3
+stalk = 0.012
+foot_stalk = 0.006
+spread = 62.0
+length = 0.011
+width = 0.029
+petals = 8
+petal_width = 0.56
+open = 72.0
+sepals = 7
+sepal = 0.006
+color = [0.84, 0.84, 0.78]
+inner_color = [0.62, 0.68, 0.42]
+center_color = [0.66, 0.6, 0.3]
+stalk_color = [0.16, 0.24, 0.07]
+
+[[shrub.bears]]                   # long white buds
+kind = "berry"
+place = "tips"
+seasons = ["spring", "summer", "autumn"]
+share = 0.75
+heads = 3
+count = 4
+stalk = 0.012
+foot_stalk = 0.012
+spread = 50.0
+length = 0.017
+width = 0.0062
+sepals = 6
+sepal = 0.006
+color = [0.78, 0.8, 0.66]
+stalk_color = [0.16, 0.24, 0.07]
+
+[individuals]
+height = [0.85, 1.7]
+crown_radius = [0.45, 0.85]
+leaf_length = [0.058, 0.095]
+leaf_width = [0.04, 0.065]

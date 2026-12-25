@@ -1,0 +1,136 @@
+# Golden Shower Tree (Cassia fistula). A light open tree hung all over with long loose chains of golden flowers, later with round black pods half a metre long.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/golden_shower_tree.toml.
+
+id = "golden_shower_tree"
+display_name = "Golden Shower Tree (Cassia fistula)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 28607
+age = 1.0
+season = "spring"
+
+[growth]
+height = 10.5                     # full height (m)
+crown_radius = 3.9                # horizontal crown radius (m)
+crown_base = 0.24                 # height share where limbs begin
+trunk_radius = 0.17               # base trunk radius (m)
+max_branches = 360                # detail of the crown: about three points of light each
+gnarl = 0.42                       # crookedness [0..1]
+trunk_lean = [0.06, 0, 0.04]    # normalized trunk lean offset
+root_flare = 0.3                 # basal flare strength [0..1.2]
+flare_lobes = 6
+max_order = 4
+exposed_roots = 2                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"            # drawn bark
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.87
+displacement_amp = 0.004          # relief of the mesh (m)
+displacement_freq = 9.0
+base_moss = 0.05                   # moss at the foot [0..1]
+base_color = [0.27, 0.235, 0.19]
+crevice_color = [0.14, 0.12, 0.1]
+upper_color = [0.35, 0.33, 0.27]  # upper trunk and limbs
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 29.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true
+prototype_count = 14
+leaves_per_prototype = 9         # leaves per metre of shoot
+leaf_length = 0.33                # leaf length without its stalk (m)
+leaf_width = 0.19                # leaf width (m)
+twig_length = 0.62                 # length of a twig (m)
+canopy_density = 0.95             # twigs per fork of the outer branches
+summer_color = [0.06, 0.145, 0.034]
+spring_color = [0.12, 0.22, 0.045]
+autumn_color = [0.075, 0.15, 0.036]
+sss_color = [0.32, 0.5, 0.1]     # light through the leaf
+roughness = 0.36
+twig_color = [0.24, 0.22, 0.14]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+leader = 0.2                     # height share up to which one stem runs
+taper = 0.15
+limbs = [5, 7]                    # main limbs
+limb_rise = [0.95, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.65, 0.95]
+limb_taper = 0.4
+arch = 0.24
+belt = 0.48                        # height of the widest part of the crown
+dome = 0.4                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.2, 0.33]
+gaps = 0.26                        # share of missing billows
+inner = 0.05
+skirt = [1.6, 0.65]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0062
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.65]
+radius = [0.0052, 0.0034]
+wander = 0.2
+leaf_angle = 54.0
+leaf_hang = 0.35
+flat = 0.2                        # 1 = leaves and shoots in one plane
+bunched = 0.4
+spring_leaves = 0.3
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.05, 0.05, 0.42], [0.18, 0.18, 0.86], [0.38, 0.38, 1.0], [0.6, 0.6, 0.85], [0.8, 0.8, 0.5], [0.93, 0.93, 0.18], [1.0, 1.0, 0]] }
+petiole = 0.065                   # leaf stalk (m)
+fold = [0.02, 0.16]
+sag = [0.03, 0.2]
+divided = { pairs = [4, 6], end = false, leaflet = [0.1, 0.052], angle = 62.0, droop = 0.35, taper = 0.12 }
+veins = [14, 0.9, 0.5]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]                # long loose golden chains
+kind = "blossom"
+hold = "panicle"
+length = 0.029
+width = 0.021
+petals = 5
+cup = 0.3
+count = [26, 36]
+stalk = 0.44
+every = 0.9
+chance = 0.8
+everywhere = 0.78
+spring = [0.9, 0.66, 0.02]
+center = [0.72, 0.6, 0.06]
+
+[[broadleaf.fruit]]                # round black sticks
+kind = "drupe"
+length = 0.45
+width = 0.019
+bend = 0.02
+count = [1, 2]
+stalk = 0.05
+every = 0.6
+chance = 0.5
+everywhere = 0.14
+summer = [0.12, 0.2, 0.045]
+autumn = [0.04, 0.025, 0.018]
+winter = [0.032, 0.02, 0.015]
+
+[individuals]
+height = [8.6, 15]
+crown_radius = [3.1, 5.2]
+trunk_radius = [0.125, 0.235]
+leaf_length = [0.25, 0.45]
+leaf_width = [0.17, 0.24]
+leaflet_length = [0.084, 0.116]
+leaflet_width = [0.044, 0.066]
+petiole_length = [0.052, 0.078]

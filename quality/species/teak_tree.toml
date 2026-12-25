@@ -1,0 +1,146 @@
+species = "Tectona grandis"
+genus = "Tectona"
+name = "Teak"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Monsoon forest with a dry season in India, Burma, Thailand and Laos; grown in large plantations throughout the tropics."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A tall deciduous tree with a long, straight, cylindrical trunk and a rounded, open crown at the top. In plantations it is a slender pole with a narrow crown; in the open it is broader and branches lower. The huge leaves give it a coarse texture that can be seen from far away."
+branching = "One stem runs through most of the crown; limbs leave it at wide angles and turn up. Young branches are thick, square, channelled and covered in rusty felt."
+bark = "Greyish brown, thin, with shallow, long, narrow cracks and small scales that come off in strips; the foot is fluted or slightly buttressed on old trees."
+leaves = "Broadly oval, 20 to 60 cm long and 15 to 35 cm wide (still larger on young trees), narrowed into a stout stalk of 2.5 to 5 cm. In opposite pairs, each pair at right angles to the last. Rough like sandpaper above, dull mid-green; pale, greyish and felted below, with strong raised veins. Edge smooth, a little wavy. Young leaves are reddish and leave a red stain when crushed."
+flowers_fruit = "Wide, open, pyramid-shaped panicles up to 70 cm long above the leaves, with thousands of tiny white flowers. Then pale green, later straw-coloured, papery bladders of about 2 to 3 cm, each round one hard nut."
+seasons = "In northern months: flowers June to August. Fruit bladders pale green in autumn, brown in winter. Leafless from about January to April; the leaves turn yellow-brown before they fall. New leaves April to June."
+recognise = ["huge, rough, oval leaves in opposite pairs", "big, airy, cream-coloured flower panicles above the crown", "tall straight grey-brown trunk with fine lengthwise cracks", "papery pale bladders in open bunches"]
+confused_with = "Beechwood (Gmelina arborea) has heart-shaped, smaller, softer leaves and yellow flowers. Breadfruit has deeply cut leaves. Sal (Shorea robusta) has smooth glossy leaves that stand singly."
+
+[build]
+closest = "breadfruit"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The flower panicles: thousands of flowers of 5 mm must read as one pale, airy cloud without millions of triangles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/82661667"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/135692525/large.jpeg"
+license = "CC BY 4.0"
+author = "Sunny Joseph (sunnyjosef)"
+sha256 = "060e5a404e42d10a08434f2c80058ab473408f88371949661c56d9110bb2b77f"
+width = 1024
+height = 657
+note = "Tree in full bloom: rounded crown covered in big cream-white clouds of flower panicles over large leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/317216436"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/573189521/large.jpg"
+license = "CC BY 4.0"
+author = "Dr. Alexey Yakovlev (botalex)"
+sha256 = "1d1862c77539f63b0c3879a8067f634c81792905e4a1a31d893b72d890ffbea1"
+width = 768
+height = 1024
+note = "Row of grown trees: tall, upright, rounded crowns on straight pale trunks, panicles at the top."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/113736696"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192131999/large.jpg"
+license = "CC BY 4.0"
+author = "Yoav Daniel Bar-Ness (yoavdanielbarness)"
+sha256 = "e3ed871d58ea9e1720db2f193613818f36e9e532ebdc570d409e3af8e2c5fac7"
+width = 768
+height = 1024
+note = "Old trunk in the dry season: straight, pale grey-brown, thin bark with long shallow cracks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/178289663"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/310216012/large.jpeg"
+license = "CC BY 4.0"
+author = "nasua (nasua)"
+sha256 = "bf43289e914148b157606c380fc88f1d5c40181d2c444ae0f251d60b4b67b66f"
+width = 1024
+height = 576
+note = "Leafy branch: very large, broad, hanging leaves in pairs, wavy edges, paler felted lower sides."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/178289663"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/310216043/large.jpeg"
+license = "CC BY 4.0"
+author = "nasua (nasua)"
+sha256 = "6d8821f6bb5f27cb936a0a43a523746d868212835fffe4cf892fa5655091915c"
+width = 1024
+height = 576
+note = "Single leaf beside a foot: broad above the middle, narrowed into a thick stalk, strong side veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/190538882"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/334049638/large.jpeg"
+license = "CC0 1.0"
+author = "Meng-Ying Tsai (mengyingtsai)"
+sha256 = "c928070a577220d83e526d508f927e711c0c98fd348de3edbd9ec6b873c0cde7"
+width = 1024
+height = 683
+note = "Fruiting panicle: wide, repeatedly forked, thin brown stalks with round, pale green, papery bladders."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 40.0
+source = "https://plantuse.plantnet.org/en/Tectona_grandis_(PROTA)"
+quote = "Deciduous medium-sized to large tree up to 40(–50) m tall [the lower end is a judgement for a grown plantation tree]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 1.5
+source = "https://plantuse.plantnet.org/en/Tectona_grandis_(PROTA)"
+quote = "up to 150(–200) cm in diameter, at base fluted or with low buttresses [the lower end after https://tropical.theferns.info: 23.5 cm after 20 years]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://plantuse.plantnet.org/en/Tectona_grandis_(PROTA)"
+quote = "blade broadly ovate to elliptical-ovate or obovate, 20–60(–100) cm × 15–35(–50) cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.15
+max = 0.35
+source = "https://plantuse.plantnet.org/en/Tectona_grandis_(PROTA)"
+quote = "blade broadly ovate to elliptical-ovate or obovate, 20–60(–100) cm × 15–35(–50) cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://plantuse.plantnet.org/en/Tectona_grandis_(PROTA)"
+quote = "petiole 2.5–5 cm long, hairy"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.25
+max = 0.7
+source = "https://en.wikipedia.org/wiki/Teak"
+quote = "borne on 25–40 cm (10–16 in) long by 30 cm (12 in) wide panicles [the upper end from PROTA: a large terminal panicle up to 70 cm long]"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.003
+max = 0.006
+source = "https://plantuse.plantnet.org/en/Tectona_grandis_(PROTA)"
+quote = "Flowers bisexual, regular, 5–7-merous, small, 3–6 mm long"

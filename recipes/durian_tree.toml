@@ -1,0 +1,138 @@
+# Durian (Durio zibethinus). Cone-shaped tree with one straight stem and level boughs, hanging leaves that are dark above and coppery below, and big spiny green fruit.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/durian_tree.toml.
+
+id = "durian_tree"
+display_name = "Durian (Durio zibethinus)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 28807
+age = 1.0
+season = "summer"
+
+[growth]
+height = 13                     # full height (m)
+crown_radius = 3.7                # horizontal crown radius (m)
+crown_base = 0.17                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.2               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.2                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 620                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0, 0.015]    # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"             # drawn bark
+base_color = [0.2, 0.145, 0.11]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.09, 0.06, 0.045] # cracks, linear RGB [0..1]
+upper_color = [0.23, 0.175, 0.135]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.005          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.08                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 14.4                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 28
+leaves_per_prototype = 38         # leaves per metre of shoot
+leaf_length = 0.135                # leaf or needle length (m)
+leaf_width = 0.04                 # leaf or needle width (m)
+twig_length = 0.62                 # length of a twig (m)
+canopy_density = 1.15             # twigs per fork of the outer branches
+summer_color = [0.034, 0.078, 0.022] # linear RGB [0..1]
+spring_color = [0.05, 0.1, 0.026]
+autumn_color = [0.034, 0.078, 0.022]
+sss_color = [0.24, 0.34, 0.07]     # light through the leaf, linear RGB [0..1]
+roughness = 0.24
+twig_color = [0.23, 0.14, 0.08]
+
+[broadleaf.crown]
+fork = 1                       # lowest limb at this share of crown_base
+leader = 0.95                      # height share up to which one stem runs
+limbs = [22, 28]                    # main limbs
+limb_rise = [0.12, 0.5]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.8, 1]
+belt = 0.16                       # height of the widest part of the crown
+dome = 0.62                       # below 0.5 a full dome, above it a cone
+billows = 40
+billow_size = [0.16, 0.28]
+gaps = 0.08                       # share of missing billows
+inner = 0.06
+skirt = [1, 0.35]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0052
+taper = 0.35
+limb_taper = 0.6
+billow_flat = 0.55
+level = 0.3
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.6]
+radius = [0.004, 0.0018]
+wander = 0.1
+leaf_angle = 56
+leaf_hang = 0.6
+flat = 0.6                        # 1 = leaves and shoots in one plane
+bunched = 0                    # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.05], [0.07, 0.07, 0.5], [0.19, 0.19, 0.84], [0.33, 0.33, 0.99], [0.48, 0.48, 0.98], [0.63, 0.63, 0.82], [0.77, 0.77, 0.52], [0.87, 0.87, 0.22], [0.94, 0.94, 0.08], [1.0, 1.0, 0]] }
+petiole = 0.018
+fold = [0.12, 0.4]
+sag = [0.06, 0.28]
+petiole_color = [0.22, 0.15, 0.07]
+under = [0.3, 0.21, 0.09]        # paler or coloured lower side
+veins = [10, 0.6, 0.3]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]                # heavy fruit covered in sharp spines
+kind = "drupe"
+length = 0.23
+width = 0.175
+spines = [1700, 0.014]
+count = [1, 1]
+stalk = 0.09
+every = 0.1
+chance = 0.1
+everywhere = 0.009
+summer = [0.15, 0.17, 0.05]
+
+[[broadleaf.fruit]]                # hanging bunches of cream flowers
+kind = "blossom"
+hold = "umbel"
+length = 0.032
+width = 0.012
+petals = 5
+cup = 0.6
+count = [7, 14]
+stalk = 0.07
+every = 0.6
+chance = 0.45
+everywhere = 0.15
+winter = [0.78, 0.74, 0.58]
+center = [0.72, 0.66, 0.4]
+
+[individuals]
+height = [9.8, 20]
+crown_radius = [3, 5.2]
+trunk_radius = [0.145, 0.33]
+leaf_length = [0.112, 0.158]
+leaf_width = [0.033, 0.0435]
+petiole_length = [0.014, 0.024]

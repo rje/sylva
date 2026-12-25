@@ -1,0 +1,157 @@
+species = "Durio zibethinus"
+genus = "Durio"
+name = "Durian"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Lowland rainforest of Borneo, Sumatra and the Malay Peninsula; grown in orchards and village gardens in Thailand, Malaysia, Indonesia and the Philippines."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "In orchards a tall, pyramidal to cone-shaped tree with one straight trunk and many slender, nearly level branches in tiers, leafy from a few metres up. In the forest an old tree is a giant with a bare, buttressed trunk and an irregular crown."
+branching = "One leading stem to the top; numerous laterals leave it at wide angles, almost level, their outer twigs hanging. Foliage lies in flat, drooping sprays. The fruits hang from the bare inner part of the thick branches."
+bark = "Dark red-brown, peeling off in irregular flakes; on orchard trees grey-brown and rough with shallow vertical cracks."
+leaves = "Elliptical to lance-shaped with a thin drawn-out tip, 10 to 15 cm long and 3 to 4.5 cm wide, smooth-edged, leathery, folded a little along the midrib, hanging. Upper side glossy, dark olive green; lower side covered in silvery to golden-bronze scales, which gives the crown a coppery shimmer."
+flowers_fruit = "Big bunches of whitish, brushy flowers of 5 to 6 cm straight from the thick branches; round golden-brown buds of 2 cm. Fruits oval to round, up to 25 cm long and 20 cm across, green to yellowish brown, wholly covered in broad, sharp, pyramid-shaped spines of up to 1 cm, hanging from the branches on a thick stalk."
+seasons = "Evergreen. In Thailand flowers from December to February and fruit from April to July; in Malaysia the main crop is June to August."
+recognise = ["heavy, green, spiny fruits that hang from the bare branches", "narrow hanging leaves, dark and shiny above, golden bronze below", "cone-shaped tree with one stem and level branches"]
+confused_with = "Jackfruit and breadfruit have knobbly fruits without sharp spines and broad leaves. Mango has longer leaves, green on both sides, and a round crown without a leading stem."
+
+[build]
+closest = "breadfruit"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The fruits hang from the thick branches, while fruit in this builder hangs from leafy twigs. The spines are pyramids that touch each other, not bristles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/9830477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/13460130/large.jpeg"
+license = "CC BY 4.0"
+author = "Jason Alexander (jasonalexander)"
+sha256 = "8303eeee732809c3324990cdce890c0baf7fd87c28374f5a7d8fe070ff9775f7"
+width = 512
+height = 384
+note = "Broad cone of a crown with many nearly level limbs, dark green, thin at the edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/102066937"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170548527/large.jpeg"
+license = "CC BY 4.0"
+author = "Samuel Lee (samuel_lee)"
+sha256 = "9263a1ef7dda25286e0fad475cc20bc79a526a2a85e83a594ba3caef8f336e4c"
+width = 768
+height = 1024
+note = "Tall old tree above the forest: straight bare trunk, small, layered, dark crown."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/328169797"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594615782/large.jpg"
+license = "CC BY 4.0"
+author = "Jiro Iguchi (jiroiguchi)"
+sha256 = "dfdf84bb67d3a0ae1e7f19174717b6d0a3b6604b3acac9792d00cab6a5b29715"
+width = 1024
+height = 768
+note = "Pale, scaly trunk pieces and dark, rough, nearly level limbs, with three fruits hanging right under one of them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/39649371"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/62924805/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "4370772867e497866f263e9145cc36cdaad1b36d64e09a5e2e2a916663b9fbcb"
+width = 768
+height = 1024
+note = "Glossy, dark green, oblong leaves with a sudden thin tip, in two rows on a brown twig, coppery below."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/335212592"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/608917832/large.jpg"
+license = "CC BY 4.0"
+author = "Zheng-An Wang (anglerfish890)"
+sha256 = "a06287533b9fb1d36aae70414a9eb61f8941c27f7aa0899ebfefe23e710f1d61"
+width = 768
+height = 1024
+note = "Young leaves with a coppery-golden lower side beside open green ones."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/9830477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/13460127/large.jpeg"
+license = "CC BY 4.0"
+author = "Jason Alexander (jasonalexander)"
+sha256 = "a6c467c7a3869522012699985e550a5f1fc38d66625ea12581364d824dc84fa9"
+width = 512
+height = 384
+note = "Bunch of brownish green, thorny fruits right on thick limbs near the trunk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/127318081"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/216138326/large.jpg"
+license = "CC BY 4.0"
+author = "Cheongweei Gan (gancw1)"
+sha256 = "59bca2a22750fbc0678ac01f6f485026614e30bbbc51c2b4717274e198677e59"
+width = 1024
+height = 768
+note = "Hanging cluster of round green flower buds on a thick bare branch."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 8.0
+max = 40.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Durio+zibethinus"
+quote = "can eventually reach a height of 25 - 40 metres, though generally only growing up to 12 metres in cultivation [the lower end is a judgement for a grown orchard tree]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 1.2
+source = "https://tropical.theferns.info/viewtropical.php?id=Durio+zibethinus"
+quote = "The bole can be 50 - 120cm in diameter, forming buttresses [the lower end is a judgement for an orchard tree]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.17
+source = "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)"
+quote = "Leaves alternate, elliptical to lanceolate, 10-15(-17) cm × 3-4.5(-12.5) cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.045
+source = "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)"
+quote = "Leaves alternate, elliptical to lanceolate, 10-15(-17) cm × 3-4.5(-12.5) cm"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)"
+quote = "up to 25 cm long and 20 cm diameter, green to brownish [the lower end from Wikipedia, which gives 15–25 cm in diameter]"
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.004
+max = 0.01
+source = "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)"
+quote = "covered with numerous broadly pyramidal, sharp, up to 1 cm long spines [the lower end is a judgement from the photos]"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.05
+max = 0.06
+source = "https://plantuse.plantnet.org/en/Durio_zibethinus_(PROSEA)"
+quote = "flowers 5-6 cm long, about 2 cm in diameter"

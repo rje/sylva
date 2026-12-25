@@ -1,0 +1,138 @@
+species = "Ocimum tenuiflorum"
+genus = "Ocimum"
+name = "Holy basil"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Grown in pots, courtyards and temple gardens throughout India and Southeast Asia, where it is the sacred tulsi; also a weed of dry, open, disturbed ground."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A small, erect, bushy subshrub about as wide as high, 30 to 60 cm, sometimes 1 m, with a short woody foot and many thin, ascending branches, each ending in slim flower spikes that stand clear above the leaves. Grown plants look open and twiggy, not like the soft mound of kitchen basil."
+branching = "Much branched in opposite pairs from near the ground, at steep angles; stems thin, square, softly hairy, green to dark purple."
+bark = "Brown and woody at the foot, green or purple and hairy above."
+leaves = "Opposite, oval to elliptical, blunt or short-pointed, 1.5 to 6 cm long and 1 to 2.5 cm wide, with a few shallow teeth, hairy on both sides, dull greyish green, on dark forms flushed with purple; stalk 0.5 to 2.5 cm."
+flowers_fruit = "Slender, loose spikes of 8 to 10 cm made of rings of about six tiny flowers with gaps between the rings; flowers 3 mm, pink, purplish or white; the calyces, purplish green, stay on, turn brown and hold the seed."
+seasons = "A perennial in the tropics, grown as an annual elsewhere. In leaf all year; flowers most of the year in the tropics, mainly from July to October. The spent spikes turn dry and brown on the green plant."
+recognise = ["slim, purplish flower spikes made of separate rings, above the leaves", "small, greyish green to purple, hairy, slightly toothed leaves", "twiggy, much branched little bush with a woody foot"]
+confused_with = "Sweet basil (Ocimum basilicum) has larger, smooth, glossy, bulging leaves and denser white flower spikes. Mints have creeping stems. Catnip has heart-shaped, coarsely toothed leaves."
+
+[build]
+closest = "stinging_nettle"
+parts = ["stem", "leaf", "flower"]
+hard = "Hundreds of tiny flowers in separate rings on many branches, without too many triangles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/380918853"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/696935834/large.jpg"
+license = "CC BY 4.0"
+author = "Thomas Gyselinck (thomas--)"
+sha256 = "384b7e9f0fb2f0e962f6af885ea96e23922e27cd878e0b6a464fdca758fd9e11"
+width = 1024
+height = 576
+note = "Grown bush beside a post: many ascending, leafy branches, each with a slim flower spike at its end."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/66289708"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/106830816/large.jpeg"
+license = "CC BY 4.0"
+author = "Navaneeth Sini George (navaneethsinigeorge)"
+sha256 = "5af5fa2002cb4bae73a1a78fa056958382ea8e3aa200980f1fb95d9a6b34766b"
+width = 1024
+height = 768
+note = "Young bush from above: branches spread in pairs, small toothed leaves, flower spikes at the ends."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/306485354"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/552710483/large.jpg"
+license = "CC BY 4.0"
+author = "Mitul and Vijul Singh (mitvij)"
+sha256 = "e6df22c5d9c19434692251d83d78d93fab26dfb53947f7545f9240586d0feddc"
+width = 686
+height = 731
+note = "Shoot from above: opposite, oval, blunt leaves with shallow teeth and sunken veins, hairy stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/406936771"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/747734559/large.jpg"
+license = "CC BY 4.0"
+author = "Rob Foster (rob21)"
+sha256 = "bf9ed8330b614f63b08d797706fe138dcbe500fd42895360cc4e14e0915150c0"
+width = 683
+height = 1024
+note = "Flower spike: separate rings of hooded green calyces, tiny pale flowers with long stamens at the top."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/174816359"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/303749236/large.jpeg"
+license = "CC BY 4.0"
+author = "Mitul and Vijul Singh (mitvij)"
+sha256 = "951a92478898d38645cd28e7eb70ef4259cf6a220a7ffa322317cd8d2bba9e58"
+width = 768
+height = 1024
+note = "Spike of the dark form: purple calyces in rings with gaps between them."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/196568996"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/346048247/large.jpeg"
+license = "CC0 1.0"
+author = "MadMagpie (madmagpie)"
+sha256 = "43c0d6264b06b801a619f44feb2e412851dd535a5607c615a6a3b16cbdae6a56"
+width = 1024
+height = 748
+note = "Dry, rust-brown spent spikes beside fresh purple ones among purplish leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://plantuse.plantnet.org/en/Ocimum_tenuiflorum_(PROSEA)"
+quote = "An aromatic, erect, much branched herb, 30-60(-100) cm tall with stem woody at base"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.015
+max = 0.06
+source = "https://plantuse.plantnet.org/en/Ocimum_tenuiflorum_(PROSEA)"
+quote = "blade broadly elliptical, 1.5-6 cm × 1-2.5 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://plantuse.plantnet.org/en/Ocimum_tenuiflorum_(PROSEA)"
+quote = "blade broadly elliptical, 1.5-6 cm × 1-2.5 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.005
+max = 0.025
+source = "https://plantuse.plantnet.org/en/Ocimum_tenuiflorum_(PROSEA)"
+quote = "petiole 0.5-2.5 cm long"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://plants.ces.ncsu.edu/plants/ocimum-tenuiflorum/"
+quote = "in terminal panicles or racemes that are 4-12 cm long"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.002
+max = 0.004
+source = "https://plantuse.plantnet.org/en/Ocimum_tenuiflorum_(PROSEA)"
+quote = "flowers 3 mm long, pink or white [3 mm as printed]"

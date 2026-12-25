@@ -1,0 +1,149 @@
+species = "Hevea brasiliensis"
+genus = "Hevea"
+name = "Rubber tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Lowland rainforest of the Amazon; grown since the 1870s in vast plantations in Malaysia, Thailand, Indonesia, India and Sri Lanka, in straight rows."
+spacing_m = [3.0, 7.0]
+
+[look]
+habit = "In a plantation a slim, straight or slightly leaning tree with a clean pale trunk for a third to half of its height, under a tall oval to conical, open crown. In rows the crowns meet in a high, thin roof of light. Wild trees are far taller."
+branching = "One leading stem, or a fork low in the crown into two to four heavy, steeply ascending branches. Shoots grow in flushes: long bare stretches with whorls of leaves at their ends, which gives the foliage a tufted, tiered look."
+bark = "Smooth to slightly corky, pale grey-brown, mottled with whitish lichen and faint hoop marks round the stem. Tapped trees have a slanting cut and a smooth panel on one side."
+leaves = "Three leaflets at the end of a long stalk, spreading like a bird's foot and hanging. Leaflets elliptical to obovate, pointed, 10 to 20 cm long (4 to 50 at the extremes), smooth-edged, thin leather, shiny dark green above, paler and bluish below, with clear side veins. New flushes are bronze to purplish red and hang limp."
+flowers_fruit = "Small, scented, creamy-yellow flowers without petals in loose, downy sprays at the foot of new shoots. Three-lobed round capsules of 3 to 5 cm, green, then pale brown, that burst and throw out three mottled seeds."
+seasons = "In northern plantations the leaves turn orange, red and brown and fall together in January and February; new, bronze, then light green leaves within weeks. Flowers in spring, capsules ripe from August to October."
+recognise = ["leaves of three long, pointed, hanging leaflets on a long stalk", "leaves in whorls at the ends of bare shoots, in tiers", "slim, clean, pale, mottled trunk", "three-lobed round capsules"]
+confused_with = "The rubber plant of living rooms is Ficus elastica, a fig with single thick leaves. Cassava has the same family look, but five to seven narrow fingers and is a shrub. Kapok has five to seven leaflets and a trunk with thorns and buttresses."
+
+[build]
+closest = "kapok_tree"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Whorls of leaves at the ends of each season's growth. The spiral tapping cut and its cup are not part of the tree and are left out."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/217767248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/385277702/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "vitordematos12 (vitordematos12)"
+sha256 = "4e2f91c7b85c0b839baf6f693999e19cc32d6b4c711dee4d3c0cac02bf8169b4"
+width = 1024
+height = 768
+note = "Rubber stand from inside: slim, straight, pale grey trunks in rows, bare to a great height, thin green roof."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/137855034"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/235515527/large.jpeg"
+license = "CC BY 4.0"
+author = "Navaneeth Sini George (navaneethsinigeorge)"
+sha256 = "9055fe598e9f4cfc3833a011a907d6bb9c91d468242d0dd5e6066847371754cf"
+width = 1024
+height = 683
+note = "Crown against a grey sky: open, layered, leaves in separate tufts at the ends of thin branches."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/329987736"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/598274524/large.jpg"
+license = "CC BY 4.0"
+author = "Enrique Salazar (enrique_salazar)"
+sha256 = "9844e3e469a5be54c13e2f4830fd4560a127fa716b9639a99e895f03ac52ca2c"
+width = 576
+height = 1024
+note = "Pale grey-brown bark from close by, smooth with fine cracks and pale lichen spots."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/138507093"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236749409/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "76439f89c40b4781a429bfb052eaa6e56fd0ce284d22929ee5c96d5044073f7f"
+width = 768
+height = 1024
+note = "Tapped trunk: the slanting cut panel above the untouched grey bark, a cup beside it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/24177146"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/37388594/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Ong Jyh Seng (ongzi)"
+sha256 = "9d75b647e297e2a00bc301995c17167cd73d69a9fafbfe37c676797fdcf3bcf9"
+width = 1024
+height = 471
+note = "Leaves of three stalked, oval, pointed, drooping leaflets, fanned out around the shoot end."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/38216742"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60706943/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Cheongweei Gan (gancw1)"
+sha256 = "5d49eabe5fc413cae28f6ac60da0a4fd49f2b2b838afb4387079b242c652d4a5"
+width = 768
+height = 1024
+note = "Two green, three-lobed fruits on a curved stalk under a tuft of long-stalked leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/230906543"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/410019132/large.jpeg"
+license = "CC BY 4.0"
+author = "Lucas Christofides (lucaschristo)"
+sha256 = "fd27d9973349d9a8701a06ddbb2d82b21410144b138d495586676b3e76c43d34"
+width = 1024
+height = 768
+note = "Wide, loose, upright sprays of tiny pale yellow flowers."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 25.0
+source = "https://plantuse.plantnet.org/en/Hevea_brasiliensis_(PROSEA)"
+quote = "30-40 m tall, about 15(-25) m in cultivation [the cultivated tree is meant here; the lower end is a judgement]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.5
+source = "https://plantuse.plantnet.org/en/Hevea_brasiliensis_(PROSEA)"
+quote = "bole usually straight but tapered, up to at least 50 cm in diameter, without buttresses [the lower end is a judgement for a tree in tapping]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.04
+max = 0.5
+source = "https://plantuse.plantnet.org/en/Hevea_brasiliensis_(PROSEA)"
+quote = "leaflets entire, elliptical to obovate, 4-50 cm × 1.5-15 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.015
+max = 0.15
+source = "https://plantuse.plantnet.org/en/Hevea_brasiliensis_(PROSEA)"
+quote = "leaflets entire, elliptical to obovate, 4-50 cm × 1.5-15 cm"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 2
+max = 4
+source = "https://plantuse.plantnet.org/en/Hevea_brasiliensis_(PROSEA)"
+quote = "Leaves arranged spirally, trifoliolate [exactly 3]"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://plantuse.plantnet.org/en/Hevea_brasiliensis_(PROSEA)"
+quote = "Fruit an exploding, 3-lobed capsule, 3-5 cm in diameter"
