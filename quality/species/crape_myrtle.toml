@@ -1,0 +1,149 @@
+species = "Lagerstroemia indica"
+genus = "Lagerstroemia"
+name = "Crape myrtle"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Open woods and scrub from the Himalaya to China and Indochina; planted along streets and in gardens in all warm-temperate and subtropical countries."
+spacing_m = [4.0, 6.0]
+
+[look]
+habit = "A small tree or tall shrub with several smooth, sinewy, slightly crooked stems that rise from one foot, bare below, and spread like a vase into a rounded or flat-topped crown about as wide as high. In summer the whole outside is covered with upright flower panicles. Young plants are bushes with upright rods."
+branching = "Stems lean outward and fork at narrow angles, few and long; the outer branches are thin and bend over under the flowers. Young shoots are four-edged."
+bark = "Thin and smooth like skin, fluted by the wood below; sheds in flakes each year and leaves a patchwork of pinkish grey, tan, pale grey and cinnamon."
+leaves = "Undivided, smooth-edged, oval to egg-shaped or broadest beyond the middle, 2.5 to 7 cm long and 2 to 4 cm wide, almost without a stalk, in pairs or the upper ones one by one. Reddish when young, dark green in summer, yellow, orange and red in autumn."
+flowers_fruit = "Panicles of 15 to 20 cm length and 8 to 13 cm width at the ends of the year's shoots, July to September: pink, rose, red, mauve or white. Each flower is 2.5 to 4 cm wide with six crinkled petals like crape paper on thin claws and many yellow stamens. Fruit a round, woody, brown capsule of about 1 cm that opens with six valves and stays over winter."
+seasons = "Bare in winter, with the coloured bark and dry capsules in sight. Leaves late, in April to May, bronze at first. Flowers July to September. Autumn colour October to November."
+recognise = ["several smooth, sinewy, patchy stems from one foot", "full panicles of crinkled pink flowers at the ends of all shoots in late summer", "vase-shaped, bare below", "small, oval, almost stalkless leaves"]
+confused_with = "Common myrtle is an evergreen bush with single white flowers. Lilac has heart-shaped leaves, flowers in spring and dull bark. Guava has similar bark but large ribbed leaves."
+
+[build]
+closest = "river_birch"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Several trunks from one foot; crinkled petals on thin claws; patchwork bark."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/304632072"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/549194546/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "c7ea40817e2e09ae8e1ca75704a5dcde774c8245466809ce096f1fc7b67d5c2f"
+width = 1024
+height = 768
+note = "Tall flowering plant: the whole outside covered with upright pink panicles."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/98047153"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/163144501/large.jpeg"
+license = "CC BY 4.0"
+author = "Jaime González (habitat_jaime)"
+sha256 = "ded1866a5c9831f0a8756019f0b6d6dabea87bc9578f8b3765995fd1bcbb966a"
+width = 1024
+height = 576
+note = "Street tree: many smooth stems rising from one foot and spreading like a vase."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/287616982"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/517162152/large.jpg"
+license = "CC BY 4.0"
+author = "Gary Rogers (garyrogers98031)"
+sha256 = "5271a012de28bd17dd98854581dfbaa7d7d860e7265f942a1c29d6332e2bd1b2"
+width = 768
+height = 1024
+note = "Smooth pale stems with thin flakes coming off, among leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/114838239"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/193874888/large.jpeg"
+license = "CC BY 4.0"
+author = "Cleveland Powell (prairie_rambler)"
+sha256 = "4956285bcc51f1b77c0803b5fa5c356f203a517214941bd8c6fa36d35444976e"
+width = 768
+height = 1024
+note = "Shoot with oval, smooth-edged, almost stalkless leaves in near pairs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/348405015"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/635399816/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Rafael Rosa (rafaelmrosa)"
+sha256 = "21e99dc98d14fb438af1748e48481563d9bec449106a1bd4fd4fa497cbba8e0e"
+width = 1024
+height = 672
+note = "One flower: six crinkled petals on long thin claws round a tuft of yellow stamens."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/179730349"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/312950907/large.jpeg"
+license = "CC BY 4.0"
+author = "geosesarma (geosesarma)"
+sha256 = "c0d060c1586e0805d665a935ac10fb9a85405019eb15abfb3e7c555618d3462a"
+width = 1024
+height = 768
+note = "A full, cone-shaped, upright pink panicle at the end of a shoot."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/261215963"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/469245304/large.jpeg"
+license = "CC0 1.0"
+author = "Robert H. Wardell (bobwardell)"
+sha256 = "75b82b593e77e3fd6c8aa17872fcd62703bf79031627dcee2ff0582fc75a7bac"
+width = 1024
+height = 684
+note = "Dry brown capsules that have split into valves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 8.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Lagerstroemia+indica"
+quote = "it can grow from 3 - 8 metres tall"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.83
+max = 9.14
+source = "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/"
+quote = "Width: 6 ft. 0 in. - 30 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.07
+source = "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/"
+quote = "They measure 1 to 2.75 inches long and 0.75 to 1.5 inches wide. [converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.019
+max = 0.038
+source = "https://plants.ces.ncsu.edu/plants/lagerstroemia-indica/"
+quote = "They measure 1 to 2.75 inches long and 0.75 to 1.5 inches wide. [converted]"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.15
+max = 0.2
+source = "https://landscapeplants.oregonstate.edu/plants/lagerstroemia-indica"
+quote = "Clusters (panicles), 15-20 cm long x 7.5-13 cm wide, of bright flowers, with crumpled petals"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://www.treesandshrubsonline.org/articles/lagerstroemia/lagerstroemia-indica/"
+quote = "Each flower is 1 to 1 1 ⁄ 2 in. wide [converted]"

@@ -1,0 +1,168 @@
+species = "Diospyros kaki"
+genus = "Diospyros"
+name = "Oriental persimmon"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Mixed hill forest of China; for many centuries planted by farmhouses, in orchards and gardens in China, Korea and Japan, now in all warm-temperate countries."
+spacing_m = [5.0, 7.0]
+
+[look]
+habit = "A small to medium-sized tree with a short, crooked trunk and a round-topped, fairly open crown about as wide as the tree is high; the outer branches droop, most of all under fruit. In late autumn it stands bare and full of orange balls. Young trees are narrower and stiffer."
+branching = "The trunk parts low into a few crooked limbs that rise and then spread. Branches zigzag and fork often, the outer ones thin and hanging. Twigs brown, rather thick, without an end bud."
+bark = "Grey to brownish grey; on grown trunks cracked deep into small, thick, nearly square or rectangular blocks. Limbs are smoother, with shallow cracks."
+leaves = "Alternate, undivided, smooth-edged, broadly egg-shaped to elliptic with a short sudden point, 7.5 to 25 cm long and 5 to 10 cm wide, leathery. Upper side glossy dark green with sunken side veins that curve forward; lower side paler, soft with brownish hairs. Brown-hairy stalk of about 2 cm. Autumn colours yellow, orange and red."
+flowers_fruit = "Creamy to greenish-yellow bell-shaped flowers of 2 to 2.5 cm under large leafy green sepals, single or in threes, in late spring, among the leaves and little seen. Fruit a smooth, glossy, waxy berry like a tomato, flattened, round or pointed, pale orange to deep orange-red, 5 to 9 cm, on a short thick stalk under a flat, stiff, four-lobed calyx."
+seasons = "Leaves open yellow-green in April, dark glossy green in summer. Flowers May to June. October to November leaves turn orange to red and fall, while the fruit ripens; fruit often hangs on the bare tree into December."
+recognise = ["big orange fruit all over the leafless crown in late autumn", "flat four-lobed leafy calyx on top of each fruit", "bark cracked into small, thick, square blocks", "broad, glossy, smooth-edged leaves with curved, sunken veins"]
+confused_with = "American persimmon (Diospyros virginiana) is taller and has fruit of only 2 to 5 cm. A citrus tree is evergreen and carries its orange fruit among leaves. Apple and pear have finely toothed leaves and do not hold orange fruit on bare twigs."
+
+[build]
+closest = "apple_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The four-lobed calyx on the fruit, and fruit on a leafless tree in autumn. Bark in square blocks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/2435580"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2715188/large.jpg"
+license = "CC BY 4.0"
+author = "Kim, Hyun-tae (pintail)"
+sha256 = "29945a46487db90c75bd32a661986435e577645115241b7cb90122b0845349c3"
+width = 1024
+height = 576
+note = "Old wild-grown tree in late November: leafless, crooked, spreading, its bare twigs hung with orange fruit."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/101833070"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170110476/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "c0412e69285b71900b438238c7ace62a23fc6ac012f3c04ef3903f5e67e85700"
+width = 768
+height = 1024
+note = "Garden tree in autumn: orange-red leaves low down, bare fruit-laden twigs above."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/197670042"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/348212212/large.jpeg"
+license = "CC BY 4.0"
+author = "mami_t_t (mami_t_t)"
+sha256 = "2b39ca629550716b00b67b8a2aa2a14433f8bff91ca36337237a8612d314a6b4"
+width = 713
+height = 1024
+note = "Bare winter branches against the sky with many orange-red fruits hanging singly and in twos."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/172952550"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/300304874/large.jpg"
+license = "CC0 1.0"
+author = "Nonbinary-Naturalist (nonbinary-naturalist)"
+sha256 = "3391c990054f22f75d433f3a35ac93f4aa65e926c2fc0a87eea1348e3523ea49"
+width = 1024
+height = 576
+note = "Foot of a trunk: grey bark cracked into small, thick, nearly square blocks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/146393401"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/251670469/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Greg Tasney (gregtasney)"
+sha256 = "79cea5a80628ff4e8ef4a957aaec6feecec159c651a7080b6123503c55039941"
+width = 1024
+height = 683
+note = "Broad oval, smooth-edged, glossy leaves with a short point and sunken side veins that curve forward."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/250902815"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/449626083/large.jpeg"
+license = "CC0 1.0"
+author = "Marino Linić (marinolinic)"
+sha256 = "14e50f7eade9af3137bc5f5f567b7c112c05964546c310bea8a21a42c386cd6d"
+width = 1024
+height = 731
+note = "Fallen leaves of one tree: broad ovals in green, yellow, orange and red, some with dark blotches."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/16992317"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/25692449/large.jpg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "9ab9b0c6276d8b34a0cd3cb78339e25f189517f84c04b0e4d4185c8be1e3ffcd"
+width = 1024
+height = 768
+note = "Ripening round fruits hanging from thin drooping twigs among glossy leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/402168477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/738256616/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "ad3a867d462741e2fdc26740d7d1321f40be45bdf823892422df5da5f7d0f41f"
+width = 682
+height = 1024
+note = "One orange fruit under its flat, four-lobed, leafy calyx."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.5
+max = 18.0
+source = "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html"
+quote = "The tree, reaching 15 to 60 ft (4.5-18 m) is long-lived and typically round-topped, fairly open"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.5
+max = 7.6
+source = "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html"
+quote = "seldom with a spread of more than 15 to 20 ft (4.5-6 m) [the upper end is that of NC State, https://plants.ces.ncsu.edu/plants/diospyros-kaki/: \"Width: 15 ft. 0 in. - 25 ft. 0 in.\", converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.075
+max = 0.25
+source = "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html"
+quote = "are ovate-elliptic, oblong-ovate, or obovate, 3 to 10 in (7.5-25 cm) long"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html"
+quote = "2 to 4 in (5-10 cm) wide, leathery, glossy on the upper surface"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.012
+max = 0.03
+source = "https://uses.plantnet-project.org/en/Diospyros_kaki_(PROSEA)"
+quote = "petiole up to 3 cm long [the lower end is a judgement; the Purdue page above gives \"3/4 in (2 cm) long\"]"
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.047
+max = 0.085
+source = "https://hort.purdue.edu/newcrop/morton/japanese_persimmon.html"
+quote = "round-conical, 3 1/3 in (8.3 cm) long, 3 3/8 in (8.5 cm) wide [the upper end is this one, 'Tanenashi', the lower end the narrowest of the cultivars listed there, 'Ormond', 4.7 cm]"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.02
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Diospyros_kaki"
+quote = "The flowers are 2.0 to 2.5 cm"

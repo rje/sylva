@@ -1,0 +1,157 @@
+species = "Litchi chinensis"
+genus = "Litchi"
+name = "Lychee"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Lowland and hill rainforest of southern China, northern Vietnam and Malaya; planted in orchards and by houses in the subtropics of Asia and elsewhere."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "An evergreen tree with a very dense, dark, round-topped dome, about as wide as high, that reaches nearly to the ground on free-standing trees and hides the short, stout trunk. At fruiting time the outside is hung with bunches of red fruit."
+branching = "The trunk forks low, often below 1 m, into several crooked, spreading limbs, which divide often. The outer twigs are thin, brown with pale dots, and bend downward."
+bark = "Smooth, dull grey to grey-brown; only old trunks have fine cracks and shallow hollows."
+leaves = "Pinnate, 12 to 20 cm long, with two to four pairs of leaflets and no end leaflet. Leaflets oblong to lance-shaped, 5 to 11 cm long and 1.75 to 4 cm wide, pointed, smooth-edged, leathery, glossy deep green above, greyish green below, slightly folded along the midrib. Young leaves come in flushes all over the crown and are copper to pinkish red."
+flowers_fruit = "Loose, much-branched panicles of 5 to 30 cm at the ends of shoots, with hundreds of small, petalless, greenish-white to yellowish flowers. Fruit in hanging bunches, round to heart-shaped, 3 to 4 cm, with a thin, warty rind, bright pinkish to strawberry red when ripe, later brown."
+seasons = "Evergreen. In southern China flowers February to April and fruit ripe May to July; red young leaves after rain."
+recognise = ["hanging bunches of red, warty, round fruit", "very dense, dark, round dome down to near the ground", "short, smooth, grey trunk that forks low", "leaves with two to four pairs of glossy leaflets, and copper red young ones"]
+confused_with = "Longan (Dimocarpus longan) has smooth yellow-brown fruit and rough corky bark. Rambutan has soft long bristles on its fruit. Mango has long undivided leaves."
+
+[build]
+closest = "mango_tree"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Bunches of red fruit with a warty rind; the leaf without an end leaflet."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/327917331"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594118877/large.jpg"
+license = "CC BY 4.0"
+author = "Pratyoosh S. (pratyoosh)"
+sha256 = "c9e7f08f0bc3c1f9c136bfe09d888e8300ffc079d6231db0447256a74eddd9f5"
+width = 768
+height = 1024
+note = "Large tree: very dense, dark, heaped dome down to the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/336653305"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611819498/large.jpg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "b5c3b5e0a2d5c1c8c03697e0f9350f74839e41d4fbe090e2e5d24d6027253f6d"
+width = 1024
+height = 576
+note = "Old tree: short, thick, grey, fluted trunk that forks low into crooked limbs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/216985046"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/383807382/large.jpeg"
+license = "CC BY 4.0"
+author = "CYL (a_cyl)"
+sha256 = "63bc3b64162e7aa145b8e913dcca6fe6893c827c38b6df7415ea197e366adb51"
+width = 576
+height = 1024
+note = "Leaves with a few pairs of glossy, pointed leaflets and no end leaflet."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/33933499"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/53350512/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Leonard Worthington (lennyworthington)"
+sha256 = "37faeaa4463e04306a7d58eaf9406ff2a9b30abba25fec595638e2a6bbfe4397"
+width = 1024
+height = 779
+note = "Hanging bunch of rose-red warty fruit among bright leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/290649055"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/522878315/large.jpg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "936c4414695dc0f81662bb08dcfb285b8abaf75b5f0c65a4805c6d95846de454"
+width = 1024
+height = 768
+note = "Ripening fruit, orange-red and green, in a loose bunch."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/200806994"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/354355432/large.jpeg"
+license = "CC0 1.0"
+author = "Agnes Trekker (agnestrekker)"
+sha256 = "4a36e20acbca7f19e4579c2e087e4d24f02ca0bebd694f87170075198a6af9d9"
+width = 1024
+height = 683
+note = "Flush of copper-pink young leaves hanging over the dark old ones."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/419351773"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/772808259/large.jpg"
+license = "CC0 1.0"
+author = "Aleksey (aleosha)"
+sha256 = "7ea8a4271ec8111ea426013e22955fc9a5bdafefd0017e80d843ac27db7b2a67"
+width = 768
+height = 1024
+note = "Unripe green fruit with coarse pointed warts, in hanging bunches."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 20.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Litchi+chinensis"
+quote = "it can grow 4 - 20 metres tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.125
+max = 0.2
+source = "https://hort.purdue.edu/newcrop/morton/lychee.html"
+quote = "Its evergreen leaves, 5 to 8 in (12.5-20 cm) long, are pinnate, having 4 to 8 alternate, elliptic-oblong to lanceolate, abruptly pointed, leaflets"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.11
+source = "https://uses.plantnet-project.org/en/Litchi_chinensis_(PROSEA)"
+quote = "leaflets oblong-lanceolate, (3-)8-11(-16) cm × 1.75-4 cm [the lower end is that of the Purdue page on lychee: \"2 to 3 in (5-7.5 cm) long\"]"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.0175
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Litchi_chinensis_(PROSEA)"
+quote = "leaflets oblong-lanceolate, (3-)8-11(-16) cm × 1.75-4 cm"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 4
+max = 8
+source = "https://hort.purdue.edu/newcrop/morton/lychee.html"
+quote = "are pinnate, having 4 to 8 alternate, elliptic-oblong to lanceolate, abruptly pointed, leaflets"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Litchi_chinensis_(PROSEA)"
+quote = "Inflorescences many-branched panicles, 5-30 cm long, many-flowered."
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.025
+max = 0.04
+source = "https://hort.purdue.edu/newcrop/morton/lychee.html"
+quote = "Most are aromatic, oval, heart-shaped or nearly round, about 1 in (2.5 cm) wide and 1 1/2 in (4 cm) long"

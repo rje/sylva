@@ -1,0 +1,149 @@
+species = "Cercidiphyllum japonicum"
+genus = "Cercidiphyllum"
+name = "Katsura tree"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Moist, cool mountain forest, mostly along streams, in Japan and China; planted in parks and gardens for its autumn colour and scent."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "A large deciduous tree, most often with several strong stems that rise steeply side by side from one foot. Young trees are dense, narrow and pointed; with age the crown spreads to a broad, rounded, layered dome, still fine and airy. In autumn a yellow to apricot cloud."
+branching = "Stems and limbs ascend steeply; the outer branches spread and droop a little, set in pairs, with short knobby spurs in pairs all along them, each with one leaf. Twigs thin, shiny red-brown."
+bark = "Grey-brown; smooth when young, on older stems furrowed and shaggy, with long, thin, vertical strips that curl loose at the ends."
+leaves = "Two kinds. On the short spurs, where most leaves sit: nearly round to kidney-shaped with a heart-shaped foot, scalloped edge and five to seven veins that spread from the foot, 3.7 to 9 cm long and 5 to 8.3 cm wide, on a thin, reddish stalk of 1.4 to 4.7 cm. On long shoots, in pairs: smaller, egg-shaped, nearly smooth-edged. Thin, matt blue-green above, whitish below, hanging and fluttering."
+flowers_fruit = "Male and female trees. Flowers without petals: small tufts of crimson stamens or styles on the bare spurs in March and April. Fruit two to four small banana-shaped pods of 1 to 1.8 cm at each spur, green, later brown."
+seasons = "Leaves open bronze to pinkish purple in April, blue-green in summer, yellow, apricot and pink in October, when fallen leaves smell of burnt sugar. Bare in winter with small paired red buds."
+recognise = ["round, heart-footed, scalloped leaves in pairs along the branches", "several steep stems from one foot", "yellow to apricot-pink autumn crown", "shaggy, strip-peeling grey-brown bark"]
+confused_with = "Eastern redbud and Judas tree have larger or smooth-edged heart-shaped leaves set one by one, and pink pea flowers. Linden leaves are lopsided and sharply toothed, on a single trunk."
+
+[build]
+closest = "river_birch"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Several trunks; single round leaves in pairs on spurs; scalloped edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/212461990"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/375461077/large.jpg"
+license = "CC0 1.0"
+author = "Leah Fulton (leahmfulton)"
+sha256 = "0dfafc9e7ac81811411ec0dffbaddd817c0d383aaa71c43979a44cf899eb9b89"
+width = 768
+height = 1024
+note = "Tree in spring: several stems, steep branches, dense upright crown in fresh yellow-green."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/15439680"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23157993/large.jpg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "48f0e39f8c3ad24d19fdd80a6ef581553d9ab82da05518c3a42504995f7a6452"
+width = 768
+height = 1024
+note = "Free-standing tree in summer: leafy to the ground, foliage in soft layers."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/278631878"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/500311003/large.jpg"
+license = "CC0 1.0"
+author = "Leah Fulton (leahmfulton)"
+sha256 = "03bf3fc56f705e0183b2433634dafc8e1cdc7d32420e60d0c4626a6141665e84"
+width = 768
+height = 1024
+note = "Several strong stems side by side from one foot, rising steeply."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/212461990"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/375461014/large.jpg"
+license = "CC0 1.0"
+author = "Leah Fulton (leahmfulton)"
+sha256 = "97fdf7efad644c41f829ac2d632817de07ade662798af87ac6c497f1bc1947aa"
+width = 768
+height = 1024
+note = "Older stem with grey-brown bark in long vertical strips beside a younger smooth one."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/290243024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/522099287/large.jpg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "60baa77940abc287d27795bfb7dc7d04c4080fdd573ef09fcca90c4ce74182ab"
+width = 1024
+height = 683
+note = "Heart-shaped, finely scalloped leaves in pairs on a red-stalked shoot."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/242068085"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/431507670/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "6f988580bc95890e2a54055c28eca05d00780cf7f44629b61b0bb950acd7da8a"
+width = 1024
+height = 683
+note = "Sprays of round leaves that overlap like shingles, set in pairs along thin twigs."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/415557393"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/765218006/large.jpg"
+license = "CC BY 4.0"
+author = "unipon (unipon)"
+sha256 = "f1648ae8b1de3629959f58c4b0f859cec152c2ceb485eb740da7b43cdb3a6c92"
+width = 768
+height = 1024
+note = "Fallen autumn leaf, golden yellow, round with a heart-shaped foot and veins that spread from it."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 30.0
+source = "https://www.treesandshrubsonline.org/articles/cercidiphyllum/cercidiphyllum-japonicum/"
+quote = "Large tree, 10–30 m, frequently multi-stemmed."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.14
+max = 15.24
+source = "https://plants.ces.ncsu.edu/plants/cercidiphyllum-japonicum/"
+quote = "Width: 30 ft. 0 in. - 50 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.037
+max = 0.09
+source = "https://www.treesandshrubsonline.org/articles/cercidiphyllum/cercidiphyllum-japonicum/"
+quote = "leaf blade 3.7–9 × 5–8.3 cm, ovate to reniform, base cordate, margin crenate, apex rounded."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.083
+source = "https://www.treesandshrubsonline.org/articles/cercidiphyllum/cercidiphyllum-japonicum/"
+quote = "leaf blade 3.7–9 × 5–8.3 cm, ovate to reniform, base cordate, margin crenate, apex rounded."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.014
+max = 0.047
+source = "https://www.treesandshrubsonline.org/articles/cercidiphyllum/cercidiphyllum-japonicum/"
+quote = "Short shoot leaves: petiole 1.4–4.7 cm;"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.018
+source = "https://www.treesandshrubsonline.org/articles/cercidiphyllum/cercidiphyllum-japonicum/"
+quote = "Fruit a brown to black, oblong follicle, 10–18 × 2–3 mm"

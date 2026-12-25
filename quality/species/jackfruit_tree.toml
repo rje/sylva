@@ -1,0 +1,165 @@
+species = "Artocarpus heterophyllus"
+genus = "Artocarpus"
+name = "Jackfruit"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Evergreen hill forest of the Western Ghats of India; planted in home gardens and orchards all over South and Southeast Asia for many centuries."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "A medium-sized evergreen tree with a straight, thick trunk and a dense, dark green crown: a cone when young, a rounded or spreading dome when old. Huge knobbly green to yellowish fruits hang against the trunk and from the thickest limbs, inside and under the crown, not among the leaves."
+branching = "One main trunk that runs far up; strong limbs leave it at wide to rising angles from a few metres above the ground. Twigs have ring-shaped scars of the shed stipules. Short leafy side shoots on old wood bear the flowers and fruit."
+bark = "Dark grey to greyish brown, rough to somewhat scaly. White milky juice."
+leaves = "Undivided, elliptic to broadest beyond the middle, 5 to 25 cm long and 3.5 to 12 cm wide, thinly leathery, dark green and shiny above, dull pale green below, smooth-edged with a blunt tip and a yellowish midrib; on stalks of 1.5 to 4 cm. Young plants often have leaves with one or two pairs of lobes. Old leaves turn yellow-orange one by one."
+flowers_fruit = "Flower heads barrel-shaped, dark green, 3 to 15 cm, on short leafy shoots of trunk and limbs. Fruit barrel- or pear-shaped, 20 to 90 cm long and 15 to 50 cm wide, green to yellow-brown, covered with short, blunt, six-sided cones, on a thick stalk of 5 to 10 cm; the largest fruit of any tree."
+seasons = "Evergreen. Flowers and fruit through the year where it is always wet, with a main harvest of some months, for instance April to August in Malaysia and in summer in India."
+recognise = ["huge oblong fruit hanging straight from trunk and thick limbs", "fruit skin of close, blunt, pointed warts", "dense dark green crown of plain, glossy, medium-sized leaves", "straight, rough, grey-brown trunk"]
+confused_with = "Breadfruit has large, deeply lobed leaves and round fruit at the ends of twigs. Durian has long spines on its fruit, which hang from limbs on long cords, and narrow leaves that are golden below. Cempedak (Artocarpus integer) has hairy twigs and slimmer, smaller fruit."
+
+[build]
+closest = "breadfruit"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Fruit on trunk and thick limbs, and its close cover of blunt warts."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/57908395"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92410475/large.jpeg"
+license = "CC BY 4.0"
+author = "Christoph Moning (christoph_moning)"
+sha256 = "36c2842d24bd35d02485d8e8ec3ae299e19b4ac40975c3ed293b5ddf7ff61d2a"
+width = 768
+height = 1024
+note = "Garden tree: straight trunk, dark crown, fruit hanging from trunk and first limbs."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/396146730"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/726458320/large.jpg"
+license = "CC BY 4.0"
+author = "Arne Fahrenholz (arnemf)"
+sha256 = "0c88c134a5cf63a43fd285b464292ea7f73d67f2c35cfd0fab50ad11e3bec9a6"
+width = 1024
+height = 1024
+note = "Many large yellow-green fruits hanging from the thick limbs of a pruned tree, on short stout stalks."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/255378197"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/457647458/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "f28be3a43971f8cd4c210d2b402308519b1c67e75d390dd6b389f38143f28144"
+width = 1024
+height = 768
+note = "Old trunk: rough grey-brown bark in thin irregular scales, with a leafy side shoot."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/258314245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463423215/large.jpg"
+license = "CC BY 4.0"
+author = "Kevin Faccenda (kevinfaccenda)"
+sha256 = "e5b77c44e39b4b9eb030b38e8dd72c11cb908d927eca6f31bb2c74211d7bcf62"
+width = 1024
+height = 769
+note = "Glossy, elliptic, smooth-edged leaves, broadest beyond the middle, with a pale midrib."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/156487931"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/270596654/large.jpg"
+license = "CC0 1.0"
+author = "Mirela (mirela88)"
+sha256 = "6f7d52675219f475b539116c6be57f2c5cb9059a1abcddb691e60996cf3f39ee"
+width = 1024
+height = 809
+note = "One big oblong fruit close to the trunk on a thick stalk, with leafy shoots beside it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/228232928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/404985243/large.jpg"
+license = "CC BY 4.0"
+author = "Diana Studer (dianastuder)"
+sha256 = "3c2db5d9943c2241f046b2e7ba19c47d86cd8b84c14e14c45ac8cd1434e2ad31"
+width = 1024
+height = 1024
+note = "Young fruit: a long green barrel covered with close blunt warts, on a thick green stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/333816079"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/606067954/large.jpg"
+license = "CC BY 4.0"
+author = "Borja Fierro-Leva (borjitaaa)"
+sha256 = "93571287c25dc760298a5e8bbdf41c2f10ff9c1061a3e6cb2f28a9b7609f39ad"
+width = 575
+height = 1024
+note = "Pale yellow-green fruit lying against the thick trunk."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 21.0
+source = "https://hort.purdue.edu/newcrop/morton/jackfruit_ars.html"
+quote = "The tree is handsome and stately, 30 to 70 ft (9-21 m) tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.8
+source = "https://uses.plantnet-project.org/en/Artocarpus_heterophyllus_(PROSEA)"
+quote = "Medium-sized, evergreen, monoecious tree up to 20(-30) m tall and 80(-200) cm in diameter [the lower end is a judgement for a grown tree]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Artocarpus_heterophyllus_(PROSEA)"
+quote = "Leaves thin leathery, obovate-elliptic to elliptic, 5-25 cm × 3.5-12 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.035
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Artocarpus_heterophyllus_(PROSEA)"
+quote = "5-25 cm × 3.5-12 cm, broadest at or above the middle"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Artocarpus_heterophyllus_(PROSEA)"
+quote = "petiole 1.5-4 cm long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.2
+max = 0.9
+source = "https://hort.purdue.edu/newcrop/morton/jackfruit_ars.html"
+quote = "the jackfruit may be 8 in to 3 ft (20-90 cm) long and 6 to 20 in (15-50 cm) wide"
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.15
+max = 0.5
+source = "https://hort.purdue.edu/newcrop/morton/jackfruit_ars.html"
+quote = "the jackfruit may be 8 in to 3 ft (20-90 cm) long and 6 to 20 in (15-50 cm) wide"
+
+[[trait]]
+name = "fruit_stalk"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Artocarpus_heterophyllus_(PROSEA)"
+quote = "stalk 5-10 cm long, 1-1.5 cm thick"

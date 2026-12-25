@@ -1,0 +1,168 @@
+species = "Nepenthes rafflesiana"
+genus = "Nepenthes"
+name = "Raffles' pitcher plant"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Open, wet, sandy or peaty places with poor acid soil, young secondary forest, coastal scrub and cliffs in Borneo, Sumatra, the Malay Peninsula and Singapore."
+spacing_m = [0.8, 2.0]
+
+[look]
+habit = "Begins as a rosette of long, strap-like leaves close to the ground, ringed by squat, spotted pitchers that sit on the soil. Later one or a few stems grow out of it, upright to leaning in the open and climbing through bushes elsewhere, with leaves all the way and slimmer, funnel-shaped pitchers hanging from their tips."
+branching = "Stems about 1 cm thick, unbranched or with a shoot or two from the foot, up to 20 cm between leaves. Each leaf runs out into a cord-like tendril that sinks, bends or makes one loop and turns up again under the pitcher."
+bark = "none; stems green to reddish, with brown downy hair when young."
+leaves = "Spirally set, leathery, strap-shaped to oblong with a strong midrib that goes on as the tendril, 20 to 30 cm long, smooth-edged, green and often glossy; young ones velvety red-brown."
+flowers_fruit = "Lower pitchers egg-shaped, up to 20 cm tall and 7 cm wide, pale greenish yellow with many dark purplish red blotches and two fringed wings down the front; upper pitchers funnel-shaped, up to 30 cm tall and 9 cm wide, with fewer spots. The striped, ribbed rim runs up at the back into a long neck, on which an oval, spotted lid stands like a raised cover. Flowers small, dark red, in an upright spike-like raceme of 16 to 70 cm."
+seasons = "Evergreen; pitchers all year, flowers once or twice a year."
+recognise = ["pitchers that hang from, or stand at the end of, cords which continue the leaf's midrib", "purplish red blotches on a pale greenish ground", "striped rim that climbs up at the back into a long neck under the lid", "two fringed wings down the front of the squat lower pitchers"]
+confused_with = "Nepenthes ampullaria has small, barrel-shaped pitchers with a lid that is bent back, in carpets. Nepenthes mirabilis has thin leaves and plain, slender, light green pitchers without a neck. American pitcher plants (Sarracenia) have pitchers that rise straight from the ground, without leaf or cord."
+
+[build]
+closest = "none"
+parts = ["stem", "leaf", "tendril", "flower"]
+hard = "Pitchers at the end of leaf tendrils: a hollow, blotched jug with a rolled, striped rim, a neck and a lid. To be put together part by part."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/263756832"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/473875672/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "ddd3a6fb6da7b2f169dead5988808159943fd21c6cdac7490fbc05feb607093d"
+width = 1024
+height = 1024
+note = "Plant on a bank: strap leaves in a loose rosette, a cord from each tip, squat pitchers resting on the earth."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/331079184"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/600513430/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "aac1f6c762f39f78f526afb790c8ee96dea2e0aec6989a99d14c430e0b33bb5f"
+width = 1024
+height = 683
+note = "Leafy stems with arching strap leaves and dark blotched pitchers hanging beneath them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/217001340"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/383839977/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "d3bf367a3e40e785d2ae0c66d6e875f78dd8ab2aa1d75cf0bc76b681ce5e3c01"
+width = 1024
+height = 768
+note = "Long strap leaves with a strong midrib, one with a dark red lower pitcher at the end of its cord."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/265677387"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/477253036/large.jpg"
+license = "CC BY 4.0"
+author = "John Witton (johnwitton)"
+sha256 = "2c5ee2221b042b2202ef6d412048909179b4f06d12317d2df8ee295575fedd7d"
+width = 768
+height = 1024
+note = "Lower pitcher from the front: oval mouth with a striped rim running up into a neck, blotches, fringed wings."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/37625013"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59681221/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Krsek (dkrsek)"
+sha256 = "27cac4fc8462be5be0f682c61e8216d6a118ee67ff7ef8390544b60a52bf9f3b"
+width = 683
+height = 1024
+note = "Dark lower pitcher from the side: rim climbing at the back, lid raised high above the mouth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/336346111"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611193915/large.jpg"
+license = "CC BY 4.0"
+author = "Mathew Rees (mathew71)"
+sha256 = "fa44e73dd198207448a20df5cf53b706807ac22188757e7394f41acce48b7485"
+width = 461
+height = 1024
+note = "Upper pitcher: a pale, spotted funnel, long striped neck, spotted lid, cord bending up below it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/185386626"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/323769733/large.jpeg"
+license = "CC BY 4.0"
+author = "Cheongweei Gan (gancw1)"
+sha256 = "388542b8b5246ac88cabed5b2ceb37b9c5419051f055dfeb736528f05e802476"
+width = 768
+height = 1024
+note = "Young pitcher at the end of its looping cord, with a wing along the front."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/188637824"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/333494542/large.jpeg"
+license = "CC0 1.0"
+author = "Meng-Ying Tsai (mengyingtsai)"
+sha256 = "3bab6d3230e754a2a82e4bc831e37915f6096f7004825575312126cce414574f"
+width = 683
+height = 1024
+note = "Unopened pitcher: the cord thickens and turns up into it without a break."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 10.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/7/2/7207"
+quote = "Carnivorous, climbing plant up to 10 m long or more. [the lower end is a judgement from the photos, for a young plant in the open that does not climb yet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1459"
+quote = "Leaves leathery, oblong, sessile (stalkless), 20-30cm long"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://en.wikipedia.org/wiki/Nepenthes_rafflesiana"
+quote = "The stem may climb to a height of 15 m (49 ft) and is up to 10 mm (0.4 in) thick. [the lower end is a judgement]"
+
+[[trait]]
+name = "lower_pitcher_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1459"
+quote = "Large (up to 20cm tall by 7cm across), egg-shaped or shortly-cylindrical [the lower end is a judgement]"
+
+[[trait]]
+name = "lower_pitcher_width"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1459"
+quote = "Large (up to 20cm tall by 7cm across), egg-shaped or shortly-cylindrical [the lower end is a judgement]"
+
+[[trait]]
+name = "upper_pitcher_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1459"
+quote = "Funnel-shaped, up to 30cm by 9cm, with tendril attachment at hind wall [the lower end is a judgement]"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.16
+max = 0.7
+source = "https://en.wikipedia.org/wiki/Nepenthes_rafflesiana"
+quote = "The inflorescence is a raceme and grows between 16 and 70 cm (6.3 and 27.6 in) tall."

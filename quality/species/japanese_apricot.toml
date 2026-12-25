@@ -1,0 +1,168 @@
+species = "Prunus mume"
+genus = "Prunus"
+name = "Japanese apricot"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Open woods, stream sides and mountain slopes in southern China; grown for its flowers and sour fruit in China, Korea, Japan, Taiwan and Vietnam for many centuries."
+spacing_m = [4.0, 6.0]
+
+[look]
+habit = "A small, bushy, deciduous tree with a rounded to oval crown about as wide as high, on a short, crooked, dark trunk. In late winter the bare crown is dotted all over with white or pink flowers. Old garden trees are gnarled, leaning and twisted."
+branching = "The trunk forks low; limbs are crooked, the branches spread and carry many long, straight, upright, thin shoots. Young shoots are smooth, shiny and green, which shows in winter."
+bark = "Dark grey to grey-brown, rough and cracked on old trunks; limbs smoother with fine cross lines."
+leaves = "Undivided, broad egg-shaped with a long drawn-out tip, 4 to 8 cm long and 2.5 to 5 cm wide, finely and sharply saw-toothed, soft, matt mid green; stalk 1.3 to 1.9 cm. One by one along the shoot."
+flowers_fruit = "Flowers of 2 to 2.5 cm, singly or in pairs, almost stalkless and close to the bare shoots, before the leaves; five round, separate petals, white to pink, a dark red calyx and a wide brush of long white stamens with yellow heads; strongly scented. Fruit a round, downy drupe of 2 to 3 cm with a groove down one side, green, ripening yellow, sometimes blushed red, in early summer."
+seasons = "Flowers January to March on bare shoots. Leaves unfold soon after the petals fall. Fruit ripe in June and July. Leaves yellow in autumn; bare green shoots in winter."
+recognise = ["flowers sit close on the bare shoots, with no stalks, in late winter", "round separate petals with a wide brush of long stamens", "smooth green young shoots", "short, dark, crooked trunk under a rounded crown"]
+confused_with = "Cherry blossom hangs on long stalks in bunches, has notched petals and opens in spring; cherry bark has cross bands. Peach has long narrow leaves and larger, deeper pink flowers. Common apricot has reddish brown shoots."
+
+[build]
+closest = "peach_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Flowers that sit on the shoot itself; the long brush of stamens."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/43609588"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69178117/large.jpeg"
+license = "CC BY 4.0"
+author = "Yoshihiro Tokue (tokue)"
+sha256 = "5b386e6d1e50c0e0df800d0a61c9c9dc26b2cf78b55bc51548d1d40923636c97"
+width = 1024
+height = 768
+note = "Old tree in full white flower on bare branches: low, broad, rounded, densely twigged crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/43609621"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69178367/large.jpeg"
+license = "CC BY 4.0"
+author = "Yoshihiro Tokue (tokue)"
+sha256 = "526b3127859bb00bd25dffe73e2a7791363d4497d183f8810e57afbe212a7124"
+width = 1024
+height = 768
+note = "Orchard trees in flower: short dark trunks that fork low, spreading rounded crowns."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/69279367"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/112388639/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "be9278fb87a16b85cc2bb903764ee0f5cddd30ee321a9884d72e601878315433"
+width = 1024
+height = 768
+note = "Leafless orchard tree: crooked dark limbs from a short trunk and many long, thin, upright shoots."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/68149427"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110277097/large.jpeg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "ce3cb08185470eee976d43e9efaeca9844c4ca2fb14605bcc1acb6bd2b4395fd"
+width = 1024
+height = 768
+note = "Dark grey, rough, cracked trunk beside deep pink flowers."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/153805736"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/265693427/large.jpeg"
+license = "CC BY 4.0"
+author = "Cheng-Te Hsu (chengte)"
+sha256 = "a7136728f8b1d3d36fce8a45f1db6e6394a314846920280e00a5a03fd9f2923b"
+width = 576
+height = 1024
+note = "Broad egg-shaped leaves with a long narrow tip, one by one along thin green shoots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/266345353"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/478544205/large.jpg"
+license = "CC BY 4.0"
+author = "Daniel J. Layton (doju)"
+sha256 = "5cd454a4bfe36084895d8f7d729eb6b46f12834915e0d3fba47c6facf774498a"
+width = 768
+height = 1024
+note = "White flowers sitting close on a green shoot, seen from behind: reddish calyx, no stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/147433687"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/253695493/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Elizabeth Paley (mom2homer)"
+sha256 = "f718f8c49df320a9d4dde599c78c85a6eb73a3c2d1e2063e8fa97f634e1f387d"
+width = 1024
+height = 1024
+note = "Pink flowers from the front: round overlapping petals and long spreading stamens with yellow heads."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/3118400"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/3605991/large.jpg"
+license = "CC BY 4.0"
+author = "Kim, Hyun-tae (pintail)"
+sha256 = "0f8df3419f9585b82a7e2ad8508c0ababc85f7ec531b6ee6c075140aa9c195d2"
+width = 1024
+height = 576
+note = "Young downy green fruit among leaves in May."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 10.0
+source = "https://en.wikipedia.org/wiki/Prunus_mume"
+quote = "It can grow to 4–10 m (13–33 ft) tall."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.57
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/prunus-mume/"
+quote = "Width: 15 ft. 0 in. - 20 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Prunus_mume"
+quote = "are oval-shaped with a pointed tip, and are 4–8 cm long and 2.5–5 cm wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Prunus_mume"
+quote = "are oval-shaped with a pointed tip, and are 4–8 cm long and 2.5–5 cm wide."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.0127
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-mume/"
+quote = "stalk 1 ⁄ 2 to 3 ⁄ 4 in. long [converted]"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.02
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Prunus_mume"
+quote = "The flowers are 2–2.5 cm (0.79–0.98 in) in diameter"
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Prunus_mume"
+quote = "The drupe is 2–3 cm (0.79–1.18 in) in diameter with a groove running from the stalk to the tip."
