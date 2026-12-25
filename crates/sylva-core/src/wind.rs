@@ -269,7 +269,10 @@ pub struct WindTable {
 #[derive(Clone, Debug, Default)]
 struct Limb {
     line: Line,
+    parent: Option<usize>,
     /// Where it leaves the bark or the soil that it starts in.
+    out: f32,
+    /// Where it begins to swing by itself: past `out`, if bark fills the crotch.
     from: f32,
     /// The place on its parent beside `from`. A shoot that runs along its parent comes out well past where it starts.
     beside: f32,
@@ -299,6 +302,18 @@ impl Limb {
             _ => (self.on.0, self.on.1, self.way + self.slope * d),
         }
     }
+}
+
+/// Row, place on it and distance from the holding point, for the point `x` that belongs to limb `i` at arc length `s`. Before the limb
+/// swings by itself it is one piece with its parent, so `x` goes where the parent's bark beside it goes.
+fn held(limbs: &[Limb], i: usize, s: f32, x: Vec3) -> (u32, f32, f32) {
+    let l = &limbs[i];
+    let Some(p) = l.parent.filter(|_| s < l.from) else { return l.hold(s) };
+    let far = l.from - s + 2.0 * l.line.at(l.from).1;
+    let on = limbs[p].line.near(x).filter(|n| (n.0 - l.beside).abs() <= far).min_by(|a, b| a.1.total_cmp(&b.1));
+    // From the parent's bark to the place where the limb takes over, its own bark changes to going along with that one place.
+    let w = ((s - l.out) / (l.from - l.out).max(1e-6)).clamp(0.0, 1.0);
+    held(limbs, p, on.map_or(l.beside, |n| n.0 + (l.beside - n.0) * w), x)
 }
 
 /// A dense centre line.
@@ -537,7 +552,7 @@ impl WindTable {
             let l = &out.limbs[i];
             let len = l.length();
             let base = parent(i).map(|p| &out.limbs[p]);
-            let (on, g, way) = base.map_or((0, 0.0, 0.0), |p| p.hold(out.limbs[i].beside));
+            let (on, g, way) = parent(i).map_or((0, 0.0, 0.0), |p| held(&out.limbs, p, l.beside, l.line.at(l.from).0));
             let (depth, twig, tune) = base.map_or((0, None, None), |p| (p.depth, p.twig, p.tune));
             let long = len >= LONG;
             // A part that bends is a row of its own on top of these, and a shader follows four.
@@ -588,7 +603,7 @@ impl WindTable {
             let (scale, r) = (scale(k), part(k).reach * scale(k));
             out.stroke = out.stroke.max(LEAF_STROKE * part(k).leaf * scale.max(1.0));
             let still = Placed { scale, turn: o.orientation[k], ..Default::default() };
-            let l = seats[k].filter(|_| !axis_only).map(|(h, (s, _))| (&out.limbs[h], out.limbs[h].hold(s)));
+            let l = seats[k].filter(|_| !axis_only).map(|(h, (s, _))| (&out.limbs[h], held(&out.limbs, h, s, o.position[k])));
             if on_limb(k).2 != Hold::Twig {
                 let own = seats[k].filter(|_| on_limb(k).2 == Hold::Limb).and_then(|(h, _)| out.limbs[h].row);
                 let (row, g) = own.map_or_else(|| l.filter(|(l, _)| l.depth > 0).map_or((0, 0.0), |(_, h)| (h.0, h.1)), |row| (row, 0.0));
@@ -706,7 +721,8 @@ impl WindTable {
     /// Bark of a branch at the position `t` of `BranchTable::sample`. Inside its parent's bark a branch has the parent's address.
     pub fn wood(&self, branch: BranchId, t: f32) -> Address {
         let Some(l) = self.limbs.get(branch.0 as usize) else { return Address::STILL };
-        let (row, g, twig) = l.hold(l.line.arc_at(t));
+        let s = l.line.arc_at(t);
+        let (row, g, twig) = held(&self.limbs, branch.0 as usize, s, l.line.at(s).0);
         Address::new(row, g, twig)
     }
 
@@ -721,7 +737,7 @@ impl WindTable {
     /// Only for straight branches; on a crooked one neighbours may be held far apart.
     pub fn body(&self, branch: BranchId, p: Vec3) -> Address {
         let Some(l) = self.limbs.get(branch.0 as usize) else { return Address::STILL };
-        let (row, g, twig) = l.hold(l.line.nearest(p));
+        let (row, g, twig) = held(&self.limbs, branch.0 as usize, l.line.nearest(p), p);
         Address::new(row, g, twig)
     }
 
@@ -766,22 +782,31 @@ fn limbs(b: &BranchTable) -> Vec<Limb> {
     for i in 0..b.len() {
         let id = BranchId(i as u32);
         let line = Line::through(b.points(id), b.radii(id));
-        let (from, beside) = match b.parent[i].map(|p| p.0 as usize).filter(|&p| p < i) {
+        let parent = b.parent[i].map(|p| p.0 as usize).filter(|&p| p < i);
+        let (out_at, from, beside) = match parent {
             Some(p) => {
                 let (on, s) = (&out[p].line, out[p].line.arc_at(b.parent_t[i]));
-                let from = line.first(|x| on.above_bark(x));
+                let bare = line.first(|x| on.above_bark(x));
+                // In the crotch, bark fills the gap between the two. A limb swings from where it is clear of that too.
+                let r = line.at(bare).1;
+                let sculpted = b.role[p] == BranchRole::Trunk && b.role[i] == BranchRole::Bough;
+                let web = if sculpted { 0.5 * (1.75 * r + 0.13 * on.at(s).1).clamp(0.09, 0.24) } else { 0.2 * r };
+                let from = line.first(|x| on.above_bark(x) - r - web).clamp(bare, bare.max(0.3 * line.total()));
                 let (x, r) = line.at(from);
                 let near = on.near(x).filter(|n| (n.0 - s).abs() <= from + 2.0 * r).min_by(|a, b| a.1.total_cmp(&b.1));
-                (from, near.map_or(s, |n| n.0))
+                (bare, from, near.map_or(s, |n| n.0))
             }
             // A trunk stands still up to where its buttresses leave it, because they do.
             None => {
                 let roots = (0..b.len()).filter(|&r| b.role[r] == BranchRole::Root && b.parent[r] == Some(id));
                 let top = roots.filter_map(|r| b.points(BranchId(r as u32)).first()).map(|p| p.y).fold(0.0, f32::max);
-                (line.first(|x| x.y - top).min(0.25 * line.total()), 0.0)
+                {
+                    let from = line.first(|x| x.y - top).min(0.25 * line.total());
+                    (from, from, 0.0)
+                }
             }
         };
-        out.push(Limb { line, from, beside, ..Default::default() });
+        out.push(Limb { line, parent, out: out_at, from, beside, ..Default::default() });
     }
     out
 }
@@ -1159,15 +1184,13 @@ mod tests {
         let p = g.branches.parent[b.0 as usize].unwrap();
         let l = &w.limbs[b.0 as usize];
         let steps = (l.line.arc.len() - 1) as f32;
-        let out = (0..l.line.arc.len()).find(|&i| l.line.arc[i] > l.from).map_or(1.0, |i| i as f32 / steps);
+        let leaves = l.out;
+        let out = (0..l.line.arc.len()).find(|&i| l.line.arc[i] > leaves).map_or(1.0, |i| i as f32 / steps);
         let (at, d, r) = g.branches.sample(b, out);
         let u = d.any_orthonormal_vector();
-        let on = &w.limbs[p.0 as usize];
         (0..8).map(|k| k as f32 * TAU / 8.0).fold(0.0, |worst: f32, a| {
-            let x = at + Quat::from_axis_angle(d, a) * u * r - d * (l.line.arc_at(out) - l.from);
-            let (row, k, twig) = on.hold(on.line.nearest(x));
-            let foot = w.wood(b, 0.0);
-            worst.max(moved(x, foot, pose).distance(moved(x, Address::new(row, k, twig), pose)))
+            let x = at + Quat::from_axis_angle(d, a) * u * r - d * (l.line.arc_at(out) - leaves);
+            worst.max(moved(x, w.body(b, x), pose).distance(moved(x, w.body(p, x), pose)))
         })
     }
 
@@ -1317,7 +1340,7 @@ mod tests {
             let mut pose = Pose::at_limit(&block, m);
             pose.tips[1] = Vec3::ZERO;
             let foot = Address::new(0, w.rows[1].on_parent, 0.0);
-            for (p, a) in tube(&g, &w, BranchId(1), 9).into_iter().flatten() {
+            for (p, a) in tube(&g, &w, BranchId(1), 9).into_iter().flatten().filter(|(_, a)| a.row == 1) {
                 assert!(moved(p, a, &pose).distance(moved(p, foot, &pose)) < 5e-5);
             }
             assert!(
