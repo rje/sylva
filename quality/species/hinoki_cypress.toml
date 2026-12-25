@@ -1,0 +1,159 @@
+species = "Chamaecyparis obtusa"
+genus = "Chamaecyparis"
+name = "Hinoki Cypress"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Well-drained slopes and ridges in the mountain forests of Japan and Taiwan; the great timber tree of Japan and a common garden tree."
+spacing_m = [2.0, 6.0]
+
+[look]
+habit = "A slow, straight conifer with a cone-shaped crown, blunt and dense, made of flat fans of foliage that overlap like shingles; the outline is soft and lumpy, and the leader short. In a stand the trunk is bare for a long way."
+branching = "Thin limbs, level or slightly rising, that carry flat sprays; the ends of the sprays nod."
+bark = "Red-brown, weathering to grey, fibrous, with long, fairly wide strips that split and peel lengthwise."
+leaves = "Tiny blunt scales pressed flat to the shoot in crossed pairs, making flat, fern-like fans. Shiny dark green above; below, white lines along the edges of the scales draw small Y or X marks."
+flowers_fruit = "Ball-shaped cones about 1 cm across, on short twigs, solid and faceted like a football, blue-green, then orange-brown, with 8 to 12 scales."
+seasons = "Evergreen, the same colour all year; cones ripen and turn brown in autumn."
+recognise = ["flat, fern-like fans of tiny blunt scales", "white lines on the under side of the sprays", "small ball-shaped faceted cones, green then orange-brown", "red-brown bark in long peeling strips"]
+confused_with = "Sawara cypress (Chamaecyparis pisifera) has pointed scales and cones half as big. Western red cedar has larger, drooping sprays and long egg-shaped cones. Japanese cedar has cords of needles."
+
+[build]
+closest = "western_red_cedar"
+parts = ["trunk", "leaf", "cone"]
+hard = "Flat fans that overlap like shingles, and the white marks below; the crown must be dense and blunt, not a spruce."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Chamaecyparis_obtusa_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Chamaecyparis_obtusa_01.jpg/1280px-Chamaecyparis_obtusa_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY 3.0"
+author = "Σ64"
+sha256 = "5b8668f421621bcb01dfc6f64945b6ae521907ce05c4a1cd13838aa8ee903d15"
+width = 1280
+height = 1920
+note = "Free-standing tree on a grassy slope: dense blunt cone of overlapping, slightly nodding fans down to near the ground, short thick leaning foot."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Chamaecyparis_obtusa5.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Chamaecyparis_obtusa5.jpg/1280px-Chamaecyparis_obtusa5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "KENPEI"
+sha256 = "988488f3a3e377c9ad29b01536703ac8205912b3065676f16589d155f5b82560"
+width = 1280
+height = 1723
+note = "Tree against a white sky: narrow, lumpy crown on a bare reddish trunk, limbs level with nodding ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/143792044"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/246657297/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacy Chen (chenjacy)"
+sha256 = "d93351bda443e1ff70ec0351d6c587a5a571475a2a96f2b281eafa20105f6f76"
+width = 769
+height = 1024
+note = "Old trunk from close by: red-brown fibrous strips, partly grey and mossy."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/143792044"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/246663861/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacy Chen (chenjacy)"
+sha256 = "2ab44336793742977ca15d832d14e37f78ed62c6863753c7b2ac7f4c5d87f526"
+width = 769
+height = 1024
+note = "Thick old trunk in the forest, weathered silver-grey, with long lifting strips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/20510865"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/31658300/large.jpeg"
+license = "CC BY 4.0"
+author = "呂一起(Lyu yi-chi) (pchi45)"
+sha256 = "6cde994944135c3cde3252bcf5933ac8b1f271094743a989c293c92c0e8c8408"
+width = 1024
+height = 768
+note = "Two flat sprays side by side: blunt scales, regular forks in one plane."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Chamaecyparis_obtusa_%27Aurea%27_Cyprysik_japo%C5%84ski_2019-10-26_03.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Chamaecyparis_obtusa_%27Aurea%27_Cyprysik_japo%C5%84ski_2019-10-26_03.jpg/1280px-Chamaecyparis_obtusa_%27Aurea%27_Cyprysik_japo%C5%84ski_2019-10-26_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "54684abd5178af2dbeebb0f098c9ad137e5bba7f1457c2e025b16c48b4caea92"
+width = 1280
+height = 960
+note = "Cluster of orange-brown, faceted, ball-shaped cones on a flat bright green spray."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Chamaecyparis_obtusa_%27Aurea%27_Cyprysik_japo%C5%84ski_2023-10-30_01.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Chamaecyparis_obtusa_%27Aurea%27_Cyprysik_japo%C5%84ski_2023-10-30_01.jpg/1280px-Chamaecyparis_obtusa_%27Aurea%27_Cyprysik_japo%C5%84ski_2023-10-30_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Agnieszka Kwiecień, Nova"
+sha256 = "f3116add8d19d1d7394056dca3fdb3a996424cb01e03db6d824eae9577872968"
+width = 1280
+height = 1280
+note = "Under side of sprays with white-blue lines on the scales and a cluster of unripe, pale green round cones."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/298436954"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/537564655/large.jpg"
+license = "CC BY 4.0"
+author = "Peter Andersen (peterandersen)"
+sha256 = "d41f66308e06e42597e47a11444ea96aafff616e8b9ba93a74ef7e033c56feca"
+width = 768
+height = 1024
+note = "Limbs of a tree with short, crowded, shell-like fans standing in tufts."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.2
+max = 40
+source = "https://en.wikipedia.org/wiki/Chamaecyparis_obtusa"
+quote = "It is a slow-growing tree which may reach 35 m (115 ft) tall [lower end from https://plants.ces.ncsu.edu/plants/chamaecyparis-obtusa/: \"mature size of 50 to 75 feet tall by 10 to 25 feet wide\"; upper end from https://www.conifers.org/cu/Chamaecyparis_obtusa.php: \"40 m tall and 300 cm dbh\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.05
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/chamaecyparis-obtusa/"
+quote = "mature size of 50 to 75 feet tall by 10 to 25 feet wide"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Chamaecyparis_obtusa"
+quote = "with a trunk up to 1 m (3 ft 3 in) in diameter [the lower end is an estimate for a grown tree]"
+
+[[trait]]
+name = "scale_length"
+unit = "m"
+min = 0.002
+max = 0.004
+source = "https://en.wikipedia.org/wiki/Chamaecyparis_obtusa"
+quote = "The leaves are scale-like, 2–4 mm (0.079–0.157 in) long, blunt tipped (obtuse)"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.008
+max = 0.012
+source = "https://en.wikipedia.org/wiki/Chamaecyparis_obtusa"
+quote = "The cones are globose, 8–12 mm (0.31–0.47 in) in diameter, with 8–12 scales arranged in opposite pairs"
+
+[[trait]]
+name = "cone_scales"
+unit = "count"
+min = 8
+max = 12
+source = "https://en.wikipedia.org/wiki/Chamaecyparis_obtusa"
+quote = "The cones are globose, 8–12 mm (0.31–0.47 in) in diameter, with 8–12 scales arranged in opposite pairs"

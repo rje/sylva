@@ -1,0 +1,159 @@
+species = "Cryptomeria japonica"
+genus = "Cryptomeria"
+name = "Japanese Cedar"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Moist, deep soils in the cool, rainy mountain forests of Japan; planted there on a vast scale, round shrines and along avenues."
+spacing_m = [2.5, 7.0]
+
+[look]
+habit = "A tall, straight conifer with one trunk that stays unforked to the top. The crown is a narrow, dense cone, later rounded and broken into heaped cushions of foliage with dark gaps between them; the trunk is bare below for a quarter to half of the height in a stand."
+branching = "Limbs short and thin against the trunk, level or drooping below and rising at their ends, steep near the top. The foliage hangs from them in long, rope-like, forked cords that curve up at the tips."
+bark = "Red-brown to grey-brown, fibrous, with long narrow strips that split and peel lengthwise. The foot is slightly fluted."
+leaves = "Short, stiff, awl-like needles set in spirals, all pointing forward and curved in toward the shoot, so that a shoot looks like a green cord. Bright green, with a thicker foot that runs down the shoot."
+flowers_fruit = "Round cones 1 to 2 cm across at the ends of the shoots, green, then brown and spiky, each with 20 to 40 toothed scales; the shoot often grows on through the cone. Yellow-brown pollen cones in clusters at the tips."
+seasons = "Evergreen. In cold winters the foliage turns bronze-brown and greens again in spring. Pollen in early spring."
+recognise = ["foliage like green cords of short needles curved inward", "round spiky cones at the tips, often with a shoot growing out of them", "straight red-brown trunk that peels in long strips", "narrow cone of heaped, drooping cushions"]
+confused_with = "Hinoki cypress (Chamaecyparis obtusa) grows with it but has flat sprays of tiny scales. Giant sequoia has a much thicker, spongy bark, a wide flared foot and shorter scale-like leaves."
+
+[build]
+closest = "western_red_cedar"
+parts = ["trunk", "needle", "cone"]
+hard = "Needles that hug the shoot in five rows and curve inward: they are drawn as thick forked cords, not one by one."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/323542390"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/585444602/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "171acbc3b736f529e2f022eb03370c417ec831858eea49468394766ea7e0851f"
+width = 768
+height = 1024
+note = "Old tree against the sky: straight red-brown trunk, dense dark heaps of foliage with gaps, one part of the crown standing off to the side."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/10948088"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15397782/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "98789cf3fd99526be6ddf1770aefbcd6bb43d93e536e727b4d6d52dd91bad82b"
+width = 1024
+height = 683
+note = "Two narrow, pointed trees standing above the bushes on a slope; limbs rise at the ends and the outline is ragged."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/6379345"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8052378/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "harum.koh (harumkoh)"
+sha256 = "8369e2b16aaaf9ec83a0cdc905f41a35cb59f446a7a9312aaf534640b2958f28"
+width = 1024
+height = 683
+note = "Trunk from close by: dark red-brown, long narrow strips that split and lift lengthwise."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/291536564"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/524542672/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "da9a5ba3ed802b094dd147c695d1c7b06784220270764b0cbec8d7586e1d5474"
+width = 1024
+height = 575
+note = "Bright green shoots of short forward-pointing needles, with seven brown, round, spiky cones on the tips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/65611837"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/105634317/large.jpg"
+license = "CC BY 4.0"
+author = "Chris Ecroyd (chrise)"
+sha256 = "7706df6bd8ef2f2b358f00f07b9288dfcf1649905bc673dbd65ae6d6684957af"
+width = 485
+height = 1024
+note = "Hanging shoot of a young plant: needles longer and looser, all pointing to the tip."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/6379345"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8052383/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "harum.koh (harumkoh)"
+sha256 = "adf0895711b23b0e5e6d862c666f2eceec346db37b9711531f965d03ea496f41"
+width = 1024
+height = 683
+note = "View into a stand: straight trunk with level, thin, bare limbs all the way up, foliage only outside."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/254129841"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/455129757/large.jpeg"
+license = "CC BY 4.0"
+author = "Jason Schock (jasonschock)"
+sha256 = "97d7e2d7cd1cef12f6a9ebe7b06dd261f63f85d730e89b9b56881cc70b581e8f"
+width = 771
+height = 1024
+note = "Green cone between two fingers: hooked, toothed scales, and a shoot growing out of its top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/19126796"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29360331/large.jpeg"
+license = "CC0 1.0"
+author = "Takashi KOIKE (tk01k)"
+sha256 = "9909d1c7f052d2842af1566230bd0d0378e66e5fe5785c617d2dc5c03bad3c15"
+width = 1024
+height = 614
+note = "Shoots in winter colour, yellowish, with clusters of orange-brown pollen cones at the tips."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.2
+max = 60
+source = "https://en.wikipedia.org/wiki/Cryptomeria"
+quote = "reaching up to 60 m (200 ft) tall and 4 m (13 ft) trunk diameter [lower end from https://plants.ces.ncsu.edu/plants/cryptomeria-japonica/: \"It may reach 50 to 70 feet tall and 20 to 30 feet wide with a conical to pyramidal shape\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/cryptomeria-japonica/"
+quote = "It may reach 50 to 70 feet tall and 20 to 30 feet wide with a conical to pyramidal shape"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Cryptomeria"
+quote = "reaching up to 60 m (200 ft) tall and 4 m (13 ft) trunk diameter [the lower end is an estimate for a grown tree]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.005
+max = 0.014
+source = "https://en.wikipedia.org/wiki/Cryptomeria"
+quote = "The leaves are arranged spirally, needle-like, 0.5–1 cm long [upper end from https://www.conifers.org/cu/Cryptomeria.php: \"(0.4-)0.7-1.4(-2) cm\"]"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Cryptomeria"
+quote = "the seed cones globular, 1–2 cm diameter with about 20–40 scales"
+
+[[trait]]
+name = "cone_scales"
+unit = "count"
+min = 20
+max = 40
+source = "https://en.wikipedia.org/wiki/Cryptomeria"
+quote = "the seed cones globular, 1–2 cm diameter with about 20–40 scales"

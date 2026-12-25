@@ -1,0 +1,148 @@
+species = "Lentinula edodes"
+genus = "Lentinula"
+name = "Shiitake"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "On dead wood of oaks, chinquapins, beeches and other broadleaved trees in the warm, moist forests of East Asia; grown for centuries on cut logs."
+spacing_m = [1.0, 3.0]
+
+[look]
+habit = "Single or a few umbrella-shaped mushrooms breaking out of the bark of a log, at different heights and ages, from tight brown buttons to wide, flattened caps. The recipe is a sawn oak log on the ground with a flush of them."
+branching = "None."
+bark = "The log is dark, rough and furrowed, with some moss."
+leaves = "None. Cap domed, later flat, with the rim rolled in, dark brown to chestnut or tan, dry, with pale torn flecks that are thickest near the rim; dry weather cracks it into a pale star pattern. Underneath close, white to cream gills."
+flowers_fruit = "The mushroom is the fruit body. Stem tough, pale to light brown, scaly, often off the middle and curved up from the side of the log."
+seasons = "Mostly spring and autumn, after rain or a cold night; on soaked logs from spring to autumn. A cap opens within a few days."
+recognise = ["brown domed caps with pale flecks round the rim", "rim rolled in, white gills below", "tough curved stem straight from the bark", "several of all sizes on one log"]
+confused_with = "The deadly funeral bell (Galerina marginata) is smaller, smooth and rusty brown with a ring and brown spores. Sheathed woodtuft grows in dense clusters."
+
+[build]
+closest = "porcini"
+parts = ["stem", "cap"]
+hard = "Flat pale tufts at the rim of the cap, and stems that leave the side of the log and bend upright."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/387733518"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/710034061/large.jpg"
+license = "CC BY 4.0"
+author = "Alan Rockefeller (alan_rockefeller)"
+sha256 = "3880084d3e65668b920fd65b198f2255b82db2cb76c034535eb83f2958b62323"
+width = 768
+height = 1024
+note = "Upright bed log with six mushrooms of different size one above the other, dark brown caps with a ring of pale tufts, curved scaly stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/4741577"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5743646/large.jpeg"
+license = "CC BY 4.0"
+author = "Alan Rockefeller (alan_rockefeller)"
+sha256 = "40c00590a584d2ac2bcff0a056a8971d7768a001262dbf29d30fbb5cee06bc0d"
+width = 1024
+height = 683
+note = "Cut log held in two hands with three wide, glossy, golden-brown caps on short stems, cream gills."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/387733518"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/710034005/large.jpg"
+license = "CC BY 4.0"
+author = "Alan Rockefeller (alan_rockefeller)"
+sha256 = "50173d29ac701583cb870c778f642b0a2584e4d68ad14ff9971b156ab1c4e273"
+width = 768
+height = 1024
+note = "Two caps from the side: dark brown with large pale star-like tufts near the rim, rolled edge, pale scaly stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/142215068"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/243784810/large.jpeg"
+license = "CC BY 4.0"
+author = "Atsushi Nakajima (atsushi_nakajima_cirque)"
+sha256 = "ccc6607945b3126e433ed3faf60b6fb7593f9d92520c79dee5fc0c3a67487e73"
+width = 1024
+height = 768
+note = "Two dark brown caps on a mossy trunk, small pale scales all over, thickest at the rim."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/324872869"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/588100710/large.jpg"
+license = "CC BY 4.0"
+author = "Atsushi Nakajima (atsushi_nakajima_cirque)"
+sha256 = "6b4655108a7fce25f07d999a666570c0e7498433188f281db198d5242e0e0f7d"
+width = 771
+height = 1024
+note = "Under side: close cream gills running to an off-centre tough stem."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/40063491"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63629277/large.jpg"
+license = "CC BY 4.0"
+author = "Scott Morris (dsmorris)"
+sha256 = "17467bce4eb50f712fb5532880c92fe49b110c61c3e1047b1ad9f88ad9b70216"
+width = 768
+height = 1024
+note = "Dry-weather cap on a mossy log, reddish brown and cracked into a pale net."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/152779654"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/263782428/large.jpeg"
+license = "CC BY 4.0"
+author = "MUNENORI YAMAKAWA (munenori_yamakawa)"
+sha256 = "0f1f3eccb1ae2ef8c7b8450c8a579c858c70a88f3037d6ed87b93bac39aa7c59"
+width = 1024
+height = 768
+note = "Old wide cap and a young one on a log: smooth brown middle, rows of pale tufts toward the rim."
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.0295
+max = 0.152
+source = "https://extension.unh.edu/resources/files/Resource002013_Rep2978.pdf"
+quote = "Average size at harvest: 3-6 inch diameter cap, 2-4 inch stalk [lower end from the table of https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2017.00237/full: \"Average diameter of pileus, determined as the mean of two perpendicular diameters 2013 29.54 65.48 45.67\", in mm: minimum, maximum, mean]"
+
+[[trait]]
+name = "cap_thickness"
+unit = "m"
+min = 0.005
+max = 0.0154
+source = "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2017.00237/full"
+quote = "Average thickness of pileus 2013 5.92 15.39 9.81 [mm: minimum, maximum, mean; 2014: 5.05 to 13.90]"
+
+[[trait]]
+name = "stem_height"
+unit = "m"
+min = 0.022
+max = 0.102
+source = "https://extension.unh.edu/resources/files/Resource002013_Rep2978.pdf"
+quote = "Average size at harvest: 3-6 inch diameter cap, 2-4 inch stalk [lower end from the table of https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2017.00237/full: \"Average length of stipe 2013 23.09 63.67 38.45\", 2014: 22.09 to 62.33 mm]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.00595
+max = 0.01746
+source = "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2017.00237/full"
+quote = "Average diameter of stipe 2013 5.95 17.46 10.03 [mm: minimum, maximum, mean]"
+
+[[trait]]
+name = "log_diameter"
+unit = "m"
+min = 0.1016
+max = 0.1524
+source = "https://extension.unh.edu/resources/files/Resource002013_Rep2978.pdf"
+quote = "Logs should typically be 4-6 inches in diameter"
+
+[[trait]]
+name = "log_length"
+unit = "m"
+min = 0.305
+max = 1.22
+source = "https://extension.unh.edu/resources/files/Resource002013_Rep2978.pdf"
+quote = "a 3 to 4 foot long is manageable [lower end from https://extension.oregonstate.edu/sites/default/files/documents/em9162.pdf: \"12 inches or greater\"]"
