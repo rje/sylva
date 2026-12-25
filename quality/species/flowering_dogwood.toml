@@ -1,0 +1,156 @@
+species = "Cornus florida"
+genus = "Cornus"
+name = "Flowering dogwood"
+biome = "temperate"
+layer = "shrub"
+tree = true
+habitat = "Under taller trees and at the edges of deciduous woods in eastern North America; a garden tree elsewhere."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A small tree, often as wide as high or wider, with a short trunk that forks low and a low, spreading, flat-topped crown in level layers."
+branching = "Branches run almost level in tiers, and the twig ends turn up; twigs in opposite pairs, slender, greenish to purple, ending in small round grey flower buds like buttons."
+bark = "On grown trees grey-brown, broken into small, square, scaly blocks like the skin of an alligator."
+leaves = "Oval with a short drawn-out tip, 6 to 13 cm long and 4 to 6 cm wide, edge smooth to slightly wavy; five to seven side veins that curve forward along the edge towards the tip. Dull mid-green above, paler grey-green below. In opposite pairs, crowded at the twig ends, hanging a little."
+flowers_fruit = "April to May, before or with the first leaves: what looks like a flower is four broad white bracts, each about 3 to 5 cm long with a notch at the tip, round a button of tiny green-yellow flowers. August to October: tight bunches of a few shiny, oval, scarlet berries about 1 cm long."
+seasons = "April to May: white all over on nearly bare twigs. Summer: green layers. September to November: leaves dark red to purple, scarlet berries. Winter: round grey buds on upturned twigs."
+recognise = ["four broad white bracts, each notched at the tip", "branches in level layers with upturned ends", "bark in small square blocks", "leaves with veins that curve along the edge"]
+confused_with = "Kousa dogwood (Cornus kousa) flowers a month later, after the leaves, and its bracts are pointed; its fruit is one round pink ball. Magnolias have large flowers of real petals and alternate leaves."
+
+[build]
+closest = "yoshino_cherry"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Bracts with a notch, open flat and facing up along level branches; tiers of branches; bark in small blocks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/43620059"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69198737/large.jpg"
+license = "CC BY 4.0"
+author = "Elissa Totin (etotin)"
+sha256 = "07f429d19c9d718eb5e60551c37bf7091861f31a26dbc6617a35f46010274620"
+width = 768
+height = 1024
+note = "Small tree leaning out under tall ones in spring: thin dark stem, white bracts in flat layers at the ends of level branches."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/115330847"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/194681386/large.jpeg"
+license = "CC BY 4.0"
+author = "Navin Sasikumar (navin_sasikumar)"
+sha256 = "8f353fd6b6a92abf9f31c1e150605c043cab5a30f90032fa0df6a8773053ee51"
+width = 768
+height = 1024
+note = "Crown against the sky in flower before the leaves: dark, forked, crooked limbs, white bracts in many thin layers."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/270559825"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/486590431/large.jpeg"
+license = "CC BY 4.0"
+author = "Elizabeth Green (ellendale)"
+sha256 = "8a74a3bd485d98c4d3caaaa77c54dc04604c7e552ad25089b075a92dc7d7e1dc"
+width = 1024
+height = 1024
+note = "Grown trunk: grey-brown bark in small, thick, squarish blocks with dark cracks between."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/275067351"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/494351926/large.jpg"
+license = "CC BY 4.0"
+author = "cigazze (cigazze)"
+sha256 = "5946681571280fa390d90da513c1789c5524900510b9dc62493696f0af09dd1a"
+width = 1024
+height = 683
+note = "Twig ends in bloom from the side: every flower faces up on a short upturned twig, young leaves folded beside it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/133270682"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/227096929/large.jpeg"
+license = "CC0 1.0"
+author = "rdell (rdell)"
+sha256 = "73bd9a24824220e6c07210374d64fe9586d6b2a678bea800ca9986f1cdd2a2b0"
+width = 577
+height = 1024
+note = "Leaf from above: broad oval, smooth edge, side veins bending forward along the edge, dull green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/271787405"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/488913705/large.jpeg"
+license = "CC BY 4.0"
+author = "florawhite (florawhite)"
+sha256 = "52e675a95f3845b750dc3a899e8674b8536ef6de47ce8f10229c5a8172238f35"
+width = 768
+height = 1024
+note = "Many flowers close up: four broad white bracts with a brownish notch at the tip, a yellow-green button in the middle."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/4650906"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5628982/large.jpg"
+license = "CC BY 4.0"
+author = "Laura Clark (lauramorganclark)"
+sha256 = "a24281e26a5bfb03623a610575391a07ea1f7aa6073645d8f709a03932bfc9be"
+width = 1024
+height = 768
+note = "September: leaves turning dark red from the edges, a bunch of scarlet oval berries, a grey button-shaped bud."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.6
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/cornus-florida/"
+quote = "Height: 15 ft. 0 in. - 25 ft. 0 in. [feet and inches converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/cornus-florida/"
+quote = "Width: 15 ft. 0 in. - 30 ft. 0 in. [feet and inches converted]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Cornus_florida"
+quote = "often wider than it is tall when mature, with a trunk diameter of up to 30 cm (1 ft) [the lower value is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.13
+source = "https://en.wikipedia.org/wiki/Cornus_florida"
+quote = "The leaves are opposite, simple, ovate, 6–13 cm (2.4–5.1 in) long and 4–6 cm (1.6–2.4 in) broad"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Cornus_florida"
+quote = "The leaves are opposite, simple, ovate, 6–13 cm (2.4–5.1 in) long and 4–6 cm (1.6–2.4 in) broad"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.03
+max = 0.051
+source = "https://plants.ces.ncsu.edu/plants/cornus-florida/"
+quote = "are surrounded by 4 petal-like, 2-inch long bracts, notched at the ends [2 inches is the upper value; the lower one is the 3 cm of https://en.wikipedia.org/wiki/Cornus_florida]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Cornus_florida"
+quote = "each 10–15 mm (0.39–0.59 in) long and about 8 mm (0.31 in) wide"

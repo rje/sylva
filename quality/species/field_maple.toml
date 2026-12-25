@@ -1,0 +1,156 @@
+species = "Acer campestre"
+genus = "Acer"
+name = "Field maple"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Hedgerows, wood edges and mixed woods on chalky or heavy soil in Europe and south-west Asia."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "A small to middle-sized tree with a dense, low, rounded, rather untidy dome of small leaves, often forked low or with several stems; in hedges a bushy shrub."
+branching = "The trunk soon divides into several winding limbs and a thicket of fine twigs, always in opposite pairs. Young shoots are brown and often grow corky ridges."
+bark = "Grey to pale brown with fine shallow lengthwise cracks, in old trees a small, slightly corky net."
+leaves = "Small for a maple, 3 to 8 cm, with five (or three) blunt, rounded lobes and no teeth, only a few round notches; heart-shaped at the stalk. Mid to dark green and rather dull above, paler below, on thin, often reddish stalks. In opposite pairs."
+flowers_fruit = "Small yellow-green flowers in upright bunches with the young leaves in April and May. Fruit: two winged seeds joined in a straight line, about 5 to 7 cm from tip to tip (twice the published 2 to 3.5 cm of one wing), greenish to pink in summer, brown in October."
+seasons = "April: leaves open with a reddish tint, flowers. May to September: dense mid-green. October to November: bright butter yellow. Winter: fine dense twigs."
+recognise = ["small leaves with five blunt, rounded lobes and no teeth", "winged seeds in a straight line", "low, dense, rounded crown", "butter yellow in autumn"]
+confused_with = "Sycamore maple has leaves twice as large with toothed lobes and seeds in a V; Norway maple has lobes with thread-fine points; hawthorn has alternate leaves and thorns."
+
+[build]
+closest = "sycamore_maple"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Lobes that end round and carry a few blunt notches; small dense foliage without a high number of triangles; corky ridges on the twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/34784620"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54786877/large.jpeg"
+license = "CC BY 4.0"
+author = "Florin Feneru (florin_feneru)"
+sha256 = "9938bcfaf1c896cf9ff546c14f2945e2bd0bb8d094ef5ae1e88103a18f769788"
+width = 600
+height = 800
+note = "Several grey stems from one foot, dividing low into many rising limbs under a dense spreading roof of small leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/374228291"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/683993119/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Bazdyrev (andrewbazdyrev)"
+sha256 = "0b80b414e5ac9f398c012c7d20baa070dfbf2bfaf2ad366a05dec84dfd4dacc3"
+width = 578
+height = 1024
+note = "Tree at a wood edge in spring: a slim finely cracked trunk, bright green foliage in layers to the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/102876839"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/172064917/large.jpg"
+license = "CC BY 4.0"
+author = "Wendy Herniman (wendy_h)"
+sha256 = "dc712770a3d36cb1b44e7cc3d698bfd6248ed61555c11d8375829046743a24c6"
+width = 768
+height = 1024
+note = "Old leaning trunk: grey-brown bark in a small net of short, shallow cracks."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/356442592"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/650023841/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "78e7bcd1dc066faa34981d584f328c6082575990e1fe48bbec90c8a9f5425f6d"
+width = 576
+height = 1024
+note = "Young shoot with thick, brown, corky ridges running along it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/34784620"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54786863/large.jpeg"
+license = "CC BY 4.0"
+author = "Florin Feneru (florin_feneru)"
+sha256 = "0bd91d818b4e45590b2613209116de7e62a2c69b3a2695956202342acde6e918"
+width = 800
+height = 753
+note = "One leaf from above: five blunt lobes with a few round notches, smooth edge, dull dark green, reddish stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/367728478"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/671578356/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "0909df3420962f3546992db276f5f37cd1076cc872e0ab3338005a503c55ecba"
+width = 576
+height = 1024
+note = "Winged seeds in summer, wings spread in one straight line, pale yellow-green, above grey-green leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/102876839"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/172064884/large.jpg"
+license = "CC BY 4.0"
+author = "Wendy Herniman (wendy_h)"
+sha256 = "e7597120aee7b9882e4640b803ff2ed648f2ec19f08eb83eff6b1cb84764b0e6"
+width = 768
+height = 1024
+note = "Autumn leaves in clear yellow with small dark spots, in pairs on thin brown twigs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15
+max = 25
+source = "https://en.wikipedia.org/wiki/Acer_campestre"
+quote = "It is a deciduous tree reaching 15–25 m (49–82 ft) tall, with a trunk up to 1 m (3 ft 3 in) in diameter"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 10.7
+source = "https://plants.ces.ncsu.edu/plants/acer-campestre/"
+quote = "Width: 25 ft. 0 in. - 35 ft. 0 in. [feet and inches converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.085
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-campestre/"
+quote = "lobed with broad sinuses, (1.5–)3–8.5(–11) × (1.5–)3–8(–10) cm, lobes apically obtuse or acute"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-campestre/"
+quote = "lobed with broad sinuses, (1.5–)3–8.5(–11) × (1.5–)3–8(–10) cm, lobes apically obtuse or acute [width with the rare largest leaves]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Acer_campestre"
+quote = "5–16 cm (2.0–6.3 in) long (including the 3–9 cm (1.2–3.5 in) petiole) and 5–10 cm (2.0–3.9 in) broad"
+
+[[trait]]
+name = "samara_length"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-campestre/"
+quote = "Samaras 2–3.5(–4) cm long, wings spreading nearly horizontally"
+
+[[trait]]
+name = "flower_cluster_width"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Acer_campestre"
+quote = "yellow-green, in erect clusters 4–6 cm (1.6–2.4 in) across"
