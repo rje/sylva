@@ -1,0 +1,138 @@
+# Katsura Tree (Cercidiphyllum japonicum). Several steep stems from one foot under a fine airy dome of small round heart-footed leaves in pairs, apricot yellow in autumn.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/katsura_tree.toml.
+
+id = "katsura_tree"
+display_name = "Katsura Tree (Cercidiphyllum japonicum)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 32143
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 16                       # full height (m)
+crown_radius = 5.6                # horizontal crown radius (m)
+crown_base = 0.2                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.24               # base trunk radius (m)
+root_flare = 0.6                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.55
+gravitropism = 0.1
+gnarl = 0.25                      # crookedness [0..1]
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 760                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0, 0.01]      # normalized trunk lean offset
+exposed_roots = 5
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "cypress_fibrous"
+base_color = [0.25, 0.215, 0.18]
+crevice_color = [0.1, 0.08, 0.065]
+upper_color = [0.27, 0.24, 0.205]
+upper_transition_t = 0.5
+roughness = 0.85
+displacement_amp = 0.009
+displacement_freq = 8
+base_moss = 0.08                  # moss at the foot [0..1]
+
+[collar]
+second_order = true
+flare = 0.45
+flare_decay = 6.0
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 20         # leaves per metre of shoot
+leaf_length = 0.064
+leaf_width = 0.069
+twig_length = 0.5
+canopy_density = 1.25             # twigs per fork of the outer branches
+summer_color = [0.065, 0.15, 0.055]# linear RGB [0..1]
+spring_color = [0.15, 0.23, 0.055]
+autumn_color = [0.72, 0.37, 0.055]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf
+roughness = 0.55
+twig_color = [0.17, 0.095, 0.065]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [10, 15]
+limb_rise = [1.5, 1.2]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.9]
+belt = 0.36                       # height of the widest part of the crown
+dome = 0.46                       # below 0.5 a full dome, above it a cone
+billows = 32
+billow_size = [0.17, 0.31]
+gaps = 0.14                       # share of missing billows
+inner = 0.08
+skirt = [1.5, 1.2]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0044
+trunks = [2, 5]                   # rise from one foot
+part = 0.004
+leader = 0.75                     # height share up to which one stem runs
+limb_gap = [0, 0]
+limb_taper = 0.15
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.35, 0.7]
+radius = [0.0026, 0.0012]
+wander = 0.08
+leaf_angle = 64
+leaf_hang = 0.4
+flat = 0.55
+opposite = true
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.08], [0.04, -0.07, 0.5], [0.2, 0.14, 0.95], [0.45, 0.45, 1.0], [0.72, 0.75, 0.76], [0.92, 0.94, 0.34], [1.0, 1.0, 0]] }
+petiole = 0.03
+petiole_color = [0.36, 0.12, 0.07]
+fold = [0.03, 0.16]
+sag = [0.02, 0.15]
+under = [0.17, 0.24, 0.17]        # paler or coloured lower side
+veins = [3.5, 1.5, 0.9]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]   # tufts of crimson stamens on bare spurs
+kind = "catkin"
+length = 0.011
+width = 0.006
+count = [1, 2]
+stalk = 0.002
+every = 9
+chance = 0.6
+everywhere = 0.7
+spring = [0.4, 0.03, 0.05]
+
+[[broadleaf.fruit]]   # small banana-shaped pods
+kind = "drupe"
+length = 0.015
+width = 0.003
+bend = 0.15
+count = [2, 4]
+stalk = 0.004
+every = 3
+chance = 0.4
+everywhere = 0.35
+summer = [0.2, 0.28, 0.08]
+autumn = [0.24, 0.16, 0.07]
+winter = [0.1, 0.06, 0.035]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [12.5, 22]               # full height (m)
+crown_radius = [5.1, 7.2]         # horizontal crown radius (m)
+trunk_radius = [0.19, 0.34]       # base trunk radius (m)
+leaf_length = [0.048, 0.076]
+leaf_width = [0.053, 0.078]
+petiole_length = [0.02, 0.04]
