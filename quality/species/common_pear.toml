@@ -1,0 +1,148 @@
+species = "Pyrus communis"
+genus = "Pyrus"
+name = "Common pear"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Orchards, gardens and old farmyards, and gone wild in hedges and wood edges; from Europe to northern Iraq, planted all over the temperate world."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "A medium tree with a short clear trunk and an upright, egg-shaped to broad-conical crown, taller than wide; the main limbs rise steeply and only old limbs arch over. Upright when young, more rounded and open with age."
+branching = "Limbs steep, side twigs alternate, carrying many short stiff spurs, sometimes spiny; flowers, leaf tufts and fruit all sit on these spurs."
+bark = "Young: smooth, brown to grey. Grown: dark grey-brown, broken by deep cracks lengthwise and across into small, nearly square, thick plates."
+leaves = "Alternate or in tufts on spurs. Egg-shaped to nearly round, 2.5 to 10 cm long and up to 5 cm wide, short pointed tip, very finely round-toothed or smooth edge, firm, glossy dark green above, on a slender stalk nearly as long as the blade."
+flowers_fruit = "April, with or just before the leaves: flat-topped bunches of pure white, five-petalled flowers 2.5 to 4 cm across with dark red to purple anthers. Fruit: pears, narrow at the stalk and swollen at the far end, 4 to 12 cm long, green ripening to yellow with a red-brown or russet flush, hanging singly or in twos on a thick stalk."
+seasons = "April: white all over with blossom among small fresh green leaves. Summer: glossy dark green. August to October: pears. Autumn: leaves yellow, orange to dark red. Winter: upright bare crown with many knobbly spurs."
+recognise = ["upright egg-shaped crown on a short trunk with steep limbs", "bark broken into small nearly square plates", "glossy, almost round leaves on long thin stalks", "bunches of white flowers with dark anthers in April", "pear-shaped fruit"]
+confused_with = "Apple (Malus domestica) has a lower, wider crown, pink-tinged flowers with yellow anthers, dull downy leaves on short stalks and scaly bark. Wild cherry has hanging flowers and glossy bark with bands."
+
+[build]
+closest = "apple_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The fruit is a pear, not an egg: drupes of trees have no neck. Bark in small square plates."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/153017027"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/264228671/large.jpeg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "3b1c758ead411756eb5215aca38c27caa229e0416b01620651547e8b44661d79"
+width = 768
+height = 1024
+note = "Full height of a grown tree against a white sky: straight leader, steep limbs, tall narrow crown with gaps, small dark leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/229226688"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/406866519/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "8e62fbe2899a3575aea67aa93675a40f04c7da53caeea140bf72904aa4df4989"
+width = 1024
+height = 768
+note = "Old tree beside a rock wall: short thick trunk, crown broader here, limbs that arch out and down at the ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/363961652"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/664406997/large.jpg"
+license = "CC BY 4.0"
+author = "a mariana (a_mariana)"
+sha256 = "2ee1c9bbd83a510e3e29d41e77fb8cf0e2144fa72a3b01377bf852433a61672b"
+width = 768
+height = 1024
+note = "Two stems of an old tree: grey-brown bark broken by deep cracks into small square plates; young leaves from the trunk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/214782420"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/379674626/large.jpeg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "9cd2f264bd016afd0138681625853fd6b910e69d9231b0b6af844cdc86e54ac1"
+width = 771
+height = 1024
+note = "Leaves from above: broad egg-shaped to round, glossy dark green, short tip, very fine teeth, thin stalks as long as half the blade."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/256667433"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/460243116/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Grzegorz Grzejszczak (grzegorz_grzejszczak)"
+sha256 = "51c10e58bf5e2736a43e88afabff6588b800a54943e25bc2e24cfd20c6afa373"
+width = 1024
+height = 768
+note = "Spring: flat bunches of six to ten white flowers with dark anthers and round white buds, small new leaves below, dark spurs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/325521029"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/589391531/large.jpg"
+license = "CC BY 4.0"
+author = "Clément Maouche (clementm)"
+sha256 = "7a52393ff0b79291e42f50a4251c58b9b2f24ccfff2fd18a7253be633cc4e103"
+width = 1024
+height = 768
+note = "Two ripe pears on one spur: narrow neck, round swollen base with the old calyx, yellow-green with a brown-red flush."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/44270002"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70189671/large.jpg"
+license = "CC BY 4.0"
+author = "syvwlch (syvwlch)"
+sha256 = "5a09adf308f6f6e56f78d9802bb0d0e77027c2f2f67268551da3beafc50ee299"
+width = 1024
+height = 1024
+note = "Two flowers from the front: five broad rounded white petals that nearly touch, a ring of stamens round a green centre."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.1
+max = 15.2
+source = "https://www.treesandshrubsonline.org/articles/pyrus/pyrus-communis/"
+quote = "A deciduous tree, usually 30 to 40, occasionally as much as 60 ft high, with a trunk 3 ft through [Note: 30 ft = 9.1 m; max 15.2 m = 50 ft from https://plants.ces.ncsu.edu/plants/pyrus-communis/: \"It grows 40 to 50 feet tall and 25 to 35 feet wide\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 10.7
+source = "https://plants.ces.ncsu.edu/plants/pyrus-communis/"
+quote = "It grows 40 to 50 feet tall and 25 to 35 feet wide [Note: feet converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.102
+source = "https://www.treesandshrubsonline.org/articles/pyrus/pyrus-communis/"
+quote = "Leaves variable, from ovate, heart-shaped and oval, to almost round; from 1 in. to 4 in. long, up to 2 in. wide [Note: inches converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.051
+source = "https://www.treesandshrubsonline.org/articles/pyrus/pyrus-communis/"
+quote = "from 1 in. to 4 in. long, up to 2 in. wide, very finely round-toothed or entire [Note: 2 in = 51 mm; min 15 mm from https://gobotany.nativeplanttrust.org/species/pyrus/communis/: leaf blade width \"15–25 mm\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://www.treesandshrubsonline.org/articles/pyrus/pyrus-communis/"
+quote = "stalk slender, 1 to 2 in. long [Note: inches converted]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://www.treesandshrubsonline.org/articles/pyrus/pyrus-communis/"
+quote = "Flowers white, 1 to 1 1⁄2 in. across, produced in corymbs 2 to 3 in. across [Note: inches converted]"
