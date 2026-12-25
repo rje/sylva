@@ -1,0 +1,129 @@
+# Sylva Species Recipe — Turkey Tail (Trametes versicolor) (fungi family)
+# Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
+# Sizes come from the sources in quality/species/turkey_tail.toml. The parts and what grows on them are in [assembly].
+id = "turkey_tail"
+display_name = "Turkey Tail (Trametes versicolor)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 30259
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.8
+season = "autumn"
+
+[growth]
+height = 0.32
+crown_radius = 0.17
+crown_base = 0.0
+trunk_radius = 0.085
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.17, 0.14]
+crevice_color = [0.09, 0.0765, 0.063]
+upper_color = [0.2, 0.17, 0.14]
+roughness = 0.85
+
+[foliage]                         # not used: a fungus has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.24, 0.15, 0.08]
+spring_color = [0.24, 0.15, 0.08]
+autumn_color = [0.24, 0.15, 0.08]
+sss_color = [0.36, 0.225, 0.12]
+roughness = 0.5
+
+# Thin leathery fans in crowded tiers on a dead stump, ringed like a turkey's tail, with a pale growing edge and a cream lower side.
+[assembly]
+veins = "plain"
+seedling = 0.5
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+stretch = true
+length = 0.32
+width = 0.17
+uneven = 0.2
+profile = [[0.0, -0.06], [1.30, -0.06], [1.13, 0.03], [1.02, 0.14], [0.98, 0.5], [0.96, 0.955], [0.90, 0.985], [0.6, 0.99], [0.0, 0.985]]
+curl = [4, 4]
+lumps = [0.045, 4]
+furrows = [0.006, 0]
+ragged = 0.05
+sides = 110
+rings = 90
+tile = 0.22
+color = [0.080, 0.068, 0.054]
+valley_color = [0.03, 0.025, 0.021]
+tip_color = [0.34, 0.25, 0.155]
+tip_from = 0.965
+top_color = [0.06, 0.095, 0.022]
+top = [0.2, 0.2]
+mottle = 0.5
+grows = [
+  { part = "fan", arrange = "surface", count = [[95, 110]], from = 0.27, to = 0.80, lean = [-57, -70], size = [0.55, 1.0], sink = 0.05, jitter = 0.07, bare = 0.27, patch = 0.10 },
+  { part = "blue_fan", arrange = "surface", count = [[80, 95]], from = 0.25, to = 0.79, lean = [-57, -70], size = [0.5, 1.0], sink = 0.05, jitter = 0.07, bare = 0.27, patch = 0.10 },
+]
+
+[[assembly.part]]
+name = "fan"
+shape = "turned"
+material = "flesh"
+variants = 7
+length = 0.0060
+width = 0.070
+uneven = 0.8
+profile = [[0.0, 0.0], [0.35, -0.02], [0.72, 0.12], [0.95, 0.27], [1.0, 0.38], [0.975, 0.48], [0.80, 0.60], [0.5, 0.75], [0.25, 0.90], [0.0, 1.0]]
+lobes = { count = [1, 1], depth = 0.86, gap = 0.62, lift = 0.0 }
+wave = [6, 0.017]
+sides = 60
+rings = 36
+color = [0.165, 0.092, 0.047]
+old_color = [0.090, 0.050, 0.030]
+bands = { count = 17, color = [0.027, 0.014, 0.010], wide = 0.52, uneven = 0.45, fade = 0.0 }
+under_color = [0.42, 0.36, 0.27]
+edge_color = [0.46, 0.38, 0.27]
+edge = 0.075
+tip_color = [0.060, 0.050, 0.045]
+tip_from = 0.84
+mottle = 0.35
+[[assembly.part]]
+name = "blue_fan"
+shape = "turned"
+material = "flesh"
+variants = 6
+length = 0.0060
+width = 0.066
+uneven = 0.8
+profile = [[0.0, 0.0], [0.35, -0.02], [0.72, 0.12], [0.95, 0.27], [1.0, 0.38], [0.975, 0.48], [0.80, 0.60], [0.5, 0.75], [0.25, 0.90], [0.0, 1.0]]
+lobes = { count = [1, 1], depth = 0.86, gap = 0.62, lift = 0.0 }
+wave = [5, 0.019]
+sides = 60
+rings = 36
+color = [0.092, 0.108, 0.140]
+old_color = [0.135, 0.085, 0.050]
+bands = { count = 15, color = [0.016, 0.017, 0.022], wide = 0.52, uneven = 0.45, fade = 0.0 }
+under_color = [0.42, 0.36, 0.27]
+edge_color = [0.46, 0.39, 0.29]
+edge = 0.085
+tip_color = [0.050, 0.046, 0.044]
+tip_from = 0.84
+mottle = 0.35
+
+# Each seed draws its own group from these ranges; the fans on it are of all sizes.
+[individuals]
+height = [0.27, 0.38]
+fan_width = [0.062, 0.082]

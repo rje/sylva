@@ -1,0 +1,151 @@
+species = "Coprinus comatus"
+genus = "Coprinus"
+name = "Shaggy ink cap"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Grass verges, lawns, edges of paths and open woodland, often on disturbed or gravelly ground, in troops, lines or rings."
+spacing_m = [0.05, 0.6]
+
+[look]
+habit = "A troop of tall white cylinders of all ages. The cap at first hides most of the stem like a barrister's wig, then opens to a bell and melts to black ink from the rim upward, until only the stem and a small disc are left."
+branching = "None."
+bark = "none"
+leaves = "None. Cap white with a smooth pale brown crown, covered with shaggy scales whose ends curl away and turn brownish."
+flowers_fruit = "The mushroom is the fruit body. Gills crowded, white, then pink, then black and liquid. Stem white, straight, hollow, with a loose thin ring that often slides down."
+seasons = "April to November in Britain and Ireland, most in late summer and autumn after rain; each one lasts a few days (the photos show all stages side by side)."
+recognise = ["tall white cylindrical cap that hides the stem", "shaggy scales with upturned ends", "pale brown crown", "rim that turns black and drips"]
+confused_with = "Common ink cap (Coprinopsis atramentaria) is grey, egg-shaped and almost without scales. Shaggy parasol opens flat and never blackens."
+
+[build]
+closest = "amanita_mushroom"
+parts = ["stem", "cap"]
+hard = "Overlapping soft scales, and caps of all ages in one group, from shut white ones to a bell with an inky rim."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/58497477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93399523/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "27c903d1eaaef0456197d70275df9b4428862ff5d7cfcfe904aabebad62f0c98"
+width = 768
+height = 1024
+note = "Troop in grass: two shut caps, two that blacken at the rim, one open bell on a long stem with a ring."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/98687583"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/164366213/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "08618a365ef8382cfdc504f3a17ef4096f24d9e34fa53aba244b5e500a2c4a4b"
+width = 768
+height = 1024
+note = "Three shut white cylinders with smooth tan crowns and shaggy sides."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/98687583"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/164366209/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "fcf53fe2e7ff5523f535351a163e31cd05b5e6c168692ecfd09b49f72b0bd001"
+width = 768
+height = 1024
+note = "Open bell: grey streaked cap with a black rolled rim, white stem with a ring low down."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/162243860"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/280521448/large.jpeg"
+license = "CC BY 4.0"
+author = "Sebastián Fornés (seba_fornes)"
+sha256 = "c4b9138e7004f32ec23214aedb35e7067b308276b6b03430e97a7301cee9fe8f"
+width = 768
+height = 1024
+note = "From below (a mushroom has no leaves; these are the gills): black outside, still pink near the white stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/21389008"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/33086951/large.jpg"
+license = "CC0 1.0"
+author = "ahaislip (ahaislip)"
+sha256 = "2fa5ab30831cbfad3b31fd81356ee132b939626c095e43984484d9ff7e3f2ea7"
+width = 1024
+height = 768
+note = "Young cap in lawn: thick white scales in tiers, their ends brown and turned up."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/192464456"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/337871770/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell (biocelt)"
+sha256 = "a498fd71b06aafbf97cfca70343faacdedbc7c95fcfbcbd6ae340a2244e8a0c4"
+width = 768
+height = 1024
+note = "Old cap that has split from the rim up, dark inside, rows of scales on the outside."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/188364115"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/329664393/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "304ed54af98e61543518dfc143531cd43340017413824d059dba0a447fc55531"
+width = 768
+height = 1024
+note = "Late autumn litter: one tall cap with an inky hem, three small shut ones round it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/58497477"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93399510/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "a271b3d08b3ee956840453652948807ee1dfb98c3389664d9784c4073fe8f252"
+width = 768
+height = 1024
+note = "Group of five of different age, one of them open and violet grey."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.09
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Coprinus_comatus"
+quote = "The white and fairly thick stipe measures 6–40 cm (2–16 in) high by 1–2.5 cm (1⁄2–1 in) in diameter [the shut cap covers most of the stem; min is a 6 cm cap on 3 cm of bare stem, judged from the photos]"
+
+[[trait]]
+name = "cap_height"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Coprinus_comatus"
+quote = "The cap ranges from 4–8 cm (1+1⁄2–3+1⁄4 in) in width and 6–20 cm (2+1⁄2–8 in) in height. [first-nature.com: Typically 5 to 10cm but occasionally 15cm tall]"
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Coprinus_comatus"
+quote = "The cap ranges from 4–8 cm (1+1⁄2–3+1⁄4 in) in width and 6–20 cm (2+1⁄2–8 in) in height."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://www.first-nature.com/fungi/coprinus-comatus.php"
+quote = "The stem of the Shaggy Inkcap is parallel sided, 10 to 15mm diameter and up to 30cm tall; white, quite brittle, and hollow."
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://www.mushroomexpert.com/coprinus_comatus.html"
+quote = "Stem: 5-20 cm long; 1-2 cm thick; frequently tapering to apex; smooth; white"

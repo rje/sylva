@@ -1,0 +1,151 @@
+species = "Lycoperdon perlatum"
+genus = "Lycoperdon"
+name = "Common puffball"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "On the ground in leaf litter in all kinds of woodland, less often in pasture and on grazed dunes; mostly in small groups."
+spacing_m = [0.03, 0.5]
+
+[look]
+habit = "A small upside-down pear: a round, slightly flattened head that narrows to a thick stem-like foot, with no cap and no gills. Several of different size stand close together."
+branching = "None."
+bark = "none"
+leaves = "None. The skin is white to cream and densely set with short cone-shaped spines, each with finer warts round it; they rub off and leave a net of scars. The crown grows darker first."
+flowers_fruit = "The whole head is the fruit body. Inside white and firm, later a brown powder that puffs out through a round hole in the crown."
+seasons = "July to November in Britain and Ireland; old brown papery ones last through the winter."
+recognise = ["white pear shape without cap or gills", "short cone-shaped spines that rub off", "thick sterile foot", "brown mark or hole at the crown"]
+confused_with = "Common earthball (Scleroderma citrinum) is yellow-brown, scaly, without a stem, and dark inside. Fly agaric buttons have loose warts and show gills when cut. Lycoperdon echinatum has long brown spines."
+
+[build]
+closest = "porcini"
+parts = ["stem", "cap", "spine"]
+hard = "Hundreds of tiny spines of two sizes over a rounded skin."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/52669205"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/83741995/large.jpeg"
+license = "CC0 1.0"
+author = "Алексей Ябс (alexey_yabs)"
+sha256 = "1aaa66983bc6393b29deb55a3aee848b3002c98404095a61504a747fd92f1f06"
+width = 1024
+height = 768
+note = "Two young ones in needle litter, evenly set with fine pointed spines, short foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/15951035"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23870251/large.jpg"
+license = "CC BY 4.0"
+author = "David George (davidgeorge)"
+sha256 = "3a12605f6c43a3ebb690c285958c8e904cffdb0d37f3daaf61ec3d2e3b754ce4"
+width = 768
+height = 1024
+note = "Round head on a tall, thick white foot; spines greyish at the tips on the crown."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/345339032"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/629336344/large.jpg"
+license = "CC BY 4.0"
+author = "Paula Nimigean (paulanimigean)"
+sha256 = "38c6f31dfcb6d8328e043651f97322f10269cb3a0f5852a31a627e9f451b241e"
+width = 1024
+height = 795
+note = "Very fresh pair with large pyramid spines and small warts between them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/100752842"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/168188076/large.jpeg"
+license = "CC BY 4.0"
+author = "Mandy Hackney (mandymushii)"
+sha256 = "370144ffa3e938150857f0dbaf19b6b7ab8a2d24aabd47da21d8bbb5f4b0e0c0"
+width = 768
+height = 1024
+note = "Skin close up (it has no leaves): net of scars where spines fell, darker round crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/97671498"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/162477847/large.jpeg"
+license = "CC BY 4.0"
+author = "Petr Knotek (mallomonas)"
+sha256 = "9d00e67f950fc429fbd3939ef2d03776533d1a757af9b26fd9da6a588f501400"
+width = 768
+height = 1024
+note = "Troop from above among wood sorrel, each with a brown crown."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/166280764"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/287929731/large.jpg"
+license = "CC0 1.0"
+author = "caseyhh (caseyhh)"
+sha256 = "c37e42a6697d009a74f0911e3701d15de1c7da81af89d4a421d9e42b2792a3e7"
+width = 1024
+height = 768
+note = "Winter: papery brown empty shells with torn crowns."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/35663220"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/56260437/large.jpeg"
+license = "CC BY 4.0"
+author = "Katja Schulz (treegrow)"
+sha256 = "6c1fcf5f93a32be088baeb8212f01d6be163ef9485e6f9dd8d4fa0b6ac3ed0a8"
+width = 1024
+height = 768
+note = "Two smooth-looking cream ones from the side: clear pear shape."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/191424174"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/335810104/large.jpg"
+license = "CC0 1.0"
+author = "Kate Manning (creaturecalledkate)"
+sha256 = "d3fa4bf0a8200faa5368e79bf7fbe986a74265a881dff307a14737ecf81c7b8d"
+width = 1024
+height = 768
+note = "Cut in half: white, firm flesh in the head and a spongy foot."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Lycoperdon_perlatum"
+quote = "dimensions of 1.5 to 6 cm (1⁄2 to 2+1⁄4 in) wide by 3 to 10 cm (1+1⁄4 to 4 in) tall."
+
+[[trait]]
+name = "fruit_body_width"
+unit = "m"
+min = 0.015
+max = 0.07
+source = "https://www.mushroomexpert.com/lycoperdon_perlatum.html"
+quote = "2–7 cm wide; 3–8 cm high; dry; whitish to very pale brownish when young, becoming brown with age [the min of 1.5 cm is from Wikipedia, see height]"
+
+[[trait]]
+name = "height_britain"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "https://www.first-nature.com/fungi/lycoperdon-perlatum.php"
+quote = "Typically pear shaped and 3 to 6cm across; 4 to 9cm tall."
+
+[[trait]]
+name = "fruit_body_width_britain"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://www.first-nature.com/fungi/lycoperdon-perlatum.php"
+quote = "Typically pear shaped and 3 to 6cm across; 4 to 9cm tall."
+
+[[trait]]
+name = "spine_height"
+unit = "m"
+min = 0.0008
+max = 0.0015
+source = "https://www.mushroomexpert.com/lycoperdon_perlatum.html"
+quote = "covered when fresh and young with cone-shaped, wide-based, firm spines about 1 mm high [range round the 1 mm is ours]"
