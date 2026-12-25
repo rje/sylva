@@ -1,0 +1,154 @@
+species = "Capparis spinosa"
+genus = "Capparis"
+name = "Caper bush"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Walls, cliffs, stony slopes, ruins and road banks in full sun, all round the Mediterranean and through the Near East to Central Asia."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A low, sprawling heap, much wider than high, of many long shoots that rise from one thick rootstock, arch over and lie on the ground, or hang down a wall like a curtain."
+branching = "Shoots are long, thin, hardly branched, green to purple-red, slightly zigzag, with leaves in two rows; new ones come from the root every spring."
+bark = "Thin grey-brown bark on the old foot only; shoots smooth, green, reddish or purple."
+leaves = "Alternate, nearly round to broadly egg-shaped, 3 to 6 cm long, thick, somewhat fleshy, smooth-edged, blue-green to grey-green and dull, on a stalk of about 1 cm. A pair of small hooked yellow spines sits at the foot of each stalk on many plants."
+flowers_fruit = "Single flowers on long stalks from the leaf axils: four broad white or pinkish petals, 5 to 7 cm across, and more than a hundred long stamens that spread like a brush, white below and violet above. They open in the evening and wilt by noon. The round green buds are the capers; the fruit is a long green ribbed berry of 2.5 to 5 cm on a long stalk."
+seasons = "Shoots from March; buds and flowers from May to September; berries in late summer and autumn, splitting to show red flesh; in cold winters the leaves fall and most shoots die back."
+recognise = ["white four-petalled flowers with a big brush of violet stamens", "round, thick, grey-green leaves in rows along long shoots", "round green buds on long stalks", "low sprawling or hanging heap on rocks and walls"]
+confused_with = "Smilax has heart-shaped leaves with tendrils. Young eucalyptus has round blue leaves in pairs. Cat's claw species have small leaves and flowers. St John's wort has the same brush of stamens, but in yellow."
+
+[build]
+closest = "bramble"
+parts = ["stem", "leaf", "flower", "fruit", "spine"]
+hard = "Up to 190 stamens on a flower. A wall or bank to hang from: the plant is made for level ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/18520746"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28329587/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "051ac26cbf01843733aa7070f0568b9ad49bfcf2f8d082990e2965d3dce47da6"
+width = 1024
+height = 768
+note = "Whole plant hanging over a wall: a rounded heap of long shoots, dense with round blue-green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/22447057"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/34769342/large.jpg"
+license = "CC BY 4.0"
+author = "Jacky Judas (jackyjudas)"
+sha256 = "d78e2abbb39404a18575b73414a9c0ddc7995b200ebe50df5ceb01314c417155"
+width = 1024
+height = 768
+note = "Whole plant on a stony slope: low, wide, pale green mound on bare rock debris."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/18520746"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28329614/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "a5192e1358999c222933122078c26ec755945cfd299f9a0408749b2287b587bb"
+width = 1024
+height = 768
+note = "Nearly round, thick, grey-green leaves with reddish stalks on a stout purple shoot; a small hooked spine at the stalk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/14646426"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/21845462/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "2ac0b15e9f86ceb0434711c4046df4580b779604479a68057b2f6556ac9a1d2d"
+width = 768
+height = 1024
+note = "In bloom: white flowers with pink-violet brushes of stamens, round green buds on long red stalks above the leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/172536818"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/299532675/large.jpeg"
+license = "CC BY 4.0"
+author = "Loïc Chalmandrier (charmander88)"
+sha256 = "70f60cf7df51e6e8053940ab11bb26a1da2e3d50bddd4eaca691c6ecd697f5e6"
+width = 768
+height = 1024
+note = "Open flower from the side: white petals, long stamens with violet ends; oval leaves in two rows and a bud."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/349466695"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/637503875/large.jpg"
+license = "CC BY 4.0"
+author = "Loïc Chalmandrier (charmander88)"
+sha256 = "e86db5b2d01d9a45404a2114747a53fd63312949e81c44018254127be02d93a4"
+width = 768
+height = 1024
+note = "Shoot with buds on reddish stalks, one at the foot of each leaf; pointed oval leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 2.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Capparis+spinosa"
+quote = "growing from 50 - 200cm tall with branches up to 4 metres long"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.015
+max = 0.075
+source = "https://plantuse.plantnet.org/en/Capparis_spinosa_(PROSEA)"
+quote = "ovate-elliptical to suborbicular, 1.5-7.5 cm × 2.5-5.5 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.055
+source = "https://plantuse.plantnet.org/en/Capparis_spinosa_(PROSEA)"
+quote = "ovate-elliptical to suborbicular, 1.5-7.5 cm × 2.5-5.5 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.007
+max = 0.013
+source = "https://plantuse.plantnet.org/en/Capparis_spinosa_(PROSEA)"
+quote = "petiole 0.7-1.3 cm long"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.045
+max = 0.075
+source = "https://plantuse.plantnet.org/en/Capparis_spinosa_(PROSEA)"
+quote = "pedicel 4.5-7.5 cm long"
+
+[[trait]]
+name = "stamens"
+unit = "count"
+min = 100
+max = 190
+source = "https://plantuse.plantnet.org/en/Capparis_spinosa_(PROSEA)"
+quote = "stamens 100-190, 4.5-6 cm long, white to reddish"
+
+[[trait]]
+name = "stamen_length"
+unit = "m"
+min = 0.045
+max = 0.06
+source = "https://plantuse.plantnet.org/en/Capparis_spinosa_(PROSEA)"
+quote = "stamens 100-190, 4.5-6 cm long, white to reddish"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://plantuse.plantnet.org/en/Capparis_spinosa_(PROSEA)"
+quote = "ellipsoidal, 2.5-5 cm × 1.3-1.5 cm, olive-green with distinct ribs"

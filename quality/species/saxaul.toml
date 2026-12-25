@@ -1,0 +1,130 @@
+species = "Haloxylon ammodendron"
+genus = "Haloxylon"
+name = "Saxaul"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Sand, gravel and salt flats of the Central Asian deserts, from Iran and Turkmenistan to the Gobi, where it is often the only tree."
+spacing_m = [4.0, 10.0]
+
+[look]
+habit = "A gnarled small tree or big shrub that looks leafless. A short, thick, twisted, leaning trunk, or several, parts low into crooked limbs under a loose, hazy, broom-like crown; young ones are dense green brooms from the ground. From a distance it is a green-grey haze on pale bare wood."
+branching = "Limbs wind and twist, old ones partly dead and bleached. Shoots of the year are thin green cords, jointed every 1 to 2 cm, in dense upright to hanging bunches at the ends of short woody twigs."
+bark = "Pale grey to tan, wound in long smooth strands with deep hollows between them; on young limbs whitish."
+leaves = "None to speak of: pairs of tiny blunt scales at the joints. The green jointed shoots, 1.5 to 2 mm thick and juicy, do the work of leaves; fresh to dull green."
+flowers_fruit = "Tiny yellowish flowers in the scales' axils in April. From September on fruits with five pale papery wings, 8 to 10 mm across, crowd along the shoots like small dry flowers."
+seasons = "Green from April; dull green in summer; pale with winged fruits in September to November. Many of the green shoots drop in late autumn, and in winter the crown is thin and straw-grey."
+recognise = ["no leaves, only thin green jointed shoots like horsetail", "twisted pale trunk wound in strands", "hazy broom-like crown on bare crooked limbs", "stands alone on sand or gravel"]
+confused_with = "Tamarisk has feathery sprays of tiny scale leaves and pink flower plumes. White saxaul (Haloxylon persicum) is paler, with pointed scales. Casuarina is a tall straight tree."
+
+[build]
+closest = "stone_pine"
+parts = ["trunk", "leaf"]
+hard = "Green jointed shoots as foliage of a broad-crowned tree, and the winged fruits, which cannot be made on such shoots."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/48515278"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/76988723/large.jpg"
+license = "CC BY 4.0"
+author = "Pavel Komkov (pavelkomkov)"
+sha256 = "8e8cbdd3b33fad5d08b0a1dcdb11413a0e14e62a371a6d8310ab2105688150ff"
+width = 678
+height = 1024
+note = "Old tree on gravel desert: thick, twisted, pale trunk wound like a rope, limbs that part low, hazy green foliage."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/48515278"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/76988719/large.jpg"
+license = "CC BY 4.0"
+author = "Pavel Komkov (pavelkomkov)"
+sha256 = "0fa571ab5032cb2e9a13e574db0e4fcba01167c223c21498889429899cf66b08"
+width = 678
+height = 1024
+note = "Old tree with a stout, deeply grooved trunk, many ascending limbs and a tall broom-like crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/167348823"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/289891865/large.jpg"
+license = "CC BY 4.0"
+author = "Alexander Dubynin (alexanderdubynin)"
+sha256 = "a28686e0bab9d6f741a916310c9bbf981068c219cc8dc9e83d41698f2f42e4ac"
+width = 1024
+height = 768
+note = "Grown tree on sand in Central Asia: dark crooked stem, open, thin, grey-green crown; smaller ones around it."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/302267242"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/544836967/large.jpg"
+license = "CC BY 4.0"
+author = "Urgamal Magsar (urgamal)"
+sha256 = "3a23b4110293c143a455130519815908bd2343dcec18facc0d2a0b83b370c85a"
+width = 768
+height = 1024
+note = "Old trunks from close by: pale, bleached, smooth ridges and splintered hollows; a tuft of fresh green shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/386151525"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/706994013/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Field (tomfeild)"
+sha256 = "b924898e4ec6cc10586eeea9d1f4da034e2f3e16534d23c78416a7c6af80e0f5"
+width = 771
+height = 1024
+note = "The green shoots that serve as leaves, on a hand: thin, round, jointed cords with tiny scales at the joints."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/405811609"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/745458374/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Kudaibergen Amirekul (amirekul)"
+sha256 = "6fb94f41c6e85ed157d8b53bbdc7a3c8def91a7360223e7e2ee9db9ebf9dc4a9"
+width = 768
+height = 1024
+note = "In fruit: hanging bunches of green shoots with small cream-coloured winged fruits crowded along them."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 8.0
+source = "https://en.wikipedia.org/wiki/Haloxylon_ammodendron"
+quote = "The saxaul ranges in size from a large shrub to a small tree, 2–8 metres"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=6613"
+quote = "A small evergreen tree reaching a height of 5-8 m, with a trunk diameter of 20-40 cm. [listed there as Haloxylon aphyllum, a synonym; Wikipedia: up to 25 centimetres]"
+
+[[trait]]
+name = "shoot_diameter"
+unit = "m"
+min = 0.0015
+max = 0.002
+source = "http://www.agroatlas.ru/en/content/related/Haloxylon_ammodendron/"
+quote = "rather juicy shoots 1.5-2 mm diameter, adpressed or drooping"
+
+[[trait]]
+name = "fruit_wing_span"
+unit = "m"
+min = 0.008
+max = 0.01
+source = "http://www.agroatlas.ru/en/content/related/Haloxylon_ammodendron/"
+quote = "forming obovate wings 8-10 spread [mm; the page leaves the unit out, Wikipedia gives about 8 millimetres for the winged fruit]"
+
+[[trait]]
+name = "usual_height"
+unit = "m"
+min = 1.0
+max = 5.0
+source = "http://www.agroatlas.ru/en/content/related/Haloxylon_ammodendron/"
+quote = "Perennial shrub or tree 1-5 m tall, branched, with grey bark"

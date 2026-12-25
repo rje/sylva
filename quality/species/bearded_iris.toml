@@ -1,0 +1,138 @@
+species = "Iris germanica"
+genus = "Iris"
+name = "Bearded iris"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "An old hybrid of the Mediterranean, never truly wild: dry banks, walls, graveyards and village edges, and gardens everywhere."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A low patch of stiff, flat, grey-green leaf fans that all lean a little, from thick knobbed rootstocks lying half bare on the ground, with a few stout branched flower stems that stand well above the leaves."
+branching = "Rootstocks fork and creep, a fan at each end. The stem has one or two short side branches above the middle, each with two or more flowers that open one after another."
+bark = "none"
+leaves = "Sword-shaped, flat, folded into each other at the foot in a fan of six to nine, 30 to 50 cm long and 2.5 to 4.5 cm wide, stiff and straight with a slightly curved tip, grey-green with a wax bloom, without a midrib."
+flowers_fruit = "Large scented flowers, about 10 cm across: three broad violet falls that hang down, each with a beard of yellow hairs, three paler violet petals that stand up and arch together into a dome, and three small arms over the beards. Papery brown-edged sheaths below. Garden kinds come in every colour but true red."
+seasons = "Leaves all year in mild places, best from March; flowers in April and May (June in the north); capsules rare; leaf tips dry in late summer."
+recognise = ["three upright petals that close into a dome over three hanging ones", "yellow beard on each hanging petal", "flat grey-green fans of broad sword leaves", "thick knobbed rootstock on the surface"]
+confused_with = "Yellow iris and Siberian iris have no beard, narrow green leaves and small upright petals. Dutch iris has a bulb and gutter-shaped leaves. Dalmatian iris (Iris pallida) has silvery papery sheaths and pale lilac flowers."
+
+[build]
+closest = "yellow_iris"
+parts = ["stem", "leaf", "flower", "root"]
+hard = "The dome of the upright petals and the beard. The creeping rootstocks on the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/48463201"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/76899921/large.jpg"
+license = "CC BY 4.0"
+author = "adamfritz (adamfritz)"
+sha256 = "60342419a13669da0568111a312735f12de53aa6efffc8aa3dc29c96ae0297c4"
+width = 768
+height = 1024
+note = "Whole plant in a garden: wide clump of arching grey-green sword leaves, several stems above them with violet flowers and pointed buds."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/71646918"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/116678985/large.jpeg"
+license = "CC0 1.0"
+author = "Ken Carman (kcthetc1)"
+sha256 = "dd17cce14295ca682cc17da2c41953468136787f37a7524c16c8b3aef7dde267"
+width = 768
+height = 1024
+note = "Plant at a wood edge: fans of grey-green leaves, one stem with a dark violet flower."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/79264165"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/129814911/large.jpg"
+license = "CC BY 4.0"
+author = "Tim Johnson (tim-johnson)"
+sha256 = "9465311f79b779e94f236e63f7dd3f253a46ae2fb35357fd55cbae2293ed40c5"
+width = 683
+height = 1024
+note = "One fan from the side: flat, overlapping, stiff blue-green swords on a bed of old dry leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/349182501"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/636943861/large.jpg"
+license = "CC BY 4.0"
+author = "Cenaida (cenaida)"
+sha256 = "37f0a6bee181357112ae467be9c5d99758daec0a73097634f97432eda6ad60b2"
+width = 768
+height = 1024
+note = "Flower from the side: large upright petals closed to a dome, dark falls with white and violet veins and a yellow beard, papery sheaths below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/4158877"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4953900/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Koffel (tkoffel)"
+sha256 = "72f8b4f22e5b3ab25ee7944ccb4469baa8b2b821852bf9aa74a5378d85470c83"
+width = 768
+height = 1024
+note = "Dark violet flower from the front: dome of three upright petals, broad hanging fall with a pale beard."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/79264165"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/129814887/large.jpg"
+license = "CC BY 4.0"
+author = "Tim Johnson (tim-johnson)"
+sha256 = "f9ca93d648c3f450d609257ed9764088963ed1b54bee67c968ef30996ed14ef2"
+width = 1024
+height = 683
+note = "Before bloom: many upright blue-green fans on a bank with old dry leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.305
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/iris-germanica/"
+quote = "Height: 1 ft. 0 in. - 4 ft. 0 in. [converted; Wikipedia: up to 120 cm]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.5
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/d1912937-af72-4f07-97e0-563640710d74"
+quote = "Leaves 30–50 cm long, 2.5–4.5 cm wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.045
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/d1912937-af72-4f07-97e0-563640710d74"
+quote = "Leaves 30–50 cm long, 2.5–4.5 cm wide."
+
+[[trait]]
+name = "falls_length"
+unit = "m"
+min = 0.06
+max = 0.08
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/d1912937-af72-4f07-97e0-563640710d74"
+quote = "sepals 6–8 cm long, recurved, bearded with yellow hairs on midvein"
+
+[[trait]]
+name = "standards_length"
+unit = "m"
+min = 0.06
+max = 0.08
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/d1912937-af72-4f07-97e0-563640710d74"
+quote = "petals 6–8 cm long, erect to incurved, glabrous"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/d1912937-af72-4f07-97e0-563640710d74"
+quote = "Primary bracts 3–5 cm long."
