@@ -1,0 +1,164 @@
+species = "Quercus rubra"
+genus = "Quercus"
+name = "Northern red oak"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Mixed broadleaf forest of eastern North America on slopes and well-drained loam; widely planted in parks and forests of Europe."
+spacing_m = [8.0, 16.0]
+
+[look]
+habit = "Open-grown: a short straight trunk and a broad, round, rather open crown about as wide as the tree is tall, on stout, spreading, fairly straight limbs. In a stand: a long clean column with a smaller round head. Young trees are narrower and pyramid-shaped."
+branching = "Alternate. Few, thick limbs at wide angles, often nearly level low down and rising higher up, much straighter than on English oak. Twigs stout, red-brown, smooth, with a cluster of pointed shiny buds at the tip; leaves crowd towards the ends."
+bark = "Young: smooth, greenish-brown to grey. Grown and old: long, wide, flat-topped, pale shiny ridges with shallow dark furrows between them, running up the trunk like ski tracks; smooth streaks reach high into the limbs."
+leaves = "Alternate, oval, 12 to 20 cm long, 7 to 11 pointed lobes cut less than half-way to the midrib, each ending in a few teeth with hair-fine bristles; wedge-shaped to flat base. Dull green above, paler below. Yellowish or reddish stalk 2.5 to 5 cm. Thin but firm, held flat or drooping a little."
+flowers_fruit = "April to May: thread-like yellow-green catkins 5 to 10 cm, with the young leaves. Acorns 2 to 2.5 cm, plump, nearly round, in a flat, thin cap like a beret; they take two years to ripen and fall in September to October."
+seasons = "April to May: leaves unfold pinkish to bronze, catkins. June to September: dull mid to dark green. October: russet, brick red to deep red, some trees yellow-brown. Young trees and low limbs keep brown leaves into winter."
+recognise = ["Large leaves with 7 to 11 pointed, bristle-tipped lobes cut less than half-way in", "Bark in long flat pale ridges like ski tracks", "Broad round crown on straight, spreading limbs", "Brick-red to russet autumn", "Fat acorns in a flat saucer cap"]
+confused_with = "Pin oak and scarlet oak (leaves cut nearly to the midrib, glossy, smaller; drooping lower branches on pin oak); black oak (blocky dark bark, orange inside); English oak (round lobes without points)."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Bristle-tipped pointed lobes on a feather-veined leaf. The flat pale ridges with shallow furrows. English oak's scanned leaves cannot be used, they have round lobes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/13996407"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/20700030/large.jpeg"
+license = "CC BY 4.0"
+author = "alicia penney (jollygoodyellow)"
+sha256 = "f2342d240b04c7e1e3e1d3cc2186cd5a639271d55f59bc045231e6b5691e3ee2"
+width = 768
+height = 1024
+note = "Grown tree at a wood edge: tall trunk that divides into stout, fairly straight limbs, rising and spreading wide, with an open, light crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/8297067"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11010633/large.jpeg"
+license = "CC BY 4.0"
+author = "Whitney Mattila (tanyuu)"
+sha256 = "52eb6df7ecd2cf2db7165da835cc340b3c1bfea531dad780496d9fe3e9a6cc7a"
+width = 768
+height = 1024
+note = "Looking up a thick trunk: limbs leave at wide angles, one after another, nearly as thick as the stem above them; foliage in loose layers."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/21922526"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/33970747/large.jpeg"
+license = "CC BY 4.0"
+author = "rboles (rboles)"
+sha256 = "8eefb03533d785586febf5a94e64ff54b8f71de4646689881c69fc396d3d719b"
+width = 768
+height = 1024
+note = "Big trunk with snow behind: pale grey-brown bark in long, flat, narrow ridges that run up without crossing much, thin dark furrows between, flared foot."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/15658679"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23382699/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "1669386d18f0c56afa330f27baf1bf51534c14141c5169692689e8571b5020d6"
+width = 576
+height = 1024
+note = "Closer: broken flat grey plates with reddish streaks in the furrows."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/14767909"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/22034409/large.jpeg"
+license = "CC0 1.0"
+author = "Bill Michalek (billmarkm)"
+sha256 = "fdbc760166fade0391b5941b2d5cd938669851adb9e57b8c71500f477f5dd207"
+width = 768
+height = 1024
+note = "Upper side against a dark book: four main lobes a side, cut a third to half-way, each with two or three bristle-tipped teeth; pale midrib."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/34351067"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54051737/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "5c4befb67a3938ec5a4fe38baa040293633a3ea2bf1bc77ff72725bf74b39c58"
+width = 576
+height = 1024
+note = "Young tree in autumn: leaves pink-red, orange and yellow at once, lobes sharply pointed."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/16013818"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23984481/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "9e1a01f0532d851e470c67b4b86943bea54d0b832d15ddb26009247930edd4bc"
+width = 768
+height = 1024
+note = "Three fat, nearly round, pale green acorns in shallow, thick-rimmed scaly caps close to the twig."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 20.0
+max = 30.0
+source = "https://research.fs.usda.gov/silvics/northern-red-oak"
+quote = "Mature northern red oaks are usually from 20 to 30 m (65 to 98 ft) tall and 61 to 91 cm (24 to 36 in) in d.b.h."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.61
+max = 0.91
+source = "https://research.fs.usda.gov/silvics/northern-red-oak"
+quote = "Mature northern red oaks are usually from 20 to 30 m (65 to 98 ft) tall and 61 to 91 cm (24 to 36 in) in d.b.h."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 15.2
+max = 22.9
+source = "https://plants.ces.ncsu.edu/plants/quercus-rubra/"
+quote = "Width: 50 ft. 0 in. - 75 ft. 0 in. [Note: converted from feet; open-grown trees]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.12
+max = 0.2
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-rubra/"
+quote = "Leaves ovate to elliptic or obovate, 12–20 × 6–12 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.06
+max = 0.12
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-rubra/"
+quote = "Leaves ovate to elliptic or obovate, 12–20 × 6–12 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-rubra/"
+quote = "petiole 2.5–5 cm, glabrous, often red-tinged."
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 7
+max = 11
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-rubra/"
+quote = "margins with 7–11 lobes and 12–50 awns"
+
+[[trait]]
+name = "acorn_length"
+unit = "m"
+min = 0.019
+max = 0.025
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=38"
+quote = "Acorns are 3/4 to 1 inch long and nearly round [Note: converted from inches]"

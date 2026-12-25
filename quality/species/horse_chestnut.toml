@@ -1,0 +1,164 @@
+species = "Aesculus hippocastanum"
+genus = "Aesculus"
+name = "Horse chestnut"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Wild only in moist mountain valleys of the Balkans; planted throughout Europe and North America in parks, avenues and village greens."
+spacing_m = [10.0, 18.0]
+
+[look]
+habit = "A huge, dense, tall dome, open-grown almost as wide as high, with leaves close to the ground. Short, thick trunk. Old trees have heavy lower limbs that sink and turn up again at the ends."
+branching = "Opposite. Stout limbs rise, then arch outward and hang, with the last shoots turning up. Twigs thick, pale brown, with horseshoe-shaped scars and, in winter, large, sticky, red-brown buds."
+bark = "Young: smooth, pinkish-grey. Grown and old: grey-brown, broken into irregular scaly plates that lift off at the edges."
+leaves = "Opposite, like a hand: 5 to 7 leaflets without stalks of their own spread from the end of one long leaf stalk. Leaflets widest near the tip and tapering to the foot, 13 to 30 cm long, the middle one largest, with a short point, uneven double teeth and strong, straight, parallel side veins. Matt dark green above, paler below; leaflets droop a little."
+flowers_fruit = "May: upright white candles 15 to 30 cm high, one at the end of nearly every outer shoot, all over the crown; the petals have a yellow spot that turns pink to red. September to October: green, spiny balls about 6 cm wide that split and drop one or two shiny brown conkers."
+seasons = "March to April: sticky buds burst and the leaflets hang like closed umbrellas. May: in flower. June to August: heavy dark green, often browned by leaf miners from July. September to October: yellow to rusty brown, conkers fall. November to March: bare, thick twigs with big buds."
+recognise = ["Leaves of 5 to 7 large leaflets spread like fingers, widest near their tips", "Upright white flower candles all over a dark dome in May", "Spiny green balls with shiny brown conkers", "Fat, sticky, red-brown winter buds", "Massive, dense dome with lower limbs that turn up at the ends"]
+confused_with = "Red horse chestnut (pink-red flowers, smaller, crinkled darker leaves, few spines); Ohio and yellow buckeye (narrower leaflets with short stalks, yellow flowers); sweet chestnut (single long leaves, needle-spined burrs)."
+
+[build]
+closest = "sycamore_maple"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Leaflets that spread from one point, each widest near its tip. Upright flower candles that end the shoots. Spiny fruit."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/85007"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/124245/large.JPG"
+license = "CC0 1.0"
+author = "Erik Paterson (erikpaterson)"
+sha256 = "e71073e15348202f8433046ca7345cceef54e7f55132a435f7723c8ef1809624"
+width = 1024
+height = 768
+note = "Solitary old tree beside buildings: a broad, uneven, dense, dark dome, wider than tall, on a short trunk, lower limbs hanging to head height."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/207734206"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/367479700/large.jpg"
+license = "CC0 1.0"
+author = "Radosław Puchałka (radoslawpuchalka)"
+sha256 = "ba2d1188d7bb4f40e7b68a87940bc354c3cb4f34b84ead570ad692abbf4174bb"
+width = 768
+height = 1024
+note = "Looking up in May: short thick trunk, heavy crooked dark limbs spreading level and turning up, pale new leaves and upright flower candles."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/165037563"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/285629046/large.jpg"
+license = "CC BY 4.0"
+author = "Steve Taylor (ceuthophilus)"
+sha256 = "3e85921f75382dfd51561cb29b6d5cac57ae6aa6b7a4f640d1e8c26fced6c96f"
+width = 768
+height = 1024
+note = "Trunk of a grown tree with stout, nearly level limbs: grey-brown, long flaking scales, smoother on the limbs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/89579668"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/147936499/large.jpg"
+license = "CC0 1.0"
+author = "Ian Wolfe (ian-wolfe)"
+sha256 = "7ece9fe2f65b5b44e409d5ab06567f1a024c7d8617dc9baea18cf023a4b21857"
+width = 1024
+height = 683
+note = "Shaded leaves: seven leaflets from one point, widest beyond the middle, blunt with a short point, clear parallel side veins, fine teeth; outer leaflets much smaller."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/71743014"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/116850605/large.jpeg"
+license = "CC BY 4.0"
+author = "Todd Boland (todd_boland)"
+sha256 = "fafdfb31d103ee43648640e412de5d98e5143071f58d7bfd82b59f3dc540177c"
+width = 681
+height = 1024
+note = "Flower candle: a cone of side stalks with four to six white flowers each, petals marked yellow or pink at the foot, long curved stamens."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/312523282"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/564266991/large.jpg"
+license = "CC BY 4.0"
+author = "Paul Lewis (birdmanuk68)"
+sha256 = "65868e52095a07ace4ef1af94c02b2cec69238f72b81763a819892d60297c159"
+width = 1024
+height = 730
+note = "Ripe fruit splitting: yellow-green shell with soft brown-tipped spines, one glossy dark red-brown nut."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/138256383"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236277370/large.jpeg"
+license = "CC0 1.0"
+author = "Onondaga Earth Corps (onondagaearthcorps)"
+sha256 = "9da983441050daa7715b32a96970c14b3192baed664eb1a68f9994e8433a6f69"
+width = 768
+height = 1024
+note = "Autumn: leaves turning clear yellow from the outside, leaflets hanging down and browning at the edges."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.2
+max = 39.0
+source = "https://en.wikipedia.org/wiki/Aesculus_hippocastanum"
+quote = "Aesculus hippocastanum is a large tree, growing to about 39 m (128 ft) tall [Note: minimum from NC State, 'Height: 50 ft. 0 in. - 75 ft. 0 in.', converted from feet]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 12.2
+max = 21.3
+source = "https://plants.ces.ncsu.edu/plants/aesculus-hippocastanum/"
+quote = "Width: 40 ft. 0 in. - 70 ft. 0 in. [Note: converted from feet]"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 7
+source = "https://www.treesandshrubsonline.org/articles/aesculus/aesculus-hippocastanum/"
+quote = "Leaves composed of five to seven leaflets"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.127
+max = 0.305
+source = "https://www.treesandshrubsonline.org/articles/aesculus/aesculus-hippocastanum/"
+quote = "obovate, from 5 to 12 in. long, 2 to 5 in. wide [Note: converted from inches]"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.051
+max = 0.127
+source = "https://www.treesandshrubsonline.org/articles/aesculus/aesculus-hippocastanum/"
+quote = "obovate, from 5 to 12 in. long, 2 to 5 in. wide [Note: converted from inches]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Aesculus_hippocastanum"
+quote = "with a 7–20 cm (3–8 in) petiole"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.127
+max = 0.305
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=189"
+quote = "Creamy white in a large showy upright cluster, 5 to 8 inches long [Note: converted from inches; maximum from Trees and Shrubs Online, 'Panicles up to 12 in, high']"
+
+[[trait]]
+name = "conker_diameter"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Aesculus_hippocastanum"
+quote = "Each conker is 2–4 cm (0.8–1.6 in) in diameter"
