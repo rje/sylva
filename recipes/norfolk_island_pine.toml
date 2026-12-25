@@ -1,0 +1,129 @@
+# Norfolk Island Pine (Araucaria heterophylla). A dead straight stem with level rings of boughs and sky between them; every bough is a flat feather of needle cords.
+# Sizes come from the sources in quality/species/norfolk_island_pine.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "norfolk_island_pine"
+display_name = "Norfolk Island Pine (Araucaria heterophylla)"
+family = "conifer"
+solver = "palm"
+default_seed = 27601
+season = "summer"
+accent_roughness = 0.5
+
+[growth]
+height = 19.5
+crown_radius = 3.0
+crown_base = 0.0
+trunk_radius = 0.26
+exposed_roots = 0
+
+[wind]
+sway = 0.04
+rate = 0.4
+gust = 0.2
+
+[bark]
+style = "smooth_grey"
+base_color = [0.135, 0.11, 0.092]
+crevice_color = [0.07, 0.055, 0.046]
+upper_color = [0.15, 0.122, 0.1]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.0135
+leaf_width = 0.0058
+twig_length = 0.5
+summer_color = [0.04, 0.1, 0.03]
+spring_color = [0.04, 0.1, 0.03]
+autumn_color = [0.04, 0.1, 0.03]
+sss_color = [0.086, 0.17, 0.072]
+roughness = 0.42
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [18.3, 26.0]
+trunk_width = [0.44, 0.66]
+bough_length = [2.6, 2.8]
+needle_length = [0.0105, 0.0148]
+
+[assembly]
+veins = "plain"
+seedling = 0.1
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 0.8] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 19.4
+width = 0.52
+outline = [[0.0, 1.5], [0.012, 1.2], [0.04, 1.0], [0.4, 0.68], [0.8, 0.26], [0.95, 0.09], [1.0, 0.02]]
+lumps = [0.03, 5]
+wiggle = 0
+sides = 32
+rings = 110
+color = [0.135, 0.110, 0.092]
+tip_color = [0.10, 0.12, 0.05]
+tip_from = 0.9
+mottle = 0.35
+grows = [
+  { part = "bough", arrange = "whorl", rows = 23, count = [[6, 6]], from = 0.07, to = 0.985, lean = [48, 88], ease = 0.6, size = [0.24, 1.0], sink = 0.5, jitter = 0.12, inherit = false },
+  { part = "cord", arrange = "tip", count = [[1, 1]], sink = 0.5, inherit = false },
+]
+
+# A level bough, turned up a little at the end, with cords in two rows.
+[[assembly.part]]
+name = "bough"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 2.75
+width = 0.060
+uneven = 0.12
+outline = [[0.0, 1.0], [0.6, 0.6], [1.0, 0.18]]
+curl = [6, 16]
+wiggle = 1
+sides = 8
+rings = 12
+color = [0.15, 0.115, 0.07]
+tip_color = [0.13, 0.13, 0.04]
+tip_from = 0.4
+grows = [
+  { part = "cord", count = [[82, 88]], from = 0.13, to = 0.985, turn = 180, lean = [26, 62], ease = 0.6, size = [0.42, 1.0], sink = 0.4, jitter = 0.16, upright = 0.32, inherit = false },
+  { part = "cord", arrange = "tip", count = [[1, 1]], size = [0.45, 0.45], sink = 0.6, inherit = false },
+]
+
+[[assembly.part]]
+name = "cord"
+shape = "stem"
+material = "leaf"
+variants = 6
+length = 0.52
+width = 0.0125
+uneven = 0.2
+outline = [[0.0, 1.0], [0.9, 0.85], [1.0, 0.2]]
+curl = [8, 30]
+wiggle = 2
+sides = 4
+rings = 6
+color = [0.040, 0.095, 0.028]
+grows = [{ part = "needle", count = [[46, 50]], from = 0.0, to = 1.0, lean = [18, 60], ease = 0.2, size = [0.8, 1.0], sink = 0.2, jitter = 0.2, bake = true }]
+
+[[assembly.part]]
+name = "needle"
+shape = "blade"
+length = 0.0135
+width = 0.0058
+outline = [[0.0, 1.0], [0.5, 0.8], [1.0, 0.05]]
+thickness = [[0.0, 0.4], [1.0, 0.3]]
+curl = [40, 30]
+sides = 3
+rings = 2
+color = [0.042, 0.110, 0.030]
+old_color = [0.034, 0.080, 0.026]
+mottle = 0.1

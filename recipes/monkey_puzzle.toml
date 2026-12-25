@@ -1,0 +1,141 @@
+# Monkey Puzzle (Araucaria araucana). A bare straight stem under a wide dome of ropes armoured with sharp triangular leaves.
+# Sizes come from the sources in quality/species/monkey_puzzle.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "monkey_puzzle"
+display_name = "Monkey Puzzle (Araucaria araucana)"
+family = "conifer"
+solver = "palm"
+default_seed = 27803
+season = "summer"
+accent_roughness = 0.5
+
+[growth]
+height = 18.0
+crown_radius = 4.5
+crown_base = 0.0
+trunk_radius = 0.4
+exposed_roots = 0
+
+[wind]
+sway = 0.04
+rate = 0.4
+gust = 0.2
+
+[bark]
+style = "scots_pine_plated"
+base_color = [0.19, 0.155, 0.135]
+crevice_color = [0.08, 0.065, 0.055]
+upper_color = [0.18, 0.155, 0.135]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.047
+leaf_width = 0.0255
+twig_length = 0.9
+summer_color = [0.045, 0.098, 0.028]
+spring_color = [0.045, 0.098, 0.028]
+autumn_color = [0.045, 0.098, 0.028]
+sss_color = [0.093, 0.167, 0.069]
+roughness = 0.38
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [15.0, 27.0]
+trunk_width = [0.65, 1.1]
+bough_length = [3.2, 3.95]
+leaf_length = [0.040, 0.054]
+leaf_width = [0.0215, 0.0285]
+
+[assembly]
+veins = "plain"
+seedling = 0.12
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 2] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 16.0
+width = 0.80
+outline = [[0.0, 1.45], [0.015, 1.18], [0.05, 1.0], [0.4, 0.84], [0.62, 0.70], [0.85, 0.40], [0.95, 0.16], [1.0, 0.03]]
+lumps = [0.03, 4]
+furrows = [0.012, 0.0]
+wiggle = 1
+sides = 48
+rings = 90
+color = [0.19, 0.155, 0.135]
+foot_color = [0.18, 0.14, 0.12]
+foot_to = 0.06
+tip_color = [0.07, 0.10, 0.04]
+tip_from = 0.94
+mottle = 0.3
+grows = [
+  { part = "bough", arrange = "whorl", rows = 9, count = [[6, 7]], from = 0.79, to = 0.992, lean = [22, 108], ease = 0.5, size = [0.80, 1.0], sink = 0.5, jitter = 0.35, inherit = false },
+  { part = "rope", arrange = "tip", count = [[1, 1]], sink = 0.5, inherit = false },
+]
+
+# Long limbs, bare near the trunk, that carry side ropes and curl up at the end.
+[[assembly.part]]
+name = "bough"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 3.85
+width = 0.120
+uneven = 0.3
+outline = [[0.0, 1.0], [0.1, 0.9], [0.6, 0.55], [1.0, 0.22]]
+curl = [14, 34]
+wiggle = 3
+sides = 10
+rings = 18
+color = [0.16, 0.13, 0.10]
+tip_color = [0.075, 0.095, 0.045]
+tip_from = 0.5
+grows = [
+  { part = "rope", count = [[16, 19]], from = 0.28, to = 0.97, turn = 180, lean = [26, 58], size = [0.8, 1.0], sink = 0.4, jitter = 0.5, roll = [0, 30] },
+  { part = "rope", count = [[4, 6]], from = 0.35, to = 0.95, turn = 180, lean = [26, 55], size = [0.8, 1.0], sink = 0.4, jitter = 0.8, roll = [60, 90] },
+  { part = "rope", arrange = "tip", count = [[1, 1]], sink = 0.6 },
+]
+
+[[assembly.part]]
+name = "rope"
+shape = "stem"
+material = "leaf"
+variants = 7
+length = 0.90
+width = 0.030
+uneven = 0.35
+outline = [[0.0, 1.0], [0.9, 0.85], [1.0, 0.3]]
+curl = [16, 30]
+wiggle = 2
+sides = 5
+rings = 12
+color = [0.045, 0.085, 0.028]
+grows = [{ part = "leaf", count = [[240, 260]], from = 0.0, to = 1.0, lean = [10, 72], ease = 0.2, size = [0.75, 1.0], sink = 0.25, jitter = 0.25, bake = true }]
+
+# Stiff triangular scale with a yellow edge and a sharp point.
+[[assembly.part]]
+name = "leaf"
+shape = "blade"
+length = 0.047
+width = 0.0255
+uneven = 0.25
+outline = [[0.0, 0.92], [0.22, 1.0], [0.6, 0.62], [1.0, 0.03]]
+thickness = [[0.0, 0.10], [1.0, 0.08]]
+hollow = [30, 24]
+curl = [26, 18]
+sides = 5
+rings = 3
+color = [0.056, 0.128, 0.028]
+old_color = [0.040, 0.088, 0.024]
+edge_color = [0.26, 0.27, 0.05]
+edge = 0.22
+tip_color = [0.24, 0.17, 0.05]
+tip_from = 0.88
+mottle = 0.08

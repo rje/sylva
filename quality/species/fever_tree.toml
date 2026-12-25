@@ -1,0 +1,141 @@
+species = "Vachellia xanthophloea"
+genus = "Vachellia"
+name = "Fever tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "River banks, lake shores and swampy flats that flood each year in eastern and southern Africa, often in pure groves within dry savanna."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "A tall, elegant thorn tree. One trunk, or a few that part low, rises pale yellow-green into long, steep, bare limbs that spread at the top into light, flat, loosely stacked layers of feathery leaves; much sky shows through."
+branching = "Limbs go up steeply and part again and again, then turn level in the outer crown. The limbs are the same bright yellow-green as the trunk. Twigs zigzag, with a pair of straight white thorns at each knot."
+bark = "The mark of the tree: smooth, slightly flaking, luminous yellow to greenish yellow with a fine powder on it, over the trunk and all limbs."
+leaves = "Doubly feathered, 4 to 10 cm long, with 4 to 7 pairs of side ribs, each with 10 to 17 pairs of tiny leaflets of about 5 to 8 by 2 mm. Fresh to grey-green, in tufts at the thorns."
+flowers_fruit = "Golden, sweet-scented balls of about a centimetre in small bunches at the thorns, often before or with the new leaves. Then flat, papery, straight, pale brown pods, 5 to 19 cm long, that break into pieces."
+seasons = "Leafless or nearly so in the dry season; blooms with the first new leaves in September to November at home, March to May by northern months; full light green crown in the rains."
+recognise = ["luminous yellow-green trunk and limbs", "long, steep, bare limbs under light, flat layers of leaves", "pairs of straight white thorns", "tiny feathered leaves and golden ball flowers"]
+confused_with = "Umbrella thorn (Vachellia tortilis) is lower, with one flat table for a crown and dark rough bark. Other savanna thorn trees have brown or grey bark. Palo verde (Parkinsonia) has green bark but few leaflets and yellow five-petalled flowers."
+
+[build]
+closest = "umbrella_thorn"
+parts = ["trunk", "leaf", "leaflet", "spine", "flower", "fruit"]
+hard = "Millions of tiny leaflets in a big, see-through crown; bark of one bright colour with only fine flaking."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/61768289"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/98879787/large.jpg"
+license = "CC BY 4.0"
+author = "William Stephens (william_stephens)"
+sha256 = "bd1be4c08bdce2d69166c82d1b43195818ad1faf13aabdcbdd66f9b400a21e99"
+width = 1024
+height = 686
+note = "A tree that parts low into steep yellow limbs, with thin flat layers of leaves on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/39898643"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63346097/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "624c77fa08cdedaa349bdaa53cd096f1743d32a4748a685fbef7301fecd4d58c"
+width = 1024
+height = 683
+note = "A broad, rounded, see-through crown on a short trunk in a park."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/367344498"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/670837671/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "7753cc168d4ad8965f89109d04c807d0b2713fcf96f12add21937c0cbb624df5"
+width = 1024
+height = 684
+note = "Flat, layered crown by a road."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/10860082"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15237647/large.jpg"
+license = "CC BY 4.0"
+author = "Ryan van Huyssteen (ryanvanhuyssteen)"
+sha256 = "6915a2c761511d150010a038b4e353e0fc3e166da30369d83e5f336e34215475"
+width = 1000
+height = 750
+note = "Close view: luminous yellow-green, fine waves and shallow flakes."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/118409595"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/200055493/large.jpg"
+license = "CC BY 4.0"
+author = "Jay Pruett (greenjay6)"
+sha256 = "fad3e6c3433da3838e6ff09fceb67cc4d6a41844eded1e66380a89f0a84ff2fa"
+width = 683
+height = 1024
+note = "A fork of a pale yellow-green stem with small flakes."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/391285837"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/716936773/large.jpg"
+license = "CC BY 4.0"
+author = "Mark Clarke (hatwise)"
+sha256 = "353e09f5d85dcbd804817b541e8a77c3ac712f7f8b1e08a47809863546e1f4c4"
+width = 768
+height = 1024
+note = "Pale yellow trunk and steep limbs with thin tufts of leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/17329919"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/26301218/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "30413da66fe53c930d07520d5f0bf8a57500f442d997bbbbec3b82486c1951e1"
+width = 1024
+height = 451
+note = "A twig with small doubly feathered leaves and golden flower balls."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 25.0
+source = "https://www.worldagroforestry.org/treedb/AFTPDFS/Acacia_xanthophloea.PDF"
+quote = "large tree, 15-25 m tall, with a crown that is somewhat spreading [the lower end is the usual height in South Africa, 10-15m, from https://treesa.org/vachellia-xanthophloea/]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://www.worldagroforestry.org/treedb/AFTPDFS/Acacia_xanthophloea.PDF"
+quote = "Leaves 4 (max. 10) cm long with a hairy midrib."
+
+[[trait]]
+name = "pinnae_pairs"
+unit = "count"
+min = 4
+max = 7
+source = "https://www.worldagroforestry.org/treedb/AFTPDFS/Acacia_xanthophloea.PDF"
+quote = "Pinnae 4-7 pairs, about"
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.07
+max = 0.1
+source = "https://www.worldagroforestry.org/treedb/AFTPDFS/Acacia_xanthophloea.PDF"
+quote = "spines white, straight, up ... to 7-10 cm in length, paired"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.05
+max = 0.19
+source = "https://www.worldagroforestry.org/treedb/AFTPDFS/Acacia_xanthophloea.PDF"
+quote = "Pods 5-19 cm long"
