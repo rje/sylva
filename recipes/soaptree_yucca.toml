@@ -1,0 +1,274 @@
+# Soaptree Yucca (Yucca elata). A few unbranched trunks from one foot, wrapped in a grey skirt of dead leaves, each under a dense ball of thin, stiff, pale-edged leaves;
+# from the tallest a bare stalk rises high above the leaves, with a plume of cream bells in early summer and woody seed cases after.
+# Sizes come from the sources in quality/species/soaptree_yucca.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "soaptree_yucca"
+display_name = "Soaptree Yucca (Yucca elata)"
+family = "palm"
+solver = "palm"
+default_seed = 30718
+season = "summer"
+accent_roughness = 0.6
+
+[growth]
+height = 4.0
+crown_radius = 0.9
+crown_base = 0.0
+trunk_radius = 0.09
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 0.6
+gust = 0.25
+
+[bark]
+style = "weathered_grey"
+base_color = [0.20, 0.17, 0.13]
+crevice_color = [0.07, 0.06, 0.05]
+upper_color = [0.20, 0.17, 0.13]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.60
+leaf_width = 0.0084
+twig_length = 0.54
+summer_color = [0.16, 0.215, 0.115]
+spring_color = [0.16, 0.215, 0.115]
+autumn_color = [0.16, 0.215, 0.115]
+sss_color = [0.24, 0.33, 0.18]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.0, 5.2]
+leaf_length = [0.50, 0.72]
+leaf_width = [0.0068, 0.0105]
+
+[assembly]
+veins = "plain"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "trunk", arrange = "ground", count = [[1, 1]], lean = [0, 5] },
+  { part = "side_trunk", arrange = "ground", count = [[2, 4]], reach = [0.30, 0.72], lean = [3, 14], size = [0.35, 1.0], jitter = 0.8, clear = 0.3, age = 0.3 },
+]
+
+# The tallest: about half of the plant's height, the flower stalk makes the rest.
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 1.62
+stretch = true
+width = 0.19
+outline = [[0.0, 1.35], [0.08, 1.1], [0.3, 1.0], [1.0, 0.86]]
+lumps = [0.06, 5]
+wiggle = 6
+sides = 20
+rings = 30
+color = [0.17, 0.14, 0.105]
+mottle = 0.5
+grows = [
+  { part = "dead", spacing = 0.0019, from = 0.10, to = 0.99, lean = [166, 176], sink = 0.1, jitter = 0.7, inherit = false },
+  { part = "head", arrange = "tip", sink = 0.6, inherit = false },
+]
+
+[[assembly.part]]
+name = "side_trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.95
+width = 0.17
+uneven = 0.4
+outline = [[0.0, 1.35], [0.08, 1.1], [0.3, 1.0], [1.0, 0.86]]
+lumps = [0.06, 5]
+wiggle = 8
+seek = 0.25
+sides = 18
+rings = 20
+color = [0.17, 0.14, 0.105]
+mottle = 0.5
+grows = [
+  { part = "dead", spacing = 0.0021, from = 0.12, to = 0.99, lean = [165, 176], sink = 0.1, jitter = 0.7, inherit = false },
+  { part = "head_small", arrange = "tip", sink = 0.6, inherit = false },
+]
+
+[[assembly.part]]
+name = "head"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.24
+width = 0.13
+outline = [[0.0, 1.1], [0.7, 0.9], [1.0, 0.3]]
+color = [0.17, 0.15, 0.09]
+grows = [
+  { part = "leaf", count = [[720, 780]], from = 0.0, to = 1.0, lean = [2, 128], size = [0.82, 1.0], sink = 0.2, jitter = 0.6 },
+  { part = "dead", count = [[60, 70]], from = 0.0, to = 0.12, lean = [138, 166], sink = 0.0, jitter = 0.9 },
+  { part = "scape", arrange = "tip", lean = [0, 4], sink = 0.6, inherit = false, seasons = ["summer", "autumn", "winter"], age = 0.7 },
+]
+
+[[assembly.part]]
+name = "head_small"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.22
+width = 0.12
+outline = [[0.0, 1.1], [0.7, 0.9], [1.0, 0.3]]
+color = [0.17, 0.15, 0.09]
+grows = [
+  { part = "leaf", count = [[540, 620]], from = 0.0, to = 1.0, lean = [2, 126], size = [0.72, 0.92], sink = 0.2, jitter = 0.6 },
+  { part = "dead", count = [[45, 55]], from = 0.0, to = 0.12, lean = [138, 166], sink = 0.0, jitter = 0.9 },
+  { part = "scape", arrange = "tip", lean = [0, 7], size = [0.62, 0.8], sink = 0.6, chance = 0.4, inherit = false, seasons = ["summer", "autumn", "winter"], age = 0.8 },
+]
+
+# Thin flat leaf with a pale margin.
+[[assembly.part]]
+name = "leaf"
+shape = "blade"
+variants = 7
+length = 0.60
+width = 0.0084
+uneven = 0.5
+outline = [[0.0, 1.7], [0.05, 1.05], [0.4, 1.0], [0.75, 0.75], [1.0, 0.06]]
+thickness = [[0.0, 0.28], [1.0, 0.2]]
+hollow = [50, 30]
+curl = [2, -9]
+sides = 6
+rings = 7
+color = [0.16, 0.215, 0.115]
+foot_color = [0.42, 0.42, 0.30]
+foot_to = 0.08
+edge_color = [0.42, 0.43, 0.32]
+edge = 0.16
+tip_color = [0.22, 0.17, 0.09]
+tip_from = 0.96
+
+[[assembly.part]]
+name = "dead"
+shape = "blade"
+variants = 6
+length = 0.44
+width = 0.0105
+uneven = 1.0
+outline = [[0.0, 1.5], [0.2, 1.0], [0.7, 0.7], [1.0, 0.06]]
+thickness = [[0.0, 0.22]]
+hollow = [80, 60]
+curl = [-6, 10]
+sides = 6
+rings = 7
+color = [0.40, 0.305, 0.17]
+old_color = [0.27, 0.225, 0.165]
+mottle = 0.3
+
+# The bare flower stalk, with its plume in the upper half.
+[[assembly.part]]
+name = "scape"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 2.05
+width = 0.036
+uneven = 0.25
+outline = [[0.0, 1.0], [0.5, 0.75], [1.0, 0.25]]
+wiggle = 5
+sides = 10
+rings = 30
+color = [0.34, 0.33, 0.19]
+grows = [
+  { part = "spray", count = [[25, 30]], from = 0.52, to = 0.97, turn = 137.5, lean = [18, 62], size = [0.45, 1.0], sink = 0.3, jitter = 0.5, inherit = false, seasons = ["summer"] },
+  { part = "dry_spray", count = [[22, 27]], from = 0.52, to = 0.97, turn = 137.5, lean = [18, 58], size = [0.45, 1.0], sink = 0.3, jitter = 0.6, inherit = false, seasons = ["autumn", "winter"] },
+  { part = "bract", count = [[5, 7]], from = 0.08, to = 0.52, lean = [6, 18], sink = 0.1, jitter = 0.5, inherit = false },
+]
+
+[[assembly.part]]
+name = "bract"
+shape = "blade"
+variants = 3
+length = 0.13
+width = 0.022
+outline = [[0.0, 1.0], [0.3, 0.8], [1.0, 0.05]]
+thickness = [[0.0, 0.12]]
+hollow = [110, 60]
+sides = 6
+rings = 6
+color = [0.44, 0.39, 0.26]
+
+[[assembly.part]]
+name = "spray"
+shape = "stem"
+material = "flesh"
+variants = 6
+length = 0.21
+width = 0.008
+uneven = 0.4
+outline = [[0.0, 1.0], [1.0, 0.45]]
+curl = [10, 30]
+sides = 6
+rings = 8
+color = [0.40, 0.42, 0.24]
+grows = [{ part = "stalklet", count = [[8, 11]], from = 0.12, to = 1.0, turn = 137.5, lean = [55, 100], size = [0.8, 1.0], sink = 0.3, jitter = 0.7, bake = true }]
+
+[[assembly.part]]
+name = "stalklet"
+shape = "stem"
+material = "flesh"
+length = 0.014
+width = 0.0026
+curl = [-40, -80]
+sides = 5
+rings = 4
+color = [0.42, 0.44, 0.26]
+grows = [{ part = "bell", arrange = "tip", lean = [0, 14], sink = 0.5, bake = true }]
+
+# A hanging cream bell of six broad pointed parts, open at its mouth.
+[[assembly.part]]
+name = "bell"
+shape = "turned"
+material = "flesh"
+length = 0.042
+width = 0.046
+profile = [[0.0, 0.0], [0.40, 0.02], [0.70, 0.13], [0.92, 0.34], [1.0, 0.58], [0.95, 0.80], [0.86, 1.0], [0.81, 0.98], [0.88, 0.78], [0.92, 0.58], [0.84, 0.36], [0.60, 0.19], [0.0, 0.10]]
+ribs = { count = [6, 6], depth = 0.16, sharp = 0.5 }
+sides = 18
+rings = 12
+color = [0.74, 0.72, 0.52]
+foot_color = [0.52, 0.54, 0.28]
+foot_to = 0.35
+mottle = 0.1
+
+[[assembly.part]]
+name = "dry_spray"
+shape = "stem"
+material = "bark"
+variants = 6
+length = 0.17
+width = 0.008
+uneven = 0.5
+outline = [[0.0, 1.0], [1.0, 0.5]]
+curl = [10, 40]
+sides = 6
+rings = 8
+color = [0.33, 0.27, 0.17]
+grows = [{ part = "case", count = [[3, 5]], from = 0.35, to = 1.0, turn = 137.5, lean = [20, 75], size = [0.8, 1.0], sink = 0.2, jitter = 0.8, bake = true }]
+
+# Woody seed case that stands up, split into three at its tip.
+[[assembly.part]]
+name = "case"
+shape = "turned"
+material = "bark"
+length = 0.055
+width = 0.028
+profile = [[0.0, 0.0], [0.22, 0.02], [0.32, 0.10], [0.86, 0.20], [1.0, 0.45], [0.96, 0.75], [0.72, 1.0], [0.45, 0.94], [0.30, 0.75], [0.0, 0.68]]
+ribs = { count = [3, 3], depth = 0.22, sharp = 0.5 }
+sides = 15
+rings = 12
+color = [0.30, 0.215, 0.125]
+mottle = 0.4

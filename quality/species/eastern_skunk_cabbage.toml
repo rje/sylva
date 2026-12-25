@@ -1,0 +1,157 @@
+species = "Symplocarpus foetidus"
+genus = "Symplocarpus"
+name = "Eastern skunk cabbage"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Mud of swamps, seeps and stream banks in the woods of eastern North America."
+spacing_m = [0.6, 1.1]
+
+[look]
+habit = "In late winter only fat, pointed hoods the size of a fist stand in bare mud, often through snow. Then tight green cones unroll beside them, and by late spring there is a stemless rosette of very large cabbage-like leaves."
+branching = "None above the ground."
+bark = "none"
+leaves = "All from the ground on thick, pale, grooved stalks; egg-shaped with a heart-shaped foot, 30 to 60 cm long and 20 to 40 cm wide, soft, bright green, with sunken side veins, a broad pale midrib and wavy edges. At first rolled into upright pointed cones."
+flowers_fruit = "February to April: a thick shell-like hood 7 to 15 cm tall, bent over at the pointed tip and open along one side; purple-brown with yellow-green specks and streaks, sometimes mostly yellow. Inside, a pale yellow to purplish ball 2 to 5 cm long, studded with small flowers."
+seasons = "February to April: hoods. April to May: leaves unroll. May to July: big leaf rosette. August: the leaves rot away. Autumn: only the pointed buds of the next year."
+recognise = ["fat pointed purple hood with yellow specks, right on the ground", "pale knobbly ball of flowers inside the hood", "leaves rolled into cones beside the hoods", "rosette of huge bright green leaves from the mud"]
+confused_with = "Western skunk cabbage has a tall, open, bright yellow hood; false hellebore has a leafy stem with pleated leaves; Jack-in-the-pulpit has a thin striped hood on a stem and leaves of three."
+
+[build]
+closest = "lords_and_ladies"
+parts = ["leaf", "flower"]
+hard = "The closed, twisted, shell-like hood with its specks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/120111761"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/203114477/large.jpeg"
+license = "CC0 1.0"
+author = "Michael Bunsen (mihow)"
+sha256 = "581593a9ccb82d5e8982c8a0ea3ebf854be0c54e40a396617f23286bcf259788"
+width = 1024
+height = 768
+note = "Full leaf rosette on the ground in a wood, broad bright green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/345006463"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/628681253/large.jpg"
+license = "CC BY 4.0"
+author = "Mason Heberling (jmheberling)"
+sha256 = "c019fff635795950bbd1396ca8fb8de279df2fb8b67514efc5ea80d7c591943a"
+width = 768
+height = 1024
+note = "Purple hood with yellow streaks and a bright green rolled leaf beside it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/105194339"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/176445467/large.jpg"
+license = "CC BY 4.0"
+author = "Katja Schulz (treegrow)"
+sha256 = "6441d006ceedf97d7870bcd2e4ce741954b7ac280ef5ff5e034680afb6412194"
+width = 1024
+height = 768
+note = "Hood from the front: red-purple with pale specks, narrow opening, tip bent over."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/103387490"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173020725/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "130f864902d68793347b3df59284dd19298f04ce23f7d4e756a2b7b2a6eed31b"
+width = 1024
+height = 686
+note = "Pale yellow flower ball with small stamens that stick out."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/86903213"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/143243108/large.jpeg"
+license = "CC BY 4.0"
+author = "Paul Roots (paulroots)"
+sha256 = "18ddf78ffd1e95a533f033f079528745b74263b9afe37535acc6dc114d01ab45"
+width = 1024
+height = 576
+note = "Egg-shaped leaf with sunken side veins and slightly wavy edge."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/6184556"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/7759941/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Kelly Vermilion (kellyvermilion)"
+sha256 = "23a1f24d1feab387dd130c1c8b1829280eab0702b302f3b970728adc112c9259"
+width = 288
+height = 512
+note = "Spring: bright green leaf unrolling on a thick stalk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/38309323"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60867612/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "758c750e53278c9f316984e82798c8b095f19e2f5b7b1b32867de138f1df7eb2"
+width = 796
+height = 1024
+note = "Late winter: two hoods and a pale leaf cone in shallow water."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.91
+source = "https://www.minnesotawildflowers.info/flower/skunk-cabbage"
+quote = "Plant height:1 to 3 feet [converted; this is the plant in leaf]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.4
+max = 0.55
+source = "https://en.wikipedia.org/wiki/Symplocarpus_foetidus"
+quote = "each 40–55 cm (16–22 in) long"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.3
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Symplocarpus_foetidus"
+quote = "30–40 cm (12–16 in) wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.57
+source = "https://gobotany.nativeplanttrust.org/species/symplocarpus/foetidus/"
+quote = "Leaf stalk length 50–570 mm"
+
+[[trait]]
+name = "hood_length"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://www.minnesotawildflowers.info/flower/skunk-cabbage"
+quote = "3 to 6 inches long that is curved or twisted at the top [converted]"
+
+[[trait]]
+name = "hood_width"
+unit = "m"
+min = 0.05
+max = 0.076
+source = "https://www.illinoiswildflowers.info/wetland/plants/skunk_cabbage.htm"
+quote = "The curved spathe is about 4-6\" long and half as much across [converted; half of the length]"
+
+[[trait]]
+name = "spadix_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://www.minnesotawildflowers.info/flower/skunk-cabbage"
+quote = "1 to 2 inches long [converted; the lower end is from https://gobotany.nativeplanttrust.org/species/symplocarpus/foetidus/: \"Inflorescence length 20–30 mm\"]"

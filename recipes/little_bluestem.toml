@@ -1,0 +1,179 @@
+# Sylva Species Recipe — Little Bluestem (Schizachyrium scoparium) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/little_bluestem.toml.
+id = "little_bluestem"
+display_name = "Little Bluestem (Schizachyrium scoparium)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 38127
+season = "autumn"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.98                      # top of the tallest stem (m)
+crown_radius = 0.28
+crown_base = 0.0
+trunk_radius = 0.0011                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.09
+rate = 1.1
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.12, 0.16, 0.095]
+crevice_color = [0.066, 0.088, 0.0523]
+upper_color = [0.12, 0.16, 0.095]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.2
+leaf_width = 0.0042
+twig_length = 0.3
+summer_color = [0.085, 0.15, 0.085]
+spring_color = [0.09, 0.17, 0.1]
+autumn_color = [0.31, 0.105, 0.055]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A dense, upright tuft of thin stalks, blue-green in summer and copper-red from autumn to spring, when small white feathery seed tufts catch the light all along the upper half.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.330, 0.105, 0.052]
+ripe_dry = 0.88
+foot = 0.085
+lee = 0.05
+veins = [0.0, 1.0, 0.0]
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.80], [0.12, 0.12, 1.0], [0.4, 0.4, 0.92], [0.72, 0.72, 0.60], [0.9, 0.9, 0.24], [1.0, 1.0, 0.0]]
+bend = 58.0
+late = 1.3
+fold = 26.0
+twist = 50.0
+rib = [0.3, 0.1]
+rib_color = [0.24, 0.30, 0.20]
+grid = [9, 1]
+
+[[forb.tuft]]
+leaf = "blade"
+count = 34.0
+leaves = 6.0
+rise = [48.0, 84.0]
+scale = [1.0, 0.85]
+radius = 0.003
+lean = [2.0, 20.0]
+variants = 5
+
+[[forb.stem]]
+count = 80.0
+height = [0.70, 1.0]
+radius = [1.0, 0.45]
+color = [0.17, 0.15, 0.10]
+tip_color = [0.24, 0.10, 0.075]
+lean = [1.0, 17.0]
+bow = 7.0
+bow_span = [0.4, 1.0]
+crooked = 0.010
+joint = 0.25
+joint_color = [0.18, 0.075, 0.06]
+variants = 7
+leaves = [{ leaf = "blade", count = 8.0, order = "ranks", span = [0.05, 0.86], rise = [58.0, 72.0], scale = [0.9, 0.8, 0.30], sheath = 0.8, kept = 0.8 }]
+branches = { count = 3.0, span = [0.44, 0.80], angle = 16.0, lift = 8.0, length = [0.24, 0.14] }
+[[forb.stem.head]]
+kind = "raceme"
+count = 3.2
+length = 0.24
+stalk = [0.030, 0.016]
+stalk_radius = 0.0004
+stalk_color = [0.30, 0.125, 0.065]
+angle = [24.0, 14.0]
+open = "bristle"
+bud = "bristle"
+fruit = "fluff"
+stray = 14.0
+
+[[forb.bloom.bristle.solid]]          # thin stalk of the raceme
+profile = [[0.0005, 0.0], [0.0006, 0.004], [0.0005, 0.030], [0.0003, 0.042]]
+sides = 4
+color = [0.20, 0.12, 0.10]
+[[forb.bloom.bristle.petals]]         # spikelets
+count = 9.0
+spiral = true
+size = [0.0080, 0.0017]
+shape = [[0.0, 0.5], [0.35, 1.0], [0.75, 0.6], [1.0, 0.0]]
+radius = [0.0005, 0.0003]
+height = [0.002, 0.038]
+rise = [58.0, 72.0]
+bend = [6.0, 6.0]
+cup = 40.0
+color = [0.20, 0.12, 0.10]
+edge_color = [0.30, 0.20, 0.17]
+grid = [3, 3]
+[[forb.bloom.bristle.petals]]         # bent bristles
+count = 9.0
+spiral = true
+size = [0.0125, 0.00035]
+shape = [[0.0, 1.0], [1.0, 0.3]]
+radius = [0.0005, 0.0003]
+height = [0.006, 0.040]
+rise = [48.0, 66.0]
+bend = [-16.0, -16.0]
+color = [0.34, 0.20, 0.10]
+grid = [3, 1]
+
+[[forb.bloom.fluff.solid]]          # thin stalk of the raceme
+profile = [[0.0005, 0.0], [0.0006, 0.004], [0.0005, 0.030], [0.0003, 0.042]]
+sides = 4
+color = [0.36, 0.18, 0.11]
+[[forb.bloom.fluff.petals]]         # spikelets
+count = 9.0
+spiral = true
+size = [0.0080, 0.0017]
+shape = [[0.0, 0.5], [0.35, 1.0], [0.75, 0.6], [1.0, 0.0]]
+radius = [0.0005, 0.0003]
+height = [0.002, 0.038]
+rise = [58.0, 72.0]
+bend = [6.0, 6.0]
+cup = 40.0
+color = [0.36, 0.18, 0.11]
+edge_color = [0.60, 0.46, 0.34]
+grid = [3, 3]
+[[forb.bloom.fluff.petals]]         # bent bristles
+count = 9.0
+spiral = true
+size = [0.0125, 0.00035]
+shape = [[0.0, 1.0], [1.0, 0.3]]
+radius = [0.0005, 0.0003]
+height = [0.006, 0.040]
+rise = [48.0, 66.0]
+bend = [-16.0, -16.0]
+color = [0.34, 0.20, 0.10]
+grid = [3, 1]
+[[forb.bloom.fluff.petals]]         # long white silky hairs in tufts
+count = 72.0
+spiral = true
+size = [0.0066, 0.00062]
+shape = [[0.0, 0.8], [0.6, 1.0], [1.0, 0.3]]
+vary = 0.25
+radius = [0.0006, 0.0004]
+height = [0.003, 0.041]
+rise = [14.0, 60.0]
+bend = [14.0, 40.0]
+twist = 40.0
+color = [0.86, 0.80, 0.72]
+grid = [2, 1]
+
+[individuals]
+height = [0.74, 1.18]
+leaf_length = [0.15, 0.245]
+leaf_width = [0.0034, 0.0056]
+stem_count = [58, 96]

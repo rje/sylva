@@ -1,0 +1,139 @@
+# Yellow Palo Verde (Parkinsonia microphylla). A low, tangled desert tree that is green all over: smooth yellow-green trunks and a broom of stiff, spine-tipped green twigs with hardly a leaf, under a cloud of pale yellow flowers in spring.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/yellow_palo_verde.toml.
+
+id = "yellow_palo_verde"
+display_name = "Yellow Palo Verde (Parkinsonia microphylla)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 61840
+age = 1.0
+season = "spring"
+
+[growth]
+height = 4.9
+crown_radius = 2.75
+crown_base = 0.14
+trunk_radius = 0.105
+root_flare = 0.08
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.5                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.5
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 470
+max_order = 4
+trunk_lean = [0.05, 0, 0.04]
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.235, 0.07]
+crevice_color = [0.12, 0.115, 0.05]
+upper_color = [0.25, 0.285, 0.09]
+upper_transition_t = 0.12
+roughness = 0.6
+displacement_amp = 0.0015
+displacement_freq = 8.0
+base_moss = 0
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 14                # how fast the swelling of the foot dies away upwards
+seamless = 0.5                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true
+prototype_count = 14
+leaves_per_prototype = 24
+leaf_length = 0.004
+leaf_width = 0.02
+twig_length = 0.46
+canopy_density = 0.75
+summer_color = [0.125, 0.185, 0.065]
+spring_color = [0.135, 0.2, 0.07]
+autumn_color = [0.17, 0.19, 0.07]
+sss_color = [0.3, 0.42, 0.12]
+roughness = 0.55
+twig_color = [0.235, 0.29, 0.085]
+
+[broadleaf.crown]
+fork = 0.45
+leader = 0
+limbs = [5, 8]
+limb_rise = [1.35, 0.9]
+limb_reach = [0.75, 1]
+limb_taper = 0.25
+limb_lift = 0.08
+limb_hold = 0.3
+arch = 0.08
+belt = 0.5
+dome = 0.36
+billows = 26
+billow_size = [0.18, 0.32]
+gaps = 0.16
+inner = 0.12
+skirt = [1.1, 0.75]
+tip_radius = 0.0034
+trunks = [2, 3]
+part = 0.05
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.3, 0.6]
+radius = [0.0030, 0.0014]
+wander = 0.13
+leaf_angle = 62.0
+leaf_hang = 0.0
+flat = 0.05                       # 1 = leaves and shoots in one plane
+thorns = { length = [0.02, 0.05], every = 17.0, pairs = false, color = [0.24, 0.29, 0.085] }   # short stiff side twigs that end in a point
+
+[broadleaf.leaf]                  # two tiny feathers from one point
+outline = { curve = "sine", power = 0.6, base = 1.0, gain = 0.0 }
+petiole = 0.001
+fold = [0.03, 0.18]
+sag = [0.0, 0.1]
+divided = { pairs = [1, 1], end = false, twice = [4, 7], side = 7.6, leaflet = [0.0021, 0.0017], angle = 42.0, droop = 0.05, taper = 0.0 }
+veins = [3.0, 1.0, 0.1]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]               # short loose bunches of pale yellow flowers
+kind = "blossom"
+hold = "spray"
+petals = 5
+length = 0.0070
+width = 0.0052
+cup = 0.3
+count = [4, 6]
+stalk = 0.026
+every = 11.0
+chance = 0.9
+everywhere = 0.95
+spring = [0.84, 0.70, 0.13]
+center = [0.70, 0.30, 0.03]
+
+[[broadleaf.fruit]]               # pods with a narrow waist between the seeds
+kind = "drupe"
+length = 0.06
+width = 0.0075
+tip = 0.22
+flat = 0.8
+bend = 0.05
+count = [1, 2]
+stalk = 0.01
+every = 2.0
+chance = 0.6
+everywhere = 0.5
+summer = [0.38, 0.29, 0.14]
+autumn = [0.36, 0.27, 0.14]
+
+[individuals]
+height = [3.7, 6.2]
+crown_radius = [2.3, 3.3]
+trunk_radius = [0.075, 0.14]

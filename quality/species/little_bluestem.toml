@@ -1,0 +1,138 @@
+species = "Schizachyrium scoparium"
+genus = "Schizachyrium"
+name = "Little bluestem"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dry prairies, open woods, roadsides and poor sandy or stony soils across North America; a common garden grass."
+spacing_m = [0.4, 0.7]
+
+[look]
+habit = "A dense, narrow, upright tuft of very many thin, straight stalks, knee- to waist-high, out of a fuller mound of fine leaves. In autumn and winter the whole tuft is copper-red to orange-brown."
+branching = "The stalks fork in their upper half into thin upright side branches, each of which ends in a single small seed spike."
+bark = "none"
+leaves = "Thin blades 9 to 25 cm long, up to 45 cm at most, 1.5 to 9 mm wide, flat or folded, arching; blue-green to green in summer, often purplish at the foot; copper-red after the first frost. The sheaths are flat and keeled."
+flowers_fruit = "August to October: along the upper third of the stalk many separate thin spikes 2 to 8 cm long, each on a thin stalk; greenish purple at first. When ripe, long white silky hairs spread out and the spikes glitter like small white zigzag feathers, with thin bent bristles."
+seasons = "May to July: blue-green leafy tuft. August: flower stalks turn purple-brown. October to March: copper-red tuft with white fluffy seed. The dry tuft stays upright all winter."
+recognise = ["narrow, dense, upright tuft of thin stalks", "copper-red to orange-brown in autumn and winter", "small white feathery seed tufts all along the upper half", "single spikes, each on its own thin stalk"]
+confused_with = "Big bluestem is twice as tall and has three finger-like spikes at the top; broomsedge has its seed spikes in tight bundles inside big sheaths; switchgrass has a wide open cloud of tiny spikelets."
+
+[build]
+closest = "big_bluestem"
+parts = ["leaf", "stem", "flower"]
+hard = "Hundreds of small hairy spikes, that shine white against the light."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/4397382"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5279594/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Colin Meurk (meurkc)"
+sha256 = "4b88ce5927f31b9c98098a5021d49a613138f735e880df4c455637d0ecd64b23"
+width = 1024
+height = 685
+note = "Autumn tuft: straight copper-red stalks with small white fluffy seed tufts in the upper half."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/244380832"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/435902839/large.jpeg"
+license = "CC0 1.0"
+author = "Pat Conlin (patconlin)"
+sha256 = "7425ebe4b7a1ed50dbf8663013327371e558df46ff7e68b193a198fac49bb8c0"
+width = 768
+height = 1024
+note = "Tuft in early autumn: green and orange arching leaves below, thin reddish stalks above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/291382539"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/524255331/large.jpg"
+license = "CC BY 4.0"
+author = "Linda Jo Conn (connlindajo)"
+sha256 = "9b8a6839cb9d423e729746af5dda92a0bafab41a2224ecc3b84ab7a73db90025"
+width = 1024
+height = 948
+note = "Stiff brown flower stalks above a mound of blue-green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/137142459"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/234169299/large.jpg"
+license = "CC BY 4.0"
+author = "Eric Lamb (eric_lamb)"
+sha256 = "a514f795ee9b82bfe3fc0a846e41c5509ef49dbeffb3c443e7ff853e31b9e77e"
+width = 844
+height = 1024
+note = "Two ripe spikes: zigzag stalk with tufts of long white hairs and thin bristles."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/398607816"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/731238058/large.jpg"
+license = "CC0 1.0"
+author = "Casey Harless (casey_harless)"
+sha256 = "75318d10616967d2f634ecc25ba9b80620450471e4e24e5c2ab8de1b65955f41"
+width = 768
+height = 1024
+note = "Folded narrow green leaves and flat shoots, held in a hand."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/88166662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/145434405/large.jpeg"
+license = "CC0 1.0"
+author = "TheMongrelKoi (henrya)"
+sha256 = "6147afe0334b4cb33c0009759d5d09b9a6eca2693d55b509a7134767a1af6e89"
+width = 768
+height = 1024
+note = "Late summer: green tuft with many thin upright stalks."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.61
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/"
+quote = "Height: 2 ft. 0 in. - 4 ft. 0 in. [converted]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.46
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/schizachyrium-scoparium/"
+quote = "Width: 1 ft. 6 in. - 3 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.09
+max = 0.45
+source = "https://gobotany.nativeplanttrust.org/species/schizachyrium/scoparium/"
+quote = "Leaf blade length 9–45 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0015
+max = 0.009
+source = "https://gobotany.nativeplanttrust.org/species/schizachyrium/scoparium/"
+quote = "Leaf blade width 1.5–9 mm"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://gobotany.nativeplanttrust.org/species/schizachyrium/scoparium/"
+quote = "Inflorescence length 20–80 mm"
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.006
+max = 0.008
+source = "https://www.illinoiswildflowers.info/grasses/plants/little_bluestem.htm"
+quote = "6-8 mm. in length (excluding any awns)"
