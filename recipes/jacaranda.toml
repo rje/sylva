@@ -106,10 +106,10 @@ veins = [3.0, 1.0, 0.2]           # pairs of side veins, lean, strength
 [[broadleaf.fruit]]
 kind = "blossom"
 hold = "panicle"
-length = 0.026
-width = 0.017
+length = 0.036
+width = 0.026                     # across the mouth
 petals = 5
-cup = 0.8
+tube = 0.74                       # one closed bell
 count = [26, 38]
 stalk = 0.21
 every = 1.5

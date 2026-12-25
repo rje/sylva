@@ -314,6 +314,10 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                     lamina(m, &rows, 0.1, 2, |x, e| color * (0.9 + 0.35 * x - 0.15 * e.abs()), |_| 1.0);
                 }
             }
+            FruitKind::Blossom if form.tube > 0.0 => {
+                let nod = (set_out - SKY * 0.5).normalize_or(set_out);
+                trumpet(m, foot - nod * 0.0005, nod, [len, r], form, color);
+            }
             FruitKind::Blossom => {
                 let open = (spray * 0.4 + ring).normalize_or(ring);
                 let (x, z) = open.any_orthonormal_pair();
@@ -343,6 +347,27 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
     }
 }
 
+/// A tubular flower: its wall runs from the foot to the lobes round the mouth, and back down inside.
+fn trumpet(m: &mut MeshData, foot: Vec3, dir: Vec3, [len, r]: [f32; 2], form: &FruitForm, color: Vec3) {
+    let (x, z) = dir.any_orthonormal_pair();
+    let sides = form.petals.max(3) as usize * 3;
+    // Along the bell and out from its middle, as shares of its length and its mouth.
+    let wall = [(0.0, 0.16), (0.34 * form.tube, 0.40), (form.tube, 0.62), (1.0, 1.0), (form.tube * 0.96, 0.50)];
+    let point = |i: usize, s: usize| {
+        let (mut t, mut out) = wall[i];
+        // Between two lobes the edge is notched down to the tube.
+        if i == 3 && s.is_multiple_of(3) {
+            (t, out) = (form.tube + (1.0 - form.tube) * 0.35, 0.72);
+        }
+        let a = s as f32 / sides as f32 * TAU;
+        foot + dir * (t * len) + (x * a.cos() + z * a.sin()) * (out * r)
+    };
+    let throat = form.center.map_or(color * 0.7, Vec3::from_array);
+    let shade = |i: usize, _: usize| [color * 0.8, color * 0.92, color, color * 1.12, throat][i];
+    let uv = |i: usize, s: usize| Vec2::new(s as f32 / sides as f32, wall[i].0);
+    shell(m, wall.len(), sides, [foot - dir * (0.02 * len), foot + dir * (form.tube * 0.4 * len)], 2, point, shade, uv, |_| 1.0);
+}
+
 /// A fruit with a neck, a nipple, a furrow, a red cheek or a cup.
 fn shaped(m: &mut MeshData, form: &FruitForm, foot: Vec3, dir: Vec3, side: Vec3, [len, r]: [f32; 2], color: Vec3) {
     let x = (side - dir * dir.dot(side)).normalize_or(dir.any_orthonormal_vector());
@@ -352,7 +377,10 @@ fn shaped(m: &mut MeshData, form: &FruitForm, foot: Vec3, dir: Vec3, side: Vec3,
     let t = |i: usize| part(i, rings) * whole;
     let cup = form.cap.map_or(0.0, |c| c.0);
     let girth = |t: f32| {
-        let body = if t < 1.0 { (t.powf(1.0 + form.neck) * PI).sin().max(0.0).powf(0.55) } else { 0.0 };
+        // The neck is a slim upper half that runs into the round lower one.
+        let low = ((t - 0.18) / 0.46).clamp(0.0, 1.0);
+        let slim = 1.0 - form.neck * 0.62 * (1.0 - low * low * (3.0 - 2.0 * low));
+        let body = if t < 1.0 { bead_girth(t) * slim } else { 0.0 };
         let nipple = if form.tip > 0.0 && t > 0.8 { 0.24 * (1.0 - ((t - 0.8) / (whole - 0.8)).powi(2)).max(0.0).sqrt() } else { 0.0 };
         body.max(nipple) * if t < cup { 1.13 } else { 1.0 }
     };

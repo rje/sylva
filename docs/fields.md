@@ -866,7 +866,8 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 | `spines` | (whole number, number) |  | Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers. |
 | `petals` | whole number | `4` | Petals of a blossom. |
 | `cup` | number |  | 0 = petals spread flat, 1 = they stand up in a cup. |
-| `center` | 3 numbers |  | Colour of a blossom's middle. |
+| `tube` | number |  | Share of a blossom's length that is one closed tube, with its petals as lobes round the mouth: 0 = separate petals, about 0.75 = the bells of an empress tree. `length` is then the whole bell's, `width` that of its mouth. |
+| `center` | 3 numbers |  | Colour of a blossom's middle, and of the inside of its tube. |
 | `spring` | 3 numbers |  | After `center`. |
 | `summer` | 3 numbers |  | After `center`. |
 | `autumn` | 3 numbers |  | After `center`. |

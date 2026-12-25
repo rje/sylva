@@ -341,7 +341,11 @@ pub struct FruitForm {
     /// 0 = petals spread flat, 1 = they stand up in a cup.
     #[serde(default)]
     pub cup: f32,
-    /// Colour of a blossom's middle.
+    /// Share of a blossom's length that is one closed tube, with its petals as lobes round the mouth: 0 = separate petals,
+    /// about 0.75 = the bells of an empress tree. `length` is then the whole bell's, `width` that of its mouth.
+    #[serde(default)]
+    pub tube: f32,
+    /// Colour of a blossom's middle, and of the inside of its tube.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub center: Option<[f32; 3]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
