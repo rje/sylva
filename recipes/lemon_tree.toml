@@ -99,8 +99,9 @@ teeth = { count = 12, depth = 0.025, lean = 0.5 }
 
 [[broadleaf.fruit]]               # ripe lemons, in every season
 kind = "drupe"
-length = 0.09
+length = 0.081
 width = 0.06
+tip = 0.11                        # the nipple at the end, as a share of the length
 count = [1, 1]
 stalk = 0.018
 every = 0.7
@@ -113,8 +114,9 @@ winter = [0.84, 0.56, 0.025]
 
 [[broadleaf.fruit]]               # green ones of the next crop
 kind = "drupe"
-length = 0.062
+length = 0.056
 width = 0.041
+tip = 0.11
 count = [1, 1]
 stalk = 0.014
 every = 0.3

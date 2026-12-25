@@ -25,6 +25,8 @@ struct Twig<'a> {
     /// Points drawn per step of a path, so that crooked shoots bend instead of breaking.
     fine: usize,
     out: PrototypeMesh,
+    /// Where big fruit hang, and how thick they are.
+    big: Vec<(Vec3, f32)>,
 }
 
 impl<'a> Twig<'a> {
@@ -35,6 +37,7 @@ impl<'a> Twig<'a> {
             rng: LineageRng::new(spec.seed),
             lush: 0.28 + 0.78 * spec.light_exposure,
             fine: 1,
+            big: Vec::new(),
             out: PrototypeMesh { name: spec.name.clone(), wood: empty(), foliage: empty(), accent: empty(), stem: None },
         }
     }

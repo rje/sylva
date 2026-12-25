@@ -271,11 +271,19 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
         };
         let first = at + set_out * half;
         let foot = first + (set_out * 0.4 + down * sink).normalize_or(down) * half;
+        let hang = (down + ring * 0.25).normalize_or(down);
+        // Two big fruit never fill the same place.
+        if form.kind == FruitKind::Drupe && r > 0.012 {
+            let middle = foot + hang * (len * 0.5);
+            if t.big.iter().any(|(p, own)| p.distance(middle) < (own + r) * 0.95) {
+                continue;
+            }
+            t.big.push((middle, r));
+        }
         if form.stalk > 0.0 {
             t.wood(&[at, first, foot], 0.0006, 0.0005, green);
         }
         let m = &mut t.out.accent;
-        let hang = (down + ring * 0.25).normalize_or(down);
         // Fruit the size of an orange needs more sides to look round.
         let sides = if r > 0.02 && !t.draft { [11, 18] } else { [6, 9] };
         match form.kind {
@@ -284,6 +292,7 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                 let rings = if t.draft { 6 } else { 14 };
                 bead(m, foot - hang * 0.001, hang, [len, r], [rings, 6], 0.16, color);
             }
+            FruitKind::Drupe if form.shaped() && !t.draft => shaped(m, form, foot - hang * 0.0008, hang, ring, [len, r], color),
             FruitKind::Drupe if form.flat < 1.0 || form.bend != 0.0 => pod(m, foot - hang * 0.0008, hang, ring, [len, r], form.flat, form.bend, color),
             FruitKind::Drupe => {
                 bead(m, foot - hang * 0.0008, hang, [len, r], sides, 0.0, color);
@@ -332,6 +341,41 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
             spines(m, foot + hang * (len * 0.5), hang, [len * 0.46, r], sides, if t.draft { n / 3 } else { n }, long, color * 1.25);
         }
     }
+}
+
+/// A fruit with a neck, a nipple, a furrow, a red cheek or a cup.
+fn shaped(m: &mut MeshData, form: &FruitForm, foot: Vec3, dir: Vec3, side: Vec3, [len, r]: [f32; 2], color: Vec3) {
+    let x = (side - dir * dir.dot(side)).normalize_or(dir.any_orthonormal_vector());
+    let z = dir.cross(x);
+    let [rings, sides] = if r > 0.02 { [20usize, 22usize] } else { [14, 12] };
+    let whole = 1.0 + form.tip;
+    let t = |i: usize| part(i, rings) * whole;
+    let cup = form.cap.map_or(0.0, |c| c.0);
+    let girth = |t: f32| {
+        let body = if t < 1.0 { (t.powf(1.0 + form.neck) * PI).sin().max(0.0).powf(0.55) } else { 0.0 };
+        let nipple = if form.tip > 0.0 && t > 0.8 { 0.24 * (1.0 - ((t - 0.8) / (whole - 0.8)).powi(2)).max(0.0).sqrt() } else { 0.0 };
+        body.max(nipple) * if t < cup { 1.13 } else { 1.0 }
+    };
+    let turn = |s: usize| s as f32 / sides as f32 * TAU;
+    let point = |i: usize, s: usize| {
+        let a = turn(s);
+        let near = (a.min(TAU - a) / 0.30).powi(2);
+        let deep = 1.0 - form.furrow * (-near).exp() * (part(i, rings) * PI).sin().powf(0.4);
+        foot + dir * (t(i) * len) + (x * a.cos() + z * a.sin()) * (r * girth(t(i)) * deep)
+    };
+    let shade = |i: usize, s: usize| {
+        if let Some((share, own)) = form.cap && t(i) < share {
+            // The scales of the cup.
+            return Vec3::from_array(own) * if (i + s).is_multiple_of(2) { 1.12 } else { 0.8 };
+        }
+        let Some(cheek) = form.blush else { return color };
+        // The edge of the red cheek is ragged.
+        let ragged = (turn(s) * 3.0 + t(i) * 7.0).sin() * 0.12 + (turn(s) * 7.0 - t(i) * 11.0).sin() * 0.06;
+        let sun = ((turn(s) - 1.9).cos() * 0.75 + 0.5 + ragged).clamp(0.0, 1.0);
+        color.lerp(Vec3::from_array(cheek), sun * sun * (3.0 - 2.0 * sun))
+    };
+    let uv = |i: usize, s: usize| Vec2::new(s as f32 / sides as f32, part(i, rings));
+    shell(m, rings, sides, [foot, foot + dir * (len * whole)], 2, point, shade, uv, |_| 0.9);
 }
 
 /// Girth of a `bead` at `t` of its length, as a share of its radius: that of its flat faces, which lie inside the round shape.

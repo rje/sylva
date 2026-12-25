@@ -105,17 +105,21 @@ veins = [12, 0.8, 0.5]
 kind = "drupe"
 length = 0.066
 width = 0.066
+furrow = 0.10                     # down one side
+blush = [0.50, 0.05, 0.03]        # the side toward the sun
 count = [1, 1]
 stalk = 0.006
 every = 0.35
 chance = 0.22
 everywhere = 0.13
-summer = [0.52, 0.085, 0.04]
+summer = [0.70, 0.30, 0.07]
 
 [[broadleaf.fruit]]               # the paler side of the crop
 kind = "drupe"
 length = 0.063
 width = 0.063
+furrow = 0.10
+blush = [0.58, 0.13, 0.05]
 count = [1, 1]
 stalk = 0.006
 every = 0.2

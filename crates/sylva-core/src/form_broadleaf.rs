@@ -317,6 +317,21 @@ pub struct FruitForm {
     /// How far a fruit is bent sideways, as a share of its length.
     #[serde(default)]
     pub bend: f32,
+    /// How far a fruit narrows toward its stalk: 0 = round, 0.8 = a pear.
+    #[serde(default)]
+    pub neck: f32,
+    /// Length of the nipple at its far end, as a share of the fruit's length: about 0.1 on a lemon.
+    #[serde(default)]
+    pub tip: f32,
+    /// Depth of the furrow down one side, as on a peach, as a share of the radius.
+    #[serde(default)]
+    pub furrow: f32,
+    /// Colour of the side that ripened in the sun.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub blush: Option<[f32; 3]>,
+    /// The cup of an acorn: its share of the length, and its colour.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cap: Option<(f32, [f32; 3])>,
     /// Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers.
     #[serde(default)]
     pub spines: (u32, f32),
@@ -345,6 +360,11 @@ fn default_one() -> f32 { 1.0 }
 fn default_petals() -> u32 { 4 }
 
 impl FruitForm {
+    /// Whether it is more than an egg.
+    pub fn shaped(&self) -> bool {
+        self.neck > 0.0 || self.tip > 0.0 || self.furrow > 0.0 || self.blush.is_some() || self.cap.is_some()
+    }
+
     pub fn color(&self, season: Season) -> Option<Vec3> {
         let c = match season {
             Season::Spring => self.spring,
