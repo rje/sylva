@@ -1,0 +1,130 @@
+species = "Piper nigrum"
+genus = "Piper"
+name = "Black pepper"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Grown on posts and shade trees in the humid tropics, native to the forests of southwest India."
+spacing_m = [2.0, 3.0]
+
+[look]
+habit = "A woody climber that wraps a post or trunk in a bushy green column, hiding it almost completely."
+branching = "Climbing stems cling with short roots at their swollen joints; short side shoots stand out from the support, zigzag a little and carry the leaves and flowers."
+bark = "Old stems are grey-brown and woody, young ones smooth and green with thick joints."
+leaves = "Alternate, on stalks 2 to 5 cm long, broadly egg-shaped with a point, 8 to 20 cm long, dark green and glossy above, paler below, with five to seven curved main veins; they hang."
+flowers_fruit = "Thin hanging spikes 3 to 15 cm long opposite the leaves. Later tight strings of round berries 4 to 6 mm across, green, then orange and red, on one string at once."
+seasons = "Evergreen; green strings in summer and autumn, red ones in winter."
+recognise = ["hanging strings of small round green and red berries", "broad pointed leaves with curved veins that run the length of the leaf", "climbs a post or trunk as a bushy column"]
+confused_with = "Betel vine has thinner heart-shaped leaves and thick soft spikes; ivy has lobed leaves; pothos has much thicker leaves."
+
+[build]
+closest = "english_ivy"
+parts = ["stem", "leaf", "fruit", "root"]
+hard = "A leaf cover dense enough to hide the post."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/37841982"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60068569/large.jpeg"
+license = "CC BY 4.0"
+author = "Christoph Moning (christoph_moning)"
+sha256 = "d8eae39f8097e31e09aad99a6e9600ebf928db35dc0d06e85044415b59f4a10e"
+width = 768
+height = 1024
+note = "Vine as a thick leafy column round a tree trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/145562958"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/250057042/large.jpg"
+license = "CC BY 4.0"
+author = "Павлик Лисицын (lisopavlik)"
+sha256 = "568d24e314877138317c989a6a1718749dff842ebb5dca77d5abbb4623f4a8f6"
+width = 576
+height = 1024
+note = "Hanging leafy shoots with strings of green berries."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/218664663"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/386961761/large.jpeg"
+license = "CC BY 4.0"
+author = "Sindhu Haridas (sindhuharidas)"
+sha256 = "cb37c7338830fd7b5060d17be44c2fd3b8c1ff2ab356c4be1525364666561e5b"
+width = 769
+height = 1024
+note = "Glossy pointed leaf with curved lengthwise veins."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/142992227"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/245216901/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Manoj Karingamadathil (manojkmohan)"
+sha256 = "e38b7654fdd00dba9f06fa7c75ce9719bd75049ad2776b9964bb0b4dd3e4cd6b"
+width = 766
+height = 1024
+note = "Leaves close against a trunk that the vine climbs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/138507053"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236748417/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "acc3a4c348798aee4b97a983653996cc4f4eb38cdf1773bab51e79421401d865"
+width = 768
+height = 1024
+note = "Strings of berries, green, orange and red."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/70996175"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/115516910/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Dinesh Valke (dineshvalke)"
+sha256 = "bd581b1d93519840ca786b881b94b277401dd57d4330d4903daf70c5d46554a1"
+width = 1024
+height = 768
+note = "Young upright flower spike beside a leaf."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.5
+max = 4.0
+source = "https://plantuse.plantnet.org/en/Piper_nigrum_(PROSEA)"
+quote = "mature plants grown on supports may also appear as bushy columns, 3-4 m tall and 1.25 m in diameter [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "https://plantuse.plantnet.org/en/Piper_nigrum_(PROSEA)"
+quote = "blade ovate, 8-20 cm × 4-12 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://plantuse.plantnet.org/en/Piper_nigrum_(PROSEA)"
+quote = "blade ovate, 8-20 cm × 4-12 cm"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.03
+max = 0.15
+source = "https://plantuse.plantnet.org/en/Piper_nigrum_(PROSEA)"
+quote = "3-15 cm long with 50-150 flowers"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.004
+max = 0.006
+source = "https://plantuse.plantnet.org/en/Piper_nigrum_(PROSEA)"
+quote = "Fruit a globose drupe, 4-6 mm in diameter"

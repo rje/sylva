@@ -1,0 +1,119 @@
+species = "Pandanus amaryllifolius"
+genus = "Pandanus"
+name = "Pandan"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Kitchen gardens, ditches and stream banks in Southeast Asia; known only from cultivation."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A clump of bright green leaf fountains on short, leaning stems of different heights, from the ground up to about hip height."
+branching = "Thin stems lie down and rise again, root into the ground from their joints and send up new shoots from the foot."
+bark = "Thin pale stem with leaf scars, mostly hidden; a few thin prop roots."
+leaves = "In three spiral rows, long strips 25 to 75 cm long and 2 to 5 cm wide, folded along the middle, bright to pale green, soft, smooth at the edges, with a sharp point; the outer ones arch over."
+flowers_fruit = "None: garden plants do not flower."
+seasons = "Evergreen."
+recognise = ["fountains of bright green strap leaves folded like a keel", "smooth leaf edges without spines", "short leaning stems with prop roots"]
+confused_with = "Other screw pines have saw-toothed blue-green leaves and big fruit; spider plant is far smaller; dracaena leaves are flat."
+
+[build]
+closest = "screw_pine"
+parts = ["stem", "leaf", "root"]
+hard = "Twin pleats near the leaf tip."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/261205155"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/469223982/large.jpeg"
+license = "CC BY 4.0"
+author = "chiuluan (chiuluan)"
+sha256 = "158ba33f823f242c9de2d73d0a9a0ec2a24be28fed73fa7af64d777cf75e68ed"
+width = 1024
+height = 768
+note = "Bed of bright green leaf fountains on a slope."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/161783715"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/279673144/large.jpeg"
+license = "CC0 1.0"
+author = "Quentin Groom (qgroom)"
+sha256 = "6b318594b46ce532e55a272a2816906fa9f5471044c635dc75fb414bd89c3ac9"
+width = 768
+height = 1024
+note = "Dense clump from above: long strap leaves in fountains."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/318428252"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/575498538/large.jpg"
+license = "CC BY 4.0"
+author = "HM Emon (hello_hmemon)"
+sha256 = "a34f3fee34f0ff8209b6b63b3eb2a749e096d548d4fe49f164551b04b949a034"
+width = 1024
+height = 768
+note = "Plants at the edge of muddy water below larger plants."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/374239371"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684015876/large.jpg"
+license = "CC0 1.0"
+author = "Sri Srikumar (ssrikumar)"
+sha256 = "5c7bb640b406b7075c1a1ca68e5a6fed6ad16538654208b2b501ebffe8e456d3"
+width = 768
+height = 1024
+note = "One head of long folded strap leaves with smooth edges."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/374239371"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684015921/large.jpg"
+license = "CC0 1.0"
+author = "Sri Srikumar (ssrikumar)"
+sha256 = "8cbd4a1fbc8f5ffcd0779be76b4e33c90f441ad9beceddd991a02104e285c057"
+width = 768
+height = 1024
+note = "Leaves close up: a keel along the middle and a sharp point."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 1.6
+source = "https://plantuse.plantnet.org/en/Pandanus_amaryllifolius_(PROSEA)"
+quote = "Stem slender, 1-1.6 m tall, 2-5 cm in diameter"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://plantuse.plantnet.org/en/Pandanus_amaryllifolius_(PROSEA)"
+quote = "Stem slender, 1-1.6 m tall, 2-5 cm in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.75
+source = "https://plantuse.plantnet.org/en/Pandanus_amaryllifolius_(PROSEA)"
+quote = "Leaves oblong, 25-75 cm × 2-5 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://plantuse.plantnet.org/en/Pandanus_amaryllifolius_(PROSEA)"
+quote = "Leaves oblong, 25-75 cm × 2-5 cm"
+
+[[trait]]
+name = "prickle_length"
+unit = "m"
+min = 0.0003
+max = 0.001
+source = "https://plantuse.plantnet.org/en/Pandanus_amaryllifolius_(PROSEA)"
+quote = "unarmed except a few minute prickles less than 1 mm long near the apex [the lower end is an estimate]"

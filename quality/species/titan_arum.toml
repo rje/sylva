@@ -1,0 +1,152 @@
+species = "Amorphophallus titanum"
+genus = "Amorphophallus"
+name = "Titan arum"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Steep, open slopes and clearings in the rain forest of western Sumatra."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "Two quite different forms. In flower: one giant pleated bell straight out of the soil with a tall blunt yellow spike rising from it. In other years: one single leaf as big as a small tree, with a straight spotted stalk and a wide umbrella on top."
+branching = "The leaf stalk divides into three at the top; each arm forks again and carries many leaflets."
+bark = "The leaf stalk is smooth, dark green with pale rounded blotches, like bark with lichen."
+leaves = "Leaflets pointed ovals, dark green, hanging in a wide flat roof up to 4 m or more across."
+flowers_fruit = "A bell of one ribbed, frilled sheet, pale green outside and dark crimson inside and on the rim, round a hollow, blunt, dull yellow spike up to 3 m high. Brown sheaths at the foot. Later a stalk of bright orange-red berries."
+seasons = "No fixed season. A flower lasts about two days, once in several years; the leaf stands for a year or so between."
+recognise = ["yellow spike taller than a person", "pleated bell, green outside and dark crimson inside", "leafless when in flower", "single tree-like leaf with a spotted stalk in other years"]
+confused_with = "Dragon lily (Dracunculus vulgaris) is far smaller, with leaves and a nearly black thin spike; other voodoo lilies are below 2 m."
+
+[build]
+closest = "lords_and_ladies"
+parts = ["leaf", "leaflet", "flower", "stem"]
+hard = "Plant with two forms: the flower stands for summer and the leaf for the rest of the year."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/205864052"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/364052744/large.jpeg"
+license = "CC BY 4.0"
+author = "Samuel GUIRAUDOU (samuel_guiraudou)"
+sha256 = "ebc1f9fb29827665b7fa8235e3ac68e29a4d89816c102d05d4e1e805cb3e8518"
+width = 768
+height = 1024
+note = "In flower in the forest: pale pleated bell with a dark crimson frilled rim and a tall yellow spike."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/370869598"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/677570646/large.jpg"
+license = "CC BY 4.0"
+author = "Павлик Лисицын (lisopavlik)"
+sha256 = "425e78c16aa218ba8669ce224e5525ecd4843be046a10fe333b4178ee0b04c95"
+width = 576
+height = 1024
+note = "Flower from the side, with brown sheaths at the foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/331867454"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/602138210/large.jpg"
+license = "CC BY 4.0"
+author = "Borja Fierro-Leva (borjitaaa)"
+sha256 = "80aaec2b5918a292b44136fa6e47a9cffd7ac9fa2ab8afb5eec0fe4a64321c4f"
+width = 768
+height = 1024
+note = "Plant in leaf: a straight stalk with a wide umbrella of leaflets, like a small tree."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/243641904"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/434469091/large.jpeg"
+license = "CC BY 4.0"
+author = "eustreptospondylus (eustreptospondylus)"
+sha256 = "2b413f1716aaa2dbd1de25977b2ef19517fd6a09e7af17561b445a92f5f38140"
+width = 768
+height = 1024
+note = "Wide flat roof of pointed leaflets from below."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/331867454"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/602138206/large.jpg"
+license = "CC BY 4.0"
+author = "Borja Fierro-Leva (borjitaaa)"
+sha256 = "2c5f5492c465151c60151366cbe11fbc79d0d8ea15cb58784762f20b62b3b24f"
+width = 768
+height = 1024
+note = "Dark leaf stalk with pale rounded blotches."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/294876459"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/530799369/large.jpg"
+license = "CC BY 4.0"
+author = "Павлик Лисицын (lisopavlik)"
+sha256 = "d753c6ec4dfefc9c7ab742fcc08e7ae200f61432d1eec24a3a5e7be762798202"
+width = 576
+height = 1024
+note = "Open bell from above: crimson, ribbed inside."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/314745037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/568507053/large.jpg"
+license = "CC BY 4.0"
+author = "Borja Fierro-Leva (borjitaaa)"
+sha256 = "f1ce820cd1c52d9dc5bbd9de13c895e58656c60e9ccf077bdd598696fd2ddd15"
+width = 768
+height = 1024
+note = "Bud: closed green ribbed sheath round the spike."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/361346453"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/659452916/large.jpg"
+license = "CC BY 4.0"
+author = "Павлик Лисицын (lisopavlik)"
+sha256 = "6ad22c035e930f7416115064d325f7bde9c867a7a3d90b9059e1e7269972a793"
+width = 1024
+height = 576
+note = "Stalk of bright orange-red berries."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.83
+max = 3.05
+source = "https://en.wikipedia.org/wiki/Amorphophallus_titanum"
+quote = "The inflorescence can reach over 3 m (10 ft) in height [the lower end is from https://www.chicagobotanic.org/titan/faq: \"an arum reaches 6 to 8 feet in height\", converted]"
+
+[[trait]]
+name = "leaf_height"
+unit = "m"
+min = 2.4
+max = 4.7
+source = "https://en.wikipedia.org/wiki/Amorphophallus_titanum"
+quote = "The leaf can reach up to 4.7 m (15 ft) tall [the lower end is from https://www.chicagobotanic.org/titan/faq: \"Titan arum leaves can grow 8 to 15 feet tall\", converted]"
+
+[[trait]]
+name = "bloom_diameter"
+unit = "m"
+min = 0.8
+max = 1.52
+source = "https://www.chicagobotanic.org/titan/faq"
+quote = "growing 10 to 12 feet tall with a bloom diameter of up to 5 feet [converted; the lower end from \"with a diameter close to 3 feet\", rounded down]"
+
+[[trait]]
+name = "leaf_spread"
+unit = "m"
+min = 3.0
+max = 4.5
+source = "https://www.edenproject.com/learn/for-everyone/plant-profiles/titan-arum"
+quote = "Solitary leaf produced after flower, can exceed 4m wide [the lower end is judged from the photos]"
+
+[[trait]]
+name = "spathe_circumference"
+unit = "m"
+min = 2.5
+max = 3.3
+source = "https://www.edenproject.com/learn/for-everyone/plant-profiles/titan-arum"
+quote = "Spathe approx. 3m in circumference [the range round it is an estimate]"

@@ -1,0 +1,148 @@
+# Noni or Indian mulberry (Morinda citrifolia). Small crooked tree or tall shrub with very large, glossy, deeply veined leaves in pairs and knobbly pale fruit like small potatoes with eyes.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/noni_shrub.toml.
+
+id = "noni_shrub"
+display_name = "Noni (Morinda citrifolia)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 80136
+age = 1.0
+season = "summer"
+
+[growth]
+height = 4.3
+crown_radius = 1.55
+crown_base = 0.13
+trunk_radius = 0.058
+root_flare = 0.25
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.25               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.45
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 150
+max_order = 4
+trunk_lean = [0.05, 0, 0.03]
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.27, 0.225, 0.165]
+crevice_color = [0.14, 0.11, 0.08]
+upper_color = [0.26, 0.235, 0.15]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.002
+displacement_freq = 8.0
+base_moss = 0.06                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 15
+leaf_length = 0.245
+leaf_width = 0.13
+twig_length = 0.5
+canopy_density = 0.9
+summer_color = [0.045, 0.125, 0.024]
+spring_color = [0.055, 0.15, 0.028]
+autumn_color = [0.045, 0.125, 0.024]
+sss_color = [0.32, 0.52, 0.1]
+roughness = 0.24
+twig_color = [0.22, 0.27, 0.09]
+
+[broadleaf.crown]
+fork = 0.9
+leader = 0.55
+taper = 0.3
+limbs = [7, 10]
+limb_rise = [0.8, 0.9]
+limb_reach = [0.7, 0.95]
+limb_taper = 0.4
+limb_lift = 0.05
+limb_hold = 0.2
+arch = 0.05
+belt = 0.36
+dome = 0.46
+billows = 18
+billow_size = [0.24, 0.38]
+gaps = 0.08
+inner = 0.1
+skirt = [1, 0.7]
+tip_radius = 0.0052
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.3, 0.55]
+radius = [0.0062, 0.0046]         # stout, four-cornered
+wander = 0.07
+opposite = true
+leaf_angle = 58.0
+leaf_hang = 0.2
+flat = 0.1                        # 1 = leaves and shoots in one plane
+bunched = 0.2
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.03], [0.08, 0.07, 0.3], [0.22, 0.2, 0.7], [0.4, 0.39, 0.97], [0.54, 0.53, 1.0], [0.7, 0.7, 0.82], [0.84, 0.84, 0.46], [0.93, 0.93, 0.18], [1.0, 1.0, 0]] }
+petiole = 0.016
+petiole_color = [0.24, 0.32, 0.11]
+fold = [0.05, 0.22]
+sag = [0.1, 0.34]
+teeth = { count = 5, depth = 0.05, lean = 0.0 }
+under = [0.085, 0.18, 0.05]       # paler or coloured lower side
+veins = [7.0, 0.85, 1.0]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]               # knobbly, pale, single at the joints
+kind = "drupe"
+length = 0.072
+width = 0.044
+count = [1, 1]
+stalk = 0.022
+every = 3.0
+chance = 0.75
+everywhere = 0.7
+spines = [80, 0.0022]
+stout = 2.6
+summer = [0.5, 0.54, 0.26]
+autumn = [0.62, 0.6, 0.38]
+winter = [0.44, 0.52, 0.2]
+spring = [0.28, 0.42, 0.12]
+
+[[broadleaf.fruit]]               # small white tubes that open on the green heads
+kind = "blossom"
+hold = "umbel"
+length = 0.011
+width = 0.005
+petals = 5
+cup = 0.2
+count = [3, 5]
+stalk = 0.026
+every = 3.0
+chance = 0.5
+everywhere = 0.4
+summer = [0.88, 0.88, 0.82]
+spring = [0.88, 0.88, 0.82]
+center = [0.6, 0.62, 0.35]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.4, 5.6]               # full height (m)
+crown_radius = [1.2, 1.95]        # horizontal crown radius (m)
+trunk_radius = [0.045, 0.06]      # base trunk radius (m)
+leaf_length = [0.2, 0.3]
+leaf_width = [0.105, 0.155]
+petiole_length = [0.012, 0.02]
+fruit_length = [0.055, 0.088]

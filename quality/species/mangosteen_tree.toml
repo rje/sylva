@@ -1,0 +1,130 @@
+species = "Garcinia mangostana"
+genus = "Garcinia"
+name = "Mangosteen"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Fruit gardens and village groves of the humid lowlands of Southeast Asia, on deep moist soil."
+spacing_m = [7.0, 10.0]
+
+[look]
+habit = "A slow, dense, very regular tree: one straight trunk up to the top and a dark, closed, cone-shaped crown that starts low. Old trees become a little rounder."
+branching = "Opposite limbs come off the straight trunk at even steps, rise at first and then level out; short stiff twigs carry the leaves in flat pairs."
+bark = "Dark brown to nearly black, rough, breaking off in small flakes."
+leaves = "In opposite pairs on short thick stalks, oblong to elliptical, 15 to 25 cm long, thick as leather, with a plain edge and a short point. Olive-green and glossy above, yellow-green below, with a strong pale midrib and many fine even side veins. New leaves are pink to light green."
+flowers_fruit = "Fleshy flowers 4 to 5.5 cm across with four thick yellow-green petals edged with red. Round smooth berries 4 to 7 cm across, green, then red and at last dark purple, with four thick green sepals on top like a collar and a flat star at the other end."
+seasons = "Evergreen. Ripe purple fruit once or twice a year, mostly in the rainy months."
+recognise = ["dark closed cone-shaped crown on one straight trunk", "big thick leathery leaves in opposite pairs", "dark purple round fruit with a collar of four thick green sepals"]
+confused_with = "Other garcinias have smaller leaves and yellow or orange fruit; durian has leaves that are coppery below."
+
+[build]
+closest = "southern_magnolia"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Collar of sepals on the fruit; a very regular crown that still looks grown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/198312499"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349502527/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Z (daniel3417)"
+sha256 = "83c8aff9a343374e2337b9f84e3a862b3889e0db598146c459e0c2684b68f462"
+width = 1024
+height = 768
+note = "Grown tree against the light: dense, dark, cone-shaped crown."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/130169219"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/221325301/large.jpeg"
+license = "CC0 1.0"
+author = "Andrew Quitmeyer (dinalab)"
+sha256 = "0df3665ef91d78bd819c58a495ccf86e9afbf9562c3842824382d4b42d26d760"
+width = 771
+height = 1024
+note = "Grey-brown rough trunk under a low crown, behind a hand with three ripe purple fruits."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/102564834"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171480532/large.jpg"
+license = "CC BY 4.0"
+author = "Skjold Søndergaard (skjoldalsted)"
+sha256 = "9fff5f0b885496af997ec7ed51d164e135e03489bd687d5a41befa0b473d9aec"
+width = 768
+height = 1024
+note = "Large thick glossy leaves with many fine even side veins, hanging in pairs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/339265093"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/617136116/large.jpg"
+license = "CC BY 4.0"
+author = "Adam Kamal (amkamal12)"
+sha256 = "ada861603046e90bee49932eb8da8f9a0e5e3c83ee551543114bba7c36e2d54a"
+width = 768
+height = 1024
+note = "One leaf beside a ruler: oblong, plain-edged, short point."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/158104516"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/273282164/large.jpeg"
+license = "CC BY 4.0"
+author = "Eduardo Chacón Madrigal (eduardo_chacon)"
+sha256 = "b18715093d3501aca296549c509d90e3fb299cc87569d919179ca1ea43674cf8"
+width = 768
+height = 1024
+note = "Young pale fruit with its thick red-green sepals at a twig end."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/397651900"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/729369804/large.jpg"
+license = "CC BY 4.0"
+author = "Dylan Camacho Guzman (dylancamachoguzman10)"
+sha256 = "83c979e9ea00cc7420ecfefb32c5a1d64026de5381af112bc4a3622311234603"
+width = 768
+height = 1024
+note = "Ripe dark purple fruit in a hand with its collar of green sepals."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6
+max = 25
+source = "https://plantuse.plantnet.org/en/Garcinia_mangostana_(PROSEA)"
+quote = "Dioecious tree, 6-25 m tall, with a straight trunk"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.37
+source = "https://tropical.theferns.info/viewtropical.php?id=Garcinia+mangostana"
+quote = "The straight, cylindrical bole can be up to 37cm in diameter [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://plantuse.plantnet.org/en/Garcinia_mangostana_(PROSEA)"
+quote = "blades oblong or elliptical, 15-25 cm × 7-13 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.07
+max = 0.13
+source = "https://plantuse.plantnet.org/en/Garcinia_mangostana_(PROSEA)"
+quote = "blades oblong or elliptical, 15-25 cm × 7-13 cm"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://plantuse.plantnet.org/en/Garcinia_mangostana_(PROSEA)"
+quote = "Fruit a globose and smooth berry, 4-7 cm across"

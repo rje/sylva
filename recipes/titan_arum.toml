@@ -1,0 +1,217 @@
+# Titan Arum or corpse flower (Amorphophallus titanum). In summer one giant flower head straight from the soil: a tall dull yellow club in a ribbed, frilled, vase-shaped hood that is green outside and dark red within. In the other seasons one leaf like a small tree on a blotched stalk.
+# Sizes come from the sources in quality/species/titan_arum.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "titan_arum"
+display_name = "Titan Arum (Amorphophallus titanum)"
+family = "herbaceous"
+solver = "palm"
+default_seed = 66031
+season = "summer"
+accent_roughness = 0.5
+
+[growth]
+height = 2.3                      # top of the grown plant (m)
+crown_radius = 0.55
+crown_base = 0.0
+trunk_radius = 0.05
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 0.4
+gust = 0.3
+
+[bark]
+style = "smooth_grey"
+base_color = [0.17, 0.27, 0.1]
+crevice_color = [0.088, 0.14, 0.052]
+upper_color = [0.17, 0.27, 0.1]
+roughness = 0.82
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.34
+leaf_width = 0.12
+twig_length = 1.0
+summer_color = [0.05, 0.135, 0.028]
+spring_color = [0.05, 0.135, 0.028]
+autumn_color = [0.05, 0.135, 0.028]
+sss_color = [0.3, 0.5, 0.09]
+roughness = 0.35
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.9, 2.75]
+
+[assembly]
+veins = "net"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "foot", arrange = "ground", count = [[1, 1]], raise = [-0.03, -0.03], lean = [0, 1], seasons = ["summer"] },
+  { part = "leaf_trunk", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 3], seasons = ["autumn", "winter", "spring"] },
+]
+
+# The flower head: a short stalk that carries hood and club.
+[[assembly.part]]
+name = "foot"
+shape = "stem"
+material = "flesh"
+variants = 0
+length = 0.6
+width = 0.10
+outline = [[0.0, 1.0], [0.46, 0.92], [0.61, 0.8], [0.77, 0.3], [1.0, 0.1]]
+sides = 22
+rings = 16
+color = [0.16, 0.27, 0.10]
+mottle = 0.4
+grows = [
+  { part = "club", from = 0.5, to = 0.5, lean = [0, 0], sink = 1.0, jitter = 0.0 },
+  { part = "hood", from = 0.364, to = 0.364, lean = [0, 0], sink = 1.0, jitter = 0.0 },
+  { part = "bract", count = [[3, 3]], from = 0.046, to = 0.115, turn = 130, lean = [6, 14], sink = 0.1, jitter = 0.4 },
+  { part = "fleck", arrange = "surface", count = [[40, 50]], from = 0.077, to = 0.38, sink = 0.0, raise = [-0.0002, -0.0002], size = [0.4, 1.0], jitter = 1.0 },
+]
+
+[[assembly.part]]
+name = "club"
+shape = "turned"
+material = "flesh"
+variants = 0
+stretch = true
+length = 2.02
+width = 0.23
+uneven = 0.1
+profile = [[0.0, 0.0], [0.30, 0.0], [0.34, 0.05], [0.36, 0.12], [0.44, 0.17], [0.80, 0.22], [0.97, 0.29], [1.0, 0.36], [0.94, 0.48], [0.80, 0.62], [0.62, 0.76], [0.43, 0.88], [0.22, 0.965], [0.0, 1.0]]
+lumps = [0.035, 5.0]
+curl = [0, 3]
+sides = 40
+rings = 46
+color = [0.47, 0.38, 0.135]
+foot_color = [0.42, 0.33, 0.13]
+foot_to = 0.3
+tip_color = [0.44, 0.37, 0.15]
+mottle = 0.35
+
+[[assembly.part]]
+name = "hood"
+shape = "turned"
+material = "flesh"
+variants = 0
+stretch = true
+length = 0.95
+width = 1.02
+uneven = 0.1
+profile = [[0.0, 0.0], [0.13, 0.0], [0.215, 0.03], [0.255, 0.10], [0.265, 0.20], [0.27, 0.32], [0.32, 0.48], [0.44, 0.66], [0.62, 0.81], [0.82, 0.92], [0.97, 0.955], [1.0, 0.955], [0.97, 0.97], [0.82, 0.94], [0.61, 0.83], [0.425, 0.68], [0.30, 0.50], [0.245, 0.33], [0.24, 0.20], [0.22, 0.11], [0.0, 0.06]]
+ribs = { count = [34, 34], depth = 0.075, sharp = 0.8, from = 0.16, to = 0.9 }
+wave = [11.0, 0.035]
+sides = 204
+rings = 60
+color = [0.23, 0.33, 0.13]
+foot_color = [0.30, 0.38, 0.18]
+foot_to = 0.2
+tip_color = [0.13, 0.012, 0.028]
+tip_from = 0.55
+edge_color = [0.20, 0.05, 0.05]
+edge = 0.03
+mottle = 0.25
+
+[[assembly.part]]
+name = "bract"
+shape = "blade"
+material = "flesh"
+variants = 3
+length = 0.34
+width = 0.17
+outline = [[0.0, 0.8], [0.3, 1.0], [0.7, 0.7], [1.0, 0.1]]
+thickness = [[0.0, 0.03]]
+hollow = [150, 130]
+sides = 12
+rings = 10
+color = [0.36, 0.27, 0.14]
+tip_color = [0.30, 0.15, 0.10]
+mottle = 0.4
+
+[[assembly.part]]
+name = "fleck"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.0008
+width = 0.03
+uneven = 1.0
+profile = [[0.0, 0.0], [1.0, 0.05], [0.62, 0.72], [0.0, 1.0]]
+wave = [3.0, 0.03]
+sides = 9
+rings = 3
+color = [0.44, 0.52, 0.32]
+
+# The single leaf: a stalk like a trunk, three boughs that fork again and again, and leaflets along them.
+[[assembly.part]]
+name = "leaf_trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 2.75
+width = 0.13
+uneven = 0.1
+outline = [[0.0, 1.0], [0.1, 0.95], [0.8, 0.62], [1.0, 0.6]]
+sides = 22
+rings = 30
+color = [0.12, 0.215, 0.07]
+mottle = 0.3
+grows = [
+  { part = "bough", arrange = "tip", count = [[3, 3]], turn = 120, lean = [50, 62], sink = 0.5, jitter = 0.2, inherit = false },
+  { part = "blotch", arrange = "surface", count = [[210, 250]], from = 0.0, to = 0.97, sink = 0.0, raise = [-0.0002, -0.0002], size = [0.25, 1.0], jitter = 1.0 },
+]
+[[assembly.part]]
+name = "blotch"
+shape = "turned"
+material = "flesh"
+variants = 4
+length = 0.001
+width = 0.05
+uneven = 1.0
+profile = [[0.0, 0.0], [1.0, 0.05], [0.62, 0.72], [0.0, 1.0]]
+wave = [3.0, 0.04]
+sides = 10
+rings = 3
+color = [0.40, 0.48, 0.27]
+
+[[assembly.part]]
+name = "bough"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.86
+width = 0.062
+uneven = 0.25
+outline = [[0.0, 1.15], [0.2, 0.95], [1.0, 0.66]]
+curl = [12, -16]
+sides = 9
+rings = 12
+color = [0.13, 0.225, 0.07]
+grows = [
+  { part = "bough", arrange = "tip", count = [[2, 2]], turn = 180, flat = true, lean = [26, 38], shrink = 0.74, sink = 0.5, jitter = 0.4, generations = [0, 1] },
+  { part = "leaflet", count = [[7, 9]], turn = 180, flat = true, from = 0.22, to = 1.0, lean = [44, 66], size = [0.7, 1.0], sink = 0.3, jitter = 0.4, generations = [1, 2], inherit = false },
+  { part = "leaflet", count = [[2, 4]], turn = 180, flat = true, from = 0.55, to = 0.95, lean = [50, 70], size = [0.6, 0.9], sink = 0.3, jitter = 0.4, generations = [0, 0], inherit = false },
+  { part = "leaflet", arrange = "tip", ends = true, sink = 0.3, inherit = false },
+]
+[[assembly.part]]
+name = "leaflet"
+shape = "paddle"
+variants = 8
+length = 0.34
+width = 0.12
+uneven = 0.4
+outline = [[0.0, 0.2], [0.08, 0.6], [0.3, 0.97], [0.5, 1.0], [0.72, 0.72], [0.86, 0.32], [0.94, 0.1], [1.0, 0.02]]
+thickness = [[0.0, 0.0]]
+hollow = [34, 20]
+curl = [-14, -50]
+wave = [3, 0.03]
+sides = 4
+rings = 9
+color = [0.05, 0.135, 0.028]
+under_color = [0.10, 0.18, 0.07]
+mottle = 0.12
