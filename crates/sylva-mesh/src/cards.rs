@@ -1201,7 +1201,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
     // A plant without branches is mostly body: a cactus is its stem, and the cards are only its spines.
     let branched = recipe.is_some() && asset.graph.branches.len() > 1;
     // That of a fern is only the stub its fronds stand on.
-    let stub = asset.prototypes.iter().any(|p| p.stem.is_some());
+    let stub = asset.graph.limbs.is_none() && asset.prototypes.iter().any(|p| p.stem.is_some());
     let body = [0, 1, 2, 3].map(|l| (budgets[l] as f32 * if stub { BARK_SHARE[l] } else { BODY_SHARE }) as usize);
     let bodies = if branched { Vec::new() } else { crate::simplify::simplify_chain(&asset.skeleton_mesh, &body) };
     let tex = MipTex::colour(&atlas.albedo);

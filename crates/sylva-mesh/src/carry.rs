@@ -5,7 +5,7 @@ use glam::{IVec3, Mat3, Vec3};
 use rayon::prelude::*;
 use std::collections::HashMap;
 use sylva_core::wind::{Address, LEAF_STROKE, LIMB_LIMIT, Part, Stem, WindTable, arc_share, arc_span};
-use sylva_core::{BranchId, MeshData, PlantGraph, PrototypeMesh};
+use sylva_core::{BranchId, Hold, MeshData, PlantGraph, PrototypeMesh};
 
 /// Works out what holds what: the table of limbs, and the address of every vertex of the prototypes.
 pub(crate) fn table(graph: &PlantGraph, prototypes: &mut [PrototypeMesh]) -> WindTable {
@@ -13,7 +13,17 @@ pub(crate) fn table(graph: &PlantGraph, prototypes: &mut [PrototypeMesh]) -> Win
     let longest = |h: &[Vec<Held>; 3]| h[1].iter().fold(0.0f32, |l, v| l.max(v.stroke)) / LEAF_STROKE;
     let parts: Vec<Part> = prototypes.par_iter().zip(&held).map(|(p, h)| Part::of(p, longest(h))).collect();
     let table = WindTable::new(graph, &parts);
-    for (p, held) in prototypes.iter_mut().zip(held) {
+    let limb = |p: usize| {
+        let organs = &graph.limbs.as_ref()?.organs;
+        let k = graph.organs.proto_id.iter().position(|id| id.0 as usize == p).filter(|&k| organs[k].2 == Hold::Limb)?;
+        table.line(organs[k].0?)
+    };
+    for (i, (p, held)) in prototypes.iter_mut().zip(held).enumerate() {
+        // A limb with a skin of its own. It is one piece with its row, so it counts from where that starts.
+        let held = limb(i).map_or(held, |line| {
+            p.stem = Some(Stem { line, ..Default::default() });
+            hold(p)
+        });
         for (m, held) in [&mut p.wood, &mut p.foliage, &mut p.accent].into_iter().zip(held) {
             let one = |h: Held| if table.is_still() { Address::STILL } else { h.at.with_leaf(h.at.across, table.stroke_share(h.stroke)) };
             m.wind = held.into_iter().map(one).collect();
@@ -22,8 +32,13 @@ pub(crate) fn table(graph: &PlantGraph, prototypes: &mut [PrototypeMesh]) -> Win
     table
 }
 
-/// For a plant whose body was built in one piece.
-pub(crate) fn body(m: &mut MeshData, table: &WindTable) {
+/// For a plant whose body was built in one piece, or limb by limb.
+pub(crate) fn body(m: &mut MeshData, table: &WindTable, graph: &mut PlantGraph) {
+    if let Some(l) = &mut graph.limbs {
+        m.wind = std::mem::take(&mut l.body).into_iter().map(|on| on.map_or(Address::STILL, |(limb, t)| table.wood(limb, t))).collect();
+        assert_eq!(m.wind.len(), m.positions.len(), "{}: every vertex of the body has its place on a limb", graph.species_id);
+        return;
+    }
     m.wind = m.positions.iter().map(|p| table.body(BranchId(0), *p)).collect();
 }
 
@@ -228,6 +243,20 @@ fn hold(p: &PrototypeMesh) -> [Vec<Held>; 3] {
     }
     if p.wood.is_empty() {
         near.add(Vec3::ZERO, Held { at: way.at(Vec3::ZERO), stroke: 0.0 });
+    }
+    if p.wood.is_empty() && p.stem.is_some() {
+        // Without wood, what starts at its foot or runs along it is what bends: a stalk, and the blade that goes on from it.
+        loose.retain(|piece| {
+            let g = piece.corners.iter().map(|&i| out[piece.mesh][i as usize].at.g);
+            let (lo, hi) = g.fold((1.0f32, 0.0f32), |(l, h), g| (l.min(g), h.max(g)));
+            let along = lo < 0.01 || hi - lo > 0.25;
+            if along {
+                for &i in &piece.corners {
+                    near.add(meshes[piece.mesh].positions[i as usize], out[piece.mesh][i as usize]);
+                }
+            }
+            !along
+        });
     }
     let mut reach = (way.reach * 0.002).max(5e-4);
     while !loose.is_empty() {

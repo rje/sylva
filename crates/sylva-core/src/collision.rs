@@ -1,6 +1,6 @@
 //! Collision shapes: capsules along the trunk and the limbs thick enough to stop a person.
 
-use crate::{BranchRole, PlantGraph};
+use crate::{BranchRole, BranchTable, PlantGraph};
 use glam::Vec3;
 use serde::Serialize;
 
@@ -17,7 +17,11 @@ pub struct Capsule {
 
 /// Follows every solid limb with as few capsules as keep their surface within a quarter of its radius.
 pub fn capsules(graph: &PlantGraph) -> Vec<Capsule> {
-    let b = &graph.branches;
+    let limbs = graph.limbs.as_ref().map_or(Vec::new(), |l| along(&l.branches));
+    if limbs.is_empty() { along(&graph.branches) } else { limbs }
+}
+
+fn along(b: &BranchTable) -> Vec<Capsule> {
     let mut out = Vec::new();
     for i in 0..b.len() {
         if b.severed[i] || matches!(b.role[i], BranchRole::Root | BranchRole::Rachis | BranchRole::VineStem | BranchRole::Whip) {

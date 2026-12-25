@@ -5,10 +5,12 @@ use crate::noise::{bark_cyl_displacement, value3};
 use crate::parts::{Plant, shell, smooth_normals, uncross, unfold};
 use crate::rosette::curve;
 use glam::{Mat3, Quat, Vec2, Vec3};
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::f32::consts::{FRAC_PI_2, PI, TAU};
+use sylva_core::wind::Stem;
 use sylva_core::{
-    Arrange, GrowthForm, LineageRng, MeshData, PartForm, PartMaterial, PartShape, PlantGraph, ProtoId, PrototypeMesh, Season, SpeciesRecipe,
+    Arrange, BranchId, BranchRole, BranchTable, GrowthForm, Hold, Limbs, LineageRng, MeshData, PartForm, PartMaterial, PartShape, PlantGraph, ProtoId,
+    PrototypeMesh, Season, SpeciesRecipe,
 };
 
 pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
@@ -23,38 +25,190 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     }
     let items = b.fitted();
 
+    let on = limbs(&b, &items, &mut plant);
     let mut names: HashMap<(usize, usize), ProtoId> = HashMap::new();
-    let mut own = [MeshData::default(), MeshData::default()];
+    let mut own: BTreeMap<Option<(BranchId, u32)>, [MeshData; 2]> = BTreeMap::new();
     let mut rng = plant.lineage.rng(0x71E7);
-    for item in &items {
+    let mut held = Limbs { branches: on.branches, ..Default::default() };
+    for (i, item) in items.iter().enumerate() {
         match &item.what {
             // A part that only says where others stand has no surface of its own.
             What::Shared(key) if b.models[key].mesh.iter().all(|m| m.is_empty()) => {}
             What::Shared(key) => {
+                let bends = on.bends.contains(key);
                 let id = *names.entry(*key).or_insert_with(|| {
-                    let [wood, foliage, accent] = b.models[key].mesh.clone();
-                    plant.part(&title(&form.part[key.0].name), wood, foliage, accent)
+                    let model = &b.models[key];
+                    let [wood, foliage, accent] = model.mesh.clone();
+                    let name = title(&form.part[key.0].name);
+                    if bends { plant.stem(&name, model.spine.stem(), wood, foliage, accent) } else { plant.part(&name, wood, foliage, accent) }
                 });
                 plant.place(id, item.at.foot, item.at.turn, item.at.scale, rng.range(-0.4, 0.4), rng.range(0.0, TAU));
+                let hold = if on.firm[i] && !bends { Hold::Firm } else { Hold::Twig };
+                held.organs.push((on.seat[i].map(|s| s.0), on.seat[i].map_or(0.0, |s| s.1), hold));
             }
             What::Own(solid) => {
                 let mut m = solid.mesh(&b);
+                let along = |uv: Vec2| (uv.y / solid.stretched()).clamp(0.0, 1.0);
+                let at: Vec<Option<(BranchId, f32)>> = m.uvs.iter().map(|uv| on.limb[i].map(|l| (l, along(*uv))).or(on.seat[i])).collect();
                 carry_over(&mut m, &item.at);
                 top_coat(&mut m, solid);
                 match solid.form.material {
-                    PartMaterial::Bark => plant.body.append(&m),
-                    PartMaterial::Leaf => own[0].append(&m),
-                    PartMaterial::Flesh => own[1].append(&m),
+                    PartMaterial::Bark => {
+                        plant.body.append(&m);
+                        held.body.extend(at);
+                    }
+                    other => {
+                        let k = usize::from(other == PartMaterial::Flesh);
+                        if let Some(limb) = on.limb[i] {
+                            let mut two = [MeshData::default(), MeshData::default()];
+                            two[k] = m;
+                            let [foliage, accent] = two;
+                            let id = plant.part(&title(&solid.form.name), MeshData::default(), foliage, accent);
+                            plant.place(id, Vec3::ZERO, Quat::IDENTITY, 1.0, 0.0, 0.0);
+                            held.organs.push((Some(limb), 0.0, Hold::Limb));
+                        } else {
+                            own.entry(on.seat[i].map(|(l, t)| (l, t.to_bits()))).or_default()[k].append(&m);
+                        }
+                    }
                 }
             }
         }
     }
-    let [foliage, accent] = own;
-    if !foliage.is_empty() || !accent.is_empty() {
+    for (seat, [foliage, accent]) in own {
         let id = plant.part("Body", MeshData::default(), foliage, accent);
         plant.place(id, Vec3::ZERO, Quat::IDENTITY, 1.0, 0.0, 0.0);
+        held.organs.push((seat.map(|s| s.0), seat.map_or(0.0, |s| f32::from_bits(s.1)), Hold::Firm));
+    }
+    if !held.branches.is_empty() || !on.bends.is_empty() {
+        plant.graph.limbs = Some(held);
     }
     plant.finish(recipe.growth.trunk_radius * grown)
+}
+
+/// The most parts that bend each in its own way. More of them, such as the leaves of a tree, go with their limb.
+const BENDING: usize = 500;
+
+/// What carries what in the wind. Lists have one entry per item.
+struct On {
+    branches: BranchTable,
+    /// The limb that an item is.
+    limb: Vec<Option<BranchId>>,
+    /// The limb it sits on, and where.
+    seat: Vec<Option<(BranchId, f32)>>,
+    /// It bears others, or lies on its bearer all along.
+    firm: Vec<bool>,
+    /// The shared parts that bend along their line.
+    bends: HashSet<(usize, usize)>,
+}
+
+fn limbs(b: &Builder, items: &[Item], plant: &mut Plant) -> On {
+    let n = items.len();
+    let mut out = On { branches: BranchTable::default(), limb: vec![None; n], seat: vec![None; n], firm: vec![false; n], bends: HashSet::new() };
+    let solid = |i: usize| match &items[i].what {
+        What::Shared(key) => &b.models[key].solid,
+        What::Own(s) => s,
+    };
+    for i in 0..n {
+        let (item, own) = (&items[i], solid(i));
+        out.seat[i] = item.on.and_then(|j| match out.limb[j] {
+            Some(l) => Some((l, along_line(out.branches.points(l), item.at.foot).0)),
+            None => out.seat[j],
+        });
+        if let Some(j) = item.on {
+            out.firm[j] = true;
+        }
+        if matches!(item.what, What::Own(_)) && own.form.shape == PartShape::Stem {
+            let line = own.spine().0;
+            let count = (line.len() - 1).min(24);
+            // The same share of the way counts as the same place on both.
+            let at = |k: usize| {
+                let x = (k * (line.len() - 1)) as f32 / count as f32;
+                let (a, b) = (line[x as usize], line[(x.ceil() as usize).min(line.len() - 1)]);
+                (item.at.point(a.0.lerp(b.0, x.fract())), mix(a.1[0], b.1[0], x.fract()) * item.at.scale)
+            };
+            let (pts, radii): (Vec<Vec3>, Vec<f32>) = (0..=count).map(at).unzip();
+            let (foot, tip) = (pts[0], pts[count]);
+            // What reaches down to the soil is held at both ends.
+            let role = if tip.y < 0.02 * b.grown && foot.y - tip.y > 0.2 * foot.distance(tip) { BranchRole::Root } else { BranchRole::Bough };
+            let order = out.seat[i].map_or(0, |(l, _)| out.branches.order[l.0 as usize] + 1);
+            let ups = vec![Vec3::Z; count + 1];
+            let lineage = plant.lineage.child(i as u32, 0x11B);
+            let on = out.seat[i];
+            out.limb[i] = Some(out.branches.push_branch(lineage, on.map(|s| s.0), on.map_or(0.0, |s| s.1), order, role, b.age, 1.0, 1.0, &pts, &radii, &ups));
+        }
+    }
+    // Parts long enough for their bending to show, the longest first.
+    let tall = b.recipe.growth.height * b.grown;
+    let mut long: BTreeMap<usize, (f32, Vec<usize>)> = BTreeMap::new();
+    let bears = out.firm.clone();
+    for (i, item) in items.iter().enumerate() {
+        let (What::Shared(key), Some(j)) = (&item.what, item.on) else { continue };
+        let spine = &b.models[key].spine;
+        let reach = spine.length() * item.at.scale;
+        let tip = item.at.point(spine.0[spine.0.len() - 1].0);
+        // A rib runs along its shelf, and a dry sheath along its trunk.
+        out.firm[i] |= solid(j).off(items[j].at.inside(tip)) * items[j].at.scale < 0.2 * reach;
+        if matches!(solid(i).form.shape, PartShape::Stem | PartShape::Blade | PartShape::Paddle) {
+            let kind = long.entry(key.0).or_default();
+            kind.0 = kind.0.max(reach);
+            kind.1.push(i);
+        }
+    }
+    let mut kinds: Vec<_> = long.into_iter().filter(|(_, (reach, _))| *reach > 0.05 * tall).collect();
+    kinds.sort_by(|a, b| b.1.0.total_cmp(&a.1.0).then(a.0.cmp(&b.0)));
+    let mut room = BENDING;
+    for (part, (_, who)) in kinds {
+        let lying = who.iter().filter(|&&i| out.firm[i]).count();
+        if who.len() <= room && lying * 2 < who.len() && !who.iter().any(|&i| bears[i]) {
+            room -= who.len();
+            out.bends.extend(b.models.keys().filter(|k| k.0 == part));
+        }
+    }
+    out
+}
+
+/// The place on a line nearest to `p`, as `BranchTable::sample` counts, and how far off it is.
+fn along_line(pts: &[Vec3], p: Vec3) -> (f32, f32) {
+    let mut best = (0.0, f32::INFINITY);
+    for (i, w) in pts.windows(2).enumerate() {
+        let way = w[1] - w[0];
+        let f = ((p - w[0]).dot(way) / way.length_squared().max(1e-12)).clamp(0.0, 1.0);
+        let d = p.distance(w[0] + way * f);
+        if d < best.1 {
+            best = ((i as f32 + f) / (pts.len() - 1) as f32, d);
+        }
+    }
+    best
+}
+
+/// The line along which a part bends, with the radius of a round rod as stiff as it is there, and how wide it is to the wind.
+#[derive(Clone)]
+struct Spine(Vec<(Vec3, [f32; 2])>);
+
+impl Spine {
+    fn length(&self) -> f32 {
+        self.0.windows(2).map(|w| w[0].0.distance(w[1].0)).sum()
+    }
+
+    /// Evenly spaced, as the wind wants it.
+    fn stem(&self) -> Stem {
+        const POINTS: usize = 13;
+        let step = self.length() / (POINTS - 1) as f32;
+        let mut even = vec![self.0[0]];
+        let mut walked = 0.0;
+        for w in self.0.windows(2) {
+            let long = w[0].0.distance(w[1].0);
+            while even.len() < POINTS - 1 && walked + long >= step * even.len() as f32 {
+                let f = (step * even.len() as f32 - walked) / long.max(1e-9);
+                even.push((w[0].0.lerp(w[1].0, f), [0, 1].map(|i| mix(w[0].1[i], w[1].1[i], f))));
+            }
+            walked += long;
+        }
+        even.push(self.0[self.0.len() - 1]);
+        let wide = even.iter().fold(0.0f32, |w, e| w.max(e.1[1]));
+        let fan = wide > 0.12 * self.length();
+        Stem { line: even.iter().map(|e| e.0).collect(), radius: even.iter().map(|e| e.1[0]).collect(), leaves: even.iter().map(|e| e.1[1]).collect(), fan }
+    }
 }
 
 fn title(name: &str) -> String {
@@ -81,6 +235,10 @@ struct Place {
 impl Place {
     fn point(&self, p: Vec3) -> Vec3 {
         self.foot + self.turn * (p * self.scale)
+    }
+
+    fn inside(&self, p: Vec3) -> Vec3 {
+        self.turn.inverse() * (p - self.foot) / self.scale
     }
 
     fn then(&self, inner: &Place) -> Place {
@@ -133,6 +291,8 @@ enum What<'a> {
 struct Item<'a> {
     what: What<'a>,
     at: Place,
+    /// The item it grows on.
+    on: Option<usize>,
 }
 
 /// A part with everything baked into it.
@@ -142,6 +302,8 @@ struct Model<'a> {
     mesh: [MeshData; 3],
     /// Its outermost points.
     hull: Vec<Vec3>,
+    /// Its own line, and that of what carries on from its end, such as the blade on a leaf's stalk.
+    spine: Spine,
 }
 
 /// A place at which something grows: the bearer's axis there, the way out from it, and 0 for the youngest to 1 for the oldest.
@@ -215,7 +377,7 @@ impl<'a> Builder<'a> {
         let mut taken = Taken::default();
         let mut made = vec![0u32; self.parts.len()];
         made[0] = 1;
-        self.place(0, 0.0, at, &made, self.seed ^ 0xA55E, &mut taken, &mut items);
+        self.place(0, 0.0, at, None, &made, self.seed ^ 0xA55E, &mut taken, &mut items);
         items
     }
 
@@ -229,7 +391,7 @@ impl<'a> Builder<'a> {
 
     /// Puts one part down, then all that grows on it.
     #[allow(clippy::too_many_arguments)]
-    fn place(&mut self, part: usize, old: f32, at: Place, made: &[u32], seed: u64, taken: &mut Taken, items: &mut Vec<Item<'a>>) {
+    fn place(&mut self, part: usize, old: f32, at: Place, on: Option<usize>, made: &[u32], seed: u64, taken: &mut Taken, items: &mut Vec<Item<'a>>) {
         if items.len() > 150_000 {
             return;
         }
@@ -252,7 +414,7 @@ impl<'a> Builder<'a> {
         };
         let shared = matches!(what, What::Shared(_));
         let index = items.len();
-        items.push(Item { what, at });
+        items.push(Item { what, at, on });
         let mut any = false;
         for (gi, g) in form.grows.iter().enumerate() {
             if (g.bake && shared) || (g.ends && any) {
@@ -293,7 +455,7 @@ impl<'a> Builder<'a> {
                     any = true;
                     let local = |p: &Vec3| (spot.turn.inverse() * (*p - spot.foot) / spot.scale).truncate();
                     self.beside = spots.iter().map(local).filter(|p| p.length() > 0.2 * kid.width && p.length() < 2.5 * kid.width).collect();
-                    self.place(child, s.old, spot, &now, sylva_core::splitmix64(seed ^ ((gi as u64) << 40) ^ (i as u64 + 1)), taken, items);
+                    self.place(child, s.old, spot, Some(index), &now, sylva_core::splitmix64(seed ^ ((gi as u64) << 40) ^ (i as u64 + 1)), taken, items);
                     break;
                 }
             }
@@ -307,6 +469,8 @@ impl<'a> Builder<'a> {
         let mut mesh = [MeshData::default(), MeshData::default(), MeshData::default()];
         mesh[form.material as usize] = solid.mesh(self);
         let mut any = false;
+        let mut spine = solid.spine();
+        let (end, mut further) = (spine.0[spine.0.len() - 1].0, None::<Spine>);
         let mut now = made.to_vec();
         now[part] += 1;
         for g in form.grows.iter().filter(|g| g.bake) {
@@ -320,12 +484,16 @@ impl<'a> Builder<'a> {
                 any = true;
                 let spot = self.stand(g, s, i, n, None, rng);
                 let inner = self.model(child, s.old, &now, rng, deep + 1);
+                if n == 1 && spot.foot.distance(end) < 0.1 * spine.length() && further.as_ref().is_none_or(|f| f.length() < inner.spine.length() * spot.scale) {
+                    further = Some(Spine(inner.spine.0.iter().map(|(p, r)| (spot.point(*p), r.map(|r| r * spot.scale))).collect()));
+                }
                 for (m, mut add) in mesh.iter_mut().zip(inner.mesh) {
                     carry_over(&mut add, &spot);
                     m.append(&add);
                 }
             }
         }
+        spine.0.extend(further.into_iter().flat_map(|f| f.0));
         let all: Vec<Vec3> = mesh.iter().flat_map(|m| m.positions.iter().copied()).collect();
         let mut hull = Vec::new();
         for i in 0..64 {
@@ -334,7 +502,7 @@ impl<'a> Builder<'a> {
             let d = Vec3::new(c * (1.0 - y * y).sqrt(), y, s * (1.0 - y * y).sqrt());
             hull.extend(all.iter().copied().max_by(|a, b| a.dot(d).total_cmp(&b.dot(d))));
         }
-        Model { solid, mesh, hull }
+        Model { solid, mesh, hull, spine }
     }
 
     /// The places at which `g` grows on `solid`, in its own space.
@@ -848,6 +1016,51 @@ impl<'a> Solid<'a> {
         (self.line[i].lerp(self.line[i + 1], f) + d * past, d, s, d.cross(s))
     }
 
+    /// Radius at `t` of a round rod that bends as easily as this does the easier way, and half its width.
+    fn build(&self, t: f32) -> [f32; 2] {
+        if self.form.shape == PartShape::Paddle {
+            // Its midrib carries it.
+            return [(self.form.thickness[0][1] * self.half).max(0.001) * (1.0 - 0.85 * t), curve(&self.form.outline, t).max(0.0) * self.half];
+        }
+        let [a, b] = [0.0, FRAC_PI_2].map(|a| 0.5 * self.point(t, a).distance(self.point(t, a + PI)));
+        [(a.max(b) * a.min(b).powi(3)).powf(0.25), a.max(b)]
+    }
+
+    fn spine(&self) -> Spine {
+        let n = self.line.len() - 1;
+        let mut out: Vec<_> = (0..=n).map(|i| (self.line[i], self.build(i as f32 / n as f32))).collect();
+        // The skin closes to a point at its ends, but what sits there has more to hold on to.
+        let least = 0.3 * out.iter().map(|p| p.1[0]).fold(0.0, f32::max);
+        // Green parts bend about ten times as easily as the wood that the wind reckons with, which is what half the radius does.
+        let soft = if self.form.material == PartMaterial::Bark { 1.0 } else { 0.55 };
+        out.iter_mut().for_each(|p| p.1[0] = p.1[0].max(least) * soft);
+        Spine(out)
+    }
+
+    /// How far a place is from the part's surface, about.
+    fn off(&self, p: Vec3) -> f32 {
+        match self.form.shape {
+            PartShape::Turned => {
+                let z = (p.z / self.length).clamp(0.0, 1.0);
+                let r = self.wide.iter().map(|w| w[1]).fold(0.0, f32::max) * self.half;
+                Vec2::new((p.truncate().length() - r).max(0.0), p.z - z * self.length).length()
+            }
+            PartShape::Point => p.length(),
+            _ => {
+                let (t, d) = along_line(&self.line, p);
+                (d - self.build(t)[1]).max(0.0)
+            }
+        }
+    }
+
+    /// How often a texture repeats along the part.
+    fn stretched(&self) -> f32 {
+        match self.form.material {
+            PartMaterial::Bark => self.length / self.form.tile,
+            _ => 1.0,
+        }
+    }
+
     /// The surface as drawn at `u` along the outline and `a` round the axis: 0 is to the right, a quarter turn is up.
     fn point(&self, u: f32, a: f32) -> Vec3 {
         self.drawn.as_ref().map_or_else(|| self.round_point(u, a), |s| s.at(u, a))
@@ -1058,7 +1271,7 @@ impl<'a> Solid<'a> {
                     self.paint(t, edge, under, deep, p)
                 };
                 let (cu, cv) = match form.material {
-                    PartMaterial::Bark => ((TAU * self.half / form.tile).round().max(1.0), self.length / form.tile),
+                    PartMaterial::Bark => ((TAU * self.half / form.tile).round().max(1.0), self.stretched()),
                     _ if turned => (if form.notch.is_some() { 2.0 } else { 1.0 }, 1.0),
                     _ => (1.0, 1.0),
                 };
@@ -1323,5 +1536,41 @@ mod tests {
                 assert_eq!(thin.count(), 0);
             }
         });
+    }
+
+    /// Stems of their own colour, leaves on a trunk, small things on long threads.
+    #[test]
+    fn parts_stay_on_their_limbs_in_a_gale() {
+        use sylva_core::wind::{Address, Point, Pose, Wind, move_point};
+        let texts = [
+            include_str!("../../../recipes/banana_plant.toml"),
+            include_str!("../../../recipes/sacred_lotus.toml"),
+            include_str!("../../../recipes/tendril_shrub.toml"),
+        ];
+        for text in texts {
+            let recipe = SpeciesRecipe::from_toml(text).unwrap();
+            let graph = PlantGraph { species_seed: recipe.default_seed, ..Default::default() };
+            let a = crate::mesh_plant(graph, &recipe, Season::Summer, crate::MeshOptions::hero_with_tex(64).without_lods(), 0.0);
+            let block = a.wind.block();
+            let pose = Pose::at_limit(&block, Wind { dir: Vec3::X, speed: 19.0, time: 3.0, delay: 0.0, size: 1.0, gain: 1.0, seed: 2 });
+            let go = |p: Vec3, by: Address| move_point(Point { pos: p, nrm: Vec3::Y, tan: Vec3::X }, by.attributes(), &pose).pos;
+            let limbs = a.graph.limbs.as_ref().unwrap();
+            let (mut worst, mut far) = (0.0f32, 0.0f32);
+            for (k, (limb, t, hold)) in limbs.organs.iter().enumerate() {
+                let (at, p) = (a.graph.organs.matrix(k), &a.prototypes[a.graph.organs.proto_id[k].0 as usize]);
+                let points = || [&p.wood, &p.foliage, &p.accent].into_iter().flat_map(|m| m.positions.iter().copied().zip(m.wind.iter().copied()));
+                let moved = |(v, own): (Vec3, Address)| {
+                    let v = at.transform_point3(v);
+                    go(v, a.wind.organ(k).vertex(own)) - v
+                };
+                far = points().map(|v| moved(v).length()).fold(far, f32::max);
+                if let (Some(limb), true) = (limb, *hold != Hold::Limb) {
+                    let foot = points().min_by(|a, b| a.0.length().total_cmp(&b.0.length())).unwrap();
+                    let v = at.transform_point3(foot.0);
+                    worst = worst.max(moved(foot).distance(go(v, a.wind.wood(*limb, *t)) - v));
+                }
+            }
+            assert!(worst < 0.004 && far > 0.1, "{}: a part comes {:.1} mm off its limb, and the farthest goes {far:.2} m", recipe.id, worst * 1e3);
+        }
     }
 }

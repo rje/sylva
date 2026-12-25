@@ -338,6 +338,29 @@ pub struct SurfaceDetail {
     pub scale: f32,
 }
 
+/// How a placed part of a plant built from parts hangs on its limb.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum Hold {
+    /// As a twig: it turns a little about its foot, or bends along its own line if it has one.
+    #[default]
+    Twig,
+    /// As one piece with the limb, such as a pad that bears others.
+    Firm,
+    /// It is the limb.
+    Limb,
+}
+
+/// The limbs of a plant built from parts, for the wind and for collisions. `PlantGraph::branches` holds only an axis then, because
+/// its bark cannot be drawn again from centre lines.
+#[derive(Clone, Debug, Default)]
+pub struct Limbs {
+    pub branches: BranchTable,
+    /// For each placed part: the limb it sits on, where, and how.
+    pub organs: Vec<(Option<BranchId>, f32, Hold)>,
+    /// The same place for each vertex of the body. Emptied once the wind has it.
+    pub body: Vec<Option<(BranchId, f32)>>,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct PlantGraph {
     pub species_id: String,
@@ -345,6 +368,7 @@ pub struct PlantGraph {
     pub bounds_min: Vec3,
     pub bounds_max: Vec3,
     pub branches: BranchTable,
+    pub limbs: Option<Limbs>,
     pub organs: OrganInstanceTable,
     pub prototypes: Vec<PrototypeSpec>,
     pub skeleton: SkeletonRig,

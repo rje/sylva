@@ -2,7 +2,7 @@
 //!
 //! The motion has a twin in WGSL. [`hash`] to [`move_far`] follow it line for line, so change both or neither.
 
-use crate::{BranchId, BranchRole, BranchTable, PlantGraph, PrototypeMesh, curve_at};
+use crate::{BranchId, BranchRole, BranchTable, Hold, PlantGraph, PrototypeMesh, curve_at};
 use glam::{DMat3, DVec3, Quat, Vec2, Vec3, Vec4};
 use std::f32::consts::{PI, TAU};
 
@@ -59,7 +59,7 @@ pub struct Stem {
     pub radius: Vec<f32>,
     /// How the leaves share out over the points of `line`; empty if evenly.
     pub leaves: Vec<f32>,
-    /// Several blades that fan out from the foot. Bent along one line, those that arch away from it would stretch, so the part
+    /// Several blades that fan out from the foot, or one very wide one. Bent along one line, what is far from it would stretch, so the part
     /// rocks about its foot instead, a little more at the top: see [`Stem::rocks`].
     pub fan: bool,
 }
@@ -466,7 +466,8 @@ fn row(line: &Line, from: f32, loads: &[Load], parent: i32, on_parent: f32) -> O
     }
     let (foot, q, misfit) = fit(line, from);
     let mut row = Row { foot, q, misfit, length, parent, on_parent, ..Default::default() };
-    if row.limit() * (line.at(from).1 + misfit) > STRETCH * length {
+    let thick = line.rad.iter().zip(&line.arc).filter(|(_, s)| **s > from).fold(line.at(from).1, |m, (r, _)| m.max(*r));
+    if row.limit() * (thick + misfit) > STRETCH * length {
         return None;
     }
     let (compliance, frequency) = bend(line, from, loads);
@@ -484,7 +485,9 @@ fn per_metre(reach: f32, stray: f32) -> f32 {
 impl WindTable {
     /// Rows for the plant's trunk, limbs, long side branches and [`Stem`]s. `parts` has one entry per prototype.
     pub fn new(graph: &PlantGraph, parts: &[Part]) -> Self {
-        let (b, o) = (&graph.branches, &graph.organs);
+        // A plant built from parts says itself what its limbs are. Neighbours on such a limb are held at one place each, so none is a twig.
+        let built = graph.limbs.as_ref();
+        let (b, o) = (built.map_or(&graph.branches, |l| &l.branches), &graph.organs);
         let n = b.len();
         let mut out = Self { height: graph.height(), limbs: limbs(b), ..Default::default() };
         let alive = |i: usize| !b.severed[i] && b.role[i] != BranchRole::Root;
@@ -492,16 +495,17 @@ impl WindTable {
         let none = Part::default();
         let part = |k: usize| parts.get(o.proto_id[k].0 as usize).unwrap_or(&none);
         let scale = |k: usize| o.scale[k].max_element();
-        let host = |k: usize| Some(o.host_branch[k].0 as usize).filter(|&h| h < n && alive(h));
+        let on_limb = |k: usize| built.map_or((Some(o.host_branch[k]), o.host_t[k], Hold::Twig), |l| l.organs[k]);
+        let host = |k: usize| on_limb(k).0.map(|h| h.0 as usize).filter(|&h| h < n && alive(h));
         // Where a part sits, and where its load does. Some parts name no place on their host, only one in space.
         let seat = |l: &Limb, k: usize| {
-            let s = l.line.arc_at(o.host_t[k]);
+            let s = l.line.arc_at(on_limb(k).1);
             let s = if l.line.at(s).0.distance(o.position[k]) < 0.01 { s } else { l.line.nearest(o.position[k]) };
             (s, l.line.nearest(o.matrix(k).transform_point3(part(k).middle)))
         };
         let seats: Vec<_> = (0..o.len()).map(|k| host(k).map(|h| (h, seat(&out.limbs[h], k)))).collect();
         let on_ground = |k: usize| {
-            part(k).stem.is_some() && seats[k].is_none_or(|(h, (s, _))| parent(h).is_none() && s < 0.1 * out.limbs[h].line.total())
+            part(k).stem.is_some() && on_limb(k).2 == Hold::Twig && seats[k].is_none_or(|(h, (s, _))| parent(h).is_none() && s < 0.1 * out.limbs[h].line.total())
         };
         let ground: Vec<bool> = (0..o.len()).map(on_ground).collect();
 
@@ -527,7 +531,7 @@ impl WindTable {
         }
 
         // The axis of a fern or a tussock is not wood; its fronds and blades stand in the ground themselves.
-        let axis_only = !ground.is_empty() && ground.iter().all(|g| *g) && (0..n).filter(|&i| alive(i)).count() == 1;
+        let axis_only = built.is_none() && !ground.is_empty() && ground.iter().all(|g| *g) && (0..n).filter(|&i| alive(i)).count() == 1;
         let mut reach = vec![0.0f32; n];
         for i in (0..n).filter(|&i| alive(i) && !axis_only) {
             let l = &out.limbs[i];
@@ -536,7 +540,9 @@ impl WindTable {
             let (on, g, way) = base.map_or((0, 0.0, 0.0), |p| p.hold(out.limbs[i].beside));
             let (depth, twig, tune) = base.map_or((0, None, None), |p| (p.depth, p.twig, p.tune));
             let long = len >= LONG;
+            // A part that bends is a row of its own on top of these, and a shader follows four.
             let wanted = match depth {
+                _ if built.is_some() => depth < 3,
                 0 => true,
                 1 => long || (b.order[i] <= 1 && !b.dead[i]),
                 2 => long,
@@ -553,7 +559,7 @@ impl WindTable {
                 on as i32
             };
             let made = if wanted && twig.is_none() && out.rows.len() < 65535 { row(&l.line, l.from, &loads[i], under, g) } else { None };
-            let thick = b.dead[i] || l.line.at(l.from).1 * 10.0 > len;
+            let thick = built.is_some() || b.dead[i] || l.line.at(l.from).1 * 10.0 > len;
             let l = &mut out.limbs[i];
             (l.on, l.way, l.twig, l.depth, l.tune) = ((on, g), way, twig, depth, tune);
             if let Some(mut r) = made {
@@ -583,6 +589,12 @@ impl WindTable {
             out.stroke = out.stroke.max(LEAF_STROKE * part(k).leaf * scale.max(1.0));
             let still = Placed { scale, turn: o.orientation[k], ..Default::default() };
             let l = seats[k].filter(|_| !axis_only).map(|(h, (s, _))| (&out.limbs[h], out.limbs[h].hold(s)));
+            if on_limb(k).2 != Hold::Twig {
+                let own = seats[k].filter(|_| on_limb(k).2 == Hold::Limb).and_then(|(h, _)| out.limbs[h].row);
+                let (row, g) = own.map_or_else(|| l.filter(|(l, _)| l.depth > 0).map_or((0, 0.0), |(_, h)| (h.0, h.1)), |row| (row, 0.0));
+                out.placed.push(Placed { row, g: snap(g), ..still });
+                continue;
+            }
             if let Some(stem) = &part(k).stem {
                 let m = o.matrix(k);
                 let pts: Vec<Vec3> = stem.line.iter().map(|p| m.transform_point3(*p)).collect();
@@ -650,13 +662,19 @@ impl WindTable {
             (l.way, l.slope) = (l.way * k, l.slope * k);
         }
         for k in 0..o.len() {
-            if let Some(t) = seats[k].and_then(|(h, _)| out.limbs[h].twig).filter(|_| part(k).stem.is_none()) {
+            if let Some(t) = seats[k].and_then(|(h, _)| out.limbs[h].twig).filter(|_| part(k).stem.is_none() && on_limb(k).2 == Hold::Twig) {
                 out.placed[k].foot *= share[t];
                 out.placed[k].gain *= share[t];
             }
         }
-        // A plant that would not move by a pixel at full size stands still, so nobody pays for it.
-        if out.rows.iter().all(|r| r.shift(FRESH) * 1080.0 < out.height) {
+        // A plant that would not move by a pixel at full size stands still, so nobody pays for it. The long leaves of a stout one
+        // built from parts flutter all the same.
+        let seen = |metres: f32| metres * 1080.0 >= out.height;
+        let flutters = built.is_some() && seen(out.stroke);
+        if flutters && out.rows.is_empty() {
+            out.rows.push(Row { parent: STEM, frequency: 1.0, ..Default::default() });
+        }
+        if !flutters && !out.rows.iter().any(|r| seen(r.shift(FRESH))) {
             return Self {
                 height: out.height,
                 placed: out.placed.iter().map(|p| Placed { scale: p.scale, turn: p.turn, ..Default::default() }).collect(),
@@ -690,6 +708,13 @@ impl WindTable {
         let Some(l) = self.limbs.get(branch.0 as usize) else { return Address::STILL };
         let (row, g, twig) = l.hold(l.line.arc_at(t));
         Address::new(row, g, twig)
+    }
+
+    /// The centre line of a limb from where it leaves what bears it, evenly spaced, if it has a row of its own.
+    pub fn line(&self, branch: BranchId) -> Option<Vec<Vec3>> {
+        const POINTS: usize = 33;
+        let l = self.limbs.get(branch.0 as usize).filter(|l| l.row.is_some())?;
+        Some((0..POINTS).map(|i| l.line.at(l.from + l.length() * i as f32 / (POINTS - 1) as f32).0).collect())
     }
 
     /// A body that is not swept along its branch, such as a cactus: held where the branch comes nearest.

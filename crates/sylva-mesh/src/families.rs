@@ -180,7 +180,7 @@ pub fn build_specialized_asset(
         graph.skeleton = rig;
     }
     let wind = crate::carry::table(&graph, &mut prototypes);
-    crate::carry::body(&mut skeleton_mesh, &wind);
+    crate::carry::body(&mut skeleton_mesh, &wind, &mut graph);
     let build_ms = t0.elapsed().as_secs_f32() * 1000.0;
 
     let t_tex = std::time::Instant::now();
