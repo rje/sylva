@@ -1,0 +1,130 @@
+species = "Abies balsamea"
+genus = "Abies"
+name = "Balsam fir"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Cool damp woods from Alberta to Newfoundland and the mountains of New England."
+spacing_m = [3.0, 5.0]
+
+[look]
+habit = "A slim, dense, very regular cone that ends in a sharp spire; in the open it is green to the ground."
+branching = "One straight trunk; level limbs in even whorls, shorter towards the top, with flat side sprays."
+bark = "Grey and thin, smooth with raised blisters full of clear resin; old trunks have small brown scales."
+leaves = "Flat blunt needles 12 to 25 mm long and up to 2 mm wide, in two flat rows on lower shoots and turned upward on top ones; dark glossy green above, two pale bands below; round scars where they fall."
+flowers_fruit = "Upright, blue-grey to purple cones 4 to 10 cm long near the top, with drops of white resin; they fall apart on the tree."
+seasons = "Evergreen; purple cones stand up in summer."
+recognise = ["narrow regular spire", "smooth grey bark with resin blisters", "flat blunt needles with two pale bands below", "upright purple-grey cones near the top"]
+confused_with = "White and black spruce have four-sided sharp needles and hanging cones; Fraser fir has longer bracts on the cones."
+
+[build]
+closest = "silver_fir"
+parts = ["trunk", "needle", "cone"]
+hard = "Blisters on smooth bark; needles in two flat rows."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/106418021"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/178761946/large.jpg"
+license = "CC BY 4.0"
+author = "Eric Schmidt (eric-schmitty)"
+sha256 = "ead716e5ea2c330bc2ddc2b698d79b5133aa583438c411df3c528421ed659aa1"
+width = 576
+height = 1024
+note = "Three slim regular spires at a wood edge in winter."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/57824273"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92268704/large.jpeg"
+license = "CC BY 4.0"
+author = "Doug Macaulay (mothmaniac)"
+sha256 = "21b7b032b3eb5e08defd813ea8d8f5c7413ea45280b9cb3218788dd861287744"
+width = 768
+height = 1024
+note = "Younger tree with level limbs and an open top."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/57824273"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92268751/large.jpeg"
+license = "CC BY 4.0"
+author = "Doug Macaulay (mothmaniac)"
+sha256 = "f8c8f4c078416c5c19eaa784258275d74974d64b9d38e4e53915ebbae3d454af"
+width = 768
+height = 1024
+note = "Smooth grey bark with lines of resin blisters and lichen."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/154020059"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/266077154/large.jpeg"
+license = "CC0 1.0"
+author = "Lynn Harper (lynnharper)"
+sha256 = "779d8899201763b778edd55df5359243df98080adb752ceda7a20f78aea0ce38"
+width = 1024
+height = 768
+note = "Flat blunt glossy needles on a shoot with resinous buds."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/92699901"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/153526790/large.jpeg"
+license = "CC0 1.0"
+author = "cgmayers (cgmayers)"
+sha256 = "0c123bc6d001ef516e1ddead05440b28f74a832116d27f255c61e42769aec197"
+width = 1024
+height = 1024
+note = "Upright purple-grey cone with drops of resin; needles with white bands below."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/90664824"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/149925528/large.jpg"
+license = "CC BY 4.0"
+author = "Mary E. Macaulay, P.Eng. (marymacaulay)"
+sha256 = "4f0db1d56ae42b80ecc2f4b851f7e93256cdc98cb6d7e63504be93eaaf24ddcb"
+width = 1024
+height = 768
+note = "Level flat sprays in layers."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12
+max = 25
+source = "https://www.conifers.org/pi/Abies_balsamea.php"
+quote = "A narrowly conical tree 12-23 m tall, 10-60 cm dbh, with a spire-like crown [upper end from the 80 ft of landscapeplants.oregonstate.edu]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.1
+max = 0.6
+source = "https://www.conifers.org/pi/Abies_balsamea.php"
+quote = "A narrowly conical tree 12-23 m tall, 10-60 cm dbh"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.012
+max = 0.025
+source = "https://www.conifers.org/pi/Abies_balsamea.php"
+quote = "shiny dark green above, 12-25 mm long by 1.5-2 mm wide"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://www.conifers.org/pi/Abies_balsamea.php"
+quote = "cylindric to broadly ovoid, 4-10 cm long by 1.5-3.75 cm wide"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.015
+max = 0.0375
+source = "https://www.conifers.org/pi/Abies_balsamea.php"
+quote = "cylindric to broadly ovoid, 4-10 cm long by 1.5-3.75 cm wide"

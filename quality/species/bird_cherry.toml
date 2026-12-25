@@ -1,0 +1,138 @@
+species = "Prunus padus"
+genus = "Prunus"
+name = "Bird cherry"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Stream banks, damp woods and hedges from Ireland to Japan; planted in streets in the north."
+spacing_m = [4.0, 6.0]
+
+[look]
+habit = "A small tree or big shrub, often on several trunks, with a round to egg-shaped crown whose outer shoots droop."
+branching = "Slim limbs rise steeply, then arch over; thin twigs carry many short leafy shoots with one flower spike each."
+bark = "Dull dark grey-brown, smooth with small pale rough pores; it smells sharp when scratched."
+leaves = "Singly, oval with the broad part above the middle, 6 to 13 cm long, short point, very fine teeth, dull green above and grey-green below, veins sunk."
+flowers_fruit = "Hanging or spreading spikes 7 to 15 cm long, packed with white five-petalled flowers and yellow stamens, strongly scented; then glossy black pea-sized cherries."
+seasons = "Covered in white spikes in May with the young leaves, black fruit in July and August, yellow to bronze in early autumn."
+recognise = ["white hanging flower spikes all over the crown in May", "small black cherries on a common stalk", "dull oval finely toothed leaves", "dark smooth trunk, often several"]
+confused_with = "Black cherry has glossy leaves and flaking bark; cherry laurel is evergreen."
+
+[build]
+closest = "wild_cherry"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Dense hanging spikes of small flowers on every short shoot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/112404632"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/189862671/large.jpg"
+license = "CC0 1.0"
+author = "Eleanor (loverseed)"
+sha256 = "ee892a2893b03e01daa648f85fe9a0dfb87f36dc50bcd47d1b3c6f689db4abc3"
+width = 768
+height = 1024
+note = "Round dense crown on several trunks from one foot, white with flowers."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/358625379"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/654243549/large.jpg"
+license = "CC BY 4.0"
+author = "Владимир Дворкин (vladimir_dvorkin)"
+sha256 = "50cf901df0457f4cb7a257514c0e5a814b0c7b7fb57a63c502597c11af5df967"
+width = 768
+height = 1024
+note = "Slim trunks that part near the ground under a loose crown in flower."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/74139674"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/121136549/large.jpg"
+license = "CC BY 4.0"
+author = "Ben Costamagna (bencostamagna)"
+sha256 = "ca5dc825d3ca40cce3a048280ee453731bb0d7f3cf050e241d120dece22ec56e"
+width = 1024
+height = 769
+note = "Dark brown smooth stems with pale pores beside a flower spike."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/28988355"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/45218996/large.jpg"
+license = "CC0 1.0"
+author = "Robert H. Wardell (bobwardell)"
+sha256 = "9bab063b0839ab8c47274713ff57592eb0f7db906fb7768582e9c3fe32a8b9dd"
+width = 1024
+height = 768
+note = "Broad oval finely toothed leaves with a few black cherries."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/112404632"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/189862694/large.jpg"
+license = "CC0 1.0"
+author = "Eleanor (loverseed)"
+sha256 = "c1118633a6396401433521b06a217836e8fe6366ef0e19be02932f3e75839e70"
+width = 768
+height = 1024
+note = "White hanging and spreading flower spikes among young leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/144873983"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248748174/large.jpg"
+license = "CC BY 4.0"
+author = "Татьяна Максимова (naturalist25051)"
+sha256 = "c1373180b958133f7156c1ea96bfc6f740efd48e03d90d5b8a60602d3b792e37"
+width = 1024
+height = 768
+note = "Glossy black cherries on a common stalk."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6
+max = 20
+source = "https://en.wikipedia.org/wiki/Prunus_padus"
+quote = "It is a deciduous small tree or large shrub up to 16 metres (52 ft) , rarely to 20 m tall [the lower end is judged from the photos]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.1
+max = 0.8
+source = "https://en.wikipedia.org/wiki/Prunus_padus"
+quote = "with a trunk up to 80 cm diameter [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.13
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-padus"
+quote = "obovate to elliptic, 6-13 cm long, 3.5-6 cm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.035
+max = 0.06
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-padus"
+quote = "obovate to elliptic, 6-13 cm long, 3.5-6 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-padus"
+quote = "petiole 1-1.5 cm long, usually with two glands"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Prunus_padus"
+quote = "spreading or drooping racemes 7–15 cm long"

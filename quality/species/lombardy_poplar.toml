@@ -1,0 +1,130 @@
+species = "Populus nigra"
+genus = "Populus"
+name = "Lombardy poplar"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Planted in rows along roads, canals and fields; the cultivar 'Italica' of black poplar, first grown in Lombardy."
+spacing_m = [2.5, 5.0]
+
+[look]
+habit = "A tall, very narrow column that is widest at a third of its height and ends in a loose point, leafy almost to the ground."
+branching = "The trunk splits into many slim limbs that all rise nearly upright, close beside each other, from low on the trunk."
+bark = "Grey-brown with deep long cracks; the foot is often fluted and has sprouts on it."
+leaves = "Diamond-shaped to triangular with a long point, 5 to 10 cm long and about as wide, finely toothed, on flat stalks; green and glossy above, light green below."
+flowers_fruit = "Only male trees: red hanging catkins before the leaves; no fruit."
+seasons = "Fresh green in April, glittering in the wind in summer, bright yellow in October; the bare column of limbs is unmistakable in winter."
+recognise = ["narrow upright column, many times as tall as wide", "all limbs rise almost parallel to the trunk", "diamond-shaped leaves", "leafy to near the ground"]
+confused_with = "Fastigiate oaks have lobed leaves; Italian cypress is evergreen; common black poplar has a broad crown with arching limbs."
+
+[build]
+closest = "black_poplar"
+parts = ["trunk", "leaf"]
+hard = "Limbs that stay parallel to the trunk without crossing it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/417254823"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/768569518/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "b63cee4d8714271c69e435f690f28f4fa096817e04fe0c1e319bba7ad6fcfa91"
+width = 684
+height = 1024
+note = "Tall narrow column in summer leaf."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/271852928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/489038959/large.jpeg"
+license = "CC BY 4.0"
+author = "Island Spirit (islandspirit)"
+sha256 = "2def6290ca47fea0215aeb17c9f3e01db2fe28eec755dd52fa276ef66f67dda1"
+width = 768
+height = 1024
+note = "Bright yellow column beside a road in autumn."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/373559011"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/682708369/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "e8e883e931f867e302e480e76583559a2ba17d6bbcdf2440b14a8d6b92e0f926"
+width = 576
+height = 1024
+note = "Grey bark with deep long black cracks."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/140763248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/240995591/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "fae7cdf73a42b8e91789a7d2d983afabb80520d0b340c613978a52c033dfaea5"
+width = 683
+height = 1024
+note = "Bare crown: many slim limbs, all nearly upright."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/334887197"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/608248548/large.jpg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "08a7dbfe80836c23818010706f551e14752a5b9104cb94a011f91ae274b616f2"
+width = 1024
+height = 815
+note = "Diamond-shaped leaf, finely toothed, with a point and pale veins."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/373559011"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/682708294/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "f225c1705c38905c285dd3c4f08eee256afac74a8deaf7babe3551f348b990d4"
+width = 576
+height = 1024
+note = "Trunk with upright limbs and leaves almost to the ground."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18
+max = 30
+source = "https://landscapeplants.oregonstate.edu/plants/populus-nigra-italica"
+quote = "Deciduous tree, 70-90 ft (21-27 m) tall but only a 10-15 ft (3-4,5 m) spread [widened by a tenth to a seventh for the trees in the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.0
+max = 5.0
+source = "https://landscapeplants.oregonstate.edu/plants/populus-nigra-italica"
+quote = "Deciduous tree, 70-90 ft (21-27 m) tall but only a 10-15 ft (3-4,5 m) spread [widened for the narrow trees in the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://landscapeplants.oregonstate.edu/plants/populus-nigra-italica"
+quote = "rhombic-ovate, 5-10 cm long, finely crenate-serrate"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Populus_nigra"
+quote = "in) long and 6–8 cm [the lower end is judged from the photos]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 1.3
+source = "https://de.wikipedia.org/wiki/Schwarz-Pappel"
+quote = "In Deutschland sind Exemplare mit Stammdurchmessern von über 2 Metern bekannt [the whole species; narrowed for 'Italica' by the photos]"

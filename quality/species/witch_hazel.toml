@@ -1,0 +1,149 @@
+species = "Hamamelis virginiana"
+genus = "Hamamelis"
+name = "Common witch hazel"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Under open oak woods, on banks and beside streams in eastern North America."
+spacing_m = [3.0, 5.0]
+
+[look]
+habit = "A tall, wide, open shrub on several crooked stems that lean outward to a flat or vase-shaped top, often wider than tall."
+branching = "Stems fork at wide angles; twigs run in zigzags, almost level, in flat layers."
+bark = "Smooth to slightly rough, light brown to grey, with pale pores."
+leaves = "Singly in two rows, broad oval to nearly round, 7 to 15 cm long, lopsided at the foot, with a wavy to bluntly toothed edge and straight side veins that show strongly."
+flowers_fruit = "In October and November threadlike flowers in small bunches right on the twigs, each with four crumpled bright yellow ribbon petals 1 to 2 cm long. Woody tan capsules 10 to 14 mm long that shoot out black seeds."
+seasons = "Green in summer, clear yellow in October, then flowers on the bare twigs."
+recognise = ["yellow ribbon flowers on bare twigs in late autumn", "broad wavy-edged leaves, lopsided at the foot", "open vase of crooked leaning stems"]
+confused_with = "Hazel has doubly toothed hairy leaves and catkins; the Asian witch hazels flower in January and February."
+
+[build]
+closest = "common_hazel"
+parts = ["stem", "leaf", "flower"]
+hard = "Thin crumpled ribbon petals in bunches on bare twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/412180590"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/758384054/large.jpg"
+license = "CC BY 4.0"
+author = "Jessica Utrup (jessbu)"
+sha256 = "5d38feca3ccd9bc2770cd5405dfff0b777e7ecef8aab2ff34814a4532a4892be"
+width = 771
+height = 1024
+note = "Open upright shrub in yellow autumn leaf under a tall tree."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/19160896"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29422173/large.jpg"
+license = "CC BY 4.0"
+author = "Laura J. Costello (quietlymagical)"
+sha256 = "8b12364605331a720b8e092c454f369ebf5c85a9f2cf3d907504f7748b16a098"
+width = 768
+height = 1024
+note = "Yellow ribbon flowers on a bare grey twig in autumn."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/420908720"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/775979848/large.jpg"
+license = "CC BY 4.0"
+author = "Frederick Nunley (woodcut55)"
+sha256 = "3550608edb5c3bb8411a1f3114384fe355632efd656ff8f776c6f8231ab1f262"
+width = 768
+height = 1024
+note = "Crooked grey stems and level zigzag twigs with yellow flowers."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/134475397"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/229218531/large.jpeg"
+license = "CC BY 4.0"
+author = "Corey Farwell (cofa)"
+sha256 = "6451e2df3916312c115e3308b1608049c00b0949646aa741a06262112c6e4786"
+width = 1024
+height = 684
+note = "Broad leaves with a wavy edge and strong straight veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/57681357"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92028963/large.jpg"
+license = "CC BY 4.0"
+author = "Rose Zappa (gonodactylus)"
+sha256 = "f2498390f15647b3e6079c8bd6f32792647d3cb628b3c665b0487bd98fdbf077"
+width = 768
+height = 1024
+note = "One big leaf beside a hand: nearly round and lopsided at the foot."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/318776662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/576166575/large.jpg"
+license = "CC BY 4.0"
+author = "Alex Abair (alex_abair)"
+sha256 = "bf83d26c8924e6b16a1367c09b04a17bab22a514dcfccfaaa202fdd9a30e1382"
+width = 768
+height = 1024
+note = "Flower with four crumpled yellow petals and hairy sepals."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/228898428"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/406249311/large.jpeg"
+license = "CC BY 4.0"
+author = "Loïc Mathieu (frontyardscientist)"
+sha256 = "6a8125fb65190a75074615badbfe195a01b9370f723aaa2a761ff1524078dc7d"
+width = 1024
+height = 1024
+note = "Green velvety capsules in a bunch on the twig."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/hamamelis-virginiana/"
+quote = "Height: 15 ft. 0 in. - 30 ft. 0 in. [lower end from younger shrubs in the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/hamamelis-virginiana/"
+quote = "Width: 15 ft. 0 in. - 20 ft. 0 in. [lower end from younger shrubs in the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://landscapeplants.oregonstate.edu/plants/hamamelis-virginiana"
+quote = "Leaves simple, alternate, 7.5-15 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.006
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Hamamelis_virginiana"
+quote = "short, stout petiole 6–15 mm"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Hamamelis_virginiana"
+quote = "with four ribbon-shaped petals 1–2 cm"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.014
+source = "https://en.wikipedia.org/wiki/Hamamelis_virginiana"
+quote = "The fruit is a hard woody capsule 10–14 mm"

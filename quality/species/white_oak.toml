@@ -1,0 +1,130 @@
+species = "Quercus alba"
+genus = "Quercus"
+name = "White oak"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Dry to moist upland woods, slopes and old pastures of eastern North America."
+spacing_m = [10.0, 16.0]
+
+[look]
+habit = "In the open a huge, broad, rounded tree, wider than tall, on a short thick trunk; in a wood tall and straight with a high crown."
+branching = "A few massive limbs leave low and run out almost level, crooked and wandering, some of them near the ground; the twigs stand in tufts at the ends."
+bark = "Pale ash-grey, in long loose overlapping plates and flat scaly ridges with shallow cracks between them; older trunks have smooth patches."
+leaves = "Oval with the broad part near the tip, 10 to 20 cm long, cut into five to nine even rounded lobes, narrowed to a short stalk. Bright matt green above, pale below."
+flowers_fruit = "Yellow-green catkins with the young pink-grey leaves. Acorns 1.5 to 2.5 cm long, singly or in pairs with hardly any stalk, a quarter covered by a bumpy grey cup."
+seasons = "Silvery-pink young leaves in May, green in summer, deep wine-red to orange-brown in October and November; some dry leaves stay on into winter."
+recognise = ["pale grey bark in loose flat plates", "leaves with rounded lobes and no bristles, cut evenly on both sides", "massive limbs that run out level", "wine-red autumn colour"]
+confused_with = "Red oaks have pointed bristly lobes and dark ridged bark; English oak has smaller leaves with ear-like lobes at the foot and acorns on long stalks."
+
+[build]
+closest = "english_oak"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Loose plates of bark; level wandering limbs on a wide crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/240173173"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/427848104/large.jpeg"
+license = "CC0 1.0"
+author = "Jacob Friend (jacobfriend)"
+sha256 = "d5ecc59ab3d42d095dea89e40a87c4a6c697ba79950ed496aa1f644d2577ac29"
+width = 768
+height = 1024
+note = "Old open-grown tree: short thick trunk and huge limbs that run out almost level."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/140204841"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/239962332/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "f9a68b752743b9cbee452adc61951d215cc16f335115cdc6fdf58bc6bfc3b841"
+width = 768
+height = 1024
+note = "Broad round crown in orange-red autumn colour."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/141659527"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/242737065/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "9ef612cb25f1f5bc3a665c0bbec13651baad19bddbf1cc4d509c47d7d826b9ff"
+width = 768
+height = 1024
+note = "Pale grey loose flat plates with narrow cracks on trunk and limb."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/42761568"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/67908115/large.jpg"
+license = "CC0 1.0"
+author = "Austin Pursley (autrpy)"
+sha256 = "9d2f96f6b1ce6ac0038515ec2726136e4329795fe29e65200f4dc2c174090117"
+width = 1024
+height = 768
+note = "Leaves against the light with even rounded lobes on both sides."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/18733599"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28684670/large.jpg"
+license = "CC BY 4.0"
+author = "Even Dankowicz (edanko)"
+sha256 = "8df84570ac0fc9f5ab8d27235281c519d2da68e00ca569d24980efcca6ee94e0"
+width = 578
+height = 1024
+note = "Two yellow-green acorns with a shallow bumpy cup, hardly any stalk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/191577681"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/336119498/large.jpg"
+license = "CC BY 4.0"
+author = "Alicia Ballard (alicia_ballard)"
+sha256 = "24f1aec43779f51db1f9477c3a291ff307985b922c75b747fe4f474d465c8fa1"
+width = 768
+height = 1024
+note = "Trunk and wandering limbs from below in red leaf."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15
+max = 30
+source = "https://en.wikipedia.org/wiki/Quercus_alba"
+quote = "Quercus alba typically reaches heights of 24 to 30 metres (80–100 feet) at maturity [lower end: open-grown trees in the photos are lower and wider]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 1.83
+source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-alba/"
+quote = "reaching in places 100 to 150 ft, with a trunk 3 to 6 ft in diameter [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://landscapeplants.oregonstate.edu/plants/quercus-alba"
+quote = "Leaves alternate, simple, 10-20 cm long, have 3-4 rounded lobes"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.07
+max = 0.115
+source = "https://en.wikipedia.org/wiki/Quercus_alba"
+quote = "inches) long and 7 to 11.5 centimetres"
+
+[[trait]]
+name = "acorn_length"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Quercus_alba"
+quote = "The acorns are usually sessile, and grow to 15 to 25 mm"

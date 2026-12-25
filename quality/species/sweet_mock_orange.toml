@@ -1,0 +1,130 @@
+species = "Philadelphus coronarius"
+genus = "Philadelphus"
+name = "Sweet mock orange"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Rocky slopes and scrub in southern Europe and the Caucasus; old gardens and hedges."
+spacing_m = [2.0, 3.0]
+
+[look]
+habit = "A dense, upright shrub of many stems from the ground, vase-shaped with arching outer shoots, about as wide as tall."
+branching = "Straight canes rise from the foot; short side shoots stand in opposite pairs along them and arch under the flowers."
+bark = "Red-brown and peeling in thin strips on year-old shoots, grey-brown on old canes."
+leaves = "In opposite pairs, oval with a long point, 4 to 10 cm long, a few small distant teeth, three to five strong veins from the foot; dull green."
+flowers_fruit = "Five to nine creamy white flowers in a loose spike at each shoot end, 2.5 to 4 cm across, four rounded petals and a brush of yellow stamens; very sweet scent."
+seasons = "White with flowers in June, green in summer, a dull yellow in autumn; small brown four-part capsules stay on."
+recognise = ["four-petalled white flowers with a yellow brush of stamens", "opposite oval leaves with a few small teeth and veins from the foot", "many canes in an arching vase"]
+confused_with = "Deutzia has five narrower petals and rough leaves; orange has glossy evergreen leaves and thorns."
+
+[build]
+closest = "common_lilac"
+parts = ["stem", "leaf", "flower"]
+hard = "Loose bunches of open four-petalled flowers along the outer shoots."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/216873798"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/383593710/large.jpeg"
+license = "CC BY 4.0"
+author = "Oliver Power (oliverp_05)"
+sha256 = "6bbcb49e4f83b15593d95a2273e7a0b4de7c0d65da2f56ff523f00e6fb9fc426"
+width = 575
+height = 1024
+note = "Dense shrub covered in white flowers."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/370503027"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/676849862/large.jpg"
+license = "CC BY 4.0"
+author = "Ms. Borrelli and her students (crlsbiology)"
+sha256 = "912d65214f30a4f38b530e074ae17cdc7da442b86164b2baeca41858be582635"
+width = 768
+height = 1024
+note = "Several upright canes from the ground, arching at the top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/34459142"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54236630/large.jpeg"
+license = "CC BY 4.0"
+author = "Alexis Tinker-Tsavalas (alexis_orion)"
+sha256 = "3e7a7d4345f3a8df82303f12d2e45dc32ce1ec9e9a23ddbea09e135fd89c2080"
+width = 1024
+height = 768
+note = "Oval pointed leaf with small distant teeth and veins from the foot."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/26357386"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/40921794/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "6e43121a9936302da912acd8dff406dff67720dc0494eec704c6a7750e360648"
+width = 768
+height = 1024
+note = "Open white four-petalled flowers with yellow stamens."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/284936284"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/512125517/large.jpg"
+license = "CC0 1.0"
+author = "dinomariobob (dinomariobob)"
+sha256 = "345e91abf9c1a9d891d497512b838e92efcff8df8f13ce0cb9913ef316faf990"
+width = 576
+height = 1024
+note = "Red-brown shoots whose bark peels in strips."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/216873798"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/383593652/large.jpeg"
+license = "CC BY 4.0"
+author = "Oliver Power (oliverp_05)"
+sha256 = "0ce83c8db98cf2d48755265d387f8a722ee52fd3bb0fc9de70836cde1d8cb007"
+width = 575
+height = 1024
+note = "Arching shoots with flower bunches in early summer."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 3.7
+source = "https://www.treesandshrubsonline.org/articles/philadelphus/philadelphus-coronarius/"
+quote = "A shrub up to 12 ft high, with erect stems [the lower end is judged from the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.8
+max = 3.7
+source = "https://plants.ces.ncsu.edu/plants/philadelphus-coronarius/"
+quote = "grows 10 to 12 feet tall and equally as wide [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.038
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/philadelphus/philadelphus-coronarius/"
+quote = "to 4 in. long, 5 ⁄ 8 to 2 in. wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.016
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/philadelphus/philadelphus-coronarius/"
+quote = "to 4 in. long, 5 ⁄ 8 to 2 in. wide"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://plants.ces.ncsu.edu/plants/philadelphus-coronarius/"
+quote = "Each bloom measures 1.5 inches wide [lower end from the 1 in. of treesandshrubsonline.org]"
