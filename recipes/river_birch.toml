@@ -12,7 +12,7 @@ season = "summer"
 [growth]
 height = 19.0                     # full height (m)
 crown_radius = 6.4                # horizontal crown radius (m)
-crown_base = 0.1                  # normalized height [0..1] where limbs begin
+crown_base = 0.30                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.33               # base trunk radius (m)
 root_flare = 0.4                  # basal flare strength [0..1.2]
 flare_lobes = 6
@@ -65,11 +65,13 @@ roughness = 0.48
 twig_color = [0.18, 0.1, 0.065]
 
 [broadleaf.crown]
-fork = 0.25                       # lowest limb at this share of crown_base
-limbs = [4, 5]                    # main limbs
+fork = 0.9                       # lowest limb at this share of crown_base
+trunks = [2, 5]                   # rise from one foot
+leader = 0.8                      # each trunk runs on through the crown
+limbs = [9, 13]                   # main limbs
 limb_gap = [0, 0]
 limb_rise = [1.9, 1.4]            # slope of the lowest limb, and how much steeper the topmost is
-limb_reach = [1.1, 1.5]
+limb_reach = [0.55, 0.9]
 limb_taper = 0.1
 limb_lift = 0.05
 limb_hold = 0.4

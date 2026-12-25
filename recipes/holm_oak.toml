@@ -33,7 +33,8 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "furrowed_oak"            # drawn bark
+style = "blocky"            # drawn bark
+blocks = 36                       # side by side across about two metres
 base_color = [0.17, 0.15, 0.125]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.05, 0.042, 0.035] # cracks, linear RGB [0..1]
 upper_color = [0.21, 0.195, 0.17]   # upper trunk and limbs, linear RGB [0..1]

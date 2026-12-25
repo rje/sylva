@@ -33,7 +33,8 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "spruce_scaly"            # drawn bark
+style = "blocky"            # drawn bark
+blocks = 40                       # side by side across about two metres
 base_color = [0.15, 0.13, 0.11]
 crevice_color = [0.045, 0.036, 0.03]
 upper_color = [0.2, 0.175, 0.15]

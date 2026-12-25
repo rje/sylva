@@ -521,20 +521,48 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
     let lean = Vec3::new(g.trunk_lean[0], 0.0, g.trunk_lean[2]);
     let mut dir = Vec3::Y;
     let mut top = 0;
-    while nodes[top].at.y < fork {
+    let trunks = if form.trunks[1] > 1 { rng.range_u32(form.trunks[0].max(1), form.trunks[1]) } else { 1 };
+    let foot = if trunks > 1 { (height * form.part).max(step * 0.5).min(fork) } else { fork };
+    while nodes[top].at.y < foot {
         dir = (dir + lean * 0.12 + rng.unit_vec3() * (0.10 * g.gnarl) + Vec3::Y * 0.1).normalize();
         let at = nodes[top].at + dir * step;
         top = add(&mut nodes, top, at);
     }
     let limbs = form.limbs[0] + rng.range_u32(0, form.limbs[1].saturating_sub(form.limbs[0]));
     let spin = rng.range(0.0, TAU);
-    let mut from = top;
+    // Several trunks lean away from each other and then rise side by side. Each is a node, a heading and the side it is on.
+    let mut stems = vec![(top, dir, 0.0)];
+    let mut bole = top;
+    if trunks > 1 {
+        stems.clear();
+        for j in 0..trunks {
+            let a = spin + j as f32 * TAU / trunks as f32 + rng.range(-0.35, 0.35);
+            let (out, wide) = (Vec3::new(a.cos(), 0.0, a.sin()), rng.range(0.45, 0.85));
+            let (mut at, mut d) = (top, (Vec3::Y + out * wide).normalize());
+            let tall = fork * rng.range(0.8, 1.15);
+            while nodes[at].at.y < tall {
+                let rise = nodes[at].at.y / fork;
+                d = (d * 0.6 + Vec3::Y * 0.4 + out * (0.4 * wide * (1.0 - rise).max(0.15)) + rng.unit_vec3() * (0.16 * g.gnarl)).normalize();
+                let next = nodes[at].at + d * step;
+                at = add(&mut nodes, at, next);
+            }
+            stems.push((at, d, a));
+        }
+        bole = nodes.len();
+    }
+    let limbs = if trunks > 1 { limbs.max(2 * trunks).next_multiple_of(trunks) } else { limbs };
+    let tops: Vec<usize> = stems.iter().map(|s| s.0).collect();
     // Steps of a leading stem from one limb to the next.
-    let climb = ((height * form.leader - fork) / (step * limbs as f32)).max(0.0);
+    let climb = ((height * form.leader - fork) / (step * (limbs / trunks) as f32)).max(0.0);
     for i in 0..limbs {
+        let stem = (i % trunks) as usize;
+        let (mut from, mut dir, side) = stems[stem];
+        let i = i / trunks;
+        let limbs = limbs / trunks;
         // The leader carries on upward; limbs leave it one after another, the lowest ones nearly level.
         let k = i as f32 / limbs as f32;
-        let a = spin + i as f32 * 2.399_963 + rng.range(-0.3, 0.3);
+        // Limbs of one trunk among several keep to its own side.
+        let a = if trunks > 1 { side + (i as f32 * 2.4).sin() * 1.4 + rng.range(-0.3, 0.3) } else { spin + i as f32 * 2.399_963 + rng.range(-0.3, 0.3) };
         let level = Vec3::new(a.cos(), 0.0, a.sin());
         let mut d = (level + Vec3::Y * (form.limb_rise[0] + form.limb_rise[1] * k + rng.range(-0.1, 0.15))).normalize();
         let mut limb = from;
@@ -563,6 +591,7 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
             let at = nodes[from].at + dir * step;
             from = add(&mut nodes, from, at);
         }
+        stems[stem] = (from, dir, side);
     }
 
     // Each point of light remembers the nearest node; only new nodes can change that.
@@ -580,7 +609,7 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
         for &i in &alive {
             let (n, d2) = near[i];
             // The bole stays clean.
-            if n >= top && d2 < reach * reach {
+            if (n >= bole || tops.contains(&n)) && d2 < reach * reach {
                 *pull.entry(n).or_insert_with(|| {
                     order.push(n);
                     Vec3::ZERO

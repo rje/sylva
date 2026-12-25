@@ -2116,6 +2116,8 @@ fn human_bark_style(s: sylva_core::BarkStyle) -> &'static str {
         BS::CypressFibrous => "Cypress Fibrous",
         BS::SucculentSkin => "Succulent Skin",
         BS::Mottled => "Mottled",
+        BS::Ribboned => "Ribboned",
+        BS::Blocky => "Blocky",
     }
 }
 

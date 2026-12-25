@@ -46,7 +46,7 @@ fn leaf_veins(recipe: &SpeciesRecipe) -> [f32; 3] {
 
 fn cache_key(recipe: &SpeciesRecipe, season: Season, seed: u64, res: u32) -> u64 {
     let mut h = std::collections::hash_map::DefaultHasher::new();
-    (recipe.bark.style as u8).hash(&mut h);
+    (recipe.bark.style as u8, recipe.bark.blocks).hash(&mut h);
     (&recipe.bark.scan, &recipe.foliage.scan).hash(&mut h);
     (recipe.foliage.leaf_shape as u8).hash(&mut h);
     (season as u8).hash(&mut h);
@@ -473,6 +473,36 @@ fn bake_bark_set(
                     let h_val = 0.45 + 0.22 * age - 0.10 * rim - 0.05 * pore + (micro - 0.5) * 0.05;
                     (h_val, age, rim * 0.35 + pore * 0.25, grad_fbm2_tile(u, v, 24, 12, 3, seed + 29))
                 }
+                BarkStyle::Ribboned => {
+                    // Strips let go one by one, narrow and very long. Each bares bark of its own age, streaked along the trunk.
+                    let bend = (grad_fbm2_tile(u, v, 5, 2, 2, seed + 11) - 0.5) * 0.10 + (grad_fbm2_tile(u, v, 30, 6, 2, seed + 13) - 0.5) * 0.022;
+                    let (wu, wv) = (u + bend, v + (grad_fbm2_tile(u, v, 12, 3, 2, seed + 15) - 0.5) * 0.30);
+                    let (a1, a2, ida) = worley2_ext_tile(wu, wv, 11, 1, seed + 17);
+                    let (b1, b2, idb) = worley2_ext_tile(wu + 0.31, wv + 0.17, 25, 2, seed + 19);
+                    let fallen = idb > 0.70;
+                    let age = if fallen { (idb - 0.70) / 0.30 } else { ida };
+                    let gap = if fallen { b2 - b1 } else { a2 - a1 };
+                    let rim = 1.0 - smoothstep(0.0, 0.06, gap);
+                    let streak = grad_fbm2_tile(u + bend, v, 46, 3, 3, seed + 21);
+                    let age = (age * 0.80 + (streak - 0.5) * 0.55 + 0.08).clamp(0.0, 1.0);
+                    let h_val = 0.45 + 0.16 * age - 0.08 * rim + (micro - 0.5) * 0.04;
+                    (h_val, age, rim * 0.30, streak * 0.6 + grad_fbm2_tile(u, v, 18, 5, 3, seed + 29) * 0.4)
+                }
+                BarkStyle::Blocky => {
+                    // Blocks about as wide as tall, flat on top, with chipped edges and cracks that go deep.
+                    let fbm = |fx: i32, fy: i32, octaves: u32, k: u32| grad_fbm2_tile(u, v, fx, fy, octaves, seed + k);
+                    let nx = recipe.bark.blocks.clamp(4, 80) as i32;
+                    let (ny, fine) = ((nx * 11 / 13).max(3), 13.0 / nx as f32);
+                    let x = u + (fbm(6, 6, 2, 11) - 0.5) * 0.05 + (fbm(nx * 5 / 2, nx * 9 / 4, 3, 13) - 0.5) * 0.026 * fine;
+                    let y = v + (fbm(6, 6, 2, 17) - 0.5) * 0.05 + (fbm(nx * 9 / 4, nx * 5 / 2, 3, 19) - 0.5) * 0.026 * fine;
+                    let (gap, id) = upright_cells(x * nx as f32, y * ny as f32, nx, ny, 1.25, seed);
+                    let f = flakes(x, y, nx * 5 / 2, nx * 9 / 4, seed + 71);
+                    let open = smoothstep(0.28, 0.66, fbm(9, 9, 3, 107));
+                    let cut = 1.0 - smoothstep(0.03, 0.15 + 0.12 * open, gap);
+                    let grain = fbm(120, 90, 3, 101);
+                    let h_val = (0.52 + 0.22 * smoothstep(0.05, 0.40, gap) + 0.10 * id + 0.18 * f.height) * (1.0 - 0.88 * cut) + (grain - 0.5) * 0.12 + (sand - 0.5) * 0.08;
+                    (h_val, id * 0.6 + f.id * 0.4, cut * 0.9 + f.rim * 0.16 * (1.0 - cut), grain)
+                }
                 BarkStyle::GreenCulm => {
                     let streak = grad_fbm2_tile(u, v, 56, 3, 3, seed + 83);
                     let h_val = 0.60 + streak * 0.26 + micro * 0.10;
@@ -568,7 +598,8 @@ fn bake_bark_set(
         BarkStyle::PalmRinged => 4.4,
         BarkStyle::GreenCulm => 1.5,
         BarkStyle::SmoothGrey => 1.4,
-        BarkStyle::Mottled => 2.6,
+        BarkStyle::Mottled | BarkStyle::Ribboned => 2.6,
+        BarkStyle::Blocky => 8.0,
         BarkStyle::SucculentSkin => 3.2,
     };
 
@@ -758,7 +789,7 @@ fn bake_bark_set(
                     });
                     (c[0], c[1], c[2])
                 }
-                BarkStyle::Mottled => {
+                BarkStyle::Mottled | BarkStyle::Ribboned => {
                     // Fresh bark is palest, the oldest plates are darkest.
                     let pale = bc.map(|c| c * 1.45 + 0.05);
                     let (young, old) = (smoothstep(0.36, 0.40, pid), smoothstep(0.70, 0.74, pid));
@@ -811,7 +842,7 @@ fn bake_bark_set(
             };
 
             // Sun-bleached weathered ash-grey / silver-tan highlights strictly on convex ridge crests!
-            if !matches!(style, BarkStyle::BirchLenticel | BarkStyle::GreenCulm | BarkStyle::SucculentSkin | BarkStyle::Mottled) {
+            if !matches!(style, BarkStyle::BirchLenticel | BarkStyle::GreenCulm | BarkStyle::SucculentSkin | BarkStyle::Mottled | BarkStyle::Ribboned) {
                 let crest = smoothstep(0.03, 0.22, curv) * (1.0 - fis * 0.7);
                 if crest > 0.01 {
                     let luma = r * 0.299 + g * 0.587 + b * 0.114;

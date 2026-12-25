@@ -33,7 +33,7 @@ rate = 0.45
 gust = 0.35
 
 [bark]
-style = "mottled"                 # drawn bark
+style = "ribboned"                 # drawn bark
 base_color = [0.42, 0.4, 0.34]    # lower trunk, linear RGB [0..1]
 crevice_color = [0.23, 0.225, 0.21] # cracks, linear RGB [0..1]
 upper_color = [0.54, 0.52, 0.44]  # upper trunk and limbs, linear RGB [0..1]

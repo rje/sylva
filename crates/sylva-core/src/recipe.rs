@@ -154,6 +154,10 @@ pub enum BarkStyle {
     SucculentSkin,
     /// Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
     Mottled,
+    /// Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).
+    Ribboned,
+    /// Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).
+    Blocky,
 }
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
@@ -714,6 +718,9 @@ pub struct BarkParams {
     /// Circumferential/longitudinal furrow frequency.
     #[serde(default = "default_disp_freq")]
     pub displacement_freq: f32,
+    /// Blocks side by side across about two metres of bark, for the `blocky` style.
+    #[serde(default = "default_blocks", skip_serializing_if = "is_default_blocks")]
+    pub blocks: u32,
     /// Subtle base moss tint strength.
     #[serde(default = "default_moss")]
     pub base_moss: f32,
@@ -730,6 +737,8 @@ fn default_roughness() -> f32 { 0.88 }
 fn default_disp() -> f32 { 0.018 }
 fn default_disp_freq() -> f32 { 10.0 }
 fn default_moss() -> f32 { 0.18 }
+fn default_blocks() -> u32 { 13 }
+fn is_default_blocks(n: &u32) -> bool { *n == default_blocks() }
 fn default_wood() -> [f32; 3] { [0.56, 0.39, 0.22] }
 fn default_heart() -> [f32; 3] { [0.40, 0.235, 0.115] }
 fn is_default_wood(c: &[f32; 3]) -> bool { *c == default_wood() }

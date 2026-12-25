@@ -355,7 +355,7 @@ pub fn bark_cyl_displacement(
             let ridge = (angle * (freq.round().max(8.0)) + warp * 3.0).sin().abs();
             ((ridge * 0.75 + value3(cx * 1.6, y_s * 1.5, cz * 1.6, seed + 29) * 0.25) - 0.45) * 2.0
         }
-        sylva_core::BarkStyle::BirchLenticel | sylva_core::BarkStyle::ScotsPinePlated => {
+        sylva_core::BarkStyle::BirchLenticel | sylva_core::BarkStyle::ScotsPinePlated | sylva_core::BarkStyle::Blocky => {
             // Papery bark is a smooth sheet: only slow swellings. A birch's lines are colour; the rough lower bark
             // of both has its own functions, `corky_base` and `thick_plates`.
             (value3(cx * 0.4, y_s * 0.8, cz * 0.4, seed + 51) - 0.5) * 0.42
@@ -370,7 +370,7 @@ pub fn bark_cyl_displacement(
             let ring = (height_v * 14.0).sin();
             ring * 0.45
         }
-        sylva_core::BarkStyle::SmoothGrey | sylva_core::BarkStyle::Mottled | sylva_core::BarkStyle::GreenCulm | sylva_core::BarkStyle::SucculentSkin => 0.0,
+        sylva_core::BarkStyle::SmoothGrey | sylva_core::BarkStyle::Mottled | sylva_core::BarkStyle::Ribboned | sylva_core::BarkStyle::GreenCulm | sylva_core::BarkStyle::SucculentSkin => 0.0,
         sylva_core::BarkStyle::CypressFibrous => {
             // Strips a few millimetres wide belong to the texture; the stem itself only swells in long, low waves.
             (value3(cx * 0.6, y_s * 0.5, cz * 0.6, seed + 33) - 0.5) * 0.5

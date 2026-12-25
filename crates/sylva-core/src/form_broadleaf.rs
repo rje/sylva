@@ -24,6 +24,10 @@ pub struct BroadleafForm {
 pub struct CrownForm {
     /// Height at which the trunk first forks, as a share of `growth.crown_base`.
     pub fork: f32,
+    /// Fewest and most trunks that rise from one foot, spreading apart; `limbs` counts those of all of them.
+    pub trunks: [u32; 2],
+    /// Height at which they part, as a share of the plant's.
+    pub part: f32,
     /// Share of the height up to which one leading stem runs through the crown; 0 = the trunk dissolves into limbs.
     pub leader: f32,
     /// How much thinner than the area rule the stem gets on its way to the top.
@@ -138,6 +142,8 @@ impl Default for CrownForm {
     fn default() -> Self {
         Self {
             fork: 0.62,
+            trunks: [1, 1],
+            part: 0.02,
             leader: 0.0,
             taper: 0.0,
             limbs: [5, 7],

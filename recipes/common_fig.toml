@@ -66,6 +66,7 @@ twig_color = [0.27, 0.235, 0.175]
 
 [broadleaf.crown]
 fork = 0.9                       # lowest limb at this share of crown_base
+trunks = [1, 4]                   # rise from one foot
 limbs = [5, 7]                    # main limbs
 limb_rise = [0.3, 1.0]            # slope of the lowest limb, and how much steeper the topmost is
 limb_reach = [0.6, 0.85]
