@@ -1,0 +1,187 @@
+species = "Bertholletia excelsa"
+genus = "Bertholletia"
+name = "Brazil nut tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Forest on dry ground in the Amazon basin and the Guianas, standing singly high above the other trees; often left alone in pastures."
+spacing_m = [15.0, 30.0]
+
+[look]
+habit = "A giant that stands above the rest of the forest: a straight, column-like trunk without branches for well over half its height, and on top a broad, rounded, dark crown of long limbs with foliage in separate heaps. No buttresses."
+branching = "A few massive limbs leave the trunk close together near the top, rise steeply and spread wide, then fork into upturned ends with cauliflower-like heaps of leaves and sky between them."
+bark = "Dark grey-brown, thick, deeply cracked lengthwise into long, flat, rough ridges."
+leaves = "Alternate, undivided, oblong, 17 to 36 cm long and 6.5 to 15.5 cm wide, with 29 to 45 pairs of straight side veins, wavy edges, a rounded foot and a short point, on a stalk of 2 to 3.5 cm. Leathery, dark glossy green above, paler below."
+flowers_fruit = "Upright spikes and panicles above the leaves with creamy to pale yellow flowers of about 3 cm: six petals round a fleshy, coiled hood. Fruit a heavy, round, brown, woody ball of 10 to 12.5 cm with 10 to 25 nuts packed inside, sitting at the ends of thick twigs high in the crown."
+seasons = "Mostly evergreen, thin for a while in the dry season. Flowers October to December just after the new leaves; fruit takes more than a year and falls in January and February."
+recognise = ["tall straight trunk, bare for more than half its height, without buttresses", "broad crown in separate heaps, above all other trees", "dark bark with long deep cracks", "big round woody fruit at the ends of branches"]
+confused_with = "Kapok has plank buttresses, smooth pale bark and hand-shaped leaves. Rubber tree is smaller with leaves of three leaflets."
+
+[build]
+closest = "kapok_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The bare length of trunk with all limbs in the top third, and the flowers with their coiled hood, which can only be drawn as simple blossoms."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/106003501"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/177983842/large.jpeg"
+license = "CC BY 4.0"
+author = "Vincent A. Vos (vincentvosriberalta)"
+sha256 = "8ea2721e1bd491445d326af683f81c60ec16ae4ce15f97d6c42c1628628f807f"
+width = 768
+height = 1024
+note = "Column-like trunk from below with the broad crown on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/40392553"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/64136843/large.jpeg"
+license = "CC BY 4.0"
+author = "Leonardo Bergamini (leonardobergamini)"
+sha256 = "6a6398aaeaa2b298164d85d8bbf93b7b79bf7412bc08a1dbe40e80ea366a36bd"
+width = 768
+height = 1024
+note = "Tall tree with a rounded crown beside cut forest."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/106003501"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/177983839/large.jpeg"
+license = "CC BY 4.0"
+author = "Vincent A. Vos (vincentvosriberalta)"
+sha256 = "b60383a96e1be59308082e9a46c2755e24aff9c714e90f481d915bb31ddbe2c2"
+width = 768
+height = 1024
+note = "Massive limbs leaving the top of the trunk close together, foliage in heaps."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/375120043"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/685720179/large.jpg"
+license = "CC BY 4.0"
+author = "Evandro Maia Neves (evandromaianeves)"
+sha256 = "a110f5945c12cea698ab3094cce405e25810224dd74f6e0eadb20bbea46b62b2"
+width = 768
+height = 1024
+note = "Thin crown with its upturned forks against the sky."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/375120043"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/685720129/large.jpg"
+license = "CC BY 4.0"
+author = "Evandro Maia Neves (evandromaianeves)"
+sha256 = "991ea491adf7d280c76acad378d3f1f882b9be42b0152fcb34978263d628c95e"
+width = 768
+height = 1024
+note = "Lower trunk without buttresses, thick bark cracked lengthwise."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/248153361"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/443336691/large.jpeg"
+license = "CC BY 4.0"
+author = "Filipi Miranda Soares (filipi_soares)"
+sha256 = "4eea603f61dbc7856644403f82439e3263cfe5a95853d94f7a5890a4aed4db24"
+width = 768
+height = 1024
+note = "Large oblong leaves with wavy edges."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/101294289"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/169148358/large.jpeg"
+license = "CC BY 4.0"
+author = "Vincent A. Vos (vincentvosriberalta)"
+sha256 = "65590269f850605f70af33d0caa9df7b8f3096e187604749382a2e594c631ea2"
+width = 1024
+height = 768
+note = "Upright spikes of cream-yellow flowers above the leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/111007771"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/187324150/large.jpeg"
+license = "CC BY 4.0"
+author = "Vincent A. Vos (vincentvosriberalta)"
+sha256 = "98a8655d6c423cf00e339ca060cc62f4bfca6e297967eedef474909b44de8f9e"
+width = 1024
+height = 768
+note = "Round woody fruits at the ends of twigs, with old flower spikes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/288580439"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/518982070/large.jpg"
+license = "CC BY 4.0"
+author = "Raquel Mondino (raquel_mondino)"
+sha256 = "3e8acddd62c8c3077d26541d905a4aa13a5388590c0f863392a1be80a05880c5"
+width = 768
+height = 1024
+note = "One woody fruit in a hand."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 30.0
+max = 50.0
+source = "https://sweetgum.nybg.org/science/projects/lp/monograph-details/?irn=28468"
+quote = "Emergent trees, to 50 m tall, unbuttressed [lower end: \"can grow 25 - 56 metres tall\", tropical.theferns.info; 30 m is a judgement for a grown tree]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Brazil_nut"
+quote = "with a trunk 1 to 2 m (3 to 7 ft) in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.17
+max = 0.36
+source = "https://sweetgum.nybg.org/science/projects/lp/monograph-details/?irn=28468"
+quote = "blades oblong, 17-36 x 6.5-15.5 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.065
+max = 0.155
+source = "https://sweetgum.nybg.org/science/projects/lp/monograph-details/?irn=28468"
+quote = "blades oblong, 17-36 x 6.5-15.5 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "https://sweetgum.nybg.org/science/projects/lp/monograph-details/?irn=28468"
+quote = "petioles 20-35 mm long"
+
+[[trait]]
+name = "side_vein_pairs"
+unit = "count"
+min = 29
+max = 45
+source = "https://sweetgum.nybg.org/science/projects/lp/monograph-details/?irn=28468"
+quote = "with 29-45 pairs of lateral veins"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.027
+max = 0.033
+source = "https://sweetgum.nybg.org/science/projects/lp/monograph-details/?irn=28468"
+quote = "Flowers ca. 3 cm diam. [one number on the page; the range round it is a judgement]"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.1
+max = 0.125
+source = "https://sweetgum.nybg.org/science/projects/lp/monograph-details/?irn=28468"
+quote = "Fruits globose, usually 10-12.5 cm diam."

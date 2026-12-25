@@ -1,0 +1,165 @@
+species = "Puya raimondii"
+genus = "Puya"
+name = "Queen of the Andes"
+biome = "boreal"
+layer = "shrub"
+tree = false
+habitat = "Stony grassy slopes of the high Andes of Peru and Bolivia mostly between 2400 and 4200 m, in scattered groups."
+spacing_m = [4.0, 10.0]
+
+[look]
+habit = "A giant ball of stiff, narrow, spiny leaves on a short, thick stem; after many decades one huge, candle-shaped flower spike rises from it to 5 m and more above the leaves, and then the whole plant dies. It is the tallest flower spike of any plant and visible over kilometres in the treeless land."
+branching = "One rosette, never branched. The spike is a thick column closely set all round with short, stubby side branches."
+bark = "Hidden: the short trunk is wrapped in old, dry, grey-brown leaves that hang or stick out below the ball."
+leaves = "Hundreds in a dense ball, stiff, sword-shaped, 1 to 1.25 m long and about 9 cm wide at the foot, tapering to a sharp point, grey-green above, white and scaly below, the edges armed with dark brown hooked spines of 1 cm. The middle ones stand up, the lower ones spread and point down."
+flowers_fruit = "Spike 4 to 5 m tall (up to 8 m), like a club: thick, woolly, grey-green to rusty, with thousands of greenish-white flowers of 6 to 8 cm between the stubby side branches, orange anthers, and shaggy bracts. After flowering it dries to a grey-black column with capsules."
+seasons = "Evergreen. Flowers May to December, spike at full height by October; a plant flowers once, after several decades (28 years for one in a garden at sea level), and then dies."
+recognise = ["one gigantic club-shaped flower spike above a ball of leaves", "ball of hundreds of stiff, spiny, grey-green sword leaves", "coat of dead leaves on a short thick trunk", "stands alone in high open grassland"]
+confused_with = "Agaves have few broad, fleshy leaves and a thin, branched, candelabra-like flower stalk. The grass tree has thin, wiry leaves and a much smaller spike. Frailejones have soft, woolly leaves and daisy flowers."
+
+[build]
+closest = "grass_tree"
+parts = ["stem", "leaf", "flower", "spine"]
+hard = "Spines along hundreds of leaf edges and thousands of flowers on the spike without becoming too heavy."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/109929579"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/185366883/large.jpg"
+license = "CC BY 4.0"
+author = "Humber Alberto (humber4)"
+sha256 = "af9e8ecf66a47c6cbd0cea80507039be9a6f56d72fbccf1797b2b83c9bdab05d"
+width = 768
+height = 1024
+note = "Rosette with its giant green flower spike."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/265109961"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/476136626/large.jpeg"
+license = "CC0 1.0"
+author = "Brian Cespedes (brian_cesp)"
+sha256 = "e4b485d8d1ff34a2b2e225614d719b0f9552872e371af08e153ba6908802a2c3"
+width = 768
+height = 1024
+note = "Plant in flower on a dry slope."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/77083101"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/126056052/large.jpeg"
+license = "CC BY 4.0"
+author = "Cristhian Apaza Mamani (cristhian_wild)"
+sha256 = "c3cac02debfd988192f14c644a2f2fa3b763a4e17992adaca31654ffcca7a4f3"
+width = 768
+height = 1024
+note = "Ball of leaves on a trunk with a skirt of dead leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/403671598"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/741198769/large.jpg"
+license = "CC BY 4.0"
+author = "Joey Santore (joeysantore)"
+sha256 = "93616d182b2d3051cb21dc73fc26ef67ab11e7b6e843d645c0005e6769e092e5"
+width = 1024
+height = 768
+note = "Leaves from above with red hooked spines along the edges."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/148651395"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/256027856/large.jpeg"
+license = "CC0 1.0"
+author = "Naturalist Tours (eldirko)"
+sha256 = "27d377a961371aa3503fab0bb57302ddb2b92bdc2b7a5dc1c41bad7e34dbdc62"
+width = 1024
+height = 576
+note = "Heart of the rosette with spiny leaf edges."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/185066156"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/323145881/large.jpeg"
+license = "CC BY 4.0"
+author = "Frank Dietze (frankdietze)"
+sha256 = "3be76a0ab60ef38588758699711ff2219561349535da5a08cb483d4c12ee73a6"
+width = 576
+height = 1024
+note = "Side branches of the spike with whitish flowers."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/351948372"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/642330095/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Noemi Guerrero (noeguerrero)"
+sha256 = "60b261cc9d6b900818e52775a6701cdb6ec1a7c9ef42f505a91a8f0912625d49"
+width = 768
+height = 1024
+note = "Dead plant with its dark dry spike."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7.0
+max = 10.0
+source = "https://en.wikipedia.org/wiki/Puya_raimondii"
+quote = "more typically they are between 8.3 m (27 ft) and 9.5 m (31 ft) in height [in flower; the page's largest is 15 m, the ends round the typical range are a judgement]"
+
+[[trait]]
+name = "trunk_height"
+unit = "m"
+min = 1.0
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Puya_raimondii"
+quote = "Its trunk can be 4 meters (13 ft) tall and 60 centimeters (2 ft) in diameter, [ 10 ] though more often they are 1 to 2 m (3.3 to 6.6 ft)"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.4
+max = 0.6
+source = "https://en.wikipedia.org/wiki/Puya_raimondii"
+quote = "60 centimeters (2 ft) in diameter [lower end is a judgement]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 1.0
+max = 1.25
+source = "https://en.wikipedia.org/wiki/Puya_raimondii"
+quote = "each between 1–1.25 m (3–4 ft) long and about 9 cm (4 in) in width"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.06
+max = 0.095
+source = "https://en.wikipedia.org/wiki/Puya_raimondii"
+quote = "about 9 cm (4 in) in width [one number on the page, at the foot; the lower end is a judgement]"
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.008
+max = 0.012
+source = "https://en.wikipedia.org/wiki/Puya_raimondii"
+quote = "stiff, dark brown spines, each about 1 cm long [one number on the page; the range round it is a judgement]"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 4.0
+max = 8.0
+source = "https://en.wikipedia.org/wiki/Puya_raimondii"
+quote = "The inflorescence is typically 4 to 5 meters (13 to 16 ft) tall, [ 11 ] but can measure as much as 8 m (26 ft) tall."
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.06
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Puya_raimondii"
+quote = "The petals are 6–8 cm long and curve to a bluntly pointed end."

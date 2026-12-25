@@ -1,0 +1,165 @@
+species = "Espeletia grandiflora"
+genus = "Espeletia"
+name = "Frailejón"
+biome = "boreal"
+layer = "shrub"
+tree = false
+habitat = "Páramo, the wet, cold grassland above the forest in the eastern Andes of Colombia, at about 3000 to 4000 m, often in thousands."
+spacing_m = [1.0, 2.0]
+
+[look]
+habit = "One thick, unbranched column with a dense, round head of silvery, felted leaves on top, like a woolly giant with a mop. Dead leaves stay on and hang down as a thick grey-brown coat, so that the stem looks far thicker than it is. Usually knee-high to 2 m."
+branching = "None: a single stem that ends in one rosette. Flower stalks come out between the leaves and stand above or beside the head."
+bark = "Hidden: the stem is wrapped in the packed, drooping, dry leaves of many years, dark brown to grey."
+leaves = "Lance-shaped, pointed, narrowed to the foot, smooth-edged, 20 to 38 cm long and 2.2 to 10 cm wide, thick, soft and covered on both sides in dense white to yellowish wool, so the head shines silver-green. Young leaves in the middle stand upright in a tight cone, outer ones spread."
+flowers_fruit = "Woolly, yellowish stalks 50 to 90 cm long, longer than the leaves, with 7 to 23 nodding flower heads like small sunflowers, 3 to 4 cm wide in the disc and about 6 to 7 cm across the rays; rays yellow, disc yellow-brown, bracts shaggy."
+seasons = "Evergreen all the year. Flowers mostly September to December."
+recognise = ["silver, woolly rosette on a single thick stem", "coat of dead leaves hanging round the stem", "nodding yellow daisy heads on woolly stalks above the leaves", "lance-shaped leaves soft as felt"]
+confused_with = "Giant groundsels of East Africa are branched and have green, toothed leaves. The queen of the Andes has spiny, narrow, stiff leaves. Mullein has a leafy spike instead of a stem with a coat."
+
+[build]
+closest = "grass_tree"
+parts = ["stem", "leaf", "flower"]
+hard = "The felt: leaves here are smooth, so only colour and roughness can suggest it. Coat of dead leaves without gaps."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/269049126"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/483695759/large.jpg"
+license = "CC BY-SA 4.0"
+author = "julianazuluaga-carrero (julianazuluaga-carrero)"
+sha256 = "fe6d36159e0d71df7303270aba04ce9deaa99600e23f7889a178dd3a0d0f1d2f"
+width = 768
+height = 1024
+note = "Grown plant with its silver rosette above a coat of dead leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/261751838"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/470309920/large.jpeg"
+license = "CC BY 4.0"
+author = "desertnaturalist (desertnaturalist)"
+sha256 = "ba3c972f8f83445eda9b65eccd241d35c0c0137846c8e34a34cef4de583d793a"
+width = 768
+height = 1024
+note = "Tall old plants, the stems wrapped in hanging dead leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/407564751"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/748953779/large.jpg"
+license = "CC BY 4.0"
+author = "Luis G Restrepo (luchogu)"
+sha256 = "4a9012509bbb2ee4ec7888c4959687400d982a7a1573deaa35b204d979b0b4ef"
+width = 1024
+height = 768
+note = "Rosette with three flower stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/102564071"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171475607/large.jpeg"
+license = "CC BY 4.0"
+author = "Andrés Ramírez-Barrera (nicolasr)"
+sha256 = "fe0df088659e8fe73585b9fbcca86e7b045894f91ad7723c2fff01f8673cfc6d"
+width = 1024
+height = 683
+note = "Rosette from above with pale woolly leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/84005636"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/138020730/large.png"
+license = "CC BY 4.0"
+author = "Andrés Ramírez-Barrera (nicolasr)"
+sha256 = "4a8bbb0d5925d4133206576eee02ba17e355450ca6304c01ce51c69b85d1d725"
+width = 1024
+height = 683
+note = "Woolly yellow heads, some open."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/171771839"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/299273770/large.jpg"
+license = "CC0 1.0"
+author = "rebecca bachman (r_a_b)"
+sha256 = "5e7cb546ba34edb636de78e9e5af746652cc418b79bcdf34f3b69de8f7d1f429"
+width = 747
+height = 1024
+note = "Yellow daisy heads on woolly stalks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/198463376"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349808151/large.jpg"
+license = "CC BY 4.0"
+author = "Nicolás Baresch Uribe (nbareschu)"
+sha256 = "90ae549826856fad6bf3bb2732d4bda306098a5a23bd91c6d83b740a5cccc7e4"
+width = 768
+height = 1024
+note = "Dry brown heads above the rosette."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.8
+max = 2.8
+source = "https://archive.org/download/biostor-62202/biostor-62202.pdf"
+quote = "caule usque 2 m alto [stem; with the rosette and flower stalks above it. The lower end is a judgement from the same paper: \"caulirrósula 1 m\" for a grown plant]"
+
+[[trait]]
+name = "trunk_height"
+unit = "m"
+min = 0.5
+max = 2.0
+source = "https://archive.org/download/biostor-62202/biostor-62202.pdf"
+quote = "caule usque 2 m alto [the variety cayetana; \"caule circa 1.5 m alto\" for miradorensis; \"caulirrósula 0.50-1 m\" for small plants]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.21
+max = 0.38
+source = "https://archive.org/download/biostor-62202/biostor-62202.pdf"
+quote = "Lamina 21-38 x 22-4.5 (-4.7) cm [variety attenuata; the page's scan has 22 for 2.2. The other varieties: \"Lamina 30-35 x 9. 5-10. 5 cm\" and \"35-38 x 8 - 8.5 cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.022
+max = 0.105
+source = "https://archive.org/download/biostor-62202/biostor-62202.pdf"
+quote = "Lamina 30-35 x 9. 5-10. 5 cm [variety cayetana; lower end from attenuata, 2.2 cm]"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.5
+max = 0.9
+source = "https://archive.org/download/biostor-62202/biostor-62202.pdf"
+quote = "50-76(-105) cm altae [upper end: \"Inflorescentiae ad circa 90 cm longa\", variety miradorensis]"
+
+[[trait]]
+name = "heads_per_stalk"
+unit = "count"
+min = 7
+max = 23
+source = "https://archive.org/download/biostor-62202/biostor-62202.pdf"
+quote = "7-23 capitiila ferentes"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://archive.org/download/biostor-62202/biostor-62202.pdf"
+quote = "Capitula ligulis amotis in sicco 25-35 mm diam. [dry, without the rays]"
+
+[[trait]]
+name = "ray_length"
+unit = "m"
+min = 0.013
+max = 0.023
+source = "https://archive.org/download/biostor-62202/biostor-62202.pdf"
+quote = "radii 20-23 mm longae [variety cayetana; lower end from attenuata, \"(10-)13-17 mm longae\"]"

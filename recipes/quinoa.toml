@@ -1,0 +1,148 @@
+# Sylva Species Recipe — Quinoa (Chenopodium quinoa) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/quinoa.toml.
+id = "quinoa"
+display_name = "Quinoa (Chenopodium quinoa)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 30011
+season = "autumn"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.55                      # top of the tallest stem (m)
+crown_radius = 0.24
+crown_base = 0.0
+trunk_radius = 0.0083               # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.06
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.24, 0.22, 0.09]
+crevice_color = [0.17, 0.05, 0.06]
+upper_color = [0.26, 0.20, 0.09]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "birch_serrate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.087
+leaf_width = 0.079
+twig_length = 0.2
+summer_color = [0.075, 0.16, 0.05]
+spring_color = [0.09, 0.19, 0.055]
+autumn_color = [0.085, 0.15, 0.045]
+sss_color = [0.36, 0.5, 0.12]
+roughness = 0.6
+
+# One stiff ridged stalk, goosefoot leaves on long stalks, and a dense plume of tiny round grains, crimson to amber.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.36, 0.25, 0.06]
+ripe_dry = 0.10
+foot = 0.02
+
+[forb.leaf.goose]
+outline = [[0.0, 0.0, 0.05], [0.10, 0.12, 0.42], [0.24, 0.27, 0.88], [0.36, 0.38, 1.0], [0.55, 0.56, 0.72], [0.80, 0.80, 0.36], [1.0, 1.0, 0.0]]
+teeth = { count = 4, depth = 0.20, lean = 0.35, double = false }
+stalk = 0.064
+stalk_radius = 0.0009
+stalk_color = [0.24, 0.24, 0.09]
+stalk_bend = 12.0
+hinge = 34.0
+bend = 22.0
+fold = 9.0
+wave = [2.0, 0.08]
+pucker = [4.0, 0.7, 0.05]
+twist = 14.0
+rib = [0.7, 0.3]
+grid = [26, 5]
+
+[forb.leaf.narrow]
+size = [0.72, 0.36]
+outline = [[0.0, 0.0, 0.05], [0.16, 0.16, 0.7], [0.36, 0.36, 1.0], [0.70, 0.70, 0.6], [1.0, 1.0, 0.0]]
+stalk = 0.018
+stalk_radius = 0.0007
+stalk_color = [0.28, 0.2, 0.09]
+bend = 26.0
+fold = 9.0
+twist = 14.0
+rib = [0.6, 0.2]
+grid = [10, 3]
+
+[[forb.stem]]
+count = 1.0
+height = [0.97, 1.0]
+radius = [1.0, 0.45]
+lean = [0.0, 3.0]
+bow = 3.0
+crooked = 0.006
+always = true
+variants = 1
+leaves = [
+  { leaf = "goose", count = 64.0, order = "spiral", span = [0.10, 0.74], rise = [22.0, 50.0], scale = [0.85, 1.0, 0.72], on_branches = 12.0 },
+  { leaf = "narrow", count = 14.0, order = "spiral", span = [0.72, 0.95], rise = [35.0, 58.0], scale = [1.0, 0.8, 0.45] },
+]
+branches = { count = 8.0, span = [0.10, 0.62], angle = 30.0, lift = 24.0, length = [0.34, 0.22] }
+[[forb.stem.head]]
+kind = "panicle"
+count = 135.0
+length = 0.43
+stalk = [0.140, 0.06]
+stalk_radius = 0.0014
+stalk_color = [0.30, 0.05, 0.05]
+angle = [42.0, 24.0]
+droop = -6.0
+grains = 270.0
+open = "young"
+fruit = "ball"
+stray = 26.0
+on_branches = false
+
+[[forb.stem.head]]
+kind = "panicle"
+count = 22.0
+length = 0.11
+stalk = [0.034, 0.012]
+stalk_radius = 0.0010
+stalk_color = [0.30, 0.05, 0.05]
+angle = [48.0, 26.0]
+grains = 270.0
+open = "young"
+fruit = "ball"
+stray = 26.0
+
+# Balls of grain: clusters of rounded fruits, each still in its coloured husk.
+[[forb.bloom.ball.solid]]
+profile = [[0.0004, -0.0022], [0.0031, -0.0006], [0.0040, 0.0019], [0.0028, 0.0045], [0.0002, 0.0056]]
+sides = 6
+rough = 0.3
+color = [0.30, 0.028, 0.05]
+top_color = [0.46, 0.085, 0.075]
+[[forb.bloom.ball.solid]]
+profile = [[0.0002, 0.0004], [0.0013, 0.0013], [0.0013, 0.0026], [0.0002, 0.0034]]
+sides = 4
+ring = [3.0, 0.0034]
+color = [0.42, 0.10, 0.07]
+top_color = [0.55, 0.22, 0.12]
+
+[[forb.bloom.young.solid]]
+profile = [[0.0004, -0.0020], [0.0027, -0.0005], [0.0034, 0.0017], [0.0024, 0.0039], [0.0002, 0.0048]]
+sides = 6
+rough = 0.3
+color = [0.15, 0.20, 0.055]
+top_color = [0.27, 0.30, 0.10]
+
+[individuals]
+height = [1.2, 2.0]
+leaf_length = [0.076, 0.093]
+leaf_width = [0.069, 0.089]

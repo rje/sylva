@@ -1,0 +1,200 @@
+# Giant Rhubarb (Gunnera tinctoria). Thick spiny stalks from the ground, each with a lobed, toothed, puckered leaf as wide as a table, and stout upright cobs of flowers among them.
+# Sizes come from the sources in quality/species/giant_rhubarb.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "giant_rhubarb"
+display_name = "Giant Rhubarb (Gunnera tinctoria)"
+family = "herbaceous"
+solver = "palm"
+default_seed = 29911
+season = "summer"
+accent_roughness = 0.65
+
+[growth]
+height = 1.75
+crown_radius = 1.6
+crown_base = 0.0
+trunk_radius = 0.05
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.45
+gust = 0.3
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.19, 0.09]
+crevice_color = [0.1, 0.08, 0.05]
+upper_color = [0.2, 0.19, 0.09]
+roughness = 0.82
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 1.0
+leaf_width = 1.05
+twig_length = 2.0
+summer_color = [0.065, 0.14, 0.038]
+spring_color = [0.09, 0.19, 0.045]
+autumn_color = [0.17, 0.13, 0.04]
+sss_color = [0.28, 0.42, 0.08]
+roughness = 0.6
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.45, 2.1]
+lobe_length = [0.48, 0.64]
+
+[assembly]
+veins = "net"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "rootstock", arrange = "ground", count = [[1, 1]], raise = [-0.04, -0.04], lean = [0, 6] },
+]
+
+[[assembly.part]]
+name = "rootstock"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.2
+width = 0.3
+outline = [[0.0, 0.9], [0.5, 1.0], [0.85, 0.7], [1.0, 0.25]]
+lumps = [0.12, 7]
+sides = 20
+rings = 14
+color = [0.13, 0.085, 0.05]
+grows = [
+  { part = "scale", arrange = "surface", count = [[26, 34]], from = 0.35, to = 1.0, lean = [30, 60], sink = 0.1, jitter = 0.6 },
+  { part = "stalk", count = [[9, 11]], from = 0.42, to = 0.94, turn = 137.5, lean = [8, 58], size = [1.0, 0.62], sink = 0.35, jitter = 0.35, inherit = false },
+  { part = "cob", count = [[2, 3]], from = 0.55, to = 0.92, turn = 137.5, lean = [5, 26], sink = 0.4, jitter = 0.6, inherit = false, age = 0.6, seasons = ["spring", "summer", "autumn"] },
+]
+
+# Fringed scales round the buds.
+[[assembly.part]]
+name = "scale"
+shape = "blade"
+variants = 4
+length = 0.12
+width = 0.04
+uneven = 0.5
+outline = [[0.0, 1.0], [0.4, 0.7], [1.0, 0.05]]
+thickness = [[0.0, 0.1], [1.0, 0.05]]
+hollow = [50, 40]
+curl = [20, 30]
+sides = 5
+rings = 6
+color = [0.26, 0.11, 0.07]
+
+[[assembly.part]]
+name = "stalk"
+shape = "stem"
+material = "leaf"
+variants = 0
+stretch = true
+length = 1.25
+width = 0.036
+uneven = 0.25
+outline = [[0.0, 1.35], [0.1, 1.05], [0.7, 0.85], [1.0, 0.8]]
+seek = 0.1
+curl = [-52, -30]
+curl_at = [0.86, 1.0]
+sides = 12
+rings = 36
+color = [0.20, 0.22, 0.085]
+foot_color = [0.25, 0.13, 0.08]
+foot_to = 0.35
+mottle = 0.3
+grows = [
+  { part = "hub", arrange = "tip", lean = [0, 4], sink = 0.3, jitter = 0.3 },
+  { part = "spine", arrange = "surface", spacing = 0.0165, from = 0.03, to = 0.97, lean = [0, 25], size = [0.4, 1.0], sink = 0.1, jitter = 0.9, inherit = false },
+]
+
+[[assembly.part]]
+name = "spine"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.0085
+width = 0.0042
+uneven = 0.6
+outline = [[0.0, 1.2], [0.5, 0.5], [1.0, 0.05]]
+sides = 4
+rings = 3
+color = [0.30, 0.16, 0.08]
+
+# The leaf: seven broad lobes, cut and toothed, that overlap round the end of the stalk and leave a slit at the back.
+[[assembly.part]]
+name = "hub"
+shape = "stem"
+material = "leaf"
+variants = 9
+length = 0.03
+width = 0.032
+outline = [[0.0, 1.0], [1.0, 0.7]]
+sides = 10
+rings = 4
+color = [0.20, 0.22, 0.085]
+grows = [
+  { part = "lobe", arrange = "tip", count = [[1, 1]], lean = [0, 3], sink = 0.8, jitter = 0.1, bake = true },
+  { part = "lobe", count = [[2, 2]], turn = 180, flat = true, from = 0.80, to = 0.88, lean = [44, 48], size = [0.98, 0.98], sink = 0.8, jitter = 0.12, bake = true },
+  { part = "lobe", count = [[2, 2]], turn = 180, flat = true, from = 0.62, to = 0.70, lean = [90, 95], size = [0.9, 0.9], sink = 0.8, jitter = 0.12, bake = true },
+  { part = "lobe", count = [[2, 2]], turn = 180, flat = true, from = 0.45, to = 0.52, lean = [136, 142], size = [0.74, 0.74], sink = 0.8, jitter = 0.12, bake = true },
+]
+
+[[assembly.part]]
+name = "lobe"
+shape = "paddle"
+length = 0.58
+width = 0.60
+uneven = 0.15
+outline = [[0.0, 0.10], [0.12, 0.40], [0.3, 0.76], [0.48, 0.97], [0.6, 1.0], [0.78, 0.80], [0.92, 0.42], [1.0, 0.08]]
+thickness = [[0.0, 0.035]]
+hollow = [16, 8]
+curl = [12, -30]
+wave = [3, 0.03]
+cuts = { count = [6, 7], depth = [0.28, 0.34], gap = 0.34, round = 0.1, droop = 4, slant = [58, 34] }
+sides = 6
+rings = 26
+color = [0.065, 0.14, 0.038]
+old_color = [0.085, 0.15, 0.04]
+under_color = [0.13, 0.19, 0.085]
+foot_color = [0.19, 0.22, 0.09]
+foot_to = 0.08
+mottle = 0.2
+
+# A stout cob packed with finger-long side branches.
+[[assembly.part]]
+name = "cob"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.78
+width = 0.06
+uneven = 0.4
+outline = [[0.0, 1.0], [0.3, 0.95], [0.8, 0.7], [1.0, 0.3]]
+curl = [4, 10]
+sides = 14
+rings = 20
+color = [0.15, 0.065, 0.035]
+grows = [{ part = "side", count = [[340, 370]], from = 0.2, to = 0.995, lean = [38, 82], size = [0.55, 1.0], ease = 0.4, sink = 0.2, jitter = 0.35, inherit = false }]
+
+[[assembly.part]]
+name = "side"
+shape = "stem"
+material = "flesh"
+variants = 5
+length = 0.062
+width = 0.0125
+uneven = 0.3
+outline = [[0.0, 0.7], [0.3, 1.0], [0.8, 0.85], [1.0, 0.3]]
+lumps = [0.14, 7]
+curl = [6, 16]
+sides = 9
+rings = 14
+color = [0.25, 0.10, 0.045]
+tip_color = [0.30, 0.24, 0.08]
+tip_from = 0.5
+mottle = 0.4

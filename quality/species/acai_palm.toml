@@ -1,0 +1,173 @@
+species = "Euterpe oleracea"
+genus = "Euterpe"
+name = "Açaí palm"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Tidal swamp forest and wet river banks of the lower Amazon, the Guianas and Trinidad, often in pure stands."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "A clump of several very slender, grey, gently leaning stems of different heights, each with a small open crown of long, arching feathers. It is taller and thinner than nearly any other clumping palm; suckers and young stems with leaves of their own fill the foot."
+branching = "No branches. Up to 25 stems rise from one root, straight or curved outward, and part at the top. Red roots show as a cone at the foot."
+bark = "Smooth, slender, grey, often spotted white with lichen, with faint rings; below the leaves a smooth, swollen-looking green, yellowish or dull purple crownshaft of 0.6 to 1.5 m."
+leaves = "Eight to fourteen in a crown, 2 to 4 m long, arching. 40 to 80 leaflets on each side, set evenly in one plane, narrow, long-pointed, the middle ones 0.6 to 1.1 m long and 2 to 4.5 cm wide, hanging straight down like a curtain from the bowed rib. Dark green above."
+flowers_fruit = "Below the crownshaft a stiff brush of many thin, whitish to purplish, unbranched strings of 20 to 75 cm on a short stout stalk. They turn into hanging bunches of hundreds of round, purple-black fruits of 1 to 2 cm."
+seasons = "Evergreen, with flowers and fruit all the year; most fruit in the dry season, July to December."
+recognise = ["clump of very slender tall grey stems", "leaflets hanging straight down like curtains", "smooth crownshaft under the leaves", "brush-like bunches of small purple-black fruit below the crownshaft"]
+confused_with = "Areca palm has yellow stalks and leaflets that stand up in a V. Coconut palm is a single, thicker stem without a crownshaft. The palmito (Euterpe edulis) looks alike but has one stem."
+
+[build]
+closest = "coconut_palm"
+parts = ["trunk", "frond", "leaflet", "flower", "fruit", "root"]
+hard = "Several stems of different ages in one clump; limp leaflets."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/197694022"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/348257222/large.jpeg"
+license = "CC BY 4.0"
+author = "Cajá-manga (caja-manga)"
+sha256 = "6f91c2bd79749e0b95699f61def7aa6ec740f5f6d5393e3436fcea3e7e915220"
+width = 721
+height = 1024
+note = "Clump of slender grey stems of several heights with small crowns."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/330114066"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/598515144/large.jpg"
+license = "CC BY 4.0"
+author = "fmunoz (fmunoz)"
+sha256 = "8d732b2d3bb7a2f388fa536e902eccf9f7ad4d0e7586c5f5822e1276b0d50435"
+width = 461
+height = 1024
+note = "Clump of very slender stems against the evening sky, with dark fruit clusters below the crowns."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/349784270"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/638122468/large.jpg"
+license = "CC BY 4.0"
+author = "liriodobrejoufscar (liriodobrejoufscar)"
+sha256 = "05b0a37dcdc1de1bfb344100c8c1ebce47501b8fe255c20b43424bbfec7c4335"
+width = 768
+height = 1024
+note = "Several slender stems rising above the undergrowth, leaflets hanging."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/355789997"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/648832114/large.jpg"
+license = "CC BY 4.0"
+author = "Guillaume Delaitre (guillaume_delaitre)"
+sha256 = "74eeeb2f5df524f1da5aa9da4fa0a3bfea8ebdfe58101a19e05194cc8408f462"
+width = 769
+height = 1024
+note = "Crown from below with leaflets in two even rows."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/314254079"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/567589503/large.jpg"
+license = "CC BY 4.0"
+author = "Guillaume Delaitre (guillaume_delaitre)"
+sha256 = "895ab3ef2129568dc7af07f745076dd2628355578258457553de063fc761fc01"
+width = 769
+height = 1024
+note = "Leaves with long narrow drooping leaflets."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/140108519"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/239779436/large.jpg"
+license = "CC BY 4.0"
+author = "Suhei Castro (suheic)"
+sha256 = "cd50e55ff9bad3e07c10a626779eaedc1229b19f6ce71bb1079f094734d853a7"
+width = 768
+height = 1024
+note = "Foot of a stem with its cone of red roots."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/263977897"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/474324823/large.jpeg"
+license = "CC BY 4.0"
+author = "Guillaume Delaitre (guillaume_delaitre)"
+sha256 = "bb61d96f809fcbfc583b459774881e4b397cfab06d86e06f45a6e56f1662619a"
+width = 1024
+height = 1024
+note = "Foot of a mossy stem ringed by bright red young roots."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 8.0
+max = 20.0
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "erect or leaning, 3-20 m tall, 7-18 cm diam. [3 m is a young stem; the lower end of 8 m for a grown clump is a judgement]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.07
+max = 0.18
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "erect or leaning, 3-20 m tall, 7-18 cm diam."
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 1.7
+max = 4.2
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "petiole 17-50 cm long, with few, flattened or raised scales or occasionally whitish, scurfy scales adaxially and on upper part of abaxial surface, mostly glabrous abaxially; rachis 1.5-3.7 m long [sum of stalk and rib]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.17
+max = 0.5
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "petiole 17-50 cm long"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.6
+max = 1.1
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "middle pinnae 0.6-1.1 m x 2-4.5 cm"
+
+[[trait]]
+name = "pinna_width"
+unit = "m"
+min = 0.02
+max = 0.045
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "middle pinnae 0.6-1.1 m x 2-4.5 cm"
+
+[[trait]]
+name = "fronds"
+unit = "count"
+min = 8
+max = 14
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "Leaves 8-14, arching"
+
+[[trait]]
+name = "pinnae_per_side"
+unit = "count"
+min = 40
+max = 80
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "pinnae 40-80 per side"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=14582"
+quote = "fruits globose or depressed globose, 1-2 cm diam."

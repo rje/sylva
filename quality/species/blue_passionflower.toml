@@ -1,0 +1,173 @@
+species = "Passiflora caerulea"
+genus = "Passiflora"
+name = "Blue passionflower"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Thickets, wood edges and fences in southern Brazil, Uruguay, Paraguay and Argentina; the hardiest passionflower and a common wall climber in mild gardens."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "A vigorous climber that covers fences, walls and trellises with a curtain of hand-shaped leaves, 3 to 10 m high, held by coiling tendrils. Its flowers sit singly all over the leafy surface and face outward."
+branching = "Many thin, angular, green stems, woody only near the ground, that run up side by side and branch often. At each leaf there is a long tendril coiled like a spring, two round leafy flaps at the foot of the stalk, and in season one flower or bud."
+bark = "Old stems thin, grey-brown and stringy at the foot."
+leaves = "Hand-shaped, cut nearly to the stalk into five (three to nine) narrow, blunt, smooth-edged fingers, 7 to 15 cm across, thin, dark green, paler and bluish below, on stalks of 1 to 3 cm."
+flowers_fruit = "Flat, round flowers 6 to 10 cm wide: ten blunt white petals and sepals, on them a wheel of fine threads that is blue at the ends, white in the middle and dark purple at the foot, then five greenish stamens with hammer-shaped ends and three purple clubs that stand above them. Fruit egg-shaped, 3 to 6 cm, orange-yellow."
+seasons = "Evergreen in mild places, bare or half bare after hard frost. Flowers June to October in the north, orange fruit from August on."
+recognise = ["wheel of blue, white and purple threads on ten white petals", "leaves of five narrow fingers", "coiled tendrils", "egg-shaped orange fruit"]
+confused_with = "Clematis has leaves of separate leaflets and no wheel of threads. Purple passion fruit (Passiflora edulis) has broad, toothed, three-lobed leaves and white, crinkled threads. Virginia creeper has toothed leaflets and clings with pads."
+
+[build]
+closest = "honeysuckle"
+parts = ["stem", "leaf", "flower", "fruit", "tendril"]
+hard = "The flower: a wheel of dozens of threads in three colours, and the pillar with five stamens and three styles. Tendrils."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/55319327"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/88078875/large.jpg"
+license = "CC BY 4.0"
+author = "Leonel Roget (carancho)"
+sha256 = "f900f2d4dcec8610e8315f8ce27206b0d8848f0b8ba33affdf8addf0d0c138b2"
+width = 768
+height = 1024
+note = "Leafy climber on a trellis."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/119420292"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/201871664/large.jpeg"
+license = "CC BY 4.0"
+author = "Eduardo Luis Beltrocco (elbeltrocco)"
+sha256 = "0556f08f9d408d9b466f6b7b1baf55b70baf1ef9fbcf589d3af01ee5ada9f60f"
+width = 1024
+height = 768
+note = "Dense tangle of shoots with five-fingered leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/247357324"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/441762990/large.jpeg"
+license = "CC BY 4.0"
+author = "Sue Carnahan (suecar)"
+sha256 = "3c47c7600f45a7f228b4ef2178c914aa2cd4a7df34d5a7ddd57c1402e8b451a2"
+width = 1024
+height = 768
+note = "Leaf with five narrow lobes, seen from above."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/190923700"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/334807763/large.jpg"
+license = "CC BY 4.0"
+author = "Laura Nicola (lnicola)"
+sha256 = "35e0b17b7dfddf249095bd2835f79d4f672101e63eff4dc1e53b3fd58e69c77d"
+width = 768
+height = 1024
+note = "Flower with white petals, a wheel of blue, white and purple threads, and purple stigmas."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/21385161"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/33081266/large.jpg"
+license = "CC BY 4.0"
+author = "RAP (r-a-p)"
+sha256 = "0a13ab75f06baf069d9b44dc1fd4d2129858b456a8dd6be6ab6a84cadfa7d8b9"
+width = 740
+height = 555
+note = "Flower from the side with its column, anthers and stigmas."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/111748322"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/188686759/large.jpg"
+license = "CC BY 4.0"
+author = "Bahiano Ayala (bahianoayala)"
+sha256 = "d536809f304deb0a24f38d37aefb82a1b3a2632a260e70372cd46f0e45f5e7db"
+width = 768
+height = 1024
+note = "Old reddish woody stem."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/131882659"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/224502033/large.jpeg"
+license = "CC0 1.0"
+author = "Margherita Ferraiuolo (margherita_bg)"
+sha256 = "65c2306724b321379d69cd1a7140041cee2ef117b64740b922669d676a307839"
+width = 768
+height = 1024
+note = "Ripe orange fruits."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 12.0
+source = "https://plants.ces.ncsu.edu/plants/passiflora-caerulea/"
+quote = "reaches 10 feet to 40 feet tall [converted]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.9
+max = 1.8
+source = "https://plants.ces.ncsu.edu/plants/passiflora-caerulea/"
+quote = "It grows 3 to 6 feet wide [converted; on a wall it spreads farther]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://plants.ces.ncsu.edu/plants/passiflora-caerulea/"
+quote = "They are 4 to 6 inches wide, palmately lobed [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.045
+max = 0.1
+source = "https://www.nzflora.info/factsheet/Taxon/Passiflora-caerulea.html"
+quote = "middle lobe 3.5–6.5–(8.5) × 0.5–3 cm [with the undivided foot of the leaf, about a centimetre; \"up to 10 centimetres (4 in) in length\", Wikipedia]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://www.nzflora.info/factsheet/Taxon/Passiflora-caerulea.html"
+quote = "petioles 1–3 cm long, with 1–3 stalked glands usually near middle of petiole"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.03
+max = 0.045
+source = "https://www.nzflora.info/factsheet/Taxon/Passiflora-caerulea.html"
+quote = "Sepals and petals 3–4.5 cm long, oblong, white inside"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.0635
+max = 0.1
+source = "https://plants.ces.ncsu.edu/plants/passiflora-caerulea/"
+quote = "measure 2.5 to 3 inches wide [converted; upper end: \"about 10 cm (4 in) in diameter\", Wikipedia]"
+
+[[trait]]
+name = "corona_thread_length"
+unit = "m"
+min = 0.017
+max = 0.023
+source = "https://www.nzflora.info/factsheet/Taxon/Passiflora-caerulea.html"
+quote = "corona threads c. 2 cm long, with base purple, middle white, and apex violet [one number on the page; the range round it is a judgement]"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://www.nzflora.info/factsheet/Taxon/Passiflora-caerulea.html"
+quote = "Fr. c. 3–5 cm diam., subglobose, yellow"

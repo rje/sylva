@@ -1,0 +1,157 @@
+species = "Ceiba speciosa"
+genus = "Ceiba"
+name = "Silk floss tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Seasonal forest of southern Brazil, Paraguay, Bolivia and northeastern Argentina; a street and park tree in warm countries everywhere."
+spacing_m = [8.0, 14.0]
+
+[look]
+habit = "A deciduous tree with a stout trunk that swells like a bottle in its lower third, studded with big cone-shaped thorns, under a wide, rounded, open crown. In flower the crown is a pink cloud, often with half its leaves gone. Young trees are a slender green pole with tiers of level branches."
+branching = "Level to rising limbs leave the trunk from about a third of its height, forking again and again into crooked, thick, blunt twigs. Limbs are green-grey and bear small thorns too."
+bark = "Green and smooth with fine pale lengthwise stripes on young trees, grey with green cracks later. Thorns are blunt grey cones of 2 to 5 cm that stand straight off the bark, dense on young trunks; very old trunks lose many of them."
+leaves = "Hand-shaped: five to seven lance-shaped, finely toothed leaflets of about 12 cm that spread from the end of a stalk up to 15 cm long and hang a little. Bright to mid green, paler below. They crowd at the ends of twigs."
+flowers_fruit = "Five strap-shaped, wavy petals open to a star 10 to 15 cm wide, rose to magenta at the ends, creamy white to yellow toward the middle with dark purple streaks; a long pink column with a pale knob stands out of the middle. Fruit a smooth, green, later brown, egg-shaped capsule of 15 to 20 cm, which opens into a ball of white floss."
+seasons = "Flowers in autumn: February to May in South America, September to November in the northern hemisphere, when the leaves are falling. Bare in winter, hung with capsules and white floss. New leaves in spring."
+recognise = ["cone-shaped thorns all over the trunk", "trunk swollen like a bottle", "big pink star flowers with a cream, dark-streaked middle", "hand-shaped leaves with five to seven toothed leaflets"]
+confused_with = "Kapok (Ceiba pentandra) is far taller, with plank buttresses and small whitish flowers. Orchid trees (Bauhinia) have undivided, two-lobed leaves and no thorns. The bottle tree (Ceiba insignis) has white to yellow flowers."
+
+[build]
+closest = "kapok_tree"
+parts = ["trunk", "leaf", "leaflet", "flower", "spine", "fruit"]
+hard = "Thorns on trunk and limbs: the builder for broadleaf trees has none, so the tree must be put together part by part. The bottle shape."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/150881345"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/260247627/large.jpeg"
+license = "CC BY 4.0"
+author = "Romi Galeota Lencina (romigaleota)"
+sha256 = "afe57bae8fb0365a1220a576b7db6a3bf5d6f6368f0a8ee45589bea95aeae6c2"
+width = 1024
+height = 683
+note = "Tree in full pink bloom."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/54059109"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/85998002/large.png"
+license = "CC BY 4.0"
+author = "Bruno Henrique Aranda (aranda87)"
+sha256 = "816b4d1c6e10053b302fc2040a1925d0da7858cb7ebbd310d7ee9697241f7248"
+width = 796
+height = 968
+note = "Bare tree that shows the bottle-shaped trunk and the spreading limbs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/392541054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/719385812/large.jpg"
+license = "CC BY 4.0"
+author = "Juliana Hoppe (julianahoppe_)"
+sha256 = "47c6d2222ded3b6e62cee1b1d0a488c2689820561bc24f43ce39cec01bc6a99e"
+width = 683
+height = 911
+note = "Hand-shaped leaves with toothed leaflets."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/106174135"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/178313928/large.jpeg"
+license = "CC BY 4.0"
+author = "Otto Heringer (otto_heringer)"
+sha256 = "aca6fa84194f9bf2166630aa43ce5711d5a6ce3763744c9809f296c5d90763a7"
+width = 768
+height = 1024
+note = "Trunk set with stout cone-shaped thorns."
+
+[[photo]]
+shows = "bark"
+page = "https://commons.wikimedia.org/wiki/File:Ceiba_speciosa_kz09.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ceiba_speciosa_kz09.jpg/1280px-Ceiba_speciosa_kz09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Krzysztof Ziarnek, Kenraiz"
+sha256 = "4af081ea4fc21b3a1eefc69ec6f3c517deeb3642cf28a8c9b355d2549a118053"
+width = 1280
+height = 960
+note = "Close view of thorns on green-grey bark."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/211761305"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/374309752/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrícia Mees (patricia_mees)"
+sha256 = "53afdc51846dc2ef4726d2205d7a8626a192082909c12bdd49723a937d6ac83e"
+width = 1024
+height = 1024
+note = "Flower with five pink petals, cream with dark streaks toward the middle, and the long column."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/135602211"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/231305297/large.jpeg"
+license = "CC BY 4.0"
+author = "Ben Costamagna (bencostamagna)"
+sha256 = "7ccdfd89f1c7039d9662c5437ed8363fd0113cb1338627160a837b39c226f3f4"
+width = 1024
+height = 576
+note = "Opened capsule with white floss."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 30.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Ceiba+speciosa"
+quote = "growing 15 - 30 metres tall [the lower end is the 9 m of NParks, https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2802: \"able to grow up to about 9 - 18 m tall\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://tropical.theferns.info/viewtropical.php?id=Ceiba+speciosa"
+quote = "It can be 80 - 120cm in diameter [the lower end is that of a trunk 2 m in girth: Wikipedia, Ceiba speciosa, \"measuring up to 2 metres (7 ft) in girth\"]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.08
+max = 0.14
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2802"
+quote = "palmately divided into 5 - 7 lanceolate leaflets measuring 12 cm long [one number on the page; the range round it is a judgement]"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 7
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/8/2802"
+quote = "palmately divided into 5 - 7 lanceolate leaflets"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.08
+max = 0.16
+source = "https://apps.worldagroforestry.org/usefultrees/pdflib/Ceiba_speciosa_KEN.pdf"
+quote = "5-7 leaflets radiating from a I5-cm-Iong stalk [one number on the page; shorter stalks near the ends of twigs are a judgement]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Ceiba_speciosa"
+quote = "They measure 10 to 15 centimetres (4 to 6 in) in diameter"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.15
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Ceiba_speciosa"
+quote = "The fruits are lignous ovoid capsules, 20 centimetres (8 in) long [the lower end is the 15 cm of the World Agroforestry sheet for Kenya]"

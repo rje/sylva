@@ -1,0 +1,238 @@
+# Giant Water Lily (Victoria amazonica). A rosette of great round trays with upturned rims, red and spiny outside, lying on the water, and many-petalled flowers between them.
+# Sizes come from the sources in quality/species/giant_water_lily.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "giant_water_lily"
+display_name = "Giant Water Lily (Victoria amazonica)"
+family = "herbaceous"
+solver = "palm"
+default_seed = 29711
+season = "summer"
+accent_roughness = 0.5
+
+[growth]
+height = 1.2
+crown_radius = 2.55
+crown_base = 0.0
+trunk_radius = 0.05
+exposed_roots = 0
+
+[wind]
+sway = 0.01
+rate = 0.5
+gust = 0.2
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.1, 0.05, 0.04]
+crevice_color = [0.04, 0.02, 0.015]
+upper_color = [0.1, 0.05, 0.04]
+roughness = 0.82
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 1.5
+leaf_width = 1.5
+twig_length = 3.0
+summer_color = [0.07, 0.155, 0.032]
+spring_color = [0.07, 0.155, 0.032]
+autumn_color = [0.13, 0.16, 0.035]
+sss_color = [0.24, 0.4, 0.07]
+roughness = 0.4
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.95, 1.4]
+
+[assembly]
+veins = "net"
+seedling = 0.2
+# growth.height is the depth of the water: leaves lie at that height, without a surface to show it.
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "rootstock", arrange = "ground", count = [[1, 1]], lean = [0, 4] },
+]
+
+[[assembly.part]]
+name = "rootstock"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.18
+width = 0.17
+outline = [[0.0, 0.8], [0.5, 1.0], [0.9, 0.8], [1.0, 0.3]]
+lumps = [0.12, 7]
+sides = 20
+rings = 14
+color = [0.09, 0.06, 0.04]
+# Six leaves share the water round the middle, and the young ones open between them.
+grows = [
+  { part = "leaf_stalk", arrange = "whorl", count = [[6, 6]], from = 0.62, to = 0.62, lean = [60.6, 60.6], sink = 0.5, jitter = 0.12, inherit = false },
+  { part = "young_stalk", arrange = "whorl", count = [[2, 2]], from = 0.82, to = 0.82, lean = [18, 22], sink = 0.5, jitter = 0.3, inherit = false },
+  { part = "flower_stalk", arrange = "whorl", count = [[2, 2]], from = 0.74, to = 0.74, lean = [27, 33], sink = 0.5, jitter = 0.6, inherit = false, seasons = ["summer", "autumn"] },
+]
+
+[[assembly.part]]
+name = "leaf_stalk"
+shape = "stem"
+material = "leaf"
+variants = 0
+level = [0.95, 0.95]
+length = 1.0
+width = 0.026
+seek = 0.05
+wiggle = 3
+sides = 9
+rings = 22
+color = [0.17, 0.13, 0.05]
+foot_color = [0.16, 0.07, 0.05]
+grows = [
+  { part = "tray", arrange = "tip", upright = 1.0, roll = [0, 180], sink = 0.0, jitter = 0.3, size = [0.86, 1.0], inherit = false },
+  { part = "prickle", arrange = "surface", spacing = 0.026, from = 0.03, to = 0.98, lean = [0, 20], size = [0.4, 1.0], sink = 0.05, jitter = 0.8, inherit = false },
+]
+
+[[assembly.part]]
+name = "young_stalk"
+shape = "stem"
+material = "leaf"
+variants = 0
+level = [0.98, 0.98]
+length = 1.0
+width = 0.02
+seek = 0.1
+wiggle = 5
+sides = 9
+rings = 18
+color = [0.17, 0.12, 0.05]
+grows = [
+  { part = "bowl", arrange = "tip", upright = 0.9, sink = 0.0, jitter = 0.5, size = [0.7, 1.0], inherit = false },
+  { part = "prickle", arrange = "surface", spacing = 0.026, from = 0.03, to = 0.98, lean = [0, 20], size = [0.4, 1.0], sink = 0.05, jitter = 0.8, inherit = false },
+]
+
+# The tray: flat floor, rim standing straight up.
+[[assembly.part]]
+name = "tray"
+shape = "turned"
+variants = 6
+length = 0.13
+width = 1.5
+uneven = 0.12
+profile = [[0.0, 0.0], [0.5, 0.0], [0.955, 0.0], [0.985, 0.12], [1.0, 0.6], [1.005, 1.0], [0.997, 1.0], [0.99, 0.6], [0.97, 0.17], [0.94, 0.085], [0.5, 0.085], [0.0, 0.085]]
+notch = [2.2, 0.05]
+wave = [5, 0.006]
+sides = 120
+rings = 44
+color = [0.07, 0.155, 0.032]
+old_color = [0.10, 0.165, 0.034]
+under_color = [0.23, 0.05, 0.055]
+mottle = 0.35
+grows = [
+  { part = "prickle", arrange = "surface", count = [[420, 460]], from = 0.428, to = 0.5, lean = [0, 20], size = [0.5, 1.0], sink = 0.002, jitter = 0.8, inherit = false },
+]
+
+[[assembly.part]]
+name = "bowl"
+shape = "turned"
+variants = 3
+length = 0.17
+width = 0.42
+uneven = 0.4
+profile = [[0.0, 0.0], [0.45, 0.05], [0.85, 0.35], [1.0, 0.75], [0.98, 1.0], [0.95, 1.0], [0.955, 0.76], [0.8, 0.42], [0.42, 0.14], [0.0, 0.1]]
+wave = [4, 0.03]
+sides = 40
+rings = 24
+color = [0.17, 0.16, 0.045]
+under_color = [0.22, 0.075, 0.055]
+edge_color = [0.24, 0.1, 0.06]
+edge = 0.06
+mottle = 0.3
+grows = [{ part = "prickle", arrange = "surface", count = [[170, 190]], from = 0.1, to = 0.5, lean = [0, 20], size = [0.5, 1.0], sink = 0.005, jitter = 0.8, inherit = false }]
+
+[[assembly.part]]
+name = "prickle"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.02
+width = 0.0045
+uneven = 0.6
+outline = [[0.0, 1.2], [0.3, 0.6], [1.0, 0.05]]
+sides = 4
+rings = 3
+color = [0.40, 0.20, 0.12]
+tip_color = [0.2, 0.08, 0.05]
+
+[[assembly.part]]
+name = "flower_stalk"
+shape = "stem"
+material = "leaf"
+variants = 0
+level = [1.05, 1.05]
+length = 1.0
+width = 0.024
+seek = 0.1
+wiggle = 5
+sides = 9
+rings = 20
+color = [0.17, 0.12, 0.05]
+grows = [
+  { part = "flower", arrange = "tip", upright = 0.95, sink = 0.0, inherit = false },
+  { part = "prickle", arrange = "surface", spacing = 0.026, from = 0.03, to = 0.97, lean = [0, 20], size = [0.4, 1.0], sink = 0.05, jitter = 0.8, inherit = false },
+]
+
+# Opening on the second evening: outer petals white, inner ones pink.
+[[assembly.part]]
+name = "flower"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.05
+width = 0.085
+profile = [[0.0, 0.0], [0.5, 0.0], [0.95, 0.35], [1.0, 0.7], [0.7, 0.95], [0.0, 1.0]]
+sides = 22
+rings = 10
+color = [0.30, 0.1, 0.08]
+tip_color = [0.62, 0.2, 0.26]
+tip_from = 0.7
+grows = [
+  { part = "sepal", arrange = "whorl", count = [[4, 4]], from = 0.42, to = 0.42, lean = [48, 48], sink = 0.3, jitter = 0.2, bake = true },
+  { part = "petal", arrange = "whorl", count = [[13, 13]], rows = 5, from = 0.5, to = 0.86, lean = [14, 66], size = [0.62, 1.0], sink = 0.25, jitter = 0.35, bake = true },
+  { part = "prickle", arrange = "surface", count = [[34, 40]], from = 0.05, to = 0.4, lean = [0, 20], size = [0.4, 0.8], sink = 0.1, jitter = 0.7, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "blade"
+material = "flesh"
+length = 0.125
+width = 0.05
+outline = [[0.0, 0.45], [0.3, 0.85], [0.6, 1.0], [0.85, 0.75], [0.96, 0.35], [1.0, 0.1]]
+thickness = [[0.0, 0.08], [0.5, 0.04], [1.0, 0.025]]
+hollow = [80, 50]
+curl = [30, 6]
+sides = 10
+rings = 10
+color = [0.80, 0.42, 0.52]
+old_color = [0.84, 0.76, 0.76]
+foot_color = [0.72, 0.26, 0.38]
+foot_to = 0.4
+mottle = 0.04
+
+[[assembly.part]]
+name = "sepal"
+shape = "blade"
+material = "flesh"
+length = 0.12
+width = 0.075
+outline = [[0.0, 0.6], [0.35, 1.0], [0.75, 0.8], [1.0, 0.12]]
+thickness = [[0.0, 0.08], [1.0, 0.04]]
+hollow = [70, 70]
+curl = [10, 10]
+sides = 12
+rings = 10
+color = [0.70, 0.55, 0.52]
+under_color = [0.22, 0.10, 0.07]

@@ -1,0 +1,325 @@
+# Blue Passionflower (Passiflora caerulea). A climber with thin winding stems, coiled tendrils and five-fingered leaves, set with flat white flowers that carry a wheel of blue, white and purple threads. It winds up a wooden post, the part named post.
+# Sizes come from the sources in quality/species/blue_passionflower.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "blue_passionflower"
+display_name = "Blue Passionflower (Passiflora caerulea)"
+family = "herbaceous"
+solver = "palm"
+default_seed = 29811
+season = "summer"
+accent_roughness = 0.55
+
+[growth]
+height = 3.3
+crown_radius = 0.55
+crown_base = 0.0
+trunk_radius = 0.02
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.7
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.21, 0.16, 0.105]
+crevice_color = [0.1, 0.075, 0.05]
+upper_color = [0.21, 0.16, 0.105]
+roughness = 0.82
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.075
+leaf_width = 0.12
+twig_length = 0.15
+summer_color = [0.05, 0.125, 0.036]
+spring_color = [0.05, 0.125, 0.036]
+autumn_color = [0.05, 0.125, 0.036]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.45
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.05, 3.9]
+
+[assembly]
+veins = "net"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "post", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 0] },
+  { part = "vine", arrange = "ground", count = [[7, 8]], reach = [0.02, 0.05], raise = [-0.02, -0.02], lean = [0, 1], jitter = 0.3 },
+]
+
+# The support: a plain round post, all but hidden by the leaves.
+[[assembly.part]]
+name = "post"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 3.0
+width = 0.07
+outline = [[0.0, 1.0], [0.995, 1.0], [1.0, 0.9]]
+sides = 20
+rings = 12
+color = [0.23, 0.18, 0.12]
+
+[[assembly.part]]
+name = "vine"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 2.95
+width = 0.013
+uneven = 0.3
+outline = [[0.0, 1.5], [0.2, 1.0], [0.7, 0.6], [1.0, 0.3]]
+coil = { turns = [2.2, 4.2], width = [0.092, 0.108], free = 0.03 }
+sides = 7
+rings = 90
+color = [0.20, 0.155, 0.10]
+tip_color = [0.13, 0.20, 0.06]
+tip_from = 0.35
+grows = [
+  { part = "shoot", count = [[23, 26]], from = 0.05, to = 0.985, turn = 137.5, lean = [40, 100], size = [0.6, 1.0], sink = 0.3, jitter = 0.7, inherit = false },
+]
+
+# Leafy shoots that hang outward from the winding stems.
+[[assembly.part]]
+name = "shoot"
+shape = "stem"
+material = "leaf"
+variants = 14
+length = 0.56
+width = 0.0036
+uneven = 0.7
+outline = [[0.0, 1.2], [0.5, 0.9], [1.0, 0.4]]
+curl = [10, -85]
+wiggle = 14
+sides = 5
+rings = 12
+color = [0.12, 0.19, 0.06]
+grows = [
+  { part = "leaf_stalk", count = [[10, 12]], from = 0.06, to = 1.0, turn = 137.5, lean = [35, 78], size = [0.62, 1.0], sink = 0.2, jitter = 0.6 },
+  { part = "tendril", count = [[2, 3]], from = 0.45, to = 1.0, turn = 137.5, lean = [30, 70], sink = 0.2, jitter = 0.7, bake = true },
+  { part = "flower_stalk", count = [[1, 1]], from = 0.35, to = 0.75, turn = 137.5, lean = [40, 75], sink = 0.2, jitter = 0.8, chance = 0.6, inherit = false, age = 0.4, seasons = ["summer"] },
+  { part = "bud_stalk", count = [[1, 1]], from = 0.8, to = 0.95, turn = 137.5, lean = [30, 60], sink = 0.2, jitter = 0.7, chance = 0.55, inherit = false, age = 0.4, seasons = ["summer"] },
+  { part = "fruit_stalk", count = [[1, 1]], from = 0.3, to = 0.7, turn = 137.5, lean = [70, 120], sink = 0.2, jitter = 0.8, chance = 0.45, inherit = false, age = 0.4, seasons = ["autumn"] },
+]
+
+[[assembly.part]]
+name = "leaf_stalk"
+shape = "stem"
+material = "leaf"
+variants = 10
+length = 0.022
+width = 0.0016
+curl = [0, -30]
+sides = 4
+rings = 3
+color = [0.13, 0.19, 0.06]
+grows = [
+  { part = "finger", arrange = "tip", count = [[1, 1]], lean = [0, 4], size = [1.0, 1.0], sink = 0.5, jitter = 0.1, bake = true },
+  { part = "finger", count = [[2, 2]], turn = 180, flat = true, from = 0.96, to = 1.0, lean = [46, 52], size = [0.92, 0.92], sink = 0.5, jitter = 0.12, bake = true },
+  { part = "finger", count = [[2, 2]], turn = 180, flat = true, from = 0.92, to = 0.98, lean = [98, 108], size = [0.7, 0.7], sink = 0.5, jitter = 0.12, bake = true },
+]
+
+[[assembly.part]]
+name = "finger"
+shape = "paddle"
+length = 0.072
+width = 0.021
+uneven = 0.2
+outline = [[0.0, 0.42], [0.12, 0.62], [0.35, 0.92], [0.55, 1.0], [0.78, 0.72], [0.93, 0.3], [1.0, 0.04]]
+thickness = [[0.0, 0.02]]
+hollow = [16, 10]
+curl = [-6, -30]
+sides = 2
+rings = 7
+color = [0.045, 0.12, 0.036]
+under_color = [0.13, 0.20, 0.13]
+mottle = 0.1
+
+# A straight thread that ends in a small spring.
+[[assembly.part]]
+name = "tendril"
+shape = "stem"
+material = "leaf"
+length = 0.085
+width = 0.0011
+outline = [[0.0, 1.2], [1.0, 0.6]]
+coil = { turns = [4.0, 6.0], width = [0.003, 0.011], free = 0.05 }
+sides = 3
+rings = 40
+color = [0.16, 0.24, 0.07]
+
+[[assembly.part]]
+name = "flower_stalk"
+shape = "stem"
+material = "leaf"
+variants = 8
+length = 0.05
+width = 0.0024
+curl = [20, 50]
+sides = 5
+rings = 5
+color = [0.15, 0.22, 0.07]
+grows = [{ part = "flower", arrange = "tip", lean = [0, 14], sink = 0.3 }]
+
+# Flat face: ten white parts, a wheel of threads, and the column with five anthers and three stigmas.
+[[assembly.part]]
+name = "flower"
+shape = "turned"
+material = "flesh"
+variants = 4
+length = 0.009
+width = 0.018
+profile = [[0.0, 0.0], [0.6, 0.05], [1.0, 0.5], [1.0, 0.85], [0.8, 1.0], [0.0, 0.92]]
+sides = 16
+rings = 8
+color = [0.26, 0.34, 0.13]
+tip_color = [0.30, 0.22, 0.2]
+tip_from = 0.86
+grows = [
+  { part = "petal", arrange = "whorl", count = [[5, 5]], rows = 2, from = 0.48, to = 0.56, lean = [88, 95], sink = 0.3, jitter = 0.12, bake = true },
+  { part = "ray", arrange = "whorl", count = [[36, 36]], rows = 2, from = 0.66, to = 0.72, lean = [62, 74], sink = 0.2, jitter = 0.2, bake = true },
+  { part = "short_ray", arrange = "whorl", count = [[30, 30]], from = 0.78, to = 0.78, lean = [16, 34], sink = 0.1, jitter = 0.4, bake = true },
+  { part = "column", arrange = "tip", lean = [0, 2], sink = 0.3, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.038
+width = 0.015
+outline = [[0.0, 0.6], [0.3, 0.9], [0.6, 1.0], [0.85, 0.72], [1.0, 0.18]]
+thickness = [[0.0, 0.0]]
+hollow = [30, 30]
+curl = [4, -8]
+sides = 4
+rings = 7
+color = [0.80, 0.80, 0.80]
+under_color = [0.76, 0.77, 0.74]
+
+[[assembly.part]]
+name = "ray"
+shape = "stem"
+material = "flesh"
+length = 0.023
+width = 0.00145
+uneven = 0.15
+outline = [[0.0, 1.0], [0.7, 0.85], [1.0, 0.45]]
+curl = [2, -6]
+sides = 3
+rings = 11
+color = [0.78, 0.78, 0.80]
+foot_color = [0.12, 0.018, 0.10]
+foot_to = 0.44
+tip_color = [0.075, 0.085, 0.55]
+tip_from = 0.56
+
+[[assembly.part]]
+name = "short_ray"
+shape = "stem"
+material = "flesh"
+length = 0.006
+width = 0.0007
+outline = [[0.0, 1.0], [1.0, 1.3]]
+sides = 3
+rings = 3
+color = [0.14, 0.03, 0.12]
+
+[[assembly.part]]
+name = "column"
+shape = "stem"
+material = "flesh"
+length = 0.013
+width = 0.0045
+outline = [[0.0, 0.9], [0.5, 0.65], [0.74, 0.8], [0.84, 1.3], [0.95, 1.1], [1.0, 0.4]]
+sides = 7
+rings = 10
+color = [0.42, 0.48, 0.24]
+grows = [
+  { part = "anther", arrange = "whorl", count = [[5, 5]], from = 0.72, to = 0.72, lean = [84, 94], sink = 0.3, jitter = 0.1, bake = true },
+  { part = "stigma", arrange = "whorl", count = [[3, 3]], from = 0.95, to = 0.95, lean = [58, 70], sink = 0.3, jitter = 0.1, bake = true },
+]
+
+[[assembly.part]]
+name = "anther"
+shape = "stem"
+material = "flesh"
+length = 0.0125
+width = 0.0052
+flat = 0.4
+outline = [[0.0, 0.3], [0.42, 0.28], [0.5, 1.0], [0.92, 1.0], [1.0, 0.5]]
+curl = [0, -20]
+sides = 6
+rings = 8
+color = [0.62, 0.52, 0.12]
+foot_color = [0.42, 0.5, 0.24]
+foot_to = 0.4
+
+[[assembly.part]]
+name = "stigma"
+shape = "stem"
+material = "flesh"
+length = 0.013
+width = 0.0036
+outline = [[0.0, 0.45], [0.8, 0.45], [0.86, 1.1], [1.0, 0.9]]
+curl = [-20, -40]
+sides = 5
+rings = 7
+color = [0.13, 0.02, 0.09]
+
+[[assembly.part]]
+name = "bud_stalk"
+shape = "stem"
+material = "leaf"
+variants = 4
+length = 0.03
+width = 0.002
+curl = [10, -30]
+sides = 4
+rings = 4
+color = [0.15, 0.22, 0.07]
+grows = [{ part = "bud", arrange = "tip", lean = [0, 10], sink = 0.3, bake = true }]
+
+[[assembly.part]]
+name = "bud"
+shape = "stem"
+material = "flesh"
+length = 0.028
+width = 0.0135
+outline = [[0.0, 0.3], [0.12, 0.85], [0.4, 1.0], [0.75, 0.8], [1.0, 0.15]]
+sides = 9
+rings = 8
+color = [0.24, 0.35, 0.13]
+
+[[assembly.part]]
+name = "fruit_stalk"
+shape = "stem"
+material = "leaf"
+variants = 4
+length = 0.045
+width = 0.0026
+curl = [-30, -70]
+sides = 5
+rings = 5
+color = [0.16, 0.2, 0.07]
+grows = [{ part = "fruit", arrange = "tip", lean = [0, 10], sink = 0.3, bake = true }]
+
+[[assembly.part]]
+name = "fruit"
+shape = "stem"
+material = "flesh"
+length = 0.043
+width = 0.03
+outline = [[0.0, 0.2], [0.08, 0.55], [0.3, 0.95], [0.55, 1.0], [0.85, 0.65], [0.96, 0.3], [1.0, 0.08]]
+sides = 12
+rings = 12
+color = [0.72, 0.26, 0.02]
