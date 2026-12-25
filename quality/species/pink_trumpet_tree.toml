@@ -1,0 +1,176 @@
+species = "Handroanthus impetiginosus"
+genus = "Handroanthus"
+name = "Pink trumpet tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Seasonally dry forest from Mexico to northern Argentina; the best known pink flowering tree of South American streets and squares."
+spacing_m = [7.0, 12.0]
+
+[look]
+habit = "A slender to medium-sized deciduous tree with a straight trunk and a rounded, rather open crown. In open ground 8 to 12 m tall and about as wide as two thirds of its height; in forest up to 30 m with a high crown. For some weeks at the end of the dry season it is leafless and covered with pink balls of flowers."
+branching = "The trunk forks at about a third of the height into several steep limbs that spread outward. Branching is opposite and rather sparse; twigs are stiff, grey and end in the flower heads."
+bark = "Grey to grey-brown, fairly smooth when young, later with shallow lengthwise furrows and thin plates."
+leaves = "Opposite, hand-shaped, on stalks of 4 to 13 cm: five leaflets (rarely up to seven), the middle one the largest, 5 to 19 cm long and 1.5 to 8 cm wide, egg-shaped to elliptic with a drawn-out point, smooth-edged or with a few teeth in the upper half. Each leaflet has a little stalk of its own. Mid to dark green."
+flowers_fruit = "Dense, ball-like panicles at the ends of bare twigs. Trumpet-shaped flowers 4 to 7.5 cm long with five crinkled lobes, rose-pink to magenta, throat yellow at first, later purplish. Then long, thin, cylindrical pods of 12 to 56 cm that split and let out winged seeds."
+seasons = "Leafless and in full flower at the end of the dry season: July to September in Brazil and Argentina, January to April in the northern hemisphere. Leaves follow the flowers and stay until the next dry season. Pods in spring and early summer."
+recognise = ["whole crown covered in balls of pink trumpet flowers", "no leaves at flowering time", "trumpets with a yellow throat", "hand-shaped opposite leaves with five stalked leaflets"]
+confused_with = "Yoshino cherry has flat five-petalled flowers, not trumpets. Jacaranda is blue-violet with ferny leaves. The silk floss tree has thorns and big star-shaped flowers. The yellow ipê (Handroanthus chrysotrichus) is the same in yellow."
+
+[build]
+closest = "jacaranda"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Trumpet flowers in dense balls on a leafless tree: blossoms here have free petals. Bearing them on all outer twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/1117234"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1403973/large.JPG"
+license = "CC BY 4.0"
+author = "Francisco Farriols Sarabia (francisco3_)"
+sha256 = "9e90aa255b3fbc3e77258cc72b8cea9b339732453e18817353fe95899990b343"
+width = 1024
+height = 768
+note = "Crown covered in magenta blossom without leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/50358777"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/79964807/large.jpeg"
+license = "CC BY 4.0"
+author = "Guillaume Delaitre (guillaume_delaitre)"
+sha256 = "49c8f0331a6adcfa08d39aa1276487fc78d5565e71d4b2901160ed605a3976c4"
+width = 1024
+height = 683
+note = "Whole tree in bloom."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/181920819"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/317091822/large.jpeg"
+license = "CC0 1.0"
+author = "Rebeca Quetglas (rebecaquetglas)"
+sha256 = "a9c728b3a455fd6f460a4ef1692d2d4946a4b0d213d42e1f571026b787d44fa7"
+width = 1024
+height = 681
+note = "Leaf of five toothed leaflets spread like fingers."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/260810844"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/468439158/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Adrian Bojorquez (adrian_bojorquez)"
+sha256 = "fa4eecaa785178e86eb555e938e2d7d6f2a92ffe21e36cf1635b5db988c51581"
+width = 771
+height = 1024
+note = "Grey-brown bark with cracks lengthwise."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/6921881"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8838767/large.jpeg"
+license = "CC BY 4.0"
+author = "Rony E. Trujillo (ronytrujillo)"
+sha256 = "ace381dcb45b50e07a1eda195017eb1a40bfa1fa3543e3aadfad2b22dc16dc0e"
+width = 1024
+height = 686
+note = "Balls of flowers at the ends of bare twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/2536635"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2834619/large.JPG"
+license = "CC BY 4.0"
+author = "Francisco Farriols Sarabia (francisco3_)"
+sha256 = "53ff12f529425d82f335fddaf24984336cf9a2dd5158f99d2c563730a2959043"
+width = 1024
+height = 892
+note = "Trumpet flowers with a yellow throat and crinkled lobes."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/36436992"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57596312/large.jpeg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "d6b6ae6bf1bde7026d75047384fb257670155e725ac9accf17d5c1ab931b4125"
+width = 768
+height = 1024
+note = "The tree in full green leaf."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/148009971"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/254796642/large.jpeg"
+license = "CC BY 4.0"
+author = "Carlos Domínguez-Rodríguez (blakesito)"
+sha256 = "908dc412ce810d520142e05b3799226172093c7c64526295f18888d73a8bbb7b"
+width = 1024
+height = 683
+note = "Long thin hanging pods."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 8.0
+max = 30.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Handroanthus+impetiginosus"
+quote = "around 8 - 12 metres tall in open areas but more like 20 - 35 metres in dense forests [upper end: \"Tree to 30 m tall\", Flora Neotropica, see trunk_diameter]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 0.8
+source = "https://tropical.theferns.info/viewtropical.php?id=Handroanthus+impetiginosus"
+quote = "The straight bole can be 60 - 80cm in diameter [the lower end is a judgement for a grown tree of 8 to 10 m in the open]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.19
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13185"
+quote = "the terminal leaflet 5-19 cm long, 1.5-8 cm wide"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.015
+max = 0.08
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13185"
+quote = "the terminal leaflet 5-19 cm long, 1.5-8 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.04
+max = 0.13
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13185"
+quote = "the petiole 4-13 cm long"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 7
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13185"
+quote = "Leaves palmately 5(-7) foliolate"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.04
+max = 0.075
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13185"
+quote = "tubular-campanulate, 4-7.5 cm long, 1.2-5 cm wide at mouth of tube"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.12
+max = 0.56
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13185"
+quote = "Fruit an elongate-cylindrical capsule, attenuate at both ends, 12-56 cm long"

@@ -1,0 +1,144 @@
+# Brazil Nut Tree (Bertholletia excelsa). A straight column of dark, deeply cracked bark, bare for more than half its height, and a broad crown in separate heaps far above the ground.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/brazil_nut_tree.toml.
+
+id = "brazil_nut_tree"
+display_name = "Brazil Nut Tree (Bertholletia excelsa)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 29131
+age = 1.0
+season = "summer"
+
+[growth]
+height = 37                     # full height (m)
+crown_radius = 10.5               # horizontal crown radius (m)
+crown_base = 0.6                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.68               # base trunk radius (m)
+root_flare = 0.35                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.42                       # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1150               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0, 0.015]    # normalized trunk lean offset
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "furrowed_oak"             # drawn bark
+base_color = [0.2, 0.165, 0.13]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.07, 0.055, 0.042] # cracks, linear RGB [0..1]
+upper_color = [0.235, 0.2, 0.165]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.014          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                  # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 19         # leaves per metre of shoot
+leaf_length = 0.265               # leaf or needle length (m)
+leaf_width = 0.105                 # leaf or needle width (m)
+twig_length = 0.95                # length of a twig (m)
+canopy_density = 1             # twigs per fork of the outer branches
+summer_color = [0.037, 0.09, 0.022] # linear RGB [0..1]
+spring_color = [0.07, 0.15, 0.035]
+autumn_color = [0.05, 0.11, 0.027]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.36
+twig_color = [0.2, 0.165, 0.12]
+
+[broadleaf.crown]
+fork = 1.06                        # lowest limb at this share of crown_base
+leader = 0.72                     # height share up to which one stem runs
+taper = 0.3
+limbs = [6, 8]                   # main limbs
+limb_rise = [0.55, 0.7]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.75, 0.95]
+limb_taper = 0.25
+limb_lift = 0.01
+limb_hold = 0.08
+arch = 0.12
+level = 0.2                      # foliage spread in level tiers
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.34                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.18, 0.3]
+billow_flat = 0.62                # height of a billow against its width
+gaps = 0.16                       # share of missing billows
+inner = 0.08
+skirt = [1.2, 0.3]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.011
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.0075, 0.0045]
+wander = 0.1
+leaf_angle = 56
+leaf_hang = 0.35
+flat = 0.2                        # 1 = leaves and shoots in one plane
+bunched = 0.4                    # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.04, 0.03, 0.42], [0.14, 0.13, 0.8], [0.35, 0.35, 1.0], [0.62, 0.62, 0.97], [0.82, 0.82, 0.72], [0.93, 0.93, 0.36], [0.975, 0.975, 0.1], [1.0, 1.0, 0]] }
+petiole = 0.028
+fold = [0.06, 0.28]
+sag = [0.05, 0.3]
+under = [0.12, 0.185, 0.09]         # paler or coloured lower side
+veins = [30, 0.45, 0.8]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]                # woody balls at the ends of thick twigs
+kind = "drupe"
+hold = "loose"
+length = 0.115
+width = 0.112
+count = [1, 1]
+stalk = 0.03
+every = 0.12
+chance = 0.35
+everywhere = 0.2
+summer = [0.15, 0.1, 0.06]
+autumn = [0.15, 0.1, 0.06]
+winter = [0.13, 0.085, 0.05]
+spring = [0.15, 0.105, 0.065]
+
+[[broadleaf.fruit]]                # upright spikes of cream flowers above the new leaves
+kind = "blossom"
+hold = "panicle"
+length = 0.024
+width = 0.03
+petals = 6
+cup = 0.7
+count = [12, 18]
+stalk = 0.26
+upright = true
+every = 0.35
+chance = 0.8
+everywhere = 0.36
+spring = [0.78, 0.72, 0.42]
+center = [0.8, 0.62, 0.16]
+
+[individuals]
+height = [36.5, 46]
+crown_radius = [8.5, 12.5]
+trunk_radius = [0.55, 0.81]
+leaf_length = [0.21, 0.32]
+leaf_width = [0.08, 0.135]
+petiole_length = [0.022, 0.033]

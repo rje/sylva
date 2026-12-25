@@ -1,0 +1,142 @@
+# Pink Trumpet Tree (Handroanthus impetiginosus). Open rounded crown, leafless and covered in balls of magenta trumpets at the end of the dry season; hand-shaped leaves later.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/pink_trumpet_tree.toml.
+
+id = "pink_trumpet_tree"
+display_name = "Pink Trumpet Tree (Handroanthus impetiginosus)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 29111
+age = 1.0
+season = "spring"
+
+[growth]
+height = 11                     # full height (m)
+crown_radius = 4               # horizontal crown radius (m)
+crown_base = 0.3                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.21               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.35                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 520                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.05, 0, 0.03]    # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"            # drawn bark
+base_color = [0.27, 0.235, 0.2]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.12, 0.1, 0.085] # cracks, linear RGB [0..1]
+upper_color = [0.33, 0.29, 0.245]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.03                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 12.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 12
+leaves_per_prototype = 15         # leaves per metre of shoot
+leaf_length = 0.13                # leaf or needle length (m)
+leaf_width = 0.2                 # leaf or needle width (m)
+twig_length = 0.55                 # length of a twig (m)
+canopy_density = 0.95             # twigs per fork of the outer branches
+summer_color = [0.055, 0.13, 0.03] # linear RGB [0..1]
+spring_color = [0.1, 0.21, 0.045]
+autumn_color = [0.075, 0.145, 0.03]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.36, 0.32, 0.27]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+limbs = [4, 6]                    # main limbs
+limb_rise = [0.8, 0.8]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.25
+limb_lift = 0.03
+limb_hold = 0.1
+arch = 0.12
+belt = 0.45                       # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.18, 0.3]
+billow_flat = 0.7                 # height of a billow against its width
+gaps = 0.16                        # share of missing billows
+inner = 0.06
+skirt = [1.5, 0.8]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.6]
+radius = [0.0054, 0.0036]
+wander = 0.14
+opposite = true
+leaf_angle = 56.0
+leaf_hang = 0.25
+flat = 0.1                        # 1 = leaves and shoots in one plane
+bunched = 0.5                    # leaves crowd at the ends of shoots
+spring_leaves = 0              # share of the leaves out at flowering time
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.06, 0.05, 0.45], [0.2, 0.19, 0.88], [0.38, 0.38, 1.0], [0.58, 0.58, 0.82], [0.78, 0.78, 0.42], [0.9, 0.9, 0.13], [1.0, 1.0, 0]] }
+petiole = 0.085
+fold = [0.03, 0.18]
+sag = [0.05, 0.25]
+divided = { fingers = true, pairs = [5, 5], leaflet = [0.115, 0.05], angle = 118.0, droop = 0.25, taper = 0.45 }
+veins = [7, 1, 0.6]           # pairs of side veins, lean, strength
+under = [0.1, 0.175, 0.06]
+
+[[broadleaf.fruit]]                # balls of magenta trumpets on bare twigs
+kind = "blossom"
+hold = "umbel"
+length = 0.052
+width = 0.034
+petals = 5
+cup = 0.62
+count = [12, 16]
+stalk = 0.045
+every = 1.35
+chance = 1.0
+everywhere = 1.0
+spring = [0.62, 0.16, 0.42]
+center = [0.72, 0.42, 0.12]
+
+[[broadleaf.fruit]]                # long thin pods
+kind = "drupe"
+hold = "loose"
+length = 0.26
+width = 0.017
+bend = 0.12
+count = [2, 4]
+stalk = 0.03
+every = 0.4
+chance = 0.6
+everywhere = 0.35
+summer = [0.13, 0.12, 0.05]
+autumn = [0.11, 0.075, 0.045]
+
+[individuals]
+height = [8.6, 15.5]
+crown_radius = [3, 5.2]
+trunk_radius = [0.15, 0.29]
+leaflet_length = [0.085, 0.15]
+leaflet_width = [0.036, 0.066]
+petiole_length = [0.055, 0.115]
