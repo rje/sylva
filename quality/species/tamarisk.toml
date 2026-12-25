@@ -1,0 +1,137 @@
+species = "Tamarix ramosissima"
+genus = "Tamarix"
+name = "Tamarisk"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "River banks, salt flats, dry washes and lake shores of warm dry country; native from eastern Europe to China, invasive in the American west."
+spacing_m = [1.5, 5.0]
+
+[look]
+habit = "A loose, feathery, many-stemmed shrub, about as wide as high, with long slender wands that rise steeply and arch out at the ends; outline soft and smoky, never dense. When it flowers, pink plumes stand out from the ends all over the crown."
+branching = "Many stems from the ground, branching at narrow angles; long whip-like year shoots, reddish-brown, set all round with fine green branchlets that fall with their leaves."
+bark = "Young wood shiny reddish-brown to purple-brown; old stems grey-brown and fissured."
+leaves = "Tiny pointed scales 1.5 to 4 mm long that clasp the thin branchlets like those of a juniper or heather, blue-green to grey-green. From a distance the foliage is a haze of fine feathery sprays."
+flowers_fruit = "Many slender spikes 1.5 to 11 cm long and 3 to 5 mm wide, densely set with tiny five-petalled pink flowers, massed into plumes at the ends of the year's shoots, June to September; small tufted seed capsules after them."
+seasons = "April: fresh green. June to September: plumes of pink over grey-green foliage. October to November: the fine branchlets turn yellow to orange-brown and drop. Winter: a bare bundle of reddish wands."
+recognise = ["pink feathery plumes made of many thin spikes", "scale-like leaves on hair-fine branchlets", "long slender arching reddish stems", "soft hazy outline"]
+confused_with = "Junipers have the same scales, but stiff dense foliage and berries, no pink flowers. Heather is knee-high. French tamarisk (Tamarix gallica) can hardly be told apart by eye."
+
+[build]
+closest = "heather"
+parts = ["stem", "leaf", "flower"]
+hard = "Millions of tiny scales on hair-fine branchlets at shrub size; plumes made of many spikes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/48708986"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/77300856/large.jpg"
+license = "CC0 1.0"
+author = "Tod Robbins (todrobbins)"
+sha256 = "4858a14ac37645af2612fafdcae5abaaa72948e7a58fc8e6731a4f7805b468d8"
+width = 1024
+height = 768
+note = "Wide loose shrub on a lake shore, dark reddish stems, hazy green foliage and some pink plumes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/148666136"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/256055338/large.jpg"
+license = "CC BY 4.0"
+author = "Oleg Kosterin (oleg_kosterin)"
+sha256 = "1e461d37d020f93ac387c7f6e4d7c6697df607ae40bfba3dc674f7bc0c141687"
+width = 768
+height = 1024
+note = "Shrub in full flower in front of a cut bank, plumes of pink all over the top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/326853223"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/592045323/large.jpg"
+license = "CC BY 4.0"
+author = "Alejandro Rodríguez Zapata (alejanroza)"
+sha256 = "c8601ada157874478cb863136cd1b45b3cd7d730698a72d94a4dacace6e4625f"
+width = 771
+height = 1024
+note = "Close view of branchlets covered with tiny clasping blue-green scales."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/40415202"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/64163375/large.jpeg"
+license = "CC BY 4.0"
+author = "Bob Miller (swbirder)"
+sha256 = "68cc7b6958e3b7552a0da06c78624854a27f6e4994150d6578981dbd99710d00"
+width = 1024
+height = 768
+note = "Flowering spikes, pale pink, buds like beads towards the tips."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/48708986"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/77300930/large.jpg"
+license = "CC0 1.0"
+author = "Tod Robbins (todrobbins)"
+sha256 = "2efe5cf6c35ad3b7cdbb90f517c10a8af52a56c81732610fef05643f05265ccc"
+width = 768
+height = 1024
+note = "Dark slender stems inside the shrub, with feathery hanging foliage and one bunch of pink spikes."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/161976647"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/280026484/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "kevin koen (karooicus)"
+sha256 = "71b1eb14d7ff0eeac934e12f6d96fb14a4c2c277e2b9432359f3e0d461a4da0b"
+width = 498
+height = 1024
+note = "Young shoot turned yellow in autumn."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3
+max = 6
+source = "https://openprairie.sdstate.edu/nativeplant/423"
+quote = "Mature plants typically reach 3–6 meters in height."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.2
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/tamarix-ramosissima/"
+quote = "Width: 4 ft. 0 in. - 20 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.0015
+max = 0.004
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/4e461fb1-2932-4676-b2cd-ed034cb798ba"
+quote = "Leaves c. triangular, 1.5–4 mm long."
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.015
+max = 0.11
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/4e461fb1-2932-4676-b2cd-ed034cb798ba"
+quote = "Inflorescence a dense, spike-like raceme, 1.5–11 cm long, 3–5 mm wide, often drooping."
+
+[[trait]]
+name = "raceme_width"
+unit = "m"
+min = 0.003
+max = 0.005
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/4e461fb1-2932-4676-b2cd-ed034cb798ba"
+quote = "Inflorescence a dense, spike-like raceme, 1.5–11 cm long, 3–5 mm wide"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.001
+max = 0.0018
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/4e461fb1-2932-4676-b2cd-ed034cb798ba"
+quote = "petals 5, obovate, 1–1.8 mm long, dusky-pink, rarely white"

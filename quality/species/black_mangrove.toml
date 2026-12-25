@@ -1,0 +1,156 @@
+species = "Avicennia germinans"
+genus = "Avicennia"
+name = "Black mangrove"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Muddy tropical and subtropical shores of the Atlantic Americas and West Africa, on the landward side of red mangroves, flooded by the highest tides."
+spacing_m = [2.0, 6.0]
+
+[look]
+habit = "A low-branching evergreen tree or tall shrub with a dense rounded crown, standing in a carpet of hundreds of pencil-like breathing roots that stick up out of the mud all round it. No stilt roots, or hardly any. Shorter and shrubby near its northern limit."
+branching = "Trunk often forks low into several crooked, rising limbs; twigs opposite, jointed at the leaf pairs."
+bark = "Dark grey to dark brown, nearly black when wet; smooth when young, later cut into small scaly plates."
+leaves = "Opposite, leathery, narrow elliptic to lance-shaped, 5 to 18 cm long and 1.5 to 8 cm wide, on stalks 1 to 2.5 cm long. Smooth-edged. Upper side shiny green, often dusted with salt crystals; lower side whitish to grey-green with fine short hairs, so the crown looks two-coloured."
+flowers_fruit = "Small white four-lobed flowers with a yellowish throat in short dense heads at the ends of shoots, spring to summer. Fruit a flat, lopsided, bean-shaped pod 2 to 3 cm long, pale green and velvety."
+seasons = "Evergreen. Flowers in spring and early summer, pods from summer to autumn. Old leaves turn yellow one by one."
+recognise = ["a field of upright pencil-like roots around the trunk", "narrow leaves, shiny green above and whitish below", "dark scaly trunk without stilt roots", "flat bean-shaped pale green pods"]
+confused_with = "Red mangrove stands on arching stilt roots and has blunt leaves with green undersides; white mangrove (Laguncularia) has rounded pale leaves with two glands on the stalk and few breathing roots."
+
+[build]
+closest = "red_mangrove"
+parts = ["trunk", "leaf", "flower", "fruit", "root"]
+hard = "Hundreds of upright breathing roots on the ground around a tree: the tree builder has stilts and hanging roots, but no roots that rise from the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/116965928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/197480824/large.jpg"
+license = "CC BY 4.0"
+author = "Leila Dasher (supertiger)"
+sha256 = "e5a4faac77c8c6960b52d889574da69c67314e5128249efadaff6d3a34ebac97"
+width = 1024
+height = 768
+note = "Low dome-shaped plant on a stony shore, dense shiny foliage down to the water."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/20559976"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/31741829/large.jpg"
+license = "CC BY 4.0"
+author = "carnifex (carnifex)"
+sha256 = "be03ec42d2a89a6147f4b915eb0b05c52cfab26cd58ae4fecfb658de2a9908f4"
+width = 1024
+height = 768
+note = "Crown over a band of hundreds of upright breathing roots at the edge of the water."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/265868662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/477628301/large.jpg"
+license = "CC0 1.0"
+author = "monkeyjodey (monkeyjodey)"
+sha256 = "a9eedd76c5a1e46513a45cb87a0918c89d701096d5c542bf6476ead9fed068c3"
+width = 768
+height = 1024
+note = "Dark trunk and grey crooked limbs over a dense field of pencil-like breathing roots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/260232331"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/467295695/large.jpg"
+license = "CC BY 4.0"
+author = "Emily Summerbell (esummerbell)"
+sha256 = "5b5dcb2fb4df2b1f90a7f02f4deaee3f50a0fca7c32f955cc9556342dd844684"
+width = 1024
+height = 1024
+note = "Shoot end held in a hand: opposite leaves, dull green above, pale midrib."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/260232331"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/467295709/large.jpg"
+license = "CC BY 4.0"
+author = "Emily Summerbell (esummerbell)"
+sha256 = "b627df84b1de0282e0b323e11609192db4d88c8da6e631fa227df508013813a0"
+width = 1024
+height = 1024
+note = "The whitish lower side of a leaf beside the green upper side of another."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/36125857"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57068521/large.jpg"
+license = "CC BY 4.0"
+author = "Jim Morefield (jdmore)"
+sha256 = "eb427356bdf88e0e229517390ecd3328d26f1eb18b77939581cfebc38077af66"
+width = 1024
+height = 768
+note = "Dense head of small white flowers with yellowish throats and downy buds."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/35145687"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/55386626/large.jpeg"
+license = "CC0 1.0"
+author = "George Pauly (ggpauly)"
+sha256 = "cf6af917c1c2a3c684b85fdfdfecd229b6e95ac81336d4f34735e2df5befbb7a"
+width = 768
+height = 1024
+note = "Branch with pale green, flat, lopsided fruit."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.6
+max = 12.2
+source = "https://www.fnps.org/plant/avicennia-germinans"
+quote = "15–40 (60) ft tall by 10–30 ft wide [converted, without the exceptional 60 ft]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 9.1
+source = "https://www.fnps.org/plant/avicennia-germinans"
+quote = "15–40 (60) ft tall by 10–30 ft wide [converted]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://uses.plantnet-project.org/en/Avicennia_germinans_(PROTA)"
+quote = "bole usually low-branching, up to 40(–100) cm in diameter [the lower end is an estimate]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.18
+source = "https://uses.plantnet-project.org/en/Avicennia_germinans_(PROTA)"
+quote = "blade elliptical to obovate or lanceolate, 5–18 cm × 1.5–8 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.08
+source = "https://uses.plantnet-project.org/en/Avicennia_germinans_(PROTA)"
+quote = "blade elliptical to obovate or lanceolate, 5–18 cm × 1.5–8 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://uses.plantnet-project.org/en/Avicennia_germinans_(PROTA)"
+quote = "petiole 1–2.5 cm long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://uses.plantnet-project.org/en/Avicennia_germinans_(PROTA)"
+quote = "Fruit a slightly asymmetrical, ellipsoid capsule 2–3 cm long"

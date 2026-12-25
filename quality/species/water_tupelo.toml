@@ -1,0 +1,145 @@
+species = "Nyssa aquatica"
+genus = "Nyssa"
+name = "Water tupelo"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Deep river swamps and sloughs of the south-eastern United States, often standing in water for months, in pure stands or with bald cypress."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "A tall straight tree standing on a hugely swollen, bottle-shaped, fluted foot that narrows within a few metres to a slender clear bole. The crown is small and rather open for the height, narrow or flat-topped, carried only on the upper third in a stand. Young trees are slim poles with the foot only slightly swollen."
+branching = "Limbs short, crooked and spreading, mostly near the top; twigs stout, reddish-brown to yellow-brown, with short spur shoots. Trees that sprouted from stumps have two or more trunks on one foot."
+bark = "Grey-brown, finely fissured up and down into thin scaly ridges, with pale lichen patches; the swollen foot is smoother, furrowed between broad rounded flutes and often mossy up to the flood line."
+leaves = "Alternate, large, oblong-ovate to obovate, 10 to 20 cm long and about half as wide, with a drawn-out pointed tip; edge smooth or with one to several big widely spaced teeth. Glossy dark green above, paler and finely downy below, on long stalks. Crowded toward the ends of shoots."
+flowers_fruit = "Tiny greenish flowers with the leaves in March and April. Fruit an oblong drupe 1 to 4 cm long, green, then dark purple with pale dots, hanging singly on a drooping stalk 7 to 10 cm long, September to December."
+seasons = "March to April: leaves open with the small flowers. May to August: dark green. Autumn: leaves yellow, often blotched, and fall early; dark fruit hangs on bare twigs. Winter: bare, crooked crown on a grey pole."
+recognise = ["swollen, fluted, bottle-shaped foot narrowing to a slim straight trunk", "large pointed leaves, some with a few big teeth", "single dark purple drupes on long drooping stalks", "standing in swamp water in crowded pure stands"]
+confused_with = "Bald cypress has the same swollen foot but feathery needles, stringy red-brown bark and knees; swamp tupelo (Nyssa biflora) has smaller blunt leaves without teeth and paired small fruit."
+
+[build]
+closest = "bald_cypress"
+parts = ["trunk", "leaf", "fruit"]
+hard = "The bottle-shaped foot on a broadleaf tree; a few large teeth on only some of the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/413657809"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/761375986/large.jpg"
+license = "CC BY 4.0"
+author = "Brandon Corder (brandoncorder)"
+sha256 = "5a037b958489072411d32bf507a6ba5d8d32e31a2d9cf7f381535a8f202eb168"
+width = 768
+height = 1024
+note = "Several grown trees in open swamp water in late autumn: bottle-shaped feet, slim bent trunks, small open crowns."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/15321550"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/22942491/large.jpg"
+license = "CC BY 4.0"
+author = "Miguel Vieira (miguel_vieira)"
+sha256 = "c0e52aa5fc1a95bf5e386cc813263ee458c9c73d1b2c950a1fa0023f8a938b85"
+width = 1024
+height = 768
+note = "Flared, mossy feet of three trees on a dry swamp floor among fallen leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/77486145"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/126727226/large.jpg"
+license = "CC BY 4.0"
+author = "Eamon Corbett (eamonccorbett)"
+sha256 = "de811dc570f6ccfcd0f69de4a0bf0e5a59f14dfc88219f70124708f5248d6b9b"
+width = 768
+height = 1024
+note = "Three trunks on one swollen foot, with finely fissured grey bark and white lichen patches."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/77486145"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/126727116/large.jpg"
+license = "CC BY 4.0"
+author = "Eamon Corbett (eamonccorbett)"
+sha256 = "98f42ce69ea017f97e2f70720853e13471e21c63e7488db7cb4455159499b72c"
+width = 768
+height = 1024
+note = "One big leaf held against the trunk: long, with a pointed tip and a few large teeth."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/130879616"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/222638469/large.jpeg"
+license = "CC BY 4.0"
+author = "Laura Clark (lauramorganclark)"
+sha256 = "8361d4aa289117ee2da245f0fbe0a531649d242569caccc6274d20296ad04422"
+width = 1024
+height = 768
+note = "Leafy twig from below, some leaves with a few big teeth, dark drupes hanging on long stalks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/142625574"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/244555128/large.jpg"
+license = "CC BY 4.0"
+author = "odobenine (odobenine)"
+sha256 = "bc91101eaf4206b35a4703a153b756339b1c10f0a2d4cb1fc19b305b606f2ed8"
+width = 768
+height = 1024
+note = "Fallen leaves in yellow and brown with four dark purple drupes on their stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.3
+max = 30.5
+source = "https://plants.ces.ncsu.edu/plants/nyssa-aquatica/"
+quote = "Height: 60 ft. 0 in. - 100 ft. 0 in. [converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 15.3
+source = "https://plants.ces.ncsu.edu/plants/nyssa-aquatica/"
+quote = "Width: 25 ft. 1 in. - 50 ft. 2 in. [converted]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.51
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/nyssa-aquatica/"
+quote = "Often reaching heights of 100' with a trunk diameter of 3 to 4 feet [converted: 0.91 to 1.22 m. Lower end from https://research.fs.usda.gov/silvics/water-tupelo: \"may reach 51 to 66 cm (20 to 26 in) in diameter above the butt swell\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.203
+source = "https://plants.ces.ncsu.edu/plants/nyssa-aquatica/"
+quote = "dark green leaves (4 to 8 inches long and 2 to 4 inches wide) [converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.102
+source = "https://plants.ces.ncsu.edu/plants/nyssa-aquatica/"
+quote = "dark green leaves (4 to 8 inches long and 2 to 4 inches wide) [converted]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://research.fs.usda.gov/silvics/water-tupelo"
+quote = "Fruits are oblong drupes about 1 to 4 cm (0.5 to 1.5 in) long"
+
+[[trait]]
+name = "fruit_stalk_length"
+unit = "m"
+min = 0.076
+max = 0.102
+source = "https://plants.ces.ncsu.edu/plants/nyssa-aquatica/"
+quote = "Fruit grow on slender drooping stalks 3 to 4 inches long. [converted]"

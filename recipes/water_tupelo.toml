@@ -1,0 +1,126 @@
+# Water Tupelo (Nyssa aquatica). A slim straight trunk on a swollen, fluted, bottle-shaped foot, with a small open crown of large pointed leaves.
+# Sizes come from the sources in quality/species/water_tupelo.toml.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+id = "water_tupelo"
+display_name = "Water Tupelo (Nyssa aquatica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 9421
+age = 1.0
+season = "summer"
+
+[growth]
+height = 24.0                     # full height (m)
+crown_radius = 4.6                # horizontal crown radius (m)
+crown_base = 0.46                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.36               # base trunk radius (m)
+root_flare = 0.8                  # basal flare strength [0..1.2]
+flare_lobes = 7
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.34                      # crookedness [0..1]
+branch_angle_deg = 55.0
+branch_angle_var_deg = 15.0
+max_branches = 1100               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0.0, 0.01]    # normalized trunk lean offset
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"            # drawn bark
+base_color = [0.18, 0.165, 0.14] # lower trunk, linear RGB [0..1]
+crevice_color = [0.115, 0.10, 0.08] # cracks, linear RGB [0..1]
+upper_color = [0.28, 0.265, 0.235] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.35         # height share of the lower->upper change
+roughness = 0.88
+displacement_amp = 0.005          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.30                  # moss at the foot [0..1]
+
+[collar]
+top = { fixed = 4.6 }             # height of the sculpted base (m)
+flutes = { count = 7, twist = 0.05, depth = 0.13, top = 3.4, fade = 0.7 } # hollows running up the lower trunk
+flare = 1.35
+flare_decay = 10.0                # how fast the swelling of the foot dies away upwards
+boughs = false
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 24         # leaves per metre of shoot
+leaf_length = 0.15                # leaf or needle length (m)
+leaf_width = 0.073                # leaf or needle width (m)
+twig_length = 0.58                # length of a twig (m)
+canopy_density = 1.15             # twigs per fork of the outer branches
+summer_color = [0.050, 0.118, 0.028] # linear RGB [0..1]
+spring_color = [0.12, 0.23, 0.05]
+autumn_color = [0.50, 0.33, 0.04]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.34
+twig_color = [0.21, 0.13, 0.08]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0.88                     # height share up to which one stem runs
+taper = 0.3
+limbs = [12, 16]                  # main limbs
+limb_rise = [0.25, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.65, 0.95]
+limb_taper = 0.45
+limb_lift = 0.06
+limb_hold = 0.15
+belt = 0.42                       # height of the widest part of the crown
+dome = 0.42                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.22, 0.38]
+gaps = 0.30                       # share of missing billows
+inner = 0.12
+skirt = [1.05, 0.95]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0065
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.3, 0.55]
+radius = [0.0045, 0.003]
+wander = 0.12
+leaf_angle = 58.0
+leaf_hang = 0.42
+flat = 0.35                       # 1 = leaves and shoots in one plane
+bunched = 0.35                    # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.05, 0.03, 0.42], [0.16, 0.14, 0.80], [0.34, 0.33, 1.0], [0.52, 0.53, 0.98], [0.60, 0.66, 1.02], [0.655, 0.655, 0.76], [0.80, 0.81, 0.46], [0.90, 0.90, 0.17], [1.0, 1.0, 0]] }
+petiole = 0.042
+fold = [0.03, 0.18]
+sag = [0.04, 0.2]
+under = [0.13, 0.195, 0.095]      # paler or coloured lower side
+veins = [9.0, 0.9, 0.9]           # pairs of side veins, lean, strength
+petiole_color = [0.24, 0.24, 0.09]
+
+[[broadleaf.fruit]]               # single drupes on long drooping stalks
+kind = "drupe"
+length = 0.026
+width = 0.015
+count = [1, 1]
+stalk = 0.09
+every = 0.5
+chance = 0.6
+everywhere = 0.45
+summer = [0.13, 0.22, 0.055]
+autumn = [0.035, 0.012, 0.045]
+
+[individuals]
+height = [19.5, 29.0]
+crown_radius = [3.9, 6.6]
+trunk_radius = [0.29, 0.46]
+leaf_length = [0.12, 0.18]
+leaf_width = [0.058, 0.09]
+petiole_length = [0.03, 0.055]

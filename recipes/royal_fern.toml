@@ -1,0 +1,207 @@
+# Sylva Species Recipe — Royal Fern (Osmunda regalis) (fern family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/royal_fern.toml.
+id = "royal_fern"
+display_name = "Royal Fern (Osmunda regalis)"
+family = "fern"
+solver = "fern"
+default_seed = 9411
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.25                      # top of the tallest stem (m)
+crown_radius = 0.7
+crown_base = 0.0
+trunk_radius = 0.02                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "fibrous_fern"
+base_color = [0.05, 0.035, 0.025]
+crevice_color = [0.0275, 0.0193, 0.0138]
+upper_color = [0.05, 0.035, 0.025]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # only names the texture
+deciduous = true
+leaf_length = 0.05
+leaf_width = 0.0155
+twig_length = 0.3
+summer_color = [0.088, 0.185, 0.038]
+spring_color = [0.12, 0.235, 0.045]
+autumn_color = [0.36, 0.23, 0.05]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A tall open crown of twice-divided fronds with blunt, separate leaflets; the inner fronds end in rust-brown tassels of spore cases.
+[assembly]
+veins = "plain"
+seedling = 0.3
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.10
+width = 0.26
+profile = [[0.0, -0.1], [1.0, -0.1], [0.9, 0.35], [0.6, 0.8], [0.25, 1.0], [0.0, 1.0]]
+lumps = [0.12, 9]
+sides = 40
+rings = 18
+color = [0.034, 0.024, 0.018]
+grows = [
+  { part = "frond", arrange = "ground", count = [[12, 15]], reach = [0.03, 0.09], rise = [52, 78], size = [0.9, 1.05], jitter = 0.7, seasons = ["spring", "summer", "autumn"] },
+  { part = "fertile", arrange = "ground", count = [[4, 6]], reach = [0.0, 0.04], rise = [80, 88], size = [0.95, 1.05], jitter = 0.6, seasons = ["spring", "summer", "autumn"] },
+  { part = "stub", arrange = "ground", count = [[60, 80]], reach = [0.02, 0.125], lean = [4, 44], size = [0.6, 1.1], jitter = 1.0 },
+]
+
+[[assembly.part]]
+name = "stub"                        # feet of last year's fronds
+shape = "stem"
+material = "bark"
+variants = 4
+length = 0.15
+width = 0.012
+outline = [[0.0, 1.3], [0.6, 0.7], [1.0, 0.45]]
+sides = 6
+rings = 6
+color = [0.075, 0.048, 0.030]
+
+[[assembly.part]]
+name = "frond"
+shape = "stem"
+material = "leaf"
+variants = 8
+length = 1.30
+width = 0.0085
+uneven = 0.5
+outline = [[0.0, 1.5], [0.08, 1.0], [0.5, 0.75], [1.0, 0.18]]
+curl = [-34, -66]
+curl_at = [0.3, 1.0]
+wiggle = 3
+sides = 6
+rings = 30
+color = [0.20, 0.215, 0.075]
+foot_color = [0.17, 0.10, 0.05]
+foot_to = 0.16
+grows = [
+  { part = "pinna", arrange = "whorl", count = [[2, 2]], rows = 8, from = 0.38, to = 0.945, turn = 0, flat = true, lean = [50, 74], size = [0.46, 1.0], sink = 0.3, jitter = 0.12, bake = true },
+  { part = "end", arrange = "tip", flat = true, sink = 0.5, jitter = 0.1, bake = true },
+]
+
+[[assembly.part]]
+name = "pinna"
+shape = "stem"
+material = "leaf"
+length = 0.245
+width = 0.0030
+uneven = 0.15
+outline = [[0.0, 1.0], [1.0, 0.35]]
+curl = [-6, -16]
+sides = 4
+rings = 10
+color = [0.17, 0.225, 0.065]
+grows = [
+  { part = "leaflet", arrange = "whorl", count = [[2, 2]], rows = 10, from = 0.07, to = 0.94, turn = 0, flat = true, lean = [58, 82], size = [0.60, 1.0], sink = 0.2, jitter = 0.12, inherit = false, bake = true },
+  { part = "leaflet", arrange = "tip", flat = true, size = [0.8, 0.8], sink = 0.3, jitter = 0.2, inherit = false, bake = true },
+]
+
+[[assembly.part]]
+name = "end"                         # the last leaflets of a frond
+shape = "stem"
+material = "leaf"
+length = 0.06
+width = 0.0016
+sides = 4
+rings = 4
+color = [0.17, 0.225, 0.065]
+grows = [
+  { part = "leaflet", arrange = "whorl", count = [[2, 2]], rows = 3, from = 0.05, to = 0.8, turn = 0, flat = true, lean = [50, 70], size = [0.6, 0.85], sink = 0.2, jitter = 0.3, inherit = false, bake = true },
+  { part = "leaflet", arrange = "tip", flat = true, size = [0.7, 0.7], sink = 0.3, jitter = 0.2, inherit = false, bake = true },
+]
+
+[[assembly.part]]
+name = "leaflet"
+shape = "paddle"
+length = 0.058
+width = 0.0185
+uneven = 0.2
+outline = [[0.0, 0.72], [0.10, 0.96], [0.35, 1.0], [0.70, 0.88], [0.90, 0.60], [1.0, 0.16]]
+thickness = [[0.0, 0.0]]
+hollow = [8, 12]
+curl = [-4, -14]
+sides = 4
+rings = 7
+color = [0.088, 0.185, 0.038]
+old_color = [0.080, 0.165, 0.036]
+mottle = 0.12
+
+[[assembly.part]]
+name = "fertile"
+shape = "stem"
+material = "leaf"
+variants = 5
+length = 1.32
+width = 0.0085
+uneven = 0.4
+outline = [[0.0, 1.5], [0.08, 1.0], [0.5, 0.75], [1.0, 0.22]]
+curl = [-6, -16]
+curl_at = [0.3, 1.0]
+wiggle = 3
+sides = 6
+rings = 26
+color = [0.20, 0.215, 0.075]
+foot_color = [0.17, 0.10, 0.05]
+foot_to = 0.16
+grows = [
+  { part = "pinna", arrange = "whorl", count = [[2, 2]], rows = 4, from = 0.40, to = 0.66, turn = 0, flat = true, lean = [50, 68], size = [0.78, 0.95], sink = 0.3, jitter = 0.25, bake = true },
+  { part = "tassel", arrange = "whorl", count = [[2, 2]], rows = 10, from = 0.74, to = 0.975, turn = 0, flat = true, lean = [18, 32], size = [0.40, 1.0], sink = 0.3, jitter = 0.5, bake = true },
+  { part = "tassel", arrange = "tip", size = [0.55, 0.55], sink = 0.4, jitter = 0.2, bake = true },
+]
+
+[[assembly.part]]
+name = "tassel"
+shape = "stem"
+material = "flesh"
+length = 0.092
+width = 0.0020
+uneven = 0.5
+curl = [6, -8]
+wiggle = 8
+sides = 4
+rings = 6
+color = [0.20, 0.115, 0.040]
+grows = [
+  { part = "spores", arrange = "along", count = [[24, 28]], from = 0.04, to = 0.97, turn = 137.5, lean = [28, 60], size = [0.55, 1.0], sink = 0.3, jitter = 0.6, bake = true },
+  { part = "spores", arrange = "tip", size = [0.6, 0.6], sink = 0.3, jitter = 0.3, bake = true },
+]
+
+[[assembly.part]]
+name = "spores"
+shape = "stem"
+material = "flesh"
+length = 0.015
+width = 0.0054
+uneven = 0.6
+outline = [[0.0, 0.5], [0.2, 1.0], [0.8, 0.9], [1.0, 0.35]]
+lumps = [0.30, 4]
+sides = 5
+rings = 6
+color = [0.225, 0.092, 0.028]
+tip_color = [0.29, 0.135, 0.042]
+mottle = 0.3
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+frond_length = [1.05, 1.5]
+frond_count = [10, 17]

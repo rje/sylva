@@ -1,0 +1,137 @@
+species = "Armeria maritima"
+genus = "Armeria"
+name = "Sea thrift"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Sea cliffs, salt marshes and shingle around the coasts of the north, also on mountains."
+spacing_m = [0.15, 0.4]
+
+[look]
+habit = "A dense evergreen cushion of fine grassy leaves, a few centimetres high and up to 30 cm across, from which many straight bare stalks rise to one height, each with one round pink head: like pins in a pincushion."
+branching = "A short branched woody stock hidden in the cushion; every branch ends in a tight rosette. The flower stalks never branch and have no leaves."
+bark = "none"
+leaves = "Narrow, linear, fleshy, 2 to 10 cm long and about 1 mm wide, blunt, smooth-edged, dark green to grey-green, packed in tufts. Old brown leaves stay underneath."
+flowers_fruit = "April to July, some until October: half-round to round heads 1.5 to 2 cm across of many small five-petalled flowers, pale to deep pink, over papery brown bracts; a brown papery sheath 1 to 2 cm long hangs down round the stalk below the head."
+seasons = "Evergreen cushion. April to July: covered with pink heads. Late summer: heads dry to papery straw-coloured balls that stay on their stalks into autumn."
+recognise = ["round pink heads, one on each bare stalk", "tight cushion of fine grass-like leaves", "brown papery sheath below the head", "all heads at about the same height"]
+confused_with = "Chives have hollow tube leaves, a papery hood and an onion smell; moss campion has single flowers sitting in the cushion; sheep's-bit is blue."
+
+[build]
+closest = "moss_campion"
+parts = ["leaf", "stem", "flower"]
+hard = "A cushion of several hundred fine leaves without a heavy mesh."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/117475733"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/198401141/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "6d95fc8f1129dbf48139f261c25ef8438e10e01d10800d37edc4aea2c45fa9cc"
+width = 768
+height = 1024
+note = "Large cushion on a stone wall, covered with pink heads."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/26769945"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/41587438/large.jpeg"
+license = "CC0 1.0"
+author = "David A. Krause (dkincmbria)"
+sha256 = "84758da6147ac42dc99d2bf51f0e966881162335de86b85bb9057a4a84ce88d9"
+width = 768
+height = 1024
+note = "One tuft with fine leaves, bare stalks, pink heads and faded brown ones."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/10440159"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/14508256/large.jpg"
+license = "CC BY 4.0"
+author = "Chris Sulots (chrisalises)"
+sha256 = "25cf3543436addf4da7062f10c61a98b4c0d7f1cf33eb836a675196a650f54f9"
+width = 768
+height = 1024
+note = "Rosettes of narrow, thick, linear leaves from above."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/110449319"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/186320728/large.jpg"
+license = "CC0 1.0"
+author = "Irene (aparrot1)"
+sha256 = "066484206fb4eda9c33680540887833c416adbfa2f2bf3a577af6f26ee22aefe"
+width = 987
+height = 1024
+note = "Six round pink heads on straight bare stalks, with brown papery bracts below them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/284332966"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/510978267/large.jpg"
+license = "CC BY 4.0"
+author = "John Leszczynski (ave-llan)"
+sha256 = "c1284be19a16c59b5d57ccf599556ab7478b128f921332fc79cb905e01dcc18f"
+width = 768
+height = 1024
+note = "Head from the side: brown bracts, papery cups and three open flowers."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/405873008"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/745573516/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Paul J. Morris (mole)"
+sha256 = "414094a28432db724793dc2dc608115185e69d488a0a3d7c0567950ca42ad1d2"
+width = 1024
+height = 768
+note = "Green cushion after flowering, with dry papery heads."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://www.marlin.ac.uk/species/detail/1750"
+quote = "The flower stalk is unbranched and between 5-30cm high, emerging from a rosette of 2-10cm long leaves."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.15
+max = 0.305
+source = "https://plants.ces.ncsu.edu/plants/armeria-maritima/"
+quote = "Width: 0 ft. 6 in. - 1 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://www.marlin.ac.uk/species/detail/1750"
+quote = "The flower stalk is unbranched and between 5-30cm high, emerging from a rosette of 2-10cm long leaves."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.001
+max = 0.0015
+source = "https://de.wikipedia.org/wiki/Strand-Grasnelke"
+quote = "Ihre Blätter sind nur 1 bis 1,5 Millimeter breit, undeutlich einnervig, fleischig und oft gewimpert."
+
+[[trait]]
+name = "head_width"
+unit = "m"
+min = 0.015
+max = 0.02
+source = "https://de.wikipedia.org/wiki/Strand-Grasnelke"
+quote = "Der Blütenstand ist bei einem Durchmesser von 1,5 bis 2 Zentimetern kugelig"
+
+[[trait]]
+name = "sheath_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://treatment.plazi.org/GgServer/xhtml/03C287E6FFB35524E8676B88F3BB1918"
+quote = "Sheath 1 O-2O(-3O) mm. [10-20(-30) mm; the page has scanning errors]"

@@ -1,0 +1,156 @@
+species = "Osmunda regalis"
+genus = "Osmunda"
+name = "Royal fern"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Bogs, wet woods, ditches and stream sides on acid soil, nearly worldwide."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A large, stately clump of tall upright fronds that arch out at the top, open and airy rather than lacy, from a thick black fibrous stump. The inner fronds end in upright rusty-brown tassels of spore cases that look like dried flowers."
+branching = "Fronds rise in a loose crown from one stump; old plants have several crowns on a trunk-like base."
+bark = "none"
+leaves = "Fronds 60 to 160 cm long and 30 to 40 cm wide, twice divided: 5 to 9 pairs of widely spaced side branches up to 30 cm long, each with 7 to 13 pairs of separate, blunt, oblong, nearly untoothed leaflets 2.5 to 6.5 cm long and 1 to 2 cm wide. Fresh light green, smooth. Stalks long, bare, yellowish to pinkish brown."
+flowers_fruit = "No flowers. From May the ends of some fronds are narrow upright tassels of spore cases, green at first, then rust-brown."
+seasons = "April: woolly reddish coiled shoots. May to September: light green, with brown tassels from June. October: fronds turn yellow to golden brown. Winter: only the black stump."
+recognise = ["twice-divided fronds with large blunt separate leaflets, like a locust tree's", "rust-brown tassels at the top of the inner fronds", "tall upright clump on wet ground", "long bare smooth stalks"]
+confused_with = "Ostrich and lady fern have finely cut lacy fronds; cinnamon fern has separate brown fertile fronds and lobed pinnae; young black locust shoots have similar leaflets but thorns."
+
+[build]
+closest = "ostrich_fern"
+parts = ["frond", "leaflet"]
+hard = "Leaflets that are separate and blunt instead of lobed; tassels on the end of the same frond."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/89299744"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/147455290/large.jpg"
+license = "CC BY 4.0"
+author = "Dorte Stokholm (dortestokholm)"
+sha256 = "c1fe95ee5f143ba29674e272c2bfbac51740440a187e5445cb44ab10a60f127e"
+width = 768
+height = 1024
+note = "Tall clump in a wood, bluish-green twice-divided fronds with brown spore tassels standing above them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/366106465"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/668474956/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "a728f9145ea2977ba7cec62b176c7fa59b8a03a1f86f339149c75a6abe6f223d"
+width = 1024
+height = 575
+note = "Clump in a garden with bright green fronds and rust-brown tassels in the middle."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/318735110"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/576087005/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "127e24094fbbf8a58a9bc0145a7554e5440024d3269c7fa0a94e4aa9f505b97b"
+width = 768
+height = 1024
+note = "Fronds from above, long blunt separate leaflets, young tassels still grey-green."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/105821387"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/177636332/large.jpg"
+license = "CC BY 4.0"
+author = "Karthik Thrikkadeeri (kartrick)"
+sha256 = "7b626c6c39d57e6e87e26fe1bb3b9fd8ca9986cac7cfe80ad1999694c3173606"
+width = 768
+height = 1024
+note = "One whole sterile frond from below, pinnae in pairs with even rows of leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/367014357"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/670210480/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "e77403924a1a04bcd4846b421e915136ee73b3efa1debd3fba23329f8aa15679"
+width = 1024
+height = 575
+note = "Rust-brown tassels at the ends of the inner fronds."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/115133763"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/194351216/large.jpeg"
+license = "CC BY 4.0"
+author = "Emilia Trueba (emiliatrueba)"
+sha256 = "df99138878f04eea6e0acdc48b05b7dc885ec333867d1f7a1dce8939ae9e67dd"
+width = 484
+height = 1024
+note = "Tip of a frond with green young spore clusters over ordinary leaflets."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/256669305"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/460247989/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Gyselinck (thomas--)"
+sha256 = "8905b2d3028fa88602d1230835dc19ba795961ff875be41e1abe33a5abe9d13b"
+width = 1024
+height = 684
+note = "Old frond in dark red-brown colour in winter."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.6
+source = "https://en.wikipedia.org/wiki/Osmunda_regalis"
+quote = "very large, typically up to 120 cm but exceptionally as much as 400 cm long [Also: \"Osmunda regalis var. regalis. Europe, Africa, southwest Asia. Sterile fronds to 160 cm tall.\" Lower end is an estimate]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.3
+max = 3.0
+source = "https://floraseries.landcareresearch.co.nz/taxa/de31316e-427a-4454-a1db-2ca8febd0d54"
+quote = "Fronds 30-300 × 20-75 cm, ovate, 2-pinnate"
+
+[[trait]]
+name = "frond_width"
+unit = "m"
+min = 0.2
+max = 0.75
+source = "https://floraseries.landcareresearch.co.nz/taxa/de31316e-427a-4454-a1db-2ca8febd0d54"
+quote = "Fronds 30-300 × 20-75 cm, ovate, 2-pinnate"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://gobotany.nativeplanttrust.org/species/osmunda/regalis/"
+quote = "Lobe or leaflet length: 150–300 mm"
+
+[[trait]]
+name = "pinnule_length"
+unit = "m"
+min = 0.025
+max = 0.065
+source = "https://en.wikipedia.org/wiki/Osmunda_regalis"
+quote = "each pinna with 7–13 pairs of pinnules 2.5–6.5 cm (0.98–2.56 in) long and 1–2 cm (0.39–0.79 in) broad"
+
+[[trait]]
+name = "pinnule_width"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Osmunda_regalis"
+quote = "each pinna with 7–13 pairs of pinnules 2.5–6.5 cm (0.98–2.56 in) long and 1–2 cm (0.39–0.79 in) broad"
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 5
+max = 9
+source = "https://en.wikipedia.org/wiki/Osmunda_regalis"
+quote = "Each frond is bipinnate, with 5–9 pairs of pinnae up to 30 cm (12 in) long"

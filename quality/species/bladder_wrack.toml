@@ -1,0 +1,137 @@
+species = "Fucus vesiculosus"
+genus = "Fucus"
+name = "Bladder wrack"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Rocks between the tides on North Atlantic and Baltic shores, in belts on the middle shore."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "A tuft of leathery, flat, forking straps from one small disc on the rock. Under water the tuft stands up and sways, lifted by its bladders, as a loose fan; at low tide it hangs down the rock in a slippery heap."
+branching = "Every strap forks in two again and again, all in one plane, at narrow angles, each part 3 to 10 cm long; older parts are worn down to the midrib and look like a stalk."
+bark = "none"
+leaves = "Straps up to 2 cm wide with smooth, untoothed, slightly wavy edges and a clear midrib to the tips; olive-brown to yellow-brown, paler at the growing tips, almost black when dry. Round to oval air bladders sit in pairs, one on each side of the midrib, and single ones in the forks."
+flowers_fruit = "No flowers. Ripe branches end in swollen, warty, blunt oval to heart-shaped bags 1.5 to 3.5 cm long, often in pairs, yellowish to orange when ripe."
+seasons = "Perennial, present all year. Bladders are made in spring, one set each year; swollen tips are largest from late winter to summer and are shed afterwards."
+recognise = ["pairs of round bladders on both sides of the midrib", "flat straps forking in two again and again", "smooth edges, clear midrib", "swollen warty tips"]
+confused_with = "Serrated wrack (Fucus serratus) has toothed edges and no bladders; spiral wrack (Fucus spiralis) twists and has a rim round the swollen tips; knotted wrack (Ascophyllum) has single large bladders in the middle of a strap without midrib."
+
+[build]
+closest = "giant_kelp"
+parts = ["thallus"]
+hard = "Repeated flat forking in one plane; bladders inside the strap on both sides of the midrib."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/104471922"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/175057442/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Ryan Hodnett (ryanhodnett)"
+sha256 = "efe53075f7d1ae6b9cbe37575e3e454ff5e6e017d6831e4c33631a90582b3665"
+width = 1024
+height = 683
+note = "One plant spread out in shallow clear water: flat reddish-brown straps forking again and again from one foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/337930487"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/614430348/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade (duarte)"
+sha256 = "55fda04663687cf18ae05d7599a69d18263e9c111afff42326a864c78085a2e8"
+width = 1024
+height = 768
+note = "Several plants at the water's edge, partly floating, with forked olive-brown tufts."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/98364384"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/163748752/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "0e98cdbc5b0e67c8f2d7b65582346cb3069dbfcfde02f7ae2a57a318b774be4d"
+width = 1024
+height = 683
+note = "Yellow-green forked straps with a clear midrib and pairs of round bladders on both sides of it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/36298674"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57348249/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "06129a59719db26f70bc3e1450faf64d404fe7754ce9b14b3589ba9c6c33dc7c"
+width = 683
+height = 1024
+note = "Swollen, warty, yellow-olive ends of the straps."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/60554393"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/96836654/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "b464e382d92ffa8d6c90ab9b36dfb63b427725092c775b59466e6bd65d48e2bc"
+width = 1024
+height = 683
+note = "Dark olive straps with groups of three and four large bladders at the forks."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/160397043"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/277163513/large.jpg"
+license = "CC BY 4.0"
+author = "Alison Copeland (bda_biodiversity)"
+sha256 = "604102f082aa43b6739c25523ef5e3909effbdc9941cdca342543706a4108fe3"
+width = 768
+height = 1024
+note = "Many straps lying in one direction, regular narrow forks and bladders in pairs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 1.0
+source = "https://www.seaweed.ie/descriptions/Fucus_vesiculosus.php"
+quote = "plants can reach up to 1 m on sheltered shores with many pairs of bladders while at the other extreme on exposed shores, plants rarely exceed 20 cm [length of the straps, which stand upright under water]"
+
+[[trait]]
+name = "thallus_width"
+unit = "m"
+min = 0.005
+max = 0.02
+source = "https://fr.wikipedia.org/wiki/Fucus_vesiculosus"
+quote = "rubans de 20 à 100 cm de long, pouvant atteindre 2 cm de large [up to 2 cm; the lower end is an estimate from photos]"
+
+[[trait]]
+name = "midrib_width"
+unit = "m"
+min = 0.00098
+max = 0.00202
+source = "https://ejournal.sinica.edu.tw/bbas/content/2009/2/Bot502-09/"
+quote = "Table 3, F. vesiculosus var. vesiculosus, MW: midrib width (mm): average 1.53, maximum 2.02, minimum 0.98"
+
+[[trait]]
+name = "receptacle_length"
+unit = "m"
+min = 0.0157
+max = 0.0345
+source = "https://ejournal.sinica.edu.tw/bbas/content/2009/2/Bot502-09/"
+quote = "Table 3, F. vesiculosus var. vesiculosus, LBR: length of the bigger receptacle (mm): average 21.41, maximum 34.48, minimum 15.67"
+
+[[trait]]
+name = "receptacle_width"
+unit = "m"
+min = 0.0107
+max = 0.0269
+source = "https://ejournal.sinica.edu.tw/bbas/content/2009/2/Bot502-09/"
+quote = "Table 3, F. vesiculosus var. vesiculosus, WBR: width of the bigger receptacle (mm): average 15.46, maximum 26.85, minimum 10.73"
+
+[[trait]]
+name = "receptacles_per_plant"
+unit = "count"
+min = 20
+max = 263
+source = "https://ejournal.sinica.edu.tw/bbas/content/2009/2/Bot502-09/"
+quote = "Table 3, F. vesiculosus var. vesiculosus, NREC: number of receptacles per thalli: average 77.78, maximum 263.15, minimum 19.85"

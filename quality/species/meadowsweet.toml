@@ -1,0 +1,156 @@
+species = "Filipendula ulmaria"
+genus = "Filipendula"
+name = "Meadowsweet"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Wet meadows, ditches, river banks and open wet woods across Europe and western Asia."
+spacing_m = [0.3, 0.8]
+
+[look]
+habit = "A tall clump of dark divided leaves with stiff reddish stems rising above them, each topped by a frothy, uneven, cream-coloured mass of tiny flowers."
+branching = "Stems upright, furrowed, simple or branched only near the top into the flower heads."
+bark = "none"
+leaves = "Divided into 2 to 5 pairs of large toothed oval leaflets 2 to 8 cm long, with tiny leaflets between the pairs, and a larger end leaflet cut into three to five lobes. Dark green and deeply veined above, whitish and downy below. Leaves from the root on long stalks, those on the stem smaller, with rounded toothed stipules."
+flowers_fruit = "June to September: irregular dense heads 5 to 25 cm long of countless cream-white flowers 5 to 10 mm across with long stamens that make them look fluffy; side branches overtop the middle. Fruit: small greenish pods twisted together in a spiral."
+seasons = "April to May: leaves crimson-tinged, then green. June to August: in flower. September: green to brown spiral seed heads. Winter: brown stems."
+recognise = ["frothy cream-white irregular flower heads", "leaves with large and tiny leaflets in turn", "big three- to five-lobed end leaflet", "reddish stiff stems in wet ground"]
+confused_with = "Goat's beard (Aruncus) has long finger-like spikes and leaves divided two or three times; hemlock and other umbellifers have flat umbels on ribs; dropwort has ferny leaves with many small leaflets."
+
+[build]
+closest = "common_yarrow"
+parts = ["leaf", "leaflet", "stem", "flower"]
+hard = "Thousands of tiny flowers with stamens in one head at a sensible triangle count."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/172336596"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/299161790/large.jpeg"
+license = "CC BY 4.0"
+author = "Екатерина Гущина (katto4ka)"
+sha256 = "f976bf505b2a355fb0ceabf9ac0956ef1a5cf8a3fdec739b6a4a6dd796b85445"
+width = 1024
+height = 576
+note = "Two clumps in a damp wood meadow: dark divided leaves below, tall stems, frothy white heads."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/52238472"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/83030945/large.jpg"
+license = "CC0 1.0"
+author = "Felix Zareie-Vaux (fvaux)"
+sha256 = "4dae8e6de581131d4e2e57b61ff8036b492b109d1689102330c14b81b2ecad9c"
+width = 615
+height = 1024
+note = "Stem with cream flower heads above and greenish fruit heads beside them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/28325333"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/44133564/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "912762095bad850fd43f1cbbd39c9a32d077160089a8e12014db14dbf7d2e74c"
+width = 768
+height = 1024
+note = "Lower leaf with a large three-lobed end leaflet, pairs of toothed leaflets and tiny ones between them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/14683924"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/21891503/large.jpg"
+license = "CC0 1.0"
+author = "Anthony O'Leary (olearam)"
+sha256 = "0ac9f943acd82a0ea11f7259fdbb2d887c3026f29a3587386d128ad33a6f4452"
+width = 1024
+height = 768
+note = "Stem leaves with sharply double-toothed leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/28325333"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/44133403/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "1a7be465b6493820feac94dfaa6f7a24f487395bc7b3c98b20e1d0ca57ed99b2"
+width = 1024
+height = 768
+note = "Head with many round cream buds and the first open flowers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/223949281"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/396861246/large.jpeg"
+license = "CC BY 4.0"
+author = "Hanna U. (kuldkollane)"
+sha256 = "402d88cc02c261e22137b8da4f92cabdf5b7bd126fa2d734236258d243f95d81"
+width = 768
+height = 1024
+note = "Open flowers with long stamens in dense uneven heads, reddish-brown stalk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/14683924"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/21891523/large.jpg"
+license = "CC0 1.0"
+author = "Anthony O'Leary (olearam)"
+sha256 = "b5f6676403fec6f486ded9056008073ac48850655665b4e42a88f011d72a040f"
+width = 1024
+height = 768
+note = "Heads in late flower beside green fruit heads."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 2.0
+source = "https://treatment.plazi.org/GgServer/xhtml/03B0402CFFD9E370F8BBF95ED79CF496"
+quote = "Pubescent to tomentose; stems 50-200 cm, simple or branched, leafy"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://treatment.plazi.org/GgServer/xhtml/03B0402CFFD9E370F8BBF95ED79CF496"
+quote = "Basal leaves with up to 5 pairs of large leaflets; large leaflets 2-8 cm, ovate-oblong to ovate-suborbicular"
+
+[[trait]]
+name = "end_leaflet_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Filipendula_ulmaria"
+quote = "Terminal leaflets are large, 4–8 cm long, and three- to five-lobed."
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.05
+max = 0.25
+source = "https://treatment.plazi.org/GgServer/xhtml/03B0402CFFD9E370F8BBF95ED79CF496"
+quote = "Inflorescence 5-25 cm, usually longer than wide."
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.002
+max = 0.005
+source = "https://treatment.plazi.org/GgServer/xhtml/03B0402CFFD9E370F8BBF95ED79CF496"
+quote = "Petals 5(-6), 2-5 mm; stamens exceeding petals."
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/meadowsweet/"
+quote = "Each single flower is only 5-10mm in diameter."
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 2
+max = 5
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37974"
+quote = "pinnate with 2-5 pairs of main leaflets with smaller ones inbetween"

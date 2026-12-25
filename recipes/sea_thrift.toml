@@ -1,0 +1,159 @@
+# Sylva Species Recipe — Sea Thrift (Armeria maritima) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/sea_thrift.toml.
+id = "sea_thrift"
+display_name = "Sea Thrift (Armeria maritima)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 9415
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.2                      # top of the tallest stem (m)
+crown_radius = 0.12
+crown_base = 0.0
+trunk_radius = 0.0008                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.02
+rate = 1.6
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.13, 0.19, 0.075]
+crevice_color = [0.0715, 0.1045, 0.0413]
+upper_color = [0.13, 0.19, 0.075]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.062
+leaf_width = 0.0013
+twig_length = 0.3
+summer_color = [0.075, 0.145, 0.042]
+spring_color = [0.085, 0.165, 0.045]
+autumn_color = [0.085, 0.14, 0.045]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# Round pink heads on straight bare stalks, like pins in a tight cushion of fine evergreen leaves.
+[forb]
+seasons = ["bloom", "ripe", "ripe", "leafy"]
+dry_color = [0.40, 0.29, 0.17]
+ripe_dry = 0.05
+foot = 0.085
+veins = [1.0, 1.0, 0.0]
+
+[forb.leaf.needle]
+outline = [[0.0, 0.0, 0.9], [0.5, 0.5, 1.0], [0.92, 0.92, 0.8], [1.0, 1.0, 0.25]]
+bend = 34.0
+late = 0.9
+fold = 26.0
+twist = 20.0
+rib = [0.0, 0.0]
+grid = [6, 1]
+[[forb.tuft]]
+leaf = "needle"
+count = 58.0
+leaves = 24.0
+rise = [10.0, 84.0]
+scale = [1.0, 0.72]
+radius = 0.0022
+lean = [0.0, 34.0]
+variants = 5
+[[forb.tuft]]                        # old brown leaves underneath
+leaf = "needle"
+count = 12.0
+leaves = 12.0
+rise = [2.0, 26.0]
+scale = [0.9, 0.7]
+radius = 0.002
+ring = [0.4, 1.0]
+dry = 1.0
+variants = 2
+
+[[forb.stem]]
+count = 26.0
+height = [0.74, 0.99]
+radius = [1.0, 0.8]
+ring = [0.0, 0.9]
+lean = [1.0, 16.0]
+bow = 5.0
+crooked = 0.012
+variants = 8
+[[forb.stem.head]]                   # papery cup and the sheath that hangs down round the stalk
+kind = "single"
+open = "cup"
+bud = "cup"
+fruit = "cup"
+[[forb.stem.head]]
+kind = "umbel"
+count = 40.0
+stalk = [0.0052, 0.0072]
+stalk_radius = 0.0009
+stalk_color = [0.46, 0.17, 0.27]
+angle = [104.0, 0.0]
+open = "flower"
+bud = "bud"
+fruit = "husk"
+shown = [0.0, 0.93]
+stray = 12.0
+
+[[forb.bloom.cup.solid]]
+profile = [[0.0010, -0.014], [0.0016, -0.013], [0.0014, -0.002], [0.0030, 0.0], [0.0062, 0.0015], [0.0072, 0.0036], [0.0040, 0.0048]]
+sides = 9
+rough = 0.08
+color = [0.26, 0.155, 0.080]
+top_color = [0.44, 0.27, 0.17]
+[[forb.bloom.flower.petals]]
+count = 5.0
+size = [0.0046, 0.0036]
+vary = 0.12
+shape = [[0.0, 0.30], [0.6, 1.0], [1.0, 0.62]]
+radius = [0.0004, 0.0004]
+height = [0.0, 0.0]
+rise = [36.0, 36.0]
+bend = [22.0, 22.0]
+color = [0.60, 0.17, 0.35]
+foot_color = [0.44, 0.06, 0.20]
+foot = 0.35
+grid = [3, 2]
+[[forb.bloom.flower.florets]]
+count = 3.0
+core = [0.0005, 0.0002]
+length = [0.0032, 0.0032]
+width = 0.0006
+shape = [0.6, 0.6, 1.6]
+color = [0.78, 0.48, 0.58]
+tip_color = [0.80, 0.72, 0.46]
+sides = 3
+[[forb.bloom.bud.solid]]
+profile = [[0.0006, -0.001], [0.0014, 0.0012], [0.0011, 0.0032], [0.0002, 0.0042]]
+sides = 5
+color = [0.44, 0.20, 0.18]
+top_color = [0.66, 0.18, 0.36]
+[[forb.bloom.husk.petals]]
+count = 5.0
+size = [0.0042, 0.0026]
+shape = [[0.0, 0.4], [0.6, 1.0], [1.0, 0.2]]
+radius = [0.0004, 0.0004]
+height = [0.0, 0.0]
+rise = [58.0, 58.0]
+bend = [4.0, 4.0]
+color = [0.55, 0.44, 0.32]
+edge_color = [0.68, 0.58, 0.46]
+grid = [2, 2]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.13, 0.26]
+leaf_length = [0.045, 0.08]
+stem_count = [17, 36]

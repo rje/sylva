@@ -1,0 +1,156 @@
+species = "Spartina alterniflora"
+genus = "Spartina"
+name = "Smooth cordgrass"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "The low, daily flooded part of Atlantic salt marshes of North America, where it covers whole marshes alone; invasive on other coasts."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "An open to dense stand of stiff upright stems from creeping rootstocks, all of much the same height, each with a few long flat blades that arch away and taper to a thread. Tall and robust beside creeks, knee-high and thin on the marsh plain. Not a tussock."
+branching = "Unbranched stems, thick and spongy at the foot, joined under the mud."
+bark = "none"
+leaves = "Flat smooth blades up to 60 cm long and 4 to 15 mm wide, set alternately up the stem in two rows at a rising angle, tapering evenly to a long inrolled tip; green to grey-green, sheaths smooth and often tinged purple at the foot."
+flowers_fruit = "July to October: a narrow, stiff, pale straw-coloured spike-like panicle 10 to 40 cm long made of 5 to 20 thin branches pressed close to the axis, spikelets flat in two rows on one side."
+seasons = "May: new shoots among last year's stubble. June to August: bright green. September to October: straw-coloured heads, the marsh turns golden. Winter: grey-brown dead stems, broken off by tides."
+recognise = ["narrow stiff pale flower spikes with branches pressed to the axis", "long flat tapering blades on thick upright stems", "even stand in tidal mud, not a tussock"]
+confused_with = "Saltmeadow hay (Spartina patens) is thin, knee-high and lies in swirls; common reed has a broad feathery plume; big cordgrass (Spartina cynosuroides) has rough-edged leaves and an open spreading panicle."
+
+[build]
+closest = "common_reed"
+parts = ["stem", "leaf", "flower"]
+hard = "The panicle branches must lie close to the axis."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/69641241"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/113042900/large.jpg"
+license = "CC0 1.0"
+author = "Austin Pursley (autrpy)"
+sha256 = "c906a6f2692cb154ec002434b7bacbe5050059206aaaef8b40224258f8c0aa05"
+width = 1024
+height = 768
+note = "Dense stand of one height along a tidal creek, bright green, one narrow flower spike."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/68365705"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110680185/large.jpg"
+license = "CC BY 4.0"
+author = "Jody Shugart (terrapinjoe)"
+sha256 = "204ff871e31419e82f52cb9eff9f7663b5d54f7318ab3856a126ae7bb75c66c1"
+width = 768
+height = 1024
+note = "Single plant on sand with a tall flowering stem."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/68365705"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110680192/large.jpg"
+license = "CC BY 4.0"
+author = "Jody Shugart (terrapinjoe)"
+sha256 = "09775b21f4f782e48aa8bc672f6a021bc3589fd61cb1868038941a8548ca59e5"
+width = 768
+height = 1024
+note = "Foot of a plant: reddish stem and long flat tapering leaves in two rows."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/389957987"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/714363152/large.jpg"
+license = "CC BY 4.0"
+author = "Shanze Yoell (shanzeyoell)"
+sha256 = "75359e75be2d692579ace7509f39d29bbd823eebdc7e6f074d3e0858643894bd"
+width = 768
+height = 1024
+note = "Narrow spike in flower held in a hand."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/389957987"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/714363155/large.jpg"
+license = "CC BY 4.0"
+author = "Shanze Yoell (shanzeyoell)"
+sha256 = "962f54a03f28db81485c415955a4ece41def1f53ecd134c14f689a851f6796d9"
+width = 768
+height = 1024
+note = "Close view of the spike with white anthers and feathery stigmas between pressed spikelets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/131568940"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/223921398/large.jpg"
+license = "CC BY 4.0"
+author = "Ryan F. Mandelbaum (ryanfm)"
+sha256 = "8309f3f1eea2d376b6330f2dcc572d209296370723eecc7950874637df2fc1aa"
+width = 768
+height = 1024
+note = "Two flower spikes in front of tufts standing on mud."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/424349"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/534705/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "15942aea33162c4b1abdb3c90720987fe12c65a98a8d92b9199a24d2277b059c"
+width = 358
+height = 480
+note = "Stand in autumn colours with ripe spikes."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 1.5
+source = "https://www.dnr.sc.gov/marine/mrri/acechar/speciesgallery/Plants/SmoothCordgrass/index.html"
+quote = "20-150 cm (8-60 in) tall, and the stems are erect."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://gobotany.nativeplanttrust.org/species/spartina/alterniflora/"
+quote = "Leaf blade length: Up to 60 cm [the lower end is an estimate]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.004
+max = 0.015
+source = "https://www.dnr.sc.gov/marine/mrri/acechar/speciesgallery/Plants/SmoothCordgrass/index.html"
+quote = "Leaf blades are 4-15 mm wide, and the margins are smooth to somewhat scabrid."
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://gobotany.nativeplanttrust.org/species/spartina/alterniflora/"
+quote = "Inflorescence length: 100–400 mm"
+
+[[trait]]
+name = "panicle_branch_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://gobotany.nativeplanttrust.org/species/spartina/alterniflora/"
+quote = "Inflorescence branch length: 5–15 cm"
+
+[[trait]]
+name = "panicle_branches"
+unit = "count"
+min = 5
+max = 20
+source = "https://plant-directory.ifas.ufl.edu/plant-directory/spartina-alterniflora/"
+quote = "inflorescence spike-like, to 16 in. long, having 5-20 spike-like branches to 5 in. long, branches pressed to the axis and overlapping"
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.008
+max = 0.014
+source = "https://gobotany.nativeplanttrust.org/species/spartina/alterniflora/"
+quote = "Spikelet length: 8–14 mm"

@@ -1,0 +1,148 @@
+species = "Sagittaria latifolia"
+genus = "Sagittaria"
+name = "Broadleaf arrowhead"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Shallow water and mud at the edges of ponds, slow rivers, ditches and marshes of North America."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "A clump of large arrowhead-shaped leaves, each standing up on its own long spongy stalk from the root, with one or a few leafless flower stems among them about as high as the leaves. Open below, leafy at the top."
+branching = "No stem above ground; flower stems may have one or two side branches low in the flower head."
+bark = "none"
+leaves = "Arrow-shaped: a pointed blade with two long, sharp, backward lobes about as long as the rest, 10 to 36 cm long over all and 8 to 25 cm across; very variable, sometimes narrow. Smooth-edged, hairless, mid-green, with veins that run in curves from the stalk to the tips. Leaf stalk 15 to 45 cm, thick, angled."
+flowers_fruit = "July to September: whorls of three flowers, three to nine whorls one above another. Each flower has three broad, rounded, pure white petals 1 to 2 cm long; the upper flowers have a tuft of yellow stamens, the lower ones a green ball that becomes a round head of flat seeds."
+seasons = "May: first leaves, often strap-like under water. June to September: full height, in flower. October: leaves yellow and collapse, brown seed balls. Winter: only tubers in the mud."
+recognise = ["large arrow-shaped leaves with long back lobes", "white three-petalled flowers in whorls of three", "round green seed balls below the flowers", "standing in shallow water"]
+confused_with = "Common arrowhead of Europe (Sagittaria sagittifolia) has a dark purple spot at the foot of the petals; arrow arum (Peltandra) has a leaf with one strong midrib and a green spathe; pickerelweed has blue spikes and heart-shaped leaves."
+
+[build]
+closest = "marsh_marigold"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "Back lobes as long as the blade: the outline reaches far behind the stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/171878622"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/298298722/large.jpg"
+license = "CC BY 4.0"
+author = "Scott Morris (dsmorris)"
+sha256 = "242aeb9f1b431700852fb3ed93e27d4580033545189fd43196441b4b46b42b8e"
+width = 836
+height = 1024
+note = "Small plant standing in shallow water, three arrow-shaped leaves on upright stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/311560569"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/562434199/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "5839f912f0ae66db4b09277eeac35f8c46d937758e5c8d3fceaa8d4309997e49"
+width = 768
+height = 1024
+note = "Tuft from above with broad arrow-shaped leaves and one white flower."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/309860234"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/559194335/large.jpg"
+license = "CC0 1.0"
+author = "Tim Kirsten (tim_kirsten)"
+sha256 = "381eff90148877cb0422007b18de30def84043553c9d59ea44159cefa42f6eb9"
+width = 768
+height = 1024
+note = "Leaf held up by its stalk: blade with two long pointed lobes that reach back."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/88930077"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/146797037/large.jpeg"
+license = "CC0 1.0"
+author = "John Brown (jbds)"
+sha256 = "8fae8cab9643b227555319fa8a16fa4c5a705c0db6e8ae01b0047aaa776d8f2b"
+width = 768
+height = 1024
+note = "Large broad leaf with veins that curve from the stalk into the tip and the lobes."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/4426350"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5324512/large.jpeg"
+license = "CC BY 4.0"
+author = "Cleveland Powell (prairie_rambler)"
+sha256 = "cf66b2ced6f1287c58a4752acfe73c28c5ca080c6f57fe047992b4505024af49"
+width = 576
+height = 1024
+note = "Flower stem with whorls of three: buds at the top, white flowers, young fruits below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/126869894"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/215270052/large.jpeg"
+license = "CC0 1.0"
+author = "Allan Harris (allan7)"
+sha256 = "0a0673b9329630ddd7214bf8ff270c2cabe972149217023216575b39414321ae"
+width = 1024
+height = 683
+note = "Two flowers with three round white petals and a yellow centre."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/318527210"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/575683308/large.jpg"
+license = "CC0 1.0"
+author = "Bruce Cook (raffib128)"
+sha256 = "7d953abb26e70eed43764d44550879102013bc521c4e18cf67f905cdc6090a14"
+width = 1014
+height = 1024
+note = "Whorl of three green, bumpy fruit balls on short stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.305
+max = 1.22
+source = "https://www.minnesotawildflowers.info/flower/broad-leaf-arrowhead"
+quote = "Plant height: 1 to 4 feet [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.356
+source = "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm"
+quote = "Mature leaves are 4-14\" long and 3-10\" across [converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.076
+max = 0.254
+source = "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm"
+quote = "Mature leaves are 4-14\" long and 3-10\" across [converted]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.152
+max = 0.457
+source = "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm"
+quote = "The ascending petioles of the leaves are 6-18\" long and rather stout [converted]"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://gobotany.nativeplanttrust.org/species/sagittaria/latifolia/"
+quote = "Flower petal length: 10–20 mm"
+
+[[trait]]
+name = "whorls_per_raceme"
+unit = "count"
+min = 3
+max = 9
+source = "https://www.illinoiswildflowers.info/wetland/plants/cm_arrowhead.htm"
+quote = "The terminal raceme typically has 3-9 whorls of flowers"
