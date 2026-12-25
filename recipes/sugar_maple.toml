@@ -1,0 +1,124 @@
+# Sugar Maple (Acer saccharum). Dense egg-shaped crown on rising limbs, five-lobed leaves with few long points, glowing orange in autumn.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "sugar_maple"
+display_name = "Sugar Maple (Acer saccharum)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 31013
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 28.0                     # full height (m)
+crown_radius = 7.0                # horizontal crown radius (m)
+crown_base = 0.17                 # height share where limbs begin
+trunk_radius = 0.345               # base trunk radius (m)
+max_branches = 1300               # detail of the crown: about three points of light each
+gnarl = 0.34                      # crookedness [0..1]
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"           # drawn bark
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.87
+displacement_amp = 0.014          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.2                   # moss at the foot [0..1]
+base_color = [0.2, 0.175, 0.15]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.075, 0.06, 0.05]# cracks
+upper_color = [0.27, 0.25, 0.22]  # upper trunk and limbs
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 29.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "maple_palmate"      # which vein map and twig builder
+deciduous = true
+prototype_count = 14
+leaves_per_prototype = 20         # leaves per metre of shoot
+leaf_length = 0.135               # leaf length without its stalk (m)
+leaf_width = 0.145                # leaf width (m)
+twig_length = 0.6                 # length of a twig (m)
+canopy_density = 1.05             # twigs per fork of the outer branches
+summer_color = [0.052, 0.125, 0.028]
+spring_color = [0.2, 0.31, 0.05]
+autumn_color = [0.64, 0.145, 0.02]
+sss_color = [0.34, 0.48, 0.09]    # light through the leaf
+roughness = 0.45
+twig_color = [0.19, 0.12, 0.08]
+
+[broadleaf.crown]
+fork = 1.05                       # lowest limb at this share of crown_base
+leader = 0.4                      # height share up to which one stem runs
+limbs = [7, 10]                   # main limbs
+limb_rise = [0.95, 1.1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.4
+arch = 0.1
+belt = 0.36                       # height of the widest part of the crown
+dome = 0.44                       # below 0.5 a full dome, above it a cone
+billows = 28
+billow_size = [0.2, 0.34]
+gaps = 0.06                       # share of missing billows
+inner = 0.12
+skirt = [1.5, 0.95]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0055
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.6]
+radius = [0.0036, 0.002]
+wander = 0.07
+opposite = true
+leaf_angle = 60.0
+leaf_hang = 0.25
+flat = 0.35                       # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { lobes = [[-98, 0.5, 0.3], [-49, 0.88, 0.5], [0, 1.0, 0.56], [49, 0.88, 0.5], [98, 0.5, 0.3]], web = 0.5 }
+petiole = 0.06                    # leaf stalk (m)
+fold = [0.02, 0.14]
+sag = [0.03, 0.2]
+teeth = { count = 2, depth = 0.42, lean = 0.8 }
+petiole_color = [0.26, 0.22, 0.07]
+under = [0.13, 0.2, 0.09]         # paler lower side
+
+[[broadleaf.fruit]]
+kind = "key"
+length = 0.032
+width = 0.0095
+count = [4, 8]
+stalk = 0.045
+every = 1.0
+everywhere = 0.1
+summer = [0.2, 0.28, 0.07]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.05
+width = 0.012
+count = [3, 5]
+stalk = 0.03
+every = 3.0
+everywhere = 0.6
+spring = [0.5, 0.5, 0.1]
+
+[individuals]
+height = [20.5, 32.0]
+crown_radius = [4.9, 8.0]
+trunk_radius = [0.33, 0.37]
+leaf_length = [0.122, 0.165]
+leaf_width = [0.13, 0.176]
+petiole_length = [0.056, 0.078]
