@@ -258,7 +258,10 @@ pub fn scaled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draf
     // Brown below, green where the scales are still alive.
     let green = 5;
     t.wood(&axis[..=green], 0.0022, thick * 1.7, wood);
-    cord(&mut t, &axis[green - 1..], thick * 1.9, thick * 1.1, recipe.foliage.leaf_length * 3.0);
+    let step = recipe.foliage.leaf_length * 3.0;
+    cord(&mut t, &axis[green - 1..], thick * 1.9, thick * 1.1, step);
+    // Side shoots start on the line as it is drawn, not on the curve it cuts short.
+    let axis: Vec<Vec3> = axis[..green - 1].iter().copied().chain(drawn(&axis[green - 1..], step)).collect();
     let n = match (draft, fruiting) {
         (true, _) => 6,
         (_, true) => 7,
@@ -274,7 +277,7 @@ pub fn scaled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draf
         let d = (tan * t.rng.range(0.75, 1.05) + out * 0.70).normalize_or(tan);
         // Every shoot turns up as it grows.
         let side: Vec<Vec3> = (0..=5).map(|k| k as f32 / 5.0).map(|s| foot + d * (l * s) + Vec3::Y * (0.26 * l * s * s)).collect();
-        spray(&mut t, &side, thick);
+        let side = spray(&mut t, &side, thick);
         if berries {
             hang_berries(&mut t, &side);
         }
@@ -333,11 +336,13 @@ fn in_plane(out: Vec3, sideways: Vec3, i: usize, flat: f32) -> Vec3 {
     out.lerp(side, flat).normalize_or(side)
 }
 
-/// A side shoot: a cord with shorter cords on all sides, the longer ones forked again.
-fn spray(t: &mut Twig, pts: &[Vec3], thick: f32) {
+/// A side shoot: a cord with shorter cords on all sides, the longer ones forked again. Gives back the line it is drawn along.
+fn spray(t: &mut Twig, pts: &[Vec3], thick: f32) -> Vec<Vec3> {
     let scale = t.recipe.foliage.leaf_length;
     let whole = t.lush > 0.80 && !t.draft;
-    cord(t, pts, thick * 1.45, thick * 1.05, if whole { scale * 2.0 } else { scale * 5.0 });
+    let step = if whole { scale * 2.0 } else { scale * 5.0 };
+    cord(t, pts, thick * 1.45, thick * 1.05, step);
+    let pts = &drawn(pts, step)[..];
     let len = length(pts);
     let forks = t.recipe.foliage.leaves_per_prototype as f32 * if t.draft { 0.35 } else if whole { 1.0 } else { 0.6 };
     let n = (len * forks).round().max(1.0) as u32;
@@ -352,7 +357,9 @@ fn spray(t: &mut Twig, pts: &[Vec3], thick: f32) {
         let l = (len * (1.0 - u) * 0.42 + 0.009).min(0.045) * t.rng.range(0.65, 1.2);
         let d = (tan * 0.95 + out * 0.75 + Vec3::Y * 0.15).normalize_or(tan);
         let sub = [foot, foot + d * (l * 0.5), foot + d * l + Vec3::Y * (l * 0.14)];
-        cord(t, &sub, thick * 1.15, thick * 0.95, if whole { scale * 2.0 } else { l });
+        let step = if whole { scale * 2.0 } else { l };
+        cord(t, &sub, thick * 1.15, thick * 0.95, step);
+        let sub = drawn(&sub, step);
         if l > 0.016 && !t.draft {
             let m = (l * forks * 1.1) as u32;
             for k in 0..m {
@@ -366,6 +373,19 @@ fn spray(t: &mut Twig, pts: &[Vec3], thick: f32) {
             }
         }
     }
+    pts.to_vec()
+}
+
+/// How many rings `cord` puts on a line, and how far along the last one stands. It keeps back from the tip, which closes to a point.
+fn rings(len: f32, step: f32) -> (u32, f32) {
+    let n = (len / step).round().max(1.0) as u32;
+    (n, 1.0 - (0.4 / n as f32).min(0.0025 / len.max(0.001)))
+}
+
+/// The line that `cord` really draws: straight from ring to ring, and on to the tip.
+fn drawn(pts: &[Vec3], step: f32) -> Vec<Vec3> {
+    let (n, end) = rings(length(pts), step);
+    (0..=n).map(|k| sample_poly(pts, k as f32 / n as f32 * end)).chain(pts.last().copied()).collect()
 }
 
 /// A shoot hidden by scales: three-sided, each ring of corners turned against the last. A ring every `step`.
@@ -376,7 +396,7 @@ fn cord(t: &mut Twig, pts: &[Vec3], r0: f32, r1: f32, step: f32) {
     // Where no light gets in, fewer and thicker cords stand for all.
     let fat = if whole { 1.15 } else { 1.65 };
     let len = length(pts);
-    let n = (len / step).round().max(1.0) as u32;
+    let (n, end) = rings(len, step);
     let base = f.color_for_season(t.season);
     let tint = leaf_tint(f, t.season, base, 0.5, false, &mut t.rng);
     // Growing ends are paler; toward spring they are yellow with pollen.
@@ -388,8 +408,6 @@ fn cord(t: &mut Twig, pts: &[Vec3], r0: f32, r1: f32, step: f32) {
     let across_foot = across(tangent(pts, 0.0)).0;
     let m = &mut t.out.foliage;
     let b = m.positions.len() as u32;
-    // The last ring stands back from the tip, which closes to a point.
-    let end = 1.0 - (0.4 / n as f32).min(0.0025 / len.max(0.001));
     for k in 0..=n {
         let u = k as f32 / n as f32 * end;
         let (p, tan) = (sample_poly(pts, u), tangent(pts, u));
