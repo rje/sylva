@@ -890,7 +890,7 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 | `neck` | number |  | How far a fruit narrows toward its stalk: 0 = round, 0.8 = a pear. |
 | `tip` | number |  | Length of the nipple at its far end, as a share of the fruit's length: about 0.1 on a lemon. |
 | `furrow` | number |  | Depth of the furrow down one side, as on a peach, as a share of the radius. |
-| `blush` | 3 numbers |  | Colour of the side that ripened in the sun. |
+| `blush` | 3 numbers |  | Colour of the side that ripened in the sun. On a flower, that of the feet of its petals. |
 | `cap` | (number, 3 numbers) |  | The cup of an acorn: its share of the length, and its colour. |
 | `spines` | (whole number, number) |  | Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers. |
 | `stout` | number |  | Width of those spines at their foot, as a share of their length: 0 = thin bristles, about 0.6 = the cones on a durian. |

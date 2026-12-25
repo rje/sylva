@@ -284,12 +284,18 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
     let hold = form.hold.unwrap_or(if form.kind.petalled() { FruitHold::Spray } else { FruitHold::Loose });
     // The common stalk of a panicle stands up or arches down.
     let axis = (spray * 0.45 + down).normalize_or(down);
+    // That of a spike sets out with the shoot and bends the way its flowers are pulled.
+    let raceme = hold == FruitHold::Spray && form.kind.petalled();
+    let spike: Vec<Vec3> = (0..=5).map(|i| i as f32 / 5.0).map(|s| at + (spray * (s - 0.45 * s * s) + down * (0.55 * s * s)) * form.stalk).collect();
+    if raceme {
+        t.wood(&spike, 0.0007 + 0.003 * form.stalk, 0.0005, green);
+    }
     if hold == FruitHold::Panicle {
         t.wood(&[at, at + axis * (form.stalk * 0.5), at + axis * form.stalk], 0.0009 + 0.004 * form.stalk, 0.0005, green);
     }
     for k in 0..n {
         let a = spin + k as f32 * 2.399_963;
-        let ring = flat * a.cos() + up * a.sin();
+        let mut ring = flat * a.cos() + up * a.sin();
         let (len, r) = (form.length * t.rng.range(0.88, 1.1), form.width * 0.5 * t.rng.range(0.92, 1.08));
         let color = color * t.rng.range(0.82, 1.18);
         // Flowers sit along a common stalk, everything else hangs on its own.
@@ -307,8 +313,16 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                 (at + axis * (form.stalk * (0.12 + 0.88 * along)), out, form.stalk * 0.17 * (1.15 - along) * t.rng.range(0.6, 1.2), 0.1)
             }
         };
-        let first = at + set_out * half;
-        let foot = first + (set_out * 0.4 + down * sink).normalize_or(down) * half;
+        let mut first = at + set_out * half;
+        let mut foot = first + (set_out * 0.4 + down * sink).normalize_or(down) * half;
+        if raceme {
+            // Each flower has a short stalk of its own, longest at the foot of the spike.
+            let u = 0.18 + 0.82 * along;
+            let (x, z) = tangent(&spike, u).any_orthonormal_pair();
+            first = sample_poly(&spike, u);
+            ring = x * a.cos() + z * a.sin();
+            foot = first + (ring + tangent(&spike, u) * 0.5).normalize() * ((form.stalk * 0.08 + len * 0.3) * (1.2 - 0.6 * along));
+        }
         // A heavy fruit pulls its cord straight.
         let hang = (down + ring * if form.wood.is_some() && n == 1 { 0.04 } else { 0.25 }).normalize_or(down);
         // Two big fruit never fill the same place.
@@ -320,7 +334,8 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
             t.big.push((middle, r));
         }
         if form.stalk > 0.0 {
-            t.wood(&[at, first, foot], 0.0006, 0.0005, green);
+            let own = [at, first, foot];
+            t.wood(if raceme { &own[1..] } else { &own }, 0.0006, 0.0005, green);
         }
         let m = &mut t.out.accent;
         // Fruit the size of an orange needs more sides to look round.
@@ -354,7 +369,7 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                 }
             }
             FruitKind::Blossom if form.tube > 0.0 => {
-                let nod = (set_out - SKY * 0.5).normalize_or(set_out);
+                let nod = if form.upright && n == 1 { spray * 0.4 + SKY } else { set_out - SKY * 0.5 }.normalize_or(set_out);
                 trumpet(m, foot - nod * 0.0005, nod, [len, r], form, color);
             }
             FruitKind::Pea => {
@@ -362,7 +377,9 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                 pea_flower(m, foot - face * 0.0005, face, [len, r], color, form.center.map_or(color * 0.5, Vec3::from_array));
             }
             FruitKind::Blossom => {
-                let open = (spray * 0.4 + ring).normalize_or(ring);
+                // A single flower can stand up on its twig; those of a bunch look every way.
+                let open = if form.upright && n == 1 { spray * 0.4 + ring * 0.15 + SKY } else { spray * 0.4 + ring }.normalize_or(ring);
+                let foot_color = form.blush.map_or(color, |c| Vec3::from_array(c) * (color.y / form.color(t.season).map_or(color.y, |c| c.y).max(1e-3)));
                 let (x, z) = open.any_orthonormal_pair();
                 for p in 0..form.petals {
                     let a = p as f32 / form.petals as f32 * TAU;
@@ -372,13 +389,18 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                     let row = |y: f32, w: f32| Row {
                         at: foot + (out * (y * (1.0 - 0.62 * cup * y)) + open * (0.25 * y * y + 0.85 * cup * y)) * len,
                         side,
-                        up: open,
+                        // The edges bend to the inside of the cup.
+                        up: (open - out * cup).normalize_or(open),
                         left: r * w,
                         right: r * w,
                     };
                     // Five or more petals are rounded, with a small notch left between them.
-                    let rows: &[Row] = if form.petals > 4 { &[row(0.0, 0.3), row(0.5, 0.9), row(0.8, 0.85), row(1.0, 0.25)] } else { &[row(0.0, 0.4), row(0.55, 1.0), row(1.0, 0.0)] };
-                    lamina(m, rows, 0.1, 2, |_, _| color, |_| 1.0);
+                    let rows: &[Row] = if len > 0.03 && !t.draft {
+                        // Big petals need more rows to look round.
+                        let w = if form.petals > 4 { [0.28, 0.55, 0.82, 0.98, 1.0, 0.8, 0.22] } else { [0.35, 0.62, 0.88, 1.0, 0.92, 0.62, 0.12] };
+                        &[0.0, 0.16, 0.35, 0.56, 0.75, 0.91, 1.0].iter().zip(w).map(|(y, w)| row(*y, w)).collect::<Vec<_>>()
+                    } else if form.petals > 4 { &[row(0.0, 0.3), row(0.5, 0.9), row(0.8, 0.85), row(1.0, 0.25)] } else { &[row(0.0, 0.4), row(0.55, 1.0), row(1.0, 0.0)] };
+                    lamina(m, rows, if len > 0.03 { 0.1 + 0.3 * cup } else { 0.1 }, 2, |y, _| foot_color.lerp(color, (y / 0.8).min(1.0)), |_| 1.0);
                 }
                 bead(m, foot, open, [len * 0.6, len * 0.22], [3, 5], 0.0, form.center.map_or(Vec3::new(0.62, 0.48, 0.10), Vec3::from_array));
             }

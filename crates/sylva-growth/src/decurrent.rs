@@ -467,7 +467,8 @@ fn light_cloud(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread
         let s = (1.0 - y * y).max(0.0).powf(form.dome);
         let size = rng.range(form.billow_size[0], form.billow_size[1]);
         let far = 1.0 - size * 0.95;
-        let tall = 1.0 - size * 0.95 * form.billow_flat;
+        // The billows of a column are small against its height and reach up to its top.
+        let tall = 1.0 - size * 0.95 * form.billow_flat * (2.1 * wide / half).min(1.0);
         let bulge = rng.range(0.74, 1.0);
         let c = Vec3::new(a.cos() * s * wide * far * bulge, belt + y * tall * bulge * if y > 0.0 { top - belt } else { belt - low }, a.sin() * s * wide * far * bulge);
         billows.push((c, size * wide.min(half * 1.25)));

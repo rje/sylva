@@ -346,7 +346,7 @@ pub struct FruitForm {
     /// Depth of the furrow down one side, as on a peach, as a share of the radius.
     #[serde(default)]
     pub furrow: f32,
-    /// Colour of the side that ripened in the sun.
+    /// Colour of the side that ripened in the sun. On a flower, that of the feet of its petals.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub blush: Option<[f32; 3]>,
     /// The cup of an acorn: its share of the length, and its colour.
