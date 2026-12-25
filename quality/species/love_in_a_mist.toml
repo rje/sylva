@@ -1,0 +1,149 @@
+species = "Nigella damascena"
+genus = "Nigella"
+name = "Love-in-a-mist"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Fields, olive groves, waste ground and stony places from southern Europe and North Africa to south-west Asia; sown in gardens everywhere and coming up again by itself."
+spacing_m = [0.1, 0.3]
+
+[look]
+habit = "A slender, upright, airy annual, knee-high at most, with one or a few thin stems that branch in the upper part. Many stand together and make a green haze with flowers in it."
+branching = "Thin, straight, grooved stems with a few side branches at a narrow angle; each ends in one flower."
+bark = "none"
+leaves = "Divided two or three times into hair-fine, forked threads about 1 mm wide, bright green and soft, like fennel; alternate, 2 to 16 cm long."
+flowers_fruit = "May to July: flowers 3 to 5 cm across with 5 to 10 pointed sky-blue sepals (also white, pink or deep blue) round a dark ring of stamens and a green pistil with 5 upright curved horns, all in a ring of thread-like forked bracts. Then an inflated, egg-shaped capsule of 1 to 3.5 cm, green with purple bands, later straw-coloured, with 5 horns, in the same nest of threads."
+seasons = "Autumn or spring: seedlings. April: feathery leaves. May to July: flowers. July to September: capsules, the plant dries to straw. Winter: dry stems or nothing."
+recognise = ["sky-blue flower in a nest of green threads", "leaves cut to hair-fine threads", "blown-up capsule with five horns", "dark stamens round a green horned pistil"]
+confused_with = "Cornflower has ragged trumpets on a scaly head and plain narrow leaves; black cumin (Nigella sativa) has no ring of bracts; cosmos and larkspur have fine leaves but no nest round the flower."
+
+[build]
+closest = "cornflower"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Forked threads of 1 mm for the leaves and round every flower, without making the plant heavy."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/188753353"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/330451225/large.jpg"
+license = "CC0 1.0"
+author = "Tatiana Gavrilova (justcorpse)"
+sha256 = "855871e114f06e521608bda79bcabd6146b8c7bbbb278782a3c29559704b3ec1"
+width = 768
+height = 1024
+note = "Small plants among stones, each with a blue flower above fine leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/375789458"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/687034108/large.jpg"
+license = "CC BY 4.0"
+author = "Francois Jordaan (fjordaan)"
+sha256 = "c911c3f61f667c90c800c52431eb7b7cf23cfc761d3c05348e18ce2e49f629c5"
+width = 768
+height = 1024
+note = "One plant with a violet-blue flower above a feathery green stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/189087902"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/331132639/large.jpg"
+license = "CC0 1.0"
+author = "Tatiana Gavrilova (justcorpse)"
+sha256 = "5256eed15961cbfcb896ad7ccd01b66a36e95a3f2f895e04a6992991996d7936"
+width = 768
+height = 1024
+note = "Double row of blue sepals in a nest of forked green threads, held in a hand for scale."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/73422029"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119863891/large.jpeg"
+license = "CC BY 4.0"
+author = "Todd Boland (todd_boland)"
+sha256 = "c30271deda62323517a98d4d3748e10faa8fb33a6ecacfab4618880eb4ffe6fe"
+width = 1024
+height = 911
+note = "Flowers in a tangle of thread-fine leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/80524394"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/131988629/large.jpeg"
+license = "CC BY 4.0"
+author = "Jamie Wood (jamie5301)"
+sha256 = "669665357784862e4b032b01f445ded382dcc69a91a35e57906b8a4ad6aece49"
+width = 1024
+height = 682
+note = "Blue flower from above: five pointed sepals, green pistil, stamens lying outward."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/80085103"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/131228937/large.jpg"
+license = "CC BY 4.0"
+author = "Mike Musgrave (mikemusgrave)"
+sha256 = "ba139dfa8766ef5318014cf9625ab116efe135037fa1c10216ad32a00cef7f16"
+width = 768
+height = 1024
+note = "Green swollen capsule with five long horns in its ring of threads."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/4067972"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4821669/large.jpg"
+license = "CC BY 4.0"
+author = "katunchik (katya)"
+sha256 = "c4b2a43c2a12c3475da050e6680aee2e0c6ff9757e0b3dc7f6ae97a66df68686"
+width = 1024
+height = 801
+note = "Dry capsule, open at the top, with horns and bristly bracts."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.75
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Nigella%20damascena"
+quote = "Stems erect, slender, 10–75 cm, glabrous"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.16
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Nigella%20damascena"
+quote = "Leaves 2–16 cm; basal leaves petiolate"
+
+[[trait]]
+name = "leaf_segment_width"
+unit = "m"
+min = 0.0007
+max = 0.0013
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Nigella%20damascena"
+quote = "about 1 mm broad [a third of a millimetre allowed to either side]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.01
+max = 0.06
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Nigella%20damascena"
+quote = "Flowers 10–50(–60) mm diam."
+
+[[trait]]
+name = "sepal_length"
+unit = "m"
+min = 0.008
+max = 0.025
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Nigella%20damascena"
+quote = "short-clawed, 8–25 × 3–15 mm"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.008
+max = 0.035
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Nigella%20damascena"
+quote = "Capsules smooth, 8–35 mm"
