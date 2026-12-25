@@ -1,0 +1,156 @@
+species = "Anthriscus sylvestris"
+genus = "Anthriscus"
+name = "Cow parsley"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Road verges, hedge bottoms, wood edges and rich meadows, often in a long white band."
+spacing_m = [0.25, 0.7]
+
+[look]
+habit = "An airy upright herb 60 to 170 cm high: a loose heap of ferny leaves below, one or a few hollow furrowed stems that fork again and again in the upper half, and many small flat white umbels at different heights that together make a lacy veil."
+branching = "Main stem upright, alternate branches at 30 to 50 degrees from the leaf sheaths, each ending in umbels and carrying smaller branches that overtop it. Nodes slightly hairy, not swollen."
+bark = "none"
+leaves = "Triangular, two to three times divided like a fern, about 45 cm long and 30 cm wide at most, on a grooved stalk with a sheath; the lowest pair of divisions much smaller than the rest of the leaf. Last segments 1.5 to 5 cm long, coarsely toothed and pointed. Fresh green, slightly shiny, softly hairy below."
+flowers_fruit = "April to June: compound umbels 2 to 6 cm across with 4 to 16 thin rays, each with a small tuft of white flowers 3 to 4 mm wide, the outer petals a little larger; small egg-shaped bracts that bend down under the small tufts, none under the whole umbel. June to July: smooth, long, narrow fruits 6 to 10 mm, green, then shiny black-brown."
+seasons = "Leaves green from autumn through mild winters. March: leaves grow. Late April to June: flowers. July: brown stalks with dark fruits, falling over. September: new leaves from the ground."
+recognise = ["lacy veil of many small loose white umbels", "ferny, two to three times divided leaves", "hollow furrowed green stems without spots", "flowers in late spring, before the other tall white umbels"]
+confused_with = "Hogweed is coarser, with broad lobes and dense umbels in summer; hemlock has smooth purple-spotted stems and is taller; rough chervil has spotted stems swollen below the nodes; wild carrot has feathery bracts under the umbel."
+
+[build]
+closest = "giant_fennel"
+parts = ["stem", "leaflet", "leaf", "flower", "fruit"]
+hard = "Very many tiny flowers within the limit of triangles; fine leaves that still read as ferny."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/80825108"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132508384/large.jpg"
+license = "CC0 1.0"
+author = "Tom Erler (tomerler)"
+sha256 = "88f626d59e61965066649a7e684b63286d0e827cc57277ef1cd2ee268d7d716d"
+width = 768
+height = 1024
+note = "Late May: a flowering plant in tall grass: thin forked stems and a cloud of small white umbels at different heights."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/163457189"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/282716008/large.jpg"
+license = "CC0 1.0"
+author = "mnt99york (mnt99york)"
+sha256 = "6d5356afc675eb0d9e63649148657f0de71e915c1398d898b0afcaf436bfd0e1"
+width = 1024
+height = 768
+note = "A field edge in May: umbels stand well apart on thin rays, the sky shows through them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/13178065"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/19255239/large.jpeg"
+license = "CC BY 4.0"
+author = "Benoit Renaud (benoitrenaud)"
+sha256 = "2cddfe107a85f97d4a3d25f3681dd22211af9c1375552e58a88e73d09b1aa62d"
+width = 1024
+height = 768
+note = "A ground leaf from above: triangular, fern-like, twice to three times divided, with toothed pointed segments."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/59701955"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/95409387/large.jpg"
+license = "CC0 1.0"
+author = "Robert H. Wardell (bobwardell)"
+sha256 = "e6ea62ccbef5aea7c82879c0e6c969282bdabbf9f60c76b0bcc52f41dd2710e3"
+width = 1024
+height = 768
+note = "Part of a leaf close up: overlapping toothed segments, slightly shiny, veins sunk in."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/289307898"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/520340693/large.jpg"
+license = "CC BY-SA 4.0"
+author = "CatherineK (caththalictroides)"
+sha256 = "9ea0995aef4903d36cfbde08e237c665d784445cd166f24b7265519eab39557e"
+width = 799
+height = 1024
+note = "One umbel from above: about ten thin rays of unlike length, each with a small loose tuft of white flowers."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/281377381"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/505444882/large.jpg"
+license = "CC BY 4.0"
+author = "Sergio Denche (srgdnch)"
+sha256 = "ccbc29baa02a1822c0db27ec00d52a5b8312e01ce4a5f78cd1f52ddb34391d92"
+width = 768
+height = 1024
+note = "A node: furrowed hairy stem, a sheathed branch leaving at a narrow angle, no purple spots."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/59701955"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/95409393/large.jpg"
+license = "CC0 1.0"
+author = "Robert H. Wardell (bobwardell)"
+sha256 = "c3b99f817278a6e3692feac8ce983b7ec8579cc0ebea696101348064bee31cc8"
+width = 1024
+height = 768
+note = "September: narrow black-brown fruits in small bunches on thin dry rays."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.7
+source = "https://en.wikipedia.org/wiki/Anthriscus_sylvestris"
+quote = "Cow parsley is an upright herbaceous (non-woody) perennial, growing to 60–170 centimetres tall."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Anthriscus_sylvestris"
+quote = "The leaves are triangular, 2–3 pinnate, roughly 30 cm wide and 45 cm long [Lower end from https://de.wikipedia.org/wiki/Wiesen-Kerbel: \"besitzen bei einer Länge von 15 bis 30 Zentimetern einen dreieckigen Umriss\"]"
+
+[[trait]]
+name = "leaf_segment_length"
+unit = "m"
+min = 0.015
+max = 0.05
+source = "https://gobotany.nativeplanttrust.org/species/anthriscus/sylvestris/"
+quote = "ultimate segments of leaf blades mostly 15-50 mm long"
+
+[[trait]]
+name = "rays_per_umbel"
+unit = "count"
+min = 4
+max = 16
+source = "https://www.infoflora.ch/de/flora/anthriscus-sylvestris.html"
+quote = "Dolden 7-16strahlig [Lower end from https://en.wikipedia.org/wiki/Anthriscus_sylvestris: \"arranged on 4–10 rays 1.5–3 cm long\"]"
+
+[[trait]]
+name = "ray_length"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Anthriscus_sylvestris"
+quote = "There are downy oval bractioles with red pointy tips on the umbels, arranged on 4–10 rays 1.5–3 cm long."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://www.infoflora.ch/de/flora/anthriscus-sylvestris.html"
+quote = "Frucht 6-10 mm lang, kahl, meist länger als ihr Stiel"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Anthriscus_sylvestris"
+quote = "with a diameter up to 1.5 cm [Lower end judged from the photos]"

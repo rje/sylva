@@ -1,0 +1,159 @@
+species = "Heracleum sphondylium"
+genus = "Heracleum"
+name = "Common hogweed"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Rough grassland, road verges, hedges, stream banks and open woods on rich soil."
+spacing_m = [0.4, 1.0]
+
+[look]
+habit = "A coarse upright herb 60 to 200 cm high: a few very large rough lobed leaves near the ground, one thick hollow ridged stem with two to five branches in the upper half, each ending in a broad flat plate of white flowers."
+branching = "Few branches, at 20 to 45 degrees from the axils of much reduced leaves with big inflated sheaths; side umbels reach as high as the middle one or a little higher."
+bark = "none"
+leaves = "Up to 50 cm long, once pinnate with 3 to 9 broad leaflets, each 5 to 20 cm long, irregularly lobed and coarsely toothed, rough with bristles, dull mid-green; long channelled stalk. Stem leaves smaller, often three-parted, on swollen pale green sheaths."
+flowers_fruit = "June to September: dense, slightly domed umbels 5 to 20 cm across with 10 to 30 stout hairy rays, white, sometimes pink; outer flowers have forked outer petals larger than the others. August to October: flat, oval, winged fruits 6 to 12 mm long, green, then pale brown with dark stripes."
+seasons = "April: big leaves. June to September: flowers. August to October: fruits. Winter: pale brown hollow stalks with the ribs of the umbels."
+recognise = ["broad flat white umbels on few stout stems", "very large, coarse, lobed and rough leaves", "ridged, hairy, hollow stem with swollen leaf sheaths", "outer petals of the umbel larger and forked", "flat oval papery fruits"]
+confused_with = "Giant hogweed is two to four metres high with sharply cut leaves over a metre and purple-blotched stems; cow parsley is lacy and ferny; wild parsnip has yellow flowers; angelica has rounded umbels and smooth purple stems."
+
+[build]
+closest = "giant_fennel"
+parts = ["stem", "leaflet", "leaf", "flower", "fruit"]
+hard = "Broad lobed leaflets; swollen sheaths on the stem; enlarged outer petals."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/175756753"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/305465036/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "81fff9684c149cea7e3be40123a2a5ad9922c894e957522706314d807b324e4f"
+width = 768
+height = 1024
+note = "July: one stem above fern and broad lobed leaves, a dense white umbel on top and a younger one beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/301239000"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/542815308/large.jpg"
+license = "CC0 1.0"
+author = "Sarah Adamson (sauciepepper)"
+sha256 = "a247f5bfa12c1cb7881a8355afabe392525f2d9b88c3f7cdd4f5b61042cef2f0"
+width = 771
+height = 1024
+note = "Late July on a grassy bank: stout ridged stem with a few long branches, flat white umbels at nearly one height, big lobed leaves on the lower half."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/56111073"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/89392914/large.jpg"
+license = "CC BY 4.0"
+author = "Paul Cook (wildhamandpetersham)"
+sha256 = "90d3e2e1ced081c5b5bac2654de4160f1d985e37d715142bb7a684bf4b32b7c3"
+width = 768
+height = 1024
+note = "August: one stem with five flat umbels seen from the side."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/51570591"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/81939448/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "8cfb81016641f769c3bddc09148e3748088e6e3365059bbca28aa911252ed75d"
+width = 1024
+height = 683
+note = "A ground leaf from above: five broad, deeply lobed, toothed leaflets, dull green, paler veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/227790229"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/404141655/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell (biocelt)"
+sha256 = "fd632350e04b77ecb08431ddc73873ddbca3a2336de6c94a4f0a550ef310b0df"
+width = 1024
+height = 737
+note = "Edge of an umbel: the outer flowers have large two-forked white petals pointing outward."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/122988068"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/208292062/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "e4f1da2a1fb39676953c35c1826804a1ef0b28cb154e7172a8397bcebde528e2"
+width = 683
+height = 1024
+note = "June: a middle umbel above three side umbels in bud, thick ridged rays that rise from one point with narrow leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/306117758"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/552009005/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell (biocelt)"
+sha256 = "37772b0969e25c3615b89ec302800d593472285bf2d3891c194bd436022adb73"
+width = 1024
+height = 768
+note = "August: flat, oval, pale brown fruits with dark lines, standing in bunches on stout rays."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/314625055"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/568273048/large.jpg"
+license = "CC BY 4.0"
+author = "Katie Scholan (ohulancutash)"
+sha256 = "6637ada578adec9c728f2618b90e9aefe847877727c568fbe55eebe78ad454f3"
+width = 1024
+height = 1024
+note = "September: dry brown stalks with bare umbels."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 2.0
+source = "https://www.nzflora.info/factsheet/taxon/Heracleum-sphondylium.html"
+quote = "Stems hispid, hollow, grooved, green to reddish brown, 60–150–(200) cm high."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.5
+source = "https://en.wikipedia.org/wiki/Heracleum_sphondylium"
+quote = "The leaves can reach 50 centimetres in length [Lower end judged from the 5 to 20 cm of one leaflet in Flora of New Zealand]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://www.nzflora.info/factsheet/taxon/Heracleum-sphondylium.html"
+quote = "leaflets densely hispidulous below, sparsely to moderately above, ternately or pinnately lobed and serrate, c. 5–20 cm long"
+
+[[trait]]
+name = "umbel_diameter"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://www.nzflora.info/factsheet/taxon/Heracleum-sphondylium.html"
+quote = "Umbels 5–20 cm diam.; rays 12–30"
+
+[[trait]]
+name = "rays_per_umbel"
+unit = "count"
+min = 10
+max = 30
+source = "https://www.infoflora.ch/de/flora/heracleum-sphondylium.html"
+quote = "Dolden 15-30strahlig [Lower end from https://en.wikipedia.org/wiki/Heracleum_sphondylium: \"usually with 10–25 hairy, somewhat unequal rays\"]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.006
+max = 0.012
+source = "https://en.wikipedia.org/wiki/Heracleum_sphondylium"
+quote = "The winged fruits are flattened schizocarps, elliptical to rounded and glabrous, about 7–12 mm long. [Info Flora: \"6-10 mm lang\"]"

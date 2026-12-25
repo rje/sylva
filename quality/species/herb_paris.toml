@@ -1,0 +1,148 @@
+species = "Paris quadrifolia"
+genus = "Paris"
+name = "Herb Paris"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Moist, shady old deciduous woods on lime, in small or large patches from creeping roots."
+spacing_m = [0.12, 0.35]
+
+[look]
+habit = "One thin bare stem, 15 to 40 cm high, with a single flat ring of four broad leaves near the top like a small table, and one green flower on a thin stalk above the middle. Creeping roots make open patches, all of one height."
+branching = "None."
+bark = "none"
+leaves = "Four, sometimes five to eight, in one ring; broad obovate with a short sudden point and a narrow foot, no stalk, 6 to 15 cm long and about half as wide or a little more. Three to five main veins run from the foot in an arch, with a net between them. Soft, matt mid-green; smooth edge."
+flowers_fruit = "May to June: one flower, 3 to 8 cm above the leaves: four narrow lance-shaped green outer parts 2 to 3 cm long, four thread-like yellow-green inner ones, eight upright stamens with long bristle tips and yellow anthers, a round purple-black ovary with four dark styles. July to September: one round blue-black berry about 1 cm across, on the withered green star."
+seasons = "April: shoot unfolds. May to June: flower. July to September: berry. August to September: leaves turn pale yellow and die. Winter: nothing above ground."
+recognise = ["one ring of four broad leaves near the top of a bare stem", "a single green star flower above the ring", "eight bristle-tipped yellow stamens round a dark purple ball", "one blue-black berry on the withered star"]
+confused_with = "Bunchberry has white bracts and red berries in a bunch; trilliums have three leaves and three broad petals; wood anemone has divided leaves."
+
+[build]
+closest = "bunchberry"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Exactly one whorl of leaves with nothing below it; thread-thin flower parts that still read from a distance."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/357426008"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/651920966/large.jpg"
+license = "CC BY 4.0"
+author = "Stanislav Murashkin (stanislav_murashkin)"
+sha256 = "643489cae9cfad43941e8d4a4e072f795c5d1ef4794005bc0efc321c83db0490"
+width = 768
+height = 1024
+note = "Early May: a young plant with four pale green leaves in a cross, among wood anemones."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/371920065"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/679570553/large.jpg"
+license = "CC BY 4.0"
+author = "Анна Митрошенкова (anna_mitroshenkova)"
+sha256 = "6b12e299f5b65dc01620a3431905cf8191c6a907b44f472e4b28074fcbe5e4ff"
+width = 1024
+height = 577
+note = "June: three plants in leaf litter, each with a flat ring of four or five leaves and a dark-centred flower just above it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/72895590"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/118926246/large.jpg"
+license = "CC BY 4.0"
+author = "Виктория Билоус (viktoriabilous)"
+sha256 = "f30d105ae98cd2679121ed1bb73234f1a5e15ed7840cbcc49bbb0b11c629b12e"
+width = 768
+height = 1024
+note = "A dense patch: many leaf rings side by side at the same height, no leaves below."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/51777604"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/82286295/large.jpg"
+license = "CC BY 4.0"
+author = "rainerburkard (rainerburkard)"
+sha256 = "7c9532e03d9ceeb39e2542ac6f5b2e870c343738353da9dbccf09834ab125322"
+width = 1024
+height = 768
+note = "From above: four nearly round leaves with a short point, three to five arched main veins and a fine net between them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/72376226"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117993154/large.jpeg"
+license = "CC BY 4.0"
+author = "Dan Wrench (dantn)"
+sha256 = "8039bd347fad647b4643d9fca8fb2c99f5de1b40a49c55b827302f1b5d254359"
+width = 1024
+height = 768
+note = "The flower: narrow green outer parts, thread-like inner ones, stamens with yellow anthers in the middle and long pale tips, a shiny black-purple ball with curved styles."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/254564694"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/455995149/large.jpg"
+license = "CC BY 4.0"
+author = "Ondřej Křivan (jokerrr83)"
+sha256 = "b0b0da63084b7d242f3d360dec50325938da7e1b1114852e8ddffb56361cdb77"
+width = 467
+height = 1024
+note = "July: one shiny blue-black berry on the green star, on a thin stalk above the ring of leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/69633516"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/113027160/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Dreux (thomtom)"
+sha256 = "62d8efef352c4a5ac8fea8756bf97dcf677271225fe48c9457b1c80c15bdc8f0"
+width = 768
+height = 1024
+note = "September: whole leaves pale yellow-green, a dark berry in the middle."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Paris_quadrifolia"
+quote = "P. quadrifolia is a perennial herbaceous plant that is 25 to 40 cm tall. [Lower end from https://www.infoflora.ch/de/flora/paris-quadrifolia.html: \"15-30 cm hoch\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.15
+source = "https://www.infoflora.ch/de/flora/paris-quadrifolia.html"
+quote = "oben mit einem Quirl von meist 4, seltener 5 oder 6 verkehrt-eiförmigen, zugespitzten, sitzenden, bis 15 cm langen, netznervigen Blättern [Lower end from Kew, https://powo.science.kew.org/taxon/539724-1/general-information, read in a search engine's extract because the page refuses programs: \"measuring 6.0-10.0 × 2.0-5.5 cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.075
+source = "https://powo.science.kew.org/taxon/539724-1/general-information"
+quote = "broadly obovate, measuring 6.0-10.0 × 2.0-5.5 cm [Read in a search engine's extract. The upper end is raised to 7.5 cm for the 15 cm leaves of Info Flora, by the same proportion]"
+
+[[trait]]
+name = "leaves_per_stem"
+unit = "count"
+min = 3
+max = 8
+source = "https://en.wikipedia.org/wiki/Paris_quadrifolia"
+quote = "It may have 3–8 leaves but typically there are four leaves arranged as opposing pairs"
+
+[[trait]]
+name = "sepal_length"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://de.wikipedia.org/wiki/Vierblättrige_Einbeere"
+quote = "die äußeren sind deutlich breiter und 2 bis 3 Zentimeter lang"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.007
+max = 0.013
+source = "https://de.wikipedia.org/wiki/Vierblättrige_Einbeere"
+quote = "einen Durchmesser von bis zu 1 Zentimeter erreichen [Upper end from Kew, see leaf_width: about 13 mm across; lower end judged from the photos]"

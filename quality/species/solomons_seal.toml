@@ -1,0 +1,148 @@
+species = "Polygonatum multiflorum"
+genus = "Polygonatum"
+name = "Solomon's seal"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Deciduous woods and thickets, mostly on lime, in patches; old shady gardens."
+spacing_m = [0.15, 0.4]
+
+[look]
+habit = "Unbranched stems 30 to 90 cm long that rise straight and bare for the first third, then arch over to one side, with leaves in two flat rows like a feather and flowers hanging in a row below. Creeping roots make a patch whose stems mostly lean the same way."
+branching = "None above ground; each stem is single and round."
+bark = "none"
+leaves = "Alternate in two rows, held up or level to both sides of the arching stem, elliptic to egg-shaped with a point, 5 to 17 cm long and 2 to 7.5 cm wide, no stalk, smooth edge, many parallel arched veins. Mid-green and smooth above, blue-grey below. Smaller towards the tip."
+flowers_fruit = "May to June: in the axils of the middle leaves hang groups of 2 to 5 narrow white tubes 11 to 18 mm long, pinched in the middle, with six short green tips, on thin forked stalks. No scent. July to September: round berries 7 to 9 mm across, green, then blue-black with a bloom."
+seasons = "April: shoots push up with rolled leaves. May to June: flowers. August to September: blue-black berries. September to October: leaves turn yellow, then papery straw. Winter: nothing above ground."
+recognise = ["single arching stem, bare below", "leaves in two flat rows along the upper side of the arch", "small groups of green-tipped white tubes hanging in a row below the stem", "blue-black berries hanging in twos to fives"]
+confused_with = "Lily of the valley has round bells on a leafless stalk; angular Solomon's seal (Polygonatum odoratum) has an edged stem and one or two larger scented flowers; whorled Solomon's seal has narrow leaves in rings; martagon lily stands upright."
+
+[build]
+closest = "martagon_lily"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "A stem that arches over to one side with leaves in two rows and everything else hanging below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/144671167"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248351709/large.jpg"
+license = "CC BY 4.0"
+author = "Татьяна Максимова (naturalist25051)"
+sha256 = "1a216a180615ea88ddc32eab79ff664a6a939d8d12665a111190485a51336c22"
+width = 1024
+height = 686
+note = "May: one stem arching up from left to right, leaves to both sides, small groups of white flowers in a row along the lower side."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/180459926"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/314350260/large.jpg"
+license = "CC BY 4.0"
+author = "Julia Henning (ningningning)"
+sha256 = "a0a93e0c4e850e19ff5afe1e845910875ac49a696149543b843439f491db219b"
+width = 768
+height = 1024
+note = "August: a single stem rises bare, then arches over, leaves in two rows and dark berries hanging below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/174432575"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/303039843/large.jpeg"
+license = "CC0 1.0"
+author = "hhkaaks (hhkaaks)"
+sha256 = "a2f4a9b10ad3acd03521ecd3a00d6182bb8ded113cf4b6979c70efc91712d2b3"
+width = 1024
+height = 735
+note = "July: a patch of many arching stems, all leaning outward, leaves in flat feather-like rows."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/407615680"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/749097154/large.jpg"
+license = "CC BY 4.0"
+author = "Aaron Wallace (aaronwallace)"
+sha256 = "f12f4c956c9d43d4e32b69405e13190baecb0de21f054f18d4289b2fa075b1b4"
+width = 1024
+height = 1024
+note = "From above: about twenty glossy elliptic leaves in two flat rows, getting smaller towards the tip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/166372032"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/288103962/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "ca7b7e341827b531949901a6e8bd51a10c4417a91c6272ee5dcb9881b04532f8"
+width = 1024
+height = 768
+note = "Flower groups close up: white tubes with green flared tips on thin stalks below the leaf bases."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/407615680"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/749097243/large.jpg"
+license = "CC BY 4.0"
+author = "Aaron Wallace (aaronwallace)"
+sha256 = "516e608bd981ac4ee95e064232e388c1301e2f1979ee74f2584f6508413f9a13"
+width = 1024
+height = 1024
+note = "Ripe berries: round, blue-black, shiny, in ones to threes on curved stalks below a pale stem."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/136429385"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232841060/large.jpeg"
+license = "CC0 1.0"
+author = "Denis A (denispeace)"
+sha256 = "fe6a2eb9b56162a7c6049e45ccafa40ef1ac4c4bf4f8b351376461c49384c067"
+width = 1024
+height = 768
+note = "Late September: the whole leaves have turned papery straw, berries still hanging."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://www.infoflora.ch/de/flora/polygonatum-multiflorum.html"
+quote = "Stängel 30-60 cm, überhängend, unverzweigt, rund, bis zur Spitze 2zeilig beblättert [Upper end from https://en.wikipedia.org/wiki/Polygonatum_multiflorum: \"It is a rhizomatous perennial growing to 90 cm tall\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.17
+source = "https://de.wikipedia.org/wiki/Vielblütige_Weißwurz"
+quote = "Die eiförmige bis länglich-elliptische Blattspreite ist am Grund verschmälert, 5 bis 17 cm lang und 2 bis 7,5 cm breit."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.075
+source = "https://de.wikipedia.org/wiki/Vielblütige_Weißwurz"
+quote = "Die eiförmige bis länglich-elliptische Blattspreite ist am Grund verschmälert, 5 bis 17 cm lang und 2 bis 7,5 cm breit."
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.011
+max = 0.018
+source = "https://de.wikipedia.org/wiki/Vielblütige_Weißwurz"
+quote = "Die sechs gleichgestalteten Blütenhüllblätter (Perigon) sind röhrig verwachsen, weiß mit grünen Spitzen und 11 bis 15 (bis 18) mm lang."
+
+[[trait]]
+name = "flowers_per_axil"
+unit = "count"
+min = 2
+max = 5
+source = "https://www.infoflora.ch/de/flora/polygonatum-multiflorum.html"
+quote = "Blüten in 2-5blütigen, hängenden Trauben in den Blattwinkeln"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.007
+max = 0.009
+source = "https://de.wikipedia.org/wiki/Vielblütige_Weißwurz"
+quote = "Die dunkelblauen bis schwarzen Beeren sind bereift und besitzen einen Durchmesser von etwa 7 bis 9 mm."

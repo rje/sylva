@@ -1,0 +1,148 @@
+species = "Fritillaria meleagris"
+genus = "Fritillaria"
+name = "Snake's head fritillary"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "River meadows that are flooded in winter and mown in summer; planted in damp lawns."
+spacing_m = [0.08, 0.3]
+
+[look]
+habit = "One slender upright stem from a bulb, 15 to 40 cm high, bent over like a crook at the top, with one large hanging bell. A few narrow grey-green leaves stand off the stem. Plants stand singly but by the hundred in a meadow."
+branching = "None."
+bark = "none"
+leaves = "Four to six, alternate, on the upper half of the stem, linear and channelled, 8 to 15 cm long and at most 1 cm wide, grey-green, bent outward; the topmost stands up behind the flower."
+flowers_fruit = "April to May: one hanging bell, rarely two or three, with six broad blunt parts 3 to 5 cm long that keep close together, wide-shouldered and almost square on top, chequered in purple and pale pink like a chessboard; now and then a white plant with faint green checks. Six yellow anthers inside. May to June: the stalk straightens and carries an upright, three-sided green capsule up to 15 mm long."
+seasons = "March: grey-green shoots. April to May: flowers. June: capsules, leaves yellow. July to February: nothing above ground."
+recognise = ["single hanging bell with square shoulders", "chessboard pattern in purple and pale pink", "stem bent over like a crook", "few narrow grey-green leaves along the stem"]
+confused_with = "Martagon lily has petals rolled back and leaves in rings; pasque flower stands in a silky ruff and has no checks; tulips stand upright."
+
+[build]
+closest = "martagon_lily"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The checks on the petals; a bell of six separate broad petals that overlap without gaps."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/142425068"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/244171847/large.jpg"
+license = "CC BY 4.0"
+author = "Michael Berardozzi (berardom)"
+sha256 = "ccee28d9f4392626c632bfa4d30e9561706d93de613f32ace07a3e543ed78569"
+width = 765
+height = 1024
+note = "April: one plant from the side: thin dark stem, narrow leaves held out, crooked top with one chequered bell, a leaf standing above it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/269975390"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/485477031/large.jpg"
+license = "CC BY 4.0"
+author = "Chris D Thomas (chrisdt)"
+sha256 = "c35d930b1e825a7472a4f6e5816122fbe634b688d585130068b2730e79664ac9"
+width = 653
+height = 1024
+note = "A garden clump against the light: several crooked stems with hanging bells, narrow leaves standing above them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/78594603"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/128642096/large.jpg"
+license = "CC BY 4.0"
+author = "Nina Filippova (ninacourlee)"
+sha256 = "c6f9840abd349758ca80106a0c50a0ba44f57272f71f8aa7da5efe2c75ba531e"
+width = 1024
+height = 683
+note = "A wet meadow in May: hundreds of dark bells spread singly over short grass."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/157126607"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/271718588/large.jpg"
+license = "CC BY 4.0"
+author = "Olga Cherkasova (olga_cherkasova)"
+sha256 = "b8fc22c2702c1c3ae91ae6136cd4c8f9e7d02d7efeca11141865d24fdc2fa284"
+width = 768
+height = 1024
+note = "Two bells close up: broad overlapping parts with swollen shoulders, dark purple with pale pink checks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/110677817"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/186746637/large.jpeg"
+license = "CC BY 4.0"
+author = "Sheelagh Halsey (sahalsey)"
+sha256 = "4742f8fc392026c366fc5b666dc4801d2a97e62d078a00977d679450ea199560"
+width = 1024
+height = 768
+note = "A paler flower: clear white-pink and purple squares in rows along the petals, blunt tips slightly turned out."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/207170097"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/366422713/large.jpeg"
+license = "CC BY 4.0"
+author = "Dmitriy Bochkov (convallaria1128)"
+sha256 = "2e0b2172e7765d0c1eb89f6efd79adcebdfda3c8bced35b5f5dbfb73151a3876"
+width = 768
+height = 1024
+note = "Before flowering: narrow, channelled, pale green leaves, spread from one short stem."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/293698789"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/528587311/large.jpg"
+license = "CC BY 4.0"
+author = "deraffe (deraffe)"
+sha256 = "d48827d4f0a39d7107d624db824180f783049f22b4a3eba47808ec131f3fa6be"
+width = 1024
+height = 768
+note = "May: stems straightened, each with one upright pale green capsule, leaves going yellow."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Fritillaria_meleagris"
+quote = "It flowers from March to May and grows between 15–40 cm in height"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.075
+max = 0.155
+source = "https://plants.ces.ncsu.edu/plants/fritillaria-meleagris/"
+quote = "Leaf Length: 3-6 inches [Converted from inches]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.003
+max = 0.01
+source = "https://www.infoflora.ch/de/flora/fritillaria-meleagris.html"
+quote = "in der oberen Hälfte mit 4-6 Blättern, diese lineal, rinnig, höchstens 1 cm breit [Lower end judged from the photos]"
+
+[[trait]]
+name = "leaves_per_stem"
+unit = "count"
+min = 4
+max = 6
+source = "https://www.infoflora.ch/de/flora/fritillaria-meleagris.html"
+quote = "in der oberen Hälfte mit 4-6 Blättern, diese lineal, rinnig, höchstens 1 cm breit"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://www.first-nature.com/flowers/fritillaria-meleagris.php"
+quote = "The slender plant grows up to 30 cm in height and the nodding flowers are large - 5 cm in length. [Info Flora: \"bis 4 cm lang\"; lower end judged from the photos]"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://www.infoflora.ch/de/flora/fritillaria-meleagris.html"
+quote = "Frucht eine aufrechte, 3fächerige, vielsamige Kapsel, bis 15 mm lang [Lower end judged from the photos]"
