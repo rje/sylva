@@ -1,0 +1,203 @@
+# Common Hop (Humulus lupulus), a female plant in late summer: thin rough stems wind up a pole, the part named post; lobed toothed leaves in pairs, and bunches of pale green papery cones from the upper joints.
+# Sizes come from the sources in quality/species/common_hop.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "common_hop"
+display_name = "Common Hop (Humulus lupulus)"
+family = "herbaceous"
+solver = "palm"
+default_seed = 52816
+season = "summer"
+accent_roughness = 0.7
+
+[growth]
+height = 3.6
+crown_radius = 0.55
+crown_base = 0.0
+trunk_radius = 0.014
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.24, 0.18, 0.11]
+crevice_color = [0.12, 0.09, 0.055]
+upper_color = [0.24, 0.18, 0.11]
+roughness = 0.82
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = true
+leaf_length = 0.105
+leaf_width = 0.105
+twig_length = 0.15
+summer_color = [0.045, 0.105, 0.026]
+spring_color = [0.07, 0.155, 0.035]
+autumn_color = [0.33, 0.27, 0.05]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.65
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.0, 4.4]
+
+[assembly]
+veins = "net"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "post", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 0] },
+  { part = "vine", arrange = "ground", count = [[6, 7]], reach = [0.03, 0.07], raise = [-0.02, -0.02], lean = [0, 1], jitter = 0.3 },
+]
+
+# The support: a plain wooden pole.
+[[assembly.part]]
+name = "post"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 3.3
+width = 0.06
+outline = [[0.0, 1.0], [0.995, 0.85], [1.0, 0.75]]
+sides = 14
+rings = 12
+color = [0.27, 0.20, 0.12]
+
+[[assembly.part]]
+name = "vine"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 3.25
+width = 0.0085
+uneven = 0.25
+outline = [[0.0, 1.4], [0.3, 1.0], [0.8, 0.7], [1.0, 0.4]]
+coil = { turns = [3.5, 5.5], width = [0.075, 0.095], free = 0.03 }
+sides = 6
+rings = 110
+color = [0.15, 0.17, 0.07]
+grows = [
+  { part = "leaf_stalk", count = [[24, 28]], from = 0.04, to = 0.75, turn = 137.5, rise = [10, 50], size = [0.8, 1.05], sink = 0.2, jitter = 0.6, inherit = false },
+  { part = "shoot", count = [[12, 14]], from = 0.28, to = 0.99, turn = 137.5, lean = [55, 95], size = [0.75, 1.0], sink = 0.2, jitter = 0.6, inherit = false },
+]
+
+# Side shoots that hang out of the column, with leaves in pairs and bunches of cones.
+[[assembly.part]]
+name = "shoot"
+shape = "stem"
+material = "leaf"
+variants = 12
+length = 0.62
+width = 0.0040
+uneven = 0.6
+outline = [[0.0, 1.2], [0.5, 0.9], [1.0, 0.4]]
+curl = [-24, -95]
+wiggle = 12
+sides = 5
+rings = 12
+color = [0.14, 0.18, 0.06]
+grows = [
+  { part = "leaf_stalk", arrange = "whorl", count = [[2, 2]], rows = 6, from = 0.10, to = 0.98, rise = [-5, 45], size = [0.52, 0.95], sink = 0.2, jitter = 0.5 },
+  { part = "bunch", count = [[5, 6]], from = 0.30, to = 1.0, turn = 137.5, rise = [-40, 5], size = [0.7, 1.0], sink = 0.2, jitter = 0.6, inherit = false, age = 0.35, seasons = ["summer", "autumn"] },
+]
+
+[[assembly.part]]
+name = "leaf_stalk"
+shape = "stem"
+material = "leaf"
+variants = 10
+length = 0.075
+width = 0.0026
+curl = [0, -30]
+sides = 4
+rings = 5
+color = [0.18, 0.15, 0.06]
+grows = [
+  { part = "lobe", arrange = "tip", count = [[1, 1]], rise = [-44, -14], size = [1.0, 1.0], sink = 0.5, jitter = 0.05, bake = true },
+]
+
+# The middle lobe carries the two side lobes, so that all three lie in one plane.
+[[assembly.part]]
+name = "lobe"
+shape = "paddle"
+length = 0.105
+width = 0.056
+uneven = 0.12
+outline = [[0.0, 0.62], [0.12, 0.72], [0.28, 0.80], [0.45, 1.0], [0.62, 0.84], [0.80, 0.46], [0.93, 0.16], [1.0, 0.03]]
+cuts = { count = [6, 7], depth = [0.20, 0.26], gap = 0.45, round = 0.2, droop = 0.0, slant = [50.0, 40.0] }
+thickness = [[0.0, 0.02]]
+hollow = [10, 6]
+curl = [-8, -34]
+sides = 4
+rings = 24
+color = [0.042, 0.10, 0.025]
+under_color = [0.10, 0.17, 0.07]
+mottle = 0.1
+grows = [{ part = "side_lobe", count = [[2, 2]], turn = 180, flat = true, from = 0.02, to = 0.05, lean = [58, 64], size = [1.0, 1.0], sink = 0.5, jitter = 0.08, bake = true }]
+[[assembly.part]]
+name = "side_lobe"
+shape = "paddle"
+length = 0.076
+width = 0.058
+uneven = 0.12
+outline = [[0.0, 0.70], [0.15, 0.90], [0.35, 1.0], [0.55, 0.86], [0.75, 0.52], [0.92, 0.18], [1.0, 0.03]]
+cuts = { count = [5, 5], depth = [0.20, 0.26], gap = 0.45, round = 0.2, droop = 0.0, slant = [50.0, 40.0] }
+thickness = [[0.0, 0.02]]
+hollow = [6, 4]
+curl = [-6, -20]
+sides = 4
+rings = 18
+color = [0.042, 0.10, 0.025]
+under_color = [0.10, 0.17, 0.07]
+mottle = 0.1
+
+[[assembly.part]]
+name = "bunch"
+shape = "stem"
+material = "leaf"
+variants = 6
+length = 0.075
+width = 0.0018
+uneven = 0.4
+curl = [-20, -50]
+sides = 4
+rings = 6
+color = [0.17, 0.21, 0.08]
+grows = [
+  { part = "cone", count = [[3, 4]], from = 0.35, to = 1.0, turn = 137.5, rise = [-90, -66], size = [0.75, 1.0], sink = 0.1, jitter = 0.4, inherit = false },
+]
+# Overlapping papery scales round a spindle.
+[[assembly.part]]
+name = "cone"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.036
+width = 0.013
+uneven = 0.25
+outline = [[0.0, 0.25], [0.15, 0.8], [0.45, 1.0], [0.8, 0.7], [1.0, 0.2]]
+sides = 7
+rings = 6
+color = [0.24, 0.32, 0.10]
+grows = [{ part = "scale", count = [[23, 25]], from = 0.02, to = 0.96, turn = 137.5, lean = [10, 34], size = [0.62, 1.0], sink = 0.15, jitter = 0.2, bake = true }]
+[[assembly.part]]
+name = "scale"
+shape = "paddle"
+material = "flesh"
+length = 0.0135
+width = 0.0098
+outline = [[0.0, 0.5], [0.3, 0.95], [0.55, 1.0], [0.82, 0.6], [1.0, 0.06]]
+thickness = [[0.0, 0.0]]
+hollow = [46, 46]
+curl = [8, -14]
+sides = 2
+rings = 4
+color = [0.25, 0.33, 0.095]
+foot_color = [0.19, 0.28, 0.075]
+tip_color = [0.32, 0.36, 0.12]

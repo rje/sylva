@@ -1,0 +1,130 @@
+species = "Beta vulgaris"
+genus = "Beta"
+name = "Beetroot"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Kitchen garden and field crop in cool and temperate climates; rows on loose, fertile soil in sun."
+spacing_m = [0.1, 0.2]
+
+[look]
+habit = "An upright, open tuft of long-stalked leaves, shin to knee high, on top of a round, dark purple-red root that sits half out of the soil. The outer leaves arch outward, the inner ones stand up. This is the crop in its first year, without flower stalk."
+branching = "No stem in the first year: 8 to 15 leaves in a rosette from the narrow crown of the root."
+bark = "none (the root is dull dark purple-red to brown-red, slightly rough, with fine cross lines and a thin tail)"
+leaves = "Oblong egg-shaped to triangular, blade 10 to 25 cm long and about half as wide, wavy edge, puckered between the veins, glossy, dark green often flushed with red, with a bright crimson midrib and side veins, on a long, grooved, crimson stalk about as long as the blade."
+flowers_fruit = "In the second year a leafy stalk of 1 to 1.5 m carries long loose spikes of tiny green flowers. Plants grown for roots are pulled before that."
+seasons = "Sown April to June; leaves from May; roots swell to a ball above the soil from July; harvest July to October. Leaves turn redder in the cold."
+recognise = ["round dark red root half out of the soil", "crimson leaf stalks and veins on dark green leaves", "wavy, puckered, glossy leaf blades in an upright tuft"]
+confused_with = "Swiss chard is the same species with a thin root and broad fleshy leaf stalks; red-veined dock and sorrel have no swollen root; radish has rough lobed leaves."
+
+[build]
+closest = "garden_lettuce"
+parts = ["leaf", "root"]
+hard = "Red veins on green blades: only the midrib has a colour of its own, so side veins stay green."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/289624448"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/520936664/large.jpg"
+license = "CC BY 4.0"
+author = "Viktor Strenada (viktorstrenada)"
+sha256 = "31322a1b08b8d33171423e577421cdc056c798cb61ca6fa4c7a1d8af2cf2e1b0"
+width = 375
+height = 500
+note = "One plant in a field: long dark red stalks from one crown, wavy, dull green blades that arch over at the ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/92120353"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/152475508/large.jpeg"
+license = "CC BY 4.0"
+author = "Sandra Cellina (cecellina)"
+sha256 = "2f7fe75a2b89bf105c13b3001a47a690c116803ca82b759c6a782cb79fe90fce"
+width = 375
+height = 500
+note = "Seen from the front: a round greyish purple root standing half out of the soil, with red stalks to all sides."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/208671310"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/369205541/large.jpg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "d03b5680ab91750ea01e22ab205958570ab9174a6c9f4d3f4158066df6daf279"
+width = 500
+height = 375
+note = "A bed in rows: upright tufts of dark green, red-stalked leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/164230044"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/284131265/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Poleski (tompoleski)"
+sha256 = "9b1465aa5fe2168769822ef9ba5662eacac2a63fdd28b782a0b870a9f36a8c6b"
+width = 375
+height = 500
+note = "Young leaf from above: long egg shape running down into a red stalk, midrib red in its lower half."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/321651053"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/581734004/large.jpg"
+license = "CC BY 4.0"
+author = "Bob (bobglen)"
+sha256 = "b76e64564da92b7895b4975db1a7e9e6952a19072b916b8bfca1a138c004bb5d"
+width = 500
+height = 375
+note = "Large grown leaf in front: wavy edge, purple midrib and side veins; the crown of the root behind it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/117458995"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/198370789/large.jpg"
+license = "CC BY 4.0"
+author = "Иван Пристрем (ivanprst)"
+sha256 = "cc63e40714414bf8fb8efdcdfc39bf1e783d5f0a76e4786e1187103ab39d02b3"
+width = 500
+height = 420
+note = "Shoulder of a big root above the soil: rough, grey-brown skin with purple showing through, ribbed red stalks."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.305
+max = 0.457
+source = "https://plants.ces.ncsu.edu/plants/beta-vulgaris-garden-beet-group/common-name/red-beet/"
+quote = "Height: 1 ft. 0 in. - 1 ft. 6 in. [converted from feet; a plant without flower stalk]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.203
+max = 0.45
+source = "https://plants.ces.ncsu.edu/plants/beta-vulgaris-garden-beet-group/common-name/red-beet/"
+quote = "Width: 0 ft. 8 in. - 1 ft. 0 in. [converted from feet; the upper end is a judgement, from the leaf lengths]"
+
+[[trait]]
+name = "leaf_and_stalk_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://uses.plantnet-project.org/en/Beta_vulgaris_(PROTA)"
+quote = "often ovate and cordate, 20–40 cm long [read as the leaf with its stalk, because the plant is only 0.3 to 0.46 m high]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Beta_vulgaris_(PROTA)"
+quote = "often ovate and cordate, 20–40 cm long [blade alone: about half to two thirds of the leaf with its stalk, a judgement from the photos]"
+
+[[trait]]
+name = "root_diameter"
+unit = "m"
+min = 0.03
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Beta_vulgaris_(PROTA)"
+quote = "Minibeets with a diameter of 3–4 cm can be harvested about 2 months after sowing [the upper end is a judgement from the photos]"
