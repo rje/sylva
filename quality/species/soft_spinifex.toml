@@ -1,0 +1,129 @@
+species = "Triodia pungens"
+genus = "Triodia"
+name = "Soft spinifex"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Red sand plains and stony hills of northern and central Australia, where it covers wide areas with bare ground between the hummocks."
+spacing_m = [1.0, 3.0]
+
+[look]
+habit = "A dense round cushion of needle-like leaves, like a green hedgehog, 30 cm to a metre high and as wide or wider, on bare red earth. The top bristles evenly to all sides; the foot and the middle are grey to straw with dead leaves. Old hummocks spread, die in the middle and become rings."
+branching = "Many short stems branch from the foot and from runners that root and make new tufts at the rim; from the outside only leaves are seen."
+bark = "none"
+leaves = "Thin, stiff, folded round into a needle with a sharp point, 15 to 25 cm long, bright to dark green; the sheaths below are coated in sticky resin that smells and dries to white or brown crusts."
+flowers_fruit = "After rain straight thin stalks stand well above the cushion with narrow to loosely pyramid-shaped heads, 10 to 40 cm long, greenish purple, drying to straw."
+seasons = "Evergreen; greenest after summer rain, with flower stalks from then on; straw-coloured stalks stay through the dry winter."
+recognise = ["a dense dome of stiff needle leaves on bare red ground", "green on the outside, straw and grey inside and below", "thin straw-coloured flower stalks high above the cushion", "sticky, resinous foot"]
+confused_with = "Hard spinifexes (Triodia basedowii, intermedia, wiseana) are greyer with stiffer, more painful leaves and no resin; blue fescue is a small soft tuft; the true Spinifex is a creeping beach grass."
+
+[build]
+closest = "marram_grass"
+parts = ["leaf", "flower"]
+hard = "An even, closed dome of needles pointing outward from many stems, without too many triangles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/345623579"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/629904396/large.jpg"
+license = "CC BY 4.0"
+author = "Kym Nicolson (knicolson)"
+sha256 = "5906893e1f94297a5401d09ebbaa6b0f35edea7292e99b71d1c539602ad67971"
+width = 1024
+height = 683
+note = "A single hummock on red earth: an even low dome, twice as wide as high, yellow-green outside and grey below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/84281306"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/138507661/large.jpg"
+license = "CC BY 4.0"
+author = "Kym Nicolson (knicolson)"
+sha256 = "677399aea4b796d49dfe5b0e997389ed441937b77f219e90f288ade21b76d649"
+width = 1024
+height = 683
+note = "Hummocks on bare ground with thin straw-coloured flower stalks standing up out of the cushion."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/106296994"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/178545387/large.jpg"
+license = "CC BY 4.0"
+author = "dhfischer (dhfischer)"
+sha256 = "5fbd161b17b0db191f661904612e4c833193c7f986b26883f5bd8235f10154ef"
+width = 1000
+height = 667
+note = "In flower: a stand of straight pale stalks two to three times as high as the green cushions."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/129810679"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/220648067/large.jpeg"
+license = "CC BY 4.0"
+author = "Nina Kerr (ninakerr01)"
+sha256 = "99fb586ebdf1cf42c129c6748d10bc2d2d735761b29a80acf29233611da88036"
+width = 1024
+height = 768
+note = "Leaves at the rim: thin, dark green, stiff, folded needles spreading in all directions."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/53579692"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/85226033/large.jpg"
+license = "CC0 1.0"
+author = "Richard Fuller (rich_fuller)"
+sha256 = "aad4d732618811458d78cded6826436a73c0e29b81926599990edab1b762b0aa"
+width = 1024
+height = 768
+note = "Inside view: tangled needles, straw-coloured and grey dead ones between the green, thick pale stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/39830889"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63232520/large.jpg"
+license = "CC BY 4.0"
+author = "Kym Nicolson (knicolson)"
+sha256 = "282ab8a234ac25e7be2fbe0183455c422b29b67cd08cb42e253e7552620f0517"
+width = 1024
+height = 1024
+note = "Flower head: a loose, narrow, nodding panicle with short branches and small straw-coloured spikelets."
+
+[[trait]]
+name = "clump_height"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://archive.org/download/biostor-256859/biostor-256859_djvu.txt"
+quote = "A large domed tussock up to a metre or more in height [The lower end is that of smaller forms on the same page: \"Low flat tussock about 30 cm. high\", \"Small dense tussock 30-40 cm. high\". The page is scanned text]"
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.7
+source = "https://florabase.dbca.wa.gov.au/browse/profile/696"
+quote = "Tussock-forming perennial, grass-like or herb, 0.3-2.3 m high [Narrowed with Burbidge's sizes: tussock 0.3 to 1 m, and a panicle \"only about 20-30 cm. higher than the tussock\" in small forms or 50 to 70 cm higher in the large one]"
+
+[[trait]]
+name = "blade_length"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://archive.org/download/biostor-256859/biostor-256859_djvu.txt"
+quote = "though usually they are 15-20 cm. long [Hill form; the upper end is that of the large plains form: \"the blades about 20-25 cm. long\"]"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://archive.org/download/biostor-256859/biostor-256859_djvu.txt"
+quote = "variable in size and from 10-40 cm. long"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.4
+max = 2.0
+source = "https://archive.org/download/biostor-226117/biostor-226117_djvu.txt"
+quote = "two metres in diameter and about the same in height [Only a maximum is given; the lower end is judged from the photos]"

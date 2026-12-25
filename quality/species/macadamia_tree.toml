@@ -1,0 +1,156 @@
+species = "Macadamia integrifolia"
+genus = "Macadamia"
+name = "Macadamia"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Edges of subtropical rainforest in south-east Queensland; grown in orchards in Australia, Hawaii, South Africa and other warm countries."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "A dense, dark, rounded evergreen tree, about as wide as high, branched from low down and leafy nearly to the ground unless pruned; in orchards the rows close into hedges."
+branching = "A short straight trunk with many slender limbs that rise at narrow angles and fork often; leaves in rings of three on the outer shoots."
+bark = "Grey-brown, slightly rough with small pale pimples, not cracked; dark red inside."
+leaves = "In rings of three, oblong to narrowly obovate, 10 to 20 cm by 2 to 4 cm, stiff, glossy dark green, edges wavy and with a few prickles on young plants, tip blunt; short stalk of 5 to 15 mm."
+flowers_fruit = "Slim hanging tails 10 to 25 cm long, with 100 to 300 small creamy-white flowers in pairs. Then hanging bunches of round nuts 2.5 to 4 cm wide in a smooth green husk that splits down one side; inside a very hard, round, shining brown shell."
+seasons = "Evergreen. Flowers in late winter and spring; nuts swell in summer and fall from autumn on. Young leaves are pale green, not pink."
+recognise = ["stiff wavy leaves in rings of three", "hanging tails of creamy flowers", "bunches of round green nuts like marbles with a small point", "a dense, dark, round crown"]
+confused_with = "Macadamia tetraphylla has spiny leaves in fours without stalks and pink flowers; mango has long pointed single leaves in tufts and big fruit; holm oak has small leaves and acorns."
+
+[build]
+closest = "mango_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Leaves in whorls of three; long tails of flowers that hang; husks that split."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/368341046"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/672747006/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "c1d2275a51b83b68d6f6a9710918fe729bdea1eba958293a007c84b9ba7a426d"
+width = 768
+height = 1024
+note = "Free-standing tree: a dense, dark, upright oval crown on a short trunk."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/244402806"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/435944119/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "b0f9a1b157de0bfed85be3d9ccde87f231960e2547636436aab3f257ad8d9a83"
+width = 768
+height = 1024
+note = "Trunks: slim, grey-brown, fairly smooth with fine lengthwise lines; hanging flower tails in front."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/180403581"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/314207750/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Greg Tasney (gregtasney)"
+sha256 = "1cf2bf07b9646321479a850b4ca4b760a4a1aedb51863d847a4e419e36a6502b"
+width = 1024
+height = 683
+note = "Leaves in rings at the shoot end: oblong, blunt, glossy, with wavy edges."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/63042401"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101110477/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "976189400ece298d731c0d0d61de68ac73ff88010d13a80480ddb8af5480e47a"
+width = 1024
+height = 683
+note = "Outside of a crown: close rosettes of dark leathery leaves, new ones bright green."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/60755368"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/97166676/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "53df95fd08c1f457c80bfe5a60ce3e5a7cda552f71933a24229640db3f5f97cb"
+width = 683
+height = 1024
+note = "In bloom: long hanging tails of many small cream-white flowers among dark leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/263480323"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/473345137/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Marcelo Venturi (ventomar)"
+sha256 = "af12fd9b292bd1f0faf6e677ade6bc02775754495a5d2c6e4069c9f85e2d2626"
+width = 577
+height = 1024
+note = "Round smooth green fruits in a bunch at a twig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/150175631"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/258897781/large.jpeg"
+license = "CC BY 4.0"
+author = "Tony van Kampen (aavankampen)"
+sha256 = "3811de56dd3de94eb038a70db6e71abd1d90f7170b27e89beefa2ec97a0bf4ca"
+width = 768
+height = 1024
+note = "One leaf held in a hand: narrow, widest above the middle, with a wavy edge and few small teeth."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.0
+max = 18.0
+source = "https://uses.plantnet-project.org/en/Macadamia_integrifolia_(PROSEA)"
+quote = "Large spreading tree, attaining a height of 18 m and a spread of 15 m [Only a maximum is given; the lower end is judged from grown orchard trees in the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 5.0
+max = 15.0
+source = "https://uses.plantnet-project.org/en/Macadamia_integrifolia_(PROSEA)"
+quote = "Large spreading tree, attaining a height of 18 m and a spread of 15 m [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Macadamia_integrifolia_(PROSEA)"
+quote = "oblong to oblanceolate, 10-30 cm × 2-4 cm, glabrous [The lower end is from the NSW flora: \"7–15 cm long, 2–4 cm wide\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Macadamia~integrifolia"
+quote = "lamina narrow-elliptic to obovate, 7–15 cm long, 2–4 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://uses.plantnet-project.org/en/Macadamia_integrifolia_(PROSEA)"
+quote = "petiole 5-15 mm long"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Macadamia_integrifolia_(PROSEA)"
+quote = "pendulous, 10-30 cm long with 100-500 flowers"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.025
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Macadamia_integrifolia_(PROSEA)"
+quote = "Fruit a globose follicle, 2.5-4 cm in diameter"

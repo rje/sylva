@@ -1,0 +1,137 @@
+species = "Eucalyptus camaldulensis"
+genus = "Eucalyptus"
+name = "River red gum"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Banks and flood plains of rivers and dry creeks over nearly all of inland Australia; planted around the Mediterranean, in Africa and Asia."
+spacing_m = [8.0, 25.0]
+
+[look]
+habit = "A massive, spreading tree: a short, thick, often leaning or hollowed trunk, a few huge crooked limbs, and a wide, airy, broken crown of drooping foliage. In dense river forest it is a tall pole with a small crown."
+branching = "Few heavy limbs leave low and at wide angles, bend and dip, then rise; small branches end in hanging sprays. Dead limbs and scars of dropped ones are usual."
+bark = "Smooth, in patches and long streaks of white, cream, grey, pinkish and tan where old bark has peeled in strips and flakes; the foot often wears a stocking of rough, dark, loose slabs."
+leaves = "Alternate, hanging edge-on, narrow lance to sickle-shaped, 8 to 25 cm by 1 to 2.5 cm, the same dull grey-green on both sides, on a thin stalk; young twigs often red."
+flowers_fruit = "Clusters of 7 to 11 small buds with a beaked cap in the leaf axils; white flowers that are tufts of stamens; then small round capsules with four points standing out."
+seasons = "Evergreen. Flowers mainly from late spring to summer in the south; the bark is shed in summer and is brightest then."
+recognise = ["a huge smooth trunk patched in white, grey, cream and tan", "few heavy, crooked, spreading limbs", "an open crown of hanging dull grey-green sickle leaves", "stands at rivers and dry creek beds"]
+confused_with = "Tasmanian blue gum is tall and straight with leaves twice as long, single big buds; coolibah has rough bark over the whole trunk; ghost gum is pure white with a small crown; lemon-scented gum is a slender smooth pole."
+
+[build]
+closest = "blue_gum"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Patchwork of peeling smooth bark; a heavy crown of few limbs; leaves that hang."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/11003332"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15506205/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "948f1b710367705c4009358605e770f179ed2058f1cf4b8ad488173408841e60"
+width = 922
+height = 1024
+note = "Old planted tree: a short thick trunk, heavy limbs that part low and spread, a wide crown in separate clumps."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/11278833"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/16036235/large.jpg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "098a902d8e9d185f8da9fcdf6419d08572a2dcc69da46b5a9fbfd2ed10060e9e"
+width = 577
+height = 1024
+note = "Free-standing tree: a broad dome, wider than high, sky showing between the clumps."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/11278833"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/16036228/large.jpg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "2cfa2c860da8962884bfad2fe81be800a32bb24cd226560c248d91107d6a2a64"
+width = 577
+height = 1024
+note = "Foot of an old trunk: very wide, smooth, grey with white and tan patches where strips have come off."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/190786857"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/334538921/large.jpeg"
+license = "CC BY 4.0"
+author = "Em Lamond (em_lamond)"
+sha256 = "4fac22155d3f5b99af32adc58ed7c722df7958d547ff3ab049e4328467c84660"
+width = 683
+height = 1024
+note = "Tree in dry inland country: leaning trunk with rough brown lower bark, few crooked limbs, thin crown."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/129516237"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/220111707/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "400cbe8daa2a778130e09f4076005f7dd62d19ac3c413cd0c7f16c452925a9e8"
+width = 768
+height = 1024
+note = "Flowers and buds: round green buds with a small beak in clusters, white flowers that are tufts of stamens."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/312153968"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/563557556/large.jpg"
+license = "CC BY 4.0"
+author = "Malcolm Simard (malcolmsimard)"
+sha256 = "af0b8ac738c6ecfe823854f253b88a5b5c4fc1fffee62b21059298a66808f83d"
+width = 768
+height = 1024
+note = "Hanging leaves, narrow and dull green, and clusters of beaked buds on red stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 40.0
+source = "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_camaldulensis_subsp._camaldulensis.htm"
+quote = "Tree to 40 m tall [Only a maximum is given; the lower end is judged from grown spreading trees in the photos. Wikipedia: \"typically grows to a height of 20 metres (66 ft) but sometimes to 45 metres\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://uses.plantnet-project.org/en/Eucalyptus_camaldulensis_(PROTA)"
+quote = "bole branchless for up to 20 m, up to 100(–200) cm in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.3
+source = "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_camaldulensis_subsp._camaldulensis.htm"
+quote = "8–30 cm long, 0.7–3.2 cm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.007
+max = 0.032
+source = "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_camaldulensis_subsp._camaldulensis.htm"
+quote = "8–30 cm long, 0.7–3.2 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.008
+max = 0.033
+source = "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_camaldulensis_subsp._camaldulensis.htm"
+quote = "petiole 0.8–3.3 cm long"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.004
+max = 0.01
+source = "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_camaldulensis_subsp._camaldulensis.htm"
+quote = "hemispherical, 0.2–0.5 cm long, 0.4–1 cm wide"

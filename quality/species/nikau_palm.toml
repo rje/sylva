@@ -1,0 +1,148 @@
+species = "Rhopalostylis sapida"
+genus = "Rhopalostylis"
+name = "Nikau palm"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Wet lowland forest and coastal gullies of New Zealand, the southernmost palm of all; often in groves in the shade of other trees."
+spacing_m = [2.0, 6.0]
+
+[look]
+habit = "A slim, straight, ringed trunk, then a short fat bulge like a green vase, and from it a stiff bunch of feathers that points steeply up, like a shuttlecock or a feather duster. Young plants have no trunk for decades and stand as a funnel of fronds on the ground."
+branching = "None; one unbranched trunk."
+bark = "Smooth, green to grey-green, with close pale rings left by the leaves; grey and patched with lichen lower down."
+leaves = "Feathers up to 3 m long that rise steeply, straight and stiff, the lowest hardly level; close-set narrow leaflets up to 1 m long, bent upward, folded at the foot, dark green and glossy. The foot of the leaves makes a smooth, swollen, dark green crownshaft up to 1 m high."
+flowers_fruit = "Below the crownshaft, close to the trunk: stubby stiff brooms 20 to 40 cm long, first in pale sheaths, then lilac to cream, then green and bright red with small oval berries."
+seasons = "Evergreen. Flowers in the southern summer and autumn; red berries take nearly a year, so both can often be seen together."
+recognise = ["fronds that all point steeply up like a shuttlecock", "a swollen green bulge under the crown", "slim trunk with close grey-green rings", "stubby brooms of lilac flowers or red berries right below the bulge"]
+confused_with = "King palm and royal palm have arching, drooping leaves, a slimmer crownshaft and hanging flower heads; kentia palm has no crownshaft bulge and drooping leaflets; Rhopalostylis baueri from Norfolk Island has wider, more arching leaves."
+
+[build]
+closest = "royal_palm"
+parts = ["trunk", "frond", "leaflet", "flower", "fruit"]
+hard = "Leaves that stand up in a tight funnel; the bulging crownshaft; stiff flower brooms close to the trunk; a young plant without a trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/243909132"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/434996049/large.jpeg"
+license = "CC BY 4.0"
+author = "strewick (strewick)"
+sha256 = "dcc04604fc5400213c94fde30db8f1cb5d35e54c9b3b15669fda0d28b683d7ca"
+width = 768
+height = 1024
+note = "Planted palm at a house: ringed green trunk, crownshaft and a fan of long stiff fronds rising steeply; a flower head at the lowest ring."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/165082864"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/285720850/large.jpeg"
+license = "CC BY 4.0"
+author = "Joey Santore (joeysantore)"
+sha256 = "ff9e72dac8ffeda83e3caea0515fb1b5f02dda700ee473ca157bb2f007fcbe17"
+width = 683
+height = 1024
+note = "Palm in the forest: trunk with close pale rings, a fat green bulge, a pale old flower head below it, upright leaf feet above."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/243909132"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/434996048/large.jpeg"
+license = "CC BY 4.0"
+author = "strewick (strewick)"
+sha256 = "5a4a94eb323aa76e6fb714b11d8c03d02f0876c12f96e7b1239f3f6de8f2a9e6"
+width = 768
+height = 1024
+note = "Trunk and crownshaft: bright green with narrow cream rings; a stubby broom of purple-pink bud strands just opening."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/4497904"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5435970/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacqui Geux (jacqui-nz)"
+sha256 = "aa950fb389ba3251c2e5ba4b260ea385e1d99652541a57b87517f73ada8f4140"
+width = 1024
+height = 768
+note = "Flowers: some twenty stiff cream strands set with purple buds, spreading like fingers right below the crownshaft."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/165082864"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/285720812/large.jpeg"
+license = "CC BY 4.0"
+author = "Joey Santore (joeysantore)"
+sha256 = "59eaf8b9e72d0fd78c6103a9d784d0ee553df918645ee8335c6f09a5ea96e17e"
+width = 1024
+height = 683
+note = "Fruit: hanging bunch of thick strands with green berries, a few turning orange-red."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/20072524"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/30994322/large.jpeg"
+license = "CC0 1.0"
+author = "Jenny Christianson (kaipatiki_naturewatch)"
+sha256 = "01b418a0d54af1dc819ee31a91ae426b7b93c05172101dc2c308f407272bf9d8"
+width = 1024
+height = 768
+note = "Fronds: long, narrow, straight, closely set, dark green leaflets in one plane, pointing forward."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/343420310"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/625571289/large.jpg"
+license = "CC0 1.0"
+author = "Leon Billows (le0nb)"
+sha256 = "15b274e2952d298859750268cd7afcf83f5e69d00ceea151a05b8c02e57535f4"
+width = 768
+height = 1024
+note = "Young plant without a trunk: a funnel of upright fronds from the ground."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Rhopalostylis_sapida"
+quote = "Nīkau grow up to 15 m (49 ft) tall [The lower end is from the RHS: \"A slow-growing feather palm 6-10m high\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.18
+max = 0.3
+source = "https://floraseries.landcareresearch.co.nz/taxa/9d8e5040-9e69-46b3-8fda-60f89534d9ff"
+quote = "Trunk to c . 10 m. × 25 cm. [One value is given, 0.25 m; the range is 25 per cent on either side of it]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 1.8
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Rhopalostylis_sapida"
+quote = "The fronds are up to 3 m (9.8 ft) long [Only a maximum is given; the lower end is from the RHS: \"1.2-1.8m long\"]"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://floraseries.landcareresearch.co.nz/taxa/9d8e5040-9e69-46b3-8fda-60f89534d9ff"
+quote = "lflts to 1 m. long, closely set and ascending sharply [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "crownshaft_length"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Rhopalostylis_sapida"
+quote = "smooth, bulging crownshaft up to 1 m (3 ft 3 in) long [The lower end is close to the 60 cm of the RHS and the Flora of New Zealand]"
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Rhopalostylis_sapida"
+quote = "The inflorescence is multibranched and from 20–40 cm (7.9–15.7 in) long"

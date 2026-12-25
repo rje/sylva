@@ -1,0 +1,137 @@
+species = "Agathis australis"
+genus = "Agathis"
+name = "Kauri"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Warm, wet lowland forest in the north of New Zealand, mostly on ridges and poor clay soils, where old trees stand far above the other trees."
+spacing_m = [8.0, 20.0]
+
+[look]
+habit = "An immense grey column, hardly tapering, bare for half its height or more, that ends suddenly in a wide, open, umbrella-like crown of heavy limbs. Young trees (rickers) are quite different: a slim straight pole with a narrow pointed cone of short side branches, which it drops cleanly as it grows."
+branching = "In old trees many limbs, as thick as trees themselves, leave the top of the column close together, rise steeply and spread like a fan; they fork again and again and carry the leaves in tufts and flat cushions at the ends, with much sky between. In young trees the branches are short, thin and nearly level."
+bark = "Ash-grey to bluish grey with purple and rust-brown patches, smooth from afar, close by covered with shallow round dents as if hammered, where thick flakes with scalloped edges have dropped off. On branches and young trunks grey-brown with rings."
+leaves = "Flat, thick, leathery, stiff, oblong with a blunt tip, without a midrib, 2 to 5 cm long, without a real stalk, close together all round or in two rows along the shoot; fresh green to grey-green. On seedlings longer, narrow and bronze."
+flowers_fruit = "Seed cones round as a ball, 5 to 8 cm wide, blue-green and covered in a diamond pattern of scales, high in the crown; male cones like short brown fingers. No flowers."
+seasons = "Evergreen; new shoots are pale green in spring. Cones ripen in late summer and fall apart on the tree."
+recognise = ["an enormous grey trunk like a pillar, without taper and without branches for half its height", "bark dented as if hammered, shed in thick flakes", "heavy limbs that spread from the top of the trunk into a wide open crown", "small flat leathery leaves without a midrib", "round blue-green cones"]
+confused_with = "Queensland kauri (Agathis robusta) has leaves two to three times as long; rimu and kahikatea have scale leaves; Norfolk Island pine and other araucarias have level rings of boughs and spiky needles."
+
+[build]
+closest = "blue_gum"
+parts = ["trunk", "leaf", "cone"]
+hard = "The column with almost no taper and a crown that starts all at once; the dented bark with flakes; young trees have another form than old ones."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/418384758"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/770834305/large.jpg"
+license = "CC BY 4.0"
+author = "Michael Berardozzi (berardom)"
+sha256 = "bc852a7c564532cdcd7e73bda8bad5443f958d3a7f296d6733c69f0ffe08fdb7"
+width = 1024
+height = 684
+note = "Old kauri standing above regrowth: a pale straight column that ends suddenly in a wide, rounded, open crown of rising limbs, foliage only at the rim."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/272071534"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/489452970/large.jpg"
+license = "CC BY 4.0"
+author = "Michael Berardozzi (berardom)"
+sha256 = "01b40e24e6dbb8b5c9eb230e5defa3dce63c08a46424c5201878394e9ca37cc0"
+width = 768
+height = 1024
+note = "A tall trunk without taper or branches: pale grey, evenly dented and flecked where flakes have dropped."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/256034539"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458953708/large.jpg"
+license = "CC BY 4.0"
+author = "prosperosity (prosperosity)"
+sha256 = "da508046955df1e96bcc889e738b3820d1b674a46dee5a2deb4a1e257533bd4a"
+width = 1024
+height = 768
+note = "Looking up the trunk: dented grey bark, many heavy limbs leaving close together at the top, small dark tufts of leaves with sky between."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/3585374"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4157579/large.jpeg"
+license = "CC BY 4.0"
+author = "Barrie (barrie)"
+sha256 = "391f9000d309d6ab6c05290d19c1a9b3ec6d72866cec3b9332c903c028199acd"
+width = 576
+height = 1024
+note = "Planted young trees: dense pointed cones, leafy to near the ground, quite unlike the old form."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/333325385"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605126341/large.jpg"
+license = "CC BY 4.0"
+author = "Frank Ashwood (frankashwood)"
+sha256 = "194012d52f8a751385679a72e13bd9e6aeb8b69afd7f77c1a73f14d4b493eff0"
+width = 576
+height = 1024
+note = "Shoots of a young tree: flat, stiff, blunt, fresh green leaves set closely all round, no midrib."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/9553610"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/13036790/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacqui Geux (jacqui-nz)"
+sha256 = "68f5673470973292e8b69786e625ad1fbdb3c6f34cb111a430ca6a789dcfe2dd"
+width = 1024
+height = 768
+note = "Young cone, egg-shaped, blue-green with a pattern of pointed scales, among short blunt grey-green leaves with a purple bloom."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 30.0
+max = 50.0
+source = "https://www.treesandshrubsonline.org/articles/agathis/agathis-australis/"
+quote = "Monoecious forest tree attaining heights of 40–50 m and diameters of 3–4 m [The lower end is from https://www.nzpcn.org.nz/flora/species/agathis-australis/: \"forest tree 30–60 m tall\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.2
+max = 4.0
+source = "https://www.treesandshrubsonline.org/articles/agathis/agathis-australis/"
+quote = "perfectly straight and symmetrical to a height of [25 m] or even [30 m], with a diameter of from [1.2 m] to [3.5 m] or upwards [The upper end, 4 m, is from the description on the same page: \"diameters of 3–4 m\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Agathis_australis"
+quote = "Kauri leaves are 3–7 centimetres (1.2–2.8 in) long and 1 centimetre (0.39 in) broad [The lower end is from Trees and Shrubs Online: \"Adult leaves oblong to ovate-lanceolate, 2–3.5 × 1–1.5 cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://www.treesandshrubsonline.org/articles/agathis/agathis-australis/"
+quote = "Adult leaves oblong to ovate-lanceolate, 2–3.5 × 1–1.5 cm"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://www.treesandshrubsonline.org/articles/agathis/agathis-australis/"
+quote = "Seed cones subglobose, 5–8 cm in diameter"
+
+[[trait]]
+name = "bare_trunk"
+unit = "m"
+min = 10.0
+max = 20.0
+source = "https://www.treesandshrubsonline.org/articles/agathis/agathis-australis/"
+quote = "often clear of branches for 10–20 m or more"

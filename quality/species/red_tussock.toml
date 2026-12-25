@@ -1,0 +1,137 @@
+species = "Chionochloa rubra"
+genus = "Chionochloa"
+name = "Red tussock"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Wet, cold grassland and valley floors of New Zealand, from the volcanic plateau of the North Island to Southland, often over whole plains; popular in gardens."
+spacing_m = [0.6, 1.5]
+
+[look]
+habit = "A fountain of very fine, long, wiry leaves from one dense foot: they rise steeply together, then arch over all round and hang at the ends, so the clump looks like combed copper hair moving in the wind. Older clumps stand on a skirt of dead leaves."
+branching = "None; all leaves and stems rise from one tight clump that hardly spreads."
+bark = "none"
+leaves = "Up to 1 m long and only about 1 mm wide, rolled like a rush, stiff at the foot and weeping at the tip; copper-red to tawny brown, greener at the foot and in shade; the oldest are bleached straw and break off."
+flowers_fruit = "Thin stems about as high as the leaves or a little higher, with loose, few-branched, nodding heads up to 45 cm long of small awned straw-coloured spikelets; some years hardly any."
+seasons = "The same tawny red all year, brightest in winter; flower heads in summer (December to February)."
+recognise = ["a dense fountain of hair-fine arching leaves", "copper-red to tawny colour all year", "grows from one point, not a mat", "sparse loose flower heads hardly above the leaves"]
+confused_with = "Other snow tussocks (Chionochloa rigida, flavescens) have wider, straw to green leaves; Carex testacea and buchananii are smaller sedges with three-edged stems; pampas grass is far bigger with white plumes."
+
+[build]
+closest = "feather_grass"
+parts = ["leaf", "flower"]
+hard = "Thousands of hair-fine leaves without too many triangles; the red-brown colour over a greener foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/264469157"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/474902298/large.jpeg"
+license = "CC BY 4.0"
+author = "Colin Meurk (meurkc)"
+sha256 = "b1eefa437fb3f11811cdecea207a30f178d3ba5b6c9d4a1557d36c7b1fd699ad"
+width = 768
+height = 1024
+note = "A single planted clump: a half globe of very fine arching blades from one point, tips hanging nearly to the ground, pinkish straw over green."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/134967154"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/230143533/large.jpeg"
+license = "CC BY 4.0"
+author = "Alex Fergus (fergus)"
+sha256 = "99309dbbbbf0ce6723b8f0cb14cf42b1ea16c9c708c24ef85fb4752ccd414609"
+width = 768
+height = 1024
+note = "Clump among others on a plain: steep, tight, orange-red at the foot, paler and spreading at the top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/324839866"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/588039379/large.jpg"
+license = "CC BY 4.0"
+author = "Alan Bell (abnatural)"
+sha256 = "29d7e700a7d9efd8947aeccb95bc2dbb317c3414ae816f0b2f083c11471804f5"
+width = 1024
+height = 768
+note = "A valley floor full of tussocks in one pinkish-brown colour, combed by the wind."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/134967154"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/230143519/large.jpeg"
+license = "CC BY 4.0"
+author = "Alex Fergus (fergus)"
+sha256 = "42fafb12363ecc28d1ed53b305a75e74863c8c5858782806661d6fbba24bcff8"
+width = 768
+height = 1024
+note = "Blades near the foot: stiff, wire-thin, orange-red with green and straw ones between."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/409094605"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/752121210/large.jpg"
+license = "CC BY 4.0"
+author = "Alice Shanks (alice_shanks)"
+sha256 = "ad2883888d3d1bfa50f66da79bc2a0591525b0a5b7e272830e76df404e8a9f25"
+width = 1024
+height = 768
+note = "The foot: tight bundle of brown to red-brown split sheaths, dead broken blades around it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/276503728"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/496531843/large.jpg"
+license = "CC BY 4.0"
+author = "Emily Roberts (emily_r)"
+sha256 = "57e025c6045179ca98c0ec87603386a9c17e8014c6725bffced548ebf3fb78d5"
+width = 1024
+height = 768
+note = "In flower: many thin stems with loose, pale, glittering spikelets just above the leaves."
+
+[[trait]]
+name = "clump_height"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://en.wikipedia.org/wiki/Chionochloa_rubra"
+quote = "The plant will grow up to 1–1.2m high in rich moist ground, with seed heads reaching even taller [Only a maximum is given; the lower end is judged from the photos. The leaves arch, so the clump is lower than they are long]"
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 1.5
+source = "https://www.nzflora.info/factsheet/Taxon/Chionochloa-rubra.html"
+quote = "Culm to 1.5 m [Only a maximum is given; the lower end is the height in dry places from Wikipedia: \"may only reach 90 cm in height\"]"
+
+[[trait]]
+name = "blade_length"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://www.nzflora.info/factsheet/Taxon/Chionochloa-rubra.html"
+quote = "Leaf-blade to 1 m × 1.2 mm diam. [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.0006
+max = 0.0012
+source = "https://www.nzflora.info/factsheet/Taxon/Chionochloa-rubra.html"
+quote = "Leaf-blade to 1 m × 1.2 mm diam. [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://www.rhs.org.uk/plants/62852/chionochloa-rubra/details"
+quote = "Max Spread 0.5-1 metres"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.2
+max = 0.45
+source = "https://www.nzflora.info/factsheet/Taxon/Chionochloa-rubra.html"
+quote = "Inflorescence to 45 cm [Only a maximum is given; the lower end is judged from the photos]"

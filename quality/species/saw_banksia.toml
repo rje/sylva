@@ -1,0 +1,148 @@
+species = "Banksia serrata"
+genus = "Banksia"
+name = "Saw banksia (old man banksia)"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Sandy soils on coast and sandstone from south Queensland to Victoria and north-west Tasmania, in open woodland, heath and behind dunes."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "A gnarled, crooked small tree with one stout warty trunk and a thin, open, uneven crown. The leaves sit only at the branch ends, so the knobbly limbs are always in sight. On windy coasts it is a dense shrub."
+branching = "A short trunk that leans and bends, with a few thick, twisting, wide-angled limbs; branchlets thick, felted, in clusters below each old flower."
+bark = "Grey to grey-brown, very thick, hard, wrinkled and covered in warts and knobs, often blackened by fire; red-brown inside."
+leaves = "Crowded at the branch ends, stiff and leathery, oblong and widest above the middle, 7 to 20 cm by 2 to 4 cm, shining dark green above, light green below, with regular saw teeth all along the edge and a cut-off tip."
+flowers_fruit = "Upright fat cylinders at the shoot ends, 7 to 15 cm high and 9 to 12 cm wide, of hundreds of silvery-grey flowers with yellow-cream wiry styles. They turn grey, then into dark hairy cones with a few big bulging woody valves like lips."
+seasons = "Evergreen. Flowers in summer, from January to June in the south; old grey heads and woody cones stay on for years."
+recognise = ["thick grey bark full of warts and knobs on a crooked trunk", "stiff leaves with saw teeth on both edges and a blunt end", "fat upright flower spikes, silver-grey and cream-yellow", "hairy old cones with bulging woody lips"]
+confused_with = "Coast banksia (Banksia integrifolia) has leaves white below with smooth edges, and pale lemon spikes; red bloodwood grows beside it with similar bark but gum leaves; Banksia aemula is alike with narrower leaves and orange-brown bark."
+
+[build]
+closest = "snow_gum"
+parts = ["trunk", "leaf", "flower", "cone"]
+hard = "The warty bark; upright flower spikes; old cones with open valves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/11144993"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15768302/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "2283e84e6cb56591d14e52c34da922ad3a3ee7cdbf66fd46d401803e958d54fb"
+width = 768
+height = 1024
+note = "Garden tree: a short stout trunk under a rounded, rather open crown with brown old heads on the outside."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/271611080"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/488584851/large.jpeg"
+license = "CC BY 4.0"
+author = "JR Ferrer-Paris (neomapas)"
+sha256 = "e4c0d41eed41318528118b212cf128aa004409aa73c67602a880681f3ba064aa"
+width = 900
+height = 600
+note = "Crown from below: crooked, wide-angled dark limbs, leaf rosettes only at the ends, many dark old cones between them."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/101036335"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/168695214/large.jpeg"
+license = "CC BY 4.0"
+author = "ronavery (ronavery)"
+sha256 = "a7688ea91bbfe217f7be6cddfe45328d8cbac816ffe62336f1e34dbfddf1a0e7"
+width = 1024
+height = 1024
+note = "Trunk close by: red-brown to grey, very rough, covered all over in small hard warts; an old brown spike beside it."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/142369600"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/244061068/large.jpg"
+license = "CC BY 4.0"
+author = "T. Hammer (thammer)"
+sha256 = "66e441c8b6251ea08d0e4b90d4cd5bd1a1c7b94f81bd5aa9c7e9c80e64f58592"
+width = 1024
+height = 683
+note = "Flower spike in full bloom: a fat upright cylinder of cream and golden-yellow wiry styles over a ring of toothed leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/92547937"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/153255781/large.jpg"
+license = "CC BY 4.0"
+author = "dhfischer (dhfischer)"
+sha256 = "6ba2f9a76b7697a4b53fecd3054999ca635387800d756c7af9009b038c5970b9"
+width = 1000
+height = 666
+note = "Spike just before opening: hundreds of close, silvery-white, downy flower tips with yellow styles between them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/66398238"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/107030416/large.jpg"
+license = "CC0 1.0"
+author = "Al Kordesch (al_kordesch)"
+sha256 = "c4e0b9701514858977e400b482046c4e5463fd1170a7c317382f77c91a3ce25f"
+width = 768
+height = 1024
+note = "Old cone: grey and hairy, with several big open woody valves like lips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/101036335"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/168695230/large.jpeg"
+license = "CC BY 4.0"
+author = "ronavery (ronavery)"
+sha256 = "8c02730f5c99d2234fb6979d26f96afd558999744a44855645003d272787a07b"
+width = 1024
+height = 1024
+note = "One shoot held in a hand: long dark leaves in a wheel, blunt, saw-toothed on both edges, pale midrib."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 16.0
+source = "https://en.wikipedia.org/wiki/Banksia_serrata"
+quote = "Banksia serrata usually grows as a gnarled and misshapen tree up to 16 m (50 ft) tall [Only a maximum is given for the tree; the lower end is judged from flowering trees in the photos. The same page gives 1–3 m for coastal shrubs]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 10.0
+source = "https://resources.austplants.com.au/plant/banksia-serrata/"
+quote = "A tree capable of reaching 20 metres tall in the wild (although such trees will be old) and a canopy spread to 10 m [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Banksia_serrata"
+quote = "7 to 20 cm (2.8 to 7.9 in) —rarely up to 26 cm (10 in) —long by 2 to 4 cm (0.8 to 1.6 in)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Banksia_serrata"
+quote = "7 to 20 cm (2.8 to 7.9 in) —rarely up to 26 cm (10 in) —long by 2 to 4 cm (0.8 to 1.6 in)"
+
+[[trait]]
+name = "spike_width"
+unit = "m"
+min = 0.09
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Banksia_serrata"
+quote = "The spikes are generally 9 to 12 cm (3.5 to 4.7 in) wide"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Banksia_serrata"
+quote = "The woody axis is 7 to 15 cm (2.8 to 5.9 in) high"

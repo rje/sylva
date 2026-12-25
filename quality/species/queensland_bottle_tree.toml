@@ -1,0 +1,137 @@
+species = "Brachychiton rupestris"
+genus = "Brachychiton"
+name = "Queensland bottle tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry vine scrub and clay plains inland in Queensland; often left standing alone in cleared pasture, and planted in streets and parks."
+spacing_m = [8.0, 20.0]
+
+[look]
+habit = "A smooth bottle: a trunk that bulges out like a barrel, widest at about a third of its height, and narrows to a neck under a fairly small, dense, rounded green crown. Young trees have a slim green-grey trunk; the belly shows after some ten years."
+branching = "The neck breaks up at once into a few ascending limbs, much thinner than the trunk, which fork into many fine twigs and make a rounded, close crown."
+bark = "Dark grey, thick, with shallow squares and a net of deeper lengthwise cracks on the belly; upper branches light green or grey and smooth."
+leaves = "Very variable on one tree: on grown trees mostly simple, narrow, pointed, 4 to 11 cm long and 1 to 2 cm wide, glossy, on slim stalks; on young ones like a hand with 3 to 9 very narrow fingers."
+flowers_fruit = "Small bell-shaped flowers, cream to yellow with red spots inside, in short clusters half hidden in the leaves; later woody boat-shaped pods with seeds in stiff hairs."
+seasons = "Leafless or thin for some weeks between September and December, the dry southern spring; new leaves follow, then flowers. Green for the rest of the year."
+recognise = ["a trunk swollen like a bottle or barrel", "a small dense crown on thin limbs above it", "dark grey bark with fine cracks, no thorns", "narrow leaves, on young shoots like fingers"]
+confused_with = "Boab (Adansonia gregorii) has big hand-shaped leaves, a smooth pinkish trunk and stiff bare limbs; silk floss tree has thorns; kurrajong and flame tree (other Brachychiton) have only slightly thick trunks and broad leaves."
+
+[build]
+closest = "baobab"
+parts = ["trunk", "leaf", "flower"]
+hard = "The belly of the trunk and the neck above it; leaves of two forms on one tree."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/55371027"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/88164889/large.jpg"
+license = "CC BY 4.0"
+author = "dhfischer (dhfischer)"
+sha256 = "524f3add58020116b3729372de851a1ba5f88da2b9597a9890178f372dc33988"
+width = 800
+height = 533
+note = "Tree in open country: a thick straight-sided bottle trunk, a high rounded crown of small leaves starting abruptly above it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/407770037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/749419955/large.jpg"
+license = "CC BY 4.0"
+author = "sgmur (sgmur)"
+sha256 = "9729e5fe823b80dc1576c6207e9bc2d41375543982933b873f5cffe17f0c3c67"
+width = 768
+height = 1024
+note = "Planted street trees: smooth swollen trunk, quickly narrowing neck, a ball of fine foliage on thin limbs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/129781821"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/220627118/large.jpg"
+license = "CC BY 4.0"
+author = "Hannah Hickli (handroid)"
+sha256 = "514248e4610312b007151f7327cff07db1ede66f8f5eda30bf0e64883eec6506"
+width = 768
+height = 1024
+note = "Bark close up: grey, with short, dark, lengthwise cracks in a net and fine cross lines."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/239937035"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/427407431/large.jpeg"
+license = "CC BY 4.0"
+author = "Bryce Watts-Parker (brycewattsparker)"
+sha256 = "cc972e427e8ef260a9ea8aa9ddcdd768b17074b0bfcdb62a7e31b56d4384b62d"
+width = 768
+height = 1024
+note = "Neck of an old tree: a barrel-shaped trunk breaks up at one level into a bunch of much thinner rising limbs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/109211736"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/184026293/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Greg Tasney (gregtasney)"
+sha256 = "d6cbe34d8ad6ac7b27707b5c36434e1d68898b0dcee99788cd0ad71ea4db76a2"
+width = 1024
+height = 683
+note = "Crown foliage of a grown tree: narrow, pointed, glossy simple leaves, crowded at thin twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/394598070"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/723428109/large.jpg"
+license = "CC BY 4.0"
+author = "Tony van Kampen (aavankampen)"
+sha256 = "2ff0f75d925bd114d9d18660be5b957ec658b226c97a82d4ceeaab70d6f31903"
+width = 768
+height = 1024
+note = "Leaf of a young shoot: nine very narrow leaflets spread like fingers."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 20.0
+source = "https://en.wikipedia.org/wiki/Brachychiton_rupestris"
+quote = "Brachychiton rupestris grows as a succulent tree reaching 10–20 m (33–66 ft) , rarely 25 m (82 ft) , in height"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.0
+max = 3.5
+source = "https://en.wikipedia.org/wiki/Brachychiton_rupestris"
+quote = "The thick trunk is 5–15 m (16–49 ft) tall, with a 1–3.5 m (3.3–11.5 ft) diameter at breast height (DBH)"
+
+[[trait]]
+name = "trunk_height"
+unit = "m"
+min = 5.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Brachychiton_rupestris"
+quote = "The thick trunk is 5–15 m (16–49 ft) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.11
+source = "https://en.wikipedia.org/wiki/Brachychiton_rupestris"
+quote = "The adult leaf blades are 4–11 cm (1.6–4.3 in) long and 0.8–2 cm (0.3–0.8 in) wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.008
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Brachychiton_rupestris"
+quote = "The adult leaf blades are 4–11 cm (1.6–4.3 in) long and 0.8–2 cm (0.3–0.8 in) wide"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.03
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Brachychiton_rupestris"
+quote = "Each panicle contains 10–30 flowers and is 3–8 cm (1.2–3.1 in) long"
