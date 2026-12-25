@@ -1,0 +1,156 @@
+species = "Camellia sinensis"
+genus = "Camellia"
+name = "Tea Plant"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Undergrowth of warm, moist evergreen forest in southern China and its neighbours; grown in rows on hillsides in many warm, rainy countries."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A dense, many-stemmed evergreen bush, by nature a tall loose shrub or small tree, but nearly always seen plucked and cut to about waist height, broad, with a flat or gently rounded top."
+branching = "Many stems from the ground, much forked, thin and crooked inside, with a close skin of short leafy shoots outside."
+bark = "Light grey-brown, smooth, on thin stems."
+leaves = "Alternate, elliptic with a blunt point, leathery, glossy dark green, with a finely saw-toothed edge and side veins sunk in so that the blade looks quilted; 5 to 10 cm in cultivation. New shoots light yellow-green, the bud silky."
+flowers_fruit = "White, cup-shaped flowers 2.5 to 3.5 cm across with six to eight rounded petals and a thick brush of yellow stamens; one to three at a leaf, nodding. Then smooth, green, three-lobed capsules that turn brown and split."
+seasons = "Evergreen. Flush of light green shoots in spring and again through summer; flowers in autumn."
+recognise = ["dense waist-high bush with a broad, flattish top", "glossy quilted leaves with fine teeth", "light yellow-green young shoots standing above dark old leaves", "small nodding white flowers full of yellow stamens"]
+confused_with = "Japanese camellia has thicker, smoother, broader leaves and much larger red flowers without a stalk. Boxwood has tiny paired leaves."
+
+[build]
+closest = "japanese_camellia"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "A flat plucked top with bright shoots over dark leaves; flowers that hang below the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/298457516"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/537602443/large.jpg"
+license = "CC BY 4.0"
+author = "TonyT (tongks22)"
+sha256 = "efe58c85cb208711fd1c9e8a1f5e1bd736affff306b26a57308814e96d2a5ec6"
+width = 1024
+height = 768
+note = "Single dense bush on gravel, wider than high, leafy to the ground, dark leaves with a lighter edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/277916121"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/499020084/large.jpg"
+license = "CC BY 4.0"
+author = "胡正恆(Jackson Hu) (deerjacksonhu)"
+sha256 = "800e5d68c0428336f437cabcae94e621a7be09863991da8ab43905266cb82286"
+width = 1024
+height = 768
+note = "Rows of cut tea bushes in the sun on the edge of a wood, tops nearly level with light shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/146609609"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/252096440/large.jpg"
+license = "CC BY 4.0"
+author = "りなべる (re_nebel)"
+sha256 = "ad22cb6db328520666b55ebbbe669f82d709cbe3fa6c32150215cf9ed0f0056f"
+width = 1024
+height = 768
+note = "Twig with glossy, elliptic, finely toothed leaves, veins sunk in."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/277916121"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/499020050/large.jpg"
+license = "CC BY 4.0"
+author = "胡正恆(Jackson Hu) (deerjacksonhu)"
+sha256 = "055c913071c22614ed2be7313378b3a2d6c3e0f92eef54bb4013762995d94c06"
+width = 768
+height = 1024
+note = "Top of a bush in flush: upright light green shoots with rolled buds over dark leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/242169825"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/431704394/large.jpeg"
+license = "CC BY 4.0"
+author = "Bob (bobglen)"
+sha256 = "2cde4880a59375b5eefa689306252ffa8fa71f77cc5d27b35a878111ad5392a9"
+width = 1024
+height = 768
+note = "Open flower from the front: seven rounded white petals round a thick brush of yellow stamens."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/193300105"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/339550710/large.jpg"
+license = "CC BY 4.0"
+author = "胡正恆(Jackson Hu) (deerjacksonhu)"
+sha256 = "f33b8bf88aee02ec3312859ae7cff48ad2b91e144999ff8dfa07d78b7d294696"
+width = 1024
+height = 768
+note = "Shoot with green round fruits and a white flower hanging below them, stamens pointing down."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/193300105"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/339550722/large.jpg"
+license = "CC BY 4.0"
+author = "胡正恆(Jackson Hu) (deerjacksonhu)"
+sha256 = "e7e0e6b76afba8fae3a0ac3aead34210cb47aea4e1e0b80da150b74e4f76d57c"
+width = 1024
+height = 768
+note = "Loose twigs of an older bush with nodding flowers, buds and leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 5.0
+source = "https://en.wikipedia.org/wiki/Camellia_sinensis"
+quote = "typically 1 to 5 m (3.3 to 16.4 ft) tall"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.2
+max = 2.4
+source = "https://plants.ces.ncsu.edu/plants/camellia-sinensis/"
+quote = "Width: 4 ft. 0 in. - 8 ft. 0 in."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.22
+source = "https://en.wikipedia.org/wiki/Camellia_sinensis"
+quote = "ranging in size from 4 to 22 cm (1.5 to 8.5 in) and a width of 2 to 7.7 cm (0.8 to 3.0 in)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.077
+source = "https://en.wikipedia.org/wiki/Camellia_sinensis"
+quote = "ranging in size from 4 to 22 cm (1.5 to 8.5 in) and a width of 2 to 7.7 cm (0.8 to 3.0 in)"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://en.wikipedia.org/wiki/Camellia_sinensis"
+quote = "2.5 to 3.5 cm (1 to 1.5 in) across with six to eight petals"
+
+[[trait]]
+name = "petals"
+unit = "count"
+min = 6
+max = 8
+source = "https://en.wikipedia.org/wiki/Camellia_sinensis"
+quote = "2.5 to 3.5 cm (1 to 1.5 in) across with six to eight petals"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.015
+max = 0.035
+source = "https://en.wikipedia.org/wiki/Camellia_sinensis"
+quote = "measuring 1–1.5 cm top to bottom and 1.5-3.5 cm in diameter"
