@@ -1,0 +1,137 @@
+species = "Lactuca sativa"
+genus = "Lactuca"
+name = "Garden lettuce"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Vegetable gardens and fields in all temperate and many warm countries; only known from cultivation."
+spacing_m = [0.2, 0.35]
+
+[look]
+habit = "A low, soft, dense rosette of broad leaves on the ground, wider than tall; in head lettuce the inner leaves close over each other to a loose ball. Left alone it sends up a leafy flower stem up to 1 m."
+branching = "No visible stem while young: all leaves come from one short stump, the outer ones spread, the inner ones upright. The flower stem branches only at the top."
+bark = "No bark; the short stem and the leaf foot are white and hold milky juice."
+leaves = "Broad egg-shaped to nearly round, 4 to 15 cm long and 3 to 12 cm wide, thin and tender, smooth and shiny, blistered between the veins, with a wavy or frilled edge and a broad pale middle rib; light yellow-green, inner ones paler, some kinds red."
+flowers_fruit = "Only on bolted plants in summer: many small pale yellow daisy-like heads in a flat-topped spray on a stem with small clasping leaves; then small grey-brown fruits with a white parachute."
+seasons = "Sown from spring to late summer; cut while still a rosette; bolts to flower in hot weather. Not hardy in cold winters."
+recognise = ["soft light green rosette flat on the soil", "thin wavy, blistered leaves with a broad pale rib", "inner leaves folded over a paler heart"]
+confused_with = "Cabbage has thick, waxy, blue-green leaves and a hard heart. Dandelion leaves are narrow and deeply toothed. Endive is bitter with deeply frilled narrow leaves."
+
+[build]
+closest = "cabbage"
+parts = ["leaf"]
+hard = "Thin leaves with a strongly waved edge and blisters, without looking folded from paper."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/44205612"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70086394/large.jpeg"
+license = "CC0 1.0"
+author = "哈爸 (wuulongsheu)"
+sha256 = "6913df876695d751add30569a376a787de3ccdf77c932633cf82abc05d22b356"
+width = 1024
+height = 680
+note = "Head from above at an angle: a loose heart of folded, blistered, bright green leaves with wavy edges, outer leaves spread round it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/59597290"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/95233708/large.jpg"
+license = "CC BY 4.0"
+author = "Nico Hernandez (nickmaz)"
+sha256 = "7a7f6fddd636a7cd8f5078cecb6df41a40d2667bab77b29aeddedffba8c61412"
+width = 1024
+height = 678
+note = "Row of heads on bare soil: each a low light green tuft, wider than tall, with upright wavy leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/138343504"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236434223/large.jpeg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "77f0f8c8a532bc4a6398278db6f078e545313d8c7b925d33e5e4924080ed4206"
+width = 1024
+height = 768
+note = "Leaf lettuce from close by: broad light green leaves, frilled edge, blistered between pale branching veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/85263593"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/140261747/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Renee (harmonir)"
+sha256 = "75ac5bca7a5b847482e0dc1bbb35785014865cc6c88c3d35ad1034294acb13ec"
+width = 1024
+height = 768
+note = "Young plants of a long-leaved kind: smooth-edged, blistered upright leaves with a pale middle rib from one foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/44205605"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70086323/large.jpeg"
+license = "CC0 1.0"
+author = "哈爸 (wuulongsheu)"
+sha256 = "741400bc098bc2e4afc54f8e76be584a1bd3251d099cc9163d9df05866ec4592"
+width = 680
+height = 1024
+note = "Young plants from above: rosettes of about ten rounded blistered leaves, smallest and palest in the middle."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/70868372"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/115289010/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Dinesh Valke (dineshvalke)"
+sha256 = "df53d37659d6ec7a9a4f8f75136ffe70e7f6f86ef47f4dd2fc1326ac0d3caa10"
+width = 768
+height = 1024
+note = "Bolted plant in summer: leafy column almost a metre high with a flat spray of tiny yellow-green buds on top."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Lettuce"
+quote = "Plants generally have a height and spread of 15 to 30 cm (6 to 12 in)."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Lettuce"
+quote = "Plants generally have a height and spread of 15 to 30 cm (6 to 12 in)."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.152
+source = "https://www.nzflora.info/factsheet/taxon/Lactuca-sativa.html"
+quote = "Rosette and lower stem lvs bright green, tapering to base, 4–10–(15) × 3–8–(12) cm [Note: max 152 mm = 6 in from https://plants.ces.ncsu.edu/plants/lactuca-sativa/: Leaf Length \"3-6 inches\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.12
+source = "https://www.nzflora.info/factsheet/taxon/Lactuca-sativa.html"
+quote = "Rosette and lower stem lvs bright green, tapering to base, 4–10–(15) × 3–8–(12) cm"
+
+[[trait]]
+name = "flower_stem_height"
+unit = "m"
+min = 0.2
+max = 1.0
+source = "https://www.nzflora.info/factsheet/taxon/Lactuca-sativa.html"
+quote = "Stem erect, branching above, grooved, c. 20–60 cm tall. [Note: bolted plants only; max 1 m from https://en.wikipedia.org/wiki/Lettuce: \"they develop flower stalks up to 1 m (3 ft 3 in) high with small yellow blossoms\"]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.003
+max = 0.004
+source = "https://en.wikipedia.org/wiki/Lettuce"
+quote = "dry fruits that do not open at maturity, measuring 3 to 4 mm long"

@@ -1,0 +1,156 @@
+# Red Raspberry (Rubus idaeus). Clump of upright canes with fine bristles, tips nodding; leaves of 3 or 5 leaflets, white-felted below; hanging red fruit.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/red_raspberry.toml.
+
+id = "red_raspberry"
+display_name = "Red Raspberry (Rubus idaeus)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "red_raspberry"
+default_seed = 90410
+accent_roughness = 0.4
+season = "summer"
+
+[growth]
+height = 1.5
+crown_radius = 0.62
+crown_base = 0.05
+trunk_radius = 0.0055
+exposed_roots = 0
+gnarl = 0.3
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "smooth_grey"
+base_color = [0.3, 0.2, 0.11]
+crevice_color = [0.17, 0.1, 0.06]
+upper_color = [0.21, 0.23, 0.09]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true
+leaf_length = 0.075
+leaf_width = 0.046
+twig_length = 0.2
+summer_color = [0.07, 0.15, 0.036]
+spring_color = [0.11, 0.22, 0.05]
+autumn_color = [0.24, 0.21, 0.045]
+sss_color = [0.2, 0.36, 0.08]    # light through a leaf
+roughness = 0.6
+twig_color = [0.2, 0.22, 0.09]
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.15, 0.27, 0.06]
+flush = [0.6, 0.25, 0.0, 0.0]
+habit = "canes"
+stems = 17
+base = 0.26
+spacing = 0.095
+uneven = 0.6
+upright = 0.9
+old_wood = 4
+shoot_radius = 0.0016
+side_shoots = 0
+internode = 0.045
+leaves = "spray"
+leafy = [0.9, 1, 0.7, 0]
+
+[shrub.canes]
+lean = [2, 14]
+bend = [14, 62]
+late = 2.2
+shortest = 0.6
+bare = 0.14
+taper = 0.4
+wander = 0.25
+rods = 0
+rod_angle = 48.0
+shoot_angle = 52
+prickles = [0.0022, 0.009]
+prickle_color = [0.32, 0.14, 0.08]
+
+[shrub.compound]
+palmate = false
+leaflets = [3, 5]
+stalk = 0.1
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.16], [0.1, 0.09, 0.66], [0.28, 0.27, 1.0], [0.5, 0.5, 0.92], [0.72, 0.73, 0.6], [0.88, 0.89, 0.27], [1.0, 1.0, 0.0]] }
+teeth = { count = 10, depth = 0.12, lean = 0.6, double = true }
+under = [0.46, 0.51, 0.42]
+petiole_color = [0.2, 0.22, 0.09]
+petiole = 0.0
+fold = [0.0, 0.25]
+sag = [0.0, 0.25]
+veins = [8, 1, 1.2]
+
+[shrub.spray]
+per_node = 1
+open = [45.0, 75.0]
+bare = 0.05
+hang = 0.18
+
+[[shrub.bears]]                   # small white flowers, their narrow petals no longer than the sepals
+place = "tips"
+seasons = ["spring"]
+share = 0.5
+count = 5
+foot_stalk = 0.022
+width = 0.0115
+petals = 5
+petal_width = 0.5
+open = 62.0
+stamens = 26
+stamen = 0.0045
+sepals = 5
+sepal = 0.0075
+color = [0.8, 0.79, 0.74]
+center_color = [0.5, 0.48, 0.26]
+
+[[shrub.bears]]                   # ripe fruit hanging in loose bunches
+kind = "berry"
+place = "tips"
+seasons = ["summer"]
+share = 0.55
+count = 5
+foot_stalk = 0.024
+hang = true
+drupelets = 46
+sepals = 5
+sepal = 0.0075
+length = 0.0185
+width = 0.0165
+color = [0.56, 0.028, 0.045]
+other_color = [0.62, 0.06, 0.06]
+
+[[shrub.bears]]                   # unripe ones beside them
+kind = "berry"
+place = "nodes"
+seasons = ["summer"]
+share = 0.3
+heads = 1
+count = 2
+foot_stalk = 0.022
+hang = true
+drupelets = 40
+sepals = 5
+sepal = 0.008
+length = 0.0125
+width = 0.0118
+color = [0.46, 0.47, 0.22]
+other_color = [0.6, 0.3, 0.17]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.25, 1.95]
+crown_radius = [0.5, 0.78]
+leaf_length = [0.062, 0.09]
+leaf_width = [0.038, 0.055]

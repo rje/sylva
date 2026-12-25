@@ -1,0 +1,140 @@
+species = "Prunus persica"
+genus = "Prunus"
+name = "Peach"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Orchards and gardens in countries with warm summers and cold but not severe winters; from China, often gone wild on waysides."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "A small, short-lived tree with a short trunk that forks low into a few spreading limbs, and a broad, rounded, rather open crown, about as wide as tall, that droops at the edge under leaves and fruit."
+branching = "Limbs from low on the trunk, rising then spreading; long thin smooth shoots, green on the shaded side and red in the sun, carrying flowers and fruit right along last year's wood."
+bark = "Young: smooth, red-brown to grey with fine level pale marks. Old: dark grey-brown, rough, cracked and scaly, often with beads of amber gum."
+leaves = "Alternate, long and narrow, 7 to 15 cm long and 2 to 4.5 cm wide, widest at or beyond the middle, long-pointed, finely toothed, folded along the middle vein and curved downward; glossy mid green, on a stalk of about 1 cm with small glands."
+flowers_fruit = "March to April, before or with the first leaves: stalkless pink flowers, 2.5 to 4 cm across, mostly single, close along the bare twigs. Fruit round, 5 to 7 cm across, with a furrow down one side and a velvety skin, yellow flushed with orange to deep red, close to the branch; ripe in summer."
+seasons = "Early spring: pink blossom on bare twigs. Summer: drooping glossy green leaves, ripening fruits. Autumn: leaves turn yellow to orange-brown. Winter: low open crown of reddish twigs."
+recognise = ["long narrow leaves that hang in a curve, folded along the middle", "round velvety yellow and red fruits close to the branches", "bright pink single flowers along bare twigs", "low broad crown on a short trunk"]
+confused_with = "Almond (Prunus amygdalus) flowers earlier and paler, has shorter-toothed, greyer leaves on longer stalks and dry flat green fruits. Nectarines are peaches with a smooth skin. Apricot has round leaves."
+
+[build]
+closest = "apple_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The furrow and the velvet of the fruit; its colour that changes smoothly from yellow to red."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/69552521"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/112877244/large.jpg"
+license = "CC BY 4.0"
+author = "Paul Bell-Butler (pdbellbutler)"
+sha256 = "81f71d56eef5a02cb647499b6caa307699cc336eccd2afdd43e0e4c4f061bb93"
+width = 1024
+height = 770
+note = "Old tree in the open: several crooked grey limbs from near the ground, broad open crown wider than tall, hanging narrow leaves, a few pale fruits."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/231998599"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/412118142/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Pere Barnola (perebarnola)"
+sha256 = "b83cb5fa55cbd1e58f0af73c1b3cdf9735b3dafe1490c54240147af34e627cad"
+width = 768
+height = 1024
+note = "Young tree: leafy to the ground, all leaves long, curved and hanging, tips of the shoots upright."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/40096425"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63682410/large.jpg"
+license = "CC0 1.0"
+author = "mefisher (mefisher)"
+sha256 = "c8ace9f7d98c8e299bf3ff4ca830a8932012eddc1da755807140a56da3051a1b"
+width = 1024
+height = 768
+note = "Early spring: dark short trunk that splits at knee to chest height into several wide-spread limbs, thin bare twigs with pink buds."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/71295112"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/116054471/large.jpg"
+license = "CC BY 4.0"
+author = "Thomas and Guillaume (thomas_et_guillaume)"
+sha256 = "dfa773bab8f71405977bd4cf86e4cb39d186b3da2b970ef81dc281f6ddd22eba"
+width = 768
+height = 1024
+note = "Young stem and limb: grey-brown bark with fine raised level marks and a bead of dark gum; pink flowers behind."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/132875408"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/226245973/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "1a48fb11dcacee9d5be0c636b4d0ef54a10f3caf3b17983acc4d00385059e269"
+width = 576
+height = 1024
+note = "Three hanging leaves from above: long, widest beyond the middle, fine teeth, pale middle vein, short stalks on a green twig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/132875408"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/226245933/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "079069741be1f6b998d0d64d90e1357f4769fefe4327dd273d7a6360b650f254"
+width = 576
+height = 1024
+note = "Five ripe fruits close to one drooping branch: yellow with a red-orange flush, half hidden by curved leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/150833172"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/260158361/large.jpeg"
+license = "CC BY 4.0"
+author = "Hunter Ivey (solararchitect)"
+sha256 = "f6dfff2080c7ec021304291b442f959cba47b820ce4c63d4984615d5589e8c7c"
+width = 576
+height = 1024
+note = "Spring: single pink flowers with darker centres close along upright shoots, first narrow leaves at the tips."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/prunus-persica/"
+quote = "The tree will grow quickly to 15-25 feet tall and wide with a rounded crown and upward-growing branches. [Note: 25 ft = 7.6 m; min 3 m from https://en.wikipedia.org/wiki/Peach: \"typically 3 m (10 ft) with large specimens reaching 4 m (13 ft)\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/prunus-persica/"
+quote = "The tree will grow quickly to 15-25 feet tall and wide [Note: 25 ft = 7.6 m; min 3 m from https://en.wikipedia.org/wiki/Peach: \"The spread of the crown is similar to the height, ranging from 3 to 4 m\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Peach"
+quote = "Each leaf folds along the central rib of the leaf and is often curved, usually 7–15 centimeters (3–6 in) long and 2–4.5 cm (1–2 in) wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.045
+source = "https://en.wikipedia.org/wiki/Peach"
+quote = "usually 7–15 centimeters (3–6 in) long and 2–4.5 cm (1–2 in) wide, though occasionally they may be shorter."
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-persica/"
+quote = "pale rose, 1 to 1 1⁄2 in. across [Note: inches converted]"

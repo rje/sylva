@@ -1,0 +1,159 @@
+# Sylva Species Recipe — Soybean (Glycine max) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/soybean.toml.
+id = "soybean"
+display_name = "Soybean (Glycine max)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 90406
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.78                      # top of the tallest stem (m)
+crown_radius = 0.26
+crown_base = 0.0
+trunk_radius = 0.0048                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 1.2
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.17, 0.21, 0.08]
+crevice_color = [0.0935, 0.1155, 0.044]
+upper_color = [0.17, 0.21, 0.08]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.112
+leaf_width = 0.069
+twig_length = 0.3
+summer_color = [0.05, 0.13, 0.03]
+spring_color = [0.07, 0.17, 0.036]
+autumn_color = [0.42, 0.32, 0.06]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.62
+
+[forb]
+seasons = ["leafy", "bloom", "ripe", "cut"]
+dry_color = [0.36, 0.25, 0.11]
+ripe_dry = 0.62
+foot = 0.008
+veins = [6.0, 0.9, 1.0]
+
+[forb.leaf.three]                 # three broad oval leaflets, the middle one on a stalk of its own
+outline = [[0.0, 0.0, 0.10], [0.06, 0.05, 0.52], [0.18, 0.17, 0.90], [0.36, 0.36, 1.0], [0.58, 0.58, 0.85], [0.80, 0.80, 0.50], [0.93, 0.93, 0.20], [1.0, 1.0, 0.03]]
+leaflets = [[0.0, 84.0, 0.92], [0.0, -84.0, 0.92], [0.2, 0.0, 1.0]]
+stalk = 0.135
+stalk_radius = 0.0013
+stalk_color = [0.17, 0.23, 0.08]
+stalk_bend = 26.0
+hinge = 28.0
+bend = 30.0
+fold = 8.0
+cup = -10.0
+pucker = [6.0, 0.9, 0.06]
+wave = [2.0, 0.04]
+rib_color = [0.2, 0.28, 0.1]
+rib = [0.6, 0.25]
+dry_tips = 0.0
+grid = [12, 3]
+
+[[forb.stem]]
+count = 1.0
+height = [0.84, 0.88]
+radius = [1.0, 0.4]
+color = [0.17, 0.21, 0.08]
+lean = [0.0, 4.0]
+bow = 7.0
+crooked = 0.016
+joint = 0.25
+always = true
+variants = 1
+leaves = [{ leaf = "three", count = 21.0, span = [0.14, 0.99], rise = [26.0, 66.0], scale = [0.98, 1.08, 0.7], on_branches = 9.0 }]
+branches = { count = 5.0, span = [0.06, 0.34], angle = 46.0, lift = 28.0, length = [0.62, 0.5] }
+[[forb.stem.head]]                # bunches of hairy pods at every joint, small mauve flowers near the top
+kind = "raceme"
+count = 26.0
+length = 0.5
+below = 0.03
+stalk = [0.006, 0.004]
+stalk_radius = 0.0007
+stalk_color = [0.17, 0.22, 0.08]
+angle = [66.0, 52.0]
+droop = 46.0
+stray = 22.0
+open = "flower"
+bud = "bud"
+fruit = "pod"
+shown = [0.62, 0.92]
+scale = [1.0, 0.8]
+
+[forb.bloom.pod]                  # flat, slightly bent, swollen over two to four seeds, downy
+[[forb.bloom.pod.solid]]
+profile = [[0.0006, 0.0], [0.0026, 0.004], [0.0042, 0.009], [0.0044, 0.013], [0.0036, 0.018], [0.0044, 0.0235], [0.0044, 0.0275], [0.0036, 0.032], [0.0039, 0.0365], [0.0036, 0.041], [0.0016, 0.047], [0.0003, 0.052]]
+sides = 10
+ribs = [2.0, 0.26]
+color = [0.19, 0.27, 0.085]
+top_color = [0.22, 0.29, 0.1]
+[[forb.bloom.pod.florets]]
+count = 70.0
+core = [0.0042, 0.02]
+height = 0.022
+from = 8.0
+to = 165.0
+fan = 0.85
+length = [0.0022, 0.0022]
+width = 0.00028
+shape = [1.0, 0.7, 0.2]
+color = [0.46, 0.38, 0.18]
+sides = 3
+
+[forb.bloom.flower]               # a pea flower of 6 mm
+[[forb.bloom.flower.petals]]
+at = [0.0]
+size = [0.0068, 0.0064]
+shape = [[0.0, 0.3], [0.4, 0.9], [0.75, 1.0], [1.0, 0.5]]
+radius = [0.0004, 0.0004]
+height = [0.002, 0.002]
+rise = [62.0, 62.0]
+bend = [40.0, 40.0]
+color = [0.5, 0.36, 0.62]
+grid = [4, 4]
+[[forb.bloom.flower.petals]]
+at = [150.0, 210.0]
+size = [0.005, 0.003]
+radius = [0.0003, 0.0003]
+height = [0.002, 0.002]
+rise = [66.0, 66.0]
+bend = [-10.0, -10.0]
+color = [0.58, 0.46, 0.68]
+grid = [4, 3]
+[[forb.bloom.flower.solid]]
+profile = [[0.0006, 0.0], [0.0013, 0.0015], [0.0011, 0.0032]]
+sides = 6
+color = [0.2, 0.27, 0.1]
+[forb.bloom.bud]
+[[forb.bloom.bud.solid]]
+profile = [[0.0006, 0.0], [0.0014, 0.0018], [0.0011, 0.004], [0.0003, 0.0055]]
+sides = 6
+color = [0.2, 0.28, 0.1]
+top_color = [0.4, 0.32, 0.42]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.58, 1.0]
+leaf_length = [0.1, 0.12]
+leaf_width = [0.06, 0.07]
+petiole_length = [0.1, 0.17]
+leaf_count = [15, 19]

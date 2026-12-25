@@ -1,0 +1,140 @@
+species = "Gossypium hirsutum"
+genus = "Gossypium"
+name = "Upland cotton"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Cotton fields in warm countries with a long sunny summer; from Mexico and Central America, now grown on every warm continent."
+spacing_m = [0.2, 1.0]
+
+[look]
+habit = "An upright, bushy plant with one straight main stem and side branches that are longest near the ground, so that it is a loose pyramid about waist high; grown as an annual, though it would become a shrub."
+branching = "One or a few steep leafy branches low down, above them many near-level fruiting branches that change direction at every joint and carry one flower or boll at each."
+bark = "Stems round, woody at the foot, green and hairy when young, then red-brown to brown, dotted with small dark glands."
+leaves = "Alternate, on stalks of 2 to 10 cm; broad, 5 to 12 cm long and as wide, heart-shaped at the foot, with three, sometimes five, broad pointed lobes; soft green, dotted with dark glands, upper ones smaller and sometimes without lobes; they turn yellow and red before they fall."
+flowers_fruit = "Summer: single funnel-shaped flowers of five overlapping petals, 2 to 7 cm long, creamy white to pale yellow on the first day and pink to red on the next, set in three large green bracts with long teeth. The boll is an egg-shaped pointed green capsule of 2 to 5 cm, which dries brown and splits into four or five parts, from which the white lint swells as thick, fluffy locks."
+seasons = "Spring: seedlings. Summer: green and in flower, with green bolls. Autumn: leaves yellow, redden and fall; the field turns white with open bolls. Winter: dead brown stalks with empty husks."
+recognise = ["white fluffy lint that bulges out of brown split husks", "broad three-lobed leaves on long stalks", "cream flowers that turn pink, in three toothed bracts", "waist-high plant with near-level fruiting branches"]
+confused_with = "Chinese hibiscus and other mallows have similar flowers but no lint and no large toothed bracts. Sea island cotton (Gossypium barbadense) has more deeply cut leaves and yellow flowers with a red spot."
+
+[build]
+closest = "sunflower"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The open boll: thick white locks of fine fibre in a split brown husk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/16876695"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/25490862/large.jpeg"
+license = "CC BY 4.0"
+author = "Mattia Menchetti (mattiamenchetti)"
+sha256 = "b8cbdccf7aa31a8d4f4d0bd45f4b498095d13ce11fe4635c8c7220bc0cfeb85e"
+width = 768
+height = 1024
+note = "Row of plants against the sky: upright leafy main stems, broad leaves on long stalks at all levels, green bolls in bracts, one faded red flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/362497105"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/661619824/large.jpg"
+license = "CC BY 4.0"
+author = "Jacob Saucier (saucierj)"
+sha256 = "8697ebca14bdbadb585cc5aa765ff1a755ece2dbd50a14c7f7de5af474fbe45d"
+width = 771
+height = 1024
+note = "Young plants in a field seen at an angle: low bushy plants with three to five-lobed leaves held flat, green bracts round the buds."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/16876695"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/25490836/large.jpeg"
+license = "CC BY 4.0"
+author = "Mattia Menchetti (mattiamenchetti)"
+sha256 = "1ba868765b3c66df1013b4da076f8cbce64e25fbd3f354e076cf20932b3dd17e"
+width = 768
+height = 1024
+note = "Leaf from above: heart-shaped foot, three large pointed lobes, pale main veins that meet at the stalk; below it a cream flower."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/245062875"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/437239233/large.jpeg"
+license = "CC0 1.0"
+author = "Paul Mnich (paulmnich)"
+sha256 = "cd31d8e4b959c417c7146286997e4f2992cf2d9a2114a3d42f94b701aeba8d06"
+width = 1024
+height = 768
+note = "Open boll from the front: five smooth white locks close together in a brown husk, more bolls behind, grey-green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/36107420"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57034164/large.jpeg"
+license = "CC BY 4.0"
+author = "Karim Haddad (karimhaddad)"
+sha256 = "2a3d01bab15a7201b8062a522884689ffd3f6edccef4ca30e51cda569766ce8c"
+width = 768
+height = 1024
+note = "Open boll from the side: three white fluffy locks hang from a dry pale-brown husk with curled points; lobed leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/190607457"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/334178909/large.jpg"
+license = "CC BY 4.0"
+author = "Вячеслав Юсупов (tomegatherion)"
+sha256 = "dec4702455bc84a15b2ed246122bfbc0c43208bff3ce663c2903ab77ba077cf8"
+width = 1024
+height = 683
+note = "Late summer: two green pointed bolls dotted with dark glands, in toothed bracts, below a leaf that turns red at the edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/193052189"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/339040881/large.jpeg"
+license = "CC BY 4.0"
+author = "Matt Berger (sheriff_woody_pct)"
+sha256 = "8ff144ec408d3b139120435439c83c9fd974e5c4ab5c136f69022072d32c32cd"
+width = 768
+height = 1024
+note = "Flower from the front: five overlapping cream petals with a dark red spot at the foot and a yellow column of stamens."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.5
+source = "https://gobotany.nativeplanttrust.org/species/gossypium/hirsutum/"
+quote = "Plant height 60–150 cm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://gobotany.nativeplanttrust.org/species/gossypium/hirsutum/"
+quote = "Leaf blade length 50–120 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://gobotany.nativeplanttrust.org/species/gossypium/hirsutum/"
+quote = "Leaf blade width 50–120 mm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Gossypium_hirsutum_(PROTA)"
+quote = "petiole 2–10 cm long; blade orbicular in outline, 3–15 cm in diameter, palmately 3-lobed, rarely palmatifid"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://uses.plantnet-project.org/en/Gossypium_hirsutum_(PROTA)"
+quote = "Fruit (‘boll’) an ovoid or globose capsule 2–5 cm × 1–1.5 cm, rostrate at the apex, coarsely pitted, glabrous"

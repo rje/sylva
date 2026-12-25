@@ -1,0 +1,129 @@
+species = "Citrus limon"
+genus = "Citrus"
+name = "Lemon tree"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Gardens, courtyards, terraces and orchards of the Mediterranean and other warm, frost-free regions; only known from cultivation. Also written Citrus × limon."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "A small evergreen tree on a short thin trunk, with a rounded but loose and uneven crown from which long new shoots stick out; branches often hang low under the fruit."
+branching = "Branches from low down, spreading and forking irregularly; twigs green and angular, reddish when very young, with stout sharp spines in many leaf corners."
+bark = "Young wood green, then grey-brown with fine pale lengthwise lines. The grown trunk stays smooth to finely ridged, grey-brown."
+leaves = "Alternate, evergreen, oblong to pointed egg-shaped, 6 to 12.5 cm long and 3 to 6 cm wide, with fine blunt teeth, dotted with oil glands, dark glossy green above and paler below, on a short stalk with hardly any wings. Reddish when young."
+flowers_fruit = "Most of the year, chiefly in spring: scented flowers with five narrow white petals about 2 cm long, purple on the back, singly or in small bunches; the buds are reddish-purple. Fruit an oval berry 7 to 12.5 cm long with a nipple at the tip, green ripening to clear yellow, with a rough, dotted peel. Flowers, green and yellow fruit hang on the tree together."
+seasons = "Evergreen; spring: new reddish shoots and most of the blossom; autumn and winter: most fruits turn yellow."
+recognise = ["oval bright yellow fruits with a nipple at the tip", "small loose rounded evergreen crown on a short trunk", "purple-tinged buds and white flowers with narrow petals", "leaves with blunt fine teeth on a stalk almost without wings"]
+confused_with = "Sweet orange (Citrus sinensis) has round orange fruit, a denser rounder crown, pure white flowers and narrowly winged leaf stalks. Citron has much larger, warty fruit."
+
+[build]
+closest = "sweet_orange"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The nipple at the tip of the fruit: fruits of trees are plain egg shapes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/254400301"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/455671629/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "8bf27cf6560df65938404834945c1657f501c089aca179deb85186886acac1bf"
+width = 1024
+height = 768
+note = "Tree in a courtyard, seen from above: loose spreading crown with long hanging branches, dozens of yellow oval fruits mostly on the outside."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/416541124"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/767142420/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "bb24a1c073933d68a14edacfc60a50f2c0dcb3bc3692e7cbcc1e1df06d60c25e"
+width = 1024
+height = 768
+note = "Tree beside a house wall: uneven rounded crown down to the ground, several crooked thin grey limbs, green fruits near the ends of the shoots."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/143625750"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/246349726/large.jpeg"
+license = "CC0 1.0"
+author = "Étienne Lacroix-Carignan (elacroix-carignan)"
+sha256 = "268188b3df5a186be6b61040edc10d2e0552af28472aba35cd190d50837c16cf"
+width = 768
+height = 1024
+note = "Young stem in a hand: grey-green bark with fine lengthwise ridges, a long thin spine at the joint."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/256929691"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/460777799/large.jpg"
+license = "CC0 1.0"
+author = "lanechaffin (lanechaffin)"
+sha256 = "68203f684c91cf890232b07ff47b7397ffecd01bf7328701626d6334d7c28cfb"
+width = 768
+height = 1024
+note = "Leaf in a hand: pointed oval, glossy mid green, edge with fine blunt teeth, oil dots, green angular twig."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/349184660"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/636941179/large.jpg"
+license = "CC BY 4.0"
+author = "unmotivated_frog (unmotivated_frog)"
+sha256 = "924e58ec1b868a389db3039e0c5de0cd3edc2507ca70022538f1d26c0f114c04"
+width = 1024
+height = 684
+note = "One flower with five narrow white petals round a bunch of white stamens with yellow tips, beside a purple bud; round young fruits behind."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/333306159"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605087934/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "f4bd6a2133aca5af15c92401f8d489d5e1ad23761e2bd279d961e12653403b82"
+width = 1024
+height = 807
+note = "Fruits turning yellow among light green upright shoots, some already ripe."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 6.0
+source = "https://uses.plantnet-project.org/en/Citrus_limon_(PROSEA)"
+quote = "Tree, 3-6 m tall with stout stiff spines."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.05
+max = 4.57
+source = "https://plants.ces.ncsu.edu/plants/citrus-x-limon/"
+quote = "Width: 10 ft. 0 in. - 15 ft. 0 in. [Note: feet converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.125
+source = "https://uses.plantnet-project.org/en/Citrus_limon_(PROSEA)"
+quote = "Leaves oblong to elliptic-ovate, 6-12.5 cm × 3-6 cm; flowers white."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://uses.plantnet-project.org/en/Citrus_limon_(PROSEA)"
+quote = "Leaves oblong to elliptic-ovate, 6-12.5 cm × 3-6 cm; flowers white."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.07
+max = 0.125
+source = "https://uses.plantnet-project.org/en/Citrus_limon_(PROSEA)"
+quote = "Fruit an ovoid to cylindrical berry, 7-12.5 cm long, yellow to golden, with a thick rough peel, and 8-10 segments."

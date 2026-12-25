@@ -1,0 +1,140 @@
+species = "Prunus amygdalus"
+genus = "Prunus"
+name = "Almond"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry sunny hillsides, stony terraces and orchards round the Mediterranean and in south-west Asia; also grown in California. Often listed as Prunus dulcis."
+spacing_m = [4.0, 7.0]
+
+[look]
+habit = "A small tree with a short trunk that forks low into a few strong ascending limbs and a rounded to vase-shaped, rather open crown about as wide as it is tall. Upright when young, spreading and gnarled when old."
+branching = "Limbs rise at 30 to 60 degrees and fork often; long straight thin shoots, green at first, purplish in the sun, then grey, set with short spurs that carry the flowers."
+bark = "Young: smooth grey-brown. Grown: dark, nearly black-brown and rough, cracked into small irregular plates, often with grey lichen."
+leaves = "Alternate, or in tufts on spurs; narrow, lance-shaped, 7.5 to 13 cm long and 2 to 4 cm wide, long pointed, finely toothed, smooth, folded a little along the middle, grey-green to mid green, on a stalk up to 2.5 cm."
+flowers_fruit = "January to April on bare twigs, before the leaves: single or paired flowers, almost without a stalk, 2.5 to 5 cm across, five notched white to pale pink petals, deeper pink at the foot, with a red to green centre and long stamens. Fruit an egg-shaped, slightly flattened, grey-green, felted husk 3.5 to 6 cm long, which splits in late summer to show the pitted shell."
+seasons = "Late winter: a cloud of white to pink blossom on bare dark wood. Spring to summer: light, narrow foliage with downy green fruits. Late summer: husks dry and split. Autumn: leaves yellow and fall. Winter: bare, with some black husks left."
+recognise = ["white to pale pink blossom on bare dark twigs in late winter", "short dark trunk with low ascending limbs and a rounded crown", "narrow lance-shaped leaves", "grey-green felted egg-shaped fruits close to the twig"]
+confused_with = "Peach (Prunus persica) flowers later and deeper pink, has longer drooping leaves on short stalks and round juicy fruit. Japanese cherry has flowers in stalked bunches and shiny banded bark."
+
+[build]
+closest = "yoshino_cherry"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The husk that splits open along one side and shows the shell."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/380655045"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/696425882/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "c8e3be31122cd5a3f8b51ce50ddaa702a20c5323ac8b067e19f6121cf417710f"
+width = 1024
+height = 768
+note = "Orchard tree in spring leaf: very short trunk, dense crown as wide as tall made of straight ascending shoots."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/21142970"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/32682821/large.jpg"
+license = "CC BY 4.0"
+author = "Dr. Nasser Halaweh (nasserhalaweh)"
+sha256 = "3e75a630a6e09f01c63929dd7312c0f15db438175f9bff7d2573a7cab91d4258"
+width = 1024
+height = 768
+note = "Trees in full white blossom before the leaves: trunk that forks at 1 m, dark limbs, rounded crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/229536511"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/407444453/large.jpeg"
+license = "CC BY 4.0"
+author = "Charleen Brunke (c_brunke)"
+sha256 = "d9b60267b77d9f05a44a076727107c03c79f8311bbb8e685a3c4a549bd59ed9e"
+width = 768
+height = 1024
+note = "Bare winter tree: leaning short trunk, limbs from about 1.5 m, crown of many fine crooked twigs, first flowers low down."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/329573630"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/597440191/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "35421613e426c4e891f1b490a4137933eae2c4a7caa929fdd86f3bfb194adc3d"
+width = 1024
+height = 768
+note = "Foot of an old tree: nearly black, rough, cracked trunk that divides at the ground into heavy limbs; pink blossom."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/75213957"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/123012850/large.jpg"
+license = "CC BY 4.0"
+author = "Евгений Егорейченков (evgenyi_eg)"
+sha256 = "9528f68980e3f96ed1d47e8590edae331deb1c5fda3ee1a91dd4a8f328fce9da"
+width = 768
+height = 1024
+note = "End of a shoot: narrow lance-shaped, finely toothed, bright green leaves folded along the middle vein."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/322925391"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/584261685/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "c1c45a4e10247e01f6076a67d8114b3ab5666984a2e6ab38a04f36fd14825d49"
+width = 768
+height = 1024
+note = "Seven grey-green downy egg-shaped fruits close to the twigs, with tufts of narrow leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/229536511"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/407445050/large.jpeg"
+license = "CC BY 4.0"
+author = "Charleen Brunke (c_brunke)"
+sha256 = "543f81997570a596e492049680a702bb5046da3e6c78a2fff1ec8a6b527e2af1"
+width = 768
+height = 1024
+note = "One flower from the front: five notched pale pink petals, green sepals between them, long white stamens, pink centre."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 9.1
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-dulcis/"
+quote = "A deciduous tree 20 to 30 ft high, erect branching when young, of bushy habit when old [Note: 30 ft = 9.1 m; min 3 m from https://en.wikipedia.org/wiki/Almond: \"The almond is a deciduous tree growing to 3–4.5 metres (10–15 feet) in height\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.13
+source = "https://en.wikipedia.org/wiki/Almond"
+quote = "The leaves are 8–13 cm (3–5 in) long, with a serrated margin and a 2.5 cm (1 in) petiole. [Note: min 7.6 cm = 3 in from https://www.treesandshrubsonline.org/articles/prunus/prunus-dulcis/: \"lanceolate, 3 to 5 in. long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.019
+max = 0.038
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-dulcis/"
+quote = "Leaves glabrous, lanceolate, 3 to 5 in. long, 3⁄4 to 1 1⁄2 in. wide [Note: inches converted]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-dulcis/"
+quote = "Flowers 1 to 2 in. across, borne in March and April, singly or in pairs [Note: inches converted]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.035
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Almond"
+quote = "The almond fruit is 3.5–6 cm (1+3⁄8–2+3⁄8 in) long."

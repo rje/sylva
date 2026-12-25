@@ -1,0 +1,129 @@
+species = "Avena sativa"
+genus = "Avena"
+name = "Common oat"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Fields in cool, damp temperate countries, sown densely; escaped plants stand on waysides and field edges."
+spacing_m = [0.03, 0.3]
+
+[look]
+habit = "A tall upright annual grass, about waist to chest high, with one to a few smooth hollow stems in a tuft, each ending in a wide, loose, nodding head."
+branching = "Stems unbranched, with a few joints; a leaf at each joint. The head is an open panicle: whorls of thin, wiry side branches, nearly level or drooping, spread on all sides and each spikelet hangs at the end of a thread."
+bark = "Stems smooth, round, green with a blue-white bloom, straw yellow when ripe."
+leaves = "Flat, long, pointed blades, 10 to 45 cm long and 3 to 15 mm wide, blue-green, rough, bent over near the tip; a short blunt membrane and no ears where blade and sheath meet."
+flowers_fruit = "Early summer: a panicle of 15 to 30 cm with a few dozen hanging spikelets, each 1.5 to 3.5 cm long, with two broad, thin, ribbed, pointed outer scales that enclose two or three grains; green, then pale gold. Bristles short or missing in cultivated kinds."
+seasons = "Spring: blue-green tufts of leaves. June: green heads. July and August: straw gold from the foot up, papery spikelets that stand open. Then stubble."
+recognise = ["open, loose head with hanging spikelets on thread-like stalks", "large, thin, ribbed outer scales that gape when ripe", "broad blue-green leaves without ears at the joint", "no long bristles, unlike barley"]
+confused_with = "Barley and wheat have a dense single ear. Wild oat (Avena fatua) looks alike but has long bent dark bristles and hairy brown grains that fall one by one."
+
+[build]
+closest = "barley"
+parts = ["stem", "leaf", "fruit"]
+hard = "The panicle: hanging papery spikelets on thin bent threads."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/385945770"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/706607465/large.jpg"
+license = "CC0 1.0"
+author = "JP Acres (jp_acres)"
+sha256 = "fb979dc812a4fdc956eaaa1e4fadeb3c3a034ebd00dcdc564c75314e7dad61c9"
+width = 577
+height = 1024
+note = "Single plant among herbs: thin stem, a few blue-green leaves low down, loose golden head with hanging spikelets in the upper third."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/228864265"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/406182871/large.jpeg"
+license = "CC0 1.0"
+author = "Jindřich Soukup (jindrich14)"
+sha256 = "a17d7d50601e2430f2d8aa741177703be25bbd08f28711f03189b3e6df667b1c"
+width = 768
+height = 1024
+note = "Edge of a ripe field: straw stems with curled dry leaves below, a dense layer of pale hanging spikelets on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/115123322"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/194326496/large.jpg"
+license = "CC BY 4.0"
+author = "Humber Alberto (humber4)"
+sha256 = "db7b4ce68826e330a1939443fdca8781205efa46bb9aa490aa3cf24971f00502"
+width = 1024
+height = 768
+note = "Ripe field against the sky: heads open on all sides above golden stems."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/81500240"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/133686363/large.jpeg"
+license = "CC0 1.0"
+author = "Susan Berry (susanberry)"
+sha256 = "15de80a0d03388b1f889aba71d63fa5f110dd1b5c1554d4da28e701880a72ee9"
+width = 768
+height = 1024
+note = "Green plant: long flat blue-green blades that bend over, a young green head in the middle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/189428709"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/331836696/large.jpg"
+license = "CC0 1.0"
+author = "Kallum McDonald (kallummcdonald)"
+sha256 = "17bb560b4786072e864e0727a52a28e36d34fbfb5e126c409688af2965120fcc"
+width = 768
+height = 1024
+note = "Side branches of a ripe head on white: thin curved threads with one papery, ribbed, open, hanging spikelet each."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/114496364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/193340125/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Mariela Nicole Crespo Carrazana (aleiram_30)"
+sha256 = "63243a32b598c051aac59b1eb0d8bae804fcfcc63229537f2c2128a0c7cf72b8"
+width = 1024
+height = 768
+note = "Turning from green to gold: hanging spikelets with violet tint, whorled side branches on a straight stem."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.35
+max = 1.8
+source = "https://gobotany.nativeplanttrust.org/species/avena/sativa/"
+quote = "Plant height 35–180 cm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.45
+source = "https://uses.plantnet-project.org/en/Avena_sativa_(PROTA)"
+quote = "blade linear, flat, 10–45 cm × 0.3–1.5(–2) cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.003
+max = 0.015
+source = "https://uses.plantnet-project.org/en/Avena_sativa_(PROTA)"
+quote = "blade linear, flat, 10–45 cm × 0.3–1.5(–2) cm"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Avena_sativa_(PROTA)"
+quote = "Inflorescence a terminal panicle 15–30(–40) cm long, loose and open or contracted."
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.018
+max = 0.05
+source = "https://gobotany.nativeplanttrust.org/species/avena/sativa/"
+quote = "Spikelet length 18–50 mm"

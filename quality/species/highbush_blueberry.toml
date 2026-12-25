@@ -1,0 +1,148 @@
+species = "Vaccinium corymbosum"
+genus = "Vaccinium"
+name = "Highbush blueberry"
+biome = "wetland"
+layer = "shrub"
+tree = false
+habitat = "Bogs, swamps, lake shores and moist open woods on acid soil in eastern North America; planted worldwide for its fruit."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "An upright, rounded shrub as wide as tall, with many stems from one crown that rise steeply and spread like a vase; bare at the foot, dense and twiggy above."
+branching = "Stems fork repeatedly at wide angles into fine zigzag twigs; young twigs green, yellow or red with tiny warts. Leaves alternate."
+bark = "Young twigs green to red; older stems light grey-brown to red-brown, peeling in thin narrow strips."
+leaves = "Alternate, oval to lance-shaped, 4 to 8 cm long and 2 to 3 cm wide, pointed at both ends, smooth-edged or finely toothed, firm, mid to blue-green, a little shiny, paler below, almost without stalk."
+flowers_fruit = "April to June: dense hanging bunches of white or pinkish, urn-shaped flowers, 5 to 10 mm long. Fruit from June to August: round berries, 7 to 12 mm across, green, then pink, then dark blue under a pale waxy bloom, with a small five-pointed crown at the end; one bunch has berries of all stages."
+seasons = "Spring: white bells with the new leaves. Summer: blue-green leaves and blue berries. Autumn: flaming red to orange. Winter: red-tinged twigs with fat buds."
+recognise = ["bunches of pale blue berries with a small star-shaped crown", "many steep stems, dense twiggy top", "hanging white urn-shaped flowers", "bright red autumn leaves"]
+confused_with = "Bilberry (Vaccinium myrtillus) is knee-high with green angled stems and single dark berries. Alder buckthorn has black berries on single stalks without crown and unpeeled dark bark with pale dots."
+
+[build]
+closest = "bilberry"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The star-shaped crown of the berry; fruits of one bunch in green, pink and blue at once."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/189559105"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/332104428/large.jpg"
+license = "CC0 1.0"
+author = "Jeff Davis (jtdavis05)"
+sha256 = "d53c76385bdb67f911c899ba2d2b5dafd1c76e40017e8dbeb0b887dc98bf2fb8"
+width = 768
+height = 1024
+note = "October: whole shrub in the open, rounded, wider than tall, bright red leaves on top of a dense bundle of thin bare stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/356767426"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/650641227/large.jpg"
+license = "CC0 1.0"
+author = "tuirnee (tuirnee)"
+sha256 = "96ab624c785ee8f1e0f58fc61112c4a34eec3ecbf15426e003af2829bb995037"
+width = 768
+height = 1024
+note = "Upper half of a shrub: upright straight stems with zigzag side twigs, alternate oval leaves, bunches of green berries."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/72963398"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119056409/large.jpeg"
+license = "CC BY 4.0"
+author = "Erin Lalime (erininmd)"
+sha256 = "122b5e7b3d55b23356122999a854df52250d1d5cd08130124f18f7c5056a265b"
+width = 1024
+height = 576
+note = "Bare shrub on a lake shore: grey, bent, repeatedly forked limbs that end in a haze of fine red-tipped twigs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/180422226"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/314275984/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "0c8e507d5f43fad766d1255ccdda298a779387574d62db384c57e919a16f572d"
+width = 1024
+height = 768
+note = "Reddish twig with alternate broad oval leaves, smooth-edged, pointed, with netted veins; a bunch of ripe berries below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/180422226"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/314275986/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "6cc976cddde0dc01a4ab1ae666d451476c80430f6deb5fe68bc1e3ec1ed371b0"
+width = 1024
+height = 768
+note = "Bunch of a dozen ripe berries: dark blue with grey bloom, small crown at the end, two still pink, on reddish stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/58423411"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93274108/large.jpg"
+license = "CC BY-SA 4.0"
+author = "ayuskoto (ayuskoto)"
+sha256 = "56edf01aae2d9f029f971b91c46ffc21c53bc74735f69c850aa56f8197a93628"
+width = 1024
+height = 768
+note = "Shoot with several bunches of ten to twenty berries, green and pink with bloom."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/81073159"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132936674/large.jpeg"
+license = "CC BY 4.0"
+author = "Nick Kleinschmidt (nick2524)"
+sha256 = "c16649866de76d4b8fddbb11b2247b196cd2a72bd1dcd5cce9fe632c35467bcb"
+width = 768
+height = 1024
+note = "Two hanging white urn-shaped flowers beside young fruits, pointed oval leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 3.7
+source = "https://landscapeplants.oregonstate.edu/plants/vaccinium-corymbosum"
+quote = "Deciduous shrub, 6-12 ft (1.8-3.7 m), upright, multistemmed, spreading."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.83
+max = 3.05
+source = "https://plants.ces.ncsu.edu/plants/vaccinium-corymbosum/"
+quote = "Width: 6 ft. 0 in. - 10 ft. 0 in. [Note: feet converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.038
+max = 0.08
+source = "https://gobotany.nativeplanttrust.org/species/vaccinium/corymbosum/"
+quote = "leaf blades mostly 38–80 mm long, 20–30 mm wide, ciliate, green or glaucous abaxially, entire or serrulate"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://gobotany.nativeplanttrust.org/species/vaccinium/corymbosum/"
+quote = "leaf blades mostly 38–80 mm long, 20–30 mm wide, ciliate, green or glaucous abaxially, entire or serrulate"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://gobotany.nativeplanttrust.org/species/vaccinium/corymbosum/"
+quote = "leaf blades (30–) 38–80 mm long and corollas 5–10 mm long"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.007
+max = 0.012
+source = "https://landscapeplants.oregonstate.edu/plants/vaccinium-corymbosum"
+quote = "Fruit blue-black, covered with waxy bloom, 7-12 mm across (summer)."

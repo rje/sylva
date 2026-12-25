@@ -1,0 +1,140 @@
+species = "Brassica napus"
+genus = "Brassica"
+name = "Oilseed rape"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Large fields in cool temperate countries, sown densely for oil; often gone wild on road verges, rubble and field edges. The garden forms are swede and Siberian kale."
+spacing_m = [0.05, 0.4]
+
+[look]
+habit = "A tall, thin, upright annual with one straight smooth stem that branches in its upper half into many flowering shoots of about equal height; in a field the tops close to one yellow sheet."
+branching = "Side shoots rise steeply from the corners of the upper leaves and each ends in a flower spike; a loose rosette of large leaves stands at the foot when the plant is young."
+bark = "Stem round, smooth, pale green with a blue-white waxy bloom, sometimes purple below; straw-coloured when ripe."
+leaves = "Blue-green, waxy, almost hairless. Lower leaves large, 5 to 40 cm, on stalks, with a big rounded end lobe, a few small lobes below it and a waved, bluntly toothed edge; upper leaves small, narrow, without stalk, their foot clasping the stem halfway. White middle vein."
+flowers_fruit = "April to June: bright yellow flowers of four petals set as a cross, 1 to 1.5 cm long, in long spikes with a flat to domed cluster of green buds that stands above the open flowers. Below them the pods: thin, round, 4.5 to 11 cm long with a slim beak, on stalks of 1 to 3 cm, standing out from the stem."
+seasons = "Winter: flat blue-green rosette. Spring: bolts, then in full yellow bloom in late April and May. Summer: a tangle of green pods, straw-coloured in July."
+recognise = ["four bright yellow petals in a cross", "buds in a cluster above the open flowers", "blue-green waxy leaves, the upper ones clasping the stem", "long thin pods with a beak that stand out below the flowers"]
+confused_with = "Charlock (Sinapis arvensis) has rough-haired, grass-green leaves that do not clasp the stem. Field mustard (Brassica rapa) has open flowers above the buds and grass-green lower leaves."
+
+[build]
+closest = "garden_lupin"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "One spike that carries pods, open flowers and buds at the same time."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/154169981"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/266352709/large.jpeg"
+license = "CC BY 4.0"
+author = "Matthew Vosper (matthewvosper)"
+sha256 = "9c6ef9ac5dbf312d6b519bb712920e6134b98f1918e4f77268236ce62578d7fb"
+width = 683
+height = 1024
+note = "Single plant on a road verge: straight pale stem over a metre tall, blue-green leaves getting smaller upward, thin side shoots that all end in yellow flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/112541772"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/190093604/large.jpeg"
+license = "CC BY 4.0"
+author = "KAnatoliy (anatoliy7)"
+sha256 = "bc604bb53ab12dc5817c700b5650f61b12eca353583f7a362bfc96844d66a9e7"
+width = 768
+height = 1024
+note = "Plant in a meadow: loose leafy foot, bare upper stem, five or six flower spikes at the same height."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/154169981"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/266352810/large.jpeg"
+license = "CC BY 4.0"
+author = "Matthew Vosper (matthewvosper)"
+sha256 = "9144e37f28a5f15d385164b767179e96004e5fac6708ff9ecf75ee5d4b5fbb88"
+width = 1024
+height = 683
+note = "Middle of a stem: waxy blue-green leaves with a white middle vein, rounded end and waved edge, narrow upper leaves that clasp the stem, side shoots in their corners."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/153799007"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/265681929/large.jpeg"
+license = "CC0 1.0"
+author = "Zora (zorailex)"
+sha256 = "383f7e00e0d193987ba780c735df5ae4beaf8c0fa9e22890b179cca785810cf7"
+width = 576
+height = 1024
+note = "April, before flowering: large grey-green lobed leaves with white veins, thick stem and the first dense heads of green buds."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/69623963"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/113010824/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "da7a5207a099d16574fde07fd6c8a1bb4e43a93c030510cbe0a3b2da2b6d8550"
+width = 1024
+height = 768
+note = "Spike from the side: domed cluster of green buds on top, open flowers with four yellow petals on long thin stalks below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/84085145"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/138163011/large.jpeg"
+license = "CC0 1.0"
+author = "Tobias Schönberg (tobiasschnberg)"
+sha256 = "81d9ff6f72767af915dfab2bd259ad5ed5af7a2cb7f47c45a88a6bea18903c27"
+width = 768
+height = 1024
+note = "Early summer: dense thin green pods standing out on all sides of a stem in a field."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/295649387"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/532261731/large.jpg"
+license = "CC BY 4.0"
+author = "sp_rocket (sp_rocket)"
+sha256 = "7df73c711c8f575dec17ed91a92c76b8179696cc930ddab003ae4c8f699e3669"
+width = 768
+height = 1024
+note = "Late summer: ripe straw-coloured pods with pointed beaks on pale stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.5
+source = "https://gobotany.nativeplanttrust.org/species/brassica/napus/"
+quote = "Plant height 30–130 cm [Note: max 1.5 m from https://uses.plantnet-project.org/en/Brassica_napus_(PROTA): \"Erect, annual to biennial herb up to 1.5 m tall\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.4
+source = "https://gobotany.nativeplanttrust.org/species/brassica/napus/"
+quote = "Leaf blade length 50–400 mm"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://uses.plantnet-project.org/en/Brassica_napus_(PROTA)"
+quote = "petals obovate, 1–1.5 cm long, clawed, bright to dark yellow"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.045
+max = 0.11
+source = "https://uses.plantnet-project.org/en/Brassica_napus_(PROTA)"
+quote = "Fruit a linear silique 4.5–11 cm × 3–4 mm, with a tapering beak 1–3 cm long, dehiscent, up to 30-seeded."
+
+[[trait]]
+name = "pod_width"
+unit = "m"
+min = 0.003
+max = 0.004
+source = "https://uses.plantnet-project.org/en/Brassica_napus_(PROTA)"
+quote = "Fruit a linear silique 4.5–11 cm × 3–4 mm"

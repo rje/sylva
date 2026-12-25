@@ -1,0 +1,129 @@
+species = "Glycine max"
+genus = "Glycine"
+name = "Soybean"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Fields in warm temperate and tropical countries, sown in dense rows; from eastern Asia, only known from cultivation."
+spacing_m = [0.05, 0.5]
+
+[look]
+habit = "An upright, bushy, leafy annual about knee to waist high, with one stiff main stem and a few branches from its lower part; in a field the plants close to an even dark green sheet."
+branching = "Few steep branches near the ground; leaves alternate on long stalks that lift the leaflets to the top; bunches of flowers and pods sit in the leaf corners all along the stem."
+bark = "Stem green, ridged, covered with brown or grey hairs; brown and woody when ripe."
+leaves = "Three leaflets on a stalk of 2 to 20 cm; leaflets egg-shaped to lance-shaped, 3 to 15 cm long and 2 to 7 cm wide, smooth-edged, softly hairy, the middle one on its own short stalk."
+flowers_fruit = "Summer: tiny white to purple pea flowers, 5 to 7 mm, in short bunches in the leaf corners. Then hairy, slightly curved, flattened pods of 3 to 8 cm, three to five in a bunch, with bulges over the two to four seeds; green, turning brown when ripe."
+seasons = "Early summer: seedlings with single, then threefold leaves. High summer: dense and green, small flowers. Late summer: green pods. Autumn: leaves turn yellow and fall, bare brown stems covered in brown pods are left."
+recognise = ["three broad smooth-edged leaflets on a long stalk", "bunches of short hairy pods close to the stem from the ground up", "hairy upright stems", "tiny white or mauve pea flowers hidden in the leaf corners"]
+confused_with = "Common bean has larger flowers and long smooth hanging pods and usually climbs. Peanut has four leaflets and buries its pods. Red and white clover are far smaller with round flower heads."
+
+[build]
+closest = "garden_lupin"
+parts = ["stem", "leaflet", "flower", "fruit"]
+hard = "Bunches of flattened, bulging, hairy pods along the whole stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/100017138"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/166864930/large.jpeg"
+license = "CC BY 4.0"
+author = "Leonel Roget (carancho)"
+sha256 = "f2ab36a67cd242b68ac5212a31ec2c7ee1c714bed3dedd294f14a162c3183729"
+width = 1024
+height = 768
+note = "One ripening plant in grass: upright, about as wide as tall, leaves on long stalks at the sides, bunches of yellow-brown pods along the stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/234882819"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/417637806/large.jpeg"
+license = "CC0 1.0"
+author = "Tiffany (kuebler_hiker)"
+sha256 = "38ca15e11c028a4f48e64cdc747b4da93c26f858c2c3fea655630da286ad5fc8"
+width = 769
+height = 1024
+note = "Edge of a dense field: closed dark green wall of threefold leaves down to the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/391562595"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/717494942/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "9322851a87082964fde8fe7b1933aaa140b7873d7d13717d9bdca676d5f04b6d"
+width = 768
+height = 1024
+note = "Leaf from above: two side leaflets opposite each other and a longer middle one, pointed oval, blue-green with pale ribs, on a long stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/100017138"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/166864901/large.jpeg"
+license = "CC BY 4.0"
+author = "Leonel Roget (carancho)"
+sha256 = "79804172723244461100151caa6497ad17e36737f87d096325a0e26d5b7fd733"
+width = 1024
+height = 768
+note = "Bunches of three to five yellow-green, hairy, bulging, slightly curved pods hanging from the joints of upright stems."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/128794024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/218798783/large.jpeg"
+license = "CC BY 4.0"
+author = "四角銅鑼 (xigotonglo)"
+sha256 = "c94c9a7c41f7fe0e943df580eabba449c82af696f5ccf4ba014dfa3c8360d44e"
+width = 768
+height = 1024
+note = "Joint of a stem with stiff pale hairs, two small mauve flowers and a young hairy pod."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/133385880"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/227192982/large.jpeg"
+license = "CC BY 4.0"
+author = "Tristan Haab (wario512)"
+sha256 = "c7b7ba65d975d3d3053de5b4c08fa81ee433b246af9a1afae7ffbebed44b69d9"
+width = 577
+height = 1024
+note = "Autumn: ripe plants without leaves but for one yellow one; brown stems covered with brown pods from the ground to the top."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.25
+source = "https://gobotany.nativeplanttrust.org/species/glycine/max/"
+quote = "Plant height 30–90 cm [Note: max 1.25 m from https://en.wikipedia.org/wiki/Soybean: \"fully mature soybean plants are generally between 50 and 125 cm (20 and 50 in) in height\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Glycine_max_(PROTA)"
+quote = "leaflets ovate to lanceolate, 3–15 cm × 2–6(–10) cm, base cuneate or rounded, apex acute to obtuse, entire, glabrous to pubescent [Note: size of one leaflet]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://uses.plantnet-project.org/en/Glycine_max_(PROTA)"
+quote = "leaflets ovate to lanceolate, 3–15 cm × 2–6(–10) cm [Note: size of one leaflet; max 7 cm from https://en.wikipedia.org/wiki/Soybean: \"often between 6 and 15 cm (2+1⁄2 and 6 in) long and 2 and 7 cm (1 and 3 in) broad\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Glycine_max_(PROTA)"
+quote = "petiole 2–20 cm long, especially in lower leaves"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.03
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Soybean"
+quote = "The fruit is a hairy pod that grows in clusters of three to five, each pod is 3–8 cm (1–3 in) long and usually contains two to four (rarely more) seeds"
