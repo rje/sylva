@@ -1,0 +1,145 @@
+species = "Pinus ponderosa"
+genus = "Pinus"
+name = "Ponderosa pine"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry, open, park-like forest and mountain slopes of western North America, with grass below and frequent light ground fires."
+spacing_m = [7.0, 15.0]
+
+[look]
+habit = "A tall, straight, column-like pine: clean orange trunk for a third to half of its height, then a rather narrow crown of separate tufted clumps, cone-shaped with a rounded top, flat-topped in old age. Young trees are dense dark cones leafy to the ground."
+branching = "One straight trunk; thick, short limbs in rings, level or drooping with upturned ends, each ending in round brushes of long needles. Few side twigs, so trunk and limbs show between the clumps."
+bark = "Young trees up to about a century: dark brown to almost black, narrow ridges. Old: broad flat plates, yellow-orange to cinnamon, made of thin scales like jigsaw pieces, parted by black cracks; smells of vanilla or resin."
+leaves = "Evergreen needles in bundles of three (some twos), 13 to 25 cm long, stiff but flexible, yellow-green to grey-green, crowded towards the ends of stout orange-brown twigs in tufts like a bottle brush."
+flowers_fruit = "May to June: clusters of reddish-yellow male cones at the shoot tips. Woody, egg-shaped cones 8 to 13 cm, reddish-brown, almost stalkless, with a sharp outward-pointing prickle on every scale; many lie below the tree."
+seasons = "Evergreen. May to June: pollen and pale new candles. Late summer of the second year: cones ripen and drop. Autumn: the oldest, inner needles turn yellow-brown and fall."
+recognise = ["Orange, flat, jigsaw-like bark plates with black cracks", "Very long needles in threes, in round tufts at the branch ends", "Tall straight clean trunk and a narrow, clumpy crown", "Prickly egg-shaped cones"]
+confused_with = "Jeffrey pine (larger cones with prickles bent inward, blue-green needles, bark smells sweet); Scots pine (short twisted blue-green needles in pairs, orange flaking only high up); lodgepole pine (short needles in pairs, thin bark)."
+
+[build]
+closest = "scots_pine"
+parts = ["trunk", "needle", "cone"]
+hard = "Broad orange bark plates with black cracks. Needles up to 25 cm in open round brushes, without the crown turning into a solid mass."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/304577306"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/549425383/large.jpg"
+license = "CC BY 4.0"
+author = "Aiva Noringseth (aiva)"
+sha256 = "c7455ded6fea7cabc1c514005ec221e1fd21311cc8f8b09359528035b146d13b"
+width = 768
+height = 1024
+note = "Tree of middle age above a lake: straight red-brown trunk, crown of separate rounded clumps on short, crooked, upturned limbs, sky showing between them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/193548374"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/340009195/large.jpg"
+license = "CC BY 4.0"
+author = "Mark Pollock (outnabout---)"
+sha256 = "a490fa85e561d61b2c08a49ce1a5bf37cc5adbdefa6e1d59afc46d07a613f1dd"
+width = 768
+height = 1024
+note = "Younger tree in winter: regular, dense cone with a rounded tip, upswept branch ends, short bare trunk."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/216814964"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/383485716/large.jpg"
+license = "CC BY 4.0"
+author = "Mark Pollock (outnabout---)"
+sha256 = "dede689823d429b9cdf2d631dc0d4e2e543899b0e138b25756f50fc202f0a207"
+width = 768
+height = 1024
+note = "Old tree in open forest: long, clean, nearly untapered cinnamon trunk with flat plates, dark at the foot, limbs starting high up and drooping."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/16101462"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/24121146/large.jpg"
+license = "CC BY 4.0"
+author = "John G. Phillips (johngsalamander)"
+sha256 = "9075f9f47b378c588922e8c13d3c1848d6b0de2c9ae6984529b6c3b9b0d3a69e"
+width = 768
+height = 1024
+note = "Trunk close: long flat yellow-orange plates made of thin scales, parted by deep, nearly black furrows."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/28988090"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/45216919/large.jpg"
+license = "CC BY 4.0"
+author = "Jim Morefield (jdmore)"
+sha256 = "86d55affb79d8b1a11aa76a4f7c6903a6d33285c439b6c2c6dfa678594ba595d"
+width = 1024
+height = 768
+note = "Shoot end: a dense round brush of very long stiff needles round a brown, open cone; the twig below is bare and dark."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/245764540"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/438613451/large.jpeg"
+license = "CC BY 4.0"
+author = "Matt Berger (sheriff_woody_pct)"
+sha256 = "4eb54dd537266dd10b8ba33b45c1b8f0949dbdaa62d1f3b08665a7534963fe73"
+width = 768
+height = 1024
+note = "Unripe cone: dark purple, egg-shaped, every scale with an orange-brown raised spot and a sharp outward prickle."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.3
+max = 39.6
+source = "https://research.fs.usda.gov/silvics/ponderosa-pine"
+quote = "Diameters at breast height of 76 to 127 cm (30 to 50 in) and heights of 27.4 to 39.6 m (90 to 130 ft) are common throughout most of its range. [Note: minimum from NC State, 'may grow to a height of 60 to 125 feet', converted from feet]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.76
+max = 1.27
+source = "https://research.fs.usda.gov/silvics/ponderosa-pine"
+quote = "Diameters at breast height of 76 to 127 cm (30 to 50 in) and heights of 27.4 to 39.6 m (90 to 130 ft) are common throughout most of its range."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/pinus-ponderosa/"
+quote = "may grow to a height of 60 to 125 feet and 25 to 30 feet wide [Note: converted from feet]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.13
+max = 0.25
+source = "https://www.conifers.org/pi/Pinus_ponderosa.php"
+quote = "13-25 cm long, yellow-green to blue-green"
+
+[[trait]]
+name = "needles_per_bundle"
+unit = "count"
+min = 2
+max = 3
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=108"
+quote = "with three (sometimes 2) tough, yellow-green needles per fascicle"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=108"
+quote = "Cones are ovoid, 3 to 6 inches long, sessile, red-brown in color, armed with a slender prickle [Note: converted from inches]"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.038
+max = 0.063
+source = "https://www.treesandshrubsonline.org/articles/pinus/pinus-ponderosa/"
+quote = "in. thick before opening; scales with a raised, short-prickly umbo [Note: the page gives 1 1/2 to 2 1/2 in., closed cones; converted from inches]"
