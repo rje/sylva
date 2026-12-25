@@ -45,6 +45,15 @@ displacement_amp = 0.008          # macro vertex displacement depth (m)
 displacement_freq = 8.0           # circumferential furrow frequency
 base_moss = 0.10                  # basal moss blend [0..1]
 
+[[bark.peel]]                       # a few thin curls
+per_m2 = 8.0
+length = [0.02, 0.08]
+width = [0.01, 0.08]
+curl = [0.4, 1.2]
+wood = [0.05, 9.0]
+above = 1.0
+inner_color = [0.5, 0.3, 0.18]
+
 [collar]
 top = { above_bough = 1.25, min = 3.6, max = 5.5, without_bough = 3.6 } # sculpted base reaches past the first fork (m)
 flare = 0.52                      # swelling of the trunk at the ground (share of its radius)

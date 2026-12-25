@@ -38,6 +38,14 @@ base_color = [0.74, 0.69, 0.61]   # lower trunk, linear RGB [0..1]
 crevice_color = [0.12, 0.09, 0.07]# cracks
 upper_color = [0.8, 0.75, 0.67]   # upper trunk and limbs
 
+[[bark.peel]]                       # curls of paper
+per_m2 = 22.0
+length = [0.03, 0.14]
+width = [0.03, 0.16]
+curl = [0.3, 1.1]
+wood = [0.05, 9.0]
+inner_color = [0.52, 0.27, 0.14]
+
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 flare_decay = 29.2                # how fast the swelling of the foot dies away upwards

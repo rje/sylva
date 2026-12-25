@@ -730,6 +730,48 @@ pub struct BarkParams {
     /// The old wood inside it. The same colour for trees whose heartwood does not show.
     #[serde(default = "default_heart", skip_serializing_if = "is_default_heart")]
     pub heart_color: [f32; 3],
+    /// Bark that comes off the wood in curls, strips or plates.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub peel: Vec<Peel>,
+}
+
+/// One kind of loose bark.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Peel {
+    /// Pieces per square metre of all bark; those that fall on wood outside `wood` are left out.
+    pub per_m2: f32,
+    /// How far a piece has come off, least and most, in metres.
+    pub length: [f32; 2],
+    /// Width of a piece across that way, least and most, in metres.
+    pub width: [f32; 2],
+    /// How far it rolls up on the way to its end, least and most, in turns.
+    pub curl: [f32; 2],
+    /// They come off down the stem instead of round it.
+    pub along: bool,
+    /// How far they hang down of their own weight: 0 = not at all, 1 = the end hangs straight.
+    pub hang: f32,
+    /// How much narrower the loose end is, as a share.
+    pub taper: f32,
+    /// How uneven that end is, as a share of the length. Long narrow pieces are less uneven.
+    pub ragged: f32,
+    /// Thickness in metres.
+    pub thickness: f32,
+    /// Radius of the thinnest and of the thickest wood that sheds it, in metres.
+    pub wood: [f32; 2],
+    /// Height above the ground from which it does, in metres.
+    pub above: f32,
+    /// Colour of the side that lay on the wood.
+    pub inner_color: [f32; 3],
+}
+
+impl Default for Peel {
+    fn default() -> Self {
+        Self {
+            per_m2: 5.0, length: [0.03, 0.12], width: [0.05, 0.2], curl: [0.2, 0.8], along: false, hang: 0.0, taper: 0.3, ragged: 0.45,
+            thickness: 0.001, wood: [0.03, 9.0], above: 0.3, inner_color: [0.45, 0.27, 0.16],
+        }
+    }
 }
 
 fn default_upper_start() -> f32 { 0.4 }

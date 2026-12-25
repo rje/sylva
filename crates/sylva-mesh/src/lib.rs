@@ -40,6 +40,7 @@ pub mod surfaces;
 pub mod textures;
 mod twigs;
 mod patch;
+mod peel;
 mod knees;
 mod wrap;
 
@@ -227,6 +228,7 @@ pub fn mesh_plant(
         let cut = recipe.state.is_cut();
         if !cut {
             knees::add(&mut asset, recipe, opts.draft);
+            peel::add(&mut asset, recipe, opts.draft);
         }
         state::apply(&mut asset, recipe);
         if recipe.state == sylva_core::PlantState::Stump {

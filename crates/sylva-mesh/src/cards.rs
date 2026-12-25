@@ -11,7 +11,7 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::rc::Rc;
 use crate::light::{shade, solve_light, Lit};
-use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView};
+use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, Cover, GBuffer, MipTex, OrthoView};
 use crate::boughs::Plan;
 use glam::{Mat3, Mat4, Vec2, Vec3};
 use rayon::prelude::*;
@@ -955,7 +955,6 @@ fn tree_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize,
 /// `cards` counts only what the cards show, leaving out the body behind them.
 fn level_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize, cards: bool, views: &[Vec3]) -> f32 {
     let (bark, fol) = (mesh.split_by_material(0), mesh.split_by_material(1));
-    let (solid, cut) = (BakeMaterial { is_foliage: false, ..plain(None, 0.0) }, plain(Some(tex), CARD_ALPHA_CUTOFF));
     // Large pictures are drawn in tiles, so that each stays small.
     let n = px.div_ceil(1200);
     let (side, part) = (px / n, r / n as f32);
@@ -966,10 +965,10 @@ fn level_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize
             let (right, up) = basis(fwd);
             let at = |k: usize| (2 * k + 1) as f32 * part - r;
             let center = center + right * at(i % n) + up * at(i / n % n);
-            let mut gb = GBuffer::new(side, side, 1, OrthoView { center, right, up, fwd, half: Vec2::splat(part) });
-            gb.draw(&bark, None, Mat4::IDENTITY, Vec3::ONE, &solid);
-            gb.draw(&fol, None, Mat4::IDENTITY, Vec3::ONE, &cut);
-            gb.px.iter().filter(|s| s.z.is_finite() && (!cards || s.foliage > 0.5)).count()
+            let mut seen = Cover::new(side, OrthoView { center, right, up, fwd, half: Vec2::splat(part) });
+            seen.draw(&bark, None, cards);
+            seen.draw(&fol, Some((tex, CARD_ALPHA_CUTOFF)), false);
+            seen.count()
         })
         // Whole numbers: a sum of fractions would depend on which thread is done first.
         .sum::<usize>() as f32
@@ -992,15 +991,6 @@ fn true_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, px: usize, cards:
 const SIDES: [Vec3; 3] = [Vec3::new(1.0, 0.08, 0.0), Vec3::new(-0.5885, 0.26, 0.8085), Vec3::new(-0.3073, 0.44, -0.9516)];
 /// Views well above the horizon.
 const ABOVE: [Vec3; 2] = [Vec3::new(0.4, 0.92, 0.0), Vec3::new(-0.3, 0.84, 0.45)];
-
-/// A material that only matters for what it covers.
-fn plain(albedo: Option<&MipTex>, alpha_cut: f32) -> BakeMaterial<'_> {
-    BakeMaterial {
-        albedo, normal: None, orm: None, sss: None,
-        tint_ref: Vec3::ONE, tint_range: (0.0, 1.0), alpha_cut,
-        is_foliage: true, two_sided: true, default_rough: 0.5,
-    }
-}
 
 /// A line across a card, from `lo` to `hi` of its half width, at `t` of its half length. The card is folded there.
 #[derive(Clone, Copy, Debug)]

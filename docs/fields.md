@@ -153,6 +153,7 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 | `base_moss` | number | `0.18` | Subtle base moss tint strength. |
 | `wood_color` | 3 numbers | `[0.56, 0.39, 0.22]` | Young wood, on the cut face of a stump. |
 | `heart_color` | 3 numbers | `[0.40, 0.235, 0.115]` | The old wood inside it. The same colour for trees whose heartwood does not show. |
+| `peel` | list of [Peel](#peel) |  | Bark that comes off the wood in curls, strips or plates. |
 
 ### CollarParams
 
@@ -536,6 +537,25 @@ Suggested motion for engines with a simple wind shader, passed on in the manifes
 - `"mottled"`: Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
 - `"ribboned"`: Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).
 - `"blocky"`: Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).
+
+### Peel
+
+One kind of loose bark.
+
+| Field | Takes | Default | Meaning |
+|---|---|---|---|
+| `per_m2` | number | `5.0` | Pieces per square metre of all bark; those that fall on wood outside `wood` are left out. |
+| `length` | 2 numbers | `[0.03, 0.12]` | How far a piece has come off, least and most, in metres. |
+| `width` | 2 numbers | `[0.05, 0.2]` | Width of a piece across that way, least and most, in metres. |
+| `curl` | 2 numbers | `[0.2, 0.8]` | How far it rolls up on the way to its end, least and most, in turns. |
+| `along` | true or false | `false` | They come off down the stem instead of round it. |
+| `hang` | number | `0.0` | How far they hang down of their own weight: 0 = not at all, 1 = the end hangs straight. |
+| `taper` | number | `0.3` | How much narrower the loose end is, as a share. |
+| `ragged` | number | `0.45` | How uneven that end is, as a share of the length. Long narrow pieces are less uneven. |
+| `thickness` | number | `0.001` | Thickness in metres. |
+| `wood` | 2 numbers | `[0.03, 9.0]` | Radius of the thinnest and of the thickest wood that sheds it, in metres. |
+| `above` | number | `0.3` | Height above the ground from which it does, in metres. |
+| `inner_color` | 3 numbers | `[0.45, 0.27, 0.16]` | Colour of the side that lay on the wood. |
 
 ### CollarTop
 

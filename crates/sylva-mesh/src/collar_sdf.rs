@@ -46,6 +46,19 @@ struct Cap {
     bmax: Vec3,
 }
 
+/// How far along a limb it is still stout enough for a grid of cells this large. Beyond, it would vanish between them.
+fn stout_for(pts: &[Vec3], radii: &[f32], cell: f32) -> f32 {
+    let mut run = 0.0;
+    for (p, r) in pts.windows(2).zip(radii.windows(2)) {
+        let d = p[0].distance(p[1]);
+        if r[1] < cell * 0.8 {
+            return run + d * ((r[0] - cell * 0.8) / (r[0] - r[1]).max(1e-6)).clamp(0.0, 1.0);
+        }
+        run += d;
+    }
+    f32::INFINITY
+}
+
 #[inline]
 fn smin_poly(d1: f32, d2: f32, k: f32) -> f32 {
     if k <= 1e-5 {
@@ -1044,7 +1057,11 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         branch.set(i as u32);
         let r0 = brads[0].max(0.015);
         // Extend stub cleanly PAST trunk radius so SDF collar fillet emerges organically (zero buried cylinder cut!)
-        let stub_target = (trunk_r0 + r0 * 5.2).clamp(0.65, 1.85);
+        let stub_target = (trunk_r0 + r0 * 5.2).clamp(0.65, 1.85).min(stout_for(bpts, brads, dx_hint));
+        // One that hardly leaves the trunk stays a plain tube too.
+        if stub_target < trunk_r0 + 0.12 {
+            continue;
+        }
         let cb = graph
             .skeleton
             .branch_bone_chains
@@ -1147,7 +1164,10 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             }
             branch.set(i as u32);
             let r0 = brads[0].max(0.014);
-            let stub_target_2 = (r0 * 4.0).clamp(0.32, 0.85);
+            let stub_target_2 = (r0 * 4.0).clamp(0.32, 0.85).min(stout_for(bpts, brads, dx_hint));
+            if stub_target_2 < 0.2 {
+                continue;
+            }
             let cb = graph
                 .skeleton
                 .branch_bone_chains
@@ -1267,7 +1287,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                     if bpts.len() < 2 { continue; }
                     branch.set(bi as u32);
                     let r0 = brads[0].max(0.025);
-                    let stub_target = (r0 * 5.2).clamp(0.55, 1.35);
+                    let stub_target = (r0 * 5.2).clamp(0.55, 1.35).min(stout_for(bpts, brads, upper.cell));
+                    // One that hardly leaves the trunk stays a plain tube, rooted inside it.
+                    if stub_target < trunk_r0 + 0.12 { continue; }
                     let cb = graph
                         .skeleton
                         .branch_bone_chains
@@ -1329,7 +1351,8 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                             if bpts.len() < 2 { continue; }
                             branch.set(i as u32);
                             let r0 = brads[0].max(0.015);
-                            let stub2 = (r0 * 4.2).clamp(0.32, 0.90);
+                            let stub2 = (r0 * 4.2).clamp(0.32, 0.90).min(stout_for(bpts, brads, upper.cell));
+                            if stub2 < 0.2 { continue; }
                             let cb = graph
                                 .skeleton
                                 .branch_bone_chains

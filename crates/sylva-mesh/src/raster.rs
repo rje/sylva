@@ -185,6 +185,114 @@ pub(crate) fn round_down(x: f32) -> i32 {
     i - i32::from(x < i as f32)
 }
 
+/// How a triangle squeezes its texture on the picture.
+struct Squeeze {
+    lod: f32,
+    taps: f32,
+    long: Vec2,
+}
+
+impl Squeeze {
+    fn of([duv1, duv2]: [Vec2; 2], s: &[Vec3; 3], inv: f32, texels: Option<f32>) -> Self {
+        // As a GPU does with anisotropic filtering: the mip follows the direction in which the texture is squeezed
+        // least, unless the other is squeezed over eight times as much.
+        let per_px = |d: fn(Vec3) -> f32| (duv1 * d(s[2] - s[0]) - duv2 * d(s[1] - s[0])) * inv;
+        let (du, dv) = (per_px(|e| e.y), per_px(|e| e.x));
+        let (sum, det2) = (du.length_squared() + dv.length_squared(), du.perp_dot(dv).powi(2));
+        let major = 0.5 * (sum + (sum * sum - 4.0 * det2).max(0.0).sqrt());
+        let minor = (det2 / major.max(1e-20)).max(major / 64.0);
+        let lod = texels.map_or(0.0, |n| 0.5 * (minor * n).max(1e-9).log2());
+        // Along the other direction it averages several samples (placed as EXT_texture_filter_anisotropic suggests), which can take thin things below the cutoff.
+        // Where a texel lies between pixels nothing is squeezed, and one sample will do.
+        let taps = if lod > -1.0 { (major / minor.max(1e-20)).sqrt().ceil().clamp(1.0, 8.0) } else { 1.0 };
+        let across = du.x * du.y + dv.x * dv.y;
+        let long = if across.abs() > 1e-20 {
+            Vec2::new(major - du.y * du.y - dv.y * dv.y, across).normalize_or_zero()
+        } else if du.x.hypot(dv.x) > du.y.hypot(dv.y) {
+            Vec2::X
+        } else {
+            Vec2::Y
+        } * major.sqrt();
+        Self { lod, taps, long }
+    }
+
+    fn alpha(&self, tex: &MipTex, st: Vec2) -> f32 {
+        (0..self.taps as usize).map(|k| tex.alpha(st + self.long * ((k as f32 + 1.0) / (self.taps + 1.0) - 0.5), self.lod)).sum::<f32>() / self.taps
+    }
+}
+
+/// Only which pixels of a square view are covered: a `GBuffer` without looks. What covers a pixel first settles it, so
+/// that many layers cost little more than one.
+pub struct Cover {
+    side: usize,
+    to_px: Affine3A,
+    /// Depth of what stands in the way; `DONE` where the pixel is covered.
+    depth: Vec<f32>,
+}
+
+const DONE: f32 = f32::MAX;
+
+impl Cover {
+    pub fn new(side: usize, view: OrthoView) -> Self {
+        let to_px = GBuffer { w: side, h: side, ss: 1, view, every: 1, px: Vec::new(), layer: None, sky: None }.projection();
+        Self { side, to_px, depth: vec![f32::NEG_INFINITY; side * side] }
+    }
+
+    /// Number of covered pixels.
+    pub fn count(&self) -> usize {
+        self.depth.iter().filter(|z| **z == DONE).count()
+    }
+
+    /// Draws `mesh`, cut out by the alpha of `tex`. With `hide` it covers nothing itself, but hides what lies behind it.
+    pub fn draw(&mut self, mesh: &MeshData, tex: Option<(&MipTex, f32)>, hide: bool) {
+        let size = self.side as f32;
+        let moved: Vec<Vec3> = mesh.positions.iter().map(|p| Vec3::from(self.to_px.transform_point3a((*p).into()))).collect();
+        for ix in mesh.indices.as_chunks::<3>().0 {
+            let s = ix.map(|i| moved[i as usize]);
+            let (lo, hi) = (s[0].min(s[1]).min(s[2]), s[0].max(s[1]).max(s[2]));
+            if hi.x < 0.0 || hi.y < 0.0 || lo.x >= size || lo.y >= size {
+                continue;
+            }
+            let area = (s[1].x - s[0].x) * (s[2].y - s[0].y) - (s[2].x - s[0].x) * (s[1].y - s[0].y);
+            if area.abs() < 1e-7 {
+                continue;
+            }
+            let (x0, x1) = (round_up((lo.x - 0.5).max(0.0)), round_down((hi.x - 0.5).min(size - 1.0)));
+            let (y0, y1) = (round_up((lo.y - 0.5).max(0.0)), round_down((hi.y - 0.5).min(size - 1.0)));
+            if x1 < x0 || y1 < y0 {
+                continue;
+            }
+            let inv = 1.0 / area;
+            let uv = ix.map(|i| mesh.uvs[i as usize]);
+            let squeeze = tex.map(|(t, _)| Squeeze::of([uv[1] - uv[0], uv[2] - uv[0]], &s, inv, Some(t.texel_count())));
+            for py in y0..=y1 {
+                let fy = py as f32 + 0.5;
+                for px in x0..=x1 {
+                    let i = py as usize * self.side + px as usize;
+                    if self.depth[i] == DONE {
+                        continue;
+                    }
+                    let fx = px as f32 + 0.5;
+                    let b0 = ((s[1].x - fx) * (s[2].y - fy) - (s[2].x - fx) * (s[1].y - fy)) * inv;
+                    let b1 = ((s[2].x - fx) * (s[0].y - fy) - (s[0].x - fx) * (s[2].y - fy)) * inv;
+                    let b2 = 1.0 - b0 - b1;
+                    if b0 < 0.0 || b1 < 0.0 || b2 < 0.0 {
+                        continue;
+                    }
+                    let z = b0 * s[0].z + b1 * s[1].z + b2 * s[2].z;
+                    if z <= self.depth[i] {
+                        continue;
+                    }
+                    if let (Some((t, cut)), Some(q)) = (tex, &squeeze) && q.alpha(t, uv[0] * b0 + uv[1] * b1 + uv[2] * b2) < cut {
+                        continue;
+                    }
+                    self.depth[i] = if hide { z } else { DONE };
+                }
+            }
+        }
+    }
+}
+
 pub struct GBuffer {
     pub w: usize,
     pub h: usize,
@@ -300,29 +408,8 @@ impl GBuffer {
             };
             let ns = ix.map(|i| (nrm * mesh.normals[i]).normalize_or(Vec3::Y));
             let cs = ix.map(|i| mesh.colors.get(i).copied().unwrap_or(Vec3::ONE) * tint);
-            // As a GPU does with anisotropic filtering: the mip follows the direction in which the texture is squeezed
-            // least, unless the other is squeezed over eight times as much.
-            let per_px = |d: fn(Vec3) -> f32| (duv1 * d(s[2] - s[0]) - duv2 * d(s[1] - s[0])) * inv;
-            let (du, dv) = (per_px(|e| e.y), per_px(|e| e.x));
-            let (sum, det2) = (du.length_squared() + dv.length_squared(), du.perp_dot(dv).powi(2));
-            let major = 0.5 * (sum + (sum * sum - 4.0 * det2).max(0.0).sqrt());
-            let minor = (det2 / major.max(1e-20)).max(major / 64.0);
-            let lod = mat.albedo.map_or(0.0, |a| 0.5 * (minor * a.texel_count()).max(1e-9).log2());
-            // Along the other direction it averages several samples (placed as EXT_texture_filter_anisotropic suggests), which can take thin things below the cutoff.
-            let taps = (major / minor.max(1e-20)).sqrt().ceil().clamp(1.0, 8.0);
-            let across = du.x * du.y + dv.x * dv.y;
-            let long = if across.abs() > 1e-20 {
-                Vec2::new(major - du.y * du.y - dv.y * dv.y, across).normalize_or_zero()
-            } else if du.x.hypot(dv.x) > du.y.hypot(dv.y) {
-                Vec2::X
-            } else {
-                Vec2::Y
-            } * major.sqrt();
-            let filtered = |tex: &MipTex, st: Vec2| {
-                // Where a texel lies between pixels nothing is squeezed, and one sample will do.
-                let n = if lod > -1.0 { taps } else { 1.0 };
-                (0..n as usize).map(|k| tex.alpha(st + long * ((k as f32 + 1.0) / (n + 1.0) - 0.5), lod)).sum::<f32>() / n
-            };
+            let squeeze = Squeeze::of([duv1, duv2], &s, inv, mat.albedo.map(MipTex::texel_count));
+            let lod = squeeze.lod;
 
             for py in (y0..=y1).step_by(self.every) {
                 let fy = py as f32 + 0.5;
@@ -342,7 +429,7 @@ impl GBuffer {
                     let st = uv[0] * b0 + uv[1] * b1 + uv[2] * b2;
                     let vcol = cs[0] * b0 + cs[1] * b1 + cs[2] * b2;
                     let albedo = if let Some(tex) = mat.albedo {
-                        if mat.alpha_cut > 0.0 && filtered(tex, st) < mat.alpha_cut {
+                        if mat.alpha_cut > 0.0 && squeeze.alpha(tex, st) < mat.alpha_cut {
                             continue;
                         }
                         let c = tex.color(st, lod);

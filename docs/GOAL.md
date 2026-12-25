@@ -23,7 +23,7 @@ Quality comes before count. Forty superb species beat two hundred mediocre ones,
 Confirm these before relying on them. If one is wrong, correct it here.
 
 **Works**
-- 425 recipes in 11 families, 56 of them grown as trees without counting palms; 144 are first versions of 24 December. Same input gives identical files (gate 3, last on 639c915, with 34 species).
+- 449 recipes in 11 families, 56 of them grown as trees without counting palms; 144 are first versions of 24 December. Same input gives identical files (gate 3, last on 639c915, with 34 species).
 - LOD0–3 for every species, and a hemi-octahedral impostor for those of 2.5 m and more.
 - USD, glTF, collision capsules, compressed textures (`--ktx2`) and wind data are exported, described by `docs/05-delivery-contract.md` at `schema_version` 2.2.
 - Full plants of the six exemplars match Sylva's pictures in Blender. All six were photographed in Unreal; oak, spruce, fern and grass sway there.

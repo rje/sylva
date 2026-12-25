@@ -244,7 +244,7 @@ mod tests {
                 self_prune_light: 0.2, trunk_lean: [0.0; 3], pendulous_whips: 0.0,
                 whip_length: 3.0, exposed_roots: 4,
             },
-            bark: BarkParams { scan: None, blocks: 13, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
+            bark: BarkParams { scan: None, blocks: 13, peel: Vec::new(), wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
                 style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.07, 0.06, 0.04], upper_color: [0.23, 0.19, 0.15],
                 upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,

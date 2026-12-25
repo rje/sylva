@@ -43,6 +43,15 @@ displacement_amp = 0.004          # relief of the mesh (m)
 displacement_freq = 8.0
 base_moss = 0                  # moss at the foot [0..1]
 
+[[bark.peel]]                       # thin red-brown curls
+per_m2 = 60.0
+length = [0.02, 0.09]
+width = [0.02, 0.10]
+curl = [0.5, 1.4]
+wood = [0.03, 9.0]
+above = 2.2
+inner_color = [0.4, 0.15, 0.06]
+
 [collar]
 second_order = true               # branches near the trunk are sculpted into their boughs
 flare_decay = 10                # how fast the swelling of the foot dies away upwards
