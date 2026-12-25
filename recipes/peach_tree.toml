@@ -1,0 +1,148 @@
+# Peach (Prunus persica). Small, low, spreading tree; long narrow folded hanging leaves; velvety round red and yellow peaches; pink flowers on bare wood.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/peach_tree.toml.
+
+id = "peach_tree"
+display_name = "Peach (Prunus persica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 90402
+age = 1.0
+season = "summer"
+
+[growth]
+height = 4.4
+crown_radius = 2.35
+crown_base = 0.17
+trunk_radius = 0.085
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.4
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 430
+max_order = 4
+trunk_lean = [0.08, 0, 0.04]
+exposed_roots = 2
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "birch_lenticel"
+base_color = [0.17, 0.135, 0.115]
+crevice_color = [0.075, 0.055, 0.045]
+upper_color = [0.2, 0.15, 0.12]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.75
+displacement_amp = 0.004
+displacement_freq = 8.0
+base_moss = 0.05
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.4                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "willow_lanceolate"
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 38
+leaf_length = 0.115
+leaf_width = 0.03
+twig_length = 0.38
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.055, 0.13, 0.03]
+spring_color = [0.13, 0.24, 0.05]
+autumn_color = [0.45, 0.28, 0.05]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.4
+twig_color = [0.2, 0.12, 0.06]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [3, 5]
+limb_rise = [0.7, 0.9]
+limb_reach = [0.65, 0.9]
+limb_lift = 0.05
+limb_hold = 0.12
+arch = 0.18
+belt = 0.52
+dome = 0.38
+billows = 20
+billow_size = [0.24, 0.4]
+gaps = 0.18                       # share of missing billows
+inner = 0.14
+skirt = [1.1, 0.6]
+tip_radius = 0.004
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.7]
+radius = [0.0026, 0.0013]
+wander = 0.08
+leaf_angle = 52
+leaf_hang = 0.55
+flat = 0.2
+cluster = 2
+spring_leaves = 0.05
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.06, 0.05, 0.36], [0.2, 0.19, 0.74], [0.42, 0.42, 1.0], [0.62, 0.62, 0.88], [0.8, 0.8, 0.5], [0.92, 0.92, 0.18], [1.0, 1.0, 0]] }
+petiole = 0.012
+fold = [0.25, 0.6]
+sag = [0.12, 0.4]
+teeth = { count = 15, depth = 0.05, lean = 0.7 }
+under = [0.12, 0.2, 0.075]
+veins = [12, 0.8, 0.5]
+
+[[broadleaf.fruit]]               # round peaches close to the twig, red on a yellow ground
+kind = "drupe"
+length = 0.066
+width = 0.066
+count = [1, 1]
+stalk = 0.006
+every = 0.35
+chance = 0.3
+everywhere = 0.22
+summer = [0.52, 0.085, 0.04]
+
+[[broadleaf.fruit]]               # the paler side of the crop
+kind = "drupe"
+length = 0.063
+width = 0.063
+count = [1, 1]
+stalk = 0.006
+every = 0.2
+chance = 0.25
+everywhere = 0.14
+summer = [0.66, 0.24, 0.07]
+
+[[broadleaf.fruit]]
+kind = "blossom"
+hold = "loose"
+length = 0.0145
+width = 0.0128
+petals = 5
+cup = 0.2
+count = [1, 2]
+stalk = 0.004
+every = 30.0
+chance = 0.85
+everywhere = 1.0
+spring = [0.84, 0.36, 0.48]
+center = [0.5, 0.08, 0.14]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.5, 6.2]
+crown_radius = [1.9, 3.1]
+trunk_radius = [0.07, 0.12]
+leaf_length = [0.095, 0.135]
+leaf_width = [0.024, 0.036]
+petiole_length = [0.009, 0.015]

@@ -1,0 +1,165 @@
+# Sylva Species Recipe — Common Oat (Avena sativa) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/common_oat.toml.
+id = "common_oat"
+display_name = "Common Oat (Avena sativa)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 90408
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+
+[growth]
+height = 1.02                      # top of the tallest stem (m)
+crown_radius = 0.12
+crown_base = 0.0
+trunk_radius = 0.0021                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.12
+rate = 1.3
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.17, 0.26, 0.1]
+crevice_color = [0.0935, 0.143, 0.055]
+upper_color = [0.17, 0.26, 0.1]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.28
+leaf_width = 0.0115
+twig_length = 0.3
+summer_color = [0.09, 0.165, 0.065]
+spring_color = [0.08, 0.16, 0.06]
+autumn_color = [0.5, 0.38, 0.17]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+[forb]
+seasons = ["bloom", "ripe", "cut", "leafy"]
+dry_color = [0.56, 0.42, 0.18]
+ripe_dry = 0.85
+foot = 0.045
+lee = 0.15
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.75], [0.15, 0.15, 1.0], [0.55, 0.55, 0.85], [0.85, 0.85, 0.4], [1.0, 1.0, 0.0]]
+bend = 88.0
+late = 1.7
+fold = 14.0
+twist = 40.0
+rib = [0.35, 0.1]
+grid = [14, 1]
+
+[[forb.tuft]]                     # young shoots, leafy season and stubble apart
+leaf = "blade"
+count = 8.0
+leaves = 3.0
+rise = [48.0, 78.0]
+scale = [0.8, 0.95]
+radius = 0.002
+variants = 4
+
+[[forb.stem]]
+count = 10.0
+height = [0.8, 1.0]
+radius = [1.0, 0.45]
+lean = [1.0, 9.0]
+bow = 14.0
+bow_span = [0.5, 1.0]
+crooked = 0.008
+joint = 0.3
+variants = 6
+leaves = [{ leaf = "blade", count = 4.0, order = "ranks", span = [0.12, 0.6], rise = [54.0, 66.0], scale = [0.75, 1.0, 0.85], sheath = 0.9 }]
+[[forb.stem.head]]                # an open pyramid: thin branches on all sides, each with a hanging spikelet
+kind = "raceme"
+count = 16.0
+length = 0.215
+stalk = [0.092, 0.012]
+stalk_radius = 0.00042
+stalk_color = [0.34, 0.4, 0.17]
+angle = [50.0, 26.0]
+droop = 112.0
+stray = 10.0
+open = "green"
+fruit = "straw"
+[[forb.stem.head]]
+kind = "raceme"
+count = 13.0
+length = 0.2
+below = 0.012
+stalk = [0.058, 0.014]
+stalk_radius = 0.0004
+stalk_color = [0.34, 0.4, 0.17]
+angle = [60.0, 34.0]
+droop = 108.0
+stray = 10.0
+open = "green"
+fruit = "straw"
+[[forb.stem.head]]
+kind = "raceme"
+count = 9.0
+length = 0.19
+below = 0.02
+stalk = [0.03, 0.012]
+stalk_radius = 0.0004
+stalk_color = [0.34, 0.4, 0.17]
+angle = [66.0, 40.0]
+droop = 104.0
+stray = 12.0
+open = "green"
+fruit = "straw"
+
+[forb.bloom.green]                # two papery husks around two grains
+[[forb.bloom.green.petals]]
+at = [90.0, 270.0]
+size = [0.0235, 0.0076]
+shape = [[0.0, 0.35], [0.2, 0.85], [0.42, 1.0], [0.7, 0.62], [1.0, 0.0]]
+radius = [0.0004, 0.0004]
+rise = [80.0, 80.0]
+bend = [-6.0, -6.0]
+cup = 80.0
+color = [0.3, 0.4, 0.19]
+edge_color = [0.5, 0.55, 0.34]
+grid = [6, 5]
+[[forb.bloom.green.solid]]
+profile = [[0.0005, 0.0015], [0.0017, 0.006], [0.0015, 0.012], [0.0003, 0.018]]
+sides = 6
+ring = [2.0, 0.0011]
+color = [0.26, 0.37, 0.15]
+[forb.bloom.straw]
+[[forb.bloom.straw.petals]]
+at = [90.0, 270.0]
+size = [0.0235, 0.0078]
+shape = [[0.0, 0.35], [0.2, 0.85], [0.42, 1.0], [0.7, 0.62], [1.0, 0.0]]
+radius = [0.0004, 0.0004]
+rise = [72.0, 72.0]
+bend = [-4.0, -4.0]
+cup = 74.0
+color = [0.74, 0.6, 0.32]
+edge_color = [0.82, 0.7, 0.44]
+grid = [6, 5]
+[[forb.bloom.straw.solid]]
+profile = [[0.0005, 0.0015], [0.0018, 0.006], [0.0016, 0.012], [0.0003, 0.018]]
+sides = 6
+ring = [2.0, 0.0013]
+color = [0.6, 0.43, 0.18]
+top_color = [0.68, 0.52, 0.25]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.8, 1.25]
+leaf_length = [0.22, 0.34]
+leaf_width = [0.009, 0.014]
+stem_count = [7, 13]
+spike_length = [0.17, 0.25]

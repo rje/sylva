@@ -1,0 +1,136 @@
+# Highbush Blueberry (Vaccinium corymbosum). Upright bush of several stems; oval leaves; bunches of blue berries with a grey bloom; white urns in spring; scarlet in autumn.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/highbush_blueberry.toml.
+
+id = "highbush_blueberry"
+display_name = "Highbush Blueberry (Vaccinium corymbosum)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+default_seed = 90412
+age = 1.0
+season = "summer"
+accent_roughness = 0.65
+
+[growth]
+height = 2.05
+crown_radius = 1
+crown_base = 0.18
+trunk_radius = 0.014
+exposed_roots = 0
+gnarl = 0.4
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "smooth_grey"
+base_color = [0.27, 0.2, 0.14]
+crevice_color = [0.15, 0.1, 0.07]
+upper_color = [0.26, 0.16, 0.09]
+roughness = 0.8
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map
+deciduous = true
+leaf_length = 0.054
+leaf_width = 0.0245
+twig_length = 0.2
+summer_color = [0.05, 0.125, 0.036]
+spring_color = [0.1, 0.2, 0.05]
+autumn_color = [0.42, 0.035, 0.022]
+sss_color = [0.2, 0.36, 0.08]
+roughness = 0.42
+twig_color = [0.24, 0.2, 0.07]
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.14, 0.27, 0.05]
+flush = [0.6, 0.2, 0.0, 0.0]
+stems = 9
+base = 0.2
+fork = 0.34
+heaps = 17
+apart = 0.6
+uneven = 0.8
+tall = 1.3
+spacing = 0.125
+upright = 0.65
+inside = 0.16
+shoot_radius = 0.0016
+side_shoots = 4
+internode = 0.017
+leaves = "spray"
+leafy = [0.6, 1, 0.9, 0]
+
+[shrub.leaf]                      # oval, widest above the middle, short sudden point, no teeth
+outline = { rows = [[0, 0, 0], [0.08, 0.07, 0.36], [0.24, 0.23, 0.78], [0.46, 0.46, 1.0], [0.66, 0.66, 0.88], [0.84, 0.84, 0.5], [0.94, 0.94, 0.2], [1.0, 1.0, 0]] }
+petiole = 0.003
+fold = [0.03, 0.2]
+sag = [0.02, 0.2]
+veins = [6, 1.1, 0.7]
+under = [0.12, 0.19, 0.1]
+
+[shrub.spray]
+per_node = 1
+open = [50.0, 72.0]
+flat = 0.35
+hang = 0.12
+bare = 0.18
+side_angle = 48.0
+side_length = 0.6
+
+[[shrub.bears]]                   # nodding white urns in short bunches
+kind = "bell"
+place = "tips"
+seasons = ["spring"]
+share = 0.8
+count = 8
+foot_stalk = 0.009
+spread = 100.0
+hang = true
+length = 0.0088
+width = 0.0058
+color = [0.8, 0.77, 0.7]
+other_color = [0.8, 0.62, 0.58]
+
+[[shrub.bears]]                   # ripe berries: blue under a grey bloom, a dark star at the end
+kind = "berry"
+place = "tips"
+seasons = ["summer"]
+share = 0.9
+heads = 2
+count = 9
+foot_stalk = 0.013
+spread = 95.0
+hang = true
+length = 0.0105
+width = 0.0116
+color = [0.07, 0.105, 0.24]
+other_color = [0.11, 0.15, 0.31]
+inner_color = [0.02, 0.025, 0.07]
+
+[[shrub.bears]]                   # not yet ripe: green and pink
+kind = "berry"
+place = "nodes"
+seasons = ["summer"]
+share = 0.9
+heads = 1
+count = 4
+foot_stalk = 0.009
+hang = true
+length = 0.0078
+width = 0.0084
+color = [0.24, 0.33, 0.14]
+other_color = [0.42, 0.14, 0.2]
+inner_color = [0.2, 0.16, 0.1]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.85, 2.7]
+crown_radius = [0.95, 1.35]
+leaf_length = [0.046, 0.065]
+leaf_width = [0.021, 0.028]
