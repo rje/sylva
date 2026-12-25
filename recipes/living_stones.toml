@@ -1,0 +1,154 @@
+# Living Stones (Lithops lesliei). A few pairs of thick flat-topped leaves sunk in the ground, brown-green with a fine ochre net, a yellow daisy from the slit.
+# Sizes come from the sources in quality/species/living_stones.toml. Units: metres, degrees, linear RGB [0..1].
+id = "living_stones"
+display_name = "Living Stones (Lithops lesliei)"
+family = "succulent"
+solver = "succulent"
+default_seed = 38125
+season = "autumn"
+accent_roughness = 0.68
+
+[growth]
+height = 0.024
+crown_radius = 0.04
+crown_base = 0.0
+trunk_radius = 0.004
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.5
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "succulent_skin"
+base_color = [0.10, 0.10, 0.06]
+crevice_color = [0.05, 0.05, 0.03]
+upper_color = [0.10, 0.10, 0.06]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.026
+leaf_width = 0.030
+twig_length = 0.02
+summer_color = [0.095, 0.100, 0.055]
+spring_color = [0.095, 0.100, 0.055]
+autumn_color = [0.095, 0.100, 0.055]
+sss_color = [0.08, 0.10, 0.03]
+roughness = 0.55
+
+[individuals]
+body_count = [2, 6]
+half_width = [0.024, 0.032]
+
+[assembly]
+veins = "along"
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "body", arrange = "ground", count = [[4, 4]], reach = [0.0, 0.034], raise = [-0.0265, -0.0245], lean = [0, 7], size = [0.85, 1.0], clear = 1.15, jitter = 0.4 }]
+
+# The two leaves of a pair stand on either side of this hidden core.
+[[assembly.part]]
+name = "body"
+shape = "stem"
+variants = 0
+length = 0.0195
+width = 0.0150
+uneven = 0.1
+outline = [[0.0, 1.0], [0.3, 1.0], [0.5, 0.35], [1.0, 0.18]]
+sides = 8
+rings = 8
+color = [0.10, 0.09, 0.06]
+grows = [
+  { part = "half", arrange = "whorl", count = [[2, 2]], from = 0.02, to = 0.02, lean = [0, 3], sink = 0.0, jitter = 0.06 },
+  { part = "flower", arrange = "tip", count = [[1, 1]], chance = 0.7, sink = 0.0, lean = [0, 8], age = 0.6, seasons = ["autumn"] },
+]
+
+[[assembly.part]]
+name = "half"
+shape = "turned"
+material = "flesh"
+variants = 4
+length = 0.026
+width = 0.030
+flat = 0.70
+uneven = 0.15
+profile = [[0.0, 0.0], [0.5, 0.0], [0.76, 0.25], [0.93, 0.55], [1.0, 0.76], [0.985, 0.86], [0.93, 0.93], [0.82, 0.975], [0.5, 1.0], [0.0, 1.005]]
+lumps = [0.006, 9]
+sides = 48
+rings = 44
+color = [0.080, 0.075, 0.042]
+foot_color = [0.170, 0.135, 0.105]
+foot_to = 0.95
+mottle = 0.25
+grows = [{ part = "fleck", arrange = "surface", count = [[270, 320]], from = 0.52, to = 1.0, facing = 0.75, roll = [0, 180], size = [0.5, 1.25], sink = 0.0, jitter = 1.0, bake = true }]
+
+# One ochre island of the net.
+[[assembly.part]]
+name = "fleck"
+shape = "turned"
+material = "bark"
+tile = 0.03
+variants = 8
+length = 0.00018
+width = 0.0025
+uneven = 0.8
+flat = 0.55
+profile = [[0.0, -0.4], [1.0, -0.4], [0.95, 0.2], [0.6, 0.45], [0.0, 0.5]]
+lobes = { count = [3, 5], depth = 0.5, gap = 0.9, lift = 0.0 }
+sides = 12
+rings = 5
+color = [0.25, 0.145, 0.065]
+mottle = 0.2
+
+[[assembly.part]]
+name = "flower"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.0105
+width = 0.0070
+profile = [[0.0, 0.0], [0.5, 0.0], [0.5, 0.55], [1.0, 0.92], [0.92, 1.0], [0.0, 0.98]]
+sides = 14
+rings = 10
+color = [0.24, 0.27, 0.12]
+grows = [
+  { part = "petal", arrange = "whorl", count = [[17, 20]], rows = 2, from = 0.90, to = 0.96, lean = [46, 76], size = [0.85, 1.05], sink = 0.15, jitter = 0.5, bake = true },
+  { part = "stamen", arrange = "surface", count = [[34, 40]], from = 0.80, to = 1.0, facing = 0.3, lean = [0, 18], sink = 0.0, jitter = 0.6, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.0160
+width = 0.0021
+uneven = 0.5
+outline = [[0.0, 0.6], [0.3, 0.8], [0.7, 1.0], [0.93, 0.85], [1.0, 0.3]]
+thickness = [[0.0, 0.06]]
+hollow = [20, 10]
+curl = [14, -14]
+sides = 4
+rings = 9
+color = [0.78, 0.56, 0.025]
+foot_color = [0.80, 0.72, 0.30]
+foot_to = 0.35
+
+[[assembly.part]]
+name = "stamen"
+shape = "stem"
+material = "flesh"
+length = 0.0040
+width = 0.00036
+uneven = 0.6
+outline = [[0.0, 0.8], [0.7, 0.8], [0.8, 1.9], [1.0, 1.0]]
+sides = 5
+rings = 5
+color = [0.78, 0.64, 0.20]
+tip_color = [0.78, 0.50, 0.05]
+tip_from = 0.75

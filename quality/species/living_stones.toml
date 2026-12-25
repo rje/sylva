@@ -1,0 +1,140 @@
+species = "Lithops lesliei"
+genus = "Lithops"
+name = "Living stones"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Stony grassland and gravel of inland South Africa and Botswana, sunk between pebbles of the same colour; grown on window sills everywhere."
+spacing_m = [0.1, 0.5]
+
+[look]
+habit = "Not a plant at first sight but a small group of flat-topped pebbles: pairs of thick leaves, each pair a cone standing on its point, sunk in the gravel so that only the kidney-shaped tops show. Young plants are one pair; old ones a tight cushion of pairs."
+branching = "None to be seen; the pairs sit side by side on a hidden root."
+bark = "none"
+leaves = "Two to a body, grown together except for a slit across the top. Tops flat to slightly domed, elliptic to kidney-shaped, rust-brown, ochre, coffee or grey-green, covered in a fine irregular net of dark, translucent green-brown windows and lines; sides plain purplish grey, brownish or green."
+flowers_fruit = "One daisy-like flower from the slit, about as wide as the body or wider, with many narrow, shining, golden yellow petals, rarely white, and a tuft of yellow stamens; it opens in the afternoon. Fruit: a small woody capsule."
+seasons = "Flowers in autumn. In winter and spring a new pair pushes up through the slit while the old pair shrivels to papery skin around it. The recipe shows it in flower in autumn."
+recognise = ["pairs of flat-topped, stone-like leaves with a slit between them", "a fine dark net on brown or grey-green tops", "one yellow daisy flower as wide as the body", "only the tops stand out of the gravel"]
+confused_with = "Other Lithops differ in the pattern: L. karasmontana is wrinkled brick-red with white flowers; Conophytum has undivided rounded bodies; Pleiospilos is larger, dotted, with two clearly separate leaves."
+
+[build]
+closest = "golden_barrel_cactus"
+parts = ["leaf", "flower"]
+hard = "The net of dark windows on the flat leaf tops."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/142145056"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/243655386/large.jpg"
+license = "CC BY 4.0"
+author = "T. J. Samojedny (tjsa)"
+sha256 = "425bfc87a3040ca848ddf8e51ea08ee3832c5bccb5520a4ece62be7cfc5b5d2f"
+width = 768
+height = 1024
+note = "Two pairs and some smaller ones among stones: only the flat oval tops show, olive brown with a fine ochre net, a slit across each."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/317116045"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/572993338/large.jpg"
+license = "CC BY 4.0"
+author = "Jose Luis Leon de la Luz (ppluxo_joseuz)"
+sha256 = "3e5d26febad4dbd6f85bab7a810f5d35eb5d275dc56ba500c63df6a9e510729b"
+width = 1024
+height = 768
+note = "An old cushion of about twenty-five pairs, all sizes, packed side by side."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/73202077"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119484220/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Andrew Hankey (andrew_hankey)"
+sha256 = "7f8d90e466c09bcbbfdd82ef6d3e4bbcbb8cc14341ee5b68bb9ac60fdb3ade50"
+width = 1024
+height = 785
+note = "One pair from above: kidney-shaped halves, dark green-brown windows with small ragged ochre islands, a pale lip along the slit."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/243037911"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/433326147/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "deb3054280e5b8729905638fc145441343775ef39bd05ebd4f5f28b4b61aafd8"
+width = 1024
+height = 479
+note = "From the side: plain grey-purple flanks, the top slightly domed and covered in a wrinkled pattern."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/388576249"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/711595736/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "1abe6481a0847ee9d9761568a75f21eea86ae877d2b8dabcf92e60b364950f61"
+width = 374
+height = 318
+note = "A yellow-green pair in cultivation: two halves with a pale line where they meet."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/206631362"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/365408271/large.jpeg"
+license = "CC BY 4.0"
+author = "Clifford Davel (clifford21)"
+sha256 = "e882a6ea33cfac07f3f2df50a34d0f2ef671c66ab3396ae3bf155d9d0ed0c384"
+width = 1024
+height = 936
+note = "In flower in the wild: yellow daisies wider than the bodies that they come from."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/330650701"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/599634918/large.jpg"
+license = "CC BY 4.0"
+author = "Rosario Douglas (argonauta)"
+sha256 = "1e33f4ec940abda89b6ce2bec074645b83bebba62eef49607112f17cb2a7b7fd"
+width = 1024
+height = 866
+note = "Flower from above: about thirty-five narrow yellow petals, whitish at the foot, round a tuft of stamens."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.0127
+max = 0.0254
+source = "https://plants.ces.ncsu.edu/plants/lithops/"
+quote = "The plant is stemless and 0.5 to 1 inch tall and 1 to 3 inches wide. [Converted from inches; given for the genus]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.0254
+max = 0.0762
+source = "https://plants.ces.ncsu.edu/plants/lithops/"
+quote = "The plant is stemless and 0.5 to 1 inch tall and 1 to 3 inches wide. [Converted from inches; given for the genus]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.0127
+max = 0.0381
+source = "https://plants.ces.ncsu.edu/plants/lithops/"
+quote = "are 0.5 to 1.5 inches in diameter [Converted from inches; given for the genus]"
+
+[[trait]]
+name = "bodies_per_clump"
+unit = "count"
+min = 1
+max = 10
+source = "https://www.llifle.com/Encyclopedia/SUCCULENTS/Family/Aizoaceae/12971/Lithops_lesliei_f._minor"
+quote = "It grows solitary or in small clumps of 1 to 10 paired leaves (mostly 2 to 5) up to 5 cm wide [Said of the small form of this species]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://www.rhs.org.uk/plants/10367/lithops-lesliei/details"
+quote = "0-0.1 metre [The band given for the spread; the lower end is that of a single body in the photos]"
