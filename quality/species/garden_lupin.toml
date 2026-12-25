@@ -1,0 +1,167 @@
+species = "Lupinus polyphyllus"
+genus = "Lupinus"
+name = "Garden lupin"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Cottage gardens; wild and naturalised on roadsides, stream banks and meadows, where it forms large colonies."
+spacing_m = [0.4, 0.8]
+
+[look]
+habit = "A leafy bushy clump of round, finger-like leaves on long stalks, with several stiff upright flower spires standing clear above it. Each spire is a tapering column, full at the foot and pointed with buds at the top. In masses it colours whole roadsides blue-violet."
+branching = "Several stout, straight, hollow stems from the base, green to reddish, sparsely hairy, hardly branched; leaves alternate up to the foot of the flower spire."
+bark = "none"
+leaves = "Like a wheel or an open hand: 9 to 17 narrow, pointed leaflets radiating from the end of a long stalk, longest on the far side, slightly folded along the midrib, edges smooth. Bright to mid-green, nearly hairless above, silky with fine pale hairs below; water beads in the middle."
+flowers_fruit = "Dense upright spikes with rings of many small pea flowers, each with a rounded upright banner and an inflated keel, opening from the foot upward. Wild plants are blue to violet, garden forms (Russell hybrids) also pink, red, yellow, white and two-coloured. Fruit flat, densely hairy pods along the stalk, green then grey-brown, which burst and coil."
+seasons = "Leaves emerge in March to April; flowers May to July, sometimes again in August; pods brown in July to August; leaves often mildewed in late summer; dies back to the ground by November."
+recognise = ["tall dense tapering spires of pea flowers in rings", "round wheel-like leaves of 9 to 17 narrow leaflets", "blue-violet, or two-coloured in gardens", "hairy pods below the last flowers"]
+confused_with = "Foxglove has hanging tubular bells and undivided leaves. Larkspur has spurred flowers and finely cut leaves. Perennial lupin (Lupinus perennis) is lower with only 7 to 11 leaflets."
+
+[build]
+closest = "foxglove"
+parts = ["stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "A hundred or more pea flowers in rings on one spire without a heavy mesh; leaflets radiating in a full circle from the stalk end."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/80673747"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132240910/large.jpeg"
+license = "CC0 1.0"
+author = "ChrisMcV (chrismcv)"
+sha256 = "d0484eb263f086b6cd12ef5a7ef78d6a65e5ce5fff759a59c92d7022b94c17ba"
+width = 1024
+height = 768
+note = "A clump on a gravel verge: many dense, tapering dark violet spires above a leafy mound."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/80673747"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132240887/large.jpeg"
+license = "CC0 1.0"
+author = "ChrisMcV (chrismcv)"
+sha256 = "867e59b7c9f2bb8a43cab2cd13282d19f2b5db2423256b821ee2abea039ca425"
+width = 1024
+height = 768
+note = "Flowering stand from the side: violet and pinkish spires at all stages, seed set at their feet, wheel-like leaves below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/294445726"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/529987206/large.jpg"
+license = "CC0 1.0"
+author = "Charlie O'Brien (cobrien207)"
+sha256 = "f6cd79025898e7039edae98314ab6c90ee8e640ab7f6b3bd254941a3a32dca12"
+width = 768
+height = 1024
+note = "Whole plant pulled out and laid flat, a shoe for scale: many long-stalked leaves from one crown, spires slightly above them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/66797545"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/107764341/large.jpg"
+license = "CC BY 4.0"
+author = "Henrik Kibak (hkibak)"
+sha256 = "8b19cdd0bb565ef96b9bb4e77dbaaacd578e093e312993460a9e316e49b292a3"
+width = 1024
+height = 768
+note = "Naturalised stand with violet, pink and white spires."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/81135872"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/133050323/large.jpeg"
+license = "CC0 1.0"
+author = "Shane Johnson (shanebustapbj)"
+sha256 = "dbbd17fd34d131374a62cd0efbdde55caf8d95f06119a26eeff1e53121855352"
+width = 768
+height = 1024
+note = "Leaf from above: about a dozen narrow pointed leaflets radiating like a wheel, smooth edges, pale midribs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/3154839"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/3646714/large.JPG"
+license = "CC BY 4.0"
+author = "John Steel (johnsteel)"
+sha256 = "5f1a3745bfa4981462e88caa72ed06c9e67ccdd46113c80a05e1736943914c00"
+width = 1024
+height = 882
+note = "Large basal leaf from above: long dark leaflets, longer on the far side."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/81135872"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/133050297/large.jpeg"
+license = "CC0 1.0"
+author = "Shane Johnson (shanebustapbj)"
+sha256 = "6a872a299c97448baa04d5c09fb7f00a88417a4d3aef04846f25ddadb080d37f"
+width = 768
+height = 1024
+note = "One spire: rings of pea flowers, white and violet, on a dark stalk, loosening toward the foot."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/94760302"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/157225794/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "74976e4498d8a157eaf6e275925a3504f8078c25844a5f29dc3482602c6b763c"
+width = 683
+height = 1024
+note = "Ripe spike in September: upright grey-brown hairy pods, some split and twisted."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.5
+source = "https://gobotany.nativeplanttrust.org/species/lupinus/polyphyllus/"
+quote = "Plant height 50–150 cm"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://gobotany.nativeplanttrust.org/species/lupinus/polyphyllus/"
+quote = "Final leaf segment length (compound lvs only) 70–150 mm [New Zealand flora: \"30–130 × (5)–10–30 mm\"]"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://gobotany.nativeplanttrust.org/species/lupinus/polyphyllus/"
+quote = "Final leaf segment width (compound lvs only) 15–30 mm"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 9
+max = 17
+source = "https://en.wikipedia.org/wiki/Lupinus_polyphyllus"
+quote = "The leaves are palmately compound with 9–17 leaflets 3–15 centimetres (1.2–5.9 in) long"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.45
+source = "https://gobotany.nativeplanttrust.org/species/lupinus/polyphyllus/"
+quote = "Leaf stalk length 30–450 mm"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.15
+max = 0.6
+source = "https://nzflora.info/factsheet/Taxon/Lupinus-polyphyllus.html"
+quote = "Infl. 15–60 cm long, many-flowered; peduncle up to 15 cm long."
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.012
+max = 0.02
+source = "https://nzflora.info/factsheet/Taxon/Lupinus-polyphyllus.html"
+quote = "Corolla blue, purple, orange, yellow, pink or white, often of 2 colours, not or slightly scented, 12–20 mm long."
