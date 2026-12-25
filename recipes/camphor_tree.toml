@@ -1,0 +1,136 @@
+# Camphor Tree (Camphora officinarum). A massive, low-forking evergreen: huge spreading limbs on a short, deeply fissured trunk under a billowing glossy crown wider than tall.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/camphor_tree.toml.
+
+id = "camphor_tree"
+display_name = "Camphor Tree (Camphora officinarum)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 31433
+age = 1.0
+season = "summer"
+
+[growth]
+height = 16.2                     # full height (m)
+crown_radius = 10.2                # horizontal crown radius (m)
+crown_base = 0.18
+trunk_radius = 0.55               # base trunk radius (m)
+root_flare = 0.8
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.38
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 2100               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 7                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "furrowed_oak"            # drawn bark
+base_color = [0.235, 0.2, 0.165]
+crevice_color = [0.075, 0.06, 0.05]
+upper_color = [0.24, 0.215, 0.18]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.008          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.25
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.9                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 32         # leaves per metre of shoot
+leaf_length = 0.098               # leaf or needle length (m)
+leaf_width = 0.05                # leaf or needle width (m)
+twig_length = 0.45                 # length of a twig (m)
+canopy_density = 1.85             # twigs per fork of the outer branches
+summer_color = [0.055, 0.13, 0.03]
+spring_color = [0.13, 0.22, 0.04]
+autumn_color = [0.05, 0.12, 0.03]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.27
+twig_color = [0.13, 0.2, 0.06]
+
+[broadleaf.crown]
+fork = 0.8                        # lowest limb at this share of crown_base
+limbs = [4, 6]                    # main limbs
+limb_rise = [0.5, 1.0]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+belt = 0.42                        # height of the widest part of the crown
+dome = 0.32                       # below 0.5 a full dome, above it a cone
+billows = 30
+billow_size = [0.2, 0.34]
+gaps = 0.03                        # share of missing billows
+inner = 0.05
+skirt = [1.5, 0.8]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0052
+arch = 0.15
+billow_flat = 0.8
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.35, 0.6]
+radius = [0.0034, 0.0016]
+wander = 0.1
+leaf_angle = 55.0
+leaf_hang = 0.3
+flat = 0.25                        # 1 = leaves and shoots in one plane
+bunched = 0.25                    # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.08, 0.07, 0.34], [0.22, 0.21, 0.78], [0.4, 0.4, 1.0], [0.6, 0.6, 0.86], [0.78, 0.78, 0.46], [0.9, 0.9, 0.15], [1.0, 1.0, 0]] }
+petiole = 0.024
+fold = [0.05, 0.25]
+sag = [0.0, 0.2]
+under = [0.13, 0.2, 0.1]       # paler or coloured lower side
+veins = [3.5, 0.9, 0.9]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.0095
+width = 0.0092
+count = [3, 8]
+hold = "spray"
+stalk = 0.05
+every = 1.2
+chance = 0.6
+everywhere = 0.4
+autumn = [0.02, 0.015, 0.022]
+winter = [0.018, 0.013, 0.02]
+
+[[broadleaf.fruit]]
+kind = "blossom"
+hold = "panicle"
+length = 0.0024
+width = 0.0016
+petals = 6
+cup = 0.4
+count = [16, 26]
+stalk = 0.055
+every = 2.5
+chance = 0.8
+everywhere = 0.7
+spring = [0.62, 0.66, 0.42]
+center = [0.6, 0.55, 0.2]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [12.6, 21.0]
+crown_radius = [9.8, 12.4]
+trunk_radius = [0.36, 0.8]
+leaf_length = [0.078, 0.12]
+leaf_width = [0.039, 0.058]
+petiole_length = [0.0195, 0.031]

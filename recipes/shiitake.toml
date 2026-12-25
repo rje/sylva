@@ -1,0 +1,159 @@
+# Shiitake (Lentinula edodes). Dark brown, pale-flecked umbrellas on short tough curved stems, breaking out of the bark of a lying oak log.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/shiitake.toml.
+
+id = "shiitake"
+display_name = "Shiitake (Lentinula edodes)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 31489
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+season = "autumn"
+
+[growth]
+height = 0.24                     # the log with its caps (m)
+crown_radius = 0.42
+crown_base = 0.0
+trunk_radius = 0.065
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "furrowed_oak"
+base_color = [0.2, 0.17, 0.14]
+crevice_color = [0.06, 0.05, 0.04]
+upper_color = [0.2, 0.17, 0.14]
+roughness = 0.9
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.1
+twig_length = 0.3
+summer_color = [0.12, 0.05, 0.03]
+spring_color = [0.12, 0.05, 0.03]
+autumn_color = [0.12, 0.05, 0.03]
+sss_color = [0.4, 0.3, 0.2]
+roughness = 0.55
+
+[assembly]
+veins = "plain"
+seedling = 0.6
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "log", arrange = "ground", count = [[1, 1]], reach = [-0.42, -0.42], raise = [0.058, 0.058], lean = [90, 90], jitter = 0.0 }]
+
+# A sawn bolt of oak, as growers lay them out; both ends are cut clean.
+[[assembly.part]]
+name = "log"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.86
+width = 0.128
+uneven = 0.15
+profile = [[0.0, 0.0], [0.55, 0.0], [0.93, 0.0], [1.0, 0.006], [1.0, 0.25], [0.95, 0.6], [0.92, 0.992], [0.86, 1.0], [0.5, 1.0], [0.0, 1.0]]
+wiggle = 3
+lumps = [0.045, 3]
+furrows = [0.006, 0]
+sides = 96
+rings = 150
+tile = 0.22
+color = [0.13, 0.11, 0.09]
+valley_color = [0.04, 0.033, 0.027]
+foot_color = [0.36, 0.26, 0.16]
+foot_to = 0.055
+tip_color = [0.36, 0.26, 0.16]
+tip_from = 0.95
+top_color = [0.06, 0.095, 0.022]
+top = [0.22, 0.22]
+mottle = 0.5
+grows = [
+  { part = "stem", arrange = "surface", count = [[17, 22]], from = 0.12, to = 0.90, facing = 0.15, lean = [0, 25], size = [0.62, 1.0], jitter = 0.8, sink = 0.06, clear = 0.3 },
+  { part = "button", arrange = "surface", count = [[4, 6]], from = 0.1, to = 0.92, facing = 0.0, lean = [0, 20], size = [0.7, 1.0], jitter = 0.8, sink = 0.04, clear = 0.5 },
+]
+
+# Pale, fibrous and tough, bent up under the cap.
+[[assembly.part]]
+name = "stem"
+shape = "stem"
+material = "flesh"
+variants = 0
+length = 0.056
+width = 0.0145
+uneven = 0.5
+outline = [[0.0, 0.85], [0.25, 0.95], [0.8, 1.0], [1.0, 1.25]]
+seek = 0.9
+sides = 20
+rings = 16
+color = [0.56, 0.46, 0.34]
+foot_color = [0.36, 0.24, 0.15]
+foot_to = 0.5
+mottle = 0.3
+grows = [{ part = "cap", arrange = "tip", sink = 0.0, upright = 0.8, lean = [0, 12], jitter = 0.4 }]
+
+[[assembly.part]]
+name = "cap"
+shape = "turned"
+material = "flesh"
+variants = 8
+length = 0.030
+width = 0.100
+uneven = 0.5
+profile = [[0.0, -0.05], [0.14, -0.05], [0.18, 0.12], [0.40, 0.16], [0.66, 0.10], [0.86, -0.02], [0.95, -0.12], [0.985, -0.08], [1.0, 0.06], [0.975, 0.25], [0.90, 0.48], [0.76, 0.70], [0.55, 0.87], [0.30, 0.97], [0.0, 1.0]]
+ribs = { count = [80, 90], depth = 0.018, sharp = 0.8, from = 0.14, to = 0.44 }
+wave = [3, 0.02]
+sides = 180
+rings = 40
+color = [0.046, 0.024, 0.017]
+old_color = [0.082, 0.038, 0.024]
+under_color = [0.68, 0.59, 0.44]
+edge_color = [0.36, 0.24, 0.15]
+edge = 0.012
+mottle = 0.4
+grows = [{ part = "fleck", arrange = "surface", count = [[150, 190]], from = 0.54, to = 0.74, facing = 0.0, lean = [0, 8], size = [0.35, 1.25], jitter = 1.0, sink = 0.0, bake = true }]
+
+# Pale tufts of the torn veil, thickest toward the rim.
+[[assembly.part]]
+name = "fleck"
+shape = "turned"
+material = "flesh"
+length = 0.0007
+width = 0.0036
+uneven = 0.8
+flat = 0.55
+profile = [[0.0, -0.3], [1.0, -0.3], [0.8, 0.5], [0.4, 0.95], [0.0, 1.0]]
+sides = 6
+rings = 4
+color = [0.46, 0.36, 0.25]
+mottle = 0.3
+
+[[assembly.part]]
+name = "button"
+shape = "turned"
+material = "flesh"
+variants = 4
+length = 0.030
+width = 0.034
+uneven = 0.5
+profile = [[0.0, -0.1], [0.40, -0.1], [0.40, 0.28], [0.62, 0.30], [0.92, 0.36], [1.0, 0.48], [0.94, 0.68], [0.74, 0.87], [0.40, 0.98], [0.0, 1.0]]
+sides = 40
+rings = 30
+color = [0.085, 0.036, 0.022]
+foot_color = [0.56, 0.46, 0.34]
+foot_to = 0.33
+mottle = 0.35
+grows = [{ part = "fleck", arrange = "surface", count = [[26, 40]], from = 0.52, to = 0.85, lean = [0, 8], size = [0.4, 0.9], jitter = 1.0, sink = 0.0, bake = true }]
+
+# Each seed draws its own group from these ranges; the caps on it are of all ages and sizes.
+[individuals]
+cap_width = [0.088, 0.118]

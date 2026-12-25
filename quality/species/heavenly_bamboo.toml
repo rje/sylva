@@ -1,0 +1,167 @@
+species = "Nandina domestica"
+genus = "Nandina"
+name = "Heavenly Bamboo"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Damp valleys and open woods in central China and Japan; planted beside doors and in gardens in all mild countries, and run wild in the southern United States."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A clump of upright, thin, unbranched canes, bare below and leafy in the upper half, each with layers of wide, airy, lace-like leaves; not a bamboo, but like one from afar."
+branching = "Canes do not branch; new ones rise from the foot at different heights."
+bark = "Brown to grey, rough and ringed by old leaf feet, ridged lengthwise."
+leaves = "Very large, 50 to 100 cm, twice to three times divided, held level in layers; leaflets narrow, pointed, smooth-edged, leathery, the end one the longest. Stalks reddish and swollen at the joints."
+flowers_fruit = "Upright, loose, pyramid-shaped sprays 20 to 30 cm long of many small white flowers with yellow stamens in early summer; then heavy sprays of round, bright red berries 5 to 10 mm across."
+seasons = "Evergreen. New leaves pink to bronze, green in summer, tinged purple-red in cold; berries from autumn through winter."
+recognise = ["unbranched upright canes in a clump, bare below", "level layers of airy, two to three times divided leaves", "large loose sprays of bright red berries in winter", "young and winter leaves tinged with red"]
+confused_with = "True bamboos have jointed hollow culms and grass leaves. Mahonia, a relative, has spiny leaflets and blue berries."
+
+[build]
+closest = "black_elder"
+parts = ["stem", "leaflet", "flower", "fruit"]
+hard = "Leaves divided three times over: the shrub builder divides only once, so the plant is built from parts."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/45005573"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/71351908/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "c6cbd0438b215d21b79b5b459ce01a9c5c48c469f9cc481e62a0478841580727"
+width = 768
+height = 1024
+note = "Tall clump at a wood edge: layers of dark green divided leaves from top to ground, white flower sprays and a few red berries."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/168094622"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/291273216/large.jpeg"
+license = "CC BY 4.0"
+author = "Juan Carlos Caicedo Hernández (juan_carlos_caicedo_hdz)"
+sha256 = "9579f0b1ff2d2fca9176f990e4f7443d91a83f81de60646ce1a182be776e247c"
+width = 462
+height = 1024
+note = "Top of a clump with two upright white flower sprays over bluish-green divided leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/113261852"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/191375091/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "c044e1dafff4a0e8efdba80bdc8db128dd1d735ee82238323a9eb7aea3ca7759"
+width = 1024
+height = 685
+note = "Clipped old bush beside a painted bear statue: a fan of many bare brown canes under a flat-topped mass of yellowish-green leaves (two red arrows were added to the picture)."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/254541037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/455951721/large.jpeg"
+license = "CC BY 4.0"
+author = "Will Burnside (barnside)"
+sha256 = "acf85d904046bc3c49192524eff44bb68e1639c19df9a0a351e84beada60db13"
+width = 768
+height = 1024
+note = "End of a leaf in a hand: leaflets in threes, narrow, pointed, smooth-edged, the end one longest."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/256795005"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/460502501/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "4c5d065a324ff6ffcebc0ea7eb4895dfc4fe008e847000c1c56b3d5f7a0942cb"
+width = 768
+height = 1024
+note = "Reddish and pink young leaves over green ones, thin red stalks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/258150364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463119253/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "6cd14ed02619b90fc901fa71a6e60caf856c8c64cf4e80f715bd921e5bb57993"
+width = 768
+height = 1024
+note = "Sprays of bright red berries and dark green leaves tinged with red in snow."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/45005573"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/71351881/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "988f9b47f9e7d779dfb2aab2502fd42be81f0e2762f8baa00bca4ea1fc52e119"
+width = 768
+height = 1024
+note = "A spray of red berries and a pyramid of white buds and flowers side by side in a hand."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/415012062"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/764106220/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "4919eeaf5c024c59e4396ff23bcf56354265e71a0696ba3403de7b7ebe690d8e"
+width = 1024
+height = 768
+note = "Upright reddish cane with the wide, level, divided leaves on it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 2.44
+source = "https://plants.ces.ncsu.edu/plants/nandina-domestica/"
+quote = "Height: 3 ft. 0 in. - 8 ft. 0 in."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.6
+max = 1.52
+source = "https://plants.ces.ncsu.edu/plants/nandina-domestica/"
+quote = "Width: 2 ft. 0 in. - 5 ft. 0 in."
+
+[[trait]]
+name = "compound_leaf_length"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Nandina"
+quote = "50–100 cm (20–39 in) long, bi- or tri- pinnately compound [lower end from https://plants.ces.ncsu.edu/plants/nandina-domestica/: \"1-2 feet long\"]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.02
+max = 0.11
+source = "https://en.wikipedia.org/wiki/Nandina"
+quote = "with the individual leaflets 4–11 cm (2–4 in) long and 1.5–3 cm broad [lower end: \"2–10 cm long by 0.5–2 cm wide\"]"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.005
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Nandina"
+quote = "with the individual leaflets 4–11 cm (2–4 in) long and 1.5–3 cm broad [lower end: \"2–10 cm long by 0.5–2 cm wide\"]"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.2
+max = 0.305
+source = "https://plants.ces.ncsu.edu/plants/nandina-domestica/"
+quote = "They grow on erect terminal panicles between 10-12 inches long [10 in = 0.254 m; the lower end, 0.2 m, is an estimate for berry sprays]"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://tropical.theferns.info/viewtropical.php?id=Nandina+domestica"
+quote = "The fruit is a red to purplish berry, around 6 - 10mm in diameter"

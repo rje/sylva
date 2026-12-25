@@ -1,0 +1,156 @@
+species = "Miscanthus sinensis"
+genus = "Miscanthus"
+name = "Eulalia Grass"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Open hillsides, meadows, roadsides and volcanic slopes in Japan, Korea and China, where it covers whole hills; a common garden grass, run wild in North America."
+spacing_m = [0.8, 1.6]
+
+[look]
+habit = "A big, dense, upright tuft that opens like a fountain; long blades arch over at the ends, and from late summer many stiff stalks carry the flower fans above the leaves."
+branching = "Unbranched stems, close together from a short thick rootstock."
+bark = "none"
+leaves = "Long, narrow blades with a strong white midrib and sharp rough edges, 30 to 75 cm long and about 1 cm wide, green to grey-green."
+flowers_fruit = "A fan of many slender finger-like spikes from one short axis, 15 to 25 cm long, all swept to one side when ripe; reddish to purple when it opens, then silky and silvery white from long hairs on each small grain."
+seasons = "Fresh green from May, flowers in August to October, silver in autumn; in winter the whole plant is straw-coloured and stands until spring."
+recognise = ["silky silvery fans of slender drooping fingers", "tall fountain of arching blades", "white midrib on every blade", "dense tuft, not a spreading reed bed"]
+confused_with = "Pampas grass has thick, fluffy, plume-like heads and a much larger mound of leaves. Common reed has brown drooping heads and grows in wide stands in water. Amur silvergrass (Miscanthus sacchariflorus) spreads and has no bristle on the grains."
+
+[build]
+closest = "switchgrass"
+parts = ["stem", "leaf", "plume"]
+hard = "The fan of silky fingers from one short axis, swept to one side, and the white midrib."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/66942686"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/108036705/large.jpeg"
+license = "CC BY 4.0"
+author = "chiuluan (chiuluan)"
+sha256 = "e616721cbe542a5fdfb0b698f144d6ee01620b295e7bc1b00a7776514b791041"
+width = 768
+height = 1024
+note = "Single tuft on red soil in evening light: narrow foot, arching leaves, a crown of feathery pale fans."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/35639866"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/56219367/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "6bcef545f51cc38142e4fd5211fc813e06b347d06cf821615d582211f9602411"
+width = 1024
+height = 768
+note = "Tuft on a beach in wind: green leaves below, pale tan fans blown to one side."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/7472874"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/9727283/large.jpg"
+license = "CC0 1.0"
+author = "Jeffrey Lee (he/him/his) (jeffreyleeisanaturalist)"
+sha256 = "ea144c39154977352caa755f36dd1bb797dc82518b1cab8b03cbfd9acdf917ce"
+width = 768
+height = 1024
+note = "Dense mass of arching green blades with pale midribs (a garden form with yellow cross bands)."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/101878990"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170199475/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "5f1fb807cfc27a31194033782e310eddd55b446dc35232b082698d1a6a7d3858"
+width = 768
+height = 1024
+note = "Many ripe fans in sunlight, long silky fingers curved over to one side."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/403045825"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/739624871/large.jpg"
+license = "CC BY 4.0"
+author = "Barry Cottam (pei-ott)"
+sha256 = "ff46af367c04ce8755542dc611bab4a499ab7231d502169c98a66583cac45e14"
+width = 768
+height = 1024
+note = "One silver-white fan in a hand in front of the arching leaves of the stand."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/16934854"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/25592109/large.jpg"
+license = "CC0 1.0"
+author = "Alan Weakley (whiteoak)"
+sha256 = "aede37b222a3455b4f8eb33f635edd9f354def8d13637cef03fad003f265412a"
+width = 768
+height = 1024
+note = "Freshly opened head: straight, stiff, straw-coloured spikes spreading from one point, over green leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/100930326"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/168506117/large.jpeg"
+license = "CC BY 4.0"
+author = "chiuluan (chiuluan)"
+sha256 = "66f0e4aa215c8f298c45c99e21fe93e3eff02e6651e9ad4f339fa031a850f58a"
+width = 1024
+height = 768
+note = "Young red-purple head, thin smooth drooping spikes."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.8
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Miscanthus_sinensis"
+quote = "growing to 0.8–2 m (3–7 ft) tall, rarely 4 m (13 ft)"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 1.2
+max = 1.83
+source = "https://plants.ces.ncsu.edu/plants/miscanthus-sinensis/"
+quote = "4 to 6 feet wide at maturity and 4 to 12 feet tall with arching leaves"
+
+[[trait]]
+name = "blade_length"
+unit = "m"
+min = 0.18
+max = 0.75
+source = "https://en.wikipedia.org/wiki/Miscanthus_sinensis"
+quote = "The leaves are 18–75 cm (7–30 in) tall and 0.3–2 cm broad"
+
+[[trait]]
+name = "blade_width"
+unit = "m"
+min = 0.003
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Miscanthus_sinensis"
+quote = "The leaves are 18–75 cm (7–30 in) tall and 0.3–2 cm broad"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.15
+max = 0.25
+source = "https://floraseries.landcareresearch.co.nz/taxa/414a8b0a-7e4a-4716-b394-b1ae77920719"
+quote = "Panicle 15-25 cm, creamy- or pinkish-brown"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.08
+max = 0.15
+source = "https://floraseries.landcareresearch.co.nz/taxa/414a8b0a-7e4a-4716-b394-b1ae77920719"
+quote = "Racemes 8-15 cm, numerous, silky"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.003
+max = 0.01
+source = "https://tropical.theferns.info/viewtropical.php?id=Miscanthus+sinensis"
+quote = "forming dense clumps of erect culms around 3 - 10mm in diameter"

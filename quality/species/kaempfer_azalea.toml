@@ -1,0 +1,148 @@
+species = "Rhododendron kaempferi"
+genus = "Rhododendron"
+name = "Kaempfer Azalea"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Sunny hillsides, open woods and wood edges from Hokkaido to Yakushima in Japan; a parent of the Kurume and many other garden azaleas."
+spacing_m = [1.2, 2.5]
+
+[look]
+habit = "A loose, upright to spreading, much-branched shrub, often wider at the top than below, with airy layers of twigs; in spring a cloud of red-orange."
+branching = "Several crooked stems from the foot, forking into many thin, stiff, brown-haired twigs, with leaves in tufts at the ends."
+bark = "Thin, grey-brown, smooth to finely flaking."
+leaves = "Small, elliptic, pointed at both ends, thin, 2 to 5 cm long, with flat brown hairs on both sides, in rosettes at the twig ends; smaller summer leaves stay on longer."
+flowers_fruit = "Wide funnels of five joined petals, 4 to 5 cm across, salmon-red to brick-red with darker dots on the upper petals and five long curved stamens; in twos and threes at the ends of the twigs."
+seasons = "Half-evergreen: spring leaves turn yellow to red and fall in autumn, small summer leaves stay in mild winters. Flowers in April to June with the young leaves."
+recognise = ["salmon- to brick-red funnels in twos and threes at every twig end", "five long curved stamens", "small thin hairy leaves in rosettes", "loose, twiggy, many-stemmed shape"]
+confused_with = "Garden rhododendrons have big leathery leaves and round heads of ten or more flowers. Kurume azaleas are dense, low and tiny-leaved, with smaller flowers."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower"]
+hard = "Small open groups of two or three funnels instead of round trusses, and thin loose twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/6520287"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8258833/large.jpg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "18139039312fe51f3e0a54f5d357bf02f1a177d738cedb0ab7ab6899e00c7b98"
+width = 1024
+height = 768
+note = "Broad loose shrub on a mountain ridge, crown in flat airy layers, thickly set with red-orange flowers between fresh green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/350972201"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/640424390/large.jpg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "702f433a0500d00d6b33952d0434bc64bf7cfe4f7e75fa9420231fc8ba4fdd38"
+width = 1024
+height = 768
+note = "Shrub at a wood edge: crooked thin stems, red flowers at the top, small light leaves below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/275669413"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/495278535/large.jpg"
+license = "CC BY 4.0"
+author = "Yoshihiro Tokue (tokue)"
+sha256 = "64e59f80f8d5fa790b87cc7ebcacf9b348a434537defe2f868f1af0f04dddad0"
+width = 1024
+height = 768
+note = "Young plant between tree trunks, few stems, each twig ending in one or two red flowers over a tuft of leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/393136004"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/719985992/large.jpg"
+license = "CC BY 4.0"
+author = "Saryu Mae 前 朝琉 (invertebratist)"
+sha256 = "35829fbd5a4708ba0399223d17270deb1f315f6e526147102cb532b128cd35c5"
+width = 1024
+height = 683
+note = "Rosettes of small, pointed, finely haired leaves at the ends of thin brown twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/356372947"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/649895399/large.jpg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "f133e237323536e532fbd5285f8b5325ac86bd77e9b73632fcd9ad524ae5ffd7"
+width = 768
+height = 1024
+note = "Three groups of salmon-red funnels with darker dots, long stamens, among small oval leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/52354130"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/83221473/large.jpg"
+license = "CC0 1.0"
+author = "wilpercy (wilpercy)"
+sha256 = "d33a2624ddb7880c9080b7f2375254588eb203cb29cd8c4d88047c0e7f6d58c2"
+width = 768
+height = 1024
+note = "Two flowers side by side from the front: five petals, five curved stamens longer than the petals."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/280991020"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/504728796/large.jpg"
+license = "CC BY 4.0"
+author = "Takaaki Hattori (genjitsu)"
+sha256 = "f30c36f191be6ac490b423dd194b67bfec5f6793f832d46f2566037ae711c8a1"
+width = 1024
+height = 1024
+note = "Branches in full flower in May in a wood: dense sprays of salmon-pink funnels."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.05
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-kaempferi/"
+quote = "Shrub, 1–3 m; young shoots and petioles densely covered with adpressed flattened red-brown hairs [upper end from https://plants.ces.ncsu.edu/plants/rhododendron-kaempferi/: \"can grow from 4 to 10 feet tall and 5 to 6 feet wide in about 10 years\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.5
+max = 2.8
+source = "https://plants.ces.ncsu.edu/plants/rhododendron-kaempferi/"
+quote = "can grow from 4 to 10 feet tall and 5 to 6 feet wide in about 10 years [the upper end, 2.8 m, is an estimate for older plants]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-kaempferi/"
+quote = "spring leaves deciduous, 2–4(–5) × 1–2.5 cm, lanceolate to elliptic"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-kaempferi/"
+quote = "spring leaves deciduous, 2–4(–5) × 1–2.5 cm, lanceolate to elliptic"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-kaempferi/"
+quote = "corolla red (in cultivated forms from pink to salmon-red), funnel-shaped, 20–30 mm; stamens 5(–6)"
+
+[[trait]]
+name = "flowers_per_group"
+unit = "count"
+min = 2
+max = 3
+source = "https://www.treesandshrubsonline.org/articles/rhododendron/rhododendron-kaempferi/"
+quote = "Flowers 2–3 per inflorescence"

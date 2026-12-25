@@ -1,0 +1,167 @@
+species = "Camphora officinarum"
+genus = "Camphora"
+name = "Camphor Tree"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Warm, evergreen lowland forest in southern China, Taiwan and southern Japan; the sacred giant of many Japanese shrines, planted in warm countries and run wild in Australia and the southern United States."
+spacing_m = [8.0, 18.0]
+
+[look]
+habit = "A massive, wide evergreen: a short, very thick trunk with a flared foot, a few huge winding limbs from low down, and a broad, billowed dome made of many separate rounded heaps of leaves with sky between them. Wider than high with age."
+branching = "Long, heavy, crooked limbs that start low, run nearly level and turn up; green, slender twigs."
+bark = "Pale grey-brown, rough, with deep narrow cracks running up the trunk that join into a long net."
+leaves = "Oval with a long thin point, smooth, slightly wavy edge, glossy, leathery, 7 to 15 cm long on thin stalks 2 to 3 cm long; three strong veins from near the foot. They smell of camphor when crushed. Light green to reddish when new."
+flowers_fruit = "Loose sprays of tiny greenish-white flowers in spring; round black shiny berries almost 1 cm across, each on a small green cup, in autumn and winter."
+seasons = "Evergreen. In April and May the old leaves turn red and fall while the whole crown flushes light green; berries from October."
+recognise = ["wide billowed dome of light, glossy evergreen leaves", "short, very thick, flared trunk with low, winding, heavy limbs", "pale bark in deep narrow vertical cracks", "long-pointed leaves with three veins from the foot, on thin stalks"]
+confused_with = "Holm oak has smaller, stiff, dull leaves with a grey felt below. Cinnamon (Cinnamomum verum) has paired leaves with three veins that run to the tip and smooth bark."
+
+[build]
+closest = "mango_tree"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Heavy low limbs that wind, and a crown of separate rounded heaps, not one even ball."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/118971387"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/201066938/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "03b9a538aa3112602f1f0c39d98f48bf3a057ec11554e96c6404e813924be861"
+width = 1024
+height = 683
+note = "Giant old tree in a lawn with a person far smaller beside it: flared trunk with several huge limbs, one running out low and nearly level."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/2572289"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2869774/large.JPG"
+license = "CC BY-SA 4.0"
+author = "harum.koh (harumkoh)"
+sha256 = "e96c3875429413fb6443a507bb27f909200c4c7d5cc99daaea8927fe25f329e3"
+width = 1024
+height = 683
+note = "Broad dome above a thicket: many separate rounded heaps of dark glossy leaves, limbs visible between."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/6266352"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/7881697/large.jpg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "3648bceb8c45717072cff8aa045e1fc136f5bab2fb2f8149fa7fbd33ee2706b3"
+width = 1024
+height = 768
+note = "Old tree at a small shrine by a road: thick limbs winding up and out under light green spring foliage."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/19070547"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29257449/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "f07b8d33e4774d9ad6809b5562f47f964ce2e3899e8392df01f52ea5a918ad74"
+width = 1024
+height = 683
+note = "Leaning flared trunk with long crooked limbs that run far out."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/44565640"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70658500/large.jpg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "61de3317618f141f233bcf85bf36fcb38e0f8c2405b1c7dc5b97cadeff588e1f"
+width = 768
+height = 1024
+note = "Straight trunk: grey-brown bark with narrow, close, vertical cracks."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/200977405"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/354693883/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "ba7cf75709c1ab15cb8abb1295dc45ea263f4dc3904a350f3cd614cd9e58bdd5"
+width = 1024
+height = 683
+note = "Trunk from nearer: fine rough ridges, broken in short lengths, patches of lichen."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/265877813"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/477646161/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Lachlan Copeland (lachlancopeland)"
+sha256 = "197bfe8020ad4a900163834ff623e7bac8d6bbdc476d0b92f061db92a7188def"
+width = 1024
+height = 768
+note = "Glossy dark leaves with long points, wavy edges and strong veins, with green and black berries on thin stalks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/115915066"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/195631314/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "f3e75203cf67359f7b2874dfc6f02589fc7acc75abdc78fc91f635649b9e668f"
+width = 768
+height = 1024
+note = "Twigs in autumn full of black shiny berries, one old leaf bright red."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10
+max = 40
+source = "https://tropical.theferns.info/viewtropical.php?id=Cinnamomum+camphora"
+quote = "it usually grows from 10 - 15 metres tall, but can reach 40 metres"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 15.2
+max = 21.3
+source = "https://plants.ces.ncsu.edu/plants/cinnamomum-camphora/"
+quote = "Width: 50 ft. 0 in. - 70 ft. 0 in."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Camphora_officinarum"
+quote = "trunk circumference above 20 m (66 ft) [this is for the five largest trees of Japan, more than 6 m across; the range here is an estimate for grown trees. https://tropical.theferns.info/viewtropical.php?id=Cinnamomum+camphora: \"The bole, which usually branches from quite low down, can be up to 75cm in diameter\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://www.treesandshrubsonline.org/articles/cinnamomum/cinnamomum-camphora/"
+quote = "3 to 6 in. long, 1 1⁄2 to 3 in. wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://www.treesandshrubsonline.org/articles/cinnamomum/cinnamomum-camphora/"
+quote = "3 to 6 in. long, 1 1⁄2 to 3 in. wide [lower end from https://plants.ces.ncsu.edu/plants/cinnamomum-camphora/: \"Leaf Width: 1-3 inches\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.019
+max = 0.032
+source = "https://www.treesandshrubsonline.org/articles/cinnamomum/cinnamomum-camphora/"
+quote = "stalk 3⁄4 to 1 1⁄4 in. long"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.008
+max = 0.0127
+source = "https://en.wikipedia.org/wiki/Camphora_officinarum"
+quote = "clusters of black, berry-like fruit around 1 cm [upper end from https://plants.ces.ncsu.edu/plants/cinnamomum-camphora/: \"The dark blue to black, fleshy drupes are 1/2\\\" in diameter\"; the lower end is an estimate]"

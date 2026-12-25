@@ -1,0 +1,245 @@
+# Heavenly Bamboo (Nandina domestica). Unbranched canes in a clump, each topped by layers of airy, twice to three times divided leaves; upright sprays of red berries in winter.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/heavenly_bamboo.toml.
+
+id = "heavenly_bamboo"
+display_name = "Heavenly Bamboo (Nandina domestica)"
+family = "shrub"
+solver = "shrub"
+variant = "assembly"
+default_seed = 31531
+accent_color = [0.55, 0.02, 0.015]
+accent_roughness = 0.3
+season = "winter"
+
+[growth]
+height = 1.75                     # top of the tallest spray (m)
+crown_radius = 0.6
+crown_base = 0.4
+trunk_radius = 0.0065
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 1.0
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.15, 0.11]
+crevice_color = [0.1, 0.075, 0.055]
+upper_color = [0.2, 0.15, 0.11]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "olive_narrow"       # only names the texture
+deciduous = false
+leaf_length = 0.058               # one leaflet (m)
+leaf_width = 0.0185
+twig_length = 0.3
+summer_color = [0.05, 0.12, 0.035]
+spring_color = [0.12, 0.13, 0.04]
+autumn_color = [0.12, 0.085, 0.03]
+sss_color = [0.3, 0.42, 0.12]
+roughness = 0.35
+
+[assembly]
+seedling = 0.35
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "cane", arrange = "ground", count = [[10, 13]], reach = [0.0, 0.17], lean = [1, 7], size = [1.0, 0.62], jitter = 0.7 }]
+
+# Straight, thin, never branched, rough with old leaf feet; bare below.
+[[assembly.part]]
+name = "cane"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.45
+width = 0.0125
+uneven = 0.35
+outline = [[0.0, 1.15], [0.5, 1.0], [1.0, 0.62]]
+curl = [-6, -16]
+wiggle = 5
+joints = { every = [0.035, 0.07], depth = -0.12, wide = 0.2 }
+sides = 9
+rings = 40
+color = [0.19, 0.14, 0.1]
+tip_color = [0.2, 0.13, 0.07]
+tip_from = 0.8
+grows = [
+  { part = "leaf", count = [[12, 15]], from = 0.42, to = 0.99, turn = 137.5, lean = [18, 62], size = [0.7, 1.0], jitter = 0.5, sink = 0.5 },
+  { part = "berries", arrange = "tip", lean = [0, 14], chance = 0.7, seasons = ["autumn", "winter"], sink = 0.3, jitter = 0.5 },
+  { part = "flowers", arrange = "tip", lean = [0, 14], chance = 0.7, seasons = ["summer"], sink = 0.3, jitter = 0.5 },
+]
+
+# The common stalk of one leaf with three or four pairs of side stalks.
+[[assembly.part]]
+name = "leaf"
+shape = "stem"
+material = "flesh"
+variants = 8
+length = 0.40
+width = 0.0034
+uneven = 0.4
+outline = [[0.0, 1.6], [0.05, 1.0], [1.0, 0.45]]
+curl = [-22, -48]
+sides = 5
+rings = 16
+color = [0.17, 0.11, 0.05]
+grows = [
+  { part = "pinna", arrange = "whorl", count = [[2, 2]], rows = 4, from = 0.28, to = 0.84, flat = true, lean = [42, 58], size = [0.62, 1.0], jitter = 0.25, sink = 0.4, bake = true },
+  { part = "pinna", arrange = "tip", size = [0.62, 0.62], jitter = 0.2, sink = 0.4, bake = true },
+]
+[[assembly.part]]
+name = "pinna"
+shape = "stem"
+material = "flesh"
+length = 0.165
+width = 0.0020
+uneven = 0.3
+outline = [[0.0, 1.2], [1.0, 0.5]]
+curl = [-12, -22]
+sides = 4
+rings = 8
+color = [0.17, 0.11, 0.05]
+grows = [
+  { part = "pinnule", arrange = "whorl", count = [[2, 2]], rows = 1, from = 0.34, to = 0.36, flat = true, lean = [50, 50], jitter = 0.25, sink = 0.4, bake = true },
+  { part = "leaflet", arrange = "whorl", count = [[2, 2]], rows = 1, from = 0.68, to = 0.7, flat = true, lean = [50, 50], jitter = 0.4, sink = 0.4, bake = true },
+  { part = "leaflet", arrange = "tip", size = [1.1, 1.1], jitter = 0.3, sink = 0.4, bake = true },
+]
+[[assembly.part]]
+name = "pinnule"
+shape = "stem"
+material = "flesh"
+length = 0.05
+width = 0.0015
+uneven = 0.3
+curl = [-8, -8]
+sides = 4
+rings = 4
+color = [0.17, 0.11, 0.05]
+grows = [
+  { part = "leaflet", arrange = "whorl", count = [[2, 2]], rows = 1, from = 0.72, to = 0.74, flat = true, lean = [52, 52], size = [0.85, 0.85], jitter = 0.4, sink = 0.4, bake = true },
+  { part = "leaflet", arrange = "tip", jitter = 0.3, sink = 0.4, bake = true },
+]
+# Smooth-edged, drawn out to a fine point.
+[[assembly.part]]
+name = "leaflet"
+shape = "paddle"
+length = 0.058
+width = 0.0185
+uneven = 0.4
+outline = [[0.0, 0.06], [0.08, 0.34], [0.25, 0.85], [0.4, 1.0], [0.58, 0.84], [0.78, 0.46], [0.92, 0.15], [1.0, 0.0]]
+thickness = [[0.0, 0.012]]
+hollow = [18, 30]
+curl = [-14, -40]
+sides = 4
+rings = 7
+color = [0.05, 0.12, 0.035]
+under_color = [0.12, 0.18, 0.08]
+mottle = 0.3
+
+[[assembly.part]]
+name = "berries"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.22
+width = 0.0042
+uneven = 0.4
+outline = [[0.0, 1.0], [1.0, 0.4]]
+curl = [-12, -30]
+sides = 6
+rings = 12
+color = [0.26, 0.09, 0.05]
+grows = [
+  { part = "sprig", count = [[13, 17]], from = 0.12, to = 0.97, lean = [38, 66], size = [0.4, 1.0], jitter = 0.5, sink = 0.4, bake = true },
+  { part = "berry", arrange = "tip", jitter = 0.5, sink = 0.0, bake = true },
+]
+[[assembly.part]]
+name = "sprig"
+shape = "stem"
+material = "flesh"
+length = 0.075
+width = 0.0020
+uneven = 0.4
+curl = [-10, -30]
+sides = 4
+rings = 6
+color = [0.26, 0.09, 0.05]
+grows = [
+  { part = "stalk", count = [[7, 10]], from = 0.18, to = 0.96, lean = [45, 65], jitter = 0.6, sink = 0.4, bake = true, inherit = false },
+  { part = "berry", arrange = "tip", jitter = 0.4, sink = 0.0, bake = true, inherit = false },
+]
+[[assembly.part]]
+name = "stalk"
+shape = "stem"
+material = "flesh"
+length = 0.008
+width = 0.0012
+sides = 3
+rings = 2
+color = [0.26, 0.09, 0.05]
+grows = [{ part = "berry", arrange = "tip", jitter = 0.3, sink = 0.3, bake = true, inherit = false }]
+[[assembly.part]]
+name = "berry"
+shape = "turned"
+material = "flesh"
+length = 0.0076
+width = 0.0078
+uneven = 0.2
+profile = [[0.0, 0.0], [0.55, 0.08], [0.95, 0.32], [1.0, 0.55], [0.75, 0.86], [0.3, 0.985], [0.0, 1.0]]
+sides = 10
+rings = 8
+color = [0.56, 0.018, 0.012]
+tip_color = [0.16, 0.03, 0.02]
+tip_from = 0.97
+
+[[assembly.part]]
+name = "flowers"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.24
+width = 0.0040
+uneven = 0.4
+outline = [[0.0, 1.0], [1.0, 0.4]]
+curl = [-6, -14]
+sides = 6
+rings = 12
+color = [0.22, 0.14, 0.07]
+grows = [{ part = "spray", count = [[15, 19]], from = 0.12, to = 0.98, lean = [35, 62], size = [0.35, 1.0], jitter = 0.5, sink = 0.4, bake = true }]
+[[assembly.part]]
+name = "spray"
+shape = "stem"
+material = "flesh"
+length = 0.075
+width = 0.0018
+uneven = 0.4
+sides = 4
+rings = 6
+color = [0.24, 0.17, 0.08]
+grows = [{ part = "star", count = [[10, 13]], from = 0.15, to = 1.0, lean = [40, 65], jitter = 0.6, sink = 0.3, bake = true, inherit = false }]
+[[assembly.part]]
+name = "star"
+shape = "turned"
+material = "flesh"
+length = 0.0052
+width = 0.0085
+profile = [[0.0, -0.2], [0.14, -0.2], [0.2, 0.1], [0.75, 0.28], [1.0, 0.44], [0.7, 0.42], [0.3, 0.4], [0.26, 0.9], [0.12, 1.0], [0.0, 1.0]]
+lobes = { count = [6, 6], depth = 0.55, gap = 0.4 }
+sides = 24
+rings = 8
+color = [0.76, 0.72, 0.62]
+tip_color = [0.7, 0.5, 0.08]
+tip_from = 0.8
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [1.3, 2.15]
+leaflet_length = [0.046, 0.075]
+leaflet_width = [0.0155, 0.024]
