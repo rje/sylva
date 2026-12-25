@@ -1,0 +1,141 @@
+# Tulip Tree (Liriodendron tulipifera). A tall straight mast under a narrow crown; leaves with a cut-off, notched tip, green and orange cups.
+# Sizes come from the sources in quality/species/tulip_tree.toml.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+id = "tulip_tree"
+display_name = "Tulip Tree (Liriodendron tulipifera)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 26117
+age = 1.0
+season = "summer"
+
+[growth]
+height = 34.0                     # full height (m)
+crown_radius = 7.0                # horizontal crown radius (m)
+crown_base = 0.2                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.64               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.26                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1500               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0.0, 0.01]    # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "furrowed_oak"             # drawn bark
+base_color = [0.235, 0.205, 0.165]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.12, 0.105, 0.085] # cracks, linear RGB [0..1]
+upper_color = [0.27, 0.255, 0.215]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.08                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 15.8                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                 # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 17         # leaves per metre of shoot
+leaf_length = 0.165               # leaf or needle length (m)
+leaf_width = 0.178                # leaf or needle width (m)
+twig_length = 0.72                # length of a twig (m)
+canopy_density = 1.1             # twigs per fork of the outer branches
+summer_color = [0.062, 0.138, 0.034] # linear RGB [0..1]
+spring_color = [0.14, 0.27, 0.055]
+autumn_color = [0.56, 0.36, 0.035]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.4
+twig_color = [0.2, 0.14, 0.1]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0.86                     # height share up to which one stem runs
+taper = 0.4
+limbs = [14, 18]                  # main limbs
+limb_rise = [0.3, 1.1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.65
+limb_lift = 0.07
+limb_hold = 0.15
+belt = 0.34                       # height of the widest part of the crown
+dome = 0.5                       # below 0.5 a full dome, above it a cone
+billows = 30
+billow_size = [0.18, 0.32]
+gaps = 0.14                       # share of missing billows
+inner = 0.12
+skirt = [1.2, 0.8]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.007
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.0045, 0.003]
+wander = 0.08
+leaf_angle = 60.0
+leaf_hang = 0.3
+flat = 0.35                        # 1 = leaves and shoots in one plane
+bunched = 0.15                    # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.03, -0.035, 0.36], [0.09, -0.005, 0.78], [0.19, 0.12, 0.9], [0.3, 0.28, 0.84], [0.42, 0.46, 1.0], [0.54, 0.6, 0.66], [0.66, 0.8, 0.65], [0.76, 1.0, 0.74], [0.8, 0.8, 0]] }
+petiole = 0.075
+fold = [0.02, 0.16]
+sag = [0.02, 0.16]
+under = [0.13, 0.205, 0.1]       # paler or coloured lower side
+veins = [4.0, 1.1, 0.8]           # pairs of side veins, lean, strength
+petiole_color = [0.22, 0.27, 0.08]
+
+[[broadleaf.fruit]]               # cups standing up at the shoot ends
+kind = "blossom"
+hold = "umbel"
+length = 0.05
+width = 0.036
+petals = 6
+cup = 0.62
+count = [1, 1]
+stalk = 0.03
+upright = true
+every = 0.1
+chance = 0.3
+everywhere = 0.35
+spring = [0.62, 0.68, 0.22]
+summer = [0.62, 0.68, 0.22]
+center = [0.78, 0.3, 0.04]
+
+[[broadleaf.fruit]]               # cones of winged seeds
+kind = "catkin"
+length = 0.07
+width = 0.02
+count = [1, 1]
+stalk = 0.014
+upright = true
+every = 0.1
+chance = 0.3
+everywhere = 0.3
+autumn = [0.4, 0.27, 0.12]
+winter = [0.36, 0.27, 0.15]
+
+[individuals]
+height = [28.5, 41.0]
+crown_radius = [5.6, 8.4]
+trunk_radius = [0.61, 0.72]
+leaf_length = [0.155, 0.176]
+leaf_width = [0.165, 0.192]
+petiole_length = [0.064, 0.1]
