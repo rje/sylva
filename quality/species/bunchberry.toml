@@ -1,0 +1,137 @@
+species = "Cornus canadensis"
+genus = "Cornus"
+name = "Bunchberry"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Moist, acid floor of spruce, fir and birch forest, bog edges and old stumps across northern North America and north-east Asia, in wide carpets."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A low, even carpet of upright shoots 10 to 20 cm tall that rise singly from thin creeping rhizomes. Every shoot is a bare little stem with one flat wheel of leaves at its top, so a patch looks like a layer of green stars all at one height."
+branching = "Unbranched shoots. One pair of tiny scale leaves half way up, then the wheel: two large leaves and, on flowering shoots, four smaller ones from their buds, which makes six. Shoots without a flower have four leaves."
+bark = "No bark; stems thin, green to reddish-brown, slightly woody at the foot."
+leaves = "Broad oval to diamond-shaped, 3.5 to 8 cm long and 1.5 to 5 cm wide, pointed at both ends, edge smooth, almost without a stalk. Two or three pairs of side veins that leave near the foot and curve along the edge to the tip, as in all dogwoods. Shining dark green above."
+flowers_fruit = "May to July: one flower-like head on a stalk of 2 to 3 cm above the leaves, with four broad white petal-like bracts, 1 to 2.5 cm across in all, round a small bunch of tiny greenish-white flowers with dark styles. August: a tight bunch of round, bright red berries, 5 to 8 mm."
+seasons = "Shoots and flowers in May and June; red berry bunches from late July to October; leaves turn wine-red to purple in autumn and partly last through a mild winter."
+recognise = ["one flat wheel of six leaves (four without a flower) on a short bare stem", "four white bracts like a small dogwood flower in the middle", "veins that curve along the leaf edge to the tip", "tight bunch of scarlet berries above the leaves", "carpet of shoots all at one height"]
+confused_with = "Dwarf cornel (Cornus suecica) has several pairs of leaves along the stem and purple-black flowers. Starflower (Trillium-like Lysimachia borealis) has narrow leaves and seven true petals."
+
+[build]
+closest = "wood_anemone"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Side veins that run in long curves along the leaf edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/288805920"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/519398888/large.jpg"
+license = "CC0 1.0"
+author = "Pierre Cartier (pcartier)"
+sha256 = "6a83d775292b363963e2a6b35e93abeb04e74287cb383df7ca3921a3af558bc6"
+width = 1024
+height = 763
+note = "A closed carpet seen at a slant: leaf wheels all at one height, most with one white four-bracted head in the middle."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/85475770"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/140640459/large.jpg"
+license = "CC0 1.0"
+author = "Spencer Quayle (noam_chimpsky)"
+sha256 = "aada955cb5f3893d7c5cd8345c40c34e3efe792e334c86ab13053dd390b21654"
+width = 768
+height = 1024
+note = "A patch on the forest floor: separate short shoots, each with one wheel of leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/225033036"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/398925403/large.jpg"
+license = "CC0 1.0"
+author = "Kallum McDonald (kallummcdonald)"
+sha256 = "18e6fc940a97488020249ac595989ee093bda87dd3ab35e06c6012458fc2a171"
+width = 768
+height = 1024
+note = "From above: six pointed oval leaves in one wheel, two of them larger, curved veins, four white bracts in the middle."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/304002096"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/547987830/large.jpg"
+license = "CC BY 4.0"
+author = "Kevin Speray (kevinsperay)"
+sha256 = "7121137d6969d2c2413fbe18b8702923fbb5f9e88ebeba5a4113b072eaa632ca"
+width = 1024
+height = 768
+note = "A shoot without a flower: four leaves in a cross, smooth edge, veins curving to the tip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/304027279"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/548036404/large.jpg"
+license = "CC BY 4.0"
+author = "Patrice Dupont (patrice_dupont)"
+sha256 = "1059cc4ad90fd90d5527d01c37fdd1ca02528ee633c2dd2caed03cbfaf8dff69"
+width = 768
+height = 1024
+note = "The head from near: four white bracts round a bunch of tiny pale flowers with dark styles."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/16146395"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/24201602/large.jpg"
+license = "CC0 1.0"
+author = "Alan Weakley (whiteoak)"
+sha256 = "ad656d745c17a0fb4e677f99ee476b936d93e3ecab7377d9f27951e24f35075b"
+width = 768
+height = 1024
+note = "Late summer: a bunch of round bright red berries above leaves that turn purplish."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Cornus_canadensis"
+quote = "Cornus canadensis is a slow-growing herbaceous perennial growing 10–20 centimetres (4–8 inches) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://plantdatabase.kpu.ca/Plant/coca"
+quote = "leaves appear as terminal whorls of 4-6, ovate-obovate, 2-8cm long 1.5-5cm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.05
+source = "https://plantdatabase.kpu.ca/Plant/coca"
+quote = "leaves appear as terminal whorls of 4-6, ovate-obovate, 2-8cm long 1.5-5cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.002
+max = 0.003
+source = "https://en.wikipedia.org/wiki/Cornus_canadensis"
+quote = "The shiny dark green leaves are produced near the terminal node and attached via petioles 2 to 3 millimetres ( 1 ⁄ 16 to 1 ⁄ 8 in) in length."
+
+[[trait]]
+name = "flower_head_width"
+unit = "m"
+min = 0.019
+max = 0.0254
+source = "https://www.minnesotawildflowers.info/flower/bunchberry"
+quote = "The cluster, including bracts, is about ¾ to 1 inch across"
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plantdatabase.kpu.ca/Plant/coca"
+quote = "Mature Spread: 0.3 - 0.6m"

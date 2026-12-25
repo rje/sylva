@@ -1,0 +1,153 @@
+species = "Struthiopteris spicant"
+genus = "Struthiopteris"
+name = "Hard fern"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Shady, damp, acid ground: spruce and oak woods, banks and ditches, heath and moorland in Europe and western North America."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "Two kinds of fronds on one plant. Many leathery, comb-like evergreen fronds spread in a flat rosette on the ground or hang down a bank; from the middle stand a few taller, stiff, upright fronds with thin, widely set teeth, like fish bones."
+branching = "All fronds from one short scaly rootstock. Each frond is cut once, right to the midrib, into 30 to 60 pairs of narrow teeth; no second division."
+bark = "No trunk; frond stalks short, dark purple-brown and shining, with a few narrow brown scales at the foot."
+leaves = "Leaf-like (sterile) fronds 15 to 50 cm long and 3 to 9 cm wide, narrow lance-shaped, tapering to both ends, the lowest teeth only small lobes. Teeth 3 to 7 mm wide, blunt, curved a little forward, set close like a comb; dark green, leathery, shining above. Fertile fronds 20 to 75 cm, teeth 1 to 3 mm wide with gaps between them."
+flowers_fruit = "No flowers. Fertile fronds come up in early summer; two long rows of spore cases cover the underside of their thin teeth and turn from green to brown."
+seasons = "Rosette green all winter. New fronds unroll as croziers in May; the upright fertile fronds stand from June, turn brown and wither in winter."
+recognise = ["flat rosette of narrow, dark, comb-like leathery fronds", "separate taller upright fronds with thin, widely set teeth", "fronds cut only once, tapering to both ends", "dark brown shining stalk"]
+confused_with = "Common polypody has single fronds with a broad foot and round spore dots, and no separate fertile fronds. Sword ferns have stalked leaflets with an ear at the foot."
+
+[build]
+closest = "ostrich_fern"
+parts = ["frond"]
+hard = "Winter state in which only the fertile fronds wither."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/347868237"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/634342975/large.jpg"
+license = "CC BY 4.0"
+author = "J Straka (jstraka)"
+sha256 = "e34d3071e42518bd79a8d59453690f1d5c2f3235a71dadc41666337b55f8c188"
+width = 768
+height = 1024
+note = "A rosette on a shady bank: many narrow comb-like fronds hang outward from one centre."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/29573046"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/46161168/large.jpg"
+license = "CC BY 4.0"
+author = "John Brew (brewbooks)"
+sha256 = "00a8909e144e64cc2af2b282bf4a1f34389aedcb7e0a7fa445da39f296b08eed"
+width = 1024
+height = 768
+note = "A plant on the forest floor with spreading green fronds and taller thin upright fertile ones in the middle."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/299713999"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/539974780/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "c4a50fb42338e7e529f672b61a3f02bc7301316524dcbb6539481380932087b2"
+width = 1024
+height = 758
+note = "A dense tuft with both kinds of fronds: broad comb-like ones around, fish-bone-like ones upright."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/76420865"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/125011480/large.jpeg"
+license = "CC BY 4.0"
+author = "Марина Садыкова (marina_sad)"
+sha256 = "bd85db6c20e55a0d845aa5e8c9d01eef179a1d73c4cd65ce23d28a0294f4c850"
+width = 683
+height = 1024
+note = "A sterile frond from near: close-set blunt teeth cut to the midrib, dark green and leathery."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/153290137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/264739997/large.jpeg"
+license = "CC BY 4.0"
+author = "Pete Lypkie (doviende)"
+sha256 = "30fa9d306c269d2f69cd80ebf51ff367ea22d1e37ecd2c02b20c7fb6b0c81fb8"
+width = 1024
+height = 576
+note = "Underside with the purple-brown shining midrib."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/27734677"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/43183090/large.jpeg"
+license = "CC BY 4.0"
+author = "Alison Northup (alisonnorthup)"
+sha256 = "bf9351f7b8223231be197e245cd2f7cfd04ebd4d785a6b844a7462d10d52a8af"
+width = 683
+height = 1024
+note = "Spring: croziers unrolling among last year's fronds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.23
+max = 0.7
+source = "https://plantdatabase.kpu.ca/Plant/blsp"
+quote = "Mature Height: 0.4 - 0.7m [Note: lower end from https://plants.ces.ncsu.edu/plants/blechnum-spicant/: \"Height: 0 ft. 9 in. - 1 ft. 6 in.\"]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.15
+max = 0.5
+source = "https://de.wikipedia.org/wiki/Rippenfarn"
+quote = "Die sporenlosen Wedel sind 15 bis 50 cm lang und sind einfach gefiedert."
+
+[[trait]]
+name = "frond_width"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://plantdatabase.kpu.ca/Plant/blsp"
+quote = "most lanceolate to elliptic, 20-40cm long x 3-9cm wide"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://plantdatabase.kpu.ca/Plant/blsp"
+quote = "pinnae mostly 1-4cm long x 5-7mm wide at base"
+
+[[trait]]
+name = "pinna_width"
+unit = "m"
+min = 0.003
+max = 0.007
+source = "https://de.wikipedia.org/wiki/Rippenfarn"
+quote = "Sie sind 3 bis 5 Millimeter breit, kammartig, schmal länglich [Note: upper end from https://plantdatabase.kpu.ca/Plant/blsp: \"5-7mm wide at base\"]"
+
+[[trait]]
+name = "pinna_pairs"
+unit = "count"
+min = 30
+max = 60
+source = "https://de.wikipedia.org/wiki/Rippenfarn"
+quote = "Sie ist fiederteilig und hat auf jeder Seite 30 bis 60 Blattabschnitte."
+
+[[trait]]
+name = "fertile_frond_length"
+unit = "m"
+min = 0.2
+max = 0.75
+source = "https://de.wikipedia.org/wiki/Rippenfarn"
+quote = "meist viel länger (20 bis 75 Zentimeter) als die sterilen Laubblätter"
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/blechnum-spicant/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in."

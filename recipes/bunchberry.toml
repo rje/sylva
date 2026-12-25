@@ -1,0 +1,166 @@
+# Sylva Species Recipe — Bunchberry (Cornus canadensis) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/bunchberry.toml.
+id = "bunchberry"
+display_name = "Bunchberry (Cornus canadensis)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7301
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.3
+
+[growth]
+height = 0.135                      # top of the tallest stem (m)
+crown_radius = 0.2
+crown_base = 0.0
+trunk_radius = 0.0012                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.015
+rate = 1.8
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.13, 0.07]
+crevice_color = [0.11, 0.0715, 0.0385]
+upper_color = [0.2, 0.17, 0.08]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.052
+leaf_width = 0.027
+twig_length = 0.3
+summer_color = [0.058, 0.125, 0.026]
+spring_color = [0.1, 0.2, 0.04]
+autumn_color = [0.21, 0.055, 0.05]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.42
+
+# A carpet of single short stems, each with one ring of leaves on top; some carry a white "flower" of four bracts.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.105, 0.135, 0.035]
+ripe_dry = 0.22
+foot = 0.17
+veins = [2.6, 2.1, 1.5]
+
+[forb.leaf.whorl]
+outline = [[0.0, 0.0, 0.10], [0.14, 0.14, 0.40], [0.34, 0.34, 0.86], [0.52, 0.52, 1.0], [0.70, 0.70, 0.84], [0.86, 0.86, 0.44], [0.95, 0.95, 0.15], [1.0, 1.0, 0.0]]
+stalk = 0.0025
+stalk_radius = 0.0007
+bend = 34.0
+fold = 9.0
+cup = 6.0
+strands = [2.0, 0.09]
+rib_color = [0.16, 0.25, 0.07]
+rib = [0.5, 0.2]
+grid = [14, 4]
+
+[[forb.stem]]                      # flowering stems: six leaves in a ring
+count = 13.0
+height = [0.80, 1.0]
+radius = [1.0, 0.75]
+lean = [1.0, 7.0]
+bow = 6.0
+crooked = 0.02
+always = true
+leaves = [{ leaf = "whorl", count = 6.0, order = "ring", span = [0.80, 0.80], rise = [14.0, 14.0], scale = [1.0, 1.0, 1.0] }]
+variants = 6
+[[forb.stem.head]]
+kind = "single"
+open = "bracts"
+fruit = "berries"
+stray = 12.0
+
+[[forb.stem]]                      # leafy stems: four leaves
+count = 24.0
+height = [0.52, 0.78]
+radius = [0.85, 0.75]
+lean = [1.0, 9.0]
+bow = 6.0
+crooked = 0.02
+always = true
+leaves = [{ leaf = "whorl", count = 4.0, order = "ring", span = [0.98, 0.98], rise = [16.0, 16.0], scale = [0.95, 0.95, 0.95] }]
+variants = 6
+
+[[forb.bloom.bracts.petals]]       # four white bracts, one pair a little larger
+at = [0.0, 180.0]
+size = [0.0128, 0.0112]
+shape = [[0.0, 0.18], [0.16, 0.55], [0.42, 1.0], [0.66, 0.90], [0.86, 0.45], [0.95, 0.16], [1.0, 0.0]]
+radius = [0.0010, 0.0010]
+rise = [12.0, 12.0]
+bend = [14.0, 14.0]
+cup = 10.0
+color = [0.84, 0.84, 0.78]
+foot_color = [0.72, 0.78, 0.55]
+foot = 0.22
+grid = [9, 7]
+[[forb.bloom.bracts.petals]]
+at = [90.0, 270.0]
+size = [0.0112, 0.0096]
+shape = [[0.0, 0.18], [0.16, 0.55], [0.42, 1.0], [0.66, 0.90], [0.86, 0.45], [0.95, 0.16], [1.0, 0.0]]
+radius = [0.0010, 0.0010]
+height = [0.0004, 0.0004]
+rise = [14.0, 14.0]
+bend = [14.0, 14.0]
+cup = 10.0
+color = [0.84, 0.84, 0.78]
+foot_color = [0.72, 0.78, 0.55]
+foot = 0.22
+grid = [9, 7]
+[[forb.bloom.bracts.solid]]
+profile = [[0.0011, -0.0008], [0.0024, 0.0006], [0.0022, 0.0016], [0.0004, 0.0022]]
+sides = 9
+color = [0.38, 0.42, 0.16]
+[[forb.bloom.bracts.florets]]      # tiny cream flowers
+count = 44.0
+core = [0.0030, 0.0014]
+fan = 0.8
+length = [0.0016, 0.0020]
+width = 0.0009
+shape = [0.6, 1.0, 0.8]
+color = [0.66, 0.68, 0.44]
+tip_color = [0.80, 0.78, 0.60]
+sides = 4
+[[forb.bloom.bracts.florets]]      # their dark styles
+count = 18.0
+core = [0.0030, 0.0014]
+fan = 0.7
+length = [0.0024, 0.0028]
+width = 0.0007
+shape = [0.6, 0.7, 1.4]
+color = [0.30, 0.28, 0.14]
+tip_color = [0.035, 0.008, 0.015]
+sides = 4
+
+[[forb.bloom.berries.solid]]       # a tight bunch of red drupes
+profile = [[0.0007, -0.0014], [0.0022, 0.0000], [0.0033, 0.0022], [0.0034, 0.0036], [0.0026, 0.0056], [0.0010, 0.0066], [0.0004, 0.0064]]
+sides = 12
+color = [0.62, 0.022, 0.012]
+top_color = [0.50, 0.018, 0.012]
+ring = [6.0, 0.0061]
+[[forb.bloom.berries.solid]]
+profile = [[0.0010, -0.0010], [0.0022, 0.0030], [0.0033, 0.0052], [0.0034, 0.0066], [0.0026, 0.0086], [0.0010, 0.0096], [0.0004, 0.0094]]
+sides = 12
+color = [0.62, 0.022, 0.012]
+top_color = [0.50, 0.018, 0.012]
+[[forb.bloom.berries.solid]]
+profile = [[0.0010, -0.0008], [0.0060, -0.0002], [0.0055, 0.0006], [0.0004, 0.0008]]
+sides = 9
+color = [0.20, 0.16, 0.06]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.11, 0.175]
+leaf_length = [0.040, 0.062]
+leaf_width = [0.021, 0.031]
+stem_count = [9, 18]

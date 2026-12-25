@@ -1,0 +1,129 @@
+species = "Arnica montana"
+genus = "Arnica"
+name = "Mountain arnica"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Poor acid meadows, heaths and open pine woods in the mountains of Europe, up to about 2800 m."
+spacing_m = [0.2, 0.5]
+
+[look]
+habit = "A flat rosette of a few broad leaves on the ground and one upright, hairy, almost bare stem 20 to 60 cm tall with one large ragged orange-yellow head at its top. Often in loose groups."
+branching = "Stem simple, or with one pair of side stems from the upper leaf pair, each ending in a smaller, later head on a curved stalk."
+bark = "No bark; stem round, green to brownish, densely set with short glandular hairs."
+leaves = "Rosette leaves in two crossed pairs or a few more, pressed to the ground, broad oval to spoon-shaped, 10 to 15 cm long and 2 to 4 cm wide, smooth edge, with several strong veins along the blade, light green, downy above. On the stem one or two, seldom three, pairs of small opposite leaves without a stalk."
+flowers_fruit = "May to August: heads 4.5 to 8 cm across with 10 to 17 narrow ray flowers, egg-yolk yellow, each with three teeth at the tip, loose, uneven and soon hanging; disc orange-yellow, raised. Cup of green, purple-tipped hairy bracts. Fruits with a brush of straw-coloured hairs."
+seasons = "Rosette from April, flowers in June and July, buff seed brushes in August; dies back to the ground in winter."
+recognise = ["single large orange-yellow head with loose, ragged, three-toothed rays", "one or two pairs of small opposite leaves on an otherwise bare stem", "flat ground rosette of broad oval ribbed leaves", "hairy stem and hairy green cup below the head"]
+confused_with = "Leopard's bane and ox-eye have alternate stem leaves and many rays; hawkweeds have no disc. Only arnica has opposite leaves on the stem."
+
+[build]
+closest = "oxeye_daisy"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Dense short hairs on stem and cup."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/84195180"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/138355623/large.jpg"
+license = "CC BY 4.0"
+author = "Martin Johansson (martall)"
+sha256 = "9faea37ffa0153da1ba6fe2bc41efd39b6320e1b1a4ede794a8a10c471cb7b63"
+width = 768
+height = 1024
+note = "Two flowering plants in a mountain meadow: broad ground leaves, straight brownish stems, a large open head on top and nodding smaller heads on curved side stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/261037394"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/468889854/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "3a1804f384fe906de3330a3899551b40a37ca939c7775d1dfb81fe84e23c4493"
+width = 643
+height = 1024
+note = "Ground rosettes of broad oval leaves in dry grass with two tall thin stems and orange-yellow heads."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/84195180"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/138355590/large.jpg"
+license = "CC BY 4.0"
+author = "Martin Johansson (martall)"
+sha256 = "d83bca2a117d398fe1d0e37ffde323720081aa73f3009f99fbe046b48a0a1425"
+width = 768
+height = 1024
+note = "The same meadow from nearer: dark broad oval leaves at the foot, one small opposite pair on the stem, buds with purplish bracts."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/56338073"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/89772992/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "429aa0954391d1e25035f252a919894effc16aca498986907dce82da15a8c69b"
+width = 768
+height = 1024
+note = "A head from above: about sixteen narrow uneven yellow rays with toothed tips round a raised orange disc."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/89334191"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/147512192/large.jpeg"
+license = "CC BY 4.0"
+author = "Ben Costamagna (bencostamagna)"
+sha256 = "d28efe4518000a6dbc80d1e8c6bbfe56060fa596dc1e5f6749ed5ad991691e6b"
+width = 1024
+height = 766
+note = "A head from behind: green cup and stem densely hairy, bracts dark at the tip, rays drooping."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/56338073"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/89772974/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "64841fde6a903b34fa62287081c168b6164ffa6633a928dca84ba4236804b093"
+width = 768
+height = 1024
+note = "A single head from the side against the sky: raised disc, rays hanging at different angles, hairy stem with one small leaf pair."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.18
+max = 0.6
+source = "https://en.wikipedia.org/wiki/Arnica_montana"
+quote = "Arnica montana is a flowering plant about 18–60 cm (7.1–23.6 in) tall aromatic fragrant, herbaceous perennial"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.15
+source = "https://www.monaconatureencyclopedia.com/arnica-montana/?lang=en"
+quote = "the radical ones arranged in cross, in rosette, spatulate (2-4 x 10-15 cm)"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://www.monaconatureencyclopedia.com/arnica-montana/?lang=en"
+quote = "the radical ones arranged in cross, in rosette, spatulate (2-4 x 10-15 cm)"
+
+[[trait]]
+name = "flower_head_width"
+unit = "m"
+min = 0.045
+max = 0.08
+source = "https://de.wikipedia.org/wiki/Arnika"
+quote = "Die meist einzeln stehenden körbchenförmigen Blütenstände weisen einen Durchmesser von 4,5 bis 8 Zentimetern auf."
+
+[[trait]]
+name = "ray_count"
+unit = "count"
+min = 10
+max = 17
+source = "https://de.wikipedia.org/wiki/Arnika"
+quote = "trägt dottergelbe Röhrenblüten sowie randlich oft 14 bis 17 Zungenblüten [Note: lower end from https://en.wikipedia.org/wiki/Arnica_montana: \"10 to 15 yellow ray florets\"]"

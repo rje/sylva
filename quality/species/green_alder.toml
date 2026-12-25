@@ -1,0 +1,145 @@
+species = "Alnus alnobetula"
+genus = "Alnus"
+name = "Green alder"
+biome = "boreal"
+layer = "shrub"
+tree = false
+habitat = "Avalanche tracks, damp mountain slopes near the tree line, stream banks and boreal wood edges, often in closed thickets."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "A dense, many-stemmed, broad shrub without a trunk, usually wider than tall. Many flexible stems leave the ground at a slant, lie down at the foot on steep slopes and then rise, so that the outline is a low uneven mound of upright leafy shoots. In a stand the shrubs close to an unbroken green thicket; in shade they are loose and open."
+branching = "Stems forked alternately, thin and springy, with long shoots and short spurs. Young twigs smooth, brown to red-brown with pale dots; the leaves stand out along them, alternate. Buds pointed, sticky, without a stalk."
+bark = "Smooth, grey to grey-brown even when old, with pale corky dots; young stems darker brown."
+leaves = "Broad egg-shaped to nearly round, 4 to 9 cm long and 2.5 to 5 (7) cm wide, short pointed tip, rounded foot, edge with fine sharp close teeth. 5 to 9 pairs of straight, deep-set side veins that run to the edge, so the blade looks pleated. Firm, dark to yellowish green and shining above, paler and shining below, sticky when young, on stalks of 1 to 2 cm."
+flowers_fruit = "May to June, as the leaves open: hanging male catkins, 3 to 8 cm, purple-brown scales with yellow anthers, two to four at the end of a twig. Female catkins small and upright below them. The fruits are small egg-shaped green cones of 1 to 1.5 cm on long thin stalks, 3 to 10 in a loose bunch; they turn dark brown in autumn and stay on the bare twigs through the winter."
+seasons = "Leaves out in May with the catkins; green cones from July; leaves fall green to brown in October without much colour; bare in winter with bunches of dark brown cones and stubby next year's catkins."
+recognise = ["low broad thicket of many slanting stems", "round-oval, sharply fine-toothed leaves with straight sunken veins", "bunches of small woody cones on long thin stalks", "smooth grey bark"]
+confused_with = "Grey alder and black alder are trees with stalked buds; black alder's leaves are notched at the tip. Common hazel has softly hairy, coarsely double-toothed leaves and no cones."
+
+[build]
+closest = "common_hazel"
+parts = ["stem", "leaf", "cone", "flower"]
+hard = "Stems that lie on the ground before they rise; small woody cones with open scales on long stalks (only smooth berries or catkins on shrubs)."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/128488034"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/218252583/large.jpg"
+license = "CC BY 4.0"
+author = "sblumen (sblumen)"
+sha256 = "a9ecf3cb473bf4dc1d4d709c09b517a07f4312e731cbe08dbd7489341ff4c97a"
+width = 768
+height = 1024
+note = "Upper side of a thicket on a mountain top: many upright leafy shoot ends, dark brown twigs, bunches of green cones near the shoot tips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/131015486"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/222893141/large.jpeg"
+license = "CC BY 4.0"
+author = "Валерия Ковалева (valerkov)"
+sha256 = "e7bf129541d58eabeb5d302c7fe6efdcd08fa14564f30f2c498e6a801eac5519"
+width = 1024
+height = 768
+note = "A loose shrub from the side: thin upright grey-brown stems, side twigs at 40 to 50 degrees, roundish leaves set apart along them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/176528558"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/306914336/large.jpeg"
+license = "CC BY 4.0"
+author = "Michelle Norcéide (wyrd-eule)"
+sha256 = "c36eec8f748e007dae86b302550aa6d0e54782327725d49aec5c88a4da93eba4"
+width = 1024
+height = 1024
+note = "Round-oval leaves with fine double teeth and about seven pairs of sunken straight veins; five green cones hang on long thin stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/7692506"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/10080522/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "psweet (psweet)"
+sha256 = "d97726929d22a1a1072bba4afac4c6d41fc6431a6d8b32847417ad6167dcda64"
+width = 1000
+height = 691
+note = "A single leaf seen from below: egg-shaped, short pointed tip, sharp small teeth, straight ribs; red-brown pointed buds."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/165146575"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/285836294/large.jpg"
+license = "CC0 1.0"
+author = "Ingolf Askevold (ingolfaskevold)"
+sha256 = "065a16d47b6892ed3774b225730011729783136d360286a2ed6dbb1560f4d839"
+width = 768
+height = 1024
+note = "Two male catkins in flower: purple-brown scales with bunches of yellow anthers, stalks and young leaves behind."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/216673600"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/383217435/large.jpeg"
+license = "CC0 1.0"
+author = "Pierre Cartier (pcartier)"
+sha256 = "426db795b20daaf9a19091ffce8b8d03787574f7bd61be54bdf1102c99f45294"
+width = 1024
+height = 565
+note = "Spring before the leaves: seven dark brown open cones of last year on forked thin stalks, beside opening buds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 4.0
+source = "https://landscapeplants.oregonstate.edu/plants/alnus-alnobetula-subsp-crispa"
+quote = "Broadleaf, deciduous, large spreading shrub, 3-13 ft (1-4 m) tall. Twigs smooth, dark brownish red, with many light lenticels"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "https://landscapeplants.oregonstate.edu/plants/alnus-alnobetula-subsp-crispa"
+quote = "Leaves alternate, simple, ovate or broadly elliptic, about 4-9 cm long and 2.5-5 cm wide, thick, apex short-pointed"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.06
+source = "https://landscapeplants.oregonstate.edu/plants/alnus-alnobetula-subsp-crispa"
+quote = "about 4-9 cm long and 2.5-5 cm wide [Note: max 6 cm from https://nzflora.info/factsheet/Taxon/Alnus-viridis.html: \"Lamina to c. 7 × 6 cm\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://nzflora.info/factsheet/Taxon/Alnus-viridis.html"
+quote = "Petiole 1–2 cm long. Lamina to c. 7 × 6 cm, broadly ovate, broadly elliptic, or suborbicular"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://landscapeplants.oregonstate.edu/plants/alnus-alnobetula-subsp-crispa"
+quote = "Fruit, cone-like, 10-15 mm long , yellow then brown, with a slender stalk."
+
+[[trait]]
+name = "catkin_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Alnus_alnobetula"
+quote = "the male catkins are pendulous, 4–8 cm long"
+
+[[trait]]
+name = "cones_per_cluster"
+unit = "count"
+min = 3
+max = 10
+source = "https://en.wikipedia.org/wiki/Alnus_alnobetula"
+quote = "the female catkins 1 cm long and 0.7 cm broad when mature in late autumn, in clusters of 3–10 on a branched stem"

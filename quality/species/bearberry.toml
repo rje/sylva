@@ -1,0 +1,137 @@
+species = "Arctostaphylos uva-ursi"
+genus = "Arctostaphylos"
+name = "Bearberry"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Dry, sandy or rocky open ground: pine heath, dunes, mountain slopes and tundra round the whole north."
+spacing_m = [0.6, 1.5]
+
+[look]
+habit = "An evergreen mat pressed to the ground, seldom more than 15 cm high but often a metre or more wide. Long thin woody runners lie on sand and rock, root as they go and send up short leafy ends, so the edge of the mat is ragged with single trailing shoots."
+branching = "Runners up to 60 cm and more, with many short upright side shoots, each closely leafy at its end."
+bark = "Young shoots finely downy, reddish; old stems red-brown to grey-brown with thin peeling bark."
+leaves = "Small, thick and leathery, spoon-shaped: rounded at the tip and tapering into a short stalk, 1 to 3 cm long and 0.5 to 1.3 cm wide, smooth edge, glossy dark green above, paler with a fine net of veins below. Alternate, crowded at the shoot ends."
+flowers_fruit = "April to June: hanging bunches of a few small urn-shaped flowers at the shoot ends, 4 to 6 mm, white with a pink mouth. August: round, dull-shining bright red berries of 6 to 13 mm, dry and mealy inside; they last into the winter."
+seasons = "Evergreen: dark green in summer, bronze to reddish-purple in autumn and winter. Flowers in spring, berries from August."
+recognise = ["flat evergreen mat of trailing red-brown stems", "small thick spoon-shaped leaves, rounded at the tip", "round scarlet berries in twos and threes at the shoot ends", "small pink-and-white urn flowers in spring"]
+confused_with = "Lingonberry has upright shoots, notched leaves with the edge rolled down and dark dots below, and open bell flowers. Alpine bearberry has wrinkled toothed leaves that turn scarlet."
+
+[build]
+closest = "lingonberry"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Runners that lie on the ground and turn up only at their ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/411245849"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/756527074/large.jpg"
+license = "CC BY 4.0"
+author = "Sean Rigney (seanrigney)"
+sha256 = "83d9de3460555ab24b437267b9270c6e847fb4ec7b2924c3e536eb2bd87a57cc"
+width = 1024
+height = 768
+note = "A wide flat mat of shining dark green leaves that hugs the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/94821020"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/157329691/large.jpeg"
+license = "CC BY 4.0"
+author = "Brandon Corder (brandoncorder)"
+sha256 = "f2804451e52e9d4ff4d34fbf67d9a8c042b42b68af61e93ae5367666404a333e"
+width = 768
+height = 1024
+note = "Edge of a mat on bare sand: long runners lie on the ground with short leafy side shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/45423772"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/72026030/large.jpg"
+license = "CC BY 4.0"
+author = "anguspritchard (anguspritchard)"
+sha256 = "f07fd0f25a8ee0322ccf5c61dde27ebd7829c33a3664ad6e4a41f887d07ef73d"
+width = 1024
+height = 768
+note = "Close view of a shoot end: thick spoon-shaped leaves, rounded at the tip, with pink-tinged urn flowers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/6076828"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/7603381/large.jpg"
+license = "CC BY 4.0"
+author = "christine123 (christine123)"
+sha256 = "9fe7f5c19ae68793349b5200cc75d2466d95cfee112f5baa34bee14e4d04bda7"
+width = 783
+height = 832
+note = "A hanging bunch of urn-shaped flowers, white with a pink narrow mouth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/145353395"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/249649528/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "d8c7757900c8526e1b52572b3d7064e1cacb7d54766d41afcfcffa40197d45b4"
+width = 1024
+height = 686
+note = "Round red berries among glossy leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/380501959"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/696128832/large.jpg"
+license = "CC BY 4.0"
+author = "John Brew (brewbooks)"
+sha256 = "385da7ac07f418ba93591575b4587f3034fa96347e802d70a68d380ce20cd8ab"
+width = 1024
+height = 819
+note = "Autumn: part of the leaves turned red to bronze."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Arctostaphylos_uva-ursi"
+quote = "Arctostaphylos uva-ursi is a small procumbent woody groundcover shrub growing to 5–30 centimetres (2–12 inches) high."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.91
+max = 1.83
+source = "https://plants.ces.ncsu.edu/plants/arctostaphylos-uva-ursi/"
+quote = "Width: 3 ft. 0 in. - 6 ft. 0 in."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.0127
+max = 0.032
+source = "https://www.treesandshrubsonline.org/articles/arctostaphylos/arctostaphylos-uva-ursi/"
+quote = "Leaves leathery, obovate, rounded or retuse at the apex, with a long, tapering base, 1 ⁄ 2 to 1 1 ⁄ 4 in. long, 1 ⁄ 4 to 1 ⁄ 2 in. wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0063
+max = 0.0127
+source = "https://www.treesandshrubsonline.org/articles/arctostaphylos/arctostaphylos-uva-ursi/"
+quote = "1 ⁄ 2 to 1 1 ⁄ 4 in. long, 1 ⁄ 4 to 1 ⁄ 2 in. wide"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.006
+max = 0.013
+source = "https://en.wikipedia.org/wiki/Arctostaphylos_uva-ursi"
+quote = "The smooth, glossy skinned fruits range from 1 ⁄ 4 to 1 ⁄ 2 inch (6 to 13 mm) in diameter."
+
+[[trait]]
+name = "runner_length"
+unit = "m"
+min = 0.2
+max = 0.61
+source = "https://www.minnesotawildflowers.info/tree-shrub/bearberry"
+quote = "Stems are to 24 inches long, woody, covered with very short hairs, and sprawling with many branches [Note: only the upper end is published; lower end is ours]"

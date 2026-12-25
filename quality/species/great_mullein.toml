@@ -1,0 +1,145 @@
+species = "Verbascum thapsus"
+genus = "Verbascum"
+name = "Great mullein"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dry stony ground, railway banks, quarries, clearings and pastures; native to Europe, Asia and North Africa and spread over the world."
+spacing_m = [0.5, 1.0]
+
+[look]
+habit = "In the first year a big pale felted rosette on the ground. In the second year one stout, dead straight stem of 1 to 2 m, leafy from the foot to the flowers, with the leaves smaller and steeper upward, so that the plant makes a tall narrow pyramid ending in one thick club."
+branching = "Unbranched; only damaged or very strong plants have a few side spikes just below the main one."
+bark = "No bark; stem round, 2 to 2.5 cm thick, winged by the running-down leaf edges and covered with dense pale wool."
+leaves = "Rosette leaves broad oval to spoon-shaped, 8 to 50 cm long and 2.5 to 14 cm wide, blunt or short pointed, tapering to a short broad stalk; thick, soft as flannel, grey-green to yellowish-green from branched hairs, with a strong pale midrib. Stem leaves pointed, without a stalk, running down the stem as wings."
+flowers_fruit = "June to September: a dense, stout, woolly spike of up to 80 cm, packed with felted buds; only a few flowers are open at a time, scattered over it. Flower pale to bright yellow, 1.5 to 3 cm wide, five rounded lobes, the lower two larger, five orange-tipped stamens. Fruit a woolly egg-shaped capsule of 6 to 10 mm."
+seasons = "Rosette green through the first winter; flowers in the second summer; then the plant dies and its dark brown stalk with packed capsules stands through the winter."
+recognise = ["one tall stout unbranched stem with a dense club-like spike", "large pale leaves, thick and soft like flannel", "only a few yellow flowers open at a time, scattered on the spike", "dead brown stalk that stands all winter"]
+confused_with = "Dense-flowered mullein has larger flat flowers. Dark mullein has purple-wooled stamens and green leaves. Foxglove leaves are thin, toothed and only downy; its rosette can look similar in winter."
+
+[build]
+closest = "foxglove"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Leaf edges that run down the stem as wings; dense wool."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/74705323"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/122129657/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "ae0d2be1730b41c1c6e063764cd19afe6660f92c887926ba66cd5a3a2cd5ee5b"
+width = 768
+height = 1024
+note = "A plant in flower: straight stout stem, leaves smaller upward, one long dense spike with scattered yellow flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/28447309"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/44345476/large.jpeg"
+license = "CC0 1.0"
+author = "Christoph M. (christophm)"
+sha256 = "c2f0e9871575fefe84333afa0f823fe8946054dcc6e7538c07606cf451956265"
+width = 463
+height = 1024
+note = "A tall single plant on open ground with its big pale leaves at the foot and an unbranched spike."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/54200268"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/86230729/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "e4f6be26f8b1d30c604cc81c1bd3e1dd5ef6ec471a2195845734c45f1d89adca"
+width = 768
+height = 1024
+note = "Side view of a flowering plant: narrow pyramid of pale leaves under the club."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/35519336"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/56015889/large.jpeg"
+license = "CC BY 4.0"
+author = "Jenny Saito (jennysaito)"
+sha256 = "b2c4c5a890715b9cb888909372d9484f9284661ab848a36e555dccb3f4619bd7"
+width = 768
+height = 1024
+note = "First-year rosette from above: broad, pale, felted leaves with strong midribs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/28447309"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/44345492/large.jpeg"
+license = "CC0 1.0"
+author = "Christoph M. (christophm)"
+sha256 = "4400d0791f7e8e6b2e091796250686521003506eb1d55f18367d70ca816f43aa"
+width = 662
+height = 1024
+note = "Part of the spike: packed woolly buds with a few open five-lobed yellow flowers."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/204082800"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/360674704/large.jpg"
+license = "CC BY 4.0"
+author = "Ryan Schmidt (ryanschmidt1399)"
+sha256 = "e81aceee08991ceae624348908c6de3e4e7703a98615297cd4fde2a98aa5f2e3"
+width = 768
+height = 1024
+note = "Winter: the dead brown stalk with packed capsules still stands."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Verbascum_thapsus"
+quote = "The second-year plants normally produce a single unbranched stem, usually 1–2 m tall."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.5
+source = "https://gobotany.nativeplanttrust.org/species/verbascum/thapsus/"
+quote = "Leaf blade length 80–500 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.14
+source = "https://gobotany.nativeplanttrust.org/species/verbascum/thapsus/"
+quote = "Leaf blade width 25–140 mm"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.02
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Verbascum_thapsus"
+quote = "The flowering stem is solid and 2–2.5 cm (nearly an inch) across"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Verbascum_thapsus"
+quote = "the latter bright yellow and 1.5–3 cm (0.59–1.18 in) wide"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.3
+max = 0.8
+source = "https://www.nzflora.info/factsheet/Taxon/Verbascum-thapsus.html"
+quote = "Infl. dense, woolly, to c. 80 cm high [Note: only the upper end is published; lower end is ours]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.61
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/verbascum-thapsus/"
+quote = "Width: 2 ft. 0 in. - 3 ft. 0 in."

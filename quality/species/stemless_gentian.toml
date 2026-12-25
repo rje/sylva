@@ -1,0 +1,137 @@
+species = "Gentiana acaulis"
+genus = "Gentiana"
+name = "Stemless gentian"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Short alpine grassland on poor, mostly lime-free soil, 1400 to 3000 m, in the Alps, Pyrenees and other mountains of central and southern Europe."
+spacing_m = [0.1, 0.3]
+
+[look]
+habit = "A small flat cushion of leaf rosettes, 5 to 15 cm high in flower and up to 50 cm wide when old. Out of the rosettes stand single huge blue trumpets, as long as the rest of the plant is tall and almost without a stem, so they seem to sit on the grass."
+branching = "Short runners end in new rosettes that touch each other. One flower on each stem, with one or two pairs of small leaves under it. The stem grows longer when the fruit ripens."
+bark = "No bark; stem short, four-angled, green or flushed purple."
+leaves = "In a flat rosette: broad oval to lance-shaped, widest at or above the middle, 2.5 to 8 cm long and 1.5 to 4 cm wide, smooth edge, thick, dark green and shining, with one to three main veins."
+flowers_fruit = "May to August, one to a stem, upright or leaning: a deep, intense blue trumpet about 5 cm long and 3 to 7 cm across its five short pointed lobes. In the throat five long stripes of olive-green spots. Green calyx with five teeth that are narrowed at the foot. In the middle a pale two-lipped stigma."
+seasons = "Leaves green all year. Flowers from May in the valleys to August high up; then a dry capsule on a longer stem."
+recognise = ["very large deep blue trumpet close to the ground, almost no stem", "olive-green spotted stripes in the throat", "flat rosette of broad shining leaves", "one flower to each stem"]
+confused_with = "Clusius' gentian (Gentiana clusii) grows on lime, has no green stripes in the throat and calyx teeth that taper evenly. Spring gentian has small flat stars on a thin tube."
+
+[build]
+closest = "primrose"
+parts = ["stem", "leaf", "flower"]
+hard = "Rows of olive spots in the throat; short plaits between the lobes of the trumpet."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/333305965"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605086446/large.jpg"
+license = "CC0 1.0"
+author = "Christophe Boebion (boebion)"
+sha256 = "03fc1756018a68d110b410283e9d51d6f7f8fbc34d2394cdc98b93694c3d9660"
+width = 1024
+height = 683
+note = "A group in short grass: many deep blue trumpets close to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/70198326"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/114067425/large.jpeg"
+license = "CC BY 4.0"
+author = "Felicia Seichter (fseichter)"
+sha256 = "548d1821f0a83fd59bd7eb5968212900d00a8fcf32ff34696b2a1e849f9fb9bf"
+width = 768
+height = 1024
+note = "One upright flower on a very short stem above its rosette."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/46753635"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74148202/large.jpeg"
+license = "CC BY 4.0"
+author = "Wolfgang Jauch (epsilon)"
+sha256 = "8f7c2e9a4a988f45232326540c44b24154f4bd91d8a72e6d1c9b00d16d5aafdb"
+width = 1024
+height = 768
+note = "Side view: rosette of broad shining leaves with one long trumpet almost sitting on it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/81452662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/133603060/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "9e153e299704976c5d080813a015cd11e7abefd448293061e0acdcc07e853a6c"
+width = 768
+height = 1024
+note = "View into the throat: five stripes of olive-green spots on blue, pale stigma in the middle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/161938650"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/279959103/large.jpeg"
+license = "CC BY 4.0"
+author = "Evgeniy Meyke (emeyke)"
+sha256 = "9dd862e447188e356daec41609f99e2f1db243c6c2dc25546970cc4b32aa0768"
+width = 768
+height = 1024
+note = "Three trumpets side by side, slightly plaited, with five short pointed lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/81452662"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/133603114/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "e87ca7a5e082a60c1c3ac7bb1e2fceb0573e58640125fc96db6450ea2a7c0b71"
+width = 768
+height = 1024
+note = "A flower from above: five pointed lobes spread wide, deep blue."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://www.monaconatureencyclopedia.com/gentiana-acaulis/?lang=en"
+quote = "is a perennial, stoloniferous, 5 to 15 cm tall plant"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.08
+source = "https://www.monaconatureencyclopedia.com/gentiana-acaulis/?lang=en"
+quote = "They are 2,5 to 8 cm long and 1,5 to 4 cm broad, elliptic to obovate, with apex usually obtuse"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://www.monaconatureencyclopedia.com/gentiana-acaulis/?lang=en"
+quote = "They are 2,5 to 8 cm long and 1,5 to 4 cm broad, elliptic to obovate"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://www.monaconatureencyclopedia.com/gentiana-acaulis/?lang=en"
+quote = "with campanulate corolla, divided in 5 lobes, 3-7 cm broad, of intense blue colour"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.045
+max = 0.055
+source = "https://de.wikipedia.org/wiki/Kochscher_Enzian"
+quote = "etwa 5 Zentimeter hohe Blüte [Note: about 5 cm; range of 10 per cent is ours]"
+
+[[trait]]
+name = "mat_width"
+unit = "m"
+min = 0.08
+max = 0.5
+source = "https://en.wikipedia.org/wiki/Gentiana_acaulis"
+quote = "growing up to a height of 10 centimetres (3.9 in) tall and forming a mat up to 50 centimetres (20 in) wide [Note: lower end from https://plants.ces.ncsu.edu/plants/gentiana-acaulis/: \"3 to 9 inches wide\"]"
