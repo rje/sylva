@@ -1,0 +1,86 @@
+# Eastern Hemlock (Tsuga canadensis). Soft broad cone of lacy drooping sprays: tiny flat needles in two rows and small hanging cones at the twig ends.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eastern_hemlock.toml.
+
+id = "eastern_hemlock"
+display_name = "Eastern Hemlock (Tsuga canadensis)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 41057
+age = 1.0
+season = "summer"
+accent_color = [0.23, 0.135, 0.075]
+
+[growth]
+height = 20.0                     # full height (m)
+crown_radius = 4.4                # horizontal crown radius (m)
+crown_base = 0.04                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.32                # base trunk radius (m)
+root_flare = 0.35                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.88
+gnarl = 0.2                      # crookedness [0..1]
+branch_angle_deg = 70.0
+max_branches = 520                # detail of the crown: about three points of light each
+max_order = 3
+trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
+exposed_roots = 4                 # buttress roots at the foot
+
+[conifer]
+whorl_tiers = 38                  # rings of boughs
+branches_per_whorl = 5            # boughs per ring
+crown_shape = 0.68                # bluntness of the top: low = flat, 1 = pointed
+droop_deg = 24.0                   # how far old boughs sag (deg)
+tip_upturn = 0.05                 # how far their ends turn up
+bare_lower_fraction = 0.04        # bare share of the trunk
+dead_stub_count = 6
+
+[crown]
+needles = { flat = 1.0, under = [0.24, 0.31, 0.25], cones_from = 0.3 } # how needles are set, and the cones # how needles are set, and the cones
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"            # drawn bark
+base_color = [0.225, 0.15, 0.105]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.08, 0.045, 0.03] # cracks, linear RGB [0..1]
+upper_color = [0.24, 0.17, 0.125]   # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.9
+displacement_amp = 0.012          # relief of the mesh (m)
+displacement_freq = 9.0
+base_moss = 0.15                   # moss at the foot [0..1]
+
+[collar]
+flare_decay = 30.8                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "spruce_needle_spray" # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 460        # needles per metre of shoot
+leaf_length = 0.0125               # leaf or needle length (m)
+leaf_width = 0.0019               # leaf or needle width (m)
+twig_length = 0.75                # length of a twig (m)
+canopy_density = 1.1             # twigs per fork of the outer branches
+twig_color = [0.24, 0.17, 0.1]
+summer_color = [0.04, 0.1, 0.032] # linear RGB [0..1]
+spring_color = [0.12, 0.25, 0.05]
+autumn_color = [0.04, 0.1, 0.032]
+sss_color = [0.16, 0.32, 0.09]    # light through the leaf, linear RGB [0..1]
+roughness = 0.36
+cone_chance = 0.75
+
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [14.5, 28.0]
+crown_radius = [3.4, 5.1]
+trunk_radius = [0.22, 0.5]
+leaf_length = [0.0098, 0.0145]
+leaf_width = [0.0017, 0.0021]
+cone_length = [0.0165, 0.024]
+cone_width = [0.0105, 0.014]

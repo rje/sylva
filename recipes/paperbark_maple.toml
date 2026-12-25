@@ -1,0 +1,141 @@
+# Paperbark Maple (Acer griseum). Copper-red bark that peels in papery curls, leaves of three blunt-toothed leaflets, scarlet autumn.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/paperbark_maple.toml.
+
+id = "paperbark_maple"
+display_name = "Paperbark Maple (Acer griseum)"
+family = "broadleaf"              # botanical family taxonomy id
+solver = "decurrent"              # limbs that fork toward the light
+default_seed = 41113               # deterministic default RNG seed
+age = 1.0                         # maturity multiplier [0.25..1.50]
+season = "autumn"                 # default preview season
+
+[growth]
+height = 7.6                      # target height (m)
+crown_radius = 2.9                # target horizontal crown/footprint radius (m)
+crown_base = 0.24                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.15               # base trunk/stem radius (m)
+pipe_exponent = 2.18              # Pipe Model taper exponent [2.0..2.6]
+root_flare = 0.45                 # basal buttress flare strength [0..1.2]
+flare_lobes = 5                   # buttress flute lobe count [3..12]
+apical_dominance = 0.36           # leader bias [0.1..0.98]
+phototropism = 0.25               # upward light-seeking bias [0..1]
+gravitropism = -0.08              # horizontal tiered cloud pads [-0.5..0.8]
+gnarl = 0.34                      # axial curvature noise [0..1]
+branch_angle_deg = 58.0           # lateral fork angle (deg)
+branch_angle_var_deg = 16.0       # fork angle jitter (deg)
+epochs = 8                        # growth solver iterations
+max_branches = 900                # detail of the crown: about three points of light each
+max_order = 4                     # max branching order [1..5]
+self_prune_light = 0.40           # open layered horizontal cloud pads [0..1]
+trunk_lean = [0.08, 0.0, 0.04]    # normalized trunk lean offset
+exposed_roots = 4                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
+
+[bark]
+style = "smooth_grey"             # procedural bark micro-texture style
+base_color = [0.36, 0.14, 0.065]   # lower albedo linear RGB [0..1]
+crevice_color = [0.2, 0.07, 0.035] # fissure/crevice linear RGB [0..1]
+upper_color = [0.33, 0.14, 0.07]  # upper albedo linear RGB [0..1]
+upper_transition_t = 0.45         # normalized height of base->upper blend [0..1]
+roughness = 0.55                  # PBR roughness [0.2..1.0]
+displacement_amp = 0.002          # macro vertex displacement depth (m)
+displacement_freq = 6.0           # circumferential furrow frequency
+base_moss = 0.04                  # basal moss blend [0..1]
+
+[[bark.peel]]                       # thin papery curls on trunk and limbs
+per_m2 = 70.0
+length = [0.015, 0.075]
+width = [0.02, 0.09]
+curl = [0.3, 1.2]
+wood = [0.018, 9.0]
+above = 0.1
+inner_color = [0.55, 0.24, 0.1]
+
+[collar]
+top = { above_bough = 2.0, min = 2.6, max_share = 0.96, without_bough = 3.0 } # one sculpted piece over the whole fork (m)
+blend = [1.18, 0.11, 0.085, 0.165] # narrow crotch: share of bough and trunk radius, least and most (m)
+second_order = true               # branches near the trunk are sculpted into their boughs
+
+[foliage]
+leaf_shape = "maple_palmate"      # 3D opaque leaf/needle geometry shape
+deciduous = true                  # true drops foliage in winter variant
+prototype_count = 16              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 36         # leaves per metre of shoot
+leaf_length = 0.09               # individual leaf/blade length (m)
+leaf_width = 0.1                # individual leaf/blade width (m)
+twig_length = 0.42                # prototype twig length (m)
+canopy_density = 0.8              # twigs per fork of the outer branches
+summer_color = [0.062, 0.13, 0.05] # fresh green of the wild form, linear RGB [0..1]
+spring_color = [0.17, 0.23, 0.07] # young leaves flushed with red, linear RGB [0..1]
+autumn_color = [0.6, 0.075, 0.02] # crimson, linear RGB [0..1]
+sss_color = [0.68, 0.14, 0.05]    # backlit translucency linear RGB [0..1]
+roughness = 0.38                  # PBR roughness [0.2..1.0]
+twig_color = [0.170, 0.075, 0.045]
+
+[broadleaf.crown]
+fork = 0.75                        # splits at knee height
+limbs = [7, 9]                   # many slim stems in a vase
+limb_gap = [0, 1]
+limb_rise = [1.0, 1.0]
+limb_reach = [0.75, 1.0]
+limb_lift = 0.10
+limb_hold = 0.25
+level = 0.2                      # foliage spread in level tiers
+belt = 0.48
+dome = 0.42
+billows = 24
+billow_size = [0.24, 0.40]
+billow_flat = 0.75
+gaps = 0.14
+inner = 0.06
+skirt = [1.4, 0.8]
+tip_radius = 0.004
+trunks = [1, 2]
+part = 0.05
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.6]
+radius = [0.0028, 0.0011]
+wander = 0.09
+opposite = true
+leaf_angle = 58.0
+leaf_hang = 0.25
+flat = 0.4
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.12, 0.11, 0.34], [0.3, 0.29, 0.72], [0.48, 0.5, 1.0], [0.62, 0.66, 0.82], [0.76, 0.79, 0.6], [0.9, 0.91, 0.27], [1.0, 1.0, 0]] }
+teeth = { count = 3, depth = 0.24, lean = 0.6 }
+petiole = 0.034
+petiole_color = [0.36, 0.1, 0.06]
+fold = [0.02, 0.16]
+sag = [0.03, 0.20]
+divided = { pairs = [1, 1], end = true, leaflet = [0.058, 0.031], angle = 58.0, droop = 0.18, taper = 0.12 }
+under = [0.2, 0.27, 0.2]
+veins = [7.0, 1.0, 0.9]
+
+[[broadleaf.fruit]]                 # thick winged seeds
+kind = "key"
+length = 0.034
+width = 0.011
+count = [2, 4]
+stalk = 0.024
+every = 1.6
+everywhere = 0.2
+summer = [0.26, 0.28, 0.1]
+autumn = [0.33, 0.21, 0.1]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [5.8, 10.0]
+crown_radius = [2.3, 3.8]
+trunk_radius = [0.1, 0.22]
+leaf_length = [0.08, 0.1]
+leaf_width = [0.09, 0.11]
+leaflet_length = [0.048, 0.07]
+leaflet_width = [0.026, 0.038]
+petiole_length = [0.024, 0.045]

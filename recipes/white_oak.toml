@@ -1,0 +1,133 @@
+# White Oak (Quercus alba). Broad crown on massive limbs that run out almost level, pale loose bark plates, leaves with even rounded lobes.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/white_oak.toml.
+
+id = "white_oak"
+display_name = "White Oak (Quercus alba)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 41011
+age = 1.0
+season = "summer"
+
+[growth]
+height = 20.0                     # full height (m)
+crown_radius = 9.6                # horizontal crown radius (m)
+crown_base = 0.15                 # height share where limbs begin
+trunk_radius = 0.52               # base trunk radius (m)
+max_branches = 1900               # detail of the crown: about three points of light each
+gnarl = 0.62                      # crookedness [0..1]
+root_flare = 0.66                 # basal flare strength [0..1.2]
+flare_lobes = 6
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"           # drawn bark
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.87
+displacement_amp = 0.012          # relief of the mesh (m)
+displacement_freq = 9.0
+base_moss = 0.12                   # moss at the foot [0..1]
+base_color = [0.27, 0.255, 0.23]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.1, 0.09, 0.078]
+upper_color = [0.36, 0.345, 0.315] # upper trunk and limbs
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 29.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "oak_lobed"          # which vein map and twig builder
+deciduous = true
+prototype_count = 14
+leaves_per_prototype = 32         # leaves per metre of shoot
+leaf_length = 0.158               # leaf length without its stalk (m)
+leaf_width = 0.088                  # leaf width (m)
+twig_length = 0.7                 # length of a twig (m)
+canopy_density = 1.05             # twigs per fork of the outer branches
+summer_color = [0.058, 0.118, 0.036]
+spring_color = [0.27, 0.25, 0.14]
+autumn_color = [0.33, 0.062, 0.028]
+sss_color = [0.3, 0.45, 0.09]     # light through the leaf
+roughness = 0.46
+twig_color = [0.2, 0.15, 0.12]
+
+[broadleaf.crown]
+fork = 0.95                        # lowest limb at this share of crown_base
+leader = 0.0                     # height share up to which one stem runs
+limbs = [6, 8]                    # main limbs
+limb_rise = [0.14, 1.0]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.78, 1.05]
+limb_taper = 0.4
+arch = 0.06
+belt = 0.4                       # height of the widest part of the crown
+dome = 0.36                       # below 0.5 a full dome, above it a cone
+billows = 30
+billow_size = [0.17, 0.3]
+gaps = 0.16                       # share of missing billows
+inner = 0.1
+skirt = [1.5, 0.8]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+limb_lift = 0.03
+limb_hold = 0.04
+billow_flat = 0.75
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.0045, 0.0026]
+wander = 0.09
+leaf_angle = 54.0
+leaf_hang = 0.18
+flat = 0.3                        # 1 = leaves and shoots in one plane
+bunched = 0.45                    # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.08, 0.05, 0.1], [0.16, 0.15, 0.27], [0.21, 0.25, 0.5], [0.25, 0.31, 0.5], [0.29, 0.335, 0.34], [0.33, 0.35, 0.2], [0.38, 0.42, 0.42], [0.44, 0.52, 0.8], [0.49, 0.595, 0.83], [0.53, 0.605, 0.55], [0.57, 0.61, 0.27], [0.62, 0.67, 0.52], [0.68, 0.76, 0.95], [0.73, 0.825, 0.92], [0.77, 0.825, 0.6], [0.8, 0.82, 0.36], [0.86, 0.885, 0.46], [0.93, 0.96, 0.36], [0.98, 0.995, 0.16], [1.0, 1.0, 0]] } # rounded lobes
+petiole = 0.016                   # leaf stalk (m)
+fold = [0.02, 0.14]
+sag = [0.02, 0.18]
+teeth = { count = 14, depth = 0.0, lean = 0.0 } # no teeth: more stations for the outline
+petiole_color = [0.26, 0.24, 0.09]
+under = [0.17, 0.235, 0.15]        # paler lower side
+veins = [5.0, 1.1, 0.9]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.021
+width = 0.0145
+tip = 0.05
+cap = [0.28, [0.25, 0.22, 0.16]]  # the cup: its share of the length, and its colour
+count = [1, 2]
+stalk = 0.004
+every = 1.4
+chance = 0.5
+everywhere = 0.25
+summer = [0.24, 0.32, 0.08]
+autumn = [0.22, 0.13, 0.05]
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.07
+width = 0.005
+count = [3, 5]
+stalk = 0.004
+every = 4.0
+everywhere = 0.5
+spring = [0.42, 0.42, 0.1]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [16.5, 25.0]
+crown_radius = [8.6, 12.0]
+trunk_radius = [0.42, 0.68]
+leaf_length = [0.13, 0.185]
+leaf_width = [0.078, 0.104]
+petiole_length = [0.013, 0.022]

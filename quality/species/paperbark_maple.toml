@@ -1,0 +1,138 @@
+species = "Acer griseum"
+genus = "Acer"
+name = "Paperbark maple"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Mixed woods on steep rocky slopes of central China; gardens and parks elsewhere."
+spacing_m = [4.0, 7.0]
+
+[look]
+habit = "A small slow tree with an upright oval to rounded crown, on one trunk or a few that divide low."
+branching = "Slim limbs rise at a slant; the peeling bark goes far out into them."
+bark = "Copper-orange to cinnamon-brown and glossy, peeling in thin papery curls and sheets that stay on the trunk."
+leaves = "In opposite pairs, each of three leaflets 3 to 8 cm long with a few big blunt teeth, dull blue-green above, silvery and hairy below, on a hairy red stalk."
+flowers_fruit = "Small yellow-green flowers in threes that hang with the young leaves; thick winged fruit with wings 3 to 4 cm long."
+seasons = "Blue-green in summer, orange to scarlet late in autumn; the bark is the show in winter."
+recognise = ["copper-red bark in papery curls", "leaves of three coarsely toothed leaflets", "scarlet late autumn colour"]
+confused_with = "Birches with peeling bark have simple leaves; three-flowered maple has rougher, less papery bark."
+
+[build]
+closest = "japanese_maple"
+parts = ["trunk", "leaf", "leaflet", "fruit"]
+hard = "Thin curls of bark on trunk and limbs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/142868769"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/245007489/large.jpg"
+license = "CC0 1.0"
+author = "Katrina Muir (katrina_muir)"
+sha256 = "cfd68615355c379ff58e02252904e3bc88d7d104b1e050c484853f9a7649de86"
+width = 768
+height = 1024
+note = "Old tree with a rounded crown on a short trunk with rising limbs."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/37233083"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/58992787/large.jpeg"
+license = "CC0 1.0"
+author = "peakaytea (peakaytea)"
+sha256 = "d0df75d34aef186b08ae606ab95c6e0fc5a9af22f5505b0d974a99c34b29152d"
+width = 768
+height = 1024
+note = "Copper-coloured trunks that part low."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/204950629"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/362321173/large.jpeg"
+license = "CC0 1.0"
+author = "Sim Elliott (sim_elliott)"
+sha256 = "131c0ffb6b685f8e76552c5db248ea0aaea7b26b9eb9b1795b688a75720b5f9c"
+width = 768
+height = 1024
+note = "Red-brown bark with thin loose curls and sheets."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/140322417"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/240185534/large.jpeg"
+license = "CC BY 4.0"
+author = "Luke Wildfire (wildluker)"
+sha256 = "d2663e90e85c826f2b44018861977c4a2303809a254478593e3a53b5abda4fcc"
+width = 1024
+height = 768
+note = "Leaves of three leaflets with a few big blunt teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/215088164"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/380236789/large.jpg"
+license = "CC0 1.0"
+author = "Eric Bolden (eric112)"
+sha256 = "4436d99aba8c556886b5b513cc1be040254e5fe31fdf26f2986e016c49489fb4"
+width = 1024
+height = 683
+note = "Small yellow-green flowers that hang in threes."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/415547461"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/765196825/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "2642429b81b683ff831e2b729b5cbda0e987f96899ffc0464c2378bebb692910"
+width = 768
+height = 1024
+note = "Scarlet leaves beside peeling limbs."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5
+max = 12
+source = "https://en.wikipedia.org/wiki/Acer_griseum"
+quote = "reaching 6–9 m (20–30 ft) tall and 5–6 m (16–20 ft) wide [range widened: a tree of 12 m at Dyffryn in treesandshrubsonline.org, young garden trees in the photos]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.12
+max = 0.85
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-griseum/"
+quote = "measuring 12 m tall and 85 cm dbh [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.03
+max = 0.08
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-griseum/"
+quote = "leaflets 3–8 × 2–5 cm, elliptic to elliptic oblong"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-griseum/"
+quote = "leaflets 3–8 × 2–5 cm, elliptic to elliptic oblong"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-griseum/"
+quote = "petiole to 5 cm long [lower end from the 2 cm of Wikipedia]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.032
+max = 0.038
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-griseum/"
+quote = "Samaras usually to 3.2–3.8 cm long"

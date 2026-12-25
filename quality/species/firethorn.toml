@@ -1,0 +1,138 @@
+species = "Pyracantha coccinea"
+genus = "Pyracantha"
+name = "Scarlet firethorn"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Dry scrub and wood edges from Spain to Iran; hedges and walls in gardens."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A stiff, dense, irregular shrub, about as wide as tall, with long shoots that stick out at every angle."
+branching = "Rigid stems branch at wide angles; short side twigs end in sharp dark thorns 1 to 2 cm long."
+bark = "Dark brown to grey-brown, smooth, downy on young shoots."
+leaves = "Evergreen or nearly so, singly or in tufts, narrow oval, 2.5 to 6.5 cm long, tiny blunt teeth, glossy dark green above and paler below."
+flowers_fruit = "Flat bunches 5 to 7.5 cm across of white five-petalled flowers 8 mm wide; then thick bunches of round scarlet to orange berries 5 to 8 mm across with a dark star at the end."
+seasons = "White flowers in May and June, berries from September until well into winter."
+recognise = ["masses of scarlet to orange berries in thick bunches", "sharp thorns on short twigs", "small glossy narrow evergreen leaves"]
+confused_with = "Cotoneaster has no thorns and plain-edged leaves; hawthorn has lobed leaves that fall in autumn."
+
+[build]
+closest = "common_hawthorn"
+parts = ["stem", "spine", "leaf", "fruit"]
+hard = "Thick flat bunches of berries that cover the shoots."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/406477224"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/746811128/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "dcbd9c7e78df4cfa50b9a66c484f304ce172de92bbd273c9ae855f598712ac98"
+width = 1024
+height = 768
+note = "Stiff spreading shrub with orange berries against water."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/203911216"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/360343239/large.jpg"
+license = "CC BY 4.0"
+author = "diana schwartz (diana1947)"
+sha256 = "a047d8c9b61874ad92cef28b052cd6638cf5b1b35a4eafcb0da73c530305eacb"
+width = 576
+height = 1024
+note = "Wall of dark leaves and thick orange berry bunches."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/64787594"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/104218242/large.jpeg"
+license = "CC BY 4.0"
+author = "cgriggles (cgriggles)"
+sha256 = "e5f543a7c44c57fd8f0f319da5da5dfbc6453b515de8474ba5ddd3e3d44f5aeb"
+width = 576
+height = 1024
+note = "Long shoots with red berries and short side twigs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/196455146"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/345877755/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "26a86a4045382027090f88ad8168226d54026745c65b66ee8bef46cfc8077063"
+width = 1024
+height = 683
+note = "Small glossy dark oval leaves on thin twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/279406092"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/501738525/large.jpeg"
+license = "CC BY 4.0"
+author = "Sofia Palini (sofia044)"
+sha256 = "99122993b246c507dbe593c05ea909d211f7f937041f3c01d73c6b1eaf5da85c"
+width = 768
+height = 1024
+note = "Flat dense bunches of small white flowers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/16074709"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/24073621/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "783be7954e75f930131e3f2d3ba7282a914e091ec1e673e9ce2069701532f0b5"
+width = 768
+height = 1024
+note = "Round orange berries with a dark five-part star at the end."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 5.5
+source = "https://landscapeplants.oregonstate.edu/plants/pyracantha-coccinea"
+quote = "shrub, 6-18 ft (1.8-5.5 m), many cultivars, variable habit"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.8
+max = 5.5
+source = "https://plants.ces.ncsu.edu/plants/pyracantha-coccinea/"
+quote = "usually grows upright and stiff to 6 to 18 feet tall and equally as wide"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.065
+source = "https://landscapeplants.oregonstate.edu/plants/pyracantha-coccinea"
+quote = "narrow-elliptic or lanceolate, 2.5-6.5 cm long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.007
+max = 0.008
+source = "https://en.wikipedia.org/wiki/Pyracantha_coccinea"
+quote = "bisexual, 7-8 mm wide flowers"
+
+[[trait]]
+name = "inflorescence_width"
+unit = "m"
+min = 0.05
+max = 0.075
+source = "https://landscapeplants.oregonstate.edu/plants/pyracantha-coccinea"
+quote = "8 mm across, in 5-7.5 cm long clusters (corymbs)"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.005
+max = 0.008
+source = "https://en.wikipedia.org/wiki/Pyracantha_coccinea"
+quote = "The fruit is red, 5 mm wide, globose to egg-shaped [upper end judged from the photos]"

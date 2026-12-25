@@ -1,0 +1,123 @@
+# Lombardy Poplar (Populus nigra 'Italica'). Tall narrow column whose many slim limbs all rise beside the trunk, leafy almost to the ground.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/lombardy_poplar.toml.
+
+id = "lombardy_poplar"
+display_name = "Lombardy Poplar (Populus nigra 'Italica')"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 41047
+age = 1.0
+season = "summer"
+
+[growth]
+height = 23.0                     # full height (m)
+crown_radius = 1.75                # horizontal crown radius (m)
+crown_base = 0.04                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.4                # base trunk radius (m)
+root_flare = 0.6                 # basal flare strength [0..1.2]
+flare_lobes = 7
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.2                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1100               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.006, 0.0, 0.004]      # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"            # drawn bark
+base_color = [0.24, 0.215, 0.185]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.05, 0.042, 0.036] # cracks, linear RGB [0..1]
+upper_color = [0.3, 0.28, 0.23] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.02          # relief of the mesh (m)
+displacement_freq = 9.0
+base_moss = 0.12                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 36         # leaves per metre of shoot
+leaf_length = 0.072               # leaf or needle length (m)
+leaf_width = 0.07                # leaf or needle width (m)
+twig_length = 0.5                # length of a twig (m)
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.062, 0.145, 0.034] # linear RGB [0..1]
+spring_color = [0.2, 0.26, 0.06]
+autumn_color = [0.66, 0.44, 0.03]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.34
+twig_color = [0.26, 0.175, 0.075]
+
+[broadleaf.crown]
+fork = 0.7                        # lowest limb at this share of crown_base
+limbs = [26, 32]                    # main limbs
+limb_rise = [3.4, 3.0]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.8, 1.0]
+limb_lift = 0.12
+limb_hold = 0.8
+arch = 0.0
+belt = 0.4                        # height of the widest part of the crown
+dome = 0.62                       # below 0.5 a full dome, above it a cone
+billows = 60
+billow_size = [0.5, 0.8]
+gaps = 0.0                       # share of missing billows
+inner = 0.25
+skirt = [1.1, 0.6]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0055
+leader = 0.94
+taper = 0.3
+limb_taper = 0.35
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.3, 0.5]
+radius = [0.0036, 0.0018]
+wander = 0.14
+leaf_angle = 60.0
+leaf_hang = 0.35
+flat = 0.1                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.04, 0.0, 0.3], [0.12, 0.07, 0.72], [0.24, 0.22, 1.0], [0.4, 0.4, 0.84], [0.6, 0.6, 0.5], [0.78, 0.78, 0.22], [0.9, 0.9, 0.08], [1.0, 1.0, 0]] }
+petiole = 0.045
+fold = [0.01, 0.12]
+sag = [0.02, 0.12]
+petiole_color = [0.22, 0.17, 0.06]
+under = [0.1, 0.175, 0.07]        # paler or coloured lower side
+veins = [5.0, 1.1, 0.8]           # pairs of side veins, lean, strength
+teeth = { count = 10, depth = 0.05, lean = 0.6 }
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.05
+width = 0.009
+count = [1, 2]
+stalk = 0.006
+every = 4.0
+everywhere = 0.6
+spring = [0.36, 0.05, 0.045]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [19.0, 28.5]
+crown_radius = [1.35, 2.2]
+trunk_radius = [0.3, 0.55]
+leaf_length = [0.064, 0.092]
+leaf_width = [0.06, 0.078]
+petiole_length = [0.03, 0.05]

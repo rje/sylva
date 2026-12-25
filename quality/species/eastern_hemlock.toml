@@ -1,0 +1,130 @@
+species = "Tsuga canadensis"
+genus = "Tsuga"
+name = "Eastern hemlock"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Cool, shady ravines, stream banks and north slopes of eastern North America."
+spacing_m = [5.0, 8.0]
+
+[look]
+habit = "A graceful, soft, broad cone with a drooping top shoot; in the open its feathery boughs sweep to the ground."
+branching = "One trunk, seldom forked; thin limbs spread level and droop at the tips in flat, lacy, layered sprays."
+bark = "Brown, scaly when young, later with deep long cracks between broad flat ridges; cinnamon-coloured inside."
+leaves = "Short flat blunt needles, 8 to 15 mm long, on tiny stalks, mostly in two flat rows with a third row of very short ones lying upside down on top of the shoot; dark green above, two white bands below."
+flowers_fruit = "Many small hanging oval cones 15 to 25 mm long at the ends of the twigs, light green, then brown."
+seasons = "Evergreen; bright green new tips in May, cones ripen in autumn and stay on in winter."
+recognise = ["short flat needles in two rows, white-striped below", "fine drooping sprays and a nodding top", "tiny hanging cones at the twig ends"]
+confused_with = "Yew has longer pointed needles and red fruit; spruces have stiff sharp needles and big cones; firs have upright cones."
+
+[build]
+closest = "norway_spruce"
+parts = ["trunk", "needle", "cone"]
+hard = "Lacy flat sprays that droop at the tip without looking thin."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/273677384"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/492176604/large.jpeg"
+license = "CC0 1.0"
+author = "redshank (redshank)"
+sha256 = "a56d730475c33a86b45e4958d9335a8e0d40f9c4f1ad8bc4a58b75ab9ff30e30"
+width = 771
+height = 1024
+note = "Broad soft cone with feathery boughs that sweep down."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/157569197"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/272422492/large.jpg"
+license = "CC BY 4.0"
+author = "Lara Gibson (laragibson)"
+sha256 = "3595573971977815037ce18c3dc9be8bf622b4a011a15a97bc2ca06f6f7754e1"
+width = 768
+height = 1024
+note = "Dense drooping sprays of a younger tree."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/152069881"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/262470866/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "c99397067d97077eafad51cb5356b7f3f1f76e3286ba8b808a064aa753f60dc5"
+width = 768
+height = 1024
+note = "Cinnamon-brown trunk with long broad ridges."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/319362503"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/577277230/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "dbb22090bb950b2ca708cc7192b31d70f8f3a1128ebc9d0cd8c6a5cc18758b19"
+width = 1024
+height = 768
+note = "Short blunt needles in two flat rows on fresh green shoots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/18843594"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28866860/large.jpeg"
+license = "CC0 1.0"
+author = "agbelliveau (agbelliveau)"
+sha256 = "3dd780a859c13577626309345a261d1d02cb4e38dd6bd937efc805c56bd7718b"
+width = 1024
+height = 768
+note = "Small open brown cones that hang from the twig ends."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/161036355"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/278323819/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "5bc1837b803eb487612e71062a8d0bc0adc9f47c2459b8df3394a9df6c5344b7"
+width = 1024
+height = 855
+note = "Fine side shoots hanging from a bough."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12
+max = 30
+source = "https://www.conifers.org/pi/Tsuga_canadensis.php"
+quote = "Trees to 30(-48) m tall and 200 cm dbh [lower end: 40 ft in plants.ces.ncsu.edu]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 2.0
+source = "https://www.conifers.org/pi/Tsuga_canadensis.php"
+quote = "Trees to 30(-48) m tall and 200 cm dbh [the lower end is judged from the photos]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.008
+max = 0.015
+source = "https://www.conifers.org/pi/Tsuga_canadensis.php"
+quote = "parted below shoot, (5-)8-15(-18) mm long, 1.5-2.2 mm wide"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://www.conifers.org/pi/Tsuga_canadensis.php"
+quote = "ovoid and obtuse when open, 15-25(-30) mm long"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 5.0
+max = 10.7
+source = "https://plants.ces.ncsu.edu/plants/tsuga-canadensis/"
+quote = "Width: 25 ft. 0 in. - 35 ft. 0 in. [lower end judged from younger trees in the photos]"

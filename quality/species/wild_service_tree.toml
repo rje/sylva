@@ -1,0 +1,138 @@
+species = "Torminalis glaberrima"
+genus = "Torminalis"
+name = "Wild service tree"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Old oak and ash woods and hedges on clay or limestone, from England to Iran; often listed as Sorbus torminalis."
+spacing_m = [7.0, 10.0]
+
+[look]
+habit = "A middle-sized tree with a domed to broadly cone-shaped crown, often a little irregular, dense at the outside."
+branching = "Limbs rise at a slant and arch out; short spurs carry the leaves and flowers."
+bark = "Grey and smooth when young, later grey-brown and broken into small squarish flakes with browner bark under them."
+leaves = "Like a maple's but singly in spirals: 6 to 14 cm long and broad, three to five pairs of pointed lobes, the lowest pair spreading, edges finely toothed; dark glossy green on both sides on a stalk of 2.5 to 5 cm."
+flowers_fruit = "Loose flat-topped bunches of white flowers 10 to 15 mm across; oval brown fruit 10 to 15 mm long with pale dots."
+seasons = "White flowers in May and June, brown fruit in September, copper-red to orange-yellow leaves in October."
+recognise = ["maple-like leaves that stand singly instead of in pairs", "flat bunches of white flowers above the leaves", "small brown fruit with pale dots", "squarish flakes of bark"]
+confused_with = "Maples have leaves in pairs and winged fruit; hawthorn has thorns and much smaller leaves."
+
+[build]
+closest = "rowan"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Maple-like leaf with fine teeth and spreading lowest lobes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/144947513"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248890376/large.jpg"
+license = "CC BY 4.0"
+author = "Nick Kleinschmidt (nick2524)"
+sha256 = "dbd9cbd0d628feb90df3124538261f8c6bd690db0c1a1cbd88c3958ae74f93d1"
+width = 768
+height = 1024
+note = "Dense dark domed crown against the sky."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/187487570"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327888495/large.jpg"
+license = "CC BY 4.0"
+author = "baccatta (baccatta)"
+sha256 = "d006ea7ce0439e21e2b8b96a55f455ce9c428adf55c081ba18dc3192669593a0"
+width = 768
+height = 1024
+note = "Low spreading limbs with a fine net of twigs, leaves mostly fallen."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/38796983"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/61715937/large.jpg"
+license = "CC BY 4.0"
+author = "Sam J. Thomas (sjthomas)"
+sha256 = "6841344acc29f1bd8c44caa0503d05f8df15c0f339d8160c0c14c3428f9c0742"
+width = 682
+height = 1024
+note = "Trunk with small squarish light flakes behind a fresh shoot."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/162752866"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/281429308/large.jpg"
+license = "CC BY 4.0"
+author = "David Sandler (davidsandler)"
+sha256 = "a8765844450ee57da84c28aac768dd1f0cacf126d6e72e90cea6962027f7f843"
+width = 1024
+height = 769
+note = "Glossy green maple-like leaves with pointed lobes and fine teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/71743535"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/116851634/large.jpeg"
+license = "CC BY 4.0"
+author = "Todd Boland (todd_boland)"
+sha256 = "ad3c167b8dee7416ba73472d104d4d8c9aa913d279a34ddefe3cd412af63c2c7"
+width = 754
+height = 1024
+note = "Domed bunches of small cream-white flowers above the leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/323205830"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/584814005/large.jpg"
+license = "CC0 1.0"
+author = "Darrel Watts (darrel_watts)"
+sha256 = "33393a529d60a09a6172d5c7f87badfb6b3c74c10c557bc1a5054a1668216fa4"
+width = 768
+height = 1024
+note = "Orange and copper leaves with bunches of brown pale-dotted fruit."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10
+max = 30
+source = "https://en.wikipedia.org/wiki/Sorbus_torminalis"
+quote = "is a medium-sized deciduous tree growing to about 30 metres (98 feet) tall [the lower end is judged from the photos]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 1.3
+source = "https://en.wikipedia.org/wiki/Sorbus_torminalis"
+quote = "with a trunk up to 1.3 m (4 ft 3 in) in diameter [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.14
+source = "https://en.wikipedia.org/wiki/Sorbus_torminalis"
+quote = "The leaves are 6–14 centimetres"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Sorbus_torminalis"
+quote = "long and broad with a 2.5–5 cm (1–2 in) petiole"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Sorbus_torminalis"
+quote = "The flowers are 10–15 millimetres"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Sorbus_torminalis"
+quote = "The fruit is a globose to ovoid pome 10–15 mm in diameter"
