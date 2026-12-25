@@ -1,0 +1,140 @@
+# Broad-leaved Paperbark (Melaleuca quinquenervia). Pale trunks in layers of torn paper, a narrow broken grey-green crown, short creamy bottlebrushes.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/paperbark_tree.toml.
+
+id = "paperbark_tree"
+display_name = "Broad-leaved Paperbark (Melaleuca quinquenervia)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 30611
+age = 1.0
+season = "autumn"
+accent_roughness = 0.6
+
+[growth]
+height = 12                     # full height (m)
+crown_radius = 3.2                # horizontal crown radius (m)
+crown_base = 0.3                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.27               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 5
+apical_dominance = 0.4
+phototropism = 0.5                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.42                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 900                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.05, 0, 0.03]    # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "ribboned"                 # drawn bark
+base_color = [0.5, 0.45, 0.375]    # lower trunk, linear RGB [0..1]
+crevice_color = [0.37, 0.295, 0.225] # cracks, linear RGB [0..1]
+upper_color = [0.6, 0.56, 0.48]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.2          # height share of the lower->upper change
+roughness = 0.9
+displacement_amp = 0.026          # relief of the mesh (m)
+displacement_freq = 17
+base_moss = 0                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 46         # leaves per metre of shoot
+leaf_length = 0.085               # leaf or needle length (m)
+leaf_width = 0.0195                # leaf or needle width (m)
+twig_length = 0.5                # length of a twig (m)
+canopy_density = 1.3             # twigs per fork of the outer branches
+summer_color = [0.066, 0.115, 0.05] # linear RGB [0..1]
+spring_color = [0.09, 0.145, 0.06]
+autumn_color = [0.066, 0.115, 0.05]
+sss_color = [0.24, 0.38, 0.12]    # light through the leaf, linear RGB [0..1]
+roughness = 0.45
+twig_color = [0.3, 0.2, 0.13]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+leader = 0.6                      # height share up to which one stem runs
+trunks = [1, 1]                   # rise from one foot
+limbs = [8, 12]                  # main limbs
+limb_rise = [1, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.65, 0.95]
+limb_taper = 0.2
+limb_lift = 0.09
+limb_hold = 0.3
+arch = 0.14
+belt = 0.42                       # height of the widest part of the crown
+dome = 0.42                       # below 0.5 a full dome, above it a cone
+billows = 28
+billow_size = [0.2, 0.34]
+gaps = 0.16                       # share of missing billows
+inner = 0
+skirt = [1.05, 0.4]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0048
+level = 0
+billow_flat = 0.85
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.65]
+radius = [0.0034, 0.0018]
+wander = 0.2
+hanging = 0                    # share of hanging whips
+leaf_angle = 46
+leaf_hang = 0.25
+flat = 0                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.05], [0.1, 0.1, 0.42], [0.3, 0.3, 0.88], [0.5, 0.5, 1.0], [0.72, 0.72, 0.78], [0.9, 0.9, 0.32], [1.0, 1.0, 0]] }
+petiole = 0.006
+fold = [-0.04, 0.12]
+sag = [-0.04, 0.12]
+petiole_color = [0.24, 0.2, 0.09]
+veins = [3, 4.5, 0.9]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]                # short creamy bottlebrushes
+kind = "drupe"
+length = 0.04
+width = 0.007
+spines = [170, 0.0135]
+count = [1, 1]
+upright = true
+stalk = 0.004
+every = 0.0
+everywhere = 0.5
+autumn = [0.76, 0.74, 0.58]
+
+[[broadleaf.fruit]]                # sleeves of small woody capsules
+kind = "drupe"
+length = 0.0036
+width = 0.0046
+count = [2, 3]
+hold = "umbel"
+stalk = 0.002
+every = 34.0
+chance = 0.4
+everywhere = 0.3
+spring = [0.23, 0.19, 0.15]
+summer = [0.23, 0.19, 0.15]
+winter = [0.23, 0.19, 0.15]
+
+[individuals]
+height = [9.4, 14.6]
+crown_radius = [2.5, 4.3]
+trunk_radius = [0.2, 0.38]
+leaf_length = [0.066, 0.105]
+leaf_width = [0.0145, 0.026]
+petiole_length = [0.0045, 0.009]
