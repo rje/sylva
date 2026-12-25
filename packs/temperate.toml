@@ -1,0 +1,104 @@
+# Temperate broadleaf wood: the species of 1.0 in this row of docs/species-plan.md. `sylva pack temperate` builds it.
+# To change it, copy this file and give its path instead. docs/guide.md, section 12, explains the fields.
+# Layer, spacing and habitat come from quality/species. What is marked as an estimate or as chosen here has no source: it is a first value to try.
+title = "Temperate broadleaf wood"
+season = "summer"
+
+[[plants]]
+species = "english_oak"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"  # chosen here
+density_per_ha = 25  # estimate
+spacing_m = [8.0, 15.0]  # estimate
+habitat = "Open woods, parkland and hedgerows on deep, heavy or loamy soil in full sun."  # chosen here
+
+[[plants]]
+species = "silver_birch"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"
+density_per_ha = 40  # estimate
+spacing_m = [3.0, 8.0]
+habitat = "Light sandy or acid soils in full sun; a pioneer of clearings, heaths and open woods, often in groups."
+
+[[plants]]
+species = "european_beech"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"
+density_per_ha = 30  # estimate
+spacing_m = [6.0, 12.0]
+habitat = "Closed forest on well-drained soil in a humid climate, often in pure stands with deep shade and a bare leaf-litter floor."
+
+[[plants]]
+species = "japanese_maple"
+variants = 2
+layer = "canopy"
+density_per_ha = 5  # estimate
+spacing_m = [3.0, 6.0]
+habitat = "Understorey of moist woodland in Japan and Korea; in gardens in sun or part shade, sheltered from wind."
+
+[[plants]]
+species = "common_hazel"
+variants = 2
+layer = "shrub"
+density_per_ha = 60  # estimate
+spacing_m = [3.0, 6.0]
+habitat = "Understorey of deciduous woods, wood edges and hedgerows; often coppiced."
+
+[[plants]]
+species = "common_hawthorn"
+variants = 2
+layer = "shrub"
+density_per_ha = 20  # estimate
+spacing_m = [3.0, 8.0]
+habitat = "Hedgerows, pasture, scrub and wood edges in full sun."
+
+[[plants]]
+species = "english_ivy"
+variants = 2
+layer = "ground"
+density_per_100m2 = 2  # estimate
+spacing_m = [0.3, 1.0]
+habitat = "Woodland floor, tree trunks, rocks and walls in Europe; shade tolerant, invasive in North America and Australia."
+
+[[plants]]
+species = "bracken_fern"
+variants = 3
+layer = "ground"
+density_per_100m2 = 20  # estimate
+spacing_m = [0.2, 0.8]
+habitat = "Open woods, heaths, moors and disturbed acid soils in sun or light shade, forming large colonies from deep rhizomes."
+
+[[plants]]
+species = "sword_fern"
+variants = 3
+layer = "ground"  # chosen here
+density_per_100m2 = 3  # estimate
+spacing_m = [0.5, 1.5]  # estimate
+habitat = "Moist, shaded conifer forest floors and ravines of western North America."  # chosen here
+
+[[plants]]
+species = "forest_moss_cushion"
+variants = 3
+layer = "ground"
+density_per_100m2 = 10  # estimate
+spacing_m = [0.1, 1.0]
+habitat = "Acid soil, rotting logs, stumps, tree bases and rock ledges in shaded woods and bogs."
+
+[[plants]]
+species = "amanita_mushroom"
+variants = 3
+layer = "ground"  # chosen here
+density_per_100m2 = 0.5  # estimate
+spacing_m = [0.3, 3.0]  # estimate
+habitat = "On acid soil under birch, pine and spruce, scattered or in loose rings; late summer and autumn."  # chosen here
+
+[[plants]]
+species = "chanterelle_cluster"
+variants = 3
+layer = "ground"
+density_per_100m2 = 0.5  # estimate
+spacing_m = [0.5, 3.0]
+habitat = "On soil among moss and leaf litter under oak, beech, birch, pine and spruce, never on wood; summer and autumn."
