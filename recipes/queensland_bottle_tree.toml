@@ -1,0 +1,200 @@
+# Queensland Bottle Tree (Brachychiton rupestris). A swollen grey trunk that narrows to a neck, and above it a dense round crown of narrow leaves on thin limbs.
+# Sizes come from the sources in quality/species/queensland_bottle_tree.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "queensland_bottle_tree"
+display_name = "Queensland Bottle Tree (Brachychiton rupestris)"
+family = "broadleaf"
+solver = "palm"
+default_seed = 30503
+season = "summer"
+accent_roughness = 0.6
+
+[growth]
+height = 12.0
+crown_radius = 4.6
+crown_base = 0.0
+trunk_radius = 0.92
+exposed_roots = 0
+
+[wind]
+sway = 0.1
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"
+base_color = [0.25, 0.245, 0.215]
+crevice_color = [0.10, 0.09, 0.075]
+upper_color = [0.27, 0.265, 0.21]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "willow_lanceolate"   # only names the texture
+deciduous = false
+leaf_length = 0.098
+leaf_width = 0.018
+twig_length = 0.4
+summer_color = [0.07, 0.135, 0.03]
+spring_color = [0.10, 0.185, 0.042]
+autumn_color = [0.075, 0.13, 0.03]
+sss_color = [0.3, 0.46, 0.1]
+roughness = 0.36
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [10.6, 15.5]
+trunk_width = [1.6, 2.3]
+leaf_length = [0.082, 0.108]
+leaf_width = [0.015, 0.0195]
+
+[assembly]
+veins = "across"
+seedling = 0.22
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 4] }]
+
+# The bottle: a narrower foot, the belly at a third of its height, then a long neck.
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+tile = 1.0
+length = 4.4
+width = 1.85
+outline = [[0.0, 0.84], [0.04, 0.72], [0.1, 0.74], [0.2, 0.89], [0.32, 1.0], [0.42, 0.98], [0.54, 0.80], [0.66, 0.55], [0.78, 0.38], [0.9, 0.28], [1.0, 0.18]]
+lumps = [0.03, 5]
+furrows = [0.012, 0.0]
+wiggle = 2
+sides = 72
+rings = 84
+color = [0.25, 0.245, 0.215]
+foot_color = [0.23, 0.205, 0.165]
+foot_to = 0.1
+valley_color = [0.12, 0.11, 0.085]
+mottle = 0.4
+grows = [
+  { part = "limb", count = [[9, 10]], from = 0.72, to = 0.98, turn = 137.5, lean = [26, 66], size = [0.8, 1.0], sink = 0.8, jitter = 0.35, clear = 0.06 },
+  { part = "limb", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [8, 26], size = [0.85, 1.0], sink = 0.7, jitter = 0.4 },
+]
+
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 2.8
+width = 0.2
+uneven = 0.4
+outline = [[0.0, 1.0], [0.12, 0.86], [0.6, 0.66], [1.0, 0.52]]
+lumps = [0.03, 4]
+seek = 0.2
+wiggle = 12
+sides = 14
+rings = 18
+color = [0.27, 0.265, 0.21]
+valley_color = [0.14, 0.14, 0.09]
+mottle = 0.4
+grows = [
+  { part = "limb", arrange = "tip", count = [[2, 3], [2, 3], [2, 2]], turn = 137.5, lean = [18, 46], shrink = 0.62, sink = 0.6, jitter = 0.6, clear = 0.05, generations = [0, 2] },
+  { part = "limb", count = [[3, 3], [2, 2]], from = 0.35, to = 0.88, turn = 137.5, lean = [40, 66], shrink = 0.6, sink = 0.6, jitter = 0.6, generations = [0, 1] },
+  { part = "twig", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [10, 52], ends = true, sink = 0.4, inherit = false },
+  { part = "twig", count = [[4, 5]], from = 0.15, to = 0.95, turn = 137.5, lean = [38, 74], sink = 0.4, inherit = false, generations = [1, 3] },
+]
+
+[[assembly.part]]
+name = "twig"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.5
+width = 0.012
+uneven = 0.5
+curl = [0, -26]
+outline = [[0.0, 1.2], [0.2, 0.9], [0.9, 0.55], [1.0, 0.35]]
+wiggle = 14
+sides = 6
+rings = 8
+color = [0.21, 0.22, 0.13]
+tip_color = [0.17, 0.23, 0.08]
+tip_from = 0.5
+grows = [
+  { part = "shoot", count = [[6, 7]], from = 0.12, to = 0.95, turn = 137.5, lean = [36, 66], size = [0.7, 1.0], sink = 0.3, jitter = 0.5, inherit = false },
+  { part = "shoot", arrange = "tip", count = [[1, 1]], sink = 0.3, inherit = false },
+  { part = "bells", count = [[2, 4]], from = 0.3, to = 0.95, turn = 137.5, lean = [40, 80], sink = 0.1, jitter = 0.6, chance = 0.6, inherit = false, age = 0.6, seasons = ["spring"] },
+  { part = "pod", count = [[2, 4]], from = 0.4, to = 0.5, lean = [70, 130], sink = 0.1, jitter = 0.6, chance = 0.18, inherit = false, age = 0.6, seasons = ["autumn", "winter"] },
+]
+
+[[assembly.part]]
+name = "shoot"
+shape = "stem"
+material = "bark"
+variants = 8
+length = 0.23
+width = 0.0045
+uneven = 0.4
+curl = [0, -30]
+outline = [[0.0, 1.0], [1.0, 0.5]]
+sides = 3
+rings = 3
+color = [0.18, 0.23, 0.085]
+grows = [{ part = "leaf", count = [[8, 10]], from = 0.1, to = 1.0, turn = 137.5, lean = [30, 88], size = [0.7, 1.0], sink = 0.1, jitter = 0.6, bake = true }]
+
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+variants = 6
+length = 0.098
+width = 0.018
+uneven = 0.6
+outline = [[0.0, 0.07], [0.08, 0.08], [0.16, 0.5], [0.28, 0.92], [0.45, 1.0], [0.68, 0.72], [0.88, 0.26], [1.0, 0.02]]
+thickness = [[0.0, 0.0]]
+hollow = [30, 20]
+curl = [-10, -42]
+sides = 2
+rings = 4
+color = [0.07, 0.135, 0.03]
+old_color = [0.085, 0.14, 0.035]
+mottle = 0.12
+
+# A short spray of small cream bells.
+[[assembly.part]]
+name = "bells"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.055
+width = 0.0022
+curl = [0, -30]
+outline = [[0.0, 1.0], [1.0, 0.6]]
+sides = 4
+rings = 5
+color = [0.36, 0.38, 0.17]
+grows = [{ part = "bell", count = [[12, 18]], from = 0.25, to = 1.0, turn = 137.5, lean = [40, 80], sink = 0.0, jitter = 0.6, bake = true }]
+
+[[assembly.part]]
+name = "bell"
+shape = "turned"
+material = "flesh"
+length = 0.009
+width = 0.013
+profile = [[0.0, 0.0], [0.4, 0.12], [0.55, 0.5], [1.0, 1.0], [0.5, 0.55], [0.0, 0.35]]
+sides = 5
+rings = 6
+color = [0.62, 0.58, 0.34]
+
+# Small woody boats on a stalk.
+[[assembly.part]]
+name = "pod"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.045
+width = 0.014
+outline = [[0.0, 0.14], [0.38, 0.14], [0.5, 0.7], [0.7, 1.0], [0.88, 0.75], [1.0, 0.1]]
+curl = [0, 16]
+sides = 7
+rings = 9
+color = [0.13, 0.09, 0.055]
