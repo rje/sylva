@@ -1,0 +1,151 @@
+species = "Chrysanthemum morifolium"
+genus = "Chrysanthemum"
+name = "Garden Chrysanthemum"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Only in cultivation: garden beds, pots and fields all over the world; an old hybrid from China, and the emblem flower of Japan."
+spacing_m = [0.4, 0.7]
+
+[look]
+habit = "A bushy, rounded mound of many leafy, branched, slightly woody stems, nearly as wide as high, covered with flower heads at the top and sides in autumn."
+branching = "Many upright to spreading stems from the foot, each branched in the upper half into stalks with one head each."
+bark = "none"
+leaves = "Alternate, oval in outline, wedge-shaped at the stalk, cut a third to half-way in into rounded lobes with a few teeth; grey-green, softly haired and paler below; the upper ones smaller and simpler."
+flowers_fruit = "Flower heads 4 to 8 cm across in garden forms, up to 25 cm in show forms, mostly double: ray upon ray, the outer ones spread, the inner ones shorter and curved in over the middle. Yellow, bronze, white, pink to purple; this one is golden yellow."
+seasons = "Shoots in spring, leafy all summer, flowers from September to November when the days get short; the top dies after hard frost."
+recognise = ["rounded mound covered with full, many-rayed heads in autumn", "inner rays curved in over the middle", "grey-green leaves with rounded lobes", "leafy, stiff, branched stems"]
+confused_with = "Dahlias have large, paired, divided leaves without lobes of this kind and hollow stems. Oxeye daisy has one ring of white rays round a yellow disc and flowers in early summer."
+
+[build]
+closest = "oxeye_daisy"
+parts = ["stem", "leaf", "flower"]
+hard = "Heads of a hundred rays in a spiral that change from spread to curved in, on many branched stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/234382115"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/416660836/large.jpeg"
+license = "CC0 1.0"
+author = "Najah Bowlby (najah22)"
+sha256 = "6c811588889469f498621ef29dedb3bf8591beb78256e88168286b36df0cff1b"
+width = 768
+height = 1024
+note = "Round, dense mound beside a path, covered all over with small golden-yellow heads."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/252412920"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/451848708/large.jpeg"
+license = "CC0 1.0"
+author = "Marino Linić (marinolinic)"
+sha256 = "0fd18b71eca652d758d34b256b416783323b3f9c331f10d5bef80b5f131c66ac"
+width = 771
+height = 1024
+note = "Smaller loose plant in a bed with about twenty yellow double heads leaning to the light."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/325887872"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/590122517/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "51053174cd35de0f98069e80ac4222b11b6083c027f31f05ccec35752e09a6fd"
+width = 682
+height = 1024
+note = "Bush thickly covered with bright magenta heads, lobed leaves between."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/225131979"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/399112205/large.jpg"
+license = "CC0 1.0"
+author = "wilderbombyx (wilderbombyx)"
+sha256 = "7b0580c8430ccaf4b3105b6eaf231b035383103e0e43b01929a822e08cf5ef93"
+width = 1024
+height = 1024
+note = "Shoots with thick, soft leaves cut into rounded lobes, pale veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/242978458"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/433212654/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "c33cd01f9dacc5db19feaebfd23b5180b50882ede16f02748006d4804f291569"
+width = 768
+height = 1024
+note = "Mass of grey-green lobed leaves before flowering."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/234382115"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/416660820/large.jpeg"
+license = "CC0 1.0"
+author = "Najah Bowlby (najah22)"
+sha256 = "f2fdba2846c527b52d32970a561f5ad692451bfdfec81e751e4305b044541c54"
+width = 768
+height = 1024
+note = "Golden heads in all stages, some faded to brown, over small dark lobed leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/248632064"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/444268960/large.jpg"
+license = "CC BY-SA 4.0"
+author = "songbird82894 (songbird82894)"
+sha256 = "3558c46ab1fd283d01cc96ed964fa8da3e5f58d7de53da4cbf675026e9853cb3"
+width = 1024
+height = 768
+note = "Pale yellow double heads from near by: many layers of rays, inner ones shorter; some older heads tinged purple."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/289113796"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/519974191/large.jpg"
+license = "CC0 1.0"
+author = "dinomariobob (dinomariobob)"
+sha256 = "72bcb8d9dd7e4b7a18133a32b0521f082202541289e93c32f24028f32f70ec33"
+width = 768
+height = 1024
+note = "Purple heads, one with the yellow middle still open, buds beside them."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.915
+source = "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/"
+quote = "These perennials form erect mounds that reach 1 to 3 feet tall and 1 to 2 feet wide"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Chrysanthemum_%C3%97_morifolium"
+quote = "The plant is 30–90 centimetres (12–35 in) high and wide"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/"
+quote = "Leaf Length: 3-6 inches"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/"
+quote = "Leaf Width: 1-3 inches"
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.04
+max = 0.254
+source = "https://plants.ces.ncsu.edu/plants/chrysanthemum-x-morifolium/"
+quote = "Large to gigantic heads, up to 10 inches in diameter [the lower end is an estimate for small garden forms]"

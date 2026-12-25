@@ -1,0 +1,159 @@
+species = "Phyllostachys edulis"
+genus = "Phyllostachys"
+name = "Moso Bamboo"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Hills and mountain slopes of southern China, grown for centuries in Japan and Taiwan, where it forms pure groves."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "Single tall culms that stand apart in an open grove, straight below, bare for the lower half, and bowing over at the tip under light, feathery foliage. The recipe is a piece of such a grove."
+branching = "Two unequal branches at each joint of the upper half, thin and spreading, forked again into leafy sprays."
+bark = "Culm round, 8 to 18 cm thick, green, grey-green under a whitish bloom, older ones yellowish or grey. Joints close together at the foot, farther apart above, each with one raised ring and a white powdery band below it. A groove runs above each branch."
+leaves = "Small for so big a bamboo: narrow, pointed, 8 to 10 cm long and about 1 cm wide, in flat sprays of two to four."
+flowers_fruit = "Almost never flowers. In spring thick, dark brown, hairy, spotted shoots push up and reach full height in weeks."
+seasons = "Evergreen. New shoots in April; old leaves turn yellow and are shed in spring while the new ones come."
+recognise = ["tall thick culms standing apart, bare below", "pale powdery ring below each joint", "joints crowded at the foot", "small light leaves in feathery, bowing tops"]
+confused_with = "Madake (Phyllostachys bambusoides) has two rings at each joint and larger leaves. Giant tropical bamboos stand in tight clumps."
+
+[build]
+closest = "giant_bamboo"
+parts = ["stem", "leaf"]
+hard = "An open grove instead of a clump, crowded joints at the foot, the white band under each joint and bowing tips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/144159124"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/247368598/large.jpg"
+license = "CC BY 4.0"
+author = "Katie A (k8ansis)"
+sha256 = "bb760364d6f693db3d33bb18416539e5a20bf1620ea976650325eb79c7c38533"
+width = 768
+height = 1024
+note = "Path through a grove with people for scale: tall straight culms, bare below, light green feathery tops that lean in over the path."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/65647882"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/105697356/large.jpg"
+license = "CC BY 4.0"
+author = "Natalie Waddell-Rutter (nataliewaddellrutter)"
+sha256 = "5a566b22eaab5124701c347a9c4483461840cd5b5113280fc09eaa0920e180ba"
+width = 407
+height = 1024
+note = "Edge of a grove in the sun: pale straight culms with yellowish-green foliage only in the upper half."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/251829887"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/450677038/large.jpeg"
+license = "CC BY 4.0"
+author = "Marc Riera (marcriera)"
+sha256 = "0bdc3684b4ff87f9adb33d60c5eb50f2a4188701008e4065ea419f84f9178434"
+width = 1024
+height = 768
+note = "Inside a grove: thick culms standing apart on a floor of dry leaves, joints close together at the foot with white rings."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/197151134"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/347163359/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "0c0f70cf14d0606672d278d8075858f0b45e4b5f2184bff38e08ac5f6f9c36db"
+width = 683
+height = 1024
+note = "Culms from close by, grey-green under a pale bloom, joints with a thin dark ring."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/418046395"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/770152320/large.jpg"
+license = "CC BY 4.0"
+author = "Diane Auberson-Lavoie (dzyen)"
+sha256 = "c2c5a998e49bb7e750a64df5d7d8ec42d8ea1d9dfa2990e4d72c67b758248b5a"
+width = 768
+height = 1024
+note = "Thick green culm beside dry leaves: joints with a dark ridge and a pale line."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/248873088"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/444773810/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "a0136eb3bf5be8d8176de632ba619d398db7bb01e99449e15f86b1c819b70f18"
+width = 1024
+height = 683
+note = "Flat sprays of small, narrow, pointed leaves against the light."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/11703872"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/16725536/large.jpeg"
+license = "CC BY 4.0"
+author = "Eric Knight (knightericm)"
+sha256 = "f508e0309dfda3e5851a9c43e10683a393747303fdc409b33820873204305a19"
+width = 681
+height = 1024
+note = "Dark brown hairy shoot with pointed sheath tips beside a pale green culm."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/248873088"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/444773803/large.jpeg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "ff1cfdba8f35244e297f46629a1b8fe690b9fb0b6d3efa620d9d6b42c0401f09"
+width = 683
+height = 1024
+note = "Green culm with pale rings at the joints, about a hand's length and more apart."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10
+max = 28
+source = "https://www.guaduabamboo.com/blog/phyllostachys-edulis"
+quote = "Height 10 – 23 m [upper end from https://en.wikipedia.org/wiki/Phyllostachys_edulis: \"up to 28 m\"]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.08
+max = 0.18
+source = "https://www.guaduabamboo.com/blog/phyllostachys-edulis"
+quote = "Diameter 8 – 18 cm"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.08
+max = 0.18
+source = "https://www.guaduabamboo.com/blog/phyllostachys-edulis"
+quote = "on average 18 m tall and 11 cm in diameter at breast height (DBH), but can grow up to 23 m tall and 18 cm in diameter"
+
+[[trait]]
+name = "internode_length"
+unit = "m"
+min = 0.35
+max = 0.5
+source = "https://www.guaduabamboo.com/blog/phyllostachys-edulis"
+quote = "The culm internodes are thin-walled, on average between 35-50 cm long"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.1
+source = "https://www.guaduabamboo.com/blog/phyllostachys-edulis"
+quote = "the short and narrow, paper-thin leaves, are 8-10 cm long and 8-10 mm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.008
+max = 0.01
+source = "https://www.guaduabamboo.com/blog/phyllostachys-edulis"
+quote = "the short and narrow, paper-thin leaves, are 8-10 cm long and 8-10 mm wide"

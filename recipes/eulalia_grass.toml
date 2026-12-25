@@ -1,0 +1,114 @@
+# Eulalia Grass (Miscanthus sinensis). A tall fountain of arching blades with a white midrib, and above it in autumn silky, silvery fans of drooping fingers.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eulalia_grass.toml.
+
+id = "eulalia_grass"
+display_name = "Eulalia Grass (Miscanthus sinensis)"
+family = "grass"
+solver = "grass"
+default_seed = 31541
+age = 1.0
+season = "autumn"
+variant = "forb"
+
+[growth]
+height = 2.05                      # top of the tallest stem (m)
+crown_radius = 0.8
+crown_base = 0.0
+trunk_radius = 0.0034                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.14
+rate = 1.0
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.24, 0.22, 0.09]
+crevice_color = [0.13, 0.12, 0.05]
+upper_color = [0.24, 0.22, 0.09]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.62
+leaf_width = 0.0135
+twig_length = 0.3
+summer_color = [0.085, 0.165, 0.05]
+spring_color = [0.11, 0.22, 0.055]
+autumn_color = [0.13, 0.175, 0.055]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# An upright, dense clump of leafy stalks under one airy haze of tiny grains.
+
+[forb]
+seasons = ["leafy", "leafy", "ripe", "dead"]
+dry_color = [0.5, 0.36, 0.17]
+ripe_dry = 0.12
+foot = 0.2
+lee = 0.2
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.75], [0.12, 0.12, 0.98], [0.35, 0.35, 1.0], [0.7, 0.7, 0.62], [0.9, 0.9, 0.24], [1.0, 1.0, 0.0]]
+bend = 105.0
+late = 1.7
+fold = 18.0
+twist = 30.0
+rib = [0.6, 0.35]
+rib_color = [0.62, 0.66, 0.5]
+grid = [13, 1]
+
+[[forb.tuft]]
+leaf = "blade"
+count = 44.0
+leaves = 7.0
+rise = [50.0, 84.0]
+scale = [1.0, 0.85]
+radius = 0.0035
+lean = [2.0, 16.0]
+variants = 6
+
+[[forb.stem]]
+count = 30.0
+height = [0.76, 1.0]
+radius = [1.0, 0.45]
+lean = [1.0, 14.0]
+bow = 9.0
+bow_span = [0.35, 1.0]
+crooked = 0.008
+joint = 0.2
+variants = 8
+leaves = [{ leaf = "blade", count = 10.0, order = "ranks", span = [0.06, 0.66], rise = [56.0, 66.0], scale = [0.9, 1.0, 0.6], sheath = 0.9 }]
+[[forb.stem.head]]                   # many slender silky fingers from a short axis
+kind = "panicle"
+count = 19.0
+length = 0.085
+stalk = [0.2, 0.15]
+stalk_radius = 0.0005
+stalk_color = [0.42, 0.3, 0.2]
+angle = [40.0, 14.0]
+droop = 48.0
+one_sided = 0.45
+grains = 300.0
+open = "silk"
+fruit = "silk"
+stray = 22.0
+
+[forb.bloom.silk]                    # a spikelet in its tuft of long white hairs
+petals = [
+  { at = [20.0, 140.0, 260.0], size = [0.0115, 0.0022], shape = [[0.0, 0.5], [0.45, 1.0], [1.0, 0.0]], radius = [0.0, 0.0], rise = [62.0, 62.0], bend = [-6.0, -6.0], color = [0.62, 0.54, 0.45], edge_color = [0.76, 0.71, 0.63], grid = [3, 3] },
+  { at = [90.0], size = [0.0055, 0.0013], shape = [[0.0, 0.5], [0.45, 1.0], [1.0, 0.0]], radius = [0.0, 0.0], rise = [80.0, 80.0], color = [0.32, 0.17, 0.11], grid = [3, 3] },
+]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [1.55, 2.6]
+leaf_length = [0.5, 0.72]
+leaf_width = [0.010, 0.018]
+stem_count = [22, 40]
+spike_length = [0.07, 0.12]
