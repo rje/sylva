@@ -1,0 +1,134 @@
+# Sylva Species Recipe — Bladder Wrack (Fucus vesiculosus) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/bladder_wrack.toml.
+id = "bladder_wrack"
+display_name = "Bladder Wrack (Fucus vesiculosus)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 9413
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.5                      # top of the tallest stem (m)
+crown_radius = 0.25
+crown_base = 0.0
+trunk_radius = 0.01                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.12
+rate = 0.35
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.1, 0.075, 0.02]
+crevice_color = [0.055, 0.0413, 0.011]
+upper_color = [0.1, 0.075, 0.02]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # only names the texture
+deciduous = false
+leaf_length = 0.08
+leaf_width = 0.015
+twig_length = 0.3
+summer_color = [0.135, 0.1, 0.022]
+spring_color = [0.135, 0.1, 0.022]
+autumn_color = [0.135, 0.1, 0.022]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.35
+
+# Flat straps with a midrib that fork in two again and again, pairs of round bladders beside the midrib, swollen warty bags at the ends.
+# It is drawn as under water at high tide, standing up on its bladders.
+[assembly]
+veins = "plain"
+seedling = 0.3
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.016
+width = 0.042
+profile = [[0.0, -0.2], [1.0, -0.2], [0.95, 0.15], [0.55, 0.75], [0.25, 1.0], [0.0, 1.0]]
+lumps = [0.10, 7]
+sides = 28
+rings = 12
+color = [0.060, 0.042, 0.018]
+grows = [{ part = "stipe", arrange = "ground", count = [[8, 11]], reach = [0.0, 0.012], rise = [52, 86], size = [0.85, 1.05], jitter = 1.0, sink = 0.0 }]
+
+[[assembly.part]]
+name = "stipe"                       # old part, worn down to the midrib
+shape = "stem"
+variants = 0
+length = 0.10
+width = 0.0062
+uneven = 0.8
+flat = 0.55
+outline = [[0.0, 1.2], [0.5, 0.85], [1.0, 0.9]]
+curl = [10, 30]
+wiggle = 8
+sides = 8
+rings = 12
+color = [0.062, 0.043, 0.015]
+grows = [{ part = "strap", arrange = "tip", count = [[2, 2]], turn = 180, flat = true, lean = [12, 24], sink = 0.6, jitter = 0.5 }]
+
+[[assembly.part]]
+name = "strap"
+shape = "paddle"
+variants = 0
+length = 0.085
+width = 0.0150
+uneven = 0.7
+outline = [[0.0, 0.62], [0.12, 0.84], [0.5, 0.95], [0.85, 1.06], [1.0, 0.92]]
+thickness = [[0.0, 0.17], [1.0, 0.13]]
+hollow = [6, 6]
+curl = [-16, 22]
+wave = [2, 0.09]
+sides = 6
+rings = 14
+color = [0.112, 0.088, 0.021]
+old_color = [0.062, 0.045, 0.015]
+edge_color = [0.135, 0.108, 0.026]
+edge = 0.10
+mottle = 0.3
+grows = [
+  { part = "strap", arrange = "tip", count = [[2, 2], [2, 2], [2, 2], [1, 2]], turn = 180, flat = true, lean = [14, 27], shrink = 0.94, sink = 0.9, jitter = 0.7, generations = [0, 3] },
+  { part = "bladder", arrange = "whorl", count = [[2, 2]], rows = 1, from = 0.55, to = 0.62, turn = 0, flat = true, lean = [90, 90], size = [0.75, 1.1], sink = 0.0, jitter = 0.5, chance = 0.6, generations = [1, 3], inherit = false },
+  { part = "bag", arrange = "tip", count = [[1, 2]], turn = 180, flat = true, lean = [10, 26], size = [0.75, 1.1], sink = 0.4, jitter = 0.8, ends = true, inherit = false },
+]
+
+[[assembly.part]]
+name = "bladder"
+shape = "turned"
+variants = 4
+length = 0.0122
+width = 0.0115
+profile = [[0.0, -0.05], [0.55, 0.05], [0.95, 0.32], [1.0, 0.52], [0.75, 0.84], [0.35, 0.98], [0.0, 1.0]]
+sides = 12
+rings = 9
+color = [0.135, 0.108, 0.026]
+
+[[assembly.part]]
+name = "bag"
+shape = "turned"
+variants = 6
+length = 0.026
+width = 0.0155
+uneven = 0.7
+flat = 0.52
+profile = [[0.0, 0.0], [0.38, 0.02], [0.78, 0.25], [1.0, 0.55], [0.85, 0.82], [0.45, 0.97], [0.0, 1.0]]
+lumps = [0.07, 11]
+sides = 22
+rings = 16
+color = [0.185, 0.150, 0.030]
+mottle = 0.35
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+strap_length = [0.07, 0.10]
+strap_width = [0.012, 0.0185]

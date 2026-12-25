@@ -1,0 +1,216 @@
+# Black Mangrove (Avicennia germinans). A low-forking dark tree with a dense rounded crown, standing in a field of hundreds of pencil-like breathing roots.
+# Sizes come from the sources in quality/species/black_mangrove.toml.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+id = "black_mangrove"
+display_name = "Black Mangrove (Avicennia germinans)"
+family = "broadleaf"
+solver = "palm"
+default_seed = 9423
+age = 1.0
+season = "summer"
+
+[growth]
+height = 6.6                      # full height (m)
+crown_radius = 2.9                # horizontal crown radius (m)
+crown_base = 0.25                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.105              # base trunk radius (m)
+
+[wind]
+sway = 0.14
+rate = 0.5
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"            # drawn bark
+base_color = [0.105, 0.088, 0.075] # lower trunk, linear RGB [0..1]
+crevice_color = [0.05, 0.042, 0.036] # cracks, linear RGB [0..1]
+upper_color = [0.13, 0.112, 0.092] # upper trunk and limbs, linear RGB [0..1]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # which vein map
+deciduous = false                 # true drops foliage in winter
+leaf_length = 0.090               # leaf length (m)
+leaf_width = 0.034                # leaf width (m)
+twig_length = 0.30
+summer_color = [0.060, 0.120, 0.038] # linear RGB [0..1]
+spring_color = [0.075, 0.150, 0.042]
+autumn_color = [0.060, 0.120, 0.038]
+sss_color = [0.26, 0.40, 0.14]    # light through the leaf, linear RGB [0..1]
+roughness = 0.34
+
+# Built from parts, because the breathing roots have to rise from the ground round the tree.
+[assembly]
+veins = "along"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "trunk", arrange = "ground", count = [[1, 1]], lean = [0, 6] },
+  { part = "root", arrange = "ground", count = [[850, 1050]], reach = [0.28, 3.3], lean = [0, 9], size = [0.45, 1.15], jitter = 1.0 },
+]
+
+[[assembly.part]]
+name = "root"                        # breathing root
+shape = "stem"
+material = "bark"
+variants = 10
+length = 0.21
+width = 0.0125
+uneven = 1.0
+outline = [[0.0, 1.15], [0.4, 1.0], [0.85, 0.85], [0.96, 0.65], [1.0, 0.3]]
+wiggle = 5
+sides = 6
+rings = 8
+color = [0.155, 0.125, 0.095]
+foot_color = [0.075, 0.062, 0.05]
+foot_to = 0.45
+mottle = 0.4
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.05
+width = 0.23
+outline = [[0.0, 1.45], [0.05, 1.15], [0.16, 0.98], [0.7, 0.88], [1.0, 0.86]]
+lumps = [0.05, 4]
+furrows = [0.004, 0.1]
+wiggle = 7
+sides = 40
+rings = 50
+color = [0.066, 0.056, 0.048]
+foot_color = [0.040, 0.034, 0.030]
+mottle = 0.4
+grows = [
+  { part = "limb", arrange = "tip", count = [[4, 5]], turn = 137.5, lean = [18, 54], sink = 0.6, jitter = 0.4, clear = 0.15 },
+  { part = "limb", arrange = "along", count = [[2, 3]], from = 0.55, to = 0.90, lean = [58, 72], size = [0.85, 1.0], sink = 0.8, jitter = 0.5 },
+]
+
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 1.35
+width = 0.118
+uneven = 0.6
+outline = [[0.0, 1.05], [0.12, 0.92], [0.8, 0.74], [1.0, 0.70]]
+lumps = [0.04, 4]
+seek = 0.12
+wiggle = 12
+sides = 16
+rings = 24
+color = [0.088, 0.075, 0.063]
+mottle = 0.35
+grows = [
+  { part = "limb", arrange = "tip", count = [[2, 3], [2, 3]], turn = 137.5, lean = [18, 44], shrink = 0.72, sink = 0.6, jitter = 0.6, generations = [0, 1] },
+  { part = "branch", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [14, 44], sink = 0.6, jitter = 0.6, inherit = false, ends = true },
+  { part = "branch", arrange = "along", count = [[3, 5]], from = 0.30, to = 0.92, lean = [40, 66], size = [0.7, 1.0], sink = 0.7, jitter = 0.7, inherit = false },
+]
+
+[[assembly.part]]
+name = "branch"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.62
+width = 0.032
+uneven = 0.6
+outline = [[0.0, 1.1], [0.2, 0.9], [1.0, 0.45]]
+seek = 0.25
+wiggle = 10
+sides = 8
+rings = 12
+color = [0.13, 0.112, 0.092]
+mottle = 0.3
+grows = [
+  { part = "twig", arrange = "along", count = [[7, 9]], from = 0.18, to = 0.98, lean = [30, 60], size = [0.8, 1.0], sink = 0.5, jitter = 0.6, upright = 0.12, inherit = false },
+  { part = "twig", arrange = "tip", count = [[2, 2]], turn = 180, lean = [12, 26], sink = 0.5, jitter = 0.6, inherit = false },
+]
+
+[[assembly.part]]
+name = "twig"
+shape = "stem"
+material = "bark"
+variants = 10
+length = 0.30
+width = 0.0062
+uneven = 0.6
+outline = [[0.0, 1.2], [1.0, 0.55]]
+curl = [6, 12]
+wiggle = 6
+sides = 5
+rings = 7
+color = [0.22, 0.20, 0.15]
+tip_color = [0.17, 0.22, 0.09]
+tip_from = 0.6
+grows = [
+  { part = "leaf", arrange = "whorl", count = [[2, 2]], rows = 7, from = 0.22, to = 0.97, turn = 90, lean = [28, 66], size = [0.75, 1.0], sink = 0.1, jitter = 0.5, inherit = false, bake = true },
+  { part = "shoot", arrange = "whorl", count = [[2, 2]], rows = 2, from = 0.25, to = 0.60, turn = 90, lean = [38, 52], sink = 0.3, jitter = 0.6, inherit = false, bake = true },
+  { part = "flower", arrange = "tip", chance = 0.45, inherit = false, seasons = ["spring", "summer"], bake = true },
+]
+
+[[assembly.part]]
+name = "shoot"
+shape = "stem"
+material = "bark"
+length = 0.12
+width = 0.0040
+sides = 4
+rings = 4
+color = [0.20, 0.21, 0.12]
+grows = [
+  { part = "leaf", arrange = "whorl", count = [[2, 2]], rows = 4, from = 0.25, to = 0.97, turn = 90, lean = [26, 60], size = [0.7, 0.95], sink = 0.1, jitter = 0.5, inherit = false, bake = true },
+]
+
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+length = 0.090
+width = 0.034
+uneven = 0.6
+outline = [[0.0, 0.10], [0.14, 0.16], [0.22, 0.45], [0.42, 0.95], [0.60, 1.0], [0.82, 0.62], [1.0, 0.04]]
+thickness = [[0.0, 0.0]]
+hollow = [26, 14]
+curl = [-4, -22]
+sides = 2
+rings = 6
+color = [0.060, 0.120, 0.038]
+old_color = [0.058, 0.108, 0.036]
+under_color = [0.20, 0.245, 0.175]
+mottle = 0.15
+
+[[assembly.part]]
+name = "flower"                      # small white heads
+shape = "stem"
+material = "flesh"
+length = 0.022
+width = 0.0030
+sides = 4
+rings = 3
+color = [0.24, 0.27, 0.16]
+grows = [{ part = "petal", arrange = "along", count = [[14, 18]], from = 0.35, to = 1.0, lean = [20, 85], size = [0.7, 1.0], sink = 0.2, jitter = 0.6, inherit = false, bake = true }]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.0070
+width = 0.0048
+outline = [[0.0, 0.3], [0.6, 1.0], [1.0, 0.5]]
+thickness = [[0.0, 0.0]]
+curl = [-10, -40]
+sides = 2
+rings = 3
+color = [0.78, 0.78, 0.70]
+foot_color = [0.62, 0.48, 0.10]
+foot_to = 0.35
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [5.0, 9.0]
+leaf_length = [0.07, 0.115]
+leaf_width = [0.027, 0.044]
