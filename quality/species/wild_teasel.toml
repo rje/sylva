@@ -1,0 +1,159 @@
+species = "Dipsacus fullonum"
+genus = "Dipsacus"
+name = "Wild teasel"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Rough ground, banks, road and river sides, clearings, on clay and lime soils."
+spacing_m = [0.4, 1.0]
+
+[look]
+habit = "A stiff, candelabra-like plant 1 to 2 m high: one ridged prickly stem, pairs of joined leaves, and long bare stalks each with a single egg-shaped spiny head. The first year only a flat rosette. The dead brown plant stands all winter."
+branching = "Opposite branches from the leaf axils at 25 to 40 degrees, straight and stiff, each ending in one head; side heads as high as the middle one or lower."
+bark = "none"
+leaves = "First-year rosette: oblong, blistered, scalloped leaves up to 30 to 40 cm long with prickly midrib, flat on the ground. Stem leaves opposite, lance-shaped, 20 to 40 cm long and 4 to 10 cm wide, the pairs joined at the foot into a cup that holds rain water, prickles along the pale midrib below. The highest narrow."
+flowers_fruit = "July to August: egg-shaped to cylindrical heads 3 to 9 cm long and 3 to 5 cm wide, covered with stiff straight spines, pale green; tiny lilac flowers open in a band round the middle that moves up and down. Below the head a ring of narrow, prickly, unequal bracts that curve up round it, some longer than the head. From August the whole head is brown and stays through winter."
+seasons = "First year: rosette. Second year: May to June stem and leaves; July to August flowers; September to March: dry brown stems and heads. Dies after fruiting."
+recognise = ["egg-shaped brown spiny head on a long bare stalk", "ring of long curved bracts round the head", "band of lilac flowers round the green head in summer", "pairs of leaves joined into a cup round the prickly stem"]
+confused_with = "Fuller's teasel has hooked spines and level bracts; sea holly is blue with leafy spiny bracts and no long egg-shaped head; thistles have soft tufts of flowers out of a scaly cup."
+
+[build]
+closest = "creeping_thistle"
+parts = ["stem", "leaf", "flower", "spine"]
+hard = "Hundreds of straight spines in even rows on an egg shape; curved bracts; dead brown stand as the best known form."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/374586042"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684691117/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "ca9d761887082066fee4b05c911d89583d905dcd551ea564bc97e3daeed9cd00"
+width = 576
+height = 1024
+note = "Late June: a tall plant against the sky, many stiff branches each with one green head, pairs of narrow leaves lower down."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/244322996"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/435803337/large.jpeg"
+license = "CC BY 4.0"
+author = "Rafael Medina (rmedina)"
+sha256 = "1e0e85097436e05b68bcdc82682a0b8eee7235bb84c8213f74c46458a83d9481"
+width = 768
+height = 1024
+note = "September: a group of dead brown plants, straight bare stalks each with one head."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/219609278"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/388725495/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell (biocelt)"
+sha256 = "0ea0d5d8bcf0b9e09053dffc4601f86e2bdd0311416687543679241d62cb6d5e"
+width = 768
+height = 1024
+note = "May of the second year: a leafy upright shoot before branching, pairs of pointed pale green leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/158296461"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/273591899/large.jpeg"
+license = "CC0 1.0"
+author = "Crispin Holloway (crispinholloway)"
+sha256 = "1d63fe51ea2015a1681c76f3b332695dbe4d4792b27c93aa6362e6941faf6201"
+width = 461
+height = 1024
+note = "April: a rosette of oblong, blistered, wrinkled leaves with a pale midrib."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/219609278"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/388725580/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell (biocelt)"
+sha256 = "73408c63a52cc396704c1dc36833cc4835a9343f9d60c0deed369142ecd9cfef"
+width = 768
+height = 1024
+note = "Under side of a stem leaf: thick pale midrib with a row of short prickles."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/186196803"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/325338379/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "36b2add5f26c16dc0c578295a2b51e5e8fad0f3b80691a217c5bc074f48c750c"
+width = 768
+height = 1024
+note = "Two brown heads: egg-shaped, spines in rows, long thin bracts curved up round them, prickly stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/28817919"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/44946303/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "284d2a9c02c034948d25c119e8721619c553e541977ad1c298e6f881d91e46d2"
+width = 1023
+height = 1024
+note = "A head in flower: a band of small lilac flowers between green spines."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/140095834"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/239752832/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "99b46ba4a4cbca5515b32c8b538a66b5589c02eb67be11cb748941cd95cead20"
+width = 768
+height = 1024
+note = "October: a dry head close up, even rows of stiff rust-brown spines, prickles thick on the stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 2.0
+source = "https://www.infoflora.ch/de/flora/dipsacus-fullonum.html"
+quote = "0,5-2 m hoch, mit 1-5 mm langen Stacheln."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Dipsacus_fullonum"
+quote = "The leaf shape is lanceolate, 20–40 centimetres long and 3–6 centimetres broad, with a row of small spines on the underside of the midrib."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://gobotany.nativeplanttrust.org/species/dipsacus/fullonum/"
+quote = "Leaf blade width 40–100 mm [Lower end from https://en.wikipedia.org/wiki/Dipsacus_fullonum: \"3–6 centimetres broad\"]"
+
+[[trait]]
+name = "head_length"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://gobotany.nativeplanttrust.org/species/dipsacus/fullonum/"
+quote = "Inflorescence length 30–90 mm"
+
+[[trait]]
+name = "head_width"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://gobotany.nativeplanttrust.org/species/dipsacus/fullonum/"
+quote = "Inflorescence width 30–50 mm"
+
+[[trait]]
+name = "stem_prickle_length"
+unit = "m"
+min = 0.001
+max = 0.005
+source = "https://www.infoflora.ch/de/flora/dipsacus-fullonum.html"
+quote = "0,5-2 m hoch, mit 1-5 mm langen Stacheln."

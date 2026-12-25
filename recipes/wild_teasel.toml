@@ -1,0 +1,274 @@
+# Sylva Species Recipe — Wild Teasel (Dipsacus fullonum) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/wild_teasel.toml.
+id = "wild_teasel"
+display_name = "Wild Teasel (Dipsacus fullonum)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 61208
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.45                      # top of the tallest stem (m)
+crown_radius = 0.4
+crown_base = 0.0
+trunk_radius = 0.0072                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.06
+rate = 0.8
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.28, 0.11]
+crevice_color = [0.11, 0.154, 0.0605]
+upper_color = [0.22, 0.3, 0.12]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.3
+leaf_width = 0.072
+twig_length = 0.3
+summer_color = [0.066, 0.14, 0.036]
+spring_color = [0.07, 0.155, 0.036]
+autumn_color = [0.12, 0.145, 0.05]
+sss_color = [0.4, 0.6, 0.15]
+roughness = 0.55
+
+# A tall stiff prickly stem with pairs of long pointed leaves joined around it, and egg-shaped bristly heads in a cage of long curved bracts. In flower
+# a lilac belt runs around each head; the brown skeleton stands all winter.
+[forb]
+seasons = ["leafy", "bloom", "dead", "dead"]
+dry_color = [0.17, 0.105, 0.052]
+ripe_dry = 0.6
+foot = 0.03
+veins = [9.0, 0.35, 1.0]
+
+[forb.leaf.lance]                    # upper pairs are joined at the foot and make a cup
+outline = [[0.0, 0.0, 0.62], [0.06, 0.06, 0.80], [0.2, 0.2, 1.0], [0.4, 0.4, 0.92], [0.62, 0.62, 0.62], [0.82, 0.82, 0.30], [1.0, 1.0, 0.0]]
+teeth = { count = 18, depth = 0.10, lean = 0.3, double = false }
+bend = 52.0
+fold = 26.0
+cup = 8.0
+pucker = [14.0, 0.3, 0.10]
+wave = [4.0, 0.10]
+twist = 14.0
+dry_tips = 0.0
+rib_color = [0.36, 0.44, 0.24]
+rib = [1.0, 0.7]
+grid = [20, 4]
+[forb.leaf.rosette]                  # first year: a flat rosette
+size = [0.86, 1.25]
+outline = [[0.0, 0.0, 0.26], [0.2, 0.2, 0.50], [0.42, 0.42, 0.84], [0.62, 0.62, 1.0], [0.80, 0.80, 0.86], [0.93, 0.93, 0.50], [1.0, 1.0, 0.0]]
+teeth = { count = 16, depth = 0.12, lean = 0.1, double = false }
+bend = 36.0
+fold = 14.0
+cup = -18.0
+pucker = [12.0, 0.4, 0.17]
+wave = [4.0, 0.10]
+dry_tips = 0.0
+rib_color = [0.36, 0.44, 0.24]
+rib = [1.0, 0.6]
+grid = [20, 5]
+[forb.leaf.prickle]
+rolled = true
+size = [0.017, 0.034]
+bend = 0.0
+color = [0.24, 0.32, 0.14]
+grid = [8, 1]
+
+[[forb.tuft]]
+leaf = "rosette"
+count = 1.0
+stages = ["leafy"]                   # withered when it flowers in its second year
+leaves = 13.0
+rise = [6.0, 46.0]
+scale = [1.0, 0.6]
+radius = 0.014
+variants = 1
+
+[[forb.stem]]
+count = 1.0
+height = [0.94, 1.0]
+radius = [1.0, 0.52]
+lean = [0.5, 3.0]
+bow = 4.0
+crooked = 0.008
+leaves = [
+    { leaf = "lance", count = 12.0, order = "opposite", span = [0.03, 0.70], rise = [22.0, 40.0], scale = [1.0, 0.92, 0.40], kept = 0.0 },
+    { leaf = "prickle", count = 120.0, span = [0.12, 0.985], rise = [10.0, 10.0], scale = [1.0, 1.0, 1.0], on_branches = 16.0 },
+]
+branches = { count = 6.0, span = [0.48, 0.84], angle = 36.0, lift = 26.0, length = [0.40, 0.22] }
+variants = 1
+[[forb.stem.head]]
+kind = "single"
+open = "head"
+bud = "green"
+fruit = "brown"
+shown = [0.0, 0.84]
+stray = 5.0
+
+[[forb.bloom.head.solid]]
+profile = [[0.0022, -0.002], [0.0080, 0.001], [0.0135, 0.008], [0.0158, 0.020], [0.0150, 0.034], [0.0118, 0.046], [0.0065, 0.054], [0.0010, 0.057]]
+sides = 18
+rough = 0.05
+color = [0.20, 0.28, 0.10]
+[[forb.bloom.head.florets]]           # stiff bristly scales in spirals
+count = 360.0
+core = [0.0152, 0.0290]
+height = 0.0275
+from = 0.0
+to = 158.0
+fan = 0.70
+length = [0.0190, 0.0085]
+width = 0.0022
+shape = [1.0, 0.55, 0.22]
+color = [0.30, 0.38, 0.17]
+tip_color = [0.46, 0.44, 0.34]
+sides = 3
+[[forb.bloom.head.petals]]            # long bracts that curve up around the head
+count = 5.0
+size = [0.098, 0.0040]
+vary = 0.20
+shape = [[0.0, 0.9], [0.2, 1.0], [0.6, 0.6], [1.0, 0.05]]
+radius = [0.0050, 0.0050]
+height = [-0.0005, -0.0005]
+rise = [6.0, 6.0]
+bend = [-74.0, -74.0]
+late = 0.7
+cup = 50.0
+twist = 14.0
+color = [0.30, 0.38, 0.17]
+grid = [14, 3]
+[[forb.bloom.head.petals]]
+count = 5.0
+size = [0.042, 0.0032]
+vary = 0.20
+shape = [[0.0, 0.9], [0.2, 1.0], [0.6, 0.6], [1.0, 0.05]]
+radius = [0.0050, 0.0050]
+height = [-0.0010, -0.0010]
+rise = [-4.0, -4.0]
+bend = [-60.0, -60.0]
+cup = 50.0
+twist = 14.0
+color = [0.30, 0.38, 0.17]
+grid = [9, 3]
+[[forb.bloom.head.florets]]          # the belt of flowers
+count = 95.0
+core = [0.0155, 0.0290]
+height = 0.0275
+from = 64.0
+to = 84.0
+fan = 0.95
+length = [0.0125, 0.0125]
+width = 0.0030
+shape = [0.4, 0.55, 1.1]
+color = [0.44, 0.32, 0.62]
+tip_color = [0.48, 0.32, 0.72]
+sides = 4
+[[forb.bloom.green.solid]]
+profile = [[0.0022, -0.002], [0.0080, 0.001], [0.0135, 0.008], [0.0158, 0.020], [0.0150, 0.034], [0.0118, 0.046], [0.0065, 0.054], [0.0010, 0.057]]
+sides = 18
+rough = 0.05
+color = [0.18, 0.27, 0.09]
+[[forb.bloom.green.florets]]           # stiff bristly scales in spirals
+count = 360.0
+core = [0.0152, 0.0290]
+height = 0.0275
+from = 0.0
+to = 158.0
+fan = 0.70
+length = [0.0190, 0.0085]
+width = 0.0022
+shape = [1.0, 0.55, 0.22]
+color = [0.26, 0.36, 0.14]
+tip_color = [0.36, 0.42, 0.22]
+sides = 3
+[[forb.bloom.green.petals]]            # long bracts that curve up around the head
+count = 5.0
+size = [0.098, 0.0040]
+vary = 0.20
+shape = [[0.0, 0.9], [0.2, 1.0], [0.6, 0.6], [1.0, 0.05]]
+radius = [0.0050, 0.0050]
+height = [-0.0005, -0.0005]
+rise = [6.0, 6.0]
+bend = [-74.0, -74.0]
+late = 0.7
+cup = 50.0
+twist = 14.0
+color = [0.26, 0.36, 0.14]
+grid = [14, 3]
+[[forb.bloom.green.petals]]
+count = 5.0
+size = [0.042, 0.0032]
+vary = 0.20
+shape = [[0.0, 0.9], [0.2, 1.0], [0.6, 0.6], [1.0, 0.05]]
+radius = [0.0050, 0.0050]
+height = [-0.0010, -0.0010]
+rise = [-4.0, -4.0]
+bend = [-60.0, -60.0]
+cup = 50.0
+twist = 14.0
+color = [0.26, 0.36, 0.14]
+grid = [9, 3]
+[[forb.bloom.brown.solid]]
+profile = [[0.0022, -0.002], [0.0080, 0.001], [0.0135, 0.008], [0.0158, 0.020], [0.0150, 0.034], [0.0118, 0.046], [0.0065, 0.054], [0.0010, 0.057]]
+sides = 18
+rough = 0.05
+color = [0.13, 0.060, 0.022]
+[[forb.bloom.brown.florets]]           # stiff bristly scales in spirals
+count = 360.0
+core = [0.0152, 0.0290]
+height = 0.0275
+from = 0.0
+to = 158.0
+fan = 0.70
+length = [0.0190, 0.0085]
+width = 0.0022
+shape = [1.0, 0.55, 0.22]
+color = [0.24, 0.125, 0.045]
+tip_color = [0.34, 0.21, 0.10]
+sides = 3
+[[forb.bloom.brown.petals]]            # long bracts that curve up around the head
+count = 5.0
+size = [0.098, 0.0040]
+vary = 0.20
+shape = [[0.0, 0.9], [0.2, 1.0], [0.6, 0.6], [1.0, 0.05]]
+radius = [0.0050, 0.0050]
+height = [-0.0005, -0.0005]
+rise = [6.0, 6.0]
+bend = [-74.0, -74.0]
+late = 0.7
+cup = 50.0
+twist = 14.0
+color = [0.24, 0.125, 0.045]
+grid = [14, 3]
+[[forb.bloom.brown.petals]]
+count = 5.0
+size = [0.042, 0.0032]
+vary = 0.20
+shape = [[0.0, 0.9], [0.2, 1.0], [0.6, 0.6], [1.0, 0.05]]
+radius = [0.0050, 0.0050]
+height = [-0.0010, -0.0010]
+rise = [-4.0, -4.0]
+bend = [-60.0, -60.0]
+cup = 50.0
+twist = 14.0
+color = [0.24, 0.125, 0.045]
+grid = [9, 3]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [1.10, 1.85]
+leaf_length = [0.235, 0.345]
+leaf_width = [0.060, 0.088]
+branch_count = [4, 8]

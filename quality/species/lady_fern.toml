@@ -1,0 +1,148 @@
+species = "Athyrium filix-femina"
+genus = "Athyrium"
+name = "Lady fern"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Damp shady woods, stream banks and mountain pastures on acid to neutral soil."
+spacing_m = [0.6, 1.2]
+
+[look]
+habit = "A loose funnel of 8 to 20 large, light, lacy fronds 30 to 120 cm long from one point, rising at first and arching outward with drooping tips. Grown plants are as wide as high or wider."
+branching = "None; a short upright rootstock, hidden by brown scaly leaf feet."
+bark = "none"
+leaves = "Fronds lance-shaped, widest about the middle and narrowed to both ends, two to three times divided. 20 to 35 pairs of narrow, long-pointed side leaves up to 20 cm long, each with rows of small, separate, deeply toothed leaflets 1 to 2.5 cm long. Bright yellow-green, thin and soft. Stalk pale green or wine-red, short (about a quarter of the frond), with few dark scales."
+flowers_fruit = "No flowers. July to September on the under side of the leaflets two rows of short, curved, comma- or horseshoe-shaped brown spore patches."
+seasons = "April: scaly crooks unroll. May to September: full fresh green. After the first frost brown and collapsed at once. Winter: nothing but the scaly crown."
+recognise = ["loose funnel of soft, light green, arching fronds", "fronds two to three times divided into fine toothed leaflets, very lacy", "fronds narrowed to both ends", "comma-shaped spore patches"]
+confused_with = "Male fern is stiffer and darker, with blunt, hardly divided leaflets and many pale brown scales; ostrich fern is a tight upright vase with fronds divided only once and a half; bracken has single fronds from the ground; broad buckler fern is triangular with dark-centred scales."
+
+[build]
+closest = "ostrich_fern"
+parts = ["frond"]
+hard = "Very fine division within the limit of triangles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/162661384"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/281258135/large.jpeg"
+license = "CC BY 4.0"
+author = "snaily_naily (snaily_naily)"
+sha256 = "d1962d458ded13954fab3bc2e50ed36b60a75b1a8fd7398dd1edb029e31e2edd"
+width = 1024
+height = 768
+note = "May: a whole plant half from above, about twelve bright green lacy fronds spreading like a funnel from one point."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/165689083"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/286842381/large.jpeg"
+license = "CC BY 4.0"
+author = "Vítor Jorge (vitorjcj)"
+sha256 = "70fa97fe4365fd01d2404f5b500b463060856d33b424e768927a6531ed4b55d7"
+width = 768
+height = 1024
+note = "June: a large plant at the foot of a rock, long arching fronds with drooping tips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/131557029"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/223900299/large.jpeg"
+license = "CC BY 4.0"
+author = "Tatiana Strus (tls-60)"
+sha256 = "b983207781d76debe510dbb2d728a8936a1661fa5b1fbb44b4a251c61ff7c4f8"
+width = 576
+height = 1024
+note = "August: a clump from the side, upright inner and arching outer fronds above a heap of last year's dead ones."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/173626237"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/301504328/large.jpeg"
+license = "CC0 1.0"
+author = "Arianne Nickels (arianne35)"
+sha256 = "31de81366ddc26262938f1bc2685b47b1333b4e0a4c0217634b455df25441dc5"
+width = 683
+height = 1024
+note = "One frond against a dark ground: narrow, long-pointed side leaves in pairs, each cut into many small leaflets, tip drawn out."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/230697193"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/409651727/large.jpeg"
+license = "CC BY 4.0"
+author = "Марина Садыкова (marina_sad)"
+sha256 = "02b895a2130af3d98a45c11db642f2cece5e8ee56c597cadcb4ceb82ee9864a1"
+width = 1024
+height = 686
+note = "Half a frond from above: leaflets separate from each other, toothed, light green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/173159805"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/300683709/large.jpeg"
+license = "CC BY 4.0"
+author = "Alina Martin (alinamartin)"
+sha256 = "4601c1db69374d380c13d5557753271f54f5cfe2777f8f782a6f124c34c443e1"
+width = 768
+height = 1024
+note = "Under side: two rows of pale, comma-shaped spore patches on each leaflet, pale green midrib."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/153782260"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/265650256/large.jpeg"
+license = "CC BY 4.0"
+author = "Gavin Slater (littlelegofan)"
+sha256 = "5ba3017d18d1589d52f8f285a3bad18ba280b3886a8e6ccff0cd9504183f0e37"
+width = 768
+height = 1024
+note = "End of March: a young frond still rolled at the tip, side leaves uncurling, light green thick stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "https://www.infoflora.ch/de/flora/athyrium-filix-femina.html"
+quote = "Blätter 30-120 cm lang, kurz gestielt, hellgrün, 2-3fach gefiedert. [Length of the fronds; the plant stands a little lower because they arch]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "https://www.infoflora.ch/de/flora/athyrium-filix-femina.html"
+quote = "Blätter 30-120 cm lang, kurz gestielt, hellgrün, 2-3fach gefiedert."
+
+[[trait]]
+name = "frond_width"
+unit = "m"
+min = 0.09
+max = 0.4
+source = "https://www.nzflora.info/factsheet/taxon/Athyrium-filix-femina.html"
+quote = "Laminae 2-pinnate to 2-pinnate-pinnatifid, elliptic to narrowly elliptic, tapering to a pinnatifid apex, 210–690 mm long, 90–400 mm wide"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.045
+max = 0.2
+source = "https://www.nzflora.info/factsheet/taxon/Athyrium-filix-femina.html"
+quote = "the longest at or below the middle, 45–200 mm long, 18–50 mm wide, apices acuminate, short-stalked."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.045
+max = 0.31
+source = "https://www.nzflora.info/factsheet/taxon/Athyrium-filix-femina.html"
+quote = "Stipes 45–310 mm long, pale brown or purplish-brown"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.01
+max = 0.027
+source = "https://www.nzflora.info/factsheet/taxon/Athyrium-filix-femina.html"
+quote = "the longest secondary pinnae narrowly ovate, 10–27 mm long, 5–10 mm wide"

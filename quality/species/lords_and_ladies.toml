@@ -1,0 +1,159 @@
+species = "Arum maculatum"
+genus = "Arum"
+name = "Lords-and-ladies"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Damp, rich soil in deciduous woods, hedge bottoms and shady banks, often among ivy."
+spacing_m = [0.15, 0.4]
+
+[look]
+habit = "A loose tuft of 3 to 5 arrow-shaped leaves on long stalks straight from the ground, 15 to 40 cm high. In spring a pale green hood stands among them on a short stem. In late summer the leaves are gone and only a bare stalk with a club of red berries is left."
+branching = "None above ground."
+bark = "none"
+leaves = "Arrow-shaped with two backward lobes at the foot, 7 to 20 cm long, widest across the lobes, smooth, slightly wavy edge, blunt point. Glossy dark green, often with a few black-purple spots, net veins sunk into the surface and a vein that runs along just inside the edge. Stalk as long as the blade or longer, sheathing at the foot."
+flowers_fruit = "April to May: one hood (spathe) 10 to 25 cm long, pale yellow-green, sometimes with a purple edge or spots, rolled into a closed bulb at the foot, open and pointed like a cowl above. In it stands a smooth purple-brown, rarely yellow, club (spadix) about half as long. July to September: a dense club of shiny berries 3 to 6 cm long on a bare stalk, green, then orange, then scarlet."
+seasons = "January to March: leaves unroll. April to May: hood and club among the leaves. June: leaves yellow and collapse. July to September: bare stalks with red berries. Then nothing above ground until late winter."
+recognise = ["pale green hood, bulbous at the foot and open to one side above", "purple-brown smooth club inside the hood", "glossy arrow-shaped leaves with net veins, often black-spotted", "in late summer a club of scarlet berries on a leafless stalk"]
+confused_with = "Italian arum (Arum italicum) shows its leaves in autumn, with creamy veins, and has a yellow club; wild garlic leaves have no backward lobes; peace lily has a flat white hood and undivided lance-shaped leaves."
+
+[build]
+closest = "flamingo_flower"
+parts = ["leaf", "flower", "fruit", "stem"]
+hard = "A hood that is rolled into a closed bulb below and open to one side above; fruit stalks that stand without leaves in late summer."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/112872004"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/190671244/large.jpeg"
+license = "CC BY 4.0"
+author = "bitsnbirds (bitsnbirds)"
+sha256 = "9ef606c7e384d662da91de33ef9793f538b66d61d11943752993b499dedc8875"
+width = 1024
+height = 683
+note = "April, wood edge: one pale green, still rolled hood with a swollen foot beside low arrow-shaped leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/119923815"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/202776853/large.jpg"
+license = "CC0 1.0"
+author = "Steve Milsom (piestuff)"
+sha256 = "bb1d57072eb2d705ed38fdcda16d7461dccd5183b88c1d77a795ae852543207c"
+width = 1024
+height = 768
+note = "Early June: several bare stalks with clubs of green berries, a few arrow-shaped leaves still standing below them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/107407034"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/180666662/large.jpg"
+license = "CC BY 4.0"
+author = "Wendy Herniman (wendy_h)"
+sha256 = "37c28eea90b5a28dd137fd3a67479c797311e43f2dfe62e7d95900ee1b85676e"
+width = 768
+height = 1024
+note = "Upper side of a grown leaf: broad arrow shape, dark glossy green, net veins sunk in, blunt tip."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/46707478"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74079053/large.jpeg"
+license = "CC0 1.0"
+author = "Ina Siebert (aimnair)"
+sha256 = "d325b4d122f32110871fef4548b9d29f51340313b059d960a767b2d5fb3006af"
+width = 576
+height = 1024
+note = "Leaves with scattered purple-black spots, two backward lobes, a vein along the edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/112872004"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/190671175/large.jpeg"
+license = "CC BY 4.0"
+author = "bitsnbirds (bitsnbirds)"
+sha256 = "2b7508636ee5e566614fa5849d690cf7adf68c1f88f4a531718cf32319d47add"
+width = 768
+height = 1024
+note = "The hood from the side: egg-shaped bulb below, narrow waist, long pointed upper part, all pale green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/236306034"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/420385555/large.jpg"
+license = "CC BY 4.0"
+author = "F. Bemmerlein-Lux (ablfabl)"
+sha256 = "e0858ffcf1a82096ce4abf89e81e7d3e6e9b84e2df3c878c3c8b08a547e14d2a"
+width = 603
+height = 1024
+note = "A hood cut open: smooth purple-brown club on a thin stalk above rings of hairs and yellowish flowers in the bulb."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/236323262"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/420413644/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "722065e939545a9c74901049592cc09cae0c7a453730c5c1fccb4cc72ae5e38c"
+width = 1024
+height = 768
+note = "August: groups of bare stalks, each with a dense club of orange-red berries, no leaves of their own."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/89348195"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/147532174/large.jpg"
+license = "CC BY 4.0"
+author = "Dieter Schulten (dieterschulten)"
+sha256 = "64756c615da3f4b6cf7721545e1f226f9d00aa81bc0b8d30ef87ecbbc57fba37"
+width = 683
+height = 1024
+note = "A ripe club close up: about 25 shiny orange-red berries packed round the top of a smooth pale green stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.4
+source = "https://www.infoflora.ch/de/flora/arum-maculatum.html"
+quote = "15-40 cm hoch."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Arum_maculatum"
+quote = "The leaves of A. maculatum appear in the spring (...) and are 7 to 20 cm long. [Info Flora: \"Blätter breit-pfeilförmig, lang gestielt, 10-20 cm lang, dunkelgrün\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.19
+source = "https://plants.ces.ncsu.edu/plants/arum-maculatum/"
+quote = "The leaves measure 3 to 11 inches tall and 1 to 7.5 inches wide. [Converted from inches]"
+
+[[trait]]
+name = "spathe_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37704"
+quote = "spathe with its lower part wrapped around and concealing the basal part of the spadix, its upper part forming a hood, 10-20(-25)cm, pale yellowish-green, often with purple margin and spots"
+
+[[trait]]
+name = "fruiting_spike_length"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37704"
+quote = "Fruiting spike 3-(5)6cm, consisting of red berries"
+
+[[trait]]
+name = "spadix_to_spathe"
+unit = "ratio"
+min = 0.4
+max = 0.6
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37704"
+quote = "spadix with a purplish (rarely yellow) appendage projecting into the hood, c. 1/2 as long as spathe [Range set around the one half that is given]"

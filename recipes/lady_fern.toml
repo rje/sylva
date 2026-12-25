@@ -1,0 +1,75 @@
+# Sylva Species Recipe — Lady Fern (Athyrium filix-femina) (fern family)
+# Units: lengths/heights/radii in meters; angles of [fern] in radians; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/lady_fern.toml.
+id = "lady_fern"
+display_name = "Lady Fern (Athyrium filix-femina)"
+family = "fern"
+solver = "fern"
+variant = "lady_fern"
+default_seed = 61212
+season = "summer"                 # when people know it
+
+[growth]
+height = 0.72                     # top of the tallest frond (m)
+crown_radius = 0.09               # the fronds stand this close together: one shuttlecock from a short upright stem
+crown_base = 0.0
+trunk_radius = 0.010              # the stem at the foot, under the ground
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 1.1
+gust = 0.35
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "fibrous_fern"
+base_color = [0.11, 0.070, 0.035]
+crevice_color = [0.050, 0.030, 0.016]
+upper_color = [0.20, 0.115, 0.050]
+roughness = 0.9
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: fronds are drawn from [fern]
+deciduous = true
+leaf_length = 0.020
+leaf_width = 0.0055
+twig_length = 0.8
+summer_color = [0.066, 0.150, 0.028]
+spring_color = [0.110, 0.225, 0.040]
+autumn_color = [0.270, 0.190, 0.060]
+sss_color = [0.42, 0.68, 0.12]
+roughness = 0.55
+
+# Fine lacy light green fronds, narrowed to both ends, that rise in a loose shuttlecock and arch over. They die at the first frost.
+[fern]
+stand = "colony"                  # with a small crown_radius the fronds come from one point
+fronds = 13
+croziers = 0.35
+rise = 1.30
+nod = 0.12
+droop = 0.95
+stalk = 0.22
+stalk_radius = 0.0026
+stalk_color = [0.20, 0.22, 0.07]
+rachis_color = [0.22, 0.29, 0.09]
+hair_color = [0.16, 0.085, 0.035]
+pinna = 0.25
+widest = 0.42
+foot = 0.34
+tip = 1.55
+lowest = 0.0
+spacing = 0.155
+lean = 0.22
+pinna_tip = 1.7
+pinnule = [0.17, 0.15]            # lobed pinnules, 1.5 to 2.5 cm long
+divided_from = 1.0
+leaflet = [0.0065, 0.0040]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.55, 0.92]
+frond_count = [10, 17]
+stipe_diameter = [0.0042, 0.0062]
