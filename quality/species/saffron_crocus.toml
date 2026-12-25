@@ -1,0 +1,146 @@
+species = "Crocus sativus"
+genus = "Crocus"
+name = "Saffron crocus"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Not known wild; its nearest wild relative grows in Greece. Grown on dry, sunny, stony fields in Iran, Kashmir, Afghanistan, Morocco and Spain."
+spacing_m = [0.08, 0.15]
+
+[look]
+habit = "A small tuft straight from the ground without a visible stem: in October one to three large cups per corm on pale tubes, only as high as a hand, among or just ahead of a bunch of upright thin leaves. Corms stand close, so old plants make clumps of cups."
+branching = "None: leaves and flower tubes come together out of white papery sheaths at the ground."
+bark = "none"
+leaves = "Like fine grass: 1.5 to 3 mm wide, dark green with a pale stripe along the middle, in upright bunches of 5 to 11 from a white sheath; short at flowering time, up to 40 cm long and lying over by spring."
+flowers_fruit = "October to November: six pointed-oval petals of 2.5 to 5 cm, lilac-purple with darker veins and a dark violet throat, opening wide in the sun; three yellow anthers; one style that parts into three deep red, thread-like stigmas about 3 cm long, wider at the end, which hang out of the flower between the petals. It sets no seed."
+seasons = "October: leaves and flowers. Winter to April: only leaves, growing longer. May: they wither. Summer: nothing above the ground."
+recognise = ["three long, deep red threads that hang out of the flower", "lilac cups with dark veins and a dark throat, in autumn", "thin grass-like leaves with a pale stripe, there at flowering time", "flowers straight from the ground"]
+confused_with = "Autumn crocus (Colchicum, poisonous) has six stamens, short pale styles and no leaves when it flowers; spring crocuses flower in February to April and have short yellow or orange stigmas inside the cup."
+
+[build]
+closest = "autumn_crocus"
+parts = ["leaf", "flower"]
+hard = "Stigmas that hang over the rim without cutting through the petals; dark veins; leaves of 2 mm."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/18621164"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28500558/large.jpg"
+license = "CC BY 4.0"
+author = "Юрий Данилевский (Yuriy Danilevsky) (yuriydanilevsky)"
+sha256 = "d72ae25da84f5d50c6cc6e39e2b2b392bc29892fd13414b458f705e0fbdc31f4"
+width = 1024
+height = 978
+note = "Clump in full flower: lilac cups packed together above short leaves and white sheaths, red threads hanging out."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/18621164"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28500571/large.jpg"
+license = "CC BY 4.0"
+author = "Юрий Данилевский (Yuriy Danilevsky) (yuriydanilevsky)"
+sha256 = "21b0fedecf19e9c0c9c8db1e22a608ccd7eee25baa80e0b3d26f3c8205dac895"
+width = 1024
+height = 768
+note = "Garden group: open flowers beside upright bunches of thin dark leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/247956969"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/442955060/large.jpeg"
+license = "CC BY 4.0"
+author = "Denis Bastianelli (dbastia)"
+sha256 = "395eca23999e586652f3ae725700c5b3faf2c8e793b494bf6a8a0aad32480cdb"
+width = 990
+height = 1024
+note = "One cup with a bunch of thin, grass-like leaves from a white sheath."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/189249280"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/331466601/large.jpeg"
+license = "CC BY 4.0"
+author = "Юрий Данилевский (Yuriy Danilevsky) (yuriydanilevsky)"
+sha256 = "8df6d12ee72dd30b49b374437faa167469bdc30a49838aa079575c052be2870a"
+width = 1024
+height = 972
+note = "Open flower: six petals with darker veins, dark throat, three yellow anthers and three long red stigmas over one petal."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/406005749"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/745860069/large.jpg"
+license = "CC BY 4.0"
+author = "Julia Henning (ningningning)"
+sha256 = "7ff6cdbeb9dd69838c8c56f8623fca6606ade604ea2b6b3bdcea6fd7011d9298"
+width = 768
+height = 1024
+note = "Flower from the side: funnel on a pale tube, stigmas hanging down outside between the petals."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/409701222"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/753361026/large.jpg"
+license = "CC BY 4.0"
+author = "Юрий Данилевский (Yuriy Danilevsky) (yuriydanilevsky)"
+sha256 = "6942ae602f95bbfc60e666d067333f68484dec014a1e8e9f7abadf304afe8388"
+width = 1024
+height = 1024
+note = "Flower in autumn among many fresh thin leaves, one stigma hanging far out."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://plantuse.plantnet.org/en/Crocus_sativus_(PROSEA)"
+quote = "A small bulbous perennial plant, 10-30 cm tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Saffron"
+quote = "each up to 40 cm (16 in) in length [reached after flowering; the lower end, at flowering time, is judged from the photos]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0015
+max = 0.003
+source = "https://plantuse.plantnet.org/en/Crocus_sativus_(PROSEA)"
+quote = "Leaves grass-like, 1.5-2(-3) mm broad"
+
+[[trait]]
+name = "tepal_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://plantuse.plantnet.org/en/Crocus_sativus_(PROSEA)"
+quote = "6 segments of 2.5-5 cm × 1-2 cm"
+
+[[trait]]
+name = "tepal_width"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://plantuse.plantnet.org/en/Crocus_sativus_(PROSEA)"
+quote = "6 segments of 2.5-5 cm × 1-2 cm"
+
+[[trait]]
+name = "stigma_length"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://plantuse.plantnet.org/en/Crocus_sativus_(PROSEA)"
+quote = "3 brilliant orange-red stigmas, 2.5-3.5 cm long"
+
+[[trait]]
+name = "leaves_per_corm"
+unit = "count"
+min = 5
+max = 11
+source = "https://plants.ces.ncsu.edu/plants/crocus-sativus/"
+quote = "5-11 linear upright green leaves"

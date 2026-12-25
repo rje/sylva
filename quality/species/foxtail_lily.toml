@@ -1,0 +1,138 @@
+species = "Eremurus robustus"
+genus = "Eremurus"
+name = "Foxtail lily"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Stony slopes and mountain meadows of the Tien Shan and Pamir in Central Asia, green in spring and dry in summer; also grown in sunny well-drained gardens."
+spacing_m = [0.6, 1.2]
+
+[look]
+habit = "A rosette of broad upright straps at the ground, and out of its middle a single bare, stout, straight stem of 2 to 3 m whose upper third to half is one long tapering candle of flowers. The leaves are already yellowing or withered when it flowers."
+branching = "None; one stem from each crown."
+bark = "none"
+leaves = "Strap-shaped, up to 120 cm long and 10 cm wide, tapering to a point, keeled, thick, blue-green to bright green, upright then arching over; soon yellow from the tips."
+flowers_fruit = "May to June: 700 to 800 pale pink to nearly white stars about 4 cm across, with a brown blotch at the foot of the petals and long stamens with yellow anthers, on stalks that are longest at the bottom. They open from below upward, so that open flowers sit under a long cone of brownish-pink buds. Then round green pods the size of a cherry."
+seasons = "March: a fat pointed bud breaks the ground. April to May: rosette. May to June: flowers. July to August: dry stem with pods, no leaves. Then nothing until spring."
+recognise = ["a single stem taller than a person with one long tapering candle of flowers", "pale pink stars below, pink-brown buds above", "broad blue-green straps in one rosette, yellowing at flowering time", "long thin stalks and stamens that make the candle fluffy"]
+confused_with = "Red hot poker has hanging orange tubes and stays green; sea squill flowers in autumn without leaves and is half as tall; great mullein has woolly leaves and yellow flowers."
+
+[build]
+closest = "red_hot_poker"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Hundreds of separate stars on one stem; leaves that dry from the tip while it flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/363340258"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/663235791/large.jpg"
+license = "CC0 1.0"
+author = "Алексей Ябс (alexey_yabs)"
+sha256 = "9d00c35b744f04dec0b098370e28da0c57459d20d251c9a70e22eb8571998cef"
+width = 472
+height = 1024
+note = "Plant on a mountain slope: rosette with yellowing tips, long bare stem, candle of flowers higher than the grass."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/164377278"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/284405833/large.jpg"
+license = "CC BY 4.0"
+author = "Alexander Dubynin (alexanderdubynin)"
+sha256 = "05f68ae3a2f7bef92530ba306c167832326f41c10e82f43cd790b886538b18d1"
+width = 1024
+height = 1024
+note = "Withering rosette of long straps lying down round the young flower spike."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/356455131"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/650034385/large.jpg"
+license = "CC BY 4.0"
+author = "Alexander Dubynin (alexanderdubynin)"
+sha256 = "c0b562463ec018f8637e2e0e999115a2e9d68fd2da1799d5e008940535e044b1"
+width = 1024
+height = 1024
+note = "Rosette in April: upright, keeled, blue-green straps with long points."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/214648315"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/379420691/large.jpeg"
+license = "CC BY 4.0"
+author = "Maxim Shashkov (max_carabus)"
+sha256 = "011ddedfb96168bb8cd711090048673becef35fd369d1d65adaad27190588460"
+width = 768
+height = 1024
+note = "Broad young leaves in the sun, thick and hollowed, with the flower bud in the middle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/164377278"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/284405840/large.jpg"
+license = "CC BY 4.0"
+author = "Alexander Dubynin (alexanderdubynin)"
+sha256 = "61257496f1f6c9a3510e16ccbce0d16bfa3e2f514948c3b189229ab76ffcea3b"
+width = 1024
+height = 1024
+note = "Open pale pink stars with yellow anthers below, brownish-pink buds on long stalks above."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/384878081"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/704568559/large.jpg"
+license = "CC BY 4.0"
+author = "Dr. Alexey Yakovlev (botalex)"
+sha256 = "dd6adfea5bd96424e84ba3881a817ad0dc6d1e20830fd8f7f32a0d76e2dcea4f"
+width = 732
+height = 1024
+note = "Fruiting stem: round green pods on thin stalks standing out from a dry axis."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Eremurus_robustus"
+quote = "a very tall, narrow plant with a stem 6–10 ft (1.8–3.0 m) high"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 1.2
+source = "https://en.wikipedia.org/wiki/Eremurus_robustus"
+quote = "leaves up to 48 in (120 cm) in length and 4 in (10 cm) in width [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Eremurus_robustus"
+quote = "leaves up to 48 in (120 cm) in length and 4 in (10 cm) in width [the lower end is judged from the photos]"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://en.wikipedia.org/wiki/Eremurus_robustus"
+quote = "The inflorescence grows to 4 ft (1.2 m) in length [the lower end is judged from the photos]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.035
+max = 0.045
+source = "https://en.wikipedia.org/wiki/Eremurus_robustus"
+quote = "many deep to pale pink or white flowers, 4 cm (1.6 in) across [half a centimetre allowed to either side]"
+
+[[trait]]
+name = "flowers_per_raceme"
+unit = "count"
+min = 700
+max = 800
+source = "https://en.wikipedia.org/wiki/Eremurus_robustus"
+quote = "the flowers themselves, numbering some 700 to 800 per inflorescence"

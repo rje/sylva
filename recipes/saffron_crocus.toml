@@ -1,0 +1,177 @@
+# Sylva Species Recipe — Saffron Crocus (Crocus sativus) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/saffron_crocus.toml.
+id = "saffron_crocus"
+display_name = "Saffron Crocus (Crocus sativus)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 80331
+season = "autumn"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.17                      # top of the tallest stem (m)
+crown_radius = 0.09
+crown_base = 0.0
+trunk_radius = 0.0017                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.015
+rate = 1.6
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.72, 0.68, 0.72]
+crevice_color = [0.396, 0.374, 0.396]
+upper_color = [0.72, 0.68, 0.72]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.17
+leaf_width = 0.0024
+twig_length = 0.3
+summer_color = [0.045, 0.11, 0.035]
+spring_color = [0.05, 0.12, 0.036]
+autumn_color = [0.045, 0.115, 0.036]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.45
+
+# A tight group of corms in autumn: lilac cups with darker veins straight out of the ground, out of which three long dark red stigmas hang,
+# among thin grass-like leaves with a pale stripe. The leaves go on growing until spring and are gone in summer.
+[forb]
+seasons = ["leafy", "cut", "bloom", "leafy"]
+dry_color = [0.34, 0.26, 0.12]
+ripe_dry = 0.0
+foot = 0.036
+veins = [0.0, 1.0, 0.0]
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.80], [0.3, 0.3, 1.0], [0.7, 0.7, 0.9], [0.92, 0.92, 0.5], [1.0, 1.0, 0.0]]
+bend = 36.0
+late = 1.5
+fold = 14.0
+twist = 24.0
+dry_tips = 0.0
+rib_color = [0.55, 0.62, 0.50]
+rib = [0.9, 0.7]
+grid = [14, 2]
+
+[[forb.tuft]]
+leaf = "blade"
+count = 5.0
+leaves = 8.0
+rise = [58.0, 84.0]
+scale = [0.8, 1.0]
+radius = 0.0035
+lean = [1.0, 8.0]
+variants = 4
+
+[[forb.stem]]                        # flower tubes
+count = 7.0
+height = [0.44, 0.66]
+radius = [1.25, 0.95]
+color = [0.70, 0.67, 0.63]
+tip_color = [0.34, 0.16, 0.48]
+lean = [2.0, 16.0]
+bow = 8.0
+bow_span = [0.45, 1.0]
+crooked = 0.02
+variants = 5
+[[forb.stem.head]]
+kind = "single"
+open = "cup"
+bud = "bud"
+shown = [0.0, 0.86]
+stray = 8.0
+
+[[forb.bloom.cup.petals]]
+at = [0.0, 120.0, 240.0]
+size = [0.0440, 0.0190]
+shape = [[0.0, 0.26], [0.15, 0.44], [0.38, 0.84], [0.60, 1.0], [0.80, 0.86], [0.93, 0.50], [1.0, 0.10]]
+radius = [0.002, 0.002]
+height = [0.0, 0.0]
+rise = [64.0, 64.0]
+bend = [32.0, 32.0]
+late = 0.8
+cup = 24.0
+vary = 0.05
+twist = 8.0
+color = [0.32, 0.145, 0.56]
+foot_color = [0.20, 0.055, 0.33]
+foot = 0.22
+grid = [16, 9]
+spots = { count = 13, size = 0.00028, from = 0.10, to = 0.88, reach = 0.88, long = 26.0, color = [0.20, 0.07, 0.40] }
+[[forb.bloom.cup.petals]]
+at = [60.0, 180.0, 300.0]
+size = [0.0440, 0.0170]
+shape = [[0.0, 0.26], [0.15, 0.44], [0.38, 0.84], [0.60, 1.0], [0.80, 0.86], [0.93, 0.50], [1.0, 0.10]]
+radius = [0.0014, 0.0014]
+height = [0.0006, 0.0006]
+rise = [70.0, 70.0]
+bend = [32.0, 32.0]
+late = 0.8
+cup = 24.0
+vary = 0.05
+twist = 8.0
+color = [0.32, 0.145, 0.56]
+foot_color = [0.20, 0.055, 0.33]
+foot = 0.22
+grid = [16, 9]
+spots = { count = 13, size = 0.00028, from = 0.10, to = 0.88, reach = 0.88, long = 26.0, color = [0.20, 0.07, 0.40] }
+[[forb.bloom.cup.petals]]            # three long dark red stigmas that rise in the cup and hang out between the petals
+at = [30.0, 150.0, 270.0]
+size = [0.0400, 0.0030]
+shape = [[0.0, 0.26], [0.45, 0.36], [0.72, 0.62], [0.93, 1.0], [1.0, 0.82]]
+radius = [0.0005, 0.0005]
+height = [0.0080, 0.0080]
+rise = [84.0, 84.0]
+bend = [138.0, 138.0]
+late = 1.0
+cup = 70.0
+vary = 0.08
+twist = 10.0
+color = [0.47, 0.010, 0.006]
+foot_color = [0.62, 0.10, 0.012]
+foot = 0.25
+grid = [14, 3]
+[[forb.bloom.cup.florets]]          # three yellow stamens
+count = 3.0
+core = [0.0013, 0.0003]
+height = 0.0020
+from = 84.0
+to = 90.0
+fan = 0.14
+length = [0.0210, 0.0210]
+width = 0.0021
+shape = [0.4, 0.5, 1.0]
+color = [0.72, 0.52, 0.30]
+tip_color = [0.80, 0.50, 0.03]
+sides = 4
+[[forb.bloom.bud.petals]]
+count = 6.0
+size = [0.0380, 0.0130]
+shape = [[0.0, 0.36], [0.2, 0.66], [0.45, 1.0], [0.70, 0.84], [0.90, 0.40], [1.0, 0.06]]
+radius = [0.0020, 0.0020]
+rise = [80.0, 80.0]
+bend = [-22.0, -22.0]
+cup = 60.0
+vary = 0.03
+color = [0.30, 0.13, 0.50]
+foot_color = [0.24, 0.08, 0.38]
+foot = 0.35
+grid = [12, 7]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.135, 0.20]
+leaf_length = [0.13, 0.22]
+leaf_width = [0.0018, 0.0029]
+stem_count = [4, 7]
