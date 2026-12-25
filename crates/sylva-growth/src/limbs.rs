@@ -398,7 +398,7 @@ impl Tree<'_> {
             let off = (self.edge(up(y), side, 0.60) * r.range(0.78, 1.0) - 0.16 * share).max(0.02 * share);
             let out = Vec3::new(side.cos(), 0.0, side.sin());
             let end = self.middle(graph, y) + out * off;
-            let line = [foot, (foot + end) * 0.5 - Vec3::Y * (0.03 * share), end];
+            let line = [foot, (foot + end) * 0.5 - Vec3::Y * (0.03 * share).min(foot.distance(end) * 0.15), end];
             let own = lin.child(k, 0xB3);
             let r1 = (0.0034 * share).min(thick * 0.9);
             let (rads, ups) = ([r1, r1 * 0.85, r1 * 0.6], [Vec3::Y; 3]);
@@ -447,6 +447,15 @@ fn fork(nodes: &mut Nodes, seats: &[(Vec3, Vec3)], from: usize, r: &mut LineageR
     while let Some(pick) = (0..waiting.len()).min_by(|&a, &b| near[waiting[a]].0.total_cmp(&near[waiting[b]].0)) {
         let i = waiting.swap_remove(pick);
         let ((seat, face), mut on) = (seats[i], near[i].1);
+        // Nothing grows back the way it came: it leaves from further down instead.
+        while on > from {
+            let (at, before) = (nodes.0[on].at, nodes.0[nodes.0[on].parent].at);
+            let turn = (at - before).normalize_or_zero().dot((seat - at).normalize_or_zero());
+            if turn > -0.4 || before.distance(seat) < 0.03 {
+                break;
+            }
+            on = nodes.0[on].parent;
+        }
         let foot = nodes.0[on].at;
         let len = foot.distance(seat);
         if len < 0.03 {
@@ -464,6 +473,22 @@ fn fork(nodes: &mut Nodes, seats: &[(Vec3, Vec3)], from: usize, r: &mut LineageR
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shoots_do_not_turn_back() {
+        for (text, ages) in [(include_str!("../../../recipes/swiss_stone_pine.toml"), [0.15, 0.4, 1.0]), (include_str!("../../../recipes/common_juniper.toml"), [0.15, 0.4, 1.0])] {
+            let recipe = SpeciesRecipe::from_toml(text).unwrap();
+            for age in ages {
+                let b = crate::grow_plant(&recipe, recipe.default_seed, age, sylva_core::Season::Summer).branches;
+                for i in 1..b.len() {
+                    for w in b.points(BranchId(i as u32)).windows(3) {
+                        let turn = (w[1] - w[0]).normalize_or_zero().dot((w[2] - w[1]).normalize_or_zero());
+                        assert!(turn > -0.75, "{} at age {age}: branch {i} turns back at {:.2}", recipe.id, w[1]);
+                    }
+                }
+            }
+        }
+    }
 
     #[test]
     fn every_seat_hangs_on_the_limb() {

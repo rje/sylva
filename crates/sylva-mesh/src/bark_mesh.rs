@@ -246,6 +246,19 @@ fn ease_crossed_rings(m: &mut MeshData, base: usize, stride: usize, rings: usize
         }
         m.recompute_normals();
     }
+    // What is left folds however often it is smoothed: it becomes a crease.
+    let sides = stride - 1;
+    let mut loops: Vec<Vec3> = (0..rings * sides).map(|j| m.positions[base + j / sides * stride + j % sides]).collect();
+    let middle: Vec<Vec3> = loops.chunks_exact(sides).map(|l| l.iter().sum::<Vec3>() / sides as f32).collect();
+    crate::parts::uncross(&mut loops, &middle);
+    let core: Vec<Vec3> = loops.iter().enumerate().map(|(j, p)| middle[j / sides].lerp(*p, 0.04)).collect();
+    crate::parts::unfold(&mut loops, &core, sides, [middle[0], middle[rings - 1]], [0.85, 0.3]);
+    for r in 0..rings {
+        for k in 0..stride {
+            m.positions[base + r * stride + k] = loops[r * sides + k % sides];
+        }
+    }
+    m.recompute_normals();
 }
 
 pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &WindTable, draft: bool) -> MeshData {
@@ -621,6 +634,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             let own_length = path(raw_pts);
             // Whether it has come clear of its parent, and its share of its own thickness there.
             let (mut clear, mut seat) = (false, 1.0f32);
+            let mut seated_rings = 0;
             for (ri, &p) in r_pts.iter().enumerate() {
                 let t = ri as f32 / (r_pts.len() - 1).max(1) as f32;
                 let (_tan, r_vec, s_vec) = frames[ri];
@@ -963,6 +977,9 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     let (axis, _, room) = parent.near(at, near, middle);
                     clear |= middle.distance(axis) > room * 1.3 + rad;
                     let gain = if ri > 0 { (r_s[ri] - r_s[ri - 1]) / rad.max(1e-3) * 0.5 } else { 1.0 };
+                    if !clear {
+                        seated_rings = ri + 1;
+                    }
                     let k = if clear { 1.0 } else { fit(&m.positions[from..], middle, |q| seated(parent, at, near, out, foot, q)) };
                     // It wins back its thickness by and by, and so does one that runs along its parent for good.
                     let past = crate::mushroom::smooth(r_s[ri] / near * 2.0 - 1.0);
@@ -984,6 +1001,22 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
 
             // Recompute smooth body normals + stitch seam + blend child collar normals smoothly into parent!
             ease_crossed_rings(&mut m, base_v, ring_stride, r_pts.len());
+            // That may have moved the foot out of its parent again.
+            if let Some((parent, at, out, near, foot)) = host {
+                let mut moved = false;
+                for ri in (0..seated_rings).filter(|&ri| r_s[ri] < near * 0.5) {
+                    let ring = &mut m.positions[base_v + ri * ring_stride..][..ring_stride];
+                    let middle = ring[..sides].iter().sum::<Vec3>() / sides as f32;
+                    let k = fit(ring, middle, |q| seated(parent, at, near, out, foot, q));
+                    if k < 1.0 {
+                        ring.iter_mut().for_each(|q| *q = middle + (*q - middle) * k);
+                        moved = true;
+                    }
+                }
+                if moved {
+                    m.recompute_normals();
+                }
+            }
             if let Some(plan) = cores[i].first() {
                 // Rings are counted from the start of the branch, not from its hidden root or from where the sculpted part ends.
                 let start = if sdf_trimmed {
@@ -994,12 +1027,15 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                 let along = r_s.iter().map(|s| s + start).collect();
                 drawn.push(Core::drawn(&m.positions[base_v..base_v + r_pts.len() * ring_stride], ring_stride, along));
             }
-            for (ri, &along) in r_s.iter().enumerate().take(r_pts.len()) {
+            for ri in 0..r_pts.len() {
                 let i0 = base_v + ri * ring_stride;
                 let i1 = i0 + sides;
                 let avg = (m.normals[i0] + m.normals[i1]).normalize_or(Vec3::X);
                 m.normals[i0] = avg;
                 m.normals[i1] = avg;
+            }
+            let own_normals = m.normals.clone();
+            for (ri, &along) in r_s.iter().enumerate().take(r_pts.len()) {
                 if fillet_applied && collar_len > 0.0 && along < collar_len
                     && let Some(p_out_n) = parent_out_n_opt {
                         let w = in_collar(along).powf(1.6) * 0.65;
@@ -1011,6 +1047,14 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                             m.normals[vi] = (n * (1.0 - w) + p_out_n * w).normalize_or(n);
                         }
                     }
+            }
+            // Where the bark turns sharply that may still light a face from behind; its corners go back to their own normals.
+            for t in m.indices.as_chunks::<3>().0 {
+                let [a, b, c] = t.map(|v| m.positions[v as usize]);
+                let lit = t.iter().map(|&v| m.normals[v as usize]).sum::<Vec3>();
+                if (b - a).cross(c - a).normalize_or_zero().dot(lit) < -0.3 {
+                    t.iter().for_each(|&v| m.normals[v as usize] = own_normals[v as usize]);
+                }
             }
 
             // Watertight base cap with local planar disk UVs (ZERO stretched UV distortion!)
@@ -1392,6 +1436,25 @@ mod tests {
     use super::*;
 
     /// The top of this birch bends over and hangs well below its highest point. All of it has bark.
+    /// Bark that folds over itself in a tight bend, or takes too much of its shading from its parent, looks turned inside out.
+    #[test]
+    fn bark_of_trees_faces_outward() {
+        let toml = |id: &str| std::fs::read_to_string(format!("{}/../../recipes/{id}.toml", env!("CARGO_MANIFEST_DIR"))).unwrap();
+        for (id, k) in [("sycamore_maple", 1), ("swiss_stone_pine", 1), ("european_spindle", 0), ("twisted_hollow_tree", 0), ("world_tree", 1), ("world_tree", 2)] {
+            let recipe = SpeciesRecipe::from_toml(&toml(id)).unwrap();
+            let seed = recipe.default_seed + k * 7919;
+            let recipe = recipe.individual(seed);
+            let graph = sylva_growth::grow_plant(&recipe, seed, recipe.age, recipe.season);
+            let m = build_skeleton_mesh(&graph, &recipe, &WindTable::new(&graph, &[]), false);
+            let wrong = m.indices.as_chunks::<3>().0.iter().filter(|t| {
+                let [a, b, c] = t.map(|v| m.positions[v as usize]);
+                let lit = t.iter().map(|&v| m.normals[v as usize]).sum::<Vec3>() / 3.0;
+                (b - a).cross(c - a).normalize_or_zero().dot(lit) < -0.2
+            });
+            assert_eq!(wrong.count(), 0, "{id} {k}");
+        }
+    }
+
     fn hollow_tree(k: u64) -> (PlantGraph, Vec<Vec3>) {
         let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/twisted_hollow_tree.toml")).unwrap();
         let seed = recipe.default_seed + k * 7919;
