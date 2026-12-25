@@ -1,0 +1,183 @@
+species = "Robinia pseudoacacia"
+genus = "Robinia"
+name = "Black locust"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Native to the Appalachians and Ozarks; planted and gone wild on dry, sandy and disturbed ground, railway banks and wood edges in Europe, Asia and North America, often in thickets from root shoots."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "An open, uneven, airy tree: a straight or leaning, often forked trunk and a loose, irregular crown of separate feathery clumps with gaps of sky, taller than wide. Old trees are gaunt, with crooked limbs and dead ends."
+branching = "Alternate. Few crooked, upward limbs with zigzag twigs; pairs of short thorns at the leaf scars on young and low shoots, often none on old wood. Limbs brittle, few fine twigs."
+bark = "Grey-brown, very thick, with deep furrows and strong rounded ridges that cross each other like the strands of a rope or a net; begins early, already on thin trunks."
+leaves = "Alternate, feather-like, 15 to 36 cm long: 9 to 19 oval leaflets with rounded ends and smooth edges, 2.5 to 5 cm long, thin and soft, on short stalks, in neat pairs with one at the end. Blue-green above, paler below; they fold down at night."
+flowers_fruit = "May to June: dense hanging chains 10 to 20 cm long of white, strongly scented pea flowers with a yellow spot, all over the crown, just after the leaves open. Flat brown pods 5 to 10 cm that hang on through winter."
+seasons = "Late to leaf, end of April to May. Late May to June: covered in white chains, when people know it best. Summer: light blue-green, airy. October: leaves turn pale yellow or drop green. November to April: bare, dark, crooked, with brown pods."
+recognise = ["Feather leaves of neat, round-ended oval leaflets without teeth", "Hanging chains of white pea flowers in May and June", "Deep, rope-like criss-cross bark", "Pairs of thorns at the buds", "Open, uneven crown of separate clumps"]
+confused_with = "Honey locust (branched thorns on the trunk, much smaller leaflets, long twisted pods, no showy flowers); Japanese pagoda tree (pointed leaflets, green twigs, flowers in August); common ash (opposite leaves, toothed pointed leaflets)."
+
+[build]
+closest = "common_ash"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit", "spine"]
+hard = "Chains of many small pea flowers on a tree. Deep bark whose ridges cross like rope. An uneven, clumped crown with sky in it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/141971163"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/243326747/large.jpeg"
+license = "CC0 1.0"
+author = "Roman A. Lagazyuk (Роман А. Лагазюк) (ro_ko)"
+sha256 = "91665a9a18466d334ad3ed5a02c32d427eadcef911fe7a2f3b6abbb88b404fe1"
+width = 768
+height = 1024
+note = "Old tree by a field in early autumn: thick dark trunk, crooked level limbs, feathery drooping foliage in loose layers, one bare limb at the top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/122735233"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/207839542/large.jpeg"
+license = "CC BY 4.0"
+author = "vrschmalhofer (vrschmalhofer)"
+sha256 = "ffb905d094d88277952d80e1121ae9688791457600730ddb868d97f0b4cff295"
+width = 1024
+height = 683
+note = "Crowns in flower against the sky: narrow, open, zigzag dark limbs going up steeply, dotted all over with white flower bunches between small new leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/270305884"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/486105287/large.jpg"
+license = "CC BY 4.0"
+author = "chrischalfant (chrischalfant)"
+sha256 = "fc4e267607228a9a55bfebd537025f950ddf404d0c3f735e4a4671160fc673b0"
+width = 768
+height = 1024
+note = "Old trunk in low sun: very deep furrows between thick, rough, rope-like ridges that split and join, orange-brown inside."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/106771575"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/179438342/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "8469e7d062bbaad97ab7588f87be825cd1c6acbb875c9bee88f55b574d628ef7"
+width = 768
+height = 1024
+note = "Leaning trunk: grey, thick, interlaced ridges running slightly aslant, deep dark gaps between."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/15352670"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23000643/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "d73dde9dcba23be9489092880660d2db95dc176a2fcf38d97ba57a0b16347218"
+width = 682
+height = 1024
+note = "Feather leaf with about nine pairs of smooth-edged, oval, blunt, blue-green leaflets and one at the end, on a thin pale stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/287089551"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/516178755/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "7ebdfe42951d80a289b5af142be692e21ef8c65bb83179bf0ee5fd0a06036e84"
+width = 768
+height = 1024
+note = "Hanging flower chain: about twenty white pea flowers, each in a reddish cup, loosely round a green stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/103550894"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173336903/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "5065b42c644f6d2c0367c260c3e068a40bb1de71e77356f751ca9abf0402b48a"
+width = 768
+height = 1024
+note = "Bare twig in winter with stout, dark red, sharp thorns in pairs at each bud."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/248390206"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/443807772/large.jpg"
+license = "CC BY 4.0"
+author = "Matt Lavin (mattlavin)"
+sha256 = "c90297d1530e6321e848da20793efe753b4e3bfdd381ff52760d2ad2ffcd515c"
+width = 1024
+height = 768
+note = "Ripe pods hanging in bunches: flat, papery, red-brown, with bumps over the seeds; one yellow leaflet."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12.0
+max = 30.0
+source = "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+quote = "Trees reach a typical height of 12–30 metres (40–100 feet) with a diameter of 0.6–1.2 m (2–4 ft). [Note: US Forest Service Silvics: generally 12 to 18 m, on better sites 30 m]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.76
+source = "https://research.fs.usda.gov/silvics/black-locust"
+quote = "Black locust is a mediumsized tree, generally 12 to 18 m (40 to 60 ft) in height and 30 to 76 cm (12 to 30 in) in diameter."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 10.7
+source = "https://plants.ces.ncsu.edu/plants/robinia-pseudoacacia/"
+quote = "Width: 20 ft. 0 in. - 35 ft. 0 in. [Note: converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.36
+source = "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+quote = "Each leaf is 15–36 cm (6–14 in) long and contains 9–19 leaflets"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 9
+max = 19
+source = "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+quote = "Each leaf is 15–36 cm (6–14 in) long and contains 9–19 leaflets"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+quote = "each being 2.5–5 cm (1–2 in) long and 0.6–2 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.006
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+quote = "each being 2.5–5 cm (1–2 in) long and 0.6–2 cm"
+
+[[trait]]
+name = "flower_cluster_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+quote = "which are typically 10–20 cm (4–8 in) long"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Robinia_pseudoacacia"
+quote = "being a flat and smooth pea-like pod 5–10 cm (2–4 in) long"
