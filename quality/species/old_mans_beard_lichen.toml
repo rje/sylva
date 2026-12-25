@@ -1,0 +1,151 @@
+species = "Usnea dasopoga"
+genus = "Usnea"
+name = "Old man's beard lichen, fishbone beard lichen"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Boughs and trunks of spruce, pine, larch and birch in damp northern and mountain forest with clean air."
+spacing_m = [1.0, 6.0]
+
+[look]
+habit = "A long, soft, grey-green beard that hangs from bark: a few thin threads from one blackened holdfast, hardly thicker below than above, that hang side by side straight down."
+branching = "Four to six main threads fork a few times near the holdfast; along them many short side threads stand out at right angles, like the bones of a fish."
+bark = "none"
+leaves = "None. Threads round, pale grey-green to yellowish green, darker in old parts and black at the very base."
+flowers_fruit = "Rarely any fruit discs; spreads by tiny powdery warts on the threads and by broken pieces."
+seasons = "The same all year; softer and greener when wet, stiff and paler when dry."
+recognise = ["grey-green beard that hangs from boughs", "many short side threads at right angles, like a fish bone", "blackened holdfast", "elastic white core in each thread"]
+confused_with = "Alectoria sarmentosa hangs as long but is smooth, flattened at the forks and has no short side threads and no elastic core. Bryoria is dark brown. Spanish moss (Tillandsia) is a flowering plant with scaly leaves."
+
+[build]
+closest = "reindeer_lichen"
+parts = ["thallus", "trunk", "stem"]
+hard = "Threads thinner than a millimetre with hundreds of side threads, dense enough to read as a beard from metres away."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/99411490"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/165709656/large.jpeg"
+license = "CC0 1.0"
+author = "Erin Springinotic (enspring)"
+sha256 = "c05498a628ed13ec9be67fa1383e582f8d4d75d1b5e4c4bcb988ab4bcb63e3e5"
+width = 768
+height = 1024
+note = "Long beard from a dead bough stub on a trunk, more than twice as long as wide."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/341718364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/622135950/large.jpg"
+license = "CC BY 4.0"
+author = "Марина Садыкова (marina_sad)"
+sha256 = "a438de82f50fdb59afa5b0c6651be087524b68d6ba6f89608c1d5d392b84d694"
+width = 1024
+height = 683
+note = "Single beard under a twig in a grey forest, frayed at the end."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/174279850"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/302754300/large.jpg"
+license = "CC0 1.0"
+author = "Vesa Oikonen (vesaoikonen)"
+sha256 = "e72c6b117eef17c0b192f1437fc44dfaac346e5a287ac93dac78810cc492acdd"
+width = 861
+height = 1024
+note = "Narrow pale one down the bark of a pine, side threads all along."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/63309081"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101583314/large.jpg"
+license = "CC0 1.0"
+author = "Vesa Oikonen (vesaoikonen)"
+sha256 = "135900dee8bf0ceeed91e01e23896ad2447afc2517d562df207d256a4eb99a28"
+width = 1008
+height = 756
+note = "Threads close up (it has no leaves): round, grey-green, with short pointed side threads and tiny white warts."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/195871167"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/344696707/large.jpg"
+license = "CC BY 4.0"
+author = "Валерий Гончарук (tagezi)"
+sha256 = "6720e11fec27bb415e340cfcf54d2fa88fa1ecd998985a31ce1bd8612a55b5b0"
+width = 766
+height = 1024
+note = "Beard under a birch twig: straight parallel threads that thin out below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/36504826"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57711660/large.jpeg"
+license = "CC0 1.0"
+author = "Nicolás Tamargo (reosarevok)"
+sha256 = "3fc1f2913e3d772999c1a81e79b2216c3d9f04cc2f103b1e4691a0eca2f1ba3f"
+width = 1024
+height = 768
+note = "Two beards on dead spruce twigs."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/72434941"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/118099243/large.jpeg"
+license = "CC0 1.0"
+author = "Алексей Ябс (alexey_yabs)"
+sha256 = "53f94a5ebda618b0c80ecc80639a0c30008cb611e06b4d4c5300222de2cbd0e7"
+width = 768
+height = 1024
+note = "Winter: the same beard over snow, dry and yellowish."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/229116846"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/406663723/large.jpeg"
+license = "CC BY 4.0"
+author = "Teemu Kurppa (t-mu)"
+sha256 = "d765ca0bb0706c2e873d7356eb9298d3fa7ec6ced4dfee2919dad4fd3c13b760"
+width = 1024
+height = 945
+note = "Holdfast on bark: black foot, threads that part just below it."
+
+[[trait]]
+name = "beard_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://britishlichensociety.org.uk/sites/default/files/Parmeliaceae.pdf"
+quote = "Thallus to 30 cm long, pendent, often rather narrow [min for young ones is judged from the photos]"
+
+[[trait]]
+name = "branch_diameter"
+unit = "m"
+min = 0.0002
+max = 0.0006
+source = "https://britishlichensociety.org.uk/sites/default/files/Parmeliaceae.pdf"
+quote = "branches rather thin, 0.2–0.6 mm diam., mostly even in thickness"
+
+[[trait]]
+name = "fibril_length"
+unit = "m"
+min = 0.001
+max = 0.01
+source = "https://britishlichensociety.org.uk/sites/default/files/Parmeliaceae.pdf"
+quote = "usually with many short (to 1 cm long) fibrils arising at right-angles from the main branches [min judged from the photos]"
+
+[[trait]]
+name = "main_branches"
+unit = "count"
+min = 4
+max = 6
+source = "https://britishlichensociety.org.uk/sites/default/files/Parmeliaceae.pdf"
+quote = "composed of 4-6 main branches arising from the point of attachment"
+
+[[trait]]
+name = "main_branches_extremes"
+unit = "count"
+min = 2
+max = 30
+source = "https://britishlichensociety.org.uk/sites/default/files/Parmeliaceae.pdf"
+quote = "very variable regarding the number of main branches (2–30)"

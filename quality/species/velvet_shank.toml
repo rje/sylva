@@ -1,0 +1,151 @@
+species = "Flammulina velutipes"
+genus = "Flammulina"
+name = "Velvet shank"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dead and dying broadleaf wood such as elm, willow and ash: stumps, logs, wounds of living trunks."
+spacing_m = [0.5, 4.0]
+
+[look]
+habit = "Clumps of small, shining orange caps on dead wood in winter, often several clumps along one crack in the bark. Stems start sideways and bend upright, so that the caps lie level in tiers."
+branching = "Several to many stems from one place, bent near the foot."
+bark = "none"
+leaves = "None. Cap smooth, sticky, shining, orange to orange-brown, darker in the middle and paler at the finely lined margin; at first a bun, then flat."
+flowers_fruit = "The mushroom is the fruit body. Gills cream to pale orange, rather wide apart. Stem tough, yellowish at the top, from the foot upward covered with dark brown to black velvet. No ring."
+seasons = "Late autumn to spring; one of the few mushrooms that stand frost, so best seen from November to March."
+recognise = ["shining sticky orange caps", "dark velvety stem, pale at the top", "clumps on dead broadleaf wood", "in winter", "no ring"]
+confused_with = "Honey fungus has a ring and scales and comes in autumn. Sulphur tuft is yellow with green-grey gills. Deadly webcap (Galerina marginata) has a ring, brown spores and grows mostly on conifers."
+
+[build]
+closest = "shiitake"
+parts = ["stem", "cap", "trunk"]
+hard = "The wet shine of the cap; the change from yellow to black velvet along the stem; clumps that hang from the side of the wood and turn upright."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/6557402"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8315537/large.jpeg"
+license = "CC BY 4.0"
+author = "Alice Shanks (alice_shanks)"
+sha256 = "5a41073bb4aa84128e81de659866a4c57498e5f1b9aa0a4df8b77f8937fa760e"
+width = 1024
+height = 695
+note = "Clump on a branch in side view: many thin stems, orange caps with pale rims."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/169114137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/293164118/large.jpeg"
+license = "CC0 1.0"
+author = "Caroline Edwards (caroline1426)"
+sha256 = "e1f98044ae370d7e56977d242f67eb0756f2c748fbb29c43aadfdc3a83eb3433"
+width = 768
+height = 1024
+note = "Round bunch on a trunk from below: orange caps, gills, dark stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/328480947"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/595240482/large.jpg"
+license = "CC0 1.0"
+author = "Aaron W. (puppyy)"
+sha256 = "16e312f1e7e7d731a616c03f10507255d5fac1be8bb3aa764eb3cff7333c92cc"
+width = 768
+height = 1024
+note = "Wet shining caps in tiers on a mossy trunk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/328236719"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594790155/large.jpg"
+license = "CC BY 4.0"
+author = "Katie Muldowney (pushy)"
+sha256 = "dd0e072dfba3f127cac9f9792d4b59921ba936e80044208ea6aa852731142369"
+width = 768
+height = 1024
+note = "From below (a mushroom has no leaves; these are the gills): cream gills, stem yellow at the top and black below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/120552444"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/203908364/large.jpeg"
+license = "CC BY 4.0"
+author = "Grey Smith (grey)"
+sha256 = "b58ed588d83975d8f1985c88d4714590c5f219920d7a5d455acedd88128a72a5"
+width = 1024
+height = 768
+note = "Bright orange, slimy caps under a log, wavy at the edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/119181523"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/201446572/large.jpeg"
+license = "CC BY 4.0"
+author = "William Harland (william-harland)"
+sha256 = "ed553a4896e0d239d9834adcdb2927a8055441c0cec6f7a518deae5557f68dfe"
+width = 1024
+height = 858
+note = "Large cushion of a hundred caps at the foot of a tree."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/328236719"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594747196/large.jpg"
+license = "CC BY 4.0"
+author = "Katie Muldowney (pushy)"
+sha256 = "e16ba613ccc1a2a06e04150c2426d87eab249b02c56aa30075402cf5ac169e9f"
+width = 1024
+height = 768
+note = "Three caps on a log among fallen oak leaves, flat and shining."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/9327584"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12651540/large.jpeg"
+license = "CC0 1.0"
+author = "Sigrid Jakob (sigridjakob)"
+sha256 = "3a79db093bd64560cd7e4cce12c472b27643b133887aaa8604e9ab13baa57288"
+width = 1024
+height = 1024
+note = "Two small groups under a branch, yellow-brown with paler margins."
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://de.wikipedia.org/wiki/Gemeiner_Samtfu%C3%9Fr%C3%BCbling"
+quote = "Der faserig zähe, im Alter hohle, ringlose Stiel ist 3–10 cm lang, oben gelblich, unten dunkelbraun bis olivschwarz, samtfilzig [min from mushroomexpert.com: Stem: 2–5 cm long; 3–10 mm thick]"
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.01
+max = 0.06
+source = "https://www.mushroomexpert.com/flammulina_velutipes.html"
+quote = "Cap: 1–6 cm across; convex, becoming broadly convex or flat; sticky when fresh; bald"
+
+[[trait]]
+name = "cap_diameter_germany"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://de.wikipedia.org/wiki/Gemeiner_Samtfu%C3%9Fr%C3%BCbling"
+quote = "Die Fruchtkörper bilden 2–10 cm breite, dünnfleischige und schmierig-klebrige Hüte von honiggelber bis rotbrauner Farbe mit dunklerer Mitte."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.003
+max = 0.01
+source = "https://www.mushroomexpert.com/flammulina_velutipes.html"
+quote = "Stem: 2–5 cm long; 3–10 mm thick; equal or larger towards base; tough"
+
+[[trait]]
+name = "spore_length"
+unit = "m"
+min = 5e-06
+max = 1e-05
+source = "https://www.mushroomexpert.com/flammulina_velutipes.html"
+quote = "Spores 5–10 x 2.5–3.5 µm; subcylindric to elongated-ellipsoid; smooth"

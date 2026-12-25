@@ -1,0 +1,151 @@
+species = "Fomes fomentarius"
+genus = "Fomes"
+name = "Tinder fungus"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Trunks of living, dying and dead broadleaf trees: mostly birch in the north, beech farther south, oak round the Mediterranean."
+spacing_m = [1.0, 8.0]
+
+[look]
+habit = "Hard, thick brackets shaped like a horse's hoof, one or many on one trunk, one above the other. Each year a new, wider layer grows below the last. After the trunk falls new growth turns level again."
+branching = "None."
+bark = "none"
+leaves = "None. Upper side a hard smooth crust, pale to dark grey or brown, with broad ridges and fine zones all round; the growing margin is blunt, rounded, whitish to tan."
+flowers_fruit = "The bracket is the fruit body. Underside flat, cream to light brown, with fine round pores, 2 to 3 in a millimetre. Broadly fixed to the bark, no stem."
+seasons = "All year; fruit bodies live up to thirty years and grow from early summer to autumn."
+recognise = ["hoof shape, as thick as it is wide", "hard grey crust with level ridges", "blunt pale rim at the bottom", "flat brown pore face", "on birch or beech trunks"]
+confused_with = "Birch polypore (Fomitopsis betulina) is smooth, pale and soft, without ridges. Red-belted bracket (Fomitopsis pinicola) has a red or orange band and drops. Artist's bracket (Ganoderma applanatum) is flat and wide."
+
+[build]
+closest = "oyster_mushroom"
+parts = ["cap", "trunk"]
+hard = "A thick bell cut off flat at the bottom, with yearly ridges, joined to the bark without a gap."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/414197317"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/762458177/large.jpg"
+license = "CC BY 4.0"
+author = "Полина Полежанкина (sowjaka)"
+sha256 = "2754ce6db3469ff1106b011cec0080c17cd9f0213445756bf5af1795c7b9d8b3"
+width = 768
+height = 1024
+note = "Two brackets grown together on a white birch, grey ridged crust, tan rims, some snow."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/82856223"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/136023328/large.jpg"
+license = "CC BY 4.0"
+author = "richyfourtytwo (richyfourtytwo)"
+sha256 = "0d6c5545b4800b07fda7fb719223d698c0e569309cadf9ff937403e3495b025d"
+width = 1024
+height = 909
+note = "Young thick one on birch: grey top, cream and rust zone, whitish rounded margin."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/405026155"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/743881456/large.jpg"
+license = "CC BY 4.0"
+author = "Thomas Boe (thomas_boe)"
+sha256 = "ed50bb97f2f6c75bba6cc30213a6c494b89c6721966a732a8a68b835d14359ad"
+width = 1024
+height = 768
+note = "Front view: pale bell with cream and buff ridges on dark bark."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/16519459"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/24866333/large.jpeg"
+license = "CC BY 4.0"
+author = "Karim Haddad (karimhaddad)"
+sha256 = "fc4214ae1dd580e01362f9aee7d9be32129bd00485989ac719b1038270e6b64a"
+width = 794
+height = 596
+note = "From below (it has no leaves; this is the pore face): flat, light brown, finely pored."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/416188088"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/766431559/large.jpg"
+license = "CC BY 4.0"
+author = "guywallbanks (guywallbanks)"
+sha256 = "60aad43f46ac3818932413d73e8bdc061ff5fa5e7ec8c1abd6de5dd108aedeb5"
+width = 576
+height = 1024
+note = "Dead birch with some twenty dark hooves up the trunk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/160494456"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/277336635/large.jpg"
+license = "CC BY 4.0"
+author = "Brian Henderson (stinkenroboter)"
+sha256 = "a50fac687901ef7c52612517b0231f72a03638341e1aec1223b5904916904fe0"
+width = 1024
+height = 683
+note = "Side view: stepped ridges, black when wet, white growing edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/76711908"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/125466670/large.jpg"
+license = "CC BY 4.0"
+author = "M. Squire (bluebead)"
+sha256 = "e690969d2ca2fea2f8a3edac932f98012c8639fe6854583d42e31446a7fb4b46"
+width = 1024
+height = 1024
+note = "Old hoof close up: many narrow grey, brown and olive zones."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/278385209"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/499861396/large.jpeg"
+license = "CC BY 4.0"
+author = "Heiko Weber (run4)"
+sha256 = "a17a852ed7f6a228a7adf7b00a2b29577082351d2197426de6ed0de87d3fde68"
+width = 473
+height = 1024
+note = "On beech: wrinkled dark crust, wide tan pore face bulging below it."
+
+[[trait]]
+name = "cap_width"
+unit = "m"
+min = 0.05
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Fomes_fomentarius"
+quote = "a fruit body of between 5 and 45 centimetres (2.0 and 17.7 in) across, 3 and 25 cm (1.2 and 9.8 in) wide and 2 and 25 cm (0.8 and 9.8 in) thick"
+
+[[trait]]
+name = "cap_depth"
+unit = "m"
+min = 0.03
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Fomes_fomentarius"
+quote = "a fruit body of between 5 and 45 centimetres (2.0 and 17.7 in) across, 3 and 25 cm (1.2 and 9.8 in) wide and 2 and 25 cm (0.8 and 9.8 in) thick"
+
+[[trait]]
+name = "cap_thickness"
+unit = "m"
+min = 0.02
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Fomes_fomentarius"
+quote = "a fruit body of between 5 and 45 centimetres (2.0 and 17.7 in) across, 3 and 25 cm (1.2 and 9.8 in) wide and 2 and 25 cm (0.8 and 9.8 in) thick"
+
+[[trait]]
+name = "crust_thickness"
+unit = "m"
+min = 0.001
+max = 0.002
+source = "https://en.wikipedia.org/wiki/Fomes_fomentarius"
+quote = "The hard crust is from 1 to 2 mm (0.04 to 0.08 in) thick, and covers the tough flesh."
+
+[[trait]]
+name = "tube_length"
+unit = "m"
+min = 0.002
+max = 0.007
+source = "https://en.wikipedia.org/wiki/Fomes_fomentarius"
+quote = "The pores are circular, and there are 2–3 per millimetre. The tubes are 2 to 7 mm (0.08 to 0.28 in) long and a rusty brown colour."

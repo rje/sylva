@@ -1,0 +1,127 @@
+# Sylva Species Recipe — Tinder Fungus (Fomes fomentarius) (fungi family)
+# Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
+# Sizes come from the sources in quality/species/tinder_fungus.toml. The parts and what grows on them are in [assembly].
+id = "tinder_fungus"
+display_name = "Tinder Fungus (Fomes fomentarius)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 30269
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.85
+season = "autumn"
+
+[growth]
+height = 1.0
+crown_radius = 0.26
+crown_base = 0.0
+trunk_radius = 0.1
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "birch_lenticel"
+base_color = [0.62, 0.58, 0.52]
+crevice_color = [0.279, 0.261, 0.234]
+upper_color = [0.62, 0.58, 0.52]
+roughness = 0.85
+
+[foliage]                         # not used: a fungus has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.24, 0.22, 0.19]
+spring_color = [0.24, 0.22, 0.19]
+autumn_color = [0.24, 0.22, 0.19]
+sss_color = [0.36, 0.33, 0.285]
+roughness = 0.5
+
+# Hard grey hooves, each year's growth a ridge below the last, on the broken trunk of a dead birch.
+[assembly]
+veins = "plain"
+seedling = 0.6
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.0
+width = 0.20
+uneven = 0.2
+profile = [[0.0, -0.04], [1.35, -0.04], [1.16, 0.02], [1.04, 0.09], [1.0, 0.4], [0.94, 0.95], [0.86, 0.985], [0.5, 0.99], [0.0, 0.985]]
+curl = [4, 4]
+wiggle = 1.5
+lumps = [0.03, 4]
+furrows = [0.003, 0]
+ragged = 0.35
+sides = 110
+rings = 130
+tile = 0.30
+color = [0.56, 0.52, 0.455]
+foot_color = [0.10, 0.088, 0.075]
+foot_to = 0.16
+valley_color = [0.12, 0.105, 0.09]
+tip_color = [0.34, 0.24, 0.145]
+tip_from = 0.965
+mottle = 0.35
+grows = [
+  { part = "hoof", count = [[4, 5]], from = 0.24, to = 0.88, turn = 48, lean = [90, 90], upright = 1.0, size = [0.72, 1.0], sink = 0.22, jitter = 0.5 },
+  { part = "young_hoof", count = [[2, 3]], from = 0.34, to = 0.78, turn = 100, lean = [90, 90], upright = 1.0, size = [0.7, 1.0], sink = 0.12, jitter = 0.8 },
+]
+
+[[assembly.part]]
+name = "hoof"
+shape = "turned"
+material = "flesh"
+variants = 5
+length = 0.125
+width = 0.195
+uneven = 0.5
+profile = [[0.0, 0.05], [0.45, 0.03], [0.82, 0.0], [0.93, 0.02], [0.99, 0.08], [1.0, 0.15], [0.975, 0.26], [0.92, 0.40], [0.83, 0.56], [0.69, 0.73], [0.50, 0.88], [0.27, 0.975], [0.0, 1.0]]
+lobes = { count = [1, 1], depth = 0.80, gap = 0.62, lift = 0.0 }
+joints = { every = [0.011, 0.023], depth = 0.045, wide = 0.75 }
+lumps = [0.022, 5]
+sides = 96
+rings = 84
+color = [0.135, 0.123, 0.108]
+old_color = [0.095, 0.088, 0.080]
+bands = { count = 19, color = [0.045, 0.036, 0.029], wide = 0.42, uneven = 0.45, fade = 0.0 }
+under_color = [0.20, 0.135, 0.075]
+edge_color = [0.23, 0.145, 0.075]
+edge = 0.022
+mottle = 0.3
+[[assembly.part]]
+name = "young_hoof"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.06
+width = 0.095
+uneven = 0.6
+profile = [[0.0, 0.05], [0.45, 0.03], [0.80, 0.0], [0.94, 0.04], [1.0, 0.16], [0.97, 0.34], [0.86, 0.58], [0.66, 0.80], [0.36, 0.96], [0.0, 1.0]]
+lobes = { count = [1, 1], depth = 0.80, gap = 0.62, lift = 0.0 }
+joints = { every = [0.012, 0.018], depth = 0.05, wide = 0.75 }
+lumps = [0.012, 5]
+sides = 72
+rings = 44
+color = [0.165, 0.125, 0.085]
+bands = { count = 11, color = [0.065, 0.040, 0.025], wide = 0.42, uneven = 0.4, fade = 0.0 }
+under_color = [0.25, 0.175, 0.10]
+edge_color = [0.31, 0.215, 0.12]
+edge = 0.08
+mottle = 0.3
+
+# Each seed draws its own trunk from these ranges; the hooves on it are of all ages and sizes.
+[individuals]
+height = [0.85, 1.2]
+hoof_width = [0.16, 0.23]

@@ -1,0 +1,168 @@
+# Sylva Species Recipe — Common Morel (Morchella esculenta) (fungi family)
+# Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
+# Sizes come from the sources in quality/species/common_morel.toml. The parts and what grows on them are in [assembly].
+id = "common_morel"
+display_name = "Common Morel (Morchella esculenta)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 30241
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.75
+season = "spring"
+
+[growth]
+height = 0.115
+crown_radius = 0.075
+crown_base = 0.0
+trunk_radius = 0.013
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.17, 0.14]
+crevice_color = [0.09, 0.0765, 0.063]
+upper_color = [0.2, 0.17, 0.14]
+roughness = 0.85
+
+[foliage]                         # not used: a fungus has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.42, 0.28, 0.12]
+spring_color = [0.42, 0.28, 0.12]
+autumn_color = [0.42, 0.28, 0.12]
+sss_color = [0.63, 0.42, 0.18]
+roughness = 0.5
+
+# A honeycomb head on a hollow whitish stem, with a younger one beside it. The pits are open cups that stand wall to wall on the head.
+[assembly]
+veins = "plain"
+seedling = 0.45
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "stem", arrange = "ground", count = [[1, 1]], lean = [1, 6], jitter = 0.3 },
+  { part = "young_stem", arrange = "ground", count = [[1, 2]], reach = [0.052, 0.085], lean = [3, 11], size = [1.0, 0.78], jitter = 0.7, clear = 1.0 },
+]
+
+[[assembly.part]]
+name = "stem"
+shape = "turned"
+material = "flesh"
+variants = 0
+stretch = true
+length = 0.050
+width = 0.032
+uneven = 0.3
+profile = [[0.0, -0.15], [0.86, -0.15], [1.0, 0.0], [0.94, 0.18], [0.78, 0.42], [0.74, 0.75], [0.80, 1.0], [0.66, 1.08], [0.0, 1.08]]
+lobes = { count = [5, 7], depth = 0.14, gap = 0.9, lift = 0.0 }
+lumps = [0.020, 9]
+curl = [5, 5]
+sides = 64
+rings = 40
+color = [0.55, 0.46, 0.33]
+foot_color = [0.52, 0.42, 0.28]
+foot_to = 0.3
+valley_color = [0.48, 0.38, 0.25]
+mottle = 0.2
+grows = [{ part = "cap", arrange = "tip", sink = 0.0, upright = 0.4, lean = [0, 6], jitter = 0.3 }]
+
+[[assembly.part]]
+name = "cap"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.066
+width = 0.046
+uneven = 0.4
+profile = [[0.0, 0.0], [0.45, -0.01], [0.72, -0.02], [0.88, 0.06], [0.98, 0.20], [1.0, 0.36], [0.93, 0.55], [0.78, 0.74], [0.56, 0.90], [0.30, 0.985], [0.0, 1.0]]
+lumps = [0.02, 4]
+sides = 48
+rings = 40
+color = [0.085, 0.043, 0.016]
+grows = [{ part = "pit", arrange = "surface", count = [[64, 72]], from = 0.17, to = 0.995, lean = [0, 7], roll = [84, 96], size = [0.92, 1.12], jitter = 0.06, sink = 0.13, bake = true }]
+
+# One pit: a dark hollow with a pale, uneven wall.
+[[assembly.part]]
+name = "pit"
+shape = "turned"
+material = "flesh"
+length = 0.0070
+width = 0.0192
+uneven = 0.4
+flat = 0.80
+profile = [[0.0, -0.4], [0.90, -0.4], [0.97, 0.4], [1.0, 0.82], [0.96, 0.97], [0.89, 1.0], [0.82, 0.90], [0.72, 0.48], [0.52, 0.16], [0.0, 0.04]]
+lobes = { count = [5, 6], depth = 0.07, gap = 0.95, lift = 0.02 }
+wave = [3, 0.02]
+sides = 22
+rings = 15
+color = [0.40, 0.265, 0.115]
+foot_color = [0.085, 0.043, 0.016]
+foot_to = 0.95
+mottle = 0.35
+
+[[assembly.part]]
+name = "young_stem"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.032
+width = 0.028
+uneven = 0.4
+profile = [[0.0, -0.15], [0.86, -0.15], [1.0, 0.0], [0.92, 0.22], [0.78, 0.5], [0.78, 0.8], [0.84, 1.0], [0.66, 1.1], [0.0, 1.1]]
+lobes = { count = [4, 6], depth = 0.12, gap = 0.9, lift = 0.0 }
+lumps = [0.020, 8]
+sides = 48
+rings = 28
+color = [0.58, 0.50, 0.37]
+foot_color = [0.54, 0.44, 0.30]
+foot_to = 0.35
+mottle = 0.2
+grows = [{ part = "young_cap", arrange = "tip", sink = 0.0, upright = 0.3, lean = [0, 6], jitter = 0.3 }]
+[[assembly.part]]
+name = "young_cap"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.042
+width = 0.036
+uneven = 0.4
+profile = [[0.0, 0.0], [0.45, -0.01], [0.74, -0.02], [0.90, 0.07], [0.99, 0.22], [1.0, 0.38], [0.92, 0.58], [0.77, 0.77], [0.54, 0.92], [0.30, 0.985], [0.0, 1.0]]
+lumps = [0.02, 4]
+sides = 40
+rings = 30
+color = [0.060, 0.038, 0.018]
+grows = [{ part = "young_pit", arrange = "surface", count = [[52, 60]], from = 0.17, to = 0.995, lean = [0, 7], roll = [84, 96], size = [0.92, 1.12], jitter = 0.06, sink = 0.12, bake = true }]
+[[assembly.part]]
+name = "young_pit"
+shape = "turned"
+material = "flesh"
+length = 0.0052
+width = 0.0150
+uneven = 0.4
+flat = 0.80
+profile = [[0.0, -0.4], [0.90, -0.4], [0.97, 0.4], [1.0, 0.80], [0.95, 0.96], [0.87, 1.0], [0.79, 0.90], [0.68, 0.48], [0.49, 0.16], [0.0, 0.06]]
+lobes = { count = [5, 6], depth = 0.07, gap = 0.95, lift = 0.02 }
+wave = [3, 0.02]
+sides = 20
+rings = 14
+color = [0.33, 0.245, 0.14]
+foot_color = [0.060, 0.038, 0.018]
+foot_to = 0.95
+mottle = 0.3
+
+# Each seed draws its own group from these ranges, inside those of quality/species.
+[individuals]
+height = [0.095, 0.145]
+cap_width = [0.036, 0.056]

@@ -1,0 +1,140 @@
+species = "Morchella esculenta"
+genus = "Morchella"
+name = "Common morel"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "On the ground in open broadleaf woods, old orchards, parks, gardens and disturbed places, often on limy soil; alone or in groups."
+spacing_m = [0.1, 1.5]
+
+[look]
+habit = "An egg-shaped to bluntly conical sponge on a thick pale stem; cap and stem are one hollow body. Cap and stem are about equally long."
+branching = "None."
+bark = "none"
+leaves = "None. The cap is a net of ridges round deep, irregular pits, like a honeycomb. Ridges paler than the pits: cream, yellow-brown or grey-brown; young caps are tightly packed and greyer."
+flowers_fruit = "The fruit body bears its spores in the pits. Stem white to pale yellow, finely granular, wider and folded at the foot; the cap's lower edge is joined to it without an overhang."
+seasons = "Spring only: April and May in most of Europe, February to July elsewhere, later in the mountains."
+recognise = ["head like a honeycomb or sponge", "pits irregular, ridges paler than the pits", "thick whitish hollow stem", "cap joined to the stem at its lower edge", "in spring"]
+confused_with = "False morel (Gyromitra esculenta) has brain-like folds and no pits, and is red-brown. Black morels have dark ridges in upright rows. Stinkhorn is slimy, with a white bag at the foot."
+
+[build]
+closest = "porcini"
+parts = ["stem", "cap"]
+hard = "A net of raised ridges with deep hollows between them, on a rounded body."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/44492457"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70541962/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Ebner (mondseeirrsee)"
+sha256 = "f23189fbb118c8587068e8826fd7111cff6ecff1dd9d51f794fdded6df2e1cac"
+width = 768
+height = 1024
+note = "Grown one from close by: egg-shaped cap, pale grey-brown ridges, deep darker pits, white stem folded at the foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/78710964"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/128847108/large.jpeg"
+license = "CC0 1.0"
+author = "Radosław Puchałka (radoslawpuchalka)"
+sha256 = "9746be39c5323b9f2c22238c77e76ae164a5475b53755d64cdfb4b5cb5c7c60e"
+width = 769
+height = 1024
+note = "In spring herbs: round brown cap on a short cream stem, about as high as the cap."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/249501694"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/446014878/large.jpeg"
+license = "CC0 1.0"
+author = "Philip Precey (philip_precey)"
+sha256 = "75afbcc625aae729c57d839a8b5a04525403713e7a7badfa278905c37e7237fc"
+width = 683
+height = 1024
+note = "Tall orange-brown cap with angular pits that are higher than wide, smooth pale stem."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/8848024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11890763/large.jpg"
+license = "CC BY 4.0"
+author = "Drepanostoma (martinbishop)"
+sha256 = "388f6824bc562e2c8d59b1d4707f15f7596fdd1ad292d3490651d9031b902f52"
+width = 1024
+height = 683
+note = "Pits close up (it has no leaves; this is its spore layer): thick rounded ridges that meet in threes, smooth bowls between them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/154692233"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/267319280/large.jpeg"
+license = "CC0 1.0"
+author = "Влад (vlad_lysenko)"
+sha256 = "bfe999ab330ed254142f12a03ed350323ec6b36c27ba7d54e2a40a64b25a32c6"
+width = 578
+height = 1024
+note = "Dark grey-brown young one, conical, with lighter ridges."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/144069801"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/247193451/large.jpg"
+license = "CC BY 4.0"
+author = "Jamie O'Neill (swimjamie)"
+sha256 = "e8691bf4f6c5795456bfe4cbc3521c9a8ecd60739434918356f0fb6c9a83c507"
+width = 1024
+height = 768
+note = "Foot of the stem beside a tape: about 7 cm wide, folded and pitted, cream."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/351463310"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/641386561/large.jpg"
+license = "CC BY 4.0"
+author = "vuikaan (vuikaan)"
+sha256 = "ecbd9f2137594582803d4950d21aea1105fc6ccd0cb1c7d0a673f2017e9d9e12"
+width = 768
+height = 1024
+note = "Pale yellow one in grass and last year's leaves, in side light."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.04
+max = 0.19
+source = "https://en.wikipedia.org/wiki/Morchella_esculenta"
+quote = "The pitted yellow-brown caps measure 2–7 centimetres (1–3 inches) broad by 2–10 cm (1–4 in) tall ... The hollow stem is typically 2–9 cm (1–3+1⁄2 in) long by 2–5 cm (1–2 in) thick [sum of cap and stem]"
+
+[[trait]]
+name = "cap_height"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Morchella_esculenta"
+quote = "typically about 2–7 centimetres (1–3 inches) broad by 2–10 cm (1–4 in) tall."
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Morchella_esculenta"
+quote = "typically about 2–7 centimetres (1–3 inches) broad by 2–10 cm (1–4 in) tall."
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.02
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Morchella_esculenta"
+quote = "generally about 2–9 cm (1–3+1⁄2 in) long by 2–5 cm (1–2 in) thick."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Morchella_esculenta"
+quote = "generally about 2–9 cm (1–3+1⁄2 in) long by 2–5 cm (1–2 in) thick."

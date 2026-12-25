@@ -1,0 +1,151 @@
+species = "Trametes versicolor"
+genus = "Trametes"
+name = "Turkey tail"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dead wood of broadleaf trees such as beech and oak: stumps, logs, fallen and standing trunks."
+spacing_m = [0.5, 4.0]
+
+[look]
+habit = "Crowds of thin, tough, half-round fans in overlapping tiers, all level, on the side of dead wood; on top of a stump they form rosettes. Neighbours grow into one another."
+branching = "None."
+bark = "none"
+leaves = "None. Upper side velvety, with many narrow rings of brown, rust, grey, blue-grey and nearly black; the growing edge is always the palest, cream to white, thin and wavy."
+flowers_fruit = "The bracket is the fruit body. Underside white to cream with tiny round pores, 3 to 6 in a millimetre, no gills. No stem."
+seasons = "All year; at its best in autumn and winter. Old ones fade and turn green with algae."
+recognise = ["thin leathery fans in overlapping tiers", "many narrow rings of different colours", "pale wavy edge", "white underside with fine pores"]
+confused_with = "Stereum hirsutum and S. ostrea (false turkey tail) are orange and have a smooth underside without pores. Tinder fungus is thick and hoof-shaped. Oyster mushroom is soft and has gills."
+
+[build]
+closest = "oyster_mushroom"
+parts = ["cap", "trunk"]
+hard = "Rings of three or more colours on one fan; fans that merge with their neighbours."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/17714364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/27005174/large.jpg"
+license = "CC0 1.0"
+author = "Ken Kneidel (kenkneidel)"
+sha256 = "ec68970e95268061624c17e453c0b58e12193c455201e01c33f46e623329bf2b"
+width = 956
+height = 1024
+note = "Stump from above, ringed by dozens of overlapping blue-grey fans with buff rims."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/21964832"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/34077564/large.jpg"
+license = "CC BY 4.0"
+author = "Juli Mallett (caladri)"
+sha256 = "613d2d0cd332120c2e413afc47b6d3f29f4f1cbc7b109dc9ad7669d4752e0d4a"
+width = 768
+height = 1024
+note = "Side of a trunk covered with level tiers of thin fans, dark rings and white rims."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/96503798"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/160331967/large.jpg"
+license = "CC BY 4.0"
+author = "Christine Young (christineyoung)"
+sha256 = "dbc71cb0abefc9c63d287175a78a19dcc98e180fd5224a62caffcdcdd9f2cee2"
+width = 1024
+height = 819
+note = "Upper side close up (it has no leaves): blue, rust and buff rings, scalloped tan edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/141315186"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/242078900/large.jpg"
+license = "CC BY 4.0"
+author = "Henry Miller (henrymillerplants)"
+sha256 = "b5184e082b759725f453ab1ba44c544b7e2b938e8fb72fe818e1ac1706c57bc9"
+width = 768
+height = 1024
+note = "Underside in the hand: white, finely pored, faint rays."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/252312572"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/451625786/large.jpg"
+license = "CC0 1.0"
+author = "eth (eth)"
+sha256 = "674b2eb86f71bc8d9c9998b14da1b27e50e587268b257ef05dd3ceef779e33aa"
+width = 1024
+height = 769
+note = "Mossy stump with loose tiers of brown fans with pale rims, some not yet grown together."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/180505230"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/314434270/large.jpg"
+license = "CC BY 4.0"
+author = "Dan MacNeal (dan_macneal)"
+sha256 = "3b4f59f74adc75dea8d5556dc11bb51d5a52038fbb137a6ae11a99a573d11096"
+width = 768
+height = 1024
+note = "Dense brown rosettes with pure white margins on a log."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/332734581"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/603917034/large.jpg"
+license = "CC BY 4.0"
+author = "florawhite (florawhite)"
+sha256 = "4701fba2ce6d304ff77e16a7bc9259341e35183b471586b62e5921a118870047"
+width = 1024
+height = 768
+note = "Large fan, dark grey in the middle, then rust and cream rings."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/17683693"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/26948793/large.jpeg"
+license = "CC0 1.0"
+author = "Yann Kemper (kemper)"
+sha256 = "6b5ec045244cd64aadadc68b2af429f43a75a9a937e8706cfa8c086f32bbd462"
+width = 1024
+height = 768
+note = "Edge and pore layer enlarged: about 2 mm thick, round pores."
+
+[[trait]]
+name = "cap_width"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://www.mushroomexpert.com/trametes_versicolor.html"
+quote = "Cap: 2–8 cm across; 1–4 cm deep; 1–2 mm thick; plano-convex to flat [max from first-nature.com: Caps can be up to 10cm in diameter]"
+
+[[trait]]
+name = "cap_depth"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://www.mushroomexpert.com/trametes_versicolor.html"
+quote = "Cap: 2–8 cm across; 1–4 cm deep; 1–2 mm thick; plano-convex to flat"
+
+[[trait]]
+name = "cap_thickness"
+unit = "m"
+min = 0.001
+max = 0.003
+source = "https://www.first-nature.com/fungi/trametes-versicolor.php"
+quote = "These brackets are 1 to 3mm thick."
+
+[[trait]]
+name = "pores_per_m"
+unit = "per_m"
+min = 3000
+max = 6000
+source = "https://www.mushroomexpert.com/trametes_versicolor.html"
+quote = "with 3–6 or more tiny pores per mm; tubes up to 1.5 mm deep. [converted from per mm]"
+
+[[trait]]
+name = "spore_length"
+unit = "m"
+min = 4e-06
+max = 6e-06
+source = "https://www.first-nature.com/fungi/trametes-versicolor.php"
+quote = "Curved cylindrical (sausage-like!), smooth, 4-6 x 1.5-2.5µm; inamyloid."

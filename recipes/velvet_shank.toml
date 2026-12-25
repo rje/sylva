@@ -1,0 +1,170 @@
+# Sylva Species Recipe — Velvet Shank (Flammulina velutipes) (fungi family)
+# Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
+# Sizes come from the sources in quality/species/velvet_shank.toml. The parts and what grows on them are in [assembly].
+id = "velvet_shank"
+display_name = "Velvet Shank (Flammulina velutipes)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 30293
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.3
+season = "winter"
+
+[growth]
+height = 0.17
+crown_radius = 0.3
+crown_base = 0.0
+trunk_radius = 0.06
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "furrowed_oak"
+base_color = [0.2, 0.17, 0.14]
+crevice_color = [0.09, 0.0765, 0.063]
+upper_color = [0.2, 0.17, 0.14]
+roughness = 0.85
+
+[foliage]                         # not used: a fungus has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.45, 0.17, 0.02]
+spring_color = [0.45, 0.17, 0.02]
+autumn_color = [0.45, 0.17, 0.02]
+sss_color = [0.675, 0.255, 0.03]
+roughness = 0.5
+
+# Clumps of slimy orange caps on a dead elm or willow branch in winter; the tough stems are pale at the top and clad in dark brown velvet below.
+[assembly]
+veins = "plain"
+seedling = 0.55
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "log", arrange = "ground", count = [[1, 1]], reach = [-0.30, -0.30], raise = [0.050, 0.050], lean = [90, 90], jitter = 0.0 }]
+
+[[assembly.part]]
+name = "log"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.62
+width = 0.105
+uneven = 0.15
+profile = [[0.0, 0.0], [0.55, 0.0], [0.93, 0.0], [1.0, 0.006], [1.0, 0.25], [0.95, 0.6], [0.92, 0.992], [0.86, 1.0], [0.5, 1.0], [0.0, 1.0]]
+wiggle = 4
+lumps = [0.05, 3]
+furrows = [0.005, 0]
+ragged = 0.10
+sides = 96
+rings = 140
+tile = 0.22
+color = [0.085, 0.070, 0.056]
+valley_color = [0.03, 0.025, 0.02]
+foot_color = [0.27, 0.19, 0.115]
+foot_to = 0.05
+tip_color = [0.27, 0.19, 0.115]
+tip_from = 0.955
+top_color = [0.05, 0.080, 0.018]
+top = [0.2, 0.2]
+mottle = 0.5
+grows = [
+  { part = "sheaf", arrange = "surface", count = [[26, 29]], from = 0.12, to = 0.90, facing = 0.25, lean = [0, 14], upright = 0.45, size = [0.8, 1.1], jitter = 0.7, sink = 0.05, clear = 0.9 },
+]
+
+[[assembly.part]]
+name = "sheaf"
+length = 0.09
+width = 0.05
+grows = [
+  { part = "stem", arrange = "ground", count = [[11, 15]], reach = [0.001, 0.014], lean = [3, 52], size = [1.08, 0.58], jitter = 0.5, clear = 0.36 },
+  { part = "button", arrange = "ground", count = [[2, 4]], reach = [0.009, 0.019], lean = [22, 58], size = [1.0, 0.6], jitter = 0.8, clear = 0.5 },
+]
+
+[[assembly.part]]
+name = "stem"
+shape = "stem"
+curl = [4, 34]
+material = "flesh"
+variants = 8
+length = 0.050
+width = 0.0056
+uneven = 0.6
+outline = [[0.0, 1.0], [0.3, 1.0], [0.8, 0.9], [1.0, 1.05]]
+seek = 0.0
+wiggle = 3
+sides = 14
+rings = 18
+color = [0.115, 0.048, 0.016]
+foot_color = [0.018, 0.010, 0.006]
+foot_to = 0.60
+tip_color = [0.52, 0.30, 0.085]
+tip_from = 0.66
+mottle = 0.3
+grows = [{ part = "cap", arrange = "tip", sink = 0.0, upright = 0.55, lean = [0, 12], jitter = 0.4 }]
+
+[[assembly.part]]
+name = "cap"
+shape = "turned"
+material = "flesh"
+variants = 7
+length = 0.0125
+width = 0.044
+uneven = 0.8
+profile = [[0.0, -0.05], [0.13, -0.05], [0.17, 0.18], [0.36, 0.16], [0.64, 0.02], [0.86, -0.14], [0.955, -0.20], [0.99, -0.14], [1.0, 0.0], [0.97, 0.18], [0.88, 0.42], [0.70, 0.68], [0.46, 0.88], [0.22, 0.98], [0.0, 1.0]]
+ribs = { count = [40, 46], depth = 0.035, sharp = 0.8, from = 0.12, to = 0.45 }
+wave = [3, 0.025]
+sides = 180
+rings = 32
+color = [0.47, 0.150, 0.012]
+old_color = [0.38, 0.105, 0.009]
+under_color = [0.62, 0.45, 0.215]
+valley_color = [0.38, 0.24, 0.09]
+edge_color = [0.60, 0.28, 0.050]
+edge = 0.14
+tip_color = [0.27, 0.062, 0.006]
+tip_from = 0.60
+mottle = 0.2
+
+[[assembly.part]]
+name = "button"
+shape = "stem"
+material = "flesh"
+variants = 2
+length = 0.020
+width = 0.0045
+uneven = 0.6
+curl = [18, 18]
+sides = 10
+rings = 8
+color = [0.23, 0.105, 0.032]
+foot_color = [0.030, 0.015, 0.008]
+foot_to = 0.6
+grows = [{ part = "button_cap", arrange = "tip", sink = 0.0, bake = true }]
+[[assembly.part]]
+name = "button_cap"
+shape = "turned"
+material = "flesh"
+length = 0.0085
+width = 0.0125
+profile = [[0.0, -0.05], [0.40, -0.05], [0.66, -0.12], [0.92, -0.08], [1.0, 0.10], [0.94, 0.42], [0.72, 0.76], [0.38, 0.96], [0.0, 1.0]]
+sides = 20
+rings = 14
+color = [0.50, 0.165, 0.012]
+tip_color = [0.28, 0.065, 0.006]
+tip_from = 0.6
+
+# Each seed draws its own group from these ranges; the caps on it are of all ages and sizes.
+[individuals]
+cap_width = [0.034, 0.050]
+stem_length = [0.044, 0.058]
