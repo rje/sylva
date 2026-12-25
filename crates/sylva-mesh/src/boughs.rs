@@ -141,6 +141,38 @@ fn cut(asset: &GeneratedAsset, size: usize, level: usize, metres: f32) -> Vec<Bu
     groups
 }
 
+/// The same for a plant whose branches are not on record, such as a shrub: neighbours in space, on one limb if the plant has any.
+fn cut_in_place(asset: &GeneratedAsset, size: usize, level: usize, metres: f32) -> Vec<Bunch> {
+    let org = &asset.graph.organs;
+    let hold = |i: usize| {
+        let p = asset.wind.organ(i);
+        asset.wind.holder(p.row, p.g, asset.graph.lod_sizes()[level])
+    };
+    let held: Vec<(u32, f32)> = (0..org.len()).map(hold).collect();
+    // Once nothing else helps, limbs that hang side by side share their cards.
+    let any = metres >= asset.graph.height();
+    let mut limbs: BTreeMap<u32, Vec<usize>> = BTreeMap::new();
+    let big = crate::lod::big_pieces(asset);
+    for (i, h) in held.iter().enumerate().filter(|(i, _)| !big[*i]) {
+        limbs.entry(if any { 0 } else { h.0 }).or_default().push(i);
+    }
+    let mut todo: Vec<Vec<usize>> = limbs.into_values().collect();
+    let mut out = Vec::new();
+    while let Some(mut own) = todo.pop() {
+        let far = own.iter().fold((f32::MAX, f32::MIN), |(l, h), &i| (l.min(held[i].1), h.max(held[i].1)));
+        if own.len() < 2 || (own.len() <= size && (any || far.1 - far.0 <= asset.wind.span(held[own[0]].0, metres))) {
+            out.push(Bunch { organs: own, wood: Vec::new() });
+            continue;
+        }
+        let (lo, hi) = own.iter().fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), &i| (l.min(org.position[i]), h.max(org.position[i])));
+        let axis = (hi - lo).max_position();
+        own.sort_by(|&a, &b| org.position[a][axis].total_cmp(&org.position[b][axis]).then(a.cmp(&b)));
+        let half = own.split_off(own.len() / 2);
+        todo.extend([own, half]);
+    }
+    out
+}
+
 /// The frame a group is matched in: x across, y along its length and outward, z out of its flat side and upward.
 /// `frame` sets it when the group has a natural one.
 fn fit(asset: &GeneratedAsset, samples: &[Vec<Vec3>], bunch: Bunch, frame: Option<Mat3>) -> Option<Group> {
@@ -248,12 +280,39 @@ pub fn plan_rows(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
     let (org, mut plan) = (&asset.graph.organs, Plan::default());
     let samples = sample(asset);
     let rows = rows(asset);
-    for (level, &avail) in cards.iter().enumerate() {
-        let mut size = ROW[level];
-        while rows.iter().map(|r| r.len().div_ceil(size)).sum::<usize>() * CARDS_PER_ROW[level] > avail && size < org.len() {
-            size += 1;
+    let reach: Vec<f32> = samples.iter().map(|s| s.iter().map(|p| p.length()).fold(0.0, f32::max)).collect();
+    // A stretch ends where the row has bent away from a straight line by more than its parts would hide.
+    let stretches = |size: usize| {
+        let mut out: Vec<&[usize]> = Vec::new();
+        for row in &rows {
+            let mut from = 0;
+            for to in 1..=row.len() {
+                let bent = || {
+                    let (a, b) = (org.position[row[from]], org.position[row[to]]);
+                    let along = (b - a).normalize_or_zero();
+                    row[from..to].iter().any(|&i| {
+                        let v = org.position[i] - a;
+                        (v - along * v.dot(along)).length()
+                    } > 0.5 * reach[org.proto_id[i].0 as usize] * org.scale[i].max_element())
+                };
+                if to == row.len() || to - from == size || bent() {
+                    out.push(&row[from..to]);
+                    from = to;
+                }
+            }
         }
-        let groups = rows.iter().flat_map(|row| row.chunks(size)).filter_map(|organs| {
+        out
+    };
+    for (level, &avail) in cards.iter().enumerate() {
+        let (mut size, most) = (ROW[level], avail / CARDS_PER_ROW[level]);
+        let mut all = stretches(size);
+        while all.len() > most && size < ROW[3] {
+            size += 1;
+            all = stretches(size);
+        }
+        // What is still too much is thinned evenly.
+        let n = all.len();
+        let groups = all.into_iter().enumerate().filter(|(i, _)| n <= most || (*i as f64 * 0.618_034).fract() * (n as f64) < most as f64).filter_map(|(_, organs)| {
             let mean = |f: &dyn Fn(usize) -> Vec3| organs.iter().map(|&i| f(i)).sum::<Vec3>() / organs.len() as f32;
             let out = mean(&|i| org.matrix(i).y_axis.truncate().normalize_or_zero()).normalize_or(Vec3::Y);
             let along = org.position[organs[organs.len() - 1]] - org.position[organs[0]];
@@ -283,9 +342,13 @@ fn sample(asset: &GeneratedAsset) -> Vec<Vec<Vec3>> {
 pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
     let org = &asset.graph.organs;
     let mut plan = Plan::default();
-    if asset.graph.branches.len() < 2 {
+    // Fronds and blades follow their own stems, and a carpet has to stay whole.
+    let stems = asset.graph.limbs.is_none() && asset.prototypes.iter().any(|p| p.stem.is_some());
+    let branched = asset.graph.branches.len() > 1;
+    if !branched && (stems || asset.graph.patch.is_some()) {
         return plan;
     }
+    let cut = if branched { cut } else { cut_in_place };
     let samples = sample(asset);
     for (level, &avail) in cards.iter().enumerate() {
         if org.len() * 2 <= avail {

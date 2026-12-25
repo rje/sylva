@@ -108,7 +108,7 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     let direct = (asset.graph.organs.len() <= 64 && !patch) || asset.prototypes.is_empty();
     let src = SourceTextures::new(asset);
     let bounds = crate::impostor::measure_bounds(asset);
-    let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset) };
+    let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset, &bounds) };
     let maps = stage.shade(vec![&sky.scene]);
     let shine = stage.plant(asset, &maps, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
     let tall = [0.0, asset.graph.height().max(0.1)];
@@ -121,10 +121,10 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, false));
         (levels, None)
     } else {
-        let cards = crate::cards::card_budgets(asset);
+        let cards = crate::cards::card_budgets(asset, stage.all_body);
         let boughs = if stage.all_body { crate::boughs::plan_rows(asset, cards) } else { crate::boughs::plan(asset, cards) };
         let mut atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs);
-        let mut levels = build_card_lods(asset, recipe, &atlas, &boughs);
+        let mut levels = build_card_lods(asset, recipe, &atlas, &boughs, stage.all_body);
         levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, true));
         match_light(asset, &src, &mut atlas, &stage, &shine, &glows, &mut levels);
         (levels, Some(atlas))
@@ -171,17 +171,11 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     }
 }
 
-/// Whether the plant is one stout body, like a cactus, that everything else merely grows on. The stub of rootstock under a
-/// fern or a tuft of grass has no branches either, but it is not the plant.
-fn is_all_body(asset: &GeneratedAsset) -> bool {
-    let size = |lo: Vec3, hi: Vec3| (hi - lo).max(Vec3::splat(1e-4));
-    let body = asset.skeleton_mesh.positions.iter().fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), p| (l.min(*p), h.max(*p)));
-    let whole = asset.graph.organs.position.iter().fold(body, |(l, h), p| (l.min(*p), h.max(*p)));
-    let reach = crate::impostor::measure_bounds(asset);
-    asset.graph.branches.len() <= 1
-        && !asset.skeleton_mesh.is_empty()
-        && (size(body.0, body.1) / size(whole.0, whole.1)).min_element() > 0.8
-        && size(body.0, body.1).length() > 1.4 * reach.radius
+/// Whether the plant is one stout body, like a cactus, that everything else merely grows on: most of what one sees of it from the
+/// side is body, or would be without its spines. The canes of a shrub and the trunk of a palm reach as far, but do not fill the plant.
+fn is_all_body(asset: &GeneratedAsset, bounds: &crate::impostor::Bounds) -> bool {
+    const FILLS: f32 = 0.9;
+    asset.graph.branches.len() <= 1 && !asset.skeleton_mesh.is_empty() && crate::cards::body_share(asset, bounds.center, bounds.radius) > FILLS
 }
 
 /// Give the two far levels of a plant that is mostly solid a baked skin in place of its small parts.
@@ -317,10 +311,10 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
     };
     let (_, flat, through, sent, sent_up) = {
         let tex = [MipTex::colour(&atlas.albedo), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss)];
-        let bark = src.bark(asset);
-        let parts: Vec<_> = levels.iter().map(|l| (l.mesh.split_by_material(0), l.mesh.split_by_material(1))).collect();
+        let (bark, accent) = (src.bark(asset), src.accent());
+        let parts: Vec<_> = levels.iter().map(|l| (no_cards(&l.mesh), l.mesh.split_by_material(1))).collect();
         let draw = |gb: &mut crate::raster::GBuffer, (wood, cards): &(MeshData, MeshData), normal: Option<&MipTex>| {
-            gb.draw(wood, None, Mat4::IDENTITY, Vec3::ONE, &bark);
+            gb.draw_body(wood, None, [&bark, &accent]);
             let card = BakeMaterial {
                 tint_range: (0.0, 4.2), albedo: Some(&tex[0]), normal, orm: Some(&tex[1]), sss: Some(&tex[2]), alpha_cut: CARD_ALPHA_CUTOFF, two_sided: true, ..src.leaf(asset)
             };
@@ -373,22 +367,20 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
 
     // Now region by region.
     let tex = [MipTex::colour(&atlas.albedo), MipTex::new(&atlas.normal), MipTex::new(&atlas.orm), MipTex::new(&atlas.sss)];
-    let bark = src.bark(asset);
+    let (bark, accent) = (src.bark(asset), src.accent());
     let card = BakeMaterial { tint_range: (0.0, 4.2), albedo: Some(&tex[0]), normal: Some(&tex[1]), orm: Some(&tex[2]), sss: Some(&tex[3]), alpha_cut: CARD_ALPHA_CUTOFF, two_sided: true, ..src.leaf(asset) };
     let draw = |gb: &mut GBuffer, parts: &[MeshData]| {
-        gb.draw(&parts[0], None, Mat4::IDENTITY, Vec3::ONE, &bark);
+        gb.draw_body(&parts[0], None, [&bark, &accent]);
         gb.draw(&parts[1], None, Mat4::IDENTITY, Vec3::ONE, &card);
     };
     for (li, level) in levels.iter_mut().enumerate() {
         let px = (2.0 * stage.radius / height * asset.graph.lod_sizes()[li] * 2160.0).clamp(128.0, 1024.0) as usize;
-        let mut parts = [level.mesh.split_by_material(0), level.mesh.split_by_material(1)];
-        let other = level.mesh.split_by_material(2);
+        let mut parts = [no_cards(&level.mesh), level.mesh.split_by_material(1)];
         let solid = [Solid::new(&[&parts[0]]), Solid::cut_out(&parts[1], &tex[0], CARD_ALPHA_CUTOFF)];
         let maps = stage.shade(vec![&solid[0], &solid[1]]);
         fit_regions(stage, height, glows, px, &mut parts, stage.all_body, &draw, &|p, sun| maps.blocks(p, sun));
         let [mut mesh, cards] = parts;
         mesh.append(&cards);
-        mesh.append(&other);
         level.mesh = mesh;
     }
 }
@@ -418,8 +410,31 @@ fn fit_regions(stage: &Stage, height: f32, glows: &Glows, px: usize, parts: &mut
     parts.clone_from_slice(&best.unwrap().1);
 }
 
+/// What a level draws without cards.
+pub(crate) fn no_cards(mesh: &MeshData) -> MeshData {
+    let (mut out, other) = (mesh.split_by_material(0), mesh.split_by_material(2));
+    if !other.is_empty() {
+        out.append(&other);
+    }
+    out
+}
+
 /// The plant as one mesh, each part with its material.
 pub(crate) fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
+    let n = if asset.prototypes.is_empty() { 0 } else { asset.graph.organs.len() };
+    let mut full = body_with(asset, &(0..n).collect::<Vec<_>>());
+    if n == 0 {
+        for proto in &asset.prototypes {
+            for (mat, m) in [&proto.wood, &proto.foliage, &proto.accent].into_iter().enumerate() {
+                append_placed(&mut full, m, Mat4::IDENTITY, Placed::default(), mat as u8, [0; 2]);
+            }
+        }
+    }
+    full
+}
+
+/// The plant's body with some of its placed parts joined on.
+pub(crate) fn body_with(asset: &GeneratedAsset, organs: &[usize]) -> MeshData {
     let mut full = asset.skeleton_mesh.clone();
     let n_skel = full.positions.len();
     full.wind.resize(n_skel, Address::STILL);
@@ -430,58 +445,59 @@ pub(crate) fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
         full.bone_ids2.resize(n_skel, 0);
         full.bone_weights2.resize(n_skel, 1.0);
     }
-
     let org = &asset.graph.organs;
-    let append_xformed = |dst: &mut MeshData, src: &MeshData, xf: glam::Mat4, how: Placed, mat_id: u8, bone_id: u16, parent_bone: u16| {
-        if src.is_empty() {
-            return;
-        }
-        let base = dst.positions.len() as u32;
-        let nrm_mat = glam::Mat3::from_mat4(xf);
-        let w0 = if bone_id == parent_bone { 1.0 } else { 0.85 };
-        for i in 0..src.positions.len() {
-            dst.positions.push(xf.transform_point3(src.positions[i]));
-            dst.normals.push((nrm_mat * src.normals[i]).normalize_or(Vec3::Y));
-            dst.uvs.push(src.uvs.get(i).copied().unwrap_or(Vec2::ZERO));
-            dst.colors.push(src.colors.get(i).copied().unwrap_or(Vec3::ONE));
-            dst.wind_weights.push(src.wind_weights.get(i).copied().unwrap_or(0.0));
-            dst.wind.push(how.vertex(src.wind.get(i).copied().unwrap_or_default()));
-            dst.mat_ids.push(mat_id);
-            dst.bone_ids.push(bone_id);
-            dst.bone_ids2.push(parent_bone);
-            dst.bone_weights2.push(w0);
-        }
-        dst.indices.extend(src.indices.iter().map(|&idx| idx + base));
-    };
-
-    if !org.is_empty() && !asset.prototypes.is_empty() {
-        for oi in 0..org.len() {
-            let pid = org.proto_id[oi].0 as usize;
-            let Some(proto) = asset.prototypes.get(pid) else { continue };
-            let (xf, how) = (org.matrix(oi), asset.wind.organ(oi));
-            let b0 = if org.bone_id[oi].is_valid() { org.bone_id[oi].0 } else { 0 };
-            let p0 = asset
-                .graph
-                .skeleton
-                .parents
-                .get(b0 as usize)
-                .copied()
-                .filter(|&p| p >= 0)
-                .map(|p| p as u16)
-                .unwrap_or(b0);
-            append_xformed(&mut full, &proto.wood, xf, how, 0, b0, p0);
-            append_xformed(&mut full, &proto.foliage, xf, how, 1, b0, p0);
-            append_xformed(&mut full, &proto.accent, xf, how, 2, b0, p0);
-        }
-    } else {
-        for proto in &asset.prototypes {
-            append_xformed(&mut full, &proto.wood, glam::Mat4::IDENTITY, Placed::default(), 0, 0, 0);
-            append_xformed(&mut full, &proto.foliage, glam::Mat4::IDENTITY, Placed::default(), 1, 0, 0);
-            append_xformed(&mut full, &proto.accent, glam::Mat4::IDENTITY, Placed::default(), 2, 0, 0);
+    for &oi in organs {
+        let Some(proto) = asset.prototypes.get(org.proto_id[oi].0 as usize) else { continue };
+        let b0 = if org.bone_id[oi].is_valid() { org.bone_id[oi].0 } else { 0 };
+        let p0 = asset.graph.skeleton.parents.get(b0 as usize).copied().filter(|&p| p >= 0).map_or(b0, |p| p as u16);
+        for (mat, m) in [&proto.wood, &proto.foliage, &proto.accent].into_iter().enumerate() {
+            append_placed(&mut full, m, org.matrix(oi), asset.wind.organ(oi), mat as u8, [b0, p0]);
         }
     }
     full
 }
+
+/// Big pieces that no branch carries, such as the wall that a climber grows on. No card can stand for them.
+pub(crate) fn big_pieces(asset: &GeneratedAsset) -> Vec<bool> {
+    const BIG: f32 = 0.4;
+    let long = |p: &sylva_core::PrototypeMesh| {
+        if !p.foliage.is_empty() || p.stem.is_some() {
+            return 0.0;
+        }
+        let ends = [&p.wood, &p.accent].into_iter().filter(|m| !m.is_empty()).map(|m| m.bounds());
+        ends.fold(0.0, |far: f32, (lo, hi)| far.max((hi - lo).max_element()))
+    };
+    let long: Vec<f32> = asset.prototypes.iter().map(long).collect();
+    let org = &asset.graph.organs;
+    let free = |i: usize| org.host_branch[i].0 as usize >= asset.graph.branches.len();
+    let big = |i: usize| free(i) && long.get(org.proto_id[i].0 as usize).is_some_and(|l| l * org.scale[i].max_element() > BIG * asset.graph.height());
+    (0..org.len()).map(big).collect()
+}
+
+/// The body with those pieces.
+pub(crate) fn firm_body(asset: &GeneratedAsset) -> std::borrow::Cow<'_, MeshData> {
+    let own: Vec<usize> = big_pieces(asset).into_iter().enumerate().filter(|b| b.1).map(|b| b.0).collect();
+    if own.is_empty() { std::borrow::Cow::Borrowed(&asset.skeleton_mesh) } else { std::borrow::Cow::Owned(body_with(asset, &own)) }
+}
+
+fn append_placed(dst: &mut MeshData, src: &MeshData, xf: Mat4, how: Placed, mat_id: u8, bones: [u16; 2]) {
+    let base = dst.positions.len() as u32;
+    let nrm_mat = glam::Mat3::from_mat4(xf);
+    for i in 0..src.positions.len() {
+        dst.positions.push(xf.transform_point3(src.positions[i]));
+        dst.normals.push((nrm_mat * src.normals[i]).normalize_or(Vec3::Y));
+        dst.uvs.push(src.uvs.get(i).copied().unwrap_or(Vec2::ZERO));
+        dst.colors.push(src.colors.get(i).copied().unwrap_or(Vec3::ONE));
+        dst.wind_weights.push(src.wind_weights.get(i).copied().unwrap_or(0.0));
+        dst.wind.push(how.vertex(src.wind.get(i).copied().unwrap_or_default()));
+        dst.mat_ids.push(mat_id);
+        dst.bone_ids.push(bones[0]);
+        dst.bone_ids2.push(bones[1]);
+        dst.bone_weights2.push(if bones[0] == bones[1] { 1.0 } else { 0.85 });
+    }
+    dst.indices.extend(src.indices.iter().map(|&idx| idx + base));
+}
+
 /// LOD0-LOD3 for plants modelled as one mesh (ferns, shrubs, flowers, grasses, palms, fungi, succulents,
 /// deadwood): real geometry simplified by `simplify_chain`, no cards.
 fn build_specialized_lod_chain(asset: &GeneratedAsset) -> Vec<LodLevel> {

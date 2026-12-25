@@ -119,6 +119,7 @@ pub(crate) fn bake_impostor(
         (m.split_by_material(1), [MipTex::colour(&a.albedo), MipTex::new(&a.normal), MipTex::new(&a.orm), MipTex::new(&a.sss)])
     });
     let org = &asset.graph.organs;
+    let body = crate::lod::firm_body(asset);
 
     let raster = |k: usize, winter: bool| -> GBuffer {
         let (right, up, fwd) = cell_frame(k % GRID, k / GRID);
@@ -127,7 +128,7 @@ pub(crate) fn bake_impostor(
         let mut gb = GBuffer::new(cell, cell, ss, view);
         // The sky was measured with the leaves on, so it says nothing about the bare tree.
         gb.sky = (!winter).then_some(Vec4::W);
-        gb.draw_body(&asset.skeleton_mesh, None, [&bark, &accent]);
+        gb.draw_body(&body, None, [&bark, &accent]);
         if winter {
             for oi in 0..org.len() {
                 if let Some(p) = asset.prototypes.get(org.proto_id[oi].0 as usize) {

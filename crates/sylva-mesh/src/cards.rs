@@ -763,6 +763,14 @@ pub fn bake_card_atlas(asset: &GeneratedAsset, src: &SourceTextures, counts: [us
     let cov: Vec<Vec<f32>> = tiles.iter().map(|t| t.iter().map(|p| p.map_or(0.0, |r| r.coverage)).collect()).collect();
     calibrate_coverage(&subjects, &mut atlas, &jobs, &cov);
     match_brightness(asset, &subjects, src, &mut atlas, &jobs);
+    // The finer sets are made leaf by leaf. A part without leaves, such as a spike of flowers, is drawn whole in them.
+    for p in &mut atlas.protos[..twigs] {
+        for set in (0..2).filter(|&s| counts[s] > 0) {
+            if p.sets[set].is_empty() {
+                p.sets[set] = p.sets[2].clone();
+            }
+        }
+    }
     atlas
 }
 
@@ -954,7 +962,7 @@ fn tree_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize,
 
 /// `cards` counts only what the cards show, leaving out the body behind them.
 fn level_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize, cards: bool, views: &[Vec3]) -> f32 {
-    let (bark, fol) = (mesh.split_by_material(0), mesh.split_by_material(1));
+    let (bark, fol) = (crate::lod::no_cards(mesh), mesh.split_by_material(1));
     // Large pictures are drawn in tiles, so that each stays small.
     let n = px.div_ceil(1200);
     let (side, part) = (px / n, r / n as f32);
@@ -974,6 +982,19 @@ fn level_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize
         .sum::<usize>() as f32
         / (side * side * n * n) as f32)
         .max(1e-6)
+}
+
+/// How much of what one sees of the plant from the side is its body, with everything else taken off.
+pub(crate) fn body_share(asset: &GeneratedAsset, center: Vec3, r: f32) -> f32 {
+    const PX: usize = 300;
+    let seen = |fwd: &Vec3| {
+        let fwd = fwd.normalize();
+        let (right, up) = basis(fwd);
+        let mut seen = Cover::new(PX, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
+        seen.draw(&asset.skeleton_mesh, None, false);
+        seen.count()
+    };
+    SIDES.iter().map(seen).sum::<usize>() as f32 / (PX * PX) as f32 / true_coverage(asset, center, r, PX, false, &SIDES)
 }
 
 /// The same for the real plant.
@@ -1130,10 +1151,10 @@ const BARK_SHARE: [f32; 4] = [0.34, 0.32, 0.26, 0.22];
 /// The same for a plant that is all body, such as a cactus.
 pub(crate) const BODY_SHARE: f32 = 0.6;
 
-/// Cards each level can draw beside its bark.
-pub fn card_budgets(asset: &GeneratedAsset) -> [usize; 4] {
+/// Cards each level can draw beside its bark, or beside its body if the plant is all body.
+pub fn card_budgets(asset: &GeneratedAsset, all_body: bool) -> [usize; 4] {
     let b = lod_budgets(asset);
-    [0, 1, 2, 3].map(|l| (b[l] as f32 * (1.0 - BARK_SHARE[l]) * 0.5) as usize)
+    [0, 1, 2, 3].map(|l| (b[l] as f32 * (1.0 - if all_body { BODY_SHARE } else { BARK_SHARE[l] }) * 0.5) as usize)
 }
 
 /// Cluster counts per prototype affordable at LOD0 and LOD1.
@@ -1151,17 +1172,20 @@ pub fn cluster_counts(asset: &GeneratedAsset) -> [usize; 2] {
 const CLOSE: f32 = 0.4;
 
 /// Build the LOD0..LOD3 meshes from baked cards plus tapered branch tubes.
-pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, atlas: &CardAtlas, boughs: &Plan) -> Vec<LodLevel> {
+pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, atlas: &CardAtlas, boughs: &Plan, all_body: bool) -> Vec<LodLevel> {
     let org = &asset.graph.organs;
-    let n_org = org.len();
+    let n_all = org.len();
     let reference = leaf_ref(asset);
     // Interior organs go first when a level has to drop some; hashing keeps the thinning even.
-    let mut order: Vec<usize> = (0..n_org).collect();
+    let mut order: Vec<usize> = (0..n_all).collect();
     let key = |i: usize| {
         let h = (org.lineage[i].0.wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 40) as f32 / (1u64 << 24) as f32;
         org.occlusion_rank[i] * 0.45 + h * 0.55
     };
     order.sort_by(|&a, &b| key(b).total_cmp(&key(a)).then(a.cmp(&b)));
+    let big = crate::lod::big_pieces(asset);
+    order.retain(|&i| !big[i] || asset.graph.branches.len() > 1);
+    let n_org = order.len();
 
     // (max branch order, sides trunk/bough/branch, axial step) from fine to coarse.
     type BarkCfg = (u8, [usize; 3], usize);
@@ -1188,12 +1212,17 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
     let budgets = lod_budgets(asset);
     let mut levels: Vec<LodLevel> = Vec::with_capacity(4);
     let mut prev_bark = usize::MAX;
-    // A plant without branches is mostly body: a cactus is its stem, and the cards are only its spines.
+    // Of a plant without branches, the bark is drawn from the finished body.
     let branched = recipe.is_some() && asset.graph.branches.len() > 1;
-    // That of a fern is only the stub its fronds stand on.
+    // A crown is matched as a whole. On a body, or on the stub that the fronds of a fern stand on, only what the cards show counts.
     let stub = asset.graph.limbs.is_none() && asset.prototypes.iter().any(|p| p.stem.is_some());
-    let body = [0, 1, 2, 3].map(|l| (budgets[l] as f32 * if stub { BARK_SHARE[l] } else { BODY_SHARE }) as usize);
-    let bodies = if branched { Vec::new() } else { crate::simplify::simplify_chain(&asset.skeleton_mesh, &body) };
+    let crown = branched || !(all_body || stub);
+    let body = [0, 1, 2, 3].map(|l| (budgets[l] as f32 * if all_body { BODY_SHARE } else { BARK_SHARE[l] }) as usize);
+    let bodies = if branched {
+        Vec::new()
+    } else {
+        crate::simplify::simplify_chain(&crate::lod::firm_body(asset), &body)
+    };
     let tex = MipTex::colour(&atlas.albedo);
     let (mut target, mut high, mut near, mut frame) = (1.0f32, 1.0f32, [1.0f32; 2], (Vec3::ZERO, 1.0f32));
     for (li, &budget) in budgets.iter().enumerate() {
@@ -1232,8 +1261,9 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         // Pick the finest card set (and plane count) that fits, then thin organs and let the survivors grow.
         let avail = budget.saturating_sub(prev_bark) / 2;
         let count = |set: usize, planes: usize| -> usize {
-            (0..n_org)
-                .map(|i| {
+            order
+                .iter()
+                .map(|&i| {
                     let pi = org.proto_id[i].0 as usize;
                     let cards = atlas.protos.get(pi).map_or(&[][..], |p| &p.sets[set]);
                     cards.iter().take(planes).enumerate().map(|(k, q)| folded((pi, set, k), q, metres(i)).0.len() - 1).sum::<usize>()
@@ -1285,7 +1315,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                 for (k, q) in atlas.protos[asset.prototypes.len() + g.template].sets[2].iter().enumerate() {
                     // On a body the third card lies across it. On a crown it depends on how each bough hangs.
                     let level = (Mat3::from_mat4(g.xf).inverse().transpose() * q.normal).normalize_or(Vec3::Y).y.powi(2);
-                    let up = if branched { level } else if k == 2 { 1.0 } else { 0.0 };
+                    let up = if crown { level } else if k == 2 { 1.0 } else { 0.0 };
                     push_quad(mesh, q, &one, g.xf, grow + (grow_across - grow) * up, reference * g.tint, bone, |_, _| g.held);
                 }
             }
@@ -1298,9 +1328,9 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
             add_cards(&mut full, &order, 0, usize::MAX, 1.0);
             let (lo, hi) = full.bounds();
             frame = ((lo + hi) * 0.5, (hi - lo).length() * 0.5);
-            target = true_coverage(asset, frame.0, frame.1, 900, !branched, &SIDES);
-            high = true_coverage(asset, frame.0, frame.1, 900, !branched, &ABOVE);
-            near = [&SIDES[..], &ABOVE].map(|views| true_coverage(asset, frame.0, frame.1 * CLOSE, 900, !branched, views));
+            target = true_coverage(asset, frame.0, frame.1, 900, !crown, &SIDES);
+            high = true_coverage(asset, frame.0, frame.1, 900, !crown, &ABOVE);
+            near = [&SIDES[..], &ABOVE].map(|views| true_coverage(asset, frame.0, frame.1 * CLOSE, 900, !crown, views));
         }
         // Texture minification changes alpha coverage, so solve at the size this level is actually seen: on a screen of
         // 1080 lines, with two samples across each.
@@ -1317,16 +1347,16 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                 add_cards(&mut mesh, &order[..keep], choice.0, choice.1, grow);
             }
             // The boughs of a crown are matched below, from the side and from above at once.
-            if round == 3 || (grouped && branched) {
+            if round == 3 || (grouped && crown) {
                 break;
             }
             // Boughs already have their true size; stretching them much would blur the outline.
             let max_grow = if grouped { 1.35 } else { max_grow };
             let r = match grouped {
-                true => target / tree_coverage(&mesh, &tex, frame.0, frame.1, px, !branched),
+                true => target / tree_coverage(&mesh, &tex, frame.0, frame.1, px, !crown),
                 // One size has to serve views from the side and from above.
                 false => {
-                    let have = |views: &[Vec3]| level_coverage(&mesh, &tex, frame.0, frame.1 * zoom, px, !branched, views);
+                    let have = |views: &[Vec3]| level_coverage(&mesh, &tex, frame.0, frame.1 * zoom, px, !crown, views);
                     let want = if li == 0 { near } else { [target, high] };
                     (want[0] / have(&SIDES) * want[1] / have(&ABOVE)).sqrt()
                 }
@@ -1341,8 +1371,8 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
             // What lies level is most of what one sees from above, and nearly nothing from the side.
             let (mut across, mut best) = (grow, (f32::MAX, mesh.clone()));
             for round in 0..5 {
-                let above = level_coverage(&mesh, &tex, frame.0, frame.1, px, !branched, &ABOVE) / high;
-                let side = if branched { tree_coverage(&mesh, &tex, frame.0, frame.1, px, false) / target } else { 1.0 };
+                let above = level_coverage(&mesh, &tex, frame.0, frame.1, px, !crown, &ABOVE) / high;
+                let side = if crown { tree_coverage(&mesh, &tex, frame.0, frame.1, px, false) / target } else { 1.0 };
                 let off = (above - 1.0).abs().max((side - 1.0).abs());
                 // Very thin things come and go with the size, so the last try need not be the best.
                 if off < best.0 {
