@@ -1,0 +1,126 @@
+species = "Allium schoenoprasum"
+genus = "Allium"
+name = "chives"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Garden herb in sun on any moist soil, often as an edging; wild in damp meadows and on rocky river banks."
+spacing_m = [0.2, 0.3]
+
+[look]
+habit = "A dense upright tuft of very many thin, grass-like, round leaves, with a crowd of small round pink-lilac flower heads held at or just above the leaf tips on straight bare stalks."
+branching = "Unbranched; leaves and stalks rise side by side from a clump of small bulbs."
+bark = "none"
+leaves = "Hollow, round, thin as a knitting needle or less, pointed, smooth, fresh to grey-green, upright, the outer ones leaning and bent."
+flowers_fruit = "One dense ball per stalk of narrow, pointed, pink-lilac petals with a darker midline; a papery pointed hood around the bud, whose dry rests stay below the ball. Dry heads pale straw."
+seasons = "Leaves from March, flowers May to July, again after cutting; dies back in winter."
+recognise = ["Tuft of thin round hollow leaves", "Small round pink-lilac flower balls at leaf height", "Papery pointed buds", "Many bare straight stalks side by side"]
+confused_with = "Sea thrift, which has a low cushion and bracts under the head; garlic chives, which have flat leaves and white star flowers; onion, which is far thicker."
+
+[build]
+closest = "sea_thrift"
+parts = ["leaf", "stem", "flower"]
+hard = "Hundreds of thin round leaves at once, and flower balls of narrow pointed petals that must not look like a pompon of spikes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/372142486"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/679999603/large.jpg"
+license = "CC BY 4.0"
+author = "Quinten Wiegersma (birds_bugs_botany)"
+sha256 = "3251d636d32c90911503ca96bca53c59884b7664e25e8efd1f6fd27e8fc8dd2c"
+width = 768
+height = 1024
+note = "One wild tuft: thin upright green leaves from one foot, pink-lilac round heads on straight stalks just above them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/292463437"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/526306459/large.jpg"
+license = "CC0 1.0"
+author = "dinomariobob (dinomariobob)"
+sha256 = "3afd10fdab801d0d256cdf19937450117180ade7356c0696664ea12d4715a723"
+width = 768
+height = 1024
+note = "Dense garden clump in May: many pointed purple buds and half-open heads above grass-like leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/287394670"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/516752068/large.jpg"
+license = "CC BY 4.0"
+author = "Mark Costello (markcostello)"
+sha256 = "8e01144b320122276980fd1326df94953cafc235dc50be97b794b075cf57011e"
+width = 768
+height = 1024
+note = "Leaves close to: thin, round, smooth, fresh green, the outer ones bent, pink buds among them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/147631648"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/254068924/large.jpg"
+license = "CC BY 4.0"
+author = "Азат Кадиров (bilinet)"
+sha256 = "e390ad376d367a28764ce6404fcaf086afae901975d00c75504d98441a7f9fdb"
+width = 1024
+height = 683
+note = "Head close: narrow pointed lilac petals with a darker midline, packed into a ball."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/158641052"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/274139622/large.jpeg"
+license = "CC BY 4.0"
+author = "Rach M (rach_m74)"
+sha256 = "d3a2ff3942ba59816947b686c9074877b55e7e34077f8ccdd43e38aea0f03973"
+width = 768
+height = 1024
+note = "Bud in early May: papery, veined, pink-brown hood with a pointed tip on a green stalk, hollow round leaves beside it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.46
+source = "https://plants.ces.ncsu.edu/plants/allium-schoenoprasum/"
+quote = "Height: 1 ft. 0 in. - 1 ft. 6 in. [converted]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.3
+max = 0.43
+source = "https://plants.ces.ncsu.edu/plants/allium-schoenoprasum/"
+quote = "Width: 1 ft. 0 in. - 1 ft. 5 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://gobotany.nativeplanttrust.org/species/allium/schoenoprasum/"
+quote = "Leaf blade length 200–600 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.007
+source = "https://gobotany.nativeplanttrust.org/species/allium/schoenoprasum/"
+quote = "Leaf blade width 2–7 mm"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.007
+max = 0.015
+source = "https://gobotany.nativeplanttrust.org/species/allium/schoenoprasum/"
+quote = "Flower petal length 7–15 mm"
+
+[[trait]]
+name = "flowers_per_head"
+unit = "count"
+min = 10
+max = 30
+source = "https://en.wikipedia.org/wiki/Chives"
+quote = "produced in a dense inflorescence of 10–30 together"

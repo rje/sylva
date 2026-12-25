@@ -1,0 +1,129 @@
+species = "Cynara cardunculus var. scolymus"
+genus = "Cynara"
+name = "globe artichoke"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Mediterranean vegetable grown as a perennial in full sun on deep, fertile, well-drained soil with mild winters."
+spacing_m = [0.6, 0.9]
+
+[look]
+habit = "A big silvery thistle: a wide fountain of long arching leaves from the crown, and from its middle a few stout grooved stalks that fork and end in one large round scaly bud each. Taller than wide in flower; only the leaf fountain before and after."
+branching = "Stems stiff, upright, ribbed, pale and woolly, branched in the upper half; the top bud is the largest and opens first, the side ones are smaller."
+bark = "none"
+leaves = "Grey-green above, white-felted below, arching, cut deeply into long lobes that point forward and are lobed again, on a thick pale channelled midrib. Stem leaves small and little divided. Softer than cardoon, nearly without spines."
+flowers_fruit = "Bud a fist-sized ball of thick, fleshy, overlapping green scales, often flushed purple, blunt or with a small notch or point. Opens to a broad violet-blue brush of thread-like florets; dry heads straw-coloured with a brown tuft."
+seasons = "Leaves in autumn, winter and spring where winters are mild; buds in late spring and early summer, open flowers in July and August; tops then dry out and new leaves come from the crown."
+recognise = ["Large round bud of thick overlapping scales like tiles", "Long arching silver-grey leaves cut into deep lobes", "Broad violet-blue brush on an opened head", "Stout pale ribbed stalks above the leaf fountain"]
+confused_with = "Cardoon (the wild and leaf-stalk form of the same species), whose heads are smaller with long sharp spines on the scales and whose leaves are spiny; creeping thistle is far smaller."
+
+[build]
+closest = "creeping_thistle"
+parts = ["stem", "leaf", "flower"]
+hard = "A head of fleshy, thick, overlapping scales that hug a ball and open into a dense brush, and long arching leaves with lobes that are lobed again. No published leaf width was found."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/265732621"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/477360618/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "5ac63aa9729d9a4fc13d7dd3201bce90dc0b4e599af04b8177cf2ab04a7e1efd"
+width = 768
+height = 1024
+note = "Garden plant in flower: a fountain of grey-green, deeply cut leaves below, several stout stalks above with round scaly heads, some open to a violet brush, some still closed with red scale tips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/204895083"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/362202032/large.jpg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "244374a691551a10bdd689809d0b4ebedb2ad5bde8483e2f1575cd27e4c29643"
+width = 1024
+height = 771
+note = "Upper stem close: ribbed pale stalk, one purple-flushed bud of thick overlapping scales, long narrow lobed leaves with a grey bloom."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/115869820"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/195562261/large.jpeg"
+license = "CC0 1.0"
+author = "Gerard Gaya Gas (gerardgaya)"
+sha256 = "6053d5586db2a882d980de157869549303e02d05aca6f3bdf6fefcc4faaf18a9"
+width = 768
+height = 1024
+note = "Green bud among big ribbed leaves: broad blunt scales laid like tiles, edges flushed purple; leaves paler below with strong veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/219485312"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/388500388/large.jpeg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "8298d9c137afab68253532c2961e76ea2921d0d5e1bb71d598d118f79a2f3d55"
+width = 771
+height = 1024
+note = "Open head: dense violet-blue brush, wider than the ring of thick grey-green blunt scales that spread below it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/69899026"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/113530322/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Oscar Alejandro Morales Juárez (alexmor)"
+sha256 = "46d320844af999bc2150191e26952f3d9df2186340ba05361bf2e44f61bea131"
+width = 1024
+height = 768
+note = "A stand from above: arching leaves cut into pointed lobes cover the ground, heads sit among and just above them."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/236122629"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/420239835/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "22bb517bae47d333a3177712ce2073090a3238045cd2e06c7027f3276dbe50db"
+width = 575
+height = 1024
+note = "Dry heads in late July: straw-coloured spreading scales with a brown-purple tuft, stem leaves withered white. The site files this one only as Cynara cardunculus."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.91
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Artichoke"
+quote = "This vegetable grows to 1.4–2 m ... tall [maximum; the minimum is from NC State Extension, \"Height: 3 ft. 0 in. - 5 ft. 0 in.\", converted, https://plants.ces.ncsu.edu/plants/cynara-cardunculus-scolymus-group/]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.61
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/cynara-cardunculus-scolymus-group/"
+quote = "Width: 2 ft. 0 in. - 3 ft. 0 in. [converted; the RHS gives plants up to 1 m wide]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 0.83
+source = "https://en.wikipedia.org/wiki/Artichoke"
+quote = "arching, deeply lobed, silvery, glaucous-green leaves 50–83 cm"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.08
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Artichoke"
+quote = "The flowers develop in a large head from an edible bud about 8–15 cm (3–6 in) diameter"
+
+[[trait]]
+name = "height_nc"
+unit = "m"
+min = 0.91
+max = 1.52
+source = "https://plants.ces.ncsu.edu/plants/cynara-cardunculus-scolymus-group/"
+quote = "Height: 3 ft. 0 in. - 5 ft. 0 in. [converted]"

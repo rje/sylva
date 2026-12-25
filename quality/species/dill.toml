@@ -1,0 +1,126 @@
+species = "Anethum graveolens"
+genus = "Anethum"
+name = "dill"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Annual herb in full sun on light, well-drained soil, sown in rows; also wild on waste ground and shores."
+spacing_m = [0.1, 0.3]
+
+[look]
+habit = "One slim upright stem, or a few, with a haze of thread-fine leaves below and wide flat yellow flower umbels held above it on long bare stalks. Airy and see-through."
+branching = "Stem hollow, finely striped with green and white, bluish, branched in the upper half; each branch ends in an umbel."
+bark = "none"
+leaves = "Blue-green, soft, three to four times divided into thread-fine tips; the leaf foot is a sheath that wraps the stem."
+flowers_fruit = "Umbels flat to shallow bowl-shaped, of many long, thin, bare rays without bracts, each with a small ball of tiny yellow flowers; then flat, oval, brown seeds with pale rims."
+seasons = "Sown April to June, leaves from May, flowers June to August, ripe seed August to September; dies with the frost."
+recognise = ["Wide flat yellow umbels on long bare rays", "Thread-fine blue-green leaves", "One slim hollow finely striped stem", "No bracts below the umbel"]
+confused_with = "Fennel, which is taller and perennial with many solid stems, longer hair-like leaves and an aniseed scent; cow parsley, which has white flowers and broader leaflets."
+
+[build]
+closest = "giant_fennel"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Thread leaves only 1 mm wide in large numbers without flicker or a stiff look, and compound umbels of many tiny flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/371595571"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/678947247/large.jpg"
+license = "CC BY 4.0"
+author = "Sergey Basalaev (sbasalaev)"
+sha256 = "9f788e473428500be36c6f7953df0624358ba41922b0cd46158de5638b16a1cc"
+width = 1024
+height = 1024
+note = "Garden plant in June: a haze of blue-green thread leaves with the first yellow umbels at the top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/26704469"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/41479891/large.jpeg"
+license = "CC0 1.0"
+author = "John Brown (jbds)"
+sha256 = "218b8664ff7e000511ceb47187d7c8b16b26a54a1ccc0246aaf8813a5123e853"
+width = 768
+height = 1024
+note = "Dense stand in flower: wide flat yellow umbels on long bare rays above fine leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/174289978"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/302772667/large.jpeg"
+license = "CC BY 4.0"
+author = "Марина Давлетшина (naturalist57011)"
+sha256 = "be6ae5bd0b8425f5ba8d4ad5363adea826c994736538ff08d96d86098f910aa4"
+width = 769
+height = 1024
+note = "Leaf in a hand: thread-thin forked green tips, all much narrower than the finely ridged stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/154836394"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/267570814/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "ad9d02e1a76a505a5f8f0935996336d6544d0f40eaaeae2a4e025961b847c816"
+width = 1024
+height = 686
+note = "One small umbel close: tiny yellow flowers and round buds on thin stalks from one point, stamens standing out."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/245402293"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/437904522/large.jpeg"
+license = "CC0 1.0"
+author = "art_leostrin (art_leostrin)"
+sha256 = "29bfd9b625973ec584fafd0870149a54c2da58b00648c0e692cddc64af37e4a5"
+width = 768
+height = 1024
+note = "Single plant on gravel: slim blue-green stem with few leaves, one big flat umbel on top, side branches with smaller ones."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Dill"
+quote = "dill grows up to 0.5–1.5 metres"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.35
+source = "https://en.wikipedia.org/wiki/Dill"
+quote = "the leaves are alternately arranged, 10–20 centimetres (4–8 inches) long [the maximum is from Go Botany, \"Leaf blade length 120–350 mm\", https://gobotany.nativeplanttrust.org/species/anethum/graveolens/]"
+
+[[trait]]
+name = "leaf_segment_width"
+unit = "m"
+min = 0.001
+max = 0.002
+source = "https://en.wikipedia.org/wiki/Dill"
+quote = "ultimate leaf divisions measuring 1–2 millimetres"
+
+[[trait]]
+name = "umbel_diameter"
+unit = "m"
+min = 0.04
+max = 0.16
+source = "https://uses.plantnet-project.org/en/Anethum_graveolens_(PROSEA)"
+quote = "Inflorescence a compound umbel, 4-16 cm in diameter"
+
+[[trait]]
+name = "umbel_rays"
+unit = "count"
+min = 5
+max = 35
+source = "https://uses.plantnet-project.org/en/Anethum_graveolens_(PROSEA)"
+quote = "primary rays 5-35 per umbel, 1-10 cm long"
+
+[[trait]]
+name = "ray_length"
+unit = "m"
+min = 0.01
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Anethum_graveolens_(PROSEA)"
+quote = "primary rays 5-35 per umbel, 1-10 cm long"

@@ -1,0 +1,167 @@
+# Sylva Species Recipe — Dill (Anethum graveolens) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/dill.toml.
+id = "dill"
+display_name = "Dill (Anethum graveolens)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 70106
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.98                      # top of the tallest stem (m)
+crown_radius = 0.3
+crown_base = 0.0
+trunk_radius = 0.0046                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.07
+rate = 1.0
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.16, 0.27, 0.11]
+crevice_color = [0.088, 0.1485, 0.0605]
+upper_color = [0.16, 0.27, 0.11]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.205
+leaf_width = 0.0045
+twig_length = 0.3
+summer_color = [0.055, 0.14, 0.066]
+spring_color = [0.062, 0.155, 0.062]
+autumn_color = [0.18, 0.2, 0.07]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# One slim hollow stem with thread-fine blue-green leaves and wide flat umbels of tiny yellow flowers on long bare rays.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.36, 0.26, 0.11]
+ripe_dry = 0.5
+foot = 0.045
+veins = [1.0, 1.0, 0.0]
+
+[forb.leaf.thread]
+outline = [[0.0, 0.0, 0.7], [0.4, 0.4, 1.0], [0.8, 0.8, 0.8], [1.0, 1.0, 0.1]]
+leaflets = [[0.024, 84.0, 0.2], [0.016, 62.0, 0.299], [0.016, 42.0, 0.42], [0.016, 22.0, 0.403], [0.012, -84.0, 0.2], [0.004, -62.0, 0.299], [0.004, -42.0, 0.42], [0.004, -22.0, 0.403], [0.194, 91.0, 0.152], [0.186, 69.0, 0.329], [0.186, 49.0, 0.319], [0.186, 29.0, 0.311], [0.182, -91.0, 0.152], [0.174, -69.0, 0.329], [0.174, -49.0, 0.319], [0.174, -29.0, 0.311], [0.354, 89.0, 0.165], [0.346, 67.0, 0.25], [0.346, 47.0, 0.346], [0.346, 27.0, 0.233], [0.342, -89.0, 0.165], [0.334, -67.0, 0.25], [0.334, -47.0, 0.346], [0.334, -27.0, 0.233], [0.504, 87.0, 0.123], [0.496, 65.0, 0.184], [0.496, 45.0, 0.259], [0.496, 25.0, 0.248], [0.492, -87.0, 0.123], [0.484, -65.0, 0.184], [0.484, -45.0, 0.259], [0.484, -25.0, 0.248], [0.644, 85.0, 0.089], [0.636, 63.0, 0.192], [0.636, 43.0, 0.186], [0.636, 23.0, 0.181], [0.632, -85.0, 0.089], [0.624, -63.0, 0.192], [0.624, -43.0, 0.186], [0.624, -23.0, 0.181], [0.774, 92.0, 0.09], [0.766, 70.0, 0.136], [0.766, 50.0, 0.188], [0.766, 30.0, 0.127], [0.762, -92.0, 0.09], [0.754, -70.0, 0.136], [0.754, -50.0, 0.188], [0.754, -30.0, 0.127], [0.894, 90.0, 0.061], [0.886, 68.0, 0.091], [0.886, 48.0, 0.128], [0.886, 28.0, 0.123], [0.882, -90.0, 0.061], [0.874, -68.0, 0.091], [0.874, -48.0, 0.128], [0.874, -28.0, 0.123], [0.96, 0.0, 0.14], [0.95, 24.0, 0.12], [0.95, -24.0, 0.12]]
+stalk = 0.06
+stalk_radius = 0.0013
+stalk_color = [0.15, 0.26, 0.10]
+stalk_bend = 10.0
+bend = 34.0
+fold = 10.0
+twist = 40.0
+dry_tips = 0.0
+rib = [0.0, 0.0]
+grid = [5, 1]
+[forb.leaf.sheath]
+outline = [[0.0, 0.0, 0.8], [0.4, 0.4, 1.0], [0.8, 0.8, 0.5], [1.0, 1.0, 0.0]]
+size = [0.13, 2.6]
+bend = 16.0
+fold = 16.0
+cup = 80.0
+color = [0.16, 0.27, 0.12]
+grid = [6, 3]
+
+[[forb.tuft]]
+leaf = "thread"
+count = 4.0
+leaves = 8.0
+rise = [40.0, 80.0]
+scale = [1.0, 0.9]
+radius = 0.006
+lean = [0.0, 6.0]
+variants = 2
+
+[[forb.stem]]
+count = 4.0
+height = [0.72, 1.0]
+radius = [1.0, 0.42]
+lean = [0.0, 9.0]
+bow = 5.0
+crooked = 0.012
+joint = 0.18
+variants = 2
+leaves = [
+    { leaf = "thread", count = 13.0, span = [0.06, 0.88], rise = [36.0, 52.0], scale = [1.15, 1.05, 0.62], on_branches = 3.0 },
+    { leaf = "sheath", count = 13.0, span = [0.06, 0.88], rise = [66.0, 70.0], scale = [1.0, 0.9, 0.7] },
+]
+branches = { count = 5.0, span = [0.40, 0.86], angle = 40.0, lift = 24.0, length = [0.42, 0.20] }
+[[forb.stem.head]]
+kind = "umbel"
+count = 22.0
+stalk = [0.056, 0.040]
+stalk_radius = 0.00055
+stalk_color = [0.26, 0.36, 0.09]
+angle = [76.0, 0.0]
+open = "umbellet"
+bud = "umbellet"
+fruit = "seeds"
+stray = 4.0
+
+[[forb.bloom.umbellet.florets]]      # flower stalks
+count = 14.0
+core = [0.0003, 0.0003]
+from = 0.0
+to = 66.0
+fan = 1.0
+length = [0.0074, 0.0086]
+width = 0.0004
+shape = [1.0, 1.0, 1.0]
+color = [0.34, 0.42, 0.08]
+sides = 3
+[[forb.bloom.umbellet.florets]]      # tiny yellow flowers at their ends
+count = 14.0
+core = [0.0076, 0.0070]
+from = 0.0
+to = 66.0
+fan = 1.0
+length = [0.0017, 0.0017]
+width = 0.0034
+shape = [0.35, 1.0, 0.75]
+color = [0.60, 0.54, 0.035]
+tip_color = [0.80, 0.64, 0.02]
+sides = 5
+[[forb.bloom.seeds.florets]]
+count = 9.0
+core = [0.0003, 0.0003]
+from = 0.0
+to = 62.0
+fan = 1.0
+length = [0.0080, 0.0088]
+width = 0.0004
+shape = [1.0, 1.0, 1.0]
+color = [0.30, 0.25, 0.09]
+sides = 3
+[[forb.bloom.seeds.florets]]         # flat oval brown fruits
+count = 9.0
+core = [0.0076, 0.0070]
+from = 0.0
+to = 62.0
+fan = 1.0
+length = [0.0045, 0.0045]
+width = 0.0026
+shape = [0.4, 1.0, 0.35]
+color = [0.17, 0.10, 0.045]
+tip_color = [0.26, 0.17, 0.08]
+sides = 5
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.80, 1.25]
+leaf_length = [0.17, 0.25]
+petiole_length = [0.045, 0.075]
+flower_count = [18, 28]
+stem_count = [3, 5]
+branch_count = [4, 6]

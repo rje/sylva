@@ -1,0 +1,118 @@
+species = "Borago officinalis"
+genus = "Borago"
+name = "borage"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Annual herb in full sun on dry to moist, well-drained soil; sows itself in gardens, on waste ground and roadsides round the Mediterranean."
+spacing_m = [0.3, 0.45]
+
+[look]
+habit = "A loose, sprawling, rounded plant of thick juicy stems that branch from low down, all covered with stiff white hairs, with nodding clusters of blue stars and hairy buds at the ends."
+branching = "Stems hollow, thick, bristly; branches arch outward and end in curled one-sided clusters that unroll as they flower."
+bark = "none"
+leaves = "Large, oval, wrinkled, rough with bristles, dull grey-green with sunk veins and a wavy edge; the lower ones on winged stalks, the upper ones small and clasping."
+flowers_fruit = "Nodding five-pointed bright blue stars with a white ring and a black-purple cone of stamens in the middle, on long red-brown hairy stalks; pink when just open. Buds hang like hairy brown-red drops."
+seasons = "Sown March to May, flowers May to September; dies with the frost."
+recognise = ["Nodding bright blue five-pointed stars with a dark cone in the middle", "Hairy red-brown hanging buds", "White bristles on all green parts", "Large wrinkled oval grey-green leaves"]
+confused_with = "Comfrey, which has hanging bells; green alkanet, which has small round blue flowers with a white eye; forget-me-not, which is tiny."
+
+[build]
+closest = "common_comfrey"
+parts = ["stem", "leaf", "flower"]
+hard = "Bristles all over stems, buds and leaves give the plant its silver haze; only the buds can carry them so far. No published flower size was found in the pages used."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336532361"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611568142/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "0cb8d1031f663687566c6e5698b67078396a14d215630c190d88f6352f5d5833"
+width = 1024
+height = 768
+note = "Old plant in June: loose rounded heap of hairy grey stems and buds, blue stars scattered over it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/20881934"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/32219533/large.jpeg"
+license = "CC BY 4.0"
+author = "Duarte Frade (duarte)"
+sha256 = "e447d4dcdce4403384ef1e680c070a3f27efc83b9c40d3db988689c673301d8a"
+width = 1024
+height = 768
+note = "Flowering top: arching red-brown hairy stalks, hanging green hairy buds, a few blue and pink-blue stars."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/259546658"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/465931497/large.jpeg"
+license = "CC BY 4.0"
+author = "Duarte Frade (duarte)"
+sha256 = "2deb3b8227cb4c1033c445eac47eaa60f6d4d006a076b15678a6725cab4b188f"
+width = 1024
+height = 768
+note = "Young plants in January: large wrinkled oval leaves with a wavy edge on thick bristly stems, first flowers at the top."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/346123917"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/630883103/large.jpg"
+license = "CC BY 4.0"
+author = "Dino Babić (dino39556)"
+sha256 = "3c338a456f0946456d6bc4650812ac701bff4aa84df150f44d2d0c696222da0b"
+width = 1024
+height = 768
+note = "Two flowers from the front: five pointed violet-blue petals, white ring, dark cone of stamens; buds with red-brown hairs."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/98801998"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/164580784/large.jpg"
+license = "CC BY 4.0"
+author = "Juraj Ahel (xeniorn)"
+sha256 = "87dcaddc017c3872209be54e568700a0469c7cb40d5349f5302905a6cfc8d55b"
+width = 1024
+height = 768
+note = "Curled clusters from the side: each bud hangs on its own arched hairy stalk, bristles white against the light."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.97
+source = "https://plants.ces.ncsu.edu/plants/borago-officinalis/"
+quote = "Height: 1 ft. 7 in. - 3 ft. 2 in. [maximum converted; the minimum is from Go Botany, \"Plant height 20–60 cm\", https://gobotany.nativeplanttrust.org/species/borago/officinalis/]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.3
+max = 0.41
+source = "https://plants.ces.ncsu.edu/plants/borago-officinalis/"
+quote = "Width: 1 ft. 0 in. - 1 ft. 4 in. [converted]"
+
+[[trait]]
+name = "height_wikipedia"
+unit = "m"
+min = 0.55
+max = 0.65
+source = "https://en.wikipedia.org/wiki/Borage"
+quote = "grows to a height of 60 centimetres (2 feet) [one figure; the range of 5 cm either way is an estimate]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Borage"
+quote = "the leaves are alternate , simple , and 5–15 cm (2–6 inches) long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.004
+max = 0.005
+source = "https://gobotany.nativeplanttrust.org/species/borago/officinalis/"
+quote = "Fruit length 4–5 mm"
