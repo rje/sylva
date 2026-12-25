@@ -12,9 +12,9 @@ accent_color = [0.17, 0.2, 0.09]
 
 [growth]
 height = 27.0                     # full height (m)
-crown_radius = 3.9                # horizontal crown radius (m)
+crown_radius = 3.0                # horizontal crown radius (m)
 crown_base = 0.18                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.58               # base trunk radius (m)
+trunk_radius = 0.5                # base trunk radius (m)
 root_flare = 0.95                 # basal flare strength [0..1.2]
 flare_lobes = 8
 apical_dominance = 0.88
@@ -32,7 +32,7 @@ crown_shape = 0.62                # bluntness of the top: low = flat, 1 = pointe
 droop_deg = 4.0                   # how far old boughs sag (deg)
 tip_upturn = 0.2                  # how far their ends turn up
 bare_lower_fraction = 0.16        # bare share of the trunk
-dead_stub_count = 6
+dead_stub_count = 0
 
 [crown]
 needles = { flat = 1.0, cone = "ball", cones_from = 0.35 } # how needles are set, and the cones
@@ -66,12 +66,12 @@ leaf_shape = "spruce_needle_spray" # which vein map and twig builder
 deciduous = true                  # true drops foliage in winter
 prototype_count = 16
 leaves_per_prototype = 1100
-leaf_length = 0.014               # leaf or needle length (m)
+leaf_length = 0.017               # leaf or needle length (m)
 leaf_width = 0.0016               # leaf or needle width (m)
 twig_length = 0.75                # length of a twig (m)
-canopy_density = 1.0              # twigs per fork of the outer branches
+canopy_density = 1.15             # twigs per fork of the outer branches
 twig_color = [0.24, 0.13, 0.075]
-summer_color = [0.095, 0.175, 0.055] # linear RGB [0..1]
+summer_color = [0.115, 0.2, 0.052]   # linear RGB [0..1]
 spring_color = [0.17, 0.29, 0.06]
 autumn_color = [0.4, 0.155, 0.04]
 sss_color = [0.3, 0.46, 0.12]     # light through the leaf, linear RGB [0..1]
@@ -80,9 +80,9 @@ cone_chance = 0.25
 
 [individuals]
 height = [20.0, 34.0]
-crown_radius = [3.2, 4.4]
-trunk_radius = [0.48, 0.75]
-leaf_length = [0.011, 0.0165]
+crown_radius = [2.5, 3.15]
+trunk_radius = [0.42, 0.58]
+leaf_length = [0.0145, 0.019]
 leaf_width = [0.0013, 0.0018]
 cone_length = [0.02, 0.032]
 cone_scales = [8.0, 12.0]

@@ -15,7 +15,7 @@ accent_color = [0.200, 0.160, 0.120] # grey-brown ripe cones
 height = 15.0                      # mature target height (m)
 crown_radius = 0.72                # radius of the column at its widest (m)
 crown_base = 0.03                  # fraction of trunk below lowest foliage tier [0..1]
-trunk_radius = 0.19                # base trunk radius (m)
+trunk_radius = 0.26                # base trunk radius (m)
 pipe_exponent = 2.25               # Pipe Model tapering exponent [2.0..2.6]
 root_flare = 0.45                  # grounded rounded buttress flare strength [0..1.2]
 flare_lobes = 5                    # root buttress lobe count [3..12]
@@ -88,7 +88,7 @@ cone_chance = 0.22                 # share of twigs below the surface with cones
 [individuals]
 height = [12.8, 18.0]
 crown_radius = [0.56, 0.80]
-trunk_radius = [0.15, 0.25]
+trunk_radius = [0.245, 0.33]
 leaf_length = [0.0030, 0.0040]
 leaf_width = [0.0014, 0.0018]
 cone_length = [0.024, 0.036]

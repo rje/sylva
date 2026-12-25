@@ -60,10 +60,10 @@ leaf_length = 0.060               # individual leaf/blade length (m)
 leaf_width = 0.013                # individual leaf/blade width (m)
 twig_length = 0.45                # prototype twig length (m)
 canopy_density = 1.0              # twigs per fork of the outer branches
-summer_color = [0.085, 0.115, 0.055] # dark grey-green upper side, linear RGB [0..1]
+summer_color = [0.080, 0.108, 0.062] # dark grey-green upper side, linear RGB [0..1]
 spring_color = [0.115, 0.155, 0.070] # spring flush linear RGB [0..1]
-autumn_color = [0.085, 0.112, 0.056] # autumn albedo linear RGB [0..1]
-sss_color = [0.42, 0.50, 0.28]    # backlit translucency linear RGB [0..1]
+autumn_color = [0.080, 0.106, 0.062] # autumn albedo linear RGB [0..1]
+sss_color = [0.36, 0.44, 0.30]    # backlit translucency linear RGB [0..1]
 roughness = 0.52                  # PBR roughness [0.2..1.0]
 twig_color = [0.300, 0.290, 0.245]
 

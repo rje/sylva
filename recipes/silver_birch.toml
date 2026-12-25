@@ -12,7 +12,7 @@ season = "summer"                 # default preview season
 height = 15.5                     # target height (m)
 crown_radius = 3.8                # target horizontal crown/footprint radius (m)
 crown_base = 0.20                 # normalized height [0..1] where limbs begin
-trunk_radius = 0.15               # base trunk/stem radius (m)
+trunk_radius = 0.138              # base trunk/stem radius (m)
 pipe_exponent = 2.18              # Pipe Model taper exponent [2.0..2.6]
 root_flare = 0.72                 # grounded basal buttress flare strength [0..1.2]
 flare_lobes = 5                   # buttress flute lobe count [3..12]
@@ -132,7 +132,7 @@ autumn = [0.24, 0.15, 0.07]
 [individuals]
 height = [12.5, 18.5]
 crown_radius = [3.0, 4.6]
-trunk_radius = [0.115, 0.185]
+trunk_radius = [0.105, 0.160]
 leaf_length = [0.042, 0.066]
 leaf_width = [0.033, 0.052]
 petiole_length = [0.012, 0.021]

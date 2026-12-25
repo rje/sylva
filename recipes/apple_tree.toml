@@ -10,7 +10,7 @@ age = 1.0
 season = "autumn"
 
 [growth]
-height = 8.1                      # full height (m)
+height = 8.7                      # full height (m)
 crown_radius = 3.7                # horizontal crown radius (m)
 crown_base = 0.2                  # normalized height [0..1] where limbs begin
 trunk_radius = 0.2                # base trunk radius (m)
@@ -52,14 +52,14 @@ seamless = 1.0                    # metres over which the plain trunk takes over
 leaf_shape = "birch_serrate"      # which vein map and twig builder
 deciduous = true                  # true drops foliage in winter
 prototype_count = 16
-leaves_per_prototype = 52         # leaves (or leaf nodes times leaves) per metre of shoot
-leaf_length = 0.07                # leaf or needle length (m)
-leaf_width = 0.046                # leaf or needle width (m)
+leaves_per_prototype = 46         # leaves (or leaf nodes times leaves) per metre of shoot
+leaf_length = 0.082               # leaf or needle length (m)
+leaf_width = 0.054                # leaf or needle width (m)
 twig_length = 0.42                # length of a twig (m)
 canopy_density = 1.0              # twigs per fork of the outer branches
 summer_color = [0.06, 0.125, 0.036] # linear RGB [0..1]
 spring_color = [0.15, 0.27, 0.07]
-autumn_color = [0.17, 0.19, 0.04]
+autumn_color = [0.125, 0.165, 0.036]
 sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
 roughness = 0.5
 twig_color = [0.17, 0.13, 0.1]
@@ -129,9 +129,9 @@ spring = [0.86, 0.66, 0.68]
 center = [0.7, 0.6, 0.22]
 
 [individuals]
-height = [7.4, 9.0]
+height = [8.2, 9.3]
 crown_radius = [2.9, 4.3]
 trunk_radius = [0.15, 0.25]
-leaf_length = [0.055, 0.086]
-leaf_width = [0.037, 0.057]
+leaf_length = [0.075, 0.094]
+leaf_width = [0.049, 0.062]
 petiole_length = [0.015, 0.028]

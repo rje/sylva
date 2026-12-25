@@ -76,9 +76,9 @@ cone_chance = 0.45
 
 [individuals]
 height = [32.0, 45.0]
-crown_radius = [5.0, 7.4]
+crown_radius = [5.0, 7.1]
 trunk_radius = [0.76, 1.0]
 leaf_length = [0.018, 0.027]
 leaf_width = [0.0017, 0.0024]
-cone_length = [0.11, 0.15]
+cone_length = [0.105, 0.138]
 cone_width = [0.032, 0.045]
