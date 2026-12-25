@@ -1,0 +1,146 @@
+species = "Monarda fistulosa"
+genus = "Monarda"
+name = "Wild bergamot"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dry to moist prairies, wood edges, thickets and roadsides across North America; in gardens."
+spacing_m = [0.5, 1.0]
+
+[look]
+habit = "A bushy clump of many upright, square stems of nearly equal height that branch in their upper half, leafy from foot to top, each branch with one ragged lavender head. Older clumps open up into a loose patch."
+branching = "Stems rise from short runners. In the upper half pairs of branches leave the leaf joints at 30 to 45 degrees and rise to almost the height of the middle one."
+bark = "none"
+leaves = "In pairs, each pair at right angles to the last; lance-shaped to narrowly egg-shaped with a rounded foot and a long point, 2.5 to 10 cm long, 1.5 to 4 cm wide, with shallow, well-spaced teeth; grey-green to mid-green, sometimes tinted red, on short stalks. Often white with mildew in late summer."
+flowers_fruit = "July to September: single round heads 3 to 6 cm or more across at the ends of the branches, on a collar of pale green leafy bracts. Each head is a wreath of 20 to 50 lavender-pink flowers, thin tubes 2 to 3 cm long, that split into a narrow upright hooked lip with stamens poking out and a broader lip that hangs. Afterward a round grey-brown head full of small tubes."
+seasons = "May to June: leafy stems. July to August: flowers. September to October: round brown heads above mildewed leaves. Winter: dry stems with their round heads."
+recognise = ["ragged pompom heads of lavender tubes with a thin upper lip", "collar of pale leafy bracts under each head", "toothed leaves in pairs on square stems", "one head at the end of each branch"]
+confused_with = "Scarlet beebalm (Monarda didyma) has bright red flowers and red bracts; spotted beebalm has several heads one above the other; purple coneflower has hanging rays round a spiny cone."
+
+[build]
+closest = "purple_coneflower"
+parts = ["stem", "leaf", "flower"]
+hard = "Two-lipped tube flowers in a wreath: made of narrow petals, not real tubes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/234787594"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/417453513/large.jpeg"
+license = "CC BY 4.0"
+author = "Roberto Daniel Avila (robertodesu)"
+sha256 = "126c51e6152f76dc92f8458adf5ebcd2c409edb61283737a56d911fc5ebc24b4"
+width = 768
+height = 1024
+note = "Upright stems with a head on each branch among grey-green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/54159461"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/86163227/large.jpeg"
+license = "CC BY 4.0"
+author = "Lexi Destria (lexiconeflower)"
+sha256 = "c2c4a7888ff058212f4cd1abff36bb5f20e2c4254c39fa0762a97f904aa6d12e"
+width = 1024
+height = 768
+note = "Clump in full flower, many pale lavender heads at nearly one height."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/230356752"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/409011175/large.jpeg"
+license = "CC BY 4.0"
+author = "Bryan Connolly (bryanconnolly)"
+sha256 = "b01513dd88cd5161df4ffd161a997998aff88b5f2bbff915698c0544679f7154"
+width = 768
+height = 1024
+note = "Pairs of lance-shaped toothed leaves, each pair at right angles to the last, on a reddish stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/131858917"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/224458967/large.jpeg"
+license = "CC0 1.0"
+author = "Ellyne Geurts (ellyne)"
+sha256 = "3257a2af75587b915216d2913927f734ff0ca75bd923e6669dc1f57c0b366eae"
+width = 1024
+height = 684
+note = "Head from the side: wreath of lavender tubes with thin hooked upper lips, pale bracts below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/171641938"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/297866379/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "38c17bf1a776289e9232ccf9f1f32a8a1c974b3002b9229dc191ef4daf9ea776"
+width = 768
+height = 1024
+note = "Bud head: domed, packed with small green tubes and white hairs, in a cup of leafy bracts."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/136066751"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232168957/large.jpg"
+license = "CC BY 4.0"
+author = "tzeducation (tzeducation)"
+sha256 = "22f257a116c4d7772ad0fc5dfb4dfbb0092572797119ac608a856a6d0834bcae"
+width = 768
+height = 1024
+note = "After flowering: round grey-brown heads on dark stalks above mildewed leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.61
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/monarda-fistulosa/"
+quote = "Height: 2 ft. 0 in. - 4 ft. 0 in. [converted]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.61
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/monarda-fistulosa/"
+quote = "Width: 2 ft. 0 in. - 3 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.102
+source = "https://www.minnesotawildflowers.info/flower/wild-bergamot"
+quote = "Leaves are coarsely toothed, 1 to 4 inches long and up to 1½ inches wide, rounded at the leaf base [converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.038
+source = "https://gobotany.nativeplanttrust.org/species/monarda/fistulosa/"
+quote = "leaf blades mostly 15-38 mm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.004
+max = 0.016
+source = "https://www.minnesotawildflowers.info/flower/wild-bergamot"
+quote = "on leaf stalks up to 5/8 inch long [converted; the lower end is judged from the photos]"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://www.illinoiswildflowers.info/prairie/plantx/wld_bergamotx.htm"
+quote = "rounded heads of flowers about 1-3\" across [converted]"
+
+[[trait]]
+name = "flowers_per_head"
+unit = "count"
+min = 20
+max = 50
+source = "https://en.wikipedia.org/wiki/Monarda_fistulosa"
+quote = "containing about 20–50 flowers"

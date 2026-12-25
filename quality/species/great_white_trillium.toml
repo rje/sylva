@@ -1,0 +1,146 @@
+species = "Trillium grandiflorum"
+genus = "Trillium"
+name = "Great white trillium"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Rich, moist deciduous woods of eastern North America, often as a carpet of thousands of plants."
+spacing_m = [0.2, 0.4]
+
+[look]
+habit = "A bare, straight stem with one ring of three broad leaves at the top; from their middle rises a short stalk with one large white flower that leans a little to one side. Often several stems stand close together."
+branching = "None."
+bark = "none"
+leaves = "Three in one flat ring, without stalks, broadly egg-shaped to almost diamond-shaped with a long drawn-out point, 8 to 15 cm or more long and nearly as wide; mid-green, with three to five curved main veins sunk into the surface and slightly wavy edges."
+flowers_fruit = "April to early June: one flower 5 to 10 cm across. Three white petals 4 to 7.5 cm long overlap at the foot into a short funnel and roll outward toward the tip, with wavy edges and fine veins. Between them three narrow green sepals. Six yellow stamens in the middle. With age the petals turn pink. Later one pale green six-angled berry."
+seasons = "March to April: folded shoots. April to June: flowers, white and then pink. June to July: leaves with a berry. August: withered away down to the root."
+recognise = ["one ring of three broad pointed leaves", "one big white flower of three wavy petals on a stalk above the leaves", "three narrow green sepals between the petals", "six yellow stamens"]
+confused_with = "Nodding trillium hangs its smaller flower under the leaves; red trillium has dark red flowers with a bad smell; painted trillium has a red V in the middle."
+
+[build]
+closest = "herb_paris"
+parts = ["leaf", "flower"]
+hard = "Petals that make a funnel at the foot and roll outward; pink colour only on old flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/25734479"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/39892922/large.jpg"
+license = "CC BY 4.0"
+author = "Cullen Hanks (cullen)"
+sha256 = "392ab63dd6f3d1c8f62333476349fb4bd6dbfa792b3e1b70df8b0d8f741f6a51"
+width = 1024
+height = 768
+note = "Several flowering plants in a wood, each with three broad leaves and one white flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/13778501"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/20317110/large.jpg"
+license = "CC0 1.0"
+author = "Bonnie Isaac (huntingbon)"
+sha256 = "44290ed811e9076194870ec93f1d2cdf42e19a79b537d1db9db120d27d137676"
+width = 768
+height = 1024
+note = "One plant from above: white flower beside its ring of leaves, by a mossy rock."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/113129123"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/191140767/large.jpg"
+license = "CC BY 4.0"
+author = "anguspritchard (anguspritchard)"
+sha256 = "338efceaa6615a91750ee1808abb0570f106029f00c26b748c0be9a0a8fdb0ea"
+width = 768
+height = 1024
+note = "Broad pointed leaf with sunken curved veins below a half-open flower."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/46798642"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74219392/large.jpeg"
+license = "CC BY 4.0"
+author = "Benoit Renaud (benoitrenaud)"
+sha256 = "039725a696d7fa275abb6e8848ff405083b1d60e24cf6a545d9b093a54342073"
+width = 768
+height = 1024
+note = "Flower from the front: three wavy white petals, narrow green sepals, yellow stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/380083050"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/695319862/large.jpg"
+license = "CC BY 4.0"
+author = "Loïc Mathieu (frontyardscientist)"
+sha256 = "2eb3d5dd30cdca5d6d882ed653098fecf3cb30302e7149083d40e974264a6b04"
+width = 1024
+height = 771
+note = "Old flower turning pink, with six yellow stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/73426516"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119871184/large.jpg"
+license = "CC BY-SA 4.0"
+author = "psweet (psweet)"
+sha256 = "c952b6f254664b0ad79f732a21a6dc69b7bb8d7fc69cc13d31d05f27392835fa"
+width = 1000
+height = 667
+note = "Shoot in bud, pointed green bud above three folded leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Trillium_grandiflorum"
+quote = "Flowering stems are 20–40 cm (8–16 in) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://www.minnesotawildflowers.info/flower/large-flowered-trillium"
+quote = "Leaves are 3 to 6 inches long and wide [converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://www.minnesotawildflowers.info/flower/large-flowered-trillium"
+quote = "Leaves are 3 to 6 inches long and wide [converted]"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.04
+max = 0.075
+source = "https://gobotany.nativeplanttrust.org/species/trillium/grandiflorum/"
+quote = "Flower petal length 40–75 mm"
+
+[[trait]]
+name = "sepal_length"
+unit = "m"
+min = 0.02
+max = 0.055
+source = "https://gobotany.nativeplanttrust.org/species/trillium/grandiflorum/"
+quote = "Sepal length 20–55 mm"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://gobotany.nativeplanttrust.org/species/trillium/grandiflorum/"
+quote = "Length of flower stalk 20–80 mm"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.051
+max = 0.102
+source = "https://www.minnesotawildflowers.info/flower/large-flowered-trillium"
+quote = "Flower is 2 to 3 inches across [converted; the upper end is from https://plants.ces.ncsu.edu/plants/trillium-grandiflorum/: \"flowers being 2 to 4 inches across\"]"

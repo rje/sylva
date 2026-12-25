@@ -1,0 +1,130 @@
+species = "Silphium laciniatum"
+genus = "Silphium"
+name = "Compass plant"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Deep-soiled tallgrass prairie of central North America, dry to moist, and old railway and road sides."
+spacing_m = [0.7, 1.2]
+
+[look]
+habit = "A clump of big, stiff, upright, deeply cut leaves at the ground, out of which one to a few thick, nearly bare stems rise far above the grass, set in their upper half with big yellow heads. The leaves near the ground tend to stand edgewise, turned north and south."
+branching = "Stems unbranched, or with a few short flower branches near the top; stout and covered with coarse white hairs that ooze resin."
+bark = "none"
+leaves = "Leaves at the foot 30 to 60 cm long and about half as wide, cut almost to the midrib into narrow, pointed, often again toothed lobes that slant forward, on long stalks; tough, rough, grey-green to dark green with a broad pale midrib. Leaves on the stem alternate, quickly smaller, stalkless, with fewer lobes; the top ones are small bracts."
+flowers_fruit = "Mid-June to September: heads 6 to 10 cm across that face sideways, close to the stem or on short stalks, one above the other: 17 to 38 narrow yellow rays round a yellow disc, in a cup of broad, pointed, hairy, spreading green bracts. They open from below upward, so buds, flowers and dried heads stand on the same stem."
+seasons = "May to June: only the big cut leaves. July to August: flowers. October: dark brown, curled leaves and dry heads. Winter: dry standing stems."
+recognise = ["big upright leaves cut deep into narrow forward-slanting lobes", "very tall, nearly bare, hairy stem", "yellow daisies one above the other close against the upper stem", "large pointed green bracts behind each head"]
+confused_with = "Prairie dock (Silphium terebinthinaceum) has uncut spade-shaped leaves; cup plant has leaves in pairs that join round a square stem; common sunflower has broad uncut leaves and a wide dark disc."
+
+[build]
+closest = "sunflower"
+parts = ["stem", "leaf", "flower"]
+hard = "Leaves cut deep into lobes that are toothed again; leaves that all turn one way, north and south."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/126357007"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/214383394/large.jpg"
+license = "CC BY 4.0"
+author = "Sandra Keller (sandykeller)"
+sha256 = "81cb75db68a451892150bdf5df885a33cd113e9a707906fe7fbe9bb8919367f2"
+width = 1024
+height = 831
+note = "Two plants above the prairie, tall bare stems with yellow heads one above the other."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/3786792"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4419320/large.jpeg"
+license = "CC BY 4.0"
+author = "aarongunnar (aarongunnar)"
+sha256 = "45071340465a3f8d35cdf92a458708d54cece2f23b973b47a775ee2df64dfde1"
+width = 401
+height = 1024
+note = "One plant at dusk: big cut leaves at the foot, one long stem, heads along its upper half."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/3786792"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4419412/large.jpeg"
+license = "CC BY 4.0"
+author = "aarongunnar (aarongunnar)"
+sha256 = "e3a7409313c42f811d0c441dd013f1f75d29a476a5b4bef37ca0c1fabec58259"
+width = 599
+height = 1024
+note = "Leaf from the ground: deep pointed lobes that slant forward, broad pale midrib."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/95460017"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/158479019/large.jpg"
+license = "CC0 1.0"
+author = "Laura Holloway (lemna)"
+sha256 = "12fddfe0385322c7b55eaf6577badfbabb6a33a2f668cd93021406b34e386552"
+width = 768
+height = 1024
+note = "Stem leaf cut into narrow lobes that are toothed again, on a hairy reddish stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/396459986"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/727055644/large.jpg"
+license = "CC0 1.0"
+author = "Jason Leduc (jasonleduc)"
+sha256 = "b78b7932466ff4be0314fb7b35a1c6b0b8e946251e690fa6c10b762236274091"
+width = 1024
+height = 683
+note = "Heads close to a white-hairy stem, narrow yellow rays, pointed spreading green bracts."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/17250770"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/26163826/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Mike B (taco2000)"
+sha256 = "15d28e4a6a9947c17caf54c985b359175cee152f833fedc5ec6d30221f86b199"
+width = 683
+height = 1024
+note = "Autumn: dark brown curled leaves and bare stems with dry heads."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.91
+max = 3.05
+source = "https://www.minnesotawildflowers.info/flower/compass-plant"
+quote = "Plant height:3 to 10 feet [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://www.minnesotawildflowers.info/flower/compass-plant"
+quote = "Basal leaves are erect, stalked or stalkless, 1 to 2 feet long and about half as wide [converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.15
+max = 0.305
+source = "https://www.illinoiswildflowers.info/prairie/plantx/compassx.htm"
+quote = "The basal leaves are 12-24\" long and about half as wide [converted; half of the length]"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.0635
+max = 0.102
+source = "https://www.minnesotawildflowers.info/flower/compass-plant"
+quote = "Flowers are 2½ to 4 inches across with 17 to 35 yellow petals [converted]"
+
+[[trait]]
+name = "ray_count"
+unit = "count"
+min = 17
+max = 38
+source = "https://www.minnesotawildflowers.info/flower/compass-plant"
+quote = "17 to 35 yellow petals [the upper end is from https://en.wikipedia.org/wiki/Silphium_laciniatum: \"The head contains 27 to 38 yellow ray florets\"]"

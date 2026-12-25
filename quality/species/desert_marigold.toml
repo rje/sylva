@@ -1,0 +1,130 @@
+species = "Baileya multiradiata"
+genus = "Baileya"
+name = "Desert marigold"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Sandy and gravelly desert plains, washes and roadsides of the southwestern United States and northern Mexico."
+spacing_m = [0.4, 0.8]
+
+[look]
+habit = "A low, rounded, silver-grey mound of woolly leaves, from which many long bare stalks rise and lean outward, each with one bright yellow daisy, so that the flowers float well above the leaves."
+branching = "Many stems from the foot, leafy only in the lower half, each running out into a long bare flower stalk."
+bark = "none"
+leaves = "Grey-green to silver, covered with soft white wool; 4 to 8 cm long, the lower ones on a stalk and cut into a few blunt, narrow lobes, the upper ones small and narrow without lobes."
+flowers_fruit = "March to October, in every month after rain: single heads 2.5 to 5 cm across. 25 to 55 broad yellow rays with three blunt teeth in several close rows, round a wide, domed, golden disc; below them a woolly grey cup. Old rays stay on, turn pale and papery and hang down round the seed head."
+seasons = "March to June: main bloom. After summer rain a second one. Winter: the grey leaf mound with some dry stalks."
+recognise = ["full, flat, golden-yellow daisy with many overlapping three-toothed rays", "one head on each long bare stalk", "silver-grey woolly leaves with blunt lobes in a low mound", "pale papery old rays that stay on the seed head"]
+confused_with = "Brittlebush is a woody shrub with whole, broad silver leaves and branched flower stalks; chocolate flower has green leaves and a dark disc; woolly marigold (Baileya pleniradiata) has leafy, shorter stalks."
+
+[build]
+closest = "oxeye_daisy"
+parts = ["leaf", "flower"]
+hard = "Wool on leaves and stalks can only be shown by colour and roughness."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/370762968"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/677359094/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Stan Shebs (stanshebs)"
+sha256 = "1fb49450f22c26b4fd5237038cc624bce04d9e212c265cc4c7ab1668d8780775"
+width = 1024
+height = 973
+note = "Large silver-grey mound with many yellow flowers on bare stalks above it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/99497825"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/165874705/large.jpg"
+license = "CC BY 4.0"
+author = "Steve Matson (matsonburger)"
+sha256 = "4e730ad55107e338d1cf80ecd2f612541f60b17f789b208fac4ab03f139d77e5"
+width = 800
+height = 1024
+note = "Leaning stems with one flat yellow head each, over a grey leaf mound."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/154609922"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/267162029/large.jpg"
+license = "CC0 1.0"
+author = "Mark G (markg123)"
+sha256 = "d7c46f9848a9710adb22ad682c000f2c0ec93db97af029ef481805265f318ebf"
+width = 1024
+height = 683
+note = "Grey woolly leaves with blunt lobes, close together."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/138539511"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236811781/large.jpeg"
+license = "CC0 1.0"
+author = "ozy_jackrabbit (ozy_jackrabbit)"
+sha256 = "7c6d7a076c1d643b45e1f121c7556cede1f8a9bbd5f28c70524c2ab856d3391a"
+width = 1024
+height = 994
+note = "Head from behind: overlapping rays with three teeth, white woolly cup."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/160856966"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/277998741/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Wendy St. John (stjohnw)"
+sha256 = "207cfe26b8c9e0434cec592f01f1c908432406f0d67e5a4b80bd4d023bd33df4"
+width = 921
+height = 1024
+note = "Head from the side on its bare stalk, broad golden disc, and a bud."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/35396931"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/55811881/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Eliseo D Moreno (helsky)"
+sha256 = "80e8850e0ef4deab5e188428fcf3a6bc157e77cb879b52f32ed739095b43c93b"
+width = 768
+height = 1024
+note = "Plant with open flowers beside old heads with pale papery rays and brown seed."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.5
+source = "http://southwestdesertflora.com/WebsiteFolders/All_Species/Asteraceae/Baileya%20multiradiata,%20Desert%20Marigold.html"
+quote = "Size: 8 to 16 inches (20-40 cm) tall [the upper end is from https://en.wikipedia.org/wiki/Baileya_multiradiata: \"growing to 50 centimetres (20 inches) tall\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Baileya_multiradiata"
+quote = "The leaves are 4–8 cm"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "http://southwestdesertflora.com/WebsiteFolders/All_Species/Asteraceae/Baileya%20multiradiata,%20Desert%20Marigold.html"
+quote = "long flowering stems or peduncles 4 to 12 inches (10-30 cm) long"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "http://southwestdesertflora.com/WebsiteFolders/All_Species/Asteraceae/Baileya%20multiradiata,%20Desert%20Marigold.html"
+quote = "large, 1 or 2 inch (1.5-5 cm) showy, single solitary flowers [converted from the inches]"
+
+[[trait]]
+name = "ray_count"
+unit = "count"
+min = 25
+max = 55
+source = "https://en.wikipedia.org/wiki/Baileya_multiradiata"
+quote = "with 25–50 ray florets [the upper end is from http://southwestdesertflora.com/WebsiteFolders/All_Species/Asteraceae/Baileya%20multiradiata,%20Desert%20Marigold.html: \"flower heads with both ray (34 to 55)\"]"

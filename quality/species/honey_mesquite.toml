@@ -1,0 +1,165 @@
+species = "Prosopis glandulosa"
+genus = "Prosopis"
+name = "Honey mesquite"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry grassland, desert washes and pastures of the southern Great Plains, Texas, New Mexico and northern Mexico; often in thickets."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "A small, low-branched tree with a broad, rounded, open crown as wide as or wider than it is tall; the foliage hangs in loose curtains. Often several crooked trunks from one foot; on dry ground, or after cutting, only a many-stemmed thorny shrub."
+branching = "Trunks lean and bend; limbs are crooked and arch over, with drooping ends. Twigs run in a zigzag, with knobby spurs and strong straight thorns, singly or in pairs, at the joints."
+bark = "Rough and dark: grey-brown to red-brown, splitting into long shaggy strips on old trunks; young twigs smooth and light brown."
+leaves = "Bright green to grey-green, hairless. A short stalk forks into two (rarely four) arms, each with 10 to 16 pairs of narrow straight leaflets 1.5 to 6 cm long, set well apart like the teeth of a wide comb. The leaves hang."
+flowers_fruit = "April to June, sometimes again later: hanging, pale yellow, fluffy spikes 5 to 9 cm long, a few together. July to September: long, thin, beaded pods, 7 to 20 cm, straw-yellow to reddish, in bunches."
+seasons = "April: late, light green leaves and flower spikes. Summer: airy green shade; pods. November: leaves turn yellow and drop. Winter: bare, dark, zigzag branches."
+recognise = ["leaves that fork into two arms with narrow, widely spaced leaflets", "hanging, feathery, light green foliage on a crooked, often many-trunked tree", "bunches of long straw-yellow beaded pods", "strong straight thorns", "shaggy dark bark"]
+confused_with = "Velvet mesquite (Prosopis velutina) has smaller, downy, crowded leaflets; screwbean has pods in tight coils; huisache and other acacias have puffball flowers and much finer leaflets."
+
+[build]
+closest = "black_locust"
+parts = ["trunk", "leaf", "flower", "fruit", "spine"]
+hard = "Leaves that fork in two arms and hang; pods with many narrow waists; bark in shaggy strips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/255663644"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458217078/large.jpeg"
+license = "CC0 1.0"
+author = "dune_ninja (dune_ninja)"
+sha256 = "8b6e2937e61009836719c02fb5d0cf036bc67ecf46be923358a414c7d057e5f0"
+width = 1024
+height = 768
+note = "Grown tree in the open, wider than tall: low fork, airy light green crown whose edges droop."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/293260314"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/527806599/large.jpg"
+license = "CC BY 4.0"
+author = "Nicole (pineten)"
+sha256 = "d5b2a279d4fd3e863859b11f9358bef52809e921af1ecd44cad40f904e33002d"
+width = 768
+height = 1024
+note = "Old tree with twisted, leaning double trunk and thin hanging foliage."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/255663644"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458217081/large.jpeg"
+license = "CC0 1.0"
+author = "dune_ninja (dune_ninja)"
+sha256 = "cffaa6110a681ee4d00c99c366e233e8cb56ea4a3f379b0f874e5372769c54fe"
+width = 1024
+height = 768
+note = "Double trunk with red-brown bark that splits into long shaggy strips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/124489267"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/211010164/large.jpeg"
+license = "CC BY 4.0"
+author = "Annika Lindqvist (annikaml)"
+sha256 = "ad8622872b026d14d8ab17a451ab9bbdda018130c3b72abee20c8c2f16345b05"
+width = 1024
+height = 768
+note = "Hanging spray of leaves: each forks into two arms with widely spaced narrow leaflets."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/270557965"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/486575906/large.jpeg"
+license = "CC BY 4.0"
+author = "Linda Jo Conn (connlindajo)"
+sha256 = "4c6686310c6526e107ede82fc2ec1f1f5bd46ed70d65112155f574d8543622a5"
+width = 991
+height = 1024
+note = "April: pale yellow spikes hang among fresh green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/120821472"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/204392395/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "José Gerardo Velasco (jgvelasco)"
+sha256 = "889b65c8bd6b04a83605647a254af2d79b1cb95da438c58e6fa7d878e1a66180"
+width = 1024
+height = 768
+note = "Bunch of four long, beaded, straw-coloured to reddish pods."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/136681960"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233314584/large.jpg"
+license = "CC BY 4.0"
+author = "CK2AZ (ck2az)"
+sha256 = "56e9765e3d3a71138487b513a07d13ff26e3afbfd68f74617ee87373fcaffdf5"
+width = 768
+height = 1024
+note = "Late autumn: thin crown shows the crooked, zigzag branches and several trunks."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 9.1
+source = "https://en.wikipedia.org/wiki/Neltuma_glandulosa"
+quote = "This tree normally reaches 20–30 ft (6.1–9.1 m), but can grow as tall as 50 ft (15 m) [the lower end is from https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_prgl2.pdf: \"4 to 6 m tall\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 12.2
+source = "https://www.depts.ttu.edu/plantresources/Pages/directories/landscape-info-sheets/woody-info/Prosopis_glandulosa.php"
+quote = "25 - 40 feet wide [converted; the lower end is the spread on https://yavapaiplants.extension.arizona.edu/prosopis-glandulosa: \"20 feet\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.15
+max = 0.305
+source = "https://yavapaiplants.extension.arizona.edu/prosopis-glandulosa"
+quote = "Single trunks may grow to1 foot in diameter [converted; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=539"
+quote = "bipinnately compound, 3 to 6 inches long, usually with only two major leaflets [converted]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.015
+max = 0.062
+source = "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_prgl2.pdf"
+quote = "The leaflets are 15 to 62"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 10
+max = 16
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=539"
+quote = "each leaflet with 10 to 16 pairs of narrow minor leaflets"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.07
+max = 0.09
+source = "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_prgl2.pdf"
+quote = "spikes that are 7 to 9 cm long"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://plants.usda.gov/DocumentLibrary/plantguide/pdf/pg_prgl2.pdf"
+quote = "broad (7-20 cm long)"

@@ -1,0 +1,130 @@
+species = "Liatris pycnostachya"
+genus = "Liatris"
+name = "Prairie blazing star"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Moist to dry tallgrass prairie of the Midwest and south to the Gulf; in borders and prairie plantings."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "One to several straight, unbranched, wand-like stems from one corm, densely leafy like a bottlebrush from foot to top, each ending in a long, thick, cylindrical spike of rose-purple heads. Tall ones lean."
+branching = "None: the stems do not branch."
+bark = "none"
+leaves = "Very many, narrow and grass-like, all round the stem; at the foot 11 to 22 cm or more long and 4 to 10 mm wide, upward steadily shorter until they are small bracts under the spike. Mid-green to whitish green, with one clear midrib, no teeth."
+flowers_fruit = "July to September: a spike 20 to 30 cm long or more, packed with stalkless heads 6 to 13 mm across, each of 5 to 10 star-shaped rose-purple flowers with two long thread-like style arms, which make the spike look fluffy. It opens from the top down. Under each head stand small pointed bracts, purplish, with tips bent outward. Later brown bristly seed heads."
+seasons = "May to June: leafy bottlebrush shoots. July to September: spikes, opening from the top. October: tan, bristly spikes. Winter: dry stalks."
+recognise = ["thick fluffy rose-purple spike that opens from the top down", "stem set all round with narrow grass-like leaves that get shorter upward", "unbranched wand-like stems", "heads without stalks, tight against the stem"]
+confused_with = "Dense blazing star (Liatris spicata) is smooth, with rounded bracts pressed flat; purple loosestrife has branched stems, broad leaves in pairs and separate six-petalled flowers; rough blazing star has fewer, bigger round buttons."
+
+[build]
+closest = "purple_loosestrife"
+parts = ["stem", "leaf", "flower"]
+hard = "Flowers that open from the top of the spike downward (the generator opens spikes from below); hundreds of thread-like style arms."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/126735466"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/215067788/large.jpg"
+license = "CC BY 4.0"
+author = "evangrimes (evangrimes)"
+sha256 = "984f62f1ae047767003bb74e092ac70408f61a67fa4b8d0c8601868bac968471"
+width = 768
+height = 1024
+note = "Group of tall unbranched wands, leafy all the way, with long purple spikes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/171145175"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/296947451/large.jpg"
+license = "CC BY 4.0"
+author = "odobenine (odobenine)"
+sha256 = "8f7c9ef2154c5e9444607fbed5e586c056708507330b31cc8de777bba94c74c3"
+width = 768
+height = 1024
+note = "Leaning stems with thick spikes, fluffy flowers at the top or middle, leaves like a bottlebrush."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/124585187"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/211180435/large.jpeg"
+license = "CC BY 4.0"
+author = "florawhite (florawhite)"
+sha256 = "66469565bbdb91b4c162a4a510a2df9721615141ca006f91a1226dd3c70efa80"
+width = 768
+height = 1024
+note = "Stem set all round with narrow, grass-like, bright green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/91590951"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/151513836/large.jpeg"
+license = "CC BY 4.0"
+author = "Matt Berger (sheriff_woody_pct)"
+sha256 = "887d588be1c6502eeb32fc6495cdae1f0eb2b05cbde4d7880c179524d663a2aa"
+width = 768
+height = 1024
+note = "Spike close by: stalkless heads with star-shaped flowers and long thread-like style arms."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/124585187"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/211180395/large.jpeg"
+license = "CC BY 4.0"
+author = "florawhite (florawhite)"
+sha256 = "11b6188f6285c2835ff109eba2874fcd42c7b06478818299543b3d47105faad6"
+width = 768
+height = 1024
+note = "Spike in green bud with narrow bracts sticking out."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/135371644"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/230762826/large.jpeg"
+license = "CC BY 4.0"
+author = "harrier (harrier)"
+sha256 = "265b49ef56add6dd3afbf4057701bd57835ee68bd6b1062bafb11edfac769ebb"
+width = 768
+height = 1024
+note = "October: brown, bristly seed spike."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.8
+source = "https://en.wikipedia.org/wiki/Liatris_pycnostachya"
+quote = "The flower stalks reach 60 to 120 cm (2 to 4 ft) in height, or rarely to 180 cm (6 ft)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.11
+max = 0.22
+source = "https://en.wikipedia.org/wiki/Liatris_pycnostachya"
+quote = "The leaves are linear, grass-like, 11 to 22 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.004
+max = 0.01
+source = "https://en.wikipedia.org/wiki/Liatris_pycnostachya"
+quote = "long and 4 to 10 mm (0.16 to 0.39 in) wide"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.203
+max = 0.305
+source = "https://www.minnesotawildflowers.info/flower/prairie-blazing-star"
+quote = "densely packed in a thick spike cluster up to a foot long [converted; the lower end is from https://www.wildflower.org/plants/result.php?id_plant=LIPY: \"Flowers in 8 inch spikes\"]"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.006
+max = 0.013
+source = "https://en.wikipedia.org/wiki/Liatris_pycnostachya"
+quote = "1⁄4 to 1⁄2 in (6 to 13 mm) across"

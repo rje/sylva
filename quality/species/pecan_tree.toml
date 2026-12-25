@@ -1,0 +1,173 @@
+species = "Carya illinoinensis"
+genus = "Carya"
+name = "Pecan"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Deep moist soil on river flats of the Mississippi valley and Texas; planted in orchards, parks and gardens across the southern United States."
+spacing_m = [12.0, 20.0]
+
+[look]
+habit = "A large, massive tree with a stout trunk and a broad, rounded to oval, fairly open crown; in the open it forks a few metres up into strong rising limbs and spreads wide, in woods it is tall and straight. Outer branches droop under leaves and nuts."
+branching = "A few heavy limbs leave the trunk at 40 to 60 degrees, rise and arch out; branches are stout, twigs brown and coarse, with yellow-brown downy buds."
+bark = "Grey-brown to light brown; on grown trees broken by narrow cracks into long, flat, scaly ridges and small plates that lift a little at the edges."
+leaves = "30 to 45 cm long, of 9 to 17 leaflets, the end one about as big as those next to it. Leaflets are lance-shaped and curve backward like a sickle, 5 to 12 cm long and 2 to 6 cm wide, finely toothed, with one half wider than the other at the foot; they hang down from the common stalk. Yellow-green to dark green."
+flowers_fruit = "April to May: long green hanging catkins, in threes. September to November: 2 to 6 oblong nuts in a tight bunch, each in a thin green husk with four raised seams, 3 to 6 cm long, which dries black and splits open into four."
+seasons = "April: leaves out late, with catkins. Summer: dark green. October to November: dull yellow leaves, black open husks. Winter: bare crown on heavy limbs, dry husks still on the twigs."
+recognise = ["long leaves of nine or more sickle-shaped hanging leaflets", "oblong green husks with four seams, in bunches", "tall trunk with narrow, flat, scaly ridges of bark", "broad crown on heavy rising limbs"]
+confused_with = "Black walnut has many more, evenly small leaflets and round nuts; shagbark hickory has five leaflets and loose strips of bark; ash has opposite leaves."
+
+[build]
+closest = "common_walnut"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Leaflets curved sideways like sickles and lopsided at the foot; four raised seams on the husk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/43194828"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/68562274/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "309fcff1694966bf1d04132fabd18db082485d1d6fd06ce73fbca85e1f2d7adb"
+width = 768
+height = 1024
+note = "Park tree: straight stout trunk, broad rounded crown on heavy rising limbs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/36931850"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/58460393/large.jpeg"
+license = "CC0 1.0"
+author = "lanechaffin (lanechaffin)"
+sha256 = "db20aa3cd5c993f5ab60b08aca70263ed6bdc1c080f888b2e40e6b15b110caf3"
+width = 768
+height = 1024
+note = "Bare tree in December: thick trunk forks into wide-arching limbs with coarse twigs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/410355386"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/754683242/large.jpg"
+license = "CC BY 4.0"
+author = "Jane Weeden (janeweeden)"
+sha256 = "2d3505757ba35df58c6927f3c0cc91b97d428ecd2ce701c1f2b502a0e49a54d1"
+width = 768
+height = 1024
+note = "Grown trunk with grey-brown, narrow, scaly ridges, flared at the foot."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/21915309"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/33959521/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "80fdababe43161177c8e04286cd58700fea4c1be7f829b815fd5d9d486cd63fe"
+width = 768
+height = 1024
+note = "Close view of bark in small thick scaly plates, with a ripe striped nut."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/128009867"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/217391443/large.jpg"
+license = "CC BY 4.0"
+author = "Bonnie Semmling (mertensia)"
+sha256 = "848714d3a264080d2e5c3d14126f11d3e3eb80af8170919d05533aad17baad6d"
+width = 768
+height = 1024
+note = "Hanging leaves with lance-shaped leaflets that curve back like sickles."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/238151067"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/423943732/large.jpeg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "e9ba1c8290554ccef858bb9135529a726b90855ae7c996af20b1b4fd79c51790"
+width = 768
+height = 1024
+note = "Three green husks with four raised seams in a tight bunch."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/158946576"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/274623434/large.jpg"
+license = "CC0 1.0"
+author = "Michelle Lopez (michelle_lopez)"
+sha256 = "9445dd6d35082c346e70bf52675b4e06d490e02b486f5e21ae2bda3cd8ccbad6"
+width = 768
+height = 1024
+note = "Spring: long hanging green catkins beside young leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 20.0
+max = 40.0
+source = "https://en.wikipedia.org/wiki/Carya_illinoinensis"
+quote = "growing to 20–40 m (66–131 ft) in height, rarely to 44 m (144 ft)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 12.0
+max = 23.0
+source = "https://en.wikipedia.org/wiki/Carya_illinoinensis"
+quote = "It typically has a spread of 12–23 m (39–75 ft)"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Carya_illinoinensis"
+quote = "trunk up to 2 m (6 ft 7 in) diameter [the lower end is judged from the photos of grown trees]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Carya_illinoinensis"
+quote = "The leaves are alternate, 30–45 cm (12–18 in) long, and pinnate with 9–17 leaflets"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Carya_illinoinensis"
+quote = "each leaflet 5–12 cm (2–4+1⁄2 in) long and 2–6 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Carya_illinoinensis"
+quote = "each leaflet 5–12 cm (2–4+1⁄2 in) long and 2–6 cm"
+
+[[trait]]
+name = "leaflet_count"
+unit = "count"
+min = 9
+max = 17
+source = "https://en.wikipedia.org/wiki/Carya_illinoinensis"
+quote = "pinnate with 9–17 leaflets"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://www.treesandshrubsonline.org/articles/carya/carya-illinoinensis/"
+quote = "petiole 4–8 cm long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.026
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Carya_illinoinensis"
+quote = "oval to oblong in shape, 2.6–6 cm"

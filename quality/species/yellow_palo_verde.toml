@@ -1,0 +1,157 @@
+species = "Parkinsonia microphylla"
+genus = "Parkinsonia"
+name = "Yellow palo verde"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Rocky slopes, foothills and gravelly plains of the Sonoran Desert, among saguaro, ocotillo and cholla."
+spacing_m = [4.0, 10.0]
+
+[look]
+habit = "A low, wide, tangled tree or big shrub, about as wide as it is tall, with one short trunk or a few from one foot. The outline is a broom: many steep limbs that end in an uneven, spiky dome of fine twigs, often reaching to the ground. Leafless for most of the year, yet green."
+branching = "Limbs fork low, at 30 to 50 degrees, and rise. Branches divide again and again into short, stiff, straight twigs that stand out at wide angles and end in a sharp point, so that there are no separate thorns."
+bark = "Smooth, yellow-green to olive on trunk, limbs and twigs, with short dark cross scars; only the foot of old trunks turns rough and grey-brown."
+leaves = "Tiny and few. Each leaf is a pair of little feathers, 1 to 2 cm long, from one point, with 3 to 5 (rarely more) pairs of round, thick, grey-green to yellow-green leaflets a few millimetres long. They come after rain and fall in drought."
+flowers_fruit = "April to May: a cloud of pale yellow flowers in short bunches, about 13 mm across, with five clawed petals, the upper one white or cream, and orange stamens. June to July: soft pods 4 to 8 cm long, squeezed in between the few seeds and drawn out to a point, green and then tan."
+seasons = "Spring: covered in yellow flowers, mostly without leaves. Summer rains: thin veil of tiny leaves; tan pods. Autumn to winter: bare green twigs."
+recognise = ["trunk, limbs and twigs all smooth and yellow-green", "stiff leafless twigs that end in a sharp point, in a broom-shaped crown", "cloud of small pale yellow flowers in late spring", "leaves of tiny round leaflets, hardly to be seen"]
+confused_with = "Blue palo verde (Parkinsonia florida) is bluer, taller, with softer arching twigs, thorns at the joints and deeper yellow flowers; Mexican palo verde (Parkinsonia aculeata) has long hanging ribbon-like leaves."
+
+[build]
+closest = "golden_wattle"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Twigs that themselves end as spines; one petal of five that is white; green bark on the finest twigs as well as the trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/39195866"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/62151517/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Robert Webster (xpda)"
+sha256 = "3fe849a29754c8a90e044b81231f4bdd9aa88576e001823d6b5367ca92c1ae60"
+width = 1024
+height = 768
+note = "Old tree in evening light: low forked trunk, smooth pale limbs that rise in a fan, a wide dome of fine leafless twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/94281070"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/156380184/large.jpeg"
+license = "CC BY 4.0"
+author = "Bob Miller (swbirder)"
+sha256 = "a43b3bb3b9b4a14755132d1c6392f74132a1a3ce84d2b4b4cc6eaea2251c89d8"
+width = 1024
+height = 890
+note = "Bushy grown plant, foliage to the ground, wider than tall, with a spiky uneven outline."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/284692371"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/511665011/large.jpg"
+license = "CC BY 4.0"
+author = "CK2AZ (ck2az)"
+sha256 = "d7a4178e0f94c0b62302a0f35501f418ce984b9b0008512437f8678709a940cf"
+width = 1024
+height = 768
+note = "Leafless in May: a broom of yellow-green limbs and twigs from one foot, all rising steeply."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/18942465"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29039547/large.jpg"
+license = "CC BY 4.0"
+author = "Billi Krochuk (billikrochuk)"
+sha256 = "f43ecc5d4bab04617ad41de15b237aafb6866938aef06ff7d5e251ea5369c13c"
+width = 768
+height = 1024
+note = "Trunk and limbs smooth and yellow-green with short dark cross scars, green twigs all round."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/327959265"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594204730/large.jpg"
+license = "CC BY 4.0"
+author = "Rachel Stringham (restringham)"
+sha256 = "8e3984d0fbffca1ffb50a33fa55ca5660f0269ed7ee4ba0d30d36354403955f7"
+width = 1024
+height = 771
+note = "Tiny leaves of round blue-green leaflets on a stiff green twig, and one flower with a white upper petal and orange stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/162155205"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/280356763/large.jpeg"
+license = "CC0 1.0"
+author = "Elizabeth (quercus_e)"
+sha256 = "cb973393adc791952e02fe1c4c440b52ba9d9b3396af881c01e147af663b6ac5"
+width = 768
+height = 1024
+note = "Late spring: bunches of yellow flowers with the first narrow green pods."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/97278842"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/161752058/large.jpeg"
+license = "CC BY 4.0"
+author = "Rachel Stringham (restringham)"
+sha256 = "ffa04454ae5736705d49374afc209efb61aa6a8eb03d145431bceae0d1afe0f7"
+width = 1024
+height = 768
+note = "Mesh of stiff green twigs that end in points, almost without leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.05
+max = 7.0
+source = "https://en.wikipedia.org/wiki/Parkinsonia_microphylla"
+quote = "It typically grows to heights of around 5 metres (16 ft), although rarely it can reach 6–7 metres (20–23 ft) tall [the lower end is from https://yavapaiplants.extension.arizona.edu/parkinsonia-microphylla: \"10 to 13 feet\", converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 7.6
+source = "https://www.asu.edu/lib/camartin/plants/Plant%20html%20files/parkinsoniamicrophylla.html"
+quote = "15 to 25 feet in height with equal spread greatly dependent on site water availability [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=24114"
+quote = "Leaves 1-2 per node, 2-pinnate with 2 pinnae but subsessile and each pinna resembling a1-pinnate leaf; rachis l-2(-3) cm [\"l\" is a misread 1 on that page]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.001
+max = 0.002
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=24114"
+quote = "leaflets (2-)3-5(-9) pairs, distant, sessile, ovate, 1-2 mm"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 3
+max = 5
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=24114"
+quote = "leaflets (2-)3-5(-9) pairs"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.012
+max = 0.014
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=24114"
+quote = "corolla yellow, 12-14 mm diam"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Parkinsonia_microphylla"
+quote = "seeds will also appear in 4–8 cm long, soft pods which dip in between each seed"

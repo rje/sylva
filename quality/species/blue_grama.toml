@@ -1,0 +1,154 @@
+species = "Bouteloua gracilis"
+genus = "Bouteloua"
+name = "Blue grama"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Shortgrass prairie, dry hills and plains from Canada to Mexico; also as a lawn and in gardens."
+spacing_m = [0.25, 0.45]
+
+[look]
+habit = "A low, dense tuft of fine, curling, grey-green leaves, often no higher than a hand; above it many thin, wiry stalks, each with one to three small combs held out sideways like eyebrows."
+branching = "The stalks do not branch; the spikes sit at the end and a little below it, each on a very short stalk."
+bark = "none"
+leaves = "Mostly at the foot, 2.5 to 19 cm long and only 1 to 3 mm wide, flat or rolled in, curling when dry; grey-green, in autumn straw to purplish; old leaves lie in a pale curly mat."
+flowers_fruit = "July to September: one to four, mostly two spikes 2 to 4.5 cm long that stand off to one side like a comb or a toothbrush, 40 to 130 spikelets close together in two rows along one side; purple-red to purple-grey, with pale yellow anthers that hang out. When dry the spikes turn straw-coloured and curl back into a sickle or ring."
+seasons = "May to June: only the leaf tuft. July to September: purple combs. October to March: straw-coloured tuft with curled dry spikes."
+recognise = ["small combs held out to the side, like eyebrows", "spikelets on one side of the spike only, in a dense double row", "low mat of fine curling grey-green leaves", "thin wiry stalks"]
+confused_with = "Hairy grama has spikes with a bare point that sticks out at the end; side-oats grama has many small spikes hanging along one side of a tall stalk; buffalograss has flowers down among the leaves."
+
+[build]
+closest = "meadow_grass"
+parts = ["leaf", "stem", "flower"]
+hard = "A comb with spikelets on one side; the dry spike curls into a ring."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/179186836"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/311921947/large.jpg"
+license = "CC BY 4.0"
+author = "Harry Podschwit (space_coyote)"
+sha256 = "b5c8edb27a7a6fa0ead53b6de257722d0cae200139289073b7f84f2c33e4efda"
+width = 768
+height = 1024
+note = "Low green tuft on stony ground, thin stalks with pale curled spikes above it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/133383354"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/227188729/large.jpg"
+license = "CC BY 4.0"
+author = "Paul Asman (paulasman)"
+sha256 = "a758c8e76cace340a534c0e052662fc0acaa23192ce68e38337c571e1ffc526a"
+width = 1024
+height = 683
+note = "Many purple combs that stand out sideways above green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/96191092"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/159773700/large.jpg"
+license = "CC BY 4.0"
+author = "Matt Lavin (mattlavin)"
+sha256 = "bb7b142865d5a87f203b57aa3cdd7cba5146f2113b14584b97a9780bf7bed1b6"
+width = 1024
+height = 768
+note = "Two red-purple combs at the end of a thin stalk, spikelets on one side only."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/404349552"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/742545731/large.jpg"
+license = "CC BY-SA 4.0"
+author = "bmasinton (bmasinton)"
+sha256 = "acfdb71612a12ac4b826a86033b780ff82af6389b91bdb813c84ded586955cf5"
+width = 768
+height = 1024
+note = "Comb in flower with pale yellow anthers that hang out in a row."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/216639148"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/383153670/large.jpg"
+license = "CC0 1.0"
+author = "Cecelia Alexander (aspidoscelis)"
+sha256 = "ebc1668e31a1125e054def01b783fca6d9d861e7f23a8f9a557ea2cc93c4f542"
+width = 768
+height = 1024
+note = "Stalk held in a hand, with one narrow leaf and two purple combs."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/48472937"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/76916478/large.jpg"
+license = "CC0 1.0"
+author = "Cecelia Alexander (aspidoscelis)"
+sha256 = "7b4cd7b5fd0d837059c14951864adc5dcf3d5378018582f2cad1f8e7395972d7"
+width = 1024
+height = 683
+note = "Dry straw-coloured spikes curled back into a sickle."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.71
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/blue-grama"
+quote = "Plant height:8 to 28 inches [converted]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.46
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/bouteloua-gracilis/"
+quote = "Width: 1 ft. 6 in. - 2 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.19
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/blue-grama"
+quote = "1 to 6 inches long, about 2 mm wide [converted; the upper end is from https://gobotany.nativeplanttrust.org/species/bouteloua/gracilis/: \"Leaf blade length 2–19 cm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0005
+max = 0.003
+source = "https://en.wikipedia.org/wiki/Bouteloua_gracilis"
+quote = "less than 3 mm (0.1 in) wide [the lower end is from https://gobotany.nativeplanttrust.org/species/bouteloua/gracilis/: \"Leaf blade width 0.5–2.5 mm\"]"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.02
+max = 0.0445
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/blue-grama"
+quote = "Branches are up to 1¾ inches long [converted; the lower end is judged from the photos]"
+
+[[trait]]
+name = "spike_count"
+unit = "count"
+min = 1
+max = 4
+source = "https://en.wikipedia.org/wiki/Bouteloua_gracilis"
+quote = "At the top are one to four, usually two"
+
+[[trait]]
+name = "spikelets_per_spike"
+unit = "count"
+min = 40
+max = 130
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/blue-grama"
+quote = "A branch has 40 to 130 spikelets"
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.004
+max = 0.006
+source = "https://www.minnesotawildflowers.info/grass-sedge-rush/blue-grama"
+quote = "4 to 6 mm long"
