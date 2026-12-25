@@ -53,7 +53,7 @@ author = "Jacy Chen (chenjacy)"
 sha256 = "d93351bda443e1ff70ec0351d6c587a5a571475a2a96f2b281eafa20105f6f76"
 width = 769
 height = 1024
-note = "Old trunk from close by: red-brown fibrous strips, partly grey and mossy."
+note = "Old trunk from close by (Taiwan form, var. formosana): red-brown fibrous strips, partly grey and mossy."
 
 [[photo]]
 shows = "bark"
@@ -64,7 +64,7 @@ author = "Jacy Chen (chenjacy)"
 sha256 = "2ab44336793742977ca15d832d14e37f78ed62c6863753c7b2ac7f4c5d87f526"
 width = 769
 height = 1024
-note = "Thick old trunk in the forest, weathered silver-grey, with long lifting strips."
+note = "Thick old trunk in the forest (Taiwan form, var. formosana), weathered silver-grey, with long lifting strips."
 
 [[photo]]
 shows = "leaf"
@@ -75,7 +75,7 @@ author = "呂一起(Lyu yi-chi) (pchi45)"
 sha256 = "6cde994944135c3cde3252bcf5933ac8b1f271094743a989c293c92c0e8c8408"
 width = 1024
 height = 768
-note = "Two flat sprays side by side: blunt scales, regular forks in one plane."
+note = "Two flat sprays side by side (Taiwan form, var. formosana): blunt scales, regular forks in one plane."
 
 [[photo]]
 shows = "detail"
@@ -86,7 +86,7 @@ author = "Agnieszka Kwiecień, Nova"
 sha256 = "54684abd5178af2dbeebb0f098c9ad137e5bba7f1457c2e025b16c48b4caea92"
 width = 1280
 height = 960
-note = "Cluster of orange-brown, faceted, ball-shaped cones on a flat bright green spray."
+note = "Cluster of orange-brown, faceted, ball-shaped cones on a flat bright green spray (garden form 'Aurea', here green)."
 
 [[photo]]
 shows = "leaf"
@@ -97,7 +97,7 @@ author = "Agnieszka Kwiecień, Nova"
 sha256 = "f3116add8d19d1d7394056dca3fdb3a996424cb01e03db6d824eae9577872968"
 width = 1280
 height = 1280
-note = "Under side of sprays with white-blue lines on the scales and a cluster of unripe, pale green round cones."
+note = "Under side of sprays with white-blue lines on the scales and a cluster of unripe, pale green round cones (garden form 'Aurea', here green)."
 
 [[photo]]
 shows = "branching"

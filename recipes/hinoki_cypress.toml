@@ -12,7 +12,7 @@ accent_color = [0.24, 0.14, 0.07]
 
 [growth]
 height = 21.0                     # full height (m)
-crown_radius = 2.8                # horizontal crown radius (m)
+crown_radius = 2.1                # horizontal crown radius (m)
 crown_base = 0.2
 trunk_radius = 0.3               # base trunk radius (m)
 root_flare = 0.4
@@ -86,9 +86,9 @@ cone_chance = 0.3
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]
 height = [16.0, 30.0]
-crown_radius = [1.9, 3.0]
+crown_radius = [1.6, 2.3]
 trunk_radius = [0.22, 0.42]
 leaf_length = [0.0024, 0.0038]
 leaf_width = [0.0022, 0.003]
-cone_length = [0.0085, 0.0115]
+cone_length = [0.0095, 0.0117]
 cone_scales = [8.0, 10.0]

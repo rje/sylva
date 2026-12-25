@@ -11,7 +11,7 @@ season = "summer"
 
 [growth]
 height = 16.2                     # full height (m)
-crown_radius = 8.6                # horizontal crown radius (m)
+crown_radius = 10.2                # horizontal crown radius (m)
 crown_base = 0.18
 trunk_radius = 0.55               # base trunk radius (m)
 root_flare = 0.8
@@ -129,7 +129,7 @@ center = [0.6, 0.55, 0.2]
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]
 height = [12.6, 21.0]
-crown_radius = [7.6, 10.4]
+crown_radius = [9.8, 12.4]
 trunk_radius = [0.36, 0.8]
 leaf_length = [0.078, 0.12]
 leaf_width = [0.039, 0.058]

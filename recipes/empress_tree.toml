@@ -11,7 +11,7 @@ season = "spring"
 
 [growth]
 height = 12.5                     # full height (m)
-crown_radius = 5.0               # horizontal crown radius (m)
+crown_radius = 4.4               # horizontal crown radius (m)
 crown_base = 0.2
 trunk_radius = 0.27               # base trunk radius (m)
 root_flare = 0.4                  # basal flare strength [0..1.2]
@@ -137,7 +137,7 @@ winter = [0.11, 0.07, 0.045]
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]
 height = [10.3, 17.0]
-crown_radius = [3.9, 6.0]
+crown_radius = [3.5, 4.5]
 trunk_radius = [0.17, 0.45]
 leaf_length = [0.18, 0.31]
 leaf_width = [0.165, 0.27]

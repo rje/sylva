@@ -49,7 +49,7 @@ roughness = 0.35
 seedling = 0.35
 [[assembly.part]]
 name = "plant"
-grows = [{ part = "cane", arrange = "ground", count = [[10, 13]], reach = [0.0, 0.17], lean = [1, 14], size = [1.0, 0.62], jitter = 0.7 }]
+grows = [{ part = "cane", arrange = "ground", count = [[10, 13]], reach = [0.0, 0.17], lean = [1, 7], size = [1.0, 0.62], jitter = 0.7 }]
 
 # Straight, thin, never branched, rough with old leaf feet; bare below.
 [[assembly.part]]
