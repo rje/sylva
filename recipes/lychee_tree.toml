@@ -1,0 +1,140 @@
+# Lychee (Litchi chinensis). Very dense dark round dome nearly to the ground on a short grey trunk, hung with bunches of rose-red warty fruit.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/lychee_tree.toml.
+
+id = "lychee_tree"
+display_name = "Lychee (Litchi chinensis)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 32083
+age = 1.0
+season = "summer"
+
+[growth]
+height = 8.6                      # full height (m)
+crown_radius = 4.3                # horizontal crown radius (m)
+crown_base = 0.13                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.24               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45
+gravitropism = 0.1
+gnarl = 0.55                      # crookedness [0..1]
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 760                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.03, 0, 0.02]      # normalized trunk lean offset
+exposed_roots = 4
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.3, 0.28, 0.25]
+crevice_color = [0.17, 0.155, 0.135]
+upper_color = [0.31, 0.285, 0.25]
+upper_transition_t = 0.5
+roughness = 0.85
+displacement_amp = 0.006
+displacement_freq = 8
+base_moss = 0.1                   # moss at the foot [0..1]
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = false                 # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 16         # leaves per metre of shoot
+leaf_length = 0.165
+leaf_width = 0.16
+twig_length = 0.5
+canopy_density = 1.15             # twigs per fork of the outer branches
+summer_color = [0.036, 0.09, 0.022]# linear RGB [0..1]
+spring_color = [0.07, 0.1, 0.03]
+autumn_color = [0.036, 0.09, 0.022]
+sss_color = [0.28, 0.44, 0.1]     # light through the leaf
+roughness = 0.3
+twig_color = [0.2, 0.15, 0.1]
+
+[broadleaf.crown]
+fork = 0.75                       # lowest limb at this share of crown_base
+limbs = [5, 8]
+limb_rise = [0.5, 1]              # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+belt = 0.34                       # height of the widest part of the crown
+dome = 0.24                       # below 0.5 a full dome, above it a cone
+billows = 38
+billow_size = [0.18, 0.3]
+gaps = 0                          # share of missing billows
+inner = 0.05
+skirt = [1.1, 0.6]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.0045, 0.003]
+wander = 0.12
+leaf_angle = 60
+leaf_hang = 0.42
+flat = 0.05
+bunched = 0.35
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.1], [0.18, 0.18, 0.76], [0.45, 0.45, 1.0], [0.75, 0.75, 0.7], [1.0, 1.0, 0]] }
+petiole = 0.035
+fold = [0.12, 0.4]
+sag = [0.05, 0.25]
+divided = { pairs = [2, 4], end = false, leaflet = [0.102, 0.037], angle = 52.0, droop = 0.35, taper = 0.12 }
+under = [0.13, 0.19, 0.12]        # paler or coloured lower side
+veins = [10, 0.8, 0.4]            # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]   # hanging bunches with a warty rind
+kind = "drupe"
+hold = "panicle"
+length = 0.035
+width = 0.032
+count = [7, 12]
+stalk = 0.19
+every = 0.06
+chance = 0.42
+everywhere = 0.08
+spines = [40, 0.0012]
+spring = [0.2, 0.3, 0.06]
+summer = [0.36, 0.032, 0.034]
+blush = [0.44, 0.075, 0.04]
+
+[[broadleaf.fruit]]   # loose sprays of tiny flowers
+kind = "blossom"
+hold = "panicle"
+length = 0.003
+width = 0.0022
+petals = 4
+cup = 0.3
+count = [45, 65]
+stalk = 0.2
+upright = true
+every = 0.05
+chance = 0.5
+everywhere = 0.15
+winter = [0.55, 0.55, 0.28]
+center = [0.5, 0.48, 0.2]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [6.4, 12.5]              # full height (m)
+crown_radius = [3.4, 6.2]         # horizontal crown radius (m)
+trunk_radius = [0.18, 0.34]       # base trunk radius (m)
+leaf_length = [0.135, 0.19]
+leaflet_length = [0.078, 0.106]
+leaflet_width = [0.024, 0.036]
+petiole_length = [0.025, 0.045]
+fruit_length = [0.031, 0.039]

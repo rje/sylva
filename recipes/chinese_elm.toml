@@ -1,0 +1,122 @@
+# Chinese Elm (Ulmus parvifolia). Wide, fine-textured, arching crown of very small glossy leaves on a slender forked trunk whose bark is a mosaic of grey, green, tan and orange flakes.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/chinese_elm.toml.
+
+id = "chinese_elm"
+display_name = "Chinese Elm (Ulmus parvifolia)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 32117
+age = 1.0
+season = "summer"
+
+[growth]
+height = 13                       # full height (m)
+crown_radius = 6.6                # horizontal crown radius (m)
+crown_base = 0.2                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.25               # base trunk radius (m)
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.5
+gravitropism = 0.1
+gnarl = 0.5                       # crookedness [0..1]
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 760                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0, 0.03]      # normalized trunk lean offset
+exposed_roots = 4
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "mottled"
+base_color = [0.2, 0.185, 0.155]
+crevice_color = [0.33, 0.145, 0.06]
+upper_color = [0.22, 0.2, 0.17]
+upper_transition_t = 0.5
+roughness = 0.85
+displacement_amp = 0.005
+displacement_freq = 8
+base_moss = 0.08                  # moss at the foot [0..1]
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 52         # leaves per metre of shoot
+leaf_length = 0.043
+leaf_width = 0.0225
+twig_length = 0.5
+canopy_density = 1.5              # twigs per fork of the outer branches
+summer_color = [0.045, 0.115, 0.028]# linear RGB [0..1]
+spring_color = [0.12, 0.24, 0.05]
+autumn_color = [0.45, 0.27, 0.05]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf
+roughness = 0.34
+twig_color = [0.16, 0.12, 0.09]
+
+[broadleaf.crown]
+fork = 0.8                        # lowest limb at this share of crown_base
+limbs = [4, 6]
+limb_rise = [0.95, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.34                       # below 0.5 a full dome, above it a cone
+billows = 32
+billow_size = [0.18, 0.32]
+gaps = 0.04                       # share of missing billows
+inner = 0.08
+skirt = [1.5, 1.05]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0042
+arch = 0.35
+
+[broadleaf.twig]
+shoots = 6
+shoot_length = [0.35, 0.7]
+radius = [0.0021, 0.0009]
+wander = 0.14
+leaf_angle = 58
+leaf_hang = 0.12
+flat = 0.8
+hanging = 0.2
+whip = 1.7
+clear = [1.5, 2.6]
+whip_shoots = 5
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.1], [0.12, 0.1, 0.72], [0.4, 0.4, 1.0], [0.72, 0.72, 0.74], [1.0, 1.0, 0]] }
+petiole = 0.0045
+fold = [0.04, 0.2]
+sag = [0.02, 0.15]
+under = [0.1, 0.18, 0.06]         # paler or coloured lower side
+veins = [11, 0.9, 0.7]            # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]   # papery winged seeds
+kind = "key"
+length = 0.0115
+width = 0.007
+flat = 0.12
+count = [3, 6]
+stalk = 0.006
+every = 4
+chance = 0.4
+everywhere = 0.35
+autumn = [0.36, 0.32, 0.12]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [11, 16.5]               # full height (m)
+crown_radius = [5.9, 8.6]         # horizontal crown radius (m)
+trunk_radius = [0.2, 0.36]        # base trunk radius (m)
+leaf_length = [0.036, 0.048]
+leaf_width = [0.018, 0.026]
+petiole_length = [0.003, 0.0065]
