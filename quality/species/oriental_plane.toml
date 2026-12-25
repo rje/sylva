@@ -1,0 +1,138 @@
+species = "Platanus orientalis"
+genus = "Platanus"
+name = "Oriental plane"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Banks of streams, springs and gorges from the Balkans and Crete to Iran; the shade tree of village squares and coffee houses."
+spacing_m = [12.0, 25.0]
+
+[look]
+habit = "A very large, long-lived tree, wider and lower than a London plane: a short, thick, often hollow or burred trunk under a broad, spreading, billowing crown whose lowest limbs reach far out and may bend down to the ground."
+branching = "The trunk parts low into a few huge, twisting limbs that spread almost level before they turn up. Twigs zigzag slightly; the hollow foot of each leaf stalk hides the bud."
+bark = "Flakes in plates that leave cream, olive and brown patches on limbs and upper trunk; the lower part of old trunks keeps its bark and becomes thick, grey-brown and finely cracked, much more so than on London plane."
+leaves = "Alternate, 10 to 25 cm long and 8 to 20 cm wide, shaped like a hand: five to seven narrow lobes cut to the middle of the blade or deeper, the middle one the longest, each with one to three pairs of big teeth. Bright green and smooth above, paler below, on a stalk of some centimetres."
+flowers_fruit = "Flowers in small round heads with the leaves in April. Fruit in bristly balls of 20 to 25 mm, three to six on one long hanging string, green, then brown; they stay on the bare tree in winter."
+seasons = "Leaves come in April, bright green; deep green in summer; yellow, amber and brown in October and November. In winter bare, with strings of brown balls."
+recognise = ["leaves cut past the middle into five to seven narrow lobes", "three to six bristly balls on one hanging string", "flaking bark in cream and olive on the limbs, brown and rough on the thick trunk", "very wide crown on a short massive trunk"]
+confused_with = "London plane has leaves cut less than half way, with broad triangular lobes, only two or three balls on a string, and a tall trunk that is patchwork to the ground. Sycamore maple has opposite leaves and winged seeds."
+
+[build]
+closest = "london_plane"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Narrow lobes with a few very large teeth. Bark that is rough and brown at the foot and a patchwork above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/360702803"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/658204447/large.jpg"
+license = "CC BY 4.0"
+author = "milan kořínek (milan195)"
+sha256 = "9ed321e31a734cee66d9df30fbfebadfb39f13281183b0c530af8f217cfa2ba9"
+width = 1001
+height = 1024
+note = "Tree alone in a mountain meadow in spring: broad, rounded, open crown wider than high on a short trunk, grey crooked limbs, old fruit balls."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/93901099"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/155694431/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Thor-Rune Hansen (thorrune)"
+sha256 = "63ac0831c967343a6dce94b8a462b958a8bb49af129853a40e10c0faa6794048"
+width = 768
+height = 1024
+note = "Old tree on a hillside in leaf: short, very thick trunk, irregular billowing crown with foliage down to the ground."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/102864311"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/172041808/large.jpg"
+license = "CC BY 4.0"
+author = "Naturalista (avonensis)"
+sha256 = "081f1ed4c601dded1732460a1345e7135c6d2746731564c034ae159b29fb39d8"
+width = 768
+height = 1024
+note = "Tree at a stream in late autumn: leaning dark trunk, long level limbs, paler and patchy above, last yellow leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/90675121"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/149883364/large.jpg"
+license = "CC BY 4.0"
+author = "pavlaki1968 (pavlaki1968)"
+sha256 = "53f15133e497c92f9315031649b0517dac37deb8d171460d2a656227ed70f3eb"
+width = 768
+height = 1024
+note = "Lower trunk of an old tree: grey-brown, finely cracked into small plates; the limb beside it smoother and flaking in patches."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/73228274"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119530804/large.jpeg"
+license = "CC BY 4.0"
+author = "Todd Boland (todd_boland)"
+sha256 = "9c92e9d2bc2e408397c8f537a5e4d99b9f486196ef9f1d3420c4d14b0415a9b3"
+width = 934
+height = 1024
+note = "Leaves from below and above: five to seven long pointed lobes cut past the middle, with a few big teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/360702803"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/658201613/large.jpg"
+license = "CC BY 4.0"
+author = "milan kořínek (milan195)"
+sha256 = "6d0c911bddf3fabd57aa5aa2c579a2c2abec8f13c2dcd22430170426ba7c8466"
+width = 757
+height = 1024
+note = "Flowers in April: three dark red, bristly balls on one downy hanging stalk at the end of a twig."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.0
+max = 40.0
+source = "https://www.treesandshrubsonline.org/articles/platanus/platanus-orientalis/"
+quote = "to c. 40 m [Wikipedia: \"It can grow to 30 m (98 ft) or more\"; the lower end is a judgement for a grown tree in the open]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://www.treesandshrubsonline.org/articles/platanus/platanus-orientalis/"
+quote = "Leaves bright rather than deep green, c.10–25 × 8–20 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "https://www.treesandshrubsonline.org/articles/platanus/platanus-orientalis/"
+quote = "Leaves bright rather than deep green, c.10–25 × 8–20 cm"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 5
+max = 7
+source = "https://www.treesandshrubsonline.org/articles/platanus/platanus-orientalis/"
+quote = "deeply 5–7-lobed, the lobes with narrow sinuses"
+
+[[trait]]
+name = "heads_per_string"
+unit = "count"
+min = 3
+max = 6
+source = "https://www.treesandshrubsonline.org/articles/platanus/platanus-orientalis/"
+quote = "Inflorescence with (2–)3–6 heads"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.02
+max = 0.025
+source = "https://www.treesandshrubsonline.org/articles/platanus/platanus-orientalis/"
+quote = "fruit-balls small (20–25 mm wide)"
