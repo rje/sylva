@@ -313,7 +313,24 @@ fn leaf(look: &Look, kind: &ForbLeaf, rise: f32, scale: f32, floor: Option<f32>,
         let size = size * (share * rng.range(0.88, 1.08));
         let own = arch(rng.range(-0.05, 0.2), bend(kind.bend * 0.7, rng), kind.late, size.y, steps);
         let place = Mat4::from_rotation_translation(frame, foot + p);
-        blade(&mut out.foliage, look, kind, &own, size, place, color * rng.range(0.93, 1.07), dry, rng);
+        if kind.again.is_empty() {
+            blade(&mut out.foliage, look, kind, &own, size, place, color * rng.range(0.93, 1.07), dry, rng);
+            continue;
+        }
+        let end = kind.again.iter().fold(0.0f32, |e, l| e.max(l[0]));
+        let stem: Vec<Vec3> = (0..=4).map(|i| place.transform_point3(along(&own, end * i as f32 / 4.0).0)).collect();
+        let r = kind.stalk_radius * scale.sqrt() * look.grown;
+        add_tube(&mut out.wood, &stem, &[0.6, 0.55, 0.5, 0.45, 0.4].map(|s| s * r), stalk_color, stalk_color, 5, 0, true);
+        for &[at, turned, share] in &kind.again {
+            let (p, d) = along(&own, at.min(1.0));
+            let up = d.cross(Vec3::X).normalize_or(Vec3::Y);
+            let dir = Quat::from_axis_angle(up, (turned + rng.range(-7.0, 7.0)).to_radians()) * d;
+            let frame = Quat::from_mat3(&Mat3::from_cols(up.cross(dir), up, dir));
+            let size = size * (share * rng.range(0.9, 1.08));
+            let own = arch(rng.range(-0.05, 0.2), bend(kind.bend * 0.7, rng), kind.late, size.y, steps);
+            let place = place * Mat4::from_rotation_translation(frame, p);
+            blade(&mut out.foliage, look, kind, &own, size, place, color * rng.range(0.93, 1.07), dry, rng);
+        }
     }
     out
 }
@@ -482,10 +499,10 @@ impl Axis {
     }
 }
 
-/// How far the stalk of a bud hooks over, in radians: only where the head is a single flower that is still closed.
+/// How far the stalk of a single flower hooks over, in radians: while it is a bud, and if it nods, when it is open too.
 fn hook(look: &Look, s: &ForbStem, pick: f32) -> f32 {
-    let head = s.head.iter().find(|h| h.kind == ForbHeadKind::Single && h.bud.is_some());
-    head.map_or(0.0, |h| if stage_of(look, h, pick) == 2 { h.droop.to_radians() } else { 0.0 })
+    let head = s.head.iter().find(|h| h.kind == ForbHeadKind::Single && (h.nod || h.bud.is_some()));
+    head.map_or(0.0, |h| if stage_of(look, h, pick) >= if h.nod { 1 } else { 2 } { h.droop.to_radians() } else { 0.0 })
 }
 
 /// 0 for fruit, 1 for an open flower and 2 for a bud.
@@ -510,7 +527,8 @@ fn grow(look: &Look, s: &ForbStem, v: usize, variants: usize, flowering: bool, r
     let tall = look.recipe.growth.height * mix(s.height[1], s.height[0], share) * stage * (0.15 + 0.85 * look.age.min(1.1));
     let pick = (v as f32 * 0.618 + 0.5).fract();
     let hook = if flowering { hook(look, s, pick) } else { 0.0 };
-    let steps = if look.draft { 10 } else { 28 };
+    // More points where a flower hooks over, so that its stalk bends in a curve.
+    let steps = if look.draft { 10 } else if hook > 0.0 { 56 } else { 28 };
     let bow = s.bow.to_radians() * rng.range(0.85, 1.15);
     let (wave, swing) = (rng.range(0.0, TAU), rng.range(0.6, 1.2) * s.crooked);
     let mut p = Vec3::ZERO;
@@ -574,7 +592,7 @@ fn dress(look: &Look, s: &ForbStem, axis: &Axis, level: usize, flowering: bool, 
             let long = axis.long * share * rng.range(0.85, 1.12);
             let pick = (i as f32 * 0.618 + axis.pick * 1.7 + 0.1).fract();
             let hook = if flowering { hook(look, s, pick) } else { 0.0 };
-            let steps = if look.draft { 6 } else { 16 };
+            let steps = if look.draft { 6 } else if hook > 0.0 { 36 } else { 16 };
             let (mut q, mut pts) = (p, vec![p]);
             for k in 0..steps {
                 let v = (k as f32 + 0.5) / steps as f32;

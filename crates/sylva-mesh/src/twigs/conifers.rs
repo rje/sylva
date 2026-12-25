@@ -248,7 +248,8 @@ fn pointed_cone(m: &mut MeshData, foot: Vec3, dir: Vec3, len: f32, radius: f32, 
 /// `leaf_length` is one scale, `leaf_width` the thickness of a cord, `leaves_per_prototype` the forks per metre of shoot.
 pub fn scaled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draft: bool) -> PrototypeMesh {
     let mut t = Twig::new(spec, recipe, season, draft);
-    let fruiting = spec.kind == TwigKind::Fruiting;
+    let berries = spec.kind == TwigKind::Fruiting && recipe.crown.needles.cone == sylva_core::ConeForm::Berry;
+    let fruiting = spec.kind == TwigKind::Fruiting && !berries;
     let len = recipe.foliage.twig_length * if fruiting { 0.6 } else { 0.9 + 0.2 * spec.vigor };
     let axis = t.path(Vec3::ZERO, Vec3::Y, len, 9, 0.07, 0.0);
     let thick = recipe.foliage.leaf_width * 0.5;
@@ -274,6 +275,9 @@ pub fn scaled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draf
         // Every shoot turns up as it grows.
         let side: Vec<Vec3> = (0..=5).map(|k| k as f32 / 5.0).map(|s| foot + d * (l * s) + Vec3::Y * (0.26 * l * s * s)).collect();
         spray(&mut t, &side, thick);
+        if berries {
+            hang_berries(&mut t, &side);
+        }
     }
     if fruiting {
         let ripe = Vec3::from_array(recipe.accent_color.unwrap_or([0.21, 0.165, 0.12]));
@@ -294,6 +298,30 @@ pub fn scaled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draf
         }
     }
     t.out
+}
+
+/// Small smooth berries under a bloom of wax, each on the end of a tiny side cord.
+fn hang_berries(t: &mut Twig, side: &[Vec3]) {
+    let ripe = Vec3::from_array(t.recipe.accent_color.unwrap_or([0.12, 0.17, 0.32]));
+    let sides = if t.draft { 4 } else { 6 };
+    let n = (length(side) / 0.011).min(7.0) as usize;
+    for k in 0..n {
+        let u = 0.2 + 0.72 * (k as f32 + t.rng.range(0.1, 0.9)) / n as f32;
+        let (at, tan) = (sample_poly(side, u), tangent(side, u));
+        let (x, y) = across(tan);
+        let a = k as f32 * GOLDEN + t.rng.range(-0.5, 0.5);
+        let out = (x * a.cos() + y * a.sin() + tan * 0.4).normalize_or(x);
+        let l = t.recipe.own("cone_length", 0.0055) * t.rng.range(0.85, 1.1);
+        let foot = at + out * t.rng.range(0.003, 0.006);
+        t.wood(&[at, foot + out * (l * 0.1)], 0.0006, 0.0006, Vec3::new(0.09, 0.13, 0.05));
+        // Some are still green.
+        let color = if t.rng.chance(0.2) { Vec3::new(0.16, 0.24, 0.16) } else { ripe * t.rng.range(0.8, 1.25) };
+        let steps = if t.draft { 3 } else { 5 };
+        let turn = |i: usize| i as f32 / steps as f32 * std::f32::consts::PI;
+        let line: Vec<Vec3> = (0..=steps).map(|i| foot + out * (l * 0.5 * (1.0 - turn(i).cos()))).collect();
+        let radii: Vec<f32> = (0..=steps).map(|i| l * 0.48 * turn(i).sin().max(0.03)).collect();
+        crate::families::add_tube(&mut t.out.accent, &line, &radii, color, color * 0.9, sides, 0, true);
+    }
 }
 
 /// Turns shoot `i` from the direction `out` toward the plane of a flat spray, left and right by turns.

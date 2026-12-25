@@ -425,7 +425,8 @@ impl Tree<'_> {
     fn upright_twig(
         &self, graph: &mut PlantGraph, lineage: LineageId, r: &mut LineageRng, branch: BranchId, t: f32, aim: Vec3, out: Vec3, light: f32,
     ) {
-        let fruit = self.old > 0.3 && light < 0.95 && r.chance(self.recipe.foliage.cone_chance * 0.5);
+        let shows = light < 0.95 || self.recipe.crown.needles.cone == sylva_core::ConeForm::Berry;
+        let fruit = self.old > 0.3 && shows && r.chance(self.recipe.foliage.cone_chance * 0.5);
         let proto = self.kinds.of(if fruit { TwigKind::Fruiting } else { TwigKind::Spray }).pick(light, r);
         let turn = crate::orient_twig(aim, out, r.range(-0.6, 0.6));
         place(graph, Placed { proto, lineage, branch, t, turn, size: r.range(0.75, 1.1), light });

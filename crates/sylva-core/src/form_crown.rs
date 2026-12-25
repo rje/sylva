@@ -41,6 +41,8 @@ pub enum ConeForm {
     Upright,
     /// Round ones made of a few shields, or berries.
     Ball,
+    /// Many small smooth berries all along the shoots, on the outside of the crown too (junipers with scale leaves).
+    Berry,
 }
 
 /// Needles and scale leaves of conifer twigs. The defaults are those of a spruce, a pine or a cypress, as the leaf shape says.

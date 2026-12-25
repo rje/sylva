@@ -22,6 +22,9 @@ pub struct ForbLeaf {
     pub teeth: Option<LeafTeeth>,
     /// Leaflets: [place on the common stalk, angle from it, size as a share of the leaf]. None for a single blade.
     pub leaflets: Vec<[f32; 3]>,
+    /// Divides every leaflet once more in the same way: [place on its stalk, angle, size as a share of the leaflet].
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub again: Vec<[f32; 3]>,
     /// `petiole_length`: the stalk below the blade, and its radius.
     pub stalk: f32,
     pub stalk_radius: f32,
@@ -68,6 +71,7 @@ impl Default for ForbLeaf {
             outline: vec![[0.0, 0.0, 0.05], [0.15, 0.15, 0.6], [0.4, 0.4, 1.0], [0.75, 0.75, 0.65], [1.0, 1.0, 0.0]],
             teeth: None,
             leaflets: Vec::new(),
+            again: Vec::new(),
             stalk: 0.0,
             stalk_radius: 0.001,
             stalk_color: None,
@@ -370,6 +374,8 @@ pub struct ForbHead {
     pub stalk_color: Option<[f32; 3]>,
     pub angle: [f32; 2],
     pub droop: f32,
+    /// A single flower hangs by `droop` when it is open too, not only as a bud.
+    pub nod: bool,
     /// How far the flowers turn to face the side that the stem leans to, 0 to 1.
     pub face: f32,
     /// How far each strays from the way it should face.
@@ -407,6 +413,7 @@ impl Default for ForbHead {
             stalk_color: None,
             angle: [50.0, 40.0],
             droop: 0.0,
+            nod: false,
             face: 0.0,
             stray: 8.0,
             grains: 300.0,

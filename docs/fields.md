@@ -690,6 +690,7 @@ A leaf. Shapes are shares of the blade's length and of its half width.
 | `outline` | list of 3 numbers | `see the source` | The edge from foot to tip: [along the midrib, along the edge, half width]. The edge may start behind the stalk. |
 | `teeth` | [LeafTeeth](#leafteeth) |  | Teeth or lobes. A negative `lean` points them back to the foot. |
 | `leaflets` | list of 3 numbers |  | Leaflets: [place on the common stalk, angle from it, size as a share of the leaf]. None for a single blade. |
+| `again` | list of 3 numbers |  | Divides every leaflet once more in the same way: [place on its stalk, angle, size as a share of the leaflet]. |
 | `stalk` | number | `0.0` | `petiole_length`: the stalk below the blade, and its radius. |
 | `stalk_radius` | number | `0.001` | After `stalk`. |
 | `stalk_color` | 3 numbers |  | After `stalk`. |
@@ -1356,6 +1357,7 @@ Flowers on a stem. Pairs of numbers go from the lowest to the highest.
 | `stalk_color` | 3 numbers |  | After `stalk`. |
 | `angle` | 2 numbers | `[50.0, 40.0]` | After `stalk`. |
 | `droop` | number | `0.0` | After `stalk`. |
+| `nod` | true or false | `false` | A single flower hangs by `droop` when it is open too, not only as a bud. |
 | `face` | number | `0.0` | How far the flowers turn to face the side that the stem leans to, 0 to 1. |
 | `stray` | number | `8.0` | How far each strays from the way it should face. |
 | `grains` | number | `300.0` | Flowers per metre of a panicle's branch. |
@@ -1372,6 +1374,7 @@ Flowers on a stem. Pairs of numbers go from the lowest to the highest.
 - `"hanging"`: Long cones of thin scales that hang (spruce).
 - `"upright"`: The same, standing on the boughs (fir, larch).
 - `"ball"`: Round ones made of a few shields, or berries.
+- `"berry"`: Many small smooth berries all along the shoots, on the outside of the crown too (junipers with scale leaves).
 
 ### PropForm
 
