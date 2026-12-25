@@ -121,7 +121,7 @@ source = "https://en.wikipedia.org/wiki/Crassula_ovata"
 quote = "The fleshy, bare, obovate , wedge-shaped leaf blade is three to nine centimetres (1.2 to 3.5 in) long and 1.8 to 4 centimetres (0.71 to 1.57 in) wide."
 
 [[trait]]
-name = "trunk_diameter"
+name = "foot_diameter"
 unit = "m"
 min = 0.04
 max = 0.09

@@ -1,0 +1,179 @@
+# Spider Plant (Chlorophytum comosum), the common garden form 'Vittatum'. A fountain of cream-striped ribbons; thin stalks arch out of it and end in small plantlets.
+# Sizes come from the sources in quality/species/spider_plant.toml.
+# Units: metres, degrees, linear RGB [0..1].
+id = "spider_plant"
+display_name = "Spider Plant (Chlorophytum comosum)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 61301
+accent_roughness = 0.55
+
+[growth]
+height = 0.4
+crown_radius = 0.36
+crown_base = 0.0
+trunk_radius = 0.003
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.33, 0.28, 0.22]
+crevice_color = [0.165, 0.14, 0.11]
+upper_color = [0.33, 0.28, 0.22]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.36
+leaf_width = 0.018
+twig_length = 0.3
+summer_color = [0.075, 0.18, 0.03]
+spring_color = [0.075, 0.18, 0.03]
+autumn_color = [0.075, 0.18, 0.03]
+sss_color = [0.07, 0.11, 0.03]
+roughness = 0.42
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+leaf_length = [0.41, 0.45]
+leaf_width = [0.015, 0.022]
+
+[assembly]
+veins = "along"
+seedling = 0.25
+
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "rosette", arrange = "ground", count = [[4, 5]], reach = [0.0, 0.05], raise = [-0.01, -0.01], lean = [2, 12], size = [1.0, 0.85], jitter = 0.5 }]
+
+[[assembly.part]]
+name = "rosette"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.03
+width = 0.018
+outline = [[0.0, 1.0], [0.6, 0.9], [1.0, 0.4]]
+sides = 9
+rings = 5
+color = [0.45, 0.5, 0.28]
+grows = [
+  { part = "leaf", count = [[19, 23]], from = 0.1, to = 1.0, lean = [1, 42], ease = 0.95, size = [0.75, 1.0], sink = 0.5, jitter = 0.6 },
+  { part = "runner", count = [[1, 1]], from = 0.7, to = 0.9, lean = [30, 42], sink = 0.5, jitter = 0.7, chance = 0.72, age = 0.5 },
+]
+
+# Cream along the middle, green toward both edges.
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+variants = 12
+length = 0.36
+width = 0.018
+uneven = 0.7
+outline = [[0.0, 0.85], [0.06, 0.72], [0.2, 0.86], [0.45, 1.0], [0.65, 0.88], [0.85, 0.5], [0.95, 0.2], [1.0, 0.01]]
+thickness = [[0.0, 0.0]]
+hollow = [90, 40]
+curl = [-24, -130]
+curl_at = [0.22, 1.0]
+sides = 14
+rings = 24
+color = [0.74, 0.75, 0.52]
+edge_color = [0.032, 0.105, 0.018]
+edge = 1.02
+mottle = 0.1
+
+# The flower stalk: longer than the leaves, bent over by the plantlets.
+[[assembly.part]]
+name = "runner"
+shape = "stem"
+material = "leaf"
+variants = 5
+length = 0.56
+width = 0.0036
+uneven = 0.5
+outline = [[0.0, 1.2], [0.5, 1.0], [1.0, 0.6]]
+curl = [-88, -112]
+curl_at = [0.1, 0.95]
+sides = 6
+rings = 26
+color = [0.30, 0.36, 0.10]
+grows = [
+  { part = "baby", arrange = "tip", sink = 0.4, upright = 0.75, jitter = 0.3, bake = true },
+  { part = "baby", count = [[1, 2]], from = 0.66, to = 0.84, lean = [30, 50], size = [0.55, 0.72], sink = 0.4, upright = 0.6, jitter = 0.7, bake = true },
+  { part = "flower", count = [[6, 8]], from = 0.42, to = 0.95, lean = [48, 75], sink = 0.4, jitter = 0.8, bake = true },
+]
+[[assembly.part]]
+name = "baby"
+shape = "stem"
+material = "leaf"
+length = 0.012
+width = 0.008
+outline = [[0.0, 0.7], [0.5, 1.0], [1.0, 0.4]]
+sides = 7
+rings = 4
+color = [0.42, 0.46, 0.22]
+grows = [{ part = "babyleaf", count = [[13, 15]], from = 0.1, to = 1.0, lean = [8, 84], size = [0.6, 1.0], sink = 0.5, jitter = 0.6, bake = true }]
+[[assembly.part]]
+name = "babyleaf"
+shape = "paddle"
+length = 0.082
+width = 0.0085
+uneven = 0.6
+outline = [[0.0, 0.8], [0.15, 0.8], [0.45, 1.0], [0.75, 0.7], [0.93, 0.25], [1.0, 0.01]]
+thickness = [[0.0, 0.0]]
+hollow = [80, 45]
+curl = [-25, -60]
+sides = 10
+rings = 9
+color = [0.66, 0.68, 0.42]
+edge_color = [0.045, 0.13, 0.022]
+edge = 1.0
+mottle = 0.1
+
+# A small white star on a thin stalk.
+[[assembly.part]]
+name = "flower"
+shape = "stem"
+material = "flesh"
+length = 0.007
+width = 0.0009
+sides = 4
+rings = 3
+color = [0.45, 0.5, 0.28]
+grows = [
+  { part = "tepal", arrange = "whorl", count = [[6, 6]], from = 0.96, to = 0.98, lean = [72, 84], sink = 0.4, jitter = 0.2, bake = true },
+  { part = "stamen", arrange = "tip", count = [[6, 6]], turn = 60, lean = [16, 24], sink = 0.3, jitter = 0.2, bake = true },
+]
+[[assembly.part]]
+name = "tepal"
+shape = "paddle"
+material = "flesh"
+length = 0.0078
+width = 0.0026
+outline = [[0.0, 0.4], [0.5, 1.0], [0.85, 0.7], [1.0, 0.1]]
+thickness = [[0.0, 0.0]]
+curl = [-15, -30]
+sides = 2
+rings = 4
+color = [0.80, 0.82, 0.74]
+[[assembly.part]]
+name = "stamen"
+shape = "stem"
+material = "flesh"
+length = 0.0062
+width = 0.0011
+outline = [[0.0, 0.3], [0.5, 0.35], [0.58, 1.0], [1.0, 0.7]]
+sides = 4
+rings = 5
+color = [0.80, 0.52, 0.04]
+foot_color = [0.78, 0.8, 0.7]
+foot_to = 0.6

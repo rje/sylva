@@ -1,0 +1,135 @@
+# ZZ Plant (Zamioculcas zamiifolia). Wands with swollen feet, each one leaf, that lean out to all sides with two rows of polished dark leaflets.
+# Sizes come from the sources in quality/species/zz_plant.toml.
+# Units: metres, degrees, linear RGB [0..1].
+id = "zz_plant"
+display_name = "ZZ Plant (Zamioculcas zamiifolia)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 61303
+accent_roughness = 0.55
+
+[growth]
+height = 0.86
+crown_radius = 0.5
+crown_base = 0.0
+trunk_radius = 0.012
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.33, 0.28, 0.22]
+crevice_color = [0.165, 0.14, 0.11]
+upper_color = [0.33, 0.28, 0.22]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.092
+leaf_width = 0.043
+twig_length = 0.3
+summer_color = [0.03, 0.095, 0.02]
+spring_color = [0.03, 0.095, 0.02]
+autumn_color = [0.03, 0.095, 0.02]
+sss_color = [0.14, 0.32, 0.04]
+roughness = 0.14
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+leaflet_length = [0.100, 0.128]
+leaflet_width = [0.046, 0.05]
+wand_length = [0.74, 0.88]
+
+[assembly]
+veins = "plain"
+seedling = 0.25
+
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "wand", arrange = "ground", count = [[17, 21]], reach = [0.01, 0.13], raise = [-0.02, -0.02], lean = [7, 23], size = [1.0, 0.8], jitter = 0.7, clear = 0.03 },
+  { part = "fresh", arrange = "ground", count = [[1, 2]], reach = [0.03, 0.08], raise = [-0.02, -0.02], lean = [2, 10], jitter = 0.6 },
+]
+
+# One leaf: the bare lower third is swollen like a club.
+[[assembly.part]]
+name = "wand"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.8
+width = 0.025
+uneven = 0.6
+outline = [[0.0, 0.8], [0.04, 1.0], [0.12, 0.92], [0.3, 0.62], [0.6, 0.36], [1.0, 0.12]]
+curl = [-10, -46]
+curl_at = [0.15, 1.0]
+wiggle = 3
+sides = 10
+rings = 26
+color = [0.055, 0.115, 0.028]
+foot_color = [0.075, 0.135, 0.035]
+bands = { count = 26, color = [0.045, 0.085, 0.025], wide = 0.3, uneven = 0.9, fade = 0.0 }
+mottle = 0.3
+grows = [
+  { part = "leaflet", count = [[15, 16]], from = 0.42, to = 0.985, turn = 180, lean = [36, 62], size = [0.78, 1.0], sink = 0.3, jitter = 0.35 },
+  { part = "leaflet", arrange = "tip", size = [0.62, 0.62], sink = 0.3, jitter = 0.3 },
+]
+
+[[assembly.part]]
+name = "leaflet"
+shape = "paddle"
+variants = 12
+length = 0.112
+width = 0.047
+uneven = 0.4
+outline = [[0.0, 0.1], [0.05, 0.28], [0.18, 0.68], [0.38, 0.96], [0.52, 1.0], [0.7, 0.85], [0.86, 0.48], [0.95, 0.18], [1.0, 0.0]]
+thickness = [[0.0, 0.05]]
+hollow = [20, 22]
+curl = [-4, -24]
+wave = [2, 0.012]
+sides = 8
+rings = 12
+color = [0.022, 0.076, 0.015]
+old_color = [0.018, 0.062, 0.014]
+mottle = 0.1
+
+# A new leaf, still short and light green.
+[[assembly.part]]
+name = "fresh"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.5
+width = 0.018
+outline = [[0.0, 0.8], [0.05, 1.0], [0.3, 0.7], [1.0, 0.2]]
+curl = [-6, -16]
+sides = 9
+rings = 16
+color = [0.19, 0.33, 0.06]
+grows = [
+  { part = "freshleaflet", count = [[13, 15]], from = 0.48, to = 0.98, turn = 180, lean = [14, 40], size = [0.7, 1.0], sink = 0.3, jitter = 0.3 },
+  { part = "freshleaflet", arrange = "tip", size = [0.7, 0.7], sink = 0.3, jitter = 0.3 },
+]
+[[assembly.part]]
+name = "freshleaflet"
+shape = "paddle"
+variants = 5
+length = 0.07
+width = 0.029
+uneven = 0.4
+outline = [[0.0, 0.1], [0.05, 0.28], [0.18, 0.68], [0.38, 0.96], [0.52, 1.0], [0.7, 0.85], [0.86, 0.48], [0.95, 0.18], [1.0, 0.0]]
+thickness = [[0.0, 0.05]]
+hollow = [60, 40]
+curl = [4, -12]
+sides = 6
+rings = 9
+color = [0.17, 0.36, 0.05]
+mottle = 0.1
