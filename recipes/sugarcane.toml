@@ -111,6 +111,6 @@ leaves = [{ leaf = "strap", count = 8.0, order = "ranks", span = [0.10, 0.98], r
 [individuals]
 height = [3.2, 5.0]
 trunk_radius = [0.0135, 0.0205]
-leaf_length = [1.0, 1.45]
-leaf_width = [0.040, 0.058]
+leaf_length = [1.0, 1.38]
+leaf_width = [0.038, 0.055]
 stem_count = [6, 13]
