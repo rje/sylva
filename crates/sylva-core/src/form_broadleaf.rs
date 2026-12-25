@@ -345,6 +345,9 @@ pub struct FruitForm {
     /// Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers.
     #[serde(default)]
     pub spines: (u32, f32),
+    /// Width of those spines at their foot, as a share of their length: 0 = thin bristles, about 0.6 = the cones on a durian.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub stout: f32,
     /// Petals of a blossom.
     #[serde(default = "default_petals")]
     pub petals: u32,
@@ -412,3 +415,5 @@ mod tests {
         assert!(toml::from_str::<BroadleafForm>("[crown]\nleeder = 1.0").is_err());
     }
 }
+
+fn is_zero(v: &f32) -> bool { *v == 0.0 }

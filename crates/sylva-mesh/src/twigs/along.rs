@@ -371,7 +371,7 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
         }
         let (n, long) = form.spines;
         if n > 0 && form.kind != FruitKind::Blossom {
-            spines(m, foot + hang * (len * 0.5), hang, [len * 0.46, r], sides, if t.draft { n / 3 } else { n }, long, color * 1.25);
+            spines(m, foot + hang * (len * 0.5), hang, [len * 0.46, r], sides, if t.draft { n / 3 } else { n }, [long, form.stout], color * if form.stout > 0.0 { 1.0 } else { 1.25 });
         }
     }
 }
@@ -453,13 +453,35 @@ fn bead_girth(t: f32) -> f32 {
 }
 
 /// Fine spines all over a `bead` of radius `r` and `sides` = [rings, sides] round `middle`, up to `half` its length from there.
-fn spines(m: &mut MeshData, middle: Vec3, dir: Vec3, [half, r]: [f32; 2], sides: [usize; 2], n: u32, long: f32, color: Vec3) {
+fn spines(m: &mut MeshData, middle: Vec3, dir: Vec3, [half, r]: [f32; 2], sides: [usize; 2], n: u32, [long, stout]: [f32; 2], color: Vec3) {
     let (x, z) = dir.any_orthonormal_pair();
     for i in 0..n {
         let y = 1.0 - 2.0 * (i as f32 + 0.5) / n as f32;
         let (q, a) = ((1.0 - y * y).sqrt(), i as f32 * 2.399_963);
         let out = x * (a.cos() * q) + z * (a.sin() * q) + dir * y;
         let foot = middle + dir * (y * half) + (x * a.cos() + z * a.sin()) * (r * drawn_girth(0.5 + 0.46 * y, sides));
+        if stout > 0.0 {
+            // Four-sided cones, rooted a little under the skin.
+            let (e, f) = out.any_orthonormal_pair();
+            let foot = foot - out * (long * 0.12);
+            let corner = |k: u32| foot + (e * (k as f32 * FRAC_PI_2).cos() + f * (k as f32 * FRAC_PI_2).sin()) * (long * stout * 0.5);
+            let tip = foot + out * (long * 1.12);
+            for k in 0..4 {
+                let (p, q) = (corner(k), corner(k + 1));
+                let normal = (q - p).cross(tip - p).normalize_or(out);
+                let b = m.positions.len() as u32;
+                for (p, shade) in [(p, 0.62), (q, 0.62), (tip, 1.25)] {
+                    m.positions.push(p);
+                    m.normals.push(normal);
+                    m.uvs.push(Vec2::splat(0.5));
+                    m.colors.push(color * shade);
+                    m.wind_weights.push(0.9);
+                    m.mat_ids.push(2);
+                }
+                m.indices.extend([b, b + 1, b + 2]);
+            }
+            continue;
+        }
         let side = out.any_orthonormal_vector() * (0.0004 + long * 0.035);
         let b = m.positions.len() as u32;
         for (p, shade) in [(foot - side, 0.7), (foot + side, 0.7), (foot + out * long, 1.2)] {
@@ -516,7 +538,7 @@ mod tests {
         for sides in [[6, 9], [11, 18]] {
             let (mut fruit, mut on) = (MeshData::default(), MeshData::default());
             bead(&mut fruit, Vec3::ZERO, Vec3::Y, [0.05, 0.02], sides, 0.0, Vec3::ONE);
-            spines(&mut on, Vec3::Y * 0.025, Vec3::Y, [0.023, 0.02], sides, 200, 0.004, Vec3::ONE);
+            spines(&mut on, Vec3::Y * 0.025, Vec3::Y, [0.023, 0.02], sides, 200, [0.004, 0.0], Vec3::ONE);
             for s in on.positions.as_chunks::<3>().0 {
                 let foot = (s[0] + s[1]) * 0.5;
                 // How far the nearest face lies outside the foot, measured from the middle of the fruit.

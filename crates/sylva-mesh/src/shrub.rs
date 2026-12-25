@@ -196,6 +196,14 @@ pub(crate) fn side_shoots(plant: &mut Plant, recipe: &SpeciesRecipe, form: &Shru
             for m in [&mut t.wood, &mut t.foliage, &mut t.accent] {
                 transform_mesh(m, Mat4::from_quat(turn));
             }
+            // Its shoots stand upright on the climber, so that heads which hang can be part of them.
+            for (b, at) in std::mem::take(&mut t.hooks) {
+                let mut own = Twig::default();
+                kit.head(kit.bears[b], &mut own, turn * at, -Vec3::Y, &mut rng);
+                t.wood.append(&own.wood);
+                t.foliage.append(&own.foliage);
+                t.accent.append(&own.accent);
+            }
             plant.part("LeafyShoot", t.wood, t.foliage, t.accent)
         })
         .collect()

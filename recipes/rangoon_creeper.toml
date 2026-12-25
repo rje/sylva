@@ -83,6 +83,7 @@ twist = 1.4                      # clockwise, turns per metre
 
 [[shrub.bears]]                   # flowers on the second evening: deep red and pink
 kind = "flower"
+hang = true
 place = "tips"
 seasons = ["spring", "summer", "autumn"]
 share = 0.55
@@ -104,6 +105,7 @@ stalk_color = [0.2, 0.26, 0.1]
 
 [[shrub.bears]]                   # freshly opened: white to pale pink
 kind = "flower"
+hang = true
 place = "tips"
 seasons = ["spring", "summer", "autumn"]
 share = 0.55
