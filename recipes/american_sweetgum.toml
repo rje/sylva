@@ -1,0 +1,125 @@
+# American Sweetgum (Liquidambar styraciflua). An even, narrow crown of star-shaped leaves on one straight stem, spiky seed balls on long stalks.
+# Sizes come from the sources in quality/species/american_sweetgum.toml.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+id = "american_sweetgum"
+display_name = "American Sweetgum (Liquidambar styraciflua)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 26257
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 25.5                     # full height (m)
+crown_radius = 6.6                # horizontal crown radius (m)
+crown_base = 0.13                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.36               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.4                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.24                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1200               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0.0, 0.01]    # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"             # drawn bark
+base_color = [0.23, 0.195, 0.16]   # lower trunk, linear RGB [0..1]
+crevice_color = [0.1, 0.08, 0.065] # cracks, linear RGB [0..1]
+upper_color = [0.29, 0.265, 0.23]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.007          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 15.8                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "maple_palmate"      # which vein map and twig builder
+deciduous = true                 # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 17         # leaves per metre of shoot
+leaf_length = 0.12               # leaf or needle length (m)
+leaf_width = 0.146                # leaf or needle width (m)
+twig_length = 0.62                # length of a twig (m)
+canopy_density = 1.1             # twigs per fork of the outer branches
+summer_color = [0.042, 0.112, 0.028] # linear RGB [0..1]
+spring_color = [0.13, 0.25, 0.05]
+autumn_color = [0.36, 0.045, 0.03]
+sss_color = [0.36, 0.44, 0.1]     # light through the leaf, linear RGB [0..1]
+roughness = 0.32
+twig_color = [0.24, 0.19, 0.14]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0.86                     # height share up to which one stem runs
+taper = 0.4
+limbs = [16, 20]                  # main limbs
+limb_rise = [0.15, 1.0]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.75, 0.95]
+limb_taper = 0.65
+limb_lift = 0.05
+limb_hold = 0.05
+belt = 0.28                       # height of the widest part of the crown
+dome = 0.54                       # below 0.5 a full dome, above it a cone
+billows = 32
+billow_size = [0.18, 0.33]
+gaps = 0.1                       # share of missing billows
+inner = 0.12
+skirt = [1.1, 0.8]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.004, 0.0026]
+wander = 0.08
+leaf_angle = 62.0
+leaf_hang = 0.32
+flat = 0.25                        # 1 = leaves and shoots in one plane
+bunched = 0.3                    # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { lobes = [[-104, 0.66, 0.24], [-52, 0.94, 0.3], [0, 1.0, 0.32], [52, 0.94, 0.3], [104, 0.66, 0.24]], web = 0.42 }
+petiole = 0.08
+fold = [0.02, 0.14]
+sag = [0.04, 0.2]
+under = [0.12, 0.2, 0.09]       # paler or coloured lower side
+teeth = { count = 4, depth = 0.1, lean = 0.7 }
+petiole_color = [0.26, 0.24, 0.08]
+
+[[broadleaf.fruit]]               # spiky balls on long stalks, all winter
+kind = "drupe"
+length = 0.021
+width = 0.021
+count = [1, 1]
+stalk = 0.06
+every = 0.6
+chance = 0.6
+everywhere = 0.35
+spines = [64, 0.009]
+summer = [0.16, 0.22, 0.06]
+autumn = [0.13, 0.085, 0.035]
+winter = [0.12, 0.07, 0.035]
+
+[individuals]
+height = [21.5, 32.0]
+crown_radius = [6.9, 8.0]
+trunk_radius = [0.31, 0.415]
+leaf_length = [0.10, 0.135]
+leaf_width = [0.122, 0.155]
+petiole_length = [0.065, 0.095]

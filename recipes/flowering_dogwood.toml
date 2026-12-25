@@ -1,0 +1,141 @@
+# Flowering Dogwood (Cornus florida). A low, wide tree in level layers, white in April with four broad bracts round each button of flowers.
+# Sizes come from the sources in quality/species/flowering_dogwood.toml.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+id = "flowering_dogwood"
+display_name = "Flowering Dogwood (Cornus florida)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 26503
+age = 1.0
+season = "spring"
+
+[growth]
+height = 6.1                     # full height (m)
+crown_radius = 3.4                # horizontal crown radius (m)
+crown_base = 0.2                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.1                # base trunk radius (m)
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.5                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1000               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.1, 0.0, 0.04]     # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"          # drawn bark
+base_color = [0.21, 0.175, 0.15] # lower trunk, linear RGB [0..1]
+crevice_color = [0.075, 0.06, 0.05] # cracks, linear RGB [0..1]
+upper_color = [0.2, 0.17, 0.145] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.88
+displacement_amp = 0.003          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.03                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.5                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 24         # leaves (or leaf nodes times leaves) per metre of shoot
+leaf_length = 0.092               # leaf or needle length (m)
+leaf_width = 0.051                # leaf or needle width (m)
+twig_length = 0.36                # length of a twig (m)
+canopy_density = 1.05              # twigs per fork of the outer branches
+summer_color = [0.058, 0.125, 0.036] # linear RGB [0..1]
+spring_color = [0.17, 0.27, 0.06]
+autumn_color = [0.27, 0.035, 0.03]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.48
+twig_color = [0.17, 0.11, 0.09]
+
+[broadleaf.crown]
+fork = 0.8                        # lowest limb at this share of crown_base
+limbs = [6, 8]                    # main limbs
+limb_rise = [0.4, 0.9]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.3
+limb_lift = 0.03
+limb_hold = 0.06
+arch = 0.25
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.2, 0.34]
+billow_flat = 0.42                 # height of a billow against its width
+gaps = 0.2                       # share of missing billows
+inner = 0.1
+skirt = [2.0, 1.45]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0035
+level = 0.7
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.7]
+radius = [0.0024, 0.0013]
+wander = 0.1
+leaf_angle = 55.0
+leaf_hang = 0.35
+flat = 0.6                        # 1 = leaves and shoots in one plane
+spring_leaves = 0.12              # share of the leaves out at flowering time
+opposite = true
+bunched = 0.45
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.08, 0.05, 0.42], [0.22, 0.2, 0.84], [0.42, 0.42, 1.0], [0.62, 0.62, 0.9], [0.8, 0.8, 0.52], [0.9, 0.91, 0.18], [1.0, 1.0, 0]] }
+petiole = 0.014
+fold = [0.04, 0.2]
+sag = [0.03, 0.2]
+petiole_color = [0.24, 0.2, 0.09]
+veins = [5.5, 1.7, 0.9]           # pairs of side veins, lean, strength
+under = [0.13, 0.2, 0.115]
+
+[[broadleaf.fruit]]               # four white bracts round a button of tiny flowers
+kind = "blossom"
+hold = "umbel"
+length = 0.045
+width = 0.030
+petals = 4
+cup = 0.08
+count = [1, 1]
+stalk = 0.022
+upright = true
+every = 3.0
+chance = 0.8
+everywhere = 1.0
+spring = [0.88, 0.87, 0.8]
+center = [0.2, 0.22, 0.035]
+
+[[broadleaf.fruit]]               # scarlet berries
+kind = "drupe"
+hold = "umbel"
+length = 0.0125
+width = 0.008
+count = [3, 6]
+stalk = 0.008
+every = 0.6
+chance = 0.6
+everywhere = 0.4
+autumn = [0.6, 0.02, 0.015]
+
+[individuals]
+height = [4.8, 7.2]
+crown_radius = [2.7, 4.2]
+trunk_radius = [0.075, 0.135]
+leaf_length = [0.084, 0.118]
+leaf_width = [0.043, 0.058]

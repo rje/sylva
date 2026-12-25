@@ -1,0 +1,136 @@
+# Sylva Species Recipe — Lily of the Valley (Convallaria majalis) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/lily_of_the_valley.toml.
+id = "lily_of_the_valley"
+display_name = "Lily of the Valley (Convallaria majalis)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 4649
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.24                      # top of the tallest stem (m)
+crown_radius = 0.17
+crown_base = 0.0
+trunk_radius = 0.0014                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.02
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.33, 0.1]
+crevice_color = [0.11, 0.1815, 0.055]
+upper_color = [0.2, 0.33, 0.1]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.165
+leaf_width = 0.062
+twig_length = 0.3
+summer_color = [0.085, 0.205, 0.045]
+spring_color = [0.1, 0.235, 0.05]
+autumn_color = [0.42, 0.34, 0.08]
+sss_color = [0.42, 0.7, 0.14]
+roughness = 0.42
+
+# Pairs of broad upright leaves, one clasping the other, and beside them thin stalks hung on one side with white bells.
+[forb]
+seasons = ["bloom", "leafy", "ripe", "dead"]
+dry_color = [0.27, 0.23, 0.09]
+ripe_dry = 0.1
+foot = 0.115
+veins = [2.0, 2.0, 0.2]
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.10], [0.08, 0.08, 0.34], [0.2, 0.2, 0.7], [0.36, 0.36, 0.96], [0.5, 0.5, 1.0], [0.68, 0.68, 0.8], [0.86, 0.86, 0.38], [0.95, 0.95, 0.13], [1.0, 1.0, 0.0]]
+stalk = 0.055
+stalk_radius = 0.0022
+stalk_color = [0.2, 0.3, 0.09]
+stalk_bend = 3.0
+hinge = 9.0
+bend = 38.0
+late = 1.4
+fold = 26.0
+cup = 10.0
+wave = [2.0, 0.04]
+strands = [5.0, 0.022]
+twist = 14.0
+rib_color = [0.17, 0.32, 0.09]
+rib = [0.35, 0.15]
+grid = [18, 10]
+
+[[forb.tuft]]
+leaf = "blade"
+count = 10.0
+leaves = 2.0
+order = "opposite"
+rise = [79.0, 85.0]
+scale = [1.0, 0.9]
+radius = 0.0012
+lean = [0.0, 9.0]
+variants = 6
+
+[[forb.stem]]
+count = 7.0
+height = [0.8, 1.0]
+radius = [1.0, 0.6]
+color = [0.24, 0.38, 0.11]
+lean = [2.0, 10.0]
+bow = 42.0
+bow_span = [0.5, 1.0]
+crooked = 0.012
+[[forb.stem.head]]
+kind = "raceme"
+count = 9.0
+length = 0.095
+one_sided = 0.8
+stalk = [0.013, 0.006]
+stalk_radius = 0.00045
+stalk_color = [0.3, 0.45, 0.16]
+angle = [58.0, 45.0]
+droop = 118.0
+open = "bell"
+bud = "bud"
+fruit = "berry"
+shown = [0.0, 0.86]
+scale = [1.0, 0.82]
+
+[[forb.bloom.bell.bell]]
+length = 0.0075
+profile = [[0.0010, 0.0], [0.0030, 0.14], [0.0041, 0.38], [0.0042, 0.62], [0.0037, 0.82], [0.0043, 1.0]]
+lobes = 6
+cut = 0.24
+curl = 95.0
+color = [0.87, 0.88, 0.84]
+foot_color = [0.72, 0.80, 0.58]
+inner_color = [0.80, 0.82, 0.74]
+grid = [12, 24]
+[[forb.bloom.bud.solid]]
+profile = [[0.0008, -0.0003], [0.0022, 0.001], [0.0027, 0.0026], [0.0019, 0.0043], [0.0003, 0.005]]
+sides = 10
+color = [0.55, 0.7, 0.34]
+top_color = [0.78, 0.84, 0.64]
+[[forb.bloom.berry.solid]]
+profile = [[0.0004, -0.0001], [0.0016, 0.0004], [0.0025, 0.0013], [0.0030, 0.0025], [0.0030, 0.0036], [0.0025, 0.0048], [0.0016, 0.0057], [0.0004, 0.0061]]
+sides = 16
+color = [0.72, 0.045, 0.012]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.18, 0.29]
+leaf_length = [0.135, 0.19]
+leaf_width = [0.05, 0.067]
+flower_count = [6, 12]
+stem_count = [5, 9]
+shoot_count = [8, 13]

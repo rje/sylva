@@ -1,0 +1,148 @@
+species = "Pleurotus ostreatus"
+genus = "Pleurotus"
+name = "Oyster mushroom"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dead and dying trunks, stumps and logs of broadleaf trees, above all beech."
+spacing_m = [0.5, 3.0]
+
+[look]
+habit = "A bunch of shelves: several to many fan- or shell-shaped caps, large and small, overlapping like tiles and growing sideways out of one place on dead wood."
+branching = "Several short stems leave one common foot; each carries one cap at its side."
+bark = "none"
+leaves = "None. Cap 5 to 18 cm wide, shaped like an oyster shell or a kidney, at first domed with an edge rolled in, later flat to sunken in the middle with a wavy edge; smooth, slightly greasy; slate grey, grey-brown, beige or cream."
+flowers_fruit = "The mushroom is the fruit body. Beneath: close, thin, whitish gills that run far down onto the stem. Stem short, 1 to 7 cm, thick, off-centre or at the side, white, woolly at the foot; sometimes missing."
+seasons = "October to early April, above all after the first frosts; elsewhere also in cool summers. Young bunches blue-grey, old ones pale beige."
+recognise = ["shell-shaped caps in overlapping tiers on dead wood", "white gills running down the stem", "short stem at the side of the cap", "smooth grey to beige cap with a rolled edge"]
+confused_with = "Turkey tail and other brackets are thin, tough and have pores, no gills. Angel's wings (Pleurocybella porrigens) is pure white, thin, and grows on conifers. Chanterelles grow on the ground and are egg yellow."
+
+[build]
+closest = "shelf_fungus_tower"
+parts = ["cap", "stem"]
+hard = "Caps with the stem at the side, a rolled wavy edge and gills that run down the stem; something wooden for them to grow on."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/192055198"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/337069800/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Bayan (stargazerhs)"
+sha256 = "1d35a335883557f03d5bedcdc8e2821c5df630ada6fe20f9170ea8f7348bd994"
+width = 1024
+height = 768
+note = "Three grey bunches on a fallen beech trunk in autumn: short stems leaning out, caps in tiers, gills running down."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/19182415"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29461346/large.jpeg"
+license = "CC0 1.0"
+author = "Anne Parsons (truthseqr)"
+sha256 = "f02b180dd73d8868ff7569ca085b6541c3733858b9de5c8b7314f006dacdec4f"
+width = 1024
+height = 1024
+note = "Brown shell-shaped caps overlapping on a grey trunk, small round young ones beside them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/253832121"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/454572692/large.jpeg"
+license = "CC BY 4.0"
+author = "Bubble-Enko (bubble_enko)"
+sha256 = "f159d0b3b4af3f86f016422e3c8bd1f0db7420dd99eae97ff8b683fdde7ea98f"
+width = 768
+height = 1024
+note = "Tall ladder of pale beige shelves with wavy, split edges on a leaning trunk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/37553832"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59557064/large.jpg"
+license = "CC0 1.0"
+author = "T. Pedro Hafermann (mangoblatt)"
+sha256 = "109a2f3f8e7e7820b14ff8ed3e9e41ae634c0015157e422b7e12dd586428d64b"
+width = 768
+height = 1024
+note = "Gills from below (a mushroom has no leaves): fine, close, pale ribs that run down to the side of the cap where it grows out."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/10626741"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/14823571/large.jpg"
+license = "CC BY 4.0"
+author = "christine123 (christine123)"
+sha256 = "8777c56f7dbae9546aca918790ab7c144793c73d1ce13f82121afb16e02b6178"
+width = 900
+height = 714
+note = "Two fans against the light: gills spreading from a narrow foot, thin wavy edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/409152054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/752237069/large.jpg"
+license = "CC BY 4.0"
+author = "Арина Захарова (nsmile)"
+sha256 = "b42b12839ac05ee085c7112ab55d4680722175d21bb70c07bc676f7807503d43"
+width = 1024
+height = 768
+note = "Young bunch on cut wood: thick, smooth, slate-brown caps with rolled-in edges, stacked."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/21968122"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/34047609/large.jpg"
+license = "CC BY 4.0"
+author = "Katja Schulz (treegrow)"
+sha256 = "4c53d354871d91aeb23401ac3dea4ef5ab6fcc43c34269de32607714edfa326d"
+width = 768
+height = 1024
+note = "Cream-coloured bunch of many small rounded caps on short white stems on a dead trunk."
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.05
+max = 0.18
+source = "https://www.first-nature.com/fungi/pleurotus-ostreatus.php"
+quote = "5 to 18cm across; often in overlapping groups but with each stem separately attached to the substrate"
+
+[[trait]]
+name = "cap_diameter_america"
+unit = "m"
+min = 0.03
+max = 0.15
+source = "https://www.mushroomexpert.com/pleurotus_ostreatus.html"
+quote = "Cap: 3–15 cm across; broadly convex, becoming flat or shallowly depressed"
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.01
+max = 0.07
+source = "https://www.mushroomexpert.com/pleurotus_ostreatus.html"
+quote = "1–7 x 1–3 cm; whitish; hairy to velvety; tough"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://www.mushroomexpert.com/pleurotus_ostreatus.html"
+quote = "1–7 x 1–3 cm; whitish; hairy to velvety; tough"
+
+[[trait]]
+name = "stem_length_britain"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://www.first-nature.com/fungi/pleurotus-ostreatus.php"
+quote = "usually with short stems 1 to 3cm long and 1 to 2cm diameter; tapering towards the base"
+
+[[trait]]
+name = "spore_length"
+unit = "m"
+min = 7e-06
+max = 1.1e-05
+source = "https://www.mushroomexpert.com/pleurotus_ostreatus.html"
+quote = "Spores 7–11 x 2–4 µm"

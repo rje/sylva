@@ -1,0 +1,148 @@
+species = "Ulex europaeus"
+genus = "Ulex"
+name = "Common gorse"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Heaths, sea cliffs, rough pasture and disturbed dry ground in western Europe; a weed in many countries."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "A dense, spiny, dark green bush, as wide as high, rounded or lumpy, closed to the ground when young. Old plants are bare and brown below, with green tufts only on the outside."
+branching = "Stiff stems rise and spread from one foot and branch very densely; every shoot ends in a spine and carries smaller branched spines all along, so that the outline bristles."
+bark = "Young stems green, furrowed and hairy; old stems brown to grey with fine lengthwise cracks, up to a few centimetres thick (not sourced)."
+leaves = "No real leaves on grown plants: stiff, furrowed, very sharp green spines, 1.5 to 3 cm long, single and branched, all round the shoots and pointing outward. Blue-green to dark green."
+flowers_fruit = "A few flowers at any time, but masses from February to May: bright yellow pea flowers, 1.5 to 2 cm long, set singly between the spines and crowded near the shoot ends, with a hairy yellowish calyx. Smell of coconut. Fruit: a hairy dark pod 1 to 2 cm long."
+seasons = "Evergreen. Winter to late spring: covered in yellow. Summer: new pale green soft shoots harden to spines; pods burst. Autumn: a few flowers."
+recognise = ["nothing but sharp green spines instead of leaves", "crowded yellow pea flowers near the shoot ends", "dense dark bush, as wide as high", "flowers in late winter and early spring"]
+confused_with = "Common broom has smooth thornless rods and larger flowers in May. Dwarf and western gorse (Ulex minor, Ulex gallii) are knee-high to hip-high and flower in late summer."
+
+[build]
+closest = "spanish_broom"
+parts = ["stem", "spine", "flower"]
+hard = "Thousands of small stiff spines, in place of leaves, without a heavy model; flowers sitting among the spines."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/421201007"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/776576268/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "19497221d553a39ad356fd2e3f3cf79867834179c7e7e305253e582a3df0fce9"
+width = 1024
+height = 820
+note = "Tall bush against the light: stiff upright shoots in open brushes, yellow flowers crowded in the outer third of each."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/188652136"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/330252107/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "2b63505567c2dfb37dfe64287d26ecb63ffa3d48f2547757093b5d43124743a1"
+width = 1024
+height = 768
+note = "Row of rounded bushes along a road, about hip-high, dark green with yellow all over the outside."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/106878347"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/179642548/large.jpeg"
+license = "CC BY 4.0"
+author = "Luke Cooper (lukemcooo)"
+sha256 = "9797f350d9b59b6c79ffb8090a292c9e081da0d687bc529f46a23b2c13280644"
+width = 1024
+height = 768
+note = "Old stand, about twice as high as the people between: bare brown stems, grey-green spiny foliage only at the top."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/188652136"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/330252085/large.jpg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "f1b52d372ef3aaa221eadc19daf8695e56a7dcb9bc6a3d8dcedb6172abf10b14"
+width = 768
+height = 1024
+note = "Shoot ends in full flower: a green spiny tip stands out above a thick collar of yellow flowers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/159441639"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/275450371/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "5e8dc76df78c048196ea79cca09c25a2b7f40ab9304cce871e70ceb0ff729989"
+width = 683
+height = 1024
+note = "One flowering shoot from the side: folded yellow flowers pointing up and out, brownish hairy calyces, spines below."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/319407903"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/577373611/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "20bc6438adbc7fe915f9bc34d0140ff84cba24b6fa62d8ac1066a5b4e737c947"
+width = 1024
+height = 768
+note = "Spines close up (gorse has no leaves when grown): straight, stiff, furrowed, branched, pointing out on all sides."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/309065638"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/557669750/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade (duarte)"
+sha256 = "a4227cd157b7b2a97914aecb067510505c35a45c7b7a37e86ce859b857d7b612"
+width = 1024
+height = 768
+note = "Shoot after flowering: bright green new spines, pale brown empty pods."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 2.5
+source = "https://www.rhs.org.uk/Plants/18575/Ulex-europaeus/Details"
+quote = "1.5-2.5 metres Max Height"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.5
+max = 2.5
+source = "https://www.rhs.org.uk/Plants/18575/Ulex-europaeus/Details"
+quote = "1.5-2.5 metres Max Spread"
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://fermanagh.bsbi.org/ulex-europaeus-l"
+quote = "rigid, green, deeply grooved spines, 15-30 mm in length, that thickly cover the woody main stems"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.015
+max = 0.02
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/75b5ba13-59cf-4c9d-93ab-34f63a2e1a35"
+quote = "corolla 15–20 mm long"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/75b5ba13-59cf-4c9d-93ab-34f63a2e1a35"
+quote = "Pod oblong, 10–20 mm long, c. 6 mm wide"
+
+[[trait]]
+name = "calyx_length"
+unit = "m"
+min = 0.012
+max = 0.02
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/75b5ba13-59cf-4c9d-93ab-34f63a2e1a35"
+quote = "Calyx 12–20 mm long, yellow, hairy"

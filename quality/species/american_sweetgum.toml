@@ -1,0 +1,167 @@
+species = "Liquidambar styraciflua"
+genus = "Liquidambar"
+name = "American sweetgum"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Wet river bottoms, swamps and drier uplands in the south-eastern United States and Mexico; a common street and park tree elsewhere."
+spacing_m = [7.0, 14.0]
+
+[look]
+habit = "A straight tree with one stem and an even, narrow cone of leaves when young, becoming oblong to egg-shaped; only old trees spread into a broad round crown."
+branching = "One leading stem to near the top; many rather thin limbs leave it at wide to right angles, the lower level or drooping, the upper rising. Twigs angular, and from the second year often with two to four corky wings; many short side spurs."
+bark = "Young stems grey with corky ridges and warts; old trunks grey-brown, deeply and irregularly furrowed, with narrow rough ridges."
+leaves = "Like a five-pointed star, sometimes with seven points: lobes long, narrow and sharply pointed, finely toothed, spreading from the top of the stalk. 7 to 19 cm long, glossy deep green above, paler below, smelling of resin when crushed. Alternate, on stalks almost as long as the blade."
+flowers_fruit = "Small yellow-green flower heads in spring. Fruit: a hard, woody, spiky ball, 2.5 to 4 cm wide, hanging on a long stalk; green in summer, brown in autumn, and on the tree all winter."
+seasons = "April to May: leaves and flowers. Summer: glossy green. October to November: yellow, orange, red and dark purple, often all on one tree, held late. Winter: spiky balls on bare twigs."
+recognise = ["star-shaped leaves with five sharp points", "spiky woody balls hanging on long stalks", "mixed yellow, orange, red and purple autumn crown", "narrow, even crown on a straight stem"]
+confused_with = "Maples have leaves in pairs and winged seeds; the leaf of a plane has coarse blunt teeth and its trunk flakes in patches."
+
+[build]
+closest = "sycamore_maple"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Several autumn colours on one crown; the spiky seed ball, which must read as a ball with holes and beaks; corky wings along the twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/337852984"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/614269491/large.jpg"
+license = "CC BY 4.0"
+author = "sandor_nagy (sandor_nagy)"
+sha256 = "0eddd346e8a789cb4f180e4ebad109625f4cca7efec5826969f2dd7ede397e61"
+width = 768
+height = 1024
+note = "Young planted tree in autumn: one straight stem, slim pointed crown, star leaves in orange and dull green."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/63052689"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101130126/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "1a2112bfa2bd2ce5472e55665d15d3a5a90333e7d8e47c9a2e805d34446c9f63"
+width = 754
+height = 1024
+note = "Wild tree at a wood edge in autumn: the top scarlet, the lower crown still yellow-green."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/37080564"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/58724405/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "d710dca344c08a9b9dd5c60a25924f89519a7bc2bbc77fd39f5c297a7cbe243b"
+width = 768
+height = 1024
+note = "Young trunk: grey-brown bark broken into thick, irregular, corky ridges and warts."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/39489841"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/62660586/large.jpg"
+license = "CC0 1.0"
+author = "Alan Weakley (whiteoak)"
+sha256 = "a959b023a751367de60c1fa00c1650e2123229c650703a8121f2fb64fa1438b0"
+width = 768
+height = 1024
+note = "Winter twigs with thick, plated corky wings and pointed red-brown buds on short side shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/140265650"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/240076235/large.jpg"
+license = "CC BY 4.0"
+author = "Jillian Douglas (jilliancdouglas)"
+sha256 = "48d1327a487630b8b8c87be51142fd8692627ed198c9fb6e295fb986ac601b14"
+width = 768
+height = 1024
+note = "Several leaves from above: five to seven narrow, long-pointed lobes with fine teeth, pale veins from one point."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/137815539"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/235440334/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "e91ee3d52ac030d65041d01f70decea0a988d6ca0c196171dfba277e3cf9b730"
+width = 768
+height = 1024
+note = "Leaves on long stalks in a bunch at a shoot end, beside a green spiky fruit ball."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/322654315"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/583729504/large.jpg"
+license = "CC0 1.0"
+author = "Daniel Estabrooks (daniel_e)"
+sha256 = "beeef4fd06e4f17c7a446669f67ca46408e764a013e0d8fbe7d318a7887f029e"
+width = 993
+height = 778
+note = "Autumn foliage in scarlet, purple and yellow side by side, with fruit balls."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/105991748"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/177964691/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "7db11cd472972639d2eb697238c451ddba9368fc601e6f50368529ab72ee4995"
+width = 1024
+height = 984
+note = "Winter outline: upright bare shoots set with many small spiky balls; three birds feeding."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.3
+max = 30.5
+source = "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/"
+quote = "Height: 60 ft. 0 in. - 100 ft. 0 in. [feet and inches converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 12.2
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/liquidambar-styraciflua/"
+quote = "Width: 40 ft. 0 in. - 50 ft. 0 in. [feet and inches converted]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Liquidambar_styraciflua"
+quote = "with a trunk up 60–90 cm (2–3 ft) in diameter on average"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.19
+source = "https://landscapeplants.oregonstate.edu/plants/liquidambar-styraciflua"
+quote = "Leaves alternate, simple, blade 7-19 cm long and 5-16 cm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.16
+source = "https://landscapeplants.oregonstate.edu/plants/liquidambar-styraciflua"
+quote = "Leaves alternate, simple, blade 7-19 cm long and 5-16 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://landscapeplants.oregonstate.edu/plants/liquidambar-styraciflua"
+quote = "petioles 6-10 cm long, almost as long as the blade"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.025
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Liquidambar_styraciflua"
+quote = "hard, dry, and globose, 25–40 mm (1–1+1⁄2 in) in diameter"

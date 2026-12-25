@@ -1,0 +1,148 @@
+species = "Buddleja davidii"
+genus = "Buddleja"
+name = "Butterfly bush"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "River gravel and rocky slopes in China; gardens, railway land, walls and waste ground in much of the world."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "A large, loose, fast-growing shrub: many long shoots rise from a low woody base and arch outward to a wide fountain, each ending in a flower spike. Untidy and open below, full of leaves above."
+branching = "Several rough stems from the ground, long straight one-year shoots, side shoots in opposite pairs at a sharp angle. Young shoots four-sided and white with felt."
+bark = "Pale grey-brown, flaking and stringy on old stems."
+leaves = "Lance-shaped, long-pointed, 7 to 20 cm long and 2 to 7 cm wide, finely toothed, wrinkled, grey-green to dark green above, felted grey-white beneath; almost without a stalk. In opposite pairs, hanging a little."
+flowers_fruit = "July to September: dense cone-shaped spikes, 10 to 25 cm long, at the end of every shoot, nodding, of hundreds of tiny four-lobed lilac flowers with an orange eye; they open from the foot upward. Brown spikes of small capsules follow and stay through winter."
+seasons = "Spring: grey-green new shoots. July to September: flowers, new and brown spikes together. Autumn: leaves fall late and hardly colour. Winter: a few small grey leaves and brown seed spikes on pale stems."
+recognise = ["long lilac cone-shaped flower spikes at the shoot ends", "long arching shoots", "narrow grey-green leaves, white beneath, in pairs", "orange eye in each tiny flower"]
+confused_with = "Common lilac flowers in May, with broad bunches and heart-shaped leaves. Purple loosestrife is a herb with thin upright spikes."
+
+[build]
+closest = "common_lilac"
+parts = ["stem", "leaf", "flower"]
+hard = "Spikes of hundreds of tiny flowers at every tip without too many triangles; shoots that arch under their weight; leaves pale beneath."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/221607945"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/392461302/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Ruth Palsson (ruth-palsson)"
+sha256 = "df15452254f86b8e54d234d5ed7e05d1a636abe44ab21bb24be16b789b3bba01"
+width = 768
+height = 1024
+note = "Whole side of a grown bush: long arching shoots, grey-green leaves, lilac spikes pointing outward and slightly down, some already brown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/62338875"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/99891603/large.jpg"
+license = "CC BY 4.0"
+author = "James M. Maley (jmaley)"
+sha256 = "80868f292511ff6d1569ea69c1964dcfa18f7929c9c33e4aa9688330e2515353"
+width = 768
+height = 1024
+note = "Old bush in autumn against the sky: many upright and spreading stems, thin foliage, dark seed spikes at every tip."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/72493428"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/118202528/large.jpeg"
+license = "CC BY 4.0"
+author = "Gavin Slater (littlelegofan)"
+sha256 = "bbc87847d7a4a1b8203f45a8b2577e8b44c531bbd852ab892257d506386d5798"
+width = 1024
+height = 576
+note = "Leaf from above: lance-shaped, deeply wrinkled veins, fine teeth, greyish green, no stalk to speak of."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/221607945"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/392461363/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Ruth Palsson (ruth-palsson)"
+sha256 = "07e13afab65084572c2b02bca16da9afd5394b023e90d6506e2827e644054b92"
+width = 768
+height = 1024
+note = "One flower spike, thick at the foot and pointed: hundreds of four-lobed lilac flowers with orange eyes, buds at the tip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/94316857"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/156477996/large.jpeg"
+license = "CC0 1.0"
+author = "Tobias Schönberg (tobiasschnberg)"
+sha256 = "2f8641cb0f739d05580f7ad926e634748222933365c0d8911e6a70eb0ec3300e"
+width = 768
+height = 1024
+note = "Fresh spike beside a brown one; narrow leaves, one turned over and nearly white beneath."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/72493428"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/118202516/large.jpeg"
+license = "CC BY 4.0"
+author = "Gavin Slater (littlelegofan)"
+sha256 = "7c42684747c152ee9c0b6cd5231eb9dc4a9473e1379f3204f289886b6d24496d"
+width = 1024
+height = 576
+note = "New shoot in spring: leaves in crossed pairs, all covered in pale grey felt."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/198298993"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349475995/large.jpeg"
+license = "CC BY 4.0"
+author = "frangp (frangp)"
+sha256 = "ea8a53dea1ff34ebb6cd958ae55ee2c2b85fc8ee0c966775dcd66c9704704bac"
+width = 577
+height = 1024
+note = "Winter: bare branch ends with brown spikes of dry capsules."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.83
+max = 3.66
+source = "https://plants.ces.ncsu.edu/plants/buddleja-davidii/"
+quote = "Orange-eyed butterfly bush grows 6 to 12 feet high and 4 to 15 feet wide. [feet and inches converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.22
+max = 4.57
+source = "https://plants.ces.ncsu.edu/plants/buddleja-davidii/"
+quote = "Orange-eyed butterfly bush grows 6 to 12 feet high and 4 to 15 feet wide. [feet and inches converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Buddleja_davidii"
+quote = "The opposite lanceolate leaves are 7–20 cm (3–8 inches) long and 2–7 cm (1–3 inches) broad"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Buddleja_davidii"
+quote = "The opposite lanceolate leaves are 7–20 cm (3–8 inches) long and 2–7 cm (1–3 inches) broad"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://plants.ces.ncsu.edu/plants/buddleja-davidii/"
+quote = "clustered to form a 4 to 10-inch panicle [feet and inches converted]"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.0064
+max = 0.0085
+source = "https://plants.ces.ncsu.edu/plants/buddleja-davidii/"
+quote = "upright, and ovate capsule that measures 1/4 to 1/3 inches long [feet and inches converted]"

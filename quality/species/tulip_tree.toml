@@ -1,0 +1,164 @@
+species = "Liriodendron tulipifera"
+genus = "Liriodendron"
+name = "Tulip tree"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Deep, moist, well-drained soil of deciduous forests in eastern North America; widely planted in parks elsewhere."
+spacing_m = [8.0, 16.0]
+
+[look]
+habit = "A tall, straight, clean tree: one trunk runs like a mast far up into the crown. Young and open-grown trees are a narrow pyramid or oval; old ones in the forest carry a rather small, high crown on a bare pillar, and old park trees break up into a few heavy, upswept limbs."
+branching = "Limbs leave the central stem at regular intervals, fairly thin against the trunk, the lower ones level or hanging, the upper ones rising, with upturned ends. Twigs are stout and smooth, ringed at each leaf, and end in a flat bud like a duck's bill."
+bark = "Smooth and light grey-green on young trees; on grown ones grey-brown, with a close, even net of narrow flat-topped ridges and pale furrows."
+leaves = "Unmistakable: four lobes and a tip that looks cut off, with a shallow notch where other leaves have their point; 12 to 15 cm long and about as wide, smooth edge, flat, thin, bright green above, paler beneath. Alternate, on long thin stalks, so they flutter."
+flowers_fruit = "Single upright cups at the ends of leafy shoots in May and June, 4 to 5 cm high: six pale green-yellow petals with an orange band near the foot, a ring of long cream stamens and a green cone in the middle. Fruit: a narrow upright cone of overlapping winged seeds, light brown in autumn, whose empty core stays on all winter."
+seasons = "April: leaves unfold, bent down at first. May to June: flowers. Summer: bright green. September to November: clear golden yellow, among the first to turn. Winter: straight grey trunk, cone cores standing like candle holders on the twigs."
+recognise = ["leaves with four lobes and a cut-off, notched tip", "very straight trunk that runs up through the crown", "green and orange tulip-shaped flowers standing up at the twig ends", "pure yellow autumn colour"]
+confused_with = "Maples and planes have leaves with a pointed middle lobe, and maples have them in pairs. The Chinese tulip tree (Liriodendron chinense) has a much narrower waist in the leaf and smaller green flowers."
+
+[build]
+closest = "london_plane"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The leaf outline with its cut-off, notched tip; a central stem that stays straight to near the top of a broadleaf crown; cup flowers that stand upright at the shoot ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/97674988"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/162480022/large.jpeg"
+license = "CC BY 4.0"
+author = "Micki Colbeck (mickicolbeck)"
+sha256 = "c51e8ca44fc7a76184d4a0f25a7407c809ceb3de14aaf9915f0507038be77902"
+width = 498
+height = 1024
+note = "Young open-grown tree in autumn: a dense, pointed, egg-shaped crown, golden yellow, on one central stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/240131367"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/427773301/large.jpeg"
+license = "CC BY 4.0"
+author = "Michael J. Papay (mjpapay)"
+sha256 = "4500aa02bbb1f54e11e1fc55399834b8d51b13f260ff104d843ec5a6b0937873"
+width = 768
+height = 1024
+note = "Old park tree in late summer: a heavy trunk with a few upswept limbs carrying foliage in separate clouds."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/144328830"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248000827/large.jpg"
+license = "CC BY 4.0"
+author = "Daniel J. Layton (doju)"
+sha256 = "98338f24885d364ab927740737c6f556f89a4ee0212f1fa4b992ec3140fe59f9"
+width = 448
+height = 1024
+note = "Forest giant in winter with a person at its foot: a straight, bare, slowly tapering pillar with a small crown far up."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/217577525"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/384922911/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "71af625b26ea63a327c19b090c8400d7775bc5a1dcdc51ec7bdec93f69cfd5c1"
+width = 768
+height = 1024
+note = "Foot of a big trunk: an even net of narrow, interlaced, flat ridges, grey-brown, flaring gently at the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/154258435"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/266523012/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "7061bc31d6af1325eab21d6b9eb19d1693185c8f34842c5bfb3c8ebc4fe8b8bc"
+width = 1024
+height = 686
+note = "One leaf from its paler side: four pointed lobes, wide shallow notch at the tip, almost straight base, smooth edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/84443213"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/138790590/large.jpg"
+license = "CC0 1.0"
+author = "natepow (natepow)"
+sha256 = "fce8d82fd8beab3e79bb1033039c9b64f309889e931e5deb17d7d0ab270b0410"
+width = 768
+height = 1024
+note = "Two open flowers beside a young cone: pale green-yellow petals, orange blotches at the foot, a crown of long cream stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/2346506"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2606137/large.jpg"
+license = "CC BY 4.0"
+author = "Katja Schulz (treegrow)"
+sha256 = "b00de2eb31422d353ea69b2fcab0aa85a0249b23e06ce911b0b25b1de4b9d1a1"
+width = 1024
+height = 768
+note = "Autumn leaves hanging from a twig: clear yellow, first brown patches, the cut-off tip pointing down."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 24
+max = 46
+source = "https://en.wikipedia.org/wiki/Liriodendron_tulipifera"
+quote = "Its ordinary height is 24–46 m (80–150 ft) and it tends to have a pyramidal crown."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 18.3
+source = "https://plants.ces.ncsu.edu/plants/liriodendron-tulipifera/"
+quote = "Width: 30 ft. 0 in. - 60 ft. 0 in. [feet and inches converted]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 1.2
+max = 1.8
+source = "https://en.wikipedia.org/wiki/Liriodendron_tulipifera"
+quote = "The trunk on large examples is typically 1.2–1.8 m (4–6 ft) in diameter [large trees; ordinary ones are slimmer]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.125
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Liriodendron_tulipifera"
+quote = "simple, pinnately veined, measuring 125–150 mm (5–6 in) long and wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.075
+max = 0.2
+source = "https://landscapeplants.oregonstate.edu/plants/liriodendron-tulipifera"
+quote = "Leaves alternate, simple, 7.5-20 cm across, broad truncate apex"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.051
+max = 0.102
+source = "https://plants.ces.ncsu.edu/plants/liriodendron-tulipifera/"
+quote = "The petiole is 2 to 4 inches long. [feet and inches converted]"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.04
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Liriodendron_tulipifera"
+quote = "borne on stout peduncles, 40–50 mm (1+1⁄2–2 in) long, cup-shaped, erect, conspicuous"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.06
+max = 0.08
+source = "https://landscapeplants.oregonstate.edu/plants/liriodendron-tulipifera"
+quote = "Fruit cone-like, 6-8 cm long, green then brown, ripening in fall"

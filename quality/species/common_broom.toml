@@ -1,0 +1,137 @@
+species = "Cytisus scoparius"
+genus = "Cytisus"
+name = "Common broom"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Sunny, dry, sandy and acid ground: heaths, clearings, banks and roadsides in western and central Europe."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "A bushy shrub made of hundreds of straight, thin, green rods that all point up and outward like a besom; rounded above, bare and brown at the foot."
+branching = "A few short woody stems branch at once and again at narrow angles into long, straight, whippy green shoots with five sharp ridges; the youngest are as thin as wire."
+bark = "Shoots green and ridged for years; only the thick old stems at the foot are smooth to finely cracked and brown."
+leaves = "Small and few, so that the bush looks leafless: three leaflets of 5 to 15 mm on a short stalk on the lower part of the shoots, single leaflets higher up, green with silky hairs. They fall early."
+flowers_fruit = "May to June: golden yellow pea flowers, 2 to 3 cm long, singly or in pairs in the leaf joints all along last year's rods, so many that the bush turns yellow. Fruit: flat pods, 4 to 5 cm long, with hairy seams, green then black, which burst with a crack in summer."
+seasons = "April to May: small leaves. May to June: yellow all over. July to August: black pods. Autumn and winter: leafless, but the rods stay green."
+recognise = ["bundles of thin, straight, dark green rods", "large golden pea flowers all along the rods", "tiny three-part leaves, few of them", "no thorns"]
+confused_with = "Spanish broom (Spartium junceum) has round, smooth, grey-green rods with flowers only in long spikes at the tips, in summer. Gorse is all spines."
+
+[build]
+closest = "spanish_broom"
+parts = ["stem", "leaflet", "flower"]
+hard = "Hundreds of rods that stay thin and straight; flowers along the rods and not at their tips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/165368522"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/286249990/large.jpeg"
+license = "CC0 1.0"
+author = "Lauren Bosch (lauren_bosch)"
+sha256 = "aa6722dcf7d429b8b114a8b70bf1053a1926df9fac2a8043e146f5289b2ae1d0"
+width = 461
+height = 1024
+note = "Free-standing bush: a rounded green and yellow dome on a bare brown foot, wider than high."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/194891568"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/342706432/large.jpeg"
+license = "CC0 1.0"
+author = "Ingolf Askevold (ingolfaskevold)"
+sha256 = "d91b52d71691ac97ed84895e082bd0b19d05b26d849a158be0e8f00b71c22f26"
+width = 768
+height = 1024
+note = "Bush in full flower on a bank: long upright rods, thickly set with yellow flowers in their upper half."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/88107502"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/145333737/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Dreux (thomtom)"
+sha256 = "742c51b2930959b6f54a93bccb47568b26b141700c6bf635180577fdd857db86"
+width = 1024
+height = 768
+note = "Shoots from above: silky leaves of three small oval leaflets at the joints of ridged green rods."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/88107502"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/145333751/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Dreux (thomtom)"
+sha256 = "6a12eeb544a81d22aa875bd400782e4547983e07ad8b233c723e82b169f7cf2d"
+width = 768
+height = 1024
+note = "A rod close up: dark green with sharp pale ridges, side rods leaving at a narrow angle, three-part leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/160737234"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/277778244/large.jpeg"
+license = "CC0 1.0"
+author = "Guerric Haché (quillipede)"
+sha256 = "1e17a04b86a77ebe8b8551bab937e510e5791f55585b7f19b8dd0fa1e656f82b"
+width = 1024
+height = 771
+note = "Flowers in a row under a shoot: raised rounded upper petal, hanging boat-shaped lower petals, pure yellow."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/333876226"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/606195640/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "e52c4964ea9dfa3d2bb2ed892219bb1f70995c8c3dd26b45146f2958bb438e46"
+width = 1024
+height = 768
+note = "Early summer: flat green pods with white hairs along the seams, set along the shoots."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Cytisus_scoparius"
+quote = "Plants of C. scoparius typically grow to 1–3 metres (3+1⁄2–10 feet) tall, rarely to 4 m (13 ft)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.22
+max = 2.44
+source = "https://plants.ces.ncsu.edu/plants/cytisus-scoparius/"
+quote = "Width: 4 ft. 0 in. - 8 ft. 0 in. [feet and inches converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Cytisus_scoparius"
+quote = "small deciduous trifoliate leaves 5–15 millimetres (1⁄4–5⁄8 in) long [of one leaflet]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Cytisus_scoparius"
+quote = "with main stems up to 5 centimetres (2 inches) thick, rarely 10 cm (4 in) [the lower value is judged from the photos]"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Cytisus_scoparius"
+quote = "golden yellow flowers 20–30 mm (3⁄4–1+1⁄8 in) from top to bottom and 15–20 mm wide"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.04
+max = 0.05
+source = "https://landscapeplants.oregonstate.edu/plants/cytisus-scoparius"
+quote = "Fruit a pod, 4-5 cm long, hairy along the margin, green, finally brown."
