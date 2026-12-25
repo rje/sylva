@@ -1,0 +1,159 @@
+species = "Vitellaria paradoxa"
+genus = "Vitellaria"
+name = "Shea tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Farmland, fallows and dry wooded savanna from Senegal to Uganda, where farmers leave the trees standing among the crops."
+spacing_m = [10.0, 25.0]
+
+[look]
+habit = "A sturdy, medium-sized tree with a short thick trunk and a dense rounded to umbrella-shaped crown, much like an oak seen from afar. The leaves stand in big tufts that make the crown look knobbly."
+branching = "The trunk forks at about 3 to 4 m into a few stout, crooked limbs; the twigs are thick, scarred and ringed, each ending in one rosette of leaves."
+bark = "Blackish to grey, very thick and corky, cut deeply both ways into small square blocks like crocodile skin."
+leaves = "In dense spiral clusters at the twig ends, on stalks 3 to 10 cm long; long oblong with a rounded tip, leathery, wavy at the edge, with many close, parallel side veins; rust-red when young, then dark green and shining."
+flowers_fruit = "On bare or nearly bare twigs early in the dry season: dense balls of 30 to 40 creamy white, fragrant flowers. Fruit: plum-like, egg-shaped, green to yellow-green berries 4 to 5 cm long on stalks in the leaf tufts, with one shining brown seed."
+seasons = "Drops leaves at the start of the dry season (November to January), flowers from December to March, new leaves red-brown; dark green with fruit from May to August."
+recognise = ["black corky bark cut into small square blocks", "long wavy leaves with close parallel veins in tufts at the twig ends", "short trunk under a dense round crown, in open farmland", "green plum-like fruit among the leaf tufts"]
+confused_with = "Lophira lanceolata has narrower, shinier leaves and flaking bark; mango has a smooth, denser crown and pointed leaves."
+
+[build]
+closest = "avocado_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Tufts of long leaves on thick twigs; bark in square blocks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/261580773"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/469968092/large.jpg"
+license = "CC BY 4.0"
+author = "martin ingemansson (martin_ingemansson)"
+sha256 = "868bd50807a90119058ac3e2e9df01a871b01af5a0c73c16c56ebdd0514c14c2"
+width = 1024
+height = 683
+note = "In flower without leaves: short black trunk, wide even dome, every twig end a cream ball."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/91317129"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/151025069/large.jpeg"
+license = "CC BY 4.0"
+author = "Sunday Berlioz KAKPO (belsun)"
+sha256 = "58443cedf5cc2064cacef3ff8ec054e963a6707de63d9eed661de4bda7e5a86b"
+width = 768
+height = 1024
+note = "In leaf: round but uneven, dense dark crown on a clear short trunk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/108588422"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/182856777/large.jpeg"
+license = "CC BY 4.0"
+author = "Denis Bastianelli (dbastia)"
+sha256 = "2c94b0599158281ec61a4543f1d768e546a9718a01688cb48174532c4606a70e"
+width = 768
+height = 1024
+note = "Nearly leafless: a stout, crooked trunk, limbs that zigzag to short blunt twigs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/31545146"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/49380763/large.jpg"
+license = "CC BY 4.0"
+author = "Mike Musgrave (mikemusgrave)"
+sha256 = "b46e6f25758c7fb67a1346dcecab1442a4b7e868f1bb49a5fb56a6aa2904a592"
+width = 768
+height = 1024
+note = "Trunk: thick grey bark cracked into small, nearly square blocks with deep black gaps."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/31545146"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/49379513/large.jpg"
+license = "CC BY 4.0"
+author = "Mike Musgrave (mikemusgrave)"
+sha256 = "3a24bafe42aad624dded71055ab6d0f991f10d45bb25e03f2b77daf437c50f9b"
+width = 768
+height = 1024
+note = "Tuft of about fifteen long, strap-shaped, wavy-edged, dark green leaves on long stalks at one shoot end."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/268086044"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/481844159/large.jpg"
+license = "CC BY 4.0"
+author = "brettaugust (brettaugust)"
+sha256 = "c5d10459a1c8f6c1743e88037e3fe47204f85a26e49bdd6c722c94dce67d9bf3"
+width = 768
+height = 1024
+note = "Blade: oblong, blunt, glossy, with a yellow-green midrib and many straight, parallel side veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/261580773"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/469968093/large.jpg"
+license = "CC BY 4.0"
+author = "martin ingemansson (martin_ingemansson)"
+sha256 = "f4d2acc74ceb2e13f9afedd2aa3eeed5a8dfd8175d14e4b2a1225438c461ea8b"
+width = 1024
+height = 921
+note = "Twigs ringed with leaf scars that end in balls of cream, star-shaped flowers with long stamens."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/268085990"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/481843981/large.jpg"
+license = "CC BY 4.0"
+author = "brettaugust (brettaugust)"
+sha256 = "99012dd7e5afe6b1ce8c63ce1e20d940bbbae59aa157d9d3cd20665ece7a29cc"
+width = 768
+height = 1024
+note = "Two round brown fruits on stalks among the leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Vitellaria"
+quote = "It is a deciduous tree usually 7–15 m (23–49 ft) tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Vitellaria+paradoxa"
+quote = "with a diameter ranging from 30 - 100cm, but most frequently 60cm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Vitellaria_paradoxa_(PROTA)"
+quote = "blade lanceolate to ovate-oblong, 10–25 cm × 4–14 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.14
+source = "https://uses.plantnet-project.org/en/Vitellaria_paradoxa_(PROTA)"
+quote = "blade lanceolate to ovate-oblong, 10–25 cm × 4–14 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Vitellaria_paradoxa_(PROTA)"
+quote = "petiole 3–10 cm long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.04
+max = 0.05
+source = "https://uses.plantnet-project.org/en/Vitellaria_paradoxa_(PROTA)"
+quote = "Fruit a globose to ellipsoid berry 4–5(–8) cm × 2.5–5 cm"
