@@ -1,0 +1,178 @@
+# Quiver Tree (Aloidendron dichotomum). Sizes come from the sources in quality/species/quiver_tree.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "quiver_tree"
+display_name = "Quiver Tree (Aloidendron dichotomum)"
+family = "succulent"
+solver = "palm"
+default_seed = 25820
+season = "winter"
+accent_roughness = 0.5
+
+[growth]
+height = 5.6
+crown_radius = 2.1
+crown_base = 0.0
+trunk_radius = 0.36
+exposed_roots = 0
+
+[wind]
+sway = 0.02
+rate = 0.4
+gust = 0.2
+
+[bark]
+style = "mottled"
+base_color = [0.42, 0.32, 0.17]
+crevice_color = [0.26, 0.17, 0.075]
+upper_color = [0.55, 0.52, 0.44]
+roughness = 0.75
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.27
+leaf_width = 0.042
+twig_length = 0.5
+summer_color = [0.17, 0.235, 0.185]
+spring_color = [0.17, 0.235, 0.185]
+autumn_color = [0.17, 0.235, 0.185]
+sss_color = [0.24, 0.32, 0.2]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [4.3, 7.6]
+leaf_length = [0.225, 0.325]
+leaf_width = [0.034, 0.048]
+trunk_width = [0.55, 0.85]
+
+[assembly]
+veins = "plain"
+seedling = 0.22
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 4] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.75
+width = 0.70
+outline = [[0.0, 1.38], [0.07, 1.18], [0.22, 1.0], [0.6, 0.84], [0.9, 0.80], [1.0, 0.66]]
+lumps = [0.06, 3]
+wiggle = 3
+sides = 52
+rings = 60
+color = [0.42, 0.32, 0.17]
+foot_color = [0.36, 0.26, 0.13]
+valley_color = [0.26, 0.17, 0.075]
+tip_color = [0.55, 0.52, 0.44]
+tip_from = 0.6
+mottle = 0.5
+grows = [{ part = "limb", arrange = "tip", count = [[4, 5]], turn = 137.5, lean = [32, 56], sink = 0.8, jitter = 0.5, clear = 0.15 }]
+
+# Smooth white-powdered pieces that split in two again and again.
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.62
+width = 0.225
+uneven = 0.5
+outline = [[0.0, 0.80], [0.1, 0.90], [0.4, 0.82], [0.85, 0.80], [0.96, 0.80], [1.0, 0.6]]
+lumps = [0.03, 3]
+seek = 0.3
+wiggle = 4
+sides = 18
+rings = 14
+color = [0.56, 0.54, 0.47]
+valley_color = [0.50, 0.48, 0.41]
+mottle = 0.1
+grows = [
+  { part = "limb", arrange = "tip", count = [[2, 3], [2, 3], [2, 2], [2, 2]], turn = 137.5, lean = [20, 42], shrink = 0.80, sink = 0.75, jitter = 0.5, clear = 0.2, generations = [0, 3] },
+  { part = "head", arrange = "tip", ends = true, sink = 0.35, upright = 0.4, inherit = false },
+]
+
+[[assembly.part]]
+name = "head"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.15
+width = 0.072
+outline = [[0.0, 1.1], [0.7, 0.95], [1.0, 0.35]]
+sides = 12
+rings = 8
+color = [0.50, 0.49, 0.39]
+grows = [
+  { part = "leaf", count = [[17, 20]], from = 0.3, to = 1.0, lean = [10, 88], size = [0.7, 1.0], sink = 0.25, jitter = 0.4 },
+  { part = "stalk", arrange = "tip", sink = 0.5, chance = 0.55, lean = [0, 14], age = 0.7, seasons = ["winter"] },
+]
+
+[[assembly.part]]
+name = "leaf"
+shape = "blade"
+variants = 8
+length = 0.27
+width = 0.042
+uneven = 0.5
+outline = [[0.0, 1.0], [0.08, 1.0], [0.4, 0.78], [0.75, 0.42], [1.0, 0.03]]
+thickness = [[0.0, 0.34], [0.5, 0.30], [1.0, 0.2]]
+hollow = [40, 18]
+foot_hollow = 80
+curl = [16, 24]
+sides = 10
+rings = 9
+color = [0.17, 0.235, 0.185]
+old_color = [0.20, 0.235, 0.165]
+edge_color = [0.42, 0.36, 0.14]
+edge = 0.07
+mottle = 0.12
+
+[[assembly.part]]
+name = "stalk"
+shape = "stem"
+material = "leaf"
+variants = 4
+length = 0.13
+width = 0.016
+outline = [[0.0, 1.0], [1.0, 0.8]]
+sides = 8
+rings = 5
+color = [0.24, 0.28, 0.13]
+grows = [
+  { part = "raceme", arrange = "tip", sink = 0.4, bake = true },
+  { part = "raceme", count = [[2, 3]], from = 0.55, to = 0.9, turn = 137.5, lean = [32, 46], size = [0.75, 0.9], sink = 0.4, jitter = 0.3, bake = true },
+]
+
+[[assembly.part]]
+name = "raceme"
+shape = "stem"
+material = "leaf"
+length = 0.15
+width = 0.012
+curl = [20, 24]
+outline = [[0.0, 1.0], [1.0, 0.4]]
+sides = 6
+rings = 7
+color = [0.26, 0.29, 0.13]
+grows = [{ part = "bloom", count = [[30, 36]], from = 0.25, to = 1.0, lean = [14, 88], size = [0.6, 1.0], sink = 0.2, jitter = 0.4, bake = true }]
+
+[[assembly.part]]
+name = "bloom"
+shape = "stem"
+material = "flesh"
+length = 0.034
+width = 0.011
+outline = [[0.0, 0.35], [0.2, 0.75], [0.55, 1.0], [0.85, 0.75], [1.0, 0.45]]
+sides = 6
+rings = 6
+color = [0.80, 0.58, 0.03]
+foot_color = [0.45, 0.42, 0.08]
+foot_to = 0.2
+tip_color = [0.72, 0.36, 0.03]
+tip_from = 0.88
