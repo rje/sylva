@@ -1,0 +1,134 @@
+species = "Vicia faba"
+genus = "Vicia"
+name = "broad bean"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Cool-season field and garden crop on heavy, moist, fertile soil in full sun; sown in autumn or early spring in rows."
+spacing_m = [0.15, 0.25]
+
+[look]
+habit = "Stiff, upright, unbranched stems, two to four from one foot, leafy from the ground to the tip, with flowers in the leaf joints of the middle and pods below them. Never climbs."
+branching = "Stems square, hollow, thick and winged at the corners; side shoots only from the foot."
+bark = "none"
+leaves = "Grey-green, a little fleshy, of two to six broad oval leaflets without teeth, and a short point instead of a tendril; a pair of toothed ears (stipules) at the foot of each leaf, with a dark spot."
+flowers_fruit = "Short clusters of two to eight white pea flowers with fine dark lines on the standard and one big velvety black spot on each wing. Pods thick, upright at first, then spreading, glossy green and downy, black and leathery when ripe."
+seasons = "Sown October to March, flowers April to June, green pods May to August; the plants then blacken and dry."
+recognise = ["White flowers with a black spot on each wing", "Thick upright pods standing off the stem in the leaf joints", "Square stiff stem, leafy to the top, no tendrils", "Broad oval grey-green leaflets without teeth"]
+confused_with = "Garden pea, which climbs with tendrils and has round stems; lupins, whose leaflets spread like a hand; soybean, which is hairy with three leaflets."
+
+[build]
+closest = "garden_pea"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Two-coloured pea flowers with a sharp black wing spot in the leaf joints, flowers above and pods below on the same stem, and a square winged stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/380339003"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/695812562/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "a5df8d3826635709792969b13c9f01fe6bc609c4e3839a68839cfed2d2d780ea"
+width = 1024
+height = 993
+note = "Two plants in flower in a field: stiff upright stem, big oval pointed grey-green leaflets, white flowers in the leaf joints, no tendrils."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/203729620"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/359993683/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Koffel (tkoffel)"
+sha256 = "2d3068e53b33f3f39ceda1cf9d0755b3b03945fd34acf74eb0be58859c17e924"
+width = 1024
+height = 768
+note = "Young plants in March: square red-flushed stems, rounded leaflets, first flowers near the top."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/315626265"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/570186628/large.jpg"
+license = "CC BY 4.0"
+author = "Cody Hinchliff (codiferous)"
+sha256 = "0ac99ccb27d19e02b964d5ae14976f42828ce95d0c0c2b4d1d7415e52ab6211b"
+width = 768
+height = 1024
+note = "Flowers close: white with fine dark lines on the standard and a round velvety black spot on each wing."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/58178186"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92859166/large.jpg"
+license = "CC BY 4.0"
+author = "Nicolás Baresch Uribe (nbareschu)"
+sha256 = "815e3739790a4b63e271374a83541ffe9f5a1e469b68387ab7c0260efb599190"
+width = 768
+height = 1024
+note = "Stem with pods in August: large oval leaflets without teeth, thick glossy green pods standing off the leaf joints, square stem."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/299978015"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/540461830/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "439fae73ba5a710e6e2c6da6bdc0f3736bc95bc41f3274f17c7bd6968fb0d7ec"
+width = 1024
+height = 768
+note = "Whole stand in April: many unbranched upright stems side by side, even height, flowers half hidden between the leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 1.8
+source = "https://en.wikipedia.org/wiki/Vicia_faba"
+quote = "stiffly erect, annual plant 0.5 to 1.8 metres"
+
+[[trait]]
+name = "stems"
+unit = "count"
+min = 2
+max = 4
+source = "https://en.wikipedia.org/wiki/Vicia_faba"
+quote = "with two to four stems that are square in cross-section"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Vicia_faba"
+quote = "The leaves are 10 to 25 centimetres (4 to 10 in) long, pinnate with 2–7 leaflets"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Vicia_faba_(PROTA)"
+quote = "(3–)4–8(–10) cm × 1–2(–4) cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Vicia_faba_(PROTA)"
+quote = "(3–)4–8(–10) cm × 1–2(–4) cm"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "https://gobotany.nativeplanttrust.org/species/vicia/faba/"
+quote = "Petal length 20–35 mm"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.08
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Vicia_faba"
+quote = "many modern cultivars developed for food use have pods 15 to 25 cm (6 to 10 in) long and 2–3 cm thick [the minimum is from Go Botany, \"Fruit length 80–200 mm\"]"

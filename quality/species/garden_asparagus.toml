@@ -1,0 +1,137 @@
+species = "Asparagus officinalis"
+genus = "Asparagus"
+name = "garden asparagus"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Sandy, well-drained soil in full sun; a long-lived vegetable in rows, also wild on dunes, banks and roadsides."
+spacing_m = [0.3, 0.5]
+
+[look]
+habit = "Several slim upright stems from one crown, bare below and spreading above into a soft, see-through, feathery cloud that leans and arches with its own weight. In spring only thick bare spears with a pointed scaly tip stand on the soil."
+branching = "Main stem round and smooth, green, side branches leave at about 45 to 60 degrees and branch once or twice more into thread-thin twigs."
+bark = "none"
+leaves = "True leaves are small dry triangular scales, best seen on the spears. What looks like leaves are bright green needle-like twiglets (cladodes) in small tufts of about four to fifteen at each joint."
+flowers_fruit = "Small hanging bells, greenish white to yellowish, single or in pairs at the joints in early summer; on female plants round berries like small beads, first green, then bright red."
+seasons = "Spears in April to June, plume from June, red berries August to October; the whole plume turns golden yellow in October and November and dies to the ground."
+recognise = ["Feathery see-through plume of needle-fine green twiglets", "Thick bare spears with a pointed tip of closed scales", "Round red berries hanging singly in the plume", "Slim smooth green stems without real leaves"]
+confused_with = "Fennel and dill, which have thread leaves on sheaths, a scent and flat yellow umbels; field horsetail, which has jointed stems with regular whorls."
+
+[build]
+closest = "field_horsetail"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Tens of thousands of needle-fine cladodes in tufts on thread-thin twigs must look like a cloud and stay below the triangle limit; spears and grown stems stand side by side."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/226878614"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/402449243/large.jpg"
+license = "CC BY 4.0"
+author = "Sinéad Tuttle-Lerner (gwt2102)"
+sha256 = "2275d7742a55d794df7f20c4e4ac2b3d3dd03190b092a0fbe2f73244ecd63c00"
+width = 768
+height = 1024
+note = "Grown plant by a pond: a see-through feathery green plume on slim stems that lean outward, wider than each stem's foot."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/229000693"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/406447828/large.jpeg"
+license = "CC BY 4.0"
+author = "mikami-kun (mikami-kun)"
+sha256 = "48083df5715e7b25d2cd7c4b1228f2a255010e9d218ee1240f6d795ad23ec449"
+width = 768
+height = 1024
+note = "Dense plume in June: thousands of needle twiglets in tufts on thread-thin arching twigs, round green young berries hanging between them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/136522726"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233015498/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "20dac06a69677e00c1e594a42c74771369bf74341c4cf5f70b6e456b9927c664"
+width = 768
+height = 1024
+note = "Twig in September: four round red berries on short stalks, needle twiglets in star-like tufts at the joints of a smooth green stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/45034462"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/71398984/large.jpeg"
+license = "CC BY 4.0"
+author = "John A Haskins (olyjah)"
+sha256 = "8b2aa9358618b5acb665a91ec80cc3d1a5dbb58be62d9f8f1b228d036c65801c"
+width = 768
+height = 1024
+note = "Spear in May: thick smooth green stalk, pointed tip of purple-flushed closed scales, side buds opening in the scale joints."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/62518921"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/100181814/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Hughes (humanbean4383)"
+sha256 = "aab1485cacf764087f024aa0fc9a473125878076d67603403fd0d1401c268369"
+width = 1024
+height = 576
+note = "One pale yellowish bell flower hanging from a joint of a smooth green stem."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/65358799"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/105181376/large.jpeg"
+license = "CC BY 4.0"
+author = "Luke Wildfire (wildluker)"
+sha256 = "d88a6647a44630cd357411f80467cd5a30473a7c8ba1735680c88c5482deb6ef"
+width = 1024
+height = 768
+note = "Late November: plume thinning out and turning straw yellow and orange-brown."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Asparagus"
+quote = "growing typically to 100–150 centimetres (3–5 feet) tall"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.46
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/asparagus-officinalis/"
+quote = "Width: 1 ft. 6 in. - 3 ft. 0 in. [converted]"
+
+[[trait]]
+name = "cladode_length"
+unit = "m"
+min = 0.006
+max = 0.032
+source = "https://en.wikipedia.org/wiki/Asparagus"
+quote = "needle-like cladodes ( modified stems ) in the axils of scale leaves; they are 6–32 millimetres"
+
+[[trait]]
+name = "cladodes_per_tuft"
+unit = "count"
+min = 4
+max = 15
+source = "https://en.wikipedia.org/wiki/Asparagus"
+quote = "clustered in fours, up to 15, together, in a rose-like shape"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.0045
+max = 0.0065
+source = "https://en.wikipedia.org/wiki/Asparagus"
+quote = "The flowers are bell-shaped, greenish-white to yellowish, 4.5–6.5 mm"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://en.wikipedia.org/wiki/Asparagus"
+quote = "The fruit is a small red berry 6–10 mm"

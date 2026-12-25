@@ -1,0 +1,126 @@
+species = "Tropaeolum majus"
+genus = "Tropaeolum"
+name = "garden nasturtium"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Easy annual in sun on poor, well-drained soil, in beds, pots and over walls; wild on mild coasts."
+spacing_m = [0.25, 0.4]
+
+[look]
+habit = "A loose, wide mound or carpet of round leaves held like small plates on long thin stalks, with bright orange to red flowers among and just above them. Trailing forms run over the ground or climb by their leaf stalks."
+branching = "Fleshy, smooth, pale green stems that sprawl from one foot and root or climb; one leaf and one flower at each joint."
+bark = "none"
+leaves = "Almost circular, with the stalk fixed near the middle of the lower side, edge smooth to faintly wavy, matt fresh green, with about nine pale veins that run out like spokes; water stands on them in beads."
+flowers_fruit = "Broad open funnels with five petals, orange, red or yellow, darker lines on the upper two, a fringe on the lower three, and a long curved spur behind; fruits of three wrinkled green knobs."
+seasons = "Sown in May, flowers from June until the first frost, which kills it at once."
+recognise = ["Round plate leaves with the stalk in the middle", "Pale veins like the spokes of a wheel", "Orange to red five-petalled flowers with a long spur behind", "Sprawling mound of thin pale stalks"]
+confused_with = "Pennywort and small water lilies, which have the round leaves but not the flowers; pumpkin, which has rough lobed leaves."
+
+[build]
+closest = "pumpkin_vine"
+parts = ["stem", "leaf", "flower"]
+hard = "Leaves held at the middle at all angles on long thin stalks, and a flower with a hollow spur, unequal petals and a fringe."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/209362067"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/370503946/large.jpeg"
+license = "CC BY 4.0"
+author = "Kate McAlpine (kate_mcalpine)"
+sha256 = "ef846b858537d74f578e8ece6e149534b033fa6815b9af57fe89311d1d5c5151"
+width = 768
+height = 1024
+note = "Garden plant: round leaves at all heights with orange-red flowers just above them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/160901353"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/278078186/large.jpg"
+license = "CC BY 4.0"
+author = "Nelson Balcar (nelsonb)"
+sha256 = "1a5243a37a2ee672fe1d02c32622f4168e69078ca6809676bb96d6224caebc65"
+width = 768
+height = 1024
+note = "Leaves from above: nearly circular, faintly wavy edge, stalk below the middle, pale veins running out like spokes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/17114996"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/25919194/large.jpg"
+license = "CC BY-SA 4.0"
+author = "alessandradalia (alessandradalia)"
+sha256 = "24b04fee1365e2a411321e91221fb0a945e6e43a90ba7fb798cc499862d98bb1"
+width = 1024
+height = 576
+note = "Flower from the front: five orange petals, dark lines on the upper two, a fringe on the narrow feet of the lower three."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/420811980"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/775781014/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "e2133a89588a75627cc386f6ed20cbea8a5351133f8d3129165422d046659218"
+width = 768
+height = 1024
+note = "Flower from the side: red petals, yellow-orange cup and a long, thin, curved spur behind, thin pale stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/245388779"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/437878624/large.jpeg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "6c94ba4d841bb0ccc5656acc4e131d0f01f153af71e36592985f967cf1f7af2a"
+width = 1024
+height = 768
+note = "Wild carpet under trees: leaves cover the ground closely, orange flowers dotted over it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 3.05
+source = "https://plants.ces.ncsu.edu/plants/tropaeolum-majus/"
+quote = "Height: 1 ft. 0 in. - 10 ft. 0 in. [converted; the maximum is for climbing forms]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.3
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/tropaeolum-majus/"
+quote = "Width: 1 ft. 0 in. - 3 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Tropaeolum_majus"
+quote = "The leaves are large, nearly circular, 3 to 15 cm (1 to 6 in) in diameter"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Tropaeolum_majus"
+quote = "with the 5–30-cm-long petiole near the middle of the leaf"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Tropaeolum_majus"
+quote = "The flowers are 2.5–6 cm in diameter"
+
+[[trait]]
+name = "spur_length"
+unit = "m"
+min = 0.025
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Tropaeolum_majus"
+quote = "a 2.5–3-cm-long nectar spur at the rear"

@@ -1,0 +1,129 @@
+species = "Mentha x piperita"
+genus = "Mentha"
+name = "peppermint"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Moist, rich soil in sun or half shade; in gardens, by ditches and streams, where it spreads by runners."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A patch of many upright stems of nearly equal height that grow from runners, leafy all the way up, with short thick lilac flower spikes at the tips in summer."
+branching = "Stems square, often dark red-purple, with pairs of leaves crosswise and short leafy side shoots from the upper joints."
+bark = "none"
+leaves = "In opposite pairs, each pair at right angles to the last; stalked, narrowly egg-shaped to lance-shaped, pointed, sharply toothed, dark green, often with reddish veins, veins sunk in the upper side."
+flowers_fruit = "Blunt thick spikes or heads at the stem tips, of close rings of small pale lilac to pink-purple flowers with long threads; ring gaps below the top. Sterile hybrid: hardly any seed."
+seasons = "Shoots in April, flowers July to September, dies back to runners in November."
+recognise = ["Pairs of toothed pointed leaves, crosswise on the stem", "Square stems flushed dark red-purple", "Short blunt lilac flower spikes at the tips", "Patch of many upright stems"]
+confused_with = "Spearmint, which has thinner pointed spikes and leaves without a stalk; water mint, which has round heads and hairy broader leaves; stinging nettle, which has stinging hairs and green hanging flowers."
+
+[build]
+closest = "holy_basil"
+parts = ["stem", "leaf", "flower"]
+hard = "Dense blunt flower heads of hundreds of tiny flowers with threads, in many stems, inside the triangle limit."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/46123633"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/73153712/large.jpg"
+license = "CC0 1.0"
+author = "Miranda Kohout (miranda75)"
+sha256 = "c0b20a5ce5df7fa5880277da4734b877dc63461b8e90f4f98fdd5678d8cdf79b"
+width = 768
+height = 1024
+note = "Leafy patch in May before flowering: upright shoots with pairs of large, pointed, toothed leaves crosswise, veins sunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/245537033"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/438172921/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Pere Barnola (perebarnola)"
+sha256 = "cb103d1b8f867dceebc80f8edccc483d46cb9c527623371d02fff1c68626daa9"
+width = 768
+height = 1024
+note = "Tall stand in flower: many leafy stems of even height with small lilac heads at the tips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/57314140"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/91410285/large.jpeg"
+license = "CC BY 4.0"
+author = "Igor Balashov (igor117)"
+sha256 = "0478e080dbd8dea274d2aa2fd81e57462161673d51bdbdbcb43d85b5cf12db25"
+width = 768
+height = 1024
+note = "Stem tip: stalked, egg-shaped to lance-shaped leaves with sharp teeth, a short blunt spike just opening pale lilac."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/236857099"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/421450279/large.jpeg"
+license = "CC BY 4.0"
+author = "RJ Baltierra (rjbaltierra)"
+sha256 = "b01f09dc69671c0a6a5e24450f89712f135770816bd4084fe8d161b82e27f735"
+width = 768
+height = 1024
+note = "Head in a hand: dense lilac flowers round dark purple cups, dark red-purple stem, small paired leaves below."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/53251403"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/84686580/large.jpeg"
+license = "CC BY 4.0"
+author = "eugene_fruslov (eugene_fruslov)"
+sha256 = "5ee5b629861de125d276d3fb175026b774228a17a4fa5e8cc5cd61dd371fbc68"
+width = 1024
+height = 576
+note = "Short spike from the side: flowers open in the lower rings, long threads stand out, green closed top."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/245537033"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/438173581/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Pere Barnola (perebarnola)"
+sha256 = "e1e5722678005d40486252543b90f2b8023f1e958cf77b1b9146eb77acd5c743"
+width = 355
+height = 1024
+note = "Whole shoot on a white ground: leaf pairs at regular distances up a straight stem, short side shoots with heads near the top."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Peppermint"
+quote = "grows to be 30–90 cm (12–35 in) tall"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Peppermint"
+quote = "The leaves can be 4–9 cm (1.6–3.5 in) long and 1.5–4 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Peppermint"
+quote = "The leaves can be 4–9 cm (1.6–3.5 in) long and 1.5–4 cm (0.59–1.57 in) broad"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.006
+max = 0.008
+source = "https://en.wikipedia.org/wiki/Peppermint"
+quote = "The flowers are purple, 6–8 mm (0.24–0.31 in) long"

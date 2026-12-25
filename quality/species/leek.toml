@@ -1,0 +1,137 @@
+species = "Allium ampeloprasum var. porrum"
+genus = "Allium"
+name = "leek"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Cool-season vegetable grown in rows on deep, fertile, moist soil in full sun, earthed up to whiten the shaft."
+spacing_m = [0.1, 0.15]
+
+[look]
+habit = "One thick straight white shaft in the ground line, above it a flat fan of long blue-green strap leaves that rise to both sides and arch over. In its second year a single tall bare stalk with one round flower ball."
+branching = "Unbranched. The shaft is a false stem of rolled leaf sheaths, one inside the other; the leaves leave it in two rows."
+bark = "none"
+leaves = "Long, flat, folded to a V along the midrib, tapering to a fine point, blue-green with a grey waxy bloom, faintly ribbed lengthwise; older outer ones bend over halfway or lie on the soil."
+flowers_fruit = "Second year only: a leafless round stalk as tall as a person's chest or higher, with one dense ball of many small white to pale pink-purple flowers; before that a papery pointed hood."
+seasons = "Sown in spring, harvested from late summer through winter with green leaves; flowers in the second summer, dry seed ball in autumn."
+recognise = ["Thick white shaft that turns green above", "Flat fan of folded strap leaves in two rows", "Blue-green leaves with a waxy bloom that arch over", "No round bulb"]
+confused_with = "Bulb onion, which has a round bulb and hollow round leaves; garlic, which has narrower leaves and a thin neck; wild leek, which has thinner stems and purple flower balls."
+
+[build]
+closest = "bulb_onion"
+parts = ["stem", "leaf"]
+hard = "Leaf sheaths rolled into one smooth white shaft that turns into flat V-folded leaves in two rows, without a seam or a collar between shaft and leaf."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Poretes_(Allium_porrum).jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Poretes_%28Allium_porrum%29.jpg/1280px-Poretes_%28Allium_porrum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Lucyin"
+sha256 = "3a3db0bcdd1db1279dacb3aa623c406edc8bd72686f3bf957de582eb4daa326f"
+width = 1280
+height = 849
+note = "Bed of grown plants in autumn: blue-green strap leaves rise in fans to both sides and bend over, short pale shafts at the soil."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Porree_(Allium_porrum)_junge_Pflanzen_in_einer_Dammkultur_-_Josef_Schlaghecken.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Porree_%28Allium_porrum%29_junge_Pflanzen_in_einer_Dammkultur_-_Josef_Schlaghecken.jpg/1280px-Porree_%28Allium_porrum%29_junge_Pflanzen_in_einer_Dammkultur_-_Josef_Schlaghecken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Schlaghecken Josef"
+sha256 = "d805c8c9b35e96caa7cc5aad42a2ae6d46b8c22c4c2c4c79ff6566b6cba60399"
+width = 1280
+height = 1707
+note = "Young plant dug free in its ridge: long slim whitish shaft in the soil with a tuft of white roots, leaves leaving it upward in two rows."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/202271755"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/357209768/large.jpeg"
+license = "CC BY 4.0"
+author = "Yves Bas (yvesbas)"
+sha256 = "90e8af5146d66d80a095796873431a6d202d22e6991da6204e8ad2e74c72dd23"
+width = 768
+height = 1024
+note = "Young plants in mulch: broad flat green leaves folded to a V, held in two rows, outer ones arched to the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Prei_winter_roest_(Puccinia_allii_on_Allium_porrum).jpg"
+file = "https://upload.wikimedia.org/wikipedia/commons/4/44/Prei_winter_roest_%28Puccinia_allii_on_Allium_porrum%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+license = "CC BY-SA 3.0"
+author = "Rasbak"
+sha256 = "331692499679853679c2fadbf6dd1e14d345a0e516a1a175c8ffac84bd3a8cf1"
+width = 429
+height = 591
+note = "Leaf close: flat, blue-green with a waxy bloom, strong pale midrib line, fine lengthwise ribs, folded over; a few orange rust spots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/288351625"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/518548843/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Dustin Wieser (dustinwieser)"
+sha256 = "0f174935d5b836b04229fff62a5b32b33de8cc78f1b11f33d422c25693e4348d"
+width = 768
+height = 1024
+note = "Two shafts at the foot: smooth cylinders, white below and pale green above, wrapped in dry papery old sheaths."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Fleur_de_poireau_de_pr%C3%A8s.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Fleur_de_poireau_de_pr%C3%A8s.jpg/1280px-Fleur_de_poireau_de_pr%C3%A8s.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "WikiLucas00"
+sha256 = "3c09b71b9ace19d1709f967d498b10c664001e81f195aab55d902c2ed95b73ff"
+width = 1280
+height = 1707
+note = "Second-year flower head: one dense ball of many small whitish flowers on a thick smooth green stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.4
+max = 0.6
+source = "https://uses.plantnet-project.org/en/Allium_ampeloprasum_(PROSEA)"
+quote = "Robust, biennial erect herb, 40-60 cm tall in the vegetative state"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.5
+source = "https://uses.plantnet-project.org/en/Allium_ampeloprasum_(PROSEA)"
+quote = "blades linear, suberect or curved, 10-50 cm × 0.2-7 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.07
+source = "https://uses.plantnet-project.org/en/Allium_ampeloprasum_(PROSEA)"
+quote = "blades linear, suberect or curved, 10-50 cm × 0.2-7 cm"
+
+[[trait]]
+name = "shaft_length"
+unit = "m"
+min = 0.05
+max = 0.5
+source = "https://uses.plantnet-project.org/en/Allium_ampeloprasum_(PROSEA)"
+quote = "sheaths tubular, 5-50 cm long"
+
+[[trait]]
+name = "scape_length"
+unit = "m"
+min = 0.4
+max = 1.5
+source = "https://uses.plantnet-project.org/en/Allium_ampeloprasum_(PROSEA)"
+quote = "Scape 1, solid, terete, 40-150 cm long"
+
+[[trait]]
+name = "flower_ball_diameter"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Allium_ampeloprasum_(PROSEA)"
+quote = "4-12 cm in diameter"

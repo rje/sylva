@@ -1,0 +1,126 @@
+species = "Raphanus sativus"
+genus = "Raphanus"
+name = "garden radish"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Quick cool-season vegetable sown in rows on loose, moist soil in sun or half shade."
+spacing_m = [0.03, 0.05]
+
+[look]
+habit = "A small open rosette of a few upright to spreading leaves on top of one small round or oval red root whose shoulder shows above the soil. Left standing, it grows a tall branched flowering stem."
+branching = "No stem before flowering; all leaves from the crown of the root."
+bark = "none"
+leaves = "Rough, bright green, long oval with a large rounded end lobe and small lobes or ears down the stalk, edge shallowly toothed; pale midrib, stalks pale green, often flushed red at the foot."
+flowers_fruit = "After bolting loose spikes of four-petalled flowers, white to pink-lilac with dark veins, then thick, pointed, spongy pods with narrow waists."
+seasons = "Sown March to September, ready in 30 to 50 days; bolts and flowers in warm long days of summer."
+recognise = ["Small bright red round root at the soil line", "Leaves with a big end lobe and small lobes down the stalk", "Few leaves in a small open rosette", "Pale stalks joined to the root in one tuft"]
+confused_with = "Beetroot, which is dark purple with smooth red-veined leaves; turnip, which is larger, white and purple; small mustard plants, which have no thick root."
+
+[build]
+closest = "beetroot"
+parts = ["leaf", "root"]
+hard = "A smooth red root half out of the soil with the leaf stalks growing out of its crown without a gap, and rough leaves with small lobes down the stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/373214049"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/682048893/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Luwaeus (luwaeus)"
+sha256 = "f850f0d6ce96aa2940f6ff1e47fcf54eaf3808354aff2bb21f8c9c76a15bcb58"
+width = 768
+height = 1024
+note = "Pulled bunch in June: small oval bright red roots with thin white tails, long pale green stalks, crumpled bright green leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/18555249"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28387813/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "0d507148f210b10f317adb63810d34603a385f74d7afb6c8e91824f366527728"
+width = 1024
+height = 768
+note = "Rosette from above: leaves with a large round end lobe and pairs of small lobes down the stalk, first white flower."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/92416304"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/153017768/large.jpg"
+license = "CC0 1.0"
+author = "jab52 (jab52)"
+sha256 = "a4be15f52495090b79883257dc2547cf3907fcc9d00605ad796929e2e1bd25dc"
+width = 1024
+height = 768
+note = "Crown of an old plant: thick purple-red stalks spreading from the top of the root at soil level. A coloured form."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/39240861"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/62230932/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "8dd275316bace1293238bcb9cab9f8b75a0a9cf490eed6c708c45196a50685d2"
+width = 768
+height = 1024
+note = "Flower close: four pink-white petals with dark veins, yellow stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/46898649"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74377345/large.jpg"
+license = "CC0 1.0"
+author = "Al Kordesch (al_kordesch)"
+sha256 = "8d05d7cc56403bbf715ac2ca41755fa35d8ace64d1da1247e05ace591a4c5e2d"
+width = 1024
+height = 768
+note = "Pods in May: thick, pointed, green to purple, with waists between the seeds, on a dry branched stem."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/raphanus-sativus/"
+quote = "Height: 0 ft. 6 in. - 3 ft. 0 in. [converted; the maximum is with flower stems]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.1
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/raphanus-sativus/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. [maximum converted; the minimum is an estimate for small radishes, from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Raphanus_sativus_(PROSEA)"
+quote = "3-5-jugate with a round or ovate terminal lobe, 5-30 cm long"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.055
+source = "https://uses.plantnet-project.org/en/Raphanus_sativus_(PROSEA)"
+quote = "petioles 3-5.5 cm long"
+
+[[trait]]
+name = "root_diameter"
+unit = "m"
+min = 0.005
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Raphanus_sativus_(PROSEA)"
+quote = "root globose, ellipsoid or cylindrical, 0.5-4 cm × 0.5-4 cm, red, white, red and white or violet"
+
+[[trait]]
+name = "small_root_diameter"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Radish"
+quote = "round roots up to 2.5 cm (1 in) in diameter [maximum; the minimum is an estimate]"

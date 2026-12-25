@@ -1,0 +1,191 @@
+# Garden nasturtium (Tropaeolum majus). A loose heap of round shield-shaped leaves, each held by its middle on a long thin stalk, with pale veins that run from one point, and wide orange flowers with a spur among them.
+# Sizes come from the sources in quality/species/garden_nasturtium.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "garden_nasturtium"
+display_name = "Garden nasturtium (Tropaeolum majus)"
+family = "herbaceous"
+solver = "palm"
+default_seed = 70111
+season = "summer"
+accent_roughness = 0.55
+
+[growth]
+height = 0.36
+crown_radius = 0.42
+crown_base = 0.0
+trunk_radius = 0.004
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.9
+gust = 0.4
+
+[bark]
+style = "smooth_grey"
+base_color = [0.27, 0.24, 0.19]
+crevice_color = [0.135, 0.12, 0.095]
+upper_color = [0.27, 0.24, 0.19]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = true
+leaf_length = 0.08
+leaf_width = 0.08
+twig_length = 0.3
+summer_color = [0.085, 0.205, 0.055]
+spring_color = [0.095, 0.23, 0.055]
+autumn_color = [0.13, 0.21, 0.05]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.31, 0.46]
+
+[assembly]
+veins = "along"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "runner", arrange = "ground", count = [[8, 9]], reach = [0.0, 0.04], raise = [0.003, 0.006], lean = [48, 88], jitter = 0.4 }]
+
+# Soft fleshy stems that lie down on the soil.
+[[assembly.part]]
+name = "runner"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.36
+width = 0.0062
+uneven = 0.35
+outline = [[0.0, 1.0], [0.8, 0.8], [1.0, 0.5]]
+curl = [-14, 4]
+wiggle = 16
+sides = 7
+rings = 18
+color = [0.20, 0.29, 0.11]
+grows = [
+  { part = "leaf_stalk", count = [[15, 17]], from = 0.05, to = 1.0, turn = 137.5, rise = [20, 80], sink = 0.3, jitter = 0.5, inherit = false },
+  { part = "flower_stalk", count = [[2, 3]], from = 0.30, to = 0.94, turn = 137.5, rise = [50, 84], sink = 0.3, jitter = 0.5, inherit = false, age = 0.35, seasons = ["summer", "autumn"] },
+]
+
+[[assembly.part]]
+name = "leaf_stalk"
+shape = "stem"
+material = "leaf"
+variants = 0
+level = [0.82, 0.13]
+uneven = 0.9
+length = 0.15
+width = 0.0026
+wiggle = 14
+sides = 5
+rings = 10
+color = [0.22, 0.32, 0.12]
+grows = [{ part = "leaf", arrange = "tip", lean = [0, 14], upright = 0.72, roll = [0, 180], sink = 0.0, size = [0.72, 1.18], jitter = 0.9, inherit = false }]
+
+# A thin round plate held by its middle.
+[[assembly.part]]
+name = "leaf"
+shape = "turned"
+variants = 8
+length = 0.0060
+width = 0.080
+uneven = 0.6
+profile = [[0.0, 0.0], [0.3, 0.05], [0.7, 0.5], [0.99, 1.1], [1.0, 1.2], [0.985, 1.26], [0.7, 0.66], [0.3, 0.21], [0.0, 0.16]]
+wave = [5, 0.026]
+ribs = { count = [9, 9], depth = 0.030, sharp = 0.22, from = 0.5, to = 1.0 }
+valley_color = [0.30, 0.42, 0.20]
+sides = 54
+rings = 16
+color = [0.085, 0.205, 0.055]
+under_color = [0.16, 0.27, 0.13]
+mottle = 0.12
+[[assembly.part]]
+name = "flower_stalk"
+shape = "stem"
+material = "leaf"
+variants = 0
+level = [1.0, 0.36]
+uneven = 0.6
+length = 0.18
+width = 0.0026
+wiggle = 12
+curl = [-40, -70]
+curl_at = [0.80, 1.0]
+sides = 5
+rings = 14
+color = [0.24, 0.30, 0.10]
+grows = [{ part = "flower", arrange = "tip", lean = [0, 10], sink = 0.3, size = [0.9, 1.08], jitter = 0.5, inherit = false }]
+
+# The cup that carries sepals, petals and spur.
+[[assembly.part]]
+name = "flower"
+shape = "stem"
+material = "flesh"
+variants = 5
+length = 0.013
+width = 0.0095
+outline = [[0.0, 0.3], [0.35, 0.8], [1.0, 1.0]]
+sides = 9
+rings = 6
+color = [0.62, 0.34, 0.03]
+grows = [
+  { part = "petal", arrange = "whorl", count = [[5, 5]], from = 0.90, to = 0.94, lean = [30, 36], sink = 0.35, jitter = 0.25, bake = true },
+  { part = "sepal", arrange = "whorl", count = [[5, 5]], from = 0.84, to = 0.88, lean = [28, 32], sink = 0.3, jitter = 0.1, bake = true },
+  { part = "spur", count = [[1, 1]], from = 0.30, to = 0.34, turn = 0, lean = [150, 150], sink = 0.6, jitter = 0.1, bake = true },
+  { part = "stamen", arrange = "tip", count = [[6, 6]], lean = [4, 18], sink = 0.6, jitter = 0.4, bake = true },
+]
+[[assembly.part]]
+name = "petal"                         # a narrow claw and a broad rounded, crinkled plate
+shape = "paddle"
+material = "flesh"
+length = 0.036
+width = 0.036
+uneven = 0.2
+outline = [[0.0, 0.16], [0.16, 0.22], [0.26, 0.54], [0.38, 0.88], [0.50, 1.0], [0.63, 0.92], [0.76, 0.70], [0.88, 0.42], [1.0, 0.10]]
+thickness = [[0.0, 0.0]]
+hollow = [14, 14]
+curl = [-50, -50]
+curl_at = [0.2, 0.75]
+wave = [3, 0.05]
+sides = 6
+rings = 18
+color = [0.85, 0.125, 0.006]
+foot_color = [0.55, 0.055, 0.008]
+foot_to = 0.40
+[[assembly.part]]
+name = "sepal"
+shape = "paddle"
+material = "flesh"
+length = 0.015
+width = 0.0065
+outline = [[0.0, 0.8], [0.4, 1.0], [1.0, 0.08]]
+thickness = [[0.0, 0.0]]
+curl = [-20, -20]
+sides = 2
+rings = 4
+color = [0.62, 0.42, 0.05]
+[[assembly.part]]
+name = "spur"
+shape = "stem"
+material = "flesh"
+length = 0.028
+width = 0.0056
+outline = [[0.0, 1.0], [0.5, 0.5], [1.0, 0.16]]
+curl = [-18, -18]
+sides = 7
+rings = 9
+color = [0.66, 0.32, 0.025]
+[[assembly.part]]
+name = "stamen"
+shape = "stem"
+material = "flesh"
+length = 0.011
+width = 0.0011
+outline = [[0.0, 0.8], [0.7, 0.8], [0.75, 1.8], [1.0, 1.2]]
+sides = 3
+rings = 5
+color = [0.72, 0.44, 0.03]

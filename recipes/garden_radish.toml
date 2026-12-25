@@ -1,0 +1,103 @@
+# Sylva Species Recipe — Garden radish (Raphanus sativus) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/garden_radish.toml.
+id = "garden_radish"
+display_name = "Garden radish (Raphanus sativus)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 70112
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.205                      # top of the tallest stem (m)
+crown_radius = 0.12
+crown_base = 0.0
+trunk_radius = 0.004                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 1.2
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.28, 0.33, 0.13]
+crevice_color = [0.154, 0.1815, 0.0715]
+upper_color = [0.28, 0.33, 0.13]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.128
+leaf_width = 0.046
+twig_length = 0.3
+summer_color = [0.068, 0.155, 0.034]
+spring_color = [0.068, 0.16, 0.034]
+autumn_color = [0.16, 0.18, 0.05]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A few rough, lobed leaves on thin reddish stalks and a round bright red root, half out of the soil.
+[forb]
+seasons = ["bloom", "bloom", "bloom", "dead"]
+dry_color = [0.30, 0.24, 0.09]
+foot = 0.0
+veins = [6.0, 0.8, 1.0]
+
+[forb.leaf.lyre]                  # a big round end and small lobes below it
+outline = [[0.0, 0.0, 0.10], [0.07, 0.06, 0.12], [0.12, 0.11, 0.34], [0.16, 0.17, 0.34], [0.20, 0.20, 0.13], [0.26, 0.25, 0.16], [0.31, 0.30, 0.55], [0.36, 0.37, 0.55], [0.40, 0.40, 0.30], [0.47, 0.44, 0.74], [0.60, 0.59, 1.0], [0.78, 0.79, 0.94], [0.92, 0.94, 0.55], [1.0, 1.0, 0.0]]
+teeth = { count = 12, depth = 0.07, lean = 0.2 }
+stalk = 0.042
+stalk_radius = 0.0014
+stalk_color = [0.21, 0.29, 0.09]
+stalk_bend = 10.0
+bend = 50.0
+late = 1.1
+fold = 14.0
+cup = -14.0
+wave = [3.0, 0.10]
+pucker = [6.0, 0.8, 0.10]
+twist = 14.0
+dry_tips = 0.0
+rib_color = [0.30, 0.36, 0.16]
+rib = [0.8, 0.4]
+grid = [50, 6]
+
+[[forb.stem]]                     # the crown of the root
+count = 1.0
+height = [0.150, 0.155]
+radius = [1.0, 0.95]
+color = [0.42, 0.16, 0.12]
+lean = [0.0, 3.0]
+bow = 0.0
+crooked = 0.0
+always = true
+variants = 3
+leaves = [{ leaf = "lyre", count = 9.0, span = [0.86, 1.0], rise = [56.0, 88.0], scale = [1.0, 1.05, 0.55] }]
+[[forb.stem.head]]
+kind = "single"
+open = "root"
+bud = "root"
+fruit = "root"
+
+[forb.bloom.root]                 # measured from the crown down into the soil
+[[forb.bloom.root.solid]]
+profile = [[0.0006, -0.062], [0.001, -0.05], [0.0017, -0.041], [0.003, -0.0355], [0.00479, -0.03172], [0.00821, -0.03007], [0.01115, -0.02761], [0.01342, -0.0245], [0.01497, -0.02064], [0.0155, -0.0165], [0.01497, -0.01236], [0.01342, -0.0085], [0.01096, -0.00519], [0.00821, -0.00293], [0.0053, -0.00146], [0.00269, -0.00074]]
+sides = 36
+rough = 0.015
+color = [0.52, 0.012, 0.045]
+top_color = [0.52, 0.018, 0.048]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.185, 0.24]
+leaf_length = [0.11, 0.145]
+leaf_width = [0.040, 0.052]
+petiole_length = [0.034, 0.052]

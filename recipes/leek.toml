@@ -1,0 +1,113 @@
+# Sylva Species Recipe — Leek (Allium ampeloprasum var. porrum) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/leek.toml.
+id = "leek"
+display_name = "Leek (Allium ampeloprasum var. porrum)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 70103
+season = "autumn"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.52                      # top of the tallest stem (m)
+crown_radius = 0.3
+crown_base = 0.0
+trunk_radius = 0.0175                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 1.0
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.3, 0.38, 0.2]
+crevice_color = [0.165, 0.209, 0.11]
+upper_color = [0.3, 0.38, 0.2]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.44
+leaf_width = 0.054
+twig_length = 0.3
+summer_color = [0.062, 0.128, 0.085]
+spring_color = [0.068, 0.14, 0.085]
+autumn_color = [0.06, 0.122, 0.083]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A thick white shaft that turns green higher up, and from it a flat fan of long, folded, blue-green straps, the older ones bent over.
+[forb]
+seasons = ["bloom", "bloom", "bloom", "bloom"]
+dry_color = [0.42, 0.34, 0.15]
+foot = 0.0
+veins = [0.0, 0.0, 0.0]
+
+[forb.leaf.strap]
+outline = [[0.0, 0.0, 0.80], [0.12, 0.12, 0.96], [0.35, 0.35, 1.0], [0.60, 0.60, 0.82], [0.82, 0.82, 0.50], [0.95, 0.95, 0.18], [1.0, 1.0, 0.0]]
+bend = 46.0
+late = 1.7
+fold = 34.0
+cup = 6.0
+strands = [5.0, 0.03]
+twist = 10.0
+dry_tips = 0.0
+rib_color = [0.15, 0.24, 0.13]
+rib = [0.7, 0.4]
+grid = [18, 4]
+[forb.leaf.kinked]                # bent over sharply half way
+size = [1.1, 1.05]
+outline = [[0.0, 0.0, 0.80], [0.12, 0.12, 0.96], [0.35, 0.35, 1.0], [0.60, 0.60, 0.82], [0.82, 0.82, 0.50], [0.95, 0.95, 0.18], [1.0, 1.0, 0.0]]
+bend = 132.0
+late = 1.7
+fold = 30.0
+strands = [5.0, 0.03]
+twist = 14.0
+dry_tips = 0.0
+rib_color = [0.15, 0.24, 0.13]
+rib = [0.7, 0.4]
+grid = [22, 4]
+
+[[forb.stem]]                     # the shaft of rolled leaf sheaths
+count = 1.0
+height = [0.40, 0.43]
+radius = [1.0, 0.92]
+color = [0.70, 0.72, 0.56]
+tip_color = [0.16, 0.26, 0.12]
+lean = [0.0, 1.0]
+bow = 0.0
+crooked = 0.0
+always = true
+variants = 3
+leaves = [
+  { leaf = "kinked", count = 4.0, order = "ranks", span = [0.52, 0.72], rise = [56.0, 64.0], scale = [0.86, 1.0, 1.05] },
+  { leaf = "strap", count = 8.0, order = "ranks", span = [0.72, 1.0], rise = [62.0, 88.0], scale = [1.05, 1.0, 0.70] },
+]
+[[forb.stem.head]]
+kind = "single"
+open = "roots"
+bud = "roots"
+fruit = "roots"
+stray = 0.0
+
+[forb.bloom.roots]                # the outer sheaths, measured down from the top of the shaft: white below, green above
+[[forb.bloom.roots.solid]]
+profile = [[0.0060, -0.2300], [0.0160, -0.2270], [0.0205, -0.2190], [0.0204, -0.2080], [0.0190, -0.1940], [0.0186, -0.1400], [0.0186, -0.1000], [0.0190, -0.0600], [0.0186, -0.0300], [0.0150, -0.0080], [0.0060, 0.0]]
+sides = 22
+ribs = [22.0, 0.012]
+color = [0.70, 0.72, 0.56]
+top_color = [0.17, 0.29, 0.13]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.44, 0.58]
+leaf_length = [0.36, 0.49]
+leaf_width = [0.044, 0.062]

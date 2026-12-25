@@ -1,0 +1,126 @@
+species = "Petroselinum crispum"
+genus = "Petroselinum"
+name = "garden parsley"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Kitchen herb in sun or half shade on moist, humus-rich soil, grown as an annual in rows and pots."
+spacing_m = [0.15, 0.25]
+
+[look]
+habit = "In its first year a dense, low, bright green mound of many leaves on long slim stalks, all from one point at the soil, about as wide as tall. In the second year a branched flowering stem of knee to hip height with few leaves."
+branching = "No stem in the first year. Leaf stalks branch into threes near the top."
+bark = "none"
+leaves = "Glossy, fresh to dark green, two to three times divided into wedge-shaped leaflets, each cut into three lobes with a few blunt to pointed teeth. Flat in Italian parsley, tightly curled in curly forms. Stalks round, grooved, pale green."
+flowers_fruit = "Second summer: flat-topped umbels of tiny yellow-green flowers, then small grey-brown ribbed seeds."
+seasons = "Green from spring to late autumn, and through mild winters; flowers in June to August of the second year, then dies."
+recognise = ["Dense mound of leaves on long bare stalks from one point", "Wedge-shaped leaflets with three lobes and a few teeth", "Glossy bright green", "Stalks that fork in threes"]
+confused_with = "Coriander, which has rounder lower leaflets with a scalloped edge and a thinner texture; celery, which has thick ribbed stalks; carrot, whose leaves are much finer."
+
+[build]
+closest = "garden_carrot"
+parts = ["leaf"]
+hard = "Many small three-lobed leaflets with rounded wedge feet: lobes made by teeth come out more pointed than the real ones."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/257324728"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/461591283/large.jpg"
+license = "CC0 1.0"
+author = "Emily Langdon-Lassagne (ethologist)"
+sha256 = "5e0aeda17ad8fd33c2ad15b4f19edf376ce6ad2097fcd21dcbdd67563c7ef203"
+width = 768
+height = 1024
+note = "Young flat-leaved plant in a raised bed: low, dense, bright green mound of cut leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/216658859"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/383190990/large.jpeg"
+license = "CC BY 4.0"
+author = "Noland Aull (nolandaull)"
+sha256 = "8f62baf75daa3a7ecc74efe030aed71359e63a6dde2f2673ce6f5c0a5408d35d"
+width = 768
+height = 1024
+note = "Mound from above: many glossy leaves, leaflets in threes with pointed lobes."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/39958355"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63450581/large.jpeg"
+license = "CC0 1.0"
+author = "李奕寯 (leeee)"
+sha256 = "01cfd500c2058bfcc4c87b9c857c650ca17a3256b9e7fef251388284cd8d2c56"
+width = 768
+height = 1024
+note = "Leaf close: fan-shaped leaflets with a wedge foot, three main lobes and short teeth, on slim stalks that fork."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/144054141"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/247165633/large.jpeg"
+license = "CC0 1.0"
+author = "georgiasteel (georgiasteel)"
+sha256 = "3d4ce697710f427daf40fa41a777e368f2bd9ddad3a3499bbd1cda2971bae998"
+width = 700
+height = 1024
+note = "In flower: umbel of many small balls of tiny yellow-green flowers on thin rays."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/153427036"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/264992824/large.jpeg"
+license = "CC BY 4.0"
+author = "naturewatchwidow (naturewatchwidow)"
+sha256 = "22c18fd6c32f6eed2676e16abf2b0527d6154037ba30b823ca13011e2685ddc2"
+width = 768
+height = 1024
+note = "Self-sown carpet in early April: fresh green three-lobed leaflets close to the ground."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/petroselinum-crispum/"
+quote = "Height: 0 ft. 8 in. - 3 ft. 0 in. [converted; the maximum is with flower stems]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://plants.ces.ncsu.edu/plants/petroselinum-crispum/"
+quote = "Width: 0 ft. 8 in. - 1 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Parsley"
+quote = "it forms a rosette of tripinnate leaves 10–25 cm (3.9–9.8 in) long"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Parsley"
+quote = "with numerous 1–3 cm leaflets"
+
+[[trait]]
+name = "umbel_diameter"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Parsley"
+quote = "flat-topped 3–10 cm diameter umbels"
+
+[[trait]]
+name = "harvest_height"
+unit = "m"
+min = 0.18
+max = 0.22
+source = "https://uses.plantnet-project.org/en/Petroselinum_crispum_(PROSEA)"
+quote = "when the plants are about 20 cm tall [about 20 cm; the range of 2 cm either way is an estimate]"

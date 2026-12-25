@@ -1,0 +1,137 @@
+species = "Rheum x hybridum"
+genus = "Rheum"
+name = "garden rhubarb"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Long-lived kitchen garden plant on deep, rich, moist soil in sun or light shade, in climates with a cold winter."
+spacing_m = [0.9, 1.2]
+
+[look]
+habit = "A low, wide heap of very large leaves on thick stalks that all rise from one crown at the soil; the leaves overlap and hide the stalks from above. In early summer an old plant may send up one tall hollow flower stalk."
+branching = "No stem before flowering: only leaf stalks, spreading like a fan from the crown."
+bark = "none"
+leaves = "Broad heart-shaped to triangular blades with a deep notch at the stalk, strongly puckered between the pale or reddish veins, edge wavy but not toothed; dark matt green. Stalks thick as a finger to a thumb, flat above, ribbed, red to pink at the foot and greener above."
+flowers_fruit = "A tall branched plume of masses of tiny cream-white flowers, then hanging three-winged reddish-brown fruits. Often cut off by gardeners."
+seasons = "Fat red buds break the soil in March and April; stalks picked April to June; flowers in May and June; leaves yellow and die down in October and November."
+recognise = ["Thick red leaf stalks straight from the ground", "Very large puckered heart-shaped leaves with a wavy edge", "Low heap wider than tall", "Pale veins that spread from the stalk"]
+confused_with = "Giant rhubarb (Gunnera), which is far larger with prickly stalks and lobed toothed leaves; burdock, whose stalks are not red; chard, whose leaves are longer and run down the stalk."
+
+[build]
+closest = "giant_rhubarb"
+parts = ["stem", "leaf"]
+hard = "Large blades that are puckered between the veins and wavy at the edge without looking toothed. Sources and photo sites use the older names Rheum rhabarbarum and R. rhaponticum for the same garden plant."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/25479326"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/39468663/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "339d877262e589263dfc83366e0cf17923a47f00fe906d65771be24a7c81b33a"
+width = 576
+height = 1024
+note = "Old clump in May: a dome of large overlapping dark green leaves, wider than tall, stalks hidden."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/121722727"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/206012594/large.jpeg"
+license = "CC0 1.0"
+author = "Andrew Charleson (acharleson)"
+sha256 = "24be0555c0be996290eb51950213dc29a7a28d1f159dc0f15126d0d49f37b51b"
+width = 768
+height = 1024
+note = "Smaller clump from above: broad heart-shaped to triangular leaves with a wavy edge, puckered between the veins, lying out over the soil."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/208141512"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/368234958/large.jpeg"
+license = "CC BY 4.0"
+author = "Bryce (brycetheplant)"
+sha256 = "bf653178e89d5736edf36518ce6c11623e478ebe70dcbd98de4ffd510de06119"
+width = 1024
+height = 771
+note = "One blade from above: broad heart shape with a deep notch, smooth wavy edge, pale yellow-green veins spreading from the stalk, surface puckered."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/25479326"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/39468677/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "0523b72aa92a7c1fc76c1b129457915173324d9a6d25327d7d66f6d1c4327ec3"
+width = 576
+height = 1024
+note = "Foot of a clump: many thick upright leaf stalks, red to orange-pink below and green above, straight from the soil, papery sheaths between them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/378940413"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/693094842/large.jpg"
+license = "CC BY 4.0"
+author = "Urgamal Magsar (urgamal)"
+sha256 = "440ec6e4bc936df242b48398d45c670d09c35b12f3d8b3bec8b5bd1b4d4775db"
+width = 768
+height = 1024
+note = "Flower stalk in June: big branched plume of tiny cream flowers above the leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/111669750"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/188539988/large.jpeg"
+license = "CC BY 4.0"
+author = "Matt Muir (muir)"
+sha256 = "8bfdbbf05fc7bc92c13a89131e8c14d05ba958588b5eb4238e87400bb940e79a"
+width = 1024
+height = 771
+note = "Mid April: fat red buds and the first small wrinkled leaves break through dead leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.61
+max = 1.52
+source = "https://plants.ces.ncsu.edu/plants/rheum-rhabarbarum/"
+quote = "Height: 2 ft. 0 in. - 5 ft. 0 in. [converted; the page calls the garden plant Rheum rhabarbarum; Wisconsin Extension: \"grows 2 to 4 feet tall\"]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.91
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/rheum-rhabarbarum/"
+quote = "Width: 3 ft. 0 in. - 4 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.12
+max = 0.61
+source = "https://gobotany.nativeplanttrust.org/species/rheum/rhabarbarum/"
+quote = "Leaf blade length 120–610 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.2
+max = 0.31
+source = "https://plants.ces.ncsu.edu/plants/rheum-rhabarbarum/"
+quote = "Large green leaves up to 15 inches long and 12 inches wide [maximum converted; the minimum is an estimate from the photos]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.2
+max = 0.46
+source = "https://hort.extension.wisc.edu/articles/rhubarb-rheum-rhabarbarum/"
+quote = "up to 18 inches long and 1-2 inches in diameter [maximum converted; the minimum is from the same page, stalks picked at 8 to 15 inches]"
+
+[[trait]]
+name = "stalk_diameter"
+unit = "m"
+min = 0.025
+max = 0.051
+source = "https://hort.extension.wisc.edu/articles/rhubarb-rheum-rhabarbarum/"
+quote = "up to 18 inches long and 1-2 inches in diameter [converted]"
