@@ -1,0 +1,140 @@
+species = "Anthurium andraeanum"
+genus = "Anthurium"
+name = "Flamingo Flower"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Wet, shaded cloud forest on the western slopes of the Andes in Colombia and Ecuador, on the ground or on trees; grown worldwide in pots and shade gardens."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A loose, open tuft of heart-shaped leaves on long thin stalks, each leaf held apart from the others, with waxy flowers on straight stalks at or above the height of the leaves. Old plants grow a short stem with roots in the air."
+branching = "None; leaves and flowers rise from a short thick stem, each flower from the axil of a leaf."
+bark = "none"
+leaves = "Long heart-shaped with a deep round notch, 20 to 30 cm long, leathery, glossy dark green, with several main veins that spread from the stalk and a vein that follows the edge; the blade is bent down from the end of a stalk of 30 to 40 cm."
+flowers_fruit = "A flat, heart-shaped, shiny spathe 8 to 15 cm long, as if lacquered and dented between the veins, bright red in the type and also pink, orange or white; from its notch rises a slanting, finger-shaped spadix 7 to 9 cm long, white to yellow."
+seasons = "Evergreen and in flower all year; each flower lasts for weeks."
+recognise = ["shiny red heart-shaped spathe that looks varnished", "yellow-white finger that stands out from it", "dark glossy heart-shaped leaves on long thin stalks"]
+confused_with = "Anthurium scherzerianum has a spiral spadix and narrow leaves; Spathiphyllum has thin white upright spathes and lance-shaped leaves."
+
+[build]
+closest = "elephant_ear"
+parts = ["leaf", "flower"]
+hard = "The glossy, dented, heart-shaped spathe and leaf with a real notch; the assembly's paddles have no lobes behind the stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/316208295"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/571290957/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "b6b81433c17e0c8f9173d5de9e6d9570c7da9a7eb3ad32c1c17d4f0305c1c4ac"
+width = 768
+height = 1024
+note = "Flowering plants from the side: long stalks from the ground, hanging heart-shaped leaves, orange-red spathes above them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/205619287"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/363589804/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "d8b87574318cc2e58b2661db40da5dde0ae41e4c8058980ae97f5e929d4dde14"
+width = 1024
+height = 768
+note = "Group from above: broad heart-shaped leaves held flat at different heights, pink spathes on straight stalks between them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/22848234"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/35413394/large.jpg"
+license = "CC BY-SA 4.0"
+author = "alan_lagos (alan_lagos)"
+sha256 = "d48c74824eba215c40702e20d1ced81b58faff346be94e0c0e9bf506ba016e9e"
+width = 768
+height = 1024
+note = "Potted plant from the front: long glossy leaves hang from thin stalks, red spathes with green-yellow spadices."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/80800534"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132462536/large.jpeg"
+license = "CC0 1.0"
+author = "Indira Aguirre (indira19)"
+sha256 = "18bb3cc18b76681f3865d29571e39bc4374671f90ab849e1d201eb5c5a640cc5"
+width = 766
+height = 1024
+note = "One leaf from close by: deep notch, main veins from the stalk, glossy, slightly wavy surface."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/197173546"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/347206493/large.jpeg"
+license = "CC BY 4.0"
+author = "Rupert Clayton (rupertclayton)"
+sha256 = "4849a70a5408884bbd4016cff827de86683b609feb2946eecd1c1c7d6caae187"
+width = 768
+height = 1024
+note = "Dark leaf below a red spathe: impressed side veins that join before the edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/15797045"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23609386/large.jpeg"
+license = "CC BY 4.0"
+author = "Said Jimenez (said9)"
+sha256 = "ac34349178eb1b0d3f7214a241ca84872ec1432acf415977fa14fb402df02572"
+width = 1024
+height = 683
+note = "Red spathe like lacquer, dented between the veins, white spadix with a yellow end."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/211602476"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/374064416/large.jpg"
+license = "CC BY 4.0"
+author = "Casey Clark G. Sumalinog (caseyfication)"
+sha256 = "17000790295c7697d5a869563b6fef60b0e00427523830d0cd9e707136035098"
+width = 768
+height = 1024
+note = "Spathe from the side: thick, folded slightly along the middle, spadix longer than half the spathe and slanting away from it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://www.rhs.org.uk/plants/1349/anthurium-andraeanum/details"
+quote = "A tender evergreen perennial to 60cm tall, the dark green leaves with arrow-shaped bases, to 30cm in length [lower end: NC State, https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/, \"Height: 1 ft. 0 in. - 1 ft. 6 in.\", converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.305
+source = "https://plants.ces.ncsu.edu/plants/anthurium-andraeanum/"
+quote = "The leaves are simple, alternate, 8 to 12 inches long, heart-shaped, and dark green. [converted; NParks: \"The dark green leaves can measure up to 20 cm long.\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.3
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Anthurium_andraeanum"
+quote = "which are borne by a cylindrical petiole 30–40 cm long"
+
+[[trait]]
+name = "spathe_length"
+unit = "m"
+min = 0.08
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Anthurium_andraeanum"
+quote = "The spathe is cartilage-waxy, brightly coloured (red, pink) and 8–15 cm long, excluding the inflorescence"
+
+[[trait]]
+name = "spadix_length"
+unit = "m"
+min = 0.07
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Anthurium_andraeanum"
+quote = "the inflorescence (the spadix ), which is 7–9 cm long, similar to a candle-holder, white or yellow in colour"

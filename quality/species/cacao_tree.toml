@@ -1,0 +1,175 @@
+species = "Theobroma cacao"
+genus = "Theobroma"
+name = "Cacao Tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Understorey of humid lowland rainforest in tropical America; grown in shade across the tropics."
+spacing_m = [2.5, 4.0]
+
+[look]
+habit = "A small, low, broad tree: a short trunk that ends at one to two metres in a ring of spreading branches, above it a wide, loose, umbrella-like crown wider than deep and dark inside. Old or neglected trees have several trunks from one foot or a second storey of branches above the first."
+branching = "The seedling grows one straight stem, then stops and sends out about five branches at one height, the jorquette; these spread widely, fork loosely and droop at the ends. Fresh upright suckers rise from the trunk."
+bark = "Brown to grey-brown, fairly smooth when young, later finely cracked, with pale lichen patches and small knobbly cushions where flowers and pods sit."
+leaves = "Large, simple, oblong-elliptic with a drawn-out tip and a smooth, slightly wavy edge, 15 to 50 cm long; 9 to 12 pairs of clear side veins, slightly quilted between them. They hang from stalks swollen at both ends, in two rows along the twig. Upper side dark, slightly shiny; new flushes limp, bronze to pale reddish."
+flowers_fruit = "Tiny whitish to pinkish flowers in tufts straight on the trunk and thick branches. Pods 10 to 32 cm long, melon- to spindle-shaped, pointed, with about ten furrows, green or dark red, ripening yellow to orange; they hang from trunk and big limbs on short thick stalks."
+seasons = "Evergreen. New leaves come in flushes several times a year, bronze and hanging; flowers and pods can be found all year, with main crops that depend on the rains."
+recognise = ["large furrowed pods hanging directly from the trunk and thick limbs", "short trunk that splits at one height into about five spreading branches", "very large, drooping, pointed, smooth-edged leaves", "limp bronze young leaves among the dark ones"]
+confused_with = "Jackfruit (Artocarpus heterophyllus) also bears on the trunk, but its fruit are huge and warty and its leaves much smaller and stiff; coffee is a shrub with paired leaves and berries on the twigs."
+
+[build]
+closest = "mango_tree"
+parts = ["trunk", "leaf", "fruit", "flower"]
+hard = "Fruit on trunk and limbs: the broadleaf builder only bears on twigs, so the tree must be an assembly. Branches from one ring, and leaves that hang in two rows."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/41165568"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/65280293/large.jpg"
+license = "CC0 1.0"
+author = "Klaus Wehrlin (klauswehrlin)"
+sha256 = "ecae23e5e99b0557b0e8b5f1ac68c057c3204f15b001f10cc8ba3f5dc27a255d"
+width = 768
+height = 1024
+note = "Grown tree in a plantation beside a standing man: low spreading crown on thin leaning limbs, green pods on the trunk at chest height."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/356536687"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/650195464/large.jpg"
+license = "CC BY 4.0"
+author = "Anabela Plos (anabela2)"
+sha256 = "598b23e6e7d1d59b1471264d527b8854642dbff8e6e2424cde1f6d4386dc99d0"
+width = 768
+height = 1024
+note = "Single trunk with a ring of limbs at about two metres, large hanging leaves, sunlit crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/24049944"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/37192577/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Esteban Villa Restrepo (esteban_villa)"
+sha256 = "091f80e406be61f90895814f477493adce01c4401ea0439fd1318c134ea2ed9b"
+width = 1024
+height = 768
+note = "Old tree with many stems from one foot, spreading into a low, dark umbrella of branches."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/243455313"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/434106478/large.jpeg"
+license = "CC BY 4.0"
+author = "Leonel Roget (carancho)"
+sha256 = "6fa4d55be5471987ea7fb56372bc41e5281d3643f6def4ddea26c0cd89eaa722"
+width = 768
+height = 1024
+note = "Trunk from close by: brown, finely cracked, tinged with lichen, with flowers and buds straight on it."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/128602650"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/218458171/large.jpg"
+license = "CC BY 4.0"
+author = "Andy Jordan (andyjordan)"
+sha256 = "74e89d260184efa6940e4a577806559b35bc833a04f7fb640cfa6ed82c0fc6e8"
+width = 768
+height = 1024
+note = "Forked grey-brown trunk with pointed, furrowed green pods lying against it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/61502189"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/98423359/large.jpeg"
+license = "CC BY 4.0"
+author = "Cole Wolf (colejwolf)"
+sha256 = "0e06930a4fcd10d50d6fca37aecb91cf95caa475b90bcefc44f116cd6047e179"
+width = 683
+height = 1024
+note = "Two dark red pods with about ten furrows on one short thick stalk on a greenish trunk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/282891249"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/508280696/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Lewis (andrew2402)"
+sha256 = "67c94d364d9a5dccd1eade637a6c72ea05eb4f63bdf67d2ceb68163d7c7dee17"
+width = 768
+height = 1024
+note = "Hanging leaves: long, pointed, slightly wavy edge, quilted between clear side veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/48700633"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/77296880/large.jpeg"
+license = "CC BY 4.0"
+author = "Roger A. Morales-Flores (caribbeannaturalist)"
+sha256 = "c6c1a7cad86ccb1dec169dae773c28fcc78c34ae1e1741b0f020777226cf14a3"
+width = 1024
+height = 576
+note = "Shoot with dark grown leaves and limp pale buff young ones, all hanging from the tip."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4
+max = 10
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=54235"
+quote = "Tree 4-10 m tall; often with a low-spreading crown [Also PROSEA: \"Evergreen tree, 4-20 m tall, in cultivation usually 4-6 m.\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://tropical.theferns.info/viewtropical.php?id=Theobroma+cacao"
+quote = "The short bole is 20 - 30cm in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.5
+source = "https://uses.plantnet-project.org/en/Theobroma_cacao_(PROSEA)"
+quote = "blade subobovate-oblong to elliptical-oblong, 15-50 cm × 4-15 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Theobroma_cacao_(PROSEA)"
+quote = "blade subobovate-oblong to elliptical-oblong, 15-50 cm × 4-15 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Theobroma_cacao_(PROSEA)"
+quote = "petiole 1-10 cm long, characteristically thickened at both ends"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.1
+max = 0.32
+source = "https://uses.plantnet-project.org/en/Theobroma_cacao_(PROSEA)"
+quote = "10-32 cm × 6-12 cm, smooth to warty, usually with 5 or 10 furrows, green, yellow, red or purplish"
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.06
+max = 0.12
+source = "https://uses.plantnet-project.org/en/Theobroma_cacao_(PROSEA)"
+quote = "10-32 cm × 6-12 cm, smooth to warty"
+
+[[trait]]
+name = "jorquette_branches"
+unit = "count"
+min = 3
+max = 6
+source = "https://uses.plantnet-project.org/en/Theobroma_cacao_(PROSEA)"
+quote = "lateral branching with successive whorls (fan or \"jorquette\") of (3-)5(-6) plagiotropic branches"

@@ -1,0 +1,148 @@
+species = "Hibiscus × rosa-sinensis"
+genus = "Hibiscus"
+name = "Chinese Hibiscus"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Gardens, hedges and roadsides through the tropics and frost-free subtropics; an old cultivated hybrid not known from the wild."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A dense, bushy, rounded shrub, leafy nearly to the ground, as wide as tall or a little taller; old plants open below and show several grey stems, clipped ones become hedges."
+branching = "Several stems from the ground or just above it, branching alternately into many upright to spreading leafy shoots; flowers stick out one by one near the ends of the shoots."
+bark = "Light grey to grey-brown, smooth; young shoots green to reddish."
+leaves = "Alternate, egg-shaped with a drawn-out point, coarsely toothed in the outer two thirds, 7 to 15 cm long, three main veins from the foot. Glossy dark green, paler below, on stalks of a few centimetres."
+flowers_fruit = "Single flowers 8 to 15 cm across on their own stalks from the leaf axils: five broad overlapping, slightly crinkled petals, deep red in the common form, darker at the throat, and a long column that stands far out of the middle, with yellow stamens round its outer part and five red dots at the tip. Garden forms are pink, white, yellow, orange or double. Fruit is rare."
+seasons = "Evergreen. Flowers all year in the tropics, in summer and autumn elsewhere; each opens for a day or two, so buds, open and rolled-up faded flowers are seen together."
+recognise = ["single red flowers as large as a hand", "long column with yellow stamens standing far out of the flower", "glossy, toothed, pointed egg-shaped leaves", "dense rounded evergreen bush"]
+confused_with = "Rose of Sharon (Hibiscus syriacus) sheds its leaves, which are three-lobed and dull, and grows stiffly upright; turk's cap (Malvaviscus) has nodding flowers that never open."
+
+[build]
+closest = "japanese_camellia"
+parts = ["stem", "leaf", "flower"]
+hard = "The staminal column with its brush of stamens, and flowers of 10 cm that stand clear of the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/332900303"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/604258383/large.jpg"
+license = "CC BY 4.0"
+author = "capacoscar (capacoscar)"
+sha256 = "34c70cc4484c7e72d103ed0a156e5e3f2b42ed33371e9d71ba5f3e9e01a961d7"
+width = 1024
+height = 768
+note = "Free-standing rounded bush, wider than tall, leafy to near the ground, single orange-red flowers scattered over it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/252285160"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/451592744/large.jpeg"
+license = "CC BY 4.0"
+author = "Dave Richardson (daverichardson)"
+sha256 = "742958bd9628a9f926022a627202074b80fcf3c36051888c7f6ed933de25bac0"
+width = 768
+height = 1024
+note = "Upright shrub with dark leaves and large red flowers from near the ground to the top."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/6025743"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/7542322/large.jpg"
+license = "CC BY 4.0"
+author = "Fernando Cecor (fernandocecor)"
+sha256 = "06c87fdb610f3bf115c16c08037419d48475e091a03e6244ccafcd2c407014a2"
+width = 768
+height = 1024
+note = "Open old plant: many straight grey-brown stems from the foot, leaves in tufts on side shoots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/275506902"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/495047982/large.jpeg"
+license = "CC BY 4.0"
+author = "Emily Chang (emily_chang)"
+sha256 = "74a8b2f3f9a3d2097208b56dc0a385aaa1bd0380c215a2a5a4d490bc7acddc8e"
+width = 1024
+height = 461
+note = "Shoot tip: glossy bright leaves with toothed margins, main veins that spread from the foot, reddish young stem."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/140140654"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/239839979/large.jpeg"
+license = "CC BY 4.0"
+author = "inatadedi (inatadedi)"
+sha256 = "c72d237a5bf91d0d70e9dfe7b6fbc3a294e2d164fdce8877de8ab68da285f3d2"
+width = 768
+height = 1024
+note = "Pointed, toothed, dark leaves hanging on both sides of a branch, with a red flower among them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/246013223"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/439083067/large.jpg"
+license = "CC0 1.0"
+author = "Nonbinary-Naturalist (nonbinary-naturalist)"
+sha256 = "3916719655832b22a38fa9c57712db75bbb46f29c0b5c0fa3a5e36e7531b6b5b"
+width = 768
+height = 1024
+note = "Red flower from the front: five overlapping crinkled petals with fine dark veins, yellow stamens and five red stigma dots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/287456947"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/516866983/large.jpg"
+license = "CC0 1.0"
+author = "dinomariobob (dinomariobob)"
+sha256 = "4e8dfcfe84f622d3c15d452d2b00a7622094bb0980ae99e087c84e4968b74cc0"
+width = 576
+height = 1024
+note = "Flower from the side: funnel of petals on a green calyx, column longer than the petals with a yellow brush near its end."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.2
+max = 4.0
+source = "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/"
+quote = "Height: 4 ft. 0 in. - 10 ft. 0 in. [converted; the upper end is from Useful Tropical Plants: \"evergreen shrub or small tree growing 1 - 4 metres tall\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.5
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Hibiscus_rosa-sinensis"
+quote = "growing 2.5–5 m (8–16 ft) tall and 1.5–3 m (5–10 ft) wide"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/"
+quote = "Leaf Length: 3-6 inches [converted from inches]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.152
+source = "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/"
+quote = "Leaf Width: 3-6 inches [converted; the lower end is that of a herbarium sheet, Length ca. 9 cm, Width ca. 5 cm, https://syhuherbarium.sls.cuhk.edu.hk/collections/?p=6228]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/"
+quote = "Flower Size: 3-6 inches [converted from inches]"
+
+[[trait]]
+name = "petals"
+unit = "count"
+min = 4
+max = 6
+source = "https://plants.ces.ncsu.edu/plants/hibiscus-rosa-sinensis/"
+quote = "4-5 petals/rays [five in every single-flowered photo]"

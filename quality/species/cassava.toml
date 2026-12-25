@@ -1,0 +1,164 @@
+species = "Manihot esculenta"
+genus = "Manihot"
+name = "Cassava"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Fields and gardens throughout the lowland tropics; an ancient crop from South America, grown for its starchy roots."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A tall, thin, open shrub: one to three straight knobbly stems, bare below, that fork in threes at chest height and carry an airy, umbrella-like roof of hand-shaped leaves on long stalks."
+branching = "Straight stems that end in a flower and then go on in two to four equal side stems from one point, once or several times. Many cultivars hardly branch at all."
+bark = "Smooth, silvery grey to brown, with prominent raised leaf scars along its whole length; young stems green or reddish."
+leaves = "Hand-shaped, cut almost to the stalk into five to nine narrow, pointed, smooth-edged lobes 4 to 20 cm long, widest beyond the middle, hanging like the ribs of an umbrella. Dark to bluish green above, pale below; stalks 5 to 30 cm, straight, often bright red, in a spiral round the stem."
+flowers_fruit = "Small yellowish or reddish bells in loose sprays in the forks; round capsules about 1 to 1.5 cm wide with six wavy wings. Easily missed. Thick tapering roots underground."
+seasons = "Evergreen in the wet tropics; sheds many leaves in a dry season and grows new ones with the rain."
+recognise = ["hand-shaped leaves cut nearly to the middle into five to nine hanging fingers", "long straight red leaf stalks", "bare knobbly stems with leaf scars", "stems that fork in twos and threes at one point"]
+confused_with = "Papaya has one thick trunk and lobes that are cut again; castor bean (Ricinus) has toothed lobes and a stalk under the middle of the leaf; hemp has toothed leaflets."
+
+[build]
+closest = "papaya"
+parts = ["stem", "leaf", "leaflet"]
+hard = "Lobes that are joined at the foot of the leaf and hang evenly; long stalks in a spiral without crossing blades."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/145261461"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/249495437/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "2eb93bfb54837dfceb9d35f88fea5879c320be1c68e787d68a3926871d01d399"
+width = 768
+height = 1024
+note = "Grown plants: tiers of hand-shaped leaves on long red stalks round thin upright stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/248403383"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/443835409/large.jpeg"
+license = "CC BY 4.0"
+author = "Raja Sekhar Chimirala (raja_sekhar)"
+sha256 = "feffa852650ce1cba553f8b8ed0a27e1d25d3bcb42740fe27a81dc08fe8b6139"
+width = 768
+height = 1024
+note = "Top of a plant: straight red stalks, five to seven lobes that hang like a half-closed umbrella."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/130605038"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/222140155/large.jpg"
+license = "CC BY 4.0"
+author = "Elliot Greiner (elliotgreiner)"
+sha256 = "177bd49d9a43e0c374b88940a5f2795f3f5fc2c1763ecec09965c77d3fbc2ee2"
+width = 768
+height = 1024
+note = "Stand from above: a closed roof of bluish-green star-like leaves with lighter young leaves at each shoot tip."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/145261461"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/249495442/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "6291a9bc008a328bd962d0834e689ec877a56614f90f847f3c388944fb859f94"
+width = 1024
+height = 768
+note = "Shoot tip from the side: stalks spread level all round, blades hang from their ends, the young ones folded."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/134516582"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/229297615/large.jpeg"
+license = "CC BY 4.0"
+author = "潘立傑 LICHIEH_PAN (johnnypantw)"
+sha256 = "e9fae134b0279e429304d11ed7a7fd160a836e74a1f0f654a56ab5fa07c143f5"
+width = 768
+height = 1024
+note = "Green stem from close by: raised knobs where the leaf stalks sit, stalks at right angles all round."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/160924414"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/278118428/large.jpg"
+license = "CC BY 4.0"
+author = "Mark Richman (imasongster)"
+sha256 = "672b49e77995b1283df107511c181ce2ec74b3d0672573366b77767437b87c88"
+width = 1024
+height = 768
+note = "One leaf from above: nine lobes free almost to the middle, widest beyond the middle, pale veins, red point where they meet."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/134516582"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/229297642/large.jpeg"
+license = "CC BY 4.0"
+author = "潘立傑 LICHIEH_PAN (johnnypantw)"
+sha256 = "f699dda301a7c25949a65c43e27e07d0e846c4072c737a884c53b08c38119d4e"
+width = 768
+height = 1024
+note = "Lower side: pale green with prominent veins, lobes joined by a narrow web round the stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.8
+max = 4.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2210"
+quote = "able to grow up to 4 m tall [lower end: NC State, https://plants.ces.ncsu.edu/plants/manihot-esculenta/, \"Height: 6 ft. 0 in. - 10 ft. 0 in.\", converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://plants.ces.ncsu.edu/plants/manihot-esculenta/"
+quote = "Width: 6 ft. 0 in. - 10 ft. 0 in. [converted; the lower end is that of close-planted field plants, an estimate]"
+
+[[trait]]
+name = "lobe_length"
+unit = "m"
+min = 0.04
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Manihot_esculenta_(PROSEA)"
+quote = "lobes oblong, obovate, linear or lanceolate, 4-20 cm × 1-6 cm, entire, acuminate"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Manihot_esculenta_(PROSEA)"
+quote = "lobes oblong, obovate, linear or lanceolate, 4-20 cm × 1-6 cm, entire, acuminate [one lobe, which is what the recipe calls a leaf]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.06
+source = "https://uses.plantnet-project.org/en/Manihot_esculenta_(PROSEA)"
+quote = "lobes oblong, obovate, linear or lanceolate, 4-20 cm × 1-6 cm [one lobe]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Manihot_esculenta_(PROSEA)"
+quote = "petiole 5-30 cm long, attached basally to the blade or slightly peltate"
+
+[[trait]]
+name = "lobes"
+unit = "count"
+min = 5
+max = 9
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2210"
+quote = "palmately divided into 5 - 9 lobes, spirally arranged, petioles are green or red and measuring up to 5 - 30 cm long"
+
+[[trait]]
+name = "branches_per_fork"
+unit = "count"
+min = 2
+max = 4
+source = "https://uses.plantnet-project.org/en/Manihot_esculenta_(PROSEA)"
+quote = "developing into similarly sized branches (generally 2-4)"
