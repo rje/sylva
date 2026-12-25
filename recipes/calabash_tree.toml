@@ -152,7 +152,7 @@ outline = [[0.0, 1.4], [0.5, 0.9], [1.0, 1.2]]
 sides = 7
 rings = 4
 color = [0.17, 0.2, 0.07]
-grows = [{ part = "fruit", arrange = "tip", rise = [-90, -84], sink = 0.9, jitter = 0.1, bake = true }]
+grows = [{ part = "fruit", arrange = "tip", rise = [-90, -84], sink = 0.9, jitter = 0.1 }]
 
 # A ball the size of a head, smooth and hard.
 [[assembly.part]]

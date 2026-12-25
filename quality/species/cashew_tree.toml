@@ -1,0 +1,156 @@
+species = "Anacardium occidentale"
+genus = "Anacardium"
+name = "Cashew"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Native to northern South America, on sandy coasts and dry savanna; planted throughout the tropics."
+spacing_m = [8.0, 14.0]
+
+[look]
+habit = "A low, very wide, dome-shaped evergreen tree up to 12 or 14 m tall, usually about as wide as it is high or wider, with the lowest limbs close to the ground. The leaves form only a thin outer shell, and the inside of the crown is bare."
+branching = "A short, often crooked trunk of 0.5 to 1.5 m splits into a few thick, twisting limbs that run outward for metres, some of them nearly level. Twigs fork again and again near the outside and end in leaf rosettes."
+bark = "Grey-brown, rough, with shallow cracks and small scales; smoother and paler on the limbs."
+leaves = "In terminal clusters: obovate, broadest above the middle with a blunt round tip, up to 20 cm long, leathery, shining dark green with a pale midrib and straight side veins; stalk 1 to 2 cm. New leaves red-brown."
+flowers_fruit = "Loose panicles up to 25 cm long of small whitish flowers that turn pink. The nut is kidney-shaped, about 3 cm long, grey-green to grey-brown, and hangs under a swollen, shiny, pear-shaped red or yellow stalk, the cashew apple, 5 to 20 cm long."
+seasons = "Evergreen; flowers in the dry season, with fruit two to three months later. The recipe shows it in fruit."
+recognise = ["a grey kidney-shaped nut hanging under a red or yellow pear-shaped apple", "blunt, round-tipped leathery leaves in rosettes at the twig ends", "low, wide dome on a short crooked trunk", "bare inside with leaves only on the outer shell"]
+confused_with = "Mango has long pointed leaves and a taller, denser dome; frangipani has thick bare stubby twigs."
+
+[build]
+closest = "mango_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The fruit of two unlike parts, a fleshy apple with a kidney-shaped nut under it. The thin outer leaf shell over bare limbs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/182147298"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/317533538/large.jpg"
+license = "CC0 1.0"
+author = "Norm Herr (normherr)"
+sha256 = "ae9c8799d835309f7a0f8575069cc1f29f0a78f5810d7b0b4656ec4de9d63848"
+width = 1024
+height = 768
+note = "Low, very wide dome, bare inside, leaves only on the outside."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/211728613"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/374257247/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Gannu03 (gannu03)"
+sha256 = "3ffd0fd7bd2770c163ce9f12b6a0f920e151f904b5b8203f3cdce6b5b562257e"
+width = 731
+height = 1024
+note = "Side of a dense old tree with leaves nearly to the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/365789963"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/667877772/large.jpg"
+license = "CC BY 4.0"
+author = "Wallace Carneiro Almeida (wallacedalmeida)"
+sha256 = "6dc0688fcfb1c21ee695bd07814f2f23636df30b12a63fee230b623818543c62"
+width = 1024
+height = 683
+note = "Pale brown, finely cracked stem with thin shoots and leaf rosettes."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/331573802"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/601537046/large.jpg"
+license = "CC0 1.0"
+author = "Angela Trnka (angrae)"
+sha256 = "de14bbed3f841097d486ae1295e7ab755b040afca57da6af19edda8c5d14e2f0"
+width = 576
+height = 1024
+note = "Rosette of blunt, round-tipped leaves with pale straight veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/39514700"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/62700435/large.jpg"
+license = "CC0 1.0"
+author = "Chris (chiltepin)"
+sha256 = "682a9972ed2ffbca5763f18ee058eb1b55d6308dcc209a660f41fdc1fc5811c8"
+width = 768
+height = 1024
+note = "Red cashew apple with the kidney-shaped nut under it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/255218946"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/457326069/large.jpeg"
+license = "CC BY 4.0"
+author = "Lucas Kaminski (lucaskaminski)"
+sha256 = "f3abe8c4da0bf69f132fec3dc1f976b993e95fd7cb5f1f7f743046a5d8175d7e"
+width = 768
+height = 1024
+note = "Yellow apple and green nuts in one bunch."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/70397677"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/114434879/large.jpeg"
+license = "CC BY 4.0"
+author = "Brian Oakes Haiti Hunter (haiti_hunter_brian_oakes)"
+sha256 = "d57f682929de1369ca25c749de58ed77c759f0dbae6cb5a087aa35aab2b0b6db"
+width = 1024
+height = 683
+note = "Loose panicle of small whitish and pink flowers."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6
+max = 14
+source = "https://en.wikipedia.org/wiki/Anacardium_occidentale"
+quote = "growing to 14 metres (46 feet) tall, with a short, often irregularly shaped trunk [the page gives only the greatest height; the least is that of the dwarf kinds on the same page]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6
+max = 14
+source = "https://hort.purdue.edu/newcrop/morton/cashew_apple.html"
+quote = "may reach 35 ft (10.6 m) in height and width [greatest only; planted trees stand 12-15 m apart after PROSEA]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://tropical.theferns.info/viewtropical.php?id=Anacardium+occidentale"
+quote = "The crooked bole can be 20 - 40cm in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://hort.purdue.edu/newcrop/morton/cashew_apple.html"
+quote = "4 to 8 in (10-20 cm) long and 2 to 4 in (5-10 cm) wide, and leathery"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://hort.purdue.edu/newcrop/morton/cashew_apple.html"
+quote = "4 to 8 in (10-20 cm) long and 2 to 4 in (5-10 cm) wide, and leathery [up to 15 cm after PROSEA]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://uses.plantnet-project.org/en/Anacardium_occidentale_(PROSEA)"
+quote = "petiole 1-2 cm long, swollen at base, flattened on upper surface"
+
+[[trait]]
+name = "apple_length"
+unit = "m"
+min = 0.05
+max = 0.11
+source = "https://en.wikipedia.org/wiki/Anacardium_occidentale"
+quote = "it ripens into a yellow or red structure about 5–11 cm"

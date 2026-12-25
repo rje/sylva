@@ -129,11 +129,11 @@ hold = "panicle"
 length = 0.0055
 width = 0.005
 petals = 5
-count = [26, 36]
-stalk = 0.14
-every = 0.6
-chance = 0.7
-everywhere = 0.4
+count = [10, 14]
+stalk = 0.13
+every = 0.0
+chance = 0.3
+everywhere = 0.1
 spring = [0.5, 0.5, 0.2]
 
 [individuals]
