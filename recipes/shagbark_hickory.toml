@@ -1,0 +1,272 @@
+# Shagbark Hickory (Carya ovata). Tall oval tree with grey bark in long loose plates that curl away from the trunk; leaves of five leaflets, the end three largest; round green nuts.
+# Sizes come from the sources in quality/species/shagbark_hickory.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "shagbark_hickory"
+display_name = "Shagbark Hickory (Carya ovata)"
+family = "broadleaf"
+solver = "palm"
+default_seed = 48523
+season = "summer"
+accent_roughness = 0.7
+
+[growth]
+height = 22.0
+crown_radius = 4.8
+crown_base = 0.0
+trunk_radius = 0.28
+exposed_roots = 0
+
+[wind]
+sway = 0.12
+rate = 0.4
+gust = 0.3
+
+[bark]
+style = "smooth_grey"
+base_color = [0.225, 0.205, 0.18]
+crevice_color = [0.10, 0.088, 0.075]
+upper_color = [0.22, 0.205, 0.18]
+roughness = 0.9
+
+[foliage]
+leaf_shape = "birch_serrate"       # only names the texture
+deciduous = true
+leaf_length = 0.17
+leaf_width = 0.075
+twig_length = 0.4
+summer_color = [0.062, 0.135, 0.032]
+spring_color = [0.10, 0.20, 0.045]
+autumn_color = [0.50, 0.30, 0.035]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [18.6, 27.0]
+trunk_width = [0.42, 0.72]
+
+[assembly]
+veins = "across"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 2] }]
+
+# One stem to the top.
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 19.4
+width = 0.55
+outline = [[0.0, 1.32], [0.012, 1.14], [0.04, 1.0], [0.3, 0.84], [0.55, 0.66], [0.75, 0.44], [0.9, 0.24], [1.0, 0.11]]
+lumps = [0.03, 4]
+furrows = [0.010, 0]
+wiggle = 3
+sides = 72
+rings = 150
+color = [0.20, 0.18, 0.155]
+valley_color = [0.085, 0.074, 0.062]
+foot_color = [0.17, 0.155, 0.125]
+foot_to = 0.03
+mottle = 0.45
+grows = [
+  { part = "limb", count = [[17, 21]], from = 0.36, to = 0.965, turn = 137.5, lean = [32, 86], size = [0.56, 1.0], sink = 0.8, jitter = 0.5, inherit = false },
+  { part = "limb", arrange = "tip", count = [[2, 2]], lean = [8, 26], size = [0.56, 0.64], sink = 0.6, jitter = 0.4, inherit = false },
+  { part = "strip_up", spacing = 0.026, from = 0.004, to = 0.68, lean = [0, 2], size = [0.7, 1.1], sink = 0.02, jitter = 1.0, inherit = false, age = 0.55 },
+  { part = "strip", spacing = 0.019, from = 0.026, to = 0.68, lean = [175, 179], size = [0.7, 1.15], sink = 0.03, jitter = 0.9, inherit = false, age = 0.55 },
+]
+
+# A long plate of bark: fast at one end, the other end curls away.
+[[assembly.part]]
+name = "strip"
+shape = "blade"
+material = "bark"
+variants = 10
+length = 0.50
+width = 0.125
+uneven = 1.0
+outline = [[0.0, 0.6], [0.05, 0.86], [0.3, 1.0], [0.62, 0.88], [0.8, 0.96], [0.95, 0.74], [1.0, 0.5]]
+thickness = [[0.0, 0.10]]
+hollow = [24, 18]
+curl = [6, 25]
+wave = [3, 0.05]
+sides = 8
+rings = 12
+color = [0.235, 0.215, 0.185]
+under_color = [0.15, 0.115, 0.085]
+mottle = 0.6
+
+# The same, fast at the foot and free at its upper end.
+[[assembly.part]]
+name = "strip_up"
+shape = "blade"
+material = "bark"
+variants = 10
+length = 0.60
+width = 0.13
+uneven = 1.0
+outline = [[0.0, 0.55], [0.05, 0.84], [0.3, 1.0], [0.62, 0.9], [0.8, 0.95], [0.95, 0.72], [1.0, 0.45]]
+thickness = [[0.0, 0.10]]
+hollow = [-24, -18]
+curl = [0, -13]
+wave = [3, 0.05]
+sides = 8
+rings = 12
+color = [0.19, 0.17, 0.145]
+under_color = [0.215, 0.195, 0.165]
+mottle = 0.6
+
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 2.9
+width = 0.145
+uneven = 0.5
+outline = [[0.0, 1.1], [0.12, 0.86], [0.6, 0.64], [1.0, 0.46]]
+lumps = [0.03, 4]
+seek = 0.1
+wiggle = 14
+sides = 12
+rings = 18
+color = [0.205, 0.19, 0.165]
+valley_color = [0.11, 0.10, 0.085]
+mottle = 0.4
+grows = [
+  { part = "limb", arrange = "tip", count = [[2, 3], [2, 2]], turn = 137.5, lean = [16, 42], shrink = 0.56, sink = 0.6, jitter = 0.6, generations = [0, 2] },
+  { part = "limb", count = [[3, 4], [1, 2]], from = 0.3, to = 0.88, turn = 137.5, lean = [40, 66], shrink = 0.50, sink = 0.6, jitter = 0.6, generations = [0, 1] },
+  { part = "twig", arrange = "tip", count = [[2, 2]], turn = 137.5, lean = [10, 44], ends = true, sink = 0.4, inherit = false },
+  { part = "twig", count = [[2, 2]], from = 0.3, to = 0.92, turn = 137.5, lean = [38, 66], sink = 0.4, inherit = false, generations = [2, 3] },
+]
+
+[[assembly.part]]
+name = "twig"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.42
+width = 0.012
+uneven = 0.6
+outline = [[0.0, 1.2], [0.2, 0.9], [0.9, 0.7], [1.0, 0.5]]
+seek = 0.1
+wiggle = 14
+sides = 6
+rings = 7
+color = [0.18, 0.145, 0.105]
+grows = [
+  { part = "hand", count = [[5, 6]], from = 0.38, to = 1.0, turn = 137.5, lean = [34, 82], size = [0.76, 1.0], sink = 0.2, jitter = 0.6, inherit = false, seasons = ["spring", "summer", "autumn"] },
+  { part = "bud", arrange = "tip", lean = [0, 6], sink = 0.5, inherit = false, seasons = ["winter"] },
+  { part = "nut", count = [[1, 2]], from = 0.8, to = 0.97, lean = [40, 80], sink = 0.1, jitter = 0.6, chance = 0.2, inherit = false, age = 0.6, seasons = ["summer"] },
+  { part = "ripe_nut", count = [[1, 1]], from = 0.8, to = 0.97, lean = [40, 80], sink = 0.1, jitter = 0.6, chance = 0.1, inherit = false, age = 0.6, seasons = ["autumn"] },
+  { part = "catkins", count = [[1, 2]], from = 0.55, to = 0.85, lean = [50, 80], sink = 0.1, jitter = 0.6, chance = 0.5, inherit = false, age = 0.6, seasons = ["spring"] },
+]
+
+# The common stalk; three big leaflets at its end and a smaller pair below.
+[[assembly.part]]
+name = "hand"
+shape = "stem"
+material = "leaf"
+variants = 8
+length = 0.135
+width = 0.0034
+uneven = 0.35
+curl = [-10, -34]
+sides = 3
+rings = 3
+color = [0.13, 0.17, 0.055]
+grows = [
+  { part = "leaflet", arrange = "tip", size = [1.0, 1.0], jitter = 0.15, sink = 0.4, bake = true },
+  { part = "leaflet", arrange = "whorl", count = [[2, 2]], rows = 1, from = 0.97, to = 0.98, flat = true, lean = [48, 56], size = [0.88, 0.94], jitter = 0.2, sink = 0.4, bake = true },
+  { part = "leaflet", arrange = "whorl", count = [[2, 2]], rows = 1, from = 0.66, to = 0.68, flat = true, lean = [58, 66], size = [0.52, 0.6], jitter = 0.2, sink = 0.4, bake = true },
+]
+
+[[assembly.part]]
+name = "leaflet"
+shape = "paddle"
+length = 0.16
+width = 0.068
+uneven = 0.3
+outline = [[0.0, 0.05], [0.08, 0.26], [0.25, 0.68], [0.45, 0.96], [0.58, 1.0], [0.76, 0.76], [0.9, 0.34], [1.0, 0.02]]
+thickness = [[0.0, 0.03]]
+hollow = [20, 18]
+curl = [-8, -34]
+sides = 2
+rings = 5
+color = [0.062, 0.135, 0.032]
+under_color = [0.13, 0.20, 0.075]
+mottle = 0.15
+
+[[assembly.part]]
+name = "bud"
+shape = "stem"
+material = "bark"
+variants = 3
+length = 0.021
+width = 0.0125
+outline = [[0.0, 0.7], [0.35, 1.0], [0.75, 0.62], [1.0, 0.12]]
+sides = 7
+rings = 5
+color = [0.17, 0.12, 0.08]
+
+# A thick green husk with four seams.
+[[assembly.part]]
+name = "nut"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.036
+width = 0.034
+uneven = 0.2
+outline = [[0.0, 0.18], [0.06, 0.55], [0.2, 0.86], [0.5, 1.0], [0.8, 0.8], [0.95, 0.42], [1.0, 0.1]]
+ribs = { count = [4, 4], depth = 0.09, sharp = 0.3 }
+sides = 16
+rings = 10
+color = [0.17, 0.25, 0.06]
+mottle = 0.3
+
+[[assembly.part]]
+name = "ripe_nut"
+shape = "stem"
+material = "flesh"
+variants = 3
+length = 0.036
+width = 0.034
+outline = [[0.0, 0.18], [0.06, 0.55], [0.2, 0.86], [0.5, 1.0], [0.8, 0.8], [0.95, 0.42], [1.0, 0.1]]
+ribs = { count = [4, 4], depth = 0.09, sharp = 0.3 }
+sides = 16
+rings = 10
+color = [0.13, 0.10, 0.04]
+mottle = 0.4
+
+[[assembly.part]]
+name = "catkins"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.02
+width = 0.0016
+sides = 4
+rings = 2
+color = [0.22, 0.26, 0.08]
+grows = [
+  { part = "catkin", arrange = "tip", count = [[3, 3]], turn = 120, lean = [18, 30], sink = 0.4, bake = true },
+]
+
+[[assembly.part]]
+name = "catkin"
+shape = "stem"
+material = "flesh"
+length = 0.10
+width = 0.0062
+uneven = 0.4
+seek = -3.0
+outline = [[0.0, 0.3], [0.1, 0.9], [0.8, 1.0], [1.0, 0.4]]
+lumps = [0.2, 9]
+sides = 6
+rings = 14
+color = [0.36, 0.40, 0.10]
+mottle = 0.3

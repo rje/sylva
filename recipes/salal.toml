@@ -1,0 +1,125 @@
+# Salal (Gaultheria shallon). Waist-high evergreen thicket of wiry zigzag shoots with two rows of leathery, glossy, egg-shaped leaves, and one-sided strings of pink-white urn flowers.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/salal.toml.
+
+id = "salal"
+display_name = "Salal (Gaultheria shallon)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "bilberry"
+default_seed = 48549
+accent_roughness = 0.6          # flowers and fruit
+season = "spring"
+
+[growth]
+height = 0.95                      # target height (m)
+crown_radius = 0.95                # half the width (m)
+crown_base = 0.0                 # share of the height where foliage begins
+trunk_radius = 0.0045               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.45                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "smooth_grey"
+base_color = [0.19, 0.12, 0.075]   # old wood
+crevice_color = [0.1, 0.06, 0.04]
+upper_color = [0.22, 0.16, 0.07]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.08
+leaf_width = 0.049
+twig_length = 0.8                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.042, 0.102, 0.027]
+spring_color = [0.045, 0.108, 0.027]
+autumn_color = [0.055, 0.115, 0.03]
+sss_color = [0.2, 0.36, 0.08]    # light through a leaf
+roughness = 0.3
+twig_color = [0.27, 0.13, 0.06]   # young shoots
+leaves_per_prototype = 12
+
+[shrub]
+fresh_color = [0.17, 0.27, 0.055]
+flush = [0.35, 0.2, 0, 0]
+habit = "patch"                   # many small stems from hidden runners
+stems = 6.0
+base = 0.05
+spacing = 0.105
+uneven = 0.45
+upright = 0.55
+shoot_radius = 0.0028
+side_shoots = 5
+internode = 0.042
+leaves = "spray"
+leafy = [1, 1, 1, 1]
+
+[shrub.leaf]
+outline = { rows = [[0.0, -0.01, 0.10], [0.03, 0.01, 0.42], [0.14, 0.11, 0.80], [0.36, 0.36, 1.0], [0.6, 0.61, 0.88], [0.8, 0.81, 0.56], [0.92, 0.93, 0.22], [1.0, 1.0, 0.0]] }
+petiole = 0.005
+fold = [0.03, 0.2]
+sag = [0.05, 0.28]
+veins = [5, 1.1, 0.6]
+
+[shrub.spray]
+per_node = 1
+open = [45.0, 75.0]
+bare = 0.2
+side_angle = 40
+side_length = 0.45
+hang = 0.15
+
+[[shrub.bears]]                   # leaning strings of nodding urns
+kind = "bell"
+place = "tips"
+head = "spike"
+seasons = ["spring"]
+share = 0.95
+heads = 1
+count = 13
+size = [0.115, 0.034]
+stalk = 0.012
+hang = true
+foot_stalk = 0.006
+length = 0.0098
+width = 0.0080
+sepals = 5
+sepal = 0.0042
+open = 60.0
+color = [0.80, 0.66, 0.60]
+other_color = [0.74, 0.36, 0.37]
+stalk_color = [0.46, 0.07, 0.07]
+
+[[shrub.bears]]                   # purple-black berries in the same rows
+kind = "berry"
+place = "tips"
+head = "spike"
+seasons = ["summer", "autumn"]
+share = 0.55
+heads = 1
+count = 9
+size = [0.105, 0.032]
+stalk = 0.012
+hang = true
+foot_stalk = 0.006
+length = 0.0088
+width = 0.0090
+sepals = 5
+sepal = 0.0028
+color = [0.045, 0.02, 0.055]
+other_color = [0.10, 0.025, 0.06]
+stalk_color = [0.36, 0.08, 0.07]
+
+[individuals]
+height = [0.65, 1.4]
+crown_radius = [0.7, 1.2]
+leaf_length = [0.065, 0.095]
+leaf_width = [0.038, 0.05]
