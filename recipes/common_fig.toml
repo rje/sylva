@@ -1,0 +1,120 @@
+# Common Fig (Ficus carica). Low, wide, open crown on a short pale trunk; big hand-shaped leaves with blunt lobes, figs beside them.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "common_fig"
+display_name = "Common Fig (Ficus carica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 25812
+age = 1.0
+season = "summer"
+
+[growth]
+height = 5.2                     # full height (m)
+crown_radius = 3.5                # horizontal crown radius (m)
+crown_base = 0.12                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.325              # base trunk radius (m)
+root_flare = 0.35                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.6                       # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 230                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.08, 0.0, -0.05]   # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"             # drawn bark
+base_color = [0.40, 0.385, 0.35] # lower trunk, linear RGB [0..1]
+crevice_color = [0.24, 0.225, 0.2] # cracks, linear RGB [0..1]
+upper_color = [0.40, 0.385, 0.345] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.03                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 14.4                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 24         # leaves per metre of shoot
+leaf_length = 0.165               # leaf or needle length (m)
+leaf_width = 0.16                 # leaf or needle width (m)
+twig_length = 0.42                # length of a twig (m)
+canopy_density = 0.9              # twigs per fork of the outer branches
+summer_color = [0.052, 0.112, 0.034] # linear RGB [0..1]
+spring_color = [0.095, 0.185, 0.045]
+autumn_color = [0.42, 0.32, 0.045]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.62
+twig_color = [0.27, 0.235, 0.175]
+
+[broadleaf.crown]
+fork = 0.9                       # lowest limb at this share of crown_base
+limbs = [5, 7]                    # main limbs
+limb_rise = [0.3, 1.0]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+belt = 0.4                        # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 22
+billow_size = [0.22, 0.36]
+gaps = 0.08                       # share of missing billows
+inner = 0.1
+skirt = [1.5, 0.95]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.008
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.35, 0.6]
+radius = [0.0065, 0.005]
+wander = 0.1
+leaf_angle = 58.0
+leaf_hang = 0.3
+flat = 0.0                        # 1 = leaves and shoots in one plane
+bunched = 0.5                     # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.04, -0.03, 0.5], [0.13, 0.10, 0.66], [0.25, 0.28, 0.42], [0.31, 0.36, 0.66], [0.39, 0.51, 0.98], [0.46, 0.65, 0.92], [0.52, 0.64, 0.58], [0.56, 0.585, 0.25], [0.66, 0.69, 0.30], [0.80, 0.84, 0.38], [0.93, 0.955, 0.25], [1, 1, 0]] } # three to five blunt lobes
+teeth = { count = 12, depth = 0.0, lean = 0.0 } # no teeth: one station for each row of the outline
+petiole = 0.07
+fold = [0.04, 0.18]
+sag = [0.06, 0.28]
+petiole_color = [0.24, 0.31, 0.1]
+under = [0.13, 0.19, 0.09]        # paler or coloured lower side
+veins = [5.5, 0.9, 1.0]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.045
+width = 0.035
+count = [1, 1]
+stalk = 0.012
+every = 4.0
+chance = 0.7
+everywhere = 0.6
+summer = [0.17, 0.27, 0.06]
+autumn = [0.13, 0.055, 0.075]
+spring = [0.16, 0.27, 0.06]
+
+[individuals]
+height = [4.0, 8.0]
+crown_radius = [2.7, 4.3]
+trunk_radius = [0.322, 0.333]
+leaf_length = [0.13, 0.19]
+leaf_width = [0.125, 0.185]
+petiole_length = [0.045, 0.095]
