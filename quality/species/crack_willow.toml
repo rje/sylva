@@ -115,7 +115,7 @@ name = "height"
 unit = "m"
 min = 10
 max = 20
-source = "https://en.wikipedia.org/wiki/Salix_×_fragilis"
+source = "https://en.wikipedia.org/wiki/Salix_%C3%97_fragilis"
 quote = "which grows rapidly to 10–20 m (33–66 ft) (rarely to 29 m (95 ft)) tall"
 
 [[trait]]
@@ -123,7 +123,7 @@ name = "leaf_length"
 unit = "m"
 min = 0.09
 max = 0.15
-source = "https://en.wikipedia.org/wiki/Salix_×_fragilis"
+source = "https://en.wikipedia.org/wiki/Salix_%C3%97_fragilis"
 quote = "The lanceolate leaves are bright green, 9–15 cm long and 1.5–3 cm wide, with a finely serrated margin"
 
 [[trait]]
@@ -131,7 +131,7 @@ name = "leaf_width"
 unit = "m"
 min = 0.015
 max = 0.03
-source = "https://en.wikipedia.org/wiki/Salix_×_fragilis"
+source = "https://en.wikipedia.org/wiki/Salix_%C3%97_fragilis"
 quote = "The lanceolate leaves are bright green, 9–15 cm long and 1.5–3 cm wide, with a finely serrated margin"
 
 [[trait]]
@@ -147,7 +147,7 @@ name = "trunk_diameter"
 unit = "m"
 min = 0.5
 max = 1.0
-source = "https://en.wikipedia.org/wiki/Salix_×_fragilis"
+source = "https://en.wikipedia.org/wiki/Salix_%C3%97_fragilis"
 quote = "with a trunk up to 1 m (3.3 ft) diameter, often multi-trunked [Only the upper limit is published; the lower end is our own.]"
 
 [[trait]]

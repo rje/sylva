@@ -1,0 +1,159 @@
+species = "Alocasia macrorrhizos"
+genus = "Alocasia"
+name = "Giant taro (elephant ear)"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Wet, disturbed forest edges, stream banks, ditches and gardens of tropical Asia and the Pacific; widely planted and escaped."
+spacing_m = [1.2, 3.0]
+
+[look]
+habit = "A giant herb: a crown of a few huge, upright, shield-like leaves on thick stalks from the top of a short stout stem. Tips point up and outward, not down. Small plants look stemless; old ones have a thick leaning or lying trunk with ring scars and small plants round the foot."
+branching = "No branches. Leaf stalks rise close together in a spiral, steep, thick and sheathing each other in their lower half, then leaning apart; the blade goes on nearly in line with the stalk."
+bark = "Old stems are brown, thick, ringed with leaf scars and brown remains of leaf sheaths."
+leaves = "Arrow- to heart-shaped blade, broadly oval with two round lobes behind the stalk and a short point; stalk joined at the notch between the lobes, not inside the blade. Edge smooth and gently waved. Glossy mid to deep green, a thick pale midrib and 8 to 12 pairs of strong pale side veins with the blade bulging between them."
+flowers_fruit = "Pale greenish-yellow hood, about 15 to 20 cm long, boat-shaped, round a cream spike, on a short stalk between the leaves; clusters of red to orange berries, each about 1 cm."
+seasons = "Evergreen in the tropics, no seasonal change; the oldest leaves turn yellow and hang."
+recognise = ["huge glossy arrow-shaped leaves whose tips point upward and outward", "stalk joins at the notch between two round back lobes", "thick pale midrib and side veins", "short thick stem below the crown of leaves"]
+confused_with = "Taro (Colocasia esculenta) has matt leaves that hang tip downward, with the stalk joined inside the blade; Alocasia odora has the stalk joined slightly inside the blade."
+
+[build]
+closest = "taro"
+parts = ["stem", "leaf"]
+hard = "Blade in line with a very thick stalk; bulges between the side veins; dead sheaths on the stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/144505890"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248048419/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Thor-Rune Hansen (thorrune)"
+sha256 = "e29c56496072621683e52c9458018763c7776b47f99eb1b55954f2a766f6117f"
+width = 1024
+height = 768
+note = "A stand under palms: big upright shields on thick pale stalks from short stems, tips pointing up, light shining through."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/7517326"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/9799533/large.jpeg"
+license = "CC BY 4.0"
+author = "Lisa Bennett (lisa_bennett)"
+sha256 = "2388259fb9eec5d6d5473a58cb9b6617aad35b31b9ad6c0d1528c3f959aee9bd"
+width = 1024
+height = 768
+note = "Full-grown clump at a wood edge with a flower: leaf crowns above head-high scrub, upright inner leaves, outer ones level."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/164368291"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/284389187/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "c84e70e51d25a4ff537bcf6f59687466370454c3d007deb0190e1831796eb895"
+width = 1024
+height = 768
+note = "One plant without a visible trunk: a few very wide leaves, inner steep, outer level and close to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/261325973"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/469464289/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Rin (asymptomagic)"
+sha256 = "04927ff3193bdf46950c1cc8a0b7de8ce6158639fb7acd6820f9352502de4e51"
+width = 460
+height = 1024
+note = "Lone plant with short brown stem in a rice field, steep leaves in a narrow crown."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/274776109"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/493889727/large.jpeg"
+license = "CC BY 4.0"
+author = "Cricket Raspet (chilipossum)"
+sha256 = "ddabff9df1e2a889813dfc3d467fed80bb3281ff53ee2d6552ea3acd4e507b07"
+width = 1024
+height = 768
+note = "One blade from above: glossy, arrow-shaped, waved edge, pale midrib, strong side veins with bulges between."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/389284368"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/713048483/large.jpg"
+license = "CC0 1.0"
+author = "Agnes Trekker (agnestrekker)"
+sha256 = "6014a6acb148c888db09202ebb8978a68bcd8173d3a90eabcd57c1ebdac2946a"
+width = 736
+height = 1024
+note = "Notch of the blade: thick pale midrib splits into the two back lobes at the edge of the blade."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/318454916"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/575550752/large.jpg"
+license = "CC BY 4.0"
+author = "Md. Tayhid Hasan (tayhidofficial)"
+sha256 = "0ecc57e9f252ed2a0ada1b8d53a1ef980fcb1218d8cd2bd9adc72c3fa44c07ae"
+width = 768
+height = 1024
+note = "Thick, round, slightly speckled stalks close together at the foot, and a rolled young leaf."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/136564748"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233095679/large.jpeg"
+license = "CC BY 4.0"
+author = "Caleb Catto (calebcatto)"
+sha256 = "0c61df0e949b0307ccbe685b0f798c01f9e8045b6e64a432dbbbb988ac82b4eb"
+width = 771
+height = 1024
+note = "Flower: blue-green tube below a pale yellow boat-shaped hood."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 4.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/6/1636"
+quote = "It is a perennial herb that can reach up to 4 m [Only the upper limit is published; the lower end is our own, for a grown plant as in the photos.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.75
+max = 1.2
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/6/1636"
+quote = "The leaf blades are rounded, arrowhead-shaped, bluntly triangular in shape, growing up to 1.2 m long and 0.5 m wide. [Lower end from https://floraseries.landcareresearch.co.nz/taxa/8bc40224-48d6-4482-af28-09e2c7cc3c2f: \"laminae ovate-sagittate, cuspidate, to 75 × 50 cm\"; both are upper limits, smaller leaves occur.]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.4
+max = 0.6
+source = "https://floraseries.landcareresearch.co.nz/taxa/8bc40224-48d6-4482-af28-09e2c7cc3c2f"
+quote = "laminae ovate-sagittate, cuspidate, to 75 × 50 cm [The only published width is 50 cm, on both pages; 10 cm either way is our own margin.]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.9
+max = 1.3
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/1/6/1636"
+quote = "The petioles (leaf stalks) can grow up to 1.3 m long. [New Zealand flora: \"petioles to 1.2 m long\"; the lower end is our own.]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://floraseries.landcareresearch.co.nz/taxa/8bc40224-48d6-4482-af28-09e2c7cc3c2f"
+quote = "Stem thick, in mature plants trunk-like, to 5 m × 30 cm, with leaf scars, lower part often lying along ground. [The lower end is our own.]"
+
+[[trait]]
+name = "spathe_length"
+unit = "m"
+min = 0.15
+max = 0.22
+source = "https://floraseries.landcareresearch.co.nz/taxa/8bc40224-48d6-4482-af28-09e2c7cc3c2f"
+quote = "Spathe with basal cylindric pale green tube c. 7 cm long, limb expanded, boat-shaped, bluish-green to yellowish, to 15 cm long [Upper end is tube and limb added.]"
