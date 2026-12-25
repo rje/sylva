@@ -1,0 +1,152 @@
+species = "Zingiber officinale"
+genus = "Zingiber"
+name = "Ginger"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Not known wild; probably from India or Southeast Asia. Grown in fields and gardens in all the humid tropics and subtropics, in half shade or sun."
+spacing_m = [0.25, 0.4]
+
+[look]
+habit = "A clump of slender, reed-like, upright to gently arching leafy shoots of about knee to waist height, rising close together from a creeping, knobbly root. The narrow leaves stand off to the left and right in two flat rows, so that each shoot looks like a loose feather."
+branching = "Shoots are unbranched; the visible stem is made of rolled leaf sheaths. They come up in a row along the root as it creeps."
+bark = "none; the false stem is smooth, green, reddish at the foot."
+leaves = "In two ranks along the shoot, stalkless on long sheaths, linear to lance-shaped, up to 30 cm long and 2 cm wide, long-pointed, thin, light to dark green, with fine parallel veins that run obliquely forward from the midrib."
+flowers_fruit = "Rarely seen: a cone-like spike of 4 to 7 cm on a scaly stalk of 10 to 20 cm that rises directly from the root beside the leafy shoots, yellow-green with overlapping bracts; from them come, one at a time, small pale yellow flowers with a dark purple lip mottled with yellow."
+seasons = "Sprouts in spring or with the rains, grown leaves through summer; leaves yellow and die in the dry or cool season, about eight to ten months after planting, when the roots are dug."
+recognise = ["reed-like shoots with narrow leaves in two flat rows", "long-pointed, thin, grassy leaves without stalks", "shoots close together in a clump from a knobbly root", "cone-like flower spike low on its own leafless stalk"]
+confused_with = "Turmeric has broad, long-stalked leaves in a tuft. Torch ginger and galangal are several times taller with broad leaves. Young bamboo has woody, jointed stems with branches."
+
+[build]
+closest = "torch_ginger"
+parts = ["stem", "leaf", "flower", "root"]
+hard = "Leaves in two exact ranks along a false stem; the flower cone on its own low stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/374239297"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684015780/large.jpg"
+license = "CC0 1.0"
+author = "Sri Srikumar (ssrikumar)"
+sha256 = "ecea4b491f09bd3403c458dd9246d22d14e646c9eb5139d2fc3b318dbc8d1dd7"
+width = 768
+height = 1024
+note = "Potted clump with upright, reed-like shoots and narrow leaves to left and right."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/884754"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1123783/large.JPG"
+license = "CC BY-SA 4.0"
+author = "Colin Meurk (meurkc)"
+sha256 = "df4bd0f333c9bebc62dd401ce40b31deff0c1a048b6b4a10ef4d1de3f00d4b5b"
+width = 1024
+height = 685
+note = "Dense knee-high clump of leafy shoots that arch outward."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/374239297"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684015826/large.jpg"
+license = "CC0 1.0"
+author = "Sri Srikumar (ssrikumar)"
+sha256 = "d15f3583d24d20f14c5bad5041114156f6a522c4b8f9321a16629298d255966e"
+width = 768
+height = 1024
+note = "Shoot with its leaves in two flat rows, long, narrow and pointed."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/311261721"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/561871781/large.jpg"
+license = "CC BY 4.0"
+author = "white_cheeked_barbet (anand_mohan_)"
+sha256 = "c43589ac15fbf65c6f3fb4b2ea148b985bf73c2f7220bac0c2e3d49a289d33b7"
+width = 1024
+height = 461
+note = "Leaves from above, with their pale midribs and slanting parallel veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/135404908"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/230935597/large.jpeg"
+license = "CC BY 4.0"
+author = "ritirene (ritirene)"
+sha256 = "7999f4f74da78a3a90d0baf1504ea20a1e11902e153ca96441ada0302d26f62d"
+width = 1024
+height = 768
+note = "Foot of a clump: many slender green false stems out of knobbly pale roots at the surface."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/297165235"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/535155518/large.jpg"
+license = "CC BY 4.0"
+author = "Raúl A. Ruiz M. (lexgo)"
+sha256 = "d674d24e104ba6aecb89cb90e1cb07892ae657daf5d125e0a32828618bc3fe2b"
+width = 768
+height = 1024
+note = "One shoot pulled out with its branched, tan root."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/143490142"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/246091944/large.jpeg"
+license = "CC BY 4.0"
+author = "R K (rejilkrishna_pr)"
+sha256 = "f6af12c7c82a99e6cfb9f6e1db155f909688318ecb0b108f6aa5ad0af8c58f09"
+width = 576
+height = 1024
+note = "Green cone of overlapping bracts with one flower: pale yellow lobes and a dark red, dotted lip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/9759245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/24378293/large.jpg"
+license = "CC BY 4.0"
+author = "Greg III Espera (greg3ph)"
+sha256 = "36b92a99b093af77cbe9108196c6d9bc737b6a9a4c5e52cac32190f3a9a71624"
+width = 768
+height = 1024
+note = "Pale green cone on its own leafless stalk, low beside the leafy shoots."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.5
+source = "https://tropical.theferns.info/viewtropical.php?id=Zingiber+officinale"
+quote = "growing from 30 - 150cm tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Zingiber_officinale_(PROSEA)"
+quote = "blade linear to lanceolate, up to 30 cm × 2 cm [the lower end is that of NC State, https://plants.ces.ncsu.edu/plants/zingiber-officinale/: \"> 6 inches\", converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.012
+max = 0.02
+source = "https://uses.plantnet-project.org/en/Zingiber_officinale_(PROSEA)"
+quote = "blade linear to lanceolate, up to 30 cm × 2 cm [the lower end is a judgement for a grown leaf]"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://uses.plantnet-project.org/en/Zingiber_officinale_(PROSEA)"
+quote = "spike ovoid to narrow ellipsoidal, 4-7 cm × 1.5-2.5 cm, light green"
+
+[[trait]]
+name = "scape_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Zingiber_officinale_(PROSEA)"
+quote = "scape slender, 10-20 cm long, below the spike covered with scales"

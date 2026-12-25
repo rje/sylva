@@ -1,0 +1,139 @@
+# Jackfruit (Artocarpus heterophyllus). Straight thick trunk under a dense dark crown, with huge warty yellow-green fruit hanging from trunk and limbs.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/jackfruit_tree.toml.
+
+id = "jackfruit_tree"
+display_name = "Jackfruit (Artocarpus heterophyllus)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 32069
+age = 1.0
+season = "summer"
+
+[growth]
+height = 13                       # full height (m)
+crown_radius = 4.4                # horizontal crown radius (m)
+crown_base = 0.24                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.27               # base trunk radius (m)
+root_flare = 0.6                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45
+gravitropism = 0.1
+gnarl = 0.35                      # crookedness [0..1]
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 640                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.03, 0, 0.02]      # normalized trunk lean offset
+exposed_roots = 4
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"
+base_color = [0.23, 0.195, 0.16]
+crevice_color = [0.1, 0.08, 0.065]
+upper_color = [0.27, 0.235, 0.2]
+upper_transition_t = 0.5
+roughness = 0.85
+displacement_amp = 0.006
+displacement_freq = 8
+base_moss = 0.12                  # moss at the foot [0..1]
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = false                 # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 30         # leaves per metre of shoot
+leaf_length = 0.165
+leaf_width = 0.088
+twig_length = 0.5
+canopy_density = 1.1              # twigs per fork of the outer branches
+summer_color = [0.03, 0.082, 0.02]# linear RGB [0..1]
+spring_color = [0.04, 0.1, 0.025]
+autumn_color = [0.03, 0.082, 0.02]
+sss_color = [0.28, 0.44, 0.09]    # light through the leaf
+roughness = 0.26
+twig_color = [0.2, 0.17, 0.1]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [7, 10]
+limb_rise = [0.8, 1]              # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+belt = 0.4                        # height of the widest part of the crown
+dome = 0.44                       # below 0.5 a full dome, above it a cone
+billows = 30
+billow_size = [0.19, 0.33]
+gaps = 0.06                       # share of missing billows
+inner = 0.05
+skirt = [1.35, 0.95]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0075
+leader = 0.62                     # height share up to which one stem runs
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.006, 0.0042]
+wander = 0.1
+leaf_angle = 58
+leaf_hang = 0.22
+flat = 0
+bunched = 0.55
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.07, 0.07, 0.22], [0.22, 0.22, 0.58], [0.44, 0.44, 0.92], [0.6, 0.6, 1.0], [0.76, 0.76, 0.86], [0.9, 0.9, 0.52], [0.97, 0.97, 0.2], [1.0, 1.0, 0]] }
+petiole = 0.026
+petiole_color = [0.2, 0.26, 0.07]
+fold = [0.05, 0.22]
+sag = [0.05, 0.25]
+under = [0.1, 0.17, 0.065]        # paler or coloured lower side
+veins = [7.5, 0.9, 1]             # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]   # grown fruit on trunk and thick limbs
+kind = "drupe"
+length = 0.44
+width = 0.27
+count = [1, 1]
+stalk = 0.1
+wood = [0.14, 3]
+every = 1.9
+chance = 0.62
+spines = [2200, 0.0045]
+spring = [0.12, 0.145, 0.034]
+summer = [0.155, 0.145, 0.034]
+autumn = [0.145, 0.14, 0.034]
+winter = [0.105, 0.14, 0.034]
+
+[[broadleaf.fruit]]   # young green ones
+kind = "drupe"
+length = 0.17
+width = 0.075
+count = [1, 1]
+stalk = 0.07
+wood = [0.1, 3]
+every = 0.8
+chance = 0.5
+spines = [700, 0.003]
+spring = [0.18, 0.28, 0.06]
+summer = [0.2, 0.29, 0.06]
+autumn = [0.18, 0.28, 0.06]
+winter = [0.18, 0.28, 0.06]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [10.5, 18.5]             # full height (m)
+crown_radius = [3.6, 6]           # horizontal crown radius (m)
+trunk_radius = [0.21, 0.34]       # base trunk radius (m)
+leaf_length = [0.13, 0.2]
+leaf_width = [0.07, 0.105]
+petiole_length = [0.019, 0.034]
+fruit_length = [0.34, 0.6]

@@ -1,0 +1,137 @@
+# Loquat (Eriobotrya japonica). Dense dark evergreen dome made of rosettes of big, stiff, ribbed leaves, with clusters of yellow-orange fruit in spring.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/loquat_tree.toml.
+
+id = "loquat_tree"
+display_name = "Loquat (Eriobotrya japonica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 32029
+age = 1.0
+season = "spring"
+
+[growth]
+height = 6.4                      # full height (m)
+crown_radius = 2.9                # horizontal crown radius (m)
+crown_base = 0.16                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.13               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45
+gravitropism = 0.1
+gnarl = 0.45                      # crookedness [0..1]
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 560                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.05, 0, 0.03]      # normalized trunk lean offset
+exposed_roots = 4
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.24, 0.205, 0.165]
+crevice_color = [0.11, 0.09, 0.07]
+upper_color = [0.27, 0.235, 0.185]
+upper_transition_t = 0.5
+roughness = 0.85
+displacement_amp = 0.004
+displacement_freq = 8
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 30         # leaves per metre of shoot
+leaf_length = 0.225
+leaf_width = 0.078
+twig_length = 0.42
+canopy_density = 1                # twigs per fork of the outer branches
+summer_color = [0.028, 0.068, 0.022]# linear RGB [0..1]
+spring_color = [0.034, 0.078, 0.025]
+autumn_color = [0.028, 0.068, 0.022]
+sss_color = [0.24, 0.36, 0.09]    # light through the leaf
+roughness = 0.32
+twig_color = [0.25, 0.17, 0.09]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [4, 7]
+limb_rise = [0.7, 1]              # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.8]
+belt = 0.42                       # height of the widest part of the crown
+dome = 0.38                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.2, 0.34]
+gaps = 0.05                       # share of missing billows
+inner = 0.08
+skirt = [1.4, 0.85]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0075
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.4, 0.65]
+radius = [0.0072, 0.0055]
+wander = 0.08
+leaf_angle = 62
+leaf_hang = 0.3
+flat = 0
+bunched = 0.9
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.05], [0.1, 0.1, 0.2], [0.28, 0.28, 0.56], [0.48, 0.48, 0.88], [0.64, 0.64, 1.0], [0.79, 0.79, 0.86], [0.91, 0.91, 0.46], [1.0, 1.0, 0]] }
+petiole = 0.006
+fold = [0.06, 0.26]
+sag = [0.08, 0.3]
+teeth = { count = 11, depth = 0.09, lean = 0.75 }
+under = [0.2, 0.17, 0.1]          # paler or coloured lower side
+veins = [14, 0.72, 1.5]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]   # clusters at the ends of shoots
+kind = "drupe"
+hold = "panicle"
+length = 0.04
+width = 0.031
+neck = 0.35
+count = [6, 11]
+stalk = 0.1
+every = 0.05
+chance = 0.8
+everywhere = 0.3
+spring = [0.8, 0.32, 0.028]
+
+[[broadleaf.fruit]]   # stiff woolly panicles of white flowers
+kind = "blossom"
+hold = "panicle"
+length = 0.0098
+width = 0.0088
+petals = 5
+cup = 0.25
+count = [26, 36]
+stalk = 0.14
+upright = true
+every = 0.05
+chance = 0.85
+everywhere = 0.2
+autumn = [0.8, 0.77, 0.66]
+center = [0.45, 0.28, 0.13]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [5.4, 8.8]               # full height (m)
+crown_radius = [2.4, 3.7]         # horizontal crown radius (m)
+trunk_radius = [0.1, 0.18]        # base trunk radius (m)
+leaf_length = [0.17, 0.27]
+leaf_width = [0.06, 0.09]
+petiole_length = [0.004, 0.009]
+fruit_length = [0.034, 0.047]

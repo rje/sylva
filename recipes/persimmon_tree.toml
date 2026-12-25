@@ -1,0 +1,136 @@
+# Oriental Persimmon (Diospyros kaki). Round open crown on a short crooked trunk with square-blocked bark; big orange fruit under flat leafy caps, still there when the leaves have gone.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/persimmon_tree.toml.
+
+id = "persimmon_tree"
+display_name = "Oriental Persimmon (Diospyros kaki)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 32011
+age = 1.0
+season = "winter"
+
+[growth]
+height = 7.6                      # full height (m)
+crown_radius = 3                  # horizontal crown radius (m)
+crown_base = 0.2                  # normalized height [0..1] where limbs begin
+trunk_radius = 0.15               # base trunk radius (m)
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45
+gravitropism = 0.1
+gnarl = 0.66                      # crookedness [0..1]
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 560                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.08, 0, 0.05]      # normalized trunk lean offset
+exposed_roots = 4
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "blocky"
+base_color = [0.2, 0.185, 0.165]
+crevice_color = [0.06, 0.052, 0.045]
+upper_color = [0.24, 0.22, 0.195]
+upper_transition_t = 0.5
+roughness = 0.85
+displacement_amp = 0.007
+displacement_freq = 8
+base_moss = 0.08                  # moss at the foot [0..1]
+blocks = 38
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 24         # leaves per metre of shoot
+leaf_length = 0.135
+leaf_width = 0.08
+twig_length = 0.42
+canopy_density = 1                # twigs per fork of the outer branches
+summer_color = [0.04, 0.1, 0.026] # linear RGB [0..1]
+spring_color = [0.16, 0.27, 0.05]
+autumn_color = [0.52, 0.17, 0.035]
+sss_color = [0.32, 0.48, 0.1]     # light through the leaf
+roughness = 0.28
+twig_color = [0.16, 0.115, 0.085]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [4, 6]
+limb_rise = [0.4, 0.9]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.9]
+belt = 0.4                        # height of the widest part of the crown
+dome = 0.36                       # below 0.5 a full dome, above it a cone
+billows = 22
+billow_size = [0.22, 0.38]
+gaps = 0.14                       # share of missing billows
+inner = 0.12
+skirt = [1.3, 0.75]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0048
+arch = 0.32
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.3, 0.6]
+radius = [0.0042, 0.0022]
+wander = 0.2
+leaf_angle = 56
+leaf_hang = 0.4
+flat = 0.4
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.05, 0.03, 0.4], [0.18, 0.16, 0.84], [0.4, 0.39, 1.0], [0.62, 0.62, 0.88], [0.8, 0.8, 0.54], [0.92, 0.92, 0.2], [1.0, 1.0, 0]] }
+petiole = 0.02
+fold = [0.05, 0.25]
+sag = [0.08, 0.3]
+under = [0.13, 0.18, 0.085]       # paler or coloured lower side
+veins = [6, 1.1, 1]               # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]   # orange, under a flat calyx
+kind = "drupe"
+length = 0.062
+width = 0.07
+cap = [0.18, [0.2, 0.15, 0.06]]
+count = [1, 1]
+stalk = 0.014
+every = 0.35
+chance = 0.26
+everywhere = 0.24
+summer = [0.2, 0.3, 0.06]
+autumn = [0.68, 0.16, 0.01]
+winter = [0.68, 0.105, 0.006]
+
+[[broadleaf.fruit]]   # cream bells, hidden among the leaves
+kind = "blossom"
+length = 0.016
+width = 0.02
+petals = 4
+tube = 0.6
+count = [1, 2]
+stalk = 0.01
+every = 2.5
+chance = 0.5
+everywhere = 0.4
+spring = [0.75, 0.7, 0.42]
+center = [0.5, 0.45, 0.2]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [6, 10.5]                # full height (m)
+crown_radius = [2.4, 3.6]         # horizontal crown radius (m)
+trunk_radius = [0.12, 0.21]       # base trunk radius (m)
+leaf_length = [0.11, 0.17]
+leaf_width = [0.065, 0.095]
+petiole_length = [0.015, 0.026]
+fruit_length = [0.052, 0.074]

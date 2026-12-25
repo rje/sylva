@@ -1,0 +1,168 @@
+species = "Ulmus parvifolia"
+genus = "Ulmus"
+name = "Chinese elm"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Hillsides, plains and stream banks in China, Korea, Japan, Taiwan and Vietnam; a common street and park tree in warm-temperate countries, and a favourite for bonsai."
+spacing_m = [8.0, 14.0]
+
+[look]
+habit = "A small to medium-sized tree with a slender, often forked and slightly crooked trunk and a wide, rounded, fine-textured crown, often wider than high, with thin, hanging outer branches. Young trees are open, vase-shaped and arching."
+branching = "The trunk parts low into several long, ascending limbs that arch over; the outer branches are very thin and droop. Twigs slender, downy, zigzag, with leaves in two flat rows."
+bark = "The best mark: thin bark that flakes off in small, round, irregular plates and leaves a mosaic of grey, green, tan, orange and brown spots with shallow hollows."
+leaves = "Undivided, small, oval to egg-shaped or broadest beyond the middle, 2 to 5 cm long and 1 to 3 cm wide, with a lopsided foot, evenly single-toothed edge and ten to twelve pairs of side veins; leathery, smooth and glossy dark green above, paler below. Stalk 2 to 8 mm."
+flowers_fruit = "Tiny greenish to reddish flowers in small bunches at the leaves in late summer. Fruit a flat, oval, papery winged seed of 10 to 13 mm with a notch, green then light brown, in dense bunches in autumn."
+seasons = "Leaves open in April and stay green long, into December or January in mild places; yellow to reddish purple late in autumn. Flowers August to October, fruit September to November."
+recognise = ["bark a mosaic of small grey, green, tan and orange flakes", "small, glossy, evenly toothed leaves with a lopsided foot, in two rows", "wide, rounded crown with thin hanging outer twigs", "flowers and winged seeds in autumn, not in spring"]
+confused_with = "Japanese zelkova has larger, longer pointed leaves with coarse curved teeth and a vase of straight limbs; its bark flakes too, but on old trees only. Wych elm has big rough leaves, dark cracked bark and seeds in spring."
+
+[build]
+closest = "japanese_zelkova"
+parts = ["trunk", "leaf", "fruit"]
+hard = "The mosaic of small flakes with orange patches; very small leaves in great number."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/243934950"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/435048589/large.jpeg"
+license = "CC BY 4.0"
+author = "Jane Charlen (jane_charlen)"
+sha256 = "3ed368cdf62d95735100ec2041c85abc18973fcb50ed255655faae0bd89a9242"
+width = 768
+height = 1024
+note = "Tall tree above its neighbours: slender stems, fine-textured, rounded, open crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/221313868"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/391957314/large.jpg"
+license = "CC BY 4.0"
+author = "Nate Sabo (nate_sabo)"
+sha256 = "86da19a7e1d9203d929b4c7ebcf0ee03fa99d55617a050140bfc06d8b09d6515"
+width = 768
+height = 1024
+note = "Trunk that parts low into long, ascending and arching limbs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/200613034"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/353978932/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "c32e337099dbab514f030e6f853e16d03a53d696998da02ffde2bf2b36b92f7d"
+width = 768
+height = 1024
+note = "Grey plates and bright orange patches where flakes have just fallen: a jigsaw pattern."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/6420922"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8105445/large.jpg"
+license = "CC0 1.0"
+author = "jhubley (jhubley)"
+sha256 = "a3cd12f35260a412ca3b187295890aaad9e42b2a8b9cfa4e40c292edd7f14aba"
+width = 768
+height = 1024
+note = "Smooth grey trunk with thin, rounded, shallow flakes in pale green and buff."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/272642438"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/490514548/large.jpg"
+license = "CC BY-SA 4.0"
+author = "James K. Douch (douch)"
+sha256 = "aad590fed301ddd7307d05bcdf782216641e62d105f3e93c439dcecbd84916c2"
+width = 1023
+height = 1024
+note = "Small, glossy, evenly single-toothed leaves, one by one in two rows, with ripe winged seeds."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/75963811"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/124293615/large.jpg"
+license = "CC BY 4.0"
+author = "Jaime González (habitat_jaime)"
+sha256 = "00cc0f380a1583fdbc46634aa35f21d4d42ef6f06be8deb320a63e4020051f1c"
+width = 768
+height = 1024
+note = "Flat sprays of very small leaves on fine twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/136563814"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233093151/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "7846ba7d233b7cdaa553d2c5de24dd2ad5ef83db0b3939294d8d11033ebd8a97"
+width = 1024
+height = 686
+note = "Unripe winged seeds: pale green, oval, notched at the end, with the seed in the middle."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/417464355"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/768993411/large.jpg"
+license = "CC BY 4.0"
+author = "Bob Virag (bobvirag)"
+sha256 = "62f51fd76cd2bc780d21ea3f37d206f6b49506eeb1ed02ca405185ac28f7b102"
+width = 768
+height = 1024
+note = "Late autumn: yellow-brown leaves on fine drooping twigs."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 18.0
+source = "https://en.wikipedia.org/wiki/Ulmus_parvifolia"
+quote = "it grows to 10–18 m (33–59 ft) tall and 15–20 m (49–66 ft) wide"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 10.7
+max = 20.0
+source = "https://en.wikipedia.org/wiki/Ulmus_parvifolia"
+quote = "it grows to 10–18 m (33–59 ft) tall and 15–20 m (49–66 ft) wide [the lower end is that of NC State, https://plants.ces.ncsu.edu/plants/ulmus-parvifolia/: \"Width: 35 ft. 0 in. - 50 ft. 0 in.\", converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Ulmus_parvifolia"
+quote = "leaves are small, 2–5 cm long by 1–3 cm broad"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Ulmus_parvifolia"
+quote = "leaves are small, 2–5 cm long by 1–3 cm broad"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.002
+max = 0.008
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Ulmus~parvifolia"
+quote = "Leaves with petiole 2–8 mm long, glabrous or sparsely pubescent with short hairs."
+
+[[trait]]
+name = "samara_length"
+unit = "m"
+min = 0.01
+max = 0.013
+source = "https://en.wikipedia.org/wiki/Ulmus_parvifolia"
+quote = "elliptical to ovate-elliptical, 10–13 mm long by 6–8 mm broad"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 10
+max = 12
+source = "https://www.treesandshrubsonline.org/articles/ulmus/ulmus-parvifolia/"
+quote = "veins in ten to twelve pairs"

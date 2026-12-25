@@ -1,0 +1,176 @@
+species = "Eriobotrya japonica"
+genus = "Eriobotrya"
+name = "Loquat"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Woods and thickets in the hills of south-central China; planted in gardens and orchards in China, Japan, northern India, the Mediterranean and other mild countries."
+spacing_m = [4.0, 7.0]
+
+[look]
+habit = "A small evergreen tree or large shrub with a short trunk and a dense, dark, rounded crown about as wide as high. From outside the crown is a mass of leaf rosettes with big, stiff, ribbed leaves, the lower ones hanging. In woods it is a thin, open, upright shrub."
+branching = "The trunk forks low into several ascending limbs. Shoots are thick, few and blunt, woolly with rust-coloured hair when young, and bare below the tuft of leaves at their end."
+bark = "Grey-brown and fairly smooth with fine wrinkles; old trunks shed small thin scales."
+leaves = "Undivided, elliptic to lance-shaped, broadest beyond the middle, 12 to 30 cm long and 3 to 10 cm wide, on a very short woolly stalk; crowded in whorl-like tufts at the ends of shoots. Thick and stiff, dark glossy green and deeply ribbed by straight parallel side veins, each ending in a tooth; brownish or whitish wool below. Young leaves stand upright, pale and silvery."
+flowers_fruit = "Stiff, upright, pyramid-shaped, rusty-woolly panicles of 10 to 20 cm at the ends of shoots, with many white, five-petalled, sweet-scented flowers of 1.5 to 2 cm. Fruit in clusters of 4 to 30, round, oval or pear-shaped, 2.5 to 5 cm long, yellow to orange, downy, with a dark open eye at the far end."
+seasons = "Evergreen. Flowers October to December, fruit swells over winter and ripens from April to June. New silvery shoots in spring."
+recognise = ["big, stiff, dark leaves ribbed like a washboard, in tufts at the ends of shoots", "clusters of yellow-orange, egg-shaped fruit in spring", "rusty wool on shoots, flower stalks and undersides", "dense round evergreen crown on a short trunk"]
+confused_with = "Southern magnolia has smooth-edged leaves without ribs and is far larger. Rhododendron has smooth-edged, unribbed leaves. A medlar has soft, dull leaves that fall in autumn."
+
+[build]
+closest = "avocado_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The ribbed surface of the leaf and the coarse, wide-set teeth; leaves in tufts at blunt shoots."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/359885665"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/656656039/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "562024405ac65fdf0e99cd426d8040c99e18ab240caf1d045f6f28654fa240d6"
+width = 1024
+height = 768
+note = "Garden tree in spring: dense dark dome to the ground, dotted with orange fruit clusters."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/343711612"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/626161253/large.jpg"
+license = "CC BY 4.0"
+author = "Zoe Goulet (zgoulet)"
+sha256 = "94d2fe66628e4fc1dee2629b81ee30bd6cab31a985148778f52008a400c298ba"
+width = 768
+height = 1024
+note = "Street tree on one short, pale brown stem under a broad dark crown with a few orange fruit."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/109649087"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/184841215/large.jpeg"
+license = "CC0 1.0"
+author = "Santiago Aguirre (thaiscer)"
+sha256 = "39274f76a72a7c1a327a090afd457941f9a4b996d9ef011e9d6f68f1c2eb646d"
+width = 768
+height = 1024
+note = "Young stem from the ground to the crown: grey, almost smooth, with leaf-scar rings and a few rough patches."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/222408638"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/393974069/large.jpeg"
+license = "CC BY 4.0"
+author = "Борис Ги (boris_gi)"
+sha256 = "85e6e90ed3ba6562ebb6ce236a791e1205c494194d536d98354bde6b7cab7ddf"
+width = 768
+height = 1024
+note = "Tree in fruit against the sky: leaf tufts stand out all over the outline."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/44567385"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70661612/large.jpg"
+license = "CC BY 4.0"
+author = "Marco Mussita (belvedere04)"
+sha256 = "e5a76c5e5e2bb6b8f02ce1395e65a47d2428715c8144b0938de888c3029d9070"
+width = 768
+height = 1024
+note = "One large leaf from above: broadest beyond the middle, ribbed by parallel side veins, coarse teeth, dark and glossy."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/331987310"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/602385893/large.jpg"
+license = "CC BY 4.0"
+author = "Ram Dayal Vaishnav (gurumukhi)"
+sha256 = "127ca4b6f0018787afbf1bbb88f863f79c3126a578eeeddd39e0885830851d63"
+width = 768
+height = 1024
+note = "A rosette seen from above: long, stiff, ribbed leaves around one shoot."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/282461241"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/507474712/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "ff3df2008d205d7abf1dfc611e0cbb83c74b0beb82773a08d23ecba1c64c79b7"
+width = 747
+height = 1024
+note = "Four ripe, pear-shaped to round, yellow-orange fruit on thick woolly stalks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/416556319"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/767180654/large.jpg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "957bc413707599467fb5583b2e9b6bb4bbadf5110f906f39e8db9a41ae0d5266"
+width = 1024
+height = 768
+note = "Autumn flower panicle: short, dense, rusty woolly branches with white five-petalled flowers."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 10.0
+source = "https://en.wikipedia.org/wiki/Loquat"
+quote = "The tree generally grows 5–7 m (16–23 ft) , but can also reach 10 m (33 ft)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.05
+max = 7.62
+source = "https://plants.ces.ncsu.edu/plants/eriobotrya-japonica/"
+quote = "Width: 10 ft. 0 in. - 25 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.12
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Eriobotrya_japonica_(PROSEA)"
+quote = "Leaves alternate, oblong-lanceolate, 12-30 cm × 3-8 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Eriobotrya_japonica_(PROSEA)"
+quote = "Leaves alternate, oblong-lanceolate, 12-30 cm × 3-8 cm [the upper end is that of the Purdue page on loquat: \"3 to 4 in (7.5-10 cm) wide\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.002
+max = 0.01
+source = "https://uses.plantnet-project.org/en/Eriobotrya_japonica_(PROSEA)"
+quote = "petiole up to 5 mm long [the lower end is a judgement; so is the upper, because the leaf narrows into its stalk without a clear border]"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Eriobotrya_japonica_(PROSEA)"
+quote = "Inflorescences in panicles, 10-20 cm long, 80-150-flowered, rusty pubescent"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://hort.purdue.edu/newcrop/morton/loquat.html"
+quote = "are oval, rounded or pear-shaped, 1 to 2 in (2.5-5 cm) long"
+
+[[trait]]
+name = "fruits_per_cluster"
+unit = "count"
+min = 4
+max = 30
+source = "https://hort.purdue.edu/newcrop/morton/loquat.html"
+quote = "The fruits, in clusters of 4 to 30"

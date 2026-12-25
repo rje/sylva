@@ -1,0 +1,152 @@
+species = "Lilium lancifolium"
+genus = "Lilium"
+name = "Tiger lily"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Grassy slopes, stream banks and thickets in China, Korea, Japan and the Russian Far East; an old garden plant everywhere, often run wild on roadsides."
+spacing_m = [0.3, 0.5]
+
+[look]
+habit = "Straight, unbranched, leafy stems, one from each bulb, mostly several together, with a loose candelabrum of nodding orange flowers at the top. Before flowering a leafy wand."
+branching = "The stem forks only in the flower head: a few long, stiff flower stalks spread out sideways and bend over at the end, the lowest the longest."
+bark = "none; the stem is dark purple-brown with white cobwebby hairs."
+leaves = "One by one all along the stem, narrow lance-shaped, stalkless, smooth-edged, 6 to 18 cm long and 1 to 2 cm wide, dark glossy green with sunken lengthwise veins, spreading; upper ones shorter and broader, clasping. In the angle of each upper leaf sits a shiny purple-black bulbil the size of a pea."
+flowers_fruit = "Three to ten or more nodding flowers about 10 cm wide. Six orange to orange-red tepals of 6 to 10 cm, strongly rolled back so that the tips meet behind the flower, covered on the inside with many purple-black spots; six long, spreading stamens with dark rust-coloured anthers and a long style hang far out. It hardly ever sets seed in gardens, only bulbils."
+seasons = "Shoots come up in April, flowers July and August, stems yellow and die in September and October."
+recognise = ["nodding orange flowers with tepals rolled right back", "many dark purple spots on the tepals", "shiny black bulbils in the angles of the upper leaves", "dark, straight stem with many narrow leaves set one by one"]
+confused_with = "Martagon lily has leaves in whorls and small pink flowers. Orange daylily has unspotted, upward trumpets on leafless stalks. Leopard lily and other American lilies have leaves in whorls and no bulbils."
+
+[build]
+closest = "martagon_lily"
+parts = ["stem", "leaf", "flower"]
+hard = "Spots on the tepals; bulbils in the leaf angles; tepals that roll back in a full curl."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/557260"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/710432/large.jpg"
+license = "CC BY 4.0"
+author = "aarongunnar (aarongunnar)"
+sha256 = "4b03ca02227447354d2cbae4b789ac49df6b5a903995505d7ce2b2f295778462"
+width = 1024
+height = 913
+note = "Group of stems in bloom: leafy below, wide loose heads of nodding orange turbans, reddish buds."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/20218670"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/31209915/large.jpeg"
+license = "CC BY 4.0"
+author = "naturewatchwidow (naturewatchwidow)"
+sha256 = "95d84d9f23f3b16423ac1859ae8f24636fa215da2b1a97d6ab20a60abb4f273e"
+width = 576
+height = 1024
+note = "One stem from the ground up, with narrow leaves all the way and four flowers on top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/370586508"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/677019588/large.jpg"
+license = "CC BY 4.0"
+author = "Jane Charlen (jane_charlen)"
+sha256 = "1064ac97dd560c2b9c8f8f08f53ba9b09e12941edcf4d1b4824fa49aedcc6cb2"
+width = 768
+height = 1024
+note = "Stem in June, before the flowers: densely set with narrow leaves right round."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/86445073"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/142405420/large.jpg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "df57790f0804f898297da36eca441905e8e6a9ae7b979ab5265a45ca5d060afd"
+width = 683
+height = 1024
+note = "Dark stem with single, arched, lance-shaped leaves, bulbils in their angles, and a big hanging bud."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/16601610"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/25012803/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "William Krueger (wik)"
+sha256 = "096a1e193355b13cc40526d8f895b9c7f6a6d76b510b06f96119d2a9b54b8064"
+width = 576
+height = 1024
+note = "Dark stem of late summer with black bulbils in the angles of the leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/246517909"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/440095495/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Fluit (chrisfluit)"
+sha256 = "27619ccbec2d4a5d641496ef629c9dc42435354a6988948d22dffcb5e864e2a8"
+width = 1024
+height = 768
+note = "One flower held open: broad orange tepals thickly dotted with dark purple, long stamens with dark anthers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/20218670"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/31210613/large.jpeg"
+license = "CC BY 4.0"
+author = "naturewatchwidow (naturewatchwidow)"
+sha256 = "1a1ea22a56b85dbf7df5d2feb5baffe18e67035f782b5f168178ed9be2d24cb8"
+width = 576
+height = 1024
+note = "Two flowers from the front and the side, tepals rolled back, dotted from the middle to near the tip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/171903539"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/298348103/large.jpeg"
+license = "CC BY 4.0"
+author = "mami_t_t (mami_t_t)"
+sha256 = "af4e4e58b08d75431206e02196d8fb5e2543522466bee5335bc21ed5d1be0a0b"
+width = 1024
+height = 768
+note = "Green to orange buds that hang from long stalks, beside open flowers."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.8
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Lilium_lancifolium"
+quote = "the flowers are borne on upright stems that are 80–200 centimetres (31–79 inches) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.18
+source = "https://en.wikipedia.org/wiki/Lilium_lancifolium"
+quote = "bear lanceolate leaves 6–10 cm ( 2 + 1 ⁄ 2 –4 in) long and 1–2 cm ( 3 ⁄ 8 – 3 ⁄ 4 in) broad [the upper end is that of Minnesota Wildflowers, https://www.minnesotawildflowers.info/flower/tiger-lily: \"4 to 7 inches (10 to 18 cm) long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://www.nzflora.info/factsheet/Taxon/Lilium-lancifolium.html"
+quote = "Leaves many, 6–15 × 1–2 cm, dark green, sessile, linear-lanceolate, upper with bulbils in axils"
+
+[[trait]]
+name = "tepal_length"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://www.nzflora.info/factsheet/Taxon/Lilium-lancifolium.html"
+quote = "segments 6–10 cm long, strongly revolute."
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.08
+max = 0.12
+source = "https://www.minnesotawildflowers.info/flower/tiger-lily"
+quote = "Flowers are about 4 inches diameter with 6 red-orange petal-like tepals strongly curved backward, covered in many purplish brown spots [converted, and a fifth either way]"

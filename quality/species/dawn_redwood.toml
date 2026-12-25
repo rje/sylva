@@ -1,0 +1,160 @@
+species = "Metasequoia glyptostroboides"
+genus = "Metasequoia"
+name = "Dawn redwood"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Moist valleys and stream banks in the mountains of Hubei and neighbouring Chongqing and Hunan in China; planted in parks and along roads and canals in all temperate countries."
+spacing_m = [6.0, 9.0]
+
+[look]
+habit = "A tall, strictly straight, deciduous conifer with a narrow, regular, pointed cone of feathery light green, fine and see-through. Grown trees stand on a widened, deeply fluted foot. Old trees get a broader, rounder top."
+branching = "One stem to the top. Slender boughs in no strict rings leave it at rising angles, bend outward and curve up at the ends; below each lies an armpit-like hollow in the trunk. Fine twigs in opposite pairs; the feathery short shoots, two-ranked and also opposite, are shed whole in autumn."
+bark = "Reddish brown to grey-brown, fibrous, peeling in long narrow vertical strips; paler and stringy on old trunks."
+leaves = "Needles flat, soft, straight, 1 to 3 cm long and about 2 mm wide, in opposite pairs and in two ranks along short shoots of 3 to 7 cm, so that each shoot looks like a small feather. Bright fresh green, paler below."
+flowers_fruit = "Pollen cones of 5 to 6 mm in long hanging spikes in early spring before the leaves, only after hot summers. Seed cones round to egg-shaped, 1.5 to 2.5 cm, green then brown, hanging singly on thin leafy stalks."
+seasons = "Needles open bright green in April; rich green in summer; pinkish tan, orange and fox-red in October and November; bare in winter, a regular broom of fine upswept twigs."
+recognise = ["flat soft needles in opposite pairs, on shoots that are opposite too", "narrow, pointed, feathery cone with a dead straight trunk", "fluted, widened foot with stringy red-brown bark", "fox-red autumn colour and bare winter tree"]
+confused_with = "Bald cypress (Taxodium distichum) has alternate needles and shoots, a broader top and woody knees by water. Coast redwood is evergreen with dark, stiff needles. Larch has needles in tufts."
+
+[build]
+closest = "bald_cypress"
+parts = ["trunk", "needle", "cone"]
+hard = "Needles and shoots in opposite pairs; the fluted foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/2100164"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2515053/large.JPG"
+license = "CC BY-SA 4.0"
+author = "harum.koh (harumkoh)"
+sha256 = "de47738191175b00ebaead7985c2082751e707e288977ce583ae24e75a367720"
+width = 1024
+height = 683
+note = "Row of trees in a park: regular, pointed, feathery cones on straight trunks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/349350269"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/637267857/large.jpg"
+license = "CC0 1.0"
+author = "Jack Andrew (wllam)"
+sha256 = "17925a8cca15be466226c766a8cc209c08044f17f6106a31c58c09c3e1566ad4"
+width = 575
+height = 1024
+note = "Old open-grown tree in spring: straight trunk with a widened foot, upswept boughs, thin bright green foliage."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/349350269"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/637267891/large.jpg"
+license = "CC0 1.0"
+author = "Jack Andrew (wllam)"
+sha256 = "44f5da4345998143ecddf8bf60324a28d701b35f0732307fb7c7ead412793c05"
+width = 575
+height = 1024
+note = "Foot of an old trunk: reddish brown, stringy, deeply fluted."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/276953629"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/497314848/large.jpg"
+license = "CC0 1.0"
+author = "dbgi (dbgi)"
+sha256 = "44b3e1391e01437cc14ab29fb8fa59a40463d951dada11107d3a8ce2fc4c3da4"
+width = 576
+height = 1024
+note = "Bark close up: grey-brown, fibrous, in long narrow vertical strips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/373226034"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/682071291/large.jpg"
+license = "CC0 1.0"
+author = "Daniel Atha (danielatha)"
+sha256 = "6101f56ebe631947b4c5b2a9fc58310fef3eb40e09c23739d388357b59c021d4"
+width = 768
+height = 1024
+note = "Flat soft needles in two ranks and in opposite pairs, on shoots that are opposite too."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/244254433"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/435678649/large.jpeg"
+license = "CC BY 4.0"
+author = "Andrew Conboy (conboy)"
+sha256 = "ad25743d247027697860c7619dcc15d9f62cd71ee324997b0234478522948fd0"
+width = 1024
+height = 1024
+note = "Hanging leafy sprays: short feathery shoots on both sides of a thin twig."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/337222843"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612974908/large.jpg"
+license = "CC BY 4.0"
+author = "Michael Nerrie (mnerrie)"
+sha256 = "3306dcf85759db3daf91694240f0bd7300d5c9d5ee8e8caf53b7e43601c03fd0"
+width = 360
+height = 540
+note = "Leafless in snow: a straight stem with fine, upswept, regular twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/337222843"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612962954/large.jpg"
+license = "CC BY 4.0"
+author = "Michael Nerrie (mnerrie)"
+sha256 = "8aed55c47af84b754280b1cc71555caca42750a9dd830e901481b039c74fc7bf"
+width = 1024
+height = 1024
+note = "Ripe cones: small round, brown, with scales like lips, on long bare stalks."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.9
+max = 30.5
+source = "https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/"
+quote = "Height: 62 ft. 0 in. - 100 ft. 0 in. [converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.57
+max = 7.62
+source = "https://plants.ces.ncsu.edu/plants/metasequoia-glyptostroboides/"
+quote = "Width: 15 ft. 0 in. - 25 ft. 0 in. [converted]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.45
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Metasequoia_glyptostroboides"
+quote = "The average size was 27 m (89 ft) tall and 0.45–0.9 m (1.5–3.0 ft) wide at breast height"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Metasequoia_glyptostroboides"
+quote = "Metasequoia glyptostroboides leaves are opposite, 1–3 cm (0.39–1.18 in) long, and bright fresh green, turning a foxy reddish brown in autumn."
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Metasequoia_glyptostroboides"
+quote = "The cones are globose to ovoid, 1.5–2.5 cm (0.59–0.98 in) in diameter with 16–28 scales"
+
+[[trait]]
+name = "short_shoot_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://www.treesandshrubsonline.org/articles/metasequoia/metasequoia-glyptostroboides/"
+quote = "resembling compound leaves, ovate-elliptic in outline 3–7 × 1.5–4 cm"

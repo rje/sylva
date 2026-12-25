@@ -1,0 +1,152 @@
+# Sylva Species Recipe — Ginger (Zingiber officinale) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/ginger_plant.toml.
+id = "ginger_plant"
+display_name = "Ginger (Zingiber officinale)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 31177
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.85                      # top of the tallest stem (m)
+crown_radius = 0.38
+crown_base = 0.0
+trunk_radius = 0.0068                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.1
+rate = 0.8
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.29, 0.09]
+crevice_color = [0.11, 0.1595, 0.0495]
+upper_color = [0.2, 0.29, 0.09]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.235
+leaf_width = 0.0195
+twig_length = 0.3
+summer_color = [0.05, 0.14, 0.026]
+spring_color = [0.1, 0.22, 0.04]
+autumn_color = [0.3, 0.3, 0.07]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.42
+
+# A close clump of reed-like shoots, each a flat ladder of narrow leaves, with a few low cones on scaly stalks of their own.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "cut"]
+dry_color = [0.16, 0.22, 0.05]
+ripe_dry = 0.45
+foot = 0.13
+veins = [9.0, 0.6, 0.7]
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.30], [0.08, 0.08, 0.72], [0.24, 0.24, 1.0], [0.50, 0.50, 0.93], [0.74, 0.74, 0.62], [0.91, 0.91, 0.23], [1.0, 1.0, 0.0]]
+bend = 38.0
+late = 1.7
+fold = 20.0
+wave = [2.0, 0.05]
+twist = 14.0
+rib_color = [0.14, 0.26, 0.07]
+rib = [0.8, 0.35]
+grid = [13, 3]
+
+[forb.leaf.scale]
+size = [0.030, 0.014]
+outline = [[0.0, 0.0, 0.9], [0.5, 0.5, 1.0], [0.85, 0.85, 0.6], [1.0, 1.0, 0.0]]
+bend = -8.0
+fold = 50.0
+grid = [4, 2]
+
+[[forb.stem]]                      # leafy shoots
+count = 19.0
+height = [0.58, 1.0]
+radius = [1.0, 0.22]
+color = [0.19, 0.29, 0.09]
+lean = [2.0, 15.0]
+bow = 14.0
+bow_span = [0.25, 1.0]
+crooked = 0.008
+always = true
+variants = 3
+leaves = [{ leaf = "blade", count = 17.0, order = "ranks", span = [0.20, 1.0], rise = [30.0, 72.0], scale = [0.7, 1.05, 0.8], sheath = 1.3 }]
+
+[[forb.stem]]                      # flower stalks, low among the shoots
+count = 3.0
+height = [0.15, 0.20]
+radius = [0.62, 0.95]
+color = [0.24, 0.30, 0.12]
+ring = [0.5, 1.0]
+lean = [4.0, 14.0]
+bow = 3.0
+variants = 2
+leaves = [{ leaf = "scale", count = 7.0, order = "ranks", span = [0.04, 0.90], rise = [82.0, 84.0], scale = [0.9, 1.0, 1.0] }]
+[[forb.stem.head]]
+kind = "single"
+open = "cone"
+stray = 4.0
+
+[[forb.bloom.cone.solid]]          # the axis
+profile = [[0.0050, -0.006], [0.0066, 0.002], [0.0072, 0.024], [0.0045, 0.045], [0.001, 0.052]]
+sides = 10
+color = [0.28, 0.36, 0.13]
+[[forb.bloom.cone.petals]]         # overlapping bracts
+count = 24.0
+spiral = true
+size = [0.024, 0.020]
+scale = [1.0, 0.8]
+shape = [[0.0, 0.62], [0.3, 0.96], [0.6, 1.0], [0.85, 0.66], [1.0, 0.10]]
+radius = [0.0062, 0.0028]
+height = [0.000, 0.040]
+rise = [58.0, 80.0]
+bend = [-22.0, -8.0]
+cup = 48.0
+color = [0.15, 0.27, 0.07]
+foot_color = [0.12, 0.23, 0.06]
+edge_color = [0.40, 0.44, 0.20]
+grid = [6, 5]
+[[forb.bloom.cone.petals]]         # one or two flowers at a time: pale yellow lobes
+count = 6.0
+at = [30.0, 48.0, 66.0, 190.0, 208.0, 226.0]
+size = [0.021, 0.0065]
+shape = [[0.0, 0.5], [0.4, 0.95], [0.75, 0.8], [1.0, 0.1]]
+radius = [0.0085, 0.0085]
+height = [0.030, 0.030]
+rise = [52.0, 52.0]
+bend = [70.0, 70.0]
+cup = 20.0
+color = [0.74, 0.68, 0.30]
+grid = [6, 3]
+[[forb.bloom.cone.petals]]         # and their dark purple, cream-dotted lips
+count = 2.0
+at = [48.0, 208.0]
+size = [0.019, 0.013]
+shape = [[0.0, 0.35], [0.4, 0.8], [0.72, 1.0], [1.0, 0.45]]
+radius = [0.0095, 0.0095]
+height = [0.027, 0.027]
+rise = [30.0, 30.0]
+bend = [62.0, 62.0]
+cup = 18.0
+color = [0.15, 0.020, 0.055]
+foot_color = [0.62, 0.54, 0.28]
+spots = { count = 16, size = 0.0006, from = 0.25, to = 0.95, reach = 0.85, color = [0.66, 0.58, 0.34] }
+grid = [6, 5]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.6, 1.1]
+leaf_length = [0.20, 0.275]
+leaf_width = [0.0182, 0.02]
+stem_count = [14, 24]
