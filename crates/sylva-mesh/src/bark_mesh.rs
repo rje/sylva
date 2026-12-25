@@ -592,7 +592,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             let placed: Vec<(Vec3, Vec3, Wrapped)> = compute_rmf_frames(&r_pts, up_hint).iter().zip(&r_pts).map(|(f, p)| wrap.ring(*p, f.0)).collect();
             let frames: Vec<(Vec3, Vec3, Vec3)> = placed.iter().map(|(r, s, _)| (r.cross(*s), *r, *s)).collect();
             let total_s = r_s.last().copied().unwrap_or(1.0).max(0.01);
-            let bumps = &fork_bumps[i];
+            // Where others leave it, as distances along the branch: counted in points, or in height, a bend would shift them.
+            let bumps: Vec<(f32, f32, Vec3)> = fork_bumps[i].iter().map(|&(t, r, out)| (wrap.along_at(graph.branches.sample(bid, t).0), r, out)).collect();
             let mut m = MeshData::default();
             // Taper continuing RMF bough entry gently inside SDF collar sleeve (eliminates triangular crotch flap!)
             let is_bough_sdf_trim = sdf_trimmed && !is_trunk;
@@ -618,7 +619,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             let trunk_top_y = raw_pts.last().copied().unwrap_or(Vec3::Y).y.max(0.5);
             let path = |p: &[Vec3]| p.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>().max(1e-3);
             let own_length = path(raw_pts);
-            // The parent, and how far along this branch its bark still has a say.
+            // Whether it has come clear of its parent, and its share of its own thickness there.
+            let (mut clear, mut seat) = (false, 1.0f32);
             for (ri, &p) in r_pts.iter().enumerate() {
                 let t = ri as f32 / (r_pts.len() - 1).max(1) as f32;
                 let (_tan, r_vec, s_vec) = frames[ri];
@@ -673,16 +675,11 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     let mut local_r = rad;
 
                     // Localized directional parent collar swell ONLY on child's exit side!
-                    let t_orig = if sdf_trimmed && is_trunk {
-                        (p.y / trunk_top_y).clamp(0.0, 1.0)
-                    } else {
-                        t
-                    };
                     let mut fork_scar_w = 0.0f32;
                     let seamless = if is_trunk && sdf_trimmed { recipe.collar.seamless } else { 0.0 };
                     let set_in = if seamless > 0.0 { crate::mushroom::smooth((r_s[ri] - 0.1) / seamless) } else { 1.0 };
-                    for &(bt, cr, exit_dir) in bumps {
-                        let d = (t_orig - bt).abs();
+                    for &(from, cr, exit_dir) in &bumps {
+                        let d = (place.along - from).abs() / own_length;
                         // A limb swells its parent for a few of its own widths, not for a share of the whole tree.
                         let span = (cr * 6.0 / own_length).min(0.115);
                         if d < span {
@@ -962,8 +959,15 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     && r_s[ri] < near
                 {
                     let (middle, from) = (p + origin_shift, m.positions.len() - ring_stride);
-                    let k = fit(&m.positions[from..], middle, |q| seated(parent, at, near, out, foot, q));
-                    m.positions[from..].iter_mut().for_each(|q| *q = middle + (*q - middle) * k);
+                    // Once clear of its parent a branch may go where it likes, even sideways along it.
+                    let (axis, _, room) = parent.near(at, near, middle);
+                    clear |= middle.distance(axis) > room * 1.3 + rad;
+                    let gain = if ri > 0 { (r_s[ri] - r_s[ri - 1]) / rad.max(1e-3) * 0.5 } else { 1.0 };
+                    let k = if clear { 1.0 } else { fit(&m.positions[from..], middle, |q| seated(parent, at, near, out, foot, q)) };
+                    // It wins back its thickness by and by, and so does one that runs along its parent for good.
+                    let past = crate::mushroom::smooth(r_s[ri] / near * 2.0 - 1.0);
+                    seat = if clear { (seat + gain).min(1.0) } else { k + (1.0 - k) * past };
+                    m.positions[from..].iter_mut().for_each(|q| *q = middle + (*q - middle) * seat);
                 }
             }
 
@@ -1388,6 +1392,53 @@ mod tests {
     use super::*;
 
     /// The top of this birch bends over and hangs well below its highest point. All of it has bark.
+    fn hollow_tree(k: u64) -> (PlantGraph, Vec<Vec3>) {
+        let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/twisted_hollow_tree.toml")).unwrap();
+        let seed = recipe.default_seed + k * 7919;
+        let recipe = recipe.individual(seed);
+        let graph = sylva_growth::grow_plant(&recipe, seed, recipe.age, recipe.season);
+        let bark = build_skeleton_mesh(&graph, &recipe, &WindTable::new(&graph, &[]), false).positions;
+        (graph, bark)
+    }
+
+    #[test]
+    fn a_limb_that_turns_beside_its_parent_is_not_pinched() {
+        let (graph, bark) = hollow_tree(2);
+        let mut seen = 0;
+        for i in (1..graph.branches.len()).filter(|&i| graph.branches.order[i] == 1) {
+            let id = BranchId(i as u32);
+            let (pts, rads) = (graph.branches.points(id), graph.branches.radii(id));
+            // Limbs, not the legs, once they are well out of the trunk.
+            if pts[pts.len() - 1].y < pts[0].y || rads[0] < 0.05 {
+                continue;
+            }
+            for step in 0..100 {
+                let (at, along, thick) = graph.branches.sample(id, step as f32 / 200.0);
+                if at.distance(pts[0]) < 0.55 {
+                    continue;
+                }
+                // Rings of bark are at most 5 cm apart on these limbs.
+                let far = bark.iter().map(|q| *q - at).filter(|d| d.dot(along).abs() < 0.04).map(|d| d.length() / thick);
+                let round = far.filter(|d| (0.6..1.7).contains(d)).count();
+                assert!(round >= 10, "limb {i} has {round} points of bark at {at:.2}, where it is {thick:.3} thick");
+                seen += 1;
+            }
+        }
+        assert!(seen > 20, "{seen}");
+    }
+
+    #[test]
+    fn a_trunk_swells_only_where_limbs_leave_it() {
+        // The trunk is the first of the legs here, and bends over into a limb: its height says little about how far along it one is.
+        let (graph, bark) = hollow_tree(0);
+        let (pts, rads) = (graph.branches.points(BranchId(0)), graph.branches.radii(BranchId(0)));
+        for k in (3..pts.len()).filter(|&k| (2.6..3.6).contains(&pts[k].y) && rads[k] < 0.2) {
+            let out = (pts[k] * Vec3::new(1.0, 0.0, 1.0)).normalize();
+            let reach = bark.iter().map(|q| *q - pts[k]).filter(|d| d.y.abs() < 0.04 && d.length() < 0.5).map(|d| d.dot(out)).fold(0.0, f32::max);
+            assert!(reach < 0.25, "the leg reaches {reach:.3} outward at {:.2}, and is {:.3} thick", pts[k], rads[k]);
+        }
+    }
+
     #[test]
     fn a_trunk_that_bends_over_is_drawn_whole() {
         let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/silver_birch.toml")).unwrap();

@@ -135,6 +135,12 @@ impl BranchWrap {
         (self.along[i] + ds * t, v)
     }
 
+    /// How far along the branch the place on its middle nearest to `p` is.
+    pub fn along_at(&self, p: Vec3) -> f32 {
+        let (i, t) = self.nearest(p);
+        self.at(i, t).0
+    }
+
     /// Where a point on the bark lies.
     pub fn project(&self, p: Vec3) -> Wrapped {
         let (i, t) = self.nearest(p);

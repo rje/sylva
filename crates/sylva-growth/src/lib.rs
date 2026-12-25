@@ -320,6 +320,25 @@ mod tests {
     }
 
     #[test]
+    fn legs_join_below_the_lowest_limb() {
+        let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/twisted_hollow_tree.toml")).unwrap();
+        for k in 0..6 {
+            let seed = recipe.default_seed + k * 7919;
+            let b = grow_plant(&recipe.individual(seed), seed, 1.0, Season::Summer).branches;
+            let ends = |i: usize| { let p = b.points(sylva_core::BranchId(i as u32)); (p[0], p[p.len() - 1]) };
+            let boughs = (1..b.len()).filter(|&i| b.order[i] == 1);
+            let (legs, limbs): (Vec<usize>, Vec<usize>) = boughs.partition(|&i| ends(i).1.y < 0.0);
+            let lowest = limbs.iter().map(|&i| ends(i).0.y).fold(f32::MAX, f32::min);
+            assert_eq!(legs.len(), 14);
+            for i in legs {
+                let (top, on) = (ends(i).0, b.sample(b.parent[i].unwrap(), b.parent_t[i]));
+                assert!(top.y < lowest, "plant {k}: leg {i} starts at {} and the lowest limb at {lowest}", top.y);
+                assert!((on.0.y - top.y).abs() < 0.05 && on.0.distance(top) < on.2, "plant {k}: leg {i} starts at {top:.2}, and its place on the trunk is {:.2}", on.0);
+            }
+        }
+    }
+
+    #[test]
     fn growth_is_deterministic_across_seeds_and_runs() {
         let r = test_recipe(GrowthSolver::PalubickiSelfOrg);
         let a = grow_plant(&r, 77, 1.0, Season::Summer);

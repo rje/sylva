@@ -55,6 +55,17 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
 
     straighten(&mut nodes, &radius);
 
+    // Legs are one trunk below the lowest limb. Where that leaves low, they join sooner.
+    let mut fork = nodes[0].kids[0];
+    while let [next] = nodes[fork].kids[..] {
+        fork = next;
+    }
+    let fork = nodes[fork].at.y;
+    let legs_of = form.legs.as_ref().map(|l| {
+        let share = (fork * 0.94 / (l.top.max(l.join * 1.01) * grown.min(1.0))).min(1.0);
+        sylva_core::LegForm { join: l.join * share, top: l.top * share, ..l.clone() }
+    });
+
     // Follow the thickest child as the same branch; the others start branches of their own.
     let up_hint = |d: Vec3| if d.y.abs() < 0.9 { Vec3::Y } else { Vec3::Z };
     let mut queue = std::collections::VecDeque::from([(0usize, 1usize, None::<(BranchId, f32)>, 0u8)]);
@@ -73,22 +84,25 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
                 *r *= (1.0 - form.taper * (p.y / height).clamp(0.0, 1.0)) * (1.0 + g.root_flare * 0.45 * (-p.y / (r_base * 2.2)).exp());
             }
         }
-        if on.is_none() && let Some(form) = &form.legs {
+        if on.is_none() && let Some(form) = &legs_of {
             // The trunk itself is the first leg, up to where the legs meet.
             let (scale, start) = (grown.min(1.0), leg_start(root));
             for (p, r) in pts.iter_mut().zip(&mut rads) {
                 let s = p.y / (form.join * scale);
                 let away = 1.0 - smooth((s - 1.0) * 4.0);
+                let leg = leg_radius(form, scale, p.y);
+                // It widens only as it comes in to the middle. On its way there it would stick out between the other legs.
+                let room = leg + form.ring[1] * scale * (1.0 - away) + *r * smooth((s - 1.15) * 6.0);
                 *p += leg_offset(form, scale, start, p.y) * away;
-                *r = lerp(leg_radius(form, scale, p.y), *r, smooth((s - 0.8) * 2.5));
+                *r = lerp(leg, *r, smooth((s - 0.8) * 2.5)).min(room);
             }
         }
-        if let Some(form) = &form.legs && order < 2 {
+        if let Some(form) = &legs_of && order < 2 {
             // The trunk flows into its limbs, however thin the shoots they feed.
             // Further up the trunk is thin itself, and a limb is never stouter than what carries it.
             let mut wide = on.filter(|_| order > 0).map_or(0.0, |(on, t)| (r_base * form.shoulder).min(graph.branches.sample(on, t).2 * 0.84));
             for k in 1..rads.len() {
-                if order == 0 && pts[k].y > form.join * grown.min(1.0) * 1.3 {
+                if order == 0 && pts[k].y > fork.min(form.join * grown.min(1.0) * 1.3) {
                     wide = f32::max(wide, rads[k - 1]);
                 }
                 wide -= pts[k].distance(pts[k - 1]) * 0.22;
@@ -120,7 +134,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         if order == 0 && grown > 0.3 {
             crate::add_exposed_roots(&mut graph, recipe, root, age);
             strands(&mut graph, recipe, root, r_base, age);
-            if let Some(form) = &form.legs {
+            if let Some(form) = &legs_of {
                 let axis: Vec<Vec3> = path.iter().filter_map(|&i| nodes.get(i)).map(|n| n.at).collect();
                 legs(&mut graph, form, root, &axis, grown.min(1.0), age);
             }
@@ -171,9 +185,14 @@ fn legs(graph: &mut PlantGraph, form: &sylva_core::LegForm, root: LineageId, axi
     let start = leg_start(root);
     let (join, high) = (form.join * scale, axis.last().map_or(0.0, |p| p.y));
     let top = (form.top * scale).min(high * 0.95);
-    let middle = |y: f32| {
+    // The piece of the trunk that passes height `y`, and how far along it.
+    let level = |y: f32| {
         let k = axis.iter().position(|p| p.y > y).unwrap_or(axis.len() - 1).max(1);
-        axis[k - 1].lerp(axis[k], ((y - axis[k - 1].y) / (axis[k].y - axis[k - 1].y).max(1e-4)).clamp(0.0, 1.0))
+        (k, ((y - axis[k - 1].y) / (axis[k].y - axis[k - 1].y).max(1e-4)).clamp(0.0, 1.0))
+    };
+    let middle = |y: f32| {
+        let (k, u) = level(y);
+        axis[k - 1].lerp(axis[k], u)
     };
     let steps = 28;
     for i in 0..form.count {
@@ -200,7 +219,8 @@ fn legs(graph: &mut PlantGraph, form: &sylva_core::LegForm, root: LineageId, axi
                 pts.push(middle(above).with_y(y) + out * sink + side);
                 rads.push(thick);
             }
-            let t = (top / high.max(0.01)).clamp(0.0, 1.0);
+            let (piece, u) = level(top);
+            let t = ((piece - 1) as f32 + u) / (axis.len() - 1) as f32;
             graph.branches.push_branch(root.child(i * 8 + lane, 0x1E62), Some(BranchId(0)), t, 1, BranchRole::Bough, age, 0.5, 0.2, &pts, &rads, &vec![Vec3::X; steps]);
         }
     }
