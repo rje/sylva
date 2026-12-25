@@ -1,0 +1,154 @@
+species = "Tamarindus indica"
+genus = "Tamarindus"
+name = "Tamarind"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Dry savannas and monsoon regions; from Africa, but naturalised and planted in India and Southeast Asia since antiquity, along roads, in villages and at temples."
+spacing_m = [10.0, 15.0]
+
+[look]
+habit = "A large, long-lived, evergreen tree with a short, very thick trunk and a dense, wide, rounded, dome-shaped crown whose fine foliage lies in soft, heavy, drooping billows. The lower boughs hang near the ground when no cattle browse them."
+branching = "The trunk parts 1 to 3 m up into several massive limbs that spread wide and bend; outer branches are thin, tough and hang at their ends."
+bark = "Dark grey-brown, thick, rough, broken by lengthwise fissures and cross cracks into small scaly blocks."
+leaves = "Pinnate, 7 to 13 cm long and up to 5 cm wide, with 8 to 16 pairs of small leaflets and none at the end. Leaflets narrowly oblong with parallel sides, blunt at both ends, 10 to 35 mm by 5 to 10 mm, smooth-edged, dull bright green, paler below; they fold together at night."
+flowers_fruit = "Small loose sprays with a few flowers of about 2.5 to 3 cm, cream to yellow with brown-red veins; red buds. Hanging, thick, curved, brown pods up to 14 cm long and up to 4 cm across, knobbly, with a brittle, scurfy, cinnamon-brown shell."
+seasons = "Evergreen; the new leaves of spring are light green, some trees thin out in the dry season. Flowers May to July, pods hang from autumn and ripen brown from December to March."
+recognise = ["cinnamon-brown, knobbly, curved, thick pods that hang singly or in small bunches", "fine feathery leaves with blunt, narrow leaflets", "dense, wide, billowing dome on a very short thick trunk", "dark, rough bark in small blocks"]
+confused_with = "Rain tree (Samanea saman) is flatter and wider, with leaves divided twice and pink powder-puffs. Carob has large, round, leathery leaflets and flat, dark, smooth pods."
+
+[build]
+closest = "rain_tree"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "The knobbly pods: a pod can be bent here, but not pinched between its seeds. The very fine leaflets make the crown heavy in triangles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/266862110"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/479506325/large.jpeg"
+license = "CC BY 4.0"
+author = "Raja Sekhar Chimirala (raja_sekhar)"
+sha256 = "e999296d0216507c58a4dae9c576f4c2954cb35fd2307936f32e836e92fea592"
+width = 768
+height = 1024
+note = "Grown tree in a park: rounded, dense, fine-textured crown on a bare, thick trunk with wide limbs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/334974945"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/608434723/large.jpg"
+license = "CC0 1.0"
+author = "Sushant More (sushantmore)"
+sha256 = "22d924ba7d7687b4bdac2cd7044a424b31b7eb08f83758db40d45b665b8b91d4"
+width = 1024
+height = 683
+note = "Short, thick, straight trunk that parts at about 3 m; dark grey-brown bark in small blocks and long cracks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/12919992"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/18769079/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Andrew Hankey (andrew_hankey)"
+sha256 = "5bdaa50fb98560ef233653794aeef6dd93a27cbdd750aa35e158c266d2f73860"
+width = 1024
+height = 686
+note = "Hanging sprays of fine leaves with blunt, parallel-sided leaflets, yellow-green when young, red buds and cream flowers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/321030761"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/580527782/large.jpg"
+license = "CC0 1.0"
+author = "Lynn Harper (lynnharper)"
+sha256 = "5e58ec72909bf9bc3e1bb8bd4a53fe183e80f026e2ab24ffefd31701dbc1df5f"
+width = 1024
+height = 768
+note = "Ripe pods: thick, cinnamon-brown, scurfy, pinched between the seeds, among the small leaflets."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/334974945"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/608434728/large.jpg"
+license = "CC0 1.0"
+author = "Sushant More (sushantmore)"
+sha256 = "97180104c30df885ffdc277a0b0f35bcadd9e4cac97319ac5c686189d07ecd0c"
+width = 1024
+height = 683
+note = "Many pale brown pods that hang in small bunches from the outer twigs."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/113742950"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192141830/large.jpg"
+license = "CC BY 4.0"
+author = "Yoav Daniel Bar-Ness (yoavdanielbarness)"
+sha256 = "70af118b13754d49ba6703a69cd74f1613ede3a30e5f99c0e001394b72bc7641"
+width = 768
+height = 1024
+note = "Very old tree: several huge limbs from one short, dark, ridged foot."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 30.0
+source = "https://plantuse.plantnet.org/en/Tamarindus_indica_(PROSEA)"
+quote = "A large evergreen tree, up to 30 m tall, bole usually 1-2 m long, up to 2 m diameter [the lower end is a judgement for a grown tree]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 8.0
+max = 16.0
+source = "https://en.wikipedia.org/wiki/Tamarind"
+quote = "The crown has an irregular, vase -shaped outline of dense foliage up to 12 m (39 ft) wide [the photos show old trees that are wider, so the upper end is raised to 16 m; the lower end is a judgement]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.5
+max = 2.0
+source = "https://plantuse.plantnet.org/en/Tamarindus_indica_(PROSEA)"
+quote = "bole usually 1-2 m long, up to 2 m diameter [the lower end is a judgement]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.13
+source = "https://plantuse.plantnet.org/en/Tamarindus_indica_(PROSEA)"
+quote = "blade suboblong in outline, up to 13 cm × 5 cm, with 8-16 pairs of leaflets [the lower end is a judgement from the photos]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.01
+max = 0.035
+source = "https://plantuse.plantnet.org/en/Tamarindus_indica_(PROSEA)"
+quote = "leaflets narrowly oblong, 1-3.5 cm × 0.5-1 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://plantuse.plantnet.org/en/Tamarindus_indica_(PROSEA)"
+quote = "leaflets narrowly oblong, 1-3.5 cm × 0.5-1 cm"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 8
+max = 16
+source = "https://plantuse.plantnet.org/en/Tamarindus_indica_(PROSEA)"
+quote = "with 8-16 pairs of leaflets"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://tropical.theferns.info/viewtropical.php?id=Tamarindus+indica"
+quote = "The pods are 5 - 15cm long"
