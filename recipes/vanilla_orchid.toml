@@ -1,0 +1,274 @@
+# Vanilla (Vanilla planifolia). A thick, juicy, jointed green stem that climbs a small tree trunk, the part named post, holds on with pale roots and hangs down again in loops, with one flat fleshy leaf at every joint, greenish-yellow orchid flowers and bunches of long green pods.
+# Sizes come from the sources in quality/species/vanilla_orchid.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "vanilla_orchid"
+display_name = "Vanilla (Vanilla planifolia)"
+family = "vine"
+solver = "palm"
+default_seed = 61307
+season = "spring"
+accent_roughness = 0.45
+
+[growth]
+height = 2.45
+crown_radius = 0.45
+crown_base = 0.0
+trunk_radius = 0.007
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 0.6
+gust = 0.25
+
+[bark]
+style = "smooth_grey"
+base_color = [0.24, 0.2, 0.15]
+crevice_color = [0.12, 0.1, 0.075]
+upper_color = [0.24, 0.2, 0.15]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.168
+leaf_width = 0.058
+twig_length = 0.3
+summer_color = [0.055, 0.135, 0.028]
+spring_color = [0.055, 0.135, 0.028]
+autumn_color = [0.055, 0.135, 0.028]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.3
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [2.1, 3.3]
+
+[assembly]
+veins = "plain"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "post", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 0] },
+  { part = "vine", arrange = "ground", count = [[5, 5]], reach = [0.03, 0.06], raise = [-0.02, -0.02], lean = [0, 1], jitter = 0.3 },
+]
+
+# The support: the cut trunk of a shade tree.
+[[assembly.part]]
+name = "post"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 2.3
+width = 0.1
+outline = [[0.0, 1.3], [0.05, 1.08], [0.5, 1.0], [0.992, 0.88], [1.0, 0.8]]
+lumps = [0.04, 3]
+sides = 22
+rings = 40
+color = [0.235, 0.2, 0.15]
+top_color = [0.42, 0.43, 0.36]
+top = [0.3, 0.3]
+mottle = 0.6
+grows = [{ part = "loop", count = [[10, 11]], from = 0.8, to = 0.985, turn = 137.5, lean = [38, 66], size = [0.75, 1.0], sink = 0.5, jitter = 0.5, inherit = false, age = 0.3 }]
+
+[[assembly.part]]
+name = "vine"
+shape = "stem"
+material = "leaf"
+variants = 0
+stretch = true
+length = 2.28
+width = 0.0125
+uneven = 0.2
+outline = [[0.0, 1.0], [0.8, 1.0], [1.0, 0.6]]
+coil = { turns = [0.8, 2.1], width = [0.122, 0.104], free = 0.02 }
+joints = { every = [0.09, 0.13], depth = -0.12, wide = 0.14 }
+sides = 8
+rings = 120
+color = [0.085, 0.165, 0.035]
+grows = [
+  { part = "leaf", count = [[24, 26]], from = 0.04, to = 1.0, turn = 164, rise = [-34, 38], size = [0.75, 1.05], sink = 0.3, jitter = 0.45, inherit = false },
+  { part = "root", count = [[17, 19]], from = 0.03, to = 0.98, turn = 164, lean = [80, 110], size = [0.6, 1.0], sink = 0.3, jitter = 0.6, inherit = false },
+  { part = "flower_spike", count = [[2, 3]], from = 0.4, to = 0.95, turn = 137.5, rise = [0, 40], sink = 0.2, jitter = 0.6, inherit = false, age = 0.5, seasons = ["spring"] },
+  { part = "pod_stalk", count = [[2, 2]], from = 0.35, to = 0.9, turn = 137.5, rise = [-84, -50], sink = 0.2, jitter = 0.6, inherit = false, age = 0.5 },
+]
+
+# Growers bring the vine back down over the top; it then hangs free.
+[[assembly.part]]
+name = "loop"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 1.5
+width = 0.0125
+uneven = 0.5
+outline = [[0.0, 1.0], [0.8, 0.95], [1.0, 0.5]]
+joints = { every = [0.09, 0.13], depth = -0.12, wide = 0.14 }
+curl = [-125, -150]
+curl_at = [0.0, 0.42]
+wiggle = 13
+sides = 8
+rings = 80
+color = [0.085, 0.165, 0.035]
+grows = [
+  { part = "leaf", count = [[17, 18]], from = 0.04, to = 1.0, turn = 180, rise = [-68, -8], size = [0.75, 1.05], sink = 0.3, jitter = 0.4, inherit = false },
+  { part = "free_root", count = [[4, 5]], from = 0.2, to = 0.95, turn = 180, rise = [-80, -20], size = [0.4, 1.0], sink = 0.3, jitter = 0.7, inherit = false },
+  { part = "flower_spike", count = [[2, 3]], from = 0.2, to = 0.8, turn = 137.5, rise = [-10, 40], chance = 0.6, sink = 0.2, jitter = 0.6, inherit = false, age = 0.5, seasons = ["spring"] },
+  { part = "pod_stalk", count = [[1, 2]], from = 0.2, to = 0.75, turn = 137.5, rise = [-84, -50], sink = 0.2, jitter = 0.6, inherit = false, age = 0.5 },
+]
+
+# Thick, flat and stiff, with a short twisted foot and no visible side veins.
+[[assembly.part]]
+name = "leaf"
+shape = "blade"
+material = "leaf"
+variants = 9
+length = 0.168
+width = 0.058
+uneven = 0.3
+outline = [[0.0, 0.16], [0.05, 0.2], [0.14, 0.52], [0.3, 0.88], [0.48, 1.0], [0.68, 0.9], [0.85, 0.56], [0.95, 0.2], [1.0, 0.02]]
+thickness = [[0.0, 0.08], [0.3, 0.05], [1.0, 0.03]]
+hollow = [16, 8]
+curl = [-6, -34]
+sides = 8
+rings = 12
+color = [0.055, 0.14, 0.028]
+old_color = [0.07, 0.145, 0.03]
+under_color = [0.10, 0.19, 0.05]
+mottle = 0.1
+
+# Pale roots that lie on the bark and clasp it.
+[[assembly.part]]
+name = "root"
+shape = "stem"
+material = "bark"
+variants = 6
+length = 0.07
+width = 0.0028
+uneven = 0.5
+curl = [60, 100]
+wiggle = 12
+outline = [[0.0, 1.1], [1.0, 0.4]]
+sides = 5
+rings = 7
+color = [0.42, 0.42, 0.33]
+
+[[assembly.part]]
+name = "free_root"
+shape = "stem"
+material = "bark"
+variants = 5
+length = 0.14
+width = 0.0028
+uneven = 0.6
+wiggle = 16
+outline = [[0.0, 1.1], [1.0, 0.4]]
+sides = 5
+rings = 8
+color = [0.36, 0.42, 0.25]
+tip_color = [0.28, 0.36, 0.08]
+tip_from = 0.8
+
+[[assembly.part]]
+name = "flower_spike"
+shape = "stem"
+material = "leaf"
+variants = 6
+length = 0.065
+width = 0.0072
+curl = [20, 40]
+outline = [[0.0, 1.0], [1.0, 0.7]]
+sides = 7
+rings = 6
+color = [0.13, 0.21, 0.05]
+grows = [
+  { part = "ovary", count = [[1, 2]], from = 0.55, to = 0.75, turn = 150, lean = [60, 80], sink = 0.3, jitter = 0.4, bake = true },
+  { part = "bud", count = [[7, 9]], from = 0.72, to = 1.0, turn = 137.5, lean = [12, 60], size = [0.55, 1.0], sink = 0.3, jitter = 0.3, bake = true },
+]
+
+[[assembly.part]]
+name = "bud"
+shape = "stem"
+material = "flesh"
+length = 0.05
+width = 0.0095
+curl = [20, 34]
+outline = [[0.0, 0.4], [0.45, 0.5], [0.7, 1.0], [0.9, 0.7], [1.0, 0.1]]
+sides = 6
+rings = 7
+color = [0.20, 0.30, 0.06]
+
+# The future pod carries the flower on its end.
+[[assembly.part]]
+name = "ovary"
+shape = "stem"
+material = "leaf"
+length = 0.042
+width = 0.0052
+curl = [20, 20]
+sides = 6
+rings = 5
+color = [0.17, 0.26, 0.06]
+grows = [
+  { part = "sepal", arrange = "whorl", count = [[5, 5]], from = 0.98, to = 0.98, lean = [46, 60], sink = 0.4, jitter = 0.15, bake = true },
+  { part = "lip", arrange = "tip", lean = [0, 6], sink = 0.3, bake = true },
+]
+
+[[assembly.part]]
+name = "sepal"
+shape = "paddle"
+material = "flesh"
+length = 0.056
+width = 0.0135
+uneven = 0.12
+outline = [[0.0, 0.35], [0.3, 0.75], [0.62, 1.0], [0.85, 0.72], [1.0, 0.1]]
+thickness = [[0.0, 0.05]]
+hollow = [40, 30]
+curl = [6, -10]
+sides = 3
+rings = 7
+color = [0.46, 0.56, 0.14]
+under_color = [0.38, 0.50, 0.12]
+
+# A trumpet with a frilled mouth.
+[[assembly.part]]
+name = "lip"
+shape = "turned"
+material = "flesh"
+length = 0.045
+width = 0.026
+profile = [[0.0, 0.0], [0.2, 0.0], [0.34, 0.3], [0.56, 0.7], [1.0, 1.0], [0.5, 0.74], [0.28, 0.36], [0.0, 0.2]]
+wave = [7, 0.07]
+sides = 21
+rings = 12
+color = [0.56, 0.58, 0.16]
+tip_color = [0.60, 0.42, 0.04]
+tip_from = 0.7
+
+[[assembly.part]]
+name = "pod_stalk"
+shape = "stem"
+material = "leaf"
+variants = 6
+length = 0.06
+width = 0.0075
+seek = -1.0
+sides = 7
+rings = 5
+color = [0.13, 0.2, 0.05]
+grows = [{ part = "pod", count = [[7, 9]], from = 0.45, to = 1.0, turn = 137.5, lean = [4, 26], size = [0.72, 1.0], sink = 0.3, jitter = 0.4, bake = true }]
+
+[[assembly.part]]
+name = "pod"
+shape = "stem"
+material = "flesh"
+length = 0.165
+width = 0.0098
+uneven = 0.3
+curl = [0, 22]
+outline = [[0.0, 0.42], [0.08, 0.62], [0.3, 0.95], [0.7, 1.0], [0.94, 0.9], [1.0, 0.45]]
+sides = 6
+rings = 9
+color = [0.10, 0.19, 0.035]
