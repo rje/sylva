@@ -1,0 +1,138 @@
+species = "Cercis siliquastrum"
+genus = "Cercis"
+name = "Judas tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry rocky hillsides, open woods and stream banks from the eastern Mediterranean to Iran; planted in streets and gardens all round the Mediterranean."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A small tree, often with several stems or a short crooked leaning trunk, with a wide, irregular, rounded to flat-topped crown about as broad as it is tall."
+branching = "Dark limbs that wind and spread; thin, zigzag, reddish dark twigs. Flower bunches break straight from branches several years old, and even from the trunk."
+bark = "Dark grey to nearly black and finely cracked on old trunks; smooth, grey and purple-brown on younger wood."
+leaves = "Nearly round, 6 to 12 cm across, a little wider than long, with a heart-shaped foot, a broad round tip that may have a shallow notch, a smooth edge and about seven veins that fan out from the stalk. Dull, bluish green above, paler below, on a thin stalk."
+flowers_fruit = "Bright purplish pink pea flowers, 13 to 20 mm long, on slender stalks in bunches of about four to seven, packed all along bare branches. Flat thin pods, 8 to 13 cm long and 15 mm wide, hang in bunches, purple-red in early summer, then brown until the next spring."
+seasons = "Late March to early May: covered in pink on bare wood, the first bronze leaves at the end. Summer: dull green, with red-purple and later brown pods. October and November: yellow. Winter: bare, with brown pods."
+recognise = ["purplish pink pea flowers in bunches straight on bare branches and even on the trunk", "round heart-shaped leaves with a smooth edge", "bunches of flat brown pods that stay all winter", "small, wide, crooked tree with dark bark"]
+confused_with = "Eastern redbud (Cercis canadensis) has leaves that end in a sharp point and smaller, paler flowers. Cherries and almonds flower on bare wood too, but their flowers are round, five-petalled and near-white to pink."
+
+[build]
+closest = "yoshino_cherry"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Flowers on the trunk and on thick limbs cannot be set; they grow on the twigs only. The flower is a five-petalled blossom that stands half closed, not a true pea flower."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/351815424"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/642067651/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Alessia Guggisberg (alg2115)"
+sha256 = "53850f30d850b713f3cea27198f099609cff6c23116f43f3c3559f06ed011ccf"
+width = 768
+height = 1024
+note = "Flowering tree against the sky: dark crooked trunk and limbs, bunches of pink-violet flowers along bare branches, first small leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/282036682"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/506686441/large.jpg"
+license = "CC BY 4.0"
+author = "Elizabete Marchante (emarchante)"
+sha256 = "df0091f8fe71c906fd759cd166391c9b4039260b1e63a41969d879857238d8a1"
+width = 1024
+height = 576
+note = "Street tree in early summer: wide, low, umbrella-like crown, dense foliage with bunches of red-brown pods."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/102864231"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/172041661/large.jpg"
+license = "CC BY 4.0"
+author = "Naturalista (avonensis)"
+sha256 = "185b9ceed9a1d5e714b59db01729df86f23d28d738b58c3642d8da9c1973eaf6"
+width = 768
+height = 1024
+note = "Dark grey-brown trunk and crooked limbs of a small tree on rocks in autumn, the last leaves clear yellow."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/231493268"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/411141572/large.jpg"
+license = "CC BY 4.0"
+author = "Joey Bom (joeybom)"
+sha256 = "9abe48cae50e270d4490b5422ce919aefde43469243c5395602a3b46a04cd614"
+width = 1024
+height = 772
+note = "Spray of round, heart-shaped, smooth-edged leaves, dull green, in two rows."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/72387978"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/118012585/large.jpeg"
+license = "CC BY 4.0"
+author = "Eleftherios Katsillis (eleftherioskats)"
+sha256 = "9d9fea0baaf07b54b6989d53a0efe32efc9a714a22267400a88bf5c55cdd88bf"
+width = 1024
+height = 683
+note = "Pea flowers in a dense bunch straight on the wood: pale to deep purplish pink with darker cups."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/41699962"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/66150742/large.jpg"
+license = "CC BY 4.0"
+author = "William Stephens (william_stephens)"
+sha256 = "81c27bdab875278b827ce50d2a3bc332e7bdb0e40a94c8833eca97fb0de6b9b3"
+width = 1024
+height = 684
+note = "Bunches of flat, wine-red pods between round leaves in summer."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.6
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/cercis-siliquastrum/"
+quote = "Height: 15 ft. 0 in. - 25 ft. 0 in. [converted; the upper end is 40 ft from Trees and Shrubs Online: \"occasionally forming a distinct trunk and reaching from 30 to 40 ft high\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/cercis-siliquastrum/"
+quote = "Width: 15 ft. 0 in. - 25 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.0635
+max = 0.127
+source = "https://plants.ces.ncsu.edu/plants/cercis-siliquastrum/"
+quote = "measure 2.5 to 5 inches in length and width [converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0635
+max = 0.127
+source = "https://plants.ces.ncsu.edu/plants/cercis-siliquastrum/"
+quote = "measure 2.5 to 5 inches in length and width [converted]"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.0127
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/cercis/cercis-siliquastrum/"
+quote = "they are bright purplish rose, and 1 ⁄ 2 to 3 ⁄ 4 in long [converted]"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.076
+max = 0.127
+source = "https://www.treesandshrubsonline.org/articles/cercis/cercis-siliquastrum/"
+quote = "Pod 3 to 5 in. long, 5 ⁄ 8 in. wide, flat, thin, red [converted]"
