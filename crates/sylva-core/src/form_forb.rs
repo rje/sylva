@@ -44,6 +44,8 @@ pub struct ForbLeaf {
     pub strands: [f32; 2],
     /// Turn about the midrib by the tip, to either side.
     pub twist: f32,
+    /// Share of the leaves whose tips have dried. 0 for fleshy ones.
+    pub dry_tips: f32,
     /// Tears from the edge to near the midrib.
     pub torn: u32,
     /// Rolled up into a wire as thick as the leaf is wide.
@@ -77,6 +79,7 @@ impl Default for ForbLeaf {
             cup: 0.0,
             wave: [0.0, 0.0],
             pucker: [0.0, 0.5, 0.0],
+            dry_tips: 0.3,
             strands: [0.0, 0.0],
             twist: 10.0,
             torn: 0,

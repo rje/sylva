@@ -140,6 +140,7 @@ The sculpted base of a tree, where roots and boughs flow into the trunk, and the
 | `top` | [CollarTop](#collartop) |  | How far up the sculpted base reaches; if absent, just past the lowest boughs. |
 | `whole_trunk` | true or false | `true` | Whether a trunk of up to 6.5 m may be sculpted in one piece. |
 | `flutes` | [CollarFlutes](#collarflutes) |  | Twisted hollows running up the lower trunk. |
+| `planks` | [Planks](#planks) |  | Makes the roots of `growth.exposed_roots` upright walls. |
 | `flare` | number |  | Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`. |
 | `flare_decay` | number | `9.0` | How fast the swelling dies away up the trunk. |
 | `seamless` | number | `0.0` | Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and what limbs add to its width sets in over this many metres. It also stays whole where it bends over at the top. |
@@ -528,6 +529,16 @@ Twisted hollows running up the lower trunk.
 | `top` | number |  | Height in metres at which they have faded out. |
 | `fade` | number |  | Exponent of the fade: below 1 the hollows stay deep for longer. |
 
+### Planks
+
+Buttresses that are thin upright walls, as on many rainforest giants. All lengths are shares of the trunk's radius.
+
+| Field | Takes | Default | Meaning |
+|---|---|---|---|
+| `height` | 2 numbers |  | Height at which a wall leaves the trunk, least and most. |
+| `reach` | 2 numbers |  | How far a wall runs out from the trunk's face, least and most. |
+| `thickness` | number |  | Thickness of a wall's crest. |
+
 ### CollarUpper
 
 A second sculpted piece round the boughs above the base.
@@ -630,6 +641,7 @@ A leaf. Shapes are shares of the blade's length and of its half width.
 | `pucker` | 3 numbers | `[0.0, 0.5, 0.0]` | Pads between the side veins: pairs of veins, how far they lean forward, and height as a share of the half width. |
 | `strands` | 2 numbers | `[0.0, 0.0]` | Strong veins that run from foot to tip: how many on each half, and their depth as a share of the half width. |
 | `twist` | number | `10.0` | Turn about the midrib by the tip, to either side. |
+| `dry_tips` | number | `0.3` | Share of the leaves whose tips have dried. 0 for fleshy ones. |
 | `torn` | whole number | `0` | Tears from the edge to near the midrib. |
 | `rolled` | true or false | `false` | Rolled up into a wire as thick as the leaf is wide. |
 | `color` | 3 numbers |  | After `rolled`. |

@@ -419,7 +419,7 @@ fn blade(m: &mut MeshData, look: &Look, kind: &ForbLeaf, mid: &[Vec3], size: Vec
     };
     let seed = rng.range_u32(0, 1 << 30);
     let rib = Vec3::from_array(kind.rib_color).lerp(look.dry_color, dry * 0.8);
-    let tip_dry = if rng.chance(0.3) { 0.5 } else { 0.0 };
+    let tip_dry = if rng.chance(kind.dry_tips) { 0.5 } else { 0.0 };
     let shade = |i: usize, j: usize| {
         let (p, a) = flat(i, j);
         let z = p.y.clamp(0.0, 1.0);
