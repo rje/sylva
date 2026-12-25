@@ -740,7 +740,9 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     if t_pts.len() < 2 || t_rads.is_empty() {
         return None;
     }
-    let trunk_r0 = t_rads[0].max(0.05);
+    // Trunks that part in the ground are as stout as they are where they come out of it.
+    let at_ground = t_pts.iter().position(|p| p.y >= 0.0).unwrap_or(0);
+    let trunk_r0 = t_rads[at_ground].max(0.05);
     if trunk_r0 < 0.09 {
         return None;
     }

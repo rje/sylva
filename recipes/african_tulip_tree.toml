@@ -53,7 +53,7 @@ leaf_shape = "birch_serrate"      # which vein map and twig builder
 deciduous = false  # true drops foliage in winter
 prototype_count = 14
 leaves_per_prototype = 12  # leaves per metre of shoot
-leaf_length = 0.38  # leaf or needle length (m)
+leaf_length = 0.42  # leaf or needle length (m)
 leaf_width = 0.24  # leaf or needle width (m)
 twig_length = 0.5  # length of a twig (m)
 canopy_density = 0.75  # twigs per fork of the outer branches
@@ -104,7 +104,7 @@ outline = { rows = [[0, 0, 0], [0.1, 0.1, 0.62], [0.36, 0.36, 1.0], [0.68, 0.68,
 petiole = 0.1
 fold = [0.05, 0.25]
 sag = [0.05, 0.25]
-divided = { pairs = [5, 7], leaflet = [0.105, 0.046], angle = 66.0, droop = 0.25, taper = 0.25 }
+divided = { pairs = [5, 7], leaflet = [0.14, 0.061], angle = 66.0, droop = 0.25, taper = 0.25 }
 veins = [9, 0.8, 1.0]  # pairs of side veins, lean, strength
 
 [[broadleaf.fruit]]                # the ring of open cups
@@ -152,7 +152,7 @@ winter = [0.075, 0.045, 0.028]
 height = [11, 19]
 crown_radius = [3.6, 5.8]
 trunk_radius = [0.17, 0.29]
-leaf_length = [0.28, 0.40]
-leaflet_length = [0.09, 0.13]
-leaflet_width = [0.040, 0.058]
+leaf_length = [0.34, 0.46]
+leaflet_length = [0.12, 0.16]
+leaflet_width = [0.052, 0.073]
 petiole_length = [0.08, 0.12]

@@ -78,6 +78,7 @@ inner = 0.06
 skirt = [1.5, 1.25]                  # lowest foliage beside the stem, and how much lower at the rim
 tip_radius = 0.0042
 trunks = [3, 5]                   # rise from one foot
+part = 0.0                         # each stem has its own foot
 arch = 0.22
 
 [broadleaf.twig]

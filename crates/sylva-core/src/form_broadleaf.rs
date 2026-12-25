@@ -26,7 +26,7 @@ pub struct CrownForm {
     pub fork: f32,
     /// Fewest and most trunks that rise from one foot, spreading apart; `limbs` counts those of all of them.
     pub trunks: [u32; 2],
-    /// Height at which they part, as a share of the plant's.
+    /// Height at which they part, as a share of the plant's; 0 = in the ground, so that each has a foot of its own.
     pub part: f32,
     /// Share of the height up to which one leading stem runs through the crown; 0 = the trunk dissolves into limbs.
     pub leader: f32,

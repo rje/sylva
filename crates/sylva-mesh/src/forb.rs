@@ -114,7 +114,9 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         runner(&mut plant.body, &look, foot, i, form.runners[1], &mut rng);
     }
 
-    let there = |stages: &[HerbStage]| stages.is_empty() || stages.contains(&look.stage);
+    // Young plants stop at the bud where older ones bloom.
+    let bud = look.stage == HerbStage::Bud;
+    let there = |stages: &[HerbStage]| stages.is_empty() || stages.contains(&look.stage) || (bud && stages.contains(&HerbStage::Bloom));
     for (k, t) in form.tuft.iter().enumerate() {
         if !there(&t.stages) {
             continue;

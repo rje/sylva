@@ -186,6 +186,8 @@ pub fn ortho_basis(dir: glam::Vec3) -> (glam::Vec3, glam::Vec3) {
 pub fn add_exposed_roots(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root_lineage: LineageId, age: f32) {
     let count = recipe.growth.exposed_roots;
     let bole = recipe.growth.trunk_radius * grown(age);
+    // Trunks that part in the ground have no bole for ridges to lean on: theirs lie low.
+    let parted = !graph.branches.is_empty() && graph.branches.points(sylva_core::BranchId(0))[0].y < -0.05;
     let flare = (recipe.growth.root_flare / 0.65).clamp(0.45, 1.22);
     let mut turn = root_lineage.rng(0x9007).range(0.0, std::f32::consts::TAU);
     for i in 0..count {
@@ -199,6 +201,9 @@ pub fn add_exposed_roots(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root_li
         if let Some(w) = recipe.collar.planks {
             (from, reach) = (bole * rng.range(w.height[0], w.height[1]), bole * (0.38 + rng.range(w.reach[0], w.reach[1])));
             thick = bole * w.thickness * 0.5 * rng.range(0.85, 1.2);
+        }
+        if parted {
+            (from, thick) = (from * 0.12, thick * 0.6);
         }
         let steps = 12;
         let (mut pts, mut rads) = (Vec::with_capacity(steps), Vec::with_capacity(steps));

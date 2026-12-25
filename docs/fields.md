@@ -763,6 +763,7 @@ Needles and scale leaves of conifer twigs. The defaults are those of a spruce, a
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
 | `flat` | number | `0.0` | 0 = all round the shoot, 1 = combed into two flat ranks; for scale leaves, shoots that fork in one plane. |
+| `opposite` | true or false | `false` | Needles and side shoots stand in opposite pairs, each pair a quarter turn from the last unless they are combed flat. |
 | `under` | 3 numbers |  | Colour of the underside of needles whose two sides differ. |
 | `bundle` | whole number | `0` | Needles that spring from one point; 0 = one, or two on a pine. |
 | `gap` | number | `0.01` | Distance between those points along the shoot (m); not used by pines. |
@@ -783,7 +784,7 @@ Lengths are shares of the tree's height or of its crown's radius.
 |---|---|---|---|
 | `fork` | number | `0.62` | Height at which the trunk first forks, as a share of `growth.crown_base`. |
 | `trunks` | [whole number; 2] | `[1, 1]` | Fewest and most trunks that rise from one foot, spreading apart; `limbs` counts those of all of them. |
-| `part` | number | `0.02` | Height at which they part, as a share of the plant's. |
+| `part` | number | `0.02` | Height at which they part, as a share of the plant's; 0 = in the ground, so that each has a foot of its own. |
 | `leader` | number | `0.0` | Share of the height up to which one leading stem runs through the crown; 0 = the trunk dissolves into limbs. |
 | `taper` | number | `0.0` | How much thinner than the area rule the stem gets on its way to the top. |
 | `limbs` | [whole number; 2] | `[5, 7]` | Fewest and most main limbs. |

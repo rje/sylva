@@ -67,6 +67,7 @@ twig_color = [0.18, 0.1, 0.065]
 [broadleaf.crown]
 fork = 0.9                       # lowest limb at this share of crown_base
 trunks = [2, 5]                   # rise from one foot
+part = 0.0                         # each trunk has its own foot
 leader = 0.8                      # each trunk runs on through the crown
 limbs = [9, 13]                   # main limbs
 limb_gap = [0, 0]

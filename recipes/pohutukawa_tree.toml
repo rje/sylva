@@ -87,7 +87,7 @@ tip_radius = 0.0048
 limb_gap = [0, 1]
 level = 0.1
 billow_flat = 0.8
-part = 0.035
+part = 0.0                         # each trunk has its own foot
 
 [broadleaf.twig]
 shoots = 4

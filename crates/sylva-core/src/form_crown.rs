@@ -49,6 +49,9 @@ pub enum ConeForm {
 pub struct NeedleForm {
     /// 0 = all round the shoot, 1 = combed into two flat ranks; for scale leaves, shoots that fork in one plane.
     pub flat: f32,
+    /// Needles and side shoots stand in opposite pairs, each pair a quarter turn from the last unless they are combed flat.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub opposite: bool,
     /// Colour of the underside of needles whose two sides differ.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub under: Option<[f32; 3]>,
@@ -65,7 +68,7 @@ pub struct NeedleForm {
 
 impl Default for NeedleForm {
     fn default() -> Self {
-        Self { flat: 0.0, under: None, bundle: 0, gap: 0.01, spur: 0.0, cone: ConeForm::Hanging, cones_from: 0.62 }
+        Self { flat: 0.0, opposite: false, under: None, bundle: 0, gap: 0.01, spur: 0.0, cone: ConeForm::Hanging, cones_from: 0.62 }
     }
 }
 

@@ -83,7 +83,9 @@ pub fn pendant(kind: usize, spec: &PrototypeSpec, recipe: &SpeciesRecipe, season
     let clear = 0.5 * fruit.width;
     let reach = clear.min(0.6 * fruit.stalk);
     let fall = (fruit.stalk - reach) * t.rng.range(0.8, 1.2);
-    let cord = [Vec3::ZERO, Vec3::new(0.0, 0.10 * reach, 0.6 * reach), Vec3::new(0.0, 0.5 * reach, reach), Vec3::new(0.0, 0.5 * reach + 0.5 * fall, reach), Vec3::new(0.0, 0.5 * reach + fall, reach)];
+    // Out of the wood level, then round and down.
+    let mut cord: Vec<Vec3> = (0..=4).map(|k| k as f32 * std::f32::consts::FRAC_PI_8).map(|a| Vec3::new(0.0, 0.5 * reach * (1.0 - a.cos()), reach * a.sin())).collect();
+    cord.extend([0.5, 1.0].map(|s| Vec3::new(0.0, 0.5 * reach + s * fall, reach)));
     let thick = 0.0012 + 0.05 * fruit.width.min(0.12);
     let green = color.lerp(Vec3::new(0.12, 0.12, 0.05), 0.6);
     t.stem(&cord, thick, thick * 0.8, green);

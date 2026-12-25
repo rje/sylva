@@ -80,10 +80,19 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
         let mut pts: Vec<Vec3> = path.iter().map(|&i| nodes[i].at).collect();
         let mut rads: Vec<f32> = path.iter().map(|&i| radius(&nodes[i])).collect();
         rads[0] = if on.is_some() { rads[1] } else { r_base };
+        // Trunks that part in the ground each have a foot of their own.
+        let own_foot = nodes[0].at.y < 0.0 && order == 1 && pts[0].y < 0.0;
+        if own_foot {
+            let (thick, depth) = (rads[1], pts[0].y);
+            for (p, r) in pts.iter().zip(&mut rads) {
+                // Under the ground they narrow again to where they join.
+                *r *= 1.0 + g.root_flare * 0.6 * if p.y > 0.0 { (-p.y / (thick * 1.6)).exp() } else { 1.0 - p.y / depth };
+            }
+        }
         if on.is_none() {
             // Flare at the foot.
             for (p, r) in pts.iter().zip(&mut rads) {
-                *r *= (1.0 - form.taper * (p.y / height).clamp(0.0, 1.0)) * (1.0 + g.root_flare * 0.45 * (-p.y / (r_base * 2.2)).exp());
+                *r *= (1.0 - form.taper * (p.y / height).clamp(0.0, 1.0)) * (1.0 + g.root_flare * 0.45 * (-p.y.max(0.0) / (r_base * 2.2)).exp());
             }
         }
         if on.is_none() && let Some(form) = &legs_of {
@@ -524,8 +533,12 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
     let mut dir = Vec3::Y;
     let mut top = 0;
     let trunks = if form.trunks[1] > 1 { rng.range_u32(form.trunks[0].max(1), form.trunks[1]) } else { 1 };
-    // They part where the foot is still wide enough to hide where each one starts.
-    let foot = if trunks > 1 { (height * form.part).max(step * 0.5).max(0.5 * g.trunk_radius * height / g.height).min(fork) } else { fork };
+    // They part where the foot is still wide enough to hide where each one starts, or in the ground.
+    let sunk = trunks > 1 && form.part <= 0.0;
+    if sunk {
+        nodes[0].at.y = -(1.8 * g.trunk_radius * height / g.height).max(step * 1.3);
+    }
+    let foot = if sunk { nodes[0].at.y + step * 0.3 } else if trunks > 1 { (height * form.part).max(step * 0.5).max(0.5 * g.trunk_radius * height / g.height).min(fork) } else { fork };
     while nodes[top].at.y < foot {
         dir = (dir + lean * 0.12 + rng.unit_vec3() * (0.10 * g.gnarl) + Vec3::Y * 0.1).normalize();
         let at = nodes[top].at + dir * step;
@@ -544,7 +557,7 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
             let (mut at, mut d) = (top, (Vec3::Y + out * wide).normalize());
             let tall = fork * rng.range(0.8, 1.15);
             while nodes[at].at.y < tall {
-                let rise = nodes[at].at.y / fork;
+                let rise = nodes[at].at.y.max(0.0) / fork;
                 d = (d * 0.6 + Vec3::Y * 0.4 + out * (0.4 * wide * (1.0 - rise).max(0.15)) + rng.unit_vec3() * (0.16 * g.gnarl)).normalize();
                 let next = nodes[at].at + d * step;
                 at = add(&mut nodes, at, next);

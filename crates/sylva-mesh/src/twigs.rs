@@ -108,13 +108,14 @@ pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, dra
             let axis = t.path(Vec3::ZERO, Vec3::Y, len, 9, 0.05, droop);
             shoot(&mut t, &axis, 0.0036, 0.10);
             let pairs = if draft { 4 } else { 8 };
+            let paired = recipe.crown.needles.opposite;
             for i in 0..pairs {
                 let u = 0.10 + 0.84 * i as f32 / pairs as f32;
                 for side in [-1.0f32, 1.0] {
                     if t.rng.chance(0.07) {
                         continue;
                     }
-                    let u = (u + side * 0.022 + t.rng.range(-0.035, 0.035)).clamp(0.03, 0.97);
+                    let u = if paired { u + 0.02 } else { (u + side * 0.022 + t.rng.range(-0.035, 0.035)).clamp(0.03, 0.97) };
                     let (at, tan) = (sample_poly(&axis, u), tangent(&axis, u));
                     let (flat, up) = across(tan);
                     let l = (len * (1.0 - u) * 0.52 + 0.035).min(len * 0.36) * t.rng.range(0.55, 1.2);
@@ -222,14 +223,21 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
     let whole = t.lush > 0.62 && !t.draft;
     // Slivers in the shade are widened a little to stand for their neighbours.
     let n = if whole { n } else { n * 3 / 4 };
+    let mut last = 0.0;
     for i in 0..n {
-        let u = bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / n as f32;
+        let u = if form.opposite && i % 2 == 1 { last } else { bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / n as f32 };
+        last = u;
         let (at, tan) = (sample_poly(pts, u), tangent(pts, u));
         let (flat, up) = across(tan);
         // All round the shoot; those from the underside curve out to the sides.
-        let a = (spin + i as f32 * 0.618_034).fract() * TAU;
+        let a = if form.opposite {
+            let turn = if i / 2 % 2 == 0 { 0.4 } else { 0.4 + 0.5 * PI };
+            turn * (1.0 - form.flat) + (i % 2) as f32 * PI
+        } else {
+            (spin + i as f32 * 0.618_034).fract() * TAU
+        };
         // They stand closest along the top, where they hide the shoot.
-        let a = a + 0.55 * a.cos();
+        let a = if form.opposite { a } else { a + 0.55 * a.cos() };
         let ring = (flat * a.cos() + up * if a.sin() < 0.0 { a.sin() * 0.45 } else { a.sin() }).normalize_or(up);
         // Combed into two ranks: every needle swings out to the side it is on, the upper ones less.
         let ring = if form.flat > 0.0 { ring.lerp(flat * a.cos().signum() + up * (0.22 * a.sin()), form.flat).normalize_or(flat) } else { ring };
@@ -239,7 +247,7 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
             // The new year's growth.
             c = c.lerp(f.color_for_season(Season::Spring) * 1.7, 0.8);
         }
-        let d = (tan * ((0.80 + 0.9 * end + 0.45 * a.sin().max(0.0)) * (1.0 - 0.55 * form.flat)) + ring * 0.80 + up * 0.12 + t.rng.unit_vec3() * 0.14).normalize_or(tan);
+        let d = (tan * ((0.80 + 0.9 * end + 0.45 * a.sin().max(0.0)) * (1.0 - 0.55 * form.flat)) + ring * 0.80 + up * 0.12 + t.rng.unit_vec3() * if form.opposite { 0.06 } else { 0.14 }).normalize_or(tan);
         let l = f.leaf_length * t.rng.range(0.78, 1.15) * (1.0 - 0.25 * end);
         // Flat needles turn their upper side to the sky.
         let side = d.cross(if form.flat > 0.0 { ring.lerp(up, form.flat) } else { ring }).normalize_or(flat);
