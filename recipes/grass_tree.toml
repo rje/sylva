@@ -1,0 +1,257 @@
+# Sizes come from the sources in quality/species/grass_tree.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "grass_tree"
+display_name = "Austral Grass Tree (Xanthorrhoea australis)"
+family = "palm"
+solver = "palm"
+default_seed = 9113
+season = "spring"                 # southern spring: the spike is in flower
+accent_roughness = 0.6
+
+[growth]
+height = 2.95
+crown_radius = 0.85
+crown_base = 0.0
+trunk_radius = 0.14
+exposed_roots = 0
+
+[wind]
+sway = 0.02
+rate = 0.7
+gust = 0.3
+
+[bark]
+style = "weathered_grey"
+base_color = [0.045, 0.036, 0.03]
+crevice_color = [0.018, 0.0144, 0.012]
+upper_color = [0.045, 0.036, 0.03]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.92
+leaf_width = 0.003
+twig_length = 1.84
+summer_color = [0.115, 0.165, 0.095]
+spring_color = [0.115, 0.165, 0.095]
+autumn_color = [0.115, 0.165, 0.095]
+sss_color = [0.1955, 0.2805, 0.1615]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [2.45, 3.5]
+leaf_length = [0.80, 1.05]
+leaf_width = [0.0026, 0.0030]
+trunk_length = [0.6, 1.3]
+trunk_width = [0.24, 0.30]
+
+[assembly]
+veins = "plain"
+seedling = 0.3
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], lean = [0, 3] }]
+
+# Trunk: a pithy core in a coat of packed old leaf bases, blackened by fire.
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.95
+width = 0.27
+outline = [[0.0, 1.12], [0.15, 0.98], [0.8, 0.96], [0.93, 0.86], [1.0, 0.42]]
+lumps = [0.05, 5]
+wiggle = 5
+sides = 40
+rings = 36
+color = [0.045, 0.036, 0.030]
+tip_color = [0.13, 0.12, 0.07]
+tip_from = 0.93
+mottle = 0.4
+grows = [
+  { part = "stub", arrange = "surface", spacing = 0.0135, from = 0.0, to = 0.86, lean = [0, 25], sink = 0.03, jitter = 0.7, inherit = false },
+  { part = "skirt", count = [[640, 700]], from = 0.84, to = 0.93, lean = [120, 168], sink = 0.04, jitter = 0.9, inherit = false },
+  { part = "leaf", count = [[1500, 1650]], from = 0.90, to = 1.0, lean = [2, 101], size = [0.86, 1.0], ease = 1.05, sink = 0.15, jitter = 0.6, inherit = false },
+  { part = "scape", arrange = "tip", count = [[1, 1]], lean = [0, 3], sink = 0.6, age = 0.7, inherit = false },
+]
+
+[[assembly.part]]
+name = "stub"
+shape = "blade"
+material = "bark"
+variants = 5
+length = 0.022
+width = 0.012
+uneven = 0.8
+outline = [[0.0, 1.0], [0.7, 0.8], [1.0, 0.5]]
+thickness = [[0.0, 0.4], [1.0, 0.3]]
+hollow = [30, 30]
+sides = 5
+rings = 2
+color = [0.055, 0.042, 0.034]
+tip_color = [0.09, 0.068, 0.05]
+tip_from = 0.6
+
+# Four-sided wiry leaf, blue-green, brittle; inner ones upright, outer ones arch over.
+[[assembly.part]]
+name = "leaf"
+shape = "blade"
+variants = 10
+length = 0.92
+width = 0.0030
+uneven = 0.5
+outline = [[0.0, 2.0], [0.03, 1.1], [0.6, 1.0], [0.9, 0.7], [1.0, 0.1]]
+thickness = [[0.0, 0.7]]
+curl = [-8, -52]
+sides = 4
+rings = 11
+color = [0.105, 0.175, 0.105]
+old_color = [0.165, 0.145, 0.072]
+foot_color = [0.24, 0.21, 0.11]
+foot_to = 0.05
+tip_color = [0.17, 0.12, 0.055]
+tip_from = 0.95
+
+[[assembly.part]]
+name = "skirt"
+shape = "blade"
+variants = 6
+length = 0.70
+width = 0.0030
+uneven = 0.9
+outline = [[0.0, 1.8], [0.05, 1.0], [0.7, 0.9], [1.0, 0.1]]
+thickness = [[0.0, 0.6]]
+curl = [-5, -28]
+sides = 4
+rings = 7
+color = [0.20, 0.125, 0.065]
+old_color = [0.15, 0.095, 0.055]
+
+# Bare stalk, then the long candle of flowers.
+[[assembly.part]]
+name = "scape"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.42
+width = 0.030
+sides = 14
+rings = 12
+wiggle = 1
+color = [0.17, 0.165, 0.075]
+grows = [
+  { part = "spike", arrange = "tip", count = [[1, 1]], sink = 0.5, seasons = ["spring"] },
+  { part = "dry_spike", arrange = "tip", count = [[1, 1]], sink = 0.5, seasons = ["summer", "autumn", "winter"] },
+]
+
+[[assembly.part]]
+name = "spike"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.55
+width = 0.046
+outline = [[0.0, 0.8], [0.03, 1.0], [0.9, 0.95], [0.97, 0.75], [1.0, 0.3]]
+wiggle = 2
+sides = 18
+rings = 40
+color = [0.22, 0.17, 0.09]
+tip_color = [0.12, 0.08, 0.04]
+tip_from = 0.93
+grows = [
+  { part = "star", arrange = "surface", spacing = 0.0105, from = 0.0, to = 0.94, lean = [0, 20], sink = 0.0, jitter = 0.7, inherit = false },
+  { part = "bracts", arrange = "surface", spacing = 0.0085, from = 0.94, to = 1.0, lean = [0, 25], sink = 0.0, jitter = 0.7, inherit = false },
+]
+
+[[assembly.part]]
+name = "dry_spike"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.55
+width = 0.048
+outline = [[0.0, 0.8], [0.03, 1.0], [0.9, 0.95], [0.97, 0.75], [1.0, 0.3]]
+wiggle = 2
+sides = 18
+rings = 40
+color = [0.10, 0.06, 0.032]
+grows = [
+  { part = "bracts", arrange = "surface", spacing = 0.0090, from = 0.0, to = 1.0, lean = [0, 30], sink = 0.0, jitter = 0.7, inherit = false },
+  { part = "pod", arrange = "surface", spacing = 0.021, from = 0.02, to = 0.95, lean = [0, 20], sink = 0.1, jitter = 0.8, inherit = false },
+]
+
+[[assembly.part]]
+name = "star"
+shape = "turned"
+material = "flesh"
+variants = 5
+length = 0.004
+width = 0.0055
+profile = [[0.0, 0.0], [0.8, 0.0], [1.0, 0.6], [0.6, 1.0], [0.0, 1.0]]
+sides = 6
+rings = 4
+color = [0.60, 0.56, 0.36]
+grows = [
+  { part = "petal", arrange = "whorl", count = [[6, 6]], from = 0.5, to = 0.5, lean = [28, 58], sink = 0.1, jitter = 0.5, bake = true },
+  { part = "stamen", arrange = "tip", count = [[6, 6]], turn = 137.5, lean = [8, 36], sink = 0.1, jitter = 0.6, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.0058
+width = 0.0026
+outline = [[0.0, 0.8], [0.5, 1.0], [1.0, 0.2]]
+thickness = [[0.0, 0.0]]
+rings = 2
+sides = 2
+color = [0.74, 0.71, 0.55]
+
+[[assembly.part]]
+name = "stamen"
+shape = "stem"
+material = "flesh"
+length = 0.0105
+width = 0.0006
+outline = [[0.0, 0.8], [0.88, 0.8], [0.92, 1.9], [1.0, 1.0]]
+sides = 3
+rings = 4
+color = [0.76, 0.73, 0.58]
+tip_color = [0.52, 0.42, 0.16]
+tip_from = 0.88
+
+[[assembly.part]]
+name = "bracts"
+shape = "blade"
+material = "bark"
+variants = 5
+length = 0.011
+width = 0.0040
+uneven = 0.8
+outline = [[0.0, 1.0], [0.5, 0.7], [1.0, 0.08]]
+thickness = [[0.0, 0.3]]
+hollow = [40, 40]
+sides = 4
+rings = 3
+color = [0.15, 0.075, 0.032]
+tip_color = [0.27, 0.13, 0.045]
+tip_from = 0.4
+
+[[assembly.part]]
+name = "pod"
+shape = "turned"
+material = "flesh"
+variants = 4
+length = 0.016
+width = 0.009
+uneven = 0.6
+profile = [[0.0, 0.0], [0.7, 0.0], [1.0, 0.45], [0.6, 0.8], [0.12, 1.0], [0.0, 1.0]]
+sides = 8
+rings = 7
+color = [0.075, 0.045, 0.028]

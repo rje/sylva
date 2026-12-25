@@ -1,0 +1,129 @@
+# Sylva Species Recipe — Garden Sage (Salvia officinalis) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/garden_sage.toml.
+id = "garden_sage"
+display_name = "Garden Sage (Salvia officinalis)"
+family = "shrub"
+solver = "shrub"
+variant = "garden_sage"
+default_seed = 9127
+season = "spring"                 # flower spikes
+accent_roughness = 0.6
+
+[growth]
+height = 0.37                      # target height (m)
+crown_radius = 0.36                # half the width (m)
+crown_base = 0.08                 # share of the height where foliage begins
+trunk_radius = 0.007              # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.5
+
+[wind]
+sway = 0.05
+rate = 0.9
+gust = 0.28
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "weathered_grey"
+base_color = [0.32, 0.25, 0.18]
+crevice_color = [0.144, 0.1125, 0.081]
+upper_color = [0.352, 0.275, 0.198]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "olive_narrow"
+deciduous = false
+leaf_length = 0.062
+leaf_width = 0.0205
+twig_length = 0.13                # length of a leafy shoot (m)
+summer_color = [0.155, 0.195, 0.12]
+spring_color = [0.165, 0.215, 0.12]
+autumn_color = [0.155, 0.185, 0.12]
+sss_color = [0.34, 0.42, 0.24]
+roughness = 0.85
+twig_color = [0.24, 0.26, 0.17]
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.29, 0.34, 0.22]
+flush = [0.6, 0.35, 0.2, 0.0]
+stems = 10.0
+base = 0.07
+fork = 0.5
+shreds = 0.3
+heaps = 16
+apart = 0.35
+uneven = 0.7
+tall = 1.2
+spacing = 0.052
+upright = 0.8
+inside = 0.12
+shoot_radius = 0.0019
+side_shoots = 3
+internode = 0.018
+leaves = "spray"
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.18], [0.08, 0.07, 0.62], [0.3, 0.3, 0.95], [0.5, 0.5, 1.0], [0.75, 0.76, 0.74], [0.93, 0.94, 0.34], [1.0, 1.0, 0.0]] }
+teeth = { count = 22, depth = 0.05, lean = 0.2 }
+under = [0.40, 0.43, 0.36]
+petiole = 0.015
+petiole_color = [0.27, 0.30, 0.20]
+fold = [0.0, 0.35]
+sag = [0.0, 0.4]
+veins = [9.0, 1.3, 1.0]
+
+[shrub.spray]
+per_node = 2
+open = [38.0, 72.0]
+bare = 0.05
+side_angle = 32.0
+side_length = 0.5
+hang = 0.12
+crowd = 0.25
+
+[[shrub.bears]]                   # upright spikes of violet-blue two-lipped flowers
+kind = "lipped"
+place = "tips"
+head = "spike"
+seasons = ["spring"]
+share = 0.34
+heads = 1
+count = 34
+size = [0.135, 0.038]
+stalk = 0.05
+length = 0.021
+width = 0.014
+stamens = 2
+stamen = 0.009
+color = [0.21, 0.13, 0.52]
+other_color = [0.33, 0.22, 0.60]
+inner_color = [0.40, 0.32, 0.62]
+center_color = [0.24, 0.12, 0.36]
+stalk_color = [0.20, 0.17, 0.13]
+
+[[shrub.bears]]                   # the purplish cups stay on the spikes after flowering
+kind = "bell"
+place = "tips"
+head = "spike"
+seasons = ["summer"]
+share = 0.24
+heads = 1
+count = 34
+size = [0.135, 0.028]
+stalk = 0.05
+length = 0.012
+width = 0.0075
+color = [0.20, 0.13, 0.12]
+other_color = [0.23, 0.22, 0.12]
+stalk_color = [0.21, 0.19, 0.12]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.28, 0.44]
+crown_radius = [0.29, 0.44]
+leaf_length = [0.050, 0.072]
+leaf_width = [0.0170, 0.0245]

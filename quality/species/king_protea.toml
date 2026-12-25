@@ -1,0 +1,148 @@
+species = "Protea cynaroides"
+genus = "Protea"
+name = "King protea"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Fynbos of the southwestern and southern Cape, South Africa, on poor sandy mountain soils from sea level to 1500 m; gardens with mild dry-summer climates."
+spacing_m = [1.0, 2.0]
+
+[look]
+habit = "A low, open, sparsely branched evergreen shrub, seldom above a person's waist or chest, whose thick stems each end in a flower head as wide as a dinner plate."
+branching = "Several to many thick unbranched or once-forked stems rise from a woody underground base and lean outwards."
+bark = "Stems smooth, reddish to grey-brown, thick as a finger."
+leaves = "Leathery, stiff, glossy, dark green, round to broadly oval, on long, often red stalks that hold them up and away from the stem; edge smooth, often with a thin red or yellow line."
+flowers_fruit = "A wide bowl 12 to 30 cm across of pointed, silky, pale pink to crimson bracts in several rows round a big, pointed, silvery-white dome of hundreds of narrow flowers. Buds are pink, scaly, like an artichoke. Old heads turn brown and stay."
+seasons = "Evergreen. In the wild some plants flower in any month, most in spring; buds stand for months, brown heads remain."
+recognise = ["flower heads as wide as a plate: a bowl of pointed pink bracts", "big silvery-white dome in the middle", "round leathery leaves on long red stalks", "few thick upright stems"]
+confused_with = "The globe artichoke has the same bud but thistle leaves; other proteas have narrow cup-shaped heads and leaves without a stalk."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower"]
+hard = "The central dome: hundreds of flowers that lean together to a point, the outer ones open."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/125807302"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/213126278/large.jpeg"
+license = "CC BY 4.0"
+author = "Ren Hoekstra (ren_hoekstra)"
+sha256 = "fd4562033a4546d65629c04f8b71eb9d95267d8333cb29fa2d2af09846a8b52c"
+width = 1024
+height = 768
+note = "Low shrub with several open heads, broad leaves on long stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/203335562"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/359233042/large.jpeg"
+license = "CC BY 4.0"
+author = "Charleen Brunke (c_brunke)"
+sha256 = "4b53f19192d7c68eb3723a895f3e65e074f73a59d5ae13ab7678071806113517"
+width = 768
+height = 1024
+note = "Plant from above: one head among round leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/169648265"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/294119433/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "1339889f251222d2f76f805197e7be2d2b93dbdc35bc24c8400d1cfc5bb4ec0e"
+width = 683
+height = 1024
+note = "Upright leafy stems with a head."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/257010196"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/460950204/large.jpeg"
+license = "CC BY 4.0"
+author = "Viktor (viktor-n)"
+sha256 = "9bded0fd20f12ce357533c479abcd3096134eada559dedbf60dde8ed136c1f22"
+width = 1024
+height = 771
+note = "Round stiff leaves held up round a bud."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/107124099"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/180107528/large.jpg"
+license = "CC0 1.0"
+author = "Klaus Wehrlin (klauswehrlin)"
+sha256 = "dfcf20017b995f6541ca58ea737c712332025dd85629646bbdb968586dbd0c7e"
+width = 1024
+height = 768
+note = "Open bowl of pink bracts with the pointed white dome."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/346198316"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/631029173/large.jpg"
+license = "CC0 1.0"
+author = "anneleen_kool (anneleen_kool)"
+sha256 = "17beb2b4f3343ee58cb445d66cb9444c5f14d9933117e7c146d9ebf8e5f2f8dc"
+width = 1024
+height = 768
+note = "Head from the side: bracts in rows, outer flowers open and yellowish."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/23712028"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/36691363/large.jpeg"
+license = "CC BY 4.0"
+author = "Jeremy Gilmore (jeremygilmore)"
+sha256 = "f2b647621b998fa6bf5650c8fdf8d5b6f923e14e9cf88fd3fef7d64db33a8eb5"
+width = 1024
+height = 575
+note = "Closed pink scaly bud."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.35
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Protea_cynaroides"
+quote = "Most plants are one metre in height when mature, but may vary according to locality and habitat from 0.35 to 2 metres (1 ft 2 in to 6 ft 7 in) in height."
+
+[[trait]]
+name = "height_garden"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://www.rhs.org.uk/plants/13930/protea-cynaroides/details"
+quote = "Max Height 1-1.5 metres"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.0
+max = 1.5
+source = "https://www.rhs.org.uk/plants/13930/protea-cynaroides/details"
+quote = "Max Spread 1-1.5 metres"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://www.rhs.org.uk/plants/13930/protea-cynaroides/details"
+quote = "A sparsely branched evergreen shrub with leathery, elliptic leaves and terminal, bowl-shaped flowerheads 15-30cm across, with red to pink or cream bracts"
+
+[[trait]]
+name = "leaf_with_stalk_length"
+unit = "m"
+min = 0.12
+max = 0.3
+source = "https://hortflora.rbg.vic.gov.au/taxon/ad9902e4-5340-11e7-b82b-005056b0018f"
+quote = "Leaves hairless,12-30 cm long, the stalk long, 4-18 cm long with a roundish oval to elliptic blade that is extremely thick and brittle [Blade and stalk together; read through a search engine's extract, the server failed on the page itself]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.04
+max = 0.18
+source = "https://hortflora.rbg.vic.gov.au/taxon/ad9902e4-5340-11e7-b82b-005056b0018f"
+quote = "Leaves hairless,12-30 cm long, the stalk long, 4-18 cm long [Same page and same limit]"

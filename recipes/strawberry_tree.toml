@@ -1,0 +1,149 @@
+# Strawberry Tree (Arbutus unedo). Dense round evergreen small tree with a crooked red-brown trunk; in autumn white urn flowers hang beside warty red fruit.
+# Sizes come from the sources in quality/species/strawberry_tree.toml.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "strawberry_tree"
+display_name = "Strawberry Tree (Arbutus unedo)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 90331
+age = 1.0
+season = "autumn"                 # flowers and last year's fruit together
+
+[growth]
+height = 5.2
+crown_radius = 2.3
+crown_base = 0.16
+trunk_radius = 0.115
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.8
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 520
+max_order = 4
+trunk_lean = [0.12, 0.0, 0.06]    # normalized trunk lean offset
+exposed_roots = 2
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "cypress_fibrous"            # drawn bark
+base_color = [0.27, 0.13, 0.08]
+crevice_color = [0.12, 0.05, 0.032]
+upper_color = [0.33, 0.14, 0.075]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.008          # relief of the mesh (m)
+displacement_freq = 10.0
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.4                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                 # evergreen
+prototype_count = 16
+leaves_per_prototype = 42
+leaf_length = 0.078
+leaf_width = 0.0315
+twig_length = 0.32
+canopy_density = 0.75              # twigs per fork of the outer branches
+summer_color = [0.050, 0.105, 0.028]
+spring_color = [0.075, 0.145, 0.036]
+autumn_color = [0.050, 0.100, 0.028]
+sss_color = [0.20, 0.36, 0.08]     # light through the leaf, linear RGB [0..1]
+roughness = 0.28
+twig_color = [0.28, 0.095, 0.055]
+
+[broadleaf.crown]
+fork = 1.15                       # lowest limb at this share of crown_base
+limbs = [4, 6]                    # main limbs
+limb_rise = [0.6, 1.2]
+limb_reach = [0.75, 1.0]
+limb_lift = 0.05
+limb_hold = 0.12
+arch = 0.18
+belt = 0.45
+dome = 0.40
+billows = 22
+billow_size = [0.22, 0.38]
+gaps = 0.10                       # share of missing billows
+inner = 0.14
+skirt = [1.3, 0.8]
+tip_radius = 0.0048
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.3, 0.6]
+radius = [0.0036, 0.0018]
+wander = 0.16
+leaf_angle = 48.0
+leaf_hang = 0.06
+flat = 0.1                        # 1 = leaves and shoots in one plane
+cluster = 1
+bunched = 0.45
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.07, 0.06, 0.24], [0.24, 0.23, 0.64], [0.5, 0.49, 0.98], [0.66, 0.66, 1.0], [0.86, 0.86, 0.60], [1.0, 1.0, 0]] }
+petiole = 0.007
+fold = [0.08, 0.30]
+sag = [0.0, 0.16]
+teeth = { count = 11, depth = 0.09, lean = 0.7 }
+under = [0.10, 0.17, 0.06]
+veins = [10.0, 0.9, 0.4]
+
+[[broadleaf.fruit]]                   # ripe fruit: red balls on short stalks
+kind = "drupe"
+length = 0.0175
+width = 0.0180
+count = [1, 3]
+stalk = 0.034
+hold = "loose"
+every = 1.0
+chance = 0.55
+everywhere = 0.30
+autumn = [0.50, 0.028, 0.012]
+winter = [0.46, 0.022, 0.012]
+
+[[broadleaf.fruit]]                   # others still yellow
+kind = "drupe"
+length = 0.0150
+width = 0.0155
+count = [1, 2]
+stalk = 0.034
+hold = "loose"
+every = 0.6
+chance = 0.35
+everywhere = 0.14
+summer = [0.22, 0.26, 0.05]
+autumn = [0.62, 0.24, 0.022]
+
+[[broadleaf.fruit]]                   # hanging bunches of waxy white urns
+kind = "drupe"
+length = 0.0085
+width = 0.0066
+count = [13, 19]
+stalk = 0.046
+hold = "panicle"
+every = 0.35
+chance = 0.7
+everywhere = 0.22
+autumn = [0.80, 0.78, 0.68]
+
+[individuals]
+height = [4.1, 6.4]
+crown_radius = [1.8, 2.9]
+trunk_radius = [0.09, 0.14]
+leaf_length = [0.062, 0.095]
+leaf_width = [0.023, 0.036]
+petiole_length = [0.004, 0.0095]

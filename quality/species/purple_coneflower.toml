@@ -1,0 +1,140 @@
+species = "Echinacea purpurea"
+genus = "Echinacea"
+name = "Purple coneflower"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Open woods, prairie edges and meadows of the central and eastern United States; one of the most planted garden perennials."
+spacing_m = [0.35, 0.6]
+
+[look]
+habit = "An upright clump of stiff, sparsely leafy stems about hip high, each with one large flower head, above a tuft of broad rough basal leaves."
+branching = "Several to many stems from one crown, unbranched or with one or two branches in the upper half, each branch ending in a head."
+bark = "none"
+leaves = "Basal leaves long-stalked, broadly lance-shaped to oval, 5 to 30 cm long, pointed, with a few coarse teeth and three to five main veins, dark green and rough; stem leaves alternate, smaller, nearly without a stalk."
+flowers_fruit = "June to September: heads 7 to 15 cm wide of 10 to 20 pink-purple rays, level at first and then drooping, two or three small notches at the tip, round a high domed spiny cone that is orange-brown at the tips and dark below. Seed heads black-brown, spiny."
+seasons = "Leaves in April, flowers from June to September, dark cones from September that stand all winter, leaves gone by November."
+recognise = ["high spiny orange-brown cone", "drooping pink-purple rays in one ring", "one large head on each stiff stem", "rough dark leaves with few teeth"]
+confused_with = "Pale coneflower has very thin hanging rays and narrow leaves; black-eyed Susan is yellow; asters have many small heads."
+
+[build]
+closest = "oxeye_daisy"
+parts = ["stem", "leaf", "flower"]
+hard = "The change from level to drooping rays as a head ages."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/301060511"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/542486800/large.jpg"
+license = "CC0 1.0"
+author = "magpray (magpray)"
+sha256 = "05d2ae657cfecb7a97e9f599c5c3045600e7c3b97e071162f60e78db112d07cf"
+width = 576
+height = 1024
+note = "Clump with leafy stems and one head on each."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/232609503"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/413267207/large.jpeg"
+license = "CC0 1.0"
+author = "Paul (paulgraham)"
+sha256 = "1de79967f4a49367fcd0e492fd67fdc5101762d3564a0d4b18bcda8273ce7723"
+width = 1024
+height = 683
+note = "Several heads over dark leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/17975030"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/27473556/large.jpg"
+license = "CC0 1.0"
+author = "Bonnie Isaac (huntingbon)"
+sha256 = "b7d6ea969f50f956d3e6ed988933a6d434af06fcef783c25997614df4fc1008a"
+width = 768
+height = 1024
+note = "One stem with its head and stem leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/28181695"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/43906602/large.jpg"
+license = "CC0 1.0"
+author = "Ann McKenzie (annmcpete)"
+sha256 = "7deee3f0a42b34d539baeb4de25fb00dd5fd0c4078b5ed6b91915499ca0da1a1"
+width = 1024
+height = 684
+note = "Pointed leaf with a few coarse teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/93075986"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/154207793/large.jpeg"
+license = "CC0 1.0"
+author = "Jason Swanson (jasonswanson)"
+sha256 = "4510ec5b9529912a0649a2a385517a2a63ca6711daa6dd51845c92243e8f8447"
+width = 1024
+height = 575
+note = "Domed orange-brown cone, rays hanging."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/14294439"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/21227754/large.jpg"
+license = "CC0 1.0"
+author = "Greg Ulreich (gregulr)"
+sha256 = "5af8178af0ee22b64f2a93bb18a746a2a1211ee01c8b15bbc2f2bf9b9618c9b2"
+width = 768
+height = 1024
+note = "Head from above: one ring of rays round the spiny cone."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/107447364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/180716534/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "8ddf55c5ddd00561802865a3e5710e40eb7ff19e073aea725d936d6b69aac73d"
+width = 768
+height = 1024
+note = "Dry head in winter."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/echinacea-purpurea/"
+quote = "Height: 3 ft. 0 in. - 4 ft. 0 in. [Upper end converted. Lower end is my choice for plants in poor soil: the Missouri Department of Conservation gives \"Height: to about 3 feet.\" for the wild plant]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Echinacea_purpurea"
+quote = "The alternate leaves, borne by a petiole from 0 to 17 cm (0 to 7 in) , are oval to lanceolate , 5–30 cm (2–12 in) long by 5–12 cm (2–5 in) wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Echinacea_purpurea"
+quote = "The alternate leaves, borne by a petiole from 0 to 17 cm (0 to 7 in) , are oval to lanceolate , 5–30 cm (2–12 in) long by 5–12 cm (2–5 in) wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.0
+max = 0.17
+source = "https://en.wikipedia.org/wiki/Echinacea_purpurea"
+quote = "The alternate leaves, borne by a petiole from 0 to 17 cm (0 to 7 in) , are oval to lanceolate , 5–30 cm (2–12 in) long by 5–12 cm (2–5 in) wide"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Echinacea_purpurea"
+quote = "The inflorescence is a capitulum , 7 to 15 cm (3 to 6 in) in diameter, formed by a prominent domed central protuberance consisting of multiple small yellow florets."

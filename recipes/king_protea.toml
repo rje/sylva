@@ -1,0 +1,171 @@
+# Sylva Species Recipe — King Protea (Protea cynaroides) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/king_protea.toml.
+id = "king_protea"
+display_name = "King Protea (Protea cynaroides)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 9157
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+
+[growth]
+height = 1.15                      # top of the tallest stem (m)
+crown_radius = 0.5
+crown_base = 0.0
+trunk_radius = 0.0085                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 0.8
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.1, 0.055]
+crevice_color = [0.11, 0.055, 0.0303]
+upper_color = [0.2, 0.1, 0.055]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.118
+leaf_width = 0.092
+twig_length = 0.3
+summer_color = [0.08, 0.135, 0.04]
+spring_color = [0.09, 0.16, 0.045]
+autumn_color = [0.08, 0.13, 0.04]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.32
+
+# A low open shrub: thick upright reddish stems from a woody base, stiff round leaves on long red stalks, and flower heads as wide as a plate.
+[forb]
+seasons = ["bloom", "bloom", "bloom", "bloom"]
+dry_color = [0.12, 0.13, 0.045]
+foot = 0.13
+veins = [4.5, 1.2, 0.8]
+
+[forb.leaf.oval]
+outline = [[0.0, 0.0, 0.10], [0.07, 0.05, 0.48], [0.22, 0.20, 0.86], [0.46, 0.46, 1.0], [0.70, 0.72, 0.84], [0.90, 0.93, 0.44], [1.0, 1.0, 0.0]]
+stalk = 0.085
+stalk_radius = 0.0019
+stalk_color = [0.32, 0.10, 0.055]
+stalk_bend = 0.0
+bend = 10.0
+fold = 14.0
+cup = 16.0
+wave = [2.0, 0.05]
+rib = [0.45, 0.2]
+rib_color = [0.27, 0.24, 0.10]
+twist = 14.0
+grid = [12, 4]
+
+[[forb.stem]]                        # with a head
+count = 4.0
+height = [0.80, 1.0]
+radius = [1.0, 0.86]
+lean = [7.0, 31.0]
+bow = -6.0
+crooked = 0.025
+always = true
+variants = 4
+leaves = [{ leaf = "oval", count = 32.0, span = [0.12, 0.945], rise = [18.0, 40.0], scale = [0.85, 1.0, 0.74] }]
+[[forb.stem.head]]
+kind = "single"
+open = "king"
+bud = "bud"
+shown = [0.0, 0.78]
+face = 0.5
+stray = 14.0
+
+[[forb.stem]]                        # without
+count = 7.0
+height = [0.50, 0.84]
+radius = [0.8, 0.7]
+ring = [0.3, 1.0]
+lean = [12.0, 40.0]
+bow = -14.0
+crooked = 0.03
+always = true
+variants = 4
+leaves = [{ leaf = "oval", count = 26.0, span = [0.10, 1.0], rise = [18.0, 72.0], scale = [0.85, 1.0, 0.62] }]
+
+[[forb.bloom.king.solid]]            # the cup that carries the bracts, and the woolly dome
+profile = [[0.0070, -0.004], [0.0160, 0.004], [0.0260, 0.018], [0.0300, 0.034], [0.0310, 0.048], [0.0270, 0.066], [0.0170, 0.083], [0.0020, 0.092]]
+sides = 28
+color = [0.30, 0.12, 0.10]
+top_color = [0.72, 0.60, 0.56]
+[[forb.bloom.king.petals]]           # rings of pointed silky bracts, the inner ones longest
+count = 46.0
+spiral = true
+size = [0.086, 0.0250]
+scale = [0.42, 1.08]
+vary = 0.05
+shape = [[0.0, 0.50], [0.28, 0.80], [0.55, 1.0], [0.80, 0.66], [1.0, 0.0]]
+radius = [0.0110, 0.0270]
+height = [0.0020, 0.0330]
+rise = [6.0, 34.0]
+bend = [-40.0, -14.0]
+cup = 38.0
+color = [0.66, 0.175, 0.185]
+foot_color = [0.64, 0.38, 0.33]
+foot = 0.30
+edge_color = [0.76, 0.40, 0.39]
+grid = [9, 7]
+[[forb.bloom.king.florets]]          # opened flowers round the middle, yellowish
+count = 260.0
+core = [0.0310, 0.0300]
+height = 0.040
+from = 42.0
+to = 90.0
+fan = 0.62
+length = [0.0300, 0.0280]
+width = 0.0020
+shape = [0.6, 0.7, 1.0]
+color = [0.62, 0.50, 0.25]
+tip_color = [0.74, 0.66, 0.42]
+sides = 4
+[[forb.bloom.king.florets]]          # the closed ones lean together into a silvery peak
+count = 300.0
+core = [0.0225, 0.0420]
+height = 0.046
+to = 78.0
+fan = 0.10
+length = [0.0300, 0.0330]
+width = 0.0026
+shape = [0.7, 0.9, 0.7]
+color = [0.70, 0.62, 0.56]
+tip_color = [0.78, 0.73, 0.72]
+sides = 4
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0070, -0.004], [0.0170, 0.004], [0.0250, 0.020], [0.0250, 0.050], [0.0140, 0.085], [0.0020, 0.100]]
+sides = 18
+color = [0.30, 0.14, 0.10]
+[[forb.bloom.bud.petals]]
+count = 48.0
+spiral = true
+size = [0.066, 0.0220]
+scale = [0.40, 1.0]
+shape = [[0.0, 0.6], [0.35, 0.95], [0.6, 1.0], [0.85, 0.6], [1.0, 0.0]]
+radius = [0.0110, 0.0215]
+height = [0.0010, 0.0440]
+rise = [52.0, 86.0]
+bend = [-26.0, -16.0]
+cup = 60.0
+color = [0.46, 0.175, 0.15]
+edge_color = [0.60, 0.34, 0.27]
+grid = [8, 5]
+
+[individuals]
+height = [0.85, 1.55]
+leaf_length = [0.10, 0.135]
+leaf_width = [0.078, 0.105]
+petiole_length = [0.065, 0.12]

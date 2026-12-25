@@ -1,0 +1,122 @@
+# Sylva Species Recipe — Common Thyme (Thymus vulgaris) (shrub family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/common_thyme.toml.
+id = "common_thyme"
+display_name = "Common Thyme (Thymus vulgaris)"
+family = "shrub"
+solver = "shrub"
+variant = "common_thyme"
+default_seed = 9119
+season = "spring"                 # in flower
+accent_roughness = 0.6
+
+[growth]
+height = 0.165                      # target height (m)
+crown_radius = 0.155                # half the width (m)
+crown_base = 0.05                 # share of the height where foliage begins
+trunk_radius = 0.0021              # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.8
+
+[wind]
+sway = 0.05
+rate = 0.9
+gust = 0.28
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "weathered_grey"
+base_color = [0.34, 0.26, 0.19]
+crevice_color = [0.153, 0.117, 0.0855]
+upper_color = [0.374, 0.286, 0.209]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "olive_narrow"
+deciduous = false
+leaf_length = 0.0078
+leaf_width = 0.0027
+twig_length = 0.062                # length of a leafy shoot (m)
+summer_color = [0.145, 0.18, 0.115]
+spring_color = [0.155, 0.2, 0.115]
+autumn_color = [0.145, 0.17, 0.115]
+sss_color = [0.24, 0.32, 0.15]
+roughness = 0.7
+twig_color = [0.2, 0.13, 0.085]
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.19, 0.25, 0.115]
+flush = [0.5, 0.25, 0.0, 0.0]
+stems = 16.0
+base = 0.05
+fork = 0.5
+shreds = 0.3
+heaps = 22
+apart = 0.45
+uneven = 0.9
+tall = 1.3
+spacing = 0.0125
+upright = 0.8
+inside = 0.12
+shoot_radius = 0.0006
+side_shoots = 3
+internode = 0.0052
+leaves = "spray"
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.18], [0.18, 0.18, 0.75], [0.45, 0.45, 1.0], [0.75, 0.75, 0.75], [0.93, 0.93, 0.35], [1.0, 1.0, 0.0]] }
+under = [0.27, 0.30, 0.24]
+petiole = 0.0006
+fold = [-0.35, -0.05]
+sag = [-0.05, 0.2]
+veins = [2.0, 1.5, 0.2]
+
+[shrub.spray]
+per_node = 2
+open = [38.0, 70.0]
+bare = 0.05
+side_angle = 30.0
+side_length = 0.5
+hang = 0.0
+
+[[shrub.bears]]                   # small round heads of pale mauve two-lipped flowers
+kind = "lipped"
+place = "tips"
+head = "spike"
+seasons = ["spring"]
+share = 0.5
+heads = 1
+count = 16
+size = [0.0095, 0.0105]
+length = 0.0055
+width = 0.0045
+stamens = 2
+stamen = 0.0035
+color = [0.56, 0.38, 0.58]
+other_color = [0.68, 0.54, 0.68]
+inner_color = [0.60, 0.46, 0.60]
+center_color = [0.40, 0.20, 0.36]
+
+[[shrub.bears]]                   # dry cups left in the heads
+kind = "bell"
+place = "tips"
+head = "spike"
+seasons = ["summer"]
+share = 0.45
+heads = 1
+count = 16
+size = [0.010, 0.0085]
+length = 0.0036
+width = 0.0026
+color = [0.22, 0.17, 0.10]
+other_color = [0.17, 0.17, 0.09]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.125, 0.205]
+crown_radius = [0.12, 0.19]
+leaf_length = [0.0062, 0.0080]
+leaf_width = [0.0021, 0.0030]
