@@ -102,11 +102,11 @@ length = 0.0055
 width = 0.0028
 petals = 5
 cup = 0.15
-count = [18, 26]
+count = [11, 16]
 stalk = 0.2
-every = 0.8
-chance = 0.5
-everywhere = 0.45
+every = 0.9
+chance = 0.45
+everywhere = 0.2
 spring = [0.8, 0.79, 0.68]
 center = [0.72, 0.7, 0.4]
 
