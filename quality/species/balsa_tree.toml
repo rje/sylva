@@ -1,0 +1,145 @@
+species = "Ochroma pyramidale"
+genus = "Ochroma"
+name = "Balsa"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Native from southern Mexico to Bolivia; a pioneer of clearings and river flats in lowland rainforest, planted for its light wood."
+spacing_m = [6.0, 10.0]
+
+[look]
+habit = "A fast tree with a straight, pale trunk and an open, broad, rather sparse crown of very large leaves. Up to 30 m tall, 20 to 25 m after ten or twelve years."
+branching = "Few, thick, wide-spreading limbs in loose tiers, forking little, with the leaves bunched toward their ends."
+bark = "Smooth, pale grey to whitish with darker mottling and fine lines; older trunks have small buttresses."
+leaves = "Very large and soft, spirally set, 10 to 40 cm long and 11 to 35 cm wide, heart-shaped at the foot, with three to five shallow blunt lobes and a wavy edge, hairy and paler below; the round stalk is about as long as the blade."
+flowers_fruit = "Single, large, whitish, funnel- to tulip-shaped flowers, 12 to 15 cm long, stand upright on thick stalks at the twig ends in a brown velvety calyx and open at night. The fruit is a long ribbed capsule, 12 to 25 cm, that splits into a hare's foot of silky brown floss."
+seasons = "Evergreen, or bare for a short time in the dry season. Flowers at the end of the rainy season, floss a few months later."
+recognise = ["very large, shallowly lobed, heart-shaped leaves on long stalks", "big upright whitish cup flowers in a brown calyx", "smooth pale trunk", "open crown with few thick limbs"]
+confused_with = "Empress tree has opposite leaves and violet flowers in panicles; cecropia has deeply divided umbrella leaves; kapok has a hand-shaped leaf of separate leaflets."
+
+[build]
+closest = "empress_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Lobed leaves 30 cm wide on long stalks without a dense crown. The capsules that turn into a brush of floss."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/206585616"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/365309995/large.jpeg"
+license = "CC BY 4.0"
+author = "Yi CHEN (lynxisme)"
+sha256 = "854d92e3ae93e2f87c28dfd626105bb98bd9d59333e1763ef21a5fbc754f90fa"
+width = 683
+height = 1024
+note = "Pale trunk and open crown of large leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/267517184"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/480759094/large.jpg"
+license = "CC BY 4.0"
+author = "Niko Ioannidis (niko_ioannidis)"
+sha256 = "9f6366368091473015785974c1d8a8ac9798073bd834c66d500a1d39ebf18615"
+width = 987
+height = 1024
+note = "Straight, grey, smooth trunks in a plantation."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/201926182"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/356534398/large.jpg"
+license = "CC0 1.0"
+author = "anidamk (anidamk)"
+sha256 = "710b7389d4820cf2af4d62d37684d4cdb7b1475d89f4ca54e21fbcefa8851d7c"
+width = 768
+height = 1024
+note = "Smooth grey trunk and the first thick limbs, from below."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/258953880"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/464733215/large.jpg"
+license = "CC BY 4.0"
+author = "Chris D Thomas (chrisdt)"
+sha256 = "1ee5fcdf6fd1878d19143c55c3a7d5d0d7ffe393a19bce78ab38752bb075edb6"
+width = 768
+height = 1024
+note = "Large leaves, heart-shaped at the foot, with shallow lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/69370945"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/112537625/large.jpeg"
+license = "CC BY 4.0"
+author = "Joey Santore (joeysantore)"
+sha256 = "c65a2ea2e0af366354e27db252f56749cfbcacf949468d7c0a8869a3a382fbb4"
+width = 1024
+height = 683
+note = "Upright whitish flower in a brown calyx, with buds."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/162871763"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/281650173/large.jpeg"
+license = "CC BY 4.0"
+author = "Juan Carlos Caicedo Hernández (juan_carlos_caicedo_hdz)"
+sha256 = "a5d9eb89a103a460d62332911091daa748493516c0eab79a8c23e6c651f6ab21"
+width = 1024
+height = 768
+note = "Ripe pods splitting into silky brown floss."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 11
+max = 30
+source = "https://en.wikipedia.org/wiki/Ochroma_pyramidale"
+quote = "can grow up to 30 metres (98 ft) tall, and is classified as a hardwood ... which grew 11.2 m (37 ft) tall and 17 cm (6.7 in) diameter at breast height during a period of fifteen months"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.17
+max = 1.0
+source = "https://uses.plantnet-project.org/en/Ochroma_pyramidale_(PROTA)"
+quote = "after 10–12 years, when growth stabilizes, trees can be 20–25 m tall and about 100 cm in diameter [the least value is that of a tree of fifteen months, from Wikipedia]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://uses.plantnet-project.org/en/Ochroma_pyramidale_(PROTA)"
+quote = "blade ovate, slightly 3–5-lobed, 10–40 cm × 11–35 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.11
+max = 0.35
+source = "https://uses.plantnet-project.org/en/Ochroma_pyramidale_(PROTA)"
+quote = "blade ovate, slightly 3–5-lobed, 10–40 cm × 11–35 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.4
+source = "https://uses.plantnet-project.org/en/Ochroma_pyramidale_(PROTA)"
+quote = "petiole 3–40 cm long"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.11
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Ochroma_pyramidale_(PROTA)"
+quote = "petals 11–15 cm × c. 5 cm, whitish"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.12
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Ochroma_pyramidale_(PROTA)"
+quote = "Fruit an oblong capsule 12–25 cm × c. 2.5 cm, ribbed"

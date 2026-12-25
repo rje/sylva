@@ -1,0 +1,147 @@
+# Big-leaf Mahogany (Swietenia macrophylla). A tall straight trunk with dark flaking bark and plank buttresses, a high dense rounded crown of glossy pinnate leaves with lopsided leaflets, and big woody capsules that stand upright.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/mahogany_tree.toml.
+
+id = "mahogany_tree"
+display_name = "Big-leaf Mahogany (Swietenia macrophylla)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 61305
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 33  # full height (m)
+crown_radius = 8.6  # horizontal crown radius (m)
+crown_base = 0.45  # normalized height [0..1] where limbs begin
+trunk_radius = 0.56  # base trunk radius (m)
+root_flare = 0.25  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.55               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.3  # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1000  # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.02, 0, 0.012]     # normalized trunk lean offset
+exposed_roots = 5  # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"  # drawn bark
+base_color = [0.15, 0.122, 0.1]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.055, 0.043, 0.036]  # cracks, linear RGB [0..1]
+upper_color = [0.2, 0.17, 0.14]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.014           # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.12                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 7                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+planks = { height = [2.6, 4.6], reach = [1.1, 2.1], thickness = 0.2 }
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false  # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 13  # leaves per metre of shoot
+leaf_length = 0.3  # leaf or needle length (m)
+leaf_width = 0.24  # leaf or needle width (m)
+twig_length = 0.7  # length of a twig (m)
+canopy_density = 1  # twigs per fork of the outer branches
+summer_color = [0.04, 0.1, 0.026]  # linear RGB [0..1]
+spring_color = [0.1, 0.16, 0.035]
+autumn_color = [0.045, 0.1, 0.026]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.3
+twig_color = [0.2, 0.16, 0.12]
+
+[broadleaf.crown]
+fork = 0.85                        # lowest limb at this share of crown_base
+limbs = [7, 10]  # main limbs
+limb_gap = [0, 1]
+limb_rise = [0.7, 1.1]  # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+limb_taper = 0.25
+limb_lift = 0.03
+limb_hold = 0.25
+arch = 0.16
+level = 0.1  # foliage spread in level tiers
+belt = 0.5  # height of the widest part of the crown
+dome = 0.36  # below 0.5 a full dome, above it a cone
+billows = 36
+billow_size = [0.17, 0.29]
+billow_flat = 0.8  # height of a billow against its width
+gaps = 0.1  # share of missing billows
+inner = 0.05
+skirt = [1.15, 0.95]  # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.009
+bowl = 0
+leader = 0.15
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.65]
+radius = [0.0065, 0.004]
+wander = 0.1
+leaf_angle = 58
+leaf_hang = 0.35
+flat = 0.0  # 1 = leaves and shoots in one plane
+cluster = 1  # leaves that spring together from one spur
+bunched = 0.5
+opposite = false
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.06, 0.05, 0.5], [0.2, 0.2, 0.92], [0.4, 0.4, 1.0], [0.65, 0.65, 0.76], [0.85, 0.85, 0.34], [0.94, 0.94, 0.12], [1.0, 1.0, 0]] }
+petiole = 0.07
+fold = [0.05, 0.25]
+sag = [0.05, 0.25]
+divided = { pairs = [4, 6], end = false, leaflet = [0.125, 0.046], angle = 60.0, droop = 0.35, taper = 0.15 }
+veins = [9, 0.8, 1.1]  # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]                # woody capsules that stand up like eggs in cups
+kind = "drupe"
+length = 0.155
+width = 0.082
+neck = 0.1
+count = [1, 1]
+stalk = 0.06
+upright = true
+every = 0.0
+chance = 0.3
+everywhere = 0.0
+summer = [0.17, 0.17, 0.1]
+autumn = [0.185, 0.135, 0.098]
+winter = [0.2, 0.145, 0.105]
+
+[[broadleaf.fruit]]                # small greenish-yellow flowers
+kind = "blossom"
+hold = "panicle"
+length = 0.0055
+width = 0.005
+petals = 5
+count = [26, 36]
+stalk = 0.14
+every = 0.6
+chance = 0.7
+everywhere = 0.4
+spring = [0.5, 0.5, 0.2]
+
+[individuals]
+height = [29, 40]
+crown_radius = [7.2, 10.5]
+trunk_radius = [0.5, 0.68]
+leaf_length = [0.25, 0.38]
+leaflet_length = [0.1, 0.155]
+leaflet_width = [0.037, 0.053]
+petiole_length = [0.05, 0.09]
+fruit_length = [0.125, 0.185]
