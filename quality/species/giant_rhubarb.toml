@@ -1,0 +1,176 @@
+species = "Gunnera tinctoria"
+genus = "Gunnera"
+name = "Chilean giant rhubarb"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Wet slopes, cliffs, stream sides and road banks in the rainforest of southern Chile and next to it in Argentina; planted by ponds and gone wild on Atlantic coasts of Europe."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "A clump of enormous, rough, umbrella-like leaves on thick, prickly stalks, as high as a person or higher and wider than high. Leaves rise from a stout stem that creeps along the ground, the outer ones spread, the inner ones upright, all tilted like dishes to the light."
+branching = "No branches above the ground; very thick horizontal rootstocks as thick as an arm to a leg, covered in brown papery scales, end in big, pink, shaggy buds."
+bark = "none"
+leaves = "Rounded with a heart-shaped foot, 0.8 to 1.5 m wide, cut into five to nine broad lobes that reach a third of the way in, each lobed again and sharply toothed. Rough as sandpaper, dull mid to dark green, puckered between deep veins; ribs below thick, raised and prickly. Stalks up to 1 m long and 2.5 to 4.5 cm thick, green to reddish, dotted with short cone-shaped prickles."
+flowers_fruit = "One to several stiff, upright, club- or cone-shaped spikes up to 1 m tall low between the leaves, made of hundreds of short finger-like side branches packed with tiny flowers; greenish and then rusty red-brown, with tiny orange fruits."
+seasons = "Leaves die in winter in cold places and only the fat, scaly buds remain. In northern gardens new leaves in April, flower spikes May to July, brown fruiting spikes to autumn."
+recognise = ["rough lobed leaves over a metre wide on prickly stalks", "upright cone-like spikes with finger-like side branches at the foot", "grows like a gigantic rhubarb", "thick creeping stems with shaggy pink buds"]
+confused_with = "Brazilian giant rhubarb (Gunnera manicata) and its garden hybrid are larger, with flatter leaves and longer, looser side branches in the spike. True rhubarb is smaller with smooth red stalks. Taro and elephant ears have smooth-edged leaves."
+
+[build]
+closest = "taro"
+parts = ["leaf", "stem", "flower", "spine"]
+hard = "Lobes with teeth on lobes, puckered surface, prickles on the stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/277801820"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/498811671/large.jpg"
+license = "CC BY 4.0"
+author = "Joe Hastings (josephushastings)"
+sha256 = "306855be3696ef1cb5426f3f8d9a5c50b0712708a15e1752f839a75c4a1c9ead"
+width = 1024
+height = 768
+note = "Plant with lobed leaves and a stout reddish cob in the middle."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/128569094"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/218400265/large.jpeg"
+license = "CC BY 4.0"
+author = "anasacuta (anasacuta)"
+sha256 = "281ccdbc1c903c1808a92f07a8beedfcf607a678ba93239fe214556fed46b5cc"
+width = 576
+height = 1024
+note = "Clump of large leaves on thick stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/5042435"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/6177374/large.jpeg"
+license = "CC BY 4.0"
+author = "Nicolas Olejnik (nicoolejnik)"
+sha256 = "0fd39b93075011276be4ecdd4d6155a3d434c123a85f60505cae4f9b2cc2926a"
+width = 1024
+height = 768
+note = "Grown clump with leaves held at several heights."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/291335995"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/524217266/large.jpg"
+license = "CC BY 4.0"
+author = "Alex Fergus (fergus)"
+sha256 = "bdbe6a42c1994391112ac7cb758ac5611e3e08998a016ca8af39f4525de83f96"
+width = 768
+height = 1024
+note = "Leaf from above with deep toothed lobes."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/411807362"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/757629576/large.jpg"
+license = "CC BY 4.0"
+author = "Hector Montero (hector_montero)"
+sha256 = "d10c098f5307876e4472146b1770c4f4f67787cc10f3df9170798d1dd216fb81"
+width = 768
+height = 1024
+note = "Young round leaf with shallow lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/1095853"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1377247/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "30f5a58853ae8ab74cfd3b327f39171814f0e825cdc1606060c37506401e2aa9"
+width = 678
+height = 1024
+note = "Reddish cob beside spiny stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/143398642"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/245917458/large.jpeg"
+license = "CC BY 4.0"
+author = "Andy McKay (andymckay)"
+sha256 = "23be0056f7900b63fe2c026fd3c814c120dd7f0bf475011ca53d5cac2e1733b6"
+width = 1024
+height = 768
+note = "Cob with its finger-like side branches and a bristly stalk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/143398642"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/245917429/large.jpeg"
+license = "CC BY 4.0"
+author = "Andy McKay (andymckay)"
+sha256 = "35efe41859dd2c830d24eceb4953f952f7910eb33c6da40327012c67492ca2a6"
+width = 1024
+height = 768
+note = "Leaves turning orange."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.2
+max = 2.5
+source = "https://www.nzflora.info/factsheet/Taxon/Gunnera-tinctoria.html"
+quote = "Lvs to c. 2.5 m high, rhubarb-like [lower end is a judgement for a grown clump: \"grows to more than 2 m\", Wikipedia]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.6
+max = 1.0
+source = "https://www.nzflora.info/factsheet/Taxon/Gunnera-tinctoria.html"
+quote = "Petiole to 100 × 2.5–4.5 cm, studded with conic, short, often reddish, prickles [lower end is a judgement]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://www.nzflora.info/factsheet/Taxon/Gunnera-tinctoria.html"
+quote = "Lamina to c. 80 × 100 cm, suborbicular, palmately 5–7-lobed to nearly ⅓ radius [the ends round the numbers are a judgement: \"The leaves can grow up to 2.5 m (8.2 ft) across\", Wikipedia]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.7
+max = 1.5
+source = "https://www.nzflora.info/factsheet/Taxon/Gunnera-tinctoria.html"
+quote = "Lamina to c. 80 × 100 cm, suborbicular [the ends round the numbers are a judgement, as for the length]"
+
+[[trait]]
+name = "petiole_diameter"
+unit = "m"
+min = 0.025
+max = 0.045
+source = "https://www.nzflora.info/factsheet/Taxon/Gunnera-tinctoria.html"
+quote = "Petiole to 100 × 2.5–4.5 cm"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://www.nzflora.info/factsheet/Taxon/Gunnera-tinctoria.html"
+quote = "Infl. paniculate, to 1 m long at fruiting [lower end is a judgement]"
+
+[[trait]]
+name = "side_branch_length"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://www.nzflora.info/factsheet/Taxon/Gunnera-tinctoria.html"
+quote = "infl. branches 4–7 cm × 5–7 mm in central part of panicle"
+
+[[trait]]
+name = "lobes"
+unit = "count"
+min = 5
+max = 9
+source = "https://en.wikipedia.org/wiki/Gunnera_tinctoria"
+quote = "cordate and palmate with up to 9-lobed margins"
