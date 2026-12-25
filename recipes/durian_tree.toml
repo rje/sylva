@@ -107,11 +107,11 @@ kind = "drupe"
 length = 0.23
 width = 0.175
 spines = [1700, 0.014]
-count = [1, 1]
-stalk = 0.09
-every = 0.1
-chance = 0.1
-everywhere = 0.009
+count = [1, 2]
+stalk = 0.10
+wood = [0.09, 0.5]                # hangs from thick boughs, not twigs: their radius as shares of the trunk's
+every = 0.9                       # per metre of bough
+chance = 0.7
 summer = [0.15, 0.17, 0.05]
 
 [[broadleaf.fruit]]                # hanging bunches of cream flowers

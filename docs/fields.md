@@ -149,6 +149,7 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 | `roughness` | number | `0.88` | After `upper_transition_t`. |
 | `displacement_amp` | number | `0.018` | Vertex displacement depth in meters for macro bark relief. |
 | `displacement_freq` | number | `10.0` | Circumferential/longitudinal furrow frequency. |
+| `blocks` | whole number | `13` | Blocks side by side across about two metres of bark, for the `blocky` style. |
 | `base_moss` | number | `0.18` | Subtle base moss tint strength. |
 | `wood_color` | 3 numbers | `[0.56, 0.39, 0.22]` | Young wood, on the cut face of a stump. |
 | `heart_color` | 3 numbers | `[0.40, 0.235, 0.115]` | The old wood inside it. The same colour for trees whose heartwood does not show. |
@@ -779,6 +780,8 @@ Lengths are shares of the tree's height or of its crown's radius.
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
 | `fork` | number | `0.62` | Height at which the trunk first forks, as a share of `growth.crown_base`. |
+| `trunks` | [whole number; 2] | `[1, 1]` | Fewest and most trunks that rise from one foot, spreading apart; `limbs` counts those of all of them. |
+| `part` | number | `0.02` | Height at which they part, as a share of the plant's. |
 | `leader` | number | `0.0` | Share of the height up to which one leading stem runs through the crown; 0 = the trunk dissolves into limbs. |
 | `taper` | number | `0.0` | How much thinner than the area rule the stem gets on its way to the top. |
 | `limbs` | [whole number; 2] | `[5, 7]` | Fewest and most main limbs. |

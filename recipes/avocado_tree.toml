@@ -101,6 +101,7 @@ petiole_color = [0.2, 0.25, 0.08]
 kind = "drupe"
 length = 0.118
 width = 0.073
+neck = 0.55
 count = [1, 2]
 stalk = 0.13
 every = 0.15
