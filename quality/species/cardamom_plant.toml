@@ -1,0 +1,119 @@
+species = "Elettaria cardamomum"
+genus = "Elettaria"
+name = "Cardamom"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Shaded floor of wet mountain forest in southwest India and Sri Lanka, and plantations below tall trees."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A thick clump of ten to twenty tall, cane-like leafy shoots that lean outward and arch at the top. The flowers grow apart from them, on thin stems that creep over the ground from the foot of the clump."
+branching = "Leafy shoots are not branched."
+bark = "none"
+leaves = "In two rows along the shoot, long lance shapes 25 to 100 cm long with a drawn-out point, dark green above and paler below, their long sheaths wrapped round each other to make the shoot."
+flowers_fruit = "Creeping sprays up to 1.2 m long on the ground. Flowers about 4 cm long with one broad white lip streaked with violet. Then pale green, slightly three-sided oval pods 1 to 2 cm long."
+seasons = "Evergreen. Flowers from spring to autumn, pods from late summer."
+recognise = ["tall clump of cane-like shoots with two rows of long leaves", "flower stems that creep over the ground from the foot of the clump", "small white lip with violet streaks", "pale green three-sided pods"]
+confused_with = "Ginger and turmeric are much shorter, with upright flower cones; alpinia carries its flowers at the shoot tips."
+
+[build]
+closest = "banana_plant"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Flower stems that lie on the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/102787284"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171897599/large.jpg"
+license = "CC BY 4.0"
+author = "Skjold Søndergaard (skjoldalsted)"
+sha256 = "16f1bd1c813c83fdba825ee35cc13fbf86b5d306f165d53d9ebf4a3da9436b29"
+width = 768
+height = 1024
+note = "Foot of a clump: cane-like shoots with flower stems between them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/102787284"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171897609/large.jpg"
+license = "CC BY 4.0"
+author = "Skjold Søndergaard (skjoldalsted)"
+sha256 = "4a895c7814357886ed86e026572683dd5221a4b909771155dae161a5c5283091"
+width = 768
+height = 1024
+note = "Leafy shoot from below with two rows of long pointed leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/18750521"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28712954/large.jpeg"
+license = "CC BY 4.0"
+author = "Eugene Popov (epopov)"
+sha256 = "b3c67ba02955fd43fb72b05028cf2c5ff97c7a84eda4a7e1b94b1e297738d2a2"
+width = 576
+height = 1024
+note = "Flower stem that creeps over the ground, with bracts and young pods."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/68487378"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110908007/large.jpg"
+license = "CC0 1.0"
+author = "Jean-Paul Boerekamps (jeanpaulboerekamps)"
+sha256 = "53c79a3d51c46888eef8af1507711428cded6a8ae66bd71a992c000c19645cad"
+width = 768
+height = 1024
+note = "Creeping stem with one white flower and several green pods."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/111492381"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/188221194/large.jpeg"
+license = "CC BY 4.0"
+author = "Amar Bharathy (amarbharathy)"
+sha256 = "8ced22744e2c953a19f7ca67098a15d09911c7b034dd9dbf413acf1594a28bf4"
+width = 1024
+height = 1024
+note = "Flower: broad white lip with branched violet streaks."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Cardamom"
+quote = "growing to about 2–4 m"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 1.0
+source = "https://plantuse.plantnet.org/en/Elettaria_cardamomum_(PROSEA)"
+quote = "blade lanceolate, 25-100 cm × 5-15 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://plantuse.plantnet.org/en/Elettaria_cardamomum_(PROSEA)"
+quote = "blade lanceolate, 25-100 cm × 5-15 cm"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://plantuse.plantnet.org/en/Elettaria_cardamomum_(PROSEA)"
+quote = "Fruit a globose or subcylindrical trilocular capsule, 1-2(- 5) cm long"
+
+[[trait]]
+name = "shoot_count"
+unit = "count"
+min = 10
+max = 20
+source = "https://plantuse.plantnet.org/en/Elettaria_cardamomum_(PROSEA)"
+quote = "10-20 erect leafy shoots"

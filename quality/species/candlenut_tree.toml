@@ -1,0 +1,141 @@
+species = "Aleurites moluccanus"
+genus = "Aleurites"
+name = "Candlenut"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Hillsides, gullies and village land in Malesia and the Pacific; pale patches of it stand out on Hawaiian slopes."
+spacing_m = [8.0, 14.0]
+
+[look]
+habit = "A large tree with a wide, uneven, dense crown that looks whitish or frosted from far away. In the open the crown reaches low; in a stand the trunk is bare for many metres."
+branching = "Heavy limbs spread wide or droop; stout twigs carry the leaves in tufts at their ends."
+bark = "Grey, rather smooth when young and slightly rough with small pores when old."
+leaves = "On long stalks, in spirals near the twig ends. On young trees broad, with three to five pointed lobes like a maple; on old ones egg-shaped to triangular with a long point, 12 to 23 cm long. Young leaves are covered with white to rusty star-shaped hairs, old ones are green with a silvery sheen."
+flowers_fruit = "Many small white five-petalled flowers in loose bunches 10 to 20 cm long at the twig ends. Round, slightly flattened olive-green fruit 4 to 6 cm across with one or two hard nuts."
+seasons = "Evergreen. Flowers and pale new leaves for much of the year, fruit through summer and autumn."
+recognise = ["crown that looks pale or frosted from far away", "leaves on long stalks, lobed like a maple on young trees and pointed ovals on old ones", "loose bunches of small white flowers above the leaves", "round olive-green fruit as big as a golf ball"]
+confused_with = "Macaranga has round leaves with the stalk set in from the edge; paulownia has much larger leaves and blue flowers."
+
+[build]
+closest = "kapok_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Two leaf shapes on one tree: only the grown shape is drawn."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/374441158"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684407355/large.jpg"
+license = "CC0 1.0"
+author = "chewer4694 (chewer4694)"
+sha256 = "73880e2ed846676bcd3f9b74f6836d5a6ae927ac9007f00412b6213058dcc69b"
+width = 768
+height = 1024
+note = "Free-standing tree with a broad dense crown nearly down to the grass."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/58537052"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93854602/large.jpeg"
+license = "CC0 1.0"
+author = "Aniket Murarka (m_aniket)"
+sha256 = "1057ed5d241c259acee8a0685267c28ee01a0998489a5aed40d657cb535e14cf"
+width = 768
+height = 1024
+note = "Old trees with bare trunks and wide crowns at a forest edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/198515868"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349911675/large.jpg"
+license = "CC BY 4.0"
+author = "Richard Littauer (richardlitt)"
+sha256 = "f38fffdc935eca1c6ae51d672ea39d55ed7e779955320a74bf4578b8d5df289d"
+width = 768
+height = 1024
+note = "Wooded slope where the pale crowns stand out."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/345411974"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/629484748/large.jpg"
+license = "CC BY 4.0"
+author = "David Anderson (geographerdave)"
+sha256 = "117769cc11701a4f278db0a5be6b82afe489586683353519e3379a91bbe6ffaf"
+width = 771
+height = 1024
+note = "Grey-brown trunk with branch scars and pale lichen."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/76469739"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/125086614/large.jpg"
+license = "CC BY 4.0"
+author = "Kevin Faccenda (kevinfaccenda)"
+sha256 = "4b34748747e51c81a4286063b649bb1e6049d23342775a47ab4c48bbdf07553f"
+width = 768
+height = 1024
+note = "Leaves with three to five pointed lobes, like a maple, on young growth."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/397604914"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/729273886/large.jpg"
+license = "CC BY 4.0"
+author = "Jeffrey Lee (he/him/his) (jeffreyleeisanaturalist)"
+sha256 = "70d5c0190a7b0c99ac22c6ce54c264b5d17dc5ed448c4fa40772125ef0244807"
+width = 768
+height = 1024
+note = "Bunches of white flowers over hanging pale leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/100468137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/167690155/large.jpg"
+license = "CC BY 4.0"
+author = "Will Sides (willsides)"
+sha256 = "c434a7a947483e0cb3e9bd4b81ee58ef54d9f0e96cd810d9af73a111b23493e2"
+width = 767
+height = 1024
+note = "Two round olive-green fruits on a long stalk below the leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10
+max = 40
+source = "https://plantuse.plantnet.org/en/Aleurites_moluccana_(PROSEA)"
+quote = "Large, evergreen, monoecious tree, 10--40 m tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 1.5
+source = "https://plantuse.plantnet.org/en/Aleurites_moluccana_(PROSEA)"
+quote = "stem diameter up to 1.5 m, bark grey, rather rough with lenticels [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.12
+max = 0.23
+source = "https://plantuse.plantnet.org/en/Aleurites_moluccana_(PROSEA)"
+quote = "blade in adult trees ovate-triangular or ovate-oblong, 12-23 cm × 6-12 cm"
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://plantuse.plantnet.org/en/Aleurites_moluccana_(PROSEA)"
+quote = "Inflorescence thyrsoid, terminal or upper-axillary, 10-20 cm long"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Aleurites_moluccanus"
+quote = "The fruit is a drupe about 4–6 cm"

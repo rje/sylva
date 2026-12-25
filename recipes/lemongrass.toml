@@ -1,0 +1,96 @@
+# Sylva Species Recipe — Lemongrass (Cymbopogon citratus) (grass family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/lemongrass.toml.
+id = "lemongrass"
+display_name = "Lemongrass (Cymbopogon citratus)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 57710
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.15                      # top of the tallest stem (m)
+crown_radius = 0.7
+crown_base = 0.0
+trunk_radius = 0.0085                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.12
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.34, 0.36, 0.2]
+crevice_color = [0.187, 0.198, 0.11]
+upper_color = [0.34, 0.36, 0.2]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.82
+leaf_width = 0.0155
+twig_length = 0.3
+summer_color = [0.115, 0.2, 0.07]
+spring_color = [0.125, 0.23, 0.07]
+autumn_color = [0.13, 0.2, 0.075]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# A dense fountain of long, narrow, blue-green blades that rise and arch over on all sides from tight, pale, bulb-footed stalks. It hardly ever flowers.
+[forb]
+seasons = ["leafy", "leafy", "leafy", "leafy"]
+dry_color = [0.42, 0.33, 0.16]
+foot = 0.17
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.42], [0.12, 0.12, 0.7], [0.35, 0.35, 1.0], [0.6, 0.6, 0.92], [0.82, 0.82, 0.5], [0.94, 0.94, 0.18], [1.0, 1.0, 0.0]]
+bend = 104.0
+late = 1.7
+fold = 24.0
+twist = 40.0
+rib = [0.7, 0.2]
+rib_color = [0.36, 0.42, 0.26]
+dry_tips = 0.3
+grid = [18, 1]
+
+[forb.leaf.old]                    # dead blades that hang at the foot
+size = [0.7, 0.75]
+outline = [[0.0, 0.0, 0.6], [0.3, 0.3, 1.0], [0.8, 0.8, 0.5], [1.0, 1.0, 0.0]]
+color = [0.40, 0.29, 0.135]
+bend = 120.0
+late = 0.8
+fold = 40.0
+twist = 70.0
+rib = [0.3, 0.1]
+grid = [12, 1]
+
+[[forb.stem]]                      # each stalk is a roll of leaf feet
+count = 44.0
+height = [0.17, 0.25]
+radius = [1.0, 0.5]
+color = [0.30, 0.34, 0.17]
+lean = [2.0, 24.0]
+bow = 5.0
+crooked = 0.02
+joint = 0.12
+always = true
+variants = 8
+leaves = [
+    { leaf = "blade", count = 8.0, order = "ranks", span = [0.42, 1.0], rise = [56.0, 84.0], scale = [0.82, 1.05, 0.9], sheath = 1.8 },
+    { leaf = "old", count = 1.0, span = [0.2, 0.36], rise = [28.0, 44.0], scale = [0.9, 1.0, 1.0] },
+]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.9, 1.4]
+leaf_length = [0.66, 0.95]
+leaf_width = [0.0125, 0.0185]
+stem_count = [32, 58]

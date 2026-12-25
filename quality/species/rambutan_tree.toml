@@ -1,0 +1,141 @@
+species = "Nephelium lappaceum"
+genus = "Nephelium"
+name = "Rambutan"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Orchards and home gardens of the wet lowland tropics of Southeast Asia; wild in rain forest."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "A round, spreading, dense tree of middle size with a short trunk and a crown that is often wider than tall. In fruit it is dotted with red bunches all over the outside."
+branching = "A few heavy limbs fork low and spread; twigs are dense and end in sprays of leaves."
+bark = "Grey-brown to reddish, fairly smooth, with shallow marks."
+leaves = "Feather-shaped with one to four pairs of leaflets and mostly none at the end; leaflets oval to egg-shaped, 5 to 28 cm long, plain-edged, dark green and a little glossy, with clear curved side veins, held flat."
+flowers_fruit = "Tiny whitish flowers in upright sprays. Oval fruit up to 7 cm long in hanging bunches, green, then yellow to bright red, covered in long soft bent spines like hair."
+seasons = "Evergreen. Main crop in summer; new leaves are reddish to light green."
+recognise = ["red fruit covered in long soft hairs, in bunches at the ends of the twigs", "leaves with two to four pairs of big oval leaflets", "low, round, spreading crown"]
+confused_with = "Lychee has short bumps in place of hairs and narrower leaflets; pulasan has thick blunt spines."
+
+[build]
+closest = "mango_tree"
+parts = ["trunk", "leaf", "leaflet", "fruit"]
+hard = "Soft hairs on the fruit that bend and tangle: they are drawn straight and thicker than they are."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/102066929"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170547956/large.jpeg"
+license = "CC BY 4.0"
+author = "Samuel Lee (samuel_lee)"
+sha256 = "9bd82025efe5b022aeca83f1d584a33a4e9a11474357bbe620c81987aac29ed0"
+width = 1024
+height = 768
+note = "Broad dense crown of a grown tree against the sky."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/6870520"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8760019/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacky Judas (jackyjudas)"
+sha256 = "e72d075328a109b77700a525f601dbf09020b917e4bd764a06bfcf91f82f9760"
+width = 1024
+height = 683
+note = "Outside of a crown full of bright red bunches."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/255676262"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458242859/large.jpeg"
+license = "CC BY 4.0"
+author = "Huey (hueyl)"
+sha256 = "5fa3ec61c7d18ae6b1c0a34d88007828b2b15d067a927d9c9cf95a7d83b4f999"
+width = 1024
+height = 683
+note = "Drooping leafy twigs with bunches of yellow-red fruit at the ends."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/29576169"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/46165583/large.jpeg"
+license = "CC BY 4.0"
+author = "Guillermo J. Fadul R. (guillermofadul)"
+sha256 = "7b48831a28cb0c1ca0dbc44dd2e6e768775ec04c0390b5c5adc51eeb02ce14fd"
+width = 1024
+height = 768
+note = "Broad oval leaflets with curved veins round three green fruits."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/254259299"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/455386535/large.jpeg"
+license = "CC BY 4.0"
+author = "Jenny Saito (jennysaito)"
+sha256 = "3317869fead9d600cacfa28c941feb79a55a458bf7ca6072ee31f3841d95b1e3"
+width = 1024
+height = 1024
+note = "Two ripe orange-red fruits covered in long soft bent spines."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/37828077"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60047838/large.jpg"
+license = "CC BY 4.0"
+author = "Carrie Seltzer (carrieseltzer)"
+sha256 = "21d8a195f638a3bd15b4b2def7ac90920c9fc5d5071835dddb27696c8f0c2d43"
+width = 768
+height = 1024
+note = "Dark grey-brown trunks and limbs in a dense crown."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/43725932"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69355659/large.jpeg"
+license = "CC BY 4.0"
+author = "Alison Guerra (aliswar)"
+sha256 = "21621ad78455b469e6f070266bfec1bdc7417be1107674c8b5ea7c0e77a556c2"
+width = 768
+height = 1024
+note = "Upright sprays of small yellowish flowers above the leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4
+max = 15
+source = "https://tropical.theferns.info/viewtropical.php?id=Nephelium+lappaceum"
+quote = "it usually grows from 9 - 15 metres tall in the wild, though exceptionally can reach up to 44 metres, whilst cultivated forms are more commonly 4 -7 metres"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 0.6
+source = "https://tropical.theferns.info/viewtropical.php?id=Nephelium+lappaceum"
+quote = "The straight bole is usually around 40 - 60cm in diameter"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.28
+source = "https://plantuse.plantnet.org/en/Nephelium_lappaceum_(PROSEA)"
+quote = "leaflets ovate to obovate, 5-28 cm × 2-10.5 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.02
+max = 0.105
+source = "https://plantuse.plantnet.org/en/Nephelium_lappaceum_(PROSEA)"
+quote = "leaflets ovate to obovate, 5-28 cm × 2-10.5 cm"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.035
+max = 0.07
+source = "https://plantuse.plantnet.org/en/Nephelium_lappaceum_(PROSEA)"
+quote = "Fruit an ellipsoid to subglobular schizocarp, up to 7 cm × 5 cm [the lower end is judged from the photos]"

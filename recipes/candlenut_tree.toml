@@ -1,0 +1,139 @@
+# Candlenut (Aleurites moluccanus). Wide, heavy tree that looks dusted with flour from afar: silvery grey-green, maple-like to egg-shaped leaves on long stalks, loose sprays of white flowers and round olive-green nuts.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/candlenut_tree.toml.
+
+id = "candlenut_tree"
+display_name = "Candlenut (Aleurites moluccanus)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 52917
+age = 1.0
+season = "summer"
+
+[growth]
+height = 15.2
+crown_radius = 6
+crown_base = 0.22
+trunk_radius = 0.34
+root_flare = 0.45
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.45
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 560
+max_order = 4
+trunk_lean = [0.04, 0, 0.02]
+exposed_roots = 4
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.3, 0.285, 0.25]
+crevice_color = [0.15, 0.135, 0.115]
+upper_color = [0.33, 0.32, 0.285]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.004
+displacement_freq = 8.0
+base_moss = 0.1
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 14.4                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 26
+leaf_length = 0.18
+leaf_width = 0.15
+twig_length = 0.6
+canopy_density = 0.74
+summer_color = [0.128, 0.185, 0.098]
+spring_color = [0.16, 0.22, 0.12]
+autumn_color = [0.115, 0.178, 0.085]
+sss_color = [0.32, 0.46, 0.14]
+roughness = 0.55
+twig_color = [0.3, 0.3, 0.21]
+
+[broadleaf.crown]
+fork = 0.9
+leader = 0.4
+limbs = [6, 9]
+limb_rise = [0.55, 1]
+limb_reach = [0.7, 0.95]
+belt = 0.4
+dome = 0.34
+billows = 34
+billow_size = [0.19, 0.33]
+gaps = 0.1
+inner = 0.08
+skirt = [1.2, 0.55]
+tip_radius = 0.0075
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.0068, 0.0046]
+wander = 0.1
+leaf_angle = 60.0
+leaf_hang = 0.3
+flat = 0.0                        # 1 = leaves and shoots in one plane
+bunched = 0.6                     # leaves crowd at the ends of shoots
+
+[broadleaf.leaf]                  # egg-shaped with two weak side points
+outline = { rows = [[0, 0, 0.02], [0.02, -0.06, 0.3], [0.06, -0.03, 0.62], [0.14, 0.09, 0.82], [0.25, 0.25, 0.93], [0.34, 0.41, 1.0], [0.42, 0.47, 0.78], [0.52, 0.55, 0.63], [0.66, 0.68, 0.5], [0.8, 0.81, 0.31], [0.92, 0.92, 0.12], [1.0, 1.0, 0]] }
+petiole = 0.1
+petiole_color = [0.3, 0.31, 0.17]
+fold = [0.02, 0.18]
+sag = [0.06, 0.3]
+under = [0.2, 0.25, 0.16]         # paler or coloured lower side
+veins = [5.0, 1.0, 0.8]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]               # round olive-green nuts
+kind = "drupe"
+length = 0.05
+width = 0.054
+count = [1, 3]
+stalk = 0.07
+every = 0.5
+chance = 0.5
+everywhere = 0.3
+summer = [0.2, 0.23, 0.09]
+autumn = [0.21, 0.19, 0.09]
+winter = [0.17, 0.13, 0.08]
+
+[[broadleaf.fruit]]               # loose white sprays at the tips
+kind = "blossom"
+hold = "panicle"
+length = 0.0088
+width = 0.0046
+petals = 5
+cup = 0.35
+count = [26, 34]
+stalk = 0.12
+upright = true
+every = 0.3
+chance = 0.7
+everywhere = 0.45
+spring = [0.8, 0.79, 0.68]
+summer = [0.78, 0.77, 0.66]
+center = [0.72, 0.6, 0.35]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [11.0, 21.0]             # full height (m)
+crown_radius = [4.6, 7.6]         # horizontal crown radius (m)
+trunk_radius = [0.25, 0.45]       # base trunk radius (m)
+leaf_length = [0.155, 0.215]
+leaf_width = [0.125, 0.18]
+petiole_length = [0.08, 0.125]
+fruit_length = [0.046, 0.055]

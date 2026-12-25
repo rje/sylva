@@ -1,0 +1,130 @@
+species = "Cymbopogon citratus"
+genus = "Cymbopogon"
+name = "Lemongrass"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Kitchen gardens and field edges in the tropics, on sunny well-drained soil."
+spacing_m = [0.7, 1.2]
+
+[look]
+habit = "A large, dense, round fountain of long arching blades from one tight tuft, about as wide as it is tall. The outer blades reach the ground."
+branching = "Many stout, pale, slightly swollen stem feet stand close together; no visible branching."
+bark = "none"
+leaves = "Narrow strips 50 to 100 cm long and 0.5 to 2 cm wide, blue-green to grey-green, with a pale midrib and a long thin point, that rise and then bend over about halfway."
+flowers_fruit = "Grown plants hardly ever flower."
+seasons = "Evergreen in the tropics; old blades dry to straw colour and rust brown at the foot."
+recognise = ["dense fountain of long blue-green blades that bend over", "pale, thick, onion-shaped stem feet", "no flower stalks above the leaves"]
+confused_with = "Pampas grass has tall white plumes and narrower grey blades; citronella grass has reddish stem feet."
+
+[build]
+closest = "pampas_grass"
+parts = ["stem", "leaf"]
+hard = "Blades that bend sharply about halfway."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/119630644"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/202250259/large.jpg"
+license = "CC BY 4.0"
+author = "Agnes (agnesabah)"
+sha256 = "345312eda609723cb85eb5396cc0e15a66479e769fc94abc225d75b4638532d7"
+width = 768
+height = 1024
+note = "Large dense tuft whose blades arch over on every side."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/65868071"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/106089805/large.jpeg"
+license = "CC BY 4.0"
+author = "Alejandro Alfredo Aguirre (aaaguirre)"
+sha256 = "96455774fdd84ce2fd5a245781abe42c3018aedcddcee868c716b6b27d9eb714"
+width = 640
+height = 480
+note = "Round blue-green tuft with blades down to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/390043354"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/714527736/large.jpg"
+license = "CC BY 4.0"
+author = "Guillaume Delaitre (guillaume_delaitre)"
+sha256 = "027312909f7d2bc6907f07fc22bf4186d649f3fd33be6577623c02f2824386f8"
+width = 768
+height = 1024
+note = "Tuft beside a path, about as wide as tall."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/210666633"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/372594117/large.jpg"
+license = "CC0 1.0"
+author = "Jean-Paul Boerekamps (jeanpaulboerekamps)"
+sha256 = "9e0ee4767350297927216a11b4987666d09d6502f2d67b770c11ff4562db98d5"
+width = 768
+height = 1024
+note = "Blue-green blades with a pale midrib, and pale stem feet."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/226904316"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/402468939/large.jpeg"
+license = "CC BY 4.0"
+author = "Arturo Benavides Mendoza (benavidesmz)"
+sha256 = "8b4e86fe8d0a4938646a3ce6aa2668b358a6ac691e37f8b3b2c024a682a321b3"
+width = 766
+height = 1024
+note = "Tuft from above: blades spread from one tight centre."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/341113715"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/620901714/large.jpg"
+license = "CC0 1.0"
+author = "Wouter Van Landuyt (woutervanlanduyt)"
+sha256 = "ec4ca3c50d6778eb795494ed2f23421e3fe54304c05ef688e6c7c9ddabd622ea"
+width = 1024
+height = 768
+note = "One blade close up with its pale midrib."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.5
+source = "https://tropical.theferns.info/viewtropical.php?id=Cymbopogon+citratus"
+quote = "growing around 1.5 metres tall [the lower end is from https://plants.ces.ncsu.edu/plants/cymbopogon-citratus: \"Height: 2 ft. 0 in. - 4 ft. 0 in.\", converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://plantuse.plantnet.org/en/Cymbopogon_citratus_(PROSEA)"
+quote = "blade linear, 50-100 cm × 0.5-2 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.02
+source = "https://plantuse.plantnet.org/en/Cymbopogon_citratus_(PROSEA)"
+quote = "blade linear, 50-100 cm × 0.5-2 cm"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://plantuse.plantnet.org/en/Cymbopogon_citratus_(PROSEA)"
+quote = "Raceme 1.5-2.5 cm long"
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.005
+max = 0.006
+source = "https://plantuse.plantnet.org/en/Cymbopogon_citratus_(PROSEA)"
+quote = "Sessile spikelet 5-6 mm × 0.7 mm"

@@ -1,0 +1,142 @@
+# Rambutan (Nephelium lappaceum). Broad, bushy, dark green tree on a short trunk, with leaves of a few large leaflets and hanging bunches of red fruit covered in long soft hairs.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/rambutan_tree.toml.
+
+id = "rambutan_tree"
+display_name = "Rambutan (Nephelium lappaceum)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 68215
+age = 1.0
+season = "summer"
+
+[growth]
+height = 9.2
+crown_radius = 4.1
+crown_base = 0.17
+trunk_radius = 0.22
+root_flare = 0.35
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45
+gravitropism = 0.1
+gnarl = 0.5
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 560
+max_order = 4
+trunk_lean = [0.03, 0, 0.03]
+exposed_roots = 4
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.25, 0.215, 0.175]
+crevice_color = [0.13, 0.11, 0.09]
+upper_color = [0.24, 0.205, 0.165]
+upper_transition_t = 0.5
+roughness = 0.85
+displacement_amp = 0.006
+displacement_freq = 8
+base_moss = 0.1                   # moss at the foot [0..1]
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = false                 # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 17
+leaf_length = 0.23
+leaf_width = 0.24
+twig_length = 0.55
+canopy_density = 0.82
+summer_color = [0.036, 0.088, 0.026]
+spring_color = [0.075, 0.12, 0.035]
+autumn_color = [0.04, 0.098, 0.026]
+sss_color = [0.3, 0.46, 0.1]
+roughness = 0.4
+twig_color = [0.21, 0.135, 0.085]
+
+[broadleaf.crown]
+fork = 0.8
+limbs = [5, 7]
+limb_rise = [0.6, 1]
+limb_reach = [0.65, 0.9]
+belt = 0.38
+dome = 0.32
+billows = 34
+billow_size = [0.2, 0.34]
+gaps = 0.08
+inner = 0.06
+skirt = [1.2, 0.65]
+tip_radius = 0.006
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.0052, 0.0034]
+wander = 0.12
+leaf_angle = 60.0
+leaf_hang = 0.34
+flat = 0.05
+bunched = 0.35
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.07, 0.07, 0.36], [0.2, 0.2, 0.72], [0.4, 0.4, 0.97], [0.55, 0.55, 1.0], [0.72, 0.72, 0.86], [0.87, 0.87, 0.5], [0.96, 0.96, 0.16], [1.0, 1.0, 0]] }
+petiole = 0.045
+petiole_color = [0.24, 0.12, 0.07]
+fold = [0.05, 0.25]
+sag = [0.05, 0.28]
+divided = { pairs = [2, 3], end = false, leaflet = [0.135, 0.06], angle = 56.0, droop = 0.25, taper = 0.12 }
+under = [0.1, 0.165, 0.075]       # paler or coloured lower side
+veins = [9.0, 0.9, 0.9]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]               # hanging bunches of hairy fruit
+kind = "drupe"
+hold = "panicle"
+length = 0.047
+width = 0.038
+count = [8, 12]
+stalk = 0.21
+every = 0.06
+chance = 0.45
+everywhere = 0.1
+spines = [100, 0.016]
+stout = 0.13
+spring = [0.2, 0.33, 0.06]
+summer = [0.4, 0.022, 0.018]
+blush = [0.46, 0.055, 0.02]
+
+[[broadleaf.fruit]]               # upright sprays of tiny greenish flowers
+kind = "blossom"
+hold = "panicle"
+length = 0.0032
+width = 0.0022
+petals = 4
+cup = 0.3
+count = [40, 60]
+stalk = 0.19
+upright = true
+every = 0.05
+chance = 0.5
+everywhere = 0.15
+winter = [0.5, 0.49, 0.22]
+center = [0.42, 0.4, 0.15]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [6.5, 14.0]              # full height (m)
+crown_radius = [3.2, 5.6]         # horizontal crown radius (m)
+trunk_radius = [0.2, 0.28]        # base trunk radius (m)
+leaf_length = [0.18, 0.28]
+leaflet_length = [0.105, 0.165]
+leaflet_width = [0.048, 0.075]
+petiole_length = [0.035, 0.06]
+fruit_length = [0.04, 0.056]

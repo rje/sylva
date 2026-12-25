@@ -1,0 +1,130 @@
+species = "Cananga odorata"
+genus = "Cananga"
+name = "Ylang-ylang"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Lowland rain forest edges, gardens and perfume plantations from Malesia to the Pacific and the Comoros."
+spacing_m = [6.0, 10.0]
+
+[look]
+habit = "A slender tree with one straight trunk and long, drooping, loosely leafy sprays that hang all round it, so that it looks untidy and a little like a weeping tree."
+branching = "Thin limbs leave the trunk almost level and droop; leafy twigs dangle from them."
+bark = "Pale grey to silvery and smooth."
+leaves = "In two flat rows along the twigs, oblong ovals 13 to 29 cm long with a drawn-out point, wavy edge and a slightly lopsided foot; bright to dark green, thin and glossy, hanging."
+flowers_fruit = "Loose bunches from the bare part of the twigs: hanging flowers with six long, narrow, limp and curled petals 3 to 9 cm long, green at first and yellow when ripe. Then bunches of olive-like fruit on stalks, green to black."
+seasons = "Evergreen, with flowers all year, most after the rains."
+recognise = ["yellow flowers with six long limp curled petals like a spider", "long drooping leafy sprays", "leaves with wavy edges in two flat rows", "smooth pale trunk"]
+confused_with = "Climbing ylang-ylang (Artabotrys) is a climber with hooks; soursop has stiff glossy leaves and thick heart-shaped petals."
+
+[build]
+closest = "weeping_fig"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Limp petals that curl each in its own way."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/284736918"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/511754601/large.jpg"
+license = "CC BY 4.0"
+author = "Nielbert Raner (neil_raner)"
+sha256 = "21c639d6bdda0f5fc52a6fa0b46be02cdca8d0ca4209c953edd6a361f695d240"
+width = 768
+height = 1024
+note = "Crown of a grown tree with drooping leafy sprays."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/107915871"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/181592588/large.jpg"
+license = "CC BY 4.0"
+author = "Elliot Greiner (elliotgreiner)"
+sha256 = "9a89987fa4d8926abcd0d6d6f732a6c3e621b2808bba65cf2b58d40f9e283fdf"
+width = 768
+height = 1024
+note = "Tree against a mountain: straight trunk and level, drooping limbs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/104192213"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/174566200/large.jpg"
+license = "CC BY 4.0"
+author = "Serenella Linares (serenella)"
+sha256 = "ada9546831f5e952d04debda6d54e25350f04cb6d10cb0357268911fd0935109"
+width = 768
+height = 1024
+note = "Smooth pale grey trunk between hanging branches."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/183696972"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/320526510/large.jpg"
+license = "CC BY 4.0"
+author = "Samuel Brown (sdjbrown)"
+sha256 = "5b35d90b62b9187d87498eda4d4b5d4c95d5e4bbf1bec08204e0afcf5407dbfc"
+width = 1024
+height = 768
+note = "Wavy-edged leaves in two flat rows along the twigs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/38134016"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60564081/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Cheongweei Gan (gancw1)"
+sha256 = "87eefe00f0c51ad237e26243a61f90bb7659ba15a0f28beb88c515ad9482599b"
+width = 768
+height = 1024
+note = "Flower with six long limp yellow-green petals."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/219749179"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/388991010/large.jpeg"
+license = "CC BY 4.0"
+author = "Miguel Sho (mik3sho)"
+sha256 = "e149b3d8d145fdf2977e31ff3c4807623c9970c6ac183d0f35d4bd3db5d33159"
+width = 766
+height = 1024
+note = "Bunch of green olive-like fruits."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10
+max = 40
+source = "https://plantuse.plantnet.org/en/Cananga_odorata_(PROSEA)"
+quote = "An evergreen tree, 10-40 m tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.75
+source = "https://plantuse.plantnet.org/en/Cananga_odorata_(PROSEA)"
+quote = "trunk up to 75 cm in diameter, without buttresses [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.13
+max = 0.29
+source = "https://plantuse.plantnet.org/en/Cananga_odorata_(PROSEA)"
+quote = "blade elliptical to ovate-oblong, 13-29 cm × 4-10 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://plantuse.plantnet.org/en/Cananga_odorata_(PROSEA)"
+quote = "blade elliptical to ovate-oblong, 13-29 cm × 4-10 cm"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://plantuse.plantnet.org/en/Cananga_odorata_(PROSEA)"
+quote = "linear-lanceolate, 3-9 cm × 5-16 mm"

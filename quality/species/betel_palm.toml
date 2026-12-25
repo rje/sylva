@@ -1,0 +1,146 @@
+species = "Areca catechu"
+genus = "Areca"
+name = "Betel palm"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Village gardens and plantations of tropical Asia, often in close rows, and moist valleys where it has escaped."
+spacing_m = [2.5, 3.5]
+
+[look]
+habit = "A very slender, dead straight pole with a small, tight crown of a few arched leaves at the top. Many stand close together like masts."
+branching = "One unbranched stem."
+bark = "Pale grey to grey-brown and smooth, green towards the top, with regular pale rings; a smooth green sleeve of leaf feet, up to 1 m long, below the crown."
+leaves = "Eight to twelve feather leaves 1 to 2 m long that arch strongly; 20 to 30 broad, pleated, dark green leaflets a side with a ragged, toothed end; those at the tip partly joined."
+flowers_fruit = "Broom-shaped, much branched sprays 30 to 60 cm long just below the green sleeve, first with tiny cream flowers, then with bunches of oval fruit 4 to 5 cm long, green turning yellow and orange."
+seasons = "Evergreen; flowers and fruit all year, ripe orange fruit mostly in winter."
+recognise = ["very thin, ringed, straight stem", "short green sleeve below a small crown", "broad pleated leaflets with ragged ends", "bunches of orange, egg-shaped nuts below the sleeve"]
+confused_with = "Coconut is much thicker, leans and has no green sleeve; king palms are thicker, with narrower leaflets; açaí grows in clumps."
+
+[build]
+closest = "royal_palm"
+parts = ["trunk", "frond", "leaflet", "fruit"]
+hard = "Leaflets that are joined at the tip of the leaf."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/317268474"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/573283512/large.jpg"
+license = "CC BY 4.0"
+author = "Paulmathi Vinod (paulmathi)"
+sha256 = "4f61fdaf9ad7b78d74b4d5afad079816278fe16eb36a5807c46977392722c2fb"
+width = 1024
+height = 769
+note = "Single palm: thin straight pale trunk with a small crown, against a hill."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/67669592"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/109388540/large.jpeg"
+license = "CC0 1.0"
+author = "Haneesh K M (haneesh)"
+sha256 = "539a08e221c1ee81cfc2d40476cf6f795a7473abe53809d3950d3898ea9ae203"
+width = 1024
+height = 683
+note = "Plantation: hundreds of thin pale trunks in close rows."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/406539672"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/746932793/large.jpg"
+license = "CC BY 4.0"
+author = "🪶🐾☘️Nandan Sreejith🦌🍄🌍 (nandansreejith_2009)"
+sha256 = "bc6b9c3b3a5698e2eaace4689ffd291cec5d8bdee8cdf020d5c4cda838f1a4ea"
+width = 1024
+height = 1024
+note = "Crown from below: arched feather leaves with broad ragged leaflets."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/156207578"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/270086376/large.jpeg"
+license = "CC0 1.0"
+author = "Felix E. Klee (feklee)"
+sha256 = "19d89d4eb181564dfb69f910048274ed7cc91e44bce3e7161c5356954f32d59a"
+width = 768
+height = 1024
+note = "Ringed grey trunk that turns green below the crown."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/208885358"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/369625342/large.jpeg"
+license = "CC BY 4.0"
+author = "chiuluan (chiuluan)"
+sha256 = "3c6a335826b42b9bde7e9613b7ab2587920cdb0ee05159bcc49c275029f91572"
+width = 1024
+height = 768
+note = "One feather leaf with broad pleated leaflets."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/104730622"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/175553026/large.jpg"
+license = "CC BY 4.0"
+author = "Jay Pruett (greenjay6)"
+sha256 = "e4d9c88a41f675b615a0ddf3c825a90d0ec3f391fe82a9729634555ad6d4dfd9"
+width = 1024
+height = 684
+note = "Hanging bunch of oval green fruits on thin branches."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9
+max = 20
+source = "https://en.wikipedia.org/wiki/Areca_catechu"
+quote = "growing straight to about 20 m (66 ft) tall [the lower end is judged from the photos]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Areca_catechu"
+quote = "The trunk measures 10–20 cm"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Areca_catechu"
+quote = "The leaves are up to 2 m [the lower end is from https://plantuse.plantnet.org/en/Areca_catechu_(PROSEA): \"1-1.5 m long, paripinnate, sheathing\"]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.3
+max = 0.75
+source = "https://plantuse.plantnet.org/en/Areca_catechu_(PROSEA)"
+quote = "pinnae 30-50, subopposite, linear to lanceolate, 30-75 cm × 3-7 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://plantuse.plantnet.org/en/Areca_catechu_(PROSEA)"
+quote = "pinnae 30-50, subopposite, linear to lanceolate, 30-75 cm × 3-7 cm"
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plantuse.plantnet.org/en/Areca_catechu_(PROSEA)"
+quote = "30-60 cm long, branched broomlike to 3 orders basally"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.04
+max = 0.05
+source = "https://tropical.theferns.info/viewtropical.php?id=Areca+catechu"
+quote = "The ovoid fruit is 4 - 5cm long"

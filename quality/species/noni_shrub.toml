@@ -1,0 +1,141 @@
+species = "Morinda citrifolia"
+genus = "Morinda"
+name = "Noni"
+biome = "tropical"
+layer = "shrub"
+tree = true
+habitat = "Shores, lava fields, open woodland and gardens around the Indian Ocean and the Pacific."
+spacing_m = [2.5, 4.0]
+
+[look]
+habit = "A small, upright, often crooked tree or tall shrub with a narrow to egg-shaped crown of very large shiny leaves that can reach nearly to the ground."
+branching = "Thick, four-sided green twigs leave in opposite pairs and rise steeply; the wood is brittle and the limbs are few."
+bark = "Greyish to yellowish-brown, with shallow cracks."
+leaves = "In opposite pairs, broad ellipses 15 to 50 cm long, plain-edged, dark green and very glossy, with six to nine pairs of deep pale side veins and a slightly wavy surface."
+flowers_fruit = "Round green heads opposite a leaf, with a few small white five-pointed stars open at a time. They swell into a lumpy oval fruit 3 to 10 cm long, green, then yellowish and at last nearly white, with a pattern of eyes."
+seasons = "Evergreen, with flowers and fruit of every age at the same time all year."
+recognise = ["very large glossy leaves with deep pale veins, in pairs", "lumpy pale oval fruit with a pattern of eyes", "small white star flowers on a green knob that is already the young fruit"]
+confused_with = "Soursop has spiny green fruit and leaves in two rows; breadfruit has deeply cut leaves."
+
+[build]
+closest = "arabica_coffee"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Fruit made of fused parts with eyes; deep veins on very big leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/344350810"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/627416501/large.jpg"
+license = "CC BY 4.0"
+author = "Mike Butler (mike-butler)"
+sha256 = "0910cf2ba98c09d06dfb1dfb851f0909e3ebb37e143a5daff7a7f81e0fce85a5"
+width = 1024
+height = 768
+note = "Free-standing cone-shaped shrub on a lava field."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/409096779"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/752124059/large.jpg"
+license = "CC BY 4.0"
+author = "Nathan Nguyen (aflyingunicorn)"
+sha256 = "a76abf5b0704d88c057c717263c65920e871feb42b356fb29f7ec37046505d37"
+width = 1024
+height = 768
+note = "Low bushy plant with large dark glossy leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/196120596"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/345201309/large.jpeg"
+license = "CC BY 4.0"
+author = "Sayee Girdhari (sayeegirdhari)"
+sha256 = "1606f5bccc9edb072f0dc0ac49f76223de03283f5443318aa182843d042c0724"
+width = 473
+height = 1024
+note = "Tall narrow plant, leaves nearly to the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/168208987"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/291477932/large.jpeg"
+license = "CC BY 4.0"
+author = "Dominik Maximilián Ramík (dominik_ramik)"
+sha256 = "cf1364efa7619f0c117577fa8bfda89773325f699e4bf1ecd88dcda4e165570a"
+width = 1024
+height = 768
+note = "Large leaves in pairs with pale side veins."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/259962827"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/466761226/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "5137263a1e73553e1447eb36ca5a35ac554d5c34f86ec71306e2d32505dcb4ca"
+width = 768
+height = 1024
+note = "Smooth grey-brown limb beside big green fruit."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/344350810"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/627416473/large.jpg"
+license = "CC BY 4.0"
+author = "Mike Butler (mike-butler)"
+sha256 = "a7cc3e3bde181e9929ae043abbad62bab113b227c226d5ae0a4e68476093ff8f"
+width = 768
+height = 1024
+note = "Yellowish lumpy fruit with a pattern of eyes."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/168208987"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/291477931/large.jpeg"
+license = "CC BY 4.0"
+author = "Dominik Maximilián Ramík (dominik_ramik)"
+sha256 = "4300280d60afb2463e5102d4d38696d31b687099166743d623015dd5067c7aca"
+width = 1024
+height = 768
+note = "White five-pointed flower on a round green head of buds."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3
+max = 10
+source = "https://plantuse.plantnet.org/en/Morinda_citrifolia_(PROSEA)"
+quote = "An evergreen shrub or small crooked tree with a conical crown, 3-8(-10) m tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.5
+source = "https://plantuse.plantnet.org/en/Morinda_citrifolia_(PROSEA)"
+quote = "elliptic-lanceolate, (10-)15-50 cm × 5-17 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.17
+source = "https://plantuse.plantnet.org/en/Morinda_citrifolia_(PROSEA)"
+quote = "elliptic-lanceolate, (10-)15-50 cm × 5-17 cm"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://plantuse.plantnet.org/en/Morinda_citrifolia_(PROSEA)"
+quote = "pyramidal, 2-seeded drupes, 3-10 cm × 2-3 cm, yellow-white"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.005
+max = 0.025
+source = "https://plantuse.plantnet.org/en/Morinda_citrifolia_(PROSEA)"
+quote = "petioles 0.5-2.5 cm long"

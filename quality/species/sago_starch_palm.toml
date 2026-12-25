@@ -1,0 +1,141 @@
+species = "Metroxylon sagu"
+genus = "Metroxylon"
+name = "Sago palm"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Freshwater swamps and river banks of the lowlands of New Guinea, the Moluccas and Malesia, in large stands."
+spacing_m = [5.0, 8.0]
+
+[look]
+habit = "A heavy palm in clumps: a thick trunk with a huge, steep fan of leaves, and round its foot many young suckers whose leaves rise straight from the mud. A trunk flowers once, with a giant antler-shaped spray on top, and then dies."
+branching = "Trunks are not branched; new ones come from the foot of the clump."
+bark = "Thick trunk, ringed with leaf scars below and covered with old leaf feet and hanging dead leaves above."
+leaves = "Feather leaves 5 to 7 m long or more, that rise steeply and arch over; up to 90 long narrow leaflets a side that hang a little. The very stout pale green stalks carry combs of thin black spines."
+flowers_fruit = "Only at the end of a trunk's life: a branched spray 3 to 7.5 m high above the crown. Scaly round fruit about 5 cm across."
+seasons = "Evergreen."
+recognise = ["huge steep feather leaves from a thick trunk", "many suckers round the foot", "stout leaf stalks with rows of dark spines", "breathing roots that stand up out of the mud"]
+confused_with = "Nipa palm has no trunk above the mud; the garden sago (Cycas revoluta) is a small cycad with stiff short leaves; oil palm has no suckers."
+
+[build]
+closest = "nipa_palm"
+parts = ["trunk", "frond", "leaflet", "spine", "root"]
+hard = "The giant flower spray above the crown is left out."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/382520260"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/700026959/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "10012b9f7f09098b99297efae3a8bc29008d76d01fd6f7b729b380e5684cfa14"
+width = 1024
+height = 766
+note = "Clump beside a road, steep feather leaves from the ground up."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/390572873"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/715539257/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "cd06fd334be827188b9668966efc2f1093e27f91ada84c20f9e0606085f36154"
+width = 1024
+height = 768
+note = "Group of palms with huge arched leaves and pale stalks."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/249203851"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/445408806/large.jpg"
+license = "CC BY 4.0"
+author = "Kristof Zyskowski (kristofz)"
+sha256 = "12d24e9350a360f99c927361edaacc6b5ecf5e8273fdd2ac2f2761592afb029e"
+width = 768
+height = 1024
+note = "Foot of a clump: ringed trunk and old leaf feet."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/390572873"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/715539260/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "0caaaef9524d01ba71c1d3872153e7fccb8aa7d0d3ab15c88ff57175a726d593"
+width = 768
+height = 1024
+note = "Thick pale leaf stalks that spread from the top of a trunk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/366290296"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/668829932/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "d61b33fee7b7efeb477d7a63bd9842697982e759c38e92dd4df618ea95983db2"
+width = 768
+height = 1024
+note = "Steep pale leaf stalks and long hanging leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/249239507"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/445490950/large.jpg"
+license = "CC BY 4.0"
+author = "Kristof Zyskowski (kristofz)"
+sha256 = "78ca702b1f23181617fce840d5588c2e9378a4c17ed280645891a2cf203db3cc"
+width = 1024
+height = 683
+note = "Breathing roots that stand out of the mud."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/95358703"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/158298649/large.jpg"
+license = "CC BY 4.0"
+author = "Cheongweei Gan (gancw1)"
+sha256 = "9c68f354319ba73bedceb38c156c77bf847de54f9a10aef8ada46c5865c50a13"
+width = 745
+height = 1024
+note = "Dying trunk with its branched, antler-shaped flower spray."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7
+max = 25
+source = "https://plantuse.plantnet.org/en/Metroxylon_sagu_(PROSEA)"
+quote = "Trunk 30-60 cm in diameter, 7-20(-25) m tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plantuse.plantnet.org/en/Metroxylon_sagu_(PROSEA)"
+quote = "Trunk 30-60 cm in diameter, 7-20(-25) m tall"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 5
+max = 7
+source = "https://plantuse.plantnet.org/en/Metroxylon_sagu_(PROSEA)"
+quote = "simply pinnate, 5-7 m long (sometimes up to twice as long)"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.5
+max = 1.6
+source = "https://plantuse.plantnet.org/en/Metroxylon_sagu_(PROSEA)"
+quote = "leaflets up to 200 per leaf, 50-160 cm × 3-6(-9) cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://plantuse.plantnet.org/en/Metroxylon_sagu_(PROSEA)"
+quote = "leaflets up to 200 per leaf, 50-160 cm × 3-6(-9) cm"
