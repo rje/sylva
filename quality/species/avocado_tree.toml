@@ -1,0 +1,168 @@
+species = "Persea americana"
+genus = "Persea"
+name = "Avocado"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Moist mountain and lowland forest from Mexico to the northern Andes; planted in gardens and orchards all over the tropics and subtropics."
+spacing_m = [6.0, 10.0]
+
+[look]
+habit = "A medium-sized evergreen tree with a dense, dark, rounded or irregular dome on a short, often forked trunk. Garden and orchard trees carry leaves nearly to the ground and are about as wide as tall; trees that grow up among others are taller and narrower, with leafy heaps at different heights and gaps between."
+branching = "The trunk forks low into a few thick, crooked, ascending limbs. Twigs are green at first, brittle, and end in a bunch of leaves, so that from outside the crown is a mass of leaf rosettes."
+bark = "Grey-brown; smooth on limbs, on old trunks rough with shallow, close, lengthwise cracks that part it into small plates."
+leaves = "Undivided and smooth-edged, elliptic to egg-shaped or broadest beyond the middle, 8 to 25 cm long and 4 to 12 cm wide, with a short point. Thin leather, dark glossy green with pale yellowish midrib and side veins above, dull blue-grey green below. Stalk 1.5 to 5 cm, yellowish green. Spirally set and crowded at the ends of twigs, the blades hanging outward and down. Young leaves are copper red or bronze."
+flowers_fruit = "Broad, loose, yellow-green panicles of thousands of small six-pointed flowers of 5 to 10 mm at the ends of twigs. Fruit pear- or egg-shaped, 7 to 20 cm, green to purple-black, smooth or warty, hanging singly or in pairs on long, thick stalks."
+seasons = "Evergreen; many old leaves fall at flowering time. Northern hemisphere: flowers January to April, copper-red new leaves in spring, fruit on the tree from summer to winter."
+recognise = ["pear-shaped green fruit hanging on long stalks", "large, smooth-edged, dark leaves bunched at the ends of twigs, with pale veins", "copper-red young leaves above the dark old ones", "dense, dark, rounded crown on a short, forking trunk"]
+confused_with = "Mango has much narrower, longer, leathery leaves and red flower panicles. Southern magnolia has thick, stiff leaves that are rusty below. Without fruit a camphor tree has smaller leaves with three strong veins."
+
+[build]
+closest = "mango_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The pear shape of the fruit: fruits here are round to egg-shaped. The bunched, hanging leaves must read as rosettes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/400054143"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/734040269/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "786fa46f9ca3f791efec0989f90d14baa09c8a0a63cb619ecb5c3a5caea0a9be"
+width = 768
+height = 1024
+note = "Grown tree with a dense rounded crown on a short trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/233228002"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/414466567/large.jpeg"
+license = "CC BY 4.0"
+author = "le0p0ld_d (le0p0ld_d)"
+sha256 = "61e03913ff13b9c92e779e28713ec52baf8a78cfe5455c8eb44df74b7e43f4e8"
+width = 576
+height = 1024
+note = "Whole tree with a dense dark crown."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/133926777"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/228196771/large.jpeg"
+license = "CC BY 4.0"
+author = "Juan Carlos Caicedo Hernández (juan_carlos_caicedo_hdz)"
+sha256 = "682f2d76bde62b55c20cb98e337580dbcaaf3b75adde4d9e63ccd0694c3450db"
+width = 462
+height = 1024
+note = "Upper side of a dark elliptic leaf with a short point and yellowish side veins, held in a hand."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/184238918"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/321573115/large.jpeg"
+license = "CC BY 4.0"
+author = "kumarkv (kumarkv)"
+sha256 = "c99ce8bf01035fe069f438bacc61d2dd178fdae33d973d4b6145cddc9b383245"
+width = 768
+height = 1024
+note = "Leaves crowded in rosettes at the ends of twigs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/67041112"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/108218011/large.jpg"
+license = "CC BY 4.0"
+author = "Codrin Bucur (codrin_bucur)"
+sha256 = "8e8c7fcc14de899a9f4dc9bd25e0ad5016cabc137184c2b5b361bf7cd433865e"
+width = 768
+height = 1024
+note = "Grey-brown trunk with shallow cracks lengthwise, in the shade of the crown."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/70519215"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/114658846/large.jpeg"
+license = "CC BY 4.0"
+author = "Eleftherios Katsillis (eleftherioskats)"
+sha256 = "ecc41e535a5dbb9f720b11e4ec30a073b69a4be0600c763049cd78127ef29fb2"
+width = 1024
+height = 683
+note = "Yellow-green sprays of tiny flowers above the leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/187214441"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327350925/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "a19e91fb978dab3e32b891c59520a41c99f8ad4fc196bd0a1f4f88d73e78694d"
+width = 1024
+height = 768
+note = "Green pear-shaped fruit on its stalk among glossy leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/187214441"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327350920/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "e599961146296870157297569045afc24277476d90b2955a18d6ac2c2da1bf8b"
+width = 1024
+height = 768
+note = "Orange young leaves over the old dark green ones."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 20.0
+source = "https://en.wikipedia.org/wiki/Avocado"
+quote = "Persea americana is a tree that grows to 9–20 m (30–66 ft) with a trunk diameter between 0.3–0.6 m (1–2 ft)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/persea-americana/"
+quote = "Width: 20 ft. 0 in. - 30 ft. 0 in. [converted]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://en.wikipedia.org/wiki/Avocado"
+quote = "with a trunk diameter between 0.3–0.6 m (1–2 ft)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Avocado"
+quote = "The leaves are 8–25 cm (3–10 in) long and alternately arranged"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Persea_americana_(PROSEA)"
+quote = "blade elliptic to lanceolate, ovate or obovate, 5-40 cm × 3-15 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.015
+max = 0.05
+source = "https://uses.plantnet-project.org/en/Persea_americana_(PROSEA)"
+quote = "petioles 1.5-5 cm long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Avocado"
+quote = "The pear-shaped fruit is usually 7–20 cm (3–8 in) long"
