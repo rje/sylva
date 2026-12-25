@@ -1,0 +1,130 @@
+species = "Allium cepa"
+genus = "Allium"
+name = "Onion"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Known only as a crop: rows in fields and kitchen gardens on loose, fertile soil in full sun, almost all over the world."
+spacing_m = [0.1, 0.2]
+
+[look]
+habit = "A tuft of four to nine blue-green, upright, tubular leaves in one flat fan, on a short pale neck above a round bulb that sits half out of the soil. Near harvest the neck goes soft and the outer leaves bend over and dry. This is the crop in its first summer, without flower stalk."
+branching = "No branches. The leaves come one out of the other in two rows from the neck, the inner ones upright and the outer ones leaning outward, often with a sharp kink where they fold."
+bark = "none (the bulb wears thin, dry, papery, golden brown skins with darker lines from foot to neck)"
+leaves = "Hollow, round tubes, flattened on the upper side, thickest in the lower third, tapering to a fine point, up to 50 cm long and 1 to 2 cm thick; blue-green with a waxy bloom, smooth. Tips dry straw-coloured."
+flowers_fruit = "In the second year a hollow stalk up to 1 m high, swollen below its middle, carries one dense ball of small greenish-white star flowers up to 8 cm wide. Plants grown for bulbs are pulled before that."
+seasons = "Sown or set in March; leaves May to July, bulb swells from June with its shoulders above the soil, leaves fall over and dry in August, harvest August to September."
+recognise = ["round, papery golden-brown bulb half out of the soil", "hollow, round, blue-green leaves in a flat fan", "pale neck between bulb and leaves", "leaves bent or folded over with dry tips"]
+confused_with = "Leek and garlic have flat, folded leaves; Welsh onion (Allium fistulosum) grows in clumps without a round bulb; chives are thread-thin."
+
+[build]
+closest = "wild_garlic"
+parts = ["stem", "leaf", "root"]
+hard = "The folded, bent-over leaves, and papery skin on a round bulb; hollow leaves are drawn as tapered solid tubes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/418892424"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/771859943/large.jpg"
+license = "CC BY 4.0"
+author = "Anderson C. Porto (anderson_porto)"
+sha256 = "2a86952b1b724014407bce96b4fd0b672cf93287cba93e9559f81f4f0ec2e129"
+width = 576
+height = 1024
+note = "One plant in a mulched bed: golden-brown bulb sitting on the soil with a tuft of blue-green tubular leaves standing up from it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/328293703"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/594861743/large.jpg"
+license = "CC BY 4.0"
+author = "Jiro Iguchi (jiroiguchi)"
+sha256 = "a8eb9f1ba842dd6f6b1b7138f67db73995037088b80cc45079d9a8c7ba2944a2"
+width = 1024
+height = 768
+note = "Rows in a field on sandy soil: upright, stiff, blue-green tufts, some leaves bent over."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/40074631"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63648634/large.jpg"
+license = "CC0 1.0"
+author = "Robert H. Wardell (bobwardell)"
+sha256 = "cc6c9e7abef24e0d7a368d7694036102dec7cea2c8580a0d512df8cec6cc561e"
+width = 768
+height = 1024
+note = "Tubular, tapering, pointed leaves in pairs from one foot, thickest low down."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/136169265"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232358964/large.jpg"
+license = "CC BY 4.0"
+author = "Skjold Søndergaard (skjoldalsted)"
+sha256 = "615b35c46c3fbf423661aa4f12e20a8aaf003a1850184f9f4f69bd2b8f36a0c2"
+width = 768
+height = 1024
+note = "A pulled plant: brown papery bulb, short neck, and long hollow leaves that kink and hang."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/198413599"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349705823/large.jpeg"
+license = "CC BY 4.0"
+author = "petitcrabe (petitcrabe)"
+sha256 = "2eafcbcc8d095c51564dbbebfa0cc8a507d2b93537f4e19d09ec9b5e178e0912"
+width = 1024
+height = 768
+note = "Round bulb on bare soil in dry, golden-brown, papery skin with darker lines from top to foot."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/218653067"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/386935036/large.jpeg"
+license = "CC BY 4.0"
+author = "Nico Hernandez (nickmaz)"
+sha256 = "14c8c596cc4f3fdb132328f0dcc20f2491c789a5f59cb1c57c8d674632924de1"
+width = 1024
+height = 678
+note = "Second year: balls of small white flowers on thick hollow stalks, not shown by the recipe."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.305
+max = 0.457
+source = "https://plants.ces.ncsu.edu/plants/allium-cepa/"
+quote = "Height: 1 ft. 0 in. - 1 ft. 6 in. [converted from feet; a plant without flower stalk]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.5
+source = "https://uses.plantnet-project.org/en/Allium_cepa_(PROTA)"
+quote = "blade D-shaped in cross section, hollow, up to 50 cm long [only the upper end is published; the lower one is a judgement from the plant's height]"
+
+[[trait]]
+name = "leaves_per_plant"
+unit = "count"
+min = 3
+max = 8
+source = "https://uses.plantnet-project.org/en/Allium_cepa_(PROTA)"
+quote = "Leaves 3–8, distichously alternate"
+
+[[trait]]
+name = "bulb_diameter"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Allium_cepa_(PROTA)"
+quote = "up to 20 cm in diameter [only the upper end is published; the lower one is a judgement for a grown bulb]"
+
+[[trait]]
+name = "flower_stalk_height"
+unit = "m"
+min = 0.6
+max = 1.0
+source = "https://uses.plantnet-project.org/en/Allium_cepa_(PROTA)"
+quote = "hollow scape up to 100 cm long [only the upper end is published; not shown on a crop in its first year]"

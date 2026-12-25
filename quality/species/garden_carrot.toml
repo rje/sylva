@@ -1,0 +1,138 @@
+species = "Daucus carota"
+genus = "Daucus"
+name = "Carrot"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Known only as a crop (subsp. sativus): rows in fields and kitchen gardens on deep, loose, sandy soil in full sun."
+spacing_m = [0.05, 0.1]
+
+[look]
+habit = "A loose, upright tuft of feathery bright green leaves, shin to knee high, arching outward at the top like a fountain, rising from the flat crown of a thick orange root whose shoulder stands a little out of the soil. Rows close into one soft, ferny hedge. This is the crop in its first summer, without flower stalk."
+branching = "No stem in the first year: 8 to 12 leaves in a rosette from the crown of the root, the outer ones leaning out and the inner ones upright."
+bark = "none (the root is smooth orange with faint cross rings, its top often green or purplish)"
+leaves = "Two to three times pinnate with small, narrow, pointed end lobes, so the blade looks like lace; blade 15 to 25 cm long and up to about 15 cm wide, triangular in outline, on a long slim hairy stalk that widens into a sheath at the crown. Bright mid-green."
+flowers_fruit = "In the second year a branched hairy stalk up to 1.5 m carries flat white umbels that curl into a bird's nest in fruit. Plants grown for roots are pulled before that."
+seasons = "Sown March to June; feathery tufts from May; orange shoulders show from July; harvest July to October. Leaves die back in hard frost."
+recognise = ["orange root shoulder at the soil surface", "tuft of finely divided, lace-like leaves straight from the root", "long slim leaf stalks that spread from one crown"]
+confused_with = "Parsley has broader, flat, glossy leaflets; fennel has thread-like leaves and a stem; wild carrot is the same species with a thin whitish root and is seen in flower."
+
+[build]
+closest = "common_yarrow"
+parts = ["leaf", "leaflet", "root"]
+hard = "Leaves cut three times over: the smallest lobes are too many to model one by one."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/183673104"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/320482557/large.jpeg"
+license = "CC BY 4.0"
+author = "Tittanoora Martikainen (tittanoora)"
+sha256 = "5d919ae3123ce384f16c900a535bdb80f5ac62268d917840504662f0d9f8a331"
+width = 576
+height = 1024
+note = "A plant in a bed: long slim pale stalks rise from the orange crown of a root whose shoulder stands above the soil, feathery blades on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/44206876"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70088395/large.jpeg"
+license = "CC0 1.0"
+author = "哈爸 (wuulongsheu)"
+sha256 = "9d2906a5a7e8478762669cd41b5fe9d6e2c12e9c3715e1b3c8ecd71152ac66ab"
+width = 1024
+height = 680
+note = "Tufts at the edge of a row: lacy blue-green leaves arch outward to all sides, orange roots at their feet."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/138343414"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236432701/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "c75c034c405c26279ada96848dccb8cfaa2231bb2b66484de12610ef972571f0"
+width = 1024
+height = 768
+note = "Roots standing well out of the soil: orange with rings, a paler collar at the crown and a bundle of upright green stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/106169191"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/178298954/large.jpg"
+license = "CC BY 4.0"
+author = "四角銅鑼 (xigotonglo)"
+sha256 = "e5ad74280b02678e4cebf0ef4dff1e4117984ef75f11d8925387f144a0911348"
+width = 768
+height = 1024
+note = "One leaf from above: triangular outline, cut two to three times into narrow pointed lobes like lace."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/82119534"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/134755989/large.jpeg"
+license = "CC0 1.0"
+author = "Indira Aguirre (indira19)"
+sha256 = "b9b081b6c3c1eaa7d823c912e840bf74d87583cc34dfb8a4c769108c02c2ac43"
+width = 766
+height = 1024
+note = "A leaf held in a hand: pairs of side leaflets, each cut to its midrib into narrow teeth."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/1297371"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1627897/large.JPG"
+license = "CC BY 4.0"
+author = "Dominic (dominic)"
+sha256 = "739738cf109d4e001fbeec4402168432a5e7cf960c1b67e43f59cf27728f6e14"
+width = 1024
+height = 768
+note = "Harvest in March: a bunch of short orange roots with their green tops."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.5
+source = "https://uses.plantnet-project.org/en/Daucus_carota_(PROSEA)"
+quote = "20-50 cm tall at the mature vegetative stage"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.254
+source = "https://www.minnesotawildflowers.info/flower/queen-annes-lace"
+quote = "to 10 inches long, 6 inches wide [converted; size of the blade without its stalk; the lower end from the Flora of New South Wales: \"Leaves 2–3-pinnate, to 15 cm long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.07
+max = 0.153
+source = "https://www.minnesotawildflowers.info/flower/queen-annes-lace"
+quote = "to 10 inches long, 6 inches wide [converted; the lower end is a judgement]"
+
+[[trait]]
+name = "leaves_per_plant"
+unit = "count"
+min = 8
+max = 12
+source = "https://uses.plantnet-project.org/en/Daucus_carota_(PROSEA)"
+quote = "Leaves 8-12, growing in a rosette"
+
+[[trait]]
+name = "root_diameter"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://uses.plantnet-project.org/en/Daucus_carota_(PROTA)"
+quote = "5–50 cm long and 2–5 cm in diameter at top"
+
+[[trait]]
+name = "root_length"
+unit = "m"
+min = 0.05
+max = 0.5
+source = "https://uses.plantnet-project.org/en/Daucus_carota_(PROTA)"
+quote = "5–50 cm long and 2–5 cm in diameter at top"
