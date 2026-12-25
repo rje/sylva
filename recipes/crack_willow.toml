@@ -1,0 +1,124 @@
+# Crack Willow (Salix fragilis). Broad untidy crown on a short thick trunk, long glossy green leaves.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "crack_willow"
+display_name = "Crack Willow (Salix fragilis)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 90211
+age = 1.0
+season = "summer"
+
+[growth]
+height = 15.0
+crown_radius = 7.2
+crown_base = 0.14
+trunk_radius = 0.42
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.55               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.55
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1700               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.18, 0.0, -0.06]   # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"           # drawn bark
+base_color = [0.155, 0.13, 0.1]
+crevice_color = [0.04, 0.034, 0.028]
+upper_color = [0.19, 0.17, 0.115]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.028
+displacement_freq = 8.0
+base_moss = 0.2                   # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 13.6                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 42
+leaf_length = 0.125
+leaf_width = 0.024
+twig_length = 0.75                # length of a twig (m)
+canopy_density = 1.1              # twigs per fork of the outer branches
+summer_color = [0.062, 0.145, 0.034]
+spring_color = [0.16, 0.28, 0.06]
+autumn_color = [0.42, 0.34, 0.06]
+sss_color = [0.34, 0.52, 0.12]
+roughness = 0.32
+twig_color = [0.26, 0.2, 0.08]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [4, 6]                    # main limbs
+limb_rise = [0.7, 1.0]
+limb_reach = [0.7, 0.95]
+limb_taper = 0.2
+limb_lift = 0.06
+limb_hold = 0.15
+arch = 0.18
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.38
+billows = 26
+billow_size = [0.2, 0.36]
+gaps = 0.2
+inner = 0.1
+skirt = [1.3, 0.7]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0048
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.35, 0.75]
+radius = [0.0028, 0.001]
+wander = 0.09
+hanging = 0.03
+whip = 1.0
+clear = [0.8, 2.4]
+whip_shoots = 4
+leaf_angle = 48.0
+leaf_hang = 0.12
+flat = 0.2                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+teeth = { count = 16, depth = 0.09, lean = 0.7 }
+outline = { rows = [[0, 0, 0], [0.06, 0.05, 0.35], [0.18, 0.17, 0.82], [0.32, 0.32, 1.0], [0.55, 0.55, 0.78], [0.78, 0.78, 0.36], [0.92, 0.92, 0.1], [1.0, 1.0, 0]] }
+petiole = 0.012
+fold = [0.03, 0.2]
+sag = [0.02, 0.16]
+under = [0.13, 0.2, 0.105]
+veins = [14.0, 0.7, 0.25]         # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]
+kind = "catkin"
+length = 0.044
+width = 0.0085
+count = [1, 1]
+stalk = 0.006
+upright = true
+every = 6.0
+everywhere = 0.6
+spring = [0.55, 0.5, 0.12]
+
+[individuals]
+height = [11.5, 19.0]
+crown_radius = [5.6, 8.4]
+trunk_radius = [0.3, 0.48]
+leaf_length = [0.1, 0.145]
+leaf_width = [0.018, 0.029]
+petiole_length = [0.008, 0.016]

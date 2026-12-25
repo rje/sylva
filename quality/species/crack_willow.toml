@@ -1,0 +1,167 @@
+species = "Salix × fragilis"
+genus = "Salix"
+name = "Crack willow"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "River and lake banks, wet meadows and ditches on lowland soil; often in lines along streams, often pollarded."
+spacing_m = [8.0, 15.0]
+
+[look]
+habit = "A broad, heavy, untidy tree with a short thick trunk that is often forked low, leaning or split into several, and a wide rounded crown of rising and spreading limbs. Outer twigs rise or spread and do not hang in curtains. Old trees break and lie with limbs on the ground and go on growing."
+branching = "Limbs leave low at wide angles; twigs stand off at 60 to 90 degrees and snap off cleanly at the joint. Shoots shiny, hairless, olive to yellow-brown."
+bark = "Dark grey-brown, thick, with deep, coarse, criss-crossing ridges on old trunks; young limbs smooth and greenish grey."
+leaves = "Long lance shape, 9 to 15 cm by 1.5 to 3 cm, widest below the middle, long drawn-out tip often bent to one side, regular coarse gland-tipped teeth. Shiny bright to dark green above, paler to bluish below, hairless when grown. Stalk 6 to 20 mm. Single along the shoot."
+flowers_fruit = "April to May with the leaves: narrow yellow-green catkins, 4 to 7 cm, on short leafy shoots, on separate male and female trees. Late spring: cottony seeds from the female catkins."
+seasons = "April: catkins and leaves open together. Summer: bright glossy green. October to November: yellow-green to yellow, leaves fall. Winter: olive to yellow-brown twigs."
+recognise = ["long shiny lance leaves with regular coarse teeth and a drawn-out tip", "short thick, often leaning or low-forked trunk with coarse deep ridges", "broad untidy crown, twigs not hanging", "twigs that stand off at wide angles"]
+confused_with = "White willow (Salix alba) has smaller, silky, silver-grey leaves and steeper limbs; weeping willow hangs in long curtains; bay willow has broader leaves."
+
+[build]
+closest = "white_willow"
+parts = ["trunk", "leaf", "flower"]
+hard = "Heavy leaning low-forked trunks; telling it from white willow by leaf size, gloss and colour."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/325290767"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/588931281/large.jpg"
+license = "CC BY 4.0"
+author = "Patrice Dupont (patrice_dupont)"
+sha256 = "a22ce751999a676d37ecc18fb3c8890994b371757f935c52fb10d66890a74e54"
+width = 768
+height = 1024
+note = "Old tree in autumn, nearly bare: trunk divided at the ground into two thick, deeply ridged stems, one leaning far out, low crooked limbs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/259891941"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/466617916/large.jpeg"
+license = "CC BY 4.0"
+author = "Logan Young (woodlandbrother)"
+sha256 = "eca225da4e3319b5221cfe27235ff598fa7446fd1566414d76266cb9173cceaf"
+width = 768
+height = 1024
+note = "Trunk of a grown tree, leaning: grey-brown bark in long coarse interlaced ridges with dark furrows."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/114418452"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/193212912/large.jpg"
+license = "CC BY 4.0"
+author = "Matt Lavin (mattlavin)"
+sha256 = "dbbb399a589adc7b356cd8156f9827778285eb68f54a99a00dd88d2539a9f849"
+width = 1024
+height = 768
+note = "Upper side: glossy dark green lance leaves with pale midrib and fine regular teeth, long tips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/114418452"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/193212932/large.jpg"
+license = "CC BY 4.0"
+author = "Matt Lavin (mattlavin)"
+sha256 = "c6d25edb6ba6d7b536e2d36c744f81301398c1be3f21d873419a449343715a07"
+width = 1024
+height = 768
+note = "Lower side: pale blue-grey, hairless, thin yellowish midrib; shoot yellowish."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/132197290"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/225083285/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "f9832162731f00bd364e0f7470ce8804a74dc9c015af8b84022417bbe6a4434f"
+width = 1024
+height = 683
+note = "Leafy twig: leaves one by one along an olive-yellow shiny shoot, side shoots at wide angles."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/231899556"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/411924653/large.jpeg"
+license = "CC BY 4.0"
+author = "jamie-aa (jamie-aa)"
+sha256 = "06396f46045f32d63a5af991ab8acc4c1db17e60c1511b606996ebfd2137c74b"
+width = 1024
+height = 768
+note = "Edge of the leaf close up: regular teeth; side shoots leave the twig at a wide angle."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/209639908"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/370939803/large.jpeg"
+license = "CC BY 4.0"
+author = "Karen Fry (melica)"
+sha256 = "1aab94c4514e31462bf769cec68e5243ed7a4282d6813e458fdcc702a737e7f3"
+width = 771
+height = 1024
+note = "Spring: yellow-green narrow catkins with the first leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/69999991"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/113712665/large.jpeg"
+license = "CC BY 4.0"
+author = "Todd Boland (todd_boland)"
+sha256 = "19e005b68e0e6d2c88929f6b7f7eca3f253bdd5244680f78e29d50cb71f4f7c0"
+width = 1024
+height = 1010
+note = "Leafy outer crown in June: spreading bright green sprays that do not hang."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10
+max = 20
+source = "https://en.wikipedia.org/wiki/Salix_×_fragilis"
+quote = "which grows rapidly to 10–20 m (33–66 ft) (rarely to 29 m (95 ft)) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.09
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Salix_×_fragilis"
+quote = "The lanceolate leaves are bright green, 9–15 cm long and 1.5–3 cm wide, with a finely serrated margin"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Salix_×_fragilis"
+quote = "The lanceolate leaves are bright green, 9–15 cm long and 1.5–3 cm wide, with a finely serrated margin"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.006
+max = 0.019
+source = "https://www.treesandshrubsonline.org/articles/salix/salix-fragilis/"
+quote = "stalk 1⁄4 to 3⁄4 in. long [Converted from inches.]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Salix_×_fragilis"
+quote = "with a trunk up to 1 m (3.3 ft) diameter, often multi-trunked [Only the upper limit is published; the lower end is our own.]"
+
+[[trait]]
+name = "catkin_length"
+unit = "m"
+min = 0.04
+max = 0.075
+source = "https://www.nzpcn.org.nz/flora/species/salix-fragilis-s-euxina/"
+quote = "Male catkins 4–7.5cm long, spreading or curving downwards, narrow-cylindric"
+
+[[trait]]
+name = "twig_angle"
+unit = "deg"
+min = 60
+max = 90
+source = "https://www.treesandshrubsonline.org/articles/salix/salix-fragilis/"
+quote = "branchlets growing at an angle of 60° to 90° to those from which they spring"
