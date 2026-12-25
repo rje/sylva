@@ -1,0 +1,167 @@
+species = "Adenium obesum"
+genus = "Adenium"
+name = "Desert rose"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Dry rocky slopes, wooded grassland and sandy plains from the Sahel through East Africa to Arabia; grown in pots and gardens in all warm countries."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "A small succulent tree in the shape of a bottle or a turnip: a swollen smooth foot, often as wide as it is high, that runs out into a few short thick limbs with blunt upturned twigs. Leaves and flowers sit only at the twig ends, so the grey wood is always in sight. Old wild plants reach several metres and stand like squat bottles; young ones have a small bulb with one or two rods."
+branching = "A few limbs leave the top of the swollen trunk, fork two or three times at open angles, turn upright and hardly get thinner; the ends are blunt and finger-thick."
+bark = "Smooth, shining, pale grey-green to grey-brown, tight as a skin, with horizontal wrinkles and leaf scars; milky sap."
+leaves = "In a spiral tuft at each twig end; simple, spoon-shaped, widest near the blunt or notched tip, narrowed to almost no stalk, thick, leathery, glossy to dull green, paler below, with a pale midrib."
+flowers_fruit = "Clusters at the twig ends, often before the leaves: funnel-shaped flowers 4 to 6 cm across with five broad lobes, pink to crimson at the edge fading to white or yellow in the throat. Fruit: a pair of long, narrow, spreading grey pods."
+seasons = "In the wild leafless in the dry season, when it flowers; leaves come with the rain. In gardens it flowers with leaves for much of the year."
+recognise = ["a smooth, swollen grey trunk far too thick for the crown", "short blunt twigs, bare up to the last few centimetres", "pink funnel flowers with a pale throat in tufts at the twig ends", "spoon-shaped glossy leaves crowded at the tips"]
+confused_with = "Frangipani has a slim trunk and long pointed leaves; impala lily (Adenium multiflorum) has white flowers with a sharp crimson edge on a bare plant; baobabs are giant trees."
+
+[build]
+closest = "frangipani"
+parts = ["trunk", "stem", "leaf", "flower"]
+hard = "The smooth change from a swollen foot into the limbs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/1501426"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/30244929/large.jpg"
+license = "CC BY 4.0"
+author = "Morten Ross (morten)"
+sha256 = "39c2a08cd4d0282e84681d951a9dd3857e4137daa373aa3ce91ca9b9f362b867"
+width = 979
+height = 1024
+note = "Wild plant on a rock: a bottle-shaped smooth grey trunk with a few upright limbs and pink flowers on leafless twig ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/342308799"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623333861/large.jpg"
+license = "CC BY 4.0"
+author = "Павлик Лисицын (lisopavlik)"
+sha256 = "307bb3ce1a2b5d4bb2e7b7297323b2b46e12ba4bf14a88c646627a73a71c672e"
+width = 576
+height = 1024
+note = "Two old wild trees: fluted, sagging, pale grey-brown trunks many times thicker than the crown needs, wide flat crowns full of pink flowers, roots running over the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/72148712"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117584956/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Thibaud Aronson (thibaudaronson)"
+sha256 = "66525b12deee2f0494982ad7edb782bfcef9044b9b2cac6a92e73e431fb65a1c"
+width = 1024
+height = 683
+note = "Several bottle-shaped trunks from one foot under a wide, flat, many-forked crown without leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/58401641"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93238788/large.jpg"
+license = "CC BY 4.0"
+author = "dhfischer (dhfischer)"
+sha256 = "8fb74fac3129d151471053f3c817253d9ce5f1e4041ba16c053f457eb8e9af70"
+width = 800
+height = 533
+note = "A squat old plant: a swollen lump of a trunk with crooked thick limbs that fork at open angles down to blunt twigs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/381836230"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/698715598/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "ae716bf50560ca2e14f359c307e5a4da8a3f0b691f7bec8f5ac59f9e8b8e59b8"
+width = 1024
+height = 768
+note = "Foot of a potted plant: smooth, shining grey-green skin with small pale dots, folded into thick roots."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/153601627"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/265313566/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Vicencio de la Cruz-Francisco (vicencio)"
+sha256 = "ea3e9b994a2e88f36d06277a346b520d4cd9c4cee43145e5f65272559db9f1ec"
+width = 683
+height = 1024
+note = "Leaves in a tuft at the twig end: spoon-shaped, blunt, glossy dark green with a pale midrib, under white and pink flowers with crimson edges."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/107619535"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/181040375/large.jpg"
+license = "CC BY 4.0"
+author = "Jay Pruett (greenjay6)"
+sha256 = "b4ccc4572146e293a7d9a424ad42db02d5612d56d5fb4f6d40abfc803f96a259"
+width = 1024
+height = 682
+note = "A flower from the front: five pointed, wavy lobes, pink with a crimson edge and paler foot, red lines into the throat."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/67447567"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/108974799/large.jpg"
+license = "CC BY-SA 4.0"
+author = "chen ying-hsiao (chenyinghsiao)"
+sha256 = "1613720a423ed767b4005ab3342ca66d9614cb7c506f5634dff98ab11f63b7c8"
+width = 768
+height = 1024
+note = "Fruit: one long, narrow, dull red pod pair at the end of a leafy twig."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 4.0
+source = "https://uses.plantnet-project.org/en/Adenium_obesum_(PROTA)"
+quote = "Succulent shrub or small tree, up to 4(–6) m tall [Only a maximum is given; the lower end is judged from flowering plants in the photos]"
+
+[[trait]]
+name = "caudex_diameter"
+unit = "m"
+min = 0.15
+max = 1.0
+source = "https://uses.plantnet-project.org/en/Adenium_obesum_(PROTA)"
+quote = "stem swollen at base up to 1(–2) m in diameter [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Adenium_obesum"
+quote = "leathery in texture, 5–15 cm (2.0–5.9 in) long"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Adenium_obesum"
+quote = "1–8 cm (0.39–3.15 in) broad"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Adenium_obesum"
+quote = "with the outer portion 4–6 cm (1.6–2.4 in) diameter with five petals"
+
+[[trait]]
+name = "corolla_tube_length"
+unit = "m"
+min = 0.02
+max = 0.045
+source = "https://uses.plantnet-project.org/en/Adenium_obesum_(PROTA)"
+quote = "corolla with funnel-shaped tube 2–4.5 cm"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.11
+max = 0.22
+source = "https://uses.plantnet-project.org/en/Adenium_obesum_(PROTA)"
+quote = "Fruit consisting of 2 linear-oblong follicles, coherent at the base, 11–22 cm long"

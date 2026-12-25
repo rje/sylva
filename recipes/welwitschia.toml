@@ -1,0 +1,163 @@
+# Welwitschia (Welwitschia mirabilis). Sizes come from the sources in quality/species/welwitschia.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "welwitschia"
+display_name = "Welwitschia (Welwitschia mirabilis)"
+family = "succulent"
+solver = "succulent"
+default_seed = 18591
+season = "summer"
+accent_roughness = 0.7
+
+[growth]
+height = 0.55
+crown_radius = 1.0
+crown_base = 0.0
+trunk_radius = 0.2
+exposed_roots = 0
+
+[wind]
+sway = 0.01
+rate = 0.4
+gust = 0.2
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "weathered_grey"
+base_color = [0.10, 0.075, 0.055]
+crevice_color = [0.04, 0.03, 0.025]
+upper_color = [0.16, 0.13, 0.10]
+roughness = 0.9
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 1.1
+leaf_width = 0.17
+twig_length = 1.0
+summer_color = [0.135, 0.175, 0.085]
+spring_color = [0.135, 0.175, 0.085]
+autumn_color = [0.135, 0.175, 0.085]
+sss_color = [0.24, 0.30, 0.12]
+roughness = 0.62
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+crown_width = [0.34, 0.58]
+ribbon_length = [0.92, 1.08]
+ribbon_width = [0.13, 0.20]
+
+# The plant has two leaves for life. Both are split into ribbons, so each leaf is a fan of ribbons on its half of the rim: a turn of 188.5 degrees
+# from one ribbon to the next lays them down on the two halves by turns and leaves a gap between the leaves.
+[assembly]
+veins = "along"
+seedling = 0.14
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "crown", arrange = "ground", count = [[1, 1]], raise = [-0.07, -0.05], lean = [0, 6] },
+  { part = "fray", arrange = "ground", count = [[16, 22]], reach = [0.45, 0.80], rise = [0, 4], raise = [-0.004, 0.004], roll = [0, 60], size = [0.6, 1.2], jitter = 1.0, age = 0.5 },
+]
+
+[[assembly.part]]
+name = "crown"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.30
+width = 0.44
+profile = [[0.0, 0.0], [0.62, 0.0], [0.78, 0.35], [0.93, 0.62], [1.0, 0.82], [0.96, 0.96], [0.84, 1.0], [0.62, 0.90], [0.35, 0.80], [0.0, 0.76]]
+flat = 0.78
+lobes = { count = [2, 2], depth = 0.22, gap = 0.16, lift = 0.0 }
+lumps = [0.05, 9]
+sides = 56
+rings = 34
+color = [0.085, 0.062, 0.045]
+valley_color = [0.045, 0.034, 0.026]
+top_color = [0.17, 0.135, 0.10]
+top = [0.4, 0.4]
+mottle = 0.5
+grows = [
+  { part = "ribbon", arrange = "along", count = [[16, 16]], turn = 188.5, from = 0.68, to = 0.88, rise = [14, 56], roll = [0, 16], size = [0.8, 1.08], sink = 0.22, jitter = 0.7 },
+  { part = "conestalk", arrange = "surface", count = [[13, 18]], from = 0.60, to = 0.74, rise = [48, 84], size = [0.7, 1.05], sink = 0.06, jitter = 0.9, age = 0.6 },
+]
+
+[[assembly.part]]
+name = "ribbon"
+shape = "blade"
+variants = 0
+length = 1.08
+width = 0.165
+uneven = 0.9
+outline = [[0.0, 0.62], [0.08, 0.80], [0.3, 1.0], [0.6, 0.98], [0.80, 0.72], [0.93, 0.46], [1.0, 0.24]]
+thickness = [[0.0, 0.05], [0.6, 0.03], [1.0, 0.018]]
+hollow = [14, 60]
+curl = [-86, -120]
+curl_at = [0.02, 0.86]
+wave = [5, 0.06]
+sides = 14
+rings = 40
+ragged = 0.25
+color = [0.135, 0.180, 0.085]
+old_color = [0.160, 0.185, 0.085]
+foot_color = [0.24, 0.27, 0.14]
+foot_to = 0.10
+tip_color = [0.17, 0.10, 0.055]
+tip_from = 0.70
+edge_color = [0.21, 0.13, 0.07]
+edge = 0.05
+mottle = 0.35
+grows = [{ part = "fray", arrange = "tip", count = [[3, 5]], turn = 24, rise = [-34, -4], roll = [0, 40], size = [0.6, 1.2], sink = 0.6, jitter = 0.9 }]
+
+# The dead ends: brown to grey strips that lie on the ground and curl up.
+[[assembly.part]]
+name = "fray"
+shape = "blade"
+variants = 12
+length = 0.42
+width = 0.045
+uneven = 1.0
+outline = [[0.0, 0.9], [0.3, 1.0], [0.7, 0.7], [1.0, 0.12]]
+thickness = [[0.0, 0.05], [1.0, 0.03]]
+hollow = [60, 170]
+curl = [-24, 26]
+wave = [4, 0.12]
+sides = 8
+rings = 16
+color = [0.15, 0.095, 0.055]
+old_color = [0.27, 0.23, 0.18]
+mottle = 0.4
+
+# Female cones, on short branched stalks.
+[[assembly.part]]
+name = "conestalk"
+shape = "stem"
+material = "flesh"
+variants = 6
+length = 0.13
+width = 0.006
+outline = [[0.0, 1.2], [1.0, 0.8]]
+curl = [0, -14]
+sides = 6
+rings = 6
+color = [0.22, 0.24, 0.13]
+grows = [
+  { part = "cone", arrange = "tip", count = [[3, 3]], turn = 60, lean = [4, 34], sink = 0.3, jitter = 0.4, bake = true },
+  { part = "cone", arrange = "whorl", count = [[2, 2]], from = 0.6, to = 0.6, lean = [36, 46], size = [0.7, 0.85], sink = 0.2, jitter = 0.4, bake = true },
+]
+
+[[assembly.part]]
+name = "cone"
+shape = "stem"
+material = "flesh"
+length = 0.052
+width = 0.021
+outline = [[0.0, 0.35], [0.12, 0.85], [0.4, 1.0], [0.75, 0.86], [0.93, 0.5], [1.0, 0.12]]
+joints = { every = [0.0055, 0.0055], depth = -0.12, wide = 0.6 }
+sides = 10
+rings = 26
+color = [0.36, 0.14, 0.075]
+foot_color = [0.27, 0.25, 0.14]
+foot_to = 0.35
+mottle = 0.2

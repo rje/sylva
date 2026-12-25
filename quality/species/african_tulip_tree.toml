@@ -1,0 +1,186 @@
+species = "Spathodea campanulata"
+genus = "Spathodea"
+name = "African tulip tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Forest edges, secondary forest and wooded savanna of tropical Africa; planted along streets, and run wild, in all wet tropics."
+spacing_m = [8.0, 15.0]
+
+[look]
+habit = "A medium to tall tree with a dense, dark, rounded to oval crown on a straight, often slightly fluted trunk; in flower the whole top is dotted with orange-red flames. Young trees are narrow and upright, old ones broader and heavier."
+branching = "Limbs rise steeply from the trunk and curve outward; twigs are thick, with pale dots, and end in a rosette of big leaves."
+bark = "Pale grey-brown and smooth on young trees, later grey-black, rough, scaling at the foot and cracked up and down."
+leaves = "Opposite, large, pinnate with 9 to 15 leaflets, up to half a metre with the stalk; leaflets elliptic, pointed, smooth-edged, glossy dark green with sunken veins, bronze when young."
+flowers_fruit = "Flat to domed heads at the ends of the crown's branches, standing up above the leaves: a ring of large cupped flowers 8 to 15 cm long, flame orange to scarlet with a thin yellow frilled edge, open like tulips to the sky, round a middle of brown, velvety, curved buds like claws. Fruit: upright, boat-shaped, dark brown pods 15 to 27 cm long."
+seasons = "Evergreen where it is wet, otherwise bare for a short time in the dry season; flowers for much of the year, most in the northern spring and summer."
+recognise = ["big flame-orange cupped flowers with a yellow edge, in rings on top of the crown", "curved brown buds crowded in the middle of each head", "large dark pinnate leaves in opposite pairs", "upright boat-shaped pods"]
+confused_with = "Royal poinciana has feathery double-pinnate leaves and a flat crown; tulip tree (Liriodendron) has four-pointed simple leaves; coral trees have three leaflets and thorns."
+
+[build]
+closest = "sausage_tree"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Heads of large upright bells with buds inside the ring of flowers."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/257693273"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/462316622/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Gannu03 (gannu03)"
+sha256 = "b7cc3513d2c85ed88dd7f620c27e575c59767fea2a99ad22d5c74b8e78c62fa8"
+width = 768
+height = 1024
+note = "Labelled trunk in a park: pale grey-brown, nearly smooth, fluted, with shallow lengthwise folds and roots that run over the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/148867659"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/256674955/large.jpg"
+license = "CC BY 4.0"
+author = "Jane Weeden (janeweeden)"
+sha256 = "b8ff635bc051ef9647409d0e3945e6c3fe32dc2351bb95922fda4171c8ce5c4e"
+width = 768
+height = 1024
+note = "Clear slender trunk that forks into rising limbs, airy umbrella of dark leaves, red-orange heads all over the top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/337120655"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612770518/large.jpg"
+license = "CC BY 4.0"
+author = "chintan sheth (blueczkfox)"
+sha256 = "fc2d25eba195dfae1f4837d248a9b23b2f3ef291a9f172c902fb0cf339cfefd9"
+width = 576
+height = 1024
+note = "A single tree on open ground: short trunk, dense, nearly round, very dark crown covered in red points over its upper half."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336785374"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612088499/large.jpg"
+license = "CC BY 4.0"
+author = "🪶🐾☘️Nandan Sreejith🦌🍄🌍 (nandansreejith_2009)"
+sha256 = "ed2322f0d674d85b44854b4c77418ab6bfc290a40fd8a5083095fef58192a03e"
+width = 1024
+height = 682
+note = "Top of a tree: dark green clumps of big pinnate leaves with red-orange heads that stand above them, some with yellow-green young leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/158066393"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/273221154/large.jpeg"
+license = "CC BY 4.0"
+author = "Hopeland (hopeland)"
+sha256 = "bb70a74061f83f75ed5d59c727193e7e05c04d5b5cc6127c3f2ecc7a6974646a"
+width = 759
+height = 1024
+note = "Upright irregular crown, limbs that rise steeply, heads of flowers on stout bare stalks at every end."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/387508078"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/709600922/large.jpg"
+license = "CC BY-SA 4.0"
+author = "vrxz (vrxz)"
+sha256 = "0187fd82664174c58889ea6c6f9956708efa05c8ae687a95d21cd31ba1185751"
+width = 1024
+height = 768
+note = "Underside of a leaf: five to seven broad oval leaflets, short points, strong looped side veins, pale green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/161648774"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/279425337/large.jpeg"
+license = "CC BY 4.0"
+author = "Ricard Busquets Reverte (ricardelremate)"
+sha256 = "2cd71d9b500615bac54809092c5a182e3a5ae66b5fbedc408bfc2bf316868895"
+width = 1024
+height = 683
+note = "One flower head on a thick upright stalk beside stalks with slim, upright, boat-shaped green pods."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/376497903"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/688389991/large.jpg"
+license = "CC BY 4.0"
+author = "Peter Ngolo (ngolo80672)"
+sha256 = "d1bfed921bb8c3c376786c0f0fcbb38fc8b6aab7975d8df07cd609adcc2f69c2"
+width = 461
+height = 1024
+note = "Flower head from above: a tight whorl of brown, velvety, claw-shaped buds with open flowers round it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/63867791"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/102579008/large.jpeg"
+license = "CC BY 4.0"
+author = "Swarochi Tathagath (odonut)"
+sha256 = "a95986cd95bd5e646a2c79c0afd3c550bde45d7c9bb2bb024a76e53bcada6627"
+width = 1024
+height = 931
+note = "One fallen flower: a lopsided cup of joined red-orange petals with frilled yellow edges, and its brown-green curved calyx."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7.0
+max = 25.0
+source = "https://en.wikipedia.org/wiki/Spathodea"
+quote = "The tree grows between 7–25 m (23–82 ft) tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://uses.plantnet-project.org/en/Spathodea_campanulata_(PROTA)"
+quote = "bole up to 60 cm in diameter, fluted [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.5
+source = "https://uses.plantnet-project.org/en/Spathodea_campanulata_(PROTA)"
+quote = "petiole 7–15 cm long, rachis 15–35 cm long [Shortest rachis to longest rachis with its stalk]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Spathodea_campanulata_(PROTA)"
+quote = "petiole 7–15 cm long"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.07
+max = 0.16
+source = "https://uses.plantnet-project.org/en/Spathodea_campanulata_(PROTA)"
+quote = "(3–)7–16 cm × (1.5–)3–7 cm"
+
+[[trait]]
+name = "leaflets"
+unit = "count"
+min = 9
+max = 15
+source = "https://uses.plantnet-project.org/en/Spathodea_campanulata_(PROTA)"
+quote = "leaflets (7–)9–15(–19)"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.08
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Spathodea_campanulata_(PROTA)"
+quote = "corolla widely campanulate from a contracted base, 8–15 cm long"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.15
+max = 0.27
+source = "https://uses.plantnet-project.org/en/Spathodea_campanulata_(PROTA)"
+quote = "Fruit a narrowly ellipsoid woody capsule 15–27 cm × 3.5–7 cm"

@@ -1,0 +1,156 @@
+species = "Sclerocarya birrea"
+genus = "Sclerocarya"
+name = "Marula"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Wooded grassland and open bush on sandy or stony ground across Africa south of the Sahara; often left standing in fields."
+spacing_m = [10.0, 30.0]
+
+[look]
+habit = "A stately single-trunked tree with a clear, straight, short trunk and a wide, rounded, airy crown, about as wide as tall, that starts well above the reach of an elephant. Young trees are a rod with a few thick upturned limbs; old ones spread more than they rise."
+branching = "A few heavy limbs leave the trunk at one height and rise and spread; the last twigs are strikingly thick and blunt, like fingers, and stand out when bare."
+bark = "Grey, peeling in flat round scales that leave shallow pinkish-tan to yellowish hollows, so that the trunk looks mottled; young stems are pale and smooth."
+leaves = "Crowded at the twig ends, pinnate with an odd number of leaflets, 3 to 18 pairs; leaflets elliptic to oval with a short sharp tip, smooth-edged on grown trees, blue-green to grey-green above and paler below, on thin stalks."
+flowers_fruit = "Before or with the new leaves: small dark red buds and whitish to yellowish, red-tinged flowers in hanging spikes on male trees. Fruit on female trees: plum-sized, round, green and falling to the ground, where it ripens pale yellow."
+seasons = "Bare for some months in the dry season; flowers with the first leaves. In southern Africa in leaf from October to May, with fruit from January to March. The recipe's summer is that rainy season."
+recognise = ["mottled grey bark with round scooped-out scales", "thick blunt twig ends with tufts of pinnate leaves", "wide rounded airy crown on a clear trunk", "green to pale yellow plum-sized fruit under the tree"]
+confused_with = "Jackalberry has simple leaves; knobthorn has thorns and knobs; Lannea looks close, but its twig tips are woolly and its fruit is small."
+
+[build]
+closest = "pistachio_tree"
+parts = ["trunk", "leaf", "leaflet", "fruit"]
+hard = "Round flaking scales on the bark; thick blunt twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/38027613"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60377866/large.jpeg"
+license = "CC BY 4.0"
+author = "Jens-Christian Svenning (jcsvenning)"
+sha256 = "a7384f9374d8841850cbbb4df90f973fa5f312ff98bb6fd619585708dbff9c9c"
+width = 1024
+height = 768
+note = "Tree by a road in leaf: a clear pale trunk, few heavy limbs, wide, domed, airy crown in separate clumps."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/10808660"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15135159/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "9efa52d89d7373a24b225559e1985e6611a9a0e69b1e5c9d1d5dbe80f06635df"
+width = 1024
+height = 919
+note = "Tree half out of leaf: trunk forks at a third of the height, crooked limbs, crown wider than tall with a flat dome."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/135760597"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/231601621/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "9e8c86d65149f1ff895483d2d295403d851fca431c5631717093bb0ae8ff3bae"
+width = 683
+height = 1024
+note = "Without leaves: straight limbs fan out from one short trunk to stiff blunt grey twigs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/46729105"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74112931/large.jpeg"
+license = "CC BY 4.0"
+author = "Wynand Uys (wynand_uys)"
+sha256 = "6b9d3e68eee39eee114816a8d3983b90b40eb55f95082e1a03405393dcdc571b"
+width = 1024
+height = 683
+note = "Old trunk: grey plates with dark, ragged cracks and small reddish scars."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/10808660"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15135161/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "64587c39b5a64dd34a39b88e98910679bd563750cefea571865beccdf4210ecf"
+width = 1024
+height = 683
+note = "Trunk on open ground: smooth grey patches over brown, forks into three thick limbs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/337107854"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612743259/large.jpg"
+license = "CC0 1.0"
+author = "Kelly Abram (kellyabram)"
+sha256 = "5bebf622c2d08324feb62a7bb579e0d6ddb3a1c027a8f5e476bff6a99eeb6c5d"
+width = 768
+height = 1024
+note = "Leaf with nine oval, pointed, blue-green leaflets with pale edges on slim stalks; trunk with sunken dark scars behind it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/10844475"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15205702/large.jpg"
+license = "CC BY 4.0"
+author = "Wynand Uys (wynand_uys)"
+sha256 = "ee4f7944a84f543b564f118339ebffe6105f283f8e0b5c0827606f977466454a"
+width = 934
+height = 616
+note = "Fallen ripe fruit: round, plum-sized, pale yellow with brown specks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 18.0
+source = "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)"
+quote = "small to medium-sized tree, usually 9–12 m tall but occasionally up to 18 m"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)"
+quote = "bole short (usually ca. 4 m), up to 120 cm in diameter [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.38
+source = "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)"
+quote = "Leaves alternate, 8–38 cm long"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 3
+max = 18
+source = "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)"
+quote = "imparipinnate with 3-18 pairs of leaflets"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.01
+max = 0.09
+source = "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)"
+quote = "leaflets round to oblong-elliptical or elliptical, 1–9 cm × 0.5–3.5 cm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.005
+max = 0.035
+source = "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)"
+quote = "leaflets round to oblong-elliptical or elliptical, 1–9 cm × 0.5–3.5 cm"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.03
+max = 0.035
+source = "https://uses.plantnet-project.org/en/Sclerocarya_birrea_(PROTA)"
+quote = "drupe 3–3.5 cm in diameter"
