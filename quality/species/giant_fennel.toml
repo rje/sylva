@@ -1,0 +1,157 @@
+species = "Ferula communis"
+genus = "Ferula"
+name = "Giant fennel"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Roadsides, field edges, dry pastures and ruins, often in crowds, all round the Mediterranean."
+spacing_m = [1.0, 2.5]
+
+[look]
+habit = "In winter a wide soft heap of thread-fine leaves, up to a metre high. In spring one mighty stem shoots up through it, straight as a pole and taller than a person, and ends in a tall loose tower of round yellow umbels. By midsummer only the dry straw-coloured stick stands."
+branching = "One stem, single below; short side branches in the upper half, low ones alternate and upper ones in pairs or rings, rise at 40 to 60 degrees, each ending in an umbel with smaller ones on stalks beside it."
+bark = "none; the stem is smooth, round, green with a purple tone, 3 cm thick and more, and turns woody and straw-coloured."
+leaves = "Lower leaves broadly triangular, divided four or more times into hundreds of soft green threads 1 to 4 cm long and about 1 mm wide, on a stalk whose foot is a big sheath. Leaves up the stem get smaller and smaller, until only big swollen green sheaths are left."
+flowers_fruit = "Umbels of 4 to 8 cm and more, half round to nearly round, of 20 to 40 rays, each with a small ball of tiny bright yellow flowers; the middle one is the largest. Fruit flat, oval, brown, 10 to 16 mm long."
+seasons = "Leaves from November; stem in March, flowers from March to June by region; fruit in June and July; then the whole plant above ground dies, and the bare stems stand into winter."
+recognise = ["a stem taller than a person and as thick as a broom handle or more", "tower of round yellow umbels", "soft heap of thread-fine leaves at the foot", "big swollen sheaths on the upper stem"]
+confused_with = "Fennel (Foeniculum) is slimmer and much branched, with flat umbels and a scent of anise. Giant hogweed has broad toothed leaves and white umbels. Dill is waist-high."
+
+[build]
+closest = "common_yarrow"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "A leaf divided four or five times into threads has to be made from leaflets with deep teeth. Hundreds of small flower balls."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/138704769"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/237112740/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Grzegorz Grzejszczak (grzegorz_grzejszczak)"
+sha256 = "4760ce159da48f724d21ee552ab2e1ff8e71949e626114f361a0f50a766230c3"
+width = 768
+height = 1024
+note = "Plant sending up its stem on a spring slope: heap of thread-fine leaves, thick stem with big swollen sheaths."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/110758169"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/186894260/large.jpeg"
+license = "CC BY 4.0"
+author = "John Lyden (johnlyden)"
+sha256 = "27ef078a26a1854921209c597c8316bf1ef6f7f79c5213f2b93e7716c45e4dd4"
+width = 1024
+height = 768
+note = "Plant in bloom at a roadside wall: feathery foliage at the foot, tall bare stem, round yellow umbels at the top."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/45602377"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/72316722/large.jpeg"
+license = "CC BY 4.0"
+author = "pavlaki1968 (pavlaki1968)"
+sha256 = "c45ec12f2fb828c50a53960c302ccbb8b7802fbe555033c959a5311cf14aa58d"
+width = 768
+height = 576
+note = "Top of a flowering stem: thick pale stem, side branches in the upper part, each with several yellow umbels."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/109289726"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/184172180/large.jpg"
+license = "CC BY 4.0"
+author = "Bob Walker (bobw75)"
+sha256 = "58386d940f7158b10e31e31be00d997ba7a38801483d6c64ddf41a12e01b45ff"
+width = 768
+height = 1024
+note = "One leaf from above: a pale common stalk, pairs of side stalks, each divided again and again into fine threads."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/109762892"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/185055082/large.jpg"
+license = "CC BY 4.0"
+author = "Bob Walker (bobw75)"
+sha256 = "8c2844b71c850126ed4c5225ba6fe207d82c6857cde0c1c45bf7cf90188f20a7"
+width = 768
+height = 1024
+note = "Umbels from close by: nearly round, made of many small balls of tiny yellow flowers; green ones not yet open between them."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/249703759"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/577379919/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "974b1a75316f3d8c08a72b98f6b2e4238dec5d859743a5508798b6c40e7198ac"
+width = 768
+height = 1024
+note = "Dry stem in summer: red-brown, with umbels of large flat fruits."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/205351237"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/363090882/large.jpeg"
+license = "CC BY 4.0"
+author = "Jorge Íñiguez (georgeoide)"
+sha256 = "7ee0ceadde5fe7ecbe83f6a5ca54400e351e67eb0b6f8aa06c893221cbff2be2"
+width = 1024
+height = 768
+note = "Winter foliage: wide, soft, blue-green heap of thread-fine leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 3.0
+source = "https://www.cretanflora.com/ferula_communis_text.html"
+quote = "1.5-3 m tall, occasionally more, up to 10 cm in diam. terete in cross section."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://temperate.theferns.info/plant/Ferula+communis"
+quote = "the robust stems can be 30mm in diameter near the base and can grow around 200 - 300cm tall [the upper end is that of the Cretan flora: \"up to 10 cm in diam.\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.4
+source = "https://www.cretanflora.com/ferula_communis_text.html"
+quote = "lower, broadly triangular in outline, up to 40 x 30 cm, several times pinnate [the lower end is a judgement]"
+
+[[trait]]
+name = "leaf_segment_length"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://www.cretanflora.com/ferula_communis_text.html"
+quote = "into linear ultimate segments 10-40 mm."
+
+[[trait]]
+name = "umbel_diameter"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://www.cretanflora.com/ferula_communis_text.html"
+quote = "joined together into umbels from 4-8 cm diam."
+
+[[trait]]
+name = "rays_per_umbel"
+unit = "count"
+min = 20
+max = 40
+source = "https://www.cretanflora.com/ferula_communis_text.html"
+quote = "Rays, 20 to 40 rays."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.016
+source = "https://www.cretanflora.com/ferula_communis_text.html"
+quote = "10-16 mm, broadly oblong, compressed, finally dark brown"
