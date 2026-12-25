@@ -265,6 +265,7 @@ pub(super) fn ribbed(
     let open = form.holes > 0.0 || form.cuts > 0.0;
     let across: &[f32] = match (draft, marked) {
         (true, _) => &[0.0, 0.5, 1.0],
+        _ if form.cuts > 0.0 => &[0.0, 0.1, 0.28, 0.5, 0.72, 0.9, 1.0],
         (_, true) => &[0.0, 0.40, 0.5, 0.60, 1.0],
         _ => &[0.0, 0.25, 0.5, 0.75, 1.0],
     };
@@ -296,7 +297,7 @@ pub(super) fn ribbed(
         let gap = |j: usize, s: f32| {
             let [hole, cut, from] = gaps[j];
             let round = if s > 0.10 && s < 0.42 { ((s - 0.10) / 0.32 * PI).sin().powf(0.6) * hole } else { 0.0 };
-            let open = ((s - from) / 0.12).clamp(0.0, 1.0);
+            let open = ((s - from) / 0.2).clamp(0.0, 1.0).sqrt();
             round + cut * open * (0.55 + 0.45 * s)
         };
         let line = |j: usize, s: f32| {
@@ -304,15 +305,25 @@ pub(super) fn ribbed(
             let (a, b) = (Vec3::new(0.0, 0.9 * u.powf(1.15), 0.0), rim(0.045 + 0.955 * u));
             a.lerp(b, s) + Vec3::Y * (-(0.10 * (s * (1.0 - s))) * (1.0 - u))
         };
+        // The edge itself runs in a curve from vein to vein, and a lobe between two cuts has round corners.
+        let bulge = |j: usize, q: f32| {
+            let u = |q: f32| 0.045 + 0.955 * (j as f32 + q) / n as f32;
+            rim(u(q)) - rim(u(0.0)).lerp(rim(u(1.0)), q)
+        };
+        let corner = |j: usize, q: f32| {
+            let side = |cut: f32, q: f32| if cut > 0.0 { (1.0 - 2.4 * q).max(0.0).powi(2) } else { 0.0 };
+            0.12 * (side(gaps[j][1], q) + side(gaps[j + 1][1], 1.0 - q))
+        };
         for j in 0..n {
             let (v0, i0) = (m.positions.len(), m.indices.len());
             let streaks: Vec<f32> = across.iter().map(|_| if rng.chance(form.blotch) { rng.range(0.35, 1.0) } else { 0.0 }).collect();
             let from = rng.range(0.0, 0.5);
             for s in out {
-                let (a, b) = (line(j, *s), line(j + 1, *s));
-                let (g0, g1) = (0.5 * gap(j, *s), 0.5 * gap(j + 1, *s));
                 for (c, q) in across.iter().enumerate() {
-                    let at = a.lerp(b, g0 + (1.0 - g0 - g1) * q);
+                    let s = &(s - corner(j, *q) * s.powi(4));
+                    let (g0, g1) = (0.5 * gap(j, *s), 0.5 * gap(j + 1, *s));
+                    let along = g0 + (1.0 - g0 - g1) * q;
+                    let at = line(j, *s).lerp(line(j + 1, *s), along) + bulge(j, along) * (s * s);
                     // A whole blade is flat again at its edge, so that the edge runs smoothly past the veins.
                     let level = if open { 1.0 - 0.5 * s } else { 1.0 - s * s };
                     let lift = form.pillow * (q * PI).sin() * (s * 4.0).min(1.0) * level;

@@ -36,7 +36,7 @@ impl<'a> Look<'a> {
         // A young annual lags behind: still in leaf when the others flower, and in flower when they are ripe.
         let stage = match usual {
             _ if form.leaf.kind == HerbLeafKind::Narrow => usual,
-            HerbStage::Bud | HerbStage::Bloom | HerbStage::Ripe | HerbStage::Cut if age < 0.4 => HerbStage::Leafy,
+            HerbStage::Bud | HerbStage::Bloom | HerbStage::Ripe | HerbStage::Cut if age < 0.45 => HerbStage::Leafy,
             HerbStage::Bloom if age < 0.65 => HerbStage::Bud,
             HerbStage::Ripe if age < 0.65 => HerbStage::Bloom,
             _ => usual,

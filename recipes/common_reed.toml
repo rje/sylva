@@ -72,7 +72,7 @@ crooked = 0.012
 joint = 0.25
 always = true
 variants = 7
-leaves = [{ leaf = "blade", count = 15.0, order = "ranks", span = [0.06, 0.84], rise = [42.0, 58.0], scale = [0.6, 1.0, 0.75], sheath = 0.85, one_sided = 0.45 }]
+leaves = [{ leaf = "blade", count = 15.0, order = "ranks", span = [0.06, 0.84], rise = [42.0, 58.0], scale = [0.6, 1.0, 0.75], sheath = 0.85, kept = 0.35, one_sided = 0.45 }]
 
 [[forb.stem.head]]
 kind = "panicle"
@@ -100,7 +100,7 @@ crooked = 0.012
 joint = 0.25
 always = true
 variants = 3
-leaves = [{ leaf = "blade", count = 13.0, order = "ranks", span = [0.08, 0.98], rise = [42.0, 72.0], scale = [0.6, 1.0, 0.8], sheath = 0.85, one_sided = 0.45 }]
+leaves = [{ leaf = "blade", count = 13.0, order = "ranks", span = [0.08, 0.98], rise = [42.0, 72.0], scale = [0.6, 1.0, 0.8], sheath = 0.85, kept = 0.35, one_sided = 0.45 }]
 
 [forb.bloom.spikelet]
 petals = [{ at = [0.0, 180.0], size = [0.0135, 0.0024], shape = [[0.0, 0.5], [0.5, 1.0], [1.0, 0.0]], radius = [0.0, 0.0], rise = [78.0, 78.0], bend = [10.0, 10.0], color = [0.17, 0.085, 0.075], edge_color = [0.36, 0.25, 0.17], grid = [3, 3] }]

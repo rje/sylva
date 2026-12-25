@@ -32,8 +32,9 @@ struct Look<'a> {
 impl<'a> Look<'a> {
     fn of(recipe: &'a SpeciesRecipe, form: &'a ForbForm, age: f32, season: Season, draft: bool) -> Self {
         let stage = match form.seasons[season as usize] {
-            HerbStage::Bud | HerbStage::Bloom | HerbStage::Ripe if age < 0.4 => HerbStage::Leafy,
+            HerbStage::Bud | HerbStage::Bloom | HerbStage::Ripe if age < 0.45 => HerbStage::Leafy,
             HerbStage::Bloom if age < 0.65 => HerbStage::Bud,
+            HerbStage::Ripe if age < 0.65 => HerbStage::Bloom,
             usual => usual,
         };
         let dry = match stage {
@@ -637,6 +638,9 @@ fn stem_leaves(look: &Look, s: &ForbStem, l: &ForbLeaves, axis: &Axis, usual: f3
             (at, dir, side) = axis.at(top);
             let green = look.leaf.lerp(color, 0.4).lerp(look.dry_color, look.dry * 0.8);
             add_tube(&mut out.wood, &[p + d * r, mid, at], &[r * 1.18, r * 1.22, r * 1.12], green, green * 1.05, 8, 0, true);
+        }
+        if look.stage == HerbStage::Dead && l.kept < 1.0 && rng.next_f32() >= l.kept {
+            continue;
         }
         let scale = if u < 0.5 { mix(l.scale[0], l.scale[1], u * 2.0) } else { mix(l.scale[1], l.scale[2], u * 2.0 - 1.0) };
         let scale = scale * rng.range(0.88, 1.1) * if level == 0 { 1.0 } else { 0.7 };

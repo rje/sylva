@@ -124,10 +124,18 @@ pub(super) fn canes(form: &ShrubParams, height: f32, radius: f32, reach: f32, th
         }
     }
     // Bends decide the shape, the recipe the width.
-    let wide = ((radius - reach * 0.6).max(radius * 0.4) / far.max(0.01)).clamp(0.45, 2.2);
+    let edge = (radius - reach * 0.6).max(radius * 0.4);
+    let asked = edge / far.max(0.01);
+    let wide = asked.clamp(0.45, 2.2);
+    // Squeezed further, all canes would stand like a sheaf. Then only the far ends of the longest come in.
+    let pull = |r: f32| {
+        let free = 0.6 * edge;
+        if asked >= 0.45 || r <= free { 1.0 } else { (free + (edge - free) * (1.0 - (-(r - free) / (edge - free)).exp())) / r }
+    };
     for cane in &mut out {
         let (mut risen, mut ground) = (cane.rod, None);
         for (i, (p, r)) in cane.path.iter_mut().enumerate() {
+            let wide = wide * pull(p.with_y(0.0).length() * wide);
             p.x *= wide;
             p.z *= wide;
             // What comes down to the ground lies on it. A thick cane is still lower than its own width just above its foot.

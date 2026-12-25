@@ -355,15 +355,23 @@ fn lipped(b: &ShrubBears, m: &mut MeshData, s: &Seat, color: Vec3, rng: &mut Lin
     }
 }
 
+/// A banner that stands up, two wings that hold the keel between them, and a green cup behind.
 fn pea(m: &mut MeshData, at: Vec3, d: Vec3, wide: f32, color: Vec3, keel: Vec3) {
     let up = (Vec3::Y - d * d.y).normalize_or(d.any_orthonormal_vector());
     let side = d.cross(up).normalize_or(Vec3::X);
-    let banner = bow(at, (d + up * 0.3).normalize(), at + d * (wide * 0.32) + up * (wide * 0.85), (up - d * 0.35).normalize(), 5);
-    lamina(m, &petal_rows(&banner, side, wide * 0.46, &[0.22, 0.62, 0.96, 1.0, 0.80, 0.40]), -0.15, 2, |t, _| color * (0.94 + 0.08 * t), |_| 0.9);
-    let boat = bow(at, d, at + d * (wide * 0.85) - up * (wide * 0.12), (d + up * 0.6).normalize(), 4);
-    let mut rows = petal_rows(&boat, side, wide * 0.26, &[0.3, 0.8, 1.0, 0.8, 0.3]);
+    let foot = at + d * (wide * 0.16);
+    let banner = bow(foot, (d + up * 0.3).normalize(), at + d * (wide * 0.40) + up * (wide * 0.85), (up - d * 0.35).normalize(), 5);
+    lamina(m, &petal_rows(&banner, side, wide * 0.46, &[0.22, 0.62, 0.96, 1.0, 0.86, 0.46]), -0.22, 2, |t, across| color * (0.90 + 0.12 * t - 0.10 * (1.0 - across.abs()) * (1.0 - t)), |_| 0.9);
+    let boat = bow(foot, d, at + d * (wide * 0.92) - up * (wide * 0.14), (d + up * 0.6).normalize(), 4);
+    let mut rows = petal_rows(&boat, side, wide * 0.20, &[0.3, 0.8, 1.0, 0.8, 0.3]);
     rows.iter_mut().for_each(|r| r.up = -up);
     lamina(m, &rows, 0.9, 2, |_, _| keel, |_| 0.9);
+    for s in [-1.0, 1.0] {
+        let wing = bow(foot + side * (s * wide * 0.07), (d + side * (s * 0.35)).normalize(), at + d * (wide * 0.98) + side * (s * wide * 0.17) + up * (wide * 0.02), (d + up * 0.25).normalize(), 4);
+        lamina(m, &petal_rows(&wing, (up - side * (s * 0.35)).normalize(), wide * 0.19, &[0.30, 0.75, 1.0, 0.95, 0.45]), 0.15, 2, |t, _| color * (0.88 + 0.10 * t), |_| 0.9);
+    }
+    let cup = [at - d * (wide * 0.04), at + d * (wide * 0.08), at + d * (wide * 0.26)];
+    add_tube(m, &cup, &[wide * 0.05, wide * 0.11, wide * 0.12], Vec3::new(0.16, 0.22, 0.07), Vec3::new(0.20, 0.26, 0.08), 6, 2, false);
 }
 
 /// How far the poles of a ribbed fruit sink in, as a share of its length.

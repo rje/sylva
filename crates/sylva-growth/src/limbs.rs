@@ -250,7 +250,8 @@ impl Tree<'_> {
             }
             let mut pts: Vec<Vec3> = path.iter().map(|&i| nodes.0[i].at).collect();
             let mut rads: Vec<f32> = path.iter().map(|&i| radius(&nodes.0[i])).collect();
-            rads[0] = rads[1];
+            // The foot stays inside the wood that it grows from.
+            rads[0] = rads[1].min(graph.branches.sample(on, on_t).2 * 0.8);
             if pts.len() == 2 {
                 pts.insert(1, (pts[0] + pts[1]) * 0.5);
                 rads.insert(1, rads[0]);
@@ -393,7 +394,10 @@ impl Tree<'_> {
             let t = 0.08 + 0.88 * (k as f32 + r.range(0.1, 0.9)) / count as f32;
             let (foot, _, thick) = graph.branches.sample(limb, t);
             let side = way + r.range(-1.25, 1.25);
-            let y = (foot.y + r.range(0.16, 0.34) * share).min(h * 0.985);
+            // The lowest reach out over the ground and hide the foot. At the top they stop at different heights below the leader.
+            let low = (1.0 - foot.y / (0.6 * share)).max(0.0);
+            let room = self.recipe.foliage.twig_length * share * r.range(1.0, 2.6);
+            let y = (foot.y + lerp(r.range(0.16, 0.34), r.range(-0.30, 0.0), low) * share).max(0.05 * share).min((h - room).max(foot.y));
             // Leave room for the tufts, so that the finished column has the width asked for.
             let off = (self.edge(up(y), side, 0.60) * r.range(0.78, 1.0) - 0.16 * share).max(0.02 * share);
             let out = Vec3::new(side.cos(), 0.0, side.sin());
@@ -409,7 +413,7 @@ impl Tree<'_> {
                 // The outermost two tufts make the skin of the column. Those behind only close the gaps.
                 let light = [1.0, 0.9, 0.42, 0.28, 0.16][z as usize];
                 let lean = if z == 0 { out } else { (out + Vec3::new(a.cos(), 0.0, a.sin())).normalize_or(out) };
-                let aim = (Vec3::Y + lean * r.range(0.15, 0.50)).normalize();
+                let aim = (Vec3::Y + lean * (r.range(0.15, 0.50) + 1.2 * low)).normalize();
                 self.upright_twig(graph, own.child(z, 0x5D), r, id, s, aim, out, light);
             }
         }

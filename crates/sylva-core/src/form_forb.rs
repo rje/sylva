@@ -414,6 +414,8 @@ pub struct ForbLeaves {
     pub scale: [f32; 3],
     /// How far up to the next leaf its sheath wraps the stem.
     pub sheath: f32,
+    /// Share of them still on a dead stem. Their sheaths stay.
+    pub kept: f32,
     /// How far they all turn to the side that the stem leans to, 0 to 1.
     pub one_sided: f32,
     /// Side branches carry them too: this many each.
@@ -430,6 +432,7 @@ impl Default for ForbLeaves {
             rise: [20.0, 45.0],
             scale: [0.8, 1.0, 0.4],
             sheath: 0.0,
+            kept: 1.0,
             one_sided: 0.0,
             on_branches: 0.0,
         }
