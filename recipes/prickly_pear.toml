@@ -21,17 +21,17 @@ rate = 0
 gust = 0
 
 [bark]
-style = "succulent_skin"
+style = "mottled"
 base_color = [0.25, 0.18, 0.11]
-crevice_color = [0.12, 0.08, 0.05]
-upper_color = [0.25, 0.18, 0.11]
+crevice_color = [0.14, 0.095, 0.06]
+upper_color = [0.30, 0.25, 0.18]
 roughness = 0.85
 
 [foliage]
 leaf_shape = "rhododendron_oblong" # only names the texture
 deciduous = false
-leaf_length = 0.4
-leaf_width = 0.21
+leaf_length = 0.44
+leaf_width = 0.23
 twig_length = 0.8
 summer_color = [0.165, 0.235, 0.105]
 spring_color = [0.175, 0.265, 0.1]
@@ -42,8 +42,8 @@ roughness = 0.55
 # Each seed draws its own plant from these ranges.
 [individuals]
 height = [3.75, 4.9]
-pad_length = [0.34, 0.45]
-pad_width = [0.18, 0.235]
+pad_length = [0.41, 0.48]
+pad_width = [0.215, 0.245]
 
 [assembly]
 veins = "plain"
@@ -67,11 +67,12 @@ joints = { every = [0.25, 0.4], depth = 0.16, wide = 0.35 }
 wiggle = 14
 sides = 28
 rings = 26
-color = [0.27, 0.19, 0.115]
+color = [0.24, 0.175, 0.115]
 tip_color = [0.17, 0.20, 0.09]
 tip_from = 0.6
 valley_color = [0.15, 0.10, 0.06]
-mottle = 0.5
+mottle = 0.9
+furrows = [0.012, 0.0]
 grows = [
   { part = "pad", arrange = "tip", count = [[2, 3]], turn = 137.5, lean = [18, 45], roll = [20, 90], sink = 0.3, jitter = 0.8, clear = 0.55, inherit = false },
   { part = "pad", arrange = "along", count = [[2, 3]], from = 0.55, to = 0.92, lean = [35, 60], roll = [20, 90], jitter = 1.0, clear = 0.55, inherit = false },
@@ -81,12 +82,12 @@ grows = [
 name = "pad"
 shape = "turned"
 variants = 8
-length = 0.40
-width = 0.21
+length = 0.44
+width = 0.23
 uneven = 0.8
 flat = 0.135
 foot_flat = 0.62
-profile = [[0.0, 0.0], [0.24, 0.0], [0.27, 0.05], [0.42, 0.17], [0.74, 0.38], [0.96, 0.58], [1.0, 0.70], [0.90, 0.85], [0.62, 0.96], [0.3, 0.995], [0.0, 1.0]]
+profile = [[0.0, 0.0], [0.24, 0.0], [0.28, 0.04], [0.48, 0.14], [0.78, 0.32], [0.97, 0.53], [1.0, 0.66], [0.92, 0.83], [0.64, 0.955], [0.3, 0.995], [0.0, 1.0]]
 curl = [-14, 14]
 sides = 30
 rings = 30
@@ -98,7 +99,7 @@ mottle = 0.22
 grows = [
   { part = "areole", arrange = "faces", spacing = 0.032, from = 0.10, to = 0.97, sink = 0.0, bake = true },
   { part = "areole", arrange = "rim", count = [[22, 22]], from = 0.15, sink = 0.0, bake = true },
-  { part = "pad", arrange = "rim", count = [[2, 3], [2, 3], [2, 3], [1, 2], [1, 2], [0, 2]], from = 0.72, lean = [0, 0], roll = [15, 90], shrink = 0.98, jitter = 1.0, sink = 0.14, upright = 0.12, clear = 0.72, generations = [0, 5] },
+  { part = "pad", arrange = "rim", count = [[2, 3], [2, 3], [2, 3], [1, 2], [1, 2], [0, 2]], from = 0.72, lean = [0, 0], roll = [15, 90], shrink = 0.98, jitter = 1.0, sink = 0.14, upright = 0.30, clear = 0.72, generations = [0, 5] },
   { part = "fruit", arrange = "rim", count = [[4, 8]], from = 0.80, sink = 0.06, jitter = 0.6, generations = [2, 99], ends = true, chance = 0.45, seasons = ["summer", "autumn"] },
   { part = "flower", arrange = "rim", count = [[3, 7]], from = 0.80, sink = 0.06, jitter = 0.6, generations = [2, 99], ends = true, chance = 0.45, seasons = ["spring"] },
 ]

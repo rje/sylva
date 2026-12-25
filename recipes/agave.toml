@@ -12,7 +12,7 @@ accent_color = [0.15, 0.08, 0.045] # blossom/fruit/cap accent linear RGB [0..1]
 height = 1.27                     # target height (m)
 crown_radius = 0.90               # target horizontal crown/footprint radius (m)
 crown_base = 0.0                  # normalized height [0..1] where limbs begin
-trunk_radius = 0.13               # base trunk/stem radius (m)
+trunk_radius = 0.15               # base trunk/stem radius (m)
 exposed_roots = 0                 # surface buttress root count [0..10]
 
 [wind]
@@ -22,7 +22,7 @@ gust = 0.0                        # strength of gusts [0..1]
 
 [bark]
 style = "smooth_grey"             # procedural bark micro-texture style
-base_color = [0.29, 0.29, 0.20]   # lower albedo linear RGB [0..1]
+base_color = [0.22, 0.25, 0.20]   # lower albedo linear RGB [0..1]
 crevice_color = [0.18, 0.13, 0.08] # fissure/crevice linear RGB [0..1]
 upper_color = [0.38, 0.33, 0.22]  # upper albedo linear RGB [0..1]
 roughness = 0.80                  # PBR roughness [0.2..1.0]
@@ -44,7 +44,7 @@ roughness = 0.56                  # PBR roughness [0.2..1.0]
 height = [1.21, 1.34]
 leaf_length = [0.90, 1.00]
 leaf_width = [0.085, 0.115]
-leaf_count = [66, 92]
+leaf_count = [76, 98]
 tooth_spacing = [0.012, 0.018]
 tooth_length = [0.0038, 0.0056]
 end_spine_length = [0.012, 0.019]
@@ -52,15 +52,15 @@ offset_count = [0, 3.4]
 
 # Pairs: the youngest leaf, in the middle, and the oldest, at the rim. Angles in degrees.
 [rosette]
-leaves = 78
+leaves = 88
 matures = 3.0
 rise = [88, -6]
 upright = 1.05
 curl = [2, -5]
-hollow = [200, 38]
+hollow = [120, 34]
 size = [0.84, 1.0, 0.76]          # youngest, full-grown, oldest
 bud_width = 0.9
-outline = [[0.0, 0.72], [0.08, 0.66], [0.25, 0.84], [0.45, 1.0], [0.62, 0.90], [0.78, 0.63], [0.90, 0.33], [0.97, 0.115], [1.0, 0.02]]
+outline = [[0.0, 1.12], [0.08, 1.02], [0.25, 0.94], [0.45, 1.0], [0.62, 0.90], [0.78, 0.63], [0.90, 0.33], [0.97, 0.115], [1.0, 0.02]]
 thickness = [[0.0, 0.46], [0.10, 0.40], [0.30, 0.20], [0.60, 0.10], [0.90, 0.055], [1.0, 0.03]]
 edge = 1.0
 keel = 0.25

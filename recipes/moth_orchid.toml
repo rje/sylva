@@ -34,8 +34,8 @@ roughness = 0.55
 [foliage]
 leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
 deciduous = false
-leaf_length = 0.25
-leaf_width = 0.08
+leaf_length = 0.24
+leaf_width = 0.092
 twig_length = 0.3
 summer_color = [0.055, 0.115, 0.03]
 spring_color = [0.065, 0.135, 0.032]
@@ -50,27 +50,27 @@ foot = 0.012
 veins = [5.0, 1.0, 0.12]
 
 [forb.leaf.paddle]
-outline = [[0.0, 0.0, 0.42], [0.1, 0.1, 0.55], [0.3, 0.3, 0.86], [0.6, 0.6, 1.0], [0.82, 0.82, 0.86], [0.95, 0.94, 0.5], [0.985, 1.0, 0.12]]
+outline = [[0.0, 0.0, 0.40], [0.08, 0.08, 0.58], [0.25, 0.25, 0.88], [0.55, 0.55, 1.0], [0.78, 0.78, 0.95], [0.91, 0.91, 0.70], [0.98, 0.98, 0.36], [0.985, 1.0, 0.12]]
 bend = 48.0
 late = 1.1
-fold = 15.0
-cup = -14.0
-twist = 14.0
+fold = 9.0
+cup = -10.0
+twist = 10.0
 rib = [0.0, 0.0]
 grid = [18, 4]
 
 [forb.leaf.root]
-size = [0.75, 0.062]
+size = [0.8, 0.068]
 rolled = true
 bend = 75.0
 late = 0.6
-color = [0.27, 0.27, 0.23]
+color = [0.34, 0.36, 0.32]
 
 [[forb.tuft]]
 leaf = "paddle"
 leaves = 5.0
 order = "ranks"
-rise = [16.0, 62.0]
+rise = [14.0, 48.0]
 scale = [1.0, 0.72]
 radius = 0.006
 
@@ -101,7 +101,7 @@ stalk = [0.036, 0.018]
 stalk_radius = 0.0011
 stalk_color = [0.24, 0.27, 0.12]
 angle = [62.0, 50.0]
-face = 0.80
+face = 0.45
 stray = 7.0
 open = "moth"
 bud = "bud"
@@ -111,7 +111,7 @@ scale = [1.0, 0.85]
 # Azimuth 0 is the top of the flower.
 [[forb.bloom.moth.petals]]           # sepals
 at = [0.0, 137.0, 223.0]
-size = [0.036, 0.024]
+size = [0.038, 0.027]
 shape = [[0.0, 0.3], [0.25, 0.75], [0.55, 1.0], [0.85, 0.62], [1.0, 0.0]]
 rise = [6.0, 6.0]
 bend = [14.0, 14.0]
@@ -121,15 +121,15 @@ grid = [10, 7]
 
 [[forb.bloom.moth.petals]]           # the two broad petals
 at = [76.0, 284.0]
-size = [0.040, 0.048]
-shape = [[0.0, 0.14], [0.12, 0.36], [0.35, 0.86], [0.6, 1.0], [0.82, 0.82], [0.95, 0.42], [1.0, 0.1]]
+size = [0.044, 0.051]
+shape = [[0.0, 0.14], [0.10, 0.34], [0.25, 0.70], [0.42, 0.93], [0.58, 1.0], [0.74, 0.95], [0.87, 0.76], [0.95, 0.50], [0.99, 0.24], [1.0, 0.1]]
 height = [0.0012, 0.0012]
 rise = [14.0, 14.0]
 bend = [24.0, 24.0]
 cup = -18.0
 ruffle = 0.03
 color = [0.86, 0.86, 0.82]
-grid = [12, 9]
+grid = [16, 10]
 
 [[forb.bloom.moth.petals]]           # side lobes of the lip, curled up
 at = [118.0, 242.0]
@@ -185,8 +185,8 @@ top_color = [0.66, 0.70, 0.50]
 # Each seed draws its own plant from these ranges, inside those of quality/species.
 [individuals]
 height = [0.42, 0.6]
-leaf_length = [0.21, 0.31]
-leaf_width = [0.065, 0.092]
+leaf_length = [0.205, 0.27]
+leaf_width = [0.082, 0.1]
 flower_count = [8, 14]
 spike_length = [0.34, 0.48]
 stem_count = [1, 2.6]

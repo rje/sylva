@@ -48,6 +48,8 @@ branches = 2                      # branches at a joint
 branch_length = 1.5               # longest leafy branches (m)
 nod = 1.1                         # how far the tops bend over (radians)
 groove = 0.13                     # hollow above branched joints, share of the radius
+aged = 0.2                        # share of old, yellowed culms
+aged_color = [0.19, 0.195, 0.065]
 bloom = 0.75                      # white ring under the joints of young culms [0..1]
 
 # Each seed draws its own stand from these ranges, inside those of quality/species.

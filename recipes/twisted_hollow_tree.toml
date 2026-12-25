@@ -10,7 +10,7 @@ age = 1.0
 season = "summer"
 
 [growth]
-height = 8.8                      # full height (m)
+height = 9.1                      # full height (m)
 crown_radius = 4.5                # horizontal crown radius (m)
 crown_base = 0.54                 # normalized height [0..1] where limbs begin
 trunk_radius = 0.33               # base trunk radius (m)
@@ -35,7 +35,7 @@ gust = 0.35
 [bark]
 style = "weathered_grey"          # drawn bark
 base_color = [0.24, 0.23, 0.21]   # lower trunk, linear RGB [0..1]
-crevice_color = [0.13, 0.04, 0.035] # cracks, linear RGB [0..1]
+crevice_color = [0.10, 0.052, 0.045] # cracks, linear RGB [0..1]
 upper_color = [0.24, 0.23, 0.21]  # upper trunk and limbs, linear RGB [0..1]
 upper_transition_t = 0.5          # height share of the lower->upper change
 roughness = 0.85
@@ -69,17 +69,17 @@ twig_color = [0.16, 0.13, 0.06]
 fork = 1.0                        # lowest limb at this share of crown_base
 limbs = [5, 6]                    # main limbs
 limb_gap = [0, 0]
-limb_rise = [0.22, 0.55]          # slope of the lowest limb, and how much steeper the topmost is
+limb_rise = [0.22, 0.40]          # slope of the lowest limb, and how much steeper the topmost is
 limb_reach = [0.72, 0.98]
 limb_taper = 0.1
 limb_lift = 0.01
 limb_hold = 0.1
-level = 0.8                       # foliage spread in level tiers
+level = 1.0                       # foliage spread in level tiers
 belt = 0.45                       # height of the widest part of the crown
 dome = 0.25                       # below 0.5 a full dome, above it a cone
 billows = 16
 billow_size = [0.22, 0.32]
-billow_flat = 0.16                # height of a billow against its width
+billow_flat = 0.11                # height of a billow against its width
 gaps = 0.1                        # share of missing billows
 inner = 0.0
 skirt = [1.0, 0.0]                # lowest foliage beside the stem, and how much lower at the rim
@@ -94,7 +94,7 @@ radius = [0.0036, 0.0018]
 wander = 0.25
 leaf_angle = 60.0
 leaf_hang = 0.0
-flat = 0.9                        # 1 = leaves and shoots in one plane
+flat = 1.0                        # 1 = leaves and shoots in one plane
 
 [broadleaf.leaf]
 outline = { rows = [[0, 0, 0], [0.0, -0.06, 0.45], [0.08, 0.0, 0.8], [0.28, 0.24, 1.0], [0.55, 0.55, 0.98], [0.8, 0.82, 0.7], [0.94, 0.95, 0.36], [1.0, 1.0, 0]] }
@@ -128,8 +128,8 @@ everywhere = 0.6
 autumn = [0.015, 0.012, 0.015]
 
 [individuals]
-height = [7.5, 10.4]
+height = [7.9, 10.6]
 crown_radius = [3.7, 5.3]
 trunk_radius = [0.28, 0.38]
-leaf_length = [0.038, 0.057]
+leaf_length = [0.042, 0.057]
 leaf_width = [0.04, 0.06]
