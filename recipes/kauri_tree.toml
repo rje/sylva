@@ -1,0 +1,123 @@
+# Kauri (Agathis australis). A huge grey column with hardly any taper, bark dented where flakes fell, heavy limbs that spread from its top into an open crown.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/kauri_tree.toml.
+
+id = "kauri_tree"
+display_name = "Kauri (Agathis australis)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 30101
+age = 1.0
+season = "summer"
+
+[growth]
+height = 33                     # full height (m)
+crown_radius = 8.3                # horizontal crown radius (m)
+crown_base = 0.47                 # normalized height [0..1] where limbs begin
+trunk_radius = 1.02               # base trunk radius (m)
+root_flare = 0.18                  # basal flare strength [0..1.2]
+flare_lobes = 7
+apical_dominance = 0.4
+phototropism = 0.5                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.3                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1400                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.015, 0, 0.01]    # normalized trunk lean offset
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "mottled"                 # drawn bark
+base_color = [0.29, 0.277, 0.255]    # lower trunk, linear RGB [0..1]
+crevice_color = [0.25, 0.232, 0.212] # cracks, linear RGB [0..1]
+upper_color = [0.325, 0.31, 0.285]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.018          # relief of the mesh (m)
+displacement_freq = 14
+base_moss = 0.06                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 6                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "olive_narrow"  # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 84         # leaves per metre of shoot
+leaf_length = 0.062               # leaf or needle length (m)
+leaf_width = 0.0148                # leaf or needle width (m)
+twig_length = 0.75                # length of a twig (m)
+canopy_density = 1.07             # twigs per fork of the outer branches
+summer_color = [0.056, 0.105, 0.034] # linear RGB [0..1]
+spring_color = [0.09, 0.16, 0.05]
+autumn_color = [0.062, 0.115, 0.036]
+sss_color = [0.2, 0.34, 0.08]    # light through the leaf, linear RGB [0..1]
+roughness = 0.38
+twig_color = [0.21, 0.17, 0.12]
+
+[broadleaf.crown]
+fork = 1.0                        # lowest limb at this share of crown_base
+leader = 0                      # height share up to which one stem runs
+limbs = [9, 12]                  # main limbs
+limb_rise = [0.8, 1.6]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.62, 0.9]
+limb_taper = 0.15
+limb_lift = 0.05
+limb_hold = 0.15
+arch = 0.08
+belt = 0.62                       # height of the widest part of the crown
+dome = 0.34                       # below 0.5 a full dome, above it a cone
+billows = 34
+billow_size = [0.15, 0.27]
+gaps = 0.08                       # share of missing billows
+inner = 0.02
+skirt = [1.35, 0.3]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+limb_gap = [0, 1]
+level = 0.35
+billow_flat = 0.65
+
+[broadleaf.twig]
+shoots = 9
+shoot_length = [0.25, 0.5]
+radius = [0.0045, 0.0024]
+wander = 0.1
+hanging = 0                    # share of hanging whips
+leaf_angle = 46
+leaf_hang = 0
+flat = 0.15                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.12], [0.22, 0.22, 0.9], [0.7, 0.7, 0.9], [1.0, 1.0, 0]] }
+petiole = 0.002
+fold = [-0.05, 0.12]
+sag = [-0.05, 0.08]
+petiole_color = [0.2, 0.2, 0.08]
+veins = [12, 3.5, 0.12]          # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]                # round cones on short stalks
+kind = "drupe"
+length = 0.064
+width = 0.066
+count = [0, 1]
+stalk = 0.012
+upright = true
+every = 0.0
+everywhere = 0.0
+autumn = [0.13, 0.18, 0.11]
+
+[individuals]
+height = [30, 46]
+crown_radius = [7.2, 11]
+trunk_radius = [0.75, 1.6]
+leaf_length = [0.054, 0.068]
+leaf_width = [0.0128, 0.0149]
