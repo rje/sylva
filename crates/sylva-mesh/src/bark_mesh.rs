@@ -218,18 +218,18 @@ fn ease_kinks(pts: &mut [Vec3], rads: &[f32]) {
 /// Where a limb bends more tightly than it is thick, its rings cross on the inside of the bend and the bark there
 /// turns inside out. Moves such rings toward their neighbours until none do. Updates the normals.
 fn ease_crossed_rings(m: &mut MeshData, base: usize, stride: usize, rings: usize) {
+    let folded = |m: &MeshData| -> Vec<[u32; 3]> {
+        let own = |t: &&[u32; 3]| t.iter().all(|&v| (base..base + rings * stride).contains(&(v as usize)));
+        let back = |t: &&[u32; 3]| {
+            let [a, b, c] = t.map(|v| m.positions[v as usize]);
+            (b - a).cross(c - a).dot(t.iter().map(|&v| m.normals[v as usize]).sum()) < 0.0
+        };
+        m.indices.as_chunks::<3>().0.iter().filter(own).filter(back).copied().collect()
+    };
     m.recompute_normals();
     for _ in 0..24 {
-        let mut crossed: Vec<usize> = m
-            .indices
-            .as_chunks::<3>()
-            .0
+        let mut crossed: Vec<usize> = folded(m)
             .iter()
-            .filter(|t| t.iter().all(|&v| (base..base + rings * stride).contains(&(v as usize))))
-            .filter(|t| {
-                let [a, b, c] = t.map(|v| m.positions[v as usize]);
-                (b - a).cross(c - a).dot(t.iter().map(|&v| m.normals[v as usize]).sum()) < 0.0
-            })
             .flat_map(|t| t.map(|v| (v as usize - base) / stride))
             .filter(|&r| r > 0 && r + 1 < rings)
             .collect();
@@ -246,7 +246,8 @@ fn ease_crossed_rings(m: &mut MeshData, base: usize, stride: usize, rings: usize
         }
         m.recompute_normals();
     }
-    // What is left folds however often it is smoothed: it becomes a crease.
+    // What is left folds however often it is smoothed: it becomes a crease, if that helps. Across a very thick limb it may not.
+    let (before, as_smoothed) = (folded(m).len(), (m.positions.clone(), m.normals.clone()));
     let sides = stride - 1;
     let mut loops: Vec<Vec3> = (0..rings * sides).map(|j| m.positions[base + j / sides * stride + j % sides]).collect();
     let middle: Vec<Vec3> = loops.chunks_exact(sides).map(|l| l.iter().sum::<Vec3>() / sides as f32).collect();
@@ -259,6 +260,9 @@ fn ease_crossed_rings(m: &mut MeshData, base: usize, stride: usize, rings: usize
         }
     }
     m.recompute_normals();
+    if folded(m).len() >= before {
+        (m.positions, m.normals) = as_smoothed;
+    }
 }
 
 pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &WindTable, draft: bool) -> MeshData {
@@ -1440,7 +1444,9 @@ mod tests {
     #[test]
     fn bark_of_trees_faces_outward() {
         let toml = |id: &str| std::fs::read_to_string(format!("{}/../../recipes/{id}.toml", env!("CARGO_MANIFEST_DIR"))).unwrap();
-        for (id, k) in [("sycamore_maple", 1), ("swiss_stone_pine", 1), ("european_spindle", 0), ("twisted_hollow_tree", 0), ("world_tree", 1), ("world_tree", 2)] {
+        // The last one's 9 m thick trunk has 4 slivers left; creasing its folds once made that 90.
+        let clean = [("sycamore_maple", 1), ("swiss_stone_pine", 1), ("european_spindle", 0), ("twisted_hollow_tree", 0), ("world_tree", 1), ("world_tree", 2)];
+        for ((id, k), most) in clean.map(|plant| (plant, 0)).into_iter().chain([(("world_tree", 5), 4)]) {
             let recipe = SpeciesRecipe::from_toml(&toml(id)).unwrap();
             let seed = recipe.default_seed + k * 7919;
             let recipe = recipe.individual(seed);
@@ -1451,7 +1457,8 @@ mod tests {
                 let lit = t.iter().map(|&v| m.normals[v as usize]).sum::<Vec3>() / 3.0;
                 (b - a).cross(c - a).normalize_or_zero().dot(lit) < -0.2
             });
-            assert_eq!(wrong.count(), 0, "{id} {k}");
+            let wrong = wrong.count();
+            assert!(wrong <= most, "{id} {k}: {wrong}");
         }
     }
 
