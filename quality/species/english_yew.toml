@@ -88,6 +88,17 @@ width = 1024
 height = 683
 note = "Churchyard tree: several stems grown together into one hollow trunk, limbs spreading from two metres up, thin dark sprays hanging at the rim."
 
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/102598532"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171544097/large.jpeg"
+license = "CC BY 4.0"
+author = "Codrin Bucur (codrin_bucur)"
+sha256 = "e1fa83973c1fc906ce0a423dbd1496f75b77a8df7c0d0538a06e31154b30e86b"
+width = 1024
+height = 683
+note = "Limbs in fruit: single, scarlet, matt, open cups with a dark hollow, hanging among curved, glossy, dark green needles in two rows."
+
 [[trait]]
 name = "height"
 unit = "m"
