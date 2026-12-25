@@ -1,0 +1,202 @@
+# Sylva Species Recipe — Autumn Crocus (Colchicum autumnale) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/autumn_crocus.toml.
+id = "autumn_crocus"
+display_name = "Autumn Crocus (Colchicum autumnale)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 61210
+season = "autumn"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.15                      # top of the tallest stem (m)
+crown_radius = 0.12
+crown_base = 0.0
+trunk_radius = 0.0024                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.015
+rate = 1.6
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.62, 0.55, 0.62]
+crevice_color = [0.341, 0.3025, 0.341]
+upper_color = [0.66, 0.52, 0.66]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.245
+leaf_width = 0.04
+twig_length = 0.3
+summer_color = [0.055, 0.15, 0.032]
+spring_color = [0.06, 0.165, 0.034]
+autumn_color = [0.06, 0.15, 0.032]
+sss_color = [0.4, 0.64, 0.12]
+roughness = 0.34
+
+# Naked in flower: in autumn pale lilac goblets stand on long white tubes straight out of the ground, without a single leaf. The broad glossy leaves come up
+# in spring, with the seed capsule sitting among them, and wither by early summer.
+[forb]
+seasons = ["ripe", "dead", "bloom", "cut"]
+dry_color = [0.34, 0.26, 0.12]
+ripe_dry = 0.0
+foot = 0.050
+veins = [1.0, 3.0, 0.2]
+
+[forb.leaf.strap]
+outline = [[0.0, 0.0, 0.62], [0.2, 0.2, 0.86], [0.45, 0.45, 1.0], [0.70, 0.70, 0.86], [0.88, 0.88, 0.50], [0.97, 0.97, 0.18], [1.0, 1.0, 0.0]]
+strands = [3.0, 0.03]
+bend = 40.0
+late = 1.3
+fold = 26.0
+cup = 16.0
+wave = [2.0, 0.05]
+twist = 16.0
+dry_tips = 0.0
+rib = [0.2, 0.1]
+grid = [16, 6]
+
+[[forb.stem]]                        # white flower tubes, close together
+count = 6.0
+stages = ["bloom"]
+height = [0.62, 1.0]
+radius = [1.0, 1.05]
+lean = [2.0, 14.0]
+bow = 8.0
+crooked = 0.02
+variants = 6
+[[forb.stem.head]]
+kind = "single"
+open = "goblet"
+bud = "bud"
+shown = [0.0, 0.84]
+stray = 6.0
+
+[[forb.stem]]                        # leafy shoots of spring with the capsule in the middle
+count = 3.0
+stages = ["ripe", "leafy"]
+height = [0.40, 0.50]
+radius = [2.2, 0.9]
+color = [0.22, 0.32, 0.12]
+lean = [1.0, 9.0]
+bow = 2.0
+crooked = 0.0
+leaves = [{ leaf = "strap", count = 5.0, span = [0.10, 0.72], rise = [56.0, 74.0], scale = [0.88, 1.0, 0.86] }]
+variants = 3
+[[forb.stem.head]]
+kind = "single"
+open = "capsule"
+fruit = "capsule"
+stray = 5.0
+
+[[forb.stem]]                        # in summer they lie withered
+count = 3.0
+stages = ["dead"]
+height = [0.22, 0.28]
+radius = [2.0, 0.9]
+lean = [4.0, 16.0]
+bow = 6.0
+crooked = 0.0
+leaves = [{ leaf = "strap", count = 5.0, span = [0.2, 0.9], rise = [2.0, 26.0], scale = [0.66, 0.76, 0.66] }]
+variants = 3
+[[forb.stem.head]]
+kind = "single"
+open = "husk"
+fruit = "husk"
+stray = 5.0
+
+[[forb.bloom.goblet.petals]]
+at = [0.0, 120.0, 240.0]
+size = [0.0520, 0.0185]
+shape = [[0.0, 0.30], [0.15, 0.48], [0.40, 0.88], [0.62, 1.0], [0.82, 0.80], [0.94, 0.42], [1.0, 0.08]]
+radius = [0.002, 0.002]
+height = [0.0, 0.0]
+rise = [62.0, 62.0]
+bend = [4.0, 4.0]
+late = 1.6
+cup = 34.0
+vary = 0.05
+twist = 8.0
+color = [0.52, 0.27, 0.58]
+foot_color = [0.72, 0.62, 0.72]
+foot = 0.30
+grid = [14, 9]
+[[forb.bloom.goblet.petals]]
+at = [60.0, 180.0, 300.0]
+size = [0.0520, 0.017]
+shape = [[0.0, 0.30], [0.15, 0.48], [0.40, 0.88], [0.62, 1.0], [0.82, 0.80], [0.94, 0.42], [1.0, 0.08]]
+radius = [0.0014, 0.0014]
+height = [0.0006, 0.0006]
+rise = [69.0, 69.0]
+bend = [4.0, 4.0]
+late = 1.6
+cup = 34.0
+vary = 0.05
+twist = 8.0
+color = [0.52, 0.27, 0.58]
+foot_color = [0.72, 0.62, 0.72]
+foot = 0.30
+grid = [14, 9]
+[[forb.bloom.goblet.florets]]        # six orange-yellow stamens
+count = 6.0
+core = [0.0016, 0.0004]
+height = 0.0030
+from = 80.0
+fan = 0.16
+length = [0.0330, 0.0330]
+width = 0.0024
+shape = [0.4, 0.42, 1.0]
+color = [0.72, 0.52, 0.42]
+tip_color = [0.72, 0.40, 0.03]
+sides = 4
+[[forb.bloom.goblet.florets]]        # three white styles
+count = 3.0
+core = [0.0006, 0.0003]
+height = 0.0030
+from = 60.0
+fan = 0.05
+length = [0.0360, 0.0360]
+width = 0.0008
+color = [0.78, 0.68, 0.76]
+sides = 3
+[[forb.bloom.bud.petals]]
+count = 6.0
+size = [0.0440, 0.0150]
+shape = [[0.0, 0.36], [0.2, 0.66], [0.45, 1.0], [0.70, 0.84], [0.90, 0.40], [1.0, 0.06]]
+radius = [0.0020, 0.0020]
+rise = [80.0, 80.0]
+bend = [-22.0, -22.0]
+cup = 60.0
+vary = 0.03
+color = [0.48, 0.25, 0.54]
+foot_color = [0.72, 0.62, 0.72]
+foot = 0.35
+grid = [12, 7]
+[[forb.bloom.capsule.solid]]
+profile = [[0.0018, -0.0010], [0.0060, 0.0030], [0.0090, 0.0120], [0.0088, 0.0200], [0.0060, 0.0280], [0.0020, 0.0325], [0.0004, 0.0335]]
+sides = 18
+ribs = [3.0, 0.14]
+color = [0.16, 0.27, 0.07]
+top_color = [0.24, 0.32, 0.10]
+[[forb.bloom.husk.solid]]
+profile = [[0.0018, -0.0010], [0.0060, 0.0030], [0.0088, 0.0120], [0.0090, 0.0200], [0.0076, 0.0270], [0.0050, 0.0300], [0.0044, 0.0240]]
+sides = 18
+ribs = [3.0, 0.20]
+color = [0.26, 0.17, 0.08]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.115, 0.185]
+leaf_length = [0.20, 0.30]
+leaf_width = [0.032, 0.050]
+stem_count = [4, 8]
