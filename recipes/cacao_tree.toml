@@ -1,0 +1,247 @@
+# Cacao Tree (Theobroma cacao). Low umbrella of large hanging leaves; ribbed pods hang straight from the trunk and the thick limbs.
+# Sizes come from the sources in quality/species/cacao_tree.toml.
+# Units: metres, degrees, linear RGB [0..1].
+id = "cacao_tree"
+display_name = "Cacao Tree (Theobroma cacao)"
+family = "broadleaf"
+solver = "palm"
+default_seed = 61204
+accent_roughness = 0.6
+
+[growth]
+height = 5.8
+crown_radius = 2.7
+crown_base = 0.0
+trunk_radius = 0.12
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 0.5
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.165, 0.125]
+crevice_color = [0.1, 0.0825, 0.0625]
+upper_color = [0.2, 0.165, 0.125]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.33
+leaf_width = 0.115
+twig_length = 1.0
+summer_color = [0.04, 0.1, 0.022]
+spring_color = [0.04, 0.1, 0.022]
+autumn_color = [0.04, 0.1, 0.022]
+sss_color = [0.3, 0.5, 0.08]
+roughness = 0.38
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [5.2, 7.6]
+leaf_length = [0.28, 0.38]
+leaf_width = [0.098, 0.13]
+trunk_width = [0.24, 0.3]
+pod_length = [0.16, 0.24]
+
+[assembly]
+veins = "across"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.03, -0.03], lean = [0, 3] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.45
+width = 0.26
+outline = [[0.0, 1.5], [0.08, 1.15], [0.25, 1.0], [0.85, 0.88], [0.96, 0.95], [1.0, 0.75]]
+lumps = [0.05, 4]
+wiggle = 5
+furrows = [0.004, 0.0]
+sides = 28
+rings = 40
+color = [0.135, 0.11, 0.08]
+foot_color = [0.11, 0.09, 0.065]
+valley_color = [0.07, 0.055, 0.04]
+top_color = [0.34, 0.35, 0.28]
+top = [0.2, 0.25]
+mottle = 0.55
+tile = 0.7
+grows = [
+  { part = "limb", arrange = "tip", count = [[5, 5]], turn = 72, lean = [40, 62], sink = 0.75, jitter = 0.4 },
+  { part = "pod", count = [[4, 6]], from = 0.3, to = 0.95, turn = 97, rise = [-74, -48], size = [0.85, 1.0], sink = 0.25, jitter = 0.7, clear = 0.8, age = 0.5 },
+  { part = "green_pod", count = [[6, 8]], from = 0.34, to = 0.98, rise = [-74, -44], size = [0.55, 0.9], sink = 0.25, jitter = 0.7, clear = 0.8, age = 0.5 },
+  { part = "blossom", count = [[9, 12]], from = 0.3, to = 0.98, rise = [-60, 30], sink = 0.1, jitter = 0.8, age = 0.5 },
+]
+
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 1.95
+width = 0.125
+uneven = 0.4
+outline = [[0.0, 1.0], [0.1, 0.86], [0.9, 0.62], [1.0, 0.6]]
+lumps = [0.03, 3]
+seek = 0.08
+wiggle = 14
+sides = 10
+rings = 14
+color = [0.13, 0.10, 0.075]
+valley_color = [0.12, 0.10, 0.075]
+top_color = [0.34, 0.34, 0.27]
+top = [0.2, 0.35]
+mottle = 0.45
+grows = [
+  { part = "limb", arrange = "tip", count = [[2, 3], [2, 3]], turn = 137.5, lean = [18, 42], shrink = 0.66, sink = 0.6, jitter = 0.6, generations = [0, 1] },
+  { part = "limb", count = [[1, 2], [1, 2]], from = 0.4, to = 0.8, turn = 137.5, lean = [40, 60], shrink = 0.6, sink = 0.5, jitter = 0.7, generations = [0, 1] },
+  { part = "twig", count = [[3, 4]], from = 0.5, to = 0.95, turn = 137.5, lean = [40, 70], sink = 0.4, jitter = 0.6, generations = [0, 0], inherit = false },
+  { part = "twig", count = [[4, 5]], from = 0.3, to = 1.0, turn = 137.5, lean = [35, 65], sink = 0.4, jitter = 0.6, generations = [1, 9], inherit = false },
+  { part = "twig", arrange = "tip", count = [[2, 2]], ends = true, lean = [8, 30], sink = 0.4, inherit = false },
+  { part = "green_pod", count = [[2, 3]], from = 0.12, to = 0.7, rise = [-88, -70], size = [0.6, 0.95], sink = 0.25, jitter = 0.8, generations = [0, 0], age = 0.5, inherit = false },
+]
+
+[[assembly.part]]
+name = "twig"
+shape = "stem"
+material = "bark"
+variants = 9
+length = 0.6
+width = 0.013
+uneven = 0.5
+curl = [-5, -25]
+wiggle = 8
+outline = [[0.0, 1.0], [1.0, 0.55]]
+sides = 6
+rings = 8
+color = [0.16, 0.13, 0.07]
+tip_color = [0.17, 0.19, 0.06]
+tip_from = 0.6
+grows = [
+  { part = "leaf", count = [[7, 8]], from = 0.12, to = 0.97, turn = 180, rise = [-62, -14], size = [0.75, 1.0], sink = 0.3, jitter = 0.5, bake = true },
+  { part = "flush", arrange = "tip", count = [[3, 3]], rise = [-86, -66], sink = 0.3, jitter = 0.5, chance = 0.22, bake = true },
+]
+
+# The narrow foot is the stalk.
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+variants = 6
+length = 0.33
+width = 0.115
+uneven = 0.35
+outline = [[0.0, 0.05], [0.055, 0.045], [0.08, 0.2], [0.16, 0.58], [0.36, 0.95], [0.55, 1.0], [0.74, 0.78], [0.88, 0.34], [0.95, 0.1], [1.0, 0.01]]
+thickness = [[0.0, 0.03]]
+hollow = [40, 22]
+curl = [-12, -45]
+wave = [5, 0.03]
+sides = 4
+rings = 7
+color = [0.045, 0.115, 0.024]
+old_color = [0.032, 0.085, 0.02]
+under_color = [0.10, 0.17, 0.05]
+mottle = 0.18
+
+[[assembly.part]]
+name = "flush"
+shape = "paddle"
+variants = 3
+length = 0.23
+width = 0.07
+uneven = 0.4
+outline = [[0.0, 0.06], [0.06, 0.05], [0.16, 0.5], [0.4, 0.95], [0.6, 1.0], [0.85, 0.4], [1.0, 0.01]]
+thickness = [[0.0, 0.03]]
+hollow = [90, 60]
+curl = [-6, -14]
+sides = 3
+rings = 7
+color = [0.36, 0.15, 0.07]
+under_color = [0.38, 0.20, 0.10]
+mottle = 0.12
+
+[[assembly.part]]
+name = "pod"
+shape = "turned"
+material = "flesh"
+variants = 7
+length = 0.21
+width = 0.092
+uneven = 0.4
+profile = [[0.0, 0.0], [0.11, 0.0], [0.10, 0.13], [0.30, 0.155], [0.62, 0.21], [0.9, 0.34], [1.0, 0.52], [0.88, 0.72], [0.52, 0.89], [0.2, 0.97], [0.0, 1.0]]
+ribs = { count = [10, 10], depth = 0.15, sharp = 0.55, from = 0.3, to = 0.97, fork = 2.0 }
+lumps = [0.02, 9]
+sides = 30
+rings = 18
+color = [0.42, 0.26, 0.03]
+old_color = [0.46, 0.17, 0.02]
+foot_color = [0.18, 0.13, 0.07]
+foot_to = 0.1
+valley_color = [0.16, 0.09, 0.03]
+mottle = 0.3
+
+[[assembly.part]]
+name = "green_pod"
+shape = "turned"
+material = "flesh"
+variants = 5
+length = 0.21
+width = 0.092
+uneven = 0.4
+profile = [[0.0, 0.0], [0.11, 0.0], [0.10, 0.13], [0.30, 0.155], [0.62, 0.21], [0.9, 0.34], [1.0, 0.52], [0.88, 0.72], [0.52, 0.89], [0.2, 0.97], [0.0, 1.0]]
+ribs = { count = [10, 10], depth = 0.15, sharp = 0.55, from = 0.3, to = 0.97, fork = 2.0 }
+lumps = [0.02, 9]
+sides = 30
+rings = 18
+color = [0.12, 0.19, 0.055]
+old_color = [0.17, 0.22, 0.05]
+foot_color = [0.18, 0.13, 0.07]
+foot_to = 0.1
+valley_color = [0.07, 0.10, 0.03]
+mottle = 0.3
+
+# A tuft of small flowers and buds on its cushion.
+[[assembly.part]]
+name = "blossom"
+shape = "stem"
+material = "flesh"
+variants = 4
+length = 0.012
+width = 0.016
+outline = [[0.0, 1.0], [0.6, 0.8], [1.0, 0.3]]
+sides = 6
+rings = 4
+color = [0.17, 0.13, 0.09]
+grows = [{ part = "flower", count = [[6, 8]], from = 0.3, to = 1.0, lean = [20, 80], sink = 0.3, jitter = 0.8, bake = true }]
+
+[[assembly.part]]
+name = "flower"
+shape = "stem"
+material = "flesh"
+length = 0.017
+width = 0.0009
+curl = [-20, -60]
+sides = 3
+rings = 3
+color = [0.52, 0.40, 0.27]
+grows = [{ part = "petal", count = [[5, 5]], from = 1.0, to = 1.0, turn = 72, lean = [60, 90], sink = 0.0, jitter = 0.2, bake = true }]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.0075
+width = 0.0036
+outline = [[0.0, 0.3], [0.5, 1.0], [1.0, 0.05]]
+thickness = [[0.0, 0.0]]
+sides = 2
+rings = 3
+color = [0.74, 0.60, 0.48]
