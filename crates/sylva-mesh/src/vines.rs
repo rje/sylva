@@ -310,6 +310,8 @@ fn taper(foot: f32, t: f32) -> f32 {
 #[allow(clippy::too_many_arguments)]
 fn creep(l: &Look, out: &mut Vec<Runner>, from: Vec3, mut head: f32, len: f32, foot: f32, order: u32, home: f32, rng: &mut LineageRng) {
     let lean = rng.range(-0.25, 0.25);
+    // Each stops a little short of the wall's edge, or those that creep along it would lie inside one another.
+    let edge = 0.04 * (lean + 0.25);
     let mut pts = vec![from];
     let mut heads = vec![head];
     for _ in 0..((len / STEP) as usize).max(4) {
@@ -320,8 +322,8 @@ fn creep(l: &Look, out: &mut Vec<Runner>, from: Vec3, mut head: f32, len: f32, f
             head -= 0.35 * prev.x.signum();
         }
         let mut p = prev + Vec3::new(head.sin(), head.cos(), 0.0) * STEP;
-        p.x = p.x.clamp(-l.wide, l.wide);
-        p.y = p.y.min(l.tall - 0.03);
+        p.x = p.x.clamp(-l.wide + edge, l.wide - edge);
+        p.y = p.y.min(l.tall - 0.03 - edge);
         if order > 0 {
             p.y = p.y.max(0.10);
         }
@@ -1026,6 +1028,25 @@ fn block(m: &mut MeshData, lo: Vec3, hi: Vec3, color: Vec3) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Shoots that creep along the edge of the wall once shared one line, one inside the other.
+    #[test]
+    fn no_two_shoots_share_a_line() {
+        let recipe = SpeciesRecipe::from_toml(include_str!("../../../recipes/english_ivy.toml")).unwrap();
+        for k in [0, 5, 6] {
+            let seed = recipe.default_seed + k * 7919;
+            let recipe = recipe.individual(seed);
+            let (_, body, _) = build(&recipe, seed, recipe.age, recipe.season, false);
+            let mut edges = std::collections::HashMap::new();
+            for t in body.indices.as_chunks::<3>().0 {
+                let c = t.map(|v| body.positions[v as usize].to_array().map(|x| (x * 5e4).round() as i32));
+                for (a, b) in [(c[0], c[1]), (c[1], c[2]), (c[2], c[0])] {
+                    *edges.entry((a.min(b), a.max(b))).or_insert(0) += usize::from(a != b);
+                }
+            }
+            assert_eq!(edges.values().filter(|&&n| n > 2).count(), 0, "plant {k}");
+        }
+    }
 
     #[test]
     fn parts_sit_on_stems_and_the_wall_can_go() {

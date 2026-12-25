@@ -687,7 +687,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
 
                 for si in 0..=sides {
                     let u_coord = si as f32 / sides as f32;
-                    let ang = u_coord * TAU;
+                    // The last point of a ring is its first one again, to the last bit: high up in a big tree a rounding error is a gap.
+                    let ang = (si % sides) as f32 / sides as f32 * TAU;
                     let radial = r_vec * ang.cos() + s_vec * ang.sin();
 
                     let mut local_r = rad;
@@ -1459,6 +1460,15 @@ mod tests {
             });
             let wrong = wrong.count();
             assert!(wrong <= most, "{id} {k}: {wrong}");
+            // Every edge has a face on both sides, with corners that agree to the last bit.
+            let mut edges = std::collections::HashMap::new();
+            for t in m.indices.as_chunks::<3>().0 {
+                let c = t.map(|v| m.positions[v as usize].to_array().map(|x| (x + 0.0).to_bits()));
+                for (a, b) in [(c[0], c[1]), (c[1], c[2]), (c[2], c[0])] {
+                    *edges.entry((a.min(b), a.max(b))).or_insert(0) += usize::from(a != b);
+                }
+            }
+            assert_eq!(edges.values().filter(|&&n| n == 1).count(), 0, "gaps in {id} {k}");
         }
     }
 
