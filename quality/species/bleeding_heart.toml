@@ -1,0 +1,119 @@
+species = "Lamprocapnos spectabilis"
+genus = "Lamprocapnos"
+name = "Bleeding heart"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Damp mountain woods of Siberia, northern China and Korea; an old garden plant for half shade."
+spacing_m = [0.5, 0.9]
+
+[look]
+habit = "A loose, bushy clump of soft leaves, with long arching flower stalks reaching out over it."
+branching = "Juicy, pinkish stems rise from the root, fork a little and arch over at the end."
+bark = "none"
+leaves = "On long stalks, divided into threes twice, leaflets wedge-shaped and cut into a few broad pointed lobes; soft blue-green."
+flowers_fruit = "Seven to fifteen flat pink hearts hang in a row, largest first, under an arching stalk; two white inner petals stick out below like a drop."
+seasons = "Shoots in March, flowers from April to June, yellow and gone by midsummer."
+recognise = ["row of hanging pink hearts under an arching stalk", "white drop below each heart", "soft leaves divided into threes twice", "pinkish juicy stems"]
+confused_with = "Fringed bleeding heart has fern-like leaves and narrow flowers in bunches above them."
+
+[build]
+closest = "wood_anemone"
+parts = ["stem", "leaf", "leaflet", "flower"]
+hard = "Flat hearts with a white drop hanging in one row from an arching stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/79570889"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/130341419/large.jpg"
+license = "CC BY 4.0"
+author = "avalontile (avalontile)"
+sha256 = "f7619118d76f5d8fc2d56b3c4abff1edfe4c059793fe9e76b2c41d44e9da32d7"
+width = 768
+height = 1024
+note = "Loose clump beside a rock with an arching stalk of hearts."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/24817037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/38382624/large.jpg"
+license = "CC0 1.0"
+author = "askalotl (askalotl)"
+sha256 = "56c0dec99b1ccd2127b75cb1129afa0fee2a09ad7709989ee064f28762d2f214"
+width = 768
+height = 1024
+note = "Pink stems with a long row of hearts reaching out."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/225986472"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/400725936/large.jpg"
+license = "CC BY 4.0"
+author = "geosesarma (geosesarma)"
+sha256 = "a742dca9efb182e22edccc85193fc3d753244f77fd84b18e5cd2f8a0464506da"
+width = 768
+height = 1024
+note = "Soft leaves divided into threes twice, with broad lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/24817037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/38382607/large.jpg"
+license = "CC0 1.0"
+author = "askalotl (askalotl)"
+sha256 = "1f7faf246f85d4e65809c879a77d4a9634bd16dd3fdb83b5e3b1fda5e6a4c31d"
+width = 768
+height = 1024
+note = "Pink heart with the white drop below it."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/196663527"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/346177651/large.jpg"
+license = "CC0 1.0"
+author = "Thierry Arbault (thierrya)"
+sha256 = "34e2f856010cf77b3fda1e0cc849b5aaa329e24d42e93e790e31ab1f3759100f"
+width = 1000
+height = 667
+note = "Row of eight hearts under a stalk, largest first."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://en.wikipedia.org/wiki/Lamprocapnos"
+quote = "The Asian bleeding-heart grows to 120 cm (47 in) tall [lower end from the 2 feet of plants.ces.ncsu.edu]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://plants.ces.ncsu.edu/plants/lamprocapnos-spectabilis/"
+quote = "Width: 1 ft. - 3 ft."
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.58
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/lamprocapnos-spectabilis/"
+quote = "The stems are thick, juicy, and 23 to 36 inches long."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.114
+source = "https://plants.ces.ncsu.edu/plants/lamprocapnos-spectabilis/"
+quote = "The petiole is 2 to 4.5 inches long."
+
+[[trait]]
+name = "flowers_per_raceme"
+unit = "count"
+min = 7
+max = 15
+source = "https://plants.ces.ncsu.edu/plants/lamprocapnos-spectabilis/"
+quote = "The inflorescences are raceme-like with 7 to 15 flowers per pendulous raceme"

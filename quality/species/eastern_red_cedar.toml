@@ -1,0 +1,130 @@
+species = "Juniperus virginiana"
+genus = "Juniperus"
+name = "Eastern red cedar"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Old fields, fence lines and limestone cliffs of eastern North America; the first tree to come back on a poor pasture."
+spacing_m = [4.0, 7.0]
+
+[look]
+habit = "A dense, narrow to broad cone or column, leafy to the ground; old trees open up and become ragged."
+branching = "Many thin limbs rise steeply close to the trunk; fine side shoots stand up like feathers."
+bark = "Thin, red-brown to grey, peeling in long narrow strips."
+leaves = "Tiny scales 2 to 4 mm long pressed to four-sided cords; sharp needles 5 to 10 mm long on young shoots. Dark green, often bronze in winter."
+flowers_fruit = "Female trees carry masses of berry-like cones 3 to 7 mm across, dark blue with a pale bloom; male trees turn yellow-brown with pollen in late winter."
+seasons = "Evergreen; dull bronze-green in cold winters, blue berries from late summer to spring."
+recognise = ["dense pointed column on open ground", "thin bark in long strips", "fine scale-covered cords instead of needles", "small powder-blue berries"]
+confused_with = "Common juniper has only sharp needles in threes; Italian cypress is much narrower and has woody cones."
+
+[build]
+closest = "italian_cypress"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Fine cords of scales with blue berries; stringy bark."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/260325101"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/467480215/large.jpeg"
+license = "CC BY 4.0"
+author = "Linda Jo Conn (connlindajo)"
+sha256 = "81bf771279167bff4fe9d52a680713c59480e9952f3ebf79c7797b6dfaa104c5"
+width = 840
+height = 1024
+note = "Pointed dense young tree on open grassland."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/198440153"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/349759677/large.jpeg"
+license = "CC BY 4.0"
+author = "Andrew Conboy (conboy)"
+sha256 = "c0e7f7d9143a74693df9bacfcd793851ef49e86aebcdaf2d45cb8741fe83a1a0"
+width = 1024
+height = 1024
+note = "Two broad cones in bronze winter colour."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/106771622"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/179438385/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "6eed061289c508ba0cce3bfc6025959a8d6ee4bdab6d548a913aa3847dd06b6f"
+width = 768
+height = 1024
+note = "Grey-brown bark in long strips, with a dried gall in front of it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/291281419"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/524066809/large.jpg"
+license = "CC0 1.0"
+author = "dinomariobob (dinomariobob)"
+sha256 = "5d11dfe2b03be7721c6b304622c326a98e20fb28fac1849adae4b3b470224a5d"
+width = 576
+height = 1024
+note = "Scale-covered cords and the sharper young shoots."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/108546453"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/182775105/large.jpeg"
+license = "CC0 1.0"
+author = "Mark G (markg123)"
+sha256 = "b50697f7813426dc4be28569e9e7bf288a27330f6648286fbc4e6c167d91fdfd"
+width = 1024
+height = 683
+note = "Mass of powder-blue berry cones."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/413410715"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/760870175/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "4c9ee7dbb57253eb73d3b26bcbdbaf3b13594b81ca2170602349352518acef80"
+width = 768
+height = 1024
+note = "Trees on a cliff ledge, open and ragged in age."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6
+max = 15
+source = "https://landscapeplants.oregonstate.edu/plants/juniperus-virginiana"
+quote = "Conifer, evergreen tree, 40-50 ft (12-15 m) high [lower end from the 5 m of en.wikipedia.org/wiki/Juniperus_virginiana and the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/juniperus-virginiana/"
+quote = "it will grow to 30 to 40 feet in height and reach a width of 10 to 20 feet"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Juniperus_virginiana"
+quote = "with a short trunk 30–100 centimetres [lower end judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.002
+max = 0.004
+source = "https://en.wikipedia.org/wiki/Juniperus_virginiana"
+quote = "tightly adpressed scale-like adult leaves 2–4 mm"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.003
+max = 0.007
+source = "https://en.wikipedia.org/wiki/Juniperus_virginiana"
+quote = "The seed cones are 3–7 mm"

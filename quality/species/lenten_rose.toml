@@ -1,0 +1,119 @@
+species = "Helleborus orientalis"
+genus = "Helleborus"
+name = "Lenten rose"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Woods and scrub from Greece to the Caucasus; one of the first garden flowers of the year."
+spacing_m = [0.35, 0.5]
+
+[look]
+habit = "A dense low clump of leathery leaves on their own stalks, with flower stems among them."
+branching = "Every leaf and every flower stem comes from the ground; flower stems fork once or twice at the top."
+bark = "none"
+leaves = "On a stalk, like a hand with seven to nine long leaflets that spread from one point, toothed, thick, dark glossy green."
+flowers_fruit = "Nodding shallow cups 5 to 7 cm across of five broad overlapping petals, greenish white, pink or dusky purple, often freckled inside, with a ring of cream stamens; leafy bracts behind them."
+seasons = "Evergreen; flowers from January to April, fresh leaves in spring."
+recognise = ["nodding five-petalled cups in late winter", "dark leathery leaves like a hand with seven to nine fingers", "leafy bracts behind the flowers", "thick ring of cream stamens"]
+confused_with = "Christmas rose has white flowers that look up, one on a stem; stinking hellebore has small green bells on leafy stems."
+
+[build]
+closest = "wood_anemone"
+parts = ["stem", "leaf", "leaflet", "flower"]
+hard = "Hand-shaped leathery leaves with long leaflets; nodding cups with freckles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/201561213"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/355828814/large.jpeg"
+license = "CC0 1.0"
+author = "Pavel Kúr (kurpav00)"
+sha256 = "156e2f4adc504a441032d3d65988f1fe89a91bcf04f5322a7efa0c842668a4bd"
+width = 768
+height = 1024
+note = "Clump with several pink nodding flowers over dark leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/136545413"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233059180/large.jpg"
+license = "CC BY 4.0"
+author = "Илья Руденко (ilya_rudenko)"
+sha256 = "e439589dcbfa3ac8c82954135e65f33a4e095b261263fcbafd5ac0e3cea0d55f"
+width = 768
+height = 1024
+note = "Leaf like a hand with toothed leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/335596761"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/609691315/large.jpg"
+license = "CC BY 4.0"
+author = "Marco Zaccaria Di Fraia (marco_zaccaria)"
+sha256 = "77efef43ca4a5babbb8f96d176fe748cf67385a6684b946efdd1667d972b6adf"
+width = 769
+height = 1024
+note = "Pink nodding cup with leafy bracts."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/194199685"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/341281013/large.jpg"
+license = "CC BY 4.0"
+author = "Анна Митрошенкова (anna_mitroshenkova)"
+sha256 = "c0ffd0cd46ad4624c26675268646a0158a2a19a65f6b16438fe3198d3808d094"
+width = 768
+height = 1024
+note = "Pale flowers above snow in late winter."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/212041102"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/374749274/large.jpg"
+license = "CC BY 4.0"
+author = "Rebecca Turner (natare-naturae)"
+sha256 = "d8f0f11775168b2cc9a72f9650c278970e3ce3bdb19e57797d61a8c91ce6d448"
+width = 1024
+height = 768
+note = "Many hand-shaped leaves from one clump."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.28
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Helleborus_orientalis"
+quote = "This perennial reaches 28–45 cm"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.46
+source = "https://plants.ces.ncsu.edu/plants/helleborus-orientalis/"
+quote = "It typically grows 1 to 1.5 feet tall and equally as wide"
+
+[[trait]]
+name = "whole_leaf_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://www.burncoose.co.uk/site/plants.cfm?pl_id=2149"
+quote = "deep green basal leaves to 40cm (16in) long, each with 7-9 lance-shaped leaflets [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 7
+max = 9
+source = "https://www.burncoose.co.uk/site/plants.cfm?pl_id=2149"
+quote = "deep green basal leaves to 40cm (16in) long, each with 7-9 lance-shaped leaflets"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.05
+max = 0.07
+source = "https://www.burncoose.co.uk/site/plants.cfm?pl_id=2149"
+quote = "are pendent or almost outward-facing, 5-7cm (2-3in) across"

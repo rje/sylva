@@ -1,0 +1,130 @@
+species = "Quercus virginiana"
+genus = "Quercus"
+name = "Southern live oak"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Sandy coastal plains, dunes and old pastures from Virginia to Texas; planted along avenues."
+spacing_m = [14.0, 25.0]
+
+[look]
+habit = "A low, immensely wide dome, often twice as wide as tall, on a short, very thick trunk."
+branching = "A few huge limbs leave the trunk low, snake outward and sag, the lowest almost to the ground, then turn up at the ends; their own branches wind too."
+bark = "Dark grey-brown, thick, broken by deep furrows into small blocks and rough ridges."
+leaves = "Singly, stiff and leathery, narrowly oval to spoon-shaped, mostly 3 to 8 cm long, plain-edged with the edge slightly rolled down; glossy dark green above, pale grey felt below."
+flowers_fruit = "Yellow-green catkins in spring. Long narrow acorns 1 to 2.5 cm long, dark brown to black at the tip, on long stalks, a quarter to a third in a grey cup."
+seasons = "Evergreen; the old leaves drop in spring just as the new light green ones open."
+recognise = ["dome much wider than tall", "huge snaking limbs that dip toward the ground", "small stiff plain-edged leaves, pale below", "long dark acorns on stalks"]
+confused_with = "Holm oak is more upright and has smoother small-scaled bark; white oak has lobed leaves that fall."
+
+[build]
+closest = "holm_oak"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Very long level limbs that sag and rise again; crown twice as wide as tall."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/48790051"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/77432997/large.jpg"
+license = "CC BY 4.0"
+author = "Clifton Ladd, C.W.B. (cliftonladd)"
+sha256 = "3a6c758913dec64a8198a6a78fda8af1b0cbcc8e10eacf9e79994ecfb2b988bb"
+width = 1024
+height = 768
+note = "Old tree in a pasture: huge winding limbs from a short trunk, crown much wider than tall."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/30591639"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/47800890/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "ad1e1d8592fc89aa66a251a87de3cc0d047b6537e0b8a9fa7065716846557d31"
+width = 1024
+height = 686
+note = "Dense dark green dome over a white van, limbs far out over the grass."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/30591639"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/47801978/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Douglas Goldman (douggoldman)"
+sha256 = "72f7940ad4e944686a8492e3fbb145c06ffe570a18534e9228b687818e26c93f"
+width = 759
+height = 1024
+note = "Massive trunk that divides low, dark rough bark."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/52865901"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/84098102/large.jpg"
+license = "CC0 1.0"
+author = "Alan Weakley (whiteoak)"
+sha256 = "2ba2e9af117b0ae5d3107bc24c0eeb751564f76b91348bc12fa8fbdc4a39ddc6"
+width = 768
+height = 1024
+note = "Shoot with stiff narrow plain-edged leaves, glossy above."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/254597882"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/456065096/large.jpg"
+license = "CC BY 4.0"
+author = "Reid Hardin (reidhardin)"
+sha256 = "c13bab841202d1e35eb2f9b88a3b3fed7a8705d804ba408ef8e86907cd2c7afd"
+width = 1024
+height = 768
+note = "Dark acorn in a scaly grey cup among leathery leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/36871651"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/58356780/large.jpg"
+license = "CC0 1.0"
+author = "Kent P. McFarland (kpmcfarland)"
+sha256 = "914cbf1151272384e4083ec7ac628dc13e680e2bfc1291dab6b652b4fc2b3fc4"
+width = 1024
+height = 737
+note = "Snaking limbs seen from below in a wood."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12
+max = 20
+source = "https://en.wikipedia.org/wiki/Quercus_virginiana"
+quote = "typical open-grown trees reach 20 m (66 ft) in height [lower end from the 40 ft of plants.ces.ncsu.edu]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 18
+max = 30
+source = "https://landscapeplants.oregonstate.edu/plants/quercus-virginiana"
+quote = "40-80 ft tall (12-24 m) and 60-100 ft wide (18-30 m)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.08
+source = "https://landscapeplants.oregonstate.edu/plants/quercus-virginiana"
+quote = "3-8(13) cm long, 1-4 cm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.04
+source = "https://landscapeplants.oregonstate.edu/plants/quercus-virginiana"
+quote = "3-8(13) cm long, 1-4 cm wide"
+
+[[trait]]
+name = "acorn_length"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Quercus_virginiana"
+quote = "The acorns are small, 1–2.5 cm"

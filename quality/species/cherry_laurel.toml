@@ -1,0 +1,127 @@
+species = "Prunus laurocerasus"
+genus = "Prunus"
+name = "Cherry laurel"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Damp mountain woods round the Black Sea; one of the commonest evergreen hedges, gone wild in mild parts of Europe and America."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "A large, dense, wide evergreen shrub, leafy to the ground, in age a small tree on several stems."
+branching = "Stout upright green shoots, each with a row of large leaves held out to both sides."
+bark = "Smooth, dark grey-brown with small raised pores."
+leaves = "Singly, thick and leathery, long oval, 5 to 15 cm long and about half as wide or less, very glossy dark green, almost plain-edged; paler below."
+flowers_fruit = "Upright spikes 5 to 10 cm long of small cream-white flowers with many stamens; strings of cherries 1 to 2 cm across, red then black."
+seasons = "Evergreen; white candles in April and May, black fruit in late summer."
+recognise = ["large thick glossy leaves", "upright white flower spikes between the leaves", "strings of small black cherries", "dense wide evergreen mass"]
+confused_with = "Rhododendron has leaves in rosettes at the tips; southern magnolia is a tree with rusty leaf undersides."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Glossy leaves in two rows; upright flower candles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/68266358"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110494187/large.jpg"
+license = "CC BY 4.0"
+author = "Codrin Bucur (codrin_bucur)"
+sha256 = "c5ea882f7c85ed96c5b180e7cdf52d70b55ae13a75b1c4a6d9d2b77204067378"
+width = 768
+height = 1024
+note = "Dense wide shrub, leafy to the ground."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/340523781"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/619698781/large.jpg"
+license = "CC0 1.0"
+author = "Zachary Ngow (zngow)"
+sha256 = "d99c91fb34455112917fee13533cee4eb47b024afc8b6d6f352ea9b5315a8378"
+width = 768
+height = 1024
+note = "Tall shoots with leaves held out to both sides."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/255509379"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/457882758/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "de953d8add79b37fc34d0baad2322c1645561ed720b59e3dab0b303aebdff47b"
+width = 1024
+height = 683
+note = "Thick glossy long oval leaves with sunken midribs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/74174054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/121192690/large.jpg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "373394c1c730ba4508f48daf9111d647185e91857b6b6327a062f2f5b990478d"
+width = 1024
+height = 683
+note = "Upright spikes of flower buds above the leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/13518672"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/19863209/large.jpeg"
+license = "CC BY 4.0"
+author = "Erin Lalime (erininmd)"
+sha256 = "c4153259828d9074875dc74c1ca919fb41fc8e4f104e70712cf2044772f8cc83"
+width = 576
+height = 1024
+note = "String of green unripe cherries."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3
+max = 6
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-laurocerasus"
+quote = "Broadleaf evergreen shrub/tree, 10-20 ft (3-6 m), wide spreading"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 4.5
+source = "https://plants.ces.ncsu.edu/plants/prunus-laurocerasus/"
+quote = "Width: 8 ft. - 10 ft. [upper end widened for wild plants, judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-laurocerasus"
+quote = "Leaves alternate, simple, 5-15 cm long, about 1/2 as wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.075
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-laurocerasus"
+quote = "Leaves alternate, simple, 5-15 cm long, about 1/2 as wide"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://landscapeplants.oregonstate.edu/plants/prunus-laurocerasus"
+quote = "in 5-10 cm long, but narrow, clusters (racemes)"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Prunus_laurocerasus"
+quote = "The fruit is a small cherry 1–2 cm broad"

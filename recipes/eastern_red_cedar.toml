@@ -1,0 +1,96 @@
+# Eastern Red Cedar (Juniperus virginiana). Dense pointed cone, leafy to the ground: fine scaly cords on steep thin limbs, powder-blue berries, bark in long strips.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eastern_red_cedar.toml.
+
+id = "eastern_red_cedar"
+display_name = "Eastern Red Cedar (Juniperus virginiana)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 42131
+age = 1.0
+season = "summer"
+variation = 1.0                    # shape only; sizes are drawn from [individuals]
+accent_color = [0.16, 0.23, 0.42] # grey-brown ripe cones
+
+[growth]
+height = 9.5                      # mature target height (m)
+crown_radius = 2.0                # radius of the column at its widest (m)
+crown_base = 0.04                  # fraction of trunk below lowest foliage tier [0..1]
+trunk_radius = 0.2                # base trunk radius (m)
+pipe_exponent = 2.25               # Pipe Model tapering exponent [2.0..2.6]
+root_flare = 0.5                  # grounded rounded buttress flare strength [0..1.2]
+flare_lobes = 5                    # root buttress lobe count [3..12]
+apical_dominance = 0.94            # strong single central leader [0.1..0.98]
+phototropism = 0.65                # upward light-seeking bend [0..1]
+gravitropism = 0.55                # vertical limb alignment [0..1]
+gnarl = 0.28                       # gentle axial curvature noise [0..1]
+branch_angle_deg = 30.0            # tight ascending fastigiate angle from trunk (deg)
+branch_angle_var_deg = 4.0         # per-branch angular jitter (deg)
+epochs = 8                         # growth solver iterations
+max_branches = 700                 # upper cap on generated branch segments
+max_order = 3                      # maximum branching order [1..5]
+self_prune_light = 0.16            # light threshold below which inner twigs prune [0..1]
+exposed_roots = 3                  # visible surface buttress roots [0..8]
+
+[conifer]
+whorl_tiers = 42                   # rows of limbs up the trunk
+branches_per_whorl = 7             # limbs per row, spread over its height
+crown_shape = 0.86                 # taper of the top: lower = blunter
+droop_deg = 0.0                    # not used by a columnar crown
+tip_upturn = 0.0                   # not used by a columnar crown
+bare_lower_fraction = 0.02         # foliage reaches almost to the ground
+dead_stub_count = 0                # lower deadwood stub count
+
+[crown]
+habit = "columnar"                 # thin limbs run up beside the trunk, covered in upright tufts
+rise = [34.0, 66.0]                # angle above level of the lowest and highest limbs where they leave the trunk (deg)
+widest = 0.24                      # height of the widest part, as a share of the tree's
+bare_when_young = 0.02             # bare fraction of a young tree's trunk
+needles = { cone = "berry", cones_from = 0.1 }
+
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
+
+[bark]
+style = "cypress_fibrous"          # long thin fibrous strips
+base_color = [0.28, 0.215, 0.17]   # grey-brown outer fiber ridges (linear RGB)
+crevice_color = [0.1, 0.055, 0.036] # red-brown gaps between the strips (linear RGB)
+upper_color = [0.25, 0.18, 0.14]  # upper bole tint (linear RGB)
+roughness = 0.90                   # matte dry bark roughness [0.2..1.0]
+displacement_amp = 0.010           # macro vertex bark relief (m)
+displacement_freq = 12.0           # circumferential furrow frequency
+base_moss = 0.05                   # basal moss blend [0..1]
+
+[collar]
+acute = true                       # slim branch collars at every angle
+boughs = false                     # low boughs stay out of the sculpted base
+top = { radii = 4.2, min = 0.9 }   # tight round the root flare (trunk radii, m)
+whole_trunk = false                # never sculpt the whole trunk in one piece
+
+[foliage]
+leaf_shape = "cypress_scale"       # cords hidden by pressed scales
+deciduous = false                  # evergreen year-round
+prototype_count = 16               # unique twig prototypes [4..32]
+leaves_per_prototype = 100         # forks per metre of shoot
+leaf_length = 0.003               # length of one scale (m)
+leaf_width = 0.0014                # thickness of a cord with its scales (m)
+twig_length = 0.34                 # length of an upright tuft (m)
+canopy_density = 1.25               # side branches per 0.3 m of limb
+twig_color = [0.170, 0.105, 0.065] # red-brown young wood
+summer_color = [0.04, 0.08, 0.034] # dark dull green
+spring_color = [0.066, 0.125, 0.045] # slightly brighter spring flush (linear RGB)
+autumn_color = [0.058, 0.098, 0.042] # evergreen autumn (linear RGB)
+sss_color = [0.16, 0.30, 0.10]     # backlit translucency (linear RGB)
+roughness = 0.52                   # waxy foliage roughness [0.2..0.9]
+cone_chance = 0.7                 # share of twigs below the surface with cones, times 0.5 [0..1]
+
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [6.6, 14.0]
+crown_radius = [1.6, 2.8]
+trunk_radius = [0.15, 0.34]
+leaf_length = [0.0024, 0.0036]
+leaf_width = [0.0012, 0.0016]
+cone_length = [0.0045, 0.0068]

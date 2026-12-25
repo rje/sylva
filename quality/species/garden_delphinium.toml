@@ -1,0 +1,119 @@
+species = "Delphinium elatum"
+genus = "Delphinium"
+name = "Garden delphinium"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Mountain meadows and stream banks from the Alps to Siberia; parent of the tall garden delphiniums."
+spacing_m = [0.6, 1.0]
+
+[look]
+habit = "Several tall, stiff, unbranched spires above a bushy clump of cut leaves."
+branching = "Hollow upright stems, leafy below, each ending in one long dense flower spike with a few short ones at its foot."
+bark = "none"
+leaves = "On long stalks, round in outline, 10 to 20 cm wide, cut like a hand into five to seven pointed, coarsely toothed lobes; the upper ones smaller."
+flowers_fruit = "Spikes of blue to violet flowers 2 to 5 cm wide with five spreading petals, a spur behind and a dark or white eye."
+seasons = "Leaves in April, flowers in June and July, cut back or dying down in autumn."
+recognise = ["tall dense spires of blue flowers", "a spur behind every flower", "dark or white eye in the middle", "hand-shaped, deeply cut leaves"]
+confused_with = "Monkshood has hooded flowers without a spur; larkspur has thread-like leaves."
+
+[build]
+closest = "foxglove"
+parts = ["stem", "leaf", "flower"]
+hard = "Dense spire of spurred blue flowers with an eye."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/297639637"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/536047148/large.jpg"
+license = "CC BY 4.0"
+author = "Yeskendir Satekov (iskander5)"
+sha256 = "8432fa39a43c8bba613b3163499fe2bcf8defff1d127d7f64e89f9c685707e1c"
+width = 1024
+height = 768
+note = "Meadow with many tall blue spires."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/385311739"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/705374984/large.jpg"
+license = "CC BY 4.0"
+author = "kirinzi (kirinzi)"
+sha256 = "4c47e79f068cb99443a7c1ddb99a4b120fed2e9b7f3c4da2bb27b77fc1c67268"
+width = 1024
+height = 683
+note = "Bushy clump of cut leaves with several spires."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/95427188"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/158420190/large.jpeg"
+license = "CC BY 4.0"
+author = "Aleksei Baushev (aleksey_baushev)"
+sha256 = "bea99aa3206255483d21c11be105e95a70f9d78d67cec1445edada2737a36ef9"
+width = 1024
+height = 683
+note = "Leaf with pointed, coarsely toothed lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/297639637"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/536048097/large.jpg"
+license = "CC BY 4.0"
+author = "Yeskendir Satekov (iskander5)"
+sha256 = "96d19f637b5d006013e1c85cd84abf9841a64f137d3bf44f6ddc4ef11127fff3"
+width = 768
+height = 1024
+note = "Dense blue spike with dark eyes in the flowers."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/306750876"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/553204835/large.jpg"
+license = "CC BY 4.0"
+author = "K.P. (sarkany)"
+sha256 = "cb7c6264ba8149e9128aac04a69fef5254c5d05547aad17620e5d1bcf79a7e9d"
+width = 768
+height = 1024
+note = "Single stem with its last violet flowers."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 2.0
+source = "https://plantdatabase.kpu.ca/Plant/deel"
+quote = "1.3 - 2.0m [lower end from the 3 feet of plants.ces.ncsu.edu]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.6
+max = 1.0
+source = "https://plantdatabase.kpu.ca/Plant/deel"
+quote = "0.6 - 1.0m [mature spread]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://plantdatabase.kpu.ca/Plant/deel"
+quote = "Leaves alternate, orbicular, 10-20(-30)cm wide"
+
+[[trait]]
+name = "lobes_per_leaf"
+unit = "count"
+min = 5
+max = 7
+source = "https://plantdatabase.kpu.ca/Plant/deel"
+quote = "most palmately veined with 5-7 toothed serrate lobes"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://plantdatabase.kpu.ca/Plant/deel"
+quote = "flowers bilaterally symmetrical, 2-5cm wide"

@@ -1,0 +1,136 @@
+# Red Maple (Acer rubrum). Egg-shaped crown on a slim grey trunk, small three- to five-pointed leaves with saw-toothed edges on red stalks, scarlet in October.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/red_maple.toml.
+
+id = "red_maple"
+display_name = "Red Maple (Acer rubrum)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 42109
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 22.0                     # full height (m)
+crown_radius = 5.2                # horizontal crown radius (m)
+crown_base = 0.19                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.29               # base trunk radius (m)
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.36                       # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1300               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.04, 0.0, 0.02]    # normalized trunk lean offset
+exposed_roots = 5                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"            # drawn bark
+base_color = [0.215, 0.2, 0.18] # lower trunk, linear RGB [0..1]
+crevice_color = [0.08, 0.072, 0.063] # cracks, linear RGB [0..1]
+upper_color = [0.34, 0.33, 0.305] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.4          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.009          # relief of the mesh (m)
+displacement_freq = 12.0
+base_moss = 0.12                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 29.2                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "maple_palmate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 14
+leaves_per_prototype = 30         # leaves per metre of shoot
+leaf_length = 0.082               # leaf or needle length (m)
+leaf_width = 0.084                 # leaf or needle width (m)
+twig_length = 0.55                # length of a twig (m)
+canopy_density = 1.15             # twigs per fork of the outer branches
+summer_color = [0.054, 0.13, 0.034] # linear RGB [0..1]
+spring_color = [0.3, 0.12, 0.05]
+autumn_color = [0.4, 0.018, 0.014]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.46
+twig_color = [0.24, 0.07, 0.05]
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+leader = 0.5                     # height share up to which one stem runs
+limbs = [8, 11]                   # main limbs
+limb_rise = [1.05, 1.1]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.6, 0.85]
+limb_taper = 0.4
+arch = 0.12
+belt = 0.42                       # height of the widest part of the crown
+dome = 0.45                        # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.22, 0.38]
+gaps = 0.1                       # share of missing billows
+inner = 0.12
+skirt = [1.4, 0.85]                # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.006
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.6]
+radius = [0.003, 0.0016]
+wander = 0.08
+opposite = true
+leaf_angle = 62.0
+leaf_hang = 0.4
+flat = 0.35                       # 1 = leaves and shoots in one plane
+spring_leaves = 0.0
+
+[broadleaf.leaf]
+outline = { lobes = [[-100, 0.32, 0.2], [-48, 0.76, 0.44], [0, 1.0, 0.52], [48, 0.76, 0.44], [100, 0.32, 0.2]], web = 0.56 }
+petiole = 0.052
+fold = [0.02, 0.12]
+sag = [0.03, 0.18]
+teeth = { count = 6, depth = 0.2, lean = 0.8 } # few long fine points
+petiole_color = [0.4, 0.06, 0.04]
+under = [0.2, 0.26, 0.19]        # paler or coloured lower side
+
+[[broadleaf.fruit]]                 # red tufts on bare twigs
+kind = "blossom"
+hold = "umbel"
+length = 0.0052
+width = 0.0036
+petals = 5
+cup = 0.6
+count = [7, 11]
+stalk = 0.009
+every = 13.0
+chance = 0.8
+everywhere = 1.0
+spring = [0.62, 0.05, 0.03]
+center = [0.6, 0.3, 0.06]
+
+[[broadleaf.fruit]]
+kind = "key"
+length = 0.021
+width = 0.0075
+count = [4, 8]
+stalk = 0.04
+every = 2.0
+everywhere = 0.2
+summer = [0.42, 0.12, 0.06]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [20.2, 28.0]
+crown_radius = [4.3, 6.6]
+trunk_radius = [0.235, 0.37]
+leaf_length = [0.068, 0.097]
+leaf_width = [0.068, 0.099]
+petiole_length = [0.038, 0.066]

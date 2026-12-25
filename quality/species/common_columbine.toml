@@ -1,0 +1,127 @@
+species = "Aquilegia vulgaris"
+genus = "Aquilegia"
+name = "Common columbine"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Woodland edges, damp meadows and hedges of Europe, mostly on lime; in gardens everywhere."
+spacing_m = [0.3, 0.5]
+
+[look]
+habit = "A low clump of divided leaves with a few thin, branched, almost leafless stems high above it."
+branching = "Slim stems, often purplish, fork loosely near the top; every branch nods at the end under its flower."
+bark = "none"
+leaves = "From the ground on long stalks, three stalked parts of three leaflets each, fan-shaped with rounded scallops; dull green above, grey-blue below."
+flowers_fruit = "Nodding, 3 to 6 cm across: five spreading pointed sepals and between them five petals, each a blunt cup drawn out behind into a hooked spur; blue, violet, pink or white with a yellow tuft of stamens. Upright bunches of five dry pods."
+seasons = "Leaves in March, flowers in May and June, brown pods in July; leaves stay until autumn."
+recognise = ["nodding flowers with five hooked spurs on top", "leaves in threes with rounded scallops", "thin branched stems high above the leaves", "upright five-part dry pods"]
+confused_with = "Garden long-spurred columbines have straight spurs and look up; meadow-rue has the same leaves but fluffy flowers."
+
+[build]
+closest = "martagon_lily"
+parts = ["stem", "leaf", "leaflet", "flower"]
+hard = "Five hooked spurs behind a nodding flower with two different rings of petals."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/281538362"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/505755865/large.jpg"
+license = "CC BY 4.0"
+author = "Attila Oláh (attilaolah)"
+sha256 = "9be233808d75917aa971ad7358c6e6846ab02210a693c05926ca2c72acc1a396"
+width = 1024
+height = 771
+note = "Group of thin stems with nodding blue flowers above the leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/288955410"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/519688772/large.jpg"
+license = "CC BY 4.0"
+author = "Александр Краснов (aleksandr_krasnov)"
+sha256 = "d023a5cb09e55b15da59e072d805cec500a30d2db90e5e98108f72cb919307b7"
+width = 768
+height = 1024
+note = "One tall thin branched stem with pink flowers in a wood."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/227135188"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/402904265/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell (biocelt)"
+sha256 = "c4c25a09fb0495011424c6ca01f3a29cdb6468a4a2232f8ee824928033d0ef39"
+width = 1024
+height = 729
+note = "Three-part leaf with rounded scallops."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/270205259"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/485910183/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Macías Gómez (danielmaciasgmez)"
+sha256 = "5ac6c7e11d237e7e8a63b4d9012cd751c08933b6443dda2e18e71eba29550fba"
+width = 1024
+height = 768
+note = "Nodding flower from the side with hooked spurs, and buds."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/239193000"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/425963126/large.jpeg"
+license = "CC BY 4.0"
+author = "Bobo-X (bobo-x)"
+sha256 = "cfee3716efd3824909119c49ff421b1f36b8b7c90e6fa82baa7c916d8b1a4f83"
+width = 768
+height = 1024
+note = "Upright dry brown pods on a thin stem."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Aquilegia_vulgaris"
+quote = "The aerial stems grow between 50 cm (20 in) and 90 cm (35 in) tall"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.003
+max = 0.005
+source = "https://en.wikipedia.org/wiki/Aquilegia_vulgaris"
+quote = "can be between 3 mm (0.12 in) and 5 mm (0.20 in) wide at their bases"
+
+[[trait]]
+name = "whole_leaf_length"
+unit = "m"
+min = 0.22
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Aquilegia_vulgaris"
+quote = "can reach between 22 cm (8.7 in) and 40 cm (16 in) in length when including their petioles"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.14
+max = 0.27
+source = "https://en.wikipedia.org/wiki/Aquilegia_vulgaris"
+quote = "The petioles themselves can reach between 14 cm (5.5 in) and 27 cm (11 in) in length"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Aquilegia_vulgaris"
+quote = "reach between 30 mm (1.2 in) and 60 mm (2.4 in) in diameter"
+
+[[trait]]
+name = "spur_length"
+unit = "m"
+min = 0.012
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Aquilegia_vulgaris"
+quote = "The spurs range in length from 12 mm (0.47 in) to 20 mm (0.79 in) long"

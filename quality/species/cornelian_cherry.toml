@@ -1,0 +1,138 @@
+species = "Cornus mas"
+genus = "Cornus"
+name = "Cornelian cherry"
+biome = "temperate"
+layer = "shrub"
+tree = true
+habitat = "Warm dry woods, hedges and limestone slopes from France to the Caucasus; old garden plant."
+spacing_m = [4.0, 6.0]
+
+[look]
+habit = "A dense round small tree or big shrub, branching from near the ground, about as wide as tall."
+branching = "Several stems with stiff spreading branches; thin green-brown twigs in opposite pairs with round flower buds."
+bark = "Grey-brown, flaking in small thin scales that leave rusty patches."
+leaves = "In pairs, oval with a long point, 4 to 10 cm long, plain-edged, with three to five pairs of veins that curve along the edge; glossy green."
+flowers_fruit = "Round bunches of 10 to 25 tiny yellow four-petalled flowers straight on the bare twigs; oblong glossy red fruit about 2 cm long."
+seasons = "Yellow haze of flowers in February and March, green in summer, red fruit in August and September, purplish-red in autumn."
+recognise = ["small yellow flower balls on bare twigs in late winter", "opposite leaves with veins that curve along the edge", "oblong bright red fruit", "round crown branching from the ground"]
+confused_with = "Forsythia has large bell flowers; witch hazel has ribbon petals; flowering dogwood has big white bracts."
+
+[build]
+closest = "flowering_dogwood"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Tiny yellow flowers in stalked balls straight on bare twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/108185548"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/182100437/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "e9049bcee4d0fe4ef06288d53f0072224f132bbd2b87868bf48f984c1311d757"
+width = 768
+height = 1024
+note = "Round many-stemmed small tree in yellow flower without leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/261987486"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/470772450/large.jpg"
+license = "CC BY 4.0"
+author = "Paul Cook (wildhamandpetersham)"
+sha256 = "b832122f2c42d9033ef45acc9a3bc4ac003150cf5d66fa00ac32727e1ee391b6"
+width = 768
+height = 1024
+note = "Grey-brown stems with flower balls on the twigs."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/108185535"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/182100282/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Cahen (danielcahen)"
+sha256 = "eeee1845c9b4deffb042563f75a59bd721c036ab2a5344aba2609ca31f220e6d"
+width = 1024
+height = 768
+note = "Low spreading branches from a dark trunk, just coming into leaf."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/95400408"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/158369665/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Dreux (thomtom)"
+sha256 = "b7e550fa8b6785d23c84f82766ef2d21a8e049b11613c15e6fd0b5f6acb1ab42"
+width = 768
+height = 1024
+note = "Pair of oval pointed leaves with veins that curve along the edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/265198681"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/476305738/large.jpg"
+license = "CC BY 4.0"
+author = "Alexis Tinker-Tsavalas (alexis_orion)"
+sha256 = "ab274bc3eee46e6567ffeb365724ecbfb41a5699a01f15a6cd9977ed4c45f0fe"
+width = 769
+height = 1024
+note = "Ball of small yellow four-petalled flowers."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/185015987"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/324156834/large.jpg"
+license = "CC0 1.0"
+author = "Chuck Wilson (hllrnnr)"
+sha256 = "4113c3b9fbf0ceb68ce838c9d4120e9b1fc8d0893f28435e41bec6d9213ab400"
+width = 768
+height = 1024
+note = "Oblong red fruit between glossy leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5
+max = 12
+source = "https://en.wikipedia.org/wiki/Cornus_mas"
+quote = "small tree growing to 5–12 m"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.5
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/cornus-mas/"
+quote = "Width: 15 ft. - 20 ft."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Cornus_mas"
+quote = "The leaves are opposite, 4–10 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Cornus_mas"
+quote = "in) long and 2–4 cm"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://en.wikipedia.org/wiki/Cornus_mas"
+quote = "The flowers are small (5–10 mm in diameter)"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.013
+max = 0.025
+source = "https://plants.ces.ncsu.edu/plants/cornus-mas/"
+quote = "olive-shaped drupes that measure 0.5 inches to 1 inch long"

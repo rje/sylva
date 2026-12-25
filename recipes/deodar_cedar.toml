@@ -1,0 +1,87 @@
+# Deodar Cedar (Cedrus deodara). Broad cone in tiers with drooping tips and a nodding leader; rosettes of long soft grey-green needles, upright barrel cones.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/deodar_cedar.toml.
+
+id = "deodar_cedar"
+display_name = "Deodar Cedar (Cedrus deodara)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 42121
+age = 1.0
+season = "summer"
+accent_color = [0.24, 0.27, 0.13]
+
+[growth]
+height = 16.5                     # full height (m)
+crown_radius = 5.2                # horizontal crown radius (m)
+crown_base = 0.1                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.36               # base trunk radius (m)
+root_flare = 0.45                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.88
+gnarl = 0.2                      # crookedness [0..1]
+branch_angle_deg = 70.0
+max_branches = 560                # detail of the crown: about three points of light each
+max_order = 3
+trunk_lean = [0.02, 0.0, 0.0]     # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[conifer]
+whorl_tiers = 21                  # rings of boughs
+branches_per_whorl = 4            # boughs per ring
+crown_shape = 0.7                # bluntness of the top: low = flat, 1 = pointed
+droop_deg = 15.0                  # how far old boughs sag (deg)
+tip_upturn = -0.35                 # how far their ends turn up
+bare_lower_fraction = 0.09        # bare share of the trunk
+dead_stub_count = 2
+
+[crown]
+needles = { bundle = 26, gap = 0.024, spur = 0.006, cone = "upright", cones_from = 0.3 } # how needles are set, and the cones
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "blocky"       # drawn bark
+base_color = [0.2, 0.185, 0.165] # lower trunk, linear RGB [0..1]
+crevice_color = [0.065, 0.055, 0.047] # cracks, linear RGB [0..1]
+upper_color = [0.24, 0.225, 0.2] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.6          # height share of the lower->upper change
+roughness = 0.9
+displacement_amp = 0.009          # relief of the mesh (m)
+displacement_freq = 10.0
+base_moss = 0.1                   # moss at the foot [0..1]
+blocks = 40
+
+[collar]
+flare_decay = 38.3                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "spruce_needle_spray" # which vein map and twig builder
+deciduous = false                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 640       # needles per metre of shoot
+leaf_length = 0.037               # leaf or needle length (m)
+leaf_width = 0.0011               # leaf or needle width (m)
+twig_length = 0.8                # length of a twig (m)
+canopy_density = 0.95             # twigs per fork of the outer branches
+twig_color = [0.3, 0.23, 0.15]
+summer_color = [0.095, 0.145, 0.1] # linear RGB [0..1]
+spring_color = [0.12, 0.21, 0.09]
+autumn_color = [0.085, 0.138, 0.085]
+sss_color = [0.3, 0.46, 0.12]     # light through the leaf, linear RGB [0..1]
+roughness = 0.5
+cone_chance = 0.2
+
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [12.8, 20.5]
+crown_radius = [4.4, 5.6]
+trunk_radius = [0.29, 0.5]
+leaf_length = [0.029, 0.046]
+leaf_width = [0.0009, 0.0013]
+cone_length = [0.075, 0.115]
+cone_width = [0.052, 0.075]

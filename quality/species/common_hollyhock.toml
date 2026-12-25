@@ -1,0 +1,119 @@
+species = "Alcea rosea"
+genus = "Alcea"
+name = "Common hollyhock"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Cottage gardens, walls and waste ground in warm places; an old garden plant from western Asia."
+spacing_m = [0.5, 0.8]
+
+[look]
+habit = "One or a few very tall, straight, unbranched stems from a tuft of large round leaves."
+branching = "Stiff hairy stems with a leaf at every flower, getting smaller up to a tip of round buds."
+bark = "none"
+leaves = "On long stalks, round to heart-shaped, up to 20 cm wide, with three to seven shallow lobes and a scalloped edge, rough and wrinkled; dull green, paler below."
+flowers_fruit = "Close to the stem, wide funnels 10 to 13 cm across of five overlapping crinkled petals, pink, red, purple, white or yellow, with a pale or dark eye and a yellow column."
+seasons = "Leaves in spring, flowers from June to September from below upward, flat round seed cases after them."
+recognise = ["very tall straight stem covered in big round flowers", "flowers with a pale eye and yellow column, close to the stem", "large rough rounded leaves with shallow lobes", "round green buds at the tip"]
+confused_with = "Marsh mallow is lower with small pale flowers; hibiscus is a woody shrub."
+
+[build]
+closest = "foxglove"
+parts = ["stem", "leaf", "flower"]
+hard = "Big overlapping crinkled petals close to a tall stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/224441797"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/397789583/large.jpeg"
+license = "CC0 1.0"
+author = "Patrick Le Mao (patricklm35)"
+sha256 = "327cf05f078549f693d389571d9c806a7c1500537787146b8231c8a9ee73b110"
+width = 577
+height = 1024
+note = "Tall straight stem with round leaves at its foot and one open red flower."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/44562740"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70654203/large.jpg"
+license = "CC BY 4.0"
+author = "George Papademetriou (georgepapademetriou)"
+sha256 = "fff05dfa7fd57ad5379e34c8ae19e3c67de0682831679aa176d9c892396f1727"
+width = 768
+height = 1024
+note = "Stem closely set with dark red flowers above grey-green leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/392500394"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/719313381/large.jpg"
+license = "CC BY 4.0"
+author = "jamie-aa (jamie-aa)"
+sha256 = "04b340b133b2ee110601388acd3a0fcf2a54e7895e1c1fa72087ecf4984b50e9"
+width = 1024
+height = 768
+note = "Large round shallowly lobed leaves of a young plant."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/157434530"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/272214329/large.jpeg"
+license = "CC0 1.0"
+author = "Vasily Reinkymov (vreinkymov)"
+sha256 = "b89b73e2dfd5d0346af9e0a735a72c2b156a4367893e580fc0b53bf0c50c6478"
+width = 1024
+height = 1024
+note = "Two wide dark red flowers with a pale eye and yellow column."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/261129499"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/469071466/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "c36c418d9aa57e4a2bd82efa65d287ba2da8b88413921bda03206a171604a88b"
+width = 610
+height = 1024
+note = "Late plant with flowers near the top and seed cases below."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 2.4
+source = "https://plants.ces.ncsu.edu/plants/alcea-rosea/"
+quote = "They will grow 5 to 8 feet tall and 1 to 2 feet wide."
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/alcea-rosea/"
+quote = "They will grow 5 to 8 feet tall and 1 to 2 feet wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "https://plants.ces.ncsu.edu/plants/alcea-rosea/"
+quote = "The large green leaves are up to 8 inches wide and long with toothed margins and 3 to 7 lobes. [the lower end is judged from the photos]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.1
+max = 0.127
+source = "https://plants.ces.ncsu.edu/plants/alcea-rosea/"
+quote = "The 4 to 5-inch funnel or cup-shaped flowers appear on a tall spike"
+
+[[trait]]
+name = "lobes_per_leaf"
+unit = "count"
+min = 3
+max = 7
+source = "https://plants.ces.ncsu.edu/plants/alcea-rosea/"
+quote = "with toothed margins and 3 to 7 lobes"

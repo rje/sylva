@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 521 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 533 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -548,6 +548,18 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("paperbark_maple", include_str!("../../../recipes/paperbark_maple.toml")),
     ("sweet_mock_orange", include_str!("../../../recipes/sweet_mock_orange.toml")),
     ("firethorn", include_str!("../../../recipes/firethorn.toml")),
+    ("bleeding_heart", include_str!("../../../recipes/bleeding_heart.toml")),
+    ("cherry_laurel", include_str!("../../../recipes/cherry_laurel.toml")),
+    ("common_columbine", include_str!("../../../recipes/common_columbine.toml")),
+    ("common_hollyhock", include_str!("../../../recipes/common_hollyhock.toml")),
+    ("cornelian_cherry", include_str!("../../../recipes/cornelian_cherry.toml")),
+    ("deodar_cedar", include_str!("../../../recipes/deodar_cedar.toml")),
+    ("eastern_red_cedar", include_str!("../../../recipes/eastern_red_cedar.toml")),
+    ("garden_delphinium", include_str!("../../../recipes/garden_delphinium.toml")),
+    ("japanese_barberry", include_str!("../../../recipes/japanese_barberry.toml")),
+    ("lenten_rose", include_str!("../../../recipes/lenten_rose.toml")),
+    ("live_oak", include_str!("../../../recipes/live_oak.toml")),
+    ("red_maple", include_str!("../../../recipes/red_maple.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -604,7 +616,7 @@ mod tests {
     #[test]
     fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 521, "Expected 521 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 533, "Expected 533 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());

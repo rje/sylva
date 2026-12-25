@@ -1,0 +1,130 @@
+species = "Cedrus deodara"
+genus = "Cedrus"
+name = "Deodar cedar"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Mountain slopes of the western Himalaya at 1500 to 3200 m; planted in parks and avenues."
+spacing_m = [8.0, 12.0]
+
+[look]
+habit = "A broad graceful cone with a nodding leader when young; old trees have wide flat layers and a flattened top."
+branching = "Long level limbs with drooping tips and hanging side shoots; needles sit in rosettes on short spurs."
+bark = "Dark grey, smooth on young trees with cross marks, later cracked into small angular plates."
+leaves = "Soft slender needles 2.5 to 5 cm long, 20 to 30 in a rosette on short spurs, single on long shoots; green to grey-blue."
+flowers_fruit = "Upright barrel-shaped cones 7 to 13 cm long on top of the branches, green then brown, that fall apart on the tree; upright finger-like male cones."
+seasons = "Evergreen; fresh light green tufts in spring, clouds of yellow pollen in autumn."
+recognise = ["drooping tips of leader and limbs", "rosettes of long soft needles", "upright barrel-shaped cones on top of the branches", "broad cone in tiers"]
+confused_with = "Cedar of Lebanon has level plates of foliage and shorter stiff needles; larches lose theirs in winter."
+
+[build]
+closest = "cedar_of_lebanon"
+parts = ["trunk", "needle", "cone"]
+hard = "Rosettes of needles on drooping shoots; nodding leader."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/402707169"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/739317092/large.jpg"
+license = "CC BY 4.0"
+author = "Xthnob (xthnob)"
+sha256 = "efd27d4319dda8fd9152c5633594541cd6a68597437eb9cf516a9c489ef66234"
+width = 473
+height = 1024
+note = "Young tree as a broad cone with drooping branches down to the lawn."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/114153614"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192798298/large.jpg"
+license = "CC BY 4.0"
+author = "Yoav Daniel Bar-Ness (yoavdanielbarness)"
+sha256 = "125d747b3e47b82d0da6b04507391f6378efd07058b6fcee95db0b88a0b20b5b"
+width = 867
+height = 1024
+note = "Old trunk that divides into upright limbs, two people for scale."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/402707169"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/739317146/large.jpg"
+license = "CC BY 4.0"
+author = "Xthnob (xthnob)"
+sha256 = "2d0e91eae7bbd1ce04a80f45961a61d9844b7ca230a37e6bf78dfc8911152ab3"
+width = 473
+height = 1024
+note = "Grey bark cracked into small angular plates."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/104765232"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/175616617/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "b0a39cbe65472db6467fe2fd5a24c0cec936cb413b5096e60f5bc3024be7edaa"
+width = 683
+height = 1024
+note = "Hanging shoots with rosettes of soft needles."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/123578492"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/209358773/large.jpeg"
+license = "CC BY 4.0"
+author = "Susan Marley (susan_marley)"
+sha256 = "a3cdbc111b8ea832926c74811e05019ebe89bff6ffe962647e5e839155dae3ae"
+width = 1024
+height = 768
+note = "Three green barrel-shaped cones upright on a branch."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/123578492"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/209358803/large.jpeg"
+license = "CC BY 4.0"
+author = "Susan Marley (susan_marley)"
+sha256 = "feaa396459300a0fc328d3c36cd64f142eb74817871259c557650f2e8a9b3569"
+width = 1024
+height = 768
+note = "Level limb with drooping fringed shoots against the sky."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 12
+max = 21
+source = "https://landscapeplants.oregonstate.edu/plants/cedrus-deodara"
+quote = "Conifer, evergreen, 40-70(150) ft [12-21(46) m] high"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/cedrus-deodara/"
+quote = "30 to 50 feet in height and 30 to 40 feet in width at maturity"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Cedrus_deodara"
+quote = "The leaves are needle-like, mostly 2.5–5 centimetres"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.07
+max = 0.13
+source = "https://en.wikipedia.org/wiki/Cedrus_deodara"
+quote = "The female cones are barrel-shaped, 7–13 cm"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Cedrus_deodara"
+quote = "in) long and 5–9 cm"

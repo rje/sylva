@@ -1,0 +1,130 @@
+species = "Acer rubrum"
+genus = "Acer"
+name = "Red maple"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Swamps, stream banks and dry woods all over eastern North America; a common street tree."
+spacing_m = [7.0, 12.0]
+
+[look]
+habit = "Middle-sized to tall, with a narrow egg-shaped to rounded crown on a fairly slim trunk."
+branching = "Limbs rise steeply; thin red-brown shoots in opposite pairs carry round clusters of red buds."
+bark = "Smooth and light grey on young trees, on old ones darker and split into long, slightly loose, narrow plates."
+leaves = "In pairs on long, often red stalks, 5 to 10 cm long and wide, three to five short pointed lobes with a saw-toothed edge; green above, whitish below."
+flowers_fruit = "Tufts of small red flowers on bare twigs in March; bunches of small red winged fruit on long stalks in May."
+seasons = "Red haze of flowers in early spring, green in summer, brilliant scarlet to orange or yellow in October."
+recognise = ["small three- to five-lobed leaves with saw-toothed edges", "red leaf stalks, twigs, flowers and fruit", "scarlet autumn crown", "smooth light grey young bark"]
+confused_with = "Sugar maple has smooth-edged lobes and green flowers; silver maple has deeply cut leaves."
+
+[build]
+closest = "sugar_maple"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Saw-toothed short lobes; red flower tufts on bare twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/34449064"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54219886/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "d43b8981ea581687c24edb09cb991c46444ecde3dd1a4cf204a4132458b7736c"
+width = 576
+height = 1024
+note = "Slim upright crown in scarlet leaf at the edge of a wood."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/34448937"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54219719/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "57caa0a8214404f0baad369eba57840a8981fa7c72f2410147f6710cac67d127"
+width = 576
+height = 1024
+note = "Rounded crown in yellow and orange."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/100358257"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/167488077/large.jpg"
+license = "CC0 1.0"
+author = "Kent P. McFarland (kpmcfarland)"
+sha256 = "0226fd67ce0dea38ebc54fe73b1c8cb92b5764764ffdca010ab51ebd63c0631a"
+width = 576
+height = 1024
+note = "Grey trunk in autumn, slightly rough and darker with age."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/174980660"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/304055260/large.jpeg"
+license = "CC BY 4.0"
+author = "Blake Ross (blakemross)"
+sha256 = "bb44e83afaa3c8b92bf0cd3cf4c171890758ffa186f7cb96858c69b764645a47"
+width = 771
+height = 1024
+note = "Dark green leaf with pointed, saw-toothed lobes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/113698201"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192076097/large.jpeg"
+license = "CC0 1.0"
+author = "Étienne Lacroix-Carignan (elacroix-carignan)"
+sha256 = "ca841642d70104220640e73236e20c6dc725e45e41d33e3e7ba6b3950cec65af"
+width = 768
+height = 1024
+note = "Tuft of small red flowers on a bare twig."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/76007609"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/124363138/large.jpg"
+license = "CC BY 4.0"
+author = "Stan Rullman (srullman)"
+sha256 = "b9ef02f5fb40dfa980833c16a0279cfff97e9dbc7957fc8004bea87be2648c56"
+width = 1024
+height = 768
+note = "Bunch of young winged fruit on long red stalks."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18
+max = 30
+source = "https://landscapeplants.oregonstate.edu/plants/acer-rubrum"
+quote = "Broadleaf deciduous tree, 60-75(100) ft [18-23(30) m]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.46
+max = 0.88
+source = "https://en.wikipedia.org/wiki/Acer_rubrum"
+quote = "The trunk diameter often ranges from 46 to 88 cm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://landscapeplants.oregonstate.edu/plants/acer-rubrum"
+quote = "Leaves opposite, simple, 5-10(13) cm long and wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://landscapeplants.oregonstate.edu/plants/acer-rubrum"
+quote = "Leaves opposite, simple, 5-10(13) cm long and wide"
+
+[[trait]]
+name = "samara_length"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Acer_rubrum"
+quote = "each one 15 to 25 mm"

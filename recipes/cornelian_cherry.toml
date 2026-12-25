@@ -1,0 +1,146 @@
+# Cornelian Cherry (Cornus mas). Round small tree that forks near the ground, covered in little yellow flower balls on bare twigs in late winter; oblong red fruit.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/cornelian_cherry.toml.
+
+id = "cornelian_cherry"
+display_name = "Cornelian Cherry (Cornus mas)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 42139
+age = 1.0
+season = "spring"
+
+[growth]
+height = 6.0                     # full height (m)
+crown_radius = 2.65                # horizontal crown radius (m)
+crown_base = 0.1                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.085                # base trunk radius (m)
+root_flare = 0.55                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.55                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1050               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.1, 0.0, 0.04]     # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"          # drawn bark
+blocks = 44                       # side by side across about two metres
+base_color = [0.225, 0.185, 0.15] # lower trunk, linear RGB [0..1]
+crevice_color = [0.13, 0.08, 0.05] # cracks, linear RGB [0..1]
+upper_color = [0.21, 0.18, 0.14] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.88
+displacement_amp = 0.002          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.03                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.5                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 36         # leaves (or leaf nodes times leaves) per metre of shoot
+leaf_length = 0.074               # leaf or needle length (m)
+leaf_width = 0.034                # leaf or needle width (m)
+twig_length = 0.34                # length of a twig (m)
+canopy_density = 1.15              # twigs per fork of the outer branches
+summer_color = [0.055, 0.128, 0.03] # linear RGB [0..1]
+spring_color = [0.14, 0.24, 0.05]
+autumn_color = [0.25, 0.07, 0.04]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.2, 0.17, 0.09]
+
+[broadleaf.crown]
+fork = 0.6                        # lowest limb at this share of crown_base
+limbs = [7, 10]                    # main limbs
+limb_rise = [0.7, 1.1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 0.95]
+limb_taper = 0.3
+limb_lift = 0.03
+limb_hold = 0.06
+arch = 0.25
+belt = 0.48                        # height of the widest part of the crown
+dome = 0.36                       # below 0.5 a full dome, above it a cone
+billows = 26
+billow_size = [0.2, 0.34]
+billow_flat = 0.9                 # height of a billow against its width
+gaps = 0.12                       # share of missing billows
+inner = 0.1
+skirt = [1.6, 1.0]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0035
+level = 0.2
+trunks = [1, 3]
+part = 0.02
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.7]
+radius = [0.0024, 0.0013]
+wander = 0.1
+leaf_angle = 55.0
+leaf_hang = 0.35
+flat = 0.4                        # 1 = leaves and shoots in one plane
+spring_leaves = 0.0              # share of the leaves out at flowering time
+opposite = true
+bunched = 0.1
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.08, 0.05, 0.4], [0.22, 0.2, 0.84], [0.4, 0.4, 1.0], [0.6, 0.6, 0.84], [0.77, 0.77, 0.46], [0.89, 0.89, 0.17], [1.0, 1.0, 0]] }
+petiole = 0.008
+fold = [0.04, 0.2]
+sag = [0.03, 0.2]
+petiole_color = [0.24, 0.2, 0.09]
+veins = [4.0, 1.8, 0.95]           # pairs of side veins, lean, strength
+under = [0.13, 0.2, 0.115]
+
+[[broadleaf.fruit]]                 # balls of tiny flowers straight on the twigs
+kind = "blossom"
+hold = "umbel"
+length = 0.0042
+width = 0.0019
+petals = 4
+cup = 0.05
+count = [15, 24]
+stalk = 0.009
+upright = true
+every = 13.0
+chance = 0.85
+everywhere = 1.0
+spring = [0.8, 0.54, 0.015]
+center = [0.6, 0.46, 0.02]
+
+[[broadleaf.fruit]]
+kind = "drupe"
+length = 0.0185
+width = 0.0125
+count = [1, 2]
+stalk = 0.009
+every = 5.0
+chance = 0.6
+everywhere = 0.5
+summer = [0.24, 0.32, 0.06]
+autumn = [0.5, 0.02, 0.018]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [5.15, 8.2]
+crown_radius = [2.3, 3.0]
+trunk_radius = [0.06, 0.12]
+leaf_length = [0.06, 0.092]
+leaf_width = [0.026, 0.039]
+petiole_length = [0.0055, 0.0098]
