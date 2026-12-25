@@ -1,0 +1,156 @@
+species = "Sorghum bicolor"
+genus = "Sorghum"
+name = "Sorghum"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Fields of warm dry countries, first of all Africa, India and the southern plains of North America; escapes on waste ground."
+spacing_m = [0.2, 0.6]
+
+[look]
+habit = "One to a few stout, upright, maize-like stalks with broad arching leaves in two rows and a dense upright head of round grains at the very top, clear of the leaves."
+branching = "Unbranched jointed stalk, often with one or two shorter side stalks from the base; short thick prop roots at the lowest joints of tall kinds."
+bark = "none; the stalk is green, thick as a thumb, with a pale waxy bloom and clear rings at the joints"
+leaves = "Alternate in two opposite rows, strap-shaped, 30 to 100 cm long and up to 10 cm wide, waxy, with a strong pale midrib and gently wavy edge, arching over; the sheath wraps the stalk."
+flowers_fruit = "A dense club to egg-shaped or looser cone-shaped head, 10 to 50 cm long, of short crowded branches full of round grains 2 to 4 mm wide: rust-red, brown, yellow or white by variety, each half held in two dark husks."
+seasons = "Sown in spring; green heads from July, coloured grain from September, straw-coloured and dead after frost."
+recognise = ["dense upright head of round, rust-red grains above the leaves", "maize-like stalk and arching leaves", "no cobs on the stalk", "pale midrib"]
+confused_with = "Maize has a thin tassel on top and cobs on the stalk; pearl millet has a smooth cylinder like a cattail; Johnson grass has an open, loose panicle."
+
+[build]
+closest = "maize"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Thousands of round grains on one head; varieties differ much, this one is a short red grain sorghum."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/306317490"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/552391047/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "2efdeb6d679cd114a3f9e5982f078b657da306c151364a9831f37358b7ae44b2"
+width = 768
+height = 1024
+note = "Rust-red head above the field, clear of the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/306317490"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/552390313/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "117d8831e6a21b1736f089b60bc7fc62f07c1cc35235da9bdf08311c0a1b9753"
+width = 768
+height = 1024
+note = "Field of plants with red heads and leaves turning yellow."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/56100896"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/89376147/large.jpg"
+license = "CC BY 4.0"
+author = "crothfels (crothfels)"
+sha256 = "3e5637bb295b4c729ad2e785771655140833c4ffde3cdca49ec5e99b2f5dd035"
+width = 768
+height = 1024
+note = "Whole small plant with broad arching leaves and one head."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/137801934"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/235464448/large.jpeg"
+license = "CC BY 4.0"
+author = "Liam Gerry (liam_gerry)"
+sha256 = "03c3bc5567b11f6744a836a14974de1b083e854f8466f7b4334e579f786b23d1"
+width = 768
+height = 1024
+note = "Broad blue-green leaves with a pale midrib."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/137801934"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/235464428/large.jpeg"
+license = "CC BY 4.0"
+author = "Liam Gerry (liam_gerry)"
+sha256 = "0c102a4b6b3d64ea8914481ff9ca985b6ebaeaf37033b63638078d8c24070bcb"
+width = 768
+height = 1024
+note = "Cone-shaped golden-brown head with crowded side branches."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/40991531"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/64998786/large.jpg"
+license = "CC BY 4.0"
+author = "mecarr (mecarr)"
+sha256 = "663cd6807d4fbe5411048df0b4a1b900206140b8cc27959d1522a756685b0fd3"
+width = 768
+height = 1024
+note = "Round red-brown grains held in dark husks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/326730779"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/591802785/large.jpg"
+license = "CC BY 4.0"
+author = "Senna Bryce Robeson (sbrobeson)"
+sha256 = "4ff4bf10c5f9503b92eebf33cd63274c1351de220be3e6193384300190016525"
+width = 768
+height = 1024
+note = "Dead plant in autumn, straw-coloured, head still on."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 5.0
+source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=48747"
+quote = "culms solid or sometimes with spaces in pith, 0.6ˆ5 m tall, depending on variety and growing conditions, 5 to over 30 mm in diameter [Culms, that is without the head]"
+
+[[trait]]
+name = "height_grain_type"
+unit = "m"
+min = 0.6
+max = 2.4
+source = "https://en.wikipedia.org/wiki/Sorghum_bicolor"
+quote = "Sorghum is a large stout grass that grows up to 2.4 metres (8 ft) tall. [Upper end; the lower end is the FAO's 0.6 m]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.005
+max = 0.03
+source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=48747"
+quote = "culms solid or sometimes with spaces in pith, 0.6ˆ5 m tall, depending on variety and growing conditions, 5 to over 30 mm in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/7/1/7163"
+quote = "Leaf blade measures from 30 - 100 cm long and 5 - 10 mm wide, glabrous and waxy. [Only the length is used: the width there contradicts the other sources and is probably meant in cm]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.1
+source = "https://gobotany.nativeplanttrust.org/species/sorghum/bicolor/"
+quote = "Leaf blade width 5–100 mm"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.05
+max = 0.6
+source = "https://gobotany.nativeplanttrust.org/species/sorghum/bicolor/"
+quote = "Inflorescence length 50–600 mm"
+
+[[trait]]
+name = "grain_diameter"
+unit = "m"
+min = 0.002
+max = 0.004
+source = "https://en.wikipedia.org/wiki/Sorghum_bicolor"
+quote = "The grain is 2 to 4 millimetres (0.08 to 0.2 in) in diameter."

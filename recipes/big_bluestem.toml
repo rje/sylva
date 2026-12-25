@@ -1,0 +1,179 @@
+# Sylva Species Recipe — Big Bluestem (Andropogon gerardi) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/big_bluestem.toml.
+id = "big_bluestem"
+display_name = "Big Bluestem (Andropogon gerardi)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 9137
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.75                      # top of the tallest stem (m)
+crown_radius = 0.45
+crown_base = 0.0
+trunk_radius = 0.0026                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.16
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.16, 0.15, 0.075]
+crevice_color = [0.088, 0.0825, 0.0413]
+upper_color = [0.16, 0.15, 0.075]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.38
+leaf_width = 0.0082
+twig_length = 0.3
+summer_color = [0.085, 0.15, 0.062]
+spring_color = [0.085, 0.175, 0.075]
+autumn_color = [0.33, 0.125, 0.05]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# A tight clump of tall stalks. Each ends in about three purple fingers that spread from one point: a turkey's foot.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.36, 0.155, 0.065]
+ripe_dry = 0.85
+foot = 0.14
+lee = 0.12
+
+[forb.leaf.blade]
+outline = [[0.0, 0.0, 0.80], [0.12, 0.12, 1.0], [0.4, 0.4, 0.94], [0.72, 0.72, 0.58], [0.9, 0.9, 0.22], [1.0, 1.0, 0.0]]
+bend = 98.0
+late = 1.3
+fold = 16.0
+twist = 60.0
+rib = [0.35, 0.1]
+rib_color = [0.28, 0.32, 0.20]
+grid = [13, 1]
+
+[[forb.tuft]]
+leaf = "blade"
+count = 22.0
+leaves = 6.0
+rise = [52.0, 83.0]
+scale = [1.0, 0.85]
+radius = 0.004
+lean = [2.0, 14.0]
+variants = 6
+
+[[forb.stem]]
+count = 24.0
+height = [0.74, 1.0]
+radius = [1.0, 0.42]
+color = [0.135, 0.13, 0.10]
+tip_color = [0.21, 0.09, 0.075]
+lean = [1.0, 11.0]
+bow = 9.0
+bow_span = [0.4, 1.0]
+crooked = 0.008
+joint = 0.30
+joint_color = [0.16, 0.07, 0.075]
+variants = 7
+leaves = [{ leaf = "blade", count = 7.0, order = "ranks", span = [0.06, 0.70], rise = [44.0, 58.0], scale = [1.0, 1.0, 0.55], sheath = 0.85 }]
+branches = { count = 1.0, span = [0.60, 0.76], angle = 11.0, lift = 7.0, length = [0.26, 0.17] }
+[[forb.stem.head]]
+kind = "umbel"
+scale = [1.18, 1.18]
+count = 3.4
+stalk = [0.005, 0.003]
+stalk_radius = 0.0006
+stalk_color = [0.26, 0.12, 0.08]
+angle = [27.0, 6.0]
+open = "finger"
+fruit = "dry_finger"
+stray = 9.0
+
+[[forb.bloom.finger.solid]]          # the hairy stalk of one finger
+profile = [[0.0007, 0.0], [0.0009, 0.004], [0.0008, 0.050], [0.0004, 0.078]]
+sides = 5
+color = [0.24, 0.12, 0.09]
+[[forb.bloom.finger.petals]]         # paired spikelets up its length
+count = 36.0
+spiral = true
+size = [0.0092, 0.0021]
+scale = [1.0, 0.85]
+shape = [[0.0, 0.5], [0.35, 1.0], [0.75, 0.7], [1.0, 0.0]]
+radius = [0.0006, 0.0003]
+height = [0.002, 0.072]
+rise = [68.0, 78.0]
+bend = [2.0, 2.0]
+cup = 50.0
+color = [0.165, 0.052, 0.110]
+foot_color = [0.20, 0.17, 0.10]
+foot = 0.35
+edge_color = [0.31, 0.16, 0.17]
+grid = [4, 3]
+[[forb.bloom.finger.petals]]         # orange anthers and pale hairs that hang out
+count = 13.0
+spiral = true
+size = [0.0042, 0.0009]
+shape = [[0.0, 0.3], [0.5, 1.0], [1.0, 0.6]]
+radius = [0.0006, 0.0003]
+height = [0.007, 0.070]
+rise = [8.0, 30.0]
+bend = [70.0, 70.0]
+color = [0.60, 0.27, 0.06]
+grid = [3, 2]
+[[forb.bloom.finger.petals]]         # bent bristles
+count = 18.0
+spiral = true
+size = [0.0160, 0.0004]
+shape = [[0.0, 1.0], [1.0, 0.3]]
+radius = [0.0006, 0.0003]
+height = [0.008, 0.074]
+rise = [62.0, 72.0]
+bend = [-6.0, -6.0]
+color = [0.30, 0.15, 0.08]
+grid = [3, 2]
+
+[[forb.bloom.dry_finger.solid]]
+profile = [[0.0007, 0.0], [0.0009, 0.004], [0.0008, 0.050], [0.0004, 0.078]]
+sides = 5
+color = [0.32, 0.19, 0.11]
+[[forb.bloom.dry_finger.petals]]
+count = 34.0
+spiral = true
+size = [0.0092, 0.0021]
+scale = [1.0, 0.85]
+shape = [[0.0, 0.5], [0.35, 1.0], [0.75, 0.7], [1.0, 0.0]]
+radius = [0.0006, 0.0003]
+height = [0.002, 0.072]
+rise = [58.0, 72.0]
+bend = [2.0, 2.0]
+cup = 50.0
+color = [0.34, 0.20, 0.12]
+edge_color = [0.50, 0.38, 0.27]
+grid = [4, 3]
+[[forb.bloom.dry_finger.petals]]     # white hairs
+count = 44.0
+spiral = true
+size = [0.0060, 0.0005]
+shape = [[0.0, 1.0], [1.0, 0.3]]
+radius = [0.0006, 0.0003]
+height = [0.004, 0.072]
+rise = [34.0, 50.0]
+bend = [0.0, 0.0]
+color = [0.66, 0.60, 0.50]
+grid = [2, 2]
+
+[individuals]
+height = [1.35, 2.3]
+leaf_length = [0.28, 0.48]
+leaf_width = [0.0068, 0.0097]
+stem_count = [16, 34]

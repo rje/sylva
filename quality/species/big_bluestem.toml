@@ -1,0 +1,129 @@
+species = "Andropogon gerardi"
+genus = "Andropogon"
+name = "Big bluestem"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Tallgrass prairie, meadows and roadsides of central and eastern North America, the leading grass of the tall prairie; also a garden grass."
+spacing_m = [0.4, 0.8]
+
+[look]
+habit = "A dense upright clump of leaves about knee to hip high from which many tall straight stalks rise, often above a person's head, each ending in a few finger-like spikes spread like a turkey's foot."
+branching = "Clump-forming from short rhizomes. Stalks upright, leaning out slightly, sometimes with one or two thin side stalks high up that bear smaller heads."
+bark = "none"
+leaves = "Flat, 15 to 60 cm long, 2 to 12 mm wide, tapering, arching; bluish green in spring, green tinged with red in summer, copper to red-bronze in autumn; the stalk is bluish or purple at the joints."
+flowers_fruit = "August to October: two to seven, mostly three, hairy spikes 4 to 10 cm long from one point at the stalk's top, purplish to bronze, with bent bristles and hanging orange or yellow anthers."
+seasons = "New blue-green leaves in April to May, flower stalks from July, wine-red and copper from September, tan and upright through winter."
+recognise = ["heads of about three finger-like spikes from one point: the turkey's foot", "tall straight stalks well above the leaves", "blue, purple and reddish tints on stalks and leaves"]
+confused_with = "Little bluestem is half as tall with single wispy spikes; Indian grass has one golden plume; switchgrass has an open cloud of tiny grains."
+
+[build]
+closest = "feather_grass"
+parts = ["stem", "leaf", "flower"]
+hard = "Colours that change from blue-green to copper within one season."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/392359333"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/719042906/large.jpg"
+license = "CC BY 4.0"
+author = "Patrice Dupont (patrice_dupont)"
+sha256 = "a5b906fc3d4cad9d2f1bd434eca6ec815f6db268545bd122e021a675df2b6e67"
+width = 768
+height = 1024
+note = "Green clump among rocks with thin stalks above."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/408364391"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/750638456/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Conboy (conboy)"
+sha256 = "51f0c87f3f808d1967ead76ed80feb4ee9eb730032cfce932c0a17ea57aafe75"
+width = 768
+height = 1024
+note = "Copper clump in autumn, heads well above the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/7312810"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/9467446/large.jpg"
+license = "CC0 1.0"
+author = "Robbie Hannawacker (hannawacker)"
+sha256 = "6f9f1977103fda75013d3699408950b95aea688b466b1a2ced56240ca7bbc3c8"
+width = 768
+height = 1024
+note = "Stand in a meadow, a few heads far above the leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/32790432"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/51454300/large.jpg"
+license = "CC0 1.0"
+author = "k2018lena (k2018lena)"
+sha256 = "fdd2f33a2a51c4541a922e82c54229a8a15e0d9d78707f7242f4789b8f92ab7e"
+width = 768
+height = 1024
+note = "Dense tuft of arching green and purplish leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/7312810"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/9467420/large.jpg"
+license = "CC0 1.0"
+author = "Robbie Hannawacker (hannawacker)"
+sha256 = "583038deea7e4059ca1568eb657b6a6e97a741b7bf5a86cc60b354cbfe071f0b"
+width = 768
+height = 1024
+note = "Head of four finger-like spikes from one point."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/392359333"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/719042897/large.jpg"
+license = "CC BY 4.0"
+author = "Patrice Dupont (patrice_dupont)"
+sha256 = "f5a26e0314e3afd58ecdb2c0fa2bbef053769a2344afe5f6f4cef9633d7b0faf"
+width = 768
+height = 1024
+note = "Yellow anthers and purple stigmas on one spike."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Andropogon_gerardi"
+quote = "Depending on soil and moisture conditions, it grows to a height of 1–3 m ( 3 + 1 ⁄ 2 –10 ft) ."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.152
+max = 0.61
+source = "https://www.kswildflower.org/plants/andropogon-gerardii"
+quote = "Flat or rolled inward or outward, 6-24 inches long, to 1/2 inch wide [Converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.01
+source = "https://gobotany.nativeplanttrust.org/species/andropogon/gerardii/"
+quote = "Leaf blade width 2–10 mm"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.038
+max = 0.102
+source = "https://www.kswildflower.org/plants/andropogon-gerardii"
+quote = "Racemes, 2-7, finger-like, each 1.5-4 inches long, purplish to yellowish brown, terminal [Converted]"
+
+[[trait]]
+name = "racemes_per_head"
+unit = "count"
+min = 2
+max = 7
+source = "https://www.kswildflower.org/plants/andropogon-gerardii"
+quote = "Racemes, 2-7, finger-like, each 1.5-4 inches long, purplish to yellowish brown, terminal"
