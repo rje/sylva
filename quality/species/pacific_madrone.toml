@@ -1,0 +1,165 @@
+species = "Arbutus menziesii"
+genus = "Arbutus"
+name = "Pacific madrone"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Dry, rocky slopes and sea bluffs from British Columbia to California, with Douglas fir and oaks, in full sun."
+spacing_m = [6.0, 14.0]
+
+[look]
+habit = "A broadleaf evergreen with a leaning, curved trunk, often parted low into two or more, that bends towards the light, and a rounded, open, irregular crown of glossy foliage held in heaps at the ends of long, bare, smooth, red limbs. In the open it is broad and low; in a wood tall and slanting."
+branching = "Thick, smooth, sinuous limbs rise and bend, bare of small branches for most of their length; the leaves are bunched at the ends of the twigs."
+bark = "The mark of the tree: thin, smooth, orange-red to cinnamon bark that peels in summer in papery sheets and curls and leaves a satin surface, pale green to yellow at first and then red again. The lower part of old trunks keeps its bark, which is dark grey-brown and cracked into small squares."
+leaves = "Alternate, 7 to 15 cm long and 4 to 8 cm wide, oval with a rounded foot and tip, thick, leathery, with a smooth edge or fine teeth on strong shoots; glossy dark green above, pale blue-green to whitish below, on a stalk of 2 to 4.5 cm. Old leaves turn yellow, orange and red and fall in June and July."
+flowers_fruit = "Upright, branched, loose bunches of creamy white, urn-shaped flowers, 6 to 7 mm long, at the ends of the twigs in April and May. Round, orange-red, rough-skinned berries of 8 to 15 mm in bunches from September to December."
+seasons = "Evergreen. Flowers in April and May; old leaves colour and fall and bark peels from June to August; red berries in autumn."
+recognise = ["smooth orange-red limbs with peeling papery bark over pale green", "large, oval, glossy, leathery leaves bunched at the twig ends", "leaning, curved, often forked trunk", "bunches of orange-red berries or cream urn-shaped flowers"]
+confused_with = "Strawberry tree (Arbutus unedo) is a rough brown-barked bush with small toothed leaves and warty berries of 2 cm. Manzanitas have the same red bark, but are shrubs with leaves of 2 to 5 cm. Bayberry and laurel have dull bark."
+
+[build]
+closest = "snow_gum"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The peeling: red skin with sheets that come off over pale green. The dark cracked foot of old trunks under the smooth red limbs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/1914072"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2337520/large.jpg"
+license = "CC BY 4.0"
+author = "Lindsey K. Wise (wisel)"
+sha256 = "c2efe7adc65e93a1b4e51a37b919fc49dbaef8082ee7194d70c3d6e739e2889a"
+width = 768
+height = 1024
+note = "Large crown seen from below: long, curved, smooth red limbs, bare inside, with dark glossy foliage in heaps at the ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/105844450"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/177686282/large.jpeg"
+license = "CC0 1.0"
+author = "David A. Krause (dkincmbria)"
+sha256 = "0898d34766620051c169d3aa25e5cf485b6cb1b050bb674c777c8429dcff7e51"
+width = 768
+height = 1024
+note = "Slender tree among pines: curved red-brown trunk, open crown of leaf bunches."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/82387469"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/135210821/large.jpeg"
+license = "CC BY 4.0"
+author = "redrovertracy (redrovertracy)"
+sha256 = "bef2b5cbdadf853fc1d581cff5bab96706f71de27f9e1c949098c4726986a9f6"
+width = 1024
+height = 768
+note = "Two trunks in a wood: dark cracked bark below, smooth orange-red limbs above."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/233377275"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/414746939/large.jpeg"
+license = "CC BY 4.0"
+author = "J Straka (jstraka)"
+sha256 = "cdc67450ec7b97d3ea62ab25176b51afa3561d759e3417bb0d6e8036b739ed4d"
+width = 768
+height = 1024
+note = "Red skin splitting into slanting strips with curled edges over fresh lime-green bark."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/131837199"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/224419539/large.jpeg"
+license = "CC0 1.0"
+author = "Drew Meyer (drew_meyer)"
+sha256 = "9751f4cbcd758e5b80888322a264dc8a902039ee21086397cf2f11629339fe3c"
+width = 768
+height = 1024
+note = "Foot of an old leaning trunk with dark brown, finely cracked bark that stays on."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/14419815"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/21454174/large.jpg"
+license = "CC BY 4.0"
+author = "John Leszczynski (ave-llan)"
+sha256 = "af08b3051264b4f3334f47f69b39f65fec9f91cf8c04469e509d9cd3ae040bf1"
+width = 768
+height = 1024
+note = "Leaves in rosettes at the twig ends: large, oval, very glossy, red twigs behind them."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/16181394"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/24267211/large.jpg"
+license = "CC BY 4.0"
+author = "Michael Warner (ouzel)"
+sha256 = "0fcdd3548bb40e9abbeb21cb8c5be0f293f4cd58a7f2527194258132802b45ca"
+width = 1024
+height = 683
+note = "Bunches of small orange berries among smooth pale branches in autumn."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 25.0
+source = "https://en.wikipedia.org/wiki/Arbutus_menziesii"
+quote = "Arbutus menziesii is an evergreen tree about 10 to 25 metres (33 to 82 feet) in height"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/arbutus-menziesii/"
+quote = "Width: 20 ft. 0 in. - 50 ft. 0 in. [converted]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://temperate.theferns.info/plant/Arbutus+menziesii"
+quote = "in larger trees it can be 60 - 100cm in diameter [the lower end is a judgement for a tree of 10 m; Wikipedia gives about 60 cm as usual]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Arbutus_menziesii"
+quote = "The leaves are thick with a waxy texture, elliptical, 7 to 15 cm ( 2 + 3 ⁄ 4 to 6 in) long and 4 to 8 cm ( 1 + 1 ⁄ 2 to 3 + 1 ⁄ 4 in) broad"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.035
+max = 0.08
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Arbutus%20menziesii"
+quote = "elliptic, 6.5–13 × 3.5–6(–8) cm, base usually rounded"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.045
+source = "https://www.treesandshrubsonline.org/articles/arbutus/arbutus-menziesii/"
+quote = "petiole 2–4.5 cm, glabrous"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.005
+max = 0.007
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Arbutus%20menziesii"
+quote = "flowers white, 6-7 mm long, the corolla 5-lobed, urn-shaped [lower end from Trees and Shrubs Online: \"Corolla urceolate, 5–6 mm\"]"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://www.treesandshrubsonline.org/articles/arbutus/arbutus-menziesii/"
+quote = "Fruits rounded, 13–20 mm across, ripening to red or orange-red in July-September [lower end from the Burke Herbarium: \"globose, 1 cm in diameter\"]"

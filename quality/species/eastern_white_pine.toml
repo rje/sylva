@@ -1,0 +1,146 @@
+species = "Pinus strobus"
+genus = "Pinus"
+name = "Eastern white pine"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Forests on sandy, moist to dry soils from Newfoundland to Minnesota and along the Appalachians to Georgia; often stands above the hardwoods around it. Also a common park and hedge tree."
+spacing_m = [6.0, 14.0]
+
+[look]
+habit = "Young trees are regular, soft cones with one ring of branches for each year. Grown trees have a tall straight trunk and an open, irregular crown of wide, level or slightly rising plumes of foliage with much sky between them; the upper limbs often sweep to one side like flags in the wind. In a stand the lower half of the trunk is bare."
+branching = "Five or six branches leave the trunk at one level, like spokes, with a long bare piece of trunk up to the next ring. The branches run out level and turn up near the ends; the shoots are thin and flexible, and the needles gather towards their tips."
+bark = "Smooth, thin, grey-green on young trees; dark grey-brown on old ones, cut by deep long furrows into broad, flat ridges, without the orange tone of red or Scots pine."
+leaves = "Needles in fives, 5 to 13 cm long, very thin, soft and flexible, bluish green with fine white lines on the inner sides; they hang loosely, so the foliage looks feathery and fine. They stay two to three years."
+flowers_fruit = "Seed cones hang from the ends of the upper branches: 8 to 20 cm long, narrow, often curved, about 4 cm thick when open, green and then light brown, with thin blunt scales tipped with white resin. Pollen cones are small and straw-coloured, in May and June."
+seasons = "Evergreen; the needles of the third year turn yellow and drop in September and October. New shoots stand up as pale candles in May. Cones ripen in autumn of the second year."
+recognise = ["rings of about five level branches with bare trunk between them", "soft, long, thin, blue-green needles in fives, in feathery plumes", "long, narrow, curved, hanging cones with blunt thin scales", "tall open crown of level plates that turn up at the ends"]
+confused_with = "Red pine (Pinus resinosa) has stiff dark needles in pairs and orange scaly bark; Scots pine has short needles in pairs and orange upper limbs. Western white pine (Pinus monticola) has stiffer needles, a denser narrow crown and longer cones."
+
+[build]
+closest = "ponderosa_pine"
+parts = ["trunk", "needle", "cone"]
+hard = "Very fine, soft needles in fives that hang: plumes, not stiff tufts. Clear rings of branches with sky between them on a grown tree."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/220693666"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/390760300/large.jpeg"
+license = "CC0 1.0"
+author = "Carter Dorscht (carterdorscht)"
+sha256 = "665c94332e95ed7016657e6d8213f73e9030c98757e441ea15382371e3499a99"
+width = 1024
+height = 768
+note = "Grown tree against the sky: dark blue-green, rings of level branches with upturned plumes and sky between them, broad at the foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/164141640"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/283973456/large.jpg"
+license = "CC BY 4.0"
+author = "Brandon Corder (brandoncorder)"
+sha256 = "09d4f16f14ac126def18ab5a2db9ea151d0a79f5bdf3f3aec0db7683da0e7fd1"
+width = 768
+height = 1024
+note = "Tall old tree above a wood: long bare trunk, open flat plumes that sweep to the sides."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/9009463"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12146625/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "b21d2b73163c6f6ac9056144269efdb9958c34886998d369b4158c2ff23619d6"
+width = 576
+height = 1024
+note = "Old trunk, brown-grey, with long narrow flat ridges parted by furrows, no orange."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/42605335"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/67654099/large.jpg"
+license = "CC BY 4.0"
+author = "Brian White (brianwhite)"
+sha256 = "29e810eb579a9355869835e6c415418ef2120dafba7b4e33d2e551db713bb872"
+width = 1024
+height = 768
+note = "A bundle of five thin, soft needles held against a hand, about as long as three fingers are wide."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/386410547"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/707472251/large.jpg"
+license = "CC BY 4.0"
+author = "toad-wife (toad-wife)"
+sha256 = "d31edba84fa519157c0b3a88a0b819a59aec6a16c7c230a13fa8ae8e6c847b26"
+width = 1024
+height = 768
+note = "Spray of soft, fine, blue-green foliage: thin level shoots with needles gathered toward their ends."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/212565911"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/375641994/large.jpg"
+license = "CC0 1.0"
+author = "Erik Schiff (erikschiff)"
+sha256 = "0ac630d3d088438cc907d612fd4d935ec45bfbca65b5adcccfa93c8c094e3fd2"
+width = 1024
+height = 768
+note = "Open fallen cone: long and narrow, thin blunt scales with white resin on their tips."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 40.0
+source = "https://en.wikipedia.org/wiki/Pinus_strobus"
+quote = "The tallest presently living specimens are 50–57.55 m (164 ft 1 in – 188 ft 10 in) tall [that is the extreme; the lower end is from N.C. State Extension, plants.ces.ncsu.edu/plants/pinus-strobus: \"It may grow 50 to 80 feet tall and 20 to 40 feet wide\", converted; the upper one is a judgement between 80 feet and the extreme]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/pinus-strobus/"
+quote = "Width: 20 ft. 0 in. - 40 ft. 0 in. [converted]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.05
+max = 0.13
+source = "https://en.wikipedia.org/wiki/Pinus_strobus"
+quote = "The leaves are flexible, bluish-green, finely serrated , and 5–13 cm (2–5 in) long."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.45
+max = 1.6
+source = "https://en.wikipedia.org/wiki/Pinus_strobus"
+quote = "Diameters of the larger pines range from 1.0–1.6 m (3 ft 3 in – 5 ft 3 in) [the lower end is a judgement for a grown tree of 20 m]"
+
+[[trait]]
+name = "branches_per_whorl"
+unit = "count"
+min = 5
+max = 6
+source = "https://en.wikipedia.org/wiki/Pinus_strobus"
+quote = "in whorls with five or six branches appearing like spokes on a wagon wheel"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Pinus_strobus"
+quote = "Seed cones are mostly 8–20 cm long, found near the tips of the long shoots"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Pinus_strobus"
+quote = "4–5 cm ( 1 + 1 ⁄ 2 –2 in) broad when open [the lower end is for closed cones, from Trees and Shrubs Online, converted: \"about 1 in. in diameter before opening\"]"

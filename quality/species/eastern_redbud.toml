@@ -1,0 +1,157 @@
+species = "Cercis canadensis"
+genus = "Cercis"
+name = "Eastern redbud"
+biome = "temperate"
+layer = "shrub"
+tree = true
+habitat = "Understorey and edges of deciduous woods, slopes and stream banks of the eastern United States, often on limestone; planted in gardens and streets for its blossom."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A small tree, often wider than tall, with a short, often crooked trunk that parts low, or several stems from the ground, under a wide, rounded to flat-topped, layered crown. In a wood it is thin, leaning and open."
+branching = "Limbs rise and spread wide; the twigs are thin, dark, and run in a zigzag from bud to bud. Branches lie in loose level layers."
+bark = "Smooth and dark brown-grey on young stems; on old trunks grey to red-brown, with flat, irregular scales and shallow furrows."
+leaves = "Alternate, in two rows, heart-shaped, 7 to 12 cm long and as wide or a little wider, with a short point, smooth edge and five to seven main veins that spread from the stalk; matt to slightly glossy mid to dark green, paler below. The stalk is thin and swollen at both ends, so the leaves hang and flutter."
+flowers_fruit = "Before the leaves, in March to May: bunches of four to eight pea-like, bright rosy pink to magenta flowers, each about 1.2 cm long on a thin stalk, straight from the bare twigs, limbs and even the trunk. Then flat pods, 5 to 10 cm long and 1.2 cm wide, green to rosy, later brown, hanging in bunches into the winter."
+seasons = "March to May: bare dark branches lined with pink along their whole length. Leaves follow, reddish at first; dark green in summer; pale to clear yellow in October. Bare in winter with some brown pods."
+recognise = ["pink pea flowers in bunches straight from bare twigs, limbs and trunk", "round heart-shaped leaves with a smooth edge", "wide, low, layered crown on a short, often forked trunk", "bunches of flat brown pods"]
+confused_with = "Judas tree (Cercis siliquastrum) is its Mediterranean relative: larger, darker flowers and round leaves without a point. Cherries have flowers on the young twigs only, with five equal petals, and narrow toothed leaves. Linden has toothed heart-shaped leaves."
+
+[build]
+closest = "yoshino_cherry"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Flowers that sit in bunches on old limbs and on the trunk, not at the ends of twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/12851423"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/18648913/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Nodnarb Nedloh (brandon-holden)"
+sha256 = "40002d0e3dad7b90acb23ba6555eea1f0b4b7c0047f19d17eee6a257875ce221"
+width = 1024
+height = 672
+note = "Tree in full flower beside a path: several crooked dark stems from the ground, a wide open crown in layers, all pink, no leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/342356398"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623432636/large.jpg"
+license = "CC BY 4.0"
+author = "Jay Pruett (greenjay6)"
+sha256 = "77940e418d3f9807a4e3474ad43d7f2253ffd12f6c4315e669f9dca57e77edf8"
+width = 1024
+height = 787
+note = "Flowering tree at a wood edge: short trunk that parts low into a wide vase of thin branches, wider than tall."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/72378649"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117997126/large.jpg"
+license = "CC BY 4.0"
+author = "Michael J. Papay (mjpapay)"
+sha256 = "a1e4f5f323526c213a6f633bae5b9fccf2b13305d620e67a4ebc7a0940cee994"
+width = 1024
+height = 768
+note = "Bare dark branch lined with bunches of bright pink pea flowers and darker buds."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/149864847"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/258311014/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Turner Brockman (acjci)"
+sha256 = "e5fab343c2b0b36269ebf0640f3a8b462ca1b412b364e1f2473b6e21106d31c0"
+width = 1024
+height = 684
+note = "Bunches of flowers and red buds from close by: rounded standards, darker calyx, straight from the grey-brown wood."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/161418980"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/279007865/large.jpg"
+license = "CC BY 4.0"
+author = "Bob (rnheld)"
+sha256 = "979b0160f9ccffb2e1bf7a75b3386c9cc7d9449780091dd69a251b4e1cde8112"
+width = 768
+height = 1024
+note = "Flowers and last year's flat, brown, pointed pods hanging together from bare dark branches."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/274013164"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/492685987/large.jpeg"
+license = "CC BY 4.0"
+author = "Annika Lindqvist (annikaml)"
+sha256 = "010c2df1a4a9d416712612433f01d6cf39ffd42b0517a75eafe684d1d5f5061f"
+width = 1024
+height = 834
+note = "Upper side of the leaves: round and heart-shaped, glossy dark green, main veins spreading from the stalk (the wavy edge is that of a southern form)."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/258795752"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/464412267/large.jpeg"
+license = "CC BY 4.0"
+author = "Katlyn Kimmi (hippypants)"
+sha256 = "ac428ed67a1269e964245735f54e8c06ee2188b0d4428a0becab17b448a4122c"
+width = 1024
+height = 768
+note = "Old trunk seen from below behind a flowering twig: grey-black bark that lifts in narrow plates, brighter below."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.0
+max = 9.1
+source = "https://en.wikipedia.org/wiki/Cercis_canadensis"
+quote = "The eastern redbud is a small tree [ 3 ] typically growing to 6–9 metres (20–30 feet) tall with an 8–10 m (26–33 ft) spread."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 10.7
+source = "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+quote = "Width: 25 ft. 0 in. - 35 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.13
+source = "https://en.wikipedia.org/wiki/Cercis_canadensis"
+quote = "they are 5–13 centimetres (2–5 in) long, five to seven-nerved, dark green above"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.075
+max = 0.13
+source = "https://landscapeplants.oregonstate.edu/plants/cercis-canadensis"
+quote = "Leaves alternate, simple, 7.5-13 cm across, heart-shaped (cordate), margin entire"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Cercis_canadensis"
+quote = "They are 1.5 cm ( 1 ⁄ 2 in) across. [the lower end is a judgement; Oregon State University says \"Small (13 mm) rosy-pink flowers\"]"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+quote = "which are about 2 to 4 inches long [converted]"
+
+[[trait]]
+name = "flowers_per_cluster"
+unit = "count"
+min = 4
+max = 8
+source = "https://plants.ces.ncsu.edu/plants/cercis-canadensis/"
+quote = "having about 7 flowers in a cluster [written as a range around the published number]"

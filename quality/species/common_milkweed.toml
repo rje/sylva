@@ -1,0 +1,146 @@
+species = "Asclepias syriaca"
+genus = "Asclepias"
+name = "Common milkweed"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Old fields, prairies, roadsides and field edges of eastern and central North America, in patches that spread from deep running roots; the main food of monarch caterpillars."
+spacing_m = [0.3, 0.8]
+
+[look]
+habit = "A thick, straight, unbranched stem, waist- to chest-high, with pairs of large, oval, upright-spreading leaves from bottom to top and round pink flower balls in the upper leaf corners. Stands in loose patches of many single stems, all alike."
+branching = "No branches. Leaves in opposite pairs, each pair turned by a quarter against the one below."
+bark = "none"
+leaves = "Opposite, broadly oval to oblong, 10 to 20 cm long and 5 to 11 cm wide, blunt with a tiny point, smooth-edged and often a little wavy, thick, dull grey-green above with a broad pale to reddish midrib and side veins that join near the edge; pale and downy below. Short stalk of about 1 cm. Broken parts run with white milk."
+flowers_fruit = "June to August: one to five round, slightly hanging balls, 5 to 8 cm across, from the upper leaf corners, each of 30 to 100 dusty pink to lilac flowers on stalks of 2 to 4 cm; the five petals bend back and five paler hoods stand up like a crown. August to October: grey-green, warty, horn-shaped pods, 8 to 11 cm long, that stand up on the stem, split along one side and let out flat brown seeds on white silk."
+seasons = "Shoots come up in May; flowers from June to August; leaves turn yellow and drop in September; dry grey-brown pods with white silk stand on the bare stems into winter."
+recognise = ["round balls of dusty pink, crown-shaped flowers in the upper leaf corners", "large, thick, oval, opposite leaves with a pale midrib", "single straight stem without branches", "warty, horn-shaped pods with white silk"]
+confused_with = "Swamp milkweed has narrow leaves, branched stems and flat, bright pink clusters. Butterfly weed is orange with alternate narrow leaves. Dogbane has thin branched stems and tiny white bells."
+
+[build]
+closest = "fireweed"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Balls of flowers with bent-back petals and a crown of hoods; the warty pod."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/121294586"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/205234729/large.jpg"
+license = "CC0 1.0"
+author = "Becky Dill (gillydilly)"
+sha256 = "7cbfb1911e18f1cad3f1909ec888a014bf9048143cb44662f9b9ba218485cd23"
+width = 768
+height = 1024
+note = "Stem with pairs of large grey-green leaves and pink flower balls in four storeys, the lower ones fading."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/29255406"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/45648387/large.jpg"
+license = "CC0 1.0"
+author = "Kent P. McFarland (kpmcfarland)"
+sha256 = "3b3b04b1f9c4ba8f33b587cd5eea3439bd3c180f319e6bcc3b57951a32900fc9"
+width = 768
+height = 1024
+note = "Whole plant above the grass: one straight unbranched stem, big leaves hanging a little, flowers near the top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/85132762"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/140021282/large.jpg"
+license = "CC0 1.0"
+author = "Becky Dill (gillydilly)"
+sha256 = "08cfb863fe5cbff1c2e73b61807c5c251a6d13ad2c1afb98d37fe83f2537be3c"
+width = 768
+height = 1024
+note = "Leaf held by its tip: broad oval, smooth edge, pinkish midrib, side veins that join before the edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/121154765"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/204987993/large.jpeg"
+license = "CC BY 4.0"
+author = "Violet T. (nflicker101)"
+sha256 = "711a862f8b2f61676308fe8eb9cb90293c0c47edc16ff86eaa74d4cd2ba65197"
+width = 1024
+height = 683
+note = "One round flower ball: dusty pink petals bent back, pale pointed hoods like small crowns."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/70893964"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/115335034/large.jpg"
+license = "CC0 1.0"
+author = "skrpsi (skratchpsi)"
+sha256 = "cf2d6f44a4880e0e581f9a3ba2476652537a596e841f5fe9bd30dd252db91ab8"
+width = 1024
+height = 768
+note = "Winter: grey, dry, horn-shaped, split pods standing on a bare stem over snow."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/411672937"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/757366347/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "d9e56c570f44c6782c2dcb31a9e376a989bea8b3734c4a08ce44538c15606c57"
+width = 768
+height = 1024
+note = "Open pod with rows of flat brown seeds, each with a tuft of long white silk."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 1.52
+source = "https://en.wikipedia.org/wiki/Asclepias_syriaca"
+quote = "The plant typically grows to a height of 3 to 5 feet (0.91 to 1.52 m)"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.23
+source = "https://www.wildflower.org/plants/result.php?id_plant=ASSY"
+quote = "Leaf: 4-7 1/2 in (10-19 cm) long [the upper end from Go Botany: \"150–230 mm\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.11
+source = "https://www.wildflower.org/plants/result.php?id_plant=ASSY"
+quote = "2-4 1/3 in (5-11 cm) wide. Shape is variable"
+
+[[trait]]
+name = "flower_ball_diameter"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://plants.ces.ncsu.edu/plants/asclepias-syriaca/"
+quote = "2- to 3-in., domed umbel of dusty pink or lavender 5 petaled flowers [converted]"
+
+[[trait]]
+name = "flowers_per_ball"
+unit = "count"
+min = 30
+max = 100
+source = "https://www.wildflower.org/plants/result.php?id_plant=ASSY"
+quote = "with as many as 100 flowers per umbel , but usually 30+/- flowers"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.007
+max = 0.012
+source = "https://en.wikipedia.org/wiki/Asclepias_syriaca"
+quote = "Individual flowers are about 1 cm (0.4 in) in diameter [written as a range around the published number]"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.08
+max = 0.11
+source = "https://gobotany.nativeplanttrust.org/species/asclepias/syriaca/"
+quote = "Fruit length 80–110 mm"

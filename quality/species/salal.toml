@@ -1,0 +1,135 @@
+species = "Gaultheria shallon"
+genus = "Gaultheria"
+name = "Salal"
+biome = "boreal"
+layer = "shrub"
+tree = false
+habitat = "Floor of the coniferous rain forest and windy headlands of the Pacific coast from Alaska to California, in closed thickets."
+spacing_m = [0.6, 1.5]
+
+[look]
+habit = "An evergreen thicket of one plant after another, knee-high on open ground and up to head-high in moist shade, with a dense, even top of overlapping leaves; stems are hidden except at the edge."
+branching = "Stems rise from creeping roots, erect to arching, wiry, bent slightly at each leaf in a zigzag, and branch little and irregularly. Young shoots are reddish with sticky hairs."
+bark = "Young shoots green to red; old stems brown, thin-barked and shredding slightly."
+leaves = "Alternate, in two rows along the zigzag shoots, egg-shaped with a rounded or slightly heart-shaped foot and a short point, 5 to 10 cm long and 3 to 6 cm wide, very finely toothed; thick, tough, leathery, glossy bright to dark green above and paler below, with a clear net of sunken veins."
+flowers_fruit = "May to July: one-sided, leaning strings, 5 to 15 cm long, of 5 to 15 urn-shaped white to pink flowers of 7 to 10 mm that hang in a row from a red, sticky-haired stalk. August to October: round, hairy, purple-black berries of 6 to 10 mm in the same rows."
+seasons = "Evergreen; pale green to bronze new shoots in May; flowers May to July; dark berries August to October; some leaves redden in the open in winter."
+recognise = ["egg-shaped, leathery, glossy leaves in two rows on a zigzag stem", "hanging rows of pink-white urn flowers on a red stalk", "rows of purple-black berries", "dense even evergreen thicket on the forest floor"]
+confused_with = "Oregon grape has spiny leaflets and yellow flowers. Evergreen huckleberry has leaves of only 2 to 3 cm. Cherry laurel is much larger, with narrow leaves of 10 to 20 cm and upright flower candles."
+
+[build]
+closest = "bilberry"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "One-sided strings of hanging urn flowers, and a thicket with an even top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/93394036"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/154785779/large.jpeg"
+license = "CC0 1.0"
+author = "Ellyne Geurts (ellyne)"
+sha256 = "50387bdc5eee1769a9393ebd210e31deb317be5710568aa1f10bf88957d8c125"
+width = 1024
+height = 684
+note = "Thicket on a bank beside a road: an even, dense layer of glossy leaves that hides all stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/45520323"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/72182431/large.jpg"
+license = "CC BY-SA 4.0"
+author = "benholloway (benholloway)"
+sha256 = "4f0116c8e16cc81ed29f793b1030dd0bd401a02deaddec7aba25a1c08433cef5"
+width = 768
+height = 1024
+note = "Bushes in full flower: strings of pink and white urns between dark leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/247289132"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/441636055/large.jpeg"
+license = "CC0 1.0"
+author = "tilloo (tilloo)"
+sha256 = "aa8f1fa75109f5e484177a6b0c1fe13a5d4d50a74d769aab02b0fca5e06d6661"
+width = 768
+height = 1024
+note = "Shoots with two rows of oval, pointed, leathery leaves; one-sided rows of berries from green to purple-black."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/123636035"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/209462998/large.jpeg"
+license = "CC BY 4.0"
+author = "Nolan Exe (fern_friend)"
+sha256 = "c3d81dbb3d0451a53f06284e4450ddcf11ca479354c6c75232166566fa10227d"
+width = 1024
+height = 768
+note = "Flower string: ribbed, hairy white urns hang in a row from a crimson, hairy stalk with crimson bracts."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/88124628"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/145351264/large.jpeg"
+license = "CC BY 4.0"
+author = "Mara Christensen (fluffyinca)"
+sha256 = "dc5375f75f9ba121ffb85d121192db6431f31026a2cd3910b05c5310db215166"
+width = 1024
+height = 768
+note = "Flowers under the leaves: white urns on short hairy stalks; finely toothed leaf edge."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.5
+max = 2.0
+source = "https://temperate.theferns.info/plant/Gaultheria+shallon"
+quote = "it usually grows 50 - 200cm tall but can reach 300cm"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Gaultheria_shallon"
+quote = "Each finely and sharply serrate leaf is 5 to 10 centimetres (2 to 4 inches) long"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Gaultheria%20shallon"
+quote = "elliptic to ovate, 5-9 cm long and 3-5 cm broad, finely toothed"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.007
+max = 0.01
+source = "https://en.wikipedia.org/wiki/Gaultheria_shallon"
+quote = "five-lobed petals (corolla), 7 to 10 millimetres ( 1 ⁄ 4 to 3 ⁄ 8 in) long"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://en.wikipedia.org/wiki/Gaultheria_shallon"
+quote = "nearly spherical and 6 to 10 mm in diameter"
+
+[[trait]]
+name = "flowers_per_string"
+unit = "count"
+min = 5
+max = 15
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Gaultheria%20shallon"
+quote = "Inflorescence racemose, 5-15 flowers, 5-17 cm long, glandular"
+
+[[trait]]
+name = "flower_string_length"
+unit = "m"
+min = 0.05
+max = 0.17
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Gaultheria%20shallon"
+quote = "Inflorescence racemose, 5-15 flowers, 5-17 cm long, glandular"

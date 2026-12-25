@@ -1,0 +1,149 @@
+species = "Pinus longaeva"
+genus = "Pinus"
+name = "Great Basin bristlecone pine"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Exposed, dry, stony ridges and slopes near the timberline in eastern California, Nevada and Utah, mostly on dolomite and limestone, in open groves with bare ground between the trees."
+spacing_m = [6.0, 20.0]
+
+[look]
+habit = "An old tree is low, thick and crooked: a massive, strongly tapering trunk, twisted like a wrung cloth, often parted near the ground into several leaning stems, that ends in bare, silvery, broken spikes. The living crown is small, irregular and open, and sits to one side or in a few separate heaps. Young trees, and trees on better ground, are single-stemmed, pointed and dense."
+branching = "Limbs are few, thick, crooked and short; many are dead, pale and pointed. Living shoots are stout, reddish brown, and carry needles for many years, so each ends in a long, thick, drooping or upturned brush like a fox's tail."
+bark = "Living bark is yellow-brown to russet, scaly and grooved, and on old trees often only a strip that runs up one side. The rest is bare wood without bark, polished by wind and ice: silver-grey to honey-coloured, with fine grooves that follow the twist of the trunk."
+leaves = "Needles in fives, 2.5 to 4 cm long, stout, stiff, curved in towards the shoot, deep green to blue-green outside with white lines on the inner faces. They stay on the shoot for ten to forty years and pack it all round, like a bottle brush."
+flowers_fruit = "Seed cones 5 to 10 cm long, egg-shaped to cylindrical, deep purple in the first year, then rusty brown; each scale carries a thin bristle of 2 to 5 mm. Pollen cones are small, orange-brown, in summer."
+seasons = "Evergreen. New shoots and pollen in July; young purple cones in summer, ripe brown ones in the second autumn; snow lies until May or June."
+recognise = ["thick, twisted trunk, much of it bare silvery wood with grooves in a spiral", "dead, bleached, pointed tops and limbs that stick out beside the green ones", "short needles packed all round the shoots like a bottle brush or a fox's tail", "small, lopsided living crown on a trunk that looks too thick for it"]
+confused_with = "Limber pine (Pinus flexilis) grows beside it, but has needles of 4 to 8 cm only at the ends of the shoots and cones without bristles. Rocky Mountain bristlecone (Pinus aristata) has white specks of resin on its needles. Foxtail pine has a shorter prickle on a pointed cone."
+
+[build]
+closest = "mountain_pine"
+parts = ["trunk", "needle", "cone"]
+hard = "Half the trunk is dead wood: bare, silvery and grooved in a spiral, with a strip of live bark beside it. One bark for the whole tree cannot show both, and the dead spikes at the top need bare limbs without needles among living ones."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/32749628"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/51385754/large.jpg"
+license = "CC BY 4.0"
+author = "Jim Morefield (jdmore)"
+sha256 = "7d59a7f7898f1b7c41f4fe197e7aa57f89e94d0432ff46d4ab9846b47b1c0f2c"
+width = 1024
+height = 768
+note = "Old tree in open scrub: thick forked trunk with bare, bleached, branching tops above a wide, low, dark green crown that hangs to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/171979343"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/298486886/large.jpg"
+license = "CC0 1.0"
+author = "Chris (cmdrslmndr)"
+sha256 = "28d5994bb8a3d33a13df07ef61482e33cea61b336dac566e196f0c5f072954fa"
+width = 768
+height = 1024
+note = "Very old tree on a stony slope: a squat, thick trunk twisted like a wrung cloth, ending in bare golden spikes, hardly any green."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/126220329"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/214394853/large.jpg"
+license = "CC BY 4.0"
+author = "Justin Paulin (thehyphaemovement)"
+sha256 = "4c86c8cffbb610a75770e4db42c1c2ba6ce1c53947b07c422250910367d756a0"
+width = 768
+height = 1024
+note = "Young tree: a dense, narrow, pointed cone with upturned bushy shoots like bottle brushes, growing down to the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/10124539"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/13961536/large.jpg"
+license = "CC BY 4.0"
+author = "Jim Morefield (jdmore)"
+sha256 = "54815b5c419ade02b04206f44edebbf834437dbf5e754e87df1cfc7aa36a0ac6"
+width = 1024
+height = 768
+note = "Several trunks from one foot, bare pale yellow-grey wood with long flowing grooves, live green shoots behind them."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/27482834"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/42766197/large.jpg"
+license = "CC BY 4.0"
+author = "Michelle Lay (m_lay)"
+sha256 = "d54538f6e7a8fc5be8a07503d45038bf5db853089b2525d28c11b46a5c6d32b0"
+width = 1024
+height = 1024
+note = "Live trunk with grey-brown scaly bark, thick crooked limbs, dead bleached branch ends beside bushy green ones."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/4220039"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5035913/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Koffel (tkoffel)"
+sha256 = "be09c4585bd8f7f2859a84311294c51a71bdf9fa98ca1616078191e044ca8051"
+width = 768
+height = 1024
+note = "Two hanging shoots packed all round with short curved needles for their whole length, like a fox's tail."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/32749628"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/51385763/large.jpg"
+license = "CC BY 4.0"
+author = "Jim Morefield (jdmore)"
+sha256 = "3e974f4cd01649bcb152bd3b85c007d08eee6213f89143804315f35fda83db29"
+width = 1024
+height = 768
+note = "A young purple cone and a ripe brown one with thin bristles on the scales, beside a rosette of needles."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Pinus_longaeva"
+quote = "It is a medium-size tree, reaching 5 to 15 m (16 to 49 ft) tall"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.025
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Pinus_longaeva"
+quote = "The needles are in fascicles of five, stout, 2.5 to 4 cm (1 to 1 + 1 ⁄ 2 in) long"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 3.5
+source = "https://www.treesandshrubsonline.org/articles/pinus/pinus-longaeva/"
+quote = "massive gnarled and largely dead trunks up to 3.5 m dbh [the lower end is from the National Park Service, www.nps.gov/brca/learn/nature/bristleconepine.htm: \"trunks 12-30\" (.3-.8 m) in diameter\"]"
+
+[[trait]]
+name = "needles_per_bundle"
+unit = "count"
+min = 4
+max = 6
+source = "https://www.treesandshrubsonline.org/articles/pinus/pinus-longaeva/"
+quote = "Leaves in fascicles of five, persisting for 10–40 (–45) years [five; written as 4 to 6 because the format wants a range]"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Pinus_longaeva"
+quote = "The cones are ovoid-cylindrical, 5 to 10 cm (2 to 4 in) long and 3 to 4 cm (1 to 1 + 1 ⁄ 2 in) broad when closed"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Pinus_longaeva"
+quote = "5 to 10 cm (2 to 4 in) long and 3 to 4 cm (1 to 1 + 1 ⁄ 2 in) broad when closed [upper end for open cones, same page: \"The cones open to 4 to 6 cm\"]"
