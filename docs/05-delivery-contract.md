@@ -1,7 +1,7 @@
 # Delivery contract
 
 What `sylva build` writes into a plant's folder. Written for someone who builds an importer and has not seen the code.
-Describes `schema_version` **2.2**.
+Describes `schema_version` **2.3**.
 
 - **Not engine-tested** marks what no engine has confirmed. Section 13 lists all of it.
 - "Share" means a number from 0 to 1.
@@ -144,20 +144,21 @@ Size = drawn height of the plant ÷ height of the picture.
 
 ## 5. Manifest fields
 
-`manifest.json` is one JSON object. Fields marked **2.1** or **2.2** are new in that version. All others exist since 2.0 or earlier.
+`manifest.json` is one JSON object. Fields marked **2.1**, **2.2** or **2.3** are new in that version. All others exist since 2.0 or earlier.
 Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a tolerance.
 
 ### Identity
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | string | `"2.2"` |
+| `schema_version` | string | `"2.3"` |
 | `species_id` | string | Also the base of file names |
 | `display_name` | string | For people |
 | `family` | string | `broadleaf`, `conifer`, `palm`, `fern`, `shrub`, `vine`, `grass`, `herbaceous`, `succulent`, `fungi`, `deadwood` |
 | `solver` | string | Growth model, such as `excurrent` |
 | `seed` | integer | Unsigned, 64 bits |
 | `season` | string | Season the plant was built in |
+| `state` | string | **2.3**. `living`, `dead`, `stump`, `felled` or `snowy`. Without it: `living`. A stump and a felled tree with the same species, seed and age are two halves of one tree: give both the same transform |
 | `age` | number | 0.25 to 1.5 |
 | `target` | string | Value of `--target` |
 | `root_usda` | string | File name of the USD root |
@@ -283,7 +284,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 |---|---|---|
 | `collision` | object[] | Capsules: `a` number[3], `b` number[3], `radius` number. Metres, plant space |
 | `deciduous` | boolean | Loses its leaves in winter |
-| `seasons` | string[] | Always all four. Names of the USD variants |
+| `seasons` | string[] | Names of the USD variants. All four for a `living` plant, else only the one it was built in |
 | `wind` | object | **2.2**. Missing if the plant stands still. Section 12 |
 | `wind.rows` | number[] | The table of limbs, four numbers after four |
 | `wind.gltf_vertex`, `wind.gltf_instance` | string[], string | `TEXCOORD_2` and `TEXCOORD_3`; `_WIND` |
@@ -306,6 +307,7 @@ Root prim: the species id with a capital first letter, such as `/Amanita_mushroo
 | Prim | File | Content |
 |---|---|---|
 | `/Assembly/TrunkAndBoughs` | `geo_nanite.usdc` | Trunk mesh. Missing for plants without one |
+| `/Assembly/TrunkAccent` | `geo_nanite.usdc` | **2.3**. What lies on the trunk or was sawn through it, in the accent material: snow, a cut face. Usually missing |
 | `/Assembly/CanopyInstancer` | `geo_nanite.usdc` | `PointInstancer`: `protoIndices`, `positions`, `orientations`, `scales` |
 | `…/Prototypes/<part>/{Wood,Foliage,Accent}` | `prototypes.usdc` | Meshes of one part. Empty ones are missing |
 | `/Skeleton` | `skel.usdc` | Joints and rest poses |
@@ -785,16 +787,16 @@ triangles with Preserve Area. The impostor stands still there.
 
 | Change | Version |
 |---|---|
-| A field, file or attribute is added | 2.1 → 2.2 |
+| A field, file or attribute is added | 2.2 → 2.3 |
 | Something is removed or renamed, or changes type, unit or meaning | 2.x → 3.0 |
 
 Readers must:
 
 - accept every `2.x` and refuse other first numbers;
 - ignore fields, files and attributes they do not know;
-- treat every field marked 2.1 or 2.2 as optional, since older folders lack it.
+- treat every field marked 2.1, 2.2 or 2.3 as optional, since older folders lack it.
 
-A reader written for 2.0 works with 2.1 and 2.2. Versions below 2.0 have other texture and tint rules: build those plants again.
+A reader written for 2.0 works with 2.1 to 2.3. Versions below 2.0 have other texture and tint rules: build those plants again.
 
 The version covers the whole folder. Version numbers inside the USD and glTF files are not part of this promise.
 
@@ -803,7 +805,7 @@ The version covers the whole folder. Version numbers inside the USD and glTF fil
 `sylva pack <pack.toml or built-in name> --out <dir>` writes one folder per plant, each as sections 1 to 14 say, and `<dir>/pack.json`. [The guide](guide.md#packs-many-plants-from-one-file) describes the pack file.
 **Not engine-tested**: no importer reads `pack.json` yet.
 
-Folders are named `<species_id>_seed<seed>_age<hundredths>_<season>`. Take the names from `pack.json` all the same; `<dir>` can also hold plants that are no longer in the pack.
+Folders are named `<species_id>_seed<seed>_age<hundredths>_<season>`, with `_<state>` at the end if the plant is not living. Take the names from `pack.json` all the same; `<dir>` can also hold plants that are no longer in the pack.
 
 | Field of `pack.json` | Type | Meaning |
 |---|---|---|
@@ -825,7 +827,7 @@ Folders are named `<species_id>_seed<seed>_age<hundredths>_<season>`. Take the n
 | `plants[].variants[].` | Type | Meaning |
 |---|---|---|
 | `folder` | string | Below `<dir>`. Its `manifest.json` has everything else |
-| `seed`, `age`, `season` | integer, number, string | As in the manifest |
+| `seed`, `age`, `season`, `state` | integer, number, string, string | As in the manifest |
 | `height_m`, `crown_radius_m`, `bounds_min`, `bounds_max` | | As in the manifest |
 | `bytes` | integer | All files together |
 | `made_from` | string | SHA-256 of what decides the files: recipe text, seed, age, season, flags and the `sylva` program itself. Two equal values mean equal plants |

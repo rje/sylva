@@ -1210,7 +1210,11 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let share = BARK_SHARE[li];
         let mut mesh = MeshData::default();
         if let (Some(r), true) = (recipe, branched) {
-            let build = |c: &BarkCfg, min_r: f32| crate::bark_mesh::build_lod_bark_mesh(&asset.graph, r, &asset.wind, c.0, c.1, min_r, c.2).0;
+            let grown = asset.graph.standing.as_ref().map_or(&asset.graph, |s| &s.graph);
+            let build = |c: &BarkCfg, min_r: f32| {
+                let drawn = crate::bark_mesh::build_lod_bark_mesh(grown, r, &asset.wind, c.0, c.1, min_r, c.2).0;
+                crate::state::bark(drawn, &asset.graph, r, false)
+            };
             let fits = |t: usize| t as f32 <= budget as f32 * share && t <= prev_bark;
             for cfg in &BARK[li.min(BARK.len() - 1)..] {
                 mesh = build(cfg, 0.0);

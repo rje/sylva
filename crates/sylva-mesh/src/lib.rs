@@ -35,6 +35,7 @@ mod skin;
 mod rays;
 mod regions;
 mod sky;
+mod state;
 pub mod surfaces;
 pub mod textures;
 mod twigs;
@@ -187,6 +188,9 @@ pub fn mesh_plant(
     opts: MeshOptions,
     growth_ms: f32,
 ) -> GeneratedAsset {
+    let season = recipe.state.season(season);
+    let withered = state::recipe(recipe);
+    let recipe = withered.as_ref().unwrap_or(recipe);
     // A sapling's shoots are shorter than its species' usual ones, with the same leaves.
     let young = (graph.youth > 0.0).then(|| {
         let mut r = recipe.clone();
@@ -212,6 +216,7 @@ pub fn mesh_plant(
             sanitize_tris(m);
         }
     }
+    state::apply(&mut asset, recipe);
     if opts.lods && !opts.draft {
         let t = std::time::Instant::now();
         let sky = sky::measure(&mut asset);
@@ -233,7 +238,7 @@ pub fn mesh_plant(
 }
 
 fn build_tree_asset(
-    graph: PlantGraph,
+    mut graph: PlantGraph,
     recipe: &SpeciesRecipe,
     season: Season,
     opts: MeshOptions,
@@ -263,6 +268,7 @@ fn build_tree_asset(
             _ => prototypes::build_twig_prototype(spec, recipe, season, opts.draft),
         })
         .collect();
+    state::strip(&mut graph, &mut prototypes, recipe);
     // How far a limb bends depends on the leaves it carries.
     let wind = carry::table(&graph, &mut prototypes);
     let proto_ms = t_proto.elapsed().as_secs_f32() * 1000.0;

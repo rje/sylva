@@ -90,7 +90,7 @@ pub fn apply_edits(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
                     }
                 }
                 if keep.len() < graph.organs.len() {
-                    compact_organs(graph, &keep);
+                    graph.organs.keep(&keep);
                 }
                 // Optional dormant lateral regrowth shoots (+ fresh foliage organs!) near cut boundary
                 if *spawn_regrowth {
@@ -228,25 +228,4 @@ fn sample_guide(pts: &[Vec3], t: f32) -> Vec3 {
     let u = t.clamp(0.0, 1.0) * (pts.len() - 1) as f32;
     let i = (u.floor() as usize).min(pts.len() - 2);
     pts[i].lerp(pts[i + 1], u - i as f32)
-}
-
-fn compact_organs(graph: &mut PlantGraph, keep: &[usize]) {
-    let o = &mut graph.organs;
-    macro_rules! filt {
-        ($field:ident) => {
-            o.$field = keep.iter().map(|&i| o.$field[i]).collect();
-        };
-    }
-    filt!(lineage);
-    filt!(proto_id);
-    filt!(host_branch);
-    filt!(host_t);
-    filt!(position);
-    filt!(orientation);
-    filt!(scale);
-    filt!(age);
-    filt!(seasonal_tint);
-    filt!(wind_phase);
-    filt!(occlusion_rank);
-    filt!(bone_id);
 }

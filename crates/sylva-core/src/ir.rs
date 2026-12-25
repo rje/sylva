@@ -251,6 +251,17 @@ impl OrganInstanceTable {
         self.bone_id.push(bone_id);
     }
 
+    /// Leaves only the parts numbered in `keep`, in that order.
+    pub fn keep(&mut self, keep: &[usize]) {
+        macro_rules! pick {
+            ($($field:ident)*) => { $(self.$field = keep.iter().map(|&i| self.$field[i]).collect();)* };
+        }
+        pick!(lineage proto_id host_branch host_t position orientation scale age seasonal_tint wind_phase occlusion_rank bone_id);
+        if !self.sky.is_empty() {
+            pick!(sky);
+        }
+    }
+
     #[inline]
     pub fn matrix(&self, idx: usize) -> Mat4 {
         Mat4::from_scale_rotation_translation(
@@ -361,6 +372,23 @@ pub struct Limbs {
     pub body: Vec<Option<(BranchId, f32)>>,
 }
 
+/// A saw cut through an upright tree. Bark is drawn on the whole tree and then cut, so that its colours and patterns stay in place.
+#[derive(Clone, Copy, Debug)]
+pub struct SawCut {
+    /// On the axis of the trunk.
+    pub at: Vec3,
+    /// Out of the stump.
+    pub normal: Vec3,
+    /// How the part above comes to lie. Without it the part below is meant.
+    pub laid: Option<(Quat, Vec3)>,
+}
+
+#[derive(Clone, Debug)]
+pub struct Standing {
+    pub graph: PlantGraph,
+    pub cut: SawCut,
+}
+
 #[derive(Clone, Debug, Default)]
 pub struct PlantGraph {
     pub species_id: String,
@@ -375,6 +403,8 @@ pub struct PlantGraph {
     pub details: Vec<SurfaceDetail>,
     /// Crown height captured before declarative `[[edits]]` (anchors PrunePlane overlay accurately).
     pub unpruned_height: f32,
+    /// For a stump or a felled tree: the tree it was cut from.
+    pub standing: Option<std::sync::Arc<Standing>>,
     /// How much shorter than the recipe's this plant's twigs are, `[0, 1)`: a sapling bears the same needles and leaves as
     /// an old tree, on shorter shoots.
     pub youth: f32,

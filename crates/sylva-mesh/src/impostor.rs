@@ -127,7 +127,7 @@ pub(crate) fn bake_impostor(
         let mut gb = GBuffer::new(cell, cell, ss, view);
         // The sky was measured with the leaves on, so it says nothing about the bare tree.
         gb.sky = (!winter).then_some(Vec4::W);
-        gb.draw(&asset.skeleton_mesh, None, Mat4::IDENTITY, Vec3::ONE, &bark);
+        gb.draw_body(&asset.skeleton_mesh, None, [&bark, &accent]);
         if winter {
             for oi in 0..org.len() {
                 if let Some(p) = asset.prototypes.get(org.proto_id[oi].0 as usize) {
@@ -185,7 +185,7 @@ pub(crate) fn bake_impostor(
     fit_regions(glows, &mut summer, &sun, cell, &light::Stage { center: b.center, ..stage }, [0.0, asset.graph.height().max(0.1)], gain);
     let maps = write_maps(asset, &summer, &sun, size, cell, &b, gain, &alpha);
 
-    let seasonal = recipe.filter(|r| r.foliage.deciduous && !asset.prototypes.is_empty() && !org.is_empty());
+    let seasonal = recipe.filter(|r| r.state == sylva_core::PlantState::Living && r.foliage.deciduous && !asset.prototypes.is_empty() && !org.is_empty());
     let recolour = |to: Season| {
         seasonal.map(|r| {
             let mul = r.foliage.season_multiplier(asset.season, to);

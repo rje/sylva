@@ -47,6 +47,50 @@ impl Season {
     }
 }
 
+/// What a game needs of a plant beside the living one.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PlantState {
+    #[default]
+    Living,
+    /// Long dead: wood without leaves, soft plants dry and brown.
+    Dead,
+    /// What the saw leaves standing. Only for plants with a trunk.
+    Stump,
+    /// The rest of the same tree, lying beside its stump.
+    Felled,
+    /// In winter, with snow on everything that faces up.
+    Snowy,
+}
+
+impl PlantState {
+    pub const ALL: [PlantState; 5] = [Self::Living, Self::Dead, Self::Stump, Self::Felled, Self::Snowy];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Living => "living",
+            Self::Dead => "dead",
+            Self::Stump => "stump",
+            Self::Felled => "felled",
+            Self::Snowy => "snowy",
+        }
+    }
+
+    pub fn parse(s: &str) -> Result<Self, String> {
+        let known = Self::ALL.map(Self::as_str);
+        Self::ALL.into_iter().find(|x| x.as_str() == s.to_ascii_lowercase()).ok_or_else(|| format!("no state is called '{s}'; there are {}", known.join(", ")))
+    }
+
+    pub fn is_cut(self) -> bool {
+        matches!(self, Self::Stump | Self::Felled)
+    }
+
+    /// The season to grow the plant in when `asked` is wanted.
+    pub fn season(self, asked: Season) -> Season {
+        if self == Self::Snowy { Season::Winter } else { asked }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum StyleProfile {
@@ -142,6 +186,9 @@ pub struct SpeciesRecipe {
     pub age: f32,
     #[serde(default)]
     pub season: Season,
+    /// `living`, `dead`, `stump`, `felled` or `snowy`. The last is always in winter. A stump and its felled tree need a trunk.
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub state: PlantState,
     #[serde(default)]
     pub style: StyleProfile,
     #[serde(default)]
@@ -270,6 +317,9 @@ impl SpeciesRecipe {
 
     /// Why no builder can make a plant of this recipe, if so.
     pub fn unbuildable(&self) -> Option<String> {
+        if self.state.is_cut() && !self.has_trunk() {
+            return Some(format!("state = \"{}\" needs a trunk to cut, and {} has none", self.state.as_str(), self.id));
+        }
         let named = |names: &[&str]| self.variant.as_deref().is_some_and(|v| names.contains(&v));
         if self.forb.is_some() || self.assembly.is_some() || self.herb.is_some() {
             return None;
@@ -296,6 +346,17 @@ impl SpeciesRecipe {
             self.solver,
             GrowthSolver::PalubickiSelfOrg | GrowthSolver::ConiferWhorled | GrowthSolver::Excurrent | GrowthSolver::Decurrent
         )
+    }
+
+    /// This recipe in another state, if its plant can be in it.
+    pub fn in_state(mut self, state: PlantState) -> Result<Self, String> {
+        self.state = state;
+        self.unbuildable().map_or(Ok(self), Err)
+    }
+
+    /// Whether a saw leaves a stump of it.
+    pub fn has_trunk(&self) -> bool {
+        self.is_tree() || self.solver == GrowthSolver::Palm
     }
 
     /// The recipe for one individual: height, spread, lean, limb angles and crown shape vary with `seed`.
@@ -572,6 +633,12 @@ pub struct BarkParams {
     /// Subtle base moss tint strength.
     #[serde(default = "default_moss")]
     pub base_moss: f32,
+    /// Young wood, on the cut face of a stump.
+    #[serde(default = "default_wood", skip_serializing_if = "is_default_wood")]
+    pub wood_color: [f32; 3],
+    /// The old wood inside it. The same colour for trees whose heartwood does not show.
+    #[serde(default = "default_heart", skip_serializing_if = "is_default_heart")]
+    pub heart_color: [f32; 3],
 }
 
 fn default_upper_start() -> f32 { 0.4 }
@@ -579,6 +646,10 @@ fn default_roughness() -> f32 { 0.88 }
 fn default_disp() -> f32 { 0.018 }
 fn default_disp_freq() -> f32 { 10.0 }
 fn default_moss() -> f32 { 0.18 }
+fn default_wood() -> [f32; 3] { [0.56, 0.39, 0.22] }
+fn default_heart() -> [f32; 3] { [0.40, 0.235, 0.115] }
+fn is_default_wood(c: &[f32; 3]) -> bool { *c == default_wood() }
+fn is_default_heart(c: &[f32; 3]) -> bool { *c == default_heart() }
 
 /// How far up the sculpted base of a tree reaches, in metres.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]

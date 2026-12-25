@@ -176,7 +176,8 @@ struct GpuMesh {
 type GpuProto = (Option<GpuMesh>, Option<GpuMesh>, Option<GpuMesh>, wgpu::Buffer, u32);
 
 pub struct GpuAsset {
-    skeleton: GpuMesh,
+    /// By material. The builders of soft plants mark some of a body as leaf; it is drawn with the bark all the same.
+    skeleton: [GpuMesh; 3],
     debris: Option<GpuMesh>,
     bones_overlay: GpuMesh,
     identity_inst: wgpu::Buffer,
@@ -846,7 +847,7 @@ impl SylvaRenderer {
     pub fn upload_asset(&self, asset: &GeneratedAsset) -> GpuAsset {
         // Drafts and other programs' models come without measured light; a smooth crown stands in for it.
         let crown = sylva_core::CrownField::measure(asset);
-        let skeleton = upload_lit(&self.device, &asset.skeleton_mesh, crown);
+        let skeleton = [0u8, 1, 2].map(|m| upload_lit(&self.device, &asset.skeleton_mesh.split_by_material(m), crown));
         let bones_overlay = upload_mesh(&self.device, &build_bones_overlay_mesh(&asset.graph.skeleton));
         let identity_inst = self.device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("id_inst"),
@@ -1125,7 +1126,9 @@ impl SylvaRenderer {
             rp.set_bind_group(0, &self.globals_bg_shadow, &[]);
             match repr {
                 Representation::Instanced => {
-                    draw_mesh(&mut rp, &gpu.skeleton, &gpu.identity_inst, 1);
+                    for m in &gpu.skeleton {
+                        draw_mesh(&mut rp, m, &gpu.identity_inst, 1);
+                    }
                     if let Some(ref d) = gpu.debris {
                         draw_mesh(&mut rp, d, &gpu.identity_inst, 1);
                     }
@@ -1213,7 +1216,9 @@ impl SylvaRenderer {
             rp.set_bind_group(1, &gpu.bark_bind, &[]);
             match repr {
                 Representation::Instanced => {
-                    draw_mesh(&mut rp, &gpu.skeleton, &gpu.identity_inst, 1);
+                    let [bark, leaf, accent] = &gpu.skeleton;
+                    draw_mesh(&mut rp, bark, &gpu.identity_inst, 1);
+                    draw_mesh(&mut rp, leaf, &gpu.identity_inst, 1);
                     if let Some(ref d) = gpu.debris {
                         draw_mesh(&mut rp, d, &gpu.identity_inst, 1);
                     }
@@ -1224,6 +1229,7 @@ impl SylvaRenderer {
                     }
                     rp.set_bind_group(0, &self.globals_bg_accent, &[]);
                     rp.set_bind_group(1, &gpu.accent_bind, &[]);
+                    draw_mesh(&mut rp, accent, &gpu.identity_inst, 1);
                     for (_, _, acc, ibuf, cnt) in &gpu.protos {
                         if let Some(m) = acc {
                             draw_mesh(&mut rp, m, ibuf, *cnt);

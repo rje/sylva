@@ -44,6 +44,7 @@ const TOOLS: [Tool; 8] = [
         ("seed", "integer", false, "Another individual of the species"),
         ("age", "number", false, "0.25 to 1.5; 1 is grown up"),
         ("season", "string", false, "spring, summer, autumn or winter"),
+        ("state", "string", false, "dead, stump, felled or snowy; stump and felled need a trunk"),
         ("save_as", "string", false, "Also save the picture as this .png in the working folder"),
     ]),
     ("compare", "Shows two pictures or two recipes side by side, a on the left, and measures how much they differ.", true, &[
@@ -67,6 +68,7 @@ const TOOLS: [Tool; 8] = [
         ("seed", "integer", false, "Another individual of the species"),
         ("age", "number", false, "0.25 to 1.5; 1 is grown up"),
         ("season", "string", false, "spring, summer, autumn or winter"),
+        ("state", "string", false, "dead, stump, felled or snowy; stump and felled need a trunk"),
     ]),
 ];
 const RECIPE: (&str, &str, bool, &str) = ("recipe", "string", true, "Built-in id, or recipe file in the working folder");
@@ -102,6 +104,9 @@ impl Args<'_> {
     fn season(&self) -> Result<Option<Season>> {
         self.text("season")?.map(|s| crate::parse_season(&s)).transpose()
     }
+    fn state(&self) -> Result<Option<sylva_core::PlantState>> {
+        self.text("state")?.map(|s| sylva_core::PlantState::parse(&s).map_err(anyhow::Error::msg)).transpose()
+    }
     fn age(&self) -> Result<Option<f32>> {
         Ok(self.get("age", "a number", Value::as_f64)?.map(|a| (a as f32).clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX)))
     }
@@ -115,6 +120,7 @@ impl Args<'_> {
             seed: self.whole("seed")?,
             age: self.age()?,
             season: self.season()?,
+            state: self.state()?,
         })
     }
 }
@@ -312,12 +318,13 @@ impl Server {
         let mut r = self.recipe(&args.need("recipe")?)?;
         r.age = args.age()?.unwrap_or(r.age);
         r.season = args.season()?.unwrap_or(r.season);
+        crate::set_state(&mut r, args.state()?)?;
         if let Some(t) = args.text("target")? {
             r.target = TargetProfile::parse(&t).context("target must be standard, lod or ue5.7")?;
         }
         let tex_res = args.whole("tex_res")?.unwrap_or(1024);
         ensure!([512, 1024, 2048, 4096].contains(&tex_res), "tex_res must be 512, 1024, 2048 or 4096");
-        let name = args.text("folder")?.unwrap_or_else(|| format!("export/{}", r.id));
+        let name = args.text("folder")?.unwrap_or_else(|| format!("export/{}", crate::folder_of(&r)));
         let dir = self.inside(&name)?;
         let order = Order { target: r.target, usdz: args.yes("usdz")?, gltf: args.yes("gltf")?, ktx2: args.yes("ktx2")?, impostor: None, ue_external_refs: false };
         let asset = crate::generate_hero(&r, args.whole("seed")?.unwrap_or(r.default_seed), r.age, r.season, tex_res as u32);

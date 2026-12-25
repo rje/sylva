@@ -17,6 +17,7 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `default_seed` | whole number | `42` |  |
 | `age` | number | `1.0` |  |
 | `season` | [Season](#season) |  |  |
+| `state` | [PlantState](#plantstate) |  | `living`, `dead`, `stump`, `felled` or `snowy`. The last is always in winter. A stump and its felled tree need a trunk. |
 | `style` | [StyleProfile](#styleprofile) |  |  |
 | `target` | [TargetProfile](#targetprofile) |  |  |
 | `growth` | [GrowthParams](#growthparams) |  |  |
@@ -73,6 +74,16 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 - `"autumn"`
 - `"winter"`
 
+### PlantState
+
+What a game needs of a plant beside the living one.
+
+- `"living"`
+- `"dead"`: Long dead: wood without leaves, soft plants dry and brown.
+- `"stump"`: What the saw leaves standing. Only for plants with a trunk.
+- `"felled"`: The rest of the same tree, lying beside its stump.
+- `"snowy"`: In winter, with snow on everything that faces up.
+
 ### StyleProfile
 
 - `"nanite_realistic"`
@@ -128,6 +139,8 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `displacement_amp` | number | `0.018` | Vertex displacement depth in meters for macro bark relief. |
 | `displacement_freq` | number | `10.0` | Circumferential/longitudinal furrow frequency. |
 | `base_moss` | number | `0.18` | Subtle base moss tint strength. |
+| `wood_color` | 3 numbers | `[0.56, 0.39, 0.22]` | Young wood, on the cut face of a stump. |
+| `heart_color` | 3 numbers | `[0.40, 0.235, 0.115]` | The old wood inside it. The same colour for trees whose heartwood does not show. |
 
 ### CollarParams
 

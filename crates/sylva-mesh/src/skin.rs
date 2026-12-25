@@ -76,7 +76,7 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
             let mut gb = GBuffer::new(c.px.0, c.px.1, SS, c.view);
             gb.layer = Some((base.px.iter().map(|p| p.z).collect(), layer));
             gb.sky = Some(Vec4::W);
-            gb.draw(&asset.skeleton_mesh, None, Mat4::IDENTITY, Vec3::ONE, mats[0]);
+            gb.draw_body(&asset.skeleton_mesh, None, [mats[0], mats[2]]);
             let half = c.view.half + Vec2::splat(layer);
             for i in 0..org.len() {
                 let Some(p) = asset.prototypes.get(org.proto_id[i].0 as usize) else { continue };

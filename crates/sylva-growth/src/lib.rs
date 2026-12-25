@@ -28,6 +28,7 @@ pub fn grow_plant(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season) -
     // Only the newer solvers know what a sapling looks like.
     let least = if matches!(recipe.solver, GrowthSolver::Excurrent | GrowthSolver::Decurrent) { 0.01 } else { 0.2 };
     let age = age.clamp(least, 1.5);
+    let season = recipe.state.season(season);
     let mut graph = match recipe.solver {
         GrowthSolver::PalubickiSelfOrg => palubicki::grow_broadleaf(recipe, seed, age, season),
         GrowthSolver::ConiferWhorled => conifer::grow_conifer(recipe, seed, age, season),
@@ -237,7 +238,7 @@ mod tests {
                 self_prune_light: 0.2, trunk_lean: [0.0; 3], pendulous_whips: 0.0,
                 whip_length: 3.0, exposed_roots: 4,
             },
-            bark: BarkParams { scan: None,
+            bark: BarkParams { scan: None, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
                 style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.07, 0.06, 0.04], upper_color: [0.23, 0.19, 0.15],
                 upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,
@@ -268,6 +269,7 @@ mod tests {
             conifer: None,
             variant: None,
             is_static: false,
+            state: Default::default(),
             wind: Default::default(),
             lod: Default::default(),
             accent_color: None,

@@ -3,7 +3,7 @@
 use crate::impostor::cell_frame;
 use crate::raster::{plant_visibility, BakeMaterial, GBuffer, OrthoView};
 use crate::rays::Scene;
-use glam::{Mat4, Vec2, Vec3, Vec4};
+use glam::{Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
 use sylva_core::GeneratedAsset;
@@ -279,7 +279,7 @@ impl Stage {
                 // Measured with the leaves on, so it says nothing about the bare tree.
                 gb.sky = foliage.then(|| org.sky.get(organ as usize).copied().unwrap_or(Vec4::W));
                 if organ == u32::MAX {
-                    gb.draw(&asset.skeleton_mesh, Some(&tris), Mat4::IDENTITY, Vec3::ONE, mats[0]);
+                    gb.draw_body(&asset.skeleton_mesh, Some(&tris), [mats[0], mats[2]]);
                     continue;
                 }
                 let i = organ as usize;

@@ -665,7 +665,7 @@ def _dress(mesh, made, how, moves):
     about = mesh.get_asset_user_data_of_class(unreal.UsdMeshAssetUserData)
     kinds = {}
     for slot, prims in about.material_slot_to_prim_paths.items():
-        name = str(prims.prim_paths[0]).rsplit("/", 1)[-1]
+        name = str(prims.prim_paths[0]).rsplit("/", 1)[-1].removeprefix("Trunk")
         kinds[slot] = name if name in KINDS else "Bark"
     slots = mesh.static_materials
     for slot, kind in kinds.items():
@@ -789,6 +789,8 @@ def load(folder, thin_parts=None):
         owner = next((t for t in placed if prim == t or prim.startswith(t + "/")), None)
         if mesh is trunk:
             comp = show(TRUNK, mesh, [unreal.Transform()], ALONE, "BlockAll" if manifest["collision"] else "NoCollision")
+        elif prim.endswith("/TrunkAccent"):  # Snow, or the face of a sawn trunk.
+            comp = show("TrunkAccent", mesh, [unreal.Transform()], ALONE)
         elif owner and placed[owner][0]:
             comp = show(prim.rsplit("/", 1)[-1], mesh, *placed[owner])
         elif owner:

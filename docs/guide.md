@@ -30,7 +30,7 @@ Nothing else has to be fetched: recipes and scanned surfaces are inside the prog
 
 ## 2. First picture
 
-    sylva list-species                       # 178 plants on 24 December 2026; --family shrub shows one group, --json is for programs
+    sylva list-species                       # 226 plants on 24 December 2026; --family shrub shows one group, --json is for programs
     sylva render --species english_oak
 
 The picture is `renders/out/english_oak_sheet.png`: the plant from the front and from higher up, its foot, and a close view. One command draws one kind of sheet;
@@ -363,6 +363,24 @@ older numbers. In a strong wind the oak's top may move too far: 2.2 m at 15 m/s.
 Each seed is another individual. The same recipe, seed and version give the same files. `--age` goes from 0.25 to 1.5, where 1 is grown up; young plants are mostly smaller
 versions of the old ones. Always give `--out`, or the next build overwrites the last. The USD file can switch its season; glTF holds the one it was built in.
 
+### Stump, felled, dead, snowy
+
+    sylva render silver_birch --state stump
+    sylva build silver_birch --state felled --seed 7      # to out/silver_birch_felled
+
+| `--state` | What you get | For |
+|---|---|---|
+| `stump` | What stays in the ground after the saw: roots, bark, a cut face with growth rings and heartwood | trees and palms |
+| `felled` | The tree from the same cut up, lying beside the place it stood | trees and palms |
+| `dead` | Woody plants: bare, with bleached bark and a third of the twigs gone. Soft plants, palms, ferns: standing, dry and brown | all |
+| `snowy` | The plant in its winter look with snow on what faces up | all |
+
+**The stump and the felled tree of one seed and age belong together**: put both files at the same place and the tree lies next to its own stump. To fell a tree in a game, swap the living one for
+these two. They do not move in the wind. A recipe can hold the state too, as `state = "dead"` in its first lines. `[broadleaf.bark]`, `[conifer.bark]` and `[palm.bark]` take `wood_color` and `heart_color` for the cut face.
+
+Limits: a felled tree is laid down as it stood, so its crown is not crushed on the lower side and rests on its branches. Snow lies on the plant, not on the ground, and always in the same depth. The USD file
+of a plant in a state holds one season, its own.
+
 ### Packs: many plants from one file
 
     sylva pack temperate --gltf                      # a built-in pack, to out/packs/temperate
@@ -388,6 +406,7 @@ habitat = "Clearings and heaths in full sun."
 species = "downy_oak.toml"     # or a recipe file, as seen from this file
 seeds = [12, 77]               # in place of variants
 season = "summer"
+states = ["living", "stump"]   # one of each for every seed; see the section above
 density_per_100m2 = 0.2        # in place of density_per_ha
 ```
 
@@ -430,7 +449,7 @@ reads and writes only in that folder, starts no other program and uses no networ
   `saguaro_skin` for `[bark]`, and `fly_agaric` as `accent_scan`. All other leaves and bark are drawn by formula and look simpler from close by.
 - Most built-in plants are first versions, made in one night. Expect flaws, also in one that you start from.
 - Far detail levels and impostors differ visibly from the full plant on some species: speckled, ragged or too bright.
-- Growing conditions such as wind-swept, browsed or pollarded do not exist, nor do game states such as stump, felled or burnt.
+- Growing conditions such as wind-swept, browsed or pollarded do not exist, nor do burnt, broken or harvested plants. The states there are have limits of their own: see [section 12](#stump-felled-dead-snowy).
 - Packs share no texture atlases, and no engine importer reads `pack.json` yet: import its folders one by one.
 - A tree at `--tex-res 4096` takes over 100 MB on disk.
 - Tested in engines: Blender and Unreal, both with a few plants. Nothing else. See section 13 of the contract.

@@ -43,6 +43,9 @@ enum Cmd {
         age: Option<f32>,
         #[arg(long)]
         season: Option<String>,
+        /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
+        #[arg(long, value_parser = sylva_core::PlantState::parse)]
+        state: Option<sylva_core::PlantState>,
         /// Target export schema (`standard`, `lod`, or `ue5.7`). Defaults to recipe's `target`.
         #[arg(long)]
         target: Option<String>,
@@ -110,6 +113,9 @@ enum Cmd {
         /// Override season (`spring`, `summer`, `autumn`, or `winter`).
         #[arg(long)]
         season: Option<String>,
+        /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
+        #[arg(long, value_parser = sylva_core::PlantState::parse)]
+        state: Option<sylva_core::PlantState>,
         /// Override canopy density multiplier [0.10..3.20].
         #[arg(long)]
         density: Option<f32>,
@@ -227,6 +233,9 @@ enum Cmd {
         age: Option<f32>,
         #[arg(long)]
         season: Option<String>,
+        /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
+        #[arg(long, value_parser = sylva_core::PlantState::parse)]
+        state: Option<sylva_core::PlantState>,
         /// Walk around the plant by this many degrees.
         #[arg(long, default_value_t = 35.0)]
         turn: f32,
@@ -268,6 +277,9 @@ enum Cmd {
         age: Option<f32>,
         #[arg(long)]
         season: Option<String>,
+        /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
+        #[arg(long, value_parser = sylva_core::PlantState::parse)]
+        state: Option<sylva_core::PlantState>,
         /// Picture to write (default: `<recipe>.png` beside the recipe).
         #[arg(long)]
         out: Option<PathBuf>,
@@ -317,6 +329,18 @@ fn parse_season(s: &str) -> Result<Season> {
 fn parse_target(s: &str) -> Result<TargetProfile> {
     TargetProfile::parse(s)
         .ok_or_else(|| anyhow::anyhow!("Unknown target '{s}' (expected standard/lod/ue5.7)"))
+}
+
+fn set_state(r: &mut SpeciesRecipe, state: Option<sylva_core::PlantState>) -> Result<()> {
+    if let Some(state) = state {
+        *r = r.clone().in_state(state).map_err(anyhow::Error::msg)?;
+    }
+    Ok(())
+}
+
+/// What the files of a plant are kept under where nobody gives a name.
+fn folder_of(r: &SpeciesRecipe) -> String {
+    if r.state == Default::default() { r.id.clone() } else { format!("{}_{}", r.id, r.state.as_str()) }
 }
 
 fn check_tex_res(tex_res: u32) -> Result<()> {
@@ -467,7 +491,7 @@ fn main() -> Result<()> {
                 review::make(&dir, &limits.exemplars, &only, trial)?;
             }
         }
-        Cmd::Views { species, only, light, seed, age, season, turn, size, tex_res, out } => {
+        Cmd::Views { species, only, light, seed, age, season, state, turn, size, tex_res, out } => {
             use sylva_verify::views::{Light, fixed};
             let light = match light.as_str() {
                 "front" => Light::Front,
@@ -480,6 +504,7 @@ fn main() -> Result<()> {
             for id in &species {
                 let mut r = load_from_path_or_id(id)?;
                 r.age = age.unwrap_or(r.age);
+                set_state(&mut r, state)?;
                 let season = season.as_deref().map(parse_season).transpose()?.unwrap_or(r.season);
                 let opts = MeshOptions::hero_with_tex(tex_res).without_lods();
                 let asset = sylva_verify::generate_as(&r, seed.unwrap_or(r.default_seed), season, opts);
@@ -487,7 +512,7 @@ fn main() -> Result<()> {
                 for shot in fixed(&asset, turn.to_radians(), light) {
                     if only.is_empty() || only.iter().any(|o| o == shot.name) {
                         let img = renderer.render_supersampled(&gpu, &shot.camera, size, size, 2, &shot.settings)?;
-                        img.save(out.join(format!("{}_{}.png", r.id, shot.name)))?;
+                        img.save(out.join(format!("{}_{}.png", folder_of(&r), shot.name)))?;
                     }
                 }
             }
@@ -505,10 +530,10 @@ fn main() -> Result<()> {
             println!("Start with [growth] height and crown_radius. [individuals], if there is one, holds the ranges that other seeds draw from:");
             println!("change both. The comments in the file explain the fields; docs/guide.md shows the whole way.");
         }
-        Cmd::Watch { recipe, view, size, tex_res, seed, age, season, out, once } => {
+        Cmd::Watch { recipe, view, size, tex_res, seed, age, season, state, out, once } => {
             anyhow::ensure!((128..=8192).contains(&tex_res) && tex_res.is_power_of_two(), "--tex-res must be a power of two in 128..=8192");
             anyhow::ensure!((64..=4096).contains(&size), "--size must be from 64 to 4096");
-            let shot = watch::Shot { view, size, tex_res, seed, age, season: season.as_deref().map(parse_season).transpose()? };
+            let shot = watch::Shot { view, size, tex_res, seed, age, state, season: season.as_deref().map(parse_season).transpose()? };
             watch::run(&recipe, &out.unwrap_or_else(|| recipe.with_extension("png")), &shot, once)?;
         }
         Cmd::Mcp { folder } => mcp::serve(&folder, std::io::stdin().lock(), std::io::stdout().lock())?,
@@ -545,12 +570,13 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Build { species, seed, age, season, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
+        Cmd::Build { species, seed, age, season, state, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
             check_tex_res(tex_res)?;
             if no_impostor && force_impostor {
                 anyhow::bail!("--no-impostor and --force-impostor are mutually exclusive");
             }
             let mut recipe = load_from_path_or_id(&species)?;
+            set_state(&mut recipe, state)?;
             let s = seed.unwrap_or(recipe.default_seed);
             let a = if let Some(raw_a) = age {
                 let c = raw_a.clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX);
@@ -592,7 +618,7 @@ fn main() -> Result<()> {
             recipe.season = sea;
             recipe.target = tgt;
             let asset = generate_hero(&recipe, s, a, sea, tex_res);
-            let out_dir = out.unwrap_or_else(|| PathBuf::from(format!("out/{}", recipe.id)));
+            let out_dir = out.unwrap_or_else(|| PathBuf::from("out").join(folder_of(&recipe)));
             let impostor = if no_impostor { Some(false) } else { force_impostor.then_some(true) };
             let (rep, spent) = export::write(&asset, &recipe, &export::Order { target: tgt, usdz, gltf, ktx2, impostor, ue_external_refs }, &out_dir)?;
             for p in rep.files.iter().filter(|p| p.extension().is_some_and(|e| e == "gltf")) {
@@ -646,7 +672,7 @@ fn main() -> Result<()> {
             let done = pack::run(&pack, &out.unwrap_or_else(|| PathBuf::from("out/packs").join(name)), &options, &pack::program()?)?;
             anyhow::ensure!(done.failed.is_empty(), "{} not built: {}", done.failed.len(), done.failed.join(", "));
         }
-        Cmd::Render { species, all, seed, age, season, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
+        Cmd::Render { species, all, seed, age, season, state, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
             check_tex_res(tex_res)?;
             let apply_render_overrides = |r: &mut SpeciesRecipe| -> Result<()> {
                 if let Some(a) = age {
@@ -657,6 +683,7 @@ fn main() -> Result<()> {
                     r.age = c;
                 }
                 if let Some(ref st) = season { r.season = parse_season(st)?; }
+                set_state(r, state)?;
                 if let Some(d) = density {
                     let c = d.clamp(sylva_core::CANOPY_DENSITY_MIN, sylva_core::CANOPY_DENSITY_MAX);
                     if (c - d).abs() > 1e-5 {

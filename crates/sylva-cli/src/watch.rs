@@ -19,12 +19,14 @@ pub struct Shot {
     pub seed: Option<u64>,
     pub age: Option<f32>,
     pub season: Option<Season>,
+    pub state: Option<sylva_core::PlantState>,
 }
 
 /// Grows a plant without its detail levels. A recipe can ask for something no builder can make; that is an error, not the end.
 pub fn grow(recipe: &SpeciesRecipe, shot: &Shot) -> Result<GeneratedAsset> {
     let mut r = recipe.clone();
     r.age = shot.age.unwrap_or(r.age);
+    crate::set_state(&mut r, shot.state)?;
     let season = shot.season.unwrap_or(r.season);
     let opts = MeshOptions::hero_with_tex(shot.tex_res).without_lods();
     caught(|| sylva_verify::generate_as(&r, shot.seed.unwrap_or(r.default_seed), season, opts))

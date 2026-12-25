@@ -210,6 +210,17 @@ impl GBuffer {
     }
 
     /// Rasterise `mesh` (optionally only the listed triangle ids) under `xf`.
+    /// A body: bark, and what the accent material covers of it, such as snow or a sawn face.
+    pub fn draw_body(&mut self, mesh: &MeshData, tris: Option<&[u32]>, [bark, accent]: [&BakeMaterial; 2]) {
+        if !mesh.mat_ids.contains(&2) {
+            return self.draw(mesh, tris, Mat4::IDENTITY, Vec3::ONE, bark);
+        }
+        let all: Vec<u32> = tris.map_or_else(|| (0..mesh.triangle_count() as u32).collect(), <[u32]>::to_vec);
+        let (cover, wood): (Vec<u32>, Vec<u32>) = all.into_iter().partition(|t| mesh.mat_ids[mesh.indices[*t as usize * 3] as usize] == 2);
+        self.draw(mesh, Some(&wood), Mat4::IDENTITY, Vec3::ONE, bark);
+        self.draw(mesh, Some(&cover), Mat4::IDENTITY, Vec3::ONE, accent);
+    }
+
     pub fn draw(&mut self, mesh: &MeshData, tris: Option<&[u32]>, xf: Mat4, tint: Vec3, mat: &BakeMaterial) {
         let nrm = glam::Mat3::from_mat4(xf).inverse().transpose();
         let to_px = self.projection() * Affine3A::from_mat4(xf);

@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
-use sylva_core::{AGE_MAX, AGE_MIN, Season, SpeciesRecipe, TargetProfile};
+use sylva_core::{AGE_MAX, AGE_MIN, PlantState, Season, SpeciesRecipe, TargetProfile};
 use sylva_verify::inputs::hex;
 
 /// Version of `pack.json`; docs/05-delivery-contract.md, section 15, says what it promises.
@@ -74,6 +74,8 @@ struct Entry {
     /// In place of `seeds`: this many, counted up from the recipe's own.
     variants: Option<u64>,
     season: Option<Season>,
+    /// `living`, `dead`, `stump`, `felled`, `snowy`: one plant of each for every age and seed.
+    states: Option<Vec<PlantState>>,
     layer: Option<Layer>,
     density_per_ha: Option<f64>,
     density_per_100m2: Option<f64>,
@@ -110,6 +112,8 @@ struct Variant {
     seed: u64,
     age: f32,
     season: Season,
+    #[serde(default)]
+    state: PlantState,
     #[serde(flatten)]
     size: Size,
     bytes: u64,
@@ -216,6 +220,13 @@ impl Entry {
         Ok(ages)
     }
 
+    /// The recipe in each state asked for.
+    fn states(&self, recipe: SpeciesRecipe) -> Result<Vec<SpeciesRecipe>> {
+        let states = self.states.clone().unwrap_or_else(|| vec![recipe.state]);
+        ensure!(!states.is_empty(), "`states` is empty");
+        states.into_iter().map(|s| recipe.clone().in_state(s).map_err(anyhow::Error::msg)).collect()
+    }
+
     fn density_per_ha(&self) -> Result<Option<f64>> {
         ensure!(self.density_per_ha.is_none() || self.density_per_100m2.is_none(), "give `density_per_ha` or `density_per_100m2`, not both");
         let density = self.density_per_ha.or(self.density_per_100m2.map(|d| d * 100.0));
@@ -240,13 +251,16 @@ fn plan(pack: &str, options: &Options, program: &str) -> Result<(Listing, Vec<Jo
             let (text, mut recipe) = entry.recipe(&home)?;
             recipe.season = entry.season.or(asked.season).unwrap_or(recipe.season);
             recipe.target = options.target.unwrap_or(recipe.target);
-            for age in entry.ages(&recipe)? {
-                for seed in entry.seeds(&recipe)? {
-                    let season = recipe.season.as_str();
-                    let folder = format!("{}_seed{seed}_age{:03.0}_{season}", recipe.id, age * 100.0);
-                    ensure!(folders.insert(folder.clone()), "{folder} is in the pack twice");
-                    let made_from = hex(format!("{program}\n{options:?}\n{seed}\n{age:?}\n{season}\n{text}").as_bytes());
-                    jobs.push(Job { plant, folder, seed, recipe: SpeciesRecipe { age, ..recipe.clone() }, made_from });
+            for recipe in entry.states(recipe.clone())? {
+                for age in entry.ages(&recipe)? {
+                    for seed in entry.seeds(&recipe)? {
+                        let season = recipe.state.season(recipe.season).as_str();
+                        let state = if recipe.state == PlantState::Living { String::new() } else { format!("_{}", recipe.state.as_str()) };
+                        let folder = format!("{}_seed{seed}_age{:03.0}_{season}{state}", recipe.id, age * 100.0);
+                        ensure!(folders.insert(folder.clone()), "{folder} is in the pack twice");
+                        let made_from = hex(format!("{program}\n{options:?}\n{seed}\n{age:?}\n{season}{state}\n{text}").as_bytes());
+                        jobs.push(Job { plant, folder, seed, recipe: SpeciesRecipe { age, ..recipe.clone() }, made_from });
+                    }
                 }
             }
             plants.push(Plant {
@@ -328,7 +342,8 @@ fn build(job: &Job, options: &Options, out: &Path, ours: bool) -> Result<Variant
         folder: job.folder.clone(),
         seed: job.seed,
         age: job.recipe.age,
-        season: job.recipe.season,
+        season: job.recipe.state.season(job.recipe.season),
+        state: job.recipe.state,
         size,
         bytes: files.iter().map(|f| f.bytes).sum(),
         made_from: job.made_from.clone(),

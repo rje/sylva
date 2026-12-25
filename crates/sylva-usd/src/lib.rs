@@ -189,6 +189,7 @@ pub fn export_asset_with_options(
     let has_debris = !asset.debris_mesh.is_empty();
     let debris_path = layers_dir.join("debris.usdc");
     let has_accent = asset.prototypes.iter().any(|p| !p.accent.is_empty())
+        || asset.skeleton_mesh.mat_ids.contains(&2)
         || asset
             .lods
             .as_ref()
@@ -600,13 +601,14 @@ fn build_manifest_json(
     let emitted_bone_count = if recipe.is_static { 0 } else { asset.graph.skeleton.len() };
     let impostor = sylva_core::impostor(asset, recipe).filter(|_| maps.atlas);
     let mut manifest = serde_json::json!({
-        "schema_version": "2.2",
+        "schema_version": "2.3",
         "species_id": asset.species_id,
         "display_name": asset.display_name,
         "family": recipe.family,
         "solver": solver_snake,
         "seed": asset.seed,
         "season": asset.season.as_str(),
+        "state": recipe.state.as_str(),
         "age": recipe.age,
         "target": tgt_str,
         "height_m": height_m,
@@ -627,7 +629,7 @@ fn build_manifest_json(
         "lod_alpha_threshold": if uses_alpha_cards { sylva_core::ALPHA_CUTOFF } else { 0.0 },
         "has_accent": has_accent,
         "deciduous": recipe.foliage.deciduous,
-        "seasons": ["spring", "summer", "autumn", "winter"],
+        "seasons": seasons_of(asset, recipe).iter().map(|s| s.as_str()).collect::<Vec<_>>(),
         "texture_res_bark": asset.textures.bark_albedo.width,
         "texture_res_leaf": asset.textures.leaf_albedo.width,
         "normal_convention": "opengl_y_up",
@@ -2149,6 +2151,11 @@ fn write_prototypes_layer(asset: &GeneratedAsset, accent_base: glam::Vec3, path:
     Ok(())
 }
 
+/// The seasons that the files can switch between. A dead, cut or snowy plant keeps the one it was built in.
+fn seasons_of<'a>(asset: &'a GeneratedAsset, recipe: &SpeciesRecipe) -> &'a [Season] {
+    if recipe.state == sylva_core::PlantState::Living { &Season::ALL } else { std::slice::from_ref(&asset.season) }
+}
+
 fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: TargetProfile, ue_external_refs: bool, path: &Path) -> Result<()> {
     let mut data = sdf::Data::new();
     let assembly_name = "Assembly";
@@ -2178,6 +2185,11 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: Targe
     }
     if has_wood {
         kids.push("TrunkAndBoughs");
+    }
+    // What lies on the trunk or was sawn through it: snow, the face of a stump.
+    let cover = asset.skeleton_mesh.split_by_material(2);
+    if !cover.is_empty() {
+        kids.push("TrunkAccent");
     }
     kids.push("Looks");
     if has_protos {
@@ -2215,10 +2227,16 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: Targe
 
     // TrunkAndBoughs mesh (omitted cleanly when non-woody species has 0 trunk triangles!)
     if has_wood {
+        let mut bark = MeshData::default();
+        if !cover.is_empty() {
+            for m in [0, 1] {
+                bark.append(&asset.skeleton_mesh.split_by_material(m));
+            }
+        }
         write_mesh_prim(
             &mut data,
             &format!("{root_path}/TrunkAndBoughs"),
-            &asset.skeleton_mesh,
+            if cover.is_empty() { &asset.skeleton_mesh } else { &bark },
             MeshLinks {
                 material: Some(&format!("{looks_path}/Bark")),
                 skeleton: has_skel.then_some(&*skel_path),
@@ -2227,6 +2245,10 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: Targe
             false,
             Some(asset.bark_tint),
         )?;
+    }
+    if !cover.is_empty() {
+        let links = MeshLinks { material: Some(&format!("{looks_path}/Accent")), skeleton: has_skel.then_some(&*skel_path), skel_weights: has_skel };
+        write_mesh_prim(&mut data, &format!("{root_path}/TrunkAccent"), &cover, links, true, Some(glam::Vec3::splat(sylva_core::ACCENT_REF)))?;
     }
 
     if has_protos {
@@ -2843,7 +2865,8 @@ fn write_root_entry_layer(
     let mut rprops = Vec::new();
     add_attr(&mut data, &rpath, "sylva:species", "string", Value::String(asset.species_id.clone()), true, &mut rprops)?;
     add_attr(&mut data, &rpath, "sylva:seed", "uint64", Value::Uint64(asset.seed), true, &mut rprops)?;
-    add_attr(&mut data, &rpath, "sylva:season", "string", Value::String(recipe.season.as_str().to_string()), true, &mut rprops)?;
+    add_attr(&mut data, &rpath, "sylva:season", "string", Value::String(asset.season.as_str().to_string()), true, &mut rprops)?;
+    add_attr(&mut data, &rpath, "sylva:state", "string", Value::String(recipe.state.as_str().to_string()), true, &mut rprops)?;
     add_attr(&mut data, &rpath, "sylva:age", "float", Value::Float(recipe.age), true, &mut rprops)?;
     add_attr(&mut data, &rpath, "sylva:target", "string", Value::String(tgt_str.to_string()), true, &mut rprops)?;
     add_attr(&mut data, &rpath, "sylva:recipePath", "string", Value::String("./recipe.toml".to_string()), true, &mut rprops)?;
@@ -2904,10 +2927,10 @@ fn write_root_entry_layer(
     let vset_path = format!("{rpath}{{season=}}");
     data.create_spec(sdf::Path::new(&vset_path).unwrap(), SpecType::VariantSet).add(
         ChildrenKey::VariantChildren,
-        Value::TokenVec(vec!["spring".into(), "summer".into(), "autumn".into(), "winter".into()]),
+        Value::TokenVec(seasons_of(asset, recipe).iter().map(|s| tf::Token::from(s.as_str())).collect()),
     );
 
-    for s in Season::ALL {
+    for s in seasons_of(asset, recipe).iter().copied() {
         let vpath = format!("{rpath}{{season={}}}", s.as_str());
         data.create_spec(sdf::Path::new(&vpath).unwrap(), SpecType::Variant);
         let mut vp = Vec::new();
@@ -2926,6 +2949,9 @@ fn write_root_entry_layer(
         add_attr(&mut data, &vpath, "sylva:seasonT", "float", Value::Float(t), true, &mut vp)?;
         add_attr(&mut data, &vpath, "sylva:leafTint", "color3f", Value::Vec3f(gf::vec3f(col.x, col.y, col.z)), true, &mut vp)?;
         finish_props(&mut data, &vpath, vp);
+        if recipe.state != sylva_core::PlantState::Living {
+            continue;
+        }
 
         // Normalized chromatic multipliers <= 1.0 (zero bright-leaf channel clipping!)
         let (rx, ry, rz) = match s {
@@ -3331,7 +3357,7 @@ mod tests {
                 self_prune_light: 0.2, trunk_lean: [0.0; 3], pendulous_whips: 0.0,
                 whip_length: 2.0, exposed_roots: 4,
             },
-            bark: BarkParams { scan: None,
+            bark: BarkParams { scan: None, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
                 style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.08, 0.06, 0.04], upper_color: [0.22, 0.18, 0.14],
                 upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,
@@ -3362,6 +3388,7 @@ mod tests {
             conifer: None,
             variant: None,
             is_static: false,
+            state: Default::default(),
             wind: Default::default(),
             lod: Default::default(),
             accent_color: None,
@@ -3498,7 +3525,7 @@ mod tests {
                 self_prune_light: 0.2, trunk_lean: [0.0; 3], pendulous_whips: 0.0,
                 whip_length: 2.0, exposed_roots: 4,
             },
-            bark: BarkParams { scan: None,
+            bark: BarkParams { scan: None, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
                 style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.08, 0.06, 0.04], upper_color: [0.22, 0.18, 0.14],
                 upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,
@@ -3529,6 +3556,7 @@ mod tests {
             conifer: None,
             variant: None,
             is_static: false,
+            state: Default::default(),
             wind: Default::default(),
             lod: Default::default(),
             accent_color: None,
