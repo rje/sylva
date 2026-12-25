@@ -1,0 +1,149 @@
+species = "Elaeagnus angustifolia"
+genus = "Elaeagnus"
+name = "Russian olive"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "River banks, salty flats, dunes and dry steppe from southern Russia and Turkey to Central Asia and Mongolia; planted as a windbreak and run wild along rivers in western North America."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "A low, irregular, often leaning tree, or a big shrub with several stems, about as wide as tall. Seen from a distance the whole crown is silver-grey, loose above, and hangs low, often to the ground."
+branching = "Trunk short and crooked, dividing low into spreading limbs that arch over; shoots hang at their ends. Young twigs are silver with scales, turn shining red-brown, and carry stout thorns."
+bark = "Dark brown, thin, in long ridges that come off in fibrous strips; smooth and red-brown on limbs."
+leaves = "Narrow and lance-shaped, 4 to 9 cm long and 1 to 2.5 cm wide, without teeth, widest near or below the middle, soft; grey-green above, bright silver below, both sides covered in tiny scales. Short silver stalks. Alternate."
+flowers_fruit = "May to June: small, very fragrant flowers in ones to threes in the leaf axils, silver outside and yellow inside, with four points. August to October: hanging, olive-shaped, mealy fruit about 1 to 1.5 cm long, silver-yellow to orange-brown or red."
+seasons = "April to May: silver leaves. June: yellow flowers and heavy scent. August to October: fruit. The leaves fall grey-green, late, without much colour. Winter: bare, dark, thorny crown, with dry fruit still hanging."
+recognise = ["silver-grey foliage all over the tree", "narrow leaves with silver scales", "small yellow four-pointed flowers along silver shoots, or little mealy olives", "dark, shreddy, leaning trunk and thorns"]
+confused_with = "Olive tree has opposite, leathery leaves, pale grey bark, no thorns and stays green; sea buckthorn has narrower leaves and dense orange berries; white willow has toothed leaves and no scales."
+
+[build]
+closest = "olive_tree"
+parts = ["trunk", "leaf", "flower", "fruit", "spine"]
+hard = "The glitter of the scales; bark in loose fibrous strips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/365293933"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/666927825/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "bf36711d593e9c377ffc5c142502891c4971cb123fa13a7699bdbe0874eb178b"
+width = 768
+height = 1024
+note = "Open-grown tree on dry ground: silver-grey, loose above, hanging low at the sides."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/419286382"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/772676363/large.jpg"
+license = "CC BY 4.0"
+author = "Oleg Kosterin (oleg_kosterin)"
+sha256 = "693699bcd44bb04bebb38985402c16f24518342e0382fb251645f33ebc736e79"
+width = 1024
+height = 683
+note = "Old tree as wide as tall, pale grey-green, in billows down to the grass."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/93011882"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/154092037/large.jpg"
+license = "CC BY 4.0"
+author = "Amelia Tauber (antrozousamelia)"
+sha256 = "834128ee5af0f4ee194a5dcfb065ce77283f1bcf315a0591ce1ee58223987d20"
+width = 768
+height = 1024
+note = "Thick leaning limb with dark brown bark in long ridges that come off in fibrous strips."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/370865841"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/677564182/large.jpg"
+license = "CC BY 4.0"
+author = "Indio Brown (rbi_consultants)"
+sha256 = "a8544ebc18d0c9c7a87a188f196cf948d100d2e4da5c7be5c11c1943c9f7d09f"
+width = 1024
+height = 577
+note = "Narrow, lance-shaped, silver-grey leaves without teeth on silver shoots."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/44034537"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69821648/large.jpg"
+license = "CC BY 4.0"
+author = "Tamberly Conway (tkconway)"
+sha256 = "c7a2553051df6df3c28a178b7013150ddd315e66334f593d55210d956f513ec6"
+width = 768
+height = 1024
+note = "Hanging silver shoots in flower: small yellow four-pointed stars in the leaf axils."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/62197318"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/99624887/large.jpg"
+license = "CC BY 4.0"
+author = "abogomazova (abogomazova)"
+sha256 = "534f9955c32017984a0f336b10b3fab24fd97fb6eb4418810c530388a0d7715d"
+width = 1024
+height = 1024
+note = "Dark red ripe fruit the size of a small olive on short stalks among silver leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/262422687"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/471429469/large.jpeg"
+license = "CC BY 4.0"
+author = "Clément Maouche (clementm)"
+sha256 = "b084c2945a4eec52a032d7c072dd9066c791baaa83832f745643aab07234c6be"
+width = 1024
+height = 683
+note = "Bare winter twigs, shining red-brown, with stout pointed thorns."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.7
+max = 11.0
+source = "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia"
+quote = "a thorny tree growing to 11 metres (35 feet) in height [the lower end is 12 ft from https://plants.ces.ncsu.edu/plants/elaeagnus-angustifolia/: \"Height: 12 ft. 0 in. - 30 ft. 0 in.\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.7
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/elaeagnus-angustifolia/"
+quote = "Width: 12 ft. 0 in. - 20 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia"
+quote = "lanceolate, 4–9 centimetres"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia"
+quote = "long and 1–2.5 cm"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.017
+source = "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia"
+quote = "a small cherry-like drupe 1–1.7 cm"
+
+[[trait]]
+name = "thorn_length"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Elaeagnus_angustifolia"
+quote = "The branches have thorns that can be 2–7 cm [marked there as lacking a citation]"

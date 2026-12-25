@@ -1,0 +1,141 @@
+# Russian olive (Elaeagnus angustifolia). Low thorny tree, silver all over from narrow scaly leaves; dark shreddy bark; small yellow flowers; mealy silver-yellow fruit.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/russian_olive.toml.
+
+id = "russian_olive"
+display_name = "Russian Olive (Elaeagnus angustifolia)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 35926
+age = 1.0
+season = "summer"
+
+[growth]
+height = 6.6
+crown_radius = 2.75
+crown_base = 0.15
+trunk_radius = 0.11
+pipe_exponent = 2.22              # Pipe Model taper exponent [2.0..2.6]
+root_flare = 0.4
+flare_lobes = 6                   # buttress flute lobe count [3..12]
+apical_dominance = 0.38           # leader bias [0.1..0.98]
+phototropism = 0.30               # upward light-seeking bias [0..1]
+gravitropism = 0.10               # +upward / -weeping gravity bias [-0.5..0.8]
+gnarl = 0.62
+branch_angle_deg = 52.0           # lateral fork angle (deg)
+branch_angle_var_deg = 18.0       # fork angle jitter (deg)
+epochs = 8                        # growth solver iterations
+max_branches = 640
+max_order = 4                     # max branching order [1..5]
+self_prune_light = 0.20           # light threshold for inner twig pruning [0..1]
+trunk_lean = [0.14, 0, -0.05]
+exposed_roots = 2
+
+[wind]
+sway = 0.18                       # how far the plant swings (m)
+rate = 0.45                       # swings per second
+gust = 0.35                       # strength of gusts [0..1]
+
+[bark]
+style = "willow_ridged"
+base_color = [0.16, 0.105, 0.08]
+crevice_color = [0.05, 0.035, 0.028]
+upper_color = [0.13, 0.07, 0.05]
+upper_transition_t = 0.50         # normalized height of base->upper blend [0..1]
+roughness = 0.9
+displacement_amp = 0.011
+displacement_freq = 8
+base_moss = 0.08                  # basal moss blend [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 9
+seamless = 1
+
+[foliage]
+leaf_shape = "willow_lanceolate"
+deciduous = true
+prototype_count = 16              # unique twig/spray prototypes [4..32]
+leaves_per_prototype = 62
+leaf_length = 0.064
+leaf_width = 0.0145
+twig_length = 0.42
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.23, 0.275, 0.215]
+spring_color = [0.24, 0.3, 0.2]
+autumn_color = [0.3, 0.31, 0.19]
+sss_color = [0.34, 0.42, 0.24]
+roughness = 0.5
+twig_color = [0.38, 0.37, 0.32]
+
+[broadleaf.crown]
+fork = 0.6
+limbs = [5, 7]
+limb_rise = [0.95, 0.95]
+limb_reach = [0.6, 0.9]
+billow_size = [0.18, 0.32]
+gaps = 0.14
+inner = 0.16
+skirt = [1.15, 0.15]
+tip_radius = 0.004
+arch = 0.3
+belt = 0.36
+dome = 0.4
+billows = 28
+trunks = [1, 2]
+part = 0
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.3, 0.6]
+radius = [0.0026, 0.0013]
+wander = 0.1
+leaf_angle = 48
+leaf_hang = 0.32
+flat = 0.1
+thorns = { length = [0.02, 0.045], every = 1.6, color = [0.2, 0.11, 0.07] }
+
+[broadleaf.leaf]                  # narrow, untoothed, silver scales on both sides
+outline = { rows = [[0, 0, 0], [0.08, 0.07, 0.42], [0.25, 0.25, 0.85], [0.45, 0.45, 1.0], [0.68, 0.68, 0.84], [0.87, 0.87, 0.46], [1.0, 1.0, 0]] }
+petiole = 0.007
+petiole_color = [0.42, 0.43, 0.36]
+fold = [0.05, 0.3]
+sag = [0.03, 0.22]
+under = [0.54, 0.57, 0.51]
+veins = [6, 1.0, 0.12]
+
+[[broadleaf.fruit]]               # small mealy olives under silver scales
+kind = "drupe"
+length = 0.0135
+width = 0.0095
+count = [1, 2]
+stalk = 0.005
+every = 11
+chance = 0.6
+everywhere = 0.6
+summer = [0.42, 0.42, 0.24]
+autumn = [0.55, 0.36, 0.12]
+winter = [0.4, 0.25, 0.1]
+
+[[broadleaf.fruit]]               # yellow four-pointed flowers in the leaf axils
+kind = "blossom"
+hold = "loose"
+length = 0.0052
+width = 0.0036
+petals = 4
+cup = 0.3
+count = [1, 3]
+stalk = 0.004
+every = 34
+chance = 0.75
+everywhere = 0.9
+spring = [0.82, 0.6, 0.1]
+center = [0.7, 0.48, 0.1]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [5.0, 8.6]
+crown_radius = [2.1, 3.0]
+trunk_radius = [0.085, 0.155]
+leaf_length = [0.05, 0.08]
+leaf_width = [0.0115, 0.018]
+petiole_length = [0.005, 0.009]
