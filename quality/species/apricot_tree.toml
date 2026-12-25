@@ -1,0 +1,146 @@
+species = "Prunus armeniaca"
+genus = "Prunus"
+name = "Apricot"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Dry, sunny, stony slopes of Central Asia; grown in orchards and gardens from there to the Mediterranean and beyond, and often run wild on banks and roadsides."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A small tree with a short trunk that soon divides into a few crooked limbs, and a dense, rounded, spreading crown about as wide as the tree is tall. Old trees are wide and irregular, often leaning; young ones stand upright like a vase."
+branching = "A few sturdy, tortuous main limbs rise at 40 to 60 degrees and bow outward. Branches carry many short stubby spurs; young shoots are long, smooth and shining red-brown."
+bark = "Smooth, shining and red-brown on young wood with pale pores; grey-brown to nearly black on trunk and limbs, with rough, long, shallow cracks and ridges."
+leaves = "Broadly egg-shaped to nearly round, 5 to 9 cm long and almost as wide, with a rounded foot and a sudden short point, finely and evenly toothed; deep shining green above, a little paler below. They dangle on long, thin, dark red stalks, often with their halves folded up."
+flowers_fruit = "March to April, before the leaves: white to pale pink flowers of five round petals in dark red cups, single or in pairs, sitting close on the bare shoots. June to August: velvety, round, yellow to orange fruit with a groove down one side, often reddened by the sun."
+seasons = "March to April: flowers on bare wood. April: leaves, reddish when they open. June to August: ripe fruit. October: leaves turn yellow, orange or red and fall. Winter: bare, dark, twiggy crown."
+recognise = ["broad, nearly round leaves with a sudden point, hanging on red stalks", "orange velvety fruit with a groove, close to the branch", "pale flowers in red cups on bare wood, without stalks", "low rounded crown on dark crooked limbs"]
+confused_with = "Peach has long narrow leaves and pink flowers; Japanese apricot (Prunus mume) has a longer drawn-out leaf tip and green young shoots; plums have narrower leaves on short green stalks and smooth fruit with a bloom."
+
+[build]
+closest = "peach_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Leaves that dangle with halves folded; velvet on the fruit; flowers that sit on the wood without a stalk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/177687677"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/309075368/large.jpeg"
+license = "CC0 1.0"
+author = "ÖkopatóPál (termeszet1)"
+sha256 = "096eb5d91c8b9a8f8afe44bf87534265cabaf3c12f5063396c7c4b0a6fc52c34"
+width = 768
+height = 1024
+note = "Grown tree beside a sandy track: broken, rounded, dark green crown nearly to the ground on a short leaning trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/345067885"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/628804080/large.jpg"
+license = "CC BY 4.0"
+author = "Юрий Данилевский (Yuriy Danilevsky) (yuriydanilevsky)"
+sha256 = "38712be86d7847f3ba90ee26d0cdf725e8b9df4dd27c7e11c42f0c917d7d44c9"
+width = 1024
+height = 683
+note = "Old tree in early spring: several dark crooked limbs from near the ground and a wide dome of fine twigs in bud."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/78884592"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/129146370/large.jpg"
+license = "CC BY 4.0"
+author = "Roman (efarilis)"
+sha256 = "a6607011ccc2c0cfdb8dc726eea063a0dd8d291e4e5a8a591306dc12ac9b7d16"
+width = 1024
+height = 724
+note = "Limb with rough grey-brown bark, warts and short spurs, and green fruit just set beside opening leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/177687677"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/309075435/large.jpeg"
+license = "CC0 1.0"
+author = "ÖkopatóPál (termeszet1)"
+sha256 = "91d9b6249838a51da8c354b6dbc08a8bd7a501810734049f6c9b41bb444b950e"
+width = 768
+height = 1024
+note = "Broad, nearly round leaves with a sudden point and fine teeth, hanging on long dark red stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/298592525"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/537864414/large.jpg"
+license = "CC BY 4.0"
+author = "Emma (falcofous)"
+sha256 = "37197da64209135ec479bbb92d9be9f4aa3cf9bc8a981acef06003952a1f4d53"
+width = 768
+height = 1024
+note = "Ripe orange fruit with a groove, close to a dark twig among drooping folded leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/150954357"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/260386143/large.jpeg"
+license = "CC BY 4.0"
+author = "Bob (bobglen)"
+sha256 = "82af93823c1c6536263cfe01f8dc5da15f592d11e773294f27a0d68c52edebbd"
+width = 1024
+height = 616
+note = "Pale flowers with five round petals in dark red cups, crowded along bare wood."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 6.1
+max = 12.0
+source = "https://en.wikipedia.org/wiki/Prunus_armeniaca"
+quote = "Prunus armeniaca is a small tree, 8–12 m (26–39 ft) tall [the lower end is 20 ft from https://www.treesandshrubsonline.org/articles/prunus/prunus-armeniaca/: \"A round-headed, deciduous tree 20 to 30 ft high\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 12.2
+source = "https://plants.ces.ncsu.edu/plants/prunus-armeniaca/"
+quote = "Width: 20 ft. 0 in. - 40 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Prunus_armeniaca"
+quote = "5–9 cm (2.0–3.5 in) long and 4–8 cm (1.6–3.1 in) wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://en.wikipedia.org/wiki/Prunus_armeniaca"
+quote = "5–9 cm (2.0–3.5 in) long and 4–8 cm (1.6–3.1 in) wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.012
+max = 0.0254
+source = "https://www.treesandshrubsonline.org/articles/prunus/prunus-armeniaca/"
+quote = "stalk up to 1 in. long [converted; the lower end is judged from the photos]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.045
+source = "https://en.wikipedia.org/wiki/Prunus_armeniaca"
+quote = "The flowers are 2–4.5 cm (0.8–1.8 in) in diameter, with five white to pinkish petals"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.015
+max = 0.076
+source = "https://en.wikipedia.org/wiki/Prunus_armeniaca"
+quote = "1.5–2.5 cm (0.6–1.0 in) diameter (larger in some modern cultivars) [the upper end is 3 in from https://plants.ces.ncsu.edu/plants/prunus-armeniaca/: \"2-3.5 inches long and 1.5-3 inches wide\"]"

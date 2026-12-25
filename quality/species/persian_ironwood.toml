@@ -1,0 +1,149 @@
+species = "Parrotia persica"
+genus = "Parrotia"
+name = "Persian ironwood"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Moist lowland and hill forest on the south coast of the Caspian Sea in Iran and Azerbaijan, where trunks and branches often grow into one another; planted in parks for its autumn colour."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "A low, wide, dense dome on several trunks that part in or just above the ground and lean outward; branches spread level in layers and often sweep to the grass, so that the tree is as wide as tall or wider. In closed forest it is taller and straighter."
+branching = "Trunks and limbs are smooth, sinewy and crooked, cross each other and may grow together. Side branches lie level, with long thin shoots in flat sprays; whips stand out above the crown."
+bark = "Smooth, grey-brown; on older trunks it falls in thin plates and leaves a patchwork of grey, olive green, cream and pinkish brown."
+leaves = "Oval to egg-shaped, mostly wider beyond the middle, often lopsided, 6 to 10 cm long, wavy, with a few blunt teeth above the middle and strong parallel side veins as on witch hazel or beech; shining green, often edged in red when young. Very short stalks."
+flowers_fruit = "January to March on bare twigs: small dense tufts of crimson stamens in dark brown velvety bracts, without petals. Later small brown woody capsules with two valves."
+seasons = "January to March: red flower tufts. April: leaves. September to November: yellow, orange, crimson and purple, starting at the top and rim while the inside is still green. Winter: bare trunks in patchwork bark."
+recognise = ["several leaning trunks from one foot in smooth patchwork bark", "wide low crown in level layers", "wavy, lopsided leaves with strong parallel veins and blunt teeth near the tip", "orange to crimson autumn, long mixed with green", "tufts of crimson stamens on bare twigs in winter"]
+confused_with = "Witch hazel (Hamamelis) is a shrub with yellow ribbon petals and plain bark; European beech has one grey trunk without patches and pointed leaves; crape myrtle has opposite small leaves and big flower panicles."
+
+[build]
+closest = "crape_myrtle"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Trunks that part below the ground and lean apart; three or four autumn colours on one tree at once."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/4511620"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5458731/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Andreas Rockstein (anro)"
+sha256 = "8fef01f98a204d3e197e6f2eee629df55586a154af678fc97898782e2e7e4d5c"
+width = 1024
+height = 768
+note = "Wide dome in full autumn colour, orange above, still green inside, with whips standing out of the top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/95668223"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/158844783/large.jpg"
+license = "CC BY 4.0"
+author = "Julien Lepage (julienlepage)"
+sha256 = "a280a5a0e54da91aef8c297efb5133524353f91f7a0b0029c3c99c9f23d92b8d"
+width = 1024
+height = 820
+note = "Low spreading tree by a road in early autumn, level layers of branches turning orange-red from the top."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/25494956"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/39496310/large.jpeg"
+license = "CC0 1.0"
+author = "Ira Gershenhorn (irag)"
+sha256 = "8e2c2e7f25ff64ff66ee50bc7cd9b1aeb2c80560f9f97f300495ae138201f56e"
+width = 1024
+height = 576
+note = "Several smooth grey-brown trunks that part in the ground and lean away from each other, with paler patches."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/188015619"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/328944255/large.jpeg"
+license = "CC BY 4.0"
+author = "Emad Tahaei (hyrcanianforests)"
+sha256 = "2e5c54e95bb7969c983e5268afd27842dec14396bb2a5a81ecea74ae3429335f"
+width = 768
+height = 1024
+note = "Close view of old bark: grey plates falling away and leaving cream patches."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/153630684"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/265368240/large.jpeg"
+license = "CC BY 4.0"
+author = "George Pushkal (georgemushkal)"
+sha256 = "a80e10802cddbe773c5500d6f9158dabc82ea33824c4b103b9673e24f24bff93"
+width = 576
+height = 1024
+note = "Many sinewy smooth limbs rising from one short foot."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/222052815"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/393290652/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "77def750f36f8003ae8b13d0e0a481e0b34a7f90db18b7d21b15de795d3dd40c"
+width = 683
+height = 1024
+note = "Shining leaves, wider beyond the middle, wavy, with straight parallel side veins and a few blunt teeth."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/260256491"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/467346202/large.jpeg"
+license = "CC BY 4.0"
+author = "pippamains (pippamains)"
+sha256 = "49f6a7abf863f60eca4cae543fc25264cc8116e90996917a3a801085a8924f2a"
+width = 768
+height = 1024
+note = "Tufts of crimson stamens in dark brown bracts on bare twigs."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.6
+max = 15.0
+source = "https://landscapeplants.oregonstate.edu/plants/parrotia-persica"
+quote = "Broadleaf deciduous tree/shrub, 20-50 ft (6-15 m) high, rounded, upright, wide spreading branches, often with several trunks [the lower end is 15 ft from https://plants.ces.ncsu.edu/plants/parrotia-persica/: \"Height: 15 ft. 0 in. - 30 ft. 0 in.\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 15.0
+source = "https://plants.ces.ncsu.edu/plants/parrotia-persica/"
+quote = "Width: 15 ft. 0 in. - 30 ft. 0 in. [converted; the upper end from https://en.wikipedia.org/wiki/Parrotia_persica: \"8–15 m (26–49 ft) broad\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://www.treesandshrubsonline.org/articles/parrotia/parrotia-persica/"
+quote = "Leaf ovate, oblong or obovate, 6–10(–14) × 4–8 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://www.treesandshrubsonline.org/articles/parrotia/parrotia-persica/"
+quote = "Leaf ovate, oblong or obovate, 6–10(–14) × 4–8 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.002
+max = 0.006
+source = "https://www.treesandshrubsonline.org/articles/parrotia/parrotia-persica/"
+quote = "petiole short (2–6 mm), pubescent"
+
+[[trait]]
+name = "stamens_per_flower"
+unit = "count"
+min = 5
+max = 15
+source = "https://plants.ces.ncsu.edu/plants/parrotia-persica/"
+quote = "apetalous with 5 to 15 red stamens and brown bracts"

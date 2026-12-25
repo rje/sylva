@@ -1,0 +1,152 @@
+# Apricot (Prunus armeniaca). Small round-headed tree; broad hanging leaves with a sudden point on red stalks; velvety orange fruit; pale flowers on bare wood.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/apricot_tree.toml.
+
+id = "apricot_tree"
+display_name = "Apricot (Prunus armeniaca)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 61207
+age = 1.0
+season = "summer"
+
+[growth]
+height = 7.4
+crown_radius = 3.35
+crown_base = 0.24
+trunk_radius = 0.105
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.5
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 500
+max_order = 4
+trunk_lean = [0.13, 0, 0.06]
+exposed_roots = 3
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "willow_ridged"
+base_color = [0.17, 0.135, 0.115]
+crevice_color = [0.07, 0.05, 0.04]
+upper_color = [0.16, 0.105, 0.085]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.008
+displacement_freq = 8.0
+base_moss = 0.05
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.4                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 17
+leaf_length = 0.094
+leaf_width = 0.063
+twig_length = 0.4
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.05, 0.125, 0.028]
+spring_color = [0.13, 0.24, 0.05]
+autumn_color = [0.55, 0.29, 0.03]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.32
+twig_color = [0.2, 0.07, 0.045]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [4, 6]
+limb_rise = [0.75, 0.95]
+limb_reach = [0.65, 0.9]
+limb_lift = 0.05
+limb_hold = 0.12
+arch = 0.18
+belt = 0.46
+dome = 0.36
+billows = 24
+billow_size = [0.24, 0.4]
+gaps = 0.16
+inner = 0.14
+skirt = [1.25, 0.75]
+tip_radius = 0.004
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.35, 0.65]
+radius = [0.0028, 0.0014]
+wander = 0.14
+leaf_angle = 56
+leaf_hang = 0.62
+flat = 0.2
+cluster = 2
+spring_leaves = 0.0
+
+[broadleaf.leaf]                  # broad and rounded, with a sudden short point
+outline = { rows = [[0, 0, 0], [0.03, -0.01, 0.42], [0.14, 0.08, 0.84], [0.34, 0.31, 1.0], [0.55, 0.54, 0.93], [0.74, 0.74, 0.66], [0.86, 0.86, 0.33], [0.93, 0.93, 0.11], [1.0, 1.0, 0]] }
+petiole = 0.022
+petiole_color = [0.32, 0.05, 0.035]
+fold = [0.1, 0.4]
+sag = [0.06, 0.3]
+teeth = { count = 20, depth = 0.03, lean = 0.6 }
+under = [0.1, 0.19, 0.06]
+veins = [6, 0.9, 0.6]
+
+[[broadleaf.fruit]]               # round apricots close to the twig, reddened by the sun
+kind = "drupe"
+length = 0.041
+width = 0.039
+furrow = 0.09                     # down one side
+blush = [0.62, 0.13, 0.03]        # the side toward the sun
+count = [1, 2]
+stalk = 0.005
+every = 1.1
+chance = 0.4
+everywhere = 0.2
+summer = [0.80, 0.32, 0.035]
+
+[[broadleaf.fruit]]               # the crop that is still a little yellower
+kind = "drupe"
+length = 0.038
+width = 0.036
+furrow = 0.09
+count = [1, 1]
+stalk = 0.005
+every = 0.7
+chance = 0.24
+everywhere = 0.12
+summer = [0.80, 0.40, 0.05]
+
+[[broadleaf.fruit]]               # nearly white, single or paired, all along the bare shoots
+kind = "blossom"
+hold = "loose"
+length = 0.0125
+width = 0.0125
+petals = 5
+cup = 0.25
+count = [1, 2]
+stalk = 0.002
+every = 34.0
+chance = 0.85
+everywhere = 1.0
+spring = [0.90, 0.76, 0.76]
+center = [0.42, 0.06, 0.07]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [6.8, 9.0]
+crown_radius = [3.25, 4.2]
+trunk_radius = [0.085, 0.15]
+leaf_length = [0.084, 0.106]
+leaf_width = [0.055, 0.072]
+petiole_length = [0.018, 0.0225]
