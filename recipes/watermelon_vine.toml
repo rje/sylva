@@ -1,0 +1,218 @@
+# Watermelon (Citrullus lanatus). Thin hairy vines run flat over the ground from one root, under grey-green leaves that are cut twice into rounded lobes; striped fruits lie between them.
+# Sizes come from the sources in quality/species/watermelon_vine.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "watermelon_vine"
+display_name = "Watermelon (Citrullus lanatus)"
+family = "herbaceous"
+solver = "palm"
+default_seed = 70331
+season = "summer"
+accent_roughness = 0.3
+
+[growth]
+height = 0.3
+crown_radius = 1.2
+crown_base = 0.0
+trunk_radius = 0.005
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.35
+
+[bark]
+style = "smooth_grey"
+base_color = [0.15, 0.21, 0.09]
+crevice_color = [0.075, 0.105, 0.045]
+upper_color = [0.15, 0.21, 0.09]
+roughness = 0.82
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = true
+leaf_length = 0.135
+leaf_width = 0.12
+twig_length = 0.15
+summer_color = [0.075, 0.135, 0.066]
+spring_color = [0.09, 0.17, 0.075]
+autumn_color = [0.26, 0.24, 0.1]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.72
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.24, 0.33]
+
+[assembly]
+veins = "net"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "vine", arrange = "ground", count = [[6, 7]], reach = [0.01, 0.04], raise = [-0.002, 0.001], rise = [0.2, 0.6], jitter = 0.1 },
+  { part = "leaf_stalk", arrange = "ground", count = [[7, 9]], reach = [0.02, 0.06], raise = [-0.012, -0.008], lean = [14, 50], jitter = 0.4, size = [0.95, 1.25] },
+]
+
+# A vine that lies on the soil; it carries leaves, tendrils, flowers, side vines and one or two fruits.
+[[assembly.part]]
+name = "vine"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 1.05
+width = 0.0066
+uneven = 0.35
+outline = [[0.0, 1.2], [0.4, 1.0], [1.0, 0.45]]
+curl = [0, 0]
+wiggle = 5
+sides = 6
+rings = 26
+color = [0.15, 0.22, 0.09]
+grows = [
+  { part = "side_vine", count = [[2, 3]], turn = 180, flat = true, from = 0.18, to = 0.62, lean = [36, 58], size = [0.7, 1.0], sink = 0.2, jitter = 0.5, inherit = false },
+  { part = "leaf_stalk", count = [[14, 16]], from = 0.08, to = 0.99, turn = 180, rise = [38, 74], size = [0.62, 1.08], sink = 0.2, jitter = 0.5, inherit = false },
+  { part = "tendril", count = [[4, 5]], from = 0.3, to = 1.0, turn = 180, rise = [10, 40], sink = 0.2, jitter = 0.6, inherit = false },
+  { part = "flower_stalk", count = [[2, 3]], from = 0.55, to = 0.98, turn = 180, rise = [45, 75], sink = 0.2, jitter = 0.6, inherit = false, age = 0.35, seasons = ["summer"] },
+  { part = "fruit_stalk", count = [[1, 1]], from = 0.52, to = 0.74, turn = 180, flat = true, lean = [66, 86], sink = 0.2, jitter = 0.6, chance = 0.38, inherit = false, age = 0.5, seasons = ["summer", "autumn"] },
+]
+[[assembly.part]]
+name = "side_vine"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.52
+width = 0.0050
+uneven = 0.4
+outline = [[0.0, 1.1], [1.0, 0.45]]
+wiggle = 5
+sides = 5
+rings = 14
+color = [0.15, 0.22, 0.09]
+grows = [
+  { part = "leaf_stalk", count = [[7, 9]], from = 0.12, to = 0.99, turn = 180, rise = [38, 74], size = [0.55, 0.95], sink = 0.2, jitter = 0.5, inherit = false },
+  { part = "tendril", count = [[1, 2]], from = 0.5, to = 1.0, turn = 180, rise = [10, 40], sink = 0.2, jitter = 0.6, inherit = false },
+  { part = "flower_stalk", count = [[1, 1]], from = 0.6, to = 0.95, turn = 180, rise = [45, 75], sink = 0.2, jitter = 0.6, chance = 0.6, inherit = false, age = 0.35, seasons = ["summer"] },
+]
+
+[[assembly.part]]
+name = "leaf_stalk"
+shape = "stem"
+material = "leaf"
+variants = 12
+length = 0.095
+width = 0.0034
+uneven = 0.4
+curl = [4, -22]
+sides = 4
+rings = 6
+color = [0.17, 0.24, 0.10]
+grows = [{ part = "middle_lobe", arrange = "tip", count = [[1, 1]], rise = [-8, 34], sink = 0.5, jitter = 0.05, bake = true }]
+
+# The middle lobe carries the other four; each is cut again into rounded lobes with round bays.
+[[assembly.part]]
+name = "middle_lobe"
+shape = "paddle"
+length = 0.128
+width = 0.066
+uneven = 0.12
+outline = [[0.0, 0.24], [0.12, 0.24], [0.28, 0.32], [0.42, 0.90], [0.58, 1.0], [0.75, 0.88], [0.90, 0.62], [0.97, 0.36], [1.0, 0.12]]
+cuts = { count = [3, 3], depth = [0.52, 0.66], gap = 0.42, round = 1.0, droop = 0.0, slant = [62.0, 46.0] }
+thickness = [[0.0, 0.02]]
+hollow = [12, 6]
+curl = [-6, -30]
+sides = 4
+rings = 18
+color = [0.075, 0.135, 0.066]
+under_color = [0.13, 0.19, 0.12]
+mottle = 0.12
+grows = [
+  { part = "side_lobe", count = [[2, 2]], turn = 180, flat = true, from = 0.05, to = 0.09, lean = [52, 60], size = [1.0, 1.0], sink = 0.5, jitter = 0.1, bake = true },
+  { part = "side_lobe", count = [[2, 2]], turn = 180, flat = true, from = 0.0, to = 0.03, lean = [112, 124], size = [0.66, 0.66], sink = 0.5, jitter = 0.1, bake = true },
+]
+[[assembly.part]]
+name = "side_lobe"
+shape = "paddle"
+length = 0.088
+width = 0.054
+uneven = 0.12
+outline = [[0.0, 0.26], [0.16, 0.26], [0.34, 0.64], [0.52, 1.0], [0.72, 0.92], [0.88, 0.66], [0.97, 0.38], [1.0, 0.12]]
+cuts = { count = [2, 3], depth = [0.50, 0.62], gap = 0.40, round = 1.0, droop = 0.0, slant = [62.0, 46.0] }
+thickness = [[0.0, 0.02]]
+hollow = [8, 4]
+curl = [-6, -20]
+sides = 4
+rings = 13
+color = [0.075, 0.135, 0.066]
+under_color = [0.13, 0.19, 0.12]
+mottle = 0.12
+
+[[assembly.part]]
+name = "tendril"
+shape = "stem"
+material = "leaf"
+variants = 5
+length = 0.075
+width = 0.0012
+outline = [[0.0, 1.2], [1.0, 0.6]]
+coil = { turns = [4.0, 6.0], width = [0.002, 0.010], free = 0.05 }
+sides = 3
+rings = 30
+color = [0.18, 0.27, 0.10]
+
+[[assembly.part]]
+name = "flower_stalk"
+shape = "stem"
+material = "leaf"
+variants = 4
+length = 0.034
+width = 0.0020
+curl = [0, 20]
+sides = 4
+rings = 4
+color = [0.17, 0.24, 0.10]
+grows = [{ part = "petal", arrange = "whorl", count = [[5, 5]], from = 0.97, to = 0.97, lean = [58, 68], sink = 0.4, jitter = 0.1, bake = true }]
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.0150
+width = 0.0125
+outline = [[0.0, 0.5], [0.4, 0.95], [0.7, 1.0], [0.9, 0.7], [1.0, 0.25]]
+thickness = [[0.0, 0.0]]
+hollow = [14, 14]
+curl = [0, -20]
+sides = 4
+rings = 5
+color = [0.76, 0.60, 0.06]
+
+# The fruit lies on its side on the soil, stripes running from end to end.
+[[assembly.part]]
+name = "fruit_stalk"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.115
+width = 0.0060
+curl = [56, 56]
+seek = 0.6
+sides = 6
+rings = 9
+color = [0.17, 0.24, 0.09]
+grows = [{ part = "fruit", arrange = "tip", rise = [0, 3], sink = 0.6, jitter = 0.0 }]
+[[assembly.part]]
+name = "fruit"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.285
+width = 0.225
+uneven = 0.2
+profile = [[0.0, 0.0], [0.12, 0.003], [0.36, 0.022], [0.62, 0.085], [0.84, 0.21], [0.97, 0.37], [1.0, 0.50], [0.97, 0.63], [0.84, 0.79], [0.62, 0.915], [0.36, 0.978], [0.12, 0.998], [0.0, 0.990]]
+sides = 66
+rings = 28
+ribs = { count = [11, 11], depth = 0.012, sharp = 0.9, from = 0.0, to = 1.0 }
+lumps = [0.006, 5.0]
+color = [0.20, 0.31, 0.10]
+valley_color = [0.022, 0.065, 0.016]
+mottle = 0.3
