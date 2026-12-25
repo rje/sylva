@@ -23,6 +23,7 @@ Describes `schema_version` **2.2**.
 | 12 | [Collision, wind, seasons](#12-collision-wind-seasons) |
 | 13 | [What has been tested](#13-what-has-been-tested) |
 | 14 | [What the version number promises](#14-what-the-version-number-promises) |
+| 15 | [Packs](#15-packs) |
 
 ## 1. Quick start
 
@@ -796,3 +797,38 @@ Readers must:
 A reader written for 2.0 works with 2.1 and 2.2. Versions below 2.0 have other texture and tint rules: build those plants again.
 
 The version covers the whole folder. Version numbers inside the USD and glTF files are not part of this promise.
+
+## 15. Packs
+
+`sylva pack <pack.toml or built-in name> --out <dir>` writes one folder per plant, each as sections 1 to 14 say, and `<dir>/pack.json`. [The guide](guide.md#packs-many-plants-from-one-file) describes the pack file.
+**Not engine-tested**: no importer reads `pack.json` yet.
+
+Folders are named `<species_id>_seed<seed>_age<hundredths>_<season>`. Take the names from `pack.json` all the same; `<dir>` can also hold plants that are no longer in the pack.
+
+| Field of `pack.json` | Type | Meaning |
+|---|---|---|
+| `schema_version` | string | `"1.0"`. Its own count, with the rules of section 14. The plants' manifests have theirs |
+| `title` | string | For people |
+| `complete` | boolean | Every plant of the pack is there. False during a run, after a stopped one and after a failure |
+| `plants` | object[] | One for each `[[plants]]` of the pack file. Next table |
+| `failed` | object[] | Plants that could not be built: `folder` and `why`, strings. An older version of such a plant can still be on disk |
+
+| `plants[].` | Type | Meaning |
+|---|---|---|
+| `species_id`, `display_name`, `family` | string | As in the manifest. A species can occur twice, such as in two seasons |
+| `layer` | string or null | `canopy`, `shrub` or `ground` |
+| `density_per_ha` | number or null | Plants on 10,000 m², **all variants together**. In the built-in packs an estimate |
+| `spacing_m` | number[2] or null | Least and most distance between neighbours of this species, stem to stem, metres |
+| `habitat` | string or null | Where it grows, in words |
+| `variants` | object[] | The plants to choose from. Next table |
+
+| `plants[].variants[].` | Type | Meaning |
+|---|---|---|
+| `folder` | string | Below `<dir>`. Its `manifest.json` has everything else |
+| `seed`, `age`, `season` | integer, number, string | As in the manifest |
+| `height_m`, `crown_radius_m`, `bounds_min`, `bounds_max` | | As in the manifest |
+| `bytes` | integer | All files together |
+| `made_from` | string | SHA-256 of what decides the files: recipe text, seed, age, season, flags and the `sylva` program itself. Two equal values mean equal plants |
+| `files[]` | object[] | `path` below `folder` with `/`, `bytes`, `sha256`. All files of the plant |
+
+`sylva pack` reads its own `pack.json` to find what is still right. Without the file it builds everything again.
