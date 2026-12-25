@@ -1,0 +1,219 @@
+# Sylva Species Recipe — Parasol Mushroom (Macrolepiota procera) (fungi family)
+# Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
+# Sizes come from the sources in quality/species/parasol_mushroom.toml. The parts and what grows on them are in [assembly].
+id = "parasol_mushroom"
+display_name = "Parasol Mushroom (Macrolepiota procera)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 30211
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+season = "autumn"
+
+[growth]
+height = 0.25
+crown_radius = 0.12
+crown_base = 0.0
+trunk_radius = 0.008
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.17, 0.14]
+crevice_color = [0.09, 0.0765, 0.063]
+upper_color = [0.2, 0.17, 0.14]
+roughness = 0.85
+
+[foliage]                         # not used: a fungus has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.5, 0.38, 0.25]
+spring_color = [0.5, 0.38, 0.25]
+autumn_color = [0.5, 0.38, 0.25]
+sss_color = [0.75, 0.57, 0.375]
+roughness = 0.5
+
+# A broad flat parasol on a tall thin stem with a loose double ring, and a young one beside it that is still shut like a drumstick.
+[assembly]
+veins = "plain"
+seedling = 0.45
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "stem", arrange = "ground", count = [[1, 1]], lean = [1, 5], jitter = 0.3 },
+  { part = "young_stem", arrange = "ground", count = [[1, 1]], reach = [0.07, 0.11], lean = [2, 8], jitter = 0.6 },
+]
+
+[[assembly.part]]
+name = "stem"
+shape = "stem"
+material = "flesh"
+variants = 3
+stretch = true
+length = 0.215
+width = 0.0135
+uneven = 0.3
+outline = [[0.0, 1.5], [0.03, 2.0], [0.08, 1.9], [0.17, 1.25], [0.35, 1.06], [0.7, 1.0], [1.0, 0.85]]
+curl = [5, 5]
+sides = 28
+rings = 48
+color = [0.40, 0.29, 0.19]
+foot_color = [0.44, 0.36, 0.27]
+foot_to = 0.10
+tip_color = [0.36, 0.25, 0.165]
+tip_from = 0.7
+mottle = 0.25
+grows = [
+  { part = "cap", arrange = "tip", sink = 0.0, upright = 0.6, lean = [0, 5], jitter = 0.3 },
+  { part = "ring", count = [[1, 1]], from = 0.735, to = 0.735, sink = 1.0, lean = [0, 6], jitter = 0.4 },
+  { part = "band", arrange = "surface", count = [[380, 420]], from = 0.07, to = 0.70, lean = [0, 3], size = [0.55, 1.3], jitter = 0.06, sink = 0.01, bake = true },
+]
+
+# The brown skin of the stem breaks into zigzag bands as it grows, like the skin of a snake.
+[[assembly.part]]
+name = "band"
+shape = "turned"
+material = "flesh"
+length = 0.00022
+width = 0.0070
+uneven = 0.8
+flat = 0.34
+profile = [[0.0, -0.6], [1.0, -0.6], [0.85, 0.5], [0.4, 0.95], [0.0, 1.0]]
+lobes = { count = [3, 4], depth = 0.35, gap = 0.8, lift = 0.0 }
+sides = 9
+rings = 4
+color = [0.105, 0.056, 0.031]
+mottle = 0.3
+
+[[assembly.part]]
+name = "ring"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.009
+width = 0.036
+uneven = 0.3
+profile = [[0.0, 0.0], [0.38, 0.0], [0.46, -0.25], [0.86, -0.50], [1.0, -0.35], [0.98, -0.05], [0.93, 0.25], [0.62, 0.45], [0.44, 0.85], [0.38, 1.3], [0.0, 1.3]]
+wave = [4, 0.03]
+sides = 56
+rings = 26
+color = [0.66, 0.57, 0.44]
+under_color = [0.42, 0.28, 0.17]
+edge_color = [0.40, 0.27, 0.16]
+edge = 0.10
+mottle = 0.3
+
+[[assembly.part]]
+name = "cap"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.040
+width = 0.182
+uneven = 0.3
+profile = [[0.0, -0.05], [0.10, -0.05], [0.12, 0.16], [0.20, 0.02], [0.42, -0.14], [0.70, -0.20], [0.90, -0.13], [0.975, -0.04], [1.0, 0.02], [0.985, 0.11], [0.90, 0.24], [0.70, 0.45], [0.46, 0.62], [0.28, 0.70], [0.18, 0.76], [0.12, 0.87], [0.06, 0.97], [0.0, 1.0]]
+ribs = { count = [128, 140], depth = 0.045, sharp = 0.8, from = 0.07, to = 0.475 }
+wave = [3, 0.012]
+sides = 520
+rings = 46
+color = [0.50, 0.385, 0.265]
+under_color = [0.70, 0.60, 0.46]
+valley_color = [0.40, 0.31, 0.21]
+edge_color = [0.52, 0.41, 0.29]
+edge = 0.02
+tip_color = [0.075, 0.038, 0.021]
+tip_from = 0.70
+mottle = 0.25
+grows = [
+  { part = "scale", arrange = "surface", count = [[80, 90]], from = 0.76, to = 0.90, lean = [-1, -6], size = [0.7, 1.5], jitter = 0.10, sink = 0.0, bake = true },
+  { part = "scale", arrange = "surface", count = [[190, 210]], from = 0.56, to = 0.77, lean = [-1, -8], size = [0.4, 1.25], jitter = 0.12, sink = 0.0, bake = true },
+  { part = "shag", arrange = "surface", count = [[170, 190]], from = 0.492, to = 0.60, lean = [-3, -12], size = [0.7, 1.3], jitter = 0.12, sink = 0.0, bake = true },
+]
+
+[[assembly.part]]
+name = "scale"
+shape = "turned"
+material = "flesh"
+length = 0.00045
+width = 0.0075
+uneven = 1.0
+flat = 0.60
+profile = [[0.0, -0.6], [1.0, -0.6], [0.92, 0.3], [0.5, 0.9], [0.0, 1.0]]
+lobes = { count = [3, 5], depth = 0.35, gap = 0.8, lift = 0.0 }
+sides = 10
+rings = 5
+color = [0.085, 0.042, 0.023]
+mottle = 0.3
+
+# Pale loose shreds near the rim.
+[[assembly.part]]
+name = "shag"
+shape = "turned"
+material = "flesh"
+length = 0.00040
+width = 0.0060
+uneven = 1.0
+flat = 0.55
+profile = [[0.0, -0.6], [1.0, -0.6], [0.92, 0.3], [0.5, 0.9], [0.0, 1.0]]
+lobes = { count = [3, 5], depth = 0.35, gap = 0.8, lift = 0.0 }
+sides = 9
+rings = 4
+color = [0.32, 0.215, 0.135]
+mottle = 0.35
+
+[[assembly.part]]
+name = "young_stem"
+shape = "stem"
+material = "flesh"
+variants = 2
+length = 0.115
+width = 0.0145
+uneven = 0.4
+outline = [[0.0, 1.6], [0.05, 2.1], [0.16, 1.9], [0.32, 1.25], [0.7, 1.0], [1.0, 0.95]]
+curl = [6, 6]
+sides = 26
+rings = 32
+color = [0.42, 0.31, 0.205]
+foot_color = [0.44, 0.36, 0.27]
+foot_to = 0.15
+mottle = 0.25
+grows = [
+  { part = "young_cap", arrange = "tip", sink = 0.0, lean = [0, 4], jitter = 0.3 },
+  { part = "band", arrange = "surface", count = [[250, 280]], from = 0.12, to = 0.97, lean = [0, 3], size = [0.55, 1.3], jitter = 0.06, sink = 0.01, bake = true },
+]
+[[assembly.part]]
+name = "young_cap"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.056
+width = 0.050
+uneven = 0.4
+profile = [[0.0, -0.08], [0.40, -0.08], [0.58, -0.03], [0.80, 0.02], [0.86, 0.09], [0.94, 0.22], [1.0, 0.42], [0.96, 0.62], [0.82, 0.80], [0.56, 0.93], [0.28, 0.99], [0.0, 1.01]]
+lumps = [0.01, 5]
+sides = 56
+rings = 40
+color = [0.50, 0.385, 0.265]
+foot_color = [0.54, 0.44, 0.32]
+foot_to = 0.1
+tip_color = [0.075, 0.038, 0.021]
+tip_from = 0.80
+mottle = 0.25
+grows = [{ part = "scale", arrange = "surface", count = [[120, 135]], from = 0.30, to = 0.88, lean = [-1, -8], size = [0.5, 1.5], jitter = 0.08, sink = 0.0, bake = true }]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.19, 0.33]
+cap_width = [0.13, 0.21]

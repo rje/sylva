@@ -1,0 +1,151 @@
+species = "Macrolepiota procera"
+genus = "Macrolepiota"
+name = "Parasol mushroom"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Woodland clearings, grassy wood edges, permanent pasture and stable dunes on well-drained soil; alone, in small scattered groups, sometimes in fairy rings."
+spacing_m = [0.3, 3.0]
+
+[look]
+habit = "A very tall, slim mushroom with a wide flat cap, like an open parasol on a walking stick. Young ones are shut: an egg-shaped cap on the stem, like a drumstick. The stem reaches its full height before the cap opens."
+branching = "None."
+bark = "none"
+leaves = "None. Cap cream to pale brown, with a smooth dark brown boss in the middle and brown flakes round it that lie in rings and grow sparse toward the shaggy rim."
+flowers_fruit = "The mushroom is the fruit body. Gills broad, crowded, white to cream, ending short of the stem. Stem thin, with a bulb at the foot, brown scales in zigzag bands below a large double ring that slides up and down."
+seasons = "July to November in Britain and Ireland, later in southern Europe."
+recognise = ["wide flat cap with a dark boss and brown flakes", "tall thin stem banded like snakeskin", "large loose double ring", "young ones shaped like a drumstick"]
+confused_with = "Shaggy parasol (Chlorophyllum rhacodes) is smaller, has larger turned-up scales, a stem without the snakeskin bands and flesh that reddens when cut. Fly agaric has pale warts on a red cap."
+
+[build]
+closest = "amanita_mushroom"
+parts = ["stem", "cap"]
+hard = "The broken bands of the stem and the concentric flakes of the cap; a ring that stands free of the stem; gills that end before the stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/138717689"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/237136125/large.jpeg"
+license = "CC BY 4.0"
+author = "CorentinD (corentind)"
+sha256 = "2657a5979a063ff7ff30fd7c48308a32364d2fa1c907dac7348b03ddb78f3dcc"
+width = 768
+height = 1024
+note = "Side view among ivy: flat shaggy cap, ring just below it, long stem banded to the bulb."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/138717689"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/237136181/large.jpeg"
+license = "CC BY 4.0"
+author = "CorentinD (corentind)"
+sha256 = "d1da38d4b4d533a61ba174472c1fc2127f886847f0958678a1a6a3428270352b"
+width = 768
+height = 1024
+note = "Tall slim figure in beech litter, cap wide and level, ring under it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/34410252"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54152909/large.jpg"
+license = "CC0 1.0"
+author = "Robert H. Wardell (bobwardell)"
+sha256 = "0a12a6f529009505d7c42710717fc31ec1d55993ddb01df8fdb446dc1eb396f5"
+width = 1024
+height = 768
+note = "From above: dark boss, flakes in rings, ragged rim, gills showing below the edge."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/34586753"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54447565/large.jpeg"
+license = "CC0 1.0"
+author = "Ina Siebert (aimnair)"
+sha256 = "0540544d4e9b3bd0eebed73cdb26b2c39a6c19f95a9e6f32b22452e1bc2077a3"
+width = 1024
+height = 576
+note = "From below (a mushroom has no leaves; these are the gills): crowded pale gills that stop short of the stem, double ring."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/8388707"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11157407/large.jpg"
+license = "CC BY 4.0"
+author = "Kostas Zontanos (kostaszontanos)"
+sha256 = "608bf8f17ffe896c05872cb97931d1d33e2c1ac96245d266ff0ac0d62882fe62"
+width = 1024
+height = 768
+note = "Older cap turned up at the rim, cream gills, thick double ring on a brown stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/312709115"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/564629747/large.jpg"
+license = "CC BY 4.0"
+author = "aga_l_ (aga_l_)"
+sha256 = "8a412621089ae19c1a1ed73b5198a7467fc2d8e8ffd232a1e7433eb864f712b0"
+width = 576
+height = 1024
+note = "Drumstick stage: shut cap with torn brown plates, stem with zigzag snakeskin bands."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/37483100"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59429552/large.jpeg"
+license = "CC BY 4.0"
+author = "Safina Rezeda (safinarezeda)"
+sha256 = "e0d6e1c4d680733945c719d1a685a9a1a19ac7ffe578a519c8f580c33ef0b2f9"
+width = 871
+height = 1024
+note = "Cap from straight above: dark centre that broke into plates, smaller flakes toward the rim."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/386688419"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/708019537/large.jpg"
+license = "CC BY 4.0"
+author = "Barry Stewart (moonmoths)"
+sha256 = "2015b7fe316f6c5ec8cf018a64e5de0a695c0fa02373a69e271d17e824f0b9cb"
+width = 1024
+height = 683
+note = "Two half-open ones in a meadow in low sun, cone-shaped caps on tall stems."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.12
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Macrolepiota_procera"
+quote = "The stipe is relatively thin, growing up to 12–40 cm (4+1⁄2–15+1⁄2 in) long and 1.5 cm thick [stem only; the max adds 5 cm for the cap, judged from the photos]"
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.12
+max = 0.4
+source = "https://en.wikipedia.org/wiki/Macrolepiota_procera"
+quote = "The stipe is relatively thin, growing up to 12–40 cm (4+1⁄2–15+1⁄2 in) long and 1.5 cm thick"
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://www.first-nature.com/fungi/macrolepiota-procera.php"
+quote = "The cap diameter at maturity ranges between 10 and 25cm."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://www.first-nature.com/fungi/macrolepiota-procera.php"
+quote = "the diameter ranges from 1 to 1.5cm (to 2.5cm across the bulbous base), and the stem height can be up to 30 cm."
+
+[[trait]]
+name = "stem_bulb_diameter"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://www.first-nature.com/fungi/macrolepiota-procera.php"
+quote = "the diameter ranges from 1 to 1.5cm (to 2.5cm across the bulbous base) [min is the upper end of the stem's own thickness]"
