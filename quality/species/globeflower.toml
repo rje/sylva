@@ -1,0 +1,137 @@
+species = "Trollius europaeus"
+genus = "Trollius"
+name = "Globeflower"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Wet meadows, stream sides and damp mountain pastures in Europe, often in large numbers."
+spacing_m = [0.3, 0.5]
+
+[look]
+habit = "A clump of long-stalked, deeply cut leaves with several upright smooth stems 20 to 70 cm tall, each of which ends in one closed yellow ball well above the leaves."
+branching = "Stems simple or with one or two side stems from the axil of a stem leaf, each with one flower. Upper part of the stem bare."
+bark = "No bark; stems round, smooth, hairless, light green."
+leaves = "Ground leaves round in outline, up to 12 cm across, on stalks of 10 to 25 cm, cut nearly to the foot into three to five wedge-shaped lobes, which are again split and sharply toothed. Dark green above, paler below, hairless. Stem leaves alternate, smaller, without a stalk, three- to five-parted."
+flowers_fruit = "May to July: a globe of 3 to 5 cm made of 10 to 15 broad, lemon-yellow, petal-like sepals that curve inward and overlap so that the flower stays nearly closed; the outermost often greenish. Fruit a round head of many small beaked pods, up to 15 mm long, brown when dry."
+seasons = "Leaves in April, flowers in May and June, brown pod heads from July; the plant dies back in winter."
+recognise = ["closed lemon-yellow ball on top of a tall bare stem", "deeply cut buttercup-like leaves with sharp teeth", "broad sepals that overlap and curve inward", "hairless plant of wet mountain meadows"]
+confused_with = "Meadow buttercup has the same leaves but open shining cups and hairy stems. Marsh marigold has round uncut leaves and open flowers."
+
+[build]
+closest = "meadow_buttercup"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Nothing beyond what the builder has."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/367678328"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/671488136/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "1a204e1385a03854a1d8d26d2152ca32ff75c47b6e8f0fa3237e792c0b6de681"
+width = 768
+height = 1024
+note = "A flowering plant in a meadow: tall smooth stems with single yellow globes well above the cut leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/374855959"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/685214106/large.jpg"
+license = "CC BY 4.0"
+author = "Полина Полежанкина (sowjaka)"
+sha256 = "5d71ed874d3228d9cb3078316e74e652cc98c9e63b494888b1d587319c9c2f6b"
+width = 576
+height = 1024
+note = "One stem with two flowers, small deeply cut leaves where it forks and bare below the flowers."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/6853194"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8731458/large.jpeg"
+license = "CC BY 4.0"
+author = "Julien Renoult (jujurenoult)"
+sha256 = "bd20974e4037f31fcbc39f7410841d4663e6e409fe4ee8173666bf3c8e752720"
+width = 768
+height = 1024
+note = "A ground leaf: five wedge-shaped lobes cut nearly to the foot, each split and sharply toothed."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/6853194"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8731483/large.jpeg"
+license = "CC BY 4.0"
+author = "Julien Renoult (jujurenoult)"
+sha256 = "0a99d880f6231f987fbfa85242fa4c78605432def5806139db76a8164007ee4c"
+width = 1024
+height = 768
+note = "A closed flower from the side: broad overlapping sepals curved inward, lemon yellow."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/341895251"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/622406202/large.jpg"
+license = "CC BY 4.0"
+author = "Andrejus Gaidamavičius (andrejus)"
+sha256 = "8471afd21a85ac0bca1af872ee21dfe744dbf76e81f4eb2138da5e19a2360b16"
+width = 1024
+height = 1024
+note = "A flower from near: the sepals leave only a small opening at the top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/17598245"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/26795759/large.jpg"
+license = "CC0 1.0"
+author = "Harald Schnöde (Schnde) (fittinger)"
+sha256 = "cc8f3b65bd98cbbe1ec04829879cbb8f4f63e71fa9587e5c0bb69dbd8635289c"
+width = 1024
+height = 1024
+note = "After flowering: a dry round head of beaked pods."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.8
+source = "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details"
+quote = "A variable herbaceous perennial forming compact clumps up to 80cm tall. [Note: lower end from https://de.wikipedia.org/wiki/Trollblume: \"Wuchshöhen von 20 bis 60 Zentimetern\"]"
+
+[[trait]]
+name = "leaf_span"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details"
+quote = "Its leaves are up to 12cm wide and deeply divided into 3-5 lobes [Note: only the upper end is published; lower end is ours]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.065
+source = "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details"
+quote = "Its leaves are up to 12cm wide and deeply divided into 3-5 lobes [Note: one lobe, half the width of the leaf]"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://www.first-nature.com/flowers/trollius-europaeus.php"
+quote = "which is indeed globular and 3 to 5cm in diameter"
+
+[[trait]]
+name = "sepal_count"
+unit = "count"
+min = 10
+max = 15
+source = "https://de.wikipedia.org/wiki/Trollblume"
+quote = "Die Blütenhülle besteht aus 10 bis 15 Perigon"
+
+[[trait]]
+name = "spread"
+unit = "m"
+min = 0.1
+max = 0.5
+source = "https://www.rhs.org.uk/plants/18449/trollius-europaeus/details"
+quote = "Max Spread 0.1-0.5 metres"

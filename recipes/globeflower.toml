@@ -1,0 +1,188 @@
+# Sylva Species Recipe — Globeflower (Trollius europaeus) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/globeflower.toml.
+id = "globeflower"
+display_name = "Globeflower (Trollius europaeus)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7304
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.5                      # top of the tallest stem (m)
+crown_radius = 0.16
+crown_base = 0.0
+trunk_radius = 0.0024                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.06
+rate = 1.2
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.13, 0.2, 0.06]
+crevice_color = [0.0715, 0.11, 0.033]
+upper_color = [0.13, 0.2, 0.06]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.056
+leaf_width = 0.04
+twig_length = 0.3
+summer_color = [0.05, 0.115, 0.024]
+spring_color = [0.08, 0.165, 0.032]
+autumn_color = [0.2, 0.17, 0.05]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# A clump of deeply cut leaves on long stalks, with bare-topped stems that each end in one closed yellow ball.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.10, 0.16, 0.035]
+ripe_dry = 0.3
+foot = 0.045
+
+[forb.leaf.cut]
+outline = [[0.0, 0.0, 0.06], [0.22, 0.20, 0.26], [0.42, 0.40, 0.66], [0.60, 0.60, 1.0], [0.80, 0.82, 0.66], [1.0, 1.0, 0.0]]
+teeth = { count = 5, depth = 0.55, lean = 0.75, double = true }
+leaflets = [[0.0, 0.0, 1.0], [0.0, 50.0, 0.97], [0.0, -50.0, 0.97], [0.0, 104.0, 0.84], [0.0, -104.0, 0.84]]
+stalk = 0.17
+stalk_radius = 0.0014
+stalk_color = [0.14, 0.21, 0.07]
+stalk_bend = 22.0
+hinge = 48.0
+bend = 24.0
+fold = 11.0
+rib_color = [0.16, 0.26, 0.09]
+rib = [0.45, 0.15]
+grid = [16, 3]
+[forb.leaf.collar]                 # on the stems, without a stalk
+size = [0.92, 0.72]
+outline = [[0.0, 0.0, 0.10], [0.25, 0.24, 0.34], [0.46, 0.45, 0.78], [0.62, 0.62, 1.0], [0.82, 0.83, 0.58], [1.0, 1.0, 0.0]]
+teeth = { count = 4, depth = 0.55, lean = 0.75, double = false }
+leaflets = [[0.0, 0.0, 1.0], [0.0, 42.0, 0.90], [0.0, -42.0, 0.90], [0.0, 82.0, 0.66], [0.0, -82.0, 0.66]]
+bend = 30.0
+fold = 12.0
+rib_color = [0.16, 0.26, 0.09]
+rib = [0.4, 0.12]
+grid = [12, 2]
+
+[[forb.tuft]]
+leaf = "cut"
+count = 3.0
+leaves = 6.0
+rise = [30.0, 76.0]
+scale = [1.05, 0.75]
+radius = 0.007
+variants = 3
+
+[[forb.stem]]
+count = 6.0
+height = [0.70, 1.0]
+radius = [1.0, 0.62]
+lean = [2.0, 13.0]
+bow = 12.0
+bow_span = [0.7, 1.0]
+crooked = 0.02
+leaves = [{ leaf = "collar", count = 3.0, span = [0.34, 0.76], rise = [34.0, 50.0], scale = [1.15, 0.90, 0.52] }]
+variants = 6
+[[forb.stem.head]]
+kind = "single"
+open = "globe"
+bud = "bud"
+fruit = "follicles"
+shown = [0.0, 0.84]
+droop = 18.0
+stray = 14.0
+
+# Three rings of broad sepals that curve inward and close over the flower.
+[[forb.bloom.globe.petals]]
+at = [0.0, 72.0, 144.0, 216.0, 288.0]
+size = [0.0465, 0.03]
+shape = [[0.0, 0.22], [0.16, 0.56], [0.40, 0.95], [0.60, 1.0], [0.80, 0.80], [0.93, 0.45], [1.0, 0.12]]
+radius = [0.0016, 0.0016]
+height = [0.0, 0.0]
+rise = [2.0, 2.0]
+bend = [-150.0, -150.0]
+cup = 52.0
+vary = 0.05
+twist = 5.0
+color = [0.86, 0.62, 0.022]
+foot_color = [0.62, 0.56, 0.06]
+foot = 0.18
+grid = [12, 7]
+[[forb.bloom.globe.petals]]
+at = [36.0, 108.0, 180.0, 252.0, 324.0]
+size = [0.043, 0.0285]
+shape = [[0.0, 0.22], [0.16, 0.56], [0.40, 0.95], [0.60, 1.0], [0.80, 0.80], [0.93, 0.45], [1.0, 0.12]]
+radius = [0.0014, 0.0014]
+height = [0.0012, 0.0012]
+rise = [8.0, 8.0]
+bend = [-150.0, -150.0]
+cup = 52.0
+vary = 0.05
+twist = 5.0
+color = [0.88, 0.65, 0.022]
+foot_color = [0.66, 0.58, 0.05]
+foot = 0.18
+grid = [12, 7]
+[[forb.bloom.globe.petals]]
+at = [12.0, 84.0, 156.0, 228.0, 300.0]
+size = [0.0385, 0.0255]
+shape = [[0.0, 0.22], [0.16, 0.56], [0.40, 0.95], [0.60, 1.0], [0.80, 0.80], [0.93, 0.45], [1.0, 0.12]]
+radius = [0.0012, 0.0012]
+height = [0.0024, 0.0024]
+rise = [16.0, 16.0]
+bend = [-146.0, -146.0]
+cup = 50.0
+vary = 0.05
+twist = 5.0
+color = [0.88, 0.63, 0.018]
+foot_color = [0.7, 0.58, 0.05]
+foot = 0.18
+grid = [12, 7]
+[[forb.bloom.globe.solid]]
+profile = [[0.0014, -0.0010], [0.0036, 0.0010], [0.0040, 0.0070], [0.0014, 0.0100]]
+sides = 8
+color = [0.32, 0.34, 0.06]
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0013, -0.0010], [0.0056, 0.0014], [0.0080, 0.0064], [0.0066, 0.0122], [0.0010, 0.0156]]
+sides = 15
+ribs = [5.0, 0.07]
+color = [0.42, 0.44, 0.06]
+top_color = [0.60, 0.50, 0.03]
+
+[[forb.bloom.follicles.solid]]
+profile = [[0.0014, -0.0010], [0.0036, 0.0008], [0.0046, 0.0040], [0.0030, 0.0070], [0.0006, 0.0080]]
+sides = 9
+color = [0.15, 0.17, 0.05]
+[[forb.bloom.follicles.florets]]   # a ball of beaked pods
+count = 34.0
+core = [0.0044, 0.0044]
+height = 0.0030
+to = 125.0
+fan = 0.85
+length = [0.0090, 0.0085]
+width = 0.0034
+shape = [0.6, 1.0, 0.25]
+color = [0.14, 0.16, 0.05]
+tip_color = [0.10, 0.055, 0.03]
+sides = 5
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.36, 0.60]
+leaf_length = [0.046, 0.060]
+leaf_width = [0.034, 0.044]
+petiole_length = [0.12, 0.21]
+stem_count = [4, 9]

@@ -1,0 +1,145 @@
+species = "Lilium martagon"
+genus = "Lilium"
+name = "Martagon lily"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Beech and mixed woods, wood edges and mountain meadows on lime, from Portugal to Siberia."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "One tall, slim, dead upright stem from a bulb, mostly 60 to 150 cm. The lower half carries a few wide flat wheels of leaves with bare stem between them; the upper part is a loose tower of nodding flowers. Alone or in small groups."
+branching = "Unbranched. Leaves in one to several rings of four to fourteen, with single small ones above. Flower stalks leave the stem at a wide angle and curve over so that the flowers hang."
+bark = "No bark; stem round, stiff, green flushed or spotted with dark purple-brown."
+leaves = "Lance-shaped to spoon-shaped, 10 to 16 cm long and 2 to 5 cm wide, widest above the middle, pointed, without a stalk, smooth edge, several fine parallel veins, matt dark green. They stand out flat from the stem in rings."
+flowers_fruit = "June to August: 3 to 20 (seldom 50) nodding flowers, 3 to 6 cm across, opening from the bottom of the tower upward. Six tepals 30 to 45 mm long and 6 to 10 mm wide, dull pink to wine-purple with dark spots, rolled right back until the tips touch the stalk (a turban). Six long stamens with rust-red anthers hang below, with one style. Buds long, hanging, hairy. Fruit an upright six-ribbed capsule."
+seasons = "Shoot in April, flowers in June and July, upright capsules in autumn; dies back in winter."
+recognise = ["flat wheels of leaves round a tall straight stem", "nodding flowers with six tepals rolled right back like a turban", "dull pink with dark purple spots", "long hanging stamens with rust-red anthers"]
+confused_with = "Tiger lily and Turk's cap lily are orange with single alternate leaves or black bulbils. Herb Paris has one wheel of four leaves and one green flower."
+
+[build]
+closest = "foxglove"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Dark spots on the tepals."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/298407665"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/537510270/large.jpg"
+license = "CC BY 4.0"
+author = "Flavien Saboureau (flaviensaboureau)"
+sha256 = "5dd35dc775da2c1d8ed0b44c77341d0cb9baea14497c5de9576a9279b9903d10"
+width = 768
+height = 1024
+note = "A flowering plant at a wood edge: tall stem, wheels of leaves in the lower half, loose tower of nodding pink flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/101284632"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/169134925/large.jpeg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "19d339461c28f81236489e55d81e7ebe2137aff15a41dacb899b5f8245795210"
+width = 768
+height = 1024
+note = "A plant in bud: several wide wheels of leaves one above the other, long hanging buds at the top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/377222641"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/689788465/large.jpg"
+license = "CC BY 4.0"
+author = "Kostas Zontanos (kostaszontanos)"
+sha256 = "f89281893c037c851946ffdcdcda82a6c344eea43696d8c6650d1828b1d128b3"
+width = 1024
+height = 882
+note = "Two leaf wheels from above and the side: lance-shaped leaves standing out flat, bare stem between."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/52511651"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/83480871/large.jpg"
+license = "CC BY 4.0"
+author = "Riccardo Riva (richiriva)"
+sha256 = "807cd231ca1c66cfa11ab29817ea42199016b17ecda6b5972dd44f947b8ac291"
+width = 768
+height = 1024
+note = "The flower tower: curved stalks, hanging flowers with tepals rolled back, buds above."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/49702343"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/78903637/large.jpg"
+license = "CC BY 4.0"
+author = "Alexander Dubynin (alexanderdubynin)"
+sha256 = "035e33d4f42e02532c32ff87abb3a8ccb453bc6e965ea3db39452d1d1c60dfcb"
+width = 1023
+height = 1024
+note = "One flower from near: six dull pink tepals with dark spots rolled back to the stalk, long stamens with rust-red anthers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/8166252"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/10814425/large.jpeg"
+license = "CC BY 4.0"
+author = "Kostas Zontanos (kostaszontanos)"
+sha256 = "150379fd7ae18633b46f2261ead33bc290e99f7c5f04136e86d41b2c7803dda0"
+width = 1024
+height = 989
+note = "Open flowers and long buds on arched stalks."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.5
+source = "https://de.wikipedia.org/wiki/T%C3%BCrkenbund"
+quote = "die Wuchshöhen zwischen 30 und 150 Zentimetern, selten bis 200 Zentimeter, erreicht"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.16
+source = "https://en.wikipedia.org/wiki/Lilium_martagon"
+quote = "elliptic to inverse lanceolate , mostly in whorls, up to 16 centimetres (6.3 in) long [Note: only the upper end is published; lower end is ours]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://de.wikipedia.org/wiki/T%C3%BCrkenbund"
+quote = "Die lanzettlichen Laubblätter werden etwa 15 Zentimeter lang und 5 Zentimeter breit. [Note: only the upper end is published; lower end is ours]"
+
+[[trait]]
+name = "tepal_length"
+unit = "m"
+min = 0.03
+max = 0.045
+source = "https://de.wikipedia.org/wiki/T%C3%BCrkenbund"
+quote = "30 bis 45 Millimeter lang und 6 bis 10 Millimeter breit"
+
+[[trait]]
+name = "tepal_width"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://de.wikipedia.org/wiki/T%C3%BCrkenbund"
+quote = "30 bis 45 Millimeter lang und 6 bis 10 Millimeter breit"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://de.wikipedia.org/wiki/T%C3%BCrkenbund"
+quote = "Das Perigon als Ganzes hat einen Durchmesser von etwa drei bis sechs Zentimeter."
+
+[[trait]]
+name = "flower_count"
+unit = "count"
+min = 3
+max = 20
+source = "https://www.infoflora.ch/de/flora/lilium-martagon.html"
+quote = "3-20blütigen Traube"
