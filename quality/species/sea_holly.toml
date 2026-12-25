@@ -1,0 +1,148 @@
+species = "Eryngium maritimum"
+genus = "Eryngium"
+name = "Sea holly"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Sand dunes and shingle just above the beach on the coasts of Europe, North Africa and south-west Asia."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "A low, stiff, rounded bush of prickly leaves, wider than high, pale blue-grey as if frosted all over. Stout stems fork several times and end in domed blue heads, each on its own ruff of spiny leaves. In spring only a tuft of rounded leaves."
+branching = "Several thick pale stems from one deep root; they fork in threes or pairs from a whorl of leaves, spreading widely."
+bark = "none"
+leaves = "Leathery and stiff. Leaves from the root rounded, 5 to 15 cm long with their stalk, 3- to 5-lobed; stem leaves stalkless and clasping. Edge wavy, thickened and white, drawn out into long sharp spines; veins white and netted. Colour blue-green to silvery grey-blue."
+flowers_fruit = "June to October: egg-shaped to round heads 1.5 to 3 cm across, packed with small powder-blue flowers, over 5 to 7 broad, holly-like, blue-tinged bracts 2 to 4 cm long."
+seasons = "April to May: new leaf tufts. June to September: blue heads over silvery leaves. October to November: the whole plant bleaches to straw brown and stands dry. Winter: gone to the root."
+recognise = ["silvery blue-green holly-like leaves with white veins and edges", "round powder-blue flower heads", "a ruff of broad spiny bracts under each head", "low stiff mound on open sand"]
+confused_with = "Garden sea hollies (Eryngium planum, bourgatii) are taller, with many small heads and narrow bracts. Creeping thistle has feathery purple heads and soft green leaves. True holly is a dark green shrub."
+
+[build]
+closest = "creeping_thistle"
+parts = ["stem", "leaf", "flower"]
+hard = "Stiff wavy leaves with a thick white spiny margin; whorls of leaves at the forks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/64524614"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/103750885/large.jpeg"
+license = "CC BY 4.0"
+author = "Михаил Орлов (naturalist16000)"
+sha256 = "bfc2e9a304c7b852b7db67e0d46265a21a5781952f07afd4ea26b5dac7fe880e"
+width = 1024
+height = 768
+note = "Whole plant on sand from above, blue-grey spiny leaves; shoes at the edge give the size."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/350217070"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/638971387/large.jpg"
+license = "CC0 1.0"
+author = "Maurice Hoffmann (maurice133)"
+sha256 = "0d8b42f25cfcc7a25d82145869156e6ececa3dee43928942f1fceb406f6d6cf9"
+width = 1024
+height = 768
+note = "Several low mounds of blue-grey leaves on a sandy beach."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/219787334"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/389058647/large.jpg"
+license = "CC BY 4.0"
+author = "Kieran Roy Powell (biocelt)"
+sha256 = "f737209c54e3f96b574bb1917020d71b89f6dbca62fc126535607b9ac4b22846"
+width = 1024
+height = 768
+note = "One rounded, three-lobed spiny leaf with a pale edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/47714163"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75688147/large.jpg"
+license = "CC0 1.0"
+author = "Anna C (anna_c56)"
+sha256 = "0d2269e50e328c309b8a16c22b0562ef99615e8ecbc39dd81e4ae8b0dc787e49"
+width = 1000
+height = 1000
+note = "Flower head in bud on a ruff of spiny bracts with white veins and yellowish spine tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/168847032"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/292669910/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "d3438a3a84658bb5f337be6d5dcf829e84489a3efe5501094bc55e962aac3a2f"
+width = 1023
+height = 1024
+note = "Head in flower: small lilac-blue flowers with long stamens over grey-violet bracts."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/343482296"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/625694718/large.jpg"
+license = "CC BY 4.0"
+author = "Marios Thoma (marios10)"
+sha256 = "9938caf20be9c5f11a1d0fd23aa86171e640c5f202d688677d89af951948b407"
+width = 1024
+height = 768
+note = "Leaf tufts of a plant without flowers, stout pale stems on sand."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/131041855"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/222945251/large.jpeg"
+license = "CC BY 4.0"
+author = "Deniz Wilson (dgwdoesthings)"
+sha256 = "14fe9796ac98367489f1c1a5c408c9a6d91c993b08b744ecefaca94600ac01c2"
+width = 461
+height = 1024
+note = "Ripe head with straw-coloured, spiny fruits."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://fr.wikipedia.org/wiki/Eryngium_maritimum"
+quote = "C'est une plante vivace psammophyte glauque-bleuâtre dont la hauteur varie de 30 à 60 cm."
+
+[[trait]]
+name = "leaf_length_with_stalk"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Eryngium_maritimum"
+quote = "The lowest leaves (5–15 cm, with. stalk) are rolled when young"
+
+[[trait]]
+name = "head_width"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://flora-burren.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=37940"
+quote = "Pale blue, stalkless, in globose to ovoid heads 1.5-3 cm across"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://de.wikipedia.org/wiki/Stranddistel"
+quote = "Unterhalb des Blütenstandes befinden sich bei einer Länge von 2 bis 4 Zentimetern eiförmige, seicht dreilappige und dornige Hüllblätter"
+
+[[trait]]
+name = "sepal_length"
+unit = "m"
+min = 0.004
+max = 0.005
+source = "https://en.wikipedia.org/wiki/Eryngium_maritimum"
+quote = "The sepals, 4–5 mm, are longer than the petals."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.013
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Eryngium_maritimum"
+quote = "The fruit, 13–15 mm, is more or less uncompressed"

@@ -1,0 +1,137 @@
+species = "Salicornia europaea"
+genus = "Salicornia"
+name = "Common glasswort"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Bare mud and sand of salt marshes and tidal flats, often the first plant to grow there, in dense colonies."
+spacing_m = [0.03, 0.15]
+
+[look]
+habit = "A small upright annual like a miniature leafless cactus or candelabrum: a straight stem with opposite pairs of branches rising steeply on both sides, all fleshy and jointed, so the plant looks bushy and pointed or flat-topped. Seedlings are a single jointed finger."
+branching = "Strictly opposite, each pair at right angles to the next, at less than about 45 degrees to the stem; lower branches longest, branching again."
+bark = "none"
+leaves = "None to be seen: tiny scales grown together around the stem as short fleshy sheaths. The plant is a chain of smooth, juicy, translucent segments, each a little wider at its top, bright green to yellow-green."
+flowers_fruit = "August to September: the ends of all branches are blunt spikes 1 to 5 cm long of 3 to 22 slightly bulging segments with minute flowers sunk in groups of three; only the yellow stamens show."
+seasons = "April to May: seedlings. June to August: fresh green. September to October: turns yellow, pink to deep red from below, colouring whole marshes. Winter: dies, a brown skeleton remains."
+recognise = ["jointed fleshy leafless stems", "opposite branches all pointing upward", "whole plant glassy green, red in autumn", "small single plants on bare mud"]
+confused_with = "Sea-blite (Suaeda maritima) has separate needle-like leaves; perennial glasswort (Sarcocornia perennis) creeps, with woody stems and many shoots without flowers."
+
+[build]
+closest = "field_horsetail"
+parts = ["stem"]
+hard = "Fleshy segmented stems that branch in opposite pairs again and again."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/55320270"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/88073884/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "a6296488bb4cff8c81a92e8800ff7984264fa2abfe3d43681ecf5bd5eb968d8c"
+width = 683
+height = 1024
+note = "One plant on tidal mud with three upright, jointed, bright green stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/54773181"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/87164870/large.jpeg"
+license = "CC BY 4.0"
+author = "Susan Marley (susan_marley)"
+sha256 = "98607c680d891253beaaa9645e9f088b7cca8c33b7e1ea03ec0a9b7f00a3b1be"
+width = 1024
+height = 768
+note = "Bushy plant with many upright branches among grasses."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/95381514"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/158336736/large.jpeg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "7421030c319bc464b0462690dcfc0f7febde604ba4e8cf75b34b5e33396bfe7b"
+width = 1024
+height = 768
+note = "Many young single plants standing apart on wet mud."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/182931377"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/319053678/large.jpeg"
+license = "CC BY 4.0"
+author = "Malte Krömer (malte_kroemer)"
+sha256 = "ac0efc8897b4388acd12ec25b46e7ed1cef1d8bd844c127d765bb719c50b3beb"
+width = 768
+height = 1024
+note = "Fleshy jointed segments that take the place of leaves, with small scale-like edges."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/288972426"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/519719835/large.jpg"
+license = "CC BY 4.0"
+author = "Rocco Lieghio (liverwort_lad)"
+sha256 = "249aff41a43909bfc8df65a6c996cf04042bb1b8beedb2299aeab2f88f327a3c"
+width = 768
+height = 1024
+note = "Branch in a hand: opposite pairs of side branches from each joint."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/140460506"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/240372938/large.jpg"
+license = "CC BY 4.0"
+author = "WATANABE Hitoshi 渡辺仁 (tbc_watanabe)"
+sha256 = "033d97319a398332e9ff2941ae5f35c8004cc6ba1812221300762f5c0fa2a7df"
+width = 1024
+height = 683
+note = "Segments turned bright red."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://www.cretanflora.com/salicornia_europaea_text.html"
+quote = "10-30 cm, subterete, sparingly to richly branched."
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.01
+max = 0.05
+source = "https://www.cretanflora.com/salicornia_europaea_text.html"
+quote = "Terminal spike, 10-50 mm."
+
+[[trait]]
+name = "segment_width"
+unit = "m"
+min = 0.003
+max = 0.005
+source = "https://treatment.plazi.org/GgServer/xhtml/1213417EFF95FF96C73FFBC24D8FCA4A"
+quote = "Lowerfertilesegmentsoftheterminalspike3-5mm wideatthe narrowest point [scanned without spaces]"
+
+[[trait]]
+name = "segment_length"
+unit = "m"
+min = 0.0025
+max = 0.0045
+source = "https://www.cretanflora.com/salicornia_europaea_text.html"
+quote = "lower fertile segments, 2·5-4·5 mm, 3-5 mm wide at the narrowest point"
+
+[[trait]]
+name = "segments_per_spike"
+unit = "count"
+min = 3
+max = 22
+source = "https://treatment.plazi.org/GgServer/xhtml/1213417EFF95FF96C73FFBC24D8FCA4A"
+quote = "terminal spike with 3-12(-22) fertile segments"
+
+[[trait]]
+name = "branch_angle"
+unit = "deg"
+min = 0
+max = 45
+source = "https://treatment.plazi.org/GgServer/xhtml/1213417EFF95FF96C73FFBC24D8FCA4A"
+quote = "the uppermost primary branches straight, making an acute angle (usually less than 45°) with the main stem"
