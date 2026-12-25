@@ -1,0 +1,89 @@
+# Eastern White Pine (Pinus strobus). Tall straight trunk with rings of level boughs that turn up at the ends; soft, fine, blue-green plumes with sky between them.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eastern_white_pine.toml.
+
+id = "eastern_white_pine"
+display_name = "Eastern White Pine (Pinus strobus)"
+family = "conifer"
+solver = "excurrent"
+default_seed = 48511
+age = 1.0
+season = "summer"
+accent_color = [0.24, 0.15, 0.09]
+
+[growth]
+height = 25                     # full height (m)
+crown_radius = 4.9                # horizontal crown radius (m)
+crown_base = 0.4
+trunk_radius = 0.37               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+gnarl = 0.16                        # crookedness [0..1]
+max_branches = 460
+max_order = 3
+trunk_lean = [0.02, 0, 0.01]
+exposed_roots = 4                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[conifer]
+whorl_tiers = 15                  # rings of boughs
+branches_per_whorl = 5            # boughs per ring
+crown_shape = 0.62                 # bluntness of the top: low = flat, 1 = pointed
+droop_deg = 0.0                   # how far old boughs sag (deg)
+tip_upturn = 0.6                 # how far their ends turn up
+bare_lower_fraction = 0.2         # bare share of the trunk
+dead_stub_count = 8               # dead stubs below the crown
+
+[crown]
+habit = "open"
+rise = [-4, 42]               # angle above level of the lowest and highest limbs (deg)
+widest = 0.2                     # height of the widest part, as a share of the crown's
+bare_when_young = 0.03
+cushion = 0.24                    # radius of a cushion as a share of its limb's length
+needles = { bundle = 5 }
+
+[bark]
+style = "willow_ridged"       # drawn bark
+base_color = [0.165, 0.13, 0.105] # lower trunk, linear RGB [0..1]
+crevice_color = [0.05, 0.04, 0.034]
+upper_color = [0.185, 0.165, 0.14]   # upper trunk and limbs
+upper_transition_t = 0.45          # height share of the lower->upper change
+roughness = 0.88
+displacement_amp = 0.014          # relief of the mesh (m)
+displacement_freq = 8
+base_moss = 0.06                   # moss at the foot [0..1]
+
+[collar]
+top = { fixed = 3.0 }             # height of the sculpted base (m)
+flare_decay = 12.0                # how fast the swelling dies away up the trunk
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+boughs = false
+
+[foliage]
+leaf_shape = "pine_needle_fascicle"# which twig builder
+deciduous = false
+prototype_count = 18
+leaves_per_prototype = 740        # needles per metre of shoot
+leaf_length = 0.095               # needle length (m)
+leaf_width = 0.0013               # needle width (m)
+twig_length = 0.42                # length of a twig (m)
+canopy_density = 0.78              # number of twigs
+twig_color = [0.24, 0.17, 0.1]
+summer_color = [0.055, 0.115, 0.06]
+spring_color = [0.08, 0.155, 0.065]
+autumn_color = [0.06, 0.112, 0.055]
+sss_color = [0.17, 0.32, 0.13]     # light through the needles
+roughness = 0.46
+cone_chance = 0.3                # share of outer twigs with cones or fruit
+
+[individuals]
+height = [20, 33]
+crown_radius = [3.6, 4.9]
+trunk_radius = [0.3, 0.52]
+leaf_length = [0.075, 0.118]
+leaf_width = [0.0012, 0.0014]
+cone_length = [0.11, 0.17]
+cone_width = [0.034, 0.046]
