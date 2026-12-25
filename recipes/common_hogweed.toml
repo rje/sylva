@@ -1,0 +1,306 @@
+# Sylva Species Recipe — Common Hogweed (Heracleum sphondylium) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/common_hogweed.toml.
+id = "common_hogweed"
+display_name = "Common Hogweed (Heracleum sphondylium)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 61206
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.35                      # top of the tallest stem (m)
+crown_radius = 0.55
+crown_base = 0.0
+trunk_radius = 0.0088                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.06
+rate = 0.8
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.18, 0.26, 0.1]
+crevice_color = [0.099, 0.143, 0.055]
+upper_color = [0.2, 0.27, 0.11]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.33
+leaf_width = 0.3
+twig_length = 0.3
+summer_color = [0.062, 0.13, 0.038]
+spring_color = [0.07, 0.15, 0.04]
+autumn_color = [0.085, 0.125, 0.045]
+sss_color = [0.38, 0.56, 0.15]
+roughness = 0.62
+
+# Big rough leaves of a few broad lobed leaflets, and one or two stout ribbed stems with wide flat white plates of flowers, the outer petals much the
+# largest. The brown stems with their flat papery fruits stand into winter.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.30, 0.21, 0.11]
+ripe_dry = 0.45
+foot = 0.09
+veins = [5.0, 0.8, 1.0]
+
+[forb.leaf.lobed]                    # five leaflets, each lobed and toothed
+outline = [[0.0, 0.0, 0.10], [0.04, -0.03, 0.42], [0.09, 0.02, 0.78], [0.14, 0.12, 0.98], [0.19, 0.24, 0.92], [0.24, 0.24, 0.62], [0.31, 0.32, 0.72], [0.37, 0.43, 0.95], [0.42, 0.53, 0.86], [0.46, 0.50, 0.56], [0.55, 0.58, 0.55], [0.62, 0.70, 0.70], [0.68, 0.76, 0.54], [0.72, 0.74, 0.36], [0.82, 0.83, 0.30], [0.92, 0.93, 0.16], [1.0, 1.0, 0.0]]
+teeth = { count = 20, depth = 0.16, lean = 0.4, double = false }
+leaflets = [[0.40, 72.0, 0.46], [0.38, -72.0, 0.46], [0.75, 58.0, 0.42], [0.73, -58.0, 0.42], [0.84, 0.0, 0.52]]
+stalk = 0.17
+stalk_radius = 0.0042
+stalk_color = [0.20, 0.28, 0.12]
+stalk_bend = 16.0
+bend = 34.0
+fold = 14.0
+cup = -10.0
+wave = [3.0, 0.07]
+pucker = [6.0, 0.8, 0.06]
+twist = 12.0
+dry_tips = 0.0
+rib_color = [0.26, 0.34, 0.16]
+rib = [0.45, 0.2]
+grid = [32, 4]
+[forb.leaf.sheath]                   # blown-up sheaths at the forks
+outline = [[0.0, 0.0, 0.7], [0.3, 0.3, 1.0], [0.7, 0.7, 0.8], [1.0, 1.0, 0.1]]
+size = [0.22, 0.13]
+bend = 18.0
+fold = 16.0
+cup = 90.0
+color = [0.19, 0.27, 0.11]
+grid = [8, 4]
+
+[[forb.tuft]]
+leaf = "lobed"
+count = 1.0
+leaves = 8.0
+rise = [24.0, 66.0]
+scale = [1.0, 0.8]
+radius = 0.022
+variants = 1
+
+[[forb.stem]]
+count = 2.0
+height = [0.80, 1.0]
+radius = [1.0, 0.42]
+lean = [1.0, 7.0]
+bow = 6.0
+crooked = 0.010
+joint = 0.16
+leaves = [
+    { leaf = "lobed", count = 4.0, span = [0.14, 0.62], rise = [28.0, 46.0], scale = [0.86, 0.60, 0.34], kept = 0.4 },
+    { leaf = "sheath", count = 4.0, span = [0.16, 0.86], rise = [58.0, 62.0], scale = [1.0, 0.9, 0.6] },
+]
+branches = { count = 4.0, span = [0.52, 0.86], angle = 40.0, lift = 26.0, length = [0.40, 0.20] }
+variants = 2
+[[forb.stem.head]]
+kind = "umbel"
+count = 20.0
+stalk = [0.066, 0.056]
+stalk_radius = 0.0010
+stalk_color = [0.25, 0.33, 0.14]
+angle = [60.0, 0.0]
+open = "umbellet"
+bud = "bud"
+fruit = "seeds"
+shown = [0.0, 0.92]
+stray = 6.0
+
+[[forb.bloom.umbellet.florets]]         # 10 flower stalks
+count = 10.0
+core = [0.0003, 0.0003]
+from = 64.0
+to = 64.0
+fan = 1.0
+length = [0.0125, 0.0125]
+width = 0.0006
+shape = [1.0, 1.0, 1.0]
+color = [0.28, 0.36, 0.15]
+sides = 3
+[[forb.bloom.umbellet.petals]]
+at = [0.0, 137.5, 275.0, 52.5, 190.0, 327.5, 105.0, 242.6, 20.1, 157.6]
+size = [0.0068, 0.0072]
+shape = [[0.0, 0.35], [0.5, 0.95], [1.0, 0.85]]
+cut = [3.0, 0.5]
+radius = [0.0101, 0.0101]
+height = [0.0049, 0.0049]
+rise = [12.0, 12.0]
+bend = [10.0, 10.0]
+vary = 0.12
+color = [0.8, 0.8, 0.74]
+foot_color = [0.56, 0.6, 0.34]
+foot = 0.3
+grid = [5, 7]
+[[forb.bloom.umbellet.petals]]
+at = [180.0, 317.5, 95.0, 232.5, 10.0, 147.5, 285.0, 62.6, 200.1, 337.6]
+size = [0.0029, 0.0061]
+shape = [[0.0, 0.35], [0.5, 0.95], [1.0, 0.85]]
+cut = [2.0, 0.45]
+radius = [-0.0101, -0.0101]
+height = [0.0049, 0.0049]
+rise = [18.0, 18.0]
+bend = [10.0, 10.0]
+vary = 0.12
+color = [0.8, 0.8, 0.74]
+foot_color = [0.56, 0.6, 0.34]
+foot = 0.3
+grid = [3, 5]
+[[forb.bloom.umbellet.florets]]         # 6 flower stalks
+count = 6.0
+core = [0.0003, 0.0003]
+from = 30.0
+to = 30.0
+fan = 1.0
+length = [0.0118, 0.0118]
+width = 0.0006
+shape = [1.0, 1.0, 1.0]
+color = [0.28, 0.36, 0.15]
+sides = 3
+[[forb.bloom.umbellet.petals]]
+at = [0.0, 137.5, 275.0, 52.5, 190.0, 327.5]
+size = [0.0032, 0.0050]
+shape = [[0.0, 0.35], [0.5, 0.95], [1.0, 0.85]]
+cut = [2.0, 0.4]
+radius = [0.0052, 0.0052]
+height = [0.0091, 0.0091]
+rise = [12.0, 12.0]
+bend = [10.0, 10.0]
+vary = 0.12
+color = [0.74, 0.76, 0.62]
+foot_color = [0.56, 0.6, 0.34]
+foot = 0.3
+grid = [3, 5]
+[[forb.bloom.umbellet.petals]]
+at = [180.0, 317.5, 95.0, 232.5, 10.0, 147.5]
+size = [0.0026, 0.0043]
+shape = [[0.0, 0.35], [0.5, 0.95], [1.0, 0.85]]
+cut = [2.0, 0.45]
+radius = [-0.0052, -0.0052]
+height = [0.0091, 0.0091]
+rise = [18.0, 18.0]
+bend = [10.0, 10.0]
+vary = 0.12
+color = [0.74, 0.76, 0.62]
+foot_color = [0.56, 0.6, 0.34]
+foot = 0.3
+grid = [3, 5]
+[[forb.bloom.umbellet.florets]]         # 2 flower stalks
+count = 2.0
+core = [0.0003, 0.0003]
+from = 8.0
+to = 8.0
+fan = 1.0
+length = [0.0121, 0.0121]
+width = 0.0006
+shape = [1.0, 1.0, 1.0]
+color = [0.28, 0.36, 0.15]
+sides = 3
+[[forb.bloom.umbellet.petals]]
+at = [0.0, 137.5]
+size = [0.0026, 0.0042]
+shape = [[0.0, 0.35], [0.5, 0.95], [1.0, 0.85]]
+cut = [2.0, 0.4]
+radius = [0.0015, 0.0015]
+height = [0.0107, 0.0107]
+rise = [12.0, 12.0]
+bend = [10.0, 10.0]
+vary = 0.12
+color = [0.7, 0.73, 0.56]
+foot_color = [0.56, 0.6, 0.34]
+foot = 0.3
+grid = [3, 5]
+[[forb.bloom.umbellet.petals]]
+at = [180.0, 317.5]
+size = [0.0021, 0.0036]
+shape = [[0.0, 0.35], [0.5, 0.95], [1.0, 0.85]]
+cut = [2.0, 0.45]
+radius = [-0.0015, -0.0015]
+height = [0.0107, 0.0107]
+rise = [18.0, 18.0]
+bend = [10.0, 10.0]
+vary = 0.12
+color = [0.7, 0.73, 0.56]
+foot_color = [0.56, 0.6, 0.34]
+foot = 0.3
+grid = [3, 5]
+[[forb.bloom.umbellet.petals]]
+count = 6.0
+size = [0.0070, 0.0013]
+rise = [-16.0, -16.0]
+bend = [40.0, 40.0]
+color = [0.24, 0.32, 0.14]
+grid = [4, 3]
+[[forb.bloom.bud.solid]]
+profile = [[0.0006, -0.0004], [0.0060, 0.0024], [0.0074, 0.0056], [0.0050, 0.0088], [0.0010, 0.0100]]
+sides = 11
+rough = 0.26
+color = [0.34, 0.42, 0.20]
+top_color = [0.56, 0.60, 0.38]
+[[forb.bloom.seeds.florets]]         # 8 flower stalks
+count = 8.0
+core = [0.0003, 0.0003]
+from = 58.0
+to = 58.0
+fan = 1.0
+length = [0.0110, 0.0110]
+width = 0.0006
+shape = [1.0, 1.0, 1.0]
+color = [0.3, 0.24, 0.12]
+sides = 3
+[[forb.bloom.seeds.petals]]          # flat oval fruits
+at = [0.0, 137.5, 275.0, 52.5, 190.0, 327.5, 105.0, 242.6]
+size = [0.0092, 0.0070]
+shape = [[0.0, 0.35], [0.25, 0.85], [0.55, 1.0], [0.85, 0.80], [1.0, 0.25]]
+radius = [0.0088, 0.0088]
+height = [0.0055, 0.0055]
+rise = [43.6, 43.6]
+bend = [0.0, 0.0]
+vary = 0.06
+color = [0.36, 0.27, 0.14]
+foot_color = [0.24, 0.16, 0.08]
+foot = 0.5
+grid = [4, 3]
+[[forb.bloom.seeds.florets]]         # 4 flower stalks
+count = 4.0
+core = [0.0003, 0.0003]
+from = 22.0
+to = 22.0
+fan = 1.0
+length = [0.0108, 0.0108]
+width = 0.0006
+shape = [1.0, 1.0, 1.0]
+color = [0.3, 0.24, 0.12]
+sides = 3
+[[forb.bloom.seeds.petals]]          # flat oval fruits
+at = [0.0, 137.5, 275.0, 52.5]
+size = [0.0092, 0.0070]
+shape = [[0.0, 0.35], [0.25, 0.85], [0.55, 1.0], [0.85, 0.80], [1.0, 0.25]]
+radius = [0.0038, 0.0038]
+height = [0.0094, 0.0094]
+rise = [72.4, 72.4]
+bend = [0.0, 0.0]
+vary = 0.06
+color = [0.36, 0.27, 0.14]
+foot_color = [0.24, 0.16, 0.08]
+foot = 0.5
+grid = [4, 3]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [1.05, 1.75]
+leaf_length = [0.27, 0.38]
+leaf_width = [0.25, 0.35]
+petiole_length = [0.13, 0.22]
+stem_count = [1, 3]
+flower_count = [15, 26]
+branch_count = [3, 5]
