@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 305 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 317 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -332,6 +332,18 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("eulalia_grass", include_str!("../../../recipes/eulalia_grass.toml")),
     ("garden_chrysanthemum", include_str!("../../../recipes/garden_chrysanthemum.toml")),
     ("shiitake", include_str!("../../../recipes/shiitake.toml")),
+    ("red_and_green_kangaroo_paw", include_str!("../../../recipes/red_and_green_kangaroo_paw.toml")),
+    ("red_hot_poker", include_str!("../../../recipes/red_hot_poker.toml")),
+    ("new_zealand_flax", include_str!("../../../recipes/new_zealand_flax.toml")),
+    ("cape_aloe", include_str!("../../../recipes/cape_aloe.toml")),
+    ("crimson_bottlebrush", include_str!("../../../recipes/crimson_bottlebrush.toml")),
+    ("snow_gum", include_str!("../../../recipes/snow_gum.toml")),
+    ("golden_wattle", include_str!("../../../recipes/golden_wattle.toml")),
+    ("sausage_tree", include_str!("../../../recipes/sausage_tree.toml")),
+    ("antarctic_beech", include_str!("../../../recipes/antarctic_beech.toml")),
+    ("fever_tree", include_str!("../../../recipes/fever_tree.toml")),
+    ("monkey_puzzle", include_str!("../../../recipes/monkey_puzzle.toml")),
+    ("norfolk_island_pine", include_str!("../../../recipes/norfolk_island_pine.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -388,7 +400,7 @@ mod tests {
     #[test]
     fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 305, "Expected 305 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 317, "Expected 317 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());
