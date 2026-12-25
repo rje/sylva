@@ -1,0 +1,153 @@
+# Crimson Bottlebrush (Melaleuca citrina). A stiff open evergreen shrub; crimson brushes of stamens near the shoot ends, woody capsules in sleeves on old wood.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/crimson_bottlebrush.toml.
+
+id = "crimson_bottlebrush"
+display_name = "Crimson Bottlebrush (Melaleuca citrina)"
+family = "shrub"
+solver = "shrub"                  # procedural morphological solver
+variant = "crimson_bottlebrush"
+default_seed = 27707
+accent_roughness = 0.6          # flowers and fruit
+season = "spring"
+
+[growth]
+height = 2.4                      # target height (m)
+crown_radius = 1.15                # half the width (m)
+crown_base = 0.03                 # share of the height where foliage begins
+trunk_radius = 0.03               # radius of a stem at the ground (m)
+exposed_roots = 0
+gnarl = 0.5                       # crookedness of stems and branches [0..1]
+
+[wind]
+sway = 0.08                       # how far the plant swings (m)
+rate = 0.85                       # swings per second
+gust = 0.28                       # strength of gusts [0..1]
+
+[lod]
+impostor = "never"                # auto | always | never
+
+[bark]
+style = "cypress_fibrous"
+base_color = [0.2, 0.165, 0.13]   # old wood
+crevice_color = [0.09, 0.07, 0.055]
+upper_color = [0.24, 0.19, 0.145]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "olive_narrow"
+deciduous = false
+leaf_length = 0.054
+leaf_width = 0.0068
+twig_length = 0.3                # length of a leafy shoot, or of a big leaf's stalk (m)
+summer_color = [0.06, 0.115, 0.04]
+spring_color = [0.07, 0.13, 0.045]
+autumn_color = [0.06, 0.115, 0.04]
+sss_color = [0.14, 0.28, 0.06]    # light through a leaf
+roughness = 0.4
+twig_color = [0.24, 0.17, 0.1]   # young shoots
+leaves_per_prototype = 10
+
+[shrub]
+fresh_color = [0.22, 0.13, 0.09]
+flush = [0.5, 0.25, 0, 0]
+stems = 7
+base = 0.15
+fork = 0.6
+heaps = 26
+apart = 0.42
+uneven = 0.75
+tall = 1.25
+spacing = 0.16
+upright = 0.6
+inside = 0.1
+shoot_radius = 0.0022
+side_shoots = 5
+internode = 0.0085
+leaves = "spray"
+
+[shrub.leaf]
+outline = { rows = [[0.0, 0.0, 0.15], [0.2, 0.2, 0.6], [0.5, 0.5, 0.98], [0.68, 0.68, 1.0], [0.88, 0.88, 0.6], [1.0, 1.0, 0.0]] }
+under = [0.075, 0.135, 0.05]
+petiole = 0.001
+fold = [-0.1, 0.25]
+sag = [-0.05, 0.08]
+veins = [7, 2, 0.3]
+
+[shrub.spray]
+per_node = 1
+open = [32, 62]
+bare = 0.15
+side_angle = 32
+side_length = 0.6
+hang = 0.0
+
+[[shrub.bears]]                   # brushes of crimson stamens with gold tips
+kind = "bristle"
+place = "tips"
+head = "spike"
+seasons = ["spring"]
+share = 0.5
+heads = 1
+count = 270
+size = [0.055, 0.010]
+stalk = 0.0
+length = 0.0265
+width = 0.0006
+stamens = 1
+color = [0.60, 0.010, 0.022]
+inner_color = [0.62, 0.016, 0.026]
+center_color = [0.62, 0.22, 0.045]
+stalk_color = [0.26, 0.20, 0.09]
+
+[[shrub.bears]]                   # a brush is three spikes on end, so that it does not taper
+kind = "bristle"
+place = "tips"
+head = "spike"
+seasons = ["spring"]
+share = 0.5
+heads = 1
+count = 230
+size = [0.05, 0.010]
+stalk = 0.026
+length = 0.0265
+width = 0.0006
+stamens = 1
+color = [0.60, 0.010, 0.022]
+inner_color = [0.62, 0.016, 0.026]
+center_color = [0.62, 0.22, 0.045]
+stalk_color = [0.26, 0.20, 0.09]
+
+[[shrub.bears]]
+kind = "bristle"
+place = "tips"
+head = "spike"
+seasons = ["spring"]
+share = 0.5
+heads = 1
+count = 200
+size = [0.04, 0.010]
+stalk = 0.052
+length = 0.0265
+width = 0.0006
+stamens = 1
+color = [0.60, 0.010, 0.022]
+inner_color = [0.62, 0.016, 0.026]
+center_color = [0.62, 0.22, 0.045]
+stalk_color = [0.26, 0.20, 0.09]
+
+[[shrub.bears]]                   # woody capsules, kept for years
+kind = "berry"
+place = "nodes"
+seasons = ["spring", "summer", "autumn", "winter"]
+share = 0.22
+heads = 22
+length = 0.0052
+width = 0.0062
+color = [0.20, 0.15, 0.11]
+inner_color = [0.07, 0.05, 0.04]
+
+[individuals]
+height = [1.7, 2.85]
+crown_radius = [0.8, 1.3]
+leaf_length = [0.042, 0.068]
+leaf_width = [0.0052, 0.0078]
