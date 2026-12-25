@@ -1,0 +1,167 @@
+species = "Nypa fruticans"
+genus = "Nypa"
+name = "Nipa Palm"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Soft mud of tidal rivers and mangrove estuaries from Sri Lanka and the Ganges to northern Australia, in dense pure stands."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A palm without a trunk: huge, stiff, feather leaves rise almost straight from the mud in groups, close together, up to 10 m high, and arch out only near the tips; dry leaves lie and lean around the foot."
+branching = "The thick stem creeps in the mud and forks in two; at each end stands a tuft of three to five live leaves among the stubs of old ones."
+bark = "No trunk is seen. The foot is a ring of upright, blunt, grey-brown stubs of old leaf bases, up to knee high, swollen and close together."
+leaves = "Feathers 4.5 to 14 m long on a very stout, round stalk up to 1.5 m long, swollen at the foot, dark brown to green; up to 160 stiff, straight, pointed leaflets 1.2 to 1.5 m long, regular, in one plane or a shallow V, shiny green above, powdery below."
+flowers_fruit = "An upright stalk up to about 2 m among the leaves with orange-yellow catkins and a round head at its end; this becomes a brown ball up to 40 cm across of tightly packed, angular, pointed, glossy chestnut nuts."
+seasons = "Evergreen, the same all year; fruit heads at every stage."
+recognise = ["giant feather leaves straight out of the mud, without a trunk", "round ball of angular brown nuts near the ground", "stout dark leaf stalks with a bulging foot", "dense stands at the water's edge"]
+confused_with = "Young coconut or oil palms also seem stemless, but their leaves have a narrow stalk and drooping or bristly leaflets; Raphia grows in clumps too, but its leaves are larger, drooping and set with spines."
+
+[build]
+closest = "royal_palm"
+parts = ["leaf", "leaflet", "fruit", "stem"]
+hard = "Very large leaves with long leaflets that keep a clean feather shape; a fruit head of angular nuts; leaves that lean apart from several feet without a trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/241058590"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/429567671/large.jpg"
+license = "CC BY 4.0"
+author = "lunarjade (lunarjade)"
+sha256 = "ddab473051682c354920db6d96ac98aed7379779f713bfca9feedceea773090b"
+width = 1024
+height = 576
+note = "One plant at low tide: a sheaf of stiff leaves straight from the mud, old dry leaves collapsed around it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/108844563"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/183339345/large.jpg"
+license = "CC BY 4.0"
+author = "Jay Pruett (greenjay6)"
+sha256 = "ee79e4a7417bd8bf7779c9e8335ebeb1329e247a59348c87a7b688bbd8ad9c07"
+width = 1024
+height = 678
+note = "Stand on a river bank: many upright feathers of mixed age, a few yellowing, dark muddy foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/262923970"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/472232568/large.jpg"
+license = "CC BY 4.0"
+author = "Foo Chuan Wei (cwfoo)"
+sha256 = "ca273a22042b2a0c6511857e7c0b15db0f93839f5c1096638b5da01ca85a9ffd"
+width = 768
+height = 1024
+note = "Dense group in water: tall narrow sheaf that arches out only at the top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/77113985"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/126104860/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Abu Hamas (abuhamas)"
+sha256 = "2b774e3d2320cd161b95676819ea2a377e9fbe81a12a922446cf60e00af6e72e"
+width = 1024
+height = 768
+note = "Leaves from the side: straight stiff leaflets set close and even along a strong midrib, pointing forward."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/361889343"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/660481928/large.jpg"
+license = "CC BY 4.0"
+author = "Laine Taffin Altman (pthariensflame)"
+sha256 = "2c5ffd4a43b9735ca48925d762ab50702727214cd78c41ab913d749a52744941"
+width = 768
+height = 1024
+note = "Foot in the water: thick smooth green stalks stand separately and nearly upright."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/334309741"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/607078792/large.jpg"
+license = "CC BY 4.0"
+author = "PampaSorro (pampasorro)"
+sha256 = "f6c9d300cf0435380eb399783029918d2821dddd74784d4aa7fcc595c0b63346"
+width = 768
+height = 1024
+note = "Foot of an old plant: ring of upright, blunt, brown stubs of old leaf bases, with fruit heads on stalks above them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/336505642"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611512784/large.jpg"
+license = "CC BY 4.0"
+author = "Annika Lindqvist (annikaml)"
+sha256 = "b47a8564516301459aa6a0c652b59f91c22ac4305aa1dadb96fcac998a595f83"
+width = 1024
+height = 773
+note = "Fruit head at the water line: ball of glossy red-brown nuts, each an angular wedge with a blunt point, beside dark swollen leaf bases."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/200516329"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/353792454/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Justin (justinyeh)"
+sha256 = "f1d11a2fa0279766b110c8d3c5525d28aaf61208d172fb43ee3841e51a28afb0"
+width = 1024
+height = 679
+note = "Wall of leaves on a tidal bank with a row of cut and rotten leaf bases in front."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4
+max = 10
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2658"
+quote = "large, erect fronds that rise 4–10 m from the mud"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 4.0
+max = 10.0
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2658"
+quote = "The fronds are large (4–10 m long), erect or slightly recurved, and pinnately compound [PROSEA gives \"erect, 4.5-14.2 m long\"]"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 1.2
+max = 1.5
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2658"
+quote = "The leaflets are 1.2–1.5 m long × 6.5–8.6 cm wide, pointed"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.065
+max = 0.086
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2658"
+quote = "The leaflets are 1.2–1.5 m long × 6.5–8.6 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.8
+max = 1.5
+source = "https://prosea.prota4u.org/view.aspx?id=54"
+quote = "petiole very stout, up to 1.5 m long, channeled adaxially, terete distally [the lower end is an estimate]"
+
+[[trait]]
+name = "fruit_head_diameter"
+unit = "m"
+min = 0.25
+max = 0.4
+source = "https://prosea.prota4u.org/view.aspx?id=54"
+quote = "Fruiting head subglobose, up to 40 cm in diameter [lower end from https://en.wikipedia.org/wiki/Nypa_fruticans: \"a globular cluster up to 25 centimetres (10 inches) across\"]"
+
+[[trait]]
+name = "leaves_per_tuft"
+unit = "count"
+min = 3
+max = 5
+source = "https://prosea.prota4u.org/view.aspx?id=54"
+quote = "Leaves in tufts of 3-5 per plant, erect, 4.5-14.2 m long, simply pinnate"

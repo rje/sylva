@@ -1,0 +1,159 @@
+species = "Cordyline fruticosa"
+genus = "Cordyline"
+name = "Ti Plant"
+biome = "tropical"
+layer = "shrub"
+tree = false
+habitat = "Forest edges, thickets and gardens from South-East Asia to Polynesia, where people carried it; planted through the tropics."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A clump of slender, straight, bare canes of different heights, each with a loose tuft of long leaves at its top; lower canes fill the foot with leaves. Old green plants in the hills become tall and gaunt with a few forks."
+branching = "Canes rise from an underground stem and seldom fork, mostly where they have flowered or been cut; tufts then stand two or three together."
+bark = "Pale grey-brown canes as thick as a thumb, closely ringed with leaf scars."
+leaves = "Long strap- to lance-shaped, 25 to 80 cm, widest at the middle, pointed, with a strong midrib and fine side veins that run obliquely forward; on a channelled stalk that clasps the cane. Young ones stand up rolled, old ones arch out and hang. Wild plants are green; the garden forms most people know are dark purple-red with bright pink young leaves and edges."
+flowers_fruit = "Branched panicles 20 to 40 cm long among the top leaves, with many small lilac to white flowers, then round red berries about 1 cm wide."
+seasons = "Evergreen, the same all year. Colours of red forms are strongest in cool, bright months; flowers appear on old canes only."
+recognise = ["thin ringed canes with a tuft of leaves on top", "long leaves on distinct grooved stalks", "dark red leaves with bright pink young ones in the middle", "several canes of different height in one clump"]
+confused_with = "Dracaena fragrans and D. reflexa have leaves without a stalk and no pink; croton (Codiaeum) has woody branches and yellow-blotched leathery leaves."
+
+[build]
+closest = "dragon_tree"
+parts = ["stem", "leaf", "flower"]
+hard = "Leaf colour that changes from the pink middle to the dark outer leaves; stalks that clasp the cane."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/5212068"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/6436392/large.jpeg"
+license = "CC BY 4.0"
+author = "Alexis López Hernández (alexiz)"
+sha256 = "76e7ae85769015cd1a8aa1da09bca530f2dad4e69d694ebd9d12f9c0b45544db"
+width = 1024
+height = 768
+note = "Clump in a garden: many canes with dark red tufts at all heights and bright pink young leaves standing up in the middle."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/196809854"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/346470815/large.jpeg"
+license = "CC0 1.0"
+author = "MadMagpie (madmagpie)"
+sha256 = "efca55f5a47f932860fd59ed65877d6e7de09fdc28d1f068b8e558e6fdffea25"
+width = 746
+height = 1024
+note = "Older clump: bare thin canes with small red tufts on top and a skirt of young shoots at the foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/255158710"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/457202992/large.jpg"
+license = "CC0 1.0"
+author = "Skye Pelliccia (skyetheearthling)"
+sha256 = "0a80b503a80313308c7de651d093963224dcf98ece8646162ab1d01b43b0951f"
+width = 1024
+height = 768
+note = "Wild green plants on a hillside: tall bare canes with a round tuft of broad green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/147626631"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/254059293/large.jpeg"
+license = "CC BY 4.0"
+author = "Juan Carlos Caicedo Hernández (juan_carlos_caicedo_hdz)"
+sha256 = "c3e8476a3ac5bfa57c3af024e536cf4bdb0024d71f3e624fb0f24ea11a38bbec"
+width = 462
+height = 1024
+note = "Short plants from above: outer leaves arch down dark purple, inner ones stand up bright pink."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/23840346"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/36889447/large.jpeg"
+license = "CC BY 4.0"
+author = "Adrianh M. Orozco (adrianh-m-orozco)"
+sha256 = "83477429b2762c5b3fa8878135d79ad494d36e9a83d45a252a0a3fc31889f015"
+width = 1024
+height = 768
+note = "One tuft from the side: about a dozen lance-shaped leaves on short stalks, dark with a red-pink edge, tips arching down."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/277847976"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/498887853/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "6542dc5d0379c2171c07b5263741a6303eb2b06b83b0589ebc1d1711960b1840"
+width = 768
+height = 1024
+note = "Green form: glossy leaves with grooved pale stalks that clasp the stem, young ones rolled and upright."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/109751291"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/185031165/large.jpg"
+license = "CC0 1.0"
+author = "John Gaskin (jfgaskin)"
+sha256 = "b00a435e2406b3b693fe420cc1ba3651843d7537749b7d75305a14bbfee59662"
+width = 768
+height = 1024
+note = "Two canes: closely ringed grey-brown stem, leaf bases packed under the tuft."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/35917220"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/56700049/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "fa8efb9f687a10c1937756224dae7f42bee582985307ee7185889bef81ab6389"
+width = 768
+height = 1024
+note = "Part of a flower spray: dark red axis with small pale lilac bells and yellow anthers."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 4.5
+source = "https://apps.lucidcentral.org/rainforest/text/entities/cordyline_fruticosa.htm"
+quote = "Shrub (woody or herbaceous, 1-6 m tall) [upper end from https://en.wikipedia.org/wiki/Cordyline_fruticosa: \"growing up to 4.5 metres (15 feet) tall\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.8
+source = "https://apps.lucidcentral.org/rainforest/text/entities/cordyline_fruticosa.htm"
+quote = "Leaf blades reddish, about 25-80 x 5-12 cm, petioles about 8-20 cm long, grooved on the upper surface."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://apps.lucidcentral.org/rainforest/text/entities/cordyline_fruticosa.htm"
+quote = "Leaf blades reddish, about 25-80 x 5-12 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "https://apps.lucidcentral.org/rainforest/text/entities/cordyline_fruticosa.htm"
+quote = "petioles about 8-20 cm long, grooved on the upper surface"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.9
+max = 2.4
+source = "https://plants.ces.ncsu.edu/plants/cordyline-fruticosa/"
+quote = "Width: 3 ft. 0 in. - 8 ft. 0 in. [converted from feet]"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://apps.lucidcentral.org/rainforest/text/entities/cordyline_fruticosa.htm"
+quote = "Panicles about 20-40 cm long"

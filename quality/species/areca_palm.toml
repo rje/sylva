@@ -1,0 +1,175 @@
+species = "Dypsis lutescens"
+genus = "Dypsis"
+name = "Areca Palm"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Coastal thickets, dunes and swampy ground in eastern Madagascar; planted everywhere in the tropics and as a house plant."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "A dense clump of many slender stems of different heights from one foot, leaning outward at the edge, each with its own small crown; together a fountain of arching leaves from the ground to the top. Young or potted plants are only a sheaf of leaves with yellow stalks."
+branching = "Stems do not branch; new ones rise from the foot. Six to eight leaves on each stem, held up in a V and arching over at the end."
+bark = "Smooth, ringed like bamboo by pale leaf scars: green to yellow near the top, grey-green to grey-brown and lower down with close dark rings. A smooth, waxy, pale yellow-green crownshaft on top."
+leaves = "Feathers 1.6 to 2 m long with 40 to 60 pairs of narrow, pointed leaflets that rise from the midrib in a V and hang at their ends. Stalk and midrib yellow; leaflets yellow-green in sun, deep green in shade."
+flowers_fruit = "Branched sprays of small yellow flowers below or among the leaves, up to about 60 cm long, followed by oval fruit about 1.5 cm long, yellow-orange, later dark purple."
+seasons = "Evergreen, the same all year; flowers mostly in summer, old leaves turn orange-yellow and hang before they fall."
+recognise = ["many thin ringed stems in one clump, like bamboo", "yellow leaf stalks and midribs", "arching feather leaves with leaflets raised in a V", "smooth pale crownshaft under each small crown"]
+confused_with = "Bamboo has branching culms and blade leaves; Kentia palm (Howea) has one stem, green stalks and flat drooping leaflets; parlour palm (Chamaedorea) is thinner and has no yellow stalk."
+
+[build]
+closest = "royal_palm"
+parts = ["stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "The palm builder grows one trunk only, so the clump must be an assembly. Many crowns with many leaflets make it heavy."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/330875982"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/600095852/large.jpg"
+license = "CC BY 4.0"
+author = "Josiah Londerée (gatorhawk)"
+sha256 = "a7a74e8c21b912c3df54c13dd5ceba7b7a884c848fc82f86f2ffd4c8c98d1e76"
+width = 1024
+height = 678
+note = "Old clump seen from afar: a tall mound of overlapping arching crowns, leafy from top to foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/77899056"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/127422270/large.jpeg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "066a99f08a26eaff5b6ce60cf118f7118f4ed468139086f9adf5638f3615146a"
+width = 768
+height = 1024
+note = "Clump from below: slender ringed stems of different heights, pale crownshafts, orange old leaf stalks, crowns arching over."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/199045516"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/350944029/large.jpeg"
+license = "CC0 1.0"
+author = "Vince Hale (vince13)"
+sha256 = "6bd7e7d0c6197dc0df8e2185cb5c818f6500d66a77a40b2012f1309d04798adc"
+width = 768
+height = 1024
+note = "Young clump with leaves to the ground, long arching feathers with thin leaflets."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/105763760"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/177530259/large.jpeg"
+license = "CC BY 4.0"
+author = "Karthik Thrikkadeeri (kartrick)"
+sha256 = "791d6ef40b310596f669b81434014f84511083f6809f09f61265ebdfaa52da18"
+width = 681
+height = 1024
+note = "Two leaning stems: brown-grey with narrow, regular raised leaf scars from top to foot."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/282893513"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/508284820/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Lewis (andrew2402)"
+sha256 = "d02ac0eb9f9c62715f337cf28353dfdf3924ee8839bb8824b82721373debb77a"
+width = 768
+height = 1024
+note = "Middle of a clump: green and yellow ringed stems, waxy leaf bases and yellow flower sprays below the crowns."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/249736493"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/446491304/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "4c949693285e7c8b67de7459572f80422c34e96d3741ea1217c01a9b4b9ec3f0"
+width = 768
+height = 1024
+note = "Two leaves in sun: bright yellow midribs, yellow-green leaflets at even distances in one V-shaped plane."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/322746341"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/583911157/large.jpg"
+license = "CC0 1.0"
+author = "Carter Dorscht (carterdorscht)"
+sha256 = "d4c28835e180b65dd873199ff3f012f987f04977fc0a9e02ab4a27ca77f55cc5"
+width = 1024
+height = 768
+note = "One leaf from the side: leaflets rise in a V from the arching midrib and bend over at their ends."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/263767945"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/473908323/large.jpeg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "d76c99ae7583bdaa254770b193a8416bf8a9a77e65ab45ca124d4d3d5376e4cb"
+width = 1024
+height = 768
+note = "Hanging fruit cluster: many strands with oval fruit from green to orange and red."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.7
+max = 9.1
+source = "https://en.wikipedia.org/wiki/Dypsis_lutescens"
+quote = "grows 12–30 ft (3.7–9.1 m) in height and spreads up to 15 ft (4.6 m) wide [Also Useful Tropical Plants: \"producing a clump of stems 4 - 9 metres tall\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 4.6
+source = "https://plants.ces.ncsu.edu/plants/dypsis-lutescens/"
+quote = "Width: 8 ft. 0 in. - 15 ft. 0 in. [converted from feet]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Dypsis_lutescens"
+quote = "These smooth stems measure up to 15 cm (5.9 in) in diameter [Useful Tropical Plants gives \"10 - 13cm in diameter\"; the lower end is an estimate for young stems of the clump, seen in the photos]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 1.6
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Dypsis_lutescens"
+quote = "The 1.6–2 m (5 ft 3 in – 6 ft 7 in) long leaves are dark green when young and turn yellowish-green while ageing."
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://en.wikipedia.org/wiki/Dypsis_lutescens"
+quote = "each of which measures up to 60 cm (24 in) in length and 2–2.5 cm (0.79–0.98 in) in width [only the upper end is published; the lower end is an estimate from the photos]"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.02
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Dypsis_lutescens"
+quote = "2–2.5 cm (0.79–0.98 in) in width"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 40
+max = 60
+source = "https://en.wikipedia.org/wiki/Dypsis_lutescens"
+quote = "A leaf consists of 40 to 60 pairs of lanceolate leaflets"
+
+[[trait]]
+name = "leaves_per_stem"
+unit = "count"
+min = 6
+max = 8
+source = "https://tropical.theferns.info/viewtropical.php?id=Dypsis+lutescens"
+quote = "topped by a crown of 6 - 8 large, feather-shaped leaves"

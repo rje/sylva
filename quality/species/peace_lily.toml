@@ -1,0 +1,148 @@
+species = "Spathiphyllum wallisii"
+genus = "Spathiphyllum"
+name = "Peace Lily"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Damp, shaded forest floor and stream banks in Colombia and Venezuela; one of the most common house plants."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A full, stemless tuft of arching leaves about as wide as tall, over which a few white flower sails stand on thin straight stalks."
+branching = "None above ground: all leaves and flower stalks rise from one short root stock; a grown plant is a group of several tufts."
+bark = "none"
+leaves = "Lance-shaped to broadly elliptic with a long drawn-out tip, glossy dark green, clearly sunk side veins that curve forward, slightly wavy edge, on thin stalks about as long as the blade, with a sheath at the foot. Young ones stand up, outer ones arch over and hang."
+flowers_fruit = "A single white, spoon-shaped, pointed spathe up to 15 cm long behind a cream, knobbly, finger-shaped spadix, on a stalk taller than the leaves; it turns green with age."
+seasons = "Evergreen; flowers mainly in spring and early summer, but indoors at any time."
+recognise = ["white hood-shaped spathe behind a cream finger", "flower stalks taller than the leaves", "glossy dark pointed leaves with sunk veins", "stemless arching tuft"]
+confused_with = "Calla (Zantedeschia) has arrow-shaped leaves and a rolled funnel spathe; Aglaonema has a stem and patterned leaves; Anthurium has heart-shaped leaves and a waxy flat spathe."
+
+[build]
+closest = "taro"
+parts = ["leaf", "flower"]
+hard = "The thin concave spathe standing upright behind the spadix, and sunk side veins on thin arching leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/294066478"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/529276371/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "a3662d256d1700448e14b3f67ecc58b1c95d49ce9474b58181e3d84e4de7ab7f"
+width = 1024
+height = 768
+note = "Potted plant from the side: arching tuft of dark pointed leaves, white spathes on long thin stalks above and beside them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/294066478"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/529273631/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "240e86ea1c0be172859273d42e66dce258fadce268f20efb026f3ba960a15c3d"
+width = 1024
+height = 768
+note = "The same plant from closer by: long thin stalks, drooping lance-shaped blades, narrow white spathes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/113359998"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/191539623/large.jpeg"
+license = "CC0 1.0"
+author = "Jim Rusconi (jimrusconi)"
+sha256 = "43f41267b82f6dcd0e62c19e56a1326197153b6c9ae14e3c90caae0754e556dc"
+width = 768
+height = 1024
+note = "Large old plant: broad glossy leaves with deep side veins hang over the pot, white spathes above."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/105282438"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/176614364/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "lejones417 (lejones417)"
+sha256 = "ff63e9c01751d4d3a0fa7ff6502cdc1c077f4f07253b921110b8c30201678a30"
+width = 1024
+height = 768
+note = "Leaves from above: elliptic with a drawn-out tip, sunk curved side veins, slightly wavy edge."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/201515908"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/355739202/large.jpeg"
+license = "CC BY 4.0"
+author = "charcat112 (charcat112)"
+sha256 = "e9ff1fcd2bf638ed8771f5eb1c89066e438e9ce581ffa6b477fbfc970d730b2d"
+width = 577
+height = 1024
+note = "One blade held in a hand, about as long as two hands, with regular curved side veins; faded spathe on a tall stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/252733624"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/452465525/large.jpeg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "5a1454b0fa8f4d2000928a186886723496c6b296970049acd41d5b709626bd55"
+width = 768
+height = 1024
+note = "Open flower: broad concave white spathe behind a cream spadix with knobs in spirals, green stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/19351905"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29757892/large.jpeg"
+license = "CC BY 4.0"
+author = "Jagdish Supekar (jagdishsupekar)"
+sha256 = "abeaa2f468d2245f50d01e9159ddba11ad23e4205cfabad6c813cf6134a57775"
+width = 443
+height = 1024
+note = "Upright flower from the front: egg-shaped white spathe with a long thin tip, spadix half as long."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.5
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2465"
+quote = "An evergreen, rhizomatous herbaceous plant which can grow up to 50 cm tall and 50 cm wide. [lower end: NC State, https://plants.ces.ncsu.edu/plants/spathiphyllum, \"smaller Peace Lily, up to 12 inches tall\", converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.3
+max = 0.5
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/2/4/2465"
+quote = "can grow up to 50 cm tall and 50 cm wide [RHS: \"Max Spread 0.1-0.5 metres\"; the lower end is an estimate from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.35
+source = "https://plants.ces.ncsu.edu/plants/spathiphyllum"
+quote = "ovate-lanceolate to elliptic-oblong, 4 to 25 inches long and 1 to 10 inches wide [for the whole genus, converted; the upper end is cut to what fits a plant 50 cm tall, as in the photos]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.12
+source = "https://plants.ces.ncsu.edu/plants/spathiphyllum"
+quote = "4 to 25 inches long and 1 to 10 inches wide [for the whole genus, converted; the upper end is cut as for the length]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.1
+max = 0.35
+source = "https://plants.ces.ncsu.edu/plants/spathiphyllum"
+quote = "The petiole is shorter than or equal in length to the blade. [taken as the range of the blade]"
+
+[[trait]]
+name = "spathe_length"
+unit = "m"
+min = 0.08
+max = 0.15
+source = "https://www.rhs.org.uk/Plants/17623/Spathiphyllum-wallisii/Details"
+quote = "ovate white flowering spathes to 15cm in length, each with a slender cream spadix within [the lower end is an estimate from the photos]"

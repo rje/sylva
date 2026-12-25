@@ -1,0 +1,159 @@
+species = "Pandanus utilis"
+genus = "Pandanus"
+name = "Screw Pine"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Coasts and open ground in Madagascar and the Mascarenes; planted on tropical shores and in parks."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "Young trees are a pyramid of a few big tufts on a single stem that stands on a cone of props; grown trees have a broad rounded to conical crown of many tufts of sword-shaped leaves on candelabra branches."
+branching = "A straight trunk with rings of two to four thick, smooth branches that leave almost level and curve up at the end; every branch ends in one tuft and forks again in twos or threes."
+bark = "Smooth, pale grey-brown to tan, with close narrow rings of leaf scars that wind round like a screw. Straight pale props as thick as a wrist leave the lowest metre of trunk and enter the ground around it as a cone."
+leaves = "Stiff, sword-shaped, 0.5 to 2 m long and 6 to 10 cm wide, V-shaped in section, tapering to a long point, with small red spines along the edges and the keel; no stalk. They stand in three clear spirals, close over each other. Bluish to dark green, tips of old ones bent down."
+flowers_fruit = "Male trees bear drooping cream spikes; female ones round, pineapple-like heads 15 to 20 cm across on a hanging stalk, of 100 to 200 blunt wedges, green, later yellow to orange."
+seasons = "Evergreen, the same all year; fruit heads hang for many months."
+recognise = ["sword-shaped leaves in spiral tufts like a screw", "cone of straight prop roots under the trunk", "smooth ringed candelabra branches that curve up", "hanging pineapple-like heads"]
+confused_with = "Dragon tree (Dracaena draco) has a closed umbrella crown, no props and leaves without spines; Pandanus tectorius has a lower, sprawling crown, drooping leaves with white spines and larger wedges in its fruit."
+
+[build]
+closest = "dragon_tree"
+parts = ["trunk", "root", "leaf", "fruit"]
+hard = "Leaves in three visible spirals; straight props that reach the ground exactly; fine red spines, which are too small to model on every leaf."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/201714232"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/356109423/large.jpeg"
+license = "CC BY 4.0"
+author = "Татьяна Максимова (naturalist25051)"
+sha256 = "d7a9aaf5be4375d74f6e06f8a426cfa0ff5eb76402dd23a25d2ee6b6f7241290"
+width = 1002
+height = 1024
+note = "Young tree: single trunk on a skirt of props, three tiers of level branches that end in large upright tufts, pyramid outline."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/73596141"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/120171951/large.jpg"
+license = "CC0 1.0"
+author = "Jean-Paul Boerekamps (jeanpaulboerekamps)"
+sha256 = "80e21043cdf5fa0a62658b6c1041405507ddbaac85e88089bbb6fd2a36eb008e"
+width = 703
+height = 1024
+note = "Grown female tree on a lawn: conical crown of many tufts, pale trunk on a cone of thick props."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/92088341"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/152419962/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Charles Stirton (charles_stirton)"
+sha256 = "f5c79033e3a7dd29a1afd36e16bdc6ce3b9f263910b90e0af7e782917ebe3bdc"
+width = 768
+height = 1024
+note = "Old tree: several leaning trunks over a bundle of straight props, wide dome of bluish tufts."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/276478570"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/496496386/large.jpeg"
+license = "CC BY 4.0"
+author = "Karen Eichholz (kareneichholz)"
+sha256 = "a0049147b2adade935d6146102220f4cb1110efe0103d33e869036a38f77c329"
+width = 576
+height = 1024
+note = "Smooth tan trunk with close fine rings, two branches that leave level at one height and curve up into tufts."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/155155409"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/268161723/large.jpeg"
+license = "CC0 1.0"
+author = "S Brian Treelife (shawnchong)"
+sha256 = "bc89004d27d75932d35acd9c30634df85d01982c3f7c0b617d253e933305a193"
+width = 768
+height = 1024
+note = "Foot of old stems: dozens of straight brown props side by side that enter the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/413741916"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/761545974/large.jpg"
+license = "CC BY-SA 4.0"
+author = "alanbedfordshaw (alanbedfordshaw)"
+sha256 = "bfd536f825a4a4bb5bba1f3a0fef92a94001dc03781bf7cd1df94a7693eac703"
+width = 768
+height = 1024
+note = "Middle of a tuft: leaves packed over each other in clear spiral rows, V-shaped, thin red-toothed edges."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/123902324"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/209952320/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Carlo Brescia (carlobrescia)"
+sha256 = "27b9a01f6322592b1a8d68af1abb997e79c2d122f83f6f7069f5bd8e03aabce8"
+width = 1024
+height = 681
+note = "Hanging fruit head: round, dark red-green, with blunt pyramid-shaped wedges in spirals."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/238965361"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/425520446/large.jpeg"
+license = "CC BY 4.0"
+author = "Matteo Bellucci (matteobellu239)"
+sha256 = "f596b979a24b13bdaeb7c5e350b2a18bc8f59602d23ac598368ab23552f7ba35"
+width = 768
+height = 1024
+note = "Fruiting crown from below: tufts at the ends of forked branches, many round heads hanging under them."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4
+max = 14
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/5/2/5242"
+quote = "It is a large, branching woody shrub or a small tree, up to 14 m tall. [the page's range is \"4 m to 14 m\"; Useful Tropical Plants: \"growing up to 6 metres tall\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Pandanus_utilis"
+quote = "they are simple without lobes, 0.5–2 m (1.6–6.6 ft) long and 6–10 cm (2.4–3.9 in) broad, with red spines on the margins"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Pandanus_utilis"
+quote = "6–10 cm (2.4–3.9 in) broad [lower end from https://www.nparks.gov.sg/florafaunaweb/flora/5/2/5242: \"about 4-8 cm wide and 80-180 cm long\"]"
+
+[[trait]]
+name = "prop_root_diameter"
+unit = "m"
+min = 0.025
+max = 0.075
+source = "https://en.wikipedia.org/wiki/Pandanus_utilis"
+quote = "The prop roots can be 2.5 to 7.5 centimetres (0.98 to 2.95 in) diameter."
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Pandanus_utilis"
+quote = "The fruit-heads are very variable, but usually stand out by being up to 20 cm wide and containing 100–200 drupes. [the lower end is an estimate for young heads]"
+
+[[trait]]
+name = "drupes_per_head"
+unit = "count"
+min = 100
+max = 200
+source = "https://en.wikipedia.org/wiki/Pandanus_utilis"
+quote = "containing 100–200 drupes"

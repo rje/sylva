@@ -1,0 +1,129 @@
+species = "Dracaena trifasciata"
+genus = "Dracaena"
+name = "Snake Plant"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Dry, rocky, shaded ground in tropical West Africa; a very common pot and garden plant that also runs wild in dense stands."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A tight clump of stiff, upright, sword-shaped leaves straight out of the ground, no stem, leaves of different heights; in the open a dense stand that spreads by runners."
+branching = "None: small rosettes of two to six leaves rise from a creeping underground stem, close beside each other."
+bark = "none"
+leaves = "Thick, stiff, flat above and channelled toward the foot, widest above the middle, narrowing to a hard sharp tip, often with a slight twist, edges smooth. Dark green with many irregular pale grey-green cross bands. The common garden form 'Laurentii' has a broad yellow band along each edge."
+flowers_fruit = "Rare in pots: a single upright raceme shorter than the leaves with thin-petalled greenish-white flowers, then orange berries."
+seasons = "Evergreen, the same all year; growth in the warm months only."
+recognise = ["stiff sword leaves straight up out of the ground", "dark leaves with pale grey-green zigzag cross bands", "yellow margins in the common form", "no stem and no leaf stalk"]
+confused_with = "Agave and aloe have spreading rosettes and toothed edges; Dracaena angolensis has round rod-shaped leaves."
+
+[build]
+closest = "aloe_vera"
+parts = ["leaf"]
+hard = "Irregular cross bands and yellow margins on one blade, a slight twist, and leaves of mixed ages that stand close without cutting through each other."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/75136248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/122884869/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Ong Jyh Seng (ongzi)"
+sha256 = "5d8c0be25d7936febb1129bec16d5ec938eb54834e1ef186eff757835b9cf386"
+width = 1024
+height = 768
+note = "Dense clump of the plain dark form: broad upright leaves of many heights, fine pale cross bands."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/381472573"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/698006029/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "b018f187cf3ff9c1a56f007b6f315be88b12611103706b2ea7888a05b686164c"
+width = 768
+height = 1024
+note = "Full pot from above: about forty upright, slightly spreading, pointed leaves, a few turned yellow."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/266497198"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/478832905/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "865877b14b66bbfb45624a8799ad8324650563debb8a07387a1f0ae3c5814820"
+width = 768
+height = 1024
+note = "Tall yellow-edged plant: two leaves over a metre long that taper at both ends, short outer ones at the foot."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/257497112"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/461933764/large.jpeg"
+license = "CC BY 4.0"
+author = "Rony Ristow (ronyristow)"
+sha256 = "20550a6946c51b9ee3b406f93a54d88e7634e421e69c0735a3f6c7639338730c"
+width = 768
+height = 1024
+note = "Yellow-edged leaves from close by: broad yellow margin, pale and dark bands across, channelled foot, leaf turned about its axis."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/37169144"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/58878359/large.jpg"
+license = "CC BY 4.0"
+author = "Don Loarie (dloarie)"
+sha256 = "6ce9044f895404e8366e3ce14448ba9064e53357029d37f502511ab5ab5c25a5"
+width = 768
+height = 1024
+note = "One leaf of the plain form: broken dark and light green cross bands on a slightly channelled blade."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/35225774"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/55523503/large.jpg"
+license = "CC BY 4.0"
+author = "elawrey (elawrey)"
+sha256 = "ee99fe58cd374ce8e4f4680eadbb2c3257d85580e6f90983703415c3712691a2"
+width = 768
+height = 1024
+note = "Naturalised plants on a forest floor: separate groups of two to four upright leaves from runners."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "https://tropical.theferns.info/viewtropical.php?id=Dracaena+trifasciata"
+quote = "producing long, narrow, erect or slightly spreading sword-shaped leaves 30 - 120cm long from a rhizomatous rootstock [the leaves are the whole plant, so their length is its height]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "https://tropical.theferns.info/viewtropical.php?id=Dracaena+trifasciata"
+quote = "sword-shaped leaves 30 - 120cm long from a rhizomatous rootstock"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/"
+quote = "They are flat, up to 4 feet long and 2 to 4 inches wide with alternating transverse bands of shades of green. [converted from inches; Wikipedia: \"5–6 centimetres (2.0–2.4 in) wide\"]"
+
+[[trait]]
+name = "mature_leaf_length"
+unit = "m"
+min = 0.7
+max = 0.9
+source = "https://en.wikipedia.org/wiki/Dracaena_trifasciata"
+quote = "Mature leaves are dark green with light gray-green cross-banding and usually range from 70–90 centimetres (2.3–3.0 ft) long and 5–6 centimetres (2.0–2.4 in) wide"
+
+[[trait]]
+name = "mature_leaf_width"
+unit = "m"
+min = 0.05
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Dracaena_trifasciata"
+quote = "5–6 centimetres (2.0–2.4 in) wide"

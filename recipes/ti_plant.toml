@@ -1,0 +1,154 @@
+# Ti Plant (Cordyline fruticosa). Thin ringed canes of all heights, each with a tuft of long dark red leaves and bright pink young ones; the common garden form, wild plants are green.
+# Sizes come from the sources in quality/species/ti_plant.toml.
+# Units: metres, degrees, linear RGB [0..1].
+id = "ti_plant"
+display_name = "Ti Plant (Cordyline fruticosa)"
+family = "palm"
+solver = "palm"
+default_seed = 61206
+accent_roughness = 0.6
+
+[growth]
+height = 2.3
+crown_radius = 0.75
+crown_base = 0.0
+trunk_radius = 0.016
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 0.7
+gust = 0.35
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.33, 0.28, 0.22]
+crevice_color = [0.165, 0.14, 0.11]
+upper_color = [0.33, 0.28, 0.22]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.56
+leaf_width = 0.078
+twig_length = 0.6
+summer_color = [0.12, 0.016, 0.03]
+spring_color = [0.12, 0.016, 0.03]
+autumn_color = [0.12, 0.016, 0.03]
+sss_color = [0.5, 0.06, 0.08]
+roughness = 0.36
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.7, 3.2]
+leaf_length = [0.48, 0.66]
+leaf_width = [0.066, 0.092]
+
+[assembly]
+veins = "across"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "cane", arrange = "ground", count = [[8, 10]], reach = [0.0, 0.28], raise = [-0.03, -0.03], lean = [1, 17], size = [1.0, 0.16], jitter = 0.6, clear = 0.05 }]
+
+[[assembly.part]]
+name = "cane"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.75
+width = 0.027
+uneven = 0.3
+outline = [[0.0, 1.2], [0.05, 1.0], [1.0, 0.85]]
+joints = { every = [0.014, 0.02], depth = 0.07, wide = 0.35 }
+wiggle = 4
+sides = 10
+rings = 200
+color = [0.34, 0.285, 0.22]
+valley_color = [0.20, 0.16, 0.12]
+mottle = 0.3
+tile = 0.3
+grows = [
+  { part = "tuft", arrange = "tip", sink = 0.4, inherit = false },
+  { part = "side", count = [[1, 1]], from = 0.55, to = 0.75, lean = [28, 40], sink = 0.4, chance = 0.25, age = 0.7 },
+]
+
+[[assembly.part]]
+name = "side"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.42
+width = 0.021
+seek = 0.35
+joints = { every = [0.014, 0.02], depth = 0.07, wide = 0.35 }
+sides = 9
+rings = 50
+color = [0.34, 0.285, 0.22]
+valley_color = [0.20, 0.16, 0.12]
+mottle = 0.3
+grows = [{ part = "tuft", arrange = "tip", sink = 0.4, inherit = false, size = [0.85, 0.85] }]
+
+[[assembly.part]]
+name = "tuft"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.2
+width = 0.027
+outline = [[0.0, 0.9], [0.7, 0.8], [1.0, 0.3]]
+sides = 9
+rings = 5
+color = [0.24, 0.05, 0.06]
+grows = [
+  { part = "leaf", count = [[19, 23]], from = 0.0, to = 0.85, lean = [16, 96], ease = 0.9, size = [0.85, 1.0], sink = 0.3, jitter = 0.45 },
+  { part = "young", count = [[5, 6]], from = 0.85, to = 1.0, lean = [2, 20], size = [0.72, 1.0], sink = 0.3, jitter = 0.4 },
+]
+
+# The narrow foot is the grooved stalk that clasps the cane.
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+variants = 10
+length = 0.56
+width = 0.078
+uneven = 0.4
+outline = [[0.0, 0.34], [0.06, 0.17], [0.17, 0.15], [0.27, 0.45], [0.42, 0.88], [0.56, 1.0], [0.72, 0.84], [0.88, 0.42], [0.96, 0.13], [1.0, 0.01]]
+thickness = [[0.0, 0.035]]
+hollow = [70, 34]
+curl = [-12, -72]
+curl_at = [0.2, 1.0]
+wave = [3, 0.02]
+sides = 6
+rings = 16
+color = [0.14, 0.014, 0.030]
+old_color = [0.046, 0.026, 0.024]
+foot_color = [0.36, 0.05, 0.07]
+foot_to = 0.2
+edge_color = [0.34, 0.022, 0.06]
+edge = 0.06
+mottle = 0.2
+
+[[assembly.part]]
+name = "young"
+shape = "paddle"
+variants = 5
+length = 0.46
+width = 0.062
+uneven = 0.4
+outline = [[0.0, 0.34], [0.06, 0.17], [0.17, 0.16], [0.27, 0.5], [0.42, 0.88], [0.56, 1.0], [0.72, 0.84], [0.88, 0.42], [0.96, 0.13], [1.0, 0.01]]
+thickness = [[0.0, 0.035]]
+hollow = [120, 60]
+curl = [-3, -18]
+sides = 6
+rings = 14
+color = [0.62, 0.035, 0.13]
+old_color = [0.40, 0.022, 0.075]
+tip_color = [0.30, 0.02, 0.05]
+tip_from = 0.7
+mottle = 0.15
