@@ -1,0 +1,159 @@
+species = "Agapanthus praecox"
+genus = "Agapanthus"
+name = "African lily"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Rocky slopes, cliffs and coastal grassland of the Eastern Cape and KwaZulu-Natal; planted along roads and in gardens of all mild climates."
+spacing_m = [0.4, 1.0]
+
+[look]
+habit = "A dense fountain of arching strap leaves about knee-high, over which many bare, stiff stalks rise to hip or chest height, each with one large round head of blue funnels."
+branching = "None above the ground; clumps widen by short thick rhizomes."
+bark = "none"
+leaves = "All from the ground in fans; flat straps 40 to 80 cm long and 3 to 5 cm wide with a blunt to short-pointed tip, smooth, slightly fleshy, glossy mid-green, channelled near the foot, arching over."
+flowers_fruit = "One ball or dome 10 to 20 cm wide per stalk, of many funnel-shaped flowers on stalks 5 to 8 cm long; each has six spreading lobes, pale to mid violet-blue with a darker line down the middle, or white; long, curved stamens. Fruit: hanging three-sided green capsules that dry to straw and split to show flat black seeds."
+seasons = "Flowers in summer (December to February in the south, July and August in the north); capsules in autumn; the leaves stay green all year in mild climates."
+recognise = ["round heads of blue six-lobed funnels on tall bare stalks", "a darker line down the middle of each lobe", "arching green straps, all from the ground", "flower stalks all from one point"]
+confused_with = "Alliums have starry flowers and smell of onion; Scilla peruviana has a cone of flat stars near the ground; bluebells carry their flowers along the stalk."
+
+[build]
+closest = "sea_squill"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "Dozens of six-lobed funnels in one ball without a huge triangle count."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/255771718"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458437661/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "a1f47f02a84c9c2e08b7a64879461ee5ca11f006f1f15fdaa0605a1ed6c9b1c5"
+width = 624
+height = 1024
+note = "A wild plant on a cliff: a tuft of upright and arching straps, two round heads (here white) on bare stalks more than twice as high as the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/271565068"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/488496006/large.jpeg"
+license = "CC0 1.0"
+author = "Dillon LeDoux (dilledoux)"
+sha256 = "7b3eb963a0b37160ebb54def78c6878ce8a40725b02d076303fed8ae137d1e1b"
+width = 768
+height = 1024
+note = "A planted clump with long, straight, bare stalks in bud, three times as high as the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/375058177"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/685596645/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "f13006e19eeeecfff1ef1a3d54762ad78e8f93cb708efba2bbca07eed71b7781"
+width = 1024
+height = 768
+note = "A dense tuft of broad, arching, deep green straps that bend down to the ground all round."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336179050"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/610853931/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "bbcf413bfc38a9d060952959218db0f9daa5969cee4a3635e2376c43a55221dd"
+width = 1024
+height = 768
+note = "Tuft of narrow leaves with three round, blue heads that lean out of it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/308108479"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/555836761/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "013ce44bd9bdf300d70b3a1b41d6088aa05a388a9c169064aab5fbfec06006fd"
+width = 1024
+height = 768
+note = "A head from the side: some twenty violet-blue funnels and buds on green stalks from one point."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/93530726"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/155030836/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "9e11eddf336d807533b74575c4f7cd3760cfbf59712a8ac941efeeb876670391"
+width = 768
+height = 1024
+note = "One flower from the front: six narrow lobes, violet-blue with a darker line down the middle of each, long bent stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/24827792"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/38400371/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacqui Geux (jacqui-nz)"
+sha256 = "fb423fa3ee81ff6882ffec75ea907a5279bc5413486f08a05879499a83c8c9b5"
+width = 1024
+height = 768
+note = "Green fruit: long, three-sided capsules that hang on stalks from one point."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/359843725"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/656578664/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "f2bd50504bee7fa86373c6caf4ab837ec3e1bbae093bd3b3e427a759185f2d94"
+width = 1024
+height = 768
+note = "Leaves: strap-shaped, blunt, smooth, glossy green, arched over, with a channel down the middle."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.4
+max = 1.2
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/f4b0a03e-9739-42dd-9bff-9b1dc3ce0459"
+quote = "Scapes stout, hollow, erect, 40–120 cm high"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.4
+max = 0.8
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/f4b0a03e-9739-42dd-9bff-9b1dc3ce0459"
+quote = "Leaves flat with sheathing base, 40–80 cm long, 30–50 mm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/f4b0a03e-9739-42dd-9bff-9b1dc3ce0459"
+quote = "Leaves flat with sheathing base, 40–80 cm long, 30–50 mm wide"
+
+[[trait]]
+name = "umbel_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/f4b0a03e-9739-42dd-9bff-9b1dc3ce0459"
+quote = "Umbel many-flowered, 10–20cm diam."
+
+[[trait]]
+name = "pedicel_length"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/f4b0a03e-9739-42dd-9bff-9b1dc3ce0459"
+quote = "pedicels 5–8 cm long"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/f4b0a03e-9739-42dd-9bff-9b1dc3ce0459"
+quote = "Capsule fusiform, c. 25–35 mm long"
