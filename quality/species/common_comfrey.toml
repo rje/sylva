@@ -1,0 +1,159 @@
+species = "Symphytum officinale"
+genus = "Symphytum"
+name = "Common comfrey"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "River banks, ditches, fens and damp meadows, on rich soil."
+spacing_m = [0.5, 1.0]
+
+[look]
+habit = "A leafy, bristly bush 40 to 120 cm high of several upright, thick, winged stems from one root, with big lance-shaped leaves all the way up and drooping bunches of tubular flowers at the tips."
+branching = "Several stems from the ground, branching in the upper half from the leaf axils at 30 to 50 degrees; every branch ends in a pair of coiled flower sprays."
+bark = "none"
+leaves = "Alternate, egg- to lance-shaped with a long point, the lowest up to 30 cm long and 7 to 12 cm wide on a winged stalk, the upper ones smaller and stalkless, their edges running down the stem as green wings to the next leaf. Mid- to dark green, rough with bristles, net veins sunk in; smooth edge."
+flowers_fruit = "May to August: short coiled sprays, mostly in pairs, bend over so that the flowers hang: tubes 10 to 20 mm long, widened like a small bell below a narrow waist, with five tiny tips turned back, purple, pink or cream-white (one colour on a plant), in a pointed green bristly calyx, the thin style sticking out. Then four shiny black nutlets in the calyx."
+seasons = "April: tufts of leaves. May to August: flowers. October: stems collapse and blacken. Winter: nothing above ground but short leaf buds."
+recognise = ["curled sprays of hanging tubular flowers at the tips", "leaf edges that run down the stem as wings", "large rough lance-shaped leaves with sunken net veins", "bushy plant of several thick bristly stems"]
+confused_with = "Foxglove has one spire of large spotted bells; its young leaves are soft and toothed; Russian comfrey has blue flowers from pink buds and hardly winged stems; borage has open blue stars."
+
+[build]
+closest = "foxglove"
+parts = ["stem", "leaf", "flower"]
+hard = "Curled, one-sided flower sprays that hang; wings on the stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/369779085"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/675468238/large.jpg"
+license = "CC0 1.0"
+author = "cwarneke (cwarneke)"
+sha256 = "3b879ea92d0bef9c1979996fa9b6b4fbf45234df2deb84f7891b1d783c2fb776"
+width = 768
+height = 1024
+note = "June: a broad leafy bush of many stems at a wood edge, pale hanging flowers at all the tips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/49609957"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/78755132/large.jpg"
+license = "CC0 1.0"
+author = "Peter Gabler (peter_gabler)"
+sha256 = "d96f73f3a9fa4789527ed231fad207f2f5f2848fad471f15089ad61bb653c862"
+width = 768
+height = 1024
+note = "June in a meadow: several upright stems with large leaves below, thin branched tops with pale violet flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/175432172"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/304880443/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "e70319e01f07e370a9ea1abd3f8b5070f83bd789657e5fb40585653c205fce89"
+width = 768
+height = 1024
+note = "July: one upright stem with large lance-shaped leaves, flowers hanging at the tip."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/175432172"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/304880506/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "d0945f9a46605707de177d0e156cdc6c46dd92e59674680b15aebd93eada0450"
+width = 768
+height = 1024
+note = "Upper side of two leaves: long pointed egg shape, a net of sunken veins, rough surface."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/369779085"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/675468280/large.jpg"
+license = "CC0 1.0"
+author = "cwarneke (cwarneke)"
+sha256 = "1fcc3f6d787e89e4af67e28cc339939c325530a3d62d50fea994a8238151045d"
+width = 768
+height = 1024
+note = "A bristly stem with a leaf edge running down it as a green wing; scale in inches."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/212429386"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/375403594/large.jpeg"
+license = "CC BY 4.0"
+author = "Quinn (qfc79)"
+sha256 = "977d5436ba16ff02165c9d3a2fd99e07167f38dc32c856c56522d61546b8143b"
+width = 768
+height = 1024
+note = "A dense hanging bunch of purple tubes with short turned-back tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/4092683"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4858771/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Andreas Rockstein (anro)"
+sha256 = "e0c20bb246bdaa2920e587d7d27a4be58b583ff3203c1c4752875087bdd3734f"
+width = 1024
+height = 768
+note = "A coiled flower spray: a row of green pointed calyces along a bent stalk, one pink tube hanging open."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/405597769"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/745026140/large.jpg"
+license = "CC0 1.0"
+author = "Piermario Maculan (pilmar)"
+sha256 = "3cf9d439b0c3707298cb8c55b90643f5cf6caecf6e0bcf326897c89a2c91eed1"
+width = 771
+height = 1024
+note = "The cream-white form: hanging tubes with a thin style beyond the mouth."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.4
+max = 1.2
+source = "https://www.infoflora.ch/de/flora/symphytum-officinale.html"
+quote = "40-120 cm hoch, ästig, zerstreut bis dicht abstehend rauhaarig."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://gobotany.nativeplanttrust.org/species/symphytum/officinale/"
+quote = "Leaf blade length 150–300 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.07
+max = 0.12
+source = "https://gobotany.nativeplanttrust.org/species/symphytum/officinale/"
+quote = "Leaf blade width 70–120 mm"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.012
+max = 0.018
+source = "https://gobotany.nativeplanttrust.org/species/symphytum/officinale/"
+quote = "Petal length 12–18 mm [Info Flora: \"Krone gelbweiss, purpurn oder rotviolett, 1-2 cm lang, röhrenförmig\"]"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.004
+max = 0.008
+source = "https://gobotany.nativeplanttrust.org/species/symphytum/officinale/"
+quote = "Length of flower stalk 4–8 mm"
+
+[[trait]]
+name = "nutlet_length"
+unit = "m"
+min = 0.005
+max = 0.006
+source = "https://en.wikipedia.org/wiki/Symphytum_officinale"
+quote = "The fruits are segmented into 4 egg-shaped, shiny black nutlets that are 5–6 mm long."

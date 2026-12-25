@@ -1,0 +1,159 @@
+species = "Arctium lappa"
+genus = "Arctium"
+name = "Greater burdock"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Road sides, river banks, rubbish tips and wood edges on rich soil."
+spacing_m = [0.6, 1.4]
+
+[look]
+habit = "A massive, spreading herb 80 to 150 cm high, rarely more: huge heart-shaped leaves at the foot, one thick furrowed stem with many upright-spreading branches that make a bush as wide as high, and round hooked burs in loose flat-topped groups."
+branching = "Alternate branches at 40 to 60 degrees all along the stem, forked again; the outermost stalks 3 to 10 cm long, so the heads of a group stand at one height. Stems often red-purple."
+bark = "none"
+leaves = "Ground leaves heart-shaped to broad egg-shaped, 25 to 50 cm long (up to 80), nearly as wide, on solid furrowed stalks up to 36 cm long; wavy edge, dull green above, grey-white and felted below. Stem leaves alternate, much smaller up the stem, egg-shaped."
+flowers_fruit = "July to September: ball-shaped heads 3 to 4.5 cm across, covered all round with thin green hooked bracts, hardly any cobweb, with a tuft of purple-red tubular flowers on top. From September the burs are brown and cling to fur and cloth, many until spring."
+seasons = "First year: a heap of large leaves. Second year: May to June stem; July to September flowers; autumn to spring: dead brown branched stalks with burs."
+recognise = ["round heads covered all over with hooked bracts", "purple tuft on top of the green ball", "very large heart-shaped leaves with pale under side", "loose flat-topped groups of heads on long stalks"]
+confused_with = "Lesser burdock has smaller heads on short stalks in a spike and hollow leaf stalks; butterbur has only ground leaves; rhubarb has smooth leaves; creeping thistle has prickly leaves."
+
+[build]
+closest = "creeping_thistle"
+parts = ["stem", "leaf", "flower", "spine"]
+hard = "Hundreds of hooked bracts per head within the limit of triangles; very large and very small leaves on one plant."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/394066724"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/722383054/large.jpg"
+license = "CC0 1.0"
+author = "Llydia (darrkflower)"
+sha256 = "6eb2b1f0028b69b3e55f8c8f33f117c5b744e6522da11bd6f2adac4a01317dd4"
+width = 768
+height = 1024
+note = "Late August: a whole plant in a meadow, upright stem with spreading branches, leaves smaller towards the top, many round burs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/173765691"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/301802926/large.jpg"
+license = "CC0 1.0"
+author = "Jean-Paul Boerekamps (jeanpaulboerekamps)"
+sha256 = "9736e0f95cec6a8ae6221eb561335a7c9c22bccd0d89594480be57e6086cc1d3"
+width = 1024
+height = 768
+note = "July: a broad bush of large pale-backed leaves on reddish branches, flower heads in loose groups."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/89061111"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/147028833/large.jpeg"
+license = "CC0 1.0"
+author = "Carter Dorscht (carterdorscht)"
+sha256 = "1c0dc61430082a054e2aefd5f69c02d2eda16b28f821bb73f0f27a0dabbf41c6"
+width = 768
+height = 1024
+note = "A ground leaf held up, longer than the forearm beside it: heart-shaped foot, wavy edge, dull green."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/42996603"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/68270122/large.jpg"
+license = "CC BY 4.0"
+author = "birdzilla (birdzilla)"
+sha256 = "f9df8d4c9f57f43add9351e0cb777b4d814c45a02c2e5f3328e3e769fdacaa14"
+width = 768
+height = 1024
+note = "April: young ground leaves, wrinkled and wavy, one about the size of the whole rosette."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/173765691"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/301802738/large.jpg"
+license = "CC0 1.0"
+author = "Jean-Paul Boerekamps (jeanpaulboerekamps)"
+sha256 = "a70e14b703e8083dfe539aa21f4e95ccf6857516db01ec5b04c33a03877ef757"
+width = 1024
+height = 768
+note = "Heads in flower: green balls of thin hooked bracts, a purple tuft on top."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/319877706"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/578273281/large.jpg"
+license = "CC BY 4.0"
+author = "Alex Abair (alex_abair)"
+sha256 = "7d289fd778ce6850404250db4571b1a71476177808c0903ee0e2b6bc536d2d89"
+width = 768
+height = 1024
+note = "A head from above beside a ruler: about 3.5 cm across with its bracts, straight green spokes with hooked tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/31213765"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/48831414/large.jpeg"
+license = "CC BY 4.0"
+author = "Dean Hester (ossifrage94)"
+sha256 = "f98ba3047ac0c3a7b4b37435aa539423ade043818e7459e5b75cdc3a35efe08a"
+width = 1024
+height = 700
+note = "A loose flat-topped group of about ten heads on stalks of unlike length."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/330240048"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/598790524/large.jpg"
+license = "CC BY 4.0"
+author = "Fyodor Pudovikov (fyodorp)"
+sha256 = "8029797d40f57d798fc914c7102f07c50d08d985d1fc2c2f2e3d3bd6c7bb4d2a"
+width = 1024
+height = 1024
+note = "December: bare brown branched stalks with groups of burs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.8
+max = 1.5
+source = "https://de.wikipedia.org/wiki/Große_Klette"
+quote = "Die aufrechten und 80 bis 150 Zentimeter hohen Sprossachsen (Stängel) sind kantig und spinnwebig behaart."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.8
+source = "https://gobotany.nativeplanttrust.org/species/arctium/lappa/"
+quote = "Leaf blade length 250–800 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.2
+max = 0.7
+source = "https://gobotany.nativeplanttrust.org/species/arctium/lappa/"
+quote = "Leaf blade width 200–700 mm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.15
+max = 0.36
+source = "https://gobotany.nativeplanttrust.org/species/arctium/lappa/"
+quote = "Leaf stalk length 150–360 mm"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.03
+max = 0.045
+source = "https://gobotany.nativeplanttrust.org/species/arctium/lappa/"
+quote = "Flower head width 30–45 mm"
+
+[[trait]]
+name = "head_stalk_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://www.infoflora.ch/de/flora/arctium-lappa.html"
+quote = "Köpfe meist in doldiger Rispe, Durchmesser 3-4,5 cm, 3-10 cm lang gestielt"

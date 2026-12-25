@@ -1,0 +1,167 @@
+species = "Primula veris"
+genus = "Primula"
+name = "Cowslip"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dry, sunny lime meadows, banks, open woods."
+spacing_m = [0.12, 0.35]
+
+[look]
+habit = "A flat to half-raised rosette of wrinkled leaves and one or a few straight leafless stalks 10 to 30 cm high, each with a bunch of nodding golden flowers, mostly to one side."
+branching = "None; all flower stalks start at one point."
+bark = "none"
+leaves = "Egg-shaped to oblong, blade 5 to 20 cm long and 2 to 6 cm wide, narrowed suddenly into a winged stalk, wrinkled with sunken net veins, finely downy, wavy and scalloped edge; grey-green to mid-green, paler below."
+flowers_fruit = "April to May: 5 to 20 (30) flowers in an umbel on stalks 3 to 20 mm long, nodding to one side; a puffed-up, five-edged, pale yellow-green calyx 8 to 20 mm long, out of which looks a small egg-yolk yellow cup 9 to 15 mm wide with five notched lobes and an orange spot at the foot of each. Scented like apricot. June: the pale calyces stand upright with the capsule inside, later brown."
+seasons = "March: rosette grows. April to May: flowers. June to July: upright pale calyces. Late summer: brown dry stalks. Winter: a few small leaves."
+recognise = ["bunch of nodding flowers on a leafless stalk, mostly to one side", "inflated pale green calyx almost as long as the flower", "small golden cup with five orange spots", "rosette of wrinkled leaves narrowed suddenly to the stalk"]
+confused_with = "Primrose has large pale yellow flowers, each on its own stalk from the ground; oxlip has larger, flat, pale yellow flowers without orange spots and a narrow calyx."
+
+[build]
+closest = "primrose"
+parts = ["leaf", "flower", "stem"]
+hard = "Nodding, one-sided umbel; puffed calyx that is the largest part of the flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/23590084"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/36525791/large.jpeg"
+license = "CC BY 4.0"
+author = "Юлия Медведько (julia_medvedko)"
+sha256 = "d1d432f0344247e1b24d3a94d9802bf3b6a6d8e2335da14ba91d7a5f1937e1e6"
+width = 903
+height = 1024
+note = "Late April: a strong clump from the side, half-raised wrinkled leaves and about ten stalks with nodding bunches, calyx pale green, flowers small."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/270238276"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/485975609/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "8ce635110384105f8a095ee08f310e5d558c23611d1870bee006dd70c350a2f8"
+width = 768
+height = 1024
+note = "April: one slender plant with a long stalk, a bunch of open golden flowers, three leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/213145306"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/376676770/large.jpg"
+license = "CC BY 4.0"
+author = "Smriti S. (smriti)"
+sha256 = "0b6a0f1b023e0bde8f39f6a77123068e50064469b174d81f5ffeeb00bd8a2e08"
+width = 1024
+height = 768
+note = "A clump in a lawn from above: a broad leaf rosette, several bunches of flowers."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/270238276"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/485975686/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "431ba621a35038a3abbdc466d761733766cba88bc7936b2e7b70b48df80217ea"
+width = 768
+height = 1024
+note = "Two leaves close up: egg-shaped, wrinkled, scalloped, narrowed to a winged pale stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/342101795"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/622917172/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "4a8cba04da8bab1e0a93095e6b677a43db2e4e261868582a8e03ebfc5ca02ffa"
+width = 768
+height = 1024
+note = "One flower from the front: five heart-shaped golden lobes, an orange mark at the foot of each."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/19069564"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29257164/large.jpg"
+license = "CC BY 4.0"
+author = "Вячеслав Юсупов (tomegatherion)"
+sha256 = "6d85296566cd6932963b517bbf5e4b69e31444b799d47dd8c83354a1904a0020"
+width = 1024
+height = 683
+note = "Nodding bunches from the side: long pale puffed calyces, small deep yellow cups below them."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/82402138"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/135239798/large.jpeg"
+license = "CC0 1.0"
+author = "Pieter Huybrechts (pieterhuy)"
+sha256 = "321d41fdf6cdd8a2bba3d729ea4c2755165d5b57ce8c9ad9bc1402f91660de33"
+width = 1024
+height = 768
+note = "June: stalks with upright pale green calyces, flowers gone, leaves large."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/253638886"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/454194685/large.jpeg"
+license = "CC BY 4.0"
+author = "Marcello Manara (marcellomanara)"
+sha256 = "82894f1e098a575421146c7bdffcec9a3bc06cef10fc1f13e9446966281038f4"
+width = 1024
+height = 1024
+note = "Late November: dry brown calyces with ragged edges on a thin stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://www.infoflora.ch/de/flora/primula-veris.html"
+quote = "10-30 cm hoch."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://gobotany.nativeplanttrust.org/species/primula/veris/"
+quote = "Leaf blade length 50–200 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://gobotany.nativeplanttrust.org/species/primula/veris/"
+quote = "Leaf blade width 20–60 mm"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.009
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Primula_veris"
+quote = "Each flower is 9–15 mm broad."
+
+[[trait]]
+name = "calyx_length"
+unit = "m"
+min = 0.008
+max = 0.02
+source = "https://gobotany.nativeplanttrust.org/species/primula/veris/"
+quote = "Sepal length 8–20 mm"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.003
+max = 0.02
+source = "https://gobotany.nativeplanttrust.org/species/primula/veris/"
+quote = "Length of flower stalk 3–20 mm"
+
+[[trait]]
+name = "flowers_per_umbel"
+unit = "count"
+min = 10
+max = 30
+source = "https://en.wikipedia.org/wiki/Primula_veris"
+quote = "The deep yellow flowers are produced in spring, in clusters of 10–30 blooms together on a single stem"

@@ -1,0 +1,148 @@
+species = "Colchicum autumnale"
+genus = "Colchicum"
+name = "Autumn crocus"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Damp rich meadows and open woods."
+spacing_m = [0.1, 0.3]
+
+[look]
+habit = "In September naked flowers, singly or a few together, stand straight on the grass on pale tubes 5 to 20 cm high, with no leaf at all. In spring there is instead a tuft of 3 to 5 broad upright glossy leaves with a fat green capsule in the middle, 20 to 35 cm high."
+branching = "None."
+bark = "none"
+leaves = "Only from March to June: tongue- to lance-shaped, 15 to 35 cm long and 2 to 7 cm wide, thick, glossy dark green, many parallel veins, blunt tip, sheathing each other at the foot so that they rise like a tulip's."
+flowers_fruit = "August to October: one to five pale lilac-pink flowers from one corm, each with six equal lance-shaped parts 4 to 6 cm long that open like a goblet or a star, narrowing into a long thin white tube that serves as the stalk; six stamens with orange-yellow anthers, three thin styles. May to June: an oval, three-parted green capsule 2 to 6 cm long, swollen like an egg between the leaves, later brown."
+seasons = "August to October: flowers without leaves. November to February: nothing above ground. March to June: leaves with the capsule. July: leaves brown and gone."
+recognise = ["lilac-pink goblet on a naked white tube in autumn", "no leaves at flowering time", "six stamens with orange-yellow anthers", "in spring a tuft of broad glossy leaves round a green capsule"]
+confused_with = "True crocuses have three stamens and grass-thin leaves with a white stripe; wild garlic leaves have a thin stalk each and smell of garlic; lily of the valley has two leaves from a sheathed stalk."
+
+[build]
+closest = "sea_squill"
+parts = ["flower", "leaf", "fruit"]
+hard = "Flowers and leaves never stand together, so autumn and spring look like two different plants."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/181079054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/315536230/large.jpeg"
+license = "CC0 1.0"
+author = "Felix Puff (puffi_thebikingnaturalist)"
+sha256 = "7c5766521a204fb6bb7ce0f6fd97539f009d3bb0f0e02732608dfbe7db85f7be"
+width = 767
+height = 1024
+note = "Late August: two open lilac-pink flowers and a bud straight out of short dry grass, no leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/245788599"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/438661811/large.jpg"
+license = "CC BY 4.0"
+author = "arthur_haendler (arthur_haendler)"
+sha256 = "d1c8d8be76f6580ee09d3db51c821e32c9f378f74c2de5aaf60a2319f09a6d16"
+width = 1024
+height = 771
+note = "October: from the side, a goblet of six pointed parts on a long pale naked tube, a second flower beside it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/4113968"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4891070/large.jpg"
+license = "CC BY 4.0"
+author = "Conrad Altmann (conradaltmann)"
+sha256 = "efa408e5247ae81684d07bfedc8fd13a19c6a03b6d49d2d8321dc5ccf37b428e"
+width = 1024
+height = 1024
+note = "September: an open flower with six lance-shaped lilac-pink parts and orange-yellow stamens."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/134826387"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/229880466/large.jpeg"
+license = "CC0 1.0"
+author = "Denis A (denispeace)"
+sha256 = "934607bb21eff5548737c89fdfb3c16eac31725efaffca344088f5dbb7a42564"
+width = 473
+height = 1024
+note = "A flower in bud: closed oval lilac head on a thin white tube."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/277387123"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/498075503/large.jpeg"
+license = "CC BY 4.0"
+author = "Martin Scheuch (ma_sche)"
+sha256 = "74ed2bf4a875c3f526c958ee04f683747b7bccbc319cf8803c45f7a8d882ad56"
+width = 576
+height = 1024
+note = "May: a tuft of broad, folded, glossy green leaves, the outer ones arching to the ground."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/276931218"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/497276960/large.jpeg"
+license = "CC BY 4.0"
+author = "Vladimír Nemček (blackday)"
+sha256 = "26008306fd1cee71e278047efadb35e77a6c4f15ae9588de6652ab0b6179d5ef"
+width = 768
+height = 1024
+note = "April: three upright broad leaves of one plant above the grass, parallel veins, blunt tips."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/49349033"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/78337952/large.jpeg"
+license = "CC BY 4.0"
+author = "Stefan Haag (elebew)"
+sha256 = "0dc934fb15fe5627d7ea806f73c6547f64d7ddc05f60da667bec904c2fc2517e"
+width = 768
+height = 1024
+note = "June: a pale green three-parted capsule about as long as a thumb between yellowing leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.3
+source = "https://de.wikipedia.org/wiki/Herbstzeitlose"
+quote = "krautige Pflanze, die Wuchshöhen von 8 bis 30 Zentimetern erreicht [Lower end from https://www.infoflora.ch/de/flora/colchicum-autumnale.html: \"5-25 cm hoch\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.35
+source = "https://www.nzflora.info/factsheet/taxon/Colchicum-autumnale.html"
+quote = "Leaves 15–35 × 2–5 cm, spreading, clustered 4 or more, linear- to broadly-lanceolate, bright glossy-green, flat"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://gobotany.nativeplanttrust.org/species/colchicum/autumnale/"
+quote = "Leaf blade width 20–70 mm"
+
+[[trait]]
+name = "tepal_length"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://www.infoflora.ch/de/flora/colchicum-autumnale.html"
+quote = "diese mit länglich-verkehrt-eiförmigem, 4-6 cm langem freiem Teil, unten verschmälert und zu einer sehr engen Röhre verwachsen"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Colchicum_autumnale"
+quote = "The flowers are solitary, 4–7 cm across, with six tepals and six stamens with orange anthers and three white styles."
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://www.infoflora.ch/de/flora/colchicum-autumnale.html"
+quote = "Reife Kapseln 2-5 cm lang."

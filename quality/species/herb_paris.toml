@@ -136,7 +136,7 @@ name = "sepal_length"
 unit = "m"
 min = 0.02
 max = 0.03
-source = "https://de.wikipedia.org/wiki/Vierblättrige_Einbeere"
+source = "https://de.wikipedia.org/wiki/Einbeere"
 quote = "die äußeren sind deutlich breiter und 2 bis 3 Zentimeter lang"
 
 [[trait]]
@@ -144,5 +144,5 @@ name = "berry_diameter"
 unit = "m"
 min = 0.007
 max = 0.013
-source = "https://de.wikipedia.org/wiki/Vierblättrige_Einbeere"
+source = "https://de.wikipedia.org/wiki/Einbeere"
 quote = "einen Durchmesser von bis zu 1 Zentimeter erreichen [Upper end from Kew, see leaf_width: about 13 mm across; lower end judged from the photos]"
