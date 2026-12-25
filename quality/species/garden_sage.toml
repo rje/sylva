@@ -1,0 +1,140 @@
+species = "Salvia officinalis"
+genus = "Salvia"
+name = "Garden sage"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Limestone slopes and dry grassland from Italy to the Balkans; herb and flower gardens everywhere."
+spacing_m = [0.5, 0.9]
+
+[look]
+habit = "A round, soft grey-green bush knee-high and at least as wide, woody at the base, leafy to the ground, with upright flower spikes standing clear above it in early summer."
+branching = "Many four-sided shoots rise from a short crooked woody base; leaves and side shoots in opposite pairs, each pair at right angles to the last."
+bark = "Old stems grey-brown and woody; young shoots green to purplish with white felt."
+leaves = "Opposite, stalked, oblong, 3 to 10 cm long, blunt or pointed, the edge finely scalloped; the upper side finely pebbled with a net of sunken veins, grey-green and velvety, the lower side whitish."
+flowers_fruit = "May to July: rings of 4 to 10 two-lipped violet-blue flowers, about 2 cm long, in dark red-purple calyces, stacked with gaps on spikes 10 to 25 cm long."
+seasons = "Evergreen. Fresh grey-green in spring, violet spikes in early summer, brown dry calyces if not cut, dull and thinner in winter."
+recognise = ["velvety grey-green oblong leaves with a pebbled surface", "leaves in crossed pairs", "violet two-lipped flowers in rings on upright spikes", "round bush woody at the base"]
+confused_with = "Lavender has narrow needle leaves and small dense spikes; lamb's ear has thick white-woolly leaves flat on the ground; Russian sage is much taller with cut leaves."
+
+[build]
+closest = "rosemary"
+parts = ["stem", "leaf", "flower"]
+hard = "The pebbled surface of the leaf: only the veins are drawn."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/119663"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/170747/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Jörg Hempel (joerghempel)"
+sha256 = "db6e2105d793e41739ebbd40cb172b3445aeedee3f6b48dc623577744efef973"
+width = 1024
+height = 722
+note = "Bush in flower, spikes clear above the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336984470"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612491112/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "7d09ab797ebd6737ae4fd8310c5323fa4de06a5cf30d0b3e38907aacf3d307a3"
+width = 768
+height = 1024
+note = "Small bush among rocks, grey leaves and violet spikes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/73034870"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119184784/large.jpeg"
+license = "CC BY 4.0"
+author = "Todd Boland (todd_boland)"
+sha256 = "aa2df63601045f74fe54a63c67f675f490a08f03d09e62617d45cdb2b1309a22"
+width = 1024
+height = 831
+note = "Bush full of flower spikes."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/68511999"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110953249/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Heras González (danielherasgonzlez)"
+sha256 = "b995ae4edb9b585d7e297620a8b6b5f26b2633ca128023b4dd83ae14a0ddb789"
+width = 1024
+height = 768
+note = "Grey-green oblong leaves in crossed pairs, finely pebbled."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/48009761"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/76157296/large.jpg"
+license = "CC BY 4.0"
+author = "Jared Shorma (blazeclaw)"
+sha256 = "d5bd0323d2a26886c58c6746c416bc137e6709a0b352f3009d68845dc1096f01"
+width = 768
+height = 1024
+note = "Close view of the net of veins that makes the pebbled surface."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/369675023"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/675281196/large.jpg"
+license = "CC BY 4.0"
+author = "bernhard_hiller (bernhard_hiller)"
+sha256 = "1fa4cc39e40297998a66744ff0bb84c1a735289408e6e9c53bce967210634eef"
+width = 1024
+height = 683
+note = "Two-lipped violet flowers in dark red-purple calyces."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/86690803"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/142857996/large.jpg"
+license = "CC BY 4.0"
+author = "Conrad Altmann (conradaltmann)"
+sha256 = "7085b116dbe5eb1013463983cba0495f5623f05e3a210629c5312ced973f99a2"
+width = 768
+height = 1024
+note = "Dry brown calyces after flowering."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/salvia-officinalis/"
+quote = "Height: 1 ft. 0 in. - 2 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.61
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/salvia-officinalis/"
+quote = "Width: 2 ft. 0 in. - 3 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.01
+max = 0.1
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/4/6/4664"
+quote = "Opposite leaves are lanceolate to ellipitic with entire leaf margin (1 - 10 cm long, 0.25 - 5 cm wide)."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0025
+max = 0.05
+source = "https://www.nparks.gov.sg/florafaunaweb/flora/4/6/4664"
+quote = "Opposite leaves are lanceolate to ellipitic with entire leaf margin (1 - 10 cm long, 0.25 - 5 cm wide)."
+
+[[trait]]
+name = "leaf_length_common"
+unit = "m"
+min = 0.03
+max = 0.065
+source = "https://en.wikipedia.org/wiki/Salvia_officinalis"
+quote = "The leaves are oblong, ranging in size up to 65 mm ( 2 + 1 ⁄ 2 in) long by 25 mm (1 in) wide. [Only the upper end is published; the lower end is my choice for grown leaves]"

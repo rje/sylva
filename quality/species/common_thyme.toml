@@ -1,0 +1,129 @@
+species = "Thymus vulgaris"
+genus = "Thymus"
+name = "Common thyme"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Dry stony slopes and garrigue of the western Mediterranean; herb beds, gravel gardens and walls everywhere."
+spacing_m = [0.25, 0.45]
+
+[look]
+habit = "A low, twiggy, rounded cushion a hand high and somewhat wider, woody at the base, bristling with thin upright shoots."
+branching = "Crooked wiry stems spread from one base and send up many thin, nearly parallel shoots with short side shoots at almost every pair of leaves."
+bark = "Thin, grey-brown, peeling on the woody base; young shoots reddish or grey-hairy."
+leaves = "Tiny, in opposite pairs with tufts of smaller ones in their axils, 3 to 8 mm long, 0.5 to 3 mm wide, edges rolled under so that they look like needles; grey-green above, pale and felted below."
+flowers_fruit = "May to July: small two-lipped pale mauve, pink or white flowers 4 to 6 mm long in rings crowded into short round to oblong heads at the shoot tips."
+seasons = "Evergreen. Fresh green in spring, covered in pale mauve heads in early summer, brown dry heads after, grey-green and thinner in winter."
+recognise = ["low woody cushion of thin wiry upright shoots", "tiny grey-green leaves with rolled edges, in tufts", "small pale mauve heads at the shoot tips"]
+confused_with = "Creeping thyme (T. serpyllum) lies flat as a mat; winter savory has longer pointed glossy leaves; heather has scale leaves and hanging bells."
+
+[build]
+closest = "rosemary"
+parts = ["stem", "leaf", "flower"]
+hard = "Rolled leaf edges at a size of 2 mm: only a fold can be drawn."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336108489"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/610715741/large.jpg"
+license = "CC BY 4.0"
+author = "Louis Aureglia (louis_aureglia)"
+sha256 = "327c43890b236be29615b20b089be307a05cc0a7dc22b019becbd88fdc499269"
+width = 1024
+height = 768
+note = "Low twiggy cushion."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/343495747"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/625718518/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Pere Barnola (perebarnola)"
+sha256 = "977ae43ac372e7b1dc6918b8ea5470b3f61bf0c4a0cad554f96c3b06cebd63f8"
+width = 1024
+height = 768
+note = "Cushion from above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/134035829"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/228404480/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Josep Gesti (josepgesti)"
+sha256 = "0bc80e68d17cb3759aa6b75520992aeb876b4cbbd5b5146dcde9d24ab2f5331f"
+width = 1024
+height = 768
+note = "Dry-season plant on red soil: bare woody shoots below, brownish leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/146187373"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/251278348/large.jpeg"
+license = "CC BY 4.0"
+author = "Augustin Soulard (augustinsoulard)"
+sha256 = "458019f067f39fc951081fce08ce9c6f24be69c0649784409b377d7571fb3fd8"
+width = 1024
+height = 768
+note = "Tiny leaves with rolled edges in tufts."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/281458644"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/505608182/large.jpg"
+license = "CC BY 4.0"
+author = "Rafael Medina (rmedina)"
+sha256 = "6ea98e98f1a0155512cf18d3b0e088f624ec2ac1dafcf7bf8874bea6d861ae15"
+width = 768
+height = 1024
+note = "Pale mauve two-lipped flowers in short heads."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/2976432"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/3420775/large.jpeg"
+license = "CC BY 4.0"
+author = "Mattia Menchetti (mattiamenchetti)"
+sha256 = "ea25995329ed7d848af39574621068b224df31ad2c264d47ad1f7a3f8802162d"
+width = 1024
+height = 768
+note = "Bush in flower: pale mauve heads all over dark green shoots."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Thymus_vulgaris"
+quote = "The plant grows to 15–30 centimetres (6–12 in) tall and 40 cm (16 in) wide"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.15
+max = 0.41
+source = "https://plants.ces.ncsu.edu/plants/thymus-vulgaris/"
+quote = "Width: 0 ft. 6 in. - 1 ft. 4 in. [Converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.003
+max = 0.008
+source = "https://www.nzflora.info/factsheet/Taxon/Thymus-vulgaris.html"
+quote = "Lvs sessile or subsessile, 3–8 × 0.5–3 mm, elliptic but appearing linear because of revolute margins"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0005
+max = 0.003
+source = "https://www.nzflora.info/factsheet/Taxon/Thymus-vulgaris.html"
+quote = "Lvs sessile or subsessile, 3–8 × 0.5–3 mm, elliptic but appearing linear because of revolute margins"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.004
+max = 0.006
+source = "https://www.nzflora.info/factsheet/Taxon/Thymus-vulgaris.html"
+quote = "Corolla 4–6 mm long, white or mauve"
