@@ -1,0 +1,246 @@
+# Sizes come from the sources in quality/species/teddy_bear_cholla.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "teddy_bear_cholla"
+display_name = "Teddy Bear Cholla (Cylindropuntia bigelovii)"
+family = "succulent"
+solver = "succulent"
+default_seed = 9101
+accent_roughness = 0.55
+
+[growth]
+height = 1.25
+crown_radius = 0.42
+crown_base = 0.0
+trunk_radius = 0.045
+exposed_roots = 0
+
+[wind]
+sway = 0
+rate = 0
+gust = 0
+
+[bark]
+style = "mottled"
+base_color = [0.03, 0.02, 0.014]
+crevice_color = [0.025, 0.018, 0.013]
+upper_color = [0.07, 0.045, 0.03]
+roughness = 0.9
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.025
+leaf_width = 0.001
+twig_length = 0.06
+summer_color = [0.16, 0.21, 0.10]
+spring_color = [0.16, 0.21, 0.10]
+autumn_color = [0.16, 0.21, 0.10]
+sss_color = [0.25, 0.32, 0.16]
+roughness = 0.6
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.85, 1.5]
+trunk_width = [0.08, 0.105]
+
+[assembly]
+veins = "plain"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], lean = [2, 12] }]
+
+# One trunk in a coat of old, nearly black spines. The branches crowd its upper half.
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 0.92
+width = 0.09
+outline = [[0.0, 1.1], [0.2, 1.0], [0.8, 0.85], [0.97, 0.6], [1.0, 0.3]]
+lumps = [0.08, 5]
+joints = { every = [0.14, 0.22], depth = 0.16, wide = 0.3 }
+wiggle = 12
+sides = 24
+rings = 34
+color = [0.03, 0.02, 0.014]
+tip_color = [0.12, 0.10, 0.055]
+tip_from = 0.8
+mottle = 0.6
+grows = [
+  { part = "old_spines", arrange = "surface", spacing = 0.0125, from = 0.0, to = 0.86, sink = 0.0, lean = [0, 20], jitter = 0.8, inherit = false },
+  { part = "spines", arrange = "surface", spacing = 0.0145, from = 0.86, to = 1.0, sink = 0.0, lean = [0, 15], jitter = 0.8, inherit = false },
+  { part = "branch", arrange = "along", count = [[9, 11]], from = 0.54, to = 0.98, lean = [22, 82], sink = 0.5, jitter = 0.9, clear = 0.3, inherit = false },
+  { part = "dead_joint", arrange = "along", count = [[2, 5]], from = 0.28, to = 0.55, lean = [80, 125], sink = 0.4, jitter = 1.0, clear = 0.3, inherit = false },
+]
+
+# Older pieces: browner, longer, thicker.
+[[assembly.part]]
+name = "branch"
+shape = "stem"
+material = "bark"
+variants = 6
+length = 0.19
+width = 0.052
+uneven = 0.6
+outline = [[0.0, 0.5], [0.08, 0.85], [0.4, 1.0], [0.85, 0.95], [0.95, 0.7], [1.0, 0.25]]
+seek = 0.9
+wiggle = 4
+sides = 14
+rings = 14
+color = [0.15, 0.13, 0.05]
+foot_color = [0.08, 0.055, 0.032]
+foot_to = 0.4
+mottle = 0.3
+grows = [
+  { part = "spines", arrange = "surface", spacing = 0.0125, from = 0.03, to = 1.0, sink = 0.0, lean = [0, 14], jitter = 0.7, inherit = false, bake = true },
+  { part = "joint", arrange = "along", count = [[5, 7]], from = 0.55, to = 1.0, lean = [16, 66], sink = 0.5, jitter = 0.9, clear = 0.45, inherit = false },
+]
+
+# The furry young pieces that break off.
+[[assembly.part]]
+name = "joint"
+shape = "stem"
+material = "bark"
+variants = 8
+length = 0.11
+width = 0.044
+uneven = 0.7
+outline = [[0.0, 0.45], [0.1, 0.85], [0.45, 1.0], [0.8, 0.94], [0.93, 0.7], [1.0, 0.25]]
+seek = 0.35
+sides = 12
+rings = 12
+color = [0.17, 0.19, 0.075]
+mottle = 0.1
+grows = [
+  { part = "spines", arrange = "surface", spacing = 0.0112, from = 0.03, to = 1.0, sink = 0.0, lean = [0, 12], jitter = 0.7, inherit = false, bake = true },
+  { part = "joint", arrange = "along", count = [[1, 3], [0, 1]], from = 0.7, to = 0.98, lean = [20, 58], shrink = 0.8, sink = 0.5, jitter = 0.9, clear = 0.45, generations = [0, 1] },
+  { part = "flower", arrange = "tip", count = [[1, 3]], lean = [10, 40], sink = 0.3, jitter = 0.8, chance = 0.3, seasons = ["spring"], inherit = false },
+  { part = "fruit", arrange = "tip", count = [[1, 3]], lean = [10, 45], sink = 0.3, jitter = 0.8, chance = 0.25, seasons = ["summer", "autumn"], inherit = false },
+]
+
+# Brown pieces that hang below the crown.
+[[assembly.part]]
+name = "dead_joint"
+shape = "stem"
+material = "bark"
+variants = 3
+length = 0.11
+width = 0.038
+uneven = 0.8
+outline = [[0.0, 0.45], [0.1, 0.85], [0.45, 1.0], [0.8, 0.9], [1.0, 0.3]]
+sides = 10
+rings = 10
+color = [0.07, 0.045, 0.028]
+grows = [{ part = "old_spines", arrange = "surface", spacing = 0.0145, from = 0.03, to = 1.0, sink = 0.0, jitter = 0.7, inherit = false, bake = true }]
+
+[[assembly.part]]
+name = "spines"
+shape = "turned"
+material = "flesh"
+variants = 6
+length = 0.002
+width = 0.005
+profile = [[0.0, -0.5], [1.0, -0.5], [0.8, 0.6], [0.0, 1.0]]
+sides = 4
+rings = 3
+color = [0.46, 0.38, 0.2]
+grows = [
+  { part = "spine", arrange = "tip", count = [[8, 10]], turn = 137.5, lean = [10, 70], jitter = 0.8, sink = 0.2, bake = true },
+]
+
+[[assembly.part]]
+name = "spine"
+shape = "stem"
+material = "flesh"
+length = 0.0225
+width = 0.0013
+uneven = 0.7
+outline = [[0.0, 0.9], [0.5, 1.0], [1.0, 0.15]]
+sides = 3
+rings = 2
+color = [0.60, 0.54, 0.34]
+foot_color = [0.48, 0.40, 0.20]
+foot_to = 0.3
+
+[[assembly.part]]
+name = "old_spines"
+shape = "turned"
+material = "flesh"
+variants = 5
+length = 0.002
+width = 0.005
+profile = [[0.0, -0.5], [1.0, -0.5], [0.8, 0.6], [0.0, 1.0]]
+sides = 4
+rings = 3
+color = [0.05, 0.03, 0.02]
+grows = [{ part = "old_spine", arrange = "tip", count = [[8, 10]], turn = 137.5, lean = [15, 78], jitter = 0.9, sink = 0.2, bake = true }]
+
+[[assembly.part]]
+name = "old_spine"
+shape = "stem"
+material = "flesh"
+length = 0.021
+width = 0.0012
+uneven = 0.9
+outline = [[0.0, 1.0], [1.0, 0.15]]
+sides = 3
+rings = 2
+color = [0.055, 0.034, 0.022]
+
+[[assembly.part]]
+name = "flower"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.02
+width = 0.017
+profile = [[0.0, 0.0], [0.6, 0.0], [0.9, 0.4], [1.0, 0.9], [0.5, 0.92], [0.0, 0.8]]
+sides = 10
+rings = 6
+color = [0.17, 0.24, 0.08]
+grows = [
+  { part = "petal", arrange = "whorl", count = [[8, 8]], rows = 2, from = 0.80, to = 0.9, lean = [20, 50], sink = 0.2, bake = true },
+  { part = "stamens", arrange = "tip", sink = 0.3, bake = true },
+]
+
+[[assembly.part]]
+name = "petal"
+shape = "paddle"
+material = "flesh"
+length = 0.018
+width = 0.009
+outline = [[0.0, 0.6], [0.6, 1.0], [1.0, 0.25]]
+thickness = [[0.0, 0.0]]
+hollow = [40, 40]
+rings = 4
+sides = 4
+color = [0.52, 0.60, 0.26]
+tip_color = [0.45, 0.26, 0.16]
+tip_from = 0.75
+
+[[assembly.part]]
+name = "stamens"
+shape = "turned"
+material = "flesh"
+length = 0.009
+width = 0.009
+profile = [[0.0, 0.0], [0.6, 0.0], [1.0, 0.7], [0.8, 1.0], [0.0, 1.0]]
+sides = 8
+rings = 5
+color = [0.55, 0.36, 0.05]
+
+[[assembly.part]]
+name = "fruit"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.021
+width = 0.018
+profile = [[0.0, 0.0], [0.6, 0.0], [0.95, 0.35], [1.0, 0.8], [0.8, 1.0], [0.0, 0.88]]
+lumps = [0.07, 6]
+sides = 12
+rings = 8
+color = [0.42, 0.42, 0.12]

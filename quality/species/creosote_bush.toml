@@ -1,0 +1,140 @@
+species = "Larrea tridentata"
+genus = "Larrea"
+name = "Creosote bush"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Hot deserts of the southwestern United States and northern Mexico, on flats, fans and lower slopes, often as almost the only shrub, evenly spaced."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "An open, airy, vase-shaped evergreen shrub: many thin stems rise at an angle from one base, bare below, with the leaves gathered in small tufts towards the ends so that light passes through. Dense only where there is more water."
+branching = "Many flexible stems from the ground, leaning outwards 20 to 50 degrees, forking again and again, a little zigzag, with a dark swollen ring at every joint."
+bark = "Pale grey, ringed by dark swollen joints; older stems darker grey."
+leaves = "In opposite pairs; each leaf is two small curved leaflets joined at the base like a pair of wings, 7 to 18 mm long, thick, glossy as if varnished with resin, dark green to yellow-green."
+flowers_fruit = "Single yellow flowers about 2.5 cm wide with five separate, twisted petals that stand like the blades of a fan. Fruit a small round capsule 4 to 5 mm wide, covered in white, later rusty hairs."
+seasons = "Evergreen. Main flowering February to May, again after rain; white fuzzy fruit from April. Leaves turn yellow-green and thinner in long drought."
+recognise = ["open vase of many thin grey stems with dark rings", "tiny paired glossy leaflets like small wings, in tufts at the ends", "bare lower stems", "single yellow flowers with twisted petals together with white fuzzy balls"]
+confused_with = "Sagebrush is silver-grey with three-toothed leaves; jojoba has larger, single, grey-green upright leaves; mesquite has thorns and feathery leaves."
+
+[build]
+closest = "mastic_shrub"
+parts = ["stem", "leaflet", "flower", "fruit"]
+hard = "A shrub leaf here is one blade, so each pair of joined leaflets is two leaves side by side; the twist of the petals is only hinted at."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/118008657"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/199341861/large.jpg"
+license = "CC BY 4.0"
+author = "Henrik Kibak (hkibak)"
+sha256 = "c755c8e74c931f0a62c66fb62ddc6826b0d719f53869a2cefab84d409127ecef"
+width = 1024
+height = 768
+note = "Open vase of thin stems, leaves only towards the ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/144480443"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/247980796/large.jpg"
+license = "CC BY 4.0"
+author = "CK2AZ (ck2az)"
+sha256 = "9c6823c1c6eb64368e78bf61c122e8c803ffd05c6907e0709bd2b3a9fee222dc"
+width = 768
+height = 1024
+note = "Upright bush in dry grass, light passes through it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/29353615"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/45805382/large.jpeg"
+license = "CC BY 4.0"
+author = "Martin Purdy (mdpurdy)"
+sha256 = "b5e510c0417e1264bffcd185d34e5526ebe0852634686e47145cdef04caf9d4a"
+width = 1024
+height = 768
+note = "Whole bush in the desert."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/417461287"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/768987751/large.jpg"
+license = "CC BY 4.0"
+author = "Wendy Walker (wendywalker)"
+sha256 = "733304df844fa3997d54d031dc65637d9bcc22b6ab46b7335eb6202b8aaf15e3"
+width = 768
+height = 1024
+note = "Pale grey stems with dark swollen rings at the joints."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/118008657"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/199341883/large.jpg"
+license = "CC BY 4.0"
+author = "Henrik Kibak (hkibak)"
+sha256 = "a2b1934938b7c168751108f9b6645ab2b8c81dc1d41f8eabe9d5ceab099e492f"
+width = 839
+height = 1024
+note = "Pairs of small glossy leaflets joined at the base."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/141659773"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/242736558/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Stan Shebs (stanshebs)"
+sha256 = "8f231498326657204af08aef113c3c2de6837d9e0731b4769ee85ac69d129660"
+width = 1024
+height = 1023
+note = "Yellow flower with five separate twisted petals."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/144903348"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248808285/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Brian Finzel (finzelflowers)"
+sha256 = "c538335ea6a2df4b004a111ec83eac979a9cf8801c66bc83a29733e4c8bfe0d6"
+width = 1024
+height = 686
+note = "Round fruits covered in white hairs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Larrea_tridentata"
+quote = "Larrea tridentata is an evergreen shrub growing to 1 to 3 m (3 to 10 ft) tall, rarely 4 m (13 ft) ."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.007
+max = 0.018
+source = "https://en.wikipedia.org/wiki/Larrea_tridentata"
+quote = "dark green leaves with two opposite lanceolate leaflets joined at the base, with a deciduous awn between them, each leaflet 7 to 18 mm ( 1 ⁄ 4 to 11 ⁄ 16 in) long and 4 to 8.5 mm ( 5 ⁄ 32 to 11 ⁄ 32 in) broad. [One leaflet; Sylva draws each leaflet as a leaf]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.004
+max = 0.0085
+source = "https://en.wikipedia.org/wiki/Larrea_tridentata"
+quote = "dark green leaves with two opposite lanceolate leaflets joined at the base, with a deciduous awn between them, each leaflet 7 to 18 mm ( 1 ⁄ 4 to 11 ⁄ 16 in) long and 4 to 8.5 mm ( 5 ⁄ 32 to 11 ⁄ 32 in) broad. [One leaflet; Sylva draws each leaflet as a leaf]"
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.025
+max = 0.03
+source = "https://landscapeplants.oregonstate.edu/plants/larrea-tridentata"
+quote = "Flowers about 3 cm wide, yellow [Lower end from Wikipedia: \"The flowers are up to 25 mm (1 in) in diameter, with five yellow petals.\"]"
+
+[[trait]]
+name = "height_common"
+unit = "m"
+min = 0.91
+max = 1.52
+source = "https://www.wildflower.org/plants/result.php?id_plant=LATR2"
+quote = "Creosote-bush is a 3-5 ft., evergreen shrub which can reach 10 ft. and has numerous flexible stems usually arising from the base at an angle. [3 to 5 ft converted; the usual height, not the greatest]"

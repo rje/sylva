@@ -1,0 +1,156 @@
+species = "Xanthorrhoea australis"
+genus = "Xanthorrhoea"
+name = "Austral grass tree"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Heath, heathy woodland and dry open forest of southeastern Australia, on poor, well-drained soil that burns now and then."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "A thick, dark, shaggy trunk, plain or forked, that carries a ball of hundreds of thin wiry leaves, and out of its middle a single straight flower spike taller than the ball. Young plants have no trunk, only the tuft."
+branching = "Unbranched, or forked into a few equal heads after damage or flowering; one crown of leaves on each."
+bark = "Not wood but packed old leaf bases, blackened by fire, rough and cork-like; above it a skirt of dead brown leaves that hang down."
+leaves = "Hundreds, 30 to 140 cm long but only 1.2 to 3 mm wide, four-sided, stiff and brittle, blue-green with a bloom; the inner ones upright, the outer ones arching out and down to make the ball."
+flowers_fruit = "A straight candle 1.1 to 1.8 m long and 5 to 8 cm thick on a short bare stalk, brown with bracts, then covered in small creamy white six-pointed flowers; after that dark brown with small pointed capsules, and it stands for a year or more."
+seasons = "Evergreen. Flowers July to December (southern winter and spring), best after fire; otherwise the dry brown spike or none."
+recognise = ["ball of thin wiry blue-green leaves", "dark shaggy trunk of old leaf bases", "one tall straight spike like a candle or spear", "skirt of dead leaves under the crown"]
+confused_with = "Dasylirion and Nolina have flat, often toothed leaves and loose plumes instead of a solid spike; X. preissii of Western Australia looks nearly the same but has leaves that are greener and rounder in section."
+
+[build]
+closest = "joshua_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "More than a thousand thin leaves and thousands of small flowers on one spike: heavy, so stored parts must be shared."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/46946844"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74455888/large.jpeg"
+license = "CC BY 4.0"
+author = "Kevin Sparrow (banksiaman)"
+sha256 = "cd4bd7883d606cba2b0523bcbda5613080167a8a92a431b08d6a009a603813b2"
+width = 842
+height = 1024
+note = "One plant with three tall straight spikes above its ball of leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/20739636"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/31976771/large.jpg"
+license = "CC BY 4.0"
+author = "Terra Occ (cygnusa)"
+sha256 = "2b23725219ac40caaa16443ed7e1d13cf0fd049e0bf19888f001ae0b467cc47c"
+width = 768
+height = 1024
+note = "Whole plant with its spike."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/197141416"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/347140846/large.jpg"
+license = "CC BY 4.0"
+author = "Eric Knight (knightericm)"
+sha256 = "8f768f82e5e1f1ecb26e85bc51358069dfac7438c93ce09d20e06cd89ae53d9b"
+width = 768
+height = 1024
+note = "Trunk with a skirt of dead leaves under the crown."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/197141416"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/347140851/large.jpg"
+license = "CC BY 4.0"
+author = "Eric Knight (knightericm)"
+sha256 = "566992858f7cbc01bb5f955590e38d9ba2013e52f4a37e21a2f7b8b8188f2451"
+width = 768
+height = 1024
+note = "Thin wiry blue-green leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/292860791"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/527058289/large.jpg"
+license = "CC BY 4.0"
+author = "ttsquid (ttsquid)"
+sha256 = "3a3f6865f2936faed2e0329b03cd29d8263a566b5b177ac689590ed753df031a"
+width = 1024
+height = 768
+note = "Blackened short trunks under blue-green tufts of leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/140632866"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/240757616/large.jpg"
+license = "CC BY 4.0"
+author = "Guy Taseski (gtaseski)"
+sha256 = "9685aa91afc17b519f3f04b4ae147d98319e89e15fc4daff52448be8c39cd320"
+width = 768
+height = 1024
+note = "Small creamy six-pointed flowers on the spike."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/20739636"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/31976798/large.jpg"
+license = "CC BY 4.0"
+author = "Terra Occ (cygnusa)"
+sha256 = "d9a3915aa7535c32d6f82f2d6ca6ebf4459010de7d4b28e39a9b49b403a5f26f"
+width = 768
+height = 1024
+note = "Dry brown spike after flowering."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.4
+max = 5.3
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c8e03894-4b9c-4af5-84c1-1cddfa2e613d"
+quote = "Stem up to 3 m long, often branched. ... Inflorescence with flower-bearing part 110–180(–250) cm long, c. 50–80 mm diam., 2–6 times as long as non-flowering axis which is 0.3–0.5 m long and c. 18–40 mm diam. [Whole plant in flower, added up by me: spike 1.1 to 1.8 m + bare stalk 0.3 to 0.5 m, on no trunk at all or on one of 3 m]"
+
+[[trait]]
+name = "trunk_length"
+unit = "m"
+min = 0.0
+max = 3.0
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c8e03894-4b9c-4af5-84c1-1cddfa2e613d"
+quote = "Stem up to 3 m long, often branched."
+
+[[trait]]
+name = "trunk_thickness"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://resources.austplants.com.au/?p=18278"
+quote = "Xanthorrhoea australis is a grass tree, with the trunk usually present – and often branched, with stems up to 3 m tall and around 20-30 cm thick."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 1.4
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/d9d593f3-cf3a-4cd0-8346-da90200383ad"
+quote = "Leaves clustered in a terminal crown, 30–140 cm long [For the genus]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0012
+max = 0.003
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c8e03894-4b9c-4af5-84c1-1cddfa2e613d"
+quote = "quadrate-rhombic to transverse-rhombic in cross-section, 1.2–3 mm wide, 1–2.2 mm thick, bluish, glaucous."
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 1.1
+max = 1.8
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c8e03894-4b9c-4af5-84c1-1cddfa2e613d"
+quote = "Inflorescence with flower-bearing part 110–180(–250) cm long, c. 50–80 mm diam., 2–6 times as long as non-flowering axis which is 0.3–0.5 m long and c. 18–40 mm diam."
+
+[[trait]]
+name = "spike_width"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://vicflora.rbg.vic.gov.au/flora/taxon/c8e03894-4b9c-4af5-84c1-1cddfa2e613d"
+quote = "Inflorescence with flower-bearing part 110–180(–250) cm long, c. 50–80 mm diam., 2–6 times as long as non-flowering axis which is 0.3–0.5 m long and c. 18–40 mm diam."

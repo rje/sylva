@@ -1,0 +1,140 @@
+species = "Cylindropuntia bigelovii"
+genus = "Cylindropuntia"
+name = "Teddy-bear cholla"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Rocky slopes, washes and fans of the Sonoran and Colorado deserts below about 900 m, in thick stands that spring from fallen joints."
+spacing_m = [0.8, 2.5]
+
+[look]
+habit = "A little tree up to chest or head height: one dark upright trunk and a compact crown of short, thick, furry-looking joints on its upper part. In low sun the crown glows straw-gold and the trunk is nearly black. The ground below is strewn with fallen joints."
+branching = "Side branches leave the upper trunk nearly level and turn up; each is a chain of short sausage-shaped joints, two or three springing from the end of the last. Lower branches fall off."
+bark = "Trunk hidden by dead spines, dark brown to black with age."
+leaves = "None that last; each knob of the stem carries a cluster of 8 to 15 straight pale spines in papery sheaths, so dense that the green joint is hidden."
+flowers_fruit = "February to June: pale green to yellow-green flowers about 3.6 cm, at the ends of the joints. Fruit yellow-green, knobbly, about 2 cm, mostly without fertile seed."
+seasons = "Evergreen stem succulent; flowers in spring, yellowish knobbly fruits at the joint ends in summer. Joints shrink a little in drought."
+recognise = ["joints wrapped in dense straw-gold spines that look like fur", "dark, nearly black trunk under a pale crown", "short fat joints crowded at the top, lower trunk bare", "fallen joints around the foot"]
+confused_with = "Jumping cholla (C. fulgida) is bigger and more open, with long hanging chains of fruit; silver cholla has thinner, longer joints and no single dark trunk."
+
+[build]
+closest = "organ_pipe_cactus"
+parts = ["trunk", "stem", "spine", "flower", "fruit"]
+hard = "Tens of thousands of spines: they are three-sided needles set by hand-made clusters, so the plant is costly up close. Fallen joints on the ground are not drawn."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/110156476"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/185781539/large.jpg"
+license = "CC BY 4.0"
+author = "avocat (avocat)"
+sha256 = "cb434c162e51b0113463b608004c57dafa838d4c1200802dcf1de2d0d0bce36e"
+width = 1024
+height = 1005
+note = "Compact pale crown on a dark trunk."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/97966024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173215011/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Brian Finzel (finzelflowers)"
+sha256 = "36f2b9dcb6af7082e1bce238434de3cef4f6d77648cfd36db6c2c4ef9a3d4233"
+width = 1024
+height = 683
+note = "Single plant: short thick joints crowded at the top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/2659759"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2990103/large.jpg"
+license = "CC BY 4.0"
+author = "Drepanostoma (martinbishop)"
+sha256 = "15c7f686684402e4bc997cb96c1fe58f38e7efec9ffc96144548b009550dd162"
+width = 1024
+height = 682
+note = "Stand of plants on a rocky slope."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/68190913"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/110353295/large.jpg"
+license = "CC0 1.0"
+author = "Jan (urbanmathtrails)"
+sha256 = "0636804de759edd8a2044fd3c3448199d25f5cefa3a6310419c69ffec92e2f5a"
+width = 768
+height = 1024
+note = "Side branches leave the upper trunk nearly level and turn up."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/97966024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173215013/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Brian Finzel (finzelflowers)"
+sha256 = "7a0c595ffd245aaca1c870e2968b68eb60727472b7ed80adb6f059d19d2d75b9"
+width = 1024
+height = 683
+note = "Close look at the spines that hide the joint; this plant has no lasting leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/2659759"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2990105/large.jpg"
+license = "CC BY 4.0"
+author = "Drepanostoma (martinbishop)"
+sha256 = "0e9c5d6c534994097371b41b22a49338853437a32d979530c107066e001f2646"
+width = 1024
+height = 684
+note = "Young joints and buds at the ends."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/361609650"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/658906161/large.jpg"
+license = "CC BY 4.0"
+author = "Cody Hinchliff (codiferous)"
+sha256 = "704d902eb1eda5e77a39c10e9dd8fd17b455f098d0b01c2dbe9572b673c3e720"
+width = 1024
+height = 683
+note = "Flowers open at the ends of the joints."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.52
+source = "https://en.wikipedia.org/wiki/Cylindropuntia_bigelovii"
+quote = "The teddy-bear cholla stands 1 to 5 ft (0.30 to 1.52 m) tall with a distinct trunk."
+
+[[trait]]
+name = "joint_length"
+unit = "m"
+min = 0.04
+max = 0.18
+source = "https://www.opuntiads.com/cyl/cylindropuntia-bigelovii/"
+quote = "The stems are 4 to 18 cm long by 2 to 5.5cm wide with 8 to 15 spines per areole. [\"Stems\" are the single joints]"
+
+[[trait]]
+name = "joint_width"
+unit = "m"
+min = 0.02
+max = 0.055
+source = "https://www.opuntiads.com/cyl/cylindropuntia-bigelovii/"
+quote = "The stems are 4 to 18 cm long by 2 to 5.5cm wide with 8 to 15 spines per areole. [\"Stems\" are the single joints]"
+
+[[trait]]
+name = "spines_per_areole"
+unit = "count"
+min = 8
+max = 15
+source = "https://www.opuntiads.com/cyl/cylindropuntia-bigelovii/"
+quote = "The stems are 4 to 18 cm long by 2 to 5.5cm wide with 8 to 15 spines per areole. [\"Stems\" are the single joints]"
+
+[[trait]]
+name = "height_tall"
+unit = "m"
+min = 1.5
+max = 3.0
+source = "https://temperate.theferns.info/plant/Cylindropuntia+bigelovii"
+quote = "it grows around 30 - 150cm tall, occasionally reaching 300cm [The rare tall plants]"
