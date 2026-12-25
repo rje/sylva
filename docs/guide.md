@@ -30,7 +30,7 @@ Nothing else has to be fetched: recipes and scanned surfaces are inside the prog
 
 ## 2. First picture
 
-    sylva list-species                       # 449 plants on 25 December 2026; --family shrub shows one group, --json is for programs
+    sylva list-species                       # 473 plants on 25 December 2026; --family shrub shows one group, --json is for programs
     sylva render --species english_oak
 
 The picture is `renders/out/english_oak_sheet.png`: the plant from the front and from higher up, its foot, and a close view. One command draws one kind of sheet;

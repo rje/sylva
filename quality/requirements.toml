@@ -125,7 +125,7 @@ id = "E1"
 what = "150 passing species, 60 trees, every cell of the table"
 proof = "species count"
 gates = [11]
-status = "open: 449 built-in species, 136 of them trees; how many pass every check was not measured"
+status = "open: 473 built-in species, 136 of them trees; how many pass every check was not measured"
 
 [[requirement]]
 id = "E2"

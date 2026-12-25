@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 449 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 473 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -476,6 +476,30 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("golden_coral_fungus", include_str!("../../../recipes/golden_coral_fungus.toml")),
     ("old_mans_beard_lichen", include_str!("../../../recipes/old_mans_beard_lichen.toml")),
     ("common_greenshield_lichen", include_str!("../../../recipes/common_greenshield_lichen.toml")),
+    ("apricot_tree", include_str!("../../../recipes/apricot_tree.toml")),
+    ("quince_tree", include_str!("../../../recipes/quince_tree.toml")),
+    ("persian_silk_tree", include_str!("../../../recipes/persian_silk_tree.toml")),
+    ("russian_olive", include_str!("../../../recipes/russian_olive.toml")),
+    ("persian_ironwood", include_str!("../../../recipes/persian_ironwood.toml")),
+    ("saffron_crocus", include_str!("../../../recipes/saffron_crocus.toml")),
+    ("common_hyacinth", include_str!("../../../recipes/common_hyacinth.toml")),
+    ("crown_imperial", include_str!("../../../recipes/crown_imperial.toml")),
+    ("foxtail_lily", include_str!("../../../recipes/foxtail_lily.toml")),
+    ("love_in_a_mist", include_str!("../../../recipes/love_in_a_mist.toml")),
+    ("chickpea_plant", include_str!("../../../recipes/chickpea_plant.toml")),
+    ("alfalfa", include_str!("../../../recipes/alfalfa.toml")),
+    ("guava_tree", include_str!("../../../recipes/guava_tree.toml")),
+    ("cashew_tree", include_str!("../../../recipes/cashew_tree.toml")),
+    ("mahogany_tree", include_str!("../../../recipes/mahogany_tree.toml")),
+    ("balsa_tree", include_str!("../../../recipes/balsa_tree.toml")),
+    ("calabash_tree", include_str!("../../../recipes/calabash_tree.toml")),
+    ("walking_palm", include_str!("../../../recipes/walking_palm.toml")),
+    ("vanilla_orchid", include_str!("../../../recipes/vanilla_orchid.toml")),
+    ("garden_dahlia", include_str!("../../../recipes/garden_dahlia.toml")),
+    ("aztec_marigold", include_str!("../../../recipes/aztec_marigold.toml")),
+    ("common_morning_glory", include_str!("../../../recipes/common_morning_glory.toml")),
+    ("hardy_fuchsia", include_str!("../../../recipes/hardy_fuchsia.toml")),
+    ("sweet_potato", include_str!("../../../recipes/sweet_potato.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -532,7 +556,7 @@ mod tests {
     #[test]
     fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 449, "Expected 449 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 473, "Expected 473 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());
