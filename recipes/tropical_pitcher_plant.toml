@@ -1,0 +1,385 @@
+# Sylva Species Recipe — Raffles' Pitcher Plant (Nepenthes rafflesiana)
+# Sizes come from the sources in quality/species/tropical_pitcher_plant.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "tropical_pitcher_plant"
+display_name = "Raffles' Pitcher Plant (Nepenthes rafflesiana)"
+family = "succulent"
+solver = "succulent"
+default_seed = 31907
+accent_roughness = 0.4
+
+[growth]
+height = 0.95
+crown_radius = 0.42
+crown_base = 0.0
+trunk_radius = 0.0045
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.16, 0.13, 0.05]
+crevice_color = [0.1, 0.08, 0.04]
+upper_color = [0.16, 0.17, 0.06]
+roughness = 0.7
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.24
+leaf_width = 0.056
+twig_length = 0.5
+summer_color = [0.075, 0.155, 0.035]
+spring_color = [0.075, 0.155, 0.035]
+autumn_color = [0.075, 0.155, 0.035]
+sss_color = [0.36, 0.5, 0.14]
+roughness = 0.38
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.75, 1.25]
+leaf_low_length = [0.21, 0.275]
+leaf_high_length = [0.205, 0.26]
+jug_length = [0.13, 0.17]
+funnel_length = [0.165, 0.20]
+
+[assembly]
+veins = "plain"
+seedling = 0.2
+
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "rosette", arrange = "ground", count = [[1, 1]], lean = [0, 2] },
+  { part = "shoot", arrange = "ground", count = [[1, 1]], reach = [0.012, 0.012], lean = [3, 7], age = 0.35 },
+]
+
+[[assembly.part]]                  # short stem with the lowest leaves, whose squat jugs stand round the plant
+name = "rosette"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.11
+width = 0.013
+outline = [[0.0, 1.0], [0.8, 0.8], [1.0, 0.4]]
+color = [0.15, 0.13, 0.05]
+grows = [{ part = "leaf_low", count = [[7, 9]], from = 0.30, to = 0.96, rise = [34, 58], size = [0.72, 1.0], sink = 0.3, jitter = 0.3 }]
+
+[[assembly.part]]                  # the stem that climbs or leans, with slimmer pitchers
+name = "shoot"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.62
+stretch = true
+width = 0.0088
+wiggle = 0.12
+seek = 0.4
+outline = [[0.0, 1.0], [0.9, 0.72], [1.0, 0.6]]
+color = [0.17, 0.19, 0.06]
+rings = 24
+sides = 9
+grows = [
+  { part = "leaf_high", count = [[12, 14]], from = 0.26, to = 0.985, rise = [14, 48], size = [0.70, 1.0], sink = 0.3, jitter = 0.3 },
+  { part = "raceme", arrange = "tip", sink = 0.2, age = 0.8 },
+]
+
+[[assembly.part]]
+name = "leaf_low"
+shape = "blade"
+variants = 6
+length = 0.24
+width = 0.056
+uneven = 0.4
+outline = [[0.0, 0.36], [0.10, 0.30], [0.24, 0.56], [0.45, 0.94], [0.66, 1.0], [0.84, 0.80], [0.94, 0.46], [0.985, 0.16], [1.0, 0.07]]
+thickness = [[0.0, 0.10], [0.4, 0.045], [1.0, 0.045]]
+hollow = [60, 34]
+foot_hollow = 130
+curl = [-34, -62]
+curl_at = [0.2, 1.0]
+wave = [2.0, 0.03]
+sides = 12
+rings = 22
+color = [0.080, 0.165, 0.036]
+old_color = [0.062, 0.135, 0.030]
+edge_color = [0.13, 0.13, 0.04]
+edge = 0.05
+mottle = 0.2
+grows = [
+  { part = "cord_low", arrange = "tip", lean = [26, 40], sink = 0.03, chance = 0.92 },
+]
+
+[[assembly.part]]
+name = "leaf_high"
+shape = "blade"
+variants = 6
+length = 0.23
+width = 0.050
+uneven = 0.4
+outline = [[0.0, 0.36], [0.10, 0.30], [0.24, 0.56], [0.45, 0.94], [0.66, 1.0], [0.84, 0.80], [0.94, 0.46], [0.985, 0.16], [1.0, 0.07]]
+thickness = [[0.0, 0.10], [0.4, 0.045], [1.0, 0.045]]
+hollow = [70, 34]
+foot_hollow = 150
+curl = [-20, -58]
+curl_at = [0.2, 1.0]
+wave = [2.0, 0.03]
+sides = 12
+rings = 22
+color = [0.095, 0.185, 0.040]
+old_color = [0.070, 0.150, 0.032]
+edge_color = [0.13, 0.13, 0.04]
+edge = 0.05
+mottle = 0.2
+grows = [{ part = "cord_high", arrange = "tip", lean = [26, 40], sink = 0.03, chance = 0.75 }]
+
+[[assembly.part]]                  # the midrib goes on as a cord that sinks and turns up again
+name = "cord_low"
+shape = "stem"
+material = "flesh"
+variants = 5
+length = 0.115
+width = 0.0040
+uneven = 0.5
+outline = [[0.0, 0.95], [0.6, 0.8], [1.0, 1.3]]
+curl = [138, 150]
+curl_at = [0.28, 1.0]
+sides = 7
+rings = 18
+color = [0.24, 0.20, 0.06]
+grows = [{ part = "jug", arrange = "tip", upright = 0.75, sink = 0.6, size = [0.8, 1.0], jitter = 0.4 }]
+
+[[assembly.part]]
+name = "cord_high"
+shape = "stem"
+material = "flesh"
+variants = 5
+length = 0.165
+width = 0.0036
+uneven = 0.5
+outline = [[0.0, 0.95], [0.6, 0.8], [1.0, 1.3]]
+curl = [138, 150]
+curl_at = [0.45, 1.0]
+sides = 7
+rings = 20
+color = [0.24, 0.24, 0.07]
+grows = [{ part = "funnel", arrange = "tip", roll = [180, 180], upright = 0.7, sink = 0.6, size = [0.78, 1.0], jitter = 0.4 }]
+
+# Lower pitcher: a squat blotched jug. Its upper side is its front.
+[[assembly.part]]
+name = "jug"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.15
+width = 0.0675
+uneven = 0.35
+profile = [[0.0, 0.0], [0.10, 0.004], [0.26, 0.03], [0.66, 0.10], [0.93, 0.20], [1.0, 0.32], [0.97, 0.48], [0.87, 0.70], [0.79, 0.87], [0.77, 0.97], [0.73, 0.98], [0.74, 0.86], [0.84, 0.70], [0.85, 0.45], [0.0, 0.30]]
+curl = [26, 38]
+curl_at = [0.0, 0.62]
+sides = 28
+rings = 34
+color = [0.46, 0.50, 0.18]
+foot_color = [0.42, 0.36, 0.13]
+bands = { count = 13, color = [0.24, 0.030, 0.045], wide = 0.42, uneven = 0.95, fade = 0.0 }
+mottle = 0.2
+grows = [
+  { part = "blotch", arrange = "surface", count = [[190, 230]], from = 0.05, to = 0.50, size = [0.25, 1.1], sink = 0.0, raise = [-0.00016, -0.00016], jitter = 1.0, bake = true },
+  { part = "lip", arrange = "tip", roll = [180, 180], sink = 1.62, bake = true, jitter = 0.0 },
+  { part = "wings", from = 0.10, to = 0.10, turn = 0, roll = [180, 180], lean = [14, 14], sink = -0.03, bake = true, jitter = 0.0 },
+]
+
+[[assembly.part]]                  # upper pitcher: a slim funnel
+name = "funnel"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.18
+width = 0.064
+uneven = 0.35
+profile = [[0.0, 0.0], [0.09, 0.004], [0.17, 0.06], [0.30, 0.18], [0.50, 0.36], [0.70, 0.55], [0.86, 0.74], [0.92, 0.88], [0.92, 0.97], [0.88, 0.98], [0.86, 0.86], [0.74, 0.68], [0.50, 0.50], [0.0, 0.42]]
+curl = [30, 44]
+curl_at = [0.0, 0.55]
+sides = 26
+rings = 30
+color = [0.50, 0.55, 0.21]
+foot_color = [0.40, 0.42, 0.14]
+bands = { count = 13, color = [0.28, 0.040, 0.050], wide = 0.30, uneven = 0.95, fade = 0.0 }
+mottle = 0.2
+grows = [
+  { part = "blotch", arrange = "surface", count = [[110, 140]], from = 0.16, to = 0.52, size = [0.22, 0.85], sink = 0.0, raise = [-0.00016, -0.00016], jitter = 1.0, bake = true },
+  { part = "lip_high", arrange = "tip", roll = [180, 180], sink = 1.72, bake = true, jitter = 0.0 },
+]
+
+[[assembly.part]]
+name = "blotch"
+shape = "turned"
+material = "flesh"
+length = 0.00038
+width = 0.0105
+uneven = 1.0
+profile = [[0.0, 0.0], [1.0, 0.05], [0.62, 0.72], [0.0, 1.0]]
+wave = [3.0, 0.02]
+sides = 7
+rings = 3
+color = [0.10, 0.011, 0.019]
+mottle = 0.4
+
+# The rolled, striped rim with the throat below it. Its upper side is the back of the pitcher.
+[[assembly.part]]
+name = "lip"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.058
+width = 0.066
+uneven = 0.0
+profile = [[0.0, 0.0], [0.62, 0.02], [0.72, 0.62], [0.80, 0.84], [0.93, 0.83], [1.00, 0.90], [0.95, 1.0], [0.82, 1.03], [0.70, 0.98], [0.655, 0.88], [0.64, 0.60], [0.56, 0.10], [0.0, 0.08]]
+ribs = { count = [42, 42], depth = 0.028, sharp = 0.9, from = 0.34, to = 0.62 }
+sides = 168
+rings = 26
+color = [0.50, 0.38, 0.15]
+valley_color = [0.20, 0.016, 0.030]
+mottle = 0.15
+grows = [{ part = "neck", from = 0.93, to = 0.93, turn = 0, lean = [-6, -6], sink = 0.10, bake = true, jitter = 0.0 }]
+
+[[assembly.part]]
+name = "lip_high"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.058
+width = 0.070
+uneven = 0.0
+profile = [[0.0, 0.0], [0.62, 0.02], [0.72, 0.62], [0.80, 0.84], [0.93, 0.83], [1.00, 0.90], [0.95, 1.0], [0.82, 1.03], [0.70, 0.98], [0.655, 0.88], [0.64, 0.60], [0.56, 0.10], [0.0, 0.08]]
+ribs = { count = [42, 42], depth = 0.028, sharp = 0.9, from = 0.34, to = 0.62 }
+sides = 168
+rings = 26
+color = [0.54, 0.47, 0.18]
+valley_color = [0.24, 0.045, 0.035]
+mottle = 0.15
+grows = [{ part = "neck", from = 0.93, to = 0.93, turn = 0, lean = [-6, -6], sink = 0.10, bake = true, jitter = 0.0 }]
+
+[[assembly.part]]                  # the rim runs up at the back into a neck that carries the lid
+name = "neck"
+shape = "blade"
+material = "flesh"
+length = 0.042
+width = 0.036
+uneven = 0.0
+outline = [[0.0, 1.0], [0.25, 0.62], [0.6, 0.36], [1.0, 0.26]]
+thickness = [[0.0, 0.16], [1.0, 0.14]]
+hollow = [70, 70]
+curl = [14, 14]
+sides = 12
+rings = 9
+color = [0.42, 0.20, 0.10]
+mottle = 0.2
+bands = { count = 9, color = [0.20, 0.016, 0.030], wide = 0.4, uneven = 0.2, fade = 0.0 }
+grows = [{ part = "lid", arrange = "tip", lean = [-62, -62], sink = 0.12, bake = true, jitter = 0.0 }]
+
+[[assembly.part]]
+name = "lid"
+shape = "blade"
+material = "flesh"
+length = 0.060
+width = 0.046
+uneven = 0.0
+outline = [[0.0, 0.22], [0.08, 0.62], [0.26, 0.94], [0.48, 1.0], [0.72, 0.86], [0.90, 0.52], [1.0, 0.10]]
+thickness = [[0.0, 0.07], [0.5, 0.03], [1.0, 0.03]]
+hollow = [-1, -1]
+curl = [16, 16]
+sides = 16
+rings = 14
+color = [0.44, 0.47, 0.17]
+bands = { count = 7, color = [0.24, 0.030, 0.045], wide = 0.42, uneven = 0.95, fade = 0.0 }
+mottle = 0.2
+grows = [{ part = "blotch", arrange = "surface", count = [[70, 80]], from = 0.06, to = 0.94, size = [0.25, 0.7], sink = 0.0, raise = [-0.00016, -0.00016], jitter = 1.0, bake = true }]
+
+[[assembly.part]]                  # two fringed wings: the margins of one gutter on the front of the jug
+name = "wings"
+shape = "blade"
+material = "flesh"
+length = 0.112
+width = 0.046
+uneven = 0.0
+outline = [[0.0, 0.25], [0.15, 0.62], [0.45, 0.95], [0.8, 1.0], [0.96, 0.8], [1.0, 0.5]]
+thickness = [[0.0, 0.05], [1.0, 0.05]]
+hollow = [150, 150]
+curl = [-4, -4]
+sides = 14
+rings = 18
+color = [0.44, 0.44, 0.16]
+edge_color = [0.34, 0.10, 0.07]
+edge = 0.2
+mottle = 0.25
+grows = [{ part = "fringe", arrange = "margins", spacing = 0.0042, from = 0.08, to = 0.97, lean = [0, 25], sink = 0.03, jitter = 0.6, bake = true }]
+
+[[assembly.part]]
+name = "fringe"
+shape = "stem"
+material = "flesh"
+length = 0.0066
+width = 0.0009
+outline = [[0.0, 1.0], [1.0, 0.25]]
+sides = 4
+rings = 2
+color = [0.32, 0.10, 0.06]
+
+[[assembly.part]]                  # small dark red flowers in an upright spike
+name = "raceme"
+shape = "stem"
+material = "flesh"
+variants = 2
+length = 0.27
+width = 0.0046
+outline = [[0.0, 1.0], [1.0, 0.35]]
+wiggle = 0.05
+sides = 7
+rings = 14
+color = [0.20, 0.14, 0.05]
+grows = [{ part = "flower", count = [[64, 80]], from = 0.30, to = 1.0, lean = [42, 78], size = [0.5, 1.0], sink = 0.1, bake = true }]
+
+[[assembly.part]]
+name = "flower"
+shape = "stem"
+material = "flesh"
+length = 0.012
+width = 0.0011
+sides = 4
+rings = 3
+color = [0.24, 0.11, 0.05]
+grows = [
+  { part = "tepal", arrange = "whorl", count = [[4, 4]], from = 0.97, to = 0.97, lean = [82, 82], sink = 0.5, bake = true },
+  { part = "column", arrange = "tip", sink = 0.5, bake = true },
+]
+
+[[assembly.part]]
+name = "tepal"
+shape = "blade"
+material = "flesh"
+length = 0.0052
+width = 0.0034
+outline = [[0.0, 0.5], [0.45, 1.0], [0.85, 0.7], [1.0, 0.2]]
+thickness = [[0.0, 0.12]]
+curl = [-30, -30]
+sides = 6
+rings = 4
+color = [0.24, 0.022, 0.020]
+
+[[assembly.part]]
+name = "column"
+shape = "turned"
+material = "flesh"
+length = 0.0042
+width = 0.0028
+profile = [[0.0, 0.0], [0.4, 0.05], [0.4, 0.5], [1.0, 0.7], [0.0, 1.0]]
+sides = 6
+rings = 5
+color = [0.46, 0.34, 0.08]
