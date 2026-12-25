@@ -1,0 +1,129 @@
+species = "Ramaria aurea"
+genus = "Ramaria"
+name = "Golden coral fungus"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "On the ground in broadleaf and conifer woods, above all in the hills and mountains, often several in a row."
+spacing_m = [0.2, 2.0]
+
+[look]
+habit = "A rounded golden bush about as wide as it is high, like a cauliflower or a piece of coral: a thick pale stump from which very many upright branches rise close together."
+branching = "The stump splits into thick branches, these fork two or three times more, each time thinner; all stand nearly upright and reach about the same dome."
+bark = "none"
+leaves = "None. Branches round and smooth, golden to orange-yellow, paler downward; the ends short, blunt, in twos and threes, egg-yellow when young."
+flowers_fruit = "The whole bush is the fruit body; spores form on the branches. Stump short, white below, lemon to cream above, flesh whitish and marbled."
+seasons = "From July into autumn; old ones fade to ochre brown."
+recognise = ["golden yellow coral-shaped bush on the ground", "many crowded upright branches of equal height", "short blunt twin tips", "thick pale stump"]
+confused_with = "Ramaria formosa is salmon pink with yellow tips. Ramaria flava is lemon yellow. Yellow stagshorn (Calocera viscosa) is small, slippery, with few forks, and grows on conifer wood."
+
+[build]
+closest = "reindeer_lichen"
+parts = ["stem", "trunk"]
+hard = "Hundreds of tips packed in one dome; forks that flow into one another without a seam."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Ramaria_aurea_2044050.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ramaria_aurea_2044050.jpg/1280px-Ramaria_aurea_2044050.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "Fluff Berger"
+sha256 = "01b96413457afbe73f3cb811850886418e756a436bd63c4743510ca00b4e50cc"
+width = 1280
+height = 854
+note = "Two bushes side by side on moss: thick pale stump, upright cream-yellow branches, golden blunt tips."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Ramaria_aurea_13067116.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Ramaria_aurea_13067116.jpg/1280px-Ramaria_aurea_13067116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "mycowalt"
+sha256 = "9e6cffd16c33ca0506174ac4da57741b26464afd9999bdfd4db014bd0fcb9740"
+width = 1280
+height = 853
+note = "Dense golden dome in pine needles, all tips at one height."
+
+[[photo]]
+shows = "whole"
+page = "https://commons.wikimedia.org/wiki/File:Ramaria_aurea1.JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Ramaria_aurea1.JPG/1280px-Ramaria_aurea1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 2.5"
+author = "böhringer friedrich"
+sha256 = "b56356a6c105bd086a8b88b22ebb53871f03b02b416c2adc5209770e665a4987"
+width = 1280
+height = 1280
+note = "Large ones on a mossy bank in side light, branches thin and tightly packed."
+
+[[photo]]
+shows = "leaf"
+page = "https://commons.wikimedia.org/wiki/File:Ramaria_aurea-clavaire_dor%C3%A9e_(Ain).JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Ramaria_aurea-clavaire_dor%C3%A9e_%28Ain%29.JPG/1280px-Ramaria_aurea-clavaire_dor%C3%A9e_%28Ain%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Classiccardinal"
+sha256 = "cf83d6f1754464016e85be073d0a159741217aae076524c341335eb9a7ff5789"
+width = 1280
+height = 960
+note = "From above on oak leaves (it has no leaves; these are the branch ends): pale yellow tips in twos and threes."
+
+[[photo]]
+shows = "season"
+page = "https://commons.wikimedia.org/wiki/File:Ramaria_aurea-clavaire_dor%C3%A9e2_(Ain).JPG"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Ramaria_aurea-clavaire_dor%C3%A9e2_%28Ain%29.JPG/1280px-Ramaria_aurea-clavaire_dor%C3%A9e2_%28Ain%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 3.0"
+author = "Classiccardinal"
+sha256 = "818f8b640945c855fc5404d3bbac3bbce982f0115bfead6c8efd6afa4c9dccea"
+width = 1280
+height = 960
+note = "Autumn: two orange-yellow bushes among fallen oak leaves and ivy."
+
+[[photo]]
+shows = "detail"
+page = "https://commons.wikimedia.org/wiki/File:Go_-_Ramaria_aurea_-_3.jpg"
+file = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Go_-_Ramaria_aurea_-_3.jpg/1280px-Go_-_Ramaria_aurea_-_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+license = "CC BY-SA 4.0"
+author = "DenesFeri"
+sha256 = "c34974c8cccc6fb9d475f113f6efa3d248a3f3cb3e01c0c0b4bfe4dbe75950f3"
+width = 1280
+height = 720
+note = "Old one laid on its side: massive stump that splits into branches, tips turned brown."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://fr.wikipedia.org/wiki/Ramaria_aurea"
+quote = "Sporophore 5 à 12 cm de hauteur, et de 8 à 15 cm de diamètre, de couleur jaune doré"
+
+[[trait]]
+name = "height_germany"
+unit = "m"
+min = 0.07
+max = 0.12
+source = "https://de.wikipedia.org/wiki/Goldgelbe_Koralle"
+quote = "Der Fruchtkörper wird 7–12 cm hoch und 5–11 cm breit."
+
+[[trait]]
+name = "fruit_body_width"
+unit = "m"
+min = 0.05
+max = 0.11
+source = "https://de.wikipedia.org/wiki/Goldgelbe_Koralle"
+quote = "Der Fruchtkörper wird 7–12 cm hoch und 5–11 cm breit."
+
+[[trait]]
+name = "fruit_body_width_france"
+unit = "m"
+min = 0.08
+max = 0.15
+source = "https://fr.wikipedia.org/wiki/Ramaria_aurea"
+quote = "Sporophore 5 à 12 cm de hauteur, et de 8 à 15 cm de diamètre, de couleur jaune doré"
+
+[[trait]]
+name = "stump_height"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://de.wikipedia.org/wiki/Goldgelbe_Koralle"
+quote = "Der Strunk wird 2–4 cm hoch und spitzt sich zur Basis hin mehr oder weniger zu."
