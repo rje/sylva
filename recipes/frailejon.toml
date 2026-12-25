@@ -72,8 +72,8 @@ color = [0.13, 0.10, 0.07]
 tip_color = [0.36, 0.35, 0.22]
 tip_from = 0.94
 grows = [
-  { part = "coat", count = [[430, 470]], from = 0.015, to = 0.93, lean = [140, 170], size = [0.8, 1.0], sink = 0.05, jitter = 0.8, inherit = false },
-  { part = "leaf", count = [[112, 124]], from = 0.905, to = 1.0, lean = [3, 98], size = [0.5, 1.0], ease = 1.35, sink = 0.2, jitter = 0.4, inherit = false },
+  { part = "coat", count = [[430, 470]], from = 0.015, keep = 0.4, to = 0.93, lean = [140, 170], size = [0.8, 1.0], sink = 0.05, jitter = 0.8, inherit = false },
+  { part = "leaf", count = [[112, 124]], from = 0.905, young_from = 0.72, keep = 0.9, to = 1.0, lean = [3, 98], size = [0.5, 1.0], ease = 1.35, sink = 0.2, jitter = 0.4, inherit = false },
   { part = "stalk", count = [[5, 7]], from = 0.93, to = 0.965, turn = 137.5, lean = [18, 42], sink = 0.6, jitter = 0.5, age = 0.6, inherit = false, seasons = ["autumn", "winter"] },
 ]
 

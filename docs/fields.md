@@ -870,6 +870,7 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 | `blush` | 3 numbers |  | Colour of the side that ripened in the sun. |
 | `cap` | (number, 3 numbers) |  | The cup of an acorn: its share of the length, and its colour. |
 | `spines` | (whole number, number) |  | Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers. |
+| `stout` | number |  | Width of those spines at their foot, as a share of their length: 0 = thin bristles, about 0.6 = the cones on a durian. |
 | `petals` | whole number | `4` | Petals of a blossom. |
 | `cup` | number |  | 0 = petals spread flat, 1 = they stand up in a cup. |
 | `tube` | number |  | Share of a blossom's length that is one closed tube, with its petals as lobes round the mouth: 0 = separate petals, about 0.75 = the bells of an empress tree. `length` is then the whole bell's, `width` that of its mouth. |
@@ -1569,6 +1570,8 @@ Parts that grow on another part. Pairs hold a value for the youngest, at `to`, a
 | `rows` | whole number | `1` | After `spacing`. |
 | `from` | number | `0.0` | Shares of the length, or of the way along the outline, between which they grow. |
 | `to` | number | `1.0` | After `from`. |
+| `young_from` | number |  | `from` on the smallest plant; ages between are in between. A young conifer bears limbs down to the ground, an old one lost them. |
+| `keep` | number | `0.0` | How far they keep their grown size on a young plant: 0 = they shrink with it, 1 = full size from the start, as the leaves of plants whose trunk grows up under them. |
 | `reach` | 2 numbers | `[0.0; 2]` | `ground`: distance from the foot. |
 | `turn` | number | `137.507_77` | After `reach`. |
 | `lean` | 2 numbers | `[0.0; 2]` | Angle away from the axis, or from the surface's own direction. |

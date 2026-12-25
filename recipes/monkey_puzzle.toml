@@ -76,7 +76,7 @@ tip_color = [0.07, 0.10, 0.04]
 tip_from = 0.94
 mottle = 0.3
 grows = [
-  { part = "bough", arrange = "whorl", rows = 9, count = [[6, 7]], from = 0.79, to = 0.992, lean = [22, 108], ease = 0.5, size = [0.80, 1.0], sink = 0.5, jitter = 0.35, inherit = false },
+  { part = "bough", arrange = "whorl", rows = 9, count = [[6, 7]], from = 0.79, young_from = 0.03, to = 0.992, lean = [22, 108], ease = 0.5, size = [0.80, 1.0], sink = 0.5, jitter = 0.35, inherit = false },
   { part = "rope", arrange = "tip", count = [[1, 1]], sink = 0.5, inherit = false },
 ]
 
@@ -98,9 +98,9 @@ color = [0.16, 0.13, 0.10]
 tip_color = [0.075, 0.095, 0.045]
 tip_from = 0.5
 grows = [
-  { part = "rope", count = [[16, 19]], from = 0.28, to = 0.97, turn = 180, lean = [26, 58], size = [0.8, 1.0], sink = 0.4, jitter = 0.5, roll = [0, 30] },
-  { part = "rope", count = [[4, 6]], from = 0.35, to = 0.95, turn = 180, lean = [26, 55], size = [0.8, 1.0], sink = 0.4, jitter = 0.8, roll = [60, 90] },
-  { part = "rope", arrange = "tip", count = [[1, 1]], sink = 0.6 },
+  { part = "rope", count = [[16, 19]], from = 0.28, keep = 0.5, to = 0.97, turn = 180, lean = [26, 58], size = [0.8, 1.0], sink = 0.4, jitter = 0.5, roll = [0, 30] },
+  { part = "rope", count = [[4, 6]], from = 0.35, keep = 0.5, to = 0.95, turn = 180, lean = [26, 55], size = [0.8, 1.0], sink = 0.4, jitter = 0.8, roll = [60, 90] },
+  { part = "rope", arrange = "tip", count = [[1, 1]], keep = 0.5, sink = 0.6 },
 ]
 
 [[assembly.part]]

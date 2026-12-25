@@ -69,8 +69,8 @@ sides = 24
 rings = 30
 color = [0.12, 0.09, 0.065]
 grows = [
-  { part = "dry", count = [[120, 135]], from = 0.05, to = 0.89, lean = [132, 164], size = [0.7, 1.0], sink = 0.25, jitter = 0.8, inherit = false },
-  { part = "leaf", count = [[50, 56]], from = 0.84, to = 1.0, lean = [6, 108], ease = 0.85, size = [0.62, 1.0], sink = 0.35, jitter = 0.35, inherit = false },
+  { part = "dry", count = [[120, 135]], from = 0.05, keep = 0.4, to = 0.89, lean = [132, 164], size = [0.7, 1.0], sink = 0.25, jitter = 0.8, inherit = false },
+  { part = "leaf", count = [[50, 56]], from = 0.84, young_from = 0.68, keep = 0.85, to = 1.0, lean = [6, 108], ease = 0.85, size = [0.62, 1.0], sink = 0.35, jitter = 0.35, inherit = false },
   { part = "stalk", arrange = "tip", count = [[1, 1]], lean = [2, 6], sink = 0.6, age = 0.6, seasons = ["winter"], inherit = false },
 ]
 

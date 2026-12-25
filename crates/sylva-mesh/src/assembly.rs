@@ -438,6 +438,9 @@ impl<'a> Builder<'a> {
                     if !g.inherit {
                         spot.scale *= self.grown / at.scale;
                     }
+                    if g.keep > 0.0 {
+                        spot.scale *= self.grown.min(1.0).powf(-g.keep);
+                    }
                     let spot = at.then(&spot);
                     let kid = &self.parts[child];
                     let reach = kid.length.max(kid.width) * spot.scale;
@@ -507,6 +510,14 @@ impl<'a> Builder<'a> {
 
     /// The places at which `g` grows on `solid`, in its own space.
     fn seats(&self, solid: &Solid, g: &GrowthForm, generation: u32, world: Option<&Place>, rng: &mut LineageRng) -> Vec<Seat> {
+        let sunk;
+        let g = match g.young_from {
+            Some(young) if self.age < 1.0 => {
+                sunk = GrowthForm { from: mix(young, g.from, self.age), ..g.clone() };
+                &sunk
+            }
+            _ => g,
+        };
         // Young plants have fewer generations.
         let last = if g.generations[1] < 99 { ((g.generations[1] + 1) as f32 * (0.25 + 0.75 * self.age)).round().max(1.0) as u32 - 1 } else { 99 };
         let out_of_season = !g.seasons.is_empty() && !g.seasons.contains(&self.season);

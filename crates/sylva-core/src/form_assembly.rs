@@ -284,6 +284,12 @@ pub struct GrowthForm {
     /// Shares of the length, or of the way along the outline, between which they grow.
     pub from: f32,
     pub to: f32,
+    /// `from` on the smallest plant; ages between are in between. A young conifer bears limbs down to the ground, an old one lost them.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub young_from: Option<f32>,
+    /// How far they keep their grown size on a young plant: 0 = they shrink with it, 1 = full size from the start, as the leaves of
+    /// plants whose trunk grows up under them.
+    pub keep: f32,
     /// `ground`: distance from the foot.
     pub reach: [f32; 2],
     pub turn: f32,
@@ -402,6 +408,8 @@ impl Default for GrowthForm {
             spacing: 0.0,
             rows: 1,
             from: 0.0,
+            young_from: None,
+            keep: 0.0,
             to: 1.0,
             reach: [0.0; 2],
             turn: 137.507_77,
