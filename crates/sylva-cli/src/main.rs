@@ -3,6 +3,7 @@
 mod export;
 mod mcp;
 mod new;
+mod pack;
 mod reference;
 mod review;
 mod speed;
@@ -81,6 +82,16 @@ enum Cmd {
         /// Output directory (defaults to `out/<species_id>` so builds never clobber each other).
         #[arg(long)]
         out: Option<PathBuf>,
+    },
+    /// Build a set of plants from one file, and `pack.json` with hints for scattering tools. Builds only what changed.
+    Pack {
+        /// A pack file (`.toml`), or a built-in pack: temperate, boreal, dry, tropical, wetland, garden, fantasy.
+        pack: String,
+        /// Output directory (default: `out/packs/<name>`).
+        #[arg(long)]
+        out: Option<PathBuf>,
+        #[command(flatten)]
+        options: pack::Options,
     },
     /// Render headless `wgpu` PNG contact sheets, season/seed strips, diagnostic or LOD sheets.
     Render {
@@ -308,6 +319,11 @@ fn parse_target(s: &str) -> Result<TargetProfile> {
         .ok_or_else(|| anyhow::anyhow!("Unknown target '{s}' (expected standard/lod/ue5.7)"))
 }
 
+fn check_tex_res(tex_res: u32) -> Result<()> {
+    anyhow::ensure!((128..=8192).contains(&tex_res) && tex_res.is_power_of_two(), "--tex-res must be a power of two in 128..=8192 (got {tex_res})");
+    Ok(())
+}
+
 fn generate_hero(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, tex_res: u32) -> GeneratedAsset {
     generate_with(recipe, seed, age, season, MeshOptions::hero_with_tex(tex_res))
 }
@@ -530,9 +546,7 @@ fn main() -> Result<()> {
             }
         }
         Cmd::Build { species, seed, age, season, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
-            if !(128..=8192).contains(&tex_res) || !tex_res.is_power_of_two() {
-                anyhow::bail!("--tex-res must be a power of two in 128..=8192 (got {tex_res})");
-            }
+            check_tex_res(tex_res)?;
             if no_impostor && force_impostor {
                 anyhow::bail!("--no-impostor and --force-impostor are mutually exclusive");
             }
@@ -626,10 +640,14 @@ fn main() -> Result<()> {
                 }
             }
         }
+        Cmd::Pack { pack, out, options } => {
+            check_tex_res(options.tex_res)?;
+            let name = std::path::Path::new(&pack).file_stem().unwrap_or_default();
+            let done = pack::run(&pack, &out.unwrap_or_else(|| PathBuf::from("out/packs").join(name)), &options, &pack::program()?)?;
+            anyhow::ensure!(done.failed.is_empty(), "{} not built: {}", done.failed.len(), done.failed.join(", "));
+        }
         Cmd::Render { species, all, seed, age, season, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
-            if !(128..=8192).contains(&tex_res) || !tex_res.is_power_of_two() {
-                anyhow::bail!("--tex-res must be a power of two in 128..=8192 (got {tex_res})");
-            }
+            check_tex_res(tex_res)?;
             let apply_render_overrides = |r: &mut SpeciesRecipe| -> Result<()> {
                 if let Some(a) = age {
                     let c = a.clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX);

@@ -1,0 +1,104 @@
+# Mediterranean and dry land: the species of 1.0 in this row of docs/species-plan.md. `sylva pack dry` builds it.
+# To change it, copy this file and give its path instead. docs/guide.md, section 12, explains the fields.
+# Layer, spacing and habitat come from quality/species. What is marked as an estimate or as chosen here has no source: it is a first value to try.
+# Plants of the Mediterranean and of American deserts together: take out what does not belong to your place.
+title = "Mediterranean and dry land"
+season = "summer"
+
+[[plants]]
+species = "olive_tree"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"
+density_per_ha = 30  # estimate
+spacing_m = [6.0, 12.0]
+habitat = "Dry, rocky Mediterranean slopes and groves with hot dry summers and mild wet winters, in full sun."
+
+[[plants]]
+species = "stone_pine"
+ages = [0.5, 1.0]
+variants = 2
+layer = "canopy"
+density_per_ha = 15  # estimate
+spacing_m = [6.0, 12.0]
+habitat = "Mediterranean coastal dunes, sandy plains and low hills in full sun with dry summers; pure open stands or parkland, and widely planted along roads and in gardens."
+
+[[plants]]
+species = "italian_cypress"
+variants = 2
+layer = "canopy"
+density_per_ha = 10  # estimate
+spacing_m = [1.5, 4.0]
+habitat = "Dry Mediterranean hillsides; the columnar form is planted in rows, avenues and by churches, farms and cemeteries. Wild trees are spreading."
+
+[[plants]]
+species = "date_palm"
+variants = 2
+layer = "canopy"
+density_per_ha = 5  # estimate
+spacing_m = [9.0, 10.0]
+habitat = "Desert oases and irrigated groves with hot dry air and water at the roots."
+
+[[plants]]
+species = "fan_palm"
+variants = 2
+layer = "canopy"
+density_per_ha = 5  # estimate
+spacing_m = [3.0, 6.0]
+habitat = "Canyons and washes of north-west Mexico; very widely planted along streets in warm dry cities."
+
+[[plants]]
+species = "saguaro_cactus"
+variants = 2
+layer = "canopy"  # chosen here
+density_per_ha = 10  # estimate
+spacing_m = [5.0, 20.0]  # estimate
+habitat = "Rocky slopes and gravelly plains of the Sonoran Desert in full sun; young plants stand under nurse shrubs."  # chosen here
+
+[[plants]]
+species = "prickly_pear"
+variants = 2
+layer = "shrub"
+density_per_ha = 25  # estimate
+spacing_m = [2.0, 6.0]
+habitat = "Dry, sunny, well-drained ground with mild winters: Mexican origin, now naturalised and farmed around the Mediterranean, Africa and Australia; roadsides, field edges, rocky slopes, hedges."
+
+[[plants]]
+species = "agave"
+variants = 2
+layer = "shrub"
+density_per_ha = 60  # estimate
+spacing_m = [1.5, 3.0]
+habitat = "Sunny, well-drained red volcanic soil in Jalisco; known mostly as a crop in long straight rows."
+
+[[plants]]
+species = "lavender"
+variants = 3
+layer = "shrub"
+density_per_100m2 = 2  # estimate
+spacing_m = [0.3, 0.9]
+habitat = "Dry, sunny, limestone hillsides around the western Mediterranean; grown in gardens and in long field rows."
+
+[[plants]]
+species = "sagebrush"
+variants = 3
+layer = "shrub"
+density_per_100m2 = 5  # estimate
+spacing_m = [1.0, 3.0]
+habitat = "Cold semi-desert and steppe of western North America on plains, valleys and foothills, often the dominant plant over huge areas with bunchgrasses between."
+
+[[plants]]
+species = "rosemary"
+variants = 3
+layer = "shrub"
+density_per_100m2 = 4  # estimate
+spacing_m = [0.6, 1.5]
+habitat = "Mediterranean dry scrub (maquis and garrigue), rocky slopes, open woodland, sea cliffs and fixed dunes in full sun; widely grown in gardens and hedges."
+
+[[plants]]
+species = "echeveria_rosette"
+variants = 3
+layer = "ground"
+density_per_100m2 = 1  # estimate
+spacing_m = [0.1, 0.3]
+habitat = "Dry rocky places in the highlands of central Mexico; common in rock gardens and pots."

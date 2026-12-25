@@ -1,0 +1,37 @@
+# Fantasy forest: the species of 1.0 in this row of docs/species-plan.md. `sylva pack fantasy` builds it.
+# To change it, copy this file and give its path instead. docs/guide.md, section 12, explains the fields.
+# Layer, spacing and habitat come from quality/species. What is marked as an estimate or as chosen here has no source: it is a first value to try.
+title = "Fantasy forest"
+season = "summer"
+
+[[plants]]
+species = "world_tree"
+variants = 1
+layer = "canopy"
+density_per_ha = 0.005  # estimate
+spacing_m = [600.0, 2000.0]
+habitat = "One to a valley, on a rise in cloud-forest country where fog passes most mornings. Nothing else in the forest reaches its lowest limb."
+
+[[plants]]
+species = "twisted_hollow_tree"
+variants = 3
+layer = "canopy"
+density_per_ha = 15  # estimate
+spacing_m = [9.0, 18.0]
+habitat = "Old forest clearings and field edges, always where a big tree died. Single or in loose groups on the stumps of a former wood."
+
+[[plants]]
+species = "lantern_bush"
+variants = 3
+layer = "shrub"
+density_per_ha = 30  # estimate
+spacing_m = [2.5, 6.0]
+habitat = "Damp, dark forest floor beside paths, streams and clearings where night moths fly. Loose groups of 3 to 10."
+
+[[plants]]
+species = "giant_glowcap"
+variants = 3
+layer = "ground"
+density_per_ha = 10  # estimate
+spacing_m = [6.0, 15.0]
+habitat = "Deep shade in wet old forest, caves with a breath of air and ravines, over buried trunks. One or two giants with a troop of small ones at their feet."
