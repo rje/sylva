@@ -1,0 +1,137 @@
+species = "Telopea speciosissima"
+genus = "Telopea"
+name = "New South Wales waratah"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Open eucalypt forest on sandstone slopes and ridges round Sydney; grown for cut flowers."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A tall, stiff, narrow shrub: a few straight stems from one woody foot, hardly branched, leafy from the knee up, each topped with one great red head that can be seen from far through the bush."
+branching = "Few erect wands from a swollen woody base; they fork only once or twice, below an old flower, into again upright shoots."
+bark = "Grey-brown and smooth to slightly rough on stems; young shoots green to reddish."
+leaves = "Alternate, stiff, leathery, 13 to 25 cm long and 3 to 6 cm wide, wedge-shaped: narrow at the foot and widest near the tip, with a few coarse teeth in the upper half, dull dark green with raised veins."
+flowers_fruit = "One domed head at each stem end, 7 to 10 cm wide (more in gardens), of up to 250 tight, curved crimson flowers that open from the rim inwards, resting on a ring of bright red pointed bracts 5 to 7 cm long. Then leathery brown boat-shaped pods."
+seasons = "Evergreen. Flowers for some weeks from September to November, the southern spring; pods through summer."
+recognise = ["one big domed crimson head on top of each straight stem", "a collar of pointed red bracts below the head", "long stiff wedge-shaped leaves with a few coarse teeth near the tip", "few upright, hardly branched stems"]
+confused_with = "King protea has pink silky bracts and round stalked leaves; Gymea lily is a rosette with a mast; the red head of a globe-shaped rhododendron consists of wide bells; other waratahs (Telopea oreades, truncata) have smaller, looser heads and smooth-edged leaves."
+
+[build]
+closest = "king_protea"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The dome of curved flowers with knobbed styles over a collar of bracts."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/136389569"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232764969/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "6ec188824d1d667f4deaf2e12641304123a16851be3302e8258ff048abeb40c6"
+width = 1024
+height = 683
+note = "Plants in burnt forest: straight thin stems up to about three metres, leafy, each with a red head on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/136389566"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232765211/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "6ece2185b6237b474d56af69ecf991a764e6290fe1f54675b6caefb49c2eb613"
+width = 768
+height = 1024
+note = "A single bush: narrow, upright, leafy from near the ground, one red head at the top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/136389566"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232764921/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "2a3c41079dcb7c6da1fe691e86d538387ef31a698739b82559b0bb2d2f7409de"
+width = 1024
+height = 683
+note = "Flower head: a dome of many crimson tubes, curved inwards, over pointed dark red bracts."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/136389572"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232765005/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "40e084fd8f3cfae403dedeae5807ac8ee924feabd185fc6b23b74fa8bc2d84f0"
+width = 1024
+height = 683
+note = "Fully open head seen from the side: styles spread at the foot, a collar of drooping red bracts below, stalk bare for a few centimetres."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/136389569"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/232764979/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "575a015f2f0c1261007afc12dc04622a3aba6f4fae96dd504daf09914ad91b34"
+width = 1024
+height = 683
+note = "Leaves below three heads: stiff, wedge-shaped, toothed in the outer half, with raised pale veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/107596441"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/180994698/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Mesaglio (thebeachcomber)"
+sha256 = "26db1228612f733686f387a43072ea4c96f6ba65bf1e09bb1867e6a091dcb6b8"
+width = 768
+height = 1024
+note = "Green pods: a few boat-shaped, long-pointed fruits together on one stalk."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Telopea_speciosissima"
+quote = "is a large, erect shrub up to 3 or 4 metres (9.8 or 13.1 ft) in height with one or more stems [Only a maximum is given; the lower end is judged from flowering plants in the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.7
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Telopea_speciosissima"
+quote = "is a shrub to 3 or 4 m (9.8 or 13.1 ft) high and 2 m (6.6 ft) wide [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.13
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Telopea_speciosissima"
+quote = "ranging from 13 to 25 cm (5 to 10 in) in length"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.065
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Telopea~speciosissima"
+quote = "8–28 cm long, 20–65 mm wide"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.07
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Telopea_speciosissima"
+quote = "the domed flowerheads are crimson in colour and measure 7–10 cm (3–4 in) in diameter"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Telopea~speciosissima"
+quote = "involucral bracts mostly 5–9 cm long, bright red"

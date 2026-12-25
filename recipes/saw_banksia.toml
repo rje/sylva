@@ -1,0 +1,148 @@
+# Saw Banksia (Banksia serrata). A crooked warty grey trunk, a thin uneven crown of stiff saw-edged leaves at the branch ends, fat upright flower spikes and old hairy cones.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/saw_banksia.toml.
+
+id = "saw_banksia"
+display_name = "Saw Banksia (Banksia serrata)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 30713
+age = 1.0
+season = "summer"
+accent_roughness = 0.6
+
+[growth]
+height = 7.4                     # full height (m)
+crown_radius = 3.1                # horizontal crown radius (m)
+crown_base = 0.27                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.2               # base trunk radius (m)
+root_flare = 0.35                  # basal flare strength [0..1.2]
+flare_lobes = 5
+apical_dominance = 0.4
+phototropism = 0.5                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.68                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 420                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.1, 0, 0.06]    # normalized trunk lean offset
+exposed_roots = 0                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "blocky"                 # drawn bark
+base_color = [0.235, 0.195, 0.16]    # lower trunk, linear RGB [0..1]
+crevice_color = [0.12, 0.092, 0.072] # cracks, linear RGB [0..1]
+upper_color = [0.26, 0.225, 0.185]  # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.2          # height share of the lower->upper change
+roughness = 0.92
+displacement_amp = 0.014          # relief of the mesh (m)
+displacement_freq = 9
+base_moss = 0                  # moss at the foot [0..1]
+blocks = 34
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"  # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 62         # leaves per metre of shoot
+leaf_length = 0.128               # leaf or needle length (m)
+leaf_width = 0.03                # leaf or needle width (m)
+twig_length = 0.36                # length of a twig (m)
+canopy_density = 1.1             # twigs per fork of the outer branches
+summer_color = [0.045, 0.1, 0.032] # linear RGB [0..1]
+spring_color = [0.085, 0.145, 0.045]
+autumn_color = [0.045, 0.1, 0.032]
+sss_color = [0.16, 0.28, 0.07]    # light through the leaf, linear RGB [0..1]
+roughness = 0.34
+twig_color = [0.25, 0.19, 0.13]
+
+[broadleaf.crown]
+fork = 0.8                        # lowest limb at this share of crown_base
+leader = 0                      # height share up to which one stem runs
+trunks = [1, 1]                   # rise from one foot
+limbs = [5, 7]                  # main limbs
+limb_rise = [0.5, 1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.7, 1]
+limb_taper = 0.2
+limb_lift = 0.09
+limb_hold = 0.3
+arch = 0.14
+belt = 0.5                       # height of the widest part of the crown
+dome = 0.35                       # below 0.5 a full dome, above it a cone
+billows = 20
+billow_size = [0.22, 0.36]
+gaps = 0.14                       # share of missing billows
+inner = 0
+skirt = [1.2, 0.5]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0085
+limb_gap = [0, 1]
+level = 0
+billow_flat = 0.8
+
+[broadleaf.twig]
+shoots = 2
+shoot_length = [0.4, 0.7]
+radius = [0.0075, 0.0055]
+wander = 0.25
+hanging = 0                    # share of hanging whips
+leaf_angle = 62
+leaf_hang = 0
+flat = 0                        # 1 = leaves and shoots in one plane
+bunched = 0.8
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.08], [0.1, 0.1, 0.3], [0.3, 0.3, 0.68], [0.55, 0.55, 0.96], [0.72, 0.72, 1.0], [0.88, 0.88, 0.86], [0.97, 0.97, 0.55], [1.0, 1.0, 0]] }
+petiole = 0.012
+fold = [0.05, 0.3]
+sag = [-0.05, 0.18]
+petiole_color = [0.28, 0.24, 0.12]
+veins = [22, 0.25, 0.6]          # pairs of side veins, lean, strength
+teeth = { count = 13, depth = 0.24, lean = 0.35 }
+under = [0.13, 0.2, 0.09]
+
+[[broadleaf.fruit]]                # fat flower spikes, silver-grey with cream styles
+kind = "drupe"
+length = 0.125
+width = 0.058
+spines = [900, 0.0135]
+stout = 0.09
+count = [0, 1]
+chance = 0.6
+upright = true
+stalk = 0.006
+every = 0.0
+summer = [0.62, 0.55, 0.31]
+
+[[broadleaf.fruit]]                # old hairy cones
+kind = "drupe"
+length = 0.105
+width = 0.055
+spines = [420, 0.014]
+stout = 0.08
+count = [0, 1]
+upright = true
+stalk = 0.006
+every = 0.0
+everywhere = 0.12
+spring = [0.17, 0.135, 0.11]
+summer = [0.17, 0.135, 0.11]
+autumn = [0.2, 0.155, 0.115]
+winter = [0.2, 0.155, 0.115]
+
+[individuals]
+height = [5.2, 11]
+crown_radius = [2.3, 4.4]
+trunk_radius = [0.14, 0.3]
+leaf_length = [0.1, 0.165]
+leaf_width = [0.0235, 0.037]
+petiole_length = [0.006, 0.018]

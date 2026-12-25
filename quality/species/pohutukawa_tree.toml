@@ -1,0 +1,151 @@
+species = "Metrosideros excelsa"
+genus = "Metrosideros"
+name = "Pohutukawa"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Sea cliffs, dunes and rocky shores of the northern North Island of New Zealand; planted along coasts with little frost all over the world."
+spacing_m = [8.0, 20.0]
+
+[look]
+habit = "A wide, heavy dome, broader than high, leafy down to near the ground, on several thick trunks that part at the foot or just above it. At Christmas the whole dome is covered in crimson. On cliffs it leans out and trails; in gardens it starts as a dense round bush."
+branching = "Several stout, twisting trunks lean outward, branch low and arch, sometimes down to the ground; twigs are short and thick and carry leaves and flowers only on the outside of the crown. Beards of reddish roots hang from the limbs of old trees."
+bark = "Grey to grey-brown, rough, finely cracked into long narrow flakes, stringy on old trunks."
+leaves = "Opposite, elliptic to oblong, 5 to 10 cm long, thick and stiff with a rolled edge; upper side dark olive green, lower side white with felt, as are the young shoots, so that the crown looks dark with a silver-grey shimmer."
+flowers_fruit = "Brushes of many crimson stamens with golden tips, each flower 2 to 4 cm across, in wide clusters at the shoot ends. Afterwards small grey felted woody capsules."
+seasons = "Evergreen. Flowers in December, the southern summer, for a few weeks; red threads then lie on the ground. Silver-white young shoots after that."
+recognise = ["a wide low dome on several leaning trunks", "covered in crimson brushes of stamens at the start of summer", "dark leathery leaves, white with felt below, in opposite pairs", "woolly white buds and shoot ends"]
+confused_with = "Northern rata (Metrosideros robusta) is a tall forest tree with small notched leaves without white felt; bottlebrushes have long narrow leaves and cylinders of stamens round the stem; the red-flowering gum has bigger alternate leaves."
+
+[build]
+closest = "snow_gum"
+parts = ["trunk", "leaf", "flower"]
+hard = "Brush flowers without petals in wide heads; leaves that are white below; several trunks that lean outward."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/145131869"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/249249203/large.jpg"
+license = "CC0 1.0"
+author = "Katrina Muir (katrina_muir)"
+sha256 = "f2fa88354890766d419f90350dad0cd15514f60de667e7655912da9d59151470"
+width = 768
+height = 1024
+note = "Grown tree on the coast: a broad dark dome, wider than high, on many stems that spread from the foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/34699092"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/54633821/large.jpeg"
+license = "CC BY 4.0"
+author = "Karen Eichholz (kareneichholz)"
+sha256 = "92f01af4558c537a5108bbf8fa7194045d81f554d32bf2e4dca48dbeff507cad"
+width = 800
+height = 602
+note = "A hillside by the sea full of low round domes, several of them red with flowers."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/18840323"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28861110/large.jpeg"
+license = "CC0 1.0"
+author = "Jenny Christianson (kaipatiki_naturewatch)"
+sha256 = "5118da726c14c683163ad4919937e9bb9dae8eb05a04c23e40e9f08821cdc02d"
+width = 768
+height = 1024
+note = "Several thick pale trunks that part at the ground and lean outward under a wide crown; this tree has yellow-green young growth or flowers."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/64010500"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/102829930/large.jpeg"
+license = "CC BY 4.0"
+author = "wild_wind (wild_wind)"
+sha256 = "69f2d38e582d3ad5704eae8851f66304147f4397d7fa411eabadc28b9a4d3cb1"
+width = 1024
+height = 1024
+note = "Leafy shoot in front of an old trunk: rough, stringy, red-brown to grey bark in lengthwise strips (taken as the bark of the same tree, the page does not say)."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/43541693"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/69078589/large.jpeg"
+license = "CC BY 4.0"
+author = "wild_wind (wild_wind)"
+sha256 = "fc630224123309721afe1923ac96a4a893478e73991ee03f7eb4046e076d813b"
+width = 1024
+height = 934
+note = "Leaves: thick, oblong, dark olive green above with an impressed midrib, pale felted twigs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/144939581"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248875720/large.jpg"
+license = "CC0 1.0"
+author = "Katrina Muir (katrina_muir)"
+sha256 = "065fcfa4280ffbbcb29274e96475dbc7ad6d1ad064a02cf77bc4d8c4f4be47f5"
+width = 768
+height = 1024
+note = "Shoots with white felted buds and young leaves, whitish undersides."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/4755073"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5784620/large.jpg"
+license = "CC0 1.0"
+author = "Peter de Lange (pjd1)"
+sha256 = "5285df170e9152b0808181a88cd98be7534df8dfbd5e7a538027ea05163989c4"
+width = 768
+height = 1024
+note = "Flower head in the hand: a half ball of crimson stamens as wide as a palm."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/144938734"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/248873586/large.jpg"
+license = "CC0 1.0"
+author = "Katrina Muir (katrina_muir)"
+sha256 = "d6db5e38bf63983624b124d5ea49974e651bed1989792a52df2f0da446e9800a"
+width = 768
+height = 1024
+note = "Red flower heads beside clusters of white woolly buds, leaves in pairs."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7.0
+max = 20.0
+source = "https://www.nzpcn.org.nz/flora/species/metrosideros-excelsa/"
+quote = "Tree up to 20 m tall with canopy spread of 10–50 m [Only a maximum is given; the lower end is judged from flowering trees in the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 10.0
+max = 50.0
+source = "https://www.nzpcn.org.nz/flora/species/metrosideros-excelsa/"
+quote = "Tree up to 20 m tall with canopy spread of 10–50 m"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://nzflora.info/factsheet/Taxon/Metrosideros-excelsa.html"
+quote = "lamina (2.5)–5–10 × 2.5–3–5 cm., elliptic to oblong, acute or obtuse, coriac., thick, clad in white tomentum below"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://nzflora.info/factsheet/Taxon/Metrosideros-excelsa.html"
+quote = "lamina (2.5)–5–10 × 2.5–3–5 cm., elliptic to oblong"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 2.0
+source = "https://www.nzpcn.org.nz/flora/species/metrosideros-excelsa/"
+quote = "Specimens typically multi-trunked from base, trunks up to 2 m diameter [Only a maximum is given; the lower end is judged from the photos]"

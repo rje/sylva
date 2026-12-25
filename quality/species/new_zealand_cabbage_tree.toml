@@ -1,0 +1,137 @@
+species = "Cordyline australis"
+genus = "Cordyline"
+name = "New Zealand cabbage tree"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Wet hollows, stream banks, forest edges and open pasture all over New Zealand; planted along mild coasts of Europe and America."
+spacing_m = [3.0, 8.0]
+
+[look]
+habit = "One bare, corky trunk that forks into several upright arms, each ending in a dense round head of sword leaves like a pompon. A young tree is a single pole with one big tuft; every flowering makes another fork, so old trees carry a broad dome of dozens of heads over a stout trunk."
+branching = "Clean forks into two to four at narrow to middling angles, no twigs; the arms are nearly as thick as each other, bare, and turn upright again after the fork."
+bark = "Pale to dark grey, corky, rough, with short deep cracks and small knobs in old trees; on young stems ringed with leaf scars."
+leaves = "Long, narrow, leathery swords, 40 to 100 cm by 3 to 6 cm, dull green with fine parallel veins; the young ones point up, the middle ones stand out all round, the lowest hang down; dead straw-coloured leaves hang as a short skirt under the head."
+flowers_fruit = "Late spring to early summer: huge, much-branched, creamy-white plumes 60 to 100 cm long between the leaves, made of thousands of tiny starry flowers with a sweet scent. Then small white to bluish berries on the same plumes."
+seasons = "Evergreen. Flowers from October to December in New Zealand (late spring and early summer), berries in autumn."
+recognise = ["bare corky trunk that forks into upright arms", "a round pompon of sword leaves at every end and nowhere else", "large plumes of small creamy flowers among the leaves", "a skirt of dry leaves below each head"]
+confused_with = "Dracaena draco has a shorter, thicker trunk and stiffer, shorter leaves in a closed umbrella; yuccas have stiff leaves with a spine and big bell flowers; ti plant (Cordyline fruticosa) has broad stalked leaves."
+
+[build]
+closest = "dragon_tree"
+parts = ["trunk", "leaf", "flower"]
+hard = "Young plants are a single tuft on a pole and get their arms later; the flower plumes with thousands of tiny flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/18440652"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28191860/large.jpg"
+license = "CC BY 4.0"
+author = "Katja Schulz (treegrow)"
+sha256 = "5a38154f9d2e1d8c1f16b0e2196471c4a1d7230e6950ada0721a8fdbcad2ef8b"
+width = 768
+height = 1024
+note = "Grown tree: a bare pale trunk that forks into arms, each with a round head of sword leaves; the heads touch and make one dome."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/34951733"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/55075062/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacqui Geux (jacqui-nz)"
+sha256 = "c6a902d714356e69f42f7815a28d05044031736e414d9261a80cb039a5afd01c"
+width = 1024
+height = 768
+note = "Crown close by: leaves point up and out all round, the lower ones hang; stubs of flower stalks between them."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/973673"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1189258/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "046cdad14c73b6ffb24c51a1c2adb645583a9a470d4d3c8cd85e324bfedfd4c0"
+width = 768
+height = 1024
+note = "Old trunk, very wide at the foot, pale grey-brown, corky, with shallow lengthwise cracks; side shoots from the base."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/320052952"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/578610175/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Ruth Palsson (ruth-palsson)"
+sha256 = "20e0f2934aee69c91c055160d715947ea39ed50b2e4b88ac92789af1c889683f"
+width = 768
+height = 1024
+note = "A flower plume in fruit or late flower: whitish, loose and much-branched, pushed out between the hanging leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/320052952"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/578610172/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Ruth Palsson (ruth-palsson)"
+sha256 = "641d8f1e3df9c2260b2ac2b39a030a207d9f92b1c9ae1b9281dbe0492171cba6"
+width = 768
+height = 1024
+note = "Heads of long, straight, dull green sword leaves with a skirt of dry brown ones hanging below."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/141494257"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/242418437/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "d64e8fe4d9de2dbd78bceddb53d84e9933d58a9af95453090f80bbcc539f3d85"
+width = 1024
+height = 683
+note = "An old tree with some twenty heads at different heights on forked arms, dead leaves hanging under them."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 20.0
+source = "https://www.nzpcn.org.nz/flora/species/cordyline-australis/"
+quote = "Tree up to 20 m tall, trunk stout, 1.5-2 m diam, many-branched above [Only a maximum is given; the lower end is judged from flowering trees in the photos]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 2.0
+source = "https://en.wikipedia.org/wiki/Cordyline_australis"
+quote = "Cordyline australis grows up to 20 metres (66 feet) tall with a stout trunk 1.5 to 2 m (4 ft 11 in to 6 ft 7 in) in diameter [This is the size of the largest trees; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.4
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Cordyline_australis"
+quote = "dark to light green, 40 to 100 cm (16 to 39 in) long and 3 to 7 cm (1 to 3 in) wide at the base"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Cordyline_australis"
+quote = "dark to light green, 40 to 100 cm (16 to 39 in) long and 3 to 7 cm (1 to 3 in) wide at the base"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.6
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Cordyline_australis"
+quote = "produced in large, dense panicles (flower spikes) 60 to 100 cm (24 to 39 in) long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.005
+max = 0.006
+source = "https://en.wikipedia.org/wiki/Cordyline_australis"
+quote = "The individual flowers are 5 to 6 mm"

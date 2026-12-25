@@ -1,0 +1,137 @@
+species = "Melaleuca quinquenervia"
+genus = "Melaleuca"
+name = "Broad-leaved paperbark"
+biome = "wetland"
+layer = "canopy"
+tree = true
+habitat = "Swamps, creek banks and flooded flats near the coast of eastern Australia, New Guinea and New Caledonia; a serious weed in Florida."
+spacing_m = [2.0, 8.0]
+
+[look]
+habit = "An upright, rather narrow tree with one or a few pale trunks, often a little crooked, under a dense, irregular grey-green crown made of separate clumps. In swamps it stands in close groves of thin white poles."
+branching = "Limbs rise steeply, branch irregularly and carry the leaves in clumps at the ends; young shoots hang a little."
+bark = "The thing to know it by: thick and spongy, made of many papery sheets, white, cream, beige and grey, which split lengthwise and hang and curl off in ragged strips; darker and shaggy at the foot of old trees."
+leaves = "Alternate, flat, stiff and leathery, lance-shaped, 5 to 12 cm by 1 to 3 cm, pointed at both ends, dull grey-green on both sides, with five veins running lengthwise; smell of eucalyptus when crushed."
+flowers_fruit = "White to cream bottlebrushes, 2 to 5 cm long and up to 4 cm wide, at the ends of twigs which grow on through them. Then sleeves of small grey woody cups tight on the twig, kept for years."
+seasons = "Evergreen. Flowers mostly in autumn and winter in Australia; capsules all year. New shoots silky and pale."
+recognise = ["white papery bark in many layers that peels in ragged sheets", "short creamy bottlebrush flowers at the twig ends", "flat grey-green leaves with five veins lengthwise", "small woody cups tight round the twigs"]
+confused_with = "Paper birch has thin horizontal curls and broad toothed leaves; river red gum and other gums have smooth bark and stalked buds with caps; narrow-leaved paperbark (Melaleuca alternifolia, linariifolia) has needle-thin leaves."
+
+[build]
+closest = "snow_gum"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Bark in layers of torn paper that lifts off the trunk; the twig that grows on through the flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/102491226"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171331109/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "7a3d9c5622ec400d09c84b9e9fec594114b13b0de97c92f41b663a7e95790b40"
+width = 683
+height = 1024
+note = "Grove of old trees: several pale, thick, slightly crooked trunks side by side with dark crowns above."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/102491226"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171331128/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "db7591cdb1e5712b208797775795d995088dd303112490e52daa5f979285bced"
+width = 683
+height = 1024
+note = "Bark close by: cream, grey and tan sheets of paper that split lengthwise and curl off in rags."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/336439040"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611380688/large.jpg"
+license = "CC0 1.0"
+author = "Damien Wallace (damienxw)"
+sha256 = "4113c2881f1ba207c781142b8340b04178fdf81151757531f879aba2b90538a6"
+width = 1024
+height = 771
+note = "Trunks with peeling pale outer bark and salmon-brown layers below; crooked pale limbs."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/283006447"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/508492096/large.jpg"
+license = "CC BY 4.0"
+author = "Lucas Christofides (lucaschristo)"
+sha256 = "8872a67167cc11d6f63ee4feaff4f23ecbf34115d576f20f8b3cbefa430b6abc"
+width = 768
+height = 1024
+note = "Flower: a short greenish-white bottlebrush at a twig end, the shoot growing on through it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/56108791"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/89388477/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Greg Tasney (gregtasney)"
+sha256 = "72c81868c4c3a0ff83860327480ea3529251472e6d7ada7825c4ad19e3110448"
+width = 1024
+height = 768
+note = "Leaves: flat, lance-shaped, dull green, with several veins lengthwise."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/128925863"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/219036800/large.jpeg"
+license = "CC BY 4.0"
+author = "Jay Horn (jayhorn)"
+sha256 = "daa7cf0513c74bf10e2d922ee556518784d17a58977af93b0fcd106d888b62ec"
+width = 768
+height = 1024
+note = "Sleeve of small grey woody capsules round the twig, leafy shoot above it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 8.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Melaleuca_quinquenervia"
+quote = "usually grows to a height of 8–15 m (30–50 ft) high and a spread of 5–10 m (20–30 ft)"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.0
+max = 10.0
+source = "https://en.wikipedia.org/wiki/Melaleuca_quinquenervia"
+quote = "usually grows to a height of 8–15 m (30–50 ft) high and a spread of 5–10 m (20–30 ft) [The lower end is judged from the photos; the Australian Plants Society gives a \"canopy spread to 5 metres\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Melaleuca_quinquenervia"
+quote = "dull or grey-green, 55–120 mm (2–5 inches) long and 10–31 mm (0.4–1 inch) wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.031
+source = "https://en.wikipedia.org/wiki/Melaleuca_quinquenervia"
+quote = "dull or grey-green, 55–120 mm (2–5 inches) long and 10–31 mm (0.4–1 inch) wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.004
+max = 0.01
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Melaleuca~quinquenervia"
+quote = "petiole 4–10 mm long"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Melaleuca_quinquenervia"
+quote = "are up to 40 mm (2 in) in diameter and 20–50 mm (0.8–2 in) long"
