@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 365 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 377 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -392,6 +392,18 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("black_eyed_susan", include_str!("../../../recipes/black_eyed_susan.toml")),
     ("common_milkweed", include_str!("../../../recipes/common_milkweed.toml")),
     ("california_poppy", include_str!("../../../recipes/california_poppy.toml")),
+    ("chili_pepper", include_str!("../../../recipes/chili_pepper.toml")),
+    ("aubergine", include_str!("../../../recipes/aubergine.toml")),
+    ("bulb_onion", include_str!("../../../recipes/bulb_onion.toml")),
+    ("garden_carrot", include_str!("../../../recipes/garden_carrot.toml")),
+    ("garden_pea", include_str!("../../../recipes/garden_pea.toml")),
+    ("runner_bean", include_str!("../../../recipes/runner_bean.toml")),
+    ("watermelon_vine", include_str!("../../../recipes/watermelon_vine.toml")),
+    ("common_hop", include_str!("../../../recipes/common_hop.toml")),
+    ("common_flax", include_str!("../../../recipes/common_flax.toml")),
+    ("peanut_plant", include_str!("../../../recipes/peanut_plant.toml")),
+    ("cucumber_vine", include_str!("../../../recipes/cucumber_vine.toml")),
+    ("beetroot", include_str!("../../../recipes/beetroot.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -448,7 +460,7 @@ mod tests {
     #[test]
     fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 365, "Expected 365 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 377, "Expected 377 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());
