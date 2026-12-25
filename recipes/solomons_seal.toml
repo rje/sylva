@@ -1,0 +1,171 @@
+# Sylva Species Recipe — Solomon's Seal (Polygonatum multiflorum) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/solomons_seal.toml.
+id = "solomons_seal"
+display_name = "Solomon's Seal (Polygonatum multiflorum)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 61203
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.45
+
+[growth]
+height = 0.6                      # top of the tallest stem (m)
+crown_radius = 0.42
+crown_base = 0.0
+trunk_radius = 0.0032                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.04
+rate = 0.9
+gust = 0.35
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.29, 0.1]
+crevice_color = [0.11, 0.1595, 0.055]
+upper_color = [0.2, 0.29, 0.1]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.122
+leaf_width = 0.05
+twig_length = 0.3
+summer_color = [0.056, 0.13, 0.036]
+spring_color = [0.066, 0.152, 0.038]
+autumn_color = [0.27, 0.235, 0.045]
+sss_color = [0.42, 0.64, 0.14]
+roughness = 0.44
+
+# Arching round stems with two ranks of parallel-veined leaves held out like wings, and under the arch little bunches of white green-tipped bells, later
+# blue-black berries.
+[forb]
+seasons = ["bloom", "ripe", "ripe", "cut"]
+dry_color = [0.33, 0.27, 0.07]
+ripe_dry = 0.10
+foot = 0.11
+lee = 0.35
+veins = [2.0, 2.4, 0.3]
+
+[forb.leaf.wing]
+outline = [[0.0, 0.0, 0.16], [0.07, 0.07, 0.40], [0.2, 0.2, 0.78], [0.38, 0.38, 1.0], [0.56, 0.56, 0.96], [0.74, 0.74, 0.70], [0.88, 0.88, 0.36], [0.96, 0.96, 0.12], [1.0, 1.0, 0.0]]
+strands = [4.0, 0.03]
+bend = 40.0
+fold = 16.0
+cup = -12.0
+wave = [2.0, 0.05]
+twist = 14.0
+dry_tips = 0.0
+rib_color = [0.16, 0.27, 0.09]
+rib = [0.4, 0.2]
+grid = [16, 8]
+
+[[forb.stem]]
+count = 5.0
+height = [0.72, 1.0]
+radius = [1.0, 0.42]
+lean = [2.0, 12.0]
+bow = 78.0
+bow_span = [0.18, 0.92]
+crooked = 0.010
+always = true
+leaves = [{ leaf = "wing", count = 14.0, order = "ranks", span = [0.34, 0.985], rise = [26.0, 44.0], scale = [0.92, 1.0, 0.50] }]
+variants = 5
+[[forb.stem.head]]
+kind = "raceme"
+count = 9.0
+length = 0.31
+below = 0.13
+one_sided = 0.86
+stalk = [0.022, 0.0154]
+stalk_radius = 0.0005
+stalk_color = [0.26, 0.38, 0.13]
+angle = [62, 62]
+droop = 170.0
+open = "bell"
+bud = "bud"
+fruit = "berry"
+shown = [0.0, 0.8]
+scale = [1.0, 0.86]
+stray = 9.0
+[[forb.stem.head]]
+kind = "raceme"
+count = 9.0
+length = 0.31
+below = 0.13
+one_sided = 0.86
+stalk = [0.027, 0.0189]
+stalk_radius = 0.0005
+stalk_color = [0.26, 0.38, 0.13]
+angle = [95, 95]
+droop = 170.0
+open = "bell"
+bud = "bud"
+fruit = "berry"
+shown = [0.0, 0.84]
+scale = [1.0, 0.86]
+stray = 9.0
+[[forb.stem.head]]
+kind = "raceme"
+count = 9.0
+length = 0.31
+below = 0.13
+one_sided = 0.86
+stalk = [0.024, 0.0168]
+stalk_radius = 0.0005
+stalk_color = [0.26, 0.38, 0.13]
+angle = [40, 40]
+droop = 170.0
+open = "bell"
+bud = "bud"
+fruit = "berry"
+shown = [0.0, 0.72]
+scale = [1.0, 0.86]
+stray = 9.0
+
+[[forb.bloom.bell.bell]]
+length = 0.0150
+profile = [[0.0008, 0.0], [0.0019, 0.05], [0.0024, 0.16], [0.0021, 0.45], [0.0025, 0.75], [0.0033, 1.0]]
+lobes = 6
+cut = 0.13
+curl = 26.0
+color = [0.84, 0.86, 0.76]
+foot_color = [0.62, 0.74, 0.40]
+inner_color = [0.74, 0.80, 0.56]
+grid = [9, 18]
+[[forb.bloom.bell.petals]]           # green tips
+count = 6.0
+size = [0.0026, 0.0019]
+shape = [[0.0, 0.7], [0.5, 1.0], [1.0, 0.1]]
+radius = [0.0030, 0.0030]
+height = [0.0128, 0.0128]
+rise = [66.0, 66.0]
+bend = [34.0, 34.0]
+color = [0.22, 0.42, 0.08]
+grid = [3, 3]
+[[forb.bloom.bud.solid]]
+profile = [[0.0007, -0.0004], [0.0017, 0.0010], [0.0020, 0.0040], [0.0018, 0.0090], [0.0004, 0.0110]]
+sides = 9
+color = [0.58, 0.72, 0.36]
+top_color = [0.34, 0.52, 0.16]
+[[forb.bloom.berry.solid]]
+profile = [[0.0006, -0.0003], [0.0022, 0.0004], [0.0036, 0.0020], [0.0041, 0.0040], [0.0036, 0.0060], [0.0022, 0.0075], [0.0005, 0.0080]]
+sides = 14
+color = [0.012, 0.018, 0.042]
+top_color = [0.020, 0.030, 0.062]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.45, 0.78]
+leaf_length = [0.095, 0.145]
+leaf_width = [0.040, 0.062]
+stem_count = [4, 7]
+leaf_count = [12, 17]
