@@ -1,0 +1,149 @@
+species = "Kniphofia uvaria"
+genus = "Kniphofia"
+name = "Red hot poker"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Damp grassland, seeps and stream sides in the mountains of the Cape in South Africa; a common garden perennial, gone wild in Australia and New Zealand."
+spacing_m = [0.6, 1.2]
+
+[look]
+habit = "A dense, arching, grassy tussock from which several stout, bare, straight stems rise well above the leaves, each topped by one torch-like head that is red above and yellow below."
+branching = "All leaves come from the ground in crowded tufts, spreading with age into a clump. Flower stems are unbranched and leafless."
+bark = "No woody stem. The flower stem is smooth, round, about a centimetre thick, green to dark bronze."
+leaves = "Long, narrow, keeled, tapering to a thread, 30 to 90 cm long and 5 to 25 mm wide, blue-green to green; they rise from the middle, then arch over so that the ends hang or lie on the ground. Finely rough edge."
+flowers_fruit = "A thick, cylindrical to egg-shaped head, 6 to 15 cm long, of many closely set, narrow, hanging tubes of 3 to 4 cm. Buds are scarlet to orange-red; they open from the bottom up and fade to orange, yellow and pale greenish yellow, with stamens just showing. Later small, round, brown capsules along the stem."
+seasons = "Evergreen or half evergreen tussock. Blooms June to September by northern months (at home mostly in summer and autumn). Capsules in autumn; leaves partly brown in winter."
+recognise = ["torch-like head, red at the top and yellow at the bottom", "tubes hanging down like roof tiles around the stem", "bare straight stem far above the leaves", "thick tussock of long, keeled, arching leaves"]
+confused_with = "Aloes have thick, fleshy, toothed leaves. Foxtail lilies (Eremurus) have open starry flowers in a much longer spike. Red yucca has open, thin, branching flower stems."
+
+[build]
+closest = "yellow_iris"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "A smooth colour change along the head from buds to old flowers; many tubes packed so tight that the stem is hidden."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/52144646"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/82875976/large.jpeg"
+license = "CC0 1.0"
+author = "viridian (viridian)"
+sha256 = "0f1020960698e8a0bacf1a3ab447e3d2399b0b82149981c62b6a1d96a0e7726a"
+width = 768
+height = 1024
+note = "A garden clump: arching green leaves, five orange heads of different ages."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/39026766"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/61921944/large.jpg"
+license = "CC BY 4.0"
+author = "Bruce Homer-Smith (brucehs)"
+sha256 = "99a27e47e34bcf72d4d3323d39ba94d45d777dce337be35511d790e921795512"
+width = 768
+height = 1024
+note = "A clump on bark mulch: round tussock, bare stems far above it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/11308552"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/16096448/large.jpg"
+license = "CC BY 4.0"
+author = "linkie (linkie)"
+sha256 = "15d2622e8f3cd95ad362c2fd2af3b03fcfc7b89790666f29a8ef53585c5b1ab3"
+width = 986
+height = 739
+note = "Many plants in the wild after a fire, red heads with yellow lower edges."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/162449766"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/280897381/large.jpeg"
+license = "CC BY 4.0"
+author = "Tim Johnson (tim-johnson)"
+sha256 = "f95fe6a4367a1ced71a28ab6e3b341e60cdbc056343396e3f39fd72acd27ecdc"
+width = 768
+height = 1024
+note = "A large head: red buds above, pale yellow open flowers below, stamens showing."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/224396515"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/397707243/large.jpeg"
+license = "CC BY 4.0"
+author = "Silsha Fux (silsha)"
+sha256 = "adf4cbcb63827037d6fc00829b7990f849dcdd0f19fe7716199c7273fc81464e"
+width = 1024
+height = 683
+note = "Heads from young to old: from red all over to spent yellow."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/207179173"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/366438827/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Webb (seekingflowers)"
+sha256 = "0fda894cd7e0e4f6c8d3c0ab2877ef0ac1f7b7e927e1a832cee423ec427c1f00"
+width = 1024
+height = 1024
+note = "Long, narrow, keeled leaves, blue-green, arching over one another."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/23988203"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/37101718/large.jpg"
+license = "CC BY-SA 4.0"
+author = "magriet b (magrietb)"
+sha256 = "fd44ecf17d936360f67186ca40ca2cbce513cfcd4b2fae494deb70a7cd2ce1c5"
+width = 683
+height = 1024
+note = "Seed stage: small round grey-brown capsules along the stem."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.5
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Kniphofia~uvaria"
+quote = "1.5 m high. [the lower end is a 50 cm stem with its head, from the same page: Scape 50–100 cm long]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 0.9
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Kniphofia~uvaria"
+quote = "Leaves flat, 30–90 cm long, 5–25 mm wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.025
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Kniphofia~uvaria"
+quote = "Leaves flat, 30–90 cm long, 5–25 mm wide."
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.06
+max = 0.15
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Kniphofia~uvaria"
+quote = "inflorescence 6–15 cm long"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.03
+max = 0.04
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Kniphofia~uvaria"
+quote = "tube 3–4 cm long, 5–6 mm diam."
+
+[[trait]]
+name = "scape_length"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Kniphofia~uvaria"
+quote = "Scape 50–100 cm long, 10–11 mm diam."

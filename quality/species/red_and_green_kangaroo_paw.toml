@@ -1,0 +1,149 @@
+species = "Anigozanthos manglesii"
+genus = "Anigozanthos"
+name = "Red-and-green kangaroo paw"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Deep, well-drained sand in heath and low open woodland of south-western Australia; common after fire."
+spacing_m = [0.4, 1.0]
+
+[look]
+habit = "A low tuft of grey-green, sword-like leaves about 30 cm high, above which a few bare, felted red stems stand up to a metre and more, each with one tight comb of flowers that looks like a paw."
+branching = "Leaves rise in flat fans from a short underground stem. Each flower stem comes from the middle of a fan and is usually unbranched, straight below and leaning or bending near the top."
+bark = "No woody stem. The flower stem is covered in short woolly hair: greenish or thinly red at the foot, dense crimson to scarlet near the flowers."
+leaves = "Flat, strap-shaped, 10 to 40 cm long and 5 to 12 mm wide, folded together at the base like an iris, pointed, greyish green, smooth except for the edges."
+flowers_fruit = "Up to about a dozen or more flowers in a one-sided comb. Each is a furry, slightly curved tube of 6 to 10 cm, scarlet at the foot and deep green for the rest, that splits along its lower side; the end folds back into six short lobes, pale green inside, and shows a row of six yellow anthers and a longer style. The spent comb dries to straw and stays standing."
+seasons = "August to November at home, February to May by northern months: red and green flowers. In the dry summer the leaves and stems turn brown and straw-coloured; new leaves come with the autumn rain."
+recognise = ["bright red woolly stem with dark green furry tubes at the top", "flowers in one row like the claws of a paw", "ends of the tubes folded back, pale green, with a row of yellow anthers", "low fans of grey-green iris-like leaves"]
+confused_with = "Tall kangaroo paw (Anigozanthos flavidus) and most garden hybrids are bigger, with branched stems and flowers in one colour. Black kangaroo paw (Macropidia fuliginosa) is black and yellow-green."
+
+[build]
+closest = "yellow_iris"
+parts = ["leaf", "stem", "flower"]
+hard = "Tubes that change sharply from red to green, all on one side of a leaning stem, split along one side with lobes folded back. The felt of hair that gives stem and tubes their glow."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/152103466"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/262530161/large.jpeg"
+license = "CC0 1.0"
+author = "Melissa Doherty (melissadoherty)"
+sha256 = "bad1ce77662bd790350c6fa837b2a159b77d9f16907066f46913e7153a0f6c07"
+width = 683
+height = 1024
+note = "A plant on sand: low fans of leaves, three stems with red and green heads."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/236660830"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/421065848/large.jpeg"
+license = "CC BY 4.0"
+author = "naturewatchwidow (naturewatchwidow)"
+sha256 = "ebc0971b3f0b003b972005e739554ab7fcce092e9020c85fe0ab4b0a6a2fdb55"
+width = 768
+height = 1024
+note = "A single tuft in dry heath with two tall, bare, slightly bent stems, one red with a fresh head."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/397182818"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/728446425/large.jpg"
+license = "CC BY 4.0"
+author = "Rhys Watkins (rhyspwatto)"
+sha256 = "edc9887efeea4038752ba258f37118d01af21edb3fea9cbeacd12356db1a8ed8"
+width = 771
+height = 1024
+note = "A head from the side: scarlet foot, dark green tubes, all in one row on a bent stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/132529308"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/225675584/large.jpg"
+license = "CC BY 4.0"
+author = "pimelea (pimelea)"
+sha256 = "28bf67a50198b0a5d19f21e026d8b0c75b4991b79920ec698211f99fea490ef2"
+width = 1024
+height = 951
+note = "The open end of a flower: pale green lobes folded back, a row of yellow anthers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/317946530"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/574580523/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Allen (andrew_allen)"
+sha256 = "967d5123b7d7403ae0a8f06125f826ed1657f1eb2d134e6116d645c63bc88449"
+width = 1024
+height = 683
+note = "A head from the front; red woolly stem, green tubes, two flowers open."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/309503224"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/558500210/large.jpg"
+license = "CC BY 4.0"
+author = "Rhys Watkins (rhyspwatto)"
+sha256 = "c7e633cc00c25ef704f8f356ea8858360c35ee96a960938166b57fb740a5eb30"
+width = 768
+height = 1024
+note = "Tuft of flat, pointed, grey-green leaves at the foot of flowering stems."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/191927835"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/336820396/large.jpeg"
+license = "CC BY 4.0"
+author = "Richard Camilleri (richardcamilleri)"
+sha256 = "454cbcf598f666cd42709e366cc0b2bb5018ea2a223127ac2fd53961c9209dd7"
+width = 768
+height = 1024
+note = "Dry head in summer: the whole head straw to orange-brown, tubes still in place."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.1
+source = "https://profiles.ala.org.au/opus/foa/profile/Anigozanthos%20manglesii"
+quote = "Leaves flat, ± straight, 10–40 cm long, 5–12 mm wide, greyish green. Scape simple or occasionally branched, 30–110 cm tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.4
+source = "https://profiles.ala.org.au/opus/foa/profile/Anigozanthos%20manglesii"
+quote = "Leaves flat, ± straight, 10–40 cm long, 5–12 mm wide, greyish green. Scape simple or occasionally branched, 30–110 cm tall"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.012
+source = "https://profiles.ala.org.au/opus/foa/profile/Anigozanthos%20manglesii"
+quote = "Leaves flat, ± straight, 10–40 cm long, 5–12 mm wide, greyish green. Scape simple or occasionally branched, 30–110 cm tall"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://profiles.ala.org.au/opus/foa/profile/Anigozanthos%20manglesii"
+quote = "Perianth falcate, 6–10 cm long, 14–21 mm wide at insertion of outer filaments"
+
+[[trait]]
+name = "lobe_length"
+unit = "m"
+min = 0.008
+max = 0.016
+source = "https://profiles.ala.org.au/opus/foa/profile/Anigozanthos%20manglesii"
+quote = "lobes 8–16 mm long, reflexed"
+
+[[trait]]
+name = "anther_length"
+unit = "m"
+min = 0.005
+max = 0.012
+source = "https://profiles.ala.org.au/opus/foa/profile/Anigozanthos%20manglesii"
+quote = "anthers 5–12 mm long"
