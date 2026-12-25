@@ -1,0 +1,144 @@
+# Sylva Species Recipe — Porcini (Boletus edulis) (fungi family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/porcini.toml.
+id = "porcini"
+display_name = "Porcini (Boletus edulis)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 7314
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.50
+season = "autumn"
+
+[growth]
+height = 0.165                    # top of the largest cap (m)
+crown_radius = 0.16
+crown_base = 0.0
+trunk_radius = 0.022
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.62, 0.54, 0.40]
+crevice_color = [0.45, 0.36, 0.24]
+upper_color = [0.62, 0.54, 0.40]
+roughness = 0.8
+
+[foliage]                         # not used: a mushroom has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.4, 0.3, 0.15]
+spring_color = [0.4, 0.3, 0.15]
+autumn_color = [0.4, 0.3, 0.15]
+sss_color = [0.5, 0.4, 0.2]
+roughness = 0.5
+
+# A big one and a few younger ones beside it. Stem and cap are one skin each: the stem is swollen toward its foot,
+# the cap a thick bun with a smooth cream sponge instead of gills below.
+[assembly]
+veins = "plain"
+seedling = 0.35
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "stem", arrange = "ground", count = [[1, 1]], lean = [2, 7], jitter = 0.3 },
+  { part = "young_stem", arrange = "ground", count = [[1, 3]], reach = [0.115, 0.20], lean = [3, 12], size = [1.0, 0.72], jitter = 0.8, clear = 1.0 },
+]
+
+[[assembly.part]]
+name = "stem"
+shape = "turned"
+material = "flesh"
+variants = 0
+stretch = true
+length = 0.128
+width = 0.062
+uneven = 0.25
+profile = [[0.0, -0.10], [0.68, -0.10], [0.88, 0.0], [1.0, 0.16], [0.94, 0.32], [0.80, 0.52], [0.66, 0.72], [0.60, 0.88], [0.62, 1.0], [0.0, 1.0]]
+curl = [7, 7]
+lumps = [0.020, 7]
+sides = 56
+rings = 60
+color = [0.44, 0.285, 0.145]
+foot_color = [0.66, 0.60, 0.47]
+foot_to = 0.55
+mottle = 0.30
+grows = [
+  { part = "cap", arrange = "tip", sink = 0.0, upright = 0.55, lean = [0, 7], jitter = 0.3 },
+]
+[[assembly.part]]
+name = "cap"
+shape = "turned"
+material = "flesh"
+variants = 0
+length = 0.057
+width = 0.146
+uneven = 0.2
+profile = [[0.0, -0.06], [0.30, -0.08], [0.34, -0.20], [0.50, -0.28], [0.74, -0.24], [0.90, -0.10], [0.965, 0.0], [1.0, 0.07], [0.992, 0.15], [0.965, 0.27], [0.90, 0.46], [0.76, 0.65], [0.56, 0.80], [0.32, 0.89], [0.0, 0.92]]
+lumps = [0.012, 4]
+wave = [3, 0.010]
+sides = 96
+rings = 64
+color = [0.100, 0.036, 0.015]
+top_color = [0.145, 0.058, 0.024]
+top = [0.45, 0.45]
+under_color = [0.60, 0.53, 0.27]
+edge_color = [0.42, 0.28, 0.14]
+edge = 0.008
+mottle = 0.35
+
+[[assembly.part]]
+name = "young_stem"
+shape = "turned"
+material = "flesh"
+variants = 0
+length = 0.072
+width = 0.064
+uneven = 0.5
+profile = [[0.0, -0.10], [0.66, -0.10], [0.88, 0.02], [1.0, 0.22], [0.97, 0.42], [0.82, 0.65], [0.66, 0.85], [0.62, 1.0], [0.0, 1.0]]
+curl = [6, 6]
+lumps = [0.020, 6]
+sides = 44
+rings = 40
+color = [0.58, 0.48, 0.32]
+foot_color = [0.68, 0.63, 0.51]
+foot_to = 0.7
+mottle = 0.22
+grows = [
+  { part = "young_cap", arrange = "tip", sink = 0.0, upright = 0.5, lean = [0, 8], jitter = 0.3 },
+]
+[[assembly.part]]
+name = "young_cap"
+shape = "turned"
+material = "flesh"
+variants = 0
+length = 0.052
+width = 0.074
+uneven = 0.25
+profile = [[0.0, -0.06], [0.44, -0.08], [0.60, -0.14], [0.86, -0.09], [0.97, -0.02], [1.0, 0.05], [0.985, 0.20], [0.955, 0.38], [0.86, 0.60], [0.72, 0.76], [0.46, 0.89], [0.0, 0.94]]
+lumps = [0.012, 4]
+sides = 72
+rings = 48
+color = [0.125, 0.048, 0.020]
+top_color = [0.19, 0.082, 0.034]
+top = [0.4, 0.4]
+under_color = [0.70, 0.65, 0.50]
+edge_color = [0.42, 0.30, 0.17]
+edge = 0.008
+mottle = 0.35
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.125, 0.205]

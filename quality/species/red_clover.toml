@@ -1,0 +1,156 @@
+species = "Trifolium pratense"
+genus = "Trifolium"
+name = "Red clover"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Meadows, pastures, roadsides and field leys on moist, fertile soil in sun."
+spacing_m = [0.1, 0.35]
+
+[look]
+habit = "A loose, leafy clump of several ascending stems from one crown, leaning outward at the foot and then rising, each ending in one or two round pink-purple flower heads that sit right on the topmost leaves. Never creeps and roots like white clover. In meadows it is drawn up among the grass."
+branching = "Stems slender, hairy, green or flushed red, sparsely branched, with a long gap between leaves and a pair of pale, red-veined, bristle-tipped sheaths (stipules) at each joint."
+bark = "none"
+leaves = "Alternate, three oval leaflets from one point, soft, smooth-edged, hairy below, mid-green, each usually with a pale V or crescent across the middle. Lower leaves on long stalks, the upper two close under the flower head and nearly stalkless."
+flowers_fruit = "Dense globe- to egg-shaped heads of many narrow tubular pea flowers, pink to reddish purple and paler toward the foot, standing outward all round. Older heads turn brown from below without the flowers drooping. Tiny one-seeded pods stay hidden in the hairy calyx."
+seasons = "New leaves March to April; flowers May to September; brown seed heads from July; low green leaves over winter in mild places."
+recognise = ["round pink-purple head sitting directly on two leaves", "three oval leaflets with a pale V mark", "hairy ascending stems, not creeping", "flowers standing outward all round the head"]
+confused_with = "White clover creeps, and its white heads stand on bare stalks. Zigzag clover (Trifolium medium) has narrower leaflets without a clear mark and heads on short stalks."
+
+[build]
+closest = "white_clover"
+parts = ["stem", "leaf", "leaflet", "flower"]
+hard = "Heads packed with narrow florets at a modest triangle count; the pale V on each leaflet; stems that lean out and then rise."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/82002147"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/134548594/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "c7f19c1104e0be0f58864d6a60780f72f479a8fb3bae3338d1808c273a821c3d"
+width = 768
+height = 1024
+note = "A whole clump at a wall: many ascending leafy stems spreading outward from one foot, pink heads at the ends."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/288513050"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/518863876/large.jpg"
+license = "CC0 1.0"
+author = "harrisont71 (harrisont71)"
+sha256 = "d590d68610c02daf8a037ab87aa5c7c34a50dcc0b2d9b6c92d391be7dbea01fb"
+width = 769
+height = 1024
+note = "Plants among meadow grass: upright hairy stems, pink heads and one spent brown head."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/82002147"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/134548580/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "4757f57254e96bcbd748d319c8993105c93dcb4c17b1ae61fc6464c51bf5395f"
+width = 768
+height = 1024
+note = "Two round pinkish-purple heads in side view, each sitting on a pair of leaves, dark green leaflets with a pale mark, one bud head."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/252072368"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/451162470/large.jpeg"
+license = "CC BY 4.0"
+author = "Caitlín Valins (caitlin_v)"
+sha256 = "cd17ac5386b96ee92c74f610e042643b67935cad60c68081e37563bd1fad5802"
+width = 768
+height = 1024
+note = "Leaves close under a head: long oval leaflets with a broad pale V, hairy edges."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/34127052"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/53670697/large.jpg"
+license = "CC BY 4.0"
+author = "Mark Apgar (apgarm)"
+sha256 = "d6e160cf903d2d48662eb93c7bbb29414a55909875709d45ac3dc24e069e4ed2"
+width = 1024
+height = 1024
+note = "A leaf from above in a hand: broad oval leaflets, fine straight veins, smooth hairy edge, faint pale mark."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/283810333"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/509992063/large.jpg"
+license = "CC0 1.0"
+author = "andrew2285 (andrew2285)"
+sha256 = "0e76e1d15aa5ddb2d5cb3c75d9297ceb67a4998e8a9b660004514e909e352222"
+width = 768
+height = 1024
+note = "Two heads from above: dense round balls of narrow florets, paler toward the middle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/255662745"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/458215817/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Scavo (trscavo)"
+sha256 = "b7201319f1dd3b677e8fbd81833687958df8f65aa7b71685f59353a1c64c48d9"
+width = 768
+height = 1024
+note = "Head from the side on a hairy stem: florets stand out all round, paler pink foot, leaves right below it."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.8
+source = "https://en.wikipedia.org/wiki/Trifolium_pratense"
+quote = "generally variable in size, growing to 20–80 cm (8–31 in) tall"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://nzflora.info/factsheet/Taxon/Trifolium-pratense.html"
+quote = "leaflets ovate, elliptic or obovate, usually obtuse, [...] usually with a crescentic spot toward base, c. 15–40 mm long"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.008
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Trifolium_pratense"
+quote = "each leaflet 15–30 mm [...] long and 8–15 mm [...] broad [max from https://gobotany.nativeplanttrust.org/species/trifolium/pratense/: \"Final leaf segment width (compound lvs only) 10–20 mm\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.2
+source = "https://nzflora.info/factsheet/Taxon/Trifolium-pratense.html"
+quote = "petioles up to c. 200 mm long [min from https://en.wikipedia.org/wiki/Trifolium_pratense: \"The petiole is 1–4 cm\"]"
+
+[[trait]]
+name = "head_diameter"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://gobotany.nativeplanttrust.org/species/trifolium/pratense/"
+quote = "Inflorescence width 20–30 mm"
+
+[[trait]]
+name = "head_length"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://gobotany.nativeplanttrust.org/species/trifolium/pratense/"
+quote = "Inflorescence length 20–40 mm"
+
+[[trait]]
+name = "floret_length"
+unit = "m"
+min = 0.01
+max = 0.016
+source = "https://nzflora.info/factsheet/Taxon/Trifolium-pratense.html"
+quote = "Corolla pink, purple-pink or rarely cream, persistent, 10–16 mm long."

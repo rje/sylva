@@ -1,0 +1,155 @@
+# Sylva Species Recipe — Garden Tulip (Tulipa gesneriana) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/garden_tulip.toml.
+id = "garden_tulip"
+display_name = "Garden Tulip (Tulipa gesneriana)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7301
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.42
+
+[growth]
+height = 0.44                      # top of the tallest stem (m)
+crown_radius = 0.16
+crown_base = 0.0
+trunk_radius = 0.0042                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 1.5
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.15, 0.22, 0.1]
+crevice_color = [0.0825, 0.121, 0.055]
+upper_color = [0.15, 0.22, 0.1]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.225
+leaf_width = 0.052
+twig_length = 0.3
+summer_color = [0.2, 0.24, 0.09]
+spring_color = [0.082, 0.145, 0.080]
+autumn_color = [0.36, 0.28, 0.13]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# Five bulbs together: each a straight stem, clasped below by three or four broad channelled leaves, with one cup-shaped flower on top.
+[forb]
+seasons = ["bloom", "ripe", "dead", "dead"]
+dry_color = [0.36, 0.29, 0.14]
+ripe_dry = 0.6
+foot = 0.085
+
+[forb.leaf.broad]
+outline = [[0.0, 0.0, 0.34], [0.10, 0.10, 0.62], [0.32, 0.32, 1.0], [0.60, 0.60, 0.86], [0.85, 0.85, 0.42], [1.0, 1.0, 0.0]]
+bend = 34.0
+late = 1.5
+fold = 30.0
+cup = 26.0
+wave = [2.2, 0.16]
+twist = 24.0
+rib_color = [0.16, 0.24, 0.13]
+rib = [0.35, 0.1]
+grid = [22, 4]
+
+[[forb.stem]]
+count = 5.0
+height = [0.80, 1.0]
+radius = [1.0, 0.72]
+lean = [1.0, 7.0]
+bow = 5.0
+crooked = 0.006
+leaves = [{ leaf = "broad", count = 3.6, span = [0.015, 0.36], rise = [58.0, 70.0], scale = [1.12, 0.92, 0.55] }]
+[[forb.stem.head]]
+kind = "single"
+open = "cup"
+bud = "bud"
+fruit = "pod"
+shown = [0.0, 0.88]
+stray = 4.0
+
+[[forb.bloom.cup.petals]]            # the outer three
+count = 3.0
+at = [0.0, 120.0, 240.0]
+size = [0.064, 0.046]
+vary = 0.04
+shape = [[0.0, 0.30], [0.14, 0.66], [0.36, 0.98], [0.54, 1.0], [0.70, 0.88], [0.83, 0.66], [0.93, 0.39], [0.98, 0.17], [1.0, 0.0]]
+radius = [0.0030, 0.0030]
+rise = [16.0, 16.0]
+bend = [-80.0, -80.0]
+late = 0.42
+cup = 58.0
+twist = 5.0
+color = [0.50, 0.012, 0.016]
+foot_color = [0.62, 0.34, 0.03]
+foot = 0.09
+edge_color = [0.56, 0.030, 0.022]
+grid = [18, 9]
+[[forb.bloom.cup.petals]]            # and the inner three
+count = 3.0
+at = [60.0, 180.0, 300.0]
+size = [0.061, 0.043]
+vary = 0.04
+shape = [[0.0, 0.30], [0.14, 0.66], [0.36, 0.98], [0.54, 1.0], [0.70, 0.88], [0.83, 0.66], [0.93, 0.39], [0.98, 0.17], [1.0, 0.0]]
+radius = [0.0022, 0.0022]
+height = [0.0012, 0.0012]
+rise = [22.0, 22.0]
+bend = [-74.0, -74.0]
+late = 0.42
+cup = 58.0
+twist = 5.0
+color = [0.44, 0.010, 0.014]
+foot_color = [0.62, 0.34, 0.03]
+foot = 0.09
+grid = [18, 9]
+[[forb.bloom.cup.solid]]             # pistil
+profile = [[0.0036, -0.0020], [0.0042, 0.002], [0.0040, 0.016], [0.0036, 0.021], [0.0060, 0.024], [0.0020, 0.026]]
+sides = 12
+ribs = [3.0, 0.14]
+color = [0.30, 0.38, 0.14]
+top_color = [0.62, 0.58, 0.26]
+[[forb.bloom.cup.florets]]           # stamens
+count = 6.0
+core = [0.0048, 0.0010]
+height = 0.0052
+from = 88.0
+to = 90.0
+fan = 0.22
+length = [0.018, 0.018]
+width = 0.0034
+shape = [0.35, 0.6, 1.0]
+color = [0.10, 0.05, 0.04]
+tip_color = [0.03, 0.015, 0.03]
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0034, -0.001], [0.0085, 0.004], [0.0125, 0.013], [0.0118, 0.026], [0.0072, 0.038], [0.0014, 0.046]]
+sides = 15
+ribs = [3.0, 0.08]
+color = [0.24, 0.27, 0.10]
+top_color = [0.48, 0.05, 0.03]
+[[forb.bloom.pod.solid]]
+profile = [[0.0034, -0.001], [0.0070, 0.004], [0.0085, 0.014], [0.0078, 0.028], [0.0046, 0.036], [0.0058, 0.040], [0.0010, 0.042]]
+sides = 15
+ribs = [3.0, 0.16]
+color = [0.20, 0.27, 0.10]
+top_color = [0.30, 0.26, 0.12]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.35, 0.54]
+leaf_length = [0.18, 0.27]
+leaf_width = [0.040, 0.064]
+stem_count = [4, 7]
+leaf_count = [3.0, 4.4]

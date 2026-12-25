@@ -1,0 +1,148 @@
+species = "Tulipa gesneriana"
+genus = "Tulipa"
+name = "Garden tulip"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Garden beds, parks and bulb fields in full sun on well-drained soil; naturalised here and there in Europe."
+spacing_m = [0.1, 0.2]
+
+[look]
+habit = "One bulb gives one stiff upright round stem with one large cup-shaped flower on top, clasped in its lower half by 3 or 4 broad upright leaves. Planted in blocks it makes a level sheet of colour over blue-green leaves. Bulbs that do not flower show a single broad leaf."
+branching = "None. One unbranched, smooth, pale green stem per bulb; the part between the uppermost leaf and the flower is bare and dead straight."
+bark = "none"
+leaves = "3 to 4 on a stem, the lowest far the largest, wrapping the stem at its foot; broadly lance-shaped, thick, smooth, folded into a wide channel, edges wavy, tips pointed and often leaning outward. Dull grey-green to blue-green with a waxy bloom and fine parallel veins, no stalk."
+flowers_fruit = "One flower, standing upright: six broad, silky, pointed-oval petals (tepals) in two rings of three, overlapping into an egg- or cup-shaped bowl, opening wide in sun. Red is the classic colour, also yellow, orange, pink, white and purple; often a dark or yellow blotch inside at the foot. Six stamens with thick dark anthers round a stout three-cornered pistil. Fruit an upright three-angled green capsule that dries brown."
+seasons = "Rolled leaves push up from February to March; flowers April to May; petals drop after one to two weeks; leaves turn yellow in June; nothing above ground from July to winter."
+recognise = ["one big upright cup of six silky petals on a bare straight stem", "3 or 4 broad, grey-green, channelled leaves clasping the lower stem", "clear, saturated flower colour", "wavy leaf edges with a waxy bloom"]
+confused_with = "Wild tulip (Tulipa sylvestris) is slimmer, with nodding buds, narrow leaves and pointed yellow petals. Crocus is stemless; poppies have hairy, divided leaves and four crumpled petals."
+
+[build]
+closest = "common_bluebell"
+parts = ["stem", "leaf", "flower"]
+hard = "The clean overlapping cup of six thick petals; broad leaves that clasp the stem and channel without floating off it; the waxy blue-green against a saturated flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/347102320"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/632821934/large.jpg"
+license = "CC BY 4.0"
+author = "Jose Gutierrez Higa (josehigas)"
+sha256 = "82eb4e35488494bf704c84f55d20be48fdcc40788e944060b682148d4a5bcb28"
+width = 768
+height = 1024
+note = "One grown plant on bare soil: a single dark straight stem, three or four grey-green channelled leaves on the lower half, one upright flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/12050267"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/17276630/large.png"
+license = "CC BY 4.0"
+author = "Festival of Nature (festofnature)"
+sha256 = "9ceb4f1407c707760dbd1208d3dfcc3f2d06ea4aa4ca8b9224b5ffe9db93ab8a"
+width = 358
+height = 444
+note = "Planted bed in side view: egg-shaped cream and red cups on straight stems above broad blue-green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/206264442"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/364799956/large.jpeg"
+license = "CC BY 4.0"
+author = "Roman A. Lagazyuk (Роман А. Лагазюк) (ro_ko)"
+sha256 = "a420416718deb219e1912581a0c29e53654af8e5ab1be7b6dd6a701ce6d77adb"
+width = 768
+height = 1024
+note = "One red tulip in grass seen at an angle: broad pale grey-green leaves, wide open cup on a short stem."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/207399021"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/366851784/large.jpeg"
+license = "CC BY 4.0"
+author = "Roman A. Lagazyuk (Роман А. Лагазюк) (ro_ko)"
+sha256 = "d7069bd38d5f0b29e3317bbac23e9ee049fe79a5a55397acbf7c6687143c2f6d"
+width = 768
+height = 1024
+note = "Broad, pointed, channelled grey-green leaves with smooth edges and fine parallel veins, standing up around the stem; faded flower."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/206264442"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/364799921/large.jpeg"
+license = "CC BY 4.0"
+author = "Roman A. Lagazyuk (Роман А. Лагазюк) (ro_ko)"
+sha256 = "2c256c968646b2b0c9a1ecd4c6ba21e11fe706387f1e208ba0e5f86e77358f68"
+width = 768
+height = 1024
+note = "Red flower open in the sun: six broad overlapping petals, black blotches with a yellow rim at the foot, dark anthers."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/347102320"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/632821930/large.jpg"
+license = "CC BY 4.0"
+author = "Jose Gutierrez Higa (josehigas)"
+sha256 = "9ea2fe9f3d0e21768df5a03938ba5bd64379bedb15ed9547f35f05fe15e9ec7d"
+width = 768
+height = 1024
+note = "Side view of a half-open purple cup with white edges on a smooth stem: outer petals overlap the inner ones."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/24624402"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/38071909/large.jpg"
+license = "CC BY 4.0"
+author = "Rebecca Ray (tigerbb)"
+sha256 = "70c014cef313e0bebfbd5fa48e0bbb532df5a2cac43b697def57d900ede3b32b"
+width = 1024
+height = 683
+note = "From above: three long wavy-edged leaves spreading from the stem under a white and green flower, a hand for scale."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://www.dimensions.com/element/garden-tulip-single-tulipa-gesneriana"
+quote = "Height: 1’-2’ | 30-61 cm [A field trial of 20 garden cultivars, https://journal.iahs.org.in/index.php/ijh/article/download/131/68, measured 20.10 to 42.96 cm]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.152
+max = 0.65
+source = "https://plants.ces.ncsu.edu/plants/tulipa-spp/"
+quote = "Leaf Length: > 6 inches [min converted from this page, which is about the genus. Max from https://gobotany.nativeplanttrust.org/species/tulipa/gesneriana/: \"Leaf blade length 300–650 mm\"; that is longer than the leaves look beside the stem in the photos, so stay near the lower end]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://plants.ces.ncsu.edu/plants/tulipa-spp/"
+quote = "Leaf Width: 1-3 inches [converted; the page is about the genus]"
+
+[[trait]]
+name = "tepal_length"
+unit = "m"
+min = 0.038
+max = 0.082
+source = "https://gobotany.nativeplanttrust.org/species/tulipa/gesneriana/"
+quote = "Flower petal length 38–82 mm"
+
+[[trait]]
+name = "tepal_width"
+unit = "m"
+min = 0.021
+max = 0.041
+source = "https://gobotany.nativeplanttrust.org/species/tulipa/gesneriana/"
+quote = "tepals not abruptly narrowed at the base, the inner ones 21–41 mm wide"
+
+[[trait]]
+name = "leaves_per_stem"
+unit = "count"
+min = 3
+max = 4.6
+source = "https://journal.iahs.org.in/index.php/ijh/article/download/131/68"
+quote = "Leaf number per plant varied from 3.00 to 4.60 [means of 20 cultivars]"

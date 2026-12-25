@@ -1,0 +1,140 @@
+species = "Boletus edulis"
+genus = "Boletus"
+name = "Porcini"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "On the ground in spruce, pine, beech, oak and birch woods, with the roots of these trees, often at mossy edges and paths."
+spacing_m = [0.2, 1.5]
+
+[look]
+habit = "A stout, heavy mushroom: a thick, pale, club-shaped or barrel-shaped stem under a rounded brown cap like a bread roll. Young ones are almost all stem with a small tight cap; grown ones have a broad cushion cap that flattens with age. Alone or in twos and threes of different size."
+branching = "None."
+bark = "none"
+leaves = "None. Cap smooth, not scaly, slightly greasy when moist, dull when dry, chestnut to hazel brown, often paler to nearly white at the very edge. Underneath no gills but a layer of tiny pores like a fine sponge, white when young, then yellow to olive green."
+flowers_fruit = "The mushroom is the fruit body. Stem whitish to pale brown, solid, swollen at the foot, with a fine raised net of white lines at least on the upper part. Flesh firm, white, and stays white when cut."
+seasons = "June to November, mostly August to October after rain; each fruit body lasts one to two weeks (the lifetime is not sourced)."
+recognise = ["smooth brown cushion-like cap with a paler rim", "very thick pale stem, swollen at the foot", "sponge of fine pores under the cap, no gills", "fine white net on the upper stem"]
+confused_with = "Bitter bolete (Tylopilus felleus) has a coarse dark net on the stem and pinkish pores. Bay bolete has a thinner stem without a net and pores that turn blue when pressed. Fly agaric and others have gills."
+
+[build]
+closest = "amanita_mushroom"
+parts = ["stem", "cap"]
+hard = "The fine raised net on the stem; a pore surface instead of gills; a cap edge that is thick and rounded, not a thin umbrella rim."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/187524159"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327959642/large.jpg"
+license = "CC0 1.0"
+author = "moorebuesing (moorebuesing)"
+sha256 = "c3b19af53eec0254f1d2868eb1438aa00c5d7405209d6fc370c16564f0c54fdd"
+width = 768
+height = 1024
+note = "Side view in moss: broad brown cap with a thin pale rim, pale pore layer rounded below it, thick brownish stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/30510711"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/47671649/large.jpg"
+license = "CC BY 4.0"
+author = "Matt Berger (sheriff_woody_pct)"
+sha256 = "29ad006c611142fe86ddfce43b89d5203e8622d2ce4c93c8de5ec82515653236"
+width = 768
+height = 1024
+note = "Young one: thick hemispherical grey-brown cap, very swollen pale stem with a fine net, almost as wide as the cap."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/1255179"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1575619/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "be0b09151f6c8e15ef0e6aa7871cdd77a781a2a3c0276a66e88f581230ec892f"
+width = 1024
+height = 768
+note = "Older one against the light: wide flat cap, thick pore cushion, stout stem on wood chips."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/1057225"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1325772/large.jpg"
+license = "CC BY 4.0"
+author = "Jerry Cooper (cooperj)"
+sha256 = "382c2f89e7a00a2404e6417764cd98850a00f1f6b5c7d0b190915fb65d2e6b2a"
+width = 1024
+height = 686
+note = "Autumn, among fallen beech and maple leaves: dark brown caps, one young one with a white stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/7792021"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/10243905/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "cc7462fb9002375eb74b14fe279d2785169679e6af6215fb5f8fbeba8e656907"
+width = 1024
+height = 768
+note = "Two young ones from above beside a hand: round smooth caps, warm to dark brown, whitish stems."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/187524159"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327959677/large.jpg"
+license = "CC0 1.0"
+author = "moorebuesing (moorebuesing)"
+sha256 = "309e04056bcac3a92f1e064ea048672535f3ab94ea541d61f96d75c9fb18024b"
+width = 768
+height = 1024
+note = "Underside (a mushroom has no leaves; this is its spore layer): even pale yellow sponge without gills, depressed round the stem; fine pale net on the brown stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/1057225"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1325774/large.jpg"
+license = "CC BY 4.0"
+author = "Jerry Cooper (cooperj)"
+sha256 = "5decfd5174f0f1239ebf5561a0cbad17a849991514a7638369bdbaa791994da8"
+width = 1024
+height = 686
+note = "Cut and turned over: white flesh, pores white in young and olive-yellow in old ones, club-shaped stems."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.08
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Boletus_edulis"
+quote = "The stipe grows up to 8–25 cm (3–10 in) tall and 2–7 cm (1–3 in) thick [stem only; the max adds 5 cm for the cap, judged from the photos]"
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.08
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Boletus_edulis"
+quote = "The cap of this mushroom grows up to 8–30 cm (3–12 in) wide, sometimes more."
+
+[[trait]]
+name = "stem_height"
+unit = "m"
+min = 0.08
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Boletus_edulis"
+quote = "The stipe grows up to 8–25 cm (3–10 in) tall and 2–7 cm (1–3 in) thick"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.02
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Boletus_edulis"
+quote = "The stipe grows up to 8–25 cm (3–10 in) tall and 2–7 cm (1–3 in) thick"
+
+[[trait]]
+name = "tube_depth"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Boletus_edulis"
+quote = "The undersurface of the cap consists of thin tubes, the site of spore production; they are 1 to 2 cm (1⁄2 to 3⁄4 in) deep, and whitish in colour when young, but mature to a greenish-yellow."

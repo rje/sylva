@@ -1,0 +1,156 @@
+species = "Narcissus pseudonarcissus"
+genus = "Narcissus"
+name = "Wild daffodil"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Light deciduous woods, old meadows and banks on moist soil, often in drifts of thousands."
+spacing_m = [0.05, 0.25]
+
+[look]
+habit = "A bulb with a small upright tuft of flat strap leaves and one bare flattened stalk about as tall as the leaves, ending in a single nodding flower. Old clumps carry many stalks. In a wood or meadow it stands in loose drifts, all flowers looking roughly the same way."
+branching = "None. One unbranched, two-edged green scape per flowering bulb; at its top it turns sharply sideways, with a papery brown sheath at the bend."
+bark = "none"
+leaves = "All from the ground, few to each bulb, linear, flat to slightly channelled, blunt-tipped, thick, blue-green with a faint waxy bloom, parallel veins, standing nearly upright and leaning outward at the tips; they lengthen after flowering and then flop."
+flowers_fruit = "One flower, facing sideways and slightly down: six pale yellow, pointed, slightly twisted petals in a star round a deeper yellow trumpet about as long as the petals, straight-sided with a frilled mouth that hardly flares. Green tube behind. Fruit a rounded green three-celled capsule that weighs the stalk down."
+seasons = "Leaves appear January to February; flowers February to April; seed pods May; leaves yellow and collapse in June; nothing above ground from July to winter."
+recognise = ["one sideways-facing flower with a long frilled trumpet", "two yellows: pale petals, deeper trumpet", "brown papery sheath at the bend below the flower", "blue-green strap leaves about as tall as the flowers"]
+confused_with = "Garden daffodils are taller, larger and evenly bright yellow. Poet's daffodil (Narcissus poeticus) has white petals and a flat, red-rimmed cup."
+
+[build]
+closest = "common_bluebell"
+parts = ["leaf", "stem", "flower"]
+hard = "A flower turned sideways at a sharp neck on an upright stalk; the frilled open trumpet; two different yellows that must stay yellow in shade."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/109045706"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/183714315/large.jpg"
+license = "CC BY 4.0"
+author = "kitkat22 (kitkat22)"
+sha256 = "9e8408cedeb2a1c19256c30416bf1857047520ba75e24b237f6681c6c622321f"
+width = 768
+height = 1024
+note = "Several plants on a leafy wood floor: slender upright leaves, sideways to nodding flowers with pale petals and a deeper yellow trumpet."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/148307860"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/255369440/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniele Giugia (danielegiugia)"
+sha256 = "191ac151eb12f4572bc73be6526a6e48116fdf7074810aecaae2eb299a9c345e"
+width = 576
+height = 1024
+note = "One flower on a stalk slightly taller than a tuft of blunt, blue-green strap leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/342327923"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623370227/large.jpg"
+license = "CC BY 4.0"
+author = "jamie-aa (jamie-aa)"
+sha256 = "7fa9ff1afc6515b2e488f7163ef76a90bb445354a9bd00109c955de26517b10a"
+width = 1024
+height = 768
+note = "A coppice floor in March with thousands of plants in loose drifts between the stools."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/39028880"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/61926035/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "507dad369663ab81fac275b04cf232f2e62ab5c865917ec99d33731a8c92fb04"
+width = 768
+height = 1024
+note = "Tuft from the side: narrow, stiff, blue-green leaves, upright, one flower beside them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/342327923"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623370275/large.jpg"
+license = "CC BY 4.0"
+author = "jamie-aa (jamie-aa)"
+sha256 = "5e00636e09203dc850304cd6386ea88145f19661843e4164527565bc109d4f59"
+width = 1024
+height = 768
+note = "Two nodding flowers in side view: pale petals reaching forward along the trumpet, green tube, curved neck with a brown sheath."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/284075823"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/510490587/large.jpg"
+license = "CC BY 4.0"
+author = "Roland Godon (rolandgodon)"
+sha256 = "d2c2c2708dcca1a8663de97f7903010c74076c3ac731107f67c0801e5732f6ef"
+width = 768
+height = 1024
+note = "One flower in side view: straight deep yellow trumpet with a frilled mouth, paler petals, broad grey-green leaves behind."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/39028880"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/61926031/large.jpg"
+license = "CC BY 4.0"
+author = "Sam Kieschnick (sambiology)"
+sha256 = "021e73b9f1ca4f3f8a3b913e9b400be152e6c698e6dd0e8351c39e4ecb4abf7a"
+width = 768
+height = 1024
+note = "Flower from the front in a hand: six pointed petals, frilled round trumpet mouth, yellow stamens."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.4
+source = "https://nzflora.info/factsheet/Taxon/Narcissus-pseudonarcissus.html"
+quote = "Scape 20–40 cm high, compressed, with 2 prominent edges. [RHS: \"A small trumpet daffodil up to 35cm in height\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.45
+source = "https://gobotany.nativeplanttrust.org/species/narcissus/pseudonarcissus/"
+quote = "Leaf blade length 200–450 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://gobotany.nativeplanttrust.org/species/narcissus/pseudonarcissus/"
+quote = "Leaf blade width 5–15 mm"
+
+[[trait]]
+name = "tepal_length"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://gobotany.nativeplanttrust.org/species/narcissus/pseudonarcissus/"
+quote = "Flower petal length 25–35 mm"
+
+[[trait]]
+name = "corona_length"
+unit = "m"
+min = 0.03
+max = 0.035
+source = "https://gobotany.nativeplanttrust.org/species/narcissus/pseudonarcissus/"
+quote = "N. pseudonarcissus, with the corona tubular, 30–35 mm long, yellow, with a flared and ruffled apex, and tepals yellow, 2.5–3.5 cm long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.04
+max = 0.06
+source = "https://www.rhs.org.uk/plants/11388/wd/details"
+quote = "flowers 4-6cm in width, with deep yellow trumpet and pale yellow perianth segments"
+
+[[trait]]
+name = "pedicel_length"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://gobotany.nativeplanttrust.org/species/narcissus/pseudonarcissus/"
+quote = "Length of flower stalk 5–10 mm"
