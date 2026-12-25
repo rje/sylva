@@ -1,0 +1,154 @@
+species = "Phaseolus coccineus"
+genus = "Phaseolus"
+name = "Runner bean"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Kitchen garden climber on poles, netting and fences in cool summers; native to the mountains of Mexico and Central America."
+spacing_m = [0.15, 0.3]
+
+[look]
+habit = "A vigorous twining climber that wraps a pole of 2 to 3.5 m from the ground to the top in overlapping leaves, a narrow green column with loose ends waving above it, dotted with scarlet flower spikes that stand out from the leaves and long pods that hang down."
+branching = "Several thin stems wind anticlockwise up the support and branch little; a leaf and a flower spike or side shoot at each joint. Shoot tips reach out for support."
+bark = "none (green, slightly hairy stem, often tinged purple)"
+leaves = "Three broad, pointed leaflets with smooth edges, 6.5 to 12.5 cm long and nearly as wide, the side ones lopsided, the middle one on a stalk of its own; thin, mid to dark green, slightly rough. Common stalk 6 to 16 cm."
+flowers_fruit = "Upright to spreading spikes of 10 to 25 cm carry ten to twenty bright scarlet pea flowers of about 2.5 cm, open from the foot of the spike upward. Pods flat, rough, green, slightly curved, 10 to 30 cm long and 1.5 to 2.5 cm wide, hanging."
+seasons = "Grown as an annual: sown May, flowers July to September, pods from late July to October; killed by the first frost."
+recognise = ["scarlet flower spikes standing out of the leaves", "leaves of three broad pointed leaflets", "column of foliage winding round a pole", "long flat rough green pods hanging down"]
+confused_with = "Common climbing bean (Phaseolus vulgaris) has white, pink or lilac flowers on short spikes that hardly reach out of the leaves; hyacinth bean has purple stems and short purple pods."
+
+[build]
+closest = "blue_passionflower"
+parts = ["stem", "leaf", "leaflet", "flower", "fruit"]
+hard = "A twining climber on its own pole with flower spikes and pods; the coiled keel of the flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/104438653"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/174998307/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Colin Meurk (meurkc)"
+sha256 = "edb6f72bf78376b1e64d253a272878dec5cd0c672f16e2744b01b608a19c4f17"
+width = 375
+height = 500
+note = "Plants on a wire fence: a wall of broad green leaflets with scarlet flower spikes standing out all over it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/306481034"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/552706605/large.jpg"
+license = "CC0 1.0"
+author = "Daniel Atha (danielatha)"
+sha256 = "8b657779ad7e3e53bf0d957d564942235a35c2f50a8af7e1df00fef1059df481"
+width = 375
+height = 500
+note = "Plants on a tall narrow support: a leafy column, widest low down, with scarlet flowers from top to bottom."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/52772800"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/83911547/large.jpeg"
+license = "CC BY 4.0"
+author = "oliverc29 (oliverc29)"
+sha256 = "57315d78fa8bfebb57013152e7a10b2ecb6871bf57de79ca437a972095d9864d"
+width = 500
+height = 500
+note = "One leaf from above: three broad, net-veined leaflets, widest near the foot and drawn out to a point, the end one on its own stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/236125209"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/420038350/large.jpeg"
+license = "CC0 1.0"
+author = "Najah Bowlby (najah22)"
+sha256 = "303e373816363f36a6f75187a1cd33c61b3e331950f7d659c9d51c7ad38ec34d"
+width = 375
+height = 500
+note = "Young, slim, slightly curved green pods below the last scarlet flowers of a spike."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/63904221"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/102638679/large.jpeg"
+license = "CC BY 4.0"
+author = "GERMAN LEONEL SARMIENTO CRUZ (germansarmientocruz)"
+sha256 = "47d32411926a67d6c2b00e87868e5ea9e03ba5a818835dd25ca8b57b480217bc"
+width = 333
+height = 500
+note = "Upright flower spike: green buds at the tip, red buds below them, open scarlet flowers lowest."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/168022920"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/291053707/large.jpg"
+license = "CC BY 4.0"
+author = "Alan Covington (acovington)"
+sha256 = "44daa8d3b1b6d9b59c6b10e2d9456b3733d26949f4b42ce73e9714ce9d21d32a"
+width = 457
+height = 500
+note = "Foot of a young plant: thin, smooth, purplish green stems coming out of the soil."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 3.66
+source = "https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/"
+quote = "Height: 8 ft. 0 in. - 12 ft. 0 in. [converted from feet; the lower end is a judgement: the poles in kitchen gardens are often only 2 m high]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.4
+max = 1.52
+source = "https://plants.ces.ncsu.edu/plants/phaseolus-coccineus/"
+quote = "Width: 3 ft. 0 in. - 5 ft. 0 in. [converted from feet; the lower end is a judgement for one pole, from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.125
+source = "https://uses.plantnet-project.org/en/Phaseolus_coccineus_(PROTA)"
+quote = "leaflets ovate-rhombic, (5–)6.5–10.5(–12.5) cm × (3.5–)5–8.5(–12.5) cm [size of one leaflet]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.035
+max = 0.125
+source = "https://uses.plantnet-project.org/en/Phaseolus_coccineus_(PROTA)"
+quote = "leaflets ovate-rhombic, (5–)6.5–10.5(–12.5) cm × (3.5–)5–8.5(–12.5) cm [size of one leaflet]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.06
+max = 0.16
+source = "https://uses.plantnet-project.org/en/Phaseolus_coccineus_(PROTA)"
+quote = "petiole (6–)8. 5–10.5(–16) cm long"
+
+[[trait]]
+name = "flower_spike_length"
+unit = "m"
+min = 0.02
+max = 0.395
+source = "https://uses.plantnet-project.org/en/Phaseolus_coccineus_(PROTA)"
+quote = "rachis (2–)10–16(–39.5) cm long"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.017
+max = 0.025
+source = "https://uses.plantnet-project.org/en/Phaseolus_coccineus_(PROTA)"
+quote = "wings broadly obovate, c. 25 mm × 17 mm"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.09
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Phaseolus_coccineus_(PROTA)"
+quote = "(4.5–)9–13(–30) cm × 1.5–2.5 cm"

@@ -1,0 +1,103 @@
+# Sylva Species Recipe — Beetroot (Beta vulgaris) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/beetroot.toml.
+id = "beetroot"
+display_name = "Beetroot (Beta vulgaris)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 7719
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.5
+
+[growth]
+height = 0.38                      # top of the tallest stem (m)
+crown_radius = 0.2
+crown_base = 0.0
+trunk_radius = 0.012                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 1.2
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.3, 0.03, 0.06]
+crevice_color = [0.165, 0.0165, 0.033]
+upper_color = [0.3, 0.03, 0.06]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.175
+leaf_width = 0.102
+twig_length = 0.3
+summer_color = [0.04, 0.082, 0.026]
+spring_color = [0.05, 0.105, 0.03]
+autumn_color = [0.13, 0.05, 0.03]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.4
+
+# Long crimson stalks with glossy, wavy, red-veined blades in a tuft on a round dark red root that sits half out of the soil.
+[forb]
+seasons = ["leafy", "bloom", "bloom", "dead"]
+dry_color = [0.12, 0.05, 0.025]
+foot = 0.0
+veins = [6.0, 0.8, 1.0]
+
+[forb.leaf.wavy]
+outline = [[0.0, 0.0, 0.14], [0.05, 0.03, 0.55], [0.13, 0.12, 0.88], [0.28, 0.28, 1.0], [0.48, 0.48, 0.93], [0.68, 0.68, 0.72], [0.85, 0.85, 0.42], [0.95, 0.95, 0.18], [1.0, 1.0, 0.0]]
+stalk = 0.158
+stalk_radius = 0.0036
+stalk_color = [0.34, 0.018, 0.055]
+stalk_bend = 12.0
+hinge = 6.0
+bend = 44.0
+late = 1.2
+fold = 12.0
+cup = -18.0
+wave = [4.0, 0.17]
+pucker = [6.0, 0.8, 0.14]
+rib_color = [0.36, 0.02, 0.06]
+rib = [0.8, 0.6]
+dry_tips = 0.0
+grid = [20, 5]
+
+[[forb.stem]]                     # the crown of the root
+count = 1.0
+height = [0.17, 0.18]
+radius = [1.0, 0.8]
+color = [0.24, 0.02, 0.045]
+lean = [0.0, 3.0]
+bow = 0.0
+crooked = 0.0
+always = true
+variants = 3
+leaves = [{ leaf = "wavy", count = 12.0, span = [0.80, 1.0], rise = [64.0, 88.0], scale = [1.0, 1.0, 0.58] }]
+[[forb.stem.head]]
+kind = "single"
+open = "root"
+bud = "root"
+fruit = "root"
+
+[forb.bloom.root]                 # measured from the crown down into the soil
+[[forb.bloom.root.solid]]
+profile = [[0.0020, -0.1300], [0.0090, -0.1140], [0.0250, -0.1000], [0.0390, -0.0800], [0.0440, -0.0590], [0.0425, -0.0420], [0.0340, -0.0260], [0.0230, -0.0165], [0.0160, -0.0100], [0.0135, -0.0030], [0.0090, -0.0005]]
+sides = 28
+rough = 0.03
+color = [0.048, 0.005, 0.013]
+top_color = [0.060, 0.012, 0.016]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.35, 0.42]
+leaf_length = [0.155, 0.185]
+leaf_width = [0.090, 0.108]
+petiole_length = [0.14, 0.17]

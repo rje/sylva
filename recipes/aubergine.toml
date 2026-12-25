@@ -1,0 +1,186 @@
+# Sylva Species Recipe — Aubergine (Solanum melongena) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/aubergine.toml.
+id = "aubergine"
+display_name = "Aubergine (Solanum melongena)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 3361
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.12
+
+[growth]
+height = 0.92                      # top of the tallest stem (m)
+crown_radius = 0.4
+crown_base = 0.0
+trunk_radius = 0.0085                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.04
+rate = 1.1
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.15, 0.15, 0.09]
+crevice_color = [0.0825, 0.0825, 0.0495]
+upper_color = [0.15, 0.15, 0.09]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.205
+leaf_width = 0.145
+twig_length = 0.3
+summer_color = [0.058, 0.108, 0.04]
+spring_color = [0.08, 0.14, 0.048]
+autumn_color = [0.17, 0.17, 0.06]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.8
+
+# A stout felted stem with a few strong branches, big soft lobed leaves, violet stars and heavy glossy fruit under a thick green cap.
+[forb]
+seasons = ["leafy", "bloom", "bloom", "dead"]
+dry_color = [0.18, 0.15, 0.06]
+foot = 0.01
+veins = [5.0, 0.8, 1.2]
+
+[forb.leaf.felted]                # egg-shaped, with blunt shallow lobes
+outline = [[0.0, 0.0, 0.10], [0.03, -0.02, 0.42], [0.12, 0.10, 0.82], [0.27, 0.27, 1.0], [0.36, 0.38, 0.86], [0.50, 0.51, 0.93], [0.60, 0.62, 0.70], [0.74, 0.74, 0.66], [0.84, 0.85, 0.40], [0.94, 0.94, 0.22], [1.0, 1.0, 0.0]]
+stalk = 0.078
+stalk_radius = 0.0026
+stalk_color = [0.14, 0.13, 0.09]
+stalk_bend = 16.0
+hinge = 26.0
+bend = 44.0
+fold = 8.0
+cup = -14.0
+wave = [2.0, 0.10]
+pucker = [5.0, 0.8, 0.08]
+rib_color = [0.18, 0.22, 0.12]
+rib = [0.6, 0.3]
+dry_tips = 0.0
+grid = [16, 4]
+
+[[forb.stem]]
+count = 1.0
+height = [0.94, 1.0]
+radius = [1.0, 0.42]
+color = [0.13, 0.125, 0.08]
+tip_color = [0.13, 0.12, 0.08]
+lean = [0.0, 3.0]
+bow = 8.0
+crooked = 0.016
+joint = 0.2
+always = true
+variants = 2
+leaves = [{ leaf = "felted", count = 17.0, span = [0.24, 0.99], rise = [6.0, 48.0], scale = [0.92, 1.05, 0.45], on_branches = 9.0 }]
+branches = { count = 5.0, span = [0.20, 0.50], angle = 50.0, lift = 26.0, length = [0.62, 0.42] }
+[[forb.stem.head]]                # heavy fruit from the lower half, flowers above
+kind = "raceme"
+count = 4.0
+length = 0.22
+below = 0.42
+stalk = [0.085, 0.075]
+stalk_radius = 0.0038
+stalk_color = [0.12, 0.16, 0.06]
+angle = [74.0, 68.0]
+droop = 108.0
+stray = 8.0
+open = "fruit"
+fruit = "fruit"
+bud = "fruit"
+scale = [1.0, 0.8]
+on_branches = false
+[[forb.stem.head]]
+kind = "raceme"
+count = 2.0
+length = 0.30
+below = 0.10
+stalk = [0.028, 0.022]
+stalk_radius = 0.0018
+stalk_color = [0.14, 0.14, 0.09]
+angle = [60.0, 50.0]
+droop = 60.0
+stray = 16.0
+open = "flower"
+fruit = "flower"
+bud = "flower"
+
+[forb.bloom.fruit]                # pear- to egg-shaped, nearly black
+[[forb.bloom.fruit.solid]]
+profile = [[0.0100, 0.0040], [0.0215, 0.0060], [0.0250, 0.0180], [0.0275, 0.0400], [0.0320, 0.0700], [0.0375, 0.1000], [0.0395, 0.1230], [0.0370, 0.1450], [0.0290, 0.1610], [0.0160, 0.1700], [0.0030, 0.1725]]
+sides = 28
+color = [0.026, 0.006, 0.022]
+top_color = [0.016, 0.004, 0.014]
+[[forb.bloom.fruit.solid]]        # cap
+profile = [[0.0042, -0.0060], [0.0070, -0.0010], [0.0180, 0.0010], [0.0240, 0.0060], [0.0262, 0.0150], [0.0250, 0.0190]]
+sides = 20
+ribs = [5.0, 0.06]
+rough = 0.04
+color = [0.10, 0.17, 0.045]
+[[forb.bloom.fruit.petals]]       # its points, pressed to the fruit
+count = 5.0
+size = [0.042, 0.026]
+shape = [[0.0, 1.0], [0.35, 0.85], [0.7, 0.45], [1.0, 0.0]]
+radius = [0.0270, 0.0270]
+height = [0.0100, 0.0100]
+rise = [82.0, 82.0]
+bend = [-6.0, -6.0]
+cup = 34.0
+color = [0.11, 0.18, 0.05]
+edge_color = [0.15, 0.10, 0.08]
+grid = [6, 5]
+[forb.bloom.flower]
+[[forb.bloom.flower.petals]]
+count = 5.0
+size = [0.0215, 0.0190]
+shape = [[0.0, 0.55], [0.35, 1.0], [0.6, 0.85], [0.85, 0.35], [1.0, 0.0]]
+radius = [0.0020, 0.0020]
+height = [0.0060, 0.0060]
+rise = [16.0, 16.0]
+bend = [30.0, 30.0]
+ruffle = 0.10
+color = [0.36, 0.20, 0.55]
+foot_color = [0.55, 0.42, 0.62]
+grid = [7, 5]
+[[forb.bloom.flower.solid]]
+profile = [[0.0018, -0.0010], [0.0042, 0.0020], [0.0050, 0.0062]]
+sides = 9
+color = [0.13, 0.14, 0.08]
+[[forb.bloom.flower.florets]]
+count = 6.0
+core = [0.0024, 0.0008]
+height = 0.0060
+from = 60.0
+to = 90.0
+fan = 0.12
+length = [0.0095, 0.0095]
+width = 0.0030
+shape = [0.8, 1.0, 0.5]
+color = [0.74, 0.52, 0.03]
+[[forb.bloom.flower.petals]]
+count = 5.0
+leafy = true
+size = [0.016, 0.0060]
+radius = [0.0040, 0.0040]
+height = [0.0030, 0.0030]
+rise = [44.0, 44.0]
+bend = [20.0, 20.0]
+color = [0.14, 0.15, 0.08]
+grid = [5, 3]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.7, 1.15]
+leaf_length = [0.175, 0.230]
+leaf_width = [0.122, 0.149]
+petiole_length = [0.065, 0.095]
+trunk_radius = [0.0075, 0.0100]

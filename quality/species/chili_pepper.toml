@@ -1,0 +1,154 @@
+species = "Capsicum annuum"
+genus = "Capsicum"
+name = "Chili pepper"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Warm-season crop of fields, kitchen gardens and pots all over the tropics, subtropics and warm temperate zone; needs sun, warmth and moist, well-drained soil."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A small upright bush, knee to hip high, on one short green stem that forks again and again, so that the upper part is a loose rounded or flat-topped crown of leaves with the lower stem bare. Old plants turn woody at the foot."
+branching = "The single stem forks at about a hand to a forearm above the ground, usually into two or three, and each branch forks again at every flower, in a zigzag. Branches are green, angular, and often marked purple at the joints."
+bark = "none (green, slightly ribbed stem, corky and brown at the foot when old)"
+leaves = "Alternate, single, egg-shaped to lance-shaped with a long narrow tip and a wedge-shaped foot, edge smooth, 5 to 12 cm long and about half as wide, thin, smooth and glossy, mid to dark green, on a stalk of 1 to 4 cm (longer on large leaves). They hang a little from the stalk."
+flowers_fruit = "White, nodding, star-shaped flowers 8 to 15 mm wide with five or six points and blue-grey anthers, one at each fork. Fruit of the long cayenne kind shown here: slender, tapering, pointed, glossy pods of 6 to 12 cm that hang from a bent green stalk with a small green cap, dark green at first and bright red when ripe. Green and red ones hang on the plant together."
+seasons = "Annual in cool climates. Planted out in May, flowers from June, green fruit from July, red fruit August to October; dies with the first frost. In the tropics it bears for a year or more."
+recognise = ["glossy, narrow, pointed fruits hanging among the leaves, red and green at once", "small green cap and bent green stalk on each fruit", "smooth-edged, pointed, glossy leaves", "stem that forks in twos into a small bush"]
+confused_with = "Bird pepper (Capsicum frutescens) has small upright fruits in clusters; aubergine has large, felted, lobed leaves and purple flowers; sweet pepper is the same species with large blunt hollow fruit."
+
+[build]
+closest = "tomato_plant"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Fruit hangs from the forks under the leaves on bent stalks; the forking in twos has to be drawn as side branches of one stem."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/265307740"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/476527100/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "7d1778f24c5428a7efbd007bf892c98d3c9bb2e7fc389054855edb26c894e3bb"
+width = 768
+height = 1024
+note = "A potted plant with long, slim, pointed, shiny red pods hanging from the lower branches among narrow pointed leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/165609195"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/286689659/large.jpeg"
+license = "CC0 1.0"
+author = "Tad Ghostal (tadghostal66)"
+sha256 = "a38ea8e12b43cfb10a70fbf1a69afff0525fa2022fe1d9da567548dde9961fac"
+width = 576
+height = 1024
+note = "A young plant in a bed: one straight green stem, bare below, large pointed leaves hanging from their stalks, dark green pods."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/403618227"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/741090757/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Sebastian (data_nerd)"
+sha256 = "f12b9691f2757d7a7b1c778f4e77907b792222876778fa89a9f691c1719df456"
+width = 768
+height = 1024
+note = "Single leaf from above: egg-shaped, drawn out into a narrow tip, smooth edge, wedge-shaped foot running into the stalk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/63390376"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101723905/large.jpeg"
+license = "CC BY 4.0"
+author = "Lucie Karna (lucie_karna)"
+sha256 = "5ac4009499f910898e3077f3e87a87174e6e59e773ec5aaf52e75c9a73bb813f"
+width = 768
+height = 1024
+note = "Glossy pale green leaves on a dark, forked, slightly angular stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/15677634"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23397890/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "bff4780112fb30aacd51831fb453b8aff21f85282997c0d879c5c612758f8c69"
+width = 767
+height = 1024
+note = "White nodding flower with blue-grey anthers on a thick green stalk that springs from a fork of the stem."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/69002294"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/111868090/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "6742582f98c657ecd5a409783f1fb8947a3684eb6b20e8ca61a11892bebe0a41"
+width = 1024
+height = 768
+note = "Ripe fruit: glossy scarlet and still green pods on one branch, here of a small upright-fruited kind."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.305
+max = 1.12
+source = "https://plants.ces.ncsu.edu/plants/capsicum-annuum/"
+quote = "Height: 1 ft. 0 in. - 3 ft. 8 in. [converted from feet]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.15
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/capsicum-annuum/"
+quote = "Width: 0 ft. 6 in. - 1 ft. 0 in. [converted from feet; the upper end is a judgement from the photos, field plants with several branches are wider than the 0.3 m given]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://uses.plantnet-project.org/en/Capsicum_annuum_(PROTA)"
+quote = "up to 1 cm in diameter [only the upper end is published; the lower one is a judgement]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Capsicum~annuum"
+quote = "Leaves ovate, to 12 cm long [only the upper end is published there; PROTA gives \"up to 10(–16) cm × 5(–8) cm\"; the lower end is a judgement]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.025
+max = 0.08
+source = "https://uses.plantnet-project.org/en/Capsicum_annuum_(PROTA)"
+quote = "blade ovate, up to 10(–16) cm × 5(–8) cm [only the upper end is published; the lower one is a judgement]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Capsicum_annuum_(PROTA)"
+quote = "petiole up to 10 cm long [lower end from the Flora of New South Wales: \"petiole 1–4 cm long\"]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.02
+max = 0.16
+source = "https://uses.plantnet-project.org/en/Capsicum_annuum_(PROTA)"
+quote = "fruits variable, but mostly elongate or ovoid, 2–16 cm long [the chilli group]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.008
+max = 0.015
+source = "https://uses.plantnet-project.org/en/Capsicum_annuum_(PROTA)"
+quote = "corolla campanulate to rotate, 8–15 mm in diameter"

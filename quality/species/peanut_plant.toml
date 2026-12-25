@@ -1,0 +1,157 @@
+species = "Arachis hypogaea"
+genus = "Arachis"
+name = "Peanut"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Warm-season field crop on loose, sandy soil in the tropics and subtropics; native to South America, known only in cultivation."
+spacing_m = [0.1, 0.3]
+
+[look]
+habit = "A low, dense, leafy bush, shin to knee high and usually wider than tall, with a short upright middle stem and long side branches that lie near the ground and turn up at the ends. Rows close into a soft, even, mid-green carpet."
+branching = "A short main stem, and from its foot several hairy branches that spread along the ground; leaves in a spiral on the main stem and in two rows on the branches. After flowering, thin purplish pegs grow down from the lower joints and push the young pods into the soil."
+bark = "none (green to reddish, hairy stem)"
+leaves = "Two pairs of oval leaflets with rounded ends, no end leaflet, 3 to 7 cm long and 2 to 3 cm wide, smooth-edged, thin, mid-green, on a stalk of 3 to 7 cm. At night the leaflets fold together."
+flowers_fruit = "Bright yellow-orange pea flowers of 1 to 1.5 cm with fine red lines, on thin stalk-like tubes from the lower leaf axils, half hidden among the leaves. The pods, straw-coloured, waisted and netted, of 3 to 7 cm, ripen under the ground."
+seasons = "Annual. Sown May, flowers from June to August, pegs from July; pods are dug in September and October when the leaves yellow."
+recognise = ["leaves of exactly four oval leaflets in two pairs", "small yellow-orange pea flowers low among the leaves", "low, bushy, spreading plant", "thin pegs that grow from the stem down into the soil"]
+confused_with = "Soybean has three leaflets and hairy pods on the stem; clover has three leaflets; sicklepod (Senna obtusifolia) has three pairs of leaflets and long curved pods."
+
+[build]
+closest = "soybean"
+parts = ["stem", "leaf", "leaflet", "flower"]
+hard = "Pegs that leave the stem and end in the soil; the pods themselves are under the ground and are not seen."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/141737366"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/242884730/large.jpg"
+license = "CC BY 4.0"
+author = "Agnes (agnesabah)"
+sha256 = "630fd24caaf66534d9b2c136f983ae4f7b73fcee7781f76c8bd232afda8c321a"
+width = 375
+height = 500
+note = "One bush from above on sandy soil: low, rounded, leafy, every leaf of four oval leaflets in two pairs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/124992912"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/211927277/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Fuseini Mugisu Suhuyini (sir_amugi)"
+sha256 = "ce36af6f48e30185d42b77346eb9c24e156473a6d9a1feba1c0379d2b239d339"
+width = 375
+height = 500
+note = "A wider, looser plant with spreading shoots and a few small orange-yellow flowers near the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/208237558"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/368418757/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "cf958bf07656f90abd8879a6c7da6da949dd4bac6934808e18126c5d833afbcc"
+width = 500
+height = 375
+note = "A young row from the side: short upright shoots from one foot, leaflets partly folded upward."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/14531248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/21640469/large.jpeg"
+license = "CC0 1.0"
+author = "Ira Gershenhorn (irag)"
+sha256 = "6effc75a784d43568f8da330cd1680360fc4e5281b9ce31ff408440e784ebad9"
+width = 500
+height = 375
+note = "Two leaves from above: two pairs of smooth, broad oval leaflets with blunt tips on one stalk, paler midribs."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/88123606"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/145364153/large.jpeg"
+license = "CC0 1.0"
+author = "Susan Christman Williams (nana10)"
+sha256 = "8c3fb1b62ee6b8d0953efccee755e87889a11a7e480b14378a6856cd902007d2"
+width = 281
+height = 500
+note = "Single golden yellow pea flower low on the shoot, with a round upright standard."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/217106566"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/384034516/large.jpg"
+license = "CC BY 4.0"
+author = "F. Bemmerlein-Lux (ablfabl)"
+sha256 = "607895e9246e3914a5dd95ea745153ce892dafc6f1fc0032df8da409ff858b3a"
+width = 500
+height = 342
+note = "Thin pale stalks grow down from the joints into the soil, one just pulled out with a young pod."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/419396338"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/772900919/large.jpg"
+license = "CC BY 4.0"
+author = "Anderson C. Porto (anderson_porto)"
+sha256 = "8aba79c2f8fea5519e562034834dd8c47c7457a9f1f8c6cfaca04d8972cdc874"
+width = 281
+height = 500
+note = "A pulled plant at harvest: a bundle of straw-coloured, waisted pods below the leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.5
+source = "https://en.wikipedia.org/wiki/Peanut"
+quote = "growing 30 to 50 centimetres (12 to 20 in) tall [the lower end from PROSEA: \"usually 15-70 cm high\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.229
+max = 0.9
+source = "https://plants.ces.ncsu.edu/plants/arachis-hypogaea/"
+quote = "Width: 0 ft. 9 in. - 1 ft. 6 in. [converted from feet; the upper end is a judgement for spreading kinds, whose stems are \"up to 70 cm long\" (PROTA)]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://uses.plantnet-project.org/en/Arachis_hypogaea_(PROSEA)"
+quote = "obovate leaflets of 3-7 cm x 2-3 cm [size of one leaflet]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://uses.plantnet-project.org/en/Arachis_hypogaea_(PROSEA)"
+quote = "obovate leaflets of 3-7 cm x 2-3 cm [size of one leaflet]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://uses.plantnet-project.org/en/Arachis_hypogaea_(PROSEA)"
+quote = "petiole 3-7 cm long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Peanut"
+quote = "The flowers are 1 to 1.5 cm"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Peanut"
+quote = "are 3 to 7 centimetres (1 to 3 in) long"

@@ -1,0 +1,146 @@
+species = "Pisum sativum"
+genus = "Pisum"
+name = "Garden pea"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Cool-season crop of fields and kitchen gardens in temperate regions and tropical highlands; moist, well-drained soil in sun."
+spacing_m = [0.05, 0.1]
+
+[look]
+habit = "A slender, sprawling climber of knee to hip height that cannot stand alone: several thin hollow stems lean on each other or on twigs and netting and hold on with curling tendrils, so a stand looks like a loose, pale blue-green tangle. This is a low garden kind."
+branching = "Weak, round, smooth stems with few branches at the foot, changing direction slightly at each joint. One leaf at every joint, with its pair of large stipules round the stem."
+bark = "none (smooth, waxy, blue-green stem)"
+leaves = "Pinnate with one to four pairs of oval, smooth-edged, untoothed leaflets of 1.5 to 8 cm and a branched, coiling tendril in place of the end leaflet. At the foot of each leaf two stipules, larger than the leaflets, clasp the stem like a collar. Waxy blue-green."
+flowers_fruit = "White (or, in field peas, purple) pea flowers 2 to 3.5 cm wide, one to three on a stalk from the upper joints. Pods hanging, green, plump, straight, 4 to 10 cm long and 1 to 1.5 cm wide, with the small dry flower remains and green calyx at the top."
+seasons = "Sown March to May; flowers May to July, pods June to August; the plant turns straw-yellow and dies soon after."
+recognise = ["plump green hanging pods", "huge leafy stipules that clasp the stem", "branched curling tendrils at the ends of the leaves", "white pea flowers", "waxy blue-green colour"]
+confused_with = "Sweet pea has winged stems and only one pair of leaflets; broad bean stands upright on a square stem and has no tendrils; vetches have many small leaflets."
+
+[build]
+closest = "soybean"
+parts = ["stem", "leaf", "leaflet", "tendril", "flower", "fruit"]
+hard = "Coiled, branched tendrils at the leaf tips, and weak stems that hold each other up."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/82440969"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/135304883/large.jpeg"
+license = "CC BY 4.0"
+author = "Александра Курипко (aleksandra_78)"
+sha256 = "dc2a6bb70da23c33f8142aefaba749900491884f20fdd6d3892d609324d3c48c"
+width = 576
+height = 1024
+note = "Plants on netting: pale blue-green, waxy, large clasping stipules and hanging plump pods."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/209602260"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/370882721/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Isabel Claros (isabel29510)"
+sha256 = "3de46588c83d03c6bf4184da8582f82482426dfdbca5e1f0a77bb55d8eeed4fe"
+width = 720
+height = 960
+note = "A tall stand on a wire: leafy from the ground up, pods hanging at all heights."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/58178244"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92859238/large.jpg"
+license = "CC BY 4.0"
+author = "Nicolás Baresch Uribe (nbareschu)"
+sha256 = "9c73f080915af196c17f66659857258425e28e1a5c8f49ad9ee55b4343ce214f"
+width = 768
+height = 1024
+note = "Two plump green pods hanging on a common stalk among oval leaflets and round stipules."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/229915293"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/410934993/large.jpeg"
+license = "CC BY 4.0"
+author = "Ellen Bidulka (ellenbidulka)"
+sha256 = "c31c13ea8100cb4c6ccaa43d2ceae78a74cf6cf9e526c6ae9ad21ac59432391a"
+width = 768
+height = 1024
+note = "Oval, smooth-edged, waxy leaflets in pairs, with paler spots, and tendrils between them."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/317238589"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/573229480/large.jpg"
+license = "CC BY 4.0"
+author = "Amelie Jorns (amselie)"
+sha256 = "c603d43baf0260af201854073f793e6329a04111870d70f4bba0249b43cd36d2"
+width = 768
+height = 1024
+note = "Shoot tip against the sky: bunch of branched thin tendrils, white flowers and round stipules round the stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/72188232"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117652687/large.jpeg"
+license = "CC BY 4.0"
+author = "Daniel Heras González (danielherasgonzlez)"
+sha256 = "16b16817ce298ad81ad62c5b2536af057103b7832ffb29c42020706a6ceda7b2"
+width = 768
+height = 1024
+note = "White flower with a broad upright standard and folded wings."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://uses.plantnet-project.org/en/Pisum_sativum_(PROSEA)"
+quote = "modern cultivars as short as 30 cm [the upper end, for bush kinds that stand without high netting, from https://en.wikipedia.org/wiki/Pea: \"dwarf cultivars which grow to an average height of about 1 m\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.015
+max = 0.08
+source = "https://uses.plantnet-project.org/en/Pisum_sativum_(PROTA)"
+quote = "leaflets shortly stalked, ovate to elliptical, 1.5–8 cm × 0.5–4 cm [size of one leaflet]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Pisum_sativum_(PROTA)"
+quote = "leaflets shortly stalked, ovate to elliptical, 1.5–8 cm × 0.5–4 cm [size of one leaflet]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.075
+source = "https://uses.plantnet-project.org/en/Pisum_sativum_(PROTA)"
+quote = "petiole (2–)4–6 (–7.5) cm long"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 1
+max = 4
+source = "https://uses.plantnet-project.org/en/Pisum_sativum_(PROTA)"
+quote = "with 1–3(–4) pairs of leaflets"
+
+[[trait]]
+name = "stipule_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Pisum_sativum_(PROTA)"
+quote = "stipules leaf-like, up to 8(–10) cm × 4 cm [only the upper end is published; the lower one is a judgement]"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Pea"
+quote = "the pod has a length of about 4 to 10 centimetres"

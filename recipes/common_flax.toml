@@ -1,0 +1,187 @@
+# Sylva Species Recipe — Common Flax (Linum usitatissimum) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/common_flax.toml.
+id = "common_flax"
+display_name = "Common Flax (Linum usitatissimum)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 2918
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+
+[growth]
+height = 0.72                      # top of the tallest stem (m)
+crown_radius = 0.14
+crown_base = 0.0
+trunk_radius = 0.0013                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.06
+rate = 1.6
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.14, 0.2, 0.09]
+crevice_color = [0.077, 0.11, 0.0495]
+upper_color = [0.14, 0.2, 0.09]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.031
+leaf_width = 0.004
+twig_length = 0.3
+summer_color = [0.085, 0.145, 0.07]
+spring_color = [0.09, 0.17, 0.07]
+autumn_color = [0.4, 0.3, 0.12]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.62
+
+# A small tuft of wire-thin stems, bare of branches below, with sky-blue saucers and round capsules on upright stalks at the top.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.42, 0.30, 0.12]
+ripe_dry = 0.8
+foot = 0.045
+veins = [0.0, 0.0, 0.0]
+
+[forb.leaf.narrow]
+outline = [[0.0, 0.0, 0.35], [0.2, 0.2, 0.9], [0.5, 0.5, 1.0], [0.8, 0.8, 0.6], [1.0, 1.0, 0.0]]
+bend = 16.0
+fold = 16.0
+rib_color = [0.16, 0.23, 0.12]
+rib = [0.3, 0.1]
+dry_tips = 0.0
+grid = [5, 1]
+
+[[forb.stem]]
+count = 11.0
+height = [0.82, 1.0]
+radius = [1.0, 0.55]
+lean = [1.0, 9.0]
+bow = 9.0
+crooked = 0.02
+always = true
+variants = 4
+leaves = [{ leaf = "narrow", count = 34.0, span = [0.10, 0.93], rise = [50.0, 66.0], scale = [0.8, 1.05, 0.6], on_branches = 5.0 }]
+branches = { count = 5.0, span = [0.70, 0.93], angle = 34.0, lift = 20.0, length = [0.26, 0.10], again = 1.0 }
+[[forb.stem.head]]                # the end of each stem and branch: an open flower or a bud
+kind = "single"
+open = "flower"
+bud = "bud"
+fruit = "ripe"
+shown = [0.0, 0.66]
+[[forb.stem.head]]                # below it the capsules of the days before
+kind = "raceme"
+count = 2.0
+length = 0.075
+below = 0.018
+stalk = [0.026, 0.020]
+stalk_radius = 0.00055
+stalk_color = [0.14, 0.20, 0.09]
+angle = [38.0, 30.0]
+droop = -14.0
+stray = 10.0
+open = "capsule"
+fruit = "ripe"
+bud = "bud"
+shown = [0.0, 0.75]
+
+[forb.bloom.flower]
+[[forb.bloom.flower.petals]]
+count = 5.0
+size = [0.0150, 0.0135]
+shape = [[0.0, 0.16], [0.25, 0.50], [0.55, 0.90], [0.80, 1.0], [0.94, 0.75], [1.0, 0.40]]
+radius = [0.0006, 0.0006]
+height = [0.0040, 0.0040]
+rise = [52.0, 52.0]
+bend = [36.0, 36.0]
+cup = 14.0
+twist = 10.0
+color = [0.14, 0.24, 0.66]
+foot_color = [0.11, 0.11, 0.48]
+grid = [6, 5]
+[[forb.bloom.flower.solid]]
+profile = [[0.0006, -0.0006], [0.0017, 0.0010], [0.0019, 0.0040], [0.0010, 0.0062], [0.0004, 0.0076]]
+sides = 7
+color = [0.13, 0.20, 0.08]
+top_color = [0.30, 0.34, 0.45]
+[[forb.bloom.flower.petals]]
+count = 5.0
+leafy = true
+size = [0.0068, 0.0030]
+radius = [0.0011, 0.0011]
+height = [0.0006, 0.0006]
+rise = [62.0, 62.0]
+bend = [10.0, 10.0]
+color = [0.12, 0.19, 0.08]
+grid = [4, 2]
+[[forb.bloom.flower.florets]]
+count = 5.0
+core = [0.0010, 0.0006]
+height = 0.0066
+from = 50.0
+to = 90.0
+fan = 0.25
+length = [0.0032, 0.0032]
+width = 0.0004
+shape = [0.8, 0.8, 2.2]
+color = [0.38, 0.42, 0.66]
+sides = 3
+[forb.bloom.bud]
+[[forb.bloom.bud.solid]]
+profile = [[0.0006, -0.0006], [0.0021, 0.0014], [0.0023, 0.0040], [0.0014, 0.0072], [0.0003, 0.0096]]
+sides = 8
+ribs = [5.0, 0.05]
+color = [0.12, 0.19, 0.08]
+top_color = [0.16, 0.22, 0.24]
+[forb.bloom.capsule]
+[[forb.bloom.capsule.solid]]
+profile = [[0.0006, -0.0006], [0.0024, 0.0008], [0.0037, 0.0030], [0.0036, 0.0050], [0.0022, 0.0070], [0.0007, 0.0080], [0.0002, 0.0095]]
+sides = 10
+ribs = [5.0, 0.05]
+color = [0.15, 0.22, 0.08]
+top_color = [0.18, 0.24, 0.09]
+[[forb.bloom.capsule.petals]]
+count = 5.0
+leafy = true
+size = [0.0062, 0.0032]
+radius = [0.0022, 0.0022]
+height = [0.0006, 0.0006]
+rise = [74.0, 74.0]
+bend = [-22.0, -22.0]
+color = [0.13, 0.20, 0.08]
+grid = [4, 2]
+[forb.bloom.ripe]                 # the same capsule, dry and golden brown in autumn
+[[forb.bloom.ripe.solid]]
+profile = [[0.0006, -0.0006], [0.0024, 0.0008], [0.0037, 0.0030], [0.0036, 0.0050], [0.0022, 0.0070], [0.0007, 0.0080], [0.0002, 0.0095]]
+sides = 10
+ribs = [5.0, 0.05]
+color = [0.40, 0.27, 0.10]
+top_color = [0.46, 0.32, 0.13]
+[[forb.bloom.ripe.petals]]
+count = 5.0
+leafy = true
+size = [0.0062, 0.0032]
+radius = [0.0022, 0.0022]
+height = [0.0006, 0.0006]
+rise = [74.0, 74.0]
+bend = [-22.0, -22.0]
+color = [0.36, 0.25, 0.10]
+grid = [4, 2]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.55, 0.92]
+leaf_length = [0.026, 0.036]
+leaf_width = [0.0032, 0.0046]
+stem_count = [8, 14]
+trunk_radius = [0.0011, 0.0015]

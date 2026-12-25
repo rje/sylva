@@ -1,0 +1,157 @@
+species = "Humulus lupulus"
+genus = "Humulus"
+name = "Common hop"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Wild in damp hedges, wood edges and riverside thickets of Europe and western Asia; grown on tall wires for brewing."
+spacing_m = [0.9, 2.0]
+
+[look]
+habit = "A twining climber that dies back to the root each winter and by August is a tall, narrow, heavy curtain of leaves on its support, broader above than below, hung in its upper half with bunches of pale green papery cones. The female plant is shown, on a pole."
+branching = "Several rough, square-ish, thin stems wind clockwise round the support; at each joint two opposite side shoots stand out and hang, longest in the upper half. Hooked hairs make the stems rasping."
+bark = "none (green to reddish, rough, ridged stem)"
+leaves = "Opposite, as broad as long, 5 to 15 cm, heart-shaped at the foot, with three (to five or seven) pointed lobes and wide bays, coarsely saw-toothed all round, rough, dark green, on stalks of 3 to 12 cm. Leaves near the cones are small and often without lobes."
+flowers_fruit = "Female flowers become hanging, egg-shaped cones of overlapping papery scales, 2 to 5 cm long, pale yellow-green, straw-coloured when ripe, in loose bunches from the upper leaf axils. Male plants have loose sprays of tiny green flowers instead."
+seasons = "Shoots come up in April and climb several metres by July; flowers July and August; cones August and September; leaves yellow in October and the stems die."
+recognise = ["hanging bunches of pale green papery cones", "rough, vine-like leaves with three toothed lobes, in pairs", "rope of stems winding round a support"]
+confused_with = "Grape vine and Virginia creeper have alternate leaves and tendrils; white bryony has tendrils and red berries; Japanese hop (Humulus scandens) has leaves with five to nine narrow lobes and cones that show the seeds."
+
+[build]
+closest = "blue_passionflower"
+parts = ["stem", "leaf", "cone"]
+hard = "Lobed and toothed leaves within an assembly of parts, and cones of overlapping scales in large numbers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/5183744"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/6394834/large.jpeg"
+license = "CC BY 4.0"
+author = "Guillermo Debandi (guille)"
+sha256 = "4626a195db85e14f1a9104ecda8ec9cfdf940ebbd5db61c0400a4f16527f056a"
+width = 500
+height = 375
+note = "A grown plant against the sky, on wires: long hanging shoots closely set with pale green cones."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/394437395"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/723112208/large.jpg"
+license = "CC0 1.0"
+author = "Llydia (darrkflower)"
+sha256 = "fd4264bfa6e123e92d3414a7d7ef621bbf7873fef5805950a3837f9057e93921"
+width = 375
+height = 500
+note = "A leafy wall in late summer: dark green lobed leaves and many pale yellow-green cones hanging on thin stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/47126729"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74740278/large.jpg"
+license = "CC BY 4.0"
+author = "Nikita Lavrenov (lavrenik)"
+sha256 = "191d489ed85219abd917cb0539c0484bd6c85d502ab1a76f90e065eb2e1f1b65"
+width = 375
+height = 500
+note = "Leaves from above, three- to five-lobed, saw-toothed, with sunken veins; a shoot tip winds upward beside them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/25307182"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/39184396/large.jpeg"
+license = "CC BY 4.0"
+author = "Attila Oláh (attilaolah)"
+sha256 = "aa40a28e239fc38a3a87bbf28fbc0654a7f900f6095e1e56a2d2e8274402cc73"
+width = 375
+height = 500
+note = "A golden garden form, here for the outline: heart-shaped foot, three deep pointed lobes, coarse teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/179434791"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/312386171/large.jpg"
+license = "CC0 1.0"
+author = "Walter Fertig (walterfertig)"
+sha256 = "46b068f226dc4dc611b1f02a322926d934ae33e6fc12af12b1a06e576784a377"
+width = 375
+height = 500
+note = "Hanging bunches of papery cones with loose overlapping scales, among small, hardly lobed leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/365730276"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/667756544/large.jpg"
+license = "CC BY 4.0"
+author = "Vicky Papuga (cwfvickyp)"
+sha256 = "362907eea2576b14f9b7a9f9de6b2b860922cb9588b40a42472169679923d897"
+width = 376
+height = 500
+note = "A pair of leaves on opposite sides of a joint, on thin stems that wind round each other."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/407374061"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/748604486/large.jpg"
+license = "CC BY 4.0"
+author = "Andreas Schneider (andreass1)"
+sha256 = "a6e671d1c29573a514c2684ca9f87d184233009f07b1b1f5f7129d99cf1918fc"
+width = 375
+height = 500
+note = "October: rusty brown dry cones among old leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/humulus-lupulus/"
+quote = "Height: 15 ft. 0 in. - 20 ft. 0 in. [converted from feet; the lower end is a judgement for a plant on a garden pole: Minnesota Wildflowers gives \"Plant height: 3 to 25 feet\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.914
+max = 1.83
+source = "https://plants.ces.ncsu.edu/plants/humulus-lupulus/"
+quote = "Width: 3 ft. 0 in. - 6 ft. 0 in. [converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Humulus~lupulus"
+quote = "5–12 cm long and wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Humulus~lupulus"
+quote = "5–12 cm long and wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.12
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Humulus~lupulus"
+quote = "petiole 3–12 cm long"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Humulus~lupulus"
+quote = "Female inflorescence 2–5 cm long, cone-like"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 7
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Humulus~lupulus"
+quote = "unlobed or more usually deeply 3–7 lobed"

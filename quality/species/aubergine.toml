@@ -1,0 +1,165 @@
+species = "Solanum melongena"
+genus = "Solanum"
+name = "Aubergine"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Warm-season crop of fields and kitchen gardens in Asia, the Mediterranean and the tropics; full sun, rich soil, plenty of water."
+spacing_m = [0.5, 1.0]
+
+[look]
+habit = "A stout, upright, bushy plant, knee to chest high, with a thick stem, a few strong ascending branches and very large soft grey-green leaves that stand out and hang, so the outline is broad, coarse and open. The heavy fruits hang low inside it, often touching the ground."
+branching = "One woody-based main stem with a few strong side branches at 40 to 50 degrees. Young stems and leaf stalks are covered with grey felt, often flushed dark purple, sometimes with a few prickles."
+bark = "none (felted green to purple stem, woody and grey-brown at the foot)"
+leaves = "Alternate, single, broadly egg-shaped, usually 10 to 25 cm long and two thirds as wide, with a few shallow rounded or blunt lobes along each side, lopsided foot and blunt tip. Thick, soft, matt grey-green, felted on both sides, paler below, with strong pale or purplish veins. Stalk 6 to 10 cm."
+flowers_fruit = "Nodding, violet, star-shaped flowers 3 to 5 cm wide with a cone of yellow anthers, single or a few together. Fruit a large, heavy, very glossy, blackish-purple, pear- to egg-shaped berry of 12 to 25 cm that hangs from a thick stalk under a large green, pointed, often prickly cap."
+seasons = "Annual in cool climates: planted out in May or June, flowers from July, fruit from August until the first frost. In the tropics it lives and bears for one or two years."
+recognise = ["large glossy blackish-purple hanging fruits", "thick green pointed cap on each fruit", "big soft grey-green leaves with a few blunt lobes", "violet star flowers with a yellow cone"]
+confused_with = "Tomato and potato have leaves divided into leaflets; thorn-apple (Datura) has similar leaves but white trumpets and prickly capsules; chili has small, smooth, glossy leaves."
+
+[build]
+closest = "tomato_plant"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Mirror-like skin of the fruit and the felt of the leaves in one plant; the lopsided foot of the leaf."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/92115158"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/152466483/large.jpeg"
+license = "CC BY 4.0"
+author = "Sandra Cellina (cecellina)"
+sha256 = "858920c899c5338235f1a8889f042e317a43941ddfe77b2f461c826ba9e7919e"
+width = 768
+height = 1024
+note = "Ribbed, upright stems with big leaves on long stalks; a long, glossy, blackish-purple fruit hangs from a joint, with a violet flower lower down."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/194706936"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/342326969/large.jpg"
+license = "CC BY 4.0"
+author = "Doug Miller (dougalm)"
+sha256 = "8e3ee3de9e2f79ca9639d568dd85e5123897945908237b203b139e2917be5d74"
+width = 768
+height = 1024
+note = "Young plant in a bed: dark purple, nearly black stems, large leaves standing out on long stalks, violet flowers at the joints."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/2611986"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2920585/large.JPG"
+license = "CC BY-SA 4.0"
+author = "Colin Meurk (meurkc)"
+sha256 = "0196f07422841083e4eeb3dcf8340b4027035945331ace2f37ce631a8c43a4c1"
+width = 1024
+height = 685
+note = "Grown bushes in a garden: broad, rounded, coarse-leaved outline, leafy nearly to the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/317487528"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/573703008/large.jpg"
+license = "CC BY 4.0"
+author = "Иван Пристрем (ivanprst)"
+sha256 = "f93e27b57a6b52be0326a5a26090215ef3fe05186bc390cc15e7b3402d2d2928"
+width = 1024
+height = 768
+note = "One leaf from above: broad egg shape with blunt shallow lobes, matt grey-green, pale midrib and veins, blunt tip."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/187045063"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327016686/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "b0bc2182c454285085dcb199fa86d3a47a8e4aca4be12aa0aa1818ad4bc2caf8"
+width = 768
+height = 1024
+note = "Looking down on a shoot: large lobed leaves round a felted stem, violet flower at a fork."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/265298178"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/476508546/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "aa86d0e4d5ece15cb9f358ec2110a35a786290fc948a7f8eccb99ea1a5d93376"
+width = 1024
+height = 768
+note = "Egg-shaped, mirror-glossy blackish-purple fruit on a bent stalk, under a green pointed cap."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/133494048"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/227390878/large.jpg"
+license = "CC BY 4.0"
+author = "L.J. Lamera (lj_)"
+sha256 = "268762686dce1f78ef84384681a0cad643d6eea2df2d4ecbce9051851028fe21"
+width = 768
+height = 1024
+note = "Violet flower with five broad pointed lobes and a cone of thick yellow anthers."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.4
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Eggplant"
+quote = "It grows 40 to 150 cm (1 ft 4 in to 4 ft 11 in) tall"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.305
+max = 0.914
+source = "https://plants.ces.ncsu.edu/plants/solanum-melongena/"
+quote = "Width: 1 ft. 0 in. - 3 ft. 0 in. [converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://uses.plantnet-project.org/en/Solanum_melongena_(PROTA)"
+quote = "blade ovate to ovate-oblong, 3–25 cm × 2–15 cm [the lower end from https://en.wikipedia.org/wiki/Eggplant: \"10 to 20 cm (4 to 8 in) long and 5 to 10 cm (2 to 4 in) broad\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Solanum_melongena_(PROTA)"
+quote = "blade ovate to ovate-oblong, 3–25 cm × 2–15 cm [the lower end from Wikipedia, as for the length]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://uses.plantnet-project.org/en/Solanum_melongena_(PROTA)"
+quote = "petiole 6–10 cm long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://uses.plantnet-project.org/en/Solanum_melongena_(PROSEA)"
+quote = "3-5 cm in diameter"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.12
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Eggplant"
+quote = "elongated ovoid, 12–25 cm"
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.06
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Eggplant"
+quote = "12–25 cm ... long and 6–9 cm ... broad"

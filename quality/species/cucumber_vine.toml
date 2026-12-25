@@ -1,0 +1,146 @@
+species = "Cucumis sativus"
+genus = "Cucumis"
+name = "Cucumber"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Warm-season crop trailing over open fields or climbing netting in gardens and glasshouses; rich, moist soil in sun."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "A rough, bristly vine that trails over the soil, with five-cornered leaves held up on long stalks in a loose, shin- to knee-high cover, yellow flowers among them and green fruits lying below. The field form without support is shown."
+branching = "A few angular, bristly stems run out from the root, sparingly branched. At each joint a leaf, one unbranched spring-like tendril, and yellow flowers: males in bunches, females single on a small prickly fruit."
+bark = "none (green, angled, bristly stem)"
+leaves = "Broadly triangular to five-cornered, 7 to 20 cm long and 7 to 15 cm wide, deep narrow notch at the stalk, three to five shallow pointed lobes with the end one longest, finely toothed edge; rough, dull mid-green, wrinkled between the veins. Stalk 5 to 20 cm."
+flowers_fruit = "Yellow, five-lobed, wrinkled flowers 2.5 to 4 cm wide. Fruit cylindrical, straight or slightly curved, dark green with paler lines at the end, warty when young, here 15 to 25 cm long and 4 to 5 cm thick."
+seasons = "Annual. Sown May, flowers from late June, fruit July to September; leaves mildew and die in September."
+recognise = ["long, dark green, warty, cylindrical fruit", "five-cornered, pointed, rough leaves", "small yellow five-lobed flowers in the leaf axils", "single unbranched coiled tendrils"]
+confused_with = "Melon (Cucumis melo) has rounder, hardly cornered leaves and round fruit; watermelon has deeply cut leaves; pumpkin has much larger leaves and flowers and branched tendrils."
+
+[build]
+closest = "pumpkin_vine"
+parts = ["stem", "leaf", "flower", "fruit", "tendril"]
+hard = "Fruit lying on the soil under the leaves, and coiled tendrils on a trailing vine."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/62246212"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/99705335/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "kiwikki (kiwikki)"
+sha256 = "114f9112509b026ac4bb5b4068e475c366f6005ba37ad829c11c7646bf2f51fc"
+width = 375
+height = 500
+note = "A small plant in a bed: large angular leaves held flat on their stalks, one above the other, shoot tip on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/252664469"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/452333466/large.jpeg"
+license = "CC0 1.0"
+author = "Enmanuel Fortuna (enmanuel12259)"
+sha256 = "15aedfa11ffdadc4238c4d858ad88d23967cd01aa0af175c5bdda9d4d7797fee"
+width = 375
+height = 500
+note = "Bed covered by trailing plants: broad five-cornered leaves with sunken veins, all at much the same height."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/23028169"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/38477438/large.jpg"
+license = "CC0 1.0"
+author = "螯蝦 (ksf)"
+sha256 = "58684251bb98e92cc34ca4c08a56b8b2540f33cf5513c01fa2e770812f911838"
+width = 407
+height = 500
+note = "Leaves from above: heart-shaped foot, shallow corners, a short pointed end and very small teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/300157097"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/540796375/large.jpg"
+license = "CC0 1.0"
+author = "Евгения (evgeniya2301)"
+sha256 = "a81b78dd495cef9d92795b833bcd70373682e698764aa408585622579a0af055"
+width = 225
+height = 500
+note = "Hanging fruit: long, blunt, dark green with small pale warts, turning pale toward the end."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/57261105"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/91320161/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Sebastian (data_nerd)"
+sha256 = "ca9a34cc8ba58586c98d90d92ed2a6a7e1dc1371781d5ab643fa7c94e420e23c"
+width = 375
+height = 500
+note = "Yellow flower with five pointed lobes on a bristly shoot."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/172895909"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/300196955/large.jpeg"
+license = "CC BY 4.0"
+author = "Bob Dodge (bob-dodge)"
+sha256 = "097292eb8f07ffdde6e8404d991bf2b70c5cf18261988287b674900ddd829833"
+width = 445
+height = 500
+note = "Angled, pale green vine with stiff white bristles, a warty young fruit below its flower and a coiled tendril."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.203
+max = 0.457
+source = "https://plants.ces.ncsu.edu/plants/cucumis-sativus/"
+quote = "Height: 0 ft. 8 in. - 1 ft. 6 in. [converted from feet; trailing, without support]"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.914
+max = 2.44
+source = "https://plants.ces.ncsu.edu/plants/cucumis-sativus/"
+quote = "Width: 3 ft. 0 in. - 8 ft. 0 in. [converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Cucumis_sativus_(PROTA)"
+quote = "blade triangular-ovate in outline, 7–20 cm × 7–15 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://uses.plantnet-project.org/en/Cucumis_sativus_(PROTA)"
+quote = "blade triangular-ovate in outline, 7–20 cm × 7–15 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://uses.plantnet-project.org/en/Cucumis_sativus_(PROTA)"
+quote = "petiole 5–20 cm long"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Cucumis_sativus_(PROSEA)"
+quote = "2.5-4 cm in diameter, yellow"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.12
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Cucumis_sativus_(PROTA)"
+quote = "globose to cylindrical berry up to over 30 cm long [the lower end is a judgement; PROSEA gives \"15-25 cm long\" for slicing cucumbers]"

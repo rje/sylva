@@ -1,0 +1,105 @@
+# Sylva Species Recipe — Onion (Allium cepa) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/bulb_onion.toml.
+id = "bulb_onion"
+display_name = "Onion (Allium cepa)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 6011
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.42
+
+[growth]
+height = 0.43                      # top of the tallest stem (m)
+crown_radius = 0.2
+crown_base = 0.0
+trunk_radius = 0.0085                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 1.1
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.3, 0.36, 0.17]
+crevice_color = [0.165, 0.198, 0.0935]
+upper_color = [0.3, 0.36, 0.17]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.36
+leaf_width = 0.0145
+twig_length = 0.3
+summer_color = [0.075, 0.135, 0.075]
+spring_color = [0.08, 0.155, 0.075]
+autumn_color = [0.26, 0.22, 0.09]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# Hollow blue-green leaves in a flat fan on a pale neck; the round papery bulb sits half out of the soil from summer on.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.42, 0.29, 0.11]
+ripe_dry = 0.65
+foot = 0.0
+veins = [0.0, 0.0, 0.0]
+
+[forb.leaf.tube]
+rolled = true
+outline = [[0.0, 0.0, 0.70], [0.12, 0.12, 0.92], [0.30, 0.30, 1.0], [0.60, 0.60, 0.74], [0.85, 0.85, 0.34], [1.0, 1.0, 0.03]]
+bend = 34.0
+late = 1.4
+twist = 6.0
+grid = [16, 4]
+[forb.leaf.kinked]                # bent over sharply half way
+size = [1.05, 0.95]
+rolled = true
+outline = [[0.0, 0.0, 0.70], [0.12, 0.12, 0.92], [0.30, 0.30, 1.0], [0.60, 0.60, 0.70], [0.85, 0.85, 0.32], [1.0, 1.0, 0.03]]
+bend = 128.0
+late = 1.7
+twist = 6.0
+grid = [18, 4]
+
+[[forb.stem]]                     # the neck
+count = 1.0
+height = [0.240, 0.250]
+radius = [1.0, 0.72]
+color = [0.36, 0.40, 0.22]
+tip_color = [0.18, 0.26, 0.12]
+lean = [0.0, 3.0]
+bow = 2.0
+crooked = 0.0
+always = true
+variants = 3
+leaves = [
+  { leaf = "tube", count = 6.0, order = "ranks", span = [0.90, 1.0], rise = [56.0, 88.0], scale = [0.92, 1.05, 0.80] },
+  { leaf = "kinked", count = 2.0, order = "ranks", span = [0.86, 0.94], rise = [50.0, 66.0], scale = [0.95, 1.0, 1.0] },
+]
+[[forb.stem.head]]
+kind = "single"
+open = "bulb"
+bud = "bulb"
+fruit = "bulb"
+
+[forb.bloom.bulb]                 # measured down from the top of the neck
+[[forb.bloom.bulb.solid]]
+profile = [[0.0040, -0.1220], [0.0180, -0.1200], [0.0310, -0.1080], [0.0375, -0.0900], [0.0385, -0.0760], [0.0350, -0.0600], [0.0260, -0.0470], [0.0160, -0.0380], [0.0105, -0.0280], [0.0092, -0.0140], [0.0080, -0.0100]]
+sides = 28
+ribs = [16.0, 0.022]
+color = [0.27, 0.085, 0.018]
+top_color = [0.30, 0.18, 0.06]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.40, 0.46]
+leaf_length = [0.30, 0.385]
+leaf_width = [0.0125, 0.0165]

@@ -1,0 +1,157 @@
+species = "Linum usitatissimum"
+genus = "Linum"
+name = "Common flax"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Known only as a crop: sown thickly in fields in cool, moist climates for fibre and for linseed."
+spacing_m = [0.02, 0.1]
+
+[look]
+habit = "A slim, upright, wand-like annual, knee to waist high, bare of side branches below and forking into a loose, flat-topped spray of thin flower stalks at the top. In a field it stands as an even, waving, grey-green sea with a sky-blue sheen. Shown as a small tuft of plants."
+branching = "One very thin, round, stiff stem per plant, 1 to 4 mm thick, forked only in the upper quarter; flowers stand at the ends on thin upright stalks."
+bark = "none (smooth grey-green stem, straw-yellow when ripe)"
+leaves = "Alternate, without stalk, narrow lance-shaped, 2 to 4 cm long and 2 to 5 mm wide, pointing up along the stem, smooth, smooth-edged, dull grey-green, with three veins."
+flowers_fruit = "Flat, saucer-shaped flowers 2 to 3 cm wide with five broad, pale sky-blue petals with darker veins and a small blue centre; each is open for one morning. Round seed capsules of 5 to 10 mm with a small point, green and then golden brown, stand upright on their stalks."
+seasons = "Sown March to April, flowers June to July, capsules from July, straw-yellow and pulled in August."
+recognise = ["sky-blue flowers with five round petals", "round, pea-sized capsules on thin upright stalks", "very thin straight stems, branched only at the top", "small narrow grey-green leaves all up the stem"]
+confused_with = "Perennial flax (Linum perenne) has many arching stems from one rootstock and drooping capsules; cornflower has fringed heads; chicory has toothed leaves and flowers without stalks."
+
+[build]
+closest = "cornflower"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Wire-thin stems and stalks that must hold together at a distance."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/225374767"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/399570141/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "6b66c53c57b29656b678914ea7defc6dffbac47fb2e4f2a66b938e29db2f48b7"
+width = 500
+height = 375
+note = "A dense bed: thin, straight, unbranched stems, bare and yellowish below, with flowers in one layer at the top. White-flowered kind."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/180743114"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/314897048/large.jpg"
+license = "CC BY 4.0"
+author = "Dennis Lausch (dennis_perennis)"
+sha256 = "75a84f8bd00c8e9f3545a17227e150c83dcead9fb3e55b7520b4fa6311538418"
+width = 375
+height = 500
+note = "A single plant at a wall: a few thin stems from one root, set with narrow leaves, buds and one blue flower on top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/363823614"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/664153008/large.jpg"
+license = "CC0 1.0"
+author = "Laurie Brooks (laurie254)"
+sha256 = "e4b9b1b89ad58d71f3a048c226f3bcd7087cddf7a22d3a1f1407b622a71987dd"
+width = 249
+height = 500
+note = "Shoot before white paper: narrow, pointed, smooth-edged leaves without stalks, one at a time along the stem."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/263087887"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/472567224/large.jpg"
+license = "CC BY 4.0"
+author = "GEN2050 (gen2050)"
+sha256 = "0048c8e3222163f0ca31bface459edda2aee0f8d21da21f2d6557c2aeae483ee"
+width = 375
+height = 500
+note = "Loosely forked top: pale blue flowers and round, pointed, green capsules on thin stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/128840213"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/218879442/large.jpeg"
+license = "CC BY 4.0"
+author = "Anatoliy Ananin (anatolii_ananin)"
+sha256 = "4726c358f5bd3c30bf5d69e76712d5ffa30d15ec732ba8d428e5b9e31df95977"
+width = 375
+height = 500
+note = "Pale blue funnel-shaped flower from the side and green capsules held up above it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/343548485"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/625826848/large.jpg"
+license = "CC0 1.0"
+author = "Anne Parsons (truthseqr)"
+sha256 = "11cc65f32a01ed4fc2a9c8dd2af072cf5d48ae5d5cf19fe2f1fb3d26a1fd16b1"
+width = 500
+height = 500
+note = "Flower from the front: five petals, violet-blue with darker lines toward the middle."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/132810818"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/226125898/large.jpeg"
+license = "CC BY 4.0"
+author = "Yurii Basov (yurii_basov)"
+sha256 = "f4ac445d7f56d459e5a1d0e2845e20791c160958178ddc6c5eaef415f59dcb83"
+width = 225
+height = 500
+note = "Ripe field in late August: golden-brown stems and round capsules, no leaves left."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.2
+source = "https://en.wikipedia.org/wiki/Flax"
+quote = "Cultivated flax plants grow to 1.2 m (4 ft) tall [the lower end from the Flora of New South Wales: \"mostly 30–80 cm high\"]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.001
+max = 0.004
+source = "https://uses.plantnet-project.org/en/Linum_usitatissimum_(PROSEA)"
+quote = "up to 120 cm × 4 mm [only the upper end is published; the lower one is a judgement]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Flax"
+quote = "slender lanceolate , 2–4 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.002
+max = 0.005
+source = "https://uses.plantnet-project.org/en/Linum_usitatissimum_(PROSEA)"
+quote = "(10-)25-35(-50) mm × (2-)3-5 mm"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://uses.plantnet-project.org/en/Linum_usitatissimum_(PROSEA)"
+quote = "flowers bisexual, 2-3 cm in diameter [the lower end from Wikipedia: \"15–25 mm in diameter\"]"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.01
+max = 0.035
+source = "https://uses.plantnet-project.org/en/Linum_usitatissimum_(PROSEA)"
+quote = "pedicel erect, 1-3.5 cm long"
+
+[[trait]]
+name = "capsule_diameter"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://uses.plantnet-project.org/en/Linum_usitatissimum_(PROSEA)"
+quote = "Fruit a globose capsule, 7-10 mm in diameter [the lower end from Wikipedia: \"round, dry capsule 5–9 mm in diameter\"]"
