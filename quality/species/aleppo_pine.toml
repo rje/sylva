@@ -105,7 +105,8 @@ unit = "m"
 min = 15.0
 max = 25.0
 source = "https://en.wikipedia.org/wiki/Pinus_halepensis"
-quote = "Pinus halepensis is a small to medium-sized tree, 15–25 metres (49–82 feet) tall, with a trunk diameter up to 60 centimetres (24 inches), exceptionally up to 1 m (3 ft 3 in). [Also https://www.conifers.org/pi/Pinus_halepensis.php: \"Trees 15–25 m tall and up to 150 cm dbh.\"]"
+# Also https://www.conifers.org/pi/Pinus_halepensis.php: "Trees 15–25 m tall and up to 150 cm dbh."
+quote = "Pinus halepensis is a small to medium-sized tree, 15–25 metres (49–82 feet) tall, with a trunk diameter up to 60 centimetres (24 inches), exceptionally up to 1 m (3 ft 3 in)."
 
 [[trait]]
 name = "needle_length"
@@ -137,7 +138,8 @@ unit = "m"
 min = 0.02
 max = 0.07
 source = "https://www.conifers.org/pi/Pinus_halepensis.php"
-quote = "at maturity ovoid, pendant, 6–12 × 4–7 cm [Also https://en.wikipedia.org/wiki/Pinus_halepensis: \"2–3 cm (3⁄4–1+1⁄4 in) broad at the base when closed ... The cones open 5–8 cm (2–3+1⁄4 in) wide\"; the range runs from closed to ripe]"
+# Also https://en.wikipedia.org/wiki/Pinus_halepensis: "2–3 cm (3⁄4–1+1⁄4 in) broad at the base when closed ... The cones open 5–8 cm (2–3+1⁄4 in) wide"; the range runs from closed to ripe
+quote = "at maturity ovoid, pendant, 6–12 × 4–7 cm"
 
 [[trait]]
 name = "cone_stalk_length"
@@ -153,4 +155,5 @@ unit = "m"
 min = 4.0
 max = 6.0
 source = "https://worldfloradb.net/plants/pinus-halepensis-mill"
-quote = "It grows to 12-20 m high and spreads to 4-6 m across. [Note: this fits trees that stand close; free-standing ones in the photos are wider, up to about two thirds of their height. No other published width was found.]"
+# This fits trees that stand close; free-standing ones in the photos are wider, up to about two thirds of their height. No other published width was found.
+quote = "It grows to 12-20 m high and spreads to 4-6 m across."

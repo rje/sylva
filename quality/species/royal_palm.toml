@@ -110,7 +110,8 @@ unit = "m"
 min = 2.4
 max = 4.0
 source = "https://en.wikipedia.org/wiki/Roystonea_regia"
-quote = "Trees have about 15 leaves which can be up to 4 m (13 ft) long. [The minimum is from https://research.fs.usda.gov/download/treesearch/43219.pdf: \"blade 2.4 to 3.7 m long\"; NYBG gives \"rachis ca. 4 m long\"]"
+# The minimum is from https://research.fs.usda.gov/download/treesearch/43219.pdf: "blade 2.4 to 3.7 m long"; NYBG gives "rachis ca. 4 m long"
+quote = "Trees have about 15 leaves which can be up to 4 m (13 ft) long."
 
 [[trait]]
 name = "pinna_length"
@@ -134,7 +135,8 @@ unit = "m"
 min = 1.0
 max = 3.0
 source = "https://research.fs.usda.gov/download/treesearch/43219.pdf"
-quote = "trunk is encased in a green column of leaf sheaths 1 to 3 m [Also https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906: \"crownshaft ca. 2 m long\"]"
+# Also https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906: "crownshaft ca. 2 m long"
+quote = "trunk is encased in a green column of leaf sheaths 1 to 3 m"
 
 [[trait]]
 name = "leaves"
@@ -142,7 +144,8 @@ unit = "count"
 min = 15
 max = 18
 source = "https://tropical.theferns.info/viewtropical.php?id=Roystonea+regia"
-quote = "it is topped by a crown of 15 - 18 leaves [Also https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906: \"Leaves ca. 15\"]"
+# Also https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906: "Leaves ca. 15"
+quote = "it is topped by a crown of 15 - 18 leaves"
 
 [[trait]]
 name = "fruit_length"

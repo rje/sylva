@@ -94,7 +94,8 @@ unit = "m"
 min = 3.0
 max = 6.1
 source = "https://plants.ces.ncsu.edu/plants/bougainvillea-glabra/"
-quote = "Height: 10 ft. 0 in. - 20 ft. 0 in. [Note: converted from feet, supported. Also https://en.wikipedia.org/wiki/Bougainvillea_glabra: \"an evergreen, climbing shrub that usually grows 3–3.5 m (10–12 ft) tall, occasionally up to 9 m (30 ft)\"]"
+# Converted from feet, supported. Also https://en.wikipedia.org/wiki/Bougainvillea_glabra: "an evergreen, climbing shrub that usually grows 3–3.5 m (10–12 ft) tall, occasionally up to 9 m (30 ft)"
+quote = "Height: 10 ft. 0 in. - 20 ft. 0 in."
 
 [[trait]]
 name = "crown_width"
@@ -102,7 +103,8 @@ unit = "m"
 min = 1.83
 max = 3.7
 source = "https://plants.ces.ncsu.edu/plants/bougainvillea-glabra/"
-quote = "Width: 6 ft. 0 in. - 10 ft. 0 in. [Same page, spacing: \"6-feet-12 feet\"; converted from feet, 12 feet taken as the maximum]"
+# Same page, spacing: "6-feet-12 feet"; converted from feet, 12 feet taken as the maximum
+quote = "Width: 6 ft. 0 in. - 10 ft. 0 in."
 
 [[trait]]
 name = "leaf_length"
@@ -126,7 +128,8 @@ unit = "m"
 min = 0.003
 max = 0.023
 source = "https://en.wikipedia.org/wiki/Bougainvillea_glabra"
-quote = "The leaves have a 3–10-millimetre-long (1⁄8–3⁄8 in) stem. [Maximum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: \"Petiole 0.6-2.3 cm long\"]"
+# Maximum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: "Petiole 0.6-2.3 cm long"
+quote = "The leaves have a 3–10-millimetre-long (1⁄8–3⁄8 in) stem."
 
 [[trait]]
 name = "bract_length"
@@ -134,7 +137,8 @@ unit = "m"
 min = 0.024
 max = 0.055
 source = "https://floraseries.landcareresearch.co.nz/documents/16788201-502a-4b0c-ab96-f2f0e80f5a7f"
-quote = "Bracts 3.5-5.5 × 3-4 cm, broadly oblong-ovate, magenta, papery [Minimum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: \"2.4-5.2 x 1.7-3.9 cm\". Wikipedia's 65-90 mm is far more than the floras give and was not used]"
+# Minimum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: "2.4-5.2 x 1.7-3.9 cm". Wikipedia's 65-90 mm is far more than the floras give and was not used
+quote = "Bracts 3.5-5.5 × 3-4 cm, broadly oblong-ovate, magenta, papery"
 
 [[trait]]
 name = "bract_width"
@@ -142,7 +146,8 @@ unit = "m"
 min = 0.017
 max = 0.04
 source = "https://floraseries.landcareresearch.co.nz/documents/16788201-502a-4b0c-ab96-f2f0e80f5a7f"
-quote = "Bracts 3.5-5.5 × 3-4 cm [Minimum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: \"2.4-5.2 x 1.7-3.9 cm\"]"
+# Minimum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: "2.4-5.2 x 1.7-3.9 cm"
+quote = "Bracts 3.5-5.5 × 3-4 cm"
 
 [[trait]]
 name = "spine_length"

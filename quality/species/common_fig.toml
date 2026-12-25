@@ -94,7 +94,8 @@ unit = "m"
 min = 3.0
 max = 10.0
 source = "https://worldfloradb.net/plants/ficus-carica-l"
-quote = "Shrubs, 3-10 m tall, many branched. [Also https://en.wikipedia.org/wiki/Common_fig: \"grows up to 7–10 m (23–33 ft) tall, with smooth white bark\"]"
+# Also https://en.wikipedia.org/wiki/Common_fig: "grows up to 7–10 m (23–33 ft) tall, with smooth white bark"
+quote = "Shrubs, 3-10 m tall, many branched."
 
 [[trait]]
 name = "crown_width"
@@ -102,7 +103,8 @@ unit = "m"
 min = 3.0
 max = 9.2
 source = "https://plants.ces.ncsu.edu/plants/ficus-carica/"
-quote = "quickly grows to a mature size of 10 to 30 feet tall and wide with a rounded habit [Note: converted from feet]"
+# Converted from feet
+quote = "quickly grows to a mature size of 10 to 30 feet tall and wide with a rounded habit"
 
 [[trait]]
 name = "leaf_length"
@@ -110,7 +112,8 @@ unit = "m"
 min = 0.10
 max = 0.20
 source = "https://worldfloradb.net/plants/ficus-carica-l"
-quote = "leaf blade broadly ovate, usually with 3-5 ovate lobes, 10-20 × 10-20 cm, thickly papery [Also https://www.treesandshrubsonline.org/articles/ficus/ficus-carica/: \"three- or five-lobed, 4 to 8 in. or even more in length and width\"]"
+# Also https://www.treesandshrubsonline.org/articles/ficus/ficus-carica/: "three- or five-lobed, 4 to 8 in. or even more in length and width"
+quote = "leaf blade broadly ovate, usually with 3-5 ovate lobes, 10-20 × 10-20 cm, thickly papery"
 
 [[trait]]
 name = "leaf_width"
@@ -126,7 +129,8 @@ unit = "m"
 min = 0.02
 max = 0.12
 source = "https://worldfloradb.net/plants/ficus-carica-l"
-quote = "petiole 4-12 cm long, puberulous [Same page, another flora: \"petiole strong, 2-5 cm\"; the range covers both. Also https://www.treesandshrubsonline.org/articles/ficus/ficus-carica/: \"stalk 1 to 4 in. long\"]"
+# Same page, another flora: "petiole strong, 2-5 cm"; the range covers both. Also https://www.treesandshrubsonline.org/articles/ficus/ficus-carica/: "stalk 1 to 4 in. long"
+quote = "petiole 4-12 cm long, puberulous"
 
 [[trait]]
 name = "leaf_lobes"
@@ -150,4 +154,5 @@ unit = "m"
 min = 0.6
 max = 0.9
 source = "https://www.treesandshrubsonline.org/articles/ficus/ficus-carica/"
-quote = "forming in the south of Europe and in the East a short, rugged trunk 2 to 3 ft in diameter, and a low, spreading head of branches [Note: converted from feet; this is an old single-trunked tree, younger ones and those with several stems are thinner]"
+# Converted from feet; this is an old single-trunked tree, younger ones and those with several stems are thinner
+quote = "forming in the south of Europe and in the East a short, rugged trunk 2 to 3 ft in diameter, and a low, spreading head of branches"

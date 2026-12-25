@@ -94,7 +94,8 @@ unit = "m"
 min = 3.0
 max = 9.0
 source = "https://worldfloradb.net/plants/aloidendron-dichotomum-masson-klopper-gideon-f-sm"
-quote = "Trees 3-9 m tall, with many dichotomous branches. [Also https://treesa.org/?p=10899: \"This impressive Tree may reach 7m high but is usually 5m or less.\"]"
+# Also https://treesa.org/?p=10899: "This impressive Tree may reach 7m high but is usually 5m or less."
+quote = "Trees 3-9 m tall, with many dichotomous branches."
 
 [[trait]]
 name = "leaf_length"

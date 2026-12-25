@@ -110,7 +110,8 @@ unit = "m"
 min = 0.25
 max = 0.75
 source = "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=442"
-quote = "petiole up to 1 m long, hollow, greenish or purplish-green; lamina orbicular, 25-75 cm in diameter, palmate, deeply 7-lobed [Also https://en.wikipedia.org/wiki/Papaya: \"The leaves are large, 50–70 cm (20–28 in) in diameter, deeply palmately lobed, with seven lobes.\"]"
+# Also https://en.wikipedia.org/wiki/Papaya: "The leaves are large, 50–70 cm (20–28 in) in diameter, deeply palmately lobed, with seven lobes."
+quote = "petiole up to 1 m long, hollow, greenish or purplish-green; lamina orbicular, 25-75 cm in diameter, palmate, deeply 7-lobed"
 
 [[trait]]
 name = "petiole_length"
@@ -118,7 +119,8 @@ unit = "m"
 min = 0.30
 max = 1.0
 source = "https://worldfloradb.net/plants/carica-papaya-l"
-quote = "petioles 30-90 cm long, hollow [Same page, Flora of China: \"Petiole hollow, 60-100 cm\"; the range covers both]"
+# Same page, Flora of China: "Petiole hollow, 60-100 cm"; the range covers both
+quote = "petioles 30-90 cm long, hollow"
 
 [[trait]]
 name = "leaf_lobes"
@@ -126,7 +128,8 @@ unit = "count"
 min = 5
 max = 11
 source = "https://worldfloradb.net/plants/carica-papaya-l"
-quote = "palmately lobed (7-11 lobes) [Same page, another flora: \"shallowly to deeply palmately 5-9-lobed\"; most sources say seven]"
+# Same page, another flora: "shallowly to deeply palmately 5-9-lobed"; most sources say seven
+quote = "palmately lobed (7-11 lobes)"
 
 [[trait]]
 name = "fruit_length"
@@ -142,4 +145,5 @@ unit = "m"
 min = 0.05
 max = 0.30
 source = "https://en.wikipedia.org/wiki/Papaya"
-quote = "about 15–45 cm (6–17+3⁄4 in) long and 10–30 cm (4–11+3⁄4 in) in diameter [The minimum is from https://worldfloradb.net/plants/carica-papaya-l: \"5-45 x 5-15 cm\"]"
+# The minimum is from https://worldfloradb.net/plants/carica-papaya-l: "5-45 x 5-15 cm"
+quote = "about 15–45 cm (6–17+3⁄4 in) long and 10–30 cm (4–11+3⁄4 in) in diameter"

@@ -102,7 +102,8 @@ unit = "m"
 min = 2.0
 max = 8.0
 source = "https://en.wikipedia.org/wiki/Plumeria_rubra"
-quote = "grows as a spreading shrub or small tree to a height of 2–8 m (5–25 ft) and similar width [Note: the source says the width is similar to the height]"
+# The source says the width is similar to the height
+quote = "grows as a spreading shrub or small tree to a height of 2–8 m (5–25 ft) and similar width"
 
 [[trait]]
 name = "leaf_length"
@@ -110,7 +111,8 @@ unit = "m"
 min = 0.14
 max = 0.42
 source = "https://worldfloradb.net/plants/plumeria-rubra-l"
-quote = "leaf blade elliptic to very narrowly so, 14-30 X 6-8 cm [Maximum from https://ntbg.org/database/plants/detail/plumeria-rubra: \"10-42 cm long and 4-14 cm wide\"]"
+# Maximum from https://ntbg.org/database/plants/detail/plumeria-rubra: "10-42 cm long and 4-14 cm wide"
+quote = "leaf blade elliptic to very narrowly so, 14-30 X 6-8 cm"
 
 [[trait]]
 name = "leaf_width"
@@ -118,7 +120,8 @@ unit = "m"
 min = 0.06
 max = 0.14
 source = "https://worldfloradb.net/plants/plumeria-rubra-l"
-quote = "leaf blade elliptic to very narrowly so, 14-30 X 6-8 cm [Maximum from https://ntbg.org/database/plants/detail/plumeria-rubra: \"10-42 cm long and 4-14 cm wide\"]"
+# Maximum from https://ntbg.org/database/plants/detail/plumeria-rubra: "10-42 cm long and 4-14 cm wide"
+quote = "leaf blade elliptic to very narrowly so, 14-30 X 6-8 cm"
 
 [[trait]]
 name = "petiole_length"

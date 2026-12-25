@@ -94,7 +94,8 @@ unit = "m"
 min = 0.9
 max = 3.05
 source = "https://plants.ces.ncsu.edu/plants/cycas-revoluta/"
-quote = "This evergreen can range in size from 3-10 feet and 3-10 feet wide. [Note: converted from feet. Very old plants reach 6 to 8 m by https://en.wikipedia.org/wiki/Cycas_revoluta]"
+# Converted from feet. Very old plants reach 6 to 8 m by https://en.wikipedia.org/wiki/Cycas_revoluta
+quote = "This evergreen can range in size from 3-10 feet and 3-10 feet wide."
 
 [[trait]]
 name = "crown_width"
@@ -102,7 +103,8 @@ unit = "m"
 min = 0.9
 max = 3.05
 source = "https://plants.ces.ncsu.edu/plants/cycas-revoluta/"
-quote = "This evergreen can range in size from 3-10 feet and 3-10 feet wide. [Note: converted from feet]"
+# Converted from feet
+quote = "This evergreen can range in size from 3-10 feet and 3-10 feet wide."
 
 [[trait]]
 name = "trunk_diameter"
@@ -126,7 +128,8 @@ unit = "m"
 min = 0.08
 max = 0.20
 source = "https://en.wikipedia.org/wiki/Cycas_revoluta"
-quote = "The crowded, stiff, narrow leaflets are 8–18 cm (3.1–7.1 in) long and have strongly recurved or revolute edges. [Maximum from https://worldfloradb.net/plants/cycas-revoluta-thunb: \"10-20 cm × 4-7 mm\"]"
+# Maximum from https://worldfloradb.net/plants/cycas-revoluta-thunb: "10-20 cm × 4-7 mm"
+quote = "The crowded, stiff, narrow leaflets are 8–18 cm (3.1–7.1 in) long and have strongly recurved or revolute edges."
 
 [[trait]]
 name = "pinna_width"
@@ -158,4 +161,5 @@ unit = "m"
 min = 0.06
 max = 0.20
 source = "https://en.wikipedia.org/wiki/Cycas_revoluta"
-quote = "The petiole or stems of the sago cycad are 6–10 cm (2.4–3.9 in) long and have small protective barbs. [Maximum from https://worldfloradb.net/plants/cycas-revoluta-thunb: \"petiole subtetragonal in cross section, 10-20 cm\"]"
+# Maximum from https://worldfloradb.net/plants/cycas-revoluta-thunb: "petiole subtetragonal in cross section, 10-20 cm"
+quote = "The petiole or stems of the sago cycad are 6–10 cm (2.4–3.9 in) long and have small protective barbs."

@@ -94,7 +94,8 @@ unit = "m"
 min = 18.0
 max = 30.0
 source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=972"
-quote = "An unbranched, evergreen palm, reaching a height of 18-30 m with a stout trunk, up to 22-75 cm in diameter, covered with persistent leaf bases. [Note: this is what old palms reach. Planted palms are felled at about 25 years, much lower; by https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA) the stem grows \"20–75 cm per year\"]"
+# This is what old palms reach. Planted palms are felled at about 25 years, much lower; by https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA) the stem grows "20–75 cm per year"
+quote = "An unbranched, evergreen palm, reaching a height of 18-30 m with a stout trunk, up to 22-75 cm in diameter, covered with persistent leaf bases."
 
 [[trait]]
 name = "trunk_diameter"
@@ -110,7 +111,8 @@ unit = "m"
 min = 3.0
 max = 8.0
 source = "https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA)"
-quote = "Leaves arranged spirally, pinnately compound, up to 8 m long, sheathing [The minimum is from https://en.wikipedia.org/wiki/Elaeis_guineensis: \"The leaves are pinnate and reach 3–5 m (10–16+1⁄2 ft) long.\"]"
+# The minimum is from https://en.wikipedia.org/wiki/Elaeis_guineensis: "The leaves are pinnate and reach 3–5 m (10–16+1⁄2 ft) long."
+quote = "Leaves arranged spirally, pinnately compound, up to 8 m long, sheathing"
 
 [[trait]]
 name = "pinna_length"

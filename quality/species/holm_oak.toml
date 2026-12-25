@@ -94,7 +94,8 @@ unit = "m"
 min = 15.0
 max = 28.0
 source = "https://www.treesandshrubsonline.org/articles/quercus/quercus-ilex/"
-quote = "Evergreen tree or shrub, 15–30 m in height, to over 2 m dbh [Also https://en.wikipedia.org/wiki/Quercus_ilex: \"attaining in favourable places a height of 21–28 metres (69–92 feet)\"; the lower maximum is used]"
+# Also https://en.wikipedia.org/wiki/Quercus_ilex: "attaining in favourable places a height of 21–28 metres (69–92 feet)"; the lower maximum is used
+quote = "Evergreen tree or shrub, 15–30 m in height, to over 2 m dbh"
 
 [[trait]]
 name = "crown_width"
@@ -102,7 +103,8 @@ unit = "m"
 min = 15.0
 max = 28.0
 source = "https://en.wikipedia.org/wiki/Quercus_ilex"
-quote = "attaining in favourable places a height of 21–28 metres (69–92 feet), and developing in open situations a huge head of densely leafy branches as much across [Note: the source says the head is as wide as the tree is tall; applied to the height range above. Also https://worldfloradb.net/plants/quercus-ilex-l: \"It grows to 20-25 m tall and spreads 18-22 m wide.\"]"
+# The source says the head is as wide as the tree is tall; applied to the height range above. Also https://worldfloradb.net/plants/quercus-ilex-l: "It grows to 20-25 m tall and spreads 18-22 m wide."
+quote = "attaining in favourable places a height of 21–28 metres (69–92 feet), and developing in open situations a huge head of densely leafy branches as much across"
 
 [[trait]]
 name = "leaf_length"
@@ -134,7 +136,8 @@ unit = "m"
 min = 0.012
 max = 0.035
 source = "https://en.wikipedia.org/wiki/Quercus_ilex"
-quote = "they are usually 12–20 mm long in the UK [Also https://worldfloradb.net/plants/quercus-ilex-l: \"acorns 2 - 3.5 cm long\"; the range covers both]"
+# Also https://worldfloradb.net/plants/quercus-ilex-l: "acorns 2 - 3.5 cm long"; the range covers both
+quote = "they are usually 12–20 mm long in the UK"
 
 [[trait]]
 name = "side_vein_pairs"
