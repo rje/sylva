@@ -1,0 +1,148 @@
+species = "Taxus baccata"
+genus = "Taxus"
+name = "English yew"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Shade of beech and oak woods, chalk slopes and cliffs across Europe; planted for centuries in churchyards, hedges and gardens."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "A low, broad, very dark, dense dome, about as wide as tall or wider, on a short, thick, fluted trunk that divides low down; often several stems grown together. Foliage reaches down to the ground in the open. Young trees are loose broad cones; old ones wide, irregular, often hollow. In shade it is thin and tiered."
+branching = "Many limbs, starting low, level to rising, with long drooping side twigs. The young shoots are green, set irregularly from side to side in loose flat sprays."
+bark = "Thin, red-brown to purple-brown, peeling in long strips and flakes, with fresh red patches below; trunk deeply fluted and knotted, with small shoots on it."
+leaves = "Evergreen flat needles, 1 to 3.5 cm long and 2 to 3 mm wide, soft, pointed but not prickly, slightly curved, on a short stalk that runs down the shoot. Set round the shoot but twisted into two level rows; upright shoots carry them all round. Very dark shiny green above, dull yellowish-green below without white bands; new growth in May bright yellow-green."
+flowers_fruit = "February to April: small round yellowish male cones below the shoots, which shed clouds of pollen, on male trees. August to October, on female trees only: one seed in a soft, open, bright red cup about 1 cm wide, scattered along the shoots."
+seasons = "Evergreen, almost black-green in winter. February to April: pollen. May to June: pale yellow-green new tips. August to October: red fruit on female trees."
+recognise = ["Very dark, dense, broad dome", "Flat soft needles in two rows, pale green without white bands below", "Bright red, open, berry-like cups in autumn", "Thick, fluted, red-brown trunk with peeling flakes, divided low"]
+confused_with = "Silver fir and hemlock (white bands below, woody cones, one straight trunk); coast redwood (taller, soft thick bark, needles with white bands); Irish yew is the narrow upright garden form of this species."
+
+[build]
+closest = "western_red_cedar"
+parts = ["trunk", "needle", "fruit"]
+hard = "A conifer that is not a cone: a broad, low, forking tree with flat needle sprays. Fluted, multiple trunk. Red cups with a visible seed in the opening."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/414896009"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/763875678/large.jpg"
+license = "CC BY 4.0"
+author = "Kai Löhr (kai_pirinha)"
+sha256 = "cc92f40cd337073be75093602c5731f21b28118a86543b49750645fdbc9713df"
+width = 1024
+height = 1024
+note = "Two old trees in a mountain pasture: broad, open, irregular domes of dark foliage on short thick trunks, spiky young shoots standing out of the outline."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/247754647"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/559197592/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "f496aba5ed4f9baf8150734e4defdffa5b44abad513ab5bf93a32dfd4d19b933"
+width = 1024
+height = 768
+note = "Free-standing tree on a rocky slope: dense, very dark, rounded, wider than tall, leafy to the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/80939299"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/132702635/large.jpeg"
+license = "CC BY 4.0"
+author = "Thibaud (thibogo)"
+sha256 = "db020e4161902e9b0cf167b60fe2116c5680c304aadfc0a68f629401f7e31936"
+width = 768
+height = 1024
+note = "Old trunk: very thick, swollen and fluted, fibrous red-brown bark in fine lengthwise strips, many heavy limbs from low down, roots showing."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/208074656"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/368116610/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "8c2c6ed997ef7389fcea5dc45e98df05c48700b15db5c455e52c6e8f0ffdf17b"
+width = 768
+height = 1024
+note = "Young limb: smooth purplish-brown bark with thin plates lifting off."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/406337247"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/746507799/large.jpg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "fb2a0d1e37acdfc1524d8f6bcc4b8edcfdbf3f9fda6ac09f01cc8ae824529daa"
+width = 683
+height = 1024
+note = "Hanging side shoots: glossy dark green, narrow, pointed, slightly curved needles in two even rows, green twig."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/195095604"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/343126967/large.jpeg"
+license = "CC BY 4.0"
+author = "Sylvain Montagner (sylvainm_53)"
+sha256 = "18ed1a51ec127e588aad34dad50bceba44e32d30b9e1ad4f76f43137a237e637"
+width = 1024
+height = 683
+note = "Churchyard tree: several stems grown together into one hollow trunk, limbs spreading from two metres up, thin dark sprays hanging at the rim."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/102598532"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/171544097/large.jpeg"
+license = "CC BY 4.0"
+author = "Codrin Bucur (codrin_bucur)"
+sha256 = "e1fa83973c1fc906ce0a423dbd1496f75b77a8df7c0d0538a06e31154b30e86b"
+width = 1024
+height = 683
+note = "Limbs in fruit: single, scarlet, matt, open cups with a dark hollow, hanging among curved, glossy, dark green needles in two rows."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 10.0
+max = 20.0
+source = "https://en.wikipedia.org/wiki/Taxus_baccata"
+quote = "growing up to 10–20 metres (35–65 ft) or exceptionally 28 m (92 ft) tall"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 15.0
+source = "https://plants.ces.ncsu.edu/plants/taxus-baccata/"
+quote = "Width: 15 ft. 0 in. - 25 ft. 0 in. [Note: converted from feet, planted trees; maximum from Wikipedia for one very old tree, the Bermiego Yew, 'stands 15 m (49 ft) tall' with 'a crown diameter of 15 m (49 ft)']"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.01
+max = 0.035
+source = "https://www.conifers.org/ta/Taxus_baccata.php"
+quote = "linear, 1-3.5(-4) cm long, twisted at the short-petiolate base"
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.002
+max = 0.0025
+source = "https://www.conifers.org/ta/Taxus_baccata.php"
+quote = "falcate to nearly straight, 2-2.5 mm wide"
+
+[[trait]]
+name = "aril_length"
+unit = "m"
+min = 0.008
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Taxus_baccata"
+quote = "The aril is 8–15 mm (5⁄16–9⁄16 in) long and wide and open at the end."
+
+[[trait]]
+name = "seed_length"
+unit = "m"
+min = 0.004
+max = 0.007
+source = "https://en.wikipedia.org/wiki/Taxus_baccata"
+quote = "each cone containing a single seed, which is 4–7 mm (3⁄16–1⁄4 in) long"

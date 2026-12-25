@@ -1,0 +1,153 @@
+species = "Betula papyrifera"
+genus = "Betula"
+name = "Paper birch"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Northern forest of Canada, Alaska and the northern United States, first on burnt or cleared ground, often in even groups with aspen and spruce."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A slender to medium tree, often with two to four trunks from one foot, and a loose oval to rounded crown. Outline narrower and more pointed when young. In a stand: straight white poles with a small high crown."
+branching = "Alternate. Fine limbs rise at steep angles and spread at the ends; outer twigs slender, dark red-brown, straight or arching but not hanging in long strings as on silver birch."
+bark = "Young stems: shiny red-brown with pale lenticels. Grown: chalk to cream white with dark level lines, peeling sideways round the trunk in broad papery curls that show pinkish-orange below; black scars, often like a raised eyebrow, where branches were. Foot of old trunks dark and cracked."
+leaves = "Alternate, egg-shaped, 5 to 10 cm long and about two thirds as wide, rounded at the foot, with a short sharp point and irregular double saw teeth and straight side veins. Dull dark green above, paler below; stalk about 2.5 cm."
+flowers_fruit = "April to May: hanging yellow-brown male catkins 5 to 10 cm in twos and threes. Small hanging, cylindrical, brown seed cones 2.5 to 4 cm that fall apart from late summer into winter."
+seasons = "April to May: catkins and fresh green leaves. June to August: dark green. September to October: clear bright yellow. November to April: bare white trunks with dark, fine, purplish twigs and short waiting catkins."
+recognise = ["Cream-white bark that peels in wide papery curls, pinkish-orange below", "Often several trunks from one foot", "Egg-shaped, double-toothed leaves with rounded foot", "Twigs that do not weep", "Clear yellow autumn"]
+confused_with = "Silver birch (hanging twigs, smaller triangular leaves, black diamonds at the foot, little peeling); quaking aspen (smooth greenish-white bark that does not peel, round trembling leaves); grey birch (dark triangles below branches, long-pointed leaves)."
+
+[build]
+closest = "silver_birch"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Bark that peels in real curls with orange below. Several trunks from one foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/135231999"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/230623025/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "15f56a7056af4b562651641f405a64172ef110f78baaacc4918514c5747d93d7"
+width = 768
+height = 1024
+note = "Leaning old tree above scrub in late summer: slim white trunk that forks into several steep white limbs, and a loose, uneven crown of separate tufts, twigs not hanging in strings."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/40110482"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63705212/large.jpeg"
+license = "CC BY 4.0"
+author = "Andrew Conboy (conboy)"
+sha256 = "0e8a2bcb0c86d552605daa2807f75f512cacf7d8640684c807ece7d365a9deab"
+width = 768
+height = 1024
+note = "Clump of three straight, leaning trunks from one foot in early spring: chalk white with dark scars, bare below."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/138546577"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/236825727/large.jpeg"
+license = "CC0 1.0"
+author = "Denise Alano (dalanob)"
+sha256 = "86f4f2f9743d57c5f0f8dfcb216f3d1f6a467709d8df04f227e0416103c84412"
+width = 768
+height = 1024
+note = "Grown trunk: cream-white to pinkish bark with short dark level lines, big dark scars where limbs were, papery flakes standing off at the sides."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/6821393"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8683966/large.jpeg"
+license = "CC BY 4.0"
+author = "Matt Bowser (mbowser)"
+sha256 = "69888d2421aa25c6c516b603de87a1a58a8eeef000dd64d44a819bd30f6f137d"
+width = 1024
+height = 768
+note = "Close: papery sheet rolling back, orange to red-brown on its inner side, fresh pinkish bark below, lichen on the old surface."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/27541346"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/42862460/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "16f30d427bb5f7aef536b8b6e6108481b818358fb7be06eacb0b88d122d8fa9a"
+width = 576
+height = 1024
+note = "Egg-shaped, pointed, bright green leaves with irregular double teeth and straight side veins, on dark red-brown twigs in front of the white trunk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/25373108"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/39290223/large.jpeg"
+license = "CC BY 4.0"
+author = "Ben Armstrong (benarmstrong)"
+sha256 = "688e73834419887866966bd415573da08f9a67412cbd3c620afecca7e03e8ba6"
+width = 768
+height = 1024
+note = "Spring: long yellow-brown male catkins hang in twos and threes from bare dark twigs, first leaves opening."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.2
+max = 30.0
+source = "https://research.fs.usda.gov/silvics/paper-birch"
+quote = "Trees in mature stands average 25 to 30 cm (10 to 12 in) in d.b.h. and 21 m (70 ft) in height. On the best sites, an occasional tree in old stands may exceed 76 cm (30 in) in d.b.h. and 30 m (100 ft) in height. [Note: minimum from NC State, 'Height: 50 ft. 0 in. - 70 ft. 0 in.', converted from feet]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.25
+max = 0.76
+source = "https://research.fs.usda.gov/silvics/paper-birch"
+quote = "Trees in mature stands average 25 to 30 cm (10 to 12 in) in d.b.h. and 21 m (70 ft) in height. On the best sites, an occasional tree in old stands may exceed 76 cm (30 in) in d.b.h."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 13.7
+source = "https://plants.ces.ncsu.edu/plants/betula-papyrifera/"
+quote = "Width: 25 ft. 0 in. - 45 ft. 0 in. [Note: converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Betula_papyrifera"
+quote = "oval to triangular in shape, 4–10 cm (2–4 in) long and about two-thirds as wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.027
+max = 0.067
+source = "https://en.wikipedia.org/wiki/Betula_papyrifera"
+quote = "oval to triangular in shape, 4–10 cm (2–4 in) long and about two-thirds as wide [Note: two thirds of the length]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Betula_papyrifera"
+quote = "Each leaf has a petiole about 2.5 cm (1 in) long that connects it to the stems. [Note: about 2.5 cm, taken as 2 to 3 cm]"
+
+[[trait]]
+name = "male_catkin_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Betula_papyrifera"
+quote = "The male (staminate) flowers are 5–10 cm (2–4 in) long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.025
+max = 0.038
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=14"
+quote = "Cone like, cylindrical 1 to 1 1/2 inches long [Note: converted from inches]"

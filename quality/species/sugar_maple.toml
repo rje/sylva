@@ -1,0 +1,153 @@
+species = "Acer saccharum"
+genus = "Acer"
+name = "Sugar maple"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Broadleaf forest of eastern North America on deep, moist, well-drained soil, often the commonest tree; also planted along farm roads and in sugar bushes."
+spacing_m = [7.0, 14.0]
+
+[look]
+habit = "A dense, regular egg: open-grown, a short stout trunk that soon divides into steep, forking limbs under an oval to round crown, taller than wide, thick with leaves almost to its foot. In a stand: a tall clean bole and a short dome high up. Young trees are narrow upright ovals; very old roadside trees keep a few huge upright limbs and become broad and gappy."
+branching = "Opposite. Limbs leave the trunk at narrow to moderate angles and sweep upward; twigs slender, shiny brown with pale lenticels, ending in a sharp, narrow brown bud."
+bark = "Sapling: smooth, grey. Grown: grey-brown with vertical cracks. Old: long, thick, irregular plates that stay attached along one side and lift or curl outward along the other; dark grey."
+leaves = "Opposite, palmate, five lobes (the two at the base small), as wide as long, heart-shaped to flat base. The three big lobes have nearly parallel sides, a few large drawn-out points and no fine teeth; the hollows between lobes are rounded. Thin, bright to mid green above, paler below, hairless. Slender green stalk 4 to 8 cm."
+flowers_fruit = "April to May, with the unfolding leaves: clusters of small yellow-green flowers without petals, hanging on thread-like stalks. Horseshoe-shaped pairs of winged seeds about 3 cm long, green in summer, brown and falling in autumn."
+seasons = "April: hanging yellow-green flowers. May to September: dense bright to mid green. Late September to October: yellow, orange and scarlet, often several of them on one tree, brightest at the outside and top. November to April: bare, a neat fan of rising limbs."
+recognise = ["Five-lobed leaves with a few long points, rounded hollows between the lobes and smooth edges", "Glowing orange, yellow and red crown in October", "Dense, regular oval crown on rising limbs", "Old grey bark in long plates that curl away at one side"]
+confused_with = "Norway maple (milky sap, wider darker leaves, tight ridged bark, stays green long after); red maple (small leaves with sharp notches and saw teeth); sycamore maple (coarse blunt teeth, flaking bark, dull autumn)."
+
+[build]
+closest = "sycamore_maple"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The mixed autumn colour: yellow, orange and red on one crown. Long bark plates that lift on one side. Few, large, drawn-out points on the lobes in place of saw teeth."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/117007475"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/197556860/large.jpg"
+license = "CC0 1.0"
+author = "Kent P. McFarland (kpmcfarland)"
+sha256 = "7a00d7639de37ac83c55567c36b2988ad8ae81e3f6c9da9a149b7020be4417a5"
+width = 1024
+height = 1024
+note = "Two old roadside trees in spring leaf: short stout trunk, steep forking limbs, rounded crown almost to the foot, thin new yellow-green foliage."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/204498906"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/361475657/large.jpg"
+license = "CC0 1.0"
+author = "kristinpiston (kristinpiston)"
+sha256 = "4c02238b467ae73d737eef83795e776c201e554ee3313817abcd835f4b07e7ec"
+width = 768
+height = 1024
+note = "Young solitary tree in October: narrow egg-shaped crown, scarlet at the top and outside, orange to yellow-green lower down and inside, dark slim trunk."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/72132534"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117554757/large.jpg"
+license = "CC BY 4.0"
+author = "Alex (a_humble_worm)"
+sha256 = "9cd31c5d81dfb9eaaef47c78a9d865e6133f6312827ed7dccb8c3d5dae74d865"
+width = 768
+height = 1024
+note = "Grown trunk in side light: rough grey-brown bark in long vertical ridges, with a plate coming loose along one edge."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/180706971"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/314825160/large.jpeg"
+license = "CC0 1.0"
+author = "Andy Wilson (andywilson)"
+sha256 = "0e164e1eb8528d0a4e5c9d86766792639ec29cfcb83819a264fc370fa454cd6e"
+width = 768
+height = 1024
+note = "Upper side: five lobes, the middle one with nearly parallel sides and three drawn-out points, rounded hollows between lobes, smooth edges, five main veins."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/7771357"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/10209876/large.jpeg"
+license = "CC BY 4.0"
+author = "Rafael Medina (rmedina)"
+sha256 = "3732740a2fecea0fc1cdf6e972fa13fc884e4f29e025409308b5ffa13301db79"
+width = 1024
+height = 768
+note = "Looking up into a crown in September: opposite leaves on slender stalks, some already yellow while others are green; thin leaves let light through."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/39821366"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63216101/large.jpg"
+license = "CC0 1.0"
+author = "Kent P. McFarland (kpmcfarland)"
+sha256 = "6ebc589b5537e17b66b936547903ee63c0cd5c8745c846b169f36afbce031a0a"
+width = 768
+height = 1024
+note = "Sprouting winged seed: plump angular nutlet and one papery, veined, light brown wing about twice as long."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.2
+max = 36.6
+source = "https://plants.ces.ncsu.edu/plants/acer-saccharum/"
+quote = "Northern sugar maple may reach 50 to 120 feet tall with a dense, spreading crown [Note: converted from feet; US Forest Service Silvics gives 27 to 37 m for mature trees]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 18.3
+source = "https://plants.ces.ncsu.edu/plants/acer-saccharum/"
+quote = "Width: 30 ft. 0 in. - 60 ft. 0 in. [Note: converted from feet]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.76
+max = 0.91
+source = "https://research.fs.usda.gov/silvics/sugar-maple"
+quote = "Mature trees and stands of sugar maple reach 300 to 400 years of age, 27 to 37 m (90 to 120 ft) in height, and 76- to 91-cm (30- to 36-in) in d.b.h. [Note: old forest trees; most planted trees are thinner]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://plants.ces.ncsu.edu/plants/acer-saccharum/"
+quote = "3 to 6 inches long and wide with 5 lobes [Note: converted from inches; Virginia Tech gives the same]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.076
+max = 0.152
+source = "https://plants.ces.ncsu.edu/plants/acer-saccharum/"
+quote = "3 to 6 inches long and wide with 5 lobes [Note: converted from inches]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-saccharum/"
+quote = "petiole 4–8 cm long, green, glabrous"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 5
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-saccharum/"
+quote = "three to five lobed"
+
+[[trait]]
+name = "samara_length"
+unit = "m"
+min = 0.03
+max = 0.035
+source = "https://www.treesandshrubsonline.org/articles/acer/acer-saccharum/"
+quote = "Samaras 3 to 3.5 cm long, wings spreading acutely."

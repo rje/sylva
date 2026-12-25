@@ -1,0 +1,161 @@
+species = "Sorbus aucuparia"
+genus = "Sorbus"
+name = "Rowan"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Light woods, clearings, moors and mountain slopes up to and above the tree line, on poor acid soil, across Europe and northern Asia; also a street and garden tree."
+spacing_m = [4.0, 9.0]
+
+[look]
+habit = "A small, light, airy tree: slender trunk, often two or more from the ground, and a loose oval crown that widens and rounds with age and lets the sky through. On moors and rocks low, leaning and many-stemmed."
+branching = "Alternate. Slim limbs rise at steep angles, then arch under the weight of the fruit. Twigs grey-brown, smooth; short spurs; long, dark, woolly buds."
+bark = "Smooth, shiny, silvery to yellowish grey with short level lines of ochre lenticels; old trunks become dull grey with fine lengthwise cracks and small scales."
+leaves = "Alternate, feather-like, 12 to 25 cm long: 6 to 8 pairs of narrow oblong leaflets and one at the end, each 5 to 6 cm long, without a stalk, sharply toothed except near the foot. Matt mid to dark green above, grey-green below; the leaf arches gently."
+flowers_fruit = "May to June: flat to domed creamy-white heads 8 to 15 cm wide of many small, heavily scented flowers. August to October: dense hanging bunches of round, orange-red to scarlet berries 8 to 10 mm across, all over the crown, eaten by thrushes."
+seasons = "April: grey-woolly leaves unfold. May to June: white flower heads. July: berries green, then orange. August to September: green leaves with scarlet bunches, when people know it best. October: leaves yellow, orange to red. November to March: bare and slender."
+recognise = ["Feather leaves of 13 to 17 narrow toothed leaflets", "Heavy bunches of orange-red berries from August", "Flat creamy-white flower heads in May", "Slender grey, shiny trunk with level marks", "Light open crown, tree small"]
+confused_with = "Common ash (opposite, larger leaves, black buds, bunches of keys, far bigger tree); elder (opposite, 5 to 7 leaflets, black berries); whitebeam and Swedish whitebeam (undivided or lobed leaves, white below)."
+
+[build]
+closest = "common_ash"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Full, domed bunches of many berries that hang in the leaves, and flat flower heads; the crown must stay light."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/1292750"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1621564/large.JPG"
+license = "CC BY 4.0"
+author = "Lisa Bennett (lisa_bennett)"
+sha256 = "15214881245ae68a2da2c32e2285ce5642a347adef9f1724d36c99f2ff6f2d25"
+width = 850
+height = 1024
+note = "Young tree on an open hillside: one slim, slightly leaning bare stem, steep thin limbs from a low fork, an airy, uneven crown with bunches of red fruit near the shoot ends."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/28795042"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/44910230/large.jpeg"
+license = "CC0 1.0"
+author = "Ina Siebert (aimnair)"
+sha256 = "6def9c01821fd0acb3480b6a2186780e2b8a91e55cbbd076b3bfb3b25712d7bb"
+width = 1024
+height = 686
+note = "Solitary tree in autumn in the mountains: round, wide crown almost to the grass, most leaves gone, hundreds of red fruit bunches held out to the rim."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/402684999"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/739271564/large.jpg"
+license = "CC0 1.0"
+author = "geadie (geadie)"
+sha256 = "754e3222f79712f86ebefbe3ffa30ac4811941a2f9146ba5e988b310d8f144b6"
+width = 768
+height = 1024
+note = "Lower trunk: smooth, slightly shiny pinkish-grey bark with short level pores, split by a few long dark cracks, moss at the side."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/25194193"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/38998821/large.jpg"
+license = "CC BY 4.0"
+author = "Zihao Wang (zihaowang)"
+sha256 = "7c642efda50ea6bd700feca120ad80f8ccce1c5889a847cb660f586ce0fedce0"
+width = 1024
+height = 768
+note = "Leaf from above: leaflets in opposite pairs without stalks, narrow, pointed, coarsely sharp-toothed almost to the foot, sunken side veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/231741338"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/411633166/large.jpeg"
+license = "CC BY 4.0"
+author = "Therese Phillips (theresephillips)"
+sha256 = "1ffaf099ba12bbb527826bf138639d1a75b6604b3ba4b30db26c00b5b45aa2a8"
+width = 768
+height = 1024
+note = "Hanging, dense, slightly domed bunch of about sixty round orange-red fruits, each with a small dark star at the tip, under dark green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/115952248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/195695815/large.jpg"
+license = "CC BY 4.0"
+author = "Matt Lavin (mattlavin)"
+sha256 = "cc4cb72057d5148c794301d197f1e540201f7f4ba9ce70e1fc6a38e69373eaf9"
+width = 1024
+height = 768
+note = "Flower head seen from the side: domed, creamy white, many small flowers with long stamens on a branched stalk at a shoot end."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Sorbus_aucuparia"
+quote = "Sorbus aucuparia is a small tree or shrub that typically grows to between about 5 and 15 m (15 and 50 ft) in height"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/sorbus-aucuparia/"
+quote = "Width: 8 ft. 0 in. - 25 ft. 0 in. [Note: converted from feet]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.12
+max = 0.25
+source = "https://www.treesandshrubsonline.org/articles/sorbus/sorbus-aucuparia/"
+quote = "Leaves 12–25 cm with 6–8(9) pairs of leaflets each 50—60(—90) × 15—18 mm"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.09
+source = "https://www.treesandshrubsonline.org/articles/sorbus/sorbus-aucuparia/"
+quote = "Leaves 12–25 cm with 6–8(9) pairs of leaflets each 50—60(—90) × 15—18 mm"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.015
+max = 0.018
+source = "https://www.treesandshrubsonline.org/articles/sorbus/sorbus-aucuparia/"
+quote = "Leaves 12–25 cm with 6–8(9) pairs of leaflets each 50—60(—90) × 15—18 mm"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 6
+max = 9
+source = "https://www.treesandshrubsonline.org/articles/sorbus/sorbus-aucuparia/"
+quote = "Leaves 12–25 cm with 6–8(9) pairs of leaflets each 50—60(—90) × 15—18 mm"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.008
+max = 0.01
+source = "https://en.wikipedia.org/wiki/Sorbus_aucuparia"
+quote = "Its berries are round pomes between 8 and 10 mm (5⁄16 and 3⁄8 inch) in diameter"
+
+[[trait]]
+name = "fruits_per_cluster"
+unit = "count"
+min = 80
+max = 100
+source = "https://en.wikipedia.org/wiki/Sorbus_aucuparia"
+quote = "A corymb carries 80 to 100 pomes."
+
+[[trait]]
+name = "flower_head_width"
+unit = "m"
+min = 0.076
+max = 0.127
+source = "https://dendro.cnre.vt.edu/dendrology/syllabus/factsheet.cfm?ID=321"
+quote = "clusters 3 to 5 inches across, appearing in late spring to early summer [Note: converted from inches]"

@@ -1,0 +1,137 @@
+species = "Sequoiadendron giganteum"
+genus = "Sequoiadendron"
+name = "Giant sequoia"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "About seventy groves on the western slope of the Sierra Nevada in California, 1400 to 2150 m, moist soil and snowy winters; a landmark tree in parks and gardens of Europe."
+spacing_m = [15.0, 30.0]
+
+[look]
+habit = "A giant column. Trunk immensely thick with a flared, buttressed foot, hardly tapering, bare for a third to half of its height; above it a narrow, dense, rounded, often broken or dead-topped crown of billowing bright green clumps on a few huge limbs. Young and planted trees are regular dense cones with a sharp tip, leafy to the ground."
+branching = "One trunk. Old limbs are few, thick, and bend down, then up at elbows, each carrying cloud-like clumps. Young trees: many slender, close limbs, drooping low down and rising above, with upturned ends. Shoots thin, cord-like, tightly forked."
+bark = "Cinnamon to orange-red, up to half a metre thick, soft and fibrous, in long broad rounded ridges with deep furrows running up the whole trunk; often black fire scars at the foot."
+leaves = "Evergreen, scale- to awl-shaped, 3 to 6 mm, sharp, pressed to the shoot and overlapping all round it in a spiral, so the shoots look like rough green cords; blue-green to grey-green."
+flowers_fruit = "Tiny yellowish male cones at the shoot tips in late winter. Egg-shaped woody cones 4 to 7 cm with 30 to 50 wrinkled, shield-shaped scales; green and closed on the tree for up to twenty years, then brown."
+seasons = "Evergreen, the same all year; the inner shoots turn brown and drop in late summer."
+recognise = ["Colossal, hardly tapering, cinnamon-red trunk with a flared foot", "Soft, fibrous bark in deep, long furrows", "Rounded, clumpy crown high up on few bent limbs", "Cord-like shoots with sharp, scale-like leaves"]
+confused_with = "Coast redwood (flat needles in two rows, taller, slimmer, darker bark, small cones); incense cedar and western red cedar (flat scale sprays, thin bark, much smaller trunk)."
+
+[build]
+closest = "western_red_cedar"
+parts = ["trunk", "needle", "cone"]
+hard = "A trunk 4 to 6 m thick with furrows that keep a true scale. Few huge bent limbs with billowing clumps. Awl leaves all round cord-like shoots."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/183037912"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/319260122/large.jpg"
+license = "CC0 1.0"
+author = "Irene (aparrot1)"
+sha256 = "f4bcca77a953dfb1d41ed5911e1244ce88038706e75ba7e60616a64b8d573af9"
+width = 757
+height = 1024
+note = "Old giant (a person at the fence gives the scale): thick cinnamon column, flared foot, hardly tapering, bare for about two thirds, small dense rounded crown on short limbs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/259301734"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/465442158/large.jpg"
+license = "CC BY 4.0"
+author = "Dean Hester (ossifrage94)"
+sha256 = "bbd1b753232372bf603c66dadf37ab475f4d3b81ded6c736ee3be98a10de416e"
+width = 736
+height = 1000
+note = "From the foot of a very old tree: grey, bulging, root-like buttresses run into long, broad, rounded orange-red ridges with deep furrows."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/292326701"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/526050074/large.jpg"
+license = "CC BY 4.0"
+author = "Jeff Lahr (jeff31)"
+sha256 = "86e4d6849ed74782dedf53250ed1e9a87443d046328ed41e21312a891cbf589c"
+width = 779
+height = 1024
+note = "Trunk of a tall tree beside a climber on a rope: orange, soft, fibrous bark in shallow long ridges, no limbs."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/183037912"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/319260164/large.jpg"
+license = "CC0 1.0"
+author = "Irene (aparrot1)"
+sha256 = "9a0f6078a764d9500e8a4b7d9e184ee760edc7d7f9c5dac2bef2e8625287d981"
+width = 840
+height = 1024
+note = "Crown of an old tree: broken-looking top, few thick crooked limbs that bend up, each with billowing blue-green clumps; the trunk is still thick between them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/21478131"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/33234605/large.jpg"
+license = "CC BY 4.0"
+author = "Nelson Balcar (nelsonb)"
+sha256 = "957529ec453713bf5000438219bc52341aa88371d452a35954138046af2e4753"
+width = 768
+height = 1024
+note = "Hanging shoots: many thin cords, forked at narrow angles, covered all round with small, sharp, forward-pointing green awls."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/183037912"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/319260144/large.jpg"
+license = "CC0 1.0"
+author = "Irene (aparrot1)"
+sha256 = "64af42e3c28bebef1f1514c8722383e9b2679a4e5d7d942a414a009b648a4500"
+width = 768
+height = 1024
+note = "Ripe cone: egg-shaped, thick, woody brown shields wrinkled like lips, with dark gaps between."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 50.0
+max = 85.0
+source = "https://en.wikipedia.org/wiki/Sequoiadendron_giganteum"
+quote = "The giant sequoia grow to an average height of 50–85 m (164–279 ft) [Note: US Forest Service Silvics: mature specimens average about 76 m]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 3.05
+max = 6.1
+source = "https://research.fs.usda.gov/silvics/giant-sequoia"
+quote = "Mature specimens commonly reach a diameter of 305 to 610 cm (120 to 240 in) above the butt swell and average about 76 m (250 ft) in height (16)."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.6
+max = 18.3
+source = "https://plants.ces.ncsu.edu/plants/sequoiadendron-giganteum/"
+quote = "Width: 25 ft. 0 in. - 60 ft. 0 in. [Note: converted from feet]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.003
+max = 0.006
+source = "https://en.wikipedia.org/wiki/Sequoiadendron_giganteum"
+quote = "The leaves are evergreen, awl-shaped, 3–6 mm (1⁄8–1⁄4 in) long, and arranged spirally on the shoots."
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Sequoiadendron_giganteum"
+quote = "The seed cones are 4–7 cm (1+1⁄2–3 in) long"
+
+[[trait]]
+name = "clear_bole_height"
+unit = "m"
+min = 20.0
+max = 50.0
+source = "https://en.wikipedia.org/wiki/Sequoiadendron_giganteum"
+quote = "Trunks of mature trees in groves are generally free of branches to a height of 20–50 m (70–160 ft)"

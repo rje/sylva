@@ -1,0 +1,137 @@
+species = "Sequoia sempervirens"
+genus = "Sequoia"
+name = "Coast redwood"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Fog belt along the Pacific coast of northern California and southern Oregon, most of all on river flats, in dark forest over sword fern and sorrel."
+spacing_m = [7.0, 16.0]
+
+[look]
+habit = "The tallest of all trees: a dead-straight, slightly tapering trunk, bare for half its height in the forest, with a narrow, loose, cone- to column-shaped crown. Old trees have irregular flat or broken tops and extra trunks. Young ones are slim regular cones leafy to the ground, often in rings of sprouts round an old stump."
+branching = "One trunk. Many rather short, thin limbs, level or sweeping down with ends turning up, less so near the top. Side shoots lie in flat, fern-like sprays."
+bark = "Red-brown, weathering to grey, up to 30 cm thick, soft and stringy, in long, narrow, slightly spiralling ridges with deep furrows; burls and swellings at the foot."
+leaves = "Evergreen flat needles in two level rows on side shoots, 15 to 25 mm long and 2 to 3 mm wide, shorter at the start and end of each year's shoot; pointed, dark green above, two white bands below. Near the top and on leading shoots short, scale-like, pressed to the shoot."
+flowers_fruit = "Tiny pale male cones in winter. Small, egg-shaped, reddish-brown woody cones 13 to 30 mm long at the tips of short shoots, ripe in one autumn."
+seasons = "Evergreen, the same all year; bright yellow-green new sprays in spring, some brown sprays drop in autumn."
+recognise = ["Extremely tall, straight, red-brown trunk with long stringy furrows", "Flat, feather-like sprays of short needles in two rows", "Narrow crown of short, drooping limbs", "Very small egg-shaped cones"]
+confused_with = "Giant sequoia (cord-like scale shoots, thicker flared trunk, larger cones); dawn redwood and bald cypress (soft pale needles that fall in autumn); English yew (no white bands, low broad tree)."
+
+[build]
+closest = "douglas_fir"
+parts = ["trunk", "needle", "cone"]
+hard = "Height: 60 m and more with a trunk several metres thick, bark in true scale. Two needle forms on one tree. Needles shorter at both ends of each spray."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/172903884"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/300213730/large.jpg"
+license = "CC BY 4.0"
+author = "Daniel Kennedy (danielkennedy)"
+sha256 = "808fda67f48c2db2c587f21c97371f44b439d586d406d9016be46c7d04b91032"
+width = 768
+height = 1024
+note = "Old forest tree with two people at its foot: huge straight grey-brown trunk with a flared base and a burl, first limbs very high, thin drooping sprays."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/374644971"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684750621/large.jpg"
+license = "CC BY 4.0"
+author = "jonsense (jonsense)"
+sha256 = "14546a04fd405bfecd832560cca6d3a48cb16d2859b413b5a2a56a0b4473091b"
+width = 768
+height = 1024
+note = "Trees in the open years after a fire: tall, very slim columns, leafy all along the trunk with short new limbs, tops blunt and uneven."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/1292242"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1621713/large.jpg"
+license = "CC BY 4.0"
+author = "AJ Wacaser (ajwacaser)"
+sha256 = "a80a959e5d9ea5e8a731a4e36db42c359934bebda2ff5601932f3f7f84be25b7"
+width = 1024
+height = 576
+note = "Trunk and sprays side by side: red-brown stringy bark with deep long furrows, weathered pale on the ridges; flat green sprays with needles in two rows."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/30656027"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/47904307/large.jpeg"
+license = "CC BY 4.0"
+author = "Andrew Thornhill (andrew_thornhill)"
+sha256 = "6e5ea46d61451679689f69c3de4e6f85813ea311233d26299e22a1872eb18372"
+width = 768
+height = 1024
+note = "Looking up a younger tree: many thin, long, slightly drooping limbs all round and all the way up a straight tapering trunk."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/14659"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/28662/large.jpg"
+license = "CC BY 4.0"
+author = "Brian Gratwicke (briangratwicke)"
+sha256 = "bd87e05a707f7ec18e27a9a4a2aa5fc6ae29acb773a80e5fe5000257c19c6b2c"
+width = 683
+height = 1024
+note = "Old trunk from below: long grey ridges over red inner bark, bare to a great height, narrow crowns around it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/374644971"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/684750791/large.jpg"
+license = "CC BY 4.0"
+author = "jonsense (jonsense)"
+sha256 = "9207046ac070aa76aab8952e03049720831957989d0520f14f1d9633113b600a"
+width = 768
+height = 1024
+note = "Leading shoots in the sun: flat, narrow, pointed needles set all round and pointing forward, shorter towards the foot of each shoot, tips tinged orange."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 60.0
+max = 100.0
+source = "https://www.conifers.org/cu/Sequoia.php"
+quote = "Tree to 60–100(–110) m tall and 300–460(–900) cm dbh."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.78
+max = 4.6
+source = "https://www.conifers.org/cu/Sequoia.php"
+quote = "Tree to 60–100(–110) m tall and 300–460(–900) cm dbh. [Note: minimum from US Forest Service Silvics: of the trees on an old-growth plot, 32 percent were 78 to 153 cm thick]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.6
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/sequoia-sempervirens/"
+quote = "Width: 15 ft. 0 in. - 25 ft. 0 in. [Note: converted from feet; planted trees, no width for forest giants was found]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.005
+max = 0.025
+source = "https://www.treesandshrubsonline.org/articles/sequoia/sequoia-sempervirens/"
+quote = "on shaded shoots pectinate, c. 20–25 × 3 mm in the middle part of the shoot (shorter at the base and apex); in the upper crown very short (c. 5 mm)"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.013
+max = 0.03
+source = "https://www.treesandshrubsonline.org/articles/sequoia/sequoia-sempervirens/"
+quote = "oblong to subglobose, 13–30(–35) × 13–18 mm"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.013
+max = 0.018
+source = "https://www.treesandshrubsonline.org/articles/sequoia/sequoia-sempervirens/"
+quote = "oblong to subglobose, 13–30(–35) × 13–18 mm"
