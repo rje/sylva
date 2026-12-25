@@ -284,6 +284,8 @@ pub enum TwigKind {
     Tip,
     /// Bears fruit or cones.
     Fruiting,
+    /// Flowers or fruit that hang straight down from limbs or the trunk: the recipe's kind of that number.
+    Pendant(u8),
 }
 
 #[derive(Clone, Debug)]

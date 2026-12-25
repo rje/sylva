@@ -156,6 +156,9 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
             twigs(&mut graph, recipe, &kinds, lin, id, node, t, k as u32, [height, spread, grown]);
         }
     }
+    if grown > 0.5 {
+        crate::parts::pendants(&mut graph, recipe, root, r_base);
+    }
     if let Some(form) = &form.props && grown > 0.3 {
         props(&mut graph, form, root, r_base, height, grown.min(1.0));
     }

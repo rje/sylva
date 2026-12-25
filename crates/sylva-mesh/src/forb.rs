@@ -834,7 +834,40 @@ fn petals(m: &mut MeshData, look: &Look, p: &ForbPetals, rng: &mut LineageRng) {
             c * tone
         };
         let up = frame * along(&mid, 0.3).1.cross(Vec3::X);
-        sheet(m, rows, cols, up, mat, point, shade, |_| 0.5);
+        sheet(m, rows, cols, up, mat, &point, shade, |_| 0.5);
+        let Some(s) = p.spots.as_ref().filter(|_| !look.draft) else { continue };
+        // Points on the very triangles that were just drawn, so that no dot sinks in or floats.
+        let on = |t: f32, x: f32| {
+            let (u, v) = (t.clamp(0.0, 1.0) * (rows - 1) as f32, (x.clamp(-1.0, 1.0) + 1.0) * 0.5 * (cols - 1) as f32);
+            let (i, j) = ((u as usize).min(rows - 2), (v as usize).min(cols - 2));
+            let (a, b) = (u - i as f32, v - j as f32);
+            let [p00, p01, p10, p11] = [(i, j), (i, j + 1), (i + 1, j), (i + 1, j + 1)].map(|(i, j)| point(i, j).0);
+            if b >= a { p00 + (p01 - p00) * b + (p11 - p01) * a } else { p00 + (p10 - p00) * a + (p11 - p10) * b }
+        };
+        let dot = look.faded(s.color);
+        for _ in 0..s.count.round() as usize {
+            let (t, x) = (rng.range(s.from, s.to), rng.signed() * s.reach);
+            let r = s.size * rng.range(0.6, 1.25);
+            let (dt, dx) = (r * s.long.sqrt() / long, r / s.long.sqrt() / (half * profile(&shape, t)).max(1e-4));
+            let rim: Vec<Vec3> = (0..6).map(|k| k as f32 * TAU / 6.0).map(|a| on(t + dt * a.cos(), x + dx * a.sin())).collect();
+            let middle = on(t, x);
+            let normal = (rim[0] - rim[3]).cross(rim[1] - rim[4]).normalize_or(up);
+            for face in [1.0f32, -1.0] {
+                let v0 = m.positions.len() as u32;
+                for p in std::iter::once(&middle).chain(&rim) {
+                    m.positions.push(*p + normal * (face * 0.00012));
+                    m.normals.push(normal * face);
+                    m.uvs.push(Vec2::new(0.5, 0.5));
+                    m.colors.push(dot);
+                    m.wind_weights.push(0.5);
+                    m.mat_ids.push(mat);
+                }
+                for k in 0..6u32 {
+                    let (a, b) = (v0 + 1 + k, v0 + 1 + (k + 1) % 6);
+                    m.indices.extend(if face > 0.0 { [v0, a, b] } else { [v0, b, a] });
+                }
+            }
+        }
     }
 }
 

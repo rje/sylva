@@ -164,6 +164,7 @@ pub fn needled(spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, dra
                 shoot(&mut t, &p, 0.0026, 0.0);
             }
         }
+        TwigKind::Pendant(_) => {}
         TwigKind::Fruiting => {
             let axis = t.path(Vec3::ZERO, Vec3::Y, len * 0.16, 3, 0.05, 0.0);
             shoot(&mut t, &axis, 0.0036, 0.0);

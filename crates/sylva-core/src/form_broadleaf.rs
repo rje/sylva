@@ -305,6 +305,10 @@ pub struct FruitForm {
     /// Bunches per metre of shoot, besides the one at its end.
     #[serde(default = "default_every")]
     pub every: f32,
+    /// They spring from old wood instead of twigs: the radius of its thinnest and thickest part, as shares of the trunk's. Each bunch
+    /// hangs straight down on one `stalk`, and `every` counts them per metre of that wood.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub wood: Option<[f32; 2]>,
     /// How likely each of those bunches is.
     #[serde(default = "default_chance")]
     pub chance: f32,

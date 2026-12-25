@@ -278,6 +278,7 @@ fn build_tree_asset(
                 twigs::needled(spec, recipe, season, opts.draft)
             }
             sylva_core::GrowthSolver::Decurrent => match &recipe.broadleaf.twig {
+                _ if let sylva_core::TwigKind::Pendant(kind) = spec.kind => twigs::along::pendant(kind as usize, spec, recipe, season, opts.draft),
                 Some(form) => twigs::along::leafy(form, spec, recipe, season, opts.draft),
                 None => twigs::leafy(spec, recipe, season, opts.draft),
             },

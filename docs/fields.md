@@ -533,6 +533,8 @@ Suggested motion for engines with a simple wind shader, passed on in the manifes
 - `"cypress_fibrous"`
 - `"succulent_skin"`: Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
 - `"mottled"`: Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
+- `"ribboned"`: Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).
+- `"blocky"`: Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).
 
 ### CollarTop
 
@@ -854,6 +856,7 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 | `hold` | [FruitHold](#fruithold) |  | If absent, a spray for blossom and loose for everything else. |
 | `upright` | true or false |  | It stands up instead of hanging down. |
 | `every` | number | `5.0` | Bunches per metre of shoot, besides the one at its end. |
+| `wood` | 2 numbers |  | They spring from old wood instead of twigs: the radius of its thinnest and thickest part, as shares of the trunk's. Each bunch hangs straight down on one `stalk`, and `every` counts them per metre of that wood. |
 | `chance` | number | `0.75` | How likely each of those bunches is. |
 | `everywhere` | number |  | Share of the ordinary twigs that bear too; a quarter of all twigs bear anyway. |
 | `flat` | number | `1.0` | Thickness against width: well below 1 for pods and winged seeds. |
@@ -1212,6 +1215,7 @@ Petals, sepals, rays or bracts of one kind. Pairs of numbers go from the outermo
 | `foot_color` | 3 numbers |  | Colour of the foot, and how far up it reaches. |
 | `foot` | number | `0.25` | After `foot_color`. |
 | `edge_color` | 3 numbers |  | Colour of the edge and the tip. |
+| `spots` | [ForbSpots](#forbspots) |  | Dark dots on both faces, as on many lilies. |
 | `leafy` | true or false | `false` | Drawn as a leaf, with its veins and its colour in autumn, instead of as a petal. |
 | `grid` | 2 whole numbers | `[7, 5]` | After `leafy`. |
 
@@ -1587,6 +1591,20 @@ Parts that grow on another part. Pairs hold a value for the youngest, at `to`, a
 | `chance` | number | `1.0` | Share of the bearers that have them. |
 | `age` | number | `0.0` | Age from which they grow. |
 | `bake` | true or false | `false` | Part of the bearer's model, rather than placed one by one. |
+
+### ForbSpots
+
+Dots on a petal.
+
+| Field | Takes | Default | Meaning |
+|---|---|---|---|
+| `count` | number |  | How many on each petal. |
+| `size` | number |  | Radius (m). |
+| `from` | number |  | Where they begin and end along the petal, and how far they reach to the side: 1 = to the edge. |
+| `to` | number |  | After `from`. |
+| `reach` | number |  | After `from`. |
+| `long` | number | `1.0` | How much longer than wide they are; streaks above about 4. |
+| `color` | 3 numbers |  | After `long`. |
 
 ### ForbHeadKind
 

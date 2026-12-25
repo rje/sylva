@@ -33,13 +33,10 @@ pub fn leafy(form: &TwigForm, spec: &PrototypeSpec, recipe: &SpeciesRecipe, seas
     }
     let bears = spec.kind == TwigKind::Fruiting || (whip && t.rng.chance(0.4));
     for (i, fruit) in recipe.broadleaf.fruit.iter().enumerate() {
-        let mut fruit = fruit.clone();
-        if i == 0 {
-            // Longer fruit are thicker too.
-            let own = recipe.own("fruit_length", fruit.length);
-            fruit.width *= own / fruit.length.max(1e-6);
-            fruit.length = own;
+        if fruit.wood.is_some() {
+            continue;
         }
+        let fruit = sized(fruit, i, recipe);
         let Some(color) = fruit.color(season) else { continue };
         if !bears && !(fruit.everywhere > 0.0 && t.rng.chance(fruit.everywhere)) {
             continue;
@@ -54,6 +51,37 @@ pub fn leafy(form: &TwigForm, spec: &PrototypeSpec, recipe: &SpeciesRecipe, seas
             }
         }
     }
+    t.out
+}
+
+/// A kind of fruit in this plant's own size.
+fn sized(fruit: &FruitForm, i: usize, recipe: &SpeciesRecipe) -> FruitForm {
+    let mut fruit = fruit.clone();
+    if i == 0 {
+        // Longer fruit are thicker too.
+        let own = recipe.own("fruit_length", fruit.length);
+        fruit.width *= own / fruit.length.max(1e-6);
+        fruit.length = own;
+    }
+    fruit
+}
+
+/// A bunch that hangs from a limb or the trunk. Here `+Y` points down and `+Z` away from the wood.
+pub fn pendant(kind: usize, spec: &PrototypeSpec, recipe: &SpeciesRecipe, season: Season, draft: bool) -> PrototypeMesh {
+    let mut t = Twig::new(spec, recipe, season, draft);
+    let mut fruit = sized(&recipe.broadleaf.fruit[kind], kind, recipe);
+    let Some(color) = fruit.color(season) else { return t.out };
+    // The stalk first leads clear of the wood, as far as it can, and what it cannot clear the fruit itself leans away.
+    let clear = 0.5 * fruit.width;
+    let reach = clear.min(0.6 * fruit.stalk);
+    let fall = (fruit.stalk - reach) * t.rng.range(0.8, 1.2);
+    let cord = [Vec3::ZERO, Vec3::new(0.0, 0.10 * reach, 0.6 * reach), Vec3::new(0.0, 0.5 * reach, reach), Vec3::new(0.0, 0.5 * reach + 0.5 * fall, reach), Vec3::new(0.0, 0.5 * reach + fall, reach)];
+    let thick = 0.0012 + 0.05 * fruit.width.min(0.12);
+    let green = color.lerp(Vec3::new(0.12, 0.12, 0.05), 0.6);
+    t.stem(&cord, thick, thick * 0.8, green);
+    let down = (Vec3::Y + Vec3::Z * ((clear - reach) / fruit.length.max(1e-3)).min(0.8)).normalize();
+    fruit.stalk = if fruit.count[1] > 1 { fruit.width * 1.4 } else { 0.0 };
+    bunch(&mut t, &fruit, color, &cord, 1.0, down);
     t.out
 }
 
@@ -271,7 +299,8 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
         };
         let first = at + set_out * half;
         let foot = first + (set_out * 0.4 + down * sink).normalize_or(down) * half;
-        let hang = (down + ring * 0.25).normalize_or(down);
+        // A heavy fruit pulls its cord straight.
+        let hang = (down + ring * if form.wood.is_some() && n == 1 { 0.04 } else { 0.25 }).normalize_or(down);
         // Two big fruit never fill the same place.
         if form.kind == FruitKind::Drupe && r > 0.012 {
             let middle = foot + hang * (len * 0.5);

@@ -56,6 +56,52 @@ pub fn prototypes(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root: LineageI
     Kinds(kinds)
 }
 
+/// Shapes of each kind of fruit that hangs from old wood.
+const PENDANTS: u16 = 3;
+
+/// Hangs the recipe's fruit of old wood from the finished limbs and trunk.
+pub fn pendants(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root: LineageId, trunk: f32) {
+    for (j, fruit) in recipe.broadleaf.fruit.iter().enumerate() {
+        let Some([thin, thick]) = fruit.wood else { continue };
+        let first = graph.prototypes.len() as u16;
+        for i in 0..PENDANTS {
+            let id = first + i;
+            graph.prototypes.push(PrototypeSpec {
+                id: ProtoId(id),
+                name: format!("Fruit_{id:02}"),
+                light_exposure: 0.5,
+                vigor: (f32::from(i) + 0.5) / f32::from(PENDANTS),
+                droop: 0.5,
+                seed: root.child(u32::from(id), 0x7718).0,
+                kind: TwigKind::Pendant(j as u8),
+            });
+        }
+        let drop = fruit.stalk + 1.2 * recipe.own("fruit_length", fruit.length).max(fruit.length);
+        for b in 0..graph.branches.len() {
+            let id = BranchId(b as u32);
+            let len = graph.branches.points(id).windows(2).map(|w| w[0].distance(w[1])).sum::<f32>();
+            let lin = root.child((j * 0x10000 + b) as u32, 0xF2);
+            let mut r = lin.rng(1);
+            let want = len * fruit.every * fruit.chance;
+            for k in 0..want.floor() as u32 + u32::from(r.chance(want.fract())) {
+                let t = r.range(0.04, 0.96);
+                let (at, tan, wide) = graph.branches.sample(id, t);
+                let side = r.unit_vec3().with_y(0.0).normalize_or(Vec3::X);
+                // Under a level limb, beside an upright trunk.
+                let steep = tan.y.abs();
+                let out = side * steep - Vec3::Y * (1.0 - steep);
+                let at = at + (out - tan * out.dot(tan)).normalize_or(side) * (wide * 0.8);
+                if wide < thin * trunk || wide > thick * trunk || at.y < drop + 0.1 {
+                    continue;
+                }
+                let proto = ProtoId(first + (r.next_f32() * f32::from(PENDANTS)) as u16 % PENDANTS);
+                let turn = crate::orient_twig(-Vec3::Y, side, 0.0);
+                put(graph, Placed { proto, lineage: lin.child(k, 0x7E), branch: id, t, turn, size: r.range(0.88, 1.1), light: 0.6 }, at);
+            }
+        }
+    }
+}
+
 pub struct Placed {
     pub proto: ProtoId,
     pub lineage: LineageId,
@@ -70,6 +116,10 @@ pub struct Placed {
 /// Puts a twig on a branch.
 pub fn place(graph: &mut PlantGraph, o: Placed) {
     let (at, _, _) = graph.branches.sample(o.branch, o.t);
+    put(graph, o, at);
+}
+
+fn put(graph: &mut PlantGraph, o: Placed, at: Vec3) {
     let mut r = o.lineage.rng(0x9A);
     graph.organs.push(
         o.lineage, o.proto, o.branch, o.t, at, o.turn, Vec3::splat(o.size.max(0.05)), 0.75 + 0.25 * r.next_f32(), r.next_f32(),

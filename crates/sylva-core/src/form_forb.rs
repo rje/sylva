@@ -144,10 +144,33 @@ pub struct ForbPetals {
     /// Colour of the edge and the tip.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub edge_color: Option<[f32; 3]>,
+    /// Dark dots on both faces, as on many lilies.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub spots: Option<ForbSpots>,
     /// Drawn as a leaf, with its veins and its colour in autumn, instead of as a petal.
     pub leafy: bool,
     pub grid: [usize; 2],
 }
+
+/// Dots on a petal.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ForbSpots {
+    /// How many on each petal.
+    pub count: f32,
+    /// Radius (m).
+    pub size: f32,
+    /// Where they begin and end along the petal, and how far they reach to the side: 1 = to the edge.
+    pub from: f32,
+    pub to: f32,
+    pub reach: f32,
+    /// How much longer than wide they are; streaks above about 4.
+    #[serde(default = "round_spots")]
+    pub long: f32,
+    pub color: [f32; 3],
+}
+
+fn round_spots() -> f32 { 1.0 }
 
 impl Default for ForbPetals {
     fn default() -> Self {
@@ -172,6 +195,7 @@ impl Default for ForbPetals {
             foot_color: None,
             foot: 0.25,
             edge_color: None,
+            spots: None,
             leafy: false,
             grid: [7, 5],
         }
