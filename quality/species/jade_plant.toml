@@ -1,0 +1,137 @@
+species = "Crassula ovata"
+genus = "Crassula"
+name = "Jade plant"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Dry rocky hillsides and thicket in the Eastern Cape and KwaZulu-Natal of South Africa; grown in pots all over the world and in frost-free gardens."
+spacing_m = [0.8, 2.0]
+
+[look]
+habit = "A little tree of its own: a short, very thick, fleshy trunk that forks low into stout, bent limbs, and a dense rounded crown of plump leaves, about as wide as high. Old plants are a dome on several swollen trunks; pot plants are often a single stem with an open head."
+branching = "Forks again and again into two or three, with short stout pieces that hardly get thinner; leaves only on the last few joints, in crossed pairs, so that each shoot ends in a tight rosette."
+bark = "Smooth, soft, grey-brown to pale brown on old stems, with ring-like scars where leaf pairs fell; peels in thin flakes on old trunks. Young shoots are green, then reddish."
+leaves = "Opposite, each pair at right angles to the last; egg-shaped with the broad end outward, 3 to 9 cm by 2 to 4 cm, thick as a finger's width of flesh allows, no visible veins, blunt; shining jade green, in sun with a red edge."
+flowers_fruit = "In the short days of winter: round heads of many small white to pink five-pointed stars, 15 mm wide, at the shoot ends; dry brown capsules after them."
+seasons = "Evergreen. Flowers from late autumn to spring on old plants that had cool nights; red leaf edges in strong sun or cold."
+recognise = ["thick bare trunk and limbs like a small old tree", "plump, shining, egg-shaped leaves without veins, in crossed pairs", "a thin red line round the leaf in sun", "leaves crowded at the ends of the shoots"]
+confused_with = "Elephant bush (Portulacaria afra) has much smaller round leaves on thin red-brown stems; echeverias have no stem; 'Gollum' is a garden form of the same species with tube-shaped leaves."
+
+[build]
+closest = "frangipani"
+parts = ["trunk", "leaf", "flower"]
+hard = "Thick closed leaves in crossed pairs at the ends of many short stout forks without making the plant too heavy; no published size of the trunk but a maximum."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/96999983"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/161230628/large.jpeg"
+license = "CC BY 4.0"
+author = "Christiaan Viljoen (christiaan_viljoen)"
+sha256 = "6f80797e7800d7514b3c776a98af3ce25ccfb07e22850775290a9e3a0836ca90"
+width = 768
+height = 1024
+note = "Wild plant on a stony slope: a dense dome on a short thick trunk, leaves in rosettes at the shoot ends, with red edges."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/11230889"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15938893/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Nicola van Berkel (nicky)"
+sha256 = "1db2c70f73cf8644467b93154e91efca5a0dc6bd6c6fdedb057e388fe0fe0e39"
+width = 768
+height = 1024
+note = "Large old wild shrub, about as wide as high, with red fruit stalks left on it."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/136936972"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233784103/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "d36c25265e79b6aa9fc5d0d56c83695a000dc9dea088ba1e1edab2594b3119ac"
+width = 768
+height = 1024
+note = "Small plant that shows its frame: one thick grey-brown trunk, a few stout bent limbs, leaves only at the ends."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/136936972"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233784146/large.jpeg"
+license = "CC BY 4.0"
+author = "Jacek Pietruszewski (hyacinthus)"
+sha256 = "034fc83da542e177df2ea5c9eaa89c68638506dea5bf8f31ae0f4092eb49c6c6"
+width = 768
+height = 1024
+note = "Close view of egg-shaped fleshy leaves in crossed pairs with a bright red margin; no veins to be seen."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/333578271"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605639244/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "8cc9e7af493121420a94fd4a53e65991ea2de9529ff11830bee99f65754006cd"
+width = 1024
+height = 768
+note = "Planted in a garden bed: many upright stout stems, bright green leaves nearly to the ground."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/261475724"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/469760706/large.jpeg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "9a77cafdd659c02d6de60fe0e8b5e0d395ff234a82a24a9a932346a47c0804f4"
+width = 1024
+height = 768
+note = "In flower: round heads of white to pink five-pointed stars on red stalks above the leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.91
+max = 2.5
+source = "https://en.wikipedia.org/wiki/Crassula_ovata"
+quote = "It grows as an upright, rounded, thick-stemmed, strongly branched shrub and reaches stature heights of up to 2.5 metres (8.2 ft) . [The lower end is from https://plants.ces.ncsu.edu/plants/crassula-ovata/: \"Height: 3 ft. 0 in. - 6 ft. 0 in.\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.61
+max = 2.5
+source = "https://plants.ces.ncsu.edu/plants/crassula-ovata/"
+quote = "Width: 2 ft. 0 in. - 3 ft. 0 in. [Converted. The upper end is judged from the photos of wild plants, which are about as wide as they are high]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Crassula_ovata"
+quote = "The fleshy, bare, obovate , wedge-shaped leaf blade is three to nine centimetres (1.2 to 3.5 in) long and 1.8 to 4 centimetres (0.71 to 1.57 in) wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.018
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Crassula_ovata"
+quote = "The fleshy, bare, obovate , wedge-shaped leaf blade is three to nine centimetres (1.2 to 3.5 in) long and 1.8 to 4 centimetres (0.71 to 1.57 in) wide."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Crassula_ovata"
+quote = "Sometimes a single main trunk of up to nine centimetres (3.5 in) in diameter is formed. [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.012
+max = 0.018
+source = "https://en.wikipedia.org/wiki/Crassula_ovata"
+quote = "The pink or white flower crown is star-shaped and has a diameter of about 15 millimetres. [A fifth either way]"

@@ -1,0 +1,137 @@
+species = "Chlorophytum comosum"
+genus = "Chlorophytum"
+name = "Spider plant"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Shady forest floors and stream banks of tropical and southern Africa; one of the commonest house plants, in pots and hanging baskets."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A dense fountain of long narrow leaves from one point, as wide as high or wider: the middle ones rise and bow over, the outer ones hang. From its midst thin wiry stalks arch far out and down and end in small copies of the plant."
+branching = "No stem; all leaves from the ground in a tight rosette, several rosettes in a clump. Flower stalks are longer than the leaves, branch a little, bend down under their load and carry tufts of small leaves at their joints and end."
+bark = "none"
+leaves = "Strap-like, tapering evenly to a long point, folded into a shallow gutter, soft, smooth, 20 to 45 cm by 6 to 25 mm; plain green in the wild. The form most grown, 'Vittatum', has a broad cream-white stripe along the middle and green edges."
+flowers_fruit = "Small white stars with six narrow petals and yellow stamens, one to a few at each joint of the long stalks; later green three-winged capsules, and in their place or beside them plantlets with short thick roots."
+seasons = "Evergreen; flowers and plantlets on and off all year indoors, mostly in the long days of spring and summer."
+recognise = ["a fountain of narrow arching ribbons from one point", "cream stripe along the middle of each leaf in the common garden form", "long thin stalks that hang out over the edge", "small plantlets like spiders at the ends of the stalks", "tiny white starry flowers"]
+confused_with = "Lily turf (Ophiopogon, Liriope) has stiffer, darker, narrower leaves and no runners; pandan and dracaenas have stems; snake plant has stiff upright swords."
+
+[build]
+closest = "snake_plant"
+parts = ["leaf", "stem", "flower"]
+hard = "The cream stripe along each leaf, and stalks that arch out and end in plantlets; on level ground the stalks cannot hang down as from a pot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/323831156"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/586016909/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "b62dd31c642649e05f1b3acddfb919adffb91467a9f0c0f9df4f19fbaf6db29f"
+width = 1024
+height = 768
+note = "Potted plants of the striped form in a glasshouse: a dense fountain of narrow ribbons, the outer ones hanging over the pot's rim."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/372032542"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/679783461/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "f1782b4d7c549589d48655cc91142913dfa7507c44e02284b66c112d4078f99e"
+width = 1024
+height = 768
+note = "An old clump in a large pot outdoors: as wide as high, many rosettes, middle leaves upright, the rest arching."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/292912712"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/527160730/large.jpg"
+license = "CC0 1.0"
+author = "dinomariobob (dinomariobob)"
+sha256 = "64d66f29274334272fec3fc2ad63d85a6992dfb236864df92ea0f93e6da39e04"
+width = 576
+height = 1024
+note = "Leaves from above: broad cream-white stripe along the middle, green edges, folded like a gutter at the foot."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/257918295"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/462693564/large.jpg"
+license = "CC BY 4.0"
+author = "Richard Littauer (richardlitt)"
+sha256 = "31a45f28fa311df624fc384f8eea0ac492d5aebc38aa395404b73348aea9135c"
+width = 768
+height = 1024
+note = "Flowers along a stalk: white stars with six narrow petals and yellow anthers, small groups at each joint, green buds."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/9839264"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/13474418/large.jpeg"
+license = "CC BY 4.0"
+author = "Nolan Exe (fern_friend)"
+sha256 = "5e28487945ef9c4a4780fa5984e1652c9284bbd4edcdd507695d1a9352b55a48"
+width = 1024
+height = 768
+note = "Wild plant's stalk with round green capsules and a plantlet with thick root at its end, lying on a rock."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/158554413"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/273996666/large.jpg"
+license = "CC BY 4.0"
+author = "Petra Holland (xanthosia)"
+sha256 = "844bbeab5e85f51b3ee37bedbcd4c1a2c2bda6cef228d5879314ac14c7a35956"
+width = 576
+height = 1024
+note = "Wild green form in open woodland: loose clumps of plain green arching leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://en.wikipedia.org/wiki/Chlorophytum_comosum"
+quote = "Chlorophytum comosum grows to about 60 cm (24 in) tall, although as a hanging plant it can descend many feet. [The lower end is from https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/: \"Height: 1 ft. 0 in. - 1 ft. 6 in.\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. [Converted. The leaves alone, without the hanging stalks]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Chlorophytum_comosum"
+quote = "The long narrow leaves reach a length of 20–45 cm (8–18 in) and are around 6–25 millimetres (0.2–1.0 in) wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.006
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Chlorophytum_comosum"
+quote = "The long narrow leaves reach a length of 20–45 cm (8–18 in) and are around 6–25 millimetres (0.2–1.0 in) wide."
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.3
+max = 0.75
+source = "https://en.wikipedia.org/wiki/Chlorophytum_comosum"
+quote = "Flowers are produced in a long, branched inflorescence , which can reach a length of up to 75 cm (30 in) and eventually bends downward to meet the earth. [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "tepal_length"
+unit = "m"
+min = 0.006
+max = 0.009
+source = "https://en.wikipedia.org/wiki/Chlorophytum_comosum"
+quote = "Each flower has six triply veined tepals that are 6–9 mm (0.2–0.4 in) long"

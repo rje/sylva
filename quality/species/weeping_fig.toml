@@ -1,0 +1,137 @@
+species = "Ficus benjamina"
+genus = "Ficus"
+name = "Weeping fig"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Forests of southern and south-eastern Asia to northern Australia; street and park tree in warm countries, and the commonest indoor tree elsewhere."
+spacing_m = [3.0, 10.0]
+
+[look]
+habit = "A graceful small tree with a dense, rounded, fine-leaved crown, whose outer shoots arch over and hang in thin curtains; as wide as high when it stands free. In pots a slim tree 0.6 to 3 m high, often on two or three stems; in the forest a giant with pillar roots."
+branching = "Several thin ascending limbs from low down, that fork often; the twigs are long, thin and drooping, with leaves in two rows along them."
+bark = "Smooth, pale grey to grey-brown, with fine cross lines, on old trees with flutes and thin roots grown onto it."
+leaves = "Alternate, elliptic with a drawn-out, often sidewise bent tip, 5 to 12 cm by 2 to 6 cm, thin but leathery, glossy, smooth-edged and slightly wavy; hang from slim stalks of 1 to 2.5 cm; many very fine side veins that hardly show. Mid to dark green, new ones light green."
+flowers_fruit = "Small round figs without stalks in pairs in the leaf corners, 1 to 2.5 cm, green, then orange to dark red."
+seasons = "Evergreen; new shoots light green in spring and summer; drops many leaves after a change of place."
+recognise = ["fine drooping shoots at the edge of a dense round crown", "small glossy leaves with a drawn-out tip that hang on thin stalks", "smooth pale grey stems, often several", "leaves light green at the ends of the shoots"]
+confused_with = "Chinese banyan (Ficus microcarpa) has blunter, thicker leaves without the long tip and does not hang; camphor has three-veined leaves with a smell; weeping willow has narrow leaves."
+
+[build]
+closest = "sacred_fig"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Thin hanging shoots on an otherwise dense round crown; small leaves in great number on a small tree."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/134059424"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/228447545/large.jpeg"
+license = "CC BY 4.0"
+author = "Juan Carlos Caicedo Hernández (juan_carlos_caicedo_hdz)"
+sha256 = "8350327b413d004d82647dbaba6320c2b070675235efc8c5194456df921f5d2e"
+width = 461
+height = 1024
+note = "Tree lifted for planting: several slim pale stems from one foot, dense crown widest in the middle, thin shoots at the rim."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/146782916"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/252437979/large.jpeg"
+license = "CC BY 4.0"
+author = "Juan Carlos Caicedo Hernández (juan_carlos_caicedo_hdz)"
+sha256 = "46b23ba5806fa07e6579acb8660385d5c972efbf60a111ac1ce5d38d7ee7d37e"
+width = 461
+height = 1024
+note = "Street tree: straight pale fluted trunk, rounded dense crown with a curtain of hanging shoots."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/154762672"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/267442421/large.jpeg"
+license = "CC BY 4.0"
+author = "Luan Mazzeo (luanmazzeo)"
+sha256 = "4a0538ae97aa07fc4f8f46cac91ad88093ac89158cf3dd2b2fea692a0c8c8530"
+width = 768
+height = 1024
+note = "Larger trees in a park: smooth grey trunks that part low into steep limbs, a small flare of roots at the foot."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/149969730"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/258509941/large.jpeg"
+license = "CC BY 4.0"
+author = "Cheng-Te Hsu (chengte)"
+sha256 = "22da8f8dabc940b9a4229d448230e8c5c091a6b6c2e20cdbb5e618e7e93effd6"
+width = 576
+height = 1024
+note = "Old giant with a skirt of pillar roots round its trunk, the form of the wild tree."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/150174905"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/258889982/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "e97600eb71702fe7274262f9fc32155879b102bdc9e034ecc16d3aaeb75ed941"
+width = 766
+height = 1024
+note = "Outer foliage of a clipped tree: small glossy leaves with drawn-out tips, all hanging, light and dark green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/43273852"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/68686108/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "a4f9c551b5ae4fe090d748c3e1e1bd7bb528ac206c8dbbee8922a7bdfd2005eb"
+width = 1024
+height = 768
+note = "A fig without stalk in a leaf corner, round, yellow-green, with a reddish mouth."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/ficus-benjamina/"
+quote = "Height: 5 ft. 0 in. - 30 ft. 0 in. [Converted: the size in gardens. https://en.wikipedia.org/wiki/Ficus_benjamina: \"a tree reaching 30 m (98 feet) tall in natural conditions\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.91
+max = 9.1
+source = "https://plants.ces.ncsu.edu/plants/ficus-benjamina/"
+quote = "Width: 3 ft. 0 in. - 30 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Ficus_benjamina"
+quote = "The pale glossy to dull leaf blade is 5 to 12 cm (2 to 4 + 1 ⁄ 2 inches) cm long and 2 to 6 cm (1 to 2 + 1 ⁄ 2 inches) wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Ficus_benjamina"
+quote = "The pale glossy to dull leaf blade is 5 to 12 cm (2 to 4 + 1 ⁄ 2 inches) cm long and 2 to 6 cm (1 to 2 + 1 ⁄ 2 inches) wide."
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Ficus_benjamina"
+quote = "The petiole is 1 to 2.5 cm ( 3 ⁄ 8 to 1 inch) long."
+
+[[trait]]
+name = "fig_diameter"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://en.wikipedia.org/wiki/Ficus_benjamina"
+quote = "The ripe figs (collective fruit) are orange-red and have a diameter of 2.0 to 2.5 cm ( 3 ⁄ 4 to 1 inch) . [The lower end is from the same page: \"spherical to egg-shaped, shiny green, and have a diameter of 1.5 cm\"]"

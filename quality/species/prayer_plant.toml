@@ -1,0 +1,129 @@
+species = "Maranta leuconeura"
+genus = "Maranta"
+name = "Prayer plant"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Floor of the rain forests of eastern Brazil; pots and hanging baskets indoors, ground cover in the shade of tropical gardens."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A low, spreading clump, wider than high, of broad oval leaves that lie almost flat by day, one over the other, and stand up folded together like praying hands at night. Older shoots creep outward and hang over the rim of a pot."
+branching = "Short jointed stems from a creeping rhizome, leaning out in all directions; each leaf on a slim stalk that clasps the stem at its foot and has a small swollen joint just under the blade."
+bark = "none"
+leaves = "Broadly oval to oblong, 7 to 14 cm by 4 to 10 cm, blunt with a tiny point, rounded foot, smooth-edged, soft with a satin shine. Two main forms: in the red-veined one (var. erythroneura) dark green blades with a jagged light green band along the midrib and 7 to 9 pairs of curved bright red side veins; in the other (var. kerchoveana) light green with a row of dark brown-green blotches on each side of the midrib. Lower side grey-green to wine red."
+flowers_fruit = "Small white flowers with violet spots, two-lipped, 1 to 2 cm, few at a time on thin stalks just above the leaves, in summer; not showy."
+seasons = "Evergreen; leaves lie flat by day and rise in the evening. Flowers in spring and summer."
+recognise = ["oval leaves with bold regular markings on both sides of the midrib", "red side veins like a herringbone in the red-veined form", "jagged light green band along the midrib, or a row of dark blotches", "leaves held flat by day, upright at night"]
+confused_with = "Calatheas (Goeppertia) are taller tufts of upright stalks with leaves from the ground; Ctenanthe has narrow leaves on tall stems; Fittonia has small opposite leaves with a net of veins."
+
+[build]
+closest = "ti_plant"
+parts = ["leaf", "stem", "flower"]
+hard = "The pattern: curved coloured side veins and a jagged light band along the midrib; the red lower side of the leaf cannot differ from the upper one on thin leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/169349304"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/293593094/large.jpg"
+license = "CC BY 4.0"
+author = "TonyT (tongks22)"
+sha256 = "1ba6f1fd2813150ef562ec07c1c10b2aba8e7d833e5d807a06b32b51dec0d593"
+width = 768
+height = 1024
+note = "Red-veined form trailing over stones: oval leaves side by side, dark green with red veins and a light jagged middle band."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/252233009"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/451489470/large.jpeg"
+license = "CC BY 4.0"
+author = "Noland Aull (nolandaull)"
+sha256 = "cb32d602c5ad46520da7bc693ae44820dcb9563da58b5fdea3bc052796f0bf33"
+width = 768
+height = 1024
+note = "Red-veined form in a hanging basket: leaves over each other like tiles, new ones rolled up and light green."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/332818476"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/604090471/large.jpg"
+license = "CC BY 4.0"
+author = "Wesley Webb (rusty_wingnut)"
+sha256 = "f26dd36e75a548a37f14c606fa2dffa2bb1065e83739f34d8198936ab227a657"
+width = 577
+height = 1024
+note = "One leaf close by: eight pairs of curved pink-red veins, a narrow jagged yellow-green band along the midrib, dark blade."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/109869751"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/185251276/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "41398ff3ef2a27d57e9eda57790ec2d0bac4307ad29a87e4c3bda61e623e124d"
+width = 1024
+height = 554
+note = "The same pot by day with flat leaves and at night with upright ones; dark red lower sides."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/36484260"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57677799/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Edson Luis Fabro Gasperin (gasperinbio)"
+sha256 = "45c3c82aa1dbe9d976478d6e237f674105377aed1b4963870910c5f010ba99d4"
+width = 1024
+height = 576
+note = "Wild plants of the blotched form on the forest floor: light green leaves with a row of dark blotches on each side."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/338113658"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/614804306/large.jpg"
+license = "CC0 1.0"
+author = "Tiago Lubiana (tiagolubiana)"
+sha256 = "33ff63f3eb6cbcccdae413a64ae843852ee490f4282469f1cb06be4cf68d62e8"
+width = 1024
+height = 768
+note = "Small white two-lipped flower of the blotched form just above the leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.15
+max = 0.305
+source = "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/"
+quote = "Height: 0 ft. 6 in. - 1 ft. 0 in. [Converted. https://www.nparks.gov.sg/florafaunaweb/flora/2/2/2215: \"An evergreen, rhizomatous plant, which grows in clumps, up to 30 cm tall\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.15
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/maranta-leuconeura/"
+quote = "Width: 0 ft. 6 in. - 2 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.14
+source = "https://plantdatabase.kpu.ca/PlantPrint/male"
+quote = "leaves alternate, broadly elliptic to oblong-obovate, most 12-14cm long x 7-8cm wide [The lower end is judged from the photos, which show many smaller leaves; https://en.wikipedia.org/wiki/Maranta_leuconeura: \"each up to 12 cm (5 in) long\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.08
+source = "https://plantdatabase.kpu.ca/PlantPrint/male"
+quote = "leaves alternate, broadly elliptic to oblong-obovate, most 12-14cm long x 7-8cm wide [The lower end is judged from the photos]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plantdatabase.kpu.ca/PlantPrint/male"
+quote = "0.2 - 0.4m x 0.3 - 0.6m (height x width)"

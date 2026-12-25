@@ -1,0 +1,145 @@
+species = "Zamioculcas zamiifolia"
+genus = "Zamioculcas"
+name = "ZZ plant"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Dry forest floors and rocky ground of eastern Africa from Kenya to South Africa; a common pot plant in homes and offices."
+spacing_m = [0.6, 1.2]
+
+[look]
+habit = "A loose sheaf of tall wands that start upright and close together, then lean and arch outward to all sides, each with two rows of shining leaflets; from afar it is a wide bunch of dark green feathers. Many wands of different age, the outer ones lying nearly level."
+branching = "No stem above ground: every wand is one leaf that comes straight from a thick underground tuber. Its foot is swollen like a club, as thick as a thumb or two, bare for a third of the length, and tapers evenly to the tip."
+bark = "none"
+leaves = "One leaf has 4 to 8 pairs of leaflets, set almost opposite in one plane; each elliptic, widest at or above the middle, with a short point, 5 to 15 cm long, thick, stiff, smooth-edged and shining as if waxed; dark green, fresh ones bright apple green. The common stalk is green with darker blotches."
+flowers_fruit = "Rare indoors: a stubby cream to bronze club 5 to 7 cm long in a green hood, low between the stalks near the ground."
+seasons = "Evergreen; new wands unroll in spring and summer in bright light green. In long drought it drops the leaflets and keeps the stalks."
+recognise = ["shining dark green leaflets as if polished", "leaflets in two flat rows along an arching wand", "wands thick and swollen at the foot", "all wands straight from the ground, no stem"]
+confused_with = "Cycads such as Zamia have a trunk and hard narrow leaflets; young palms have folded leaflets; curry plant has woody stems."
+
+[build]
+closest = "hard_fern"
+parts = ["leaf", "leaflet", "stem"]
+hard = "Wands that taper from a swollen foot to a thin tip and lean out at very different angles."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/396782841"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/727661949/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "963a5112d5a1f94e1512d7b0dc7cc67f4b073b43e51958c54aea573e4c7bf9db"
+width = 1024
+height = 768
+note = "Large old plant in a tall pot: a wide bunch of arching wands leaning out to all sides, dark shining leaflets."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/70609471"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/114821319/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "69c1ef67de4b07a38472e4b32e724158e218b23b59914087035a1e3c9a87b11e"
+width = 768
+height = 1024
+note = "Few long wands in a pot: bare thick stalks below, two rows of leaflets above, some lying nearly level."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/70609471"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/114821297/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "2e65fcbac875fa98cad3310d3f951332a7d60ac9bc22d7b53514966ed8dcc069"
+width = 663
+height = 885
+note = "Leaflets close by: elliptic with a short point, thick, strongly shining, dark green on a dark grooved stalk."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/14606003"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/21774509/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "d42fef1fcbf1e0120a88af23c810ef52d8bac81255d82206b6dff26311c73728"
+width = 768
+height = 1024
+note = "Feet of the wands: thick, round, smooth and green with darker cross marks, close together, brown sheaths between."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/344852928"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/628384620/large.jpg"
+license = "CC0 1.0"
+author = "Andrew Deacon (andrewdeacon)"
+sha256 = "765712d92268851e5120af7e27a4eb4ca451365c234df3b8ad72a30625725146"
+width = 684
+height = 1024
+note = "A young leaf unrolling on the forest floor: light green, two rows of overlapping leaflets."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/321816909"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/582058402/large.jpg"
+license = "CC BY 4.0"
+author = "marius (wielies)"
+sha256 = "ee73191dec2f392304ab8cdbca7ac9b5b81464b291726c3ec7a6591aea42ce85"
+width = 768
+height = 1024
+note = "Wild or naturalised stand in shade: thin arching leaves with six pairs of leaflets over brown litter."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.61
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+quote = "Height: 2 ft. 0 in. - 4 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.61
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+quote = "Width: 2 ft. 0 in. - 4 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.4
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/"
+quote = "Pinnately compound glossy green leaves that can grow up to 2 to 4 feet long with thick petioles. [Converted. The lower end is from https://en.wikipedia.org/wiki/Zamioculcas: \"40–60 cm long leaves [ 9 ] bearing 6–8 leaflet pairs\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://cate-araceae.myspecies.info/taxonomy/term/4786/descriptions"
+quote = "[The page refused to open directly; the numbers are as a web search quoted them from it] Each leaflet measures 5–15 cm long and 1.5–5 cm wide. [This is the size of one leaflet]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.05
+source = "https://cate-araceae.myspecies.info/taxonomy/term/4786/descriptions"
+quote = "[The page refused to open directly; the numbers are as a web search quoted them from it] Each leaflet measures 5–15 cm long and 1.5–5 cm wide. [This is the size of one leaflet]"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 4
+max = 8
+source = "https://en.wikipedia.org/wiki/Zamioculcas"
+quote = "40–60 cm long leaves [ 9 ] bearing 6–8 leaflet pairs [The lower end is from the species page of CATE Araceae, as a web search quoted it: four to eight per side]"
+
+[[trait]]
+name = "spadix_length"
+unit = "m"
+min = 0.05
+max = 0.07
+source = "https://en.wikipedia.org/wiki/Zamioculcas"
+quote = "The flowers are produced in a small, bright yellow to brown or bronze spadix 5–7 cm (2–3 in) long"
