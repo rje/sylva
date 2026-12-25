@@ -1,0 +1,137 @@
+species = "Crescentia cujete"
+genus = "Crescentia"
+name = "Calabash Tree"
+biome = "tropical"
+layer = "shrub"
+tree = true
+habitat = "Native to Central America and northern South America; dry woods, pastures and roadsides, planted near houses for its gourds."
+spacing_m = [5.0, 9.0]
+
+[look]
+habit = "A small tree up to 10 m tall with a short trunk and an open, rounded to flat crown of long, crooked limbs that arch outward and look like leafy ropes."
+branching = "Limbs are long, crooked and hardly branched: there are nearly no thin twigs, and the leaves sit straight on the limbs in tufts."
+bark = "Pale grey-brown, rough, finely fissured and slightly corky; the limbs have knobs where the leaf tufts stand."
+leaves = "In tufts along the limbs, stalkless, of very different size in one tuft: narrow spoon shape, widest near the blunt tip, tapering to the foot, 4 to 26 cm long, 1 to 7.5 cm wide, leathery and shiny green."
+flowers_fruit = "Yellowish cup-shaped flowers with purple veins grow straight from trunk and limbs. The fruit is a smooth, hard, green globe, 13 to 30 cm across, on a short stalk on trunk and limbs, turning brown."
+seasons = "Evergreen or briefly bare in the dry season; flowers and fruit for most of the year."
+recognise = ["huge smooth green globes on trunk and thick limbs", "spoon-shaped leaves in tufts straight on the limbs", "long crooked limbs without fine twigs", "open small crown"]
+confused_with = "Cacao has ridged pods and big drooping leaves; jackfruit has warty oblong fruit; the Mexican calabash (Crescentia alata) has leaves shaped like a cross."
+
+[build]
+closest = "cacao_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "Fruit and flowers on old wood, and leaf tufts straight on thick limbs with no twigs between."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/161660968"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/279445379/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Vis M (vis_m)"
+sha256 = "760ed75db211e1448f510718502080f52e5023bcb8173d39f60a53ac1d7f0a9c"
+width = 1024
+height = 768
+note = "Small tree with long crooked leafy limbs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/49528435"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/78625362/large.jpeg"
+license = "CC BY 4.0"
+author = "Tereso Hernández Morales (tereso_hernandez)"
+sha256 = "d47d73f2ce179496a67adf641174cbe2541a3a5cbf3e2945b405a821540cd5a2"
+width = 1024
+height = 683
+note = "Open crown on a short trunk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/78694063"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/128818755/large.jpg"
+license = "CC0 1.0"
+author = "Jean-Paul Boerekamps (jeanpaulboerekamps)"
+sha256 = "caf9667f7c94dd7ab181677ab37637ef95ca9eb6945d7b38d73f23ab98de4772"
+width = 768
+height = 1024
+note = "Large green globe on a limb."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/38245367"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/60758138/large.jpeg"
+license = "CC0 1.0"
+author = "Yolanda M. Leon (yolandamleon)"
+sha256 = "ad7ac9ee3be3b1457fcd22a56252efeb0aaf7bf9cd609bd8744d01b14cc5d7a0"
+width = 576
+height = 1024
+note = "Tufts of narrow spoon-shaped leaves straight on the limb."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/101190428"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/168965135/large.jpg"
+license = "CC BY-SA 4.0"
+author = "KATELL UGUEN (katelluguen)"
+sha256 = "cb8a159ee6803ba9df5da2da07497b1dfe2438a2c1ef12d8d44c8a67c539fabd"
+width = 1024
+height = 768
+note = "Flower growing from the grey-brown bark."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/145786515"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/250489290/large.jpg"
+license = "CC0 1.0"
+author = "rebecca bachman (r_a_b)"
+sha256 = "6d106ce25dd2654cb5e90d6a9cb50d6d8f822c7a9719ac9224d2c310576bb92d"
+width = 768
+height = 1024
+note = "Fruit on the bark of a limb."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4
+max = 10
+source = "https://uses.plantnet-project.org/en/Crescentia_cujete_(PROSEA)"
+quote = "A small tree, up to 10 m tall, stem up to 30 cm in diameter, branches crooked, branchlets essentially lacking, crown open [greatest only]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.15
+max = 0.3
+source = "https://tropical.theferns.info/viewtropical.php?id=Crescentia+cujete"
+quote = "The thick bole can be 30cm in diameter [greatest only]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.04
+max = 0.26
+source = "https://uses.plantnet-project.org/en/Crescentia_cujete_(PROSEA)"
+quote = "Leaves simple, of varying size within a fascicle, obovate, (1.5-)4-26 cm ×1-7.5 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.075
+source = "https://uses.plantnet-project.org/en/Crescentia_cujete_(PROSEA)"
+quote = "Leaves simple, of varying size within a fascicle, obovate, (1.5-)4-26 cm ×1-7.5 cm"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.13
+max = 0.3
+source = "https://uses.plantnet-project.org/en/Crescentia_cujete_(PROSEA)"
+quote = "Berry spherical to ovoid-elliptical, (8-)13-20(-30) cm in diameter and up to 30 cm long"
+
+[[trait]]
+name = "corolla_tube"
+unit = "m"
+min = 0.03
+max = 0.045
+source = "https://uses.plantnet-project.org/en/Crescentia_cujete_(PROSEA)"
+quote = "corolla tube 3-4.5 cm long, corolla lobes 2.5-3 cm long"

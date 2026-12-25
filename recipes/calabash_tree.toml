@@ -1,0 +1,188 @@
+# Calabash Tree (Crescentia cujete). A low tree with a short trunk and long, crooked, wide-spreading limbs that carry tufts of spoon-shaped leaves all along, and huge smooth green fruit hung on short stalks straight from trunk and limbs.
+# Sizes come from the sources in quality/species/calabash_tree.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "calabash_tree"
+display_name = "Calabash Tree (Crescentia cujete)"
+family = "broadleaf"
+solver = "palm"
+default_seed = 61303
+season = "summer"
+accent_roughness = 0.42
+
+[growth]
+height = 6.4
+crown_radius = 4.2
+crown_base = 0.0
+trunk_radius = 0.14
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 0.45
+gust = 0.3
+
+[bark]
+style = "smooth_grey"
+base_color = [0.24, 0.21, 0.165]
+crevice_color = [0.12, 0.105, 0.0825]
+upper_color = [0.24, 0.21, 0.165]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.125
+leaf_width = 0.036
+twig_length = 0.3
+summer_color = [0.06, 0.14, 0.03]
+spring_color = [0.08, 0.18, 0.035]
+autumn_color = [0.06, 0.14, 0.03]
+sss_color = [0.3, 0.48, 0.1]
+roughness = 0.35
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [5.2, 8.6]
+trunk_width = [0.24, 0.32]
+leaf_length = [0.1, 0.15]
+leaf_width = [0.03, 0.043]
+fruit_length = [0.17, 0.25]
+
+[assembly]
+veins = "net"
+seedling = 0.2
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.03, -0.03], lean = [0, 5] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.35
+width = 0.28
+outline = [[0.0, 1.45], [0.08, 1.12], [0.3, 0.98], [0.85, 0.95], [0.95, 1.02], [1.0, 0.8]]
+lumps = [0.06, 4]
+wiggle = 7
+furrows = [0.006, 0.1]
+sides = 30
+rings = 42
+color = [0.215, 0.185, 0.145]
+valley_color = [0.12, 0.10, 0.075]
+top_color = [0.36, 0.36, 0.30]
+top = [0.2, 0.25]
+mottle = 0.5
+tile = 0.7
+grows = [
+  { part = "limb", arrange = "tip", count = [[6, 6]], turn = 137.5, lean = [22, 80], sink = 0.75, jitter = 0.4 },
+  { part = "fruit_stalk", count = [[2, 2]], from = 0.5, to = 0.92, turn = 150, rise = [-70, -40], size = [0.85, 1.0], sink = 0.25, jitter = 0.6, clear = 0.8, age = 0.5, inherit = false },
+]
+
+[[assembly.part]]
+name = "limb"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 2.3
+width = 0.13
+uneven = 0.4
+outline = [[0.0, 1.0], [0.1, 0.84], [0.9, 0.5], [1.0, 0.42]]
+lumps = [0.05, 3]
+seek = 0.05
+wiggle = 15
+sides = 10
+rings = 22
+color = [0.22, 0.19, 0.15]
+valley_color = [0.13, 0.11, 0.08]
+top_color = [0.36, 0.36, 0.30]
+top = [0.2, 0.3]
+mottle = 0.45
+grows = [
+  { part = "limb", arrange = "tip", count = [[2, 2], [1, 2]], turn = 137.5, lean = [12, 34], shrink = 0.72, sink = 0.6, jitter = 0.6, generations = [0, 1] },
+  { part = "limb", count = [[3, 4], [2, 3]], from = 0.3, to = 0.88, turn = 137.5, lean = [38, 62], shrink = 0.66, sink = 0.5, jitter = 0.7, generations = [0, 1] },
+  { part = "tuft", spacing = 0.075, from = 0.3, to = 1.0, turn = 137.5, lean = [50, 90], size = [0.75, 1.0], sink = 0.1, jitter = 0.7, generations = [0, 0], inherit = false },
+  { part = "tuft", spacing = 0.046, from = 0.08, to = 1.0, turn = 137.5, lean = [40, 88], size = [0.8, 1.1], sink = 0.1, jitter = 0.7, generations = [1, 9], inherit = false },
+  { part = "fruit_stalk", count = [[2, 2]], from = 0.22, to = 0.8, rise = [-88, -70], size = [0.75, 1.0], sink = 0.25, jitter = 0.8, generations = [0, 0], clear = 0.9, age = 0.5, inherit = false },
+  { part = "fruit_stalk", count = [[1, 1]], from = 0.15, to = 0.5, rise = [-88, -72], size = [0.55, 0.9], sink = 0.25, jitter = 0.8, generations = [1, 1], chance = 0.55, clear = 0.9, age = 0.5, inherit = false },
+  { part = "blossom", count = [[1, 1]], from = 0.2, to = 0.7, rise = [-60, -20], sink = 0.2, jitter = 0.8, generations = [0, 0], age = 0.5, inherit = false, seasons = ["spring", "summer"] },
+]
+
+# Leaves come in tufts, each from a small knob on the bark.
+[[assembly.part]]
+name = "tuft"
+shape = "stem"
+material = "bark"
+variants = 9
+length = 0.012
+width = 0.009
+outline = [[0.0, 1.3], [1.0, 0.7]]
+sides = 5
+rings = 2
+color = [0.2, 0.18, 0.11]
+grows = [{ part = "leaf", count = [[4, 6]], from = 0.5, to = 1.0, turn = 137.5, lean = [18, 74], size = [0.6, 1.0], sink = 0.3, jitter = 0.5, bake = true }]
+
+[[assembly.part]]
+name = "leaf"
+shape = "paddle"
+variants = 6
+length = 0.125
+width = 0.036
+uneven = 0.4
+outline = [[0.0, 0.10], [0.12, 0.13], [0.3, 0.34], [0.5, 0.66], [0.7, 0.95], [0.82, 1.0], [0.92, 0.76], [0.98, 0.36], [1.0, 0.1]]
+thickness = [[0.0, 0.03]]
+hollow = [30, 18]
+curl = [-8, -38]
+sides = 4
+rings = 8
+color = [0.055, 0.135, 0.028]
+old_color = [0.07, 0.145, 0.032]
+under_color = [0.12, 0.2, 0.06]
+mottle = 0.12
+
+[[assembly.part]]
+name = "fruit_stalk"
+shape = "stem"
+material = "flesh"
+variants = 5
+length = 0.085
+width = 0.012
+outline = [[0.0, 1.4], [0.5, 0.9], [1.0, 1.2]]
+sides = 7
+rings = 4
+color = [0.17, 0.2, 0.07]
+grows = [{ part = "fruit", arrange = "tip", rise = [-90, -84], sink = 0.9, jitter = 0.1, bake = true }]
+
+# A ball the size of a head, smooth and hard.
+[[assembly.part]]
+name = "fruit"
+shape = "turned"
+material = "flesh"
+variants = 5
+length = 0.205
+width = 0.2
+uneven = 0.3
+profile = [[0.0, 0.0], [0.1, 0.0], [0.34, 0.03], [0.66, 0.125], [0.9, 0.29], [1.0, 0.5], [0.9, 0.71], [0.66, 0.875], [0.36, 0.965], [0.08, 0.99], [0.0, 1.0]]
+lumps = [0.012, 3]
+sides = 30
+rings = 22
+color = [0.16, 0.27, 0.06]
+old_color = [0.24, 0.30, 0.07]
+mottle = 0.3
+
+# Fleshy crooked bell, green-yellow with dull purple veins.
+[[assembly.part]]
+name = "blossom"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.06
+width = 0.042
+profile = [[0.0, 0.0], [0.22, 0.02], [0.4, 0.12], [0.62, 0.4], [0.74, 0.7], [1.0, 1.0], [0.68, 0.72], [0.5, 0.4], [0.0, 0.2]]
+lobes = { count = [5, 5], depth = 0.2, gap = 0.25, lift = -0.1 }
+sides = 20
+rings = 16
+color = [0.40, 0.42, 0.13]
+edge_color = [0.30, 0.17, 0.12]
+mottle = 0.4
