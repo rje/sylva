@@ -94,7 +94,7 @@ color = [0.15, 0.115, 0.07]
 tip_color = [0.13, 0.13, 0.04]
 tip_from = 0.4
 grows = [
-  { part = "cord", count = [[82, 88]], from = 0.13, keep = 0.45, to = 0.985, turn = 180, lean = [26, 62], ease = 0.6, size = [0.42, 1.0], sink = 0.4, jitter = 0.16, upright = 0.32, inherit = false },
+  { part = "cord", count = [[82, 88]], from = 0.13, keep = 0.8, to = 0.985, turn = 180, lean = [26, 62], ease = 0.6, size = [0.42, 1.0], sink = 0.4, jitter = 0.16, upright = 0.32, inherit = false },
   { part = "cord", arrange = "tip", count = [[1, 1]], size = [0.45, 0.45], sink = 0.6, inherit = false },
 ]
 
