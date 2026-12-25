@@ -1,0 +1,137 @@
+species = "Zantedeschia aethiopica"
+genus = "Zantedeschia"
+name = "Calla lily"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Stream banks, wet hollows, ditches and damp pasture in South Africa; planted and run wild in mild wet climates the world over."
+spacing_m = [0.4, 1.0]
+
+[look]
+habit = "A lush clump of large, upright, arrow-shaped leaves on thick stalks straight from the ground, with white funnels on bare stalks standing just above them."
+branching = "None above the ground; leaves and flower stalks rise from a fleshy rhizome."
+bark = "none"
+leaves = "Arrow- to heart-shaped, 15 to 45 cm long, glossy dark green, thick and soft, with a broad pale midrib, fine curved side veins, wavy edge and a tip that ends in a small point curled back; stalk spongy, pale green, as long as or longer than the blade."
+flowers_fruit = "One flower head per stalk: a single pure white sheath up to 25 cm long, rolled into a funnel, flaring wide with a recurved, greenish point, round a smooth finger of golden yellow. After flowering the sheath greens and rots, and a club of orange berries ripens in its foot."
+seasons = "Flowers in spring and early summer (August to December in South Africa); evergreen where wet, dying back in dry summers or frost. The recipe flowers in spring."
+recognise = ["one white funnel wrapped round a yellow finger", "the flare of the funnel ends in a small backward point", "glossy arrow-shaped leaves on thick stalks from the ground"]
+confused_with = "Peace lily has a flat white leaf behind a knobbly cream finger and narrow leaves; taro and elephant ear have no white funnel; true lilies have six petals."
+
+[build]
+closest = "peace_lily"
+parts = ["leaf", "flower"]
+hard = "The one-piece rolled funnel that overlaps itself and flares to one side."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/351263130"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/640980225/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "9f7363ff6ce1229cbe0c5cf47e76874223b5ea4b63301a8d5ce5777fb198ae77"
+width = 1024
+height = 768
+note = "A broad clump of glossy leaves in a garden with two white flowers just above them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/257970857"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/462770871/large.jpeg"
+license = "CC BY 4.0"
+author = "Reid Hardin (reidhardin)"
+sha256 = "14fa50b93c394758603fbbf6fe6f849e34cb9d78e6e99f712c304f187999eefe"
+width = 1024
+height = 683
+note = "Flowers on thick green stalks above large, wavy, arrow-shaped leaves beside a stream."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/404066675"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/741956259/large.jpg"
+license = "CC BY 4.0"
+author = "Kristof Zyskowski (kristofz)"
+sha256 = "0e412ff96443e5306ed74a1e2fb901f5fcc990657e6684ef8b7281f549926ed1"
+width = 1024
+height = 683
+note = "A small plant in water: arrow-shaped leaves with two rounded lobes on long green stalks, one flat-open flower on a stalk of its own."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/62087381"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/99433104/large.jpg"
+license = "CC BY 4.0"
+author = "Manuel Vicente Miranda del Solar (manimiranda)"
+sha256 = "37e20368a1a0e6695607edca123b59d67f952e2c4beeae86fdc768baf6a53dc9"
+width = 768
+height = 1024
+note = "Flower from the side: a funnel rolled from one white leaf, green-yellow at the foot, the edges overlap in front, the rim turned out, the tip pulled to a point."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/244480811"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/436101471/large.jpg"
+license = "CC BY-SA 4.0"
+author = "magriet b (magrietb)"
+sha256 = "d1f7bfa0cc8a7f0ff678e6ad3b38ef8c6bad2be4e917a1fe03e2ab10c0413018"
+width = 683
+height = 1024
+note = "Flower from the front: broad white rim with a notch and a deep yellow finger in the throat."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/6031146"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/7550839/large.jpg"
+license = "CC0 1.0"
+author = "Peter de Lange (pjd1)"
+sha256 = "e1b5e3e0675bcda87f8f3fb74bae16e544f40278ab9e726ac9db628a5c8e5bcc"
+width = 806
+height = 1024
+note = "Leaf: long arrow shape, glossy, with a thick midrib, side veins that run out to a wavy edge and drawn-out lobes at the foot."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.6
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Zantedeschia_aethiopica"
+quote = "It grows to 0.6–1 m (2.0–3.3 ft) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.45
+source = "https://www.nzpcn.org.nz/flora/species/zantedeschia-aethiopica/"
+quote = "laminae sagittate or ovate-cordate, 15-45 × 10-25 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://www.nzpcn.org.nz/flora/species/zantedeschia-aethiopica/"
+quote = "laminae sagittate or ovate-cordate, 15-45 × 10-25 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.4
+max = 1.0
+source = "https://www.nzpcn.org.nz/flora/species/zantedeschia-aethiopica/"
+quote = "petiole 40-100 cm long"
+
+[[trait]]
+name = "spathe_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Zantedeschia~aethiopica"
+quote = "Spathe to c. 25 cm long, white to ivory [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.005
+max = 0.01
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Zantedeschia~aethiopica"
+quote = "Fruit irregularly globose, 5–10 mm long, orange when ripe"

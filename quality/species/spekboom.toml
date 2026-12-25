@@ -1,0 +1,140 @@
+species = "Portulacaria afra"
+genus = "Portulacaria"
+name = "Spekboom"
+biome = "dry"
+layer = "shrub"
+tree = false
+habitat = "Hot rocky slopes and dense succulent thicket of the Eastern Cape and the lowveld of South Africa; elephants feed on it. Grown in gardens and as a pot plant."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "A dense, rounded, somewhat untidy succulent bush, as wide as tall, with a skirt of branches that lie on the ground and root; old plants show a short grey trunk or several. Young plants are a few upright red rods with pairs of leaves."
+branching = "Many stems from the foot; branches stand out stiffly, almost at right angles and in opposite pairs, and bend down at the ends; side shoots are short."
+bark = "Young shoots green to glossy red-brown; old stems smooth, wrinkled, grey, thick for their height, with rings at the joints."
+leaves = "Opposite pairs, each pair at right angles to the next; round to broadly egg-shaped with the wide end out, 1 to 3 cm long, thick, flat, smooth-edged, glossy, bright to jade green, often thinly red-edged; almost no stalk."
+flowers_fruit = "Sprays of tiny starry pale pink to purplish flowers in dense clusters at the shoot ends, in some years in masses after rain. Fruit: tiny, papery, pinkish, three-winged."
+seasons = "Evergreen. Flowers in spring to early summer (October to December in South Africa)."
+recognise = ["small round fleshy leaves in opposite pairs", "glossy red-brown young stems", "stiff side shoots almost at right angles", "clouds of tiny pink flowers at the shoot ends"]
+confused_with = "Jade plant (Crassula ovata) has larger, longer leaves, thick pale stems and white flowers; purslane is a flat annual herb."
+
+[build]
+closest = "garden_privet"
+parts = ["stem", "leaf", "flower"]
+hard = "Thick, fleshy leaves on red stems in a shrub that is built for thin leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/11253598"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15984698/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "dc049f1d1e27e51c72d780a62af8066eef38ba04ee9dc5c6ad29e94bf7a010d8"
+width = 1024
+height = 683
+note = "An old tree-like plant browsed from below: thick, crooked, red-brown limbs and a wide, uneven crown of small bright leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/416302338"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/766658911/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "d0806d01596b7429a9a60b4a4071495dea545223fe2eb7acb9b284f160197a8e"
+width = 1024
+height = 684
+note = "A row of plants with untidy tops, hanging skirts to the ground and long upright shoots out of the top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/301473378"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/543256569/large.jpg"
+license = "CC BY 4.0"
+author = "Henry de Lange (henrydelange)"
+sha256 = "4afe03db7af90a77533c047dc67b4d2a8ebceb315dce430e429c36542552a4f3"
+width = 1024
+height = 1024
+note = "Small, round, fleshy, yellow-green leaves in pairs on red-brown rods."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/11002959"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15505436/large.jpg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "f60f60cf51898648548f3f477de4fa74341d6121e71da9224ac3127dc7dc74ab"
+width = 768
+height = 1024
+note = "A shoot: thick dark red-brown rod, short side shoots nearly at right angles, round leaves in opposite pairs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/11002959"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15505437/large.jpg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "13f86a57b7c22a9ae1d4382721bd29484dba4170648c67d722583d90ad89afe3"
+width = 768
+height = 1024
+note = "Old trunk: smooth, grey, wrinkled across, with fine brown cracks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/342711016"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/624135273/large.jpg"
+license = "CC BY 4.0"
+author = "Henry de Lange (henrydelange)"
+sha256 = "6f44f002da6d536ab3182e066997f558944f62bcb71e5ed3e64237e3ee4b05a9"
+width = 1024
+height = 1024
+note = "In flower: every shoot end is a loose cone of tiny pale pink flowers above the leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/342579633"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623887112/large.jpg"
+license = "CC BY 4.0"
+author = "Henry de Lange (henrydelange)"
+sha256 = "a91a83a8b40eecdd23bc0905c9ac4256054bbb649462764f04da10cda57cec4c"
+width = 1024
+height = 1024
+note = "Dense sprays of deep pink buds and fruit between round grey-green leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 5.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Portulacaria+afra"
+quote = "Portulacaria afra is an evergreen, succulent shrub or small tree growing 2 - 5 metres tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.0127
+max = 0.03
+source = "https://treesa.org/portulacaria-afra/"
+quote = "Leaves are up to 3 x 1,8cm, and are smaller when growing in bright sunlight [Lower end: half an inch, from the University of Wisconsin page https://hort.extension.wisc.edu/articles/elephant-bush-portulacaria-afra/, which gives ½-¾ inch]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.009
+max = 0.018
+source = "https://treesa.org/portulacaria-afra/"
+quote = "Leaves are up to 3 x 1,8cm [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "internode"
+unit = "m"
+min = 0.0015
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Portulacaria_afra"
+quote = "shorter internodal spaces, down to 1.5 millimetres (0.059 in) [Only a minimum is given; the upper end is judged from the photos]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.003
+max = 0.005
+source = "https://treesa.org/portulacaria-afra/"
+quote = "The fruit is up to 5mm long [Only a maximum is given; the lower end is judged]"

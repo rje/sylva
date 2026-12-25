@@ -1,0 +1,148 @@
+species = "Boswellia sacra"
+genus = "Boswellia"
+name = "Frankincense tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Limestone slopes, gullies and dry wadis of southern Oman, Yemen and northern Somalia, behind the reach of the monsoon."
+spacing_m = [5.0, 15.0]
+
+[look]
+habit = "A small, crooked, wide tree, often with several trunks from one swollen foot, that spreads into a flat-topped or rounded, open crown of thick tangled limbs. The leaves stand in tufts at the ends, so the limbs show. Older trees grow broader and more twisted; on rocks the foot swells to a cushion."
+branching = "Trunks fork low; limbs are stout, sinuous and rise at open angles, then break up into short, thick, knotted twigs that end in leaf tufts."
+bark = "Pale straw to grey-brown, peeling in thin papery sheets and curls that show a smooth greenish to red-brown layer below; cuts weep pale beads of resin."
+leaves = "Crowded at the twig ends, pinnate with an odd number of leaflets, 10 to 25 cm long; leaflets oblong, crenate and crinkled at the edge, matt grey-green, downy, paler below, almost without stalks."
+flowers_fruit = "Loose short spikes among the leaves with small white five-petalled flowers round a yellow to orange ring that turns red. Fruit: small pear-shaped capsules."
+seasons = "Leaves after the summer mist and rain; drops them in the driest months. Flowers mostly from autumn to spring."
+recognise = ["papery bark that peels in pale curls", "low, crooked, thick limbs, often several trunks from one foot", "tufts of crinkled pinnate leaves only at the twig ends", "small white flowers with a yellow to red ring in short spikes"]
+confused_with = "Elephant tree and gumbo-limbo (Bursera) peel too, but have smooth-edged leaflets; myrrh (Commiphora) is a thorny shrub with three tiny leaflets."
+
+[build]
+closest = "common_fig"
+parts = ["trunk", "leaf", "leaflet", "flower"]
+hard = "Peeling papery curls on bark; tufts of leaves on thick twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/37787924"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59976470/large.jpeg"
+license = "CC BY 4.0"
+author = "Christoph Moning (christoph_moning)"
+sha256 = "bdd8e4d9e87c64d916f08ce0ed81d28df39e6a198e342459a83c2d3934f64ab5"
+width = 768
+height = 1024
+note = "Three or four trunks part low down from one short foot; bare to above a man's height, then a wide, layered, flat-topped dark green crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/329746391"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/597753566/large.jpg"
+license = "CC BY 4.0"
+author = "Joey Bom (joeybom)"
+sha256 = "e1727fd04cfdf19b6b7b350ef8ec50ff4cefcca9475bf4daef3e9a3c1fe346a3"
+width = 1024
+height = 768
+note = "In leaf on a slope: two red-brown trunks, crown in separate flat cushions at the ends of the limbs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/72148708"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117584739/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Thibaud Aronson (thibaudaronson)"
+sha256 = "222e2c1ad4ae1229c62cf5b6f508d6b0d4e59304fd3a7575e1fbe2ebeb2e8482"
+width = 1024
+height = 728
+note = "An old tree with a leaning trunk; pale grey, crooked, stout limbs and small tufts of leaves only at the twig ends."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/58402007"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93239630/large.jpg"
+license = "CC BY 4.0"
+author = "dhfischer (dhfischer)"
+sha256 = "1a0eaf29101db2d0ee58c1797aebca21b17ee5742ac9de592fd1d1ac21f4218e"
+width = 800
+height = 533
+note = "Leafless tree: many stems from one foot rise steeply, then spread into a wide fan of blunt twigs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/347355509"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/633320635/large.jpg"
+license = "CC BY 4.0"
+author = "Julien Renoult (jujurenoult)"
+sha256 = "8261ba09bb639830891b1be398c8cb410f2c4b3b3478f66c62add8a34df08cd7"
+width = 768
+height = 1024
+note = "Trunk: smooth tan to grey bark that comes off in thin papery flakes with curled dark edges."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/322232701"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/586954254/large.jpg"
+license = "CC BY 4.0"
+author = "Morten Ross (morten)"
+sha256 = "6dd917b96185de7a06e7e25f51593e88ea387c4b424fdf8839fe8a8e39fb2e30"
+width = 1024
+height = 677
+note = "Leaf from above: pairs of oblong, blunt, crinkled leaflets that touch each other, edges rolled and scalloped, no stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/142158538"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/243680561/large.jpg"
+license = "CC BY 4.0"
+author = "Petr Harant (petr286)"
+sha256 = "6f4d82a6efddb8a64e15728e05da60e00a1e2c492e3d89e85c169f506bc47f1a"
+width = 947
+height = 1024
+note = "Shoot end: a tuft of crinkled leaves with loose spikes of small white flowers, red ring and yellow anthers in the middle."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 8.0
+source = "https://llifle.com/Encyclopedia/TREES/Family/Burseraceae/12199/Boswellia_sacra"
+quote = "which reaches a height of 1.5 to 8 m, with one or more trunks"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.25
+source = "https://llifle.com/Encyclopedia/TREES/Family/Burseraceae/12199/Boswellia_sacra"
+quote = "Oblanceolate in outline, 10–25 cm long, including a less than 10 mm long petiole"
+
+[[trait]]
+name = "leaflets"
+unit = "count"
+min = 11
+max = 19
+source = "https://llifle.com/Encyclopedia/TREES/Family/Burseraceae/12199/Boswellia_sacra"
+quote = "(11–)13–19-foliolate"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://llifle.com/Encyclopedia/TREES/Family/Burseraceae/12199/Boswellia_sacra"
+quote = "up to 5(–7.5) long, 2(–3.5) cm wide [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.06
+max = 0.26
+source = "https://llifle.com/Encyclopedia/TREES/Family/Burseraceae/12199/Boswellia_sacra"
+quote = "racemes or little-branched panicles 6–26 cm long"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.004
+max = 0.005
+source = "https://llifle.com/Encyclopedia/TREES/Family/Burseraceae/12199/Boswellia_sacra"
+quote = "Petals white, 4–5 mm long, 2–2.5 mm wide"

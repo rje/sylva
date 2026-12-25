@@ -1,0 +1,116 @@
+# Calla Lily (Zantedeschia aethiopica). Clump of glossy arrow-shaped leaves on thick stalks; one-piece white funnels round a yellow finger just above them.
+# Units: metres, degrees, linear RGB [0..1]. Sizes come from the sources in quality/species/calla_lily.toml.
+id = "calla_lily"
+display_name = "Calla Lily (Zantedeschia aethiopica)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 53862
+season = "spring"
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+
+[growth]
+height = 0.84
+crown_radius = 0.4
+crown_base = 0.0
+trunk_radius = 0.0068
+exposed_roots = 0
+
+[wind]
+sway = 0.06
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.11, 0.21, 0.06]
+crevice_color = [0.0605, 0.1155, 0.033]
+upper_color = [0.11, 0.21, 0.06]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = false
+leaf_length = 0.29
+leaf_width = 0.165
+twig_length = 0.3
+summer_color = [0.03, 0.092, 0.022]
+spring_color = [0.034, 0.1, 0.024]
+autumn_color = [0.035, 0.09, 0.022]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.33
+
+[forb]
+seasons = ["bloom", "leafy", "leafy", "leafy"]
+dry_color = [0.06, 0.13, 0.035]
+foot = 0.13
+veins = [9.0, 1.1, 1.0]
+
+[forb.leaf.arrow]
+outline = [[0.0, 0.0, 0.05], [0.0, -0.10, 0.22], [0.02, -0.20, 0.52], [0.06, -0.19, 0.74], [0.12, -0.04, 0.92], [0.22, 0.16, 1.0], [0.38, 0.36, 0.88], [0.58, 0.57, 0.62], [0.78, 0.78, 0.33], [0.92, 0.92, 0.10], [1.0, 1.0, 0.0]]
+stalk = 0.50
+stalk_radius = 0.0062
+stalk_color = [0.13, 0.24, 0.07]
+stalk_bend = 14.0
+hinge = 34.0
+bend = 48.0
+fold = 20.0
+cup = 8.0
+wave = [4.0, 0.12]
+twist = 12.0
+dry_tips = 0.0
+rib_color = [0.1, 0.19, 0.055]
+rib = [0.9, 0.16]
+grid = [28, 5]
+
+[[forb.tuft]]
+leaf = "arrow"
+count = 6.0
+leaves = 5.0
+rise = [58.0, 87.0]
+scale = [1.0, 0.72]
+radius = 0.016
+lean = [0.0, 13.0]
+variants = 5
+
+[[forb.stem]]
+count = 6.0
+height = [0.74, 0.92]
+radius = [1.0, 0.85]
+lean = [1.0, 11.0]
+bow = 8.0
+crooked = 0.008
+variants = 4
+[[forb.stem.head]]
+kind = "single"
+open = "spathe"
+stray = 6.0
+
+[[forb.bloom.spathe.bell]]           # one white leaf rolled into a funnel, cut off slantwise, with a point that bends back
+length = 0.150
+profile = [[0.0044, 0.0], [0.0078, 0.022], [0.0125, 0.1], [0.0165, 0.3], [0.024, 0.52], [0.037, 0.72], [0.052, 0.88], [0.062, 1.0]]
+lobes = 1
+cut = 0.34
+curl = 70.0
+slant = 26.0
+color = [0.82, 0.82, 0.76]
+foot_color = [0.42, 0.55, 0.16]
+inner_color = [0.84, 0.83, 0.77]
+grid = [18, 36]
+[[forb.bloom.spathe.solid]]
+profile = [[0.0048, -0.004], [0.0052, 0.004], [0.0058, 0.012], [0.0066, 0.04], [0.0064, 0.085], [0.005, 0.108], [0.0012, 0.116]]
+sides = 14
+rough = 0.05
+color = [0.76, 0.42, 0.02]
+top_color = [0.78, 0.46, 0.03]
+
+[individuals]
+height = [0.68, 0.98]
+leaf_length = [0.24, 0.35]
+leaf_width = [0.135, 0.20]
+petiole_length = [0.42, 0.62]
+stem_count = [4, 9]

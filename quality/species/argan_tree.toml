@@ -1,0 +1,148 @@
+species = "Sideroxylon spinosum"
+genus = "Sideroxylon"
+name = "Argan tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry hills and plains of south-western Morocco, in open stands with bare ground between the trees; grazed by goats that climb into the crown."
+spacing_m = [8.0, 20.0]
+
+[look]
+habit = "A low, broad, dense tree, wider than tall, with a rounded to flat-domed crown that often comes down near the ground on one side, on a short, thick, knotty trunk or several trunks grown together. In the open it looks like an old olive with a tighter crown."
+branching = "The trunk divides low into a few twisted limbs, which break up at once into a close mesh of stiff, crooked, thorny twigs."
+bark = "Grey to dark brown, cracked into small, square, raised plates like snakeskin; trunks look plaited from several strands."
+leaves = "Small, narrow, spoon- to lance-shaped with a rounded tip, leathery, dark green above and paler below, in tight bunches along the twigs."
+flowers_fruit = "Tiny pale yellow-green flowers in bunches in spring. Fruit: plum- to olive-like berries 2 to 4 cm long, green, ripening yellow and then brown, close to the twigs."
+seasons = "Evergreen; in long droughts it drops the leaves. Fruit ripens in June and July."
+recognise = ["a dense, spreading dome on a short knotty trunk", "trunk plaited from several stems, with small square bark plates", "small narrow leaves in bunches on thorny twigs", "yellow-green fruit like large olives"]
+confused_with = "Olive has opposite, silvery leaves and no thorns; holm oak has a single trunk and wider leaves; jujube has shining three-veined leaves."
+
+[build]
+closest = "olive_tree"
+parts = ["trunk", "leaf", "fruit", "spine"]
+hard = "A trunk plaited from several stems; bunches of tiny leaves without a huge triangle count."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/281357995"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/505401664/large.jpg"
+license = "CC BY 4.0"
+author = "Tom Field (tomfeild)"
+sha256 = "da2a190c3a9f8e43fd1d05de40917c502edac2e0edc8455f9ebe4f3fc79dcca2"
+width = 1024
+height = 771
+note = "Two trees on bare ground: dense, broad, irregular crowns on short trunks, twigs down to head height, wind-shorn cushions beside them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/197966962"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/348812334/large.jpeg"
+license = "CC BY 4.0"
+author = "audili (audili)"
+sha256 = "7ff74cba3911655eb6bec7a74c9ccccbf28692e30e6a0a873f66edb136e4946e"
+width = 1024
+height = 771
+note = "One tree: a very short trunk that parts at once, wide low dome, thin dark foliage through which the limbs show."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/197966962"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/348812349/large.jpeg"
+license = "CC BY 4.0"
+author = "audili (audili)"
+sha256 = "3500909b20e5d2be1f6e4b0f0b043a137956ed244385699111e7a75ad4fa830f"
+width = 771
+height = 1024
+note = "Foot of an old tree: several stems that lean on and twist round each other, grey-brown bark cracked into small scales."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/348673647"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/635996918/large.jpg"
+license = "CC BY 4.0"
+author = "Loïc Chalmandrier (charmander88)"
+sha256 = "c3bde0a10d35422afbf4acf34e979d08569906091adf7b90531d4fcb4e702d74"
+width = 768
+height = 1024
+note = "Younger trunk: grey, covered in small rough scales, like the skin of a snake."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/340373407"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/619393303/large.jpg"
+license = "CC BY 4.0"
+author = "avocat (avocat)"
+sha256 = "5315ffd48173434e00414b2958603764f845dac04ca131e195b14f502d4e66b5"
+width = 1024
+height = 837
+note = "Pale grey zigzag twigs with stiff straight thorns; leaves in small bundles at each node."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/22740034"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/35241189/large.jpeg"
+license = "CC BY 4.0"
+author = "Juan Carlos Caicedo Hernández (juan_carlos_caicedo_hdz)"
+sha256 = "10bdb018eb9ea06edcb3f8bd7a84287d2a0c52bcee9f2029630da978c0764c40"
+width = 1024
+height = 777
+note = "Fruit like a small pointed plum, shining yellow-green; leaves narrow with the broad end out, in rosettes."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/161755869"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/279622847/large.jpg"
+license = "CC0 1.0"
+author = "Jean-Paul Boerekamps (jeanpaulboerekamps)"
+sha256 = "deee8069c2cfbe5e4fbff8e0bfc69bb099d2ca7c66cc48810f6b9a37e905d061"
+width = 1024
+height = 768
+note = "Twig with bundles of leathery spoon-shaped leaves, dark above, paler below, and knots of small yellow-green flower buds."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 10.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Argania+spinosa"
+quote = "Argania spinosa is a spiny, evergreen usually growing 4 - 10 metres tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Sideroxylon_spinosum"
+quote = "The leaves are small, 2–4 cm"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://feedipedia.org/node/54"
+quote = "The trunk is knotty and has a diameter of up to 1 m [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 5.0
+max = 22.3
+source = "https://en.wikipedia.org/wiki/Sideroxylon_spinosum"
+quote = "The crown has a circumference of up to 70 m (230 ft) [70 m round is 22.3 m across; only a maximum is given, the lower end is judged from the photos]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Sideroxylon_spinosum"
+quote = "The fruit is 2–4 cm long and 1.5–3 cm"
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.015
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Sideroxylon_spinosum"
+quote = "The fruit is 2–4 cm long and 1.5–3 cm"

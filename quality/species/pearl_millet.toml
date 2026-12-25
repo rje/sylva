@@ -1,0 +1,137 @@
+species = "Cenchrus americanus"
+genus = "Cenchrus"
+name = "Pearl millet"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Fields on sandy, dry soil in the Sahel, East Africa and India; the staple grain where sorghum and maize fail."
+spacing_m = [0.45, 2.0]
+
+[look]
+habit = "A robust, upright annual grass, head-high to twice as tall as a man, with several stout stems from one foot, each crowned by a stiff, dense, sausage- or candle-shaped head like a slim bulrush. Leaves arch out all the way up."
+branching = "Side shoots from the foot, and a few smaller ones from upper joints; no other branches."
+bark = "none"
+leaves = "Two ranks, one from each swollen joint, on long sheaths; broad straps that taper to a hanging tip, rough at the edge, wavy, mid to dark green with a pale midrib."
+flowers_fruit = "One stiff upright cylinder on each stem, 15 cm to over 1 m long and finger- to wrist-thick, packed with small grains and short bristles: first furry with straw to rusty stamens, then pimpled with grey-green, pearly, yellowish or brown grains."
+seasons = "Sown with the rains (May to July north of the equator), flowers from August, ripe from September to October while leaves and stems dry to straw. Gone in winter."
+recognise = ["a dense, stiff, candle-shaped head on every stem", "round grey-green to buff grains packed all round the head", "tall stout stems with swollen joints", "broad arching leaves in two ranks"]
+confused_with = "Sorghum has a branched or lumpy head and waxy stems; cattail has a brown velvet cylinder without grains and ribbon leaves from the foot; foxtail millet has a nodding, bristly head and is waist-high."
+
+[build]
+closest = "broadleaf_cattail"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The head packed with grains without a huge triangle count."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/136693861"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233337049/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Dinesh Valke (dineshvalke)"
+sha256 = "a71dc8a09fe91bd4140658908bf32e118e5a7a1ea31527725fc346f981469bf2"
+width = 1024
+height = 768
+note = "Field with ripe heads: stiff, blunt candles the length of a forearm, at every angle, over drooping leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/186049255"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/325048638/large.jpg"
+license = "CC0 1.0"
+author = "kent ozment (kent_ozment)"
+sha256 = "a693c49fe3b6ceb379a2391c9ee0fe485738e0fb9f45c4c127c2a6dc77df5f57"
+width = 768
+height = 1024
+note = "Several stems from one foot, each with an upright head clear of the broad, arching, dark green leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/7403925"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/9614763/large.jpg"
+license = "CC BY 4.0"
+author = "Michael Ellis (mellis)"
+sha256 = "52bb97cedd661450ac41a8084b2a8f77f6de47dd2c3bfca1381e3d4b18bc2373"
+width = 768
+height = 1024
+note = "A head: slender cylinder that narrows a little to the top, grey-green, on a stem with one narrow upper leaf."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/58006279"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92574282/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "aeadeb98a43e417e280539f7627fe5a7d5655e2211624955e21ae7491dfffbf9"
+width = 768
+height = 1024
+note = "Ripe head: round, pearl-white grains packed side by side, brown bristles between them near the top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/186049255"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/325048855/large.jpg"
+license = "CC0 1.0"
+author = "kent ozment (kent_ozment)"
+sha256 = "2ca38a32838bdb4f1329dbe55a5960dcfa60aa5aa08cd68b52a65c0229f7c554"
+width = 768
+height = 1024
+note = "Head in flower: rows of green spikelets, each with white feathery stigmas and a few dark bristles."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/333430822"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605340720/large.jpg"
+license = "CC BY 4.0"
+author = "Fabrício Mil Homens Riella (bariza)"
+sha256 = "d71cfc7d91c99beedcccc28598f94b901c877283730a49736860824bf3365376"
+width = 771
+height = 1024
+note = "Leaves and stems: broad, wavy, light green blades with a pale midrib, stems with thick joints wrapped in sheaths."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 4.0
+source = "https://uses.plantnet-project.org/en/Pennisetum_glaucum_(PROSEA)"
+quote = "A robust, strongly tillering, annual grass, usually 1-4 m tall"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://uses.plantnet-project.org/en/Pennisetum_glaucum_(PROSEA)"
+quote = "Stem slender, 1-3 cm in diameter"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 1.5
+source = "https://uses.plantnet-project.org/en/Pennisetum_glaucum_(PROSEA)"
+quote = "leaf blade linear to linear-lanceolate, up to 1.5 m × 5-8 cm [Only a maximum is given for the length; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://uses.plantnet-project.org/en/Pennisetum_glaucum_(PROSEA)"
+quote = "leaf blade linear to linear-lanceolate, up to 1.5 m × 5-8 cm"
+
+[[trait]]
+name = "panicle_length"
+unit = "m"
+min = 0.15
+max = 2.0
+source = "https://uses.plantnet-project.org/en/Pennisetum_glaucum_(PROSEA)"
+quote = "stiff and compact panicle, suggesting a spike, 15-200 cm long"
+
+[[trait]]
+name = "grain_length"
+unit = "m"
+min = 0.0025
+max = 0.0065
+source = "https://uses.plantnet-project.org/en/Pennisetum_glaucum_(PROSEA)"
+quote = "Caryopsis globose to subcylindrical or conical, 2.5-6.5 mm long"

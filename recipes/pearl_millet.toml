@@ -1,0 +1,142 @@
+# Pearl Millet (Cenchrus americanus). Several stout leafy stems from one foot, each with a stiff candle-shaped head packed with round grains.
+# Units: metres, degrees, linear RGB [0..1]. Sizes come from the sources in quality/species/pearl_millet.toml.
+id = "pearl_millet"
+display_name = "Pearl Millet (Cenchrus americanus)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 20931
+season = "autumn"
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+
+[growth]
+height = 2.25
+crown_radius = 0.5
+crown_base = 0.0
+trunk_radius = 0.0105
+exposed_roots = 0
+
+[wind]
+sway = 0.12
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.12, 0.19, 0.06]
+crevice_color = [0.066, 0.105, 0.033]
+upper_color = [0.13, 0.2, 0.065]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.84
+leaf_width = 0.074
+twig_length = 0.3
+summer_color = [0.055, 0.13, 0.035]
+spring_color = [0.08, 0.17, 0.04]
+autumn_color = [0.062, 0.128, 0.036]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.42, 0.31, 0.14]
+ripe_dry = 0.12
+foot = 0.024
+
+[forb.leaf.strap]
+outline = [[0.0, 0.0, 0.66], [0.06, 0.06, 0.88], [0.25, 0.25, 1.0], [0.55, 0.55, 0.84], [0.82, 0.82, 0.42], [1.0, 1.0, 0.0]]
+bend = 118.0
+late = 1.2
+fold = 6.0
+twist = 34.0
+wave = [5.0, 0.16]
+rib = [0.7, 0.3]
+rib_color = [0.42, 0.46, 0.28]
+grid = [24, 3]
+cup = 6.0
+
+[[forb.stem]]
+count = 1.0
+height = [0.98, 1.0]
+radius = [1.0, 0.45]
+lean = [0.0, 3.0]
+bow = 3.0
+crooked = 0.008
+joint = 0.22
+joint_color = [0.17, 0.205, 0.075]
+always = true
+variants = 1
+leaves = [{ leaf = "strap", count = 13.0, order = "ranks", span = [0.05, 0.74], rise = [46.0, 62.0], scale = [0.8, 1.05, 0.7], sheath = 0.92 }]
+[[forb.stem.head]]
+kind = "raceme"
+count = 1500.0
+length = 0.32
+stalk = [0.0125, 0.0058]
+stalk_radius = 0.0005
+stalk_color = [0.24, 0.20, 0.09]
+angle = [84.0, 62.0]
+open = "floret"
+fruit = "grain"
+scale = [1.0, 0.8]
+stray = 16.0
+
+[[forb.stem]]                        # side shoots from the foot, a little lower
+count = 4.0
+height = [0.70, 0.93]
+radius = [0.85, 0.45]
+ring = [0.6, 1.0]
+lean = [5.0, 13.0]
+bow = -6.0
+crooked = 0.008
+joint = 0.22
+joint_color = [0.17, 0.205, 0.075]
+always = true
+variants = 2
+leaves = [{ leaf = "strap", count = 10.0, order = "ranks", span = [0.06, 0.74], rise = [48.0, 64.0], scale = [0.65, 1.0, 0.62], sheath = 0.92 }]
+[[forb.stem.head]]
+kind = "raceme"
+count = 1250.0
+length = 0.27
+stalk = [0.0115, 0.0052]
+stalk_radius = 0.0005
+stalk_color = [0.24, 0.20, 0.09]
+angle = [84.0, 62.0]
+open = "floret"
+fruit = "grain"
+scale = [0.96, 0.78]
+stray = 16.0
+
+[[forb.bloom.grain.solid]]           # a round pearly grain half out of its short husks
+profile = [[0.0010, -0.0008], [0.0025, 0.0012], [0.0020, 0.0036], [0.0002, 0.0048]]
+sides = 5
+color = [0.20, 0.15, 0.07]
+top_color = [0.42, 0.38, 0.25]
+
+[[forb.bloom.floret.solid]]          # a flowering spikelet with its bristles and stigmas
+profile = [[0.0005, -0.0010], [0.0015, 0.0008], [0.0016, 0.0026], [0.0002, 0.0046]]
+sides = 5
+color = [0.17, 0.21, 0.07]
+top_color = [0.42, 0.42, 0.20]
+[[forb.bloom.floret.petals]]
+count = 3.0
+size = [0.0062, 0.0008]
+shape = [[0.0, 0.6], [0.6, 1.0], [1.0, 0.5]]
+radius = [0.0010, 0.0010]
+height = [0.0024, 0.0024]
+rise = [62.0, 62.0]
+bend = [10.0, 10.0]
+color = [0.66, 0.60, 0.38]
+grid = [2, 2]
+
+[individuals]
+height = [1.6, 3.1]
+leaf_length = [0.72, 1.02]
+leaf_width = [0.064, 0.079]
+trunk_radius = [0.0085, 0.013]
