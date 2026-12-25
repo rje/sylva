@@ -1,0 +1,162 @@
+# Sylva Species Recipe — Common Greenshield Lichen (Flavoparmelia caperata) (fungi family)
+# Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
+# Sizes come from the sources in quality/species/common_greenshield_lichen.toml. The parts and what grows on them are in [assembly].
+id = "common_greenshield_lichen"
+display_name = "Common Greenshield Lichen (Flavoparmelia caperata)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 30323
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.85
+season = "winter"
+
+[growth]
+height = 0.46
+crown_radius = 0.24
+crown_base = 0.0
+trunk_radius = 0.18
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "furrowed_oak"
+base_color = [0.2, 0.17, 0.14]
+crevice_color = [0.09, 0.0765, 0.063]
+upper_color = [0.2, 0.17, 0.14]
+roughness = 0.85
+
+[foliage]                         # not used: a lichen has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.36, 0.42, 0.16]
+spring_color = [0.36, 0.42, 0.16]
+autumn_color = [0.36, 0.42, 0.16]
+sss_color = [0.54, 0.63, 0.24]
+roughness = 0.5
+
+# Yellow-green rosettes pressed to the bark of an oak stump: broad round lobes at the rim, folds and coarse powder in the middle.
+[assembly]
+veins = "plain"
+seedling = 0.6
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+stretch = true
+length = 0.46
+width = 0.46
+uneven = 0.15
+profile = [[0.0, -0.05], [1.24, -0.05], [1.10, 0.05], [1.02, 0.18], [0.99, 0.5], [0.97, 0.95], [0.93, 0.985], [0.6, 0.99], [0.0, 0.985]]
+lumps = [0.020, 3]
+furrows = [0.004, 0]
+ragged = 0.03
+sides = 140
+rings = 90
+tile = 0.36
+color = [0.105, 0.088, 0.070]
+valley_color = [0.035, 0.028, 0.022]
+tip_color = [0.30, 0.215, 0.13]
+tip_from = 0.955
+mottle = 0.5
+grows = [
+  { part = "rosette", arrange = "surface", count = [[13, 15]], from = 0.30, to = 0.70, lean = [0, 2], size = [0.60, 1.05], sink = 0.002, jitter = 0.7, clear = 0.86 },
+]
+
+# Three frilled sheets, each smaller and more wrinkled than the one below, so that only round lobe ends show at the rim.
+[[assembly.part]]
+name = "rosette"
+shape = "turned"
+variants = 4
+length = 0.0040
+width = 0.094
+uneven = 0.6
+profile = [[0.0, 0.0], [0.55, -1.2], [0.90, -0.5], [0.985, -0.05], [1.0, 0.20], [0.97, 0.36], [0.86, 0.38], [0.62, 0.55], [0.3, 0.7], [0.0, 0.75]]
+lobes = { count = [23, 27], depth = 0.17, gap = 0.34, lift = 0.012 }
+wave = [9, 0.016]
+lumps = [0.018, 13]
+material = "flesh"
+sides = 170
+rings = 40
+under_color = [0.045, 0.032, 0.020]
+valley_color = [0.085, 0.105, 0.048]
+edge_color = [0.31, 0.365, 0.200]
+edge = 0.10
+mottle = 0.4
+color = [0.250, 0.305, 0.155]
+grows = [
+  { part = "sheet", arrange = "tip", count = [[1, 1]], lean = [0, 2], sink = 0.004, size = [0.95, 1.05], jitter = 1.0, bake = true },
+]
+[[assembly.part]]
+name = "sheet"
+shape = "turned"
+length = 0.0034
+width = 0.073
+uneven = 0.6
+profile = [[0.0, -0.8], [0.55, -0.7], [0.90, -0.2], [0.985, 0.15], [1.0, 0.40], [0.97, 0.58], [0.86, 0.56], [0.62, 0.70], [0.3, 0.85], [0.0, 0.9]]
+lobes = { count = [17, 21], depth = 0.24, gap = 0.34, lift = 0.018 }
+wave = [8, 0.024]
+lumps = [0.026, 12]
+material = "flesh"
+sides = 170
+rings = 40
+under_color = [0.045, 0.032, 0.020]
+valley_color = [0.085, 0.105, 0.048]
+edge_color = [0.31, 0.365, 0.200]
+edge = 0.10
+mottle = 0.4
+color = [0.235, 0.285, 0.142]
+grows = [
+  { part = "middle", arrange = "tip", count = [[1, 1]], lean = [0, 3], sink = 0.004, size = [0.9, 1.1], jitter = 1.0, bake = true },
+]
+[[assembly.part]]
+name = "middle"
+shape = "turned"
+length = 0.0034
+width = 0.050
+uneven = 0.8
+profile = [[0.0, -0.8], [0.55, -0.7], [0.90, -0.2], [0.985, 0.15], [1.0, 0.40], [0.97, 0.62], [0.86, 0.66], [0.62, 0.78], [0.3, 0.9], [0.0, 0.95]]
+lobes = { count = [12, 14], depth = 0.34, gap = 0.36, lift = 0.02 }
+wave = [6, 0.030]
+lumps = [0.055, 11]
+material = "flesh"
+sides = 170
+rings = 40
+under_color = [0.045, 0.032, 0.020]
+valley_color = [0.085, 0.105, 0.048]
+edge_color = [0.31, 0.365, 0.200]
+edge = 0.10
+mottle = 0.4
+color = [0.225, 0.268, 0.130]
+grows = [
+  { part = "grain", arrange = "surface", count = [[330, 370]], from = 0.55, to = 0.998, lean = [0, 20], size = [0.5, 1.3], sink = 0.0, jitter = 1.0, bare = 0.42, patch = 0.010, bake = true },
+]
+
+# Coarse soredia, the powdery warts of old middles.
+[[assembly.part]]
+name = "grain"
+shape = "turned"
+material = "flesh"
+length = 0.0010
+width = 0.0019
+uneven = 1.0
+profile = [[0.0, -0.3], [1.0, -0.3], [0.85, 0.5], [0.4, 0.95], [0.0, 1.0]]
+sides = 6
+rings = 4
+color = [0.34, 0.39, 0.22]
+
+# Each seed draws its own stump from these ranges; the rosettes on it are of all ages and sizes.
+[individuals]
+height = [0.40, 0.55]
+rosette_width = [0.082, 0.108]

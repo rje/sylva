@@ -1,0 +1,151 @@
+species = "Flavoparmelia caperata"
+genus = "Flavoparmelia"
+name = "Common greenshield lichen"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Well-lit bark of broadleaf trees such as oak, also conifers, fences, stumps and siliceous rock."
+spacing_m = [0.3, 3.0]
+
+[look]
+habit = "A flat, leafy, pale yellow-green rosette pressed to the bark, often as wide as a hand; neighbours grow together into large patches."
+branching = "Lobes radiate from the middle and overlap; only their rounded ends show at the rim, slightly raised and wavy."
+bark = "none"
+leaves = "None. Lobes broad and round-ended, smooth at the rim, wrinkled and folded inward; underside black with a brown margin and black root-like hairs."
+flowers_fruit = "Rarely brown fruit discs. The older middle bears patches of coarse yellow-green powder that burst from low warts."
+seasons = "The same all year; brighter green when wet, pale yellowish grey-green when dry."
+recognise = ["pale yellow-green leafy rosette on bark", "broad round wavy lobes at the rim", "wrinkled middle with coarse powder", "black underside"]
+confused_with = "Parmelia sulcata is grey with narrow, net-marked lobes. Flavoparmelia soredians is smaller and neater, with fine powder. Xanthoria parietina is orange-yellow."
+
+[build]
+closest = "reindeer_lichen"
+parts = ["thallus", "trunk"]
+hard = "A sheet of overlapping lobes that follows the bark, folded in the middle and frilled at the rim."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/73350634"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119738440/large.jpeg"
+license = "CC BY 4.0"
+author = "Jessica Utrup (jessbu)"
+sha256 = "217f6c732664c3772be0b6bcfeddd64157a3e1ba9cfa8a172a37688ee8ce7525"
+width = 984
+height = 1024
+note = "Hand-sized rosette with a notch, folds radiating to a frilled rim, two small young ones above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/151493107"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/261399436/large.jpeg"
+license = "CC BY 4.0"
+author = "Matthew Rozanoff (paganka)"
+sha256 = "48f4ab7d9dbe525e86ffce6d3f1aa8f1ad4be3956dbb71ed4141f1bce14634c0"
+width = 1024
+height = 771
+note = "Rosette on rough bark: powdery middle, broad pale lobes round it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/25597643"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/39665993/large.jpg"
+license = "CC BY 4.0"
+author = "aarongunnar (aarongunnar)"
+sha256 = "d53e64c6fbde7cc1debc0de65caf3be9c84edc24c1f9568f7b1ed0872cb078be"
+width = 1024
+height = 821
+note = "Lobes close up (it has no leaves): round notched ends with a pale rim, wrinkled surface, a column of coarse powder grains."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/40264364"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/63964216/large.jpg"
+license = "CC BY 4.0"
+author = "aarongunnar (aarongunnar)"
+sha256 = "b3941258fa7e0625660a1384f9c9a58f427897e5d0f0a41fe4f06bd6496f1b00"
+width = 733
+height = 1024
+note = "From rim to middle: smooth lobes, then folds, then heaps of powder."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/398509643"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/731036304/large.jpg"
+license = "CC0 1.0"
+author = "shel kahn (portablecity)"
+sha256 = "4fab1021a80097d1120d49f65c3c405d0d415b80a8d3602d9c1a7c050e40fee7"
+width = 933
+height = 1024
+note = "Old one on bare wood: worm-like folds covered with powder, round lobes at the edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/201110534"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/354953855/large.jpg"
+license = "CC0 1.0"
+author = "walruswatermelon (walruswatermelon)"
+sha256 = "ba55000b4ec1a963ae30fdcbd93ccac67d384ed991a0b4a3aed302f06d0d7015"
+width = 768
+height = 1024
+note = "Large patch and a younger one on a leaning trunk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/2509531"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/2819626/large.jpg"
+license = "CC BY 4.0"
+author = "Ken-ichi Ueda (kueda)"
+sha256 = "d3017200e950c524c3b8e3f7ef9fe40fa58caf0ef77d4e15397f1874f78c4ec1"
+width = 1024
+height = 683
+note = "Rim lobes that overlap like tiles, wet and bright green."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/297513520"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/535811571/large.jpg"
+license = "CC0 1.0"
+author = "John Ambler (jrambler)"
+sha256 = "80b294b72bed1ce3600226b9315a30c7e86c92564a83c9c4a21a9ece92b55547"
+width = 1008
+height = 1024
+note = "Pale grey-green rosette with gaps on mossy bark."
+
+[[trait]]
+name = "thallus_length"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://britishlichensociety.org.uk/resources/species-accounts/flavoparmelia-caperata"
+quote = "Thallus to 20 cm diam. [length = widest reach across the bark; min for young ones judged from the photos]"
+
+[[trait]]
+name = "lobe_width"
+unit = "m"
+min = 0.003
+max = 0.013
+source = "https://britishlichensociety.org.uk/resources/species-accounts/flavoparmelia-caperata"
+quote = "lobes 5–13 mm broad, wavy, rounded at the apices [min from Wikipedia, see lobe_width_wikipedia]"
+
+[[trait]]
+name = "lobe_width_wikipedia"
+unit = "m"
+min = 0.003
+max = 0.008
+source = "https://en.wikipedia.org/wiki/Flavoparmelia_caperata"
+quote = "The rounded lobes, measuring 3–8 mm (0.1–0.3 in) wide, usually have patches of granular soredia arising from pustules."
+
+[[trait]]
+name = "apothecium_diameter"
+unit = "m"
+min = 0.002
+max = 0.008
+source = "https://britishlichensociety.org.uk/resources/species-accounts/flavoparmelia-caperata"
+quote = "Apothecia rare, to 8 mm diam. [min is ours; none are modelled]"
+
+[[trait]]
+name = "bare_margin_below"
+unit = "m"
+min = 0.0005
+max = 0.0015
+source = "https://britishlichensociety.org.uk/resources/species-accounts/flavoparmelia-caperata"
+quote = "rhizines absent from a narrow (ca 1 mm wide) zone along the margin [range round the 1 mm is ours]"
