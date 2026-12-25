@@ -1,0 +1,130 @@
+species = "Fritillaria imperialis"
+genus = "Fritillaria"
+name = "Crown imperial"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Rocky slopes and scrub in the mountains from Turkey through Iran and Afghanistan to the western Himalaya; an old garden plant in Europe."
+spacing_m = [0.25, 0.45]
+
+[look]
+habit = "One stout straight stem per bulb, about a metre tall: leafy in the lower half, then bare, and at the top a ring of hanging bells under a tuft of upright leaves like that of a pineapple. Old plantings stand in groups."
+branching = "None; the stem is unbranched, green below and mostly dark purple-brown in its bare part."
+bark = "none"
+leaves = "Lance-shaped, 15 to 22 cm long and 3 to 4 cm wide, bright shining green with parallel veins and a wavy edge, spreading and arching over, in close spirals or whorls. The leaves of the tuft are narrower and stand up."
+flowers_fruit = "April to May: 3 to 10 hanging, wide, bell-shaped flowers of six petals about 5 cm long, orange-red with darker veins (garden forms also yellow and red), a big drop of nectar at the foot of each petal inside, and stamens and style that reach the mouth. They smell of fox. Then upright winged seed pods 3 to 5 cm wide."
+seasons = "March: thick shoots break the ground. April to May: flowers. June: yellowing, seed pods stand up. From July: nothing above the ground."
+recognise = ["ring of big orange bells hanging from the top of the stem", "tuft of green leaves on top of the flowers", "bare dark stretch of stem between the leaves and the flowers", "shining lance-shaped leaves round the lower half of the stem"]
+confused_with = "Martagon lily has small flowers with rolled-back petals along the stem and no tuft; snake's head fritillary is a hand high with one chequered bell; pineapple lily has greenish star flowers in a column."
+
+[build]
+closest = "martagon_lily"
+parts = ["stem", "leaf", "flower"]
+hard = "Bells that hang round the stem without running into it, and a tuft above them from the same point."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/344474427"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/627655119/large.jpg"
+license = "CC BY 4.0"
+author = "Jose Gutierrez Higa (josehigas)"
+sha256 = "c47d6d6501ddbe77aeaa617a00e33e53eb63c66159e197c5ca866448205f5ae3"
+width = 768
+height = 1024
+note = "Single plant: leafy lower half, bare dark stem, ring of orange-red bells and a green tuft."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/116790912"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/197176148/large.jpeg"
+license = "CC BY 4.0"
+author = "Elena A. Kizilova (Елена А. Кизилова) (xilaria-step)"
+sha256 = "1730df59a484a607896eca9a3a1a87e173f0dc7bf97876a582dfd32b6eae5bf4"
+width = 1024
+height = 576
+note = "Old group on a slope in spring, a dozen stems at different heights."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/111940564"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/189027683/large.jpeg"
+license = "CC0 1.0"
+author = "Sashko (makitpa)"
+sha256 = "d7efa4fe734b6ee7ec38c47bbb96b6f61932a30300108aa35c1d3af6dc43519b"
+width = 1024
+height = 576
+note = "Young leafy shoots from above: whorls of shining lance-shaped leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/78074452"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/127729266/large.jpeg"
+license = "CC BY 4.0"
+author = "helen_golubeva (helen_golubeva)"
+sha256 = "c17bc4af03a29ba7d863be6bb11f69073e2fe09e1e52a9c042f6544a7d0b8ee5"
+width = 1024
+height = 768
+note = "Two heads: orange bells hanging close round the stem, tuft of arching leaves above, stamens at the mouths."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/344474427"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/627655102/large.jpg"
+license = "CC BY 4.0"
+author = "Jose Gutierrez Higa (josehigas)"
+sha256 = "4c38e3d0ec53bbd4b5b07442bff855a5bc3f697ea8c600ac617b1a35366f05b3"
+width = 768
+height = 1024
+note = "Bell from close by: broad overlapping petals with dark veins, pale stamens reaching out."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/116198929"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/196095296/large.jpg"
+license = "CC0 1.0"
+author = "Liubov Ilminska (liubov_ilminska)"
+sha256 = "9e09fe3bd088d60b04e66f0058121dfab752ba3eb84fe42c210b018bfbcae668"
+width = 746
+height = 1024
+note = "Bells seen from below, with a dark ring and white drops of nectar at the foot of the petals."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.91
+max = 1.5
+source = "https://plants.ces.ncsu.edu/plants/fritillaria-imperialis/"
+quote = "Height: 3 ft. 0 in. - 4 ft. 0 in. [converted; the upper end from https://www.rhs.org.uk/plants/7383/Fritillaria-imperialis/Details, ultimate height \"1-1.5 metres\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.3
+max = 0.46
+source = "https://plants.ces.ncsu.edu/plants/fritillaria-imperialis/"
+quote = "Width: 1 ft. 0 in. - 1 ft. 6 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.22
+source = "https://plantdatabase.kpu.ca/PlantPrint/frim"
+quote = "Leaves linear-lanceolate, 15-22cm long x 3-4cm wide, margins wavy"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.04
+source = "https://plantdatabase.kpu.ca/PlantPrint/frim"
+quote = "Leaves linear-lanceolate, 15-22cm long x 3-4cm wide, margins wavy"
+
+[[trait]]
+name = "capsule_width"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://plantdatabase.kpu.ca/PlantPrint/frim"
+quote = "capsules erect (pedicels straighten), 3-5cm wide"

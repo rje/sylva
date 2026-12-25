@@ -1,0 +1,157 @@
+species = "Albizia julibrissin"
+genus = "Albizia"
+name = "Persian silk tree"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Open woods, river banks and slopes from the south coast of the Caspian Sea to China; planted in streets and parks of warm countries and run wild along roads and streams."
+spacing_m = [5.0, 12.0]
+
+[look]
+habit = "A small tree wider than it is tall: a short trunk, or a few, that forks low into long arching limbs under a wide, flat, layered, airy crown like a parasol. Young trees are vase-shaped with few long shoots."
+branching = "Few, long, spreading limbs with little side wood; the foliage lies in level sheets at their ends. Shoots are zigzag, angular, green-brown with pale pores."
+bark = "Thin and smooth, grey to grey-brown, with many small raised orange-brown pores in short cross rows; old trunks stay nearly smooth."
+leaves = "Large and fern-like, 20 to 45 cm long, divided twice: 6 to 12 pairs of side stalks, each with 20 to 30 pairs of tiny lopsided leaflets 1 to 1.5 cm long. Bright to deep green, paler below. They arch, and fold together at night."
+flowers_fruit = "June to August: heads of silky stamens 2 to 3 cm long, deep pink at the ends and white at the foot, like powder puffs, in loose upright clusters with round yellow-green buds, standing on top of the leaves. Then flat, thin, straw-coloured pods 10 to 20 cm long that hang on into winter."
+seasons = "May: leaves open late. June to August: pink flowers above the leaves. September to October: pods turn from green to straw-brown; leaves stay green until frost and drop. Winter: bare wide crown with rattling pods."
+recognise = ["pink powder-puff flowers standing above the leaves", "fern-like leaves divided twice into tiny leaflets", "wide, flat, layered crown on a low fork", "flat papery pods"]
+confused_with = "Rain tree is huge with larger rounded leaflets; jacaranda has blue bell flowers and a rounder crown; acacias have yellow or white small balls and mostly thorns."
+
+[build]
+closest = "rain_tree"
+parts = ["trunk", "leaflet", "flower", "fruit"]
+hard = "Stamens that change from white at the foot to pink at the end; tiny leaflets by the thousand make the tree heavy."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/50289290"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/79882703/large.jpg"
+license = "CC BY 4.0"
+author = "Joshua (joshcarroll)"
+sha256 = "e81505ad1c6d952a5ca3b4b96e48de12778f5c70e7aa9c908236b82d90cec631"
+width = 768
+height = 1024
+note = "Wide layered crown over a river bank, pink flowers scattered over its upper side."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/298508533"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/537699792/large.jpg"
+license = "CC BY 4.0"
+author = "Oz Perkins (antenna-less)"
+sha256 = "7426a2ba36e468ba4d56ac0a8dc8608ad37283c5db36eb497dfe4259786bf636"
+width = 768
+height = 1024
+note = "Low fork into a few long, smooth, spreading limbs, foliage only at their ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/298508533"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/537699771/large.jpg"
+license = "CC BY 4.0"
+author = "Oz Perkins (antenna-less)"
+sha256 = "cd529a0da4d19a01be34c4c003cf48ec54ef7d8fd8e4e66f0b2c0175a50b1eb1"
+width = 768
+height = 1024
+note = "Smooth grey-brown stem with many short cross rows of raised orange-brown pores."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/182692595"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/318581471/large.jpg"
+license = "CC BY 4.0"
+author = "Greghig Jirheg (g_the_amab)"
+sha256 = "2d08b7e75662b1fe6514bc69363a656ccaeddaa9f9c2cc1c72c45959e46bb760"
+width = 768
+height = 1024
+note = "One large leaf divided twice, with about ten pairs of side stalks, arching over."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/85218811"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/140178378/large.jpg"
+license = "CC BY 4.0"
+author = "tamami (tamami)"
+sha256 = "56cf07dd6b493c6fb568ebe7c62e339f7a6346b7adbb73955a51a5e347ebd10b"
+width = 768
+height = 1024
+note = "Flower heads and round yellow-green buds stand up above the leaves against the sky."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/19926444"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/30739361/large.jpg"
+license = "CC BY 4.0"
+author = "Andy Bell (andybellnz)"
+sha256 = "c51b1d64253032e12d80987ea9cecc8276e23388820c8760da5dbea94e6ddbf4"
+width = 1024
+height = 768
+note = "Head of long silky stamens, deep pink at the ends, white at the foot, with tiny yellow tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/326256611"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/590855610/large.jpg"
+license = "CC BY 4.0"
+author = "Mark Eanes (mark935)"
+sha256 = "d125c04b45f27fa3dc0423da1fc6857a9cde411af6e77338a26a03a8195e5b41"
+width = 768
+height = 1024
+note = "Flat bright green pods with bumps where the seeds are, hanging beside the leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 16.0
+source = "https://en.wikipedia.org/wiki/Albizia_julibrissin"
+quote = "a broad crown of level or arching branches, growing to 5–16 m (16–52 ft) tall"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/albizia-julibrissin/"
+quote = "Width: 20 ft. 0 in. - 50 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Albizia_julibrissin"
+quote = "The true leaves are 20–45 cm (8–18 in) long and 12–25 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.12
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Albizia_julibrissin"
+quote = "The true leaves are 20–45 cm (8–18 in) long and 12–25 cm"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.01
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Albizia_julibrissin"
+quote = "Individual leaflets are oblong, 1–1.5 cm (0.4–0.6 in) long"
+
+[[trait]]
+name = "stamen_length"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Albizia_julibrissin"
+quote = "a tight cluster of prominent stamens, 2–3 cm long and white or pink with a white base"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Albizia_julibrissin"
+quote = "flat brown pod 10–20 cm (4–8 in) long and 2–2.5 cm (0.8–1.0 in) broad"

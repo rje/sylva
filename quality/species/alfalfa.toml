@@ -1,0 +1,149 @@
+species = "Medicago sativa"
+genus = "Medicago"
+name = "Alfalfa (lucerne)"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "First grown around the Caucasus, Iran and Central Asia; now the main hay crop of dry and temperate countries, and common on roadsides, field edges and waste ground."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "Many thin stems rise from one woody crown, upright in the middle and leaning at the edge, knee- to waist-high, much branched and leafy above. In a field it closes into an even dense stand with violet heads on top."
+branching = "Stems slender, four-sided, with side shoots from most upper leaves at a narrow angle, each with a flower head."
+bark = "none"
+leaves = "Three narrow leaflets, 8 to 28 mm long and 3 to 15 mm wide, widest beyond the middle, blunt, with fine teeth only near the tip and one small point; the middle leaflet has a longer stalk. Blue-green to mid-green. Narrow pointed stipules at the foot."
+flowers_fruit = "June to September: short dense racemes, 1 to 4 cm long, of 10 to 35 violet to blue-purple pea flowers about 1 cm long, on stalks from the upper leaves. Then small pods coiled two or three times like a snail shell, green, later dark brown."
+seasons = "April: new shoots from the crown. June to September: flowers, and coiled pods below them; cut several times a year in fields. Autumn: stays green until hard frost. Winter: low green shoots or bare stubble."
+recognise = ["short violet heads of pea flowers on stalks from the upper leaves", "three narrow leaflets, toothed only at the tip, the middle one stalked", "pods coiled like snail shells", "many thin leafy stems from one crown"]
+confused_with = "Red clover has round pink heads sitting on a pair of leaves with a pale mark; vetches have feathery leaves with tendrils; white and yellow sweet clover have long thin spikes and are taller."
+
+[build]
+closest = "red_clover"
+parts = ["stem", "leaflet", "flower", "fruit"]
+hard = "Pods that are really wound; flowers of 1 cm by the thousand."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/137031968"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/233962214/large.jpeg"
+license = "CC BY 4.0"
+author = "Valentina Caviglia (valentinacaviglia)"
+sha256 = "8fc3ef234404fbbe535932be65dea93a9eba1364d068ae7cf8dda309d26ef118"
+width = 768
+height = 1024
+note = "Large old plant against a wall, many leafy stems with pale and violet heads and coiled pods."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/65098409"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/104743527/large.jpeg"
+license = "CC BY 4.0"
+author = "Nathan May (naturalist_nathan)"
+sha256 = "063e35feaf61b745f26f7836c3311125cded117fd41321682668f962b643b0f3"
+width = 1024
+height = 768
+note = "Single branched stem in a field with small heads on stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/48323741"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/76669946/large.jpg"
+license = "CC BY 4.0"
+author = "Peter Eriksen (petereriksen)"
+sha256 = "bc6c60e0fcd7f0fd38f725145b49fd861cc03a60ef37895f356b548c62cc71e6"
+width = 768
+height = 1024
+note = "Dense young growth from above: three narrow leaflets each, pale green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/114117768"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/192744229/large.jpeg"
+license = "CC0 1.0"
+author = "insiderelic (insiderelic)"
+sha256 = "3d6dcc463c29c2b7050c9aaaddb5440cad7656f186b2da84ace83073b3663a38"
+width = 768
+height = 1024
+note = "Stem with violet heads, and leaves whose middle leaflet has a longer stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/7464652"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/9713029/large.jpg"
+license = "CC BY 4.0"
+author = "Jared Shorma (blazeclaw)"
+sha256 = "890e8db3f5ed7824c6f1482de1718e4843e96a06bf8052aaae1ae92618eba01c"
+width = 768
+height = 1024
+note = "One head from close by: dark purple standards, paler wings."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/218175953"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/386042997/large.jpeg"
+license = "CC BY 4.0"
+author = "Jean Meunier (jean_meunier)"
+sha256 = "49bbb7bb349dc4c7e712622ee2362a68d342671860fa7fe2198fa46312a5d886"
+width = 1024
+height = 683
+note = "Cluster of green pods coiled like snail shells."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/2676632"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/3007558/large.jpg"
+license = "CC BY 4.0"
+author = "Drepanostoma (martinbishop)"
+sha256 = "0a42d54ea848f7d5dac0cb79fead766461986081e39d0b393db5eec9850d11a6"
+width = 1024
+height = 683
+note = "Heads in many shades of blue and violet at the end of leafy stems."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 0.91
+source = "https://www.minnesotawildflowers.info/flower/alfalfa"
+quote = "Plant height:1 to 3 feet [converted]"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.008
+max = 0.028
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Medicago~sativa"
+quote = "terminal leaflets 8–28 mm long, 3–15 mm wide, toothed towards apex"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.003
+max = 0.015
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Medicago~sativa"
+quote = "terminal leaflets 8–28 mm long, 3–15 mm wide, toothed towards apex"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.005
+max = 0.03
+source = "https://plantuse.plantnet.org/en/Medicago_sativa_(PROSEA)"
+quote = "petiole pubescent, 5-30 mm long"
+
+[[trait]]
+name = "flowers_per_raceme"
+unit = "count"
+min = 10
+max = 35
+source = "https://plantuse.plantnet.org/en/Medicago_sativa_(PROSEA)"
+quote = "dense racemes containing 10-35 flowers"
+
+[[trait]]
+name = "standard_length"
+unit = "m"
+min = 0.006
+max = 0.0125
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Medicago~sativa"
+quote = "Corolla purple; standard 6–12.5 mm long"

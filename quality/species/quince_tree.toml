@@ -1,0 +1,149 @@
+species = "Cydonia oblonga"
+genus = "Cydonia"
+name = "Quince"
+biome = "garden"
+layer = "canopy"
+tree = true
+habitat = "Rocky slopes and wood edges of the southern Caucasus and northern Iran; grown in gardens, orchards and hedges across the temperate world and often left standing where old farms were."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "A low, crooked, bushy tree or big shrub, about as wide as it is tall, with one short leaning trunk or a few from one foot. The crown is rounded, dense and tangled and reaches low; old trees spread and sag."
+branching = "Limbs start low, spread wide and bend and turn; branches cross each other in a thicket. Young twigs are covered in grey down, later dark brown and smooth."
+bark = "Smooth, grey-brown to dark; on old trunks it comes off in flakes and leaves paler patches. Trunks are often fluted and twisted."
+leaves = "Oval to egg-shaped, 6 to 11 cm long, without teeth, with a rounded foot and a short blunt point; dull mid-green above, covered in grey felt below. Short downy stalks. Alternate along the shoots."
+flowers_fruit = "May, after the first leaves: large, single, cup-shaped flowers of five pale pink to white petals, each at the end of a short leafy shoot. September to November: big, hard, golden-yellow fruit like a lumpy pear or apple, coated in grey-brown fluff that rubs off."
+seasons = "April: grey-green downy leaves. May: flowers. Summer: green woolly fruit. October: fruit turns golden and scents the air; leaves turn yellow and drop. Winter: bare tangled crown."
+recognise = ["big golden lumpy fruit in grey fluff, each close to the branch", "oval leaves without teeth and with grey felt below", "large single pale pink flowers among the young leaves", "low, crooked, tangled crown"]
+confused_with = "Pear has toothed shining leaves on long stalks and flowers in bunches; medlar has long narrow leaves and small brown open fruit; flowering quince (Chaenomeles) is a thorny shrub with red flowers."
+
+[build]
+closest = "common_medlar"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The fluff on the fruit, and its lumps; grey felt that shows when the leaves turn."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/20768320"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/32026716/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "David Whyte (davidwhyte)"
+sha256 = "2bf2dc98ca23f2fe547a5cecd1a6f2e9716c090c62b8649f9ffe2bd38e5e8151"
+width = 1024
+height = 768
+note = "Old tree alone in a meadow, twice as wide as tall: low crooked limbs, thin grey-green crown dotted with fruit."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/411331297"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/756678904/large.jpg"
+license = "CC BY 4.0"
+author = "rmjb (rmjb)"
+sha256 = "5dd220f25689c3f43521e4dc9d35aeb3b0d1a587efaf58ef35f5f9e957f6dfb6"
+width = 768
+height = 1024
+note = "Bushy tree in autumn, dense to the ground, with golden fruit among dull green and yellowing leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/20768320"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/32026737/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "David Whyte (davidwhyte)"
+sha256 = "d049f8725e2c8b68e30a78024622a51d988dd78116e8c72010e92903b5205596"
+width = 1024
+height = 768
+note = "Two leaning trunks from one foot: grey, smooth, fluted and twisted, with paler and darker patches."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/399489246"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/732950117/large.jpg"
+license = "CC0 1.0"
+author = "ubiezis (ubiezis)"
+sha256 = "0a3ff0d17563287f54e8ba4a47f385f3ac8f639e04c328c21734305a6b762468"
+width = 1024
+height = 1024
+note = "Oval leaves without teeth on a downy twig, dull green, short stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/32306254"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/50656325/large.jpeg"
+license = "CC0 1.0"
+author = "Corinne Helmer (haida_gwaii)"
+sha256 = "3b1b9f165b7ebc69baed8ebf9fdd51dc98dbdd66c5a0b259188b39181f8ab968"
+width = 768
+height = 1024
+note = "Young green fruit shaped like a pear, covered in down, held close to the shoot."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/411331297"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/756678888/large.jpg"
+license = "CC BY 4.0"
+author = "rmjb (rmjb)"
+sha256 = "c35b23c904ae5f78c6e0238b0c260c65b620d61e37939b2b23e9d8d50da05ebc"
+width = 768
+height = 1024
+note = "Ripe lumpy golden fruit still coated in grey-brown fluff, leaves turning yellow."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/73478182"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119966208/large.jpg"
+license = "CC BY-SA 4.0"
+author = "João Valença (jsvalenca)"
+sha256 = "62e088b9165bcc7adf7ff0ac20d993accfa89f26f329d12e8a2418df9bba5594"
+width = 1024
+height = 768
+note = "Large single flower: five white petals flushed pink, among leaves with pale felt."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 6.0
+source = "https://en.wikipedia.org/wiki/Quince"
+quote = "Quinces are shrubs or small trees up to 4 to 6 metres (13 to 20 feet) tall and 3 to 4.5 metres (10 to 15 feet) wide"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.0
+max = 4.5
+source = "https://en.wikipedia.org/wiki/Quince"
+quote = "Quinces are shrubs or small trees up to 4 to 6 metres (13 to 20 feet) tall and 3 to 4.5 metres (10 to 15 feet) wide"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.06
+max = 0.11
+source = "https://plantdatabase.kpu.ca/PlantPrint/cyob"
+quote = "most broadly elliptic, 6-11cm long x 5-8cm wide, margin entire, densely pubescent"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.08
+source = "https://plantdatabase.kpu.ca/PlantPrint/cyob"
+quote = "most broadly elliptic, 6-11cm long x 5-8cm wide, margin entire, densely pubescent"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.04
+max = 0.05
+source = "https://gobotany.nativeplanttrust.org/species/cydonia/oblonga/"
+quote = "leaf blades entire and flowers 40-50 mm in diameter"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.06
+max = 0.09
+source = "https://plantdatabase.kpu.ca/PlantPrint/cyob"
+quote = "fruit round to pear-shaped, pubescent, 6-9cm long"

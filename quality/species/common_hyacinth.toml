@@ -1,0 +1,130 @@
+species = "Hyacinthus orientalis"
+genus = "Hyacinthus"
+name = "Common hyacinth"
+biome = "garden"
+layer = "ground"
+tree = false
+habitat = "Rocky limestone slopes from southern Turkey to northern Israel; grown in gardens, parks and pots everywhere in the temperate world and lasting in old gardens and wood edges."
+spacing_m = [0.1, 0.2]
+
+[look]
+habit = "One thick juicy stem with a dense cylinder of flowers above a short rosette of strap leaves, 20 to 35 cm tall. Wild and old garden plants are slender with 2 to 15 loose flowers; florists' plants carry up to 50 in a solid column."
+branching = "None: each bulb sends up 4 to 6 leaves and one bare stem, seldom two."
+bark = "none"
+leaves = "Strap-shaped, 15 to 35 cm long and 1 to 3 cm wide, thick, shining bright green, hollowed like a gutter, with a blunt hooded tip; upright at first, then spreading."
+flowers_fruit = "March to April: strongly fragrant waxy flowers 2 to 3.5 cm long on short stalks, facing outward all round the stem: a swollen tube that opens into six lobes which roll right back. Violet-blue in the wild; garden forms also white, pink, red and pale yellow."
+seasons = "February: leaf tips. March to April: flowers. May to June: leaves lie down, yellow and wither, round fleshy capsules on the lying stem. Summer to winter: nothing above the ground."
+recognise = ["dense cylinder of waxy flowers on one stout bare stem", "six lobes of each flower rolled right back", "thick, shining, gutter-shaped leaves with a blunt tip", "low plant, hardly higher than a hand is long"]
+confused_with = "Common bluebell hangs its narrow bells to one side of a drooping stem; grape hyacinth has tiny closed urns; red hot poker is waist-high with hanging tubes."
+
+[build]
+closest = "common_bluebell"
+parts = ["stem", "leaf", "flower"]
+hard = "Lobes that roll back from a swollen tube, packed so closely that they touch without running through each other."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/379915184"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/694994704/large.jpg"
+license = "CC BY 4.0"
+author = "Раф Геворкян (haykazuni)"
+sha256 = "eaa8c530b1f5c9b43b7ea70140d6824254fcf6447c01e2b30be2f4cfdb609140"
+width = 768
+height = 1024
+note = "Slender pink plant: one stem of loose flowers above upright, thick, blunt leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/347655196"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/633916344/large.jpg"
+license = "CC BY 4.0"
+author = "chrischalfant (chrischalfant)"
+sha256 = "b3bc5228b15c82abfeda980fcdfe5f28ca7fded58707c92b610cd3a2259aa4ca"
+width = 768
+height = 1024
+note = "Old garden clump with long gutter-shaped leaves and short white heads."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/205697140"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/380599577/large.jpeg"
+license = "CC BY 4.0"
+author = "R Tedlock (rtedlock)"
+sha256 = "f21fd56817ec69e9fc6fc61c18766d28b1c02cc24ecbd5e070d9e17b21e0301d"
+width = 768
+height = 1024
+note = "Rosettes without flowers: broad, shining, arching straps with blunt tips."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/342284510"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/623276133/large.jpg"
+license = "CC BY 4.0"
+author = "olmagon (olmagon)"
+sha256 = "a9c6461d6a67598294e47397f5975ec3458982db1213b300ec3261314523ec45"
+width = 768
+height = 1024
+note = "Violet-blue head: swollen tubes, six pointed lobes rolled back, a darker stripe on each."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/344071338"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/626869606/large.jpg"
+license = "CC BY 4.0"
+author = "J. Brucker (pioupsin)"
+sha256 = "796ffec7ffd635bdb93f5b2d821caffdf6e36549a37301aee833d9ff638caad1"
+width = 683
+height = 1024
+note = "Open blue-violet flower from the front with a dark throat."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/153732567"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/265555568/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Chimaera (chrischimaera)"
+sha256 = "d5dda089849b0545f8fc7578ab1a917d783e2a312a1312dba7b9b3ca70e7afbf"
+width = 771
+height = 1024
+note = "Dense blue head in full bloom beside bunches of narrow leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.45
+source = "https://en.wikipedia.org/wiki/Hyacinthus_orientalis"
+quote = "The flowering stem is a raceme, which grows to 20–35 cm (7.9–13.8 in) (rarely to 45 cm (18 in)) tall"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.15
+max = 0.35
+source = "https://en.wikipedia.org/wiki/Hyacinthus_orientalis"
+quote = "The leaves are strap-shaped, 15–35 cm (5.9–13.8 in) long and 1–3 cm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Hyacinthus_orientalis"
+quote = "The leaves are strap-shaped, 15–35 cm (5.9–13.8 in) long and 1–3 cm"
+
+[[trait]]
+name = "flowers_per_raceme"
+unit = "count"
+min = 2
+max = 50
+source = "https://en.wikipedia.org/wiki/Hyacinthus_orientalis"
+quote = "bearing 2–50 fragrant purple flowers 2–3.5 cm long"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.02
+max = 0.035
+source = "https://en.wikipedia.org/wiki/Hyacinthus_orientalis"
+quote = "bearing 2–50 fragrant purple flowers 2–3.5 cm long"

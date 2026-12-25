@@ -1,0 +1,135 @@
+# Persian ironwood (Parrotia persica). Low and wide, several trunks from one foot with bark in a grey, green and cream patchwork; lopsided wavy leaves in level sprays that turn orange and crimson; tiny red flower tufts on bare twigs in winter.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/persian_ironwood.toml.
+
+id = "persian_ironwood"
+display_name = "Persian Ironwood (Parrotia persica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 73561
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 7.6
+crown_radius = 4.3
+crown_base = 0.17
+trunk_radius = 0.2
+root_flare = 0.35
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.6
+gravitropism = 0.1
+gnarl = 0.5
+branch_angle_deg = 50
+branch_angle_var_deg = 15
+max_branches = 760
+max_order = 4
+trunk_lean = [0.03, 0, 0.02]
+exposed_roots = 3
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "mottled"
+base_color = [0.36, 0.335, 0.285]
+crevice_color = [0.2, 0.17, 0.135]
+upper_color = [0.52, 0.47, 0.35]
+upper_transition_t = 0.75
+roughness = 0.75
+displacement_amp = 0.002
+displacement_freq = 8
+base_moss = 0.08
+
+[collar]
+second_order = true
+flare_decay = 10.4
+seamless = 1                      # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 30
+leaf_length = 0.088
+leaf_width = 0.058
+twig_length = 0.5
+canopy_density = 1                # twigs per fork of the outer branches
+summer_color = [0.05, 0.125, 0.028]
+spring_color = [0.13, 0.23, 0.045]
+autumn_color = [0.52, 0.062, 0.022]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf
+roughness = 0.38
+twig_color = [0.2, 0.16, 0.12]
+
+[broadleaf.crown]
+fork = 0.6
+limbs = [8, 12]
+limb_rise = [0.75, 1.2]
+limb_reach = [0.7, 0.98]
+belt = 0.36
+dome = 0.34
+billows = 30
+billow_size = [0.18, 0.32]
+gaps = 0.08
+inner = 0.12
+skirt = [1, 0.2]
+tip_radius = 0.0044
+trunks = [3, 5]
+arch = 0.3
+level = 0.4
+billow_flat = 0.7
+part = 0
+
+[broadleaf.twig]
+shoots = 5
+shoot_length = [0.35, 0.6]
+radius = [0.0028, 0.0013]
+wander = 0.14
+leaf_angle = 54
+leaf_hang = 0.14
+flat = 0.8
+
+[broadleaf.leaf]                  # wider beyond the middle, wavy, blunt teeth in the upper half
+outline = { rows = [[0, 0, 0], [0.05, 0.02, 0.36], [0.2, 0.17, 0.72], [0.42, 0.4, 0.95], [0.62, 0.61, 1.0], [0.8, 0.8, 0.76], [0.92, 0.92, 0.36], [1.0, 1.0, 0]] }
+petiole = 0.005
+fold = [0.02, 0.16]
+sag = [0.03, 0.22]
+teeth = { count = 7, depth = 0.05, lean = 0.4 }
+under = [0.11, 0.18, 0.07]
+veins = [7, 1.0, 1.0]
+
+[[broadleaf.fruit]]               # tufts of crimson stamens in brown bracts, before the leaves
+kind = "drupe"
+length = 0.007
+width = 0.008
+spines = [26, 0.006]
+count = [1, 2]
+stalk = 0.003
+every = 9.0
+chance = 0.7
+everywhere = 0.85
+winter = [0.42, 0.012, 0.03]
+
+[[broadleaf.fruit]]               # dark woody capsules
+kind = "drupe"
+length = 0.009
+width = 0.011
+count = [2, 4]
+stalk = 0.004
+every = 1.2
+chance = 0.5
+everywhere = 0.3
+summer = [0.19, 0.21, 0.08]
+autumn = [0.13, 0.075, 0.04]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [6.2, 9.6]
+crown_radius = [3.6, 5.4]
+trunk_radius = [0.15, 0.28]
+leaf_length = [0.074, 0.104]
+leaf_width = [0.048, 0.07]
+petiole_length = [0.0028, 0.0050]

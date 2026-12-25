@@ -1,0 +1,142 @@
+# Quince (Cydonia oblonga). Low, crooked, bushy tree; oval untoothed leaves with grey felt below; big golden pear-like fruit in downy skin; large single pale pink flowers among young leaves.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]; sizes from quality/species/quince_tree.toml.
+
+id = "quince_tree"
+display_name = "Quince (Cydonia oblonga)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 48113
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 4.4
+crown_radius = 2.1
+crown_base = 0.16
+trunk_radius = 0.085
+root_flare = 0.5                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.62
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 420
+max_order = 4
+trunk_lean = [0.12, 0.0, 0.06]    # normalized trunk lean offset
+exposed_roots = 2
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "weathered_grey"
+base_color = [0.24, 0.215, 0.19]
+crevice_color = [0.11, 0.09, 0.075]
+upper_color = [0.21, 0.175, 0.15]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.004
+displacement_freq = 8.0
+base_moss = 0.08
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.4                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 32
+leaf_length = 0.084
+leaf_width = 0.057
+twig_length = 0.4
+canopy_density = 1.0              # twigs per fork of the outer branches
+summer_color = [0.062, 0.125, 0.042]
+spring_color = [0.15, 0.22, 0.09]
+autumn_color = [0.3, 0.27, 0.05]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.55
+twig_color = [0.12, 0.085, 0.07]
+
+[broadleaf.crown]
+fork = 0.85                       # lowest limb at this share of crown_base
+limbs = [4, 6]
+limb_rise = [0.6, 0.9]
+limb_reach = [0.65, 0.95]
+limb_lift = 0.05
+limb_hold = 0.12
+arch = 0.18
+belt = 0.48
+dome = 0.34
+billows = 22
+billow_size = [0.22, 0.38]
+gaps = 0.18                       # share of missing billows
+inner = 0.14
+skirt = [1, 0.35]
+tip_radius = 0.0048
+trunks = [1, 3]
+part = 0
+
+[broadleaf.twig]
+shoots = 4
+shoot_length = [0.3, 0.6]
+radius = [0.0032, 0.0017]
+wander = 0.18
+leaf_angle = 56
+leaf_hang = 0.25
+flat = 0.25
+cluster = 1
+spring_leaves = 0.75
+
+[broadleaf.leaf]                  # oval, untoothed, soft
+outline = { rows = [[0, 0, 0], [0.04, 0.02, 0.46], [0.16, 0.13, 0.84], [0.38, 0.36, 1.0], [0.6, 0.6, 0.93], [0.8, 0.8, 0.62], [0.93, 0.93, 0.26], [1.0, 1.0, 0]] }
+petiole = 0.014
+fold = [0.06, 0.3]
+sag = [0.05, 0.28]
+under = [0.32, 0.36, 0.26]        # grey felt
+petiole_color = [0.26, 0.28, 0.17]
+veins = [7, 0.9, 0.7]
+
+[[broadleaf.fruit]]               # golden, pear-shaped, downy
+kind = "drupe"
+length = 0.092
+width = 0.077
+neck = 0.78                       # narrow toward the stalk
+furrow = 0.05
+count = [1, 1]
+stalk = 0.007
+every = 0.4
+chance = 0.2
+everywhere = 0.18
+summer = [0.38, 0.42, 0.13]
+autumn = [0.72, 0.50, 0.055]
+
+[[broadleaf.fruit]]               # one large flower at the end of a leafy shoot
+kind = "blossom"
+hold = "loose"
+length = 0.025
+width = 0.022
+petals = 5
+cup = 0.3
+count = [1, 1]
+stalk = 0.008
+every = 4.0
+chance = 0.8
+everywhere = 0.75
+spring = [0.92, 0.78, 0.80]
+center = [0.55, 0.42, 0.30]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [3.7, 5.6]
+crown_radius = [1.7, 2.3]
+trunk_radius = [0.065, 0.115]
+leaf_length = [0.07, 0.1]
+leaf_width = [0.048, 0.068]
+petiole_length = [0.01, 0.018]

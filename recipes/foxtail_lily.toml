@@ -1,0 +1,140 @@
+# Sylva Species Recipe — Foxtail Lily (Eremurus robustus) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/foxtail_lily.toml.
+id = "foxtail_lily"
+display_name = "Foxtail Lily (Eremurus robustus)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 12077
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 2.3                      # top of the tallest stem (m)
+crown_radius = 0.6
+crown_base = 0.0
+trunk_radius = 0.0165                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.1
+rate = 0.6
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.15, 0.2, 0.09]
+crevice_color = [0.0825, 0.11, 0.0495]
+upper_color = [0.15, 0.2, 0.09]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.82
+leaf_width = 0.08
+twig_length = 0.3
+summer_color = [0.085, 0.155, 0.065]
+spring_color = [0.075, 0.155, 0.062]
+autumn_color = [0.3, 0.24, 0.1]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# A rosette of broad blue-green straps, and from its middle one bare stem taller than a person that ends in a long candle of pale pink stars,
+# open below, still in pinkish bud above. The leaves yellow while it flowers, and by late summer only the dry stem with its round pods is left.
+[forb]
+seasons = ["leafy", "bloom", "dead", "cut"]
+dry_color = [0.36, 0.28, 0.13]
+foot = 0.02
+veins = [1.0, 3.0, 0.15]
+
+[forb.leaf.strap]
+outline = [[0.0, 0.0, 0.80], [0.2, 0.2, 1.0], [0.5, 0.5, 0.86], [0.8, 0.8, 0.46], [0.94, 0.94, 0.17], [1.0, 1.0, 0.0]]
+strands = [2.0, 0.04]
+bend = 58.0
+late = 1.7
+fold = 34.0
+twist = 24.0
+rib = [0.2, 0.1]
+grid = [20, 3]
+
+[[forb.tuft]]
+leaf = "strap"
+count = 1.0
+leaves = 19.0
+rise = [34.0, 82.0]
+scale = [0.85, 1.0]
+radius = 0.030
+variants = 2
+
+[[forb.stem]]
+count = 1.0
+height = [0.98, 1.0]
+radius = [1.0, 0.34]
+color = [0.15, 0.20, 0.09]
+lean = [0.5, 2.0]
+bow = 5.0
+crooked = 0.004
+variants = 2
+[[forb.stem.head]]
+kind = "raceme"
+count = 520.0
+length = 0.92
+stalk = [0.036, 0.010]
+stalk_radius = 0.0009
+stalk_color = [0.26, 0.27, 0.13]
+angle = [70.0, 24.0]
+stray = 14.0
+open = "star"
+bud = "bud"
+fruit = "pod"
+shown = [0.0, 0.46]
+scale = [1.0, 0.66]
+
+[[forb.bloom.star.petals]]
+count = 6.0
+size = [0.0195, 0.0098]
+shape = [[0.0, 0.45], [0.4, 1.0], [0.75, 0.80], [1.0, 0.12]]
+radius = [0.0010, 0.0010]
+rise = [30.0, 30.0]
+bend = [22.0, 22.0]
+cup = 12.0
+color = [0.80, 0.45, 0.50]
+foot_color = [0.50, 0.24, 0.16]
+foot = 0.18
+grid = [3, 3]
+[[forb.bloom.star.florets]]          # long stamens with yellow anthers
+count = 6.0
+core = [0.0012, 0.0005]
+from = 60.0
+fan = 0.36
+length = [0.0170, 0.0180]
+width = 0.0011
+shape = [0.45, 0.45, 1.6]
+color = [0.84, 0.70, 0.64]
+tip_color = [0.72, 0.40, 0.05]
+sides = 3
+[[forb.bloom.star.solid]]
+profile = [[0.0007, -0.0006], [0.0022, 0.0012], [0.0018, 0.0036], [0.0004, 0.0050]]
+sides = 6
+color = [0.30, 0.38, 0.12]
+[[forb.bloom.bud.solid]]
+profile = [[0.0007, -0.0006], [0.0030, 0.0030], [0.0036, 0.0080], [0.0022, 0.0135], [0.0003, 0.0165]]
+sides = 6
+color = [0.40, 0.27, 0.20]
+top_color = [0.68, 0.33, 0.36]
+[[forb.bloom.pod.solid]]
+profile = [[0.0007, -0.0006], [0.0072, 0.0030], [0.0092, 0.0090], [0.0066, 0.0150], [0.0010, 0.0176]]
+sides = 10
+color = [0.24, 0.27, 0.11]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [1.95, 2.8]
+leaf_length = [0.65, 1.02]
+leaf_width = [0.064, 0.094]
+flower_count = [430, 600]

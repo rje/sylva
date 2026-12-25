@@ -1,0 +1,144 @@
+# Sylva Species Recipe — Common Hyacinth (Hyacinthus orientalis) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/common_hyacinth.toml.
+id = "common_hyacinth"
+display_name = "Common Hyacinth (Hyacinthus orientalis)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 51720
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.27                      # top of the tallest stem (m)
+crown_radius = 0.13
+crown_base = 0.0
+trunk_radius = 0.0056                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.02
+rate = 1.4
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.15, 0.22, 0.06]
+crevice_color = [0.0825, 0.121, 0.033]
+upper_color = [0.15, 0.22, 0.06]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.235
+leaf_width = 0.0225
+twig_length = 0.3
+summer_color = [0.06, 0.145, 0.03]
+spring_color = [0.062, 0.15, 0.03]
+autumn_color = [0.2, 0.2, 0.06]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.32
+
+# One bulb or a few: a rosette of thick, shining, hollowed leaves round a stout juicy stem with a dense cylinder of waxy flowers, whose six lobes roll back.
+[forb]
+seasons = ["bloom", "dead", "cut", "cut"]
+dry_color = [0.34, 0.29, 0.12]
+foot = 0.055
+veins = [1.0, 3.0, 0.1]
+
+[forb.leaf.strap]
+outline = [[0.0, 0.0, 0.62], [0.2, 0.2, 0.80], [0.5, 0.5, 1.0], [0.75, 0.75, 0.94], [0.90, 0.90, 0.68], [0.97, 0.97, 0.34], [1.0, 1.0, 0.0]]
+strands = [2.0, 0.03]
+bend = 30.0
+late = 1.4
+fold = 26.0
+cup = 26.0
+twist = 10.0
+dry_tips = 0.0
+rib = [0.1, 0.0]
+grid = [14, 5]
+
+[[forb.tuft]]
+leaf = "strap"
+count = 3.0
+leaves = 6.0
+rise = [38.0, 74.0]
+scale = [1.0, 0.9]
+radius = 0.009
+variants = 3
+
+[[forb.stem]]
+count = 3.0
+height = [0.82, 0.96]
+radius = [1.0, 0.72]
+color = [0.15, 0.20, 0.07]
+tip_color = [0.13, 0.17, 0.08]
+lean = [1.0, 7.0]
+bow = 5.0
+crooked = 0.008
+variants = 3
+[[forb.stem.head]]
+kind = "raceme"
+count = 34.0
+length = 0.135
+stalk = [0.009, 0.005]
+stalk_radius = 0.0012
+stalk_color = [0.13, 0.15, 0.14]
+angle = [84.0, 42.0]
+droop = 14.0
+stray = 10.0
+open = "star"
+bud = "bud"
+fruit = "pod"
+shown = [0.0, 0.94]
+scale = [1.0, 0.82]
+
+[[forb.bloom.star.bell]]            # swollen tube, lobes as long as the tube, rolled right back
+length = 0.0290
+profile = [[0.0016, 0.0], [0.0044, 0.10], [0.0048, 0.24], [0.0042, 0.38], [0.0050, 0.52], [0.0068, 0.76], [0.0074, 1.0]]
+lobes = 6
+cut = 0.55
+curl = 150.0
+color = [0.165, 0.135, 0.56]
+foot_color = [0.075, 0.050, 0.34]
+inner_color = [0.25, 0.22, 0.64]
+grid = [14, 24]
+[[forb.bloom.star.solid]]           # ovary that carries the stamens
+profile = [[0.0014, 0.0], [0.0021, 0.0030], [0.0022, 0.0060], [0.0012, 0.0090], [0.0002, 0.0105]]
+sides = 6
+color = [0.12, 0.13, 0.22]
+[[forb.bloom.star.florets]]
+count = 6.0
+core = [0.0017, 0.0005]
+height = 0.0055
+from = 80.0
+fan = 0.10
+length = [0.0070, 0.0070]
+width = 0.0012
+color = [0.10, 0.09, 0.24]
+sides = 3
+[[forb.bloom.pod.solid]]            # round three-sided seed capsule
+profile = [[0.0014, -0.0006], [0.0044, 0.0020], [0.0056, 0.0055], [0.0044, 0.0090], [0.0012, 0.0112], [0.0002, 0.0120]]
+sides = 12
+ribs = [3.0, 0.14]
+color = [0.24, 0.25, 0.10]
+top_color = [0.27, 0.22, 0.10]
+[[forb.bloom.bud.solid]]
+profile = [[0.0014, -0.0006], [0.0038, 0.003], [0.0042, 0.007], [0.0032, 0.012], [0.0036, 0.016], [0.0012, 0.0215], [0.0002, 0.022]]
+sides = 12
+ribs = [6.0, 0.06]
+color = [0.10, 0.11, 0.30]
+top_color = [0.12, 0.085, 0.40]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.22, 0.33]
+leaf_length = [0.18, 0.29]
+leaf_width = [0.017, 0.028]
+flower_count = [22, 44]
+stem_count = [2, 4]
