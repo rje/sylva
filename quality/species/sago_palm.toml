@@ -1,0 +1,161 @@
+species = "Cycas revoluta"
+genus = "Cycas"
+name = "Sago palm"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Steep, sunny, stony slopes near the sea in southern Japan; planted in gardens, courtyards and pots in all mild climates. It is a cycad, not a palm."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A stout, shaggy, dark trunk, seldom much higher than a person and often hardly above the ground, with a very regular, dense, flat to domed rosette of 40 to 100 stiff, arching, feather-shaped leaves on top. Old plants have trunks of 2 to 3 m, rarely more, and often fork or carry side heads and offsets at the foot. A young plant is a rosette sitting on the ground."
+branching = "None at first; old trunks fork a few times or bud from the base, each head with its own rosette."
+bark = "The trunk is armoured with the dark grey-brown, diamond-shaped stubs of old leaves in tight spirals, with buff felt between them near the top. There are no smooth parts."
+leaves = "Feather-shaped, 0.5 to 1.5 m long and about 20 cm wide, stiff, curving down in one even arch, V-shaped in cross-section. 60 to 150 pairs of narrow, hard, needle-pointed leaflets of 8 to 20 cm by 4 to 7 mm, close and evenly set like a comb, edges rolled under. Very dark glossy green above, paler and downy below. The lowest leaflets shrink to spines along the short stalk."
+flowers_fruit = "No flowers. Male plants bear one upright, narrow, buff to yellow cone of 30 to 60 cm in the middle of the rosette in early summer; female ones a wide, felted, golden-brown dome of feathery scales, later with orange-red seeds of 3 to 4 cm."
+seasons = "Evergreen. Once a year, in May to July, a whole ring of new, soft, pale green leaves with rolled-up leaflets rises together in the middle and hardens to dark green. Cones May to July, red seeds from September into winter."
+recognise = ["A very regular rosette of stiff, arching, dark glossy, comb-like leaves", "Narrow, hard, sharp leaflets set in a V", "Short, thick trunk armoured with old leaf stubs", "A cone or felted dome in the middle, never hanging fruit clusters"]
+confused_with = "Pygmy date palm (Phoenix roebelenii) has soft, thin leaflets and a slender trunk; other cycads such as Cycas circinalis have longer, softer leaves with flat, wide leaflets."
+
+[build]
+closest = "date_palm"
+parts = ["trunk", "frond", "leaflet", "cone", "spine"]
+hard = "The palm builder can make the rosette and the armoured trunk but no cone. The leaflets are very many and very narrow, so they get lost at a distance."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/419299186"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/772701865/large.jpg"
+license = "CC BY 4.0"
+author = "The Great Walter (walter_de_lima)"
+sha256 = "163424ff94462d24cc33a66815dee5f92936663e65aace4896e70355d6482a73"
+width = 771
+height = 1024
+note = "A garden plant: a short, thick, shaggy black-brown trunk that leans a little, twice as wide a rosette of stiff, arching leaves, the lowest nearly level, a small offset at the foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/281598366"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/505867145/large.jpg"
+license = "CC BY 4.0"
+author = "capacoscar (capacoscar)"
+sha256 = "870deda0be44255abb1b4aec9b51ec5e7748f2d36c18d8d72a09dd4c350fcee4"
+width = 768
+height = 1024
+note = "May: a ring of new, pale, felted leaves with rolled leaflets stands bolt upright inside the older dark ones; the trunk below is armoured with rusty brown leaf stubs in neat spirals."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/392637642"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/719584892/large.jpg"
+license = "CC0 1.0"
+author = "Stephen Matthews (stephenmatthews)"
+sha256 = "eac4e3152fbb75b15b02f634b443cbf21330e149fff80fadaebe678b2048d730"
+width = 1024
+height = 768
+note = "August, a wild plant on limestone: a dense, wide dome of leaves in even layers with a skirt of dry brown ones below, orange-pink seeds in a felted nest in the middle."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/149538465"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/257697627/large.jpeg"
+license = "CC BY 4.0"
+author = "Tzu-Neng Yuan (atom)"
+sha256 = "42640959c5e94822806b00c4060354fde831369d003eb534dbef6fbb71775ae8"
+width = 768
+height = 1024
+note = "Leaves from above: straight yellow midrib, very many narrow, glossy dark green leaflets, evenly set like a comb and slightly raised to a V."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/48864201"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/77551105/large.jpg"
+license = "CC BY 4.0"
+author = "Takaaki Hattori (genjitsu)"
+sha256 = "9d46e9fea4f33f15dde8e6b88a668aeea0d003feba5235db0eb092be70cdcb6a"
+width = 1024
+height = 768
+note = "June: the round, felted, orange-buff head of a female plant, made of fringed scales, among blue-green leaves whose stalks carry small yellow spines."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/207908436"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/367807775/large.jpg"
+license = "CC BY 4.0"
+author = "Rachael Kaiser (kaisrra)"
+sha256 = "789f1ad39599e150f3ed40e58597755b4387d36a9be6dc336fb5abfe85743c84"
+width = 768
+height = 1024
+note = "Old plants in a wood: a head-high, dark, rough trunk of even thickness, closely covered with old leaf feet, under an open rosette."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 3.05
+source = "https://plants.ces.ncsu.edu/plants/cycas-revoluta/"
+quote = "This evergreen can range in size from 3-10 feet and 3-10 feet wide. [Note: converted from feet. Very old plants reach 6 to 8 m by https://en.wikipedia.org/wiki/Cycas_revoluta]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 0.9
+max = 3.05
+source = "https://plants.ces.ncsu.edu/plants/cycas-revoluta/"
+quote = "This evergreen can range in size from 3-10 feet and 3-10 feet wide. [Note: converted from feet]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.20
+max = 0.90
+source = "https://tropical.theferns.info/viewtropical.php?id=Cycas+revoluta"
+quote = "an erect main stem that is usually around 0.5 - 2 metres tall (though up to 8 metres in very old specimens) and around 20 - 90cm in diameter"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.5
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Cycas_revoluta"
+quote = "The leaves are a deep semiglossy green and about 50–150 cm (20–59 in) long when the plants are of a reproductive age."
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.08
+max = 0.20
+source = "https://en.wikipedia.org/wiki/Cycas_revoluta"
+quote = "The crowded, stiff, narrow leaflets are 8–18 cm (3.1–7.1 in) long and have strongly recurved or revolute edges. [Maximum from https://worldfloradb.net/plants/cycas-revoluta-thunb: \"10-20 cm × 4-7 mm\"]"
+
+[[trait]]
+name = "pinna_width"
+unit = "m"
+min = 0.004
+max = 0.007
+source = "https://worldfloradb.net/plants/cycas-revoluta-thunb"
+quote = "leaflets in 60-150 pairs, horizontally inserted at ca. 45° above rachis, not glaucous when mature, straight to subfalcate, 10-20 cm × 4-7 mm, leathery"
+
+[[trait]]
+name = "frond_width"
+unit = "m"
+min = 0.20
+max = 0.28
+source = "https://worldfloradb.net/plants/cycas-revoluta-thunb"
+quote = "Leaves 40-100 or more, 1-pinnate, 0.7-1.4(-1.8) m × 20-25(-28) cm"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 60
+max = 150
+source = "https://worldfloradb.net/plants/cycas-revoluta-thunb"
+quote = "leaflets in 60-150 pairs, horizontally inserted at ca. 45° above rachis"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.06
+max = 0.20
+source = "https://en.wikipedia.org/wiki/Cycas_revoluta"
+quote = "The petiole or stems of the sago cycad are 6–10 cm (2.4–3.9 in) long and have small protective barbs. [Maximum from https://worldfloradb.net/plants/cycas-revoluta-thunb: \"petiole subtetragonal in cross section, 10-20 cm\"]"

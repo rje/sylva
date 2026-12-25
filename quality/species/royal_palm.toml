@@ -1,0 +1,153 @@
+species = "Roystonea regia"
+genus = "Roystonea"
+name = "Royal palm"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Fertile, moist lowland and savanna of Cuba, southern Florida, Mexico and Central America; planted in avenues throughout the tropics."
+spacing_m = [5.0, 9.0]
+
+[look]
+habit = "A tall, straight, smooth column like poured concrete, gently swollen at the foot and again near the middle, ending in a glossy bright green crownshaft about 2 m long, from which a rather small, full, plumy crown of about 15 leaves springs. The upper leaves rise and arch over, the lowest hang below level. Young palms are bottle-shaped at the foot, with few leaves. The outline does not get wider with age, only taller."
+branching = "None: one stem. The leaves leave the top of the crownshaft in a spiral, on very short stalks, and arch over their whole length."
+bark = "Pale grey to nearly white, very smooth, with faint, widely spaced rings where leaves were; often stained or with patches of lichen. Never any leaf stubs or fibre."
+leaves = "Feather-shaped, about 4 m long. Leaflets narrow, 63 to 119 cm by 2.5 to 4.6 cm, soft, pointed, set in several planes along the midrib so that the leaf is a full, untidy plume rather than flat; their ends hang. Fresh dark green. Dead leaves fall off whole and clean with their sheath."
+flowers_fruit = "Large, bushy, much-branched flower heads about 1 m long come out of the trunk just below the crownshaft, first as a pointed green horn, then as a mass of white to cream threads; then thousands of small round fruits, 9 to 15 mm, green, red, then purplish black."
+seasons = "Evergreen. A new leaf opens and an old one falls about once a month, all year. Flowers and fruit in all stages for most of the year in the tropics."
+recognise = ["Smooth pale grey trunk like a concrete column, swollen near the middle", "Long, glossy, bright green crownshaft between trunk and leaves", "Plumy leaves with leaflets in several planes", "Bushy flower heads at the foot of the crownshaft, not among the leaves"]
+confused_with = "Coconut palm has a thin, leaning, ringed trunk without crownshaft and flat leaves; queen palm (Syagrus) has plumy leaves but no crownshaft; king palm (Archontophoenix) has a much thinner trunk and flat leaves."
+
+[build]
+closest = "coconut_palm"
+parts = ["trunk", "frond", "leaflet", "flower", "fruit"]
+hard = "The palm builder has no crownshaft, no trunk that swells in the middle and no clusters below the leaves, so it has to be put together from parts."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/356728982"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/650564929/large.jpg"
+license = "CC BY 4.0"
+author = "Andrea Gobetti (andreagobetti)"
+sha256 = "209e8237a84d2bce91a10cec1d910dcb5b840e7671cebca274fef2927131056f"
+width = 768
+height = 1024
+note = "A single tall palm at dusk: straight pale trunk, a little swollen below the crown, narrowing into a green crownshaft; a rather small crown of about a dozen arching plumes, the lowest hanging straight down."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/164713855"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/285025923/large.jpeg"
+license = "CC BY 4.0"
+author = "Yoannis Domínguez (yoannisd)"
+sha256 = "8e676d087536b457ef8a77de6be0b26a6071a1a8ec540cb80f8addcadcd8d16a"
+width = 1024
+height = 768
+note = "A stand in Cuba: pale grey-white smooth trunks, full dark green crowns with leaves to all sides, one brown old leaf hanging."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/66876334"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/107909931/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Field (tomfeild)"
+sha256 = "f6669d7de4be063cc397a01e7d8268f72310cad568956f23b76338cf3bc161e8"
+width = 768
+height = 1024
+note = "Looking up the trunk: massive smooth brown-grey base, ringed higher up, short green crownshaft, leaves standing out like stiff feathers with leaflets in several planes."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/152693110"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/263624336/large.jpeg"
+license = "CC BY 4.0"
+author = "Rachel Stringham (restringham)"
+sha256 = "fd902b5d99f0927d75f36b172ef7e435a530b401e232dfb63b17f12ee3c1dad7"
+width = 1024
+height = 768
+note = "The top of the trunk close: smooth, pale grey, faintly ringed, bulging, with a sharp step to the glossy yellow-green crownshaft."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/152693115"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/263624661/large.jpeg"
+license = "CC BY 4.0"
+author = "Rachel Stringham (restringham)"
+sha256 = "583103142fbb85c9a93a809761e86b7b654fe7fbeac4875a5b09a0377eb0fe58"
+width = 768
+height = 1024
+note = "A younger trunk: dark grey-brown bands between regular pale rings, and the smooth blue-green crownshaft standing on it like a pipe."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/258597086"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/464005876/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Turner Brockman (acjci)"
+sha256 = "6cc3afe9d55e911c1a1efcb12c1b7fe59202a0cef08056acf9fd454c94f58ac6"
+width = 1024
+height = 768
+note = "Leaves from below with a cream-coloured, much-branched, bushy flower head at their foot; the leaflets leave the thick green midrib in several rows and their ends hang."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 15.0
+max = 30.0
+source = "https://en.wikipedia.org/wiki/Roystonea_regia"
+quote = "The royal palm reaches heights from 15–24 m (50–80 ft) tall. ... Roystonea regia is a large palm which reaches a height of 20–30 metres (66–98 ft) tall"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.37
+max = 0.575
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906"
+quote = "Trunk gray-white, to 20(-30) m tall, 37-57.5 cm diam. Leaves ca. 15, lowest leaves hanging below the horizontal; crownshaft ca. 2 m long"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 2.4
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Roystonea_regia"
+quote = "Trees have about 15 leaves which can be up to 4 m (13 ft) long. [The minimum is from https://research.fs.usda.gov/download/treesearch/43219.pdf: \"blade 2.4 to 3.7 m long\"; NYBG gives \"rachis ca. 4 m long\"]"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.63
+max = 1.19
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906"
+quote = "rachis ca. 4 m long; middle segments 63-119 cm long and 2.5-4.6 cm wide"
+
+[[trait]]
+name = "pinna_width"
+unit = "m"
+min = 0.025
+max = 0.046
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906"
+quote = "middle segments 63-119 cm long and 2.5-4.6 cm wide"
+
+[[trait]]
+name = "crownshaft_length"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://research.fs.usda.gov/download/treesearch/43219.pdf"
+quote = "trunk is encased in a green column of leaf sheaths 1 to 3 m [Also https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906: \"crownshaft ca. 2 m long\"]"
+
+[[trait]]
+name = "leaves"
+unit = "count"
+min = 15
+max = 18
+source = "https://tropical.theferns.info/viewtropical.php?id=Roystonea+regia"
+quote = "it is topped by a crown of 15 - 18 leaves [Also https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906: \"Leaves ca. 15\"]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.0089
+max = 0.0151
+source = "https://sweetgum.nybg.org/science/vh/monographs-details/?irn=13906"
+quote = "Fruits spheroid to ellipsoid, somewhat dorsiventrally compressed, 8.9-15.1 mm long"

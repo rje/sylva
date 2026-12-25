@@ -1,0 +1,153 @@
+species = "Plumeria rubra"
+genus = "Plumeria"
+name = "Frangipani"
+biome = "tropical"
+layer = "shrub"
+tree = true
+habitat = "Hot, rocky, seasonally dry slopes of Mexico and Central America; planted in gardens, temples and cemeteries throughout the tropics."
+spacing_m = [4.0, 8.0]
+
+[look]
+habit = "A low, wide candelabrum: a short, often crooked trunk that divides again and again by forks of two or three into thick, blunt, sausage-like branches, all ending at about the same height in a broad, open, rounded crown about as wide as the tree is tall. Leaves and flowers are only at the very ends, so all the branches can be seen from below. Young plants are a single thick stick with a tuft."
+branching = "Regular forks in twos and threes at wide angles, each piece bare, 2 to 3 cm thick and blunt, curving upward; the trunk and old limbs are only a few times thicker."
+bark = "Thin, smooth and grey to silvery, a little wrinkled, with large, round leaf scars on younger branches; greenish at the tips. Old trunks stay smooth to slightly warty."
+leaves = "Large, 15 to 40 cm by 6 to 15 cm, elliptic, tapering to both ends, pointed, edge smooth. Many straight side veins, 30 to 40 pairs, run out to a line that follows the edge. Leathery, matt to slightly glossy mid-green, paler below; stalk 3 to 7 cm. In a spiral crowded at the branch ends, spreading and hanging a little."
+flowers_fruit = "Clusters at the branch ends on a thick stalk, a few open at a time: five waxy, rounded petals that overlap like a pinwheel, 5 to 7.5 cm across, white with a yellow heart, pink, red or yellow, strongly scented. Rarely a pair of brown, cigar-like pods 11 to 30 cm long."
+seasons = "Flowers March to October in the northern hemisphere, at first on bare branches, then with the leaves. Leaves fall in the dry or cool season; December to February it stands as a bare, grey candelabrum."
+recognise = ["Thick, blunt, grey branches that fork like a candelabrum", "Five-petalled waxy pinwheel flowers, white, yellow or pink, in clusters at the tips", "Big pointed leaves in tufts only at the branch ends", "Low, wide, open crown without fine twigs"]
+confused_with = "Singapore frangipani (Plumeria obtusa) has rounded, dark, glossy leaves and stays green; desert rose (Adenium) has a swollen base and small leaves; oleander has thin stems and narrow leaves in threes."
+
+[build]
+closest = "dragon_tree"
+parts = ["trunk", "stem", "leaf", "flower"]
+hard = "Forks at thick, blunt ends without fine twigs, which the broadleaf builder does not make; petals that overlap like a pinwheel."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/383406569"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/701738902/large.jpg"
+license = "CC BY 4.0"
+author = "Jose Luis Leon de la Luz (ppluxo_joseuz)"
+sha256 = "7f14cd58e72fafd844600c9454ae9eeeeaf5f993a2eff7d0409b2a747ef8cd49"
+width = 1024
+height = 769
+note = "A wild tree in the dry season, leafless and in flower: several leaning grey stems, forking again and again into a wide, rounded, open crown, a white cluster on every branch end."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/58999686"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/94230710/large.jpg"
+license = "CC BY 4.0"
+author = "Carlos Domínguez-Rodríguez (blakesito)"
+sha256 = "788475321ca314add4a325676ba5c74aa3d4918962a1dfdc9a3bb0d5be6ba555"
+width = 768
+height = 1024
+note = "A young tree in September: pale, thick, ringed branches fork in twos and threes from a short trunk, with large, broad leaves only at the ends, spreading and hanging."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/15442143"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23162756/large.jpg"
+license = "CC BY 4.0"
+author = "Carlos Domínguez-Rodríguez (blakesito)"
+sha256 = "9a527a367eca39eef752beee572208474f935aaef5d3a21b35687a388f83a3a6"
+width = 768
+height = 1024
+note = "Old limbs from below: smooth, grey-brown bark without furrows, thick limbs of even width, tufts of leaves against the light."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/124629018"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/211275579/large.jpg"
+license = "CC0 1.0"
+author = "Jim Riley (jsriley1984)"
+sha256 = "508352eb68cf4f416bb27715e04710cae74c5398dc5deea1eecc732339cc2f9e"
+width = 1024
+height = 768
+note = "July, branch ends against the sky: thick dark blunt branches, forked, almost without leaves, each end with a ball of white flowers on thin dark stalks."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/166095528"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/287591218/large.jpg"
+license = "CC BY 4.0"
+author = "MarvalPhotography19 (fernandoarvizu19)"
+sha256 = "d6df7db988b28b604da68532f9572cbb2e7fda0f991eea40bf6aaeaa7e5ccfa2"
+width = 1024
+height = 683
+note = "A cluster close: five broad, waxy petals each, overlapping like a pinwheel, pink outside and at the edge, white inside with a deep yellow heart, on red, forked stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/307993920"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/555611090/large.jpg"
+license = "CC BY 4.0"
+author = "Bruno Frías Morales (biobr1)"
+sha256 = "7718fa5a2bc4dacede0a5191f16727c552d75e45df64cb12bd7cd90646992af4"
+width = 1024
+height = 768
+note = "Leaves close, with a pink cluster: large, pointed, elliptic leaves, matt green, with a pale midrib and many straight, parallel side veins that end in a line along the edge."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 8.0
+source = "https://en.wikipedia.org/wiki/Plumeria_rubra"
+quote = "grows as a spreading shrub or small tree to a height of 2–8 m (5–25 ft) and similar width"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.0
+max = 8.0
+source = "https://en.wikipedia.org/wiki/Plumeria_rubra"
+quote = "grows as a spreading shrub or small tree to a height of 2–8 m (5–25 ft) and similar width [Note: the source says the width is similar to the height]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.14
+max = 0.42
+source = "https://worldfloradb.net/plants/plumeria-rubra-l"
+quote = "leaf blade elliptic to very narrowly so, 14-30 X 6-8 cm [Maximum from https://ntbg.org/database/plants/detail/plumeria-rubra: \"10-42 cm long and 4-14 cm wide\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.06
+max = 0.14
+source = "https://worldfloradb.net/plants/plumeria-rubra-l"
+quote = "leaf blade elliptic to very narrowly so, 14-30 X 6-8 cm [Maximum from https://ntbg.org/database/plants/detail/plumeria-rubra: \"10-42 cm long and 4-14 cm wide\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://worldfloradb.net/plants/plumeria-rubra-l"
+quote = "petioles stout, sparsely pubescent, ca. 3-7 cm long"
+
+[[trait]]
+name = "side_vein_pairs"
+unit = "count"
+min = 30
+max = 40
+source = "https://worldfloradb.net/plants/plumeria-rubra-l"
+quote = "lateral veins 30-40 pairs, slightly elevated abaxially"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.05
+max = 0.075
+source = "https://en.wikipedia.org/wiki/Plumeria_rubra"
+quote = "Initially tubular before opening out, the flowers are 5–7.5 cm (2–3 in) in diameter"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.03
+max = 0.045
+source = "https://worldfloradb.net/plants/plumeria-rubra-l"
+quote = "lobes pink, yellow, or white, with a yellow base, 3-4.5 X 1.5-2.5 cm, obliquely spreading"
