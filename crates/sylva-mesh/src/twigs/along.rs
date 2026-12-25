@@ -32,7 +32,14 @@ pub fn leafy(form: &TwigForm, spec: &PrototypeSpec, recipe: &SpeciesRecipe, seas
         }
     }
     let bears = spec.kind == TwigKind::Fruiting || (whip && t.rng.chance(0.4));
-    for fruit in &recipe.broadleaf.fruit {
+    for (i, fruit) in recipe.broadleaf.fruit.iter().enumerate() {
+        let mut fruit = fruit.clone();
+        if i == 0 {
+            // Longer fruit are thicker too.
+            let own = recipe.own("fruit_length", fruit.length);
+            fruit.width *= own / fruit.length.max(1e-6);
+            fruit.length = own;
+        }
         let Some(color) = fruit.color(season) else { continue };
         if !bears && !(fruit.everywhere > 0.0 && t.rng.chance(fruit.everywhere)) {
             continue;
@@ -42,7 +49,7 @@ pub fn leafy(form: &TwigForm, spec: &PrototypeSpec, recipe: &SpeciesRecipe, seas
             for k in 0..1 + (length(pts) * fruit.every) as u32 {
                 let u = if k == 0 { 0.99 } else { t.rng.range(0.25, 0.95) };
                 if t.rng.chance(fruit.chance) {
-                    bunch(&mut t, fruit, color, pts, u, down);
+                    bunch(&mut t, &fruit, color, pts, u, down);
                 }
             }
         }

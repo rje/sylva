@@ -288,7 +288,8 @@ pub enum FruitHold {
 #[serde(deny_unknown_fields)]
 pub struct FruitForm {
     pub kind: FruitKind,
-    /// Length and width of one catkin, seed with its wing, fruit or petal (m).
+    /// Length and width of one catkin, seed with its wing, fruit or petal (m). `individuals.fruit_length` may give a range for
+    /// the first `[[broadleaf.fruit]]`; its width follows.
     pub length: f32,
     pub width: f32,
     /// Fewest and most in a bunch.

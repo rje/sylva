@@ -143,7 +143,7 @@ The sculpted base of a tree, where roots and boughs flow into the trunk, and the
 | `flutes` | [CollarFlutes](#collarflutes) |  | Twisted hollows running up the lower trunk. |
 | `flare` | number |  | Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`. |
 | `flare_decay` | number | `9.0` | How fast the swelling dies away up the trunk. |
-| `seamless` | number | `0.0` | Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and what limbs add to its width sets in over this many metres. |
+| `seamless` | number | `0.0` | Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and what limbs add to its width sets in over this many metres. It also stays whole where it bends over at the top. |
 | `limbs_from` | number |  | Second-order limbs from this radius in metres up are sculpted into the base too. |
 | `blend` | 4 numbers |  | Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres. |
 | `second_order` | true or false | `false` | Whether second-order branches near the trunk are sculpted into the boughs they grow on. |
@@ -797,7 +797,7 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
 | `kind` | [FruitKind](#fruitkind) |  |  |
-| `length` | number |  | Length and width of one catkin, seed with its wing, fruit or petal (m). |
+| `length` | number |  | Length and width of one catkin, seed with its wing, fruit or petal (m). `individuals.fruit_length` may give a range for the first `[[broadleaf.fruit]]`; its width follows. |
 | `width` | number |  | After `length`. |
 | `count` | [whole number; 2] |  | Fewest and most in a bunch. |
 | `stalk` | number |  | Length of the stalk (m). |

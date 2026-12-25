@@ -166,6 +166,21 @@ pub fn generate_as(r: &SpeciesRecipe, seed: u64, season: sylva_core::Season, opt
     sylva_mesh::mesh_plant(graph, r, season, opts, 0.0)
 }
 
+/// Names in the recipe's `[individuals]` that its builder never asks for, in any season: misspelt, or meant for another builder.
+pub fn unknown_ranges(r: &SpeciesRecipe) -> Vec<String> {
+    let r = SpeciesRecipe { asked: Default::default(), ..r.clone() };
+    // Some parts come in one season only, and not on every plant.
+    for seed in r.default_seed..r.default_seed + 5 {
+        for season in [r.season].into_iter().chain(sylva_core::Season::ALL) {
+            if r.unasked().is_empty() {
+                return Vec::new();
+            }
+            generate_as(&r, seed, season, MeshOptions::DRAFT);
+        }
+    }
+    r.unasked().into_iter().map(str::to_string).collect()
+}
+
 pub struct Request<'a> {
     pub recipes: &'a [SpeciesRecipe],
     /// The species were asked for by name, so every gate answers for all of them.
@@ -274,4 +289,19 @@ fn check_geometry(req: &Request, due: &[SpeciesRecipe]) -> (Status, String, Vec<
 pub struct Scorecard<'a> {
     pub species: Vec<&'a str>,
     pub gates: &'a [Gate],
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_range_of_every_recipe_is_used() {
+        let recipes = sylva_species::load_all_builtin().unwrap();
+        let idle: Vec<_> = recipes.par_iter().filter(|r| !r.individuals.is_empty()).map(|r| (&r.id, unknown_ranges(r))).filter(|x| !x.1.is_empty()).collect();
+        assert!(idle.is_empty(), "{idle:?}");
+        let mut wrong = recipes.into_iter().find(|r| r.id == "dog_rose").unwrap();
+        wrong.individuals.insert("fruit_lenght".into(), [0.01, 0.02]);
+        assert_eq!(unknown_ranges(&wrong), ["fruit_lenght"]);
+    }
 }

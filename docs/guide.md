@@ -214,7 +214,7 @@ beside the stalk, for a heart-shaped foot. In `[forb.leaf]` the points stand dir
   recipe's own seed takes the middle of the range, not the value in the table. `height`, `crown_radius`, `crown_base`, `trunk_radius`, `leaf_length` and `leaf_width` keep their values for
   the recipe's own seed, and other seeds draw from the range. Change or remove the range together with the value.
 - **The height is not quite the one you set.** Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as `H=`: correct `height` by it.
-- **A range does nothing.** A name in `[individuals]` that the builder does not know is ignored without a word. Take names from recipes with the same table.
+- **A range does nothing.** A name in `[individuals]` that the builder does not know has no effect; `render --species` and `verify` warn about it. Take names from recipes with the same table.
 - **A table of another builder** is accepted and ignored: `[shrub]` in a tree, for instance. In all but trees, `[forb]` goes before every other table, then `[assembly]`. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
 - **A scan covers your leaves or bark.** `scan` in `[foliage]` or `[bark]` replaces the drawn one. Remove the line.
 - **Sizes in centimetres.** Everything is in metres: a leaf of 5 cm is `0.05`.

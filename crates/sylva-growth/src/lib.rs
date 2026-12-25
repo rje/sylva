@@ -274,6 +274,7 @@ mod tests {
             variation: 1.0,
             individuals: Default::default(),
             authored_seed: None,
+            asked: Default::default(),
             edits: vec![],
         }
     }

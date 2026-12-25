@@ -320,6 +320,12 @@ fn generate_with(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, op
     mesh_plant(graph, recipe, season, opts, growth_ms)
 }
 
+fn warn_unknown_ranges(r: &SpeciesRecipe) {
+    for name in sylva_verify::unknown_ranges(r) {
+        eprintln!("warning: {}: `{name}` in [individuals] does nothing. The builder of this plant knows no such name; is it misspelt?", r.id);
+    }
+}
+
 fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
@@ -397,6 +403,9 @@ fn main() -> Result<()> {
             for g in card.iter().filter(|g| !g.details.is_empty()) {
                 println!("--- {} {}", g.number, g.name);
                 g.details.iter().for_each(|d| println!("{d}"));
+            }
+            if named {
+                recipes.iter().for_each(warn_unknown_ranges);
             }
             println!("\nScorecard, {} species", recipes.len());
             for g in &card {
@@ -746,6 +755,7 @@ fn main() -> Result<()> {
                 let p = out.join(format!("{}_sheet.png", recipe.id));
                 img.save(&p)?;
                 println!("Saved {}", p.display());
+                warn_unknown_ranges(&recipe);
             } else {
                 anyhow::bail!("Provide --species <id>, --all, --diag <id>, --lods <id>, --seasons <id>, --seeds <id>, or --gallery");
             }

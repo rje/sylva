@@ -61,3 +61,13 @@ Seeds were not drawn for any of these.
 13. A misspelt name in `[individuals]` (`fruit_lenght`) drew the plant without a word. The guide warns of this; the program could.
 
 **What worked**: the map for trees and shrubs, the text on `[assembly]`, the list of typical mistakes, leaf outlines, the comments in the recipes. No recipe was refused at the first try.
+
+## Measured again, 25 December 2026 (commit 09a2f5b)
+
+The same ten recipes, unchanged, with `verify --gates 4`: 7 of 10 pass. New: `crack_willow` and `common_medlar`, through repairs to
+the builders. The three that still fail look right in the pictures. What fails them is a rule: on a plant of many triangles, the
+check wants every part to touch bark within 1 mm of the part's own origin. That is not so for leaves that stand on the ground (`mountain_avens`),
+fruit that hang from green shoots (`gooseberry`), and a cushion whose middle is further than 1 mm from its faces (`organ_pipe_cactus`).
+Small plants are checked whole, and `white_clover`, a mat like the avens, passes. The rule is not changed here.
+
+Point 13 is repaired: `render --species` and `verify` warn of a name in `[individuals]` that the builder does not know.
