@@ -1,0 +1,148 @@
+species = "Welwitschia mirabilis"
+genus = "Welwitschia"
+name = "Welwitschia"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Gravel plains and dry watercourses of the Namib desert in Namibia and southern Angola, in reach of the coastal fog; plants stand far apart."
+spacing_m = [5.0, 20.0]
+
+[look]
+habit = "A low heap rather than an upright plant: a short thick woody crown, sunk in the gravel like a cut-off turnip, from whose rim two endless strap leaves run out to opposite sides over the ground. Young plants show two plain straps in one line; old ones lie in a wide tangle of ribbons, several metres across but seldom knee-high."
+branching = "None. The stem never branches; it only widens to a hollowed, two-lipped disc. Small branched stalks with cones rise from the rim beside the leaf bases."
+bark = "The crown is dark grey-brown to black, corky, cracked and ringed with ridges, paler and dusty on top."
+leaves = "Exactly two, opposite, growing all their life from the rim of the crown; leathery and stiff, grey-green to olive, finely ribbed lengthwise with parallel veins. They split along the veins into many ribbons that twist, curl and lie across each other; the ends are dead, brown or straw-grey, frayed and rolled up."
+flowers_fruit = "Male and female on separate plants. Female: upright stalks with egg-shaped, scaly cones, blue-green ripening to salmon and brown. Male: smaller, slim, salmon-red cones in threes on branched stalks."
+seasons = "Evergreen; the same all year. Cones stand on the rim in the southern summer."
+recognise = ["only two leaves, each a very long strap, split into ribbons", "the leaves come from the rim of a low, dark, woody crown", "brown, frayed and curled leaf ends on the bare ground", "small upright scaly cones on the rim of the crown"]
+confused_with = "Agaves and aloes have many leaves in a rosette and no split ribbons; a heap of drying agave leaves lacks the woody crown and its cones."
+
+[build]
+closest = "tank_bromeliad"
+parts = ["trunk", "leaf", "cone"]
+hard = "Two leaves that lie on the ground, split along their whole length and tangle; the parallel ribs; a hollowed woody crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/140856221"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/241179134/large.jpeg"
+license = "CC0 1.0"
+author = "dune_ninja (dune_ninja)"
+sha256 = "46438f06bf06133ba0efa2fc415b44f05253af92ff211ca132ccf9d62e95ea55"
+width = 1024
+height = 768
+note = "A grown plant from the side: exactly two leaves, green and ribbed at the foot, each torn into ribbons, with black frayed ends on the gravel and a mass of cones between them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/10790927"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15101039/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Brian du Preez (mr_fab)"
+sha256 = "218ca6c2e49fef5829732d38a90f556e5911fa6883b3fab682a82dcb13d2ce6d"
+width = 1024
+height = 768
+note = "From above: the wide low crown with split leaves arching out from its rim to all sides, grey-green with fine parallel ribs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/254621085"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/456115094/large.jpg"
+license = "CC0 1.0"
+author = "Chuck Wilson (hllrnnr)"
+sha256 = "c7c76801dccd78a4fe263e25ed214afa67cebb39a69441f3981db785db5b6894"
+width = 1024
+height = 750
+note = "An old female plant from above: long ribbons with bleached, grey, curled and frayed ends spread over the ground, a dark cracked crown in the middle."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/164608829"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/284832720/large.jpeg"
+license = "CC0 1.0"
+author = "Nogga_Eugene (eugenemarais)"
+sha256 = "40aefc1d42deed04e46ca89f99e622ad23b305b17407b18efa95b15314de6e6f"
+width = 1024
+height = 768
+note = "A very old plant beside a person: a heap of several crown lobes, about waist-high."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/367866536"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/671834858/large.jpg"
+license = "CC0 1.0"
+author = "Zach Bell (zachary_bell)"
+sha256 = "3808f6b223954c875b4628314707937433a2a01893615073a78a78c8cf0cd43a"
+width = 1024
+height = 768
+note = "Young plant: two thick, ribbed, blue-green leaves growing from the yellow-green edge of a cracked, whitish, corky crown."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/143059927"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/245331515/large.jpeg"
+license = "CC0 1.0"
+author = "dune_ninja (dune_ninja)"
+sha256 = "5480d9dcff55fb3a39b018b106e88d2fa6eeb8e4bba6dbabaeac124ad6036b4c"
+width = 1024
+height = 768
+note = "Male cones: slim, salmon-red, blunt cones in star-like groups on pale green stalks, with orange pollen."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/143059932"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/245332062/large.jpeg"
+license = "CC0 1.0"
+author = "dune_ninja (dune_ninja)"
+sha256 = "27b5ab279742738498b62d4b2ef19147bfdb038c537579ca3c3b16ffa325bd20"
+width = 1024
+height = 768
+note = "Female cones: egg-shaped, pinkish, scaly, in opposite pairs on a pale green stalk beside the ribbed leaf."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Welwitschia"
+quote = "The largest specimens may be no more than 1.5 m (4.9 ft) tall above ground [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 1.0
+max = 4.0
+source = "https://en.wikipedia.org/wiki/Welwitschia"
+quote = "reaching lengths up to 4 m (13 ft) [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "whole_leaf_width"
+unit = "m"
+min = 0.2
+max = 1.8
+source = "https://www-archiv.fdm.uni-hamburg.de/b-online/earle/we/welwitschiaceae.htm"
+quote = "some of which have been found with leaves measuring 1.8 m wide and 6.2 m long [Only the largest is given; the lower end is judged from the photos. This is the width of the whole leaf before it splits]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.2
+max = 1.0
+source = "https://www-archiv.fdm.uni-hamburg.de/b-online/earle/we/welwitschiaceae.htm"
+quote = "The woody stem widens with age to become a concave disc up to a meter across [Only a maximum is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.0
+max = 2.77
+source = "https://en.wikipedia.org/wiki/Welwitschia"
+quote = "The largest known individual is 2.77 metres (9.1 ft) in diameter and 8.7 m (29 ft) in circumference [Only the largest is given; the lower end is judged from the photos]"
+
+[[trait]]
+name = "cotyledon_length"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://en.wikipedia.org/wiki/Welwitschia"
+quote = "the seedling produces two cotyledons that grow to 25–35 mm (0.98–1.38 in) in length"
