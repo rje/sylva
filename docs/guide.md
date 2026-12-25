@@ -400,6 +400,9 @@ Run the command again after a change. Only plants whose recipe, seed, age, seaso
 builds everything again. The folder of such a plant is replaced as a whole, so keep nothing of your own in it. Plants that you took out of the pack are named, and stay on disk until you delete them. If a plant cannot be built, the others still are;
 the command then ends with an error that names it. A stopped run goes on where it was.
 
+The first run takes long, because every plant gets its detail levels and most trees an impostor. Ten plants, none taller than 10 m, took 56 minutes and 660 MB with 256 pixel textures on a busy
+machine with four cores; the second run took a second. No built-in pack has been built from end to end yet.
+
 `--tex-res` (2048 if absent), `--gltf`, `--ktx2`, `--usdz`, `--reference` and `--target` mean the same as for `build`.
 
 ## 13. Sylva Studio
