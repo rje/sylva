@@ -1,0 +1,138 @@
+species = "Pistacia vera"
+genus = "Pistacia"
+name = "Pistachio tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry hills and semi-desert foothills of Central Asia and Iran, on stony ground; grown in orchards from Iran and Turkey to Sicily and California."
+spacing_m = [5.0, 8.0]
+
+[look]
+habit = "A small, wide, rather open tree, about as broad as tall, on a short, thick, often leaning trunk that parts low into several crooked limbs. Foliage sits in loose heaps at the ends of the branches, so that grey wood shows between them. Wild trees on slopes are shrubby, with several trunks."
+branching = "Few stout, stiff twigs, crooked and grey; leaves and fruit crowd toward their ends, and the older wood is bare."
+bark = "Grey, rough, cracked into small plates on old trunks; pale grey and smooth on the branches."
+leaves = "Alternate, 10 to 20 cm long, of one to five, mostly three, large leaflets without stalks. Leaflets broadly egg-shaped to nearly round, 3 to 7 cm long, thick and leathery, dull grey-green, with a clear net of pale veins, smooth-edged, with a tiny point."
+flowers_fruit = "Trees are male or female. Small brown-green flowers without petals in sprays in April. Nuts in heavy bunches like small grapes, each 1 to 2 cm long, egg-shaped with a small point; the soft hull is pale green and cream with a pink to red blush, and the shell inside splits when ripe."
+seasons = "Bare from November to March. Flowers in April before the leaves; leaves fresh green in May; fruit reddens from July and ripens in September; leaves turn yellow and orange in October."
+recognise = ["leaves of three to five large, round, leathery leaflets", "bunches of small egg-shaped nuts with a pink blush", "low, wide, open crown of crooked grey limbs", "bare grey wood between the heaps of leaves"]
+confused_with = "Mastic shrub and turpentine tree have more and much smaller leaflets and pea-sized berries. Carob has glossy dark leaflets with a notched tip, evergreen, and long brown pods."
+
+[build]
+closest = "carob_tree"
+parts = ["trunk", "leaf", "leaflet", "fruit"]
+hard = "The nuts are drawn as plain drupes, without the split shell."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/324567658"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/587480598/large.jpg"
+license = "CC BY 4.0"
+author = "Cody Hinchliff (codiferous)"
+sha256 = "3d0cb993b5f2b520b16348dff225610c142a2387c0041c6d29d8439c748f22a8"
+width = 1024
+height = 768
+note = "Trees in dry hill country: low, wide, rounded crowns, wider than tall, on short trunks that part near the ground into several crooked limbs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/151860341"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/262085316/large.jpg"
+license = "CC BY 4.0"
+author = "Oleksandr Shynder (oleksandr_shynder)"
+sha256 = "0c99e437e9a38902547573705549318072dabf7b442f6f799b0e80b40586dc6b"
+width = 1024
+height = 768
+note = "Planted tree: low, loose, open crown with heaps of foliage and grey wood showing between them."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/77283835"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/126381508/large.jpg"
+license = "CC BY 4.0"
+author = "Kristof Zyskowski (kristofz)"
+sha256 = "a9021889e13c0b443b27049ba5fe2513171c660cf08176df15ea224cf88bc9fe"
+width = 890
+height = 1024
+note = "Late autumn: thick, pale grey, rough trunk and long crooked limbs, last orange leaves and red fruit, a hand for scale."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/288113944"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/518087928/large.jpg"
+license = "CC BY 4.0"
+author = "Кирилл (kirill_petrov)"
+sha256 = "c7b6f01e9a1d6d50a4f854af63e9a21408868cbaf93605539ae9895bb52dd4c8"
+width = 683
+height = 1024
+note = "Leaves of three large, oval, blunt leaflets, bright green, with pale midribs and fine side veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/163315917"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/282457356/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Linzy L. (linzyl)"
+sha256 = "933b3885ea8c4ad3f7eb348cdd708a5bdaa64ff2665edc954db3edd9c7e79b1b"
+width = 768
+height = 1024
+note = "Tight bunch of red-brown and green nuts on a stout grey branch, dull grey-green round leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/295329010"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/531654739/large.jpg"
+license = "CC BY 4.0"
+author = "Marios Thoma (marios10)"
+sha256 = "65ed57a45d8f008aa59a73d168d971f55cfd7b4b8069e22d743606725dad161b"
+width = 768
+height = 1024
+note = "Unripe nuts from close by: egg-shaped with a red point, pale green, on thick green stalks."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 10.0
+source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2386"
+quote = "A small deciduous tree reaching a height of about 6-10 m. [the lower end is that of Useful Temperate Plants, \"Height 5.00 m\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Pistacia_vera"
+quote = "It has deciduous , pinnate leaves 10–20 centimetres (4–8 inches) long."
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://maltawildplants.com/ANCR/Pistacia_vera.php"
+quote = "leaflets usually 1-3 (seldom 5) 3-7 cm long, ovate to obovate or oblong, mucronate, coriaceous"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 3
+max = 7
+source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2386"
+quote = "The leaves are pinnate, leathery and with 3-7 leaflets. [Maltese flora: usually 1-3, seldom 5]"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2386"
+quote = "one-seeded drupe, 1-2 cm x 0.6-1.2 cm"
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.006
+max = 0.012
+source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=2386"
+quote = "one-seeded drupe, 1-2 cm x 0.6-1.2 cm"

@@ -1,0 +1,130 @@
+species = "Drimia maritima"
+genus = "Drimia"
+name = "Sea squill"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Coastal rocks, dunes, stony pastures and garrigue all round the Mediterranean, often in hundreds."
+spacing_m = [0.4, 1.0]
+
+[look]
+habit = "Two plants in one. In late summer and early autumn a single bare spike, as tall as a person's chest or head, stands on naked ground, white with hundreds of small stars. From autumn to spring there is a wide rosette of broad glossy leaves instead. A bulb as large as a fist or a child's head sits half out of the soil all year."
+branching = "No branching: one smooth, straight, purplish, leafless stalk from one side of the bulb; the top third to half carries flowers."
+bark = "none; the bulb has red-brown or whitish papery skins."
+leaves = "About ten, strap- to lance-shaped, 30 cm to 1 m long and up to 10 cm wide, broadest in the middle, thick, smooth, glossy dark to mid green with many fine parallel veins, rising and then arching out. They come after the flowers and are dry by June."
+flowers_fruit = "Dense, slim, tapering spike of 50 to 200 and more flowers on thin stalks, opening from below; each a star of about 1.5 cm with six white tepals that have a green to purple stripe on the back, and six thin stamens. Three-ribbed capsules up to 12 mm long with flat black seeds."
+seasons = "August to October: flower spikes on bare ground. October to May: leaves. June and July: only the bulb and dry leaf remains."
+recognise = ["tall slim spike of white stars on a bare stalk, with no leaves at its foot", "big bulb half out of the ground", "broad glossy strap leaves in a rosette from winter to spring", "stands on dry coastal ground in late summer"]
+confused_with = "Asphodels bloom in spring with their narrow leaves and have branched stems. Foxtail lily (Eremurus) grows from a root, not a bulb, with leaves in spring. Autumn squill is a hand high and violet."
+
+[build]
+closest = "foxglove"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Leaves and flowers at different times of the year: a herb's leaf tufts are there in every season, so the rosette has to be hung on the bulb as if it were its fruit, and the dry flower stalk stays beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/393201683"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/720685290/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "ffd2d7edbb9692bc9c9e4ff33e8c8169a2b5fc8bd34b458828f70e94d6bbd293"
+width = 768
+height = 1024
+note = "Flower spike in front of a wall: single leafless purple stalk from bare ground, tall narrow spike that opens from below."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/343281427"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/625288702/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade (duarte)"
+sha256 = "c473cff6fe92ec44a6115347ba6dacce5a6d1305bc290a54260128ba4564fe6b"
+width = 1024
+height = 768
+note = "Leaf rosette in spring grass: about ten broad, pointed, glossy, bright green leaves, rising and arching out."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/385015218"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/704828458/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "f59907a759b33569e7d78e698a8f4b70bf02a3e4fbbb2deb48d56e155110f431"
+width = 1024
+height = 768
+note = "Leaves from close by: strap-shaped, dark green, with many fine lengthwise veins, one bent to the ground."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/259770083"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/466384646/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "59e240d30575fec7ccce35e6bd5fb548cd76808728eedfa641e21b154d134f58"
+width = 1024
+height = 748
+note = "Open flowers on a dark purple stalk: six white petals, six stamens, yellow-green middle."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/393202906"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/720687243/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "378f0bf68dea0858ce183fcd22c897f3d53de779b628839094bf0cf68b115ef2"
+width = 768
+height = 1024
+note = "Part of a spike: a narrow band of open white stars, striped buds above and withered flowers below."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/397494709"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/729048821/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade (duarte)"
+sha256 = "f8cec2a359babdf5eb6d88d6742ce9dc9c8133c02376eb142fac63285e11e92b"
+width = 1024
+height = 768
+note = "Dry season: brown withered leaves on red earth and the tips of new flower stalks coming up."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.22
+max = 2.13
+source = "https://plants.ces.ncsu.edu/plants/drimia-maritima/"
+quote = "Height: 4 ft. 0 in. - 7 ft. 0 in. [converted; Wikipedia gives 1.5–2 m for the inflorescence]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.305
+max = 1.0
+source = "https://plants.ces.ncsu.edu/plants/drimia-maritima/"
+quote = "Leaves are 12-18 inches long by 4 inches wide [converted; the upper end from Wikipedia: \"a rosette of about ten leaves each up to a meter long\"]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.013
+max = 0.017
+source = "https://en.wikipedia.org/wiki/Drimia_maritima"
+quote = "The flower is about 1.5 cm (0.59 in) wide and has six tepals [about: 2 mm allowed on either side]"
+
+[[trait]]
+name = "capsule_length"
+unit = "m"
+min = 0.008
+max = 0.012
+source = "https://en.wikipedia.org/wiki/Drimia_maritima"
+quote = "The fruit is a capsule up to 1.2 cm (0.47 in) long. [the lower end is a judgement]"
+
+[[trait]]
+name = "bulb_diameter"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Drimia_maritima"
+quote = "a large bulb which can be up to 20 cm (7.9 in) wide and weigh 1 kg [the lower end is a judgement for a grown plant]"

@@ -1,0 +1,138 @@
+species = "Morus alba"
+genus = "Morus"
+name = "White mulberry"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "From China; for centuries planted for silkworms and shade around the Mediterranean and through the Near East to Central Asia, in streets, courtyards and field edges, and run wild on river banks."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "A medium-sized tree with a short, thick trunk and a dense, broad, round crown about as wide as it is tall. Street trees are often cut back to knobbed heads that send up long straight rods."
+branching = "The trunk parts low into several ascending and spreading limbs; many slender, pale, grey-brown twigs, somewhat crowded, that hang a little under leaves and fruit."
+bark = "Tan to grey-brown, with shallow furrows and narrow, wavy, interlacing ridges; orange-brown in the cracks; smooth and tan on young limbs."
+leaves = "Alternate, egg-shaped to heart-shaped, 5 to 13 cm long and 5 to 12 cm wide, coarsely and bluntly toothed, short pointed, with three main veins from the foot. Bright green, smooth and glossy above, paler below. On young strong shoots cut into irregular round lobes. Stalk 0.5 to 5 cm."
+flowers_fruit = "Small green catkins with the new leaves in April and May. Fruit like a small, slim blackberry, 1 to 2.5 cm long, on short stalks, in white, pink, red or black-purple; it ripens a few at a time from late May to July."
+seasons = "Leaves out in April and May; dense green in summer; fruit in June; clear yellow in October, falling almost at once after frost; bare in winter."
+recognise = ["glossy bright green heart-shaped leaves with coarse blunt teeth, some of them lobed", "blackberry-like fruits, white, pink or dark", "dense round crown on a short thick trunk", "tan bark with shallow wavy ridges and orange cracks"]
+confused_with = "Black mulberry has rough, dull, dark leaves with a deep heart-shaped foot and short-stalked, always dark fruit. Lindens have fine sharp teeth and round nuts on a pale wing. Paper mulberry has felted leaves."
+
+[build]
+closest = "yoshino_cherry"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Lobed and unlobed leaves on the same tree: only one outline per tree is possible. Fruit made of many small drupelets."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/414272338"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/762611772/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "f1262e7aa116e45aa2bc4cf2e3a2dc91c2b8cabeb49cc24ceb2c67451a5a53b4"
+width = 768
+height = 1024
+note = "Grown tree on a lawn in autumn: low, broad, rounded crown wider than high on a short dark trunk, leaves clear yellow and falling."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/13087373"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/19065864/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "641c3d180e22c941f30eb1862e2321379ff99606be4a4950b5400619f82b4759"
+width = 768
+height = 1024
+note = "Leaning old trunk: grey-brown bark with narrow, wavy, interlacing ridges and lichen."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/310681448"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/560750508/large.jpg"
+license = "CC BY 4.0"
+author = "Cliff Tyllick (baldeagle)"
+sha256 = "8c5205a5092fd8dd15dc77ddda1e1e56fc52b8156a3546221d96f1b398ff7d5e"
+width = 1024
+height = 768
+note = "Underside of an unlobed leaf on a hand: broad, coarse blunt teeth, pale raised veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/165625608"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/286718707/large.jpg"
+license = "CC BY 4.0"
+author = "M. Whitson (m_whitson)"
+sha256 = "265e2871e84a625b5545f093828ed14abb936e6502bbc792154802b2a9043f1d"
+width = 1024
+height = 663
+note = "Shoot with bright green leaves cut into round lobes, and ripe black fruits."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/121310509"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/205262719/large.jpg"
+license = "CC BY 4.0"
+author = "Sandy Wolkenberg (sadawolk)"
+sha256 = "665a769a441d473a5f1330553eed56d2ae5a0441ce33beeee5381065d89c2890"
+width = 768
+height = 1024
+note = "Pale fruits from close by: white to pinkish, made of many small drupelets with dry stigmas, on short stalks."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/4614302"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5582065/large.jpg"
+license = "CC BY 4.0"
+author = "Katja Schulz (treegrow)"
+sha256 = "5d8741ecab4911e7effbb1ce513d0491efeb8384c396159adb3ae24c9297c64c"
+width = 1024
+height = 1024
+note = "Autumn leaves, clear yellow, lobed and unlobed on one twig, with round teeth."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.1
+max = 18.3
+source = "https://plants.ces.ncsu.edu/plants/morus-alba/"
+quote = "Height: 30 ft. 0 in. - 60 ft. 0 in. [converted; Wikipedia: grows to 10–20 m]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 9.1
+max = 15.2
+source = "https://plants.ces.ncsu.edu/plants/morus-alba/"
+quote = "Width: 30 ft. 0 in. - 50 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.13
+source = "https://en.wikipedia.org/wiki/Morus_alba"
+quote = "the leaves are generally 5–13 cm (2–5 in) long"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.05
+max = 0.12
+source = "https://www.treesandshrubsonline.org/articles/morus/morus-alba/"
+quote = "5–30 × 5–12 cm; upper surface bright green, glabrous, glossy"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.005
+max = 0.05
+source = "https://www.treesandshrubsonline.org/articles/morus/morus-alba/"
+quote = "petiole densely pubescent, 0.5–5 cm"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.01
+max = 0.025
+source = "https://www.treesandshrubsonline.org/articles/morus/morus-alba/"
+quote = "ovoid, ellipsoid, or cylindric, 1–2.5 cm"

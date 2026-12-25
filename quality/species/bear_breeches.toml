@@ -1,0 +1,157 @@
+species = "Acanthus mollis"
+genus = "Acanthus"
+name = "Bear's breeches"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Shady banks, olive groves, wood edges and ruins of the western and central Mediterranean; an old garden plant, run wild in many mild countries."
+spacing_m = [0.8, 1.5]
+
+[look]
+habit = "A broad, low mound of huge, glossy, arching leaves, wider than high, from which several stiff, straight, thick flower spikes rise to chest height or above a person's head."
+branching = "No branching: leaves all come from the rootstock on long stalks, and each stem is a single spike."
+bark = "none"
+leaves = "Up to 50 cm long and 30 cm wide on stalks of 20 to 30 cm, cut half way to the midrib or deeper into broad lobes that overlap and are cut and toothed again, wavy, soft, dark green and very glossy with a pale midrib and sunken veins. The leaf of the Corinthian capital."
+flowers_fruit = "Dense spike in four ranks. Each flower has a white three-lobed lip 4 to 5 cm long with purple veins, a purple-green hood arching over it, and below it a green bract of 3 to 4 cm with spiny teeth. The hood stays after the flower. The fruit is a glossy capsule of 2 cm with big seeds."
+seasons = "Leaves green from autumn to early summer, often all year in mild wet places; flowers May to July; after that the spikes stand brownish purple, and in dry summers the leaves die down until the autumn rain."
+recognise = ["huge glossy dark leaves with deep wavy lobes", "stiff tall spikes of white flowers under purple hoods", "spiny green bracts between the flowers"]
+confused_with = "Spiny bear's breeches (Acanthus spinosus) has narrow, much more divided leaves with sharp spines. Artichoke has grey felted leaves. Foxglove has hanging bells and undivided leaves."
+
+[build]
+closest = "foxglove"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Lobes that overlap and are toothed again; the hooded flower with one lip and a spiny bract."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/951036"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1204292/large."
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "e4753e66068bc77952e2e801ace867b399a0b8e8b47c14f05c7ca191c4c29f8e"
+width = 720
+height = 960
+note = "Plant in bloom: tall spikes of white flowers above large, broad, lobed leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/198060316"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/348997995/large.jpeg"
+license = "CC BY 4.0"
+author = "Max Alejandro (maxalejandro07)"
+sha256 = "4997b0471c93846e3867ef212f1b39a9ef38abdd7be370232ce9a98fa5448c30"
+width = 1024
+height = 768
+note = "Old clump at a white wall: wide mound of leaves and many tall spikes, partly faded to brown and purple."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/191013607"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/334981251/large.jpg"
+license = "CC BY 4.0"
+author = "Peter Chen 2.0 (peterwchen)"
+sha256 = "ea3cd51b25f4ba7c49434a64080ff73bae675d2d3ca1ac52e7716c7a7cbbdca1"
+width = 1024
+height = 768
+note = "Rosette without flowers: long, dark, glossy leaves, deeply cut, arching out to the ground."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/360207535"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/657268572/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "b3a5281e5680c74f61117ed9347017f9c096f5aee526553ea870bc599b014918"
+width = 768
+height = 1024
+note = "Leaves from above: deep, broad lobes that are lobed and toothed again, pale midrib and side veins."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/951036"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1204291/large."
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "11fc30ff0ae2397e71e3da549e38d0e3462e21152d86dca5da5b5386f3e25f78"
+width = 720
+height = 960
+note = "Spike from close by: white drooping lips in rows, dull purple hoods over them, green and purple bracts."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/119513741"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/202038979/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "5a2502c48b33440781115925bbc641cbeecfeb58f45bfe11481bf6fa2e95af66"
+width = 657
+height = 1024
+note = "One flower opened: white lobed lip with purple-pink veins, purple hood, thick curved stamens."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/99045300"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/165031016/large.jpg"
+license = "CC BY 4.0"
+author = "Krystal (kblackfoto)"
+sha256 = "483097e422b65febae19bba99db5e31fef2186fe895d3ed84739ce352eaa1f2e"
+width = 768
+height = 1024
+note = "Young spikes, dark green and packed with spiny bracts, on thick smooth stems above glossy leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.914
+max = 1.83
+source = "https://plants.ces.ncsu.edu/plants/acanthus-mollis/"
+quote = "Height: 3 ft. 0 in. - 6 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.4
+max = 0.5
+source = "https://en.wikipedia.org/wiki/Acanthus_mollis"
+quote = "glabrous leaves 50 cm (20 in) long and 30 cm (12 in) wide on a petiole 20–30 cm (7.9–11.8 in) long [the lower end is NC State's \"up to 16 inches long and 10 inches wide\"]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.25
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Acanthus_mollis"
+quote = "glabrous leaves 50 cm (20 in) long and 30 cm (12 in) wide on a petiole 20–30 cm (7.9–11.8 in) long [the lower end is NC State's \"up to 16 inches long and 10 inches wide\"]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://en.wikipedia.org/wiki/Acanthus_mollis"
+quote = "on a petiole 20–30 cm (7.9–11.8 in) long"
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.03
+max = 0.04
+source = "https://floraseries.landcareresearch.co.nz/taxa/0b37707a-4205-4798-b150-cc4c73824adf"
+quote = "Bracts 3-4 cm long, ovate or broad-ovate, spinose-dentate;"
+
+[[trait]]
+name = "corolla_length"
+unit = "m"
+min = 0.04
+max = 0.055
+source = "https://floraseries.landcareresearch.co.nz/taxa/0b37707a-4205-4798-b150-cc4c73824adf"
+quote = "Corolla 4-5.5 cm long, whitish or pale pink with purple or brownish veins;"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/acanthus-mollis/"
+quote = "occur on a 1-2 foot spike [converted]"

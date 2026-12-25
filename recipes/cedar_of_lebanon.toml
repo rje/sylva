@@ -1,0 +1,102 @@
+# Cedar of Lebanon (Cedrus libani). An old tree: massive low trunk, heavy limbs, and dark foliage in broad level plates with sky between them.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/cedar_of_lebanon.toml.
+
+id = "cedar_of_lebanon"
+display_name = "Cedar of Lebanon (Cedrus libani)"
+family = "conifer"
+solver = "decurrent"
+default_seed = 50231
+age = 1.0
+season = "summer"
+accent_color = [0.27, 0.19, 0.12]
+
+[growth]
+height = 15.5                     # full height (m)
+crown_radius = 7                # horizontal crown radius (m)
+crown_base = 0.17                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.52               # base trunk radius (m)
+root_flare = 0.5                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.25                # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.35                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1900                # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.03, 0, 0.02]    # normalized trunk lean offset
+exposed_roots = 4                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "spruce_scaly"       # drawn bark
+base_color = [0.105, 0.088, 0.075]  # lower trunk, linear RGB [0..1]
+crevice_color = [0.04, 0.032, 0.028] # cracks, linear RGB [0..1]
+upper_color = [0.125, 0.11, 0.095] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.62         # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.016          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.03                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 12.9                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "spruce_needle_spray" # which vein map and twig builder
+deciduous = false                 # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 900        # leaves per metre of shoot
+leaf_length = 0.023               # leaf or needle length (m)
+leaf_width = 0.0012               # leaf or needle width (m)
+twig_length = 0.6                # length of a twig (m)
+canopy_density = 1.25              # twigs per fork of the outer branches
+summer_color = [0.045, 0.092, 0.052] # linear RGB [0..1]
+spring_color = [0.07, 0.135, 0.065]
+autumn_color = [0.045, 0.09, 0.05]
+sss_color = [0.16, 0.3, 0.09]     # light through the leaf, linear RGB [0..1]
+roughness = 0.45
+twig_color = [0.21, 0.15, 0.1]
+cone_chance = 0.05
+
+[broadleaf.crown]
+fork = 0.9                        # lowest limb at this share of crown_base
+limbs = [9, 12]                    # main limbs
+limb_gap = [0, 1]
+limb_rise = [0.24, 0.32]            # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.85, 1]
+taper = 0.35
+limb_taper = 0.25
+limb_lift = 0.02
+limb_hold = 0.05
+arch = 0.25
+belt = 0.5                        # height of the widest part of the crown
+dome = 0.26                       # below 0.5 a full dome, above it a cone
+billows = 17
+billow_size = [0.3, 0.44]
+billow_flat = 0.07                # height of a billow against its width
+gaps = 0                       # share of missing billows
+inner = 0.02
+skirt = [1.5, 0.8]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0065
+leader = 0.78
+level = 0.97
+
+[crown]
+needles = { bundle = 15, gap = 0.021, spur = 0.005, cone = "upright", cones_from = 0.2 } # rosettes on short spurs; upright barrels
+
+[individuals]
+height = [14.5, 19]
+crown_radius = [6, 7.4]
+trunk_radius = [0.42, 0.7]
+leaf_length = [0.02, 0.026]
+leaf_width = [0.0011, 0.0014]
+cone_length = [0.08, 0.105]
+cone_width = [0.045, 0.055]
