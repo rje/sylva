@@ -1,0 +1,193 @@
+# Sylva Species Recipe — Tiger Lily (Lilium lancifolium) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/tiger_lily.toml.
+id = "tiger_lily"
+display_name = "Tiger Lily (Lilium lancifolium)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 30211
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.25                     # top of the tallest stem (m)
+crown_radius = 0.2
+crown_base = 0.0
+trunk_radius = 0.0060                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.09
+rate = 0.95
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.085, 0.045, 0.045]
+crevice_color = [0.045, 0.025, 0.025]
+upper_color = [0.085, 0.055, 0.045]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.15
+leaf_width = 0.0185
+twig_length = 0.3
+summer_color = [0.045, 0.115, 0.026]
+spring_color = [0.08, 0.165, 0.035]
+autumn_color = [0.24, 0.21, 0.06]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.42
+
+# Straight dark stems, leafy all the way up, with black bulbils in the leaf angles and big nodding spotted turbans on wide stalks.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.10, 0.15, 0.04]
+ripe_dry = 0.45
+foot = 0.09
+veins = [4.0, 1.6, 0.6]
+
+[forb.leaf.strap]
+outline = [[0.0, 0.0, 0.62], [0.10, 0.10, 0.90], [0.28, 0.28, 1.0], [0.55, 0.55, 0.84], [0.80, 0.80, 0.48], [0.94, 0.94, 0.17], [1.0, 1.0, 0.0]]
+bend = 38.0
+late = 1.3
+fold = 26.0
+twist = 10.0
+rib_color = [0.09, 0.17, 0.05]
+rib = [0.7, 0.3]
+grid = [12, 3]
+
+[[forb.stem]]
+count = 3.0
+height = [0.80, 1.0]
+radius = [1.0, 0.46]
+lean = [1.0, 5.0]
+bow = 5.0
+crooked = 0.010
+always = false
+leaves = [{ leaf = "strap", count = 74.0, span = [0.09, 0.80], rise = [22.0, 60.0], scale = [0.92, 1.0, 0.44] }]
+variants = 3
+[[forb.stem.head]]                 # the flowers
+kind = "raceme"
+count = 7.0
+length = 0.24
+stalk = [0.105, 0.060]
+stalk_radius = 0.0019
+stalk_color = [0.10, 0.055, 0.045]
+angle = [66.0, 34.0]
+droop = 104.0
+open = "turban"
+bud = "bud"
+fruit = "bud"
+shown = [0.0, 0.70]
+scale = [1.0, 0.92]
+stray = 10.0
+[[forb.stem.head]]                 # bulbils in the angles of the upper leaves
+kind = "raceme"
+count = 24.0
+length = 0.44
+below = 0.02
+stalk = [0.0015, 0.0015]
+stalk_radius = 0.0012
+stalk_color = [0.03, 0.014, 0.018]
+angle = [48.0, 40.0]
+open = "bulbil"
+shown = [0.0, 1.0]
+scale = [1.0, 0.8]
+
+[[forb.stem]]                      # young stems without flowers
+count = 2.0
+height = [0.26, 0.42]
+radius = [0.62, 0.6]
+lean = [3.0, 10.0]
+always = true
+leaves = [{ leaf = "strap", count = 24.0, span = [0.12, 0.98], rise = [16.0, 62.0], scale = [0.72, 0.85, 0.5] }]
+variants = 2
+
+[[forb.bloom.bulbil.solid]]
+profile = [[0.0008, -0.0008], [0.0030, 0.0008], [0.0037, 0.0030], [0.0024, 0.0056], [0.0004, 0.0068]]
+sides = 8
+color = [0.022, 0.010, 0.016]
+
+[[forb.bloom.turban.petals]]       # six tepals rolled right back to the stalk
+count = 6.0
+size = [0.0860, 0.0200]
+shape = [[0.0, 0.34], [0.14, 0.62], [0.36, 1.0], [0.58, 0.96], [0.80, 0.64], [0.93, 0.32], [1.0, 0.06]]
+radius = [0.0030, 0.0030]
+height = [0.0040, 0.0040]
+rise = [44.0, 44.0]
+bend = [232.0, 232.0]
+late = 0.85
+cup = -12.0
+vary = 0.05
+twist = 6.0
+color = [0.80, 0.105, 0.006]
+foot_color = [0.62, 0.075, 0.008]
+foot = 0.25
+edge_color = [0.82, 0.145, 0.012]
+grid = [16, 6]
+spots = { count = 40, size = 0.00105, from = 0.12, to = 0.70, reach = 0.78, long = 1.4, color = [0.060, 0.006, 0.008] }
+[[forb.bloom.turban.solid]]
+profile = [[0.0018, -0.0016], [0.0042, 0.0004], [0.0040, 0.0050], [0.0020, 0.0066]]
+sides = 9
+color = [0.30, 0.34, 0.08]
+[[forb.bloom.turban.petals]]       # six long spreading filaments
+count = 6.0
+at = [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]
+size = [0.0520, 0.0014]
+shape = [[0.0, 1.0], [0.5, 0.85], [1.0, 0.6]]
+radius = [0.0018, 0.0018]
+height = [0.0050, 0.0050]
+rise = [71.0, 71.0]
+bend = [0.0, 0.0]
+cup = 60.0
+vary = 0.0
+twist = 0.0
+color = [0.74, 0.24, 0.05]
+grid = [3, 2]
+[[forb.bloom.turban.petals]]       # and the rust-dark anthers that hang on their ends
+count = 6.0
+at = [30.0, 90.0, 150.0, 210.0, 270.0, 330.0]
+size = [0.0150, 0.0044]
+shape = [[0.0, 0.45], [0.2, 0.95], [0.6, 1.0], [0.88, 0.75], [1.0, 0.25]]
+radius = [0.0168, 0.0168]
+height = [0.0490, 0.0490]
+rise = [66.0, 66.0]
+bend = [0.0, 0.0]
+cup = 50.0
+vary = 0.0
+twist = 0.0
+color = [0.13, 0.016, 0.010]
+grid = [5, 3]
+[[forb.bloom.turban.florets]]      # the style
+count = 1.0
+core = [0.0006, 0.0004]
+height = 0.0050
+from = 0.0
+to = 10.0
+fan = 0.0
+length = [0.0640, 0.0640]
+width = 0.0024
+shape = [0.9, 0.8, 1.8]
+color = [0.62, 0.17, 0.05]
+sides = 5
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0018, -0.0014], [0.0052, 0.0020], [0.0074, 0.0150], [0.0084, 0.0330], [0.0070, 0.0500], [0.0014, 0.0620]]
+sides = 12
+ribs = [3.0, 0.09]
+color = [0.60, 0.15, 0.03]
+top_color = [0.42, 0.28, 0.07]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.95, 1.6]
+leaf_length = [0.12, 0.165]
+leaf_width = [0.0162, 0.0195]
+flower_count = [4, 10]
+stem_count = [2, 4]
