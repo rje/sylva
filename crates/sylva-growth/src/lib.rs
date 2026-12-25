@@ -192,9 +192,13 @@ pub fn add_exposed_roots(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root_li
         turn += std::f32::consts::TAU / count as f32 * rng.range(0.62, 1.38);
         let out = glam::Vec3::new(turn.cos(), 0.0, turn.sin());
         let side = glam::Vec3::new(-out.z, 0.0, out.x);
-        let (from, reach) = (bole * rng.range(1.5, 2.6) * flare, bole * rng.range(0.85, 1.7) * flare);
-        let thick = bole * rng.range(0.34, 0.52);
+        let (mut from, mut reach) = (bole * rng.range(1.5, 2.6) * flare, bole * rng.range(0.85, 1.7) * flare);
+        let mut thick = bole * rng.range(0.34, 0.52);
         let sway = bole * rng.range(-0.35, 0.35);
+        if let Some(w) = recipe.collar.planks {
+            (from, reach) = (bole * rng.range(w.height[0], w.height[1]), bole * (0.38 + rng.range(w.reach[0], w.reach[1])));
+            thick = bole * w.thickness * 0.5 * rng.range(0.85, 1.2);
+        }
         let steps = 12;
         let (mut pts, mut rads) = (Vec::with_capacity(steps), Vec::with_capacity(steps));
         for s in 0..steps {

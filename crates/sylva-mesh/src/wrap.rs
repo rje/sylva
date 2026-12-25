@@ -9,7 +9,7 @@ use std::f32::consts::{FRAC_PI_2, TAU};
 use sylva_core::{BranchId, BranchRole, PlantGraph};
 
 /// Width of bark that one repeat of the texture covers, in metres.
-const TILE: f32 = 1.0;
+pub const TILE: f32 = 1.0;
 /// Bark on thin twigs is not squeezed below this girth, or it would turn to noise.
 const LEAST_GIRTH: f32 = 0.10;
 

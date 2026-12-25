@@ -1201,8 +1201,9 @@ pub fn build_lod_bark_mesh(
         if role == BranchRole::Whip || (role != BranchRole::Root && order > max_order) {
             continue;
         }
-        // Branches thinner than a level can resolve are dropped, whatever their order.
-        if role != BranchRole::Trunk && graph.branches.radii(bid).first().is_some_and(|&r| r < min_radius) {
+        // Branches thinner than a level can resolve are dropped, whatever their order. A wall is thin at its crest alone.
+        let wall = role == BranchRole::Root && recipe.collar.planks.is_some();
+        if role != BranchRole::Trunk && !wall && graph.branches.radii(bid).first().is_some_and(|&r| r < min_radius) {
             continue;
         }
         let is_trunk = role == BranchRole::Trunk;
@@ -1314,6 +1315,10 @@ pub fn build_lod_bark_mesh(
                     col *= 0.88;
                 }
                 let mut vp = p_pos + n * rad;
+                if is_root && recipe.collar.planks.is_some() && n.y < -0.05 {
+                    // The foot of a wall is in the soil, whatever the height of its crest.
+                    vp.y = vp.y.min(-0.08);
+                }
                 if is_trunk && ri == 0 {
                     vp.y = vp.y.max(-0.08);
                 }

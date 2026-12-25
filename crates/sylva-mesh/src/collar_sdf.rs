@@ -35,6 +35,8 @@ struct Cap {
     k_blend: f32,
     is_trunk: bool,
     is_root: bool,
+    /// The root this is a piece of, if it is an upright wall that reaches down from here into the soil.
+    wall: Option<u32>,
     bone0: u16,
     bone1: u16,
     /// Smooth fade on exit end so stub meets continuing RMF tube cleanly.
@@ -56,6 +58,9 @@ fn smin_poly(d1: f32, d2: f32, k: f32) -> f32 {
 #[inline]
 fn cap_dist(p: Vec3, c: &Cap) -> (f32, f32) {
     let ab = c.b - c.a;
+    if c.wall.is_some() {
+        return wall_dist(p, c);
+    }
     let ab_len2 = ab.length_squared().max(1e-8);
     let t = ((p - c.a).dot(ab) / ab_len2).clamp(0.0, 1.0);
     let q = c.a + ab * t;
@@ -67,6 +72,47 @@ fn cap_dist(p: Vec3, c: &Cap) -> (f32, f32) {
         dp.y *= y_squash;
     }
     (dp.length() - r, t)
+}
+
+/// Distance to a wall between a sloping crest and the soil.
+fn wall_dist(p: Vec3, c: &Cap) -> (f32, f32) {
+    let (ab, ap) = (c.b - c.a, p - c.a);
+    let run = ab.with_y(0.0);
+    let long = run.length().max(1e-4);
+    let out = run / long;
+    // In the wall's own plane: how far out, and how high above the crest's start.
+    let (x, y) = (ap.dot(out), ap.y);
+    let t = (x / long).clamp(0.0, 1.0);
+    let (off, t) = if y <= ab.y * t {
+        ((x - t * long).abs(), t)
+    } else {
+        let t = ((x * long + y * ab.y) / ab.length_squared().max(1e-8)).clamp(0.0, 1.0);
+        ((x - t * long).hypot(y - t * ab.y), t)
+    };
+    (off.hypot(ap.dot(Vec3::new(-out.z, 0.0, out.x))) - (c.ra + (c.rb - c.ra) * t), t)
+}
+
+/// Set in a vertex's owner when it lies on the flank of a wall: the root's number and the side follow.
+const FLANK: u32 = 1 << 31;
+
+/// Texture coordinates for whatever a vertex belongs to. The trunk's bark carries on over its walls, `u` running outwards along
+/// either flank, for round the trunk it would hardly change there.
+fn uv_for(graph: &PlantGraph, wraps: &[BranchWrap], owner: u32, p: Vec3) -> Vec2 {
+    if owner & FLANK == 0 {
+        return uv_of(&wraps[owner as usize], p);
+    }
+    let (root, right) = (BranchId((owner & !FLANK) >> 1), owner & 1 == 1);
+    let line = graph.branches.points(root);
+    let out = (line[line.len() - 1] - line[0]).with_y(0.0).normalize_or(Vec3::X);
+    let here = uv_of(&wraps[0], p);
+    let step = uv_of(&wraps[0], p + Vec3::new(-out.z, 0.0, out.x) * 0.01).x - here.x;
+    // Round the trunk one comes to one flank going outwards, and to the other coming back.
+    let rising = (step > 0.0) == (step.abs() < wraps[0].around * 0.5);
+    let axis = graph.branches.points(BranchId(0));
+    let tall = axis[axis.len() - 1].y - axis[0].y;
+    let (middle, _, girth) = graph.branches.sample(BranchId(0), ((p.y - axis[0].y) / tall.max(1e-3)).clamp(0.0, 1.0));
+    let past = ((p - middle).with_y(0.0).length() - girth).max(0.0) / crate::wrap::TILE;
+    here + Vec2::X * if rising == right { -past } else { past }
 }
 
 /// Fills grid corners where two surfaces would pinch together inside one cell.
@@ -559,7 +605,12 @@ fn voxelize_caps(
         let plate = thick_plates(recipe.bark.style, plate_ang, plate_y, plate_r);
         let plate_relief = plate.map_or(0.0, |(ridge, _)| (1.0 - upper_blend) * (ridge - 0.5) * plate_depth(plate_r).min(dx * 0.85));
         let position = p + n * ((disp * disp_amp + corky_relief + plate_relief + root_ridge) * calm + flute);
-        let uv = Vec2::new(place.u, place.v);
+        let owner = own.2.wall.map_or(own.2.branch, |root| {
+            let (a, b) = (own.2.a, own.2.b);
+            let right = (p - a).dot(Vec3::new(a.z - b.z, 0.0, b.x - a.x)) > 0.0;
+            FLANK | root << 1 | u32::from(right)
+        });
+        let uv = if own.2.wall.is_some() { uv_for(graph, wraps, owner, p) } else { Vec2::new(place.u, place.v) };
         let lower = plate.map_or(bark_base, |(ridge, id)| plate_color(bark_base, bark_crev, ridge, id));
         let mut col = lower.lerp(bark_upper, upper_blend);
         if recipe.bark.style == BarkStyle::BirchLenticel {
@@ -619,7 +670,7 @@ fn voxelize_caps(
         } else {
             (best.bone0, best.bone1, (1.0 - best_t * 0.45).clamp(0.55, 1.0))
         };
-        Shaded { position, uv, color: col, wind, bones, owner: own.2.branch }
+        Shaded { position, uv, color: col, wind, bones, owner }
     };
     let shaded: Vec<Shaded> = (0..vcount).into_par_iter().map(shade).collect();
     // Wraps are measured on the smooth surface, before relief moves it.
@@ -630,7 +681,7 @@ fn voxelize_caps(
         m.uvs.push(v.uv);
         m.colors.push(v.color);
         m.wind_weights.push(v.wind);
-        m.wind.push(wind.body(BranchId(v.owner), smooth[vi]));
+        m.wind.push(wind.body(BranchId(if v.owner & FLANK == 0 { v.owner } else { 0 }), smooth[vi]));
         m.bone_ids.push(v.bones.0);
         m.bone_ids2.push(v.bones.1);
         m.bone_weights2.push(v.bones.2);
@@ -643,10 +694,10 @@ fn voxelize_caps(
     for tri in m.indices.as_chunks_mut::<3>().0 {
         let o = tri.map(|v| owner[v as usize]);
         let branch = if o[0] == o[1] || o[0] == o[2] { o[0] } else if o[1] == o[2] { o[1] } else { o[0].min(o[1]).min(o[2]) };
-        let wrap = &wraps[branch as usize];
+        let wrap = &wraps[if branch & FLANK == 0 { branch as usize } else { 0 }];
         let uv: [Vec2; 3] = std::array::from_fn(|k| {
             let v = tri[k] as usize;
-            if o[k] == branch { m.uvs[v] } else { uv_of(wrap, smooth[v]) }
+            if o[k] == branch { m.uvs[v] } else { uv_for(graph, wraps, branch, smooth[v]) }
         });
         let widest = uv[0].x.max(uv[1].x).max(uv[2].x);
         for k in 0..3 {
@@ -779,6 +830,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
     let cap_extra_pad = 0.16;
     let mut caps: Vec<Cap> = Vec::with_capacity(64);
     let branch = std::cell::Cell::new(0u32);
+    let wall = std::cell::Cell::new(None);
     let push_cap = |caps: &mut Vec<Cap>,
                     a: Vec3,
                     b: Vec3,
@@ -804,10 +856,11 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
             k_blend,
             is_trunk,
             is_root,
+            wall: wall.get(),
             bone0,
             bone1,
             fade_b,
-            bmin: a.min(b) - Vec3::splat(pad),
+            bmin: if wall.get().is_some() { a.min(b).with_y(-0.2) } else { a.min(b) } - Vec3::splat(pad),
             bmax: a.max(b) + Vec3::splat(pad),
         });
     };
@@ -926,6 +979,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         has_roots = true;
         // A buttress wears the bole's own bark: a wrap of its own would be cut off jagged where the two meet.
         branch.set(0);
+        wall.set(recipe.collar.planks.map(|_| i as u32));
         let r0 = rrads[0].max(0.03);
         let k_root = (r0 * 1.15).clamp(0.05, (trunk_r0 * 0.72).max(0.10));
         for s in 0..(rpts.len() - 1) {
@@ -947,6 +1001,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         }
     }
     let _ = has_roots;
+    wall.set(None);
 
     // 3. Basal collars of primary boughs attaching to trunk 0 below `trunk_cut_y - 0.15`
     let mut unioned_bough_stubs: HashMap<usize, f32> = HashMap::new();
@@ -1175,7 +1230,7 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
                 let mut fcaps: Vec<Cap> = Vec::new();
                 let push_fcap = |fcaps: &mut Vec<Cap>, a: Vec3, b: Vec3, ra: f32, rb: f32, k_blend: f32, is_trunk: bool, bone0: u16, bone1: u16, fade_b: bool| {
                     let pad = ra.max(rb) + k_blend + 0.22;
-                    fcaps.push(Cap { branch: branch.get(), a, b, ra, rb, k_blend, is_trunk, is_root: false, bone0, bone1, fade_b, bmin: a.min(b) - Vec3::splat(pad), bmax: a.max(b) + Vec3::splat(pad) });
+                    fcaps.push(Cap { branch: branch.get(), a, b, ra, rb, k_blend, is_trunk, is_root: false, wall: None, bone0, bone1, fade_b, bmin: a.min(b) - Vec3::splat(pad), bmax: a.max(b) + Vec3::splat(pad) });
                 };
                 branch.set(0);
                 for s in 0..(t_pts.len() - 1) {

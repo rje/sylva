@@ -616,6 +616,18 @@ pub struct CollarFlutes {
     pub fade: f32,
 }
 
+/// Buttresses that are thin upright walls, as on many rainforest giants. All lengths are shares of the trunk's radius.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Planks {
+    /// Height at which a wall leaves the trunk, least and most.
+    pub height: [f32; 2],
+    /// How far a wall runs out from the trunk's face, least and most.
+    pub reach: [f32; 2],
+    /// Thickness of a wall's crest.
+    pub thickness: f32,
+}
+
 /// A second sculpted piece round the boughs above the base.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -653,6 +665,9 @@ pub struct CollarParams {
     /// Twisted hollows running up the lower trunk.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flutes: Option<CollarFlutes>,
+    /// Makes the roots of `growth.exposed_roots` upright walls.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub planks: Option<Planks>,
     /// Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flare: Option<f32>,
@@ -684,6 +699,7 @@ impl Default for CollarParams {
             top: None,
             whole_trunk: true,
             flutes: None,
+            planks: None,
             flare: None,
             flare_decay: 9.0,
             seamless: 0.0,
