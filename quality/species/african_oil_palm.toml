@@ -1,0 +1,155 @@
+species = "Elaeis guineensis"
+genus = "Elaeis"
+name = "African oil palm"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Swamp edges, river banks and cleared forest in humid west and central Africa; planted in straight rows on millions of hectares in south-east Asia and America."
+spacing_m = [7.8, 9.0]
+
+[look]
+habit = "One stout, rough, upright trunk under a big, dense, dark green, shaggy, round crown of 40 to 50 leaves, wider than most palms' crowns. For its first 12 to 15 years the trunk wears the thick stubs of all its old leaves, with ferns growing in them, and the crown seems to sit almost on the ground; old palms are taller, with a thinner, ringed, dark trunk that is clean below."
+branching = "None: one stem. The leaves stand in visible spirals (eight to a turn), the young ones upright, the middle ones arching, the old ones hanging beside the trunk."
+bark = "Young and grown: hidden by big, woody, blackish grey, upturned leaf stubs in spirals, with brown fibre between them. Old: the stubs fall from below, leaving a dark grey-brown trunk with close, rough rings."
+leaves = "Feather-shaped, 3 to 5 m long and up to 8 m, with 250 to 350 leaflets of 35 to 65 cm by 2 to 4 cm that stand in groups at different angles, so that the leaf looks ruffled; their ends hang. Shiny deep green. The stalk is 1 to 2 m long, broad, with short flat spines along both edges."
+flowers_fruit = "Short, dense clusters sit tightly in the angles of the lower leaves. Male ones are bundles of finger-like, cream spikes; female ones become a heavy, spiny, egg-shaped bunch up to 50 by 35 cm of 500 to 3000 fruits, each 2 to 5 cm long, blackish at the top and orange-red below when ripe."
+seasons = "Evergreen; flowers and ripening bunches all year round."
+recognise = ["Stout trunk covered with big old leaf stubs, often with ferns", "Ruffled dark green leaves with leaflets at different angles", "Tight, spiny, black and orange-red fruit bunches wedged between the leaf stalks", "Full, round, heavy crown of 40 or more leaves"]
+confused_with = "Date palm has stiff, grey-green, bluish leaves and hanging orange clusters on long stalks; coconut palm has a thin, smooth, leaning trunk and flat leaves with large nuts."
+
+[build]
+closest = "date_palm"
+parts = ["trunk", "frond", "leaflet", "spine", "flower", "fruit"]
+hard = "Fruit bunches are compact balls wedged in the leaf angles, while the palm builder makes long hanging clusters. Ferns that grow in the leaf stubs are not part of the palm."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/103480969"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/173201355/large.jpg"
+license = "CC0 1.0"
+author = "Jean-Paul Boerekamps (jeanpaulboerekamps)"
+sha256 = "f08ad555aff354a34f06ea981de0ae2eedf222d3414b8c9f15ad9c2624f4db35"
+width = 768
+height = 1024
+note = "A palm at forest edge: short, stout trunk wrapped in shaggy brown leaf stubs, above it a sheaf of thick pale stalks and long arching dark green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336782111"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/612081544/large.jpg"
+license = "CC BY 4.0"
+author = "🪶🐾☘️Nandan Sreejith🦌🍄🌍 (nandansreejith_2009)"
+sha256 = "ddb2ddd6093b6cb634c34a17e7eab5e7491af8366c37762e05a73147640c9625"
+width = 768
+height = 1024
+note = "A young grown palm in the open: leaves from near the ground, a high, full, fountain-shaped crown with upright young leaves in the middle."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/347195692"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/633013496/large.jpg"
+license = "CC BY 4.0"
+author = "Philippe Hornus (philippe_34730)"
+sha256 = "b3f032c9ea25a3457327331f7fc117083e6b76af43d8aac7f3cb553f470e59f9"
+width = 781
+height = 1024
+note = "A very old palm: a long, thin, bare, dark trunk with a comparatively small round crown on top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/300814161"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/542018413/large.jpg"
+license = "CC0 1.0"
+author = "filipeprates (filipeprates)"
+sha256 = "2b61866f88761e8faf315a2db8697d59c976538ff442f4f4416a80e089e211c9"
+width = 1024
+height = 1024
+note = "The crown against the sky: long leaves, the young ones upright, the lower ones arching out level and hanging at the ends; leaflets ruffled, standing in different directions and drooping."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/347788837"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/634189559/large.jpg"
+license = "CC BY 4.0"
+author = "Philippe Hornus (philippe_34730)"
+sha256 = "3cd2d8d841ee98c9a2f5160ef45e2b6af922a1b2bab688c82a597a91236aa154"
+width = 695
+height = 1024
+note = "A clean lower trunk: broad, dark grey, diamond-shaped scars of old leaf feet with raised brown fibrous edges, in close spirals."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/190012280"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/333000627/large.jpeg"
+license = "CC BY 4.0"
+author = "Fabrício Mil Homens Riella (bariza)"
+sha256 = "13528eb86c8d2467797dfee48efd86ca838617f256ce7f8ef94250dc28863842"
+width = 768
+height = 1024
+note = "A ripe bunch wedged between pale scurfy leaf stalks: egg-shaped, tightly packed glossy red fruits, orange where bitten, with stiff brown spines sticking out and torn fibre round it; a black unripe bunch behind."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.0
+max = 30.0
+source = "https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=972"
+# This is what old palms reach. Planted palms are felled at about 25 years, much lower; by https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA) the stem grows "20–75 cm per year"
+quote = "An unbranched, evergreen palm, reaching a height of 18-30 m with a stout trunk, up to 22-75 cm in diameter, covered with persistent leaf bases."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.22
+max = 0.75
+source = "https://tropical.theferns.info/viewtropical.php?id=Elaeis+guineensis"
+quote = "The erect, cylindrical, unbranched stem can be 22 - 75cm in diameter, it is topped by a crown of about 40 - 60 live dark green leaves that can be up to 8 metres long"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 3.0
+max = 8.0
+source = "https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA)"
+# The minimum is from https://en.wikipedia.org/wiki/Elaeis_guineensis: "The leaves are pinnate and reach 3–5 m (10–16+1⁄2 ft) long."
+quote = "Leaves arranged spirally, pinnately compound, up to 8 m long, sheathing"
+
+[[trait]]
+name = "pinna_length"
+unit = "m"
+min = 0.35
+max = 0.65
+source = "https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA)"
+quote = "leaflets 250–350 per leaf, irregularly inserted on the rachis, linear but single fold, 35–65 cm × 2–4 cm"
+
+[[trait]]
+name = "pinna_width"
+unit = "m"
+min = 0.02
+max = 0.04
+source = "https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA)"
+quote = "leaflets 250–350 per leaf, irregularly inserted on the rachis, linear but single fold, 35–65 cm × 2–4 cm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 1.0
+max = 2.0
+source = "https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA)"
+quote = "petiole 1–2 m long, channelled above, bearing spines"
+
+[[trait]]
+name = "leaves"
+unit = "count"
+min = 36
+max = 50
+source = "https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA)"
+quote = "crown with 40–50 leaves ... An adult palm has a crown of 36–48 green leaves, but 40 leaves per palm are usually maintained in plantations."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://uses.plantnet-project.org/en/Elaeis_guineensis_(PROTA)"
+quote = "Infructescence (fruit bunch) up to 50 cm long and 35 cm wide, weighing 4–60(–90) kg, with 500–3000 tightly packed fruits. Fruit a globose to elongated or ovoid drupe 2–5 cm long"

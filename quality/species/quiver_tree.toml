@@ -1,0 +1,138 @@
+species = "Aloidendron dichotomum"
+genus = "Aloidendron"
+name = "Quiver tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Hot, rocky slopes and plains of the winter-rain desert of southern Namibia and the Northern Cape of South Africa, often in open groves on black dolerite boulders."
+spacing_m = [5.0, 12.0]
+
+[look]
+habit = "A tree aloe: a very thick trunk that tapers fast from a broad foot, bare for about half the height, then splits in two again and again into smooth, pale, upright branches that end together in a dense, dome-shaped crown of small, blue-grey rosettes. Seen from the side it is a half-ball on a pillar. Young plants are an unbranched pole with one rosette; old ones have over a hundred."
+branching = "Regular forks in two (sometimes three) at narrow angles, each pair of branches a little thinner than the one before, all curving up; 5 to 8 forks in a row. Branches are smooth, bare and thick, with a tuft of leaves only at the end."
+bark = "Branches: smooth, covered with a white to pearly grey powder. Trunk: pale golden brown to yellowish grey, splitting into large, smooth, thin plates with sharp edges that peel and fold, gold and white patches side by side."
+leaves = "Thick, succulent, narrow and pointed, 20 to 35 cm by 2 to 5 cm at the foot, blue-green to grey-green, flat above and rounded below, with a thin yellowish margin and tiny teeth of 1 mm. 10 to 20 in a rosette at each branch end, spreading and curving up. Dead leaves fall and leave the branch clean."
+flowers_fruit = "Upright, branched flower stalks up to 30 cm high, with 3 to 5 short, thick spikes, stand in the rosettes; tube-shaped flowers of 27 to 40 mm, bright canary yellow, swollen in the middle, with orange-tipped stamens sticking out."
+seasons = "Evergreen. Flowers in the southern winter, June to August. In drought the leaves are fewer, narrower and turn reddish."
+recognise = ["Dome of small blue-grey rosettes on many equal, upright forks", "Smooth, white-powdered branches", "Massive, fast-tapering trunk with golden, peeling, sharp-edged plates", "Bright yellow flower spikes standing above the leaves"]
+confused_with = "Dragon tree (Dracaena draco) has a flat umbrella of long, soft, green leaves and an even grey trunk; giant quiver tree (A. pillansii) has few, long branches and hanging flowers; Joshua tree is shaggy with dead leaves."
+
+[build]
+closest = "dragon_tree"
+parts = ["trunk", "stem", "leaf", "flower"]
+hard = "Bark that peels in big smooth plates of two colours: the drawn style mottled comes near but has no raised edges. Branch ends must fill a dome evenly without running through each other."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/179588233"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/312680955/large.jpg"
+license = "CC BY 4.0"
+author = "Rosario Douglas (argonauta)"
+sha256 = "24b949a8f947f3faa6fe1d5859212fcef2d416ac7bf467063930c930b6afb1f4"
+width = 1024
+height = 683
+note = "A grove on black boulders: the big one has a massive golden trunk, bare for half its height, and a closed, rounded crown of dozens of grey, upright, forked branches with a skin of rosettes; younger ones behind with thinner trunks and open domes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/336724883"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/611960944/large.jpg"
+license = "CC0 1.0"
+author = "Ann McKenzie (annmcpete)"
+sha256 = "fef006c5d5a36035a9c32d2054f271e6cf49b34f0420a24edceb73906b0e2637"
+width = 683
+height = 1024
+note = "A single tree on a gravel plain: a trunk that tapers fast from a broad, rough, brown foot, then splits into smooth, silvery white, candelabrum-like branches, each with one small star of leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/11207551"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15891779/large.jpg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "5f02df6bb299c96facd683e740af26b4441ada29e5ab96eab35cf85f5ae1843c"
+width = 577
+height = 1024
+note = "Rosettes close: smooth, thick, blue-green, narrow, pointed leaves with a thin pale yellowish edge, curving out and up; the branches under them are smooth and white."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/178515037"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/310647717/large.jpeg"
+license = "CC BY 4.0"
+author = "Shaun Swanepoel (shauns)"
+sha256 = "8a6470c4c083a8981b2c6e0c31963757d6b7ff893137b2303e732b823703c141"
+width = 1024
+height = 768
+note = "August: short, dense, bright yellow flower spikes stand between grey-green leaves, no higher than the leaf tips; faded flowers are straw-coloured."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/9282605"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/12580924/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "c1c9fb9cd7e3333d089bb28473c97d75f0d788838db54999735a56fe5b327407"
+width = 1024
+height = 683
+note = "A tree in evening light: golden-brown trunk covered with large, sharp-edged, lifted plates, grey branches, reddish-brown leaves in the dry season, a weaver nest in the crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/11292537"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/16063667/large.jpg"
+license = "CC BY-SA 4.0"
+author = "magriet b (magrietb)"
+sha256 = "9044c46a99e30cf2beb537613c175519425d27c904fdf7287ce5d8fdd0ba582c"
+width = 680
+height = 1024
+note = "A young tree on red rocks: trunk with peeling orange and white patches, forked in two low down, each arm forked in two and three again, a rosette on every end."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 9.0
+source = "https://worldfloradb.net/plants/aloidendron-dichotomum-masson-klopper-gideon-f-sm"
+# Also https://treesa.org/?p=10899: "This impressive Tree may reach 7m high but is usually 5m or less."
+quote = "Trees 3-9 m tall, with many dichotomous branches."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.20
+max = 0.35
+source = "https://worldfloradb.net/plants/aloidendron-dichotomum-masson-klopper-gideon-f-sm"
+quote = "Leaves 10-20 per rosette, lorate-lanceolate, 200-350 x 20-50 mm, slightly biconvex to shallowly channelled, glaucous green."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://worldfloradb.net/plants/aloidendron-dichotomum-masson-klopper-gideon-f-sm"
+quote = "Leaves 10-20 per rosette, lorate-lanceolate, 200-350 x 20-50 mm"
+
+[[trait]]
+name = "leaves_per_rosette"
+unit = "count"
+min = 10
+max = 20
+source = "https://worldfloradb.net/plants/aloidendron-dichotomum-masson-klopper-gideon-f-sm"
+quote = "Leaves 10-20 per rosette, lorate-lanceolate, 200-350 x 20-50 mm"
+
+[[trait]]
+name = "inflorescence_length"
+unit = "m"
+min = 0.15
+max = 0.30
+source = "https://worldfloradb.net/plants/aloidendron-dichotomum-masson-klopper-gideon-f-sm"
+quote = "Inflorescence robust, erect, 3-5-branched, 150-300 mm tall"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.027
+max = 0.040
+source = "https://worldfloradb.net/plants/aloidendron-dichotomum-masson-klopper-gideon-f-sm"
+quote = "Flowers lemon-yellow to canary-yellow, 27-40 mm long, cylindric-ventricose"

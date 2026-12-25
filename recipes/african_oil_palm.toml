@@ -1,0 +1,94 @@
+# African Oil Palm (Elaeis guineensis). Sizes come from the sources in quality/species/african_oil_palm.toml.
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+id = "african_oil_palm"
+display_name = "African Oil Palm (Elaeis guineensis)"
+family = "palm"                   # botanical family taxonomy id
+solver = "palm"                   # procedural morphological solver
+variant = "oil"                   # solver species sub-variant
+default_seed = 25813               # deterministic default RNG seed
+accent_color = [0.60, 0.52, 0.32] # blossom/fruit/cap accent linear RGB [0..1]
+
+[growth]
+height = 19.0                     # target height (m)
+crown_radius = 5.2                # target horizontal crown/footprint radius (m)
+crown_base = 0.78                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.235              # trunk radius above the swollen foot (m)
+trunk_lean = [0.03, 0.0, 0.01]    # how far the crown stands from above the foot, as a share of the height
+exposed_roots = 0                 # surface buttress root count [0..10]
+
+[wind]
+sway = 0.28                       # how far the plant swings (m)
+rate = 0.55                       # swings per second
+gust = 0.45                       # strength of gusts [0..1]
+
+[bark]
+style = "palm_ringed"             # procedural bark micro-texture style
+base_color = [0.17, 0.145, 0.115] # lower albedo linear RGB [0..1]
+crevice_color = [0.07, 0.05, 0.035] # fissure/crevice linear RGB [0..1]
+upper_color = [0.17, 0.125, 0.085] # upper albedo linear RGB [0..1]
+roughness = 0.94                  # PBR roughness [0.2..1.0]
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # 3D opaque leaf/needle geometry shape
+deciduous = false                 # true drops foliage in winter variant
+leaf_length = 0.56                # leaflet length (m)
+leaf_width = 0.034                # leaflet width (m)
+twig_length = 1.0                 # prototype twig length (m)
+summer_color = [0.045, 0.105, 0.025] # summer albedo linear RGB [0..1]
+spring_color = [0.045, 0.105, 0.025] # spring flush linear RGB [0..1]
+autumn_color = [0.045, 0.105, 0.025] # autumn albedo linear RGB [0..1]
+sss_color = [0.28, 0.46, 0.08]    # backlit translucency linear RGB [0..1]
+roughness = 0.38                  # PBR roughness [0.2..1.0]
+
+# How this palm differs from others: crates/sylva-core/src/form_palm.rs
+[palm]
+blade = "feather"
+leaves = 46.0
+petiole_length = 1.25
+blade_length = 4.9
+leaflet_pairs = 132.0
+leaflet_fold = 0.25
+droop = 0.85
+bristly = 1.0
+thorns = 0.05
+rise_deg = [84.0, -38.0]
+sag = 1.25
+stalk_width = [0.24, 0.075]
+stalk_color = [[0.19, 0.17, 0.075], [0.16, 0.20, 0.06]]
+crown_depth = 0.95
+dead_leaves = 3.0
+skirt_length = 0.35
+boot_share = 0.72
+boot_size = [0.24, 0.24]
+fibre = 100.0
+ring_spacing = 0.085
+taper = 0.95
+foot = 1.5
+foot_height = 0.6
+
+[palm.fruit]
+clusters = 9.0
+length = 0.75
+bare = 0.35
+rise_deg = 26.0
+sag = 0.35
+strands = 125.0
+strand_length = 0.13
+stalk_color = [0.24, 0.19, 0.08]
+count = 250.0
+size = [0.045, 0.030]
+colors = [[0.035, 0.022, 0.025], [0.42, 0.055, 0.015]]
+flower_seasons = []
+fruit_seasons = ["spring", "summer", "autumn", "winter"]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species/african_oil_palm.toml.
+[individuals]
+height = [18.6, 24.0]
+trunk_radius = [0.18, 0.30]
+green_fronds = [37, 48]
+petiole_length = [1.05, 1.6]
+blade_length = [4.2, 5.6]
+leaflet_pairs = [120, 150]
+leaf_length = [0.46, 0.63]
+leaf_width = [0.025, 0.038]
+cluster_count = [7, 11]

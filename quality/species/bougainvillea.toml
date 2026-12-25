@@ -1,0 +1,158 @@
+species = "Bougainvillea glabra"
+genus = "Bougainvillea"
+name = "Bougainvillea"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Forest edges and scrub of Brazil; planted over walls, fences and pergolas and as a loose bush in all frost-free climates."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A vigorous, thorny scrambler. Without support it makes a wide, loose mound of long shoots that arch out and hang over, wider than high; over a wall or roof it becomes a thick, billowing sheet. In flower the outer half of every shoot is covered with papery magenta bracts, so the plant is a mass of colour with little green to be seen. Young plants throw a few long, straight whips."
+branching = "Many woody stems from one foot, dividing at wide angles; new shoots are long, straight, 1 m or more, bending over under the weight of the bracts. A straight or slightly hooked thorn of 2 to 15 mm stands in most leaf angles."
+bark = "Young shoots green to reddish brown; old stems pale grey-brown, corky, with shallow cracks, gnarled at the foot."
+leaves = "Oval to broadly lance-shaped with a drawn-out point, 5 to 13 cm by 3 to 6 cm, edge smooth; thin, soft, bright to dark green, slightly glossy, almost hairless. Alternate on stalks of 3 to 10 mm (to 2 cm), often a little folded along the midrib."
+flowers_fruit = "Three papery bracts, oval to heart-shaped, 2.5 to 5.5 cm long, with a net of veins, magenta to purple (garden forms pink, white or orange), stand together like a lantern; on the midrib of each sits a narrow, greenish tube about 2 cm long with a small, cream-white, star-like mouth. The groups crowd along the ends of the shoots."
+seasons = "Evergreen where it is warm, half bare in cool winters. Main show from March to July in the north, winter and spring in the tropics, with more flushes until autumn; faded bracts turn pale and paper-dry and stay a while."
+recognise = ["Papery bracts in threes, vivid magenta, covering the ends of the shoots", "Tiny cream-white tube flowers in the middle of the bracts", "Long arching shoots with thorns", "Soft, pointed, oval leaves"]
+confused_with = "Great bougainvillea (B. spectabilis) has velvety leaves with wavy edges and longer, hooked thorns; oleander and rhododendron have true petals and no thorns."
+
+[build]
+closest = "dog_rose"
+parts = ["stem", "leaf", "spine", "flower"]
+hard = "Colour comes from hundreds of thin bracts that let light through. Climbing over a wall or pergola needs the vine builder, which knows only creepers and hanging flower chains; a free-standing bush is the form that can be made."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/401351547"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/736635232/large.jpg"
+license = "CC BY 4.0"
+author = "The Great Walter (walter_de_lima)"
+sha256 = "f09b64a2e229c4b372fb45fb56a347b680645d478bebdf7acc96ce6abd07ab36"
+width = 771
+height = 1024
+note = "A big, dense, sloping mass about as high as a house wall, dark green, thickly dotted all over with clusters of magenta-pink bracts, more of them toward the top; long shoots stick out of the outline."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/401351547"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/736635175/large.jpg"
+license = "CC BY 4.0"
+author = "The Great Walter (walter_de_lima)"
+sha256 = "0a3671666a23b08ce3b8609e8d865c5cb573e60f3fc1206d76c9104d0a7e15aa"
+width = 1024
+height = 771
+note = "The surface of the same plant nearer: clusters of bracts at the ends of side shoots all along arching branches, dark leaves behind."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/198822680"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/350506571/large.jpg"
+license = "CC BY 4.0"
+author = "nuthatchnicole (jackbattle6)"
+sha256 = "207aeb45f40af56c983ae15c08e6cbb2193e44532650679050c334e7225659b4"
+width = 1024
+height = 1024
+note = "Three flower groups close: three pointed, oval, vivid magenta bracts each with a net of veins, in them slender pink tubes ending in small cream-white stars; dark green, slightly glossy, short-pointed oval leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/189184746"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/331325262/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "9df112f5eb517bf446127036775c26ed3bb2a227fcb0376111344dab76405236"
+width = 1024
+height = 768
+note = "A shoot with leaves: alternate, oval to lance-shaped, drawn out to a point, edge smooth, bright green, slightly folded; single flower groups on short stalks in the leaf angles."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/283403125"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/509336129/large.jpg"
+license = "CC BY 4.0"
+author = "Sandra Cellina (cecellina)"
+sha256 = "8c1b0aae148f641fbfa97f8b930213149510b73e488cceae1f982f028caed99c"
+width = 768
+height = 1024
+note = "Inside of an old plant: a tangle of thin, crooked, pale brown, much-divided bare twigs under the leafy, flowering shoot ends."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/309358861"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/558231852/large.jpg"
+license = "CC0 1.0"
+author = "wobegoneid6 (wobegoneid6)"
+sha256 = "ccad380a831ec52abd92ca2d6fe300572d7e9fbf426404e0e442de2466b22d16"
+width = 1024
+height = 699
+note = "August, on a sunny white wall: arching shoots carry so many pinkish red bracts that hardly a leaf shows toward their ends."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/bougainvillea-glabra/"
+# Converted from feet, supported. Also https://en.wikipedia.org/wiki/Bougainvillea_glabra: "an evergreen, climbing shrub that usually grows 3–3.5 m (10–12 ft) tall, occasionally up to 9 m (30 ft)"
+quote = "Height: 10 ft. 0 in. - 20 ft. 0 in."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.83
+max = 3.7
+source = "https://plants.ces.ncsu.edu/plants/bougainvillea-glabra/"
+# Same page, spacing: "6-feet-12 feet"; converted from feet, 12 feet taken as the maximum
+quote = "Width: 6 ft. 0 in. - 10 ft. 0 in."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.13
+source = "https://en.wikipedia.org/wiki/Bougainvillea_glabra"
+quote = "The leaf blade is ovate to ovate-lanceolate, pointed or briefly pointed, 5 to 13 centimeters long and 3 to 6 centimeters wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.06
+source = "https://en.wikipedia.org/wiki/Bougainvillea_glabra"
+quote = "5 to 13 centimeters long and 3 to 6 centimeters wide, sparsely fluffy hairy on the underside and bald on the top"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.003
+max = 0.023
+source = "https://en.wikipedia.org/wiki/Bougainvillea_glabra"
+# Maximum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: "Petiole 0.6-2.3 cm long"
+quote = "The leaves have a 3–10-millimetre-long (1⁄8–3⁄8 in) stem."
+
+[[trait]]
+name = "bract_length"
+unit = "m"
+min = 0.024
+max = 0.055
+source = "https://floraseries.landcareresearch.co.nz/documents/16788201-502a-4b0c-ab96-f2f0e80f5a7f"
+# Minimum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: "2.4-5.2 x 1.7-3.9 cm". Wikipedia's 65-90 mm is far more than the floras give and was not used
+quote = "Bracts 3.5-5.5 × 3-4 cm, broadly oblong-ovate, magenta, papery"
+
+[[trait]]
+name = "bract_width"
+unit = "m"
+min = 0.017
+max = 0.04
+source = "https://floraseries.landcareresearch.co.nz/documents/16788201-502a-4b0c-ab96-f2f0e80f5a7f"
+# Minimum from https://worldfloradb.net/plants/bougainvillea-glabra-choisy: "2.4-5.2 x 1.7-3.9 cm"
+quote = "Bracts 3.5-5.5 × 3-4 cm"
+
+[[trait]]
+name = "spine_length"
+unit = "m"
+min = 0.002
+max = 0.015
+source = "https://worldfloradb.net/plants/bougainvillea-glabra-choisy"
+quote = "spines 2-15 mm long, stout, straight or recurved"
