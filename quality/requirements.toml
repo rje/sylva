@@ -125,7 +125,7 @@ id = "E1"
 what = "150 passing species, 60 trees, every cell of the table"
 proof = "species count"
 gates = [11]
-status = "open: 178 built-in species, 56 grown as trees; how many pass every check was not measured"
+status = "open: 226 built-in species, 56 grown as trees; how many pass every check was not measured"
 
 [[requirement]]
 id = "E2"
@@ -223,7 +223,7 @@ id = "H4"
 what = "Game states and bend data"
 proof = "state tests, review"
 gates = [9, 13]
-status = "not started"
+status = "built: stump, felled, dead and snowy for all species; tests in crates/sylva-verify/tests/states.rs; not reviewed, not tried in an engine. Bend data not started"
 
 [[requirement]]
 id = "I1"

@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 # The sites' newer names for plants that the definitions call by the older one.
-ALSO = {"Ammophila arenaria": "Calamagrostis arenaria", "Anemone nemorosa": "Anemonoides nemorosa", "Chamaenerion angustifolium": "Epilobium angustifolium", "Echinocactus grusonii": "Kroenleinia grusonii"}
+ALSO = {"Ammophila arenaria": "Calamagrostis arenaria", "Anemone nemorosa": "Anemonoides nemorosa", "Chamaenerion angustifolium": "Epilobium angustifolium", "Echinocactus grusonii": "Kroenleinia grusonii", "Mespilus germanica": "Crataegus germanica"}
 FREE = re.compile(r"cc0|public domain|pdm|cc[ -]by(?:[ -]sa)?(?![ -]n)", re.I)
 
 
