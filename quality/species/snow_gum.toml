@@ -1,0 +1,171 @@
+species = "Eucalyptus pauciflora"
+genus = "Eucalyptus"
+name = "Snow gum"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Cold tablelands, frost hollows and mountain slopes of south-eastern Australia up to the tree line, in open woodland over snow grass."
+spacing_m = [5.0, 10.0]
+
+[look]
+habit = "A short, wide evergreen tree with one crooked trunk or several pale stems from one base, leaning and bending, under an open, umbrella-like crown of foliage heaps carried at the ends of bare limbs. At the tree line it is low and twisted by wind; in shelter it is a taller, straighter woodland tree."
+branching = "Thick pale limbs leave the trunk low, sweep outward and upward in bends and stay bare inside the crown; leafy twigs hang only at their ends. Young twigs are smooth, red to yellow-brown and glossy."
+bark = "Smooth, white, cream or pale grey, shed in ribbons and irregular strips that leave long streaks and patches of yellow, olive, brown and pinkish grey. Often fine scribbles made by insect larvae."
+leaves = "Hanging, lance- to sickle-shaped, 7 to 16 cm long and 1.2 to 3.2 cm wide, thick, glossy, green to blue-green and the same on both sides. The side veins run almost parallel to the midrib, which is unusual for a gum. Stalk 0.8 to 3.3 cm. Alternate."
+flowers_fruit = "White brushy flowers without petals in clusters of 7 to 15 from the leaf bases in late spring to summer. Woody cup-shaped or cone-shaped capsules of 6 to 10 mm stay on the twigs for a year or more."
+seasons = "Evergreen. Blooms October to February at home, April to August by northern months. New leaves are often bronze or red. In winter the crown often carries snow; its limbs show wet, stronger colours."
+recognise = ["pale, smooth, streaked bark on bent limbs", "low, broad, open crown with bare limbs inside", "thick hanging leaves whose veins run lengthwise", "often several leaning trunks from one base"]
+confused_with = "Blue gum (Eucalyptus globulus) is far taller and straighter with much longer leaves. Mountain gum and candlebark have leaves with slanting side veins and flowers in threes or sevens. Black sallee has olive-green to dark bark and smaller leaves."
+
+[build]
+closest = "blue_gum"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The crooked, leaning trunk and the bent, bare limbs; ribbons of shed bark that streak along the limbs rather than around them. No published trunk thickness or crown width was found; both are judged from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/226099637"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/400947651/large.jpeg"
+license = "CC BY 4.0"
+author = "Wairambar Rainforest (wairambar_rainforest)"
+sha256 = "4c174938b820a1d56aaa9f816c566957c5a2a4f876dd81c74956e1a209130e0a"
+width = 1024
+height = 683
+note = "Broad old tree in a paddock: one leaning trunk, heavy pale limbs, umbrella-like crown."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/188585238"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/330109959/large.jpeg"
+license = "CC0 1.0"
+author = "Quentin Groom (qgroom)"
+sha256 = "5c9a60cde7c8a7caa965a799abcc67f8f109a418654315c9dd49f4d17cc4c88d"
+width = 768
+height = 1024
+note = "Several slender white stems from one base under an open, rounded crown."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/58816500"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93929031/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Harvey (andrewharvey)"
+sha256 = "65f2776394dc9f3283cf0279445e109f76fa7f0cd8708a051a3120117176d0da"
+width = 1024
+height = 759
+note = "Old tree in the mountains: twisted, bare, striped limbs under a thin roof of leaves."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/119563966"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/202134652/large.jpeg"
+license = "CC BY 4.0"
+author = "Brendan McIntyre (megahertzia)"
+sha256 = "3e02eeb708d785d3af0ec374dabeadb9c8f0a3043e8f41489f92a75448155acd"
+width = 1024
+height = 576
+note = "Stems from one base: smooth, pale, with long lengthwise streaks of yellow, grey and brown."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/146724043"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/252322260/large.jpg"
+license = "CC BY 4.0"
+author = "Lukas Clews (lukas74)"
+sha256 = "59565b8b4ea19ab5ad89a08d5c24073a9e6a2e1cba02941d5a2d43e96da9950c"
+width = 1024
+height = 768
+note = "Close view of a limb: pale grey with darker patches and insect scribbles."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/266874532"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/479530362/large.jpg"
+license = "CC BY 4.0"
+author = "Caleb Catto (calebcatto)"
+sha256 = "0c44a6019c424f5a7ce5bec9ca241512056a85bf9db517844ec92d683bb26f57"
+width = 768
+height = 1024
+note = "Thick, broad, grey-green hanging leaves with veins that run lengthwise."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/146724043"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/252322245/large.jpg"
+license = "CC BY 4.0"
+author = "Lukas Clews (lukas74)"
+sha256 = "b5f6ffaaba5ddde9afb18d702aff5738f4c20faa6521c4a1cfba611d4e9208f5"
+width = 768
+height = 1024
+note = "A bunch of long leaves on a red twig, held in a hand for size."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/47233392"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/74911759/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Clarke (chrisclarke25)"
+sha256 = "d7bd945fda0694e5a79f04327a3217ed2303d87353d86be009bc32fcf5f2ae4c"
+width = 1024
+height = 843
+note = "White brushy flowers in round clusters at the leaf bases."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/180881619"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/315160542/large.jpeg"
+license = "CC BY 4.0"
+author = "Luke Cooper (lukemcooo)"
+sha256 = "52b29af1977b5619de2afa07b2c8c0a830d834d274cd155673c8de9039153958"
+width = 768
+height = 1024
+note = "Woody capsules on a twig, held in fingers for size."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 7.0
+max = 20.0
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~pauciflora"
+quote = "Tree to 20 m high [the lower end is the alpine form, Eucalyptus pauciflora subsp. niphophila, which typically grows to 7 m]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.16
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~pauciflora"
+quote = "Adult leaves disjunct, lanceolate, 7–16 cm long, 1.2–3.2 cm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.012
+max = 0.05
+source = "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_pauciflora_subsp._pauciflora.htm"
+quote = "6–20 cm long, 1.2–5 cm wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.008
+max = 0.033
+source = "https://apps.lucidcentral.org/euclid/text/entities/eucalyptus_pauciflora_subsp._pauciflora.htm"
+quote = "petiole 0.8–3.3 cm long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~pauciflora"
+quote = "Fruit hemispherical or conical, 6–10 mm long, 5–9 mm diam."
+
+[[trait]]
+name = "bud_length"
+unit = "m"
+min = 0.006
+max = 0.009
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Eucalyptus~pauciflora"
+quote = "Buds clavate, 6–9 mm long"

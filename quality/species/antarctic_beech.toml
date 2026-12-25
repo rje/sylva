@@ -1,0 +1,163 @@
+species = "Nothofagus antarctica"
+genus = "Nothofagus"
+name = "Antarctic beech (ñire)"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Southern Andes of Chile and Argentina down to Tierra del Fuego, from valley bogs to the tree line, in open woods and scrub."
+spacing_m = [2.5, 6.0]
+
+[look]
+habit = "A small, airy deciduous tree, often with several slender, crooked stems, and flat, irregular layers of fine twigs. In wind and on poor ground it is a leaning, table-topped shrub; in shelter a narrow, open tree."
+branching = "Long, thin limbs go off at wide angles and carry flat, fishbone-like sprays: short side twigs in two rows close along each shoot, dense even without leaves. Young twigs are downy, dark brown to grey."
+bark = "Young bark grey-brown with whitish bands of pores across it; old bark dark, scaly and cracked, often with lichen."
+leaves = "Small, 1 to 3 cm long, broadly oval or a little triangular with a round tip, the base straight across or heart-shaped, often lopsided; irregularly toothed, wavy and crinkled as if curled at the edge, with 4 to 6 pairs of side veins. Rather matt dark green; stalk 2 to 12 mm. In two rows close along the shoot; they smell sweet of resin."
+flowers_fruit = "Tiny flowers in May: male ones hang singly or in twos and threes under the leaves, with a bunch of pale yellow to reddish anthers. The fruit is a scaly case of 4 to 6 mm with three small nuts."
+seasons = "By northern months: fresh, crinkled leaves in April, matt green summer, yellow, orange and deep red in October and November, then bare fishbone twigs until spring."
+recognise = ["tiny, crinkled, round-tipped leaves in two rows close along the twigs", "flat, fishbone-like sprays in separate layers", "orange to red autumn leaves", "slender, often leaning or several stems"]
+confused_with = "European beech has much larger smooth-edged leaves and smooth grey bark. Lenga (Nothofagus pumilio) has two blunt teeth between each pair of veins, very regular. Myrtle beech and other evergreen southern beeches keep their leaves."
+
+[build]
+closest = "european_beech"
+parts = ["trunk", "leaf"]
+hard = "Very many very small leaves on fine twigs without too many triangles; crinkled leaf edges. No published trunk thickness or crown width was found; both are judged from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/264957953"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/475837485/large.jpg"
+license = "CC BY 4.0"
+author = "Ingvild Riska (ingvildriska)"
+sha256 = "9f4cb1aa61d9dfd36fae9d7c6918134d1711ca665e1560815b4ecd87dbe4414e"
+width = 768
+height = 1024
+note = "A wind-shaped tree by a road: short bent trunk, flat layers of twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/154507618"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/266978861/large.jpeg"
+license = "CC BY 4.0"
+author = "Carlos Otávio Gussoni (gussoni)"
+sha256 = "8737ae155fa6549fafc244af05e1fa12f62d80f5ffe64e89bfe7db924b3b8b17"
+width = 551
+height = 1024
+note = "A slender young tree late in autumn with its last red leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/23462503"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/36332662/large.jpeg"
+license = "CC BY 4.0"
+author = "María Regina Silva (marreginas)"
+sha256 = "c5d89cc606fb5bff1a7d296ebc581064a0c5a42a3ed6628684147f755bc0c9f5"
+width = 768
+height = 1024
+note = "A many-stemmed tree with scattered bright red leaves at the end of autumn."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/297420466"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/535636884/large.jpg"
+license = "CC0 1.0"
+author = "Paula Zermoglio (paulazermoglio)"
+sha256 = "05cb662286cb1952ed0a8546af55ae77d96c05d8b38ed5ecabad728410a450c3"
+width = 461
+height = 1024
+note = "A bare tree: dark limbs with short fishbone-like twigs all along them."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/258481185"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/463768878/large.jpeg"
+license = "CC BY 4.0"
+author = "Joey Santore (joeysantore)"
+sha256 = "ca5bd8249af6f81097e245111014ed405429236a366ddac96cc5aafb3ae334e7"
+width = 1024
+height = 683
+note = "A shoot with two rows of crinkled, round-tipped leaves on short stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/343576269"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/625884922/large.jpg"
+license = "CC0 1.0"
+author = "Charlie O'Brien (cobrien207)"
+sha256 = "38fec9854fe79d9432b1546c883fa445a2495102cecb59d8f68ccac778e5bdfa"
+width = 1024
+height = 683
+note = "Small wavy leaves on a twig, held in a hand for size."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/24121998"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/37301590/large.jpeg"
+license = "CC BY 4.0"
+author = "María Regina Silva (marreginas)"
+sha256 = "80a2aebb980e5ffa479585b87f53f2131a2520113fbd22c99d9890c258b5f572"
+width = 1024
+height = 768
+note = "Orange autumn leaves on thin grey twigs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/200745829"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/354233296/large.jpg"
+license = "CC BY 4.0"
+author = "Margaret Northfield (margaret57)"
+sha256 = "fdf62e8eb237842f918fe08f8294f6a77e1931b53dfa40dcfecc7d5736e07645"
+width = 768
+height = 1024
+note = "Old trunk with cracked, scaly, dark grey-brown bark behind a curtain of small leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/62515826"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/100172529/large.jpeg"
+license = "CC BY 4.0"
+author = "aacocucci (aacocucci)"
+sha256 = "19948799d9ddf3a9389a3052c8dc4ecbfe31cf1f10c6d1c1130675268c7458ee"
+width = 1024
+height = 686
+note = "Male flowers: small bunches of pale yellow, red-tipped anthers under a leaf."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 25.0
+source = "https://en.wikipedia.org/wiki/Nothofagus_antarctica"
+quote = "typically grows 5–25 m (12–80 ft) tall and has a slender trunk with scaly bark"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.01
+max = 0.045
+source = "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-antarctica/"
+quote = "Leaves deciduous, 1–3 cm long, broadly ovate or somewhat triangular with a rounded tip [the upper end, 4.5 cm, is from https://en.wikipedia.org/wiki/Nothofagus_antarctica]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.002
+max = 0.012
+source = "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-antarctica/"
+quote = "petiole downy and very short (2–12 mm)"
+
+[[trait]]
+name = "vein_pairs"
+unit = "count"
+min = 4
+max = 6
+source = "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-antarctica/"
+quote = "main veins in 4–6 indistinct pairs"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.004
+max = 0.006
+source = "https://www.treesandshrubsonline.org/articles/nothofagus/nothofagus-antarctica/"
+quote = "Cupule 4-valved, 4–6 mm long"

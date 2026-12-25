@@ -1,0 +1,112 @@
+# Antarctic Beech, or ñire (Nothofagus antarctica). Small crooked open tree, herringbone sprays of tiny crinkled leaves, flame colours in autumn.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/antarctic_beech.toml.
+
+id = "antarctic_beech"
+display_name = "Antarctic Beech (Nothofagus antarctica)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 27503
+age = 1.0
+season = "autumn"
+
+[growth]
+height = 8.5                     # full height (m)
+crown_radius = 2.7                # horizontal crown radius (m)
+crown_base = 0.2                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.14                # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.45               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.6                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 740               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.09, 0, 0.05]    # normalized trunk lean offset
+exposed_roots = 2                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "scots_pine_plated"             # drawn bark
+base_color = [0.17, 0.145, 0.12] # lower trunk, linear RGB [0..1]
+crevice_color = [0.075, 0.06, 0.05] # cracks, linear RGB [0..1]
+upper_color = [0.24, 0.21, 0.18] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.5          # height share of the lower->upper change
+roughness = 0.85
+displacement_amp = 0.006          # relief of the mesh (m)
+displacement_freq = 8.0
+base_moss = 0.15                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 14                # how fast the swelling of the foot dies away upwards
+seamless = 0.6                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 18
+leaves_per_prototype = 84
+leaf_length = 0.024               # leaf or needle length (m)
+leaf_width = 0.018                # leaf or needle width (m)
+twig_length = 0.42                # length of a twig (m)
+canopy_density = 1.35              # twigs per fork of the outer branches
+summer_color = [0.045, 0.1, 0.028] # linear RGB [0..1]
+spring_color = [0.12, 0.22, 0.05]
+autumn_color = [0.58, 0.105, 0.016]
+sss_color = [0.3, 0.48, 0.11]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.13, 0.08, 0.06]
+
+[broadleaf.crown]
+fork = 0.55                        # lowest limb at this share of crown_base
+leader = 0.45                     # height share up to which one stem runs
+taper = 0.3
+limbs = [7, 10]                   # main limbs
+limb_rise = [0.7, 1.1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.55, 0.95]
+limb_taper = 0.5
+limb_lift = 0.06
+arch = 0.25
+level = 0.35                      # foliage spread in level tiers
+belt = 0.4                       # height of the widest part of the crown
+dome = 0.46                       # below 0.5 a full dome, above it a cone
+billows = 30
+billow_size = [0.16, 0.3]
+billow_flat = 0.6                 # height of a billow against its width
+gaps = 0.22                        # share of missing billows
+inner = 0.03
+skirt = [1.1, 0.4]              # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.003
+
+[broadleaf.twig]
+shoots = 8
+shoot_length = [0.2, 0.45]
+radius = [0.0022, 0.0009]
+wander = 0.2
+leaf_angle = 52.0
+leaf_hang = 0.08
+flat = 0.85                        # 1 = leaves and shoots in one plane
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0.1], [0.04, -0.02, 0.5], [0.16, 0.12, 0.9], [0.36, 0.34, 1.0], [0.6, 0.6, 0.88], [0.82, 0.83, 0.56], [0.95, 0.95, 0.25], [1.0, 1.0, 0]] }
+petiole = 0.0035
+fold = [0.04, 0.2]
+sag = [0.02, 0.14]
+under = [0.07, 0.13, 0.05]       # paler or coloured lower side
+veins = [4, 1.1, 1]           # pairs of side veins, lean, strength
+teeth = { count = 9, depth = 0.09, lean = 0.4 }
+
+[individuals]
+height = [6, 12.5]
+crown_radius = [1.9, 3.8]
+trunk_radius = [0.1, 0.2]
+leaf_length = [0.018, 0.029]
+leaf_width = [0.0135, 0.022]
+petiole_length = [0.0025, 0.006]

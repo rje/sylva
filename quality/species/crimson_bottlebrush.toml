@@ -1,0 +1,157 @@
+species = "Melaleuca citrina"
+genus = "Melaleuca"
+name = "Crimson bottlebrush"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Swampy ground, creek banks and damp rocky heath of coastal eastern Australia; planted worldwide in warm gardens and along streets."
+spacing_m = [1.5, 3.0]
+
+[look]
+habit = "A stiff evergreen shrub about as wide as high, 1 to 3 m, with several woody stems, an uneven, rather open outline and wands that end in red brushes. Old or trained plants become a small tree up to about 5 m."
+branching = "Several stems part near the ground and fork often; thin, straight, leafy shoots stand out at all angles and arch a little under the flowers. A shoot grows on through the end of the brush, so old seed cases sit in sleeves down the older wood."
+bark = "Hard, fibrous or papery, grey-brown to brown, lightly furrowed on old stems."
+leaves = "Narrow, broadest at or beyond the middle, 3 to 7 cm long and 5 to 8 mm wide, stiff, with a short point, one midrib and clear side veins; grey-green to dark green, lemon scent when crushed. Crowded all round the shoot in a spiral, almost without stalk. New shoots are silky and pink to coppery."
+flowers_fruit = "Cylindrical brushes 6 to 10 cm long and 4 to 7 cm thick made of hundreds of long crimson stamens with dark or yellow tips; the petals are tiny. A tuft of new leaves sticks out of the end. Afterwards round woody cups of 4 to 7 mm, packed around the stem like beads, for years."
+seasons = "Evergreen. Main bloom October to December at home, April to June by northern months, often a second, weaker one in autumn. Woody seed cases all year."
+recognise = ["crimson cylindrical brushes near the ends of the shoots", "new leaves growing out of the end of a brush", "narrow stiff leaves set all round the shoot", "sleeves of round woody seed cups on old stems"]
+confused_with = "Weeping bottlebrush (Melaleuca viminalis) hangs like a willow and is a tree. Narrow-leaved bottlebrush (Melaleuca linearis) has needle-like leaves. Banksia has larger upright spikes and cone-like fruit."
+
+[build]
+closest = "common_myrtle"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "The brush: hundreds of long thin stamens around a stem that goes on growing beyond it. The sleeve of seed cups sits on last year's wood."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/340437457"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/619527508/large.jpg"
+license = "CC BY 4.0"
+author = "Tim (twan3253)"
+sha256 = "42caffdc4775d842b271221a40b4c4d74487ff2272765a72d5ecbb4cbbd548ef"
+width = 768
+height = 1024
+note = "A wild shrub in bloom: open, uneven outline with crimson brushes over the outside."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/340437457"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/619527523/large.jpg"
+license = "CC BY 4.0"
+author = "Tim (twan3253)"
+sha256 = "b69b90d7b6f8f70e0bc6eea04820eb3b1d4bfb803fc30d7f88b5f9e5da95f181"
+width = 768
+height = 1024
+note = "Nearer view of a flowering shrub: brushes of several ages, grey-green narrow leaves, seed cups on the stems."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/140476727"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/240470945/large.jpg"
+license = "CC BY 4.0"
+author = "Paul Whitington (pmwhitington)"
+sha256 = "816846374e755efc45e37b2a8bd1126d6f7435fab82e385681a0f130e0697c15"
+width = 1024
+height = 789
+note = "Narrow stiff leaves around the shoot, a brush, and the silky bronze new shoot that grows on through its end."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/188112529"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/329138502/large.jpg"
+license = "CC BY 4.0"
+author = "Kerri-Lee Harris (kerrileeharris)"
+sha256 = "cb11cd1dfb0a77afbdb3423a9ccf91dbd88133e9399a8593628d60ec34abfcbb"
+width = 1024
+height = 768
+note = "A single brush: long red stamens with yellow tips, blunt oval outline, tuft of new leaves at the end."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/42455030"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/67410791/large.jpg"
+license = "CC BY 4.0"
+author = "Steve Kerr (steve_kerr)"
+sha256 = "72ec8ed456d5a07cded41b44f363976d98bf851524a7cc146c4ba98c9c2f283e"
+width = 1024
+height = 768
+note = "A bunch of brushes in full bloom, with green seed cups on the stems behind."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/307474042"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/554607260/large.jpg"
+license = "CC BY 4.0"
+author = "John Tann (johntann99)"
+sha256 = "507ee7d7271145155895bab8c6a4112c5398f8bdf27e2a3466a5f1fbf474be9c"
+width = 1024
+height = 576
+note = "Old wood with a tight sleeve of round, open, woody seed cups; fingertip for size."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/19207927"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/29504079/large.jpeg"
+license = "CC0 1.0"
+author = "James Ray (jamesray)"
+sha256 = "027c71fe0f57ac3db8043b2698bc077df775dc5113df1e7ab97864e6b07937bb"
+width = 1024
+height = 768
+note = "Inside of a shrub: dark brown rough stems, narrow leaves in all directions."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Callistemon~citrinus"
+quote = "Stiff erect shrub, usually 1–3 m high."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://en.wikipedia.org/wiki/Melaleuca_citrina"
+quote = "grows to 5 m (20 ft) tall but more usually in the range 1–3 m (3–10 ft) high and wide"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.07
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Callistemon~citrinus"
+quote = "Leaves oblanceolate to narrow-elliptic, 3–7 cm long, 5–8 mm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.008
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Callistemon~citrinus"
+quote = "Leaves oblanceolate to narrow-elliptic, 3–7 cm long, 5–8 mm wide"
+
+[[trait]]
+name = "spike_length"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Callistemon~citrinus"
+quote = "Spikes 6–10 cm long, 40–70 mm diam."
+
+[[trait]]
+name = "spike_diameter"
+unit = "m"
+min = 0.04
+max = 0.07
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Callistemon~citrinus"
+quote = "Spikes 6–10 cm long, 40–70 mm diam."
+
+[[trait]]
+name = "capsule_diameter"
+unit = "m"
+min = 0.004
+max = 0.007
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Callistemon~citrinus"
+quote = "Capsules 4–7 mm diam."

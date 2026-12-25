@@ -1,0 +1,157 @@
+species = "Araucaria heterophylla"
+genus = "Araucaria"
+name = "Norfolk Island pine"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "Native to Norfolk Island in the South Pacific; planted along warm coasts worldwide, where it stands salt wind. A house plant when young."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "A tall, perfectly straight evergreen conifer with a narrow, pointed, very regular outline: level rings of boughs stacked one above the other with open sky between them. Young trees are a plain pyramid; old ones are taller, narrower and denser, still with a clear spire."
+branching = "Each ring has about four to seven boughs (count from the photos), level or slightly rising, turned up a little at the ends. Every bough is a flat, feather-like plate: two rows of cord-like side shoots stand along it, close together and nearly parallel."
+bark = "Grey-brown, rough with small warts and rows of pores, peeling in thin flakes; dark resin beads."
+leaves = "Young shoots carry soft, curved, awl-shaped needles of about 10 to 15 mm. Shoots of grown trees are covered by overlapping, broadly oval scales of 4 to 7 mm by 3 to 6 mm, so that a shoot looks like a braided cord 7 to 10 mm thick. Bright to dark green, no scent of resin."
+flowers_fruit = "Large round seed cones, 7.5 to 14 cm across, upright on short shoots high in the crown, green with spiny scale tips, falling apart when ripe. Male cones 4 to 5 cm long at the ends of the cords."
+seasons = "Evergreen, the same all year; new growth is lighter green. Old side shoots fall whole."
+recognise = ["dead straight trunk with separate, level rings of boughs", "sky visible between the rings right up to the spire", "flat feather-like boughs with parallel cords", "cord-like shoots covered in small scales or soft needles"]
+confused_with = "Cook pine (Araucaria columnaris) is a much narrower column and leans. Monkey puzzle has big, sharp, triangular leaves. Spruces and firs are denser, with separate stiff needles."
+
+[build]
+closest = "silver_fir"
+parts = ["trunk", "needle", "cone"]
+hard = "Evenly spaced rings with gaps between them; flat plates of parallel cords instead of a fir's branched sprays."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/205607166"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/363573301/large.jpeg"
+license = "CC BY 4.0"
+author = "Stella Fish (stellafish)"
+sha256 = "06efbef23255f970eb9904990cf7880a4c8423a18230255fe5ac0f43f4dd1d2e"
+width = 1024
+height = 683
+note = "Several grown trees by the sea: narrow, pointed, regular crowns down to near the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/196800544"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/346449356/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Schoenitz (schoenitz)"
+sha256 = "97e1db667e4c158eedf79369bbf6e228edbda09c9a7f99da104d7b526444ca59"
+width = 768
+height = 1024
+note = "A young tree against a pale sky: the level rings and the gaps between them are clear."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/326930207"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/592201506/large.jpg"
+license = "CC BY 4.0"
+author = "Mitch Van Dyke (mitchvandyke)"
+sha256 = "e32fc94c80b6ea59e11ae9318e8288354cab55c465cfa14a7c3cfd4f54a4aac8"
+width = 485
+height = 1024
+note = "A tree from below its middle: boughs level to slightly rising with raised ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/418195687"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/770455051/large.jpg"
+license = "CC BY 4.0"
+author = "Alesha Teitzel (a_teitzel)"
+sha256 = "5485fc4addbfeee5ce84762f9c38eeaf7885004c32c3db61b20132306fcb2e53"
+width = 576
+height = 1024
+note = "Grey-brown trunk with many small dark warts and fine cross ridges."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/37038652"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/58650756/large.jpeg"
+license = "CC BY 4.0"
+author = "akt2 (akt2)"
+sha256 = "1b00f61b24053241d65f8bd6c61fac0d67ea05cd8ebb7b6407beacf622400751"
+width = 576
+height = 1024
+note = "Side shoots of a bough: parallel cords covered in soft curved needles."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/203749504"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/360001418/large.jpg"
+license = "CC BY 4.0"
+author = "Sagnik Dutta Roy (reishisagnik)"
+sha256 = "6f2094ad4624abd9f9ddd0333f712f2b00702927416ffdc17fddae0ee2ddbb33"
+width = 771
+height = 1024
+note = "The underside of a bough: two rows of close, parallel cords along a yellow-brown axis."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/326930207"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/592201685/large.jpg"
+license = "CC BY 4.0"
+author = "Mitch Van Dyke (mitchvandyke)"
+sha256 = "b25573e15da82c103032f9f84394b94ee733a75c3663d4ba135ef85f27067701"
+width = 485
+height = 1024
+note = "One old shoot in a hand: broad overlapping scales, like a braided cord."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.0
+max = 70.0
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Araucaria~heterophylla"
+quote = "Tree to 70 m tall with trunk to 2 m diam. [the lower end is the planted height, 60 to 80 ft, given by https://plants.ces.ncsu.edu/plants/araucaria-heterophylla/]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 3.6
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/araucaria-heterophylla/"
+quote = "Width: 12 ft. 0 in. - 20 ft. 0 in."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.4
+max = 2.0
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Araucaria~heterophylla"
+quote = "Tree to 70 m tall with trunk to 2 m diam. [the lower end is the usual bole, 40 - 60cm, given by https://tropical.theferns.info/viewtropical.php?id=Araucaria+heterophylla]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Araucaria_heterophylla"
+quote = "10–15 mm (0.4–0.6 in) long, about 1 mm (0.04 in) thick ... 5–10 mm (0.2–0.4 in) long and variably 2–4 mm (0.1–0.2 in) broad"
+
+[[trait]]
+name = "scale_width"
+unit = "m"
+min = 0.003
+max = 0.006
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Araucaria~heterophylla"
+quote = "Mature leaves in imbricate series encircling stems, broadly ovate, 4–7 mm long, 3–6 mm wide"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.075
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Araucaria_heterophylla"
+quote = "10–12 cm (4–5 in) long and 12–14 cm (5–6 in) diameter [the lower end is from PlantNET: 7.5–10 cm long, 8–10 cm diam.]"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.08
+max = 0.14
+source = "https://en.wikipedia.org/wiki/Araucaria_heterophylla"
+quote = "10–12 cm (4–5 in) long and 12–14 cm (5–6 in) diameter [the lower end is from PlantNET: 7.5–10 cm long, 8–10 cm diam.]"

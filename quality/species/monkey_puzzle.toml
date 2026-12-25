@@ -1,0 +1,149 @@
+species = "Araucaria araucana"
+genus = "Araucaria"
+name = "Monkey puzzle"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Volcanic slopes and ridges of the Andes in south-central Chile and Argentina, in pure stands or above southern beech; a park tree in Britain and western Europe."
+spacing_m = [6.0, 12.0]
+
+[look]
+habit = "An evergreen conifer unlike any other. Old trees have a bare, straight, pillar-like trunk with a wide, flat to domed parasol of boughs at the top. Young trees are a wide, open pyramid with boughs to the ground."
+branching = "Boughs stand in rings, long and little divided, level or drooping in old trees with upturned ends; they carry a few long, rope-like branchlets in the outer part, each clothed all round in leaves and tapering very little."
+bark = "Grey to reddish brown, very thick, cracked into irregular plates like a tortoise shell on old trees; smooth with rings of leaf scars on younger ones. The foot swells into roots like an elephant's leg."
+leaves = "Hard, flat, triangular blades, 2.5 to 6 cm long and 1 to 3 cm wide at the base, without a stalk, with a sharp brown point, overlapping in tight spirals all round the shoot. Shiny dark green with a yellowish edge; they live for many years and clothe even thick boughs."
+flowers_fruit = "Male and female trees. Female cones are upright balls of 12 to 20 cm, green with golden spines, that fall apart to drop big edible seeds. Male cones are brown and sausage-shaped at the ends of the shoots."
+seasons = "Evergreen, the same all year; new shoot ends are lighter green in early summer."
+recognise = ["parasol of long, rope-like boughs on a bare pillar trunk", "thick shoots armoured with sharp, triangular, overlapping leaves", "bark in plates like a tortoise shell", "few, long, hardly divided branches in rings"]
+confused_with = "Paraná pine (Araucaria angustifolia) has narrower, softer, looser leaves and a flat candelabra crown. Bunya pine (Araucaria bidwillii) has glossy leaves in two rows and a rounder dome. Norfolk Island pine has thin cords with tiny scales."
+
+[build]
+closest = "silver_fir"
+parts = ["trunk", "leaf", "cone"]
+hard = "Rope-like shoots covered in thousands of rigid triangular blades, with boughs in rings only near the top. Young trees keep boughs to the ground, so young and old have different shapes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/37681453"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59786970/large.jpg"
+license = "CC BY 4.0"
+author = "Nelson Atencio (nelsonatencio)"
+sha256 = "7093593df28eae88d365d2f6ac9b76a442626bd0d20fde5f95844b817956aae1"
+width = 1024
+height = 768
+note = "Old trees on a rocky ridge: bare trunks and flat to domed parasol crowns."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/258617653"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/464049727/large.jpeg"
+license = "CC BY 4.0"
+author = "Joey Santore (joeysantore)"
+sha256 = "3da0107ced9b39dd6f567d8f5fa3bc485cfb9377b6e0b6c6093d65200f6b95b2"
+width = 1024
+height = 683
+note = "A stand of old trees: straight pillars, drooping rope-like boughs at the top."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/258610838"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/464034096/large.jpeg"
+license = "CC BY 4.0"
+author = "Joey Santore (joeysantore)"
+sha256 = "1d8f0b64f770bdbe08175e18960785290a6d98dbf98c1eb6a1f1b548083e54b7"
+width = 1024
+height = 683
+note = "A young tree in mist: open pyramid of upturned rope-like branches down to the ground."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/259455222"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/465752066/large.jpeg"
+license = "CC BY 4.0"
+author = "Joey Santore (joeysantore)"
+sha256 = "72d363c7d602dcc8f794b591c758974afae7c232dbb0e6e450d4ed6ccfdcdd7b"
+width = 683
+height = 1024
+note = "Lower trunk: reddish brown plates like a tortoise shell, root foot."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/11431429"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/16303515/large.jpg"
+license = "CC BY 4.0"
+author = "Francisco E. Fonturbel (fonturbel)"
+sha256 = "4fe28f66dfc8252b2e20093b0af76073f692a21044482f7dc43511b258946fc2"
+width = 768
+height = 1024
+note = "Close view of thick old plates with grey sides."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/222563747"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/394260901/large.jpeg"
+license = "CC BY 4.0"
+author = "Nolan Exe (fern_friend)"
+sha256 = "b9c1a9544e77d5b9d56d070f35ff18a4de78fe195b1070285b90d816a4bd4da4"
+width = 1024
+height = 768
+note = "Tip of a shoot: hard, shiny, triangular leaves with yellow edges and brown points."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/222563747"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/394260894/large.jpeg"
+license = "CC BY 4.0"
+author = "Nolan Exe (fern_friend)"
+sha256 = "6102ffbd3a1a74ab0fd49282aef7cd7fa6a24917d52f8e89abc5445aac9f8946"
+width = 1024
+height = 768
+note = "Several shoots, each a thick rope of leaves standing out all round."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 14.0
+max = 40.0
+source = "https://en.wikipedia.org/wiki/Araucaria_araucana"
+quote = "grows to a height of 30–40 m (98–131 ft) and a trunk diameter of 1–1.5 m (3.3–4.9 ft) [the lower end is a planted tree, 50 to 80 ft, given by https://plants.ces.ncsu.edu/plants/araucaria-araucana/]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 1.2
+source = "https://www.treesandshrubsonline.org/articles/araucaria/araucaria-araucana/"
+quote = "trees might exceed 25 m height × 1.2 m dbh but elsewhere it is usually c . 17–22 m × 0.6–1 m dbh"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.0
+max = 9.2
+source = "https://plants.ces.ncsu.edu/plants/araucaria-araucana/"
+quote = "Width: 20 ft. 0 in. - 30 ft. 0 in."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.025
+max = 0.06
+source = "https://www.treesandshrubsonline.org/articles/araucaria/araucaria-araucana/"
+quote = "Leaves 2.5–6 cm, sessile, triangular-ovate, leathery, rigid, spine-tipped"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Araucaria_araucana"
+quote = "triangular, 3–4 cm (1+1⁄4–1+1⁄2 in) long, 1–3 cm (1⁄2–1+1⁄4 in) broad at the base"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.12
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Araucaria_araucana"
+quote = "are globose, large, 12–20 cm"

@@ -1,0 +1,205 @@
+# Cape Aloe (Aloe ferox). One stout stem in a coat of dry leaves, a rosette of big thorny blue-green leaves, a candelabrum of red spikes in winter.
+# Sizes come from the sources in quality/species/cape_aloe.toml. The parts and what grows on them are in [assembly].
+# Units: metres, degrees, linear RGB [0..1].
+id = "cape_aloe"
+display_name = "Cape Aloe (Aloe ferox)"
+family = "succulent"
+solver = "palm"
+default_seed = 27901
+season = "winter"
+accent_roughness = 0.5
+
+[growth]
+height = 2.6
+crown_radius = 0.8
+crown_base = 0.0
+trunk_radius = 0.12
+exposed_roots = 0
+
+[wind]
+sway = 0.01
+rate = 0.4
+gust = 0.2
+
+[bark]
+style = "fibrous_fern"
+base_color = [0.12, 0.09, 0.065]
+crevice_color = [0.06, 0.045, 0.035]
+upper_color = [0.14, 0.1, 0.07]
+roughness = 0.88
+
+[foliage]
+leaf_shape = "rhododendron_oblong" # only names the texture
+deciduous = false
+leaf_length = 0.7
+leaf_width = 0.135
+twig_length = 0.86
+summer_color = [0.135, 0.205, 0.135]
+spring_color = [0.135, 0.205, 0.135]
+autumn_color = [0.135, 0.205, 0.135]
+sss_color = [0.219, 0.317, 0.219]
+roughness = 0.5
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [2.05, 3.9]
+leaf_length = [0.58, 0.88]
+leaf_width = [0.115, 0.152]
+trunk_width = [0.13, 0.2]
+
+[assembly]
+veins = "plain"
+seedling = 0.25
+[[assembly.part]]
+name = "plant"
+grows = [{ part = "trunk", arrange = "ground", count = [[1, 1]], raise = [-0.05, -0.05], lean = [0, 4] }]
+
+[[assembly.part]]
+name = "trunk"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 1.25
+width = 0.165
+outline = [[0.0, 1.2], [0.08, 1.0], [0.9, 1.0], [0.97, 0.85], [1.0, 0.45]]
+lumps = [0.06, 4]
+wiggle = 1
+sides = 24
+rings = 30
+color = [0.12, 0.09, 0.065]
+grows = [
+  { part = "dry", count = [[120, 135]], from = 0.05, to = 0.89, lean = [132, 164], size = [0.7, 1.0], sink = 0.25, jitter = 0.8, inherit = false },
+  { part = "leaf", count = [[50, 56]], from = 0.84, to = 1.0, lean = [6, 108], ease = 0.85, size = [0.62, 1.0], sink = 0.35, jitter = 0.35, inherit = false },
+  { part = "stalk", arrange = "tip", count = [[1, 1]], lean = [2, 6], sink = 0.6, age = 0.6, seasons = ["winter"], inherit = false },
+]
+
+[[assembly.part]]
+name = "leaf"
+shape = "blade"
+variants = 9
+length = 0.70
+width = 0.135
+uneven = 0.35
+outline = [[0.0, 1.15], [0.1, 1.05], [0.35, 0.90], [0.65, 0.58], [0.88, 0.24], [1.0, 0.03]]
+thickness = [[0.0, 0.24], [0.4, 0.22], [0.8, 0.18], [1.0, 0.08]]
+hollow = [95, 62]
+curl = [34, 16]
+sides = 18
+rings = 26
+color = [0.140, 0.215, 0.140]
+old_color = [0.165, 0.190, 0.105]
+foot_color = [0.25, 0.30, 0.19]
+foot_to = 0.10
+tip_color = [0.27, 0.12, 0.06]
+tip_from = 0.86
+edge_color = [0.26, 0.13, 0.07]
+edge = 0.035
+mottle = 0.12
+grows = [
+  { part = "tooth", arrange = "margins", spacing = 0.017, from = 0.05, to = 0.95, lean = [-12, -12], sink = 0.01, jitter = 0.3, size = [0.7, 1.0], bake = true },
+  { part = "prick", arrange = "surface", count = [[26, 34]], from = 0.08, to = 0.85, lean = [0, 15], sink = 0.03, jitter = 0.9, bake = true },
+]
+
+[[assembly.part]]
+name = "tooth"
+shape = "stem"
+material = "flesh"
+length = 0.0062
+width = 0.0048
+outline = [[0.0, 1.0], [1.0, 0.1]]
+sides = 5
+rings = 2
+color = [0.27, 0.075, 0.035]
+
+[[assembly.part]]
+name = "prick"
+shape = "stem"
+material = "flesh"
+length = 0.0042
+width = 0.0034
+outline = [[0.0, 1.0], [1.0, 0.1]]
+sides = 4
+rings = 2
+color = [0.25, 0.075, 0.035]
+
+# Dead leaves that stay on the stem.
+[[assembly.part]]
+name = "dry"
+shape = "blade"
+material = "bark"
+variants = 7
+length = 0.40
+width = 0.070
+uneven = 0.9
+outline = [[0.0, 1.3], [0.12, 1.0], [0.5, 0.62], [0.85, 0.25], [1.0, 0.04]]
+thickness = [[0.0, 0.16], [1.0, 0.14]]
+hollow = [120, 150]
+curl = [-34, 30]
+sides = 8
+rings = 10
+color = [0.23, 0.155, 0.095]
+old_color = [0.15, 0.130, 0.110]
+tip_color = [0.15, 0.10, 0.07]
+mottle = 0.4
+
+[[assembly.part]]
+name = "stalk"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.62
+width = 0.040
+outline = [[0.0, 1.0], [1.0, 0.7]]
+sides = 14
+rings = 10
+color = [0.17, 0.11, 0.065]
+grows = [
+  { part = "raceme", arrange = "tip", count = [[1, 1]], sink = 0.4, inherit = false },
+  { part = "arm", count = [[5, 7]], from = 0.42, to = 0.92, turn = 137.5, lean = [42, 64], size = [0.75, 1.0], sink = 0.5, jitter = 0.3, inherit = false },
+]
+
+# Side arms turn up, so that all spikes stand upright side by side.
+[[assembly.part]]
+name = "arm"
+shape = "stem"
+material = "leaf"
+variants = 0
+length = 0.31
+width = 0.026
+curl = [42, 58]
+outline = [[0.0, 1.0], [1.0, 0.85]]
+sides = 10
+rings = 9
+color = [0.17, 0.11, 0.065]
+grows = [{ part = "raceme", arrange = "tip", count = [[1, 1]], size = [0.78, 0.95], sink = 0.4, upright = 0.8, inherit = false }]
+
+[[assembly.part]]
+name = "raceme"
+shape = "stem"
+material = "leaf"
+variants = 4
+length = 0.56
+width = 0.020
+uneven = 0.4
+outline = [[0.0, 1.0], [0.8, 0.8], [1.0, 0.35]]
+sides = 8
+rings = 12
+color = [0.24, 0.10, 0.05]
+grows = [{ part = "bloom", count = [[330, 350]], from = 0.05, to = 1.0, lean = [30, 112], ease = 0.4, size = [0.45, 1.0], sink = 0.15, jitter = 0.3, bake = true }]
+
+[[assembly.part]]
+name = "bloom"
+shape = "stem"
+material = "flesh"
+length = 0.033
+width = 0.0108
+outline = [[0.0, 0.35], [0.15, 0.62], [0.55, 1.0], [0.85, 0.85], [1.0, 0.4]]
+sides = 6
+rings = 5
+color = [0.64, 0.045, 0.018]
+old_color = [0.74, 0.15, 0.022]
+foot_color = [0.48, 0.05, 0.02]
+foot_to = 0.15
+tip_color = [0.33, 0.07, 0.025]
+tip_from = 0.88

@@ -1,0 +1,160 @@
+species = "Aloe ferox"
+genus = "Aloe"
+name = "Cape aloe"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Rocky hillsides, thornveld and dry bush of the southern and eastern Cape in South Africa; planted in dry gardens."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "One stout, upright, unbranched stem, usually 2 to 4 m with its flowers, thickly clothed in old dry leaves, with a single big rosette of fleshy leaves at the top. In winter a candelabrum of upright red spikes stands above it."
+branching = "The stem does not branch. The flower stalk rises from the middle of the rosette and carries five to eight, at most twelve, side arms that curve up so that all spikes stand side by side."
+bark = "The stem is hidden under a coat of grey-brown, shrunken, hanging dead leaves; where they have fallen, near the ground, it is grey and ringed."
+leaves = "50 to 60 in a dense rosette, thick, boat-shaped, tapering to a point, up to 1 m long and 15 cm wide at the base, dull grey-green to blue-green, often reddish. Margins have sharp red-brown teeth of about 6 mm; young plants and some old ones also have thorns on both faces."
+flowers_fruit = "Dense, upright, cylindrical spikes of 50 to 80 cm with hundreds of narrow tubes of about 3 cm, scarlet to orange, opening from the bottom up, with darker stamens sticking out. Then rows of upright, dry capsules."
+seasons = "Evergreen. Blooms May to August at home, the southern winter, which is November to February by northern months. Leaves turn redder in drought and cold."
+recognise = ["single unbranched stem in a coat of dead leaves", "one big rosette of thorny, boat-shaped leaves", "candelabrum of upright, dense red-orange spikes in winter", "red-brown teeth along the leaf edges"]
+confused_with = "Candelabra aloe (Aloe arborescens) is a branched shrub with one spike per stalk. Mountain aloe (Aloe marlothii) has spikes that lie almost level. Aloe vera is stemless with yellow flowers."
+
+[build]
+closest = "aloe_vera"
+parts = ["trunk", "leaf", "spine", "flower"]
+hard = "A coat of dead leaves around the stem and a branched flower stalk whose arms all turn upright."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/359034353"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/655016432/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "8d381b7ea01415130d42ab7cb2cddc9bf1e3efe30d1bd20982e91139d3506567"
+width = 684
+height = 1024
+note = "Two plants on a slope: dead-leaf coat, big rosette, upright red spikes."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/301468316"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/543247281/large.jpg"
+license = "CC BY 4.0"
+author = "Henry de Lange (henrydelange)"
+sha256 = "c5ff9de80f6a97819dc2c63b13dce7f27c7074ecbdff1046cfa80c1fa17b23c6"
+width = 1024
+height = 1024
+note = "A tall plant: long stem wholly clothed in dry leaves, small candelabrum on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/150329078"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/259191672/large.jpg"
+license = "CC0 1.0"
+author = "Klaus Wehrlin (klauswehrlin)"
+sha256 = "21348a92794c576b0d46824a8b80455ff5249b91c70c493f6b5c1ef061569bca"
+width = 768
+height = 1024
+note = "A flowering plant in the bush, five to seven spikes close together."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/188598834"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/330158670/large.jpeg"
+license = "CC0 1.0"
+author = "cgmayers (cgmayers)"
+sha256 = "762ff899d62c108e3f9cd59b9ba8c3b725b8f1216b0576ce748808f5355916d3"
+width = 1024
+height = 1024
+note = "Unbranched stems of several plants on a hill, thick coats of dead leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/181187423"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/315735758/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Nicola van Berkel (nicky)"
+sha256 = "3fe26fd8e95f5b233a7de84fa77ddea547eb340607c596504627c2269f29aed1"
+width = 1024
+height = 768
+note = "Pale grey-green rosette with red-brown thorns on edges and faces; seed stalk in the middle."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/37486360"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59435077/large.jpeg"
+license = "CC BY 4.0"
+author = "Jeremy Gilmore (jeremygilmore)"
+sha256 = "27f6d79357ae66de0a5e32b0d2755fa58008175bfba62b81f29291259a2bddf5"
+width = 1024
+height = 768
+note = "Leaf edges with close, sharp, red-brown teeth."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/11049024"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15594672/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "95522a1e64c0826726da7787f5cb9d6afffa0a467a0cd13dd99b39daa0fb0b7d"
+width = 1024
+height = 683
+note = "Upright, dense, dark red spikes above the leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/10999043"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/15497613/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Brian du Preez (mr_fab)"
+sha256 = "acf695a97e88b5728e903b78b719f04f802f80fd77c4917a4acb21da2dfdfe05"
+width = 1024
+height = 682
+note = "Open orange flowers with dark stamens sticking out."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 2.0
+max = 5.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Aloe+ferox"
+quote = "grows from 2 - 4 metres tall, occasionally to 5 metres"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.5
+max = 1.0
+source = "https://tropical.theferns.info/viewtropical.php?id=Aloe+ferox"
+quote = "rosette of 50 - 60 erect to spreading leaves that can each be up to 100cm long and 15cm wide at their base [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.1
+max = 0.16
+source = "https://treesa.org/aloe-ferox/"
+quote = "Each thick, succulent, fleshy and strongly upward pointing Leaf is up to 1m long and 16cm wide [the lower end is judged from the photos]"
+
+[[trait]]
+name = "leaf_count"
+unit = "count"
+min = 50
+max = 60
+source = "https://tropical.theferns.info/viewtropical.php?id=Aloe+ferox"
+quote = "rosette of 50 - 60 erect to spreading leaves"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.5
+max = 0.8
+source = "https://en.wikipedia.org/wiki/Aloe_ferox"
+quote = "up to eight very dense, cylindrical, symmetrical, 50–80 cm racemes"
+
+[[trait]]
+name = "tooth_length"
+unit = "m"
+min = 0.004
+max = 0.007
+source = "https://en.wikipedia.org/wiki/Aloe_ferox"
+quote = "6mm reddish-brown teeth [the range around it is judged from the photos]"

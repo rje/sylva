@@ -1,0 +1,160 @@
+species = "Phormium tenax"
+genus = "Phormium"
+name = "New Zealand flax (harakeke)"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Swamps, river banks, damp open ground and coastal cliffs all over New Zealand; a garden plant in mild climates."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "A huge, bold clump of stiff, sword-like leaves, 1 to 3 m long, standing nearly upright in the middle and leaning out at the rim, with dark flower masts that rise far above them, up to 3 to 5 m."
+branching = "Leaves rise in flat fans from thick underground stems, many fans side by side. The flower stems are straight, leafless, 2 to 3 cm thick, with short side branches in two rows toward the top."
+bark = "No woody trunk. Flower stems are smooth, dark reddish to blackish, and stay standing as black, woody poles after the seed is shed."
+leaves = "Sword-shaped, folded along the middle and pressed together at the base, 1 to 3 m long and 4 to 10 cm wide, tough and leathery, dull green above, bluish below, with a thin orange, red or black line along the edge. Tips split with age and some bend over."
+flowers_fruit = "Dull red, curved, upright tubes, 3 to 5 cm long, on one side of short branches, with orange stamens sticking far out. Then upright, three-sided pods, 4.5 to 10 cm long, green, later black, that split and stay on."
+seasons = "Evergreen. Blooms November to January at home, May to July by northern months; black pods from late summer through winter."
+recognise = ["giant fans of stiff, folded, sword-like leaves", "tall dark masts far above the leaves", "dull red tube flowers with orange stamens", "upright black pods that stay all winter"]
+confused_with = "Mountain flax (Phormium colensoi) is smaller, droops, and has hanging, twisted pods. Yuccas have rosettes on a stem and white bells. Bulrushes and irises are thinner and softer."
+
+[build]
+closest = "yellow_iris"
+parts = ["leaf", "stem", "flower", "fruit"]
+hard = "Size and stiffness of the leaves: folded, thick at the base, standing in fans; flowers all on the upper side of two-ranked branches."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/22922336"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/35530361/large.jpeg"
+license = "CC BY 4.0"
+author = "Chris Ecroyd (chrise)"
+sha256 = "fa98075b7a6ed2f8d2d83122817008cc4f885c46e5ff39774ce69a8fa277abb6"
+width = 768
+height = 1024
+note = "A clump by the sea with several dark masts of pods."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/211422943"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/373793499/large.jpg"
+license = "CC BY 4.0"
+author = "Emily Roberts (emily_r)"
+sha256 = "db6c762feecac90567ab74c13dd6830edfa8c19784bf6491f784bbf6df62f47a"
+width = 768
+height = 1024
+note = "Tall, stiff, nearly upright leaves in fans."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/243554931"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/434311617/large.jpeg"
+license = "CC0 1.0"
+author = "jstarspots (jstarspots)"
+sha256 = "10489c4b31675e851aed65edfc056c9c7ab6afcbe76c81cb2f40186cd6246c5f"
+width = 768
+height = 1024
+note = "A round clump by a river with four masts."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/252830712"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/452637661/large.jpeg"
+license = "CC BY 4.0"
+author = "Alice Shanks (alice_shanks)"
+sha256 = "49b8575a1b98bc675e8da0c7f72e0204fad060068a3f81df62e55ba27452d9f1"
+width = 1024
+height = 768
+note = "Dull red curved flower tubes on the upper side of a branch, dark stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/192313299"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/337575311/large.jpg"
+license = "CC BY 4.0"
+author = "Duncan Cunningham (duncanmc42)"
+sha256 = "1274221163fac61a9f1d29a8cb8606b3aeb1146285544dbaadecce01bdfb1f21"
+width = 1024
+height = 769
+note = "Open flowers: dark red tubes, yellow-green inner lobes, orange stamens."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/277895413"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/498984726/large.jpeg"
+license = "CC BY 4.0"
+author = "Brett Sandford (bylsand)"
+sha256 = "bf496438e642f63b692a32c6110c44795deb8a346083b590ec98d24b42704827"
+width = 768
+height = 1024
+note = "Broad folded leaves with a thin dark orange edge, and a dark stem between them."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/338064678"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/614704402/large.jpg"
+license = "CC BY 4.0"
+author = "spacegecko (spacegecko)"
+sha256 = "412084bde561ebd038e24285c6e307d8077d9b94eef747a731c351eb3fc21487"
+width = 683
+height = 1024
+note = "A mast with dark upright pods in rows."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/37497263"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/59453998/large.jpeg"
+license = "CC BY 4.0"
+author = "Татьяна Максимова (naturalist25051)"
+sha256 = "2565956b8b5baa72d6bf8a271acd7b6c3e11463a9a6f6dcf741dd9c65f0a7ac9"
+width = 768
+height = 1024
+note = "Old open pods on a mast above the leaves."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.0
+max = 5.0
+source = "https://www.nzpcn.org.nz/flora/species/phormium-tenax/"
+quote = "Stout liliaceous herb, 1-5(-6) m tall."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 1.0
+max = 3.0
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Phormium~tenax"
+quote = "Leaves stiff, erect or slightly spreading, 1–2(-3) m long, 4–10 cm wide, glaucous"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.1
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Phormium~tenax"
+quote = "Leaves stiff, erect or slightly spreading, 1–2(-3) m long, 4–10 cm wide, glaucous"
+
+[[trait]]
+name = "flower_length"
+unit = "m"
+min = 0.025
+max = 0.05
+source = "https://www.nzpcn.org.nz/flora/species/phormium-tenax/"
+quote = "Flowers 25-50 mm long, tubular, predominantly dull red"
+
+[[trait]]
+name = "scape_diameter"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://www.nzpcn.org.nz/flora/species/phormium-tenax/"
+quote = "Peduncle 20-30 mm diam."
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.045
+max = 0.09
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Phormium~tenax"
+quote = "4.5–9 cm long, blackish at maturity"

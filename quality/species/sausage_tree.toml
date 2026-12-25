@@ -1,0 +1,152 @@
+species = "Kigelia africana"
+genus = "Kigelia"
+name = "Sausage tree"
+biome = "tropical"
+layer = "canopy"
+tree = true
+habitat = "River banks, flood plains and moist savanna across tropical and southern Africa; planted in parks in warm countries."
+spacing_m = [10.0, 18.0]
+
+[look]
+habit = "A stout tree with a short, thick, often fluted trunk and a wide, dense, rounded crown that nearly touches the ground in the open. Huge grey-brown, sausage-shaped fruits hang below it on long cords."
+branching = "The trunk parts low into a few thick, spreading, twisted limbs, which divide into blunt, thick twigs with big leaf scars. Leaves crowd at the ends of the twigs."
+bark = "Grey to brown, smooth when young, later flaking in small, thin, roundish plates."
+leaves = "In whorls of three, feathered, 30 to 50 cm long with three to six pairs of leaflets and one at the end. Leaflets oval, 7 to 20 cm by 4 to 12 cm, stiff and leathery, rough as sandpaper, bright green above, paler below."
+flowers_fruit = "Loose hanging sprays on cords of up to several metres; flowers cup-shaped, up to 15 cm across, crinkled, dark maroon with yellowish veins outside, opening at night. Fruit a heavy, woody, grey-brown sausage, 30 to 100 cm long and up to 18 cm thick, hanging on a long cord for months."
+seasons = "Evergreen where it rains all year, leafless for a short time after a long dry season. Flowers in the late dry season, August to October at home, February to April by northern months; fruits hang most of the year."
+recognise = ["huge sausage-shaped fruits on long cords", "dark maroon, crinkled cup flowers on hanging sprays", "broad dense crown on a short thick trunk", "big, stiff, feathered leaves in whorls at the twig ends"]
+confused_with = "Baobab has hand-shaped leaves, a far thicker trunk and shorter, velvety fruit. Marula and false ash trees have similar feathered leaves but small round or pod fruit."
+
+[build]
+closest = "mango_tree"
+parts = ["trunk", "leaf", "leaflet", "flower", "fruit"]
+hard = "Fruit of up to 10 kg on cords of a metre and more that must hang straight down, whatever way the twig points."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/324456935"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/587131995/large.jpg"
+license = "CC0 1.0"
+author = "dune_ninja (dune_ninja)"
+sha256 = "5bc01d29dec9118bd58a4817696689d3fba88c0d9be646b2c36a65510abf824c"
+width = 1024
+height = 683
+note = "A dense, dome-shaped crown on a short trunk in open ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/84881514"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/139556422/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "d9497a13e8b3ad738cb1128a416fd08890d0b7ae45b77a0e01a3d9478f540ca3"
+width = 1024
+height = 683
+note = "A wide old tree with foliage to near the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/42574994"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/67606636/large.jpg"
+license = "CC BY 4.0"
+author = "Diogo Luiz (diogoluiz)"
+sha256 = "e1557e29866a4daa5460c91372e3fab8e218caab720e511dcfd331590610455d"
+width = 1024
+height = 682
+note = "Flat, broad crown with many twisted limbs and fruits hanging around its edge."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/324456935"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/587132007/large.jpg"
+license = "CC0 1.0"
+author = "dune_ninja (dune_ninja)"
+sha256 = "7e284ac6d62f97517e36c0499e142b59b1ebf058190acb744574ca879186c4d9"
+width = 1024
+height = 683
+note = "Grey-brown trunk with shallow hollows and small thin flakes."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/104627822"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/175357695/large.jpeg"
+license = "CC BY 4.0"
+author = "Wynand Uys (wynand_uys)"
+sha256 = "2bef46b647265878a57f75e97d3b5d905d3e8e41f3fc70da8bcfb6a50e20bd53"
+width = 1024
+height = 816
+note = "Feathered leaves in whorls at the end of a twig, oval leaflets."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/135879593"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/231820612/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Tony Rebelo (tonyrebelo)"
+sha256 = "c2610b0c315bf4b09651f730bcb728782ec4fa34c30774c021f75770942bc3e2"
+width = 1024
+height = 850
+note = "A dark red, crinkled flower on its curved stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/403849063"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/741552070/large.jpg"
+license = "CC BY 4.0"
+author = "Harshjeet Singh Bal (balharsh)"
+sha256 = "ce1d22da9a7fe3dda420ba6bb6d63806faf4e36d07f18ed9ed617ee82d371451"
+width = 768
+height = 1024
+note = "Fruits close up: grey-brown, dotted sausages on cords."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/231995078"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/412112284/large.jpeg"
+license = "CC BY 4.0"
+author = "Octavianti Shanna (octavianti)"
+sha256 = "7d680465ac82c36ddcc437a887828730b006ea3c7814c8ee329c8797250b0ed7"
+width = 1024
+height = 1024
+note = "Inside of a crown: pale fruits hanging on long cords between bare limbs."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 9.0
+max = 25.0
+source = "https://treesa.org/kigelia-africana/"
+quote = "often up to 9m high but does reach 15m high and may reach 25m high in Zimbabwe"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.07
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Kigelia"
+quote = "7–20 cm (2.8–7.9 in) long and 4–12 cm (1.6–4.7 in) wide"
+
+[[trait]]
+name = "leaflet_width"
+unit = "m"
+min = 0.04
+max = 0.12
+source = "https://en.wikipedia.org/wiki/Kigelia"
+quote = "7–20 cm (2.8–7.9 in) long and 4–12 cm (1.6–4.7 in) wide"
+
+[[trait]]
+name = "leaflet_pairs"
+unit = "count"
+min = 3
+max = 6
+source = "https://en.wikipedia.org/wiki/Kigelia"
+quote = "three to six pairs of opposite leaflets"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Kigelia"
+quote = "from 30 to 100 cm (12 to 39 in) long and up to 18 cm (7.1 in) diameter"

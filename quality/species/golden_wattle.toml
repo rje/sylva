@@ -1,0 +1,138 @@
+species = "Acacia pycnantha"
+genus = "Acacia"
+name = "Golden wattle"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Dry open eucalypt woodland, heath and scrub of south-eastern Australia, on poor stony or sandy soils."
+spacing_m = [3.0, 6.0]
+
+[look]
+habit = "A small evergreen tree or tall shrub with a short dark trunk, often leaning or parting low, under a loose rounded crown of drooping foliage. In the open the crown reaches almost to the ground; between other trees it is a thin pole with a small top."
+branching = "A few ascending limbs part low and break into many thin, spreading twigs whose ends hang under the leaves. Young twigs are reddish to brown, smooth, without thorns."
+bark = "Dark brown to grey. Smooth on young stems and limbs, rougher and shallowly furrowed on old trunks."
+leaves = "Not true leaves but flattened leaf stalks (phyllodes): sickle-shaped, broadest beyond the middle, 8 to 20 cm long and 5 to 35 mm wide, leathery, shiny mid to dark green on both sides, with one clear midrib and a pale edge. They hang from a very short stalk, alternate on the twig."
+flowers_fruit = "Bright golden-yellow fluffy balls of 6 to 10 mm, each made of 40 to 80 tiny flowers, strung in loose sprays from the leaf bases, so many that a tree in full bloom turns yellow. Afterwards flat, narrow, hanging pods of 5 to 14 cm, beaded over the seeds, green then brown."
+seasons = "Evergreen. Blooms in late winter and spring of its home (July to October), which is January to April by northern months. Pods ripen in early summer. Little change in the leaves over the year."
+recognise = ["golden mass of small fluffy balls over the whole crown in spring", "hanging, sickle-shaped, leathery green blades instead of feathery leaves", "small tree with a short dark trunk that parts low", "flat beaded pods in bunches"]
+confused_with = "Silver wattle (Acacia dealbata) has fine, feathery grey-green leaves. Coastal wattle (Acacia longifolia) has its yellow flowers in finger-like spikes, not balls. A young gum tree has similar hanging leaves but white flowers and shedding bark."
+
+[build]
+closest = "blue_gum"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The flower balls: thousands of 6 to 10 mm balls must read as gold from far away without millions of triangles. No published trunk thickness or crown width was found, so both are judged from the photos."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/131548762"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/223885504/large.jpeg"
+license = "CC0 1.0"
+author = "insiderelic (insiderelic)"
+sha256 = "e8e345bb04dee1618e4e2211445d754aa54161ef9c76b30e8829375b5dc63f28"
+width = 768
+height = 1024
+note = "An old, broad shrub-like tree in full bloom: the whole crown is a golden mass down to the grass."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/30295399"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/47322821/large.jpeg"
+license = "CC BY 4.0"
+author = "Cobi Calyx (cobic)"
+sha256 = "8c5c0de58b7303500a95b3095fc7e1059d7f64167ad2994deba192405f47a0bb"
+width = 768
+height = 1024
+note = "A small tree with a short dark trunk at the start of the bloom; dense hanging foliage, flower sprays near the outside."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/129792168"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/220620721/large.jpg"
+license = "CC BY 4.0"
+author = "T. Hammer (thammer)"
+sha256 = "e2f8c380737dee716d3138b49a21ff3822b03003ac7d6ffc3bf1268fb26c88d5"
+width = 683
+height = 1024
+note = "Long sickle-shaped blades with one midrib and a pale edge, flower balls in sprays from their bases."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/167347952"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/289888754/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "Nicola van Berkel (nicky)"
+sha256 = "8869bf2603a83635088090fa84450660558ad30c58fd837ef6097573d29e389b"
+width = 1024
+height = 768
+note = "Broad blades of a young plant on red stems."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/187216130"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/327354654/large.jpeg"
+license = "CC0 1.0"
+author = "insiderelic (insiderelic)"
+sha256 = "70a28823ed42c7ea440d524f39e995c9a6b28cd08eff2e8ef403981da29587da"
+width = 576
+height = 1024
+note = "Dark brown, slightly rough bark of the limbs and the stem; also a bunch of beaded green pods."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/129792168"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/220620739/large.jpg"
+license = "CC BY 4.0"
+author = "T. Hammer (thammer)"
+sha256 = "351884b93ec8ba5fab0e70036551b67b9325264096d58b1ef4bac619276d41ff"
+width = 1024
+height = 683
+note = "Flower balls close up: round, fluffy, golden, open ones about twice as wide as those in bud."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 8.0
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~pycnantha"
+quote = "Erect or spreading tree or shrub 3–8 m high"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.2
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~pycnantha"
+quote = "Phyllodes narrowly elliptic or oblanceolate, subfalcate or falcate, 8–20 cm long, 5–35 mm wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.005
+max = 0.035
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~pycnantha"
+quote = "Phyllodes narrowly elliptic or oblanceolate, subfalcate or falcate, 8–20 cm long, 5–35 mm wide"
+
+[[trait]]
+name = "flower_head_diameter"
+unit = "m"
+min = 0.006
+max = 0.01
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~pycnantha"
+quote = "heads globose, usually 40–80-flowered, 6–10 mm diam., bright yellow"
+
+[[trait]]
+name = "raceme_length"
+unit = "m"
+min = 0.02
+max = 0.15
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~pycnantha"
+quote = "axis 2–15 cm long"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.05
+max = 0.14
+source = "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Acacia~pycnantha"
+quote = "5–14 cm long, 5–8 mm wide"
