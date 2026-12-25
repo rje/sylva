@@ -79,8 +79,8 @@ grows = [
 [[assembly.part]]
 name = "sheaf"
 grows = [
-  { part = "stem", arrange = "ground", count = [[17, 20]], reach = [0.002, 0.026], lean = [2, 46], size = [1.08, 0.66], jitter = 0.40, clear = 0.30 },
-  { part = "young_stem", arrange = "ground", count = [[7, 10]], reach = [0.020, 0.036], lean = [20, 52], size = [1.0, 0.7], jitter = 0.6, clear = 0.5 },
+  { part = "stem", arrange = "ground", count = [[17, 20]], reach = [0.002, 0.026], raise = [-0.003, -0.003], lean = [2, 46], size = [1.08, 0.66], jitter = 0.40, clear = 0.30 },
+  { part = "young_stem", arrange = "ground", count = [[7, 10]], reach = [0.020, 0.036], raise = [-0.003, -0.003], lean = [20, 52], size = [1.0, 0.7], jitter = 0.6, clear = 0.5 },
 ]
 
 [[assembly.part]]

@@ -1,0 +1,151 @@
+species = "Marasmius oreades"
+genus = "Marasmius"
+name = "Fairy ring mushroom"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Short grass: lawns, meadows, pastures and coastal dunes, in troops, arcs or full rings that widen year by year."
+spacing_m = [1.0, 8.0]
+
+[look]
+habit = "Many small, slender, pale tan mushrooms that stand in a ring or arc in the grass, singly or a few together; caps from shut bells to flat discs with a low boss."
+branching = "None."
+bark = "none"
+leaves = "None. Cap smooth and dry, tan to buff, paler as it dries, darker round the boss, margin finely scalloped and grooved."
+flowers_fruit = "The mushroom is the fruit body. Gills white to buff, thick and wide apart. Stem thin, even, tough and pliant, whitish to tan, no ring."
+seasons = "May to November in Britain, all year where it is warm. Dried ones swell up again after rain. The grass on the ring grows greener, inside it browner."
+recognise = ["grows in rings or arcs in short grass", "pale tan cap with a low boss", "gills wide apart", "thin tough stem without a ring"]
+confused_with = "Clitocybe rivulosa (poisonous) has a frosted white cap and crowded gills that run down the stem. Field mushroom is larger, has a ring and pink to brown gills."
+
+[build]
+closest = "amanita_mushroom"
+parts = ["stem", "cap"]
+hard = "Many small mushrooms set in a circle on the ground rather than round one stem; few, deep gills under a thin cap."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/27825408"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/43333958/large.jpeg"
+license = "CC BY 4.0"
+author = "kitbeard (kitbeard)"
+sha256 = "316249e1393f5e60d10828ab9305b2cae04fbaf5ea52509200badffe3a244adc"
+width = 1024
+height = 768
+note = "Arc of pale caps across a lawn, in groups of one to six with gaps between."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/285403958"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/512995157/large.jpg"
+license = "CC0 1.0"
+author = "Михайло Жук (mykhas)"
+sha256 = "20aedb3f6b675ffd2f29028e87488764b603a5c1d165b5049c5134a82b59b07d"
+width = 1024
+height = 768
+note = "Group of young ones, rounded buff caps on short stems in grass."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/247185212"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/441423226/large.jpeg"
+license = "CC BY 4.0"
+author = "Carminda Santos (cminda)"
+sha256 = "8532e50c2322b160d79ddfe3409682f9bbfdde1d500929611bb1541b72b1c6ab"
+width = 1024
+height = 768
+note = "From below (a mushroom has no leaves; these are the gills): thick, deep, wide-spaced gills with shorter ones between, even pale stem."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/247185212"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/441420549/large.jpeg"
+license = "CC BY 4.0"
+author = "Carminda Santos (cminda)"
+sha256 = "269d05d1ec1942c7c0828bb36f9f5c9183982dff10c23530af995c3363b9118b"
+width = 1024
+height = 768
+note = "Cap from above: flat, buff, low boss in a darker hollow, scalloped margin."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/47868416"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75932371/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Nataprawira (tom-nata)"
+sha256 = "532853a5e3ef1719fa3c47ca4c4a25360b9c0aa6cd57e75d9df5abdffe864ed1"
+width = 1024
+height = 768
+note = "Side view in a lawn: flat to bell-shaped tan caps, pale stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/165970949"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/287360922/large.jpeg"
+license = "CC0 1.0"
+author = "hgoem (hgoem)"
+sha256 = "68cba84cc7b9d8255f381f7edf84cb20e2ff6c34fd9ccf61a321b95bb7258f38"
+width = 1024
+height = 768
+note = "Dense row of honey-tan caps with darker bosses."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/58984897"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/94205154/large.jpeg"
+license = "CC0 1.0"
+author = "goldfjnch (goldfjnch)"
+sha256 = "5735d33b7a58f3ff9424a9b5f918a5b5730f95618adad36af7b996d6708d90f6"
+width = 1024
+height = 683
+note = "One in the hand: stem as thick as a straw, about three times as long as the cap is wide."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/27825408"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/43333998/large.jpeg"
+license = "CC BY 4.0"
+author = "kitbeard (kitbeard)"
+sha256 = "570963c40422ee01b7e82249c0a30a41214fd609122320a34de7c7a52a34d1ce"
+width = 1024
+height = 768
+note = "Early summer, dry: wrinkled pale caps of older ones."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://www.mushroomexpert.com/marasmius_oreades.html"
+quote = "Stem: 2-8 cm long; 1.5-6 mm thick; equal; dry; tough and pliant"
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.01
+max = 0.05
+source = "https://www.mushroomexpert.com/marasmius_oreades.html"
+quote = "Cap: 1-5 cm across; bell-shaped with a somewhat inrolled margin at first"
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://www.mushroomexpert.com/marasmius_oreades.html"
+quote = "Stem: 2-8 cm long; 1.5-6 mm thick; equal; dry; tough and pliant"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.0015
+max = 0.006
+source = "https://www.mushroomexpert.com/marasmius_oreades.html"
+quote = "Stem: 2-8 cm long; 1.5-6 mm thick; equal; dry; tough and pliant"
+
+[[trait]]
+name = "spore_length"
+unit = "m"
+min = 7e-06
+max = 1e-05
+source = "https://www.mushroomexpert.com/marasmius_oreades.html"
+quote = "Spores 7-10 x 4-6 µ; smooth; fusoid-ellipsoid; inamyloid."
