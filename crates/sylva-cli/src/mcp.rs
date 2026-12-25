@@ -45,6 +45,7 @@ const TOOLS: [Tool; 8] = [
         ("age", "number", false, "0.25 to 1.5; 1 is grown up"),
         ("season", "string", false, "spring, summer, autumn or winter"),
         ("state", "string", false, "dead, stump, felled or snowy; stump and felled need a trunk"),
+        ("patch", "number", false, "side in metres of a square of ground cover made of this plant; squares of all seeds fit together"),
         ("save_as", "string", false, "Also save the picture as this .png in the working folder"),
     ]),
     ("compare", "Shows two pictures or two recipes side by side, a on the left, and measures how much they differ.", true, &[
@@ -69,6 +70,7 @@ const TOOLS: [Tool; 8] = [
         ("age", "number", false, "0.25 to 1.5; 1 is grown up"),
         ("season", "string", false, "spring, summer, autumn or winter"),
         ("state", "string", false, "dead, stump, felled or snowy; stump and felled need a trunk"),
+        ("patch", "number", false, "side in metres of a square of ground cover made of this plant; squares of all seeds fit together"),
     ]),
 ];
 const RECIPE: (&str, &str, bool, &str) = ("recipe", "string", true, "Built-in id, or recipe file in the working folder");
@@ -110,6 +112,9 @@ impl Args<'_> {
     fn age(&self) -> Result<Option<f32>> {
         Ok(self.get("age", "a number", Value::as_f64)?.map(|a| (a as f32).clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX)))
     }
+    fn patch(&self) -> Result<Option<f32>> {
+        Ok(self.get("patch", "a number", Value::as_f64)?.map(|m| m as f32))
+    }
     fn shot(&self) -> Result<Shot> {
         let size = self.whole("size")?.unwrap_or(800);
         ensure!((128..=1600).contains(&size), "size must be from 128 to 1600");
@@ -121,6 +126,7 @@ impl Args<'_> {
             age: self.age()?,
             season: self.season()?,
             state: self.state()?,
+            patch: self.patch()?,
         })
     }
 }
@@ -319,6 +325,7 @@ impl Server {
         r.age = args.age()?.unwrap_or(r.age);
         r.season = args.season()?.unwrap_or(r.season);
         crate::set_state(&mut r, args.state()?)?;
+        crate::set_patch(&mut r, args.patch()?)?;
         if let Some(t) = args.text("target")? {
             r.target = TargetProfile::parse(&t).context("target must be standard, lod or ue5.7")?;
         }

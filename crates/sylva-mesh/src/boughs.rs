@@ -10,7 +10,7 @@ use glam::{Mat3, Mat4, Vec3};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
 use sylva_core::wind::Address;
-use sylva_core::{BranchId, GeneratedAsset, LOD_SCREEN_SIZES, MeshData};
+use sylva_core::{BranchId, GeneratedAsset, MeshData};
 
 /// Typical groups baked per level.
 const TEMPLATES: usize = 10;
@@ -89,7 +89,7 @@ fn cut(asset: &GeneratedAsset, size: usize, level: usize, metres: f32) -> Vec<Bu
         }
         out
     };
-    let on = |a: (u32, f32)| asset.wind.holder(a.0, a.1, LOD_SCREEN_SIZES[level]);
+    let on = |a: (u32, f32)| asset.wind.holder(a.0, a.1, asset.graph.lod_sizes()[level]);
     let held: Vec<(u32, f32)> = (0..org.len()).map(|i| asset.wind.organ(i)).map(|p| on((p.row, p.g))).collect();
     let one = |v: &[usize]| {
         let Some(row) = v.first().map(|&i| held[i].0) else { return true };
@@ -294,7 +294,7 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
         let count = (avail / 3).max(MIN_GROUPS);
         let mut size = org.len().div_ceil(count).max(2);
         // Two groups side by side may stray in opposite ways.
-        let mut metres = 0.7 * crate::cards::stray(level, asset.graph.height());
+        let mut metres = 0.7 * crate::cards::stray(level, &asset.graph);
         let mut groups = cut(asset, size, level, metres);
         // Uneven branching leaves more groups than asked for. Too few cards are worse than cards that stray a little in the wind.
         while groups.len() * 3 > avail && metres < asset.graph.height() {
@@ -315,7 +315,7 @@ pub fn plan(asset: &GeneratedAsset, cards: [usize; 4]) -> Plan {
 fn held(asset: &GeneratedAsset, organs: &[usize], level: usize) -> Address {
     let mut rows: BTreeMap<u32, (f32, f32, f32)> = BTreeMap::new();
     for p in organs.iter().map(|&i| asset.wind.organ(i)) {
-        let (row, g) = asset.wind.holder(p.row, p.g, LOD_SCREEN_SIZES[level]);
+        let (row, g) = asset.wind.holder(p.row, p.g, asset.graph.lod_sizes()[level]);
         let r = rows.entry(row).or_default();
         *r = (r.0 + 1.0, r.1 + g, r.2 + p.foot + 0.5 * p.gain);
     }

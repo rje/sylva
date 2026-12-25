@@ -46,6 +46,9 @@ enum Cmd {
         /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
         #[arg(long, value_parser = sylva_core::PlantState::parse)]
         state: Option<sylva_core::PlantState>,
+        /// Ground cover: a square of this many metres, full of these plants, that fits beside itself.
+        #[arg(long, value_name = "METRES")]
+        patch: Option<f32>,
         /// Target export schema (`standard`, `lod`, or `ue5.7`). Defaults to recipe's `target`.
         #[arg(long)]
         target: Option<String>,
@@ -116,6 +119,9 @@ enum Cmd {
         /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
         #[arg(long, value_parser = sylva_core::PlantState::parse)]
         state: Option<sylva_core::PlantState>,
+        /// Ground cover: a square of this many metres, full of these plants, that fits beside itself.
+        #[arg(long, value_name = "METRES")]
+        patch: Option<f32>,
         /// Override canopy density multiplier [0.10..3.20].
         #[arg(long)]
         density: Option<f32>,
@@ -236,6 +242,9 @@ enum Cmd {
         /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
         #[arg(long, value_parser = sylva_core::PlantState::parse)]
         state: Option<sylva_core::PlantState>,
+        /// Ground cover: a square of this many metres, full of these plants, that fits beside itself.
+        #[arg(long, value_name = "METRES")]
+        patch: Option<f32>,
         /// Walk around the plant by this many degrees.
         #[arg(long, default_value_t = 35.0)]
         turn: f32,
@@ -280,6 +289,9 @@ enum Cmd {
         /// `dead`, `stump`, `felled` or `snowy`. Stump and felled tree fit together and need a trunk.
         #[arg(long, value_parser = sylva_core::PlantState::parse)]
         state: Option<sylva_core::PlantState>,
+        /// Ground cover: a square of this many metres, full of these plants, that fits beside itself.
+        #[arg(long, value_name = "METRES")]
+        patch: Option<f32>,
         /// Picture to write (default: `<recipe>.png` beside the recipe).
         #[arg(long)]
         out: Option<PathBuf>,
@@ -338,9 +350,17 @@ fn set_state(r: &mut SpeciesRecipe, state: Option<sylva_core::PlantState>) -> Re
     Ok(())
 }
 
+fn set_patch(r: &mut SpeciesRecipe, metres: Option<f32>) -> Result<()> {
+    if let Some(metres) = metres {
+        *r = r.clone().as_patch(metres).map_err(anyhow::Error::msg)?;
+    }
+    Ok(())
+}
+
 /// What the files of a plant are kept under where nobody gives a name.
 fn folder_of(r: &SpeciesRecipe) -> String {
-    if r.state == Default::default() { r.id.clone() } else { format!("{}_{}", r.id, r.state.as_str()) }
+    let state = if r.state == Default::default() { String::new() } else { format!("_{}", r.state.as_str()) };
+    format!("{}{state}{}", r.id, if r.patch.is_some() { "_patch" } else { "" })
 }
 
 fn check_tex_res(tex_res: u32) -> Result<()> {
@@ -360,7 +380,14 @@ fn generate_with(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, op
     mesh_plant(graph, recipe, season, opts, growth_ms)
 }
 
-fn warn_unknown_ranges(r: &SpeciesRecipe) {
+fn warn_unread(r: &SpeciesRecipe) {
+    for table in r.idle_tables() {
+        eprintln!("warning: {}: [{table}] does nothing. It belongs to another kind of plant than this one is built as.", r.id);
+    }
+    // A dead or cut plant needs only some of them.
+    if r.state != sylva_core::PlantState::Living {
+        return;
+    }
     for name in sylva_verify::unknown_ranges(r) {
         eprintln!("warning: {}: `{name}` in [individuals] does nothing. The builder of this plant knows no such name; is it misspelt?", r.id);
     }
@@ -445,7 +472,7 @@ fn main() -> Result<()> {
                 g.details.iter().for_each(|d| println!("{d}"));
             }
             if named {
-                recipes.iter().for_each(warn_unknown_ranges);
+                recipes.iter().for_each(warn_unread);
             }
             println!("\nScorecard, {} species", recipes.len());
             for g in &card {
@@ -491,7 +518,7 @@ fn main() -> Result<()> {
                 review::make(&dir, &limits.exemplars, &only, trial)?;
             }
         }
-        Cmd::Views { species, only, light, seed, age, season, state, turn, size, tex_res, out } => {
+        Cmd::Views { species, only, light, seed, age, season, state, patch, turn, size, tex_res, out } => {
             use sylva_verify::views::{Light, fixed};
             let light = match light.as_str() {
                 "front" => Light::Front,
@@ -505,6 +532,7 @@ fn main() -> Result<()> {
                 let mut r = load_from_path_or_id(id)?;
                 r.age = age.unwrap_or(r.age);
                 set_state(&mut r, state)?;
+                set_patch(&mut r, patch)?;
                 let season = season.as_deref().map(parse_season).transpose()?.unwrap_or(r.season);
                 let opts = MeshOptions::hero_with_tex(tex_res).without_lods();
                 let asset = sylva_verify::generate_as(&r, seed.unwrap_or(r.default_seed), season, opts);
@@ -530,10 +558,10 @@ fn main() -> Result<()> {
             println!("Start with [growth] height and crown_radius. [individuals], if there is one, holds the ranges that other seeds draw from:");
             println!("change both. The comments in the file explain the fields; docs/guide.md shows the whole way.");
         }
-        Cmd::Watch { recipe, view, size, tex_res, seed, age, season, state, out, once } => {
+        Cmd::Watch { recipe, view, size, tex_res, seed, age, season, state, patch, out, once } => {
             anyhow::ensure!((128..=8192).contains(&tex_res) && tex_res.is_power_of_two(), "--tex-res must be a power of two in 128..=8192");
             anyhow::ensure!((64..=4096).contains(&size), "--size must be from 64 to 4096");
-            let shot = watch::Shot { view, size, tex_res, seed, age, state, season: season.as_deref().map(parse_season).transpose()? };
+            let shot = watch::Shot { view, size, tex_res, seed, age, state, patch, season: season.as_deref().map(parse_season).transpose()? };
             watch::run(&recipe, &out.unwrap_or_else(|| recipe.with_extension("png")), &shot, once)?;
         }
         Cmd::Mcp { folder } => mcp::serve(&folder, std::io::stdin().lock(), std::io::stdout().lock())?,
@@ -570,13 +598,14 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Build { species, seed, age, season, state, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
+        Cmd::Build { species, seed, age, season, state, patch, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
             check_tex_res(tex_res)?;
             if no_impostor && force_impostor {
                 anyhow::bail!("--no-impostor and --force-impostor are mutually exclusive");
             }
             let mut recipe = load_from_path_or_id(&species)?;
             set_state(&mut recipe, state)?;
+            set_patch(&mut recipe, patch)?;
             let s = seed.unwrap_or(recipe.default_seed);
             let a = if let Some(raw_a) = age {
                 let c = raw_a.clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX);
@@ -672,7 +701,7 @@ fn main() -> Result<()> {
             let done = pack::run(&pack, &out.unwrap_or_else(|| PathBuf::from("out/packs").join(name)), &options, &pack::program()?)?;
             anyhow::ensure!(done.failed.is_empty(), "{} not built: {}", done.failed.len(), done.failed.join(", "));
         }
-        Cmd::Render { species, all, seed, age, season, state, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
+        Cmd::Render { species, all, seed, age, season, state, patch, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
             check_tex_res(tex_res)?;
             let apply_render_overrides = |r: &mut SpeciesRecipe| -> Result<()> {
                 if let Some(a) = age {
@@ -684,6 +713,7 @@ fn main() -> Result<()> {
                 }
                 if let Some(ref st) = season { r.season = parse_season(st)?; }
                 set_state(r, state)?;
+                set_patch(r, patch)?;
                 if let Some(d) = density {
                     let c = d.clamp(sylva_core::CANOPY_DENSITY_MIN, sylva_core::CANOPY_DENSITY_MAX);
                     if (c - d).abs() > 1e-5 {
@@ -800,7 +830,7 @@ fn main() -> Result<()> {
                 let p = out.join(format!("{}_sheet.png", recipe.id));
                 img.save(&p)?;
                 println!("Saved {}", p.display());
-                warn_unknown_ranges(&recipe);
+                warn_unread(&recipe);
             } else {
                 anyhow::bail!("Provide --species <id>, --all, --diag <id>, --lods <id>, --seasons <id>, --seeds <id>, or --gallery");
             }

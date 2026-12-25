@@ -3,7 +3,7 @@
 //! A cluster renderer (Nanite) stores each part once, places it many times, and picks triangles by their size on
 //! screen. A traditional renderer draws every triangle of the level it chose. One triangle count cannot describe both.
 
-use crate::{GeneratedAsset, ImageBuf, LOD_SCREEN_SIZES};
+use crate::{GeneratedAsset, ImageBuf};
 use serde::Serialize;
 
 /// Most part instances one Nanite assembly holds (Epic, "Nanite Foliage").
@@ -69,10 +69,11 @@ impl GeneratedAsset {
     /// `None` until the detail levels have been built. `impostor`: whether one goes with them.
     pub fn traditional_cost(&self, impostor: bool) -> Option<TraditionalCost> {
         let l = self.lods.as_ref()?;
+        let sizes = self.graph.lod_sizes();
         let mut levels: Vec<LevelCost> = l
             .levels
             .iter()
-            .zip(LOD_SCREEN_SIZES)
+            .zip(sizes)
             .map(|(level, screen_size)| {
                 let m = &level.mesh;
                 let mut of = [0usize; 3];
@@ -90,7 +91,7 @@ impl GeneratedAsset {
             .collect();
         let impostor = impostor && l.impostor_atlas.is_some();
         if impostor {
-            levels.push(LevelCost { name: "Impostor".into(), triangles: 2, masked_triangles: 2, materials: 1, screen_size: LOD_SCREEN_SIZES[4] });
+            levels.push(LevelCost { name: "Impostor".into(), triangles: 2, masked_triangles: 2, materials: 1, screen_size: sizes[4] });
         }
         // What one season needs at a time.
         let maps: [&Option<ImageBuf>; 8] =

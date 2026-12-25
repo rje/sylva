@@ -1,6 +1,6 @@
 //! What an engine has to know to use the files, told once for the manifest and for glTF.
 
-use crate::{GeneratedAsset, ImageBuf, LOD_SCREEN_SIZES, LodSet, SpeciesRecipe, impostor_recommended};
+use crate::{GeneratedAsset, ImageBuf, LodSet, SpeciesRecipe, impostor_recommended};
 use serde::Serialize;
 use std::collections::BTreeMap;
 
@@ -76,7 +76,7 @@ pub fn impostor(asset: &GeneratedAsset, recipe: &SpeciesRecipe) -> Option<Impost
         grid_size: m.grid_size,
         center_m: m.center_m,
         radius_m: m.radius_m,
-        takes_over_below: LOD_SCREEN_SIZES[4],
+        takes_over_below: asset.graph.lod_sizes()[4],
         recommended: impostor_recommended(recipe, asset.drawn_height()),
         max_level: IMPOSTOR_LEVEL_MAX,
         cutoff: m.alpha_cutoff,

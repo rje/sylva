@@ -5,7 +5,7 @@
 //! thin on, the level is then too bright or too dark, because its cards do not face the way the leaves they stand for do.
 
 use crate::impostor::cell_frame;
-use crate::light::{Blocked, Lit, STEP, Stage, luma, shade, sun_dir};
+use crate::light::{Lit, Shadows, STEP, Stage, luma, shade, sun_dir};
 use crate::raster::{GBuffer, GSample, OrthoView};
 use glam::{Vec2, Vec3, Vec4};
 use rayon::prelude::*;
@@ -18,8 +18,9 @@ const REGIONS: usize = TIERS * SECTORS;
 /// Directions to look from, as cells of the impostor grid: all round, a little from above, and one from high up.
 pub(crate) const VIEWS: [(usize, usize); 7] = [(7, 3), (6, 5), (4, 7), (1, 5), (0, 2), (4, 1), (3, 5)];
 pub(crate) const SUNS: usize = 6;
+pub(crate) const LOOKS: usize = VIEWS.len() * SUNS;
 /// Texels across a view that are looked at.
-const WIDE: usize = 256;
+pub(crate) const WIDE: usize = 256;
 /// Regions with fewer texels than this in a view are left out of it.
 const FEWEST: f32 = 12.0;
 
@@ -80,7 +81,7 @@ pub(crate) fn settle(out: &mut [Glow; REGIONS], wide: usize) {
 }
 
 /// Measures every region in every look, on a view `px` texels wide. `changes` tells which texels can be changed.
-pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), blocked: Blocked, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Glows {
+pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), shadows: &Shadows, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Glows {
     // The view has the size the level is really drawn at, or its textures would be read too coarsely. A part of its texels is enough.
     let step = (px / WIDE).max(1);
     let seen: Vec<GBuffer> = VIEWS
@@ -93,11 +94,12 @@ pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&
             gb
         })
         .collect();
-    (0..VIEWS.len() * SUNS)
+    (0..LOOKS)
         .into_par_iter()
         .map(|look| {
             let (gb, sun) = (&seen[look / SUNS], sun_dir(look % SUNS));
             let mut out = [Glow::default(); REGIONS];
+            let mut shade_at = shadows.look(look);
             for i in (0..px).step_by(step).flat_map(|y| (0..px).step_by(step).map(move |x| y * px + x)) {
                 let p = &gb.px[i];
                 if !p.z.is_finite() {
@@ -106,7 +108,7 @@ pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&
                 let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * stage.radius;
                 let q = stage.center + gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
                 let from = q + p.surface * (STEP * stage.radius * p.surface.dot(sun).signum());
-                let arrives = if blocked(from, sun) { 0.0 } else { 1.0 };
+                let arrives = if shade_at.next(from, sun) { 0.0 } else { 1.0 };
                 let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: arrives, sky: p.sky };
                 add(&mut out, stage, tall, q, &lit, gb.view.fwd, sun, p.turned, changes(p), 1.0);
             }

@@ -189,6 +189,9 @@ pub struct SpeciesRecipe {
     /// `living`, `dead`, `stump`, `felled` or `snowy`. The last is always in winter. A stump and its felled tree need a trunk.
     #[serde(default, skip_serializing_if = "is_default")]
     pub state: PlantState,
+    /// Ground cover: a square full of these plants that fits beside itself.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub patch: Option<PatchParams>,
     #[serde(default)]
     pub style: StyleProfile,
     #[serde(default)]
@@ -302,6 +305,24 @@ fn blend(a: f32, b: f32, w: f32) -> f32 {
     if x < v { tail(x) } else if x < w { (x - v * 0.5) / w } else { 1.0 - tail(1.0 - x) }
 }
 
+/// A square of ground cover. Squares of all seeds fit beside each other in any order, all turned the same way.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PatchParams {
+    /// Side of the square (m).
+    pub size: f32,
+    /// Least distance from plant to plant (m). Without it they touch their neighbours.
+    pub spacing: Option<f32>,
+    /// How many different plants it is made of. Each adds its triangles to the files once.
+    pub plants: u32,
+}
+
+impl Default for PatchParams {
+    fn default() -> Self {
+        Self { size: 2.0, spacing: None, plants: 5 }
+    }
+}
+
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
         let mut r: Self = toml::from_str(text)?;
@@ -320,6 +341,14 @@ impl SpeciesRecipe {
         if self.state.is_cut() && !self.has_trunk() {
             return Some(format!("state = \"{}\" needs a trunk to cut, and {} has none", self.state.as_str(), self.id));
         }
+        if let Some(p) = &self.patch {
+            if self.has_trunk() {
+                return Some(format!("[patch] is ground cover, and {} is a tree", self.id));
+            }
+            if !(0.1..=50.0).contains(&p.size) || p.spacing.is_some_and(|s| s <= 0.0 || !s.is_finite()) || !(1..=32).contains(&p.plants) {
+                return Some("[patch] needs a size from 0.1 to 50 metres, a spacing above 0 and 1 to 32 plants".into());
+            }
+        }
         let named = |names: &[&str]| self.variant.as_deref().is_some_and(|v| names.contains(&v));
         if self.forb.is_some() || self.assembly.is_some() || self.herb.is_some() {
             return None;
@@ -334,6 +363,51 @@ impl SpeciesRecipe {
             _ => return None,
         };
         (!ok).then(|| format!("nothing says how to build this plant: solver = \"{solver}\" needs [forb], [assembly]{ways}"))
+    }
+
+    /// Tables that say how another kind of plant is built. This plant's builder does not read them.
+    pub fn idle_tables(&self) -> Vec<&'static str> {
+        use GrowthSolver::*;
+        let named = |name: &str| self.variant.as_deref() == Some(name);
+        // In the order in which a builder is chosen; the first that fits builds the plant.
+        let read: &[&str] = match self.solver {
+            Excurrent => &["crown", "conifer", "collar"],
+            Decurrent => &["crown", "broadleaf", "collar"],
+            ConiferWhorled => &["conifer", "collar"],
+            PalubickiSelfOrg => &["collar"],
+            _ if self.forb.is_some() => &["forb"],
+            _ if self.assembly.is_some() => &["assembly"],
+            _ if self.herb.is_some() => &["herb"],
+            Vine => &["vine", "shrub"],
+            Shrub => &["shrub"],
+            Fern if self.fern.is_some() => &["fern"],
+            Fungi if named("cushion") => &["cushion"],
+            Fungi if named("funnel") => &["funnel"],
+            Grass if named("cane") => &["cane"],
+            Grass if named("tussock") => &["tussock"],
+            _ if self.rosette.is_some() => &["rosette"],
+            Palm => &["palm"],
+            _ => &[],
+        };
+        let written = [
+            ("forb", self.forb.is_some()),
+            ("assembly", self.assembly.is_some()),
+            ("herb", self.herb.is_some()),
+            ("rosette", self.rosette.is_some()),
+            ("shrub", self.shrub.is_some()),
+            ("fern", self.fern.is_some()),
+            ("palm", self.palm.is_some()),
+            ("conifer", self.conifer.is_some()),
+            ("vine", !is_default(&self.vine)),
+            ("crown", !crate::CrownParams::is_default(&self.crown)),
+            ("collar", !CollarParams::is_default(&self.collar)),
+            ("broadleaf", !is_default(&self.broadleaf)),
+            ("cushion", !is_default(&self.cushion)),
+            ("funnel", !is_default(&self.funnel)),
+            ("cane", !is_default(&self.cane)),
+            ("tussock", !is_default(&self.tussock)),
+        ];
+        written.into_iter().filter(|(name, on)| *on && !read.contains(name)).map(|(name, _)| name).collect()
     }
 
     pub fn to_toml(&self) -> Result<String, toml::ser::Error> {
@@ -354,6 +428,12 @@ impl SpeciesRecipe {
         self.unbuildable().map_or(Ok(self), Err)
     }
 
+    /// This recipe as a square of ground cover, `size` metres wide.
+    pub fn as_patch(mut self, size: f32) -> Result<Self, String> {
+        self.patch = Some(PatchParams { size, ..self.patch.unwrap_or_default() });
+        self.unbuildable().map_or(Ok(self), Err)
+    }
+
     /// Whether a saw leaves a stump of it.
     pub fn has_trunk(&self) -> bool {
         self.is_tree() || self.solver == GrowthSolver::Palm
@@ -364,6 +444,10 @@ impl SpeciesRecipe {
     /// `authored_seed` gives the recipe exactly as written. Use the result for both growing and meshing.
     pub fn individual(&self, seed: u64) -> Self {
         let mut r = self.clone();
+        // The plants of a patch are drawn one by one when it is built.
+        if self.patch.is_some() {
+            return r;
+        }
         r.variation = 0.0;
         let is_tree = self.is_tree();
         let k = self.variation.clamp(0.0, 1.5) * if is_tree { 1.0 } else { 0.55 };
@@ -699,6 +783,33 @@ pub struct Planks {
     pub thickness: f32,
 }
 
+/// Cones of wood that rise from the roots into the air: knees, breathing roots.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct Knees {
+    /// How many stand round a grown tree. Saplings have none.
+    pub count: f32,
+    /// Height, least and most, in metres. Most are low.
+    pub height: [f32; 2],
+    /// Width at the ground as a share of the height, least and most.
+    pub width: [f32; 2],
+    /// Width of the round top as a share of the width at the ground.
+    pub knob: f32,
+    /// How far from the trunk they stand, least and most, in metres.
+    pub reach: [f32; 2],
+    /// Number of roots that they stand along.
+    pub rows: u32,
+    /// Colour, if it differs from the foot of the trunk.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<[f32; 3]>,
+}
+
+impl Default for Knees {
+    fn default() -> Self {
+        Self { count: 20.0, height: [0.12, 0.7], width: [0.35, 0.6], knob: 0.45, reach: [0.3, 3.0], rows: 7, color: None }
+    }
+}
+
 /// A second sculpted piece round the boughs above the base.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -739,6 +850,9 @@ pub struct CollarParams {
     /// Makes the roots of `growth.exposed_roots` upright walls.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub planks: Option<Planks>,
+    /// Woody cones that stand up from the roots around the trunk.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub knees: Option<Knees>,
     /// Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub flare: Option<f32>,
@@ -771,6 +885,7 @@ impl Default for CollarParams {
             whole_trunk: true,
             flutes: None,
             planks: None,
+            knees: None,
             flare: None,
             flare_decay: 9.0,
             seamless: 0.0,

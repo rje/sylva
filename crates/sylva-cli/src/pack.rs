@@ -76,6 +76,8 @@ struct Entry {
     season: Option<Season>,
     /// `living`, `dead`, `stump`, `felled`, `snowy`: one plant of each for every age and seed.
     states: Option<Vec<PlantState>>,
+    /// Metres: squares of ground cover in place of single plants, one for every seed. They fit beside each other in any order.
+    patch: Option<f32>,
     layer: Option<Layer>,
     density_per_ha: Option<f64>,
     density_per_100m2: Option<f64>,
@@ -114,6 +116,9 @@ struct Variant {
     season: Season,
     #[serde(default)]
     state: PlantState,
+    /// Side of the square, for ground cover.
+    #[serde(default)]
+    patch_size_m: Option<f32>,
     #[serde(flatten)]
     size: Size,
     bytes: u64,
@@ -222,6 +227,10 @@ impl Entry {
 
     /// The recipe in each state asked for.
     fn states(&self, recipe: SpeciesRecipe) -> Result<Vec<SpeciesRecipe>> {
+        let recipe = match self.patch {
+            Some(metres) => recipe.as_patch(metres).map_err(anyhow::Error::msg)?,
+            None => recipe,
+        };
         let states = self.states.clone().unwrap_or_else(|| vec![recipe.state]);
         ensure!(!states.is_empty(), "`states` is empty");
         states.into_iter().map(|s| recipe.clone().in_state(s).map_err(anyhow::Error::msg)).collect()
@@ -256,6 +265,10 @@ fn plan(pack: &str, options: &Options, program: &str) -> Result<(Listing, Vec<Jo
                     for seed in entry.seeds(&recipe)? {
                         let season = recipe.state.season(recipe.season).as_str();
                         let state = if recipe.state == PlantState::Living { String::new() } else { format!("_{}", recipe.state.as_str()) };
+                        let state = match &recipe.patch {
+                            Some(p) => format!("{state}_patch{:.0}cm", p.size * 100.0),
+                            None => state,
+                        };
                         let folder = format!("{}_seed{seed}_age{:03.0}_{season}{state}", recipe.id, age * 100.0);
                         ensure!(folders.insert(folder.clone()), "{folder} is in the pack twice");
                         let made_from = hex(format!("{program}\n{options:?}\n{seed}\n{age:?}\n{season}{state}\n{text}").as_bytes());
@@ -344,6 +357,7 @@ fn build(job: &Job, options: &Options, out: &Path, ours: bool) -> Result<Variant
         age: job.recipe.age,
         season: job.recipe.state.season(job.recipe.season),
         state: job.recipe.state,
+        patch_size_m: job.recipe.patch.as_ref().map(|p| p.size),
         size,
         bytes: files.iter().map(|f| f.bytes).sum(),
         made_from: job.made_from.clone(),

@@ -549,12 +549,12 @@ fn build_manifest_json(
     let mut lod_tris = serde_json::Map::new();
     let mut lod_screen = serde_json::Map::new();
     if let Some(lods) = &asset.lods {
-        for (lvl, size) in lods.levels.iter().zip(sylva_core::LOD_SCREEN_SIZES) {
+        for (lvl, size) in lods.levels.iter().zip(asset.graph.lod_sizes()) {
             lod_tris.insert(lvl.name.clone(), serde_json::json!(lvl.mesh.triangle_count()));
             lod_screen.insert(lvl.name.clone(), serde_json::json!(size));
         }
         if maps.atlas {
-            lod_screen.insert("Impostor".into(), serde_json::json!(sylva_core::LOD_SCREEN_SIZES[4]));
+            lod_screen.insert("Impostor".into(), serde_json::json!(asset.graph.lod_sizes()[4]));
         }
         if maps.atlas && !lods.impostor_mesh.is_empty() {
             lod_tris.insert("Impostor".into(), serde_json::json!(lods.impostor_mesh.triangle_count()));
@@ -609,6 +609,7 @@ fn build_manifest_json(
         "seed": asset.seed,
         "season": asset.season.as_str(),
         "state": recipe.state.as_str(),
+        "patch_size_m": recipe.patch.as_ref().map(|p| p.size),
         "age": recipe.age,
         "target": tgt_str,
         "height_m": height_m,

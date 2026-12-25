@@ -39,6 +39,8 @@ mod state;
 pub mod surfaces;
 pub mod textures;
 mod twigs;
+mod patch;
+mod knees;
 mod wrap;
 
 use rayon::prelude::*;
@@ -202,12 +204,16 @@ pub fn mesh_plant(
         r
     });
     let recipe = young.as_ref().unwrap_or(recipe);
-    let mut asset = if families::is_specialized(recipe.solver) {
+    let mut asset = if let Some(p) = &recipe.patch {
+        patch::build(recipe, p, graph.species_seed, season, opts)
+    } else if families::is_specialized(recipe.solver) {
         families::build_specialized_asset(recipe, graph.species_seed, season, opts.draft, opts.texture_res)
     } else {
         build_tree_asset(graph, recipe, season, opts, growth_ms)
     };
-    lod::apply_style_profile(&mut asset, recipe.style);
+    if recipe.patch.is_none() {
+        lod::apply_style_profile(&mut asset, recipe.style);
+    }
     // Normals smoothed across a steep groove lean away from its walls, so a closed skin keeps the winding it was built with.
     let turn = families::is_specialized(recipe.solver) && !is_closed(&asset.skeleton_mesh);
     drop_broken_tris(&mut asset.skeleton_mesh, turn);
@@ -216,7 +222,17 @@ pub fn mesh_plant(
             sanitize_tris(m);
         }
     }
-    state::apply(&mut asset, recipe);
+    if recipe.patch.is_none() {
+        // They stand on their own, so the saw leaves them.
+        let cut = recipe.state.is_cut();
+        if !cut {
+            knees::add(&mut asset, recipe, opts.draft);
+        }
+        state::apply(&mut asset, recipe);
+        if recipe.state == sylva_core::PlantState::Stump {
+            knees::add(&mut asset, recipe, opts.draft);
+        }
+    }
     if opts.lods && !opts.draft {
         let t = std::time::Instant::now();
         let sky = sky::measure(&mut asset);

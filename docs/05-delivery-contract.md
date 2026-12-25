@@ -137,7 +137,7 @@ Size = drawn height of the plant ÷ height of the picture.
 | Impostor | below 0.06 | beyond |
 
 - `distance = height_m / (2 * tan(fov_y / 2) * size)`.
-- Take the sizes from `lod_max_screen_height_fraction`. Each value is the largest size its level is made for.
+- Take the sizes from `lod_max_screen_height_fraction`. Each value is the largest size its level is made for. Those of ground cover are smaller, because its width decides and it is low.
 - Without an impostor, keep LOD3 or cull.
 - A level can equal the one before it, or have no bark mesh.
 - LOD levels in Unreal: **not engine-tested**.
@@ -159,6 +159,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 | `seed` | integer | Unsigned, 64 bits |
 | `season` | string | Season the plant was built in |
 | `state` | string | **2.3**. `living`, `dead`, `stump`, `felled` or `snowy`. Without it: `living`. A stump and a felled tree with the same species, seed and age are two halves of one tree: give both the same transform |
+| `patch_size_m` | number or null | **2.3**. Ground cover: side of the square in metres. Squares of the same recipe and size fit beside each other for all seeds. Place them that far apart, unturned |
 | `age` | number | 0.25 to 1.5 |
 | `target` | string | Value of `--target` |
 | `root_usda` | string | File name of the USD root |
@@ -827,7 +828,7 @@ Folders are named `<species_id>_seed<seed>_age<hundredths>_<season>`, with `_<st
 | `plants[].variants[].` | Type | Meaning |
 |---|---|---|
 | `folder` | string | Below `<dir>`. Its `manifest.json` has everything else |
-| `seed`, `age`, `season`, `state` | integer, number, string, string | As in the manifest |
+| `seed`, `age`, `season`, `state`, `patch_size_m` | integer, number, string, string, number or null | As in the manifest |
 | `height_m`, `crown_radius_m`, `bounds_min`, `bounds_max` | | As in the manifest |
 | `bytes` | integer | All files together |
 | `made_from` | string | SHA-256 of what decides the files: recipe text, seed, age, season, flags and the `sylva` program itself. Two equal values mean equal plants |

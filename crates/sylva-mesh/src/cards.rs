@@ -1089,8 +1089,8 @@ fn ribbon(way: &Way, points: &[Vec3], q: &CardQuad, (cuts, sideways): (usize, bo
 
 /// How far a level's cards may stray from the real motion, in metres: 0.6 px at the size where the level takes over, of the 1 px that
 /// gate 15 allows. The finest level is compared with the next at that one's size.
-pub(crate) fn stray(level: usize, height: f32) -> f32 {
-    0.6 * height / (1080.0 * sylva_core::LOD_SCREEN_SIZES[level.max(1)])
+pub(crate) fn stray(level: usize, graph: &sylva_core::PlantGraph) -> f32 {
+    0.6 * graph.height() / (1080.0 * graph.lod_sizes()[level.max(1)])
 }
 
 /// Append one card, two triangles to a strip. `held` says what carries a point, for a rung that does not know it.
@@ -1238,7 +1238,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         mesh.bone_weights2.resize(n, 1.0);
         prev_bark = mesh.triangle_count();
 
-        let metres = |i: usize| stray(li, asset.graph.height()) / org.scale[i].max_element().max(1e-3);
+        let metres = |i: usize| stray(li, &asset.graph) / org.scale[i].max_element().max(1e-3);
         // Pick the finest card set (and plane count) that fits, then thin organs and let the survivors grow.
         let avail = budget.saturating_sub(prev_bark) / 2;
         let count = |set: usize, planes: usize| -> usize {
@@ -1316,7 +1316,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let height = asset.graph.height().max(0.1);
         // Up close only the middle of the crown is measured, which keeps the pixels their real size.
         let zoom = if li == 0 { CLOSE } else { 1.0 };
-        let px = (2.0 * frame.1 * zoom / height * sylva_core::LOD_SCREEN_SIZES[li] * 2160.0).clamp(96.0, 3600.0) as usize;
+        let px = (2.0 * frame.1 * zoom / height * asset.graph.lod_sizes()[li] * 2160.0).clamp(96.0, 3600.0) as usize;
         let mut grow = if grouped { 1.0 } else { (1.0 / frac.max(0.05)).sqrt().min(max_grow) };
         for round in 0..4 {
             mesh = bark_only.clone();

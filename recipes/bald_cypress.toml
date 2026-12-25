@@ -61,6 +61,12 @@ flare_decay = 9.0                 # how fast the swelling of the foot dies away 
 boughs = false
 seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
 
+[collar.knees]                    # woody cones that stand up from the roots
+count = 26.0
+height = [0.12, 0.85]             # (m)
+width = [0.34, 0.6]               # at the ground, as a share of the height
+reach = [0.2, 3.4]                # distance from the trunk (m)
+
 [foliage]
 leaf_shape = "spruce_needle_spray" # which vein map and twig builder
 deciduous = true                  # true drops foliage in winter

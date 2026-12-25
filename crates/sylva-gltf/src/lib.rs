@@ -13,7 +13,7 @@ use anyhow::{Context, Result};
 use glam::{Vec2, Vec3};
 use serde_json::{Map, Value, json};
 use std::path::{Path, PathBuf};
-use sylva_core::{ALPHA_CUTOFF, GeneratedAsset, ImageBuf, Impostor, LOD_SCREEN_SIZES, MeshData, collision::Capsule, srgb_eotf, srgb_oetf};
+use sylva_core::{ALPHA_CUTOFF, GeneratedAsset, ImageBuf, Impostor, MeshData, collision::Capsule, srgb_eotf, srgb_oetf};
 
 const FLOAT: u32 = 5126;
 const UINT: u32 = 5125;
@@ -166,7 +166,7 @@ fn levels<'a>(asset: &'a GeneratedAsset, collision: &'a [Capsule], impostor: Opt
         let node = &mut doc.lists["nodes"][root];
         node["extensions"] = json!({ "MSFT_lod": { "ids": &nodes[1..] } });
         // One number a level: the share of the screen's height above which it is drawn.
-        let sizes: Vec<f32> = (0..nodes.len()).map(|i| LOD_SCREEN_SIZES[i + 1]).collect();
+        let sizes: Vec<f32> = (0..nodes.len()).map(|i| asset.graph.lod_sizes()[i + 1]).collect();
         node["extras"] = json!({ "MSFT_screencoverage": sizes });
     }
     doc.scene(asset, vec![root]);

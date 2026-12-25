@@ -2045,8 +2045,8 @@ fn draw_level_row(ui: &mut egui::Ui, state: &mut StudioState) {
     });
     let size = match state.shown_level() {
         Representation::Instanced => return,
-        Representation::Lod(i) => sylva_core::LOD_SCREEN_SIZES[i],
-        Representation::Impostor => sylva_core::LOD_SCREEN_SIZES[4],
+        Representation::Lod(i) => state.last_asset.graph.lod_sizes()[i],
+        Representation::Impostor => state.last_asset.graph.lod_sizes()[4],
     };
     let away = state.last_asset.drawn_height() / (2.0 * (state.camera().fov_y_deg.to_radians() * 0.5).tan() * size);
     if ui.button(format!("Go to {away:.1} m, where it takes over")).on_hover_text(format!("The plant is then {:.0}% as tall as the picture", size * 100.0)).clicked() {

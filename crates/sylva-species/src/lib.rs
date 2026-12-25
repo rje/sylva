@@ -427,6 +427,16 @@ mod tests {
     }
 
     #[test]
+    fn every_table_of_every_recipe_is_read() {
+        for r in load_all_builtin().unwrap() {
+            assert!(r.idle_tables().is_empty(), "{}: {:?}", r.id, r.idle_tables());
+        }
+        let oak = include_str!("../../../recipes/english_oak.toml");
+        let wrong = SpeciesRecipe::from_toml(&format!("{oak}\n[shrub]\nstems = 3.0\n")).unwrap();
+        assert_eq!(wrong.idle_tables(), ["shrub"]);
+    }
+
+    #[test]
     fn english_oak_documented_edits_parse_cleanly() {
         let base = include_str!("../../../recipes/english_oak.toml");
         let snippet = format!(

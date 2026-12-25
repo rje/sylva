@@ -381,6 +381,26 @@ these two. They do not move in the wind. A recipe can hold the state too, as `st
 Limits: a felled tree is laid down as it stood, so its crown is not crushed on the lower side and rests on its branches. Snow lies on the plant, not on the ground, and always in the same depth. The USD file
 of a plant in a state holds one season, its own.
 
+### Ground cover: squares that fit together
+
+    sylva render white_clover --patch 2                  # a square of 2 by 2 metres
+    sylva build meadow_grass --patch 2 --seed 1          # to out/meadow_grass_patch
+    sylva build meadow_grass --patch 2 --seed 2 --out out/grass_2
+
+Every plant that is not a tree can fill a square. **Squares of one recipe and size fit beside each other whatever their seeds**, in any order, so three or four seeds are enough to cover a hill.
+Lay them on a grid as wide as the square and do not turn them. The plants along the edges stand in the same places in all of them, so no gap and no doubled plant shows where two meet.
+
+The square is made of a few different whole plants, placed many times. Each bends in the wind on its own. For a mixed meadow lay squares of two or three species over each other. A recipe can hold
+all this too:
+
+    [patch]
+    size = 2.0       # metres
+    spacing = 0.2    # least distance between plants; without it they touch
+    plants = 5       # how many different ones
+
+Two to four metres is a good size: smaller squares repeat sooner, larger ones cannot follow a slope. The far levels are cards over the whole square. There is no impostor: past the last level let the
+engine drop the squares one by one over some distance, as foliage tools do, so that no edge shows. In a pack, `patch = 2.0` makes squares, one for each seed.
+
 ### Packs: many plants from one file
 
     sylva pack temperate --gltf                      # a built-in pack, to out/packs/temperate

@@ -246,7 +246,8 @@ pub(crate) fn measure(asset: &mut GeneratedAsset) -> Measured {
     asset.skeleton_mesh.sky = points.iter().map(|p| Vec4::W * p.2).collect();
 
     let org = &asset.graph.organs;
-    let few = org.len() <= FEW;
+    // The parts of ground cover are whole plants: too many points to measure one by one.
+    let few = org.len() <= FEW && asset.graph.patch.is_none();
     let (grid, on_organs) = if few { (None, Vec::new()) } else { let (g, o) = Grid::measure(asset, &scene, &sky); (Some(g), o) };
     let placed = |k: usize| (0..org.len()).filter(move |i| org.proto_id[*i].0 as usize == k);
     let mut on_parts = Vec::new();

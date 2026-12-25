@@ -408,9 +408,18 @@ pub struct PlantGraph {
     /// How much shorter than the recipe's this plant's twigs are, `[0, 1)`: a sapling bears the same needles and leaves as
     /// an old tree, on shorter shoots.
     pub youth: f32,
+    /// Side of the square, for ground cover (m).
+    pub patch: Option<f32>,
 }
 
 impl PlantGraph {
+    /// Largest share of the picture's height that the plant's height fills at each detail level and the impostor. Of ground cover the
+    /// width counts in place of the height, so it gives lower numbers.
+    pub fn lod_sizes(&self) -> [f32; 5] {
+        let flat = self.patch.map_or(1.0, |wide| (self.height() / wide).min(1.0));
+        crate::LOD_SCREEN_SIZES.map(|s| s * flat)
+    }
+
     pub fn recompute_bounds(&mut self) {
         let mut min = Vec3::splat(f32::INFINITY);
         let mut max = Vec3::splat(f32::NEG_INFINITY);

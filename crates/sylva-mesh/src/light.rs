@@ -6,6 +6,7 @@ use crate::rays::Scene;
 use glam::{Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
+use std::sync::OnceLock;
 use sylva_core::GeneratedAsset;
 
 pub(crate) fn luma(c: Vec3) -> f32 {
@@ -206,6 +207,52 @@ pub(crate) const STEP: f32 = 0.0005;
 /// Does anything keep the sun, which stands in this direction, from this point?
 pub(crate) type Blocked<'a> = &'a (dyn Fn(Vec3, Vec3) -> bool + Sync);
 
+/// The shade in every look, remembered from the first time it is asked for: rounds that change only colours and normals move no shadow.
+pub(crate) struct Shadows<'a> {
+    blocked: Blocked<'a>,
+    looks: Vec<OnceLock<Vec<u64>>>,
+}
+
+impl<'a> Shadows<'a> {
+    pub fn new(blocked: Blocked<'a>, looks: usize) -> Self {
+        Self { blocked, looks: (0..looks).map(|_| OnceLock::new()).collect() }
+    }
+
+    /// Goes through the points of one look, which must come in the same order each time.
+    pub fn look(&self, look: usize) -> Shade<'_> {
+        Shade { blocked: self.blocked, known: &self.looks[look], bits: Vec::new(), at: 0 }
+    }
+}
+
+pub(crate) struct Shade<'a> {
+    blocked: Blocked<'a>,
+    known: &'a OnceLock<Vec<u64>>,
+    bits: Vec<u64>,
+    at: usize,
+}
+
+impl Shade<'_> {
+    pub fn next(&mut self, from: Vec3, sun: Vec3) -> bool {
+        let (word, bit) = (self.at / 64, self.at % 64);
+        self.at += 1;
+        if let (Some(known), true) = (self.known.get(), self.bits.is_empty()) {
+            return known[word] >> bit & 1 == 1;
+        }
+        let dark = (self.blocked)(from, sun);
+        if bit == 0 {
+            self.bits.push(0);
+        }
+        self.bits[word] |= u64::from(dark) << bit;
+        dark
+    }
+}
+
+impl Drop for Shade<'_> {
+    fn drop(&mut self) {
+        let _ = self.known.set(std::mem::take(&mut self.bits));
+    }
+}
+
 /// Size the plant itself is drawn at to be measured.
 pub(crate) const PLANT_PX: usize = 256;
 
@@ -226,7 +273,7 @@ impl Stage {
 
     /// Mean light towards the camera in every look, split as [`shade`] does. Light from wood all counts as the last part,
     /// the one that does not change with the leaves.
-    pub fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), blocked: Blocked) -> Vec<Sent> {
+    pub fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), shadows: &Shadows) -> Vec<Sent> {
         let views: Vec<GBuffer> = VIEWS
             .par_iter()
             .map(|&v| {
@@ -237,14 +284,19 @@ impl Stage {
             .collect();
         LOOKS
             .par_iter()
-            .map(|&(v, s)| {
+            .enumerate()
+            .map(|(look, &(v, s))| {
+                let mut shade_at = shadows.look(look);
                 let (gb, sun) = (&views[v], sun_dir(s));
                 let (mut sum, mut n) = (Sent::default(), 0.0f32);
-                for (i, p) in gb.px.iter().enumerate().filter(|p| p.1.z.is_finite()) {
+                // Drawn at full size, or its textures would be read too coarsely. For the mean a part of its texels is enough.
+                let step = (px / crate::regions::WIDE).max(1);
+                let texels = (0..px).step_by(step).flat_map(|y| (0..px).step_by(step).map(move |x| y * px + x));
+                for (i, p) in texels.map(|i| (i, &gb.px[i])).filter(|p| p.1.z.is_finite()) {
                     let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * self.radius;
                     let q = self.center + gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
                     let q = q + p.surface * (STEP * self.radius * p.surface.dot(sun).signum());
-                    let sun_in = if blocked(q, sun) { 0.0 } else { 1.0 };
+                    let sun_in = if shade_at.next(q, sun) { 0.0 } else { 1.0 };
                     let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: sun_in, sky: p.sky };
                     let light = shade(&lit, gb.view.fwd, sun);
                     sum.add(&if self.all_body || p.foliage > 0.5 { light } else { Sent { shine: light.total(), ..Default::default() } }, 1.0);
@@ -259,7 +311,7 @@ impl Stage {
 
     /// Light from the plant itself, every twig in full. `mats` are wood, leaves, flowers and fruit.
     pub fn plant(&self, asset: &GeneratedAsset, scene: &Scene, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<Vec3> {
-        self.measure(PLANT_PX, &self.draw_plant(asset, mats, foliage), &|p, sun| scene.blocks(p, sun)).iter().map(Sent::total).collect()
+        self.measure(PLANT_PX, &self.draw_plant(asset, mats, foliage), &Shadows::new(&|p, sun| scene.blocks(p, sun), LOOKS.len())).iter().map(Sent::total).collect()
     }
 
     /// Draws the plant itself into a frame [`PLANT_PX`] wide.

@@ -4,7 +4,7 @@ use crate::{font, Camera, GpuAsset, RenderSceneSettings, Representation, SylvaRe
 use anyhow::Result;
 use glam::Vec3;
 use image::{Rgba, RgbaImage};
-use sylva_core::{GeneratedAsset, LOD_SCREEN_SIZES};
+use sylva_core::GeneratedAsset;
 
 const VIEWPORT_PX: f32 = 1080.0;
 const VIEW_FOV_DEG: f32 = 50.0;
@@ -56,9 +56,9 @@ fn switch_camera(f: &Framing, frac: f32, azimuth: f32, elevation: f32) -> (Camer
     (Camera { eye: f.center + dir * dist, target: f.center, fov_y_deg: fov.to_degrees() }, px)
 }
 
-fn representations(gpu: &GpuAsset) -> Vec<(Representation, f32)> {
-    let mut v: Vec<_> = (0..4).map(|i| (Representation::Lod(i), LOD_SCREEN_SIZES[i])).collect();
-    v.push((Representation::Impostor, LOD_SCREEN_SIZES[4]));
+fn representations(gpu: &GpuAsset, sizes: [f32; 5]) -> Vec<(Representation, f32)> {
+    let mut v: Vec<_> = (0..4).map(|i| (Representation::Lod(i), sizes[i])).collect();
+    v.push((Representation::Impostor, sizes[4]));
     v.retain(|r| gpu.supports(r.0));
     v
 }
@@ -165,7 +165,7 @@ pub fn match_views(renderer: &SylvaRenderer, asset: &GeneratedAsset, views: &[Vi
     let gpu = renderer.upload_asset(asset);
     let f = framing(asset);
     let mut out = Vec::new();
-    for (r, frac) in representations(&gpu) {
+    for (r, frac) in representations(&gpu, asset.graph.lod_sizes()) {
         for (view, v) in views.iter().enumerate() {
             let (cam, px) = switch_camera(&f, frac, v.azimuth, v.elevation);
             let ss = (2048 / px).clamp(2, 8);
@@ -203,7 +203,7 @@ pub fn pairs(renderer: &SylvaRenderer, asset: &GeneratedAsset, views: &[View]) -
     let gpu = renderer.upload_asset(asset);
     let f = framing(asset);
     let mut out = Vec::new();
-    for (r, frac) in representations(&gpu) {
+    for (r, frac) in representations(&gpu, asset.graph.lod_sizes()) {
         let name = describe(asset, r).0;
         let off = |m: &&ViewMatch| (m.result.brightness() - 1.0).abs().max((m.result.coverage() - 1.0).abs());
         let mut of_level: Vec<&ViewMatch> = found.iter().filter(|m| m.representation == name).collect();
@@ -247,7 +247,7 @@ pub fn camera_moves(renderer: &SylvaRenderer, asset: &GeneratedAsset, view: &Vie
     let gpu = renderer.upload_asset(asset);
     let f = framing(asset);
     let mut out = Vec::new();
-    for pair in representations(&gpu).windows(2) {
+    for pair in representations(&gpu, asset.graph.lod_sizes()).windows(2) {
         let ((from, _), (to, frac)) = (pair[0], pair[1]);
         let frames = 2 * STEADY_FRAMES + FADE_FRAMES + 1;
         let (at_switch, px) = switch_camera(&f, frac, view.azimuth, view.elevation);
@@ -288,7 +288,7 @@ pub fn check_lods(renderer: &SylvaRenderer, asset: &GeneratedAsset) -> Result<Ve
     let gpu = renderer.upload_asset(asset);
     let f = framing(asset);
     let mut out = Vec::new();
-    for (r, frac) in representations(&gpu) {
+    for (r, frac) in representations(&gpu, asset.graph.lod_sizes()) {
         let mut m = Match::default();
         for (azimuth, elevation) in views {
             let v = View {
@@ -321,7 +321,7 @@ pub fn render_lod_strip(renderer: &SylvaRenderer, asset: &GeneratedAsset) -> Res
     let gpu = renderer.upload_asset(asset);
     let f = framing(asset);
     let mut cols = vec![(Representation::Instanced, 1.0)];
-    cols.extend(representations(&gpu));
+    cols.extend(representations(&gpu, asset.graph.lod_sizes()));
     let tile = 480u32;
     let mut sheet = RgbaImage::from_pixel(tile * cols.len() as u32, tile * 2, Rgba([18, 22, 26, 255]));
     let close = RenderSceneSettings { show_mannequin: false, ..Default::default() };

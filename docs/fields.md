@@ -18,6 +18,7 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `age` | number | `1.0` |  |
 | `season` | [Season](#season) |  |  |
 | `state` | [PlantState](#plantstate) |  | `living`, `dead`, `stump`, `felled` or `snowy`. The last is always in winter. A stump and its felled tree need a trunk. |
+| `patch` | [PatchParams](#patchparams) |  | Ground cover: a square full of these plants that fits beside itself. |
 | `style` | [StyleProfile](#styleprofile) |  |  |
 | `target` | [TargetProfile](#targetprofile) |  |  |
 | `growth` | [GrowthParams](#growthparams) |  |  |
@@ -83,6 +84,16 @@ What a game needs of a plant beside the living one.
 - `"stump"`: What the saw leaves standing. Only for plants with a trunk.
 - `"felled"`: The rest of the same tree, lying beside its stump.
 - `"snowy"`: In winter, with snow on everything that faces up.
+
+### PatchParams
+
+A square of ground cover. Squares of all seeds fit beside each other in any order, all turned the same way.
+
+| Field | Takes | Default | Meaning |
+|---|---|---|---|
+| `size` | number | `2.0` | Side of the square (m). |
+| `spacing` | number |  | Least distance from plant to plant (m). Without it they touch their neighbours. |
+| `plants` | whole number | `5` | How many different plants it is made of. Each adds its triangles to the files once. |
 
 ### StyleProfile
 
@@ -154,6 +165,7 @@ The sculpted base of a tree, where roots and boughs flow into the trunk, and the
 | `whole_trunk` | true or false | `true` | Whether a trunk of up to 6.5 m may be sculpted in one piece. |
 | `flutes` | [CollarFlutes](#collarflutes) |  | Twisted hollows running up the lower trunk. |
 | `planks` | [Planks](#planks) |  | Makes the roots of `growth.exposed_roots` upright walls. |
+| `knees` | [Knees](#knees) |  | Woody cones that stand up from the roots around the trunk. |
 | `flare` | number |  | Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of `growth.root_flare`. |
 | `flare_decay` | number | `9.0` | How fast the swelling dies away up the trunk. |
 | `seamless` | number | `0.0` | Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and what limbs add to its width sets in over this many metres. It also stays whole where it bends over at the top. |
@@ -552,6 +564,20 @@ Buttresses that are thin upright walls, as on many rainforest giants. All length
 | `reach` | 2 numbers |  | How far a wall runs out from the trunk's face, least and most. |
 | `thickness` | number |  | Thickness of a wall's crest. |
 
+### Knees
+
+Cones of wood that rise from the roots into the air: knees, breathing roots.
+
+| Field | Takes | Default | Meaning |
+|---|---|---|---|
+| `count` | number | `20.0` | How many stand round a grown tree. Saplings have none. |
+| `height` | 2 numbers | `[0.12, 0.7]` | Height, least and most, in metres. Most are low. |
+| `width` | 2 numbers | `[0.35, 0.6]` | Width at the ground as a share of the height, least and most. |
+| `knob` | number | `0.45` | Width of the round top as a share of the width at the ground. |
+| `reach` | 2 numbers | `[0.3, 3.0]` | How far from the trunk they stand, least and most, in metres. |
+| `rows` | whole number | `7` | Number of roots that they stand along. |
+| `color` | 3 numbers |  | Colour, if it differs from the foot of the trunk. |
+
 ### CollarUpper
 
 A second sculpted piece round the boughs above the base.
@@ -832,6 +858,11 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 | `everywhere` | number |  | Share of the ordinary twigs that bear too; a quarter of all twigs bear anyway. |
 | `flat` | number | `1.0` | Thickness against width: well below 1 for pods and winged seeds. |
 | `bend` | number |  | How far a fruit is bent sideways, as a share of its length. |
+| `neck` | number |  | How far a fruit narrows toward its stalk: 0 = round, 0.8 = a pear. |
+| `tip` | number |  | Length of the nipple at its far end, as a share of the fruit's length: about 0.1 on a lemon. |
+| `furrow` | number |  | Depth of the furrow down one side, as on a peach, as a share of the radius. |
+| `blush` | 3 numbers |  | Colour of the side that ripened in the sun. |
+| `cap` | (number, 3 numbers) |  | The cup of an acorn: its share of the length, and its colour. |
 | `spines` | (whole number, number) |  | Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers. |
 | `petals` | whole number | `4` | Petals of a blossom. |
 | `cup` | number |  | 0 = petals spread flat, 1 = they stand up in a cup. |
@@ -1258,6 +1289,7 @@ Leaves on a stem. Pairs of numbers go from the lowest to the highest.
 | `rise` | 2 numbers | `[20.0, 45.0]` | Angle above the horizon. |
 | `scale` | 3 numbers | `[0.8, 1.0, 0.4]` | Size at the lowest, the middle and the highest. |
 | `sheath` | number | `0.0` | How far up to the next leaf its sheath wraps the stem. |
+| `kept` | number | `1.0` | Share of them still on a dead stem. Their sheaths stay. |
 | `one_sided` | number | `0.0` | How far they all turn to the side that the stem leans to, 0 to 1. |
 | `on_branches` | number | `0.0` | Side branches carry them too: this many each. |
 
