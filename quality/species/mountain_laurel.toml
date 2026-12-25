@@ -1,0 +1,149 @@
+species = "Kalmia latifolia"
+genus = "Kalmia"
+name = "Mountain laurel"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Understorey of oak and pine woods and rocky slopes on acid soil in the eastern United States, above all the Appalachians, often in wide thickets; an old garden shrub."
+spacing_m = [2.0, 4.0]
+
+[look]
+habit = "A dense, rounded, evergreen shrub when young or in the open, about as wide as tall, leafy to the ground. In shade and with age it becomes open: many crooked, leaning, bare stems with the leaves in heaps at the top, like a small gnarled tree."
+branching = "Several stems from the ground that twist and fork at odd angles. Shoots end in a tuft of leaves; new ones start in twos and threes just below the old flower cluster, so the crown is made of many flat-topped tufts."
+bark = "Thin, dark brown to red-brown or grey, splitting into narrow, shallow strips that peel lengthwise on old stems."
+leaves = "Alternate, but crowded at the ends of the shoots so that they look whorled; narrow oval, 5 to 10 cm long and 2 to 4 cm wide, pointed at both ends, with a smooth edge; thick, leathery, glossy dark green above, yellow-green below; yellowish midrib and a short stalk."
+flowers_fruit = "May to July: domed clusters, 10 to 15 cm across, of many flowers at the ends of the shoots, often covering the plant. Buds are deep pink and ribbed like piped icing; they open to shallow, five-sided bowls of 2 to 2.5 cm, white to pale pink, with a dark ring and ten small purple spots where the stamens are held in pockets. Small round brown capsules follow."
+seasons = "Evergreen; new leaves are light yellow-green in May and June. Flowers from late May to early July. Dry brown capsules stay over the winter."
+recognise = ["domed clusters of five-sided, bowl-shaped, white to pink flowers with ten dark dots", "deep pink, ribbed buds beside the open flowers", "glossy, narrow oval evergreen leaves crowded at the shoot ends", "crooked bare stems under the leaves on old plants"]
+confused_with = "Rhododendrons have larger leaves that are rusty or pale below and funnel-shaped flowers split into lobes. Sheep laurel (Kalmia angustifolia) is knee-high, with small deep pink flowers below the new leaves. Mountain andromeda has hanging strings of urn-shaped flowers."
+
+[build]
+closest = "rhododendron"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Bowl-shaped five-sided flowers with ten dots and ribbed buds, many in one dome."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/47309284"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/75029781/large.jpg"
+license = "CC BY 4.0"
+author = "Carrie Seltzer (carrieseltzer)"
+sha256 = "08828afdd1f8bf0c44248b7672baf28484346f97a895540279dbf45ec82bc216"
+width = 768
+height = 1024
+note = "Old shrub in a wood in June: tall, open, leafy above, with many white flower domes near the top and dead inner twigs."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/167788852"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/290708277/large.jpg"
+license = "CC BY 4.0"
+author = "Sinéad Tuttle-Lerner (gwt2102)"
+sha256 = "65e1ebe412902cfb429991a139fd28af32081c6a8ee8171eb10be4105aaa3e56"
+width = 768
+height = 1024
+note = "Single old plant over ferns: one thin, crooked, bare stem with a small leafy top, like a gnarled little tree."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/107777828"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/181337100/large.jpeg"
+license = "CC BY 4.0"
+author = "Michael J. Papay (mjpapay)"
+sha256 = "c98df29e43d4d96232f699ac6a4fdb6ab000bb59bf1007f76abcab89b630b9fb"
+width = 768
+height = 1024
+note = "Foot of an old plant: smooth-looking, pale brown stems with fine lengthwise strips, twisting and forking at odd angles."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/244756049"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/436636532/large.jpeg"
+license = "CC0 1.0"
+author = "Josh Webb (josh_webb)"
+sha256 = "627dfa6555d4ee82eeb5872da2bfbd4bfa8173b0c309491a998b4b84288ef4bc"
+width = 768
+height = 1024
+note = "Leaves crowded at the shoot ends like whorls: narrow oval, pointed, smooth edge, glossy dark green, pale midrib."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/166656194"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/288614442/large.jpg"
+license = "CC0 1.0"
+author = "Dan Wilder (danjwilder)"
+sha256 = "b304e7cc451930f08b86bb396898b96578fb633aa9ce6618a4d341fbc09e6222"
+width = 768
+height = 1024
+note = "Cluster in bud: many deep pink, ribbed, pointed buds on red stalks and one open pale flower above glossy leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/221917530"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/393041071/large.jpeg"
+license = "CC BY 4.0"
+author = "Kailey Alderfer (kaykat523)"
+sha256 = "e713a66c7f738f0fd6f38a437d003ab357b73d10e757aae93bf3b7ba1827e03c"
+width = 1024
+height = 683
+note = "Open flowers: white shallow bowls with scalloped rims, a red ring at the middle and red marks where the stamens are held; star-ribbed buds beside them."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/69874936"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/113485080/large.jpeg"
+license = "CC BY 4.0"
+author = "Matt Berger (sheriff_woody_pct)"
+sha256 = "ccb7861a5e54de41a6755ff2a53751774a1ae5c7d2eb99b79190be49c61126f1"
+width = 1024
+height = 683
+note = "Full dome of pale pink five-sided flowers with dark dots, as wide as a hand."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.5
+max = 4.5
+source = "https://landscapeplants.oregonstate.edu/plants/kalmia-latifolia"
+quote = "Broadleaf evergreen shrub, 7-15 ft (2.1-4.5 m) tall, similar spread [lower end from N.C. State Extension, converted: \"Height: 4 ft. 0 in. - 15 ft. 0 in.\"]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 1.2
+max = 4.5
+source = "https://landscapeplants.oregonstate.edu/plants/kalmia-latifolia"
+quote = "Broadleaf evergreen shrub, 7-15 ft (2.1-4.5 m) tall, similar spread [lower end from N.C. State Extension, converted: \"Width: 4 ft. 0 in. - 8 ft. 0 in.\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.13
+source = "https://landscapeplants.oregonstate.edu/plants/kalmia-latifolia"
+quote = "elliptic to elliptic-lanceolate, 5-13 x 2-4 cm, leathery, entire"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.05
+source = "https://gobotany.nativeplanttrust.org/species/kalmia/latifolia/"
+quote = "Leaf blade width 15–50 mm"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.018
+max = 0.025
+source = "https://landscapeplants.oregonstate.edu/plants/kalmia-latifolia"
+quote = "Each flower is 5-sided and cup-shaped, 2-2.5 cm wide [18 mm as the lower end is a judgement]"
+
+[[trait]]
+name = "flower_cluster_diameter"
+unit = "m"
+min = 0.08
+max = 0.152
+source = "https://plants.ces.ncsu.edu/plants/kalmia-latifolia/"
+quote = "Flowers appear in terminal clusters (corymbs 4 to 6 inches in diameter) [converted; 8 cm as the lower end is a judgement for clusters that have just opened]"

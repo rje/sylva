@@ -1,0 +1,165 @@
+species = "Carya ovata"
+genus = "Carya"
+name = "Shagbark hickory"
+biome = "temperate"
+layer = "canopy"
+tree = true
+habitat = "Mixed deciduous forest with oaks on moist to dry slopes and valley floors from Quebec and Minnesota to Texas and Georgia; left standing in pastures for its nuts."
+spacing_m = [8.0, 16.0]
+
+[look]
+habit = "A tall tree with a straight trunk and an oval to cylindrical, rather narrow, open crown: in the woods clear of branches for half its height, in the open with limbs from low down, the upper ones rising and the lowest hanging."
+branching = "Few, rather short and crooked limbs from a trunk that runs to the top. Twigs are thick, with a big egg-shaped end bud whose scales stand off; in spring the inner scales open like large pink and yellow petals."
+bark = "The mark of the tree: grey bark that splits into long, thick, vertical strips and plates, 30 cm to a metre long, which curve away from the trunk at the lower end or at both ends and hang loose. Young trunks and limbs are smooth and grey."
+leaves = "Alternate, 20 to 36 cm long, up to 60 cm on strong shoots, with five leaflets, seldom seven. The three at the end are much the largest, 10 to 18 cm long, broadest at or above the middle, pointed, finely toothed; the lowest pair is half as long. Yellow-green above, paler below."
+flowers_fruit = "Male catkins hang in threes, yellow-green, 7 to 13 cm long, in May. Round fruit of 2.5 to 4 cm, single or in pairs, in a thick green husk with four seams that turns brown to black and splits to the base; the nut is pale and four-angled."
+seasons = "Leaves open late, in May; green to yellow-green in summer; bright yellow to golden brown in October. The bark shows best in winter."
+recognise = ["grey bark in long loose strips that curve away from the trunk", "leaves of five leaflets, the three at the end much larger", "round green nuts with a thick husk in four parts", "golden yellow autumn colour"]
+confused_with = "Shellbark hickory (Carya laciniosa) has the same bark, but seven leaflets and larger nuts. Other hickories and ash have firm, netted bark; ash has opposite leaves. Silver maple peels in thinner strips and has lobed leaves."
+
+[build]
+closest = "common_walnut"
+parts = ["trunk", "leaf", "leaflet", "fruit"]
+hard = "Bark that peels in long plates with free, curled ends: the loose plates must stand off the trunk as real shapes to be seen from the side."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/71731866"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/116830383/large.jpg"
+license = "CC0 1.0"
+author = "Tys Theijsmeijer (tys_rbg)"
+sha256 = "af8f2be15d6a81b6fcd38c390b56794a16814dd01a375a491b32a3692c1012c0"
+width = 768
+height = 1024
+note = "Old tree in a park in winter: straight pale shaggy trunk to the top, rather short crooked limbs, oval crown, a person beside it for scale."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/71248989"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/115968872/large.jpg"
+license = "CC0 1.0"
+author = "Tys Theijsmeijer (tys_rbg)"
+sha256 = "8238b2b78a0d4e1733ab930a9b6b3f2d78bad67d5e9fe705968d2b59822482b3"
+width = 768
+height = 1024
+note = "Tree at a wood edge in winter: long straight trunk, thin rising upper limbs, one long low limb."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/43445012"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/68928805/large.jpeg"
+license = "CC0 1.0"
+author = "hitchco (hitchco)"
+sha256 = "fb8ff6585287bf665f62bc43b51a1b12d3f2fc1ad6e4332da6c64b67f0c5e733"
+width = 768
+height = 1024
+note = "Trunk from below: long grey strips that stand off and curl up at their ends all the way up the outline."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/145629979"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/250185053/large.jpeg"
+license = "CC BY 4.0"
+author = "Tom Norton (tsn)"
+sha256 = "8ae94dd4a676e96acc97752f97703824832f3b5ae2bc0e12ebe53ae2609a6489"
+width = 768
+height = 1024
+note = "Close view: thick, pale grey, long plates that hang free from the trunk in layers."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/8899166"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11975102/large.jpg"
+license = "CC BY 4.0"
+author = "Bill Keim (keimwj)"
+sha256 = "14741fafed416d4582a8b05d175e39be34c157388cdeb4640cd9fa71ff361467"
+width = 1024
+height = 683
+note = "One leaf with five leaflets, the three at the end twice as long as the lower two, fine teeth, yellow-green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/8899166"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11975105/large.jpg"
+license = "CC BY 4.0"
+author = "Bill Keim (keimwj)"
+sha256 = "57412ca43c99f44f95f8114b2c83c1a238448780bc377588fbfeb5424d97a0e1"
+width = 1024
+height = 683
+note = "Large green nut in a thick husk with four seams, beside plump scaly buds."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/280629729"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/504038058/large.jpg"
+license = "CC BY 4.0"
+author = "Andrew Murray (andrewmurray1)"
+sha256 = "f41c079dd67165cf991243ca34fae4a1e0e9ad5a8dbe357a52ca6255f28c6619"
+width = 768
+height = 1024
+note = "Spring: new leaves, hanging yellow-green catkins and big pinkish bud scales that curl back."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 18.0
+max = 37.0
+source = "https://landscapeplants.oregonstate.edu/plants/carya-ovata"
+quote = "Broadleaf deciduous tree to 70-90(120) ft [21-27(37) m] tall [the lower end is a judgement for a grown tree]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 7.0
+max = 21.3
+source = "https://plants.ces.ncsu.edu/plants/carya-ovata/"
+quote = "Width: 50 ft. 0 in. - 70 ft. 0 in. [converted for the upper end; the lower one is a judgement, as Trees and Shrubs Online says \"It typically forms a narrow crown\"]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.3
+max = 0.91
+source = "https://plants.ces.ncsu.edu/plants/carya-ovata/"
+quote = "The trunk may mature to 2-3 feet in diameter. [converted for the upper end; the lower one from temperate.theferns.info: \"trunk is around 30 - 60cm in diameter\"]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.2
+max = 0.36
+source = "https://www.treesandshrubsonline.org/articles/carya/carya-ovata/"
+quote = "Leaves deciduous, imparipinnate, 20–36 cm long"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.25
+source = "https://www.minnesotawildflowers.info/tree-shrub/shagbark-hickory"
+quote = "Leaflets are 2 to 10 inches long, 1 to 5½ inches wide [converted]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.04
+max = 0.13
+source = "https://www.treesandshrubsonline.org/articles/carya/carya-ovata/"
+quote = "petiole 4–13 cm long"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 5
+max = 7
+source = "https://landscapeplants.oregonstate.edu/plants/carya-ovata"
+quote = "5 leaflets, sometimes 7, 10-15 cm long"
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.025
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Carya_ovata"
+quote = "The fruit is a drupe 2.5 to 4 cm (1 to 1 + 1 ⁄ 2 in) long"

@@ -1,0 +1,157 @@
+species = "Eschscholzia californica"
+genus = "Eschscholzia"
+name = "California poppy"
+biome = "dry"
+layer = "ground"
+tree = false
+habitat = "Grassy hills, sandy flats, sea bluffs and roadsides of California and its neighbours, where it colours whole slopes in spring; sown in gardens everywhere."
+spacing_m = [0.2, 0.4]
+
+[look]
+habit = "A low, loose, spreading tuft of finely cut blue-green foliage, a hand to a forearm high, with many satiny orange cups held just above it on long, bare, thin stalks."
+branching = "Several smooth, blue-green stems lean out from one root and branch a little; each flower has a long stalk of its own."
+bark = "none"
+leaves = "Mostly from the ground, on long stalks, divided three or four times into narrow, blunt, thread- to strap-like tips; the blade is 3 to 10 cm long, smooth, blue-green with a pale bloom, like fine fern or dill."
+flowers_fruit = "One flower on each stalk, 3 to 8 cm across: four broad, fan-shaped, silky petals that overlap into an open cup, bright orange, deeper at the foot, or yellow with an orange heart, round a tuft of orange stamens; under them a flat, pink-rimmed collar. The bud is a pointed green cap like a nightcap that is pushed off whole. Petals close at night and in dull weather. Then a thin, upright, ribbed pod of 3 to 9 cm."
+seasons = "February to June in flower in California, June to September in cooler gardens; dies back to the root or dies in dry summers; new leaves come with the autumn rain."
+recognise = ["four silky orange petals in an open cup", "finely cut blue-green foliage", "pointed cap-like bud", "long thin upright pods and a pink collar under the flower"]
+confused_with = "Common poppy is scarlet with a black heart, crumpled petals, hairy stems and a barrel-shaped pod. Welsh poppy has wide green leaflets and yellow flowers. Mexican tulip poppy has the same colour family, but yellow flowers and grey-green leaves with broader tips."
+
+[build]
+closest = "common_poppy"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Very finely divided leaves without too many triangles, and silky petals that glow when light falls through them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/22451471"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/34776830/large.jpeg"
+license = "CC BY 4.0"
+author = "Ken-ichi Ueda (kueda)"
+sha256 = "bd38d26bc3b4ad8fe219f41d8c9ab3ea23092c73e78b73339e78fc0c93969d13"
+width = 768
+height = 1024
+note = "Plant in a meadow: thin bare stalks lean out from one tuft, each with one orange cup."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/44769456"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70972854/large.jpg"
+license = "CC0 1.0"
+author = "Sheila (sheilsun)"
+sha256 = "ffb2c21d8981a2a7c03da64d212c6b509f4787e9a5fae288bcb5d4f9c3e11946"
+width = 768
+height = 1024
+note = "Plant from above on gravel: a dense cushion of feathery blue-green leaves with a few orange flowers and pods."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/44769456"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70972933/large.jpg"
+license = "CC0 1.0"
+author = "Sheila (sheilsun)"
+sha256 = "0aca0497a0e173ed9b947c8a1006f1ea418d9013aeb481bf416156671a9e25e0"
+width = 1024
+height = 768
+note = "Foliage from close by: leaves cut into many narrow strips, pale blue-green."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/188890175"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/330740000/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Nicolás Villaseca Merino (niboldus)"
+sha256 = "8c5301983f7c51829c224cd29ba49007225bb09c3c8709317e620185cdcc5e97"
+width = 1024
+height = 819
+note = "Open flower from above: four broad fan-shaped petals, golden orange and deeper in the middle, thin orange stamens; pink collars of spent flowers beside it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/268328907"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/482310187/large.jpeg"
+license = "CC0 1.0"
+author = "John Cowles (jrcowles)"
+sha256 = "3dee518bb272a1a095f63a898a2bc1a14a322031615f29de55f296cff00f5174"
+width = 1024
+height = 1024
+note = "Flower from the side: a deep satin cup with fine lines, on a pink collar at the end of the stalk."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/3808013"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/4449874/large.jpg"
+license = "CC BY 4.0"
+author = "Jon Sullivan (jon_sullivan)"
+sha256 = "7f8b2713151ceb33d53fda69eb991db73faf4c4b97c37a3c50875020a89b8209"
+width = 1024
+height = 684
+note = "Dry-season plant with small yellower flowers and long thin upright pods."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/268328907"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/482310173/large.jpeg"
+license = "CC0 1.0"
+author = "John Cowles (jrcowles)"
+sha256 = "b01edb0ae47fbb2b717f46db64553970b54a8f5953c1a6daf9775401faf3f49e"
+width = 1024
+height = 684
+note = "Slope covered in spring with orange flowers."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.13
+max = 0.6
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Eschscholzia%20californica"
+quote = "caulescent, erect or spreading, 5–60 cm, glabrous, sometimes glaucous [the lower end from Wikipedia: \"growing to 5–12 in (13–30 cm) tall\"]"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.61
+source = "https://plants.ces.ncsu.edu/plants/eschscholzia-californica/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://plants.ces.ncsu.edu/plants/eschscholzia-californica/"
+quote = "The fern like basal leaves are silvery blue, 3/4 to 4 inches long and narrow, on long stalks. [converted]"
+
+[[trait]]
+name = "petal_length"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Eschscholzia%20californica"
+quote = "petals yellow to orange, usually with orange spot at base, 20–60 mm"
+
+[[trait]]
+name = "petals_per_flower"
+unit = "count"
+min = 3
+max = 5
+source = "https://en.wikipedia.org/wiki/Eschscholzia_californica"
+quote = "The flowers are solitary on long stems, silky-textured, with four petals [four; written as 3 to 5 because the format wants a range]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.076
+source = "https://www.wildflower.org/plants/result.php?id_plant=ESCA2"
+quote = "1-3 in. wide, four-petaled flowers [converted]"
+
+[[trait]]
+name = "pod_length"
+unit = "m"
+min = 0.03
+max = 0.09
+source = "https://en.wikipedia.org/wiki/Eschscholzia_californica"
+quote = "The fruit is a slender, dehiscent capsule 3 to 9 cm (1.2 to 3.5 in) long"

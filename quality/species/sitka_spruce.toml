@@ -1,0 +1,171 @@
+species = "Picea sitchensis"
+genus = "Picea"
+name = "Sitka spruce"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Rain forest of the foggy Pacific coast from Alaska to northern California, on moist valley floors and just behind the beach; planted for timber in Scotland, Ireland and Norway."
+spacing_m = [6.0, 15.0]
+
+[look]
+habit = "A very tall, stiff tree with a straight trunk like a mast. Young trees are broad regular cones; grown ones have a narrower, open, cone-shaped to cylindrical crown, with long level or slightly drooping branches that turn up at the ends and curtains of short side twigs below them. Old forest trees are bare for a third to half of their height."
+branching = "Rings of branches as in other spruces: thin for the size of the tree, level or hanging a little, with upturned ends; side shoots hang down in fringes on old trees. The twigs are stout, pale buff to almost white, hairless, with rough pegs."
+bark = "Thin, grey to purplish brown, flaking in small round scales about the size of a coin or a hand, which leave reddish-brown spots; no long furrows. The foot of the trunk of large trees is swollen and spreads into buttresses."
+leaves = "Needles 1.5 to 2.5 cm long, stiff, flattened, with a very sharp point that hurts the hand; dark or bluish green on one side and with two broad blue-white bands on the other. They stand all round the shoot, so the foliage looks blue-green with a silver shimmer."
+flowers_fruit = "Seed cones hang near the top: 6 to 10 cm long, 2 to 3 cm thick, pale yellowish brown, soft and papery, with thin, wavy, toothed scales. Pollen cones red, then yellow, in May."
+seasons = "Evergreen. Pale green new shoots in May and June; cones ripen from August and fall in winter."
+recognise = ["tall straight mast with thin, scaly, grey-purple bark", "blue-green foliage with a silver shimmer", "stiff, flat, painfully sharp needles all round pale twigs", "thin papery pale brown cones hanging near the top", "branches level or slightly drooping, with upturned ends"]
+confused_with = "Norway spruce has green needles without white bands, orange-brown twigs and cones of 10 to 15 cm with firm scales. Douglas fir has soft needles, deeply furrowed bark and cones with three-pointed bracts. Western hemlock has short blunt needles and a nodding top."
+
+[build]
+closest = "norway_spruce"
+parts = ["trunk", "needle", "cone"]
+hard = "The silver side of the needles gives the shimmer; needles have one colour here, so the blue-green has to stand for both. Scaly bark without furrows and the swollen foot."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/300564789"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/541568570/large.jpg"
+license = "CC0 1.0"
+author = "Drew Meyer (drew_meyer)"
+sha256 = "17325cb9f5b985acb121f316bfcf94d90dc60dc153fc0a7cee5569cbce0c7a15"
+width = 768
+height = 1024
+note = "Trees on a ridge above the sea: narrow, pointed, dark blue-green crowns with ragged edges, branches almost to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/69018503"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/111899208/large.jpg"
+license = "CC BY 4.0"
+author = "Steve Matson (matsonburger)"
+sha256 = "72f8810243caad1c5282d1c2f6347837cc434edb489539ab89238895ce84acb3"
+width = 999
+height = 666
+note = "Old crown against fog: flattened and combed by the wind, dark, with bare stubs."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/171603251"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/297793214/large.jpeg"
+license = "CC BY 4.0"
+author = "Charlie Wanzer (charlie149)"
+sha256 = "f5516e29d31445ac47784f226934e88d28705adbdc7ace7208c5c442f99d671f"
+width = 768
+height = 1024
+note = "Lower part of a tree in the open: stout trunk, many thin level limbs in all directions, twigs hanging from them."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/208349247"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/368624478/large.jpg"
+license = "CC0 1.0"
+author = "Ethan Schovanek (eschov39)"
+sha256 = "5476a7e9e9f6e7cf3f9a2af68c82c312047fb978c66ecf1b7258a8a2f505ceac"
+width = 768
+height = 1024
+note = "Thin, round-edged, loose scales, purplish brown to grey, with some moss."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/15585221"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/23306111/large.jpg"
+license = "CC0 1.0"
+author = "Schyler Brown (schylerbrown)"
+sha256 = "7fe08ef4ae87c221b3f0ea106efedbed3cffc058353d0168539218d0c2294f28"
+width = 768
+height = 1024
+note = "Red-brown scaly trunk with short dead branch stubs."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/333362560"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/605202013/large.jpg"
+license = "CC BY 4.0"
+author = "Bob Miller (swbirder)"
+sha256 = "0e68d3df8335b0cb749849463cc026be99dcdcad7fa0752f8e61aced4f5824c3"
+width = 1024
+height = 768
+note = "Sprays seen from below: flat needles, silvery on the under side, all round the twig."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/104919533"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/175916817/large.jpg"
+license = "CC0 1.0"
+author = "Kate Manning (creaturecalledkate)"
+sha256 = "2e2400946dbe28a5fa484fec37506585ad72a6c9fa068e19048df1a3a3b743d2"
+width = 768
+height = 1024
+note = "Stout twig: stiff, flat, sharp needles that stand off on all sides, with blue-white bands."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/26362039"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/40929639/large.jpg"
+license = "CC BY 4.0"
+author = "Harry Podschwit (space_coyote)"
+sha256 = "e4e7348076d2ee757f051ee2d80ca4be76ed567ce0d5fdc3e241bdc506b78fd6"
+width = 1024
+height = 1024
+note = "Two ripe cones hanging from silvery sprays: small, pale brown, papery."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/105572432"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/177165022/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Ryan Hodnett (ryanhodnett)"
+sha256 = "85375896a11c35790938300fdd3acc4fc005349459f4d0032ad8a7b3ee4818f3"
+width = 1024
+height = 683
+note = "Crown top late in the year, thick with hanging orange-brown cones."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 30.0
+max = 80.0
+source = "https://www.treesandshrubsonline.org/articles/picea/picea-sitchensis/"
+quote = "Tree to 60–80(–95) m tall, to 4–5 m dbh. [the lower end is a judgement for a grown tree, within the 40 to 230 feet of N.C. State Extension]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.015
+max = 0.025
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Picea%20sitchensis"
+quote = "stiff and sharp, spreading in all directions from the branch, 1.5-2.5 cm long"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 6.1
+max = 15.0
+source = "https://plants.ces.ncsu.edu/plants/picea-sitchensis/"
+quote = "Width: 20 ft. 0 in. - 30 ft. 0 in. [converted; the upper end is a judgement for old trees of 50 m, judged from the photos]"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.6
+max = 5.0
+source = "https://burkeherbarium.org/imagecollection/taxon.php?Taxon=Picea%20sitchensis"
+quote = "A large tree up to 70 m tall, the bole up to 5 m in diameter. [the lower end is a judgement for a grown tree of 30 m]"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.06
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Picea_sitchensis"
+quote = "The cones are pendulous, slender cylindrical, 6–10 cm ( 2 + 1 ⁄ 2 –4 in) long"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.02
+max = 0.03
+source = "https://en.wikipedia.org/wiki/Picea_sitchensis"
+quote = "2 cm ( 3 ⁄ 4 in) broad when closed, opening to 3 cm ( 1 + 1 ⁄ 4 in) broad."

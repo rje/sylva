@@ -1,0 +1,138 @@
+species = "Rudbeckia hirta"
+genus = "Rudbeckia"
+name = "Black-eyed Susan"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "Dry to moist meadows, prairies, roadsides and open woods over most of North America; sown in gardens and wildflower mixtures everywhere."
+spacing_m = [0.3, 0.6]
+
+[look]
+habit = "A stiff, upright, rough-haired herb, knee- to waist-high: a tuft of leaves at the ground and one to several straight stems, each of which ends in one flower on a long bare stalk. A plant in flower is a loose bunch of golden discs, all at about the same height."
+branching = "Stems are unbranched or part in the upper half into a few long, straight, nearly bare flower stalks."
+bark = "none"
+leaves = "Leaves of the ground lance- to spoon-shaped on long stalks, 8 to 18 cm long and 2 to 5 cm wide, with a few shallow teeth or none and three main veins; those on the stem alternate, smaller, without stalk. Dull mid-green, rough on both sides with short stiff hairs."
+flowers_fruit = "One daisy at the end of each stalk, 5 to 8 cm across: 8 to 20 golden-yellow rays, sometimes darker at the foot, slightly notched, flat and later hanging, round a dome or blunt cone of very dark purple-brown, 1 to 2 cm wide. Under the rays a ring of narrow, very hairy green bracts."
+seasons = "June to September or October in flower; the dark cones stay on dry brown stems into winter. First-year plants are only a tuft of leaves."
+recognise = ["golden-yellow daisy with a dark chocolate-brown dome", "one flower at the end of each long, stiff, hairy stalk", "rough-haired, plain, lance-shaped leaves"]
+confused_with = "Purple coneflower has pink hanging rays and a spiky orange-brown cone. Sunflowers have a flat disc and large, opposite, heart-shaped leaves. Orange coneflower (Rudbeckia fulgida) has nearly smooth, wider leaves and spreads by runners. Brown-eyed Susan (Rudbeckia triloba) has many small flowers and three-lobed leaves."
+
+[build]
+closest = "oxeye_daisy"
+parts = ["stem", "leaf", "flower"]
+hard = "The dome of tiny dark florets and the stiff hairs of stem and leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/45194108"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/71651538/large.jpeg"
+license = "CC0 1.0"
+author = "TheMongrelKoi (henrya)"
+sha256 = "44dc374e9ec4fb7def25ccbce308a884da210cc8fc117571739b5732ecdf64b9"
+width = 768
+height = 1024
+note = "A plant in full flower at a wood edge: many stems from one foot, all golden heads at one height above the leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/301677781"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/543635206/large.jpg"
+license = "CC0 1.0"
+author = "yellow_warbler (yellow_warbler)"
+sha256 = "c6f5d1821e6c4126d6ed977bf49d5f8a476f838cf4e004ef22094dd54a329bde"
+width = 1024
+height = 768
+note = "Loose group of flowers of one plant from above, dark round centres, narrow leaves between."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/156625276"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/270852722/large.jpeg"
+license = "CC BY 4.0"
+author = "Michelle W. （鍾偉瑋） (pufferchung)"
+sha256 = "e505d94e7b01475f23b2237589852b89652e6d2adba4c7aa99336dfad73b3b74"
+width = 1024
+height = 681
+note = "One flower on its hairy stalk: about a dozen notched golden rays round a dark brown dome."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/6538596"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8284863/large.jpeg"
+license = "CC0 1.0"
+author = "Sara L Giles (rangersara)"
+sha256 = "3cecdd507c5b2ed03c8e5985afec2651ccafbe733ec15b6591eab0d77fcd40fc"
+width = 1024
+height = 768
+note = "Flower from the side: rays hang a little, the centre is a high dark cone."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/344269794"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/627246338/large.jpg"
+license = "CC BY 4.0"
+author = "Anders Hastings (andershastings)"
+sha256 = "9ca8abe9d2c90ba2dbeb4607fc2aa733fa7bf54c68449e4ded730575c697b7e1"
+width = 1024
+height = 684
+note = "Flower from below: ring of green, hairy, pointed bracts under the rays."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/83315831"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/136822728/large.jpg"
+license = "CC BY 4.0"
+author = "daniacervantes (daniacervantes)"
+sha256 = "78c33fe39757de1ebc5a5c5836fbc28115aaaeaf1eda73b42e15fd3267f2bb1a"
+width = 768
+height = 1024
+note = "Stem leaves: lance-shaped, dull green, rough, alternate, with three main veins."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Rudbeckia_hirta"
+quote = "growing 30–100 cm (12–39 in) tall by 30–45 cm (12–18 in) wide"
+
+[[trait]]
+name = "clump_width"
+unit = "m"
+min = 0.3
+max = 0.6
+source = "https://plants.ces.ncsu.edu/plants/rudbeckia-hirta/"
+quote = "Width: 1 ft. 0 in. - 2 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.18
+source = "https://www.minnesotawildflowers.info/flower/black-eyed-susan"
+quote = "Leaves are variable in shape and size, but are 2 to 7 inches long and up to 2 inches wide [converted]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.01
+max = 0.05
+source = "https://www.minnesotawildflowers.info/flower/black-eyed-susan"
+quote = "Leaves are variable in shape and size, but are 2 to 7 inches long and up to 2 inches wide [converted; the lower end from Go Botany: \"the basal ones lanceolate to oblanceolate, 1–2.5 (–5) cm wide\"]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://www.minnesotawildflowers.info/flower/black-eyed-susan"
+quote = "Flowers are 2 to 3 inches across with 8 to 20 yellow-orange petals [converted; the upper end from Wikipedia: \"the flowers are up to 10 cm (4 in) in diameter\"]"
+
+[[trait]]
+name = "rays_per_head"
+unit = "count"
+min = 8
+max = 20
+source = "https://www.minnesotawildflowers.info/flower/black-eyed-susan"
+quote = "Flowers are 2 to 3 inches across with 8 to 20 yellow-orange petals"

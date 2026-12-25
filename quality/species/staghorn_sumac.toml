@@ -1,0 +1,149 @@
+species = "Rhus typhina"
+genus = "Rhus"
+name = "Staghorn sumac"
+biome = "temperate"
+layer = "shrub"
+tree = false
+habitat = "Roadsides, old fields, wood edges and dry stony banks of eastern North America, in colonies that spread by suckers; planted, and gone wild, in Europe."
+spacing_m = [2.0, 5.0]
+
+[look]
+habit = "A tall, open shrub or small flat-topped tree, wider than high, of a few crooked, leaning, forked stems that are bare below and carry an umbrella of large feathery leaves at the top. Old plants stand in the middle of a colony that is lower towards its edge."
+branching = "Stems fork again and again in wide Ys. The thick young shoots are covered in dense rust-coloured velvet, like the antlers of a young stag, and show best in winter."
+bark = "Smooth, thin, dark grey-brown with raised pale dots; old stems a little scaly."
+leaves = "Alternate, near the ends of the shoots, 25 to 60 cm long, with 11 to 27 leaflets in pairs and one at the end. Leaflets narrow, 6 to 12 cm long, with a long point and sharp saw teeth, dark green above and pale below, hanging a little from a hairy reddish stalk."
+flowers_fruit = "June: dense, upright, greenish yellow cones of tiny flowers at the shoot ends. On female plants they turn from July on into tight, upright, pointed, velvety crimson cones, 15 to 20 cm long and 5 to 7 cm thick, that turn dark red and stay all winter."
+seasons = "Leaves in May; crimson cones from July; in September and October the leaves turn orange, scarlet and purple, one of the brightest colours of autumn. In winter bare antlers with dark red cones."
+recognise = ["upright, pointed, velvety crimson fruit cones at the ends of the shoots", "long feathery leaves of many narrow toothed leaflets in a flat umbrella", "thick, forked, velvety shoots like antlers", "scarlet and orange in autumn"]
+confused_with = "Smooth sumac (Rhus glabra) has hairless shoots with a blue bloom. Tree of heaven is a tall tree with leaflets that have a tooth only at the foot and bunches of winged seeds. Poison sumac has smooth-edged leaflets and hanging white berries."
+
+[build]
+closest = "black_elder"
+parts = ["stem", "leaf", "leaflet", "fruit"]
+hard = "The upright velvety cones at the ends of the shoots, and stems that are bare below with all the leaves in one flat layer on top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/63055547"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101135481/large.jpg"
+license = "CC BY 4.0"
+author = "Emily Summerbell (esummerbell)"
+sha256 = "edb78faedd985791d08d7b07a052a37f30aa76eeb85c8b96d2faaaf74e8059a8"
+width = 1024
+height = 768
+note = "Colony in early autumn: a broad dome of feathery leaves, lower ones already red, upper ones green, thin leaning stems inside."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/367978699"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/672057694/large.jpg"
+license = "CC BY-SA 4.0"
+author = "xulescu_g (xulescu_g)"
+sha256 = "0397124b7da2bc72938abd2a2833da3c93a3fe1cfe3f35644d463b69c8eceef2"
+width = 768
+height = 1024
+note = "Thicket beside a road in summer: a low, wide, even heap of drooping feathery leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/328698101"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/595681499/large.jpg"
+license = "CC BY 4.0"
+author = "Sinéad Tuttle-Lerner (gwt2102)"
+sha256 = "07a73a801dfa8fee2c8282c3dadf9a0759e42d465854eb7405d4c77ab297b213"
+width = 768
+height = 1024
+note = "Winter: bare, forked, leaning grey stems, each tip with an upright dark red fruit cone."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/127788817"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/216985414/large.jpg"
+license = "CC BY 4.0"
+author = "sblumen (sblumen)"
+sha256 = "940a08aa01a891f0446e3bbb9b5ec3ec490fe2d0681186adf063ad02b69751f8"
+width = 768
+height = 1024
+note = "Upright, narrow, knobbly crimson-brown fruit cone at the end of a shoot among long leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/98964337"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/164883660/large.jpeg"
+license = "CC0 1.0"
+author = "Stephen James McWilliam (steve_mcwilliam)"
+sha256 = "6fb220ff0febdf636d9ef200cae5666fc23a660ca9a2ebcb884d9790a5af4128"
+width = 1024
+height = 683
+note = "Young shoot and leaf stalks covered in dense pale hairs, the stalks red."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/64870452"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/104360301/large.jpg"
+license = "CC BY 4.0"
+author = "Frederick Nunley (woodcut55)"
+sha256 = "0494d5e6f46cc6d5874e249e5c74cc0cef096417a28145b0a0c42aa9435d4f90"
+width = 768
+height = 1024
+note = "Stem as thick as a thumb, grey-brown and velvety all round."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/243176044"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/433583226/large.jpeg"
+license = "CC BY 4.0"
+author = "Leaf H (leafy_andfriends)"
+sha256 = "8e4e974db5a7bd48bfabd64506e7ba77c5cb96593beacf029769cc8fb192d5a0"
+width = 576
+height = 1024
+note = "Part of a leaf in a hand: long narrow pointed leaflets in pairs, sharp teeth, hanging a little."
+
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/rhus-typhina/"
+quote = "Height: 8 ft. 0 in. - 25 ft. 0 in. [converted; the lower end raised from 2.4 to 3 m for a grown plant]"
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.4
+max = 7.6
+source = "https://plants.ces.ncsu.edu/plants/rhus-typhina/"
+quote = "Width: 8 ft. 0 in. - 25 ft. 0 in. [converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.25
+max = 0.6
+source = "https://en.wikipedia.org/wiki/Rhus_typhina"
+quote = "The leaves are alternate, pinnately compound, and 25–60 cm (10–24 in) long"
+
+[[trait]]
+name = "leaflet_length"
+unit = "m"
+min = 0.05
+max = 0.13
+source = "https://landscapeplants.oregonstate.edu/plants/rhus-typhina"
+quote = "13-27 leaflets, each 5-13 cm long, serrated, pointed"
+
+[[trait]]
+name = "leaflets_per_leaf"
+unit = "count"
+min = 9
+max = 31
+source = "https://en.wikipedia.org/wiki/Rhus_typhina"
+quote = "each with 9–31 serrate leaflets"
+
+[[trait]]
+name = "fruit_cone_length"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Rhus_typhina"
+quote = "occur in panicles that are 15–20 cm (6–8 in) long [lower end from N.C. State Extension, converted: \"4 to 8 in. panicles of tiny 1/4\" greenish white flowers\"]"

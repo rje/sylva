@@ -1,0 +1,141 @@
+# Eastern Redbud (Cercis canadensis). Small, wide tree in loose layers on a low-forked dark trunk, lined with rosy-pink pea flowers along the bare wood in spring; heart-shaped leaves, flat pods.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/eastern_redbud.toml.
+
+id = "eastern_redbud"
+display_name = "Eastern Redbud (Cercis canadensis)"
+family = "broadleaf"
+solver = "decurrent"
+default_seed = 48531
+age = 1.0
+season = "spring"
+
+[growth]
+height = 7.0                     # full height (m)
+crown_radius = 4.6                # horizontal crown radius (m)
+crown_base = 0.16                 # normalized height [0..1] where limbs begin
+trunk_radius = 0.125                # base trunk radius (m)
+root_flare = 0.45                 # basal flare strength [0..1.2]
+flare_lobes = 6
+apical_dominance = 0.4
+phototropism = 0.35               # upward light-seeking bias [0..1]
+gravitropism = 0.1
+gnarl = 0.55                      # crookedness [0..1]
+branch_angle_deg = 50.0
+branch_angle_var_deg = 15.0
+max_branches = 1000               # detail of the crown: about three points of light each
+max_order = 4
+trunk_lean = [0.12, 0, -0.06]     # normalized trunk lean offset
+exposed_roots = 3                 # buttress roots at the foot
+
+[wind]
+sway = 0.18
+rate = 0.45
+gust = 0.35
+
+[bark]
+style = "weathered_grey"          # drawn bark
+base_color = [0.15, 0.125, 0.11] # lower trunk, linear RGB [0..1]
+crevice_color = [0.055, 0.042, 0.035] # cracks, linear RGB [0..1]
+upper_color = [0.12, 0.09, 0.078] # upper trunk and limbs, linear RGB [0..1]
+upper_transition_t = 0.35          # height share of the lower->upper change
+roughness = 0.8
+displacement_amp = 0.007          # relief of the mesh (m)
+displacement_freq = 9
+base_moss = 0.05                  # moss at the foot [0..1]
+
+[collar]
+second_order = true               # branches near the trunk are sculpted into their boughs
+flare_decay = 10.5                # how fast the swelling of the foot dies away upwards
+seamless = 1.0                    # metres over which the plain trunk takes over from the sculpted base
+
+[foliage]
+leaf_shape = "birch_serrate"      # which vein map and twig builder
+deciduous = true                  # true drops foliage in winter
+prototype_count = 16
+leaves_per_prototype = 24         # leaves (or leaf nodes times leaves) per metre of shoot
+leaf_length = 0.09               # leaf or needle length (m)
+leaf_width = 0.098                # leaf or needle width (m)
+twig_length = 0.5                # length of a twig (m)
+canopy_density = 0.8            # twigs per fork of the outer branches
+summer_color = [0.06, 0.14, 0.035] # linear RGB [0..1]
+spring_color = [0.2, 0.2, 0.06]
+autumn_color = [0.6, 0.45, 0.06]
+sss_color = [0.3, 0.5, 0.1]     # light through the leaf, linear RGB [0..1]
+roughness = 0.42
+twig_color = [0.085, 0.05, 0.042]
+
+[broadleaf.crown]
+fork = 0.95                       # lowest limb at this share of crown_base
+limbs = [4, 6]                    # main limbs
+limb_rise = [1.0, 0.7]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.8, 1.05]
+limb_taper = 0.2
+limb_lift = 0.03
+limb_hold = 0.06
+arch = 0.3
+level = 0.45                      # outer branches lie in layers
+belt = 0.55                       # height of the widest part of the crown
+dome = 0.3                        # below 0.5 a full dome, above it a cone
+billows = 24
+billow_size = [0.18, 0.34]
+billow_flat = 0.5                 # height of a billow against its width
+gaps = 0.3                       # share of missing billows
+inner = 0.08
+skirt = [1.9, 0.95]               # lowest foliage beside the stem, and how much lower at the rim
+tip_radius = 0.0042
+
+[broadleaf.twig]
+shoots = 3
+shoot_length = [0.35, 0.7]
+radius = [0.0032, 0.0014]
+wander = 0.35                     # zigzag
+leaf_angle = 62.0
+leaf_hang = 0.45
+flat = 0.7                        # 1 = leaves and shoots in one plane
+spring_leaves = 0.0              # share of the leaves out at flowering time
+
+[broadleaf.leaf]
+outline = { rows = [[0, 0, 0], [0.01, -0.06, 0.26], [0.05, -0.11, 0.56], [0.12, -0.05, 0.84], [0.24, 0.13, 1.0], [0.42, 0.36, 0.98], [0.62, 0.6, 0.78], [0.8, 0.81, 0.46], [0.92, 0.93, 0.18], [1.0, 1.0, 0]] }
+petiole = 0.045
+petiole_color = [0.24, 0.16, 0.07]
+fold = [0.02, 0.14]
+sag = [0.04, 0.24]
+under = [0.11, 0.185, 0.095]
+veins = [4.0, 1.7, 0.8]           # pairs of side veins, lean, strength
+
+[[broadleaf.fruit]]               # bunches of pea flowers straight from bare wood
+kind = "blossom"
+hold = "umbel"
+length = 0.0125
+width = 0.0115
+petals = 5
+cup = 0.66
+count = [4, 7]
+stalk = 0.013
+every = 9.0
+chance = 0.95
+everywhere = 1.0
+spring = [0.64, 0.115, 0.34]
+center = [0.36, 0.03, 0.14]
+
+[[broadleaf.fruit]]               # flat pods, brown until the next spring
+kind = "drupe"
+length = 0.078
+width = 0.0125
+flat = 0.16
+count = [2, 5]
+stalk = 0.012
+every = 2.0
+chance = 0.55
+everywhere = 0.35
+summer = [0.17, 0.2, 0.06]
+autumn = [0.2, 0.11, 0.06]
+winter = [0.16, 0.09, 0.055]
+
+[individuals]
+height = [6.7, 8.8]
+crown_radius = [4.5, 5.5]
+trunk_radius = [0.1, 0.19]
+leaf_length = [0.075, 0.112]
+leaf_width = [0.082, 0.122]
+petiole_length = [0.03, 0.06]
