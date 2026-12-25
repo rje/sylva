@@ -1,0 +1,126 @@
+# Peace Lily (Spathiphyllum wallisii). Tuft of dark pointed leaves that arch over, white sails with a cream finger on tall thin stalks.
+# Sizes come from the sources in quality/species/peace_lily.toml.
+# Units: metres, degrees, linear RGB [0..1].
+id = "peace_lily"
+display_name = "Peace Lily (Spathiphyllum wallisii)"
+family = "herbaceous"
+solver = "herbaceous"
+default_seed = 61208
+variant = "forb"
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.6
+
+[growth]
+height = 0.36
+crown_radius = 0.24
+crown_base = 0.0
+trunk_radius = 0.0026
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 0.8
+gust = 0.3
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.12, 0.22, 0.06]
+crevice_color = [0.06, 0.11, 0.03]
+upper_color = [0.12, 0.22, 0.06]
+roughness = 0.85
+
+[foliage]
+leaf_shape = "willow_lanceolate" # only names the texture
+deciduous = false
+leaf_length = 0.155
+leaf_width = 0.058
+twig_length = 0.3
+summer_color = [0.028, 0.085, 0.02]
+spring_color = [0.028, 0.085, 0.02]
+autumn_color = [0.028, 0.085, 0.02]
+sss_color = [0.28, 0.5, 0.08]
+roughness = 0.32
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [0.31, 0.375]
+leaf_length = [0.138, 0.165]
+leaf_width = [0.054, 0.07]
+petiole_length = [0.14, 0.158]
+stem_count = [4, 6]
+
+[forb]
+seasons = ["bloom", "bloom", "leafy", "leafy"]
+foot = 0.06
+dry_color = [0.05, 0.12, 0.03]
+veins = [9.0, 1.3, 1.0]
+
+[forb.leaf.lance]
+outline = [[0.0, 0.0, 0.06], [0.05, 0.05, 0.34], [0.16, 0.16, 0.74], [0.32, 0.32, 0.99], [0.48, 0.48, 0.97], [0.66, 0.66, 0.70], [0.82, 0.82, 0.34], [0.92, 0.92, 0.12], [1.0, 1.0, 0.0]]
+stalk = 0.15
+stalk_radius = 0.0019
+stalk_color = [0.08, 0.17, 0.04]
+stalk_bend = 18.0
+hinge = 14.0
+bend = 60.0
+fold = 16.0
+cup = -14.0
+wave = [3.0, 0.07]
+pucker = [9.0, 1.3, 0.07]
+twist = 14.0
+rib_color = [0.09, 0.17, 0.05]
+rib = [0.6, 0.2]
+grid = [30, 5]
+
+[[forb.tuft]]
+leaf = "lance"
+count = 6.0
+leaves = 7.0
+rise = [57.0, 88.0]
+scale = [1.0, 0.72]
+radius = 0.006
+lean = [0.0, 14.0]
+
+[[forb.stem]]
+count = 5.0
+height = [0.84, 1.0]
+radius = [1.0, 0.75]
+lean = [2.0, 12.0]
+bow = 10.0
+crooked = 0.01
+[[forb.stem.head]]
+kind = "single"
+open = "spadix"
+stray = 4.0
+
+[[forb.bloom.spadix.petals]]      # the spathe, a white sail behind the spadix
+count = 1.0
+at = [40.0]
+size = [0.122, 0.074]
+shape = [[0.0, 0.14], [0.05, 0.46], [0.16, 0.84], [0.32, 1.0], [0.52, 0.90], [0.70, 0.58], [0.84, 0.22], [0.92, 0.07], [1.0, 0.0]]
+radius = [0.0016, 0.0016]
+rise = [66.0, 66.0]
+bend = [-16.0, -16.0]
+cup = 44.0
+twist = 8.0
+color = [0.80, 0.80, 0.74]
+foot_color = [0.50, 0.60, 0.30]
+foot = 0.06
+grid = [16, 9]
+[[forb.bloom.spadix.solid]]
+profile = [[0.0019, -0.004], [0.0020, 0.010], [0.0046, 0.013], [0.0054, 0.024], [0.0053, 0.044], [0.0040, 0.056], [0.0012, 0.061]]
+sides = 12
+color = [0.70, 0.64, 0.40]
+[[forb.bloom.spadix.florets]]      # the knobs of the flowers
+count = 90.0
+core = [0.0046, 0.024]
+height = 0.035
+to = 150.0
+fan = 1.0
+length = [0.0020, 0.0020]
+width = 0.0024
+shape = [1.0, 0.9, 0.4]
+color = [0.76, 0.70, 0.46]
