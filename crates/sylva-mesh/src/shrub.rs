@@ -11,7 +11,7 @@ use crate::bark_mesh::compute_rmf_frames;
 use crate::families::add_tube;
 use crate::leaf_mesh::{add_petiole, transform_mesh};
 use crate::leaf_outline::{blade, facing};
-use crate::parts::{Plant, seat, shell, smooth_normals, uncross, withered};
+use crate::parts::{Plant, seat, shell, smooth_normals, uncross, unfold, withered};
 use crate::prototypes::leaf_tint;
 use glam::{Mat3, Mat4, Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
@@ -134,14 +134,15 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         _ => plain.clone(),
     };
     // Heads that hang from shoots, sit on canes or lie on the ground are parts of their own, so that down is down.
-    let alone: Vec<Vec<ProtoId>> = kit.bears.iter().enumerate().map(|(i, b)| {
+    let alone: Vec<Vec<(ProtoId, f32)>> = kit.bears.iter().enumerate().map(|(i, b)| {
         let n = if b.hang || matches!(b.place, BearPlace::Canes | BearPlace::Ground) { if draft { 1 } else { 3 } } else { 0 };
         (0..n).map(|k| {
             let mut r = plant.lineage.child(k, 0x5B10 + i as u64).rng(1);
             let mut t = Twig::default();
             let way = if b.hang || b.place == BearPlace::Ground { -Vec3::Y } else { Vec3::Y };
             kit.head(b, &mut t, Vec3::ZERO, way, &mut r);
-            plant.part("Head", t.wood, t.foliage, t.accent)
+            let low = [&t.wood, &t.foliage, &t.accent].iter().flat_map(|m| &m.positions).map(|p| p.y).fold(0.0, f32::min);
+            (plant.part("Head", t.wood, t.foliage, t.accent), low)
         }).collect()
     }).collect();
     // Shoots of a clipped face all lean to the sky, and so do flat sprays and stalked leaves; others stand any way round.
@@ -156,7 +157,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         for (b, at) in hooks {
             let own = &alone[*b];
             let yaw = Quat::from_rotation_y(rng.range(-PI, PI));
-            plant.place(own[i % own.len()], s.at + turn * (*at * scale), yaw, rng.range(0.88, 1.08), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
+            plant.place(own[i % own.len()].0, s.at + turn * (*at * scale), yaw, rng.range(0.88, 1.08), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
         }
     }
     for (b, own) in kit.bears.iter().zip(&alone) {
@@ -165,13 +166,13 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
                 continue;
             }
             let pts = cane.points();
-            let part = own[rng.range_u32(0, own.len() as u32 - 1) as usize];
+            let (part, low) = own[rng.range_u32(0, own.len() as u32 - 1) as usize];
             let yaw = Quat::from_rotation_y(rng.range(-PI, PI));
             let size = rng.range(0.85, 1.12);
             let (at, turn) = if b.place == BearPlace::Ground {
                 let (p, d) = seat(&pts, rng.range(0.35, 0.9));
                 let beside = d.cross(Vec3::Y).normalize_or(Vec3::X) * (b.width * 0.35 * if rng.chance(0.5) { 1.0 } else { -1.0 });
-                ((p + beside).with_y((b.length * 0.985 + b.stalk * 0.9) * size), yaw)
+                ((p + beside).with_y(-low * size - 0.001), yaw)
             } else {
                 let (p, d) = seat(&pts, 1.0);
                 (p, if b.hang { yaw } else { aim(d) * yaw })
@@ -497,6 +498,14 @@ impl Wood<'_> {
     }
 }
 
+/// Takes the folds out of a stem that bends more tightly than it is thick.
+fn settle(loops: &mut [Vec3], middle: &[Vec3], ends: [Vec3; 2]) {
+    uncross(loops, middle);
+    let sides = loops.len() / middle.len();
+    let core: Vec<Vec3> = loops.iter().enumerate().map(|(j, p)| middle[j / sides].lerp(*p, 0.04)).collect();
+    unfold(loops, &core, sides, ends, [0.85, 0.3]);
+}
+
 struct Bark {
     old: Vec3,
     young: Vec3,
@@ -533,16 +542,17 @@ impl Bark {
             (a * 3.0 + p1 + run[i] * 5.0).sin() + 0.6 * (a * 5.0 + p2 - run[i] * 8.0).sin()
         };
         let point = |i: usize, k: usize| {
-            let (a, (_, u, v)) = (k as f32 / sides as f32 * TAU, frames[i]);
+            // Each has its own turn, so that one which goes on from the end of another does not share its last loop.
+            let (a, (_, u, v)) = ((k as f32 + p1 / TAU) / sides as f32 * TAU, frames[i]);
             pts[i] + (u * a.cos() + v * a.sin()) * (path[i].1 * (1.0 + ridge * groove(i, k)))
         };
         let mut loops: Vec<Vec3> = (0..pts.len() * sides).map(|j| point(j / sides, j % sides)).collect();
-        uncross(&mut loops, &pts);
         let color = |i: usize, k: usize| {
             let old = ((path[i].1 / self.thin - 1.0) / (self.old_wood - 1.0).max(0.1)).clamp(0.0, 1.0);
             self.young.lerp(self.old, old) * (1.0 + 1.2 * ridge * groove(i, k))
         };
         let ends = [pts[0] - frames[0].0 * (path[0].1 * 0.4), pts[last] + frames[last].0 * (path[last].1 * 0.6)];
+        settle(&mut loops, &pts, ends);
         let uv = |i: usize, k: usize| Vec2::new(k as f32 / sides as f32, shift + run[i] * 3.0);
         shell(m, pts.len(), sides, ends, 0, |i, k| loops[i * sides + k], color, uv, |i| 0.05 + 0.3 * (pts[i].y / self.height).clamp(0.0, 1.0));
         if self.shreds > 0.0 && thick > 0.007 && !self.draft {
@@ -583,6 +593,12 @@ impl Bark {
                     [mid + side * w, mid + up, mid - side * w, mid - up]
                 })
                 .collect();
+            // Nor can one lie flat that twists by more than its own thickness, or turns so tightly that its edge runs backward.
+            let twists = |w: &[[Vec3; 4]]| (w[1][0] - w[1][2]).dot((w[0][1] - w[0][3]).normalize_or_zero()).abs() > 0.00025;
+            let backs = |w: &[[Vec3; 4]]| (w[1][0] - w[0][0]).dot(w[1][2] - w[0][2]) <= 0.0;
+            if rows.windows(2).any(|w| twists(w) || backs(w)) {
+                continue;
+            }
             let centre = |i: usize| (rows[i][0] + rows[i][2]) * 0.5;
             let ends = [centre(0) * 1.3 - centre(1) * 0.3, centre(ROWS - 1) * 1.3 - centre(ROWS - 2) * 0.3];
             let tone = self.old * rng.range(0.9, 1.6);
@@ -1031,6 +1047,43 @@ fn funnel(m: &mut MeshData, at: Vec3, d: Vec3, up: Vec3, len: f32, color: Vec3, 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn grown(id: &str, k: u64, age: f32) -> (PlantGraph, MeshData, Vec<PrototypeMesh>) {
+        let mut r = SpeciesRecipe::from_toml(&std::fs::read_to_string(format!("../../recipes/{id}.toml")).unwrap()).unwrap();
+        r.age = age;
+        let seed = r.default_seed + k * 7919;
+        build(&r.individual(seed), seed, age, r.season, false)
+    }
+
+    /// Plants whose bark once turned inside out: in tight bends of stems and roots, and on strips of loose bark.
+    #[test]
+    fn bark_faces_outward() {
+        for (id, k) in [("sagebrush", 5), ("sagebrush", 20), ("heather", 3), ("heather", 22), ("monstera", 4), ("common_lilac", 17), ("rosemary", 15), ("blackthorn", 14)] {
+            let (_, m, _) = grown(id, k, 1.0);
+            let wrong = m.indices.as_chunks::<3>().0.iter().filter(|t| {
+                let [a, b, c] = t.map(|i| m.positions[i as usize]);
+                let n = t.iter().map(|&i| m.normals[i as usize]).sum::<Vec3>() / 3.0;
+                (b - a).cross(c - a).normalize_or_zero().dot(n) < -0.2
+            });
+            assert_eq!(wrong.count(), 0, "{id} {k}");
+        }
+    }
+
+    #[test]
+    fn pumpkins_rest_on_the_soil() {
+        let mut seen = 0;
+        for k in 0..8 {
+            let (graph, _, parts) = grown("pumpkin_vine", k, 1.0);
+            let o = &graph.organs;
+            for i in (0..o.len()).filter(|&i| parts[o.proto_id[i].0 as usize].name.starts_with("Head")) {
+                let part = &parts[o.proto_id[i].0 as usize];
+                let low = part.wood.positions.iter().chain(&part.accent.positions).map(|p| (o.position[i] + o.orientation[i].mul_vec3(*p * o.scale[i])).y).fold(f32::MAX, f32::min);
+                assert!((-0.005..=0.0).contains(&low), "plant {k}: {low}");
+                seen += 1;
+            }
+        }
+        assert!(seen > 8, "{seen}");
+    }
 
     /// Every habit, leaf order and kind of flower and fruit, in all seasons.
     #[test]

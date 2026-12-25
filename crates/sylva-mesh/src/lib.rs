@@ -165,12 +165,11 @@ fn drop_broken_tris(mesh: &mut sylva_core::MeshData, turn: bool) {
         let p1 = mesh.positions[b];
         let p2 = mesh.positions[c];
         let face = (p1 - p0).cross(p2 - p0);
-        if face.length_squared() < 1e-16 {
-            continue;
-        }
-        // A sliver this thin has no direction worth lighting. Closed skins keep theirs, or they would leak.
+        // A sliver this thin has no direction worth lighting. Closed skins keep theirs, or they would leak, and so they do the
+        // well-shaped faces of a very small end.
         let long = p0.distance_squared(p1).max(p1.distance_squared(p2)).max(p2.distance_squared(p0));
-        if turn && face.length() < long * 1.2e-4 {
+        let (sliver, tiny) = (face.length() < long * 1.2e-4, face.length_squared() < 1e-16);
+        if (turn && (sliver || tiny)) || (sliver && tiny) || face.length_squared() < 1e-24 {
             continue;
         }
         // Normals around a thin end cap cancel out and say nothing about its winding, so that stays as built.
@@ -374,6 +373,19 @@ fn build_tree_pruning_debris(graph: &PlantGraph, recipe: &SpeciesRecipe) -> sylv
 mod tests {
     use super::*;
     use glam::Vec3;
+
+    /// The end of a very thin twig has well-shaped faces a tenth of a millimetre across.
+    #[test]
+    fn a_closed_skin_keeps_its_smallest_faces() {
+        let mut m = sylva_core::MeshData::default();
+        let r = 0.00008;
+        let ends = [glam::Vec3::ZERO, glam::Vec3::Y * 0.0101];
+        let point = |i: usize, k: usize| glam::Vec3::new((k as f32 * 1.2566).cos() * r, i as f32 * 0.01, (k as f32 * 1.2566).sin() * r);
+        crate::parts::shell(&mut m, 2, 5, ends, 0, point, |_, _| glam::Vec3::ONE, |_, _| glam::Vec2::ZERO, |_| 0.0);
+        assert!(is_closed(&m));
+        drop_broken_tris(&mut m, false);
+        assert!(is_closed(&m));
+    }
 
     #[test]
     fn rmf_frames_are_orthonormal() {

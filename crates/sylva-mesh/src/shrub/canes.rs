@@ -1,7 +1,7 @@
 //! Canes that arch from one root or trail over the ground, and carpets of small stems.
 
-use super::{Bark, Path, Shoot, around};
-use crate::parts::{seat, shell, uncross};
+use super::{Bark, Path, Shoot, around, settle};
+use crate::parts::{seat, shell};
 use glam::{Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{LineageRng, MeshData, ShrubParams};
@@ -256,7 +256,7 @@ impl Bark {
             pts[i] + (u * x + v * y) * (r * (1.0 + 0.07 * (run * 23.0 + a).sin()))
         };
         let mut loops: Vec<Vec3> = (0..=n).flat_map(|i| (0..sides).map(move |k| (i, k))).map(|(i, k)| point(i, k)).collect();
-        uncross(&mut loops, &pts);
+        settle(&mut loops, &pts, [pts[0], pts[n]]);
         let old = self.old;
         let shade = |i: usize, k: usize| old * (0.86 + 0.2 * ((i as f32 * 0.7 + k as f32 * 1.3).sin() * 0.5 + 0.5));
         let ends = [pts[0], pts[n]];

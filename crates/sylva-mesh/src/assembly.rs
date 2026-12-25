@@ -2,7 +2,7 @@
 
 use crate::families::add_tube;
 use crate::noise::{bark_cyl_displacement, value3};
-use crate::parts::{Plant, shell, smooth_normals, uncross};
+use crate::parts::{Plant, shell, smooth_normals, uncross, unfold};
 use crate::rosette::curve;
 use glam::{Mat3, Quat, Vec2, Vec3};
 use std::collections::{HashMap, HashSet};
@@ -588,61 +588,6 @@ struct Skin {
 }
 
 impl Skin {
-    /// Lowers the relief where it is so steep that the skin folds over: at sharp corners of an outline bumps push the points of
-    /// one loop past those of the next. `plain` holds the same points without relief.
-    fn settle(&mut self, plain: &[Vec3]) {
-        let sides = self.angles.len();
-        let last = (self.rows.len() - 1) * sides;
-        // The faces as `shell` makes them, with the two ends after the points.
-        let poles = self.points.len();
-        let mut faces: Vec<[usize; 3]> = Vec::with_capacity(2 * poles);
-        for s in 0..sides {
-            let t = (s + 1) % sides;
-            faces.extend([[poles, t, s], [poles + 1, last + s, last + t]]);
-            for r in (0..last).step_by(sides) {
-                faces.extend([[r + s, r + t, r + sides + t], [r + s, r + sides + t, r + sides + s]]);
-            }
-        }
-        let full: Vec<Vec3> = self.points.iter().map(|p| p.0).collect();
-        let mut keep = vec![1.0f32; poles];
-        let ends = self.ends;
-        let folded = |at: &[Vec3], faces: &[[usize; 3]]| -> Vec<bool> {
-            let at = |i: usize| if i < poles { at[i] } else { ends[i - poles] };
-            let ways: Vec<Vec3> = faces.iter().map(|t| (at(t[1]) - at(t[0])).cross(at(t[2]) - at(t[0]))).collect();
-            let mut out = vec![Vec3::ZERO; poles + 2];
-            faces.iter().zip(&ways).for_each(|(t, n)| t.iter().for_each(|&i| out[i] += n));
-            out.iter_mut().for_each(|n| *n = n.normalize_or_zero());
-            // Or so thin that it would be dropped later, and leave a hole.
-            let thin = |t: &[usize; 3], n: &Vec3| n.length() < 1e-3 * at(t[0]).distance_squared(at(t[1])).max(at(t[1]).distance_squared(at(t[2]))).max(at(t[2]).distance_squared(at(t[0])));
-            faces.iter().zip(&ways).map(|(t, n)| n.normalize_or_zero().dot(t.iter().map(|&i| out[i]).sum()) < -0.3 || thin(t, n)).collect()
-        };
-        // Some outlines fold back even without relief; those faces are not its doing.
-        let own = folded(plain, &faces);
-        for _ in 0..120 {
-            let now: Vec<Vec3> = self.points.iter().map(|p| p.0).collect();
-            let bad = folded(&now, &faces);
-            let mut low: Vec<usize> = (0..faces.len()).filter(|&f| bad[f] && !own[f]).flat_map(|f| faces[f]).filter(|&i| i < poles).collect();
-            if low.is_empty() {
-                return;
-            }
-            low.sort_unstable();
-            low.dedup();
-            low.iter().for_each(|&i| keep[i] *= 0.6);
-            // The relief comes back over a few points, or a single low one would be a pit with folds of its own.
-            while let Some(i) = low.pop() {
-                let (r, s) = (i / sides, i % sides);
-                let beside = [Some(r * sides + (s + 1) % sides), Some(r * sides + (s + sides - 1) % sides), i.checked_sub(sides), Some(i + sides).filter(|&k| k < poles)];
-                for k in beside.into_iter().flatten().filter(|&k| k < poles) {
-                    if keep[k] > keep[i] + 0.08 {
-                        keep[k] = keep[i] + 0.08;
-                        low.push(k);
-                    }
-                }
-                self.points[i].0 = plain[i].lerp(full[i], keep[i]);
-            }
-        }
-    }
-
     /// The place at `u` and `a` on the flat faces that `shell` makes of these points.
     fn at(&self, u: f32, a: f32) -> Vec3 {
         let (a, sides, last) = (a.rem_euclid(TAU), self.angles.len(), self.rows.len() - 1);
@@ -857,7 +802,9 @@ impl<'a> Solid<'a> {
         let plain: Vec<Vec3> = if rough { all().map(|(u, a)| self.sweep(u, a, false).0).collect() } else { Vec::new() };
         let mut skin = Skin { rows, angles, points, ends };
         if rough {
-            skin.settle(&plain);
+            let mut only: Vec<Vec3> = skin.points.iter().map(|p| p.0).collect();
+            unfold(&mut only, &plain, skin.angles.len(), skin.ends, [0.6, 0.08]);
+            skin.points.iter_mut().zip(only).for_each(|(p, q)| p.0 = q);
         }
         skin
     }

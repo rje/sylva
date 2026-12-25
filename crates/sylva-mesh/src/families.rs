@@ -1219,25 +1219,25 @@ pub(crate) fn add_tube(m: &mut MeshData, pts: &[Vec3], rads: &[f32], c0: Vec3, c
     let frames = compute_rmf_frames(pts, Vec3::Z);
     let base = m.positions.len();
     let stride = sides + 1;
-    let mut acc_s = 0.0f32;
+    let around = |ri: usize, si: usize| {
+        let (a, (_, rv, sv)) = (si as f32 / sides as f32 * TAU, frames[ri]);
+        (rv * a.cos() + sv * a.sin()).normalize_or(Vec3::X)
+    };
+    let mut loops: Vec<Vec3> = (0..pts.len() * sides).map(|j| pts[j / sides] + around(j / sides, j % sides) * rads[j / sides]).collect();
+    crate::parts::uncross(&mut loops, pts);
     let mut acc_v = 0.0f32;
-    for (ri, &p) in pts.iter().enumerate() {
-        let r = rads.get(ri).copied().unwrap_or(0.01);
+    for ri in 0..pts.len() {
+        let r = rads[ri];
         if ri > 0 {
-            let ds = (p - pts[ri - 1]).length();
-            acc_s += ds;
+            let ds = (pts[ri] - pts[ri - 1]).length();
             acc_v += ds / (TAU * r).max(0.24);
         }
         let t = ri as f32 / (pts.len() - 1).max(1) as f32;
-        let (_, rv, sv) = frames[ri];
         let col = c0.lerp(c1, t);
         let v_uv = acc_v.max(t * 0.6);
-        let _ = acc_s;
         for si in 0..=sides {
-            let a = si as f32 / sides as f32 * TAU;
-            let n = (rv * a.cos() + sv * a.sin()).normalize_or(Vec3::X);
-            m.positions.push(p + n * r);
-            m.normals.push(n);
+            m.positions.push(loops[ri * sides + si % sides]);
+            m.normals.push(around(ri, si));
             m.uvs.push(Vec2::new(si as f32 / sides as f32, v_uv));
             m.colors.push(col);
             m.wind_weights.push(t * 0.45);

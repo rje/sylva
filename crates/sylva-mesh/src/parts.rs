@@ -108,12 +108,14 @@ pub fn shell(
         let t = t.map(|i| (v0 + i) as u32);
         m.indices.extend(if volume < 0.0 { [t[0], t[2], t[1]] } else { t });
     }
-    smooth_normals(m, v0, i0);
+    add_normals(m, i0);
+    // Both sides of the seam count by their area, or a sliver on one side would outweigh the faces on the other.
     for r in 0..rings {
         let (a, b) = (v0 + r * stride, v0 + r * stride + sides);
-        let n = (m.normals[a] + m.normals[b]).normalize_or(Vec3::Y);
+        let n = m.normals[a] + m.normals[b];
         (m.normals[a], m.normals[b]) = (n, n);
     }
+    m.normals[v0..].iter_mut().for_each(|n| *n = n.normalize_or(Vec3::Y));
 }
 
 /// A sheet between two lines of points.
@@ -238,8 +240,70 @@ pub fn uncross(loops: &mut [Vec3], middle: &[Vec3]) {
     }
 }
 
+/// Draws a skin in toward `plain` where it is so steep that it folds over, as at sharp corners of an outline, where bumps push the
+/// points of one loop past those of the next. The skin is the one that `shell` makes of loops of `sides` points and two `ends`;
+/// `plain` holds the same points on a shape without folds. `pace` says how much of its distance from there a folded point keeps
+/// each time, and how much more its neighbours may keep than it does.
+pub fn unfold(points: &mut [Vec3], plain: &[Vec3], sides: usize, ends: [Vec3; 2], pace: [f32; 2]) {
+    let poles = points.len();
+    let last = poles - sides;
+    let mut faces: Vec<[usize; 3]> = Vec::with_capacity(2 * poles);
+    for s in 0..sides {
+        let t = (s + 1) % sides;
+        faces.extend([[poles, t, s], [poles + 1, last + s, last + t]]);
+        for r in (0..last).step_by(sides) {
+            faces.extend([[r + s, r + t, r + sides + t], [r + s, r + sides + t, r + sides + s]]);
+        }
+    }
+    let folded = |at: &[Vec3]| -> Vec<bool> {
+        let at = |i: usize| if i < poles { at[i] } else { ends[i - poles] };
+        let ways: Vec<Vec3> = faces.iter().map(|t| (at(t[1]) - at(t[0])).cross(at(t[2]) - at(t[0]))).collect();
+        let mut out = vec![Vec3::ZERO; poles + 2];
+        faces.iter().zip(&ways).for_each(|(t, n)| t.iter().for_each(|&i| out[i] += n));
+        out.iter_mut().for_each(|n| *n = n.normalize_or_zero());
+        // Or so thin that it would be dropped later, and leave a hole.
+        let thin = |t: &[usize; 3], n: &Vec3| n.length() < 1e-3 * at(t[0]).distance_squared(at(t[1])).max(at(t[1]).distance_squared(at(t[2]))).max(at(t[2]).distance_squared(at(t[0])));
+        faces.iter().zip(&ways).map(|(t, n)| n.normalize_or_zero().dot(t.iter().map(|&i| out[i]).sum()) < -0.3 || thin(t, n)).collect()
+    };
+    let mut bad = folded(points);
+    if !bad.contains(&true) {
+        return;
+    }
+    // Some shapes fold back of themselves; nothing here can help those faces.
+    let own = folded(plain);
+    let full = points.to_vec();
+    let mut keep = vec![1.0f32; poles];
+    for _ in 0..120 {
+        let mut low: Vec<usize> = (0..faces.len()).filter(|&f| bad[f] && !own[f]).flat_map(|f| faces[f]).filter(|&i| i < poles).collect();
+        if low.is_empty() {
+            return;
+        }
+        low.sort_unstable();
+        low.dedup();
+        low.iter().for_each(|&i| keep[i] *= pace[0]);
+        // A single low point would be a pit with folds of its own.
+        while let Some(i) = low.pop() {
+            let (r, s) = (i / sides, i % sides);
+            let beside = [Some(r * sides + (s + 1) % sides), Some(r * sides + (s + sides - 1) % sides), i.checked_sub(sides), Some(i + sides).filter(|&k| k < poles)];
+            for k in beside.into_iter().flatten() {
+                if keep[k] > keep[i] + pace[1] {
+                    keep[k] = keep[i] + pace[1];
+                    low.push(k);
+                }
+            }
+            points[i] = plain[i].lerp(full[i], keep[i]);
+        }
+        bad = folded(points);
+    }
+}
+
 /// Area-weighted normals for everything added since `v0` and `i0`.
 pub fn smooth_normals(m: &mut MeshData, v0: usize, i0: usize) {
+    add_normals(m, i0);
+    m.normals[v0..].iter_mut().for_each(|n| *n = n.normalize_or(Vec3::Y));
+}
+
+fn add_normals(m: &mut MeshData, i0: usize) {
     for k in (i0..m.indices.len()).step_by(3) {
         let t = [0, 1, 2].map(|j| m.indices[k + j] as usize);
         let [a, b, c] = t.map(|i| m.positions[i]);
@@ -247,9 +311,6 @@ pub fn smooth_normals(m: &mut MeshData, v0: usize, i0: usize) {
         for i in t {
             m.normals[i] += n;
         }
-    }
-    for n in &mut m.normals[v0..] {
-        *n = n.normalize_or(Vec3::Y);
     }
 }
 
