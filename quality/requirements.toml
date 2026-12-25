@@ -90,14 +90,14 @@ id = "C5"
 what = "weber_penn real or removed"
 proof = "no code path serves only one recipe"
 gates = [12]
-status = "open: weber_penn still runs another builder; no built-in recipe uses it"
+status = "done: removed on 25 December 2026"
 
 [[requirement]]
 id = "D1"
 what = "No dependence on species names outside recipes, registry and tests"
 proof = "rename check"
 gates = [12]
-status = "partial: a test keeps species names out of the code; the rename check of gate 12 does not exist"
+status = "partial: tests keep species names out of the code and make every built-in plant once more under other names (names_change_no_plant); exported files are not compared yet"
 
 [[requirement]]
 id = "D2"

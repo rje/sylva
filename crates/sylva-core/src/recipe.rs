@@ -261,8 +261,29 @@ impl SpeciesRecipe {
         if let Some(wrong) = r.forb.as_ref().and_then(crate::ForbForm::unknown_name) {
             return Err(serde::de::Error::custom(wrong));
         }
+        if let Some(wrong) = r.unbuildable() {
+            return Err(serde::de::Error::custom(wrong));
+        }
         r.authored_seed.get_or_insert(r.default_seed);
         Ok(r)
+    }
+
+    /// Why no builder can make a plant of this recipe, if so.
+    pub fn unbuildable(&self) -> Option<String> {
+        let named = |names: &[&str]| self.variant.as_deref().is_some_and(|v| names.contains(&v));
+        if self.forb.is_some() || self.assembly.is_some() || self.herb.is_some() {
+            return None;
+        }
+        let (solver, ways, ok) = match self.solver {
+            GrowthSolver::Fern => ("fern", ", [fern], or variant = \"rosette\"", self.fern.is_some() || named(&["rosette"])),
+            GrowthSolver::Grass => ("grass", ", or variant = \"meadow\", \"tussock\" or \"cane\"", named(&["meadow", "tussock", "cane"])),
+            GrowthSolver::Fungi => ("fungi", ", or variant = \"amanita\", \"funnel\" or \"cushion\"", named(&["amanita", "funnel", "cushion"])),
+            GrowthSolver::Succulent => ("succulent", ", [rosette], or variant = \"saguaro\"", self.rosette.is_some() || named(&["saguaro"])),
+            GrowthSolver::Herbaceous => ("herbaceous", " or [rosette]", self.rosette.is_some()),
+            GrowthSolver::Deadwood => ("deadwood", "", false),
+            _ => return None,
+        };
+        (!ok).then(|| format!("nothing says how to build this plant: solver = \"{solver}\" needs [forb], [assembly]{ways}"))
     }
 
     pub fn to_toml(&self) -> Result<String, toml::ser::Error> {
@@ -897,6 +918,17 @@ mod tests {
         let back = SpeciesRecipe::from_toml(&saved.to_toml().unwrap()).unwrap();
         assert_eq!(back.individual(8).growth.height, h);
         assert_eq!(back.individual(7).growth.height, 10.0);
+    }
+
+    #[test]
+    fn a_recipe_that_no_builder_can_make_is_refused() {
+        let with = |solver: &str| SpeciesRecipe::from_toml(&TOML.replacen("solver = \"palubicki_self_org\"", solver, 1));
+        for ok in ["solver = \"shrub\"", "solver = \"palm\"", "solver = \"grass\"\nvariant = \"cane\""] {
+            assert!(with(ok).is_ok(), "{ok}");
+        }
+        for wrong in ["solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {
+            assert!(with(wrong).unwrap_err().to_string().contains("[assembly]"), "{wrong}");
+        }
     }
 
     #[test]

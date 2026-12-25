@@ -186,6 +186,24 @@ pub fn save(recipes: &[SpeciesRecipe], path: &Path) -> Result<()> {
 mod tests {
     use super::*;
 
+    /// Gate 12, as far as the plant itself goes: no code may know a plant by its names. `variant` counts as a name only where no builder is chosen by it.
+    #[test]
+    fn names_change_no_plant() {
+        let hero = MeshOptions { draft: false, texture_res: 64, lods: false };
+        let odd: Vec<_> = sylva_species::load_all_builtin()
+            .unwrap()
+            .into_par_iter()
+            .filter(|r| {
+                let mut other = r.clone();
+                (other.id, other.display_name) = ("qx7_vobl".into(), "Zug (Plim drofa)".into());
+                other.variant = other.variant.filter(|_| SpeciesRecipe { variant: None, ..r.clone() }.unbuildable().is_some());
+                shape(generate_as(r, r.default_seed, r.season, hero)) != shape(generate_as(&other, r.default_seed, r.season, hero))
+            })
+            .map(|r| r.id)
+            .collect();
+        assert!(odd.is_empty(), "these come out differently under another name: {odd:?}");
+    }
+
     #[test]
     fn one_bit_shows_and_a_name_does_not() {
         let r = sylva_species::load_builtin("echeveria_rosette").unwrap();
