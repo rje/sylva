@@ -1,0 +1,213 @@
+# Sylva Species Recipe — Desert Marigold (Baileya multiradiata) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/desert_marigold.toml.
+id = "desert_marigold"
+display_name = "Desert Marigold (Baileya multiradiata)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 29018
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.36                      # top of the tallest stem (m)
+crown_radius = 0.17
+crown_base = 0.0
+trunk_radius = 0.0014                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.05
+rate = 1.5
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.33, 0.37, 0.26]
+crevice_color = [0.1815, 0.2035, 0.143]
+upper_color = [0.33, 0.37, 0.26]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.062
+leaf_width = 0.026
+twig_length = 0.3
+summer_color = [0.17, 0.195, 0.135]
+spring_color = [0.17, 0.205, 0.135]
+autumn_color = [0.27, 0.29, 0.2]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.8
+
+# A low silver-grey woolly mound of lobed leaves; out of it rise many bare stalks, each with one full, flat, golden-yellow daisy.
+[forb]
+seasons = ["bloom", "bloom", "ripe", "leafy"]
+dry_color = [0.33, 0.29, 0.19]
+ripe_dry = 0.4
+foot = 0.055
+veins = [2.0, 1.0, 0.2]
+
+[forb.leaf.lobed]                    # woolly, with a few blunt narrow lobes on a long flat stalk
+outline = [[0.0, 0.0, 0.14], [0.30, 0.30, 0.20], [0.42, 0.42, 0.66], [0.62, 0.62, 1.0], [0.82, 0.82, 0.86], [0.95, 0.95, 0.42], [1.0, 1.0, 0.0]]
+teeth = { count = 3, depth = 0.74, lean = 0.75, double = false }
+stalk = 0.010
+stalk_radius = 0.0011
+stalk_color = [0.33, 0.37, 0.26]
+bend = 40.0
+fold = 20.0
+wave = [2.0, 0.08]
+twist = 18.0
+dry_tips = 0.0
+rib = [0.1, 0.0]
+grid = [20, 4]
+[forb.leaf.strap]
+size = [0.62, 0.22]
+outline = [[0.0, 0.0, 0.6], [0.4, 0.4, 1.0], [0.8, 0.8, 0.8], [1.0, 1.0, 0.0]]
+bend = 30.0
+fold = 18.0
+dry_tips = 0.0
+rib = [0.1, 0.0]
+grid = [6, 2]
+
+[[forb.tuft]]
+leaf = "lobed"
+count = 11.0
+leaves = 10.0
+rise = [14.0, 74.0]
+scale = [1.0, 0.7]
+radius = 0.004
+lean = [0.0, 32.0]
+variants = 4
+
+[[forb.stem]]
+count = 17.0
+height = [0.66, 1.0]
+radius = [1.0, 0.8]
+color = [0.33, 0.37, 0.25]
+lean = [2.0, 34.0]
+bow = -14.0
+crooked = 0.018
+variants = 6
+leaves = [
+    { leaf = "lobed", count = 6.0, span = [0.02, 0.24], rise = [28.0, 46.0], scale = [0.95, 0.9, 0.7] },
+    { leaf = "strap", count = 2.0, span = [0.28, 0.40], rise = [44.0, 54.0], scale = [1.0, 0.8, 0.6] },
+]
+branches = { count = 0.5, span = [0.22, 0.34], angle = 28.0, lift = 20.0, length = [0.72, 0.6] }
+[[forb.stem.head]]
+kind = "single"
+open = "sun"
+bud = "bud"
+fruit = "paper"
+shown = [0.0, 0.86]
+face = 0.16
+stray = 16.0
+
+[[forb.bloom.sun.solid]]            # woolly cup
+profile = [[0.0011, -0.0020], [0.0046, 0.0002], [0.0080, 0.0030], [0.0086, 0.0058], [0.0070, 0.0068], [0.0010, 0.0072]]
+sides = 16
+rough = 0.06
+color = [0.34, 0.37, 0.27]
+top_color = [0.60, 0.38, 0.02]
+[[forb.bloom.sun.petals]]
+count = 22.0
+spiral = true
+size = [0.0070, 0.0020]
+shape = [[0.0, 0.9], [0.5, 0.9], [1.0, 0.1]]
+radius = [0.0050, 0.0080]
+height = [0.0006, 0.0034]
+rise = [40.0, 58.0]
+bend = [-10.0, 10.0]
+color = [0.38, 0.41, 0.31]
+grid = [3, 3]
+[[forb.bloom.sun.petals]]            # rays in two or three rows, three-toothed
+count = 42.0
+spiral = true
+size = [0.0170, 0.0072]
+scale = [1.0, 0.80]
+shape = [[0.0, 0.34], [0.2, 0.66], [0.55, 0.95], [0.82, 1.0], [0.95, 0.88], [1.0, 0.7]]
+cut = [3.0, 0.10]
+vary = 0.07
+radius = [0.0082, 0.0062]
+height = [0.0054, 0.0068]
+rise = [4.0, 26.0]
+bend = [16.0, 22.0]
+cup = -10.0
+twist = 8.0
+color = [0.87, 0.56, 0.006]
+foot_color = [0.78, 0.46, 0.005]
+foot = 0.25
+grid = [6, 7]
+[[forb.bloom.sun.florets]]
+count = 110.0
+core = [0.0066, 0.0024]
+height = 0.0068
+length = [0.0020, 0.0030]
+fan = 0.35
+width = 0.0012
+shape = [0.8, 0.9, 1.0]
+color = [0.80, 0.50, 0.010]
+eye_color = [0.62, 0.42, 0.02]
+sides = 4
+
+[[forb.bloom.bud.solid]]            # woolly cup
+profile = [[0.0011, -0.0020], [0.0046, 0.0002], [0.0080, 0.0030], [0.0086, 0.0058], [0.0070, 0.0068], [0.0010, 0.0072]]
+sides = 16
+rough = 0.06
+color = [0.34, 0.37, 0.27]
+top_color = [0.60, 0.38, 0.02]
+[[forb.bloom.bud.petals]]
+count = 22.0
+spiral = true
+size = [0.0070, 0.0020]
+shape = [[0.0, 0.9], [0.5, 0.9], [1.0, 0.1]]
+radius = [0.0050, 0.0080]
+height = [0.0006, 0.0034]
+rise = [62.0, 86.0]
+bend = [-10.0, 10.0]
+color = [0.38, 0.41, 0.31]
+grid = [3, 3]
+
+[[forb.bloom.paper.solid]]            # woolly cup
+profile = [[0.0011, -0.0020], [0.0046, 0.0002], [0.0080, 0.0030], [0.0086, 0.0058], [0.0070, 0.0068], [0.0010, 0.0072]]
+sides = 16
+rough = 0.06
+color = [0.34, 0.37, 0.27]
+top_color = [0.60, 0.38, 0.02]
+[[forb.bloom.paper.petals]]
+count = 22.0
+spiral = true
+size = [0.0070, 0.0020]
+shape = [[0.0, 0.9], [0.5, 0.9], [1.0, 0.1]]
+radius = [0.0050, 0.0080]
+height = [0.0006, 0.0034]
+rise = [40.0, 58.0]
+bend = [-10.0, 10.0]
+color = [0.38, 0.41, 0.31]
+grid = [3, 3]
+[[forb.bloom.paper.petals]]          # the rays stay, pale and papery, and hang
+count = 34.0
+spiral = true
+size = [0.0150, 0.0066]
+scale = [1.0, 0.8]
+shape = [[0.0, 0.34], [0.2, 0.66], [0.55, 0.95], [0.82, 1.0], [1.0, 0.7]]
+cut = [3.0, 0.10]
+vary = 0.12
+radius = [0.0082, 0.0062]
+height = [0.0054, 0.0068]
+rise = [-6.0, 14.0]
+bend = [64.0, 60.0]
+twist = 14.0
+color = [0.74, 0.64, 0.33]
+grid = [6, 5]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.26, 0.45]
+leaf_length = [0.048, 0.074]
+leaf_width = [0.020, 0.032]
+stem_count = [10, 26]

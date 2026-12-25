@@ -1,0 +1,177 @@
+# Sylva Species Recipe — Great White Trillium (Trillium grandiflorum) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/great_white_trillium.toml.
+id = "great_white_trillium"
+display_name = "Great White Trillium (Trillium grandiflorum)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 15537
+season = "spring"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 0.31                      # top of the tallest stem (m)
+crown_radius = 0.16
+crown_base = 0.0
+trunk_radius = 0.0024                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.02
+rate = 1.4
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.24, 0.09]
+crevice_color = [0.11, 0.132, 0.0495]
+upper_color = [0.2, 0.24, 0.09]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.118
+leaf_width = 0.092
+twig_length = 0.3
+summer_color = [0.062, 0.145, 0.03]
+spring_color = [0.075, 0.17, 0.034]
+autumn_color = [0.25, 0.22, 0.05]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# A few bare stems, each with one ring of three broad pointed leaves and on a short stalk above them one big white funnel of three petals.
+[forb]
+seasons = ["bloom", "ripe", "cut", "cut"]
+dry_color = [0.14, 0.18, 0.045]
+ripe_dry = 0.12
+foot = 0.085
+veins = [3.0, 1.7, 1.2]
+
+[forb.leaf.ring]
+outline = [[0.0, 0.0, 0.16], [0.05, 0.05, 0.42], [0.16, 0.16, 0.78], [0.30, 0.30, 0.98], [0.42, 0.42, 1.0], [0.58, 0.58, 0.86], [0.74, 0.74, 0.56], [0.87, 0.87, 0.25], [0.95, 0.95, 0.09], [1.0, 1.0, 0.0]]
+bend = 42.0
+fold = 12.0
+cup = 8.0
+wave = [2.0, 0.05]
+strands = [2.0, 0.06]
+twist = 10.0
+dry_tips = 0.0
+rib_color = [0.16, 0.28, 0.08]
+rib = [0.5, 0.2]
+grid = [20, 6]
+
+[[forb.stem]]
+count = 4.0
+height = [0.74, 0.96]
+radius = [1.0, 0.72]
+color = [0.20, 0.23, 0.09]
+lean = [2.0, 15.0]
+bow = 6.0
+crooked = 0.012
+always = true
+variants = 4
+leaves = [{ leaf = "ring", count = 3.0, order = "ring", span = [0.78, 0.78], rise = [16.0, 16.0], scale = [1.0, 1.0, 1.0] }]
+[[forb.stem.head]]
+kind = "single"
+open = "white"
+fruit = "berry"
+face = 0.52
+stray = 14.0
+
+[[forb.stem]]                        # young shoots without a flower
+count = 1.0
+height = [0.40, 0.55]
+radius = [0.75, 0.8]
+color = [0.20, 0.23, 0.09]
+lean = [3.0, 14.0]
+bow = 6.0
+always = true
+variants = 1
+leaves = [{ leaf = "ring", count = 3.0, order = "ring", span = [0.985, 0.985], rise = [18.0, 18.0], scale = [0.7, 0.7, 0.7] }]
+
+[[forb.bloom.white.petals]]          # narrow green sepals between the petals
+count = 3.0
+at = [60.0, 180.0, 300.0]
+size = [0.0400, 0.0115]
+shape = [[0.0, 0.62], [0.2, 0.92], [0.4, 1.0], [0.7, 0.62], [0.9, 0.22], [1.0, 0.0]]
+vary = 0.07
+radius = [0.0030, 0.0030]
+cup = 14.0
+twist = 8.0
+color = [0.14, 0.25, 0.065]
+leafy = true
+grid = [9, 5]
+height = [0.0, 0.0]
+rise = [26.0, 26.0]
+bend = [34.0, 34.0]
+[[forb.bloom.white.petals]]          # three big petals, upright at the foot, then rolled out
+at = [0.0, 120.0, 240.0]
+size = [0.0620, 0.0390]
+shape = [[0, 0.300], [0.08, 0.417], [0.16, 0.535], [0.24, 0.659], [0.32, 0.781], [0.4, 0.883], [0.47, 0.955], [0.54, 0.997], [0.61, 0.989], [0.67, 0.943], [0.73, 0.865], [0.78, 0.765], [0.83, 0.637], [0.88, 0.479], [0.92, 0.320], [0.96, 0.161], [1, 0.000]]
+vary = 0.05
+radius = [0.0026, 0.0026]
+height = [0.0018, 0.0018]
+rise = [56.0, 56.0]
+bend = [62.0, 62.0]
+late = 0.9
+cup = 16.0
+ruffle = 0.20
+twist = 8.0
+color = [0.86, 0.86, 0.82]
+foot_color = [0.72, 0.76, 0.56]
+foot = 0.16
+grid = [22, 12]
+[[forb.bloom.white.petals]]          # six yellow stamens
+count = 6.0
+size = [0.0190, 0.0024]
+shape = [[0.0, 0.35], [0.30, 0.38], [0.36, 1.0], [0.92, 0.95], [1.0, 0.4]]
+radius = [0.0026, 0.0026]
+height = [0.0016, 0.0016]
+rise = [72.0, 72.0]
+bend = [16.0, 16.0]
+cup = 30.0
+vary = 0.06
+color = [0.78, 0.53, 0.05]
+foot_color = [0.66, 0.68, 0.42]
+foot = 0.3
+grid = [10, 3]
+[[forb.bloom.white.solid]]           # ovary with its three pale stigmas
+profile = [[0.0020, -0.0012], [0.0036, 0.0010], [0.0036, 0.0040], [0.0022, 0.0066], [0.0012, 0.0100], [0.0004, 0.0112]]
+sides = 12
+ribs = [6.0, 0.10]
+color = [0.55, 0.60, 0.32]
+top_color = [0.72, 0.74, 0.50]
+
+[[forb.bloom.berry.petals]]
+count = 3.0
+at = [60.0, 180.0, 300.0]
+size = [0.0400, 0.0115]
+shape = [[0.0, 0.62], [0.2, 0.92], [0.4, 1.0], [0.7, 0.62], [0.9, 0.22], [1.0, 0.0]]
+vary = 0.07
+radius = [0.0030, 0.0030]
+cup = 14.0
+twist = 8.0
+color = [0.14, 0.25, 0.065]
+leafy = true
+grid = [9, 5]
+height = [0.0, 0.0]
+rise = [40.0, 40.0]
+bend = [30.0, 30.0]
+[[forb.bloom.berry.solid]]           # pale green six-edged berry
+profile = [[0.0020, -0.0012], [0.0070, 0.0014], [0.0088, 0.0060], [0.0076, 0.0110], [0.0034, 0.0145], [0.0008, 0.0165]]
+sides = 18
+ribs = [6.0, 0.14]
+color = [0.30, 0.38, 0.16]
+top_color = [0.36, 0.38, 0.20]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.23, 0.39]
+leaf_length = [0.10, 0.145]
+leaf_width = [0.080, 0.115]
+stem_count = [2, 6]

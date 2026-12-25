@@ -1,0 +1,264 @@
+# Sylva Species Recipe — Prairie Blazing Star (Liatris pycnostachya) (herbaceous family)
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/prairie_blazing_star.toml.
+id = "prairie_blazing_star"
+display_name = "Prairie Blazing Star (Liatris pycnostachya)"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 71183
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.12                      # top of the tallest stem (m)
+crown_radius = 0.2
+crown_base = 0.0
+trunk_radius = 0.0042                # foot of a stem (m)
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 1.0
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.13, 0.19, 0.065]
+crevice_color = [0.0715, 0.1045, 0.0358]
+upper_color = [0.13, 0.19, 0.065]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.185
+leaf_width = 0.0072
+twig_length = 0.3
+summer_color = [0.075, 0.155, 0.04]
+spring_color = [0.08, 0.17, 0.04]
+autumn_color = [0.24, 0.2, 0.07]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+# A few unbranched wands from one corm, leafy all round like a bottlebrush, each with a thick fluffy rose-purple spike that opens from its top down.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.27, 0.19, 0.095]
+ripe_dry = 0.7
+foot = 0.06
+veins = [0.0, 1.0, 0.0]
+
+[forb.leaf.grass]
+outline = [[0.0, 0.0, 0.70], [0.15, 0.15, 0.92], [0.4, 0.4, 1.0], [0.7, 0.7, 0.74], [0.9, 0.9, 0.34], [1.0, 1.0, 0.0]]
+bend = 46.0
+late = 1.1
+fold = 14.0
+twist = 24.0
+dry_tips = 0.06
+rib_color = [0.24, 0.32, 0.13]
+rib = [0.6, 0.3]
+grid = [8, 1]
+
+[[forb.tuft]]
+leaf = "grass"
+count = 4.0
+leaves = 12.0
+rise = [26.0, 74.0]
+scale = [1.12, 0.9]
+radius = 0.005
+variants = 3
+
+[[forb.stem]]                        # the leafy shoots of spring
+count = 4.0
+stages = ["leafy"]
+always = true
+height = [0.36, 0.5]
+radius = [0.9, 0.6]
+color = [0.13, 0.19, 0.065]
+lean = [1.0, 9.0]
+variants = 2
+leaves = [{ leaf = "grass", count = 90.0, span = [0.03, 1.0], rise = [24.0, 74.0], scale = [1.0, 0.8, 0.45] }]
+
+[[forb.stem]]
+count = 5.0
+stages = ["bloom"]
+height = [0.74, 1.0]
+radius = [1.0, 0.62]
+color = [0.13, 0.19, 0.065]
+tip_color = [0.18, 0.19, 0.09]
+lean = [1.0, 12.0]
+bow = 6.0
+bow_span = [0.3, 1.0]
+crooked = 0.010
+variants = 3
+leaves = [{ leaf = "grass", count = 150.0, span = [0.03, 0.745], rise = [22.0, 50.0], scale = [1.0, 0.62, 0.16], kept = 0.7 }]
+[[forb.stem.head]]
+kind = "raceme"
+count = 88.0
+length = 0.285
+stalk = [0.0018, 0.0012]
+stalk_radius = 0.0009
+stalk_color = [0.17, 0.15, 0.07]
+angle = [70.0, 34.0]
+stray = 10.0
+scale = [1.14, 0.84]
+open = "star"
+bud = "spent"
+fruit = "green"
+shown = [0.34, 0.95]
+
+[[forb.stem]]
+count = 5.0
+stages = ["ripe", "dead"]
+height = [0.74, 1.0]
+radius = [1.0, 0.62]
+color = [0.13, 0.19, 0.065]
+tip_color = [0.18, 0.19, 0.09]
+lean = [1.0, 12.0]
+bow = 6.0
+bow_span = [0.3, 1.0]
+crooked = 0.010
+variants = 3
+leaves = [{ leaf = "grass", count = 150.0, span = [0.03, 0.745], rise = [22.0, 50.0], scale = [1.0, 0.62, 0.16], kept = 0.7 }]
+[[forb.stem.head]]
+kind = "raceme"
+count = 88.0
+length = 0.285
+stalk = [0.0018, 0.0012]
+stalk_radius = 0.0009
+stalk_color = [0.17, 0.15, 0.07]
+angle = [70.0, 34.0]
+stray = 10.0
+scale = [1.14, 0.84]
+open = "dry"
+fruit = "dry"
+
+[[forb.bloom.star.solid]]            # cup of purple bracts
+profile = [[0.0010, -0.0010], [0.0029, 0.0010], [0.0036, 0.0045], [0.0033, 0.0080], [0.0014, 0.0092]]
+sides = 9
+color = [0.20, 0.10, 0.12]
+top_color = [0.36, 0.10, 0.34]
+[[forb.bloom.star.petals]]
+count = 13.0
+spiral = true
+size = [0.0066, 0.0030]
+shape = [[0.0, 0.8], [0.4, 1.0], [0.8, 0.5], [1.0, 0.0]]
+radius = [0.0030, 0.0032]
+height = [0.0006, 0.0062]
+rise = [52.0, 62.0]
+bend = [48.0, 60.0]
+grid = [4, 3]
+color = [0.26, 0.09, 0.17]
+foot_color = [0.16, 0.18, 0.08]
+foot = 0.4
+[[forb.bloom.star.petals]]           # lobes of the little stars
+count = 20.0
+spiral = true
+size = [0.0062, 0.0015]
+shape = [[0.0, 0.7], [0.4, 1.0], [1.0, 0.1]]
+vary = 0.2
+radius = [0.0030, 0.0008]
+height = [0.0078, 0.0100]
+rise = [18.0, 58.0]
+bend = [30.0, 40.0]
+color = [0.47, 0.17, 0.56]
+grid = [3, 3]
+[[forb.bloom.star.petals]]           # long thread-like style arms
+count = 16.0
+spiral = true
+size = [0.0145, 0.0009]
+shape = [[0.0, 0.7], [0.6, 0.8], [1.0, 1.0]]
+vary = 0.25
+radius = [0.0026, 0.0008]
+height = [0.0080, 0.0104]
+rise = [16.0, 68.0]
+bend = [-22.0, 34.0]
+twist = 30.0
+color = [0.60, 0.30, 0.70]
+grid = [5, 2]
+
+[[forb.bloom.spent.solid]]
+profile = [[0.0010, -0.0010], [0.0029, 0.0010], [0.0036, 0.0045], [0.0033, 0.0080], [0.0014, 0.0092]]
+sides = 9
+color = [0.18, 0.09, 0.08]
+top_color = [0.30, 0.13, 0.20]
+[[forb.bloom.spent.petals]]
+count = 13.0
+spiral = true
+size = [0.0066, 0.0030]
+shape = [[0.0, 0.8], [0.4, 1.0], [0.8, 0.5], [1.0, 0.0]]
+radius = [0.0030, 0.0032]
+height = [0.0006, 0.0062]
+rise = [52.0, 62.0]
+bend = [48.0, 60.0]
+grid = [4, 3]
+color = [0.25, 0.10, 0.13]
+[[forb.bloom.spent.petals]]
+count = 14.0
+spiral = true
+size = [0.0100, 0.0010]
+shape = [[0.0, 0.7], [0.6, 0.8], [1.0, 0.6]]
+vary = 0.25
+radius = [0.0026, 0.0008]
+height = [0.0080, 0.0100]
+rise = [30.0, 72.0]
+bend = [20.0, 34.0]
+twist = 30.0
+color = [0.40, 0.17, 0.40]
+grid = [4, 2]
+[[forb.bloom.green.solid]]
+profile = [[0.0010, -0.0010], [0.0029, 0.0010], [0.0036, 0.0045], [0.0033, 0.0080], [0.0014, 0.0092]]
+sides = 9
+color = [0.15, 0.17, 0.08]
+top_color = [0.30, 0.10, 0.24]
+[[forb.bloom.green.petals]]
+count = 13.0
+spiral = true
+size = [0.0066, 0.0030]
+shape = [[0.0, 0.8], [0.4, 1.0], [0.8, 0.5], [1.0, 0.0]]
+radius = [0.0030, 0.0032]
+height = [0.0006, 0.0062]
+rise = [52.0, 62.0]
+bend = [48.0, 60.0]
+grid = [4, 3]
+color = [0.22, 0.12, 0.13]
+foot_color = [0.15, 0.19, 0.08]
+foot = 0.5
+[[forb.bloom.dry.solid]]
+profile = [[0.0010, -0.0010], [0.0029, 0.0010], [0.0036, 0.0045], [0.0033, 0.0080], [0.0014, 0.0092]]
+sides = 9
+color = [0.24, 0.16, 0.08]
+[[forb.bloom.dry.petals]]
+count = 13.0
+spiral = true
+size = [0.0066, 0.0030]
+shape = [[0.0, 0.8], [0.4, 1.0], [0.8, 0.5], [1.0, 0.0]]
+radius = [0.0030, 0.0032]
+height = [0.0006, 0.0062]
+rise = [52.0, 62.0]
+bend = [48.0, 60.0]
+grid = [4, 3]
+color = [0.27, 0.18, 0.09]
+[[forb.bloom.dry.petals]]            # brown bristles of the seeds
+count = 20.0
+spiral = true
+size = [0.0080, 0.0007]
+shape = [[0.0, 1.0], [1.0, 0.4]]
+vary = 0.2
+radius = [0.0028, 0.0006]
+height = [0.0070, 0.0095]
+rise = [30.0, 84.0]
+bend = [10.0, 0.0]
+color = [0.42, 0.30, 0.17]
+grid = [2, 2]
+
+# Each seed draws its own plant from these ranges, inside those of quality/species.
+[individuals]
+height = [0.82, 1.5]
+leaf_length = [0.15, 0.205]
+leaf_width = [0.0055, 0.0092]
+stem_count = [2, 6]
