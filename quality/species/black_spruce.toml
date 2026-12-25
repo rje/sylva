@@ -1,0 +1,137 @@
+species = "Picea mariana"
+genus = "Picea"
+name = "Black spruce"
+biome = "boreal"
+layer = "canopy"
+tree = true
+habitat = "Bogs, muskeg and cold wet forest across northern North America, mostly in dense even-aged stands; also on dry upland soils farther north."
+spacing_m = [1.5, 4.0]
+
+[look]
+habit = "A small, very narrow, scruffy spire: a dead straight thin trunk with short drooping branches, so that the crown is often only a fifth to a quarter as wide as it is tall. The top often ends in a dense dark club or tuft full of old cones. In the open bog the lowest boughs lie on the moss, root and form a skirt of young stems round the foot; in a stand the lower trunk carries only thin dead twigs. Old bog trees stay thin and sparse rather than growing broad."
+branching = "Boughs in uneven rings, short and slender, level near the top, hanging lower down, with ends that turn up again. Side twigs short and dense. Young shoots yellowish-brown to rust-brown with a fine dense down, rough from the pegs that fallen needles leave."
+bark = "Sapling: thin, smooth grey-brown. Grown: thin, rough, in small loose scales, grey to grey-brown on top and reddish-brown where a scale has fallen. Often spotted with grey lichen."
+leaves = "Stiff, blunt-pointed, four-sided needles, 6 to 15 mm long and under 1 mm thick, set singly all round the shoot and swept forward and up on its upper side. Dull blue-green to dark green with pale waxy lines on all sides."
+flowers_fruit = "Small crimson to purple flower cones in the top of the crown in May and June. Seed cones 1.5 to 4 cm long, egg-shaped to nearly round, dull purple ripening to brown, on short bent stalks in dense clusters near the top; they stay shut or half open on the tree for many years and turn grey."
+seasons = "Evergreen. June: short pale green new shoots. September: purple cones turn brown. Winter: unchanged, snow slides from the short boughs."
+recognise = ["very narrow, spire-like small tree with short drooping boughs", "dense dark tuft with clusters of small round old cones at the top", "needles much shorter than those of other spruces, dull blue-green", "thin straight trunk with grey-brown flaky bark"]
+confused_with = "White spruce (Picea glauca) is broader, with hairless pale twigs and longer slim cones that fall in the first winter. Norway spruce is far larger and has 10 to 16 cm hanging cones."
+
+[build]
+closest = "norway_spruce"
+parts = ["trunk", "needle", "cone"]
+hard = "The dense club at the top with its cluster of old cones; rooted lower boughs that become a ring of young stems."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/27251547"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/42381145/large.jpeg"
+license = "CC BY 4.0"
+author = "Louis Imbeau (imbeaul)"
+sha256 = "af0cab072be8e59b26e63251da0350547e461cc126dae5f8d2581523e0d5613c"
+width = 768
+height = 1024
+note = "Open bog: a thin straight trunk, short boughs with gaps between them, a skirt of low rooted boughs at the foot and narrow neighbours."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/27251547"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/42381063/large.jpeg"
+license = "CC BY 4.0"
+author = "Louis Imbeau (imbeaul)"
+sha256 = "73be5feabd9b53d1490577d1659e03d758343a3242bdc9e8637b68d2b57e6615"
+width = 768
+height = 1024
+note = "Older open-grown trees: narrow cone, boughs short and slightly drooping with raised ends, dark centre where the lower branches are dead."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/178209130"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/310057614/large.jpeg"
+license = "CC BY 4.0"
+author = "Jean Jacques Godon (jeanjacquesgodon)"
+sha256 = "dff945ee9d3142337709930829849b13a8870f0a13e962627636c78b40052ff9"
+width = 576
+height = 1024
+note = "Tops of three trees: narrow crowns; the middle one carries a dense tuft with dozens of purple-brown egg-shaped cones right at the top."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/50868403"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/80796011/large.jpeg"
+license = "CC0 1.0"
+author = "Carter Dorscht (carterdorscht)"
+sha256 = "e6c34cdbb4684ad881ba455a2fc850375f0ef5932ab65867c69944c228249b39"
+width = 768
+height = 1024
+note = "Small thin loose scales, grey outside and red-brown where they have fallen, with grey lichen; dead boughs stay on the trunk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/284399157"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/511104252/large.jpg"
+license = "CC BY 4.0"
+author = "Syd Cannings (sydcannings)"
+sha256 = "d83ac4a4429b8df213bd43a22967cf450dce5ee5157f5e97154ff5957e152258"
+width = 1024
+height = 768
+note = "Close view of a shoot: short blunt four-sided needles with white waxy lines, turned upward, on a rust-brown downy twig."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/196232571"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/345426148/large.jpg"
+license = "CC BY 4.0"
+author = "Caleb Catto (calebcatto)"
+sha256 = "b0e356cd336d8176a01829d63e9a232783a38c7ab8ac01a39b92e8efe85e9652"
+width = 768
+height = 1024
+note = "Winter: a cluster of ten small round closed brown cones close to the trunk near the top, among short stiff grey-green needles."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 5.0
+max = 15.0
+source = "https://en.wikipedia.org/wiki/Picea_mariana"
+quote = "Through much of its range it averages 5–15 m (15–50 ft) tall with a trunk 15–50 cm (6–20 in) diameter at maturity"
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://www.treesandshrubsonline.org/articles/picea/picea-mariana/"
+quote = "Tree 5–10 m tall × 0.2–0.3 m dbh across most of its range [Note: min lowered to 0.10 for small trees; https://research.fs.usda.gov/silvics/black-spruce gives \"8 to 12 m (25 to 40 ft) and about 13 cm (5 in) in d.b.h. on poor sites\"]"
+
+[[trait]]
+name = "needle_length"
+unit = "m"
+min = 0.006
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Picea_mariana"
+quote = "The leaves are needle-like, 6–15 mm ( 1 ⁄ 4 – 9 ⁄ 16 in) long, stiff, four-sided, dark bluish green on the upper sides, paler glaucous green below."
+
+[[trait]]
+name = "needle_width"
+unit = "m"
+min = 0.0007
+max = 0.0008
+source = "https://www.treesandshrubsonline.org/articles/picea/picea-mariana/"
+quote = "6–15(–20) × 0.7–0.8 mm, linear, apex abruptly acute"
+
+[[trait]]
+name = "cone_length"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Picea_mariana"
+quote = "The cones are the smallest of all of the spruces, 1.5–4 cm ( 1 ⁄ 2 – 1 + 1 ⁄ 2 in) long and 1–2 cm ( 1 ⁄ 2 – 3 ⁄ 4 in) broad, spindle-shaped to nearly round"
+
+[[trait]]
+name = "cone_width"
+unit = "m"
+min = 0.01
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Picea_mariana"
+quote = "1.5–4 cm ( 1 ⁄ 2 – 1 + 1 ⁄ 2 in) long and 1–2 cm ( 1 ⁄ 2 – 3 ⁄ 4 in) broad"

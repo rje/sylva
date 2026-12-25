@@ -20,7 +20,7 @@ confused_with = "Tiger lily and Turk's cap lily are orange with single alternate
 [build]
 closest = "foxglove"
 parts = ["stem", "leaf", "flower", "fruit"]
-hard = "Dark spots on the tepals."
+hard = "Dark spots on the tepals; capsules that stand upright although the flowers hung."
 
 [[photo]]
 shows = "whole"
