@@ -1,0 +1,197 @@
+species = "Vitis vinifera"
+genus = "Vitis"
+name = "Grape vine"
+biome = "garden"
+layer = "shrub"
+tree = false
+habitat = "Vineyards and gardens on warm, sunny, well-drained slopes. Drawn as a free-standing bush vine (goblet), the old Mediterranean way without wires; wild and unpruned plants climb into trees."
+spacing_m = [1.5, 2.5]
+
+[look]
+habit = "Old bush vine: a short, thick, crooked, gnarled trunk that ends in a knotty head with a few stubby arms like the rim of a cup. Long leafy shoots of the year rise from the arms, arch out and hang, so that the plant looks like a small loose fountain of leaves. Bunches hang low, near the head."
+branching = "Shoots long, jointed, green to reddish, swollen at each leaf joint, slightly zigzag. Forked tendrils stand opposite many leaves."
+bark = "Brown to grey-brown, peeling in long narrow shreddy strips."
+leaves = "Hand-shaped with three or five lobes, about as wide as long, 7 to 18 cm, with a deep narrow heart-shaped bay at the stalk and coarse uneven teeth; five main veins spread from the stalk. Glossy mid to dark green above, paler below. Stalk about half as long as the blade, often reddish."
+flowers_fruit = "June: tiny greenish flowers in loose panicles. August to October: hanging, long, cone-shaped bunches of round to oval berries, green to yellow-green or blue-black with a pale bloom."
+seasons = "April: shoots break from the bare head. Summer: dense green. September: ripe bunches. October: leaves yellow, or red on dark kinds. Winter: bare gnarled stump with a few cut canes."
+recognise = ["hanging cone-shaped bunches of many round berries", "hand-shaped, coarsely toothed, 3- to 5-lobed leaves with a narrow heart-shaped bay at the stalk", "short twisted trunk with shreddy, peeling bark", "long jointed shoots with forked tendrils"]
+confused_with = "Virginia creepers have divided leaves or suckers on their tendrils; fox grape has leaves felted below; maple leaves stand in pairs; hop is rough and has no woody trunk."
+
+[build]
+closest = "pumpkin_vine"
+parts = ["trunk", "leaf", "fruit"]
+hard = "Free-standing bush vine: gnarled trunk, lobed leaves and bunches in one plant. Forked tendrils are not possible on trees and shrubs."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/84668369"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/139183743/large.jpeg"
+license = "CC BY 4.0"
+author = "Codrin Bucur (codrin_bucur)"
+sha256 = "bb0a480d45e861472202516361880d3c24f8da3273ebb5040c6f656325b460dc"
+width = 576
+height = 1024
+note = "Old climbing stem: brown bark peeling in long shreddy strips; one lobed leaf beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/116964997"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/197483971/large.jpeg"
+license = "CC BY 4.0"
+author = "Andrey Polstianoi (p_andrey)"
+sha256 = "f2c2f3fb66edce61e7a99dfb421207834c803dc0eb37d0c1d90659117fbb087c"
+width = 683
+height = 1024
+note = "Fruiting vine: blue-black, bloomy berries in a hanging bunch between lobed leaves."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/91689838"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/151704618/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "689906eb818aaed8027413badfff4fdde355a5cf5b2d612b1d64e6f2a5ab9a18"
+width = 683
+height = 1024
+note = "Hanging green bunch: many round berries packed on a cone-shaped stalk, wide at the top."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/91689838"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/151704589/large.jpeg"
+license = "CC BY 4.0"
+author = "Patrick Hacker (pastabaum)"
+sha256 = "4c98d8c42e9bbc6439a8194d8ccc5ffe5190354ba186e15a93c494b15b42462e"
+width = 1024
+height = 683
+note = "Leaves from above: three to five shallow lobes, coarse uneven teeth, main veins from one point."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/63188470"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101370302/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "9d7b7f5d222ea47da627da50cbc750fe0ca722c0b06f743ea28f9312b9da8d0b"
+width = 1024
+height = 1024
+note = "Five-lobed leaf with narrow bays and a heart-shaped foot."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/94102879"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/156061681/large.jpeg"
+license = "CC BY 4.0"
+author = "Mehdi Chetibi (mehdichetibi)"
+sha256 = "67329ad8aa87b94b4c2288b76a6d97f09855698f3bed26384cff06cfbcbda0cc"
+width = 768
+height = 1024
+note = "Deeply five-lobed leaf of another kind, with rounded bays."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/63188470"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/101370272/large.jpeg"
+license = "CC BY 4.0"
+author = "Gianni Del Bufalo bygdb (gianni_del_bufalo)"
+sha256 = "c5a93adba1702091e7ce2954d9390a53fe661420ea50fdfc593ec67e285783a8"
+width = 1024
+height = 769
+note = "Reddish jointed shoot with a leaf and forked tendrils opposite the leaf stalks."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/375627993"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/686715603/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "c795fe42db1a55fba6c2d511098b6f5540b3486d2d62ddeee4fb1eea494da3f1"
+width = 1024
+height = 768
+note = "Vineyard: vines with short trunks and leafy shoots above."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/88233531"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/145553584/large.jpeg"
+license = "CC BY 4.0"
+author = "Thomas Dreux (thomtom)"
+sha256 = "de090d4269720792021efe4b0570726e35807148046802f88bbfed7139bb7fa7"
+width = 768
+height = 1024
+note = "Low vine with shoots near the ground."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/56540312"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/90110114/large.jpeg"
+license = "CC0 1.0"
+author = "Rubén Fernández Sotelo (liceortabro)"
+sha256 = "f3ffdbdb081f92d4bfa68941b1ad14b25d0891dd4237ea7808a1c350fce9457c"
+width = 576
+height = 1024
+note = "Autumn leaves turning yellow and red."
+
+[[trait]]
+name = "trunk_height"
+unit = "m"
+min = 0.2
+max = 0.6
+source = "https://wine.ucdavis.edu/sites/g/files/dgvnsk2676/files/research-summaries/171Tempranillo%20in%20four%20different%20training%20systems%20.pdf"
+quote = "high bush (0.6 m) with 7-8 arms (=vertical cordon) [...] short bush (0.2 m) with 8-9 spurs arising from a head (=head pruning) [Height of the trunk of free-standing vines. No source was found for the full height with shoots.]"
+
+[[trait]]
+name = "trunk_height_goblet"
+unit = "m"
+min = 0.2
+max = 0.3
+source = "https://wikifarmer.com/library/en/article/grapes-training-systems-and-methods"
+quote = "we often shape the trunk in 20-30 cm (0,66 to 1 ft.) height, keeping 3-8 cordons around the trunk so as to create a goblet"
+
+[[trait]]
+name = "climbing_length"
+unit = "m"
+min = 12
+max = 15
+source = "https://en.wikipedia.org/wiki/Vitis_vinifera"
+quote = "growing 12–15 m (40–50 ft) tall [As an unpruned climber, not as a bush vine.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.07
+max = 0.18
+source = "https://gobotany.nativeplanttrust.org/species/vitis/vinifera/"
+quote = "Leaf blade length 70–180 mm"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.07
+max = 0.15
+source = "https://gobotany.nativeplanttrust.org/species/vitis/vinifera/"
+quote = "Leaf blade width 70–150 mm"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.035
+max = 0.09
+source = "https://www.rhs.org.uk/plants/134401/wd/details"
+quote = "Leaves are 3 or 5-lobed, coarsely toothed, to 15cm long and wide, with stalks half as long as the blade. [Half of the blade length above.]"
+
+[[trait]]
+name = "leaf_lobes"
+unit = "count"
+min = 3
+max = 5
+source = "https://www.rhs.org.uk/plants/134401/wd/details"
+quote = "Leaves are 3 or 5-lobed, coarsely toothed, to 15cm long and wide, with stalks half as long as the blade."
+
+[[trait]]
+name = "berry_diameter"
+unit = "m"
+min = 0.007
+max = 0.015
+source = "https://www.nzpcn.org.nz/flora/species/vitis-vinifera/"
+quote = "berries 0.7-1.5cm diameter"

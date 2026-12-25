@@ -1,0 +1,140 @@
+species = "Asplenium nidus"
+genus = "Asplenium"
+name = "Bird's nest fern"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Wet tropical forest of the Old World, perched on trunks, forks and rocks or on the ground; also a common house and garden plant."
+spacing_m = [1.0, 3.0]
+
+[look]
+habit = "One stemless funnel of large undivided strap-shaped fronds that all rise from one point, the inner ones steep, the outer ones spreading almost level with their tips curving over. The middle is an open bowl that catches fallen leaves. Below it sits a brown mass of roots and old hanging fronds."
+branching = "No branches. Fronds stand in a dense spiral round a very short stem; new ones unroll from the middle. Each narrows evenly to its foot, almost without a stalk."
+bark = "No bark; the foot is a dark brown spongy mass of matted roots and dead frond midribs."
+leaves = "Frond simple, strap- to lance-shaped, widest in the middle or a little above it, tapering to both ends, edge smooth but often waved or crinkled; bright to yellowish green, glossy, thin-leathery. Midrib dark brown to black, thick and very plain on both sides. Many fine, straight, parallel side veins at a steep angle to the edge."
+flowers_fruit = "No flowers. On the lower side of the upper half, narrow rusty brown spore lines lie side by side along the veins, like a herringbone, from the midrib about halfway to the edge."
+seasons = "Evergreen, no seasonal change; the oldest fronds brown and hang below the funnel."
+recognise = ["an open funnel of big undivided strap fronds from one point", "a dark brown to black midrib down each bright green frond", "waved edges on glossy fronds", "brown nest of roots and dead fronds beneath"]
+confused_with = "Hart's tongue fern (Asplenium scolopendrium) is much smaller with a heart-shaped foot and a pale midrib; Asplenium australasicum looks almost the same but its midrib is keeled below."
+
+[build]
+closest = "primrose"
+parts = ["frond", "root"]
+hard = "The brown skirt of matted roots and dead fronds; spore lines on the lower side only; the even fine parallel veins."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/1562967"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/1935106/large.jpg"
+license = "CC0 1.0"
+author = "Peter de Lange (pjd1)"
+sha256 = "b8ef6d334da707669f68eaa6d1c2f7fea295e028ab7e3c07e81047a22e3d7b4a"
+width = 768
+height = 1024
+note = "Whole plant from the side: a tight funnel of upright glossy bright green straps with waved edges on a tall brown skirt of hanging dead fronds."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/205479349"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/363329097/large.jpeg"
+license = "CC0 1.0"
+author = "葉子 (leaf0605)"
+sha256 = "f6e9c9cdd5b463ac3e77f8bb34c22573849a621514df93d9b2d3c694a22a28d5"
+width = 1024
+height = 768
+note = "Perched plant from below: dozens of straps spread like a crown, inner ones steep, outer ones level, all from one point."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/36652553"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57966584/large.jpeg"
+license = "CC0 1.0"
+author = "Dana Lee Ling (danaleeling)"
+sha256 = "1906bb278ee83332ecc10c6656b80d6f5112168c8aa39d7eb87d99ee98da0333"
+width = 1024
+height = 576
+note = "Into the funnel: broad shiny fronds with black midribs round an open middle full of brown fallen leaves."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/229855847"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/408061269/large.jpg"
+license = "CC BY 4.0"
+author = "胡正恆(Jackson Hu) (deerjacksonhu)"
+sha256 = "599f57726f3174f7fe97685a032e438ed1690e37e5b4f9cefb5c9a337fcfc29e"
+width = 1024
+height = 768
+note = "Dense stand of upright fronds with light behind them; they taper to the foot and overlap closely."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/92201054"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/152626635/large.jpg"
+license = "CC BY-SA 4.0"
+author = "chen ying-hsiao (chenyinghsiao)"
+sha256 = "3dbe305a50fd78cae50e27bb6338e5953c4526b3c0e2c4cd2c1b547033a640d4"
+width = 1024
+height = 768
+note = "Fronds from the side: narrow foot, widest above the middle, dark midrib, waves in the blade."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/278928176"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/500858999/large.jpeg"
+license = "CC BY 4.0"
+author = "Leon Perrie (leonperrie)"
+sha256 = "f0d6915ee8f4d2e456809369218203061893543c268176ecfdc4a36dc15d217d"
+width = 768
+height = 1024
+note = "Lower side: near-black midrib and close, parallel rusty spore lines reaching about halfway to the edge."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/36652553"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/57966541/large.jpeg"
+license = "CC0 1.0"
+author = "Dana Lee Ling (danaleeling)"
+sha256 = "5e47606ba5af962e6ac66ab889ab2211d0163773073bf3b679ace9327bc05f2c"
+width = 576
+height = 1024
+note = "Lower side against the light: straight fine side veins, close together, at a steep angle to the black midrib."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 1.5
+source = "https://plants.ces.ncsu.edu/plants/asplenium-nidus/"
+quote = "Height: 3 ft. 0 in. - 5 ft. 0 in. [Converted from feet.]"
+
+[[trait]]
+name = "rosette_width"
+unit = "m"
+min = 0.6
+max = 0.9
+source = "https://plants.ces.ncsu.edu/plants/asplenium-nidus/"
+quote = "Width: 2 ft. 0 in. - 3 ft. 0 in. [Converted from feet; garden plants. Wild plants with 1.5 m fronds are wider.]"
+
+[[trait]]
+name = "frond_length"
+unit = "m"
+min = 0.5
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Asplenium_nidus"
+quote = "large simple fronds visually similar to banana leaves, with the fronds growing to 50–150 centimetres (20–59 in) long and 10–20 centimetres (3.9–7.9 in) broad"
+
+[[trait]]
+name = "frond_width"
+unit = "m"
+min = 0.1
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Asplenium_nidus"
+quote = "large simple fronds visually similar to banana leaves, with the fronds growing to 50–150 centimetres (20–59 in) long and 10–20 centimetres (3.9–7.9 in) broad"
+
+[[trait]]
+name = "frond_length_largest"
+unit = "m"
+min = 1.2
+max = 1.5
+source = "https://plants.ces.ncsu.edu/plants/asplenium-nidus/"
+quote = "Fronds can grow to 4-5 feet long and 8 inches wide. [Converted from feet.]"

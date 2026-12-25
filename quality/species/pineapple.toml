@@ -1,0 +1,137 @@
+species = "Ananas comosus"
+genus = "Ananas"
+name = "Pineapple"
+biome = "tropical"
+layer = "ground"
+tree = false
+habitat = "Fields and gardens in the tropics on well-drained soil; wild relatives grow in open dry forest of northern South America."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "A ground rosette of many long, stiff, sword-shaped leaves, about as wide as it is tall, steep in the middle, outer ones arching to the ground. In fruit one thick stalk rises from the centre and carries a single pineapple, with its own tuft of short leaves on top."
+branching = "No branches; leaves stand in a tight spiral round a short stout hidden stem. Side shoots of the same form come from the foot."
+bark = "none"
+leaves = "Narrow, 30 to 100 cm long, a few cm wide, channelled like a trough, long drawn-out point, sharp small spines along the edge (few on some garden forms). Grey-green to dark green, often flushed with red or bronze, with a pale mealy cover below."
+flowers_fruit = "The flower head is a pink to red cone with small violet flowers. The fruit is an egg- to barrel-shaped body, up to 30 cm long, of 100 to 200 six-sided flat eyes that touch each other in spiral rows, each with a small dry pointed bract; green to purplish, turning golden yellow to orange from the foot up. On top a crown of short stiff blue-green leaves."
+seasons = "Evergreen, no seasonal change; each rosette bears once and then slowly dies while side shoots go on."
+recognise = ["one big fruit with a leafy crown in the middle of the rosette", "fruit skin of close-fitting six-sided eyes in spirals", "long narrow stiff channelled leaves with spiny edges", "thick short stalk under the fruit"]
+confused_with = "Without fruit: an agave has thicker fleshy leaves with an end spine; Aechmea has broad blunt leaves in a watertight funnel; red pineapple (Ananas bracteatus) keeps long red bracts on the fruit."
+
+[build]
+closest = "tank_bromeliad"
+parts = ["leaf", "fruit", "spine"]
+hard = "Eyes that fit together without gaps; fine spines on the leaf edge."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/142426991"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/244175389/large.jpeg"
+license = "CC0 1.0"
+author = "Min Khant Naing (mkn123)"
+sha256 = "0053d15572854bd1aba93b4404904a5f5007c9004737419eeae01a09c2732a32"
+width = 788
+height = 1024
+note = "Fruiting plant from the front: dark purple-grey fruit of close-set eyes on a thick stalk, large upright crown, long leaves around."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/142426991"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/244175415/large.jpeg"
+license = "CC0 1.0"
+author = "Min Khant Naing (mkn123)"
+sha256 = "9bf0e7328807922c609aba942ee51a059481c9d7a3555929e4577bc2c8d30d1f"
+width = 824
+height = 1024
+note = "Same plant from above: open rosette of long narrow leaves with reddish edges around the young fruit."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/335414495"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/609321312/large.jpg"
+license = "CC BY 4.0"
+author = "Júlio Castellain (juliocastellain)"
+sha256 = "4fb96c5fa678806b74a25fc8765c96afec65501b129ca2f2bdbb13f2aec4b30e"
+width = 768
+height = 1024
+note = "Ripe-sized fruit: barrel of flat eyes that touch, narrow pointed crown, leaves behind."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/109494674"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/184553864/large.jpeg"
+license = "CC BY 4.0"
+author = "Guillaume Delaitre (guillaume_delaitre)"
+sha256 = "932225445b9f6d5ed2cd4d4b669bb911b74921fd0af6624b2b2b0e9aa9df1a01"
+width = 575
+height = 1024
+note = "Young fruit on its stalk, with pale spreading leaves just below it."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/143663967"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/246422599/large.jpg"
+license = "CC BY-SA 4.0"
+author = "vitordematos12 (vitordematos12)"
+sha256 = "8dbb64cb052d83608c0ab223e819e733e87879366cb429dbdacdb71920fb670e"
+width = 1024
+height = 768
+note = "Leaves only: many narrow, channelled, stiff grey-green blades, steep in the middle, arching outward."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/71845066"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/117031025/large.jpeg"
+license = "CC BY 4.0"
+author = "Charlène Selva (chachawombat)"
+sha256 = "fa69e34818748d0e8629da40823688aa69d685e71d4299d060fd33f1bfd888f8"
+width = 683
+height = 1024
+note = "Garden plant without fruit: long trough-shaped leaves with fine spines on the edges."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.9
+max = 1.5
+source = "https://en.wikipedia.org/wiki/Pineapple"
+quote = "The pineapple is a herbaceous perennial, which grows to 1 to 1.5 m (3+1⁄2 to 5 ft) tall on average [Lower end from NC State: \"Height: 3 ft. 0 in. - 4 ft. 0 in.\"]"
+
+[[trait]]
+name = "rosette_width"
+unit = "m"
+min = 0.9
+max = 1.2
+source = "https://plants.ces.ncsu.edu/plants/ananas-comosus/"
+quote = "Width: 3 ft. 0 in. - 4 ft. 0 in. [Converted from feet.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.3
+max = 1.0
+source = "https://en.wikipedia.org/wiki/Pineapple"
+quote = "It has 30 or more narrow, fleshy, trough-shaped leaves that are 30 to 100 cm (1 to 3+1⁄2 ft) long, surrounding a thick stem; the leaves have sharp spines along the margins."
+
+[[trait]]
+name = "fruit_length"
+unit = "m"
+min = 0.2
+max = 0.305
+source = "https://plants.ces.ncsu.edu/plants/ananas-comosus/"
+quote = "Oval, fleshy fruit when mature can be 12 inches long [Converted. Lower end from https://useful-plants.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=127484: \"The fruit is a syncarp, about 20 cm long\"]"
+
+[[trait]]
+name = "leaves_per_plant"
+unit = "count"
+min = 30
+max = 80
+source = "https://useful-plants.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=127484"
+quote = "with 70-80 leaves arranged in a bushy rosette [Lower end from Wikipedia: \"30 or more\"]"
+
+[[trait]]
+name = "eyes_per_fruit"
+unit = "count"
+min = 100
+max = 200
+source = "https://plants.ces.ncsu.edu/plants/ananas-comosus/"
+quote = "The inflorescence is a syncarp of 100 to 200 berries fused during development to form a single fruit"

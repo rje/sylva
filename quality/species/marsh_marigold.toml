@@ -1,0 +1,197 @@
+species = "Caltha palustris"
+genus = "Caltha"
+name = "Marsh marigold"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Wet meadows, marshes, ditches, stream sides and wet woods, often with its feet in shallow water."
+spacing_m = [0.3, 0.8]
+
+[look]
+habit = "A low, dense, rounded clump: many long-stalked leaves from the root and several thick, hollow, juicy stems that rise and lean outward and fork near the top, each fork ending in a flower."
+branching = "Stems smooth, green, often reddish, thick for their length, with one or a few smaller, nearly stalkless leaves at the forks."
+bark = "No bark: hairless, hollow fleshy stems."
+leaves = "Round heart to kidney shape with a deep, narrow bay at the stalk, up to 10 cm and more across, edge with small even round or blunt teeth. Glossy deep green, hairless, veins spreading from the stalk. Stalks long, grooved, several times as long as the blade."
+flowers_fruit = "March to May: glossy golden-yellow cups, 2 to 5.5 cm wide, of mostly five broad oval sepals round a full tuft of 50 to 120 yellow stamens. Then stars of 4 to 12 green pods."
+seasons = "March: young leaves and first flowers. April to May: a mass of yellow. Summer: large leaves only. Autumn: leaves wither and die down."
+recognise = ["shining golden cups with five broad sepals and a thick tuft of yellow stamens", "round glossy heart- to kidney-shaped leaves with fine blunt teeth", "low, full clump in wet places"]
+confused_with = "Buttercups have divided leaves; lesser celandine is much smaller with 7 to 12 narrow petals."
+
+[build]
+closest = "primrose"
+parts = ["leaf", "flower"]
+hard = "Veins that spread from the stalk on leaves of herbs; glossy petals."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/268711867"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/483046040/large.jpg"
+license = "CC0 1.0"
+author = "tygah_shahk (tygah_shahk)"
+sha256 = "25ef5a16f426510970df36df9e249672dd560532a26b6dfa1120521e20c575f7"
+width = 768
+height = 1024
+note = "Whole clump in full bloom, rounded, many yellow flowers over dark green leaves."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/279133682"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/501232000/large.jpeg"
+license = "CC0 1.0"
+author = "Guerric Haché (quillipede)"
+sha256 = "68a1fb0a850d0d8dba08cb84de0a693a45c029e604f38fb65d80a898e4a3381d"
+width = 768
+height = 1024
+note = "Clump from above: round leaves with flowers between and above them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/145947217"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/250807094/large.jpg"
+license = "CC BY 4.0"
+author = "Valentin Kosterin (valentin_kosterin)"
+sha256 = "fe218e93d3f53c652c540de24ed020568994261f82d30cda02de20bfc03be354"
+width = 1024
+height = 766
+note = "Clump at a stream in flower."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/344167644"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/627060728/large.jpg"
+license = "CC BY 4.0"
+author = "Codrin Bucur (codrin_bucur)"
+sha256 = "9d523f0c0984e5dba368beaf9e3eeab1244451e328a41abf17bcc6c4307ba5d2"
+width = 768
+height = 1024
+note = "Plant beside water with flowers on forked stems."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/186024696"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/325001498/large.jpeg"
+license = "CC BY 4.0"
+author = "aga_l_ (aga_l_)"
+sha256 = "8736f9c2879c6cf64baaee7cabc8e1129480a06b78000206a968c384b1d68d24"
+width = 1024
+height = 683
+note = "Round, glossy, kidney-shaped leaf with fine teeth and spreading veins."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/32006519"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/50154820/large.jpeg"
+license = "CC BY 4.0"
+author = "Nolan Exe (fern_friend)"
+sha256 = "3c94e7c496a813341c913e0f916c0f8a5456b2e166d2e3614166e4f26ceb9e12"
+width = 1024
+height = 768
+note = "Leaf with even scalloped edge and a deep bay at the stalk."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/279133682"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/501231994/large.jpeg"
+license = "CC0 1.0"
+author = "Guerric Haché (quillipede)"
+sha256 = "c9826a69f6d928dca31b540bb3187251a4278f810f46d1df07dc2b26a3fc1cf5"
+width = 1024
+height = 768
+note = "Leaf foot with narrow bay, and lower side."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/4857137"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/5897227/large.jpg"
+license = "CC BY 4.0"
+author = "Rose Zappa (gonodactylus)"
+sha256 = "a6a812fbfd4a3022fb6d8d0208b0823a2afdf6dbfcc79a8a33ad71a1a84ea626"
+width = 1024
+height = 768
+note = "Flower: five broad glossy yellow sepals and many yellow stamens."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/111561246"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/188342443/large.jpg"
+license = "CC0 1.0"
+author = "Eleanor Harris (eleanor18)"
+sha256 = "14eb31f0cc9065be6f63028524e39d520171506bbc2485a3233b452be9f28f71"
+width = 768
+height = 1024
+note = "Flowers and buds on a forked stem."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/44466956"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/70503049/large.jpeg"
+license = "CC BY 4.0"
+author = "Eugene Popov (epopov)"
+sha256 = "696eca083148f9741a9aec44f5f0ed7541364f308cd9b4f83ac6cd249c12d1e9"
+width = 1024
+height = 768
+note = "Early spring: round greenish-yellow buds above young leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.2
+max = 0.61
+source = "https://www.minnesotawildflowers.info/flower/marsh-marigold"
+quote = "Plant height:8 to 24 inches [Converted from inches.]"
+
+[[trait]]
+name = "height_extreme"
+unit = "m"
+min = 0.1
+max = 0.8
+source = "https://en.wikipedia.org/wiki/Caltha_palustris"
+quote = "10–80 centimetres (4–31+1⁄2 in) high, hairless, fleshy, perennial"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.305
+max = 0.457
+source = "https://plants.ces.ncsu.edu/plants/caltha-palustris/"
+quote = "Width: 1 ft. 0 in. - 1 ft. 6 in. [Converted from feet.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.03
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Caltha_palustris"
+quote = "the kidney-shaped leaf blade, which is between 3–25 cm (1+1⁄4–9+3⁄4 in) long and 3–20 cm (1+1⁄4–7+3⁄4 in) wide"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Caltha_palustris"
+quote = "the kidney-shaped leaf blade, which is between 3–25 cm (1+1⁄4–9+3⁄4 in) long and 3–20 cm (1+1⁄4–7+3⁄4 in) wide"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://www.minnesotawildflowers.info/flower/marsh-marigold"
+quote = "up to 4 inches long, on stalks 2 to 6 inches long [Converted from inches.]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.02
+max = 0.055
+source = "https://en.wikipedia.org/wiki/Caltha_palustris"
+quote = "flowers are approximately 4 cm (1+1⁄2 in) but range between 2–5.5 cm"
+
+[[trait]]
+name = "stamen_count"
+unit = "count"
+min = 50
+max = 120
+source = "https://en.wikipedia.org/wiki/Caltha_palustris"
+quote = "Between 50 and 120 stamens"

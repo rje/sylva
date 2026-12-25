@@ -1,0 +1,167 @@
+species = "Mespilus germanica"
+genus = "Mespilus"
+name = "Common medlar"
+biome = "garden"
+layer = "shrub"
+tree = true
+habitat = "Orchards and gardens; wild in open oak woods, thickets and hedges of southeast Europe and southwest Asia."
+spacing_m = [4.0, 7.0]
+
+[look]
+habit = "A small, low, spreading tree or big shrub, often as wide as tall, with a short crooked trunk and a flat-topped to rounded crown whose outer branches bend down, often to the ground. Old trees are gnarled with elbows in the limbs."
+branching = "Crooked, wide-spreading limbs low on the trunk; short side shoots, each ending in a tuft of leaves round one flower or fruit. Garden trees mostly without thorns."
+bark = "Grey-brown, flaking when old in small plates that show orange-brown new bark."
+leaves = "Large, long oval to lance-shaped, widest at or above the middle, 8 to 15 cm by 3 to 5 cm, almost without a stalk, edge smooth or with minute teeth. Dull dark green, wrinkled with sunken veins above, softly hairy below; they hang a little, in tufts at the shoot ends."
+flowers_fruit = "May to June: single white flowers, 2.5 to 5 cm wide, each in a rosette of leaves, five round petals, long narrow green sepals between them. September to November: single flat-topped brown fruits, 2 to 5 cm wide, like a small russet apple with a wide open hollow end inside five long, spread, dry sepals."
+seasons = "April: leaves open. May to June: white flowers. Summer: dense dark green. October to November: leaves yellow, orange, red and brown, brown fruits still on after leaf fall. Bare in winter."
+recognise = ["brown fruit with a wide open end crowned by five long sepals", "one flower or fruit in the middle of a tuft of leaves", "large, long, wrinkled dull leaves almost without a stalk", "low, crooked, wide-spreading small tree"]
+confused_with = "Quince has round leaves white-felted below and big yellow fruits; apple and pear have long leaf stalks and flowers in bunches."
+
+[build]
+closest = "apple_tree"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The open end of the fruit with its five long sepals cannot be made on a tree: broadleaf fruits are closed bodies."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/124215580"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/210520024/large.jpg"
+license = "CC BY 4.0"
+author = "James H. Thomas (jhorthos)"
+sha256 = "25893a3e4d3a040a13a39636873117a077af6b324150d4bcbf372693d1cee36f"
+width = 768
+height = 1024
+note = "Outer crown from the side: very dense, dark green, leaves in tufts at the shoot ends, down to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/61871923"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/99059613/large.jpeg"
+license = "CC BY 4.0"
+author = "Михаил Орлов (naturalist16000)"
+sha256 = "3b4b1945f0a3217d919d04045fe7e3471f7ed48384728fac6dd498b35da7c421"
+width = 768
+height = 1024
+note = "Look into the crown in autumn: crooked spreading limbs, leaves in rosettes round single reddish-brown fruits."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/191661971"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/336286408/large.jpeg"
+license = "CC BY 4.0"
+author = "yatton (yatton)"
+sha256 = "fde08ae31e4a4c222f399c153c1d25b3931ac0b948be814a1d56ef0362ed4abb"
+width = 768
+height = 1024
+note = "Autumn: orange leaves blotched with red and brown; round brown fruits with an open end, one at each shoot tip."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/394960778"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/724139809/large.jpg"
+license = "CC BY 4.0"
+author = "Lukas Zangl (luksza)"
+sha256 = "4bb57a450feabd85d7160fa955bcbf93fd6b84182892979f793046ac49a6c53e"
+width = 768
+height = 1024
+note = "Fruit from its open end: five-parted hollow, rusty hairy skin, remains of long sepals."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/398798777"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/731605952/large.jpg"
+license = "CC BY 4.0"
+author = "MJDapifer (mjdapifer)"
+sha256 = "4c3641b4eb8ba7d938da2de8d73158369a8fab680d8adb9aad69101078cd650e"
+width = 768
+height = 1024
+note = "Brown russet fruit with the open star-shaped end, single at the tip of a short shoot."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/78235558"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/128010917/large.jpeg"
+license = "CC BY 4.0"
+author = "Francesco Santoro (f_s)"
+sha256 = "4206f942712498ace46f4f1a7a642a40289fee180d99c2e4fdd561154143df00"
+width = 1024
+height = 875
+note = "Three white flowers of five broad round petals, each in a rosette of leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/303529830"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/547090432/large.jpg"
+license = "CC0 1.0"
+author = "Piermario Maculan (pilmar)"
+sha256 = "beec3af7ef0100c3799ebb882a1826f9b76e0cb942b1b12fec136c5e8164c807"
+width = 576
+height = 1024
+note = "Long oval leaves with sunken veins, nearly without a stalk, round one fruit with a wide open end and long curled sepals."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/189204036"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/331378914/large.jpeg"
+license = "CC BY-SA 4.0"
+author = "tulazur (tulazur)"
+sha256 = "649edfc9d219a9b21fc1f66906dff02b6968c7f88f58c439f1eec5e6c7f7247a"
+width = 768
+height = 1024
+note = "Young stem: smooth, grey-brown with fine dots; branches leave at wide angles."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 3.0
+max = 6.0
+source = "https://www.treesandshrubsonline.org/articles/mespilus/mespilus-germanica/"
+quote = "Deciduous shrub or small tree, 3–6(–8) m."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 4.0
+max = 8.0
+source = "https://www.rhs.org.uk/plants/11088/mespilus-germanica-f/details"
+quote = "4-8 metres [Ultimate spread, equal to the ultimate height given there]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.08
+max = 0.15
+source = "https://en.wikipedia.org/wiki/Mespilus_germanica"
+quote = "The leaves are dark green and elliptic, 8–15 centimetres (3–6 in) long and 3–5 cm (1–2 in) wide."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.03
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Mespilus_germanica"
+quote = "The leaves are dark green and elliptic, 8–15 centimetres (3–6 in) long and 3–5 cm (1–2 in) wide."
+
+[[trait]]
+name = "trunk_diameter"
+unit = "m"
+min = 0.2
+max = 0.25
+source = "https://en.wikipedia.org/wiki/Mespilus_germanica"
+quote = "The diameter at breast height is usually between 20 and 25 cm (8 and 10 in), but in exceptional cases it can be up to 50 cm (20 in)."
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.035
+source = "https://www.treesandshrubsonline.org/articles/mespilus/mespilus-germanica/"
+quote = "Flowers 25–35 mm across"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.02
+max = 0.05
+source = "https://en.wikipedia.org/wiki/Mespilus_germanica"
+quote = "The reddish-brown fruit is a pome, 2–3 cm (3⁄4–1+1⁄4 in) diameter, with wide-spreading persistent sepals around a central pit [Upper end from the RHS page: \"followed by brown fruit 5cm across\"]"

@@ -1,0 +1,137 @@
+species = "Dryas octopetala"
+genus = "Dryas"
+name = "Mountain avens"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Open limestone rock, scree and gravel, mountain ridges and arctic heath; also on the coast in the far north."
+spacing_m = [0.3, 1.0]
+
+[look]
+habit = "A flat dark-green mat of woody creeping stems, thickly covered with small leaves, from a hand to over a metre wide, with rounded outline; in flower dotted all over with single white flowers on upright stalks above the mat."
+branching = "Stems lie on the ground, twist, branch often and root; short upright tufts of leaves close together hide them. Flower stalks rise singly and leafless."
+bark = "Thin brown bark on the lying stems, peeling, with brown leaf remains; hardly seen."
+leaves = "Like tiny oak leaves: narrow oval, 1 to 3 cm long, with four to eight rounded teeth on each side, blunt tip, edges rolled under. Dark green, wrinkled, leathery and shiny above; white with felt below."
+flowers_fruit = "May to July: one flower to a stalk, 2.5 to 4.5 cm wide, usually eight creamy white broad petals round a bright yellow centre of many stamens. Then a ball of long feathery silvery hairs, at first twisted to a point."
+seasons = "Evergreen. May to July: white flowers. July to September: feathery seed heads. Winter: older leaves brown but still on."
+recognise = ["white flowers with eight petals and a yellow centre, one on each stalk", "tiny oak-shaped dark leaves, white below", "flat dense mat on stony ground", "feathery seed heads in late summer"]
+confused_with = "White anemones have divided soft leaves and die back; rock-rose (Helianthemum) has five petals and smooth-edged leaves."
+
+[build]
+closest = "white_clover"
+parts = ["stem", "leaf", "flower"]
+hard = "White lower side of the leaves; a woody mat that hugs the ground; feathery seed heads."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/41170157"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/65287003/large.jpg"
+license = "CC BY 4.0"
+author = "William Stephens (william_stephens)"
+sha256 = "7e87a424798cb50d23a55e8e78011e4b305616f5b353f1a30f95b5db9461e0eb"
+width = 1024
+height = 768
+note = "Whole plant on gravel: one low rounded mat over a metre wide, covered with white flowers."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/304882291"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/549662904/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Fabien Anthelme (fabien_anthelme)"
+sha256 = "698b829cb1ecab37840bc7275138297b91ea025451c63e8d7d6b0cfdc785657b"
+width = 1024
+height = 1024
+note = "Small mat from the side on scree: a flat dark cushion with flowers a hand above it."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/41170157"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/65287013/large.jpg"
+license = "CC BY 4.0"
+author = "William Stephens (william_stephens)"
+sha256 = "7962d500ab93a92ff5c184fc2aa376bfd5a9a7c5df70805b4e199141d41da6fe"
+width = 1024
+height = 768
+note = "Dense bloom from above: flowers nearly touch, eight cream petals, yellow middle."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/304882291"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/549662905/large.jpg"
+license = "CC BY-SA 4.0"
+author = "Fabien Anthelme (fabien_anthelme)"
+sha256 = "dbbaba89dd4a2775ae6798feef04705d6c414e61c514b7e3595526abec79867f"
+width = 1024
+height = 1024
+note = "Leaves from the side: narrow, wrinkled, shiny, rounded teeth, edges rolled down, one white lower side to be seen."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/287915612"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/517720106/large.jpg"
+license = "CC0 1.0"
+author = "Mirko Ubović (ubovich)"
+sha256 = "762f9edf65ae611228a47fbe5e5f31235f2494f68f9cd6a9e8418a72b26b77cd"
+width = 1024
+height = 768
+note = "Single flower: eight broad white petals, dome of yellow stamens; buds with dark hairy sepals beside it."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/300607922"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/541642623/large.jpg"
+license = "CC BY 4.0"
+author = "Joss Carr (josscarr)"
+sha256 = "962784b5d635c2e737191af841049d1701db3a2195c8b648dea451b92db94a5f"
+width = 1024
+height = 768
+note = "Seed heads in July: white feathery balls above the green mat."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://www.treesandshrubsonline.org/articles/dryas/dryas-octopetala/"
+quote = "A prostrate evergreen plant 2 or 3 in. high ... Flowers solitary on an erect downy stalk 1 to 3 in. high, lengthening at the fruiting stage [Converted from inches and added up: leaves up to 0.075 m, flower stalks up to 0.075 m above them; the sum is our own.]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.0085
+max = 0.032
+source = "https://www.treesandshrubsonline.org/articles/dryas/dryas-octopetala/"
+quote = "Leaves oval, oblong or ovate, usually heart-shaped at the base, blunt at the apex, with mostly four to eight large teeth or lobes along each margin, 1⁄3 to 11⁄4 in. long, 1⁄4 to 1⁄2 in. wide [Converted from inches.]"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.0063
+max = 0.0127
+source = "https://www.treesandshrubsonline.org/articles/dryas/dryas-octopetala/"
+quote = "Leaves oval, oblong or ovate, usually heart-shaped at the base, blunt at the apex, with mostly four to eight large teeth or lobes along each margin, 1⁄3 to 11⁄4 in. long, 1⁄4 to 1⁄2 in. wide [Converted from inches.]"
+
+[[trait]]
+name = "petiole_length"
+unit = "m"
+min = 0.0063
+max = 0.0127
+source = "https://www.treesandshrubsonline.org/articles/dryas/dryas-octopetala/"
+quote = "stalk 1⁄4 to 1⁄2 in. long, very slender, downy [Converted from inches.]"
+
+[[trait]]
+name = "flower_diameter"
+unit = "m"
+min = 0.025
+max = 0.045
+source = "https://www.treesandshrubsonline.org/articles/dryas/dryas-octopetala/"
+quote = "they are 1 to 13⁄4 in. wide, white; petals usually eight, oval-oblong, rounded at the end [Converted from inches.]"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.03
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Dryas_octopetala"
+quote = "The flowers are produced on stalks 3–10 cm (1–4 in) long, and have eight creamy white petals"

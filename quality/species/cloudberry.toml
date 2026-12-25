@@ -1,0 +1,148 @@
+species = "Rubus chamaemorus"
+genus = "Rubus"
+name = "Cloudberry"
+biome = "boreal"
+layer = "ground"
+tree = false
+habitat = "Bogs, wet heath, mossy tundra and peaty conifer forest of the north, often among sphagnum moss, sedges and dwarf shrubs."
+spacing_m = [0.1, 0.4]
+
+[look]
+habit = "A loose open patch of single low shoots that come up separately from creeping underground stems: each a thin upright unbranched stem with only one to three leaves, topped by one flower or fruit. Moss and litter show between the shoots."
+branching = "None above ground. The one to three leaves stand alternately on thin stalks and hold their blades about level; the flower or fruit stalk goes straight up beyond them."
+bark = "none"
+leaves = "Round to kidney-shaped, wider than long, 4 to 9 cm wide, with a deep heart-shaped foot and five to seven shallow rounded lobes, finely toothed edge. Main veins spread like a hand from the stalk; the surface is wrinkled and pleated along them. Leathery, matt mid to dark green, often reddish at the edge; red to orange in autumn."
+flowers_fruit = "One white flower per shoot, about 2 to 3 cm wide, with four or five broad petals and many stamens; male and female on separate plants. One fruit per shoot: a cluster of a few (6 to 18) large, round drupelets, hard and red at first, soft and amber-orange when ripe, with the sepals spread or turned back below it."
+seasons = "May to June: leaves unfold and white flowers open. July: hard red fruit. August: ripe amber fruit over green leaves. September: leaves turn red and orange, then die back; nothing above ground in winter."
+recognise = ["single amber berry of a few big globes on an upright stalk", "round pleated leaves with five to seven shallow lobes, one to three on a shoot", "single shoots standing apart in moss, not a bush", "white flowers with four or five petals, one to a shoot"]
+confused_with = "Arctic raspberry (Rubus arcticus) has leaves of three leaflets and pink flowers; young currant leaves are similar but grow on woody twigs."
+
+[build]
+closest = "wood_anemone"
+parts = ["stem", "leaf", "flower", "fruit"]
+hard = "Veins that spread like a hand from the stalk on a herb leaf; pleats along them."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/107186248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/180226546/large.jpg"
+license = "CC BY 4.0"
+author = "Oleg Kosterin (oleg_kosterin)"
+sha256 = "cebb58c7b813994ff13789e38e8b86bd81edd8f5e35b7f53e0f8fac375a23344"
+width = 1024
+height = 697
+note = "Two ripe fruits above a low patch: round pleated grey-green leaves with toothed shallow lobes, thin stalks, bare peat between shoots."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/107186248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/180226579/large.jpg"
+license = "CC BY 4.0"
+author = "Oleg Kosterin (oleg_kosterin)"
+sha256 = "e21db18f0f1771ffc5623710ed92d90a663c7544a27f49f0d38e30a794f37e4f"
+width = 1024
+height = 836
+note = "From above and further off: shoots stand apart in small groups, each with two or three leaves and at most one orange fruit."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/88544883"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/146102836/large.jpg"
+license = "CC BY 4.0"
+author = "Oleg Kosterin (oleg_kosterin)"
+sha256 = "c9c425dd741b829a2ece8ef57af5cfb2f4e3f152a2dcc86a39dda7df2bb3ae66"
+width = 683
+height = 1024
+note = "Ripe amber fruit of about a dozen large round drupelets held above two round lobed leaves."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/293370058"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/528025943/large.jpg"
+license = "CC BY 4.0"
+author = "Daniel Buczkiewicz (daniel_buczkiewicz)"
+sha256 = "44a906dab1be200ea46736fcdc40aef6652737d3fbd0311ccb29836afd6b9df8"
+width = 1024
+height = 771
+note = "Leaves from above: heart-shaped foot, about five shallow blunt lobes, fine teeth, folded veins that spread from the stalk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/6625599"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/8416424/large.jpeg"
+license = "CC BY 4.0"
+author = "Cheryl McCleary-Catalano (akacook)"
+sha256 = "894dbad1918ec8906b97c4bcd10910eca015b82c7494e6bd1fd222de151ce1d6"
+width = 1024
+height = 768
+note = "One pure white flower with broad petals over a single wide, wrinkled, dark green leaf."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/178257287"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/310151000/large.jpg"
+license = "CC BY 4.0"
+author = "Christian Langlois (chlanglois)"
+sha256 = "a5dad348461b3b7835b25fec15e005dea95323fb38210468e06d76d9e5ccb2a4"
+width = 1024
+height = 1024
+note = "Unripe fruit in summer: large red shiny drupelets, pale sepals under it, light green leaves."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/318453806"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/575548367/large.jpg"
+license = "CC BY 4.0"
+author = "Ingvild Riska (ingvildriska)"
+sha256 = "6968e1697f0b17944dcf7662c89908fbf608515c97c226576836716ee31b39e7"
+width = 768
+height = 1024
+note = "Autumn: leaves red with orange, veins still plain."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.1
+max = 0.3
+source = "https://research.fs.usda.gov/feis/species-reviews/rubcha"
+quote = "Cloudberry is an herbaceous perennial forb 4 to 12 inches (10-30 cm) high."
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.02
+max = 0.08
+source = "https://research.fs.usda.gov/feis/species-reviews/rubcha"
+quote = "The leaves are 1 to 3 inches (2-8 cm) long."
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.04
+max = 0.09
+source = "https://gobotany.nativeplanttrust.org/species/rubus/chamaemorus/"
+quote = "Leaf blade width 40–90 mm"
+
+[[trait]]
+name = "fruit_width"
+unit = "m"
+min = 0.015
+max = 0.02
+source = "https://gobotany.nativeplanttrust.org/species/rubus/chamaemorus/"
+quote = "Fruit width 15–20 mm"
+
+[[trait]]
+name = "flower_stalk_length"
+unit = "m"
+min = 0.02
+max = 0.06
+source = "https://gobotany.nativeplanttrust.org/species/rubus/chamaemorus/"
+quote = "Length of flower stalk 20–60 mm"
+
+[[trait]]
+name = "drupelets_per_fruit"
+unit = "count"
+min = 6
+max = 18
+source = "https://research.fs.usda.gov/feis/species-reviews/rubcha"
+quote = "The aggregate fruit is composed of 6 to 18 large drupelets"
