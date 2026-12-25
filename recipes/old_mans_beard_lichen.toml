@@ -1,0 +1,210 @@
+# Sylva Species Recipe — Fishbone Beard Lichen, Old Man's Beard (Usnea dasopoga) (fungi family)
+# Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
+# Sizes come from the sources in quality/species/old_mans_beard_lichen.toml. The parts and what grows on them are in [assembly].
+id = "old_mans_beard_lichen"
+display_name = "Fishbone Beard Lichen, Old Man's Beard (Usnea dasopoga)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 30319
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.9
+season = "winter"
+
+[growth]
+height = 0.95
+crown_radius = 0.42
+crown_base = 0.0
+trunk_radius = 0.018
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "spruce_scaly"
+base_color = [0.2, 0.17, 0.14]
+crevice_color = [0.09, 0.0765, 0.063]
+upper_color = [0.2, 0.17, 0.14]
+roughness = 0.85
+
+[foliage]                         # not used: a lichen has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.3, 0.33, 0.2]
+spring_color = [0.3, 0.33, 0.2]
+autumn_color = [0.3, 0.33, 0.2]
+sss_color = [0.45, 0.495, 0.3]
+roughness = 0.5
+
+# A dead young spruce with a few bare boughs, and grey-green beards that hang from them: a handful of thin main threads each,
+# with short side threads at right angles like the bones of a fish.
+[assembly]
+veins = "plain"
+seedling = 0.5
+[[assembly.part]]
+name = "plant"
+shape = "stem"
+material = "bark"
+variants = 0
+stretch = true
+length = 0.95
+width = 0.036
+uneven = 0.2
+outline = [[0.0, 1.35], [0.06, 1.05], [0.8, 0.62], [1.0, 0.42]]
+wiggle = 2
+furrows = [0.0012, 0]
+ragged = 0.5
+sides = 24
+rings = 60
+tile = 0.20
+color = [0.115, 0.095, 0.078]
+valley_color = [0.045, 0.036, 0.030]
+tip_color = [0.26, 0.19, 0.12]
+tip_from = 0.985
+mottle = 0.5
+grows = [
+  { part = "bough", count = [[8, 10]], from = 0.42, to = 0.94, rise = [-8, 22], size = [0.62, 1.0], sink = 0.6, jitter = 0.7 },
+  { part = "stub", count = [[5, 7]], from = 0.12, to = 0.9, rise = [0, 40], size = [0.6, 1.0], sink = 0.6, jitter = 1.0 },
+  { part = "tuft", count = [[3, 4]], from = 0.55, to = 0.9, lean = [80, 95], size = [0.6, 0.8], sink = 0.1, jitter = 0.8 },
+]
+
+[[assembly.part]]
+name = "stub"
+shape = "stem"
+material = "bark"
+variants = 3
+length = 0.045
+width = 0.0065
+uneven = 1.0
+outline = [[0.0, 1.4], [0.3, 0.9], [1.0, 0.55]]
+sides = 8
+rings = 6
+tile = 0.20
+color = [0.115, 0.095, 0.078]
+
+[[assembly.part]]
+name = "bough"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.38
+width = 0.0095
+uneven = 0.6
+outline = [[0.0, 1.5], [0.08, 1.0], [0.7, 0.55], [1.0, 0.22]]
+wiggle = 7
+curl = [-10, -10]
+sides = 10
+rings = 26
+tile = 0.20
+color = [0.125, 0.102, 0.083]
+mottle = 0.5
+grows = [
+  { part = "twig", count = [[5, 7]], from = 0.3, to = 0.95, turn = 180, flat = true, lean = [40, 62], size = [0.5, 1.0], sink = 0.5, jitter = 0.7 },
+  { part = "beard", count = [[4, 5]], from = 0.16, to = 0.95, turn = 137.5, rise = [-90, -84], size = [0.60, 1.1], sink = 0.9, jitter = 0.9, inherit = false },
+]
+
+[[assembly.part]]
+name = "twig"
+shape = "stem"
+material = "bark"
+variants = 0
+length = 0.13
+width = 0.0042
+uneven = 0.9
+outline = [[0.0, 1.2], [0.6, 0.7], [1.0, 0.3]]
+wiggle = 9
+sides = 6
+rings = 12
+tile = 0.20
+color = [0.125, 0.102, 0.083]
+grows = [{ part = "beard", count = [[1, 2]], from = 0.3, to = 0.95, rise = [-90, -84], size = [0.42, 0.85], sink = 0.9, jitter = 0.9, inherit = false }]
+
+# Its axis points straight down; the main threads spread a little and hang.
+[[assembly.part]]
+name = "beard"
+shape = "stem"
+material = "flesh"
+variants = 7
+length = 0.006
+width = 0.0016
+uneven = 0.6
+outline = [[0.0, 1.0], [1.0, 0.6]]
+sides = 5
+rings = 3
+color = [0.045, 0.045, 0.032]
+grows = [{ part = "thread", count = [[11, 13]], from = 0.0, to = 0.9, lean = [4, 34], size = [1.0, 0.45], sink = 0.6, jitter = 0.9, bake = true }]
+
+[[assembly.part]]
+name = "thread"
+shape = "stem"
+material = "flesh"
+length = 0.20
+width = 0.00095
+uneven = 1.0
+curl = [6, 34]
+curl_at = [0.0, 0.30]
+wiggle = 9
+outline = [[0.0, 1.1], [0.5, 1.0], [0.85, 0.75], [1.0, 0.25]]
+sides = 4
+rings = 24
+color = [0.27, 0.305, 0.175]
+foot_color = [0.060, 0.062, 0.040]
+foot_to = 0.10
+grows = [
+  { part = "branch", count = [[4, 6]], from = 0.08, to = 0.6, lean = [14, 30], size = [0.6, 1.0], sink = 0.5, jitter = 1.0, bake = true },
+  { part = "fibril", count = [[46, 54]], from = 0.05, to = 0.97, lean = [74, 92], size = [0.45, 1.0], sink = 0.5, jitter = 0.8, bake = true },
+]
+[[assembly.part]]
+name = "branch"
+shape = "stem"
+material = "flesh"
+length = 0.085
+width = 0.0007
+uneven = 1.0
+curl = [26, 26]
+curl_at = [0.0, 0.35]
+wiggle = 9
+outline = [[0.0, 1.0], [0.7, 0.8], [1.0, 0.25]]
+sides = 3
+rings = 12
+color = [0.29, 0.325, 0.19]
+grows = [{ part = "fibril", count = [[18, 22]], from = 0.1, to = 0.97, lean = [70, 92], size = [0.4, 0.8], sink = 0.5, jitter = 0.8, bake = true }]
+[[assembly.part]]
+name = "fibril"
+shape = "stem"
+material = "flesh"
+length = 0.0080
+width = 0.00042
+uneven = 1.0
+curl = [-10, 25]
+outline = [[0.0, 1.0], [0.7, 0.75], [1.0, 0.3]]
+sides = 3
+rings = 3
+color = [0.31, 0.345, 0.205]
+
+# A small tousled one on the stem itself.
+[[assembly.part]]
+name = "tuft"
+shape = "stem"
+material = "flesh"
+variants = 3
+length = 0.004
+width = 0.0016
+color = [0.045, 0.045, 0.032]
+sides = 5
+rings = 3
+grows = [{ part = "branch", count = [[9, 12]], from = 0.0, to = 0.9, lean = [10, 70], size = [0.5, 0.9], sink = 0.6, jitter = 1.0, bake = true }]
+
+# Each seed draws its own tree from these ranges, inside those of quality/species.
+[individuals]
+height = [0.8, 1.15]
+thread_length = [0.17, 0.24]

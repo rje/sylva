@@ -1,0 +1,201 @@
+# Sylva Species Recipe — Honey Fungus (Armillaria mellea) (fungi family)
+# Units: lengths in metres, angles in degrees, colours in linear RGB [0..1].
+# Sizes come from the sources in quality/species/honey_fungus.toml. The parts and what grows on them are in [assembly].
+id = "honey_fungus"
+display_name = "Honey Fungus (Armillaria mellea)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 30271
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.5
+season = "autumn"
+
+[growth]
+height = 0.16
+crown_radius = 0.17
+crown_base = 0.0
+trunk_radius = 0.08
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.2, 0.17, 0.14]
+crevice_color = [0.09, 0.0765, 0.063]
+upper_color = [0.2, 0.17, 0.14]
+roughness = 0.85
+
+[foliage]                         # not used: a fungus has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.32, 0.18, 0.06]
+spring_color = [0.32, 0.18, 0.06]
+autumn_color = [0.32, 0.18, 0.06]
+sss_color = [0.48, 0.27, 0.09]
+roughness = 0.5
+
+# Two or three crowded sheaves at the foot of a dead stump: many stems from one point, honey-coloured caps with dark scales in the middle, a pale ring below.
+[assembly]
+veins = "plain"
+seedling = 0.5
+[[assembly.part]]
+name = "plant"
+shape = "turned"
+material = "bark"
+variants = 0
+length = 0.15
+width = 0.15
+uneven = 0.2
+profile = [[0.0, -0.10], [0.99, -0.10], [1.0, 0.0], [0.99, 0.26], [0.97, 0.6], [0.95, 0.95], [0.88, 0.985], [0.6, 0.99], [0.0, 0.985]]
+lobes = { count = [4, 6], depth = 0.16, gap = 0.9, lift = 0.0 }
+lumps = [0.045, 4]
+furrows = [0.006, 0]
+ragged = 0.10
+sides = 110
+rings = 70
+tile = 0.22
+color = [0.070, 0.060, 0.050]
+valley_color = [0.026, 0.022, 0.018]
+tip_color = [0.24, 0.17, 0.105]
+tip_from = 0.94
+top_color = [0.05, 0.080, 0.018]
+top = [0.25, 0.25]
+mottle = 0.5
+grows = [
+  { part = "sheaf", arrange = "ground", count = [[3, 3]], reach = [0.106, 0.116], lean = [4, 10], size = [1.0, 0.85], jitter = 0.3 },
+]
+
+[[assembly.part]]
+name = "sheaf"
+grows = [
+  { part = "stem", arrange = "ground", count = [[17, 20]], reach = [0.002, 0.026], lean = [2, 46], size = [1.08, 0.66], jitter = 0.40, clear = 0.30 },
+  { part = "young_stem", arrange = "ground", count = [[7, 10]], reach = [0.020, 0.036], lean = [20, 52], size = [1.0, 0.7], jitter = 0.6, clear = 0.5 },
+]
+
+[[assembly.part]]
+name = "stem"
+shape = "stem"
+curl = [2, 30]
+material = "flesh"
+variants = 7
+length = 0.125
+width = 0.0095
+uneven = 0.6
+outline = [[0.0, 0.75], [0.2, 1.05], [0.5, 1.0], [1.0, 0.95]]
+seek = 0.0
+wiggle = 2
+sides = 16
+rings = 22
+color = [0.42, 0.31, 0.185]
+foot_color = [0.085, 0.050, 0.026]
+foot_to = 0.55
+tip_color = [0.52, 0.42, 0.29]
+tip_from = 0.75
+mottle = 0.3
+grows = [
+  { part = "cap", arrange = "tip", sink = 0.0, upright = 0.55, lean = [0, 10], jitter = 0.4 },
+  { part = "ring", count = [[1, 1]], from = 0.82, to = 0.82, sink = 1.0, lean = [0, 8], jitter = 0.4 },
+]
+[[assembly.part]]
+name = "ring"
+shape = "turned"
+material = "flesh"
+variants = 2
+length = 0.005
+width = 0.0185
+uneven = 0.5
+profile = [[0.0, 0.0], [0.52, 0.0], [0.70, -0.5], [0.96, -0.9], [1.0, -0.6], [0.88, 0.0], [0.62, 0.6], [0.50, 1.2], [0.0, 1.2]]
+wave = [4, 0.05]
+sides = 26
+rings = 14
+color = [0.50, 0.41, 0.25]
+under_color = [0.45, 0.31, 0.11]
+mottle = 0.25
+
+[[assembly.part]]
+name = "cap"
+shape = "turned"
+material = "flesh"
+variants = 6
+length = 0.019
+width = 0.064
+uneven = 0.7
+profile = [[0.0, 0.0], [0.15, -0.05], [0.18, 0.16], [0.36, 0.14], [0.64, -0.04], [0.86, -0.20], [0.955, -0.24], [0.99, -0.17], [1.0, -0.04], [0.97, 0.14], [0.86, 0.40], [0.66, 0.64], [0.44, 0.79], [0.24, 0.90], [0.10, 0.98], [0.0, 1.0]]
+ribs = { count = [54, 62], depth = 0.030, sharp = 0.8, from = 0.12, to = 0.45 }
+wave = [3, 0.022]
+sides = 240
+rings = 32
+color = [0.33, 0.175, 0.048]
+old_color = [0.24, 0.118, 0.040]
+under_color = [0.52, 0.42, 0.28]
+valley_color = [0.30, 0.215, 0.13]
+edge_color = [0.42, 0.26, 0.095]
+edge = 0.10
+tip_color = [0.105, 0.046, 0.016]
+tip_from = 0.62
+mottle = 0.3
+grows = [{ part = "fleck", arrange = "surface", count = [[100, 120]], from = 0.72, to = 0.995, lean = [0, 8], size = [0.5, 1.2], jitter = 0.4, sink = 0.0, bake = true }]
+[[assembly.part]]
+name = "fleck"
+shape = "turned"
+material = "flesh"
+length = 0.0004
+width = 0.0013
+uneven = 0.8
+flat = 1.5
+profile = [[0.0, -0.4], [1.0, -0.4], [0.7, 0.5], [0.0, 1.0]]
+sides = 5
+rings = 3
+color = [0.040, 0.019, 0.009]
+
+[[assembly.part]]
+name = "young_stem"
+shape = "stem"
+curl = [10, 28]
+material = "flesh"
+variants = 4
+length = 0.062
+width = 0.0095
+uneven = 0.7
+outline = [[0.0, 0.8], [0.2, 1.15], [1.0, 0.95]]
+seek = 0.0
+sides = 14
+rings = 14
+color = [0.42, 0.31, 0.185]
+foot_color = [0.13, 0.078, 0.040]
+foot_to = 0.5
+mottle = 0.3
+grows = [{ part = "young_cap", arrange = "tip", sink = 0.0, upright = 0.3, lean = [0, 8], jitter = 0.4 }]
+[[assembly.part]]
+name = "young_cap"
+shape = "turned"
+material = "flesh"
+variants = 3
+length = 0.021
+width = 0.026
+uneven = 0.6
+profile = [[0.0, 0.0], [0.44, -0.05], [0.66, -0.10], [0.90, -0.10], [0.98, 0.0], [1.0, 0.18], [0.94, 0.42], [0.80, 0.66], [0.56, 0.86], [0.28, 0.97], [0.0, 1.0]]
+sides = 36
+rings = 24
+color = [0.29, 0.140, 0.034]
+under_color = [0.44, 0.33, 0.17]
+tip_color = [0.105, 0.046, 0.016]
+tip_from = 0.60
+mottle = 0.25
+grows = [{ part = "fleck", arrange = "surface", count = [[55, 65]], from = 0.52, to = 0.99, lean = [0, 8], size = [0.5, 1.1], jitter = 0.4, sink = 0.0, bake = true }]
+
+# Each seed draws its own group from these ranges, inside those of quality/species.
+[individuals]
+cap_width = [0.050, 0.074]
+stem_length = [0.105, 0.140]

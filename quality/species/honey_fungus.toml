@@ -1,0 +1,140 @@
+species = "Armillaria mellea"
+genus = "Armillaria"
+name = "Honey fungus"
+biome = "temperate"
+layer = "ground"
+tree = false
+habitat = "At the foot of living and dead broadleaf trees, on stumps and over buried roots, in woods, orchards and gardens."
+spacing_m = [0.3, 4.0]
+
+[look]
+habit = "Dense sheaves of many mushrooms from one point, caps crowded in tiers like tiles, small button-headed ones among large flat ones."
+branching = "The stems of one sheaf join at their pointed feet and spread outward, then bend upright."
+bark = "none"
+leaves = "None. Cap honey-yellow to red-brown, darker in the middle, with fine dark scales there when young; at first a deep bun, later flat with a wavy, finely lined margin."
+flowers_fruit = "The mushroom is the fruit body. Gills whitish, later pinkish-brown, joined to the stem. Stem tough, whitish above, yellow-brown to dark brown below, thin at the foot, with a lasting pale ring, yellow at its edge."
+seasons = "July to November in Britain and Ireland, above all in autumn after rain."
+recognise = ["dense sheaves at the foot of trees and stumps", "honey-coloured caps with a darker middle", "pale ring with a yellow edge high on the stem", "stems joined at their pointed feet"]
+confused_with = "Sulphur tuft (Hypholoma fasciculare) has no real ring and green-grey gills. Velvet shank has a slimy orange cap, no ring and a black velvety stem. Dark honey fungus (Armillaria ostoyae) has brown scales on its ring."
+
+[build]
+closest = "shiitake"
+parts = ["stem", "cap", "trunk"]
+hard = "Many mushrooms from one point whose caps crowd without passing through each other; the ring; fine scales only in the middle of the cap."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/58496010"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/93396948/large.jpeg"
+license = "CC0 1.0"
+author = "Garrett Taylor (fungee)"
+sha256 = "6c8afd8465d4dd834b209f6d14e7ac34d861fc705cece7af4fc6e0cecda84ac3"
+width = 1024
+height = 768
+note = "Golden sheaf at the foot of a tree, caps in tiers with brown centres, small group beside it."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/73316781"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/119677564/large.jpg"
+license = "CC BY 4.0"
+author = "natomik (natomik)"
+sha256 = "dd606ace6688f61f2f73fdab26d5ded057bd8747ac8d3ac61d905f85ecdba58a"
+width = 1024
+height = 768
+note = "Large sheaf from the side: flat caps in storeys, gills and rings visible."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/64821123"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/104273676/large.jpg"
+license = "CC BY 4.0"
+author = "Daniel Ellehammer Larsen (danielellehammerlarsen)"
+sha256 = "340b9ec6a294a510857a997a513c80f617fc094d188e96a6b213cfa95c21cdf9"
+width = 640
+height = 854
+note = "Bunch on a trunk with ivy, all caps turned level."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/139887391"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/239348673/large.jpg"
+license = "CC BY 4.0"
+author = "Michel Langeveld (rudolphous)"
+sha256 = "ec8bcf466fd932e3a304a2bdbffe0b6c1391cfcc0651bb672b18a1c0afc2ab3c"
+width = 1024
+height = 576
+note = "From below (a mushroom has no leaves; these are the gills): white gills, wide ring with a yellow torn edge."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/46434711"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/73648166/large.jpeg"
+license = "CC BY 4.0"
+author = "Katja Schulz (treegrow)"
+sha256 = "2726a48c84dd7eb179e08beaa201f1f296f553de5070bb695d429142080f7e0c"
+width = 1024
+height = 768
+note = "Young sheaf on dead wood: bun-shaped caps, thick pale flecked stems leaning outward from one place."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/46434711"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/73647922/large.jpeg"
+license = "CC BY 4.0"
+author = "Katja Schulz (treegrow)"
+sha256 = "3f086f1d42285f79b446fe5194f8983cb9a588abcae076d5e55131e8d6269d2e"
+width = 1024
+height = 768
+note = "From above round a stump: yellow caps with darker centres, buttons of all sizes."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/8648319"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/11579222/large.jpg"
+license = "CC BY 4.0"
+author = "LJ Moore-McClelland (ocean_beach_goth)"
+sha256 = "6d57f9ff9520d83bba60b6dbfa87d04887060454719dbd1988a11079db309784"
+width = 768
+height = 1024
+note = "Sheaf pulled up: stems join at one foot, brown gills on the oldest."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 0.05
+max = 0.2
+source = "https://en.wikipedia.org/wiki/Armillaria_mellea"
+quote = "The stipe is 5–20 cm (2–8 in) long and 0.5–3.5 cm (1⁄4–1+1⁄2 in) in diameter."
+
+[[trait]]
+name = "stem_length"
+unit = "m"
+min = 0.06
+max = 0.15
+source = "https://www.first-nature.com/fungi/armillaria-mellea.php"
+quote = "5 to 15mm in diameter and 6 to 15cm tall with a finely woolly surface."
+
+[[trait]]
+name = "cap_diameter"
+unit = "m"
+min = 0.035
+max = 0.12
+source = "https://www.mushroomexpert.com/armillaria_mellea.html"
+quote = "Cap: 3.5–12 cm, convex, often with squarish sides, when young; expanding to broadly convex or nearly flat in age"
+
+[[trait]]
+name = "cap_diameter_britain"
+unit = "m"
+min = 0.05
+max = 0.15
+source = "https://www.first-nature.com/fungi/armillaria-mellea.php"
+quote = "5 to 15cm in diameter; colour ranging from honey-yellow to red-brown, with a darker area near the centre."
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://www.first-nature.com/fungi/armillaria-mellea.php"
+quote = "5 to 15mm in diameter and 6 to 15cm tall with a finely woolly surface."
