@@ -1,0 +1,170 @@
+species = "Arbutus unedo"
+genus = "Arbutus"
+name = "Strawberry tree"
+biome = "dry"
+layer = "canopy"
+tree = true
+habitat = "Evergreen scrub, open woods and rocky slopes round the Mediterranean and up the Atlantic coast to southwest Ireland; parks and gardens with mild winters."
+spacing_m = [4.0, 7.0]
+
+[look]
+habit = "A dense, round-headed evergreen big shrub or small tree, usually with a short, leaning, often forked trunk and crooked limbs; old trees are gnarled with an open lower half."
+branching = "Forks low into a few winding limbs; young shoots are red and hairy, with the leaves crowded towards the ends."
+bark = "Red-brown to grey-brown, fissured, shredding in narrow strips that show warmer red-brown below."
+leaves = "Alternate, leathery, 5 to 10 cm long and 1.5 to 4 cm wide, elliptic to obovate, widest at or above the middle, edge toothed, glossy dark green above, paler below, on a short red stalk under 1 cm."
+flowers_fruit = "October to December: hanging bunches of 15 to 20 waxy white urn-shaped flowers 6 to 8 mm wide. At the same time last year's fruits ripen: round, warty balls 15 to 20 mm wide, green, then yellow, orange and strawberry red, in loose hanging groups of two to five."
+seasons = "Evergreen. New light-green leaves in spring; green fruits in summer; white flowers beside yellow and red fruits from October to December."
+recognise = ["round, warty fruits yellow and red at once", "hanging white urn flowers at the same time as the fruit", "glossy toothed evergreen leaves", "crooked trunk with red-brown shredding bark"]
+confused_with = "Greek strawberry tree (A. andrachne) has smooth, peeling orange bark and smooth fruits; bay laurel has untoothed leaves and black berries."
+
+[build]
+closest = "common_medlar"
+parts = ["trunk", "leaf", "flower", "fruit"]
+hard = "The warts of the fruit and the open, waisted mouth of the urn flowers: tree fruits here are smooth closed bodies."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/120168175"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/203203936/large.jpeg"
+license = "CC BY 4.0"
+author = "B. Phalan (deboas)"
+sha256 = "861fe4e0b8bd08577e5377c2cb846f29172e2d0df179cdeab71cf0105140b9f9"
+width = 768
+height = 1024
+note = "Old tree by a lake: several crooked stems, bare below, dark crown in clumps."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/420911582"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/775984217/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "346c21a91986114a04df64cfd0993650e0d5bcd656d2d734b7d9659fc42497c0"
+width = 1024
+height = 768
+note = "Dense evergreen bush down to the ground."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/366991925"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/670169775/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "9ac9a5f8f2f573fafdb8d693bc355f3030d85c4ae4ffe1371ee5f63540a74e95"
+width = 1024
+height = 575
+note = "Crown full of red fruits, leaves in tufts at the shoot ends."
+
+[[photo]]
+shows = "bark"
+page = "https://www.inaturalist.org/observations/153328949"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/264811112/large.jpeg"
+license = "CC BY 4.0"
+author = "Sylvain Eichhorn (sylvain_eichhorn)"
+sha256 = "61318ba07d080e3f8815d4fcb68035a3d0281e649c7921d015a81c36be766e76"
+width = 1024
+height = 769
+note = "Branches with rough shredding grey to red-brown bark."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/189837188"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/332664113/large.jpeg"
+license = "CC BY 4.0"
+author = "renaradelt (renaradelt)"
+sha256 = "07b07d13ce40c2c0f93685b6e32b9fa62cf8b4db03e2c0d97fc37531a069bd92"
+width = 768
+height = 1024
+note = "Rosette of toothed glossy leaves round a hanging bunch of buds."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/58237948"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/92958357/large.jpeg"
+license = "CC0 1.0"
+author = "corunastylis (corunastylis)"
+sha256 = "9995f58cb95fcabf213663ec90e3d9e02538f39805a921bed9350e18db02dad6"
+width = 779
+height = 1024
+note = "Long oval leaves on short stalks round young green fruits."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/366993910"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/670173502/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "8df8fbbd6535415b0cbecfa81eb99d791235304d3f07e252a14b97e386cdf0df"
+width = 1024
+height = 768
+note = "Three ripe warty red fruits on one hanging stalk."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/330115451"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/598537855/large.jpg"
+license = "CC BY 4.0"
+author = "Duarte Frade (duarte)"
+sha256 = "2576022a5b2173baa4df134946dc95ec4aa8ca3dc125b94c43d07d887281d450"
+width = 768
+height = 1024
+note = "Late autumn: white flower bunches and orange-red fruits together."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/366997105"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/670179823/large.jpg"
+license = "CC BY 4.0"
+author = "zebedeugalinha (zebedeugalinha)"
+sha256 = "70ae69591c2971650d628d12c2c48ae74349927e7696c38b08d078dc177c19dc"
+width = 1024
+height = 768
+note = "White urn flowers beside yellow warty fruits; finely toothed leaves."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 4.0
+max = 7.0
+source = "https://en.wikipedia.org/wiki/Arbutus_unedo"
+quote = "Arbutus unedo grows to 4–7 m (13–23 ft) tall, rarely up to 13 m (45 ft) , with a trunk diameter of up to 120 cm (47 in) ."
+
+[[trait]]
+name = "crown_width"
+unit = "m"
+min = 2.44
+max = 6.1
+source = "https://plants.ces.ncsu.edu/plants/arbutus-unedo/"
+quote = "Width: 8 ft. 0 in. - 20 ft. 0 in. [Converted]"
+
+[[trait]]
+name = "leaf_length"
+unit = "m"
+min = 0.05
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Arbutus_unedo"
+quote = "5–10 cm (2–4 in) long and 1.5–4 cm (1–2 in) broad, laurel-like and usually with a serrated or serrulated margin"
+
+[[trait]]
+name = "leaf_width"
+unit = "m"
+min = 0.015
+max = 0.04
+source = "https://en.wikipedia.org/wiki/Arbutus_unedo"
+quote = "5–10 cm (2–4 in) long and 1.5–4 cm (1–2 in) broad, laurel-like and usually with a serrated or serrulated margin"
+
+[[trait]]
+name = "fruit_diameter"
+unit = "m"
+min = 0.015
+max = 0.02
+source = "https://en.wikipedia.org/wiki/Arbutus_unedo"
+quote = "The fruit is a red berry, 15–20 mm (0.59–0.79 in) diameter, spherical, with a rough surface."
+
+[[trait]]
+name = "flower_width"
+unit = "m"
+min = 0.006
+max = 0.008
+source = "https://en.wikipedia.org/wiki/Arbutus_unedo"
+quote = "bell-shaped, 6–8 mm (0.24–0.31 in) diameter, produced in clusters of 15–20 on a reddish hanging panicle in autumn"
