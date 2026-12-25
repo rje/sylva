@@ -117,6 +117,21 @@ everywhere = 1.0
 spring = [0.72, 0.15, 0.4]
 center = [0.42, 0.03, 0.17]
 
+[[broadleaf.fruit]]               # the same bunches on trunk and thick limbs
+kind = "blossom"
+hold = "umbel"
+length = 0.0135
+width = 0.0125
+petals = 5
+cup = 0.62
+count = [6, 9]
+stalk = 0.012
+wood = [0.06, 0.8]                # radius of that wood as shares of the trunk's
+every = 9.0                       # per metre of it
+chance = 0.8
+spring = [0.72, 0.15, 0.4]
+center = [0.42, 0.03, 0.17]
+
 [[broadleaf.fruit]]               # flat pods, purple-red in summer, brown until next spring
 kind = "drupe"
 length = 0.098

@@ -1,4 +1,4 @@
-//! Built-in species recipe catalog — 341 recipes spanning all 11 botanical families.
+//! Built-in species recipe catalog — 353 recipes spanning all 11 botanical families.
 
 use anyhow::{Context, Result};
 use std::path::Path;
@@ -368,6 +368,18 @@ pub const BUILTIN_RECIPES: &[(&str, &str)] = &[
     ("turmeric", include_str!("../../../recipes/turmeric.toml")),
     ("holy_basil", include_str!("../../../recipes/holy_basil.toml")),
     ("rangoon_creeper", include_str!("../../../recipes/rangoon_creeper.toml")),
+    ("cedar_of_lebanon", include_str!("../../../recipes/cedar_of_lebanon.toml")),
+    ("oriental_plane", include_str!("../../../recipes/oriental_plane.toml")),
+    ("pistachio_tree", include_str!("../../../recipes/pistachio_tree.toml")),
+    ("judas_tree", include_str!("../../../recipes/judas_tree.toml")),
+    ("white_mulberry", include_str!("../../../recipes/white_mulberry.toml")),
+    ("saxaul", include_str!("../../../recipes/saxaul.toml")),
+    ("caper_bush", include_str!("../../../recipes/caper_bush.toml")),
+    ("lavender_cotton", include_str!("../../../recipes/lavender_cotton.toml")),
+    ("giant_fennel", include_str!("../../../recipes/giant_fennel.toml")),
+    ("bear_breeches", include_str!("../../../recipes/bear_breeches.toml")),
+    ("sea_squill", include_str!("../../../recipes/sea_squill.toml")),
+    ("bearded_iris", include_str!("../../../recipes/bearded_iris.toml")),
 ];
 
 /// One representative flagship species from each of the 11 botanical families.
@@ -424,7 +436,7 @@ mod tests {
     #[test]
     fn all_recipes_parse_and_cover_11_families() {
         let all = load_all_builtin().expect("all recipes parse");
-        assert_eq!(all.len(), 341, "Expected 341 built-in recipes, got {}", all.len());
+        assert_eq!(all.len(), 353, "Expected 353 built-in recipes, got {}", all.len());
         let mut fams = std::collections::BTreeSet::new();
         for r in &all {
             fams.insert(r.family.as_str());
