@@ -13,7 +13,7 @@ season = "summer"
 height = 15.0
 crown_radius = 7.2
 crown_base = 0.14
-trunk_radius = 0.42
+trunk_radius = 0.4
 root_flare = 0.5                  # basal flare strength [0..1.2]
 flare_lobes = 6
 apical_dominance = 0.4
@@ -118,7 +118,7 @@ spring = [0.55, 0.5, 0.12]
 [individuals]
 height = [11.5, 19.0]
 crown_radius = [5.6, 8.4]
-trunk_radius = [0.3, 0.48]
+trunk_radius = [0.29, 0.43]
 leaf_length = [0.1, 0.145]
 leaf_width = [0.018, 0.029]
 petiole_length = [0.008, 0.016]

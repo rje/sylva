@@ -1,0 +1,186 @@
+species = "Schoenoplectus lacustris"
+genus = "Schoenoplectus"
+name = "Common club-rush (bulrush)"
+biome = "wetland"
+layer = "ground"
+tree = false
+habitat = "Still and slow water of lakes, ponds and rivers, 0.3 to 1.5 m deep, in open to dense beds in front of the reeds."
+spacing_m = [0.5, 1.2]
+
+[look]
+habit = "A loose stand of tall, straight, leafless green stems that rise singly from a creeping root, in rows and tufts; the tallest sway and arch a little."
+branching = "None: every stem is one smooth round pole to the head just below its tip."
+bark = "No bark: smooth, round, spongy, mid to dark green stems, thicker below; brownish sheaths round the foot."
+leaves = "No leaves to be seen: only sheaths at the foot, sometimes with a short blade; soft ribbon leaves only under water."
+flowers_fruit = "June to August: at the tip a small uneven tuft of 3 to 10 short branches with egg-shaped, red-brown spikelets, singly or a few together; one stiff green pointed bract goes on in line with the stem, shorter than or about as long as the tuft."
+seasons = "April to May: new green spears. June to August: brown heads. Autumn: stems yellow and brown and break. Winter: few straw-coloured stalks."
+recognise = ["tall smooth round leafless green stems standing in water", "small red-brown tuft of egg-shaped spikelets at the top", "a short pointed bract that goes on beyond the tuft"]
+confused_with = "Reedmace (Typha), also called bulrush, has flat leaves and a brown velvet cylinder; soft rush is much shorter and thinner; common reed has leaves up the stem."
+
+[build]
+closest = "soft_rush"
+parts = ["stem", "flower"]
+hard = "Nothing special: bare stems and a small forked head."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/254981076"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/456839379/large.jpg"
+license = "CC BY 4.0"
+author = "Jamie O'Neill (swimjamie)"
+sha256 = "9549514ff2799026a996aa6fa86e1bc9d3ddf0d0f9ffcabdb36cbdb14cee98c7"
+width = 1024
+height = 683
+note = "Whole stand in a lake: many straight leafless green stems with small heads at the tips."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/254981076"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/456839291/large.jpg"
+license = "CC BY 4.0"
+author = "Jamie O'Neill (swimjamie)"
+sha256 = "4b1bbf786ecbb4579cb80c04ac52e4d6cdf97a0d547f67666a8b7dc300abbf89"
+width = 1024
+height = 768
+note = "Stand with heads, stems slightly arching at the top."
+
+[[photo]]
+shows = "whole"
+page = "https://www.inaturalist.org/observations/257033353"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/460996961/large.jpeg"
+license = "CC BY 4.0"
+author = "Viktor Strenada (viktorstrenada)"
+sha256 = "c11503f7f9a14ac3707426eeb58ec53a738eb821b34f8ec00c7b747e2f85702d"
+width = 1024
+height = 683
+note = "Clump rising out of the water."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/176079766"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/306081519/large.jpeg"
+license = "CC BY 4.0"
+author = "Linna Gurova (linnagurova)"
+sha256 = "23a0a02dc89b719ced70622f62d2c9bee113c9ca70289cc829d7fb775e0ec096"
+width = 1024
+height = 768
+note = "Late summer stand with brown heads."
+
+[[photo]]
+shows = "branching"
+page = "https://www.inaturalist.org/observations/307255603"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/554179628/large.jpg"
+license = "CC0 1.0"
+author = "Игорь Загребин (igor322)"
+sha256 = "b21a34f1a40ffc0912ea5956dd10a8c75666653c6847db30c43d986de75e323f"
+width = 1024
+height = 768
+note = "Single unbranched stems above the water."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/127386435"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/216260462/large.jpeg"
+license = "CC BY 4.0"
+author = "Елена Смирнова (elenasmirnova)"
+sha256 = "151b45df4c3d0885889f23a5c3a4697a5dcef190442745be7115c87b9bce41e0"
+width = 769
+height = 1024
+note = "Flowering head: egg-shaped brown spikelets on short unequal branches."
+
+[[photo]]
+shows = "detail"
+page = "https://www.inaturalist.org/observations/226722646"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/402127935/large.jpg"
+license = "CC BY 4.0"
+author = "Stanislav Murashkin (stanislav_murashkin)"
+sha256 = "d796b7aa0c59f7b07444a7afa1d1bdbd907232397e2abdf5bfa486abc3d19403"
+width = 768
+height = 1024
+note = "Head with the stiff green bract going on above it."
+
+[[photo]]
+shows = "season"
+page = "https://www.inaturalist.org/observations/235142248"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/418136763/large.jpeg"
+license = "CC0 1.0"
+author = "Евгения (evgeniya2301)"
+sha256 = "ab57672410ebacb04f449fc8cb5b269b400d6bf2c02cc503cb14b90bc0226b5c"
+width = 461
+height = 1024
+note = "Ripe head: red-brown spikelets hanging on thin stalks."
+
+[[photo]]
+shows = "leaf"
+page = "https://www.inaturalist.org/observations/322933131"
+file = "https://inaturalist-open-data.s3.amazonaws.com/photos/584277253/large.jpg"
+license = "CC BY 4.0"
+author = "Maria Khoreva (mariakhoreva)"
+sha256 = "daee97472a38932dfa6fb0a5e019d0b6cf247cce0773ab51d6689e8874c91d24"
+width = 768
+height = 1024
+note = "Foot of the stems: only sheaths, no leaf blades. The plant has no leaves above water, so this stands for the leaf photo."
+
+[[trait]]
+name = "height"
+unit = "m"
+min = 1.22
+max = 2.44
+source = "https://plants.ces.ncsu.edu/plants/schoenoplectus-lacustris/"
+quote = "Height: 4 ft. 0 in. - 8 ft. 0 in. [Converted from feet.]"
+
+[[trait]]
+name = "height_most"
+unit = "m"
+min = 3.0
+max = 3.5
+source = "https://en.wikipedia.org/wiki/Schoenoplectus_lacustris"
+quote = "grows up to 3.5 metres (11 ft) tall, with mid to dark green (not glaucous) stems 5–15 mm (0.2–0.6 in) thick [Only the upper limit is published; the lower end is our own.]"
+
+[[trait]]
+name = "stem_diameter"
+unit = "m"
+min = 0.005
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Schoenoplectus_lacustris"
+quote = "grows up to 3.5 metres (11 ft) tall, with mid to dark green (not glaucous) stems 5–15 mm (0.2–0.6 in) thick"
+
+[[trait]]
+name = "plant_width"
+unit = "m"
+min = 0.91
+max = 1.22
+source = "https://plants.ces.ncsu.edu/plants/schoenoplectus-lacustris/"
+quote = "Width: 3 ft. 0 in. - 4 ft. 0 in. [Converted from feet.]"
+
+[[trait]]
+name = "head_branches"
+unit = "count"
+min = 3
+max = 10
+source = "https://en.wikipedia.org/wiki/Schoenoplectus_lacustris"
+quote = "comprises 3–10 branches, each of which is up to 10 cm (4 in) long"
+
+[[trait]]
+name = "head_branch_length"
+unit = "m"
+min = 0.02
+max = 0.1
+source = "https://en.wikipedia.org/wiki/Schoenoplectus_lacustris"
+quote = "comprises 3–10 branches, each of which is up to 10 cm (4 in) long [Only the upper limit is published; the lower end is our own.]"
+
+[[trait]]
+name = "spikelet_length"
+unit = "m"
+min = 0.006
+max = 0.015
+source = "https://en.wikipedia.org/wiki/Schoenoplectus_lacustris"
+quote = "spikelets, each of which is 6–15 mm (0.2–0.6 in) long by 3–5 millimetres (0.1–0.2 in) wide"
+
+[[trait]]
+name = "spikelet_width"
+unit = "m"
+min = 0.003
+max = 0.005
+source = "https://en.wikipedia.org/wiki/Schoenoplectus_lacustris"
+quote = "spikelets, each of which is 6–15 mm (0.2–0.6 in) long by 3–5 millimetres (0.1–0.2 in) wide"

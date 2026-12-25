@@ -1,0 +1,114 @@
+# Common Club-rush or Bulrush (Schoenoplectus lacustris). Tall bare round stems, each with a small red-brown tuft just below its tip.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1].
+
+id = "bulrush"
+display_name = "Bulrush (Schoenoplectus lacustris)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 90243
+season = "summer"
+
+[growth]
+height = 1.95
+crown_radius = 0.5
+crown_base = 0.0
+trunk_radius = 0.0062
+exposed_roots = 0
+
+[wind]
+sway = 0.14
+rate = 0.9
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.06, 0.125, 0.04]
+crevice_color = [0.04, 0.08, 0.025]
+upper_color = [0.06, 0.125, 0.04]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"
+deciduous = true
+leaf_length = 0.12
+leaf_width = 0.017
+twig_length = 0.3
+summer_color = [0.06, 0.125, 0.04]
+spring_color = [0.1, 0.19, 0.05]
+autumn_color = [0.2, 0.19, 0.06]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.5
+
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.36, 0.26, 0.12]
+ripe_dry = 0.25
+foot = 0.42
+
+[forb.leaf.sheath]                # brown sheath round the foot; the stem has no leaves
+size = [1.0, 1.0]
+outline = [[0.0, 0.0, 1.0], [0.4, 0.4, 0.9], [0.75, 0.75, 0.5], [1.0, 1.0, 0.0]]
+bend = 2.0
+fold = 50.0
+twist = 4.0
+color = [0.10, 0.06, 0.026]
+rib = [0.0, 0.0]
+grid = [6, 2]
+
+[[forb.stem]]
+count = 38.0
+height = [0.72, 1.0]
+radius = [1.0, 0.24]
+ring = [0.0, 1.0]
+lean = [1.0, 6.0]
+bow = 13.0
+bow_span = [0.4, 1.0]
+crooked = 0.012
+always = true
+variants = 8
+leaves = [{ leaf = "sheath", count = 2.0, order = "ranks", span = [0.004, 0.02], rise = [88.6, 89.8], scale = [1.0, 1.0, 0.8] }]
+[[forb.stem.head]]
+kind = "panicle"
+count = 8.0
+length = 0.012
+below = 0.042
+one_sided = 0.35
+stalk = [0.055, 0.018]
+stalk_radius = 0.0006
+stalk_color = [0.15, 0.17, 0.06]
+angle = [58.0, 8.0]
+droop = 34.0
+grains = 105.0
+open = "spikelet"
+fruit = "spikelet"
+stray = 26.0
+
+[[forb.stem]]
+count = 8.0
+height = [0.42, 0.8]
+radius = [0.85, 0.12]
+ring = [0.1, 1.0]
+lean = [1.0, 8.0]
+bow = 8.0
+crooked = 0.012
+always = true
+variants = 3
+leaves = [{ leaf = "sheath", count = 2.0, order = "ranks", span = [0.006, 0.03], rise = [88.6, 89.8], scale = [1.0, 1.0, 0.8] }]
+
+[[forb.bloom.spikelet.solid]]     # egg-shaped, scaly
+profile = [[0.0005, -0.0008], [0.0019, 0.0014], [0.0024, 0.0040], [0.0018, 0.0076], [0.0003, 0.0104]]
+sides = 7
+rough = 0.10
+color = [0.085, 0.034, 0.016]
+top_color = [0.15, 0.062, 0.028]
+
+# Each seed draws its own plant from these ranges.
+[individuals]
+height = [1.45, 2.3]
+trunk_radius = [0.0045, 0.007]
+foot_radius = [0.34, 0.5]
+stem_count = [30, 46]
