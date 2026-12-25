@@ -104,17 +104,28 @@ under = [0.11, 0.185, 0.095]
 veins = [4.0, 1.7, 0.8]           # pairs of side veins, lean, strength
 
 [[broadleaf.fruit]]               # bunches of pea flowers straight from bare wood
-kind = "blossom"
+kind = "pea"
 hold = "umbel"
 length = 0.0125
 width = 0.0115
-petals = 5
-cup = 0.66
 count = [4, 7]
 stalk = 0.013
 every = 9.0
 chance = 0.95
 everywhere = 1.0
+spring = [0.64, 0.115, 0.34]
+center = [0.36, 0.03, 0.14]
+
+[[broadleaf.fruit]]               # the same bunches on trunk and thick limbs
+kind = "pea"
+hold = "umbel"
+length = 0.0125
+width = 0.0115
+count = [4, 7]
+stalk = 0.016
+wood = [0.06, 0.7]                # radius of that wood as shares of the trunk's
+every = 20.0                      # per metre of it
+chance = 0.7
 spring = [0.64, 0.115, 0.34]
 center = [0.36, 0.03, 0.14]
 

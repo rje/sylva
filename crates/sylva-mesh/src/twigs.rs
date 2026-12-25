@@ -246,7 +246,7 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         let side = side * (f.leaf_width * if whole { 0.5 } else { 0.75 });
         needle(&mut t.out.foliage, at, d * l, side, up, c, 0.55 + 0.45 * u, whole);
         if let (Some(under), true) = (form.under, whole) {
-            needle(&mut t.out.foliage, at - up * 0.0005, d * l, side, -up, Vec3::from_array(under), 0.55 + 0.45 * u, false);
+            belly(&mut t.out.foliage, at - up * 0.0005, d * l, side, -up, Vec3::from_array(under), 0.55 + 0.45 * u);
         }
     }
 }
@@ -299,6 +299,29 @@ fn bundles(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32, wood: Vec3) {
             needle(&mut t.out.foliage, hub, d * l, side, up, c * t.rng.range(0.9, 1.1), 0.55 + 0.45 * u, whole);
         }
     }
+}
+
+/// The pale lower side of a needle: one triangle, broadest near the tip, just below the needle itself.
+fn belly(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, down: Vec3, c: Vec3, wind: f32) {
+    let b = m.positions.len() as u32;
+    let mut n = side.cross(d).normalize_or(down);
+    let mut side = side;
+    if n.dot(down) < 0.0 {
+        (n, side) = (-n, -side);
+    }
+    for (p, uv, shade) in [
+        (at, Vec2::new(0.5, 0.0), 0.78),
+        (at + d * 0.9 + side, Vec2::new(0.68, 0.9), 1.10),
+        (at + d * 0.9 - side, Vec2::new(0.32, 0.9), 1.10),
+    ] {
+        m.positions.push(p);
+        m.normals.push(n);
+        m.uvs.push(uv);
+        m.colors.push(c * shade);
+        m.wind_weights.push(wind);
+        m.mat_ids.push(1);
+    }
+    m.indices.extend([b, b + 1, b + 2]);
 }
 
 /// A needle from `at` along `d`. The full one keeps its width nearly to its blunt tip and has a ridge along its back.

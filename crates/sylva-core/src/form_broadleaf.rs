@@ -273,6 +273,15 @@ pub enum FruitKind {
     Drupe,
     /// Flowers with `petals` petals.
     Blossom,
+    /// Flowers of the pea family: a broad standard folded back above a boat of wings and keel, in a cup of the colour `center`.
+    Pea,
+}
+
+impl FruitKind {
+    /// Whether it is a flower with petals.
+    pub fn petalled(self) -> bool {
+        matches!(self, Self::Blossom | Self::Pea)
+    }
 }
 
 /// How the flowers or fruit of one bunch are held.
@@ -312,7 +321,8 @@ pub struct FruitForm {
     #[serde(default = "default_every")]
     pub every: f32,
     /// They spring from old wood instead of twigs: the radius of its thinnest and thickest part, as shares of the trunk's. Each bunch
-    /// hangs straight down on one `stalk`, and `every` counts them per metre of that wood.
+    /// hangs straight down on one `stalk`, or if it is flowers with petals stands out from the bark, and `every` counts them per metre of
+    /// that wood.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub wood: Option<[f32; 2]>,
     /// How likely each of those bunches is.

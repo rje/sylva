@@ -97,19 +97,17 @@ under = [0.12, 0.19, 0.11]        # paler lower side
 veins = [8.0, 1.0, 0.35]          # pairs of side veins, lean, strength
 
 [[broadleaf.fruit]]
-kind = "blossom"
+kind = "pea"
 hold = "spray"
 length = 0.017
 width = 0.015
-petals = 5
-cup = 0.6
 count = [16, 24]
 stalk = 0.14
 every = 0.7
 chance = 0.8
 everywhere = 0.85
 spring = [0.88, 0.87, 0.8]
-center = [0.6, 0.62, 0.25]
+center = [0.42, 0.40, 0.2]
 
 [[broadleaf.fruit]]
 kind = "drupe"

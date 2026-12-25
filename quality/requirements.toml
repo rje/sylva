@@ -125,14 +125,14 @@ id = "E1"
 what = "150 passing species, 60 trees, every cell of the table"
 proof = "species count"
 gates = [11]
-status = "open: 353 built-in species, 56 grown as trees; how many pass every check was not measured"
+status = "open: 365 built-in species, 136 of them trees; how many pass every check was not measured"
 
 [[requirement]]
 id = "E2"
 what = "Level-building parts"
 proof = "pack check"
 gates = [11, 13]
-status = "not started"
+status = "partial: square patches of ground cover that tile (sylva build --patch, tests in crates/sylva-mesh/src/patch.rs); not tried in an engine. Leaf piles and loose branches not started"
 
 [[requirement]]
 id = "F1"

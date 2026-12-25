@@ -983,26 +983,27 @@ mod tests {
     /// Engines light two-sided leaves by winding, so winding and normals have to agree.
     #[test]
     fn winding_agrees_with_normals() {
-        let mut bad = Vec::new();
-        for r in load_all_builtin().unwrap() {
-            let g = grow_plant(&r, r.default_seed, r.age, r.season);
-            let a = mesh_plant(g, &r, r.season, MeshOptions::hero_with_tex(64).without_lods(), 0.0);
-            let mut check = |name: &str, m: &sylva_core::MeshData| {
-                let wrong = sylva_verify::geometry::inverted(m);
-                let total = m.indices.len() / 3;
-                if wrong * 100 > total {
-                    bad.push(format!("{} {name}: {wrong}/{total}", r.id));
+        use rayon::prelude::*;
+        let bad: Vec<String> = load_all_builtin()
+            .unwrap()
+            .into_par_iter()
+            .flat_map_iter(|r| {
+                let g = grow_plant(&r, r.default_seed, r.age, r.season);
+                let a = mesh_plant(g, &r, r.season, MeshOptions::hero_with_tex(64).without_lods(), 0.0);
+                let mut parts = vec![("bark", a.skeleton_mesh.clone())];
+                for (kind, f) in [("wood", 0), ("foliage", 1), ("accent", 2)] {
+                    let mut all = sylva_core::MeshData::default();
+                    for p in &a.prototypes {
+                        all.append([&p.wood, &p.foliage, &p.accent][f]);
+                    }
+                    parts.push((kind, all));
                 }
-            };
-            check("bark", &a.skeleton_mesh);
-            for (kind, f) in [("wood", 0), ("foliage", 1), ("accent", 2)] {
-                let mut all = sylva_core::MeshData::default();
-                for p in &a.prototypes {
-                    all.append([&p.wood, &p.foliage, &p.accent][f]);
-                }
-                check(kind, &all);
-            }
-        }
+                parts.into_iter().filter_map(move |(name, m)| {
+                    let (wrong, total) = (sylva_verify::geometry::inverted(&m), m.indices.len() / 3);
+                    (wrong * 100 > total).then(|| format!("{} {name}: {wrong}/{total}", r.id))
+                })
+            })
+            .collect();
         assert!(bad.is_empty(), "winding contradicts normals:\n{}", bad.join("\n"));
     }
 }

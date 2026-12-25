@@ -90,12 +90,16 @@ pub fn pendants(graph: &mut PlantGraph, recipe: &SpeciesRecipe, root: LineageId,
                 // Under a level limb, beside an upright trunk.
                 let steep = tan.y.abs();
                 let out = side * steep - Vec3::Y * (1.0 - steep);
-                let at = at + (out - tan * out.dot(tan)).normalize_or(side) * (wide * 0.8);
+                let out = (out - tan * out.dot(tan)).normalize_or(side);
+                // Flowers stand on the bark, all round; the cord of a fruit starts inside it.
+                let petalled = fruit.kind.petalled();
+                let out = if petalled { (r.unit_vec3().reject_from(tan.normalize_or(Vec3::Y))).normalize_or(out) } else { out };
+                let at = at + out * (wide * if petalled { 0.94 } else { 0.7 });
                 if wide < thin * trunk || wide > thick * trunk || at.y < drop + 0.1 {
                     continue;
                 }
                 let proto = ProtoId(first + (r.next_f32() * f32::from(PENDANTS)) as u16 % PENDANTS);
-                let turn = crate::orient_twig(-Vec3::Y, side, 0.0);
+                let turn = if petalled { crate::orient_twig((out + Vec3::Y * 0.2).normalize_or(out), tan, 0.0) } else { crate::orient_twig(-Vec3::Y, side, 0.0) };
                 put(graph, Placed { proto, lineage: lin.child(k, 0x7E), branch: id, t, turn, size: r.range(0.88, 1.1), light: 0.6 }, at);
             }
         }

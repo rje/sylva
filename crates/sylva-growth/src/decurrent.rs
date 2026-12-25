@@ -522,7 +522,8 @@ fn colonise(recipe: &SpeciesRecipe, rng: &mut LineageRng, height: f32, spread: f
     let mut dir = Vec3::Y;
     let mut top = 0;
     let trunks = if form.trunks[1] > 1 { rng.range_u32(form.trunks[0].max(1), form.trunks[1]) } else { 1 };
-    let foot = if trunks > 1 { (height * form.part).max(step * 0.5).min(fork) } else { fork };
+    // They part above the swell of the roots, or the foot of one would show beside the other.
+    let foot = if trunks > 1 { (height * form.part).max(step * 0.5).max(g.trunk_radius * height / g.height).min(fork) } else { fork };
     while nodes[top].at.y < foot {
         dir = (dir + lean * 0.12 + rng.unit_vec3() * (0.10 * g.gnarl) + Vec3::Y * 0.1).normalize();
         let at = nodes[top].at + dir * step;

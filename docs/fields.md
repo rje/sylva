@@ -859,7 +859,7 @@ One kind of flower or fruit. It is there in the seasons that have a colour.
 | `hold` | [FruitHold](#fruithold) |  | If absent, a spray for blossom and loose for everything else. |
 | `upright` | true or false |  | It stands up instead of hanging down. |
 | `every` | number | `5.0` | Bunches per metre of shoot, besides the one at its end. |
-| `wood` | 2 numbers |  | They spring from old wood instead of twigs: the radius of its thinnest and thickest part, as shares of the trunk's. Each bunch hangs straight down on one `stalk`, and `every` counts them per metre of that wood. |
+| `wood` | 2 numbers |  | They spring from old wood instead of twigs: the radius of its thinnest and thickest part, as shares of the trunk's. Each bunch hangs straight down on one `stalk`, or if it is flowers with petals stands out from the bark, and `every` counts them per metre of that wood. |
 | `chance` | number | `0.75` | How likely each of those bunches is. |
 | `everywhere` | number |  | Share of the ordinary twigs that bear too; a quarter of all twigs bear anyway. |
 | `flat` | number | `1.0` | Thickness against width: well below 1 for pods and winged seeds. |
@@ -1422,6 +1422,7 @@ Leaflets of a compound leaf. `foliage.leaf_length` is then the whole leaf withou
 - `"key"`: Pairs of winged seeds.
 - `"drupe"`: Fleshy fruit with a stone.
 - `"blossom"`: Flowers with `petals` petals.
+- `"pea"`: Flowers of the pea family: a broad standard folded back above a boat of wings and keel, in a cup of the colour `center`.
 
 ### FruitHold
 

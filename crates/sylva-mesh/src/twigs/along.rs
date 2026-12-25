@@ -71,6 +71,14 @@ pub fn pendant(kind: usize, spec: &PrototypeSpec, recipe: &SpeciesRecipe, season
     let mut t = Twig::new(spec, recipe, season, draft);
     let mut fruit = sized(&recipe.broadleaf.fruit[kind], kind, recipe);
     let Some(color) = fruit.color(season) else { return t.out };
+    if fruit.kind.petalled() {
+        // Here `+Y` points away from the wood. The spur they grow from reaches down into a furrowed bark.
+        t.stem(&[Vec3::Y * -0.014, Vec3::Y * 0.003], 0.0028, 0.002, Vec3::from_array(recipe.bark.base_color));
+        for _ in 0..if draft { 1 } else { 2 } {
+            bunch(&mut t, &fruit, color, &[Vec3::ZERO, Vec3::Y * 0.004], 1.0, Vec3::Y);
+        }
+        return t.out;
+    }
     // The stalk first leads clear of the wood, as far as it can, and what it cannot clear the fruit itself leans away.
     let clear = 0.5 * fruit.width;
     let reach = clear.min(0.6 * fruit.stalk);
@@ -271,7 +279,7 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
     let spin = t.rng.range(0.0, TAU);
     let green = color.lerp(Vec3::new(0.16, 0.18, 0.05), 0.6);
     let spray = (tan * 0.6 + flat * spin.cos() + up * spin.sin()).normalize_or(tan);
-    let hold = form.hold.unwrap_or(if form.kind == FruitKind::Blossom { FruitHold::Spray } else { FruitHold::Loose });
+    let hold = form.hold.unwrap_or(if form.kind.petalled() { FruitHold::Spray } else { FruitHold::Loose });
     // The common stalk of a panicle stands up or arches down.
     let axis = (spray * 0.45 + down).normalize_or(down);
     if hold == FruitHold::Panicle {
@@ -347,6 +355,10 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
                 let nod = (set_out - SKY * 0.5).normalize_or(set_out);
                 trumpet(m, foot - nod * 0.0005, nod, [len, r], form, color);
             }
+            FruitKind::Pea => {
+                let face = (spray * 0.25 + ring - down * 0.1).normalize_or(ring);
+                pea_flower(m, foot - face * 0.0005, face, [len, r], color, form.center.map_or(color * 0.5, Vec3::from_array));
+            }
             FruitKind::Blossom => {
                 let open = (spray * 0.4 + ring).normalize_or(ring);
                 let (x, z) = open.any_orthonormal_pair();
@@ -370,10 +382,36 @@ fn bunch(t: &mut Twig, form: &FruitForm, color: Vec3, on: &[Vec3], u: f32, down:
             }
         }
         let (n, long) = form.spines;
-        if n > 0 && form.kind != FruitKind::Blossom {
+        if n > 0 && !form.kind.petalled() {
             spines(m, foot + hang * (len * 0.5), hang, [len * 0.46, r], sides, if t.draft { n / 3 } else { n }, [long, form.stout], color * if form.stout > 0.0 { 1.0 } else { 1.25 });
         }
     }
+}
+
+/// A pea flower that looks along `face`: `len` from its foot to the end of the keel, its standard 2 `r` wide.
+fn pea_flower(m: &mut MeshData, foot: Vec3, face: Vec3, [len, r]: [f32; 2], color: Vec3, cup: Vec3) {
+    let up = (SKY - face * face.y).normalize_or(face.any_orthonormal_vector());
+    let side = up.cross(face);
+    bead(m, foot, face, [len * 0.34, len * 0.13], [3, 5], 0.0, cup);
+    let throat = foot + face * (len * 0.24);
+    // The standard rises and leans back.
+    let rows = [(0.0, 0.0, 0.30), (0.16, 0.30, 0.95), (0.13, 0.62, 1.0), (0.0, 0.88, 0.45)].map(|(ahead, high, w)| Row {
+        at: throat + (face * ahead + up * high) * len,
+        side,
+        up: face,
+        left: r * w,
+        right: r * w,
+    });
+    lamina(m, &rows, 0.25, 2, |t, _| color * (0.86 + 0.3 * t), |_| 1.0);
+    // Wings and keel, folded to a boat.
+    let rows = [(0.0, 0.22), (0.42, 0.62), (0.76, 0.12)].map(|(ahead, w)| Row {
+        at: throat + (face * ahead - up * 0.06) * len,
+        side,
+        up: up,
+        left: r * w,
+        right: r * w,
+    });
+    lamina(m, &rows, 1.0, 2, |t, _| color.lerp(cup, 0.35) * (0.95 + 0.2 * t), |_| 1.0);
 }
 
 /// A tubular flower: its wall runs from the foot to the lobes round the mouth, and back down inside.
