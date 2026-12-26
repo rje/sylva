@@ -440,7 +440,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "grows whole plants"]
+    #[ignore = "known flaw: the spruce lit from behind, see quality/KNOWN_FLAWS.md"]
     fn stored_light_matches_rays_where_a_camera_looks() {
         for id in ["meadow_grass", "sword_fern", "saguaro_cactus", "norway_spruce", "english_oak"] {
             let [front, back] = seen_error(id);

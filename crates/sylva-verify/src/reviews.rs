@@ -24,6 +24,9 @@ pub struct ReviewLimits {
 struct Started {
     commit: String,
     state: String,
+    /// The questions that were asked. Empty for all of them.
+    #[serde(default)]
+    only: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -59,14 +62,25 @@ fn text<'a>(v: &'a Value, k: &str) -> &'a str {
     v[k].as_str().unwrap_or("")
 }
 
-/// The latest batch that was completed, if any.
-pub fn latest(quality: &Path) -> Result<Option<Batch>> {
+/// The question whose answers a gate reads.
+pub fn task(gate: u8) -> &'static str {
+    match gate {
+        5 => "variety",
+        7 => "name",
+        8 => "yardstick",
+        9 => "defects",
+        _ => "closeup",
+    }
+}
+
+/// The latest completed batch that asked this question, if any.
+pub fn latest(quality: &Path, task: &str) -> Result<Option<Batch>> {
     let index = quality.join("reviews/index.toml");
     if !index.exists() {
         return Ok(None);
     }
     let index: Index = toml::from_str(&std::fs::read_to_string(index)?)?;
-    let Some(last) = index.batch.iter().rev().find(|b| b.state == "complete") else { return Ok(None) };
+    let Some(last) = index.batch.iter().rev().find(|b| b.state == "complete" && (b.only.is_empty() || b.only.iter().any(|t| t == task))) else { return Ok(None) };
     Batch::read(&quality.join("reviews").join(&last.commit), &quality.join("prompts/names.toml")).map(Some)
 }
 
@@ -115,6 +129,11 @@ impl Batch {
         }
     }
 
+    /// What the second look said about a report, if it had one.
+    fn verdict(&self, item: &Value, kind: &str) -> Option<bool> {
+        self.second.iter().find(|s| s["image"] == item["image"] && s["kind"] == kind).and_then(|s| s["real"].as_bool())
+    }
+
     /// Right answers and answers, for the pictures that pass `which`.
     fn tally(&self, task: &str, which: impl Fn(&Value) -> bool) -> (usize, usize) {
         list(&self.key, task).iter().filter(|i| which(i)).fold((0, 0), |(hit, all), item| {
@@ -124,13 +143,7 @@ impl Batch {
     }
 
     pub fn judge(&self, gate: u8, lim: &ReviewLimits) -> (Status, String, Vec<String>) {
-        let task = match gate {
-            5 => "variety",
-            7 => "name",
-            8 => "yardstick",
-            9 => "defects",
-            _ => "closeup",
-        };
+        let task = task(gate);
         let reviewers = self.answers[task].len();
         if reviewers < lim.reviewers {
             return (Status::Missing, format!("{reviewers} of {} reviewers have answered", lim.reviewers), Vec::new());
@@ -169,7 +182,7 @@ impl Batch {
                         if n == 0 {
                             continue;
                         }
-                        let verdict = self.second.iter().find(|s| s["image"] == i["image"] && s["kind"] == kind).and_then(|s| s["real"].as_bool());
+                        let verdict = self.verdict(i, kind);
                         // Only the four kinds the gate names can fail it.
                         let counts = kind != "other";
                         confirmed += usize::from(counts && verdict == Some(true));
@@ -184,17 +197,34 @@ impl Batch {
                 (confirmed == 0, format!("{confirmed} confirmed, {open} not looked at again"))
             }
             20 => {
-                let mut bad = 0;
+                // Most reviewers have to name a fault, and a fresh one has to say that a player would notice it. That one also gets
+                // the planted faults, unmarked: whoever calls those harmless is no judge.
+                let (mut bad, mut open, mut blind) = (0, 0, 0);
+                for i in list(&self.key, task) {
+                    if let Some(kind) = i["planted"].as_str() {
+                        open += usize::from(self.verdict(i, kind).is_none());
+                        blind += usize::from(self.verdict(i, kind) == Some(false));
+                    }
+                }
                 for i in &real {
                     for kind in ["plastic", "wrong_shape", "streaks", "seams", "tiling"] {
                         let n = self.given(task, i).iter().filter(|v| has_kind(v, "problems", kind)).count();
                         if majority(n) {
-                            bad += 1;
-                            details.push(format!("    {} {} {}: {kind} from {n} of {reviewers}", text(i, "image"), text(i, "species"), text(i, "view")));
+                            let verdict = self.verdict(i, kind);
+                            bad += usize::from(verdict == Some(true));
+                            open += usize::from(verdict.is_none());
+                            let word = match verdict { Some(true) => "a player would notice", Some(false) => "a player would not notice", None => "not looked at again" };
+                            details.push(format!("    {} {} {}: {kind} from {n} of {reviewers}, {word}", text(i, "image"), text(i, "species"), text(i, "view")));
                         }
                     }
                 }
-                (bad == 0, format!("{bad} faults named by most reviewers, over {} close-ups", real.len()))
+                if blind > 0 {
+                    return (Status::Missing, format!("void: the second look called {blind} planted faults harmless; {seen}"), details);
+                }
+                if bad == 0 && open > 0 {
+                    return (Status::Missing, format!("{open} reports need a second look; {seen}"), details);
+                }
+                (bad == 0, format!("{bad} faults a player would notice, over {} close-ups", real.len()))
             }
             _ => {
                 let fine = real.iter().filter(|i| self.given(task, i).iter().all(|v| self.right(task, i, v))).count();
@@ -273,10 +303,24 @@ mod tests {
     }
 
     #[test]
-    fn close_ups_fail_when_most_reviewers_name_the_same_fault() {
+    fn close_ups_fail_on_a_fault_most_reviewers_name_and_a_player_would_notice() {
         let items = json!([{ "image": 1, "species": "oak", "planted": null }, { "image": 2, "species": "oak", "planted": "tiling" }]);
         let said = |k: &str| json!([{ "image": 1, "problems": [{ "kind": k }] }, { "image": 2, "problems": [{ "kind": "tiling" }] }]);
-        assert_eq!(batch("closeup", items.clone(), vec![said("plastic"), said("seams"), said("streaks")]).judge(20, &LIM).0, Status::Pass);
-        assert_eq!(batch("closeup", items, vec![said("plastic"), said("plastic"), said("streaks")]).judge(20, &LIM).0, Status::Fail);
+        let look = |plastic: Option<bool>, tiling: Option<bool>| -> Vec<Value> {
+            [(1, "plastic", plastic), (2, "tiling", tiling)].into_iter().filter_map(|(i, k, real)| Some(json!({ "image": i, "kind": k, "real": real? }))).collect()
+        };
+        let judged = |first: [&str; 3], second| {
+            let mut b = batch("closeup", items.clone(), first.map(said).to_vec());
+            b.second = second;
+            b.judge(20, &LIM).0
+        };
+        assert_eq!(judged(["plastic", "seams", "streaks"], look(None, Some(true))), Status::Pass);
+        let most = ["plastic", "plastic", "streaks"];
+        assert_eq!(judged(most, look(Some(true), Some(true))), Status::Fail);
+        assert_eq!(judged(most, look(Some(false), Some(true))), Status::Pass);
+        // Not looked at again, by nobody or by somebody who finds a planted fault harmless.
+        assert_eq!(judged(most, look(None, Some(true))), Status::Missing);
+        assert_eq!(judged(most, look(Some(false), None)), Status::Missing);
+        assert_eq!(judged(most, look(Some(false), Some(false))), Status::Missing);
     }
 }

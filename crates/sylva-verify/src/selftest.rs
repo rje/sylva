@@ -154,6 +154,24 @@ fn turn_face(a: &mut GeneratedAsset, bad: bool, _: GeometryLimits) {
     add(&mut a.skeleton_mesh, &[x, y, z], &[[0, 1, 2]]);
 }
 
+/// Reports that hold just as many defects as the gate forgives, and one more.
+fn counted(gate: &crate::GeometryGate) -> Vec<(bool, String)> {
+    let triangles = 100_000;
+    let clean = crate::geometry::GeometryReport { triangles, ..Default::default() };
+    let share = (gate.inverted_share_max * triangles as f32).round() as usize;
+    let sides = |what: &str, most: usize, with: fn(usize) -> crate::geometry::GeometryReport| {
+        let judged = [most, most + 1].map(|n| gate.accepts(&crate::geometry::GeometryReport { triangles, ..with(n) }));
+        (judged == [true, false], format!("{what}: {most} are forgiven and one more is not, judged {judged:?}"))
+    };
+    vec![
+        (gate.accepts(&clean), "a clean plant".into()),
+        sides("inverted triangles", share, |inverted| crate::geometry::GeometryReport { inverted, ..Default::default() }),
+        sides("loose pieces", gate.floating_max, |floating| crate::geometry::GeometryReport { floating, ..Default::default() }),
+        sides("open edges", gate.open_edges_max, |open_edges| crate::geometry::GeometryReport { open_edges, ..Default::default() }),
+        sides("feet", gate.exposed_feet_max, |exposed_feet| crate::geometry::GeometryReport { exposed_feet, ..Default::default() }),
+    ]
+}
+
 const CASES: [(&str, Damage, Count); 10] = [
     ("normals turned away from the face", turn_normals, |r| r.inverted),
     ("face turned inside out with its normals", turn_face, |r| r.inverted),
@@ -206,6 +224,10 @@ fn damage_pictures(renderer: &SylvaRenderer, plant: &GeneratedAsset, lim: &LodGa
         jumps.push(((switch_jump(&changes) > lim.switch_jump_max) == bad, format!("jump during a switch, bad = {bad}")));
     }
     out.extend(jumps);
+    // Views of a level: as many as the accepted version had, or the share a new plant gets, and one more.
+    for (id, most) in lim.accepted.iter().map(|(id, a)| (id.as_str(), a[4])).chain([("a new plant", (lim.bad_share_max * 85.0) as usize)]) {
+        out.push((lods::allowed(lim, id, 4, 85) == most, format!("{id}: {most} of 85 views allowed")));
+    }
     Ok(out)
 }
 
@@ -276,7 +298,6 @@ pub fn run(limits: &Limits) -> Result<(Status, String, Vec<String>)> {
 
 /// `exports`: also break glTF files. A test cannot, since only the `sylva` program can write them.
 fn judge(limits: &Limits, exports: bool) -> Result<(Status, String, Vec<String>)> {
-    let lim = limits.geometry.measures();
     let (mut right, mut total, mut details) = (0, 0, Vec::new());
     let mut tally = |ok: bool, what: String| {
         total += 1;
@@ -285,6 +306,9 @@ fn judge(limits: &Limits, exports: bool) -> Result<(Status, String, Vec<String>)
             details.push(what);
         }
     };
+    for (ok, what) in counted(&limits.geometry) {
+        tally(ok, what);
+    }
     for (ok, what) in damage_samples(&limits.traits) {
         tally(ok, what);
     }
@@ -292,6 +316,7 @@ fn judge(limits: &Limits, exports: bool) -> Result<(Status, String, Vec<String>)
     for id in SPECIES {
         let recipe = sylva_species::load_builtin(id)?;
         let whole = generate(&recipe, MeshOptions::hero_with_tex(128).without_lods());
+        let lim = limits.geometry.measures(whole.graph.height());
         let before = check(&whole, lim);
         for (ok, what) in damage_pictures(&renderer, &whole, &limits.lod)? {
             tally(ok, format!("{id}: {what}"));

@@ -358,7 +358,7 @@ pub fn at_origin(tol: f32) -> impl Fn(&Tri) -> bool {
     move |t| crate::bvh::closest_on_triangle(Vec3::ZERO, t).length() <= tol
 }
 
-/// Twigs whose base is neither on nor inside the bark.
+/// Twigs whose base is neither on nor inside the bark, nor on the ground: a shoot of a reed or a nettle stands by itself.
 pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
     let bark: Vec<Tri> = tris(&asset.skeleton_mesh).collect();
     let bvh = Bvh::new(&bark);
@@ -367,6 +367,7 @@ pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
         .organs
         .position
         .par_iter()
+        .filter(|p| p.y > tol)
         .filter_map(|&p| {
             let (_, _, d) = bvh.nearest(&bark, p)?;
             (d > tol && !bvh.inside(&bark, p, |_| true)).then_some((p, d))

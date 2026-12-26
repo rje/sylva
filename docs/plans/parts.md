@@ -1,6 +1,6 @@
 # Plan: plants from parts
 
-Step 7 of `docs/GOAL.md`, section 6. It serves gates 10 and 12 and requirements D1 to D3 in `quality/requirements.toml`.
+Step 7 of `docs/GOAL.md`, section 6. It serves gates 10 and 12.
 
 **Goal.** No code outside recipes, the species registry and tests depends on a species' name. `families.rs` becomes reusable parts that recipes combine. A new species
 needs a recipe and nothing else.

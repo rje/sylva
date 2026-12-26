@@ -200,3 +200,14 @@ changed since the first version. These parts of the check were wrong and are cor
 - It sets the wind to zero first, because Sylva's own pictures show the plant at rest. It counts placed parts without the trunk and the impostor, and prints the number of capsules
   without judging it.
 - Passes of trees and cacti before commit 1f0dffc do not count: the impostor was drawn inside the plant at close range and may have filled gaps in the crown.
+
+## Limits a player would notice (the user's request, 24 December 2026)
+The user asked whether the gates are "*reasonable* and *pragmatic*", got nine proposals, and answered: "Don't make me a gate on things find a way to have pragmatic automated review".
+The changes were made that morning on a laptop, but not pushed. They were made again here from that session's record on 25 December, edit by edit.
+- **Gate 2:** a test may be skipped for a flaw listed in `KNOWN_FLAWS.md` and in `gates.toml`. Any other skipped test fails.
+- **Gate 4, looser:** up to 0.1% inverted triangles, five loose pieces, gaps up to 1 cm (1 mm on plants under a metre). Twigs that stand on the ground are not loose.
+- **Gate 6, looser:** no level may have more views outside the limits than the version last accepted; a plant without one may have a quarter of its views outside.
+- **Gate 15, looser:** joints may open 2 pixels at the distance where a level is used; before, 1 mm in any pose.
+- **Gate 20:** a fault counts when most reviewer agents name it and a fresh second one says that a player would notice it. The second also gets the planted faults, unmarked.
+- **Gates 10, 11, 14, 17:** as in the scorecard of `docs/GOAL.md`. **Gate 19 dropped**, with its list of requirements.
+- Results from before this change were measured against the old limits.

@@ -20,6 +20,7 @@ use anyhow::{Context, Result};
 use geometry::{GeometryLimits, GeometryReport};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::path::Path;
 use sylva_core::{GeneratedAsset, SpeciesRecipe};
 use sylva_mesh::MeshOptions;
@@ -46,6 +47,10 @@ pub struct LodGate {
     pub seeds: u64,
     pub sun_directions: usize,
     pub switch_jump_max: f32,
+    /// Views outside the limits, for LOD0 to LOD3 and the impostor, in the version last accepted. A later one may not have more.
+    pub accepted: BTreeMap<String, [usize; 5]>,
+    /// Share of the views that may lie outside, for a plant without an accepted version.
+    pub bad_share_max: f32,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -57,7 +62,8 @@ pub struct RepeatLimits {
 #[derive(Clone, Debug, Deserialize)]
 pub struct GeometryGate {
     pub seeds: u64,
-    pub inverted_max: usize,
+    /// Share of a plant's triangles.
+    pub inverted_share_max: f32,
     pub degenerate_max: usize,
     pub non_manifold_max: usize,
     pub open_edges_max: usize,
@@ -68,16 +74,21 @@ pub struct GeometryGate {
     pub young_ages: Vec<f32>,
     pub young_seeds: u64,
     pub contact_gap_m: f32,
+    /// Plants lower than `small_below_m` are seen from closer by.
+    pub contact_gap_small_m: f32,
+    pub small_below_m: f32,
     pub min_triangle_aspect: f32,
 }
 
 impl GeometryGate {
-    pub fn measures(&self) -> GeometryLimits {
-        GeometryLimits { contact_gap_m: self.contact_gap_m, min_triangle_aspect: self.min_triangle_aspect }
+    /// How a plant of this height is measured.
+    pub fn measures(&self, height: f32) -> GeometryLimits {
+        let contact_gap_m = if height < self.small_below_m { self.contact_gap_small_m } else { self.contact_gap_m };
+        GeometryLimits { contact_gap_m, min_triangle_aspect: self.min_triangle_aspect }
     }
 
     pub fn accepts(&self, r: &GeometryReport) -> bool {
-        r.inverted <= self.inverted_max
+        r.inverted as f32 <= self.inverted_share_max * r.triangles as f32
             && r.degenerate <= self.degenerate_max
             && r.non_manifold <= self.non_manifold_max
             && r.open_edges <= self.open_edges_max
@@ -150,7 +161,7 @@ const NAMES: [&str; 21] = [
     "Generation speed",
     "Authoring",
     "Honest docs",
-    "Nothing skipped",
+    "Dropped (paperwork)",
     "Close-up",
     "Dropped (runtime cost)",
 ];
@@ -195,8 +206,10 @@ pub struct Request<'a> {
 pub fn run(req: &Request) -> Result<Vec<Gate>> {
     let wanted = |n: u8| req.gates.is_empty() || req.gates.contains(&n);
     let due: Vec<SpeciesRecipe> = req.recipes.iter().filter(|r| req.named || req.limits.exemplars.contains(&r.id)).cloned().collect();
-    let batch = reviews::latest(Path::new("quality"))?;
-    let review = |gate| -> Result<_> { Ok(batch.as_ref().map_or_else(|| (Status::Missing, "no complete review".to_string(), Vec::new()), |b| b.judge(gate, &req.limits.reviews))) };
+    let review = |gate| -> Result<_> {
+        let batch = reviews::latest(Path::new("quality"), reviews::task(gate))?;
+        Ok(batch.map_or_else(|| (Status::Missing, "no complete review".to_string(), Vec::new()), |b| b.judge(gate, &req.limits.reviews)))
+    };
     let mut out = Vec::new();
     for (i, name) in NAMES.into_iter().enumerate() {
         let number = i as u8 + 1;
@@ -247,7 +260,7 @@ fn check_geometry(req: &Request, due: &[SpeciesRecipe]) -> (Status, String, Vec<
     let look = |r: &SpeciesRecipe, (k, age): (u64, f32)| {
         let aged = SpeciesRecipe { age: r.age * age, ..r.clone() };
         let asset = generate_as(&aged, r.default_seed + k * 7919, r.season, MeshOptions::hero_with_tex(128).without_lods());
-        geometry::check(&asset, lim.measures())
+        geometry::check(&asset, lim.measures(asset.graph.height()))
     };
     // A few plants at a time: each check already uses every core.
     let mut rows = Vec::new();

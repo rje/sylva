@@ -248,10 +248,10 @@ If `watch` says `these values cannot be grown`, the file is well formed, but a b
 |---|---|---|
 | inverted | triangles that face the wrong way | stems that fork at a narrow angle, or a bend tighter than the stem is thick |
 | degenerate, non-manifold, open edges | triangles without area, edges shared by more than two triangles, holes | parts that run through each other at the same points |
-| floating | pieces that touch nothing; "twigs off the bark" are placed parts further than a millimetre from the wood they grow on | a leaf stalk that is too short, `hang` on berries, spines that stand on their pad instead of in it |
+| floating | pieces that touch nothing; "twigs off the bark" are placed parts further than a centimetre from the wood they grow on (a millimetre on plants under a metre) | a leaf stalk that is too short, `hang` on berries, spines that stand on their pad instead of in it |
 | feet | limbs whose foot shows beside the trunk | a limb thicker than the trunk there |
 
-One or a few in some of the plants are hardly ever visible. Hundreds, or pieces that are centimetres away, are: look there in a close view. Many built-in species have a few
+A few are forgiven, because nobody sees them in a game: up to 0.1% inverted triangles and five loose pieces. Hundreds, or pieces that are centimetres away, do show: look there in a close view. Many built-in species have a few
 faults too, and some many: `golden_barrel_cactus`, `dog_rose` and most shrubs. `lodcheck` is strict as well. The numbers only find what
 can be measured. Look at the pictures, and beside a photo.
 

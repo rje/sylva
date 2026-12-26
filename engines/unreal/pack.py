@@ -69,13 +69,13 @@ def keep(plants, sylva):
     LIST.write_text(head(sylva) + "\n".join(lines) + "\n")
 
 
-def judge(result):
+def judge(result, tall):
     """The state, and the reason in words."""
     if result["engine"] == "":
         lines = [line for line in "\n".join(result["problems"]).strip().splitlines() if line.strip()]
         return "fails", lines[-1].strip() if lines else "the import stopped"
     why = [p for p in result["problems"] if not p.startswith("view ")]
-    for what, limit, words in (("outline", 0.01, "height"), ("coverage", 0.10, "covered area")):
+    for what, limit, words in (("outline", check.height_slack(tall), "height"), ("coverage", 0.10, "covered area")):
         worst = max((v[what] for v in result["views"]), key=lambda x: abs(x - 1), default=1)
         if abs(worst - 1) > limit:
             why.append(f"{words} {worst:.2f} of Sylva's, allowed {1 - limit:.2f} to {1 + limit:.2f}")
@@ -158,7 +158,7 @@ def some_plants(sylva, wanted, textures, end):
     def arrived(folder):
         name, _, about = next(t for t in todo if t[1] == folder)
         check.compare(folder)
-        about["state"], about["why"] = judge(json.loads((folder / "reference/unreal.json").read_text()))
+        about["state"], about["why"] = judge(json.loads((folder / "reference/unreal.json").read_text()), about["height"])
         home = PROJECT / "Content/Sylva" / about["home"]
         if about["state"] != "fails" and not (home / f"BP_{about['plant']}.uasset").exists():
             about["state"], about["why"] = "fails", "nothing was saved in the project"

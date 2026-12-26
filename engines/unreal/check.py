@@ -170,6 +170,11 @@ def run_editor(folders, log, more=None, each=lambda folder: None):
     return why or (f"the editor stopped early with code {run.returncode}" if left else "")
 
 
+def height_slack(tall):
+    """Share by which the height may differ: 1%, or a centimetre on plants under a metre."""
+    return max(0.01, 0.01 / tall)
+
+
 def compare(folder):
     """Judges what the editor left in the folder, prints the line and writes the result back."""
     done = folder / "reference/unreal.json"
@@ -182,12 +187,13 @@ def compare(folder):
         mine = list(mine)
     for raw, *_ in todo:
         raw.unlink()
+    tall = json.loads((folder / "manifest.json").read_text())["height_m"]
     for k, a in enumerate(mine):
         b = got[2 * k : 2 * k + 2]
         # The height from the finer picture; the rest from the coarser one, where Nanite has to hold up.
         b = (b[1][0], *b[0][1:])
         views.append({"outline": b[0] / a[0], "coverage": b[1] / a[1], "light": [a[2], b[2]]})
-        if abs(views[-1]["outline"] - 1) > 0.01 or abs(views[-1]["coverage"] - 1) > 0.10:
+        if abs(views[-1]["outline"] - 1) > height_slack(tall) or abs(views[-1]["coverage"] - 1) > 0.10:
             r["problems"].append(f"view {k} does not match")
     r["views"], r["pass"] = views, bool(views) and not r["problems"]
     done.write_text(json.dumps(r, indent=1))

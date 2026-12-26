@@ -1,6 +1,6 @@
 # Plan: wind
 
-Step 6 of `docs/GOAL.md`, section 6. It serves section H, gate 15 and requirements H1 to H4 in `quality/requirements.toml`.
+Step 6 of `docs/GOAL.md`, section 6. It serves section H, gate 15.
 
 **Goal.** A plant bends as wood does: thick parts little, thin parts more, and every part goes along with what carries it. Nothing tears, stretches or slides, at any detail
 level, in every engine, and `sylva verify` proves it without a picture.

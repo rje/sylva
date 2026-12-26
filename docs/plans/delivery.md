@@ -1,7 +1,7 @@
 # Plan: delivery
 
 What is left of step 5 of `docs/GOAL.md`, section 6: compressed textures, a versioned manifest, the impostor in the glTF files, and the Khronos validator in `sylva verify`.
-It serves requirements I1, I2 and I5 in `quality/requirements.toml` and gates 1, 3, 13 and 18.
+It serves gates 1, 3, 13 and 18.
 
 Written on 23 December 2026 from reading code and documentation. **No Rust was built or run for it.** These were measured, each with a small script outside the
 repository: texture sizes, errors of cut-outs and normals (sections 3 to 5), and what the validator says about KTX2 (section 7). Someone else's uncommitted work was in the tree,

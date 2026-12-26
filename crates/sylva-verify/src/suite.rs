@@ -10,6 +10,8 @@ use std::process::Command;
 pub struct TestLimits {
     pub count_min: usize,
     pub warnings_max: usize,
+    /// Tests that may be skipped, because they show a flaw listed in quality/KNOWN_FLAWS.md.
+    pub known: Vec<String>,
 }
 
 /// Combined output of a command, and whether it succeeded.
@@ -42,6 +44,12 @@ pub fn rust_tests(text: &str) -> [usize; 3] {
         }
     }
     sum
+}
+
+/// Names of the ignored tests in the output of `cargo test`.
+pub fn skipped(text: &str) -> Vec<&str> {
+    let named = |l: &str| l.contains(" ... ignored");
+    text.lines().filter(|l| named(l)).filter_map(|l| l.strip_prefix("test ")?.split(" ... ").next()?.rsplit("::").next()).collect()
 }
 
 /// Number of tests in the output of Python's unittest.
@@ -92,8 +100,13 @@ pub fn run(lim: &TestLimits) -> Result<(Status, String, Vec<String>)> {
     let mut details: Vec<String> = warnings.iter().chain(&py_notes).cloned().collect();
     details.extend(tests.lines().filter(|l| l.ends_with("FAILED") || l.contains("panicked at")).map(str::to_owned));
     let (warned, count) = (warnings.len() + py_notes.len(), passed + py_count);
-    let ok = lint_ok && test_ok && py_ok && failed + ignored == 0 && warned <= lim.warnings_max && count >= lim.count_min;
-    let measured = format!("{count} tests passed (at least {} expected), {failed} failed, {ignored} ignored, {warned} warnings", lim.count_min);
+    // A skipped test without a listed flaw counts as a failure.
+    let names = skipped(&tests);
+    let unlisted: Vec<_> = names.iter().filter(|n| !lim.known.iter().any(|k| k == *n)).collect();
+    details.extend(unlisted.iter().map(|n| format!("{n}: skipped, and not among the known flaws")));
+    details.extend(names.iter().filter(|n| !unlisted.contains(n)).map(|n| format!("{n}: skipped for a known flaw")));
+    let ok = lint_ok && test_ok && py_ok && failed == 0 && unlisted.is_empty() && names.len() == ignored && warned <= lim.warnings_max && count >= lim.count_min;
+    let measured = format!("{count} tests passed (at least {} expected), {failed} failed, {ignored} skipped, {} of them for a known flaw, {warned} warnings", lim.count_min, names.len() - unlisted.len());
     Ok((Status::of(ok), measured, details))
 }
 
@@ -108,6 +121,7 @@ mod tests {
         assert_eq!(lints("src/a.rs:3:1: error[E0063]: missing field").len(), 1);
         let run = "test result: ok. 7 passed; 0 failed; 1 ignored; 0 measured\ntest result: FAILED. 2 passed; 3 failed; 0 ignored;";
         assert_eq!(rust_tests(run), [9, 3, 1]);
+        assert_eq!(skipped("test a::tests::one ... ok\ntest a::tests::two ... ignored, known flaw\ntest three ... ignored"), ["two", "three"]);
         assert_eq!(python_tests("....\nRan 4 tests in 0.4s\n\nOK"), 4);
         assert_eq!(python_tests("ImportError"), 0);
     }

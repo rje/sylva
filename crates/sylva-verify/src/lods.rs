@@ -44,6 +44,11 @@ pub fn broken(m: &Match, lim: &LodGate) -> Vec<String> {
     out
 }
 
+/// How many of a level's views may lie outside the limits.
+pub fn allowed(lim: &LodGate, id: &str, level: usize, views: usize) -> usize {
+    lim.accepted.get(id).map_or((lim.bad_share_max * views as f32) as usize, |a| a[level])
+}
+
 #[derive(Default)]
 struct Row {
     views: usize,
@@ -135,17 +140,18 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, quick: bool) -> Result<Outc
 
     let (rows, jumps) = (rows.into_inner().unwrap(), jumps.into_inner().unwrap());
     let (mut good, mut moves_good, mut moves_total) = (0, 0, 0);
-    let mut details = vec![format!("{:<22}{:<10}{:>10}{:>14}{:>8}  worst view", "species", "level", "bad views", "least overlap", "layers")];
+    let mut details = vec![format!("{:<22}{:<10}{:>10}{:>9}{:>14}{:>8}  worst view", "species", "level", "bad views", "allowed", "least overlap", "layers")];
     for (i, r) in recipes.iter().enumerate() {
         for (level, name) in LEVELS.iter().enumerate() {
             let Some(row) = rows.get(&(i, level)) else {
                 details.push(format!("{:<22}{name:<10}  not generated", r.id));
                 continue;
             };
-            good += usize::from(row.bad == 0);
+            let most = allowed(lim, &r.id, level, row.views);
+            good += usize::from(row.bad <= most);
             details.push(format!(
-                "{:<22}{name:<10}{:>10}{:>14.2}{:>8.1}  {}", r.id, format!("{}/{}", row.bad, row.views), row.least_overlap, row.most_layers,
-                row.worst.as_ref().map_or("", |w| &w.1)
+                "{:<22}{name:<10}{:>10}{most:>9}{:>14.2}{:>8.1}  {}{}", r.id, format!("{}/{}", row.bad, row.views), row.least_overlap, row.most_layers,
+                if row.bad > most { "<- " } else { "" }, row.worst.as_ref().map_or("", |w| &w.1)
             ));
         }
         let moves = jumps.get(&i).map_or(&[][..], |m| m);

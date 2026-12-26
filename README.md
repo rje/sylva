@@ -39,7 +39,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 | Wind (gate 15) | Fails for grass, oak and spruce |
 | Close-ups (gate 20) | Fails. The owner has looked at the pictures and accepted them for now |
 
-Requirement by requirement: [quality/requirements.toml](quality/requirements.toml).
+What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md).
 
 ## Documents
 
