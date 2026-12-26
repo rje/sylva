@@ -3,7 +3,7 @@
 
 use glam::{Mat4, Vec2, Vec3, Vec4};
 use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
-use crate::light::{luma, solve_light, Blocked, Sent, Shadows, Stage, Tint};
+use crate::light::{luma, solve_light, Blocked, Sent, Shadows, Stage, Texels, Tint, FINE_PX, PLANT_PX};
 use crate::rays::{Caster, Solid};
 use crate::raster::{BakeMaterial, GBuffer, MipTex};
 use crate::regions::Glows;
@@ -117,9 +117,11 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     let maps = stage.shade(vec![&sky.scene]);
     let shine = stage.plant(asset, &maps, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
     let tall = [0.0, asset.graph.height().max(0.1)];
-    let glows = {
+    let (glows, fine) = {
         let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
-        crate::regions::measure(&stage, tall, crate::light::PLANT_PX, &stage.draw_plant(asset, [&bark, &leaf, &accent], true), &Shadows::new(&|p, sun| maps.blocks(p, sun), crate::regions::LOOKS), &|_| true)
+        let (mats, dark) = ([&bark, &leaf, &accent], |p, sun| maps.blocks(p, sun));
+        let glows = crate::regions::measure(&stage, tall, PLANT_PX, &stage.draw_plant(asset, PLANT_PX, mats, true), &Shadows::new(&dark, crate::regions::LOOKS), &|_| true);
+        (glows, stage.texels(FINE_PX, &stage.draw_plant(asset, FINE_PX, mats, true), &dark, &|_| true))
     };
     let (mut levels, mut atlas) = if direct {
         let mut levels = build_specialized_lod_chain(asset);
@@ -133,10 +135,10 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         let mut atlas = bake_card_atlas(asset, &src, cluster_counts(asset), &boughs);
         let mut levels = build_card_lods(asset, recipe, &atlas, &boughs, stage.all_body);
         levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, true));
-        match_light(asset, &src, &mut atlas, &stage, &shine, &glows, &mut levels);
+        match_light(asset, &src, &mut atlas, &stage, &shine, (&glows, &fine), &mut levels);
         (levels, Some(atlas))
     };
-    skin_far_levels(asset, &src, &stage, &shine, &glows, &mut levels, &mut atlas);
+    skin_far_levels(asset, &src, &stage, &shine, (&glows, &fine), &mut levels, &mut atlas);
     let uses_alpha_cards = atlas.is_some();
     if patch {
         // A square card cannot stand for a carpet: from low down it is nearly all air, and its neighbours cover its edges.
@@ -187,7 +189,7 @@ fn is_all_body(asset: &GeneratedAsset, bounds: &crate::impostor::Bounds) -> bool
 
 /// Give the two far levels of a plant that is mostly solid a baked skin in place of its small parts.
 #[allow(clippy::too_many_arguments)]
-fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, shine: &[Vec3], glows: &Glows, levels: &mut [LodLevel], atlas: &mut Option<CardAtlas>) {
+fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, shine: &[Vec3], aims: (&Glows, &Texels), levels: &mut [LodLevel], atlas: &mut Option<CardAtlas>) {
     const FAR: [usize; 2] = [2, 3];
     let mut whole = if atlas.is_some() {
         // Cards on a body without branches are only what grows on its skin.
@@ -259,7 +261,7 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
             }
         };
         let maps = stage.shade(solid.iter().map(|s| s as &dyn Caster).collect());
-        fit_regions(stage, height, glows, px, &mut parts, true, &draw, &|p, sun| maps.blocks(p, sun));
+        fit_regions(stage, height, aims, px, &mut parts, true, &draw, &|p, sun| maps.blocks(p, sun));
         if on_skin.is_some() {
             *far = parts.pop().unwrap();
         }
@@ -305,7 +307,7 @@ fn flatten(normal: &sylva_core::ImageBuf, share: f32) -> sylva_core::ImageBuf {
 /// Matching the cards twig by twig is not enough. The leaves one sees of a plant face the viewer, and against the light
 /// they show their shaded side; a card keeps the leaves it was drawn with. From most sides that evens the light out: too
 /// dark with the sun behind the camera, too bright against it. Flatter normals give the contrast back.
-fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtlas, stage: &Stage, shine: &[Vec3], glows: &Glows, levels: &mut [LodLevel]) {
+fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtlas, stage: &Stage, shine: &[Vec3], aims: (&Glows, &Texels), levels: &mut [LodLevel]) {
     const FLATNESS: [f32; 5] = [0.0, 0.2, 0.35, 0.5, 0.65];
     let height = asset.graph.height().max(0.1);
     let bright: Vec<f32> = shine.iter().map(|c| luma(*c)).collect();
@@ -387,7 +389,7 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
         let mut parts = [no_cards(&level.mesh), level.mesh.split_by_material(1)];
         let solid = [Solid::new(&[&parts[0]]), Solid::cut_out(&parts[1], &tex[0], CARD_ALPHA_CUTOFF)];
         let maps = stage.shade(vec![&solid[0], &solid[1]]);
-        fit_regions(stage, height, glows, px, &mut parts, stage.all_body, &draw, &|p, sun| maps.blocks(p, sun));
+        fit_regions(stage, height, aims, px, &mut parts, stage.all_body, &draw, &|p, sun| maps.blocks(p, sun));
         let [mut mesh, cards] = parts;
         mesh.append(&cards);
         level.mesh = mesh;
@@ -397,7 +399,7 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
 /// Fits the light of `parts`, wood first, to the plant's region by region. Each round measures what the last one did, and
 /// the round that comes closest counts.
 #[allow(clippy::too_many_arguments)]
-fn fit_regions(stage: &Stage, height: f32, glows: &Glows, px: usize, parts: &mut [MeshData], wood_too: bool, draw: &(dyn Fn(&mut GBuffer, &[MeshData]) + Sync), blocked: Blocked) {
+fn fit_regions(stage: &Stage, height: f32, (glows, plant): (&Glows, &Texels), px: usize, parts: &mut [MeshData], wood_too: bool, draw: &(dyn Fn(&mut GBuffer, &[MeshData]) + Sync), blocked: Blocked) {
     const ROUNDS: usize = 4;
     let tall = [0.0, height];
     let mut best: Option<(f32, Vec<MeshData>)> = None;
@@ -417,6 +419,16 @@ fn fit_regions(stage: &Stage, height: f32, glows: &Glows, px: usize, parts: &mut
         }
     }
     parts.clone_from_slice(&best.unwrap().1);
+    // `px` is twice the size on screen.
+    let gain = stage.texels(px, &|gb| draw(gb, parts), blocked, &|p| wood_too || p.foliage > 0.5).gain(plant, px / 2);
+    if std::env::var_os("SYLVA_LOD_LIGHT").is_some() {
+        eprintln!("  {px} px: {gain:.3} times the light to look as bright");
+    }
+    for m in parts.iter_mut() {
+        for (c, _) in m.colors.iter_mut().zip(&m.mat_ids).filter(|(_, mat)| wood_too || **mat == 1) {
+            *c = (*c * gain).min(Vec3::splat(4.2));
+        }
+    }
 }
 
 /// What a level draws without cards.

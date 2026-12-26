@@ -604,7 +604,7 @@ fn fit_regions(glows: &Glows, tiles: &mut [Vec<Option<Resolved>>], reaches: &[Ve
                         albedo: p.albedo * gain.0, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: (mask * gain.1).min(1.0),
                         foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: smooth + (sharp - smooth) * gain.2, sky: [1.0; 2],
                     };
-                    regions::add(&mut out, stage, tall, stage.center + here, &lit, frame.2, sun, false, true, p.coverage);
+                    regions::add(&mut out, stage, tall, stage.center + here, &lit, frame.2, sun, p.normal.y.abs(), false, true, p.coverage);
                 }
                 regions::settle(&mut out, sw);
                 out
@@ -625,7 +625,7 @@ fn fit_regions(glows: &Glows, tiles: &mut [Vec<Option<Resolved>>], reaches: &[Ve
             let frame = cell_frame(k % GRID, k / GRID);
             for (i, p) in tile.iter_mut().enumerate() {
                 let Some(p) = p else { continue };
-                let (bright, lean) = fit.at(stage, tall, stage.center + place(frame, i, cell, p.z));
+                let (bright, lean) = fit.at(stage, tall, stage.center + place(frame, i, cell, p.z), p.normal);
                 p.albedo *= bright;
                 p.normal = (p.normal + lean).normalize_or(p.normal);
             }

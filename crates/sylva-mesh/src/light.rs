@@ -1,7 +1,7 @@
 //! The runtime shader's light model on the CPU, and how the baker uses it to make every LOD as bright as the plant.
 
 use crate::impostor::cell_frame;
-use crate::raster::{plant_visibility, BakeMaterial, GBuffer, OrthoView};
+use crate::raster::{plant_visibility, BakeMaterial, GBuffer, GSample, OrthoView};
 use crate::rays::{Caster, SunMaps};
 use glam::{Vec2, Vec3, Vec4};
 use rayon::prelude::*;
@@ -260,6 +260,48 @@ impl Drop for Shade<'_> {
     }
 }
 
+/// Views, as cells of the impostor grid, and suns that tell how bright a thing looks on a screen: level, from a little above, from high up.
+const SCREEN: [((usize, usize), [usize; 2]); 3] = [((7, 3), [0, 4]), ((4, 7), [2, 5]), ((3, 5), [1, 3])];
+/// Size the plant is drawn at for that.
+pub(crate) const FINE_PX: usize = 1024;
+
+/// The light of every texel, look by look. See [`Stage::texels`].
+pub(crate) struct Texels {
+    px: usize,
+    looks: Vec<Vec<[f32; 2]>>,
+}
+
+impl Texels {
+    /// Mean brightness on a screen where the view is `wide` pixels across, look by look, with `gain` times the light of what can be changed.
+    fn shown(&self, wide: usize, gain: f32) -> Vec<f32> {
+        let one = |texels: &Vec<[f32; 2]>| {
+            let mut pixels = vec![(0.0f32, 0.0f32); wide * wide];
+            for (i, t) in texels.iter().enumerate().filter(|(_, t)| !t[0].is_nan()) {
+                let p = &mut pixels[i / self.px * wide / self.px * wide + i % self.px * wide / self.px];
+                (p.0, p.1) = (p.0 + t[0] * gain + t[1], p.1 + 1.0);
+            }
+            let (sum, n) = pixels.iter().filter(|p| p.1 > 0.0).fold((0.0, 0.0), |(s, n), p| (s + shown(p.0 / p.1).0 * p.1, n + p.1));
+            sum / f32::max(n, 1.0)
+        };
+        self.looks.par_iter().map(one).collect()
+    }
+
+    /// How much more light a level must send to look as bright as the plant.
+    ///
+    /// Equal light is not enough. A far level has fewer samples in a pixel than the plant has leaves, so its pixels differ more, and
+    /// a screen shows an uneven surface darker than an even one of the same light.
+    pub fn gain(&self, plant: &Texels, wide: usize) -> f32 {
+        let want = plant.shown(wide, 1.0);
+        let short = |gain: f32| self.shown(wide, gain).iter().zip(&want).map(|(g, w)| g / w.max(1e-3) - 1.0).sum::<f32>() < 0.0;
+        let (mut low, mut high) = (0.85, 1.3);
+        for _ in 0..7 {
+            let middle = 0.5 * (low + high);
+            if short(middle) { low = middle } else { high = middle }
+        }
+        0.5 * (low + high)
+    }
+}
+
 /// Size the plant itself is drawn at to be measured.
 pub(crate) const PLANT_PX: usize = 256;
 
@@ -316,6 +358,34 @@ impl Stage {
             .collect()
     }
 
+    /// Light towards the camera from every texel of a few looks: from what can be changed, and from the rest. NaN where nothing is.
+    pub fn texels(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), blocked: Blocked, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Texels {
+        let looks = SCREEN
+            .par_iter()
+            .flat_map(|&(view, suns)| {
+                let mut gb = self.frame(cell_frame(view.0, view.1), px, 1);
+                draw(&mut gb);
+                suns.map(|s| {
+                    let sun = sun_dir(s);
+                    let texel = |(i, p): (usize, &GSample)| {
+                        if !p.z.is_finite() {
+                            return [f32::NAN; 2];
+                        }
+                        let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * self.radius;
+                        let q = self.center + gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
+                        let q = q + p.surface * (STEP * self.radius * p.surface.dot(sun).signum());
+                        let sun_in = if blocked(q, sun) { 0.0 } else { 1.0 };
+                        let light = shade(&Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: sun_in, sky: p.sky }, gb.view.fwd, sun);
+                        let (own, shine) = (luma(light.reflected + light.through), luma(light.shine));
+                        if changes(p) { [own, shine] } else { [0.0, own + shine] }
+                    };
+                    gb.px.par_iter().enumerate().map(texel).collect::<Vec<_>>()
+                })
+            })
+            .collect();
+        Texels { px, looks }
+    }
+
     /// The shade of these things under each of the suns.
     pub fn shade<'a>(&self, casters: Vec<&'a dyn Caster>) -> SunMaps<'a> {
         SunMaps::new(self.center, self.radius, &std::array::from_fn::<_, { SUNS.len() }, _>(sun_dir), casters)
@@ -323,18 +393,17 @@ impl Stage {
 
     /// Light from the plant itself, every twig in full. `mats` are wood, leaves, flowers and fruit.
     pub fn plant(&self, asset: &GeneratedAsset, maps: &SunMaps, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<Vec3> {
-        self.measure(PLANT_PX, &self.draw_plant(asset, mats, foliage), &Shadows::new(&|p, sun| maps.blocks(p, sun), LOOKS.len())).iter().map(Sent::total).collect()
+        self.measure(PLANT_PX, &self.draw_plant(asset, PLANT_PX, mats, foliage), &Shadows::new(&|p, sun| maps.blocks(p, sun), LOOKS.len())).iter().map(Sent::total).collect()
     }
 
-    /// Draws the plant itself into a frame [`PLANT_PX`] wide.
-    pub fn draw_plant<'a>(&'a self, asset: &'a GeneratedAsset, mats: [&'a BakeMaterial<'a>; 3], foliage: bool) -> impl Fn(&mut GBuffer) + Sync + 'a {
-        const PX: usize = PLANT_PX;
+    /// Draws the plant itself into a frame `px` wide.
+    pub fn draw_plant<'a>(&'a self, asset: &'a GeneratedAsset, px: usize, mats: [&'a BakeMaterial<'a>; 3], foliage: bool) -> impl Fn(&mut GBuffer) + Sync + 'a {
         let org = &asset.graph.organs;
         move |gb: &mut GBuffer| {
             let v = gb.view;
             // Find the visible triangles first, then shade only those.
             let mut parts: BTreeMap<(u32, u8), Vec<u32>> = BTreeMap::new();
-            for s in plant_visibility(asset, self.center, self.radius, (v.right, v.up, v.fwd), PX, foliage).iter().filter(|s| s.z.is_finite()) {
+            for s in plant_visibility(asset, self.center, self.radius, (v.right, v.up, v.fwd), px, foliage).iter().filter(|s| s.z.is_finite()) {
                 parts.entry((s.organ, s.part)).or_default().push(s.triangle);
             }
             for ((organ, part), mut tris) in parts {
@@ -352,5 +421,20 @@ impl Stage {
                 gb.draw([&p.wood, &p.foliage, &p.accent][part as usize], Some(&tris), org.matrix(i), tint, mats[part as usize]);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_uneven_surface_needs_more_light_to_look_as_bright() {
+        // The same light on average: once in every texel, once twice as much in every other column.
+        let of = |f: &dyn Fn(usize) -> f32| Texels { px: 16, looks: vec![(0..256).map(|i| [f(i % 16), 0.0]).collect()] };
+        let (even, rough) = (of(&|_| 0.3), of(&|x| if x % 2 == 0 { 0.6 } else { 0.0 }));
+        // With a pixel for each texel it shows; two texels in a pixel even out.
+        assert!(rough.gain(&even, 16) > 1.1, "{}", rough.gain(&even, 16));
+        assert!((rough.gain(&even, 8) - 1.0).abs() < 0.01, "{}", rough.gain(&even, 8));
     }
 }
