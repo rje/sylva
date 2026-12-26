@@ -37,3 +37,9 @@ commit = "35bff96"
 state = "complete"
 only = ["closeup"]
 note = "Close-ups again after the new saguaro skin. Three new reviewers and one new for the second look; both planted faults seen. Three faults: straight edges across the saguaro's ribs, warts of the fly agaric like chips of stone, and needles cut off square on a spruce shoot close to the eye."
+
+[[batch]]
+commit = "21c01aa"
+state = "complete"
+only = ["closeup"]
+note = "Close-ups a third time. Three new reviewers and one new for the second look; both planted faults seen. One fault: a spruce twig close to the eye has broad, flat needles like bamboo leaves."

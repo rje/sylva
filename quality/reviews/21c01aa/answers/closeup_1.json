@@ -1,0 +1,22 @@
+[
+{"image":"01","problems":[],"worst":""},
+{"image":"02","problems":[{"kind":"streaks","where":"whole trunk and the branch on the left","what":"bark is pulled into long unbroken vertical stripes from top to bottom, with no plates, cracks or grain"}],"worst":"bark smeared into long vertical stripes"},
+{"image":"03","problems":[],"worst":"stem bases look a little like smooth modelled plaster"},
+{"image":"04","problems":[{"kind":"wrong_shape","where":"bottom centre, below the crown","what":"a bare, tapering, carrot-like brown stump sticks out of the crown and lies on the ground"}],"worst":"the tapering brown stump sticking out under the crown"},
+{"image":"05","problems":[],"worst":""},
+{"image":"06","problems":[],"worst":""},
+{"image":"07","problems":[{"kind":"tiling","where":"whole trunk","what":"the same small bark patch repeats in regular rows and columns, like roof shingles"},{"kind":"seams","where":"upper left, where the branch meets the trunk","what":"the branch pokes into the trunk with a hard edge, without a collar or any blending of the bark"}],"worst":"the bark patch repeating in a regular grid"},
+{"image":"08","problems":[],"worst":""},
+{"image":"09","problems":[],"worst":""},
+{"image":"10","problems":[],"worst":""},
+{"image":"11","problems":[],"worst":"some leaf outlines are slightly angular"},
+{"image":"12","problems":[{"kind":"wrong_shape","where":"nearest twigs, upper right and top","what":"needles are long, flat, pointed blades, more like small bamboo leaves than stiff narrow spruce needles"}],"worst":"blade-like needles on the nearest twigs"},
+{"image":"13","problems":[],"worst":""},
+{"image":"14","problems":[{"kind":"wrong_shape","where":"twigs on the left and along the right edge","what":"needles are broad flat blades, widest near the base and tapering to a long point, like bamboo or grass leaves instead of thin four-sided spruce needles"}],"worst":"needles shaped like broad flat bamboo leaves"},
+{"image":"15","problems":[],"worst":""},
+{"image":"16","problems":[],"worst":"foliage is thin and wispy compared with the dense spruce twigs"},
+{"image":"17","problems":[],"worst":""},
+{"image":"18","problems":[{"kind":"wrong_shape","where":"foreground branch, centre to bottom","what":"needles are flat, wide-based, sharply tapering blades instead of narrow needles of even thickness"}],"worst":"flat blade-like needles on the foreground branch"},
+{"image":"19","problems":[],"worst":""},
+{"image":"20","problems":[{"kind":"wrong_shape","where":"fronds in the centre and lower right","what":"leaflets are narrow, wavy-edged ribbons with blunt scallops, limp at lower right, instead of firm blades with fine sharp bristly teeth"}],"worst":"limp, wavy ribbon-like leaflets without sharp teeth"}
+]

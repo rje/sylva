@@ -1,0 +1,154 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk and the branch on the left",
+    "what": "bark is smeared into long unbroken vertical stripes; no plates, cross cracks or grain"
+   }
+  ],
+  "worst": "bark stretched into barcode-like vertical stripes"
+ },
+ {
+  "image": "03",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "the caps, clearest on the big front left one",
+    "what": "smooth, evenly shaded matte surface like painted rubber, without the wet uneven skin of the real cap"
+   }
+  ],
+  "worst": "smooth caps that look like painted rubber"
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "06",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark patch repeats in a regular grid of rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "whole trunk, at the edges of each repeated patch",
+    "what": "horizontal stepped lines where one bark patch is cut off and the next begins"
+   }
+  ],
+  "worst": "the same bark patch repeated in a grid all over the trunk"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "nearest twigs at the top and upper right",
+    "what": "needles are long, flat, thin pointed blades, more like bamboo or willow leaves than short stiff spruce needles"
+   }
+  ],
+  "worst": "needles look like flat narrow leaves"
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "twig in the foreground, upper left",
+    "what": "needles are broad flat blades, wide at the middle or base and tapering to a sharp point, like bamboo leaves; spruce needles are narrow, stiff and four-sided"
+   },
+   {
+    "kind": "plastic",
+    "where": "same needles in the foreground",
+    "what": "flat, evenly coloured faces with hard edges and no surface detail, like cut plastic sheet"
+   }
+  ],
+  "worst": "broad flat blade-like needles"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "nearest twigs, centre and bottom",
+    "what": "needles are flat, lance-shaped and taper to a long sharp point; real ones are narrow, even in width and blunt-tipped"
+   }
+  ],
+  "worst": "flat lance-shaped needles"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "frond in the foreground, right side",
+    "what": "leaflets hang as limp, twisted wavy ribbons with uneven notches; real ones are stiff, flat, sickle-shaped blades with fine regular bristle teeth"
+   }
+  ],
+  "worst": "limp ribbon-like leaflets on the near frond"
+ }
+]

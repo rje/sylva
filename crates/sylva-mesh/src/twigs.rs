@@ -251,11 +251,15 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         let l = f.leaf_length * t.rng.range(0.78, 1.15) * (1.0 - 0.25 * end);
         // Flat needles turn their upper side to the sky.
         let side = d.cross(if form.flat > 0.0 { ring.lerp(up, form.flat) } else { ring }).normalize_or(flat);
-        // One with four sides shows now a side and now an edge, and runs out into a point; a flat one is blunt.
+        // One with four sides is a rod that shows now a side and now an edge.
         let square = form.flat == 0.0 && form.under.is_none();
         let side = if square { Quat::from_axis_angle(d, t.rng.range(-0.95, 0.95)) * side } else { side };
         let side = side * (f.leaf_width * if whole { 0.5 } else { 0.7 });
-        needle(&mut t.out.foliage, at, d * l, side, up, c, 0.55 + 0.45 * u, whole.then_some(if square { 0.62 } else { 0.84 }));
+        if square && whole {
+            rod(&mut t.out.foliage, at, d * l, side, up, c, 0.55 + 0.45 * u);
+        } else {
+            needle(&mut t.out.foliage, at, d * l, side, up, c, 0.55 + 0.45 * u, (whole || square).then_some(if square { 0.88 } else { 0.84 }));
+        }
         if let (Some(under), true) = (form.under, whole) {
             belly(&mut t.out.foliage, at - up * 0.0005, d * l, side, -up, Vec3::from_array(under), 0.55 + 0.45 * u);
         }
@@ -333,6 +337,33 @@ fn belly(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, down: Vec3, c: Vec3, w
         m.mat_ids.push(1);
     }
     m.indices.extend([b, b + 1, b + 2]);
+}
+
+/// A needle with four sides: two of them, which meet in an edge, as thick as it is wide up to its short tip.
+fn rod(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wind: f32) {
+    let b = m.positions.len() as u32;
+    let mut n = side.cross(d).normalize_or(up);
+    let mut side = side;
+    if n.dot(up) < 0.0 {
+        (n, side) = (-n, -side);
+    }
+    let (half, out) = (side.length(), side.normalize_or(up));
+    let mut push = |p: Vec3, normal: Vec3, uv: Vec2, shade: f32| {
+        m.positions.push(p);
+        m.normals.push(normal.normalize_or(up));
+        m.uvs.push(uv);
+        m.colors.push(c * shade);
+        m.wind_weights.push(wind);
+        m.mat_ids.push(1);
+    };
+    for (t, wide, shade) in [(0.0, 0.8, 0.72), (0.87, 1.0, 1.0)] {
+        for e in [-1.0, 0.0, 1.0] {
+            let over = (1.0 - f32::abs(e)) * half;
+            push(at + d * t + (side * e + n * over) * wide, n * 0.45 + out * e + n * (1.0 - f32::abs(e)), Vec2::new(0.5 + 0.3 * e, t), shade);
+        }
+    }
+    push(at + d + n * (half * 0.3), n, Vec2::new(0.5, 1.0), 1.4);
+    m.indices.extend([b, b + 3, b + 4, b, b + 4, b + 1, b + 1, b + 4, b + 5, b + 1, b + 5, b + 2, b + 3, b + 6, b + 4, b + 4, b + 6, b + 5]);
 }
 
 /// A needle from `at` along `d`. A full one has a ridge along its back and keeps its width up to `whole` of its length.

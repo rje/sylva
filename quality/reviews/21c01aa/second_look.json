@@ -1,0 +1,9 @@
+[
+{"image": "02", "kind": "streaks", "real": true, "why": "The whole trunk is unbroken parallel stripes from top to bottom, like striped cloth; it does not read as bark and is obvious at a glance."},
+{"image": "07", "kind": "seams", "real": true, "why": "Stepped horizontal cut lines, where one bark patch is chopped off and the next begins, run across the whole trunk and are plain to see in the sunlit part. The hard branch joint alone would be minor."},
+{"image": "07", "kind": "tiling", "real": true, "why": "The same small bark patch repeats in a regular grid over the whole trunk, like shingles or knitting; impossible to miss."},
+{"image": "12", "kind": "wrong_shape", "real": false, "why": "The foliage reads as drooping conifer twigs with narrow needles. Only a few nearest twigs at the top right look a little long and blade-like, which takes a trained eye to call wrong."},
+{"image": "14", "kind": "wrong_shape", "real": true, "why": "The near twig carries broad flat angular blades like bamboo leaves, some of them short cut-off slabs; on a conifer trunk this plainly looks like crude, fake geometry."},
+{"image": "18", "kind": "wrong_shape", "real": false, "why": "The branches read as a believable conifer with dense narrow needles. The flat taper and sharp tips show only when compared with a photograph."},
+{"image": "20", "kind": "wrong_shape", "real": false, "why": "It reads at once as a believable fern. Wavy edges instead of bristly teeth, and the limp leaflets at lower right, need a photograph or fern knowledge to be called wrong."}
+]

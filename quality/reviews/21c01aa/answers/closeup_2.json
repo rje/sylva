@@ -1,0 +1,132 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk and the branch on the left",
+    "what": "bark is drawn out into long unbroken parallel lines running up the trunk, like striped cloth; no plates, cracks or grain"
+   }
+  ],
+  "worst": "bark smeared into long vertical stripes"
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "06",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark patch repeats in regular rows and columns, giving a knitted or shingle-like grid"
+   }
+  ],
+  "worst": "the same bark patch repeated in a grid over the whole trunk"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "nearest twigs, upper right and top centre",
+    "what": "needles are long, flat, wide blades tapering to a point, more like bamboo or willow leaves than short stiff spruce needles"
+   }
+  ],
+  "worst": "flat blade-like needles on the nearest twigs"
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "twig across the upper left and hanging twigs at left and right edges",
+    "what": "needles are broad flat blades with a wide middle and sharp tip, like bamboo leaves, instead of narrow four-sided spruce needles; some are short cut-off slabs"
+   }
+  ],
+  "worst": "broad flat bamboo-like blades instead of spruce needles"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "nearest branch, centre to bottom",
+    "what": "needles are flat, wide in the middle and taper to a long sharp point, like small leaves; real ones are narrow, even in width and blunt-tipped"
+   }
+  ],
+  "worst": "flat, leaf-like pointed needles on the nearest branch"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]
