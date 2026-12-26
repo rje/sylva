@@ -697,6 +697,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     let mut fork_scar_w = 0.0f32;
                     let seamless = if is_trunk && sdf_trimmed { recipe.collar.seamless } else { 0.0 };
                     let set_in = if seamless > 0.0 { crate::mushroom::smooth((r_s[ri] - 0.1) / seamless) } else { 1.0 };
+                    // Where many leave together they share one swelling. Added up, they would make a rim.
+                    let (mut most, mut sum) = (0.0f32, 0.0f32);
                     for &(from, cr, exit_dir) in &bumps {
                         let d = (place.along - from).abs() / own_length;
                         // A limb swells its parent for a few of its own widths, not for a share of the whole tree.
@@ -705,11 +707,14 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                             let side_w = radial.dot(exit_dir).max(0.0).powi(2);
                             if side_w > 0.001 {
                                 let w = (1.0 - d / span).powi(2) * side_w;
-                                local_r += cr * 0.92 * w * set_in;
+                                let swell = cr * 0.92 * w * set_in;
+                                most = most.max(swell);
+                                sum += swell;
                                 fork_scar_w = fork_scar_w.max(w);
                             }
                         }
                     }
+                    local_r += most * most / sum.max(1e-6);
 
                     // Sculpted organic trumpet-bell collar flare + raised upper crotch bark ridge (kills pipe-into-pipe look!)
                     let mut collar_sw = 0.0f32;

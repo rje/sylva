@@ -72,6 +72,7 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
     let up_hint = |d: Vec3| if d.y.abs() < 0.9 { Vec3::Y } else { Vec3::Z };
     let mut queue = std::collections::VecDeque::from([(0usize, 1usize, None::<(BranchId, f32)>, 0u8)]);
     let mut slot = 0u32;
+    let mut shelf: Option<(Vec3, f32)> = None;
     while let Some((from, first, on, order)) = queue.pop_front() {
         let mut path = vec![from, first];
         while let Some(&next) = nodes[*path.last().unwrap()].kids.iter().max_by(|a, b| nodes[**a].ends.total_cmp(&nodes[**b].ends)) {
@@ -125,7 +126,21 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
                 rads[0] = rads[1];
             }
         }
+        if order == 1 && let Some((top, wide)) = shelf && pts[0].distance(top) < wide * 0.5 && rads[1] > wide * 0.1 {
+            // Its main limbs leave it stout and slim down on their way out.
+            let mut least = (wide * 0.4).min(rads[1] * 2.0);
+            for k in 1..rads.len() {
+                least -= pts[k].distance(pts[k - 1]) * 0.2;
+                rads[k] = rads[k].max(least);
+            }
+            rads[0] = rads[1];
+        }
         if order == 0 && legs_of.is_none() {
+            // A stout trunk that breaks up into limbs all at once is rounded off below that place, or it would end in a rim.
+            shelf = (1..rads.len()).find(|&k| rads[k] < 0.6 * rads[k - 1] && pts[k].y > 0.3).map(|k| (pts[k - 1], rads[k - 1]));
+            if let Some((top, wide)) = shelf {
+                pts.iter().zip(&mut rads).filter(|(p, _)| p.y <= top.y).for_each(|(p, r)| *r *= 1.0 - 0.2 * smooth(1.0 - (top.y - p.y) / (wide * 2.2)));
+            }
             // Where many limbs leave together a stout bole would end in a shelf; it has shoulders instead.
             for k in 1..rads.len() {
                 rads[k] = rads[k].max(rads[k - 1] - 0.62 * pts[k].distance(pts[k - 1]));
