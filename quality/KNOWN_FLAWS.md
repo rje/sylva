@@ -10,7 +10,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Impostors:** up to 32% too bright seen from above.
 
 ## Other plants
-- **Limbs with a visible foot on the far side of the trunk:** `world_tree` (1.5 m, 15 of 36 plants), `twisted_hollow_tree` (15 mm, 1 of 36), `live_oak` (6 cm, 2 of 36), `jacaranda` (7 cm, 1 of 36), `olive_tree` (3 cm, 1 of 36).
+- **Limbs with a visible foot on the far side of the trunk:** `world_tree` (1 of 36 plants), `twisted_hollow_tree` (15 mm, 1 of 36), `live_oak` (6 cm, 2 of 36), `jacaranda` (7 cm, 1 of 36), `olive_tree` (3 cm, 1 of 36), `baobab` (20 cm), `rain_tree` (7 cm) and `kauri_tree` (2 cm; 2 of 36 each). Close up the last three look like ordinary forks.
 - **Silk floss tree** stands still in the wind.
 - **Tufts in the wind:** feet of `lavender` stalks part from the wood by 1 mm; cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.

@@ -221,3 +221,13 @@ The changes were made that morning on a laptop, but not pushed. They were made a
   lifts by a millimetre still leans on the next.
 - 26 December 2026: "a twig that a branch carries" means one in a plant grown from branches. In a plant built from parts a pad may sit on a pad again, also sunk into it. The prickly pear had failed for that.
 - 26 December 2026: `--glance` shows less (gate 6: 5 views of one plant, no camera moves; gate 15: one plant). The full gates are as before.
+
+## Feet of limbs, fork pictures and tufts in the wind (26 December 2026)
+Limits unchanged in all three.
+- **Gate 4, foot of a limb, looser in two cases:** a limb that is of a piece with its parent, or lies along it, is no longer judged, because the check measured the parent's bark there. Whose bark it is
+  is read at six points of the parent to either side of the joint. Bad plants of 36, before and after: `twisted_hollow_tree` 31 and 1 (its trunk was corrected as well), `italian_cypress` 2 and 0,
+  `scots_pine` 1 and 0. Gate 1 still judges 320 of 320 planted cases correctly. A real gap at such a limb would now be missed.
+- **Picture `fork_3m`:** it took the lowest thing that leaves the trunk, which was a root on some trees, and stood 3 m from the middle of the trunk, so inside a thick one. It now takes the lowest limb and
+  measures from the bark. Pictures from before cannot be compared with later ones. What ends in the ground is a root or a leg and does not count.
+- **Gate 15, tufts:** a leaf is compared first with what it touches on its own row of the wind table, and only then with whatever else is near. Straws that pass close to each other had counted as torn.
+- **Gate 15, standing still:** for a plant that rocks about its foot the farthest point counts. Such plants have no line to follow and had been reported as standing still.

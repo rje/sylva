@@ -39,11 +39,15 @@ fn leaf_spot(a: &GeneratedAsset, toward: Vec3) -> Vec3 {
     (0..organs.len()).map(spot).max_by(|p, q| score(p).total_cmp(&score(q))).unwrap_or(centre)
 }
 
-/// Where the lowest bough leaves the trunk.
-fn fork_spot(a: &GeneratedAsset) -> Option<Vec3> {
+/// Where the lowest bough leaves the trunk, and how thick the trunk is there. What ends in the ground is a root or a leg.
+fn fork_spot(a: &GeneratedAsset) -> Option<(Vec3, f32)> {
     let b = &a.graph.branches;
-    let first = |i: usize| b.points(BranchId(i as u32)).first().copied();
-    (1..b.len()).filter(|&i| b.parent[i] == Some(BranchId(0)) && b.order[i] == 1 && b.role[i] != BranchRole::Root).filter_map(first).filter(|p| p.y > 0.3).min_by(|p, q| p.y.total_cmp(&q.y))
+    let bough = |i: &usize| b.parent[*i] == Some(BranchId(0)) && b.order[*i] == 1 && b.role[*i] != BranchRole::Root;
+    let spot = |i: usize| {
+        let pts = b.points(BranchId(i as u32));
+        (pts.first()?.y > 0.3 && pts.last()?.y > 0.3).then(|| (pts[0], b.sample(BranchId(0), b.parent_t[i]).2))
+    };
+    (1..b.len()).filter(bough).filter_map(spot).min_by(|p, q| p.0.y.total_cmp(&q.0.y))
 }
 
 fn settings(light: Light, sight: Vec3) -> RenderSceneSettings {
@@ -88,9 +92,8 @@ pub fn fixed(a: &GeneratedAsset, turn: f32, light: Light) -> Vec<Shot> {
         add("bark_0.5m", t + toward * (r + 0.5), t, FOV_DEG);
         add("bark_3m", t + toward * (r + 3.0) + up * 0.2, t, FOV_DEG);
     }
-    if let Some(f) = fork_spot(a) {
+    if let Some((f, r)) = fork_spot(a) {
         // From the bark, not from the middle of the trunk.
-        let r = trunk.map_or(0.0, |t| a.graph.branches.sample(BranchId(0), (f.y / t[t.len() - 1].y).clamp(0.0, 1.0)).2);
         let d = r + (height * 0.2).clamp(0.3, 3.0);
         add("fork_3m", f + (toward - up * 0.05).normalize() * d, f, FOV_DEG);
     }
