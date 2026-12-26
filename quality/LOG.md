@@ -524,3 +524,8 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 - The rules are in docs/GOAL.md, section 6, Testing.
 - Gate 2 passes: 175 tests, 0 failed, 0 warnings. Gate 1 passed on 489152a, gates 3 and 4 on 05a5095. They were not repeated on this commit.
 - Worse: the two catalog-wide tests no longer see every recipe on each run.
+
+**Geometry over the catalog, and gate 12 (26 December 2026).**
+- Gate 4 on a sample of 7 plants of each of the 60 species: 54 pass. Corrected: the knees of the bald cypress had hair-wide holes at the tip; the check itself for the prickly pear. The other four are in KNOWN_FLAWS.md.
+- One plant of each of the 533 species, 392 s: **519 clean**. The other 14 are in KNOWN_FLAWS.md; those of them tried with the older program had the same faults there.
+- Gate 12: `tools/names.py` exports a plant under its own name and under nonsense. Six plants, 201 files: the same but for the name. The test `names_change_no_plant` covers two plants of each kind.

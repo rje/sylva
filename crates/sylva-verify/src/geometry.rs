@@ -407,7 +407,7 @@ pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
             })
             .collect();
         let trees: Vec<Option<Bvh>> = models.par_iter().map(|(t, _)| (!t.is_empty()).then(|| Bvh::new(t))).collect();
-        let on_branch = |i: usize| organs.host_branch.get(i).is_some_and(|b| (b.0 as usize) < asset.graph.branches.len());
+        let on_branch = |i: usize| asset.graph.limbs.is_none() && organs.host_branch.get(i).is_some_and(|b| (b.0 as usize) < asset.graph.branches.len());
         let mut held = vec![true; organs.len()];
         loose.iter().for_each(|l| held[l.0] = false);
         loop {
@@ -421,7 +421,7 @@ pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
                             return false;
                         }
                         let q = organs.matrix(j).inverse().transform_point3(p);
-                        tree.nearest(t, q).is_some_and(|(_, _, d)| d * size <= tol)
+                        tree.nearest(t, q).is_some_and(|(_, _, d)| d * size <= tol) || tree.inside(t, q, |_| true)
                     })
                 })
                 .collect();

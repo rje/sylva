@@ -45,7 +45,8 @@ pub(crate) fn add(asset: &mut GeneratedAsset, recipe: &SpeciesRecipe, draft: boo
         let sunk = (tall * 0.25).min(0.12);
         for i in 0..=rings {
             let t = i as f32 / rings as f32;
-            let round = (1.0 - ((t - 0.80) / 0.20).max(0.0).powi(2)).max(0.0).sqrt();
+            // The knob ends in a point: rounding would leave a hair-wide hole.
+            let round = if i == rings { 0.0 } else { (1.0 - ((t - 0.80) / 0.20).max(0.0).powi(2)).max(0.0).sqrt() };
             let girth = thick * (form.knob + (1.0 - form.knob) * (1.0 - t).powf(1.6)) * round;
             let y = t * (tall + sunk) - sunk;
             for j in 0..=sides {
