@@ -549,8 +549,8 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 |---|---|
 | M1 | Closed: gates 1 to 4 |
 | M2, M3 | Closed on 23 and 24 December with known flaws |
-| M4 | Gates 4, 10 and 12 pass. Gate 6 misses for some far levels. Open: fresh reviewers for gates 7, 9 and 20 |
-| M5 | 530 species with clean geometry (60 asked for). Open: a fresh reviewer's look at a sample |
+| M4 | Gates 4, 5, 7, 9, 10 and 12 pass (5, 7 and 9 by fresh reviewers on the six exemplars, 26 December). Gate 6 misses for some far levels. Gate 20 fails: see the reviews of 26 December below |
+| M5 | 530 species with clean geometry (60 asked for). Fresh reviewers named 97% of a sample of 20 right; the two defects they found are corrected |
 | M6 | Closed: gate 16 (table of the 60 species, 25 December), 17 and 18 |
 | M7 | The clean copy works. The full gates run there once M4 and M5 are closed |
 
@@ -580,3 +580,13 @@ Tests pass (304 s). Geometry of the 60 at a glance: as before, 5 of 57 with faul
 - 45 species that the old check had called loose were run on 36 plants each: all clean.
 - Tried and taken back: rougher cards where flattened normals make a whole spray of spruce shine like a pane (LOD1 to LOD3, against the sun). The panes got duller, but the fern left its limit at LOD0 and LOD1 (brightness 1.12) and the hazel lost light at LOD2 and LOD3 (0.88, 0.84), also with the added roughness capped.
 - Petals pass light. The accent material did not let any through, so a flower against the sun was nearly black (six plants in the atlas carry a note about it). `GeneratedAsset::accent_through` finds plants whose accent parts are at least 5% open sheets; there the material passes 0.6 of its colour, in the preview, the baker, glTF (`accent_transmission.png`) and the manifest (`accent_through`, schema 2.4). Fruit, cones and caps on other plants look as before. Gate 6 at a glance on poppy, daisy, hydrangea, hibiscus: levels as before, impostors 4 → 2 and 3 → 2 bad views of 5. The Unreal importer does not read it yet.
+
+**Blind reviews of 26 December 2026.** The user allowed fresh reviewers again. All of them were new and saw only pictures.
+- Six exemplars, commit b247831: name 18 of 18, variety 6 of 6, no defect reported, all planted faults seen. **Gates 5, 7 and 9 pass.** Close-ups (gate 20): one fault, the bare green skin of the saguaro looked like painted plastic. It now has flecks of wax, pits, scars and blotches.
+- Close-ups again, commit 35bff96: three faults, so **gate 20 still fails**. Straight edges across the saguaro's ribs, from creases in the photo behind its skin; warts of the fly agaric like chips of stone; needles cut off square on a spruce shoot close to the eye. All three reworked in the next commit. Not reviewed since.
+- M5, a sample of 20 species drawn by the commit's hash from the 60, without the exemplars, and the four fantasy plants (`quality/reviews/m5-b247831/`): **58 of 60 names right (97%)**, each species by at least two of three. The two misses: boxwood hedge as privet, black alder as black locust.
+  Fantasy plants matched to their brief among five: 9 of 12 as written down. For the lantern bush all three wrote a wrong letter beside a description of the right brief ("one big closed lantern at its tip"), and named the right one when asked again; that answer came after the question and is not in the files.
+  Defects: two in 48 pictures, all three planted ones seen. The second trunk of the prickly pear stood on the rim of its cut foot, and the neck of the twisted hollow tree ended in a ledge. Both corrected, not reviewed since.
+- Stems that lean now go into the ground until their whole rim is under it (all plants built from parts).
+- Twisted hollow tree: the trunk comes in to the middle before it widens, and the ridges of the legs sink sooner. Gate 4 at a glance: 1 → 0 of 36 plants with a fault. Fly agaric, prickly pear and Norway spruce have none either.
+- Impostors: each of the 64 baked views now gets a brightness and one more light term of its own, fitted over 32 suns to what the screen shows. Over 42 looks, those more than 12% off: hazel 10 → 1, rosemary 16 → 11; agave now 0. Average brightness of the hazel 0.99 → 1.00, of the rosemary 0.92 → 0.94. The rosemary's still misses.

@@ -149,6 +149,11 @@ def weather(color, normal, height):
         y, x = int(2 * h / cells_y), int(2 * w / cells_x)
         return np.asarray(im)[y:y + h, x:x + w]
 
+    def box(q, r):
+        """Average of a column over `r` places on each side; wraps."""
+        run = np.cumsum(np.pad(q, (r + 1, r), mode="wrap"), dtype=np.float64)
+        return (run[2 * r + 1:] - run[:-2 * r - 1]) / (2 * r + 1)
+
     step = lambda a, lo, hi: np.clip((a - lo) / (hi - lo), 0, 1)
     # All strips wear the same marks, because a rib passes from one strip to the next.
     fleck = step(noise(110, 330) + 0.55 * (noise(7, 24) - 0.5) + 0.35 * (noise(26, 80) - 0.5), 0.66, 0.84)
@@ -170,10 +175,24 @@ def weather(color, normal, height):
     wide = lambda a: np.pad(np.tile(a, (1, 5)), ((0, 0), (0, SIZE - n)), mode="edge")
     fleck, fine, crumb, pit, blotch, scar, lip = map(wide, (fleck, fine, crumb, pit, blotch, scar, lip))
 
-    cork = step(color[..., 0] - color[..., 1], -0.012, 0.012)
+    # Averaged, or the blocks of a compressed picture show in it.
+    cork = step(blur(color[..., 0] - color[..., 1], 5), 0.004, 0.026)
     live = 1 - blur(cork, 1)
-    beside = np.clip(blur(cork, 26) * 1.7, 0, 1) * live
+    beside = np.clip(blur(cork, 26) * 1.8 - 0.06, 0, 1) * live
     c = color.copy()
+    # The photo of the green has creases that cross a rib from side to side. Repeated up a stem they are straight lines, so
+    # each place is brought to the tone of its surroundings above and below.
+    for i in range(5):
+        for a, b in ((0, w // 2), (w // 2, w)):
+            part, mask = c[:, i * w + a:i * w + b], live[:, i * w + a:i * w + b]
+
+            def band(q, r):
+                q = np.stack([box(q[:, k:k + w // 16].sum(1), r) for k in range(0, b - a - w // 16 + 1, w // 32)], 1)
+                at = np.arange(q.shape[1]) * (w // 32) + w // 32
+                return np.stack([np.interp(np.arange(b - a), at, row) for row in q])
+
+            near, far = (np.stack([(band(part[..., k] * mask, r) + 1e-3) / (band(mask, r) + 1e-3 / 0.2) for k in range(3)], 2) for r in (5, 330))
+            c[:, i * w + a:i * w + b] = part * (1 + (np.clip(far / near, 0.5, 1.8) - 1) * 0.95 * mask[..., None])
 
     def lay(c, share, tone):
         return c * (1 - (share * live)[..., None]) + np.array(tone) * (share * live)[..., None]

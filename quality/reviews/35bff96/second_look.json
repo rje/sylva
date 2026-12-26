@@ -1,0 +1,12 @@
+[
+{"image": "04", "kind": "streaks", "real": true, "why": "The whole trunk is straight vertical barcode-like stripes from top to root flare; it does not read as bark at all and looks broken at a glance."},
+{"image": "05", "kind": "wrong_shape", "real": false, "why": "The needles are somewhat broad and flat, but they are narrow, pointed and set densely along a twig, so the shoot still reads as a conifer; knowing they should be slimmer and four-sided takes a trained eye."},
+{"image": "06", "kind": "plastic", "real": false, "why": "The pads are smooth, but they are small knobs mostly hidden behind the spines on a rough, detailed trunk; missing wool is only noticed with a photograph."},
+{"image": "07", "kind": "plastic", "real": false, "why": "The stems are smooth and a little waxy, but they show lengthwise grooves, stains and warts and pass as pale mushroom flesh; a player would not find them fake."},
+{"image": "07", "kind": "wrong_shape", "real": true, "why": "The warts are thick, hard-edged angular chunks with sheer dark sides, all over the most eye-catching part; they look like gravel glued to the caps."},
+{"image": "11", "kind": "seams", "real": true, "why": "Ruler-straight horizontal edges cut the upper right of the trunk into darker and lighter rectangles that line up across several ribs; they are visible at normal view and look like a texture error."},
+{"image": "14", "kind": "seams", "real": true, "why": "Horizontal break lines cross the whole trunk at every row, cutting off the bark ridges; the trunk looks built from stacked bands."},
+{"image": "14", "kind": "tiling", "real": true, "why": "The same small bark patch repeats in an obvious grid of rows and columns over the whole trunk, like roof shingles."},
+{"image": "17", "kind": "wrong_shape", "real": true, "why": "On the large near shoot many needles are wide flat straps with blunt, angular, cut-off ends; they look like clipped paper strips and fill the left of the view."},
+{"image": "19", "kind": "plastic", "real": false, "why": "The pads are smooth brown lumps when enlarged, but they are small, dull and covered by dense spines; the rib reads as a convincing cactus and missing wool takes a photograph to notice."}
+]

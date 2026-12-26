@@ -176,18 +176,18 @@ impl Fit {
     }
 }
 
-/// Four equations, the right-hand side in the last column. They are symmetric with a raised diagonal, so no rows need swapping.
-fn eliminate(mut a: [[f32; 5]; 4]) -> [f32; 4] {
-    for i in 0..4 {
-        for j in i + 1..4 {
+/// N equations, the right-hand side in the last column. They are symmetric with a raised diagonal, so no rows need swapping.
+pub(crate) fn eliminate<const N: usize, const WITH_SUM: usize>(mut a: [[f32; WITH_SUM]; N]) -> [f32; N] {
+    for i in 0..N {
+        for j in i + 1..N {
             let k = a[j][i] / a[i][i];
             let from = a[i];
             a[j].iter_mut().zip(from).skip(i).for_each(|(v, f)| *v -= k * f);
         }
     }
-    let mut x = [0.0; 4];
-    for i in (0..4).rev() {
-        x[i] = (a[i][4] - (i + 1..4).map(|j| a[i][j] * x[j]).sum::<f32>()) / a[i][i];
+    let mut x = [0.0; N];
+    for i in (0..N).rev() {
+        x[i] = (a[i][N] - (i + 1..N).map(|j| a[i][j] * x[j]).sum::<f32>()) / a[i][i];
     }
     x
 }

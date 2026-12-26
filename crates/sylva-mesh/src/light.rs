@@ -22,6 +22,16 @@ pub(crate) fn mean_sun(n: Vec3, sun: Vec3) -> f32 {
     if c > 0.5 { half + (x.max(0.0) - half) * (2.0 * c - 1.0) } else { 0.25 + (half - 0.25) * 2.0 * c }
 }
 
+/// What a screen shows of light, 0 to 1, as the runtime's tone curve has it, and how steeply that rises.
+pub(crate) fn shown(light: f32) -> (f32, f32) {
+    let curve = |l: f32| {
+        let x = l.max(1e-5) * 0.92;
+        ((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)).clamp(0.0, 1.0).powf(1.0 / 2.2)
+    };
+    let e = 1e-3 + light * 0.02;
+    (curve(light), (curve(light + e) - curve(light)) / e)
+}
+
 /// A lit surface as the runtime shader sees it.
 pub(crate) struct Lit {
     pub albedo: Vec3,

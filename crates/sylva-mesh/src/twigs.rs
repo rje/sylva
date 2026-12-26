@@ -222,7 +222,7 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
     // In the shade inside the crown a needle is a sliver; out in the light it has its true shape.
     let whole = t.lush > 0.62 && !t.draft;
     // Slivers in the shade are widened a little to stand for their neighbours.
-    let n = if whole { n } else { n * 3 / 4 };
+    let n = if whole { n } else { n * 9 / 10 };
     let mut last = 0.0;
     for i in 0..n {
         let u = if form.opposite && i % 2 == 1 { last } else { bare + (1.0 - bare) * (i as f32 + t.rng.next_f32()) / n as f32 };
@@ -251,7 +251,7 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         let l = f.leaf_length * t.rng.range(0.78, 1.15) * (1.0 - 0.25 * end);
         // Flat needles turn their upper side to the sky.
         let side = d.cross(if form.flat > 0.0 { ring.lerp(up, form.flat) } else { ring }).normalize_or(flat);
-        let side = side * (f.leaf_width * if whole { 0.5 } else { 0.75 });
+        let side = side * (f.leaf_width * if whole { 0.5 } else { 0.7 });
         needle(&mut t.out.foliage, at, d * l, side, up, c, 0.55 + 0.45 * u, whole);
         if let (Some(under), true) = (form.under, whole) {
             belly(&mut t.out.foliage, at - up * 0.0005, d * l, side, -up, Vec3::from_array(under), 0.55 + 0.45 * u);
@@ -360,10 +360,11 @@ fn needle(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wi
         push(at + d, n, Vec2::new(0.5, 1.0), 1.45);
         m.indices.extend([b, b + 2, b + 3, b, b + 3, b + 1, b + 1, b + 3, b + 4]);
     } else {
-        push(at - side * 0.8, n, Vec2::new(0.32, 0.0), 0.78);
-        push(at + side * 0.8, n, Vec2::new(0.68, 0.0), 0.78);
-        push(at + d * 0.97 + side * 0.65, n, Vec2::new(0.62, 1.0), 1.10);
-        push(at + d - side * 0.45, n, Vec2::new(0.42, 1.0), 1.10);
+        // Two triangles are enough for a point at the tip. Cut off square, it is a strip of paper when a shoot hangs in one's face.
+        push(at, n, Vec2::new(0.5, 0.0), 0.74);
+        push(at + d * 0.52 + side, n, Vec2::new(0.76, 0.52), 0.94);
+        push(at + d, n, Vec2::new(0.5, 1.0), 1.20);
+        push(at + d * 0.44 - side, n, Vec2::new(0.24, 0.44), 0.94);
         m.indices.extend([b, b + 1, b + 2, b, b + 2, b + 3]);
     }
 }

@@ -1,0 +1,234 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": []
+ },
+ {
+  "image": "03",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.555,
+    "y": 0.815,
+    "what": "The second, leaning trunk stops short of the ground: its cut-off end is seen from below as a dark open disc, lifted clear of the ground"
+   }
+  ]
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": []
+ },
+ {
+  "image": "06",
+  "faults": []
+ },
+ {
+  "image": "07",
+  "faults": []
+ },
+ {
+  "image": "08",
+  "faults": []
+ },
+ {
+  "image": "09",
+  "faults": []
+ },
+ {
+  "image": "10",
+  "faults": []
+ },
+ {
+  "image": "11",
+  "faults": []
+ },
+ {
+  "image": "12",
+  "faults": []
+ },
+ {
+  "image": "13",
+  "faults": []
+ },
+ {
+  "image": "14",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.45,
+    "y": 0.45,
+    "what": "All the fern fronds are blank, blown-out white instead of green, with no leaf colour or detail; only the crown base and midribs look right"
+   }
+  ]
+ },
+ {
+  "image": "15",
+  "faults": []
+ },
+ {
+  "image": "16",
+  "faults": []
+ },
+ {
+  "image": "17",
+  "faults": []
+ },
+ {
+  "image": "18",
+  "faults": []
+ },
+ {
+  "image": "19",
+  "faults": []
+ },
+ {
+  "image": "20",
+  "faults": []
+ },
+ {
+  "image": "21",
+  "faults": []
+ },
+ {
+  "image": "22",
+  "faults": []
+ },
+ {
+  "image": "23",
+  "faults": []
+ },
+ {
+  "image": "24",
+  "faults": []
+ },
+ {
+  "image": "25",
+  "faults": []
+ },
+ {
+  "image": "26",
+  "faults": []
+ },
+ {
+  "image": "27",
+  "faults": []
+ },
+ {
+  "image": "28",
+  "faults": []
+ },
+ {
+  "image": "29",
+  "faults": []
+ },
+ {
+  "image": "30",
+  "faults": []
+ },
+ {
+  "image": "31",
+  "faults": []
+ },
+ {
+  "image": "32",
+  "faults": []
+ },
+ {
+  "image": "33",
+  "faults": []
+ },
+ {
+  "image": "34",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.47,
+    "y": 0.08,
+    "what": "A large clump of foliage hangs above the crown with a band of clear sky below it and no branch joining it to the tree"
+   }
+  ]
+ },
+ {
+  "image": "35",
+  "faults": []
+ },
+ {
+  "image": "36",
+  "faults": []
+ },
+ {
+  "image": "37",
+  "faults": []
+ },
+ {
+  "image": "38",
+  "faults": []
+ },
+ {
+  "image": "39",
+  "faults": []
+ },
+ {
+  "image": "40",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.5,
+    "y": 0.395,
+    "what": "The cactus stem ends in a flat cut in mid air, well above the ground and its own shadow, with spines sticking out below the cut"
+   }
+  ]
+ },
+ {
+  "image": "41",
+  "faults": []
+ },
+ {
+  "image": "42",
+  "faults": []
+ },
+ {
+  "image": "43",
+  "faults": []
+ },
+ {
+  "image": "44",
+  "faults": []
+ },
+ {
+  "image": "45",
+  "faults": []
+ },
+ {
+  "image": "46",
+  "faults": []
+ },
+ {
+  "image": "47",
+  "faults": []
+ },
+ {
+  "image": "48",
+  "faults": []
+ },
+ {
+  "image": "49",
+  "faults": []
+ },
+ {
+  "image": "50",
+  "faults": []
+ },
+ {
+  "image": "51",
+  "faults": []
+ }
+]

@@ -19,7 +19,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     let ripe = age.min(1.0);
     let small = if form.seedling > 0.0 { form.seedling } else { 0.2 };
     let grown = small + (1.0 - small) * ripe + 0.12 * (age - ripe);
-    let mut b = Builder { recipe, parts: &form.part, age, season, draft, grown, seed, stretch: 1.0, models: HashMap::new(), beside: Vec::new() };
+    let mut b = Builder { recipe, parts: &form.part, age, season, draft, grown, seed, stretch: 1.0, models: HashMap::new(), beside: Vec::new(), planted: false };
     if form.part.is_empty() {
         return plant.finish(recipe.growth.trunk_radius);
     }
@@ -314,6 +314,8 @@ struct Builder<'a> {
     models: HashMap<(usize, usize), Model<'a>>,
     /// Where the neighbours of the part stand that is put down next, in its own space.
     beside: Vec<Vec2>,
+    /// The next part to be put down is a stem that comes out of the ground.
+    planted: bool,
 }
 
 /// What a layout has placed so far, to keep things apart.
@@ -377,7 +379,7 @@ impl<'a> Builder<'a> {
 
     /// Puts one part down, then all that grows on it.
     #[allow(clippy::too_many_arguments)]
-    fn place(&mut self, part: usize, old: f32, at: Place, on: Option<usize>, made: &[u32], seed: u64, taken: &mut Taken, items: &mut Vec<Item<'a>>) {
+    fn place(&mut self, part: usize, old: f32, mut at: Place, on: Option<usize>, made: &[u32], seed: u64, taken: &mut Taken, items: &mut Vec<Item<'a>>) {
         if items.len() > 150_000 {
             return;
         }
@@ -398,6 +400,19 @@ impl<'a> Builder<'a> {
         } else {
             What::Own(Box::new(Solid::new(self, form, old, Some(&at), &mut rng)))
         };
+        if std::mem::take(&mut self.planted) {
+            // A stem that leans would show one side of its cut foot: it goes in until all of its rim is under the ground.
+            let solid = match &what {
+                What::Shared(key) => &self.models[key].solid,
+                What::Own(s) => s,
+            };
+            let (way, foot) = (at.turn * solid.frames[0][0], at.point(solid.line[0]));
+            let rim = solid.half * solid.wide.first().map_or(1.0, |w| w[1]) * (1.0 + form.lumps[0]) * at.scale;
+            let high = foot.y + rim * way.x.hypot(way.z);
+            if foot.y < rim && high > 0.0 && way.y > 0.5 {
+                at.foot -= way * (high * 1.05 / way.y);
+            }
+        }
         let shared = matches!(what, What::Shared(_));
         let index = items.len();
         items.push(Item { what, at, on });
@@ -444,6 +459,7 @@ impl<'a> Builder<'a> {
                     any = true;
                     let local = |p: &Vec3| (spot.turn.inverse() * (*p - spot.foot) / spot.scale).truncate();
                     self.beside = spots.iter().map(local).filter(|p| p.length() > 0.2 * kid.width && p.length() < 2.5 * kid.width).collect();
+                    self.planted = g.arrange == Arrange::Ground && kid.shape == PartShape::Stem;
                     self.place(child, s.old, spot, Some(index), &now, sylva_core::splitmix64(seed ^ ((gi as u64) << 40) ^ (i as u64 + 1)), taken, items);
                     break;
                 }
@@ -1407,7 +1423,7 @@ mod tests {
     fn with<R>(text: &str, age: f32, f: impl FnOnce(&Builder, &mut LineageRng) -> R) -> R {
         let recipe = SpeciesRecipe::from_toml(text).unwrap();
         let parts = &recipe.assembly.as_ref().unwrap().part;
-        let b = Builder { recipe: &recipe, parts, age, season: Season::Summer, draft: false, grown: 1.0, seed: 1, stretch: 1.0, models: HashMap::new(), beside: Vec::new() };
+        let b = Builder { recipe: &recipe, parts, age, season: Season::Summer, draft: false, grown: 1.0, seed: 1, stretch: 1.0, models: HashMap::new(), beside: Vec::new(), planted: false };
         f(&b, &mut LineageRng::new(3))
     }
 

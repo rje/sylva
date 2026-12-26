@@ -308,24 +308,26 @@ fn mushroom(recipe: &SpeciesRecipe, g: f32, size: f32, draft: bool, rng: &mut Li
         // Large and touching on a button; small, scattered and denser at the rim once the cap has spread.
         let w = cap_r * (0.105 - 0.052 * grown) * (1.12 - 0.50 * t * grown) * (0.45 + 0.95 * rng.next_f32().powf(1.4));
         // Thin at the rim, where the flesh below is thin too and a deep foot would come out underneath.
-        let tall = (w * rng.range(0.55, 1.05) * (1.0 - 0.15 * grown)).min(thick(p.x) * 2.2);
+        let tall = (w * rng.range(0.55, 1.05) * (1.0 - 0.48 * grown)).min(thick(p.x) * 2.2);
         wart(&mut m, at, out, w, tall, 1.0 - 0.55 * grown, cream * rng.range(0.88, 1.06), rng);
     }
     (m, cap_r)
 }
 
-/// A scrap of the torn veil: an angular plate with a ragged edge and steep sides. While the cap is young (`peak` = 1) it
-/// rises to a point; later it is flat or curls up at the edge.
+/// A scrap of the torn veil: a soft crumb with a ragged edge that is thin all round, so it does not look like a chip of stone.
+/// While the cap is young (`peak` = 1) it rises to a point; later it is a low flake.
 #[allow(clippy::too_many_arguments)]
 fn wart(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, peak: f32, color: Vec3, rng: &mut LineageRng) {
     let x = Quat::from_axis_angle(out, rng.range(0.0, TAU)) * out.any_orthonormal_vector();
     let z = out.cross(x);
-    let n = rng.range_u32(6, 9) as usize;
+    let n = rng.range_u32(9, 13) as usize;
     let squash = rng.range(0.55, 0.95);
+    let (two, three) = (rng.range(0.0, TAU), rng.range(0.0, TAU));
     let rim: Vec<(Vec2, f32)> = (0..n)
         .map(|k| {
             let a = (k as f32 + rng.range(-0.28, 0.28)) * TAU / n as f32;
-            (Vec2::new(a.cos(), a.sin() * squash) * rng.range(0.72, 1.22), rng.range(0.45, 1.05))
+            let reach = 1.0 + 0.16 * (2.0 * a + two).sin() + 0.13 * (3.0 * a + three).sin() + rng.range(-0.13, 0.13);
+            (Vec2::new(a.cos(), a.sin() * squash) * reach, rng.range(0.10, 0.42))
         })
         .collect();
     let mid = Vec2::new(rng.range(-0.2, 0.2), rng.range(-0.2, 0.2));
@@ -342,21 +344,21 @@ fn wart(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, peak: f32, col
     };
     // The top, from the edge over an inner ring to the middle.
     let (v0, i0) = (m.positions.len(), m.indices.len());
-    rim.iter().for_each(|&(p, h)| push(m, p, h * (1.0 - 0.35 * peak), 1.0, 0.92));
+    rim.iter().for_each(|&(p, h)| push(m, p, h, 1.0, 0.90));
     for &(p, h) in &rim {
-        let h = 0.35 * h + 0.35 + 0.35 * peak + rng.range(-0.18, 0.18);
-        push(m, p.lerp(mid, rng.range(0.40, 0.62)), h, 1.0, 1.0);
+        let h = 0.5 * h + 0.52 + 0.12 * peak + rng.range(-0.16, 0.16);
+        push(m, p.lerp(mid, rng.range(0.30, 0.52)), h, 1.0, 1.0);
     }
-    push(m, mid, 0.65 + 0.75 * peak + rng.range(-0.15, 0.15), 1.0, 1.06);
+    push(m, mid, 0.80 + 0.50 * peak + rng.range(-0.15, 0.15), 1.0, 1.05);
     let n32 = n as u32;
     let at = |ring: u32, k: u32| v0 as u32 + ring * n32 + k % n32;
     for k in 0..n32 {
         m.indices.extend([at(0, k), at(0, k + 1), at(1, k + 1), at(0, k), at(1, k + 1), at(1, k), at(1, k), at(1, k + 1), at(2, 0)]);
     }
     smooth_normals(m, v0, i0);
-    // Steep sides, with an edge of their own so that they are lit apart from the top, and a foot sunk into the skin.
+    // The thin edge, lit apart from the top, and a foot sunk into the skin.
     let (v1, i1) = (m.positions.len(), m.indices.len());
-    rim.iter().for_each(|&(p, h)| push(m, p, h * (1.0 - 0.35 * peak), 1.0, 0.80));
+    rim.iter().for_each(|&(p, h)| push(m, p, h, 1.0, 0.84));
     rim.iter().for_each(|&(p, _)| push(m, p * 0.86, -0.3, 0.8, 0.58));
     push(m, Vec2::ZERO, -0.42, 1.0, 0.5);
     let at = |ring: u32, k: u32| v1 as u32 + ring * n32 + k % n32;

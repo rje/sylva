@@ -9,7 +9,7 @@ use crate::cards::{leaf_ref, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
 use crate::light;
 use crate::regions::{self, Glows};
 use crate::rays::{Caster, Scene, Solid, SunMaps};
-use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, plant_coverage, unorm_u8, BakeMaterial, GBuffer, MipTex, OrthoView, Resolved};
+use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, plant_coverage, unorm_u8, BakeMaterial, GBuffer, GSample, MipTex, OrthoView, Resolved};
 use glam::{Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use sylva_core::{CrownField, GeneratedAsset, ImageBuf, ImpostorMeta, MeshData, Season, SpeciesRecipe};
@@ -162,29 +162,31 @@ pub(crate) fn bake_impostor(
         }
         gb
     };
-    let render = |winter: bool| -> (Vec<_>, Vec<Vec<f32>>) {
+    let render = |winter: bool| -> ((Vec<_>, Vec<Vec<f32>>), Vec<Seen>) {
         (0..GRID * GRID)
             .into_par_iter()
             .map(|k| {
                 let gb = raster(k, winter);
-                (gb.resolve(), gb.px.iter().map(|p| p.z).collect::<Vec<f32>>())
+                ((gb.resolve(), gb.px.iter().map(|p| p.z).collect::<Vec<f32>>()), points(&gb))
             })
             .unzip()
     };
 
-    let (mut summer, depths) = render(false);
+    let ((mut summer, depths), seen) = render(false);
     // What was drawn also casts the shadows.
     let solid = card_tex.as_ref().map(|(m, t)| [Solid::new(&[&asset.skeleton_mesh]), Solid::cut_out(m, &t[0], CARD_ALPHA_CUTOFF)]);
-    let sun = sun_reach(&summer, &depths, cell, ss, &b, &match &solid {
+    let maps = SunMaps::new(b.center, b.radius, &suns(), match &solid {
         Some([wood, cards]) => vec![wood as &dyn Caster, cards],
         None => vec![scene as &dyn Caster],
     });
+    let mut sun = sun_reach(&summer, &depths, cell, ss, &b, &maps);
     // The plant itself, every twig in full, seen from `dir`.
     let covers = |dir: Vec3, winter: bool| plant_coverage(asset, b.center, b.radius, dir, 384, !winter);
     let stage = light::Stage { center: b.center, radius: b.radius, all_body: false };
     let alpha = solve_alpha(&summer, cell, &b, &|d| covers(d, false));
     let gain = light_gain(shine, &summer, &sun, cell, &b, crown);
     fit_regions(glows, &mut summer, &sun, cell, &light::Stage { center: b.center, ..stage }, [0.0, asset.graph.height().max(0.1)], gain);
+    fit_tiles(&mut summer, &mut sun, &seen, cell, &b, gain, &maps);
     let maps = write_maps(asset, &summer, &sun, size, cell, &b, gain, &alpha);
 
     let seasonal = recipe.filter(|r| r.state == sylva_core::PlantState::Living && r.foliage.deciduous && !asset.prototypes.is_empty() && !org.is_empty());
@@ -196,9 +198,9 @@ pub(crate) fn bake_impostor(
     };
     let (spring, autumn) = (recolour(Season::Spring), recolour(Season::Autumn));
     let winter = seasonal.filter(|_| card_tex.is_some()).map(|_| {
-        let (bare, depths) = render(true);
+        let ((bare, depths), _) = render(true);
         let scene = Scene::new(asset, false);
-        let sun = sun_reach(&bare, &depths, cell, ss, &b, &[&scene]);
+        let sun = sun_reach(&bare, &depths, cell, ss, &b, &SunMaps::new(b.center, b.radius, &suns(), vec![&scene]));
         let alpha = solve_alpha(&bare, cell, &b, &|d| covers(d, true));
         let gain = light_gain(&stage.plant(asset, &stage.shade(vec![&scene]), [&bark, &leaf, &accent], false), &bare, &sun, cell, &b, crown);
         let w = write_maps(asset, &bare, &sun, size, cell, &b, gain, &alpha);
@@ -262,18 +264,143 @@ fn reach(s: Vec4, sun: Vec3) -> f32 {
     (s.w + s.truncate().dot(sun)).clamp(0.0, 1.0)
 }
 
+/// An impostor is drawn about this many pixels tall.
+const SHOWN: usize = 64;
+
+/// The suns that the baked views are fitted to: half of their own directions.
+fn suns() -> Vec<Vec3> {
+    (0..GRID * GRID).filter(|k| (k % GRID + k / GRID).is_multiple_of(2)).map(|k| cell_frame(k % GRID, k / GRID).2).collect()
+}
+
+/// What a baked view shows: pixel, place and surface.
+type Seen = Vec<(u32, Vec3, GSample)>;
+
+/// Some of the points a view sees, relative to the plant's centre, each with its pixel at the size an impostor is drawn at.
+fn points(gb: &GBuffer) -> Seen {
+    const WIDE: usize = 4 * SHOWN;
+    let (step, v) = ((gb.w / WIDE).max(1), &gb.view);
+    let at = |i: usize| ((i as f32 + 0.5) / gb.w as f32 * 2.0 - 1.0) * v.half.x;
+    (0..gb.w * gb.h)
+        .filter(|i| (i % gb.w).is_multiple_of(step) && (i / gb.w).is_multiple_of(step))
+        .filter_map(|i| Some(gb.px[i]).filter(|p| p.z.is_finite()).map(|p| ((i / gb.w * SHOWN / gb.h * SHOWN + i % gb.w * SHOWN / gb.w) as u32, v.right * at(i % gb.w) - v.up * at(i / gb.w) + v.fwd * p.z, p)))
+        .collect()
+}
+
+/// Gives each baked view the light of what it was drawn from, under every sun. The sun map of a texel is a straight line, and the
+/// texels of a whole view tend to miss in the same way: too dark under a high sun, or too bright seen from above. So each view gets
+/// a brightness and one more such line for all its texels, fitted together to what a screen shows: an impostor has less contrast than
+/// the plant, and with the same light it would look brighter.
+fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], seen: &[Seen], cell: usize, b: &Bounds, gain: (Vec3, f32, f32), maps: &SunMaps) {
+    let (step, suns) = ((cell / SHOWN).max(1), suns());
+    let sw = cell / step;
+    let small: Vec<_> = tiles.par_iter().map(|t| shrink(t, cell, step)).collect();
+    tiles.par_iter_mut().zip(reaches).enumerate().for_each(|(k, (tile, reached))| {
+        let (right, up, view) = cell_frame(k % GRID, k / GRID);
+        let want: Vec<f32> = suns
+            .iter()
+            .map(|&sun| {
+                let mut pixels = vec![[(0.0f32, 0.0f32); 2]; SHOWN * SHOWN];
+                for (j, (i, q, p)) in seen[k].iter().enumerate() {
+                    let off = p.surface * (light::STEP * b.radius * p.surface.dot(sun).signum());
+                    let lit = if maps.blocks(*q + off + b.center, sun) { 0.0 } else { 1.0 };
+                    let sent = light::shade(&light::Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: lit, sky: p.sky }, view, sun);
+                    let to = &mut pixels[*i as usize][j % 2];
+                    *to = (to.0 + light::luma(sent.total()), to.1 + 1.0);
+                }
+                // A pixel shows the mean of many more points than are looked at here. Few points overstate the contrast, twice as much
+                // with half of them, so the difference between half and all is taken off once more.
+                let mean = |(sum, n): (f32, f32)| light::shown(sum / n.max(1.0)).0 * n;
+                pixels.iter().map(|[a, b]| 2.0 * mean((a.0 + b.0, a.1 + b.1)) - mean(*a) - mean(*b)).sum::<f32>() / seen[k].len().max(1) as f32
+            })
+            .collect();
+        // For each texel its share, its sun map, and what it sends under each sun: body and gloss without the sun, and what the sun adds.
+        let mut texels = Vec::new();
+        for (i, p) in small[k].iter().enumerate() {
+            let Some(p) = p else { continue };
+            let (mut s, mut c) = (Vec4::ZERO, 0.0);
+            for j in 0..step * step {
+                let t = (i / sw * step + j / step) * cell + i % sw * step + j % step;
+                if let Some(p) = &tile[t] {
+                    s += reached[t] * p.coverage;
+                    c += p.coverage;
+                }
+            }
+            let at = |i: usize| ((i as f32 + 0.5) / sw as f32 * 2.0 - 1.0) * b.radius;
+            let (here, mask) = (right * at(i % sw) - up * at(i / sw) + view * p.z, p.sss * p.thin);
+            let sent = |sun: Vec3, lit: f32| {
+                let s = light::shade(
+                    &light::Lit {
+                        albedo: p.albedo * gain.0, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: (mask * gain.1).min(1.0),
+                        foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: lit, sky: [1.0; 2],
+                    },
+                    view, sun,
+                );
+                (light::luma(s.reflected + s.through), light::luma(s.shine))
+            };
+            let dark = sent(Vec3::Y, 0.0);
+            let lit: Vec<(f32, f32, f32)> = suns
+                .iter()
+                .map(|&sun| {
+                    let (b1, s1) = sent(sun, 1.0);
+                    let sharp = if gain.2 > 0.0 { depth_reach(&small, sw, b.radius, here, p.normal, sun) } else { 0.0 };
+                    (b1 - dark.0, s1 - dark.1, sharp)
+                })
+                .collect();
+            texels.push((p.coverage, s / c.max(1e-6), dark, lit));
+        }
+        let cover: f32 = texels.iter().map(|t| t.0).sum();
+        if cover < 1.0 || seen[k].is_empty() {
+            return;
+        }
+        let (mut bright, mut more) = (1.0f32, Vec4::ZERO);
+        for _ in 0..4 {
+            let mut a = [[0.0f32; 6]; 5];
+            // Held back, so that they only move for a clear gain.
+            const HOLD: f32 = 0.3;
+            for (i, moved) in [bright - 1.0, more.x, more.y, more.z, more.w].into_iter().enumerate() {
+                a[i][i] = HOLD;
+                a[i][5] = -HOLD * moved;
+            }
+            for (j, &sun) in suns.iter().enumerate() {
+                let (mut got, mut own, mut slope) = (0.0f32, 0.0f32, 0.0f32);
+                for (c, s, dark, lit) in &texels {
+                    let (b1, s1, sharp) = lit[j];
+                    let line = (s.w + more.w) + (s.truncate() + more.truncate()).dot(sun);
+                    let sun_in = line.clamp(0.0, 1.0) * (1.0 - gain.2) + sharp * gain.2;
+                    let body = dark.0 + b1 * sun_in;
+                    let (shows, rise) = light::shown(body * bright + dark.1 + s1 * sun_in);
+                    got += c * shows;
+                    let c = c * rise;
+                    own += c * body;
+                    if (0.0..=1.0).contains(&line) {
+                        slope += c * (b1 * bright + s1) * (1.0 - gain.2);
+                    }
+                }
+                let k = 1.0 / (want[j] * cover).max(1e-6);
+                let row = [own * k, slope * k * sun.x, slope * k * sun.y, slope * k * sun.z, slope * k, 1.0 - got * k];
+                for m in 0..5 {
+                    for n in 0..6 {
+                        a[m][n] += row[m] * row[n];
+                    }
+                }
+            }
+            let x = regions::eliminate(a);
+            bright = (bright + x[0]).clamp(0.6, 1.6);
+            more = (more + Vec4::new(x[1], x[2], x[3], x[4])).clamp(Vec4::splat(-0.5), Vec4::splat(0.5));
+        }
+        tile.iter_mut().flatten().for_each(|p| p.albedo *= bright);
+        reached.iter_mut().for_each(|s| *s += more);
+    });
+}
+
 /// Fits [`reach`] for every texel by looking at the plant from half of the baked directions, each time as the sun.
 ///
 /// A leaf on the south side of a crown is lit from the south and dark from the north; a linear function holds
 /// exactly that, survives mip-mapping, and unlike a shadow lookup cannot land on the wrong leaf.
-fn sun_reach(tiles: &[Vec<Option<Resolved>>], depths: &[Vec<f32>], cell: usize, ss: usize, b: &Bounds, casters: &[&dyn Caster]) -> Vec<Vec<Vec4>> {
+fn sun_reach(tiles: &[Vec<Option<Resolved>>], depths: &[Vec<f32>], cell: usize, ss: usize, b: &Bounds, maps: &SunMaps) -> Vec<Vec<Vec4>> {
     let r = b.radius;
     let w = cell * ss;
-    let suns: Vec<_> = (0..GRID * GRID)
-        .filter(|k| (k % GRID + k / GRID).is_multiple_of(2))
-        .map(|k| cell_frame(k % GRID, k / GRID).2)
-        .collect();
-    let maps = SunMaps::new(b.center, r, &suns, casters.to_vec());
+    let suns = suns();
     let to_px = w as f32 * 0.5 / r;
     tiles
         .par_iter()

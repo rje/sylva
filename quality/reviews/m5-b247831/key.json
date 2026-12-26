@@ -1,0 +1,489 @@
+{
+ "commit": "b2478314988f968c70fa55ffacd108a2ecf54681",
+ "rule": "python random.Random(int(commit[:15],16)).sample(sorted(species of 1.0 minus exemplars minus fantasy), 20)",
+ "name": [
+  {
+   "image": "01",
+   "hash": "13a1152a5c903e69",
+   "species": "sunflower"
+  },
+  {
+   "image": "02",
+   "hash": "57bab564652c23ff",
+   "species": "date_palm"
+  },
+  {
+   "image": "03",
+   "hash": "0342eea279b16f18",
+   "species": "banana_plant"
+  },
+  {
+   "image": "04",
+   "hash": "f63193e1ff248a52",
+   "species": "amanita_mushroom",
+   "planted": "photo"
+  },
+  {
+   "image": "05",
+   "hash": "622026991b89c51c",
+   "species": "prickly_pear"
+  },
+  {
+   "image": "06",
+   "hash": "6b0242b6841d02b9",
+   "species": "pampas_grass"
+  },
+  {
+   "image": "07",
+   "hash": "3d73cfa56fb3c5bc",
+   "species": "olive_tree"
+  },
+  {
+   "image": "08",
+   "hash": "93d9d95b7e2e88a0",
+   "species": "reindeer_lichen"
+  },
+  {
+   "image": "09",
+   "hash": "2f2b057cc993abfa",
+   "species": "coconut_palm"
+  },
+  {
+   "image": "10",
+   "hash": "ea3a3b440f29d9bf",
+   "species": "stone_pine"
+  },
+  {
+   "image": "11",
+   "hash": "8171300454eadee9",
+   "species": "boxwood_hedge"
+  },
+  {
+   "image": "12",
+   "hash": "a44106def831e71a",
+   "species": "silver_birch"
+  },
+  {
+   "image": "13",
+   "hash": "9e317df9fc512110",
+   "species": "sphagnum_moss"
+  },
+  {
+   "image": "14",
+   "hash": "91c80acd48a2c31a",
+   "species": "fan_palm"
+  },
+  {
+   "image": "15",
+   "hash": "e956bebe14b73bfb",
+   "species": "saguaro_cactus",
+   "planted": "photo"
+  },
+  {
+   "image": "16",
+   "hash": "87540c53ebc6805b",
+   "species": "echeveria_rosette"
+  },
+  {
+   "image": "17",
+   "hash": "85ca773de673a09f",
+   "species": "yoshino_cherry"
+  },
+  {
+   "image": "18",
+   "hash": "b74ccba3cea37622",
+   "species": "wheat_clump"
+  },
+  {
+   "image": "19",
+   "hash": "082fe79d26d518b0",
+   "species": "black_alder"
+  },
+  {
+   "image": "20",
+   "hash": "9ebd6ddc5f9533c2",
+   "species": "bracken_fern"
+  },
+  {
+   "image": "21",
+   "hash": "b2619a530e36ba76",
+   "species": "sagebrush"
+  },
+  {
+   "image": "22",
+   "hash": "4044cef5a673a871",
+   "species": "english_oak",
+   "planted": "photo"
+  },
+  {
+   "image": "23",
+   "hash": "349d5984e528a649",
+   "species": "red_osier_dogwood"
+  }
+ ],
+ "defects": [
+  {
+   "image": "01",
+   "hash": "93d9d95b7e2e88a0",
+   "species": "reindeer_lichen",
+   "view": "plant"
+  },
+  {
+   "image": "02",
+   "hash": "3d73cfa56fb3c5bc",
+   "species": "olive_tree",
+   "view": "plant"
+  },
+  {
+   "image": "03",
+   "hash": "622026991b89c51c",
+   "species": "prickly_pear",
+   "view": "plant"
+  },
+  {
+   "image": "04",
+   "hash": "a44106def831e71a",
+   "species": "silver_birch",
+   "view": "plant"
+  },
+  {
+   "image": "05",
+   "hash": "afbf1026a1aff98d",
+   "species": "echeveria_rosette",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "06",
+   "hash": "85ca773de673a09f",
+   "species": "yoshino_cherry",
+   "view": "plant"
+  },
+  {
+   "image": "07",
+   "hash": "2f2b057cc993abfa",
+   "species": "coconut_palm",
+   "view": "plant"
+  },
+  {
+   "image": "08",
+   "hash": "b74ccba3cea37622",
+   "species": "wheat_clump",
+   "view": "plant"
+  },
+  {
+   "image": "09",
+   "hash": "bf3a48f8c0a8f4d4",
+   "species": "stone_pine",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "10",
+   "hash": "9e7d8f4fb07bce49",
+   "species": "silver_birch",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "11",
+   "hash": "082fe79d26d518b0",
+   "species": "black_alder",
+   "view": "plant"
+  },
+  {
+   "image": "12",
+   "hash": "a78198c3aaab93d4",
+   "species": "black_alder",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "13",
+   "hash": "009d22b5c65e8f25",
+   "species": "yoshino_cherry",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "14",
+   "hash": "c357153aec99d9ab",
+   "species": "sword_fern",
+   "view": "plant",
+   "planted": "untextured"
+  },
+  {
+   "image": "15",
+   "hash": "aabc333384d21df8",
+   "species": "boxwood_hedge",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "16",
+   "hash": "f56aa605da08d74a",
+   "species": "lantern_bush",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "17",
+   "hash": "b2619a530e36ba76",
+   "species": "sagebrush",
+   "view": "plant"
+  },
+  {
+   "image": "18",
+   "hash": "68ac1b719c32a59c",
+   "species": "reindeer_lichen",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "19",
+   "hash": "15d23c976a58aa36",
+   "species": "lantern_bush",
+   "view": "plant"
+  },
+  {
+   "image": "20",
+   "hash": "349d5984e528a649",
+   "species": "red_osier_dogwood",
+   "view": "plant"
+  },
+  {
+   "image": "21",
+   "hash": "88b570ef7910cae5",
+   "species": "fan_palm",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "22",
+   "hash": "2f3be556c862c6c5",
+   "species": "banana_plant",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "23",
+   "hash": "0342eea279b16f18",
+   "species": "banana_plant",
+   "view": "plant"
+  },
+  {
+   "image": "24",
+   "hash": "eb9fda8cb8927a08",
+   "species": "twisted_hollow_tree",
+   "view": "plant"
+  },
+  {
+   "image": "25",
+   "hash": "b6d146b3b4953b28",
+   "species": "giant_glowcap",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "26",
+   "hash": "9ebd6ddc5f9533c2",
+   "species": "bracken_fern",
+   "view": "plant"
+  },
+  {
+   "image": "27",
+   "hash": "18c936e37f81c5b0",
+   "species": "world_tree",
+   "view": "plant"
+  },
+  {
+   "image": "28",
+   "hash": "87540c53ebc6805b",
+   "species": "echeveria_rosette",
+   "view": "plant"
+  },
+  {
+   "image": "29",
+   "hash": "cdf89f7501402f2b",
+   "species": "prickly_pear",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "30",
+   "hash": "7e448719dd17fda8",
+   "species": "olive_tree",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "31",
+   "hash": "e5963153a753b97f",
+   "species": "sagebrush",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "32",
+   "hash": "91c80acd48a2c31a",
+   "species": "fan_palm",
+   "view": "plant"
+  },
+  {
+   "image": "33",
+   "hash": "6b0242b6841d02b9",
+   "species": "pampas_grass",
+   "view": "plant"
+  },
+  {
+   "image": "34",
+   "hash": "c2387366a53e3fec",
+   "species": "english_oak",
+   "view": "plant",
+   "planted": "floating"
+  },
+  {
+   "image": "35",
+   "hash": "8171300454eadee9",
+   "species": "boxwood_hedge",
+   "view": "plant"
+  },
+  {
+   "image": "36",
+   "hash": "806bd7ab3c77bef1",
+   "species": "date_palm",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "37",
+   "hash": "57bab564652c23ff",
+   "species": "date_palm",
+   "view": "plant"
+  },
+  {
+   "image": "38",
+   "hash": "7786a1a7a22ac7d2",
+   "species": "sphagnum_moss",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "39",
+   "hash": "2016454b553e052a",
+   "species": "twisted_hollow_tree",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "40",
+   "hash": "1af3a350a117ce1b",
+   "species": "saguaro_cactus",
+   "view": "bark_3m",
+   "planted": "torn"
+  },
+  {
+   "image": "41",
+   "hash": "ea3a3b440f29d9bf",
+   "species": "stone_pine",
+   "view": "plant"
+  },
+  {
+   "image": "42",
+   "hash": "da73997dc3c54848",
+   "species": "bracken_fern",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "43",
+   "hash": "511926e286f333f9",
+   "species": "coconut_palm",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "44",
+   "hash": "b8cba481d80b28ad",
+   "species": "world_tree",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "45",
+   "hash": "13a1152a5c903e69",
+   "species": "sunflower",
+   "view": "plant"
+  },
+  {
+   "image": "46",
+   "hash": "f0938ba7a0078018",
+   "species": "red_osier_dogwood",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "47",
+   "hash": "6ed52a49901bd012",
+   "species": "pampas_grass",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "48",
+   "hash": "9e317df9fc512110",
+   "species": "sphagnum_moss",
+   "view": "plant"
+  },
+  {
+   "image": "49",
+   "hash": "84676ab76603dabd",
+   "species": "giant_glowcap",
+   "view": "plant"
+  },
+  {
+   "image": "50",
+   "hash": "c67d7d37f61558cf",
+   "species": "sunflower",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "51",
+   "hash": "26aadc004209e24e",
+   "species": "wheat_clump",
+   "view": "leaf_3m"
+  }
+ ],
+ "brief": [
+  {
+   "image": "01",
+   "hash": "84676ab76603dabd",
+   "species": "giant_glowcap",
+   "options": [
+    "glass_thornbush",
+    "singing_reeds",
+    "giant_glowcap",
+    "twisted_hollow_tree",
+    "shelf_fungus_tower"
+   ],
+   "right": "C"
+  },
+  {
+   "image": "02",
+   "hash": "18c936e37f81c5b0",
+   "species": "world_tree",
+   "options": [
+    "twisted_hollow_tree",
+    "singing_reeds",
+    "alien_carpet",
+    "world_tree",
+    "lantern_bush"
+   ],
+   "right": "D"
+  },
+  {
+   "image": "03",
+   "hash": "15d23c976a58aa36",
+   "species": "lantern_bush",
+   "options": [
+    "tendril_shrub",
+    "glass_thornbush",
+    "lantern_bush",
+    "spore_shrub",
+    "shelf_fungus_tower"
+   ],
+   "right": "C"
+  },
+  {
+   "image": "04",
+   "hash": "eb9fda8cb8927a08",
+   "species": "twisted_hollow_tree",
+   "options": [
+    "lantern_bush",
+    "alien_umbrella_tree",
+    "twisted_hollow_tree",
+    "singing_reeds",
+    "world_tree"
+   ],
+   "right": "C"
+  }
+ ]
+}

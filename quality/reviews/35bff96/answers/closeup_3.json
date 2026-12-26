@@ -1,0 +1,171 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk, crown to root flare",
+    "what": "bark is pulled into long straight vertical lines, with no plates, cracks or grain"
+   }
+  ],
+  "worst": "bark smeared into vertical stripes"
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles on the branch in front of the trunk",
+    "what": "needles are broad flat pointed blades, like grass leaves, instead of thin stiff four-sided spruce needles"
+   }
+  ],
+  "worst": "flat blade-like needles"
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "round cushions the spines grow from",
+    "what": "cushions are smooth grey balls like modelling clay, where real ones are woolly and rough"
+   }
+  ],
+  "worst": "smooth clay-like balls at the spine bases"
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "white warts on all caps",
+    "what": "warts are hard-edged angular chunks with flat tops and vertical sides, like gravel, instead of soft flaky patches"
+   },
+   {
+    "kind": "plastic",
+    "where": "stems and bulbous bases",
+    "what": "stems look like smooth melted wax or plaster instead of fibrous, scaly flesh"
+   }
+  ],
+  "worst": "warts look like chips of stone stuck on the cap"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": "hard-edged black blotches on the stems and blades"
+ },
+ {
+  "image": "09",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "seams",
+    "where": "skin between the ribs on the right side of the trunk, upper half",
+    "what": "straight horizontal edges where lighter and darker green blocks meet abruptly"
+   }
+  ],
+  "worst": "straight-edged rectangular colour blocks on the skin"
+ },
+ {
+  "image": "12",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk and the side branch",
+    "what": "the same small bark patch repeats in a regular grid of rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "across the trunk at every repeat",
+    "what": "horizontal lines where each bark patch ends and the next begins cut through the ridges"
+   }
+  ],
+  "worst": "the same bark patch repeated in a grid"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "large leaf left of centre",
+    "what": "leaf has almost no lobes and ends in a long sharp point, where the real leaf has rounded lobes and a blunt tip"
+   }
+  ],
+  "worst": "the unlobed, sharply pointed leaf left of centre"
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles on the near hanging shoot at left",
+    "what": "needles are wide flat straps with blunt or cut-off ends, like small leaves, instead of thin spruce needles"
+   },
+   {
+    "kind": "plastic",
+    "where": "same near shoot at left",
+    "what": "needles are smooth, evenly coloured strips that look like cut plastic"
+   }
+  ],
+  "worst": "wide flat strap-like needles on the near shoot"
+ },
+ {
+  "image": "18",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "19",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "cushions at the base of the spines along the ribs",
+    "what": "cushions are smooth grey-brown lumps like modelling clay, without woolly or rough detail"
+   }
+  ],
+  "worst": "smooth clay-like lumps at the spine bases"
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

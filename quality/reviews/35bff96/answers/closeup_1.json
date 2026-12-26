@@ -1,0 +1,155 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk",
+    "what": "bark is stretched into long straight vertical lines from top to base, with no plates, cracks or cross breaks"
+   }
+  ],
+  "worst": "bark smeared into vertical barcode-like stripes"
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "the shoots in front of the trunk",
+    "what": "needles are broad flat pointed blades, more like small leaves than the slim, thick four-sided needles of spruce"
+   }
+  ],
+  "worst": "flat blade-like needles"
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "spine clusters along the ribs",
+    "what": "the pads the spines grow from are smooth, even grey-brown balls like moulded plastic or clay, not woolly"
+   }
+  ],
+  "worst": "smooth ball-like spine pads"
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "white warts on the caps",
+    "what": "warts are hard, angular, sharp-edged chunks like stone chips, not soft irregular flakes"
+   }
+  ],
+  "worst": "warts look like stone chips stuck on the cap"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "seams",
+    "where": "flat faces between the ribs, right half of the trunk, upper part",
+    "what": "straight horizontal edges where the green abruptly changes shade, making rectangular darker bands across the ribs"
+   }
+  ],
+  "worst": "straight horizontal edges between lighter and darker green bands"
+ },
+ {
+  "image": "12",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark plate repeats in regular rows and columns, like roof shingles"
+   },
+   {
+    "kind": "seams",
+    "where": "whole trunk",
+    "what": "horizontal break lines at every row where the bark cracks are cut off and do not continue"
+   }
+  ],
+  "worst": "the same bark patch repeated in a regular grid"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "large hanging shoot at the left",
+    "what": "needles are wide flat strips with blunt, angular cut-off ends, not slim pointed four-sided spruce needles"
+   }
+  ],
+  "worst": "wide flat strap-like needles on the near shoot"
+ },
+ {
+  "image": "18",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "19",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "spine pads along the ribs",
+    "what": "the pads are smooth, softly shiny brown lumps like moulded plastic or clay, without wool or fine detail"
+   }
+  ],
+  "worst": "smooth moulded-looking spine pads"
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

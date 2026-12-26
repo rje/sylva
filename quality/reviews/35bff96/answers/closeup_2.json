@@ -1,0 +1,160 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk",
+    "what": "bark is smeared into continuous vertical stripes from top to root flare, with no plates or cracks"
+   }
+  ],
+  "worst": "bark is only stretched vertical stripes"
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles on the shoots in front",
+    "what": "needles are broad, flat, blade-like strips instead of slim, stiff four-sided needles"
+   }
+  ],
+  "worst": "flat grass-like needles"
+ },
+ {
+  "image": "06",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "white warts on the caps",
+    "what": "warts are hard angular blocks with sheer sides, like stone chips, not soft flaky patches"
+   },
+   {
+    "kind": "plastic",
+    "where": "stems and bulbs",
+    "what": "smooth, waxy surface like melted candle wax, without fibres"
+   }
+  ],
+  "worst": "warts look like stone chips stuck on the cap"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "seams",
+    "where": "right-hand ribs of the trunk, upper half and middle",
+    "what": "straight horizontal lines across the skin where the green tone changes abruptly"
+   }
+  ],
+  "worst": "hard horizontal lines across the skin"
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaflets of the fronds, centre and right",
+    "what": "leaflets are narrow, wavy and crumpled with coarse uneven edges; the real ones are flat, straight blades with fine teeth"
+   }
+  ],
+  "worst": "crumpled, wavy leaflets"
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark patch repeats in regular rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "whole trunk",
+    "what": "horizontal joint lines between the rows of repeated patches"
+   }
+  ],
+  "worst": "bark patch repeated like a grid of shingles"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "large shoot at the left",
+    "what": "needles are wide flat straps with blunt, angular cut ends instead of slim pointed needles"
+   }
+  ],
+  "worst": "wide flat strap-like needles on the near shoot"
+ },
+ {
+  "image": "18",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "19",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "spine cushions along the ribs",
+    "what": "cushions are smooth grey-brown knobs like modelling clay, without wool or bristles"
+   }
+  ],
+  "worst": "smooth clay-like knobs at the base of the spines"
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

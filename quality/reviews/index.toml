@@ -31,3 +31,9 @@ commit = "b247831"
 state = "complete"
 only = ["name", "variety", "defects", "closeup"]
 note = "Fifth batch, three days of work after the fourth. Twelve new reviewers and one for the second look; all planted faults seen. Variety, name and defects pass. Close-ups fail on one fault: the bare green skin of the saguaro looks like painted plastic. Drawn in three runs. The first stopped at the close-ups because the photo of oak bark was not there; name and defects were drawn again to get their key, and those pictures are byte for byte the ones the reviewers saw."
+
+[[batch]]
+commit = "35bff96"
+state = "complete"
+only = ["closeup"]
+note = "Close-ups again after the new saguaro skin. Three new reviewers and one new for the second look; both planted faults seen. Three faults: straight edges across the saguaro's ribs, warts of the fly agaric like chips of stone, and needles cut off square on a spruce shoot close to the eye."
