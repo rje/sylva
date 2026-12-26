@@ -13,7 +13,8 @@ fn main() -> anyhow::Result<()> {
                 let on = a.wind.organ(k);
                 go(on.row, if a.prototypes[a.graph.organs.proto_id[k].0 as usize].stem.is_some() { 1.0 } else { on.g })
             });
-            let far = body.chain(parts).fold(0.0, f32::max);
+            // Leaves flutter on top of that.
+            let far = body.chain(parts).fold(0.0, f32::max) + if a.wind.is_still() { 0.0 } else { a.wind.stroke };
             (far / a.graph.height().max(0.01), a.wind.rows.len(), format!("{} ({})", r.id, r.family))
         })
         .collect();
