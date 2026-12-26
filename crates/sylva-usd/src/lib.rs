@@ -3341,6 +3341,7 @@ mod tests {
     fn phase0_usd_spike_roundtrips_and_passes_usdchecker() {
         let asset = dummy_asset();
         let recipe = SpeciesRecipe {
+            recipe_version: 1,
             patch: None,
             id: "spike_oak".into(),
             display_name: "Spike Oak".into(),
@@ -3359,7 +3360,7 @@ mod tests {
                 self_prune_light: 0.2, trunk_lean: [0.0; 3], pendulous_whips: 0.0,
                 whip_length: 2.0, exposed_roots: 4,
             },
-            bark: BarkParams { scan: None, blocks: 13, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
+            bark: BarkParams { scan: None, blocks: 13, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
                 style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.08, 0.06, 0.04], upper_color: [0.22, 0.18, 0.14],
                 upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,
@@ -3510,6 +3511,7 @@ mod tests {
             uses_alpha_cards: false,
         });
         let recipe = SpeciesRecipe {
+            recipe_version: 1,
             patch: None,
             id: "spike_lod".into(),
             display_name: "Spike LOD".into(),
@@ -3528,7 +3530,7 @@ mod tests {
                 self_prune_light: 0.2, trunk_lean: [0.0; 3], pendulous_whips: 0.0,
                 whip_length: 2.0, exposed_roots: 4,
             },
-            bark: BarkParams { scan: None, blocks: 13, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115],
+            bark: BarkParams { scan: None, blocks: 13, wood_color: [0.56, 0.39, 0.22], heart_color: [0.40, 0.235, 0.115], peel: Vec::new(),
                 style: BarkStyle::FurrowedOak, base_color: [0.2, 0.16, 0.12],
                 crevice_color: [0.08, 0.06, 0.04], upper_color: [0.22, 0.18, 0.14],
                 upper_transition_t: 0.5, roughness: 0.9, displacement_amp: 0.02,

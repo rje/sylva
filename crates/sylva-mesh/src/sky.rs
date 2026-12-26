@@ -248,13 +248,15 @@ pub(crate) fn measure(asset: &mut GeneratedAsset) -> Measured {
     let org = &asset.graph.organs;
     // The parts of ground cover are whole plants: too many points to measure one by one.
     let few = org.len() <= FEW && asset.graph.patch.is_none();
-    let (grid, on_organs) = if few { (None, Vec::new()) } else { let (g, o) = Grid::measure(asset, &scene, &sky); (Some(g), o) };
+    let (grid, mut on_organs) = if few { (None, Vec::new()) } else { let (g, o) = Grid::measure(asset, &scene, &sky); (Some(g), o) };
     let placed = |k: usize| (0..org.len()).filter(move |i| org.proto_id[*i].0 as usize == k);
     let mut on_parts = Vec::new();
+    // Of few parts each is measured by itself: the light all its points get together, and what they would get on the mean one.
+    let mut own_light = vec![(0.0f32, 0.0f32); if few { org.len() } else { 0 }];
     for (k, p) in asset.prototypes.iter().enumerate() {
         // Many instances share these points: keep how the light falls off along the part, here averaged over some of them.
         let total = placed(k).count();
-        let some: Vec<usize> = placed(k).step_by(total.div_ceil(24).max(1)).collect();
+        let some: Vec<usize> = placed(k).step_by(if few { 1 } else { total.div_ceil(24).max(1) }).collect();
         let along = |m: &MeshData| -> Vec<f32> {
             let Some(grid) = &grid else { return Vec::new() };
             m.positions.par_iter().map(|q| some.iter().map(|i| grid.at(org.matrix(*i).transform_point3(*q)).w).sum()).collect()
@@ -273,14 +275,20 @@ pub(crate) fn measure(asset: &mut GeneratedAsset) -> Measured {
                 for i in &some {
                     let own = solid(m, Affine3A::from_mat4(org.matrix(*i)));
                     sum.iter_mut().zip(&own).for_each(|(s, o)| *s += o.2);
+                    own_light[*i].0 += own.iter().map(|o| o.2).sum::<f32>();
                     points.extend(own);
                 }
+                let mean = sum.iter().sum::<f32>() / some.len() as f32;
+                some.iter().for_each(|i| own_light[*i].1 += mean);
                 sum.iter().map(|s| Vec4::W * (s / some.len() as f32)).collect()
             }
         }));
     }
     for (p, [wood, foliage, accent]) in asset.prototypes.iter_mut().zip(on_parts) {
         (p.wood.sky, p.foliage.sky, p.accent.sky) = (wood, foliage, accent);
+    }
+    if few {
+        on_organs = own_light.iter().map(|(own, mean)| Vec4::W * if *mean > 0.0 { own / mean } else { 1.0 }).collect();
     }
     asset.graph.organs.sky = on_organs;
 
@@ -403,6 +411,32 @@ mod tests {
             .reduce(|| [0.0; 5], |a, b| std::array::from_fn(|k| a[k] + b[k]));
         println!("{id}: front {:.3} of {:.3}, back {:.3} of {:.3}", sums[1] / sums[0], sums[2] / sums[0], sums[3] / sums[0], sums[4] / sums[0]);
         [sums[1] / sums[2], sums[3] / sums[4]]
+    }
+
+    /// Leaves of one kind, some open to the sky and some deep in the plant: each as bright as its simplified self in a detail level.
+    #[test]
+    fn each_of_a_few_parts_has_its_own_light() {
+        let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../recipes/banana_plant.toml")).unwrap();
+        let mut opts = crate::MeshOptions::hero_with_tex(64);
+        opts.lods = false;
+        let graph = sylva_growth::grow_plant(&recipe, recipe.default_seed, recipe.age, sylva_core::Season::Summer);
+        let mut asset = crate::mesh_plant(graph, &recipe, sylva_core::Season::Summer, opts, 0.0);
+        let measured = measure(&mut asset);
+        let org = &asset.graph.organs;
+        assert!(org.len() <= FEW && org.sky.len() == org.len());
+        let (mut spread, mut from) = ((f32::MAX, 0.0f32), asset.skeleton_mesh.positions.len());
+        let mut one = crate::lod::whole_mesh(&asset);
+        measured.onto(&mut one, false);
+        for i in 0..org.len() {
+            let p = &asset.prototypes[org.proto_id[i].0 as usize];
+            let own: Vec<f32> = [&p.wood, &p.foliage, &p.accent].into_iter().flat_map(|m| m.sky.iter().map(|s| s.w * org.sky[i].w)).collect();
+            let far: f32 = one.sky[from..from + own.len()].iter().map(|s| s.w).sum();
+            from += own.len();
+            let near: f32 = own.iter().sum();
+            assert!((near / far - 1.0).abs() < 0.05, "part {i}: {near} on the plant, {far} in the level");
+            spread = (spread.0.min(org.sky[i].w), spread.1.max(org.sky[i].w));
+        }
+        assert!(spread.1 > 1.5 * spread.0, "{spread:?}");
     }
 
     #[test]

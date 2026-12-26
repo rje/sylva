@@ -427,7 +427,7 @@ pub(crate) fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
     if n == 0 {
         for proto in &asset.prototypes {
             for (mat, m) in [&proto.wood, &proto.foliage, &proto.accent].into_iter().enumerate() {
-                append_placed(&mut full, m, Mat4::IDENTITY, Placed::default(), mat as u8, [0; 2]);
+                append_placed(&mut full, m, Mat4::IDENTITY, Vec3::ONE, Placed::default(), mat as u8, [0; 2]);
             }
         }
     }
@@ -449,10 +449,11 @@ pub(crate) fn body_with(asset: &GeneratedAsset, organs: &[usize]) -> MeshData {
     let org = &asset.graph.organs;
     for &oi in organs {
         let Some(proto) = asset.prototypes.get(org.proto_id[oi].0 as usize) else { continue };
+        let tint = org.seasonal_tint.get(oi).map_or(Vec3::ONE, |t| sylva_core::instance_tint(*t));
         let b0 = if org.bone_id[oi].is_valid() { org.bone_id[oi].0 } else { 0 };
         let p0 = asset.graph.skeleton.parents.get(b0 as usize).copied().filter(|&p| p >= 0).map_or(b0, |p| p as u16);
         for (mat, m) in [&proto.wood, &proto.foliage, &proto.accent].into_iter().enumerate() {
-            append_placed(&mut full, m, org.matrix(oi), asset.wind.organ(oi), mat as u8, [b0, p0]);
+            append_placed(&mut full, m, org.matrix(oi), tint, asset.wind.organ(oi), mat as u8, [b0, p0]);
         }
     }
     full
@@ -481,14 +482,14 @@ pub(crate) fn firm_body(asset: &GeneratedAsset) -> std::borrow::Cow<'_, MeshData
     if own.is_empty() { std::borrow::Cow::Borrowed(&asset.skeleton_mesh) } else { std::borrow::Cow::Owned(body_with(asset, &own)) }
 }
 
-fn append_placed(dst: &mut MeshData, src: &MeshData, xf: Mat4, how: Placed, mat_id: u8, bones: [u16; 2]) {
+fn append_placed(dst: &mut MeshData, src: &MeshData, xf: Mat4, tint: Vec3, how: Placed, mat_id: u8, bones: [u16; 2]) {
     let base = dst.positions.len() as u32;
     let nrm_mat = glam::Mat3::from_mat4(xf);
     for i in 0..src.positions.len() {
         dst.positions.push(xf.transform_point3(src.positions[i]));
         dst.normals.push((nrm_mat * src.normals[i]).normalize_or(Vec3::Y));
         dst.uvs.push(src.uvs.get(i).copied().unwrap_or(Vec2::ZERO));
-        dst.colors.push(src.colors.get(i).copied().unwrap_or(Vec3::ONE));
+        dst.colors.push(src.colors.get(i).copied().unwrap_or(Vec3::ONE) * tint);
         dst.wind_weights.push(src.wind_weights.get(i).copied().unwrap_or(0.0));
         dst.wind.push(how.vertex(src.wind.get(i).copied().unwrap_or_default()));
         dst.mat_ids.push(mat_id);

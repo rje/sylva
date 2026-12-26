@@ -226,6 +226,7 @@ mod tests {
 
     fn test_recipe(solver: GrowthSolver) -> SpeciesRecipe {
         SpeciesRecipe {
+            recipe_version: 1,
             id: "test".into(),
             display_name: "Test".into(),
             family: "broadleaf".into(),
