@@ -1,0 +1,73 @@
+[
+ {
+  "image": "01",
+  "faults": []
+ },
+ {
+  "image": "02",
+  "faults": []
+ },
+ {
+  "image": "03",
+  "faults": []
+ },
+ {
+  "image": "04",
+  "faults": []
+ },
+ {
+  "image": "05",
+  "faults": [
+   {
+    "kind": "untextured",
+    "x": 0.48,
+    "y": 0.5,
+    "what": "all the fronds are blown-out, almost pure white with no leaf colour or detail; only the stems and crown base look textured"
+   }
+  ]
+ },
+ {
+  "image": "06",
+  "faults": []
+ },
+ {
+  "image": "07",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.48,
+    "y": 0.085,
+    "what": "the top clump of foliage hangs in the sky above the crown, with a clear band of sky below it and no branch carrying it"
+   }
+  ]
+ },
+ {
+  "image": "08",
+  "faults": []
+ },
+ {
+  "image": "09",
+  "faults": []
+ },
+ {
+  "image": "10",
+  "faults": [
+   {
+    "kind": "floating",
+    "x": 0.5,
+    "y": 0.395,
+    "what": "the cactus stem ends in a flat cut high above the ground, so the plant hangs in the air with its lower stem missing"
+   },
+   {
+    "kind": "floating",
+    "x": 0.53,
+    "y": 0.403,
+    "what": "spine clusters hang in the air just below the cut end, attached to nothing"
+   }
+  ]
+ },
+ {
+  "image": "11",
+  "faults": []
+ }
+]

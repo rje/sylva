@@ -1,0 +1,143 @@
+[
+ {
+  "image": "01",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaflets on most fronds, clearest on the drooping frond at bottom centre and the upright frond at top centre-left",
+    "what": "leaflets are limp, wavy straps with coarse ragged edges and some blunt cut-off ends, instead of stiff blades tapering to a point with fine even teeth"
+   }
+  ],
+  "worst": "ragged, wavy leaflet edges"
+ },
+ {
+  "image": "02",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "the pads the spines grow from, down the central rib",
+    "what": "spine pads are smooth grey-brown balls that look like modelled clay with spines stuck in, not rough dark woolly pads"
+   }
+  ],
+  "worst": "smooth clay-like balls at the base of the spines"
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": "bark relief is soft and lumpy, without the crisp raised flakes of the photo"
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "stems and stem bases, clearest on the front mushroom and the small one behind it",
+    "what": "white stems look like melted, dripped candle wax instead of dry fibrous flesh with torn scales"
+   }
+  ],
+  "worst": "waxy, melted-looking stems"
+ },
+ {
+  "image": "06",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "large leaves at bottom centre and right",
+    "what": "lobes are shallow and angular with pointed corners and square-cut tips, where the real leaf has deep, evenly rounded lobes"
+   }
+  ],
+  "worst": "angular, shallow leaf lobes"
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk",
+    "what": "bark is stretched into continuous lines running the full length of the trunk, with no plates, cracks or cross breaks"
+   }
+  ],
+  "worst": "bark smeared into long parallel stripes"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "18",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "19",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark patch repeats in a regular grid of rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "whole trunk, at the edge of each repeated row",
+    "what": "hard horizontal lines where one bark patch stops and the next begins"
+   }
+  ],
+  "worst": "the same bark patch repeated in a grid"
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

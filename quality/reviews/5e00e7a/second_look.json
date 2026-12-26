@@ -1,0 +1,9 @@
+[
+{"image":"01","kind":"wrong_shape","real":false,"why":"Leaflets are a bit wavy and coarsely toothed, but the plant reads at once as a natural fern; the difference from the real leaflet needs the photograph."},
+{"image":"02","kind":"wrong_shape","real":false,"why":"The spine cushions are indeed smooth grey-brown knobs, but they are small, sit behind the spines and look plausible on a cactus; knowing they should be dark and woolly takes a trained eye or the photograph."},
+{"image":"05","kind":"plastic","real":false,"why":"Stems are smooth and slightly waxy at the base, but they are matt white with fibres, stains and warts and read as mushroom flesh; a player would not find them fake."},
+{"image":"12","kind":"wrong_shape","real":false,"why":"Lobes are shallower and more angular than in the photograph and a few tips are blunt, but the leaves still read as natural oak leaves without a comparison."},
+{"image":"14","kind":"streaks","real":true,"why":"The whole trunk is covered in unbroken parallel lines from bottom to top, like a smeared barcode; it does not look like bark and is obvious at a glance."},
+{"image":"19","kind":"seams","real":true,"why":"Hard horizontal breaks cut the furrows at even heights all the way up the trunk, so it looks like stacked rows of shingles; easily seen when stopping in front of it."},
+{"image":"19","kind":"tiling","real":true,"why":"The same small bark patch repeats many times in a regular grid over the whole trunk; it is obvious at a glance and looks fake."}
+]

@@ -1,0 +1,68 @@
+{
+ "commit": "5e00e7a",
+ "defects": [
+  {
+   "image": "01",
+   "hash": "accd41bf9531a881",
+   "species": "twisted_hollow_tree",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "02",
+   "hash": "b3d69383825de69d",
+   "species": "prickly_pear",
+   "view": "plant"
+  },
+  {
+   "image": "03",
+   "hash": "9c381cbce1b4ccca",
+   "species": "sitka_spruce",
+   "view": "plant"
+  },
+  {
+   "image": "04",
+   "hash": "9dd8cfa1cb56cab2",
+   "species": "sitka_spruce",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "05",
+   "hash": "c357153aec99d9ab",
+   "planted": "untextured"
+  },
+  {
+   "image": "06",
+   "hash": "c5ece157e5df460d",
+   "species": "black_spruce",
+   "view": "plant"
+  },
+  {
+   "image": "07",
+   "hash": "c2387366a53e3fec",
+   "planted": "floating"
+  },
+  {
+   "image": "08",
+   "hash": "e2c66dfabcac6d71",
+   "species": "black_spruce",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "09",
+   "hash": "3b53068e5dc0c341",
+   "species": "prickly_pear",
+   "view": "leaf_3m"
+  },
+  {
+   "image": "10",
+   "hash": "1af3a350a117ce1b",
+   "planted": "torn"
+  },
+  {
+   "image": "11",
+   "hash": "fa199282e304d302",
+   "species": "twisted_hollow_tree",
+   "view": "plant"
+  }
+ ]
+}

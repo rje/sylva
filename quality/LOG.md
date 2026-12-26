@@ -549,8 +549,8 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 |---|---|
 | M1 | Closed: gates 1 to 4 |
 | M2, M3 | Closed on 23 and 24 December with known flaws |
-| M4 | Gates 4, 5, 7, 9, 10 and 12 pass (5, 7 and 9 by fresh reviewers on the six exemplars, 26 December). Gate 6 misses for some far levels. Gate 20 fails: see the reviews of 26 December below |
-| M5 | 530 species with clean geometry (60 asked for). Fresh reviewers named 97% of a sample of 20 right; the two defects they found are corrected |
+| M4 | Gates 4, 5, 7, 9, 10 and 12 pass (5, 7 and 9 by fresh reviewers on the six exemplars, 26 December). Gate 20 passes at commit 5e00e7a. Gate 6 misses for some far levels |
+| M5 | Closed on 26 December, on a sample: 530 species with clean geometry (60 asked for), fresh reviewers named 97% of 20 right; the two defects they found are corrected and were not found again |
 | M6 | Closed: gate 16 (table of the 60 species, 25 December), 17 and 18 |
 | M7 | The clean copy works. The full gates run there once M4 and M5 are closed |
 
@@ -588,8 +588,10 @@ Tests pass (304 s). Geometry of the 60 at a glance: as before, 5 of 57 with faul
   Sitka spruce had 300 needles 3 mm wide on a metre of shoot; it now has 1,050 of 1.7 mm. Judged by eye against its description, not measured.
 - M5, a sample of 20 species drawn by the commit's hash from the 60, without the exemplars, and the four fantasy plants (`quality/reviews/m5-b247831/`): **58 of 60 names right (97%)**, each species by at least two of three. The two misses: boxwood hedge as privet, black alder as black locust.
   Fantasy plants matched to their brief among five: 9 of 12 as written down. For the lantern bush all three wrote a wrong letter beside a description of the right brief ("one big closed lantern at its tip"), and named the right one when asked again; that answer came after the question and is not in the files.
-  Defects: two in 48 pictures, all three planted ones seen. The second trunk of the prickly pear stood on the rim of its cut foot, and the neck of the twisted hollow tree ended in a ledge. Both corrected, not reviewed since.
+  Defects: two in 48 pictures, all three planted ones seen. The second trunk of the prickly pear stood on the rim of its cut foot, and the neck of the twisted hollow tree ended in a ledge. Both corrected. One new reviewer saw both plants again among three planted faults (`again/`): nothing named on them, nor on Sitka and black spruce with their new needles; all planted ones seen.
 - Stems that lean now go into the ground until their whole rim is under it (all plants built from parts).
 - Twisted hollow tree: the trunk comes in to the middle before it widens, and the ridges of the legs sink sooner. Gate 4 at a glance: 1 → 0 of 36 plants with a fault. Fly agaric, prickly pear and Norway spruce have none either.
 - Impostors: each of the 64 baked views now gets a brightness and one more light term of its own, fitted over 32 suns to what the screen shows. Over 42 looks, those more than 12% off: hazel 10 → 1, rosemary 16 → 11; agave now 0. Average brightness of the hazel 0.99 → 1.00, of the rosemary 0.92 → 0.94. The rosemary's still misses.
 - Unreal importer: petals get a material of their own that passes light (`accent_through`). Written without Unreal at hand: **not run**.
+- **Close-ups a fourth time, commit 5e00e7a: gate 20 passes.** No fault confirmed over 18 pictures, both planted ones seen by all three. The Norway spruce has no report left. A majority still named four things that the second look judged not to matter to a player: wavy fern leaflets with coarse teeth, smooth spine pads on the saguaro, waxy fly agaric stems, shallow lobes on the oak leaf.
+- English oak, after that review: the leaf was drawn narrower than the pressed leaves it comes from (width to length 0.52, theirs 0.51 to 0.59, on average 0.56). It is now 108 x 61 mm instead of 122 x 63, with 134 leaves on a twig instead of 118. Individuals no longer go past the 64 mm of the reference. **Not reviewed since.**

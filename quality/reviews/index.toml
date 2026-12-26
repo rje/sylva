@@ -43,3 +43,9 @@ commit = "21c01aa"
 state = "complete"
 only = ["closeup"]
 note = "Close-ups a third time. Three new reviewers and one new for the second look; both planted faults seen. One fault: a spruce twig close to the eye has broad, flat needles like bamboo leaves."
+
+[[batch]]
+commit = "5e00e7a"
+state = "complete"
+only = ["closeup"]
+note = "Close-ups a fourth time, three new reviewers and one new for the second look; both planted faults seen by all. No fault confirmed. Named by a majority but judged not to matter to a player: fern leaflets, saguaro spine pads, waxy fly agaric stems, oak leaf lobes."
