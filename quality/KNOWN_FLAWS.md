@@ -14,8 +14,8 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Silk floss tree** stands still in the wind.
 - **Tufts in the wind:** feet of `lavender` stalks part from the wood by 1 mm; cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.
-- **Geometry, 14 of 533 species** (one plant of each, 26 December 2026). Loose parts: `forest_floor_debris`, `crystal_tree`, `cashew_tree`, `hardy_fuchsia` (its flowers), `ember_tree`, `honey_fungus`, `alien_carpet`,
-  `velvet_shank`, `golden_barrel_cactus`. Limbs with a visible foot: `twisted_hollow_tree`, `world_tree`, `live_oak`. Edges shared by three faces: `mountain_avens`.
+- **Geometry, 3 of 533 species** (one plant of each, 26 December 2026). `forest_floor_debris`: leaves lie on leaves, and the check looks for what holds each one only at its foot; to the eye it is fine.
+  `live_oak`: a joint that looks natural close up. `crystal_tree`: two edges shared by four faces, in 2 of 36 plants.
 - **Detail levels, seen on a sample of ten** (26 December 2026): `english_ivy` 0.62 to 1.38 of the full plant's brightness when light grazes the wall; `giant_bamboo` LOD3 0.78; `silver_birch` LOD3 thin from above
   (coverage 0.84). Impostors: `agave` 1.17, `common_hazel` 0.84, `common_reed` 0.83. **Meadow grass** LOD2 covers 1.14 of the full plant from one side (limit 1.12).
 - **Wind, seen on a sample of 13:** leaflets of the `fan_palm` stretch by 23% and those of the `coconut_palm` by 6.5% in the most extreme pose; some fronds of the coconut palm come 8 pixels loose. **Norway spruce:** 1.5 pixels at a change of level.

@@ -1,4 +1,4 @@
-//! Close views of one spot of a plant from four sides: `-- out.png recipe.toml seed-step x y z metres`, leaves left out.
+//! Close views of one spot of a plant from four sides: `-- out.png recipe.toml seed-step x y z metres`, leaves left out unless `leaves` follows.
 use glam::Vec3;
 use sylva_core::{MeshData, SpeciesRecipe};
 use sylva_mesh::MeshOptions;
@@ -6,11 +6,13 @@ use sylva_render::{Camera, RenderSceneSettings, Representation, SylvaRenderer};
 
 fn main() -> anyhow::Result<()> {
     let v: Vec<String> = std::env::args().skip(1).collect();
-    anyhow::ensure!(v.len() == 7, "out.png recipe.toml seed-step x y z metres");
+    anyhow::ensure!(v.len() == 7 || v.len() == 8, "out.png recipe.toml seed-step x y z metres [leaves]");
     let r = SpeciesRecipe::from_toml(&std::fs::read_to_string(&v[1])?)?;
-    let f: Vec<f32> = v[2..].iter().map(|x| x.parse()).collect::<Result<_, _>>()?;
+    let f: Vec<f32> = v[2..7].iter().map(|x| x.parse()).collect::<Result<_, _>>()?;
     let mut a = sylva_verify::generate_as(&r, r.default_seed + f[0] as u64 * 7919, r.season, MeshOptions::hero_with_tex(512).without_lods());
-    a.prototypes.iter_mut().for_each(|p| (p.foliage, p.accent) = (MeshData::default(), MeshData::default()));
+    if v.len() == 7 {
+        a.prototypes.iter_mut().for_each(|p| (p.foliage, p.accent) = (MeshData::default(), MeshData::default()));
+    }
     let ren = SylvaRenderer::new_headless()?;
     let gpu = ren.upload_asset(&a);
     let (at, px) = (Vec3::new(f[1], f[2], f[3]), 480u32);

@@ -190,7 +190,8 @@ fn file(i: usize, n: usize, s: &ForbStem, foot: f32, rng: &mut LineageRng) -> (V
 /// A stem that creeps over the ground.
 fn runner(m: &mut MeshData, look: &Look, foot: f32, i: usize, radius: f32, rng: &mut LineageRng) {
     let mut a = i as f32 * GOLDEN + rng.range(-0.3, 0.3);
-    let mut p = Vec3::ZERO;
+    // Each starts a little further out than the last. Two of them starting as one would share their first ring.
+    let mut p = Vec3::new(a.sin(), 0.0, a.cos()) * (radius * 0.4 * (i + 1) as f32);
     let steps = 14;
     let mut pts = vec![];
     for _ in 0..=steps {

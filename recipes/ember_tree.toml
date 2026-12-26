@@ -80,7 +80,7 @@ stretch = true
 length = 3.7
 width = 0.50
 uneven = 0.5
-profile = [[0.0, 0.0], [1.0, 0.0], [0.92, 0.2], [0.90, 0.6], [0.88, 0.93], [0.97, 0.975], [1.0, 0.99], [0.92, 1.0], [0.62, 0.995], [0.56, 0.98], [0.54, 0.85], [0.0, 0.84]]
+profile = [[0.0, 0.0], [1.0, 0.0], [0.92, 0.2], [0.90, 0.6], [0.88, 0.93], [0.97, 0.975], [1.0, 0.99], [0.92, 1.0], [0.62, 0.995], [0.56, 0.98], [0.54, 0.905], [0.0, 0.90]]
 curl = [-5, 5]
 lumps = [0.05, 4]
 furrows = [0.016, 0]
@@ -93,8 +93,8 @@ tip_from = 0.92
 mottle = 0.5
 grows = [
   { part = "coals", from = 0.90, to = 0.90, sink = 1.0, jitter = 0.0 },
-  { part = "plume", arrange = "whorl", count = [[11, 12]], from = 0.955, to = 0.955, lean = [20, 34], sink = 0.12, jitter = 0.9 },
-  { part = "plume", arrange = "whorl", count = [[9, 11]], from = 0.965, to = 0.965, rise = [38, 74], compass = 1, sink = 0.12, jitter = 0.9 },
+  { part = "plume", arrange = "whorl", count = [[11, 12]], from = 0.955, to = 0.955, lean = [20, 34], sink = 0.02, jitter = 0.9 },
+  { part = "plume", arrange = "whorl", count = [[9, 11]], from = 0.965, to = 0.965, rise = [38, 74], compass = 1, sink = 0.02, jitter = 0.9 },
 ]
 
 [[assembly.part]]
@@ -106,7 +106,7 @@ length = 2.6
 width = 0.44
 uneven = 1.0
 stretch = true
-profile = [[0.0, 0.0], [1.0, 0.0], [0.92, 0.2], [0.90, 0.6], [0.88, 0.93], [0.97, 0.975], [1.0, 0.99], [0.92, 1.0], [0.62, 0.995], [0.56, 0.98], [0.54, 0.85], [0.0, 0.84]]
+profile = [[0.0, 0.0], [1.0, 0.0], [0.92, 0.2], [0.90, 0.6], [0.88, 0.93], [0.97, 0.975], [1.0, 0.99], [0.92, 1.0], [0.62, 0.995], [0.56, 0.98], [0.54, 0.905], [0.0, 0.90]]
 seek = 1.5
 curl_at = [0.0, 0.4]
 lumps = [0.05, 4]
@@ -120,8 +120,8 @@ tip_from = 0.92
 mottle = 0.5
 grows = [
   { part = "coals", from = 0.90, to = 0.90, sink = 1.0, jitter = 0.0, size = [0.95, 0.95] },
-  { part = "plume", arrange = "whorl", count = [[8, 10]], from = 0.945, to = 0.945, lean = [20, 34], sink = 0.12, jitter = 0.9 },
-  { part = "plume", arrange = "whorl", count = [[8, 10]], from = 0.96, to = 0.96, rise = [38, 74], compass = 1, sink = 0.12, jitter = 0.9 },
+  { part = "plume", arrange = "whorl", count = [[8, 10]], from = 0.945, to = 0.945, lean = [20, 34], sink = 0.02, jitter = 0.9 },
+  { part = "plume", arrange = "whorl", count = [[8, 10]], from = 0.96, to = 0.96, rise = [38, 74], compass = 1, sink = 0.02, jitter = 0.9 },
 ]
 
 # The glow deep in a mouth, painted: Sylva has no light of its own.

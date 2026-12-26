@@ -231,3 +231,7 @@ Limits unchanged in all three.
   measures from the bark. Pictures from before cannot be compared with later ones. What ends in the ground is a root or a leg and does not count.
 - **Gate 15, tufts:** a leaf is compared first with what it touches on its own row of the wind table, and only then with whatever else is near. Straws that pass close to each other had counted as torn.
 - **Gate 15, standing still:** for a plant that rocks about its foot the farthest point counts. Such plants have no line to follow and had been reported as standing still.
+- **Gate 4, loose parts, four corrections.** (1) What holds a part was only looked for in plants with few parts; `hardy_fuchsia` (34,123 "loose" flowers and leaves) and `cashew_tree` were over that number and failed without having
+  been looked at. Parts are now found by place, for any number. (2) A plant of parts without moving limbs has one stand-in branch, and every part was taken for a twig on it, which may not rest on another part
+  (`honey_fungus`). (3) A part whose foot is inside it, because it is sunk into what carries it, counted as loose by itself (`golden_barrel_cactus`, `alien_carpet`). (4) In a plant of parts, one that touches the ground
+  anywhere is held. Gate 1 still judges 320 of 320 planted cases correctly.

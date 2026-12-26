@@ -362,8 +362,13 @@ pub fn on_ground(tol: f32) -> impl Fn(&Tri) -> bool {
     move |t| t.iter().any(|p| p.y <= tol)
 }
 
-pub fn at_origin(tol: f32) -> impl Fn(&Tri) -> bool {
-    move |t| crate::bvh::closest_on_triangle(Vec3::ZERO, t).length() <= tol
+/// Whether a triangle is at the foot of its part. A part that is sunk into what carries it has its foot inside, so there the nearest counts.
+pub fn at_origin(m: &MeshData, tol: f32) -> impl Fn(&Tri) -> bool + use<> {
+    let all: Vec<Tri> = tris(m).collect();
+    let bvh = Bvh::new(&all);
+    let sunk = !all.is_empty() && bvh.inside(&all, Vec3::ZERO, |_| true);
+    let near = bvh.nearest(&all, Vec3::ZERO).filter(|_| sunk).map_or(tol, |n| tol.max(n.2 * 1.001));
+    move |t| crate::bvh::closest_on_triangle(Vec3::ZERO, t).length() <= near
 }
 
 /// The parts that stand by themselves, each a model of its own: the stems of a vine, a side shoot. They join on to each other, so what
@@ -404,8 +409,7 @@ pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
             (d > tol && !bvh.inside(&bark, p, |_| true)).then_some((i, p, d))
         })
         .collect();
-    // Thousands of loose twigs are no matter of a stalk, and too many to try against all the others.
-    if !loose.is_empty() && loose.len() * organs.len() <= 40_000_000 {
+    if !loose.is_empty() {
         let models: Vec<(Vec<Tri>, f32)> = asset
             .prototypes
             .iter()
@@ -415,14 +419,35 @@ pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
             })
             .collect();
         let trees: Vec<Option<Bvh>> = models.par_iter().map(|(t, _)| (!t.is_empty()).then(|| Bvh::new(t))).collect();
-        let on_branch = |i: usize| asset.graph.limbs.is_none() && organs.host_branch.get(i).is_some_and(|b| (b.0 as usize) < asset.graph.branches.len());
+        // A plant built from parts has one branch that stands in for its axis, and lists every part at the foot of it.
+        let stand_in = asset.graph.branches.len() == 1 && organs.host_t.iter().all(|t| *t == 0.0);
+        let grown = asset.graph.limbs.is_none() && !stand_in;
+        let on_branch = |i: usize| grown && organs.host_branch.get(i).is_some_and(|b| (b.0 as usize) < asset.graph.branches.len());
+        // Parts by the place they stand at. The few that reach further than a cell is wide are tried everywhere.
+        let reach = |j: usize| models.get(organs.proto_id[j].0 as usize).map_or(0.0, |m| m.1 * organs.scale[j].abs().max_element()) + tol;
+        let mut far: Vec<f32> = (0..organs.len()).map(reach).collect();
+        far.sort_by(f32::total_cmp);
+        let cell = far[far.len() * 9 / 10].max(1e-3);
+        let key = |p: Vec3| (p / cell).floor().as_ivec3();
+        let (mut near, mut wide) = (HashMap::<glam::IVec3, Vec<usize>>::new(), Vec::new());
+        for j in 0..organs.len() {
+            if reach(j) > cell { wide.push(j) } else { near.entry(key(organs.position[j])).or_default().push(j) }
+        }
+        let around = |p: Vec3| {
+            let k = key(p);
+            let cells = (0..27).map(move |n| k + glam::IVec3::new(n % 3 - 1, n / 3 % 3 - 1, n / 9 - 1));
+            cells.filter_map(|c| near.get(&c)).flatten().chain(&wide).copied()
+        };
         let mut held = vec![true; organs.len()];
+        // What lies on the ground touches it somewhere, seldom with its foot.
+        let lies = |i: usize| models.get(organs.proto_id[i].0 as usize).is_some_and(|m| m.0.iter().flatten().any(|v| organs.matrix(i).transform_point3(*v).y <= tol));
+        loose.retain(|l| on_branch(l.0) || !lies(l.0));
         loose.iter().for_each(|l| held[l.0] = false);
         loop {
             let found: Vec<bool> = loose
                 .par_iter()
                 .map(|&(i, p, _)| {
-                    !on_branch(i) && (0..organs.len()).filter(|&j| j != i && held[j]).any(|j| {
+                    !on_branch(i) && around(p).filter(|&j| j != i && held[j]).any(|j| {
                         let Some(((t, reach), Some(tree))) = models.get(organs.proto_id[j].0 as usize).zip(trees.get(organs.proto_id[j].0 as usize)).map(|(m, t)| (m, t.as_ref())) else { return false };
                         let size = organs.scale[j].abs().max_element();
                         if size <= 0.0 || p.distance(organs.position[j]) > reach * size + tol {
@@ -501,7 +526,7 @@ pub fn check(asset: &GeneratedAsset, lim: GeometryLimits) -> GeometryReport {
         .prototypes
         .par_iter()
         .enumerate()
-        .map(|(k, p)| if alone.contains(&k) { Vec::new() } else { floating(&whole_prototype(p), tol, at_origin(tol)) })
+        .map(|(k, p)| if alone.contains(&k) { Vec::new() } else { let m = whole_prototype(p); floating(&m, tol, at_origin(&m, tol)) })
         .collect();
     for (p, f) in asset.prototypes.iter().zip(&twigs) {
         note(p.name.clone(), f);

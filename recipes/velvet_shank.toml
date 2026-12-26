@@ -79,7 +79,7 @@ top_color = [0.05, 0.080, 0.018]
 top = [0.2, 0.2]
 mottle = 0.5
 grows = [
-  { part = "sheaf", arrange = "surface", count = [[26, 29]], from = 0.12, to = 0.90, facing = 0.25, lean = [0, 14], upright = 0.45, size = [0.8, 1.1], jitter = 0.7, sink = 0.05, clear = 0.9 },
+  { part = "sheaf", arrange = "surface", count = [[26, 29]], from = 0.12, to = 0.90, facing = 0.25, lean = [0, 14], upright = 0.45, size = [0.8, 1.1], jitter = 0.7, sink = 0.3, clear = 0.9 },
 ]
 
 [[assembly.part]]

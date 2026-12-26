@@ -32,7 +32,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 
 **Broken or weak**
 - Gate 6: the owner accepted the exemplars' levels from pictures on 23 December 2026. On a sample of ten others, bamboo, birch, ivy and some impostors miss.
-- Gate 4: 519 of 533 species clean, one plant of each. Of the 60 main species 56 are clean on 36 plants each (several runs on 26 December, not all on the same commit); the olive, the sunflower, the twisted hollow tree and the world tree each have a fault on 1 of 36. See `quality/KNOWN_FLAWS.md`.
+- Gate 4: 530 of 533 species clean, one plant of each. Of the 60 main species 56 are clean on 36 plants each (several runs on 26 December, not all on the same commit); the olive, the sunflower, the twisted hollow tree and the world tree each have a fault on 1 of 36. See `quality/KNOWN_FLAWS.md`.
 - Gate 15: grass stretches 5.02% (limit 5%); leaves of oak and spruce shift by 2.1 and 1.5 pixels at a change of level (limit 1). Palms are worst among the others.
 - Gate 20 fails with 17 faults. The owner accepted the close-ups on 23 December 2026.
 - Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.
