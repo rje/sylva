@@ -532,7 +532,7 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 
 **Far levels, quick looks, README (26 December 2026).**
 - LOD2 and LOD3 had to use the coarsest cards even where finer ones fit the budget. Now they need not. The budget of plants with cards at LOD3 is 3,200 to 5,600 triangles instead of 1,560 to 3,640, near that of plants with real leaves (4,800),
-  and at LOD2 6,400 to 11,200 instead of 4,200 to 9,800. Worst of five views, brightness against the full plant: common reed LOD2 0.59 to 0.80, LOD3 0.57 to 0.78; hazel LOD3 0.77 to 0.90; bamboo LOD3 0.67 to 0.76; layers at reed LOD2 26 to 8.
+  and at LOD2 6,400 to 11,200 instead of 4,200 to 9,800. Gate 6 at a glance, brightness in the view that misses most, before and after with the same check: common reed LOD2 0.59 to 0.85, LOD3 0.57 to 0.83; hazel LOD3 0.77 to 0.84; bamboo LOD3 0.64 to 0.78. (Corrected: other figures stood here for a few hours, from another measurement.)
   Worse: up to 2.5 times the triangles at LOD3; silver birch LOD3 misses in two of five views from none.
 - `--glance` for gates 6 and 15: one plant, five views, no camera moves. 11 to 146 s a plant instead of many minutes, on a machine without a graphics card. It is a warning light and never a pass.
 - The wind check looked up limbs of plants built from parts in the wrong table. Corrected; how many false alarms came from it was not measured.
