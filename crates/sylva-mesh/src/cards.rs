@@ -153,11 +153,9 @@ pub(crate) fn eigen_sym(m: Mat3) -> [Vec3; 3] {
                 row[p] = c * x - s * y;
                 row[q] = s * x + c * y;
             }
-            for k in 0..3 {
-                let (x, y) = (a[p][k], a[q][k]);
-                a[p][k] = c * x - s * y;
-                a[q][k] = s * x + c * y;
-            }
+            let (ps, qs) = (a[p], a[q]);
+            a[p] = std::array::from_fn(|k| c * ps[k] - s * qs[k]);
+            a[q] = std::array::from_fn(|k| s * ps[k] + c * qs[k]);
             for row in &mut v {
                 let (x, y) = (row[p], row[q]);
                 row[p] = c * x - s * y;
@@ -216,6 +214,22 @@ fn leaf_components(m: &MeshData) -> Vec<(Vec<u32>, Vec3, f32)> {
 pub(crate) fn blade_count(asset: &GeneratedAsset) -> usize {
     let each: Vec<usize> = asset.prototypes.iter().map(|p| leaf_components(&p.foliage).len() + leaf_components(&p.accent).len()).collect();
     asset.graph.organs.proto_id.iter().filter_map(|i| each.get(i.0 as usize)).sum()
+}
+
+/// How many of the largest blades and flower parts make up nearly all of what the plant shows. Spines, hairs and the
+/// small teeth along a leaf do not count.
+pub(crate) fn main_blades(asset: &GeneratedAsset) -> usize {
+    const NEARLY_ALL: f64 = 0.95;
+    let each: Vec<Vec<f32>> = asset.prototypes.iter().map(|p| [&p.foliage, &p.accent].iter().flat_map(|m| leaf_components(m)).map(|c| c.2).collect()).collect();
+    let org = &asset.graph.organs;
+    let mut areas: Vec<f32> = (0..org.len())
+        .filter_map(|i| each.get(org.proto_id[i].0 as usize).map(|areas| (areas, org.scale[i])))
+        .flat_map(|(areas, s)| areas.iter().map(move |a| a * (s.x * s.y * s.z).abs().powf(2.0 / 3.0)))
+        .collect();
+    areas.sort_unstable_by(|a, b| b.total_cmp(a));
+    let total: f64 = areas.iter().map(|a| f64::from(*a)).sum();
+    let mut sum = 0.0;
+    areas.iter().take_while(|a| { let more = sum < total * NEARLY_ALL; sum += f64::from(**a); more }).count()
 }
 
 /// Deterministic k-means over component centroids. Returns cluster centres and an assignment.

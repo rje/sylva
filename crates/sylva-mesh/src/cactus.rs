@@ -352,7 +352,7 @@ fn top_at(faces: &[[Vec3; 3]], x: f32, z: f32) -> Option<f32> {
         let whole = (b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z);
         let u = ((x - a.x) * (c.z - a.z) - (c.x - a.x) * (z - a.z)) / whole;
         let v = ((b.x - a.x) * (z - a.z) - (x - a.x) * (b.z - a.z)) / whole;
-        (whole.abs() > 1e-14 && u >= 0.0 && v >= 0.0 && u + v <= 1.0).then(|| a.y + u * (b.y - a.y) + v * (c.y - a.y))
+        (whole.abs() > 1e-14 && u >= 0.0 && v >= 0.0 && u + v <= 1.0).then_some(a.y + u * (b.y - a.y) + v * (c.y - a.y))
     };
     faces.iter().filter_map(over).max_by(f32::total_cmp)
 }

@@ -1,0 +1,170 @@
+# Yellow Flag Iris, started from bearded_iris.
+# Bearded Iris (Iris germanica). Fans of stiff grey-green sword leaves, and branched stems with big violet flowers: three domed upright petals over three hanging ones, each with a yellow beard.
+# Lengths in metres, angles in degrees, colours linear RGB [0..1]. Sizes come from the sources in quality/species/bearded_iris.toml.
+
+id = "yellow_flag_iris"
+display_name = "Yellow Flag Iris (Iris pseudacorus)"
+family = "grass"
+solver = "grass"
+variant = "forb"
+default_seed = 77552
+accent_color = [0.8, 0.8, 0.8]
+season = "summer"
+
+[growth]
+height = 1.1
+crown_radius = 0.35
+crown_base = 0.0
+trunk_radius = 0.0058
+exposed_roots = 0
+
+[wind]
+sway = 0.08
+rate = 1.1
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.13, 0.23, 0.07]
+crevice_color = [0.08, 0.13, 0.04]
+upper_color = [0.13, 0.23, 0.07]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"  # not used: leaves are drawn from [forb.leaf]
+deciduous = true
+leaf_length = 0.92
+leaf_width = 0.026
+twig_length = 0.3
+summer_color = [0.07, 0.15, 0.045]
+spring_color = [0.08, 0.175, 0.045]
+autumn_color = [0.24, 0.22, 0.08]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.55
+
+# Tall fans of ribbed sword leaves at the water's edge; branched stems carry yellow flowers with three broad falls and small upright standards.
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.36, 0.25, 0.11]
+ripe_dry = 0.15
+foot = 0.2
+
+[forb.leaf.sword]
+outline = [[0.0, 0.0, 0.9], [0.3, 0.3, 1.0], [0.6, 0.6, 0.9], [0.84, 0.84, 0.55], [0.95, 0.95, 0.22], [1.0, 1.0, 0.0]]
+bend = 20.0
+late = 3.0
+fold = 9.0
+twist = 35.0
+dry_tips = 0.15
+rib_color = [0.20, 0.33, 0.12]
+rib = [0.6, 0.35]
+grid = [20, 2]
+
+[[forb.tuft]]
+leaf = "sword"
+count = 11.0
+leaves = 7.0
+order = "ranks"
+rise = [68.0, 87.0]
+scale = [0.6, 1.05]
+radius = 0.018
+lean = [1.0, 9.0]
+variants = 6
+
+[[forb.stem]]
+count = 5.0
+height = [0.84, 1.0]
+radius = [1.0, 0.6]
+lean = [1.0, 7.0]
+ring = [0.1, 0.8]
+bow = 5.0
+crooked = 0.012
+variants = 5
+leaves = [{ leaf = "sword", count = 4.0, order = "ranks", span = [0.15, 0.78], rise = [72.0, 66.0], scale = [0.5, 0.36, 0.2] }]
+branches = { count = 3.0, span = [0.55, 0.86], angle = 28.0, lift = 18.0, length = [0.24, 0.13] }
+[[forb.stem.head]]
+kind = "single"
+open = "flag"
+bud = "bud"
+fruit = "pod"
+shown = [0.0, 0.7]
+droop = 0.0
+stray = 8.0
+
+[[forb.bloom.flag.solid]]            # ovary and tube
+profile = [[0.0030, -0.002], [0.0046, 0.008], [0.0044, 0.022], [0.0030, 0.030], [0.0040, 0.040]]
+sides = 12
+color = [0.14, 0.24, 0.07]
+top_color = [0.5, 0.5, 0.08]
+[[forb.bloom.flag.petals]]           # green sheaths
+at = [40.0, 220.0]
+leafy = true
+size = [0.055, 0.020]
+radius = [0.004, 0.004]
+height = [-0.002, -0.002]
+rise = [83.0, 83.0]
+bend = [-4.0, -4.0]
+cup = 70.0
+color = [0.13, 0.23, 0.07]
+grid = [7, 5]
+[[forb.bloom.flag.petals]]           # falls: broad, hanging, with a ring of brown veins
+at = [0.0, 120.0, 240.0]
+size = [0.070, 0.048]
+shape = [[0.0, 0.2], [0.22, 0.32], [0.4, 0.66], [0.62, 1.0], [0.82, 0.92], [0.95, 0.52], [1.0, 0.1]]
+radius = [0.0028, 0.0028]
+height = [0.038, 0.038]
+rise = [34.0, 34.0]
+bend = [106.0, 106.0]
+late = 0.85
+cup = -12.0
+ruffle = 0.03
+color = [0.86, 0.64, 0.015]
+foot_color = [0.80, 0.52, 0.02]
+foot = 0.3
+spots = { count = 26.0, size = 0.0009, from = 0.30, to = 0.58, reach = 0.65, long = 7.0, color = [0.12, 0.03, 0.012] }
+grid = [16, 9]
+[[forb.bloom.flag.petals]]           # standards: small, narrow and upright
+at = [60.0, 180.0, 300.0]
+size = [0.028, 0.008]
+shape = [[0.0, 0.4], [0.3, 0.6], [0.65, 1.0], [0.9, 0.7], [1.0, 0.1]]
+radius = [0.0026, 0.0026]
+height = [0.038, 0.038]
+rise = [76.0, 76.0]
+bend = [-6.0, -6.0]
+cup = 25.0
+color = [0.84, 0.66, 0.02]
+grid = [7, 3]
+[[forb.bloom.flag.petals]]           # style arms over the falls, split at the tip
+at = [0.0, 120.0, 240.0]
+size = [0.036, 0.016]
+shape = [[0.0, 0.4], [0.4, 0.75], [0.8, 1.0], [1.0, 0.7]]
+cut = [2.0, 0.3]
+radius = [0.0016, 0.0016]
+height = [0.039, 0.039]
+rise = [60.0, 60.0]
+bend = [40.0, 40.0]
+cup = -42.0
+color = [0.88, 0.74, 0.08]
+grid = [9, 5]
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0030, -0.002], [0.0050, 0.012], [0.0076, 0.034], [0.0056, 0.058], [0.0008, 0.078]]
+sides = 12
+color = [0.14, 0.24, 0.07]
+top_color = [0.80, 0.62, 0.04]
+[[forb.bloom.pod.solid]]
+profile = [[0.0030, -0.002], [0.0085, 0.010], [0.0110, 0.030], [0.0100, 0.052], [0.0014, 0.070]]
+sides = 15
+ribs = [3.0, 0.14]
+color = [0.15, 0.25, 0.08]
+top_color = [0.22, 0.24, 0.1]
+
+[individuals]
+height = [0.85, 1.4]
+leaf_length = [0.72, 1.1]
+leaf_width = [0.02, 0.032]
+shoot_count = [9, 13]
+stem_count = [3, 7]

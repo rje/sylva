@@ -178,9 +178,8 @@ fn eliminate(mut a: [[f32; 5]; 4]) -> [f32; 4] {
     for i in 0..4 {
         for j in i + 1..4 {
             let k = a[j][i] / a[i][i];
-            for c in i..5 {
-                a[j][c] -= k * a[i][c];
-            }
+            let from = a[i];
+            a[j].iter_mut().zip(from).skip(i).for_each(|(v, f)| *v -= k * f);
         }
     }
     let mut x = [0.0; 4];

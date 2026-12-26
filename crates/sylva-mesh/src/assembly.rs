@@ -108,8 +108,8 @@ fn limbs(b: &Builder, items: &[Item], plant: &mut Plant) -> On {
         What::Shared(key) => &b.models[key].solid,
         What::Own(s) => s,
     };
-    for i in 0..n {
-        let (item, own) = (&items[i], solid(i));
+    for (i, item) in items.iter().enumerate() {
+        let own = solid(i);
         out.seat[i] = item.on.and_then(|j| match out.limb[j] {
             Some(l) => Some((l, along_line(out.branches.points(l), item.at.foot).0)),
             None => out.seat[j],

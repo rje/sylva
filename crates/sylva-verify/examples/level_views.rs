@@ -23,7 +23,8 @@ fn main() -> anyhow::Result<()> {
             for (j, rep) in shown.into_iter().enumerate() {
                 let s = RenderSceneSettings { show_mannequin: false, isolate: true, sun_azimuth_deg: view.2, sun_elevation_deg: view.3, representation: rep, ..Default::default() };
                 let img = r.render_supersampled(&gpu, &cam, n, n, 2, &s)?;
-                for p in img.pixels() {
+                // Many samples in few pixels average light, not display values, which would favour a level with less contrast.
+                for p in r.render_supersampled(&gpu, &cam, 40, 40, 12, &s)?.pixels() {
                     (0..4).for_each(|c| m[j][c] += f64::from(p[c]));
                 }
                 image::imageops::replace(&mut sheet, &img, i64::from(j as u32 * n), i64::from((row * views.len() + k) as u32 * n));

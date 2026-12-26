@@ -503,3 +503,16 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 - Gate 5 on the saguaro passes after d989f4a: 98 of 100 seeds inside every range. Its geometry still fails by loose spines.
 - Program 0e39936: 119 tests pass, 0 fail, the same 3 are skipped; no lint warnings. Older plants against 4014d37: identical except the saguaro (its spines) and the olive (spring blossom).
 
+
+**Milestone 1, the guide test, and far levels of plants with few big leaves (25 December 2026, 22:00).**
+- Commit 05a5095, six main plants, new limits: gate 1 passes (320 of 320 planted cases), gate 3 (256 files, 2 processes, identical), gate 4 (6 of 6 clean). Gate 2: 174 tests pass, 0 fail, the two skipped
+  are known flaws; it failed on 17 lint warnings alone.
+- Those are corrected. Clippy: 0 warnings since.
+- **Guide test, second try: 10 of 10** (8 asked for). See `gate10/2026-12-25/RESULT.md`. The first try had 7 of 10. It found a mistake in gate 4 (a part held by a part that is not bark counted as loose), corrected.
+- **Plants with up to 400 leaves or parts that matter keep them at all levels** instead of cards: agave, echeveria, welwitschia, turkey tail, velvet shank, tendril shrub, prayer plant and a few more. Cards broke
+  the agave's leaves into ringed pieces and the tendril shrub into shards.
+- The simplifier now weighs how colour runs over a leaf, as well as shape, and every corner keeps the light it had on the plant. Brightness against the full plant, in full sun, nearest and farthest mesh level:
+  agave 0.87 and 1.02 before, 1.02 and 1.00 now; echeveria 0.83 and 0.93, now 1.01 and 1.02.
+- Worse: turkey tail and velvet shank are 9 to 24% too bright at the farthest mesh level. Such plants may have up to 8,800 triangles there instead of 4,800.
+- Correction: impostors are not 10 to 18% too bright. That figure averaged display values, which favours a picture with less contrast. Averaged as light: agave, common reed, echeveria within 6%. Against the
+  light some are too dark: tendril shrub 0.66 to 0.73, oak 0.76, velvet shank 0.80.

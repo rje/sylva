@@ -4,6 +4,7 @@
   "type": "object",
   "properties": {
     "accent_color": {
+      "description": "Colour of what stands out, as the builder understands it: the plumes of a tussock, the spines and teeth of a rosette, the ripe\nears of a herb, the open flowers of a climber. Builders whose tables name their own colours do not read it.",
       "type": [
         "array",
         "null"

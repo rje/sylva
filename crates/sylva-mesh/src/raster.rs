@@ -713,8 +713,8 @@ pub fn dilate_tile(img: &mut ImageBuf, covered: &mut [bool], rect: (usize, usize
             if !covered[y * w + x] {
                 let s = levels[0].2[y * w + x];
                 let i = ((y0 + y) * stride + x0 + x) * 4;
-                for c in 0..3 {
-                    img.data[i + c] = s[c].round() as u8;
+                for (v, c) in img.data[i..i + 3].iter_mut().zip(s) {
+                    *v = c.round() as u8;
                 }
                 covered[y * w + x] = true;
             }

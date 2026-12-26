@@ -102,6 +102,9 @@ enum Cmd {
     /// Render headless `wgpu` PNG contact sheets, season/seed strips, diagnostic or LOD sheets.
     Render {
         /// Built-in species ID or path to a `.toml` recipe file for a 2x2 contact sheet.
+        #[arg(value_name = "SPECIES", conflicts_with = "species")]
+        plant: Option<String>,
+        /// The same as naming it without a flag.
         #[arg(long)]
         species: Option<String>,
         /// Render 2x2 contact sheets for all built-in species recipes.
@@ -603,13 +606,20 @@ fn main() -> Result<()> {
                             "id": r.id,
                             "family": r.family,
                             "display_name": r.display_name,
+                            "table": r.read_tables().first(),
                         })
                     })
                     .collect();
                 println!("{}", serde_json::to_string_pretty(&entries)?);
             } else {
+                use std::io::Write;
+                let mut out = std::io::stdout().lock();
                 for r in recipes {
-                    println!("{:<22} | {:<12} | {}", r.id, r.family, r.display_name);
+                    // Whoever reads this may have seen enough, as `head` has.
+                    let table = r.read_tables().first().map_or(String::new(), |t| format!("[{t}]"));
+                    if writeln!(out, "{:<26} | {:<12} | {table:<11} | {}", r.id, r.family, r.display_name).is_err() {
+                        break;
+                    }
                 }
             }
         }
@@ -716,8 +726,9 @@ fn main() -> Result<()> {
             let done = pack::run(&pack, &out.unwrap_or_else(|| PathBuf::from("out/packs").join(name)), &options, &pack::program()?)?;
             anyhow::ensure!(done.failed.is_empty(), "{} not built: {}", done.failed.len(), done.failed.join(", "));
         }
-        Cmd::Render { species, all, seed, age, season, state, patch, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
+        Cmd::Render { plant, species, all, seed, age, season, state, patch, density, style, tex_res, seasons, seeds, diag, lods, gallery, out } => {
             check_tex_res(tex_res)?;
+            let species = species.or(plant);
             let apply_render_overrides = |r: &mut SpeciesRecipe| -> Result<()> {
                 if let Some(a) = age {
                     let c = a.clamp(sylva_core::AGE_MIN, sylva_core::AGE_MAX);
@@ -757,7 +768,7 @@ fn main() -> Result<()> {
                 + usize::from(diag.is_some())
                 + usize::from(lods.is_some());
             if mode_count > 1 {
-                anyhow::bail!("Conflicting render flags: pass only one of --species, --all, --seasons, --seeds, --diag, --lods, or --gallery");
+                anyhow::bail!("Conflicting render flags: pass only one of <SPECIES>, --all, --seasons, --seeds, --diag, --lods, or --gallery");
             }
             std::fs::create_dir_all(&out)?;
             let renderer = SylvaRenderer::new_headless()?;
@@ -847,7 +858,7 @@ fn main() -> Result<()> {
                 println!("Saved {}", p.display());
                 warn_unread(&recipe);
             } else {
-                anyhow::bail!("Provide --species <id>, --all, --diag <id>, --lods <id>, --seasons <id>, --seeds <id>, or --gallery");
+                anyhow::bail!("Name a species or a recipe file, or use --all, --diag <id>, --lods <id>, --seasons <id>, --seeds <id>, or --gallery");
             }
         }
         Cmd::Bench { species, export, no_lods } => {

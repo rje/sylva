@@ -138,15 +138,15 @@ impl ImageBuf {
                             let sx = (x * 2 + dx).min(prev.width - 1);
                             let sy = (y * 2 + dy).min(prev.height - 1);
                             let i = ((sy * prev.width + sx) * 4) as usize;
-                            for c in 0..3 {
-                                acc[c] += decode(prev.data[i + c]);
+                            for (sum, v) in acc[..3].iter_mut().zip(&prev.data[i..]) {
+                                *sum += decode(*v);
                             }
                             acc[3] += prev.data[i + 3] as f32;
                         }
                     }
                     let di = ((y * nw + x) * 4) as usize;
-                    for c in 0..3 {
-                        next.data[di + c] = encode(acc[c] * 0.25);
+                    for (v, sum) in next.data[di..].iter_mut().zip(&acc[..3]) {
+                        *v = encode(sum * 0.25);
                     }
                     next.data[di + 3] = (acc[3] * 0.25).round() as u8;
                 }

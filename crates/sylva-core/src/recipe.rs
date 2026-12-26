@@ -263,6 +263,8 @@ pub struct SpeciesRecipe {
     pub wind: WindParams,
     #[serde(default, skip_serializing_if = "is_default")]
     pub lod: LodParams,
+    /// Colour of what stands out, as the builder understands it: the plumes of a tussock, the spines and teeth of a rosette, the ripe
+    /// ears of a herb, the open flowers of a climber. Builders whose tables name their own colours do not read it.
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
     /// Name of a built-in scan for the accent material, laid out for the plant that uses it.
@@ -382,14 +384,14 @@ impl SpeciesRecipe {
         (!ok).then(|| format!("nothing says how to build this plant: solver = \"{solver}\" needs [forb], [assembly]{ways}"))
     }
 
-    /// Tables that say how another kind of plant is built. This plant's builder does not read them.
-    pub fn idle_tables(&self) -> Vec<&'static str> {
+    /// The tables this plant's builder reads, the most telling one first. None for a builder that knows sizes and colours only.
+    pub fn read_tables(&self) -> &'static [&'static str] {
         use GrowthSolver::*;
         let named = |name: &str| self.variant.as_deref() == Some(name);
         // In the order in which a builder is chosen; the first that fits builds the plant.
-        let read: &[&str] = match self.solver {
-            Excurrent => &["crown", "conifer", "collar"],
-            Decurrent => &["crown", "broadleaf", "collar"],
+        match self.solver {
+            Excurrent => &["conifer", "crown", "collar"],
+            Decurrent => &["broadleaf", "crown", "collar"],
             ConiferWhorled => &["conifer", "collar"],
             PalubickiSelfOrg => &["collar"],
             _ if self.forb.is_some() => &["forb"],
@@ -405,7 +407,12 @@ impl SpeciesRecipe {
             _ if self.rosette.is_some() => &["rosette"],
             Palm => &["palm"],
             _ => &[],
-        };
+        }
+    }
+
+    /// Tables that say how another kind of plant is built. This plant's builder does not read them.
+    pub fn idle_tables(&self) -> Vec<&'static str> {
+        let read = self.read_tables();
         let written = [
             ("forb", self.forb.is_some()),
             ("assembly", self.assembly.is_some()),

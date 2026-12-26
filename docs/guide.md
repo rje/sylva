@@ -31,7 +31,7 @@ Nothing else has to be fetched: recipes and scanned surfaces are inside the prog
 ## 2. First picture
 
     sylva list-species                       # 533 plants on 25 December 2026; --family shrub shows one group, --json is for programs
-    sylva render --species english_oak
+    sylva render english_oak
 
 The picture is `renders/out/english_oak_sheet.png`: the plant from the front and from higher up, its foot, and a close view. One command draws one kind of sheet;
 `sylva render --help` lists the others, such as
@@ -78,6 +78,9 @@ Useful while working:
     sylva watch downy_oak.toml --once                # draws once and stops, for scripts
     sylva render --seeds downy_oak.toml              # four individuals
     sylva render --seasons downy_oak.toml            # the four seasons
+    sylva watch downy_oak.toml --view plant --size 1400   # for grasses and small flowers: the sheet puts a figure beside them and shows little of them
+
+Herbs, grasses and shrubs draw in seconds; a spruce or a palm with divided leaves takes minutes. `watch` writes its picture beside the recipe, `render` to `renders/out`.
 
 ### Completion and checks in your editor
 
@@ -93,7 +96,10 @@ as it reads them, so yours go on working. A recipe from a newer Sylva than yours
 
 ### Which plant to start from
 
-Look at a candidate with `sylva render --species <name>`, and read its recipe: `recipes/<name>.toml`. Fields that a recipe leaves out have defaults. [fields.md](fields.md)
+**First look whether it is there already**, perhaps under another name: `sylva list-species` prints name, group, table and full name with the Latin one. The table is the one that shapes the plant, so
+the same list shows every example for a table: `sylva list-species | grep assembly`. A near relative of your plant is the best start, better than the general advice below.
+
+Look at a candidate with `sylva render <name>`, and read its recipe: `recipes/<name>.toml`. Fields that a recipe leaves out have defaults. [fields.md](fields.md)
 lists every field with its type, its default and what it does; Sylva Studio shows them all too. The last column below names the source file.
 
 | Your plant | Start from | Its table | All fields |
@@ -115,14 +121,18 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | Low grass; big tussock; bamboo | `meadow_grass`; `pampas_grass`; `giant_bamboo` | none; `[tussock]`; `[cane]` | `form_tussock.rs`, `form_cane.rs` |
 | Fern with divided fronds | `bracken_fern` (single fronds), `tree_fern` (on a trunk) | `[fern]` | `form_fern.rs` |
 | Fern with simple leaflets, in a funnel | `sword_fern` | none: sizes and colours only | |
-| Fern with undivided fronds | `primrose` (a tuft of plain leaves), `staghorn_fern` (forked) | `[forb]`; `[assembly]` | `form_forb.rs`; `form_assembly.rs` |
-| Palm | `coconut_palm`, `date_palm` (feathers), `fan_palm` | `[palm]` | `form_palm.rs` |
+| Fern with undivided fronds | `harts_tongue_fern`, `staghorn_fern` (forked) | `[forb]`; `[assembly]` | `form_forb.rs`; `form_assembly.rs` |
+| Palm with one trunk | `coconut_palm`, `date_palm` (feathers), `fan_palm` | `[palm]` | `form_palm.rs` |
+| ... in a clump, or with leaves divided twice | `areca_palm` | `[assembly]` | `form_assembly.rs` |
+| Pea, bean, vetch: thin branched stems, leaves of leaflets, pods | `garden_pea` | `[assembly]` | the same |
+| Grass with a dense spike, millet, timothy | `pearl_millet` | `[forb]` | `form_forb.rs` |
 | Rosette of thick leaves | `agave`, `echeveria_rosette`; `aloe_vera` as an assembly | `[rosette]`; `[assembly]` | `form_rosette.rs`; `form_assembly.rs` |
 | Cactus, pads on pads, forked limbs with tufts | `golden_barrel_cactus`, `prickly_pear`, `joshua_tree` | `[assembly]` | `form_assembly.rs` |
 | Clump of cactus columns | `tree_euphorbia`, with the spines of `golden_barrel_cactus` | `[assembly]` | the same |
 | Bromeliad: a funnel of stiff leaves round a flower or fruit | `tank_bromeliad` | `[assembly]` | the same |
 | Log, dead trunk | `fallen_log`, `weathered_snag` | `[assembly]` | the same |
-| Mushroom, shelf fungus, fantasy | `giant_glowcap`, `shelf_fungus_tower`, `twisted_hollow_tree` | `[assembly]`, or the tree's | the same |
+| Mushroom with stem and cap | `porcini`, `common_morel` | `[assembly]` | the same |
+| Shelf fungus, fantasy | `giant_glowcap`, `shelf_fungus_tower`, `twisted_hollow_tree` | `[assembly]`, or the tree's | the same |
 
 If nothing fits, `[assembly]` is the freest: it describes the plant part by part.
 
@@ -148,6 +158,7 @@ Mistakes: `[broadleaf.leaf]` and `[[broadleaf.fruit]]` do nothing without `[broa
 - `[conifer]`: `whorl_tiers` (rings of boughs), `branches_per_whorl`, `crown_shape` (low = blunt top, 1 = pointed), `droop_deg`, `tip_upturn`, `bare_lower_fraction` (bare share of the trunk).
 - `[crown] habit`: `tiered` (spruce, fir), `open` (pine, cedar), `columnar` (cypress). `rise`, `widest` and `cushion` only work with the last two.
 - `[crown] needles`: `flat` (0 = all round the shoot, 1 = two ranks), `bundle`, `cone` = `hanging`, `upright` or `ball`.
+- The size of the cones stands in `[individuals]`: `cone_length` and `cone_width`, in metres, each a range.
 - `foliage.leaf_shape` chooses the twig: `spruce_needle_spray`, `pine_needle_fascicle` or `cypress_scale`. `leaves_per_prototype` counts needles per metre.
 
 Mistakes: `crown_base` is not read, `bare_lower_fraction` is. Fewer rings on a tall tree leave it in tiers with air between.
@@ -184,7 +195,8 @@ You name leaves and flowers, then say where they go.
 - Lobed leaves: `teeth` with few and deep teeth, or an `outline` that steps in and out. The `lobes` of trees and shrubs do not exist here, nor does a colour for the underside.
 
 Mistakes: a name that does not exist is refused, and the message lists the names there are. In a `leafy` season stems are missing, unless `always = true`. `growth.crown_radius` and
-`foliage.leaf_shape` do not shape the plant: `foot`, `lean` and the leaves make its width. Petals are in metres, not in shares: a daisy's is 0.0175 long.
+`foliage.leaf_shape` do not shape the plant: `foot`, `lean` and the leaves make its width. Petals are in metres, not in shares: a daisy's is 0.0175 long. `cut` makes
+pointed teeth only: for a deep round notch, as on stitchwort, draw two half petals side by side with `at`. Fruit keeps its colour in a `dead` season: give that season a bloom of its own for dry pods.
 
 #### Parts on parts: `[assembly]`
 
@@ -201,7 +213,8 @@ Mistakes: `growth.height` counts only if a part has `stretch = true` (or `level`
 `leaf` takes its size from `[foliage] leaf_length` and `leaf_width` for the recipe's own seed, if `[individuals]` has ranges of those names: keep part and foliage alike, or name it
 otherwise. Parts of `leaf` material change with the season as `spring_color` and `autumn_color` differ from `summer_color`. A name in `grows` that no part has is refused by `watch`, but left out
 without a word by `render` and `build`. Many small parts without `bake`, or `variants = 0` on leaves, make the plant slow and large. `curl` and `hollow` hold two values, for the youngest
-and the oldest.
+and the oldest. A positive `curl` turns up, while a positive `bend` in `[forb]` turns down. A flower or pod on a stalk of its own needs `bake = true` on that stalk's `grows`, or it is placed by itself.
+`bake` does nothing in a part with `variants = 0`.
 
 #### Ferns, grasses, palms
 
@@ -226,7 +239,7 @@ beside the stalk, for a heart-shaped foot. In `[forb.leaf]` the points stand dir
   recipe's own seed takes the middle of the range, not the value in the table. `height`, `crown_radius`, `crown_base`, `trunk_radius`, `leaf_length` and `leaf_width` keep their values for
   the recipe's own seed, and other seeds draw from the range. Change or remove the range together with the value.
 - **The height is not quite the one you set.** Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as `H=`: correct `height` by it.
-- **A range does nothing.** A name in `[individuals]` that the builder does not know has no effect; `render --species` and `verify` warn about it. Take names from recipes with the same table.
+- **A range does nothing.** A name in `[individuals]` that the builder does not know has no effect; `watch`, `render` and `verify` warn about it. Take names from recipes with the same table.
 - **A table of another builder** is accepted and ignored: `[shrub]` in a tree, for instance. In all but trees, `[forb]` goes before every other table, then `[assembly]`. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.
 - **A scan covers your leaves or bark.** `scan` in `[foliage]` or `[bark]` replaces the drawn one. Remove the line.
 - **Sizes in centimetres.** Everything is in metres: a leaf of 5 cm is `0.05`.
@@ -242,7 +255,8 @@ If `watch` says `these values cannot be grown`, the file is well formed, but a b
     sylva verify downy_oak.toml --gates 4            # inverted, thin, open or loose pieces, on 36 plants; only works in Sylva's own folder
     sylva lodcheck downy_oak.toml                    # each detail level against the full plant
 
-`verify` reads its limits from `quality/gates.toml`. It counts, in the worst of the 36 plants:
+`verify` reads its limits from `quality/gates.toml`. The line that counts is `4  Geometry  PASS` or `FAIL`; the other lines say NOT RUN, because they are checks of Sylva itself. The 36 plants are the grown plant
+from many seeds and a few young ones. A small plant takes seconds, a palm two minutes. The table shows, for the worst of them:
 
 | Column | What it means | Usual cause |
 |---|---|---|
@@ -250,6 +264,9 @@ If `watch` says `these values cannot be grown`, the file is well formed, but a b
 | degenerate, non-manifold, open edges | triangles without area, edges shared by more than two triangles, holes | parts that run through each other at the same points |
 | floating | pieces that touch nothing; "twigs off the bark" are placed parts further than a centimetre from the wood they grow on (a millimetre on plants under a metre) | a leaf stalk that is too short, `hang` on berries, spines that stand on their pad instead of in it |
 | feet | limbs whose foot shows beside the trunk | a limb thicker than the trunk there |
+| kinks | limbs that bend tighter than they are thick | much `gnarl` on thick limbs |
+
+Under the table stands which part it is, how far off and where. To find the cause, take one part at a time out of `grows` and run `verify` again.
 
 A few are forgiven, because nobody sees them in a game: up to 0.1% inverted triangles and five loose pieces. Hundreds, or pieces that are centimetres away, do show: look there in a close view. Many built-in species have a few
 faults too, and some many: `golden_barrel_cactus`, `dog_rose` and most shrubs. `lodcheck` is strict as well. The numbers only find what

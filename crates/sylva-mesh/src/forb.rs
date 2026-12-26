@@ -858,7 +858,7 @@ fn petals(m: &mut MeshData, look: &Look, p: &ForbPetals, rng: &mut LineageRng) {
             c * tone
         };
         let up = frame * along(&mid, 0.3).1.cross(Vec3::X);
-        sheet(m, rows, cols, up, mat, &point, shade, |_| 0.5);
+        sheet(m, rows, cols, up, mat, point, shade, |_| 0.5);
         let Some(s) = p.spots.as_ref().filter(|_| !look.draft) else { continue };
         // Points on the very triangles that were just drawn, so that no dot sinks in or floats.
         let on = |t: f32, x: f32| {

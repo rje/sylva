@@ -335,34 +335,44 @@ fn judge(limits: &Limits, exports: bool) -> Result<(Status, String, Vec<String>)
                 tally(found == bad, format!("{id}: {name}, {side}"));
             }
         }
-        // A twig moved away from its branch, on plants big enough to be checked twig by twig.
-        if whole.effective_triangles() > 400_000 {
-            for (bad, k) in [(true, 1.2), (false, 0.8)] {
-                let mut a = whole.clone();
-                let top = a.skeleton_mesh.positions.iter().copied().max_by(|p, q| p.y.total_cmp(&q.y)).context("no bark")?;
-                let organs = &mut a.graph.organs;
-                organs.position[0] = top;
-                let start = check(&a, lim).floating;
-                a.graph.organs.position[0] = top + Vec3::Y * lim.contact_gap_m * k;
-                tally((check(&a, lim).floating > start) == bad, format!("{id}: twig moved off its branch, bad = {bad}"));
-            }
-        }
-        // A twig rooted deep in a branch, right where a smaller branch starts inside it, is attached.
-        let far = Vec3::new(50.0, 0.0, 0.0);
-        for (bad, at) in [(false, Vec3::new(-0.2, 0.7, 0.0)), (true, Vec3::new(0.6, 0.1, 0.0))] {
-            let mut a = whole.clone();
-            add(&mut a.skeleton_mesh, &tetra(far, 1.0), &TETRA);
-            add(&mut a.skeleton_mesh, &tetra(far + Vec3::new(-0.2, 0.71, 0.0), 0.1), &TETRA);
-            a.graph.organs.position = vec![far + at];
-            let found = !crate::geometry::detached_organs(&a, lim.contact_gap_m).is_empty();
-            tally(found == bad, format!("{id}: twig rooted beside a branch start, bad = {bad}"));
-        }
         let files = std::collections::BTreeMap::from([(id.into(), recipe.to_toml()?.into_bytes())]);
         let mut changed = files.clone();
         changed.values_mut().next().unwrap()[0] ^= 1;
         tally(repeat::differences(&files, &files).is_empty(), format!("{id}: identical exports were reported"));
         tally(repeat::differences(&files, &changed).len() == 1, format!("{id}: a changed byte was missed"));
         tally(repeat::differences(&files, &Default::default()).len() == 1, format!("{id}: a missing file was missed"));
+        // Parts that are models of their own are looked at together with the bark, as pieces of one body.
+        let Some(twig) = crate::geometry::own_parts(&whole).iter().position(|own| !own) else { continue };
+        let far = Vec3::new(50.0, 0.0, 0.0);
+        // A twig moved away from its branch, on plants big enough to be checked twig by twig.
+        if whole.effective_triangles() > 400_000 {
+            // At the top of the plant, and where nothing else is near.
+            for (alone, bad, k) in [(false, true, 1.2), (false, false, 0.8), (true, true, 1.2), (true, false, 0.8)] {
+                let mut a = whole.clone();
+                if !alone && whole.graph.branches.len() < 2 {
+                    // The fronds of a fern all start in one place, and one that lifts by a millimetre still leans on the next.
+                    continue;
+                }
+                if alone {
+                    add(&mut a.skeleton_mesh, &tetra(far, 1.0), &TETRA);
+                }
+                let top = a.skeleton_mesh.positions.iter().copied().filter(|p| !alone || p.x > 25.0).max_by(|p, q| p.y.total_cmp(&q.y)).context("no bark")?;
+                let organs = &mut a.graph.organs;
+                organs.position[twig] = top;
+                let start = check(&a, lim).floating;
+                a.graph.organs.position[twig] = top + Vec3::Y * lim.contact_gap_m * k;
+                tally((check(&a, lim).floating > start) == bad, format!("{id}: twig moved off its branch, alone = {alone}, bad = {bad}"));
+            }
+        }
+        // A twig rooted deep in a branch, right where a smaller branch starts inside it, is attached.
+        for (bad, at) in [(false, Vec3::new(-0.2, 0.7, 0.0)), (true, Vec3::new(0.6, 0.1, 0.0))] {
+            let mut a = whole.clone();
+            add(&mut a.skeleton_mesh, &tetra(far, 1.0), &TETRA);
+            add(&mut a.skeleton_mesh, &tetra(far + Vec3::new(-0.2, 0.71, 0.0), 0.1), &TETRA);
+            a.graph.organs.position[twig] = far + at;
+            let found = crate::geometry::detached_organs(&a, lim.contact_gap_m).iter().any(|(p, _)| *p == far + at);
+            tally(found == bad, format!("{id}: twig rooted beside a branch start, bad = {bad}"));
+        }
     }
     let mut lacking = String::new();
     if exports {

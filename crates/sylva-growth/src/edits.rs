@@ -22,6 +22,7 @@ pub fn apply_edits(graph: &mut PlantGraph, recipe: &SpeciesRecipe) {
 
                 // Geometrically clip branches crossing the cut plane (ZERO twigs poking above red line!)
                 // The trunk too: in a spreading tree it is the limb that reaches the top.
+                #[allow(clippy::needless_range_loop)] // several lists share the index
                 for i in 0..graph.branches.len() {
                     if graph.branches.role[i] == BranchRole::Root {
                         continue;

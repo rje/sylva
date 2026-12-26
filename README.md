@@ -6,7 +6,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 **Not finished.** 533 species are built in. Six of them have had most of the work; 144 are first versions made in one night. Several of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
     cargo build --release
-    target/release/sylva render --species english_oak              # a picture
+    target/release/sylva render english_oak                        # a picture
     target/release/sylva new downy_oak --from english_oak          # a recipe of your own
     target/release/sylva watch downy_oak.toml                      # draws it each time you save
     target/release/sylva build downy_oak.toml --gltf               # export for engines and Blender

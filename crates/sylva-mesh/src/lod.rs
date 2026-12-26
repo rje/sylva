@@ -1,7 +1,7 @@
 //! Analytic binary-search triangle-budget LOD0–LOD3 solver with inner-first
 //! `occlusion_rank` pruning, octahedral impostor baking, and 6 `StyleProfile` transforms.
 
-use glam::{Mat4, Vec2, Vec3};
+use glam::{Mat4, Vec2, Vec3, Vec4};
 use crate::cards::{bake_card_atlas, build_card_lods, cluster_counts, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
 use crate::light::{luma, solve_light, Blocked, Sent, Shadows, Stage, Tint};
 use crate::rays::{Caster, Solid};
@@ -106,7 +106,11 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     // Plants made of a few unique meshes decimate directly; instanced canopies become cards.
     let patch = asset.graph.patch.is_some();
     // More blades than the nearest level has triangles for would mostly vanish, so those become cards too.
-    let direct = asset.prototypes.is_empty() || (asset.graph.organs.len() <= 64 && !patch && 2 * crate::cards::blade_count(asset) <= DIRECT_MAX[0]);
+    // The same holds for a rosette of a hundred big leaves, whose spines may go: cards break such leaves into pieces.
+    let solo = asset.graph.branches.len() <= 1 && !patch;
+    let direct = asset.prototypes.is_empty()
+        || (asset.graph.organs.len() <= 64 && !patch && 2 * crate::cards::blade_count(asset) <= DIRECT_MAX[0])
+        || (solo && crate::cards::main_blades(asset) <= FEW_BLADES);
     let src = SourceTextures::new(asset);
     let bounds = crate::impostor::measure_bounds(asset);
     let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset, &bounds) };
@@ -119,7 +123,9 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     };
     let (mut levels, mut atlas) = if direct {
         let mut levels = build_specialized_lod_chain(asset);
-        levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, false));
+        if !sky.carried() {
+            levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, false));
+        }
         (levels, None)
     } else {
         let cards = crate::cards::card_budgets(asset, stage.all_body);
@@ -183,7 +189,7 @@ fn is_all_body(asset: &GeneratedAsset, bounds: &crate::impostor::Bounds) -> bool
 #[allow(clippy::too_many_arguments)]
 fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, shine: &[Vec3], glows: &Glows, levels: &mut [LodLevel], atlas: &mut Option<CardAtlas>) {
     const FAR: [usize; 2] = [2, 3];
-    let whole = if atlas.is_some() {
+    let mut whole = if atlas.is_some() {
         // Cards on a body without branches are only what grows on its skin.
         if !stage.all_body || asset.skeleton_mesh.is_empty() {
             return;
@@ -201,6 +207,8 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
         }
         body
     };
+    // The skin's texture already has its shade.
+    whole.sky = Vec::new();
     // Cards that stand off the skin have their part of the budget.
     let room = |l: usize| {
         let cards = levels[l].mesh.mat_ids.iter().filter(|m| **m == 1).count() / 2;
@@ -430,6 +438,7 @@ pub(crate) fn whole_mesh(asset: &GeneratedAsset) -> MeshData {
                 append_placed(&mut full, m, Mat4::IDENTITY, Vec3::ONE, Placed::default(), mat as u8, [0; 2]);
             }
         }
+        full.sky.resize(full.positions.len(), Vec4::W);
     }
     full
 }
@@ -446,6 +455,7 @@ pub(crate) fn body_with(asset: &GeneratedAsset, organs: &[usize]) -> MeshData {
         full.bone_ids2.resize(n_skel, 0);
         full.bone_weights2.resize(n_skel, 1.0);
     }
+    full.sky.resize(n_skel, Vec4::W);
     let org = &asset.graph.organs;
     for &oi in organs {
         let Some(proto) = asset.prototypes.get(org.proto_id[oi].0 as usize) else { continue };
@@ -454,6 +464,9 @@ pub(crate) fn body_with(asset: &GeneratedAsset, organs: &[usize]) -> MeshData {
         let p0 = asset.graph.skeleton.parents.get(b0 as usize).copied().filter(|&p| p >= 0).map_or(b0, |p| p as u16);
         for (mat, m) in [&proto.wood, &proto.foliage, &proto.accent].into_iter().enumerate() {
             append_placed(&mut full, m, org.matrix(oi), tint, asset.wind.organ(oi), mat as u8, [b0, p0]);
+            // What a corner of the part gets and what the part gets multiply, as in the shader.
+            let open = org.sky.get(oi).copied().unwrap_or(Vec4::W);
+            full.sky.extend((0..m.positions.len()).map(|i| open * m.sky.get(i).map_or(1.0, |s| s.w)));
         }
     }
     full
@@ -502,6 +515,8 @@ fn append_placed(dst: &mut MeshData, src: &MeshData, xf: Mat4, tint: Vec3, how: 
 
 /// Triangles at most for each level of a plant that is simplified as one mesh.
 const DIRECT_MAX: [usize; 4] = [32_000, 20_000, 11_000, 4_800];
+/// Up to this many blades that matter, each still has a dozen triangles in the farthest of these levels.
+const FEW_BLADES: usize = 400;
 
 /// LOD0-LOD3 for plants modelled as one mesh (ferns, shrubs, flowers, grasses, palms, fungi, succulents,
 /// deadwood): real geometry simplified by `simplify_chain`, no cards.
@@ -509,7 +524,11 @@ fn build_specialized_lod_chain(asset: &GeneratedAsset) -> Vec<LodLevel> {
     let full = whole_mesh(asset);
     let n = full.triangle_count();
     let cap = |pct: usize, max: usize| (n * pct / 100).max(60).min(max);
-    let budgets = [cap(100, DIRECT_MAX[0]), cap(58, DIRECT_MAX[1]), cap(34, DIRECT_MAX[2]), cap(18, DIRECT_MAX[3])];
+    // A thick part, such as a bracket on a log, falls into shards with fewer triangles than this.
+    const EACH: usize = 60;
+    let parts = asset.graph.organs.len();
+    let last = if parts > 64 { DIRECT_MAX[3].max(EACH * crate::cards::main_blades(asset)).min(DIRECT_MAX[2] * 4 / 5) } else { DIRECT_MAX[3] };
+    let budgets = [cap(100, DIRECT_MAX[0]), cap(58, DIRECT_MAX[1]), cap(34, DIRECT_MAX[2]), cap(18, last)];
     let names = [("LOD0", 0.0), ("LOD1", 0.28), ("LOD2", 0.52), ("LOD3", 0.72)];
     crate::simplify::simplify_chain(&full, &budgets)
         .into_iter()

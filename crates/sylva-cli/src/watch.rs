@@ -88,10 +88,13 @@ pub fn run(file: &Path, out: &Path, shot: &Shot, once: bool) -> Result<()> {
                 Ok((r, asset))
             });
             match drawn {
-                Ok((r, a)) => println!(
-                    "{}: {:.2} m tall, {} triangles stored, {} parts placed, drawn in {:.1} s",
-                    r.id, a.drawn_height(), a.nanite_cost().stored_triangles, a.organs().len(), start.elapsed().as_secs_f32()
-                ),
+                Ok((r, a)) => {
+                    println!(
+                        "{}: {:.2} m tall, {} triangles stored, {} parts placed, drawn in {:.1} s",
+                        r.id, a.drawn_height(), a.nanite_cost().stored_triangles, a.organs().len(), start.elapsed().as_secs_f32()
+                    );
+                    crate::warn_unread(&r);
+                }
                 Err(e) if once => return Err(e.context(format!("{}", file.display()))),
                 Err(e) => println!("\n{}: {e:#}\nThe picture is still the last good one.\n", file.display()),
             }

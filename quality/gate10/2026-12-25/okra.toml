@@ -1,0 +1,149 @@
+# Okra, started from upland_cotton.
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/upland_cotton.toml.
+id = "okra"
+display_name = "Okra"
+family = "herbaceous"
+solver = "herbaceous"
+variant = "forb"
+default_seed = 56388
+season = "summer"                 # when people know it
+accent_color = [0.8, 0.8, 0.8]
+
+[growth]
+height = 1.45
+crown_radius = 0.4
+crown_base = 0.0
+trunk_radius = 0.0105
+exposed_roots = 0
+
+[wind]
+sway = 0.03
+rate = 1.1
+gust = 0.4
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "green_culm"
+base_color = [0.2, 0.25, 0.1]
+crevice_color = [0.12, 0.15, 0.06]
+upper_color = [0.2, 0.25, 0.1]
+roughness = 0.6
+
+[foliage]
+leaf_shape = "willow_lanceolate"
+deciduous = true
+leaf_length = 0.26
+leaf_width = 0.31
+twig_length = 0.3
+summer_color = [0.055, 0.12, 0.028]
+spring_color = [0.08, 0.175, 0.04]
+autumn_color = [0.16, 0.17, 0.04]
+sss_color = [0.42, 0.6, 0.16]
+roughness = 0.62
+
+[forb]
+seasons = ["leafy", "bloom", "ripe", "dead"]
+dry_color = [0.3, 0.22, 0.1]
+ripe_dry = 0.2
+foot = 0.01
+veins = [4.0, 0.8, 1.0]
+
+[forb.leaf.palmate]               # five deep toothed lobes, heart-shaped foot
+outline = [[0.0, 0.0, 0.05], [0.04, -0.13, 0.34], [0.08, -0.10, 0.64], [0.12, 0.02, 0.50], [0.17, 0.13, 0.26], [0.25, 0.32, 0.68], [0.32, 0.54, 1.0], [0.38, 0.43, 0.60], [0.45, 0.35, 0.22], [0.6, 0.56, 0.33], [0.75, 0.75, 0.28], [0.9, 0.9, 0.11], [1.0, 1.0, 0.0]]
+teeth = { count = 18, depth = 0.12, lean = 0.4, double = false }
+stalk = 0.17
+stalk_radius = 0.0026
+stalk_color = [0.24, 0.25, 0.1]
+stalk_bend = 18.0
+hinge = 40.0
+bend = 24.0
+fold = 9.0
+cup = -8.0
+dry_tips = 0.05
+wave = [3.0, 0.05]
+rib_color = [0.3, 0.38, 0.16]
+rib = [0.4, 0.15]
+grid = [34, 4]
+
+[[forb.stem]]                     # one stout stem
+count = 1.0
+height = [0.94, 1.0]
+radius = [1.0, 0.45]
+color = [0.2, 0.25, 0.1]
+lean = [0.0, 3.0]
+bow = 4.0
+crooked = 0.008
+always = true
+variants = 1
+leaves = [{ leaf = "palmate", count = 17.0, span = [0.14, 0.99], rise = [24.0, 52.0], scale = [0.95, 1.05, 0.35] }]
+[[forb.stem.head]]                # upright pods below, flowers and buds near the top
+kind = "raceme"
+count = 15.0
+length = 0.85
+stalk = [0.03, 0.03]
+stalk_radius = 0.0034
+stalk_color = [0.2, 0.26, 0.1]
+angle = [26.0, 70.0]
+droop = 0.0
+stray = 6.0
+open = "flower"
+bud = "bud"
+fruit = "pod"
+shown = [0.68, 0.88]
+scale = [1.1, 0.8]
+
+[[forb.bloom.pod.solid]]
+profile = [[0.0036, -0.003], [0.0085, 0.0], [0.0100, 0.006], [0.0098, 0.012], [0.0108, 0.022], [0.0108, 0.045], [0.0092, 0.075], [0.0064, 0.102], [0.0032, 0.124], [0.0006, 0.138]]
+sides = 30
+ribs = [6.0, 0.11]
+color = [0.17, 0.27, 0.06]
+top_color = [0.2, 0.29, 0.08]
+
+[[forb.bloom.bud.solid]]
+profile = [[0.0022, -0.001], [0.0062, 0.002], [0.0078, 0.010], [0.0062, 0.020], [0.0026, 0.029], [0.0005, 0.033]]
+sides = 15
+ribs = [5.0, 0.08]
+color = [0.16, 0.25, 0.07]
+top_color = [0.3, 0.32, 0.13]
+
+[[forb.bloom.flower.petals]]
+count = 5.0
+size = [0.056, 0.056]
+shape = [[0.0, 0.16], [0.2, 0.42], [0.5, 0.86], [0.75, 1.0], [0.92, 0.82], [1.0, 0.4]]
+radius = [0.0026, 0.0026]
+height = [0.004, 0.004]
+rise = [48.0, 48.0]
+bend = [38.0, 38.0]
+cup = 12.0
+twist = 14.0
+ruffle = 0.05
+color = [0.82, 0.74, 0.36]
+foot_color = [0.2, 0.012, 0.03]
+foot = 0.3
+grid = [12, 8]
+[[forb.bloom.flower.solid]]       # the column
+profile = [[0.0026, -0.002], [0.0034, 0.002], [0.0024, 0.012], [0.0036, 0.017], [0.0034, 0.022], [0.0008, 0.026]]
+sides = 9
+rough = 0.2
+color = [0.76, 0.62, 0.22]
+[[forb.bloom.flower.petals]]
+count = 8.0
+leafy = true
+size = [0.022, 0.0035]
+radius = [0.0030, 0.0030]
+height = [-0.001, -0.001]
+rise = [40.0, 40.0]
+bend = [-12.0, -12.0]
+color = [0.14, 0.22, 0.07]
+grid = [5, 2]
+
+[individuals]
+height = [1.1, 1.9]
+leaf_length = [0.21, 0.3]
+leaf_width = [0.26, 0.36]
+petiole_length = [0.13, 0.21]
+leaf_count = [17, 23]
+flower_count = [13, 18]

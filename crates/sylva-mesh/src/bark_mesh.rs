@@ -1189,6 +1189,7 @@ pub fn build_lod_bark_mesh(
 
     let mut kept = vec![false; graph.branches.len()];
     let mut out = MeshData::default();
+    #[allow(clippy::needless_range_loop)] // several lists share the index
     for i in 0..graph.branches.len() {
         let bid = BranchId(i as u32);
         let order = graph.branches.order[i];

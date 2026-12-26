@@ -211,3 +211,11 @@ The changes were made that morning on a laptop, but not pushed. They were made a
 - **Gate 20:** a fault counts when most reviewer agents name it and a fresh second one says that a player would notice it. The second also gets the planted faults, unmarked.
 - **Gates 10, 11, 14, 17:** as in the scorecard of `docs/GOAL.md`. **Gate 19 dropped**, with its list of requirements.
 - Results from before this change were measured against the old limits.
+
+## Gate 4: what holds a part (25 December 2026)
+- A part had to stand on bark or on the ground. In plants that are built part by part, stems are often not of bark, and a pod hangs on a stalk that is a part itself: `cucumber_vine` and the lentil of
+  the guide test failed for that alone. A part that no branch carries may now rest on any part that is itself held, within the same distance as before. Limits unchanged.
+- The stems that are models of their own are looked at in place, joined to the bark, so one in mid-air counts. A test moves a side vine off its vine and asks for the fault.
+- A twig that a branch carries must still be on bark. A first version let it rest on its neighbours too; the planted twig on the Japanese maple's top was then missed.
+- Two planted cases changed: the moved twig is one that several places share, and it is also tried where nothing else is near. On plants without branches only the latter counts, because a frond that
+  lifts by a millimetre still leans on the next.

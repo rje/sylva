@@ -45,7 +45,7 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `static` | true or false |  | Never moves: exported without bones, wind and seasonal tint. |
 | `wind` | [WindParams](#windparams) |  | Suggested motion for engines with a simple wind shader, passed on in the manifest. |
 | `lod` | [LodParams](#lodparams) |  |  |
-| `accent_color` | 3 numbers |  |  |
+| `accent_color` | 3 numbers |  | Colour of what stands out, as the builder understands it: the plumes of a tussock, the spines and teeth of a rosette, the ripe ears of a herb, the open flowers of a climber. Builders whose tables name their own colours do not read it. |
 | `accent_scan` | text |  | Name of a built-in scan for the accent material, laid out for the plant that uses it. |
 | `accent_roughness` | number | `0.72` | Roughness of flowers, fruit, spines and mushroom flesh. |
 | `variation` | number | `1.0` | How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand. |

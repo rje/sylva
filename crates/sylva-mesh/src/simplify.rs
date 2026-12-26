@@ -44,6 +44,63 @@ impl Quadric {
     }
 }
 
+/// How colour runs over the triangles around a point: how far a colour is from what they would show at some place, squared.
+/// Comparing colours alone is not enough. Without the points where a red edge ends, the red would run on to the midrib.
+#[derive(Clone, Copy, Default)]
+struct Hues {
+    /// The squares of the three channels, as functions of the place.
+    own: Quadric,
+    /// The three channels themselves: slope and offset.
+    slope: [DVec3; 3],
+    offset: DVec3,
+    area: f64,
+}
+
+impl Hues {
+    /// As seen: a step between dark colours shows more than the same step between bright ones.
+    fn seen(colour: Vec3) -> DVec3 {
+        colour.max(Vec3::ZERO).as_dvec3().map(f64::sqrt)
+    }
+    /// One triangle with a colour at each corner.
+    fn of(p: [DVec3; 3], c: [DVec3; 3], weight: f64) -> Self {
+        let up = (p[1] - p[0]).cross(p[2] - p[0]);
+        let twice = up.length_squared();
+        if twice < 1.0e-24 {
+            return Self::default();
+        }
+        // How much each corner's share grows along the triangle.
+        let grow = [0, 1, 2].map(|k: usize| up.cross(p[(k + 2) % 3] - p[(k + 1) % 3]) / twice);
+        let mut h = Self { area: weight, ..Self::default() };
+        for ch in 0..3 {
+            let own = c.map(|c| c[ch]);
+            let slope: DVec3 = grow.iter().zip(own).map(|(g, c)| *g * c).sum();
+            let offset = own[0] - slope.dot(p[0]);
+            let q = Quadric {
+                a: [slope.x * slope.x, slope.x * slope.y, slope.x * slope.z, slope.y * slope.y, slope.y * slope.z, slope.z * slope.z].map(|v| v * weight),
+                b: slope * (offset * weight),
+                c: offset * offset * weight,
+            };
+            h.own.add(&q);
+            h.slope[ch] = slope * weight;
+            h.offset[ch] = offset * weight;
+        }
+        h
+    }
+    fn add(&mut self, o: &Self) {
+        self.own.add(&o.own);
+        (0..3).for_each(|ch| self.slope[ch] += o.slope[ch]);
+        self.offset += o.offset;
+        self.area += o.area;
+    }
+    fn error(&self, p: DVec3, c: DVec3) -> f64 {
+        let shown = DVec3::from_array(self.slope.map(|s| s.dot(p))) + self.offset;
+        (self.own.error(p) - 2.0 * c.dot(shown) + c.length_squared() * self.area).max(0.0)
+    }
+}
+
+/// A colour that is off by 1 counts as much as a surface that is off by this share of its piece's size.
+const COLOUR: f64 = 0.1;
+
 #[derive(PartialEq)]
 struct Collapse {
     cost: f64,
@@ -137,6 +194,9 @@ struct Work<'a> {
     piece_shows: Vec<f32>,
     /// The same from level and above only. Pieces seen just from below, such as gills, must not grow past what covers them.
     piece_open: Vec<f32>,
+    /// The colours each point stands for, and the one it had.
+    hues: Vec<Hues>,
+    hue: Vec<DVec3>,
 }
 
 /// How much of each triangle shows, 0 (never seen) to 1 (in plain view from some side): from all around, and from above the
@@ -286,10 +346,28 @@ impl<'a> Work<'a> {
                 quad[*k as usize].add(&q);
             }
         }
+        // Markings, such as the bands of a bracket or the red edge of a leaf, are worth as much as the shape.
+        let mut hues = vec![Hues::default(); n];
+        let mut hue = vec![DVec3::ZERO; n];
+        if mesh.colors.len() == mesh.positions.len() {
+            let mut area = vec![0.0f64; n];
+            for ((t, w), [shows, _]) in tri.iter().zip(&wedge).zip(&shows) {
+                let (at, colour) = (t.map(|i| pos[i as usize]), w.map(|v| Hues::seen(mesh.colors[v as usize])));
+                let own = (at[1] - at[0]).cross(at[2] - at[0]).length() * 0.5;
+                let size = whole[piece[t[0] as usize] as usize] * COLOUR * COLOUR;
+                let h = Hues::of(at, colour, own * (0.1 + 0.9 * f64::from(*shows)) * size);
+                for (p, c) in t.iter().zip(colour) {
+                    hues[*p as usize].add(&h);
+                    hue[*p as usize] += c * own;
+                    area[*p as usize] += own;
+                }
+            }
+            hue.iter_mut().zip(&area).for_each(|(c, a)| *c /= a.max(1e-300));
+        }
         let share = |part: &[f64]| part.iter().zip(&whole).map(|(s, w)| (s / w.max(1e-20)) as f32).collect();
         let (piece_shows, piece_open) = (share(&seen), share(&open));
         let alive = vec![true; tri.len()];
-        let mut w = Self { mesh, pos, quad, stamp: vec![0; n], wedge, tri, alive, faces, piece, piece_tris, piece_mat, piece_shows, piece_open };
+        let mut w = Self { mesh, pos, quad, stamp: vec![0; n], wedge, tri, alive, faces, piece, piece_tris, piece_mat, piece_shows, piece_open, hues, hue };
         // Open edges resist moving inwards: a leaf's outline is its silhouette.
         for ti in 0..w.tri.len() {
             for k in 0..3 {
@@ -333,7 +411,9 @@ impl<'a> Work<'a> {
         q.add(&self.quad[t]);
         let len2 = self.pos[f].distance_squared(self.pos[t]);
         // The length term spreads collapses evenly over flat areas.
-        q.error(self.pos[t]) + len2 * len2 * 1.0e-3
+        let mut hues = self.hues[f];
+        hues.add(&self.hues[t]);
+        q.error(self.pos[t]) + hues.error(self.pos[t], self.hue[t]) + len2 * len2 * 1.0e-3
     }
 
     fn push(&self, heap: &mut BinaryHeap<Collapse>, a: u32, b: u32) {
@@ -432,6 +512,8 @@ impl<'a> Work<'a> {
         self.faces[to as usize].retain(|&t| alive[t as usize]);
         let q = self.quad[from as usize];
         self.quad[to as usize].add(&q);
+        let hues = self.hues[from as usize];
+        self.hues[to as usize].add(&hues);
         self.stamp[to as usize] += 1;
         self.stamp[from as usize] += 1;
     }
@@ -490,6 +572,9 @@ impl<'a> Work<'a> {
                     out.wind_weights.push(m.wind_weights[i]);
                     if m.wind.len() == n {
                         out.wind.push(m.wind[i]);
+                    }
+                    if m.sky.len() == n {
+                        out.sky.push(m.sky[i]);
                     }
                     out.mat_ids.push(m.mat_ids[i]);
                     if m.bone_ids.len() == n {
@@ -557,6 +642,9 @@ fn settle_normals(m: &mut MeshData, points: &[u32]) {
                 m.wind.push(m.wind[v]);
             }
             m.mat_ids.push(m.mat_ids[v]);
+            if !m.sky.is_empty() {
+                m.sky.push(m.sky[v]);
+            }
             if !m.bone_ids.is_empty() {
                 m.bone_ids.push(m.bone_ids[v]);
             }
@@ -585,6 +673,7 @@ fn drop_unused(m: &mut MeshData) {
     keep(&mut m.normals, &used);
     keep(&mut m.uvs, &used);
     keep(&mut m.colors, &used);
+    keep(&mut m.sky, &used);
     keep(&mut m.wind_weights, &used);
     keep(&mut m.wind, &used);
     keep(&mut m.mat_ids, &used);

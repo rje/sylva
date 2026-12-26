@@ -1143,13 +1143,13 @@ fn draw_studio_ui(
                         });
                     });
                     ui.columns(6, |cols| {
-                        for i in 0..6 {
+                        for (i, col) in cols.iter_mut().enumerate() {
                             let sd = state.carousel_seeds[i];
                             let (inst, h) = state.carousel_stats[i];
                             let sel = state.seed == sd;
-                            let w = cols[i].available_width();
-                            let (card_r, resp) = cols[i].allocate_exact_size(EguiVec2::new(w, 74.0), egui::Sense::click());
-                            let p = cols[i].painter();
+                            let w = col.available_width();
+                            let (card_r, resp) = col.allocate_exact_size(EguiVec2::new(w, 74.0), egui::Sense::click());
+                            let p = col.painter();
                             let bg = if sel { Color32::from_rgb(42, 62, 54) } else { Color32::from_rgb(32, 38, 44) };
                             let bd = if sel { Color32::from_rgb(122, 220, 138) } else { Color32::from_rgb(56, 66, 76) };
                             p.rect_filled(card_r, 5.0, bg);

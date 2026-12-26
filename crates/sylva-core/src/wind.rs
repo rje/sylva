@@ -676,8 +676,8 @@ impl WindTable {
             let k = l.twig.map_or(0.0, |t| share[t]);
             (l.way, l.slope) = (l.way * k, l.slope * k);
         }
-        for k in 0..o.len() {
-            if let Some(t) = seats[k].and_then(|(h, _)| out.limbs[h].twig).filter(|_| part(k).stem.is_none() && on_limb(k).2 == Hold::Twig) {
+        for (k, seat) in seats.iter().enumerate() {
+            if let Some(t) = seat.and_then(|(h, _)| out.limbs[h].twig).filter(|_| part(k).stem.is_none() && on_limb(k).2 == Hold::Twig) {
                 out.placed[k].foot *= share[t];
                 out.placed[k].gain *= share[t];
             }

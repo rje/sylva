@@ -226,6 +226,7 @@ fn cut(asset: &mut GeneratedAsset, r: &SpeciesRecipe) {
         [&p.wood, &p.foliage, &p.accent].into_iter().flat_map(|m| &m.positions).copied().fold(Vec3::ZERO, |a, b| if b.length_squared() > a.length_squared() { b } else { a })
     }).collect();
     if let Some((turn, to)) = saw_cut.laid {
+        #[allow(clippy::needless_range_loop)] // several lists share the index
         for i in 0..g.organs.len() {
             let p = turn * (g.organs.position[i] - at) + to;
             let way = turn * g.organs.orientation[i];
@@ -650,7 +651,7 @@ fn drape(p: &PrototypeMesh, up: Vec3) -> MeshData {
         }
     }
     let around = |i: usize| [i - 1, i + 1, i - nx, i + nx, i - nx - 1, i - nx + 1, i + nx - 1, i + nx + 1];
-    let inner = |i: usize| i % nx > 0 && i % nx < nx - 1 && i / nx > 0 && i / nx < ny - 1;
+    let inner = |i: usize| !i.is_multiple_of(nx) && i % nx < nx - 1 && i / nx > 0 && i / nx < ny - 1;
     // Fill narrow gaps, then drop what is too narrow to hold snow.
     let filled: Vec<_> = (0..top.len()).map(|i| top[i].or_else(|| {
         let near: Vec<_> = if inner(i) { around(i).into_iter().filter_map(|k| top[k]).collect() } else { Vec::new() };

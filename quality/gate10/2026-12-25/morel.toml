@@ -1,0 +1,133 @@
+# Morel, started from porcini.
+# Units: lengths/heights/radii in meters; angles in degrees; colors in linear RGB [0..1].
+# Sizes come from the sources in quality/species/porcini.toml.
+id = "morel"
+display_name = "Morel (Morchella esculenta)"
+family = "fungi"
+solver = "fungi"
+variant = "assembly"
+default_seed = 42467
+accent_color = [0.8, 0.8, 0.8]
+accent_roughness = 0.50
+season = "spring"
+
+[growth]
+height = 0.12                     # top of the largest cap (m)
+crown_radius = 0.09
+crown_base = 0.0
+trunk_radius = 0.012
+exposed_roots = 0
+
+[wind]
+sway = 0.0
+rate = 0.0
+gust = 0.0
+
+[lod]
+impostor = "never"
+
+[bark]
+style = "smooth_grey"
+base_color = [0.62, 0.54, 0.40]
+crevice_color = [0.45, 0.36, 0.24]
+upper_color = [0.62, 0.54, 0.40]
+roughness = 0.8
+
+[foliage]                         # not used: a mushroom has no leaves
+leaf_shape = "rhododendron_oblong"
+deciduous = false
+leaf_length = 0.1
+leaf_width = 0.05
+twig_length = 0.2
+summer_color = [0.4, 0.3, 0.15]
+spring_color = [0.4, 0.3, 0.15]
+autumn_color = [0.4, 0.3, 0.15]
+sss_color = [0.5, 0.4, 0.2]
+roughness = 0.5
+
+# A pale swollen stem and an egg-shaped cap like a honeycomb. The pits are small open cups set edge to edge on the cap.
+[assembly]
+veins = "plain"
+seedling = 0.45
+[[assembly.part]]
+name = "plant"
+grows = [
+  { part = "stem", arrange = "ground", count = [[1, 1]], lean = [2, 6], jitter = 0.3 },
+  { part = "young_stem", arrange = "ground", count = [[1, 2]], reach = [0.06, 0.09], lean = [3, 12], size = [1.0, 0.75], jitter = 0.6, clear = 1.0 },
+]
+
+[[assembly.part]]
+name = "stem"
+shape = "turned"
+material = "flesh"
+variants = 0
+stretch = true
+length = 0.052
+width = 0.026
+uneven = 0.25
+profile = [[0.0, -0.12], [0.85, -0.12], [1.0, 0.0], [0.97, 0.12], [0.80, 0.32], [0.72, 0.6], [0.74, 0.85], [0.78, 1.04], [0.0, 1.04]]
+curl = [6, 6]
+lumps = [0.045, 6]
+sides = 48
+rings = 48
+color = [0.52, 0.42, 0.25]
+foot_color = [0.52, 0.42, 0.26]
+foot_to = 0.3
+valley_color = [0.40, 0.31, 0.18]
+mottle = 0.2
+grows = [{ part = "cap", arrange = "tip", sink = 0.0, upright = 0.4, lean = [0, 5], jitter = 0.3 }]
+[[assembly.part]]
+name = "young_stem"
+shape = "turned"
+material = "flesh"
+variants = 0
+length = 0.036
+width = 0.022
+uneven = 0.4
+profile = [[0.0, -0.14], [0.85, -0.14], [1.0, 0.0], [0.97, 0.12], [0.80, 0.32], [0.74, 0.6], [0.76, 0.85], [0.80, 1.04], [0.0, 1.04]]
+curl = [6, 6]
+lumps = [0.045, 6]
+sides = 40
+rings = 36
+color = [0.54, 0.44, 0.27]
+foot_color = [0.52, 0.42, 0.26]
+foot_to = 0.3
+valley_color = [0.40, 0.31, 0.18]
+mottle = 0.2
+grows = [{ part = "cap", arrange = "tip", size = [0.72, 0.72], sink = 0.0, upright = 0.4, lean = [0, 5], jitter = 0.3 }]
+
+[[assembly.part]]
+name = "cap"
+shape = "turned"
+material = "flesh"
+variants = 0
+length = 0.064
+width = 0.041
+uneven = 0.2
+profile = [[0.0, -0.02], [0.42, -0.02], [0.74, 0.02], [0.92, 0.12], [1.0, 0.27], [0.98, 0.45], [0.86, 0.64], [0.66, 0.80], [0.36, 0.92], [0.0, 0.97]]
+lumps = [0.03, 4]
+sides = 56
+rings = 48
+color = [0.12, 0.07, 0.03]
+mottle = 0.3
+grows = [{ part = "pit", arrange = "surface", count = [[112, 118]], from = 0.12, to = 0.995, lean = [0, 6], size = [0.98, 1.08], jitter = 0.18, sink = 0.0, bake = true }]
+
+# One pit: a cup with a thin pale rim and a dark floor.
+[[assembly.part]]
+name = "pit"
+shape = "turned"
+material = "flesh"
+length = 0.0044
+width = 0.0126
+uneven = 0.2
+profile = [[0.0, -0.35], [0.86, -0.35], [0.97, 0.4], [1.0, 0.86], [0.96, 1.0], [0.90, 0.92], [0.80, 0.52], [0.56, 0.26], [0.0, 0.16]]
+flat = 0.82
+sides = 12
+rings = 14
+color = [0.10, 0.052, 0.02]
+tip_color = [0.40, 0.26, 0.10]
+tip_from = 0.7
+mottle = 0.2
+
+[individuals]
+height = [0.09, 0.16]

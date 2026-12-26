@@ -431,7 +431,7 @@ fn pea_flower(m: &mut MeshData, foot: Vec3, face: Vec3, [len, r]: [f32; 2], colo
     let rows = [(0.0, 0.22), (0.42, 0.62), (0.76, 0.12)].map(|(ahead, w)| Row {
         at: throat + (face * ahead - up * 0.06) * len,
         side,
-        up: up,
+        up,
         left: r * w,
         right: r * w,
     });
@@ -515,6 +515,7 @@ fn bead_girth(t: f32) -> f32 {
 }
 
 /// Fine spines all over a `bead` of radius `r` and `sides` = [rings, sides] round `middle`, up to `half` its length from there.
+#[allow(clippy::too_many_arguments)]
 fn spines(m: &mut MeshData, middle: Vec3, dir: Vec3, [half, r]: [f32; 2], sides: [usize; 2], n: u32, [long, stout]: [f32; 2], color: Vec3) {
     let (x, z) = dir.any_orthonormal_pair();
     for i in 0..n {

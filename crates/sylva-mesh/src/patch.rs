@@ -76,7 +76,7 @@ fn whole(a: &GeneratedAsset, r: &SpeciesRecipe, k: usize) -> PrototypeMesh {
     let full = crate::lod::whole_mesh(a);
     let [wood, foliage, accent] = [0, 1, 2].map(|mat| {
         let mut m = full.split_by_material(mat);
-        (m.wind, m.bone_ids, m.bone_ids2, m.bone_weights2) = Default::default();
+        (m.wind, m.sky, m.bone_ids, m.bone_ids2, m.bone_weights2) = Default::default();
         m
     });
     let tall = full.positions.iter().map(|p| p.y).fold(0.0, f32::max);

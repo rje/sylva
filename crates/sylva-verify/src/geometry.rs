@@ -358,21 +358,82 @@ pub fn at_origin(tol: f32) -> impl Fn(&Tri) -> bool {
     move |t| crate::bvh::closest_on_triangle(Vec3::ZERO, t).length() <= tol
 }
 
-/// Twigs whose base is neither on nor inside the bark, nor on the ground: a shoot of a reed or a nettle stands by itself.
+/// The parts that stand by themselves, each a model of its own: the stems of a vine, a side shoot. They join on to each other, so what
+/// holds them is looked for in the plant and not at their own foot. Beyond so many triangles they are left with the shared ones.
+pub(crate) fn own_parts(asset: &GeneratedAsset) -> Vec<bool> {
+    let mut uses = vec![0usize; asset.prototypes.len()];
+    let kinds = || asset.graph.organs.proto_id.iter().map(|k| k.0 as usize);
+    kinds().filter(|k| *k < uses.len()).collect::<Vec<_>>().into_iter().for_each(|k| uses[k] += 1);
+    let size: usize = asset.prototypes.iter().zip(&uses).filter(|(_, n)| **n == 1).map(|(p, _)| whole_prototype(p).triangle_count()).sum();
+    kinds().map(|k| size <= ASSEMBLE_LIMIT && uses.get(k) == Some(&1)).collect()
+}
+
+/// The bark with those parts in place.
+fn bearer(asset: &GeneratedAsset, own: &[bool]) -> MeshData {
+    let organs = &asset.graph.organs;
+    let mut all = asset.skeleton_mesh.clone();
+    for i in (0..organs.len()).filter(|i| own[*i]) {
+        all.append(&placed(&whole_prototype(&asset.prototypes[organs.proto_id[i].0 as usize]), organs.matrix(i)));
+    }
+    all
+}
+
+/// Twigs whose base is neither on nor inside the bark, nor on the ground: a shoot of a reed or a nettle stands by itself. In a plant
+/// without branches a pod may also hang on a stalk that is a part itself, as long as that stalk is held. A twig that a branch carries has
+/// to be on it: in a dense crown one that came off would nearly always touch another.
 pub fn detached_organs(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
-    let bark: Vec<Tri> = tris(&asset.skeleton_mesh).collect();
+    let own = own_parts(asset);
+    let bark: Vec<Tri> = tris(&bearer(asset, &own)).collect();
     let bvh = Bvh::new(&bark);
-    let mut out: Vec<(Vec3, f32)> = asset
-        .graph
-        .organs
+    let organs = &asset.graph.organs;
+    let mut loose: Vec<(usize, Vec3, f32)> = organs
         .position
         .par_iter()
-        .filter(|p| p.y > tol)
-        .filter_map(|&p| {
+        .enumerate()
+        .filter(|(i, p)| p.y > tol && !own[*i])
+        .filter_map(|(i, &p)| {
             let (_, _, d) = bvh.nearest(&bark, p)?;
-            (d > tol && !bvh.inside(&bark, p, |_| true)).then_some((p, d))
+            (d > tol && !bvh.inside(&bark, p, |_| true)).then_some((i, p, d))
         })
         .collect();
+    // Thousands of loose twigs are no matter of a stalk, and too many to try against all the others.
+    if !loose.is_empty() && loose.len() * organs.len() <= 40_000_000 {
+        let models: Vec<(Vec<Tri>, f32)> = asset
+            .prototypes
+            .iter()
+            .map(|p| {
+                let m = whole_prototype(p);
+                (tris(&m).collect(), m.positions.iter().map(|p| p.length()).fold(0.0, f32::max))
+            })
+            .collect();
+        let trees: Vec<Option<Bvh>> = models.par_iter().map(|(t, _)| (!t.is_empty()).then(|| Bvh::new(t))).collect();
+        let on_branch = |i: usize| organs.host_branch.get(i).is_some_and(|b| (b.0 as usize) < asset.graph.branches.len());
+        let mut held = vec![true; organs.len()];
+        loose.iter().for_each(|l| held[l.0] = false);
+        loop {
+            let found: Vec<bool> = loose
+                .par_iter()
+                .map(|&(i, p, _)| {
+                    !on_branch(i) && (0..organs.len()).filter(|&j| j != i && held[j]).any(|j| {
+                        let Some(((t, reach), Some(tree))) = models.get(organs.proto_id[j].0 as usize).zip(trees.get(organs.proto_id[j].0 as usize)).map(|(m, t)| (m, t.as_ref())) else { return false };
+                        let size = organs.scale[j].abs().max_element();
+                        if size <= 0.0 || p.distance(organs.position[j]) > reach * size + tol {
+                            return false;
+                        }
+                        let q = organs.matrix(j).inverse().transform_point3(p);
+                        tree.nearest(t, q).is_some_and(|(_, _, d)| d * size <= tol)
+                    })
+                })
+                .collect();
+            if !found.contains(&true) {
+                break;
+            }
+            loose.iter().zip(&found).filter(|f| *f.1).for_each(|(l, _)| held[l.0] = true);
+            let mut keep = found.iter().map(|f| !f);
+            loose.retain(|_| keep.next().unwrap());
+        }
+    }
+    let mut out: Vec<(Vec3, f32)> = loose.into_iter().map(|(_, p, d)| (p, d)).collect();
     out.sort_by(|a, b| b.1.total_cmp(&a.1));
     out
 }
@@ -424,8 +485,16 @@ pub fn check(asset: &GeneratedAsset, lim: GeometryLimits) -> GeometryReport {
         note("whole plant".into(), &floating(&all, tol, on_ground(tol)));
         return r;
     }
-    note("bark".into(), &floating(&asset.skeleton_mesh, tol, on_ground(tol)));
-    let twigs: Vec<_> = asset.prototypes.par_iter().map(|p| floating(&whole_prototype(p), tol, at_origin(tol))).collect();
+    let own = own_parts(asset);
+    note("bark".into(), &floating(&bearer(asset, &own), tol, on_ground(tol)));
+    // Those have been looked at in place.
+    let alone: std::collections::HashSet<usize> = (0..organs.len()).filter(|i| own[*i]).map(|i| organs.proto_id[i].0 as usize).collect();
+    let twigs: Vec<_> = asset
+        .prototypes
+        .par_iter()
+        .enumerate()
+        .map(|(k, p)| if alone.contains(&k) { Vec::new() } else { floating(&whole_prototype(p), tol, at_origin(tol)) })
+        .collect();
     for (p, f) in asset.prototypes.iter().zip(&twigs) {
         note(p.name.clone(), f);
     }
@@ -438,4 +507,24 @@ pub fn check(asset: &GeneratedAsset, lim: GeometryLimits) -> GeometryReport {
         ));
     }
     r
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A side vine grows on a vine that is no bark, and flowers hang on stalks that are parts themselves.
+    #[test]
+    fn a_part_may_rest_on_a_part_that_is_held() {
+        let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../recipes/cucumber_vine.toml")).unwrap();
+        let lim = crate::Limits::load(std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../../quality/gates.toml"))).unwrap().geometry;
+        let mut a = crate::generate(&recipe, sylva_mesh::MeshOptions::hero_with_tex(128).without_lods());
+        assert_eq!(check(&a, lim.measures(a.graph.height())).floating, 0, "{:?}", check(&a, lim.measures(a.graph.height())).notes);
+        let high = a.graph.height();
+        let organs = &mut a.graph.organs;
+        let side = (0..organs.len()).find(|i| a.prototypes[organs.proto_id[*i].0 as usize].name.starts_with("SideVine")).unwrap();
+        organs.position[side].y += 0.25;
+        let moved = check(&a, lim.measures(high));
+        assert!(moved.floating > 0, "a side vine in mid-air was not noticed");
+    }
 }

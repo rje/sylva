@@ -301,6 +301,11 @@ pub(crate) fn measure(asset: &mut GeneratedAsset) -> Measured {
 }
 
 impl Measured {
+    /// Whether the levels keep the light their corners had on the plant. The measured points know nothing of the many parts.
+    pub fn carried(&self) -> bool {
+        self.grid.is_some()
+    }
+
     /// Gives a detail level the light of the plant it stands for. Simplified surfaces sink into the real one, so they take the value of
     /// the nearest measured point that faces the same way instead of being measured themselves.
     pub fn onto(&self, m: &mut MeshData, cards: bool) {

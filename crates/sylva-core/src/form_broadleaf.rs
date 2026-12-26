@@ -404,6 +404,8 @@ impl FruitForm {
     }
 }
 
+fn is_zero(v: &f32) -> bool { *v == 0.0 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -426,5 +428,3 @@ mod tests {
         assert!(toml::from_str::<BroadleafForm>("[crown]\nleeder = 1.0").is_err());
     }
 }
-
-fn is_zero(v: &f32) -> bool { *v == 0.0 }
