@@ -118,7 +118,7 @@ id = "D4"
 what = "Recipe JSON Schema, docs, clear errors, versions with migration"
 proof = "schema and migration tests"
 gates = [2, 17]
-status = "partial: errors name the line and the known fields; no JSON Schema, no recipe version, no migration"
+status = "built: docs/recipe.schema.json (all 533 built-in recipes pass it) and recipe_version with upgrade steps, tested with made-up steps because no field has been renamed yet; errors name the line and the known fields. No fresh agent has tried it (gate 17)"
 
 [[requirement]]
 id = "E1"

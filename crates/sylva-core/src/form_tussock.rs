@@ -3,9 +3,10 @@
 //! `growth.height` is the top of the plumes, `growth.crown_radius` the reach of the blades, `growth.trunk_radius` the foot of
 //! a cane, `bark` the colour of the canes and `accent_color` that of the plumes.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct TussockForm {
     /// Leafy shoots of a grown clump, with nine blades each.

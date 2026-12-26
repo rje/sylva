@@ -79,6 +79,18 @@ Useful while working:
     sylva render --seeds downy_oak.toml              # four individuals
     sylva render --seasons downy_oak.toml            # the four seasons
 
+### Completion and checks in your editor
+
+[recipe.schema.json](recipe.schema.json) is a JSON Schema of the recipe, made from the same comments as [fields.md](fields.md). In VS Code with the extension
+"Even Better TOML", or any editor that uses Taplo, put this in the first line of your recipe, with the path to the file:
+
+    #:schema ./recipe.schema.json
+
+`sylva schema --out recipe.schema.json` writes the schema of the Sylva that you have.
+
+A recipe may say `recipe_version`; without it, it counts as version 1. When a later Sylva renames or moves a field, it raises the version and upgrades older recipes
+as it reads them, so yours go on working. A recipe from a newer Sylva than yours is refused with a message that says so.
+
 ### Which plant to start from
 
 Look at a candidate with `sylva render --species <name>`, and read its recipe: `recipes/<name>.toml`. Fields that a recipe leaves out have defaults. [fields.md](fields.md)

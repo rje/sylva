@@ -1,10 +1,11 @@
 //! Recipe table `[shrub]`: several stems from the ground, forking toward leafy shoots that cover the crown's surface.
 
 use crate::LeafForm;
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 /// How leaves sit on a shoot.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum LeafOrder {
     /// Pairs along the shoot (box, privet).
@@ -23,7 +24,7 @@ pub enum LeafOrder {
 }
 
 /// How the shoots are set out.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum ShrubHabit {
     /// Over the surface of a mound of heaps, or of a clipped box.
@@ -36,7 +37,7 @@ pub enum ShrubHabit {
 }
 
 /// Canes from one root. Angles in degrees.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ShrubCanes {
     /// Least and most angle from upright at the foot.
@@ -100,7 +101,7 @@ impl Default for ShrubCanes {
 }
 
 /// Leaves along a shoot. Angles in degrees.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ShrubSpray {
     /// Leaves at each node: 1 alternate, 2 opposite, 3 in whorls.
@@ -129,7 +130,7 @@ impl Default for ShrubSpray {
 }
 
 /// A leaf made of leaflets. `foliage.leaf_length` and `leaf_width` are those of one leaflet.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct CompoundLeaf {
     /// Leaflets spread from one point instead of standing in pairs.
@@ -146,7 +147,7 @@ pub struct CompoundLeaf {
 
 /// A blade built from the strips between its side veins: it can have holes beside the midrib, be cut from the edge, or carry
 /// coloured veins and blotches. It replaces `leaf.outline`.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct RibbedBlade {
     /// Side veins on each half.
@@ -172,7 +173,7 @@ impl Default for RibbedBlade {
 }
 
 /// What a flower or fruit is.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum BearKind {
     /// Petals round a centre, with or without a tube below them.
@@ -196,7 +197,7 @@ pub enum BearKind {
 }
 
 /// Where flowers and fruit sit.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum BearPlace {
     /// On the ends of a shoot and its side shoots.
@@ -211,7 +212,7 @@ pub enum BearPlace {
 }
 
 /// How the flowers or fruits of one head stand.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum BearHead {
     /// Each on a stalk from one point.
@@ -227,7 +228,7 @@ pub enum BearHead {
 }
 
 /// Flowers or fruits that a shrub bears in some seasons. Lengths in metres.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ShrubBears {
     pub kind: BearKind,
@@ -319,7 +320,7 @@ impl Default for ShrubBears {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum FlowerForm {
     /// A dome of funnel-shaped flowers on the shoot's end.
@@ -330,7 +331,7 @@ pub enum FlowerForm {
 }
 
 /// What flowering shoots carry in a season.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum FlowerStage {
     #[default]
@@ -342,7 +343,7 @@ pub enum FlowerStage {
     Seed,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ShrubFlowers {
     pub form: FlowerForm,
@@ -361,7 +362,7 @@ impl Default for ShrubFlowers {
 }
 
 /// A shrub clipped to a box: a piece of hedge that can stand end to end with others. It is `2 * growth.crown_radius` thick.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ClippedRow {
     /// Length of the piece in metres.
@@ -370,7 +371,7 @@ pub struct ClippedRow {
     pub plants_per_metre: f32,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ShrubParams {
     #[serde(skip_serializing_if = "is_default")]

@@ -1,8 +1,10 @@
 //! Declarative species recipe schema (`recipes/*.toml`).
 
 use glam::Vec3;
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::Ordering::Relaxed;
+use toml::Table;
 
 /// Shared foliage dimension & age bounds across TOML recipes, CLI, Quick/Graph Studio sliders, Python, and MCP.
 pub const AGE_MIN: f32 = 0.25;
@@ -14,7 +16,7 @@ pub const LEAF_LEN_MAX: f32 = 0.35;
 pub const LEAF_WIDTH_MIN: f32 = 0.005;
 pub const LEAF_WIDTH_MAX: f32 = 0.25;
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Season {
     Spring,
@@ -48,7 +50,7 @@ impl Season {
 }
 
 /// What a game needs of a plant beside the living one.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum PlantState {
     #[default]
@@ -91,7 +93,7 @@ impl PlantState {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum StyleProfile {
     #[default]
@@ -103,7 +105,7 @@ pub enum StyleProfile {
     Voxel,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum TargetProfile {
     #[default]
@@ -114,7 +116,7 @@ pub enum TargetProfile {
     Ue57,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum GrowthSolver {
     #[default]
@@ -135,7 +137,7 @@ pub enum GrowthSolver {
     Deadwood,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum BarkStyle {
     #[default]
@@ -160,7 +162,7 @@ pub enum BarkStyle {
     Blocky,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum LeafShape {
     #[default]
@@ -177,9 +179,12 @@ pub enum LeafShape {
     BuxusOval,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SpeciesRecipe {
+    /// The form of the recipe itself. An older one is upgraded when it is read; without this it counts as version 1.
+    #[serde(default = "first_version", skip_serializing_if = "is_first")]
+    pub recipe_version: u32,
     pub id: String,
     pub display_name: String,
     pub family: String,
@@ -260,10 +265,10 @@ pub struct SpeciesRecipe {
     pub lod: LodParams,
     #[serde(default)]
     pub accent_color: Option<[f32; 3]>,
-    /// Roughness of flowers, fruit, spines and mushroom flesh.
     /// Name of a built-in scan for the accent material, laid out for the plant that uses it.
     #[serde(default)]
     pub accent_scan: Option<String>,
+    /// Roughness of flowers, fruit, spines and mushroom flesh.
     #[serde(default = "default_accent_roughness")]
     pub accent_roughness: f32,
     /// How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand.
@@ -288,6 +293,14 @@ fn is_default<T: Default + PartialEq>(v: &T) -> bool {
     *v == T::default()
 }
 
+fn first_version() -> u32 {
+    1
+}
+
+fn is_first(version: &u32) -> bool {
+    *version == 1
+}
+
 fn default_accent_roughness() -> f32 {
     0.72
 }
@@ -310,8 +323,8 @@ fn blend(a: f32, b: f32, w: f32) -> f32 {
 }
 
 /// A square of ground cover. Squares of all seeds fit beside each other in any order, all turned the same way.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(default, deny_unknown_fields)]
 pub struct PatchParams {
     /// Side of the square (m).
     pub size: f32,
@@ -329,7 +342,7 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        let mut r: Self = toml::from_str(text)?;
+        let mut r: Self = crate::version::upgraded(text)?.map_or_else(|| toml::from_str(text), Table::try_into)?;
         if let Some(wrong) = r.forb.as_ref().and_then(crate::ForbForm::unknown_name) {
             return Err(serde::de::Error::custom(wrong));
         }
@@ -560,7 +573,7 @@ impl SpeciesRecipe {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum ImpostorUse {
     /// For plants of 2.5 m and up.
@@ -570,7 +583,7 @@ pub enum ImpostorUse {
     Never,
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct LodParams {
     /// Whether a picture of the plant replaces it in the distance.
@@ -578,7 +591,7 @@ pub struct LodParams {
 }
 
 /// Suggested motion for engines with a simple wind shader, passed on in the manifest.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct WindParams {
     /// How far the plant swings, in metres.
@@ -595,7 +608,7 @@ impl Default for WindParams {
     }
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct GrowthParams {
     /// Total approximate mature height in meters.
@@ -675,7 +688,7 @@ fn default_prune_light() -> f32 { 0.22 }
 fn default_whip_len() -> f32 { 3.6 }
 fn default_root_count() -> u32 { 5 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ConiferParams {
     /// Number of vertical whorl tiers along the live crown.
@@ -694,7 +707,7 @@ pub struct ConiferParams {
     pub dead_stub_count: u32,
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct BarkParams {
     pub style: BarkStyle,
@@ -736,7 +749,7 @@ pub struct BarkParams {
 }
 
 /// One kind of loose bark.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct Peel {
     /// Pieces per square metre of all bark; those that fall on wood outside `wood` are left out.
@@ -787,7 +800,7 @@ fn is_default_wood(c: &[f32; 3]) -> bool { *c == default_wood() }
 fn is_default_heart(c: &[f32; 3]) -> bool { *c == default_heart() }
 
 /// How far up the sculpted base of a tree reaches, in metres.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(untagged, deny_unknown_fields)]
 pub enum CollarTop {
     /// Always the same height.
@@ -807,7 +820,7 @@ pub enum CollarTop {
 }
 
 /// Twisted hollows running up the lower trunk.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct CollarFlutes {
     /// Hollows around the trunk.
@@ -823,7 +836,7 @@ pub struct CollarFlutes {
 }
 
 /// Buttresses that are thin upright walls, as on many rainforest giants. All lengths are shares of the trunk's radius.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Planks {
     /// Height at which a wall leaves the trunk, least and most.
@@ -835,7 +848,7 @@ pub struct Planks {
 }
 
 /// Cones of wood that rise from the roots into the air: knees, breathing roots.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct Knees {
     /// How many stand round a grown tree. Saplings have none.
@@ -862,7 +875,7 @@ impl Default for Knees {
 }
 
 /// A second sculpted piece round the boughs above the base.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct CollarUpper {
     /// Takes in boughs from this far below the lowest one, in metres.
@@ -883,7 +896,7 @@ fn default_upper_blend() -> [f32; 3] { [1.85, 0.11, 0.24] }
 fn default_upper_cell() -> f32 { 0.028 }
 
 /// The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct CollarParams {
     /// Every branch joins its parent with the slim collar of a sharp angle, whatever its angle is.
@@ -959,7 +972,7 @@ impl CollarParams {
     }
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct FoliageParams {
     pub leaf_shape: LeafShape,
@@ -1095,7 +1108,7 @@ impl TargetProfile {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum ForceVolumeKind {
     TopiarySdf,
@@ -1113,7 +1126,7 @@ impl ForceVolumeKind {
     }
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize, JsonSchema)]
 #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 pub enum EditOp {
     PrunePlane {

@@ -4,9 +4,10 @@
 //! the rings at the joints and `bark.upper_color` the leafy branches. `bark.base_color` is the average of green, white and
 //! yellow skin: exported colours are stored relative to it and may be 4.5 times as bright at most.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct CaneForm {
     /// Culms of a grown stand.

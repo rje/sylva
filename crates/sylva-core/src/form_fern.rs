@@ -1,8 +1,9 @@
 //! Ferns with fronds divided two or three times: how the fronds stand, and how their blades are cut.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum FernStand {
     /// Fronds rise one by one from stems that creep under the ground, `growth.trunk_radius` thick (bracken).
@@ -14,7 +15,7 @@ pub enum FernStand {
 
 /// Lengths are in metres, angles in radians. A frond is a bare stalk and a blade; the blade's side branches are its pinnae,
 /// and theirs are the pinnules.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct FernForm {
     pub stand: FernStand,

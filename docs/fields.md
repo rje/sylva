@@ -10,6 +10,7 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 
 | Field | Takes | Default | Meaning |
 |---|---|---|---|
+| `recipe_version` | whole number | `1` | The form of the recipe itself. An older one is upgraded when it is read; without this it counts as version 1. |
 | `id` | text |  |  |
 | `display_name` | text |  |  |
 | `family` | text |  |  |
@@ -45,8 +46,8 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `wind` | [WindParams](#windparams) |  | Suggested motion for engines with a simple wind shader, passed on in the manifest. |
 | `lod` | [LodParams](#lodparams) |  |  |
 | `accent_color` | 3 numbers |  |  |
-| `accent_scan` | text |  | Roughness of flowers, fruit, spines and mushroom flesh. Name of a built-in scan for the accent material, laid out for the plant that uses it. |
-| `accent_roughness` | number | `0.72` |  |
+| `accent_scan` | text |  | Name of a built-in scan for the accent material, laid out for the plant that uses it. |
+| `accent_roughness` | number | `0.72` | Roughness of flowers, fruit, spines and mushroom flesh. |
 | `variation` | number | `1.0` | How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand. |
 | `individuals` | named tables of 2 numbers |  | Ranges that individuals are drawn from, by trait: growth and leaf sizes, or counts and sizes the plant's builder knows (`arm_count`, `cone_length`…). Lengths are in metres. These replace `variation` for the traits they name. |
 | `authored_seed` | whole number |  | The seed whose plant is exactly this recipe, with no individual variation. Filled in on load with `default_seed`, and kept when tools later change `default_seed`. |

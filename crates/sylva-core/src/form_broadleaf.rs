@@ -2,9 +2,10 @@
 
 use crate::{LeafForm, Season};
 use glam::Vec3;
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct BroadleafForm {
     pub crown: CrownForm,
@@ -19,7 +20,7 @@ pub struct BroadleafForm {
 }
 
 /// Lengths are shares of the tree's height or of its crown's radius.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct CrownForm {
     /// Height at which the trunk first forks, as a share of `growth.crown_base`.
@@ -83,7 +84,7 @@ pub struct CrownForm {
 }
 
 /// Legs that stand in a ring, lean or wind round the empty middle, and run together into one trunk. Lengths in metres.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct LegForm {
     pub count: u32,
@@ -114,7 +115,7 @@ impl Default for LegForm {
 }
 
 /// Roots that leave the wood above the ground and grow down into it. Lengths in metres.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct PropForm {
     /// Roots that arch out from the trunk like stilts.
@@ -174,7 +175,7 @@ impl Default for CrownForm {
 }
 
 /// Twigs with leaves along them. `foliage.leaves_per_prototype` counts leaves per metre of shoot.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct TwigForm {
     /// Share of the twigs of a grown tree that are whips, hanging straight down.
@@ -212,7 +213,7 @@ pub struct TwigForm {
 }
 
 /// Sharp spines on the shoots.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ThornForm {
     /// Least and most length (m).
@@ -262,7 +263,7 @@ impl TwigForm {
     }
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum FruitKind {
     /// Tassels of tiny flowers or seeds.
@@ -285,7 +286,7 @@ impl FruitKind {
 }
 
 /// How the flowers or fruit of one bunch are held.
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum FruitHold {
     /// One after another along a common stalk.
@@ -299,7 +300,7 @@ pub enum FruitHold {
 }
 
 /// One kind of flower or fruit. It is there in the seasons that have a colour.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct FruitForm {
     pub kind: FruitKind,

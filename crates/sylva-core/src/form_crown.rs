@@ -1,8 +1,9 @@
 //! What sets the crown of one `excurrent` tree apart from that of another.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum CrownHabit {
     /// Rings of boughs that rise near the top and sag with age, twigs hanging from them (spruce, fir).
@@ -16,7 +17,7 @@ pub enum CrownHabit {
 
 /// The crown of an `excurrent` tree. Rings and limbs per ring, the bluntness of the top and the lift of the limbs' ends are
 /// in `conifer`. A `tiered` crown uses none of the other fields.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct CrownParams {
     pub habit: CrownHabit,
@@ -31,7 +32,7 @@ pub struct CrownParams {
     pub needles: NeedleForm,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum ConeForm {
     /// Long cones of thin scales that hang (spruce).
@@ -46,7 +47,7 @@ pub enum ConeForm {
 }
 
 /// Needles and scale leaves of conifer twigs. The defaults are those of a spruce, a pine or a cypress, as the leaf shape says.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct NeedleForm {
     /// 0 = all round the shoot, 1 = combed into two flat ranks; for scale leaves, shoots that fork in one plane.

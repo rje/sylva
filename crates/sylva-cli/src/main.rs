@@ -10,7 +10,7 @@ mod speed;
 mod watch;
 mod yardstick;
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 use std::time::Instant;
@@ -317,6 +317,12 @@ enum Cmd {
         #[arg(long, hide = true)]
         one: bool,
     },
+    /// Print a JSON Schema of recipes, for editors that complete and check them (docs/recipe.schema.json).
+    Schema {
+        /// Write it to this file instead.
+        #[arg(long)]
+        out: Option<PathBuf>,
+    },
     /// List built-in species recipe IDs.
     ListSpecies {
         /// Optional botanical family filter (e.g. broadleaf, conifer, fern, palm, fungi).
@@ -391,6 +397,11 @@ fn warn_unread(r: &SpeciesRecipe) {
     for name in sylva_verify::unknown_ranges(r) {
         eprintln!("warning: {}: `{name}` in [individuals] does nothing. The builder of this plant knows no such name; is it misspelt?", r.id);
     }
+}
+
+/// The recipes' schema as a file.
+fn schema_text() -> Result<String> {
+    Ok(serde_json::to_string_pretty(&sylva_core::SpeciesRecipe::schema())? + "\n")
 }
 
 fn main() -> Result<()> {
@@ -573,6 +584,10 @@ fn main() -> Result<()> {
                 speed::all(&if species.is_empty() { all() } else { species }, tex_res, write.as_deref())?;
             }
         }
+        Cmd::Schema { out } => match out {
+            Some(file) => std::fs::write(&file, schema_text()?).with_context(|| format!("cannot write {}", file.display()))?,
+            None => print!("{}", schema_text()?),
+        },
         Cmd::ListSpecies { family, json } => {
             let mut recipes = load_all_builtin()?;
             recipes.sort_by(|a, b| a.family.cmp(&b.family).then_with(|| a.id.cmp(&b.id)));
@@ -1005,5 +1020,13 @@ mod tests {
             })
             .collect();
         assert!(bad.is_empty(), "winding contradicts normals:\n{}", bad.join("\n"));
+    }
+}
+
+#[cfg(test)]
+mod schema_tests {
+    #[test]
+    fn the_schema_in_docs_is_todays() {
+        assert!(include_str!("../../../docs/recipe.schema.json") == super::schema_text().unwrap(), "run: sylva schema --out docs/recipe.schema.json");
     }
 }

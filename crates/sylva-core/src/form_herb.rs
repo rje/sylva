@@ -2,10 +2,11 @@
 //!
 //! Counts and sizes may be drawn for each plant: a range of the same name in `[individuals]` replaces the value here.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 /// What the plant is doing in a season.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum HerbStage {
     /// Leaves, no flowers.
@@ -22,7 +23,7 @@ pub enum HerbStage {
     Cut,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum HerbLeafKind {
     /// Toothed blades on stalks, in a spiral up the stem.
@@ -36,7 +37,7 @@ pub enum HerbLeafKind {
 }
 
 /// Leaves; their length and width are in `[foliage]`.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct HerbLeaf {
     pub kind: HerbLeafKind,
@@ -57,7 +58,7 @@ impl Default for HerbLeaf {
 }
 
 /// A head: a disc of tiny florets with rays around it and green bracts behind. The rays take `accent_color`.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct HerbHead {
     /// `head_diameter`: from ray tip to ray tip in metres.
@@ -98,7 +99,7 @@ impl Default for HerbHead {
 }
 
 /// A spike of flowers in whorls. The open flowers take `accent_color`.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct HerbSpike {
     /// `spike_length` in metres.
@@ -123,7 +124,7 @@ impl Default for HerbSpike {
 }
 
 /// An ear: spikelets in two ranks. It takes `accent_color` when ripe.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct HerbEar {
     /// `spike_length`: without the awns, in metres.
@@ -146,7 +147,7 @@ impl Default for HerbEar {
 }
 
 /// Herbs with upright stems, each ending in a head, a spike or an ear.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct HerbForm {
     /// `stem_count`: flowering stems of a grown plant.

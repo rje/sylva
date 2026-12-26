@@ -3,13 +3,14 @@
 //! ends of forked limbs, floating leaves, cups, shelves and crystals.
 
 use crate::Season;
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 /// The first part is the plant itself. It stands at the origin and grows straight up.
 ///
 /// Lengths are in metres, angles in degrees. A part grows from its foot along its own axis, and its upper side is the one that
 /// faces the axis of the part it grows on. `[individuals]` may name `<part>_length`, `<part>_width` and `<part>_count`.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct AssemblyForm {
     /// Pattern of the leaves' texture.
@@ -19,7 +20,7 @@ pub struct AssemblyForm {
     pub part: Vec<PartForm>,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum VeinStyle {
     /// Smooth skin with a little wax; hardly lets light through.
@@ -33,7 +34,7 @@ pub enum VeinStyle {
     Net,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum PartShape {
     /// Nothing to see: a place from which others grow.
@@ -51,7 +52,7 @@ pub enum PartShape {
     Scan,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum PartMaterial {
     Bark,
@@ -61,7 +62,7 @@ pub enum PartMaterial {
     Flesh,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct PartForm {
     pub name: String,
@@ -157,7 +158,7 @@ pub struct PartForm {
 }
 
 /// A spring round the part's axis.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct CoilForm {
     pub turns: [f32; 2],
@@ -168,7 +169,7 @@ pub struct CoilForm {
     pub free: f32,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct RibForm {
     pub count: [f32; 2],
@@ -187,7 +188,7 @@ pub struct RibForm {
 }
 
 /// Narrow places at which a stem's segments meet.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct JointForm {
     /// Length of a segment, least and most.
@@ -198,7 +199,7 @@ pub struct JointForm {
     pub wide: f32,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct LobeForm {
     /// A single one leaves a gap toward the bearer: a half-round shelf. As many as there are ribs: one on each rib.
@@ -213,7 +214,7 @@ pub struct LobeForm {
 }
 
 /// Splits from the margin toward the midrib.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct CutForm {
     /// On each side: fewest and most, the youngest and the oldest leaf differ in `depth`.
@@ -233,7 +234,7 @@ pub struct CutForm {
     pub slant: [f32; 2],
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct BandForm {
     pub count: f32,
@@ -248,7 +249,7 @@ pub struct BandForm {
     pub fade: f32,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum Arrange {
     /// One after the other along the axis, each `turn` further round: 137.5 is a spiral, 180 a flat fan, 0 a row.
@@ -273,7 +274,7 @@ pub enum Arrange {
 }
 
 /// Parts that grow on another part. Pairs hold a value for the youngest, at `to`, and one for the oldest, at `from`.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct GrowthForm {
     pub part: String,

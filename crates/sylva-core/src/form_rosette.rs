@@ -1,6 +1,7 @@
 //! Fleshy rosettes: thick leaves in a spiral round a short stem (agave, aloe, echeveria, houseleek).
 
 use crate::Season;
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 /// `foliage.leaf_length` and `leaf_width` are those of the longest leaf of a grown plant, `growth.height` is its height without
@@ -9,7 +10,7 @@ use serde::{Deserialize, Serialize};
 ///
 /// `[individuals]` may name `leaf_count`, `offset_count`, `tooth_length`, `tooth_spacing`, `end_spine_length`,
 /// `flower_stalk_length`, `flowers_per_stalk` and `flower_length`.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct RosetteParams {
     /// Leaves of a grown plant.
@@ -71,7 +72,7 @@ pub struct RosetteParams {
     pub flowers: Option<FlowerStalkParams>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ToothParams {
     /// Metres from one tooth to the next.
@@ -81,7 +82,7 @@ pub struct ToothParams {
 }
 
 /// What sets the smallest plant apart from a grown one; ages between are in between.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct SeedlingParams {
     /// Length of its leaves, against 1 when grown.
@@ -94,7 +95,7 @@ pub struct SeedlingParams {
     pub curl: f32,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct OffsetParams {
     pub count: f32,
@@ -105,7 +106,7 @@ pub struct OffsetParams {
 }
 
 /// Stalks bent over at the top, with hanging bells in `accent_color`.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct FlowerStalkParams {
     pub seasons: Vec<Season>,

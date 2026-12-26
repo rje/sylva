@@ -1,8 +1,9 @@
 //! Settings of cushion mosses: domes packed with small leafy shoots. The leaves' size and colour are in `foliage`.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct CushionParams {
     /// The most domes that a grown cushion has merged from.

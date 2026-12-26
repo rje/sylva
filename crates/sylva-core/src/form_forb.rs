@@ -6,11 +6,12 @@
 //! the foot of a stem. A range of a name given below in `[individuals]` replaces the value here.
 
 use crate::{HerbStage, LeafTeeth};
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
 /// A leaf. Shapes are shares of the blade's length and of its half width.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbLeaf {
     /// Length and width relative to `foliage.leaf_length` and `foliage.leaf_width`.
@@ -98,7 +99,7 @@ impl Default for ForbLeaf {
 }
 
 /// How leaves or flowers stand around a stem.
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum ForbOrder {
     #[default]
@@ -112,7 +113,7 @@ pub enum ForbOrder {
 }
 
 /// Petals, sepals, rays or bracts of one kind. Pairs of numbers go from the outermost to the innermost.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbPetals {
     pub count: f32,
@@ -157,7 +158,7 @@ pub struct ForbPetals {
 }
 
 /// Dots on a petal.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct ForbSpots {
     /// How many on each petal.
@@ -207,7 +208,7 @@ impl Default for ForbPetals {
 }
 
 /// A round body: a cup, a pod, a fruit or a spike.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbSolid {
     /// [Radius, height along the axis] from foot to top.
@@ -239,7 +240,7 @@ impl Default for ForbSolid {
 }
 
 /// Many slender parts on a dome: florets, stamens, bristles or hairs.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbFlorets {
     pub count: f32,
@@ -292,7 +293,7 @@ impl Default for ForbFlorets {
 }
 
 /// A hollow tube with an open, lobed mouth.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbBell {
     pub length: f32,
@@ -330,7 +331,7 @@ impl Default for ForbBell {
 }
 
 /// A flower, bud or fruit, with its foot at the origin.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbBloom {
     pub petals: Vec<ForbPetals>,
@@ -339,7 +340,7 @@ pub struct ForbBloom {
     pub bell: Vec<ForbBell>,
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum ForbHeadKind {
     /// One at the end.
@@ -354,7 +355,7 @@ pub enum ForbHeadKind {
 }
 
 /// Flowers on a stem. Pairs of numbers go from the lowest to the highest.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbHead {
     pub kind: ForbHeadKind,
@@ -429,7 +430,7 @@ impl Default for ForbHead {
 }
 
 /// Leaves on a stem. Pairs of numbers go from the lowest to the highest.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbLeaves {
     /// Name in `[forb.leaf]`, or "none" for bare joints.
@@ -471,7 +472,7 @@ impl Default for ForbLeaves {
 }
 
 /// Side branches of a stem. Pairs of numbers go from the lowest to the highest.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbBranches {
     pub count: f32,
@@ -492,7 +493,7 @@ impl Default for ForbBranches {
 }
 
 /// Stems of one kind.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbStem {
     /// `stem_count` for the first kind.
@@ -569,7 +570,7 @@ impl Default for ForbStem {
 }
 
 /// Shoots whose leaves all come from the ground.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbTuft {
     /// Name in `[forb.leaf]`.
@@ -616,7 +617,7 @@ impl Default for ForbTuft {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct ForbForm {
     /// Spring, summer, autumn and winter.

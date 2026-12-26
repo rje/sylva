@@ -1,8 +1,9 @@
 //! Settings of funnel-shaped mushrooms whose cap flows into the stem, with ridges in place of gills.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct FunnelParams {
     /// Fewest and most mushrooms in a group.

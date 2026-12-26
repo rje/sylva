@@ -1,8 +1,9 @@
 //! Shape of a vine that grows on a wall.
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum VineHabit {
     /// Creeps over the surface and holds on to it, with undivided leaves in one layer.
@@ -14,7 +15,7 @@ pub enum VineHabit {
 
 /// What sets one vine apart from another. Leaf and flower sizes in metres can also be drawn per plant: `individuals` takes
 /// `petiole_length`, `whole_leaf_length`, `chain_length`, `flower_length`, `pod_length` and `fruit_diameter`.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct VineForm {
     /// Adds a plain wall, as a part of its own, for the vine to hang on. Off for games that bring their own.

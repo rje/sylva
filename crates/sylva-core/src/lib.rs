@@ -21,6 +21,7 @@ pub mod mesh;
 pub mod rng;
 pub mod recipe;
 pub mod texture;
+pub mod version;
 pub mod wind;
 
 pub use cost::*;
@@ -45,3 +46,4 @@ pub use mesh::*;
 pub use rng::*;
 pub use recipe::*;
 pub use texture::*;
+pub use version::*;

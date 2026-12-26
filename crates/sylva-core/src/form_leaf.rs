@@ -1,9 +1,10 @@
 //! Shape of a broad leaf as data (`docs/plans/parts.md`, section 4.1).
 
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 /// The edge of a leaf. Lengths are shares of the leaf's own: 0 at the foot of the blade, 1 at its tip.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(untagged, deny_unknown_fields)]
 pub enum LeafOutline {
     /// Half width `sin(πt)^power · (base + gain·t)`, scaled to a widest point of 1.
@@ -15,14 +16,14 @@ pub enum LeafOutline {
     Lobes { lobes: Vec<[f32; 3]>, web: f32 },
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum LeafCurve {
     Sine,
 }
 
 /// Saw teeth along the edge.
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct LeafTeeth {
     /// Large teeth on each side of the leaf, or of each lobe.
@@ -37,7 +38,7 @@ pub struct LeafTeeth {
 }
 
 /// Leaflets of a compound leaf. `foliage.leaf_length` is then the whole leaf without its stalk, and the `outline` that of one leaflet.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct LeafDivision {
     /// Leaflets spread like fingers from the end of the stalk; otherwise they stand in pairs along it.
@@ -66,7 +67,7 @@ impl Default for LeafDivision {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct LeafForm {
     pub outline: LeafOutline,

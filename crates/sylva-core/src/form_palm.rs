@@ -5,9 +5,10 @@
 //! can have a range in `[individuals]`.
 
 use crate::Season;
+use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum PalmBlade {
     /// Two rows of leaflets along a midrib.
@@ -17,7 +18,7 @@ pub enum PalmBlade {
     Fan,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct PalmForm {
     pub blade: PalmBlade,
@@ -75,7 +76,7 @@ pub struct PalmForm {
 }
 
 /// The branched clusters that bear flowers and then fruit.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(default, deny_unknown_fields)]
 pub struct PalmFruit {
     /// Clusters on a grown palm: `cluster_count`.
