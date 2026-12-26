@@ -238,7 +238,7 @@ pub fn run(req: &Request) -> Result<Vec<Gate>> {
                     }
                     15 => {
                         let lim = &req.limits.wind;
-                        let (status, measured, details) = wind::run(&due, &wind::WindLimits { seeds: if req.glance { 2 } else { lim.seeds }, ..lim.clone() });
+                        let (status, measured, details) = wind::run(&due, &wind::WindLimits { seeds: if req.glance { 1 } else { lim.seeds }, ..lim.clone() });
                         (if status == Status::Missing && !req.limits.due.contains(&15) { Status::NotDue } else { status }, measured, details)
                     }
                     _ => {

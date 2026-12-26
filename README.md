@@ -3,7 +3,7 @@
 Sylva grows plants for games. You describe a species in a text file, and it makes the plant: geometry, textures, detail levels, an impostor, collision and wind data.
 It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
-**Not finished.** 533 species are built in. Six of them have had most of the work; 144 are first versions made in one night. Several of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
+**Not finished.** 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
     cargo build --release
     target/release/sylva render english_oak                        # a picture
@@ -25,7 +25,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
 ## What has been checked
 
-`sylva verify` runs the checks of [the scorecard](docs/GOAL.md#7-scorecard); [the log](quality/LOG.md) has the results. As of 24 December 2026:
+`sylva verify` runs the checks of [the scorecard](docs/GOAL.md#7-scorecard); [the log](quality/LOG.md) has the results. As of 26 December 2026:
 
 | | |
 |---|---|
@@ -34,9 +34,12 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 | Unity, Bevy | Importers are written. Neither has ever been run |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
 | USD | `usdchecker` is run by hand, not for every version |
-| Geometry (gate 4) | 71 of 178 species had no fault, 24 December 2026. Most faults are too small to see |
-| Detail levels (gate 6) | Fails. The owner has looked at the pictures and accepted them for now |
-| Wind (gate 15) | Fails for grass, oak and spruce |
+| Geometry (gate 4) | 519 of 533 species clean, one plant of each. The other 14 are listed as known flaws |
+| Repeatable (gate 3) | The six main species: two runs, 256 files, identical |
+| The guide (gates 10 and 17) | An AI agent that knew only the guide made ten plants drawn at random. All ten passed the geometry check and were exported |
+| Names (gate 12) | Six plants exported under another name: the same but for the name |
+| Detail levels (gate 6) | Six main plants accepted by the owner. Sample of ten others at a glance: agave, sunflower, monstera, glowcap and coconut palm hold at every mesh level; bamboo, reed and birch miss at LOD3, ivy at all levels, and four impostors are too dark or too bright |
+| Wind (gate 15) | Six main plants: roots, stretch and joints hold, but grass stretches 5.02% (limit 5%) and leaves of oak and spruce shift by up to 2.1 pixels when the level changes (limit 1). Others are weaker, most of all palms |
 | Close-ups (gate 20) | Fails. The owner has looked at the pictures and accepted them for now |
 
 What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md).

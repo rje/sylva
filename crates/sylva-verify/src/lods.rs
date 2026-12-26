@@ -46,7 +46,7 @@ pub fn broken(m: &Match, lim: &LodGate) -> Vec<String> {
 
 /// How many of a level's views may lie outside the limits.
 pub fn allowed(lim: &LodGate, id: &str, level: usize, views: usize) -> usize {
-    lim.accepted.get(id).map_or((lim.bad_share_max * views as f32) as usize, |a| a[level])
+    lim.accepted.get(id).map_or((lim.bad_share_max * views as f32) as usize, |a| if views < 85 { (a[level] * views).div_ceil(85) } else { a[level] })
 }
 
 #[derive(Default)]
@@ -74,7 +74,8 @@ pub struct Outcome {
     pub details: Vec<String>,
 }
 
-/// `quick` looks at each recipe's own plant only: a warning light between full runs, never a pass.
+/// `quick` looks at each recipe's own plant only, once from each camera and without the camera moves: a warning light between full
+/// runs, never a pass. Without a graphics card a full look at one plant takes minutes.
 pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, quick: bool) -> Result<Outcome> {
     if lim.sun_directions != SUNS.len() {
         anyhow::bail!("gates.toml asks for {} sun directions, the check has {}", lim.sun_directions, SUNS.len());
@@ -99,7 +100,7 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, quick: bool) -> Result<Outc
             let renderer = SylvaRenderer::new_headless()?;
             while let Some(job) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) {
                 let asset = generate_as(&recipes[job.species], job.seed, job.season, MeshOptions::hero_with_tex(512));
-                let views: Vec<View> = if job.main {
+                let views: Vec<View> = if job.main && !quick {
                     all_views()
                 } else {
                     (0..CAMERAS.len()).map(|c| view(c, c + job.turn)).collect()
@@ -126,7 +127,7 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, quick: bool) -> Result<Outc
                         }
                     }
                 }
-                if job.main {
+                if job.main && !quick {
                     let moves = camera_moves(&renderer, &asset, &view(0, 0))?;
                     let moves = moves.into_iter().map(|(n, c)| (n, switch_jump(&c))).collect();
                     jumps.lock().unwrap().insert(job.species, moves);
@@ -155,7 +156,7 @@ pub fn run(recipes: &[SpeciesRecipe], lim: &LodGate, quick: bool) -> Result<Outc
             ));
         }
         let moves = jumps.get(&i).map_or(&[][..], |m| m);
-        moves_total += LEVELS.len() - 1;
+        moves_total += if quick { 0 } else { LEVELS.len() - 1 };
         moves_good += moves.iter().filter(|m| m.1 <= lim.switch_jump_max).count();
         let list: Vec<String> = moves.iter().map(|(n, j)| format!("{n} {j:.2}")).collect();
         details.push(format!("{:<22}camera move: {}", r.id, list.join(", ")));

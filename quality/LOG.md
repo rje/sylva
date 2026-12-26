@@ -529,3 +529,11 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 - Gate 4 on a sample of 7 plants of each of the 60 species: 54 pass. Corrected: the knees of the bald cypress had hair-wide holes at the tip; the check itself for the prickly pear. The other four are in KNOWN_FLAWS.md.
 - One plant of each of the 533 species, 392 s: **519 clean**. The other 14 are in KNOWN_FLAWS.md; those of them tried with the older program had the same faults there.
 - Gate 12: `tools/names.py` exports a plant under its own name and under nonsense. Six plants, 201 files: the same but for the name. The test `names_change_no_plant` covers two plants of each kind.
+
+**Far levels, quick looks, README (26 December 2026).**
+- LOD2 and LOD3 had to use the coarsest cards even where finer ones fit the budget. Now they need not. The budget of plants with cards at LOD3 is 3,200 to 5,600 triangles instead of 1,560 to 3,640, near that of plants with real leaves (4,800),
+  and at LOD2 6,400 to 11,200 instead of 4,200 to 9,800. Worst of five views, brightness against the full plant: common reed LOD2 0.59 to 0.80, LOD3 0.57 to 0.78; hazel LOD3 0.77 to 0.90; bamboo LOD3 0.67 to 0.76; layers at reed LOD2 26 to 8.
+  Worse: up to 2.5 times the triangles at LOD3; silver birch LOD3 misses in two of five views from none.
+- `--glance` for gates 6 and 15: one plant, five views, no camera moves. 11 to 146 s a plant instead of many minutes, on a machine without a graphics card. It is a warning light and never a pass.
+- The wind check looked up limbs of plants built from parts in the wrong table. Corrected; how many false alarms came from it was not measured.
+- README and KNOWN_FLAWS.md have today's figures.

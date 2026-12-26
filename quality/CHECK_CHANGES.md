@@ -220,3 +220,4 @@ The changes were made that morning on a laptop, but not pushed. They were made a
 - Two planted cases changed: the moved twig is one that several places share, and it is also tried where nothing else is near. On plants without branches only the latter counts, because a frond that
   lifts by a millimetre still leans on the next.
 - 26 December 2026: "a twig that a branch carries" means one in a plant grown from branches. In a plant built from parts a pad may sit on a pad again, also sunk into it. The prickly pear had failed for that.
+- 26 December 2026: `--glance` shows less (gate 6: 5 views of one plant, no camera moves; gate 15: one plant). The full gates are as before.

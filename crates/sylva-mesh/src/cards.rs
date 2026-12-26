@@ -1169,9 +1169,9 @@ fn push_quad(m: &mut MeshData, q: &CardQuad, Strips(rungs, sideways, widest): &S
 /// Triangle budgets for LOD0..LOD3.
 pub fn lod_budgets(asset: &GeneratedAsset) -> [usize; 4] {
     // Big canopies legitimately need more cards; keep the range tight so budgets stay predictable.
-    let k = (asset.graph.organs.len() as f32 / 2000.0).sqrt().clamp(0.6, 1.4);
+    let k = (asset.graph.organs.len() as f32 / 2000.0).sqrt().clamp(0.8, 1.4);
     let eff = asset.effective_triangles().max(400);
-    [48_000.0, 18_000.0, 7_000.0, 2_600.0].map(|b: f32| ((b * k) as usize).min(eff))
+    [48_000.0, 18_000.0, 8_000.0, 4_000.0].map(|b: f32| ((b * k) as usize).min(eff))
 }
 
 /// Share of each level's triangles that may go to bark.
@@ -1304,7 +1304,8 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
             let c = count(set, planes);
             // Mild thinning beats dropping to a coarser card set, but a plant missing from ground cover is a hole.
             let thin = if asset.graph.patch.is_some() { 1.0 } else { 0.7 };
-            if set >= li.min(2) && c > 0 && c as f32 * thin <= avail as f32 {
+            // Finer cards than the level's own are better in shape and lie in fewer layers, if every part keeps them.
+            if c > 0 && (c <= avail || set >= li.min(2) && c as f32 * thin <= avail as f32) {
                 choice = (set, planes);
                 break;
             }

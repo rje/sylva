@@ -382,7 +382,8 @@ impl Drawn {
     /// Bark that belongs to roots or to the stretch of a trunk that the table keeps still. Found by place, not by address.
     fn hold_bark(&mut self, g: &PlantGraph, t: &WindTable) {
         type Rod = [(Vec3, f32); 2];
-        let b = &g.branches;
+        // The table speaks of the limbs that the plant was built with. `branches` is only an axis then.
+        let b = g.limbs.as_ref().map_or(&g.branches, |l| &l.branches);
         let (mut still, mut moving): (Vec<Rod>, Vec<Rod>) = (Vec::new(), Vec::new());
         for i in (0..b.len()).filter(|&i| !b.severed[i]) {
             let id = BranchId(i as u32);
