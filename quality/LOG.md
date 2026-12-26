@@ -553,3 +553,7 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 | M5 | 519 species with clean geometry (60 asked for). Open: a fresh reviewer's look at a sample |
 | M6 | Closed: gate 16 (table of the 60 species, 25 December), 17 and 18 |
 | M7 | The clean copy works. The full gates run there once M4 and M5 are closed |
+
+**One glint no longer dims a whole level (26 December 2026).** In 1 of the 42 looks a level is matched in, the sun glinted on the coarse canes of the bamboo and made LOD3 81% too bright; the match then dimmed the leaves for all looks.
+A look now counts as at most 30% off. Gate 6 at a glance: hazel LOD2 holds and LOD3 goes from 0.84 to 0.90; reed LOD3 misses in 1 of 5 views instead of 2 and holds; bamboo LOD3 in 2 instead of 3 and still fails. Agave's impostor 1.15 to 1.17.
+- Norway spruce and silver fir drawn (144 and 175 s) and looked at like the other 58: recognisable, no obvious fault.

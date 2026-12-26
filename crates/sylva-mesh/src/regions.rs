@@ -23,6 +23,9 @@ pub(crate) const LOOKS: usize = VIEWS.len() * SUNS;
 pub(crate) const WIDE: usize = 256;
 /// Regions with fewer texels than this in a view are left out of it.
 const FEWEST: f32 = 12.0;
+/// A look counts as this far off at most. The sun glinting on a coarse stem can double the light of one look, and dimming the
+/// leaves for that would spoil all the others.
+const FARTHEST: f32 = 0.3;
 
 /// Mean light from one region in one look.
 #[derive(Clone, Copy, Default)]
@@ -135,7 +138,7 @@ impl Fit {
                 }
                 let aim = (w.own + w.rest).max(1e-5);
                 let row = [g.own, g.lean.x, g.lean.y, g.lean.z].map(|v| v / aim);
-                let miss = 1.0 - (g.own + g.rest) / aim;
+                let miss = (1.0 - (g.own + g.rest) / aim).clamp(-FARTHEST, FARTHEST);
                 let k = seen.sqrt();
                 sum += k;
                 for i in 0..4 {
@@ -192,7 +195,7 @@ fn eliminate(mut a: [[f32; 5]; 4]) -> [f32; 4] {
 /// How far the whole plant is off over all looks. Large errors weigh most, but not a single one alone.
 pub(crate) fn off(want: &Glows, got: &Glows) -> f32 {
     let mean = |g: &[Glow; REGIONS]| g.iter().map(|g| (g.own + g.rest) * g.texels).sum::<f32>() / g.iter().map(|g| g.texels).sum::<f32>().max(1e-3);
-    let sum: f32 = want.iter().zip(got).map(|(w, g)| (mean(g) / mean(w).max(1e-5) - 1.0).powi(4)).sum();
+    let sum: f32 = want.iter().zip(got).map(|(w, g)| (mean(g) / mean(w).max(1e-5) - 1.0).abs().min(FARTHEST).powi(4)).sum();
     (sum / want.len() as f32).powf(0.25)
 }
 
@@ -217,5 +220,14 @@ mod tests {
         let fit = Fit::solve(&want, &got);
         assert!((fit.0[5].0 - 1.25).abs() < 0.03, "{}", fit.0[5].0);
         assert!((fit.0[4].0 - 1.0).abs() < 1e-3);
+    }
+
+    #[test]
+    fn a_glint_in_one_look_does_not_dim_the_others() {
+        let glow = |rest: f32| Glow { own: 1.0, rest, lean: Vec3::ZERO, texels: 100.0 };
+        let want: Glows = vec![[glow(0.1); REGIONS]; LOOKS];
+        let mut got = want.clone();
+        got[8] = [glow(6.0); REGIONS];
+        assert!(Fit::solve(&want, &got).0[0].0 > 0.98);
     }
 }

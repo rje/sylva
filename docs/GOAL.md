@@ -31,7 +31,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - `sylva new`, `sylva watch`, `sylva mcp`, `sylva speed` and [a guide](guide.md).
 
 **Broken or weak**
-- Gate 6: the owner accepted the exemplars' levels from pictures on 23 December 2026. On a sample of ten others, bamboo, reed, birch, ivy and some impostors miss.
+- Gate 6: the owner accepted the exemplars' levels from pictures on 23 December 2026. On a sample of ten others, bamboo, birch, ivy and some impostors miss.
 - Gate 4: 519 of 533 species clean, one plant of each. The other 14 are in `quality/KNOWN_FLAWS.md`.
 - Gate 15: grass stretches 5.02% (limit 5%); leaves of oak and spruce shift by 2.1 and 1.5 pixels at a change of level (limit 1). Palms are worst among the others.
 - Gate 20 fails with 17 faults. The owner accepted the close-ups on 23 December 2026.
