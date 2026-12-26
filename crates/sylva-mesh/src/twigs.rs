@@ -251,8 +251,11 @@ fn shoot(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32) {
         let l = f.leaf_length * t.rng.range(0.78, 1.15) * (1.0 - 0.25 * end);
         // Flat needles turn their upper side to the sky.
         let side = d.cross(if form.flat > 0.0 { ring.lerp(up, form.flat) } else { ring }).normalize_or(flat);
+        // One with four sides shows now a side and now an edge, and runs out into a point; a flat one is blunt.
+        let square = form.flat == 0.0 && form.under.is_none();
+        let side = if square { Quat::from_axis_angle(d, t.rng.range(-0.95, 0.95)) * side } else { side };
         let side = side * (f.leaf_width * if whole { 0.5 } else { 0.7 });
-        needle(&mut t.out.foliage, at, d * l, side, up, c, 0.55 + 0.45 * u, whole);
+        needle(&mut t.out.foliage, at, d * l, side, up, c, 0.55 + 0.45 * u, whole.then_some(if square { 0.62 } else { 0.84 }));
         if let (Some(under), true) = (form.under, whole) {
             belly(&mut t.out.foliage, at - up * 0.0005, d * l, side, -up, Vec3::from_array(under), 0.55 + 0.45 * u);
         }
@@ -304,7 +307,7 @@ fn bundles(t: &mut Twig, pts: &[Vec3], r0: f32, bare: f32, wood: Vec3) {
             };
             let l = f.leaf_length * t.rng.range(0.8, 1.12);
             let side = d.cross(axis).normalize_or(flat) * half;
-            needle(&mut t.out.foliage, hub, d * l, side, up, c * t.rng.range(0.9, 1.1), 0.55 + 0.45 * u, whole);
+            needle(&mut t.out.foliage, hub, d * l, side, up, c * t.rng.range(0.9, 1.1), 0.55 + 0.45 * u, whole.then_some(0.84));
         }
     }
 }
@@ -332,9 +335,9 @@ fn belly(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, down: Vec3, c: Vec3, w
     m.indices.extend([b, b + 1, b + 2]);
 }
 
-/// A needle from `at` along `d`. The full one keeps its width nearly to its blunt tip and has a ridge along its back.
+/// A needle from `at` along `d`. A full one has a ridge along its back and keeps its width up to `whole` of its length.
 #[allow(clippy::too_many_arguments)]
-fn needle(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wind: f32, whole: bool) {
+fn needle(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wind: f32, whole: Option<f32>) {
     let b = m.positions.len() as u32;
     let mut n = side.cross(d).normalize_or(up);
     let mut side = side;
@@ -350,12 +353,12 @@ fn needle(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wi
         m.wind_weights.push(wind);
         m.mat_ids.push(1);
     };
-    if whole {
-        // Even in width almost to the blunt, pale tip.
+    if let Some(even) = whole {
+        // Pale at the tip.
         let lean = side.normalize_or(up) * 0.7;
         for (e, normal) in [(-1.0, n - lean), (1.0, n + lean)] {
             push(at + side * (e * 0.7), normal, Vec2::new(0.5 + 0.15 * e, 0.0), 0.70);
-            push(at + d * 0.84 + side * e, normal, Vec2::new(0.5 + 0.3 * e, 0.84), 1.0);
+            push(at + d * even + side * e, normal, Vec2::new(0.5 + 0.3 * e, even), 1.0);
         }
         push(at + d, n, Vec2::new(0.5, 1.0), 1.45);
         m.indices.extend([b, b + 2, b + 3, b, b + 3, b + 1, b + 1, b + 3, b + 4]);
