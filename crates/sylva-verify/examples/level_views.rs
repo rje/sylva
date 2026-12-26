@@ -10,7 +10,9 @@ fn main() -> anyhow::Result<()> {
     let shown = [Representation::Instanced, Representation::Lod(0), Representation::Lod(1), Representation::Lod(2), Representation::Lod(3), Representation::Impostor];
     let mut sheet = image::RgbaImage::new(n * shown.len() as u32, n * (ids.len() * views.len()) as u32);
     for (row, id) in ids.iter().enumerate() {
-        let rec = sylva_species::load_builtin(id)?;
+        let mut rec = sylva_species::load_builtin(id)?;
+        // `AGE=0.4` draws a younger plant, which takes less time.
+        rec.age *= std::env::var("AGE").ok().and_then(|a| a.parse().ok()).unwrap_or(1.0f32);
         let asset = sylva_verify::generate(&rec, sylva_mesh::MeshOptions::hero_with_tex(512));
         let gpu = r.upload_asset(&asset);
         let (lo, hi) = (asset.graph.bounds_min, asset.graph.bounds_max);

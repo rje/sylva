@@ -550,7 +550,7 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 | M1 | Closed: gates 1 to 4 |
 | M2, M3 | Closed on 23 and 24 December with known flaws |
 | M4 | Gates 4, 10 and 12 pass. Gate 6 misses for some far levels. Open: fresh reviewers for gates 7, 9 and 20 |
-| M5 | 519 species with clean geometry (60 asked for). Open: a fresh reviewer's look at a sample |
+| M5 | 530 species with clean geometry (60 asked for). Open: a fresh reviewer's look at a sample |
 | M6 | Closed: gate 16 (table of the 60 species, 25 December), 17 and 18 |
 | M7 | The clean copy works. The full gates run there once M4 and M5 are closed |
 
@@ -577,3 +577,5 @@ Tests pass (304 s). Geometry of the 60 at a glance: as before, 5 of 57 with faul
 - Trunks that break up into limbs all at once (11 species, among them baobab, pecan, tamarind, yew) ended in a rim: they kept their full width up to the fork, and the swellings of all limbs there were added up. Such a trunk now narrows by a fifth towards the fork, its main limbs leave it stout, and limbs that leave together share one swelling. Seen on baobab, pecan, zelkova, tamarind and kauri; English oak unchanged. Tests pass (334 s); gate 4 on seven of them as before (`baobab`, `kauri_tree` and `rain_tree` each show a limb's foot in 2 of 36 plants).
 - World tree: high in the crown its limbs stood on cones up to 5 m long, like thorns, and shoots of 5 cm on warts. On trees with legs every limb began at up to 84% of the thickness of what carries it, however thin it was. It now begins at twice its own size at most. Gate 4 at a glance: 15 → 1 of 36 plants with a fault; `twisted_hollow_tree` 1 as before, `red_mangrove` 0. No other species has legs. `fork_3m` no longer takes a leg for a limb, so it stands outside the world tree's trunk.
 - Loose parts: of the 13 species listed, most were fine and the check was wrong, in four ways (`CHECK_CHANGES.md`). Real and corrected: `ember_tree`'s plumes stood up to 15 mm off the bark and its embers hung above the chimney floor; `velvet_shank`'s stems started up to 5 mm off the log; two runners of `mountain_avens` shared their first ring. One plant of each of the 533 species, 400 s: 529 clean, then `mountain_avens` corrected: **530**. Left: `forest_floor_debris`, `live_oak`, `crystal_tree`. Full suite passes (342 s), before the change to runners; the mesh crate's tests after it.
+- 45 species that the old check had called loose were run on 36 plants each: all clean.
+- Tried and taken back: rougher cards where flattened normals make a whole spray of spruce shine like a pane (LOD1 to LOD3, against the sun). The panes got duller, but the fern left its limit at LOD0 and LOD1 (brightness 1.12) and the hazel lost light at LOD2 and LOD3 (0.88, 0.84), also with the added roughness capped.

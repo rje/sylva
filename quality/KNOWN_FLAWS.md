@@ -5,7 +5,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 ## Main plants
 - **English oak, wind:** in the most extreme pose a leaf card at LOD1 comes 41 mm off its limb, about one pixel where LOD1 takes over, and the change from one level to the next moves some leaves by 2.1 pixels (limit 1). The simplified bark has fewer rings than the leaves follow. Skipped test: `wind_faults_planted_in_real_plants_are_caught`.
 - **Norway spruce, light:** lit from behind, the light stored in its needles is up to 31% off (limit 25%). Skipped test: `stored_light_matches_rays_where_a_camera_looks`.
-- **Norway spruce, detail levels:** the boughs of LOD1 and LOD2 are ragged and lose their drooping layers.
+- **Norway spruce, detail levels:** the boughs of LOD1 and LOD2 are ragged and lose their drooping layers. Against the sun some of their cards flash pale grey as a whole.
 - **Saguaro, detail levels:** the far levels look speckled.
 - **Impostors:** up to 32% too bright seen from above.
 
