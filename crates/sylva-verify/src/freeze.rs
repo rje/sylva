@@ -190,7 +190,7 @@ mod tests {
     #[test]
     fn names_change_no_plant() {
         let hero = MeshOptions { draft: false, texture_res: 64, lods: false };
-        let odd: Vec<_> = sylva_species::load_all_builtin()
+        let odd: Vec<_> = sylva_species::load_kinds()
             .unwrap()
             .into_par_iter()
             .filter(|r| {

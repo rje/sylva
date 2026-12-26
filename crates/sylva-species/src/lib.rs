@@ -598,6 +598,23 @@ pub fn load_all_builtin() -> Result<Vec<SpeciesRecipe>> {
         .collect()
 }
 
+/// Two plants of each way to build one, for tests that grow what they look at. All of them if `SYLVA_ALL` is set.
+pub fn load_kinds() -> Result<Vec<SpeciesRecipe>> {
+    let all = load_all_builtin()?;
+    if std::env::var_os("SYLVA_ALL").is_some() {
+        return Ok(all);
+    }
+    let mut kinds = std::collections::BTreeMap::<_, Vec<SpeciesRecipe>>::new();
+    for r in all {
+        kinds.entry((format!("{:?}", r.solver), r.read_tables())).or_default().push(r);
+    }
+    let two = |mut k: Vec<SpeciesRecipe>| {
+        let middle = k.len() / 2;
+        [k.swap_remove(middle)].into_iter().chain(k.into_iter().next())
+    };
+    Ok(kinds.into_values().flat_map(two).collect())
+}
+
 pub fn load_from_path_or_id(spec: &str) -> Result<SpeciesRecipe> {
     let p = Path::new(spec);
     if p.exists() {

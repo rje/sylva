@@ -156,6 +156,22 @@ impl Near {
             if best <= (r - 1).max(0) as f32 * self.cell {
                 break;
             }
+            if 24 * (r as usize).pow(2) > self.cells.len() {
+                // So far out a ring has more cells than hold anything: go through those. Of equals the one that the rings find first.
+                let mut first = (0, IVec3::ZERO);
+                for (at, points) in &self.cells {
+                    let off = *at - c;
+                    let ring = off.abs().max_element();
+                    for (q, held) in points.iter().filter(|_| ring >= r) {
+                        let (d, turn) = (q.distance(p), (ring, off));
+                        let sooner = found.is_some() && first.0 > 0 && d == best && (turn.0, turn.1.to_array()) < (first.0, first.1.to_array());
+                        if d < best || sooner {
+                            (best, first, found) = (d, turn, Some((d, *held)));
+                        }
+                    }
+                }
+                break;
+            }
             for x in -r..=r {
                 for y in -r..=r {
                     let edge = x.abs() == r || y.abs() == r;

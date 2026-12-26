@@ -1010,7 +1010,7 @@ mod tests {
     #[test]
     fn winding_agrees_with_normals() {
         use rayon::prelude::*;
-        let bad: Vec<String> = load_all_builtin()
+        let bad: Vec<String> = sylva_species::load_kinds()
             .unwrap()
             .into_par_iter()
             .flat_map_iter(|r| {

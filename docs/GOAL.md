@@ -197,6 +197,12 @@ If a gate is still red after two fundamentally different methods, you may start 
 - I am not a gate (24 December 2026). Checks and fresh reviewer agents decide what is good enough; flaws a player would not notice go into `quality/KNOWN_FLAWS.md`. "Needs you" on the status page is only for what nobody else can do, such as installing something or deleting my files.
 - Install nothing, delete nothing I made, and change no other project.
 
+**Testing** (the owner's order of 26 December 2026, after full checks had eaten most of a week)
+- After a change: only the tests of the crate it touches, and the one gate it is about, on two or three plants. Under 2 minutes. Build with `--profile quick`.
+- Before a push: `cargo test --profile quick --workspace --lib --bins --tests`, about 5 minutes. Tests that grow plants take two of each kind (`load_kinds`); `SYLVA_ALL=1` takes all.
+- Full gates (all seeds, all 60 plants): once, at 1.0. A milestone closes when its gates pass on a sample. A gate that has passed is not run again unless the code it covers changed.
+- One heavy job at a time. Any check that takes over 10 minutes is a bug: make it faster or make its sample smaller before running it again.
+
 **Each round**
 1. Run `sylva verify` and look at the renders. Choose the defect that most hurts someone using the plant in a game, not the easiest one.
 2. State what you expect the fix to change, and how you will tell.

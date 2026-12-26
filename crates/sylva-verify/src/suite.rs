@@ -60,10 +60,10 @@ pub fn python_tests(text: &str) -> usize {
 
 fn python(root: &Path) -> Result<(Vec<String>, usize, bool)> {
     let dir = root.join("crates/sylva-py");
-    let target = root.join("target/py");
+    let target = std::env::var_os("CARGO_TARGET_DIR").map_or(root.join("target"), Into::into);
     let target = target.to_str().context("path is not UTF-8")?;
-    let (linted, lint) = output("cargo", &["clippy", "--release", "--all-targets", "-j", "2", "--target-dir", target, "--message-format", "short"], &dir)?;
-    let (built, build) = output("cargo", &["build", "--release", "-j", "2", "--target-dir", target, "--message-format", "short"], &dir)?;
+    let (linted, lint) = output("cargo", &["clippy", "--release", "--all-targets", "--target-dir", target, "--message-format", "short"], &dir)?;
+    let (built, build) = output("cargo", &["build", "--release", "--target-dir", target, "--message-format", "short"], &dir)?;
     let mut notes = lints(&lint);
     if !linted || !built {
         notes.extend(lints(&build));
@@ -83,16 +83,10 @@ pub fn run(lim: &TestLimits) -> Result<(Status, String, Vec<String>)> {
     if !root.join("crates/sylva-py/Cargo.toml").is_file() {
         bail!("run `sylva verify` from the root of the Sylva repository");
     }
-    // Three build folders, so that none of these waits for another's lock. Four jobs each suit ten cores.
-    let lint_dir = root.join("target/lint");
-    let lint_dir = lint_dir.to_str().context("path is not UTF-8")?;
-    let lint_args = ["clippy", "--release", "--workspace", "--all-targets", "-j", "4", "--target-dir", lint_dir, "--message-format", "short"];
-    let (py, lint, tests) = std::thread::scope(|s| {
-        let py = s.spawn(|| python(&root));
-        let lint = s.spawn(|| output("cargo", &lint_args, &root));
-        let tests = output("cargo", &["test", "--release", "--workspace", "--no-fail-fast", "-j", "4"], &root);
-        (py.join().expect("binding checks panicked"), lint.join().expect("lints panicked"), tests)
-    });
+    // One after the other and in one build folder, so that nothing is compiled three times.
+    let lint = output("cargo", &["clippy", "--profile", "quick", "--workspace", "--all-targets", "--message-format", "short"], &root);
+    let tests = output("cargo", &["test", "--profile", "quick", "--workspace", "--lib", "--bins", "--tests", "--no-fail-fast"], &root);
+    let py = python(&root);
     let (py_notes, py_count, py_ok) = py?;
     let ((lint_ok, lint), (test_ok, tests)) = (lint?, tests?);
     let warnings = lints(&lint);

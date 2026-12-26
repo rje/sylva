@@ -516,3 +516,11 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 - Worse: turkey tail and velvet shank are 9 to 24% too bright at the farthest mesh level. Such plants may have up to 8,800 triangles there instead of 4,800.
 - Correction: impostors are not 10 to 18% too bright. That figure averaged display values, which favours a picture with less contrast. Averaged as light: agave, common reed, echeveria within 6%. Against the
   light some are too dark: tendril shrub 0.66 to 0.73, oak 0.76, velvet shank 0.80.
+
+**Milestone 1 closed; testing made fast (26 December 2026).** The owner stopped checks that ran for hours. What was wrong and is changed:
+- Gate 2 took 4,261 s: three separate builds, every test program and 22 examples built with the settings of the shipped tool, and two tests that grew all 533 plants. Now 572 s for a first full build and run,
+  298 s for the tests alone, seconds to rebuild after a small change. New profile `quick`; tests that grow plants take two of each kind (`SYLVA_ALL=1` for all).
+- `alien_umbrella_tree` took 85 s to grow: the search for what holds a loose part went through millions of empty cells. Under 1 s now. Four other plants compared byte for byte: unchanged.
+- The rules are in docs/GOAL.md, section 6, Testing.
+- Gate 2 passes: 175 tests, 0 failed, 0 warnings. Gate 1 passed on 489152a, gates 3 and 4 on 05a5095. They were not repeated on this commit.
+- Worse: the two catalog-wide tests no longer see every recipe on each run.
