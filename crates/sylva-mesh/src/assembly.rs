@@ -2,7 +2,7 @@
 
 use crate::families::add_tube;
 use crate::noise::{bark_cyl_displacement, value3};
-use crate::parts::{Plant, shell, smooth_normals, uncross, unfold};
+use crate::parts::{Plant, along_line, shell, smooth_normals, uncross, unfold};
 use crate::rosette::curve;
 use glam::{Mat3, Quat, Vec2, Vec3};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -165,20 +165,6 @@ fn limbs(b: &Builder, items: &[Item], plant: &mut Plant) -> On {
         }
     }
     out
-}
-
-/// The place on a line nearest to `p`, as `BranchTable::sample` counts, and how far off it is.
-fn along_line(pts: &[Vec3], p: Vec3) -> (f32, f32) {
-    let mut best = (0.0, f32::INFINITY);
-    for (i, w) in pts.windows(2).enumerate() {
-        let way = w[1] - w[0];
-        let f = ((p - w[0]).dot(way) / way.length_squared().max(1e-12)).clamp(0.0, 1.0);
-        let d = p.distance(w[0] + way * f);
-        if d < best.1 {
-            best = ((i as f32 + f) / (pts.len() - 1) as f32, d);
-        }
-    }
-    best
 }
 
 /// The line along which a part bends, with the radius of a round rod as stiff as it is there, and how wide it is to the wind.

@@ -84,6 +84,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     }
     if form.habit == ShrubHabit::Canes {
         for cane in &canes {
+            let from = plant.body.positions.len();
             if flat(cane) {
                 bark.ribbon(&mut plant.body, &cane.path, form.canes.ribbon[0], form.canes.ribbon[1], &mut rng);
             } else {
@@ -96,6 +97,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             if form.canes.rings > 0.0 && !draft {
                 canes::rings(&mut plant.body, &cane.path, form.canes.rings, &mut rng);
             }
+            plant.cane(cane.path.iter().copied(), from);
         }
         for cane in canes.iter().filter(|_| form.canes.roots[0] > 0.0) {
             canes::roots(&mut plant.body, &cane.path, form.canes.roots, &mut rng);
@@ -112,7 +114,12 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
     } else {
         let stems = stems(&mut rng);
         for path in branches(&shoots, &feet, stems, thick, form, g.gnarl, &mut rng) {
+            let from = plant.body.positions.len();
             bark.limb(&mut plant.body, &path, &mut rng);
+            // A clipped hedge is so dense that it stands as one block.
+            if form.clipped.is_none() {
+                plant.cane(path, from);
+            }
         }
     }
 
@@ -158,6 +165,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             let own = &alone[*b];
             let yaw = Quat::from_rotation_y(rng.range(-PI, PI));
             plant.place(own[i % own.len()].0, s.at + turn * (*at * scale), yaw, rng.range(0.88, 1.08), rng.range(-0.5, 0.5), rng.range(0.0, TAU));
+            plant.borne(Some(s.at));
         }
     }
     for (b, own) in kit.bears.iter().zip(&alone) {
@@ -178,6 +186,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
                 (p, if b.hang { yaw } else { aim(d) * yaw })
             };
             plant.place(part, at, turn, size, rng.range(-0.5, 0.5), rng.range(0.0, TAU));
+            plant.borne((b.place != BearPlace::Ground).then_some(at));
         }
     }
     plant.finish(thick)
@@ -1195,6 +1204,19 @@ mod tests {
     }
 
     /// Limbs used to run past a shoot and come back for it in a hook a few centimetres long.
+    #[test]
+    fn shoots_and_bark_are_held_by_the_cane_that_bears_them() {
+        for id in ["common_hazel", "red_osier_dogwood", "rosemary"] {
+            let (g, body, _) = grown(id, 0, 1.0);
+            let limbs = g.limbs.unwrap();
+            let b = &limbs.branches;
+            assert!(b.len() > 5 && limbs.body.len() == body.positions.len() && limbs.organs.len() == g.organs.len(), "{id}");
+            assert!((0..b.len()).all(|i| b.parent[i].is_none_or(|p| (p.0 as usize) < i)), "{id}: bearers go first");
+            assert!(limbs.body.iter().all(Option::is_some) && limbs.organs.iter().all(|o| o.0.is_some()), "{id}: nothing hangs in the air");
+        }
+        assert!(grown("boxwood_hedge", 0, 1.0).0.limbs.is_none());
+    }
+
     #[test]
     fn limbs_do_not_double_back() {
         let mut hooks = 0;

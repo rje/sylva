@@ -90,7 +90,10 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             ring: Vec3::from_array(recipe.bark.crevice_color),
             bloom: form.bloom * if fresh { 1.0 } else if sort < 0.5 { 0.35 } else { 0.0 },
         };
+        let from = plant.body.positions.len();
         let joints = culm.build(&mut plant.body, foot, sides, &mut rng);
+        let sunk = (foot, culm.radius);
+        plant.cane(std::iter::once(sunk).chain(joints.iter().map(|j| (j.at, j.r))), from);
         for (j, joint) in joints.iter().enumerate() {
             let up = (joint.t - culm.bare) / (1.0 - culm.bare);
             if up < 0.0 {
@@ -112,6 +115,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
                 let start = joint.dir * RISE.cos() + out * RISE.sin();
                 let at = joint.at + out * (joint.r * 0.7) + joint.dir * (joint.r * 0.2);
                 hang(&mut plant, part, at, start, out, (want / (reach * SIZES[k])).clamp(0.7, 1.25), &mut rng);
+                plant.borne(Some(joint.at));
             }
         }
         // The culm itself ends in a leafy twig.
@@ -308,6 +312,7 @@ fn wrap(plant: &mut Plant, part: ProtoId, joint: &Joint, turn: f32, scale: f32, 
     let out = Quat::from_axis_angle(joint.dir, turn) * joint.side;
     let facing = Quat::from_mat3(&Mat3::from_cols(joint.dir.cross(out), joint.dir, out));
     plant.place(part, joint.at + out * (joint.r * 0.9), facing, scale, rng.range(-0.6, 0.6), rng.range(0.0, TAU));
+    plant.borne(Some(joint.at));
 }
 
 struct Leaf {
@@ -462,7 +467,9 @@ fn shoot(plant: &mut Plant, foot: Vec3, tall: f32, radius: f32, sheaths: &[Proto
         radii.push((radius * (1.0 - u)).max(0.0012));
     }
     let pale = Vec3::new(0.30, 0.25, 0.10);
+    let from = plant.body.positions.len();
     add_tube(&mut plant.body, &pts, &radii, pale, pale, 12, 0, true);
+    plant.cane(pts.into_iter().zip(radii), from);
     let first = rng.range(0.0, TAU);
     // The lowest sheath starts in the soil.
     let mut y = -0.02;

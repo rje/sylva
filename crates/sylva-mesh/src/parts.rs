@@ -3,7 +3,7 @@
 use glam::{Quat, Vec2, Vec3};
 use std::f32::consts::TAU;
 use sylva_core::wind::Stem;
-use sylva_core::{BoneId, BranchId, BranchRole, LineageId, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, Season, SpeciesRecipe};
+use sylva_core::{BoneId, BranchId, BranchRole, Hold, Limbs, LineageId, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, PrototypeSpec, Season, SpeciesRecipe};
 
 /// One cross-section of a flat blade: `left` and `right` are the distances from the midrib to each margin.
 #[derive(Clone, Copy)]
@@ -344,6 +344,20 @@ pub fn seat(pts: &[Vec3], t: f32) -> (Vec3, Vec3) {
     (pts[i].lerp(pts[i + 1], u - i as f32), along(pts, t).1)
 }
 
+/// The place on a line nearest to `p`, as `BranchTable::sample` counts, and how far off it is.
+pub fn along_line(pts: &[Vec3], p: Vec3) -> (f32, f32) {
+    let mut best = (0.0, f32::INFINITY);
+    for (i, w) in pts.windows(2).enumerate() {
+        let way = w[1] - w[0];
+        let f = ((p - w[0]).dot(way) / way.length_squared().max(1e-12)).clamp(0.0, 1.0);
+        let d = p.distance(w[0] + way * f);
+        if d < best.1 {
+            best = ((i as f32 + f) / (pts.len() - 1) as f32, d);
+        }
+    }
+    best
+}
+
 /// A plant made of one solid body and many placed parts.
 pub struct Plant {
     pub lineage: LineageId,
@@ -351,12 +365,26 @@ pub struct Plant {
     pub protos: Vec<PrototypeMesh>,
     pub graph: PlantGraph,
     age: f32,
+    canes: Vec<Cane>,
+    /// For each placed part: the point where a cane bears it, if one does.
+    borne: Vec<Option<Vec3>>,
 }
+
+/// Wood of the body that may sway on its own.
+struct Cane {
+    pts: Vec<Vec3>,
+    radii: Vec<f32>,
+    /// Its vertices.
+    skin: std::ops::Range<usize>,
+}
+
+/// A cane shorter than this share of the plant goes with the one that it grows from.
+const SWAYS: f32 = 0.22;
 
 impl Plant {
     pub fn new(recipe: &SpeciesRecipe, seed: u64, age: f32) -> Self {
         let graph = PlantGraph { species_id: recipe.id.clone(), species_seed: seed, ..Default::default() };
-        Self { lineage: LineageId::root(seed), body: MeshData::default(), protos: Vec::new(), graph, age }
+        Self { lineage: LineageId::root(seed), body: MeshData::default(), protos: Vec::new(), graph, age, canes: Vec::new(), borne: Vec::new() }
     }
 
     pub fn part(&mut self, name: &str, wood: MeshData, foliage: MeshData, accent: MeshData) -> ProtoId {
@@ -382,8 +410,22 @@ impl Plant {
         id
     }
 
+    /// The body's vertices from number `from` on are wood along `path`, foot first, which sways in the wind.
+    pub fn cane(&mut self, path: impl IntoIterator<Item = (Vec3, f32)>, from: usize) {
+        let (pts, radii) = path.into_iter().unzip();
+        self.canes.push(Cane { pts, radii, skin: from..self.body.positions.len() });
+    }
+
+    /// The part placed last is borne by a cane at this point, or lies on the ground.
+    pub fn borne(&mut self, by: Option<Vec3>) {
+        if let Some(b) = self.borne.last_mut() {
+            *b = by;
+        }
+    }
+
     /// `tint` in -1..1 shifts the colour a little; `phase` offsets the part's sway.
     pub fn place(&mut self, part: ProtoId, at: Vec3, turn: Quat, scale: f32, tint: f32, phase: f32) {
+        self.borne.push(Some(at));
         let n = self.graph.organs.len() as u32;
         self.graph.organs.push(
             self.lineage.child(n + 10, 0x9A27),
@@ -414,6 +456,9 @@ impl Plant {
         }
         (self.graph.bounds_min, self.graph.bounds_max) = (lo, hi);
         let h = hi.y.max(0.05);
+        if !self.canes.is_empty() {
+            self.graph.limbs = self.limbs(h);
+        }
         self.graph.branches.push_branch(
             self.lineage.child(0, 1),
             None,
@@ -428,6 +473,65 @@ impl Plant {
             &[Vec3::Z; 3],
         );
         (self.graph, self.body, self.protos)
+    }
+
+    /// Which cane grows from which, and what each one bears.
+    fn limbs(&self, height: f32) -> Option<Limbs> {
+        let canes = &self.canes;
+        // The cane that passes nearest to a point, with the place on it. Not by its very foot, where others start as well.
+        let nearest = |p: Vec3, foot: Option<usize>| {
+            let places = canes.iter().enumerate().filter(|(i, _)| foot != Some(*i)).map(|(i, c)| (i, along_line(&c.pts, p)));
+            places.filter(|(_, (t, _))| foot.is_none() || *t > 1e-3).min_by(|a, b| a.1.1.total_cmp(&b.1.1))
+        };
+        let mut on: Vec<Option<(usize, f32)>> = (0..canes.len())
+            .map(|i| {
+                let (foot, r) = (canes[i].pts[0], canes[i].radii[0]);
+                let (j, (t, off)) = nearest(foot, Some(i)).filter(|_| foot.y > 0.01)?;
+                (off <= 0.5 * r + *canes[j].radii.first()? + 1e-3).then_some((j, t))
+            })
+            .collect();
+        let long = |c: &Cane| c.pts.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>() > SWAYS * height;
+        // The bearer goes first. Of a ring of canes that bear each other, one stands on its own.
+        let mut limbs = Limbs::default();
+        let mut seat: Vec<Option<(BranchId, f32)>> = vec![None; canes.len()];
+        let mut done = vec![false; canes.len()];
+        while let Some(start) = done.iter().position(|d| !d) {
+            let mut chain = vec![start];
+            while let Some((j, _)) = on[chain[chain.len() - 1]].filter(|(j, _)| !done[*j]) {
+                if chain.contains(&j) {
+                    on[chain[chain.len() - 1]] = None;
+                    break;
+                }
+                chain.push(j);
+            }
+            for i in chain.into_iter().rev() {
+                done[i] = true;
+                let c = &canes[i];
+                // A bearer that does not sway itself hands on its own place.
+                let under = on[i].and_then(|(j, t)| seat[j].map(|(b, own)| (b, if own.is_nan() { t } else { own })));
+                seat[i] = if long(c) {
+                    let order = under.map_or(0, |(b, _)| limbs.branches.order[b.0 as usize] + 1);
+                    let lineage = self.lineage.child(i as u32, 0x11B);
+                    let (by, t, ups) = (under.map(|u| u.0), under.map_or(0.0, |u| u.1), vec![Vec3::Z; c.pts.len()]);
+                    Some((limbs.branches.push_branch(lineage, by, t, order, BranchRole::Bough, self.age, 1.0, 1.0, &c.pts, &c.radii, &ups), f32::NAN))
+                } else {
+                    under
+                };
+            }
+        }
+        if limbs.branches.is_empty() {
+            return None;
+        }
+        let place = |i: usize, t: f32| seat[i].map(|(b, own)| (b, if own.is_nan() { t } else { own }));
+        limbs.body = vec![None; self.body.positions.len()];
+        for (i, c) in canes.iter().enumerate() {
+            for v in c.skin.clone() {
+                limbs.body[v] = place(i, along_line(&c.pts, self.body.positions[v]).0);
+            }
+        }
+        let holds = self.borne.iter().map(|p| p.and_then(|p| nearest(p, None)).and_then(|(i, (t, _))| place(i, t)));
+        limbs.organs = holds.map(|h| (h.map(|h| h.0), h.map_or(0.0, |h| h.1), Hold::Twig)).collect();
+        Some(limbs)
     }
 }
 

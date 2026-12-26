@@ -515,7 +515,7 @@ impl WindTable {
         // Where a part sits, and where its load does. Some parts name no place on their host, only one in space.
         let seat = |l: &Limb, k: usize| {
             let s = l.line.arc_at(on_limb(k).1);
-            let s = if l.line.at(s).0.distance(o.position[k]) < 0.01 { s } else { l.line.nearest(o.position[k]) };
+            let s = if built.is_some() || l.line.at(s).0.distance(o.position[k]) < 0.01 { s } else { l.line.nearest(o.position[k]) };
             (s, l.line.nearest(o.matrix(k).transform_point3(part(k).middle)))
         };
         let seats: Vec<_> = (0..o.len()).map(|k| host(k).map(|h| (h, seat(&out.limbs[h], k)))).collect();
