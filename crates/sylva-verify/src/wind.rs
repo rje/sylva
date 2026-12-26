@@ -354,6 +354,8 @@ impl Drawn {
     }
 
     /// Leaves, flowers and fruit: each loose piece is held where it comes nearest to wood, or to another piece if no wood is there.
+    /// Straws of a tuft pass each other closer than a leaf sits on its own, so what it touches on its own row comes first. A leaf on
+    /// the wrong row touches nothing of that row, and is compared with whatever is there.
     fn join_leaves(&mut self) {
         let (d, all, piece) = (&*self, Surface::of(self), self.pieces());
         let mut loose: BTreeMap<u32, Option<Vec<u32>>> = BTreeMap::new();
@@ -367,12 +369,15 @@ impl Drawn {
         }
         let look = |(own, corners): (&u32, &Option<Vec<u32>>)| -> Option<Joint> {
             let corners = corners.as_ref()?;
-            let foot = |wood: bool| {
-                let keep = |i: usize| piece[i] != *own && (!wood || d.mat(i) == 0);
+            let row = |v: u32| if let Carrier::By(a) = d.by[v as usize] { Some(a.row) } else { None };
+            let home = row(*corners.first()?);
+            let foot = |wood: bool, at_home: bool| {
+                let keep = |i: usize| piece[i] != *own && (!wood || d.mat(i) == 0) && (!at_home || d.tris[i].iter().any(|v| row(*v) == home));
                 let near = corners.iter().filter_map(|&v| all.near(d, d.positions[v as usize], keep).map(|(on, gap)| (v, on, gap)));
                 near.min_by(|a, b| a.2.total_cmp(&b.2).then(a.0.cmp(&b.0)))
             };
-            let (v, on, _) = foot(true).filter(|f| f.2 <= TOUCH).or_else(|| foot(false))?;
+            let touches = |wood, at_home| foot(wood, at_home).filter(|f| f.2 <= TOUCH);
+            let (v, on, _) = touches(true, true).or_else(|| touches(false, true)).or_else(|| touches(true, false)).or_else(|| foot(false, false))?;
             Some(Joint { kind: "leaf", at: d.positions[v as usize], part: ([v; 3], [1.0, 0.0, 0.0]), on })
         };
         let found: Vec<Joint> = loose.par_iter().filter_map(look).collect();
@@ -766,13 +771,19 @@ impl Plant {
     /// How far the tip of the trunk travels in a fresh wind, or that of the stem that moves most, in pixels at full size. Twigs and
     /// leaves at the tip do not count.
     fn travel(&self) -> f32 {
-        let far = |r: &sylva_core::wind::Row| -> Option<f32> {
+        let far = |(row, r): (u32, &sylva_core::wind::Row)| -> Option<f32> {
             let trunk = r.parent == TRUNK;
             if !trunk && r.parent != STEM {
                 return None;
             }
             let among = &self.whole.positions[..if trunk { self.bark } else { self.whole.positions.len() }];
-            let i = nearest(among, r.at(1.0), 0.1 * r.length)?;
+            // What rocks about its foot has no line to follow, so its farthest point counts.
+            let i = if r.q == [Vec3::ZERO; 3] {
+                let own = |i: &usize| matches!(self.whole.by[*i], Carrier::By(a) if a.row == row);
+                (0..among.len()).filter(own).max_by(|a, b| among[*a].distance(r.foot).total_cmp(&among[*b].distance(r.foot)))?
+            } else {
+                nearest(among, r.at(1.0), 0.1 * r.length)?
+            };
             let by = match self.whole.by[i] {
                 Carrier::By(a) => Carrier::By(Address { twig: 0.0, stroke: 0.0, ..a }),
                 Carrier::Weight { weight, .. } => Carrier::Weight { weight, leaf: false },
@@ -785,7 +796,7 @@ impl Plant {
             let long = |p: Vec<Vec3>| p.iter().flat_map(|a| p.iter().map(move |b| a.distance(*b))).fold(0.0, f32::max);
             Some(WINDS.map(|w| long(path(w))).into_iter().fold(0.0, f32::max))
         };
-        self.table.rows.par_iter().filter_map(far).reduce(|| 0.0, f32::max) * LINES / self.table.height
+        self.table.rows.par_iter().enumerate().map(|(k, r)| (k as u32, r)).filter_map(far).reduce(|| 0.0, f32::max) * LINES / self.table.height
     }
 
     pub fn check(&self) -> Report {

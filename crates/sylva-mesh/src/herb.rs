@@ -11,6 +11,7 @@ use glam::{Mat4, Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
 use sylva_core::{
     HerbForm, HerbLeafKind, HerbStage, LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, Season, SpeciesRecipe,
+    wind::Stem,
 };
 
 pub(crate) const GOLDEN: f32 = 2.399_963;
@@ -71,6 +72,8 @@ struct Meshes {
     wood: MeshData,
     foliage: MeshData,
     accent: MeshData,
+    /// The line it bends along in the wind. Without one it is stiff.
+    stem: Option<Stem>,
 }
 
 impl Meshes {
@@ -83,7 +86,10 @@ impl Meshes {
     }
 
     fn into_part(self, plant: &mut Plant, name: &str) -> ProtoId {
-        plant.part(name, self.wood, self.foliage, self.accent)
+        match self.stem {
+            Some(stem) => plant.stem(name, stem, self.wood, self.foliage, self.accent),
+            None => plant.part(name, self.wood, self.foliage, self.accent),
+        }
     }
 }
 
@@ -132,7 +138,7 @@ fn tuft(plant: &mut Plant, look: &Look, tall: f32, rng: &mut LineageRng) {
                 return straw(look, tall, &mut r).into_part(plant, "Straw");
             }
             let stem = leafy_stem(look, tall, &mut r);
-            let mut all = Meshes { wood: stem.wood, ..Default::default() };
+            let mut all = Meshes { wood: stem.wood, stem: Some(stem.line), ..Default::default() };
             for h in &stem.leaves {
                 all.add(&kinds[h.kind], Mat4::from_scale_rotation_translation(Vec3::splat(h.scale), h.turn, h.at));
             }
@@ -202,6 +208,7 @@ fn cushion(plant: &mut Plant, look: &Look, tall: f32, rng: &mut LineageRng) {
             let mut m = Meshes::default();
             add_tube(&mut m.wood, &pts, &radii, look.stem * 0.9, look.stem * 1.08, 4, 0, true);
             flowers::along_stem(look, &pts, long, &mut m, &mut r);
+            m.stem = Some(Stem { line: pts, radius: radii, ..Default::default() });
             m.into_part(plant, "Stalk")
         })
         .collect();
@@ -251,6 +258,7 @@ struct Hung {
 }
 
 struct LeafyStem {
+    line: Stem,
     wood: MeshData,
     leaves: Vec<Hung>,
     flower: Option<(Meshes, Vec3, Quat)>,
@@ -346,7 +354,7 @@ fn leafy_stem(look: &Look, tall: f32, rng: &mut LineageRng) -> LeafyStem {
     } else {
         None
     };
-    LeafyStem { wood, leaves, flower }
+    LeafyStem { line: Stem { line: pts, radius: radii, ..Default::default() }, wood, leaves, flower }
 }
 
 /// A stem with fine lengthwise ridges.
@@ -628,6 +636,7 @@ fn grass_shoot(look: &Look, rng: &mut LineageRng) -> Meshes {
         let size = Vec2::new(f.leaf_width * rng.range(0.5, 0.75), long * rng.range(0.6, 1.0));
         blade(&mut out.foliage, look, Vec3::Y * (h * (0.42 + 0.55 * u)), yaw, rise, bend, size, look.leaf * rng.range(0.85, 1.15), rng);
     }
+    out.stem = Some(crate::forb::fan(&out.wood, &out.foliage));
     out
 }
 
@@ -687,6 +696,7 @@ fn straw(look: &Look, tall: f32, rng: &mut LineageRng) -> Meshes {
         blade(&mut out.foliage, look, sheath[2] - d * 0.001, az + k as f32 * PI + rng.range(-0.4, 0.4), rise, bend, size, color, rng);
     }
     flowers::along_stem(look, &pts, tall, &mut out, rng);
+    out.stem = Some(Stem { line: pts, radius: radii, ..Default::default() });
     out
 }
 

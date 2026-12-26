@@ -1,10 +1,11 @@
 //! Large tussock grasses: a dense fountain of long thin blades, and feathery plumes on canes above it.
 
 use crate::families::add_tube;
-use crate::grass::{GOLDEN, on_line, wear_scan};
+use crate::grass::{GOLDEN, fan, on_line, wear_scan};
 use crate::parts::{Plant, Row, arch, lamina, shell, withered};
 use glam::{Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};
+use sylva_core::wind::Stem;
 use sylva_core::{LineageRng, MeshData, PlantGraph, ProtoId, PrototypeMesh, Season, SpeciesRecipe};
 
 /// Blades of one shoot.
@@ -81,7 +82,12 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             .map(|k| {
                 let mut r = plant.lineage.child((i * 8 + k) as u32, 0x5007).rng(1);
                 let (sheath, blades) = shoot(s, &blade, &mut r);
-                plant.part(s.name, sheath, blades, MeshData::default())
+                // Dry blades lie on the ground.
+                if s.dry > 0.0 {
+                    plant.part(s.name, sheath, blades, MeshData::default())
+                } else {
+                    plant.stem(s.name, fan(&blades, blade.wide), sheath, blades, MeshData::default())
+                }
             })
             .collect();
         let n = (shoots * s.share * if s.dry > 0.0 { dead } else { 1.0 - dead }).round() as usize;
@@ -111,8 +117,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
             .map(|k| {
                 let mut r = plant.lineage.child(k, 0xCA9E).rng(1);
                 let nod = form.nod * r.range(0.5, 1.5);
-                let (cane, hairs) = cane(recipe.growth.height, recipe.growth.trunk_radius, nod, straw, &plume, &mut r);
-                plant.part("Cane", cane, MeshData::default(), hairs)
+                let (line, cane, hairs) = cane(recipe.growth.height, recipe.growth.trunk_radius, nod, straw, &plume, &mut r);
+                plant.stem("Cane", line, cane, MeshData::default(), hairs)
             })
             .collect();
         let n = (recipe.own("cane_count", form.canes as f32) * ((age - 0.4) / 0.6).min(1.0)).round() as usize;
@@ -234,7 +240,7 @@ struct Plume {
 }
 
 /// A cane whose plume ends `height` above the origin. Returns the cane and the plume.
-fn cane(height: f32, radius: f32, nod: f32, straw: Vec3, plume: &Plume, rng: &mut LineageRng) -> (MeshData, MeshData) {
+fn cane(height: f32, radius: f32, nod: f32, straw: Vec3, plume: &Plume, rng: &mut LineageRng) -> (Stem, MeshData, MeshData) {
     let (mut wood, mut hairs) = (MeshData::default(), MeshData::default());
     let steps = 24;
     let pts = arch(1.56, nod, 3.0, height, steps);
@@ -271,7 +277,7 @@ fn cane(height: f32, radius: f32, nod: f32, straw: Vec3, plume: &Plume, rng: &mu
             hair(&mut hairs, foot, way * rng.range(0.018, 0.032), soft, rng.range(-0.9, 0.9), tone);
         }
     }
-    (wood, hairs)
+    (Stem { line: pts, radius: radii, ..Default::default() }, wood, hairs)
 }
 
 /// A tuft of silky hairs drawn as one pointed sliver. It is lit as part of the plume's soft surface, which faces `soft`.

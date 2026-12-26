@@ -67,7 +67,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
 }
 
 /// How a shoot bends: along a line up its middle, as stiff as one of its blades.
-fn fan(blades: &MeshData, wide: f32) -> Stem {
+pub(crate) fn fan(blades: &MeshData, wide: f32) -> Stem {
     let middle = blades.positions.iter().sum::<Vec3>().normalize_or(Vec3::Y);
     let reach = blades.positions.iter().fold(0.0f32, |r, p| r.max(p.length()));
     let at = |i: usize| i as f32 / 8.0;

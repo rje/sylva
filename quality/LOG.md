@@ -557,3 +557,10 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 **One glint no longer dims a whole level (26 December 2026).** In 1 of the 42 looks a level is matched in, the sun glinted on the coarse canes of the bamboo and made LOD3 81% too bright; the match then dimmed the leaves for all looks.
 A look now counts as at most 30% off. Gate 6 at a glance: hazel LOD2 holds and LOD3 goes from 0.84 to 0.90; reed LOD3 misses in 1 of 5 views instead of 2 and holds; bamboo LOD3 in 2 instead of 3 and still fails. Agave's impostor 1.15 to 1.17.
 - Norway spruce and silver fir drawn (144 and 175 s) and looked at like the other 58: recognisable, no obvious fault.
+
+**Plants that wrongly stood still (26 December 2026).** `cargo run --example still -p sylva-verify` lists every species that moves less than 1% of its height in 14 m/s wind; 533 species in about 150 s.
+- Lavender, wheat, barley and pampas grass: their stalks and tufts were placed as stiff parts. Each now bends along its own line or rocks about its foot. Elephant ear, lemongrass, turmeric, carrot, leek, onion, beet, radish, cabbage, bird's nest fern,
+  stemless gentian: only their short stem counted, not the long leaves on it; now the shoot rocks as one.
+- Gate 15 at a glance: wheat, elephant ear and carrot pass. Lavender misses at the stalks' feet by 2.5 pixels (1 mm); lemongrass and turmeric at far levels.
+- The check itself: a leaf that touches its own row and another straw is now compared with its own row, and a plant that only rocks is no longer said to stand still. Gate 1: 320 of 320 planted cases judged correctly.
+- Still on the list and meant to be stiff: cacti, succulents, fungi, mosses, dead wood. Not meant: `silk_floss_tree`, whose limbs are too thick to bend and whose twigs do not move by a pixel.

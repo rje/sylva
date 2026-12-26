@@ -128,7 +128,7 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
                 let mut r = plant.lineage.child((k * 32 + v) as u32, 0x7F07).rng(1);
                 let m = shoot(&look, t, k == 0, &mut r);
                 if t.rise[0] + t.rise[1] > 100.0 {
-                    plant.stem("Shoot", fan(&m), m.wood, m.foliage, m.accent)
+                    plant.stem("Shoot", fan(&m.wood, &m.foliage), m.wood, m.foliage, m.accent)
                 } else {
                     plant.part("Shoot", m.wood, m.foliage, m.accent)
                 }
@@ -203,8 +203,8 @@ fn runner(m: &mut MeshData, look: &Look, foot: f32, i: usize, radius: f32, rng: 
 }
 
 /// How a shoot bends: along a line up its middle, as stiff as one of its leaves.
-fn fan(m: &Meshes) -> Stem {
-    let all = || m.foliage.positions.iter().chain(&m.wood.positions);
+pub(crate) fn fan(wood: &MeshData, foliage: &MeshData) -> Stem {
+    let all = || foliage.positions.iter().chain(&wood.positions);
     let middle = all().sum::<Vec3>().normalize_or(Vec3::Y);
     let reach = all().fold(0.01f32, |r, p| r.max(p.length()));
     let at = |i: usize| i as f32 / 8.0;
@@ -552,7 +552,10 @@ fn grow(look: &Look, s: &ForbStem, v: usize, variants: usize, flowering: bool, r
     };
     let axis = Axis { pts, radii, long, pick, age };
     dress(look, s, &axis, 0, flowering, &mut out, rng);
-    (Stem { line: axis.pts, radius: axis.radii, ..Default::default() }, out)
+    // Of a short stem under long leaves one sees the leaves move, and those reach far past the line of the stem.
+    let far = out.foliage.positions.iter().fold(0.0f32, |r, p| r.max(p.length()));
+    let line = if far > 1.9 * long { fan(&out.wood, &out.foliage) } else { Stem { line: axis.pts, radius: axis.radii, ..Default::default() } };
+    (line, out)
 }
 
 /// Draws a stem and all that it carries. `level` is 0 for the stem, 1 for its branches and 2 for theirs.
