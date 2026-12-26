@@ -17,7 +17,6 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.
 - **Geometry, 14 of 533 species** (one plant of each, 26 December 2026). Loose parts: `forest_floor_debris`, `crystal_tree`, `cashew_tree`, `hardy_fuchsia` (its flowers), `ember_tree`, `honey_fungus`, `alien_carpet`,
   `velvet_shank`, `golden_barrel_cactus`. Limbs with a visible foot: `twisted_hollow_tree`, `world_tree`, `live_oak`. Edges shared by three faces: `mountain_avens`.
-- **`scots_pine`, `italian_cypress`:** in some seeds the foot of one thin twig ends 10 to 17 mm behind its branch. It does not show in a close picture.
 - **Detail levels, seen on a sample of ten** (26 December 2026): `english_ivy` 0.62 to 1.38 of the full plant's brightness when light grazes the wall; `giant_bamboo` LOD3 0.78; `silver_birch` LOD3 thin from above
   (coverage 0.84). Impostors: `agave` 1.17, `common_hazel` 0.84, `common_reed` 0.83. **Meadow grass** LOD2 covers 1.14 of the full plant from one side (limit 1.12).
 - **Wind, seen on a sample of 13:** leaflets of the `fan_palm` stretch by 23% and those of the `coconut_palm` by 6.5% in the most extreme pose; some fronds of the coconut palm come 8 pixels loose. **Norway spruce:** 1.5 pixels at a change of level.
