@@ -7,6 +7,7 @@ use crate::parts::{Plant, Row, along, lamina, shell};
 use glam::{Quat, Vec2, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::TAU;
+use sylva_core::wind::Stem;
 use sylva_core::{BranchRole, FernForm, FernStand, LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
 
 /// Pieces a frond's midrib is drawn with.
@@ -147,7 +148,7 @@ fn colony(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: 
         .map(|i| frond(form, &stages[i], length, thick, brown, coarse, floor, &mut plant.lineage.child(i as u32, 0xF20D).rng(1)))
         .collect();
     let parts: Vec<_> =
-        built.into_iter().zip(&stages).map(|((stem, blade), s)| plant.part(s.name, stem, blade, MeshData::default())).collect();
+        built.into_iter().zip(&stages).map(|((line, stem, blade), s)| plant.stem(s.name, line, stem, blade, MeshData::default())).collect();
     let rolled: Vec<_> = (0..if spring { 3 } else { 0 })
         .map(|i| {
             let mut r = plant.lineage.child(i, 0xF1DD).rng(1);
@@ -258,7 +259,7 @@ fn crown(recipe: &SpeciesRecipe, form: &FernForm, seed: u64, age: f32, season: S
         })
         .collect();
     let parts: Vec<_> =
-        built.into_iter().zip(&stages).map(|((stem, blade), s)| plant.part(s.name, stem, blade, MeshData::default())).collect();
+        built.into_iter().zip(&stages).map(|((line, stem, blade), s)| plant.stem(s.name, line, stem, blade, MeshData::default())).collect();
 
     let count = recipe.own("frond_count", form.fronds) * (0.30 + 0.70 * age.min(1.15));
     let (top, mut k) = (trunk.axis(height), rng.range_u32(0, 90) as usize);
@@ -429,7 +430,7 @@ fn hair(m: &mut MeshData, at: Vec3, way: Vec3, across: Vec3, len: f32, color: Ve
     lamina(m, &rows, 0.0, 0, |t, _| color * (0.8 + 0.5 * t), |_| sway);
 }
 
-/// A frond lying in the YZ plane, foot at the origin. Returns its midribs and its blade.
+/// A frond lying in the YZ plane, foot at the origin. Returns the line it bends along, its midribs and its blade.
 #[allow(clippy::too_many_arguments)]
 fn frond(
     form: &FernForm,
@@ -440,7 +441,7 @@ fn frond(
     coarse: f32,
     floor: f32,
     rng: &mut LineageRng,
-) -> (MeshData, MeshData) {
+) -> (Stem, MeshData, MeshData) {
     let (mut stem, mut blade) = (MeshData::default(), MeshData::default());
     let mut pts = stage.pose.curve(form.stalk, len);
     let sway = rng.signed() * 0.09 * len;
@@ -510,7 +511,7 @@ fn frond(
     }
     let (at, dir, up, main) = frame(1.0);
     Leaflet { at: at - dir * 0.002, dir, up, main, len: 0.007, width: 0.003, lobes: 0, curl: 0.0 }.draw(&mut blade, cut.look.green, 0.45);
-    (stem, blade)
+    (Stem { line: pts, radius: radii, ..Default::default() }, stem, blade)
 }
 
 /// A side branch of the blade with its leaflets. On long ones the leaflets are branches themselves: then this draws them too.

@@ -72,16 +72,19 @@ impl<'a> Way<'a> {
         self.stem.filter(|s| !s.fan).is_some_and(|s| (s.line[s.line.len() - 1] - s.line[0]).normalize_or_zero().dot(long.normalize_or_zero()).abs() > 0.7)
     }
 
-    /// The first point of the stem that is level with `p` on the way `along`, and its place on the stem.
+    /// The nearest point of the stem that is level with `p` on the way `along`, and its place on the stem. A stalk that rises
+    /// steeply under a level blade is level with it twice.
     pub fn level(&self, p: Vec3, along: Vec3) -> (Vec3, Address) {
         let line = self.stem.map_or(&[][..], |s| &s.line);
-        let mut best = (f32::INFINITY, p, 0.0);
+        let mut best = (f32::INFINITY, p, 0.0, f32::INFINITY);
         for (i, w) in line.windows(2).enumerate() {
             let [a, b] = [w[0], w[1]].map(|q| (q - p).dot(along));
             let t = if a == b { 0.0 } else { (a / (a - b)).clamp(0.0, 1.0) };
             let off = (a + (b - a) * t).abs();
-            if off < best.0 - 1e-6 {
-                best = (off, w[0].lerp(w[1], t), i as f32 + t);
+            let on = w[0].lerp(w[1], t);
+            let far = on.distance(p);
+            if off < best.0 - 1e-5 || off < best.0 + 1e-5 && far < best.3 {
+                best = (off, on, i as f32 + t, far);
             }
         }
         (best.1, Address::new(0, arc_share(line, best.2 / (line.len().max(2) - 1) as f32), 0.0))

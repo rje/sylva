@@ -212,6 +212,12 @@ fn leaf_components(m: &MeshData) -> Vec<(Vec<u32>, Vec3, f32)> {
     out
 }
 
+/// How many separate blades and flower parts the plant has.
+pub(crate) fn blade_count(asset: &GeneratedAsset) -> usize {
+    let each: Vec<usize> = asset.prototypes.iter().map(|p| leaf_components(&p.foliage).len() + leaf_components(&p.accent).len()).collect();
+    asset.graph.organs.proto_id.iter().filter_map(|i| each.get(i.0 as usize)).sum()
+}
+
 /// Deterministic k-means over component centroids. Returns cluster centres and an assignment.
 pub(crate) fn cluster(points: &[(Vec3, f32)], k: usize) -> (Vec<Vec3>, Vec<usize>) {
     let k = k.clamp(1, points.len().max(1));
@@ -1039,16 +1045,25 @@ impl Strips {
     }
 }
 
+/// Whether a card runs along the stem on its way `long`, half its length: beside the stem's whole line and close to the part it is level with.
+fn follows(way: &Way, q: &CardQuad, long: Vec3) -> bool {
+    let size = q.ax.length() + q.ay.length();
+    way.beside(long) && [-1.0, 0.0, 1.0].into_iter().all(|t| {
+        let p = q.center + long * t;
+        way.level(p, long.normalize()).0.distance(p) <= size
+    })
+}
+
 /// Into how many strips a card has to be cut to stay within `metres` of what carries it in the wind, and in which direction.
 /// A twig's card turns as one.
 fn cuts(way: &Way, q: &CardQuad, metres: f32) -> (usize, bool) {
     let run = |a: Vec3| {
         let ends = [q.center - a / q.grown, q.center + a / q.grown];
-        let [from, to] = if way.beside(a) { ends.map(|p| way.level(p, a).1.g) } else { ends.map(|p| way.at(p).g) };
+        let [from, to] = if follows(way, q, a / q.grown) { ends.map(|p| way.level(p, a).1.g) } else { ends.map(|p| way.at(p).g) };
         (to - from).abs()
     };
     let (x, y) = (run(q.ax), run(q.ay));
-    let sideways = if way.beside(q.ax) != way.beside(q.ay) { way.beside(q.ax) } else { x > y };
+    let sideways = if follows(way, q, q.ax / q.grown) != follows(way, q, q.ay / q.grown) { follows(way, q, q.ax / q.grown) } else { x > y };
     (((if sideways { x } else { y } / way.span(metres)).ceil() as usize).max(1), sideways)
 }
 
@@ -1056,7 +1071,7 @@ fn cuts(way: &Way, q: &CardQuad, metres: f32) -> (usize, bool) {
 /// would be so far from the stem that they stretch when it bends.
 fn ribbon(way: &Way, points: &[Vec3], q: &CardQuad, (cuts, sideways): (usize, bool), most: usize) -> Strips {
     let (long, wide) = if sideways { (q.ax / q.grown, q.ay / q.grown) } else { (q.ay / q.grown, q.ax / q.grown) };
-    if !way.beside(long) {
+    if !follows(way, q, long) {
         return Strips::flat(cuts, sideways);
     }
     let side = |p: Vec3| (p - q.center).dot(wide) / wide.length_squared();

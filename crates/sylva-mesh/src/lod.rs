@@ -105,7 +105,8 @@ fn snap_vertices(m: &mut MeshData, step: f32) {
 pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::SpeciesRecipe>, sky: &crate::sky::Measured) -> LodSet {
     // Plants made of a few unique meshes decimate directly; instanced canopies become cards.
     let patch = asset.graph.patch.is_some();
-    let direct = (asset.graph.organs.len() <= 64 && !patch) || asset.prototypes.is_empty();
+    // More blades than the nearest level has triangles for would mostly vanish, so those become cards too.
+    let direct = asset.prototypes.is_empty() || (asset.graph.organs.len() <= 64 && !patch && 2 * crate::cards::blade_count(asset) <= DIRECT_MAX[0]);
     let src = SourceTextures::new(asset);
     let bounds = crate::impostor::measure_bounds(asset);
     let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset, &bounds) };
@@ -498,13 +499,16 @@ fn append_placed(dst: &mut MeshData, src: &MeshData, xf: Mat4, how: Placed, mat_
     dst.indices.extend(src.indices.iter().map(|&idx| idx + base));
 }
 
+/// Triangles at most for each level of a plant that is simplified as one mesh.
+const DIRECT_MAX: [usize; 4] = [32_000, 20_000, 11_000, 4_800];
+
 /// LOD0-LOD3 for plants modelled as one mesh (ferns, shrubs, flowers, grasses, palms, fungi, succulents,
 /// deadwood): real geometry simplified by `simplify_chain`, no cards.
 fn build_specialized_lod_chain(asset: &GeneratedAsset) -> Vec<LodLevel> {
     let full = whole_mesh(asset);
     let n = full.triangle_count();
     let cap = |pct: usize, max: usize| (n * pct / 100).max(60).min(max);
-    let budgets = [cap(100, 32_000), cap(58, 20_000), cap(34, 11_000), cap(18, 4_800)];
+    let budgets = [cap(100, DIRECT_MAX[0]), cap(58, DIRECT_MAX[1]), cap(34, DIRECT_MAX[2]), cap(18, DIRECT_MAX[3])];
     let names = [("LOD0", 0.0), ("LOD1", 0.28), ("LOD2", 0.52), ("LOD3", 0.72)];
     crate::simplify::simplify_chain(&full, &budgets)
         .into_iter()

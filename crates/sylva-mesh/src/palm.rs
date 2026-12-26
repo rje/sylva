@@ -4,6 +4,7 @@ use crate::parts::{Plant, Row, along, flake, lamina, shell, withered};
 use glam::{Mat3, Quat, Vec2, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::{PI, TAU};
+use sylva_core::wind::Stem;
 use sylva_core::{
     BranchRole, BranchTable, LineageRng, MeshData, PalmBlade, PalmForm, PalmFruit, PlantGraph, PrototypeMesh, Season, SpeciesRecipe,
 };
@@ -91,8 +92,8 @@ pub fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft:
         .map(|i| leaf.build(&stages[i / kinds], &mut root.child(i as u32, 0xF20D).rng(1)))
         .collect();
     let mut leaves = Vec::new();
-    for (i, (wood, foliage, accent)) in built.into_iter().enumerate() {
-        leaves.push(plant.part(stages[i / kinds].name, wood, foliage, accent));
+    for (i, (stem, [wood, foliage, accent])) in built.into_iter().enumerate() {
+        leaves.push(plant.stem(stages[i / kinds].name, stem, wood, foliage, accent));
     }
 
     let n = (5.0 + (recipe.own("green_fronds", form.leaves) - 5.0) * leafy).round().max(4.0) as usize;
@@ -426,8 +427,8 @@ struct Leaf<'a> {
 }
 
 impl Leaf<'_> {
-    /// Stalk, blade, and what else is on it.
-    fn build(&self, stage: &Stage, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
+    /// The line it bends along, then stalk, blade, and what else is on it.
+    fn build(&self, stage: &Stage, rng: &mut LineageRng) -> (Stem, [MeshData; 3]) {
         match self.form.blade {
             PalmBlade::Feather => self.feather(stage, rng),
             PalmBlade::Fan => self.fan(stage, rng),
@@ -439,6 +440,19 @@ impl Leaf<'_> {
         let clasp = (-(s / (0.17 * self.size)).powf(1.4)).exp();
         let [foot, mid] = self.form.stalk_width.map(|w| 0.5 * w * self.size);
         [mix(mid, foot, clasp), mid * 0.75 + (foot - mid) * 0.22 * clasp]
+    }
+
+    /// What the wind bends: the stalk, and all of the leaf's area beyond `bare`.
+    fn stem(&self, line: Vec<Vec3>, len: f32, bare: f32, tip: f32) -> Stem {
+        let n = line.len();
+        let t = |i: usize| i as f32 / (n - 1) as f32;
+        let thick = |t: f32| self.girth(t * len)[1] * (1.0 - (1.0 - tip) * ((t - bare) / (1.0 - bare)).clamp(0.0, 1.0));
+        Stem {
+            radius: (0..n).map(|i| thick(t(i)).max(0.0012)).collect(),
+            leaves: (0..n).map(|i| if t(i) > bare { 1.0 } else { 0.0 }).collect(),
+            line,
+            fan: false,
+        }
     }
 
     /// The stalk along `pts`, narrowing to `tip` of its width beyond `bare`, a share of its length.
@@ -461,7 +475,7 @@ impl Leaf<'_> {
         beam(m, &line, Vec3::X, if self.draft { 6 } else { 10 }, 0, CLEAR, half, color);
     }
 
-    fn feather(&self, stage: &Stage, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
+    fn feather(&self, stage: &Stage, rng: &mut LineageRng) -> (Stem, [MeshData; 3]) {
         let (mut wood, mut blade) = (MeshData::default(), MeshData::default());
         let form = self.form;
         let len = self.petiole + self.blade;
@@ -511,7 +525,9 @@ impl Leaf<'_> {
                 let side = (d - dir * d.dot(dir)).normalize_or(up);
                 let flat = dir.cross(side);
                 let up = if flat.dot(up) < 0.0 { -flat } else { flat };
-                let mut rows = vec![Row { at: p, side, up, left: half * 0.45, right: half * 0.45 }];
+                // It sits on the flank of the midrib.
+                let flank = 0.8 * self.girth(t * len)[0] * (1.0 - 0.87 * ((t - bare) / (1.0 - bare)).clamp(0.0, 1.0));
+                let mut rows = vec![Row { at: p + x * (sign * flank), side, up, left: half * 0.45, right: half * 0.45 }];
                 hang(&mut rows, dir, l, steps, droop, self.floor, |v| half * (0.45 + 0.55 * smooth(v / 0.18)) * (1.0 - v.powf(2.4)));
                 let shade = rng.range(0.90, 1.10);
                 let dry_tip = stage.wither * rng.range(0.6, 1.4) * (0.4 + 0.8 * u);
@@ -526,10 +542,10 @@ impl Leaf<'_> {
                 lamina(&mut blade, &rows, fold, 1, color, |v| t * 0.6 + 0.12 * v);
             }
         }
-        (wood, blade, MeshData::default())
+        (self.stem(pts, len, bare, 0.13), [wood, blade, MeshData::default()])
     }
 
-    fn fan(&self, stage: &Stage, rng: &mut LineageRng) -> (MeshData, MeshData, MeshData) {
+    fn fan(&self, stage: &Stage, rng: &mut LineageRng) -> (Stem, [MeshData; 3]) {
         let (mut wood, mut blade, mut extra) = (MeshData::default(), MeshData::default(), MeshData::default());
         let form = self.form;
         let dry = stage.wither >= 1.0;
@@ -601,8 +617,13 @@ impl Leaf<'_> {
             };
             lamina(&mut blade, &rows, fold, 1, color, |v| 0.5 + 0.4 * v * v);
         }
+        // The stalk bends. The blade is stiff and goes along with its end.
+        let mut stem = self.stem(pts.clone(), len, bare, 0.18);
+        let last = stem.leaves.len() - 1;
+        stem.leaves[..last].fill(0.0);
+        stem.leaves[last] = 1.0;
         if self.draft {
-            return (wood, blade, extra);
+            return (stem, [wood, blade, extra]);
         }
         let threads = if dry { 0.0 } else { self.threads };
         for _ in 0..threads as usize {
@@ -642,7 +663,7 @@ impl Leaf<'_> {
                 }
             }
         }
-        (wood, blade, extra)
+        (stem, [wood, blade, extra])
     }
 }
 
@@ -1122,7 +1143,7 @@ mod tests {
                 draft: false,
             };
             let stage = Stage { name: "", rise: 0.2, open: 1.0, wither: 0.0, bright: 1.0 };
-            let (wood, foliage, _) = leaf.build(&stage, &mut LineageRng::new(7));
+            let (_, [wood, foliage, _]) = leaf.build(&stage, &mut LineageRng::new(7));
             assert!(wood.positions.iter().any(|p| p.length() < 0.001));
             assert!(foliage.triangle_count() > 500);
             assert!(foliage.positions.iter().all(|p| p.is_finite() && p.y > -0.25));
