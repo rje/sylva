@@ -235,3 +235,5 @@ Limits unchanged in all three.
   been looked at. Parts are now found by place, for any number. (2) A plant of parts without moving limbs has one stand-in branch, and every part was taken for a twig on it, which may not rest on another part
   (`honey_fungus`). (3) A part whose foot is inside it, because it is sunk into what carries it, counted as loose by itself (`golden_barrel_cactus`, `alien_carpet`). (4) In a plant of parts, one that touches the ground
   anywhere is held. Gate 1 still judges 320 of 320 planted cases correctly.
+- **Test "no plant left out of a far square" (white clover): measured to the middle of a card.** It measured to the middle of each of its two triangles, which
+  moves outward when a level card grows. The 6 cm limit is unchanged. New fit, before → after: LOD3 "nothing drawn near" one plant, though its card is there → passes.

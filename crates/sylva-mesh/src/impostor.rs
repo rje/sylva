@@ -100,7 +100,7 @@ pub(crate) fn bake_impostor(
     // Light from the plant itself, one colour for each of `light::LOOKS`.
     shine: &[Vec3],
     // The same region by region.
-    glows: &Glows,
+    (glows, plant): (&Glows, &light::Texels),
     scene: &Scene,
 ) -> ImpostorSet {
     let crown = CrownField::measure(asset);
@@ -175,7 +175,8 @@ pub(crate) fn bake_impostor(
     let ((mut summer, depths), seen) = render(false);
     // What was drawn also casts the shadows.
     let solid = card_tex.as_ref().map(|(m, t)| [Solid::new(&[&asset.skeleton_mesh]), Solid::cut_out(m, &t[0], CARD_ALPHA_CUTOFF)]);
-    let maps = SunMaps::new(b.center, b.radius, &suns(), match &solid {
+    let every_sun: Vec<Vec3> = suns().into_iter().chain(light::SCREEN.iter().flat_map(|(_, suns)| suns.map(light::sun_dir))).collect();
+    let maps = SunMaps::new(b.center, b.radius, &every_sun, match &solid {
         Some([wood, cards]) => vec![wood as &dyn Caster, cards],
         None => vec![scene as &dyn Caster],
     });
@@ -186,7 +187,7 @@ pub(crate) fn bake_impostor(
     let alpha = solve_alpha(&summer, cell, &b, &|d| covers(d, false));
     let gain = light_gain(shine, &summer, &sun, cell, &b, crown);
     fit_regions(glows, &mut summer, &sun, cell, &light::Stage { center: b.center, ..stage }, [0.0, asset.graph.height().max(0.1)], gain);
-    fit_tiles(&mut summer, &mut sun, &seen, cell, &b, gain, &maps);
+    fit_tiles(&mut summer, &mut sun, &seen, cell, &b, gain, plant, &maps);
     let maps = write_maps(asset, &summer, &sun, size, cell, &b, gain, &alpha);
 
     let seasonal = recipe.filter(|r| r.state == sylva_core::PlantState::Living && r.foliage.deciduous && !asset.prototypes.is_empty() && !org.is_empty());
@@ -290,29 +291,42 @@ fn points(gb: &GBuffer) -> Seen {
 /// texels of a whole view tend to miss in the same way: too dark under a high sun, or too bright seen from above. So each view gets
 /// a brightness and one more such line for all its texels, fitted together to what a screen shows: an impostor has less contrast than
 /// the plant, and with the same light it would look brighter.
-fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], seen: &[Seen], cell: usize, b: &Bounds, gain: (Vec3, f32, f32), maps: &SunMaps) {
+#[allow(clippy::too_many_arguments)]
+fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], seen: &[Seen], cell: usize, b: &Bounds, gain: (Vec3, f32, f32), plant: &light::Texels, maps: &SunMaps) {
     let (step, suns) = ((cell / SHOWN).max(1), suns());
     let sw = cell / step;
     let small: Vec<_> = tiles.par_iter().map(|t| shrink(t, cell, step)).collect();
+    // What a screen shows of what a view was drawn from.
+    let shows = |k: usize, sun: Vec3| {
+        let view = cell_frame(k % GRID, k / GRID).2;
+        let mut pixels = vec![[(0.0f32, 0.0f32); 2]; SHOWN * SHOWN];
+        for (j, (i, q, p)) in seen[k].iter().enumerate() {
+            let off = p.surface * (light::STEP * b.radius * p.surface.dot(sun).signum());
+            let lit = if maps.blocks(*q + off + b.center, sun) { 0.0 } else { 1.0 };
+            let sent = light::shade(&light::Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: lit, sky: p.sky }, view, sun);
+            let to = &mut pixels[*i as usize][j % 2];
+            *to = (to.0 + light::luma(sent.total()), to.1 + 1.0);
+        }
+        // A pixel shows the mean of many more points than are looked at here. Few points overstate the contrast, twice as much
+        // with half of them, so the difference between half and all is taken off once more.
+        let mean = |(sum, n): (f32, f32)| light::shown(sum / n.max(1.0)).0 * n;
+        pixels.iter().map(|[a, b]| 2.0 * mean((a.0 + b.0, a.1 + b.1)) - mean(*a) - mean(*b)).sum::<f32>() / seen[k].len().max(1) as f32
+    };
+    // The views are drawn from cards, which are not quite as bright as the plant. By how much is known for three heights of the eye.
+    let real = plant.shown(SHOWN, Vec2::X);
+    let mut looks = real.iter();
+    let short = light::SCREEN.map(|((col, row), suns)| {
+        let more = suns.map(|s| looks.next().unwrap() / shows(row * GRID + col, light::sun_dir(s)).max(1e-3));
+        (cell_frame(col, row).2.y, (more[0] + more[1]) * 0.5)
+    });
+    let brighter = |y: f32| {
+        let i = usize::from(y > short[1].0);
+        let ((y0, a), (y1, b)) = (short[i], short[i + 1]);
+        a + (b - a) * ((y - y0) / (y1 - y0)).clamp(0.0, 1.0)
+    };
     tiles.par_iter_mut().zip(reaches).enumerate().for_each(|(k, (tile, reached))| {
         let (right, up, view) = cell_frame(k % GRID, k / GRID);
-        let want: Vec<f32> = suns
-            .iter()
-            .map(|&sun| {
-                let mut pixels = vec![[(0.0f32, 0.0f32); 2]; SHOWN * SHOWN];
-                for (j, (i, q, p)) in seen[k].iter().enumerate() {
-                    let off = p.surface * (light::STEP * b.radius * p.surface.dot(sun).signum());
-                    let lit = if maps.blocks(*q + off + b.center, sun) { 0.0 } else { 1.0 };
-                    let sent = light::shade(&light::Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: lit, sky: p.sky }, view, sun);
-                    let to = &mut pixels[*i as usize][j % 2];
-                    *to = (to.0 + light::luma(sent.total()), to.1 + 1.0);
-                }
-                // A pixel shows the mean of many more points than are looked at here. Few points overstate the contrast, twice as much
-                // with half of them, so the difference between half and all is taken off once more.
-                let mean = |(sum, n): (f32, f32)| light::shown(sum / n.max(1.0)).0 * n;
-                pixels.iter().map(|[a, b]| 2.0 * mean((a.0 + b.0, a.1 + b.1)) - mean(*a) - mean(*b)).sum::<f32>() / seen[k].len().max(1) as f32
-            })
-            .collect();
+        let want: Vec<f32> = suns.iter().map(|&sun| brighter(view.y) * shows(k, sun)).collect();
         // For each texel its share, its sun map, and what it sends under each sun: body and gloss without the sun, and what the sun adds.
         let mut texels = Vec::new();
         for (i, p) in small[k].iter().enumerate() {

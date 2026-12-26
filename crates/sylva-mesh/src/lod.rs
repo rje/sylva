@@ -145,7 +145,7 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         let [lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss] = atlas.map_or_else(Default::default, |a| [a.albedo, a.normal, a.orm, a.sss].map(Some));
         return LodSet { levels, lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss, uses_alpha_cards, ..Default::default() };
     }
-    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, &glows, &sky.scene);
+    let imp = bake_impostor(asset, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, (&glows, &fine), &sky.scene);
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
         None => (None, None, None, None, None),
@@ -422,11 +422,11 @@ fn fit_regions(stage: &Stage, height: f32, (glows, plant): (&Glows, &Texels), px
     // `px` is twice the size on screen.
     let gain = stage.texels(px, &|gb| draw(gb, parts), blocked, &|p| wood_too || p.foliage > 0.5).gain(plant, px / 2);
     if std::env::var_os("SYLVA_LOD_LIGHT").is_some() {
-        eprintln!("  {px} px: {gain:.3} times the light to look as bright");
+        eprintln!("  {px} px: {:.3} times the light to look as bright, {:.3} where it faces up", gain.x, gain.x + gain.y);
     }
     for m in parts.iter_mut() {
-        for (c, _) in m.colors.iter_mut().zip(&m.mat_ids).filter(|(_, mat)| wood_too || **mat == 1) {
-            *c = (*c * gain).min(Vec3::splat(4.2));
+        for ((c, _), n) in m.colors.iter_mut().zip(&m.mat_ids).zip(&m.normals).filter(|((_, mat), _)| wood_too || **mat == 1) {
+            *c = (*c * (gain.x + gain.y * n.y.abs())).min(Vec3::splat(4.2));
         }
     }
 }

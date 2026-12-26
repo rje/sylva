@@ -1033,6 +1033,37 @@ fn true_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, px: usize, cards:
     views.iter().map(seen).sum::<f32>().max(1e-6)
 }
 
+/// How two coverages, from the side and from above, answer to the sizes of the upright and the level cards, all as logarithms.
+/// Leaves hide each other, so twice the area rarely shows twice as much; how much more it does show is learnt on the way.
+struct Response {
+    /// Change of (side, above) with each size.
+    slope: glam::Mat2,
+    last: Option<(Vec2, Vec2)>,
+}
+
+impl Default for Response {
+    fn default() -> Self {
+        Self { slope: glam::Mat2::from_diagonal(Vec2::splat(1.2)), last: None }
+    }
+}
+
+impl Response {
+    /// How to change the sizes `at`, where the coverages are `off`, to bring those to 0.
+    fn next(&mut self, at: Vec2, off: Vec2) -> Vec2 {
+        if let Some((a, o)) = self.last {
+            let (step, miss) = (at - a, off - o - self.slope * (at - a));
+            if step.length_squared() > 1e-6 {
+                self.slope += glam::Mat2::from_cols(miss * step.x, miss * step.y) * (1.0 / step.length_squared());
+            }
+        }
+        self.last = Some((at, off));
+        // Damped least squares: what hardly answers is hardly moved.
+        let turned = self.slope.transpose();
+        let held = turned * self.slope + glam::Mat2::from_diagonal(Vec2::splat(0.01));
+        (held.inverse() * (turned * -off)).clamp(Vec2::splat(-0.3), Vec2::splat(0.3))
+    }
+}
+
 /// Directions a crown's coverage is matched from.
 const SIDES: [Vec3; 3] = [Vec3::new(1.0, 0.08, 0.0), Vec3::new(-0.5885, 0.26, 0.8085), Vec3::new(-0.3073, 0.44, -0.9516)];
 /// Views well above the horizon.
@@ -1320,7 +1351,9 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let keep = ((n_org as f32 * frac) as usize).min(n_org);
         let occ_thr = 1.0 - frac;
         let max_grow = [1.4f32, 1.9, 2.6, 3.4][li];
-        let add_cards = |mesh: &mut MeshData, organs: &[usize], set: usize, planes: usize, grow: f32| {
+        // How far a card lies level, 0 to 1.
+        let level = |q: &CardQuad, xf: Mat4| (Mat3::from_mat4(xf).inverse().transpose() * q.normal).normalize_or(Vec3::Y).y.powi(2);
+        let add_cards = |mesh: &mut MeshData, organs: &[usize], set: usize, planes: usize, grow: f32, grow_level: f32| {
             for &oi in organs {
                 let pi = org.proto_id[oi].0 as usize;
                 let Some(p) = atlas.protos.get(pi) else { continue };
@@ -1336,6 +1369,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                 let skip = if planes == 1 && cards.len() > 1 { (org.lineage[oi].0 >> 7) as usize % 2 } else { 0 };
                 for (k, q) in cards.iter().enumerate().skip(skip).take(planes) {
                     let strips = folded((pi, set, k), q, metres(oi));
+                    let grow = grow + (grow_level - grow) * level(q, xf);
                     push_quad(mesh, q, &strips, xf, grow, color, bone, |p, on| placed.vertex(on.unwrap_or_else(|| ways[pi].at(p))));
                 }
             }
@@ -1349,8 +1383,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
                 let bone = (b0, p0, if b0 == p0 { 1.0 } else { 0.85 });
                 for (k, q) in atlas.protos[asset.prototypes.len() + g.template].sets[2].iter().enumerate() {
                     // On a body the third card lies across it. On a crown it depends on how each bough hangs.
-                    let level = (Mat3::from_mat4(g.xf).inverse().transpose() * q.normal).normalize_or(Vec3::Y).y.powi(2);
-                    let up = if crown { level } else if k == 2 { 1.0 } else { 0.0 };
+                    let up = if crown { level(q, g.xf) } else if k == 2 { 1.0 } else { 0.0 };
                     push_quad(mesh, q, &one, g.xf, grow + (grow_across - grow) * up, reference * g.tint, bone, |_, _| g.held);
                 }
             }
@@ -1360,7 +1393,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let bark_only = mesh.clone();
         if li == 0 {
             let mut full = mesh.clone();
-            add_cards(&mut full, &order, 0, usize::MAX, 1.0);
+            add_cards(&mut full, &order, 0, usize::MAX, 1.0, 1.0);
             let (lo, hi) = full.bounds();
             frame = ((lo + hi) * 0.5, (hi - lo).length() * 0.5);
             target = true_coverage(asset, frame.0, frame.1, 900, !crown, &SIDES);
@@ -1379,7 +1412,7 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
             if grouped {
                 add_boughs(&mut mesh, grow, grow);
             } else {
-                add_cards(&mut mesh, &order[..keep], choice.0, choice.1, grow);
+                add_cards(&mut mesh, &order[..keep], choice.0, choice.1, grow, grow);
             }
             // The boughs of a crown are matched below, from the side and from above at once.
             if round == 3 || (grouped && crown) {
@@ -1402,28 +1435,34 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
             }
             grow = next;
         }
-        if grouped {
-            // What lies level is most of what one sees from above, and nearly nothing from the side.
-            let (mut across, mut best) = (grow, (f32::MAX, mesh.clone()));
-            for round in 0..5 {
-                let above = level_coverage(&mesh, &tex, frame.0, frame.1, px, !crown, &ABOVE) / high;
-                let side = if crown { tree_coverage(&mesh, &tex, frame.0, frame.1, px, false) / target } else { 1.0 };
-                let off = (above - 1.0).abs().max((side - 1.0).abs());
-                // Very thin things come and go with the size, so the last try need not be the best.
-                if off < best.0 {
-                    best = (off, mesh);
-                }
-                if off < 0.02 {
-                    break;
-                }
-                let step = -0.8 / (1.0 + 0.5 * round as f32);
-                across = (across * above.powf(step)).clamp(0.8, 1.9);
-                grow = (grow * side.powf(step)).clamp(0.8, 1.35);
-                mesh = bark_only.clone();
-                add_boughs(&mut mesh, grow, across);
+        // What lies level is most of what one sees from above, and nearly nothing from the side.
+        let (mut across, mut best, mut turn) = (grow, (f32::MAX, mesh.clone()), Response::default());
+        for _ in 0..6 {
+            let want = if li == 0 { near } else { [target, high] };
+            let shows = |views: &[Vec3], want: f32| level_coverage(&mesh, &tex, frame.0, frame.1 * zoom, px, !crown, views) / want;
+            let above = shows(&ABOVE, want[1]);
+            let side = if crown || !grouped { shows(&SIDES, want[0]) } else { 1.0 };
+            let off = (above - 1.0).abs().max((side - 1.0).abs());
+            // Very thin things come and go with the size, so the last try need not be the best.
+            // Two sizes far apart make odd leaves, so they have to earn it.
+            let cost = off + 0.05 * (across / grow).ln().abs();
+            if cost < best.0 {
+                best = (cost, mesh);
             }
-            mesh = best.1;
+            if off < 0.03 {
+                break;
+            }
+            let most = if grouped { [1.35, 1.9] } else { [max_grow, max_grow.max(1.9)] };
+            let by = turn.next(Vec2::new(grow.ln(), across.ln()), Vec2::new(side.ln(), above.ln()));
+            (grow, across) = ((grow * by.x.exp()).clamp(0.8, most[0]), (across * by.y.exp()).clamp(0.8, most[1]));
+            mesh = bark_only.clone();
+            if grouped {
+                add_boughs(&mut mesh, grow, across);
+            } else {
+                add_cards(&mut mesh, &order[..keep], choice.0, choice.1, grow, across);
+            }
         }
+        mesh = best.1;
         // Rounding can leave a level one organ over budget; never exceed what we promise.
         if mesh.indices.len() / 3 > budget {
             mesh.indices.truncate(budget * 3);
@@ -1431,4 +1470,20 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         levels.push(LodLevel { name: format!("LOD{li}"), target_tris: budget, occ_threshold: occ_thr, mesh });
     }
     levels
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sizes_are_found_when_leaves_hide_each_other() {
+        // Coverages that answer weakly to the sizes, each a little to the other one too.
+        let shows = |s: Vec2| Vec2::new(0.07 + 0.5 * s.x + 0.1 * s.y, -0.09 + 0.1 * s.x + 0.3 * s.y);
+        let (mut at, mut fit) = (Vec2::ZERO, Response::default());
+        for _ in 0..6 {
+            at += fit.next(at, shows(at));
+        }
+        assert!(shows(at).abs().max_element() < 0.02, "{at} {}", shows(at));
+    }
 }
