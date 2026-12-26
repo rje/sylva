@@ -63,6 +63,7 @@ pub struct SourceTextures {
     accent_a: MipTex,
     accent_n: MipTex,
     accent_o: MipTex,
+    accent_through: f32,
 }
 
 impl SourceTextures {
@@ -79,6 +80,7 @@ impl SourceTextures {
             accent_a: MipTex::colour(&t.accent_albedo),
             accent_n: MipTex::new(&t.accent_normal),
             accent_o: MipTex::new(&t.accent_orm),
+            accent_through: asset.accent_through(),
         }
     }
 
@@ -92,6 +94,7 @@ impl SourceTextures {
             tint_range: (0.025, 4.5),
             alpha_cut: 0.0,
             is_foliage: false,
+            through: 0.0,
             two_sided: false,
             default_rough: asset.bark_roughness,
         }
@@ -107,6 +110,7 @@ impl SourceTextures {
             tint_range: (0.2, 4.2),
             alpha_cut: 0.0,
             is_foliage: true,
+            through: 0.0,
             two_sided: true,
             default_rough: asset.leaf_roughness,
         }
@@ -122,6 +126,7 @@ impl SourceTextures {
             tint_range: (0.0, 4.0),
             alpha_cut: 0.0,
             is_foliage: false,
+            through: self.accent_through,
             two_sided: true,
             default_rough: 0.75,
         }
@@ -766,7 +771,7 @@ pub fn bake_card_atlas(asset: &GeneratedAsset, src: &SourceTextures, counts: [us
                 orm.data[i] = unorm_u8(p.ao);
                 orm.data[i + 1] = unorm_u8(p.rough);
                 orm.data[i + 2] = 0;
-                sss.data[i..i + 3].fill(unorm_u8(if sparse { SPARSE } else { p.sss * p.foliage }));
+                sss.data[i..i + 3].fill(unorm_u8(if sparse { SPARSE } else { p.sss * p.thin }));
                 covered[(y + PAD) * rect.2 + x + PAD] = true;
             }
         }
@@ -804,7 +809,7 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
     let solid = BakeMaterial {
         albedo: None, normal: None, orm: None, sss: None,
         tint_ref: Vec3::ONE, tint_range: (0.0, 1.0), alpha_cut: 0.0,
-        is_foliage: true, two_sided: true, default_rough: 0.5,
+        is_foliage: true, through: 0.7, two_sided: true, default_rough: 0.5,
     };
     let measure = |pi: usize, draw: &dyn Fn(&mut GBuffer)| -> f32 {
         let (center, r) = (subjects[pi].center, subjects[pi].radius);

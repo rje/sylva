@@ -51,7 +51,7 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
         .collect();
     let plain = BakeMaterial {
         albedo: None, normal: None, orm: None, sss: None, tint_ref: Vec3::ONE, tint_range: (0.0, 1.0), alpha_cut: 0.0,
-        is_foliage: false, two_sided: false, default_rough: 0.5,
+        is_foliage: false, through: 0.0, two_sided: false, default_rough: 0.5,
     };
     let tiles: Vec<_> = charts
         .par_iter()
@@ -130,7 +130,7 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
                 }
                 out.normal.data[i..i + 3].copy_from_slice(&n.to_array().map(unorm_u8));
                 out.orm.data[i..i + 3].copy_from_slice(&[unorm_u8(p.ao), unorm_u8(p.rough), 0]);
-                out.sss.data[i..i + 3].fill(unorm_u8(p.sss * p.foliage));
+                out.sss.data[i..i + 3].fill(unorm_u8(p.sss * p.thin));
                 covered[(y + PAD) * rect.2 + x + PAD] = true;
             }
         }

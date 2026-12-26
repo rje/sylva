@@ -38,6 +38,48 @@ pub struct MeshData {
 }
 
 impl MeshData {
+    /// Area of the parts of one material that are open sheets, with their mean colour, and area of all its parts. What closes round itself faces every way, and its
+    /// faces cancel out; those of a sheet add up.
+    fn sheets(&self, mat: u8) -> (f32, Vec3, f32) {
+        fn root(up: &mut [u32], mut x: u32) -> u32 {
+            while up[x as usize] != x {
+                up[x as usize] = up[up[x as usize] as usize];
+                x = up[x as usize];
+            }
+            x
+        }
+        let tris: Vec<[u32; 3]> = self.indices.as_chunks::<3>().0.iter().filter(|t| self.mat_ids[t[0] as usize] == mat).copied().collect();
+        if tris.is_empty() {
+            return (0.0, Vec3::ZERO, 0.0);
+        }
+        // Points at one place are one point, however often the surface is cut there.
+        let mut place = std::collections::HashMap::new();
+        let mut up: Vec<u32> = (0..self.positions.len() as u32).collect();
+        for &i in tris.iter().flatten() {
+            let first = *place.entry(self.positions[i as usize].to_array().map(f32::to_bits)).or_insert(i);
+            let (a, b) = (root(&mut up, first), root(&mut up, i));
+            up[b as usize] = a;
+        }
+        for t in &tris {
+            let a = root(&mut up, t[0]);
+            for &o in &t[1..] {
+                let b = root(&mut up, o);
+                up[b as usize] = a;
+            }
+        }
+        let mut parts = std::collections::HashMap::<u32, (Vec3, f32, Vec3)>::new();
+        for t in &tris {
+            let [a, b, c] = t.map(|i| self.positions[i as usize]);
+            let face = (b - a).cross(c - a) * 0.5;
+            let part = parts.entry(root(&mut up, t[0])).or_default();
+            part.0 += face;
+            part.1 += face.length();
+            part.2 += t.iter().map(|i| self.colors[*i as usize]).sum::<Vec3>() * (face.length() / 3.0);
+        }
+        let thin = parts.values().filter(|p| p.0.length() > 0.4 * p.1).fold((0.0, Vec3::ZERO), |(a, c), p| (a + p.1, c + p.2));
+        (thin.0, thin.1 / thin.0.max(1e-12), parts.values().map(|p| p.1).sum())
+    }
+
     /// Compute orthogonal vertex tangents (`xyz` = tangent direction, `w` = bitangent sign)
     /// from positions, normals, and UVs for game-engine / OpenUSD `primvars:tangents`.
     pub fn compute_tangents(&self) -> Vec<Vec4> {
@@ -260,6 +302,9 @@ pub struct LodLevel {
 /// little blue. The renderer, the baker and the exporters share it.
 pub const LEAF_THROUGH: Vec3 = Vec3::new(0.8, 1.0, 0.4);
 
+/// The same for petals, whose own colour passes unchanged.
+pub const PETAL_THROUGH: f32 = 0.6;
+
 /// What a surface's point colours are measured against. Very dark references are lifted, or the ratio would explode.
 pub fn tint_reference(base: Vec3) -> Vec3 {
     base.max(Vec3::splat(0.025))
@@ -457,6 +502,25 @@ pub struct GeneratedAsset {
 }
 
 impl GeneratedAsset {
+    /// Light the accent material passes, against what it reflects: [`PETAL_THROUGH`] on plants where a good part of it is thin sheets,
+    /// such as petals, and 0 where it is fruit, cones or caps. On a plant with both, what is solid stands in its own shadow.
+    pub fn accent_through(&self) -> f32 {
+        if self.petal_color().is_some() { PETAL_THROUGH } else { 0.0 }
+    }
+
+    /// Mean point colour of the thin sheets in the accent material, if there are enough of them to count as petals.
+    pub fn petal_color(&self) -> Option<Vec3> {
+        const THIN: f32 = 0.05;
+        let (mut sheets, mut color, mut all) = (0.0, Vec3::ZERO, 0.0);
+        for m in self.prototypes.iter().map(|p| &p.accent).chain([&self.skeleton_mesh]) {
+            let (thin, own, area) = m.sheets(2);
+            color += own * thin;
+            sheets += thin;
+            all += area;
+        }
+        (sheets > THIN * all).then(|| color / sheets)
+    }
+
     /// From the lowest point to the highest, everything included.
     pub fn drawn_height(&self) -> f32 {
         let (lo, hi) = self.drawn_bounds();

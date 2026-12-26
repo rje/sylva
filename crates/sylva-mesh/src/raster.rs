@@ -125,6 +125,8 @@ pub struct BakeMaterial<'a> {
     pub tint_range: (f32, f32),
     pub alpha_cut: f32,
     pub is_foliage: bool,
+    /// Light passed where there is no `sss` map, against what is reflected.
+    pub through: f32,
     pub two_sided: bool,
     pub default_rough: f32,
 }
@@ -146,6 +148,8 @@ pub struct GSample {
     pub rough: f32,
     pub sss: f32,
     pub foliage: f32,
+    /// 1 on what passes light: leaves and petals.
+    pub thin: f32,
 }
 
 const EMPTY: GSample = GSample {
@@ -159,6 +163,7 @@ const EMPTY: GSample = GSample {
     rough: 0.8,
     sss: 0.0,
     foliage: 0.0,
+    thin: 0.0,
 };
 
 /// Orthographic view: `fwd` points from the object towards the camera.
@@ -321,6 +326,8 @@ pub struct Resolved {
     pub rough: f32,
     pub sss: f32,
     pub foliage: f32,
+    /// 1 on what passes light: leaves and petals.
+    pub thin: f32,
 }
 
 impl GBuffer {
@@ -464,8 +471,9 @@ impl GBuffer {
                         turned: mat.two_sided && area > 0.0,
                         ao: orm.x,
                         rough: orm.y,
-                        sss: mat.sss.map_or(if mat.is_foliage { 0.7 } else { 0.0 }, |t| t.data(st, lod).x),
+                        sss: mat.sss.map_or(mat.through, |t| t.data(st, lod).x),
                         foliage: if mat.is_foliage { 1.0 } else { 0.0 },
+                        thin: if mat.is_foliage || mat.through > 0.0 { 1.0 } else { 0.0 },
                     };
                 }
             }
@@ -515,7 +523,7 @@ impl GBuffer {
             for x in 0..w {
                 let mut acc = Resolved {
                     coverage: 0.0, albedo: Vec3::ZERO, normal: Vec3::ZERO, coherence: 1.0, z: 0.0,
-                    ao: 0.0, rough: 0.0, sss: 0.0, foliage: 0.0,
+                    ao: 0.0, rough: 0.0, sss: 0.0, foliage: 0.0, thin: 0.0,
                 };
                 let mut n = 0.0f32;
                 for sy in 0..ss {
@@ -530,6 +538,7 @@ impl GBuffer {
                             acc.rough += p.rough;
                             acc.sss += p.sss;
                             acc.foliage += p.foliage;
+                            acc.thin += p.thin;
                         }
                     }
                 }
@@ -548,6 +557,7 @@ impl GBuffer {
                     rough: acc.rough * k,
                     sss: acc.sss * k,
                     foliage: acc.foliage * k,
+                    thin: acc.thin * k,
                 }));
             }
         }

@@ -901,9 +901,9 @@ impl SylvaRenderer {
         let bark_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&asset.textures.bark_albedo, &asset.textures.bark_normal, &asset.textures.bark_orm, &white_sss]);
         let foliage_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&asset.textures.leaf_albedo, &asset.textures.leaf_normal, &asset.textures.leaf_orm, &asset.textures.leaf_sss]);
         let t = &asset.textures;
-        let mut white = ImageBuf::new(1, 1);
-        white.set_rgba(0, 0, 255, 255, 255, 255);
-        let accent_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&t.accent_albedo, &t.accent_normal, &t.accent_orm, &white]);
+        let mut through = ImageBuf::new(1, 1);
+        through.data[..3].fill((asset.accent_through() * 255.0).round() as u8);
+        let accent_bind = upload_material_bg(&self.device, &self.queue, &self.mat_bgl, &self.mat_sampler, [&t.accent_albedo, &t.accent_normal, &t.accent_orm, &through]);
 
         let (m_pos, use_scale_rod, _) = scale_reference(&asset.graph);
         let m_mat = Mat4::from_translation(m_pos);

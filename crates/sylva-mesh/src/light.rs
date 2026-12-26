@@ -90,11 +90,8 @@ pub(crate) fn shade(s: &Lit, view: Vec3, to_sun: Vec3) -> Sent {
     let gloss = sky_light(mirrored).max(Vec3::ZERO) * (skin * open);
 
     let reflected = s.albedo * (1.0 - skin) * (sky_light(n.y) * open + sun * mean_sun(n, to_sun));
-    let through = if s.foliage > 0.5 {
-        s.albedo * sylva_core::LEAF_THROUGH * s.sss * (sky_light(-n.y) * behind + sun * mean_sun(-n, to_sun))
-    } else {
-        Vec3::ZERO
-    };
+    let tint = if s.foliage > 0.5 { sylva_core::LEAF_THROUGH } else { Vec3::ONE };
+    let through = s.albedo * tint * s.sss * (sky_light(-n.y) * behind + sun * mean_sun(-n, to_sun));
     Sent { reflected, through, shine: glint + gloss }
 }
 

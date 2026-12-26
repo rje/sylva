@@ -145,6 +145,7 @@ pub(crate) fn bake_impostor(
                 tint_range: (0.2, 4.2),
                 alpha_cut: CARD_ALPHA_CUTOFF,
                 is_foliage: true,
+                through: 0.0,
                 two_sided: true,
                 default_rough: asset.leaf_roughness,
             };
@@ -396,7 +397,7 @@ fn light_gain(want: &[Vec3], tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec
                 // The shader takes a texel for leaf or for wood by its transmission.
                 let at = |i: usize| ((i as f32 + 0.5) / sw as f32 * 2.0 - 1.0) * b.radius;
                 let here = right * at(i % sw) - up * at(i / sw) + view * p.z;
-                let mask = p.sss * p.foliage;
+                let mask = p.sss * p.thin;
                 let s = light::Lit {
                     albedo: p.albedo, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: mask,
                     foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: 1.0, sky: [1.0; 2],
@@ -415,7 +416,7 @@ fn light_gain(want: &[Vec3], tiles: &[Vec<Option<Resolved>>], reaches: &[Vec<Vec
         .collect();
     let bright: Vec<f32> = want.iter().map(|w| light::luma(*w)).collect();
     // The runtime blends the points three views hit. In loose foliage that is no real surface, so its depth says nothing.
-    let most = light::headroom(small.iter().flatten().flatten().map(|p| p.sss * p.foliage)).min(1.8);
+    let most = light::headroom(small.iter().flatten().flatten().map(|p| p.sss * p.thin)).min(1.8);
     let shares: &[f32] = if crown.is_some() { &[0.0] } else { &[0.0, 0.5, 1.0] };
     shares
         .iter()
@@ -471,7 +472,7 @@ fn fit_regions(glows: &Glows, tiles: &mut [Vec<Option<Resolved>>], reaches: &[Ve
                     }
                     let smooth = reach(s / c.max(1e-6), sun);
                     let sharp = if gain.2 > 0.0 { depth_reach(&small, sw, stage.radius, here, p.normal, sun) } else { 0.0 };
-                    let mask = p.sss * p.foliage;
+                    let mask = p.sss * p.thin;
                     let lit = light::Lit {
                         albedo: p.albedo * gain.0, normal: p.normal * p.coherence, ao: p.ao, rough: p.rough, sss: (mask * gain.1).min(1.0),
                         foliage: if mask > 0.25 { 1.0 } else { 0.0 }, sun: smooth + (sharp - smooth) * gain.2, sky: [1.0; 2],
@@ -519,7 +520,7 @@ fn shrink(tile: &[Option<Resolved>], w: usize, k: usize) -> Vec<Option<Resolved>
                     sum += c;
                     let a = acc.get_or_insert(Resolved {
                         coverage: 0.0, albedo: Vec3::ZERO, normal: Vec3::ZERO, coherence: 1.0, z: 0.0,
-                        ao: 0.0, rough: 0.0, sss: 0.0, foliage: 0.0,
+                        ao: 0.0, rough: 0.0, sss: 0.0, foliage: 0.0, thin: 0.0,
                     });
                     a.albedo += p.albedo * c;
                     a.normal += p.normal * (p.coherence * c);
@@ -528,6 +529,7 @@ fn shrink(tile: &[Option<Resolved>], w: usize, k: usize) -> Vec<Option<Resolved>
                     a.rough += p.rough * c;
                     a.sss += p.sss * c;
                     a.foliage += p.foliage * c;
+                    a.thin += p.thin * c;
                 }
             }
             acc.map(|mut a| {
@@ -542,6 +544,7 @@ fn shrink(tile: &[Option<Resolved>], w: usize, k: usize) -> Vec<Option<Resolved>
                 a.rough *= f;
                 a.sss *= f;
                 a.foliage *= f;
+                a.thin *= f;
                 a
             })
         })
@@ -801,7 +804,7 @@ fn write_maps(asset: &GeneratedAsset, tiles: &[Vec<Option<Resolved>>], reaches: 
         orm: assemble(size, cell, tiles, [200, unorm_u8(asset.leaf_roughness), 0, 255], |_, _, _, p| {
             [unorm_u8(p.ao), unorm_u8(p.rough), 0, 255]
         }),
-        sss: assemble(size, cell, tiles, [0, 0, 0, 255], |_, _, _, p| gray(p.sss * p.foliage * gain.1)),
+        sss: assemble(size, cell, tiles, [0, 0, 0, 255], |_, _, _, p| gray(p.sss * p.thin * gain.1)),
         sun: {
             let at = |k: usize, x: usize, y: usize| reaches[k][y * cell + x] * (0.5 / SUN_RANGE) + 0.5;
             let mut sun = assemble(size, cell, tiles, [128, 128, 128, 255], |k, x, y, _| {

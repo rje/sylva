@@ -601,7 +601,7 @@ fn build_manifest_json(
     let emitted_bone_count = if recipe.is_static { 0 } else { asset.graph.skeleton.len() };
     let impostor = sylva_core::impostor(asset, recipe).filter(|_| maps.atlas);
     let mut manifest = serde_json::json!({
-        "schema_version": "2.3",
+        "schema_version": "2.4",
         "species_id": asset.species_id,
         "display_name": asset.display_name,
         "family": recipe.family,
@@ -629,6 +629,8 @@ fn build_manifest_json(
         "lod_foliage_mode": if uses_alpha_cards { "alpha_cards" } else { "opaque_decimated_3d" },
         "lod_alpha_threshold": if uses_alpha_cards { sylva_core::ALPHA_CUTOFF } else { 0.0 },
         "has_accent": has_accent,
+        // Light petals pass, against what they reflect. 0 where the accent material is fruit, cones or caps.
+        "accent_through": if has_accent { asset.accent_through() } else { 0.0 },
         "deciduous": recipe.foliage.deciduous,
         "seasons": seasons_of(asset, recipe).iter().map(|s| s.as_str()).collect::<Vec<_>>(),
         "texture_res_bark": asset.textures.bark_albedo.width,

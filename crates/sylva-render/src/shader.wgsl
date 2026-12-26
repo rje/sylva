@@ -340,6 +340,8 @@ fn fs_main(in: VertOut, @builtin(front_facing) is_front: bool) -> @location(0) v
         ao = orm.r;
         rough = orm.g;
         n = perturb_normal(n, in.world_pos, in.uv, vec3<f32>(raw_n.x, -raw_n.y, raw_n.z), 1.0);
+        // One value for the whole material. What is solid stands in its own shadow, so only petals show it.
+        sss_mask = textureSample(sss_tex, mat_smp, in.uv).r;
     } else {
         // The exported coordinates only, as an engine would: stretched bark has to show here.
         let tex = textureSample(mat_tex, mat_smp, in.uv).rgb;
@@ -429,6 +431,8 @@ fn shade(albedo: vec3<f32>, n: vec3<f32>, v: vec3<f32>, ao: f32, sky: vec2<f32>,
     var lit = albedo * (1.0 - skin) * (sky_light(n.y) * open + sun * mean_sun(n, l)) + glint + gloss;
     if kind == 1 {
         lit += albedo * LEAF_THROUGH * sss_mask * (sky_light(-n.y) * ao * sky.y + sun * mean_sun(-n, l));
+    } else if kind == 2 {
+        lit += albedo * sss_mask * (sky_light(-n.y) * ao * sky.y + sun * mean_sun(-n, l));
     }
     return lit;
 }

@@ -1,7 +1,7 @@
 # Delivery contract
 
 What `sylva build` writes into a plant's folder. Written for someone who builds an importer and has not seen the code.
-Describes `schema_version` **2.3**.
+Describes `schema_version` **2.4**.
 
 - **Not engine-tested** marks what no engine has confirmed. Section 13 lists all of it.
 - "Share" means a number from 0 to 1.
@@ -62,7 +62,7 @@ An existing folder is not emptied. Files from an earlier build can remain. The m
 | `<species_id>.gltf`, `.bin` | `--gltf` | Detail levels |
 | `<species_id>_full.gltf`, `.bin` | `--gltf` | Full plant with instancing |
 | `textures/{bark,leaf,accent,lod_card}_base_color.png` | `--gltf` | Colour textures for glTF only. RGBA |
-| `textures/{leaf,lod_card}_transmission.png` | `--gltf`, has leaves or cards | Light through leaves, for glTF only. RGBA |
+| `textures/{leaf,accent,lod_card}_transmission.png` | `--gltf`, has leaves, petals or cards | Light through them, for glTF only. RGBA |
 | `textures/ktx2/*.ktx2` | `--ktx2` | Section 11 |
 | `reference/views.json`, `reference/*.png` | `--reference` | Sylva's own pictures, to compare an import with |
 | `<species_id>.usdz` | `--usdz` | USD layers, their PNGs and `recipe.toml` in one file. No manifest, glTF, KTX2 or `impostor_meta.json` |
@@ -144,14 +144,14 @@ Size = drawn height of the plant ÷ height of the picture.
 
 ## 5. Manifest fields
 
-`manifest.json` is one JSON object. Fields marked **2.1**, **2.2** or **2.3** are new in that version. All others exist since 2.0 or earlier.
+`manifest.json` is one JSON object. Fields marked **2.1**, **2.2**, **2.3** or **2.4** are new in that version. All others exist since 2.0 or earlier.
 Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a tolerance.
 
 ### Identity
 
 | Field | Type | Meaning |
 |---|---|---|
-| `schema_version` | string | `"2.3"` |
+| `schema_version` | string | `"2.4"` |
 | `species_id` | string | Also the base of file names |
 | `display_name` | string | For people |
 | `family` | string | `broadleaf`, `conifer`, `palm`, `fern`, `shrub`, `vine`, `grass`, `herbaceous`, `succulent`, `fungi`, `deadwood` |
@@ -182,6 +182,7 @@ Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a t
 | `instance_count` | integer | Placed parts |
 | `bone_count` | integer | Bones in `skel.usdc`. 0: no skeleton |
 | `has_accent` | boolean | The third material is used |
+| `accent_through` | number | **2.4**. Light the third material passes, against what it reflects. 0 if it has no petals. Section 8 |
 | `nanite_alpha_masked_triangles` | integer | Always 0 |
 | `cost_nanite` | object | Next table |
 | `cost_traditional` | object | Next table but one |
@@ -393,7 +394,7 @@ glTF 2.0 with a `.bin` file and PNG textures. There are no bones, seasons or imp
 |---|---|---|---|
 | `Bark` | opaque | one | |
 | `Foliage` | opaque | two | `KHR_materials_diffuse_transmission` |
-| `Accent` | opaque | two | |
+| `Accent` | opaque | two | `KHR_materials_diffuse_transmission` on plants with petals |
 | `FoliageCards` | `MASK`, cutoff 0.5 | two | `KHR_materials_diffuse_transmission` |
 
 `scenes[0].extras.sylva` holds `manifest` (file name), `collision` and, if there is one, `impostor`. Both are copies of the
@@ -429,7 +430,7 @@ All products are linear.
 - The MaterialX materials apply the tint. The `UsdPreviewSurface` materials do **not**.
 - Some importers convert `displayColor` to sRGB. Convert it back before dividing.
 
-### Light through leaves
+### Light through leaves and petals
 
 `Foliage`, `FoliageCards` and the impostor let light through. Add this to the reflected light:
 
@@ -440,6 +441,9 @@ through = colour * (0.8, 1.0, 0.4) * mask * light_on_the_other_side
 - `mask`: `*_sss`, the alpha of `*_transmission`, or a KTX2 `transmission` channel.
 - Light on the other side: sun times `max(dot(-n, to_sun), 0)`, plus sky light for `-n`.
 - The factor is in the glTF materials as `extras.sylva_leaf_through`. The manifest does not have it.
+- `Accent`: `through = colour * accent_through * light_on_the_other_side`. `accent_through` is a number in the manifest: 0.6 on plants with
+  petals, 0 where the material is fruit, cones or caps. In glTF it is in `extras.sylva_leaf_through` of that material, and the mask is 1.
+  Plain glTF importers get the mean colour of the petals from `accent_transmission.png`, since point colours do not tint this light.
 - glTF importers with `KHR_materials_diffuse_transmission` need nothing else. Its factor 0.2 is included in the texture.
 
 ### Cut-out
@@ -782,6 +786,7 @@ triangles with Preserve Area. The impostor stands still there.
 | KTX2 | **Not engine-tested** |
 | Collision, wind | Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway. Elsewhere **not engine-tested** |
 | Bones, seasons | **Not engine-tested** |
+| Light through petals | **Not engine-tested**. The Unreal importer does not read `accent_through` yet: petals pass no light there |
 | `--target ue5.7`: assembly and skinning | **Not engine-tested** |
 
 ## 14. What the version number promises
@@ -795,9 +800,9 @@ Readers must:
 
 - accept every `2.x` and refuse other first numbers;
 - ignore fields, files and attributes they do not know;
-- treat every field marked 2.1, 2.2 or 2.3 as optional, since older folders lack it.
+- treat every field marked 2.1 to 2.4 as optional, since older folders lack it.
 
-A reader written for 2.0 works with 2.1 to 2.3. Versions below 2.0 have other texture and tint rules: build those plants again.
+A reader written for 2.0 works with 2.1 to 2.4. Versions below 2.0 have other texture and tint rules: build those plants again.
 
 The version covers the whole folder. Version numbers inside the USD and glTF files are not part of this promise.
 
