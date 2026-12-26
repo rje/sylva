@@ -100,10 +100,12 @@ pub fn grow(recipe: &SpeciesRecipe, seed: u64, age: f32) -> PlantGraph {
             let (scale, start) = (grown.min(1.0), leg_start(root));
             for (p, r) in pts.iter_mut().zip(&mut rads) {
                 let s = p.y / (form.join * scale);
-                let away = 1.0 - smooth((s - 1.0) * 4.0);
+                // It is in the middle, and as wide as the ring, before the other legs sink into it.
+                let ridge = leg_ridge(form, scale, p.y);
+                let away = 1.0 - smooth(ridge * 2.0);
                 let leg = leg_radius(form, scale, p.y);
                 // It widens only as it comes in to the middle. On its way there it would stick out between the other legs.
-                let room = leg + form.ring[1] * scale * (1.0 - away) + *r * smooth((s - 1.15) * 6.0);
+                let room = leg + form.ring[1] * scale * (1.0 - away) + *r * smooth((s - form.top.max(form.join) / form.join) * 3.0 + 0.3);
                 *p += leg_offset(form, scale, start, p.y) * away;
                 *r = lerp(leg, *r, smooth((s - 0.8) * 2.5)).min(room);
             }
@@ -195,9 +197,13 @@ fn leg_offset(form: &sylva_core::LegForm, scale: f32, start: f32, y: f32) -> Vec
 
 /// Legs are stoutest at the ground and thin out as ridges of the trunk.
 fn leg_radius(form: &sylva_core::LegForm, scale: f32, y: f32) -> f32 {
+    form.radius * scale * (1.0 + 0.4 * (1.0 - y / (form.join * scale)).clamp(0.0, 1.0).powi(3)) * (1.0 - 0.45 * leg_ridge(form, scale, y))
+}
+
+/// How far up the stretch of trunk on which legs can be followed as ridges height `y` is: 0 where they join, 1 where they end.
+fn leg_ridge(form: &sylva_core::LegForm, scale: f32, y: f32) -> f32 {
     let (join, top) = (form.join * scale, form.top.max(form.join * 1.01) * scale);
-    let ridge = ((y - join) / (top - join)).clamp(0.0, 1.0);
-    form.radius * scale * (1.0 + 0.4 * (1.0 - y / join).clamp(0.0, 1.0).powi(3)) * (1.0 - 0.45 * ridge)
+    ((y - join) / (top - join)).clamp(0.0, 1.0)
 }
 
 /// The legs beside the first one, which is the trunk itself. Each runs from the trunk down into the ground.
@@ -233,7 +239,7 @@ fn legs(graph: &mut PlantGraph, form: &sylva_core::LegForm, root: LineageId, axi
                 let away = out.normalize_or(Vec3::X);
                 let thick = leg_radius(form, scale, above) * stout;
                 // At its upper end a ridge sinks into the trunk.
-                let sink = 1.0 - smooth((y - join) / (top - join).max(0.01) * 1.6 - 0.6);
+                let sink = 1.0 - smooth(leg_ridge(form, scale, y) * 2.0 - 1.0);
                 let sway = (above / join * 4.0 + wave).sin() * 0.25 * form.radius * scale;
                 let side = Vec3::new(-away.z, 0.0, away.x) * (aside * thick * 1.45 + sway);
                 pts.push(middle(above).with_y(y) + out * sink + side);

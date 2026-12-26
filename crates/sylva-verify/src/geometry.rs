@@ -175,10 +175,18 @@ pub fn exposed_feet(asset: &GeneratedAsset, tol: f32) -> Vec<(Vec3, f32)> {
             let ahead = (1..=40).map(|k| b.sample(id, k as f32 / 40.0).0).find(|&p| flat(p).length() > thick)? - foot;
             let ahead = (ahead - axis * ahead.dot(axis)).try_normalize()?;
             // Which piece of bark is this branch? Neighbours may touch it, so several places along it have a say.
-            let near: Vec<u32> = [0.3, 0.45, 0.6, 0.75, 0.9].iter().filter_map(|&t| bvh.nearest(&all, b.sample(id, t).0)).map(|n| piece[n.0]).collect();
-            let votes = |g: u32| near.iter().filter(|&&n| n == g).count();
-            let own = *near.iter().max_by_key(|&&g| votes(g))?;
-            if votes(own) < 3 {
+            let pieces_at = |p: &[Vec3]| p.iter().filter_map(|&p| bvh.nearest(&all, p)).map(|n| piece[n.0]).collect::<Vec<u32>>();
+            let votes = |near: &[u32], g: u32| near.iter().filter(|&&n| n == g).count();
+            let near = pieces_at(&[0.3, 0.45, 0.6, 0.75, 0.9].map(|t| b.sample(id, t).0));
+            let own = near.iter().copied().max_by_key(|&g| votes(&near, g))?;
+            if votes(&near, own) < 3 {
+                return None;
+            }
+            // One that is of a piece with its parent, or lies along it, has no foot that could be told from the parent's bark. What
+            // the parent's bark is shows to either side of the joint, further off than a foot reaches.
+            let step = (thick + b.radii(id)[0] * 2.0) / b.points(parent).windows(2).map(|w| w[0].distance(w[1])).sum::<f32>().max(1e-3);
+            let bark = pieces_at(&[-3.0, -2.5, -2.0, 2.0, 2.5, 3.0].map(|k| b.sample(parent, (t + k * step).clamp(0.0, 1.0))).map(|(p, _, r)| p - ahead * r));
+            if votes(&bark, own) > 2 {
                 return None;
             }
             let reach = Vec3::splat(thick * 2.5);

@@ -10,13 +10,13 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Impostors:** up to 32% too bright seen from above.
 
 ## Other plants
-- **Limbs with a visible foot on the far side of the trunk:** `world_tree` (1.8 m), `twisted_hollow_tree` (47 cm), `red_mangrove` (44 cm), `sweet_chestnut` (12 cm), `jacaranda` (7 cm).
+- **Limbs with a visible foot on the far side of the trunk:** `world_tree` (1.5 m, 15 of 36 plants), `twisted_hollow_tree` (15 mm, 1 of 36), `live_oak` (6 cm, 2 of 36), `jacaranda` (7 cm, 1 of 36), `olive_tree` (3 cm, 1 of 36).
 - **Baobab:** the top of the trunk ends in a flat cut. **Kapok:** has no plank roots.
 - **Silk floss tree** stands still in the wind.
 - **Tufts in the wind:** feet of `lavender` stalks part from the wood by 1 mm; cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.
 - **Geometry, 14 of 533 species** (one plant of each, 26 December 2026). Loose parts: `forest_floor_debris`, `crystal_tree`, `cashew_tree`, `hardy_fuchsia` (its flowers), `ember_tree`, `honey_fungus`, `alien_carpet`,
-  `velvet_shank`, `golden_barrel_cactus`. Limbs with a visible foot: `red_mangrove`, `twisted_hollow_tree`, `world_tree`, `live_oak`. Edges shared by three faces: `mountain_avens`.
+  `velvet_shank`, `golden_barrel_cactus`. Limbs with a visible foot: `twisted_hollow_tree`, `world_tree`, `live_oak`. Edges shared by three faces: `mountain_avens`.
 - **`scots_pine`, `italian_cypress`:** in some seeds the foot of one thin twig ends 10 to 17 mm behind its branch. It does not show in a close picture.
 - **Detail levels, seen on a sample of ten** (26 December 2026): `english_ivy` 0.62 to 1.38 of the full plant's brightness when light grazes the wall; `giant_bamboo` LOD3 0.78; `silver_birch` LOD3 thin from above
   (coverage 0.84). Impostors: `agave` 1.17, `common_hazel` 0.84, `common_reed` 0.83. **Meadow grass** LOD2 covers 1.14 of the full plant from one side (limit 1.12).
