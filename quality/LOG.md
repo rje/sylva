@@ -537,3 +537,19 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 - `--glance` for gates 6 and 15: one plant, five views, no camera moves. 11 to 146 s a plant instead of many minutes, on a machine without a graphics card. It is a warning light and never a pass.
 - The wind check looked up limbs of plants built from parts in the wrong table. Corrected; how many false alarms came from it was not measured.
 - README and KNOWN_FLAWS.md have today's figures.
+
+**A clean copy, and where the milestones stand (26 December 2026, commit 46add09).**
+- Clone of `main`, following the README: release build 227 s, picture of the oak, `sylva new`, export with glTF, gate 4 on the new species and the sword fern (7 plants each): all work. Gate 2 there: 175 tests pass, 0 fail, 0 warnings, 762 s with its first build.
+- Gate 13, first half: the Khronos validator finds no error in the files of saguaro, sword fern, meadow grass and fly agaric. Blender was not run again.
+- 58 of the 60 species of 1.0 drawn and looked at by the agent that works on Sylva: all recognisable, no obvious fault. Norway spruce and silver fir ran into the time limit of 120 s. This is not gate 7 or 9: those ask for
+  fresh reviewers.
+- A folder with the name of a species no longer hides the built-in recipe.
+
+| Milestone | |
+|---|---|
+| M1 | Closed: gates 1 to 4 |
+| M2, M3 | Closed on 23 and 24 December with known flaws |
+| M4 | Gates 4, 10 and 12 pass. Gate 6 misses for some far levels. Open: fresh reviewers for gates 7, 9 and 20 |
+| M5 | 519 species with clean geometry (60 asked for). Open: a fresh reviewer's look at a sample |
+| M6 | Closed: gate 16 (table of the 60 species, 25 December), 17 and 18 |
+| M7 | The clean copy works. The full gates run there once M4 and M5 are closed |

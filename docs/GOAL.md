@@ -18,12 +18,12 @@ For any plant my games need, from pasture grass to a hero oak, I reach for Sylva
 
 Quality comes before count. Forty superb species beat two hundred mediocre ones, and a species that misses the bar does not count.
 
-## 2. Where things stand (24 December 2026)
+## 2. Where things stand (26 December 2026)
 
 Confirm these before relying on them. If one is wrong, correct it here.
 
 **Works**
-- 533 recipes in 11 families, 56 of them grown as trees without counting palms; 144 are first versions of 24 December. Same input gives identical files (gate 3, last on 639c915, with 34 species).
+- 533 recipes in 11 families, 56 of them grown as trees without counting palms; most are first versions of 24 and 25 December. Same input gives identical files (gate 3, last on 05a5095, with the six exemplars).
 - LOD0–3 for every species, and a hemi-octahedral impostor for those of 2.5 m and more.
 - USD, glTF, collision capsules, compressed textures (`--ktx2`) and wind data are exported, described by `docs/05-delivery-contract.md` at `schema_version` 2.2.
 - Full plants of the six exemplars match Sylva's pictures in Blender. All six were photographed in Unreal; oak, spruce, fern and grass sway there.
@@ -31,9 +31,9 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - `sylva new`, `sylva watch`, `sylva mcp`, `sylva speed` and [a guide](guide.md).
 
 **Broken or weak**
-- Gate 6 fails. Spruce, saguaro and impostors are worst. The owner accepted the levels from pictures on 23 December 2026.
-- Gate 4 failed for 20 of the first 34 species, mostly by a few triangles or loose leaves. On 24 December 71 of all 178 were clean.
-- Gate 15 fails for grass, oak and spruce; most of the spruce's fault is probably the check's.
+- Gate 6: the owner accepted the exemplars' levels from pictures on 23 December 2026. On a sample of ten others, bamboo, reed, birch, ivy and some impostors miss.
+- Gate 4: 519 of 533 species clean, one plant of each. The other 14 are in `quality/KNOWN_FLAWS.md`.
+- Gate 15: grass stretches 5.02% (limit 5%); leaves of oak and spruce shift by 2.1 and 1.5 pixels at a change of level (limit 1). Palms are worst among the others.
 - Gate 20 fails with 17 faults. The owner accepted the close-ups on 23 December 2026.
 - Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.
 - Unity and Bevy importers have never been run. No engine has drawn the compressed textures. In Unreal the impostor stands still, and the spruce's crown covers 0.83 of Sylva's (limit 0.90).

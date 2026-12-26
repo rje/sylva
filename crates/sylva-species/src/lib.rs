@@ -617,7 +617,7 @@ pub fn load_kinds() -> Result<Vec<SpeciesRecipe>> {
 
 pub fn load_from_path_or_id(spec: &str) -> Result<SpeciesRecipe> {
     let p = Path::new(spec);
-    if p.exists() {
+    if p.is_file() {
         let text = std::fs::read_to_string(p)
             .with_context(|| format!("Failed to read recipe {}", p.display()))?;
         return SpeciesRecipe::from_toml(&text)

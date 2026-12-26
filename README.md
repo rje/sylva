@@ -33,6 +33,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 | Unreal 5.7.4 | Full plants of six species, with materials, Nanite, collision and a far stand-in; oak, spruce, fern and grass sway. Five pass the import check; the spruce's crown covers 18% too little. No detail levels |
 | Unity, Bevy | Importers are written. Neither has ever been run |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
+| Clean copy | Builds, draws, makes a new species and exports by the steps above; 175 tests pass |
 | USD | `usdchecker` is run by hand, not for every version |
 | Geometry (gate 4) | 519 of 533 species clean, one plant of each. The other 14 are listed as known flaws |
 | Repeatable (gate 3) | The six main species: two runs, 256 files, identical |
