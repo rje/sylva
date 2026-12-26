@@ -592,3 +592,4 @@ Tests pass (304 s). Geometry of the 60 at a glance: as before, 5 of 57 with faul
 - Stems that lean now go into the ground until their whole rim is under it (all plants built from parts).
 - Twisted hollow tree: the trunk comes in to the middle before it widens, and the ridges of the legs sink sooner. Gate 4 at a glance: 1 → 0 of 36 plants with a fault. Fly agaric, prickly pear and Norway spruce have none either.
 - Impostors: each of the 64 baked views now gets a brightness and one more light term of its own, fitted over 32 suns to what the screen shows. Over 42 looks, those more than 12% off: hazel 10 → 1, rosemary 16 → 11; agave now 0. Average brightness of the hazel 0.99 → 1.00, of the rosemary 0.92 → 0.94. The rosemary's still misses.
+- Unreal importer: petals get a material of their own that passes light (`accent_through`). Written without Unreal at hand: **not run**.

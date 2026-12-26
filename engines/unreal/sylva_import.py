@@ -109,13 +109,13 @@ def _usable(mat):
 
 
 def master(kind):
-    """The parent material for one kind of surface, made on first use."""
+    """The parent material for one kind of surface, or for `Petals`, made on first use."""
     mat, new = _shared(f"M_Sylva_{kind}", unreal.Material, unreal.MaterialFactoryNew)
     if not new:
         return mat
-    leaf = kind == "Foliage"
+    leaf, petals = kind == "Foliage", kind == "Petals"
     mat.set_editor_property("two_sided", kind != "Bark")
-    if leaf:
+    if leaf or petals:
         mat.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_TWO_SIDED_FOLIAGE)
     _usable(mat)
 
@@ -146,6 +146,12 @@ def master(kind):
     if leaf:
         sss = _texture_param(mat, "Transmission", 600, kinds.SAMPLERTYPE_MASKS, "/Engine/EngineMaterials/DefaultNormal")
         EDIT.connect_material_property(_through(mat, base, "", sss, "R"), "", prop.MP_SUBSURFACE_COLOR)
+    if petals:
+        # Their light has the colour of the petal itself.
+        share = _node(mat, unreal.MaterialExpressionScalarParameter, -500, 600, parameter_name="Through", default_value=0.6)
+        passed = _node(mat, unreal.MaterialExpressionMultiply, -250, 600)
+        _join((base, "", passed, "A"), (share, "", passed, "B"))
+        EDIT.connect_material_property(passed, "", prop.MP_SUBSURFACE_COLOR)
     # Off for plants that stand still, which then cost nothing.
     blown = _node(mat, unreal.MaterialExpressionMaterialFunctionCall, -600, 1000, material_function=wind_function())
     still = _node(mat, unreal.MaterialExpressionConstant3Vector, -600, 1100)
@@ -387,7 +393,11 @@ def materials(folder):
     for kind, prefix in KINDS.items():
         if f"{prefix}_albedo" not in tex:
             continue
-        inst = _instance(f"MI_{plant}_{kind}", dest, master(kind))
+        # Fruit and cones share a slot with petals, but only petals let light through.
+        through = manifest.get("accent_through", 0) if kind == "Accent" else 0
+        inst = _instance(f"MI_{plant}_{kind}", dest, master("Petals" if through else kind))
+        if through:
+            EDIT.set_material_instance_scalar_parameter_value(inst, "Through", through)
         for param, (end, _) in MAPS.items():
             if f"{prefix}_{end}" in tex:
                 EDIT.set_material_instance_texture_parameter_value(inst, param, tex[f"{prefix}_{end}"])

@@ -786,7 +786,7 @@ triangles with Preserve Area. The impostor stands still there.
 | KTX2 | **Not engine-tested** |
 | Collision, wind | Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway. Elsewhere **not engine-tested** |
 | Bones, seasons | **Not engine-tested** |
-| Light through petals | **Not engine-tested**. The Unreal importer does not read `accent_through` yet: petals pass no light there |
+| Light through petals | **Not engine-tested**. The Unreal importer reads `accent_through` and gives petals a material of their own (26 December 2026), written without Unreal at hand and never run there.|
 | `--target ue5.7`: assembly and skinning | **Not engine-tested** |
 
 ## 14. What the version number promises
