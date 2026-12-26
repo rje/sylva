@@ -1,0 +1,10 @@
+[
+{"image": "01", "same": [], "odd": [], "because": "All are fly agaric groups; the number, placement and cap shapes of the mushrooms differ in every one. 6 and 7 have a similar layout but different stems, caps and button positions."},
+{"image": "02", "same": [[4, 6]], "odd": [], "because": "4 and 6 have the same seed heads in the same places (tall one cut by the top edge, pair at the left, lone pair at the right), the same clump outline and the same shadow; the rest differ. All are the same tussock grass."},
+{"image": "03", "same": [], "odd": [], "because": "All are the same kind of broad-crowned broadleaf tree; crown outlines, low branches and shadows differ in every one."},
+{"image": "04", "same": [], "odd": [], "because": "All are the same shuttlecock fern with browned lower fronds; frond positions and shadows differ in every one."},
+{"image": "05", "same": [], "odd": [], "because": "All are the same narrow conifer; they look much alike, but the projecting branches, gaps and outlines do not match in any pair. 6 to 8 look slightly hazier, not a different kind."},
+{"image": "06", "same": [], "odd": [], "because": "All are the same tussock grass; seed head arrangement and clump size differ in every one. 3 and 4 have coarser leaves but the same habit and seed heads."},
+{"image": "07", "same": [], "odd": [1], "because": "1 is a broadleaf tree, the other seven are fly agaric groups. 4 and 5 have a similar layout but different caps and stems."},
+{"image": "08", "same": [], "odd": [], "because": "All are saguaro-like columnar cacti; number, height and position of the arms differ in every one. 2 looks spinier and has a single higher arm, but reads as the same kind."}
+]

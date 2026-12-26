@@ -1,0 +1,22 @@
+[
+{"image": "01", "problems": [], "worst": ""},
+{"image": "02", "problems": [], "worst": "the crown at the base looks like a sawn piece of log rather than a scaly fern crown"},
+{"image": "03", "problems": [], "worst": "the brown patches have hard, map-like edges against very even pale green skin"},
+{"image": "04", "problems": [{"kind": "tiling", "where": "whole trunk", "what": "the same small bark block repeats in regular rows and columns, like roof shingles"}, {"kind": "seams", "where": "whole trunk, at every row of the repeat", "what": "horizontal step lines where one bark tile ends and the next begins, cutting the furrows off"}], "worst": "the same bark tile repeated in a grid over the whole trunk"},
+{"image": "05", "problems": [], "worst": ""},
+{"image": "06", "problems": [{"kind": "wrong_shape", "where": "the large yellow-green leaf at upper left and many of the green leaves in the middle", "what": "leaves are long and narrow with pointed, forward-swept lobes and pointed tips, often folded sharply along the midrib; the real leaves are broad with rounded lobes and a blunt tip"}], "worst": "long, pointed, folded leaves instead of broad round-lobed oak leaves"},
+{"image": "07", "problems": [{"kind": "streaks", "where": "whole trunk from top to base", "what": "the bark is stretched into unbroken vertical stripes, with no plates, cracks or cross breaks"}], "worst": "bark smeared into long vertical lines like a barcode"},
+{"image": "08", "problems": [], "worst": "some leaves look narrow and pointed for this oak"},
+{"image": "09", "problems": [{"kind": "wrong_shape", "where": "fronds in the lower middle foreground and the upright frond at upper middle", "what": "leaflets are too long, thin and wavy, almost like grass blades, with coarse ragged edges; the real ones are broader, straight blades with fine even teeth and a lobe at the base"}], "worst": "thin, wavy, ragged leaflets that read as grass or torn strips"},
+{"image": "10", "problems": [], "worst": ""},
+{"image": "11", "problems": [{"kind": "plastic", "where": "the pale green faces between the spine rows and the arm at upper right", "what": "very smooth, evenly coloured skin with soft moulded dents, looking like cast rubber or vinyl"}], "worst": "the smooth, moulded-looking pale green skin"},
+{"image": "12", "problems": [], "worst": ""},
+{"image": "13", "problems": [], "worst": ""},
+{"image": "14", "problems": [], "worst": "the furrow right of centre looks soft and blurred, and the brown patches have hard, cut-out edges"},
+{"image": "15", "problems": [], "worst": ""},
+{"image": "16", "problems": [{"kind": "plastic", "where": "the green areas between the brown patches and in the furrows", "what": "perfectly smooth, even green with a soft sheen, like painted plastic showing under a peeling coat"}], "worst": "smooth plastic-like green under brown bark that looks like a peeling layer with a raised outline"},
+{"image": "17", "problems": [], "worst": "the main twig ends in a blunt cut stub at the top that seems joined to nothing"},
+{"image": "18", "problems": [{"kind": "streaks", "where": "the thick branch, mostly along its sides and near the trunk, and the thin brown twig at lower right", "what": "the bark texture is pulled out into smeared lines along and around the branch; the twig is only long brown stripes"}, {"kind": "wrong_shape", "where": "the green shoot at lower right", "what": "needles are wide, flat, pointed blades like small palm leaflets, not thin stiff needles"}], "worst": "the smeared bark on the branch and twig"},
+{"image": "19", "problems": [], "worst": "hard black bands and blotches along the stems"},
+{"image": "20", "problems": [{"kind": "plastic", "where": "the white stems and the smooth red caps", "what": "stems look like dripped wax or painted plaster without any fibres, and the caps have an even, moulded, toy-like finish"}], "worst": "the waxy, plaster-like white stems"}
+]

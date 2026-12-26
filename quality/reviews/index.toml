@@ -25,3 +25,9 @@ commit = "639c915"
 question = "prefer"
 state = "complete"
 note = "Same 40 pairs as `yardstick`. Ten new reviewers, each sees every artist model once and is not told where either plant comes from. Ours chosen in 28 of 40; 2 of 2 planted faults seen."
+
+[[batch]]
+commit = "b247831"
+state = "complete"
+only = ["name", "variety", "defects", "closeup"]
+note = "Fifth batch, three days of work after the fourth. Twelve new reviewers and one for the second look; all planted faults seen. Variety, name and defects pass. Close-ups fail on one fault: the bare green skin of the saguaro looks like painted plastic. Drawn in three runs. The first stopped at the close-ups because the photo of oak bark was not there; name and defects were drawn again to get their key, and those pictures are byte for byte the ones the reviewers saw."

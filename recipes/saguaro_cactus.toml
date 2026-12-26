@@ -26,7 +26,7 @@ style = "succulent_skin"              # procedural bark micro-texture style
 base_color = [0.140, 0.185, 0.080]   # lower albedo linear RGB [0..1]
 crevice_color = [0.175, 0.138, 0.098] # fissure/crevice linear RGB [0..1]
 upper_color = [0.165, 0.235, 0.095]  # upper albedo linear RGB [0..1]
-roughness = 0.56                  # PBR roughness [0.2..1.0]
+roughness = 0.68                  # PBR roughness [0.2..1.0]
 
 [foliage]
 leaf_shape = "rhododendron_oblong" # 3D opaque leaf/needle geometry shape

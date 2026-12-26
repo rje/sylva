@@ -1,0 +1,10 @@
+[
+  {"image": "01", "same": [], "odd": [], "because": "All eight are red, white-warted fly agaric groups, each with a different number, placing and cap shape of mushrooms. 6 and 7 have a similar layout, but their caps, stems and buttons differ."},
+  {"image": "02", "same": [[4, 6]], "odd": [], "because": "4 and 6 have the same seed heads in the same arrangement: tall pair at left, tall dark head right of centre, small pale one lower right, two at far right. The tuft and shadow match too; the plant is only shifted slightly in the frame. The other grasses all differ."},
+  {"image": "03", "same": [], "odd": [], "because": "All are broad-crowned trees with the same foliage and bark. Crown outlines, low branches, trunks and shadows differ in every pair."},
+  {"image": "04", "same": [], "odd": [], "because": "All are the same kind of fern with browned lower fronds. The frond arrangement differs in every pair."},
+  {"image": "05", "same": [], "odd": [], "because": "All are narrow, spire-shaped conifers. They look very alike, but branch tiers, gaps and outlines differ in every pair. 6, 7 and 8 look slightly bluer and denser, but have the same form as the rest."},
+  {"image": "06", "same": [], "odd": [], "because": "All are tufted grasses with the same kind of seed heads. Number and placing of stems and tuft size differ in every pair. 3 and 4 have broader, coarser leaves but the same form and seed heads."},
+  {"image": "07", "same": [], "odd": [1], "because": "1 is a broad-leaved tree; the other seven are fly agaric mushroom groups. The groups all differ; 4 and 5 are laid out alike, but their left caps, stems and spots differ."},
+  {"image": "08", "same": [], "odd": [], "because": "All are ribbed columnar cacti with upturned arms. Number, height and placing of the arms differ in every pair. 2 is spinier with a single high arm, but looks like the same kind."}
+]

@@ -1,0 +1,22 @@
+[
+{"image": "01", "problems": [], "worst": ""},
+{"image": "02", "problems": [], "worst": ""},
+{"image": "03", "problems": [], "worst": "brown corky patches have hard, cut-out edges against the smooth pale green skin"},
+{"image": "04", "problems": [{"kind": "tiling", "where": "whole trunk", "what": "the same small block of bark repeats in a regular grid of rows and columns, like roof shingles"}, {"kind": "seams", "where": "whole trunk, at every row of the repeat", "what": "hard horizontal lines cut the bark ridges where one copy of the texture ends and the next begins"}], "worst": "the same bark block repeated in a grid over the whole trunk"},
+{"image": "05", "problems": [], "worst": ""},
+{"image": "06", "problems": [{"kind": "wrong_shape", "where": "large yellow-green leaf at upper left, hanging leaves at centre and lower centre", "what": "leaves are long and narrow, folded sharply along the middle, with pointed, swept lobes instead of the broad flat blade with rounded lobes of the real oak"}], "worst": "long, folded leaves with pointed lobes, above all the big yellow-green one at upper left"},
+{"image": "07", "problems": [{"kind": "streaks", "where": "whole trunk", "what": "the bark is stretched into continuous vertical lines from top to bottom, with no plates, cracks or cross breaks"}], "worst": "bark smeared into long vertical stripes"},
+{"image": "08", "problems": [], "worst": ""},
+{"image": "09", "problems": [{"kind": "wrong_shape", "where": "fronds at centre and lower centre", "what": "leaflets are too long, thin and wavy, with coarse ragged edges, crowded like feathers or grass; the real ones are broader, straight blades with fine even teeth and an eared base"}], "worst": "thin, wavy, ragged leaflets that read as feathers or grass rather than sword fern"},
+{"image": "10", "problems": [], "worst": ""},
+{"image": "11", "problems": [{"kind": "plastic", "where": "green skin between the spine rows on the main stem and at the base of the arm", "what": "very smooth, pale, softly dented skin that looks like moulded rubber"}], "worst": "smooth, pale, rubbery skin between the ribs"},
+{"image": "12", "problems": [], "worst": ""},
+{"image": "13", "problems": [], "worst": ""},
+{"image": "14", "problems": [], "worst": "spine cushions are smooth, pebble-like beads, and the brown patches have hard, cut-out edges"},
+{"image": "15", "problems": [], "worst": ""},
+{"image": "16", "problems": [{"kind": "plastic", "where": "green areas in the grooves and between the brown patches", "what": "perfectly smooth, evenly shiny green like painted plastic, with the brown crust lying on it like peeling paint"}], "worst": "smooth, plastic-looking green showing through a crust with hard, raised edges"},
+{"image": "17", "problems": [], "worst": ""},
+{"image": "18", "problems": [{"kind": "streaks", "where": "brown twig at lower centre, and the sides of the big branch", "what": "the twig's surface is smeared into long lines along its length, and the branch bark is stretched towards its edges"}, {"kind": "wrong_shape", "where": "needles at lower right", "what": "needles are wide, flat, blade-like strips rather than thin, stiff, four-sided spruce needles"}], "worst": "the brown twig with its smeared, stretched surface"},
+{"image": "19", "problems": [], "worst": "hard black specks and dashes scattered along the stems"},
+{"image": "20", "problems": [{"kind": "plastic", "where": "white stems and the base of the small button mushroom", "what": "smooth, lumpy, pure white surface like melted wax or plaster, without the fibrous, scaly look of a real stem"}], "worst": "stems that look like dripping candle wax"}
+]

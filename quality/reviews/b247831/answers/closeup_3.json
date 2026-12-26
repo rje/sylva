@@ -1,0 +1,22 @@
+[
+{"image": "01", "problems": [], "worst": "too small in frame to judge closely; stems look chalky white"},
+{"image": "02", "problems": [], "worst": "some fronds glint white and look very evenly combed"},
+{"image": "03", "problems": [], "worst": "pale, very smooth green skin with hard-edged brown patches"},
+{"image": "04", "problems": [{"kind": "tiling", "where": "whole trunk", "what": "the same small bark plate repeats in a regular grid of rows and columns, like shingles"}, {"kind": "seams", "where": "across the trunk at every repeat", "what": "horizontal lines where the bark pattern is cut off and starts again"}], "worst": "the bark is one small patch repeated in an obvious grid"},
+{"image": "05", "problems": [], "worst": ""},
+{"image": "06", "problems": [{"kind": "wrong_shape", "where": "near leaves, most of all the large yellow-green one at left and the hanging ones in the centre", "what": "leaves are long, narrow and sharply folded with pointed, forward-swept lobes, instead of broad flat blades with rounded lobes"}], "worst": "folded, elongated leaves with pointed lobes"},
+{"image": "07", "problems": [{"kind": "streaks", "where": "whole trunk", "what": "bark is stretched into long unbroken vertical lines, with no plates, cracks or grain"}], "worst": "the bark is smeared into vertical stripes from top to bottom"},
+{"image": "08", "problems": [], "worst": ""},
+{"image": "09", "problems": [{"kind": "wrong_shape", "where": "leaflets on the near fronds, centre and bottom centre", "what": "leaflets are too long, thin and curved, some nearly thread-like, with coarse ragged edges instead of straight blades with fine teeth and a broad base"}], "worst": "thin, curved, ragged leaflets"},
+{"image": "10", "problems": [], "worst": ""},
+{"image": "11", "problems": [{"kind": "plastic", "where": "green skin between the ribs and on the arm", "what": "smooth, pale, evenly shaded skin with soft dents, looks like moulded rubber"}], "worst": "the smooth rubbery skin between the spine rows"},
+{"image": "12", "problems": [], "worst": ""},
+{"image": "13", "problems": [], "worst": ""},
+{"image": "14", "problems": [], "worst": "brown patches along the ribs have hard, cut-out edges"},
+{"image": "15", "problems": [], "worst": "fine bark detail is slightly soft"},
+{"image": "16", "problems": [{"kind": "plastic", "where": "green areas between the brown patches", "what": "perfectly smooth, softly shiny green with raised-edged patches, looks like painted plastic with a coating peeling off"}], "worst": "smooth plastic-looking green under bark that looks like peeling paint"},
+{"image": "17", "problems": [], "worst": ""},
+{"image": "18", "problems": [{"kind": "wrong_shape", "where": "needle tuft at lower right", "what": "needles are wide flat blades like grass or palm leaflets, not thin stiff four-sided needles"}, {"kind": "plastic", "where": "needle tuft at lower right", "what": "flat, even green with no surface detail, looks like a plastic plant"}, {"kind": "streaks", "where": "thick branch, mostly its upper part and edges by the trunk, and the thin brown twig", "what": "bark texture is smeared and stretched along the surface"}], "worst": "the flat plastic-looking needle tuft"},
+{"image": "19", "problems": [], "worst": "hard black blotches on the stems"},
+{"image": "20", "problems": [{"kind": "plastic", "where": "stems and the base of the small button", "what": "lumpy, smooth white surface that looks like wax or plaster instead of fibrous flesh"}], "worst": "the waxy, plaster-like white stems"}
+]

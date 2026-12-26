@@ -188,7 +188,8 @@ fn stem(m: &mut MeshData, loops: &[(Vec3, f32)], ribs: usize, neck: f32, skin: &
         // The newest growth is a fresher green.
         c = c.lerp(skin.green * Vec3::new(0.92, 1.12, 0.80), smooth(1.0 - (total - run[i]) / 0.5) * 0.7);
         if neck > 0.0 {
-            c = c.lerp(skin.cork * 0.55, 1.0 - smooth((run[i] - neck * 0.80) / (neck * 0.45)));
+            // The narrow start of an arm is dull and a little corky, but still green.
+            c = c.lerp(skin.green * 0.52 + skin.cork * 0.10, 1.0 - smooth((run[i] - neck * 0.80) / (neck * 0.45)));
         }
         c
     };

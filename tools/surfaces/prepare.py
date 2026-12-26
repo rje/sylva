@@ -127,6 +127,81 @@ LEVELS = [(0, 0), (1, 0), (1, 1), (2, 1), (2, 2)]
 AREOLES = 18
 
 
+def weather(color, normal, height):
+    """Years of sun and sand on the green of `skin`: flecks of wax, pits, black scars and ochre blotches, thickest beside the
+    cork, whose edge fades instead of standing up like peeling paint. Takes finished maps (linear colour, normal, height 0..1)."""
+    rng = np.random.default_rng(23)
+    w, h, n = SIZE // 5, SIZE, SIZE // 5 * 5
+
+    def blur(a, r):
+        """Broad average that wraps up the stem only."""
+        big = np.pad(a, ((r * 2, r * 2), (0, 0)), mode="wrap")
+        big = np.pad(big, ((0, 0), (r * 2, r * 2)), mode="edge")
+        for _ in range(2):
+            for ax in (0, 1):
+                c = np.cumsum(big, ax, dtype=np.float64)
+                big = np.roll((np.roll(c, -r, ax) - np.roll(c, r, ax)) / (2 * r), 0, ax)
+        return big[r * 2:-r * 2, r * 2:-r * 2].astype(np.float32)
+
+    def noise(cells_x, cells_y):
+        g = np.pad(rng.random((cells_y, cells_x + 1)).astype(np.float32), ((2, 2), (2, 2)), mode="wrap")
+        im = Image.fromarray(g).resize((int((cells_x + 5) * w / cells_x), int((cells_y + 4) * h / cells_y)), Image.BICUBIC)
+        y, x = int(2 * h / cells_y), int(2 * w / cells_x)
+        return np.asarray(im)[y:y + h, x:x + w]
+
+    step = lambda a, lo, hi: np.clip((a - lo) / (hi - lo), 0, 1)
+    # All strips wear the same marks, because a rib passes from one strip to the next.
+    fleck = step(noise(110, 330) + 0.55 * (noise(7, 24) - 0.5) + 0.35 * (noise(26, 80) - 0.5), 0.66, 0.84)
+    fine = step(noise(200, 1000), 0.62, 0.90)
+    crumb = step(noise(90, 400), 0.30, 0.80)
+    pit = step(noise(130, 640) + 0.3 * (noise(9, 40) - 0.5), 0.80, 1.02)
+    blotch = step(0.6 * noise(3, 13) + 0.4 * noise(11, 42), 0.42, 0.78)
+    scar, lip = np.zeros((h, w), np.float32), np.zeros((h, w), np.float32)
+    for _ in range(26):
+        ry, rx = rng.uniform(5, 13), rng.uniform(4, 9)
+        cy, cx, turn = rng.integers(h), rng.integers(24, w - 24), rng.uniform(-0.5, 0.5)
+        q = int(max(ry, rx) * 1.8)
+        gx, gy = np.meshgrid(np.arange(-q, q + 1), np.arange(-q, q + 1))
+        a = np.arctan2(gy, gx)
+        r = np.hypot((gx + gy * turn) / rx, gy / ry) * (1 + 0.16 * np.sin(3 * a + turn * 9) + 0.10 * np.sin(5 * a + cy))
+        rows, cols = (cy + gy) % h, np.clip(cx + gx, 0, w - 1)
+        scar[rows, cols] = np.maximum(scar[rows, cols], step(r, 1.05, 0.72))
+        lip[rows, cols] = np.maximum(lip[rows, cols], np.exp(-((r - 1.2) / 0.16) ** 2))
+    wide = lambda a: np.pad(np.tile(a, (1, 5)), ((0, 0), (0, SIZE - n)), mode="edge")
+    fleck, fine, crumb, pit, blotch, scar, lip = map(wide, (fleck, fine, crumb, pit, blotch, scar, lip))
+
+    cork = step(color[..., 0] - color[..., 1], -0.012, 0.012)
+    live = 1 - blur(cork, 1)
+    beside = np.clip(blur(cork, 26) * 1.7, 0, 1) * live
+    c = color.copy()
+
+    def lay(c, share, tone):
+        return c * (1 - (share * live)[..., None]) + np.array(tone) * (share * live)[..., None]
+
+    c = lay(c, 0.45 * blotch + 0.45 * beside, [0.235, 0.200, 0.095])
+    # The cork breaks up into crumbs before it ends.
+    c = lay(c, 0.85 * step(0.55 * fine + 0.45 * crumb + 1.1 * beside, 1.00, 1.25), [0.205, 0.150, 0.112])
+    c = lay(c, 0.35 * fine, [0.170, 0.150, 0.085])
+    c = lay(c, 0.75 * fleck * (0.5 + 0.5 * step(crumb, 0.2, 0.6)), [0.560, 0.530, 0.430])
+    c = lay(c, 0.55 * pit, [0.085, 0.080, 0.045])
+    c = lay(c, 0.55 * lip, [0.420, 0.370, 0.270])
+    c = lay(c, 0.92 * scar, [0.030, 0.026, 0.021])
+
+    dz = live * (0.00005 * fleck + 0.00003 * fine - 0.00010 * pit - 0.00022 * scar + 0.00012 * lip)
+    dy = (np.roll(dz, 1, 0) - np.roll(dz, -1, 0)) / (2 * 0.5 / h)
+    dx = np.gradient(dz, axis=1) / (0.12 / w)
+    edge = np.clip((blur(cork, 5) * (1 - blur(cork, 5)) * 4 - 0.15) * 1.6, 0, 1)
+    flat = normal[..., :2] / np.maximum(normal[..., 2:], 0.2) * (1 - 0.7 * edge)[..., None]
+    normal = np.concatenate([flat - np.stack([dx, dy], 2), np.ones_like(dz)[..., None]], 2)
+    return c, normal / np.linalg.norm(normal, axis=2, keepdims=True), np.clip(height + dz / 0.004, 0, 1)
+
+
+def save_skin(name, color, normal, height):
+    save(display(color), OUT / f"{name}_color.jpg", 88)
+    save(normal * 0.5 + 0.5, OUT / f"{name}_normal.jpg", 88)
+    save(np.repeat(height[..., None], 3, 2), OUT / f"{name}_height.jpg", 86)
+
+
 def skin(name, folder):
     """Skin for the ribs of a cactus: five strips side by side, each one rib wide (valley, crest, valley) and half a metre
     tall. A strip goes from one amount of cork at its foot to another at its top. All use the same noise, which repeats
@@ -280,9 +355,8 @@ def skin(name, folder):
     dx = np.gradient(z, axis=1) / (0.12 / w)
     normal = np.stack([-dx, -dy, np.ones_like(z)], 2)
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
-    save(display(color), OUT / f"{name}_color.jpg", 88)
-    save(normal * 0.5 + 0.5, OUT / f"{name}_normal.jpg", 88)
-    save(np.repeat(np.clip(0.5 + (z - z.mean()) / 0.004, 0, 1)[..., None], 3, 2), OUT / f"{name}_height.jpg", 86)
+    color, normal, height = weather(color, normal, np.clip(0.5 + (z - z.mean()) / 0.004, 0, 1))
+    save_skin(name, color, normal, height)
     print(name, "average colour, linear:", color.mean((0, 1)).round(3))
 
 
