@@ -12,6 +12,8 @@ use sylva_core::{BranchId, BranchRole, PlantGraph};
 pub const TILE: f32 = 1.0;
 /// Bark on thin twigs is not squeezed below this girth, or it would turn to noise.
 const LEAST_GIRTH: f32 = 0.10;
+/// Limbs of limbs do not get finer bark than this width for a repeat.
+const FINEST: f32 = 0.35;
 
 pub struct BranchWrap {
     pts: Vec<Vec3>,
@@ -47,6 +49,30 @@ fn cuts(pts: &[Vec3]) -> Vec<Vec3> {
     (0..=last).map(|i| (dir(i.min(last - 1)) + dir(i.saturating_sub(1))).normalize_or(dir(i.min(last - 1)))).collect()
 }
 
+/// Whole repeats of the texture round a branch.
+///
+/// Repeats stay the same all the way up, so bark gets finer as a trunk thins. A limb starts with the bark its parent has
+/// where it leaves; with coarser bark it would look as if it came from another tree.
+fn repeats(graph: &PlantGraph, id: BranchId) -> f32 {
+    let b = &graph.branches;
+    let (pts, rads) = (b.points(id), b.radii(id));
+    // Girth above any flare at the foot.
+    let long: f32 = pts.windows(2).map(|w| w[0].distance(w[1])).sum();
+    let mut left = (long * 0.2).min(1.5);
+    let above = pts.windows(2).position(|w| {
+        left -= w[0].distance(w[1]);
+        left <= 0.0
+    });
+    let girth = TAU * above.map_or(rads[0], |k| rads[k + 1]);
+    let tile = match b.parent[id.0 as usize] {
+        Some(on) if b.role[id.0 as usize] != BranchRole::Root && b.role[on.0 as usize] != BranchRole::Root => {
+            (TAU * b.sample(on, b.parent_t[id.0 as usize]).2 / repeats(graph, on)).clamp(FINEST, TILE)
+        }
+        _ => TILE,
+    };
+    (girth / tile).round().max(1.0)
+}
+
 impl BranchWrap {
     pub fn new(graph: &PlantGraph, id: BranchId) -> Self {
         let (mut pts, mut rads, _) = resample_curve(graph.branches.points(id), graph.branches.radii(id), 2);
@@ -68,11 +94,8 @@ impl BranchWrap {
         for w in pts.windows(2) {
             along.push(along.last().unwrap() + w[0].distance(w[1]));
         }
-        // Girth above any flare at the foot.
-        let clear = (along.last().unwrap() * 0.2).min(1.5);
-        let r = along.iter().zip(&rads).find(|(s, _)| **s >= clear).map_or(rads[0], |x| *x.1);
         let root = graph.branches.role[id.0 as usize] == BranchRole::Root;
-        let around = (TAU * r / TILE).round().max(1.0);
+        let around = repeats(graph, id);
         // Along the branch the texture runs at the same scale as round it.
         let rate: Vec<f32> = rads.iter().map(|r| if root { -1.0 / TILE } else { around / (TAU * r).max(LEAST_GIRTH) }).collect();
         let mut v = vec![0.0f32];
