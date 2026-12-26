@@ -180,6 +180,96 @@ fn fill_pinches(field: &mut [f32], [nx, ny, nz]: [usize; 3], cells: &[[u32; 3]],
     }
 }
 
+/// Whose bark a triangle wears.
+fn most(o: [u32; 3]) -> u32 {
+    if o[0] == o[1] || o[0] == o[2] {
+        o[0]
+    } else if o[1] == o[2] {
+        o[1]
+    } else {
+        o[0].min(o[1]).min(o[2])
+    }
+}
+
+/// Whose bark each triangle wears. One that would stick into another limb's bark as a tooth wears that one's.
+fn worn(indices: &[u32], owner: &[u32]) -> Vec<u32> {
+    let all = indices.as_chunks::<3>().0;
+    let mut whose: Vec<u32> = all.iter().map(|t| most(t.map(|v| owner[v as usize]))).collect();
+    let mut first: HashMap<(u32, u32), usize> = HashMap::new();
+    let mut beside: Vec<[Option<usize>; 3]> = vec![[None; 3]; all.len()];
+    // Only triangles that touch a second limb's bark can matter.
+    let mixed: Vec<bool> = {
+        let mut edge = vec![false; owner.len()];
+        for (t, w) in all.iter().zip(&whose) {
+            if t.iter().any(|&v| owner[v as usize] != *w) {
+                t.iter().for_each(|&v| edge[v as usize] = true);
+            }
+        }
+        all.iter().map(|t| t.iter().any(|&v| edge[v as usize])).collect()
+    };
+    let near: Vec<usize> = (0..all.len()).filter(|&i| mixed[i]).collect();
+    for &i in &near {
+        let t = all[i];
+        for (k, (a, b)) in [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])].into_iter().enumerate() {
+            if let Some(j) = first.remove(&(a.min(b), a.max(b))) {
+                let l = (0..3).find(|&l| (all[j][l], all[j][(l + 1) % 3]) == (b, a) || (all[j][l], all[j][(l + 1) % 3]) == (a, b));
+                (beside[i][k], beside[j][l.expect("a shared edge")]) = (Some(j), Some(i));
+            } else {
+                first.insert((a.min(b), a.max(b)), i);
+            }
+        }
+    }
+    for _ in 0..3 {
+        for &i in &near {
+            let o = beside[i].map(|j| j.map_or(whose[i], |j| whose[j]));
+            let main = most(o);
+            if o.iter().filter(|&&w| w == main).count() > 1 {
+                whose[i] = main;
+            }
+        }
+    }
+    whose
+}
+
+/// Bark changes from one limb's to another's along edges of the mesh, which run in a zigzag. Slides their ends over the surface, by
+/// `reach` at most, until the line runs straight. Says which vertices have moved.
+fn straighten(points: &mut [Vec3], normals: &[Vec3], indices: &[u32], whose: &[u32], reach: f32) -> Vec<bool> {
+    let mut sides: HashMap<(u32, u32), u32> = HashMap::new();
+    let mut next: Vec<Vec<u32>> = vec![Vec::new(); points.len()];
+    for (t, &whose) in indices.as_chunks::<3>().0.iter().zip(whose) {
+        for (a, b) in [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])] {
+            let edge = (a.min(b), a.max(b));
+            match sides.remove(&edge) {
+                Some(other) if other != whose => {
+                    next[a as usize].push(b);
+                    next[b as usize].push(a);
+                }
+                Some(_) => {}
+                None => {
+                    sides.insert(edge, whose);
+                }
+            }
+        }
+    }
+    let line: Vec<usize> = (0..points.len()).filter(|&v| next[v].len() == 2).collect();
+    let start: Vec<Vec3> = line.iter().map(|&v| points[v]).collect();
+    for _ in 0..16 {
+        let eased: Vec<Vec3> = line
+            .iter()
+            .zip(&start)
+            .map(|(&v, &from)| {
+                let mean = (points[next[v][0] as usize] + points[next[v][1] as usize]) * 0.5;
+                let step = points[v].lerp(mean, 0.5) - from;
+                from + (step - normals[v] * step.dot(normals[v])).clamp_length_max(reach)
+            })
+            .collect();
+        line.iter().zip(eased).for_each(|(&v, p)| points[v] = p);
+    }
+    let mut moved = vec![false; points.len()];
+    line.iter().for_each(|&v| moved[v] = true);
+    moved
+}
+
 /// Relaxes the few places where relief pushed vertices past each other in a tight crease. Updates the normals.
 fn unfold(m: &mut MeshData, adj: &[Vec<u32>]) {
     m.recompute_normals();
@@ -687,11 +777,20 @@ fn voxelize_caps(
     };
     let shaded: Vec<Shaded> = (0..vcount).into_par_iter().map(shade).collect();
     // Wraps are measured on the smooth surface, before relief moves it.
-    let smooth = m.positions.clone();
+    let mut smooth = m.positions.clone();
+    // Relief finer than the mesh would stand out as single facets, so each point goes halfway to what those around it do.
+    let relief: Vec<f32> = shaded.iter().zip(&smooth).zip(&m.normals).map(|((v, p), n)| (v.position - *p).dot(*n)).collect();
+    let even = |v: usize| {
+        let near = &adj[v];
+        let mean = near.iter().map(|&j| relief[j as usize]).sum::<f32>() / near.len().max(1) as f32;
+        0.5 * (relief[v] + if near.is_empty() { relief[v] } else { mean })
+    };
     let owner: Vec<u32> = shaded.iter().map(|v| v.owner).collect();
+    let whose = worn(&m.indices, &owner);
+    let moved = straighten(&mut smooth, &m.normals, &m.indices, &whose, 0.7 * dx);
     for (vi, v) in shaded.into_iter().enumerate() {
-        m.positions[vi] = v.position;
-        m.uvs.push(v.uv);
+        m.positions[vi] = smooth[vi] + m.normals[vi] * even(vi);
+        m.uvs.push(if moved[vi] { uv_for(graph, wraps, v.owner, smooth[vi]) } else { v.uv });
         m.colors.push(v.color);
         m.wind_weights.push(v.wind);
         m.wind.push(wind.body(BranchId(if v.owner & FLANK == 0 { v.owner } else { 0 }), smooth[vi]));
@@ -704,9 +803,8 @@ fn voxelize_caps(
 
     // One wrap per triangle: corners that belong to another limb, or to the far side of the seam, get a copy.
     let mut copies: HashMap<(u32, u32, bool), u32> = HashMap::new();
-    for tri in m.indices.as_chunks_mut::<3>().0 {
+    for (tri, branch) in m.indices.as_chunks_mut::<3>().0.iter_mut().zip(whose) {
         let o = tri.map(|v| owner[v as usize]);
-        let branch = if o[0] == o[1] || o[0] == o[2] { o[0] } else if o[1] == o[2] { o[1] } else { o[0].min(o[1]).min(o[2]) };
         let wrap = &wraps[if branch & FLANK == 0 { branch as usize } else { 0 }];
         let uv: [Vec2; 3] = std::array::from_fn(|k| {
             let v = tri[k] as usize;

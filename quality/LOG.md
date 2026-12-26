@@ -564,3 +564,11 @@ A look now counts as at most 30% off. Gate 6 at a glance: hazel LOD2 holds and L
 - Gate 15 at a glance: wheat, elephant ear and carrot pass. Lavender misses at the stalks' feet by 2.5 pixels (1 mm); lemongrass and turmeric at far levels.
 - The check itself: a leaf that touches its own row and another straw is now compared with its own row, and a plant that only rocks is no longer said to stand still. Gate 1: 320 of 320 planted cases judged correctly.
 - Still on the list and meant to be stiff: cacti, succulents, fungi, mosses, dead wood. Not meant: `silk_floss_tree`, whose limbs are too thick to bend and whose twigs do not move by a pixel.
+
+**Close-ups of all 60 plants (26 December 2026).** I drew each at 0.5 m and 3 m (`sylva views <id> --only leaf_0.5m,leaf_3m,bark_0.5m,fork_3m`; 60 plants in about 14 minutes) and looked at all of them. This is not a blind review. Faults found and mended:
+- Sculpted forks: the line where a limb's bark meets the trunk's was a row of teeth. It now runs straight (`worn`, `straighten` in `collar_sdf.rs`). Seen on Japanese maple; holds for every sculpted tree.
+- Sculpted trunks: relief finer than the mesh stood out as folded flaps (weeping willow). Each point now goes halfway to what those around it do.
+- Banana: leaf stalks were pipes pushed into the stem. They now leave it as sheaths and arch out. Bamboo: the lower edge of its sheaths was a saw. Date palm: cut leaf bases wore a contour map.
+- The view `fork_3m` showed the foot of a root instead of a fork, and stood inside thick trunks. It now looks at the lowest limb, 3 m from the bark. On `world_tree` it still stands inside.
+- Left: long bare low limbs with an elbow (beech, apple, hazel, juniper); Italian cypress shows much trunk at 3 m.
+Tests pass (304 s). Geometry of the 60 at a glance: as before, 5 of 57 with faults (`italian_cypress` 2, `olive_tree` 1, `scots_pine` 1, `sunflower` 1 and `twisted_hollow_tree` 31 of 36 plants); `norway_spruce`, `silver_fir` and `world_tree` not rerun.

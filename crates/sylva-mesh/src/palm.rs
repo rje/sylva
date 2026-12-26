@@ -803,8 +803,13 @@ fn cut_base(m: &mut MeshData, size: [f32; 3], lean: f32, worn: bool, colors: [Ve
         None => colors[2],
     };
     let from = rng.range(0.2, 0.6);
-    let uv = |i: usize, k: usize| Vec2::new(k as f32 / sides as f32, from + (i as f32 / loops.len() as f32) * long / TILE);
+    // The bark goes round the sides, and lies flat across the cut.
+    let flat = |p: Vec3| Vec2::new(p.dot(x), p.dot(out)) * (0.7 / TILE) + Vec2::splat(from);
+    let uv = |i: usize, k: usize| {
+        if i < steps.len() { Vec2::new(k as f32 / sides as f32, from + (i as f32 / loops.len() as f32) * long / TILE) } else { flat(loops[i][k % sides]) }
+    };
     shell(m, loops.len(), sides, [Vec3::ZERO, middle + n * 0.0012], 0, |i, k| loops[i][k], color, uv, |_| 0.05);
+    *m.uvs.last_mut().expect("the middle of the cut") = flat(middle);
 }
 
 /// A torn piece of the brown cloth between leaf bases, its foot at the origin, inside the trunk.

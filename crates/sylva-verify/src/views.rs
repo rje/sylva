@@ -1,7 +1,7 @@
 //! The fixed views every species is judged by.
 
 use glam::Vec3;
-use sylva_core::{BranchId, GeneratedAsset};
+use sylva_core::{BranchId, BranchRole, GeneratedAsset};
 use sylva_render::{Camera, RenderSceneSettings};
 
 pub struct Shot {
@@ -43,7 +43,7 @@ fn leaf_spot(a: &GeneratedAsset, toward: Vec3) -> Vec3 {
 fn fork_spot(a: &GeneratedAsset) -> Option<Vec3> {
     let b = &a.graph.branches;
     let first = |i: usize| b.points(BranchId(i as u32)).first().copied();
-    (1..b.len()).filter(|&i| b.parent[i] == Some(BranchId(0)) && b.order[i] == 1).filter_map(first).filter(|p| p.y > 0.3).min_by(|p, q| p.y.total_cmp(&q.y))
+    (1..b.len()).filter(|&i| b.parent[i] == Some(BranchId(0)) && b.order[i] == 1 && b.role[i] != BranchRole::Root).filter_map(first).filter(|p| p.y > 0.3).min_by(|p, q| p.y.total_cmp(&q.y))
 }
 
 fn settings(light: Light, sight: Vec3) -> RenderSceneSettings {
@@ -89,7 +89,9 @@ pub fn fixed(a: &GeneratedAsset, turn: f32, light: Light) -> Vec<Shot> {
         add("bark_3m", t + toward * (r + 3.0) + up * 0.2, t, FOV_DEG);
     }
     if let Some(f) = fork_spot(a) {
-        let d = (height * 0.2).clamp(0.3, 3.0);
+        // From the bark, not from the middle of the trunk.
+        let r = trunk.map_or(0.0, |t| a.graph.branches.sample(BranchId(0), (f.y / t[t.len() - 1].y).clamp(0.0, 1.0)).2);
+        let d = r + (height * 0.2).clamp(0.3, 3.0);
         add("fork_3m", f + (toward - up * 0.05).normalize() * d, f, FOV_DEG);
     }
     add("plant", centre + toward * fit + up * height * 0.05, centre, FOV_DEG);

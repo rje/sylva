@@ -424,14 +424,15 @@ fn sheath(r: f32, color: Vec3, blotches: Option<f32>, rng: &mut LineageRng) -> M
     let (tall, reach) = if blotches.is_some() { (5.2 * r, 2.75) } else { (6.5 * r, 2.2) };
     let (loose, skew) = (rng.range(0.4, 1.6), rng.range(-0.25, 0.25));
     for i in 0..=N {
-        let v = i as f32 / N as f32;
+        // It comes out of the culm at once, so that its lower edge is a clean ring.
+        let v = if i == 0 { 0.0 } else { (i as f32 / N as f32 - 0.09).max(0.012) / 0.91 };
         for k in 0..=N {
             let s = k as f32 / N as f32 * 2.0 - 1.0;
             let a = s * reach * (1.0 - v.powf(1.6)).max(0.02) + skew * v;
             let off = match blotches {
                 _ if i == 0 => FOOT,
                 Some(_) => 1.06 - 0.26 * v,
-                None => 1.05 + loose * (v - 0.35).max(0.0).powi(2),
+                None => 1.09 + loose * (v - 0.35).max(0.0).powi(2),
             };
             // The thin margins stay pale.
             let covered = blotches.unwrap_or(0.0) * (0.45 + 0.8 * v) * if s.abs() > 0.9 { 0.1 } else { rng.range(0.35, 1.4) };

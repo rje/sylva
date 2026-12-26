@@ -78,7 +78,7 @@ mottle = 0.9
 grows = [
   { part = "sheath", count = [[7, 9]], from = 0.03, to = 0.75, lean = [2, 3], sink = 0.0, jitter = 0.8 },
   { part = "dead_leaf", count = [[2, 3]], from = 0.84, to = 0.92, lean = [168, 176], jitter = 0.3, sink = 0.0 },
-  { part = "leaf", count = [[9, 11]], from = 0.90, to = 0.99, turn = 152, lean = [28, 86], size = [0.92, 1.0], sink = 0.75, jitter = 0.7 },
+  { part = "leaf", count = [[9, 11]], from = 0.86, to = 0.98, turn = 152, lean = [8, 20], size = [0.92, 1.0], sink = 0.8, jitter = 0.6 },
   { part = "cigar", arrange = "tip", sink = 0.5, lean = [2, 2] },
   { part = "bunch", arrange = "tip", lean = [28, 28], sink = 0.6, chance = 0.85, age = 0.8 },
 ]
@@ -98,7 +98,7 @@ color = [0.24, 0.30, 0.09]
 foot_color = [0.21, 0.14, 0.08]
 mottle = 0.8
 grows = [
-  { part = "leaf", count = [[5, 7]], from = 0.82, to = 0.99, turn = 152, lean = [10, 60], size = [0.8, 0.95], sink = 0.75, jitter = 0.7 },
+  { part = "leaf", count = [[5, 7]], from = 0.80, to = 0.98, turn = 152, lean = [6, 16], size = [0.8, 0.95], sink = 0.8, jitter = 0.6 },
   { part = "cigar", arrange = "tip", sink = 0.5 },
 ]
 
@@ -128,13 +128,14 @@ mottle = 0.7
 name = "leaf"
 shape = "stem"
 variants = 10
-length = 0.45
+length = 0.6
 width = 0.055
-outline = [[0.0, 1.5], [0.25, 1.0], [1.0, 0.62]]
-flat = 0.75
-curl = [-4, -22]
-sides = 10
-rings = 8
+# Its foot is a sheath that wraps the stem and grows out of it.
+outline = [[0.0, 1.9], [0.08, 2.75], [0.16, 2.5], [0.32, 1.45], [0.45, 1.05], [1.0, 0.62]]
+flat = 0.62
+curl = [-14, -74]
+sides = 14
+rings = 16
 color = [0.24, 0.33, 0.10]
 grows = [{ part = "blade", arrange = "tip", jitter = 0.1, sink = 0.6, bake = true }]
 
