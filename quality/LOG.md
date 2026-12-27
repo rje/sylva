@@ -552,7 +552,7 @@ the Blender import check: height 19.720 of 19.720 m, coverage 1.000, brightness 
 | M4 | Closed on 27 December, on a sample: gates 4, 5, 7, 9, 10, 12 and 20 as before, gate 6 on five views a plant for the six exemplars. In the full 85 views fern, meadow grass and fly agaric still miss narrowly (below) |
 | M5 | Closed on 26 December, on a sample: 530 species with clean geometry (60 asked for), fresh reviewers named 97% of 20 right; the two defects they found are corrected and were not found again |
 | M6 | Closed: gate 16 (table of the 60 species, 25 December), 17 and 18 |
-| M7 | Next: every gate once, from a fresh clone. Gate 14 needs the laptop's Unreal |
+| M7 | Run on 27 December, from a fresh clone, on several commits of that day. **Not all green:** gates 6 (full run), 13 (detail levels in Blender), 15 and 20 are red, listed as known flaws; gate 14 was not run. Table at the end of this file |
 
 **One glint no longer dims a whole level (26 December 2026).** In 1 of the 42 looks a level is matched in, the sun glinted on the coarse canes of the bamboo and made LOD3 81% too bright; the match then dimmed the leaves for all looks.
 A look now counts as at most 30% off. Gate 6 at a glance: hazel LOD2 holds and LOD3 goes from 0.84 to 0.90; reed LOD3 misses in 1 of 5 views instead of 2 and holds; bamboo LOD3 in 2 instead of 3 and still fails. Agave's impostor 1.15 to 1.17.
@@ -629,3 +629,27 @@ Tests pass (304 s). Geometry of the 60 at a glance: as before, 5 of 57 with faul
   Changed: needles run out to a point over the last 30% of their length instead of 13%; the pads are a quarter smaller, flatter and nearly black, as in the reference photo, and the spines a little more orange. Gates 4 and 5 pass for both; the saguaro has no view outside at any level in gate 6 at a glance.
 - **Sixth close-up batch, `4fc41d8`: one fault left.** Needles, spine pads and oak leaves pass. A low spruce limb looked pushed into the trunk: moss lay thick on its upper side from the first centimetre, where the trunk beside it has little. The foot of a limb now has its parent's bark colour and moss, for two and a half times the length of the swelling.
   One more batch is drawn after this and recorded whatever it says: drawing until one passes would prove nothing.
+- **Seventh and last close-up batch, `c7f6702`: gate 20 fails with 2 of 18.** Spruce needles at the camera are flat blades with cut-off ends: those were their feet, 0.8 of the full width where they leave the twig. They now narrow to 0.35 there. Not reviewed since.
+  Saguaro: brown bark ends at a straight line. It is the edge of a rib in front of the next one, which the camera moved 16 degrees shows; the pattern itself does not break. Nothing changed, and the verdict stands.
+  After the needles: gates 4 and 5 pass for the spruce, and from 3 views only the impostor is outside once (1.12).
+
+### M7: every gate once (27 December 2026)
+
+Fresh clone of the repository, release build. The six main plants, unless it says otherwise. The code changed during the day, so the commit is given for each. Gates 8, 19 and 21 were dropped earlier.
+
+| Gate | Result | Commit | What was run |
+|---|---|---|---|
+| 14 Unreal, Unity | **NOT RUN** | | No editor here. Last run in Unreal: five of six pass, the spruce's crown covers 18% too little. Unity never |
+| 6 Detail levels | **FAIL** | 391a96d, 130f55f | 5 views: all six within limits (spruce from 3). 85 views: fern, meadow grass and fly agaric miss in 1 to 3; oak, spruce and saguaro not run |
+| 13 Blender | **FAIL** in part | 391a96d | Validator: no errors in 12 files. Full plants pass for five; the spruce's did not finish in 10 minutes. Detail levels pass for fly agaric and meadow grass, fail for fern (1.24) and saguaro (1.20, too bright); oak and spruce not run |
+| 15 Wind | **FAIL** | 6eda7be | One plant each: fern, saguaro and fly agaric pass; oak 1.49 px, spruce 1.14 px (limit 1), grass 5.02% (limit 5%). 24 plants each did not finish in 40 minutes. Frame strips not reviewed |
+| 20 Close-ups | **FAIL** | c7f6702 | 2 of 18 pictures. Batches before it the same day: 2 and 1 |
+| 1 Checks are real | PASS | 391a96d | 320 of 320 planted cases |
+| 2 Tests | PASS | b72fda9 | 182 tests, no warnings, 2 skipped for listed flaws |
+| 3 Repeatable | PASS | 391a96d | 260 files, twice, identical |
+| 4 Geometry | PASS | b72fda9 | Six of six. Spruce and saguaro again after their last change |
+| 5 Botany | PASS | 130f55f | 97 to 100 of 100 seeds in range. Spruce again after its last change |
+| 12 No special cases | PASS | 391a96d | Four plants under another name |
+| 7, 9 Recognised, no defects | PASS, earlier | b247831 | Not repeated: reviewers of 26 December |
+| 10, 17 Generality, authoring | PASS, earlier | | Not repeated: ten plants made from the guide alone |
+| 11, 16, 18 Breadth, speed, docs | PASS, earlier | | Not repeated |

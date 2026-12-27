@@ -1,0 +1,62 @@
+[
+ {
+  "image": "01",
+  "kind": "seams",
+  "real": true,
+  "why": "On the rib right of centre the brown bark ends at a dead straight vertical line and turns green, while every other bark edge is ragged; the line also cuts through the bare areoles. It is large, in full light and looks like two strips joined."
+ },
+ {
+  "image": "02",
+  "kind": "streaks",
+  "real": true,
+  "why": "The whole trunk is covered in unbroken vertical lines like a barcode, with no bark structure at all. It looks like a stretched texture at first glance."
+ },
+ {
+  "image": "06",
+  "kind": "plastic",
+  "real": false,
+  "why": "The stems are rather smooth, but they have folds, ridges and faint stains and read as pale mushroom flesh. Missing the fibrous texture takes the photograph."
+ },
+ {
+  "image": "06",
+  "kind": "wrong_shape",
+  "real": false,
+  "why": "The warts are somewhat angular close up, but they read at once as the raised white flecks of a fly agaric, irregular in size and spacing. The difference from soft tufts needs a photograph or a trained eye."
+ },
+ {
+  "image": "12",
+  "kind": "tiling",
+  "real": true,
+  "why": "The same small bark plate repeats in clear rows and columns over the whole trunk and the branch, like shingles. The grid is obvious without being told."
+ },
+ {
+  "image": "14",
+  "kind": "wrong_shape",
+  "real": false,
+  "why": "The leaves are lobed, veined and varied and read as oak at once, helped by the acorns. Some lobes are a little pointed, which only a trained eye or the photograph shows."
+ },
+ {
+  "image": "17",
+  "kind": "wrong_shape",
+  "real": false,
+  "why": "The shoots read as a natural conifer with needles along brown twigs. That they are rather long and flat for spruce is a botanical point; nothing looks broken."
+ },
+ {
+  "image": "18",
+  "kind": "plastic",
+  "real": false,
+  "why": "The needles are smooth, but they have soft shading and colour variation and are not glossy; real needles are smooth too. What looks fake here is their angular shape, not the surface."
+ },
+ {
+  "image": "18",
+  "kind": "streaks",
+  "real": false,
+  "why": "The lines along the twig are soft, but they vary in colour and read as fibrous bark or wood grain in shade. A player would accept it as a branch."
+ },
+ {
+  "image": "18",
+  "kind": "wrong_shape",
+  "real": true,
+  "why": "The near needles are broad flat blades with squared-off, angular ends made of a few visible polygons, some not clearly attached to the twig. They look like cut strips, not conifer needles, and fill the foreground."
+ }
+]

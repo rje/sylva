@@ -1,0 +1,153 @@
+[
+ {
+  "image": "01",
+  "problems": [
+   {
+    "kind": "seams",
+    "where": "down the rib crests, clearest on the rib right of centre",
+    "what": "a thin straight vertical line runs down the crest and cuts through the bare areoles, with the bark not matching on either side"
+   }
+  ],
+  "worst": "the hard straight line down the rib crest that slices the areoles"
+ },
+ {
+  "image": "02",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk",
+    "what": "the bark is pulled into long unbroken vertical stripes, like a barcode, with no plates, cracks or cross breaks"
+   }
+  ],
+  "worst": "bark smeared into continuous vertical stripes"
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": "hard black blotches and bands on the stems"
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "warts on the caps, most on the small front mushroom",
+    "what": "warts are hard, angular, faceted chips like gravel instead of soft, crumbly, fluffy patches"
+   },
+   {
+    "kind": "plastic",
+    "where": "stems and swollen base, most on the small front mushroom",
+    "what": "smooth moulded surface like wax or plaster, without the fibrous, shaggy flesh of the real stem"
+   }
+  ],
+  "worst": "the angular stone-like warts and waxy moulded base"
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": "a few nearly white, washed-out fronds at the back"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [],
+  "worst": "smooth, bare, pale branch without bark detail"
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk and the side branch",
+    "what": "the same small bark plate repeats in regular rows and columns, like shingles or knitting"
+   }
+  ],
+  "worst": "the same small bark tile repeated in a grid over the trunk"
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [],
+  "worst": "slightly blurred bark on the near twigs"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "the near spray in the centre and lower middle",
+    "what": "needles are long, wide, flat blades like small leaves, not short, stiff, narrow four-sided spruce needles"
+   }
+  ],
+  "worst": "the wide flat blade-like needles on the near spray"
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles in the foreground, lower left and right",
+    "what": "needles are broad, flat, folded blades with cut-off angular ends, like bamboo leaves instead of thin four-sided spruce needles"
+   },
+   {
+    "kind": "plastic",
+    "where": "foreground needles",
+    "what": "smooth, even green with no surface detail, like plastic strips"
+   },
+   {
+    "kind": "streaks",
+    "where": "the brown branch crossing the picture",
+    "what": "bark is smeared into long blurry streaks along the branch"
+   }
+  ],
+  "worst": "the broad, flat, angular needles that look like plastic bamboo leaves"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": "the evenly grainy, sandpaper-like branch without scales or needle pegs"
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

@@ -33,15 +33,15 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 | Unreal 5.7.4 | Full plants of six species, with materials, Nanite, collision and a far stand-in; oak, spruce, fern and grass sway. Five pass the import check; the spruce's crown covers 18% too little. No detail levels |
 | Unity, Bevy | Importers are written. Neither has ever been run |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
-| Clean copy | Builds, draws, makes a new species and exports by the steps above; 175 tests pass |
+| Clean copy | Builds, draws, makes a new species and exports by the steps above; 182 tests pass |
 | USD | `usdchecker` is run by hand, not for every version |
 | Geometry (gate 4) | 530 of 533 species clean, one plant of each. The other 3 are listed as known flaws, as are four that fail on 1 of 36 plants |
-| Repeatable (gate 3) | The six main species: two runs, 256 files, identical |
+| Repeatable (gate 3) | The six main species: two runs, 260 files, identical |
 | The guide (gates 10 and 17) | An AI agent that knew only the guide made ten plants drawn at random. All ten passed the geometry check and were exported |
 | Names (gate 12) | Six plants exported under another name: the same but for the name |
 | Detail levels (gate 6) | From 5 views, the six main plants hold, and so do birch, bamboo, rosemary, reed, hazel and agave. From all 85 views, fern, meadow grass and fly agaric are just too bright in 1 to 3; oak, spruce and saguaro have not been checked that far |
 | Wind (gate 15) | Six main plants: roots, stretch and joints hold, but grass stretches 5.02% (limit 5%) and leaves of oak and spruce shift by up to 1.5 pixels when the level changes (limit 1). Others are weaker, most of all palms |
-| Close-ups (gate 20) | Passes for the six main plants, by fresh reviewer agents (commit 5e00e7a). The oak's leaf has changed since |
+| Close-ups (gate 20) | Fails. Fresh reviewer agents named a fault that a second one confirmed in 2 of 18 pictures (commit c7f6702): spruce needles right at the camera, and an edge on the saguaro. An earlier batch passed (5e00e7a); the two between them failed as well |
 
 What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md).
 

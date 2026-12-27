@@ -1,0 +1,148 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk",
+    "what": "bark is drawn out into long unbroken vertical lines, with no plates, cracks or cross breaks"
+   }
+  ],
+  "worst": "bark smeared into long vertical stripes"
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": "hard black blotches along the stems"
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "stems and swollen bases, most of all the small button in front",
+    "what": "smooth, softly rounded white surface like melted wax or plaster instead of fibrous, shaggy flesh"
+   }
+  ],
+  "worst": "waxy, plaster-like stems and bases"
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [],
+  "worst": "bare, smooth, pale stretches of branch"
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk and the side branch",
+    "what": "the same small bark plate repeats in regular rows and columns, like shingles"
+   }
+  ],
+  "worst": "the same bark patch repeated in a grid over the trunk"
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "larger leaves in the centre and lower part",
+    "what": "several leaves have pointed, jagged lobes and angular outlines instead of evenly rounded oak lobes"
+   }
+  ],
+  "worst": "pointed, angular lobes on the nearest leaves"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "nearest shoot, centre to bottom",
+    "what": "needles are wide, flat, long blades in feather-like rows, more like yew or a palm frond than stiff narrow spruce needles"
+   }
+  ],
+  "worst": "flat blade-like needles on the nearest shoot"
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles in the foreground on and beside the twig",
+    "what": "needles are broad flat blades with angular, cut-off ends, like bamboo leaves, not thin four-sided spruce needles"
+   },
+   {
+    "kind": "plastic",
+    "where": "foreground needles",
+    "what": "smooth, even green surface with no fine detail, like cut plastic strips"
+   },
+   {
+    "kind": "streaks",
+    "where": "brown twig crossing the picture",
+    "what": "bark is blurred and stretched along the length of the twig"
+   }
+  ],
+  "worst": "needles are wide flat blades with angular cut ends"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

@@ -33,8 +33,8 @@ Confirm these before relying on them. If one is wrong, correct it here.
 **Broken or weak**
 - Gate 6: the owner accepted the exemplars' levels from pictures on 23 December 2026. At a glance (5 views) all six pass now, and six others with them. In a full run fern, meadow grass and fly agaric still miss narrowly. Ivy was not looked at again.
 - Gate 4: 530 of 533 species clean, one plant of each. Of the 60 main species 56 are clean on 36 plants each (several runs on 26 December, not all on the same commit); the olive, the sunflower, the twisted hollow tree and the world tree each have a fault on 1 of 36. See `quality/KNOWN_FLAWS.md`.
-- Gate 15: grass stretches 5.02% (limit 5%); leaves of oak and spruce shift by 2.1 and 1.5 pixels at a change of level (limit 1). Palms are worst among the others.
-- Gate 20 fails with 17 faults. The owner accepted the close-ups on 23 December 2026.
+- Gate 15: grass stretches 5.02% (limit 5%); leaves of oak and spruce shift by 1.5 and 1.1 pixels at a change of level (limit 1). Palms are worst among the others. Nobody has reviewed frame strips.
+- Gate 20 fails narrowly: 2, 1 and 2 of 18 pictures in the last three batches (27 December 2026), after a pass on the 26th.
 - Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.
 - Unity and Bevy importers have never been run. No engine has drawn the compressed textures. In Unreal the impostor stands still, and the spruce's crown covers 0.83 of Sylva's (limit 0.90).
 - Species without a scan look simpler from close by.

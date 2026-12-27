@@ -1,0 +1,165 @@
+[
+ {
+  "image": "01",
+  "problems": [
+   {
+    "kind": "seams",
+    "where": "crest of the right-hand rib, about three quarters across the render",
+    "what": "brown corky bark stops at a straight vertical line on the rib crest and turns green on the other side, as if two strips of surface were joined there"
+   }
+  ],
+  "worst": "the straight vertical line on the rib crest where brown bark changes abruptly to green"
+ },
+ {
+  "image": "02",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk",
+    "what": "the bark is drawn out into long unbroken vertical lines like a barcode, with no plates, cracks or cross breaks"
+   }
+  ],
+  "worst": "bark smeared into continuous vertical stripes over the whole trunk"
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": "hard black blotches along the flowering stems"
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "stems and swollen bases, most of all the young mushroom in front",
+    "what": "smooth, softly rounded white surface like melted wax or moulded plaster, without the fibrous, shaggy texture of the real stem"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "white warts on the caps",
+    "what": "warts are hard-edged angular chips like gravel stuck on, not soft crumbly tufts"
+   }
+  ],
+  "worst": "stems and bases that look like moulded wax or plaster"
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": "arms run into the trunk at full thickness, without the narrowed joint of a real saguaro"
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "bare beige branch right of centre, and the similar stretch at the left",
+    "what": "smooth, evenly coloured tube with almost no bark texture, looks like a plastic pipe"
+   }
+  ],
+  "worst": "the smooth beige branch that looks like a plastic tube"
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [],
+  "worst": "the arm simply overhangs the trunk with a hard edge, with no joint tissue"
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk and the side branch",
+    "what": "the same small bark plate repeats in regular rows and columns, like shingles or knitting"
+   }
+  ],
+  "worst": "one small bark patch repeated in a regular grid over the whole trunk"
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "large leaves in the foreground, centre and right",
+    "what": "many lobes are angular and pointed, giving a maple- or holly-like outline instead of the evenly rounded lobes of this oak"
+   }
+  ],
+  "worst": "angular, pointed lobes on the large foreground leaves"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "large shoot in the foreground",
+    "what": "needles are long, broad, flat blades in feathery rows, so the shoot looks like a yew or palm frond instead of short, stiff, narrow spruce needles"
+   }
+  ],
+  "worst": "flat, blade-like needles that make the shoot look like a frond"
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "needles in the foreground, right and lower left",
+    "what": "needles are wide flat blades with angular, cut-off ends, like bamboo leaves, not slim four-sided spruce needles"
+   },
+   {
+    "kind": "plastic",
+    "where": "the same foreground needles",
+    "what": "smooth, evenly green surface without any detail, like cut plastic sheet"
+   },
+   {
+    "kind": "streaks",
+    "where": "brown twig crossing the picture diagonally",
+    "what": "bark is smeared into long blurred lines along the twig"
+   }
+  ],
+  "worst": "needles that are broad flat blades like bamboo leaves"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": "the main branch has an even, grainy surface like concrete"
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

@@ -61,3 +61,9 @@ commit = "4fc41d8"
 state = "complete"
 only = ["closeup"]
 note = "Close-ups a sixth time, after pointed spruce needles and small dark spine pads: neither was called a fault by the second look. Three new reviewers and one new for the second look; both planted faults seen by all. One picture fails: a spruce limb looks pushed into the trunk, its bark bluer than the trunk's."
+
+[[batch]]
+commit = "c7f6702"
+state = "complete"
+only = ["closeup"]
+note = "Close-ups a seventh time, decided beforehand to be the last of the day and to count whatever it said. Three new reviewers and one new for the second look; both planted faults seen by all. Two pictures fail: spruce needles right at the camera are flat blades with cut-off ends, and brown bark on a saguaro rib ends at a straight line (the edge of a rib in front of the next)."

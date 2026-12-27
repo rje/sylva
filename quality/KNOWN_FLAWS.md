@@ -7,6 +7,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Meadow grass, wind:** blades stretch by 5.02% in the most extreme pose (limit 5%). **Common reed:** 5.88%.
 - **Norway spruce, light:** lit from behind, the light stored in its needles is up to 31% off (limit 25%). Skipped test: `stored_light_matches_rays_where_a_camera_looks`.
 - **Norway spruce, detail levels:** the boughs of LOD1 and LOD2 are ragged and lose their drooping layers. Against the sun some of their cards flash pale grey as a whole.
+- **Norway spruce, close up:** needles within a few centimetres of the camera show that they are made of a few flat faces, and the bark of thin twigs is stretched along them. **Saguaro, close up:** where one rib stands in front of the next with bark on the one and green skin on the other, the edge reads as a seam. Gate 20 is red for these two.
 - **Saguaro, detail levels:** the far levels look speckled.
 - **Impostors:** up to 32% too bright seen from above.
 - **Sword fern, meadow grass, fly agaric, detail levels:** in 1 to 3 of 85 views a level is just too bright (fern LOD0 to LOD2 1.12, meadow grass impostor 1.12, fly agaric impostor 1.16; limit 1.10). A full run of gate 6 is red for them.
