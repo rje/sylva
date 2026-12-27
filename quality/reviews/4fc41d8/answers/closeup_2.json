@@ -1,0 +1,188 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "foreground spray, centre and bottom",
+    "what": "needles are long, flat, soft blades lying in a neat feather-like row on each side, not short stiff four-sided needles set around the twig"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "top centre, where the bare twig meets the spray",
+    "what": "a smooth bare stem ends abruptly and a full fan of side shoots starts from one point"
+   }
+  ],
+  "worst": "flat feather-like needle sprays that read as fern or palm rather than spruce"
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "stems and the swollen bases, clearest on the small button in front",
+    "what": "smooth, softly rippled white surface looks like melted wax or plaster instead of fibrous, shaggy flesh"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "upper stems under the caps",
+    "what": "no hanging ragged ring, only small beads on the stem"
+   }
+  ],
+  "worst": "waxy, melted-looking stems and bases"
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "middle of the trunk, where the arm bulges out",
+    "what": "the arm is fused flat against the trunk and its ribs end in a hanging step, with no narrow rounded neck as on a real arm"
+   }
+  ],
+  "worst": "the arm melting into the trunk with ribs that stop in mid-air"
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk and the branch at upper left",
+    "what": "bark is pulled into long unbroken vertical lines with no plates, cracks or grain"
+   },
+   {
+    "kind": "plastic",
+    "where": "branch at upper left",
+    "what": "smooth banded tube that looks like a bent pipe or cable"
+   }
+  ],
+  "worst": "bark stretched into straight vertical stripes"
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "08",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "large leaves in the foreground, bottom centre and left",
+    "what": "lobes are shallow and angular with pointed corners, where real ones are deep and evenly rounded"
+   }
+  ],
+  "worst": "shallow, angular leaf lobes"
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark plate repeats in a regular grid of rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "horizontal lines across the whole trunk",
+    "what": "a hard step edge shows at the top and bottom of every repeated bark patch"
+   }
+  ],
+  "worst": "the same bark patch repeated in a grid like roof shingles"
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaflets on all fronds, clearest at upper right and centre",
+    "what": "leaflets are narrow, crinkled ribbons with coarse wavy edges, not flat blades with a fine toothed edge and a lobe at the base"
+   }
+  ],
+  "worst": "crinkled, ribbon-like leaflets"
+ },
+ {
+  "image": "13",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "hanging shoots at upper left and upper right",
+    "what": "needles are broad flat blades in a feather-like arrangement, not short stiff needles around the twig"
+   }
+  ],
+  "worst": "broad, flat, feathery needles on the nearest shoots"
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "seams",
+    "where": "lower left, where the branch meets the trunk",
+    "what": "the branch pushes straight into the trunk along a hard line, with a different, smoother bark and no collar"
+   }
+  ],
+  "worst": "the hard join between the branch and the trunk"
+ },
+ {
+  "image": "15",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "fan-shaped spray in the centre",
+    "what": "a bare stem ends abruptly in an umbrella of long, soft, feathery shoots, not dense stiff spruce twigs"
+   }
+  ],
+  "worst": "the feathery umbrella of shoots at the end of a bare stem"
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "centre and lower centre of the bark",
+    "what": "fine grain is blurred and smeared, with soft vertical drag marks where the real bark is crisp"
+   }
+  ],
+  "worst": "soft, smeared fine detail on the bark plates"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

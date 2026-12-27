@@ -1,0 +1,171 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "foreground branch, centre to bottom",
+    "what": "needles are flat, broad, pointed blades laid out in two flat rows, so the sprays look like yew or fern fronds instead of short, stiff four-sided spruce needles all round the twig"
+   }
+  ],
+  "worst": "flat, blade-like needles in feather-like sprays"
+ },
+ {
+  "image": "04",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "upper stems of the three open mushrooms",
+    "what": "no hanging skirt-like ring; only a faint line on the stem where the real one has a ragged collar"
+   },
+   {
+    "kind": "plastic",
+    "where": "stems and bases",
+    "what": "smooth, softly moulded white surface looks like plaster or wax, without the fibrous, torn texture of the real stem"
+   }
+  ],
+  "worst": "smooth moulded-looking stems with no ragged ring"
+ },
+ {
+  "image": "05",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "06",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk and the side branch",
+    "what": "bark is drawn out into long, unbroken vertical lines with no plates, cracks or grain"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "side branch at upper left",
+    "what": "branch is a smooth pipe with a sharp elbow bend"
+   }
+  ],
+  "worst": "bark stretched into straight vertical streaks over the whole trunk"
+ },
+ {
+  "image": "07",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "08",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "strongly tilted dark green leaves at right (about 800,270) and bottom centre (about 730,800)",
+    "what": "leaf surface shows stretched parallel streaks instead of veins"
+   }
+  ],
+  "worst": "streaked surface on the leaves seen at a steep angle"
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small block of bark plates repeats in a regular grid of rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "horizontal lines across the trunk at every row",
+    "what": "bark plates are cut off at a straight line where each copy meets the next"
+   }
+  ],
+  "worst": "the same bark patch repeated in an obvious grid"
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "12",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "leaflets on all the nearer fronds",
+    "what": "leaflets are long, thin, wavy ribbons with ragged, uneven edges, instead of straight, firm blades with fine regular teeth and a lobe at the base"
+   }
+  ],
+  "worst": "ragged, wavy ribbon-like leaflets"
+ },
+ {
+  "image": "13",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "hanging twigs at upper left and upper centre",
+    "what": "needles are long, wide, flat blades like small leaves, not short, stiff, narrow spruce needles"
+   }
+  ],
+  "worst": "broad, flat, leaf-like needles on the nearest twigs"
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "seams",
+    "where": "lower left, where the branch meets the trunk",
+    "what": "branch pushes into the trunk along a hard edge, with no collar and an abrupt change from coarse to fine bark"
+   }
+  ],
+  "worst": "branch stuck into the trunk with a hard edge"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "18",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "centre, about (440,600), and the lit patch below it",
+    "what": "bark detail is soft and smeared into blurry vertical streaks"
+   }
+  ],
+  "worst": "soft, smeared bark detail at this distance"
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [],
+  "worst": ""
+ }
+]

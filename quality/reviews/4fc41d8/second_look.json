@@ -1,0 +1,62 @@
+[
+ {
+  "image": "03",
+  "kind": "wrong_shape",
+  "real": false,
+  "why": "Needles are somewhat broad and flattened on the nearest sprays, but the branch reads at once as a believable conifer; telling spruce from yew or fir needles takes a trained eye or the photo."
+ },
+ {
+  "image": "04",
+  "kind": "plastic",
+  "real": false,
+  "why": "The stems are pale and rather smooth, but they have ridges, lumps and stains and read as mushroom flesh; missing fibres only stand out against the photo."
+ },
+ {
+  "image": "04",
+  "kind": "wrong_shape",
+  "real": false,
+  "why": "The ring is only a faint step or a row of small lumps, but the plant is instantly recognisable as a fly agaric; a missing skirt is noticed only by someone who knows the species."
+ },
+ {
+  "image": "06",
+  "kind": "streaks",
+  "real": true,
+  "why": "The whole trunk and the side branch are drawn into unbroken vertical lines like a barcode, with no bark structure; it looks like a broken, stretched texture at first glance."
+ },
+ {
+  "image": "09",
+  "kind": "seams",
+  "real": true,
+  "why": "Hard horizontal steps cross the trunk at regular heights where the bark plates are cut off, so it looks like stacked rows of blocks; plain to see without being told."
+ },
+ {
+  "image": "09",
+  "kind": "tiling",
+  "real": true,
+  "why": "The same small bark plate repeats in an obvious grid of rows and columns over the whole trunk, like shingles or wallpaper; anyone would notice it."
+ },
+ {
+  "image": "12",
+  "kind": "wrong_shape",
+  "real": false,
+  "why": "Leaflets are narrower and more coarsely ragged than the real ones, but the fronds read as a natural, convincing fern; the difference needs the photo or a botanist."
+ },
+ {
+  "image": "13",
+  "kind": "wrong_shape",
+  "real": false,
+  "why": "The nearest hanging shoots have slightly long, broad needles, but they look like ordinary conifer twigs; the mismatch with spruce takes a trained eye."
+ },
+ {
+  "image": "14",
+  "kind": "seams",
+  "real": true,
+  "why": "The limb meets the trunk along a hard outline with no collar, and its bark is much finer and bluer than the trunk's, so it looks like a separate object pushed into the tree."
+ },
+ {
+  "image": "18",
+  "kind": "streaks",
+  "real": false,
+  "why": "There is slight softness and faint vertical drag in a small patch at the centre, but the cracks and plates around it are convincing and it passes as bark grain; only close inspection finds it."
+ }
+]

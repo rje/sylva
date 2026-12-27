@@ -551,6 +551,11 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
             }
             // 1 at the parent's bark, 0 where the collar ends.
             let in_collar = move |s: f32| 1.0 - ((s - collar_from) / (collar_len - collar_from).max(1e-4)).clamp(0.0, 1.0);
+            // The bark keeps its parent's look for longer than the swelling lasts: 1 at the parent, 0 where it is all its own.
+            let of_parent = move |s: f32| {
+                let own = if fillet_applied { ((s - collar_from) / ((collar_len - collar_from) * 2.5).max(1e-4)).clamp(0.0, 1.0) } else { 1.0 };
+                1.0 - own * own * (3.0 - 2.0 * own)
+            };
 
             let (mut raw_rp, mut raw_rr, mut raw_rs) = resample_curve(pts, rads, subdiv);
             if let Some((p, r)) = hidden_root {
@@ -840,8 +845,9 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     let lower = plate.map_or(bark_base, |(ridge, id)| plate_color(bark_base, bark_crev, ridge, id));
                     let mut col = lower.lerp(bark_upper, upper_blend);
                     // Smooth collar bark blend into parent stem at non-SDF junctions (eliminates sharp color cut!)
-                    if fillet_applied && collar_len > 0.0 && r_s[ri] < collar_len {
-                        let cb_w = in_collar(r_s[ri]).powf(1.6) * 0.82;
+                    let shared = of_parent(r_s[ri]);
+                    if shared > 0.0 {
+                        let cb_w = shared * 0.92;
                         let p_h_frac = (pts[0].y / total_h).clamp(0.0, 1.0);
                         let p_noise_t = (world_ang * 3.0 + pts[0].y * 1.1).sin() * 0.10
                             + (world_ang * 7.0 - pts[0].y * 2.3).cos() * 0.055
@@ -883,6 +889,8 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     if (h_frac < 0.20 || is_root) && recipe.bark.base_moss > 0.01 {
                         let moss_h = (1.0 - (h_frac / 0.20).min(1.0)).powf(1.4);
                         let moss_up = (radial.y * 0.5 + 0.5).powf(1.5);
+                        // At its foot a limb carries as much as the stem it comes from.
+                        let moss_up = moss_up + (0.354 - moss_up) * shared;
                         let moss_amt = recipe.bark.base_moss * moss_h * (0.35 + 0.65 * moss_up);
                         col = col.lerp(Vec3::new(0.14, 0.22, 0.08), moss_amt.clamp(0.0, 0.55));
                     }
