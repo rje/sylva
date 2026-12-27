@@ -67,6 +67,8 @@ impl Input {
         let partial = self.local.with_extension("part");
         let ok = Command::new("curl")
             .args(["--fail", "--silent", "--show-error", "--location", "--proto", "=https", "--max-time", "300"])
+            // A busy server asks for patience (error 429): wait as long as it says, or longer each time.
+            .args(["--retry", "6", "--retry-max-time", "240"])
             .args(["--user-agent", "asset-check/1.0", "--output"])
             .arg(&partial)
             .arg("--")
@@ -135,7 +137,7 @@ pub fn setup(quality: &Path, store: &Path) -> Result<(usize, usize, Vec<String>)
         if let Err(e) = i.fetch() {
             problems.push(format!("{e:#}"));
         }
-        std::thread::sleep(std::time::Duration::from_millis(300));
+        std::thread::sleep(std::time::Duration::from_millis(1000));
     }
     Ok((all.iter().filter(|i| i.state() == State::Ready).count(), all.len(), problems))
 }
