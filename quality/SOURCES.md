@@ -34,5 +34,6 @@ license for the image itself, are not used.
 
 Checked 22 December 2026: all files match the hashes Poly Haven publishes, and its license page says CC0.
 
-Reference photos are never shipped or committed. Their links, licenses, authors and hashes are in
-`quality/references/`.
+Reference photos are never shipped. Their links, licenses, authors and hashes are in `quality/references/` and `quality/species/`, so that a
+check can fetch the same ones again. Three got into the review batch `m5-b247831` by mistake; they were removed on 27 December 2026 and
+remain in the git history. They are among the photos credited in `quality/references/` for fly agaric, saguaro and English oak.

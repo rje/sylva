@@ -4,6 +4,10 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate; 1.0 does.
 Before 1.0, any release may change what a recipe grows into. The same version, recipe and seed always give the same files.
 
+## 0.9.1 (not released yet)
+
+- Programs for Windows, Linux and Macs, built by GitHub when a release is published, with checksums.
+
 ## 0.9.0 (27 December 2026)
 
 The first release. Source only: build it with `cargo build --release`.

@@ -156,7 +156,7 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 ### K. Speed and engineering
 - Report the time and memory for geometry, LODs, impostors and packs. Fix whatever makes iterating slow.
 - Split oversized files along natural seams, as you touch them. Keep the build free of warnings.
-- Run build, tests, lints and `sylva verify --quick` on this machine before every push. No GitHub Actions or other hosted jobs unless I ask for them. Add the MIT and Apache-2.0 license files that `Cargo.toml` names, and keep the README true.
+- Run build, tests, lints and `sylva verify --quick` on this machine before every push. No GitHub Actions or other hosted jobs unless I ask for them. The one there is (27 December 2026) builds the downloads, only when a release is published. Add the MIT and Apache-2.0 license files that `Cargo.toml` names, and keep the README true.
 
 ## 6. How to iterate
 
