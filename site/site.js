@@ -3,19 +3,19 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 
 // The grove: plants at true scale. `view` is how many metres the stage is high.
 if (window.GROVE !== undefined || typeof GROVE !== 'undefined') {
-  const stage = $('#stage'), tags = $('#tags'), zoom = $('#zoom'), LOW = .3, HIGH = 172;
+  const stage = $('#stage'), tags = $('#tags'), zoom = $('#zoom'), LOW = .3, HIGH = 98;
   const toView = v => LOW * (HIGH / LOW) ** (v / 1000), toSlider = m => 1000 * Math.log(m / LOW) / Math.log(HIGH / LOW);
   const plants = GROVE.map(p => {
     const img = el('img', { className: 'p', alt: '', width: p.pw, height: p.ph, decoding: 'async' }); img.dataset.src = `img/grove/${p.id}.webp`;
-    stage.append(img); const tag = el('span', {}, p.name, el('i', {}, metres(p.h))); tags.append(tag);
+    stage.append(img); const tag = el('span', {}, p.name, el('i', {}, metres(p.tall))); tags.append(tag);
     return { ...p, img, tag };
   });
   let view = 34, run = 0;
   const draw = () => {
     const W = stage.clientWidth, H = stage.clientHeight, k = H * .94 / view, half = W / k / 2;
-    // A narrow screen follows the plants to the left; at the end everybody goes to the world tree.
+    // A narrow screen follows the plants to the left, and at the end goes to the redwoods on the right.
     const far = Math.min(1, Math.max(0, Math.log(view / 45) / Math.log(HIGH / 45)));
-    const mid = (1 - far) * -Math.max(0, view - .5) * Math.max(0, 1.05 - half / view) + far * Math.max(0, 235 - Math.max(0, half - 125));
+    const mid = (1 - far) * -Math.max(0, view - .5) * Math.max(0, 1.05 - half / view) + far * Math.min(82, Math.max(0, 1.1 * (125 - half)));
     const shown = [];
     for (const p of plants) {
       const x = W / 2 + (p.x - p.w / 2 - mid) * k, seen = p.back ? Math.min(1, Math.max(0, (view - 13) / 10)) : 1, on = seen && x < W && x + p.w * k > 0 && p.h * k > 3;
@@ -54,8 +54,8 @@ if (window.GROVE !== undefined || typeof GROVE !== 'undefined') {
   }
   const show = kind => {
     const r = ROWS[kind]; document.querySelectorAll('#pick button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kind));
-    $('#row').replaceChildren(...r.items.map(i => { const f = el('figure', {}, el('img', { src: `img/rows/${i.file}.webp`, alt: `${r.name}, ${i.label}` })); f.firstChild.style.height = i.share * 100 + '%'; return f }));
-    $('#under').replaceChildren(...r.items.map(i => el('span', { textContent: i.label }))); $('#cmd').textContent = r.cmd;
+    $('#row').replaceChildren(...r.items.map(i => { const f = el('figure', {}, el('img', { src: `img/rows/${i.file}.webp`, alt: `${r.name}, ${i.label}` })); f.style.width = i.share * 104 + '%'; return f }));
+    $('#under').replaceChildren(...r.items.map(i => { const s = el('span', { textContent: i.label }); s.style.width = i.share * 100 + '%'; return s })); $('#cmd').textContent = r.cmd;
   };
   document.querySelectorAll('#pick button').forEach(b => b.onclick = () => show(b.dataset.k)); show('seed');
 }
@@ -64,18 +64,19 @@ if (window.GROVE !== undefined || typeof GROVE !== 'undefined') {
 const card = $('#card'), open = p => {
   const [id, name, latin, family, h, w, main] = p, cmd = `sylva build ${id} --gltf`;
   $('#c-img').src = `img/plants/${id}.webp`; $('#c-img').alt = name; $('#c-name').textContent = name; $('#c-latin').textContent = latin;
-  $('#c-size').textContent = `${metres(h)} tall, ${metres(w)} wide`; $('#c-fam').textContent = family; $('#c-state').textContent = main ? 'One of the sixty main plants' : 'First version';
+  $('#c-size').textContent = `${metres(h)} tall, ${metres(w)} wide`; $('#c-fam').textContent = family; $('#c-state').textContent = ['First version', 'One of the main plants', 'Invented'][main];
   $('#c-cmd').textContent = cmd; $('#c-copy').textContent = 'Copy command'; $('#c-copy').onclick = () => navigator.clipboard.writeText(cmd).then(() => $('#c-copy').textContent = 'Copied');
   card.showModal();
 };
 const tile = p => { const b = el('button', { type: 'button', onclick: () => open(p) }, el('span', { className: 'pic' }, el('img', { src: `img/plants/${p[0]}.webp`, alt: '', loading: 'lazy' })), p[1], el('small', {}, metres(p[4]))); return el('li', {}, b) };
 card.addEventListener('click', e => { if (e.target === card || e.target.id === 'c-close') card.close() });
-const main = $('#main'), other = $('#other'); let family = '';
+const main = $('#main'), other = $('#other'), odd = $('#odd'); let family = '';
 const fill = () => {
   const q = ($('#q')?.value || '').trim().toLowerCase(), hit = PLANTS.filter(p => (!family || p[3] === family) && (!q || (p[0].replaceAll('_', ' ') + ' ' + p[1] + ' ' + p[2]).toLowerCase().includes(q)));
-  const a = hit.filter(p => p[6]), b = hit.filter(p => !p[6]);
+  const [b, a, c] = [0, 1, 2].map(k => hit.filter(p => p[6] === k));
   main.replaceChildren(...a.map(tile)); if (!other) return;
   other.replaceChildren(...b.map(tile)); $('#g1').hidden = !a.length; $('#g2').hidden = !b.length;
+  odd.replaceChildren(...c.map(tile)); $('#g3').hidden = !c.length;
   $('#count').textContent = hit.length ? `${hit.length} ${hit.length === 1 ? 'plant' : 'plants'}` : 'No plant has that name. Try the Latin name, or a relative.';
 };
 if (other) {

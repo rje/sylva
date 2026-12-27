@@ -11,14 +11,14 @@ season = "summer"
 accent_color = [0.2, 0.12, 0.07]
 
 [growth]
-height = 74.0                     # full height (m)
-crown_radius = 3.4                # horizontal crown radius (m)
-crown_base = 0.45
-trunk_radius = 1.15               # base trunk radius (m)
-root_flare = 0.08                 # basal flare strength [0..1.2]
+height = 86.0                     # full height (m)
+crown_radius = 6.2                # horizontal crown radius (m)
+crown_base = 0.36
+trunk_radius = 2.1               # base trunk radius (m)
+root_flare = 0.3                  # basal flare strength [0..1.2]
 flare_lobes = 8
 gnarl = 0.12                      # crookedness [0..1]
-max_branches = 480
+max_branches = 1200
 max_order = 3
 trunk_lean = [0.01, 0.0, 0.0]
 exposed_roots = 0                 # buttress roots at the foot
@@ -29,12 +29,12 @@ rate = 0.45
 gust = 0.35
 
 [conifer]
-whorl_tiers = 58                  # rings of boughs
+whorl_tiers = 104                 # rings of boughs
 branches_per_whorl = 5            # boughs per ring
 crown_shape = 0.55                # bluntness of the top: low = flat, 1 = pointed
 droop_deg = 24.0                  # how far old boughs sag (deg)
 tip_upturn = 0.5                  # how far their ends turn up
-bare_lower_fraction = 0.46        # bare share of the trunk
+bare_lower_fraction = 0.37        # bare share of the trunk
 dead_stub_count = 14              # dead stubs below the crown
 
 [crown]
@@ -52,8 +52,8 @@ displacement_freq = 12.0
 base_moss = 0.15                  # moss at the foot [0..1]
 
 [collar]
-top = { fixed = 5.0 }             # height of the sculpted base (m)
-flutes = { count = 9, twist = 0.06, depth = 0.15, top = 4.8, fade = 0.8 }
+top = { fixed = 9.0 }             # height of the sculpted base (m)
+flutes = { count = 9, twist = 0.06, depth = 0.15, top = 8.6, fade = 0.8 }
 flare = 0.6                      # swelling of the trunk at the ground (share of its radius)
 flare_decay = 17.0                # how fast the swelling dies away up the trunk
 boughs = false
@@ -77,9 +77,9 @@ roughness = 0.42
 cone_chance = 0.3                 # share of outer twigs with cones or fruit
 
 [individuals]
-height = [63.0, 90.0]
-crown_radius = [2.8, 3.65]
-trunk_radius = [0.85, 1.3]
+height = [72.0, 102.0]
+crown_radius = [5.2, 7.0]
+trunk_radius = [1.6, 2.5]
 leaf_length = [0.014, 0.021]
 leaf_width = [0.0018, 0.0026]
 cone_length = [0.015, 0.0195]

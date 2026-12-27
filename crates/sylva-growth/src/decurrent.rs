@@ -343,8 +343,8 @@ fn props(graph: &mut PlantGraph, form: &sylva_core::PropForm, root: LineageId, b
             }
             p
         }).collect();
-        // Pillars are stoutest at the ground.
-        let rads: Vec<f32> = (0..=n).map(|k| k as f32 / n as f32).map(|s| if down { thick * (0.75 + 0.55 * s.powi(3)) } else { thick * (1.0 - 0.6 * s) }).map(|x| x.min(limb * 1.2)).collect();
+        // Pillars are stoutest at the ground. None starts thicker than the limb it hangs from.
+        let rads: Vec<f32> = (0..=n).map(|k| k as f32 / n as f32).map(|s| if down { thick * (0.75 + 0.55 * s.powi(3)) } else { thick * (1.0 - 0.6 * s) }.min(limb * (0.9 + 0.3 * s))).collect();
         graph.branches.push_branch(root.child(i, 0x5715), Some(id), t, 2, BranchRole::Branch, 1.0, 0.5, 0.2, &pts, &rads, &vec![Vec3::X; n + 1]);
     }
 }

@@ -13,7 +13,8 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Sword fern, meadow grass, fly agaric, detail levels:** in 1 to 3 of 85 views a level is just too bright (fern LOD0 to LOD2 1.12, meadow grass impostor 1.12, fly agaric impostor 1.16; limit 1.10). A full run of gate 6 is red for them.
 
 ## Other plants
-- **Limbs with a visible foot on the far side of the trunk:** `world_tree` (1 of 36 plants), `twisted_hollow_tree` (15 mm, 1 of 36), `live_oak` (6 cm, 2 of 36), `jacaranda` (7 cm, 1 of 36), `olive_tree` (3 cm, 1 of 36), `baobab` (20 cm), `rain_tree` (7 cm) and `kauri_tree` (2 cm; 2 of 36 each). Close up the last three look like ordinary forks.
+- **Limbs with a visible foot on the far side of the trunk:** `world_tree` (76 cm on a trunk 22 m thick, 90 m up, 4 of 36 plants), `twisted_hollow_tree` (15 mm, 1 of 36), `live_oak` (6 cm, 2 of 36), `jacaranda` (7 cm, 1 of 36), `olive_tree` (3 cm, 1 of 36), `baobab` (20 cm), `rain_tree` (7 cm) and `kauri_tree` (2 cm; 2 of 36 each). Close up the last three look like ordinary forks.
+- **World tree, detail levels:** LOD1 covers 0.84 of the full plant (limit 0.88) and is a little dark (0.89, limit 0.90).
 - **Silk floss tree** stands still in the wind.
 - **Tufts in the wind:** feet of `lavender` stalks part from the wood by 1 mm; cards of `lemongrass`, `turmeric` and `barley` at far levels come loose from their neighbours in the most extreme pose. Not judged by eye.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.

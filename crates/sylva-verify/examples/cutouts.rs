@@ -2,13 +2,14 @@
 //!
 //!     cargo run --profile quick -p sylva-verify --example cutouts -- <folder> <pixels> [species ...]
 //!
-//! Without species it draws all of them. `english_oak@seed=7,age=0.5,season=autumn` draws another plant of a species. Plants that already have a picture in the folder are left out. `sizes.tsv` gets a line for each
+//! Without species it draws all of them. `english_oak@seed=7,age=0.5,season=autumn` draws another plant of a species, and a
+//! path that ends in `.toml` a recipe of your own. Plants that already have a picture in the folder are left out. `sizes.tsv` gets a line for each
 //! new one: species, family, display name, pixels per metre, and how many pixels the ground is above the picture's lower edge.
 use anyhow::Context;
 use glam::{Quat, Vec3};
 use image::{Rgba, imageops};
 use std::io::Write;
-use sylva_core::Season;
+use sylva_core::{Season, SpeciesRecipe};
 use sylva_render::{Camera, RenderSceneSettings, SylvaRenderer};
 
 /// Narrow, so that near and far parts keep about the same scale.
@@ -26,7 +27,11 @@ fn main() -> anyhow::Result<()> {
     let names: Vec<String> = if wanted.is_empty() { all.iter().map(|r| r.id.clone()).collect() } else { wanted.to_vec() };
     for name in &names {
         let (id, changes) = name.split_once('@').unwrap_or((name, ""));
-        let mut r = all.iter().find(|r| r.id == id).with_context(|| format!("no species {id}"))?.clone();
+        let mut r = match std::fs::read_to_string(id) {
+            Ok(text) if id.ends_with(".toml") => SpeciesRecipe::from_toml(&text)?,
+            _ => all.iter().find(|r| r.id == id).with_context(|| format!("no species {id}"))?.clone(),
+        };
+        let name = &name.replace(id, &r.id);
         let mut seed = r.default_seed;
         let mut look = Vec3::new(0.35, 0.10, 1.0).normalize();
         for (key, value) in changes.split(',').filter_map(|c| c.split_once('=')) {

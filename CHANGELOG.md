@@ -8,6 +8,9 @@ Before 1.0, any release may change what a recipe grows into. The same version, r
 
 - Programs for Windows, Linux and Macs, built by GitHub when a release is published, with checksums.
 - A page for the project with a gallery of all species, in `site/`. It is not online yet.
+- The world tree is a new design: walls of root around a trunk 22 m thick, layers of foliage on great limbs, hanging roots. All its seeds give other plants than in 0.9.0.
+- Coast redwoods are as large as old ones: 72 to 102 m tall instead of 63 to 90, with trunks up to 5 m thick and fuller crowns.
+- Roots that hang from a limb are never thicker than the limb where they start (banyan, world tree).
 - [Instructions for AI agents](docs/agents.md) in a document of their own.
 
 ## 0.9.0 (27 December 2026)

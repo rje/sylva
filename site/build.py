@@ -18,9 +18,10 @@ FAMILIES = {"broadleaf": "Broadleaf trees", "conifer": "Conifers", "palm": "Palm
 GROVE = {"amanita_mushroom": 0, "chanterelle_cluster": .33, "forest_moss_cushion": -.29, "echeveria_rosette": .52, "reindeer_lichen": -.6, "tank_bromeliad": .92, "bilberry": -1.25,
          "lavender": 1.6, "sword_fern": -2.7, "meadow_grass": 2.35, "sunflower": 3.1, "agave": 4.4, "common_reed": -4.6, "monstera": -6.3, "rhododendron": 7.1, "tree_fern": -9.7,
          "banana_plant": 11.2, "saguaro_cactus": -13.6, "prickly_pear": 16, "japanese_maple": 22, "yoshino_cherry": -21, "coconut_palm": 29, "english_oak": -36, "silver_birch": 37,
-         "norway_spruce": 46, "stone_pine": -49, "silver_fir": -62, "weeping_willow": 58, "world_tree": 235}
+         "norway_spruce": 46, "stone_pine": -49, "silver_fir": -62, "weeping_willow": 58,
+         "giant_sequoia": 78, "coast_redwood@seed=3": 95, "coast_redwood": 121, "giant_sequoia@seed=3": -82, "coast_redwood@seed=4": -100, "coast_redwood@seed=5": -128, "giant_sequoia@seed=2": 143}
 # Trees behind the others. They would stand in the way of the small plants, so they appear as the view gets larger.
-BEHIND = {"european_beech": -8, "scots_pine": 5, "black_alder": 14.5, "bald_cypress": -25, "date_palm": 24.5, "giant_bamboo": 52, "italian_cypress": 41.5, "fan_palm": 33.5}
+BEHIND = {"european_beech": -8, "scots_pine": 5, "black_alder": 14.5, "bald_cypress": -25, "date_palm": 24.5, "giant_bamboo": 52, "italian_cypress": 41.5, "fan_palm": 33.5, "douglas_fir": -114, "coast_redwood@seed=6": 108}
 DOCS = [("guide", "docs/guide.md", "Guide"), ("agents", "docs/agents.md", "For AI agents"), ("fields", "docs/fields.md", "Recipe fields"), ("05-delivery-contract", "docs/05-delivery-contract.md", "Exported files"),
         ("06-interactive-studio-ui", "docs/06-interactive-studio-ui.md", "Studio"), ("08-performance", "docs/08-performance.md", "Performance"), ("changelog", "CHANGELOG.md", "Changelog")]
 
@@ -43,7 +44,10 @@ def shrink(source, target, tall, wide, quality=82):
 
 
 raw, big, var = sizes("raw"), sizes("big"), sizes("var")
-main60 = set(re.findall(r"\*\*([a-z_]+)\*\*", (ROOT / "docs/species-plan.md").read_text()))
+plan = (ROOT / "docs/species-plan.md").read_text()
+main60 = set(re.findall(r"\*\*([a-z_]+)\*\*", plan))
+# Plants that do not exist. Nobody can tell how good they are, so they come last and stay off the first page.
+invented = set(re.findall(r"[a-z]+(?:_[a-z]+)*", plan.split("| Fantasy and stylized |")[1].split("\n")[0]))
 version = re.search(r'^version = "(.+)"', (ROOT / "Cargo.toml").read_text(), re.M)[1]
 (OUT / "docs").mkdir(parents=True, exist_ok=True)
 
@@ -51,12 +55,12 @@ version = re.search(r'^version = "(.+)"', (ROOT / "Cargo.toml").read_text(), re.
 with ThreadPoolExecutor(5) as pool:
     list(pool.map(lambda id: shrink(PICS / "raw" / f"{id}.png", OUT / "img/plants" / f"{id}.webp", *((640, 640) if id in main60 else (400, 400)), quality=80), raw))
 plants = []
-for id, (family, name, scale, _) in raw.items():
+for id, (family, name, scale, ground) in raw.items():
     source = PICS / "raw" / f"{id}.png"
     w, h = Image.open(source).size
     shrink(source, OUT / "img/plants" / f"{id}.webp", *((640, 640) if id in main60 else (400, 400)), quality=80)
     common, latin = re.fullmatch(r"(.*?)(?: \((.*)\))?", name).groups()
-    plants.append([id, common, latin or "", FAMILIES[family], round(h / scale, 2), round(w / scale, 2), int(id in main60)])
+    plants.append([id, common, latin or "", "Invented" if id in invented else FAMILIES[family], round((h - max(0, ground)) / scale, 2), round(w / scale, 2), 2 if id in invented else int(id in main60)])
 plants.sort(key=lambda p: p[1])
 
 grove = []
@@ -65,24 +69,24 @@ for id, x in (BEHIND | GROVE).items():
     if id not in found:
         continue
     _, name, scale, ground = found[id]
-    source = PICS / folder / f"{id}.png"
+    source, file = PICS / folder / f"{id}.png", re.sub(r"[@=]", "-", id)
     w, h = Image.open(source).size
-    pw, ph = shrink(source, OUT / "img/grove" / f"{id}.webp", 1100, 1100)
+    pw, ph = shrink(source, OUT / "img/grove" / f"{file}.webp", 1100, 1100)
     # Roots and rims that reach toward the viewer stand below the line of the ground.
-    grove.append({"id": id, "name": name.split(" (")[0], "x": x, "w": round(w / scale, 3), "h": round(h / scale, 3), "g": round(max(0, ground) / h, 3), "pw": pw, "ph": ph, "back": int(id in BEHIND)})
+    grove.append({"id": file, "name": name.split(" (")[0], "x": x, "w": round(w / scale, 3), "h": round(h / scale, 3), "g": round(max(0, ground) / h, 3), "tall": round((h - max(0, ground)) / scale, 2), "pw": pw, "ph": ph, "back": int(id in BEHIND)})
 
 rows = {}
 for kind, id, cmd, items in [
-    ("seed", "english_oak", "sylva build english_oak --seed 7", [(f"{s}", f"Seed {s}") for s in (4319, 7, 21, 99, 140)]),
+    ("seed", "english_oak", "sylva build english_oak --seed 7", [(f"{s}", f"Seed {s}") for s in (4319, 21, 99, 7)]),
     ("age", "english_oak", "sylva build english_oak --age 0.3", [("0.3", "Age 0.3"), ("0.5", "0.5"), ("0.75", "0.75"), ("1.0", "1.0")]),
     ("season", "yoshino_cherry", "sylva build yoshino_cherry --season autumn", [(s, s.capitalize()) for s in ("spring", "summer", "autumn", "winter")])]:
     there = [(f"{id}@{kind}={v}", label) for v, label in items if f"{id}@{kind}={v}" in var]
-    tall = {n: Image.open(PICS / "var" / f"{n}.png").height / var[n][2] for n, _ in there}
+    wide = {n: Image.open(PICS / "var" / f"{n}.png").width / var[n][2] for n, _ in there}
     out = []
     for n, label in there:
         file = re.sub(r"[@=.]", "-", n)
         shrink(PICS / "var" / f"{n}.png", OUT / "img/rows" / f"{file}.webp", 760, 620)
-        out.append({"file": file, "label": label, "share": round(tall[n] / max(tall.values()), 3)})
+        out.append({"file": file, "label": label, "share": round(wide[n] / sum(wide.values()), 4)})
     rows[kind] = {"name": id.replace("_", " "), "cmd": cmd, "items": out}
 
 for name in ("birch-sylva", "birch-unreal"):
@@ -112,8 +116,8 @@ def data(x):
     return json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-words = {"nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(len(plants)), "rest": str(sum(1 for p in plants if not p[6])), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
-         "grove": data(grove), "rows": data(rows), "plants": data(plants), "plants60": data([p for p in plants if p[6]])}
+words = {"nav": nav(), "foot": foot(), "dialog": DIALOG, "count": str(len(plants)), "rest": str(sum(1 for p in plants if not p[6])), "best": str(sum(1 for p in plants if p[6] == 1)), "version": version, "repo": REPO, "blob": BLOB, "site": URL,
+         "grove": data(grove), "rows": data(rows), "plants": data(plants), "plants60": data([p for p in plants if p[6] == 1])}
 for page in ("index.html", "plants.html"):
     (OUT / page).write_text(re.sub(r"\{\{(\w+)\}\}", lambda m: words[m[1]], (SITE / page).read_text()))
 for file in ("style.css", "site.js"):

@@ -1,31 +1,31 @@
-# World Tree. Eight walk-through root arches fuse into one ridged trunk that opens again into a wide shallow bowl of limbs.
+# World Tree. A forest giant beyond any real one: walls of root taller than houses, layers of cloud-like foliage on great limbs, roots hanging from all of them.
 # Lengths in metres, angles in degrees, colours linear RGB [0..1].
 
 id = "world_tree"
 display_name = "World Tree"
 family = "broadleaf"
 solver = "decurrent"
-default_seed = 29101
+default_seed = 8
 age = 1.0
 season = "summer"
 
 [growth]
 height = 172.0                    # full height (m)
-crown_radius = 128.0              # horizontal crown radius (m)
-crown_base = 0.44                 # normalized height [0..1] where limbs begin
-trunk_radius = 8.8                # base trunk radius (m)
-root_flare = 0.0                  # basal flare strength [0..1.2]
-flare_lobes = 6
+crown_radius = 112.0              # horizontal crown radius (m)
+crown_base = 0.34                 # normalized height [0..1] where limbs begin
+trunk_radius = 11.0               # base trunk radius (m)
+root_flare = 0.4                  # basal flare strength [0..1.2]
+flare_lobes = 9
 apical_dominance = 0.4
 phototropism = 0.55               # upward light-seeking bias [0..1]
 gravitropism = 0.1
 gnarl = 0.3                       # crookedness [0..1]
 branch_angle_deg = 50.0
 branch_angle_var_deg = 15.0
-max_branches = 7500               # detail of the crown: about three points of light each
+max_branches = 15000              # detail of the crown: about three points of light each
 max_order = 4
 trunk_lean = [0.0, 0.0, 0.0]      # normalized trunk lean offset
-exposed_roots = 0                 # buttress roots at the foot
+exposed_roots = 15                # buttress roots at the foot
 
 [wind]
 sway = 0.18
@@ -39,11 +39,13 @@ crevice_color = [0.05, 0.05, 0.04] # cracks, linear RGB [0..1]
 upper_color = [0.31, 0.29, 0.24]  # upper trunk and limbs, linear RGB [0..1]
 upper_transition_t = 0.5          # height share of the lower->upper change
 roughness = 0.85
-displacement_amp = 0.09           # relief of the mesh (m)
-displacement_freq = 8.0
+displacement_amp = 0.35           # relief of the mesh (m)
+displacement_freq = 14.0
 base_moss = 0.25                  # moss at the foot [0..1]
 
 [collar]
+planks = { height = [2.2, 5.0], reach = [2.6, 5.6], thickness = 0.13 } # upright walls, in trunk radii
+top = { fixed = 60.0 }            # height of the sculpted base (m)
 second_order = false              # branches near the trunk are sculpted into their boughs
 boughs = false
 flare_decay = 9.0                 # how fast the swelling of the foot dies away upwards
@@ -53,12 +55,12 @@ seamless = 1.0                    # metres over which the plain trunk takes over
 leaf_shape = "birch_serrate"      # which vein map and twig builder
 deciduous = true                  # true drops foliage in winter
 prototype_count = 16
-leaves_per_prototype = 5          # leaves per metre of shoot
-leaf_length = 0.7                 # leaf or needle length (m)
-leaf_width = 0.31                 # leaf or needle width (m)
-twig_length = 4.6                 # length of a twig (m)
-canopy_density = 1.9              # twigs per fork of the outer branches
-summer_color = [0.03, 0.09, 0.06] # linear RGB [0..1]
+leaves_per_prototype = 9          # leaves per metre of shoot
+leaf_length = 0.42                # leaf or needle length (m)
+leaf_width = 0.2                  # leaf or needle width (m)
+twig_length = 3.8                 # length of a twig (m)
+canopy_density = 2.1              # twigs per fork of the outer branches
+summer_color = [0.035, 0.105, 0.055]# linear RGB [0..1]
 spring_color = [0.16, 0.27, 0.07]
 autumn_color = [0.6, 0.4, 0.05]
 sss_color = [0.12, 0.28, 0.14]    # light through the leaf, linear RGB [0..1]
@@ -66,25 +68,25 @@ roughness = 0.38
 twig_color = [0.2, 0.18, 0.14]
 
 [broadleaf.crown]
+level = 0.6                       # foliage spread in level tiers
+props = { hanging = 80, rooted = 0.3, hanging_radius = [0.2, 1.7] } # roots in the air
 fork = 1.0                        # lowest limb at this share of crown_base
-limbs = [8, 8]                    # main limbs
-limb_gap = [0, 0]
-limb_rise = [0.68, 0.22]          # slope of the lowest limb, and how much steeper the topmost is
-limb_reach = [0.72, 0.92]
-limb_taper = 0.05
+limbs = [13, 15]                  # main limbs
+limb_gap = [1, 1]
+limb_rise = [0.35, 1.1]           # slope of the lowest limb, and how much steeper the topmost is
+limb_reach = [0.8, 1.0]
+limb_taper = 0.4
 limb_lift = 0.012
-limb_hold = 0.34
-belt = 0.5                        # height of the widest part of the crown
-dome = 0.14                       # below 0.5 a full dome, above it a cone
-billows = 44
-billow_size = [0.14, 0.23]
-billow_flat = 0.7                 # height of a billow against its width
-gaps = 0.08                       # share of missing billows
+limb_hold = 0.15
+belt = 0.36                       # height of the widest part of the crown
+dome = 0.4                        # below 0.5 a full dome, above it a cone
+billows = 78
+billow_size = [0.13, 0.24]
+billow_flat = 0.42                # height of a billow against its width
+gaps = 0.16                       # share of missing billows
 inner = 0.0
-skirt = [1.12, 0.0]               # lowest foliage beside the stem, and how much lower at the rim
+skirt = [1.3, 0.8]                # lowest foliage beside the stem, and how much lower at the rim
 tip_radius = 0.05
-bowl = 0.72                       # 0 = dome, near 1 = foliage lies in a bowl
-legs = { count = 8, lanes = 1, radius = 2.3, join = 19.0, top = 74.0, ring = [25.0, 7.4], belly = 0.0, arch = 1.7, turn = 0.0, shoulder = 0.36 }
 
 [broadleaf.twig]
 shoots = 5
@@ -106,7 +108,7 @@ veins = [10.0, 1.2, 0.9]          # pairs of side veins, lean, strength
 
 [individuals]
 height = [150.0, 192.0]
-crown_radius = [112.0, 144.0]
-trunk_radius = [7.8, 10.5]
-leaf_length = [0.55, 0.85]
-leaf_width = [0.24, 0.38]
+crown_radius = [102.0, 122.0]
+trunk_radius = [10.0, 12.5]
+leaf_length = [0.36, 0.48]
+leaf_width = [0.17, 0.23]

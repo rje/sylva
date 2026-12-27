@@ -13,7 +13,7 @@
   {{nav}}
   <div class="say">
     <h1>Grow a forest from text files</h1>
-    <div><p>Sylva is a free plant generator for games. {{count}} species are built in, from moss to spruce, and it exports them for Unreal, Blender and other engines.</p>
+    <div><p>Sylva is a free plant generator for games. {{count}} species are built in, from moss to redwoods, and it exports them for Unreal, Blender and other engines.</p>
     <div class="go"><a class="btn" href="#start">Get started</a><a class="btn line" href="plants.html">See all plants</a></div></div>
   </div>
   <div class="stage" id="stage" role="img" aria-label="Plants made by Sylva standing side by side at true scale">
@@ -21,8 +21,8 @@
   </div>
   <div class="floor">
     <div class="tags" id="tags" aria-hidden="true"></div>
-    <div class="zoom"><output id="tall" for="zoom"></output><input id="zoom" type="range" min="0" max="1000" value="700" aria-label="How much of the scene to show, from 30 centimetres to 170 metres">
-    <div class="stops"><button data-m="0.34">Mushroom</button><button data-m="2.6">Garden</button><button data-m="34">Forest</button><button data-m="172">World tree</button></div></div>
+    <div class="zoom"><output id="tall" for="zoom"></output><input id="zoom" type="range" min="0" max="1000" value="700" aria-label="How much of the scene to show, from 30 centimetres to 100 metres">
+    <div class="stops"><button data-m="0.34">Mushroom</button><button data-m="2.6">Garden</button><button data-m="34">Forest</button><button data-m="98">Redwoods</button></div></div>
   </div>
 </header>
 
@@ -50,7 +50,7 @@ gnarl = <b>0.60</b>           <s># crookedness</s></pre>
 </div></section>
 
 <section class="band"><div class="in">
-  <div class="head"><div><h2>Sixty plants to start with</h2><p class="lead">These have had the most work. The other {{rest}} are first versions: usable, with flaws you may notice up close.</p></div><a class="btn" href="plants.html">All {{count}} plants</a></div>
+  <div class="head"><div><h2>{{best}} plants to start with</h2><p class="lead">These have had the most work. Another {{rest}} are first versions: usable, with flaws you may notice up close.</p></div><a class="btn" href="plants.html">All {{count}} plants</a></div>
   <ul class="wall big" id="main"></ul>
 </div></section>
 
