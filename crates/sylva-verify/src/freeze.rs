@@ -86,7 +86,7 @@ pub fn shape(mut a: GeneratedAsset) -> String {
 
 /// Shapes an export does not reach: other seeds, ages and seasons, the draft, and a cut trunk.
 fn shapes(r: &SpeciesRecipe) -> Hashes {
-    let hero = MeshOptions { draft: false, texture_res: 64, lods: false };
+    let hero = MeshOptions { draft: false, texture_res: 64, lods: false, impostor: Some(true) };
     let case = |name: &str, seed: u64, age: Option<f32>, season: Season, opts: MeshOptions, cut: bool| {
         let mut r = r.clone();
         r.age = age.unwrap_or(r.age);
@@ -189,7 +189,7 @@ mod tests {
     /// Gate 12, as far as the plant itself goes: no code may know a plant by its names. `variant` counts as a name only where no builder is chosen by it.
     #[test]
     fn names_change_no_plant() {
-        let hero = MeshOptions { draft: false, texture_res: 64, lods: false };
+        let hero = MeshOptions { draft: false, texture_res: 64, lods: false, impostor: Some(true) };
         let odd: Vec<_> = sylva_species::load_kinds()
             .unwrap()
             .into_par_iter()
@@ -207,7 +207,7 @@ mod tests {
     #[test]
     fn one_bit_shows_and_a_name_does_not() {
         let r = sylva_species::load_builtin("echeveria_rosette").unwrap();
-        let make = || generate_as(&r, 7, r.season, MeshOptions { draft: false, texture_res: 64, lods: false });
+        let make = || generate_as(&r, 7, r.season, MeshOptions { draft: false, texture_res: 64, lods: false, impostor: Some(true) });
         let was = shape(make());
         let mut named = make();
         (named.species_id, named.graph.species_id, named.display_name) = ("x".into(), "y".into(), "z".into());

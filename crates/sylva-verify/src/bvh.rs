@@ -104,17 +104,18 @@ impl Bvh {
 
     /// Like `nearest`, among the triangles that `keep` accepts.
     pub fn nearest_of(&self, tris: &[Tri], p: Vec3, keep: impl Fn(usize) -> bool) -> Option<(usize, Vec3, f32)> {
-        self.nearest_by(tris, p, |i| keep(i).then_some(0.0))
+        self.nearest_by(tris, p, f32::INFINITY, |i| keep(i).then_some(0.0))
     }
 
     /// The triangle with the smallest sum of its distance and what `extra` adds, which is None for those that do not count.
-    pub fn nearest_by(&self, tris: &[Tri], p: Vec3, extra: impl Fn(usize) -> Option<f32>) -> Option<(usize, Vec3, f32)> {
+    /// Boxes farther away than `reach` are not opened: without it, a search that finds nothing goes through the whole tree.
+    pub fn nearest_by(&self, tris: &[Tri], p: Vec3, reach: f32, extra: impl Fn(usize) -> Option<f32>) -> Option<(usize, Vec3, f32)> {
         let mut best: Option<(usize, Vec3, f32)> = None;
         let gap = |n: &Node| (n.lo - p).max(p - n.hi).max(Vec3::ZERO).length();
         let mut stack = if self.nodes.is_empty() { vec![] } else { vec![0u32] };
         while let Some(at) = stack.pop() {
             let n = &self.nodes[at as usize];
-            if best.is_some_and(|b| gap(n) >= b.2) {
+            if gap(n) > reach || best.is_some_and(|b| gap(n) >= b.2) {
                 continue;
             }
             if n.count == 0 {

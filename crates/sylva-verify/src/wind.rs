@@ -216,8 +216,14 @@ impl Surface {
         self.near_by(d, p, |i| keep(i).then_some(0.0))
     }
 
+    /// The same, but only up to a distance of `reach`.
+    fn near_within(&self, d: &Drawn, p: Vec3, reach: f32, keep: impl Fn(usize) -> bool) -> Option<(Hold, f32)> {
+        let (i, q, _) = self.tree.nearest_by(&self.tris, p, reach, |i| keep(i).then_some(0.0))?;
+        Some(((d.tris[i], shares(q, &self.tris[i])), q.distance(p))).filter(|n| n.1 <= reach)
+    }
+
     fn near_by(&self, d: &Drawn, p: Vec3, extra: impl Fn(usize) -> Option<f32>) -> Option<(Hold, f32)> {
-        let (i, q, _) = self.tree.nearest_by(&self.tris, p, extra)?;
+        let (i, q, _) = self.tree.nearest_by(&self.tris, p, f32::INFINITY, extra)?;
         Some(((d.tris[i], shares(q, &self.tris[i])), q.distance(p)))
     }
 }
@@ -344,7 +350,7 @@ impl Drawn {
             let one = |k: u32| {
                 let at = at + Quat::from_axis_angle(dir, k as f32 * TAU / 4.0) * side;
                 let (part, _) = all.near(d, at, |i| d.mat(i) == 0 && piece[i] == own)?;
-                let (on, _) = all.near(d, at, |i| d.mat(i) == 0 && piece[i] == host).filter(|n| n.1 <= r + TOUCH)?;
+                let (on, _) = all.near_within(d, at, r + TOUCH, |i| d.mat(i) == 0 && piece[i] == host)?;
                 Some(Joint { kind: "branch", at, part, on })
             };
             Some((0..4).filter_map(one).collect())
@@ -371,13 +377,13 @@ impl Drawn {
             let corners = corners.as_ref()?;
             let row = |v: u32| if let Carrier::By(a) = d.by[v as usize] { Some(a.row) } else { None };
             let home = row(*corners.first()?);
-            let foot = |wood: bool, at_home: bool| {
+            let foot = |wood: bool, at_home: bool, reach: f32| {
                 let keep = |i: usize| piece[i] != *own && (!wood || d.mat(i) == 0) && (!at_home || d.tris[i].iter().any(|v| row(*v) == home));
-                let near = corners.iter().filter_map(|&v| all.near(d, d.positions[v as usize], keep).map(|(on, gap)| (v, on, gap)));
+                let near = corners.iter().filter_map(|&v| all.near_within(d, d.positions[v as usize], reach, keep).map(|(on, gap)| (v, on, gap)));
                 near.min_by(|a, b| a.2.total_cmp(&b.2).then(a.0.cmp(&b.0)))
             };
-            let touches = |wood, at_home| foot(wood, at_home).filter(|f| f.2 <= TOUCH);
-            let (v, on, _) = touches(true, true).or_else(|| touches(false, true)).or_else(|| touches(true, false)).or_else(|| foot(false, false))?;
+            let touches = |wood, at_home| foot(wood, at_home, TOUCH);
+            let (v, on, _) = touches(true, true).or_else(|| touches(false, true)).or_else(|| touches(true, false)).or_else(|| foot(false, false, f32::INFINITY))?;
             Some(Joint { kind: "leaf", at: d.positions[v as usize], part: ([v; 3], [1.0, 0.0, 0.0]), on })
         };
         let found: Vec<Joint> = loose.par_iter().filter_map(look).collect();

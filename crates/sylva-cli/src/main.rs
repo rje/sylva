@@ -377,6 +377,11 @@ fn check_tex_res(tex_res: u32) -> Result<()> {
     Ok(())
 }
 
+/// The plant as it is exported: with an impostor only if the recipe or its height asks for one.
+fn generate_export(recipe: &SpeciesRecipe, seed: u64, tex_res: u32, impostor: Option<bool>) -> GeneratedAsset {
+    generate_with(recipe, seed, recipe.age, recipe.season, MeshOptions { impostor, ..MeshOptions::hero_with_tex(tex_res) })
+}
+
 fn generate_hero(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, tex_res: u32) -> GeneratedAsset {
     generate_with(recipe, seed, age, season, MeshOptions::hero_with_tex(tex_res))
 }
@@ -671,9 +676,9 @@ fn main() -> Result<()> {
             recipe.age = a;
             recipe.season = sea;
             recipe.target = tgt;
-            let asset = generate_hero(&recipe, s, a, sea, tex_res);
-            let out_dir = out.unwrap_or_else(|| PathBuf::from("out").join(folder_of(&recipe)));
             let impostor = if no_impostor { Some(false) } else { force_impostor.then_some(true) };
+            let asset = generate_export(&recipe, s, tex_res, impostor);
+            let out_dir = out.unwrap_or_else(|| PathBuf::from("out").join(folder_of(&recipe)));
             let (rep, spent) = export::write(&asset, &recipe, &export::Order { target: tgt, usdz, gltf, ktx2, impostor, ue_external_refs }, &out_dir)?;
             for p in rep.files.iter().filter(|p| p.extension().is_some_and(|e| e == "gltf")) {
                 println!("wrote {}", p.display());

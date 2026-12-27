@@ -2112,7 +2112,7 @@ fn write_skel_layer(asset: &GeneratedAsset, path: &Path) -> Result<()> {
     add_attr(&mut data, spath, "sylva:centerOfMass", "float3[]", Value::Vec3fVec(com), true, &mut props)?;
     finish_props(&mut data, spath, props);
 
-    CrateWriter::write_to_file(&data, path.to_str().unwrap())
+    write_crate(&data, path)
         .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
     Ok(())
 }
@@ -2149,7 +2149,7 @@ fn write_prototypes_layer(asset: &GeneratedAsset, accent_base: glam::Vec3, path:
         set_prim_children(&mut data, &ppath, &kids);
     }
 
-    CrateWriter::write_to_file(&data, path.to_str().unwrap())
+    write_crate(&data, path)
         .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
     Ok(())
 }
@@ -2486,9 +2486,16 @@ fn write_geo_nanite_layer(asset: &GeneratedAsset, is_static: bool, target: Targe
         finish_props(&mut data, &inst_path, iprops);
     }
 
-    CrateWriter::write_to_file(&data, path.to_str().unwrap())
+    write_crate(&data, path)
         .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
     Ok(())
+}
+
+/// The crate writer hands over every number on its own. Sent straight to the disk, a large tree would take minutes.
+fn write_crate(data: &impl openusd::sdf::AbstractData, path: &Path) -> anyhow::Result<()> {
+    let mut out = std::io::BufWriter::with_capacity(1 << 20, std::fs::File::create(path)?);
+    CrateWriter::write(data, &mut out)?;
+    Ok(std::io::Write::flush(&mut out)?)
 }
 
 /// Write binary `layers/lod_meshes.usdc` containing pure Mesh geometry (+ UE5.7 skinning primvars,
@@ -2546,7 +2553,7 @@ fn write_lod_meshes_layer(
     if has_impostor {
         write_mesh_prim(&mut data, "/LODAssembly/Impostor", &lods.impostor_mesh, MeshLinks::default(), true, None)?;
     }
-    CrateWriter::write_to_file(&data, path.to_str().unwrap())
+    write_crate(&data, path)
         .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
     Ok(())
 }
@@ -2746,7 +2753,7 @@ fn write_debris_layer(asset: &GeneratedAsset, path: &Path) -> Result<()> {
     add_stage_meta(&mut data, "Debris", "Severed deadwood / pruning debris");
     set_prim_children(&mut data, "/", &["Debris"]);
     write_mesh_prim(&mut data, "/Debris", &asset.debris_mesh, MeshLinks::default(), false, None)?;
-    CrateWriter::write_to_file(&data, path.to_str().unwrap())
+    write_crate(&data, path)
         .map_err(|e| anyhow::anyhow!("CrateWriter failed for {}: {e}", path.display()))?;
     Ok(())
 }

@@ -334,7 +334,7 @@ impl Server {
         let name = args.text("folder")?.unwrap_or_else(|| format!("export/{}", crate::folder_of(&r)));
         let dir = self.inside(&name)?;
         let order = Order { target: r.target, usdz: args.yes("usdz")?, gltf: args.yes("gltf")?, ktx2: args.yes("ktx2")?, impostor: None, ue_external_refs: false };
-        let asset = crate::generate_hero(&r, args.whole("seed")?.unwrap_or(r.default_seed), r.age, r.season, tex_res as u32);
+        let asset = crate::generate_export(&r, args.whole("seed")?.unwrap_or(r.default_seed), tex_res as u32, None);
         write(&asset, &r, &order, &dir)?;
         let mut files = Vec::new();
         list_files(&dir, "", &mut files)?;

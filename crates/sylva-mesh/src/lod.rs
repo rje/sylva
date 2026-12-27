@@ -102,7 +102,7 @@ fn snap_vertices(m: &mut MeshData, step: f32) {
 }
 
 /// Build the full LOD chain, card atlas and impostor for an asset.
-pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::SpeciesRecipe>, sky: &crate::sky::Measured) -> LodSet {
+pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::SpeciesRecipe>, sky: &crate::sky::Measured, impostor: bool) -> LodSet {
     // Plants made of a few unique meshes decimate directly; instanced canopies become cards.
     let patch = asset.graph.patch.is_some();
     // More blades than the nearest level has triangles for would mostly vanish, so those become cards too.
@@ -140,8 +140,8 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     };
     skin_far_levels(asset, &src, &stage, &shine, (&glows, &fine), &mut levels, &mut atlas);
     let uses_alpha_cards = atlas.is_some();
-    if patch {
-        // A square card cannot stand for a carpet: from low down it is nearly all air, and its neighbours cover its edges.
+    // A square card cannot stand for a carpet: from low down it is nearly all air, and its neighbours cover its edges.
+    if patch || !impostor {
         let [lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss] = atlas.map_or_else(Default::default, |a| [a.albedo, a.normal, a.orm, a.sss].map(Some));
         return LodSet { levels, lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss, uses_alpha_cards, ..Default::default() };
     }

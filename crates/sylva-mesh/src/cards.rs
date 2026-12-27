@@ -330,6 +330,17 @@ impl<'a> Subject<'a> {
             gb.draw(&p.accent, None, *xf, Vec3::ONE, accent);
         }
     }
+
+    /// Only which pixels it covers.
+    fn cover(&self, seen: &mut Cover) {
+        if let Some(b) = self.branches {
+            seen.draw(b, None, false);
+        }
+        for (pi, xf) in &self.parts {
+            let p = &self.asset.prototypes[*pi];
+            [&p.wood, &p.foliage, &p.accent].into_iter().for_each(|m| seen.draw_at(m, *xf, None, false));
+        }
+    }
 }
 
 /// Light let through by a card that shows spines or hairs. It passes between them and shines on their sides, so
@@ -809,12 +820,7 @@ pub fn bake_card_atlas(asset: &GeneratedAsset, src: &SourceTextures, counts: [us
 fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJob], cov: &[Vec<f32>]) {
     const DIRS: usize = 10;
     let n = subjects.len();
-    let solid = BakeMaterial {
-        albedo: None, normal: None, orm: None, sss: None,
-        tint_ref: Vec3::ONE, tint_range: (0.0, 1.0), alpha_cut: 0.0,
-        is_foliage: true, through: 0.7, two_sided: true, default_rough: 0.5,
-    };
-    let measure = |pi: usize, draw: &dyn Fn(&mut GBuffer)| -> f32 {
+    let measure = |pi: usize, draw: &dyn Fn(&mut Cover)| -> f32 {
         let (center, r) = (subjects[pi].center, subjects[pi].radius);
         let mut hit = 0usize;
         for d in 0..DIRS {
@@ -823,9 +829,9 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
             let s = (1.0 - y * y).sqrt();
             let fwd = Vec3::new(ca * s, y, sa * s);
             let (right, up) = basis(fwd);
-            let mut gb = GBuffer::new(160, 160, 1, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
-            draw(&mut gb);
-            hit += gb.px.iter().filter(|s| s.z.is_finite()).count();
+            let mut seen = Cover::new(160, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
+            draw(&mut seen);
+            hit += seen.count();
         }
         hit.max(1) as f32
     };
@@ -836,7 +842,7 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
                 return 0.0;
             }
             // Cards show the whole twig, so compare against the whole twig.
-            measure(pi, &|gb| subjects[pi].draw(gb, &solid, &solid, &solid))
+            measure(pi, &|seen| subjects[pi].cover(seen))
         })
         .collect();
     let mut boost = vec![[1.0f32; 3]; n];
@@ -855,7 +861,6 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
             }
         }
         let tex = MipTex::colour(&atlas.albedo);
-        let mat = BakeMaterial { albedo: Some(&tex), alpha_cut: CARD_ALPHA_CUTOFF, ..solid };
         let ratio: Vec<[f32; 3]> = (0..n)
             .into_par_iter()
             .map(|pi| {
@@ -868,7 +873,7 @@ fn calibrate_coverage(subjects: &[Subject], atlas: &mut CardAtlas, jobs: &[CardJ
                     for q in set {
                         push_quad(&mut m, q, &Strips::one(), Mat4::IDENTITY, 1.0, Vec3::ONE, (0, 0, 1.0), |_, _| Address::STILL);
                     }
-                    truth[pi] / measure(pi, &|gb| gb.draw(&m, None, Mat4::IDENTITY, Vec3::ONE, &mat))
+                    truth[pi] / measure(pi, &|seen| seen.draw(&m, Some((&tex, CARD_ALPHA_CUTOFF)), false))
                 })
             })
             .collect();
@@ -991,25 +996,20 @@ fn tree_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize,
 /// `cards` counts only what the cards show, leaving out the body behind them.
 fn level_coverage(mesh: &MeshData, tex: &MipTex, center: Vec3, r: f32, px: usize, cards: bool, views: &[Vec3]) -> f32 {
     let (bark, fol) = (crate::lod::no_cards(mesh), mesh.split_by_material(1));
-    // Large pictures are drawn in tiles, so that each stays small.
-    let n = px.div_ceil(1200);
-    let (side, part) = (px / n, r / n as f32);
-    ((0..views.len() * n * n)
-        .into_par_iter()
-        .map(|i| {
-            let fwd = views[i / (n * n)].normalize();
+    // A million pixels say enough. In larger pictures the rest are left out, but those that count keep their real size.
+    let every = px.div_ceil(1200);
+    let seen: Vec<(usize, usize)> = views
+        .par_iter()
+        .map(|fwd| {
+            let fwd = fwd.normalize();
             let (right, up) = basis(fwd);
-            let at = |k: usize| (2 * k + 1) as f32 * part - r;
-            let center = center + right * at(i % n) + up * at(i / n % n);
-            let mut seen = Cover::new(side, OrthoView { center, right, up, fwd, half: Vec2::splat(part) });
+            let mut seen = Cover::sparse(px, every, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
             seen.draw(&bark, None, cards);
             seen.draw(&fol, Some((tex, CARD_ALPHA_CUTOFF)), false);
-            seen.count()
+            (seen.count(), seen.pixels())
         })
-        // Whole numbers: a sum of fractions would depend on which thread is done first.
-        .sum::<usize>() as f32
-        / (side * side * n * n) as f32)
-        .max(1e-6)
+        .collect();
+    (seen.iter().map(|s| s.0).sum::<usize>() as f32 / seen[0].1 as f32).max(1e-6)
 }
 
 /// How much of what one sees of the plant from the side is its body, with everything else taken off.

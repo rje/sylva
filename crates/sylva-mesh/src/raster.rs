@@ -95,7 +95,9 @@ impl MipTex {
             let y = (1.0 - (uv.y - uv.y.floor())) * h as f32 - 0.5;
             let (fx, fy) = (x - x.floor(), y - y.floor());
             let at = |dx: i32, dy: i32| {
-                let (px, py) = ((x.floor() as i32 + dx).rem_euclid(w), (y.floor() as i32 + dy).rem_euclid(h));
+                // At most one step outside.
+                let wrap = |a: i32, n: i32| if a < 0 { a + n } else if a >= n { a - n } else { a };
+                let (px, py) = (wrap(x.floor() as i32 + dx, w), wrap(y.floor() as i32 + dy, h));
                 img.data[((py * w + px) * 4 + 3) as usize] as f32
             };
             (at(0, 0) * (1.0 - fx) + at(1, 0) * fx) * (1.0 - fy) + (at(0, 1) * (1.0 - fx) + at(1, 1) * fx) * fy
@@ -230,6 +232,9 @@ impl Squeeze {
 /// that many layers cost little more than one.
 pub struct Cover {
     side: usize,
+    /// Only every so many-th row and column is drawn and kept.
+    every: usize,
+    kept: usize,
     to_px: Affine3A,
     /// Depth of what stands in the way; `DONE` where the pixel is covered.
     depth: Vec<f32>,
@@ -239,8 +244,19 @@ const DONE: f32 = f32::MAX;
 
 impl Cover {
     pub fn new(side: usize, view: OrthoView) -> Self {
+        Self::sparse(side, 1, view)
+    }
+
+    /// Of a view `side` wide only every `every`-th pixel each way, each covered or not just as if all of them were drawn.
+    pub fn sparse(side: usize, every: usize, view: OrthoView) -> Self {
+        let kept = side.div_ceil(every);
         let to_px = GBuffer { w: side, h: side, ss: 1, view, every: 1, px: Vec::new(), layer: None, sky: None }.projection();
-        Self { side, to_px, depth: vec![f32::NEG_INFINITY; side * side] }
+        Self { side, every, kept, to_px, depth: vec![f32::NEG_INFINITY; kept * kept] }
+    }
+
+    /// Number of pixels kept.
+    pub fn pixels(&self) -> usize {
+        self.depth.len()
     }
 
     /// Number of covered pixels.
@@ -250,8 +266,13 @@ impl Cover {
 
     /// Draws `mesh`, cut out by the alpha of `tex`. With `hide` it covers nothing itself, but hides what lies behind it.
     pub fn draw(&mut self, mesh: &MeshData, tex: Option<(&MipTex, f32)>, hide: bool) {
+        self.draw_at(mesh, Mat4::IDENTITY, tex, hide);
+    }
+
+    pub fn draw_at(&mut self, mesh: &MeshData, xf: Mat4, tex: Option<(&MipTex, f32)>, hide: bool) {
         let size = self.side as f32;
-        let moved: Vec<Vec3> = mesh.positions.iter().map(|p| Vec3::from(self.to_px.transform_point3a((*p).into()))).collect();
+        let to_px = self.to_px * Affine3A::from_mat4(xf);
+        let moved: Vec<Vec3> = mesh.positions.iter().map(|p| Vec3::from(to_px.transform_point3a((*p).into()))).collect();
         for ix in mesh.indices.as_chunks::<3>().0 {
             let s = ix.map(|i| moved[i as usize]);
             let (lo, hi) = (s[0].min(s[1]).min(s[2]), s[0].max(s[1]).max(s[2]));
@@ -264,16 +285,18 @@ impl Cover {
             }
             let (x0, x1) = (round_up((lo.x - 0.5).max(0.0)), round_down((hi.x - 0.5).min(size - 1.0)));
             let (y0, y1) = (round_up((lo.y - 0.5).max(0.0)), round_down((hi.y - 0.5).min(size - 1.0)));
+            let every = self.every as i32;
+            let (x0, y0) = ((x0 + every - 1) / every * every, (y0 + every - 1) / every * every);
             if x1 < x0 || y1 < y0 {
                 continue;
             }
             let inv = 1.0 / area;
             let uv = ix.map(|i| mesh.uvs[i as usize]);
             let squeeze = tex.map(|(t, _)| Squeeze::of([uv[1] - uv[0], uv[2] - uv[0]], &s, inv, Some(t.texel_count())));
-            for py in y0..=y1 {
+            for py in (y0..=y1).step_by(self.every) {
                 let fy = py as f32 + 0.5;
-                for px in x0..=x1 {
-                    let i = py as usize * self.side + px as usize;
+                for px in (x0..=x1).step_by(self.every) {
+                    let i = py as usize / self.every * self.kept + px as usize / self.every;
                     if self.depth[i] == DONE {
                         continue;
                     }

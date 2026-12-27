@@ -59,6 +59,8 @@ pub struct MeshOptions {
     pub texture_res: u32,
     /// Bake the LOD chain, card atlas and impostor. Costs seconds, so previews leave it off.
     pub lods: bool,
+    /// Whether the LOD chain comes with an impostor; `None` leaves it to the recipe and the plant's height. It takes a third of the time.
+    pub impostor: Option<bool>,
 }
 
 impl MeshOptions {
@@ -66,11 +68,13 @@ impl MeshOptions {
         draft: false,
         texture_res: 512,
         lods: true,
+        impostor: Some(true),
     };
     pub const DRAFT: Self = Self {
         draft: true,
         texture_res: 128,
         lods: false,
+        impostor: Some(true),
     };
 
     pub fn hero_with_tex(texture_res: u32) -> Self {
@@ -78,6 +82,7 @@ impl MeshOptions {
             draft: false,
             texture_res: texture_res.clamp(128, 8192),
             lods: true,
+            impostor: Some(true),
         }
     }
 
@@ -238,7 +243,8 @@ pub fn mesh_plant(
     if opts.lods && !opts.draft {
         let t = std::time::Instant::now();
         let sky = sky::measure(&mut asset);
-        asset.lods = Some(lod::build_lod_set(&asset, Some(recipe), &sky));
+        let impostor = opts.impostor.unwrap_or_else(|| sylva_core::impostor_recommended(recipe, asset.drawn_height()));
+        asset.lods = Some(lod::build_lod_set(&asset, Some(recipe), &sky, impostor));
         asset.timings.lods = t.elapsed().as_secs_f32() * 1000.0;
     }
     if !opts.draft && asset.skeleton_mesh.triangle_count() >= 64 {
@@ -566,7 +572,7 @@ mod tests {
             wind: Default::default(),
         };
         let sky = sky::measure(&mut asset);
-        let lods = lod::build_lod_set(&asset, None, &sky);
+        let lods = lod::build_lod_set(&asset, None, &sky, true);
         assert_eq!(lods.levels.len(), 4);
         assert!(!lods.impostor_mesh.is_empty());
         assert!(lods.impostor_atlas.is_some());
@@ -701,7 +707,7 @@ mod tests {
             wind: Default::default(),
         };
         let sky = sky::measure(&mut asset);
-        let lods = lod::build_lod_set(&asset, None, &sky);
+        let lods = lod::build_lod_set(&asset, None, &sky, true);
         let nos = lods.impostor_normal_os.expect("impostor_normal_os baked");
         let mut min_z = 1.0f32;
         let mut full = 0;

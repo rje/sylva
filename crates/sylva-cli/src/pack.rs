@@ -333,7 +333,7 @@ fn build(job: &Job, options: &Options, out: &Path, ours: bool) -> Result<Variant
     }
     watch::caught(|| -> Result<()> {
         let r = &job.recipe;
-        let asset = crate::generate_hero(r, job.seed, r.age, r.season, options.tex_res);
+        let asset = crate::generate_export(r, job.seed, options.tex_res, None);
         let order = Order { target: r.target, usdz: options.usdz, gltf: options.gltf, ktx2: options.ktx2, impostor: None, ue_external_refs: false };
         write(&asset, r, &order, &part)?;
         if options.reference {

@@ -4,6 +4,11 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate; 1.0 does.
 Before 1.0, any release may change what a recipe grows into. The same version, recipe and seed always give the same files.
 
+## 0.9.2 (not released yet)
+
+- Exports need less than half the computing time (measured on an oak and a fern). The far-away stand-in is no longer drawn for plants that are exported without it,
+  shade is found with fewer steps, and USD files are written in large blocks.
+
 ## 0.9.1 (27 December 2026)
 
 - Programs for Windows, Linux and Macs to download, with checksums.

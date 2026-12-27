@@ -13,6 +13,8 @@ struct Node {
     /// First item of a leaf, or the second child of a branch; the first child comes right after it.
     at: u32,
     count: u32,
+    /// Along which a branch was split; the first child has the lower part.
+    axis: u32,
 }
 
 /// A tree of boxes, and the order its leaves list the items in.
@@ -26,30 +28,77 @@ impl Tree {
     fn new(boxes: &[(Vec3A, Vec3A)]) -> Self {
         let mut t = Self { nodes: Vec::with_capacity(boxes.len()), order: (0..boxes.len() as u32).collect() };
         if !boxes.is_empty() {
-            t.split(boxes, 0, boxes.len());
+            t.split(boxes, 0, boxes.len(), 0);
         }
         t
     }
 
-    fn split(&mut self, boxes: &[(Vec3A, Vec3A)], from: usize, to: usize) {
-        let none = (Vec3A::INFINITY, Vec3A::NEG_INFINITY);
+    /// Splits where rays will meet the fewest boxes: the surface of each side times what is in it, tried at `BINS` places along each axis.
+    fn split(&mut self, boxes: &[(Vec3A, Vec3A)], from: usize, to: usize, depth: usize) {
+        const BINS: usize = 16;
+        const NONE: (Vec3A, Vec3A) = (Vec3A::INFINITY, Vec3A::NEG_INFINITY);
+        let join = |a: (Vec3A, Vec3A), b: (Vec3A, Vec3A)| (a.0.min(b.0), a.1.max(b.1));
         let items = &mut self.order[from..to];
-        let (lo, hi) = items.iter().fold(none, |(l, h), i| (l.min(boxes[*i as usize].0), h.max(boxes[*i as usize].1)));
+        let (lo, hi) = items.iter().fold(NONE, |a, i| join(a, boxes[*i as usize]));
         let me = self.nodes.len();
-        self.nodes.push(Node { lo, hi, at: from as u32, count: (to - from) as u32 });
+        self.nodes.push(Node { lo, hi, at: from as u32, count: (to - from) as u32, axis: 0 });
         if to - from <= LEAF {
             return;
         }
         let mid = |i: u32| boxes[i as usize].0 + boxes[i as usize].1;
-        let (a, b) = items.iter().fold(none, |(l, h), i| (l.min(mid(*i)), h.max(mid(*i))));
-        let axis = (b - a).max_position();
-        let half = items.len() / 2;
-        // Ties go by number, so the tree is the same on every run.
-        items.select_nth_unstable_by(half, |x, y| mid(*x)[axis].total_cmp(&mid(*y)[axis]).then(x.cmp(y)));
-        self.split(boxes, from, from + half);
+        let (a, b) = items.iter().fold(NONE, |(l, h), i| (l.min(mid(*i)), h.max(mid(*i))));
+        let per = Vec3A::splat(BINS as f32) / (b - a).max(Vec3A::splat(1e-20));
+        let bin = |i: u32, axis: usize| (((mid(i) - a) * per)[axis] as usize).min(BINS - 1);
+        let mut best = (f32::INFINITY, 0, 0);
+        // Beyond this depth halves keep the tree within the stack of a search.
+        if depth < 36 {
+            let mut bins = [[(NONE, 0u32); BINS]; 3];
+            for i in items.iter() {
+                let at = ((mid(*i) - a) * per).to_array();
+                for (axis, row) in bins.iter_mut().enumerate() {
+                    let b = &mut row[(at[axis] as usize).min(BINS - 1)];
+                    *b = (join(b.0, boxes[*i as usize]), b.1 + 1);
+                }
+            }
+            for (axis, row) in bins.iter().enumerate() {
+                let cost = |((lo, hi), n): ((Vec3A, Vec3A), u32)| if n == 0 { 0.0 } else { let d = hi - lo; (d.x * d.y + d.y * d.z + d.z * d.x) * n as f32 };
+                let mut right = [0.0; BINS];
+                let mut sum = (NONE, 0);
+                for k in (1..BINS).rev() {
+                    sum = (join(sum.0, row[k].0), sum.1 + row[k].1);
+                    right[k] = cost(sum);
+                }
+                sum = (NONE, 0);
+                for k in 1..BINS {
+                    sum = (join(sum.0, row[k - 1].0), sum.1 + row[k - 1].1);
+                    let both = cost(sum) + right[k];
+                    if sum.1 > 0 && (sum.1 as usize) < items.len() && both < best.0 {
+                        best = (both, axis, k);
+                    }
+                }
+            }
+        }
+        let (axis, half) = if best.0.is_finite() {
+            let (_, axis, k) = best;
+            let mut left = 0;
+            for i in 0..items.len() {
+                if bin(items[i], axis) < k {
+                    items.swap(left, i);
+                    left += 1;
+                }
+            }
+            (axis, left)
+        } else {
+            let (axis, half) = ((b - a).max_position(), items.len() / 2);
+            // Ties go by number, so the tree is the same on every run.
+            items.select_nth_unstable_by(half, |x, y| mid(*x)[axis].total_cmp(&mid(*y)[axis]).then(x.cmp(y)));
+            (axis, half)
+        };
+        self.split(boxes, from, from + half, depth + 1);
         self.nodes[me].at = self.nodes.len() as u32;
         self.nodes[me].count = 0;
-        self.split(boxes, from + half, to);
+        self.nodes[me].axis = axis as u32;
+        self.split(boxes, from + half, to, depth + 1);
     }
 
     /// Whether `hit` holds for any item whose box the ray passes before `most` times `dir`.
@@ -73,8 +122,10 @@ impl Tree {
                     return true;
                 }
             } else {
-                stack[n] = node.at;
-                stack[n + 1] = i + 1;
+                // The nearer half first: what blocks a ray mostly stands close by.
+                let up = dir[node.axis as usize] >= 0.0;
+                stack[n] = if up { node.at } else { i + 1 };
+                stack[n + 1] = if up { i + 1 } else { node.at };
                 n += 2;
             }
         }
@@ -318,7 +369,7 @@ mod tests {
             m.indices.extend([i * 3, i * 3 + 1, i * 3 + 2]);
         }
         let s = Solid::new(&[&m]);
-        let plain = Solid { tree: Tree { nodes: vec![Node { lo: Vec3A::splat(-9.0), hi: Vec3A::splat(9.0), at: 0, count: 300 }], order: (0..300).collect() }, tris: s.tris.clone(), corners: s.corners.clone(), holes: None };
+        let plain = Solid { tree: Tree { nodes: vec![Node { lo: Vec3A::splat(-9.0), hi: Vec3A::splat(9.0), at: 0, count: 300, axis: 0 }], order: (0..300).collect() }, tris: s.tris.clone(), corners: s.corners.clone(), holes: None };
         let mut hits = 0;
         for i in 0..40 {
             for d in directions() {
