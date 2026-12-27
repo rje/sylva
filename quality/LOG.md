@@ -623,3 +623,5 @@ Tests pass (304 s). Geometry of the 60 at a glance: as before, 5 of 57 with faul
   One plant each, limit 1 px: oak 3.58 -> 1.49, silver birch 1.25 -> 0.54 (passes), spruce now 1.14 (not measured just before). Meadow grass still stretches 5.02% (limit 5%): cutting its cards finer moved the fault to another level (5.14%), narrower ones changed nothing. Common reed 5.88%, on the full plant; lavender's joints 2.47 px (limit 2).
   Gate 6 from 5 views: oak no view outside, birch 1 at LOD2, LOD3 and impostor. Spruce from 3 of the 5 views: one outside at each of LOD1 (1.17), LOD2 (1.11), LOD3 (1.13) and the impostor (1.18), none at LOD0; LOD2 had none before.
   The full gate 15 (24 plants of each of the six) did not finish in 40 minutes and gave no result.
+- **Gate 5 had broken with the close-up fixes of 26 December, and is mended.** Spruce needles measured 0.9 mm (published 1.0 to 2.0; 5 of 100 seeds in range), oak leaves too alike in size. Needles are 1.1 to 1.4 mm now, oak leaves 70 to 97 mm long: spruce 97 of 100, oak 99, sword fern 98; grass, saguaro and fly agaric pass too. Gate 4 clean for both.
+  Nobody had run gate 5 after those fixes.
