@@ -199,9 +199,11 @@ If a gate is still red after two fundamentally different methods, you may start 
 - I am not a gate (24 December 2026). Checks and fresh reviewer agents decide what is good enough; flaws a player would not notice go into `quality/KNOWN_FLAWS.md`. "Needs you" on the status page is only for what nobody else can do, such as installing something or deleting my files.
 - Install nothing, delete nothing I made, and change no other project.
 
-**Testing** (the owner's order of 26 December 2026, after full checks had eaten most of a week)
-- After a change: only the tests of the crate it touches, and the one gate it is about, on two or three plants. Under 2 minutes. Build with `--profile quick`.
-- Before a push: `cargo test --profile quick --workspace --lib --bins --tests`, about 5 minutes. Tests that grow plants take two of each kind (`load_kinds`); `SYLVA_ALL=1` takes all.
+**Testing** (the owner's orders of 26 and 27 December 2026, after full checks had eaten most of a week)
+- Recipe, page or docs changed: no test suite. Look at the picture, and see that the recipe loads and builds. Then push.
+- Code changed: only the tests of the crates it touches, without `states`, and a picture of two or three plants it affects. Under 2 minutes. Build with `--profile quick`. Then push.
+- Before a release: the whole suite once, `cargo test --profile quick --workspace --lib --bins --tests`. Tests that grow plants take two of each kind (`load_kinds`); `SYLVA_ALL=1` takes all.
+- Engines (gates 13 and 14): pictures side by side decide. Percentages only show where to look, and none of them fails a plant.
 - Full gates (all seeds, all 60 plants): once, at 1.0. A milestone closes when its gates pass on a sample. A gate that has passed is not run again unless the code it covers changed.
 - One heavy job at a time. Any check that takes over 10 minutes is a bug: make it faster or make its sample smaller before running it again.
 
@@ -247,7 +249,7 @@ Every row must pass on a fresh clone after `sylva verify --setup`. MISSING and N
 | 10 | Generality | A fresh agent, using only the docs and no Rust changes, writes 10 species drawn at random from unbuilt names in the breadth table; at least 8 are recognisable, pass gate 4 and export. Every attempt is reported |
 | 11 | Breadth | At least 150 species and 60 trees pass gate 4 and a reviewer agent's look at their picture; fresh reviewers check a sample of them for gates 7 and 9; the counting rules below are met |
 | 12 | No special cases | Changing any recipe's id, display name and file name to random text changes nothing in the output except those names. No code path serves only one recipe |
-| 13 | glTF in Blender | The exported glTF is valid, and the six exemplars import into Blender with no manual step. The same plant, light and camera agree within 10% on coverage and 15% on brightness, and height matches the manifest within 1% |
+| 13 | glTF in Blender | The exported glTF is valid, and the six exemplars import into Blender with no manual step. Side by side, in the same light and from the same camera, it looks like the same plant; coverage and brightness only show where to look. Height matches the manifest within 1% |
 | 14 | Unreal, Unity | The automated import test passes, with the height within 1% or 1 cm, whichever is more, or says NOT RUN because no editor is installed |
 | 15 | Wind | Measured over 5 s at three wind speeds: roots move under 1 mm, no edge stretches more than 5%, attached parts stay within 2 pixels of their parent at the distance where the level is used, and LODs differ by under 1 pixel at their switch distance. Reviewers see no fault in frame strips |
 | 16 | Generation speed | Time and memory are reported for every species, and none got slower without a logged reason |

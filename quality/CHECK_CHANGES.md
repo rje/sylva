@@ -240,3 +240,5 @@ Limits unchanged in all three.
 - **Gate 6: the plant is drawn once for each view, not once for each level.** All levels of a view are now looked at from the distance of the last one, at their own size in pixels, and compared with one picture of the plant
   of 2048 samples across, averaged to that size. The shadow map is used again while neither sun nor plant change. No limit changed. The same assets at a glance, before → after: birch 1 0 0 3 1 of 5 views outside → 1 1 0 3 1, every brightness within 0.01
   (LOD1 has a view at 0.90, on the limit); meadow grass none → none. Verdicts are the same. Time: birch 123 → 52 s; one view of the Norway spruce (471 million triangles) 340 → 97 s, so its 85 views no longer take eight hours.
+- **Gates 13 and 14, and when tests run: changed by the owner, 27 December 2026.** Pictures side by side now decide whether a plant looks right in Blender or Unreal. The limits of 10% on coverage and 15% on brightness no longer fail a
+  plant; the numbers only show where to look. The Norway spruce in Unreal fails before and after: its needles are visibly missing. The whole test suite runs before a release instead of before each push.

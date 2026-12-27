@@ -4,9 +4,9 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate; 1.0 does.
 Before 1.0, any release may change what a recipe grows into. The same version, recipe and seed always give the same files.
 
-## 0.9.1 (not released yet)
+## 0.9.1 (27 December 2026)
 
-- Programs for Windows, Linux and Macs, built by GitHub when a release is published, with checksums.
+- Programs for Windows, Linux and Macs to download, with checksums.
 - A page for the project with a gallery of all species, in `site/`. It is not online yet.
 - Fixed: some plants never finished building, such as `silver_birch --seed 3319 --age 0.82`. 0.9.0 has this fault for a few seeds of any plant with twigs.
 - The world tree is a new design: walls of root around a trunk 22 m thick, layers of foliage on great limbs, hanging roots. All its seeds give other plants than in 0.9.0.
@@ -17,6 +17,12 @@ Before 1.0, any release may change what a recipe grows into. The same version, r
 - The swelling at the foot of trees is smooth. It used to show as rings.
 - Roots that hang from a limb are never thicker than the limb where they start (banyan, world tree).
 - [Instructions for AI agents](docs/agents.md) in a document of their own.
+
+**Known to be wrong**, besides what 0.9.0 lists
+
+- Unreal: the spruce loses needles and is too dark, so that bare twigs show. Fern, coconut palm and birch pass there.
+- Palms in the wind: leaflets still stretch, and some fronds of the coconut palm come loose.
+- The world tree's first far level is thin and a little dark.
 
 ## 0.9.0 (27 December 2026)
 

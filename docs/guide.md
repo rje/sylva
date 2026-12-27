@@ -19,7 +19,11 @@ Every command here is run from Sylva's own folder. Lengths are in metres, angles
 
 ## 1. Install
 
-You need the current stable [Rust](https://rustup.rs) and a graphics card that Metal, Vulkan or DirectX 12 can use. Sylva has been run on macOS with Apple silicon and on Linux.
+**Download.** The releases page of the repository has the `sylva` program for Windows and Linux (x86-64) and for both kinds of Mac. Unpack it and put it on your path.
+Drawing pictures needs a graphics card that Metal, Vulkan or DirectX 12 can use; exporting plants does not. The programs are not signed: a Mac refuses one that a browser
+downloaded until you run `xattr -d com.apple.quarantine sylva`, and Windows asks before the first start. `SHA256SUMS` lies beside the downloads. The window, `sylva-studio`, is not among them.
+
+**Or build it** with the current stable [Rust](https://rustup.rs):
 
     git clone <address of this repository> sylva
     cd sylva
