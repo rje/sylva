@@ -339,7 +339,7 @@ fn belly(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, down: Vec3, c: Vec3, w
     m.indices.extend([b, b + 1, b + 2]);
 }
 
-/// A needle with four sides: two of them, which meet in an edge, as thick as it is wide up to its short tip.
+/// A needle with four sides: two of them, which meet in an edge, as thick as it is wide, and drawn out to a point.
 fn rod(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wind: f32) {
     let b = m.positions.len() as u32;
     let mut n = side.cross(d).normalize_or(up);
@@ -356,13 +356,13 @@ fn rod(m: &mut MeshData, at: Vec3, d: Vec3, side: Vec3, up: Vec3, c: Vec3, wind:
         m.wind_weights.push(wind);
         m.mat_ids.push(1);
     };
-    for (t, wide, shade) in [(0.0, 0.8, 0.72), (0.87, 1.0, 1.0)] {
+    for (t, wide, shade) in [(0.0, 0.8, 0.72), (0.70, 1.0, 1.0)] {
         for e in [-1.0, 0.0, 1.0] {
             let over = (1.0 - f32::abs(e)) * half;
             push(at + d * t + (side * e + n * over) * wide, n * 0.45 + out * e + n * (1.0 - f32::abs(e)), Vec2::new(0.5 + 0.3 * e, t), shade);
         }
     }
-    push(at + d + n * (half * 0.3), n, Vec2::new(0.5, 1.0), 1.4);
+    push(at + d + n * (half * 0.3), n, Vec2::new(0.5, 1.0), 1.15);
     m.indices.extend([b, b + 3, b + 4, b, b + 4, b + 1, b + 1, b + 4, b + 5, b + 1, b + 5, b + 2, b + 3, b + 6, b + 4, b + 4, b + 6, b + 5]);
 }
 

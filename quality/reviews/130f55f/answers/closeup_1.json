@@ -1,0 +1,170 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [
+   {
+    "kind": "seams",
+    "where": "left part of the trunk, vertical line about a third in from the left edge, running down to the root flare",
+    "what": "a narrow, straight vertical band where the bark plates are cut off and squeezed, so the pattern on both sides does not join up"
+   }
+  ],
+  "worst": "the straight vertical join down the left side of the trunk"
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk",
+    "what": "the bark is pulled into long continuous vertical lines, with no plates, cracks or cross breaks"
+   }
+  ],
+  "worst": "bark stretched into vertical stripes over the whole trunk"
+ },
+ {
+  "image": "06",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "large needles in the foreground",
+    "what": "smooth, featureless, satin green surfaces that look like moulded plastic strips"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "needle tips and outlines, foreground and on the twigs behind",
+    "what": "flat blades with straight edges and angular, cut-off points instead of slender four-sided needles with a fine tip"
+   },
+   {
+    "kind": "streaks",
+    "where": "large foreground needles",
+    "what": "blurred, stretched light and dark smears along the blade"
+   }
+  ],
+  "worst": "big flat needles with angular cut-paper tips and a smooth plastic surface"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "stems and ring skirts",
+    "what": "smooth, softly lumpy white surface that looks like melted candle wax rather than fibrous, scaly flesh"
+   }
+  ],
+  "worst": "waxy, melted-looking stems"
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "spine cushions along the ribs of the arm",
+    "what": "each cushion is a large smooth round ball with a few spines stuck into it, instead of a small woolly pad with a dense spine cluster"
+   },
+   {
+    "kind": "plastic",
+    "where": "the same round spine cushions",
+    "what": "smooth brown-grey balls that look like clay or plastic beads"
+   }
+  ],
+  "worst": "smooth ball-shaped spine cushions"
+ },
+ {
+  "image": "12",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "spine clusters along the ribs",
+    "what": "few spines coming from a smooth round knob, the main ones all hanging downward in the same way, instead of dense stars pointing in all directions"
+   }
+  ],
+  "worst": "sparse drooping spines on smooth round knobs"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark patch repeats in regular rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "horizontal and vertical edges of each repeated patch, all over the trunk",
+    "what": "cracks stop abruptly at the patch borders, leaving step-like horizontal lines"
+   }
+  ],
+  "worst": "the small bark patch repeated in a grid like roof shingles"
+ },
+ {
+  "image": "18",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "large leaf in the bottom left corner and the folded leaf at lower centre",
+    "what": "leaf texture is stretched into parallel lines across the blade"
+   }
+  ],
+  "worst": "stretched, smeared texture on the folded leaves at the bottom"
+ }
+]

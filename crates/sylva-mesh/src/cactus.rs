@@ -363,10 +363,12 @@ fn top_at(faces: &[[Vec3; 3]], x: f32, z: f32) -> Option<f32> {
 /// `long` and `many` scale the spines' length and number.
 fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) -> MeshData {
     let mut m = MeshData::default();
-    let wool = [Vec3::new(0.24, 0.185, 0.115), Vec3::new(0.150, 0.128, 0.098), Vec3::new(0.085, 0.076, 0.064)][kind] * rng.range(0.9, 1.1);
+    let wool = [Vec3::new(0.24, 0.185, 0.115), Vec3::new(0.052, 0.043, 0.035), Vec3::new(0.048, 0.043, 0.038)][kind] * rng.range(0.9, 1.1);
     // The foot of the cushion is the part's origin.
-    let r = [0.0084, 0.0082, 0.0066][kind];
-    let tall = [0.0060, 0.0052, 0.0040][kind];
+    let r = [0.0074, 0.0060, 0.0056][kind];
+    let tall = [0.0052, 0.0036, 0.0032][kind];
+    // Spines stand in the felt.
+    let root = Vec3::Y * (0.69 * tall);
     flake(&mut m, Vec3::Y * (0.3 * tall + 0.0003), Vec3::Y, r, tall, wool, rng);
     let cushion: Vec<[Vec3; 3]> = m.indices.as_chunks::<3>().0.iter().map(|t| t.map(|i| m.positions[i as usize])).collect();
     let count = |n: f32| (n * many).round() as usize;
@@ -405,12 +407,12 @@ fn spines(kind: usize, long: f32, many: f32, draft: bool, rng: &mut LineageRng) 
             _ => (Vec3::new(0.06, 0.05, 0.045), Vec3::new(0.10, 0.085, 0.075)),
         };
         // Dark at the foot, pale along the middle, reddish toward the point.
-        let middle = [Vec3::new(0.55, 0.42, 0.22), Vec3::new(0.42, 0.33, 0.225), Vec3::new(0.21, 0.19, 0.165)][kind];
+        let middle = [Vec3::new(0.55, 0.42, 0.22), Vec3::new(0.50, 0.345, 0.205), Vec3::new(0.21, 0.19, 0.165)][kind];
         let sag = Vec3::Z * (-len * 0.10);
         for k in 0..3 {
             let a = k as f32 * TAU / 3.0;
             let n = x * a.cos() + z * a.sin();
-            for (p, c, t) in [(d * 0.001 + Vec3::Y * 0.0036 + n * r, foot, 0.0), (d * (len * 0.45) + Vec3::Y * 0.0036 + sag * 0.2 + n * (r * 0.72), middle, 0.45), (d * len + Vec3::Y * 0.0036 + sag + n * (r * 0.06), tip, 1.0)] {
+            for (p, c, t) in [(d * 0.001 + root + n * r, foot, 0.0), (d * (len * 0.45) + root + sag * 0.2 + n * (r * 0.72), middle, 0.45), (d * len + root + sag + n * (r * 0.06), tip, 1.0)] {
                 m.positions.push(p);
                 m.normals.push(n);
                 m.uvs.push(Vec2::new(k as f32 / 3.0, t));

@@ -1,0 +1,154 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk, top to base",
+    "what": "bark is smeared into continuous vertical stripes, with no plates, cracks or grain"
+   }
+  ],
+  "worst": "bark stretched into long vertical stripes"
+ },
+ {
+  "image": "06",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "large foreground needles across the middle and top left",
+    "what": "smooth, featureless, soft-gradient green surfaces like moulded plastic"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "needle tips and the needles on the twigs behind",
+    "what": "needles are flat, faceted blades with angular, chiselled ends instead of slender four-sided needles"
+   }
+  ],
+  "worst": "flat, faceted plastic-looking needles with chiselled tips"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "stems and bases of all the mushrooms",
+    "what": "smooth, lumpy, softly shiny white surface like melted wax or plaster, without fibrous or scaly flesh"
+   }
+  ],
+  "worst": "stems look like melted wax"
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "spine bases along the ribs of the arm",
+    "what": "areoles are smooth round knobs with thin spines stuck in, instead of woolly pads with a dense cluster of stout spines"
+   }
+  ],
+  "worst": "smooth ball-like knobs at the spine bases"
+ },
+ {
+  "image": "12",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "spine clusters along the ribs",
+    "what": "smooth ball-like areoles with a few thin spines that mostly hang downwards, instead of dense stars of stout spines spreading all round"
+   }
+  ],
+  "worst": "sparse drooping spines on smooth round knobs"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark patch repeats in a regular grid of rows and columns"
+   },
+   {
+    "kind": "seams",
+    "where": "horizontal lines at the edge of each repeated patch, clearest on the sunlit lower trunk",
+    "what": "hard horizontal edges cut off the bark ridges where the patches meet"
+   }
+  ],
+  "worst": "the same bark patch repeated in a brick-like grid"
+ },
+ {
+  "image": "18",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "folded leaves at bottom left and lower centre",
+    "what": "leaf texture is stretched into parallel lines on the steeply folded halves"
+   }
+  ],
+  "worst": "stretched texture on the folded leaves near the bottom"
+ }
+]

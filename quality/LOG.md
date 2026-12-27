@@ -625,3 +625,5 @@ Tests pass (304 s). Geometry of the 60 at a glance: as before, 5 of 57 with faul
   The full gate 15 (24 plants of each of the six) did not finish in 40 minutes and gave no result.
 - **Gate 5 had broken with the close-up fixes of 26 December, and is mended.** Spruce needles measured 0.9 mm (published 1.0 to 2.0; 5 of 100 seeds in range), oak leaves too alike in size. Needles are 1.1 to 1.4 mm now, oak leaves 70 to 97 mm long: spruce 97 of 100, oak 99, sword fern 98; grass, saguaro and fly agaric pass too. Gate 4 clean for both.
   Nobody had run gate 5 after those fixes.
+- **Close-ups for the clean-copy run (gate 20) failed at `130f55f`** (batch in `quality/reviews/130f55f`): spruce needles a few centimetres from the eye look like plastic strips with chiselled ends, and the saguaro's spine pads like smooth clay balls. The new oak leaves were not faulted.
+  Changed: needles run out to a point over the last 30% of their length instead of 13%; the pads are a quarter smaller, flatter and nearly black, as in the reference photo, and the spines a little more orange. Gates 4 and 5 pass for both; the saguaro has no view outside at any level in gate 6 at a glance.

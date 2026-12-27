@@ -1,0 +1,186 @@
+{
+  "closeup": [
+    {
+      "hash": "LineageId(11790154313410130163)",
+      "image": "01",
+      "planted": null,
+      "seed": 26320,
+      "species": "english_oak",
+      "turn": 4.660305500030518,
+      "view": "leaf_3m"
+    },
+    {
+      "hash": "LineageId(16695091262460467626)",
+      "image": "02",
+      "planted": null,
+      "seed": 26320,
+      "species": "english_oak",
+      "turn": 0.41639453172683716,
+      "view": "bark_0.5m"
+    },
+    {
+      "hash": "LineageId(812113078754721866)",
+      "image": "03",
+      "planted": null,
+      "seed": 26320,
+      "species": "english_oak",
+      "turn": 2.4602015018463135,
+      "view": "bark_3m"
+    },
+    {
+      "hash": "LineageId(2695058652906592209)",
+      "image": "04",
+      "planted": null,
+      "seed": 42535,
+      "species": "norway_spruce",
+      "turn": 5.9466962814331055,
+      "view": "bark_3m"
+    },
+    {
+      "hash": "LineageId(9684836618154321305)",
+      "image": "05",
+      "planted": "streaks",
+      "seed": 3037,
+      "species": "english_oak",
+      "turn": 5.799428462982178,
+      "view": "bark_3m"
+    },
+    {
+      "hash": "LineageId(11918964285445431779)",
+      "image": "06",
+      "planted": null,
+      "seed": 22809,
+      "species": "meadow_grass",
+      "turn": 1.8532121181488037,
+      "view": "leaf_3m"
+    },
+    {
+      "hash": "LineageId(16190130890320743328)",
+      "image": "07",
+      "planted": null,
+      "seed": 42535,
+      "species": "norway_spruce",
+      "turn": 4.014283180236816,
+      "view": "bark_0.5m"
+    },
+    {
+      "hash": "LineageId(1590244351343012382)",
+      "image": "08",
+      "planted": null,
+      "seed": 5679,
+      "species": "sword_fern",
+      "turn": 2.940556526184082,
+      "view": "leaf_3m"
+    },
+    {
+      "hash": "LineageId(12349046232195272380)",
+      "image": "09",
+      "planted": null,
+      "seed": 17581,
+      "species": "amanita_mushroom",
+      "turn": 0.24511447548866272,
+      "view": "leaf_0.5m"
+    },
+    {
+      "hash": "LineageId(12597690757231183657)",
+      "image": "10",
+      "planted": null,
+      "seed": 57555,
+      "species": "saguaro_cactus",
+      "turn": 2.983384847640991,
+      "view": "leaf_3m"
+    },
+    {
+      "hash": "LineageId(11989601886689028476)",
+      "image": "11",
+      "planted": null,
+      "seed": 57555,
+      "species": "saguaro_cactus",
+      "turn": 5.9072723388671875,
+      "view": "leaf_0.5m"
+    },
+    {
+      "hash": "LineageId(6368722110026344477)",
+      "image": "12",
+      "planted": null,
+      "seed": 42535,
+      "species": "norway_spruce",
+      "turn": 4.591041564941406,
+      "view": "leaf_0.5m"
+    },
+    {
+      "hash": "LineageId(1957333596060605326)",
+      "image": "13",
+      "planted": null,
+      "seed": 17581,
+      "species": "amanita_mushroom",
+      "turn": 4.66417121887207,
+      "view": "leaf_3m"
+    },
+    {
+      "hash": "LineageId(434794400326252995)",
+      "image": "14",
+      "planted": null,
+      "seed": 57555,
+      "species": "saguaro_cactus",
+      "turn": 0.8118593692779541,
+      "view": "bark_0.5m"
+    },
+    {
+      "hash": "LineageId(6873768758015847896)",
+      "image": "15",
+      "planted": null,
+      "seed": 22809,
+      "species": "meadow_grass",
+      "turn": 3.300795316696167,
+      "view": "leaf_0.5m"
+    },
+    {
+      "hash": "LineageId(17373384439305938140)",
+      "image": "16",
+      "planted": null,
+      "seed": 42535,
+      "species": "norway_spruce",
+      "turn": 4.366110324859619,
+      "view": "leaf_3m"
+    },
+    {
+      "hash": "LineageId(13260467901956898807)",
+      "image": "17",
+      "planted": "tiling",
+      "seed": 46026,
+      "species": "english_oak",
+      "turn": 2.4126698970794678,
+      "view": "bark_3m"
+    },
+    {
+      "hash": "LineageId(10349696758512852658)",
+      "image": "18",
+      "planted": null,
+      "seed": 57555,
+      "species": "saguaro_cactus",
+      "turn": 4.99992561340332,
+      "view": "bark_3m"
+    },
+    {
+      "hash": "LineageId(12519743633852320903)",
+      "image": "19",
+      "planted": null,
+      "seed": 5679,
+      "species": "sword_fern",
+      "turn": 5.6221208572387695,
+      "view": "leaf_0.5m"
+    },
+    {
+      "hash": "LineageId(12956611879791148411)",
+      "image": "20",
+      "planted": null,
+      "seed": 26320,
+      "species": "english_oak",
+      "turn": 6.142294406890869,
+      "view": "leaf_0.5m"
+    }
+  ],
+  "commit": "130f55fc064346a73e25da4d4b3f10be6bf37bb6",
+  "trial": false
+}

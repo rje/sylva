@@ -49,3 +49,9 @@ commit = "5e00e7a"
 state = "complete"
 only = ["closeup"]
 note = "Close-ups a fourth time, three new reviewers and one new for the second look; both planted faults seen by all. No fault confirmed. Named by a majority but judged not to matter to a player: fern leaflets, saguaro spine pads, waxy fly agaric stems, oak leaf lobes."
+
+[[batch]]
+commit = "130f55f"
+state = "complete"
+only = ["closeup"]
+note = "Close-ups a fifth time, for the clean-copy run of 27 December, after new oak leaves and wider spruce needles. Three new reviewers and one new for the second look; both planted faults seen by all. Two pictures fail: spruce needles a few centimetres from the eye look like plastic strips with chiselled ends, and the saguaro's spine pads like smooth clay balls (called a close one; they had passed in 5e00e7a)."

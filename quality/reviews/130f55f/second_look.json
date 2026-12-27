@@ -1,0 +1,62 @@
+[
+ {
+  "image": "05",
+  "kind": "streaks",
+  "real": true,
+  "why": "The whole trunk is covered in unbroken vertical lines running from top to base, like a smeared barcode. It does not read as bark at all and is obvious at first glance."
+ },
+ {
+  "image": "07",
+  "kind": "plastic",
+  "real": true,
+  "why": "The near needles fill much of the view as smooth, satin green strips with soft gradients and no surface detail. They read as moulded plastic without any comparison."
+ },
+ {
+  "image": "07",
+  "kind": "streaks",
+  "real": false,
+  "why": "The light and dark bands are faint, soft and run along the needle, so they pass for natural sheen or lengthwise grain. A player would notice the smoothness and the cut tips, not smearing."
+ },
+ {
+  "image": "07",
+  "kind": "wrong_shape",
+  "real": true,
+  "why": "Needles end in hard, straight-edged chisel points and look like flat cut strips, both close up and on the twigs behind. The low-polygon outline is plain to see without a photograph."
+ },
+ {
+  "image": "09",
+  "kind": "plastic",
+  "real": false,
+  "why": "The stems are a little smooth and waxy when enlarged, but they have lumps, warts, stains and a ragged ring, and read at once as fly agaric stems. Real ones are also pale and smooth; it takes a close look to object."
+ },
+ {
+  "image": "11",
+  "kind": "wrong_shape",
+  "real": true,
+  "why": "Close up, each spine cluster sits on a large, smooth, round brown ball with spines stuck in it like pins in clay. The balls repeat along every rib in the foreground and look artificial without a photograph. This is a close call, as the overall cactus is convincing."
+ },
+ {
+  "image": "14",
+  "kind": "wrong_shape",
+  "real": false,
+  "why": "The knobs are small here and the clusters read as ordinary cactus spines. That they should be denser and spread in all directions is only clear beside the photograph."
+ },
+ {
+  "image": "17",
+  "kind": "seams",
+  "real": true,
+  "why": "Bark ridges are cut off at straight horizontal edges in row after row, giving step-like lines across the trunk that are clear in the sunlit lower part."
+ },
+ {
+  "image": "17",
+  "kind": "tiling",
+  "real": true,
+  "why": "The same small bark patch repeats in regular rows and columns over the whole trunk, like shingles or knitting. It is noticeable at once."
+ },
+ {
+  "image": "20",
+  "kind": "streaks",
+  "real": false,
+  "why": "Fine parallel stretching is present on the folded leaf in the bottom left corner and slightly on one at lower centre, but it resembles pleats or veins and affects only a couple of leaves among many good ones. A player would not pick it out."
+ }
+]

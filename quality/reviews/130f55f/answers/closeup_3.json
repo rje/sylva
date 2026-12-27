@@ -1,0 +1,159 @@
+[
+ {
+  "image": "01",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "02",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "03",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "04",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "05",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "whole trunk, top to bottom",
+    "what": "bark is smeared into long unbroken vertical stripes, with no plates, cracks or cross breaks"
+   }
+  ],
+  "worst": "bark stretched into vertical barcode-like lines"
+ },
+ {
+  "image": "06",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "07",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "large foreground needles across the middle and top left",
+    "what": "smooth, soft-gradient green surface with no pores or fine grain, looks like moulded plastic"
+   },
+   {
+    "kind": "wrong_shape",
+    "where": "needle tips at top left, centre and right, and the needles on the twigs behind",
+    "what": "needles are flat, wide strips cut to an angular chisel point with straight facets, not slim four-sided spruce needles"
+   },
+   {
+    "kind": "streaks",
+    "where": "wide needle across the middle and the one at top left",
+    "what": "blurry stretched bands of light and dark run over the surface"
+   }
+  ],
+  "worst": "huge smooth needles with angular, faceted cut-off tips"
+ },
+ {
+  "image": "08",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "09",
+  "problems": [
+   {
+    "kind": "plastic",
+    "where": "stems and rings of all the mushrooms, most of all the front one",
+    "what": "stem looks like melted candle wax or glazed clay, with soft lumps and dripping ring edges instead of dry fibrous flesh"
+   }
+  ],
+  "worst": "waxy, dripping-looking stems and rings"
+ },
+ {
+  "image": "10",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "11",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "spine cushions along the ribs of the arm",
+    "what": "each spine cluster grows from a smooth round brown knob like a clay ball, where the real one has a woolly cushion packed with separate dark spine bases"
+   }
+  ],
+  "worst": "smooth ball-like knobs at the base of the spines"
+ },
+ {
+  "image": "12",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "13",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "14",
+  "problems": [
+   {
+    "kind": "wrong_shape",
+    "where": "spine clusters on all ribs",
+    "what": "spines are few, nearly all hang downward from smooth round knobs, and do not spread out in a star around a woolly cushion like the real ones"
+   }
+  ],
+  "worst": "sparse drooping spines on smooth knobs"
+ },
+ {
+  "image": "15",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "16",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "17",
+  "problems": [
+   {
+    "kind": "tiling",
+    "where": "whole trunk",
+    "what": "the same small bark patch repeats in regular rows and columns, like shingles or knitting"
+   },
+   {
+    "kind": "seams",
+    "where": "horizontal lines across the trunk at each repeat, clearest in the sunlit lower part",
+    "what": "bark ridges are cut off at straight horizontal edges where one patch meets the next"
+   }
+  ],
+  "worst": "the same small bark patch repeated in a grid over the trunk"
+ },
+ {
+  "image": "18",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "19",
+  "problems": [],
+  "worst": ""
+ },
+ {
+  "image": "20",
+  "problems": [
+   {
+    "kind": "streaks",
+    "where": "large leaf at the bottom left corner, and the dark leaf at lower centre",
+    "what": "surface texture is stretched into fine parallel lines"
+   }
+  ],
+  "worst": "stretched texture on the nearest leaves"
+ }
+]
