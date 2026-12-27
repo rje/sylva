@@ -25,7 +25,7 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
 ## What has been checked
 
-`sylva verify` runs the checks of [the scorecard](docs/GOAL.md#7-scorecard); [the log](quality/LOG.md) has the results. As of 26 December 2026:
+`sylva verify` runs the checks of [the scorecard](docs/GOAL.md#7-scorecard); [the log](quality/LOG.md) has the results. As of 27 December 2026:
 
 | | |
 |---|---|
@@ -35,13 +35,13 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
 | Clean copy | Builds, draws, makes a new species and exports by the steps above; 175 tests pass |
 | USD | `usdchecker` is run by hand, not for every version |
-| Geometry (gate 4) | 519 of 533 species clean, one plant of each. The other 14 are listed as known flaws |
+| Geometry (gate 4) | 530 of 533 species clean, one plant of each. The other 3 are listed as known flaws, as are four that fail on 1 of 36 plants |
 | Repeatable (gate 3) | The six main species: two runs, 256 files, identical |
 | The guide (gates 10 and 17) | An AI agent that knew only the guide made ten plants drawn at random. All ten passed the geometry check and were exported |
 | Names (gate 12) | Six plants exported under another name: the same but for the name |
-| Detail levels (gate 6) | Six main plants accepted by the owner. Sample of ten others at a glance: agave, sunflower, monstera, glowcap, coconut palm, hazel and reed hold at every mesh level; bamboo and birch miss at LOD3, ivy at all levels, and four impostors are too dark or too bright |
+| Detail levels (gate 6) | From 5 views, the six main plants hold, and so do birch, bamboo, rosemary, reed, hazel and agave. From all 85 views, fern, meadow grass and fly agaric are just too bright in 1 to 3; oak, spruce and saguaro have not been checked that far |
 | Wind (gate 15) | Six main plants: roots, stretch and joints hold, but grass stretches 5.02% (limit 5%) and leaves of oak and spruce shift by up to 2.1 pixels when the level changes (limit 1). Others are weaker, most of all palms |
-| Close-ups (gate 20) | Fails. The owner has looked at the pictures and accepted them for now |
+| Close-ups (gate 20) | Passes for the six main plants, by fresh reviewer agents (commit 5e00e7a). The oak's leaf has changed since |
 
 What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md).
 
