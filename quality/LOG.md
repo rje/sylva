@@ -648,7 +648,7 @@ Fresh clone of the repository, release build. The six main plants, unless it say
 | 2 Tests | PASS | b72fda9 | 182 tests, no warnings, 2 skipped for listed flaws |
 | 3 Repeatable | PASS | 391a96d | 260 files, twice, identical |
 | 4 Geometry | PASS | b72fda9 | Six of six. Spruce and saguaro again after their last change |
-| 5 Botany | PASS | 130f55f | 97 to 100 of 100 seeds in range. Spruce again after its last change |
+| 5 Botany | PASS | 130f55f | All six have at least 95 of 100 seeds in range (oak 99, spruce 97, fern 98). Spruce again after its last change |
 | 12 No special cases | PASS | 391a96d | Four plants under another name |
 | 7, 9 Recognised, no defects | PASS, earlier | b247831 | Not repeated: reviewers of 26 December |
 | 10, 17 Generality, authoring | PASS, earlier | | Not repeated: ten plants made from the guide alone |
