@@ -1247,7 +1247,10 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
         let h = (org.lineage[i].0.wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 40) as f32 / (1u64 << 24) as f32;
         org.occlusion_rank[i] * 0.45 + h * 0.55
     };
-    order.sort_by(|&a, &b| key(b).total_cmp(&key(a)).then(a.cmp(&b)));
+    // A coarser level draws a card for every bough. One twig of each stays, or leaves would appear where a finer level has none.
+    let mut leads = vec![false; n_all];
+    boughs.levels.iter().find(|l| !l.is_empty()).into_iter().flatten().for_each(|g| leads[g.lead] = true);
+    order.sort_by(|&a, &b| leads[b].cmp(&leads[a]).then(key(b).total_cmp(&key(a))).then(a.cmp(&b)));
     let big = crate::lod::big_pieces(asset);
     order.retain(|&i| !big[i] || asset.graph.branches.len() > 1);
     let n_org = order.len();

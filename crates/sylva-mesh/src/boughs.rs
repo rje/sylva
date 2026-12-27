@@ -91,13 +91,17 @@ fn cut(asset: &GeneratedAsset, size: usize, level: usize, metres: f32) -> Vec<Bu
     };
     let on = |a: (u32, f32)| asset.wind.holder(a.0, a.1, asset.graph.lod_sizes()[level]);
     let held: Vec<(u32, f32)> = (0..org.len()).map(|i| asset.wind.organ(i)).map(|p| on((p.row, p.g))).collect();
+    // Its leaves are farther out than its foot.
+    let reach: Vec<f32> = asset.prototypes.iter().map(|p| [&p.foliage, &p.wood, &p.accent].into_iter().flat_map(|m| &m.positions).fold(0.0, |far: f32, p| far.max(p.length()))).collect();
+    let out = |i: usize| org.position[i] + org.matrix(i).transform_vector3(Vec3::Y).normalize_or_zero() * reach[org.proto_id[i].0 as usize] * org.scale[i].max_element();
     let one = |v: &[usize]| {
         let Some(row) = v.first().map(|&i| held[i].0) else { return true };
         let (lo, hi) = v.iter().fold((f32::MAX, f32::MIN), |(l, h), &i| (l.min(held[i].1), h.max(held[i].1)));
         // Held at the middle instead of its own place, a twig turns a little too far or not far enough, and more so the farther out it is.
         let near = |&i: &usize| {
             let Some(r) = asset.wind.rows.get(row as usize) else { return true };
-            (held[i].1 - 0.5 * (lo + hi)).abs() * r.limit() * org.position[i].distance(r.at(held[i].1)) <= metres
+            let foot = r.at(held[i].1);
+            (held[i].1 - 0.5 * (lo + hi)).abs() * r.limit() * org.position[i].distance(foot).max(out(i).distance(foot)) <= metres
         };
         v.iter().all(|&i| held[i].0 == row) && hi - lo <= asset.wind.span(row, metres) && v.iter().all(near)
     };
