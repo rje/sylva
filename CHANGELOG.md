@@ -7,6 +7,8 @@ Before 1.0, any release may change what a recipe grows into. The same version, r
 ## 0.9.1 (not released yet)
 
 - Programs for Windows, Linux and Macs, built by GitHub when a release is published, with checksums.
+- A page for the project with a gallery of all species, in `site/`. It is not online yet.
+- [Instructions for AI agents](docs/agents.md) in a document of their own.
 
 ## 0.9.0 (27 December 2026)
 

@@ -19,7 +19,7 @@ Every command here is run from Sylva's own folder. Lengths are in metres, angles
 
 ## 1. Install
 
-You need the current stable [Rust](https://rustup.rs) and a graphics card that Metal, Vulkan or DirectX 12 can use. Sylva has only been run on macOS with Apple silicon.
+You need the current stable [Rust](https://rustup.rs) and a graphics card that Metal, Vulkan or DirectX 12 can use. Sylva has been run on macOS with Apple silicon and on Linux.
 
     git clone <address of this repository> sylva
     cd sylva
@@ -353,7 +353,7 @@ Known flaws there: the spruce's crown covers 17% less than in Sylva's own pictur
 
 ## 9. Other engines
 
-`engines/bevy` holds a crate for Bevy 0.20 that has not been compiled yet. Elsewhere, start with `downy_oak.gltf`: it needs no extension. `downy_oak_full.gltf` needs
+`engines/bevy` holds a crate for Bevy 0.20, tried with five of the six main plants on a software renderer; [its README](../engines/bevy/README.md) says how to use it. Elsewhere, start with `downy_oak.gltf`: it needs no extension. `downy_oak_full.gltf` needs
 `EXT_mesh_gpu_instancing`, and a reader without it must refuse the file.
 
 ## 10. Detail levels
@@ -377,7 +377,8 @@ nothing has to be simulated. `static = true` above the first table of a recipe i
 | Engine | |
 |---|---|
 | Unreal | The importer builds the motion into the materials. `sylva_import.wind(speed=9)` sets it for the open level; a game sets speed (m/s), direction and clock in the parameter collection `MPC_Sylva_Wind`. A material of your own gets the same motion from the function `MF_Sylva_Wind` |
-| Unity, Bevy | See their own READMEs in `engines/`; neither was run |
+| Unity | See [its README](../engines/unity/README.md). Never run |
+| Bevy | Plants stand still |
 | Blender and others | Plants stand still. Port the shader |
 
 The older `wind_sway_recommended` and vertex weights are still written for engines that have a simple sway; parts can then come apart at the joints. `[wind]` in the recipe sets only those
@@ -483,12 +484,8 @@ A window with sliders, every field of the recipe, undo, wind, detail levels, six
 
 ## 14. Letting an AI agent do it
 
-`sylva mcp <folder>` is a server for the Model Context Protocol. The agent can list species, read and write recipes, look at pictures, compare, check and export. It
-reads and writes only in that folder, starts no other program and uses no network. An agent that reads its servers from JSON takes an entry like this:
-
-```json
-{ "mcpServers": { "sylva": { "command": "/path/to/sylva/target/release/sylva", "args": ["mcp", "/path/to/my-plants"] } } }
-```
+`sylva mcp <folder>` is a server for the Model Context Protocol, and everything else works from a shell too. [Sylva for AI agents](agents.md) has the set-up,
+the tools and what works well.
 
 ## 15. Known limits
 
@@ -501,4 +498,4 @@ reads and writes only in that folder, starts no other program and uses no networ
 - Growing conditions such as wind-swept, browsed or pollarded do not exist, nor do burnt, broken or harvested plants. The states there are have limits of their own: see [section 12](#stump-felled-dead-snowy).
 - Packs share no texture atlases, and no engine importer reads `pack.json` yet: import its folders one by one.
 - A tree at `--tex-res 4096` takes over 100 MB on disk.
-- Tested in engines: Blender and Unreal, both with a few plants. Nothing else. See section 13 of the contract.
+- Tested in engines: Blender, Unreal and Bevy, each with a few plants. Nothing else. See section 13 of the contract.

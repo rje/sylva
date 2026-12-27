@@ -51,6 +51,7 @@ What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.m
 | | |
 |---|---|
 | [Guide](docs/guide.md) | From nothing to a plant in your engine |
+| [For AI agents](docs/agents.md) | The server, the commands, and what works well |
 | [Fields](docs/fields.md) | Every field of a recipe, with its default |
 | [Delivery contract](docs/05-delivery-contract.md) | Every file, field and formula of an export |
 | [Studio](docs/06-interactive-studio-ui.md) | What the window can and cannot do |
