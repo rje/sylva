@@ -3,7 +3,8 @@
 What is wrong, shipped anyway, and why that is all right for now. One line each. A flaw leaves this list when it is fixed.
 
 ## Main plants
-- **English oak, wind:** in the most extreme pose a leaf card at LOD1 comes 41 mm off its limb, about one pixel where LOD1 takes over, and the change from one level to the next moves some leaves by 2.1 pixels (limit 1). The simplified bark has fewer rings than the leaves follow. Skipped test: `wind_faults_planted_in_real_plants_are_caught`.
+- **English oak, Norway spruce, wind:** when the detail level changes, some leaves move by up to 1.5 pixels (oak) and 1.1 (spruce) in the most extreme pose (limit 1). Skipped test: `wind_faults_planted_in_real_plants_are_caught`.
+- **Meadow grass, wind:** blades stretch by 5.02% in the most extreme pose (limit 5%). **Common reed:** 5.88%.
 - **Norway spruce, light:** lit from behind, the light stored in its needles is up to 31% off (limit 25%). Skipped test: `stored_light_matches_rays_where_a_camera_looks`.
 - **Norway spruce, detail levels:** the boughs of LOD1 and LOD2 are ragged and lose their drooping layers. Against the sun some of their cards flash pale grey as a whole.
 - **Saguaro, detail levels:** the far levels look speckled.
@@ -19,5 +20,5 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
   `live_oak`: a joint that looks natural close up. `crystal_tree`: two edges shared by four faces, in 2 of 36 plants.
 - **Detail levels, seen on a sample of ten** (26 December 2026): `english_ivy` 0.62 to 1.38 of the full plant's brightness when light grazes the wall; `silver_birch` LOD3 1.20 from the side under a high sun, and thin from above
   (coverage 0.84). Impostors: `agave` 1.17, `common_hazel` 0.84, `common_reed` 0.83. **Meadow grass** LOD2 covers 1.14 of the full plant from one side (limit 1.12).
-- **Wind, seen on a sample of 13:** leaflets of the `fan_palm` stretch by 23% and those of the `coconut_palm` by 6.5% in the most extreme pose; some fronds of the coconut palm come 8 pixels loose. **Norway spruce:** 1.5 pixels at a change of level.
+- **Wind, seen on a sample of 13:** leaflets of the `fan_palm` stretch by 23% and those of the `coconut_palm` by 6.5% in the most extreme pose; some fronds of the coconut palm come 8 pixels loose.
 - **The wind check itself** compares stems that merely touch or cross, in `rosemary`, `rhododendron`, `grey_willow` and `banana_plant`, and reports tens of pixels there. What part of that is real is not known.
