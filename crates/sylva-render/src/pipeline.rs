@@ -176,6 +176,8 @@ struct GpuMesh {
 type GpuProto = (Option<GpuMesh>, Option<GpuMesh>, Option<GpuMesh>, wgpu::Buffer, u32);
 
 pub struct GpuAsset {
+    /// Tells uploads apart, for as long as the program runs.
+    id: u64,
     /// By material. The builders of soft plants mark some of a body as leaf; it is drawn with the bark all the same.
     skeleton: [GpuMesh; 3],
     debris: Option<GpuMesh>,
@@ -224,9 +226,53 @@ pub struct ViewportTarget {
     depth_view: wgpu::TextureView,
 }
 
+/// A picture as light, before exposure. See [`SylvaRenderer::render_samples`].
+pub struct Samples {
+    width: u32,
+    height: u32,
+    raw: Vec<u8>,
+}
+
+impl Samples {
+    /// Each pixel of the smaller picture shows the mean light of what is covered under it, then exposed and weighted by coverage.
+    pub fn image(&self, width: u32, height: u32) -> RgbaImage {
+        let mut out = RgbaImage::new(width, height);
+        // The samples whose middle lies in a pixel.
+        let from = |i: u32, few: u32, many: u32| (2 * i * many + few - 1) / (2 * few);
+        for (i, px) in out.pixels_mut().enumerate() {
+            let (x, y) = (i as u32 % width, i as u32 / width);
+            let (columns, rows) = (from(x, width, self.width)..from(x + 1, width, self.width), from(y, height, self.height)..from(y + 1, height, self.height));
+            let (mut light, mut alpha) = ([0.0f32; 3], 0.0f32);
+            for sy in rows.clone() {
+                let row = (sy * self.width) as usize * 8;
+                for p in self.raw[row + columns.start as usize * 8..row + columns.end as usize * 8].as_chunks::<8>().0 {
+                    let v = |c: usize| half_to_f32(u16::from_le_bytes([p[c * 2], p[c * 2 + 1]]));
+                    let a = v(3);
+                    if a > 0.0 {
+                        alpha += a;
+                        for (c, l) in light.iter_mut().enumerate() {
+                            *l += v(c) * a;
+                        }
+                    }
+                }
+            }
+            let cover = alpha / (rows.len() * columns.len()).max(1) as f32;
+            let [r, g, b] = light.map(|v| (to_display(v / alpha.max(1e-6)) * cover * 255.0).round() as u8);
+            px.0 = [r, g, b, (cover * 255.0).round() as u8];
+        }
+        out
+    }
+}
+
+/// All that a shadow map in still air depends on: the plant, how the sun looks at it, how it is drawn, whether its leaves and the figure beside
+/// it are there.
+type ShadowOf = (u64, Mat4, Representation, bool, bool);
+
 pub struct SylvaRenderer {
     pub device: wgpu::Device,
     pub queue: wgpu::Queue,
+    /// What the shadow map holds, if it can serve again.
+    shadow_of: std::sync::Mutex<Option<ShadowOf>>,
     target_format: wgpu::TextureFormat,
     #[allow(dead_code)]
     globals_bgl: wgpu::BindGroupLayout,
@@ -769,6 +815,7 @@ impl SylvaRenderer {
         Ok(Self {
             device,
             queue,
+            shadow_of: Default::default(),
             target_format,
             globals_bgl,
             mat_bgl,
@@ -974,7 +1021,9 @@ impl SylvaRenderer {
             ],
         });
 
+        static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
         GpuAsset {
+            id: NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
             wind_bind,
             wind_buf,
             crown,
@@ -1106,8 +1155,10 @@ impl SylvaRenderer {
         let repr = if gpu.supports(settings.representation) { settings.representation } else { Representation::Instanced };
         let mut enc = self.device.create_command_encoder(&Default::default());
 
-        // 1. Directional Shadow Map Pass
-        {
+        // 1. Directional Shadow Map Pass. For a large tree it is as much work as the picture, so the last one is used again where it fits.
+        let shadow = (settings.wind_speed == 0.0).then_some((gpu.id, light_vp, repr, settings.hide_foliage, settings.show_mannequin));
+        let kept = std::mem::replace(&mut *self.shadow_of.lock().unwrap(), shadow);
+        if shadow.is_none() || kept != shadow {
             let mut rp = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("shadow_pass"),
                 color_attachments: &[],
@@ -1314,37 +1365,21 @@ impl SylvaRenderer {
         ss: u32,
         settings: &RenderSceneSettings,
     ) -> Result<RgbaImage> {
-        let (hw, hh) = (width * ss, height * ss);
-        let target = self.create_target(hw, hh);
-        self.render_to_target(gpu, cam, &target, settings);
         if self.target_format != HDR_FORMAT {
             anyhow::ensure!(ss == 1, "only a renderer made with new_headless can average samples");
+            let target = self.create_target(width, height);
+            self.render_to_target(gpu, cam, &target, settings);
             return self.read_texture_to_image(&target.color_tex, width, height);
         }
-        let raw = self.read_texture(&target.color_tex, hw, hh, 8)?;
-        let mut out = RgbaImage::new(width, height);
-        for (i, px) in out.pixels_mut().enumerate() {
-            let (x, y) = (i as u32 % width * ss, i as u32 / width * ss);
-            let (mut light, mut alpha) = ([0.0f32; 3], 0.0f32);
-            for sy in 0..ss {
-                let row = (((y + sy) * hw + x) * 8) as usize;
-                for p in raw[row..row + (ss * 8) as usize].as_chunks::<8>().0 {
-                    let v = |c: usize| half_to_f32(u16::from_le_bytes([p[c * 2], p[c * 2 + 1]]));
-                    let a = v(3);
-                    if a > 0.0 {
-                        alpha += a;
-                        for (c, l) in light.iter_mut().enumerate() {
-                            *l += v(c) * a;
-                        }
-                    }
-                }
-            }
-            // The mean light of what is covered, then exposed and weighted by coverage.
-            let cover = alpha / (ss * ss) as f32;
-            let [r, g, b] = light.map(|v| (to_display(v / alpha.max(1e-6)) * cover * 255.0).round() as u8);
-            px.0 = [r, g, b, (cover * 255.0).round() as u8];
-        }
-        Ok(out)
+        Ok(self.render_samples(gpu, cam, width * ss, height * ss, settings)?.image(width, height))
+    }
+
+    /// Draws one picture whose pixels can be averaged to a picture of any smaller size. For a large tree that saves drawing it again.
+    pub fn render_samples(&self, gpu: &GpuAsset, cam: &Camera, width: u32, height: u32, settings: &RenderSceneSettings) -> Result<Samples> {
+        anyhow::ensure!(self.target_format == HDR_FORMAT, "only a renderer made with new_headless can average samples");
+        let target = self.create_target(width, height);
+        self.render_to_target(gpu, cam, &target, settings);
+        Ok(Samples { width, height, raw: self.read_texture(&target.color_tex, width, height, 8)? })
     }
 
     pub fn read_texture_to_image(

@@ -164,13 +164,22 @@ fn projected_area(m: &sylva_core::MeshData, dir: Vec3) -> f64 {
 pub fn match_views(renderer: &SylvaRenderer, asset: &GeneratedAsset, views: &[View]) -> Result<Vec<ViewMatch>> {
     let gpu = renderer.upload_asset(asset);
     let f = framing(asset);
+    let levels = representations(&gpu, asset.graph.lod_sizes());
     let mut out = Vec::new();
-    for (r, frac) in representations(&gpu, asset.graph.lod_sizes()) {
-        for (view, v) in views.iter().enumerate() {
-            let (cam, px) = switch_camera(&f, frac, v.azimuth, v.elevation);
-            let ss = (2048 / px).clamp(2, 8);
-            let truth = renderer.render_supersampled(&gpu, &cam, px, px, ss, &v.settings(Representation::Instanced))?;
-            let test = renderer.render_supersampled(&gpu, &cam, px, px, 2, &v.settings(r))?;
+    // Views under the same sun after each other, so that they share the shadow map.
+    let mut order: Vec<_> = views.iter().enumerate().collect();
+    order.sort_by_key(|(_, v)| (v.sun_azimuth.to_bits(), v.sun_elevation.to_bits()));
+    for (view, v) in order {
+        // The plant is drawn once, from as far as the last level is seen, and averaged to the size of each level. All levels are looked at from
+        // there: it is their size in pixels that counts.
+        let sizes: Vec<_> = levels.iter().map(|&(_, frac)| switch_camera(&f, frac, v.azimuth, v.elevation)).collect();
+        let far = |c: &Camera| c.eye.distance(c.target);
+        let Some(cam) = sizes.iter().map(|s| &s.0).max_by(|a, b| far(a).total_cmp(&far(b))) else { break };
+        let fine = sizes.iter().map(|s| 2 * s.1).max().unwrap().max(2048);
+        let plant = renderer.render_samples(&gpu, cam, fine, fine, &v.settings(Representation::Instanced))?;
+        for (level, (&(r, _), &(_, px))) in levels.iter().zip(&sizes).enumerate() {
+            let truth = plant.image(px, px);
+            let test = renderer.render_supersampled(&gpu, cam, px, px, 2, &v.settings(r))?;
             let mut result = Match::default();
             result.add(&truth, &test);
             let pixel = f64::from(f.extent / px as f32).powi(2);
@@ -180,10 +189,11 @@ pub fn match_views(renderer: &SylvaRenderer, asset: &GeneratedAsset, views: &[Vi
                 _ => 0.0,
             };
             let layers = (drawn / (result.area[1] * pixel).max(1e-9)) as f32;
-            out.push(ViewMatch { representation: describe(asset, r).0, view, result, layers });
+            out.push((level, ViewMatch { representation: describe(asset, r).0, view, result, layers }));
         }
     }
-    Ok(out)
+    out.sort_by_key(|(level, m)| (*level, m.view));
+    Ok(out.into_iter().map(|(_, m)| m).collect())
 }
 
 /// The plant and one of its levels in the same view, on the ground and under the sky as in a game, at the size it has on screen.

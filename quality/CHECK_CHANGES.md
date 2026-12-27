@@ -237,3 +237,6 @@ Limits unchanged in all three.
   anywhere is held. Gate 1 still judges 320 of 320 planted cases correctly.
 - **Test "no plant left out of a far square" (white clover): measured to the middle of a card.** It measured to the middle of each of its two triangles, which
   moves outward when a level card grows. The 6 cm limit is unchanged. New fit, before → after: LOD3 "nothing drawn near" one plant, though its card is there → passes.
+- **Gate 6: the plant is drawn once for each view, not once for each level.** All levels of a view are now looked at from the distance of the last one, at their own size in pixels, and compared with one picture of the plant
+  of 2048 samples across, averaged to that size. The shadow map is used again while neither sun nor plant change. No limit changed. The same assets at a glance, before → after: birch 1 0 0 3 1 of 5 views outside → 1 1 0 3 1, every brightness within 0.01
+  (LOD1 has a view at 0.90, on the limit); meadow grass none → none. Verdicts are the same. Time: birch 123 → 52 s; one view of the Norway spruce (471 million triangles) 340 → 97 s, so its 85 views no longer take eight hours.
