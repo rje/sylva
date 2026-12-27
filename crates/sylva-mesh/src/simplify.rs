@@ -190,6 +190,9 @@ struct Work<'a> {
     piece: Vec<u32>,
     piece_tris: Vec<u32>,
     piece_mat: Vec<u8>,
+    /// Surface of each piece now, and the most it may ever have.
+    piece_area: Vec<f64>,
+    piece_most: Vec<f64>,
     /// How much of each piece shows from outside, 0..1.
     piece_shows: Vec<f32>,
     /// The same from level and above only. Pieces seen just from below, such as gills, must not grow past what covers them.
@@ -367,7 +370,7 @@ impl<'a> Work<'a> {
         let share = |part: &[f64]| part.iter().zip(&whole).map(|(s, w)| (s / w.max(1e-20)) as f32).collect();
         let (piece_shows, piece_open) = (share(&seen), share(&open));
         let alive = vec![true; tri.len()];
-        let mut w = Self { mesh, pos, quad, stamp: vec![0; n], wedge, tri, alive, faces, piece, piece_tris, piece_mat, piece_shows, piece_open, hues, hue };
+        let mut w = Self { mesh, pos, quad, stamp: vec![0; n], wedge, tri, alive, faces, piece, piece_tris, piece_mat, piece_most: whole.iter().map(|a| a * 1.05).collect(), piece_area: whole, piece_shows, piece_open, hues, hue };
         // Open edges resist moving inwards: a leaf's outline is its silhouette.
         for ti in 0..w.tri.len() {
             for k in 0..3 {
@@ -456,8 +459,8 @@ impl<'a> Work<'a> {
         Some(map)
     }
 
-    /// Triangles removed, or None if the collapse would break the surface.
-    fn check(&self, from: u32, to: u32, min_piece: u32) -> Option<u32> {
+    /// Triangles removed and the surface gained, or None if the collapse would break the surface.
+    fn check(&self, from: u32, to: u32) -> Option<(u32, f64)> {
         let gone = self.shared(from, to).count();
         if gone == 0 || gone > 2 {
             return None;
@@ -470,24 +473,36 @@ impl<'a> Work<'a> {
         if gone == 2 && self.on_border(from, &nf) {
             return None;
         }
-        if self.piece_tris[self.piece[from as usize] as usize] < gone as u32 + min_piece {
+        // With fewer than four triangles a closed body is a sheet with two backs: no thickness and no normals.
+        let piece = self.piece[from as usize] as usize;
+        if self.piece_tris[piece] < gone as u32 + if gone == 2 { 4 } else { 2 } {
             return None;
         }
         let target = self.pos[to as usize];
+        let mut gain = 0.0;
         for &t in &self.faces[from as usize] {
             let c = self.tri[t as usize];
-            if !self.alive[t as usize] || c.contains(&to) {
+            if !self.alive[t as usize] {
                 continue;
             }
             let old = c.map(|i| self.pos[i as usize]);
+            if c.contains(&to) {
+                gain -= (old[1] - old[0]).cross(old[2] - old[0]).length() * 0.5;
+                continue;
+            }
             let new = c.map(|i| if i == from { target } else { self.pos[i as usize] });
             let n0 = (old[1] - old[0]).cross(old[2] - old[0]);
             let n1 = (new[1] - new[0]).cross(new[2] - new[0]);
             if n0.length_squared() > 0.0 && n1.dot(n0) <= 0.15 * n1.length() * n0.length() {
                 return None;
             }
+            gain += (n1.length() - n0.length()) * 0.5;
         }
-        Some(gone as u32)
+        // A simpler surface is no larger. One that grows has begun to span the bends of a stem with broad blades.
+        if gain > 0.0 && self.piece_area[piece] + gain > self.piece_most[piece] {
+            return None;
+        }
+        Some((gone as u32, gain))
     }
 
     fn apply(&mut self, from: u32, to: u32, map: &[(u32, u32)]) {
@@ -747,9 +762,10 @@ pub(crate) fn simplify_chain(mesh: &MeshData, budgets: &[usize]) -> Vec<MeshData
             if c.stamp != w.stamp[c.from as usize].wrapping_add(w.stamp[c.to as usize]) {
                 continue;
             }
-            let Some(gone) = w.check(c.from, c.to, 2) else { continue };
+            let Some((gone, gain)) = w.check(c.from, c.to) else { continue };
             let Some(map) = w.wedge_map(c.from, c.to, tear) else { continue };
             w.apply(c.from, c.to, &map);
+            w.piece_area[w.piece[c.from as usize] as usize] += gain;
             count -= gone as usize;
             for n in w.neighbours(c.to) {
                 w.push(&mut heap, c.to, n);
@@ -810,6 +826,36 @@ mod tests {
                 .map(|t| m.positions[t[0] as usize].dot(m.positions[t[1] as usize].cross(m.positions[t[2] as usize])) / 6.0)
                 .sum();
             assert!(vol.abs() > 4.18 * 0.90, "shrank to {vol}");
+        }
+    }
+
+    #[test]
+    fn a_bent_stem_never_becomes_a_blade() {
+        // A tube 10 m long and 10 cm thick that bends over, as bamboo does.
+        let (rings, round) = (60u32, 10u32);
+        let mut m = MeshData::default();
+        for i in 0..rings {
+            let t = i as f32 / (rings - 1) as f32;
+            for k in 0..round {
+                let a = k as f32 / round as f32 * std::f32::consts::TAU;
+                let n = Vec3::new(a.cos(), 0.0, a.sin());
+                m.positions.push(Vec3::new(3.0 * t * t, 10.0 * t, 0.0) + n * 0.05);
+                m.normals.push(n);
+                m.uvs.push(glam::Vec2::ZERO);
+                m.colors.push(Vec3::ONE);
+                m.wind_weights.push(0.0);
+                m.mat_ids.push(0);
+            }
+        }
+        for (i, k) in (0..rings - 1).flat_map(|i| (0..round).map(move |k| (i, k))) {
+            let at = |i: u32, k: u32| i * round + k % round;
+            m.indices.extend([at(i, k), at(i + 1, k), at(i, k + 1), at(i, k + 1), at(i + 1, k), at(i + 1, k + 1)]);
+        }
+        let area = |m: &MeshData| m.indices.chunks(3).map(|t| (m.positions[t[1] as usize] - m.positions[t[0] as usize]).cross(m.positions[t[2] as usize] - m.positions[t[0] as usize]).length() * 0.5).sum::<f32>();
+        // Even when asked for the impossible.
+        for level in simplify_chain(&m, &[60, 2]) {
+            assert!(level.triangle_count() >= 4 && area(&level) <= 1.06 * area(&m), "{} triangles, {} of {} m2", level.triangle_count(), area(&level), area(&m));
+            assert!(level.normals.iter().all(|n| n.length() > 0.9));
         }
     }
 
