@@ -653,3 +653,8 @@ Fresh clone of the repository, release build. The six main plants, unless it say
 | 7, 9 Recognised, no defects | PASS, earlier | b247831 | Not repeated: reviewers of 26 December |
 | 10, 17 Generality, authoring | PASS, earlier | | Not repeated: ten plants made from the guide alone |
 | 11, 16, 18 Breadth, speed, docs | PASS, earlier | | Not repeated |
+
+**Bevy, first runs** (27 December 2026, software renderer, Bevy 0.20.1). Compiled after three small repairs. It showed two faults in the importer: light
+from behind a leaf was not a number where rounding made a cosine more than 1, and textures had no mip levels, which made the far cards of
+the saguaro up to 1.40 times too bright. With both repaired, and with shadows as sharp as in Sylva's own pictures, nine of nine runs pass: full plants of
+saguaro, fern, meadow grass and fly agaric, and detail level 0 of those and the oak, brightness 0.89 to 1.09. Not run: the full oak, the spruce, changes of level.

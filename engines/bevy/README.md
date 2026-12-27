@@ -3,7 +3,19 @@
 `sylva_bevy` loads the glTF files of `sylva build <species> --gltf` into Bevy 0.20 so that they look as they do in Sylva,
 and checks that they do. It is a crate of its own, outside Sylva's workspace.
 
-**Not compiled yet.** It was written from the source of Bevy 0.20.1 without running `cargo`. See [Unsure](#unsure).
+It needs Rust 1.97.1, as Bevy 0.20.1 does.
+
+**Checked** on 27 December 2026 with [the check below](#the-check): five of the six main plants pass. Outline, coverage and height are
+within 0.1% (`full`). Brightness against Sylva's pictures, three views each:
+
+| | Full plant | Detail level 0 |
+|---|---|---|
+| english_oak | not run | 1.03 to 1.06 |
+| saguaro_cactus | 1.00 to 1.07 | 0.95 to 1.05 |
+| sword_fern | 1.04 to 1.09 | 1.02 to 1.04 |
+| meadow_grass | 1.05 to 1.09 | 0.89 to 1.03 |
+| amanita_mushroom | 0.99 to 1.02 | 0.98 to 1.02 |
+| norway_spruce | not run | not run |
 
 ## Using it
 
@@ -34,10 +46,12 @@ field of view is not Bevy's 45 degrees, say so in `SylvaPlugin { fov_y }`, becau
 | `_WIND_PHASE` | No, as part of the instancing | Plants stand still, with this crate too |
 | Colours, normal maps, occlusion, roughness, cut-out leaves, leaves seen from behind | Yes | |
 
-Two of Bevy's defaults also hurt small plants:
+Some of Bevy's defaults also hurt small plants:
 
-- `DirectionalLight::shadow_depth_bias` is 2 cm. A fern loses most of the shadows within it. The check uses 0.05% of the
-  plant's radius.
+- `DirectionalLight::shadow_depth_bias` is 2 cm. A fern loses most of the shadows within it. The check uses half a pixel of
+  the shadow map. In your own scene set it as low as goes without specks.
+- Bevy moves every shadow lookup 1.8 shadow pixels off the surface, and past a spine or needle that lies close by. The shader here
+  moves it only as far as the surface is tilted to the sun.
 - On the back of a mesh with tangents Bevy looks up the shadow on the wrong side of the leaf, so that sunlit leaves seen
   from behind shade themselves. The shader here turns that normal; other materials keep the fault.
 
@@ -56,6 +70,9 @@ Two of Bevy's defaults also hurt small plants:
   multiplies sky light by the open sky of the vertex and of the twig, and adds the light that falls on the other side of
   a leaf, times its colour, `extras.sylva_leaf_through` and the mask in the texture's alpha channel. A `MeshTag` leads
   each twig to its open sky, so do not use that component on these entities for something else.
+- **Far away.** Bevy makes no mip levels for PNG textures, so far leaves come out too bright, and flicker. `add_mips` makes the ones
+  that Sylva draws with, once per texture after loading. Where a pixel of a card stands for leaves that face different ways, the
+  shader lights their average.
 
 To change a material, look for `MeshMaterial3d<SylvaMaterial>` and its `base`, not for `StandardMaterial`.
 
@@ -82,20 +99,12 @@ It writes `reference/bevy_<kind>.json`, and `reference/bevy_<kind>*_<view>.png` 
   `EnvironmentMapLight` with two cube maps made from `sky_up` and `sky_down`.
 - `sky` leaves out the sun, `colour` all light. Folders without `_color` pictures show `NaN` there, which is not judged.
 
-## Unsure
+## Not checked
 
-Read in the source, but never run:
-
-1. Whether it compiles. The likeliest places are the closures in `twigs` and `levels`, the return type of
-   `on_gltf_primitive`, and the bundles in `Studio::new`.
-2. Whether the shader compiles. `@if` before a single statement is copied from Bevy's `pbr.wesl`. That a second
-   `apply_pbr_lighting` with a reflectance of 0 yields no gloss at all follows from its formulas.
-3. That our handler runs after Bevy's own, which it relies on to replace the material. Both add themselves in
-   `Plugin::build`, so `SylvaPlugin` must come after `DefaultPlugins`.
-4. That a camera with `CompositingSpace::Linear` and `Tonemapping::None` copies its picture into an `Rgba16Float` target
-   unchanged, transparent background included.
-5. When shaders are ready. `synchronous_pipeline_compilation` has no effect on macOS, so the check waits until
-   `PipelineCache::waiting_pipelines` is empty and three pictures in a row are equal.
-6. Mip levels. Bevy makes none for PNG textures. That should shimmer in motion and hardly change an average.
-7. Small differences that stay: Bevy's matte light is Burley's and Sylva's is Lambert's; the shadow map of a plant
-   smaller than a metre is as coarse as for one of a metre, because Bevy rounds its size up.
+- **Changes of level.** The check draws the most detailed level only. That `VisibilityRange` picks the others at the right distance
+  has not been looked at.
+- **A real graphics card.** All runs were on a software renderer (Vulkan lavapipe), without a window.
+- **`levels plain`** did not finish within 100 seconds the one time it was tried.
+- Bevy's matte light is Burley's and Sylva's is Lambert's. The difference is small and stays.
+- The check fits the shadow map to the plant, as Sylva does. In a scene Bevy's covers all that the camera sees and is coarser, so fine
+  shadows are weaker there.

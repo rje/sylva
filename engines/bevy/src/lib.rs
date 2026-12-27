@@ -19,7 +19,7 @@
 //! * `TEXCOORD_1` and `_SKY`: how much of the sky the plant itself hides ([`SylvaMaterial`]).
 
 use bevy::{
-    asset::{AssetPath, LoadContext, embedded_asset},
+    asset::{AssetPath, LoadContext, LoadState, embedded_asset},
     camera::{primitives::Aabb, visibility::VisibilityRange},
     ecs::world::EntityWorldMut,
     gltf::{
@@ -27,16 +27,21 @@ use bevy::{
         extensions::{ErasedGltfExtensionHandler, GltfExtensionHandler, GltfExtensionHandlers},
         gltf,
     },
+    image::ImageFilterMode,
     material::OpaqueRendererMethod,
     mesh::{MeshTag, MeshVertexAttribute},
     pbr::{ExtendedMaterial, MaterialExtension, gltf::standard_material_from_gltf_material},
     platform::collections::HashMap,
     prelude::*,
-    render::{render_resource::AsBindGroup, storage::ShaderBuffer},
+    render::{
+        render_resource::{AsBindGroup, TextureFormat},
+        storage::ShaderBuffer,
+    },
     shader::ShaderRef,
     tasks::ConditionalSendFuture,
     world_serialization::WorldAsset,
 };
+use sylva_core::ImageBuf;
 
 /// What the plants are drawn with. The first part is Bevy's own material.
 pub type SylvaMaterial = ExtendedMaterial<StandardMaterial, SylvaExtension>;
@@ -78,11 +83,83 @@ impl Default for SylvaPlugin {
 impl Plugin for SylvaPlugin {
     fn build(&self, app: &mut App) {
         embedded_asset!(app, "sylva.wesl");
-        app.add_plugins(MaterialPlugin::<SylvaMaterial>::default());
+        app.add_plugins(MaterialPlugin::<SylvaMaterial>::default()).add_systems(PreUpdate, add_mips);
         let handler = Handler { fov_y: self.fov_y, ..default() };
         let handlers = app.world_mut().resource_mut::<GltfExtensionHandlers>();
         handlers.0.write_blocking().push(Box::new(handler));
     }
+}
+
+/// Bevy makes no mip levels for PNG textures: far away it picks one leaf of ten at random, which is too bright and flickers.
+/// These are the levels that Sylva draws with. They take a moment for each plant, on all cores.
+fn add_mips(
+    mut events: MessageReader<AssetEvent<SylvaMaterial>>,
+    mut waiting: Local<Vec<AssetId<SylvaMaterial>>>,
+    mut ready: Local<Vec<AssetId<SylvaMaterial>>>,
+    mut materials: ResMut<Assets<SylvaMaterial>>,
+    mut images: ResMut<Assets<Image>>,
+    server: Res<AssetServer>,
+) {
+    // Changing a material makes Bevy bind its new textures, which by now are on the GPU. In one frame, either could come first.
+    for id in ready.drain(..) {
+        if let Some(mut material) = materials.get_mut(id) {
+            let _ = &mut *material;
+        }
+    }
+    waiting.extend(events.read().filter_map(|e| if let AssetEvent::Added { id } = e { Some(*id) } else { None }));
+    let mut wanted: Vec<AssetId<Image>> = Vec::new();
+    // A material can be there before its textures.
+    waiting.retain(|id| {
+        let Some(material) = materials.get(*id) else { return false };
+        let base = &material.base;
+        let textures: Vec<_> = [
+            &base.base_color_texture,
+            &base.normal_map_texture,
+            &base.metallic_roughness_texture,
+            &base.occlusion_texture,
+            &material.extension.through_texture,
+        ]
+        .into_iter()
+        .flatten()
+        .map(Handle::id)
+        .collect();
+        if textures.iter().any(|t| !images.contains(*t) && !matches!(server.load_state(*t), LoadState::Failed(_))) {
+            return true;
+        }
+        for texture in textures {
+            if !wanted.contains(&texture) {
+                wanted.push(texture);
+            }
+        }
+        ready.push(*id);
+        false
+    });
+    let plain: Vec<_> = wanted.into_iter().filter_map(|id| Some((id, unmipped(images.get(id)?)?))).collect();
+    let made: Vec<_> = std::thread::scope(|threads| {
+        let jobs: Vec<_> = plain.into_iter().map(|(id, (buf, color))| (id, threads.spawn(move || buf.mips(color)))).collect();
+        jobs.into_iter().filter_map(|(id, job)| Some((id, job.join().ok()?))).collect()
+    });
+    for (id, levels) in made {
+        let Some(mut image) = images.get_mut(id) else { continue };
+        image.texture_descriptor.mip_level_count = levels.len() as u32;
+        image.data = Some(levels.into_iter().flat_map(|level| level.data).collect());
+        let sampler = image.sampler.get_or_init_descriptor();
+        sampler.set_filter(ImageFilterMode::Linear);
+        sampler.set_anisotropic_filter(8);
+    }
+}
+
+/// The pixels of a texture without mip levels, and whether they are colours.
+fn unmipped(image: &Image) -> Option<(ImageBuf, bool)> {
+    let about = &image.texture_descriptor;
+    let color = match about.format {
+        TextureFormat::Rgba8UnormSrgb => true,
+        TextureFormat::Rgba8Unorm => false,
+        _ => return None,
+    };
+    let single = about.mip_level_count == 1 && about.size.depth_or_array_layers == 1;
+    let data = image.data.clone().filter(|_| single)?;
+    Some((ImageBuf { width: about.size.width, height: about.size.height, data }, color))
 }
 
 /// Starts to load a Sylva file. The loader refuses files that need an extension it does not know, even if a handler

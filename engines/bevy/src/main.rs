@@ -19,8 +19,8 @@ use bevy::{
     camera::{CompositingSpace, Exposure, Hdr, RenderTarget, visibility::VisibilityRange},
     gltf::Gltf,
     light::{
-        CascadeShadowConfig, CascadeShadowConfigBuilder, DirectionalLightShadowMap, EnvironmentMapLight,
-        GlobalAmbientLight,
+        cascade::Cascade, CascadeShadowConfig, CascadeShadowConfigBuilder, Cascades, DirectionalLightShadowMap,
+        EnvironmentMapLight, GlobalAmbientLight, SimulationLightSystems,
     },
     log::{Level, LogPlugin},
     platform::collections::HashMap,
@@ -37,7 +37,6 @@ use bevy::{
         view::{DebandDither, Msaa, Tonemapping},
     },
     window::ExitCondition,
-    winit::WinitPlugin,
 };
 use half::f16;
 use serde_json::{Value, json};
@@ -75,7 +74,9 @@ fn check(folder: &Path, kind: &str, plain: bool) -> Result<bool, Error> {
     let doc = read_json(&reference.join("views.json"))?;
     let manifest = read_json(&folder.join("manifest.json"))?;
     let want_height = number(&manifest["height_m"])?;
-    let radius = vector(&manifest["bounds_max"])?.distance(vector(&manifest["bounds_min"])?) * 0.5;
+    let bounds = ["bounds_min", "bounds_max"].map(|b| vector(&manifest[b]));
+    let [low, high] = bounds;
+    let plant = Plant { low: low?, high: high? };
     let size = number(&doc["size"])? as usize;
     let fov = (number(&doc["fov_y_deg"])? as f32).to_radians();
     let name =
@@ -90,7 +91,7 @@ fn check(folder: &Path, kind: &str, plain: bool) -> Result<bool, Error> {
     let mut pass = kind == "levels" || (height / want_height - 1.0).abs() <= 0.01;
     let (mut views, mut lines) = (Vec::new(), Vec::new());
     for (k, view) in doc["views"].as_array().ok_or("no views")?.iter().enumerate() {
-        studio.look(vector(&view["eye"])?, vector(&view["target"])?, radius);
+        studio.look(vector(&view["eye"])?, vector(&view["target"])?, plant);
         let mut measure = |part: &str, sun: bool, unlit: bool| -> Result<Option<Measured>, Error> {
             // Folders from before `_color` was added lack it.
             let Some(file) = view["images"][format!("{kind}{part}")].as_str() else { return Ok(None) };
@@ -114,7 +115,7 @@ fn check(folder: &Path, kind: &str, plain: bool) -> Result<bool, Error> {
         ));
         views.push(json!({
             "outline": outline, "coverage": coverage, "brightness": brightness, "sun": sun, "sky": sky, "color": color,
-            "rgb": [0, 1, 2].map(|c| lit.light[1][c] / lit.light[0][c]),
+            "rgb": ([0, 1, 2].map(|c| lit.light[1][c] / lit.light[0][c])),
         }));
     }
     let result = json!({
@@ -194,6 +195,44 @@ fn save(picture: &Picture, size: usize, path: &Path) -> Result<(), Error> {
     Ok(())
 }
 
+/// The box around the plant.
+#[derive(Resource, Clone, Copy)]
+struct Plant {
+    low: Vec3,
+    high: Vec3,
+}
+
+const SHADOW_PIXELS: usize = 8192;
+
+/// Sylva's shadow map is as wide and high as the plant. Bevy's covers all that the camera sees, and is many times as coarse
+/// for a tall, thin plant. That is a matter of the scene, not of the import, so both get the same one here.
+fn fit_shadows(plant: Option<Res<Plant>>, mut suns: Query<(&GlobalTransform, &mut Cascades)>) {
+    let Some(plant) = plant else { return };
+    let (middle, half) = ((plant.low + plant.high) * 0.5, (plant.high - plant.low) * 0.5);
+    let deep = half.length() * 1.1 + 0.02;
+    for (place, mut cascades) in &mut suns {
+        let turn = place.rotation();
+        let across = |axis: Vec3| (turn * axis).abs().dot(half) * 1.06 + 0.01;
+        let (w, h) = (across(Vec3::X), across(Vec3::Y));
+        let world_from_cascade = Mat4::from_rotation_translation(turn, middle + turn * Vec3::Z * deep);
+        // 1 at the sunny end, 0 at the other.
+        let clip_from_cascade = Mat4::from_cols(
+            Vec4::X / w,
+            Vec4::Y / h,
+            Vec4::Z / (2.0 * deep),
+            Vec4::new(0.0, 0.0, 1.0, 1.0),
+        );
+        for cascade in cascades.cascades.values_mut().flatten() {
+            *cascade = Cascade {
+                world_from_cascade,
+                clip_from_cascade,
+                clip_from_world: clip_from_cascade * world_from_cascade.inverse(),
+                texel_size: 2.0 * w.max(h) / SHADOW_PIXELS as f32,
+            };
+        }
+    }
+}
+
 type Latest = Arc<Mutex<Option<Vec<u8>>>>;
 
 /// Bevy without a window, with a camera, a sun and a sky.
@@ -224,7 +263,6 @@ impl Studio {
                     filter: "wgpu=error,naga=warn,bevy_gltf=error".into(),
                     ..default()
                 })
-                .disable::<WinitPlugin>()
                 // Then a frame is finished when `update` returns.
                 .disable::<PipelinedRenderingPlugin>(),
         );
@@ -233,7 +271,13 @@ impl Studio {
         }
         // The sky below is all the light there is besides the sun.
         app.insert_resource(GlobalAmbientLight::NONE);
-        app.insert_resource(DirectionalLightShadowMap { size: 4096 });
+        app.insert_resource(DirectionalLightShadowMap { size: SHADOW_PIXELS });
+        app.add_systems(
+            PostUpdate,
+            fit_shadows
+                .after(SimulationLightSystems::UpdateDirectionalLightCascades)
+                .before(SimulationLightSystems::UpdateLightFrusta),
+        );
         app.finish();
         app.cleanup();
 
@@ -350,11 +394,14 @@ impl Studio {
         f64::from(high - low)
     }
 
-    /// Points the camera, and the shadows at what it sees of a plant with this `radius`.
-    fn look(&mut self, eye: Vec3, target: Vec3, radius: f32) {
+    /// Points the camera at the plant.
+    fn look(&mut self, eye: Vec3, target: Vec3, plant: Plant) {
+        let size = plant.high - plant.low;
+        let radius = size.length() * 0.5;
         let distance = eye.distance(target);
         let (near, far) = ((distance - radius * 1.5).max(distance * 0.02), distance + radius * 1.5);
         let world = self.app.world_mut();
+        world.insert_resource(plant);
         let mut camera = world.entity_mut(self.camera);
         camera.insert(Transform::from_translation(eye).looking_at(target, Vec3::Y));
         if let Some(mut projection) = camera.get_mut::<Projection>()
@@ -368,8 +415,8 @@ impl Studio {
         let mut sun = world.entity_mut(self.sun);
         sun.insert((shadows, Transform::default().looking_to(-self.to_sun, Vec3::Y)));
         if let Some(mut light) = sun.get_mut::<DirectionalLight>() {
-            // In metres. The usual 2 cm are more than a blade of grass is wide.
-            light.shadow_depth_bias = radius * 0.0005;
+            // In metres: half a pixel of the shadow map. The usual 2 cm are more than a blade of grass is wide.
+            light.shadow_depth_bias = size.min_element() / SHADOW_PIXELS as f32;
         }
     }
 
@@ -377,6 +424,7 @@ impl Studio {
         let world = self.app.world_mut();
         if let Some(mut light) = world.get_mut::<DirectionalLight>(self.sun) {
             light.illuminance = if sun { self.illuminance } else { 0.0 };
+            light.shadow_maps_enabled = sun;
         }
         for (_, material) in world.resource_mut::<Assets<StandardMaterial>>().iter_mut() {
             material.unlit = unlit;

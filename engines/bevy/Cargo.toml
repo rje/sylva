@@ -1,16 +1,19 @@
 [package]
 name = "sylva_bevy"
-version = "0.1.0"
+version = "0.9.0"
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.97.1"
 publish = false
 description = "Loads Sylva plants into Bevy as Sylva draws them, and checks that they look the same"
 
 [dependencies]
-bevy = { version = "=0.20.1", default-features = false, features = ["3d"] }
+# What loading and drawing a plant needs. Windows come from the features of your own game.
+bevy = { version = "=0.20.1", default-features = false, features = ["std", "default_app", "multi_threaded", "3d_bevy_render", "bevy_world_serialization"] }
 half = "2"
 image = { version = "0.25", default-features = false, features = ["png"] }
 serde_json = "1"
+# For its mip levels.
+sylva-core = { path = "../../crates/sylva-core" }
 
 # The check shades four million pixels and averages them on the CPU.
 [profile.dev]

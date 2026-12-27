@@ -1,0 +1,35 @@
+# Changelog
+
+Versions are small and frequent. A release is a commit on `main` that passed the test suite, with what is still wrong written
+down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate; 1.0 does.
+Before 1.0, any release may change what a recipe grows into. The same version, recipe and seed always give the same files.
+
+## 0.9.0 (27 December 2026)
+
+The first release. Source only: build it with `cargo build --release`.
+
+**What there is**
+
+- 533 species in 11 families, each a commented recipe. 60 of them are the main ones and got most of the checks, six of those most
+  of the work: english_oak, norway_spruce, saguaro_cactus, sword_fern, meadow_grass, amanita_mushroom.
+- Export to USD and glTF with detail levels, impostors, collision, wind data and compressed textures.
+- Importers for Unreal 5.7, Blender 5.1 and Bevy 0.20.
+- The `sylva` command, a window (`sylva-studio`), a server for AI agents (`sylva mcp`) and [a guide](docs/guide.md).
+
+**Experimental**
+
+- Unity: an importer is written, but has never been run.
+
+**Known to be wrong**
+
+- Unreal: the spruce's crown covers 18% too little, detail levels are not imported, and only a few species were ever tried.
+- Blender: the far detail levels of fern and saguaro are 20 to 24% too bright; oak and spruce were too when last checked.
+- Bevy: plants stand still, because wind is not imported. The spruce has not been run there, and changes of level have not been looked at.
+- Wind: leaflets of the fan palm stretch by 23%; oak and spruce leaves shift by 1.5 and 1.1 pixels when the level changes.
+- Close up: spruce needles right at the camera show that they are made of flat faces.
+
+**Before 1.0**
+
+- The 60 main species through Unreal and Blender once, and fixes for what looks broken there.
+- Palms in the wind.
+- The gates that are still red, fixed or accepted by the owner.

@@ -2423,7 +2423,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-cli"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -2447,7 +2447,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-core"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "glam",
  "image",
@@ -2458,7 +2458,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-gltf"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -2468,7 +2468,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-growth"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "glam",
  "sylva-core",
@@ -2476,7 +2476,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-ktx"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "anyhow",
  "rayon",
@@ -2487,7 +2487,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-mesh"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "glam",
  "image",
@@ -2498,7 +2498,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-render"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -2513,7 +2513,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-species"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "anyhow",
  "sylva-core",
@@ -2522,7 +2522,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-studio"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -2547,7 +2547,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-usd"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "anyhow",
  "glam",
@@ -2566,7 +2566,7 @@ dependencies = [
 
 [[package]]
 name = "sylva-verify"
-version = "0.1.0"
+version = "0.9.0"
 dependencies = [
  "anyhow",
  "glam",

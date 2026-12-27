@@ -3,7 +3,7 @@
 Sylva grows plants for games. You describe a species in a text file, and it makes the plant: geometry, textures, detail levels, an impostor, collision and wind data.
 It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
-**Not finished.** 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
+**Version 0.9.0**, not finished; [the changelog](CHANGELOG.md) says what is missing for 1.0. 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
     cargo build --release
     target/release/sylva render english_oak                        # a picture
@@ -31,7 +31,8 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 |---|---|
 | Blender 5.1.1 | Full plants of six species look as in Sylva. Detail levels of four of them come out too bright |
 | Unreal 5.7.4 | Full plants of six species, with materials, Nanite, collision and a far stand-in; oak, spruce, fern and grass sway. Five pass the import check; the spruce's crown covers 18% too little. No detail levels |
-| Unity, Bevy | Importers are written. Neither has ever been run |
+| Bevy 0.20.1 | Five of the six main plants look as in Sylva (the oak only as detail level 0); the spruce has not been run. Changes of level have not been looked at, and plants stand still |
+| Unity | An importer is written. It has never been run |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
 | Clean copy | Builds, draws, makes a new species and exports by the steps above; 182 tests pass |
 | USD | `usdchecker` is run by hand, not for every version |
@@ -57,6 +58,7 @@ What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.m
 | [Families](docs/03-foliage-taxonomy.md) | Which builder makes which plants |
 | [USD](docs/04-usd-and-nanite-pipeline.md) | How the USD files are put together, and why |
 | [Performance](docs/08-performance.md) | What plants cost in engines; time and memory to make them |
+| [Changelog](CHANGELOG.md) | What each version brought, and what is wrong with it |
 | [Goal and scorecard](docs/GOAL.md) | What Sylva is meant to become |
 | [Research](docs/01-competitive-and-research-deepdive.md) | Background reading, comparisons not checked |
 

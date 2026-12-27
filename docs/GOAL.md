@@ -36,7 +36,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - Gate 15: grass stretches 5.02% (limit 5%); leaves of oak and spruce shift by 1.5 and 1.1 pixels at a change of level (limit 1). Palms are worst among the others. Nobody has reviewed frame strips.
 - Gate 20 fails narrowly: 2, 1 and 2 of 18 pictures in the last three batches (27 December 2026), after a pass on the 26th.
 - Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.
-- Unity and Bevy importers have never been run. No engine has drawn the compressed textures. In Unreal the impostor stands still, and the spruce's crown covers 0.83 of Sylva's (limit 0.90).
+- The Unity importer has never been run. In Bevy plants stand still. No engine has drawn the compressed textures. In Unreal the impostor stands still, and the spruce's crown covers 0.83 of Sylva's (limit 0.90).
 - Species without a scan look simpler from close by.
 - A new way of growing needs Rust; most forms can be described in a recipe.
 - `nanite_alpha_masked_triangles: 0` in the manifest is fixed text. It is true by construction, but nothing counts.
@@ -173,6 +173,8 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 If a gate is still red after two fundamentally different methods, you may start the next milestone, but list that gate first in every status message and retry it at the end of each milestone. Breadth may not start while any exemplar fails gates 4–7, 9 or 20.
 
 ### Plan to 1.0
+
+**Releases** (decided 27 December 2026): small and frequent, from 0.9.0 on. Each is a commit on `main` that passed the suite, tagged `v<version>`, with its flaws in `CHANGELOG.md`. A red gate does not hold up a release before 1.0.
 
 1.0 is M1 to M7 with 60 species, about three for each of the 21 cells in the breadth table (decided 23 December 2026). Version 2 is then only "add more", toward 150: so by 1.0 a new species must need a recipe and nothing else (gates 10 and 12), with no change to code, checks or importers. For 1.0, read gate 11 as 60 species, 20 of them trees.
 
