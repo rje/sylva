@@ -1,0 +1,881 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Performance | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html">Guide</a><a href="agents.html">For AI agents</a><a href="fields.html">Recipe fields</a><a href="05-delivery-contract.html">Exported files</a><a href="06-interactive-studio-ui.html">Studio</a><a href="08-performance.html" aria-current=page>Performance</a><div class="toc"><a href="#nanite-style-engines">Nanite-style engines</a><a href="#traditional-engines">Traditional engines</a><a href="#time-and-memory-to-make-a-plant">Time and memory to make a plant</a></div><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="performance-two-measures-not-one">Performance: two measures, not one</h1>
+<p>Engines draw plants in two different ways, so Sylva measures them separately. <code>sylva bench</code> and the export manifest
+(<code>cost_nanite</code>, <code>cost_traditional</code>) report both; the studio shows what is on screen.</p>
+<h2 id="nanite-style-engines">Nanite-style engines</h2>
+<p>What published material says (read December 2026):</p>
+<ul>
+<li>Epic's one example tree with full figures has <strong>41 million triangles when every part is counted, made of 12 unique
+  parts, 2,160 placed instances and 850 bones</strong> (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage">Nanite Foliage</a>). Epic also describes demo trees of 1 to 10 million.</li>
+<li>Parts are stored once. The biggest demo tree went from 3.5 GB to about 29 MB on disk this way (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-assemblies">Nanite Assemblies</a>).</li>
+<li>An assembly holds up to 65,000 instances, in <strong>one layer</strong>: an assembly of assemblies is not possible (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-assemblies">na</a>).</li>
+<li>Far away, clusters become voxels about a pixel in size when that is more accurate than triangles. This is the
+  <strong>Voxelize</strong> shape-preservation setting (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage">nf</a>). <strong>Preserve Area</strong> is the older remedy for thinning (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-naniteenabled-content">content guide</a>).</li>
+<li>Modelled leaves beat cutout cards; masked-out pixels cost nearly as much as drawn ones (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-naniteenabled-content">nc</a>).</li>
+<li>More than 2 vertices per triangle suggests a problem (<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-naniteenabled-content">nc</a>).</li>
+<li>Epic gives no number for part size, cluster count or triangles per conifer. A third-party blog quotes 1.4M for a
+  Megaplants Scots pine; we could not confirm it.</li>
+</ul>
+<p>So the count with every part drawn in full describes how fine the source is, not what a frame costs. What costs:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored triangles</td>
+<td>disk, memory, streaming</td>
+</tr>
+<tr>
+<td>Unique parts and their size</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Instances</td>
+<td>culling; hard limit 65,000</td>
+</tr>
+<tr>
+<td>Vertices per triangle</td>
+<td>memory, and how well clusters simplify</td>
+</tr>
+<tr>
+<td>Bones</td>
+<td>wind</td>
+</tr>
+<tr>
+<td>Masked triangles</td>
+<td>must be 0</td>
+</tr>
+<tr>
+<td>GPU time in Unreal</td>
+<td>the only real answer; not measured yet</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="traditional-engines">Traditional engines</h2>
+<p>Every triangle of the chosen level is drawn, and every layer of a cutout card is tested. What costs: triangles per
+level, draw calls (one per material), layers of card per covered pixel, and texture memory. The sources we read give
+advice but no triangle budgets for shipped conifers: trim hidden leaves, shrink some and enlarge the rest, use a depth
+pre-pass, keep to 3 to 5 models per species (<a href="https://docs.unity.com/en-us/speedtree-runtime-sdk/10/gpu-performance">SpeedTree</a>). NVIDIA's forest demo ends at three masked triangles per
+large plant (<a href="https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_demos/forest_blog">write-up</a>).</p>
+<p>How Sylva builds the chain:</p>
+<ol>
+<li><strong>Twig cards</strong> where the level can afford two per twig.</li>
+<li><strong>Bough cards</strong> otherwise. The branch hierarchy is cut into groups of neighbouring twigs; ten typical groups per level
+   are baked from the real twigs and thin branches; every group is drawn with the most similar one, fitted to its own
+   place, heading and proportions. One card per group at LOD0 and LOD1, two crossed at LOD2 and LOD3.</li>
+<li><strong>An impostor</strong> of 8 x 8 views. Its alpha is solved by simulating the shader, so that what survives the alpha test
+   covers what the plant covers.</li>
+</ol>
+<p>Each level is matched to the real plant, not to the level above it.</p>
+<h2 id="time-and-memory-to-make-a-plant">Time and memory to make a plant</h2>
+<p><code>sylva speed [species ...] --write docs/08-performance.md</code> measures each species in a process of its own and replaces this table; without names, every built-in species.
+Times are of one run and depend on what else the machine is doing. <em>Geometry</em> is growth and meshing. <em>Levels</em> are LOD0 to LOD3, stored light and the impostor.
+<code>sylva bench</code> times the same steps several times over, without memory.</p>
+<p>The table holds the 60 species of 1.0, measured on 25 December 2026 on a 4-core cloud machine <strong>while builds and other
+drawings ran beside it</strong>, so read the times as an upper limit, not as a benchmark. Memory is not affected by that.
+In 49 of the 60 the detail levels and the impostor take longest, in the others the KTX2 textures; the geometry itself takes under 3 seconds everywhere.</p>
+<!-- sylva speed: begin -->
+<p>Textures 2048 px, 4 threads, linux on x86_64. Seconds; memory is the most the process had held by the end of that stage, in MB.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Species</th>
+<th style="text-align: right;">Stored triangles</th>
+<th style="text-align: right;">Geometry</th>
+<th style="text-align: right;">Textures</th>
+<th style="text-align: right;">Memory</th>
+<th style="text-align: right;">Levels and impostor</th>
+<th style="text-align: right;">Memory</th>
+<th style="text-align: right;">USD</th>
+<th style="text-align: right;">glTF</th>
+<th style="text-align: right;">KTX2</th>
+<th style="text-align: right;">Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agave</td>
+<td style="text-align: right;">52K</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">4.59</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">26.47</td>
+<td style="text-align: right;">1440</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">20.26</td>
+<td style="text-align: right;">1440</td>
+</tr>
+<tr>
+<td>amanita_mushroom</td>
+<td style="text-align: right;">132K</td>
+<td style="text-align: right;">2.55</td>
+<td style="text-align: right;">3.06</td>
+<td style="text-align: right;">323</td>
+<td style="text-align: right;">10.69</td>
+<td style="text-align: right;">1006</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">9.42</td>
+<td style="text-align: right;">1087</td>
+</tr>
+<tr>
+<td>apple_tree</td>
+<td style="text-align: right;">310K</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">6.68</td>
+<td style="text-align: right;">318</td>
+<td style="text-align: right;">64.10</td>
+<td style="text-align: right;">1954</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">25.40</td>
+<td style="text-align: right;">1954</td>
+</tr>
+<tr>
+<td>bald_cypress</td>
+<td style="text-align: right;">565K</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">3.60</td>
+<td style="text-align: right;">362</td>
+<td style="text-align: right;">56.80</td>
+<td style="text-align: right;">2142</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">19.91</td>
+<td style="text-align: right;">2142</td>
+</tr>
+<tr>
+<td>banana_plant</td>
+<td style="text-align: right;">47K</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">2.54</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">6.63</td>
+<td style="text-align: right;">1346</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">13.17</td>
+<td style="text-align: right;">1346</td>
+</tr>
+<tr>
+<td>banyan_fig</td>
+<td style="text-align: right;">860K</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">3.61</td>
+<td style="text-align: right;">405</td>
+<td style="text-align: right;">61.61</td>
+<td style="text-align: right;">1639</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">21.34</td>
+<td style="text-align: right;">1769</td>
+</tr>
+<tr>
+<td>bilberry</td>
+<td style="text-align: right;">15K</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">2.65</td>
+<td style="text-align: right;">289</td>
+<td style="text-align: right;">34.64</td>
+<td style="text-align: right;">1038</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">16.59</td>
+<td style="text-align: right;">1161</td>
+</tr>
+<tr>
+<td>black_alder</td>
+<td style="text-align: right;">515K</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">3.54</td>
+<td style="text-align: right;">343</td>
+<td style="text-align: right;">44.82</td>
+<td style="text-align: right;">2055</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">27.49</td>
+<td style="text-align: right;">2055</td>
+</tr>
+<tr>
+<td>boxwood_hedge</td>
+<td style="text-align: right;">63K</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">3.50</td>
+<td style="text-align: right;">297</td>
+<td style="text-align: right;">51.73</td>
+<td style="text-align: right;">2168</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.54</td>
+<td style="text-align: right;">22.27</td>
+<td style="text-align: right;">2402</td>
+</tr>
+<tr>
+<td>bracken_fern</td>
+<td style="text-align: right;">874K</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: right;">3.73</td>
+<td style="text-align: right;">396</td>
+<td style="text-align: right;">94.08</td>
+<td style="text-align: right;">2221</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">14.91</td>
+<td style="text-align: right;">2221</td>
+</tr>
+<tr>
+<td>chanterelle_cluster</td>
+<td style="text-align: right;">103K</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">1.95</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: right;">5.96</td>
+<td style="text-align: right;">850</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">5.18</td>
+<td style="text-align: right;">877</td>
+</tr>
+<tr>
+<td>coconut_palm</td>
+<td style="text-align: right;">214K</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">2.66</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">20.37</td>
+<td style="text-align: right;">3719</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">20.51</td>
+<td style="text-align: right;">3719</td>
+</tr>
+<tr>
+<td>common_hawthorn</td>
+<td style="text-align: right;">304K</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">4.06</td>
+<td style="text-align: right;">326</td>
+<td style="text-align: right;">59.98</td>
+<td style="text-align: right;">1898</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">27.73</td>
+<td style="text-align: right;">1898</td>
+</tr>
+<tr>
+<td>common_hazel</td>
+<td style="text-align: right;">87K</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">3.80</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: right;">58.80</td>
+<td style="text-align: right;">2290</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">23.38</td>
+<td style="text-align: right;">2444</td>
+</tr>
+<tr>
+<td>common_juniper</td>
+<td style="text-align: right;">207K</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">5.19</td>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">42.21</td>
+<td style="text-align: right;">1448</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">32.31</td>
+<td style="text-align: right;">1527</td>
+</tr>
+<tr>
+<td>common_reed</td>
+<td style="text-align: right;">114K</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">3.09</td>
+<td style="text-align: right;">337</td>
+<td style="text-align: right;">51.43</td>
+<td style="text-align: right;">1683</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">19.74</td>
+<td style="text-align: right;">1683</td>
+</tr>
+<tr>
+<td>date_palm</td>
+<td style="text-align: right;">165K</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">3.73</td>
+<td style="text-align: right;">302</td>
+<td style="text-align: right;">42.06</td>
+<td style="text-align: right;">3956</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">29.67</td>
+<td style="text-align: right;">3956</td>
+</tr>
+<tr>
+<td>dog_rose</td>
+<td style="text-align: right;">75K</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">4.79</td>
+<td style="text-align: right;">297</td>
+<td style="text-align: right;">78.29</td>
+<td style="text-align: right;">2451</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">30.76</td>
+<td style="text-align: right;">2711</td>
+</tr>
+<tr>
+<td>echeveria_rosette</td>
+<td style="text-align: right;">18K</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">4.07</td>
+<td style="text-align: right;">285</td>
+<td style="text-align: right;">28.99</td>
+<td style="text-align: right;">3458</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">26.46</td>
+<td style="text-align: right;">3458</td>
+</tr>
+<tr>
+<td>english_ivy</td>
+<td style="text-align: right;">76K</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">5.94</td>
+<td style="text-align: right;">297</td>
+<td style="text-align: right;">60.77</td>
+<td style="text-align: right;">2818</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">20.89</td>
+<td style="text-align: right;">2818</td>
+</tr>
+<tr>
+<td>english_oak</td>
+<td style="text-align: right;">521K</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">429</td>
+<td style="text-align: right;">92.39</td>
+<td style="text-align: right;">2118</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">34.57</td>
+<td style="text-align: right;">2118</td>
+</tr>
+<tr>
+<td>european_beech</td>
+<td style="text-align: right;">584K</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">4.83</td>
+<td style="text-align: right;">355</td>
+<td style="text-align: right;">87.69</td>
+<td style="text-align: right;">2143</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">36.22</td>
+<td style="text-align: right;">2143</td>
+</tr>
+<tr>
+<td>fan_palm</td>
+<td style="text-align: right;">174K</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">3.89</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">18.41</td>
+<td style="text-align: right;">1824</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">27.66</td>
+<td style="text-align: right;">1824</td>
+</tr>
+<tr>
+<td>forest_moss_cushion</td>
+<td style="text-align: right;">4K</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">3.96</td>
+<td style="text-align: right;">283</td>
+<td style="text-align: right;">51.39</td>
+<td style="text-align: right;">3202</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">19.44</td>
+<td style="text-align: right;">3202</td>
+</tr>
+<tr>
+<td>giant_bamboo</td>
+<td style="text-align: right;">322K</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">358</td>
+<td style="text-align: right;">54.83</td>
+<td style="text-align: right;">1990</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">29.13</td>
+<td style="text-align: right;">1990</td>
+</tr>
+<tr>
+<td>giant_glowcap</td>
+<td style="text-align: right;">85K</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">3.56</td>
+<td style="text-align: right;">297</td>
+<td style="text-align: right;">10.22</td>
+<td style="text-align: right;">1574</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">12.83</td>
+<td style="text-align: right;">1574</td>
+</tr>
+<tr>
+<td>grey_willow</td>
+<td style="text-align: right;">143K</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">5.98</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;">113.65</td>
+<td style="text-align: right;">2246</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">29.51</td>
+<td style="text-align: right;">2288</td>
+</tr>
+<tr>
+<td>italian_cypress</td>
+<td style="text-align: right;">549K</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">4.58</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">30.02</td>
+<td style="text-align: right;">1592</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">15.17</td>
+<td style="text-align: right;">1654</td>
+</tr>
+<tr>
+<td>japanese_maple</td>
+<td style="text-align: right;">595K</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">2.71</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">65.05</td>
+<td style="text-align: right;">2001</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">50.59</td>
+<td style="text-align: right;">2073</td>
+</tr>
+<tr>
+<td>lantern_bush</td>
+<td style="text-align: right;">23K</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">5.04</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">7.92</td>
+<td style="text-align: right;">1476</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">24.47</td>
+<td style="text-align: right;">1476</td>
+</tr>
+<tr>
+<td>lavender</td>
+<td style="text-align: right;">18K</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">7.18</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">68.05</td>
+<td style="text-align: right;">918</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">34.20</td>
+<td style="text-align: right;">1180</td>
+</tr>
+<tr>
+<td>meadow_grass</td>
+<td style="text-align: right;">18K</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">4.35</td>
+<td style="text-align: right;">323</td>
+<td style="text-align: right;">46.31</td>
+<td style="text-align: right;">1004</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">21.99</td>
+<td style="text-align: right;">1206</td>
+</tr>
+<tr>
+<td>monstera</td>
+<td style="text-align: right;">18K</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">4.45</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">10.28</td>
+<td style="text-align: right;">1560</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">18.89</td>
+<td style="text-align: right;">1560</td>
+</tr>
+<tr>
+<td>moth_orchid</td>
+<td style="text-align: right;">25K</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">3.76</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">3.25</td>
+<td style="text-align: right;">778</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">19.49</td>
+<td style="text-align: right;">876</td>
+</tr>
+<tr>
+<td>norway_spruce</td>
+<td style="text-align: right;">892K</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">445</td>
+<td style="text-align: right;">110.96</td>
+<td style="text-align: right;">1663</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">24.06</td>
+<td style="text-align: right;">1804</td>
+</tr>
+<tr>
+<td>olive_tree</td>
+<td style="text-align: right;">339K</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">5.45</td>
+<td style="text-align: right;">326</td>
+<td style="text-align: right;">72.70</td>
+<td style="text-align: right;">1717</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">35.43</td>
+<td style="text-align: right;">1717</td>
+</tr>
+<tr>
+<td>pampas_grass</td>
+<td style="text-align: right;">147K</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">2.80</td>
+<td style="text-align: right;">351</td>
+<td style="text-align: right;">259.97</td>
+<td style="text-align: right;">1735</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">33.88</td>
+<td style="text-align: right;">1735</td>
+</tr>
+<tr>
+<td>prickly_pear</td>
+<td style="text-align: right;">127K</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">4.22</td>
+<td style="text-align: right;">299</td>
+<td style="text-align: right;">25.29</td>
+<td style="text-align: right;">1707</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">21.37</td>
+<td style="text-align: right;">1707</td>
+</tr>
+<tr>
+<td>red_osier_dogwood</td>
+<td style="text-align: right;">28K</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">5.56</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">78.33</td>
+<td style="text-align: right;">2435</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">33.79</td>
+<td style="text-align: right;">2693</td>
+</tr>
+<tr>
+<td>reindeer_lichen</td>
+<td style="text-align: right;">43K</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">4.16</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">88.02</td>
+<td style="text-align: right;">3877</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">18.37</td>
+<td style="text-align: right;">3877</td>
+</tr>
+<tr>
+<td>rhododendron</td>
+<td style="text-align: right;">111K</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">3.66</td>
+<td style="text-align: right;">313</td>
+<td style="text-align: right;">56.42</td>
+<td style="text-align: right;">2324</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">27.26</td>
+<td style="text-align: right;">2324</td>
+</tr>
+<tr>
+<td>rosemary</td>
+<td style="text-align: right;">45K</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">4.73</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">94.09</td>
+<td style="text-align: right;">2260</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">30.06</td>
+<td style="text-align: right;">2260</td>
+</tr>
+<tr>
+<td>sagebrush</td>
+<td style="text-align: right;">49K</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">5.19</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">66.47</td>
+<td style="text-align: right;">2297</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">27.80</td>
+<td style="text-align: right;">2297</td>
+</tr>
+<tr>
+<td>saguaro_cactus</td>
+<td style="text-align: right;">75K</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">335</td>
+<td style="text-align: right;">28.59</td>
+<td style="text-align: right;">2027</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">16.87</td>
+<td style="text-align: right;">2027</td>
+</tr>
+<tr>
+<td>scots_pine</td>
+<td style="text-align: right;">751K</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">7.38</td>
+<td style="text-align: right;">399</td>
+<td style="text-align: right;">64.88</td>
+<td style="text-align: right;">1626</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">22.38</td>
+<td style="text-align: right;">1904</td>
+</tr>
+<tr>
+<td>silver_birch</td>
+<td style="text-align: right;">306K</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">6.06</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">33.12</td>
+<td style="text-align: right;">1928</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">22.30</td>
+<td style="text-align: right;">1928</td>
+</tr>
+<tr>
+<td>silver_fir</td>
+<td style="text-align: right;">1106K</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">4.36</td>
+<td style="text-align: right;">432</td>
+<td style="text-align: right;">118.29</td>
+<td style="text-align: right;">2251</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">19.76</td>
+<td style="text-align: right;">2251</td>
+</tr>
+<tr>
+<td>sphagnum_moss</td>
+<td style="text-align: right;">91K</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">3.49</td>
+<td style="text-align: right;">294</td>
+<td style="text-align: right;">58.76</td>
+<td style="text-align: right;">3799</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">14.35</td>
+<td style="text-align: right;">3799</td>
+</tr>
+<tr>
+<td>stone_pine</td>
+<td style="text-align: right;">187K</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">5.17</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">41.90</td>
+<td style="text-align: right;">1503</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">22.01</td>
+<td style="text-align: right;">1506</td>
+</tr>
+<tr>
+<td>sunflower</td>
+<td style="text-align: right;">53K</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">3.35</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">1318</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">15.89</td>
+<td style="text-align: right;">1318</td>
+</tr>
+<tr>
+<td>sword_fern</td>
+<td style="text-align: right;">369K</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">2.68</td>
+<td style="text-align: right;">354</td>
+<td style="text-align: right;">27.45</td>
+<td style="text-align: right;">1400</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">16.73</td>
+<td style="text-align: right;">1593</td>
+</tr>
+<tr>
+<td>tank_bromeliad</td>
+<td style="text-align: right;">37K</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">2.56</td>
+<td style="text-align: right;">289</td>
+<td style="text-align: right;">6.58</td>
+<td style="text-align: right;">830</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">10.20</td>
+<td style="text-align: right;">895</td>
+</tr>
+<tr>
+<td>tree_fern</td>
+<td style="text-align: right;">1105K</td>
+<td style="text-align: right;">1.15</td>
+<td style="text-align: right;">4.63</td>
+<td style="text-align: right;">388</td>
+<td style="text-align: right;">27.20</td>
+<td style="text-align: right;">1711</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">27.10</td>
+<td style="text-align: right;">1711</td>
+</tr>
+<tr>
+<td>twisted_hollow_tree</td>
+<td style="text-align: right;">208K</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">5.57</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">39.62</td>
+<td style="text-align: right;">1910</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">37.21</td>
+<td style="text-align: right;">1910</td>
+</tr>
+<tr>
+<td>weeping_willow</td>
+<td style="text-align: right;">425K</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">4.78</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">87.03</td>
+<td style="text-align: right;">1921</td>
+<td style="text-align: right;">0.61</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">38.22</td>
+<td style="text-align: right;">2037</td>
+</tr>
+<tr>
+<td>wheat_clump</td>
+<td style="text-align: right;">36K</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">3.18</td>
+<td style="text-align: right;">324</td>
+<td style="text-align: right;">7.32</td>
+<td style="text-align: right;">872</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">21.18</td>
+<td style="text-align: right;">943</td>
+</tr>
+<tr>
+<td>white_water_lily</td>
+<td style="text-align: right;">60K</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">3.67</td>
+<td style="text-align: right;">291</td>
+<td style="text-align: right;">6.55</td>
+<td style="text-align: right;">774</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">19.66</td>
+<td style="text-align: right;">945</td>
+</tr>
+<tr>
+<td>wisteria_vine</td>
+<td style="text-align: right;">62K</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">5.59</td>
+<td style="text-align: right;">291</td>
+<td style="text-align: right;">52.91</td>
+<td style="text-align: right;">2524</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">32.66</td>
+<td style="text-align: right;">2524</td>
+</tr>
+<tr>
+<td>world_tree</td>
+<td style="text-align: right;">799K</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">11.85</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">61.21</td>
+<td style="text-align: right;">2184</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">56.74</td>
+<td style="text-align: right;">2184</td>
+</tr>
+<tr>
+<td>yoshino_cherry</td>
+<td style="text-align: right;">728K</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">9.83</td>
+<td style="text-align: right;">374</td>
+<td style="text-align: right;">165.44</td>
+<td style="text-align: right;">2017</td>
+<td style="text-align: right;">0.54</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">28.92</td>
+<td style="text-align: right;">2139</td>
+</tr>
+</tbody>
+</table></div>
+<!-- sylva speed: end --></article></div><footer><div class="in"><span>Sylva 0.9.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

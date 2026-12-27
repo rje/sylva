@@ -1,0 +1,752 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guide | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html" aria-current=page>Guide</a><div class="toc"><a href="#1-install">1. Install</a><a href="#2-first-picture">2. First picture</a><a href="#3-a-species-of-your-own">3. A species of your own</a><a href="#4-look-for-mistakes">4. Look for mistakes</a><a href="#5-export">5. Export</a><a href="#6-blender">6. Blender</a><a href="#7-unreal">7. Unreal</a><a href="#8-unity">8. Unity</a><a href="#9-other-engines">9. Other engines</a><a href="#10-detail-levels">10. Detail levels</a><a href="#11-wind">11. Wind</a><a href="#12-seeds-ages-seasons">12. Seeds, ages, seasons</a><a href="#13-sylva-studio">13. Sylva Studio</a><a href="#14-letting-an-ai-agent-do-it">14. Letting an AI agent do it</a><a href="#15-known-limits">15. Known limits</a></div><a href="agents.html">For AI agents</a><a href="fields.html">Recipe fields</a><a href="05-delivery-contract.html">Exported files</a><a href="06-interactive-studio-ui.html">Studio</a><a href="08-performance.html">Performance</a><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="guide-from-nothing-to-a-plant-in-your-engine">Guide: from nothing to a plant in your engine</h1>
+<p>Every command here is run from Sylva's own folder. Lengths are in metres, angles in degrees, colours are linear RGB from 0 to 1.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#1-install">Install</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-first-picture">First picture</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-a-species-of-your-own">A species of your own</a>: the steps, <a href="#which-plant-to-start-from">which plant to start from</a>, <a href="#typical-mistakes">typical mistakes</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-look-for-mistakes">Look for mistakes</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-export">Export</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#6-blender">Blender</a>, <a href="#7-unreal">Unreal</a>, <a href="#8-unity">Unity</a>, <a href="#9-other-engines">others</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#10-detail-levels">Detail levels</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="#11-wind">Wind</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="#12-seeds-ages-seasons">Seeds, ages, seasons</a>, <a href="#packs-many-plants-from-one-file">packs</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="#13-sylva-studio">Sylva Studio</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="#14-letting-an-ai-agent-do-it">Letting an AI agent do it</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="#15-known-limits">Known limits</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-install">1. Install</h2>
+<p><strong>Download.</strong> The releases page of the repository has the <code>sylva</code> program for Windows and Linux (x86-64) and for both kinds of Mac. Unpack it and put it on your path.
+Drawing pictures needs a graphics card that Metal, Vulkan or DirectX 12 can use; exporting plants does not. The programs are not signed: a Mac refuses one that a browser
+downloaded until you run <code>xattr -d com.apple.quarantine sylva</code>, and Windows asks before the first start. <code>SHA256SUMS</code> lies beside the downloads. The window, <code>sylva-studio</code>, is not among them.</p>
+<p><strong>Or build it</strong> with the current stable <a href="https://rustup.rs">Rust</a>:</p>
+<pre><code>git clone &lt;address of this repository&gt; sylva
+cd sylva
+cargo build --release
+alias sylva="$PWD/target/release/sylva"
+</code></pre>
+<p>Nothing else has to be fetched: recipes and scanned surfaces are inside the program.</p>
+<h2 id="2-first-picture">2. First picture</h2>
+<pre><code>sylva list-species                       # 533 plants on 25 December 2026; --family shrub shows one group, --json is for programs
+sylva render english_oak
+</code></pre>
+<p>The picture is <code>renders/out/english_oak_sheet.png</code>: the plant from the front and from higher up, its foot, and a close view. One command draws one kind of sheet;
+<code>sylva render --help</code> lists the others, such as
+<code>--seasons</code>, <code>--seeds</code> and <code>--lods</code>. <code>sylva views english_oak</code> draws the ten fixed views that every species is judged by, from half a metre to 300 m.</p>
+<h2 id="3-a-species-of-your-own">3. A species of your own</h2>
+<p>No Rust is needed: a species is one text file. Start from the plant that is <em>built</em> most like yours: how it grows matters more than how it looks, because leaves, bark,
+colours and sizes are easy to change. <a href="#which-plant-to-start-from">The map below</a> helps to choose.</p>
+<pre><code>sylva new downy_oak --from english_oak
+sylva watch downy_oak.toml
+</code></pre>
+<p><code>new</code> writes <code>downy_oak.toml</code> with its own id and seed, and all the comments that explain the fields. <code>watch</code> draws <code>downy_oak.png</code> and draws it again each time you
+save the file. Open the picture in a viewer that follows changes (Preview on a Mac does when it gets the focus; editors with a picture tab do at once).</p>
+<p>If the file has a mistake, <code>watch</code> says where and keeps the last good picture:</p>
+<pre><code>TOML parse error at line 42, column 1
+   |
+42 | hieght = 12.0
+   | ^^^^^^
+unknown field `hieght`, expected one of `height`, `crown_radius`, ...
+</code></pre>
+<p>A good order: sizes, then the way it grows, then leaves, then colours and bark, then flowers and fruit. Look at the picture after each. What to change first:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[growth] height</code>, <code>crown_radius</code>, <code>trunk_radius</code></td>
+<td>Size of the grown plant. Not every builder reads all three: see the map</td>
+</tr>
+<tr>
+<td><code>[foliage] leaf_length</code>, <code>leaf_width</code>, <code>twig_length</code></td>
+<td>Size of a leaf, and of the leafy shoot that is built once and placed many times</td>
+</tr>
+<tr>
+<td><code>[foliage] summer_color</code>, <code>spring_color</code>, <code>autumn_color</code>, <code>sss_color</code></td>
+<td>Colours of leaves; <code>sss_color</code> is light through the leaf</td>
+</tr>
+<tr>
+<td><code>[foliage] deciduous</code></td>
+<td><code>true</code>: bare in winter. For shrubs <code>[shrub] leafy</code> decides</td>
+</tr>
+<tr>
+<td><code>[bark] style</code>, <code>base_color</code>, <code>crevice_color</code>, <code>upper_color</code></td>
+<td>The bark. On soft plants <code>upper_color</code> is the colour of the stems</td>
+</tr>
+<tr>
+<td><code>[individuals]</code></td>
+<td>Ranges that each seed draws its own sizes from. <strong>They win over the fields above</strong>: see the first of the typical mistakes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The builder's own table, such as <code>[broadleaf.crown]</code> or <code>[forb]</code>, sets the form.</p>
+<p>Useful while working:</p>
+<pre><code>sylva watch downy_oak.toml --view leaf_0.5m      # one view, larger; also plant, bark_0.5m, fork_3m, above ...
+sylva watch downy_oak.toml --season autumn --seed 7
+sylva watch downy_oak.toml --once                # draws once and stops, for scripts
+sylva render --seeds downy_oak.toml              # four individuals
+sylva render --seasons downy_oak.toml            # the four seasons
+sylva watch downy_oak.toml --view plant --size 1400   # for grasses and small flowers: the sheet puts a figure beside them and shows little of them
+</code></pre>
+<p>Herbs, grasses and shrubs draw in seconds; a spruce or a palm with divided leaves takes minutes. <code>watch</code> writes its picture beside the recipe, <code>render</code> to <code>renders/out</code>.</p>
+<h3 id="completion-and-checks-in-your-editor">Completion and checks in your editor</h3>
+<p><a href="https://github.com/rje/sylva/blob/main/docs/recipe.schema.json">recipe.schema.json</a> is a JSON Schema of the recipe, made from the same comments as <a href="fields.html">fields.md</a>. In VS Code with the extension
+"Even Better TOML", or any editor that uses Taplo, put this in the first line of your recipe, with the path to the file:</p>
+<pre><code>#:schema ./recipe.schema.json
+</code></pre>
+<p><code>sylva schema --out recipe.schema.json</code> writes the schema of the Sylva that you have.</p>
+<p>A recipe may say <code>recipe_version</code>; without it, it counts as version 1. When a later Sylva renames or moves a field, it raises the version and upgrades older recipes
+as it reads them, so yours go on working. A recipe from a newer Sylva than yours is refused with a message that says so.</p>
+<h3 id="which-plant-to-start-from">Which plant to start from</h3>
+<p><strong>First look whether it is there already</strong>, perhaps under another name: <code>sylva list-species</code> prints name, group, table and full name with the Latin one. The table is the one that shapes the plant, so
+the same list shows every example for a table: <code>sylva list-species | grep assembly</code>. A near relative of your plant is the best start, better than the general advice below.</p>
+<p>Look at a candidate with <code>sylva render &lt;name&gt;</code>, and read its recipe: <code>recipes/&lt;name&gt;.toml</code>. Fields that a recipe leaves out have defaults. <a href="fields.html">fields.md</a>
+lists every field with its type, its default and what it does; Sylva Studio shows them all too. The last column below names the source file.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Your plant</th>
+<th>Start from</th>
+<th>Its table</th>
+<th>All fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broadleaf tree with a round crown</td>
+<td><code>european_beech</code>, <code>common_ash</code> (leaves of leaflets)</td>
+<td><code>[broadleaf]</code></td>
+<td><code>form_broadleaf.rs</code>, <code>form_leaf.rs</code></td>
+</tr>
+<tr>
+<td>... with hanging twigs</td>
+<td><code>silver_birch</code>, <code>weeping_willow</code></td>
+<td><code>[broadleaf]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>... on stilt roots or legs, or with pillar roots</td>
+<td><code>red_mangrove</code>, <code>twisted_hollow_tree</code>, <code>banyan_fig</code></td>
+<td><code>[broadleaf.crown]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Conifer with rings of boughs</td>
+<td><code>silver_fir</code>, <code>norway_spruce</code> (scanned bark)</td>
+<td><code>[conifer]</code>, <code>[crown]</code></td>
+<td><code>form_crown.rs</code></td>
+</tr>
+<tr>
+<td>Pine with cushions of foliage; slim column</td>
+<td><code>scots_pine</code>; <code>italian_cypress</code></td>
+<td><code>[conifer]</code>, <code>[crown]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Shrub, a mound of foliage</td>
+<td><code>common_hazel</code>, <code>european_holly</code> (evergreen)</td>
+<td><code>[shrub]</code></td>
+<td><code>form_shrub.rs</code></td>
+</tr>
+<tr>
+<td>Arching, prickly or upright canes</td>
+<td><code>dog_rose</code>, <code>forsythia</code>, <code>ocotillo</code></td>
+<td><code>[shrub.canes]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Carpet of low woody stems</td>
+<td><code>bilberry</code></td>
+<td><code>[shrub]</code>, <code>habit = "patch"</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Stems that creep over the ground</td>
+<td><code>golden_pothos</code>, <code>pumpkin_vine</code></td>
+<td><code>[shrub.canes]</code>, <code>trail = true</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Climber on a wall</td>
+<td><code>english_ivy</code> (clings), <code>wisteria_vine</code> (winds, flower chains)</td>
+<td><code>[vine]</code></td>
+<td><code>form_vine.rs</code></td>
+</tr>
+<tr>
+<td>Herb or flower</td>
+<td><code>oxeye_daisy</code> (one flower on a stem), <code>foxglove</code> (a spire)</td>
+<td><code>[forb]</code></td>
+<td><code>form_forb.rs</code></td>
+</tr>
+<tr>
+<td>Reed, rush, cattail, cereal</td>
+<td><code>common_reed</code>, <code>broadleaf_cattail</code></td>
+<td><code>[forb]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Huge leaves on thick stalks</td>
+<td><code>taro</code>, <code>lobster_claw_heliconia</code></td>
+<td><code>[forb]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Mat with flowers on short stems</td>
+<td><code>white_clover</code>, <code>wood_anemone</code></td>
+<td><code>[forb]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Low grass; big tussock; bamboo</td>
+<td><code>meadow_grass</code>; <code>pampas_grass</code>; <code>giant_bamboo</code></td>
+<td>none; <code>[tussock]</code>; <code>[cane]</code></td>
+<td><code>form_tussock.rs</code>, <code>form_cane.rs</code></td>
+</tr>
+<tr>
+<td>Fern with divided fronds</td>
+<td><code>bracken_fern</code> (single fronds), <code>tree_fern</code> (on a trunk)</td>
+<td><code>[fern]</code></td>
+<td><code>form_fern.rs</code></td>
+</tr>
+<tr>
+<td>Fern with simple leaflets, in a funnel</td>
+<td><code>sword_fern</code></td>
+<td>none: sizes and colours only</td>
+<td></td>
+</tr>
+<tr>
+<td>Fern with undivided fronds</td>
+<td><code>harts_tongue_fern</code>, <code>staghorn_fern</code> (forked)</td>
+<td><code>[forb]</code>; <code>[assembly]</code></td>
+<td><code>form_forb.rs</code>; <code>form_assembly.rs</code></td>
+</tr>
+<tr>
+<td>Palm with one trunk</td>
+<td><code>coconut_palm</code>, <code>date_palm</code> (feathers), <code>fan_palm</code></td>
+<td><code>[palm]</code></td>
+<td><code>form_palm.rs</code></td>
+</tr>
+<tr>
+<td>... in a clump, or with leaves divided twice</td>
+<td><code>areca_palm</code></td>
+<td><code>[assembly]</code></td>
+<td><code>form_assembly.rs</code></td>
+</tr>
+<tr>
+<td>Pea, bean, vetch: thin branched stems, leaves of leaflets, pods</td>
+<td><code>garden_pea</code></td>
+<td><code>[assembly]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Grass with a dense spike, millet, timothy</td>
+<td><code>pearl_millet</code></td>
+<td><code>[forb]</code></td>
+<td><code>form_forb.rs</code></td>
+</tr>
+<tr>
+<td>Rosette of thick leaves</td>
+<td><code>agave</code>, <code>echeveria_rosette</code>; <code>aloe_vera</code> as an assembly</td>
+<td><code>[rosette]</code>; <code>[assembly]</code></td>
+<td><code>form_rosette.rs</code>; <code>form_assembly.rs</code></td>
+</tr>
+<tr>
+<td>Cactus, pads on pads, forked limbs with tufts</td>
+<td><code>golden_barrel_cactus</code>, <code>prickly_pear</code>, <code>joshua_tree</code></td>
+<td><code>[assembly]</code></td>
+<td><code>form_assembly.rs</code></td>
+</tr>
+<tr>
+<td>Clump of cactus columns</td>
+<td><code>tree_euphorbia</code>, with the spines of <code>golden_barrel_cactus</code></td>
+<td><code>[assembly]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Bromeliad: a funnel of stiff leaves round a flower or fruit</td>
+<td><code>tank_bromeliad</code></td>
+<td><code>[assembly]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Log, dead trunk</td>
+<td><code>fallen_log</code>, <code>weathered_snag</code></td>
+<td><code>[assembly]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Mushroom with stem and cap</td>
+<td><code>porcini</code>, <code>common_morel</code></td>
+<td><code>[assembly]</code></td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Shelf fungus, fantasy</td>
+<td><code>giant_glowcap</code>, <code>shelf_fungus_tower</code>, <code>twisted_hollow_tree</code></td>
+<td><code>[assembly]</code>, or the tree's</td>
+<td>the same</td>
+</tr>
+</tbody>
+</table></div>
+<p>If nothing fits, <code>[assembly]</code> is the freest: it describes the plant part by part.</p>
+<h4 id="broadleaf-trees-solver--decurrent">Broadleaf trees: <code>solver = "decurrent"</code></h4>
+<p>Branches grow toward a cloud of light, so you shape the crown and the branches follow.</p>
+<ul>
+<li><code>[growth]</code>: <code>height</code>, <code>crown_radius</code>, <code>trunk_radius</code>, <code>crown_base</code> (where the crown starts, as a share of the height), <code>gnarl</code> (crookedness), <code>max_branches</code> (detail of the crown).</li>
+<li><code>[broadleaf.crown]</code>: <code>fork</code> (lowest limb, as a share of <code>crown_base</code>), <code>leader</code> (0 = the trunk dissolves into limbs, 0.8 = one stem runs nearly to the top), <code>limbs</code>, <code>limb_rise</code>
+  (steepness), <code>dome</code> (below 0.5 round, above it a cone), <code>belt</code> (height of the widest place), <code>billows</code>, <code>gaps</code> (sky between them).</li>
+<li><code>[broadleaf.twig]</code>: <code>hanging</code> for weeping twigs, <code>opposite</code>, <code>leaf_angle</code>, <code>bunched</code>. <code>foliage.leaves_per_prototype</code> counts leaves per metre of shoot here, and
+  <code>foliage.canopy_density</code> is the number of twigs.</li>
+<li><code>[broadleaf.leaf]</code>: <code>outline</code>, <code>teeth</code>, <code>petiole</code> (stalk), <code>under</code> (colour of the lower side), <code>divided</code> for leaflets.</li>
+<li><code>[[broadleaf.fruit]]</code>: <code>kind</code> = <code>catkin</code>, <code>key</code>, <code>drupe</code> or <code>blossom</code>; other shapes, such as an open medlar, cannot be made yet. It is there in the seasons for which you give a colour, such as <code>autumn = [0.3, 0.02, 0.01]</code>.</li>
+<li><code>props = { stilts = 17, ... }</code> stands the tree on arching roots, <code>hanging</code> lets roots down from its limbs; <code>legs = { count = 5, join = 3.7, turn = 230.0, ... }</code> splits the trunk
+  into legs that meet at <code>join</code> metres.</li>
+</ul>
+<p>Mistakes: <code>[broadleaf.leaf]</code> and <code>[[broadleaf.fruit]]</code> do nothing without <code>[broadleaf.twig]</code>. <code>english_oak</code> has none and wears scanned oak leaves: take it only for oaks.
+<code>branch_angle_deg</code>, <code>apical_dominance</code>, <code>gravitropism</code>, <code>epochs</code> and <code>self_prune_light</code> stand in many recipes, but this builder does not read them.</p>
+<h4 id="conifers-solver--excurrent">Conifers: <code>solver = "excurrent"</code></h4>
+<ul>
+<li><code>[conifer]</code>: <code>whorl_tiers</code> (rings of boughs), <code>branches_per_whorl</code>, <code>crown_shape</code> (low = blunt top, 1 = pointed), <code>droop_deg</code>, <code>tip_upturn</code>, <code>bare_lower_fraction</code> (bare share of the trunk).</li>
+<li><code>[crown] habit</code>: <code>tiered</code> (spruce, fir), <code>open</code> (pine, cedar), <code>columnar</code> (cypress). <code>rise</code>, <code>widest</code> and <code>cushion</code> only work with the last two.</li>
+<li><code>[crown] needles</code>: <code>flat</code> (0 = all round the shoot, 1 = two ranks), <code>bundle</code>, <code>cone</code> = <code>hanging</code>, <code>upright</code> or <code>ball</code>.</li>
+<li>The size of the cones stands in <code>[individuals]</code>: <code>cone_length</code> and <code>cone_width</code>, in metres, each a range.</li>
+<li><code>foliage.leaf_shape</code> chooses the twig: <code>spruce_needle_spray</code>, <code>pine_needle_fascicle</code> or <code>cypress_scale</code>. <code>leaves_per_prototype</code> counts needles per metre.</li>
+</ul>
+<p>Mistakes: <code>crown_base</code> is not read, <code>bare_lower_fraction</code> is. Fewer rings on a tall tree leave it in tiers with air between.</p>
+<h4 id="shrubs-solver--shrub">Shrubs: <code>solver = "shrub"</code></h4>
+<ul>
+<li><code>habit</code>: <code>mound</code> (the default), <code>canes</code> or <code>patch</code>. <code>stems</code> and <code>base</code> (radius of the ground they rise from).</li>
+<li>A mound: <code>heaps</code>, <code>apart</code> (0 = one mass), <code>uneven</code>, <code>cone</code>, <code>spacing</code> (distance between shoots: smaller = denser and heavier), <code>side_shoots</code>, <code>internode</code>.</li>
+<li><code>[shrub.canes]</code>: <code>lean</code> and <code>bend</code> in degrees, <code>late</code> (above 1 it bends near the tip), <code>bare</code>, <code>rods</code> (side canes), <code>prickles = [length, distance]</code>, <code>trail</code>.</li>
+<li><code>leaves</code>: <code>opposite</code>, <code>spray</code> (along the shoot, as <code>[shrub.spray]</code> says), <code>rosette</code>, <code>tufted</code>, <code>scaly</code> or <code>stalked</code>. <code>leafy</code> = share of leaves in spring, summer, autumn, winter.</li>
+<li><code>[shrub.leaf]</code> as for trees; <code>[shrub.compound]</code> for leaflets; <code>[shrub.ribbed]</code> for big leaves with holes, cuts or blotches, in place of the <code>outline</code>.</li>
+<li><code>[[shrub.bears]]</code>: flowers and fruit. <code>kind</code> = <code>flower</code>, <code>bell</code>, <code>lipped</code>, <code>pea</code>, <code>berry</code>, <code>catkin</code>, <code>pod</code>, <code>bristle</code>, <code>lantern</code>; <code>place</code> = <code>tips</code>, <code>nodes</code>, <code>canes</code>, <code>ground</code>; <code>head</code>;
+  and <code>seasons</code>.</li>
+</ul>
+<p>Mistakes: without <code>seasons</code> a <code>[[shrub.bears]]</code> never shows. With <code>[shrub.compound]</code>, <code>foliage.leaf_length</code> is that of one <em>leaflet</em>; in <code>[broadleaf.leaf] divided</code> it is the
+whole leaf. In a <code>patch</code> every shoot is stretched from <code>foliage.twig_length</code> to <code>growth.height</code>, leaves and all: keep the two alike. <code>variant</code> names the plant, nothing more.</p>
+<h4 id="climbers-solver--vine">Climbers: <code>solver = "vine"</code></h4>
+<p><code>habit</code> = <code>cling</code> (one layer of undivided leaves; <code>lobing</code>, <code>pale_veins</code>, <code>rootlets</code>) or <code>twine</code> (woody stems, divided leaves; <code>leaflets</code>, <code>twist</code>, <code>chains</code> of flowers). <code>cover</code> is how thick
+the leaves lie. They grow on a wall that Sylva makes itself, not on your geometry; <code>support = false</code> leaves the wall out of the export.</p>
+<h4 id="herbs-flowers-reeds-forb">Herbs, flowers, reeds: <code>[forb]</code></h4>
+<p>You name leaves and flowers, then say where they go.</p>
+<ul>
+<li><code>[forb.leaf.&lt;name&gt;]</code>: a leaf: <code>size</code> (against <code>foliage.leaf_length</code> and <code>leaf_width</code>), <code>outline</code>, <code>teeth</code>, <code>leaflets</code>, <code>stalk</code>, <code>bend</code>, <code>fold</code>; <code>rolled = true</code> for a wire.</li>
+<li><code>[forb.bloom.&lt;name&gt;]</code>: a flower, bud or fruit, from any number of <code>petals</code>, <code>solid</code> (cups, pods, spikes), <code>florets</code> (stamens, hairs, the disc of a daisy) and <code>bell</code>.</li>
+<li><code>[[forb.tuft]]</code>: leaves from the ground: <code>leaf</code> is a name, <code>count</code> shoots with <code>leaves</code> each, <code>rise</code> in degrees for the outermost and the innermost.</li>
+<li><code>[[forb.stem]]</code>: <code>count</code>, <code>height</code> as a share of <code>growth.height</code>, <code>lean</code>, <code>bow</code>; <code>leaves = [{ leaf = "&lt;name&gt;", count, span, rise, scale }]</code>; <code>branches</code>; and
+  <code>[[forb.stem.head]]</code> with <code>kind</code> = <code>single</code>, <code>raceme</code>, <code>umbel</code> or <code>panicle</code>, and <code>open</code>, <code>bud</code>, <code>fruit</code> as names of blooms.</li>
+<li><code>[forb] seasons</code>: what spring, summer, autumn and winter show: <code>leafy</code>, <code>bud</code>, <code>bloom</code>, <code>ripe</code>, <code>dead</code> or <code>cut</code>. <code>foot</code> is the radius of the ground it stands on.
+  <code>ripe</code> also dries leaves and stems by 0.4; <code>ripe_dry = 0</code> keeps them green under the fruit.</li>
+<li>Lobed leaves: <code>teeth</code> with few and deep teeth, or an <code>outline</code> that steps in and out. The <code>lobes</code> of trees and shrubs do not exist here, nor does a colour for the underside.</li>
+</ul>
+<p>Mistakes: a name that does not exist is refused, and the message lists the names there are. In a <code>leafy</code> season stems are missing, unless <code>always = true</code>. <code>growth.crown_radius</code> and
+<code>foliage.leaf_shape</code> do not shape the plant: <code>foot</code>, <code>lean</code> and the leaves make its width. Petals are in metres, not in shares: a daisy's is 0.0175 long. <code>cut</code> makes
+pointed teeth only: for a deep round notch, as on stitchwort, draw two half petals side by side with <code>at</code>. Fruit keeps its colour in a <code>dead</code> season: give that season a bloom of its own for dry pods.</p>
+<h4 id="parts-on-parts-assembly">Parts on parts: <code>[assembly]</code></h4>
+<p>The first <code>[[assembly.part]]</code> is the plant itself, mostly an empty point. Every part has a <code>shape</code> and says in <code>grows</code> which others grow on it.</p>
+<ul>
+<li><code>shape</code>: <code>point</code> (nothing to see), <code>stem</code>, <code>turned</code> (a <code>profile</code> turned about the axis: caps, pads, fruit, crystals), <code>blade</code> (thick leaf), <code>paddle</code> (thin leaf), <code>scan</code>.</li>
+<li><code>length</code> and <code>width</code> in metres; <code>outline</code> narrows a stem or leaf along its length; <code>curl</code>, <code>hollow</code>, <code>ribs</code>, <code>lumps</code>, <code>joints</code>, <code>lobes</code>, <code>cuts</code>, <code>coil</code> change the form.</li>
+<li><code>material</code>: <code>bark</code>, <code>leaf</code> or <code>flesh</code> (flowers, spines, fungi). Colours are the part's own: <code>color</code>, <code>old_color</code>, <code>foot_color</code>, <code>tip_color</code>, <code>top_color</code> (moss, bleaching).</li>
+<li><code>grows = [{ part = "pad", arrange = "rim", count = [[2, 3]], from = 0.72, lean = [0, 0] }]</code>. <code>arrange</code>: <code>along</code>, <code>tip</code>, <code>whorl</code>, <code>rim</code>, <code>faces</code>, <code>crests</code>, <code>margins</code>, <code>surface</code>,
+  <code>ground</code>. A part may grow on its own kind; then <code>count</code> holds a range for each generation.</li>
+<li><code>variants</code>: how many models are made and shared. 0 makes every one its own, which is for trunks and limbs. <code>bake = true</code> puts tiny things (spines, stamens) into their bearer's model.</li>
+</ul>
+<p>Mistakes: <code>growth.height</code> counts only if a part has <code>stretch = true</code> (or <code>level</code>); without one the parts' own lengths make the height. A part that is called
+<code>leaf</code> takes its size from <code>[foliage] leaf_length</code> and <code>leaf_width</code> for the recipe's own seed, if <code>[individuals]</code> has ranges of those names: keep part and foliage alike, or name it
+otherwise. Parts of <code>leaf</code> material change with the season as <code>spring_color</code> and <code>autumn_color</code> differ from <code>summer_color</code>. A name in <code>grows</code> that no part has is refused by <code>watch</code>, but left out
+without a word by <code>render</code> and <code>build</code>. Many small parts without <code>bake</code>, or <code>variants = 0</code> on leaves, make the plant slow and large. <code>curl</code> and <code>hollow</code> hold two values, for the youngest
+and the oldest. A positive <code>curl</code> turns up, while a positive <code>bend</code> in <code>[forb]</code> turns down. A flower or pod on a stalk of its own needs <code>bake = true</code> on that stalk's <code>grows</code>, or it is placed by itself.
+<code>bake</code> does nothing in a part with <code>variants = 0</code>.</p>
+<h4 id="ferns-grasses-palms">Ferns, grasses, palms</h4>
+<ul>
+<li><code>[fern]</code>: <code>stand</code> = <code>colony</code> or <code>crown</code>, <code>fronds</code>, <code>rise</code>, <code>droop</code>, <code>pinna</code> (side branches), <code>widest</code>, <code>spacing</code>, <code>leaflet</code>. The frond's length follows from <code>growth.height</code>.</li>
+<li><code>meadow_grass</code> and <code>sword_fern</code> have no table of their own; sizes, colours and <code>[individuals]</code> are all there is. A sword fern does not follow <code>height</code> exactly and lies flatter the larger
+  it is: 0.7 gave 0.81 m, 1.6 gave 2.05 m. For another grass or a cereal take a <code>[forb]</code>.</li>
+<li><code>[palm]</code>: <code>blade</code> = <code>feather</code> or <code>fan</code>, <code>leaves</code>, <code>blade_length</code>, <code>petiole_length</code>, <code>droop</code>, <code>dead_leaves</code>, <code>boot_share</code> (old leaf feet on the trunk), and <code>[palm.fruit]</code>.</li>
+</ul>
+<h3 id="leaf-outlines">Leaf outlines</h3>
+<p>Trees, shrubs and herbs draw their leaves from points along the edge, from foot to tip. This is a birch:</p>
+<pre><code>outline = { rows = [[0.0, 0.0, 0.0], [0.12, 0.09, 0.86], [0.24, 0.22, 1.0], [0.58, 0.58, 0.42], [1.0, 1.0, 0.0]] }
+</code></pre>
+<p>Each point is: place along the midrib, place of the edge, half width. The first two are mostly alike. All are shares, 0 to 1, of <code>leaf_length</code> and of half <code>leaf_width</code>. A negative second value reaches back
+beside the stalk, for a heart-shaped foot. In <code>[forb.leaf]</code> the points stand directly after <code>outline =</code>, without <code>rows</code>. Trees and shrubs also know
+<code>{ lobes = [[-40, 0.8, 0.3], [0, 1, 0.3], [40, 0.8, 0.3]], web = 0.3 }</code>: angle, length and width of lobes that spread from the stalk, as on a maple. <code>teeth = { count = 8, depth = 0.2, lean = 0.7 }</code> adds saw teeth.</p>
+<h3 id="typical-mistakes">Typical mistakes</h3>
+<ul>
+<li><strong>A changed value does nothing.</strong> <code>[individuals]</code> has a range for it. For counts and sizes that only the builder knows, such as <code>stem_count</code>, <code>petiole_length</code> or <code>&lt;part&gt;_length</code>, the
+  recipe's own seed takes the middle of the range, not the value in the table. <code>height</code>, <code>crown_radius</code>, <code>crown_base</code>, <code>trunk_radius</code>, <code>leaf_length</code> and <code>leaf_width</code> keep their values for
+  the recipe's own seed, and other seeds draw from the range. Change or remove the range together with the value.</li>
+<li><strong>The height is not quite the one you set.</strong> Leaves, flowers and bent stems reach above or stay below it, often by 10 to 25%. The sheet prints the real one as <code>H=</code>: correct <code>height</code> by it.</li>
+<li><strong>A range does nothing.</strong> A name in <code>[individuals]</code> that the builder does not know has no effect; <code>watch</code>, <code>render</code> and <code>verify</code> warn about it. Take names from recipes with the same table.</li>
+<li><strong>A table of another builder</strong> is accepted and ignored: <code>[shrub]</code> in a tree, for instance. In all but trees, <code>[forb]</code> goes before every other table, then <code>[assembly]</code>. A misspelt field is refused, with its line and all names that are allowed there: a quick way to look them up.</li>
+<li><strong>A scan covers your leaves or bark.</strong> <code>scan</code> in <code>[foliage]</code> or <code>[bark]</code> replaces the drawn one. Remove the line.</li>
+<li><strong>Sizes in centimetres.</strong> Everything is in metres: a leaf of 5 cm is <code>0.05</code>.</li>
+<li><strong>Colours too bright.</strong> They are linear, not what a colour picker shows. A leaf in summer is about <code>[0.07, 0.15, 0.035]</code>; hardly anything in nature is above 0.8.</li>
+<li><strong>TOML tables.</strong> Every line belongs to the last <code>[table]</code> above it, so a field for <code>[shrub]</code> cannot stand below <code>[shrub.leaf]</code>. <code>[[...]]</code> adds one more entry to a list.</li>
+<li><strong>The plant is heavy.</strong> <code>watch</code> prints the triangles stored and the parts placed. Compare them with those of the plant you started from.</li>
+<li><strong>Only one season was looked at.</strong> Flowers, fruit and bare twigs come and go: <code>sylva render --seasons &lt;file&gt;</code>.</li>
+</ul>
+<p>If <code>watch</code> says <code>these values cannot be grown</code>, the file is well formed, but a builder stopped on it: take back the last change.</p>
+<h2 id="4-look-for-mistakes">4. Look for mistakes</h2>
+<pre><code>sylva verify downy_oak.toml --gates 4            # inverted, thin, open or loose pieces, on 36 plants; only works in Sylva's own folder
+sylva lodcheck downy_oak.toml                    # each detail level against the full plant
+</code></pre>
+<p><code>verify</code> reads its limits from <code>quality/gates.toml</code>. The line that counts is <code>4  Geometry  PASS</code> or <code>FAIL</code>; the other lines say NOT RUN, because they are checks of Sylva itself. The 36 plants are the grown plant
+from many seeds and a few young ones. A small plant takes seconds, a palm two minutes. The table shows, for the worst of them:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it means</th>
+<th>Usual cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>inverted</td>
+<td>triangles that face the wrong way</td>
+<td>stems that fork at a narrow angle, or a bend tighter than the stem is thick</td>
+</tr>
+<tr>
+<td>degenerate, non-manifold, open edges</td>
+<td>triangles without area, edges shared by more than two triangles, holes</td>
+<td>parts that run through each other at the same points</td>
+</tr>
+<tr>
+<td>floating</td>
+<td>pieces that touch nothing; "twigs off the bark" are placed parts further than a centimetre from the wood they grow on (a millimetre on plants under a metre)</td>
+<td>a leaf stalk that is too short, <code>hang</code> on berries, spines that stand on their pad instead of in it</td>
+</tr>
+<tr>
+<td>feet</td>
+<td>limbs whose foot shows beside the trunk</td>
+<td>a limb thicker than the trunk there</td>
+</tr>
+<tr>
+<td>kinks</td>
+<td>limbs that bend tighter than they are thick</td>
+<td>much <code>gnarl</code> on thick limbs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Under the table stands which part it is, how far off and where. To find the cause, take one part at a time out of <code>grows</code> and run <code>verify</code> again.</p>
+<p>A few are forgiven, because nobody sees them in a game: up to 0.1% inverted triangles and five loose pieces. Hundreds, or pieces that are centimetres away, do show: look there in a close view. Many built-in species have a few
+faults too, and some many: <code>golden_barrel_cactus</code>, <code>dog_rose</code> and most shrubs. <code>lodcheck</code> is strict as well. The numbers only find what
+can be measured. Look at the pictures, and beside a photo.</p>
+<h2 id="5-export">5. Export</h2>
+<pre><code>sylva build downy_oak.toml --gltf --tex-res 2048
+</code></pre>
+<p>writes <code>out/downy_oak/</code>:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>For</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unreal, usdview, USD tools</td>
+<td><code>downy_oak.usda</code></td>
+</tr>
+<tr>
+<td>Blender, Unity, most others: every twig placed</td>
+<td><code>downy_oak_full.gltf</code></td>
+</tr>
+<tr>
+<td>the same: four detail levels</td>
+<td><code>downy_oak.gltf</code></td>
+</tr>
+<tr>
+<td>everything a program needs to know</td>
+<td><code>manifest.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--tex-res</code></td>
+<td>Bark texture size; 4096 if absent, which is slow and large</td>
+</tr>
+<tr>
+<td><code>--ktx2</code></td>
+<td>Also block-compressed textures with mip levels, in <code>textures/ktx2</code>. The glTF and USD files keep using the PNGs; your importer has to choose these, through the manifest</td>
+</tr>
+<tr>
+<td><code>--usdz</code></td>
+<td>Also one file with everything for USD</td>
+</tr>
+<tr>
+<td><code>--target ue5.7</code></td>
+<td>Adds the attributes of Unreal's Nanite assemblies. Not tested in an engine</td>
+</tr>
+<tr>
+<td><code>--reference</code></td>
+<td>Also Sylva's own pictures, for the import checks below</td>
+</tr>
+<tr>
+<td><code>--check</code></td>
+<td>Runs <code>usdchecker</code>, if it is installed</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="05-delivery-contract.html">The delivery contract</a> describes every file, field and formula for people who write an importer.</p>
+<h2 id="6-blender">6. Blender</h2>
+<p>Tested with Blender 5.1.1. Build with <code>--gltf</code>, then run this in Blender's Python console:</p>
+<pre><code class="language-python">import sys
+sys.path.append(&quot;/path/to/sylva/engines/blender&quot;)
+import sylva_import
+sylva_import.load(&quot;/path/to/sylva/out/downy_oak/downy_oak_full.gltf&quot;)
+</code></pre>
+<p>File &gt; Import &gt; glTF works too, but leaves out the light that passes through leaves and the shade of colour of each twig. The full plant of a large tree has tens of
+millions of triangles, drawn as instances. Use <code>downy_oak.gltf</code> if that is too much; its levels came out up to 1.35 times too bright in Blender.</p>
+<p>To compare the import with Sylva's pictures, build with <code>--gltf --reference</code> and run:</p>
+<pre><code>blender -b --factory-startup -P engines/blender/check_import.py -- out/downy_oak full
+</code></pre>
+<h2 id="7-unreal">7. Unreal</h2>
+<p>Tested with Unreal 5.7.4 on a Mac. All six main plants (oak, spruce, saguaro, sword fern, meadow grass, fly agaric) were brought in and photographed there; oak, spruce, fern and grass sway in
+the wind. Switch on the plugins <em>Python Editor Script Plugin</em>, <em>Editor Scripting Utilities</em> and <em>USD Importer</em>. For full crowns in the distance also set
+<code>r.Nanite.Foliage=1</code> in the project. Then, in the editor's Python console:</p>
+<pre><code class="language-python">import sys
+sys.path.append(&quot;/path/to/sylva/engines/unreal&quot;)
+import sylva_import
+plant = sylva_import.load(&quot;/path/to/sylva/out/downy_oak&quot;)   # saves it in the project
+sylva_import.place(&quot;/path/to/sylva/out/downy_oak&quot;)          # the same, and puts one in the open level
+</code></pre>
+<p><code>load</code> saves everything below <code>/Game/Sylva/&lt;species&gt;_&lt;seed&gt;</code> and returns a Blueprint to drag into levels: Nanite meshes, placed parts as instances, materials, capsules for
+collision where there is thick wood, wind, and for tall plants a flat stand-in for the distance. The folder on disk is not needed afterwards. Loading a plant again renews it, also where it
+already stands. The detail levels LOD0 to LOD3 are not brought in.</p>
+<pre><code>python3 engines/unreal/check.py out/downy_oak
+</code></pre>
+<p>does this without a window, in a project of its own, and compares pictures (build with <code>--gltf --reference</code>). <code>UE_ROOT</code> names another editor than the one in <code>/Users/Shared/Epic Games/UE_5.7</code>.</p>
+<p><strong>Many plants in one project</strong>, ready to open:</p>
+<pre><code>python3 engines/unreal/pack.py add --sylva target/release/sylva english_oak silver_birch downy_oak.toml
+python3 engines/unreal/pack.py map
+</code></pre>
+<p><code>add</code> exports each plant with 2K textures, imports it, measures it as <code>check.py</code> does, and deletes the export again. The project is <code>target/unreal/SylvaPlants</code>; <code>PLANTS.txt</code> in it says for
+each plant whether it <code>works</code>, is <code>flawed</code> (usable, and what it misses) or <code>fails</code>. Plants that are already in are skipped, so a stopped batch can be started again, and <code>add</code> stops by itself
+below 13 GB of free disk. <code>map</code> puts all of them in rows on one map, each with its name.</p>
+<p>Known flaws there: the spruce's crown covers 17% less than in Sylva's own picture, and the flat stand-in for the distance does not move.</p>
+<h2 id="8-unity">8. Unity</h2>
+<p><strong>Written but never run</strong>: no editor was at hand. <a href="https://github.com/rje/sylva/blob/main/engines/unity/README.md">engines/unity/README.md</a> has the steps for Unity 6000.4 with URP.</p>
+<h2 id="9-other-engines">9. Other engines</h2>
+<p><code>engines/bevy</code> holds a crate for Bevy 0.20, tried with five of the six main plants on a software renderer; <a href="https://github.com/rje/sylva/blob/main/engines/bevy/README.md">its README</a> says how to use it. Elsewhere, start with <code>downy_oak.gltf</code>: it needs no extension. <code>downy_oak_full.gltf</code> needs
+<code>EXT_mesh_gpu_instancing</code>, and a reader without it must refuse the file.</p>
+<h2 id="10-detail-levels">10. Detail levels</h2>
+<p>There are two ways to draw a plant, and an engine should use one of them:</p>
+<ul>
+<li><strong>The full plant</strong>, for Nanite and for close pictures. No cut-outs: every leaf is geometry, stored once and placed many times.</li>
+<li><strong>LOD0 to LOD3 and the impostor</strong>, for everything else. Each is made for a size on the screen: LOD0 down to half the picture's height, LOD1 to 25%, LOD2 to 12%,
+  LOD3 to 6%, then the impostor, a picture of the plant from 64 sides.</li>
+</ul>
+<p>The impostor is made for plants of 2.5 m and more, unless <code>[lod] impostor</code> in the recipe says <code>"always"</code> or <code>"never"</code>. It needs a shader; section 10 of the contract has it.</p>
+<pre><code>sylva render --lods english_oak                       # all of them beside each other
+sylva lodcheck english_oak --pictures renders/pairs   # the full plant beside each level
+</code></pre>
+<h2 id="11-wind">11. Wind</h2>
+<p>Every vertex says which limb carries it and where on that limb it sits, and a table in the manifest says how each limb bends. The motion is a formula of time, so
+nothing has to be simulated. <code>static = true</code> above the first table of a recipe is for things that never move, such as logs. Section 12 of the contract describes the data, <code>crates/sylva-render/src/wind.wgsl</code> is a working shader, and Sylva Studio shows the motion.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unreal</td>
+<td>The importer builds the motion into the materials. <code>sylva_import.wind(speed=9)</code> sets it for the open level; a game sets speed (m/s), direction and clock in the parameter collection <code>MPC_Sylva_Wind</code>. A material of your own gets the same motion from the function <code>MF_Sylva_Wind</code></td>
+</tr>
+<tr>
+<td>Unity</td>
+<td>See <a href="https://github.com/rje/sylva/blob/main/engines/unity/README.md">its README</a>. Never run</td>
+</tr>
+<tr>
+<td>Bevy</td>
+<td>Plants stand still</td>
+</tr>
+<tr>
+<td>Blender and others</td>
+<td>Plants stand still. Port the shader</td>
+</tr>
+</tbody>
+</table></div>
+<p>The older <code>wind_sway_recommended</code> and vertex weights are still written for engines that have a simple sway; parts can then come apart at the joints. <code>[wind]</code> in the recipe sets only those
+older numbers. In a strong wind the oak's top may move too far: 2.2 m at 15 m/s.</p>
+<h2 id="12-seeds-ages-seasons">12. Seeds, ages, seasons</h2>
+<pre><code>sylva build downy_oak.toml --gltf --seed 12 --out out/downy_oak_12
+sylva build downy_oak.toml --gltf --age 0.4 --out out/downy_oak_young
+sylva build downy_oak.toml --gltf --season autumn --out out/downy_oak_autumn
+</code></pre>
+<p>Each seed is another individual. The same recipe, seed and version give the same files. <code>--age</code> goes from 0.25 to 1.5, where 1 is grown up; young plants are mostly smaller
+versions of the old ones. Always give <code>--out</code>, or the next build overwrites the last. The USD file can switch its season; glTF holds the one it was built in.</p>
+<h3 id="stump-felled-dead-snowy">Stump, felled, dead, snowy</h3>
+<pre><code>sylva render silver_birch --state stump
+sylva build silver_birch --state felled --seed 7      # to out/silver_birch_felled
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>--state</code></th>
+<th>What you get</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stump</code></td>
+<td>What stays in the ground after the saw: roots, bark, a cut face with growth rings and heartwood</td>
+<td>trees and palms</td>
+</tr>
+<tr>
+<td><code>felled</code></td>
+<td>The tree from the same cut up, lying beside the place it stood</td>
+<td>trees and palms</td>
+</tr>
+<tr>
+<td><code>dead</code></td>
+<td>Woody plants: bare, with bleached bark and a third of the twigs gone. Soft plants, palms, ferns: standing, dry and brown</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>snowy</code></td>
+<td>The plant in its winter look with snow on what faces up</td>
+<td>all</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The stump and the felled tree of one seed and age belong together</strong>: put both files at the same place and the tree lies next to its own stump. To fell a tree in a game, swap the living one for
+these two. They do not move in the wind. A recipe can hold the state too, as <code>state = "dead"</code> in its first lines. <code>[broadleaf.bark]</code>, <code>[conifer.bark]</code> and <code>[palm.bark]</code> take <code>wood_color</code> and <code>heart_color</code> for the cut face.</p>
+<p>Limits: a felled tree is laid down as it stood, so its crown is not crushed on the lower side and rests on its branches. Snow lies on the plant, not on the ground, and always in the same depth. The USD file
+of a plant in a state holds one season, its own.</p>
+<h3 id="ground-cover-squares-that-fit-together">Ground cover: squares that fit together</h3>
+<pre><code>sylva render white_clover --patch 2                  # a square of 2 by 2 metres
+sylva build meadow_grass --patch 2 --seed 1          # to out/meadow_grass_patch
+sylva build meadow_grass --patch 2 --seed 2 --out out/grass_2
+</code></pre>
+<p>Every plant that is not a tree can fill a square. <strong>Squares of one recipe and size fit beside each other whatever their seeds</strong>, in any order, so three or four seeds are enough to cover a hill.
+Lay them on a grid as wide as the square and do not turn them. The plants along the edges stand in the same places in all of them, so no gap and no doubled plant shows where two meet.</p>
+<p>The square is made of a few different whole plants, placed many times. Each bends in the wind on its own. For a mixed meadow lay squares of two or three species over each other. A recipe can hold
+all this too:</p>
+<pre><code>[patch]
+size = 2.0       # metres
+spacing = 0.2    # least distance between plants; without it they touch
+plants = 5       # how many different ones
+</code></pre>
+<p>Two to four metres is a good size: smaller squares repeat sooner, larger ones cannot follow a slope. The far levels are cards over the whole square. There is no impostor: past the last level let the
+engine drop the squares one by one over some distance, as foliage tools do, so that no edge shows. In a pack, <code>patch = 2.0</code> makes squares, one for each seed.</p>
+<h3 id="packs-many-plants-from-one-file">Packs: many plants from one file</h3>
+<pre><code>sylva pack temperate --gltf                      # a built-in pack, to out/packs/temperate
+sylva pack my_wood.toml --gltf --out out/wood    # your own
+</code></pre>
+<p>The built-in packs are <code>temperate</code>, <code>boreal</code>, <code>dry</code>, <code>tropical</code>, <code>wetland</code>, <code>garden</code> and <code>fantasy</code>: the 60 species that 1.0 is made of, by where they grow. To change one, copy its file
+from <a href="https://github.com/rje/sylva/blob/main/packs">packs</a> and give the copy's path. A pack file looks like this:</p>
+<pre><code class="language-toml">title = &quot;My wood&quot;
+season = &quot;autumn&quot;              # for all plants; without it each recipe's own
+
+[[plants]]
+species = &quot;silver_birch&quot;       # a built-in id
+ages = [0.4, 1.0]              # without it the recipe's own age
+variants = 3                   # three seeds, counted up from the recipe's own; with two ages, six plants
+layer = &quot;canopy&quot;               # canopy, shrub or ground
+density_per_ha = 40            # all variants together, on 10,000 square metres
+spacing_m = [3.0, 8.0]         # least and most distance between two of them
+habitat = &quot;Clearings and heaths in full sun.&quot;
+
+[[plants]]
+species = &quot;downy_oak.toml&quot;     # or a recipe file, as seen from this file
+seeds = [12, 77]               # in place of variants
+season = &quot;summer&quot;
+states = [&quot;living&quot;, &quot;stump&quot;]   # one of each for every seed; see the section above
+density_per_100m2 = 0.2        # in place of density_per_ha
+</code></pre>
+<p>Only <code>title</code> and <code>species</code> have to be there, and a word that Sylva does not know is an error. Every plant gets a folder of its own, such as <code>silver_birch_seed7713_age040_autumn</code>, with the
+same files that <code>sylva build</code> writes. <code>pack.json</code> beside them lists all plants with size, files, layer, density, spacing and habitat, for the tool that scatters them;
+<a href="05-delivery-contract.html#15-packs">section 15 of the contract</a> describes it. Sylva scatters nothing itself.
+<strong>In the built-in packs all densities are estimates</strong>, and so is each value marked so in the files.</p>
+<p>Run the command again after a change. Only plants whose recipe, seed, age, season or flags changed are built, and those with a missing or altered file. A new version of Sylva
+builds everything again. The folder of such a plant is replaced as a whole, so keep nothing of your own in it. Plants that you took out of the pack are named, and stay on disk until you delete them. If a plant cannot be built, the others still are;
+the command then ends with an error that names it. A stopped run goes on where it was.</p>
+<p>The first run takes long, because every plant gets its detail levels and most trees an impostor. Ten plants, none taller than 10 m, took 56 minutes and 660 MB with 256 pixel textures on a busy
+machine with four cores; the second run took a second. No built-in pack has been built from end to end yet.</p>
+<p><code>--tex-res</code> (2048 if absent), <code>--gltf</code>, <code>--ktx2</code>, <code>--usdz</code>, <code>--reference</code> and <code>--target</code> mean the same as for <code>build</code>.</p>
+<h2 id="13-sylva-studio">13. Sylva Studio</h2>
+<pre><code>cargo run --release -p sylva-studio -- --species english_oak
+cargo run --release -p sylva-studio -- --recipe downy_oak.toml --photos ~/Pictures/downy_oak
+</code></pre>
+<p>A window with sliders, every field of the recipe, undo, wind, detail levels, six seeds beside each other, and a photo beside the plant.
+<a href="06-interactive-studio-ui.html">What it can and cannot do</a>.</p>
+<h2 id="14-letting-an-ai-agent-do-it">14. Letting an AI agent do it</h2>
+<p><code>sylva mcp &lt;folder&gt;</code> is a server for the Model Context Protocol, and everything else works from a shell too. <a href="agents.html">Sylva for AI agents</a> has the set-up,
+the tools and what works well.</p>
+<h2 id="15-known-limits">15. Known limits</h2>
+<ul>
+<li>A recipe combines the forms in <a href="#which-plant-to-start-from">the map</a>. Within them most plants can be made without Rust; <code>[assembly]</code> covers many odd ones. Rust is needed for a new way of growing,
+  such as a climber on your own geometry. Bark comes in fixed patterns with colours of your own; only the <code>ridged</code> one can be shaped, with
+  <code>ridges</code>, and all of them made larger or smaller with <code>tile</code>.</li>
+<li>A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: <code>oak_leaves</code>, <code>grass_blades</code>, <code>fern_leaflets</code> for <code>[foliage]</code>, <code>oak_bark</code>, <code>spruce_bark</code>,
+  <code>saguaro_skin</code> for <code>[bark]</code>, and <code>fly_agaric</code> as <code>accent_scan</code>. All other leaves and bark are drawn by formula and look simpler from close by.</li>
+<li>Most built-in plants are first versions, made in one night. Expect flaws, also in one that you start from.</li>
+<li>Far detail levels and impostors differ visibly from the full plant on some species: speckled, ragged or too bright.</li>
+<li>Growing conditions such as wind-swept, browsed or pollarded do not exist, nor do burnt, broken or harvested plants. The states there are have limits of their own: see <a href="#stump-felled-dead-snowy">section 12</a>.</li>
+<li>Packs share no texture atlases, and no engine importer reads <code>pack.json</code> yet: import its folders one by one.</li>
+<li>A tree at <code>--tex-res 4096</code> takes over 100 MB on disk.</li>
+<li>Tested in engines: Blender, Unreal and Bevy, each with a few plants. Nothing else. See section 13 of the contract.</li>
+</ul></article></div><footer><div class="in"><span>Sylva 0.9.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

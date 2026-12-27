@@ -1,0 +1,6732 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recipe fields | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html">Guide</a><a href="agents.html">For AI agents</a><a href="fields.html" aria-current=page>Recipe fields</a><div class="toc"><a href="#speciesrecipe">SpeciesRecipe</a><a href="#growthsolver">GrowthSolver</a><a href="#season">Season</a><a href="#plantstate">PlantState</a><a href="#patchparams">PatchParams</a><a href="#styleprofile">StyleProfile</a><a href="#targetprofile">TargetProfile</a><a href="#growthparams">GrowthParams</a><a href="#barkparams">BarkParams</a><a href="#collarparams">CollarParams</a><a href="#herbform">HerbForm</a><a href="#forbform">ForbForm</a><a href="#crownparams">CrownParams</a><a href="#cushionparams">CushionParams</a><a href="#funnelparams">FunnelParams</a><a href="#caneform">CaneForm</a><a href="#tussockform">TussockForm</a><a href="#fernform">FernForm</a><a href="#broadleafform">BroadleafForm</a><a href="#shrubparams">ShrubParams</a><a href="#vineform">VineForm</a><a href="#rosetteparams">RosetteParams</a><a href="#assemblyform">AssemblyForm</a><a href="#palmform">PalmForm</a><a href="#foliageparams">FoliageParams</a><a href="#coniferparams">ConiferParams</a><a href="#windparams">WindParams</a><a href="#lodparams">LodParams</a><a href="#editop">EditOp</a><a href="#barkstyle">BarkStyle</a><a href="#barkridges">BarkRidges</a><a href="#peel">Peel</a><a href="#collartop">CollarTop</a><a href="#collarflutes">CollarFlutes</a><a href="#planks">Planks</a><a href="#knees">Knees</a><a href="#collarupper">CollarUpper</a><a href="#herbstage">HerbStage</a><a href="#herbleaf">HerbLeaf</a><a href="#herbhead">HerbHead</a><a href="#herbspike">HerbSpike</a><a href="#herbear">HerbEar</a><a href="#forbleaf">ForbLeaf</a><a href="#forbbloom">ForbBloom</a><a href="#forbtuft">ForbTuft</a><a href="#forbstem">ForbStem</a><a href="#crownhabit">CrownHabit</a><a href="#needleform">NeedleForm</a><a href="#fernstand">FernStand</a><a href="#crownform">CrownForm</a><a href="#twigform">TwigForm</a><a href="#leafform">LeafForm</a><a href="#fruitform">FruitForm</a><a href="#shrubhabit">ShrubHabit</a><a href="#shrubcanes">ShrubCanes</a><a href="#clippedrow">ClippedRow</a><a href="#leaforder">LeafOrder</a><a href="#shrubflowers">ShrubFlowers</a><a href="#shrubspray">ShrubSpray</a><a href="#compoundleaf">CompoundLeaf</a><a href="#ribbedblade">RibbedBlade</a><a href="#shrubbears">ShrubBears</a><a href="#vinehabit">VineHabit</a><a href="#toothparams">ToothParams</a><a href="#seedlingparams">SeedlingParams</a><a href="#offsetparams">OffsetParams</a><a href="#flowerstalkparams">FlowerStalkParams</a><a href="#veinstyle">VeinStyle</a><a href="#partform">PartForm</a><a href="#palmblade">PalmBlade</a><a href="#palmfruit">PalmFruit</a><a href="#leafshape">LeafShape</a><a href="#impostoruse">ImpostorUse</a><a href="#herbleafkind">HerbLeafKind</a><a href="#leafteeth">LeafTeeth</a><a href="#forbpetals">ForbPetals</a><a href="#forbsolid">ForbSolid</a><a href="#forbflorets">ForbFlorets</a><a href="#forbbell">ForbBell</a><a href="#forborder">ForbOrder</a><a href="#forbleaves">ForbLeaves</a><a href="#forbbranches">ForbBranches</a><a href="#forbhead">ForbHead</a><a href="#coneform">ConeForm</a><a href="#propform">PropForm</a><a href="#legform">LegForm</a><a href="#thornform">ThornForm</a><a href="#leafoutline">LeafOutline</a><a href="#leafdivision">LeafDivision</a><a href="#fruitkind">FruitKind</a><a href="#fruithold">FruitHold</a><a href="#flowerform">FlowerForm</a><a href="#flowerstage">FlowerStage</a><a href="#bearkind">BearKind</a><a href="#bearplace">BearPlace</a><a href="#bearhead">BearHead</a><a href="#partshape">PartShape</a><a href="#partmaterial">PartMaterial</a><a href="#coilform">CoilForm</a><a href="#ribform">RibForm</a><a href="#jointform">JointForm</a><a href="#lobeform">LobeForm</a><a href="#cutform">CutForm</a><a href="#bandform">BandForm</a><a href="#growthform">GrowthForm</a><a href="#forbspots">ForbSpots</a><a href="#forbheadkind">ForbHeadKind</a><a href="#leafcurve">LeafCurve</a><a href="#arrange">Arrange</a></div><a href="05-delivery-contract.html">Exported files</a><a href="06-interactive-studio-ui.html">Studio</a><a href="08-performance.html">Performance</a><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="every-field-of-a-recipe">Every field of a recipe</h1>
+<p>Made from the comments in <code>crates/sylva-core/src</code> by <code>tools/field_reference.py</code>; do not edit it by hand. <a href="guide.html">guide.md</a> explains how to use them.</p>
+<ul>
+<li>Lengths are in metres and angles in degrees, unless a field says otherwise.</li>
+<li>A field without a default may be left out if it is a table or a list; the recipe's own top fields without one are needed.</li>
+<li>"After <code>x</code>" means that the field has no comment of its own; the comment of <code>x</code> above it often covers both.</li>
+</ul>
+<h3 id="speciesrecipe">SpeciesRecipe</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recipe_version</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>The form of the recipe itself. An older one is upgraded when it is read; without this it counts as version 1.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>text</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>display_name</code></td>
+<td>text</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>family</code></td>
+<td>text</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>solver</code></td>
+<td><a href="#growthsolver">GrowthSolver</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>default_seed</code></td>
+<td>whole number</td>
+<td><code>42</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>season</code></td>
+<td><a href="#season">Season</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><a href="#plantstate">PlantState</a></td>
+<td></td>
+<td><code>living</code>, <code>dead</code>, <code>stump</code>, <code>felled</code> or <code>snowy</code>. The last is always in winter. A stump and its felled tree need a trunk.</td>
+</tr>
+<tr>
+<td><code>patch</code></td>
+<td><a href="#patchparams">PatchParams</a></td>
+<td></td>
+<td>Ground cover: a square full of these plants that fits beside itself.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td><a href="#styleprofile">StyleProfile</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><a href="#targetprofile">TargetProfile</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>growth</code></td>
+<td><a href="#growthparams">GrowthParams</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>bark</code></td>
+<td><a href="#barkparams">BarkParams</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>collar</code></td>
+<td><a href="#collarparams">CollarParams</a></td>
+<td></td>
+<td>Where roots and boughs grow out of the trunk of a tree.</td>
+</tr>
+<tr>
+<td><code>herb</code></td>
+<td><a href="#herbform">HerbForm</a></td>
+<td></td>
+<td>Herbs with upright stems, each ending in a head, a spike or an ear.</td>
+</tr>
+<tr>
+<td><code>forb</code></td>
+<td><a href="#forbform">ForbForm</a></td>
+<td></td>
+<td>Soft plants put together from named leaves and flowers.</td>
+</tr>
+<tr>
+<td><code>crown</code></td>
+<td><a href="#crownparams">CrownParams</a></td>
+<td></td>
+<td>Shape of an <code>excurrent</code> tree's crown.</td>
+</tr>
+<tr>
+<td><code>cushion</code></td>
+<td><a href="#cushionparams">CushionParams</a></td>
+<td></td>
+<td>Domes of moss shoots.</td>
+</tr>
+<tr>
+<td><code>funnel</code></td>
+<td><a href="#funnelparams">FunnelParams</a></td>
+<td></td>
+<td>Funnel-shaped mushrooms.</td>
+</tr>
+<tr>
+<td><code>cane</code></td>
+<td><a href="#caneform">CaneForm</a></td>
+<td></td>
+<td>A stand of jointed culms.</td>
+</tr>
+<tr>
+<td><code>tussock</code></td>
+<td><a href="#tussockform">TussockForm</a></td>
+<td></td>
+<td>A fountain of long blades with plumes.</td>
+</tr>
+<tr>
+<td><code>fern</code></td>
+<td><a href="#fernform">FernForm</a></td>
+<td></td>
+<td>Fronds divided two or three times, and how they stand.</td>
+</tr>
+<tr>
+<td><code>broadleaf</code></td>
+<td><a href="#broadleafform">BroadleafForm</a></td>
+<td></td>
+<td>How a broadleaf tree differs from an oak.</td>
+</tr>
+<tr>
+<td><code>shrub</code></td>
+<td><a href="#shrubparams">ShrubParams</a></td>
+<td></td>
+<td>A shrub: its stems, shoots, leaves and flowers.</td>
+</tr>
+<tr>
+<td><code>vine</code></td>
+<td><a href="#vineform">VineForm</a></td>
+<td></td>
+<td>Climbers: stems, how they hold on, leaves and flowers.</td>
+</tr>
+<tr>
+<td><code>rosette</code></td>
+<td><a href="#rosetteparams">RosetteParams</a></td>
+<td></td>
+<td><code>foliage.leaf_length</code> and <code>leaf_width</code> are those of the longest leaf of a grown plant, <code>growth.height</code> is its height without flowers, and <code>growth.crown_radius</code> how far its offsets reach</td>
+</tr>
+<tr>
+<td><code>assembly</code></td>
+<td><a href="#assemblyform">AssemblyForm</a></td>
+<td></td>
+<td>A plant put together from described parts.</td>
+</tr>
+<tr>
+<td><code>palm</code></td>
+<td><a href="#palmform">PalmForm</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>foliage</code></td>
+<td><a href="#foliageparams">FoliageParams</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>conifer</code></td>
+<td><a href="#coniferparams">ConiferParams</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>variant</code></td>
+<td>text</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>static</code></td>
+<td>true or false</td>
+<td></td>
+<td>Never moves: exported without bones, wind and seasonal tint.</td>
+</tr>
+<tr>
+<td><code>wind</code></td>
+<td><a href="#windparams">WindParams</a></td>
+<td></td>
+<td>Suggested motion for engines with a simple wind shader, passed on in the manifest.</td>
+</tr>
+<tr>
+<td><code>lod</code></td>
+<td><a href="#lodparams">LodParams</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>accent_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of what stands out, as the builder understands it: the plumes of a tussock, the spines and teeth of a rosette, the ripe ears of a herb, the open flowers of a climber. Builders whose tables name their own colours do not read it.</td>
+</tr>
+<tr>
+<td><code>accent_scan</code></td>
+<td>text</td>
+<td></td>
+<td>Name of a built-in scan for the accent material, laid out for the plant that uses it.</td>
+</tr>
+<tr>
+<td><code>accent_roughness</code></td>
+<td>number</td>
+<td><code>0.72</code></td>
+<td>Roughness of flowers, fruit, spines and mushroom flesh.</td>
+</tr>
+<tr>
+<td><code>variation</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>How far individuals (seeds) stray from this recipe's proportions: 0 = clones, 1 = natural stand.</td>
+</tr>
+<tr>
+<td><code>individuals</code></td>
+<td>named tables of 2 numbers</td>
+<td></td>
+<td>Ranges that individuals are drawn from, by trait: growth and leaf sizes, or counts and sizes the plant's builder knows (<code>arm_count</code>, <code>cone_length</code>…). Lengths are in metres. These replace <code>variation</code> for the traits they name.</td>
+</tr>
+<tr>
+<td><code>authored_seed</code></td>
+<td>whole number</td>
+<td></td>
+<td>The seed whose plant is exactly this recipe, with no individual variation. Filled in on load with <code>default_seed</code>, and kept when tools later change <code>default_seed</code>.</td>
+</tr>
+<tr>
+<td><code>edits</code></td>
+<td>list of <a href="#editop">EditOp</a></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="growthsolver">GrowthSolver</h3>
+<ul>
+<li><code>"palubicki_self_org"</code></li>
+<li><code>"conifer_whorled"</code></li>
+<li><code>"excurrent"</code>: One leader, tiers of boughs, hanging twigs (spruce, fir, larch).</li>
+<li><code>"decurrent"</code>: A short trunk dissolving into a spreading crown (oak, lime).</li>
+<li><code>"palm"</code></li>
+<li><code>"fern"</code></li>
+<li><code>"shrub"</code></li>
+<li><code>"vine"</code></li>
+<li><code>"grass"</code></li>
+<li><code>"herbaceous"</code></li>
+<li><code>"succulent"</code></li>
+<li><code>"fungi"</code></li>
+<li><code>"deadwood"</code></li>
+</ul>
+<h3 id="season">Season</h3>
+<ul>
+<li><code>"spring"</code></li>
+<li><code>"summer"</code></li>
+<li><code>"autumn"</code></li>
+<li><code>"winter"</code></li>
+</ul>
+<h3 id="plantstate">PlantState</h3>
+<p>What a game needs of a plant beside the living one.</p>
+<ul>
+<li><code>"living"</code></li>
+<li><code>"dead"</code>: Long dead: wood without leaves, soft plants dry and brown.</li>
+<li><code>"stump"</code>: What the saw leaves standing. Only for plants with a trunk.</li>
+<li><code>"felled"</code>: The rest of the same tree, lying beside its stump.</li>
+<li><code>"snowy"</code>: In winter, with snow on everything that faces up.</li>
+</ul>
+<h3 id="patchparams">PatchParams</h3>
+<p>A square of ground cover. Squares of all seeds fit beside each other in any order, all turned the same way.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code></td>
+<td>number</td>
+<td><code>2.0</code></td>
+<td>Side of the square (m).</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td></td>
+<td>Least distance from plant to plant (m). Without it they touch their neighbours.</td>
+</tr>
+<tr>
+<td><code>plants</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td>How many different plants it is made of. Each adds its triangles to the files once.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="styleprofile">StyleProfile</h3>
+<ul>
+<li><code>"nanite_realistic"</code></li>
+<li><code>"realtime_cards"</code></li>
+<li><code>"stylized_painterly"</code></li>
+<li><code>"toon"</code></li>
+<li><code>"low_poly"</code></li>
+<li><code>"voxel"</code></li>
+</ul>
+<h3 id="targetprofile">TargetProfile</h3>
+<ul>
+<li><code>"nanite"</code></li>
+<li><code>"lod"</code></li>
+<li><code>"ue57"</code></li>
+</ul>
+<h3 id="growthparams">GrowthParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td></td>
+<td>Total approximate mature height in meters.</td>
+</tr>
+<tr>
+<td><code>crown_radius</code></td>
+<td>number</td>
+<td></td>
+<td>Approximate crown horizontal radius in meters.</td>
+</tr>
+<tr>
+<td><code>crown_base</code></td>
+<td>number</td>
+<td></td>
+<td>Fraction of trunk height before main crown limbs begin.</td>
+</tr>
+<tr>
+<td><code>trunk_radius</code></td>
+<td>number</td>
+<td></td>
+<td>Trunk base radius in meters (overridden/blended by Pipe Model).</td>
+</tr>
+<tr>
+<td><code>pipe_exponent</code></td>
+<td>number</td>
+<td><code>2.25</code></td>
+<td>Pipe model exponent (typically 2.1 - 2.4).</td>
+</tr>
+<tr>
+<td><code>root_flare</code></td>
+<td>number</td>
+<td><code>0.42</code></td>
+<td>Root buttress flare multiplier (0 = none, 0.55 = classic oak).</td>
+</tr>
+<tr>
+<td><code>flare_lobes</code></td>
+<td>whole number</td>
+<td><code>6</code></td>
+<td>Number of harmonic buttress flutes around the base.</td>
+</tr>
+<tr>
+<td><code>apical_dominance</code></td>
+<td>number</td>
+<td><code>0.56</code></td>
+<td>Apical dominance lambda for Extended Borchert-Honda (higher = taller leader).</td>
+</tr>
+<tr>
+<td><code>phototropism</code></td>
+<td>number</td>
+<td><code>0.35</code></td>
+<td>Upward light-seeking bias.</td>
+</tr>
+<tr>
+<td><code>gravitropism</code></td>
+<td>number</td>
+<td><code>0.12</code></td>
+<td>Gravity pull (+ = upward anti-gravity, - = downward weeping).</td>
+</tr>
+<tr>
+<td><code>gnarl</code></td>
+<td>number</td>
+<td><code>0.38</code></td>
+<td>Trunk/limb crookedness and organic gnarl.</td>
+</tr>
+<tr>
+<td><code>branch_angle_deg</code></td>
+<td>number</td>
+<td><code>44.0</code></td>
+<td>Lateral fork angle from parent in degrees.</td>
+</tr>
+<tr>
+<td><code>branch_angle_var_deg</code></td>
+<td>number</td>
+<td><code>14.0</code></td>
+<td>Variation around fork angle in degrees.</td>
+</tr>
+<tr>
+<td><code>epochs</code></td>
+<td>whole number</td>
+<td><code>10</code></td>
+<td>Number of self-organizing growth epochs.</td>
+</tr>
+<tr>
+<td><code>max_branches</code></td>
+<td>whole number</td>
+<td><code>420</code></td>
+<td>Target maximum branch count for growth budget.</td>
+</tr>
+<tr>
+<td><code>max_order</code></td>
+<td>whole number</td>
+<td><code>4</code></td>
+<td>Maximum branch hierarchy order.</td>
+</tr>
+<tr>
+<td><code>self_prune_light</code></td>
+<td>number</td>
+<td><code>0.22</code></td>
+<td>Light threshold below which interior buds abort (creates natural sky holes).</td>
+</tr>
+<tr>
+<td><code>trunk_lean</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Slight lean vector (e.g., willow leaning over water).</td>
+</tr>
+<tr>
+<td><code>pendulous_whips</code></td>
+<td>number</td>
+<td></td>
+<td>Adds drooping whip shoots (weeping willow, pendulous silver birch).</td>
+</tr>
+<tr>
+<td><code>whip_length</code></td>
+<td>number</td>
+<td><code>3.6</code></td>
+<td>Average whip length in meters when <code>pendulous_whips &gt; 0</code>.</td>
+</tr>
+<tr>
+<td><code>exposed_roots</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td>Exposed root tendrils flaring out at base.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="barkparams">BarkParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>style</code></td>
+<td><a href="#barkstyle">BarkStyle</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scan</code></td>
+<td>text</td>
+<td></td>
+<td>A scanned surface from <code>sylva-mesh/surfaces</code> to use in place of the drawn <code>style</code>.</td>
+</tr>
+<tr>
+<td><code>base_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Base lower-trunk linear-ish RGB albedo (0..1).</td>
+</tr>
+<tr>
+<td><code>crevice_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Secondary crevice / fissure RGB albedo.</td>
+</tr>
+<tr>
+<td><code>upper_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Upper-trunk color (e.g. coppery red upper Scots Pine or crisp white Silver Birch).</td>
+</tr>
+<tr>
+<td><code>upper_transition_t</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Height fraction where color transitions from <code>base_color</code> to <code>upper_color</code>.</td>
+</tr>
+<tr>
+<td><code>roughness</code></td>
+<td>number</td>
+<td><code>0.88</code></td>
+<td>After <code>upper_transition_t</code>.</td>
+</tr>
+<tr>
+<td><code>displacement_amp</code></td>
+<td>number</td>
+<td><code>0.018</code></td>
+<td>Vertex displacement depth in meters for macro bark relief.</td>
+</tr>
+<tr>
+<td><code>displacement_freq</code></td>
+<td>number</td>
+<td><code>10.0</code></td>
+<td>Circumferential/longitudinal furrow frequency.</td>
+</tr>
+<tr>
+<td><code>blocks</code></td>
+<td>whole number</td>
+<td><code>13</code></td>
+<td>Blocks side by side across about two metres of bark, for the <code>blocky</code> style.</td>
+</tr>
+<tr>
+<td><code>tile</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show.</td>
+</tr>
+<tr>
+<td><code>ridges</code></td>
+<td><a href="#barkridges">BarkRidges</a></td>
+<td></td>
+<td>What the <code>ridged</code> style draws.</td>
+</tr>
+<tr>
+<td><code>base_moss</code></td>
+<td>number</td>
+<td><code>0.18</code></td>
+<td>Subtle base moss tint strength.</td>
+</tr>
+<tr>
+<td><code>wood_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.56, 0.39, 0.22]</code></td>
+<td>Young wood, on the cut face of a stump.</td>
+</tr>
+<tr>
+<td><code>heart_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.40, 0.235, 0.115]</code></td>
+<td>The old wood inside it. The same colour for trees whose heartwood does not show.</td>
+</tr>
+<tr>
+<td><code>peel</code></td>
+<td>list of <a href="#peel">Peel</a></td>
+<td></td>
+<td>Bark that comes off the wood in curls, strips or plates.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="collarparams">CollarParams</h3>
+<p>The sculpted base of a tree, where roots and boughs flow into the trunk, and the collars of its other branches.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>acute</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Every branch joins its parent with the slim collar of a sharp angle, whatever its angle is.</td>
+</tr>
+<tr>
+<td><code>boughs</code></td>
+<td>true or false</td>
+<td><code>true</code></td>
+<td>Whether boughs that leave the trunk low down are sculpted into its base.</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td><a href="#collartop">CollarTop</a></td>
+<td></td>
+<td>How far up the sculpted base reaches; if absent, just past the lowest boughs.</td>
+</tr>
+<tr>
+<td><code>whole_trunk</code></td>
+<td>true or false</td>
+<td><code>true</code></td>
+<td>Whether a trunk of up to 6.5 m may be sculpted in one piece.</td>
+</tr>
+<tr>
+<td><code>flutes</code></td>
+<td><a href="#collarflutes">CollarFlutes</a></td>
+<td></td>
+<td>Twisted hollows running up the lower trunk.</td>
+</tr>
+<tr>
+<td><code>planks</code></td>
+<td><a href="#planks">Planks</a></td>
+<td></td>
+<td>Makes the roots of <code>growth.exposed_roots</code> upright walls.</td>
+</tr>
+<tr>
+<td><code>knees</code></td>
+<td><a href="#knees">Knees</a></td>
+<td></td>
+<td>Woody cones that stand up from the roots around the trunk.</td>
+</tr>
+<tr>
+<td><code>flare</code></td>
+<td>number</td>
+<td></td>
+<td>Swelling of the trunk at the ground, as a share of its radius; if absent, 0.22 of <code>growth.root_flare</code>.</td>
+</tr>
+<tr>
+<td><code>flare_decay</code></td>
+<td>number</td>
+<td><code>9.0</code></td>
+<td>How fast the swelling dies away up the trunk.</td>
+</tr>
+<tr>
+<td><code>seamless</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Above 0, the plain trunk takes over from the sculpted base without a step: it swells at the foot as the base does, and what limbs add to its width sets in over this many metres. It also stays whole where it bends over at the top.</td>
+</tr>
+<tr>
+<td><code>limbs_from</code></td>
+<td>number</td>
+<td></td>
+<td>Second-order limbs from this radius in metres up are sculpted into the base too.</td>
+</tr>
+<tr>
+<td><code>blend</code></td>
+<td>4 numbers</td>
+<td></td>
+<td>Width of the blend between bough and trunk: share of the bough's radius, share of the trunk's, least and most in metres.</td>
+</tr>
+<tr>
+<td><code>second_order</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Whether second-order branches near the trunk are sculpted into the boughs they grow on.</td>
+</tr>
+<tr>
+<td><code>upper</code></td>
+<td><a href="#collarupper">CollarUpper</a></td>
+<td></td>
+<td>A second sculpted piece round the boughs higher up.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="herbform">HerbForm</h3>
+<p>Herbs with upright stems, each ending in a head, a spike or an ear.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stems</code></td>
+<td>number</td>
+<td><code>5.0</code></td>
+<td><code>stem_count</code>: flowering stems of a grown plant.</td>
+</tr>
+<tr>
+<td><code>shoots</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td><code>shoot_count</code>: leafy shoots without flowers. Grasses have them only while they are leafy.</td>
+</tr>
+<tr>
+<td><code>shoot_length</code></td>
+<td>number</td>
+<td><code>0.15</code></td>
+<td>Length of a leafy shoot in metres.</td>
+</tr>
+<tr>
+<td><code>lean</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>Lean of the outermost stems of a tuft in radians.</td>
+</tr>
+<tr>
+<td><code>bristles</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Stiff hairs per square centimetre of stem.</td>
+</tr>
+<tr>
+<td><code>seasons</code></td>
+<td>[<a href="#herbstage">HerbStage</a>; 4]</td>
+<td><code>["leafy", "bloom", "ripe", "dead"]</code></td>
+<td>Spring, summer, autumn and winter.</td>
+</tr>
+<tr>
+<td><code>winter_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Leaves in winter, if they differ from the summer's.</td>
+</tr>
+<tr>
+<td><code>dry_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.36, 0.26, 0.12]</code></td>
+<td>Stems and flowers once dry.</td>
+</tr>
+<tr>
+<td><code>leaf</code></td>
+<td><a href="#herbleaf">HerbLeaf</a></td>
+<td></td>
+<td>Leaves; their length and width are in <code>[foliage]</code>.</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td><a href="#herbhead">HerbHead</a></td>
+<td></td>
+<td>A head: a disc of tiny florets with rays around it and green bracts behind</td>
+</tr>
+<tr>
+<td><code>spike</code></td>
+<td><a href="#herbspike">HerbSpike</a></td>
+<td></td>
+<td>A spike of flowers in whorls</td>
+</tr>
+<tr>
+<td><code>ear</code></td>
+<td><a href="#herbear">HerbEar</a></td>
+<td></td>
+<td>An ear: spikelets in two ranks</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbform">ForbForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seasons</code></td>
+<td>[<a href="#herbstage">HerbStage</a>; 4]</td>
+<td><code>["leafy", "bloom", "ripe", "dead"]</code></td>
+<td>Spring, summer, autumn and winter.</td>
+</tr>
+<tr>
+<td><code>dry_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.36, 0.26, 0.12]</code></td>
+<td>Colour of dry leaves and stems, and how dry they are when the fruit is ripe.</td>
+</tr>
+<tr>
+<td><code>ripe_dry</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>After <code>dry_color</code>.</td>
+</tr>
+<tr>
+<td><code>foot</code></td>
+<td>number</td>
+<td><code>0.05</code></td>
+<td><code>foot_radius</code>: radius of the ground that the shoots and stems stand on.</td>
+</tr>
+<tr>
+<td><code>lee</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far all stems and shoots lean the same way, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>runners</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.001]</code></td>
+<td>Creeping stems on the ground: how many, and their radius.</td>
+</tr>
+<tr>
+<td><code>veins</code></td>
+<td>3 numbers</td>
+<td><code>[5.2, 1.0, 1.0]</code></td>
+<td>Side veins drawn on the leaves: pairs, how much they lean forward, and their strength.</td>
+</tr>
+<tr>
+<td><code>leaf</code></td>
+<td>named tables of <a href="#forbleaf">ForbLeaf</a></td>
+<td></td>
+<td>A leaf</td>
+</tr>
+<tr>
+<td><code>bloom</code></td>
+<td>named tables of <a href="#forbbloom">ForbBloom</a></td>
+<td></td>
+<td>A flower, bud or fruit, with its foot at the origin.</td>
+</tr>
+<tr>
+<td><code>tuft</code></td>
+<td>list of <a href="#forbtuft">ForbTuft</a></td>
+<td></td>
+<td>Shoots whose leaves all come from the ground.</td>
+</tr>
+<tr>
+<td><code>stem</code></td>
+<td>list of <a href="#forbstem">ForbStem</a></td>
+<td></td>
+<td>Stems of one kind.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="crownparams">CrownParams</h3>
+<p>The crown of an <code>excurrent</code> tree. Rings and limbs per ring, the bluntness of the top and the lift of the limbs' ends are in <code>conifer</code>. A <code>tiered</code> crown uses none of the other fields.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>habit</code></td>
+<td><a href="#crownhabit">CrownHabit</a></td>
+<td><code>"tiered"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>rise</code></td>
+<td>2 numbers</td>
+<td><code>[10.0, 50.0]</code></td>
+<td>Angle above level at which the lowest and the highest limbs of a full-grown tree leave the trunk, in degrees.</td>
+</tr>
+<tr>
+<td><code>widest</code></td>
+<td>number</td>
+<td><code>0.35</code></td>
+<td>Where the crown is widest, as a share of its own height.</td>
+</tr>
+<tr>
+<td><code>bare_when_young</code></td>
+<td>number</td>
+<td><code>0.05</code></td>
+<td>Share of a young tree's trunk that has no limbs; <code>conifer.bare_lower_fraction</code> is that of a full-grown one.</td>
+</tr>
+<tr>
+<td><code>cushion</code></td>
+<td>number</td>
+<td><code>0.30</code></td>
+<td>Radius of a cushion of foliage in an <code>open</code> crown, as a share of the length of the limb that carries it.</td>
+</tr>
+<tr>
+<td><code>needles</code></td>
+<td><a href="#needleform">NeedleForm</a></td>
+<td></td>
+<td>Needles and scale leaves of conifer twigs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cushionparams">CushionParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>domes</code></td>
+<td>whole number</td>
+<td><code>4</code></td>
+<td>The most domes that a grown cushion has merged from.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td><code>0.0044</code></td>
+<td>Distance between neighbouring shoots in metres.</td>
+</tr>
+<tr>
+<td><code>leaves</code></td>
+<td>whole number</td>
+<td><code>26</code></td>
+<td>Leaves on the part of a shoot that shows.</td>
+</tr>
+<tr>
+<td><code>splay</code></td>
+<td>number</td>
+<td><code>0.95</code></td>
+<td>How far the lowest leaves lean away from the shoot, in radians.</td>
+</tr>
+<tr>
+<td><code>curl</code></td>
+<td>number</td>
+<td><code>0.7</code></td>
+<td>How far a leaf bends outward over its length, in radians.</td>
+</tr>
+<tr>
+<td><code>channel</code></td>
+<td>number</td>
+<td><code>1.4</code></td>
+<td>How steeply the leaf margins are raised: 0 is a flat leaf, 1 a right-angled channel, more is nearly a tube.</td>
+</tr>
+<tr>
+<td><code>tip_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.52, 0.61, 0.32]</code></td>
+<td>Colour of the leaf points; the rest of the leaf has the season's.</td>
+</tr>
+<tr>
+<td><code>capsules</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Spore capsules on a grown cushion; <code>individuals</code> may give a range.</td>
+</tr>
+<tr>
+<td><code>stalk_length</code></td>
+<td>number</td>
+<td><code>0.013</code></td>
+<td>Length of a capsule's stalk in metres.</td>
+</tr>
+<tr>
+<td><code>capsule_length</code></td>
+<td>number</td>
+<td><code>0.00175</code></td>
+<td>Length of a capsule in metres.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="funnelparams">FunnelParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>[whole number; 2]</td>
+<td><code>[4, 8]</code></td>
+<td>Fewest and most mushrooms in a group.</td>
+</tr>
+<tr>
+<td><code>cap_diameter</code></td>
+<td>number</td>
+<td><code>0.055</code></td>
+<td>Width of a grown cap in metres; <code>individuals</code> may give a range.</td>
+</tr>
+<tr>
+<td><code>stem_diameter</code></td>
+<td>number</td>
+<td><code>0.012</code></td>
+<td>Thickness of a grown stem in metres; <code>individuals</code> may give a range.</td>
+</tr>
+<tr>
+<td><code>hollow</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Depth of the hollow in a grown cap: 0 is flat, 1 a funnel.</td>
+</tr>
+<tr>
+<td><code>wave</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>How strongly the rim of a grown cap is waved and lobed: 0 is a plain circle.</td>
+</tr>
+<tr>
+<td><code>ridge_spacing</code></td>
+<td>number</td>
+<td><code>0.0013</code></td>
+<td>Distance between neighbouring ridges in metres. A ridge forks where the cap widens beyond that.</td>
+</tr>
+<tr>
+<td><code>ridge_height</code></td>
+<td>number</td>
+<td><code>0.0010</code></td>
+<td>Height of the ridges in metres.</td>
+</tr>
+<tr>
+<td><code>ridge_run</code></td>
+<td>number</td>
+<td><code>0.45</code></td>
+<td>How far the ridges run down the stem, as a share of its length.</td>
+</tr>
+<tr>
+<td><code>ridge_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.86, 0.52, 0.14]</code></td>
+<td>Colour of the ridges.</td>
+</tr>
+<tr>
+<td><code>foot_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.72, 0.58, 0.28]</code></td>
+<td>Colour of the stem's foot.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="caneform">CaneForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>culms</code></td>
+<td>whole number</td>
+<td><code>16</code></td>
+<td>Culms of a grown stand.</td>
+</tr>
+<tr>
+<td><code>internode</code></td>
+<td>number</td>
+<td><code>0.38</code></td>
+<td>Length of the longest internode of a grown culm, in metres.</td>
+</tr>
+<tr>
+<td><code>branches</code></td>
+<td>whole number</td>
+<td><code>2</code></td>
+<td>Branches at a joint; the first is the strongest.</td>
+</tr>
+<tr>
+<td><code>branch_length</code></td>
+<td>number</td>
+<td><code>1.5</code></td>
+<td>Length of the longest leafy branches, in metres.</td>
+</tr>
+<tr>
+<td><code>nod</code></td>
+<td>number</td>
+<td><code>1.1</code></td>
+<td>How far the top of a culm bends over, in radians.</td>
+</tr>
+<tr>
+<td><code>groove</code></td>
+<td>number</td>
+<td><code>0.13</code></td>
+<td>Depth of the hollow that runs up a culm above each branched joint, as a share of its radius.</td>
+</tr>
+<tr>
+<td><code>bloom</code></td>
+<td>number</td>
+<td><code>0.75</code></td>
+<td>Strength of the white ring under the joints of young culms, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td><code>[0.075, 0.150, 0.040]</code></td>
+<td>Colour of grown culms, and of this year's.</td>
+</tr>
+<tr>
+<td><code>fresh_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.047, 0.130, 0.046]</code></td>
+<td>After <code>color</code>.</td>
+</tr>
+<tr>
+<td><code>aged</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>Share of the culms that are old and have changed colour.</td>
+</tr>
+<tr>
+<td><code>aged_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.34, 0.27, 0.075]</code></td>
+<td>Colour of old culms.</td>
+</tr>
+<tr>
+<td><code>sheaths</code></td>
+<td>whole number</td>
+<td><code>4</code></td>
+<td>Joints from the ground up that may still wear their dry sheath.</td>
+</tr>
+<tr>
+<td><code>sheath_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.44, 0.34, 0.19]</code></td>
+<td>Colour of dry sheaths, and of the ground under the blotches of fresh ones.</td>
+</tr>
+<tr>
+<td><code>blotches</code></td>
+<td>number</td>
+<td><code>0.7</code></td>
+<td>How much of the sheaths of new shoots is covered by dark blotches, 0 to 1.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tussockform">TussockForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shoots</code></td>
+<td>whole number</td>
+<td><code>420</code></td>
+<td>Leafy shoots of a grown clump, with nine blades each.</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>Radius of the ground that the shoots stand on, as a share of <code>growth.crown_radius</code>.</td>
+</tr>
+<tr>
+<td><code>weep</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>How far the blades bend over: 1 weeps to the ground, 0.5 stands up.</td>
+</tr>
+<tr>
+<td><code>dead</code></td>
+<td>number</td>
+<td><code>0.15</code></td>
+<td>Share of the shoots that are dry and hang round the foot.</td>
+</tr>
+<tr>
+<td><code>canes</code></td>
+<td>whole number</td>
+<td><code>26</code></td>
+<td>Canes with plumes on a grown clump.</td>
+</tr>
+<tr>
+<td><code>plume_length</code></td>
+<td>number</td>
+<td><code>0.65</code></td>
+<td>Length of a plume in metres.</td>
+</tr>
+<tr>
+<td><code>plume_open</code></td>
+<td>number</td>
+<td><code>0.46</code></td>
+<td>How far the plume's branches stand off its axis when fully open, in radians.</td>
+</tr>
+<tr>
+<td><code>nod</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>How far a cane and its plume lean over at the top, in radians.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fernform">FernForm</h3>
+<p>Lengths are in metres, angles in radians. A frond is a bare stalk and a blade; the blade's side branches are its pinnae, and theirs are the pinnules.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stand</code></td>
+<td><a href="#fernstand">FernStand</a></td>
+<td><code>"colony"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fronds</code></td>
+<td>number</td>
+<td><code>16.0</code></td>
+<td>Living fronds of a grown plant.</td>
+</tr>
+<tr>
+<td><code>skirt</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Dead fronds that hang around the trunk.</td>
+</tr>
+<tr>
+<td><code>croziers</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Fronds still rolled up: a crown's number in spring, a colony's share of its fronds in spring.</td>
+</tr>
+<tr>
+<td><code>rise</code></td>
+<td>number</td>
+<td><code>1.42</code></td>
+<td>How steeply a frond leaves its foot.</td>
+</tr>
+<tr>
+<td><code>nod</code></td>
+<td>number</td>
+<td><code>0.9</code></td>
+<td>How far it bends back where the blade begins.</td>
+</tr>
+<tr>
+<td><code>droop</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>How far it arches over between foot and tip.</td>
+</tr>
+<tr>
+<td><code>stalk</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Bare stalk, as a share of the frond.</td>
+</tr>
+<tr>
+<td><code>stalk_radius</code></td>
+<td>number</td>
+<td><code>0.0028</code></td>
+<td>Radius of the stalk near its foot.</td>
+</tr>
+<tr>
+<td><code>stalk_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.16, 0.20, 0.05]</code></td>
+<td>After <code>stalk_radius</code>.</td>
+</tr>
+<tr>
+<td><code>rachis_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.16, 0.20, 0.05]</code></td>
+<td>Midribs of the blade.</td>
+</tr>
+<tr>
+<td><code>hair_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.30, 0.17, 0.06]</code></td>
+<td>Hairs on young fronds and on the feet of old ones.</td>
+</tr>
+<tr>
+<td><code>pinna</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Longest pinna, as a share of the blade.</td>
+</tr>
+<tr>
+<td><code>widest</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Where along the blade the pinnae are longest, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>foot</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Length of the lowest pinnae, as a share of the longest.</td>
+</tr>
+<tr>
+<td><code>tip</code></td>
+<td>number</td>
+<td><code>1.05</code></td>
+<td>How long the blade stays wide on its way to the tip: 1 tapers evenly, more is blunter.</td>
+</tr>
+<tr>
+<td><code>lowest</code></td>
+<td>number</td>
+<td><code>0.2</code></td>
+<td>How much the lowest pinnae outgrow the others.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>Distance between pinnae, as a share of their length.</td>
+</tr>
+<tr>
+<td><code>lean</code></td>
+<td>number</td>
+<td><code>0.45</code></td>
+<td>How far pinnae and pinnules lean toward the tip.</td>
+</tr>
+<tr>
+<td><code>pinna_tip</code></td>
+<td>number</td>
+<td><code>1.5</code></td>
+<td>The same as <code>tip</code>, for a pinna.</td>
+</tr>
+<tr>
+<td><code>pinnule</code></td>
+<td>2 numbers</td>
+<td><code>[0.14, 0.25]</code></td>
+<td>Pinnule length as a share of its pinna: on short pinnae, and on the longest.</td>
+</tr>
+<tr>
+<td><code>divided_from</code></td>
+<td>number</td>
+<td><code>0.042</code></td>
+<td>Pinnules longer than this carry leaflets of their own; shorter ones are lobed.</td>
+</tr>
+<tr>
+<td><code>leaflet</code></td>
+<td>2 numbers</td>
+<td><code>[0.024, 0.0055]</code></td>
+<td>Length and width of the largest leaflet without lobes. Lobes are as wide.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="broadleafform">BroadleafForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crown</code></td>
+<td><a href="#crownform">CrownForm</a></td>
+<td></td>
+<td>Lengths are shares of the tree's height or of its crown's radius.</td>
+</tr>
+<tr>
+<td><code>twig</code></td>
+<td><a href="#twigform">TwigForm</a></td>
+<td></td>
+<td>Slender or hanging twigs with leaves all along them; if absent, crooked ones with leaves bunched at their ends.</td>
+</tr>
+<tr>
+<td><code>leaf</code></td>
+<td><a href="#leafform">LeafForm</a></td>
+<td></td>
+<td>The leaves of <code>twig</code>.</td>
+</tr>
+<tr>
+<td><code>fruit</code></td>
+<td>list of <a href="#fruitform">FruitForm</a></td>
+<td></td>
+<td>Flowers and fruit of <code>twig</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shrubparams">ShrubParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>habit</code></td>
+<td><a href="#shrubhabit">ShrubHabit</a></td>
+<td><code>"mound"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>canes</code></td>
+<td><a href="#shrubcanes">ShrubCanes</a></td>
+<td></td>
+<td>Canes from one root</td>
+</tr>
+<tr>
+<td><code>cone</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>0: the mound is a dome; 1: a cone.</td>
+</tr>
+<tr>
+<td><code>stems</code></td>
+<td>number</td>
+<td><code>5.0</code></td>
+<td>Stems that rise from the ground, for each plant.</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>number</td>
+<td><code>0.10</code></td>
+<td>Radius of the patch of ground they rise from, in metres.</td>
+</tr>
+<tr>
+<td><code>fork</code></td>
+<td>number</td>
+<td><code>0.60</code></td>
+<td>Distance from a fork to the shoots it feeds, relative to how far those spread: small for narrow, late forks.</td>
+</tr>
+<tr>
+<td><code>shreds</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far old bark hangs off in strips, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>clipped</code></td>
+<td><a href="#clippedrow">ClippedRow</a></td>
+<td></td>
+<td>Clipped to a box instead of growing into a mound.</td>
+</tr>
+<tr>
+<td><code>heaps</code></td>
+<td>whole number</td>
+<td><code>22</code></td>
+<td>Heaps of foliage that make up a mound.</td>
+</tr>
+<tr>
+<td><code>apart</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>0: they merge into one mass; 1: they stand apart with gaps between them.</td>
+</tr>
+<tr>
+<td><code>uneven</code></td>
+<td>number</td>
+<td><code>0.6</code></td>
+<td>How unevenly far they reach, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>tall</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Height of a heap over its width.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td><code>0.10</code></td>
+<td>Distance between neighbouring shoots on the crown's surface, in metres.</td>
+</tr>
+<tr>
+<td><code>upright</code></td>
+<td>number</td>
+<td><code>0.45</code></td>
+<td>How far shoots turn from the crown's surface to the sky, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>inside</code></td>
+<td>number</td>
+<td><code>0.2</code></td>
+<td>Share of the shoots that stand inside the crown.</td>
+</tr>
+<tr>
+<td><code>shoot_radius</code></td>
+<td>number</td>
+<td><code>0.0025</code></td>
+<td>Radius of a shoot at its foot, in metres.</td>
+</tr>
+<tr>
+<td><code>side_shoots</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td>Side shoots of one twig.</td>
+</tr>
+<tr>
+<td><code>internode</code></td>
+<td>number</td>
+<td><code>0.012</code></td>
+<td>Distance between neighbouring leaf pairs or tufts, in metres.</td>
+</tr>
+<tr>
+<td><code>leaves</code></td>
+<td><a href="#leaforder">LeafOrder</a></td>
+<td><code>"opposite"</code></td>
+<td>After <code>internode</code>.</td>
+</tr>
+<tr>
+<td><code>leaf</code></td>
+<td><a href="#leafform">LeafForm</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>fresh_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.24, 0.32, 0.08]</code></td>
+<td>Colour of the newest leaves.</td>
+</tr>
+<tr>
+<td><code>flush</code></td>
+<td>4 numbers</td>
+<td><code>[0.8, 0.3, 0.0, 0.0]</code></td>
+<td>How much new growth shows in spring, summer, autumn and winter, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>winter_droop</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far the leaves of a rosette hang in winter, in radians.</td>
+</tr>
+<tr>
+<td><code>flowers</code></td>
+<td><a href="#shrubflowers">ShrubFlowers</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>spray</code></td>
+<td><a href="#shrubspray">ShrubSpray</a></td>
+<td></td>
+<td>Leaves along a shoot</td>
+</tr>
+<tr>
+<td><code>compound</code></td>
+<td><a href="#compoundleaf">CompoundLeaf</a></td>
+<td></td>
+<td>A leaf made of leaflets</td>
+</tr>
+<tr>
+<td><code>ribbed</code></td>
+<td><a href="#ribbedblade">RibbedBlade</a></td>
+<td></td>
+<td>A blade built from the strips between its side veins: it can have holes beside the midrib, be cut from the edge, or carry coloured veins and blotches</td>
+</tr>
+<tr>
+<td><code>aged_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour that the oldest leaves of a shoot turn to, some more than others.</td>
+</tr>
+<tr>
+<td><code>leafy</code></td>
+<td>4 numbers</td>
+<td><code>[1.0; 4]</code></td>
+<td>Share of the leaves that are on the plant in spring, summer, autumn and winter.</td>
+</tr>
+<tr>
+<td><code>old_wood</code></td>
+<td>number</td>
+<td><code>5.0</code></td>
+<td>Wood this many times as thick as a shoot has the colour of old bark.</td>
+</tr>
+<tr>
+<td><code>bears</code></td>
+<td>list of <a href="#shrubbears">ShrubBears</a></td>
+<td></td>
+<td>Flowers or fruits that a shrub bears in some seasons</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="vineform">VineForm</h3>
+<p>What sets one vine apart from another. Leaf and flower sizes in metres can also be drawn per plant: <code>individuals</code> takes <code>petiole_length</code>, <code>whole_leaf_length</code>, <code>chain_length</code>, <code>flower_length</code>, <code>pod_length</code> and <code>fruit_diameter</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>support</code></td>
+<td>true or false</td>
+<td><code>true</code></td>
+<td>Adds a plain wall, as a part of its own, for the vine to hang on. Off for games that bring their own.</td>
+</tr>
+<tr>
+<td><code>habit</code></td>
+<td><a href="#vinehabit">VineHabit</a></td>
+<td><code>"cling"</code></td>
+<td>After <code>support</code>.</td>
+</tr>
+<tr>
+<td><code>stems</code></td>
+<td>whole number</td>
+<td><code>6</code></td>
+<td>Stems that rise from the ground.</td>
+</tr>
+<tr>
+<td><code>cover</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>How thickly leaves cover the plant; 1 hides nearly all of the wall behind a creeper.</td>
+</tr>
+<tr>
+<td><code>lobing</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Depth of the bays between the lobes of an undivided leaf, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>pale_veins</code></td>
+<td>number</td>
+<td><code>0.2</code></td>
+<td>How much of a pale colour the veins of an undivided leaf have, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>petiole</code></td>
+<td>number</td>
+<td><code>0.04</code></td>
+<td>Length of the stalk of an undivided leaf, in metres.</td>
+</tr>
+<tr>
+<td><code>rootlets</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Fur of clinging rootlets on old stems, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>bushy_shoots</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Stiff shoots with unlobed leaves and round flower heads that a grown creeper bears at its top.</td>
+</tr>
+<tr>
+<td><code>berry</code></td>
+<td>number</td>
+<td><code>0.0075</code></td>
+<td>Diameter of the berries on those shoots, in metres.</td>
+</tr>
+<tr>
+<td><code>leaflets</code></td>
+<td>[whole number; 2]</td>
+<td><code>[9, 13]</code></td>
+<td>Fewest and most leaflets of a divided leaf; always an odd number.</td>
+</tr>
+<tr>
+<td><code>whole_leaf</code></td>
+<td>number</td>
+<td><code>0.26</code></td>
+<td>Length of a divided leaf with its stalk, in metres. <code>foliage.leaf_length</code> is that of a leaflet.</td>
+</tr>
+<tr>
+<td><code>twist</code></td>
+<td>number</td>
+<td><code>1.6</code></td>
+<td>Turns per metre of twining stems, counter-clockwise seen from above; below 0 clockwise.</td>
+</tr>
+<tr>
+<td><code>chains</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Hanging flower chains per metre of branch.</td>
+</tr>
+<tr>
+<td><code>summer_chains</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Share of the chains that open once more in summer.</td>
+</tr>
+<tr>
+<td><code>chain</code></td>
+<td>number</td>
+<td><code>0.24</code></td>
+<td>Length of a flower chain, of a flower and of a pod, in metres.</td>
+</tr>
+<tr>
+<td><code>flower</code></td>
+<td>number</td>
+<td><code>0.0235</code></td>
+<td>After <code>chain</code>.</td>
+</tr>
+<tr>
+<td><code>pod</code></td>
+<td>number</td>
+<td><code>0.125</code></td>
+<td>After <code>chain</code>.</td>
+</tr>
+<tr>
+<td><code>bud_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.24, 0.05, 0.36]</code></td>
+<td>Colour of closed flower buds. Open flowers have <code>accent_color</code>, paler above and deeper below.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rosetteparams">RosetteParams</h3>
+<p><code>foliage.leaf_length</code> and <code>leaf_width</code> are those of the longest leaf of a grown plant, <code>growth.height</code> is its height without flowers, and <code>growth.crown_radius</code> how far its offsets reach. Pairs hold a value for the youngest leaf, in the middle, and one for the oldest, at the rim. Angles are in degrees.  <code>[individuals]</code> may name <code>leaf_count</code>, <code>offset_count</code>, <code>tooth_length</code>, <code>tooth_spacing</code>, <code>end_spine_length</code>, <code>flower_stalk_length</code>, <code>flowers_per_stalk</code> and <code>flower_length</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leaves</code></td>
+<td>number</td>
+<td><code>40.0</code></td>
+<td>Leaves of a grown plant.</td>
+</tr>
+<tr>
+<td><code>matures</code></td>
+<td>number</td>
+<td><code>2.0</code></td>
+<td>How early a leaf is full-grown: 1 = evenly toward the rim, higher = sooner.</td>
+</tr>
+<tr>
+<td><code>rise</code></td>
+<td>2 numbers</td>
+<td><code>[85.0, 5.0]</code></td>
+<td>Angle above the horizon at which a leaf leaves the stem.</td>
+</tr>
+<tr>
+<td><code>upright</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Below 1 more leaves lie low, above 1 more stand upright.</td>
+</tr>
+<tr>
+<td><code>curl</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.0]</code></td>
+<td>How far a leaf curves upward over its length; negative sags.</td>
+</tr>
+<tr>
+<td><code>hollow</code></td>
+<td>2 numbers</td>
+<td><code>[90.0, 40.0]</code></td>
+<td>How far the cross-section of a leaf closes: 0 = flat, 180 = half a pipe.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>3 numbers</td>
+<td><code>[0.6, 1.0, 0.9]</code></td>
+<td>Length of the youngest, a full-grown and the oldest leaf, as shares of the longest.</td>
+</tr>
+<tr>
+<td><code>bud_width</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Width of the youngest leaves in relation to their length, against 1 at the rim.</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td>list of 2 numbers</td>
+<td><code>[[0.0, 0.7], [0.5, 1.0], [0.9, 0.35], [1.0, 0.03]]</code></td>
+<td>Width along a leaf: place from foot to tip, share of its full width.</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td>list of 2 numbers</td>
+<td><code>[[0.0, 0.4], [0.5, 0.2], [1.0, 0.04]]</code></td>
+<td>Thickness along a leaf: place from foot to tip, share of its full width.</td>
+</tr>
+<tr>
+<td><code>edge</code></td>
+<td>number</td>
+<td><code>0.8</code></td>
+<td>How sharp the margins are: 0.5 = round, 1 = an edge.</td>
+</tr>
+<tr>
+<td><code>keel</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>How far the lower side is drawn out into a keel toward the tip, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>uneven</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>How much leaves differ from a perfect spiral, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>bud_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.25, 0.40, 0.30]</code></td>
+<td>Colour of the youngest leaves.</td>
+</tr>
+<tr>
+<td><code>old_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.22, 0.30, 0.20]</code></td>
+<td>Colour of the oldest living leaves.</td>
+</tr>
+<tr>
+<td><code>edge_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.30, 0.36, 0.30]</code></td>
+<td>Colour of the margins, and how strongly it shows, 0 to 1. Sun and cold of autumn and winter bring it out.</td>
+</tr>
+<tr>
+<td><code>blush</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>After <code>edge_color</code>.</td>
+</tr>
+<tr>
+<td><code>tip_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.20, 0.12, 0.08]</code></td>
+<td>Colour of the last bit of a leaf, and where that begins.</td>
+</tr>
+<tr>
+<td><code>tip_from</code></td>
+<td>number</td>
+<td><code>0.98</code></td>
+<td>After <code>tip_color</code>.</td>
+</tr>
+<tr>
+<td><code>foot</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Brightness of a leaf's foot.</td>
+</tr>
+<tr>
+<td><code>bloom</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Powdery wax: how much its rubbed and thick patches show, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>fibres</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Fibres along the leaf and pale bands across it, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>prints</code></td>
+<td>list of 2 numbers</td>
+<td></td>
+<td>Outlines of neighbours pressed into a leaf in the bud: how much further out the neighbour stood, as a share of the leaf's length, and how far beside it, in half widths.</td>
+</tr>
+<tr>
+<td><code>dry</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Dry leaves left below the living ones.</td>
+</tr>
+<tr>
+<td><code>teeth</code></td>
+<td><a href="#toothparams">ToothParams</a></td>
+<td></td>
+<td>Hooked teeth along the margins, in <code>accent_color</code>.</td>
+</tr>
+<tr>
+<td><code>end_spine</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Length in metres of the spine that ends a leaf, in <code>accent_color</code>; 0 = none.</td>
+</tr>
+<tr>
+<td><code>seedling</code></td>
+<td><a href="#seedlingparams">SeedlingParams</a></td>
+<td></td>
+<td>What sets the smallest plant apart from a grown one; ages between are in between.</td>
+</tr>
+<tr>
+<td><code>offsets</code></td>
+<td><a href="#offsetparams">OffsetParams</a></td>
+<td></td>
+<td>Small rosettes round a grown plant.</td>
+</tr>
+<tr>
+<td><code>flowers</code></td>
+<td><a href="#flowerstalkparams">FlowerStalkParams</a></td>
+<td></td>
+<td>Stalks bent over at the top, with hanging bells in <code>accent_color</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="assemblyform">AssemblyForm</h3>
+<p>The first part is the plant itself. It stands at the origin and grows straight up.  Lengths are in metres, angles in degrees. A part grows from its foot along its own axis, and its upper side is the one that faces the axis of the part it grows on. <code>[individuals]</code> may name <code>&lt;part&gt;_length</code>, <code>&lt;part&gt;_width</code> and <code>&lt;part&gt;_count</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>veins</code></td>
+<td><a href="#veinstyle">VeinStyle</a></td>
+<td></td>
+<td>Pattern of the leaves' texture.</td>
+</tr>
+<tr>
+<td><code>seedling</code></td>
+<td>number</td>
+<td></td>
+<td>Size of the smallest plant against a grown one; ages between are in between.</td>
+</tr>
+<tr>
+<td><code>part</code></td>
+<td>list of <a href="#partform">PartForm</a></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="palmform">PalmForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blade</code></td>
+<td><a href="#palmblade">PalmBlade</a></td>
+<td><code>"feather"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>leaves</code></td>
+<td>number</td>
+<td><code>30.0</code></td>
+<td>Green leaves in a grown crown: <code>green_fronds</code>.</td>
+</tr>
+<tr>
+<td><code>petiole_length</code></td>
+<td>number</td>
+<td><code>0.8</code></td>
+<td>Bare stalk of a leaf in metres: <code>petiole_length</code>.</td>
+</tr>
+<tr>
+<td><code>blade_length</code></td>
+<td>number</td>
+<td><code>3.2</code></td>
+<td>Leaf without its stalk in metres: <code>blade_length</code>.</td>
+</tr>
+<tr>
+<td><code>blade_width</code></td>
+<td>number</td>
+<td><code>1.1</code></td>
+<td>Width of a fan in metres: <code>blade_width</code>.</td>
+</tr>
+<tr>
+<td><code>leaflet_pairs</code></td>
+<td>number</td>
+<td><code>80.0</code></td>
+<td>Pairs of leaflets along a feather: <code>leaflet_pairs</code>.</td>
+</tr>
+<tr>
+<td><code>leaflet_fold</code></td>
+<td>number</td>
+<td><code>0.2</code></td>
+<td>How far leaflets are folded along their midrib: above 0 like a V, below 0 like a roof.</td>
+</tr>
+<tr>
+<td><code>droop</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>How far leaflets, or the ends of a fan's segments, hang: 0 = stiff, 1 = limp.</td>
+</tr>
+<tr>
+<td><code>bristly</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>0 = leaflets evenly spaced in one plane, 1 = in groups that point different ways.</td>
+</tr>
+<tr>
+<td><code>thorns</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Longest spine in metres: the lowest leaflets of a feather, or teeth along the stalk of a fan. 0 = none.</td>
+</tr>
+<tr>
+<td><code>threads</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>White threads that hang from the splits of a fan; old plants keep few.</td>
+</tr>
+<tr>
+<td><code>rise_deg</code></td>
+<td>2 numbers</td>
+<td><code>[80.0, -30.0]</code></td>
+<td>Angle above the horizon at which the youngest and the oldest green leaves leave the trunk, in degrees.</td>
+</tr>
+<tr>
+<td><code>sag</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>How far a level leaf bends down under its own weight, in radians.</td>
+</tr>
+<tr>
+<td><code>stalk_width</code></td>
+<td>2 numbers</td>
+<td><code>[0.14, 0.045]</code></td>
+<td>Width of a leaf's stalk in metres, where it clasps the trunk and halfway to the blade.</td>
+</tr>
+<tr>
+<td><code>stalk_color</code></td>
+<td>[3 numbers; 2]</td>
+<td><code>[[0.20, 0.17, 0.06], [0.19, 0.21, 0.06]]</code></td>
+<td>Colour of the stalk, at its foot and further on.</td>
+</tr>
+<tr>
+<td><code>crown_depth</code></td>
+<td>number</td>
+<td><code>0.6</code></td>
+<td>Height of trunk that carries the green leaves, in metres.</td>
+</tr>
+<tr>
+<td><code>dead_leaves</code></td>
+<td>number</td>
+<td><code>2.0</code></td>
+<td>Dry leaves that still hang.</td>
+</tr>
+<tr>
+<td><code>skirt_length</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>Height of trunk that the dry leaves hang from, in metres: <code>skirt_length</code>.</td>
+</tr>
+<tr>
+<td><code>boot_share</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Share of the trunk, from the crown down, that still wears the stubs of old leaves: <code>boot_share</code>.</td>
+</tr>
+<tr>
+<td><code>boot_size</code></td>
+<td>2 numbers</td>
+<td><code>[0.15, 0.15]</code></td>
+<td>Width and length of a stub in metres.</td>
+</tr>
+<tr>
+<td><code>boot_split</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Whether stubs split in two as the trunk thickens.</td>
+</tr>
+<tr>
+<td><code>fibre</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Pieces of brown fibre around the leaf bases.</td>
+</tr>
+<tr>
+<td><code>ring_spacing</code></td>
+<td>number</td>
+<td><code>0.07</code></td>
+<td>Distance between leaf scars on the bare trunk, in metres.</td>
+</tr>
+<tr>
+<td><code>taper</code></td>
+<td>number</td>
+<td><code>0.8</code></td>
+<td>Thickness of the trunk under the crown, as a share of that lower down.</td>
+</tr>
+<tr>
+<td><code>foot</code></td>
+<td>number</td>
+<td><code>1.3</code></td>
+<td>Thickness of the trunk at the ground, as a multiple of that above the swelling.</td>
+</tr>
+<tr>
+<td><code>foot_height</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Height of that swelling in metres.</td>
+</tr>
+<tr>
+<td><code>fruit</code></td>
+<td><a href="#palmfruit">PalmFruit</a></td>
+<td></td>
+<td>The branched clusters that bear flowers and then fruit.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="foliageparams">FoliageParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leaf_shape</code></td>
+<td><a href="#leafshape">LeafShape</a></td>
+<td><code>"oak_lobed"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>scan</code></td>
+<td>text</td>
+<td></td>
+<td>Scanned leaves from <code>sylva-mesh/surfaces</code> to use in place of the drawn <code>leaf_shape</code>.</td>
+</tr>
+<tr>
+<td><code>deciduous</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Whether this species sheds leaves in winter (false for evergreen conifers).</td>
+</tr>
+<tr>
+<td><code>prototype_count</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Number of unique Synthetic Silviculture twig/spray prototypes (16..24 recommended).</td>
+</tr>
+<tr>
+<td><code>leaves_per_prototype</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Leaves or needle clusters per twig prototype; for <code>excurrent</code> trees, needles per metre of shoot.</td>
+</tr>
+<tr>
+<td><code>leaf_length</code></td>
+<td>number</td>
+<td><code>0.08</code></td>
+<td>Individual leaf/needle length in meters.</td>
+</tr>
+<tr>
+<td><code>leaf_width</code></td>
+<td>number</td>
+<td><code>0.04</code></td>
+<td>Individual leaf width in meters.</td>
+</tr>
+<tr>
+<td><code>twig_length</code></td>
+<td>number</td>
+<td><code>0.30</code></td>
+<td>Prototype twig overall length in meters.</td>
+</tr>
+<tr>
+<td><code>twig_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Bark of the youngest wood; the upper bark colour if absent.</td>
+</tr>
+<tr>
+<td><code>canopy_density</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Instance density multiplier across terminal sockets.</td>
+</tr>
+<tr>
+<td><code>summer_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.22, 0.36, 0.14]</code></td>
+<td>Base summer foliage RGB.</td>
+</tr>
+<tr>
+<td><code>spring_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.28, 0.44, 0.16]</code></td>
+<td>Spring fresh-shoot RGB.</td>
+</tr>
+<tr>
+<td><code>autumn_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.42, 0.24, 0.08]</code></td>
+<td>Autumn senescence RGB.</td>
+</tr>
+<tr>
+<td><code>sss_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.36, 0.52, 0.18]</code></td>
+<td>Backlit subsurface scattering tint RGB.</td>
+</tr>
+<tr>
+<td><code>roughness</code></td>
+<td>number</td>
+<td><code>0.52</code></td>
+<td>After <code>sss_color</code>.</td>
+</tr>
+<tr>
+<td><code>cone_chance</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Optional cone count ratio on conifer shoots (0 = none).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="coniferparams">ConiferParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whorl_tiers</code></td>
+<td>whole number</td>
+<td></td>
+<td>Number of vertical whorl tiers along the live crown.</td>
+</tr>
+<tr>
+<td><code>branches_per_whorl</code></td>
+<td>whole number</td>
+<td></td>
+<td>Branches per whorl (base count, jittered ±1).</td>
+</tr>
+<tr>
+<td><code>crown_shape</code></td>
+<td>number</td>
+<td></td>
+<td>Envelope shape exponent: 1.0 = cone (spruce), 0.35 = flat-topped umbrella (scots pine).</td>
+</tr>
+<tr>
+<td><code>droop_deg</code></td>
+<td>number</td>
+<td></td>
+<td>Downward droop angle of mid/lower whorls (degrees).</td>
+</tr>
+<tr>
+<td><code>tip_upturn</code></td>
+<td>number</td>
+<td></td>
+<td>Phototropic upward curl at limb tips.</td>
+</tr>
+<tr>
+<td><code>bare_lower_fraction</code></td>
+<td>number</td>
+<td></td>
+<td>Fraction of lower trunk with bare dead-branch stubs.</td>
+</tr>
+<tr>
+<td><code>dead_stub_count</code></td>
+<td>whole number</td>
+<td></td>
+<td>Number of short deadwood stub branches along bare lower bole.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="windparams">WindParams</h3>
+<p>Suggested motion for engines with a simple wind shader, passed on in the manifest.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sway</code></td>
+<td>number</td>
+<td><code>0.08</code></td>
+<td>How far the plant swings, in metres.</td>
+</tr>
+<tr>
+<td><code>rate</code></td>
+<td>number</td>
+<td><code>0.70</code></td>
+<td>Swings per second.</td>
+</tr>
+<tr>
+<td><code>gust</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>Strength of gusts, 0 to 1.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="lodparams">LodParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>impostor</code></td>
+<td><a href="#impostoruse">ImpostorUse</a></td>
+<td></td>
+<td>Whether a picture of the plant replaces it in the distance.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="editop">EditOp</h3>
+<ul>
+<li><code>"prune_plane"</code></li>
+<li><code>"guide_spline"</code></li>
+<li><code>"force_volume"</code></li>
+</ul>
+<h3 id="barkstyle">BarkStyle</h3>
+<ul>
+<li><code>"furrowed_oak"</code></li>
+<li><code>"birch_lenticel"</code></li>
+<li><code>"willow_ridged"</code></li>
+<li><code>"scots_pine_plated"</code></li>
+<li><code>"spruce_scaly"</code></li>
+<li><code>"palm_ringed"</code></li>
+<li><code>"smooth_grey"</code></li>
+<li><code>"weathered_grey"</code></li>
+<li><code>"green_culm"</code></li>
+<li><code>"fibrous_fern"</code></li>
+<li><code>"cypress_fibrous"</code></li>
+<li><code>"ridged"</code>: Long ridges that run into one another, parted by furrows. <code>bark.ridges</code> says how many, how long and how frayed.</li>
+<li><code>"succulent_skin"</code>: Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.</li>
+<li><code>"mottled"</code>: Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).</li>
+<li><code>"ribboned"</code>: Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).</li>
+<li><code>"blocky"</code>: Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).</li>
+</ul>
+<h3 id="barkridges">BarkRidges</h3>
+<p>The bark of the <code>ridged</code> style. The defaults make the soft, stringy bark of a redwood.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>across</code></td>
+<td>whole number</td>
+<td><code>15</code></td>
+<td>Ridges side by side in one repeat of the texture (<code>bark.tile</code>).</td>
+</tr>
+<tr>
+<td><code>along</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>Ridges one above the other in one repeat: 1 = as long as the repeat is wide.</td>
+</tr>
+<tr>
+<td><code>furrow</code></td>
+<td>2 numbers</td>
+<td><code>[0.16, 0.36]</code></td>
+<td>Width of the furrows, least and most, as a share of a ridge.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td><code>0.72</code></td>
+<td>Depth of the furrows [0..1].</td>
+</tr>
+<tr>
+<td><code>weave</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>How far ridges wander from side to side: 0 = straight.</td>
+</tr>
+<tr>
+<td><code>fray</code></td>
+<td>number</td>
+<td><code>0.7</code></td>
+<td>How far the ridges are split into strings [0..1]: 0 = smooth, 1 = shaggy.</td>
+</tr>
+<tr>
+<td><code>weather</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>How much the bark weathers to grey, in streaks many metres long [0..1].</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="peel">Peel</h3>
+<p>One kind of loose bark.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>per_m2</code></td>
+<td>number</td>
+<td><code>5.0</code></td>
+<td>Pieces per square metre of all bark; those that fall on wood outside <code>wood</code> are left out.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>2 numbers</td>
+<td><code>[0.03, 0.12]</code></td>
+<td>How far a piece has come off, least and most, in metres.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>2 numbers</td>
+<td><code>[0.05, 0.2]</code></td>
+<td>Width of a piece across that way, least and most, in metres.</td>
+</tr>
+<tr>
+<td><code>curl</code></td>
+<td>2 numbers</td>
+<td><code>[0.2, 0.8]</code></td>
+<td>How far it rolls up on the way to its end, least and most, in turns.</td>
+</tr>
+<tr>
+<td><code>along</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>They come off down the stem instead of round it.</td>
+</tr>
+<tr>
+<td><code>hang</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far they hang down of their own weight: 0 = not at all, 1 = the end hangs straight.</td>
+</tr>
+<tr>
+<td><code>taper</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>How much narrower the loose end is, as a share.</td>
+</tr>
+<tr>
+<td><code>ragged</code></td>
+<td>number</td>
+<td><code>0.45</code></td>
+<td>How uneven that end is, as a share of the length. Long narrow pieces are less uneven.</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td>number</td>
+<td><code>0.001</code></td>
+<td>Thickness in metres.</td>
+</tr>
+<tr>
+<td><code>wood</code></td>
+<td>2 numbers</td>
+<td><code>[0.03, 9.0]</code></td>
+<td>Radius of the thinnest and of the thickest wood that sheds it, in metres.</td>
+</tr>
+<tr>
+<td><code>above</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>Height above the ground from which it does, in metres.</td>
+</tr>
+<tr>
+<td><code>inner_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.45, 0.27, 0.16]</code></td>
+<td>Colour of the side that lay on the wood.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="collartop">CollarTop</h3>
+<p>How far up the sculpted base of a tree reaches, in metres.</p>
+<ul>
+<li><code>"fixed"</code>: Always the same height.</li>
+<li><code>"radii"</code>: A number of trunk radii, but at least <code>min</code>.</li>
+<li><code>"above_bough"</code>: Above the lowest bough, within <code>min</code>, <code>max</code> and a share of the trunk's height; <code>without_bough</code> if there is none.</li>
+</ul>
+<h3 id="collarflutes">CollarFlutes</h3>
+<p>Twisted hollows running up the lower trunk.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>whole number</td>
+<td></td>
+<td>Hollows around the trunk.</td>
+</tr>
+<tr>
+<td><code>twist</code></td>
+<td>number</td>
+<td></td>
+<td>Turn in radians per metre of height, shared between the hollows.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td>Depth at the ground, as a share of the trunk's radius.</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>number</td>
+<td></td>
+<td>Height in metres at which they have faded out.</td>
+</tr>
+<tr>
+<td><code>fade</code></td>
+<td>number</td>
+<td></td>
+<td>Exponent of the fade: below 1 the hollows stay deep for longer.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="planks">Planks</h3>
+<p>Buttresses that are thin upright walls, as on many rainforest giants. All lengths are shares of the trunk's radius.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>height</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>Height at which a wall leaves the trunk, least and most.</td>
+</tr>
+<tr>
+<td><code>reach</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>How far a wall runs out from the trunk's face, least and most.</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td>number</td>
+<td></td>
+<td>Thickness of a wall's crest.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="knees">Knees</h3>
+<p>Cones of wood that rise from the roots into the air: knees, breathing roots.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>20.0</code></td>
+<td>How many stand round a grown tree. Saplings have none.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>2 numbers</td>
+<td><code>[0.12, 0.7]</code></td>
+<td>Height, least and most, in metres. Most are low.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>2 numbers</td>
+<td><code>[0.35, 0.6]</code></td>
+<td>Width at the ground as a share of the height, least and most.</td>
+</tr>
+<tr>
+<td><code>knob</code></td>
+<td>number</td>
+<td><code>0.45</code></td>
+<td>Width of the round top as a share of the width at the ground.</td>
+</tr>
+<tr>
+<td><code>reach</code></td>
+<td>2 numbers</td>
+<td><code>[0.3, 3.0]</code></td>
+<td>How far from the trunk they stand, least and most, in metres.</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>whole number</td>
+<td><code>7</code></td>
+<td>Number of roots that they stand along.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour, if it differs from the foot of the trunk.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="collarupper">CollarUpper</h3>
+<p>A second sculpted piece round the boughs above the base.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>below</code></td>
+<td>number</td>
+<td></td>
+<td>Takes in boughs from this far below the lowest one, in metres.</td>
+</tr>
+<tr>
+<td><code>above</code></td>
+<td>number</td>
+<td></td>
+<td>Takes in boughs up to this far above the lowest one, in metres.</td>
+</tr>
+<tr>
+<td><code>boughs</code></td>
+<td>whole number</td>
+<td></td>
+<td>The most boughs it takes in, counted from the lowest.</td>
+</tr>
+<tr>
+<td><code>blend</code></td>
+<td>3 numbers</td>
+<td><code>[1.85, 0.11, 0.24]</code></td>
+<td>Width of the blend between bough and trunk: share of the bough's radius, least and most in metres.</td>
+</tr>
+<tr>
+<td><code>cell</code></td>
+<td>number</td>
+<td><code>0.028</code></td>
+<td>Size of the sculpting grid's cells in metres.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="herbstage">HerbStage</h3>
+<p>What the plant is doing in a season.</p>
+<ul>
+<li><code>"leafy"</code>: Leaves, no flowers.</li>
+<li><code>"bud"</code>: Flowers still closed.</li>
+<li><code>"bloom"</code></li>
+<li><code>"ripe"</code>: Spent or ripe; the flowers have lost their colour and the stems are drying.</li>
+<li><code>"dead"</code>: Standing dead.</li>
+<li><code>"cut"</code>: Mown down to stubs.</li>
+</ul>
+<h3 id="herbleaf">HerbLeaf</h3>
+<p>Leaves; their length and width are in <code>[foliage]</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><a href="#herbleafkind">HerbLeafKind</a></td>
+<td><code>"broad"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>14.0</code></td>
+<td><code>leaf_count</code>: leaves on a stem, or on a leafy shoot if <code>narrow</code>. Grasses have one at each of four joints.</td>
+</tr>
+<tr>
+<td><code>stalk</code></td>
+<td>number</td>
+<td><code>0.04</code></td>
+<td><code>petiole_length</code>: stalk of the largest leaf in metres.</td>
+</tr>
+<tr>
+<td><code>heart</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>Shape of the base of a broad leaf, from tapered (0) to heart-shaped (1).</td>
+</tr>
+<tr>
+<td><code>teeth</code></td>
+<td>whole number</td>
+<td><code>14</code></td>
+<td>Teeth along each side of a broad leaf.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="herbhead">HerbHead</h3>
+<p>A head: a disc of tiny florets with rays around it and green bracts behind. The rays take <code>accent_color</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>diameter</code></td>
+<td>number</td>
+<td><code>0.05</code></td>
+<td><code>head_diameter</code>: from ray tip to ray tip in metres.</td>
+</tr>
+<tr>
+<td><code>ray_length</code></td>
+<td>number</td>
+<td><code>0.017</code></td>
+<td><code>ray_length</code> in metres.</td>
+</tr>
+<tr>
+<td><code>rays</code></td>
+<td>number</td>
+<td><code>22.0</code></td>
+<td><code>ray_count</code>.</td>
+</tr>
+<tr>
+<td><code>florets</code></td>
+<td>whole number</td>
+<td><code>300</code></td>
+<td>After <code>rays</code>.</td>
+</tr>
+<tr>
+<td><code>bract_length</code></td>
+<td>number</td>
+<td><code>0.008</code></td>
+<td><code>bract_length</code> in metres.</td>
+</tr>
+<tr>
+<td><code>bracts</code></td>
+<td>whole number</td>
+<td><code>30</code></td>
+<td>After <code>bract_length</code>.</td>
+</tr>
+<tr>
+<td><code>disc_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.70, 0.40, 0.02]</code></td>
+<td>Open florets.</td>
+</tr>
+<tr>
+<td><code>eye_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.42, 0.36, 0.03]</code></td>
+<td>Florets that are still closed, in the middle.</td>
+</tr>
+<tr>
+<td><code>anther_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.62, 0.33, 0.02]</code></td>
+<td>The dark or yellow column that stands in an open floret.</td>
+</tr>
+<tr>
+<td><code>tilt</code></td>
+<td>3 numbers</td>
+<td><code>[0.1, 0.35, 0.3]</code></td>
+<td>Angle in radians between the stem and the way the head faces: in bud, in bloom and when ripe.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="herbspike">HerbSpike</h3>
+<p>A spike of flowers in whorls. The open flowers take <code>accent_color</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td><code>0.05</code></td>
+<td><code>spike_length</code> in metres.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td><code>0.008</code></td>
+<td>Distance between two whorls in metres.</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>number</td>
+<td><code>0.016</code></td>
+<td>Bare stem between the lowest whorl and the next in metres.</td>
+</tr>
+<tr>
+<td><code>flowers</code></td>
+<td>number</td>
+<td><code>10.0</code></td>
+<td>Flowers in a full whorl.</td>
+</tr>
+<tr>
+<td><code>calyx_length</code></td>
+<td>number</td>
+<td><code>0.006</code></td>
+<td>Length of the tube each flower sits in, in metres.</td>
+</tr>
+<tr>
+<td><code>calyx_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.10, 0.062, 0.25]</code></td>
+<td>After <code>calyx_length</code>.</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>Share of the flowers open at one time.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="herbear">HerbEar</h3>
+<p>An ear: spikelets in two ranks. It takes <code>accent_color</code> when ripe.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td><code>0.08</code></td>
+<td><code>spike_length</code>: without the awns, in metres.</td>
+</tr>
+<tr>
+<td><code>spikelets</code></td>
+<td>whole number</td>
+<td><code>18</code></td>
+<td>After <code>length</code>.</td>
+</tr>
+<tr>
+<td><code>florets</code></td>
+<td>number</td>
+<td><code>4.0</code></td>
+<td><code>florets_per_spikelet</code>.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>2 numbers</td>
+<td><code>[0.011, 0.0044]</code></td>
+<td>Length and width of a spikelet's scale in metres.</td>
+</tr>
+<tr>
+<td><code>awn</code></td>
+<td>number</td>
+<td><code>0.04</code></td>
+<td><code>awn_length</code> in metres; 0 for none.</td>
+</tr>
+<tr>
+<td><code>nod</code></td>
+<td>number</td>
+<td><code>1.6</code></td>
+<td>How far a ripe ear may nod, in radians.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbleaf">ForbLeaf</h3>
+<p>A leaf. Shapes are shares of the blade's length and of its half width.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 1.0]</code></td>
+<td>Length and width relative to <code>foliage.leaf_length</code> and <code>foliage.leaf_width</code>.</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td>list of 3 numbers</td>
+<td><code>see the source</code></td>
+<td>The edge from foot to tip: [along the midrib, along the edge, half width]. The edge may start behind the stalk.</td>
+</tr>
+<tr>
+<td><code>teeth</code></td>
+<td><a href="#leafteeth">LeafTeeth</a></td>
+<td></td>
+<td>Teeth or lobes. A negative <code>lean</code> points them back to the foot.</td>
+</tr>
+<tr>
+<td><code>leaflets</code></td>
+<td>list of 3 numbers</td>
+<td></td>
+<td>Leaflets: [place on the common stalk, angle from it, size as a share of the leaf]. None for a single blade.</td>
+</tr>
+<tr>
+<td><code>again</code></td>
+<td>list of 3 numbers</td>
+<td></td>
+<td>Divides every leaflet once more in the same way: [place on its stalk, angle, size as a share of the leaflet].</td>
+</tr>
+<tr>
+<td><code>stalk</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td><code>petiole_length</code>: the stalk below the blade, and its radius.</td>
+</tr>
+<tr>
+<td><code>stalk_radius</code></td>
+<td>number</td>
+<td><code>0.001</code></td>
+<td>After <code>stalk</code>.</td>
+</tr>
+<tr>
+<td><code>stalk_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>stalk</code>.</td>
+</tr>
+<tr>
+<td><code>stalk_bend</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far the stalk, and then the blade, turn down along their length, and how late along it.</td>
+</tr>
+<tr>
+<td><code>bend</code></td>
+<td>number</td>
+<td><code>40.0</code></td>
+<td>After <code>stalk_bend</code>.</td>
+</tr>
+<tr>
+<td><code>late</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>After <code>stalk_bend</code>.</td>
+</tr>
+<tr>
+<td><code>hinge</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far the blade turns down where it meets the stalk.</td>
+</tr>
+<tr>
+<td><code>fold</code></td>
+<td>number</td>
+<td><code>12.0</code></td>
+<td>How far the halves rise from the midrib, and how far they curl up (or, if negative, down) toward the edge.</td>
+</tr>
+<tr>
+<td><code>cup</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>After <code>fold</code>.</td>
+</tr>
+<tr>
+<td><code>wave</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.0]</code></td>
+<td>Ripples along the edge: how many, and their height as a share of the half width.</td>
+</tr>
+<tr>
+<td><code>pucker</code></td>
+<td>3 numbers</td>
+<td><code>[0.0, 0.5, 0.0]</code></td>
+<td>Pads between the side veins: pairs of veins, how far they lean forward, and height as a share of the half width.</td>
+</tr>
+<tr>
+<td><code>strands</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.0]</code></td>
+<td>Strong veins that run from foot to tip: how many on each half, and their depth as a share of the half width.</td>
+</tr>
+<tr>
+<td><code>twist</code></td>
+<td>number</td>
+<td><code>10.0</code></td>
+<td>Turn about the midrib by the tip, to either side.</td>
+</tr>
+<tr>
+<td><code>dry_tips</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>Share of the leaves whose tips have dried. 0 for fleshy ones.</td>
+</tr>
+<tr>
+<td><code>torn</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Tears from the edge to near the midrib.</td>
+</tr>
+<tr>
+<td><code>rolled</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Rolled up into a wire as thick as the leaf is wide.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>rolled</code>.</td>
+</tr>
+<tr>
+<td><code>rib_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.35, 0.42, 0.22]</code></td>
+<td>Colour of the midrib, and its strength along the leaf's foot and tip.</td>
+</tr>
+<tr>
+<td><code>rib</code></td>
+<td>2 numbers</td>
+<td><code>[0.4, 0.1]</code></td>
+<td>After <code>rib_color</code>.</td>
+</tr>
+<tr>
+<td><code>mark</code></td>
+<td>3 numbers</td>
+<td><code>[0.0; 3]</code></td>
+<td>A pale mark across the blade: place along it, width, and strength. It bends to a V.</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>2 whole numbers</td>
+<td><code>[12, 3]</code></td>
+<td>Points along the blade, and across each half.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbbloom">ForbBloom</h3>
+<p>A flower, bud or fruit, with its foot at the origin.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>petals</code></td>
+<td>list of <a href="#forbpetals">ForbPetals</a></td>
+<td></td>
+<td>Petals, sepals, rays or bracts of one kind</td>
+</tr>
+<tr>
+<td><code>solid</code></td>
+<td>list of <a href="#forbsolid">ForbSolid</a></td>
+<td></td>
+<td>A round body: a cup, a pod, a fruit or a spike.</td>
+</tr>
+<tr>
+<td><code>florets</code></td>
+<td>list of <a href="#forbflorets">ForbFlorets</a></td>
+<td></td>
+<td>Many slender parts on a dome: florets, stamens, bristles or hairs.</td>
+</tr>
+<tr>
+<td><code>bell</code></td>
+<td>list of <a href="#forbbell">ForbBell</a></td>
+<td></td>
+<td>A hollow tube with an open, lobed mouth.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbtuft">ForbTuft</h3>
+<p>Shoots whose leaves all come from the ground.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leaf</code></td>
+<td>text</td>
+<td></td>
+<td>Name in <code>[forb.leaf]</code>.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td><code>shoot_count</code> for the first kind.</td>
+</tr>
+<tr>
+<td><code>stages</code></td>
+<td>list of <a href="#herbstage">HerbStage</a></td>
+<td></td>
+<td>The stages in which they are there, such as <code>["leafy"]</code> for a bulb that flowers without leaves. Empty: all.</td>
+</tr>
+<tr>
+<td><code>leaves</code></td>
+<td>number</td>
+<td><code>8.0</code></td>
+<td><code>leaves_per_shoot</code> for the first kind.</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><a href="#forborder">ForbOrder</a></td>
+<td><code>"spiral"</code></td>
+<td>After <code>leaves</code>.</td>
+</tr>
+<tr>
+<td><code>rise</code></td>
+<td>2 numbers</td>
+<td><code>[15.0, 60.0]</code></td>
+<td>Angle above the horizon of the outermost and the innermost leaf.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 0.6]</code></td>
+<td>Relative size of the outermost and the innermost leaf.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td><code>0.004</code></td>
+<td>Distance of the outermost leaves from the middle of the shoot.</td>
+</tr>
+<tr>
+<td><code>ring</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 1.0]</code></td>
+<td>Ring of the ground that the shoots stand in, as shares of <code>foot</code>.</td>
+</tr>
+<tr>
+<td><code>lean</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.0]</code></td>
+<td>Lean of shoots in the middle and at the rim.</td>
+</tr>
+<tr>
+<td><code>dry</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Dead already, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td>After <code>dry</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbstem">ForbStem</h3>
+<p>Stems of one kind.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>5.0</code></td>
+<td><code>stem_count</code> for the first kind.</td>
+</tr>
+<tr>
+<td><code>stages</code></td>
+<td>list of <a href="#herbstage">HerbStage</a></td>
+<td></td>
+<td>The stages in which they stand. Empty: all but <code>leafy</code>, and that too with <code>always</code>.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>2 numbers</td>
+<td><code>[0.75, 1.0]</code></td>
+<td>Height as a share of <code>growth.height</code>: least and most.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 0.5]</code></td>
+<td>Radius of the foot relative to <code>growth.trunk_radius</code>, and of the tip relative to the foot.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>radius</code>.</td>
+</tr>
+<tr>
+<td><code>tip_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the part that bows over, toward its tip.</td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>They stand in single file along a line that winds inward through this angle, the first of <code>height</code> at its outer end and the second in the middle. 0 for a scattered stand.</td>
+</tr>
+<tr>
+<td><code>old_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colours at the two ends of the file: the oldest, in the middle, and the youngest.</td>
+</tr>
+<tr>
+<td><code>young_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>old_color</code>.</td>
+</tr>
+<tr>
+<td><code>ring</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 1.0]</code></td>
+<td>Ring of the ground that they stand in, as shares of <code>foot</code>.</td>
+</tr>
+<tr>
+<td><code>lean</code></td>
+<td>2 numbers</td>
+<td><code>[2.0, 12.0]</code></td>
+<td>Lean of those in the middle and at the rim.</td>
+</tr>
+<tr>
+<td><code>bow</code></td>
+<td>number</td>
+<td><code>10.0</code></td>
+<td>How far a stem bows over, and the part of it that does so.</td>
+</tr>
+<tr>
+<td><code>bow_span</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 1.0]</code></td>
+<td>After <code>bow</code>.</td>
+</tr>
+<tr>
+<td><code>crooked</code></td>
+<td>number</td>
+<td><code>0.02</code></td>
+<td>How far they stray sideways, as a share of the height.</td>
+</tr>
+<tr>
+<td><code>joint</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Swelling at the leaf joints as a share of the radius, and its colour.</td>
+</tr>
+<tr>
+<td><code>joint_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>joint</code>.</td>
+</tr>
+<tr>
+<td><code>leaves</code></td>
+<td>list of <a href="#forbleaves">ForbLeaves</a></td>
+<td></td>
+<td>Leaves on a stem</td>
+</tr>
+<tr>
+<td><code>branches</code></td>
+<td><a href="#forbbranches">ForbBranches</a></td>
+<td></td>
+<td>Side branches of a stem</td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td>list of <a href="#forbhead">ForbHead</a></td>
+<td></td>
+<td>Flowers on a stem</td>
+</tr>
+<tr>
+<td><code>always</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>They stay when the plant has no flowers.</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td>How many different ones are built.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="crownhabit">CrownHabit</h3>
+<ul>
+<li><code>"tiered"</code>: Rings of boughs that rise near the top and sag with age, twigs hanging from them (spruce, fir).</li>
+<li><code>"open"</code>: Rings of limbs when young; later a few crooked limbs, each holding up cushions of foliage (pine, cedar).</li>
+<li><code>"columnar"</code>: Thin limbs that run up beside the trunk, covered in upright tufts (columnar cypress, juniper).</li>
+</ul>
+<h3 id="needleform">NeedleForm</h3>
+<p>Needles and scale leaves of conifer twigs. The defaults are those of a spruce, a pine or a cypress, as the leaf shape says.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flat</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>0 = all round the shoot, 1 = combed into two flat ranks; for scale leaves, shoots that fork in one plane.</td>
+</tr>
+<tr>
+<td><code>opposite</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Needles and side shoots stand in opposite pairs, each pair a quarter turn from the last unless they are combed flat.</td>
+</tr>
+<tr>
+<td><code>under</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the underside of needles whose two sides differ.</td>
+</tr>
+<tr>
+<td><code>bundle</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Needles that spring from one point; 0 = one, or two on a pine.</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>number</td>
+<td><code>0.01</code></td>
+<td>Distance between those points along the shoot (m); not used by pines.</td>
+</tr>
+<tr>
+<td><code>spur</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Length of the spurs that carry them (m); 0 = they ring the shoot itself.</td>
+</tr>
+<tr>
+<td><code>cone</code></td>
+<td><a href="#coneform">ConeForm</a></td>
+<td><code>"hanging"</code></td>
+<td>After <code>spur</code>.</td>
+</tr>
+<tr>
+<td><code>cones_from</code></td>
+<td>number</td>
+<td><code>0.62</code></td>
+<td>Height in the crown from which cones grow, as a share.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fernstand">FernStand</h3>
+<ul>
+<li><code>"colony"</code>: Fronds rise one by one from stems that creep under the ground, <code>growth.trunk_radius</code> thick (bracken).</li>
+<li><code>"crown"</code>: Fronds spread from the top of a trunk, which a young plant does not have yet (tree ferns).</li>
+</ul>
+<h3 id="crownform">CrownForm</h3>
+<p>Lengths are shares of the tree's height or of its crown's radius.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fork</code></td>
+<td>number</td>
+<td><code>0.62</code></td>
+<td>Height at which the trunk first forks, as a share of <code>growth.crown_base</code>.</td>
+</tr>
+<tr>
+<td><code>trunks</code></td>
+<td>[whole number; 2]</td>
+<td><code>[1, 1]</code></td>
+<td>Fewest and most trunks that rise from one foot, spreading apart; <code>limbs</code> counts those of all of them.</td>
+</tr>
+<tr>
+<td><code>part</code></td>
+<td>number</td>
+<td><code>0.02</code></td>
+<td>Height at which they part, as a share of the plant's; 0 = in the ground, so that each has a foot of its own.</td>
+</tr>
+<tr>
+<td><code>leader</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Share of the height up to which one leading stem runs through the crown; 0 = the trunk dissolves into limbs.</td>
+</tr>
+<tr>
+<td><code>taper</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How much thinner than the area rule the stem gets on its way to the top.</td>
+</tr>
+<tr>
+<td><code>limbs</code></td>
+<td>[whole number; 2]</td>
+<td><code>[5, 7]</code></td>
+<td>Fewest and most main limbs.</td>
+</tr>
+<tr>
+<td><code>limb_gap</code></td>
+<td>[whole number; 2]</td>
+<td><code>[1, 2]</code></td>
+<td>Fewest and most steps of the stem between two limbs, where it has no <code>leader</code>.</td>
+</tr>
+<tr>
+<td><code>limb_rise</code></td>
+<td>2 numbers</td>
+<td><code>[0.30, 1.1]</code></td>
+<td>Slope of the lowest limb where it leaves the stem, and how much steeper the topmost is.</td>
+</tr>
+<tr>
+<td><code>limb_reach</code></td>
+<td>2 numbers</td>
+<td><code>[0.42, 0.60]</code></td>
+<td>Least and most length of the lowest limb.</td>
+</tr>
+<tr>
+<td><code>limb_taper</code></td>
+<td>number</td>
+<td><code>0.35</code></td>
+<td>How much shorter than that the topmost limb is.</td>
+</tr>
+<tr>
+<td><code>limb_lift</code></td>
+<td>number</td>
+<td><code>0.05</code></td>
+<td>Lift at every step: more of it keeps limbs steep for longer.</td>
+</tr>
+<tr>
+<td><code>limb_hold</code></td>
+<td>number</td>
+<td><code>0.20</code></td>
+<td>A limb that points lower than this rises again.</td>
+</tr>
+<tr>
+<td><code>arch</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far limbs and branches bend over toward the rim of the crown.</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How level outer branches and twigs lie: 0 = as they grow, 1 = flat.</td>
+</tr>
+<tr>
+<td><code>belt</code></td>
+<td>number</td>
+<td><code>0.36</code></td>
+<td>Height of the widest part of the crown, as a share of its depth.</td>
+</tr>
+<tr>
+<td><code>dome</code></td>
+<td>number</td>
+<td><code>0.42</code></td>
+<td>Roundness: below 0.5 the crown is a full dome, above it a cone or spindle.</td>
+</tr>
+<tr>
+<td><code>billows</code></td>
+<td>whole number</td>
+<td><code>26</code></td>
+<td>The crown is heaped up from this many billows of foliage.</td>
+</tr>
+<tr>
+<td><code>billow_size</code></td>
+<td>2 numbers</td>
+<td><code>[0.17, 0.36]</code></td>
+<td>Least and most radius of a billow.</td>
+</tr>
+<tr>
+<td><code>billow_flat</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Height of a billow against its width: well below 1 the foliage lies in tiers.</td>
+</tr>
+<tr>
+<td><code>gaps</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Share of the billows that are missing and leave sky between the others.</td>
+</tr>
+<tr>
+<td><code>inner</code></td>
+<td>number</td>
+<td><code>0.16</code></td>
+<td>Foliage inside the crown, against that in its billows.</td>
+</tr>
+<tr>
+<td><code>skirt</code></td>
+<td>2 numbers</td>
+<td><code>[1.6, 1.05]</code></td>
+<td>Lowest leafy wood in units of <code>growth.crown_base</code>: beside the stem, and how much lower at the rim.</td>
+</tr>
+<tr>
+<td><code>tip_radius</code></td>
+<td>number</td>
+<td><code>0.0065</code></td>
+<td>Radius of the thinnest branches (m).</td>
+</tr>
+<tr>
+<td><code>strands</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Strands of wood that wind up round the lower trunk, as on old olives.</td>
+</tr>
+<tr>
+<td><code>strand_twist</code></td>
+<td>number</td>
+<td><code>1.6</code></td>
+<td>Turn of the strands between the ground and the fork, in radians.</td>
+</tr>
+<tr>
+<td><code>props</code></td>
+<td><a href="#propform">PropForm</a></td>
+<td></td>
+<td>Roots in the air that prop up trunk and limbs.</td>
+</tr>
+<tr>
+<td><code>legs</code></td>
+<td><a href="#legform">LegForm</a></td>
+<td></td>
+<td>A trunk that stands on several legs with air between them.</td>
+</tr>
+<tr>
+<td><code>bowl</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Hollows the crown from above: 0 = a dome, near 1 = a thin layer of foliage lying in a bowl, highest at the rim and open in the middle.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="twigform">TwigForm</h3>
+<p>Twigs with leaves along them. <code>foliage.leaves_per_prototype</code> counts leaves per metre of shoot.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hanging</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Share of the twigs of a grown tree that are whips, hanging straight down.</td>
+</tr>
+<tr>
+<td><code>whip</code></td>
+<td>number</td>
+<td><code>3.0</code></td>
+<td>Length of the longest whips, in units of <code>foliage.twig_length</code>.</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>2 numbers</td>
+<td><code>[0.3, 1.5]</code></td>
+<td>Least and most height above the ground at which a long whip ends (m).</td>
+</tr>
+<tr>
+<td><code>whip_shoots</code></td>
+<td>whole number</td>
+<td><code>3</code></td>
+<td>Side shoots of a whip.</td>
+</tr>
+<tr>
+<td><code>shoots</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td>Side shoots of an ordinary twig.</td>
+</tr>
+<tr>
+<td><code>shoot_length</code></td>
+<td>2 numbers</td>
+<td><code>[0.25, 0.5]</code></td>
+<td>Least and most length of a side shoot as a share of its twig or, on whips, of <code>foliage.twig_length</code>.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>2 numbers</td>
+<td><code>[0.0035, 0.0012]</code></td>
+<td>Radius at the foot and at the tip (m).</td>
+</tr>
+<tr>
+<td><code>wander</code></td>
+<td>number</td>
+<td><code>0.12</code></td>
+<td>How much shoots wander from a straight line.</td>
+</tr>
+<tr>
+<td><code>opposite</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Leaves and side shoots stand in opposite pairs, otherwise one by one.</td>
+</tr>
+<tr>
+<td><code>leaf_angle</code></td>
+<td>number</td>
+<td><code>50.0</code></td>
+<td>Angle between leaf and shoot in degrees.</td>
+</tr>
+<tr>
+<td><code>leaf_hang</code></td>
+<td>number</td>
+<td><code>0.2</code></td>
+<td>0 = leaves are held out from the shoot, 1 = they dangle.</td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>0 = leaves and side shoots all round the shoot, 1 = all in one plane.</td>
+</tr>
+<tr>
+<td><code>bunched</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>0 = leaves stand all along the shoot, 1 = crowded in a rosette at its end.</td>
+</tr>
+<tr>
+<td><code>cluster</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>Leaves that spring from one point, on short spurs; 1 = single leaves (or pairs, if <code>opposite</code>).</td>
+</tr>
+<tr>
+<td><code>spring_leaves</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Share of the summer's leaves that is out while the tree flowers in spring.</td>
+</tr>
+<tr>
+<td><code>thorns</code></td>
+<td><a href="#thornform">ThornForm</a></td>
+<td></td>
+<td>Sharp spines on the shoots.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="leafform">LeafForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>outline</code></td>
+<td><a href="#leafoutline">LeafOutline</a></td>
+<td><code>"curve" { curve: "sine", power: 0.75, base: 1.0, gain: 0.0 }</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>divided</code></td>
+<td><a href="#leafdivision">LeafDivision</a></td>
+<td></td>
+<td>For leaves made of leaflets.</td>
+</tr>
+<tr>
+<td><code>teeth</code></td>
+<td><a href="#leafteeth">LeafTeeth</a></td>
+<td></td>
+<td>Saw teeth along the edge.</td>
+</tr>
+<tr>
+<td><code>petiole</code></td>
+<td>number</td>
+<td><code>0.008</code></td>
+<td>Usual length of the stalk in metres; <code>individuals.petiole_length</code> overrides it.</td>
+</tr>
+<tr>
+<td><code>petiole_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the stalk; if absent, that of the leaf mixed with the twig's.</td>
+</tr>
+<tr>
+<td><code>under</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the lower side, for leaves whose two sides differ. In autumn both sides turn alike.</td>
+</tr>
+<tr>
+<td><code>fold</code></td>
+<td>2 numbers</td>
+<td><code>[0.05, 0.35]</code></td>
+<td>Least and most angle at which the halves rise from the midrib, as a slope.</td>
+</tr>
+<tr>
+<td><code>sag</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.25]</code></td>
+<td>Least and most sinking of the tip, as a share of the length.</td>
+</tr>
+<tr>
+<td><code>veins</code></td>
+<td>3 numbers</td>
+<td><code>[5.2, 1.0, 1.0]</code></td>
+<td>Side veins drawn on the leaf: pairs, how much they lean forward, and their strength (0 = hidden).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fruitform">FruitForm</h3>
+<p>One kind of flower or fruit. It is there in the seasons that have a colour.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><a href="#fruitkind">FruitKind</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td></td>
+<td>Length and width of one catkin, seed with its wing, fruit or petal (m). <code>individuals.fruit_length</code> may give a range for the first <code>[[broadleaf.fruit]]</code>; its width follows.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td></td>
+<td>After <code>length</code>.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>[whole number; 2]</td>
+<td></td>
+<td>Fewest and most in a bunch.</td>
+</tr>
+<tr>
+<td><code>stalk</code></td>
+<td>number</td>
+<td></td>
+<td>Length of the stalk (m).</td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td><a href="#fruithold">FruitHold</a></td>
+<td></td>
+<td>If absent, a spray for blossom and loose for everything else.</td>
+</tr>
+<tr>
+<td><code>upright</code></td>
+<td>true or false</td>
+<td></td>
+<td>It stands up instead of hanging down.</td>
+</tr>
+<tr>
+<td><code>every</code></td>
+<td>number</td>
+<td><code>5.0</code></td>
+<td>Bunches per metre of shoot, besides the one at its end.</td>
+</tr>
+<tr>
+<td><code>wood</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>They spring from old wood instead of twigs: the radius of its thinnest and thickest part, as shares of the trunk's. Each bunch hangs straight down on one <code>stalk</code>, or if it is flowers with petals stands out from the bark, and <code>every</code> counts them per metre of that wood.</td>
+</tr>
+<tr>
+<td><code>chance</code></td>
+<td>number</td>
+<td><code>0.75</code></td>
+<td>How likely each of those bunches is.</td>
+</tr>
+<tr>
+<td><code>everywhere</code></td>
+<td>number</td>
+<td></td>
+<td>Share of the ordinary twigs that bear too; a quarter of all twigs bear anyway.</td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Thickness against width: well below 1 for pods and winged seeds.</td>
+</tr>
+<tr>
+<td><code>bend</code></td>
+<td>number</td>
+<td></td>
+<td>How far a fruit is bent sideways, as a share of its length.</td>
+</tr>
+<tr>
+<td><code>neck</code></td>
+<td>number</td>
+<td></td>
+<td>How far a fruit narrows toward its stalk: 0 = round, 0.8 = a pear.</td>
+</tr>
+<tr>
+<td><code>tip</code></td>
+<td>number</td>
+<td></td>
+<td>Length of the nipple at its far end, as a share of the fruit's length: about 0.1 on a lemon.</td>
+</tr>
+<tr>
+<td><code>furrow</code></td>
+<td>number</td>
+<td></td>
+<td>Depth of the furrow down one side, as on a peach, as a share of the radius.</td>
+</tr>
+<tr>
+<td><code>blush</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the side that ripened in the sun. On a flower, that of the feet of its petals.</td>
+</tr>
+<tr>
+<td><code>cap</code></td>
+<td>(number, 3 numbers)</td>
+<td></td>
+<td>The cup of an acorn: its share of the length, and its colour.</td>
+</tr>
+<tr>
+<td><code>spines</code></td>
+<td>(whole number, number)</td>
+<td></td>
+<td>Bristles or spines that cover a fruit, and their length (m). Also the stamens of powder-puff flowers.</td>
+</tr>
+<tr>
+<td><code>stout</code></td>
+<td>number</td>
+<td></td>
+<td>Width of those spines at their foot, as a share of their length: 0 = thin bristles, about 0.6 = the cones on a durian.</td>
+</tr>
+<tr>
+<td><code>petals</code></td>
+<td>whole number</td>
+<td><code>4</code></td>
+<td>Petals of a blossom.</td>
+</tr>
+<tr>
+<td><code>cup</code></td>
+<td>number</td>
+<td></td>
+<td>0 = petals spread flat, 1 = they stand up in a cup.</td>
+</tr>
+<tr>
+<td><code>tube</code></td>
+<td>number</td>
+<td></td>
+<td>Share of a blossom's length that is one closed tube, with its petals as lobes round the mouth: 0 = separate petals, about 0.75 = the bells of an empress tree. <code>length</code> is then the whole bell's, <code>width</code> that of its mouth.</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of a blossom's middle, and of the inside of its tube.</td>
+</tr>
+<tr>
+<td><code>spring</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>center</code>.</td>
+</tr>
+<tr>
+<td><code>summer</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>center</code>.</td>
+</tr>
+<tr>
+<td><code>autumn</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>center</code>.</td>
+</tr>
+<tr>
+<td><code>winter</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>center</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shrubhabit">ShrubHabit</h3>
+<p>How the shoots are set out.</p>
+<ul>
+<li><code>"mound"</code>: Over the surface of a mound of heaps, or of a clipped box.</li>
+<li><code>"canes"</code>: Along canes that rise from the ground and arch, or trail over it, as <code>canes</code> describes.</li>
+<li><code>"patch"</code>: Side by side from the ground: a carpet of small stems, each a shoot as tall as the plant.</li>
+</ul>
+<h3 id="shrubcanes">ShrubCanes</h3>
+<p>Canes from one root. Angles in degrees.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lean</code></td>
+<td>2 numbers</td>
+<td><code>[5.0, 25.0]</code></td>
+<td>Least and most angle from upright at the foot.</td>
+</tr>
+<tr>
+<td><code>bend</code></td>
+<td>2 numbers</td>
+<td><code>[20.0, 60.0]</code></td>
+<td>How far a cane has turned over at its tip.</td>
+</tr>
+<tr>
+<td><code>late</code></td>
+<td>number</td>
+<td><code>1.5</code></td>
+<td>Where it bends: 1 evenly, above 1 toward the tip.</td>
+</tr>
+<tr>
+<td><code>shortest</code></td>
+<td>number</td>
+<td><code>0.6</code></td>
+<td>Height of the lowest cane as a share of the tallest.</td>
+</tr>
+<tr>
+<td><code>bare</code></td>
+<td>number</td>
+<td><code>0.15</code></td>
+<td>Share of the cane without shoots, from the foot.</td>
+</tr>
+<tr>
+<td><code>taper</code></td>
+<td>number</td>
+<td><code>0.35</code></td>
+<td>Radius at the tip as a share of that at the foot.</td>
+</tr>
+<tr>
+<td><code>wander</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>Crookedness, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>rods</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Rods that branch off a cane, their angle, and how many times over they branch.</td>
+</tr>
+<tr>
+<td><code>rod_angle</code></td>
+<td>number</td>
+<td><code>25.0</code></td>
+<td>After <code>rods</code>.</td>
+</tr>
+<tr>
+<td><code>rod_orders</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>After <code>rods</code>.</td>
+</tr>
+<tr>
+<td><code>shoot_angle</code></td>
+<td>number</td>
+<td><code>50.0</code></td>
+<td>Angle between a cane and its shoots; 0 hides none of the cane.</td>
+</tr>
+<tr>
+<td><code>prickles</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.05]</code></td>
+<td>Length of prickles and the distance between them, in metres; 0 for none.</td>
+</tr>
+<tr>
+<td><code>prickle_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.30, 0.16, 0.08]</code></td>
+<td>After <code>prickles</code>.</td>
+</tr>
+<tr>
+<td><code>rings</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Distance between the pale rings that fallen leaves left, in metres; 0 for none.</td>
+</tr>
+<tr>
+<td><code>trail</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Canes lie on the ground and run outward.</td>
+</tr>
+<tr>
+<td><code>skirt</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Leaves in a low heap round the foot.</td>
+</tr>
+<tr>
+<td><code>roots</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.0]</code></td>
+<td>Longest aerial root that hangs from a cane, in metres, and how many there are on a metre of it.</td>
+</tr>
+<tr>
+<td><code>ribbon</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 0.0]</code></td>
+<td>Width of a flat stem over its thickness, and its turns per metre.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="clippedrow">ClippedRow</h3>
+<p>A shrub clipped to a box: a piece of hedge that can stand end to end with others. It is <code>2 * growth.crown_radius</code> thick.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td></td>
+<td>Length of the piece in metres.</td>
+</tr>
+<tr>
+<td><code>plants_per_metre</code></td>
+<td>number</td>
+<td></td>
+<td>Plants along each metre.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="leaforder">LeafOrder</h3>
+<p>How leaves sit on a shoot.</p>
+<ul>
+<li><code>"opposite"</code>: Pairs along the shoot (box, privet).</li>
+<li><code>"rosette"</code>: A ring at the shoot's end, bare wood below (rhododendron).</li>
+<li><code>"tufted"</code>: Tight tufts at every node (sagebrush).</li>
+<li><code>"spray"</code>: All along a shoot and its side shoots, as <code>spray</code> describes: alternate, opposite or in whorls.</li>
+<li><code>"scaly"</code>: Pressed flat in rows, so that a shoot is a square green cord (heather).</li>
+<li><code>"stalked"</code>: One large leaf on a long stalk of <code>foliage.twig_length</code>. The first parts are the plant's youngest, smallest leaves.</li>
+</ul>
+<h3 id="shrubflowers">ShrubFlowers</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>form</code></td>
+<td><a href="#flowerform">FlowerForm</a></td>
+<td><code>"truss"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>share</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Share of the crown's outer shoots that flower.</td>
+</tr>
+<tr>
+<td><code>seasons</code></td>
+<td>[<a href="#flowerstage">FlowerStage</a>; 4]</td>
+<td><code>["none"; 4]</code></td>
+<td>Spring, summer, autumn, winter.</td>
+</tr>
+<tr>
+<td><code>seed_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.19, 0.11, 0.055]</code></td>
+<td>Colour of ripe fruit and dry stalks.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shrubspray">ShrubSpray</h3>
+<p>Leaves along a shoot. Angles in degrees.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>per_node</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>Leaves at each node: 1 alternate, 2 opposite, 3 in whorls.</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>2 numbers</td>
+<td><code>[45.0, 75.0]</code></td>
+<td>Least and most angle between a leaf and its shoot.</td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>0: leaves and side shoots stand all round; 1: they lie in one plane.</td>
+</tr>
+<tr>
+<td><code>hang</code></td>
+<td>number</td>
+<td><code>0.2</code></td>
+<td>How far leaves hang, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>crowd</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Leaves crowd toward the tip of a shoot: 0 evenly spread.</td>
+</tr>
+<tr>
+<td><code>bare</code></td>
+<td>number</td>
+<td><code>0.15</code></td>
+<td>Share of a shoot without leaves, from its foot.</td>
+</tr>
+<tr>
+<td><code>side_angle</code></td>
+<td>number</td>
+<td><code>42.0</code></td>
+<td>Angle and relative length of the side shoots.</td>
+</tr>
+<tr>
+<td><code>side_length</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>After <code>side_angle</code>.</td>
+</tr>
+<tr>
+<td><code>thorns</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Side shoots end in a thorn.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="compoundleaf">CompoundLeaf</h3>
+<p>A leaf made of leaflets. <code>foliage.leaf_length</code> and <code>leaf_width</code> are those of one leaflet.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>palmate</code></td>
+<td>true or false</td>
+<td></td>
+<td>Leaflets spread from one point instead of standing in pairs.</td>
+</tr>
+<tr>
+<td><code>leaflets</code></td>
+<td>[whole number; 2]</td>
+<td></td>
+<td>Fewest and most leaflets. An odd number ends in a single one.</td>
+</tr>
+<tr>
+<td><code>stalk</code></td>
+<td>number</td>
+<td></td>
+<td>Length of the common stalk with the axis between the leaflets, in metres.</td>
+</tr>
+<tr>
+<td><code>wing</code></td>
+<td>number</td>
+<td></td>
+<td>Width of the wings along the axis, in metres.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ribbedblade">RibbedBlade</h3>
+<p>A blade built from the strips between its side veins: it can have holes beside the midrib, be cut from the edge, or carry coloured veins and blotches. It replaces <code>leaf.outline</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ribs</code></td>
+<td>whole number</td>
+<td><code>6</code></td>
+<td>Side veins on each half.</td>
+</tr>
+<tr>
+<td><code>heart</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far the foot reaches back beside the stalk, as a share of the length.</td>
+</tr>
+<tr>
+<td><code>holes</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Width of the holes and of the cuts between ribs, as a share of a strip. Young leaves have neither.</td>
+</tr>
+<tr>
+<td><code>cuts</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>After <code>holes</code>.</td>
+</tr>
+<tr>
+<td><code>pillow</code></td>
+<td>number</td>
+<td><code>0.03</code></td>
+<td>How far strips bulge between the ribs.</td>
+</tr>
+<tr>
+<td><code>vein_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>pillow</code>.</td>
+</tr>
+<tr>
+<td><code>blotch</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Share of the blade with streaks of <code>blotch_color</code>.</td>
+</tr>
+<tr>
+<td><code>blotch_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.5, 0.5, 0.1]</code></td>
+<td>After <code>blotch</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="shrubbears">ShrubBears</h3>
+<p>Flowers or fruits that a shrub bears in some seasons. Lengths in metres.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><a href="#bearkind">BearKind</a></td>
+<td><code>"flower"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>place</code></td>
+<td><a href="#bearplace">BearPlace</a></td>
+<td><code>"tips"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>head</code></td>
+<td><a href="#bearhead">BearHead</a></td>
+<td><code>"cluster"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>seasons</code></td>
+<td>list of <a href="#season">Season</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>share</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Share of the outer shoots, or of the canes, that bear them.</td>
+</tr>
+<tr>
+<td><code>heads</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>Heads on one shoot, and flowers or fruits in one head.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>After <code>heads</code>.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>2 numbers</td>
+<td><code>[0.05, 0.05]</code></td>
+<td>Length and width of a head.</td>
+</tr>
+<tr>
+<td><code>stalk</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Length of the stalk of a head, and of the stalk of one flower or fruit in a cluster.</td>
+</tr>
+<tr>
+<td><code>foot_stalk</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>After <code>stalk</code>.</td>
+</tr>
+<tr>
+<td><code>spread</code></td>
+<td>number</td>
+<td><code>66.0</code></td>
+<td>How far the outermost of a cluster lean away from its middle, in degrees.</td>
+</tr>
+<tr>
+<td><code>hang</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Heads hang straight down instead of going on in the direction of their shoot.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td><code>0.01</code></td>
+<td>Length and width of one flower or fruit. The width of a flower is that between the tips of its petals.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td><code>0.01</code></td>
+<td>After <code>length</code>.</td>
+</tr>
+<tr>
+<td><code>petals</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td>After <code>length</code>.</td>
+</tr>
+<tr>
+<td><code>petal_width</code></td>
+<td>number</td>
+<td><code>0.8</code></td>
+<td>Width of a petal over its length.</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>number</td>
+<td><code>75.0</code></td>
+<td>Angle of the petals from the flower's axis: 0 closed, 90 flat. In degrees.</td>
+</tr>
+<tr>
+<td><code>rings</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>Rings of petals; a filled flower has several.</td>
+</tr>
+<tr>
+<td><code>stamens</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Stamens and their length.</td>
+</tr>
+<tr>
+<td><code>stamen</code></td>
+<td>number</td>
+<td><code>0.005</code></td>
+<td>After <code>stamens</code>.</td>
+</tr>
+<tr>
+<td><code>sepals</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Leafy scales at the foot of a flower or round a fruit, and their length.</td>
+</tr>
+<tr>
+<td><code>sepal</code></td>
+<td>number</td>
+<td><code>0.005</code></td>
+<td>After <code>sepals</code>.</td>
+</tr>
+<tr>
+<td><code>ribs</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Grooves from top to bottom of a fruit, or the ribs of a lantern.</td>
+</tr>
+<tr>
+<td><code>drupelets</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Small globes that make up one fruit.</td>
+</tr>
+<tr>
+<td><code>twist</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Turns of a pod about its own length.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td><code>[0.8, 0.78, 0.7]</code></td>
+<td>After <code>twist</code>.</td>
+</tr>
+<tr>
+<td><code>other_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Flowers or fruits of one head range from <code>color</code> to this one.</td>
+</tr>
+<tr>
+<td><code>inner_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour in the throat of a flower, or at the tip of a fruit.</td>
+</tr>
+<tr>
+<td><code>center_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.60, 0.42, 0.06]</code></td>
+<td>Colour of the centre and the stamens' ends.</td>
+</tr>
+<tr>
+<td><code>stalk_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.16, 0.22, 0.06]</code></td>
+<td>After <code>center_color</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="vinehabit">VineHabit</h3>
+<ul>
+<li><code>"cling"</code>: Creeps over the surface and holds on to it, with undivided leaves in one layer.</li>
+<li><code>"twine"</code>: Woody stems wind round each other and spread in tiers along the wall, with divided leaves.</li>
+</ul>
+<h3 id="toothparams">ToothParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td></td>
+<td>Metres from one tooth to the next.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td></td>
+<td>Metres.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="seedlingparams">SeedlingParams</h3>
+<p>What sets the smallest plant apart from a grown one; ages between are in between.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>Length of its leaves, against 1 when grown.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Width of its leaves in relation to their length, against 1 when grown.</td>
+</tr>
+<tr>
+<td><code>leaves</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>Number of its leaves, against 1 when grown.</td>
+</tr>
+<tr>
+<td><code>curl</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Added to <code>curl</code> of its oldest leaves, in degrees.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="offsetparams">OffsetParams</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>Smallest and largest, against the plant itself.</td>
+</tr>
+<tr>
+<td><code>leaves</code></td>
+<td>number</td>
+<td></td>
+<td>Share of the plant's number of leaves.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="flowerstalkparams">FlowerStalkParams</h3>
+<p>Stalks bent over at the top, with hanging bells in <code>accent_color</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seasons</code></td>
+<td>list of <a href="#season">Season</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>stalks</code></td>
+<td>whole number</td>
+<td></td>
+<td>Most stalks on one plant; each has at least one.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td></td>
+<td>Metres.</td>
+</tr>
+<tr>
+<td><code>flowers</code></td>
+<td>number</td>
+<td></td>
+<td>After <code>length</code>.</td>
+</tr>
+<tr>
+<td><code>flower_length</code></td>
+<td>number</td>
+<td></td>
+<td>Metres.</td>
+</tr>
+<tr>
+<td><code>stalk_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>flower_length</code>.</td>
+</tr>
+<tr>
+<td><code>mouth_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the mouth of a flower.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="veinstyle">VeinStyle</h3>
+<ul>
+<li><code>"plain"</code>: Smooth skin with a little wax; hardly lets light through.</li>
+<li><code>"along"</code>: Parallel lines from foot to tip; on a round leaf, spokes from the middle.</li>
+<li><code>"across"</code>: Many fine parallel side veins from the midrib to the margin.</li>
+<li><code>"net"</code>: A midrib with side veins and a net between them.</li>
+</ul>
+<h3 id="partform">PartForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>text</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td><a href="#partshape">PartShape</a></td>
+<td><code>"point"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>material</code></td>
+<td><a href="#partmaterial">PartMaterial</a></td>
+<td><code>"leaf"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>whole number</td>
+<td><code>4</code></td>
+<td>Models made of this part and shared by all places where it grows. 0 = every one is its own, which limbs need.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td><code>0.1</code></td>
+<td>After <code>variants</code>.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td><code>0.05</code></td>
+<td>Full width, or diameter.</td>
+</tr>
+<tr>
+<td><code>uneven</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>How much single parts stray in size and bend, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>stretch</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Its length is what makes the plant as tall as <code>growth.height</code>.</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>Its length is such that its tip ends at this share of <code>growth.height</code>: above the middle of the plant, and at <code>growth.crown_radius</code>.</td>
+</tr>
+<tr>
+<td><code>outline</code></td>
+<td>list of 2 numbers</td>
+<td><code>[[0.0, 1.0], [1.0, 1.0]]</code></td>
+<td>Place from foot to tip, share of the full width.</td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>list of 2 numbers</td>
+<td></td>
+<td><code>turned</code>: distance from the axis as a share of half the width, and height as a share of the length. Runs from the axis at the foot, round the outside, to the axis again; the outside lies to its right.</td>
+</tr>
+<tr>
+<td><code>thickness</code></td>
+<td>list of 2 numbers</td>
+<td><code>[[0.0, 0.04]]</code></td>
+<td><code>blade</code>: place from foot to tip, share of the full width. <code>paddle</code>: the first value is the midrib's thickness.</td>
+</tr>
+<tr>
+<td><code>curl</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td>Bend over its length for the youngest and the oldest: positive toward the upper side, negative sags.</td>
+</tr>
+<tr>
+<td><code>curl_at</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 1.0]</code></td>
+<td>The shares of the length between which it bends.</td>
+</tr>
+<tr>
+<td><code>seek</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How strongly an own stem turns up (positive) or down on its way.</td>
+</tr>
+<tr>
+<td><code>wiggle</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Crookedness of a stem.</td>
+</tr>
+<tr>
+<td><code>hollow</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td>Blades and paddles: how far the cross-section closes, for the youngest and the oldest. 0 = flat.</td>
+</tr>
+<tr>
+<td><code>foot_hollow</code></td>
+<td>number</td>
+<td></td>
+<td>The same at the foot of a blade, where it may clasp what it grows on.</td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Thickness from upper to lower side against the width.</td>
+</tr>
+<tr>
+<td><code>foot_flat</code></td>
+<td>number</td>
+<td></td>
+<td>The same at the foot of a turned part, where it may be rounder.</td>
+</tr>
+<tr>
+<td><code>sides</code></td>
+<td>whole number</td>
+<td><code>12</code></td>
+<td>After <code>foot_flat</code>.</td>
+</tr>
+<tr>
+<td><code>rings</code></td>
+<td>whole number</td>
+<td><code>12</code></td>
+<td>After <code>foot_flat</code>.</td>
+</tr>
+<tr>
+<td><code>facets</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Sharp edges and plane faces.</td>
+</tr>
+<tr>
+<td><code>coil</code></td>
+<td><a href="#coilform">CoilForm</a></td>
+<td></td>
+<td>A spring round the part's axis.</td>
+</tr>
+<tr>
+<td><code>ribs</code></td>
+<td><a href="#ribform">RibForm</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>joints</code></td>
+<td><a href="#jointform">JointForm</a></td>
+<td></td>
+<td>Narrow places at which a stem's segments meet.</td>
+</tr>
+<tr>
+<td><code>lobes</code></td>
+<td><a href="#lobeform">LobeForm</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notch</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>A slit from the edge toward the middle of a round leaf: its angle, and its depth as a share of the radius.</td>
+</tr>
+<tr>
+<td><code>wave</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td>Waves round the rim or along a margin, and their height as a share of the width.</td>
+</tr>
+<tr>
+<td><code>lumps</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 3.0]</code></td>
+<td>Lumps and dents: their height as a share of the width, and how many fit round it.</td>
+</tr>
+<tr>
+<td><code>furrows</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td>Relief of the recipe's bark style: its depth, and its turn per metre of length.</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td>number</td>
+<td></td>
+<td>Parts beside each other on the ground share it out: each fills the cell between its neighbours, less a gap this wide.</td>
+</tr>
+<tr>
+<td><code>ragged</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Jagged end of broken wood or a torn rim, as a share of the width.</td>
+</tr>
+<tr>
+<td><code>cuts</code></td>
+<td><a href="#cutform">CutForm</a></td>
+<td></td>
+<td>Splits from the margin toward the midrib.</td>
+</tr>
+<tr>
+<td><code>teeth</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td>Teeth along each edge of a paddle: how many, and how deep, as a share of half its width.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td><code>[0.2, 0.3, 0.1]</code></td>
+<td>After <code>teeth</code>.</td>
+</tr>
+<tr>
+<td><code>old_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the oldest, against <code>color</code> of the youngest.</td>
+</tr>
+<tr>
+<td><code>foot_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour at the foot, and up to which share of the length.</td>
+</tr>
+<tr>
+<td><code>foot_to</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>After <code>foot_color</code>.</td>
+</tr>
+<tr>
+<td><code>tip_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour at the tip, and from which share of the length.</td>
+</tr>
+<tr>
+<td><code>tip_from</code></td>
+<td>number</td>
+<td><code>0.8</code></td>
+<td>After <code>tip_color</code>.</td>
+</tr>
+<tr>
+<td><code>edge_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the margins, and of the rim of a turned part.</td>
+</tr>
+<tr>
+<td><code>edge</code></td>
+<td>number</td>
+<td><code>0.12</code></td>
+<td>After <code>edge_color</code>.</td>
+</tr>
+<tr>
+<td><code>under_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the lower side; on a coil, of its inner side.</td>
+</tr>
+<tr>
+<td><code>valley_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour in the valleys between ribs and in dents.</td>
+</tr>
+<tr>
+<td><code>top_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of what faces the sky, in patches: how much of it they cover.</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>2 numbers</td>
+<td><code>[0.5; 2]</code></td>
+<td>For the youngest and the oldest.</td>
+</tr>
+<tr>
+<td><code>bands</code></td>
+<td><a href="#bandform">BandForm</a></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>mottle</code></td>
+<td>number</td>
+<td><code>0.15</code></td>
+<td>Blotches of lighter and darker colour, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>tile</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>Size of one tile of the bark's texture.</td>
+</tr>
+<tr>
+<td><code>grows</code></td>
+<td>list of <a href="#growthform">GrowthForm</a></td>
+<td></td>
+<td>Parts that grow on another part</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="palmblade">PalmBlade</h3>
+<ul>
+<li><code>"feather"</code>: Two rows of leaflets along a midrib.</li>
+<li><code>"fan"</code>: A round pleated blade, split into segments at the rim.</li>
+</ul>
+<h3 id="palmfruit">PalmFruit</h3>
+<p>The branched clusters that bear flowers and then fruit.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clusters</code></td>
+<td>number</td>
+<td><code>4.0</code></td>
+<td>Clusters on a grown palm: <code>cluster_count</code>.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Length of a cluster's main stalk in metres: <code>inflorescence_length</code>.</td>
+</tr>
+<tr>
+<td><code>bare</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Share of the main stalk that is bare.</td>
+</tr>
+<tr>
+<td><code>rise_deg</code></td>
+<td>number</td>
+<td><code>40.0</code></td>
+<td>Angle above the horizon at which clusters leave the trunk, in degrees, and how far their weight bends them, in radians.</td>
+</tr>
+<tr>
+<td><code>sag</code></td>
+<td>number</td>
+<td><code>1.6</code></td>
+<td>After <code>rise_deg</code>.</td>
+</tr>
+<tr>
+<td><code>branches</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Branches of the main stalk, and their length in metres. 0 = the strands sit on the main stalk.</td>
+</tr>
+<tr>
+<td><code>branch_length</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>After <code>branches</code>.</td>
+</tr>
+<tr>
+<td><code>strands</code></td>
+<td>number</td>
+<td><code>40.0</code></td>
+<td>Strands of a cluster, and their length in metres.</td>
+</tr>
+<tr>
+<td><code>strand_length</code></td>
+<td>number</td>
+<td><code>0.35</code></td>
+<td>After <code>strands</code>.</td>
+</tr>
+<tr>
+<td><code>stalk_color</code></td>
+<td>3 numbers</td>
+<td><code>[0.36, 0.26, 0.08]</code></td>
+<td>Colour of stalk and strands once the fruit is set. Flowers have the recipe's accent colour.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>200.0</code></td>
+<td>Fruits in a cluster. If there are fewer than strands, each hangs on a strand of its own in a tight bunch.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>2 numbers</td>
+<td><code>[0.015, 0.012]</code></td>
+<td>Length and width of a fruit in metres.</td>
+</tr>
+<tr>
+<td><code>edges</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Height of the three keels of a fruit, as a share of its width. 0 = round.</td>
+</tr>
+<tr>
+<td><code>colors</code></td>
+<td>[3 numbers; 2]</td>
+<td><code>[[0.20, 0.24, 0.05], [0.22, 0.05, 0.02]]</code></td>
+<td>Colour of unripe and of ripe fruit.</td>
+</tr>
+<tr>
+<td><code>flower_seasons</code></td>
+<td>list of <a href="#season">Season</a></td>
+<td><code>["spring"]</code></td>
+<td>After <code>colors</code>.</td>
+</tr>
+<tr>
+<td><code>fruit_seasons</code></td>
+<td>list of <a href="#season">Season</a></td>
+<td><code>["summer", "autumn"]</code></td>
+<td>Seasons with fruit. It ripens from the first to the last; with all four, every stage is there at once.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="leafshape">LeafShape</h3>
+<ul>
+<li><code>"oak_lobed"</code></li>
+<li><code>"birch_serrate"</code></li>
+<li><code>"willow_lanceolate"</code></li>
+<li><code>"pine_needle_fascicle"</code></li>
+<li><code>"spruce_needle_spray"</code></li>
+<li><code>"maple_palmate"</code></li>
+<li><code>"olive_narrow"</code></li>
+<li><code>"cypress_scale"</code></li>
+<li><code>"ivy_lobed"</code></li>
+<li><code>"rhododendron_oblong"</code></li>
+<li><code>"buxus_oval"</code></li>
+</ul>
+<h3 id="impostoruse">ImpostorUse</h3>
+<ul>
+<li><code>"auto"</code>: For plants of 2.5 m and up.</li>
+<li><code>"always"</code></li>
+<li><code>"never"</code></li>
+</ul>
+<h3 id="herbleafkind">HerbLeafKind</h3>
+<ul>
+<li><code>"broad"</code>: Toothed blades on stalks, in a spiral up the stem.</li>
+<li><code>"narrow"</code>: Narrow, blunt and rolled at the edges, in crossed pairs on leafy shoots: a low cushion on a woody base that lives for years, with bare flower stalks fanning out of it.</li>
+<li><code>"grass"</code>: Grass blades, each on a sheath that starts at a joint of the stem.</li>
+</ul>
+<h3 id="leafteeth">LeafTeeth</h3>
+<p>Saw teeth along the edge.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>whole number</td>
+<td></td>
+<td>Large teeth on each side of the leaf, or of each lobe.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td>Depth as a share of the half width.</td>
+</tr>
+<tr>
+<td><code>lean</code></td>
+<td>number</td>
+<td></td>
+<td>How far a tooth points forward: 0 = straight out, 1 = its tip lies over the next notch.</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>true or false</td>
+<td></td>
+<td>A small tooth sits on the back of each large one.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbpetals">ForbPetals</h3>
+<p>Petals, sepals, rays or bracts of one kind. Pairs of numbers go from the outermost to the innermost.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>5.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>at</code></td>
+<td>list of number</td>
+<td></td>
+<td>Directions, if they are not spread evenly: 0 is the upper side of a flower that faces sideways.</td>
+</tr>
+<tr>
+<td><code>spiral</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>They wind inward in a spiral rather than stand in one ring.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>2 numbers</td>
+<td><code>[0.02, 0.012]</code></td>
+<td>After <code>spiral</code>.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 1.0]</code></td>
+<td>Relative sizes of the outermost and the innermost, and how much each strays.</td>
+</tr>
+<tr>
+<td><code>vary</code></td>
+<td>number</td>
+<td><code>0.06</code></td>
+<td>After <code>scale</code>.</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td>list of 2 numbers</td>
+<td><code>[[0.0, 0.25], [0.3, 0.75], [0.65, 1.0], [0.9, 0.7], [1.0, 0.0]]</code></td>
+<td>Half width from foot to tip: [along, share].</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>2 numbers</td>
+<td><code>[0.001, 0.001]</code></td>
+<td>Distance from the axis and height along it, of the feet.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.0]</code></td>
+<td>After <code>radius</code>.</td>
+</tr>
+<tr>
+<td><code>rise</code></td>
+<td>2 numbers</td>
+<td><code>[25.0, 25.0]</code></td>
+<td>Angle above the flower's plane at the foot, and how far they turn down toward the tip (up if negative).</td>
+</tr>
+<tr>
+<td><code>bend</code></td>
+<td>2 numbers</td>
+<td><code>[20.0, 20.0]</code></td>
+<td>After <code>rise</code>.</td>
+</tr>
+<tr>
+<td><code>late</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>After <code>rise</code>.</td>
+</tr>
+<tr>
+<td><code>cup</code></td>
+<td>number</td>
+<td><code>15.0</code></td>
+<td>How far they curl up toward the edges: angle at the edge.</td>
+</tr>
+<tr>
+<td><code>ruffle</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Ripples near the tip as a share of the half width.</td>
+</tr>
+<tr>
+<td><code>twist</code></td>
+<td>number</td>
+<td><code>6.0</code></td>
+<td>After <code>ruffle</code>.</td>
+</tr>
+<tr>
+<td><code>cut</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 0.0]</code></td>
+<td>Points that the end is cut into, and how deep, as a share of the length.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td><code>[0.8, 0.8, 0.8]</code></td>
+<td>After <code>cut</code>.</td>
+</tr>
+<tr>
+<td><code>foot_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the foot, and how far up it reaches.</td>
+</tr>
+<tr>
+<td><code>foot</code></td>
+<td>number</td>
+<td><code>0.25</code></td>
+<td>After <code>foot_color</code>.</td>
+</tr>
+<tr>
+<td><code>edge_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the edge and the tip.</td>
+</tr>
+<tr>
+<td><code>spots</code></td>
+<td><a href="#forbspots">ForbSpots</a></td>
+<td></td>
+<td>Dark dots on both faces, as on many lilies.</td>
+</tr>
+<tr>
+<td><code>leafy</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Drawn as a leaf, with its veins and its colour in autumn, instead of as a petal.</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>2 whole numbers</td>
+<td><code>[7, 5]</code></td>
+<td>After <code>leafy</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbsolid">ForbSolid</h3>
+<p>A round body: a cup, a pod, a fruit or a spike.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>profile</code></td>
+<td>list of 2 numbers</td>
+<td><code>[[0.001, 0.0], [0.002, 0.002], [0.001, 0.004]]</code></td>
+<td>[Radius, height along the axis] from foot to top.</td>
+</tr>
+<tr>
+<td><code>sides</code></td>
+<td>whole number</td>
+<td><code>8</code></td>
+<td>After <code>profile</code>.</td>
+</tr>
+<tr>
+<td><code>ribs</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.0]</code></td>
+<td>Ribs around it, and their height as a share of the radius.</td>
+</tr>
+<tr>
+<td><code>rough</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Roughness of its surface as a share of the radius.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td><code>[0.12, 0.2, 0.05]</code></td>
+<td>After <code>rough</code>.</td>
+</tr>
+<tr>
+<td><code>top_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>rough</code>.</td>
+</tr>
+<tr>
+<td><code>ring</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 0.0]</code></td>
+<td>This many in a ring of this radius; 1 stands on the axis.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbflorets">ForbFlorets</h3>
+<p>Many slender parts on a dome: florets, stamens, bristles or hairs.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>30.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>core</code></td>
+<td>2 numbers</td>
+<td><code>[0.004, 0.001]</code></td>
+<td>Radius and height of the dome that they stand on, and the height of its foot.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>After <code>core</code>.</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Part of the dome that carries them: angles from its top. 90 is the rim, and 180 all round a ball.</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>number</td>
+<td><code>90.0</code></td>
+<td>After <code>from</code>.</td>
+</tr>
+<tr>
+<td><code>fan</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>How far they fan out: 0 all along the axis, 1 straight off the dome.</td>
+</tr>
+<tr>
+<td><code>droop</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far they hang under their own weight, as a share of their length.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>2 numbers</td>
+<td><code>[0.003, 0.003]</code></td>
+<td>Length of the innermost and the outermost, and thickness.</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>number</td>
+<td><code>0.0008</code></td>
+<td>After <code>length</code>.</td>
+</tr>
+<tr>
+<td><code>shape</code></td>
+<td>3 numbers</td>
+<td><code>[0.8, 0.8, 1.0]</code></td>
+<td>Width at foot, middle and tip as shares of <code>width</code>. The tip may be a knob.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td><code>[0.7, 0.45, 0.02]</code></td>
+<td>After <code>shape</code>.</td>
+</tr>
+<tr>
+<td><code>tip_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>shape</code>.</td>
+</tr>
+<tr>
+<td><code>eye_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>Colour of the innermost.</td>
+</tr>
+<tr>
+<td><code>plume</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 0.0]</code></td>
+<td>Hairs that spread from each tip, and their length.</td>
+</tr>
+<tr>
+<td><code>sides</code></td>
+<td>whole number</td>
+<td><code>4</code></td>
+<td>After <code>plume</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbbell">ForbBell</h3>
+<p>A hollow tube with an open, lobed mouth.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td><code>0.02</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>profile</code></td>
+<td>list of 2 numbers</td>
+<td><code>[[0.002, 0.0], [0.004, 0.2], [0.005, 0.7], [0.006, 1.0]]</code></td>
+<td>[Radius, share of the length] from foot to mouth.</td>
+</tr>
+<tr>
+<td><code>lobes</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td>Lobes at the mouth, their share of the length, and how far their tips curl back.</td>
+</tr>
+<tr>
+<td><code>cut</code></td>
+<td>number</td>
+<td><code>0.2</code></td>
+<td>After <code>lobes</code>.</td>
+</tr>
+<tr>
+<td><code>curl</code></td>
+<td>number</td>
+<td><code>40.0</code></td>
+<td>After <code>lobes</code>.</td>
+</tr>
+<tr>
+<td><code>slant</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>The mouth is cut off at this angle.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td><code>[0.3, 0.2, 0.7]</code></td>
+<td>After <code>slant</code>.</td>
+</tr>
+<tr>
+<td><code>foot_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>slant</code>.</td>
+</tr>
+<tr>
+<td><code>inner_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>slant</code>.</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td>2 whole numbers</td>
+<td><code>[10, 20]</code></td>
+<td>After <code>slant</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forborder">ForbOrder</h3>
+<p>How leaves or flowers stand around a stem.</p>
+<ul>
+<li><code>"spiral"</code></li>
+<li><code>"opposite"</code>: Pairs, each at right angles to the last.</li>
+<li><code>"ranks"</code>: Two rows on opposite sides.</li>
+<li><code>"ring"</code>: All at one height.</li>
+</ul>
+<h3 id="forbleaves">ForbLeaves</h3>
+<p>Leaves on a stem. Pairs of numbers go from the lowest to the highest.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leaf</code></td>
+<td>text</td>
+<td></td>
+<td>Name in <code>[forb.leaf]</code>, or "none" for bare joints.</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>8.0</code></td>
+<td><code>leaf_count</code>: how many on a stem.</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><a href="#forborder">ForbOrder</a></td>
+<td><code>"spiral"</code></td>
+<td>After <code>count</code>.</td>
+</tr>
+<tr>
+<td><code>span</code></td>
+<td>2 numbers</td>
+<td><code>[0.05, 0.9]</code></td>
+<td>The part of the stem that carries them, as shares of its length.</td>
+</tr>
+<tr>
+<td><code>rise</code></td>
+<td>2 numbers</td>
+<td><code>[20.0, 45.0]</code></td>
+<td>Angle above the horizon.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>3 numbers</td>
+<td><code>[0.8, 1.0, 0.4]</code></td>
+<td>Size at the lowest, the middle and the highest.</td>
+</tr>
+<tr>
+<td><code>sheath</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far up to the next leaf its sheath wraps the stem.</td>
+</tr>
+<tr>
+<td><code>kept</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Share of them still on a dead stem. Their sheaths stay.</td>
+</tr>
+<tr>
+<td><code>one_sided</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far they all turn to the side that the stem leans to, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>on_branches</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Side branches carry them too: this many each.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbbranches">ForbBranches</h3>
+<p>Side branches of a stem. Pairs of numbers go from the lowest to the highest.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>4.0</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>span</code></td>
+<td>2 numbers</td>
+<td><code>[0.4, 0.85]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td>number</td>
+<td><code>40.0</code></td>
+<td>Angle from the stem at the foot, and how far they turn upright again.</td>
+</tr>
+<tr>
+<td><code>lift</code></td>
+<td>number</td>
+<td><code>25.0</code></td>
+<td>After <code>angle</code>.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>2 numbers</td>
+<td><code>[0.4, 0.2]</code></td>
+<td>Length as a share of the stem's.</td>
+</tr>
+<tr>
+<td><code>again</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Branches on every branch.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbhead">ForbHead</h3>
+<p>Flowers on a stem. Pairs of numbers go from the lowest to the highest.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td><a href="#forbheadkind">ForbHeadKind</a></td>
+<td><code>"single"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td><code>12.0</code></td>
+<td><code>flower_count</code>: flowers, or side branches of a panicle.</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>number</td>
+<td><code>0.1</code></td>
+<td><code>spike_length</code>: the part of the stem that carries them.</td>
+</tr>
+<tr>
+<td><code>below</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Bare stem above them.</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><a href="#forborder">ForbOrder</a></td>
+<td><code>"spiral"</code></td>
+<td>After <code>below</code>.</td>
+</tr>
+<tr>
+<td><code>one_sided</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far they all turn to one side, 0 to 1: the side that the stem leans to.</td>
+</tr>
+<tr>
+<td><code>stalk</code></td>
+<td>2 numbers</td>
+<td><code>[0.01, 0.01]</code></td>
+<td>Stalks of the flowers or side branches: length, radius, angle from the stem, and how far they bend down.</td>
+</tr>
+<tr>
+<td><code>stalk_radius</code></td>
+<td>number</td>
+<td><code>0.0006</code></td>
+<td>After <code>stalk</code>.</td>
+</tr>
+<tr>
+<td><code>stalk_color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>stalk</code>.</td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td>2 numbers</td>
+<td><code>[50.0, 40.0]</code></td>
+<td>After <code>stalk</code>.</td>
+</tr>
+<tr>
+<td><code>droop</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>After <code>stalk</code>.</td>
+</tr>
+<tr>
+<td><code>nod</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>A single flower hangs by <code>droop</code> when it is open too, not only as a bud.</td>
+</tr>
+<tr>
+<td><code>face</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far the flowers turn to face the side that the stem leans to, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>stray</code></td>
+<td>number</td>
+<td><code>8.0</code></td>
+<td>How far each strays from the way it should face.</td>
+</tr>
+<tr>
+<td><code>grains</code></td>
+<td>number</td>
+<td><code>300.0</code></td>
+<td>Flowers per metre of a panicle's branch.</td>
+</tr>
+<tr>
+<td><code>open</code></td>
+<td>text</td>
+<td></td>
+<td>Names in <code>[forb.bloom]</code>: open flowers, those above and those below them.</td>
+</tr>
+<tr>
+<td><code>bud</code></td>
+<td>text</td>
+<td></td>
+<td>After <code>open</code>.</td>
+</tr>
+<tr>
+<td><code>fruit</code></td>
+<td>text</td>
+<td></td>
+<td>After <code>open</code>.</td>
+</tr>
+<tr>
+<td><code>shown</code></td>
+<td>2 numbers</td>
+<td><code>[0.0, 1.0]</code></td>
+<td>Up to the first share of the way all are in fruit, from the second one on all are in bud. For a single flower: shares of the stems.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 1.0]</code></td>
+<td>Relative size of the lowest and the highest.</td>
+</tr>
+<tr>
+<td><code>fit</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Radius of the stem that a single flower is drawn for; it grows and shrinks with the stem. 0 if it does not.</td>
+</tr>
+<tr>
+<td><code>on_branches</code></td>
+<td>true or false</td>
+<td><code>true</code></td>
+<td>Side branches carry this too.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="coneform">ConeForm</h3>
+<ul>
+<li><code>"hanging"</code>: Long cones of thin scales that hang (spruce).</li>
+<li><code>"upright"</code>: The same, standing on the boughs (fir, larch).</li>
+<li><code>"ball"</code>: Round ones made of a few shields, or berries.</li>
+<li><code>"berry"</code>: Many small smooth berries all along the shoots, on the outside of the crown too (junipers with scale leaves).</li>
+</ul>
+<h3 id="propform">PropForm</h3>
+<p>Roots that leave the wood above the ground and grow down into it. Lengths in metres.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stilts</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Roots that arch out from the trunk like stilts.</td>
+</tr>
+<tr>
+<td><code>stilt_from</code></td>
+<td>2 numbers</td>
+<td><code>[0.8, 2.0]</code></td>
+<td>Least and most height at which they leave the trunk.</td>
+</tr>
+<tr>
+<td><code>stilt_reach</code></td>
+<td>2 numbers</td>
+<td><code>[1.0, 2.5]</code></td>
+<td>Least and most distance from the trunk at which they enter the ground.</td>
+</tr>
+<tr>
+<td><code>stilt_radius</code></td>
+<td>number</td>
+<td><code>0.05</code></td>
+<td>After <code>stilt_reach</code>.</td>
+</tr>
+<tr>
+<td><code>hanging</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>Roots that hang down from the limbs.</td>
+</tr>
+<tr>
+<td><code>rooted</code></td>
+<td>number</td>
+<td><code>0.7</code></td>
+<td>Share of those that have reached the ground and thickened into pillars.</td>
+</tr>
+<tr>
+<td><code>hanging_radius</code></td>
+<td>2 numbers</td>
+<td><code>[0.015, 0.08]</code></td>
+<td>Radius of a loose root and of the stoutest pillar.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="legform">LegForm</h3>
+<p>Legs that stand in a ring, lean or wind round the empty middle, and run together into one trunk. Lengths in metres.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>whole number</td>
+<td><code>5</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>lanes</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>Ribs of wood side by side in each leg: 1 = a round leg, 3 = a flat strap.</td>
+</tr>
+<tr>
+<td><code>radius</code></td>
+<td>number</td>
+<td><code>0.15</code></td>
+<td>Radius of a rib.</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td>number</td>
+<td><code>3.0</code></td>
+<td>Height at which the legs come together.</td>
+</tr>
+<tr>
+<td><code>top</code></td>
+<td>number</td>
+<td><code>3.5</code></td>
+<td>Height up to which they can be followed as ridges on the trunk.</td>
+</tr>
+<tr>
+<td><code>ring</code></td>
+<td>2 numbers</td>
+<td><code>[0.7, 0.3]</code></td>
+<td>Radius of the ring of legs on the ground, and from <code>join</code> upwards.</td>
+</tr>
+<tr>
+<td><code>belly</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far the ring bulges out half way up.</td>
+</tr>
+<tr>
+<td><code>arch</code></td>
+<td>number</td>
+<td><code>1.5</code></td>
+<td>How late a leg turns in towards the trunk: 1 = a straight line, 2 = an arch.</td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Turn round the middle between ground and <code>join</code>, in degrees.</td>
+</tr>
+<tr>
+<td><code>shoulder</code></td>
+<td>number</td>
+<td><code>0.4</code></td>
+<td>Radius with which limbs leave the trunk, as a share of the trunk's.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="thornform">ThornForm</h3>
+<p>Sharp spines on the shoots.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>Least and most length (m).</td>
+</tr>
+<tr>
+<td><code>every</code></td>
+<td>number</td>
+<td></td>
+<td>Thorns, or pairs of them, per metre of shoot.</td>
+</tr>
+<tr>
+<td><code>pairs</code></td>
+<td>true or false</td>
+<td></td>
+<td>After <code>every</code>.</td>
+</tr>
+<tr>
+<td><code>tip</code></td>
+<td>true or false</td>
+<td></td>
+<td>A shoot ends in a thorn.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>tip</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="leafoutline">LeafOutline</h3>
+<p>The edge of a leaf. Lengths are shares of the leaf's own: 0 at the foot of the blade, 1 at its tip.</p>
+<ul>
+<li><code>"curve"</code>: Half width <code>sin(πt)^power · (base + gain·t)</code>, scaled to a widest point of 1.</li>
+<li><code>"rows"</code>: Points of the edge from foot to tip: [along the midrib, along the edge, half width]. A smooth line joins them.</li>
+<li><code>"lobes"</code>: Lobes that radiate from the stalk, from left to right: [angle in degrees, length, width]. Neighbours are joined for the share <code>web</code> of their length.</li>
+</ul>
+<h3 id="leafdivision">LeafDivision</h3>
+<p>Leaflets of a compound leaf. <code>foliage.leaf_length</code> is then the whole leaf without its stalk, and the <code>outline</code> that of one leaflet.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fingers</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Leaflets spread like fingers from the end of the stalk; otherwise they stand in pairs along it.</td>
+</tr>
+<tr>
+<td><code>pairs</code></td>
+<td>[whole number; 2]</td>
+<td><code>[4, 5]</code></td>
+<td>Fewest and most pairs of leaflets, or of side stalks if the leaf is divided twice. With <code>fingers</code>, the number of leaflets.</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>true or false</td>
+<td><code>true</code></td>
+<td>A single leaflet closes the end of the leaf.</td>
+</tr>
+<tr>
+<td><code>twice</code></td>
+<td>[whole number; 2]</td>
+<td><code>[0, 0]</code></td>
+<td>Fewest and most pairs of leaflets on each side stalk; <code>[0, 0]</code> = divided once.</td>
+</tr>
+<tr>
+<td><code>side</code></td>
+<td>number</td>
+<td><code>0.35</code></td>
+<td>Length of the longest side stalk as a share of the leaf's.</td>
+</tr>
+<tr>
+<td><code>leaflet</code></td>
+<td>2 numbers</td>
+<td><code>[0.07, 0.03]</code></td>
+<td>Usual length and width of a leaflet in metres; <code>individuals.leaflet_length</code> and <code>leaflet_width</code> override it.</td>
+</tr>
+<tr>
+<td><code>angle</code></td>
+<td>number</td>
+<td><code>62.0</code></td>
+<td>Angle between leaflet or side stalk and the leaf's stalk, in degrees. With <code>fingers</code>, that of the outermost ones.</td>
+</tr>
+<tr>
+<td><code>droop</code></td>
+<td>number</td>
+<td><code>0.15</code></td>
+<td>How far leaflets hang: 0 = level, 1 = steeply down.</td>
+</tr>
+<tr>
+<td><code>taper</code></td>
+<td>number</td>
+<td><code>0.2</code></td>
+<td>How much smaller the leaflets nearest the foot are.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="fruitkind">FruitKind</h3>
+<ul>
+<li><code>"catkin"</code>: Tassels of tiny flowers or seeds.</li>
+<li><code>"key"</code>: Pairs of winged seeds.</li>
+<li><code>"drupe"</code>: Fleshy fruit with a stone.</li>
+<li><code>"blossom"</code>: Flowers with <code>petals</code> petals.</li>
+<li><code>"pea"</code>: Flowers of the pea family: a broad standard folded back above a boat of wings and keel, in a cup of the colour <code>center</code>.</li>
+</ul>
+<h3 id="fruithold">FruitHold</h3>
+<p>How the flowers or fruit of one bunch are held.</p>
+<ul>
+<li><code>"spray"</code>: One after another along a common stalk.</li>
+<li><code>"umbel"</code>: Each on its own stalk from one point, spreading like the ribs of an umbrella.</li>
+<li><code>"panicle"</code>: A cone of side stalks round a common one.</li>
+<li><code>"loose"</code>: Each hangs on its own stalk.</li>
+</ul>
+<h3 id="flowerform">FlowerForm</h3>
+<ul>
+<li><code>"truss"</code>: A dome of funnel-shaped flowers on the shoot's end.</li>
+<li><code>"panicle"</code>: A tall stalk with many tiny heads.</li>
+</ul>
+<h3 id="flowerstage">FlowerStage</h3>
+<p>What flowering shoots carry in a season.</p>
+<ul>
+<li><code>"none"</code></li>
+<li><code>"bud"</code>: Closed buds, some of them just opening.</li>
+<li><code>"open"</code></li>
+<li><code>"seed"</code>: Ripe or empty fruit.</li>
+</ul>
+<h3 id="bearkind">BearKind</h3>
+<p>What a flower or fruit is.</p>
+<ul>
+<li><code>"flower"</code>: Petals round a centre, with or without a tube below them.</li>
+<li><code>"bell"</code>: A small closed urn or bell.</li>
+<li><code>"lipped"</code>: A curved tube with two lips and long stamens.</li>
+<li><code>"pea"</code>: A pea flower.</li>
+<li><code>"berry"</code>: A round or egg-shaped fruit, a nut or a capsule.</li>
+<li><code>"catkin"</code></li>
+<li><code>"pod"</code>: A flat pod.</li>
+<li><code>"bristle"</code>: A thin bristle: a style, or a long needle.</li>
+<li><code>"lantern"</code>: A hanging paper lantern on ribs.</li>
+</ul>
+<h3 id="bearplace">BearPlace</h3>
+<p>Where flowers and fruit sit.</p>
+<ul>
+<li><code>"tips"</code>: On the ends of a shoot and its side shoots.</li>
+<li><code>"nodes"</code>: Beside leaves, or on bare wood, along a shoot and its side shoots.</li>
+<li><code>"canes"</code>: On the end of a cane.</li>
+<li><code>"ground"</code>: On the ground beside the canes.</li>
+</ul>
+<h3 id="bearhead">BearHead</h3>
+<p>How the flowers or fruits of one head stand.</p>
+<ul>
+<li><code>"cluster"</code>: Each on a stalk from one point.</li>
+<li><code>"plate"</code>: A flat or slightly domed plate on branched stalks.</li>
+<li><code>"ball"</code></li>
+<li><code>"cone"</code>: Wide below, narrowing to its tip.</li>
+<li><code>"spike"</code>: Close along one stalk.</li>
+</ul>
+<h3 id="partshape">PartShape</h3>
+<ul>
+<li><code>"point"</code>: Nothing to see: a place from which others grow.</li>
+<li><code>"stem"</code>: A round stem of <code>width</code>, narrowed along its length by <code>outline</code>.</li>
+<li><code>"turned"</code>: <code>profile</code> turned about the axis: caps, cups, pads, fruits, round leaves.</li>
+<li><code>"blade"</code>: A thick, closed leaf with <code>outline</code>, <code>thickness</code> and <code>hollow</code>.</li>
+<li><code>"paddle"</code>: A thin leaf on a midrib, which <code>cuts</code> may split along its side veins.</li>
+<li><code>"scan"</code>: A scanned leaf, see <code>foliage.scan</code>.</li>
+</ul>
+<h3 id="partmaterial">PartMaterial</h3>
+<ul>
+<li><code>"bark"</code></li>
+<li><code>"leaf"</code></li>
+<li><code>"flesh"</code>: Flowers, fruit, spines, fungi.</li>
+</ul>
+<h3 id="coilform">CoilForm</h3>
+<p>A spring round the part's axis.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>turns</code></td>
+<td>2 numbers</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>Width of the coil at its foot and at its top.</td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td>number</td>
+<td></td>
+<td>Share of the length, at the end, that reaches out sideways instead.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ribform">RibForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>2 numbers</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td>Depth of the valleys as a share of the radius.</td>
+</tr>
+<tr>
+<td><code>sharp</code></td>
+<td>number</td>
+<td></td>
+<td>1 = V-shaped valleys, below 1 broad ribs with narrow gaps, above 1 thin wings.</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>number</td>
+<td></td>
+<td>Shares of the way along the outline between which there are ribs.</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>After <code>from</code>.</td>
+</tr>
+<tr>
+<td><code>fork</code></td>
+<td>number</td>
+<td><code>2.0</code></td>
+<td>Share from which a rib is split in two; above 1 never.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="jointform">JointForm</h3>
+<p>Narrow places at which a stem's segments meet.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>every</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>Length of a segment, least and most.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td>How deep the waist is, as a share of the radius; negative makes a raised ring.</td>
+</tr>
+<tr>
+<td><code>wide</code></td>
+<td>number</td>
+<td></td>
+<td>Share of a segment that the waist takes up.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="lobeform">LobeForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>A single one leaves a gap toward the bearer: a half-round shelf. As many as there are ribs: one on each rib.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>number</td>
+<td></td>
+<td>How far the gaps reach toward the middle, as a share of the radius.</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>number</td>
+<td></td>
+<td>Width of a gap, as a share of a lobe.</td>
+</tr>
+<tr>
+<td><code>lift</code></td>
+<td>number</td>
+<td></td>
+<td>How far lobes bend up along the axis, as a share of the width.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="cutform">CutForm</h3>
+<p>Splits from the margin toward the midrib.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>On each side: fewest and most, the youngest and the oldest leaf differ in <code>depth</code>.</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>Depth for the youngest and the oldest, as a share of the way to the midrib.</td>
+</tr>
+<tr>
+<td><code>gap</code></td>
+<td>number</td>
+<td></td>
+<td>Share of a strip's width that is lost at the margin.</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td>number</td>
+<td></td>
+<td>How round the ends of the strips are, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>droop</code></td>
+<td>number</td>
+<td></td>
+<td>How far single strips hang down, for the oldest.</td>
+</tr>
+<tr>
+<td><code>slant</code></td>
+<td>2 numbers</td>
+<td><code>[70.0, 50.0]</code></td>
+<td>Angle between midrib and side veins, at the foot and at the tip. Above 90 they point back.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bandform">BandForm</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>wide</code></td>
+<td>number</td>
+<td></td>
+<td>Share of a band's distance that it covers.</td>
+</tr>
+<tr>
+<td><code>uneven</code></td>
+<td>number</td>
+<td></td>
+<td>How ragged and faint they are in places, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>fade</code></td>
+<td>number</td>
+<td></td>
+<td>How far they have faded on the oldest, 0 to 1.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="growthform">GrowthForm</h3>
+<p>Parts that grow on another part. Pairs hold a value for the youngest, at <code>to</code>, and one for the oldest, at <code>from</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>part</code></td>
+<td>text</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>arrange</code></td>
+<td><a href="#arrange">Arrange</a></td>
+<td><code>"along"</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>list of 2 numbers</td>
+<td><code>[[1.0, 1.0]]</code></td>
+<td>Fewest and most, for each generation of a part that grows on its own kind; the last goes for all later ones.</td>
+</tr>
+<tr>
+<td><code>spacing</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Distance between them. <code>along</code>: takes the place of <code>count</code> when it is set.</td>
+</tr>
+<tr>
+<td><code>rows</code></td>
+<td>whole number</td>
+<td><code>1</code></td>
+<td>After <code>spacing</code>.</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Shares of the length, or of the way along the outline, between which they grow.</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>After <code>from</code>.</td>
+</tr>
+<tr>
+<td><code>young_from</code></td>
+<td>number</td>
+<td></td>
+<td><code>from</code> on the smallest plant; ages between are in between. A young conifer bears limbs down to the ground, an old one lost them.</td>
+</tr>
+<tr>
+<td><code>keep</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>How far they keep their grown size on a young plant: 0 = they shrink with it, 1 = full size from the start, as the leaves of plants whose trunk grows up under them.</td>
+</tr>
+<tr>
+<td><code>reach</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td><code>ground</code>: distance from the foot.</td>
+</tr>
+<tr>
+<td><code>turn</code></td>
+<td>number</td>
+<td><code>137.507_77</code></td>
+<td>After <code>reach</code>.</td>
+</tr>
+<tr>
+<td><code>lean</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td>Angle away from the axis, or from the surface's own direction.</td>
+</tr>
+<tr>
+<td><code>ease</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Below 1 more of them lean like the oldest, above 1 more like the youngest.</td>
+</tr>
+<tr>
+<td><code>roll</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td>Turn about their own axis, least and most, to either side.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>2 numbers</td>
+<td><code>[1.0; 2]</code></td>
+<td>After <code>roll</code>.</td>
+</tr>
+<tr>
+<td><code>shrink</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Size of each further generation against the one before.</td>
+</tr>
+<tr>
+<td><code>inherit</code></td>
+<td>true or false</td>
+<td><code>true</code></td>
+<td>A small bearer bears small ones.</td>
+</tr>
+<tr>
+<td><code>jitter</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>How irregular place, angle and size are, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>sink</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>How deep the foot is sunk in, as a share of the bearer's radius.</td>
+</tr>
+<tr>
+<td><code>raise</code></td>
+<td>2 numbers</td>
+<td><code>[0.0; 2]</code></td>
+<td>Distance from the surface, least and most, in metres.</td>
+</tr>
+<tr>
+<td><code>flat</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>They lie in the bearer's own plane, side by side with it.</td>
+</tr>
+<tr>
+<td><code>upright</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Turns their axis toward the sky, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>rise</code></td>
+<td>2 numbers</td>
+<td></td>
+<td>Angle above the horizon, least and most, in place of <code>lean</code>.</td>
+</tr>
+<tr>
+<td><code>compass</code></td>
+<td>whole number</td>
+<td><code>0</code></td>
+<td>They point in only so many directions of the compass.</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>No two come closer than this share of their size.</td>
+</tr>
+<tr>
+<td><code>generations</code></td>
+<td>[whole number; 2]</td>
+<td><code>[0, 99]</code></td>
+<td>Generations of the bearer that bear them.</td>
+</tr>
+<tr>
+<td><code>ends</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Only where nothing named before them grows.</td>
+</tr>
+<tr>
+<td><code>facing</code></td>
+<td>number</td>
+<td><code>-2.0</code></td>
+<td>Only where the surface faces the sky at least this much, -1 to 1.</td>
+</tr>
+<tr>
+<td><code>bare</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Leaves out this share, in patches as wide as <code>patch</code>.</td>
+</tr>
+<tr>
+<td><code>patch</code></td>
+<td>number</td>
+<td><code>0.1</code></td>
+<td>After <code>bare</code>.</td>
+</tr>
+<tr>
+<td><code>seasons</code></td>
+<td>list of <a href="#season">Season</a></td>
+<td></td>
+<td>After <code>bare</code>.</td>
+</tr>
+<tr>
+<td><code>chance</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>Share of the bearers that have them.</td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td>number</td>
+<td><code>0.0</code></td>
+<td>Age from which they grow.</td>
+</tr>
+<tr>
+<td><code>bake</code></td>
+<td>true or false</td>
+<td><code>false</code></td>
+<td>Part of the bearer's model, rather than placed one by one.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbspots">ForbSpots</h3>
+<p>Dots on a petal.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Takes</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count</code></td>
+<td>number</td>
+<td></td>
+<td>How many on each petal.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>number</td>
+<td></td>
+<td>Radius (m).</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>number</td>
+<td></td>
+<td>Where they begin and end along the petal, and how far they reach to the side: 1 = to the edge.</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>number</td>
+<td></td>
+<td>After <code>from</code>.</td>
+</tr>
+<tr>
+<td><code>reach</code></td>
+<td>number</td>
+<td></td>
+<td>After <code>from</code>.</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>number</td>
+<td><code>1.0</code></td>
+<td>How much longer than wide they are; streaks above about 4.</td>
+</tr>
+<tr>
+<td><code>color</code></td>
+<td>3 numbers</td>
+<td></td>
+<td>After <code>long</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="forbheadkind">ForbHeadKind</h3>
+<ul>
+<li><code>"single"</code>: One at the end.</li>
+<li><code>"raceme"</code>: Along the stem, each on a stalk of its own.</li>
+<li><code>"umbel"</code>: On stalks from one point.</li>
+<li><code>"panicle"</code>: Along side branches that leave the stem.</li>
+</ul>
+<h3 id="leafcurve">LeafCurve</h3>
+<ul>
+<li><code>"sine"</code></li>
+</ul>
+<h3 id="arrange">Arrange</h3>
+<ul>
+<li><code>"along"</code>: One after the other along the axis, each <code>turn</code> further round: 137.5 is a spiral, 180 a flat fan, 0 a row.</li>
+<li><code>"tip"</code>: At the tip, going on in the same direction.</li>
+<li><code>"whorl"</code>: Rings of <code>count</code>, evenly round, at <code>rows</code> heights. A count of 0 on a lobed part puts one in the middle of each lobe.</li>
+<li><code>"rim"</code>: Round the edge of a flat part, in its plane.</li>
+<li><code>"faces"</code>: In a diagonal grid on both faces of a flat part, <code>spacing</code> apart.</li>
+<li><code>"crests"</code>: In a row on every rib, <code>spacing</code> apart.</li>
+<li><code>"margins"</code>: Along both margins, <code>spacing</code> apart.</li>
+<li><code>"surface"</code>: Evenly over the surface, by <code>count</code> or <code>spacing</code>.</li>
+<li><code>"ground"</code>: Evenly over the ground, up to <code>reach</code> from the foot.</li>
+</ul></article></div><footer><div class="in"><span>Sylva 0.9.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

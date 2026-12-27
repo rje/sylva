@@ -1,0 +1,2260 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exported files | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html">Guide</a><a href="agents.html">For AI agents</a><a href="fields.html">Recipe fields</a><a href="05-delivery-contract.html" aria-current=page>Exported files</a><div class="toc"><a href="#1-quick-start">1. Quick start</a><a href="#2-folder-and-flags">2. Folder and flags</a><a href="#3-conventions">3. Conventions</a><a href="#4-which-form-to-load">4. Which form to load</a><a href="#5-manifest-fields">5. Manifest fields</a><a href="#6-usd">6. USD</a><a href="#7-gltf">7. glTF</a><a href="#8-materials">8. Materials</a><a href="#9-stored-light">9. Stored light</a><a href="#10-impostor">10. Impostor</a><a href="#11-ktx2-textures">11. KTX2 textures</a><a href="#12-collision-wind-seasons">12. Collision, wind, seasons</a><a href="#13-what-has-been-tested">13. What has been tested</a><a href="#14-what-the-version-number-promises">14. What the version number promises</a><a href="#15-packs">15. Packs</a></div><a href="06-interactive-studio-ui.html">Studio</a><a href="08-performance.html">Performance</a><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="delivery-contract">Delivery contract</h1>
+<p>What <code>sylva build</code> writes into a plant's folder. Written for someone who builds an importer and has not seen the code.
+Describes <code>schema_version</code> <strong>2.4</strong>.</p>
+<ul>
+<li><strong>Not engine-tested</strong> marks what no engine has confirmed. Section 13 lists all of it.</li>
+<li>"Share" means a number from 0 to 1.</li>
+<li>Example values come from a real build of <code>amanita_mushroom</code> (fly agaric).</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="#1-quick-start">Quick start</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#2-folder-and-flags">Folder and flags</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#3-conventions">Units, axes, winding, UV, normals</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#4-which-form-to-load">Which form of the plant to load</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#5-manifest-fields">Manifest fields</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#6-usd">USD layers and attributes</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#7-gltf">glTF files</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="#8-materials">Materials</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="#9-stored-light">Stored light</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#10-impostor">Impostor</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="#11-ktx2-textures">KTX2 textures</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="#12-collision-wind-seasons">Collision, wind, seasons</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="#13-what-has-been-tested">What has been tested</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="#14-what-the-version-number-promises">What the version number promises</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="#15-packs">Packs</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-quick-start">1. Quick start</h2>
+<ol>
+<li>Read <code>manifest.json</code>. Refuse it if <code>schema_version</code> does not start with <code>2.</code>.</li>
+<li>Choose the full plant or the detail levels (section 4).</li>
+<li>Load USD through <code>root_usda</code>, or glTF as <code>&lt;species_id&gt;.gltf</code> (levels) or <code>&lt;species_id&gt;_full.gltf</code> (full plant).</li>
+<li>Multiply colour textures by the tint (section 8). Without it the colours are wrong.</li>
+<li>If the levels are used and <code>has_impostor</code> is true, draw the impostor at small sizes (section 10).</li>
+</ol>
+<h2 id="2-folder-and-flags">2. Folder and flags</h2>
+<p><code>sylva build &lt;species id or recipe.toml&gt; [flags]</code> writes to <code>out/&lt;species_id&gt;</code>, or to the folder given with <code>--out</code>.</p>
+<p>An existing folder is not emptied. Files from an earlier build can remain. The manifest is rewritten every time.</p>
+<h3 id="files">Files</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Written</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manifest.json</code></td>
+<td>always</td>
+<td>Section 5</td>
+</tr>
+<tr>
+<td><code>&lt;species_id&gt;.usda</code></td>
+<td>always</td>
+<td>USD root. Refers to <code>layers/</code></td>
+</tr>
+<tr>
+<td><code>recipe.toml</code></td>
+<td>always</td>
+<td>Recipe that builds this plant again, seed included. Texture size and extra files need their flags again</td>
+</tr>
+<tr>
+<td><code>layers/geo_nanite.usdc</code></td>
+<td>always</td>
+<td>Full plant: trunk mesh and placed parts</td>
+</tr>
+<tr>
+<td><code>layers/geo_lod.usda</code></td>
+<td>always</td>
+<td>Detail levels, as variants</td>
+</tr>
+<tr>
+<td><code>layers/lod_meshes.usdc</code></td>
+<td>always</td>
+<td>Meshes of the detail levels</td>
+</tr>
+<tr>
+<td><code>layers/mtl.usda</code></td>
+<td>always</td>
+<td>Materials <code>Bark</code>, <code>Foliage</code>, <code>Accent</code></td>
+</tr>
+<tr>
+<td><code>layers/prototypes.usdc</code></td>
+<td>plant has parts</td>
+<td>Each part once</td>
+</tr>
+<tr>
+<td><code>layers/skel.usdc</code></td>
+<td>plant has bones</td>
+<td>Skeleton</td>
+</tr>
+<tr>
+<td><code>layers/mtl_impostor.usda</code></td>
+<td>impostor or cards</td>
+<td>Materials <code>Impostor</code>, <code>LodCards</code></td>
+</tr>
+<tr>
+<td><code>layers/debris.usdc</code></td>
+<td>recipe edits drop cut wood</td>
+<td>Loose pieces. Nothing refers to this file</td>
+</tr>
+<tr>
+<td><code>textures/bark_{albedo,normal,orm,height}.png</code></td>
+<td>always</td>
+<td></td>
+</tr>
+<tr>
+<td><code>textures/leaf_{albedo,normal,orm,sss}.png</code></td>
+<td>a part or level uses the leaf material</td>
+<td></td>
+</tr>
+<tr>
+<td><code>textures/accent_{albedo,normal,orm}.png</code></td>
+<td><code>has_accent</code></td>
+<td>Flowers, fruit, caps, spines</td>
+</tr>
+<tr>
+<td><code>textures/lod_card_{albedo,normal,orm,sss}.png</code></td>
+<td>levels use cards or baked skins</td>
+<td><code>lod_card_albedo</code> is RGBA</td>
+</tr>
+<tr>
+<td><code>impostor_meta.json</code>, <code>textures/impostor_*.png</code></td>
+<td><code>has_impostor</code></td>
+<td>Section 10</td>
+</tr>
+<tr>
+<td><code>&lt;species_id&gt;.gltf</code>, <code>.bin</code></td>
+<td><code>--gltf</code></td>
+<td>Detail levels</td>
+</tr>
+<tr>
+<td><code>&lt;species_id&gt;_full.gltf</code>, <code>.bin</code></td>
+<td><code>--gltf</code></td>
+<td>Full plant with instancing</td>
+</tr>
+<tr>
+<td><code>textures/{bark,leaf,accent,lod_card}_base_color.png</code></td>
+<td><code>--gltf</code></td>
+<td>Colour textures for glTF only. RGBA</td>
+</tr>
+<tr>
+<td><code>textures/{leaf,accent,lod_card}_transmission.png</code></td>
+<td><code>--gltf</code>, has leaves, petals or cards</td>
+<td>Light through them, for glTF only. RGBA</td>
+</tr>
+<tr>
+<td><code>textures/ktx2/*.ktx2</code></td>
+<td><code>--ktx2</code></td>
+<td>Section 11</td>
+</tr>
+<tr>
+<td><code>reference/views.json</code>, <code>reference/*.png</code></td>
+<td><code>--reference</code></td>
+<td>Sylva's own pictures, to compare an import with</td>
+</tr>
+<tr>
+<td><code>&lt;species_id&gt;.usdz</code></td>
+<td><code>--usdz</code></td>
+<td>USD layers, their PNGs and <code>recipe.toml</code> in one file. No manifest, glTF, KTX2 or <code>impostor_meta.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The manifest names the glTF files in <code>gltf</code> since 2.1. For older folders, build the names from <code>species_id</code>.</p>
+<h3 id="flags">Flags</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Values</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--seed</code></td>
+<td>integer</td>
+<td>Another individual</td>
+</tr>
+<tr>
+<td><code>--age</code></td>
+<td>0.25 to 1.50</td>
+<td>1 is the grown plant</td>
+</tr>
+<tr>
+<td><code>--season</code></td>
+<td><code>spring</code>, <code>summer</code>, <code>autumn</code>, <code>winter</code></td>
+<td>Season the plant is built in</td>
+</tr>
+<tr>
+<td><code>--target</code></td>
+<td><code>standard</code>, <code>lod</code>, <code>ue5.7</code></td>
+<td><code>lod</code>: USD opens on the detail levels. <code>ue5.7</code>: adds Unreal's Nanite assembly attributes</td>
+</tr>
+<tr>
+<td><code>--ue-external-refs</code></td>
+<td></td>
+<td>With <code>ue5.7</code>: adds asset paths under <code>/Game/Foliage/</code></td>
+</tr>
+<tr>
+<td><code>--tex-res</code></td>
+<td>power of two, 128 to 8192, default 4096</td>
+<td>Bark size. Leaf textures stop at 2048</td>
+</tr>
+<tr>
+<td><code>--density</code></td>
+<td>0.10 to 3.20</td>
+<td>Amount of foliage</td>
+</tr>
+<tr>
+<td><code>--style</code></td>
+<td><code>nanite_realistic</code>, <code>realtime_cards</code>, <code>stylized_painterly</code>, <code>toon</code>, <code>low_poly</code>, <code>voxel</code></td>
+<td>Look of the plant</td>
+</tr>
+<tr>
+<td><code>--gltf</code>, <code>--ktx2</code>, <code>--usdz</code>, <code>--reference</code></td>
+<td></td>
+<td>Add the files above</td>
+</tr>
+<tr>
+<td><code>--force-impostor</code>, <code>--no-impostor</code></td>
+<td></td>
+<td>Override the automatic choice</td>
+</tr>
+<tr>
+<td><code>--check</code></td>
+<td></td>
+<td>Runs <code>usdchecker</code> on the result</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without an override, the recipe decides with <code>[lod] impostor</code>: <code>"always"</code>, <code>"never"</code>, or <code>"auto"</code>, the default, which writes one for
+plants at least 2.5 m high. The built-in ferns, fungi, grasses, herbs, shrubs and vines say <code>"never"</code>.</p>
+<h2 id="3-conventions">3. Conventions</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>USD</th>
+<th>glTF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>metre</td>
+<td>metre</td>
+</tr>
+<tr>
+<td>Axes</td>
+<td>right-handed, Y up</td>
+<td>right-handed, Y up</td>
+</tr>
+<tr>
+<td>Origin</td>
+<td>base of the plant at ground level. Parts may lie below y = 0</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Faces</td>
+<td>triangles</td>
+<td>triangles, 32-bit indices</td>
+</tr>
+<tr>
+<td>Front face</td>
+<td>counter-clockwise</td>
+<td>counter-clockwise</td>
+</tr>
+<tr>
+<td>V coordinate</td>
+<td>up: v = 0 is the <strong>bottom</strong> image row</td>
+<td>down: v = 0 is the <strong>top</strong> image row</td>
+</tr>
+<tr>
+<td>Tangent</td>
+<td><code>primvars:tangents</code>, xyz and sign w</td>
+<td><code>TANGENT</code>, the same values</td>
+</tr>
+<tr>
+<td>Quaternion order</td>
+<td>w, x, y, z</td>
+<td>x, y, z, w</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td>row vectors, v' = v M</td>
+<td>none written</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>V: <code>v_gltf = 1 - v_usd</code>. Image files store the top row first.</li>
+<li>Normal maps are OpenGL style: green points up the image. For DirectX style (Unreal), flip green.</li>
+<li>Bitangent = <code>w * cross(normal, tangent)</code>. It points up the image in both formats.</li>
+<li>Bark, including the wood of parts, is single-sided. <code>Foliage</code>, <code>Accent</code>, cards and impostor are double-sided. Flip the
+  normal on their back faces.</li>
+<li>Bark and leaf UVs can leave 0..1: repeat them. Clamp cards and impostor. The glTF sampler says repeat for all.</li>
+</ul>
+<h2 id="4-which-form-to-load">4. Which form to load</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Full plant</th>
+<th>Detail levels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For</td>
+<td>Nanite and similar, close-ups, offline rendering</td>
+<td>Traditional engines</td>
+</tr>
+<tr>
+<td>USD</td>
+<td>variant <code>profile = nanite</code></td>
+<td>variant <code>profile = lod</code>, then variant <code>lod</code></td>
+</tr>
+<tr>
+<td>glTF</td>
+<td><code>&lt;species_id&gt;_full.gltf</code></td>
+<td><code>&lt;species_id&gt;.gltf</code></td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td>one trunk mesh, and parts placed many times</td>
+<td>LOD0 to LOD3, one mesh each</td>
+</tr>
+<tr>
+<td>Cut-outs</td>
+<td>none, all geometry is opaque</td>
+<td>cards are cut out by alpha</td>
+</tr>
+<tr>
+<td>Impostor</td>
+<td>not needed</td>
+<td>below the last switch size</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td><code>cost_nanite</code></td>
+<td><code>cost_traditional</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The full plant can have tens of millions of placed triangles (<code>cost_nanite.placed_triangles</code>). Do not merge the parts into
+one mesh.</p>
+<h3 id="switch-sizes">Switch sizes</h3>
+<p>Size = drawn height of the plant ÷ height of the picture.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Drawn</th>
+<th>Size</th>
+<th>Distance for a 60° vertical field of view</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOD0</td>
+<td>above 0.5</td>
+<td>under 1.7 × height</td>
+</tr>
+<tr>
+<td>LOD1</td>
+<td>0.5 to 0.25</td>
+<td>to 3.5 × height</td>
+</tr>
+<tr>
+<td>LOD2</td>
+<td>0.25 to 0.12</td>
+<td>to 7.2 × height</td>
+</tr>
+<tr>
+<td>LOD3</td>
+<td>0.12 to 0.06</td>
+<td>to 14.4 × height</td>
+</tr>
+<tr>
+<td>Impostor</td>
+<td>below 0.06</td>
+<td>beyond</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>distance = height_m / (2 * tan(fov_y / 2) * size)</code>.</li>
+<li>Take the sizes from <code>lod_max_screen_height_fraction</code>. Each value is the largest size its level is made for. Those of ground cover are smaller, because its width decides and it is low.</li>
+<li>Without an impostor, keep LOD3 or cull.</li>
+<li>A level can equal the one before it, or have no bark mesh.</li>
+<li>LOD levels in Unreal: <strong>not engine-tested</strong>.</li>
+</ul>
+<h2 id="5-manifest-fields">5. Manifest fields</h2>
+<p><code>manifest.json</code> is one JSON object. Fields marked <strong>2.1</strong>, <strong>2.2</strong>, <strong>2.3</strong> or <strong>2.4</strong> are new in that version. All others exist since 2.0 or earlier.
+Numbers were stored in 32 bits: 0.06 reads 0.05999999865889549. Compare with a tolerance.</p>
+<h3 id="identity">Identity</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_version</code></td>
+<td>string</td>
+<td><code>"2.4"</code></td>
+</tr>
+<tr>
+<td><code>species_id</code></td>
+<td>string</td>
+<td>Also the base of file names</td>
+</tr>
+<tr>
+<td><code>display_name</code></td>
+<td>string</td>
+<td>For people</td>
+</tr>
+<tr>
+<td><code>family</code></td>
+<td>string</td>
+<td><code>broadleaf</code>, <code>conifer</code>, <code>palm</code>, <code>fern</code>, <code>shrub</code>, <code>vine</code>, <code>grass</code>, <code>herbaceous</code>, <code>succulent</code>, <code>fungi</code>, <code>deadwood</code></td>
+</tr>
+<tr>
+<td><code>solver</code></td>
+<td>string</td>
+<td>Growth model, such as <code>excurrent</code></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>integer</td>
+<td>Unsigned, 64 bits</td>
+</tr>
+<tr>
+<td><code>season</code></td>
+<td>string</td>
+<td>Season the plant was built in</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td>string</td>
+<td><strong>2.3</strong>. <code>living</code>, <code>dead</code>, <code>stump</code>, <code>felled</code> or <code>snowy</code>. Without it: <code>living</code>. A stump and a felled tree with the same species, seed and age are two halves of one tree: give both the same transform</td>
+</tr>
+<tr>
+<td><code>patch_size_m</code></td>
+<td>number or null</td>
+<td><strong>2.3</strong>. Ground cover: side of the square in metres. Squares of the same recipe and size fit beside each other for all seeds. Place them that far apart, unturned</td>
+</tr>
+<tr>
+<td><code>age</code></td>
+<td>number</td>
+<td>0.25 to 1.5</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>string</td>
+<td>Value of <code>--target</code></td>
+</tr>
+<tr>
+<td><code>root_usda</code></td>
+<td>string</td>
+<td>File name of the USD root</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="size">Size</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bounds_min</code>, <code>bounds_max</code></td>
+<td>number[3]</td>
+<td>Box of the drawn plant, metres</td>
+</tr>
+<tr>
+<td><code>height_m</code></td>
+<td>number</td>
+<td>Height of that box, including what lies below the ground</td>
+</tr>
+<tr>
+<td><code>crown_radius_m</code></td>
+<td>number</td>
+<td>Half the box's larger horizontal side</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="geometry-and-cost">Geometry and cost</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unique_triangles</code></td>
+<td>integer</td>
+<td>Trunk plus every part once, unused parts included</td>
+</tr>
+<tr>
+<td><code>effective_triangles</code></td>
+<td>integer</td>
+<td>Trunk plus every placed part</td>
+</tr>
+<tr>
+<td><code>prototype_count</code></td>
+<td>integer</td>
+<td>Different parts, unused ones included</td>
+</tr>
+<tr>
+<td><code>instance_count</code></td>
+<td>integer</td>
+<td>Placed parts</td>
+</tr>
+<tr>
+<td><code>bone_count</code></td>
+<td>integer</td>
+<td>Bones in <code>skel.usdc</code>. 0: no skeleton</td>
+</tr>
+<tr>
+<td><code>has_accent</code></td>
+<td>boolean</td>
+<td>The third material is used</td>
+</tr>
+<tr>
+<td><code>accent_through</code></td>
+<td>number</td>
+<td><strong>2.4</strong>. Light the third material passes, against what it reflects. 0 if it has no petals. Section 8</td>
+</tr>
+<tr>
+<td><code>nanite_alpha_masked_triangles</code></td>
+<td>integer</td>
+<td>Always 0</td>
+</tr>
+<tr>
+<td><code>cost_nanite</code></td>
+<td>object</td>
+<td>Next table</td>
+</tr>
+<tr>
+<td><code>cost_traditional</code></td>
+<td>object</td>
+<td>Next table but one</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>cost_nanite.</code></th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stored_triangles</code></td>
+<td>integer</td>
+<td>Trunk plus every <strong>used</strong> part once</td>
+</tr>
+<tr>
+<td><code>trunk_triangles</code></td>
+<td>integer</td>
+<td>Trunk alone</td>
+</tr>
+<tr>
+<td><code>parts</code></td>
+<td>integer</td>
+<td>Used parts</td>
+</tr>
+<tr>
+<td><code>largest_part_triangles</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>instances</code></td>
+<td>integer</td>
+<td>Same as <code>instance_count</code></td>
+</tr>
+<tr>
+<td><code>bones</code></td>
+<td>integer</td>
+<td>Bones of the grown skeleton. Can exceed <code>bone_count</code>, which counts exported ones</td>
+</tr>
+<tr>
+<td><code>vertices_per_triangle</code></td>
+<td>number</td>
+<td>Lower is better for Nanite. 3 means nothing is shared</td>
+</tr>
+<tr>
+<td><code>placed_triangles</code></td>
+<td>integer</td>
+<td>Same as <code>effective_triangles</code></td>
+</tr>
+<tr>
+<td><code>masked_triangles</code></td>
+<td>integer</td>
+<td>Always 0</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>cost_traditional.</code></th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>levels[]</code></td>
+<td>object[]</td>
+<td>LOD0 to LOD3, then <code>Impostor</code> if there is one</td>
+</tr>
+<tr>
+<td><code>levels[].name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>levels[].triangles</code></td>
+<td>integer</td>
+<td>The impostor counts 2</td>
+</tr>
+<tr>
+<td><code>levels[].masked_triangles</code></td>
+<td>integer</td>
+<td>Triangles with the card material. Some of them can be fully opaque</td>
+</tr>
+<tr>
+<td><code>levels[].materials</code></td>
+<td>integer</td>
+<td>Draw calls</td>
+</tr>
+<tr>
+<td><code>levels[].screen_size</code></td>
+<td>number</td>
+<td>Largest size it is made for (section 4)</td>
+</tr>
+<tr>
+<td><code>texture_mb</code></td>
+<td>number</td>
+<td>Card and impostor maps at 1 byte per texel, with mips. Bark and leaf textures are not counted</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="detail-levels">Detail levels</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lod_triangles</code></td>
+<td>object</td>
+<td>Level name → triangles. <code>Impostor</code> is 6 here: the crossed quads in USD (section 6)</td>
+</tr>
+<tr>
+<td><code>lod_max_screen_height_fraction</code></td>
+<td>object</td>
+<td>Level name → largest size. <code>Impostor</code> only if there is one</td>
+</tr>
+<tr>
+<td><code>lod_foliage_mode</code></td>
+<td>string</td>
+<td><code>alpha_cards</code>: material 2 of the levels uses the <code>lod_card</code> textures. <code>opaque_decimated_3d</code>: simplified geometry</td>
+</tr>
+<tr>
+<td><code>lod_alpha_threshold</code></td>
+<td>number</td>
+<td>0.5 with <code>alpha_cards</code>, otherwise 0</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="textures-and-colour">Textures and colour</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>texture_res_bark</code>, <code>texture_res_leaf</code></td>
+<td>integer</td>
+<td>Width in texels. Other textures can be smaller</td>
+</tr>
+<tr>
+<td><code>uv_convention</code></td>
+<td>string</td>
+<td>Text. Describes USD (section 3)</td>
+</tr>
+<tr>
+<td><code>normal_convention</code></td>
+<td>string</td>
+<td><code>opengl_y_up</code></td>
+</tr>
+<tr>
+<td><code>orm_channels</code></td>
+<td>string</td>
+<td><code>R=ao,G=roughness,B=metallic</code>. True for the PNGs, not for KTX2</td>
+</tr>
+<tr>
+<td><code>display_color_mode</code></td>
+<td>string</td>
+<td><code>absolute_linear</code>: <code>displayColor</code> is the final average colour, linear</td>
+</tr>
+<tr>
+<td><code>tint_primvar</code></td>
+<td>string</td>
+<td><code>sylva:tint</code></td>
+</tr>
+<tr>
+<td><code>tint_reference</code></td>
+<td>object</td>
+<td><code>bark</code>, <code>foliage</code>, <code>accent</code>: number[3], linear. Section 8</td>
+</tr>
+<tr>
+<td><code>textures</code></td>
+<td>object[]</td>
+<td><strong>2.1</strong>. Only with <code>--ktx2</code>. Section 11</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="stored-light">Stored light</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sky</code></td>
+<td>object</td>
+<td><strong>2.1</strong>. Missing if no light was measured</td>
+</tr>
+<tr>
+<td><code>sky.usd_primvar</code></td>
+<td>string</td>
+<td><code>sylva:sky</code></td>
+</tr>
+<tr>
+<td><code>sky.gltf_vertex</code></td>
+<td>string</td>
+<td><code>TEXCOORD_1</code></td>
+</tr>
+<tr>
+<td><code>sky.gltf_instance</code></td>
+<td>string</td>
+<td><code>_SKY</code>. Missing if the placed parts have none</td>
+</tr>
+<tr>
+<td><code>sky.formula</code></td>
+<td>string</td>
+<td><code>max(0, w + dot(xyz, n))</code>. Does not apply to <code>TEXCOORD_1</code>. Section 9</td>
+</tr>
+<tr>
+<td><code>instance_tint.usd_primvar</code></td>
+<td>string</td>
+<td><strong>2.1</strong>. <code>sylva:instanceTint</code>. Section 8</td>
+</tr>
+<tr>
+<td><code>instance_tint.gltf_instance</code></td>
+<td>string</td>
+<td><strong>2.1</strong>. <code>_TINT</code>. Section 8</td>
+</tr>
+<tr>
+<td><code>gltf.levels</code>, <code>gltf.full</code></td>
+<td>string</td>
+<td><strong>2.1</strong>. The glTF files, only with <code>--gltf</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="impostor">Impostor</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>has_impostor</code></td>
+<td>boolean</td>
+<td>The impostor files exist</td>
+</tr>
+<tr>
+<td><code>impostor_recommended</code></td>
+<td>boolean</td>
+<td>Sylva advises using it</td>
+</tr>
+<tr>
+<td><code>impostor_projection</code></td>
+<td>string</td>
+<td><code>hemi_octahedral</code>, or empty</td>
+</tr>
+<tr>
+<td><code>impostor_grid_size</code></td>
+<td>integer</td>
+<td>8, or 0</td>
+</tr>
+<tr>
+<td><code>impostor_radius_m</code></td>
+<td>number</td>
+<td>Same as <code>impostor.radius_m</code>, or 0</td>
+</tr>
+<tr>
+<td><code>impostor_center_y_m</code></td>
+<td>number</td>
+<td>Same as <code>impostor.center_m[1]</code>, or 0</td>
+</tr>
+<tr>
+<td><code>impostor_has_normal</code></td>
+<td>boolean</td>
+<td><code>impostor_normal.png</code></td>
+</tr>
+<tr>
+<td><code>impostor_has_normal_os</code></td>
+<td>boolean</td>
+<td><code>impostor_normal_os.png</code></td>
+</tr>
+<tr>
+<td><code>impostor_has_depth</code></td>
+<td>boolean</td>
+<td><code>impostor_depth.png</code></td>
+</tr>
+<tr>
+<td><code>impostor_has_orm</code></td>
+<td>boolean</td>
+<td><code>impostor_orm.png</code></td>
+</tr>
+<tr>
+<td><code>impostor_has_sss</code></td>
+<td>boolean</td>
+<td><code>impostor_sss.png</code></td>
+</tr>
+<tr>
+<td><code>season_maps</code></td>
+<td>string[]</td>
+<td><strong>2.1</strong>. Keys of <code>impostor.maps</code>. Empty without an impostor</td>
+</tr>
+<tr>
+<td><code>impostor</code></td>
+<td>object</td>
+<td><strong>2.1</strong>. Missing without an impostor. Next table</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>impostor.</code> (all <strong>2.1</strong>)</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projection</code></td>
+<td>string</td>
+<td><code>hemi_octahedral</code></td>
+</tr>
+<tr>
+<td><code>grid_size</code></td>
+<td>integer</td>
+<td>8: the atlas has 8 × 8 tiles</td>
+</tr>
+<tr>
+<td><code>center_m</code></td>
+<td>number[3]</td>
+<td>Centre of the captured sphere, plant space</td>
+</tr>
+<tr>
+<td><code>radius_m</code></td>
+<td>number</td>
+<td>Its radius. A tile shows 2 × radius</td>
+</tr>
+<tr>
+<td><code>takes_over_below</code></td>
+<td>number</td>
+<td>0.06. Size as in section 4</td>
+</tr>
+<tr>
+<td><code>recommended</code></td>
+<td>boolean</td>
+<td>Same as <code>impostor_recommended</code></td>
+</tr>
+<tr>
+<td><code>max_level</code></td>
+<td>integer</td>
+<td>4. Coarsest mip to sample. Beyond it tiles mix</td>
+</tr>
+<tr>
+<td><code>cutoff</code></td>
+<td>number</td>
+<td>0.5. Alpha below it is empty</td>
+</tr>
+<tr>
+<td><code>sun_range</code></td>
+<td>number</td>
+<td>2. Range of the sun map: <code>(texel - 0.5) * 2 * sun_range</code></td>
+</tr>
+<tr>
+<td><code>depth_range_m</code></td>
+<td>number[2]</td>
+<td>Metres for depth 0 and depth 1</td>
+</tr>
+<tr>
+<td><code>row_0</code></td>
+<td>string</td>
+<td><code>top</code>: tile row 0 is at the top of the image</td>
+</tr>
+<tr>
+<td><code>views</code></td>
+<td>string</td>
+<td>File with the directions of all tiles</td>
+</tr>
+<tr>
+<td><code>maps</code></td>
+<td>object</td>
+<td>Season → maps</td>
+</tr>
+<tr>
+<td><code>maps.&lt;season&gt;.depth_shadow</code></td>
+<td>number</td>
+<td>Share of the depth test in the shadow (section 10)</td>
+</tr>
+<tr>
+<td><code>maps.&lt;season&gt;.png</code></td>
+<td>object</td>
+<td>Paths: <code>colour</code>, <code>normal</code>, <code>depth</code>, <code>orm</code>, <code>transmission</code>, <code>sun</code>. <code>transmission</code> is missing in winter: use 0</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="physics-seasons-wind">Physics, seasons, wind</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>collision</code></td>
+<td>object[]</td>
+<td>Capsules: <code>a</code> number[3], <code>b</code> number[3], <code>radius</code> number. Metres, plant space</td>
+</tr>
+<tr>
+<td><code>deciduous</code></td>
+<td>boolean</td>
+<td>Loses its leaves in winter</td>
+</tr>
+<tr>
+<td><code>seasons</code></td>
+<td>string[]</td>
+<td>Names of the USD variants. All four for a <code>living</code> plant, else only the one it was built in</td>
+</tr>
+<tr>
+<td><code>wind</code></td>
+<td>object</td>
+<td><strong>2.2</strong>. Missing if the plant stands still. Section 12</td>
+</tr>
+<tr>
+<td><code>wind.rows</code></td>
+<td>number[]</td>
+<td>The table of limbs, four numbers after four</td>
+</tr>
+<tr>
+<td><code>wind.gltf_vertex</code>, <code>wind.gltf_instance</code></td>
+<td>string[], string</td>
+<td><code>TEXCOORD_2</code> and <code>TEXCOORD_3</code>; <code>_WIND</code></td>
+</tr>
+<tr>
+<td><code>wind.usd_vertex</code>, <code>wind.usd_instance</code>, <code>wind.usd_rows</code></td>
+<td>string[], string, string</td>
+<td><code>st2</code> and <code>st3</code>; <code>sylva:wind</code>; <code>sylva:wind:rows</code></td>
+</tr>
+<tr>
+<td><code>wind_sway_recommended</code></td>
+<td>object</td>
+<td><code>amplitude_m</code>, <code>frequency_hz</code>, <code>gust_strength</code>: numbers</td>
+</tr>
+<tr>
+<td><code>wind_sway_basis</code></td>
+<td>string</td>
+<td><strong>2.1</strong>. <code>family_table</code>: the numbers in the recipe's <code>[wind]</code>, today one set per family, not computed for this plant</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-usd">6. USD</h2>
+<p>Root prim: the species id with a capital first letter, such as <code>/Amanita_mushroom</code>. <code>metersPerUnit = 1</code>, <code>upAxis = Y</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Variant set</th>
+<th>Variants</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>profile</code></td>
+<td><code>nanite</code>, <code>lod</code></td>
+<td><code>nanite</code>; <code>lod</code> with <code>--target lod</code></td>
+</tr>
+<tr>
+<td><code>season</code></td>
+<td><code>spring</code>, <code>summer</code>, <code>autumn</code>, <code>winter</code></td>
+<td>season of the build</td>
+</tr>
+<tr>
+<td><code>lod</code> (inside profile <code>lod</code>)</td>
+<td><code>LOD0</code> to <code>LOD3</code>, <code>Impostor</code> if there is one</td>
+<td><code>LOD0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="prims">Prims</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Prim</th>
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/Assembly/TrunkAndBoughs</code></td>
+<td><code>geo_nanite.usdc</code></td>
+<td>Trunk mesh. Missing for plants without one</td>
+</tr>
+<tr>
+<td><code>/Assembly/TrunkAccent</code></td>
+<td><code>geo_nanite.usdc</code></td>
+<td><strong>2.3</strong>. What lies on the trunk or was sawn through it, in the accent material: snow, a cut face. Usually missing</td>
+</tr>
+<tr>
+<td><code>/Assembly/CanopyInstancer</code></td>
+<td><code>geo_nanite.usdc</code></td>
+<td><code>PointInstancer</code>: <code>protoIndices</code>, <code>positions</code>, <code>orientations</code>, <code>scales</code></td>
+</tr>
+<tr>
+<td><code>…/Prototypes/&lt;part&gt;/{Wood,Foliage,Accent}</code></td>
+<td><code>prototypes.usdc</code></td>
+<td>Meshes of one part. Empty ones are missing</td>
+</tr>
+<tr>
+<td><code>/Skeleton</code></td>
+<td><code>skel.usdc</code></td>
+<td>Joints and rest poses</td>
+</tr>
+<tr>
+<td><code>/LODAssembly/LOD&lt;n&gt;/{Bark,Foliage,Accent}</code></td>
+<td><code>lod_meshes.usdc</code></td>
+<td>Meshes of one level. Empty ones are missing</td>
+</tr>
+<tr>
+<td><code>/LODAssembly/Impostor</code></td>
+<td><code>lod_meshes.usdc</code></td>
+<td>Three crossed quads for viewers without an impostor shader. Not the impostor of section 10</td>
+</tr>
+<tr>
+<td><code>/Looks/{Bark,Foliage,Accent}</code></td>
+<td><code>mtl.usda</code></td>
+<td>Materials</td>
+</tr>
+<tr>
+<td><code>/ImpostorLooks/{Impostor,LodCards}</code></td>
+<td><code>mtl_impostor.usda</code></td>
+<td>Materials</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <code>lod_foliage_mode = alpha_cards</code>, the <code>Foliage</code> mesh of a level uses <code>LodCards</code>.</p>
+<h3 id="mesh-attributes">Mesh attributes</h3>
+<p>One value per vertex.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>points</code>, <code>normals</code></td>
+<td>float3</td>
+<td></td>
+</tr>
+<tr>
+<td><code>primvars:st</code></td>
+<td>float2</td>
+<td>UV</td>
+</tr>
+<tr>
+<td><code>primvars:tangents</code></td>
+<td>float4</td>
+<td>Section 3</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:tint</code></td>
+<td>color3f</td>
+<td>Factor for the colour texture. Can exceed 1</td>
+</tr>
+<tr>
+<td><code>primvars:displayColor</code></td>
+<td>color3f</td>
+<td>Final average colour. Do not multiply it with the texture</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:sky</code></td>
+<td>float4</td>
+<td>Section 9. Missing if not measured</td>
+</tr>
+<tr>
+<td><code>primvars:st2</code>, <code>primvars:st3</code></td>
+<td>float2</td>
+<td><strong>2.2</strong>. What the wind does with the vertex, <strong>not UVs</strong>. Section 12</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:windWeight</code></td>
+<td>float</td>
+<td>0 fixed, 1 loose. The old way, for engines without section 12</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:hostBoneIndex</code></td>
+<td>int</td>
+<td>Bone the vertex follows</td>
+</tr>
+<tr>
+<td><code>primvars:skel:jointIndices</code>, <code>jointWeights</code></td>
+<td>int, float</td>
+<td>Two per vertex. Trunk and levels only, not parts</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="instancer-attributes">Instancer attributes</h3>
+<p>One value per placed part.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>primvars:sylva:sky</code></td>
+<td>float4</td>
+<td>Section 9. Only on plants with more than 64 placed parts</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:instanceTint</code></td>
+<td>color3f</td>
+<td>Section 8. The part's own shade</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:pivotPos</code>, <code>pivotAxis</code></td>
+<td>float3</td>
+<td>Where the part is attached, and its direction</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:hostBoneIndex</code>, <code>parentBoneIndex</code></td>
+<td>int</td>
+<td>Bone it sits on, and that bone's parent</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:branchExtent</code></td>
+<td>float</td>
+<td>Metres</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:branchOrder</code></td>
+<td>int</td>
+<td></td>
+</tr>
+<tr>
+<td><code>primvars:sylva:wind</code></td>
+<td>float4</td>
+<td><strong>2.2</strong>. What carries the part in the wind. Section 12</td>
+</tr>
+<tr>
+<td><code>primvars:sylva:windPhase</code></td>
+<td>float</td>
+<td>Radians, 0 to 2π. Goes with <code>windWeight</code></td>
+</tr>
+<tr>
+<td><code>primvars:sylva:occlusionRank</code></td>
+<td>float</td>
+<td>0 inside the crown, 1 outside</td>
+</tr>
+</tbody>
+</table></div>
+<p>All but <code>sky</code> and <code>wind</code> need a skeleton. The instancer's <code>extent</code> is approximate and starts at y = 0. Use the manifest's bounds.</p>
+<h2 id="7-gltf">7. glTF</h2>
+<p>glTF 2.0 with a <code>.bin</code> file and PNG textures. There are no bones, seasons or impostor nodes.</p>
+<h3 id="species_idgltf-detail-levels"><code>&lt;species_id&gt;.gltf</code>: detail levels</h3>
+<ul>
+<li>The scene has one node, <code>LOD0</code>. <code>MSFT_lod</code> names the nodes <code>LOD1</code> to <code>LOD3</code>.</li>
+<li><code>extras.MSFT_screencoverage</code> on that node is <code>[0.5, 0.25, 0.12, 0.06]</code>: the size at which each level <strong>ends</strong>.
+  It is a share of the picture's <strong>height</strong>, not of its area.</li>
+</ul>
+<h3 id="species_id_fullgltf-full-plant"><code>&lt;species_id&gt;_full.gltf</code>: full plant</h3>
+<ul>
+<li>Node <code>Wood</code>: the trunk, if there is one.</li>
+<li>One node per part, with <code>EXT_mesh_gpu_instancing</code>. The extension is required: importers without it must refuse the file.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Instance attribute</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TRANSLATION</code>, <code>ROTATION</code>, <code>SCALE</code></td>
+<td>VEC3, VEC4, VEC3</td>
+<td>Placement</td>
+</tr>
+<tr>
+<td><code>_WIND</code></td>
+<td>VEC4</td>
+<td><strong>2.2</strong>. What carries the part in the wind. Section 12</td>
+</tr>
+<tr>
+<td><code>_WIND_PHASE</code></td>
+<td>SCALAR</td>
+<td>Radians. Goes with <code>_WIND_WEIGHT</code></td>
+</tr>
+<tr>
+<td><code>_SKY</code></td>
+<td>VEC4</td>
+<td>Section 9. Only on plants with more than 64 placed parts</td>
+</tr>
+<tr>
+<td><code>_TINT</code></td>
+<td>VEC4</td>
+<td>Section 8. The part's own shade, linear. The fourth number is 1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="both-files">Both files</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Vertex attribute</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POSITION</code>, <code>NORMAL</code>, <code>TANGENT</code></td>
+<td>float</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TEXCOORD_0</code></td>
+<td>VEC2 float</td>
+<td>UV, v down</td>
+</tr>
+<tr>
+<td><code>COLOR_0</code></td>
+<td>VEC4, 16-bit normalised</td>
+<td>Tint, linear. Matches the <code>*_base_color</code> textures. Alpha is 1</td>
+</tr>
+<tr>
+<td><code>TEXCOORD_1</code></td>
+<td>VEC2 float</td>
+<td>Stored light, <strong>not a UV</strong>. Section 9. (1, 1), open sky, if the plant moves but no light was measured; missing if neither</td>
+</tr>
+<tr>
+<td><code>TEXCOORD_2</code></td>
+<td>VEC2, 16-bit normalised</td>
+<td><strong>2.2</strong>. Limb and place on it, <strong>not a UV</strong>. Section 12. Missing if the plant stands still</td>
+</tr>
+<tr>
+<td><code>TEXCOORD_3</code></td>
+<td>VEC2, 16-bit normalised</td>
+<td><strong>2.2</strong>. Motion of twig and leaf, <strong>not a UV</strong>. Only in <code>LOD0</code> and the full plant</td>
+</tr>
+<tr>
+<td><code>_WIND_WEIGHT</code></td>
+<td>SCALAR float</td>
+<td>0 to 1. The old way, for engines without section 12</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Alpha</th>
+<th>Sides</th>
+<th>Extra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bark</code></td>
+<td>opaque</td>
+<td>one</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Foliage</code></td>
+<td>opaque</td>
+<td>two</td>
+<td><code>KHR_materials_diffuse_transmission</code></td>
+</tr>
+<tr>
+<td><code>Accent</code></td>
+<td>opaque</td>
+<td>two</td>
+<td><code>KHR_materials_diffuse_transmission</code> on plants with petals</td>
+</tr>
+<tr>
+<td><code>FoliageCards</code></td>
+<td><code>MASK</code>, cutoff 0.5</td>
+<td>two</td>
+<td><code>KHR_materials_diffuse_transmission</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>scenes[0].extras.sylva</code> holds <code>manifest</code> (file name), <code>collision</code> and, if there is one, <code>impostor</code>. Both are copies of the
+manifest fields.</p>
+<h2 id="8-materials">8. Materials</h2>
+<h3 id="textures">Textures</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>PNG</th>
+<th>Colour space</th>
+<th>Channels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*_albedo</code>, <code>*_base_color</code>, <code>impostor_atlas*</code></td>
+<td>sRGB</td>
+<td>RGB colour. Alpha is opacity in <code>lod_card_*</code> and <code>impostor_atlas*</code></td>
+</tr>
+<tr>
+<td><code>*_transmission</code></td>
+<td>sRGB, alpha linear</td>
+<td>RGB colour of light passing through, A mask</td>
+</tr>
+<tr>
+<td><code>*_normal</code>, <code>impostor_normal_os</code></td>
+<td>linear</td>
+<td><code>2 * texel - 1</code></td>
+</tr>
+<tr>
+<td><code>*_orm</code></td>
+<td>linear</td>
+<td>R occlusion, G roughness, B metallic (always 0)</td>
+</tr>
+<tr>
+<td><code>*_sss</code></td>
+<td>linear</td>
+<td>Transmission mask. 0 on wood</td>
+</tr>
+<tr>
+<td><code>bark_height</code></td>
+<td>linear</td>
+<td>0.5 is the surface. 0 to 1 spans 2 cm</td>
+</tr>
+<tr>
+<td><code>impostor_depth</code>, <code>impostor_sun</code></td>
+<td>linear</td>
+<td>Section 10</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="colour">Colour</h3>
+<p>All products are linear.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USD</td>
+<td><code>colour = albedo * sylva:tint</code></td>
+</tr>
+<tr>
+<td>USD, importer keeps only <code>displayColor</code></td>
+<td><code>colour = albedo * displayColor / tint_reference</code> for that material</td>
+</tr>
+<tr>
+<td>glTF</td>
+<td><code>colour = base_color * COLOR_0</code>, as the glTF standard says</td>
+</tr>
+<tr>
+<td>Impostor</td>
+<td><code>colour = atlas</code>. The tint is already in it</td>
+</tr>
+<tr>
+<td>A placed part, any format</td>
+<td>Multiply the colour by <code>instanceTint</code> or <code>_TINT</code> as well, on wood, leaves and accents. Levels and impostor have it in their pictures already, so without it the full plant differs from them</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Do not mix the two sets: <code>*_base_color</code> is brighter than <code>*_albedo</code>, and <code>COLOR_0</code> is darker by the same factor.</li>
+<li>The MaterialX materials apply the tint. The <code>UsdPreviewSurface</code> materials do <strong>not</strong>.</li>
+<li>Some importers convert <code>displayColor</code> to sRGB. Convert it back before dividing.</li>
+</ul>
+<h3 id="light-through-leaves-and-petals">Light through leaves and petals</h3>
+<p><code>Foliage</code>, <code>FoliageCards</code> and the impostor let light through. Add this to the reflected light:</p>
+<pre><code>through = colour * (0.8, 1.0, 0.4) * mask * light_on_the_other_side
+</code></pre>
+<ul>
+<li><code>mask</code>: <code>*_sss</code>, the alpha of <code>*_transmission</code>, or a KTX2 <code>transmission</code> channel.</li>
+<li>Light on the other side: sun times <code>max(dot(-n, to_sun), 0)</code>, plus sky light for <code>-n</code>.</li>
+<li>The factor is in the glTF materials as <code>extras.sylva_leaf_through</code>. The manifest does not have it.</li>
+<li><code>Accent</code>: <code>through = colour * accent_through * light_on_the_other_side</code>. <code>accent_through</code> is a number in the manifest: 0.6 on plants with
+  petals, 0 where the material is fruit, cones or caps. In glTF it is in <code>extras.sylva_leaf_through</code> of that material, and the mask is 1.
+  Plain glTF importers get the mean colour of the petals from <code>accent_transmission.png</code>, since point colours do not tint this light.</li>
+<li>glTF importers with <code>KHR_materials_diffuse_transmission</code> need nothing else. Its factor 0.2 is included in the texture.</li>
+</ul>
+<h3 id="cut-out">Cut-out</h3>
+<ul>
+<li>Keep a pixel if alpha ≥ 0.5 (8 bits: ≥ 128). Use the same test for colour, depth and shadow passes.</li>
+<li>Plain mipmaps make cut-outs thinner with distance. Scale each mip's alpha to keep the covered area. The KTX2 files have
+  this built in.</li>
+<li>Coarse levels can use <code>lod_card</code> textures on closed, fully opaque skins. Then no pixel is cut, and an opaque material is
+  faster. With <code>--ktx2</code>, <code>cutoff</code> is missing from the <code>lod_card</code> entries in that case.</li>
+</ul>
+<h3 id="normals-of-cards-and-impostor">Normals of cards and impostor</h3>
+<p>Texels of <code>lod_card_normal</code> and <code>impostor_normal_os</code> average several leaves. A length below 1 means the leaves disagree.
+A simple importer can normalise. To match Sylva, use this in place of <code>max(dot(n, to_sun), 0)</code>:</p>
+<pre><code>c    = min(length(n), 1)
+x    = dot(n, to_sun) / length(n)
+half = 0.25 * (1 + x)
+sun  = c &gt; 0.5 ? mix(half, max(x, 0), 2*c - 1) : mix(0.25, half, 2*c)
+</code></pre>
+<h2 id="9-stored-light">9. Stored light</h2>
+<p><strong>Not engine-tested.</strong> Stored light is how much open sky a surface sees inside the plant.</p>
+<h3 id="formula">Formula</h3>
+<p>For a value <code>s</code> (xyz, w) and surface normal <code>n</code>:</p>
+<pre><code>open(s, n) = max(0, s.w + dot(s.xyz, n))
+share      = clamp(open(vertex, n) * open(instance, n), 0, 1)
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>USD</th>
+<th>glTF</th>
+<th>Space of n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vertex</td>
+<td><code>sylva:sky</code> on the mesh</td>
+<td><code>TEXCOORD_1</code>, see below</td>
+<td>the mesh's own</td>
+</tr>
+<tr>
+<td>instance</td>
+<td><code>sylva:sky</code> on the instancer</td>
+<td><code>_SKY</code></td>
+<td>the plant's</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Missing value: <code>open = 1</code>.</li>
+<li>For light through a leaf, use <code>-n</code>.</li>
+<li>Use the mesh normal, not the normal map.</li>
+<li><code>TEXCOORD_1</code> is already evaluated: <code>x = open(vertex, n)</code>, <code>y = open(vertex, -n)</code>. Do not apply the formula to it again.</li>
+<li>Values can reach 4, because a part's vertices are relative to its instance. Clamp only the product.</li>
+</ul>
+<h3 id="use">Use</h3>
+<ul>
+<li>Multiply <strong>sky and ambient light</strong> by <code>share</code> and by occlusion. Never multiply sunlight or lamps.</li>
+<li>Impostor and opaque skins have it in the R channel of their ORM map. Nothing more to do. The winter impostor lacks it.</li>
+</ul>
+<h3 id="engines-that-ignore-it">Engines that ignore it</h3>
+<ul>
+<li>The plant loads normally. The inside of the crown is too bright in the shade.</li>
+<li>Ray tracing or global illumination computes the same darkening. Do not apply it there, or it counts twice.</li>
+<li>Turn off any use of <code>TEXCOORD_1</code> as lightmap UV.</li>
+</ul>
+<h2 id="10-impostor">10. Impostor</h2>
+<p><strong>Not engine-tested.</strong> Only Sylva's own preview draws it so far.</p>
+<p>An atlas of 8 × 8 pictures of the plant, taken from the upper half of a sphere. The three pictures nearest to the camera
+direction are blended. Depth moves each lookup to the right place.</p>
+<p>Below, <code>c</code> = <code>center_m</code>, <code>r</code> = <code>radius_m</code>. Vectors are in plant space. If the plant is rotated, rotate camera and sun into
+plant space first. If it is scaled, scale <code>c</code> and <code>r</code>.</p>
+<h3 id="maps">Maps</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key in <code>maps.&lt;season&gt;.png</code></th>
+<th>Decode</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>colour</code></td>
+<td>sRGB, alpha linear</td>
+<td>Unlit colour and opacity</td>
+</tr>
+<tr>
+<td><code>normal</code></td>
+<td><code>2t - 1</code></td>
+<td>Normal in plant space. Length below 1: section 8</td>
+</tr>
+<tr>
+<td><code>depth</code></td>
+<td><code>(2t - 1) * r</code></td>
+<td>Metres from the plane through <code>c</code>, towards the tile's camera</td>
+</tr>
+<tr>
+<td><code>orm</code></td>
+<td>as it is</td>
+<td>R occlusion with stored light, G roughness</td>
+</tr>
+<tr>
+<td><code>transmission</code></td>
+<td>as it is</td>
+<td>Leaf mask</td>
+</tr>
+<tr>
+<td><code>sun</code></td>
+<td><code>4t - 2</code>, all four channels</td>
+<td>Sunlight that arrives, for any sun direction</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>impostor_normal.png</code> is in view space and serves only the crossed quads in USD.</p>
+<p>The atlas is 512 to 4096 texels wide. Take the width from the image.</p>
+<h3 id="direction-of-a-tile">Direction of a tile</h3>
+<p><code>col</code> and <code>row</code> run from 0 to 7. Row 0 is at the top.</p>
+<pre><code>u = -1 + 2*col/7
+v =  1 - 2*row/7
+x = (u + v)/2
+z = (u - v)/2
+f = normalize(x, max(0, 1 - |x| - |z|), z)          // from the plant to the camera
+right = f.y &gt; 0.999 ? (1,0,0) : normalize(cross((0,1,0), f))
+up    = cross(f, right)
+</code></pre>
+<p><code>tile_view_dirs[row*8 + col]</code> in <code>impostor_meta.json</code> lists the same <code>f</code>.</p>
+<h3 id="tiles-for-a-camera-direction">Tiles for a camera direction</h3>
+<pre><code>d  = normalize(camera - c);  d.y = max(d.y, 0)
+p  = d.xz / (|d.x| + |d.y| + |d.z|)
+g  = clamp(( (p.x + p.z)/2 + 0.5,  0.5 - (p.x - p.z)/2 ), 0, 1) * 7     // col, row
+b  = min(floor(g), 6)
+e  = g - b
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b</code></td>
+<td><code>min(1 - e.x, 1 - e.y)</code></td>
+</tr>
+<tr>
+<td><code>b + (1,0)</code> if <code>e.x &gt; e.y</code>, else <code>b + (0,1)</code></td>
+<td><code>abs(e.x - e.y)</code></td>
+</tr>
+<tr>
+<td><code>b + (1,1)</code></td>
+<td><code>min(e.x, e.y)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The weights add up to 1. From below, the tiles at the horizon are used.</p>
+<h3 id="quad">Quad</h3>
+<p>Two triangles through <code>c</code>, facing the camera. With <code>D = length(camera - c)</code>:</p>
+<pre><code>half size = r / sqrt(max(1 - (r/D)^2, 0.3))
+</code></pre>
+<p>Use (0,0,1) as up direction if the camera is straight above.</p>
+<h3 id="mip-level">Mip level</h3>
+<pre><code>level = clamp(log2(max(metres_per_pixel * (atlas_width/8) / (2*r), 1)), 0, max_level)
+</code></pre>
+<p>Set the level by hand. Automatic derivatives break at tile borders.</p>
+<h3 id="lookup-in-one-tile">Lookup in one tile</h3>
+<p><code>ro = camera - c</code>, <code>rd</code> = direction of the view ray, <code>f, right, up</code> = axes of the tile.</p>
+<pre><code>den = dot(rd, f);  den = den &gt; 0 ? max(den, 0.15) : min(den, -0.15)
+h = 0
+repeat 3 times:
+    p  = ro + rd * (h - dot(ro, f)) / den
+    q  = (dot(p, right), dot(p, up)) / r * 0.5 + 0.5
+    qc = clamp(q, 0.01, 0.99)
+    uv = ((col + qc.x)/8, (row + 1 - qc.y)/8)            // v down
+    after passes 1 and 2:  h = (2*depth(uv, max(level, 2)) - 1) * r
+inside = q lies within 0..1 ? 1 : 0
+</code></pre>
+<p><code>uv</code> is where the other maps are read. <code>p</code> is the surface point relative to <code>c</code>.</p>
+<h3 id="blend">Blend</h3>
+<pre><code>k     = weight * alpha(uv) * inside          // for each tile
+A     = sum of k
+discard if A &lt; 0.5
+value = sum(k * decoded value) / A           // colour, normal, orm, transmission, sun, p
+</code></pre>
+<p><code>c + p</code> is the point in plant space. Write its depth so the impostor meets the ground correctly.</p>
+<h3 id="light">Light</h3>
+<pre><code>sun_share = clamp(sun.w + dot(sun.xyz, to_sun), 0, 1)
+sun_share = mix(sun_share, depth_test, depth_shadow)
+</code></pre>
+<ul>
+<li><code>to_sun</code> is a unit vector from the plant to the sun.</li>
+<li>Light the blended colour like other leaves (section 8). Sunlight times <code>sun_share</code>, sky light times <code>orm.r</code>.</li>
+<li>Treat it as a leaf if <code>transmission &gt; 0.25</code>.</li>
+<li>Simple version: skip the depth test. Plants with a high <code>depth_shadow</code> then lose sharp shadows on themselves.</li>
+</ul>
+<p>Depth test, for the three tiles nearest to <code>to_sun</code> (same choice as for the camera):</p>
+<pre><code>t    = 2*r*8/atlas_width * 2^level                         // size of a texel, metres
+s    = p + n * 1.5*t * (dot(n, to_sun) &gt;= 0 ? 1 : -1)      // n normalised
+uv   = as above, from q = (dot(s, right), dot(s, up)) / r * 0.5 + 0.5
+h    = (2*depth(uv, level) - 1) * r
+dark = smoothstep(1, 4, (h - dot(s, f)) / t) * (alpha(uv) &gt;= 0.45 ? 1 : 0)
+depth_test = sum of weight * (1 - dark)
+</code></pre>
+<p>To <strong>cast</strong> a shadow: draw one quad of half size <code>r</code> facing the sun, with the tile at <code>round(g)</code> of the sun direction.
+Discard alpha below 0.5.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Fly agaric: <code>c</code> = (−0.0022, 0.1014, −0.0073), <code>r</code> = 0.2145, atlas 1024.
+Camera 2 m from <code>c</code> in direction (3, 1, 2)/√14 = (0.8018, 0.2673, 0.5345).</p>
+<ol>
+<li><code>p</code> = (3, 2)/6 = (0.5, 0.3333).</li>
+<li><code>g</code> = (0.8333/2 + 0.5, 0.5 − 0.1667/2) × 7 = (6.4167, 2.9167).</li>
+<li><code>b</code> = (6, 2), <code>e</code> = (0.4167, 0.9167). <code>e.x &lt; e.y</code>, so the middle tile is <code>b + (0,1)</code>.</li>
+<li>Tiles and weights:</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tile (col, row)</th>
+<th>Weight</th>
+<th><code>f</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(6, 2)</td>
+<td>0.0833</td>
+<td>(0.8729, 0.4364, 0.2182)</td>
+</tr>
+<tr>
+<td>(6, 3)</td>
+<td>0.5000</td>
+<td>(0.7276, 0.4851, 0.4851)</td>
+</tr>
+<tr>
+<td>(7, 3)</td>
+<td>0.4167</td>
+<td>(0.8000, 0.0000, 0.6000)</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="5">
+<li>View ray towards the point 0.08 m above <code>c</code>: <code>rd</code> = (−0.8098, −0.2295, −0.5399). In tile (6, 3), with bilinear
+   filtering, mip 0 for colour and mip 2 for depth:</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Pass</th>
+<th><code>q</code></th>
+<th><code>h</code> read, metres</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>(0.5000, 0.6885)</td>
+<td>0.0788</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(0.5000, 0.6367)</td>
+<td>0.0962</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(0.5000, 0.6253)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="6">
+<li><code>uv</code> = ((6 + 0.5)/8, (3 + 1 − 0.6253)/8) = (0.8125, 0.4218). Alpha there is 0.957.</li>
+<li>The other two tiles give alpha 0.937 and 0.933. <code>A</code> = 0.945, so the pixel is drawn.</li>
+<li>Blended surface point: <code>c + p</code> = (0.048, 0.196, 0.026), on the cap.</li>
+<li>Blended sun value: (0.441, 0.450, 0.201), w 0.593. For <code>to_sun</code> = (1, 2, 1)/√6 this is 0.593 + 0.630 = 1.22, clamped
+   to 1: full sun. This plant's <code>depth_shadow</code> is 1, so the depth test alone decides in the complete version.</li>
+</ol>
+<h3 id="impostor_metajson"><code>impostor_meta.json</code></h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>projection</code>, <code>grid_size</code>, <code>radius_m</code>, <code>center_m</code>, <code>sun_range</code>, <code>max_level</code></td>
+<td>As in the manifest. The last two are <strong>2.1</strong></td>
+</tr>
+<tr>
+<td><code>alpha_cutoff</code></td>
+<td>Same as <code>cutoff</code> in the manifest</td>
+</tr>
+<tr>
+<td><code>atlas_width</code>, <code>atlas_height</code></td>
+<td>Texels</td>
+</tr>
+<tr>
+<td><code>height_m</code>, <code>bounds_min_y_m</code></td>
+<td>Height and lowest point of the plant</td>
+</tr>
+<tr>
+<td><code>center_y_m</code>, <code>half_extent_m</code></td>
+<td><code>center_m[1]</code> and <code>radius_m</code> again</td>
+</tr>
+<tr>
+<td><code>cell_pad_fraction</code></td>
+<td>0: tiles have no border</td>
+</tr>
+<tr>
+<td><code>depth_shadow</code>, <code>depth_shadow_winter</code></td>
+<td>As <code>maps.&lt;season&gt;.depth_shadow</code></td>
+</tr>
+<tr>
+<td><code>crown</code></td>
+<td><code>center</code>, <code>half</code>, <code>extinction</code>: box and density of the crown. All 0 without one. Not needed to draw</td>
+</tr>
+<tr>
+<td><code>tile_view_dirs</code></td>
+<td>64 × [x, y, z]</td>
+</tr>
+<tr>
+<td><code>tile_angles_deg</code></td>
+<td>64 × [azimuth = atan2(z, x), elevation]</td>
+</tr>
+<tr>
+<td><code>normal_space</code>, <code>albedo_lighting</code>, <code>octahedral_mapping</code></td>
+<td>Explanations as text</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="11-ktx2-textures">11. KTX2 textures</h2>
+<p><strong>Not engine-tested.</strong> Written with <code>--ktx2</code> to <code>textures/ktx2/</code>, listed in the manifest's <code>textures</code>.</p>
+<ul>
+<li>KTX2 files with Zstandard supercompression and all mips down to 1 × 1.</li>
+<li>Row 0 is the top (<code>KTXorientation = rd</code>). Alpha is not premultiplied.</li>
+<li>Neither the USD nor the glTF files refer to them.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>textures[].</code> (all <strong>2.1</strong>)</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><code>ktx2</code></td>
+<td>string</td>
+<td>Path</td>
+</tr>
+<tr>
+<td><code>png</code></td>
+<td>string[]</td>
+<td>PNGs it replaces</td>
+</tr>
+<tr>
+<td><code>used_by</code></td>
+<td>string[]</td>
+<td><code>usd</code>, <code>gltf</code></td>
+</tr>
+<tr>
+<td><code>width</code>, <code>height</code>, <code>levels</code></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>string</td>
+<td><code>bc7_srgb</code>, <code>bc7_unorm</code>, <code>bc5_unorm</code></td>
+</tr>
+<tr>
+<td><code>channels</code></td>
+<td>string[]</td>
+<td>Meaning of R, G, B, A in order</td>
+</tr>
+<tr>
+<td><code>cutoff</code></td>
+<td>number</td>
+<td>Only if the texture has empty texels</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Format</th>
+<th>Channels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{bark,leaf,accent,lod_card}_albedo</code>, <code>*_base_color</code>, <code>impostor_atlas*</code></td>
+<td><code>bc7_srgb</code></td>
+<td>colour, opacity where needed</td>
+</tr>
+<tr>
+<td><code>{bark,leaf,accent}_normal</code></td>
+<td><code>bc5_unorm</code></td>
+<td>x, y. <code>z = sqrt(1 - x² - y²)</code></td>
+</tr>
+<tr>
+<td><code>lod_card_normal</code></td>
+<td><code>bc7_unorm</code></td>
+<td>x, y, z</td>
+</tr>
+<tr>
+<td><code>{bark,accent}_surface</code></td>
+<td><code>bc7_unorm</code></td>
+<td>occlusion, roughness</td>
+</tr>
+<tr>
+<td><code>{leaf,lod_card}_surface</code></td>
+<td><code>bc7_unorm</code></td>
+<td>occlusion, roughness, <strong>transmission</strong></td>
+</tr>
+<tr>
+<td><code>impostor_normal_depth*</code></td>
+<td><code>bc7_unorm</code></td>
+<td>x, y, z, depth</td>
+</tr>
+<tr>
+<td><code>impostor_surface</code></td>
+<td><code>bc7_unorm</code></td>
+<td>occlusion, roughness, <strong>transmission</strong></td>
+</tr>
+<tr>
+<td><code>impostor_surface_winter</code></td>
+<td><code>bc7_unorm</code></td>
+<td>occlusion, roughness</td>
+</tr>
+<tr>
+<td><code>impostor_sun*</code></td>
+<td><code>bc7_unorm</code></td>
+<td>x, y, z, w of the sun map</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third channel of a <code>surface</code> texture is never metallic. Metallic is 0 everywhere.
+There is no KTX2 file for <code>bark_height</code>, <code>impostor_normal</code> and <code>*_transmission</code>.</p>
+<h2 id="12-collision-wind-seasons">12. Collision, wind, seasons</h2>
+<h3 id="collision">Collision</h3>
+<p><code>collision</code> lists capsules for solid wood of at least 4 cm radius. Roots, vine stems, leaf stalks and
+whips are left out. The wood's surface lies within about a quarter of its radius of the capsule. An empty list means one walks through the plant.
+In Unreal and Unity the importers turn them into the plant's collision.</p>
+<h3 id="wind">Wind</h3>
+<p><strong>Tested in Unreal 5.7.4 only.</strong> Each vertex names the limb that carries it and its place on that limb. A formula of time moves the limb, then the limb that this one
+grows on, then the trunk. <code>crates/sylva-render/src/wind.wgsl</code> is the formula; <code>sylva-core/src/wind.rs</code> is the same in Rust.</p>
+<p><strong>The table</strong> is <code>wind.rows</code> in the manifest, <code>extras.sylva.wind</code> of the glTF scene, and <code>sylva:wind:rows</code> on <code>/Assembly</code> and <code>/LODAssembly</code>. Groups of four numbers:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>First three</th>
+<th>Fourth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>height in m, longest leaf stroke in m, largest turn of a twig in radians</td>
+<td>number of limbs</td>
+</tr>
+<tr>
+<td>1, 2</td>
+<td>all eight numbers: where on the trunk the foliage hangs, 0 to 1, at eight heights from the ground up</td>
+<td></td>
+</tr>
+<tr>
+<td>3 + 4i</td>
+<td>foot of limb i, metres</td>
+<td>turn of the tip for each unit of force</td>
+</tr>
+<tr>
+<td>4 + 4i</td>
+<td>q1</td>
+<td>frequency, Hz</td>
+</tr>
+<tr>
+<td>5 + 4i</td>
+<td>q2</td>
+<td>limb that carries this one; −1: this is a trunk; −2: a stem without a trunk</td>
+</tr>
+<tr>
+<td>6 + 4i</td>
+<td>q3</td>
+<td>place on that limb, 0 to 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>A limb's centre line at g, from 0 at its foot to 1 at its tip, is foot + 2 q1 g + 3 q2 g² + 4 q3 g³.</p>
+<p><strong>Per vertex</strong>, each number from 0 to 1. <code>TEXCOORD_2</code> and <code>st2</code>: limb / 65535, then g. <code>TEXCOORD_3</code> and <code>st3</code>: share of the twig's turn, then 16 bits (65535 × the number):
+the upper 6 say which way the leaf flutters, the lower 10 how far, as a share of the longest stroke. Importers may flip the second number of a UV set; roots have g = 0.
+A mesh without these sets has 0 for all of them. <strong>Keep them in 32-bit floats.</strong> Half floats still hold limb numbers up to 2047, but shift g by up to 1 in 4096 and destroy the 16 bits of the leaf.</p>
+<p><strong>Per placed part</strong>, <code>_WIND</code> and <code>sylva:wind</code>: limb, g, twig share at the part's foot, and what the part's farthest point adds. For a placed vertex:
+limb = the part's; g = the part's + its own; twig share = foot + gain × its own; its leaf stroke grows with the part's scale and its flutter direction turns with the part.</p>
+<p>Motion fades with the plant's height on the screen, as a share of the screen's: twigs from 0.75 to 0.5, single limbs once they are about 2% to 1% of the screen long, all limbs from 0.12 to
+0.06. Below that only the trunk moves, as the impostor should: <code>sylva_move_far</code>. Engines that change levels at other sizes have to change these numbers too.</p>
+<p><strong>In Unreal</strong>, <code>sylva_import.py</code> builds this motion into the materials (<code>MF_Sylva_Wind</code>, World Position Offset); speed, direction and clock are in the parameter
+collection <code>MPC_Sylva_Wind</code>. Nanite keeps only 15 significant bits of a UV, too few for the leaf's 16, and mixes the UVs of neighbours when it simplifies. So the
+importer takes the numbers apart into three UV sets and switches that mixing off (<code>Lerp UVs</code>). Unreal does not move Nanite's voxels, so plants that move keep
+triangles with Preserve Area. The impostor stands still there.</p>
+<p><code>windWeight</code>, <code>windPhase</code>, <code>wind_sway_recommended</code> and the bones are older and do not describe the same motion. A vertex moved by its weight alone leaves the part it hangs on.</p>
+<h3 id="seasons">Seasons</h3>
+<p><strong>Not engine-tested.</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Form</th>
+<th>What changes with the season</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USD, variant <code>season</code></td>
+<td>Tint of leaves and cards. In winter, deciduous plants hide leaves, cards and accents</td>
+</tr>
+<tr>
+<td>Impostor, <code>maps</code></td>
+<td><code>spring</code> and <code>autumn</code>: another colour map. <code>winter</code>: all maps. Only deciduous plants have them</td>
+</tr>
+<tr>
+<td>glTF</td>
+<td>Nothing. It shows the season of the build</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A season missing from <code>impostor.maps</code> uses <code>summer</code>.</li>
+<li>The key <code>summer</code> holds the season the plant was <strong>built</strong> in. Build in summer if you need all seasons.</li>
+<li>Colours of USD leaves and impostor are changed by different rules and can differ at the switch.</li>
+</ul>
+<h2 id="13-what-has-been-tested">13. What has been tested</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full plant, glTF, Blender 5.1.1</td>
+<td>Confirmed on six species: outline, coverage, brightness</td>
+</tr>
+<tr>
+<td>Detail levels, glTF, Blender 5.1.1</td>
+<td>Load. Grass and fly agaric pass. Oak, spruce, fern and saguaro come out 1.1 to 1.35 times too bright</td>
+</tr>
+<tr>
+<td>Full plant, USD, Unreal 5.7.4</td>
+<td><code>check.py</code> passes for oak, saguaro, sword fern, meadow grass and fly agaric. The spruce fails: its outline is right, but it covers 0.82 of Sylva's area (limit 0.90)</td>
+</tr>
+<tr>
+<td>glTF files, Khronos validator</td>
+<td>No errors. It does not check the three extensions</td>
+</tr>
+<tr>
+<td>Bevy, Unity, MAGE with 2.1</td>
+<td><strong>Not engine-tested</strong></td>
+</tr>
+<tr>
+<td>Detail levels in Unreal</td>
+<td><strong>Not engine-tested</strong></td>
+</tr>
+<tr>
+<td>Impostor of section 10</td>
+<td>Unreal 5.7.4: oak and spruce, looked at from far and near; it stands still. Elsewhere <strong>not engine-tested</strong></td>
+</tr>
+<tr>
+<td>Stored light through <code>sylva:sky</code> and <code>_SKY</code></td>
+<td><strong>Not engine-tested</strong></td>
+</tr>
+<tr>
+<td>KTX2</td>
+<td><strong>Not engine-tested</strong></td>
+</tr>
+<tr>
+<td>Collision, wind</td>
+<td>Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway. Elsewhere <strong>not engine-tested</strong></td>
+</tr>
+<tr>
+<td>Bones, seasons</td>
+<td><strong>Not engine-tested</strong></td>
+</tr>
+<tr>
+<td>Light through petals</td>
+<td><strong>Not engine-tested</strong>. The Unreal importer reads <code>accent_through</code> and gives petals a material of their own (26 December 2026), written without Unreal at hand and never run there.</td>
+</tr>
+<tr>
+<td><code>--target ue5.7</code>: assembly and skinning</td>
+<td><strong>Not engine-tested</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="14-what-the-version-number-promises">14. What the version number promises</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A field, file or attribute is added</td>
+<td>2.2 → 2.3</td>
+</tr>
+<tr>
+<td>Something is removed or renamed, or changes type, unit or meaning</td>
+<td>2.x → 3.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Readers must:</p>
+<ul>
+<li>accept every <code>2.x</code> and refuse other first numbers;</li>
+<li>ignore fields, files and attributes they do not know;</li>
+<li>treat every field marked 2.1 to 2.4 as optional, since older folders lack it.</li>
+</ul>
+<p>A reader written for 2.0 works with 2.1 to 2.4. Versions below 2.0 have other texture and tint rules: build those plants again.</p>
+<p>The version covers the whole folder. Version numbers inside the USD and glTF files are not part of this promise.</p>
+<h2 id="15-packs">15. Packs</h2>
+<p><code>sylva pack &lt;pack.toml or built-in name&gt; --out &lt;dir&gt;</code> writes one folder per plant, each as sections 1 to 14 say, and <code>&lt;dir&gt;/pack.json</code>. <a href="guide.html#packs-many-plants-from-one-file">The guide</a> describes the pack file.
+<strong>Not engine-tested</strong>: no importer reads <code>pack.json</code> yet.</p>
+<p>Folders are named <code>&lt;species_id&gt;_seed&lt;seed&gt;_age&lt;hundredths&gt;_&lt;season&gt;</code>, with <code>_&lt;state&gt;</code> at the end if the plant is not living. Take the names from <code>pack.json</code> all the same; <code>&lt;dir&gt;</code> can also hold plants that are no longer in the pack.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field of <code>pack.json</code></th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_version</code></td>
+<td>string</td>
+<td><code>"1.0"</code>. Its own count, with the rules of section 14. The plants' manifests have theirs</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>string</td>
+<td>For people</td>
+</tr>
+<tr>
+<td><code>complete</code></td>
+<td>boolean</td>
+<td>Every plant of the pack is there. False during a run, after a stopped one and after a failure</td>
+</tr>
+<tr>
+<td><code>plants</code></td>
+<td>object[]</td>
+<td>One for each <code>[[plants]]</code> of the pack file. Next table</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>object[]</td>
+<td>Plants that could not be built: <code>folder</code> and <code>why</code>, strings. An older version of such a plant can still be on disk</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>plants[].</code></th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>species_id</code>, <code>display_name</code>, <code>family</code></td>
+<td>string</td>
+<td>As in the manifest. A species can occur twice, such as in two seasons</td>
+</tr>
+<tr>
+<td><code>layer</code></td>
+<td>string or null</td>
+<td><code>canopy</code>, <code>shrub</code> or <code>ground</code></td>
+</tr>
+<tr>
+<td><code>density_per_ha</code></td>
+<td>number or null</td>
+<td>Plants on 10,000 m², <strong>all variants together</strong>. In the built-in packs an estimate</td>
+</tr>
+<tr>
+<td><code>spacing_m</code></td>
+<td>number[2] or null</td>
+<td>Least and most distance between neighbours of this species, stem to stem, metres</td>
+</tr>
+<tr>
+<td><code>habitat</code></td>
+<td>string or null</td>
+<td>Where it grows, in words</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>object[]</td>
+<td>The plants to choose from. Next table</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>plants[].variants[].</code></th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>folder</code></td>
+<td>string</td>
+<td>Below <code>&lt;dir&gt;</code>. Its <code>manifest.json</code> has everything else</td>
+</tr>
+<tr>
+<td><code>seed</code>, <code>age</code>, <code>season</code>, <code>state</code>, <code>patch_size_m</code></td>
+<td>integer, number, string, string, number or null</td>
+<td>As in the manifest</td>
+</tr>
+<tr>
+<td><code>height_m</code>, <code>crown_radius_m</code>, <code>bounds_min</code>, <code>bounds_max</code></td>
+<td></td>
+<td>As in the manifest</td>
+</tr>
+<tr>
+<td><code>bytes</code></td>
+<td>integer</td>
+<td>All files together</td>
+</tr>
+<tr>
+<td><code>made_from</code></td>
+<td>string</td>
+<td>SHA-256 of what decides the files: recipe text, seed, age, season, flags and the <code>sylva</code> program itself. Two equal values mean equal plants</td>
+</tr>
+<tr>
+<td><code>files[]</code></td>
+<td>object[]</td>
+<td><code>path</code> below <code>folder</code> with <code>/</code>, <code>bytes</code>, <code>sha256</code>. All files of the plant</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>sylva pack</code> reads its own <code>pack.json</code> to find what is still right. Without the file it builds everything again.</p></article></div><footer><div class="in"><span>Sylva 0.9.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

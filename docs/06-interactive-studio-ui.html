@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio | Sylva</title><link rel="icon" href="../img/icon.png"><link rel="stylesheet" href="../style.css"></head><body class="doc"><nav class="top" aria-label="Main"><a class="name" href="../index.html">Sylva</a><a href="../plants.html">Plants</a><a href="../docs/guide.html">Guide</a><a href="../docs/agents.html">Agents</a><a href="https://github.com/rje/sylva">GitHub</a></nav><div class="paper"><aside class="side"><nav aria-label="Documents"><a href="guide.html">Guide</a><a href="agents.html">For AI agents</a><a href="fields.html">Recipe fields</a><a href="05-delivery-contract.html">Exported files</a><a href="06-interactive-studio-ui.html" aria-current=page>Studio</a><div class="toc"><a href="#what-it-can-do">What it can do</a><a href="#what-is-missing">What is missing</a></div><a href="08-performance.html">Performance</a><a href="changelog.html">Changelog</a></nav></aside><article><h1 id="sylva-studio">Sylva Studio</h1>
+<p>A window for looking at plants and changing their recipes.</p>
+<pre><code>cargo run --release -p sylva-studio -- --species english_oak
+cargo run --release -p sylva-studio -- --recipe downy_oak.toml
+</code></pre>
+<h2 id="what-it-can-do">What it can do</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quick</strong></td>
+<td>Species, seed, age, season, density and the main sliders</td>
+</tr>
+<tr>
+<td><strong>Graph</strong></td>
+<td>The steps from root to leaf, with the main numbers of each</td>
+</tr>
+<tr>
+<td><strong>All fields</strong></td>
+<td>Every field of the recipe, with a search. <em>Edit as text</em> opens the whole recipe for tables that are not set yet, and says what is wrong if it cannot be read</td>
+</tr>
+<tr>
+<td><strong>Undo, redo</strong></td>
+<td>Cmd+Z and Cmd+Shift+Z, for every change to the recipe, 40 steps</td>
+</tr>
+<tr>
+<td><strong>While dragging</strong></td>
+<td>A simple draft; the finished plant follows on release, in a second or many, by species</td>
+</tr>
+<tr>
+<td><strong>Level of detail</strong></td>
+<td>The full plant, LOD0 to LOD3 or the impostor, and a button that goes to the distance where each takes over. Drafts have none</td>
+</tr>
+<tr>
+<td><strong>Wind</strong></td>
+<td>Calm, breeze, gust and storm, by the same formula as the exported data. The impostor stands still</td>
+</tr>
+<tr>
+<td><strong>Photo</strong></td>
+<td>A reference photo beside the plant, from <code>target/inputs/photos/&lt;species&gt;</code> or a folder given with <code>--photos</code>. Nothing is downloaded</td>
+</tr>
+<tr>
+<td><strong>Measured</strong></td>
+<td>Triangles, parts, bones, sizes and times of the plant on screen, counted on its meshes. No marks and no limits: those are in <code>sylva verify</code></td>
+</tr>
+<tr>
+<td><strong>Overlays</strong></td>
+<td>Triangle density, parts, branch order, light</td>
+</tr>
+<tr>
+<td><strong>Leaf Lab</strong></td>
+<td>One part alone, turned by hand</td>
+</tr>
+<tr>
+<td><strong>Edits</strong></td>
+<td>Cuts, shaping volumes and guide lines as a list</td>
+</tr>
+<tr>
+<td><strong>Seeds</strong></td>
+<td>Six at a time, as small drawings of branches and leaf places</td>
+</tr>
+<tr>
+<td><strong>Export</strong></td>
+<td>USD, with <code>usdchecker</code> if it is installed. For glTF and KTX2 use <code>sylva build</code></td>
+</tr>
+<tr>
+<td><strong>Save</strong></td>
+<td>Keeps the comments of the file. If a change cannot be written into the old text, it says that the comments were lost</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--snapshot picture.png --mode quick|graph|fields|leaf_lab|sculpt|seed_carousel|usd_export</code> draws the window into a file, with <code>--level</code> and <code>--wind</code>.</p>
+<p><code>--mcp</code> is an older server for AI agents. It edits one recipe in memory and may write anywhere on the disk. Use <a href="guide.html#14-letting-an-ai-agent-do-it"><code>sylva mcp</code></a>.</p>
+<h2 id="what-is-missing">What is missing</h2>
+<ul>
+<li>Sliders that know the builder. Angle, apical, gravitropism and taper belong to older tree builders and change nothing on today's trees.</li>
+<li>Two plants side by side. <code>sylva mcp</code> and <code>sylva lodcheck --pictures</code> make such pictures.</li>
+<li>Picking a branch in the picture; drawing guide lines, volumes or cuts by hand. Cuts have a height slider only.</li>
+<li>Curves over the length of a branch. The four curve widgets each set one number.</li>
+<li>Panels that can be moved, file dialogs, dropping files onto the window.</li>
+<li>glTF and KTX2 export, packs of seeds.</li>
+<li>Working against geometry of your own, such as a wall.</li>
+<li>A preview that keeps up while dragging, for every species: nobody has measured it.</li>
+</ul></article></div><footer><div class="in"><span>Sylva 0.9.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
