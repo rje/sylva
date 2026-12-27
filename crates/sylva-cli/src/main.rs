@@ -25,7 +25,7 @@ use sylva_species::{load_all_builtin, load_builtin, load_from_path_or_id, GALLER
 use sylva_usd::{export_asset_with_options, ExportOptions};
 
 #[derive(Parser)]
-#[command(name = "sylva", about = "Grows plants from recipes and exports them for game engines, Blender and USD")]
+#[command(name = "sylva", version, about = "Grows plants from recipes and exports them for game engines, Blender and USD")]
 struct Cli {
     #[command(subcommand)]
     cmd: Cmd,
