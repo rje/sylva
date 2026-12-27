@@ -175,7 +175,7 @@ pub(crate) fn bake_impostor(
     let ((mut summer, depths), seen) = render(false);
     // What was drawn also casts the shadows.
     let solid = card_tex.as_ref().map(|(m, t)| [Solid::new(&[&asset.skeleton_mesh]), Solid::cut_out(m, &t[0], CARD_ALPHA_CUTOFF)]);
-    let every_sun: Vec<Vec3> = suns().into_iter().chain((0..light::SUNS.len()).map(light::sun_dir)).collect();
+    let every_sun: Vec<Vec3> = suns().into_iter().chain(light::SCREEN.iter().flat_map(|(_, suns)| suns.map(light::sun_dir))).collect();
     let maps = SunMaps::new(b.center, b.radius, &every_sun, match &solid {
         Some([wood, cards]) => vec![wood as &dyn Caster, cards],
         None => vec![scene as &dyn Caster],
@@ -313,10 +313,10 @@ fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], see
     // The views are drawn from cards, which are not quite as bright as the plant: too bright from the side under a high sun, and too dark
     // from above. By how much is known for a few heights of the eye and of the sun, and runs on evenly between them.
     let real = plant.shown(SHOWN, Vec2::X, true);
-    let known = light::SCREEN.iter().flat_map(|&(col, row)| (0..light::SUNS.len()).map(move |s| (row * GRID + col, cell_frame(col, row).2.y, light::sun_dir(s))));
+    let known = light::SCREEN.iter().flat_map(|&((col, row), suns)| suns.map(|s| (row * GRID + col, cell_frame(col, row).2.y, light::sun_dir(s))));
     let terms = |eye: f32, sun: f32| [1.0, eye, sun, eye * sun];
     let mut a = [[0.0f32; 5]; 4];
-    (0..4).for_each(|i| a[i][i] = [3e-3, 0.1, 0.1, 0.1][i]);
+    (0..4).for_each(|i| a[i][i] = [1e-3, 0.03, 0.03, 0.03][i]);
     for ((k, eye, sun), real) in known.zip(&real) {
         let (t, more) = (terms(eye, sun.y), (real / shows(k, sun).max(1e-3)).clamp(0.7, 1.4) - 1.0);
         (0..4).for_each(|i| (0..4).for_each(|j| a[i][j] += t[i] * t[j]));

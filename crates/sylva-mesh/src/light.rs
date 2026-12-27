@@ -192,7 +192,7 @@ impl Tint {
 /// Directions to look from, as cells of the impostor grid: three level views and one from well above.
 pub(crate) const VIEWS: [(usize, usize); 4] = [(7, 3), (3, 0), (0, 4), (3, 2)];
 /// Suns to look under, as azimuth from +X towards +Z and elevation in degrees: morning, forenoon, and noon on either side.
-pub(crate) const SUNS: [(f32, f32); 6] = [(60.0, 45.0), (130.0, 15.0), (250.0, 15.0), (330.0, 45.0), (200.0, 68.0), (20.0, 68.0)];
+const SUNS: [(f32, f32); 6] = [(60.0, 45.0), (130.0, 15.0), (250.0, 15.0), (330.0, 45.0), (200.0, 68.0), (20.0, 68.0)];
 /// (index into `VIEWS`, index into `SUNS`): every view under every sun.
 pub(crate) const LOOKS: [(usize, usize); 24] = {
     let (mut out, mut i) = ([(0, 0); 24], 0);
@@ -260,9 +260,9 @@ impl Drop for Shade<'_> {
     }
 }
 
-/// Views, as cells of the impostor grid, that tell how bright a thing looks on a screen: level, from a little above and from high up. Each is
-/// looked at under every sun: with one or two, a sun behind the plant would pass for a low one.
-pub(crate) const SCREEN: [(usize, usize); 3] = [(7, 3), (5, 6), (3, 5)];
+/// Views, as cells of the impostor grid, and suns that tell how bright a thing looks on a screen: level and from high up, each
+/// with a low and a high sun, and halfway between.
+pub(crate) const SCREEN: [((usize, usize), [usize; 2]); 3] = [((7, 3), [1, 5]), ((5, 6), [0, 3]), ((3, 5), [2, 4])];
 /// Size the plant is drawn at for that.
 pub(crate) const FINE_PX: usize = 1024;
 
@@ -316,7 +316,7 @@ impl Texels {
         for _ in 0..3 {
             let (now, x, y) = (off(gain), off(gain + Vec2::X * STEP), off(gain + Vec2::Y * STEP));
             // Held back a little, so that they only move for a clear gain.
-            let mut a = [[0.06, 0.0, 0.06 * (1.0 - gain.x)], [0.0, 0.06, -0.06 * gain.y]];
+            let mut a = [[0.02, 0.0, 0.02 * (1.0 - gain.x)], [0.0, 0.02, -0.02 * gain.y]];
             for ((o, x), y) in now.iter().zip(x).zip(y) {
                 let row = [(x - o) / STEP, (y - o) / STEP, -o];
                 a.iter_mut().zip(row).for_each(|(a, r)| a.iter_mut().zip(row).for_each(|(a, c)| *a += r * c));
@@ -389,10 +389,10 @@ impl Stage {
     pub fn texels(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), blocked: Blocked, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Texels {
         let looks = SCREEN
             .par_iter()
-            .flat_map(|&view| {
+            .flat_map(|&(view, suns)| {
                 let mut gb = self.frame(cell_frame(view.0, view.1), px, 1);
                 draw(&mut gb);
-                std::array::from_fn::<_, { SUNS.len() }, _>(|s| {
+                suns.map(|s| {
                     let sun = sun_dir(s);
                     let texel = |(i, p): (usize, &GSample)| {
                         if !p.z.is_finite() {

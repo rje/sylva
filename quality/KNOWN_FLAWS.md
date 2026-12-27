@@ -8,6 +8,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Norway spruce, detail levels:** the boughs of LOD1 and LOD2 are ragged and lose their drooping layers. Against the sun some of their cards flash pale grey as a whole.
 - **Saguaro, detail levels:** the far levels look speckled.
 - **Impostors:** up to 32% too bright seen from above.
+- **Sword fern, meadow grass, fly agaric, detail levels:** in 1 to 3 of 85 views a level is just too bright (fern LOD0 to LOD2 1.12, meadow grass impostor 1.12, fly agaric impostor 1.16; limit 1.10). A full run of gate 6 is red for them.
 
 ## Other plants
 - **Limbs with a visible foot on the far side of the trunk:** `world_tree` (1 of 36 plants), `twisted_hollow_tree` (15 mm, 1 of 36), `live_oak` (6 cm, 2 of 36), `jacaranda` (7 cm, 1 of 36), `olive_tree` (3 cm, 1 of 36), `baobab` (20 cm), `rain_tree` (7 cm) and `kauri_tree` (2 cm; 2 of 36 each). Close up the last three look like ordinary forks.
@@ -16,7 +17,7 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Silver birch:** one of the checked seeds keeps a small fault in its bark.
 - **Geometry, 3 of 533 species** (one plant of each, 26 December 2026). `forest_floor_debris`: leaves lie on leaves, and the check looks for what holds each one only at its foot; to the eye it is fine.
   `live_oak`: a joint that looks natural close up. `crystal_tree`: two edges shared by four faces, in 2 of 36 plants.
-- **Detail levels, seen on a sample of ten** (26 December 2026): `english_ivy` 0.62 to 1.38 of the full plant's brightness when light grazes the wall; `giant_bamboo` LOD3 0.78; `silver_birch` LOD3 thin from above
+- **Detail levels, seen on a sample of ten** (26 December 2026): `english_ivy` 0.62 to 1.38 of the full plant's brightness when light grazes the wall; `silver_birch` LOD3 1.20 from the side under a high sun, and thin from above
   (coverage 0.84). Impostors: `agave` 1.17, `common_hazel` 0.84, `common_reed` 0.83. **Meadow grass** LOD2 covers 1.14 of the full plant from one side (limit 1.12).
 - **Wind, seen on a sample of 13:** leaflets of the `fan_palm` stretch by 23% and those of the `coconut_palm` by 6.5% in the most extreme pose; some fronds of the coconut palm come 8 pixels loose. **Norway spruce:** 1.5 pixels at a change of level.
 - **The wind check itself** compares stems that merely touch or cross, in `rosemary`, `rhododendron`, `grey_willow` and `banana_plant`, and reports tens of pixels there. What part of that is real is not known.
