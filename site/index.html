@@ -71,12 +71,11 @@ gnarl = <b>0.60</b>           <s># crookedness</s></pre>
 
 <section class="band" id="start"><div class="in">
   <h2>Get started</h2>
-  <p class="lead">For now you build Sylva yourself. You need <a href="https://rustup.rs">Rust</a>, and a graphics card to draw the pictures.</p>
+  <p class="lead">Download <a href="{{repo}}/releases">the program for Windows, Mac or Linux</a>, or build it with <a href="https://rustup.rs">Rust</a>. Drawing pictures needs a graphics card, exporting does not.</p>
   <div class="ways">
     <div><h3>By hand</h3><p>Draw an oak, make a species of your own from it, and export that.</p>
-<pre style="color:#d6e6d4">git clone {{repo}}
-cd sylva && cargo build --release
-alias sylva="$PWD/target/release/sylva"
+<pre style="color:#d6e6d4"><s># in the folder of the download</s>
+export PATH="$PWD:$PATH"
 
 sylva render english_oak
 sylva new downy_oak --from english_oak
@@ -101,7 +100,7 @@ for Unreal.</pre>
   <ul class="flaws">
     <li><b>Most species are first versions</b>Look closely before you ship one.</li>
     <li><b>Palms are weak in strong wind</b>Leaflets stretch, and some fronds come loose.</li>
-    <li><b>The spruce looks thin in Unreal</b>Its crown covers about 15% less than in Sylva.</li>
+    <li><b>The spruce looks thin in Unreal</b>It loses needles there and comes out too dark.</li>
     <li><b>Full trees are heavy</b>They are made for Nanite. Use the detail levels anywhere else.</li>
     <li><b>Exports are large</b>A tree with the biggest textures takes over 100 MB on disk.</li>
     <li><b>Recipes and commands may still change</b><a href="docs/changelog.html">The changelog</a> says what did, and <a href="{{blob}}quality/KNOWN_FLAWS.md">this list</a> has every known flaw.</li>

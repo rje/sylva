@@ -5,11 +5,14 @@ It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
 **Version 0.9.1**, not finished; [the changelog](CHANGELOG.md) says what is missing for 1.0. 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
-    cargo build --release
-    target/release/sylva render english_oak                        # a picture
-    target/release/sylva new downy_oak --from english_oak          # a recipe of your own
-    target/release/sylva watch downy_oak.toml                      # draws it each time you save
-    target/release/sylva build downy_oak.toml --gltf               # export for engines and Blender
+**[Project page and gallery of all plants](https://rje.github.io/sylva/)** · **[Downloads for Windows, Mac and Linux](https://github.com/rje/sylva/releases)**
+
+    sylva render english_oak                        # a picture
+    sylva new downy_oak --from english_oak          # a recipe of your own
+    sylva watch downy_oak.toml                      # draws it each time you save
+    sylva build downy_oak.toml --gltf               # export for engines and Blender
+
+To build it yourself: `cargo build --release`.
 
 **[The guide](docs/guide.md)** goes from installing to a plant in an engine.
 

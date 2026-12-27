@@ -72,7 +72,7 @@ Unreal: `engines/unreal/sylva_import.py` saves a plant in the project with mater
 9. Report failures, skipped checks and regressions as plainly as successes, including ones you caused.
 
 **Working safely**
-1. Work on a branch. Make small commits with a clear message and push them to the private `origin`. Merge to `main` only when every previously passing gate still passes. Never force-push, and never make the repository public.
+1. Work on a branch. Make small commits with a clear message and push them to `origin`. Merge to `main` only when every previously passing gate still passes. Never force-push, and never make the repository public.
 2. Free disk space on this machine swings widely and has been as low as 1 GB. Run `df -h /System/Volumes/Data` before large builds or exports, always leave at least 10 GB free, keep generated files out of git, and clean up only what you created. `target`, `out`, `exports` and `renders` hold nearly 5 GB; ask before deleting anything there that you did not make.
 3. Treat `mage`, `souls` and other projects as read-only. `mage` has a lot of uncommitted work, including the current Sylva importer, so a `git clone` would test the wrong code. Copy its working tree without `target` into your scratch folder and record its commit and a hash of its uncommitted changes. If it needs a change, give me a patch file and report the gate as **PASS WITH PATCH**.
 4. This is a 10-core M4 with 16 GB of memory. Keep parallel work within that.
