@@ -225,7 +225,7 @@ To keep reviews honest:
 - At least three reviewers answer each question. Images are shown large enough to judge.
 - Every batch hides control images: renders from commit `febed74` and images with a planted defect. If reviewers miss more than 20% of them, the batch is void.
 - Log every review started, including abandoned ones. The latest complete batch counts, and a batch may be repeated only after a code change.
-- Keep raw answers, image order, hashes and downscaled copies of the images in `quality/reviews/`.
+- Keep raw answers, image order and hashes in `quality/reviews/`, and downscaled copies of the images in the private repository `sylva-eval`.
 
 **My review.** At the end of each milestone, update the "Sylva render review" artifact with fresh renders, before-and-after pairs, the scorecard and a "what still looks wrong" section. Do not wait for me, but my feedback outranks every gate.
 

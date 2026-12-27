@@ -8,4 +8,7 @@ __pycache__/
 /renders/
 
 .DS_Store
+# Pictures of reviews are kept in a private repository
+/quality/reviews/**/*.jpg
+/quality/reviews/**/*.png
 /tools/*/target/
