@@ -124,7 +124,7 @@ fn uv_for(graph: &PlantGraph, wraps: &[BranchWrap], owner: u32, p: Vec3) -> Vec2
     let axis = graph.branches.points(BranchId(0));
     let tall = axis[axis.len() - 1].y - axis[0].y;
     let (middle, _, girth) = graph.branches.sample(BranchId(0), ((p.y - axis[0].y) / tall.max(1e-3)).clamp(0.0, 1.0));
-    let past = ((p - middle).with_y(0.0).length() - girth).max(0.0) / crate::wrap::TILE;
+    let past = ((p - middle).with_y(0.0).length() - girth).max(0.0) / wraps[0].tile;
     here + Vec2::X * if rising == right { -past } else { past }
 }
 
@@ -667,7 +667,7 @@ fn voxelize_caps(
         let girth = own.2.ra + (own.2.rb - own.2.ra) * own.1;
         let calm = ((next - own.0) / SEAM).clamp(0.0, 1.0) * if own.2.is_root { 1.0 } else { (girth / trunk_r0).clamp(0.0, 1.0) };
         // Add craggy organic root-ridge micro-sculpting so roots never read as smooth Play-Doh cones!
-        let ridged = !matches!(recipe.bark.style, BarkStyle::ScotsPinePlated | BarkStyle::CypressFibrous);
+        let ridged = !matches!(recipe.bark.style, BarkStyle::ScotsPinePlated | BarkStyle::CypressFibrous | BarkStyle::Ridged);
         let root_ridge = if ridged && p.y < 1.35 && r_xz > trunk_r0 * 0.80 && (own.2.is_root || own.2.is_trunk) {
             let crag = (theta * 11.0 + v * 2.5).sin() * 0.55 + (theta * 5.0 - v * 3.5).cos() * 0.45;
             crag * disp_amp * 0.72 * (1.0 - (p.y / 1.35).clamp(0.0, 1.0))
@@ -742,7 +742,7 @@ fn voxelize_caps(
             col *= ao_g;
         }
         let cav = (disp * 0.5 + 0.5).clamp(0.0, 1.0);
-        col = bark_crev.lerp(col, 0.35 + 0.65 * cav);
+        col = crate::noise::streaked(&recipe.bark, ang_raw, p.y, bark_crev.lerp(col, 0.35 + 0.65 * cav));
         if h_frac < 0.20 && recipe.bark.base_moss > 0.01 {
             let moss_h = (1.0 - (h_frac / 0.20).min(1.0)).powf(1.4);
             let moss_up = (n.y * 0.5 + 0.5).powf(1.5);
@@ -1029,6 +1029,19 @@ pub fn build_hero_collar_sdf(graph: &PlantGraph, recipe: &SpeciesRecipe, wraps: 
         trunk_b0,
         false,
     );
+    // The swelling of the foot bends within one piece of the trunk's line; drawn straight from end to end it would show as rings.
+    let fine = |s: usize| {
+        let (a, b) = (t_pts[s], t_pts[s + 1]);
+        let n = if a.y < trunk_cut_y { (a.distance(b) / (trunk_r0 * 0.35).max(0.12)).ceil().clamp(1.0, 24.0) as usize } else { 1 };
+        (0..n).map(move |k| k as f32 / n as f32)
+    };
+    let last = t_pts.len() - 1;
+    let line: Vec<(Vec3, f32)> = (0..last)
+        .flat_map(|s| fine(s).map(move |t| (s, t)))
+        .map(|(s, t)| (t_pts[s].lerp(t_pts[s + 1], t), t_rads[s] + (t_rads[s + 1] - t_rads[s]) * t))
+        .chain([(t_pts[last], t_rads[last])])
+        .collect();
+    let (t_pts, t_rads): (Vec<Vec3>, Vec<f32>) = line.into_iter().unzip();
     for s in 0..(t_pts.len() - 1) {
         let p0 = t_pts[s];
         let p1 = t_pts[s + 1];

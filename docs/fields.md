@@ -151,6 +151,8 @@ A square of ground cover. Squares of all seeds fit beside each other in any orde
 | `displacement_amp` | number | `0.018` | Vertex displacement depth in meters for macro bark relief. |
 | `displacement_freq` | number | `10.0` | Circumferential/longitudinal furrow frequency. |
 | `blocks` | whole number | `13` | Blocks side by side across about two metres of bark, for the `blocky` style. |
+| `tile` | number | `1.0` | Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show. |
+| `ridges` | [BarkRidges](#barkridges) |  | What the `ridged` style draws. |
 | `base_moss` | number | `0.18` | Subtle base moss tint strength. |
 | `wood_color` | 3 numbers | `[0.56, 0.39, 0.22]` | Young wood, on the cut face of a stump. |
 | `heart_color` | 3 numbers | `[0.40, 0.235, 0.115]` | The old wood inside it. The same colour for trees whose heartwood does not show. |
@@ -534,10 +536,25 @@ Suggested motion for engines with a simple wind shader, passed on in the manifes
 - `"green_culm"`
 - `"fibrous_fern"`
 - `"cypress_fibrous"`
+- `"ridged"`: Long ridges that run into one another, parted by furrows. `bark.ridges` says how many, how long and how frayed.
 - `"succulent_skin"`: Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
 - `"mottled"`: Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
 - `"ribboned"`: Smooth bark shed in long upright ribbons, which leave streaks of base, crevice and paler colours (many gum trees).
 - `"blocky"`: Thick bark cracked into small, nearly square blocks (pear, dogwood, persimmon, monkey puzzle).
+
+### BarkRidges
+
+The bark of the `ridged` style. The defaults make the soft, stringy bark of a redwood.
+
+| Field | Takes | Default | Meaning |
+|---|---|---|---|
+| `across` | whole number | `15` | Ridges side by side in one repeat of the texture (`bark.tile`). |
+| `along` | whole number | `1` | Ridges one above the other in one repeat: 1 = as long as the repeat is wide. |
+| `furrow` | 2 numbers | `[0.16, 0.36]` | Width of the furrows, least and most, as a share of a ridge. |
+| `depth` | number | `0.72` | Depth of the furrows [0..1]. |
+| `weave` | number | `0.5` | How far ridges wander from side to side: 0 = straight. |
+| `fray` | number | `0.7` | How far the ridges are split into strings [0..1]: 0 = smooth, 1 = shaggy. |
+| `weather` | number | `0.5` | How much the bark weathers to grey, in streaks many metres long [0..1]. |
 
 ### Peel
 

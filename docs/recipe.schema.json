@@ -543,6 +543,14 @@
             "$ref": "#/definitions/Peel"
           }
         },
+        "ridges": {
+          "description": "What the `ridged` style draws.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/BarkRidges"
+            }
+          ]
+        },
         "roughness": {
           "type": "number",
           "format": "float",
@@ -557,6 +565,11 @@
         },
         "style": {
           "$ref": "#/definitions/BarkStyle"
+        },
+        "tile": {
+          "description": "Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show.",
+          "type": "number",
+          "format": "float"
         },
         "upper_color": {
           "description": "Upper-trunk color (e.g. coppery red upper Scots Pine or crisp white Silver Birch).",
@@ -593,6 +606,65 @@
         "upper_color"
       ]
     },
+    "BarkRidges": {
+      "description": "The bark of the `ridged` style. The defaults make the soft, stringy bark of a redwood.",
+      "type": "object",
+      "properties": {
+        "across": {
+          "description": "Ridges side by side in one repeat of the texture (`bark.tile`).",
+          "type": "integer",
+          "format": "uint32",
+          "default": 15,
+          "minimum": 0
+        },
+        "along": {
+          "description": "Ridges one above the other in one repeat: 1 = as long as the repeat is wide.",
+          "type": "integer",
+          "format": "uint32",
+          "default": 1,
+          "minimum": 0
+        },
+        "depth": {
+          "description": "Depth of the furrows [0..1].",
+          "type": "number",
+          "format": "float",
+          "default": 0.7200000286102295
+        },
+        "fray": {
+          "description": "How far the ridges are split into strings [0..1]: 0 = smooth, 1 = shaggy.",
+          "type": "number",
+          "format": "float",
+          "default": 0.699999988079071
+        },
+        "furrow": {
+          "description": "Width of the furrows, least and most, as a share of a ridge.",
+          "type": "array",
+          "default": [
+            0.1599999964237213,
+            0.36000001430511475
+          ],
+          "items": {
+            "type": "number",
+            "format": "float"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "weather": {
+          "description": "How much the bark weathers to grey, in streaks many metres long [0..1].",
+          "type": "number",
+          "format": "float",
+          "default": 0.5
+        },
+        "weave": {
+          "description": "How far ridges wander from side to side: 0 = straight.",
+          "type": "number",
+          "format": "float",
+          "default": 0.5
+        }
+      },
+      "additionalProperties": false
+    },
     "BarkStyle": {
       "oneOf": [
         {
@@ -610,6 +682,11 @@
             "fibrous_fern",
             "cypress_fibrous"
           ]
+        },
+        {
+          "description": "Long ridges that run into one another, parted by furrows. `bark.ridges` says how many, how long and how frayed.",
+          "type": "string",
+          "const": "ridged"
         },
         {
           "description": "Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.",

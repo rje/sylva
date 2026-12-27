@@ -11,6 +11,10 @@ Before 1.0, any release may change what a recipe grows into. The same version, r
 - Fixed: some plants never finished building, such as `silver_birch --seed 3319 --age 0.82`. 0.9.0 has this fault for a few seeds of any plant with twigs.
 - The world tree is a new design: walls of root around a trunk 22 m thick, layers of foliage on great limbs, hanging roots. All its seeds give other plants than in 0.9.0.
 - Coast redwoods are as large as old ones: 72 to 102 m tall instead of 63 to 90, with trunks up to 5 m thick and fuller crowns.
+- Bark can be shaped in the recipe: the style `ridged` takes the number, length, furrows, fraying and weathering of its ridges, and `tile`
+  sets how much bark one repeat of any pattern covers. Both redwoods use `ridged`; eleven other thick trees got a larger `tile`, so that the
+  repeats no longer show.
+- The swelling at the foot of trees is smooth. It used to show as rings.
 - Roots that hang from a limb are never thicker than the limb where they start (banyan, world tree).
 - [Instructions for AI agents](docs/agents.md) in a document of their own.
 

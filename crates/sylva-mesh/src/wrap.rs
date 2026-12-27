@@ -8,8 +8,6 @@ use glam::{Vec2, Vec3};
 use std::f32::consts::{FRAC_PI_2, TAU};
 use sylva_core::{BranchId, BranchRole, PlantGraph};
 
-/// Width of bark that one repeat of the texture covers, in metres.
-pub const TILE: f32 = 1.0;
 /// Bark on thin twigs is not squeezed below this girth, or it would turn to noise.
 const LEAST_GIRTH: f32 = 0.10;
 /// Limbs of limbs do not get finer bark than this width for a repeat.
@@ -27,6 +25,8 @@ pub struct BranchWrap {
     frames: Vec<(Vec3, Vec3, Vec3)>,
     /// Whole repeats of the texture round the branch.
     pub around: f32,
+    /// Width of bark that one repeat covers, in metres.
+    pub tile: f32,
     /// Roots are arches standing on the ground: their bark is measured from the crest down either flank.
     root: bool,
 }
@@ -53,7 +53,7 @@ fn cuts(pts: &[Vec3]) -> Vec<Vec3> {
 ///
 /// Repeats stay the same all the way up, so bark gets finer as a trunk thins. A limb starts with the bark its parent has
 /// where it leaves; with coarser bark it would look as if it came from another tree.
-fn repeats(graph: &PlantGraph, id: BranchId) -> f32 {
+fn repeats(graph: &PlantGraph, id: BranchId, tile: f32) -> f32 {
     let b = &graph.branches;
     let (pts, rads) = (b.points(id), b.radii(id));
     // Girth above any flare at the foot.
@@ -66,15 +66,16 @@ fn repeats(graph: &PlantGraph, id: BranchId) -> f32 {
     let girth = TAU * above.map_or(rads[0], |k| rads[k + 1]);
     let tile = match b.parent[id.0 as usize] {
         Some(on) if b.role[id.0 as usize] != BranchRole::Root && b.role[on.0 as usize] != BranchRole::Root => {
-            (TAU * b.sample(on, b.parent_t[id.0 as usize]).2 / repeats(graph, on)).clamp(FINEST, TILE)
+            (TAU * b.sample(on, b.parent_t[id.0 as usize]).2 / repeats(graph, on, tile)).clamp(FINEST.min(tile), tile)
         }
-        _ => TILE,
+        _ => tile,
     };
     (girth / tile).round().max(1.0)
 }
 
 impl BranchWrap {
-    pub fn new(graph: &PlantGraph, id: BranchId) -> Self {
+    /// `tile` is the width of bark that one repeat of the texture covers, in metres.
+    pub fn new(graph: &PlantGraph, id: BranchId, tile: f32) -> Self {
         let (mut pts, mut rads, _) = resample_curve(graph.branches.points(id), graph.branches.radii(id), 2);
         // Cut branches repeat their last point.
         let mut keep = vec![true; pts.len()];
@@ -95,16 +96,16 @@ impl BranchWrap {
             along.push(along.last().unwrap() + w[0].distance(w[1]));
         }
         let root = graph.branches.role[id.0 as usize] == BranchRole::Root;
-        let around = repeats(graph, id);
+        let around = repeats(graph, id, tile);
         // Along the branch the texture runs at the same scale as round it.
-        let rate: Vec<f32> = rads.iter().map(|r| if root { -1.0 / TILE } else { around / (TAU * r).max(LEAST_GIRTH) }).collect();
+        let rate: Vec<f32> = rads.iter().map(|r| if root { -1.0 / tile } else { around / (TAU * r).max(LEAST_GIRTH) }).collect();
         let mut v = vec![0.0f32];
         for i in 1..pts.len() {
             v.push(v[i - 1] + (along[i] - along[i - 1]) * 0.5 * (rate[i] + rate[i - 1]));
         }
         let up = graph.branches.up_hints(id).first().copied().unwrap_or(Vec3::Z);
         let frames = compute_rmf_frames(&pts, up);
-        Self { cuts: cuts(&pts), pts, along, v, rate, frames, around, root }
+        Self { cuts: cuts(&pts), pts, along, v, rate, frames, around, tile, root }
     }
 
     pub fn is_root(&self) -> bool {
@@ -176,7 +177,7 @@ impl BranchWrap {
         if self.root {
             // Over the top as on a cylinder, then straight down the flank.
             let arc = if y > 0.0 { x.atan2(y) * x.hypot(y) } else { x.signum() * (FRAC_PI_2 * x.abs() - y) };
-            return Wrapped { angle: arc / ROOT_RIDGE_RADIUS, along, v, u: -arc / TILE };
+            return Wrapped { angle: arc / ROOT_RIDGE_RADIUS, along, v, u: -arc / self.tile };
         }
         let angle = x.atan2(y).rem_euclid(TAU);
         Wrapped { angle, along, v, u: angle / TAU * self.around }
@@ -207,7 +208,7 @@ mod tests {
     fn texture_advances_evenly_round_the_outside_of_a_bend() {
         let pts = vec![Vec3::ZERO, Vec3::Y, Vec3::new(0.5, 1.87, 0.0), Vec3::new(1.0, 2.74, 0.0)];
         let along = vec![0.0, 1.0, 2.0, 3.0];
-        let wrap = BranchWrap { cuts: cuts(&pts), frames: compute_rmf_frames(&pts, Vec3::Z), v: along.clone(), rate: vec![1.0; 4], along, pts, around: 1.0, root: false };
+        let wrap = BranchWrap { tile: 1.0, cuts: cuts(&pts), frames: compute_rmf_frames(&pts, Vec3::Z), v: along.clone(), rate: vec![1.0; 4], along, pts, around: 1.0, root: false };
         // Straight up the far side of a stem 0.4 thick, then round the corner at Y = 1 and on.
         let (up, on) = (Vec3::new(-0.4, 0.0, 0.0), Vec3::new(-0.346, 0.2, 0.0));
         let path: Vec<Vec3> = (0..60)

@@ -490,7 +490,8 @@ the tools and what works well.
 ## 15. Known limits
 
 - A recipe combines the forms in [the map](#which-plant-to-start-from). Within them most plants can be made without Rust; `[assembly]` covers many odd ones. Rust is needed for a new way of growing,
-  such as a climber on your own geometry, and for a new bark style.
+  such as a climber on your own geometry. Bark comes in fixed patterns with colours of your own; only the `ridged` one can be shaped, with
+  `ridges`, and all of them made larger or smaller with `tile`.
 - A recipe cannot bring its own leaf picture or scan. It can use the scans inside the program: `oak_leaves`, `grass_blades`, `fern_leaflets` for `[foliage]`, `oak_bark`, `spruce_bark`,
   `saguaro_skin` for `[bark]`, and `fly_agaric` as `accent_scan`. All other leaves and bark are drawn by formula and look simpler from close by.
 - Most built-in plants are first versions, made in one night. Expect flaws, also in one that you start from.

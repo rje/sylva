@@ -409,6 +409,25 @@ fn bake_bark_set(
                         * (1.0 - 0.45 * worn);
                     (h_val, idb, gap * (0.45 + 0.5 * deep) + part * 0.35, thread * 0.55 + hair * 0.45)
                 }
+                BarkStyle::Ridged => {
+                    // Each ridge is a bundle of strings, frayed at its edges. The strings run on through the furrows.
+                    let form = &recipe.bark.ridges;
+                    let (across, along) = (form.across.clamp(2, 60) as i32, form.along.clamp(1, 24) as i32);
+                    let fbm = |fx: i32, fy: i32, octaves: u32, k: u32| grad_fbm2_tile(u, v, fx, fy, octaves, seed + k);
+                    let s = u + ((fbm(3, along, 2, 37) - 0.5) * 0.32 + (fbm(8, along * 3, 3, 41) - 0.5) * 0.09) * form.weave + (fbm(40, 9, 2, 43) - 0.5) * 0.008;
+                    let w = v + (fbm(across * 6, along * 3, 2, 67) - 0.5) * 0.30 / along as f32;
+                    let (a1, a2, ida) = worley2_ext_tile(s, w, across, along, seed + 45);
+                    let (b1, b2, idb) = worley2_ext_tile(s + 0.37, w + 0.21, across * 5, along * 5, seed + 47);
+                    let thread = grad_ridged2_tile(s, v, across * 14, along * 9, 4, seed + 53);
+                    let hair = grad_fbm2_tile(s, v, across * 41, along * 40, 3, seed + 59);
+                    let wide = lerp(form.furrow[0], form.furrow[1], fbm(9, 2, 2, 61)).max(0.03);
+                    let furrow = 1.0 - smoothstep(0.02, wide, a2 - a1);
+                    let round = smoothstep(0.0, 0.62, a2 - a1).powf(0.6);
+                    let part = (1.0 - smoothstep(0.03, 0.30, b2 - b1)) * form.fray;
+                    let strings = (0.24 * (thread - 0.5) + 0.32 * (hair - 0.5)) * form.fray * 1.4;
+                    let h_val = (0.26 + 0.46 * round + 0.10 * ida + 0.12 * idb) * (1.0 - form.depth * furrow) * (1.0 - 0.45 * part) + strings * (1.0 - 0.35 * furrow);
+                    (h_val.max(0.0), 0.5 * ida + 0.5 * idb, (furrow * 0.95).max(part * 0.6), thread * 0.6 + hair * 0.4)
+                }
                 BarkStyle::WeatheredGrey | BarkStyle::FibrousFern => {
                     // Straight interwoven shredded vertical bark strips (100% periodic in U and V -> ZERO horizontal v=1 seam!)
                     let wave_v = (v * std::f32::consts::TAU).sin() * 0.008;
@@ -593,6 +612,7 @@ fn bake_bark_set(
         | BarkStyle::WeatheredGrey
         | BarkStyle::FibrousFern
         | BarkStyle::CypressFibrous => 6.0,
+        BarkStyle::Ridged => 9.0,
         BarkStyle::ScotsPinePlated => 8.6,
         BarkStyle::SpruceScaly => 6.8,
         BarkStyle::PalmRinged => 4.4,
@@ -765,6 +785,13 @@ fn bake_bark_set(
                     let tone = (0.66 + 0.55 * h) * (0.80 + 0.38 * fib) * (0.84 + 0.32 * grunge);
                     let gap = fis * (1.0 - smoothstep(0.35, 0.80, h));
                     let c: [f32; 3] = std::array::from_fn(|k| lerp(bc[k] * red[k] * tone, cc[k] * 0.8, gap));
+                    (c[0], c[1], c[2])
+                }
+                BarkStyle::Ridged => {
+                    // Weathered strings on the ridges, some of them fresh and red; the furrows are deep red-brown.
+                    let red = if pid < 0.28 { [1.16, 0.88, 0.74] } else { [1.0; 3] };
+                    let tone = (0.52 + 0.86 * h) * (0.72 + 0.56 * fib) * (0.84 + 0.32 * grunge);
+                    let c: [f32; 3] = std::array::from_fn(|k| lerp(bc[k] * red[k] * tone, cc[k], fis * (1.0 - 0.5 * h)));
                     (c[0], c[1], c[2])
                 }
                 BarkStyle::SucculentSkin => {

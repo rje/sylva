@@ -41,6 +41,7 @@ upper_transition_t = 0.5          # height share of the lower->upper change
 roughness = 0.7
 displacement_amp = 0.02           # relief of the mesh (m)
 displacement_freq = 8.0
+tile = 2.5                        # width of bark that one repeat of the texture covers (m)
 base_moss = 0.0                   # moss at the foot [0..1]
 
 [collar]

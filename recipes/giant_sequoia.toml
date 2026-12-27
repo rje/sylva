@@ -46,14 +46,16 @@ cushion = 0.48                    # radius of a cushion as a share of its limb's
 needles = { flat = 0.0, cone = "ball", cones_from = 0.3 }# how needles are set, and the cones
 
 [bark]
-style = "cypress_fibrous"         # drawn bark
-base_color = [0.36, 0.165, 0.09]  # lower trunk, linear RGB [0..1]
+style = "ridged"                  # drawn bark, from `ridges`
+ridges = { across = 13, along = 1, furrow = [0.2, 0.44], depth = 0.8, weave = 0.6, fray = 0.6, weather = 0.4 }
+base_color = [0.34, 0.138, 0.07]  # lower trunk, linear RGB [0..1]
 crevice_color = [0.08, 0.032, 0.018]# cracks
 upper_color = [0.36, 0.18, 0.105] # upper trunk and limbs
 upper_transition_t = 0.6          # height share of the lower->upper change
 roughness = 0.92
-displacement_amp = 0.004          # relief of the mesh (m)
-displacement_freq = 12.0
+displacement_amp = 0.12           # relief of the mesh (m)
+displacement_freq = 34.0
+tile = 4.0                        # width of bark that one repeat of the texture covers (m)
 base_moss = 0.0                   # moss at the foot [0..1]
 
 [collar]

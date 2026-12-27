@@ -332,6 +332,18 @@ pub fn plate_color(base: glam::Vec3, crack: glam::Vec3, ridge: f32, id: f32) -> 
     (crack * 0.8).lerp(top, 0.12 + 0.88 * ridge)
 }
 
+/// Ridged bark weathers in streaks many metres long: grey where it is old, fresh where strips have come off. They also hide that the texture repeats.
+pub fn streaked(bark: &sylva_core::BarkParams, angle: f32, y: f32, color: glam::Vec3) -> glam::Vec3 {
+    if bark.style != sylva_core::BarkStyle::Ridged {
+        return color;
+    }
+    let at = |around: f32, up: f32, seed: u32| value3(angle.cos() * around, y * up, angle.sin() * around, seed);
+    let light = 0.66 + 0.42 * at(5.0, 0.11, 811) + 0.26 * at(1.4, 0.045, 813);
+    let old = ((at(3.2, 0.07, 817) - 0.42) * 2.6).clamp(0.0, 1.0);
+    let grey = glam::Vec3::splat(color.dot(glam::Vec3::new(0.30, 0.59, 0.11)) * 1.12);
+    color.lerp(grey, old * 0.84 * bark.ridges.weather) * (1.0 + (light - 1.0) * (bark.ridges.weather * 2.0).min(1.0))
+}
+
 /// Seamless cylindrical 3D bark displacement sample wrapping cleanly around `angle in [0, TAU)`.
 pub fn bark_cyl_displacement(
     angle: f32,
@@ -374,6 +386,13 @@ pub fn bark_cyl_displacement(
         sylva_core::BarkStyle::CypressFibrous => {
             // Strips a few millimetres wide belong to the texture; the stem itself only swells in long, low waves.
             (value3(cx * 0.6, y_s * 0.5, cz * 0.6, seed + 33) - 0.5) * 0.5
+        }
+        sylva_core::BarkStyle::Ridged => {
+            // Ridges a hand or two wide that lean into one another, parted by furrows narrower than they are.
+            let lean = (value3(cx * 0.5, height_v * 0.16, cz * 0.5, seed + 33) - 0.5) * 3.4 + (value3(cx * 1.3, height_v * 0.45, cz * 1.3, seed + 35) - 0.5) * 1.3;
+            let ridge = ((angle * freq.round().max(8.0) + lean * 2.0) * 0.5).sin().abs();
+            let deep = 0.55 + 0.45 * value3(cx * 0.8, height_v * 0.22, cz * 0.8, seed + 37);
+            (ridge.powf(0.6) - 0.72) * 2.0 * deep
         }
         sylva_core::BarkStyle::WeatheredGrey | sylva_core::BarkStyle::FibrousFern => {
             let warp = value3(cx * 0.8, y_s * 1.1, cz * 0.8, seed + 33) * 1.1;

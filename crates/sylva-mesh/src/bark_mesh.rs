@@ -3,7 +3,7 @@
 //! longitudinal bark UVs, procedural macro bark displacement, and parallel `rayon` assembly.
 
 use crate::wrap::{BranchWrap, Wrapped};
-use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking, plate_color, plate_depth, thick_plates};
+use crate::noise::{bark_cyl_displacement, corky_base, corky_color, flaking, plate_color, plate_depth, streaked, thick_plates};
 use glam::{Vec2, Vec3};
 use rayon::prelude::*;
 use std::f32::consts::TAU;
@@ -306,7 +306,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
         .count()
         .max(1);
 
-    let wraps: Vec<BranchWrap> = (0..bcount).into_par_iter().map(|i| BranchWrap::new(graph, BranchId(i as u32))).collect();
+    let wraps: Vec<BranchWrap> = (0..bcount).into_par_iter().map(|i| BranchWrap::new(graph, BranchId(i as u32), recipe.bark.tile)).collect();
     let sdf_union = if !draft {
         crate::collar_sdf::build_hero_collar_sdf(graph, recipe, &wraps, wind)
     } else {
@@ -885,6 +885,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     let cav = (disp * 0.5 + 0.5).clamp(0.0, 1.0);
                     let cav_blend = (0.35 + 0.65 * cav).max(collar_sw * 0.92);
                     col = bark_crev.lerp(col, cav_blend);
+                    col = streaked(&recipe.bark, world_ang, p.y, col);
                     // Subtle moss tint on lower upward-facing bark & roots
                     if (h_frac < 0.20 || is_root) && recipe.bark.base_moss > 0.01 {
                         let moss_h = (1.0 - (h_frac / 0.20).min(1.0)).powf(1.4);
@@ -1271,7 +1272,7 @@ pub fn build_lod_bark_mesh(
             s_rads.push(rads[idx]);
         }
         let up_hint = graph.branches.up_hints(bid).first().copied().unwrap_or(Vec3::Z);
-        let wrap = BranchWrap::new(graph, bid);
+        let wrap = BranchWrap::new(graph, bid, recipe.bark.tile);
         let placed: Vec<(Vec3, Vec3, Wrapped)> = compute_rmf_frames(&s_pts, up_hint).iter().zip(&s_pts).map(|(f, p)| wrap.ring(*p, f.0)).collect();
         let frames: Vec<(Vec3, Vec3, Vec3)> = placed.iter().map(|(r, s, _)| (r.cross(*s), *r, *s)).collect();
         let base_v = out.positions.len();
@@ -1317,6 +1318,7 @@ pub fn build_lod_bark_mesh(
                 if let Some((share, _)) = corky_base(recipe.bark.style, world_ang, p_pos.y, trunk_r0) {
                     col = col.lerp(corky_color(0.68), share * 0.96);
                 }
+                col = streaked(&recipe.bark, world_ang, p_pos.y, col);
                 if (h_frac < 0.20 || is_root) && recipe.bark.base_moss > 0.01 {
                     let moss_h = (1.0 - (h_frac / 0.20).min(1.0)).powf(1.4);
                     let moss_up = (n.y * 0.5 + 0.5).powf(1.5);

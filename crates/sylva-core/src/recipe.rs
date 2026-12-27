@@ -137,6 +137,32 @@ pub enum GrowthSolver {
     Deadwood,
 }
 
+/// The bark of the `ridged` style. The defaults make the soft, stringy bark of a redwood.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, JsonSchema)]
+#[serde(default, deny_unknown_fields)]
+pub struct BarkRidges {
+    /// Ridges side by side in one repeat of the texture (`bark.tile`).
+    pub across: u32,
+    /// Ridges one above the other in one repeat: 1 = as long as the repeat is wide.
+    pub along: u32,
+    /// Width of the furrows, least and most, as a share of a ridge.
+    pub furrow: [f32; 2],
+    /// Depth of the furrows [0..1].
+    pub depth: f32,
+    /// How far ridges wander from side to side: 0 = straight.
+    pub weave: f32,
+    /// How far the ridges are split into strings [0..1]: 0 = smooth, 1 = shaggy.
+    pub fray: f32,
+    /// How much the bark weathers to grey, in streaks many metres long [0..1].
+    pub weather: f32,
+}
+
+impl Default for BarkRidges {
+    fn default() -> Self {
+        Self { across: 15, along: 1, furrow: [0.16, 0.36], depth: 0.72, weave: 0.5, fray: 0.7, weather: 0.5 }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum BarkStyle {
@@ -152,6 +178,8 @@ pub enum BarkStyle {
     GreenCulm,
     FibrousFern,
     CypressFibrous,
+    /// Long ridges that run into one another, parted by furrows. `bark.ridges` says how many, how long and how frayed.
+    Ridged,
     /// Waxy skin of cacti and other stem succulents: fine wrinkles, pale flecks and corky scars.
     SucculentSkin,
     /// Smooth bark that sheds thin plates and leaves a patchwork of base, crevice and paler colours (plane, eucalyptus).
@@ -741,6 +769,12 @@ pub struct BarkParams {
     /// Blocks side by side across about two metres of bark, for the `blocky` style.
     #[serde(default = "default_blocks", skip_serializing_if = "is_default_blocks")]
     pub blocks: u32,
+    /// Width of bark that one repeat of the texture covers, in metres. Thick trunks with coarse bark need more, or the repeats show.
+    #[serde(default = "default_bark_tile", skip_serializing_if = "is_default_bark_tile")]
+    pub tile: f32,
+    /// What the `ridged` style draws.
+    #[serde(default, skip_serializing_if = "is_default_ridges")]
+    pub ridges: BarkRidges,
     /// Subtle base moss tint strength.
     #[serde(default = "default_moss")]
     pub base_moss: f32,
@@ -798,6 +832,18 @@ fn default_upper_start() -> f32 { 0.4 }
 fn default_roughness() -> f32 { 0.88 }
 fn default_disp() -> f32 { 0.018 }
 fn default_disp_freq() -> f32 { 10.0 }
+fn is_default_ridges(x: &BarkRidges) -> bool {
+    *x == BarkRidges::default()
+}
+
+fn default_bark_tile() -> f32 {
+    1.0
+}
+
+fn is_default_bark_tile(x: &f32) -> bool {
+    *x == 1.0
+}
+
 fn default_moss() -> f32 { 0.18 }
 fn default_blocks() -> u32 { 13 }
 fn is_default_blocks(n: &u32) -> bool { *n == default_blocks() }

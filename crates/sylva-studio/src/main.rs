@@ -1451,7 +1451,7 @@ fn draw_studio_ui(
                         .selected_text(human_bark_style(prev_bs))
                         .show_ui(ui, |ui| {
                             use sylva_core::BarkStyle as BS;
-                            for bs in [BS::FurrowedOak, BS::BirchLenticel, BS::WillowRidged, BS::ScotsPinePlated, BS::SpruceScaly, BS::PalmRinged, BS::SmoothGrey, BS::WeatheredGrey, BS::GreenCulm, BS::FibrousFern, BS::CypressFibrous] {
+                            for bs in [BS::FurrowedOak, BS::BirchLenticel, BS::WillowRidged, BS::ScotsPinePlated, BS::SpruceScaly, BS::PalmRinged, BS::SmoothGrey, BS::WeatheredGrey, BS::GreenCulm, BS::FibrousFern, BS::CypressFibrous, BS::Ridged] {
                                 ui.selectable_value(&mut picked_bs, bs, human_bark_style(bs));
                             }
                         });
@@ -2114,6 +2114,7 @@ fn human_bark_style(s: sylva_core::BarkStyle) -> &'static str {
         BS::GreenCulm => "Green Culm",
         BS::FibrousFern => "Fibrous Fern",
         BS::CypressFibrous => "Cypress Fibrous",
+        BS::Ridged => "Ridged",
         BS::SucculentSkin => "Succulent Skin",
         BS::Mottled => "Mottled",
         BS::Ribboned => "Ribboned",
