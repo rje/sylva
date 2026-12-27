@@ -261,7 +261,7 @@ fn skin_far_levels(asset: &GeneratedAsset, src: &SourceTextures, stage: &Stage, 
             }
         };
         let maps = stage.shade(solid.iter().map(|s| s as &dyn Caster).collect());
-        fit_regions(stage, height, aims, px, &mut parts, true, &draw, &|p, sun| maps.blocks(p, sun));
+        fit_regions(stage, height, aims, px as f32, &mut parts, true, &draw, &|p, sun| maps.blocks(p, sun));
         if on_skin.is_some() {
             *far = parts.pop().unwrap();
         }
@@ -385,11 +385,11 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
         gb.draw(&parts[1], None, Mat4::IDENTITY, Vec3::ONE, &card);
     };
     for (li, level) in levels.iter_mut().enumerate() {
-        let px = (2.0 * stage.radius / height * asset.graph.lod_sizes()[li] * 2160.0).clamp(128.0, 1024.0) as usize;
+        let across = 2.0 * stage.radius / height * asset.graph.lod_sizes()[li] * 2160.0;
         let mut parts = [no_cards(&level.mesh), level.mesh.split_by_material(1)];
         let solid = [Solid::new(&[&parts[0]]), Solid::cut_out(&parts[1], &tex[0], CARD_ALPHA_CUTOFF)];
         let maps = stage.shade(vec![&solid[0], &solid[1]]);
-        fit_regions(stage, height, aims, px, &mut parts, stage.all_body, &draw, &|p, sun| maps.blocks(p, sun));
+        fit_regions(stage, height, aims, across, &mut parts, stage.all_body, &draw, &|p, sun| maps.blocks(p, sun));
         let [mut mesh, cards] = parts;
         mesh.append(&cards);
         level.mesh = mesh;
@@ -397,10 +397,11 @@ fn match_light(asset: &GeneratedAsset, src: &SourceTextures, atlas: &mut CardAtl
 }
 
 /// Fits the light of `parts`, wood first, to the plant's region by region. Each round measures what the last one did, and
-/// the round that comes closest counts.
+/// the round that comes closest counts. On screen the level is seen half of `across` pixels wide.
 #[allow(clippy::too_many_arguments)]
-fn fit_regions(stage: &Stage, height: f32, (glows, plant): (&Glows, &Texels), px: usize, parts: &mut [MeshData], wood_too: bool, draw: &(dyn Fn(&mut GBuffer, &[MeshData]) + Sync), blocked: Blocked) {
+fn fit_regions(stage: &Stage, height: f32, (glows, plant): (&Glows, &Texels), across: f32, parts: &mut [MeshData], wood_too: bool, draw: &(dyn Fn(&mut GBuffer, &[MeshData]) + Sync), blocked: Blocked) {
     const ROUNDS: usize = 4;
+    let px = across.clamp(128.0, 1024.0) as usize;
     let tall = [0.0, height];
     let mut best: Option<(f32, Vec<MeshData>)> = None;
     let shadows = Shadows::new(blocked, crate::regions::LOOKS);
@@ -419,8 +420,9 @@ fn fit_regions(stage: &Stage, height: f32, (glows, plant): (&Glows, &Texels), px
         }
     }
     parts.clone_from_slice(&best.unwrap().1);
-    // `px` is twice the size on screen.
-    let gain = stage.texels(px, &|gb| draw(gb, parts), blocked, &|p| wood_too || p.foliage > 0.5).gain(plant, px / 2);
+    // Close by, a pixel shows hardly more of the plant than of the level.
+    let whole = across < 1.5 * FINE_PX as f32;
+    let gain = stage.texels(px, &|gb| draw(gb, parts), blocked, &|p| wood_too || p.foliage > 0.5).gain(plant, px / 2, whole);
     if std::env::var_os("SYLVA_LOD_LIGHT").is_some() {
         eprintln!("  {px} px: {:.3} times the light to look as bright, {:.3} where it faces up", gain.x, gain.x + gain.y);
     }

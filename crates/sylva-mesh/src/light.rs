@@ -260,10 +260,26 @@ impl Drop for Shade<'_> {
     }
 }
 
-/// Views, as cells of the impostor grid, and suns that tell how bright a thing looks on a screen: level, from a little above, from high up.
-pub(crate) const SCREEN: [((usize, usize), [usize; 2]); 3] = [((7, 3), [0, 4]), ((5, 6), [2, 5]), ((3, 5), [1, 3])];
+/// Views, as cells of the impostor grid, and suns that tell how bright a thing looks on a screen: level and from high up, each
+/// with a low and a high sun, and halfway between.
+pub(crate) const SCREEN: [((usize, usize), [usize; 2]); 3] = [((7, 3), [1, 5]), ((5, 6), [0, 3]), ((3, 5), [2, 4])];
 /// Size the plant is drawn at for that.
 pub(crate) const FINE_PX: usize = 1024;
+
+fn both([a, b]: [(f32, f32); 2]) -> (f32, f32) {
+    (a.0 + b.0, a.1 + b.1)
+}
+
+/// What a screen shows of one pixel, times the number of its samples. Given are their sum and that number.
+fn mean_of((sum, n): (f32, f32)) -> f32 {
+    shown(sum / n.max(1.0)).0 * n
+}
+
+/// The same for a pixel that shows many more points than the ones given, which come in two halves. Few points overstate the contrast, twice as
+/// much with half of them, so the difference between half and all is taken off once more.
+pub(crate) fn mean_shown(halves: [(f32, f32); 2]) -> f32 {
+    2.0 * mean_of(both(halves)) - mean_of(halves[0]) - mean_of(halves[1])
+}
 
 /// The light of every texel, look by look. See [`Stage::texels`].
 pub(crate) struct Texels {
@@ -274,16 +290,16 @@ pub(crate) struct Texels {
 
 impl Texels {
     /// Mean brightness on a screen where the view is `wide` pixels across, look by look, with `gain.x` times the light of what can be changed
-    /// and `gain.y` more of what faces up or down.
-    pub fn shown(&self, wide: usize, gain: Vec2) -> Vec<f32> {
+    /// and `gain.y` more of what faces up or down. `whole` stands for the plant itself, of which a pixel shows far more than the few texels here.
+    pub fn shown(&self, wide: usize, gain: Vec2, whole: bool) -> Vec<f32> {
         let one = |texels: &Vec<[f32; 3]>| {
-            let mut pixels = vec![(0.0f32, 0.0f32); wide * wide];
+            let mut pixels = vec![[(0.0f32, 0.0f32); 2]; wide * wide];
             for (i, t) in texels.iter().enumerate().filter(|(_, t)| !t[0].is_nan()) {
-                let p = &mut pixels[i / self.px * wide / self.px * wide + i % self.px * wide / self.px];
+                let (x, y) = (i % self.px, i / self.px);
+                let p = &mut pixels[y * wide / self.px * wide + x * wide / self.px][(x + y) % 2];
                 (p.0, p.1) = (p.0 + t[0] * gain.x + t[1] * gain.y + t[2], p.1 + 1.0);
             }
-            let (sum, n) = pixels.iter().filter(|p| p.1 > 0.0).fold((0.0, 0.0), |(s, n), p| (s + shown(p.0 / p.1).0 * p.1, n + p.1));
-            sum / f32::max(n, 1.0)
+            pixels.iter().map(|p| if whole { mean_shown(*p) } else { mean_of(both(*p)) }).sum::<f32>() / pixels.iter().map(|p| both(*p).1).sum::<f32>().max(1.0)
         };
         self.looks.par_iter().map(one).collect()
     }
@@ -291,11 +307,11 @@ impl Texels {
     /// How much more light a level must send to look as bright as the plant, and how much more again what faces up or down.
     ///
     /// Equal light is not enough. A far level has fewer samples in a pixel than the plant has leaves, so its pixels differ more, and
-    /// a screen shows an uneven surface darker than an even one of the same light.
-    pub fn gain(&self, plant: &Texels, wide: usize) -> Vec2 {
+    /// a screen shows an uneven surface darker than an even one of the same light. For `whole` see [`Self::shown`].
+    pub fn gain(&self, plant: &Texels, wide: usize, whole: bool) -> Vec2 {
         const STEP: f32 = 0.05;
-        let want = plant.shown(wide, Vec2::X);
-        let off = |gain: Vec2| -> Vec<f32> { self.shown(wide, gain).iter().zip(&want).map(|(g, w)| g / w.max(1e-3) - 1.0).collect() };
+        let want = plant.shown(wide, Vec2::X, whole);
+        let off = |gain: Vec2| -> Vec<f32> { self.shown(wide, gain, false).iter().zip(&want).map(|(g, w)| g / w.max(1e-3) - 1.0).collect() };
         let mut gain = Vec2::X;
         for _ in 0..3 {
             let (now, x, y) = (off(gain), off(gain + Vec2::X * STEP), off(gain + Vec2::Y * STEP));
@@ -440,12 +456,21 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_few_samples_of_a_plant_stand_for_many() {
+        // Leaves at random, half of them lit. A pixel holds four samples here; with very many it would show their mean.
+        let at = |i: usize| if sylva_core::splitmix64(i as u64).is_multiple_of(2) { 0.4 } else { 0.1 };
+        let plant = Texels { px: 256, looks: vec![(0..256 * 256).map(|i| [at(i), 0.0, 0.0]).collect()] };
+        let [few, many] = [false, true].map(|whole| shown(0.25).0 - plant.shown(128, Vec2::X, whole)[0]);
+        assert!(few > 0.01 && many.abs() < 0.3 * few, "{few} {many}");
+    }
+
+    #[test]
     fn an_uneven_surface_needs_more_light_to_look_as_bright() {
         // The same light on average: once in every texel, once twice as much in every other column.
         let of = |f: &dyn Fn(usize) -> f32| Texels { px: 16, looks: vec![(0..256).map(|i| [f(i % 16), 0.0, 0.0]).collect()] };
         let (even, rough) = (of(&|_| 0.3), of(&|x| if x % 2 == 0 { 0.6 } else { 0.0 }));
         // With a pixel for each texel it shows; two texels in a pixel even out.
-        assert!(rough.gain(&even, 16).x > 1.1, "{}", rough.gain(&even, 16));
-        assert!((rough.gain(&even, 8) - Vec2::X).length() < 0.01, "{}", rough.gain(&even, 8));
+        assert!(rough.gain(&even, 16, false).x > 1.1, "{}", rough.gain(&even, 16, false));
+        assert!((rough.gain(&even, 8, false) - Vec2::X).length() < 0.01, "{}", rough.gain(&even, 8, false));
     }
 }

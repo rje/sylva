@@ -307,26 +307,26 @@ fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], see
             let to = &mut pixels[*i as usize][j % 2];
             *to = (to.0 + light::luma(sent.total()), to.1 + 1.0);
         }
-        // A pixel shows the mean of many more points than are looked at here. Few points overstate the contrast, twice as much
-        // with half of them, so the difference between half and all is taken off once more.
-        let mean = |(sum, n): (f32, f32)| light::shown(sum / n.max(1.0)).0 * n;
-        pixels.iter().map(|[a, b]| 2.0 * mean((a.0 + b.0, a.1 + b.1)) - mean(*a) - mean(*b)).sum::<f32>() / seen[k].len().max(1) as f32
+        // A pixel shows the mean of many more points than are looked at here.
+        pixels.iter().map(|p| light::mean_shown(*p)).sum::<f32>() / seen[k].len().max(1) as f32
     };
-    // The views are drawn from cards, which are not quite as bright as the plant. By how much is known for three heights of the eye.
-    let real = plant.shown(SHOWN, Vec2::X);
-    let mut looks = real.iter();
-    let short = light::SCREEN.map(|((col, row), suns)| {
-        let more = suns.map(|s| looks.next().unwrap() / shows(row * GRID + col, light::sun_dir(s)).max(1e-3));
-        (cell_frame(col, row).2.y, (more[0] + more[1]) * 0.5)
-    });
-    let brighter = |y: f32| {
-        let i = usize::from(y > short[1].0);
-        let ((y0, a), (y1, b)) = (short[i], short[i + 1]);
-        a + (b - a) * ((y - y0) / (y1 - y0)).clamp(0.0, 1.0)
-    };
+    // The views are drawn from cards, which are not quite as bright as the plant: too bright from the side under a high sun, and too dark
+    // from above. By how much is known for a few heights of the eye and of the sun, and runs on evenly between them.
+    let real = plant.shown(SHOWN, Vec2::X, true);
+    let known = light::SCREEN.iter().flat_map(|&((col, row), suns)| suns.map(|s| (row * GRID + col, cell_frame(col, row).2.y, light::sun_dir(s))));
+    let terms = |eye: f32, sun: f32| [1.0, eye, sun, eye * sun];
+    let mut a = [[0.0f32; 5]; 4];
+    (0..4).for_each(|i| a[i][i] = [1e-3, 0.03, 0.03, 0.03][i]);
+    for ((k, eye, sun), real) in known.zip(&real) {
+        let (t, more) = (terms(eye, sun.y), (real / shows(k, sun).max(1e-3)).clamp(0.7, 1.4) - 1.0);
+        (0..4).for_each(|i| (0..4).for_each(|j| a[i][j] += t[i] * t[j]));
+        (0..4).for_each(|i| a[i][4] += t[i] * more);
+    }
+    let by = regions::eliminate(a);
+    let brighter = |eye: f32, sun: f32| (1.0 + terms(eye, sun).iter().zip(by).map(|(t, b)| t * b).sum::<f32>()).clamp(0.75, 1.35);
     tiles.par_iter_mut().zip(reaches).enumerate().for_each(|(k, (tile, reached))| {
         let (right, up, view) = cell_frame(k % GRID, k / GRID);
-        let want: Vec<f32> = suns.iter().map(|&sun| brighter(view.y) * shows(k, sun)).collect();
+        let want: Vec<f32> = suns.iter().map(|&sun| brighter(view.y, sun.y) * shows(k, sun)).collect();
         // For each texel its share, its sun map, and what it sends under each sun: body and gloss without the sun, and what the sun adds.
         let mut texels = Vec::new();
         for (i, p) in small[k].iter().enumerate() {
