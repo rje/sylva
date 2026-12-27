@@ -501,9 +501,12 @@ fn stem_cards(wood: &MeshData, tris: &[u32], size: f32) -> Vec<(Vec<u32>, CardQu
         let bend = pair.iter().map(|q| q.ax.length() / q.ay.length()).fold(0.0, f32::max);
         if bend > 0.08 && hi - lo > size * 0.25 {
             let mid = (lo + hi) * 0.5;
-            let (a, b) = part.iter().partition(|&&t| tri_centroid(wood, t as usize).dot(axis) < mid);
-            todo.extend([a, b]);
-            continue;
+            let (a, b): (Vec<u32>, Vec<u32>) = part.iter().partition(|&&t| tri_centroid(wood, t as usize).dot(axis) < mid);
+            // Long triangles can all have their middle on one side. Such a piece cannot be halved and stays one card.
+            if !a.is_empty() && !b.is_empty() {
+                todo.extend([a, b]);
+                continue;
+            }
         }
         out.extend(pair.map(|q| (part.clone(), q)));
     }
@@ -1478,6 +1481,15 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Silver birch, seed 3319 at age 0.82, never finished: a bent stem of long triangles was halved into nothing and itself.
+    #[test]
+    fn a_stem_that_cannot_be_halved_is_one_card() {
+        let mut wood = MeshData::default();
+        wood.positions = vec![Vec3::ZERO, Vec3::Y * 0.3, Vec3::Z * 0.3, Vec3::X];
+        wood.indices = vec![0, 1, 3, 0, 2, 3];
+        assert_eq!(stem_cards(&wood, &[0, 1], 1.0).len(), 2);
+    }
 
     #[test]
     fn sizes_are_found_when_leaves_hide_each_other() {
