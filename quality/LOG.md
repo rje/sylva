@@ -677,3 +677,24 @@ either way (0.98). With voxels and wind the trunk swayed out of its standing cro
 
 **Unreal, all 60 main plants** (27 December 2026, 5.7.4, commit 80039af; 37 of them, all without needles, with the importer before it): drawn at rest and compared by eye with Sylva's pictures. All parts arrive, colours and shapes match.
 Unreal's sunlight makes shaded sides darker. The stone pine shows too many cones, and the world tree is thin and grey from 350 m.
+
+**1.0.0 released, 27 December 2026; acceptance only partly run.** Release from commit a6c5996. The fresh clone was
+348b732: the same code, a6c5996 changed only the changelog and the README.
+
+| Check | Result |
+|---|---|
+| Fresh clone builds | Yes, 4 minutes |
+| Test suite, working copy at version 1.0.0 | 178 passed, 0 failed, 2 ignored |
+| Download for Apple silicon | Checksum right, starts, builds a birch |
+| 3, repeatable | PASS: six main species, 260 files, 2 processes |
+| 1, checks are real | MISSING: 257 of 257 planted cases right; glTF faults not planted, validator not installed in the clone |
+| 12 and 13 | Not checked: called without the validator, or with arguments that skip them |
+| 4, all plants | NOT RUN: refused its arguments. Last result: 530 of 533 clean |
+| 15, all 60 at a glance | NOT RUN to the end: stopped for the night |
+| 6 and 20 | Not part of this run. Still FAIL, see `KNOWN_FLAWS.md` |
+
+A first run of gates 1, 3, 12, 13 and 15 together on the six was stopped after 80 minutes without a result, on a machine busy
+with other work. Which part is that slow is not known; gates 1 and 3 alone took 39 and 145 seconds.
+
+**After 1.0.0: bark noise.** It computed a sine and cosine per pixel for only 16 directions; now a table. Birch at 4K: processor
+time 163 -> 118 s, files identical. In no release yet. The suite has not been run on this change.

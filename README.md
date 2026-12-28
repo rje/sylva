@@ -37,7 +37,7 @@ To build it yourself: `cargo build --release`.
 | Bevy 0.20.1 | Five of the six main plants look as in Sylva (the oak only as detail level 0); the spruce has not been run. Changes of level have not been looked at, and plants stand still |
 | Unity 6000.7.1 (URP) | Nine plants, from mushroom to spruce: the full plant and detail level 0 look as in Sylva. In sunlight the full spruce and saguaro are 25 to 30% too dark. Plants stand still, and changes of level have not been looked at |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
-| Clean copy | Builds, draws, makes a new species and exports by the steps above; 182 tests pass |
+| Clean copy | A fresh clone of 1.0 builds. The test suite passes in the working copy: 178 tests. Drawing, making a new species and exporting by the steps above were last tried from a clone before 1.0 |
 | USD | `usdchecker` is run by hand, not for every version |
 | Geometry (gate 4) | 530 of 533 species clean, one plant of each. The other 3 are listed as known flaws, as are four that fail on 1 of 36 plants |
 | Repeatable (gate 3) | The six main species: two runs, 260 files, identical |
