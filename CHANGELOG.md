@@ -6,7 +6,8 @@ The same version, recipe and seed give the same files (since 0.9.2 detail levels
 
 ## 1.0.0 (27 December 2026)
 
-The 60 main plants have now been drawn in Blender and in Unreal beside Sylva's own pictures, and look the same there.
+The 60 main plants have now been drawn in Blender and in Unreal beside Sylva's own pictures. They match by eye, except the crowns of the world tree (thin, grey) and the stone pine
+(too many cones) in Unreal, and the far level of pampas grass in Blender.
 
 - **Unreal: conifers keep their needles.** The importer uses Nanite Foliage's voxels for them. Unreal does not move voxels with a material, so each part comes twice: triangles that sway
   up to about the tree's own height away, voxels that stand still beyond. The wind fades out before the change. Spruce and bald cypress now cover what they should (1.02 and 1.07; the spruce had 0.86).

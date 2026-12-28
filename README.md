@@ -33,7 +33,7 @@ To build it yourself: `cargo build --release`.
 | | |
 |---|---|
 | Blender 5.1.1 | All 60 main plants drawn and compared by eye with Sylva's pictures: practically the same. The far level of pampas grass shows a black disc. Detail levels of oak, spruce, fern and saguaro: 0.83 to 1.28 times the brightness, depending on the side |
-| Unreal 5.7.4 | All 60 main plants drawn and compared by eye with Sylva's pictures, with materials, Nanite, collision and a far stand-in. Needles need Nanite Foliage switched on. Plants sway; conifers only up to about their own height away. No detail levels |
+| Unreal 5.7.4 | All 60 main plants drawn and compared by eye with Sylva's pictures: all match but the crowns of the world tree and the stone pine. With materials, Nanite, collision and a far stand-in. Needles need Nanite Foliage switched on. Plants sway; conifers only up to about their own height away. No detail levels |
 | Bevy 0.20.1 | Five of the six main plants look as in Sylva (the oak only as detail level 0); the spruce has not been run. Changes of level have not been looked at, and plants stand still |
 | Unity 6000.7.1 (URP) | Nine plants, from mushroom to spruce: the full plant and detail level 0 look as in Sylva. In sunlight the full spruce and saguaro are 25 to 30% too dark. Plants stand still, and changes of level have not been looked at |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
