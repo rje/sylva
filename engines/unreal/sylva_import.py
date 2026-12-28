@@ -33,7 +33,7 @@ ROOT = "/Game/Sylva"
 EDIT = unreal.MaterialEditingLibrary
 ASSETS = unreal.EditorAssetLibrary
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "6"  # Raise it when a shared material changes: projects then get the new one.
+VERSION = "7"  # Raise it when a shared material changes: projects then get the new one.
 # Material slot -> texture prefix. Point colours are stored relative to `tint_reference` in the manifest.
 KINDS = {"Bark": "bark", "Foliage": "leaf", "Accent": "accent"}
 MAPS = {"Albedo": ("albedo", "colour"), "Normal": ("normal", "normal"), "ORM": ("orm", "mask"), "Transmission": ("sss", "mask")}
@@ -739,33 +739,43 @@ def _foliage():
 def _still(folder, manifest):
     """Metres from which a plant that sways stands still because its parts are voxels there, or 0 if it keeps its triangles.
 
-    Triangles that Nanite widens as it drops others ("Preserve Area") sway and hold up well for leaves and blades, but not for needles: those cover less
-    than a tenth of a pixel where the plant fills a screen of 1080 lines."""
+    Triangles that Nanite widens as it drops others ("Preserve Area") sway, and hold up well for most leaves and blades. But from afar Nanite draws a small part
+    with one cluster of at most 128 triangles: of several hundred leaves or needles on a twig most are dropped then. Large parts, such as fronds, keep many clusters.
+    Conifers always count, and so do plants over 100 m: nobody sees a giant sway from that far."""
     from pxr import Usd, UsdGeom
 
     if not _foliage() or not _moves(manifest):
         return 0.0
-    found, stage = [], Usd.Stage.Open(os.path.join(os.path.abspath(folder), manifest["root_usda"]))
-    for prim in stage.Traverse():
+    if manifest.get("family") == "conifer" or manifest["height_m"] > 100:
+        return manifest["height_m"]
+    leaves, sizes, stage = [], [], Usd.Stage.Open(os.path.join(os.path.abspath(folder), manifest["root_usda"]))
+    for prim in Usd.PrimRange(stage.GetPseudoRoot(), Usd.PrimAllPrimsPredicate):
         if prim.GetName() == "Foliage" and prim.IsA(UsdGeom.Mesh):
             values = [UsdGeom.Mesh(prim).GetPointsAttr().Get(), UsdGeom.Mesh(prim).GetFaceVertexIndicesAttr().Get()]
             points, corners = (memoryview(v).tolist() if v else [] for v in values)
-            step = max(1, len(corners) // 1500)
-            for k in range(0, len(corners) // 3, step):
-                a, b, c = (points[corners[3 * k + i]] for i in range(3))
-                x, y, z = math.dist(a, b), math.dist(b, c), math.dist(c, a)
-                half = (x + y + z) / 2
-                area = 2 * math.sqrt(max(half * (half - x) * (half - y) * (half - z), 0.0))
-                if area > 0:
-                    found.append((area / max(x, y, z), area * step))
-    # The width that half of all the surface stays below.
-    found.sort()
-    half = sum(area for _, area in found) / 2
-    for width, area in found:
-        half -= area
-        if half <= 0:
-            return manifest["height_m"] if width * 1080 / manifest["height_m"] < 0.1 else 0.0
-    return 0.0
+            if points:
+                leaves.append(_loose(corners))
+                sizes.append(max(max(p[i] for p in points) - min(p[i] for p in points) for i in range(3)))
+    # The middle one of the parts decides.
+    middle = len(leaves) // 2
+    crowded = bool(leaves) and sorted(leaves)[middle] > 400 and sorted(sizes)[middle] < 0.15 * manifest["height_m"]
+    return manifest["height_m"] if crowded else 0.0
+
+
+def _loose(corners):
+    """How many pieces the triangles form that share no corner."""
+    group = {v: v for v in corners}
+
+    def first(v):
+        while group[v] != v:
+            group[v] = group[group[v]]
+            v = group[v]
+        return v
+
+    for k in range(0, len(corners), 3):
+        for c in corners[k + 1 : k + 3]:
+            group[first(c)] = first(corners[k])
+    return sum(v == to for v, to in group.items())
 
 
 def _ends(capsule):
@@ -824,11 +834,19 @@ def load(folder, thin_parts=None):
     """Saves the plant in the project and returns its Blueprint."""
     manifest = _manifest(folder)
     dest, plant = _home(manifest), manifest["species_id"]
+    # Settings of the project are the user's: say what is missing, change nothing.
+    if not _foliage():
+        unreal.log_warning("Sylva: Nanite Foliage is off in this project. Conifers and other fine leaves will look thin from a distance. Set r.Nanite.Foliage=True and load the plant again.")
+    if not unreal.SystemLibrary.get_console_variable_int_value("r.Shadow.Virtual.Enable"):
+        unreal.log_warning("Sylva: Virtual Shadow Maps are off in this project. Very tall trees, seen whole, will have no shadows. They are under Rendering, Shadows.")
     keep = unreal.NaniteShapePreservation
     still = 0.0 if thin_parts else _still(folder, manifest)
     made = materials(folder, still)
     path, placed = _prepared(folder, manifest)
     found = _meshes(path, dest)
+    lost = [t for t, (where, _) in placed.items() if where and not any(p == t or p.startswith(t + "/") for p in found)]
+    if lost:
+        raise RuntimeError(f"These parts did not arrive: {lost}")
     how = thin_parts or (keep.VOXELIZE if _foliage() and not _moves(manifest) else keep.PRESERVE_AREA)
     far = {}
     for mesh in set(found.values()):

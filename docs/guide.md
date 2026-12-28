@@ -322,8 +322,13 @@ To compare the import with Sylva's pictures, build with `--gltf --reference` and
 ## 7. Unreal
 
 Tested with Unreal 5.7.4 on a Mac. All six main plants (oak, spruce, saguaro, sword fern, meadow grass, fly agaric) were brought in and photographed there; oak, spruce, fern and grass sway in
-the wind. Switch on the plugins *Python Editor Script Plugin*, *Editor Scripting Utilities* and *USD Importer*. For full crowns in the distance also set
-`r.Nanite.Foliage=1` in the project. Then, in the editor's Python console:
+the wind. In your project, switch on
+
+- the plugins *Python Editor Script Plugin*, *Editor Scripting Utilities* and *USD Importer*,
+- Nanite Foliage (`r.Nanite.Foliage=True`), before you import, or conifers look thin from some metres away,
+- Virtual Shadow Maps (`r.Shadow.Virtual.Enable=1`), or trees taller than about 100 m, seen whole, have no shadows.
+
+The importer warns in the log when one of the last two is off; it changes no settings. Then, in the editor's Python console:
 
 ```python
 import sys
@@ -350,13 +355,12 @@ does this without a window, in a project of its own, and compares pictures (buil
 each plant whether it `works`, is `flawed` (usable, and what it misses) or `fails`. Plants that are already in are skipped, so a stopped batch can be started again, and `add` stops by itself
 below 13 GB of free disk. `map` puts all of them in rows on one map, each with its name.
 
-**Switch on Nanite Foliage** in the project's settings (Rendering, Nanite; `r.Nanite.Foliage=True`) before you import. Without it conifers lose needles from some metres away. With it they are full at any
-distance, but sway only up to about their own height away, because Unreal does not move voxels with a material. Leafy plants, palms and grasses sway at any distance. The flat stand-in does not move.
+**With Nanite Foliage** conifers, trees over 100 m and trees with very many small leaves on a twig (willow, olive, Japanese maple) are full at any distance, but sway only up to about their own height away, because Unreal does not move voxels with a material. If you would rather have them sway and be thinner, load them with `sylva_import.load(folder, unreal.NaniteShapePreservation.PRESERVE_AREA)`. Leafy plants, palms and grasses sway at any distance. The flat stand-in does not move.
 
 ## 8. Unity
 
-A package imports the glTF export as two prefabs: the detail levels with the impostor, and the whole plant with its twigs drawn instanced. Nine plants were compared in Unity 6000.7.1 with URP and
-look as in Sylva. [engines/unity/README.md](../engines/unity/README.md) has the steps and what is missing.
+A package imports the glTF export as two prefabs: the detail levels with the impostor in an LODGroup, for nearly everything, and the whole plant with its twigs drawn instanced, for close-ups
+only: it is far too heavy for a scene. 24 plants were compared in Unity 6000.7.1 with URP and look as in Sylva; the far levels are somewhat too bright in the sun. [engines/unity/README.md](../engines/unity/README.md) has the steps and what is missing.
 
 ## 9. Other engines
 
@@ -476,8 +480,7 @@ Run the command again after a change. Only plants whose recipe, seed, age, seaso
 builds everything again. The folder of such a plant is replaced as a whole, so keep nothing of your own in it. Plants that you took out of the pack are named, and stay on disk until you delete them. If a plant cannot be built, the others still are;
 the command then ends with an error that names it. A stopped run goes on where it was.
 
-The first run takes long, because every plant gets its detail levels and most trees an impostor. Ten plants, none taller than 10 m, took 56 minutes and 660 MB with 256 pixel textures on a busy
-machine with four cores; the second run took a second. No built-in pack has been built from end to end yet.
+The first run of the pack `boreal`, 25 plants with 2048 pixel textures and glTF, took 2 minutes and 3.8 GB on a laptop with ten cores; the second run took 4 seconds. The other built-in packs have not been built from end to end.
 
 `--tex-res` (2048 if absent), `--gltf`, `--ktx2`, `--usdz`, `--reference` and `--target` mean the same as for `build`.
 

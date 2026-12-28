@@ -4,8 +4,9 @@
     python3 engines/unity/check.py out/english_oak [more folders]
 
 A folder comes from `sylva build <species> --gltf --reference`. Prints one IMPORT line per plant: PASS, FAIL, or NOT RUN when there is no usable editor.
-Passes when every part and level arrives, the shaders compile, and in every view of the full plant and of LOD0 the outline is within 1%, coverage within 10%
-and brightness within 15% of Sylva's, in full light and under the sky alone. The impostor's numbers are printed too but not judged: Sylva has no picture of it.
+Passes when every part and level arrives, the shaders compile, and in every view of LOD0 the outline is within 1%, coverage within 10%
+and brightness within 15% of Sylva's, in full light and under the sky alone. LOD1 to LOD3 and the impostor are drawn and measured as large as LOD0, which they
+never are in a game, and the full plant is one for close views: their numbers are printed, not judged. Look at reference/unity_*.png.
 Exit code: 0 all passed, 1 one failed, 2 none failed but not all ran.
 The project it uses is made in target/unity on first use. UNITY_EDITOR names another editor than the newest in /Applications/Unity/Hub/Editor.
 """
@@ -135,7 +136,7 @@ def ours(path):
 
 
 def compare(folder, doc, kinds):
-    """One entry per kind, view and light, with Unity's share of Sylva's numbers. The impostor stands beside LOD0's picture."""
+    """One entry per kind, view and light, with Unity's share of Sylva's numbers. The other levels stand beside LOD0's picture."""
     ref, jobs = folder / "reference", []
     for kind in kinds:
         for part, suffix in SYLVA_PART.items():
@@ -173,7 +174,7 @@ def check(folder):
     r["views"] = compare(folder, doc, r["kinds"])
     for raw in ref.glob("unity_*.f32"):
         raw.unlink()
-    judged = [v for v in r["views"] if v["kind"] != "impostor"]
+    judged = [v for v in r["views"] if v["kind"] == ("levels" if "levels" in r["kinds"] else "full")]
     r["problems"] += [f"{v['kind']} view {v['view']} ({v['light']}) does not match" for v in judged if not v["good"]]
     r["pass"] = bool(judged) and not r["problems"]
     done.write_text(json.dumps(r, indent=1))

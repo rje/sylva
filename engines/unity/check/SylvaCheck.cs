@@ -86,12 +86,14 @@ public static class SylvaCheck
         RenderSettings.fog = false;
 
         var size = (int)doc["size"];
-        var target = new RenderTexture(size * Over, size * Over, 32, RenderTextureFormat.ARGBFloat, RenderTextureReadWrite.Linear);
+        var target = Target(size * Over);
         var kinds = new List<string>();
         if (levels != null)
         {
             Object.DestroyImmediate(levels.GetComponent<LODGroup>()); // Which level is drawn is up to the check.
             Draw("levels", "LOD0");
+            foreach (var level in new[] { "LOD1", "LOD2", "LOD3" }.Where(l => levels.transform.Find(l) != null))
+                Draw(level.ToLowerInvariant(), level);
             if (levels.transform.Find("Impostor") != null)
                 Draw("impostor", "Impostor");
         }
@@ -126,6 +128,17 @@ public static class SylvaCheck
             var bounds = new Bounds(SylvaVector(manifest["bounds_min"]), Vector3.zero);
             bounds.Encapsulate(SylvaVector(manifest["bounds_max"]));
             var radius = bounds.extents.magnitude;
+            // The far levels in as few pixels as the plant has where they take over, on a screen of 1080 lines: that decides which mip levels are read.
+            var pixels = size * Over;
+            if (level != null && level != "LOD0")
+            {
+                var away = (SylvaVector(doc["views"][0]["eye"]) - SylvaVector(doc["views"][0]["target"])).magnitude;
+                var share = bounds.size.y / (2 * away * Mathf.Tan((float)doc["fov_y_deg"] * Mathf.Deg2Rad / 2));
+                var taken = ((JObject)manifest["lod_max_screen_height_fraction"]).Properties().First(p => p.Name.Equals(level, StringComparison.OrdinalIgnoreCase));
+                pixels = Mathf.Clamp(Mathf.RoundToInt((float)taken.Value * 1080 / share), 16, size * Over);
+            }
+            if (pixels != target.width)
+                target = Target(pixels);
             var camera = new GameObject("Camera").AddComponent<Camera>();
             camera.targetTexture = target;
             camera.clearFlags = CameraClearFlags.SolidColor;
@@ -165,10 +178,11 @@ public static class SylvaCheck
             RenderTexture.active = null;
             var from = picture.GetPixelData<float>(0);
             var mean = new float[size * size * 4];
-            for (var y = 0; y < target.height; y++)
-            for (var x = 0; x < target.width; x++)
+            for (var y = 0; y < size * Over; y++)
+            for (var x = 0; x < size * Over; x++)
             {
-                int at = (y * target.width + x) * 4, into = ((size - 1 - y / Over) * size + x / Over) * 4;
+                int at = (y * target.height / (size * Over) * target.width + x * target.width / (size * Over)) * 4;
+                var into = ((size - 1 - y / Over) * size + x / Over) * 4;
                 for (var c = 0; c < 4; c++)
                     mean[into + c] += from[at + c] / (Over * Over);
             }
@@ -178,6 +192,8 @@ public static class SylvaCheck
             Object.DestroyImmediate(picture);
         }
     }
+
+    static RenderTexture Target(int pixels) => new(pixels, pixels, 32, RenderTextureFormat.ARGBFloat, RenderTextureReadWrite.Linear);
 
     static Vector3 Rgb(JToken v) => new((float)v[0], (float)v[1], (float)v[2]);
 

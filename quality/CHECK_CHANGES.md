@@ -248,3 +248,6 @@ Limits unchanged in all three.
   the GPU must find the nearest triangle, the holes of a card and a thin layer just as they were set up.
 - **Gate 15 can pass (27 December 2026).** It always ended with "frame strips for reviewers: MISSING", though the owner had dropped them. The message is gone; limits and measurements are unchanged.
 - **Gate 14, stricter (27 December 2026):** a plant fails if one of its materials does not compile. Unreal then draws it in grey, and the check, which only compares outlines, had passed it.
+- **Unity check judges detail level 0, not the full plant (28 December 2026).** The full plant is for close-ups; games in Unity use the detail levels, as the owner pointed out. New: LOD1 to LOD3 are drawn too, all far levels in as many pixels as they have
+  where they take over; their numbers are printed, not judged, as Sylva has no picture of them. Limits unchanged. Before → after: saguaro fails (full plant 0.73 of the brightness) → passes; spruce and ivy fail → fail, though both match by eye.
+- **Unreal check project uses Virtual Shadow Maps (28 December 2026).** Without them nothing beyond 200 m had a shadow, so the world tree was judged in a light that no project with them has. No limit changed.

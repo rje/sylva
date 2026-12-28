@@ -1,6 +1,6 @@
 {
   "name": "com.sylva.plants",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Sylva Plants",
   "description": "Imports the plants that Sylva exports: levels of detail, impostors, instanced twigs, collision, and URP shaders that look like Sylva's own pictures.",
   "unity": "6000.4",

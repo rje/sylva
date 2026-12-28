@@ -1,7 +1,7 @@
 # Sylva plants in Unity
 
-Tested in Unity 6000.7.1 with URP 17.7 on a Mac: oak, spruce, birch, banana, sword fern, meadow grass, ivy, saguaro and fly agaric look as in Sylva.
-The full spruce and saguaro are 25 to 30% too dark in sunlight: their needles and spines are thinner than a dot of the shadow map. Their detail levels are right.
+Tested in Unity 6000.7.1 with URP 17.7 on a Mac: 24 plants, from fly agaric to willow and spruce, look as in Sylva. The far levels keep shape and colour, but are up to 1.5 times too
+bright in direct sun, and those of bamboo, birch and meadow grass get thin.
 
 Needs Unity 6000.4 or later, with URP and linear colour space.
 
@@ -12,7 +12,7 @@ Needs Unity 6000.4 or later, with URP and linear colour space.
 Two prefabs appear in `Assets/Sylva/<plant>`:
 
 - `<plant>`: the levels of detail in an LODGroup, with the impostor as the last one. For most places.
-- `<plant>_full`: the whole plant, its twigs and leaves drawn with GPU instancing by the `SylvaPlant` component. For close views.
+- `<plant>_full`: the whole plant, its twigs and leaves drawn with GPU instancing by the `SylvaPlant` component. For close-ups only: a full spruce is hundreds of millions of triangles, and Unity has no Nanite.
 
 Both carry the collision capsules. Importing again updates the same files.
 

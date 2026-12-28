@@ -4,9 +4,16 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
-## Not released yet
+## 1.0.1 (28 December 2026)
 
-- Exports with 4K textures, the default size, take about 30% less processor time; the files are the same. The times given for 0.9.2 are for 1K textures: at 4K a birch takes about a minute.
+- **Unreal: full crowns for stone pine, world tree, weeping willow, olive and Japanese maple.** Nanite dropped up to a quarter of their leaves from afar. All conifers, trees over 100 m and trees with
+  several hundred small leaves on a twig now use voxels in the distance, as the spruce did. They sway only up to about their own height away; the guide says how to choose otherwise.
+- **Unreal: the importer warns** when Nanite Foliage or Virtual Shadow Maps are off in your project. It changes no settings.
+- **The world tree is green.** The undersides of its leaves were nearly white and showed through in Unreal and Unity. The recipe changed; its shape is the same.
+- **Unity: needles and spines no longer cast shadows wider than themselves.** The full saguaro has the right brightness now; the full spruce went from much too dark to 1.27 times too bright.
+- Exports with 4K textures, the default size of `sylva build`, take about 30% less processor time. The files are the same.
+
+**Known to be wrong**, besides what 1.0.0 lists: in Unity the far detail levels are up to 1.5 times too bright in direct sun, and those of bamboo, birch and meadow grass get thin.
 
 ## 1.0.0 (27 December 2026)
 

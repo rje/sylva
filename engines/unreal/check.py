@@ -39,6 +39,7 @@ SETTINGS = """[/Script/MacTargetPlatform.MacTargetSettings]
 [/Script/Engine.RendererSettings]
 r.Nanite.ProjectEnabled=True
 r.Nanite.Foliage=True
+r.Shadow.Virtual.Enable=1
 """
 
 

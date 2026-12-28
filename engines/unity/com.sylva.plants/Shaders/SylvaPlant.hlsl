@@ -132,9 +132,11 @@ Varyings VertShadow(Attributes v)
 #else
     float3 l = _LightDirection;
 #endif
-    // URP moves casters against their normal. A leaf lit from behind has to move the other way, or it grows.
-    float3 n = o.normalWS * (dot(o.normalWS, l) < 0.0 ? -1.0 : 1.0);
-    o.positionCS = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(o.positionWS, n, l)));
+    // URP moves casters against their normal, which turns needles thinner than a dot of the shadow map inside out and makes their shadow too wide.
+    // Moved along the light, a face comes to lie equally deep and keeps its outline.
+    float facing = min(abs(dot(o.normalWS, l)), 1.0);
+    float3 at = o.positionWS + l * (_ShadowBias.x + _ShadowBias.y * (1.0 - facing));
+    o.positionCS = ApplyShadowClamping(TransformWorldToHClip(at));
     return o;
 }
 

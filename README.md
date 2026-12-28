@@ -3,7 +3,7 @@
 Sylva grows plants for games. You describe a species in a text file, and it makes the plant: geometry, textures, detail levels, an impostor, collision and wind data.
 It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
-**Version 1.0.0** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
+**Version 1.0.1** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
 **[Project page and gallery of all plants](https://rje.github.io/sylva/)** · **[Downloads for Windows, Mac and Linux](https://github.com/rje/sylva/releases)**
 
@@ -28,23 +28,24 @@ To build it yourself: `cargo build --release`.
 
 ## What has been checked
 
-`sylva verify` runs the checks of [the scorecard](docs/GOAL.md#7-scorecard); [the log](quality/LOG.md) has the results. As of 27 December 2026:
+`sylva verify` runs the checks of [the scorecard](docs/GOAL.md#7-scorecard); [the log](quality/LOG.md) has the results. As of 28 December 2026:
 
 | | |
 |---|---|
 | Blender 5.1.1 | All 60 main plants drawn and compared by eye with Sylva's pictures: practically the same. The far level of pampas grass shows a black disc. Detail levels of oak, spruce, fern and saguaro: 0.83 to 1.28 times the brightness, depending on the side |
-| Unreal 5.7.4 | All 60 main plants drawn and compared by eye with Sylva's pictures: all match but the crowns of the world tree and the stone pine. With materials, Nanite, collision and a far stand-in. Needles need Nanite Foliage switched on. Plants sway; conifers only up to about their own height away. No detail levels |
+| Unreal 5.7.4 | All 60 main plants drawn and compared by eye with Sylva's pictures: they match. 19 of them, the ones most at risk first, were also measured with this version. With materials, Nanite, collision and a far stand-in. Your project needs Nanite Foliage and Virtual Shadow Maps switched on. Plants sway; conifers and a few trees with very many small leaves only up to about their own height away. No detail levels |
 | Bevy 0.20.1 | Five of the six main plants look as in Sylva (the oak only as detail level 0); the spruce has not been run. Changes of level have not been looked at, and plants stand still |
-| Unity 6000.7.1 (URP) | Nine plants, from mushroom to spruce: the full plant and detail level 0 look as in Sylva. In sunlight the full spruce and saguaro are 25 to 30% too dark. Plants stand still, and changes of level have not been looked at |
+| Unity 6000.7.1 (URP) | 24 plants, with all their detail levels. Detail level 0 looks as in Sylva; the far ones keep shape and colour but are up to 1.5 times too bright in direct sun, and those of bamboo, birch and grass get thin. Plants stand still |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
-| Clean copy | A fresh clone of 1.0 builds. The test suite passes in the working copy: 178 tests. Drawing, making a new species and exporting by the steps above were last tried from a clone before 1.0 |
+| Clean copy | A fresh clone of 1.0.0 builds in 4 minutes; drawing, making a new species and exporting by the steps above work. The test suite passes in the working copy: 178 tests |
 | USD | `usdchecker` is run by hand, not for every version |
 | Geometry (gate 4) | 530 of 533 species clean, one plant of each. The other 3 are listed as known flaws, as are four that fail on 1 of 36 plants |
 | Repeatable (gate 3) | The six main species: two runs, 260 files, identical |
+| Speed | The 60 main plants export in 6.4 minutes on a laptop, with every detail level and compressed 2K textures |
 | The guide (gates 10 and 17) | An AI agent that knew only the guide made ten plants drawn at random. All ten passed the geometry check and were exported |
 | Names (gate 12) | Six plants exported under another name: the same but for the name |
 | Detail levels (gate 6) | From 5 views, the six main plants hold, and so do birch, bamboo, rosemary, reed, hazel and agave. From all 85 views, fly agaric and saguaro hold; fern, spruce, grass and the oak's last levels are up to 25% too dark in some with the sun behind them |
-| Wind (gate 15) | Six main plants: roots, stretch and joints hold, but leaves of oak and spruce shift by up to 1.5 pixels when the level changes (limit 1). Others are weaker, most of all palms |
+| Wind (gate 15) | At a glance, 7 of the 60 main plants keep every limit. In the six exemplars roots, stretch and joints hold, but leaves of oak and spruce shift by up to 1.5 pixels when the level changes (limit 1). Palms are weakest |
 | Close-ups (gate 20) | Fails. Fresh reviewer agents named a fault that a second one confirmed in 2 of 18 pictures (commit c7f6702): spruce needles right at the camera, and an edge on the saguaro. An earlier batch passed (5e00e7a); the two between them failed as well |
 
 What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md).

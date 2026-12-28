@@ -698,3 +698,32 @@ with other work. Which part is that slow is not known; gates 1 and 3 alone took 
 
 **After 1.0.0: bark noise.** It computed a sine and cosine per pixel for only 16 directions; now a table. Birch at 4K: processor
 time 163 -> 118 s, files identical. In no release yet. The suite has not been run on this change.
+
+**Acceptance finished, 28 December 2026** (code of 1.0.1; each check by itself on a quiet laptop).
+
+*Can Sylva be the only flora tool today?* For Unreal with Nanite and for Blender, yes for the 60 main plants, if conifers may stand still in the distance. For Unity and Bevy only where plants need no wind.
+Not for close-ups of conifers, for palms in strong wind, or for the other 473 species without looking at each first: they are first versions.
+
+| Gate | Result | Time |
+|---|---|---|
+| 20 Close-ups | **FAIL** (batch of 27 December, not repeated): spruce needles and the saguaro's edge | |
+| 6 Detail levels, 85 views | **FAIL** (27 December): 19 of 30 rows of the six exemplars inside; no change of level jumps out | |
+| 15 Wind, 60 plants at a glance | **FAIL**: 7 of 60 keep every limit. Some faults are the check's own, see `KNOWN_FLAWS.md` | 13 min |
+| 14 Unity | 24 species drawn and measured. 21 pass; giant bamboo, spruce and ivy do not, the last two match by eye. See below | |
+| 14 Unreal | 60 drawn; 19 of them measured with this importer, all pass | |
+| 1 Checks are real | PASS, 320 of 320 planted cases | 18 s |
+| 3 Repeatable | PASS, 260 files (27 December) | 145 s |
+| 4 Geometry | PASS for the six; 530 of 533 in the catalog | 3 min |
+| 12 Names | PASS, test `names_change_no_plant` in the suite | |
+| 13 glTF, Blender | 12 of 12 files clean. In Blender 60 drawn, oak, spruce, fern and saguaro measured (27 December) | 11 s |
+| Test suite | 178 passed, 0 failed, 2 ignored | |
+| README's steps in a fresh clone | picture 3 s, new species, export at 4K 24 s | |
+
+Weakest of the 60: fan palm, date palm, coconut palm (wind), giant bamboo (thin in Unity), Norway spruce (close up, middle detail levels).
+Got worse: weeping willow, olive and Japanese maple no longer sway in Unreal beyond their own height; they were visibly thin before. The full spruce in Unity is too bright instead of too dark.
+
+Commands: `sylva verify --gates 1`, `sylva verify --quick`, `sylva verify <recipes> --gates 3` (or 13, or `15 --glance`), `engines/unreal/check.py`, `engines/unity/check.py`, `sylva speed`.
+
+**Unreal, small leaves** (5.7.4): coverage from three sides, before → after. stone_pine 0.95 0.94 0.87 → 0.96 0.96 0.96; world_tree 0.88 0.88 0.73 → 0.99 0.99 1.01; weeping_willow 0.85 0.85 0.77 → 0.98 0.98 1.03.
+Tried and dropped: splitting twigs into parts of 128 leaves. The willow covered 1.00, but Nanite made a few leaves ten times too big: the number passed, the picture did not.
+**Unity:** the caster was moved against its normal by about a dot of the shadow map, which is more than a needle is thick. Now along the light: full saguaro 0.73 → 1.08 at worst, full spruce 0.70 → 1.27.
