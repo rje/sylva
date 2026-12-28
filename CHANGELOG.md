@@ -9,6 +9,10 @@ Before 1.0, any release may change what a recipe grows into. The same version, r
 - Exports need less than half the computing time (measured on an oak and a fern). The far-away stand-in is no longer drawn for plants that are exported without it,
   shade is found with fewer steps, and USD files are written in large blocks.
 
+- `sylva build <plant> --plant-only` exports just the plant, without detail levels, impostor and stored shade: 1 to 2 seconds instead of 14 to 63
+  for an oak, a pine and a fern with 1K textures. The oak was imported into Unreal this way and passes.
+- Plumes and flowers without leaves keep their stalks at a distance (pampas grass lost them).
+
 ## 0.9.1 (27 December 2026)
 
 - Programs for Windows, Linux and Macs to download, with checksums.

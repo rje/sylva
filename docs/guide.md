@@ -294,6 +294,7 @@ writes `out/downy_oak/`:
 | `--tex-res` | Bark texture size; 4096 if absent, which is slow and large |
 | `--ktx2` | Also block-compressed textures with mip levels, in `textures/ktx2`. The glTF and USD files keep using the PNGs; your importer has to choose these, through the manifest |
 | `--usdz` | Also one file with everything for USD |
+| `--plant-only` | Exports in seconds: only the plant at full detail, for Unreal with Nanite. No detail levels, far stand-in or stored shade, which other engines need |
 | `--target ue5.7` | Adds the attributes of Unreal's Nanite assemblies. Not tested in an engine |
 | `--reference` | Also Sylva's own pictures, for the import checks below |
 | `--check` | Runs `usdchecker`, if it is installed |

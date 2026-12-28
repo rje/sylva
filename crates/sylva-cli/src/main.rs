@@ -73,6 +73,9 @@ enum Cmd {
         /// Force baking/exporting 8x8 hemi-octahedral impostor atlases even when `impostor_recommended` is false.
         #[arg(long)]
         force_impostor: bool,
+        /// Export the plant itself only, in a second or two: no detail levels, impostor or stored shade. For Unreal with Nanite.
+        #[arg(long, conflicts_with_all = ["no_impostor", "force_impostor"])]
+        plant_only: bool,
         /// Emit `NaniteAssemblyExternalRefAPI` `/Game/...` paths on inline prototypes (default false for clean drop-in import).
         #[arg(long)]
         ue_external_refs: bool,
@@ -628,7 +631,7 @@ fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Build { species, seed, age, season, state, patch, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, ue_external_refs, density, style, check, out } => {
+        Cmd::Build { species, seed, age, season, state, patch, target, tex_res, usdz, gltf, ktx2, reference, no_impostor, force_impostor, plant_only, ue_external_refs, density, style, check, out } => {
             check_tex_res(tex_res)?;
             if no_impostor && force_impostor {
                 anyhow::bail!("--no-impostor and --force-impostor are mutually exclusive");
@@ -676,8 +679,15 @@ fn main() -> Result<()> {
             recipe.age = a;
             recipe.season = sea;
             recipe.target = tgt;
-            let impostor = if no_impostor { Some(false) } else { force_impostor.then_some(true) };
-            let asset = generate_export(&recipe, s, tex_res, impostor);
+            if plant_only && tgt == TargetProfile::Lod {
+                anyhow::bail!("--plant-only leaves out the detail levels that the target `lod` consists of");
+            }
+            let impostor = if no_impostor || plant_only { Some(false) } else { force_impostor.then_some(true) };
+            let asset = if plant_only {
+                generate_with(&recipe, s, recipe.age, recipe.season, MeshOptions { impostor, lods: false, ..MeshOptions::hero_with_tex(tex_res) })
+            } else {
+                generate_export(&recipe, s, tex_res, impostor)
+            };
             let out_dir = out.unwrap_or_else(|| PathBuf::from("out").join(folder_of(&recipe)));
             let (rep, spent) = export::write(&asset, &recipe, &export::Order { target: tgt, usdz, gltf, ktx2, impostor, ue_external_refs }, &out_dir)?;
             for p in rep.files.iter().filter(|p| p.extension().is_some_and(|e| e == "gltf")) {
