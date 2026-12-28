@@ -4,7 +4,7 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate; 1.0 does.
 Before 1.0, any release may change what a recipe grows into. The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there).
 
-## 0.9.2 (not released yet)
+## 0.9.2 (27 December 2026)
 
 - **A full export takes seconds.** An oak with all detail levels, its impostor and 1K textures: 5 seconds instead of 69 on the same laptop; a fern 3 instead of 18.
   What a camera sees is now found on the GPU, for everything that is measured or baked. Without a GPU the processor does it, and the oak takes about 14 seconds.
