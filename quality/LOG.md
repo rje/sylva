@@ -674,3 +674,6 @@ forest_moss_cushion, white_water_lily. Pampas grass has a black disc at its far 
 
 **Unreal, needles** (27 December 2026, 5.7.4): Nanite Foliage's voxels against Preserve Area, coverage from three sides. norway_spruce 0.85 0.86 0.88 before, 1.02 1.02 1.01 after; bald_cypress 1.07 1.07 0.96 after; english_oak is the same
 either way (0.98). With voxels and wind the trunk swayed out of its standing crown, hence two meshes for each part and wind that fades out first. Looked at in 14 m/s from 50 m (still, whole) and 17 m (crown and trunk lean together).
+
+**Unreal, all 60 main plants** (27 December 2026, 5.7.4, commit 80039af; 37 of them, all without needles, with the importer before it): drawn at rest and compared by eye with Sylva's pictures. All parts arrive, colours and shapes match.
+Unreal's sunlight makes shaded sides darker. The stone pine shows too many cones, and the world tree is thin and grey from 350 m.

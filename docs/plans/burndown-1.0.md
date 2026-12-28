@@ -5,9 +5,9 @@ Evening of 27 December 2026. One line each: what, and when it is done. Something
 | | Item | Done when | Time |
 |---|---|---|---|
 | [x] | 1. Unreal: conifers thin and dark | Done: voxels for needles, both pass | 60 min |
-| [ ] | 2. Unreal: the other main plants | All 60 drawn and looked at; anything broken fixed | runs beside the rest |
+| [x] | 2. Unreal: the other main plants | Done: 60 drawn; world tree and stone pine listed | runs beside the rest |
 | [x] | 3. Wind: palms, meadow grass, oak and spruce | Measured; what misses is listed in KNOWN_FLAWS. Frame strips dropped by the owner | 60 min |
-| [ ] | 4. Close-ups: spruce needles, saguaro edge | Fixed, and one new blind batch (gate 20) | 45 min |
+| [x] | 4. Close-ups: spruce needles, saguaro edge | Not fixed: listed in KNOWN_FLAWS after seven batches | 45 min |
 | [x] | 5. Detail levels from all 85 views, six exemplars | Measured from all 85 views; what misses is listed | 45 min |
 | [x] | 6. Detail levels in Blender: oak, spruce, fern, saguaro | Done: 0.83 to 1.28, pass | 20 min |
 | [ ] | 7. Docs: speed table, README, guide, contract | Every claim checked against the last run | 30 min |

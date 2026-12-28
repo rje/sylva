@@ -60,8 +60,8 @@ gnarl = <b>0.60</b>           <s># crookedness</s></pre>
     <div class="pair"><figure class="cut"><img src="img/birch-sylva.webp" alt="Silver birch drawn by Sylva" loading="lazy"><figcaption>Sylva</figcaption></figure><figure><img src="img/birch-unreal.webp" alt="The same silver birch in Unreal Engine" loading="lazy"><figcaption>Unreal 5.7</figcaption></figure></div>
     <div><p class="lead" style="margin:0 0 26px">One command writes OpenUSD and glTF, with four detail levels, a flat stand-in for the distance, collision and wind.</p>
     <ul class="list">
-      <li><b>Unreal</b><span>Tested in 5.7.4: Nanite, materials, collision, and wind in four plants. No detail levels yet.</span></li>
-      <li><b>Blender</b><span>Tested in 5.1.1. Full plants look as they do in Sylva; detail levels can be too bright.</span></li>
+      <li><b>Unreal</b><span>Tested in 5.7.4 with the 60 plants to start with: Nanite, materials, collision and wind. Conifers sway only near the camera. No detail levels yet.</span></li>
+      <li><b>Blender</b><span>Tested in 5.1.1 with the same 60. Full plants look as they do in Sylva; detail levels are too bright or too dark from some sides.</span></li>
       <li><b>Bevy</b><span>Tested in 0.20.1 with five plants. They stand still in the wind.</span></li>
       <li><b>Unity</b><span>A package makes prefabs with detail levels, impostor and collision. Nine plants look as in Sylva; they stand still in the wind.</span></li>
       <li><b>Others</b><span>Plain glTF with detail levels, and <a href="docs/05-delivery-contract.html">a description of every file</a>.</span></li>
@@ -97,10 +97,10 @@ for Unreal.</pre>
   <ul class="flaws">
     <li><b>Most species are first versions</b>Look closely before you ship one.</li>
     <li><b>Palms are weak in strong wind</b>Leaflets stretch, and some fronds come loose.</li>
-    <li><b>The spruce looks thin in Unreal</b>It loses needles there and comes out too dark.</li>
+    <li><b>Unreal needs Nanite Foliage</b>Switch it on in the project's settings, or conifers look thin from a distance.</li>
     <li><b>Full trees are heavy</b>They are made for Nanite. Use the detail levels anywhere else.</li>
     <li><b>Exports are large</b>A tree with the biggest textures takes over 100 MB on disk.</li>
-    <li><b>Recipes and commands may still change</b><a href="docs/changelog.html">The changelog</a> says what did, and <a href="{{blob}}quality/KNOWN_FLAWS.md">this list</a> has every known flaw.</li>
+    <li><b>Later versions may grow a recipe differently</b><a href="docs/changelog.html">The changelog</a> says what did, and <a href="{{blob}}quality/KNOWN_FLAWS.md">this list</a> has every known flaw.</li>
   </ul>
 </div></section>
 </main>
