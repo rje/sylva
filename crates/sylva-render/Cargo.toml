@@ -8,7 +8,7 @@ license.workspace = true
 sylva-core.workspace = true
 sylva-growth.workspace = true
 sylva-mesh.workspace = true
-glam.workspace = true
+glam = { workspace = true, features = ["bytemuck"] }
 wgpu.workspace = true
 bytemuck.workspace = true
 pollster.workspace = true

@@ -7,7 +7,8 @@
 
 use glam::{Affine3A, Mat3, Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
-use sylva_core::{GeneratedAsset, ImageBuf, MeshData};
+use crate::visible::{Part, View};
+use sylva_core::{GeneratedAsset, ImageBuf, MeshData, PrototypeMesh};
 
 /// sRGB byte -> linear lookup.
 fn srgb_lut() -> &'static [f32; 256] {
@@ -29,9 +30,19 @@ pub fn srgb_to_linear(v: u8) -> f32 {
 
 #[inline]
 pub fn linear_to_srgb_u8(v: f32) -> u8 {
-    let c = v.clamp(0.0, 1.0);
-    let s = if c <= 0.003_130_8 { c * 12.92 } else { 1.055 * c.powf(1.0 / 2.4) - 0.055 };
-    (s * 255.0 + 0.5) as u8
+    // A step of the table is a fifth of a level where the curve is steepest.
+    const STEPS: usize = 1 << 14;
+    static LUT: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
+    let lut = LUT.get_or_init(|| {
+        (0..=STEPS)
+            .map(|i| {
+                let c = i as f32 / STEPS as f32;
+                let s = if c <= 0.003_130_8 { c * 12.92 } else { 1.055 * c.powf(1.0 / 2.4) - 0.055 };
+                (s * 255.0 + 0.5) as u8
+            })
+            .collect()
+    });
+    lut[(v.clamp(0.0, 1.0) * STEPS as f32 + 0.5) as usize]
 }
 
 #[inline]
@@ -48,17 +59,40 @@ pub fn pack_normal_u8(n: Vec3) -> [u8; 3] {
 /// Mip-mapped texture sampled with repeat addressing.
 pub struct MipTex {
     levels: Vec<ImageBuf>,
+    /// Tells textures apart, for whoever keeps copies of them.
+    id: u64,
+    /// Alpha by itself, which is read far more often than colour.
+    planes: std::sync::OnceLock<Vec<(u32, u32, Vec<u8>)>>,
+}
+
+fn next_id() -> u64 {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+    NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
 }
 
 impl MipTex {
     /// Normals, roughness and other plain numbers.
     pub fn new(img: &ImageBuf) -> Self {
-        Self { levels: img.mips(false) }
+        Self { levels: img.mips(false), id: next_id(), planes: Default::default() }
     }
 
     /// Colour, with or without a cutout.
     pub fn colour(img: &ImageBuf) -> Self {
-        Self { levels: img.mips(true) }
+        Self { levels: img.mips(true), id: next_id(), planes: Default::default() }
+    }
+
+    /// Only to see what a cutout covers: it has no colour.
+    pub fn cutout(img: &ImageBuf) -> Self {
+        Self { levels: img.mips_of_cutout(), id: next_id(), planes: Default::default() }
+    }
+
+    pub fn id(&self) -> u64 {
+        self.id
+    }
+
+    /// Width, height and alpha of each level.
+    pub fn planes(&self) -> &[(u32, u32, Vec<u8>)] {
+        self.planes.get_or_init(|| self.levels.iter().map(|l| (l.width, l.height, l.data.as_chunks::<4>().0.iter().map(|p| p[3]).collect())).collect())
     }
 
     pub fn texel_count(&self) -> f32 {
@@ -86,21 +120,26 @@ impl MipTex {
 
     /// Trilinear alpha, as a GPU filters it. Thin cutout features depend on this.
     pub fn alpha(&self, uv: Vec2, lod: f32) -> f32 {
-        let lod = lod.clamp(0.0, (self.levels.len() - 1) as f32);
+        let planes = self.planes();
+        let lod = lod.clamp(0.0, (planes.len() - 1) as f32);
         let l0 = lod as usize;
+        let (u, v) = (uv.x - uv.x.floor(), 1.0 - (uv.y - uv.y.floor()));
         let bilinear = |l: usize| {
-            let img = &self.levels[l.min(self.levels.len() - 1)];
-            let (w, h) = (img.width as i32, img.height as i32);
-            let x = (uv.x - uv.x.floor()) * w as f32 - 0.5;
-            let y = (1.0 - (uv.y - uv.y.floor())) * h as f32 - 0.5;
-            let (fx, fy) = (x - x.floor(), y - y.floor());
-            let at = |dx: i32, dy: i32| {
-                // At most one step outside.
-                let wrap = |a: i32, n: i32| if a < 0 { a + n } else if a >= n { a - n } else { a };
-                let (px, py) = (wrap(x.floor() as i32 + dx, w), wrap(y.floor() as i32 + dy, h));
-                img.data[((py * w + px) * 4 + 3) as usize] as f32
-            };
-            (at(0, 0) * (1.0 - fx) + at(1, 0) * fx) * (1.0 - fy) + (at(0, 1) * (1.0 - fx) + at(1, 1) * fx) * fy
+            let (w, h, a) = &planes[l.min(planes.len() - 1)];
+            let (w, h) = (*w as usize, *h as usize);
+            // Half a texel up and one back, so that nothing is negative.
+            let (x, y) = (u * w as f32 + 0.5, v * h as f32 + 0.5);
+            let (ix, iy) = (x as usize, y as usize);
+            let (fx, fy) = (x - ix as f32, y - iy as f32);
+            // The texels before and after, going round at the edges.
+            let round = |i: usize, n: usize| (if i == 0 { n - 1 } else { (i - 1).min(n - 1) }, if i >= n { 0 } else { i });
+            let ((x0, x1), (y0, y1)) = (round(ix, w), round(iy, h));
+            let [p, q, r, s] = [a[y0 * w + x0], a[y0 * w + x1], a[y1 * w + x0], a[y1 * w + x1]];
+            if p == q && q == r && r == s {
+                return f32::from(p);
+            }
+            let [p, q, r, s] = [p, q, r, s].map(f32::from);
+            (p * (1.0 - fx) + q * fx) * (1.0 - fy) + (r * (1.0 - fx) + s * fx) * fy
         };
         if lod == l0 as f32 {
             return bilinear(l0) / 255.0;
@@ -223,8 +262,116 @@ impl Squeeze {
         Self { lod, taps, long }
     }
 
-    fn alpha(&self, tex: &MipTex, st: Vec2) -> f32 {
-        (0..self.taps as usize).map(|k| tex.alpha(st + self.long * ((k as f32 + 1.0) / (self.taps + 1.0) - 0.5), self.lod)).sum::<f32>() / self.taps
+    /// Whether the texture at `st` is at least `cut` opaque.
+    fn holds(&self, tex: &MipTex, st: Vec2, cut: f32) -> bool {
+        let (n, need) = (self.taps as usize, self.taps * cut);
+        let mut sum = 0.0;
+        // Once the samples left cannot change the answer, they are not read.
+        for k in 0..n {
+            sum += tex.alpha(st + self.long * ((k as f32 + 1.0) / (self.taps + 1.0) - 0.5), self.lod);
+            if sum >= need {
+                return true;
+            }
+            if sum + ((n - 1 - k) as f32) < need {
+                return false;
+            }
+        }
+        false
+    }
+}
+
+/// A mesh in its place, for [`GBuffer::draw_many`].
+pub struct Piece<'a> {
+    pub mesh: &'a MeshData,
+    pub xf: Mat4,
+    pub tint: Vec3,
+    pub mat: &'a BakeMaterial<'a>,
+    /// Its share of the sky, if it has one of its own.
+    pub sky: Option<Vec4>,
+}
+
+/// What holds for all of a triangle, to work out the looks of any point on it.
+struct Surface {
+    s: [Vec3; 3],
+    inv: f32,
+    uv: [Vec2; 3],
+    ns: [Vec3; 3],
+    cs: [Vec3; 3],
+    tan: Vec3,
+    bit: Vec3,
+    lod: f32,
+    back: bool,
+    skies: Option<(Vec4, [Vec4; 3])>,
+}
+
+impl Surface {
+    #[allow(clippy::too_many_arguments)]
+    fn new(mesh: &MeshData, ix: [usize; 3], s: [Vec3; 3], xf: &Mat4, nrm: &Mat3, tint: Vec3, texels: Option<f32>, sky: Option<Vec4>) -> Self {
+        let area = (s[1].x - s[0].x) * (s[2].y - s[0].y) - (s[2].x - s[0].x) * (s[1].y - s[0].y);
+        let inv = 1.0 / area;
+        let uv = ix.map(|i| mesh.uvs[i]);
+        let (duv1, duv2) = (uv[1] - uv[0], uv[2] - uv[0]);
+        let det = duv1.x * duv2.y - duv2.x * duv1.y;
+        let w = ix.map(|i| xf.transform_point3(mesh.positions[i]));
+        let (e1, e2) = (w[1] - w[0], w[2] - w[0]);
+        let (tan, bit) = if det.abs() > 1e-12 {
+            let r = 1.0 / det;
+            (((e1 * duv2.y - e2 * duv1.y) * r).normalize_or_zero(), ((e2 * duv1.x - e1 * duv2.x) * r).normalize_or_zero())
+        } else {
+            (Vec3::ZERO, Vec3::ZERO)
+        };
+        Self {
+            inv,
+            tan,
+            bit,
+            lod: Squeeze::of([duv1, duv2], &s, inv, texels).lod,
+            ns: ix.map(|i| (*nrm * mesh.normals[i]).normalize_or(Vec3::Y)),
+            cs: ix.map(|i| mesh.colors.get(i).copied().unwrap_or(Vec3::ONE) * tint),
+            skies: sky.map(|inst| (inst, ix.map(|i| mesh.sky.get(i).copied().unwrap_or(Vec4::W)))),
+            back: area > 0.0,
+            s,
+            uv,
+        }
+    }
+
+    fn look(&self, at: Vec2, z: f32, mat: &BakeMaterial) -> GSample {
+        let (s, uv) = (&self.s, &self.uv);
+        let b0 = ((s[1].x - at.x) * (s[2].y - at.y) - (s[2].x - at.x) * (s[1].y - at.y)) * self.inv;
+        let b1 = ((s[2].x - at.x) * (s[0].y - at.y) - (s[0].x - at.x) * (s[2].y - at.y)) * self.inv;
+        let b2 = 1.0 - b0 - b1;
+        let st = uv[0] * b0 + uv[1] * b1 + uv[2] * b2;
+        let vcol = self.cs[0] * b0 + self.cs[1] * b1 + self.cs[2] * b2;
+        let albedo = mat.albedo.map_or(vcol, |tex| tex.color(st, self.lod) * (vcol / mat.tint_ref).clamp(Vec3::splat(mat.tint_range.0), Vec3::splat(mat.tint_range.1)));
+        let mut n = (self.ns[0] * b0 + self.ns[1] * b1 + self.ns[2] * b2).normalize_or(Vec3::Y);
+        // As on a GPU, the winding decides which side is seen. Normals can be bent past the edge of a leaf.
+        let turned = mat.two_sided && self.back;
+        if turned {
+            n = -n;
+        }
+        let surface = n;
+        if let Some(nt) = mat.normal {
+            let m = nt.data(st, self.lod) * 2.0 - Vec3::ONE;
+            // A short map normal means the texel holds surfaces that disagree; keep that.
+            n = (self.tan * m.x + self.bit * m.y + n * m.z.max(0.05)).normalize_or(n) * m.length().min(1.0);
+        }
+        let orm = mat.orm.map_or(Vec3::new(1.0, mat.default_rough, 0.0), |o| o.data(st, self.lod));
+        let sky = self.skies.map_or([1.0; 2], |(inst, s)| {
+            let own = s[0] * b0 + s[1] * b1 + s[2] * b2;
+            [surface, -surface].map(|n| (sylva_core::open_to_sky(own, n) * sylva_core::open_to_sky(inst, n)).min(1.0))
+        });
+        GSample {
+            z,
+            sky,
+            albedo,
+            normal: n,
+            surface,
+            turned,
+            ao: orm.x,
+            rough: orm.y,
+            sss: mat.sss.map_or(mat.through, |t| t.data(st, self.lod).x),
+            foliage: if mat.is_foliage { 1.0 } else { 0.0 },
+            thin: if mat.is_foliage || mat.through > 0.0 { 1.0 } else { 0.0 },
+        }
     }
 }
 
@@ -260,21 +407,19 @@ impl Cover {
         self.depth.len()
     }
 
-    /// Number of covered pixels in the square of `side` pixels in the middle.
-    pub fn count_middle(&self, side: usize) -> usize {
-        let from = (self.kept - side) / 2;
-        (from..from + side).map(|y| self.depth[y * self.kept + from..][..side].iter().filter(|z| **z == DONE).count()).sum()
-    }
-
-    /// Adds what `other`, a picture of the same view, covers.
-    pub fn join(mut self, other: Self) -> Self {
-        self.depth.iter_mut().zip(other.depth).filter(|(_, b)| *b == DONE).for_each(|(a, _)| *a = DONE);
-        self
-    }
-
     /// Number of covered pixels.
     pub fn count(&self) -> usize {
         self.depth.iter().filter(|z| **z == DONE).count()
+    }
+
+    /// Draws many solid meshes at once, each at its place.
+    pub fn draw_many(&mut self, all: &[(&MeshData, Mat4)]) {
+        let places: Vec<[Affine3A; 1]> = all.iter().map(|a| [Affine3A::from_mat4(a.1)]).collect();
+        let parts: Vec<Part> = all.iter().zip(&places).map(|((m, _), places)| Part { positions: &m.positions, uvs: &[], indices: &m.indices, places, holes: None }).collect();
+        match crate::visible::draw(&parts, &View { to_px: self.to_px, size: [self.kept as u32; 2], every: self.every as u32, layer: None }) {
+            Some(seen) => self.depth.iter_mut().zip(seen).filter(|(d, f)| f.part != u32::MAX && f.z > **d).for_each(|(d, _)| *d = DONE),
+            None => all.iter().for_each(|(m, xf)| self.draw_at(m, *xf, None, false)),
+        }
     }
 
     /// Draws `mesh`, cut out by the alpha of `tex`. With `hide` it covers nothing itself, but hides what lies behind it.
@@ -283,6 +428,13 @@ impl Cover {
     }
 
     pub fn draw_at(&mut self, mesh: &MeshData, xf: Mat4, tex: Option<(&MipTex, f32)>, hide: bool) {
+        let part = Part { positions: &mesh.positions, uvs: &mesh.uvs, indices: &mesh.indices, places: &[Affine3A::from_mat4(xf)], holes: tex };
+        if let Some(seen) = crate::visible::draw(&[part], &View { to_px: self.to_px, size: [self.kept as u32; 2], every: self.every as u32, layer: None }) {
+            for (d, f) in self.depth.iter_mut().zip(seen).filter(|(d, f)| f.part != u32::MAX && f.z > **d) {
+                *d = if hide { f.z } else { DONE };
+            }
+            return;
+        }
         let size = self.side as f32;
         let to_px = self.to_px * Affine3A::from_mat4(xf);
         let moved: Vec<Vec3> = mesh.positions.iter().map(|p| Vec3::from(to_px.transform_point3a((*p).into()))).collect();
@@ -324,7 +476,7 @@ impl Cover {
                     if z <= self.depth[i] {
                         continue;
                     }
-                    if let (Some((t, cut)), Some(q)) = (tex, &squeeze) && q.alpha(t, uv[0] * b0 + uv[1] * b1 + uv[2] * b2) < cut {
+                    if let (Some((t, cut)), Some(q)) = (tex, &squeeze) && !q.holds(t, uv[0] * b0 + uv[1] * b1 + uv[2] * b2, cut) {
                         continue;
                     }
                     self.depth[i] = if hide { z } else { DONE };
@@ -397,123 +549,194 @@ impl GBuffer {
         self.draw(mesh, Some(&cover), Mat4::IDENTITY, Vec3::ONE, accent);
     }
 
+    /// Finds what is in front first and works out its looks afterwards, once for each pixel, however many layers there are.
     pub fn draw(&mut self, mesh: &MeshData, tris: Option<&[u32]>, xf: Mat4, tint: Vec3, mat: &BakeMaterial) {
-        let nrm = glam::Mat3::from_mat4(xf).inverse().transpose();
         let to_px = self.projection() * Affine3A::from_mat4(xf);
         let count = tris.map_or(mesh.indices.len() / 3, <[u32]>::len);
         let (wf, hf) = (self.w as f32, self.h as f32);
         let kept = self.w.div_ceil(self.every);
+        let every = self.every as i32;
         // Corners are shared: all are moved at once if all are needed.
         let place = |p: &Vec3| Vec3::from(to_px.transform_point3a((*p).into()));
         let moved: Vec<Vec3> = if tris.is_none() { mesh.positions.iter().map(place).collect() } else { Vec::new() };
-        for k in 0..count {
-            let t = tris.map_or(k, |l| l[k] as usize) * 3;
-            let ix = [mesh.indices[t] as usize, mesh.indices[t + 1] as usize, mesh.indices[t + 2] as usize];
-            // Most needles cover no pixel centre, so nothing else is worked out until one is known to be covered.
-            let s = if tris.is_none() { ix.map(|i| moved[i]) } else { ix.map(|i| place(&mesh.positions[i])) };
-            let min_x = s[0].x.min(s[1].x).min(s[2].x);
-            let max_x = s[0].x.max(s[1].x).max(s[2].x);
-            let min_y = s[0].y.min(s[1].y).min(s[2].y);
-            let max_y = s[0].y.max(s[1].y).max(s[2].y);
-            if max_x < 0.0 || max_y < 0.0 || min_x >= wf || min_y >= hf {
-                continue;
+        let corners = |t: usize| [mesh.indices[t * 3] as usize, mesh.indices[t * 3 + 1] as usize, mesh.indices[t * 3 + 2] as usize];
+        let texels = mat.albedo.map(MipTex::texel_count);
+        // The triangle in front, by pixel, and the pixels in the order they were first hit.
+        thread_local!(static FRONT: std::cell::RefCell<Vec<u32>> = const { std::cell::RefCell::new(Vec::new()) });
+        FRONT.with(|f| {
+            let front = &mut *f.borrow_mut();
+            if front.len() < self.px.len() {
+                front.resize(self.px.len(), u32::MAX);
             }
-            let area = (s[1].x - s[0].x) * (s[2].y - s[0].y) - (s[2].x - s[0].x) * (s[1].y - s[0].y);
-            if area.abs() < 1e-7 {
-                continue;
-            }
-            // Pixel centres covered by the bounding box; most needle triangles cover none.
-            let x0 = round_up((min_x - 0.5).max(0.0));
-            let x1 = round_down((max_x - 0.5).min(wf - 1.0));
-            let y0 = round_up((min_y - 0.5).max(0.0));
-            let y1 = round_down((max_y - 0.5).min(hf - 1.0));
-            let every = self.every as i32;
-            let (x0, y0) = ((x0 + every - 1) / every * every, (y0 + every - 1) / every * every);
-            if x1 < x0 || y1 < y0 {
-                continue;
-            }
-            let w = ix.map(|i| xf.transform_point3(mesh.positions[i]));
-            let inv = 1.0 / area;
-            let uv = ix.map(|i| mesh.uvs[i]);
-            let duv1 = uv[1] - uv[0];
-            let duv2 = uv[2] - uv[0];
-            let det = duv1.x * duv2.y - duv2.x * duv1.y;
-            let skies = self.sky.map(|inst| (inst, ix.map(|i| mesh.sky.get(i).copied().unwrap_or(Vec4::W))));
-            let (e1, e2) = (w[1] - w[0], w[2] - w[0]);
-            let (tan, bit) = if det.abs() > 1e-12 {
-                let r = 1.0 / det;
-                (
-                    ((e1 * duv2.y - e2 * duv1.y) * r).normalize_or_zero(),
-                    ((e2 * duv1.x - e1 * duv2.x) * r).normalize_or_zero(),
-                )
-            } else {
-                (Vec3::ZERO, Vec3::ZERO)
+            let mut hit: Vec<u32> = Vec::new();
+            let fast = {
+                // Of a few triangles only their own corners are sent.
+                let own = tris.map(|l| {
+                    let all: Vec<usize> = l.iter().flat_map(|t| corners(*t as usize)).collect();
+                    let uvs: Vec<Vec2> = all.iter().map(|i| mesh.uvs[*i]).collect();
+                    (all.iter().map(|i| mesh.positions[*i]).collect::<Vec<Vec3>>(), uvs, (0..all.len() as u32).collect::<Vec<u32>>())
+                });
+                let (positions, uvs, indices) = own.as_ref().map_or((&mesh.positions, &mesh.uvs, &mesh.indices), |o| (&o.0, &o.1, &o.2));
+                let part = Part { positions, uvs, indices, places: &[Affine3A::from_mat4(xf)], holes: mat.albedo.filter(|_| mat.alpha_cut > 0.0).map(|t| (t, mat.alpha_cut)) };
+                crate::visible::draw(&[part], &View { to_px: self.projection(), size: [kept as u32, (self.px.len() / kept) as u32], every: self.every as u32, layer: self.layer.as_ref().map(|l| (&l.0[..], l.1)) })
             };
-            let ns = ix.map(|i| (nrm * mesh.normals[i]).normalize_or(Vec3::Y));
-            let cs = ix.map(|i| mesh.colors.get(i).copied().unwrap_or(Vec3::ONE) * tint);
-            let squeeze = Squeeze::of([duv1, duv2], &s, inv, mat.albedo.map(MipTex::texel_count));
-            let lod = squeeze.lod;
-
-            for py in (y0..=y1).step_by(self.every) {
-                let fy = py as f32 + 0.5;
-                for px in (x0..=x1).step_by(self.every) {
-                    let fx = px as f32 + 0.5;
-                    let b0 = ((s[1].x - fx) * (s[2].y - fy) - (s[2].x - fx) * (s[1].y - fy)) * inv;
-                    let b1 = ((s[2].x - fx) * (s[0].y - fy) - (s[0].x - fx) * (s[2].y - fy)) * inv;
-                    let b2 = 1.0 - b0 - b1;
-                    if b0 < 0.0 || b1 < 0.0 || b2 < 0.0 {
-                        continue;
-                    }
-                    let z = b0 * s[0].z + b1 * s[1].z + b2 * s[2].z;
-                    let i = py as usize / self.every * kept + px as usize / self.every;
-                    if z <= self.px[i].z || self.layer.as_ref().is_some_and(|(at, reach)| (z - at[i]).abs() > *reach) {
-                        continue;
-                    }
-                    let st = uv[0] * b0 + uv[1] * b1 + uv[2] * b2;
-                    let vcol = cs[0] * b0 + cs[1] * b1 + cs[2] * b2;
-                    let albedo = if let Some(tex) = mat.albedo {
-                        if mat.alpha_cut > 0.0 && squeeze.alpha(tex, st) < mat.alpha_cut {
-                            continue;
-                        }
-                        let c = tex.color(st, lod);
-                        let ratio = (vcol / mat.tint_ref)
-                            .clamp(Vec3::splat(mat.tint_range.0), Vec3::splat(mat.tint_range.1));
-                        c * ratio
-                    } else {
-                        vcol
-                    };
-                    let mut n = (ns[0] * b0 + ns[1] * b1 + ns[2] * b2).normalize_or(Vec3::Y);
-                    // As on a GPU, the winding decides which side is seen. Normals can be bent past the edge of a leaf.
-                    if mat.two_sided && area > 0.0 {
-                        n = -n;
-                    }
-                    let surface = n;
-                    if let Some(nt) = mat.normal {
-                        let m = nt.data(st, lod) * 2.0 - Vec3::ONE;
-                        // A short map normal means the texel holds surfaces that disagree; keep that.
-                        n = (tan * m.x + bit * m.y + n * m.z.max(0.05)).normalize_or(n) * m.length().min(1.0);
-                    }
-                    let orm = mat.orm.map_or(Vec3::new(1.0, mat.default_rough, 0.0), |o| o.data(st, lod));
-                    let sky = skies.map_or([1.0; 2], |(inst, s)| {
-                        let own = s[0] * b0 + s[1] * b1 + s[2] * b2;
-                        [surface, -surface].map(|n| (sylva_core::open_to_sky(own, n) * sylva_core::open_to_sky(inst, n)).min(1.0))
-                    });
-                    self.px[i] = GSample {
-                        z,
-                        sky,
-                        albedo,
-                        normal: n,
-                        surface,
-                        turned: mat.two_sided && area > 0.0,
-                        ao: orm.x,
-                        rough: orm.y,
-                        sss: mat.sss.map_or(mat.through, |t| t.data(st, lod).x),
-                        foliage: if mat.is_foliage { 1.0 } else { 0.0 },
-                        thin: if mat.is_foliage || mat.through > 0.0 { 1.0 } else { 0.0 },
-                    };
+            for (i, f) in fast.iter().flatten().enumerate() {
+                if f.part != u32::MAX && f.z > self.px[i].z {
+                    self.px[i].z = f.z;
+                    front[i] = tris.map_or(f.triangle, |l| l[f.triangle as usize]);
+                    hit.push(i as u32);
                 }
             }
+            for k in 0..if fast.is_some() { 0 } else { count } {
+                let t = tris.map_or(k, |l| l[k] as usize);
+                let ix = corners(t);
+                // Most needles cover no pixel centre, so nothing else is worked out until one is known to be covered.
+                let s = if tris.is_none() { ix.map(|i| moved[i]) } else { ix.map(|i| place(&mesh.positions[i])) };
+                let (lo, hi) = (s[0].min(s[1]).min(s[2]), s[0].max(s[1]).max(s[2]));
+                if hi.x < 0.0 || hi.y < 0.0 || lo.x >= wf || lo.y >= hf {
+                    continue;
+                }
+                let area = (s[1].x - s[0].x) * (s[2].y - s[0].y) - (s[2].x - s[0].x) * (s[1].y - s[0].y);
+                if area.abs() < 1e-7 {
+                    continue;
+                }
+                let (x0, x1) = (round_up((lo.x - 0.5).max(0.0)), round_down((hi.x - 0.5).min(wf - 1.0)));
+                let (y0, y1) = (round_up((lo.y - 0.5).max(0.0)), round_down((hi.y - 0.5).min(hf - 1.0)));
+                let (x0, y0) = ((x0 + every - 1) / every * every, (y0 + every - 1) / every * every);
+                if x1 < x0 || y1 < y0 {
+                    continue;
+                }
+                let inv = 1.0 / area;
+                let holes = mat.albedo.filter(|_| mat.alpha_cut > 0.0).map(|tex| {
+                    let uv = ix.map(|i| mesh.uvs[i]);
+                    (tex, uv, Squeeze::of([uv[1] - uv[0], uv[2] - uv[0]], &s, inv, texels))
+                });
+                // How the weights of the first two corners change along a row.
+                let (d0, d1) = ((s[1].y - s[2].y) * inv, (s[2].y - s[0].y) * inv);
+                for py in (y0..=y1).step_by(self.every) {
+                    let fy = py as f32 + 0.5;
+                    let at0 = ((s[1].x - 0.5) * (s[2].y - fy) - (s[2].x - 0.5) * (s[1].y - fy)) * inv;
+                    let at1 = ((s[2].x - 0.5) * (s[0].y - fy) - (s[0].x - 0.5) * (s[2].y - fy)) * inv;
+                    for px in (x0..=x1).step_by(self.every) {
+                        let (b0, b1) = (at0 + d0 * px as f32, at1 + d1 * px as f32);
+                        let b2 = 1.0 - b0 - b1;
+                        if b0 < 0.0 || b1 < 0.0 || b2 < 0.0 {
+                            continue;
+                        }
+                        let z = b0 * s[0].z + b1 * s[1].z + b2 * s[2].z;
+                        let i = py as usize / self.every * kept + px as usize / self.every;
+                        if z <= self.px[i].z || self.layer.as_ref().is_some_and(|(at, reach)| (z - at[i]).abs() > *reach) {
+                            continue;
+                        }
+                        if let Some((tex, uv, squeeze)) = &holes
+                            && !squeeze.holds(tex, uv[0] * b0 + uv[1] * b1 + uv[2] * b2, mat.alpha_cut)
+                        {
+                            continue;
+                        }
+                        self.px[i].z = z;
+                        if front[i] == u32::MAX {
+                            hit.push(i as u32);
+                        }
+                        front[i] = t as u32;
+                    }
+                }
+            }
+
+            let hit = hit.into_iter().map(|i| (i, std::mem::replace(&mut front[i as usize], u32::MAX))).collect();
+            self.paint(hit, mesh, xf, tint, mat);
+        });
+    }
+
+    /// Works out the looks of pixels whose height is known, each given with the triangle that it shows.
+    pub fn paint(&mut self, mut hit: Vec<(u32, u32)>, mesh: &MeshData, xf: Mat4, tint: Vec3, mat: &BakeMaterial) {
+        let kept = self.w.div_ceil(self.every);
+        let to_px = self.projection() * Affine3A::from_mat4(xf);
+        let nrm = Mat3::from_mat4(xf).inverse().transpose();
+        let texels = mat.albedo.map(|t| t.texel_count() * (self.ss * self.ss) as f32);
+        // Samples of one pixel that show the same triangle share its looks, as on a GPU that smooths edges. Neighbours mostly show the
+        // same one too, so what holds for all of it is kept.
+        hit.sort_unstable();
+        let ss = self.ss;
+        // For every pixel of a row, the samples worked out so far.
+        let mut done: Vec<Vec<(u32, u32)>> = vec![Vec::new(); if ss > 1 { kept / ss } else { 0 }];
+        let mut row = usize::MAX;
+        let mut last: Option<(u32, Surface)> = None;
+        for (i, t) in hit {
+            let i = i as usize;
+            let (x, y) = (i % kept, i / kept);
+            let z = self.px[i].z;
+            if ss > 1 {
+                if y / ss != row {
+                    row = y / ss;
+                    done.iter_mut().for_each(Vec::clear);
+                }
+                if let Some((_, k)) = done[x / ss].iter().find(|d| d.0 == t) {
+                    self.px[i] = GSample { z, ..self.px[*k as usize] };
+                    continue;
+                }
+                done[x / ss].push((t, i as u32));
+            }
+            if last.as_ref().is_none_or(|l| l.0 != t) {
+                let ix = mesh.indices[t as usize * 3..][..3].try_into().map(|c: [u32; 3]| c.map(|i| i as usize)).unwrap();
+                let s = ix.map(|i| Vec3::from(to_px.transform_point3a(mesh.positions[i].into())));
+                last = Some((t, Surface::new(mesh, ix, s, &xf, &nrm, tint, texels, self.sky)));
+            }
+            let middle = Vec2::new((x * self.every) as f32 + 0.5, (y * self.every) as f32 + 0.5);
+            self.px[i] = last.as_ref().unwrap().1.look(middle, z, mat);
         }
+    }
+
+    /// Draws many solid meshes at once.
+    pub fn draw_many(&mut self, all: &[Piece]) {
+        let kept = self.w.div_ceil(self.every);
+        // Copies of the same mesh are one thing to a GPU.
+        let mut kinds: Vec<(Vec<usize>, Vec<Affine3A>)> = Vec::new();
+        let mut known = std::collections::HashMap::new();
+        for (i, p) in all.iter().enumerate() {
+            let k = *known.entry(std::ptr::from_ref(p.mesh)).or_insert_with(|| {
+                kinds.push(Default::default());
+                kinds.len() - 1
+            });
+            kinds[k].0.push(i);
+            kinds[k].1.push(Affine3A::from_mat4(p.xf));
+        }
+        let solid = all.iter().all(|a| a.mat.albedo.is_none() || a.mat.alpha_cut <= 0.0);
+        let parts: Vec<Part> = kinds.iter().map(|(which, places)| (all[which[0]].mesh, places)).map(|(m, places)| Part { positions: &m.positions, uvs: &[], indices: &m.indices, places, holes: None }).collect();
+        let view = View { to_px: self.projection(), size: [kept as u32, (self.px.len() / kept) as u32], every: self.every as u32, layer: self.layer.as_ref().map(|l| (&l.0[..], l.1)) };
+        let sky = self.sky;
+        if let Some(seen) = Some(()).filter(|()| solid).and_then(|()| crate::visible::draw(&parts, &view)) {
+            let mut hits = vec![Vec::new(); all.len()];
+            for (i, f) in seen.iter().enumerate() {
+                if f.part != u32::MAX && self.raise(i, f.z) {
+                    hits[kinds[f.part as usize].0[f.place as usize]].push((i as u32, f.triangle));
+                }
+            }
+            for (p, hit) in all.iter().zip(hits).filter(|h| !h.1.is_empty()) {
+                self.sky = p.sky.or(sky);
+                self.paint(hit, p.mesh, p.xf, p.tint, p.mat);
+            }
+        } else {
+            for p in all {
+                self.sky = p.sky.or(sky);
+                self.draw(p.mesh, None, p.xf, p.tint, p.mat);
+            }
+        }
+        self.sky = sky;
+    }
+
+    /// Puts in what is in front of everything so far, and tells whether it is.
+    pub fn raise(&mut self, i: usize, z: f32) -> bool {
+        let front = z > self.px[i].z;
+        if front {
+            self.px[i].z = z;
+        }
+        front
+    }
+
+    /// Which of the pixels of the whole view is the `i`-th of those kept.
+    pub fn whole(&self, i: usize) -> usize {
+        let kept = self.w.div_ceil(self.every);
+        i / kept * self.every * self.w + i % kept * self.every
     }
 
     /// Darken samples that sit behind nearby geometry (leaf-on-leaf occlusion a flat card cannot cast itself).
@@ -529,12 +752,14 @@ impl GBuffer {
             .collect();
         let z: Vec<f32> = self.px.iter().map(|p| p.z).collect();
         let (w, h) = (self.w as i32, self.h as i32);
-        for y in 0..h {
-            for x in 0..w {
+        // Once for each pixel, at the sample nearest to its middle that shows something.
+        let ss = self.ss as i32;
+        let mut order: Vec<(i32, i32)> = (0..ss * ss).map(|k| (k % ss, k / ss)).collect();
+        order.sort_by_key(|(x, y)| (2 * x + 1 - ss).pow(2) + (2 * y + 1 - ss).pow(2));
+        for by in (0..h).step_by(self.ss) {
+            for bx in (0..w).step_by(self.ss) {
+                let Some((x, y)) = order.iter().map(|(x, y)| (bx + x, by + y)).find(|(x, y)| z[(y * w + x) as usize].is_finite()) else { continue };
                 let i = (y * w + x) as usize;
-                if !z[i].is_finite() {
-                    continue;
-                }
                 let mut occ = 0.0;
                 for &(dx, dy) in &dirs {
                     let (nx, ny) = (x + dx, y + dy);
@@ -546,7 +771,9 @@ impl GBuffer {
                         occ += ((zn - z[i]) / radius_m).clamp(0.0, 1.0);
                     }
                 }
-                self.px[i].ao *= 1.0 - strength * (occ / dirs.len() as f32);
+                for (dx, dy) in &order {
+                    self.px[((by + dy) * w + bx + dx) as usize].ao *= 1.0 - strength * (occ / dirs.len() as f32);
+                }
             }
         }
     }
@@ -619,14 +846,13 @@ const NOTHING: Seen = Seen { z: f32::NEG_INFINITY, organ: u32::MAX, part: 0, tri
 ///
 /// Only pixel centres count, which is right on average however thin the needles are. Nothing but position is worked out,
 /// so this runs several times faster than [`GBuffer::draw`].
-pub fn plant_visibility(asset: &GeneratedAsset, center: Vec3, r: f32, frame: (Vec3, Vec3, Vec3), px: usize, foliage: bool) -> Vec<Seen> {
+pub fn plant_visibility(asset: &GeneratedAsset, parts: &[PrototypeMesh], center: Vec3, r: f32, frame: (Vec3, Vec3, Vec3), px: usize, foliage: bool) -> Vec<Seen> {
     let org = &asset.graph.organs;
     let (right, up, dir) = frame;
     let k = 0.5 * px as f32 / r;
     let turn = Mat3::from_cols(right * k, up * -k, dir).transpose();
     let to_px = Affine3A::from_mat3_translation(turn, Vec3::new(px as f32 * 0.5, px as f32 * 0.5, 0.0) - turn * center);
-    let reach: Vec<f32> = asset
-        .prototypes
+    let reach: Vec<f32> = parts
         .iter()
         .map(|p| [&p.wood, &p.foliage, &p.accent].iter().flat_map(|m| &m.positions).map(|q| q.length_squared()).fold(0.0, f32::max).sqrt())
         .collect();
@@ -659,6 +885,26 @@ pub fn plant_visibility(asset: &GeneratedAsset, center: Vec3, r: f32, frame: (Ve
             }
         }
     };
+    // Every copy of a part goes to the GPU at once.
+    let mut which: Vec<Vec<u32>> = vec![Vec::new(); parts.len()];
+    org.proto_id.iter().enumerate().for_each(|(i, k)| if let Some(w) = which.get_mut(k.0 as usize) { w.push(i as u32) });
+    let places: Vec<Vec<Affine3A>> = which.iter().map(|w| w.iter().map(|i| Affine3A::from_mat4(org.matrix(*i as usize))).collect()).collect();
+    let body = &asset.skeleton_mesh;
+    let mut all = vec![Part { positions: &body.positions, uvs: &[], indices: &body.indices, places: &[Affine3A::IDENTITY], holes: None }];
+    for (p, places) in parts.iter().zip(&places) {
+        all.extend([&p.wood, &p.foliage, &p.accent][..if foliage { 3 } else { 1 }].iter().map(|m| Part { positions: &m.positions, uvs: &[], indices: &m.indices, places, holes: None }));
+    }
+    if let Some(seen) = crate::visible::draw(&all, &View { to_px, size: [px as u32; 2], every: 1, layer: None }) {
+        let kinds = if foliage { 3 } else { 1 };
+        return seen
+            .into_iter()
+            .map(|f| match f.part {
+                u32::MAX => NOTHING,
+                0 => Seen { z: f.z, organ: u32::MAX, part: 0, triangle: f.triangle },
+                k => Seen { z: f.z, organ: which[(k as usize - 1) / kinds][f.place as usize], part: ((k as usize - 1) % kinds) as u8, triangle: f.triangle },
+            })
+            .collect();
+    }
     const PARTS: usize = 8;
     (0..PARTS)
         .into_par_iter()
@@ -669,7 +915,7 @@ pub fn plant_visibility(asset: &GeneratedAsset, center: Vec3, r: f32, frame: (Ve
             }
             for i in (slice..org.len()).step_by(PARTS) {
                 let id = org.proto_id[i].0 as usize;
-                let Some(p) = asset.prototypes.get(id) else { continue };
+                let Some(p) = parts.get(id) else { continue };
                 let margin = reach[id] * org.scale[i].max_element() * k;
                 let q = to_px.transform_point3(org.position[i]);
                 if q.x < -margin || q.y < -margin || q.x > px as f32 + margin || q.y > px as f32 + margin {
@@ -696,9 +942,9 @@ pub fn plant_visibility(asset: &GeneratedAsset, center: Vec3, r: f32, frame: (Ve
 }
 
 /// Share of a square frame that the whole plant covers.
-pub fn plant_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, dir: Vec3, px: usize, foliage: bool) -> f32 {
+pub fn plant_coverage(asset: &GeneratedAsset, parts: &[PrototypeMesh], center: Vec3, r: f32, dir: Vec3, px: usize, foliage: bool) -> f32 {
     let (right, up) = crate::cards::basis(dir);
-    let seen = plant_visibility(asset, center, r, (right, up, dir), px, foliage);
+    let seen = plant_visibility(asset, parts, center, r, (right, up, dir), px, foliage);
     seen.iter().filter(|s| s.z.is_finite()).count() as f32 / (px * px) as f32
 }
 

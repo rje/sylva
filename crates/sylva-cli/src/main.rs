@@ -417,6 +417,7 @@ fn schema_text() -> Result<String> {
 
 fn main() -> Result<()> {
     let cli = Cli::parse();
+    sylva_render::use_gpu();
     match cli.cmd {
         Cmd::Lodcheck { species, tex_res, strict, pictures } => {
             let recipes = if species.is_empty() {

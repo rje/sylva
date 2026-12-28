@@ -118,7 +118,11 @@ impl ImageBuf {
     /// The same for sRGB colour, averaged as light the way engines do it. Averaging the stored values darkens mips.
     pub fn generate_mip_chain_srgb(&self) -> Vec<ImageBuf> {
         let lut: Vec<f32> = (0..256).map(|v| srgb_eotf(v as f32 / 255.0)).collect();
-        self.mip_chain(|v| lut[v as usize], |v| (srgb_oetf(v) * 255.0).round() as u8)
+        // A step of the table is a fifth of a level where the curve is steepest.
+        const STEPS: usize = 1 << 14;
+        static BACK: std::sync::OnceLock<Vec<u8>> = std::sync::OnceLock::new();
+        let back = BACK.get_or_init(|| (0..=STEPS).map(|i| (srgb_oetf(i as f32 / STEPS as f32) * 255.0).round() as u8).collect());
+        self.mip_chain(|v| lut[v as usize], |v| back[((v * STEPS as f32 + 0.5) as usize).min(STEPS)])
     }
 
     fn mip_chain(&self, decode: impl Fn(u8) -> f32, encode: impl Fn(f32) -> u8) -> Vec<ImageBuf> {
@@ -163,7 +167,21 @@ impl ImageBuf {
     /// cutout foliage dissolve with distance, and scaling alpha for the texture as a whole gives everything to its dense parts:
     /// leaves swell while thin things like spines, needles and stems vanish.
     pub fn generate_mip_chain_cutout(&self, cutoff: f32) -> Vec<ImageBuf> {
-        let mut chain = self.generate_mip_chain_srgb();
+        self.spread_cutout(cutoff, self.generate_mip_chain_srgb())
+    }
+
+    /// The alpha of [`Self::generate_mip_chain_cutout`] alone; the smaller levels have no colour.
+    pub fn mips_of_cutout(&self) -> Vec<ImageBuf> {
+        let mut chain = vec![self.clone()];
+        let (mut w, mut h) = (self.width, self.height);
+        while w > 1 || h > 1 {
+            (w, h) = ((w / 2).max(1), (h / 2).max(1));
+            chain.push(ImageBuf::new(w, h));
+        }
+        self.spread_cutout(crate::ALPHA_CUTOFF, chain)
+    }
+
+    fn spread_cutout(&self, cutoff: f32, mut chain: Vec<ImageBuf>) -> Vec<ImageBuf> {
         let cut = (cutoff * 255.0).ceil() as u8;
         let (mut w, mut h) = (self.width as usize, self.height as usize);
         let mut cover: Vec<f32> = self.data.as_chunks::<4>().0.iter().map(|p| f32::from(u8::from(p[3] >= cut))).collect();

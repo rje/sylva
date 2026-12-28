@@ -1,7 +1,9 @@
 //! Shared `wgpu 30` PBR + Foliage SSS instanced renderer used by both
 //! `sylva render` (headless PNG contact sheets) and `sylva-studio` (live viewport).
 
-pub mod font;
+pub mod visible;
+pub use visible::use_gpu;
+mod font;
 pub mod lodcheck;
 mod look;
 pub mod pipeline;

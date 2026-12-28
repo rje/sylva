@@ -4,7 +4,7 @@
 //! of the surface, so each patch of the simple surface gets a straight-on picture of what really sits in a thin layer around it.
 
 use crate::light::Stage;
-use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuffer, OrthoView};
+use crate::raster::{dilate_tile, linear_to_srgb_u8, unorm_u8, BakeMaterial, GBuffer, OrthoView, Piece};
 use glam::{Mat3, Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use std::collections::HashMap;
@@ -78,6 +78,7 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
             gb.sky = Some(Vec4::W);
             gb.draw_body(&asset.skeleton_mesh, None, [mats[0], mats[2]]);
             let half = c.view.half + Vec2::splat(layer);
+            let mut pieces = Vec::new();
             for i in 0..org.len() {
                 let Some(p) = asset.prototypes.get(org.proto_id[i].0 as usize) else { continue };
                 let r = reach[org.proto_id[i].0 as usize] * org.scale[i].max_element();
@@ -86,11 +87,10 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
                     continue;
                 }
                 let tint = crate::cards::instance_tint(org.seasonal_tint[i]);
-                gb.sky = Some(org.sky.get(i).copied().unwrap_or(Vec4::W));
-                for (m, mat) in [&p.wood, &p.foliage, &p.accent].into_iter().zip(mats) {
-                    gb.draw(m, None, org.matrix(i), tint, mat);
-                }
+                let sky = Some(org.sky.get(i).copied().unwrap_or(Vec4::W));
+                pieces.extend([&p.wood, &p.foliage, &p.accent].into_iter().zip(mats).filter(|m| !m.0.is_empty()).map(|(mesh, mat)| Piece { mesh, xf: org.matrix(i), tint, mat, sky }));
             }
+            gb.draw_many(&pieces);
             (base, gb.resolve())
         })
         .collect();

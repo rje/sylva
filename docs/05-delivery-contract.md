@@ -83,7 +83,7 @@ The manifest names the glTF files in `gltf` since 2.1. For older folders, build 
 | `--style` | `nanite_realistic`, `realtime_cards`, `stylized_painterly`, `toon`, `low_poly`, `voxel` | Look of the plant |
 | `--gltf`, `--ktx2`, `--usdz`, `--reference` | | Add the files above |
 | `--force-impostor`, `--no-impostor` | | Override the automatic choice |
-| `--plant-only` | | Leaves out detail levels, impostor and stored shade. Takes seconds instead of a minute; enough for Unreal with Nanite. Not with `--target lod` |
+| `--plant-only` | | Leaves out detail levels, impostor and stored shade. Takes 1 to 2 seconds; enough for Unreal with Nanite. Not with `--target lod` |
 | `--check` | | Runs `usdchecker` on the result |
 
 Without an override, the recipe decides with `[lod] impostor`: `"always"`, `"never"`, or `"auto"`, the default, which writes one for

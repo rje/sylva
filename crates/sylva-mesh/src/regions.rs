@@ -5,7 +5,8 @@
 //! thin on, the level is then too bright or too dark, because its cards do not face the way the leaves they stand for do.
 
 use crate::impostor::cell_frame;
-use crate::light::{Lit, Shadows, STEP, Stage, luma, shade, sun_dir};
+use crate::shadow::Shadows;
+use crate::light::{Lit, Stage, luma, shade, sun_dir};
 use crate::raster::{GBuffer, GSample, OrthoView};
 use glam::{Vec2, Vec3, Vec4};
 use rayon::prelude::*;
@@ -20,7 +21,7 @@ pub(crate) const VIEWS: [(usize, usize); 7] = [(7, 3), (6, 5), (4, 7), (1, 5), (
 pub(crate) const SUNS: usize = 6;
 pub(crate) const LOOKS: usize = VIEWS.len() * SUNS;
 /// Texels across a view that are looked at.
-pub(crate) const WIDE: usize = 256;
+pub(crate) const WIDE: usize = 128;
 /// Regions with fewer texels than this in a view are left out of it.
 const FEWEST: f32 = 12.0;
 /// A look counts as this far off at most. The sun glinting on a coarse stem can double the light of one look, and dimming the
@@ -86,7 +87,7 @@ pub(crate) fn settle(out: &mut [Glow; REGIONS], wide: usize) {
 }
 
 /// Measures every region in every look, on a view `px` texels wide. `changes` tells which texels can be changed.
-pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), shadows: &Shadows, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Glows {
+pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), dark: &Shadows, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Glows {
     // The view has the size the level is really drawn at, or its textures would be read too coarsely. A part of its texels is enough.
     let step = (px / WIDE).max(1);
     let seen: Vec<GBuffer> = VIEWS
@@ -104,7 +105,6 @@ pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&
         .map(|look| {
             let (gb, sun) = (&seen[look / SUNS], sun_dir(look % SUNS));
             let mut out = [Glow::default(); REGIONS];
-            let mut shade_at = shadows.look(look);
             let wide = px.div_ceil(step);
             for (i, p) in gb.px.iter().enumerate() {
                 if !p.z.is_finite() {
@@ -112,8 +112,7 @@ pub(crate) fn measure(stage: &Stage, tall: [f32; 2], px: usize, draw: &(dyn Fn(&
                 }
                 let at = |i: usize| (((i * step) as f32 + 0.5) / px as f32 * 2.0 - 1.0) * stage.radius;
                 let q = stage.center + gb.view.right * at(i % wide) - gb.view.up * at(i / wide) + gb.view.fwd * p.z;
-                let from = q + p.surface * (STEP * stage.radius * p.surface.dot(sun).signum());
-                let arrives = if shade_at.next(from, sun) { 0.0 } else { 1.0 };
+                let arrives = dark.sun_on(q, p.surface, sun);
                 let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: arrives, sky: p.sky };
                 add(&mut out, stage, tall, q, &lit, gb.view.fwd, sun, p.surface.y.abs(), p.turned, changes(p), 1.0);
             }

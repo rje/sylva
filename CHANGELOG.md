@@ -2,15 +2,16 @@
 
 Versions are small and frequent. A release is a commit on `main` that passed the test suite, with what is still wrong written
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate; 1.0 does.
-Before 1.0, any release may change what a recipe grows into. The same version, recipe and seed always give the same files.
+Before 1.0, any release may change what a recipe grows into. The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there).
 
 ## 0.9.2 (not released yet)
 
-- Exports need less than half the computing time (measured on an oak and a fern). The far-away stand-in is no longer drawn for plants that are exported without it,
-  shade is found with fewer steps, and USD files are written in large blocks.
-
-- `sylva build <plant> --plant-only` exports just the plant, without detail levels, impostor and stored shade: 1 to 2 seconds instead of 14 to 63
-  for an oak, a pine and a fern with 1K textures. The oak was imported into Unreal this way and passes.
+- **A full export takes seconds.** An oak with all detail levels, its impostor and 1K textures: 5 seconds instead of 69 on the same laptop; a fern 3 instead of 18.
+  What a camera sees is now found on the GPU, for everything that is measured or baked. Without a GPU the processor does it, and the oak takes about 14 seconds.
+  Shade is no longer traced ray by ray: the stored share of the sky and the impostor's sun map come from one coarse grid of the plant's light, and brightness is compared with ordinary shadow maps.
+- **Same files, with one condition.** The plant itself is the same everywhere. Detail levels and impostors are the same on every run on one machine, but another GPU may round a few pixels
+  differently. With `SYLVA_CPU=1` they do not depend on the GPU.
+- `sylva build <plant> --plant-only` exports just the plant, without detail levels, impostor and stored shade, in 1 to 2 seconds. The oak was imported into Unreal this way and passes.
 - Plumes and flowers without leaves keep their stalks at a distance (pampas grass lost them).
 
 ## 0.9.1 (27 December 2026)

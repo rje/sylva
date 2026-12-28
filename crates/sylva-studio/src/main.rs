@@ -3564,6 +3564,7 @@ fn run_usdchecker_check(root_usda: &std::path::Path, usdz_path: Option<&std::pat
 
 fn main() -> Result<()> {
     let args = Args::parse();
+    sylva_render::use_gpu();
     let recipe = match &args.recipe {
         Some(p) => load_from_path_or_id(&p.to_string_lossy())?,
         None => load_builtin(&args.species)?,

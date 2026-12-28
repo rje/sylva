@@ -32,8 +32,12 @@ pub mod light;
 pub mod raster;
 mod simplify;
 mod skin;
+#[cfg(test)]
 mod rays;
 mod regions;
+mod crown;
+pub mod visible;
+mod shadow;
 mod sky;
 mod state;
 pub mod surfaces;

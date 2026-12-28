@@ -2,12 +2,11 @@
 
 use crate::impostor::cell_frame;
 use crate::raster::{plant_visibility, BakeMaterial, GBuffer, GSample, OrthoView};
-use crate::rays::{Caster, SunMaps};
-use glam::{Vec2, Vec3, Vec4};
+use crate::shadow::{Caster, Shadows};
+use glam::{Mat4, Vec2, Vec3, Vec4};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
-use std::sync::OnceLock;
-use sylva_core::GeneratedAsset;
+use sylva_core::{GeneratedAsset, PrototypeMesh};
 
 pub(crate) fn luma(c: Vec3) -> f32 {
     c.x * 0.2126 + c.y * 0.7152 + c.z * 0.0722
@@ -180,13 +179,6 @@ impl Tint {
     pub fn at(&self, normal: Vec3) -> Vec3 {
         (self.base + self.up * normal.y.abs()).clamp(Vec3::splat(0.6), Vec3::splat(1.6))
     }
-
-    /// Colours scaled by how far each surface faces up or down, for [`Tint::solve`].
-    pub fn upward(m: &sylva_core::MeshData) -> sylva_core::MeshData {
-        let mut m = m.clone();
-        m.colors.iter_mut().zip(&m.normals).for_each(|(c, n)| *c *= n.y.abs());
-        m
-    }
 }
 
 /// Directions to look from, as cells of the impostor grid: three level views and one from well above.
@@ -206,58 +198,6 @@ pub(crate) const LOOKS: [(usize, usize); 24] = {
 pub(crate) fn sun_dir(i: usize) -> Vec3 {
     let ((sa, ca), (se, ce)) = (SUNS[i].0.to_radians().sin_cos(), SUNS[i].1.to_radians().sin_cos());
     Vec3::new(ca * ce, se, sa * ce)
-}
-
-/// How far a point steps off its surface before it looks for the sun, as a share of the frame's radius. As far as the preview does in its shadow map.
-pub(crate) const STEP: f32 = 0.0005;
-
-/// Does anything keep the sun, which stands in this direction, from this point?
-pub(crate) type Blocked<'a> = &'a (dyn Fn(Vec3, Vec3) -> bool + Sync);
-
-/// The shade in every look, remembered from the first time it is asked for: rounds that change only colours and normals move no shadow.
-pub(crate) struct Shadows<'a> {
-    blocked: Blocked<'a>,
-    looks: Vec<OnceLock<Vec<u64>>>,
-}
-
-impl<'a> Shadows<'a> {
-    pub fn new(blocked: Blocked<'a>, looks: usize) -> Self {
-        Self { blocked, looks: (0..looks).map(|_| OnceLock::new()).collect() }
-    }
-
-    /// Goes through the points of one look, which must come in the same order each time.
-    pub fn look(&self, look: usize) -> Shade<'_> {
-        Shade { blocked: self.blocked, known: &self.looks[look], bits: Vec::new(), at: 0 }
-    }
-}
-
-pub(crate) struct Shade<'a> {
-    blocked: Blocked<'a>,
-    known: &'a OnceLock<Vec<u64>>,
-    bits: Vec<u64>,
-    at: usize,
-}
-
-impl Shade<'_> {
-    pub fn next(&mut self, from: Vec3, sun: Vec3) -> bool {
-        let (word, bit) = (self.at / 64, self.at % 64);
-        self.at += 1;
-        if let (Some(known), true) = (self.known.get(), self.bits.is_empty()) {
-            return known[word] >> bit & 1 == 1;
-        }
-        let dark = (self.blocked)(from, sun);
-        if bit == 0 {
-            self.bits.push(0);
-        }
-        self.bits[word] |= u64::from(dark) << bit;
-        dark
-    }
-}
-
-impl Drop for Shade<'_> {
-    fn drop(&mut self) {
-        let _ = self.known.set(std::mem::take(&mut self.bits));
-    }
 }
 
 /// Views, as cells of the impostor grid, and suns that tell how bright a thing looks on a screen: level and from high up, each
@@ -348,8 +288,9 @@ impl Stage {
     }
 
     /// Mean light towards the camera in every look, split as [`shade`] does. Light from wood all counts as the last part,
-    /// the one that does not change with the leaves.
-    pub fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), shadows: &Shadows) -> Vec<Sent> {
+    /// the one that does not change with the leaves. The second is the same with every colour that can change scaled by how far its
+    /// surface faces up or down, for [`Tint::solve`].
+    pub fn measure(&self, px: usize, view: &(dyn Fn(&mut GBuffer) + Sync), dark: &Shadows) -> (Vec<Sent>, Vec<Sent>) {
         // Drawn at full size, or its textures would be read too coarsely. For the mean a part of its texels is enough.
         let step = (px / crate::regions::WIDE).max(1);
         let views: Vec<GBuffer> = VIEWS
@@ -362,31 +303,34 @@ impl Stage {
             .collect();
         LOOKS
             .par_iter()
-            .enumerate()
-            .map(|(look, &(v, s))| {
-                let mut shade_at = shadows.look(look);
+            .map(|&(v, s)| {
                 let (gb, sun) = (&views[v], sun_dir(s));
-                let (mut sum, mut n) = (Sent::default(), 0.0f32);
+                let (mut sum, mut up, mut n) = (Sent::default(), Sent::default(), 0.0f32);
                 let wide = px.div_ceil(step);
                 for (i, p) in gb.px.iter().enumerate().filter(|p| p.1.z.is_finite()) {
                     let at = |i: usize| (((i * step) as f32 + 0.5) / px as f32 * 2.0 - 1.0) * self.radius;
                     let q = self.center + gb.view.right * at(i % wide) - gb.view.up * at(i / wide) + gb.view.fwd * p.z;
-                    let q = q + p.surface * (STEP * self.radius * p.surface.dot(sun).signum());
-                    let sun_in = if shade_at.next(q, sun) { 0.0 } else { 1.0 };
+                    let sun_in = dark.sun_on(q, p.surface, sun);
                     let lit = Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: sun_in, sky: p.sky };
                     let light = shade(&lit, gb.view.fwd, sun);
-                    sum.add(&if self.all_body || p.foliage > 0.5 { light } else { Sent { shine: light.total(), ..Default::default() } }, 1.0);
+                    let light = if self.all_body || p.foliage > 0.5 { light } else { Sent { shine: light.total(), ..Default::default() } };
+                    let y = p.surface.y.abs();
+                    sum.add(&light, 1.0);
+                    up.add(&Sent { reflected: light.reflected * y, through: light.through * y, ..light }, 1.0);
                     n += 1.0;
                 }
-                let mut mean = Sent::default();
-                mean.add(&sum, 1.0 / n.max(1.0));
-                mean
+                let mean = |s: Sent| {
+                    let mut m = Sent::default();
+                    m.add(&s, 1.0 / n.max(1.0));
+                    m
+                };
+                (mean(sum), mean(up))
             })
-            .collect()
+            .unzip()
     }
 
     /// Light towards the camera from every texel of a few looks: from what can be changed, and from the rest. NaN where nothing is.
-    pub fn texels(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), blocked: Blocked, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Texels {
+    pub fn texels(&self, px: usize, draw: &(dyn Fn(&mut GBuffer) + Sync), dark: &Shadows, changes: &(dyn Fn(&GSample) -> bool + Sync)) -> Texels {
         let looks = SCREEN
             .par_iter()
             .flat_map(|&(view, suns)| {
@@ -400,8 +344,7 @@ impl Stage {
                         }
                         let at = |i: usize| ((i as f32 + 0.5) / px as f32 * 2.0 - 1.0) * self.radius;
                         let q = self.center + gb.view.right * at(i % px) - gb.view.up * at(i / px) + gb.view.fwd * p.z;
-                        let q = q + p.surface * (STEP * self.radius * p.surface.dot(sun).signum());
-                        let sun_in = if blocked(q, sun) { 0.0 } else { 1.0 };
+                        let sun_in = dark.sun_on(q, p.surface, sun);
                         let light = shade(&Lit { albedo: p.albedo, normal: p.normal, ao: p.ao, rough: p.rough, sss: p.sss, foliage: p.foliage, sun: sun_in, sky: p.sky }, gb.view.fwd, sun);
                         let (own, shine) = (luma(light.reflected + light.through), luma(light.shine));
                         if changes(p) { [own, own * p.surface.y.abs(), shine] } else { [0.0, 0.0, own + shine] }
@@ -414,38 +357,43 @@ impl Stage {
     }
 
     /// The shade of these things under each of the suns.
-    pub fn shade<'a>(&self, casters: Vec<&'a dyn Caster>) -> SunMaps<'a> {
-        SunMaps::new(self.center, self.radius, &std::array::from_fn::<_, { SUNS.len() }, _>(sun_dir), casters)
+    pub fn shade(&self, casters: &[Caster]) -> Shadows {
+        Shadows::new(self.center, self.radius, &std::array::from_fn::<_, { SUNS.len() }, _>(sun_dir), casters)
     }
 
     /// Light from the plant itself, every twig in full. `mats` are wood, leaves, flowers and fruit.
-    pub fn plant(&self, asset: &GeneratedAsset, maps: &SunMaps, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<Vec3> {
-        self.measure(PLANT_PX, &self.draw_plant(asset, PLANT_PX, mats, foliage), &Shadows::new(&|p, sun| maps.blocks(p, sun), LOOKS.len())).iter().map(Sent::total).collect()
+    pub fn plant(&self, asset: &GeneratedAsset, parts: &[PrototypeMesh], dark: &Shadows, mats: [&BakeMaterial; 3], foliage: bool) -> Vec<Vec3> {
+        self.measure(PLANT_PX, &self.draw_plant(asset, parts, PLANT_PX, mats, foliage), dark).0.iter().map(Sent::total).collect()
     }
 
     /// Draws the plant itself into a frame `px` wide.
-    pub fn draw_plant<'a>(&'a self, asset: &'a GeneratedAsset, px: usize, mats: [&'a BakeMaterial<'a>; 3], foliage: bool) -> impl Fn(&mut GBuffer) + Sync + 'a {
+    pub fn draw_plant<'a>(&'a self, asset: &'a GeneratedAsset, parts: &'a [PrototypeMesh], px: usize, mats: [&'a BakeMaterial<'a>; 3], foliage: bool) -> impl Fn(&mut GBuffer) + Sync + 'a {
         let org = &asset.graph.organs;
         move |gb: &mut GBuffer| {
             let v = gb.view;
-            // Find the visible triangles first, then shade only those.
-            let mut parts: BTreeMap<(u32, u8), Vec<u32>> = BTreeMap::new();
-            for s in plant_visibility(asset, self.center, self.radius, (v.right, v.up, v.fwd), px, foliage).iter().filter(|s| s.z.is_finite()) {
-                parts.entry((s.organ, s.part)).or_default().push(s.triangle);
+            // What is in front says which triangle each pixel shows, so nothing has to be drawn again.
+            let front = plant_visibility(asset, parts, self.center, self.radius, (v.right, v.up, v.fwd), px, foliage);
+            let mut seen: BTreeMap<(u32, u8), Vec<(u32, u32)>> = BTreeMap::new();
+            for i in 0..gb.px.len() {
+                let s = &front[gb.whole(i)];
+                if s.z.is_finite() && gb.raise(i, s.z) {
+                    seen.entry((s.organ, s.part)).or_default().push((i as u32, s.triangle));
+                }
             }
-            for ((organ, part), mut tris) in parts {
-                tris.sort_unstable();
-                tris.dedup();
+            for ((organ, part), hit) in seen {
                 // Measured with the leaves on, so it says nothing about the bare tree.
                 gb.sky = foliage.then(|| org.sky.get(organ as usize).copied().unwrap_or(Vec4::W));
                 if organ == u32::MAX {
-                    gb.draw_body(&asset.skeleton_mesh, Some(&tris), [mats[0], mats[2]]);
+                    let body = &asset.skeleton_mesh;
+                    let (cover, wood) = hit.into_iter().partition(|(_, t)| body.mat_ids.get(body.indices[*t as usize * 3] as usize) == Some(&2));
+                    gb.paint(wood, body, Mat4::IDENTITY, Vec3::ONE, mats[0]);
+                    gb.paint(cover, body, Mat4::IDENTITY, Vec3::ONE, mats[2]);
                     continue;
                 }
                 let i = organ as usize;
-                let p = &asset.prototypes[org.proto_id[i].0 as usize];
+                let p = &parts[org.proto_id[i].0 as usize];
                 let tint = crate::cards::instance_tint(org.seasonal_tint[i]);
-                gb.draw([&p.wood, &p.foliage, &p.accent][part as usize], Some(&tris), org.matrix(i), tint, mats[part as usize]);
+                gb.paint(hit, [&p.wood, &p.foliage, &p.accent][part as usize], org.matrix(i), tint, mats[part as usize]);
             }
         }
     }

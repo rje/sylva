@@ -46,7 +46,7 @@ Aims for the `nanite` profile. The right column says what looks after each one t
 |---|---|
 | No cut-outs, all leaves are geometry | How it is built: the full plant has no cut-out material |
 | Normals agree with winding, no thin triangles, bark closed, nothing loose | Gate 4, which fails for some species |
-| Same bytes from the same recipe | Gate 3 |
+| Same bytes from the same recipe (detail levels and impostors: on the same GPU, or anywhere with `SYLVA_CPU=1`) | Gate 3 |
 | At most 65,000 placed parts, Unreal's limit | `cost_nanite.instances` in the manifest. Nothing refuses more |
 | Triangles, parts and memory | Reported in the manifest and by `sylva bench`. No limit |
 | Valid USD | `sylva build --check` runs `usdchecker` where it is installed |
