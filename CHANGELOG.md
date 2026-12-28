@@ -4,6 +4,10 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## Not released yet
+
+- Exports with 4K textures, the default size, take about 30% less processor time; the files are the same. The times given for 0.9.2 are for 1K textures: at 4K a birch takes about a minute.
+
 ## 1.0.0 (27 December 2026)
 
 The 60 main plants have now been drawn in Blender and in Unreal beside Sylva's own pictures. They match by eye, except the crowns of the world tree (thin, grey) and the stone pine

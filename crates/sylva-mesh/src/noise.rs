@@ -32,9 +32,17 @@ fn grad_dot(ix: i32, iy: i32, dx: f32, dy: f32, seed: u32) -> f32 {
     h = (h ^ (h >> 13)).wrapping_mul(1_274_126_177);
     h ^= h >> 16;
     // 16 uniform unit-circle gradients for silky isotropic Perlin noise (zero boxy grid bias!)
-    let ang = ((h & 15) as f32) * (TAU / 16.0);
-    ang.cos() * dx + ang.sin() * dy
+    let (cos, sin) = WAYS[(h & 15) as usize];
+    cos * dx + sin * dy
 }
+
+/// Cosine and sine of the 16 directions. Working them out for each pixel took most of the time of a 4K bark.
+static WAYS: std::sync::LazyLock<[(f32, f32); 16]> = std::sync::LazyLock::new(|| {
+    std::array::from_fn(|i| {
+        let ang = i as f32 * (TAU / 16.0);
+        (ang.cos(), ang.sin())
+    })
+});
 
 /// Seamless periodic 2D Gradient (Perlin) noise in `[0, 1]` wrapping across `[0, px) × [0, py)`.
 pub fn grad2_tile(x: f32, y: f32, px: i32, py: i32, seed: u32) -> f32 {
