@@ -1,6 +1,7 @@
 # Sylva plants in Unity
 
-**Not tested in Unity yet.** No editor was at hand when this was written. It was checked against Unity's documentation and the source of URP 17.4.
+Tested in Unity 6000.7.1 with URP 17.7 on a Mac: oak, spruce, birch, banana, sword fern, meadow grass, ivy, saguaro and fly agaric look as in Sylva.
+The full spruce and saguaro are 25 to 30% too dark in sunlight: their needles and spines are thinner than a dot of the shadow map. Their detail levels are right.
 
 Needs Unity 6000.4 or later, with URP and linear colour space.
 

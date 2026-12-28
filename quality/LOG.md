@@ -658,3 +658,10 @@ Fresh clone of the repository, release build. The six main plants, unless it say
 from behind a leaf was not a number where rounding made a cosine more than 1, and textures had no mip levels, which made the far cards of
 the saguaro up to 1.40 times too bright. With both repaired, and with shadows as sharp as in Sylva's own pictures, nine of nine runs pass: full plants of
 saguaro, fern, meadow grass and fly agaric, and detail level 0 of those and the oak, brightness 0.89 to 1.09. Not run: the full oak, the spruce, changes of level.
+
+**Unity, first runs** (27 December 2026, Unity 6000.7.1f1, URP 17.7, Metal, without a window, commit 35a53fd; `engines/unity/check.py`, plants with 1K textures). No repair was needed.
+Pass: english_oak, sword_fern, meadow_grass, amanita_mushroom, banana_plant, silver_birch. Outside the numbers: norway_spruce (full plant 0.70 of the brightness in the sun; detail level 0 a little thin from one side),
+saguaro_cactus (0.73), english_ivy (detail level 0 1.26 from one side). By eye all nine look like Sylva's pictures. The impostor is measured but not judged. Not looked at: changes of level, a scene with many plants.
+
+**Blender, all 60 main plants** (27 December 2026, 5.1.1): drawn and compared by eye; practically the same. Darkest at 0.87 to 0.89: bilberry, world_tree, common_hawthorn, giant_bamboo, olive_tree, red_osier_dogwood,
+forest_moss_cushion, white_water_lily. Pampas grass has a black disc at its far level.

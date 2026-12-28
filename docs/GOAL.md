@@ -36,7 +36,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - Gate 15: grass stretches 5.02% (limit 5%); leaves of oak and spruce shift by 1.5 and 1.1 pixels at a change of level (limit 1). Palms are worst among the others. Nobody has reviewed frame strips.
 - Gate 20 fails narrowly: 2, 1 and 2 of 18 pictures in the last three batches (27 December 2026), after a pass on the 26th.
 - Detail levels of oak, spruce, fern and saguaro are 1.1 to 1.35 times too bright in Blender.
-- The Unity importer has never been run. In Bevy plants stand still. No engine has drawn the compressed textures. In Unreal the impostor stands still, and the spruce's crown covers 0.83 of Sylva's (limit 0.90).
+- In Bevy and Unity plants stand still. In Unity the full spruce and saguaro are too dark in sunlight. No engine has drawn the compressed textures. In Unreal the impostor stands still, and the spruce's crown covers 0.83 of Sylva's (limit 0.90).
 - Species without a scan look simpler from close by.
 - A new way of growing needs Rust; most forms can be described in a recipe.
 - `nanite_alpha_masked_triangles: 0` in the manifest is fixed text. It is true by construction, but nothing counts.
@@ -52,9 +52,9 @@ In priority order:
 |---|---|---|
 | **Blender 5.1.1** | `/Applications/Blender.app` | Can be tested headless with `--background --python` |
 | **Unreal 5.7** | `/Users/rje/src/unreal/package_test` | 5.7.4 installed 23 December 2026. Runs Python and draws pictures without a window (`-RenderOffscreen -ExecCmds="py script.py"`) |
-| **Unity 6000.4.9f1** | `/Users/rje/src/unity/package_test` | **Editor not installed** |
+| **Unity 6000.7.1f1** | `/Applications/Unity/Hub/Editor` | Installed 27 December 2026. Imports and draws without a window (`engines/unity/check.py`) |
 
-For Unreal and Unity, build the importer, materials and an automated import test that runs with one command. Until an editor has run it, report the result as **NOT RUN**, never as a pass. The Unity editor is still missing.
+For Unreal and Unity, build the importer, materials and an automated import test that runs with one command. Until an editor has run it, report the result as **NOT RUN**, never as a pass.
 
 Unreal: `engines/unreal/sylva_import.py` saves a plant in the project with materials, Nanite, collision, impostor and wind (24 December 2026). `engines/unreal/check.py` tests the import in one command. It does not import the detail levels.
 

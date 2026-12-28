@@ -13,6 +13,9 @@ Before 1.0, any release may change what a recipe grows into. The same version, r
 - **Same files, with one condition.** The plant itself is the same everywhere. Detail levels and impostors are the same on every run on one machine, but another GPU may round a few pixels
   differently. With `SYLVA_CPU=1` they do not depend on the GPU.
 - `sylva build <plant> --plant-only` exports just the plant, without detail levels, impostor and stored shade, in 1 to 2 seconds. The oak was imported into Unreal this way and passes.
+- **Unity: the importer works.** Run for the first time, in Unity 6000.7.1 with URP: nine plants, from mushroom to spruce, look as in Sylva. The full spruce and saguaro are too dark in sunlight.
+- Compressed textures (`--ktx2`) take 40% of the time, for files 2 to 4% larger.
+- Blender: all 60 main plants were drawn and look as in Sylva.
 - Removed: the MCP servers, `sylva mcp` and `sylva-studio --mcp`. Agents use the same commands as everyone else; [how](docs/agents.md).
 - Plumes and flowers without leaves keep their stalks at a distance (pampas grass lost them).
 

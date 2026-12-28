@@ -780,7 +780,8 @@ triangles with Preserve Area. The impostor stands still there.
 | Detail levels, glTF, Blender 5.1.1 | Load. Grass and fly agaric pass. Oak, spruce, fern and saguaro come out 1.1 to 1.35 times too bright |
 | Full plant, USD, Unreal 5.7.4 | `check.py` passes for oak, saguaro, sword fern, meadow grass and fly agaric. The spruce fails: its outline is right, but it covers 0.82 of Sylva's area (limit 0.90) |
 | glTF files, Khronos validator | No errors. It does not check the three extensions |
-| Bevy, Unity, MAGE with 2.1 | **Not engine-tested** |
+| Full plant and detail level 0, glTF, Unity 6000.7.1 with URP | Nine species look as in Sylva: outline and coverage exact. In sunlight the full spruce and saguaro are at 0.70 and 0.73 of Sylva's brightness, the others at 0.92 to 1.09 |
+| Bevy, MAGE with 2.1 | **Not engine-tested** |
 | Detail levels in Unreal | **Not engine-tested** |
 | Impostor of section 10 | Unreal 5.7.4: oak and spruce, looked at from far and near; it stands still. Elsewhere **not engine-tested** |
 | Stored light through `sylva:sky` and `_SKY` | **Not engine-tested** |

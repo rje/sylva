@@ -354,7 +354,8 @@ Known flaws there: the spruce's crown covers 17% less than in Sylva's own pictur
 
 ## 8. Unity
 
-**Written but never run**: no editor was at hand. [engines/unity/README.md](../engines/unity/README.md) has the steps for Unity 6000.4 with URP.
+A package imports the glTF export as two prefabs: the detail levels with the impostor, and the whole plant with its twigs drawn instanced. Nine plants were compared in Unity 6000.7.1 with URP and
+look as in Sylva. [engines/unity/README.md](../engines/unity/README.md) has the steps and what is missing.
 
 ## 9. Other engines
 
@@ -382,7 +383,7 @@ nothing has to be simulated. `static = true` above the first table of a recipe i
 | Engine | |
 |---|---|
 | Unreal | The importer builds the motion into the materials. `sylva_import.wind(speed=9)` sets it for the open level; a game sets speed (m/s), direction and clock in the parameter collection `MPC_Sylva_Wind`. A material of your own gets the same motion from the function `MF_Sylva_Wind` |
-| Unity | See [its README](../engines/unity/README.md). Never run |
+| Unity | Plants stand still. The place for it is marked in the vertex shader |
 | Bevy | Plants stand still |
 | Blender and others | Plants stand still. Port the shader |
 
