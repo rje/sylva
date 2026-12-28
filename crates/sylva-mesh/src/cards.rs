@@ -620,6 +620,12 @@ fn plan_proto(pi: usize, proto: &PrototypeMesh, counts: [usize; 2]) -> Vec<CardJ
     for (nn, along) in [(n0, axis), (n1, axis), (axis, n0)].into_iter().take(if bent { 2 } else { 3 }) {
         jobs.push(job(2, f.clone(), w.clone(), a.clone(), fit_quad(&p, nn, Some(along)), 0.55));
     }
+    // A plume or flower without leaves has cards around its head only: its stalk needs its own.
+    if f.is_empty() && !a.is_empty() {
+        let (lo, hi) = p.iter().fold((Vec3::INFINITY, Vec3::NEG_INFINITY), |(l, h), q| (l.min(*q), h.max(*q)));
+        let bare: Vec<u32> = w.iter().copied().filter(|t| { let c = tri_centroid(&proto.wood, *t as usize); c.cmplt(lo).any() || c.cmpgt(hi).any() }).collect();
+        jobs.extend(stem_cards(&proto.wood, &bare, size).into_iter().map(|(t, q)| job(2, Vec::new(), t, Vec::new(), q, 0.55)));
+    }
     jobs
 }
 
@@ -1027,13 +1033,27 @@ pub(crate) fn body_share(asset: &GeneratedAsset, center: Vec3, r: f32) -> f32 {
 
 /// The same for the real plant.
 fn true_coverage(asset: &GeneratedAsset, center: Vec3, r: f32, px: usize, cards: bool, views: &[Vec3]) -> f32 {
-    let seen = |fwd: &Vec3| {
-        let fwd = fwd.normalize();
-        let (right, up) = basis(fwd);
-        let seen = crate::raster::plant_visibility(asset, center, r, (right, up, fwd), px, true);
-        seen.iter().filter(|s| s.z.is_finite() && (!cards || s.organ != u32::MAX)).count() as f32 / (px * px) as f32
-    };
-    views.iter().map(seen).sum::<f32>().max(1e-6)
+    (views.iter().map(|v| cover_plant(asset, center, r, px, cards, v).count()).sum::<usize>() as f32 / (px * px) as f32).max(1e-6)
+}
+
+/// Which pixels every twig in full covers. With `cards` the body covers nothing, but hides what is behind it.
+fn cover_plant(asset: &GeneratedAsset, center: Vec3, r: f32, px: usize, cards: bool, fwd: &Vec3) -> Cover {
+    const PARTS: usize = 6;
+    let fwd = fwd.normalize();
+    let (right, up) = basis(fwd);
+    let mut body = Cover::new(px, OrthoView { center, right, up, fwd, half: Vec2::splat(r) });
+    body.draw(&asset.skeleton_mesh, None, cards);
+    let org = &asset.graph.organs;
+    let slices = (0..PARTS).into_par_iter().map(|slice| {
+        let mut seen = body.clone();
+        for i in (slice..org.len()).step_by(PARTS) {
+            if let Some(p) = asset.prototypes.get(org.proto_id[i].0 as usize) {
+                [&p.wood, &p.foliage, &p.accent].into_iter().for_each(|m| seen.draw_at(m, org.matrix(i), None, false));
+            }
+        }
+        seen
+    });
+    slices.reduce_with(Cover::join).unwrap_or_else(|| body.clone())
 }
 
 /// How two coverages, from the side and from above, answer to the sizes of the upright and the level cards, all as logarithms.
@@ -1402,9 +1422,18 @@ pub fn build_card_lods(asset: &GeneratedAsset, recipe: Option<&SpeciesRecipe>, a
             add_cards(&mut full, &order, 0, usize::MAX, 1.0, 1.0);
             let (lo, hi) = full.bounds();
             frame = ((lo + hi) * 0.5, (hi - lo).length() * 0.5);
-            target = true_coverage(asset, frame.0, frame.1, 900, !crown, &SIDES);
-            high = true_coverage(asset, frame.0, frame.1, 900, !crown, &ABOVE);
-            near = [&SIDES[..], &ABOVE].map(|views| true_coverage(asset, frame.0, frame.1 * CLOSE, 900, !crown, views));
+            // Each view is drawn once: as a whole, and its middle for the nearest level.
+            const MIDDLE: usize = 900;
+            const WHOLE: usize = (MIDDLE as f32 / CLOSE) as usize;
+            let both = [&SIDES[..], &ABOVE].map(|views| {
+                let sums = views.iter().fold((0, 0), |(whole, middle), v| {
+                    let seen = cover_plant(asset, frame.0, frame.1, WHOLE, !crown, v);
+                    (whole + seen.count(), middle + seen.count_middle(MIDDLE))
+                });
+                [(sums.0, WHOLE), (sums.1, MIDDLE)].map(|(n, px)| (n as f32 / (px * px) as f32).max(1e-6))
+            });
+            (target, high) = (both[0][0], both[1][0]);
+            near = both.map(|b| b[1]);
         }
         // Texture minification changes alpha coverage, so solve at the size this level is actually seen: on a screen of
         // 1080 lines, with two samples across each.

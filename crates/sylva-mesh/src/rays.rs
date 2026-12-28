@@ -188,6 +188,10 @@ impl<'a> Solid<'a> {
     }
 }
 
+/// What blocked a ray last: a placed part, the body, or nothing yet.
+const BODY: u32 = u32::MAX - 1;
+pub(crate) const NOBODY: u32 = u32::MAX;
+
 /// The whole plant at full detail, each part stored once.
 pub(crate) struct Scene {
     body: Solid<'static>,
@@ -218,8 +222,34 @@ impl Scene {
         Self { body: Solid::new(&[&asset.skeleton_mesh]), parts, tree: Tree::new(&boxes), placed }
     }
 
+    #[cfg(test)]
     pub fn blocks(&self, from: Vec3, dir: Vec3) -> bool {
         self.within(from.into(), dir.into(), f32::INFINITY)
+    }
+
+    /// As `blocks`, but asks first what blocked the last ray this way, for one of a point close by: mostly it is in the way again.
+    /// `last` starts as `NOBODY`.
+    pub fn blocks_again(&self, from: Vec3, dir: Vec3, last: &mut u32) -> bool {
+        let (from, dir) = (Vec3A::from(from), Vec3A::from(dir));
+        let part = |i: u32| {
+            let (k, back) = &self.placed[i as usize];
+            self.parts[*k].within(back.transform_point3a(from), back.transform_vector3a(dir), f32::INFINITY)
+        };
+        let before = *last;
+        if before < BODY && part(before) || before == BODY && self.body.within(from, dir, f32::INFINITY) {
+            return true;
+        }
+        if before != BODY && self.body.within(from, dir, f32::INFINITY) {
+            *last = BODY;
+            return true;
+        }
+        self.tree.any(from, dir, f32::INFINITY, |i| {
+            let hit = i != before && part(i);
+            if hit {
+                *last = i;
+            }
+            hit
+        })
     }
 
     fn within(&self, from: Vec3A, dir: Vec3A, most: f32) -> bool {

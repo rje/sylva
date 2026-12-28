@@ -230,6 +230,7 @@ impl Squeeze {
 
 /// Only which pixels of a square view are covered: a `GBuffer` without looks. What covers a pixel first settles it, so
 /// that many layers cost little more than one.
+#[derive(Clone)]
 pub struct Cover {
     side: usize,
     /// Only every so many-th row and column is drawn and kept.
@@ -257,6 +258,18 @@ impl Cover {
     /// Number of pixels kept.
     pub fn pixels(&self) -> usize {
         self.depth.len()
+    }
+
+    /// Number of covered pixels in the square of `side` pixels in the middle.
+    pub fn count_middle(&self, side: usize) -> usize {
+        let from = (self.kept - side) / 2;
+        (from..from + side).map(|y| self.depth[y * self.kept + from..][..side].iter().filter(|z| **z == DONE).count()).sum()
+    }
+
+    /// Adds what `other`, a picture of the same view, covers.
+    pub fn join(mut self, other: Self) -> Self {
+        self.depth.iter_mut().zip(other.depth).filter(|(_, b)| *b == DONE).for_each(|(a, _)| *a = DONE);
+        self
     }
 
     /// Number of covered pixels.

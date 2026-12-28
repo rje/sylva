@@ -3,12 +3,14 @@
 //! Solid parts get a value at each point. Leaves and needles, of which there are millions, share a coarse grid that also knows from which
 //! side the light comes. Everything ends up on vertices and instances, so an engine gets the very numbers the preview uses.
 
-use crate::rays::Scene;
+use crate::rays::{NOBODY, Scene};
 use glam::{Affine3A, Mat3, Vec3, Vec4};
 use rayon::prelude::*;
 use sylva_core::{GeneratedAsset, MeshData};
 
 const RAYS: usize = 64;
+/// Points measured one after another, which share what blocked their rays last.
+const RUN: usize = 256;
 /// Cells along the longest side of the grid.
 const CELLS: f32 = 32.0;
 const SAMPLES: usize = 40_000;
@@ -27,13 +29,13 @@ fn sky() -> [(Vec3, f32); RAYS] {
 }
 
 /// Share of the light an open surface facing `n` would get that arrives at `p`.
-fn at_point(scene: &Scene, sky: &[(Vec3, f32)], p: Vec3, n: Vec3, step: f32) -> f32 {
+fn at_point(scene: &Scene, sky: &[(Vec3, f32)], p: Vec3, n: Vec3, step: f32, last: &mut [u32; RAYS]) -> f32 {
     let (mut got, mut all) = (0.0, 0.0);
-    for (d, light) in sky {
+    for ((d, light), last) in sky.iter().zip(last) {
         let w = light * d.dot(n);
         if w > 0.0 {
             all += w;
-            if !scene.blocks(p + n * step, *d) {
+            if !scene.blocks_again(p + n * step, *d, last) {
                 got += w;
             }
         }
@@ -50,11 +52,11 @@ struct Sides {
 
 impl Sides {
     /// `n` is the way the surface faces, or the opposite.
-    fn at(scene: &Scene, sky: &[(Vec3, f32)], p: Vec3, n: Vec3) -> Self {
+    fn at(scene: &Scene, sky: &[(Vec3, f32)], p: Vec3, n: Vec3, last: &mut [u32; RAYS]) -> Self {
         let mut s = Self::default();
-        for (d, light) in sky {
+        for ((d, light), last) in sky.iter().zip(last) {
             // Thinner than a needle, so a leaf does not shade itself but its neighbours do.
-            if !scene.blocks(p + *d * 2e-4, *d) {
+            if !scene.blocks_again(p + *d * 2e-4, *d, last) {
                 for k in 0..6 {
                     let w = (d[k / 2] * [1.0, -1.0][k % 2]).max(0.0);
                     s.light[k] += light * w;
@@ -127,7 +129,8 @@ impl Grid {
         let each = SAMPLES.div_ceil(org.len().max(1)).max(8);
         let points: Vec<Option<(usize, Sides)>> = (0..org.len() * each)
             .into_par_iter()
-            .map(|s| {
+            .with_min_len(each.min(RUN))
+            .map_init(|| [NOBODY; RAYS], |last, s| {
                 let i = s / each;
                 let (m, area) = parts.get(org.proto_id[i].0 as usize)?;
                 let mut rng = (s as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15);
@@ -146,7 +149,7 @@ impl Grid {
                 let q = t.map(|k| org.matrix(i).transform_point3(m.positions[k as usize]));
                 let (a, b) = (q[1] - q[0], q[2] - q[0]);
                 let p = q[0] + a * u + b * v;
-                Some((Self::index(lo, cell, n, p), Sides::at(scene, sky, p, a.cross(b).normalize_or(Vec3::Y))))
+                Some((Self::index(lo, cell, n, p), Sides::at(scene, sky, p, a.cross(b).normalize_or(Vec3::Y), last)))
             })
             .collect();
         let mut sums = vec![Sides::default(); n[0] * n[1] * n[2]];
@@ -236,9 +239,10 @@ pub(crate) fn measure(asset: &mut GeneratedAsset) -> Measured {
         let turn = Mat3::from(xf.matrix3).inverse().transpose();
         (0..m.positions.len())
             .into_par_iter()
-            .map(|i| {
+            .with_min_len(RUN)
+            .map_init(|| [NOBODY; RAYS], |last, i| {
                 let (p, n) = (xf.transform_point3(m.positions[i]), (turn * m.normals[i]).normalize_or(Vec3::Y));
-                (p, n, at_point(&scene, &sky, p, n, step))
+                (p, n, at_point(&scene, &sky, p, n, step, last))
             })
             .collect()
     };
@@ -365,10 +369,10 @@ mod tests {
         let sky = sky();
         // Straight up through a square roof one half-width away: the exact share of an evenly bright sky is 0.554.
         let even = sky.map(|(d, _)| (d, 1.0));
-        let open = at_point(&scene(&slab(1.0, 1.0)), &even, Vec3::ZERO, Vec3::Y, 1e-3);
+        let open = at_point(&scene(&slab(1.0, 1.0)), &even, Vec3::ZERO, Vec3::Y, 1e-3, &mut [NOBODY; RAYS]);
         assert!((open - (1.0 - 0.554)).abs() < 0.08, "{open}");
-        assert_eq!(at_point(&scene(&slab(-1.0, 1.0)), &sky, Vec3::ZERO, Vec3::Y, 1e-3), 1.0);
-        assert!(at_point(&scene(&slab(1.0, 1000.0)), &sky, Vec3::ZERO, Vec3::Y, 1e-3) < 0.01);
+        assert_eq!(at_point(&scene(&slab(-1.0, 1.0)), &sky, Vec3::ZERO, Vec3::Y, 1e-3, &mut [NOBODY; RAYS]), 1.0);
+        assert!(at_point(&scene(&slab(1.0, 1000.0)), &sky, Vec3::ZERO, Vec3::Y, 1e-3, &mut [NOBODY; RAYS]) < 0.01);
     }
 
     /// The stored light against rays, on the leaves a camera sees: front and back.
