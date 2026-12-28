@@ -1,7 +1,6 @@
 //! The `sylva` command.
 
 mod export;
-mod mcp;
 mod new;
 mod pack;
 mod reference;
@@ -305,11 +304,6 @@ enum Cmd {
         #[arg(long)]
         once: bool,
     },
-    /// Serve AI agents over stdin and stdout (Model Context Protocol).
-    Mcp {
-        /// The only folder it reads and writes files in.
-        folder: PathBuf,
-    },
     /// Measure time and memory of each species, each in a process of its own.
     Speed {
         /// Species IDs or recipe paths (default: every built-in recipe).
@@ -587,7 +581,6 @@ fn main() -> Result<()> {
             let shot = watch::Shot { view, size, tex_res, seed, age, state, patch, season: season.as_deref().map(parse_season).transpose()? };
             watch::run(&recipe, &out.unwrap_or_else(|| recipe.with_extension("png")), &shot, once)?;
         }
-        Cmd::Mcp { folder } => mcp::serve(&folder, std::io::stdin().lock(), std::io::stdout().lock())?,
         Cmd::Speed { species, tex_res, write, one } => {
             if one {
                 speed::one(&load_from_path_or_id(species.first().map_or("", String::as_str))?, tex_res)?;

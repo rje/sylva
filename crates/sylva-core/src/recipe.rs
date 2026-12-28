@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use std::sync::atomic::Ordering::Relaxed;
 use toml::Table;
 
-/// Shared foliage dimension & age bounds across TOML recipes, CLI, Quick/Graph Studio sliders, Python, and MCP.
+/// Shared foliage dimension & age bounds across TOML recipes, CLI, Quick/Graph Studio sliders and Python.
 pub const AGE_MIN: f32 = 0.25;
 pub const AGE_MAX: f32 = 1.50;
 pub const CANOPY_DENSITY_MIN: f32 = 0.10;

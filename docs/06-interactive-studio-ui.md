@@ -27,12 +27,10 @@ A window for looking at plants and changing their recipes.
 
 `--snapshot picture.png --mode quick|graph|fields|leaf_lab|sculpt|seed_carousel|usd_export` draws the window into a file, with `--level` and `--wind`.
 
-`--mcp` is an older server for AI agents. It edits one recipe in memory and may write anywhere on the disk. Use [`sylva mcp`](guide.md#14-letting-an-ai-agent-do-it).
-
 ## What is missing
 
 - Sliders that know the builder. Angle, apical, gravitropism and taper belong to older tree builders and change nothing on today's trees.
-- Two plants side by side. `sylva mcp` and `sylva lodcheck --pictures` make such pictures.
+- Two plants side by side. `sylva lodcheck --pictures` draws a plant beside its detail levels.
 - Picking a branch in the picture; drawing guide lines, volumes or cuts by hand. Cuts have a height slider only.
 - Curves over the length of a branch. The four curve widgets each set one number.
 - Panels that can be moved, file dialogs, dropping files onto the window.

@@ -82,11 +82,8 @@ sylva new downy_oak --from english_oak
 sylva watch downy_oak.toml
 sylva build downy_oak.toml --gltf</pre>
     <a class="btn" href="docs/guide.html">Read the guide</a></div>
-    <div><h3>With an AI agent</h3><p>Sylva has a built-in MCP server. The agent writes recipes, looks at the pictures, checks and exports, all inside one folder.</p>
-<pre style="color:#d6e6d4">claude mcp add sylva -- \
-  /path/to/sylva mcp /path/to/my-plants
-
-<s># then ask, for example:</s>
+    <div><h3>With an AI agent</h3><p>Recipes are text and pictures are files, so an agent with a shell uses the same commands as you: it writes recipes, looks at the pictures, checks and exports.</p>
+<pre style="color:#d6e6d4"><s># ask your agent, for example:</s>
 Make a downy oak, about 15 m tall and
 more open than the English oak. Show it
 to me in autumn, then export it

@@ -49,7 +49,7 @@ UE5.7 established the modern real-time target specification for high-density veg
 * **Procedural Vegetation Editor (PVE):** Node-graph authoring built on PCG that emits Nanite skeletal assemblies directly inside Unreal.
 * **Key Gaps Sylva Exploits:**
   * **Engine lock-in:** PVE only exists inside Unreal Engine. Assets cannot be authored headlessly in a lightweight standalone tool and shared cleanly across Houdini Solaris, `usdview`, Blender, Maya, custom `wgpu`/Bevy engines, and Unreal.
-  * **Specialized botanical depth:** Sylva can invest heavily in multi-species botanical algorithms (venation, phyllotaxis, fungi, succulents, vines, Synthetic Silviculture libraries) and pure-Rust CLI/batch/MCP pipelines that feed UE5.7 via standard USD schemas.
+  * **Specialized botanical depth:** Sylva can invest heavily in multi-species botanical algorithms (venation, phyllotaxis, fungi, succulents, vines, Synthetic Silviculture libraries) and pure-Rust CLI and batch pipelines that feed UE5.7 via standard USD schemas.
 
 ### 1.4 Comparison Matrix
 
@@ -64,7 +64,7 @@ UE5.7 established the modern real-time target specification for high-density veg
 | **Reactive Pruning / Sculpting** | Hand-drawing & node edit | **Yes (gardener scissors + regrowth)** | Graph edits | **Declarative edit ops on lineage-hashed graph** |
 | **Physics-Ready Skeletal Wind** | Hierarchical vertex / Pivot Painter | Basic wind | **Dynamic Wind (Nanite Skinning)** | **Dual bake: `UsdSkel` + `NaniteAssemblySkelBindingAPI` AND Pivot Painter 2.0** |
 | **OpenUSD Composition Arcs** | Flat-ish USD export | Basic USD export | UE USD schema consumer | **First-class layered `.usda`/`.usdc`/`.usdz` + optional `SdfDynamicFileFormat`** |
-| **Open Scriptable Recipes & MCP** | Closed `.spm` | **MCP built in** | Blueprint/PCG (UE only) | **Open TOML/JSON/USDA recipes + headless CLI + MCP** |
+| **Open Scriptable Recipes & MCP** | Closed `.spm` | **MCP built in** | Blueprint/PCG (UE only) | **Open TOML/JSON/USDA recipes + headless CLI** |
 
 ---
 

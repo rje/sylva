@@ -489,8 +489,7 @@ A window with sliders, every field of the recipe, undo, wind, detail levels, six
 
 ## 14. Letting an AI agent do it
 
-`sylva mcp <folder>` is a server for the Model Context Protocol, and everything else works from a shell too. [Sylva for AI agents](agents.md) has the set-up,
-the tools and what works well.
+Every command works without a window and reports mistakes as text. [Sylva for AI agents](agents.md) has the commands and what works well.
 
 ## 15. Known limits
 

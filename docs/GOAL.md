@@ -28,7 +28,7 @@ Confirm these before relying on them. If one is wrong, correct it here.
 - USD, glTF, collision capsules, compressed textures (`--ktx2`) and wind data are exported, described by `docs/05-delivery-contract.md` at `schema_version` 2.2.
 - Full plants of the six exemplars match Sylva's pictures in Blender. All six were photographed in Unreal; oak, spruce, fern and grass sway there.
 - No code names a species; a test looks for it.
-- `sylva new`, `sylva watch`, `sylva mcp`, `sylva speed` and [a guide](guide.md).
+- `sylva new`, `sylva watch`, `sylva speed` and [a guide](guide.md).
 
 **Broken or weak**
 - Gate 6: the owner accepted the exemplars' levels from pictures on 23 December 2026. At a glance (5 views) all six pass now, and six others with them. In a full run fern, meadow grass and fly agaric still miss narrowly. Ivy was not looked at again.
@@ -151,7 +151,7 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 ### J. Authoring
 - Studio: every recipe field editable, a preview that keeps up while dragging, reference photo beside the plant, side-by-side comparison, LOD and wind preview, undo, and only measured values in its status panel.
 - `sylva new <name> --from <species>`, a live-reloading `sylva watch`, and a guide that takes a newcomer from nothing to an exported plant.
-- MCP tools that let an AI agent create, render, compare and revise a species without help.
+- A command line and instructions that let an AI agent create, render, compare and revise a species without help.
 
 ### K. Speed and engineering
 - Report the time and memory for geometry, LODs, impostors and packs. Fix whatever makes iterating slow.
@@ -167,7 +167,7 @@ Also produce **parts for level building**: ground-cover patches that tile, leaf 
 3. **M3, delivery** (13 for the exemplars, 14, 15): glTF, collision, KTX2 and wind, working in Unreal and Blender.
 4. **M4, generality** (10, 12, and 4–7, 9 and 20 for all 34 existing species): remove special cases and build the parts system.
 5. **M5, breadth** (11): 60 species, then 150, with ages and game states.
-6. **M6, authoring and polish** (16–19): studio, guide, MCP, performance.
+6. **M6, authoring and polish** (16–19): studio, guide, instructions for agents, performance.
 7. **M7, final acceptance:** every gate again, from a fresh clone.
 
 If a gate is still red after two fundamentally different methods, you may start the next milestone, but list that gate first in every status message and retry it at the end of each milestone. Breadth may not start while any exemplar fails gates 4–7, 9 or 20.
@@ -190,7 +190,7 @@ If a gate is still red after two fundamentally different methods, you may start 
 | 8 | Bring the other 28 species to the bar, one family at a time, weakest first | Gates 4 to 7, 9 and 20 for all 34 |
 | 9 | A fresh agent makes 10 species from the docs alone | Gate 10 |
 | 10 | New species, one biome at a time, each biome shipped as a pack | Gate 11 at 60 species |
-| 11 | Studio, guide, MCP, honest docs, speed report | Gates 16 to 19 |
+| 11 | Studio, guide, honest docs, speed report | Gates 16 to 19 |
 | 12 | Everything again from a fresh clone | The final report |
 
 **Working unattended.** Keep to these when I am away:

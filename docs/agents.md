@@ -1,38 +1,9 @@
 # Sylva for AI agents
 
 Sylva is made to be driven by a program: plants are text files, every command works without a window, pictures come back as files, and the same recipe, seed and
-version always give the same plant. There are two ways in. Use the server if your agent speaks the Model Context Protocol, the command line if it has a shell.
+version always give the same plant. An agent with a shell needs nothing but the `sylva` command.
 
-## The server
-
-`sylva mcp <folder>` talks MCP over stdin and stdout. It reads and writes only in that folder, starts no other program and uses no network.
-
-For Claude Code:
-
-    claude mcp add sylva -- /path/to/sylva mcp /path/to/my-plants
-
-For agents that read their servers from JSON:
-
-```json
-{ "mcpServers": { "sylva": { "command": "/path/to/sylva", "args": ["mcp", "/path/to/my-plants"] } } }
-```
-
-| Tool | What it does |
-|---|---|
-| `list_species` | Lists the built-in species and the recipes in the folder |
-| `read_recipe` | Returns a recipe's text. Its comments explain the fields |
-| `new_recipe` | Makes a recipe from an existing one, with its own id and seed |
-| `write_recipe` | Saves a recipe. Refuses an invalid one and says which line is wrong. Keeps the version before |
-| `render` | Grows the plant and returns a picture |
-| `compare` | Puts two pictures or recipes side by side and measures how much they differ |
-| `check` | Looks for faults in the mesh or the detail levels |
-| `export` | Writes USD, and glTF and compressed textures if asked |
-
-Then ask for what you want: *"Make a downy oak, about 15 m tall and more open than the English oak. Show it to me in autumn, then export it for Unreal."*
-
-## The command line
-
-The loop is the same without the server:
+## The commands
 
     sylva list-species --json                                   # what there is
     sylva new downy_oak --from english_oak                      # writes downy_oak.toml
@@ -40,7 +11,9 @@ The loop is the same without the server:
     sylva watch downy_oak.toml --once --view leaf_0.5m          # one view, larger
     sylva build downy_oak.toml --gltf --tex-res 2048            # writes out/downy_oak/
 
-`watch` without `--once` runs until it is stopped. A mistake in the recipe is reported with its line and the names that are allowed there.
+People then only have to ask, for example: *"Make a downy oak, about 15 m tall and more open than the English oak. Show it to me in autumn, then export it for Unreal."*
+
+`sylva help` lists every command, and `sylva help <command>` its options. `watch` without `--once` runs until it is stopped. A mistake in the recipe is reported with its line and the names that are allowed there.
 `manifest.json` in the export says everything a program needs to know about it; [the delivery contract](05-delivery-contract.md) explains it.
 
 ## What works well
