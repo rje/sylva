@@ -14,6 +14,10 @@ Wind: plants move by the formula of docs/05-delivery-contract.md, section 12, in
 speed (m/s, averaged over minutes), the direction it blows to, and the clock; a game sets them there, `wind(speed=9)` does so for the open level.
 A material of your own gets the same motion from the function MF_Sylva_Wind. The flat stand-in for the distance stands still.
 
+Nanite Foliage: switch it on in the project's settings (r.Nanite.Foliage=True). Needles are so thin that Nanite loses them from some metres away unless it
+may turn them into voxels, and Unreal 5.7 moves voxels only with bones, not with a material. So a tree with needles gets each part twice: triangles that sway
+close by, voxels that stand still beyond. The motion fades out before that, at the tree's own height away from it.
+
 Needs the plugins Python Editor Script Plugin, Editor Scripting Utilities and USD Importer.
 """
 
@@ -29,7 +33,7 @@ ROOT = "/Game/Sylva"
 EDIT = unreal.MaterialEditingLibrary
 ASSETS = unreal.EditorAssetLibrary
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "4"  # Raise it when a shared material changes: projects then get the new one.
+VERSION = "6"  # Raise it when a shared material changes: projects then get the new one.
 # Material slot -> texture prefix. Point colours are stored relative to `tint_reference` in the manifest.
 KINDS = {"Bark": "bark", "Foliage": "leaf", "Accent": "accent"}
 MAPS = {"Albedo": ("albedo", "colour"), "Normal": ("normal", "normal"), "ORM": ("orm", "mask"), "Transmission": ("sss", "mask")}
@@ -41,6 +45,7 @@ ALONE = (-1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0)  # What is not a placed part: 
 IMPOSTOR_CODE = {"file": "sylva_impostor.hlsl", "start": "SylvaImpostor s;\n"}
 ENDLESS = 100_000_000  # Centimetres: a thousand kilometres.
 TRUNK, IMPOSTOR = "Trunk", "Impostor"  # The components that are not placed parts.
+FAR = "_Far"  # Ends the name of a part's second mesh, the one of voxels.
 WARM = unreal.LinearColor(0.95, 1.0, 0.45, 1)  # Light through a blade is yellower than its face.
 
 
@@ -100,7 +105,27 @@ def _join(*wires):
 
 def _texture_param(mat, name, y, sampler, default):
     return _node(mat, unreal.MaterialExpressionTextureSampleParameter2D, -900, y,
-                 parameter_name=name, sampler_type=sampler, texture=unreal.load_asset(default))
+                 parameter_name=name, sampler_type=sampler, texture=unreal.load_asset(default) if isinstance(default, str) else default)
+
+
+def _white():
+    """T_Sylva_White: what stands in for a mask until a plant brings its own. Unreal has none, and refuses a material whose texture is of another kind."""
+    name = "T_Sylva_White"
+    if ASSETS.does_asset_exist(f"{ROOT}/{name}"):
+        return ASSETS.load_asset(f"{ROOT}/{name}")
+    path = os.path.join(_temp(), name + ".tga")
+    with open(path, "wb") as f:
+        f.write(struct.pack("<3B5x4H2B", 0, 0, 2, 0, 0, 4, 4, 24, 0) + b"\xff" * 48)
+    task = unreal.AssetImportTask()
+    for key, value in (("filename", path), ("destination_path", ROOT), ("automated", True), ("replace_existing", True), ("save", False)):
+        task.set_editor_property(key, value)
+    unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
+    os.remove(path)
+    tex = task.get_objects()[0]
+    tex.set_editor_property("compression_settings", unreal.TextureCompressionSettings.TC_MASKS)
+    tex.set_editor_property("srgb", False)
+    ASSETS.save_loaded_asset(tex)
+    return tex
 
 
 def _usable(mat):
@@ -122,7 +147,7 @@ def master(kind):
     kinds = unreal.MaterialSamplerType
     albedo = _texture_param(mat, "Albedo", -400, kinds.SAMPLERTYPE_COLOR, "/Engine/EngineResources/DefaultTexture")
     normal = _texture_param(mat, "Normal", 0, kinds.SAMPLERTYPE_NORMAL, "/Engine/EngineMaterials/DefaultNormal")
-    orm = _texture_param(mat, "ORM", 300, kinds.SAMPLERTYPE_MASKS, "/Engine/EngineMaterials/DefaultNormal")
+    orm = _texture_param(mat, "ORM", 300, kinds.SAMPLERTYPE_MASKS, _white())
 
     # Point colours arrive encoded for display; the texture is linear by now.
     colour = _node(mat, unreal.MaterialExpressionVertexColor, -1300, -700)
@@ -144,7 +169,7 @@ def master(kind):
     EDIT.connect_material_property(orm, "R", prop.MP_AMBIENT_OCCLUSION)
     EDIT.connect_material_property(orm, "G", prop.MP_ROUGHNESS)
     if leaf:
-        sss = _texture_param(mat, "Transmission", 600, kinds.SAMPLERTYPE_MASKS, "/Engine/EngineMaterials/DefaultNormal")
+        sss = _texture_param(mat, "Transmission", 600, kinds.SAMPLERTYPE_MASKS, _white())
         EDIT.connect_material_property(_through(mat, base, "", sss, "R"), "", prop.MP_SUBSURFACE_COLOR)
     if petals:
         # Their light has the colour of the petal itself.
@@ -254,13 +279,17 @@ return normalize(float3(p.x, p.y, 1.0 - abs(p.x) - abs(p.y)));"""
     _join((*inputs["Way"], across, "Way"))
     placed = turn(across, "", turns.TRANSFORMSOURCE_INSTANCE, to.TRANSFORM_WORLD, 1000)
     inputs["Across"] = (turn(placed, "", turns.TRANSFORMSOURCE_WORLD, to.TRANSFORM_LOCAL, 1100), "")
+    inputs["Still"] = (_node(fn, unreal.MaterialExpressionScalarParameter, -1300, 1600, parameter_name="Still", default_value=0.0), "")
     inputs["Limbs"] = (_node(fn, unreal.MaterialExpressionTextureObjectParameter, -1300, 1700, parameter_name="Limbs",
                              sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_LINEAR_COLOR,
                              texture=_table("T_Sylva_Wind", ROOT, [0.0] * 4)), "")
     code = """
 if (Speed <= 0.0) return 0.0;
 w.Limbs = Limbs;
-float height = w.Row(0u).x;
+float height = w.Row(0u).x, away = length(Eye.xzy * 0.01 - float3(0.0, 0.5 * height, 0.0));
+// Beyond `Still` metres the parts are voxels, which no material moves: by then the whole plant has come to rest.
+float share = Still > 0.0 ? 1.0 - smoothstep(0.6 * Still, Still, away) : 1.0;
+if (share <= 0.0) return 0.0;
 w.dir = normalize(float3(Direction.x, 0.0, Direction.y) + float3(1e-6, 0.0, 0.0));
 w.speed = Speed;
 w.delay = dot(Actor, normalize(WorldDirection + float3(1e-6, 0.0, 0.0))) * 0.01 / max(Speed, 1.0);
@@ -269,7 +298,7 @@ int3 spot = int3(round(Actor));
 w.seed = asuint(spot.x) * 73856093u ^ asuint(spot.y) * 19349663u ^ asuint(spot.z) * 83492791u;
 float3 at = At.xzy * 0.01;
 // The plant's height as a share of the screen's.
-w.size = 0.5 * height * abs(ResolvedView.ViewToClip._m11) / max(length(Eye.xzy * 0.01 - float3(0.0, 0.5 * height, 0.0)), 0.001);
+w.size = 0.5 * height * abs(ResolvedView.ViewToClip._m11) / max(away, 0.001);
 // A view without perspective, such as the sun's, has no such size: its shadows show the whole motion.
 if (ResolvedView.ViewToClip._m33 > 0.5) w.size = 1.0;
 uint row = uint(round(Limb.x));
@@ -283,7 +312,7 @@ if (PartLimb >= 0.0)
     leaf = min(leaf * PartSize, 1.0);
 }
 float3 moved = w.Move(at, row, g, twig, leaf, normalize(Across.xzy), uint(round(Way.x)));
-return (moved - at).xzy * 100.0;"""
+return (moved - at).xzy * 100.0 * share;"""
     move = _custom(fn, -400, 500, code, 3, inputs, file="sylva_wind.hlsl", start="SylvaWind w;\n")
     _join(*((node, pin, move, key) for key, (node, pin) in inputs.items()))
     out = _node(fn, unreal.MaterialExpressionFunctionOutput, 200, 500, output_name="Offset")
@@ -383,12 +412,16 @@ def _instance(name, dest, parent):
     return inst
 
 
-def materials(folder):
-    """One material instance per kind of surface the plant has, and `Impostor` if there is one."""
+def materials(folder, still=0.0):
+    """One material instance per kind of surface the plant has, and `Impostor` if there is one. `still` is the answer of `_still`."""
     manifest = _manifest(folder)
     plant, dest = manifest["species_id"], _home(manifest)
     tex = _textures(folder, dest, _texture_names(manifest))
     limbs = _table(f"T_{plant}_Wind", dest, manifest["wind"]["rows"]) if _moves(manifest) else None
+    for kind in (*KINDS, "Petals"):
+        # A renewed wind function drops out of the materials that use it, also out of those that this plant does without.
+        if ASSETS.does_asset_exist(f"{ROOT}/M_Sylva_{kind}"):
+            master(kind)
     out = {}
     for kind, prefix in KINDS.items():
         if f"{prefix}_albedo" not in tex:
@@ -406,6 +439,7 @@ def materials(folder):
         if limbs:
             EDIT.set_material_instance_texture_parameter_value(inst, "Limbs", limbs)
             EDIT.set_material_instance_static_switch_parameter_value(inst, "Wind", True)
+            EDIT.set_material_instance_scalar_parameter_value(inst, "Still", still)
             own = inst.get_editor_property("base_property_overrides")
             own.set_editor_property("override_max_world_position_offset_displacement", True)
             own.set_editor_property("max_world_position_offset_displacement", _farthest(manifest))
@@ -664,7 +698,9 @@ def _meshes(path, dest):
     out = {}
     for name in ASSETS.list_assets(dest):
         mesh = unreal.load_asset(name)
-        about = mesh.get_asset_user_data_of_class(unreal.UsdMeshAssetUserData) if isinstance(mesh, unreal.StaticMesh) else None
+        # The voxel copies from last time name the same prims.
+        fresh = isinstance(mesh, unreal.StaticMesh) and not mesh.get_name().endswith(FAR)
+        about = mesh.get_asset_user_data_of_class(unreal.UsdMeshAssetUserData) if fresh else None
         for prim in about.prim_paths if about else ():
             out[str(prim)] = mesh
     return out
@@ -693,15 +729,43 @@ def _dress(mesh, made, how, moves):
         # A vertex halfway between two limbs is on neither.
         settings.set_editor_property("lerp_u_vs", not moves)
         editor.set_nanite_settings(mesh, settings, apply_changes=True)
+    return set(kinds.values())
 
 
-def _thin_parts(manifest):
-    """How Nanite keeps needles and blades that are thinner than a pixel, which it drops by default.
+def _foliage():
+    return unreal.SystemLibrary.get_console_variable_int_value("r.Nanite.Foliage") > 0
 
-    Voxels keep a crown full at any distance, but need "Nanite Foliage" (r.Nanite.Foliage) in the project's settings, and Unreal 5.7 does not move
-    them: a crown of voxels stands still while its trunk sways. So plants that move keep triangles, and those that remain are widened instead."""
-    foliage = unreal.SystemLibrary.get_console_variable_int_value("r.Nanite.Foliage") > 0
-    return unreal.NaniteShapePreservation.VOXELIZE if foliage and not _moves(manifest) else unreal.NaniteShapePreservation.PRESERVE_AREA
+
+def _still(folder, manifest):
+    """Metres from which a plant that sways stands still because its parts are voxels there, or 0 if it keeps its triangles.
+
+    Triangles that Nanite widens as it drops others ("Preserve Area") sway and hold up well for leaves and blades, but not for needles: those cover less
+    than a tenth of a pixel where the plant fills a screen of 1080 lines."""
+    from pxr import Usd, UsdGeom
+
+    if not _foliage() or not _moves(manifest):
+        return 0.0
+    found, stage = [], Usd.Stage.Open(os.path.join(os.path.abspath(folder), manifest["root_usda"]))
+    for prim in stage.Traverse():
+        if prim.GetName() == "Foliage" and prim.IsA(UsdGeom.Mesh):
+            values = [UsdGeom.Mesh(prim).GetPointsAttr().Get(), UsdGeom.Mesh(prim).GetFaceVertexIndicesAttr().Get()]
+            points, corners = (memoryview(v).tolist() if v else [] for v in values)
+            step = max(1, len(corners) // 1500)
+            for k in range(0, len(corners) // 3, step):
+                a, b, c = (points[corners[3 * k + i]] for i in range(3))
+                x, y, z = math.dist(a, b), math.dist(b, c), math.dist(c, a)
+                half = (x + y + z) / 2
+                area = 2 * math.sqrt(max(half * (half - x) * (half - y) * (half - z), 0.0))
+                if area > 0:
+                    found.append((area / max(x, y, z), area * step))
+    # The width that half of all the surface stays below.
+    found.sort()
+    half = sum(area for _, area in found) / 2
+    for width, area in found:
+        half -= area
+        if half <= 0:
+            return manifest["height_m"] if width * 1080 / manifest["height_m"] < 0.1 else 0.0
+    return 0.0
 
 
 def _ends(capsule):
@@ -760,12 +824,21 @@ def load(folder, thin_parts=None):
     """Saves the plant in the project and returns its Blueprint."""
     manifest = _manifest(folder)
     dest, plant = _home(manifest), manifest["species_id"]
-    made = materials(folder)
+    keep = unreal.NaniteShapePreservation
+    still = 0.0 if thin_parts else _still(folder, manifest)
+    made = materials(folder, still)
     path, placed = _prepared(folder, manifest)
     found = _meshes(path, dest)
-    how = thin_parts or _thin_parts(manifest)
+    how = thin_parts or (keep.VOXELIZE if _foliage() and not _moves(manifest) else keep.PRESERVE_AREA)
+    far = {}
     for mesh in set(found.values()):
-        _dress(mesh, made, how, _moves(manifest))
+        kinds = _dress(mesh, made, how, _moves(manifest))
+        if still and "Foliage" in kinds:
+            name = mesh.get_path_name().split(".")[0] + FAR
+            if ASSETS.does_asset_exist(name):
+                ASSETS.delete_asset(name)
+            far[mesh] = ASSETS.duplicate_asset(mesh.get_path_name(), name)
+            _dress(far[mesh], made, keep.VOXELIZE, True)
     trunk = next((m for p, m in found.items() if p.endswith("/TrunkAndBoughs")), None)
     if not trunk and not placed and len(found) == 1:
         trunk = next(iter(found.values()))  # Unreal gives a plant of one mesh the name of the whole.
@@ -802,7 +875,16 @@ def load(folder, thin_parts=None):
         elif prim.endswith("/TrunkAccent"):  # Snow, or the face of a sawn trunk.
             comp = show("TrunkAccent", mesh, [unreal.Transform()], ALONE)
         elif owner and placed[owner][0]:
-            comp = show(prim.rsplit("/", 1)[-1], mesh, *placed[owner])
+            label = prim.rsplit("/", 1)[-1]
+            comp = show(label, mesh, *placed[owner])
+            if mesh in far:
+                # Each part measures from its own middle, the wind from the plant's: no part may change while the plant still moves.
+                near = int(100 * (still + math.hypot(manifest["crown_radius_m"], manifest["height_m"] / 2)))
+                comp.set_cull_distances(near, near)
+                comp = show(label + FAR, far[mesh], *placed[owner])
+                comp.set_editor_property("evaluate_world_position_offset", False)
+                comp.set_editor_property("instance_min_draw_distance", near)
+                comp.set_cull_distances(ENDLESS, ENDLESS)
         elif owner:
             continue
         else:

@@ -246,3 +246,5 @@ Limits unchanged in all three.
   traced. The test of these maps against rays keeps its limit of 3% but leaves out surfaces that the sun hits at less than 12 degrees, as those get next to no
   light: 2.1% differ, 4.9% with them. The card test is unchanged in what it asks. New: light in the coarse grid must fade downward and be full above the plant, and
   the GPU must find the nearest triangle, the holes of a card and a thin layer just as they were set up.
+- **Gate 15 can pass (27 December 2026).** It always ended with "frame strips for reviewers: MISSING", though the owner had dropped them. The message is gone; limits and measurements are unchanged.
+- **Gate 14, stricter (27 December 2026):** a plant fails if one of its materials does not compile. Unreal then draws it in grey, and the check, which only compares outlines, had passed it.

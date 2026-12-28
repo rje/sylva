@@ -753,8 +753,9 @@ Motion fades with the plant's height on the screen, as a share of the screen's: 
 
 **In Unreal**, `sylva_import.py` builds this motion into the materials (`MF_Sylva_Wind`, World Position Offset); speed, direction and clock are in the parameter
 collection `MPC_Sylva_Wind`. Nanite keeps only 15 significant bits of a UV, too few for the leaf's 16, and mixes the UVs of neighbours when it simplifies. So the
-importer takes the numbers apart into three UV sets and switches that mixing off (`Lerp UVs`). Unreal does not move Nanite's voxels, so plants that move keep
-triangles with Preserve Area. The impostor stands still there.
+importer takes the numbers apart into three UV sets and switches that mixing off (`Lerp UVs`). Unreal 5.7 moves Nanite's voxels only with bones, not with a material, so plants that move keep
+triangles with Preserve Area. That fails for needles, which cover less than a tenth of a pixel where the plant fills the screen: such plants get each part twice where the project has Nanite Foliage
+switched on, triangles near by and voxels beyond. Their motion fades out between 0.6 and 1 times the plant's height away from its middle, before any part changes. The impostor stands still there.
 
 `windWeight`, `windPhase`, `wind_sway_recommended` and the bones are older and do not describe the same motion. A vertex moved by its weight alone leaves the part it hangs on.
 
@@ -777,8 +778,8 @@ triangles with Preserve Area. The impostor stands still there.
 | What | State |
 |---|---|
 | Full plant, glTF, Blender 5.1.1 | Confirmed on six species: outline, coverage, brightness |
-| Detail levels, glTF, Blender 5.1.1 | Load. Grass and fly agaric pass. Oak, spruce, fern and saguaro come out 1.1 to 1.35 times too bright |
-| Full plant, USD, Unreal 5.7.4 | `check.py` passes for oak, saguaro, sword fern, meadow grass and fly agaric. The spruce fails: its outline is right, but it covers 0.82 of Sylva's area (limit 0.90) |
+| Detail levels, glTF, Blender 5.1.1 | Load. Outline and coverage within 7%. Brightness of oak, spruce, fern and saguaro 0.83 to 1.28, from three sides |
+| Full plant, USD, Unreal 5.7.4 | All 60 main plants drawn and compared by eye. `check.py` passes for oak, spruce, bald cypress, saguaro, sword fern, meadow grass and fly agaric |
 | glTF files, Khronos validator | No errors. It does not check the three extensions |
 | Full plant and detail level 0, glTF, Unity 6000.7.1 with URP | Nine species look as in Sylva: outline and coverage exact. In sunlight the full spruce and saguaro are at 0.70 and 0.73 of Sylva's brightness, the others at 0.92 to 1.09 |
 | Bevy, MAGE with 2.1 | **Not engine-tested** |
@@ -786,7 +787,7 @@ triangles with Preserve Area. The impostor stands still there.
 | Impostor of section 10 | Unreal 5.7.4: oak and spruce, looked at from far and near; it stands still. Elsewhere **not engine-tested** |
 | Stored light through `sylva:sky` and `_SKY` | **Not engine-tested** |
 | KTX2 | **Not engine-tested** |
-| Collision, wind | Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway. Elsewhere **not engine-tested** |
+| Collision, wind | Unreal 5.7.4: capsules arrive (not tried with a player); oak, spruce, fern and grass sway, the spruce only near by. Elsewhere **not engine-tested** |
 | Bones, seasons | **Not engine-tested** |
 | Light through petals | **Not engine-tested**. The Unreal importer reads `accent_through` and gives petals a material of their own (26 December 2026), written without Unreal at hand and never run there.|
 | `--target ue5.7`: assembly and skinning | **Not engine-tested** |

@@ -313,7 +313,7 @@ sylva_import.load("/path/to/sylva/out/downy_oak/downy_oak_full.gltf")
 ```
 
 File > Import > glTF works too, but leaves out the light that passes through leaves and the shade of colour of each twig. The full plant of a large tree has tens of
-millions of triangles, drawn as instances. Use `downy_oak.gltf` if that is too much; its levels came out up to 1.35 times too bright in Blender.
+millions of triangles, drawn as instances. Use `downy_oak.gltf` if that is too much; from some sides its levels come out up to 1.28 times too bright in Blender.
 
 To compare the import with Sylva's pictures, build with `--gltf --reference` and run:
 
@@ -350,7 +350,8 @@ does this without a window, in a project of its own, and compares pictures (buil
 each plant whether it `works`, is `flawed` (usable, and what it misses) or `fails`. Plants that are already in are skipped, so a stopped batch can be started again, and `add` stops by itself
 below 13 GB of free disk. `map` puts all of them in rows on one map, each with its name.
 
-Known flaws there: the spruce's crown covers 17% less than in Sylva's own picture, and the flat stand-in for the distance does not move.
+**Switch on Nanite Foliage** in the project's settings (Rendering, Nanite; `r.Nanite.Foliage=True`) before you import. Without it conifers lose needles from some metres away. With it they are full at any
+distance, but sway only up to about their own height away, because Unreal does not move voxels with a material. Leafy plants, palms and grasses sway at any distance. The flat stand-in does not move.
 
 ## 8. Unity
 
@@ -504,4 +505,4 @@ Every command works without a window and reports mistakes as text. [Sylva for AI
 - Growing conditions such as wind-swept, browsed or pollarded do not exist, nor do burnt, broken or harvested plants. The states there are have limits of their own: see [section 12](#stump-felled-dead-snowy).
 - Packs share no texture atlases, and no engine importer reads `pack.json` yet: import its folders one by one.
 - A tree at `--tex-res 4096` takes over 100 MB on disk.
-- Tested in engines: Blender, Unreal and Bevy, each with a few plants. Nothing else. See section 13 of the contract.
+- Tested in engines: Blender and Unreal with the 60 main plants, Unity and Bevy with a few. Nothing else. See section 13 of the contract.

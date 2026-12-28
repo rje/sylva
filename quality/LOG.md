@@ -665,3 +665,12 @@ saguaro_cactus (0.73), english_ivy (detail level 0 1.26 from one side). By eye a
 
 **Blender, all 60 main plants** (27 December 2026, 5.1.1): drawn and compared by eye; practically the same. Darkest at 0.87 to 0.89: bilberry, world_tree, common_hawthorn, giant_bamboo, olive_tree, red_osier_dogwood,
 forest_moss_cushion, white_water_lily. Pampas grass has a black disc at its far level.
+
+**Fewer tests, 182 to 178** (27 December 2026): the four tests of the MCP server went with the server, which the owner did not want.
+
+**Detail levels in Blender again** (27 December 2026, 5.1.1, commit 0ac04bc): sword_fern, english_oak, norway_spruce and saguaro_cactus pass from three sides each; brightness 0.98 1.18 0.99, 0.95 1.12 0.97, 0.93 1.28 1.02 and 1.02 0.83 1.09.
+
+**Gate 6 from all 85 views, six exemplars** (27 December 2026, commit 0ac04bc): fails, 19 of 30 rows inside, 24 of 24 changes of level pass. See `KNOWN_FLAWS.md`.
+
+**Unreal, needles** (27 December 2026, 5.7.4): Nanite Foliage's voxels against Preserve Area, coverage from three sides. norway_spruce 0.85 0.86 0.88 before, 1.02 1.02 1.01 after; bald_cypress 1.07 1.07 0.96 after; english_oak is the same
+either way (0.98). With voxels and wind the trunk swayed out of its standing crown, hence two meshes for each part and wind that fades out first. Looked at in 14 m/s from 50 m (still, whole) and 17 m (crown and trunk lean together).

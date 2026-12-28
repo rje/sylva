@@ -51,7 +51,7 @@ def structure(actor, manifest, importer):
     problems, placed = [], 0
     for comp in importer.meshes(actor):
         mesh = comp.static_mesh if isinstance(comp, unreal.StaticMeshComponent) else None
-        if isinstance(comp, unreal.InstancedStaticMeshComponent) and comp.get_name() not in (importer.TRUNK, importer.IMPOSTOR):
+        if isinstance(comp, unreal.InstancedStaticMeshComponent) and comp.get_name() not in (importer.TRUNK, importer.IMPOSTOR) and not comp.get_name().endswith(importer.FAR):
             placed += comp.get_instance_count()
         names = [m.get_name() if m else "none" for m in comp.get_materials()]
         if not all(n.startswith("MI_" + manifest["species_id"]) for n in names):

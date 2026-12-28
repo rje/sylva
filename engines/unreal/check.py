@@ -179,10 +179,18 @@ def height_slack(tall):
     return max(0.01, 0.01 / tall)
 
 
-def compare(folder):
+def grey(folder, log):
+    """What Unreal draws in its grey stand-in material, because a material of the plant does not compile."""
+    names = [line.split(".uasset")[0].rsplit("/", 1)[-1] for line in Path(log).read_text(errors="replace").splitlines() if "Failed to compile Material" in line]
+    species = json.loads((folder / "manifest.json").read_text())["species_id"]
+    return [f"material {n} does not compile" for n in sorted(set(names)) if n.startswith((f"MI_{species}_", "M_Sylva_"))]
+
+
+def compare(folder, log=None):
     """Judges what the editor left in the folder, prints the line and writes the result back."""
     done = folder / "reference/unreal.json"
     r = json.loads(done.read_text())
+    r["problems"] += grey(folder, log) if log else []
     doc, views = json.loads((folder / "reference/views.json").read_text()), []
     todo = [(folder / f"reference/unreal_{k}_{over}.f32", doc["size"] * over, doc["size"]) for k in range(len(doc["views"])) for over in r["over"]]
     with concurrent.futures.ProcessPoolExecutor(4) as pool:
@@ -214,7 +222,7 @@ def check(folder):
     log = folder / "reference/unreal.log"
     why = run_editor([folder], log)
     if (folder / "reference/unreal.json").exists():
-        return compare(folder)
+        return compare(folder, log)
     if why.startswith("less than"):
         print(f"IMPORT NOT RUN {folder.name}: {why}")
     else:
@@ -227,15 +235,16 @@ def look(folders):
     folders = [f for f in (Path(f).resolve() for f in folders) if ready(f) is None]
     if not folders:
         return False
-    good, begun = [], [time.time()]
+    good, begun, log = [], [time.time()], folders[0] / "reference/unreal.log"
 
     def each(folder):
         r = json.loads((folder / "reference/unreal.json").read_text())
+        r["problems"] += grey(folder, log)
         good.append(not r["problems"])
         print(f"IMPORT {'DRAWN' if good[-1] else 'FAIL'} {folder.name}: {r['instances']} parts placed, {time.time() - begun[0]:.0f} s" + "".join(f"; {p}" for p in r["problems"]), flush=True)
         begun[0] = time.time()
 
-    why = run_editor(folders, folders[0] / "reference/unreal.log", {"SYLVA_LOOK": "1"}, each)
+    why = run_editor(folders, log, {"SYLVA_LOOK": "1"}, each)
     if why:
         print(f"IMPORT NOT RUN for {len(folders) - len(good)} plants: {why}")
     return not why and all(good)

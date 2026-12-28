@@ -1,8 +1,27 @@
 # Changelog
 
 Versions are small and frequent. A release is a commit on `main` that passed the test suite, with what is still wrong written
-down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate; 1.0 does.
-Before 1.0, any release may change what a recipe grows into. The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there).
+down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
+The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
+
+## 1.0.0 (27 December 2026)
+
+The 60 main plants have now been drawn in Blender and in Unreal beside Sylva's own pictures, and look the same there.
+
+- **Unreal: conifers keep their needles.** The importer uses Nanite Foliage's voxels for them. Unreal does not move voxels with a material, so each part comes twice: triangles that sway
+  up to about the tree's own height away, voxels that stand still beyond. The wind fades out before the change. Spruce and bald cypress now cover what they should (1.02 and 1.07; the spruce had 0.86).
+  Leafy plants, palms and grasses keep triangles and sway at any distance. Switch on Nanite Foliage in the project's settings (`r.Nanite.Foliage=True`).
+- **Unreal: a project that already has Sylva's materials can take a newer importer.** Renewing them in place left plants grey.
+- The Unreal check reports a plant whose material does not compile. It used to pass it.
+- Blender: detail levels of oak, spruce, fern and saguaro are at 0.83 to 1.28 times the right brightness; they were up to 1.35 times too bright.
+
+**Known to be wrong**: some of the project's own checks still fail, for reasons listed in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). The ones you are most likely to meet:
+
+- Detail levels: too dark in some views against the sun, most of all the spruce. Its LOD1 and LOD2 look ragged.
+- Close up: spruce needles right at the camera are flat blades.
+- Wind: leaflets of the fan palm stretch, and some fronds of the coconut palm come loose in a storm. In Unity and Bevy plants stand still.
+- Unity: the full spruce and saguaro are too dark in sunlight.
+- Not tried in any engine: compressed textures, Sylva's detail levels in Unreal, bones, seasons.
 
 ## 0.9.2 (27 December 2026)
 

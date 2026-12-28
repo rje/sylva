@@ -4,13 +4,13 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 
 ## Main plants
 - **English oak, Norway spruce, wind:** when the detail level changes, some leaves move by up to 1.5 pixels (oak) and 1.1 (spruce) in the most extreme pose (limit 1). Skipped test: `wind_faults_planted_in_real_plants_are_caught`.
-- **Meadow grass, wind:** blades stretch by 5.02% in the most extreme pose (limit 5%). **Common reed:** 5.88%.
+- **Common reed, wind:** blades stretch by 5.88% in the most extreme pose (limit 5%).
 - **Norway spruce, light:** lit from behind, the light stored in its needles is up to 31% off (limit 25%). Skipped test: `stored_light_matches_rays_where_a_camera_looks`.
 - **Norway spruce, detail levels:** the boughs of LOD1 and LOD2 are ragged and lose their drooping layers. Against the sun some of their cards flash pale grey as a whole.
 - **Norway spruce, close up:** needles within a few centimetres of the camera show that they are made of a few flat faces, and the bark of thin twigs is stretched along them. **Saguaro, close up:** where one rib stands in front of the next with bark on the one and green skin on the other, the edge reads as a seam. Gate 20 is red for these two.
 - **Saguaro, detail levels:** the far levels look speckled.
 - **Impostors:** up to 32% too bright seen from above.
-- **Sword fern, meadow grass, fly agaric, detail levels:** in 1 to 3 of 85 views a level is just too bright (fern LOD0 to LOD2 1.12, meadow grass impostor 1.12, fly agaric impostor 1.16; limit 1.10). A full run of gate 6 is red for them.
+- **Main plants, detail levels from all 85 views** (gate 6, 27 December 2026; brightness limit 0.90 to 1.10): too dark with the sun behind them, `sword_fern` in 5 to 11 views (worst 0.85), `norway_spruce` in 8 to 35 (0.81), the oak's LOD3 in 2 (0.88). Impostors, worst view: fern 0.76, spruce 0.75, meadow grass 0.81. Fly agaric and saguaro hold. No change of level jumps out in the camera moves.
 
 ## Other plants
 - **Limbs with a visible foot on the far side of the trunk:** `world_tree` (76 cm on a trunk 22 m thick, 90 m up, 4 of 36 plants), `twisted_hollow_tree` (15 mm, 1 of 36), `live_oak` (6 cm, 2 of 36), `jacaranda` (7 cm, 1 of 36), `olive_tree` (3 cm, 1 of 36), `baobab` (20 cm), `rain_tree` (7 cm) and `kauri_tree` (2 cm; 2 of 36 each). Close up the last three look like ordinary forks.
@@ -28,4 +28,4 @@ What is wrong, shipped anyway, and why that is all right for now. One line each.
 - **Pampas grass in Blender:** the far level shows a black disc under the leaves (brightness 0.73).
 - **Unity:** the full `norway_spruce` and `saguaro_cactus` are at 0.70 and 0.73 of Sylva's brightness in sunlight, because needles and spines thinner than a dot of the shadow map cast shadows that are too wide.
   Detail level 0 of `english_ivy` is 1.26 times too bright where light grazes the wall. The impostors are up to 1.27 times too bright or too dark (0.77, `banana_plant`), measured far larger than they are meant to be drawn.
-- **Unreal, needles:** `norway_spruce`, `scots_pine` and above all `bald_cypress` come out thin and dark, so that bare twigs show.
+- **Unreal, wind:** plants with needles stand still beyond about their own height, because they are voxels there and Unreal 5.7 moves those only with bones. Without Nanite Foliage in the project they keep swaying but look thin.

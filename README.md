@@ -3,7 +3,7 @@
 Sylva grows plants for games. You describe a species in a text file, and it makes the plant: geometry, textures, detail levels, an impostor, collision and wind data.
 It writes OpenUSD and glTF. It is written in Rust, without C or C++ of its own.
 
-**Version 0.9.2**, not finished; [the changelog](CHANGELOG.md) says what is missing for 1.0. 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
+**Version 1.0.0** ([changes](CHANGELOG.md)). 533 species are built in. Six of them have had most of the work; most of the others are first versions. Some of the project's own checks fail; [what has been checked](#what-has-been-checked) says which.
 
 **[Project page and gallery of all plants](https://rje.github.io/sylva/)** · **[Downloads for Windows, Mac and Linux](https://github.com/rje/sylva/releases)**
 
@@ -32,8 +32,8 @@ To build it yourself: `cargo build --release`.
 
 | | |
 |---|---|
-| Blender 5.1.1 | All 60 main plants drawn and compared by eye with Sylva's pictures: practically the same. The far level of pampas grass shows a black disc. Detail levels of four plants come out too bright |
-| Unreal 5.7.4 | Full plants of six species, with materials, Nanite, collision and a far stand-in; oak, spruce, fern and grass sway. Five pass the import check; the spruce's crown covers 18% too little. No detail levels |
+| Blender 5.1.1 | All 60 main plants drawn and compared by eye with Sylva's pictures: practically the same. The far level of pampas grass shows a black disc. Detail levels of oak, spruce, fern and saguaro: 0.83 to 1.28 times the brightness, depending on the side |
+| Unreal 5.7.4 | All 60 main plants drawn and compared by eye with Sylva's pictures, with materials, Nanite, collision and a far stand-in. Needles need Nanite Foliage switched on. Plants sway; conifers only up to about their own height away. No detail levels |
 | Bevy 0.20.1 | Five of the six main plants look as in Sylva (the oak only as detail level 0); the spruce has not been run. Changes of level have not been looked at, and plants stand still |
 | Unity 6000.7.1 (URP) | Nine plants, from mushroom to spruce: the full plant and detail level 0 look as in Sylva. In sunlight the full spruce and saguaro are 25 to 30% too dark. Plants stand still, and changes of level have not been looked at |
 | glTF | No errors from the Khronos validator, which does not know the extensions used |
@@ -43,8 +43,8 @@ To build it yourself: `cargo build --release`.
 | Repeatable (gate 3) | The six main species: two runs, 260 files, identical |
 | The guide (gates 10 and 17) | An AI agent that knew only the guide made ten plants drawn at random. All ten passed the geometry check and were exported |
 | Names (gate 12) | Six plants exported under another name: the same but for the name |
-| Detail levels (gate 6) | From 5 views, the six main plants hold, and so do birch, bamboo, rosemary, reed, hazel and agave. From all 85 views, fern, meadow grass and fly agaric are just too bright in 1 to 3; oak, spruce and saguaro have not been checked that far |
-| Wind (gate 15) | Six main plants: roots, stretch and joints hold, but grass stretches 5.02% (limit 5%) and leaves of oak and spruce shift by up to 1.5 pixels when the level changes (limit 1). Others are weaker, most of all palms |
+| Detail levels (gate 6) | From 5 views, the six main plants hold, and so do birch, bamboo, rosemary, reed, hazel and agave. From all 85 views, fly agaric and saguaro hold; fern, spruce, grass and the oak's last levels are up to 25% too dark in some with the sun behind them |
+| Wind (gate 15) | Six main plants: roots, stretch and joints hold, but leaves of oak and spruce shift by up to 1.5 pixels when the level changes (limit 1). Others are weaker, most of all palms |
 | Close-ups (gate 20) | Fails. Fresh reviewer agents named a fault that a second one confirmed in 2 of 18 pictures (commit c7f6702): spruce needles right at the camera, and an edge on the saguaro. An earlier batch passed (5e00e7a); the two between them failed as well |
 
 What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md).
@@ -54,7 +54,7 @@ What is wrong and shipped anyway: [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.m
 | | |
 |---|---|
 | [Guide](docs/guide.md) | From nothing to a plant in your engine |
-| [For AI agents](docs/agents.md) | The server, the commands, and what works well |
+| [For AI agents](docs/agents.md) | The commands, and what works well |
 | [Fields](docs/fields.md) | Every field of a recipe, with its default |
 | [Delivery contract](docs/05-delivery-contract.md) | Every file, field and formula of an export |
 | [Studio](docs/06-interactive-studio-ui.md) | What the window can and cannot do |
