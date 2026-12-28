@@ -74,11 +74,11 @@ large plant (<a href="https://github.com/NVIDIA-RTX/Whitepapers/tree/main/blogs_
 <p><code>sylva speed [species ...] --write docs/08-performance.md</code> measures each species in a process of its own and replaces this table; without names, every built-in species.
 Times are of one run and depend on what else the machine is doing. <em>Geometry</em> is growth and meshing. <em>Levels</em> are LOD0 to LOD3, stored light and the impostor.
 <code>sylva bench</code> times the same steps several times over, without memory.</p>
-<p>The table holds the 60 species of 1.0, measured on 25 December 2026 on a 4-core cloud machine <strong>while builds and other
-drawings ran beside it</strong>, so read the times as an upper limit, not as a benchmark. Memory is not affected by that.
-In 49 of the 60 the detail levels and the impostor take longest, in the others the KTX2 textures; the geometry itself takes under 3 seconds everywhere.</p>
+<p>The table holds the 60 species of 1.0, measured on 28 December 2026 on a laptop (Apple silicon, ten cores, 16 GB). All 60 took 6.4 minutes.
+Making the detail levels and the impostor takes longest, then the KTX2 textures; the geometry itself takes about a second at most. The times are for 2048 pixel textures. With 4096, the default
+of <code>sylva build</code>, an oak takes 24 seconds: large PNG files are slow to write.</p>
 <!-- sylva speed: begin -->
-<p>Textures 2048 px, 4 threads, linux on x86_64. Seconds; memory is the most the process had held by the end of that stage, in MB.</p>
+<p>Textures 2048 px, 8 threads, macos on aarch64. Seconds; memory is the most the process had held by the end of that stage, in MB.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -99,783 +99,783 @@ In 49 of the 60 the detail levels and the impostor take longest, in the others t
 <tr>
 <td>agave</td>
 <td style="text-align: right;">52K</td>
-<td style="text-align: right;">0.04</td>
-<td style="text-align: right;">4.59</td>
-<td style="text-align: right;">288</td>
-<td style="text-align: right;">26.47</td>
-<td style="text-align: right;">1440</td>
-<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.01</td>
 <td style="text-align: right;">0.39</td>
-<td style="text-align: right;">20.26</td>
-<td style="text-align: right;">1440</td>
+<td style="text-align: right;">280</td>
+<td style="text-align: right;">2.94</td>
+<td style="text-align: right;">1953</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">1953</td>
 </tr>
 <tr>
 <td>amanita_mushroom</td>
-<td style="text-align: right;">132K</td>
-<td style="text-align: right;">2.55</td>
-<td style="text-align: right;">3.06</td>
-<td style="text-align: right;">323</td>
-<td style="text-align: right;">10.69</td>
-<td style="text-align: right;">1006</td>
-<td style="text-align: right;">0.15</td>
-<td style="text-align: right;">0.09</td>
-<td style="text-align: right;">9.42</td>
-<td style="text-align: right;">1087</td>
+<td style="text-align: right;">152K</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">324</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">1822</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">1822</td>
 </tr>
 <tr>
 <td>apple_tree</td>
 <td style="text-align: right;">310K</td>
-<td style="text-align: right;">0.12</td>
-<td style="text-align: right;">6.68</td>
-<td style="text-align: right;">318</td>
-<td style="text-align: right;">64.10</td>
-<td style="text-align: right;">1954</td>
-<td style="text-align: right;">0.45</td>
-<td style="text-align: right;">0.40</td>
-<td style="text-align: right;">25.40</td>
-<td style="text-align: right;">1954</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">333</td>
+<td style="text-align: right;">4.43</td>
+<td style="text-align: right;">1760</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">2.63</td>
+<td style="text-align: right;">1760</td>
 </tr>
 <tr>
 <td>bald_cypress</td>
-<td style="text-align: right;">565K</td>
-<td style="text-align: right;">0.16</td>
-<td style="text-align: right;">3.60</td>
-<td style="text-align: right;">362</td>
-<td style="text-align: right;">56.80</td>
-<td style="text-align: right;">2142</td>
-<td style="text-align: right;">0.46</td>
-<td style="text-align: right;">0.43</td>
-<td style="text-align: right;">19.91</td>
-<td style="text-align: right;">2142</td>
+<td style="text-align: right;">568K</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">374</td>
+<td style="text-align: right;">4.03</td>
+<td style="text-align: right;">2391</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">1.89</td>
+<td style="text-align: right;">2391</td>
 </tr>
 <tr>
 <td>banana_plant</td>
-<td style="text-align: right;">47K</td>
-<td style="text-align: right;">0.09</td>
-<td style="text-align: right;">2.54</td>
-<td style="text-align: right;">290</td>
-<td style="text-align: right;">6.63</td>
-<td style="text-align: right;">1346</td>
-<td style="text-align: right;">0.20</td>
-<td style="text-align: right;">0.23</td>
-<td style="text-align: right;">13.17</td>
-<td style="text-align: right;">1346</td>
+<td style="text-align: right;">50K</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.33</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">1.28</td>
+<td style="text-align: right;">1865</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">1.28</td>
+<td style="text-align: right;">1865</td>
 </tr>
 <tr>
 <td>banyan_fig</td>
-<td style="text-align: right;">860K</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">3.61</td>
-<td style="text-align: right;">405</td>
-<td style="text-align: right;">61.61</td>
-<td style="text-align: right;">1639</td>
-<td style="text-align: right;">0.70</td>
-<td style="text-align: right;">0.49</td>
-<td style="text-align: right;">21.34</td>
-<td style="text-align: right;">1769</td>
+<td style="text-align: right;">840K</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">394</td>
+<td style="text-align: right;">4.09</td>
+<td style="text-align: right;">2050</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">2.03</td>
+<td style="text-align: right;">2050</td>
 </tr>
 <tr>
 <td>bilberry</td>
 <td style="text-align: right;">15K</td>
 <td style="text-align: right;">0.01</td>
-<td style="text-align: right;">2.65</td>
-<td style="text-align: right;">289</td>
-<td style="text-align: right;">34.64</td>
-<td style="text-align: right;">1038</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">0.34</td>
-<td style="text-align: right;">16.59</td>
-<td style="text-align: right;">1161</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">2.68</td>
+<td style="text-align: right;">2096</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">1.59</td>
+<td style="text-align: right;">2096</td>
 </tr>
 <tr>
 <td>black_alder</td>
 <td style="text-align: right;">515K</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">3.54</td>
-<td style="text-align: right;">343</td>
-<td style="text-align: right;">44.82</td>
-<td style="text-align: right;">2055</td>
-<td style="text-align: right;">0.48</td>
-<td style="text-align: right;">0.44</td>
-<td style="text-align: right;">27.49</td>
-<td style="text-align: right;">2055</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.78</td>
+<td style="text-align: right;">357</td>
+<td style="text-align: right;">3.94</td>
+<td style="text-align: right;">2288</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">2.46</td>
+<td style="text-align: right;">2288</td>
 </tr>
 <tr>
 <td>boxwood_hedge</td>
 <td style="text-align: right;">63K</td>
-<td style="text-align: right;">0.02</td>
-<td style="text-align: right;">3.50</td>
-<td style="text-align: right;">297</td>
-<td style="text-align: right;">51.73</td>
-<td style="text-align: right;">2168</td>
-<td style="text-align: right;">0.33</td>
-<td style="text-align: right;">0.54</td>
-<td style="text-align: right;">22.27</td>
-<td style="text-align: right;">2402</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: right;">3.19</td>
+<td style="text-align: right;">2166</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.59</td>
+<td style="text-align: right;">2166</td>
 </tr>
 <tr>
 <td>bracken_fern</td>
 <td style="text-align: right;">874K</td>
-<td style="text-align: right;">0.95</td>
-<td style="text-align: right;">3.73</td>
-<td style="text-align: right;">396</td>
-<td style="text-align: right;">94.08</td>
-<td style="text-align: right;">2221</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">14.91</td>
-<td style="text-align: right;">2221</td>
+<td style="text-align: right;">0.96</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">459</td>
+<td style="text-align: right;">2.96</td>
+<td style="text-align: right;">2265</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">1.76</td>
+<td style="text-align: right;">2265</td>
 </tr>
 <tr>
 <td>chanterelle_cluster</td>
 <td style="text-align: right;">103K</td>
-<td style="text-align: right;">0.26</td>
-<td style="text-align: right;">1.95</td>
-<td style="text-align: right;">293</td>
-<td style="text-align: right;">5.96</td>
-<td style="text-align: right;">850</td>
-<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">1.42</td>
+<td style="text-align: right;">1586</td>
+<td style="text-align: right;">0.04</td>
 <td style="text-align: right;">0.03</td>
-<td style="text-align: right;">5.18</td>
-<td style="text-align: right;">877</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">1586</td>
 </tr>
 <tr>
 <td>coconut_palm</td>
 <td style="text-align: right;">214K</td>
-<td style="text-align: right;">0.14</td>
-<td style="text-align: right;">2.66</td>
-<td style="text-align: right;">308</td>
-<td style="text-align: right;">20.37</td>
-<td style="text-align: right;">3719</td>
-<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.26</td>
 <td style="text-align: right;">0.46</td>
-<td style="text-align: right;">20.51</td>
-<td style="text-align: right;">3719</td>
+<td style="text-align: right;">313</td>
+<td style="text-align: right;">2.32</td>
+<td style="text-align: right;">2199</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">2199</td>
 </tr>
 <tr>
 <td>common_hawthorn</td>
 <td style="text-align: right;">304K</td>
-<td style="text-align: right;">0.11</td>
-<td style="text-align: right;">4.06</td>
-<td style="text-align: right;">326</td>
-<td style="text-align: right;">59.98</td>
-<td style="text-align: right;">1898</td>
-<td style="text-align: right;">0.45</td>
-<td style="text-align: right;">0.40</td>
-<td style="text-align: right;">27.73</td>
-<td style="text-align: right;">1898</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;">4.57</td>
+<td style="text-align: right;">2003</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">2.88</td>
+<td style="text-align: right;">2003</td>
 </tr>
 <tr>
 <td>common_hazel</td>
 <td style="text-align: right;">87K</td>
 <td style="text-align: right;">0.03</td>
-<td style="text-align: right;">3.80</td>
-<td style="text-align: right;">298</td>
-<td style="text-align: right;">58.80</td>
-<td style="text-align: right;">2290</td>
-<td style="text-align: right;">0.27</td>
-<td style="text-align: right;">0.46</td>
-<td style="text-align: right;">23.38</td>
-<td style="text-align: right;">2444</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">299</td>
+<td style="text-align: right;">3.79</td>
+<td style="text-align: right;">2410</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.57</td>
+<td style="text-align: right;">2410</td>
 </tr>
 <tr>
 <td>common_juniper</td>
 <td style="text-align: right;">207K</td>
-<td style="text-align: right;">0.18</td>
-<td style="text-align: right;">5.19</td>
-<td style="text-align: right;">315</td>
-<td style="text-align: right;">42.21</td>
-<td style="text-align: right;">1448</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">0.43</td>
-<td style="text-align: right;">32.31</td>
-<td style="text-align: right;">1527</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">336</td>
+<td style="text-align: right;">2.70</td>
+<td style="text-align: right;">2216</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">1.86</td>
+<td style="text-align: right;">2216</td>
 </tr>
 <tr>
 <td>common_reed</td>
 <td style="text-align: right;">114K</td>
-<td style="text-align: right;">1.19</td>
-<td style="text-align: right;">3.09</td>
-<td style="text-align: right;">337</td>
-<td style="text-align: right;">51.43</td>
-<td style="text-align: right;">1683</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">0.27</td>
-<td style="text-align: right;">19.74</td>
-<td style="text-align: right;">1683</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">344</td>
+<td style="text-align: right;">2.46</td>
+<td style="text-align: right;">2346</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;">2346</td>
 </tr>
 <tr>
 <td>date_palm</td>
 <td style="text-align: right;">165K</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">3.73</td>
-<td style="text-align: right;">302</td>
-<td style="text-align: right;">42.06</td>
-<td style="text-align: right;">3956</td>
-<td style="text-align: right;">0.38</td>
-<td style="text-align: right;">0.49</td>
-<td style="text-align: right;">29.67</td>
-<td style="text-align: right;">3956</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">305</td>
+<td style="text-align: right;">2.19</td>
+<td style="text-align: right;">2360</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">2360</td>
 </tr>
 <tr>
 <td>dog_rose</td>
 <td style="text-align: right;">75K</td>
-<td style="text-align: right;">0.03</td>
-<td style="text-align: right;">4.79</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.54</td>
 <td style="text-align: right;">297</td>
-<td style="text-align: right;">78.29</td>
-<td style="text-align: right;">2451</td>
-<td style="text-align: right;">0.36</td>
-<td style="text-align: right;">0.48</td>
-<td style="text-align: right;">30.76</td>
-<td style="text-align: right;">2711</td>
+<td style="text-align: right;">3.29</td>
+<td style="text-align: right;">2189</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">2189</td>
 </tr>
 <tr>
 <td>echeveria_rosette</td>
 <td style="text-align: right;">18K</td>
-<td style="text-align: right;">0.01</td>
-<td style="text-align: right;">4.07</td>
-<td style="text-align: right;">285</td>
-<td style="text-align: right;">28.99</td>
-<td style="text-align: right;">3458</td>
-<td style="text-align: right;">0.26</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">26.46</td>
-<td style="text-align: right;">3458</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">275</td>
+<td style="text-align: right;">1.96</td>
+<td style="text-align: right;">1615</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">1615</td>
 </tr>
 <tr>
 <td>english_ivy</td>
 <td style="text-align: right;">76K</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">5.94</td>
-<td style="text-align: right;">297</td>
-<td style="text-align: right;">60.77</td>
-<td style="text-align: right;">2818</td>
-<td style="text-align: right;">0.42</td>
-<td style="text-align: right;">0.55</td>
-<td style="text-align: right;">20.89</td>
-<td style="text-align: right;">2818</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">4.14</td>
+<td style="text-align: right;">2748</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.83</td>
+<td style="text-align: right;">2748</td>
 </tr>
 <tr>
 <td>english_oak</td>
-<td style="text-align: right;">521K</td>
-<td style="text-align: right;">0.14</td>
-<td style="text-align: right;">0.56</td>
-<td style="text-align: right;">429</td>
-<td style="text-align: right;">92.39</td>
-<td style="text-align: right;">2118</td>
-<td style="text-align: right;">0.50</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">34.57</td>
-<td style="text-align: right;">2118</td>
+<td style="text-align: right;">538K</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">456</td>
+<td style="text-align: right;">5.70</td>
+<td style="text-align: right;">1964</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">3.37</td>
+<td style="text-align: right;">1964</td>
 </tr>
 <tr>
 <td>european_beech</td>
 <td style="text-align: right;">584K</td>
-<td style="text-align: right;">0.24</td>
-<td style="text-align: right;">4.83</td>
-<td style="text-align: right;">355</td>
-<td style="text-align: right;">87.69</td>
-<td style="text-align: right;">2143</td>
-<td style="text-align: right;">0.63</td>
-<td style="text-align: right;">0.53</td>
-<td style="text-align: right;">36.22</td>
-<td style="text-align: right;">2143</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.58</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">5.15</td>
+<td style="text-align: right;">2005</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">2.82</td>
+<td style="text-align: right;">2005</td>
 </tr>
 <tr>
 <td>fan_palm</td>
 <td style="text-align: right;">174K</td>
-<td style="text-align: right;">0.23</td>
-<td style="text-align: right;">3.89</td>
-<td style="text-align: right;">312</td>
-<td style="text-align: right;">18.41</td>
-<td style="text-align: right;">1824</td>
-<td style="text-align: right;">0.38</td>
-<td style="text-align: right;">0.48</td>
-<td style="text-align: right;">27.66</td>
-<td style="text-align: right;">1824</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;">2.31</td>
+<td style="text-align: right;">2311</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">1.85</td>
+<td style="text-align: right;">2311</td>
 </tr>
 <tr>
 <td>forest_moss_cushion</td>
 <td style="text-align: right;">4K</td>
 <td style="text-align: right;">0.00</td>
-<td style="text-align: right;">3.96</td>
-<td style="text-align: right;">283</td>
-<td style="text-align: right;">51.39</td>
-<td style="text-align: right;">3202</td>
-<td style="text-align: right;">0.27</td>
 <td style="text-align: right;">0.44</td>
-<td style="text-align: right;">19.44</td>
-<td style="text-align: right;">3202</td>
+<td style="text-align: right;">274</td>
+<td style="text-align: right;">2.55</td>
+<td style="text-align: right;">1884</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">1884</td>
 </tr>
 <tr>
 <td>giant_bamboo</td>
 <td style="text-align: right;">322K</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">4.00</td>
-<td style="text-align: right;">358</td>
-<td style="text-align: right;">54.83</td>
-<td style="text-align: right;">1990</td>
-<td style="text-align: right;">0.34</td>
-<td style="text-align: right;">0.52</td>
-<td style="text-align: right;">29.13</td>
-<td style="text-align: right;">1990</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">368</td>
+<td style="text-align: right;">3.34</td>
+<td style="text-align: right;">2183</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">1.68</td>
+<td style="text-align: right;">2183</td>
 </tr>
 <tr>
 <td>giant_glowcap</td>
 <td style="text-align: right;">85K</td>
-<td style="text-align: right;">0.13</td>
-<td style="text-align: right;">3.56</td>
-<td style="text-align: right;">297</td>
-<td style="text-align: right;">10.22</td>
-<td style="text-align: right;">1574</td>
-<td style="text-align: right;">0.22</td>
 <td style="text-align: right;">0.03</td>
-<td style="text-align: right;">12.83</td>
-<td style="text-align: right;">1574</td>
+<td style="text-align: right;">0.37</td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">1.35</td>
+<td style="text-align: right;">1822</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">1822</td>
 </tr>
 <tr>
 <td>grey_willow</td>
 <td style="text-align: right;">143K</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">5.98</td>
-<td style="text-align: right;">316</td>
-<td style="text-align: right;">113.65</td>
-<td style="text-align: right;">2246</td>
-<td style="text-align: right;">0.45</td>
-<td style="text-align: right;">0.53</td>
-<td style="text-align: right;">29.51</td>
-<td style="text-align: right;">2288</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">318</td>
+<td style="text-align: right;">4.23</td>
+<td style="text-align: right;">2073</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.67</td>
+<td style="text-align: right;">2073</td>
 </tr>
 <tr>
 <td>italian_cypress</td>
-<td style="text-align: right;">549K</td>
-<td style="text-align: right;">0.20</td>
-<td style="text-align: right;">4.58</td>
-<td style="text-align: right;">350</td>
-<td style="text-align: right;">30.02</td>
-<td style="text-align: right;">1592</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">0.42</td>
-<td style="text-align: right;">15.17</td>
-<td style="text-align: right;">1654</td>
+<td style="text-align: right;">547K</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.54</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">3.16</td>
+<td style="text-align: right;">2003</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">1.70</td>
+<td style="text-align: right;">2003</td>
 </tr>
 <tr>
 <td>japanese_maple</td>
 <td style="text-align: right;">595K</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">2.71</td>
-<td style="text-align: right;">360</td>
-<td style="text-align: right;">65.05</td>
-<td style="text-align: right;">2001</td>
-<td style="text-align: right;">0.87</td>
-<td style="text-align: right;">0.52</td>
-<td style="text-align: right;">50.59</td>
-<td style="text-align: right;">2073</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">377</td>
+<td style="text-align: right;">5.04</td>
+<td style="text-align: right;">2024</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">2.91</td>
+<td style="text-align: right;">2024</td>
 </tr>
 <tr>
 <td>lantern_bush</td>
 <td style="text-align: right;">23K</td>
-<td style="text-align: right;">0.01</td>
-<td style="text-align: right;">5.04</td>
-<td style="text-align: right;">286</td>
-<td style="text-align: right;">7.92</td>
-<td style="text-align: right;">1476</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">0.30</td>
-<td style="text-align: right;">24.47</td>
-<td style="text-align: right;">1476</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">1782</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">1.34</td>
+<td style="text-align: right;">1782</td>
 </tr>
 <tr>
 <td>lavender</td>
 <td style="text-align: right;">18K</td>
-<td style="text-align: right;">0.03</td>
-<td style="text-align: right;">7.18</td>
-<td style="text-align: right;">286</td>
-<td style="text-align: right;">68.05</td>
-<td style="text-align: right;">918</td>
-<td style="text-align: right;">0.37</td>
-<td style="text-align: right;">0.40</td>
-<td style="text-align: right;">34.20</td>
-<td style="text-align: right;">1180</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">2.44</td>
+<td style="text-align: right;">1920</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">1920</td>
 </tr>
 <tr>
 <td>meadow_grass</td>
 <td style="text-align: right;">18K</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">4.35</td>
-<td style="text-align: right;">323</td>
-<td style="text-align: right;">46.31</td>
-<td style="text-align: right;">1004</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">0.35</td>
-<td style="text-align: right;">21.99</td>
-<td style="text-align: right;">1206</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">321</td>
+<td style="text-align: right;">2.13</td>
+<td style="text-align: right;">1791</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">1.71</td>
+<td style="text-align: right;">1791</td>
 </tr>
 <tr>
 <td>monstera</td>
 <td style="text-align: right;">18K</td>
-<td style="text-align: right;">0.01</td>
-<td style="text-align: right;">4.45</td>
-<td style="text-align: right;">286</td>
-<td style="text-align: right;">10.28</td>
-<td style="text-align: right;">1560</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">0.24</td>
-<td style="text-align: right;">18.89</td>
-<td style="text-align: right;">1560</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">279</td>
+<td style="text-align: right;">1.72</td>
+<td style="text-align: right;">1727</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">1.34</td>
+<td style="text-align: right;">1727</td>
 </tr>
 <tr>
 <td>moth_orchid</td>
 <td style="text-align: right;">25K</td>
-<td style="text-align: right;">0.12</td>
-<td style="text-align: right;">3.76</td>
-<td style="text-align: right;">288</td>
-<td style="text-align: right;">3.25</td>
-<td style="text-align: right;">778</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">281</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">1158</td>
+<td style="text-align: right;">0.05</td>
 <td style="text-align: right;">0.17</td>
-<td style="text-align: right;">0.25</td>
-<td style="text-align: right;">19.49</td>
-<td style="text-align: right;">876</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;">1158</td>
 </tr>
 <tr>
 <td>norway_spruce</td>
-<td style="text-align: right;">892K</td>
-<td style="text-align: right;">0.35</td>
-<td style="text-align: right;">0.97</td>
-<td style="text-align: right;">445</td>
-<td style="text-align: right;">110.96</td>
-<td style="text-align: right;">1663</td>
-<td style="text-align: right;">0.88</td>
-<td style="text-align: right;">0.52</td>
-<td style="text-align: right;">24.06</td>
-<td style="text-align: right;">1804</td>
+<td style="text-align: right;">1061K</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">513</td>
+<td style="text-align: right;">5.56</td>
+<td style="text-align: right;">1816</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">1.84</td>
+<td style="text-align: right;">1816</td>
 </tr>
 <tr>
 <td>olive_tree</td>
 <td style="text-align: right;">339K</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">5.45</td>
-<td style="text-align: right;">326</td>
-<td style="text-align: right;">72.70</td>
-<td style="text-align: right;">1717</td>
-<td style="text-align: right;">0.53</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">35.43</td>
-<td style="text-align: right;">1717</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">347</td>
+<td style="text-align: right;">4.95</td>
+<td style="text-align: right;">1827</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">3.14</td>
+<td style="text-align: right;">1827</td>
 </tr>
 <tr>
 <td>pampas_grass</td>
 <td style="text-align: right;">147K</td>
-<td style="text-align: right;">0.79</td>
-<td style="text-align: right;">2.80</td>
-<td style="text-align: right;">351</td>
-<td style="text-align: right;">259.97</td>
-<td style="text-align: right;">1735</td>
-<td style="text-align: right;">0.39</td>
-<td style="text-align: right;">0.46</td>
-<td style="text-align: right;">33.88</td>
-<td style="text-align: right;">1735</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">363</td>
+<td style="text-align: right;">2.96</td>
+<td style="text-align: right;">1627</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">2.02</td>
+<td style="text-align: right;">1627</td>
 </tr>
 <tr>
 <td>prickly_pear</td>
 <td style="text-align: right;">127K</td>
-<td style="text-align: right;">0.32</td>
-<td style="text-align: right;">4.22</td>
-<td style="text-align: right;">299</td>
-<td style="text-align: right;">25.29</td>
-<td style="text-align: right;">1707</td>
-<td style="text-align: right;">0.35</td>
-<td style="text-align: right;">0.36</td>
-<td style="text-align: right;">21.37</td>
-<td style="text-align: right;">1707</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">293</td>
+<td style="text-align: right;">2.86</td>
+<td style="text-align: right;">1981</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.58</td>
+<td style="text-align: right;">1981</td>
 </tr>
 <tr>
 <td>red_osier_dogwood</td>
 <td style="text-align: right;">28K</td>
 <td style="text-align: right;">0.02</td>
-<td style="text-align: right;">5.56</td>
-<td style="text-align: right;">287</td>
-<td style="text-align: right;">78.33</td>
-<td style="text-align: right;">2435</td>
-<td style="text-align: right;">0.35</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">33.79</td>
-<td style="text-align: right;">2693</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">285</td>
+<td style="text-align: right;">3.19</td>
+<td style="text-align: right;">1922</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">1.83</td>
+<td style="text-align: right;">1922</td>
 </tr>
 <tr>
 <td>reindeer_lichen</td>
 <td style="text-align: right;">43K</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">4.16</td>
-<td style="text-align: right;">290</td>
-<td style="text-align: right;">88.02</td>
-<td style="text-align: right;">3877</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">0.34</td>
-<td style="text-align: right;">18.37</td>
-<td style="text-align: right;">3877</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.41</td>
+<td style="text-align: right;">281</td>
+<td style="text-align: right;">2.85</td>
+<td style="text-align: right;">2013</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">2013</td>
 </tr>
 <tr>
 <td>rhododendron</td>
 <td style="text-align: right;">111K</td>
-<td style="text-align: right;">0.03</td>
-<td style="text-align: right;">3.66</td>
-<td style="text-align: right;">313</td>
-<td style="text-align: right;">56.42</td>
-<td style="text-align: right;">2324</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">0.52</td>
-<td style="text-align: right;">27.26</td>
-<td style="text-align: right;">2324</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">314</td>
+<td style="text-align: right;">3.89</td>
+<td style="text-align: right;">1822</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">2.15</td>
+<td style="text-align: right;">1822</td>
 </tr>
 <tr>
 <td>rosemary</td>
 <td style="text-align: right;">45K</td>
-<td style="text-align: right;">0.03</td>
-<td style="text-align: right;">4.73</td>
-<td style="text-align: right;">290</td>
-<td style="text-align: right;">94.09</td>
-<td style="text-align: right;">2260</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">0.45</td>
-<td style="text-align: right;">30.06</td>
-<td style="text-align: right;">2260</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">285</td>
+<td style="text-align: right;">4.37</td>
+<td style="text-align: right;">1957</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">1.90</td>
+<td style="text-align: right;">1957</td>
 </tr>
 <tr>
 <td>sagebrush</td>
 <td style="text-align: right;">49K</td>
 <td style="text-align: right;">0.02</td>
-<td style="text-align: right;">5.19</td>
-<td style="text-align: right;">288</td>
-<td style="text-align: right;">66.47</td>
-<td style="text-align: right;">2297</td>
-<td style="text-align: right;">0.32</td>
-<td style="text-align: right;">0.42</td>
-<td style="text-align: right;">27.80</td>
-<td style="text-align: right;">2297</td>
+<td style="text-align: right;">0.66</td>
+<td style="text-align: right;">290</td>
+<td style="text-align: right;">2.80</td>
+<td style="text-align: right;">2113</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">1.86</td>
+<td style="text-align: right;">2113</td>
 </tr>
 <tr>
 <td>saguaro_cactus</td>
 <td style="text-align: right;">75K</td>
-<td style="text-align: right;">0.02</td>
-<td style="text-align: right;">0.71</td>
-<td style="text-align: right;">335</td>
-<td style="text-align: right;">28.59</td>
-<td style="text-align: right;">2027</td>
-<td style="text-align: right;">0.35</td>
-<td style="text-align: right;">0.32</td>
-<td style="text-align: right;">16.87</td>
-<td style="text-align: right;">2027</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">366</td>
+<td style="text-align: right;">3.40</td>
+<td style="text-align: right;">2102</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">2.19</td>
+<td style="text-align: right;">2102</td>
 </tr>
 <tr>
 <td>scots_pine</td>
 <td style="text-align: right;">751K</td>
-<td style="text-align: right;">0.33</td>
-<td style="text-align: right;">7.38</td>
-<td style="text-align: right;">399</td>
-<td style="text-align: right;">64.88</td>
-<td style="text-align: right;">1626</td>
-<td style="text-align: right;">0.65</td>
-<td style="text-align: right;">0.48</td>
-<td style="text-align: right;">22.38</td>
-<td style="text-align: right;">1904</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">403</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">2065</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">2.23</td>
+<td style="text-align: right;">2065</td>
 </tr>
 <tr>
 <td>silver_birch</td>
 <td style="text-align: right;">306K</td>
-<td style="text-align: right;">0.20</td>
-<td style="text-align: right;">6.06</td>
-<td style="text-align: right;">320</td>
-<td style="text-align: right;">33.12</td>
-<td style="text-align: right;">1928</td>
-<td style="text-align: right;">0.42</td>
-<td style="text-align: right;">0.39</td>
-<td style="text-align: right;">22.30</td>
-<td style="text-align: right;">1928</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;">3.86</td>
+<td style="text-align: right;">2143</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">2.88</td>
+<td style="text-align: right;">2143</td>
 </tr>
 <tr>
 <td>silver_fir</td>
 <td style="text-align: right;">1106K</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">447</td>
+<td style="text-align: right;">4.52</td>
+<td style="text-align: right;">2126</td>
+<td style="text-align: right;">0.32</td>
 <td style="text-align: right;">0.26</td>
-<td style="text-align: right;">4.36</td>
-<td style="text-align: right;">432</td>
-<td style="text-align: right;">118.29</td>
-<td style="text-align: right;">2251</td>
-<td style="text-align: right;">1.03</td>
-<td style="text-align: right;">0.48</td>
-<td style="text-align: right;">19.76</td>
-<td style="text-align: right;">2251</td>
+<td style="text-align: right;">2.06</td>
+<td style="text-align: right;">2126</td>
 </tr>
 <tr>
 <td>sphagnum_moss</td>
 <td style="text-align: right;">91K</td>
-<td style="text-align: right;">0.12</td>
-<td style="text-align: right;">3.49</td>
-<td style="text-align: right;">294</td>
-<td style="text-align: right;">58.76</td>
-<td style="text-align: right;">3799</td>
-<td style="text-align: right;">0.21</td>
-<td style="text-align: right;">0.49</td>
-<td style="text-align: right;">14.35</td>
-<td style="text-align: right;">3799</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">3.25</td>
+<td style="text-align: right;">1937</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">1937</td>
 </tr>
 <tr>
 <td>stone_pine</td>
 <td style="text-align: right;">187K</td>
-<td style="text-align: right;">0.07</td>
-<td style="text-align: right;">5.17</td>
-<td style="text-align: right;">307</td>
-<td style="text-align: right;">41.90</td>
-<td style="text-align: right;">1503</td>
-<td style="text-align: right;">0.38</td>
-<td style="text-align: right;">0.46</td>
-<td style="text-align: right;">22.01</td>
-<td style="text-align: right;">1506</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">319</td>
+<td style="text-align: right;">3.17</td>
+<td style="text-align: right;">2368</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">2.20</td>
+<td style="text-align: right;">2368</td>
 </tr>
 <tr>
 <td>sunflower</td>
 <td style="text-align: right;">53K</td>
-<td style="text-align: right;">0.10</td>
-<td style="text-align: right;">3.35</td>
-<td style="text-align: right;">290</td>
-<td style="text-align: right;">4.00</td>
-<td style="text-align: right;">1318</td>
-<td style="text-align: right;">0.17</td>
-<td style="text-align: right;">0.27</td>
-<td style="text-align: right;">15.89</td>
-<td style="text-align: right;">1318</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">287</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">1764</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">1764</td>
 </tr>
 <tr>
 <td>sword_fern</td>
 <td style="text-align: right;">369K</td>
-<td style="text-align: right;">0.51</td>
-<td style="text-align: right;">2.68</td>
-<td style="text-align: right;">354</td>
-<td style="text-align: right;">27.45</td>
-<td style="text-align: right;">1400</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.53</td>
+<td style="text-align: right;">359</td>
+<td style="text-align: right;">2.70</td>
+<td style="text-align: right;">2218</td>
+<td style="text-align: right;">0.12</td>
 <td style="text-align: right;">0.21</td>
-<td style="text-align: right;">0.37</td>
-<td style="text-align: right;">16.73</td>
-<td style="text-align: right;">1593</td>
+<td style="text-align: right;">1.83</td>
+<td style="text-align: right;">2218</td>
 </tr>
 <tr>
 <td>tank_bromeliad</td>
 <td style="text-align: right;">37K</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">2.56</td>
-<td style="text-align: right;">289</td>
-<td style="text-align: right;">6.58</td>
-<td style="text-align: right;">830</td>
-<td style="text-align: right;">0.09</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">10.20</td>
-<td style="text-align: right;">895</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">281</td>
+<td style="text-align: right;">2.01</td>
+<td style="text-align: right;">1617</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.17</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">1617</td>
 </tr>
 <tr>
 <td>tree_fern</td>
 <td style="text-align: right;">1105K</td>
-<td style="text-align: right;">1.15</td>
-<td style="text-align: right;">4.63</td>
-<td style="text-align: right;">388</td>
-<td style="text-align: right;">27.20</td>
-<td style="text-align: right;">1711</td>
-<td style="text-align: right;">0.69</td>
-<td style="text-align: right;">0.55</td>
-<td style="text-align: right;">27.10</td>
-<td style="text-align: right;">1711</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">444</td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;">2177</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">2.19</td>
+<td style="text-align: right;">2177</td>
 </tr>
 <tr>
 <td>twisted_hollow_tree</td>
 <td style="text-align: right;">208K</td>
-<td style="text-align: right;">0.11</td>
-<td style="text-align: right;">5.57</td>
-<td style="text-align: right;">312</td>
-<td style="text-align: right;">39.62</td>
-<td style="text-align: right;">1910</td>
-<td style="text-align: right;">0.52</td>
-<td style="text-align: right;">0.41</td>
-<td style="text-align: right;">37.21</td>
-<td style="text-align: right;">1910</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">327</td>
+<td style="text-align: right;">3.74</td>
+<td style="text-align: right;">1929</td>
+<td style="text-align: right;">0.31</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">3.05</td>
+<td style="text-align: right;">1929</td>
 </tr>
 <tr>
 <td>weeping_willow</td>
 <td style="text-align: right;">425K</td>
-<td style="text-align: right;">0.24</td>
-<td style="text-align: right;">4.78</td>
-<td style="text-align: right;">333</td>
-<td style="text-align: right;">87.03</td>
-<td style="text-align: right;">1921</td>
-<td style="text-align: right;">0.61</td>
-<td style="text-align: right;">0.43</td>
-<td style="text-align: right;">38.22</td>
-<td style="text-align: right;">2037</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">348</td>
+<td style="text-align: right;">5.25</td>
+<td style="text-align: right;">1928</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">3.63</td>
+<td style="text-align: right;">1928</td>
 </tr>
 <tr>
 <td>wheat_clump</td>
 <td style="text-align: right;">36K</td>
-<td style="text-align: right;">0.02</td>
-<td style="text-align: right;">3.18</td>
-<td style="text-align: right;">324</td>
-<td style="text-align: right;">7.32</td>
-<td style="text-align: right;">872</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">21.18</td>
-<td style="text-align: right;">943</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">323</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">1563</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">1.67</td>
+<td style="text-align: right;">1563</td>
 </tr>
 <tr>
 <td>white_water_lily</td>
 <td style="text-align: right;">60K</td>
-<td style="text-align: right;">0.11</td>
-<td style="text-align: right;">3.67</td>
-<td style="text-align: right;">291</td>
-<td style="text-align: right;">6.55</td>
-<td style="text-align: right;">774</td>
-<td style="text-align: right;">0.16</td>
-<td style="text-align: right;">0.28</td>
-<td style="text-align: right;">19.66</td>
-<td style="text-align: right;">945</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">1.52</td>
+<td style="text-align: right;">1654</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">1.34</td>
+<td style="text-align: right;">1654</td>
 </tr>
 <tr>
 <td>wisteria_vine</td>
 <td style="text-align: right;">62K</td>
-<td style="text-align: right;">0.08</td>
-<td style="text-align: right;">5.59</td>
-<td style="text-align: right;">291</td>
-<td style="text-align: right;">52.91</td>
-<td style="text-align: right;">2524</td>
-<td style="text-align: right;">0.33</td>
-<td style="text-align: right;">0.48</td>
-<td style="text-align: right;">32.66</td>
-<td style="text-align: right;">2524</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">292</td>
+<td style="text-align: right;">4.15</td>
+<td style="text-align: right;">2211</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">2.12</td>
+<td style="text-align: right;">2211</td>
 </tr>
 <tr>
 <td>world_tree</td>
-<td style="text-align: right;">799K</td>
-<td style="text-align: right;">1.33</td>
-<td style="text-align: right;">11.85</td>
-<td style="text-align: right;">376</td>
-<td style="text-align: right;">61.21</td>
-<td style="text-align: right;">2184</td>
-<td style="text-align: right;">0.75</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">56.74</td>
-<td style="text-align: right;">2184</td>
+<td style="text-align: right;">1453K</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">1.36</td>
+<td style="text-align: right;">489</td>
+<td style="text-align: right;">6.04</td>
+<td style="text-align: right;">2094</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">3.27</td>
+<td style="text-align: right;">2094</td>
 </tr>
 <tr>
 <td>yoshino_cherry</td>
 <td style="text-align: right;">728K</td>
-<td style="text-align: right;">0.33</td>
-<td style="text-align: right;">9.83</td>
-<td style="text-align: right;">374</td>
-<td style="text-align: right;">165.44</td>
-<td style="text-align: right;">2017</td>
-<td style="text-align: right;">0.54</td>
-<td style="text-align: right;">0.48</td>
-<td style="text-align: right;">28.92</td>
-<td style="text-align: right;">2139</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.76</td>
+<td style="text-align: right;">416</td>
+<td style="text-align: right;">6.55</td>
+<td style="text-align: right;">2186</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">3.53</td>
+<td style="text-align: right;">2186</td>
 </tr>
 </tbody>
 </table></div>
-<!-- sylva speed: end --></article></div><footer><div class="in"><span>Sylva 1.0.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
+<!-- sylva speed: end --></article></div><footer><div class="in"><span>Sylva 1.0.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

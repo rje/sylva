@@ -565,8 +565,13 @@ millions of triangles, drawn as instances. Use <code>downy_oak.gltf</code> if th
 </code></pre>
 <h2 id="7-unreal">7. Unreal</h2>
 <p>Tested with Unreal 5.7.4 on a Mac. All six main plants (oak, spruce, saguaro, sword fern, meadow grass, fly agaric) were brought in and photographed there; oak, spruce, fern and grass sway in
-the wind. Switch on the plugins <em>Python Editor Script Plugin</em>, <em>Editor Scripting Utilities</em> and <em>USD Importer</em>. For full crowns in the distance also set
-<code>r.Nanite.Foliage=1</code> in the project. Then, in the editor's Python console:</p>
+the wind. In your project, switch on</p>
+<ul>
+<li>the plugins <em>Python Editor Script Plugin</em>, <em>Editor Scripting Utilities</em> and <em>USD Importer</em>,</li>
+<li>Nanite Foliage (<code>r.Nanite.Foliage=True</code>), before you import, or conifers look thin from some metres away,</li>
+<li>Virtual Shadow Maps (<code>r.Shadow.Virtual.Enable=1</code>), or trees taller than about 100 m, seen whole, have no shadows.</li>
+</ul>
+<p>The importer warns in the log when one of the last two is off; it changes no settings. Then, in the editor's Python console:</p>
 <pre><code class="language-python">import sys
 sys.path.append(&quot;/path/to/sylva/engines/unreal&quot;)
 import sylva_import
@@ -586,11 +591,10 @@ python3 engines/unreal/pack.py map
 <p><code>add</code> exports each plant with 2K textures, imports it, measures it as <code>check.py</code> does, and deletes the export again. The project is <code>target/unreal/SylvaPlants</code>; <code>PLANTS.txt</code> in it says for
 each plant whether it <code>works</code>, is <code>flawed</code> (usable, and what it misses) or <code>fails</code>. Plants that are already in are skipped, so a stopped batch can be started again, and <code>add</code> stops by itself
 below 13 GB of free disk. <code>map</code> puts all of them in rows on one map, each with its name.</p>
-<p><strong>Switch on Nanite Foliage</strong> in the project's settings (Rendering, Nanite; <code>r.Nanite.Foliage=True</code>) before you import. Without it conifers lose needles from some metres away. With it they are full at any
-distance, but sway only up to about their own height away, because Unreal does not move voxels with a material. Leafy plants, palms and grasses sway at any distance. The flat stand-in does not move.</p>
+<p><strong>With Nanite Foliage</strong> conifers, trees over 100 m and trees with very many small leaves on a twig (willow, olive, Japanese maple) are full at any distance, but sway only up to about their own height away, because Unreal does not move voxels with a material. If you would rather have them sway and be thinner, load them with <code>sylva_import.load(folder, unreal.NaniteShapePreservation.PRESERVE_AREA)</code>. Leafy plants, palms and grasses sway at any distance. The flat stand-in does not move.</p>
 <h2 id="8-unity">8. Unity</h2>
-<p>A package imports the glTF export as two prefabs: the detail levels with the impostor, and the whole plant with its twigs drawn instanced. Nine plants were compared in Unity 6000.7.1 with URP and
-look as in Sylva. <a href="https://github.com/rje/sylva/blob/main/engines/unity/README.md">engines/unity/README.md</a> has the steps and what is missing.</p>
+<p>A package imports the glTF export as two prefabs: the detail levels with the impostor in an LODGroup, for nearly everything, and the whole plant with its twigs drawn instanced, for close-ups
+only: it is far too heavy for a scene. 24 plants were compared in Unity 6000.7.1 with URP and look as in Sylva; the far levels are somewhat too bright in the sun. <a href="https://github.com/rje/sylva/blob/main/engines/unity/README.md">engines/unity/README.md</a> has the steps and what is missing.</p>
 <h2 id="9-other-engines">9. Other engines</h2>
 <p><code>engines/bevy</code> holds a crate for Bevy 0.20, tried with five of the six main plants on a software renderer; <a href="https://github.com/rje/sylva/blob/main/engines/bevy/README.md">its README</a> says how to use it. Elsewhere, start with <code>downy_oak.gltf</code>: it needs no extension. <code>downy_oak_full.gltf</code> needs
 <code>EXT_mesh_gpu_instancing</code>, and a reader without it must refuse the file.</p>
@@ -730,8 +734,7 @@ same files that <code>sylva build</code> writes. <code>pack.json</code> beside t
 <p>Run the command again after a change. Only plants whose recipe, seed, age, season or flags changed are built, and those with a missing or altered file. A new version of Sylva
 builds everything again. The folder of such a plant is replaced as a whole, so keep nothing of your own in it. Plants that you took out of the pack are named, and stay on disk until you delete them. If a plant cannot be built, the others still are;
 the command then ends with an error that names it. A stopped run goes on where it was.</p>
-<p>The first run takes long, because every plant gets its detail levels and most trees an impostor. Ten plants, none taller than 10 m, took 56 minutes and 660 MB with 256 pixel textures on a busy
-machine with four cores; the second run took a second. No built-in pack has been built from end to end yet.</p>
+<p>The first run of the pack <code>boreal</code>, 25 plants with 2048 pixel textures and glTF, took 2 minutes and 3.8 GB on a laptop with ten cores; the second run took 4 seconds. The other built-in packs have not been built from end to end.</p>
 <p><code>--tex-res</code> (2048 if absent), <code>--gltf</code>, <code>--ktx2</code>, <code>--usdz</code>, <code>--reference</code> and <code>--target</code> mean the same as for <code>build</code>.</p>
 <h2 id="13-sylva-studio">13. Sylva Studio</h2>
 <pre><code>cargo run --release -p sylva-studio -- --species english_oak
@@ -754,4 +757,4 @@ cargo run --release -p sylva-studio -- --recipe downy_oak.toml --photos ~/Pictur
 <li>Packs share no texture atlases, and no engine importer reads <code>pack.json</code> yet: import its folders one by one.</li>
 <li>A tree at <code>--tex-res 4096</code> takes over 100 MB on disk.</li>
 <li>Tested in engines: Blender and Unreal with the 60 main plants, Unity and Bevy with a few. Nothing else. See section 13 of the contract.</li>
-</ul></article></div><footer><div class="in"><span>Sylva 1.0.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
+</ul></article></div><footer><div class="in"><span>Sylva 1.0.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>

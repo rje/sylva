@@ -2019,8 +2019,9 @@ limb = the part's; g = the part's + its own; twig share = foot + gain × its own
 <p><strong>In Unreal</strong>, <code>sylva_import.py</code> builds this motion into the materials (<code>MF_Sylva_Wind</code>, World Position Offset); speed, direction and clock are in the parameter
 collection <code>MPC_Sylva_Wind</code>. Nanite keeps only 15 significant bits of a UV, too few for the leaf's 16, and mixes the UVs of neighbours when it simplifies. So the
 importer takes the numbers apart into three UV sets and switches that mixing off (<code>Lerp UVs</code>). Unreal 5.7 moves Nanite's voxels only with bones, not with a material, so plants that move keep
-triangles with Preserve Area. That fails for needles, which cover less than a tenth of a pixel where the plant fills the screen: such plants get each part twice where the project has Nanite Foliage
-switched on, triangles near by and voxels beyond. Their motion fades out between 0.6 and 1 times the plant's height away from its middle, before any part changes. The impostor stands still there.</p>
+triangles with Preserve Area. From afar Nanite draws a small part with a single cluster of at most 128 triangles,
+which is too few for the hundreds of leaves or needles on some twigs. So conifers, plants over 100 m and plants whose twigs carry more than 400 loose pieces (weeping willow, olive, Japanese maple) get each part twice
+where the project has Nanite Foliage switched on, triangles near by and voxels beyond. Their motion fades out between 0.6 and 1 times the plant's height away from its middle, before any part changes. The impostor stands still there.</p>
 <p><code>windWeight</code>, <code>windPhase</code>, <code>wind_sway_recommended</code> and the bones are older and do not describe the same motion. A vertex moved by its weight alone leaves the part it hangs on.</p>
 <h3 id="seasons">Seasons</h3>
 <p><strong>Not engine-tested.</strong></p>
@@ -2077,8 +2078,8 @@ switched on, triangles near by and voxels beyond. Their motion fades out between
 <td>No errors. It does not check the three extensions</td>
 </tr>
 <tr>
-<td>Full plant and detail level 0, glTF, Unity 6000.7.1 with URP</td>
-<td>Nine species look as in Sylva: outline and coverage exact. In sunlight the full spruce and saguaro are at 0.70 and 0.73 of Sylva's brightness, the others at 0.92 to 1.09</td>
+<td>Detail levels and full plant, glTF, Unity 6000.7.1 with URP</td>
+<td>24 species. Detail level 0 matches by eye. LOD1 to LOD3 and the impostor, drawn at the sizes where they take over, keep shape and colour but are up to 1.5 times too bright in the sun, and thin in some species. The full spruce is 1.27 times too bright</td>
 </tr>
 <tr>
 <td>Bevy, MAGE with 2.1</td>
@@ -2267,4 +2268,4 @@ switched on, triangles near by and voxels beyond. Their motion fades out between
 </tr>
 </tbody>
 </table></div>
-<p><code>sylva pack</code> reads its own <code>pack.json</code> to find what is still right. Without the file it builds everything again.</p></article></div><footer><div class="in"><span>Sylva 1.0.0. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
+<p><code>sylva pack</code> reads its own <code>pack.json</code> to find what is still right. Without the file it builds everything again.</p></article></div><footer><div class="in"><span>Sylva 1.0.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
