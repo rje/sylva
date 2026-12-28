@@ -8,7 +8,7 @@ Before 1.0, any release may change what a recipe grows into. The same version, r
 
 - **A full export takes seconds.** An oak with all detail levels, its impostor and 1K textures: 5 seconds instead of 69 on the same laptop; a fern 3 instead of 18.
   What a camera sees is now found on the GPU, for everything that is measured or baked. Without a GPU the processor does it, and the oak takes about 14 seconds.
-  Shade is no longer traced ray by ray: the stored share of the sky and the impostor's sun map come from one coarse grid of the plant's light, and brightness is compared with ordinary shadow maps.
+  Shade is no longer traced ray by ray: the stored share of the sky comes from one coarse grid of the plant's light, and everything about the sun from ordinary shadow maps.
 - **Same files, with one condition.** The plant itself is the same everywhere. Detail levels and impostors are the same on every run on one machine, but another GPU may round a few pixels
   differently. With `SYLVA_CPU=1` they do not depend on the GPU.
 - `sylva build <plant> --plant-only` exports just the plant, without detail levels, impostor and stored shade, in 1 to 2 seconds. The oak was imported into Unreal this way and passes.

@@ -7,7 +7,6 @@
 
 use crate::cards::{leaf_ref, CardAtlas, SourceTextures, CARD_ALPHA_CUTOFF};
 use crate::light;
-use crate::crown::CrownLight;
 use crate::shadow::{Caster, Shadows};
 use crate::regions::{self, Glows};
 use crate::raster::{dilate_tile, linear_to_srgb_u8, pack_normal_u8, plant_coverage, unorm_u8, BakeMaterial, GBuffer, GSample, MipTex, OrthoView, Resolved};
@@ -104,7 +103,6 @@ pub(crate) fn bake_impostor(
     shine: &[Vec3],
     // The same region by region.
     (glows, plant): (&Glows, &light::Texels),
-    crown_light: &CrownLight,
 ) -> ImpostorSet {
     let crown = CrownField::measure(asset);
     let size: usize = match asset.textures.bark_albedo.width {
@@ -167,12 +165,12 @@ pub(crate) fn bake_impostor(
 
     let (mut summer, seen) = render(false);
     // What was drawn also casts the shadows.
-    let every_sun: Vec<Vec3> = few_suns().into_iter().chain(light::SCREEN.iter().flat_map(|(_, suns)| suns.map(light::sun_dir))).collect();
+    let every_sun: Vec<Vec3> = suns().into_iter().chain(light::SCREEN.iter().flat_map(|(_, suns)| suns.map(light::sun_dir))).collect();
     let dark = Shadows::new(b.center, b.radius, &every_sun, &match &card_tex {
         Some((mesh, tex)) => vec![Caster::solid(&asset.skeleton_mesh), Caster::cut_out(mesh, &tex[0], CARD_ALPHA_CUTOFF)],
         None => Caster::plant(asset, parts, true),
     });
-    let mut sun = sun_reach(&summer, cell, &b, crown_light);
+    let mut sun = sun_reach(&summer, cell, &b, &dark);
     // The plant itself, every twig in full, seen from `dir`.
     let covers = |dir: Vec3, winter: bool| plant_coverage(asset, parts, b.center, b.radius, dir, 384, !winter);
     let alpha = solve_alpha(&summer, cell, &b, &|d| covers(d, false));
@@ -191,8 +189,7 @@ pub(crate) fn bake_impostor(
     let (spring, autumn) = (recolour(Season::Spring), recolour(Season::Autumn));
     let winter = seasonal.filter(|_| card_tex.is_some()).map(|_| {
         let (bare, _) = render(true);
-        let bare_light = CrownLight::new(asset, false, &[], &suns());
-        let sun = sun_reach(&bare, cell, &b, &bare_light);
+        let sun = sun_reach(&bare, cell, &b, &Shadows::new(b.center, b.radius, &suns(), &Caster::plant(asset, parts, false)));
         let alpha = solve_alpha(&bare, cell, &b, &|d| covers(d, true));
         let gain = light_gain(&stage.plant(asset, parts, &stage.shade(&Caster::plant(asset, parts, false)), [&bark, &leaf, &accent], false), &bare, &sun, cell, &b, crown);
         let w = write_maps(asset, &bare, &sun, size, cell, &b, gain, &alpha);
@@ -402,23 +399,69 @@ fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], see
     });
 }
 
-/// The sun that reaches each texel, as [`reach`] reads it. A leaf on the south side of a crown is lit from the south and dark from the north; a
-/// straight line holds that, survives mip-mapping, and unlike a shadow lookup cannot land on the wrong leaf.
-fn sun_reach(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, crown: &CrownLight) -> Vec<Vec<Vec4>> {
+/// Fits [`reach`] to the shadows of [`suns`], which come first in `dark`.
+///
+/// A leaf on the south side of a crown is lit from the south and dark from the north; a straight line holds that, survives mip-mapping, and
+/// unlike a shadow lookup cannot land on the wrong leaf. Four texels side by side share a line, so that each sun is asked at one of four places.
+fn sun_reach(tiles: &[Vec<Option<Resolved>>], cell: usize, b: &Bounds, dark: &Shadows) -> Vec<Vec<Vec4>> {
+    let suns: Vec<Vec4> = suns().iter().map(|s| s.extend(1.0)).collect();
+    let square = |a: Vec4| Mat4::from_cols(a * a.x, a * a.y, a * a.z, a);
+    let fit = |k: usize, tile: &[Option<Resolved>], four: [usize; 4]| -> Vec4 {
+        let (right, up, view) = cell_frame(k % GRID, k / GRID);
+        let at = |i: usize| ((i as f32 + 0.5) / cell as f32 * 2.0 - 1.0) * b.radius;
+        let mut seen = [(Vec3::ZERO, Vec3::ZERO, 0.0f32); 4];
+        let mut n = 0;
+        for (i, t) in four.into_iter().filter_map(|i| Some((i, tile[i].as_ref()?))) {
+            seen[n] = (b.center + right * at(i % cell) - up * at(i / cell) + view * t.z, t.normal * t.coherence, t.foliage);
+            n += 1;
+        }
+        if n == 0 {
+            return Vec4::W;
+        }
+        let mean = seen[..n].iter().map(|s| s.1).sum::<Vec3>() / n as f32;
+        let looks: [(f32, bool); GRID * GRID / 2] = std::array::from_fn(|j| {
+            let (p, normal, foliage) = seen[j % n];
+            (light::mean_sun(mean, suns[j].truncate()) + 0.1 * foliage + 0.02, dark.on(j, p, normal.normalize_or(view)) > 0.5)
+        });
+        let lit = looks.iter().filter(|l| l.1).count();
+        if lit == 0 || lit == looks.len() {
+            return Vec4::W * f32::from(u8::from(lit > 0));
+        }
+        let mut line = Vec4::splat(f32::NAN);
+        for _ in 0..4 {
+            let (mut a, mut rhs) = (Mat4::ZERO, Vec4::ZERO);
+            for (s, (weight, lit)) in suns.iter().zip(&looks) {
+                // The result is clamped, so overshooting on the right side is no error.
+                let now = line.dot(*s);
+                if *lit && now > 1.0 || !*lit && now < 0.0 {
+                    continue;
+                }
+                a += square(*s) * *weight;
+                rhs += if *lit { *s * *weight } else { Vec4::ZERO };
+            }
+            if a.w_axis.w <= 1e-6 {
+                break;
+            }
+            let soften = 0.03 * a.w_axis.w;
+            a += Mat4::from_diagonal(Vec4::new(soften, soften, soften, 1e-4));
+            line = a.inverse() * rhs;
+        }
+        // Shrinking all four together keeps the line between light and shade where it is.
+        let steep = (line.abs().max_element() / SUN_RANGE).max(1.0);
+        (line - Vec4::W * 0.5) / steep + Vec4::W * 0.5
+    };
+    let half = cell / 2;
     tiles
         .par_iter()
         .enumerate()
         .map(|(k, tile)| {
-            let (right, up, view) = cell_frame(k % GRID, k / GRID);
-            let at = |i: usize| ((i as f32 + 0.5) / cell as f32 * 2.0 - 1.0) * b.radius;
-            let line = |(i, t): (usize, &Option<Resolved>)| {
-                let Some(t) = t else { return Vec4::W };
-                let fit = crown.sun_line(b.center + right * at(i % cell) - up * at(i / cell) + view * t.z, t.normal * t.coherence);
-                // Shrinking all four together keeps the line between light and shade where it is.
-                let steep = (fit.abs().max_element() / SUN_RANGE).max(1.0);
-                (fit - Vec4::W * 0.5) / steep + Vec4::W * 0.5
-            };
-            tile.iter().enumerate().map(line).collect()
+            let lines: Vec<Vec4> = (0..half * half)
+                .map(|i| {
+                    let first = i / half * 2 * cell + i % half * 2;
+                    fit(k, tile, [first, first + 1, first + cell + 1, first + cell])
+                })
+                .collect();
+            (0..cell * cell).map(|i| if tile[i].is_some() { lines[i / cell / 2 * half + i % cell / 2] } else { Vec4::W }).collect()
         })
         .collect()
 }

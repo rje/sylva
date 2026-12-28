@@ -161,7 +161,7 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         let [lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss] = atlas.map_or_else(Default::default, |a| [a.albedo, a.normal, a.orm, a.sss].map(Some));
         return LodSet { levels, lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss, uses_alpha_cards, ..Default::default() };
     }
-    let imp = bake_impostor(asset, &coarse, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, (&glows, &fine), &sky.light);
+    let imp = bake_impostor(asset, &coarse, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, (&glows, &fine));
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
         None => (None, None, None, None, None),

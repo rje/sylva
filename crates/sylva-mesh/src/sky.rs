@@ -35,7 +35,7 @@ pub(crate) struct Measured {
 
 /// Works out the sky's light on the plant and writes it on its body, its parts and their instances.
 pub(crate) fn measure(asset: &mut GeneratedAsset) -> Measured {
-    let light = CrownLight::new(asset, true, &sky(), &crate::impostor::suns());
+    let light = CrownLight::new(asset, &sky());
     let solid = |m: &MeshData, xf: Affine3A| -> Vec<f32> {
         let turn = Mat3::from(xf.matrix3).inverse().transpose();
         (0..m.positions.len()).into_par_iter().map(|i| light.on_surface(xf.transform_point3(m.positions[i]), (turn * m.normals[i]).normalize_or(Vec3::Y))).collect()

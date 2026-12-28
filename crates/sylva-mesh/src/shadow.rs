@@ -84,7 +84,12 @@ impl Shadows {
 
     /// The share of light from this sun, one of those the maps were made for, that reaches a surface facing `n` or the opposite: all or nothing.
     pub fn sun_on(&self, p: Vec3, n: Vec3, sun: Vec3) -> f32 {
-        let map = self.maps.iter().find(|m| m.sun == sun).expect("a map for every sun");
+        self.on(self.maps.iter().position(|m| m.sun == sun).expect("a map for every sun"), p, n)
+    }
+
+    /// The same for the `k`-th sun.
+    pub fn on(&self, k: usize, p: Vec3, n: Vec3) -> f32 {
+        let map = &self.maps[k];
         let at = map.to_px.transform_point3(p);
         if !(0.0..Self::PX as f32).contains(&at.x) || !(0.0..Self::PX as f32).contains(&at.y) {
             return 1.0;
