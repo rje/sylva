@@ -3,6 +3,10 @@
 
     python3 engines/unreal/check.py out/english_oak [more folders]
 
+    python3 engines/unreal/check.py --look out/english_oak [more folders]
+
+With --look one editor takes all folders and only draws them, as `reference/unreal.png`, to be judged by eye. Nothing is measured.
+
 A folder comes from `sylva build <species> --gltf --reference`. Prints one IMPORT line per plant: PASS, FAIL, or NOT RUN when there is no editor.
 Passes when every part arrives with its material and as a Nanite mesh, the outline is within 1% and coverage within 10% of Sylva's in every view. Light is not
 compared: Unreal's leaves, sky and exposure are its own. The number of capsules is printed, not judged.
@@ -218,7 +222,28 @@ def check(folder):
     return False
 
 
+def look(folders):
+    """Draws every plant and tells whether all its parts arrived."""
+    folders = [f for f in (Path(f).resolve() for f in folders) if ready(f) is None]
+    if not folders:
+        return False
+    good, begun = [], [time.time()]
+
+    def each(folder):
+        r = json.loads((folder / "reference/unreal.json").read_text())
+        good.append(not r["problems"])
+        print(f"IMPORT {'DRAWN' if good[-1] else 'FAIL'} {folder.name}: {r['instances']} parts placed, {time.time() - begun[0]:.0f} s" + "".join(f"; {p}" for p in r["problems"]), flush=True)
+        begun[0] = time.time()
+
+    why = run_editor(folders, folders[0] / "reference/unreal.log", {"SYLVA_LOOK": "1"}, each)
+    if why:
+        print(f"IMPORT NOT RUN for {len(folders) - len(good)} plants: {why}")
+    return not why and all(good)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--look"]:
+        sys.exit(0 if look(sys.argv[2:]) else 1)
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     sys.exit(0 if all([check(f) for f in sys.argv[1:]]) else 1)

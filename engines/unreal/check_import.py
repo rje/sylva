@@ -13,6 +13,7 @@ FOLDERS = os.environ["SYLVA_PLANT"].split(os.pathsep)
 SETTLE = 400  # Frames before the first picture: shaders and Nanite data are built while the editor idles.
 OVER = 2  # Pixels per pixel of the reference pictures, each way.
 FINE = 4  # The same for the outline: a top shoot thinner than a pixel falls between coarser samples.
+LOOK = "SYLVA_LOOK" in os.environ  # Only the finished picture; nothing is measured.
 ADDED = []  # What stands in the level because of the plant being checked.
 sys.path.insert(0, HERE)
 
@@ -120,7 +121,7 @@ def run(folder, ref):
     solid = capsules(plant, sylva_import)
     parts = everything(plant)
     sources = unreal.SceneCaptureSource
-    raw = [camera(world, parts, v, doc, sources.SCS_SCENE_COLOR_HDR, over) for v in doc["views"] for over in (OVER, FINE)]
+    raw = [camera(world, parts, v, doc, sources.SCS_SCENE_COLOR_HDR, over) for v in doc["views"] for over in (OVER, FINE)] if not LOOK else []
     pretty = camera(world, parts, doc["views"][0], doc, sources.SCS_FINAL_COLOR_LDR)
     frame = [0]
 
@@ -139,7 +140,7 @@ def run(folder, ref):
                 with open(os.path.join(ref, f"unreal_{k // 2}_{(OVER, FINE)[k % 2]}.f32"), "wb") as f:
                     array.array("f", (c for p in px for c in (p.r, p.g, p.b, p.a))).tofile(f)
             unreal.RenderingLibrary.export_render_target(world, pretty.texture_target, ref, "unreal.png")
-            finish(ref, {"engine": unreal.SystemLibrary.get_engine_version(), "instances": placed, "capsules": solid, "problems": problems, "over": [OVER, FINE]})
+            finish(ref, {"engine": unreal.SystemLibrary.get_engine_version(), "instances": placed, "capsules": solid, "problems": problems, "over": [] if LOOK else [OVER, FINE]})
         except Exception:
             stop()
 
