@@ -102,18 +102,90 @@ fn snap_vertices(m: &mut MeshData, step: f32) {
     }
 }
 
+/// Placed triangles that are quick to draw, and enough for any picture of a whole plant.
+const ENOUGH: usize = 10_000_000;
+
 /// The parts as they look from where the whole plant fills a picture. A leaf is smaller than a pixel there and needs a few triangles, not sixty.
 /// They serve to measure the plant, never to be exported.
 pub(crate) fn coarse_parts(asset: &GeneratedAsset) -> std::borrow::Cow<'_, [PrototypeMesh]> {
-    /// Placed triangles that are quick to draw as they are.
-    const PLENTY: usize = 3_000_000;
     let org = &asset.graph.organs;
     let placed: usize = org.proto_id.iter().filter_map(|k| asset.prototypes.get(k.0 as usize)).map(PrototypeMesh::triangle_count).sum();
-    if placed < PLENTY {
+    if placed < ENOUGH {
         return std::borrow::Cow::Borrowed(&asset.prototypes);
     }
-    let coarse = |m: &MeshData| if m.triangle_count() < 200 { m.clone() } else { crate::simplify::simplify_chain(m, &[(m.triangle_count() / 10).max(crate::cards::leaf_components(m).len())]).remove(0) };
+    // A needle has two sides, often of different colours, so at least two triangles.
+    let coarse = |m: &MeshData| {
+        if m.triangle_count() < 200 {
+            return m.clone();
+        }
+        let mut few = crate::simplify::simplify_chain(m, &[(m.triangle_count() * ENOUGH / placed).max(2 * crate::cards::leaf_components(m).len())]).remove(0);
+        // With their round edges leaves lose area. Each grows about its middle until all together have as much as before.
+        let pieces = crate::cards::leaf_components(&few);
+        let (before, after) = (area(m), pieces.iter().map(|p| p.2).sum::<f32>());
+        let k = (before / after.max(1e-12)).sqrt().clamp(1.0, 1.3);
+        for (tris, mid, _) in &pieces {
+            let mut own: Vec<u32> = tris.iter().flat_map(|t| few.indices[*t as usize * 3..][..3].iter().copied()).collect();
+            own.sort_unstable();
+            own.dedup();
+            let mid = *mid;
+            own.iter().for_each(|i| few.positions[*i as usize] = mid + (few.positions[*i as usize] - mid) * k);
+        }
+        few
+    };
     std::borrow::Cow::Owned(asset.prototypes.par_iter().map(|p| PrototypeMesh { wood: coarse(&p.wood), foliage: coarse(&p.foliage), accent: coarse(&p.accent), ..p.clone() }).collect())
+}
+
+fn area(m: &MeshData) -> f32 {
+    let of = |t: &[u32; 3]| t.map(|i| m.positions[i as usize]);
+    m.indices.as_chunks::<3>().0.iter().map(of).map(|[a, b, c]| (b - a).cross(c - a).length() * 0.5).sum()
+}
+
+/// The same for pictures that show the whole plant and nothing closer. A conifer has a hundred million needles, each a fraction of a pixel.
+fn far_parts<'a>(asset: &GeneratedAsset, parts: &'a [PrototypeMesh]) -> std::borrow::Cow<'a, [PrototypeMesh]> {
+    let placed: usize = asset.graph.organs.proto_id.iter().filter_map(|k| parts.get(k.0 as usize)).map(PrototypeMesh::triangle_count).sum();
+    if placed <= 2 * ENOUGH {
+        return std::borrow::Cow::Borrowed(parts);
+    }
+    // The finest picture taken of the plant has pixels of this size.
+    let (lo, hi) = asset.drawn_bounds();
+    let pixel = (hi - lo).max_element() / FINE_PX as f32;
+    std::borrow::Cow::Owned(parts.par_iter().map(|p| PrototypeMesh { foliage: thin(&p.foliage, placed.div_ceil(2 * ENOUGH), pixel), ..p.clone() }).collect())
+}
+
+/// Keeps one needle in up to `most`, that many times as wide. While they stay narrower than a pixel, a picture shows the same: as much
+/// of each pixel is covered on average.
+fn thin(m: &MeshData, most: usize, pixel: f32) -> MeshData {
+    let needles = crate::cards::leaf_components(m);
+    // Along its longest edge a needle keeps its length.
+    let shape = |tris: &[u32]| {
+        let corners: Vec<usize> = tris.iter().flat_map(|t| m.indices[*t as usize * 3..][..3].iter().map(|i| *i as usize)).collect();
+        let edges = corners.chunks(3).flat_map(|t| [(t[0], t[1]), (t[1], t[2]), (t[2], t[0])]);
+        let long = edges.map(|(a, b)| m.positions[b] - m.positions[a]).max_by(|a, b| a.length_squared().total_cmp(&b.length_squared())).unwrap_or(Vec3::Y).normalize_or(Vec3::Y);
+        let mid = corners.iter().map(|i| m.positions[*i]).sum::<Vec3>() / corners.len().max(1) as f32;
+        let wide = 2.0 * corners.iter().map(|i| (m.positions[*i] - mid).reject_from_normalized(long).length()).fold(0.0, f32::max);
+        (corners, long, mid, wide)
+    };
+    let widest: f32 = needles.iter().step_by(needles.len() / 50 + 1).map(|n| shape(&n.0).3).fold(0.0, f32::max);
+    let k = most.min((pixel / widest.max(1e-9)) as usize);
+    if k < 2 {
+        return m.clone();
+    }
+    let mut out = MeshData::default();
+    for n in needles.iter().step_by(k) {
+        let (corners, long, mid, _) = shape(&n.0);
+        for i in corners {
+            let off = m.positions[i] - mid;
+            let along = off.project_onto_normalized(long);
+            out.indices.push(out.positions.len() as u32);
+            out.positions.push(mid + along + (off - along) * k as f32);
+            out.normals.push(m.normals[i]);
+            out.uvs.push(m.uvs[i]);
+            out.colors.extend(m.colors.get(i));
+            out.sky.extend(m.sky.get(i));
+            out.mat_ids.extend(m.mat_ids.get(i));
+        }
+    }
+    out
 }
 
 /// Build the full LOD chain, card atlas and impostor for an asset.
@@ -130,14 +202,15 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
     let bounds = crate::impostor::measure_bounds(asset);
     let stage = Stage { center: bounds.center, radius: bounds.radius, all_body: is_all_body(asset, &bounds) };
     let coarse = coarse_parts(asset);
-    let dark = stage.shade(&Caster::plant(asset, &coarse, true));
-    let shine = stage.plant(asset, &coarse, &dark, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
+    let far = far_parts(asset, &coarse);
+    let dark = stage.shade(&Caster::plant(asset, &far, true));
+    let shine = stage.plant(asset, &far, &dark, [&src.bark(asset), &src.leaf(asset), &src.accent()], true);
     let tall = [0.0, asset.graph.height().max(0.1)];
     let (glows, fine) = {
         let (bark, leaf, accent) = (src.bark(asset), src.leaf(asset), src.accent());
         let mats = [&bark, &leaf, &accent];
-        let glows = crate::regions::measure(&stage, tall, PLANT_PX, &stage.draw_plant(asset, &coarse, PLANT_PX, mats, true), &dark, &|_| true);
-        (glows, stage.texels(FINE_PX, &stage.draw_plant(asset, &coarse, FINE_PX, mats, true), &dark, &|_| true))
+        let glows = crate::regions::measure(&stage, tall, PLANT_PX, &stage.draw_plant(asset, &far, PLANT_PX, mats, true), &dark, &|_| true);
+        (glows, stage.texels(FINE_PX, &stage.draw_plant(asset, &far, FINE_PX, mats, true), &dark, &|_| true))
     };
     let (mut levels, mut atlas) = if direct {
         let mut levels = build_specialized_lod_chain(asset);
@@ -149,7 +222,7 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         let cards = crate::cards::card_budgets(asset, stage.all_body);
         let boughs = if stage.all_body { crate::boughs::plan_rows(asset, cards) } else { crate::boughs::plan(asset, cards) };
         let mut atlas = bake_card_atlas(asset, &coarse, &src, cluster_counts(asset), &boughs);
-        let mut levels = build_card_lods(asset, &coarse, recipe, &atlas, &boughs, stage.all_body);
+        let mut levels = build_card_lods(asset, &far, recipe, &atlas, &boughs, stage.all_body);
         levels.iter_mut().for_each(|l| sky.onto(&mut l.mesh, true));
         match_light(asset, &src, &mut atlas, &stage, &shine, (&glows, &fine), &mut levels);
         (levels, Some(atlas))
@@ -161,7 +234,7 @@ pub(crate) fn build_lod_set(asset: &GeneratedAsset, recipe: Option<&sylva_core::
         let [lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss] = atlas.map_or_else(Default::default, |a| [a.albedo, a.normal, a.orm, a.sss].map(Some));
         return LodSet { levels, lod_card_albedo, lod_card_normal, lod_card_orm, lod_card_sss, uses_alpha_cards, ..Default::default() };
     }
-    let imp = bake_impostor(asset, &coarse, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, (&glows, &fine));
+    let imp = bake_impostor(asset, &far, recipe, &src, atlas.as_ref().filter(|_| !direct).map(|a| (&levels[0].mesh, a)), bounds, &shine, (&glows, &fine));
     let (winter_albedo, winter_normal, winter_depth, winter_orm, winter_sun) = match imp.winter {
         Some(w) => (Some(w.albedo), Some(w.normal), Some(w.depth), Some(w.orm), Some(w.sun)),
         None => (None, None, None, None, None),

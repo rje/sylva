@@ -261,11 +261,6 @@ pub(crate) fn suns() -> Vec<Vec3> {
     (0..GRID * GRID).filter(|k| (k % GRID + k / GRID).is_multiple_of(2)).map(|k| cell_frame(k % GRID, k / GRID).2).collect()
 }
 
-/// Enough of them to fit five numbers to.
-fn few_suns() -> Vec<Vec3> {
-    suns().into_iter().step_by(4).collect()
-}
-
 /// What a baked view shows: pixel, place and surface.
 type Seen = Vec<(u32, Vec3, GSample)>;
 
@@ -286,7 +281,7 @@ fn points(gb: &GBuffer) -> Seen {
 /// the plant, and with the same light it would look brighter.
 #[allow(clippy::too_many_arguments)]
 fn fit_tiles(tiles: &mut [Vec<Option<Resolved>>], reaches: &mut [Vec<Vec4>], seen: &[Seen], cell: usize, b: &Bounds, gain: (Vec3, f32, f32), plant: &light::Texels, dark: &Shadows) {
-    let (step, suns) = ((cell / SHOWN).max(1), few_suns());
+    let (step, suns) = ((cell / SHOWN).max(1), suns());
     let sw = cell / step;
     let small: Vec<_> = tiles.par_iter().map(|t| shrink(t, cell, step)).collect();
     // What a screen shows of what a view was drawn from.

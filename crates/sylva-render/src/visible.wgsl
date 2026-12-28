@@ -56,22 +56,32 @@ fn squeeze(uv: array<vec2<f32>, 3>, s: array<vec3<f32>, 3>) -> vec4<f32> {
 @vertex
 fn vertex(@builtin(vertex_index) v: u32, @builtin(instance_index) place: u32) -> Out {
     let t = v / 3u;
-    var s: array<vec3<f32>, 3>;
-    var uv: array<vec2<f32>, 3>;
-    for (var k = 0u; k < 3u; k++) {
-        let i = indices[t * 3u + k];
-        s[k] = corner(i, place);
-        if part.cut > 0.0 { uv[k] = uvs[i]; }
+    var p: vec3<f32>;
+    var own = vec2(0.0);
+    var narrow = vec4(0.0);
+    if part.cut > 0.0 {
+        // How the texture is squeezed takes all three corners.
+        var s: array<vec3<f32>, 3>;
+        var uv: array<vec2<f32>, 3>;
+        for (var k = 0u; k < 3u; k++) {
+            let i = indices[t * 3u + k];
+            s[k] = corner(i, place);
+            uv[k] = uvs[i];
+        }
+        p = s[v % 3u];
+        own = uv[v % 3u];
+        narrow = squeeze(uv, s);
+    } else {
+        p = corner(indices[v], place);
     }
-    let p = s[v % 3u];
     var out: Out;
     let q = (p.xy - 0.5) / view.every + 0.5;
     out.at = vec4(q.x / view.size.x * 2.0 - 1.0, 1.0 - q.y / view.size.y * 2.0, (p.z - view.low) / (view.high - view.low), 1.0);
-    out.uv = uv[v % 3u];
+    out.uv = own;
     out.z = p.z;
     out.place = place;
     out.triangle = t;
-    if part.cut > 0.0 { out.squeeze = squeeze(uv, s); }
+    out.squeeze = narrow;
     return out;
 }
 
