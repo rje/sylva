@@ -27,17 +27,28 @@ fn assign(v: &[u8; 16], r0: i32, r1: i32) -> (i64, [u8; 16]) {
     (sum, codes)
 }
 
+/// The sum that `assign` finds, without the codes: all 16 values at once, which the compiler turns into vector instructions.
+fn error(v: &[i16; 16], r0: i32, r1: i32) -> i64 {
+    let mut near = [i16::MAX; 16];
+    for p in palette(r0, r1).map(|p| p as i16) {
+        for (n, x) in near.iter_mut().zip(v) {
+            *n = (p - x).abs().min(*n);
+        }
+    }
+    near.iter().map(|&d| d as i32 * d as i32).sum::<i32>() as i64
+}
+
 /// Moves both ends in ever smaller steps for as long as the error falls.
-fn search(v: &[u8; 16], start: (i32, i32), eight: bool) -> (i64, i32, i32) {
+fn search(v: &[i16; 16], start: (i32, i32), eight: bool) -> (i64, i32, i32) {
     let legal = |a: i32, b: i32| (0..256).contains(&a) && (0..256).contains(&b) && (a > b) == eight;
-    let mut best = (assign(v, start.0, start.1).0, start.0, start.1);
+    let mut best = (error(v, start.0, start.1), start.0, start.1);
     for step in [8, 4, 2, 1] {
         loop {
             let (_, a, b) = best;
             for (da, db) in [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, 1), (1, -1), (1, 1), (-1, -1)] {
                 let (a, b) = (a + da * step, b + db * step);
                 if legal(a, b) {
-                    best = best.min((assign(v, a, b).0, a, b));
+                    best = best.min((error(v, a, b), a, b));
                 }
             }
             if (best.1, best.2) == (a, b) {
@@ -50,17 +61,18 @@ fn search(v: &[u8; 16], start: (i32, i32), eight: bool) -> (i64, i32, i32) {
 
 pub fn encode_bc4(v: &[u8; 16]) -> [u8; 8] {
     let (lo, hi) = (*v.iter().min().unwrap() as i32, *v.iter().max().unwrap() as i32);
-    let mut best = (assign(v, lo, hi).0, lo, hi);
+    let near = v.map(|x| 35 * x as i16);
+    let mut best = (error(&near, lo, hi), lo, hi);
     if best.0 > 0 {
         // From the full range and from a narrower one, since either can end in a dip that is not the lowest.
         for inset in [0, (hi - lo) / 8] {
-            best = best.min(search(v, (hi - inset, lo + inset), true));
+            best = best.min(search(&near, (hi - inset, lo + inset), true));
         }
-        // Six steps, with 0 and 255 exact: the ends need only span what lies between.
+        // Six steps, with 0 and 255 exact: the ends need only span what lies between. Without a 0 or 255, eight steps are better.
         let inner = || v.iter().map(|&x| x as i32).filter(|x| (1..255).contains(x));
-        if let (Some(a), Some(b)) = (inner().min(), inner().max()) {
+        if let (Some(a), Some(b), true) = (inner().min(), inner().max(), lo == 0 || hi == 255) {
             for inset in [0, (b - a) / 8] {
-                best = best.min(search(v, (a + inset, b - inset), false));
+                best = best.min(search(&near, (a + inset, b - inset), false));
             }
         }
     }

@@ -156,24 +156,25 @@ impl Line {
     }
 }
 
-fn nearest(t: &Texels, ends: [[u8; 4]; 2], w: [u32; 4], bits: u32) -> ([u8; 16], u32) {
-    let n = 1usize << bits;
-    let mut steps = [[0i32; 4]; 16];
-    for (k, s) in steps[..n].iter_mut().enumerate() {
-        *s = std::array::from_fn(|c| mix(ends[0][c], ends[1][c], weight(bits, k as u32)) as i32);
-    }
-    let (mut index, mut sum) = ([0; 16], 0);
-    for (i, t) in t.iter().enumerate() {
-        let mut best = u32::MAX;
-        for (k, s) in steps[..n].iter().enumerate() {
-            let e = (0..4).map(|c| (s[c] - t[c] as i32).pow(2) as u32 * w[c]).sum();
-            if e < best {
-                (best, index[i]) = (e, k as u8);
+/// The nearest step for every texel, and the sum of the errors. Goes step by step over all 16 texels at once, which the
+/// compiler turns into vector instructions. Of equally near steps the first counts.
+fn nearest(t: &[[i16; 16]; 4], ends: [[u8; 4]; 2], w: [u32; 4], bits: u32) -> ([u8; 16], u32) {
+    let (mut best, mut index) = ([u32::MAX; 16], [0u32; 16]);
+    for k in 0..1u32 << bits {
+        let mut sum = [0u32; 16];
+        for c in (0..4).filter(|&c| w[c] > 0) {
+            let step = mix(ends[0][c], ends[1][c], weight(bits, k)) as i16;
+            for (s, x) in sum.iter_mut().zip(&t[c]) {
+                let d = step - x;
+                *s += (d as i32 * d as i32) as u32 * w[c];
             }
         }
-        sum += best;
+        for ((b, i), s) in best.iter_mut().zip(&mut index).zip(sum) {
+            *i = if s < *b { k } else { *i };
+            *b = s.min(*b);
+        }
     }
-    (index, sum)
+    (index.map(|i| i as u8), best.iter().sum())
 }
 
 /// The two ends of the longest direction through the texels.
@@ -224,6 +225,7 @@ fn refit(t: &Texels, index: &[u8; 16], bits: u32) -> Option<[[f32; 4]; 2]> {
 fn fit(t: &Texels, w: [u32; 4], grid: Grid, bits: u32) -> Line {
     let mut best = Line { code: [[0; 4]; 2], p: [0; 2], index: [0; 16], error: u32::MAX };
     let mut ends = spread(t, w);
+    let channels: [[i16; 16]; 4] = std::array::from_fn(|c| t.map(|t| t[c] as i16));
     let all = |v| w[3] > 0 && t.iter().all(|t| t[3] == v);
     let tries: &[[u8; 2]] = match grid {
         // Alpha of 255 everywhere stays 255, and 0 stays 0.
@@ -235,7 +237,7 @@ fn fit(t: &Texels, w: [u32; 4], grid: Grid, bits: u32) -> Line {
         let before = best.error;
         for &p in tries {
             let s: [[(u8, u8); 4]; 2] = std::array::from_fn(|e| ends[e].map(|x| grid.snap(x, p[e])));
-            let (index, error) = nearest(t, s.map(|e| e.map(|x| x.1)), w, bits);
+            let (index, error) = nearest(&channels, s.map(|e| e.map(|x| x.1)), w, bits);
             if error < best.error {
                 best = Line { code: s.map(|e| e.map(|x| x.0)), p, index, error };
             }
@@ -360,6 +362,11 @@ impl Modes56 {
 
 impl Bc7Encoder for Modes56 {
     fn encode(&self, blocks: &[Texels], out: &mut [[u8; 16]]) {
-        blocks.iter().zip(out).for_each(|(t, o)| *o = self.block(t));
+        // Neighbours are often the same, above all where a picture is empty.
+        let mut last: Option<(&Texels, [u8; 16])> = None;
+        for (t, o) in blocks.iter().zip(out) {
+            *o = last.filter(|l| l.0 == t).map_or_else(|| self.block(t), |l| l.1);
+            last = Some((t, *o));
+        }
     }
 }

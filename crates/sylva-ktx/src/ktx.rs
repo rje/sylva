@@ -6,8 +6,8 @@ use structured_zstd::{decoding::FrameDecoder, encoding};
 
 const MAGIC: [u8; 12] = *b"\xABKTX 20\xBB\r\n\x1A\n";
 const ZSTANDARD: u32 = 2;
-/// Changing this changes every file.
-const EFFORT: i32 = 19;
+/// 19 takes eight times as long and saves 2 to 4% of the file. Changing this changes every file.
+const EFFORT: i32 = 7;
 /// Keys in the order the specification asks for. First row at the top, first texel at the left.
 const VALUES: [(&str, &str); 2] = [("KTXorientation", "rd"), ("KTXwriter", "Sylva")];
 const MIN_SIDE: u32 = 128;
