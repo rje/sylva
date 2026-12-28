@@ -533,6 +533,10 @@ can be measured. Look at the pictures, and beside a photo.</p>
 <td>Also one file with everything for USD</td>
 </tr>
 <tr>
+<td><code>--plant-only</code></td>
+<td>Exports in seconds: only the plant at full detail, for Unreal with Nanite. No detail levels, far stand-in or stored shade, which other engines need</td>
+</tr>
+<tr>
 <td><code>--target ue5.7</code></td>
 <td>Adds the attributes of Unreal's Nanite assemblies. Not tested in an engine</td>
 </tr>
@@ -584,7 +588,8 @@ each plant whether it <code>works</code>, is <code>flawed</code> (usable, and wh
 below 13 GB of free disk. <code>map</code> puts all of them in rows on one map, each with its name.</p>
 <p>Known flaws there: the spruce's crown covers 17% less than in Sylva's own picture, and the flat stand-in for the distance does not move.</p>
 <h2 id="8-unity">8. Unity</h2>
-<p><strong>Written but never run</strong>: no editor was at hand. <a href="https://github.com/rje/sylva/blob/main/engines/unity/README.md">engines/unity/README.md</a> has the steps for Unity 6000.4 with URP.</p>
+<p>A package imports the glTF export as two prefabs: the detail levels with the impostor, and the whole plant with its twigs drawn instanced. Nine plants were compared in Unity 6000.7.1 with URP and
+look as in Sylva. <a href="https://github.com/rje/sylva/blob/main/engines/unity/README.md">engines/unity/README.md</a> has the steps and what is missing.</p>
 <h2 id="9-other-engines">9. Other engines</h2>
 <p><code>engines/bevy</code> holds a crate for Bevy 0.20, tried with five of the six main plants on a software renderer; <a href="https://github.com/rje/sylva/blob/main/engines/bevy/README.md">its README</a> says how to use it. Elsewhere, start with <code>downy_oak.gltf</code>: it needs no extension. <code>downy_oak_full.gltf</code> needs
 <code>EXT_mesh_gpu_instancing</code>, and a reader without it must refuse the file.</p>
@@ -616,7 +621,7 @@ nothing has to be simulated. <code>static = true</code> above the first table of
 </tr>
 <tr>
 <td>Unity</td>
-<td>See <a href="https://github.com/rje/sylva/blob/main/engines/unity/README.md">its README</a>. Never run</td>
+<td>Plants stand still. The place for it is marked in the vertex shader</td>
 </tr>
 <tr>
 <td>Bevy</td>
@@ -734,8 +739,7 @@ cargo run --release -p sylva-studio -- --recipe downy_oak.toml --photos ~/Pictur
 <p>A window with sliders, every field of the recipe, undo, wind, detail levels, six seeds beside each other, and a photo beside the plant.
 <a href="06-interactive-studio-ui.html">What it can and cannot do</a>.</p>
 <h2 id="14-letting-an-ai-agent-do-it">14. Letting an AI agent do it</h2>
-<p><code>sylva mcp &lt;folder&gt;</code> is a server for the Model Context Protocol, and everything else works from a shell too. <a href="agents.html">Sylva for AI agents</a> has the set-up,
-the tools and what works well.</p>
+<p>Every command works without a window and reports mistakes as text. <a href="agents.html">Sylva for AI agents</a> has the commands and what works well.</p>
 <h2 id="15-known-limits">15. Known limits</h2>
 <ul>
 <li>A recipe combines the forms in <a href="#which-plant-to-start-from">the map</a>. Within them most plants can be made without Rust; <code>[assembly]</code> covers many odd ones. Rust is needed for a new way of growing,
@@ -749,4 +753,4 @@ the tools and what works well.</p>
 <li>Packs share no texture atlases, and no engine importer reads <code>pack.json</code> yet: import its folders one by one.</li>
 <li>A tree at <code>--tex-res 4096</code> takes over 100 MB on disk.</li>
 <li>Tested in engines: Blender, Unreal and Bevy, each with a few plants. Nothing else. See section 13 of the contract.</li>
-</ul></article></div><footer><div class="in"><span>Sylva 0.9.1. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
+</ul></article></div><footer><div class="in"><span>Sylva 0.9.2. Free under MIT or Apache 2.0.</span><a href="../docs/guide.html">Guide</a><a href="../docs/changelog.html">Changelog</a><a href="https://github.com/rje/sylva/issues">Report a problem</a></div></footer></body></html>
