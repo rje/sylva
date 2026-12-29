@@ -155,7 +155,7 @@ colour = "mix(skin_, base * rgb(0.92, 0.86, 0.72), side)"
 uv = ["mix(0.3125 + 0.3075 * min(1, r / cap_r) * cos(6.2832 * a), stem_u, side)", "mix(0.6875 + 0.3075 * min(1, r / cap_r) * sin(6.2832 * a), 0.54, side)"]
 
 [nodes.mushroom.gill_lines]
-op = "line"
+op = "trace"
 on = "@cap"
 count = 168
 steps = 6
@@ -265,7 +265,7 @@ face = [0, 1, 0]
 cell_ = "floor(draw(0, 3.99))"
 
 [nodes.mushroom.wart.shape]
-op = "line"
+op = "path"
 through = [[0, "0.72 + 0.5 * peak", 0], [0, "0.52 + 0.12 * peak", 0.45], [0, 0.14, 1], [0, -0.3, 0.86]]
 
 [nodes.mushroom.wart.crumb]

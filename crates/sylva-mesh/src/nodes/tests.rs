@@ -3,9 +3,7 @@ use super::*;
 fn thing(text: &str) -> Res<Thing> {
     let group: NodeGraph = toml::from_str(text).unwrap();
     let recipe = sylva_core::SpeciesRecipe::from_toml(include_str!("../../../../recipes/amanita_mushroom.toml")).unwrap();
-    for node in group.values() {
-        loops(&group, &[], &mut Vec::new(), node)?;
-    }
+    sylva_core::form_nodes::check(&group, std::iter::empty())?;
     let world = World { recipe: &recipe, draft: false };
     let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, above: None, made: Mutex::default(), known: Mutex::default() };
     scope.thing("out").map(Arc::unwrap_or_clone)
@@ -88,4 +86,8 @@ fn mistakes_are_named() {
     assert!(wrong("out = { op = \"line\", lenght = 2 }").contains("lenght"));
     assert!(wrong("bow = { op = \"line\" }\nout = { op = \"sweep\", line = \"@bwo\" }").contains("did you mean `bow`"));
     assert!(wrong("a = { op = \"join\", of = \"@out\" }\nout = { op = \"join\", of = \"@a\" }").contains("circle"));
+    assert!(wrong("out = { op = \"lnie\" }").contains("did you mean `line`"));
+    assert!(wrong("wide = 2\nout = { op = \"line\", length = \"wdie * 3\" }").contains("out.length: nothing is called `wdie`; did you mean `wide`"));
+    assert!(wrong("group = { a = 1 }\nout = { op = \"line\" }").contains("nodes.group"));
+    assert!(wrong("out = { op = \"line\", length = \"2 *\" }").contains("out.length"));
 }

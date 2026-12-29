@@ -194,7 +194,7 @@ long_ = "spine_length / 0.03"
 turned = "draw(0, 360)"
 
 [nodes.cluster.outline]
-op = "line"
+op = "path"
 through = [[0, "tall_", 0], [0, "tall_ * 0.96", "round_ * 0.48"], [0, "tall_ * 0.62", "round_ * 0.86"], [0, "tall_ * 0.16", "round_"], [0, "tall_ * -0.3", "round_ * 0.9"]]
 
 [nodes.cluster.cushion]

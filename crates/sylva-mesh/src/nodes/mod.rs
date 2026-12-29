@@ -11,6 +11,7 @@ use crate::parts::Plant;
 use glam::{Quat, Vec2, Vec3};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
+use sylva_core::form_nodes::{like, op_of, read};
 use sylva_core::formula::{Field, Formula, Names, Place, num};
 use sylva_core::wind::Stem;
 use sylva_core::{MeshData, NodeGraph, NodeInput, PlantGraph, PrototypeMesh, Season, SpeciesRecipe, TextureSet, hash_str, splitmix64};
@@ -127,39 +128,8 @@ impl Names for Seeds<'_> {
     }
 }
 
-/// A formula from however it is written.
-fn read(input: &NodeInput) -> Res<Formula> {
-    let list = |l: &[NodeInput]| l.iter().map(read).collect::<Res<Vec<_>>>();
-    Ok(match input {
-        NodeInput::Flag(b) => num(f32::from(u8::from(*b))),
-        NodeInput::Number(v) => num(*v),
-        NodeInput::Text(t) => Formula::parse(t)?,
-        NodeInput::List(l) if l.len() > 1 && l.iter().all(|k| matches!(k, NodeInput::List(p) if p.len() == 2)) => {
-            let keys = l.iter().map(|k| match k {
-                NodeInput::List(p) => match &p[0] {
-                    NodeInput::Number(t) => Ok((*t, read(&p[1])?)),
-                    _ => Err("the first of each pair must be a number".to_string()),
-                },
-                _ => unreachable!(),
-            });
-            Formula::Keys(Box::new(Formula::Var(sylva_core::formula::T)), Arc::new(keys.collect::<Res<_>>()?))
-        }
-        NodeInput::List(l) if l.len() == 2 => Formula::Draw(0, Box::new(<[Formula; 2]>::try_from(list(l)?).unwrap())),
-        NodeInput::List(l) if l.len() == 3 => Formula::Op(sylva_core::formula::Op::Rgb, list(l)?),
-        _ => return Err("this is neither a number nor a formula, a range, a colour or pairs along `t`".into()),
-    })
-}
-
 fn plain(v: f32) -> Field {
     Field::new(&num(v))
-}
-
-fn op_of(node: &NodeInput) -> Option<(&str, &NodeGraph)> {
-    let NodeInput::Table(t) = node else { return None };
-    match t.get("op") {
-        Some(NodeInput::Text(op)) => Some((op, t)),
-        _ => None,
-    }
 }
 
 impl<'a> Scope<'a> {
@@ -179,26 +149,9 @@ impl<'a> Scope<'a> {
             Some(NodeInput::Table(_)) => Err(format!("`{name}` makes a thing, not a number")),
             None => match self.above {
                 Some(s) => s.value(name),
-                None => Err(format!("nothing is called `{name}`{}", self.like(name))),
+                None => Err(format!("nothing is called `{name}`{}", like(name, self.group.keys().chain(self.given.keys()).map(String::as_str)))),
             },
         }
-    }
-
-    fn like(&self, name: &str) -> String {
-        let far = |k: &str| {
-            let (a, b): (Vec<char>, Vec<char>) = (k.chars().collect(), name.chars().collect());
-            let mut row: Vec<usize> = (0..=b.len()).collect();
-            for i in 1..=a.len() {
-                let mut last = std::mem::replace(&mut row[0], i);
-                for j in 1..=b.len() {
-                    let new = (last + usize::from(a[i - 1] != b[j - 1])).min(row[j] + 1).min(row[j - 1] + 1);
-                    last = std::mem::replace(&mut row[j], new);
-                }
-            }
-            row[b.len()]
-        };
-        let near = self.group.keys().chain(self.given.keys()).map(|k| (far(k), k)).min();
-        near.filter(|n| n.0 <= 2).map_or(String::new(), |n| format!("; did you mean `{}`?", n.1))
     }
 
     /// The scope that holds the thing `name`.
@@ -206,7 +159,7 @@ impl<'a> Scope<'a> {
         if matches!(self.group.get(name), Some(NodeInput::Table(_))) {
             return Ok(self);
         }
-        self.above.map_or_else(|| Err(format!("nothing is called `{name}`{}", self.like(name))), |s| s.holder(name))
+        self.above.map_or_else(|| Err(format!("nothing is called `{name}`{}", like(name, self.group.keys().chain(self.given.keys()).map(String::as_str)))), |s| s.holder(name))
     }
 
     fn thing(&self, name: &str) -> Res<Arc<Thing>> {
@@ -239,23 +192,22 @@ impl<'a> Scope<'a> {
 
 impl Block<'_> {
     fn run(&self, op: &str) -> Res<Thing> {
-        let (run, known): (fn(&Self) -> Res<Thing>, &[&str]) = match op {
-            "line" => (shape::line, &["length", "steps", "rise", "veer", "start", "shift", "thick", "through", "on", "along", "round", "side", "count", "wide", "low", "twist"]),
-            "sweep" => (shape::sweep, &["line", "profile", "radius", "angle", "sides", "rings", "step", "panels", "dome", "thick", "open", "pace"]),
-            "sheet" => (shape::sheet, &["line", "left", "right", "fold", "across", "scan", "ear", "back", "mirror"]),
-            "push" => (shape::push, &["what", "by", "along", "lift"]),
-            "paint" => (shape::paint, &["what", "colour", "uv", "to", "picture", "tile", "relief", "rough", "tint"]),
-            "fill" => (solid::fill, &["inside", "low", "high", "cell"]),
-            "wear" => (solid::wear, &["what", "steps", "soft", "hollows"]),
-            "points" => (arrange::points, &["on", "at", "count", "spacing", "apart", "where", "from", "face"]),
-            "pack" => (arrange::pack, &["size", "piece", "gap", "depth"]),
-            "copy" => (arrange::copy, &["what", "at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "called", "still"]),
-            "join" => (arrange::join, &["of"]),
+        let run = match op {
+            "line" => shape::line,
+            "path" => shape::path,
+            "trace" => shape::trace,
+            "sweep" => shape::sweep,
+            "sheet" => shape::sheet,
+            "push" => shape::push,
+            "paint" => shape::paint,
+            "fill" => solid::fill,
+            "wear" => solid::wear,
+            "points" => arrange::points,
+            "pack" => arrange::pack,
+            "copy" => arrange::copy,
+            "join" => arrange::join,
             _ => return Err(format!("no operation is called `{op}`")),
         };
-        if let Some(odd) = self.inputs.keys().find(|k| !["op", "when"].contains(&k.as_str()) && !known.contains(&k.as_str())) {
-            return Err(format!("`{op}` has no input `{odd}`; it takes {}", known.join(", ")));
-        }
         if self.number("when", 1.0)? <= 0.0 {
             return Ok(Thing::default());
         }
@@ -333,42 +285,6 @@ impl Block<'_> {
     }
 }
 
-/// Every block's references, so that blocks which need each other are refused and not run for ever.
-fn loops(group: &NodeGraph, above: &[(&str, &NodeGraph)], path: &mut Vec<*const NodeInput>, node: &NodeInput) -> Res<()> {
-    fn texts<'a>(n: &'a NodeInput, out: &mut Vec<&'a str>) {
-        match n {
-            NodeInput::Text(t) => out.push(t),
-            NodeInput::List(l) => l.iter().for_each(|n| texts(n, out)),
-            NodeInput::Table(t) => t.values().for_each(|n| texts(n, out)),
-            _ => {}
-        }
-    }
-    if path.contains(&std::ptr::from_ref(node)) {
-        return Err("blocks need each other in a circle".into());
-    }
-    path.push(node);
-    let mut inside: Vec<(&str, &NodeGraph)> = above.to_vec();
-    inside.push(("", group));
-    if let NodeInput::Table(t) = node && op_of(node).is_none() {
-        for n in t.values() {
-            loops(t, &inside, path, n)?;
-        }
-    } else {
-        let mut all = Vec::new();
-        texts(node, &mut all);
-        for text in all {
-            for word in text.split(|c: char| !(c.is_alphanumeric() || c == '_' || c == '@')).filter(|w| !w.is_empty()) {
-                let name = word.trim_start_matches('@');
-                if let Some(at) = inside.iter().rposition(|g| g.1.contains_key(name)) && std::ptr::from_ref(&inside[at].1[name]) != std::ptr::from_ref(node) {
-                    loops(inside[at].1, &inside[..at], path, &inside[at].1[name])?;
-                }
-            }
-        }
-    }
-    path.pop();
-    Ok(())
-}
-
 pub(crate) type Built = (PlantGraph, MeshData, Vec<PrototypeMesh>);
 
 pub(crate) fn build(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Built {
@@ -398,9 +314,6 @@ fn root(recipe: &SpeciesRecipe, age: f32, season: Season) -> HashMap<String, Vec
 
 fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool) -> Res<Built> {
     let group = recipe.nodes.as_ref().ok_or("there is no graph")?;
-    for (name, node) in group {
-        loops(group, &[], &mut Vec::new(), node).map_err(|e| format!("{name}: {e}"))?;
-    }
     let world = World { recipe, draft };
     let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), above: None, made: Mutex::default(), known: Mutex::default() };
     let out = scope.thing("out")?;

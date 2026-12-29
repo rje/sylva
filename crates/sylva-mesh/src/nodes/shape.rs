@@ -56,71 +56,90 @@ impl Skin {
     }
 }
 
-pub(super) fn line(b: &Block) -> Res<Thing> {
-    let steps = (b.number("steps", 16.0)? as usize).clamp(1, 4000);
+/// Number `i` of the lines that a block makes.
+fn place_of(i: usize, count: usize) -> Place {
+    Place { element: i as u64, ..Default::default() }.with(I, i as f32).with(N, count as f32)
+}
+
+/// Lines with their thickness; those of a single point are left out.
+fn lines(b: &Block, all: Vec<Line>) -> Res<Thing> {
     let thick = b.formula("thick", 0.0)?;
-    let count = if b.has("count") { b.number("count", 1.0)?.round().max(0.0) as usize } else { 1 };
-    let mut lines = Vec::new();
-    let on = b.has("on").then(|| b.thing("on")).transpose()?;
-    let (along, round, side) = (b.formula("along", 0.0)?, b.formula("round", 0.0)?, b.formula("side", 0.0)?);
+    let mut lines: Vec<Line> = all.into_iter().filter(|l| l.at.len() > 1).collect();
+    for l in &mut lines {
+        let n = l.at.len() - 1;
+        l.thick = (0..=n).map(|k| thick.num(&l.place.with(T, k as f32 / n as f32))).collect();
+    }
+    Ok(Thing { lines, ..Default::default() })
+}
+
+fn counts(b: &Block) -> Res<(usize, usize)> {
+    Ok(((b.number("steps", 16.0)? as usize).clamp(1, 4000), b.number("count", 1.0)?.round().max(0.0) as usize))
+}
+
+/// Walks: a start, a length, and how it turns on the way.
+pub(super) fn line(b: &Block) -> Res<Thing> {
+    let (steps, count) = counts(b)?;
     let (rise, veer, length, start, shift) = (b.formula("rise", 0.0)?, b.formula("veer", 0.0)?, b.formula("length", 1.0)?, b.formula("start", 0.0)?, b.formula("shift", 0.0)?);
-    let through = match b.inputs.get("through") {
-        Some(NodeInput::List(l)) => l.iter().enumerate().map(|(k, n)| Ok(b.bind(&format!("through.{k}"), n)?.at(&Place::default()))).collect::<Res<Vec<_>>>()?,
-        _ => vec![],
-    };
+    let (low, twist) = (b.has("low").then(|| b.formula("low", 0.0)).transpose()?, b.has("twist").then(|| b.formula("twist", 0.0)).transpose()?);
+    let mut all = Vec::new();
     for i in 0..count {
-        let place = Place { element: i as u64, ..Default::default() }.with(I, i as f32).with(N, count as f32);
+        let place = place_of(i, count);
         let t = |k: usize| place.with(T, k as f32 / steps as f32);
         let mut l = Line { place, ..Default::default() };
-        if let Some(on) = &on {
-            let skin = on.meshed();
-            for k in 0..=steps {
-                let p = t(k);
-                if let Some((at, out, _, _)) = skin.find(along.num(&p), round.num(&p), side.num(&p)) {
-                    l.at.push(at);
-                    l.up.push(out);
-                }
-            }
-        } else if through.len() > 1 {
-            l.at = through.clone();
-            l.up = vec![Vec3::Y; through.len()];
-        } else {
-            let (mut p, long) = (start.at(&place), length.num(&place));
-            for k in 0..=steps {
-                l.at.push(p + if b.has("shift") { shift.at(&t(k)) } else { Vec3::ZERO });
-                let half = place.with(T, (k as f32 + 0.5) / steps as f32);
-                let (r, v) = (rise.num(&half).to_radians(), veer.num(&half).to_radians());
-                let way = Vec3::new(r.cos() * v.sin(), r.sin(), r.cos() * v.cos());
-                // The upper side of a line that has turned over looks down.
-                l.up.push(Vec3::new(-r.sin() * v.sin(), r.cos(), -r.sin() * v.cos()));
-                p += way * (long / steps as f32);
-            }
-        }
-        if l.at.len() < 2 {
-            continue;
+        let (mut p, long) = (start.at(&place), length.num(&place));
+        for k in 0..=steps {
+            l.at.push(p + if b.has("shift") { shift.at(&t(k)) } else { Vec3::ZERO });
+            let half = place.with(T, (k as f32 + 0.5) / steps as f32);
+            let (r, v) = (rise.num(&half).to_radians(), veer.num(&half).to_radians());
+            // The upper side of a line that has turned over looks down.
+            l.up.push(Vec3::new(-r.sin() * v.sin(), r.cos(), -r.sin() * v.cos()));
+            p += Vec3::new(r.cos() * v.sin(), r.sin(), r.cos() * v.cos()) * (long / steps as f32);
         }
         if b.has("wide") {
             let widest = l.at.iter().map(|p| p.z).fold(1e-9, f32::max);
             let k = b.number("wide", 1.0)? / widest;
             l.at.iter_mut().for_each(|p| *p *= k);
         }
-        if b.has("low") {
-            let low = b.formula("low", 0.0)?;
-            let n = l.at.len() - 1;
-            l.at.iter_mut().enumerate().for_each(|(k, p)| p.y = p.y.max(low.num(&place.with(T, k as f32 / n as f32))));
+        if let Some(low) = &low {
+            l.at.iter_mut().enumerate().for_each(|(k, p)| p.y = p.y.max(low.num(&t(k))));
         }
-        let n = l.at.len() - 1;
-        if b.has("twist") {
-            let twist = b.formula("twist", 0.0)?;
-            for k in 0..=n {
-                let way = (l.at[(k + 1).min(n)] - l.at[k.saturating_sub(1)]).normalize_or(Vec3::Y);
-                l.up[k] = Quat::from_axis_angle(way, twist.num(&place.with(T, k as f32 / n as f32)).to_radians()) * l.up[k];
+        if let Some(twist) = &twist {
+            for k in 0..=steps {
+                let way = (l.at[(k + 1).min(steps)] - l.at[k.saturating_sub(1)]).normalize_or(Vec3::Y);
+                l.up[k] = Quat::from_axis_angle(way, twist.num(&t(k)).to_radians()) * l.up[k];
             }
         }
-        l.thick = (0..=n).map(|k| thick.num(&place.with(T, k as f32 / n as f32))).collect();
-        lines.push(l);
+        all.push(l);
     }
-    Ok(Thing { lines, ..Default::default() })
+    lines(b, all)
+}
+
+/// A line through given places.
+pub(super) fn path(b: &Block) -> Res<Thing> {
+    let Some(NodeInput::List(l)) = b.inputs.get("through") else { return Err("`through` must be a list of places".into()) };
+    let at = l.iter().enumerate().map(|(k, n)| Ok(b.bind(&format!("through.{k}"), n)?.at(&Place::default()))).collect::<Res<Vec<_>>>()?;
+    lines(b, vec![Line { place: place_of(0, 1), up: vec![Vec3::Y; at.len()], at, ..Default::default() }])
+}
+
+/// Lines drawn on a surface.
+pub(super) fn trace(b: &Block) -> Res<Thing> {
+    let (steps, count) = counts(b)?;
+    let on = b.thing("on")?;
+    let (along, round, side) = (b.formula("along", 0.0)?, b.formula("round", 0.0)?, b.formula("side", 0.0)?);
+    let skin = on.meshed();
+    let all = (0..count).map(|i| {
+        let place = place_of(i, count);
+        let mut l = Line { place, ..Default::default() };
+        for k in 0..=steps {
+            let p = place.with(T, k as f32 / steps as f32);
+            if let Some((at, out, _, _)) = skin.find(along.num(&p), round.num(&p), side.num(&p)) {
+                l.at.push(at);
+                l.up.push(out);
+            }
+        }
+        l
+    });
+    lines(b, all.collect())
 }
 
 /// One row of a swept surface before it is carried round.

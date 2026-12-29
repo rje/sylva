@@ -382,6 +382,9 @@ impl SpeciesRecipe {
         if let Some(wrong) = r.unbuildable() {
             return Err(serde::de::Error::custom(wrong));
         }
+        if let Some(graph) = &r.nodes {
+            crate::form_nodes::check(graph, r.individuals.keys().map(String::as_str)).map_err(serde::de::Error::custom)?;
+        }
         r.authored_seed.get_or_insert(r.default_seed);
         Ok(r)
     }

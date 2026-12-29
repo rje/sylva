@@ -190,7 +190,7 @@ A recipe with `[nodes]` is built by the graph; all others as today. A species mo
 | Cliff | Fill with layers, scale, tile and corners together | code for cliffs |
 | Drystone wall | Pack, many variants | code for walls |
 
-All six are built, with eleven operations: Line, Sweep, Sheet, Push, Paint, Fill, Wear, Points, Pack, Copy, Join. None knows what it is making. The graphs are in `recipes/` (plants) and `docs/plans/nodes/`; the operations are in `crates/sylva-mesh/src/nodes/`.
+All six are built, with thirteen operations: Line, Path, Trace, Sweep, Sheet, Push, Paint, Fill, Wear, Points, Pack, Copy, Join. None knows what it is making. The graphs are in `recipes/` (plants) and `docs/plans/nodes/`; the operations are in `crates/sylva-mesh/src/nodes/`.
 
 ### The three plants beside their old builders
 
@@ -228,10 +228,14 @@ Fill, Wear and Pack were the only operations they added. The boulder and the wal
 - **`called` on Copy** names the parts in an export, and **`still`** keeps them from bending in the wind.
 - **Named values are worked out once per place**, and how fast a value changes is carried along with it. Colour, roughness and relief are then worked out together and slopes come from the texels beside. That last step alone brought one view of the boulder from 16 s to 3 s.
 
+- **Line became three:** Line walks, Path goes through given places, Trace draws on a surface. One operation with 16 inputs did all of it before.
+- **Mistakes are named when a recipe is read:** unknown operations, inputs and names (with the closest known one), formulas that make no sense, blocks that need each other in a circle.
+
+The other builders were not touched: a sample of 16 other species, and the three graphs after the split of Line come out the same, by `sylva freeze`.
+
 ### Still open
 
-- Line has 16 inputs, Copy 15 and Sweep 12. Line's `through`, `on` and walking are three ways to make a line and should become separate operations.
+- Copy has 15 inputs and Sweep 12.
 - One picture per graph.
-- A mistake in a graph stops the build. It should be reported when the recipe is read.
 - Not built: Blend, Bend, Split, Coat, Branch, Thicken, and the processes Crown, Reach, Settle, Flow and Drape.
 - The props borrow `solver = "deadwood"`, because a recipe must name one.

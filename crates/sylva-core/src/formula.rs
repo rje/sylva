@@ -163,6 +163,22 @@ impl Formula {
         Ok(if out.fixed() { Is(Field::new(&out).at(&Place::default())) } else { out })
     }
 
+    /// The names it uses, which binding looks up.
+    pub fn names<'a>(&'a self, out: &mut Vec<&'a str>) {
+        match self {
+            Is(_) | Var(_) => {}
+            Name(n) => out.push(n),
+            Shared(f) => f.names(out),
+            Op(_, a) | Pattern(_, _, a) => a.iter().for_each(|f| f.names(out)),
+            Rand(_, a) | Draw(_, a) | Edge(a, _) => a.iter().for_each(|f| f.names(out)),
+            Rows(a) => a.iter().for_each(|f| f.names(out)),
+            Keys(at, k) => {
+                at.names(out);
+                k.iter().for_each(|k| k.1.names(out));
+            }
+        }
+    }
+
     fn fixed(&self) -> bool {
         match self {
             Is(_) => true,

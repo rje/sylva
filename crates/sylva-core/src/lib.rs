@@ -29,7 +29,7 @@ pub mod wind;
 pub use cost::*;
 pub use delivery::*;
 pub use form_assembly::*;
-pub use form_nodes::*;
+pub use form_nodes::{NodeGraph, NodeInput};
 pub use form_palm::*;
 pub use form_rosette::*;
 pub use form_leaf::*;
