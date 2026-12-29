@@ -1,0 +1,161 @@
+id = "drystone_wall"
+display_name = "Drystone wall"
+family = "rock"
+solver = "deadwood"
+default_seed = 5
+static = true
+
+[growth]
+height = 1.4
+crown_radius = 1.6
+crown_base = 0.0
+trunk_radius = 1.6
+exposed_roots = 0
+
+[bark]
+style = "smooth_grey"
+base_color = [0.17, 0.158, 0.138]
+crevice_color = [0.10, 0.095, 0.085]
+upper_color = [0.36, 0.34, 0.31]
+roughness = 0.86
+
+[nodes]
+
+# Two faces that lean toward each other, rough courses that get smaller upward, and a row of stones on edge along the top.
+long = 3
+tall = 1.12
+lean_ = 6
+flakes = "noise(u * 11, v * 11)"
+grain = "noise(u * 90, v * 90)"
+pits = "smooth((0.35 - noise(u * 34, v * 34)) / 0.10)"
+stone_colour = "base * (0.86 + 0.28 * flakes) * (0.72 + 0.56 * grain) * (1 - 0.35 * pits)"
+stone_relief = "0.010 * (flakes - 0.5) + 0.004 * (ridged(u * 16, v * 16) - 0.5) - 0.002 * pits + 0.0016 * (grain - 0.5)"
+# What changes slowly sits on the corners, so that the repeating picture has nothing the eye can catch on.
+weather = "mix(0.75 + 0.5 * noise(x * 7, y * 7, z * 7), rgb(1.75, 1.85, 1.45), 0.8 * smooth((noise(x * 11 + 40, y * 11, z * 11) - 0.60) / 0.05))"
+
+[nodes.face]
+op = "pack"
+size = ["long", "tall"]
+piece = ["rand(0.12, 0.46) * (1 - 0.25 * y / tall)", "rand(0.09, 0.21) * (1 - 0.35 * y / tall)"]
+gap = 0.008
+depth = "0.30 - 0.105 * y + rand(-0.018, 0.018)"
+
+[nodes.front]
+op = "copy"
+what = "@stone"
+at = "@face"
+lean = "-1 * lean_ + rand(-3, 3)"
+roll = "rand(-3, 3)"
+
+[nodes.behind]
+op = "points"
+at = { x = 0 }
+
+[nodes.back]
+op = "copy"
+what = "@front"
+at = "@behind"
+turn = 180
+
+[nodes.cope_at]
+op = "points"
+count = 26
+at = { x = "(i + 0.5 + rand(-0.15, 0.15)) / n * long - long / 2", y = "tall - 0.02", z = "rand(-0.02, 0.02)" }
+
+[nodes.cope]
+op = "copy"
+what = "@slab"
+at = "@cope_at"
+turn = "rand(-5, 5)"
+roll = "14 + rand(-6, 6)"
+variants = 9
+
+[nodes.hearting]
+op = "fill"
+low = [-1.36, -0.05, -0.20]
+high = [1.36, 1.06, 0.20]
+cell = 0.05
+inside = "0.19 - 0.09 * y - abs(z)"
+
+[nodes.core]
+op = "paint"
+what = "@hearting"
+tile = 0.8
+colour = "stone_colour"
+relief = "stone_relief"
+tint = 0.25
+
+[nodes.out]
+op = "join"
+of = ["@core", "@front", "@back", "@cope", "@ends"]
+
+# Each end is closed by a narrow face of its own.
+[nodes.end_face]
+op = "pack"
+size = [0.34, "tall"]
+piece = ["rand(0.16, 0.34)", "rand(0.10, 0.19)"]
+gap = 0.008
+depth = "long / 2 - 0.03"
+
+[nodes.end]
+op = "copy"
+what = "@stone"
+at = "@end_face"
+
+[nodes.ends_at]
+op = "points"
+count = 2
+
+[nodes.ends]
+op = "copy"
+what = "@end"
+at = "@ends_at"
+turn = "90 + 180 * i"
+
+# One stone: as wide and high as the room it is given, rounded, and longer into the wall than one sees.
+[nodes.stone]
+tone = "draw(0.6, 1.25) * mix(rgb(1, 1, 1), rgb(1.10, 0.98, 0.84), draw(0, 1))"
+bulge = "draw(0.015, 0.05)"
+
+[nodes.stone.block]
+op = "fill"
+low = [-0.34, -0.16, -0.2]
+high = [0.34, 0.08, 0.2]
+cell = 0.0125
+inside = "min(min(edge(x, z) + 0.030 * (noise(x * 9, y * 9, z * 9) - 0.55), bulge - y + 0.05 * (noise(x * 6, z * 6) - 0.5) + 0.05 * (x * draw(-1, 1) + z * draw(-1, 1))), y + 0.14)"
+
+[nodes.stone.worn]
+op = "wear"
+what = "@block"
+steps = 3
+
+[nodes.stone.out]
+op = "paint"
+what = "@worn"
+tile = 0.8
+colour = "stone_colour"
+relief = "stone_relief"
+tint = "tone * weather"
+
+[nodes.slab]
+tone = "draw(0.75, 1.2)"
+
+[nodes.slab.block]
+op = "fill"
+low = [-0.08, -0.05, -0.26]
+high = [0.08, 0.30, 0.26]
+cell = 0.0125
+inside = "min(0.24 * hull(x * 2.4, (y - 0.1) * 2.1, z * 1.45, 12) * 1.9 + 0.02 * (noise(x * 12, y * 12, z * 12) - 0.5), 0.05 - abs(x))"
+
+[nodes.slab.worn]
+op = "wear"
+what = "@block"
+steps = 3
+
+[nodes.slab.out]
+op = "paint"
+what = "@worn"
+tile = 0.8
+colour = "stone_colour"
+relief = "stone_relief"
+tint = "tone * weather"

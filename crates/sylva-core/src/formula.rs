@@ -4,6 +4,7 @@
 
 use crate::splitmix64;
 use glam::{IVec3, Vec3};
+use std::collections::HashMap;
 use std::f32::consts::TAU;
 use std::sync::Arc;
 
@@ -56,15 +57,16 @@ impl Place {
         self
     }
 
-    /// The five neighbours one sample away: round, along, and in the three directions of space.
-    fn beside(&self, way: usize) -> Self {
-        let (mut p, c) = (*self, self.cell);
-        match way {
-            0 => (p.of[U], p.of[A]) = (p.of[U] + c, p.of[A] + c / self.chart[0].max(1e-6)),
-            1 => (p.of[V], p.of[T]) = (p.of[V] + c, p.of[T] + c / self.chart[1].max(1e-6)),
-            k => p.of[X + k - 2] += c,
+    /// How much a variable changes from one sample to the next.
+    fn change(&self, var: usize) -> f32 {
+        match var {
+            _ if self.cell <= 0.0 => 0.0,
+            U | V => self.cell,
+            A => self.cell / self.chart[0].max(1e-6),
+            T => self.cell / self.chart[1].max(1e-6),
+            _ if (X..X + 3).contains(&var) => self.cell,
+            _ => 0.0,
         }
-        p
     }
 }
 
@@ -105,6 +107,8 @@ pub enum Formula {
     Keys(Box<Formula>, Arc<Vec<(f32, Formula)>>),
     /// `rows(s, n, width)`: how far `s` of `n` lies along a row whose members, `k`, have these widths; the row is 1 long.
     Rows(Box<[Formula; 3]>),
+    /// A value that several formulas name. Worked out once for each place.
+    Shared(Arc<Formula>),
     /// How deep inside the handed outline a point lies.
     Edge(Box<[Formula; 2]>, Arc<Vec<glam::Vec2>>),
 }
@@ -141,7 +145,7 @@ impl Formula {
         let mix = |site: u32| names.seed() ^ u64::from(site).wrapping_mul(0x9E37_79B9_7F4A_7C15);
         let two = |a: &[Formula; 2]| Ok::<_, String>(Box::new([a[0].bind(names)?, a[1].bind(names)?]));
         let out = match self {
-            Is(_) | Var(_) => return Ok(self.clone()),
+            Is(_) | Var(_) | Shared(_) => return Ok(self.clone()),
             Name(n) => return names.named(n),
             Op(o, a) => Op(*o, all(a)?),
             Pattern(p, site, a) => Pattern(*p, (splitmix64(mix(*site)) >> 32) as u32, all(a)?),
@@ -156,12 +160,13 @@ impl Formula {
             Edge(a, _) => Edge(two(a)?, names.outline().ok_or("`edge` needs an outline, and nothing hands one in")?),
         };
         // What depends on no place is worked out once.
-        Ok(if out.fixed() { Is(out.at(&Place::default())) } else { out })
+        Ok(if out.fixed() { Is(Field::new(&out).at(&Place::default())) } else { out })
     }
 
     fn fixed(&self) -> bool {
         match self {
             Is(_) => true,
+            Shared(f) => f.fixed(),
             Var(_) | Name(_) | Rand(..) | Edge(..) => false,
             Draw(_, a) => a.iter().all(Self::fixed),
             Op(_, a) | Pattern(_, _, a) => a.iter().all(Self::fixed),
@@ -176,8 +181,94 @@ impl Formula {
             Var(K) => num(0.0),
             Op(o, a) => Op(*o, a.iter().map(Self::without_k).collect()),
             Pattern(p, s, a) => Pattern(*p, *s, a.iter().map(Self::without_k).collect()),
+            Shared(f) => f.without_k(),
             other => other.clone(),
         }
+    }
+}
+
+/// A bound formula, laid out as a list of steps in which nothing is worked out twice.
+#[derive(Clone, Debug)]
+pub struct Field {
+    steps: Vec<Step>,
+    out: Vec<u32>,
+}
+
+#[derive(Clone, Debug)]
+enum Step {
+    Is(Vec3),
+    Var(usize),
+    Op(Op, [u32; 3], u8),
+    /// `min` and `max` of more than three.
+    Many(Op, Vec<u32>),
+    Pattern(Pattern, u32, [u32; 4], u8),
+    Rand(u32, [u32; 2]),
+    Keys(u32, Vec<(f32, u32)>),
+    Rows(u32, u32, Box<Field>),
+    Edge([u32; 2], Arc<Vec<glam::Vec2>>),
+}
+
+/// A value and how much it changes from one sample to the next, at most.
+type Known = (Vec3, f32);
+
+thread_local! {
+    static ROOM: std::cell::RefCell<Vec<Vec<Known>>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+impl Field {
+    pub fn new(f: &Formula) -> Self {
+        Self::several(std::slice::from_ref(f))
+    }
+
+    /// Several formulas that share what they have in common.
+    pub fn several(all: &[Formula]) -> Self {
+        let mut field = Self { steps: vec![], out: vec![] };
+        let (mut shared, mut same) = (HashMap::new(), HashMap::new());
+        field.out = all.iter().map(|f| field.lay(f, &mut shared, &mut same)).collect();
+        field
+    }
+
+    fn lay(&mut self, f: &Formula, shared: &mut HashMap<*const Formula, u32>, same: &mut HashMap<String, u32>) -> u32 {
+        let step = match f {
+            Shared(g) => {
+                if let Some(&k) = shared.get(&Arc::as_ptr(g)) {
+                    return k;
+                }
+                let k = self.lay(g, shared, same);
+                shared.insert(Arc::as_ptr(g), k);
+                return k;
+            }
+            Is(v) => Step::Is(*v),
+            Var(i) => Step::Var(*i),
+            Name(_) => Step::Is(Vec3::ZERO),
+            Op(o, a) => {
+                let ids: Vec<u32> = a.iter().map(|f| self.lay(f, shared, same)).collect();
+                if ids.len() > 3 { Step::Many(*o, ids) } else { Step::Op(*o, std::array::from_fn(|k| ids.get(k).copied().unwrap_or(0)), ids.len() as u8) }
+            }
+            Pattern(p, seed, a) => {
+                let ids: Vec<u32> = a.iter().map(|f| self.lay(f, shared, same)).collect();
+                Step::Pattern(*p, *seed, std::array::from_fn(|k| ids.get(k).copied().unwrap_or(0)), ids.len().min(4) as u8)
+            }
+            Rand(site, a) | Draw(site, a) => Step::Rand(*site, [self.lay(&a[0], shared, same), self.lay(&a[1], shared, same)]),
+            Keys(at, keys) => Step::Keys(self.lay(at, shared, same), keys.iter().map(|k| (k.0, self.lay(&k.1, shared, same))).collect()),
+            Rows(a) => Step::Rows(self.lay(&a[0], shared, same), self.lay(&a[1], shared, same), Box::new(Field::new(&a[2]))),
+            Edge(a, l) => Step::Edge([self.lay(&a[0], shared, same), self.lay(&a[1], shared, same)], l.clone()),
+        };
+        // The same variable or number again needs no second step.
+        let key = match &step {
+            Step::Is(v) => Some(format!("{:?}", v.to_array().map(f32::to_bits))),
+            Step::Var(i) => Some(format!("v{i}")),
+            _ => None,
+        };
+        if let Some(&k) = key.as_ref().and_then(|k| same.get(k)) {
+            return k;
+        }
+        self.steps.push(step);
+        let k = self.steps.len() as u32 - 1;
+        if let Some(key) = key {
+            same.insert(key, k);
+        }
+        k
     }
 
     /// The number at a place.
@@ -186,39 +277,63 @@ impl Formula {
     }
 
     pub fn at(&self, p: &Place) -> Vec3 {
+        self.all::<1>(p)[0]
+    }
+
+    /// The first `N` of its formulas at a place.
+    pub fn all<const N: usize>(&self, p: &Place) -> [Vec3; N] {
+        if let [Step::Is(v)] = self.steps[..] {
+            return [v; N];
+        }
+        let mut room = ROOM.with_borrow_mut(|r| r.pop()).unwrap_or_default();
+        room.clear();
+        for s in &self.steps {
+            let v = s.run(&room, p);
+            room.push(v);
+        }
+        let out = std::array::from_fn(|k| room[self.out[k] as usize].0);
+        ROOM.with_borrow_mut(|r| r.push(room));
+        out
+    }
+}
+
+impl Step {
+    fn run(&self, done: &[Known], p: &Place) -> Known {
+        let v = |k: u32| done[k as usize];
         match self {
-            Is(v) => *v,
-            Var(i) => Vec3::splat(p.of[*i]),
-            Name(_) => Vec3::ZERO,
-            Op(o, a) => op(*o, a, p),
-            Pattern(k, seed, a) => pattern(*k, *seed, a, p),
-            Rand(site, a) | Draw(site, a) => {
+            Step::Is(v) => (*v, 0.0),
+            Step::Var(i) => (Vec3::splat(p.of[*i]), p.change(*i)),
+            Step::Op(o, a, n) => op(*o, &a.map(v)[..*n as usize]),
+            Step::Many(o, a) => op(*o, &a.iter().map(|k| v(*k)).collect::<Vec<_>>()),
+            Step::Pattern(k, seed, a, n) => pattern(*k, *seed, &a.map(v)[..*n as usize], p),
+            Step::Rand(site, a) => {
                 let f = unit(splitmix64(p.element ^ 0x5EED) ^ (u64::from(*site) << 20));
-                a[0].at(p).lerp(a[1].at(p), f)
+                (v(a[0]).0.lerp(v(a[1]).0, f), 0.0)
             }
-            Keys(at, keys) => {
-                let t = at.num(p);
+            Step::Keys(at, keys) => {
+                let (t, w) = (v(*at).0.x, v(*at).1);
                 let k = keys.partition_point(|k| k.0 < t);
                 if k == 0 {
-                    return keys[0].1.at(p);
+                    return v(keys[0].1);
                 }
                 if k == keys.len() {
-                    return keys[k - 1].1.at(p);
+                    return v(keys[k - 1].1);
                 }
-                let (a, b) = (&keys[k - 1], &keys[k]);
-                a.1.at(p).lerp(b.1.at(p), smooth((t - a.0) / (b.0 - a.0).max(1e-6)))
+                let (a, b) = (keys[k - 1], keys[k]);
+                let (long, from, to) = ((b.0 - a.0).max(1e-6), v(a.1).0, v(b.1).0);
+                (from.lerp(to, smooth((t - a.0) / long)), 1.5 * w / long * (to - from).abs().max_element())
             }
-            Rows(a) => {
-                let (s, n) = (a[0].num(p), a[1].num(p).round().max(1.0));
+            Step::Rows(s, n, width) => {
+                let (s, n) = (v(*s).0.x, v(*n).0.x.round().max(1.0));
                 let (mut before, mut all) = (0.0, 0.0);
                 for k in 0..n as usize {
-                    let w = a[2].num(&p.with(K, k as f32)).max(0.0);
+                    let w = width.num(&p.with(K, k as f32)).max(0.0);
                     before += w * (s - k as f32).clamp(0.0, 1.0);
                     all += w;
                 }
-                Vec3::splat(before / all.max(1e-9))
+                (Vec3::splat(before / all.max(1e-9)), 0.0)
             }
-            Edge(a, line) => Vec3::splat(inside(line, glam::Vec2::new(a[0].num(p), a[1].num(p)))),
+            Step::Edge(a, line) => (Vec3::splat(inside(line, glam::Vec2::new(v(a[0]).0.x, v(a[1]).0.x))), v(a[0]).1.max(v(a[1]).1)),
         }
     }
 }
@@ -238,47 +353,56 @@ pub fn smooth(t: f32) -> f32 {
     t * t * (3.0 - 2.0 * t)
 }
 
-fn op(o: Op, a: &[Formula], p: &Place) -> Vec3 {
-    let v = |k: usize| a[k].at(p);
-    let yes = |b: bool| Vec3::splat(f32::from(u8::from(b)));
+fn op(o: Op, a: &[Known]) -> Known {
+    let v = |k: usize| a[k].0;
+    let w = |k: usize| a[k].1;
+    let all = |f: f32| Vec3::splat(f);
+    let yes = |b: bool| (Vec3::splat(f32::from(u8::from(b))), 0.0);
+    let size = |k: usize| a[k].0.abs().max_element();
+    let widest = a.iter().map(|a| a.1).fold(0.0, f32::max);
     match o {
-        Op::Add => v(0) + v(1),
-        Op::Sub => v(0) - v(1),
-        Op::Mul => v(0) * v(1),
+        Op::Add => (v(0) + v(1), w(0) + w(1)),
+        Op::Sub => (v(0) - v(1), w(0) + w(1)),
+        Op::Mul => (v(0) * v(1), size(0) * w(1) + size(1) * w(0)),
         Op::Div => {
-            let d = v(1);
-            v(0) / Vec3::select(d.cmpeq(Vec3::ZERO), Vec3::splat(1e-9), d)
+            let d = Vec3::select(v(1).cmpeq(Vec3::ZERO), all(1e-9), v(1));
+            let least = d.abs().min_element();
+            (v(0) / d, w(0) / least + size(0) * w(1) / (least * least))
         }
         Op::Pow => {
             let (b, e) = (v(0).max(Vec3::ZERO), v(1).x);
-            Vec3::new(b.x.powf(e), b.y.powf(e), b.z.powf(e))
+            (Vec3::new(b.x.powf(e), b.y.powf(e), b.z.powf(e)), (e * b.max_element().max(1e-6).powf(e - 1.0)).abs().min(1e6) * w(0))
         }
-        Op::Neg => -v(0),
+        Op::Neg => (-v(0), w(0)),
         Op::Less => yes(v(0).x < v(1).x),
         Op::More => yes(v(0).x > v(1).x),
         Op::And => yes(v(0).x > 0.0 && v(1).x > 0.0),
         Op::Or => yes(v(0).x > 0.0 || v(1).x > 0.0),
-        Op::Min => (1..a.len()).fold(v(0), |m, k| m.min(v(k))),
-        Op::Max => (1..a.len()).fold(v(0), |m, k| m.max(v(k))),
-        Op::Clamp => if a.len() == 1 { v(0).clamp(Vec3::ZERO, Vec3::ONE) } else { v(0).max(v(1)).min(v(2)) },
-        Op::Mix => v(0).lerp(v(1), v(2).x),
+        Op::Min => ((1..a.len()).fold(v(0), |m, k| m.min(v(k))), widest),
+        Op::Max => ((1..a.len()).fold(v(0), |m, k| m.max(v(k))), widest),
+        Op::Clamp => (if a.len() == 1 { v(0).clamp(Vec3::ZERO, Vec3::ONE) } else { v(0).max(v(1)).min(v(2)) }, w(0)),
+        Op::Mix => (v(0).lerp(v(1), v(2).x), w(0).max(w(1)) + (v(1) - v(0)).abs().max_element() * w(2)),
         // With one part, from 0 to 1; with three, `smooth(from, to, x)`.
-        Op::Smooth => Vec3::splat(if a.len() == 1 { smooth(v(0).x) } else {
+        Op::Smooth => {
+            if a.len() == 1 {
+                return (all(smooth(v(0).x)), 1.5 * w(0));
+            }
             let (lo, hi) = (v(0).x, v(1).x);
-            smooth((v(2).x - lo) / if hi == lo { 1e-9 } else { hi - lo })
-        }),
-        Op::Abs => v(0).abs(),
-        Op::Sin => Vec3::splat(v(0).x.sin()),
-        Op::Cos => Vec3::splat(v(0).x.cos()),
-        Op::Wave => Vec3::splat((v(0).x * TAU).sin()),
-        Op::Floor => v(0).floor(),
-        Op::Fract => v(0) - v(0).floor(),
-        Op::Round => v(0).round(),
-        Op::Sqrt => Vec3::splat(v(0).x.max(0.0).sqrt()),
-        Op::Exp => Vec3::splat(v(0).x.exp()),
-        Op::Length => Vec3::splat(a.iter().map(|f| f.num(p).powi(2)).sum::<f32>().sqrt()),
-        Op::Rgb => Vec3::new(v(0).x, v(1).x, v(2).x),
-        Op::Part(k) => Vec3::splat(v(0)[k as usize]),
+            let long = if hi == lo { 1e-9 } else { hi - lo };
+            (all(smooth((v(2).x - lo) / long)), 1.5 * w(2) / long.abs())
+        }
+        Op::Abs => (v(0).abs(), w(0)),
+        Op::Sin => (all(v(0).x.sin()), w(0)),
+        Op::Cos => (all(v(0).x.cos()), w(0)),
+        Op::Wave => (all((v(0).x * TAU).sin()), w(0) * TAU),
+        Op::Floor => (v(0).floor(), 0.0),
+        Op::Fract => (v(0) - v(0).floor(), w(0)),
+        Op::Round => (v(0).round(), 0.0),
+        Op::Sqrt => (all(v(0).x.max(0.0).sqrt()), 0.5 * w(0) / v(0).x.max(1e-4).sqrt()),
+        Op::Exp => (all(v(0).x.exp()), w(0) * v(0).x.exp()),
+        Op::Length => (all(a.iter().map(|k| k.0.x * k.0.x).sum::<f32>().sqrt()), widest),
+        Op::Rgb => (Vec3::new(v(0).x, v(1).x, v(2).x), widest),
+        Op::Part(k) => (all(v(0)[k as usize]), w(0)),
     }
 }
 
@@ -313,38 +437,28 @@ fn lumps(p: Vec3, turn: IVec3, seed: u32) -> f32 {
     mix(face(0), face(1), s.z)
 }
 
-fn pattern(kind: Pattern, seed: u32, a: &[Formula], p: &Place) -> Vec3 {
-    let coords = |p: &Place| {
-        let c = |k: usize| a.get(k).map_or(0.0, |f| f.num(p));
-        Vec3::new(c(0), c(1), c(2))
-    };
+fn pattern(kind: Pattern, seed: u32, a: &[Known], p: &Place) -> Known {
+    let c = |k: usize| a.get(k).map_or(0.0, |v| v.0.x);
+    let part = |k: usize| a.get(k).map_or(0.0, |v| v.1);
     // How far the pattern's own coordinates move from one sample to the next.
-    let wide = |used: usize| {
-        if p.cell <= 0.0 {
-            return 0.0;
-        }
-        let here = coords(p);
-        let far = |way| (coords(&p.beside(way)) - here).to_array()[..used].iter().fold(0.0f32, |m, d| m.max(d.abs()));
-        (0..5).map(far).filter(|d| d.is_finite()).fold(0.0, f32::max)
-    };
+    let wide = |used: usize| (0..used).map(part).fold(0.0, f32::max);
     // In a picture that repeats, a pattern does so after as many whole cells as fit; its scale gives way a little.
-    let (mut scale, mut turns) = (Vec3::ONE, IVec3::ZERO);
-    if p.wrap > 0.0 {
-        let here = coords(p);
-        let far = (coords(&p.with(U, p.of[U] + p.wrap)) - here).abs().max((coords(&p.with(V, p.of[V] + p.wrap)) - here).abs());
+    let (mut at, mut turns) = (Vec3::new(c(0), c(1), c(2)), IVec3::ZERO);
+    if p.wrap > 0.0 && p.cell > 0.0 {
         for k in 0..3 {
-            if far[k] > 0.01 {
-                turns[k] = far[k].round().max(1.0) as i32;
-                scale[k] = turns[k] as f32 / far[k];
+            let far = part(k) / p.cell * p.wrap;
+            if far > 0.01 {
+                turns[k] = far.round().max(1.0) as i32;
+                at[k] *= turns[k] as f32 / far;
             }
         }
     }
-    let coords = |p: &Place| coords(p) * scale;
-    // Lumps of `size` fade out between four and two samples each.
+    // Lumps of one size fade out between four and two samples each.
     let seen = |wide: f32, fine: f32| 1.0 - smooth((wide * fine - 0.25) / 0.25);
+    let known = |v: f32, w: f32| (Vec3::splat(v), w.min(1.0));
     match kind {
         Pattern::Noise | Pattern::Ring => {
-            let (mut c, turn) = (coords(p), if kind == Pattern::Ring { a.get(2).map_or(1.0, |f| f.num(p)).round().max(1.0) } else { 0.0 });
+            let (mut c, turn) = (at, if kind == Pattern::Ring { c(2).round().max(1.0) } else { 0.0 });
             let w = wide(if turn > 0.0 { 2 } else { 3 }) * turn.max(1.0);
             if turn > 0.0 {
                 c = Vec3::new(c.x.rem_euclid(1.0) * turn, c.y, 0.5);
@@ -358,10 +472,10 @@ fn pattern(kind: Pattern, seed: u32, a: &[Formula], p: &Place) -> Vec3 {
                 sum += s * lumps(c * fine + o as f32 * if turn > 0.0 { Vec3::Y } else { Vec3::ONE } * 0.37, if turn > 0.0 { IVec3::X * (turn * fine) as i32 } else { turns * fine as i32 }, seed.wrapping_add(o * 97)) / fine;
                 fine *= 2.0;
             }
-            Vec3::splat((0.5 + 0.42 * sum).clamp(0.0, 1.0))
+            known((0.5 + 0.42 * sum).clamp(0.0, 1.0), w)
         }
         Pattern::Ridged => {
-            let (c, w) = (coords(p), wide(3));
+            let (c, w) = (at, wide(3));
             let (mut sum, mut fine, mut all, mut weight) = (0.0, 1.0, 0.0, 1.0);
             for o in 0..5u32 {
                 let r = 1.0 - (1.6 * lumps(c * fine + o as f32 * 0.37, turns * fine as i32, seed.wrapping_add(o * 131))).abs().min(1.0);
@@ -372,10 +486,10 @@ fn pattern(kind: Pattern, seed: u32, a: &[Formula], p: &Place) -> Vec3 {
                 weight = if s > 0.0 { (r * 1.6).clamp(0.2, 1.0) } else { weight };
                 fine *= 2.0;
             }
-            Vec3::splat(sum / all)
+            known(sum / all, w)
         }
         Pattern::Cells => {
-            let c = coords(p);
+            let c = at;
             let (f, mut best, mut next) = (c.floor(), (f32::INFINITY, 0.0, Vec3::ZERO), f32::INFINITY);
             let mut near = [(Vec3::ZERO, 0.0f32); 27];
             for (k, n) in near.iter_mut().enumerate() {
@@ -392,10 +506,10 @@ fn pattern(kind: Pattern, seed: u32, a: &[Formula], p: &Place) -> Vec3 {
                 // To the wall halfway between the two.
                 next = next.min(((*q + best.2) * 0.5 - c).dot((*q - best.2).normalize_or_zero()));
             }
-            Vec3::new(best.0, next, best.1)
+            (Vec3::new(best.0, next, best.1), wide(3))
         }
         Pattern::Hull => {
-            let (c, n) = (coords(p), a.get(3).map_or(12.0, |f| f.num(p)).max(4.0) as usize);
+            let (c, n) = (at, if a.len() > 3 { c(3) } else { 12.0 }.max(4.0) as usize);
             let mut d = f32::INFINITY;
             for k in 0..n {
                 // Even over the ball, each a little off, and at its own distance.
@@ -405,11 +519,10 @@ fn pattern(kind: Pattern, seed: u32, a: &[Formula], p: &Place) -> Vec3 {
                 let r = (1.0 - y * y).max(0.0).sqrt();
                 d = d.min(0.5 * (0.72 + 0.28 * h(3)) - c.dot(Vec3::new(r * round.cos(), y, r * round.sin())));
             }
-            Vec3::splat(d)
+            (Vec3::splat(d), wide(3))
         }
         Pattern::Hash => {
-            let c = coords(p);
-            Vec3::splat(hash(c.x.round() as i32, c.y.round() as i32, c.z.round() as i32, seed))
+            (Vec3::splat(hash(at.x.round() as i32, at.y.round() as i32, at.z.round() as i32, seed)), 0.0)
         }
     }
 }
@@ -570,7 +683,7 @@ mod tests {
     }
 
     fn at(text: &str, p: &Place) -> f32 {
-        Formula::parse(text).unwrap().bind(&None).unwrap().num(p)
+        Field::new(&Formula::parse(text).unwrap().bind(&None).unwrap()).num(p)
     }
 
     #[test]

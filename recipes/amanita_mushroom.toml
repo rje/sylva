@@ -5,7 +5,6 @@ id = "amanita_mushroom"
 display_name = "Fly Agaric (Amanita muscaria)"
 family = "fungi"
 solver = "fungi"
-variant = "amanita"
 default_seed = 9111
 accent_roughness = 0.58
 accent_scan = "fly_agaric"
@@ -41,3 +40,269 @@ stem_diameter = [0.016, 0.028]
 bulb_diameter = [0.034, 0.040]
 gill_depth = [0.0065, 0.0088]
 volva_rings = [1.6, 3.4]
+
+# ---------------------------------------------------------------------------------------------------------------------------
+[nodes]
+# 0 is an egg, 0.45 an open dome, 0.8 flat, 1 turned up and fading. One of each, then a few more at random.
+stage = "(0.3 + 0.7 * age) * mix(mix(mix(rand(0.15, 1), rand(0.10, 0.18), i < 2.5), rand(0.40, 0.55), i < 1.5), rand(0.72, 0.84), i < 0.5)"
+size = "rand(0.82, 1.15)"
+cap = "cap_diameter / 2 * size * (0.35 + 0.65 * smooth(stage / 0.85))"
+
+[nodes.places]
+op = "points"
+count = "3 + floor(draw(1, 4))"
+apart = "cap * 0.96"
+at = { x = "(i > 0.5) * crown_radius * (0.35 + 0.02 * v) * rand(0.7, 1.2) * cos(rand(0, 6.28))", z = "(i > 0.5) * crown_radius * (0.35 + 0.02 * v) * rand(0.7, 1.2) * sin(rand(0, 6.28))" }
+
+[nodes.out]
+op = "copy"
+what = "@mushroom"
+at = "@places"
+turn = "rand(0, 360)"
+lean = "rand(0, 6)"
+tint = "rand(-0.3, 0.3)"
+still = true
+with = { g = "stage", s = "size", cap_r = "cap" }
+
+[nodes.mushroom]
+tall = "height * s * (0.30 + 0.70 * smooth(g / 0.75))"
+foot = "stem_diameter * 0.55 * s"
+bulb = "bulb_diameter / 2 * s * (1 + 0.3 * (1 - g))"
+ripe = "smooth((g - 0.78) / 0.22)"
+cream = "base * rgb(0.95, 0.90, 0.78)"
+# The scan: the cap's skin is a disc in its upper left, the stem lies beside it, four warts below.
+stem_u = "0.630 + 0.180 * (1 - abs(2 * a - 1))"
+warts = "190 - 95 * smooth((g - 0.7) / 0.3)"
+spread = "smooth(g / 0.6)"
+wart_t = "0.985 * ((i + 0.5) / n) ^ 0.46"
+wart_w = "cap_r * (0.105 - 0.052 * spread) * (1.12 - 0.5 * t * spread) * (0.45 + 0.95 * rand(0, 1) ^ 1.4)"
+flesh = "cap_r * (0.040 + (0.15 + 0.11 * smooth(g * 1.6)) * max(0, 1 - r / cap_r) ^ 0.8)"
+
+bent = "draw(0.008, 0.020) * smooth(g * 1.4) + 0.022 * smooth((g - 0.75) / 0.25)"
+red = "mix(accent, rgb(0.56, 0.20, 0.055), 0.7 * ripe)"
+mottle = "0.5 + 0.25 * sin(a * 18.85 + t * 5) + 0.25 * sin(a * 44 - t * 11)"
+# What turns the scan's red into this mushroom's.
+skin_ = "min(1.1, 0.5 * mix(red * (0.82 + 0.3 * mottle), mix(red, rgb(0.62, 0.17, 0.025), 0.55), 0.6 * t ^ 9) / rgb(0.539, 0.048, 0.089))"
+kind_ = "i - 4 * floor(i / 4)"
+gill_from = "mix(mix(mix(0.42, 0.74, rand(0, 1)), 0.20 + 0.2 * rand(0, 1), kind_ > 1.5 and kind_ < 2.5), 0.17, kind_ < 0.5)"
+gill_x = "mix(gill_from, 1, t)"
+
+# --- Stem -------------------------------------------------------------------------------------------------------------------
+# Relief as a share of the radius: torn fibres, wool, scales below the ring, and the veil's ridges on the bulb.
+ring_at = "0.87 - 0.12 * smooth((g - 0.4) / 0.5)"
+rise_ = "max(0, y) / (bulb * 2.3)"
+ragged = "ring(a, t * 30, 9)"
+tilt = "0.55 * (ring(a, 0.3, 4) - 0.5) + 0.35 * (ragged - 0.5)"
+turns = "rise_ * round(volva_rings) + tilt"
+whole = "smooth((ring(a, floor(turns) * 3.7, 6) - 0.40) / 0.16)"
+ridge = "min(1, fract(turns) * 1.25) ^ 2 * (1 - smooth((rise_ - 0.75) / 0.4)) * smooth(rise_ * 6)"
+relief = "0.17 * (ring(a, t * 5, 22) - 0.5) + 0.07 * (ring(a, t * 14, 34) - 0.5) + 0.13 * (ring(a, t * 22, 13) - 0.5) * smooth((ring_at - t) / 0.15) + ridge * whole * (0.03 + 0.20 * ragged)"
+swell = "smooth(y / (bulb * 2.1))"
+plain_r = "foot * (1 - 0.18 * t + 0.10 * max(0, 1 - abs((t - 0.95) / 0.12)))"
+stem_r = "(plain_r + (bulb - plain_r) * (1 - swell) * (0.72 + 0.28 * smooth(y / bulb * 2.4))) * (0.35 + 0.65 * sqrt(min(1, v / (0.006 * s))))"
+dome = "cap_r * 0.9 * sqrt(max(0.02, 1 - max(0, 0.90 - (tall - y) / cap_r) ^ 2))"
+
+[nodes.mushroom.axis]
+op = "line"
+start = [0, "-0.014 * s", 0]
+length = "tall + 0.014 * s"
+steps = 40
+rise = 90
+shift = "rgb(0, 0, 1) * draw(0, 0.10) * tall * sin(t * 2.6) * t"
+
+[nodes.mushroom.stem]
+op = "sweep"
+line = "@axis"
+sides = 80
+rings = 84
+pace = "t ^ 1.45"
+radius = "min(stem_r, dome) * (1 + relief)"
+
+[nodes.mushroom.stem_]
+op = "paint"
+what = "@stem"
+to = "flesh"
+colour = "mix(base * clamp(0.80 + 2.6 * relief, 0.5, 1), rgb(0.085, 0.058, 0.036), clamp((1 - smooth(y / (0.016 * s))) * (0.75 - 3 * relief), 0, 0.85))"
+uv = ["stem_u", "0.995 - 0.610 * t"]
+
+# --- Cap --------------------------------------------------------------------------------------------------------------------
+[nodes.mushroom.outline]
+op = "line"
+length = 1
+steps = 18
+wide = "cap_r"
+rise = "-57.3 * ((2.05 - 2.25 * smooth(g * 0.62) - 0.55 * smooth((g - 0.5) / 0.5)) * t ^ 1.25 + 0.16 * smooth((g - 0.6) / 0.4) * cos(t * 5.03))"
+
+[nodes.mushroom.solid]
+op = "sweep"
+profile = "@outline"
+sides = 56
+thick = "flesh"
+
+# Hardly any cap is round or level.
+[nodes.mushroom.cap]
+op = "push"
+what = "@solid"
+along = "rgb(x, 0, z) / max(r, 0.0001)"
+by = "r * bent * (sin(a * 18.85) + 0.5 * sin(a * 31.4)) * (r / cap_r) ^ 2"
+lift = "bent * 1.6 * sin(a * 25.1 + 2) * (r / cap_r) ^ 3 * cap_r"
+
+[nodes.mushroom.cap_]
+op = "paint"
+what = "@cap"
+to = "flesh"
+colour = "mix(skin_, base * rgb(0.92, 0.86, 0.72), side)"
+uv = ["mix(0.3125 + 0.3075 * min(1, r / cap_r) * cos(6.2832 * a), stem_u, side)", "mix(0.6875 + 0.3075 * min(1, r / cap_r) * sin(6.2832 * a), 0.54, side)"]
+
+[nodes.mushroom.gill_lines]
+op = "line"
+on = "@cap"
+count = 168
+steps = 6
+side = 1
+round = "(i + rand(-0.18, 0.18)) / n"
+along = "mix(gill_from, 0.985, t)"
+
+[nodes.mushroom.gills]
+op = "sheet"
+line = "@gill_lines"
+across = [0, -1, 0]
+right = "1.05 * gill_depth * (0.67 + 0.33 * smooth(g)) * s * (0.04 + 0.96 * smooth(gill_x / 0.22 + 0.25) * smooth((1 - gill_x) / 0.32)) * (0.15 + 0.85 * smooth(t / 0.17))"
+when = "g > 0.22"
+
+[nodes.mushroom.gills_]
+op = "paint"
+what = "@gills"
+to = "flesh"
+colour = "base * rgb(0.98, 0.93, 0.80) * rand(0.95, 1.02) * mix(0.55, 1.04, q > 0.75)"
+uv = ["0.63 + 0.18 * fract(i * 0.37 + 0.05 * q)", "0.66 - 0.24 * t"]
+
+[nodes.mushroom.warts_at]
+op = "points"
+on = "@cap"
+count = "warts"
+at = { t = "wart_t", a = "i * 0.381966 + rand(-0.04, 0.04)" }
+
+[nodes.mushroom.warts_]
+op = "copy"
+what = "@wart"
+at = "@warts_at"
+fuse = true
+turn = "rand(0, 360)"
+size = "wart_w * rgb(rand(0.8, 1.25), 0.85 * min(rand(0.55, 1.05) * (1 - 0.48 * spread), 2.2 * flesh / wart_w), rand(0.7, 1.05))"
+with = { peak = "1 - 0.55 * spread" }
+
+[nodes.mushroom.head]
+op = "join"
+of = ["@cap_", "@gills_", "@warts_"]
+
+[nodes.mushroom.headed]
+op = "copy"
+what = "@head"
+at = "@crown"
+sink = "-0.75 * cap_r * (0.19 + 0.11 * smooth(g * 1.6))"
+fuse = true
+turn = "draw(0, 360)"
+lean = "draw(1.7, 9) * smooth(g * 2)"
+
+[nodes.mushroom.crown]
+op = "points"
+on = "@axis"
+at = { t = 1 }
+face = [0, 1, 0]
+
+# --- Ring: a thin skin that hangs limp against the stem, torn at the hem ----------------------------------------------------
+[nodes.mushroom.ring_]
+drop = "foot * draw(1.0, 1.7)"
+apart = "foot * draw(0.16, 0.40)"
+notch = "max(0, ring(a, 0, 30) - 0.38) + 2.6 * max(0, ring(a, 5, 7) - 0.56)"
+crease = "ring(a, t * 1.5, 13) - 0.5"
+seat = "foot * (1 - 0.18 * ring_at) * 1.02"
+
+[nodes.mushroom.ring_.hang]
+op = "line"
+start = [0, 0, "seat"]
+length = "drop"
+steps = 12
+rise = -90
+shift = "rgb(0, 0, 1) * apart * (smooth(t * 2.4) - 0.30 * smooth((t - 0.45) / 0.55))"
+
+[nodes.mushroom.ring_.skirt]
+op = "sweep"
+profile = "@hang"
+sides = 122
+thick = "-0.0005 - 0.0003 * smooth((t - 0.86) / 0.14)"
+
+[nodes.mushroom.ring_.torn]
+op = "push"
+what = "@skirt"
+along = "rgb(x, 0, z) / max(r, 0.0001)"
+by = "max(r * t * (0.05 * sin(a * 18.85) + 0.30 * crease + 0.018 * sin(a * 75.4)), seat * 1.05 - r)"
+lift = "drop * t * min(0.7, 0.75 * notch * t * t) + (0.13 * sin(a * 12.57) + 0.05 * sin(a * 31.4)) * drop * t"
+
+[nodes.mushroom.ring_.out]
+op = "paint"
+what = "@torn"
+to = "flesh"
+colour = "mix(base, rgb(0.66, 0.50, 0.20), 0.55 * t ^ 8) * (0.98 - 0.10 * t)"
+uv = ["stem_u", "0.71 - 0.18 * t"]
+
+[nodes.mushroom.ringed]
+op = "copy"
+what = "@ring_"
+at = "@ring_upright"
+fuse = true
+when = "g > 0.30"
+
+[nodes.mushroom.ring_upright]
+op = "points"
+on = "@axis"
+at = { t = "ring_at" }
+face = [0, 1, 0]
+
+# --- Scraps of veil: soft crumbs with a ragged thin edge -------------------------------------------------------------------
+[nodes.mushroom.wart]
+cell_ = "floor(draw(0, 3.99))"
+
+[nodes.mushroom.wart.shape]
+op = "line"
+through = [[0, "0.72 + 0.5 * peak", 0], [0, "0.52 + 0.12 * peak", 0.45], [0, 0.14, 1], [0, -0.3, 0.86]]
+
+[nodes.mushroom.wart.crumb]
+op = "sweep"
+profile = "@shape"
+sides = 12
+radius = "0.45 + 1.1 * ring(a, 0, 3) + rand(-0.15, 0.15)"
+
+[nodes.mushroom.wart.rough]
+op = "push"
+what = "@crumb"
+along = [0, 1, 0]
+by = "(t > 0.05) * (t < 0.75) * rand(-0.14, 0.22)"
+
+[nodes.mushroom.wart.out]
+op = "paint"
+what = "@rough"
+to = "flesh"
+colour = "cream * draw(0.88, 1.06) * mix(0.55, 1, smooth(y / 0.3 + 0.3))"
+uv = ["0.125 + 0.25 * cell_ + 0.066 * x", "0.1875 + 0.1 * z"]
+
+[nodes.mushroom.scales_at]
+op = "points"
+on = "@stem"
+count = "26 * round(volva_rings)"
+at = { t = "(bulb * (0.75 + 0.62 * floor(i / 26)) + 0.004 * s) / tall + 0.07 + rand(-0.012, 0.012)", a = "(i + rand(-0.3, 0.3)) / 26" }
+where = "(rand(0, 1) > 0.45 + 0.1 * floor(i / 26)) * (t < 0.8)"
+
+[nodes.mushroom.scales]
+op = "copy"
+what = "@wart"
+at = "@scales_at"
+fuse = true
+size = "bulb * rand(0.06, 0.15) * rgb(1, 0.8, 1)"
+turn = "rand(0, 360)"
+with = { peak = 0.6 }
+
+[nodes.mushroom.out]
+op = "join"
+of = ["@stem_", "@headed", "@ringed", "@scales"]

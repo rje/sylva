@@ -144,28 +144,25 @@ pub(crate) fn bake(asset: &GeneratedAsset, mats: [&BakeMaterial; 3], shells: &[M
     Some(out)
 }
 
-/// A triangle's corners, and which way the texture's own two axes run across it.
-pub(crate) type Laid = ([u32; 3], Vec3, Vec3);
-
-/// Cuts a surface into patches and lays them out in one square picture, all at one scale.
-pub(crate) fn lay_out(m: &MeshData, size: usize) -> Option<(MeshData, Vec<Laid>)> {
+/// Cuts a surface into patches and lays them out in one square picture, all at one scale. With each triangle comes whether it lies
+/// at the edge of its patch.
+pub(crate) fn lay_out(m: &MeshData, size: usize) -> Option<(MeshData, Vec<([u32; 3], bool)>)> {
     let mut charts = cut(m, 0, 1.0);
     if !pack_best(&mut charts, size) {
         return None;
     }
     let mut out = unwrap(m, charts.iter(), size, Vec3::ONE);
-    let (mut k, mut laid) = (0, Vec::with_capacity(m.indices.len() / 3));
-    for c in &charts {
-        // `unwrap` goes through the same patches in the same order.
-        for &t in &c.tris {
-            for i in corners(m, t) {
-                let j = out.indices[k] as usize;
-                (out.colors[j], out.mat_ids[j]) = (m.colors[i], m.mat_ids[i]);
-                k += 1;
-            }
-            laid.push(([k - 3, k - 2, k - 1].map(|k| out.indices[k]), c.view.right, c.view.up));
-        }
+    // `unwrap` goes through the same patches in the same order.
+    let from = charts.iter().flat_map(|c| &c.tris).flat_map(|&t| corners(m, t));
+    for (k, i) in from.enumerate() {
+        let j = out.indices[k] as usize;
+        (out.colors[j], out.mat_ids[j]) = (m.colors[i], m.mat_ids[i]);
     }
+    let mut beside: HashMap<(u32, u32), u32> = HashMap::new();
+    let tris = out.indices.as_chunks::<3>().0;
+    let edges = |t: &[u32; 3]| [0, 1, 2].map(|k| (t[k].min(t[(k + 1) % 3]), t[k].max(t[(k + 1) % 3])));
+    tris.iter().flat_map(edges).for_each(|e| *beside.entry(e).or_default() += 1);
+    let laid = tris.iter().map(|t| (*t, edges(t).iter().any(|e| beside[e] < 2))).collect();
     Some((out, laid))
 }
 

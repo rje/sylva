@@ -1,7 +1,6 @@
 //! Ferns with fronds divided two or three times: single fronds from stems under the ground, or a crown on a trunk.
 
 use crate::families::add_tube;
-use crate::fern::GOLDEN;
 use crate::noise::{grad_ridged2_tile, worley2_ext_tile};
 use crate::parts::{Plant, Row, along, lamina, shell};
 use glam::{Quat, Vec2, Vec3};
@@ -9,6 +8,9 @@ use rayon::prelude::*;
 use std::f32::consts::TAU;
 use sylva_core::wind::Stem;
 use sylva_core::{BranchRole, FernForm, FernStand, LineageRng, MeshData, PlantGraph, PrototypeMesh, Season, SpeciesRecipe};
+
+/// The golden angle, in radians.
+const GOLDEN: f32 = 2.399_963;
 
 /// Pieces a frond's midrib is drawn with.
 const STEPS: usize = 28;

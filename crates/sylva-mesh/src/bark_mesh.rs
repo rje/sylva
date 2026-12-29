@@ -701,7 +701,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     // Localized directional parent collar swell ONLY on child's exit side!
                     let mut fork_scar_w = 0.0f32;
                     let seamless = if is_trunk && sdf_trimmed { recipe.collar.seamless } else { 0.0 };
-                    let set_in = if seamless > 0.0 { crate::mushroom::smooth((r_s[ri] - 0.1) / seamless) } else { 1.0 };
+                    let set_in = if seamless > 0.0 { sylva_core::formula::smooth((r_s[ri] - 0.1) / seamless) } else { 1.0 };
                     // Where many leave together they share one swelling. Added up, they would make a rim.
                     let (mut most, mut sum) = (0.0f32, 0.0f32);
                     for &(from, cr, exit_dir) in &bumps {
@@ -1001,7 +1001,7 @@ pub fn build_skeleton_mesh(graph: &PlantGraph, recipe: &SpeciesRecipe, wind: &Wi
                     }
                     let k = if clear { 1.0 } else { fit(&m.positions[from..], middle, |q| seated(parent, at, near, out, foot, q)) };
                     // It wins back its thickness by and by, and so does one that runs along its parent for good.
-                    let past = crate::mushroom::smooth(r_s[ri] / near * 2.0 - 1.0);
+                    let past = sylva_core::formula::smooth(r_s[ri] / near * 2.0 - 1.0);
                     seat = if clear { (seat + gain).min(1.0) } else { k + (1.0 - k) * past };
                     m.positions[from..].iter_mut().for_each(|q| *q = middle + (*q - middle) * seat);
                 }

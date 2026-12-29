@@ -144,9 +144,16 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
     let at = b.thing("at")?;
     let what = b.names("what")?;
     let keep = b.formula("where", 1.0)?;
+    let still = b.number("still", 0.0)? > 0.0;
     let (size, turn, lean, roll, sink, pick, tint) = (b.formula("size", 1.0)?, b.formula("turn", 0.0)?, b.formula("lean", 0.0)?, b.formula("roll", 0.0)?, b.formula("sink", 0.0)?, b.formula("pick", 0.0)?, b.formula("tint", 0.0)?);
-    let with: Vec<(&String, Formula)> = match b.inputs.get("with") {
+    let with: Vec<(&String, Field)> = match b.inputs.get("with") {
         Some(NodeInput::Table(t)) => t.iter().map(|(k, n)| Ok((k, b.bind(&format!("with.{k}"), n)?))).collect::<Res<_>>()?,
+        _ => vec![],
+    };
+    // What the parts are called in an export, by `pick`.
+    let called: Vec<&str> = match b.inputs.get("called") {
+        Some(NodeInput::Text(t)) => vec![t],
+        Some(NodeInput::List(l)) => l.iter().filter_map(|n| if let NodeInput::Text(t) = n { Some(t.as_str()) } else { None }).collect(),
         _ => vec![],
     };
     let points: Vec<&Point> = at.points.iter().filter(|p| keep.num(&p.place) > 0.0).collect();
@@ -176,14 +183,15 @@ pub(super) fn copy(b: &Block) -> Res<Thing> {
         .map(|(p, k)| {
             let up = (p.up - p.out * p.up.dot(p.out)).try_normalize().unwrap_or_else(|| p.out.any_orthonormal_vector());
             let frame = Quat::from_mat3(&Mat3::from_cols(p.out.cross(up), p.out, up));
-            let a = |f: &Formula| f.num(&p.place).to_radians();
+            let a = |f: &Field| f.num(&p.place).to_radians();
             Copied {
-                name: title(what[picked(&p.place)]),
+                name: called.get((pick.num(&p.place).max(0.0) as usize).min(called.len().max(1) - 1)).map_or_else(|| title(what[picked(&p.place)]), |n| n.to_string()),
                 piece: pieces[k].clone(),
                 at: p.at - p.out * sink.num(&p.place),
                 turn: (frame * Quat::from_rotation_y(a(&turn)) * Quat::from_rotation_x(a(&lean)) * Quat::from_rotation_z(a(&roll))).normalize(),
                 size: size.at(&p.place),
                 tint: tint.num(&p.place),
+                still,
             }
         })
         .collect();
@@ -247,8 +255,10 @@ pub(super) fn pack(b: &Block) -> Res<Thing> {
         let mut x = -rng.next_f32() * 0.5 * pw.num(&p(0.0, &mut rng));
         while x < w {
             let wide = pw.num(&p(x, &mut rng)).max(0.01);
-            let m = Vec2::new((x + wide * 0.5).clamp(0.0, w), (y + row * (0.5 + 0.22 * rng.signed())).clamp(0.0, h));
-            mid.push((m, (wide / row).max(0.3)));
+            // Courses are only roughly level: a high stone reaches into the next.
+            let high = ph.num(&p(x, &mut rng)).max(0.01);
+            let m = Vec2::new((x + wide * 0.5).clamp(0.0, w), (y + row * 0.5 + 0.4 * row * rng.signed()).clamp(0.0, h));
+            mid.push((m, (wide / high).clamp(0.5, 3.0)));
             x += wide;
         }
         y += row;
@@ -293,7 +303,7 @@ pub(super) fn pack(b: &Block) -> Res<Thing> {
         (area > 1e-8).then(|| (sum / area, area * 0.5))
     };
     // Few rounds: many would make a honeycomb.
-    for _ in 0..3 {
+    for _ in 0..2 {
         let next: Vec<_> = (0..mid.len()).into_par_iter().filter_map(|i| Some((middle(&room(&mid, i))?.0, mid[i].1))).collect();
         mid = next;
     }

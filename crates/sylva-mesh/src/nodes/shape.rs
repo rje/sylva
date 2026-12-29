@@ -429,8 +429,9 @@ pub(super) fn paint(b: &Block) -> Res<Thing> {
     let tile = b.number("tile", 0.0)?;
     let s = &mut out.skin;
     if b.has("colour") {
-        // A picture of its own holds the colour already.
-        s.m.colors = if painted { vec![base; s.place.len()] } else { s.place.par_iter().map(|p| colour.at(p).max(Vec3::ZERO)).collect() };
+        // A picture holds the colour already; the corners only shift it.
+        let tint = b.formula("tint", 1.0)?;
+        s.m.colors = if painted { s.place.par_iter().map(|p| base * tint.at(p)).collect() } else { s.place.par_iter().map(|p| colour.at(p).max(Vec3::ZERO)).collect() };
     }
     if b.has("uv") {
         s.m.uvs = s.place.par_iter().map(|p| Vec2::new(uv[0].num(p), uv[1].num(p))).collect();

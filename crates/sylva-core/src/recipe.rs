@@ -404,15 +404,15 @@ impl SpeciesRecipe {
             return None;
         }
         let (solver, ways, ok) = match self.solver {
-            GrowthSolver::Fern => ("fern", ", [fern], or variant = \"rosette\"", self.fern.is_some() || named(&["rosette"])),
+            GrowthSolver::Fern => ("fern", " or [fern]", self.fern.is_some()),
             GrowthSolver::Grass => ("grass", ", or variant = \"meadow\", \"tussock\" or \"cane\"", named(&["meadow", "tussock", "cane"])),
-            GrowthSolver::Fungi => ("fungi", ", or variant = \"amanita\", \"funnel\" or \"cushion\"", named(&["amanita", "funnel", "cushion"])),
-            GrowthSolver::Succulent => ("succulent", ", [rosette], or variant = \"saguaro\"", self.rosette.is_some() || named(&["saguaro"])),
+            GrowthSolver::Fungi => ("fungi", ", or variant = \"funnel\" or \"cushion\"", named(&["funnel", "cushion"])),
+            GrowthSolver::Succulent => ("succulent", " or [rosette]", self.rosette.is_some()),
             GrowthSolver::Herbaceous => ("herbaceous", " or [rosette]", self.rosette.is_some()),
             GrowthSolver::Deadwood => ("deadwood", "", false),
             _ => return None,
         };
-        (!ok).then(|| format!("nothing says how to build this plant: solver = \"{solver}\" needs [forb], [assembly]{ways}"))
+        (!ok).then(|| format!("nothing says how to build this plant: solver = \"{solver}\" needs [nodes], [forb], [assembly]{ways}"))
     }
 
     /// The tables this plant's builder reads, the most telling one first. None for a builder that knows sizes and colours only.

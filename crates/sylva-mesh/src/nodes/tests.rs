@@ -7,7 +7,7 @@ fn thing(text: &str) -> Res<Thing> {
         loops(&group, &[], &mut Vec::new(), node)?;
     }
     let world = World { recipe: &recipe, draft: false };
-    let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, above: None, made: Mutex::default() };
+    let scope = Scope { world: &world, group: &group, given: HashMap::new(), outline: None, seed: 3, above: None, made: Mutex::default(), known: Mutex::default() };
     scope.thing("out").map(Arc::unwrap_or_clone)
 }
 

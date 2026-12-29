@@ -4,6 +4,13 @@ Versions are small and frequent. A release is a commit on `main` that passed the
 down here and in [quality/KNOWN_FLAWS.md](quality/KNOWN_FLAWS.md). It does not wait for every gate.
 The same version, recipe and seed give the same files (since 0.9.2 detail levels and impostors also depend on the GPU, see there). A release that changes what a recipe grows into says so here.
 
+## Not released yet
+
+- **Recipes can be graphs.** A `[nodes]` table builds a plant from general operations (line, sweep, sheet, points, copy, paint and others) and formulas. This is a trial: names and inputs will still change.
+  Design and results: [docs/plans/nodes.md](docs/plans/nodes.md).
+- **Saguaro, fly agaric and sword fern are graphs now.** They look the same in kind, but every seed gives another plant than before. The variants `saguaro`, `amanita` and `rosette` (fern) are gone;
+  a recipe of your own that uses one needs the `[nodes]` part of the matching recipe.
+
 ## 1.1.0 (28 December 2026)
 
 - **Unity: plants sway in the wind.** Trunk, limbs, twigs and leaves move by the same formula as in Sylva and Unreal, at every detail level, with their shadows. Willow and conifers sway at any distance.

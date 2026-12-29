@@ -1,0 +1,59 @@
+id = "boulder"
+display_name = "Boulder"
+family = "rock"
+solver = "deadwood"
+default_seed = 5
+static = true
+
+[growth]
+height = 1.3
+crown_radius = 1.0
+crown_base = 0.0
+trunk_radius = 1.0
+exposed_roots = 0
+
+[bark]
+style = "smooth_grey"
+base_color = [0.165, 0.158, 0.148]
+crevice_color = [0.10, 0.095, 0.085]
+upper_color = [0.36, 0.34, 0.31]
+roughness = 0.86
+
+[nodes]
+
+# A block with flat faces, broken along a few cracks, then worn. Fresh ice-dropped granite wears 6 steps, a river stone 60.
+worn = 10
+long = "draw(1.7, 2.1)"
+up = "y - 0.5"
+# Everything below reads the same few patterns: the shape, where moss sits, and the colour.
+crack = "cells(x * 0.9 + 0.3 * noise(x, y, z), up * 0.9, z * 0.9).y"
+grain = "noise(x * 90, y * 90, z * 90)"
+pits = "smooth((0.36 - noise(x * 26, y * 26, z * 26)) / 0.10)"
+flakes = "noise(x * 6, y * 6, z * 6)"
+rough_ = "0.020 * (flakes - 0.5) + 0.006 * (ridged(x * 9, y * 9, z * 9) - 0.5) - 0.0025 * pits + 0.0030 * (grain - 0.5)"
+crystal = "cells(x * 110, y * 110, z * 110).z"
+stone = "mix(base * (0.72 + 0.55 * flakes), mix(rgb(0.30, 0.285, 0.265), rgb(0.03, 0.03, 0.03), crystal > 0.86), 0.5 * (crystal < 0.22 or crystal > 0.86))"
+damp = "1 - 0.45 * smooth((0.35 - y) / 0.35)"
+lichen = "smooth((noise(x * 3.1, y * 3.1, z * 3.1) + 0.10 * noise(x * 40, y * 40, z * 40) - 0.62) / 0.03) * smooth((ny + 0.35) / 0.4)"
+moss = "smooth((ny - 0.45) * 1.1 + 2.6 * (noise(x * 1.7 + 9, y * 1.7, z * 1.7) - 0.56) + 0.7 * (noise(x * 14, y * 14, z * 14) - 0.5) + 0.05 + 0.5 * smooth(0.3 - crack * 6))"
+
+[nodes.block]
+op = "fill"
+low = [-1.3, -0.12, -1.2]
+high = [1.3, 1.6, 1.2]
+cell = 0.022
+inside = "min(1.35 * hull(x / long, up / 1.35, z / 1.6, 15) + 0.08 * (noise(x * 1.4, y * 1.4, z * 1.4) - 0.5) + 0.045 * (noise(x * 5, y * 5, z * 5) - 0.5), crack * 0.9 - 0.013 + 0.9 * (length(x, up, z) < 0.35))"
+
+[nodes.worn_]
+op = "wear"
+what = "@block"
+steps = "worn"
+soft = "0.35 + 0.65 * noise(x * 2, y * 2, z * 2)"
+
+[nodes.out]
+op = "paint"
+what = "@worn_"
+picture = true
+relief = "rough_ + 0.014 * moss * noise(x * 45, y * 45, z * 45) + 0.0012 * lichen"
+rough = "0.86 - 0.12 * (crystal > 0.86)"
+colour = "mix(mix(stone, rgb(0.25, 0.265, 0.20) * (0.7 + 0.6 * grain), 0.75 * lichen), rgb(0.028, 0.044, 0.010) * (0.3 + 1.4 * grain) * (0.7 + 0.6 * noise(x * 8, y * 8, z * 8)), moss) * damp * (1 - 0.45 * pits)"

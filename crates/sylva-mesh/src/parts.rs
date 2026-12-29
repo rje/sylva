@@ -118,27 +118,6 @@ pub fn shell(
     m.normals[v0..].iter_mut().for_each(|n| *n = n.normalize_or(Vec3::Y));
 }
 
-/// A sheet between two lines of points.
-pub fn strip(m: &mut MeshData, a: &[Vec3], b: &[Vec3], mat: u8, color: impl Fn(f32, bool) -> Vec3) {
-    let (v0, i0, n) = (m.positions.len(), m.indices.len(), a.len());
-    for i in 0..n {
-        let t = i as f32 / (n - 1) as f32;
-        for (p, lower) in [(a[i], false), (b[i], true)] {
-            m.positions.push(p);
-            m.normals.push(Vec3::ZERO);
-            m.uvs.push(Vec2::new(f32::from(u8::from(lower)), t));
-            m.colors.push(color(t, lower));
-            m.wind_weights.push(0.05);
-            m.mat_ids.push(mat);
-        }
-    }
-    for i in 0..n as u32 - 1 {
-        let k = v0 as u32 + i * 2;
-        m.indices.extend([k, k + 2, k + 1, k + 1, k + 2, k + 3]);
-    }
-    smooth_normals(m, v0, i0);
-}
-
 /// A crumb of tissue: an irregular block with a sloping top, its foot sunk into the surface.
 #[allow(clippy::too_many_arguments)]
 pub fn crumb(m: &mut MeshData, at: Vec3, out: Vec3, r: f32, tall: f32, peaked: bool, color: Vec3, rng: &mut LineageRng) {

@@ -1,6 +1,6 @@
 //! Funnel-shaped mushrooms whose cap flows into the stem, with blunt, forked ridges running down it, in groups of all sizes.
 
-use crate::mushroom::smooth;
+use sylva_core::formula::smooth;
 use crate::parts::{Plant, shell, smooth_normals};
 use glam::{Quat, Vec2, Vec3};
 use std::f32::consts::{PI, TAU};

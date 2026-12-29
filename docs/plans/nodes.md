@@ -190,4 +190,48 @@ A recipe with `[nodes]` is built by the graph; all others as today. A species mo
 | Cliff | Fill with layers, scale, tile and corners together | code for cliffs |
 | Drystone wall | Pack, many variants | code for walls |
 
-Results go below, with what was missing.
+All six are built, with eleven operations: Line, Sweep, Sheet, Push, Paint, Fill, Wear, Points, Pack, Copy, Join. None knows what it is making. The graphs are in `recipes/` (plants) and `docs/plans/nodes/`; the operations are in `crates/sylva-mesh/src/nodes/`.
+
+### The three plants beside their old builders
+
+Judged by eye in the fixed views and on four seeds each: as good. Then measured with `sylva verify`, which found what the eye had missed: too few rings of scales on a quarter of the fly agarics, fern stalks and leaflets a tenth too thin, and mushrooms that swung in the wind. All three are corrected. Measured with `sylva speed` at 2048 px on a laptop, one run each:
+
+| | Triangles, old | new | Geometry, old | new | Levels and impostor, old | new |
+|---|---:|---:|---:|---:|---:|---:|
+| Saguaro | 75K | 78K | 0.01 s | 0.12 s | 4.6 s | 4.6 s |
+| Fly agaric | 152K | 193K | 0.33 s | 0.48 s | 3.6 s | 4.0 s |
+| Sword fern | 369K | 395K | 0.34 s | 0.50 s | 5.0 s | 4.4 s |
+
+A run differs from the next by up to a third in the last two columns, so only the geometry step is really slower, by 0.1 to 0.2 s.
+
+Traits inside the published ranges, of 100 seeds: saguaro 98, fly agaric 96, sword fern 95. Geometry is clean and two processes give the same files. Wind was looked at on one seed only; the fern's stretch there is 4.9% (4.5% before) and the limit is 5%, so a check of all 24 seeds may find one over it. Seasons and young plants look as before.
+
+The three builders are gone: 1,213 lines of Rust that knew three plants, for operations that know none.
+
+### The three props
+
+| | Triangles | Geometry | Textures | Levels and impostor |
+|---|---:|---:|---:|---:|
+| Boulder | 89K | 0.4 s | 3.3 s | 3.6 s |
+| Cliff | 361K | 2.9 s | 3.3 s | 6.5 s |
+| Drystone wall | 678K | 2.7 s | 2.4 s | 13.9 s |
+
+Fill, Wear and Pack were the only operations they added. The boulder and the wall look right. The cliff has the right structure but is too even and blocky, and its picture is too coarse from close by: it needs the tile **and** the corners, which one picture per graph does not allow.
+
+### What the trials changed
+
+- **`panels` on Sweep** cuts a surface into strips round and bands along. Ribs, texture seams and rows of points all needed the same cut.
+- **`fuse` on Copy** joins the copies' surface to the one body, while what they carry stays shared. Arms of a cactus need it.
+- **Copies handed equal values share one piece.** `variants` counts per distinct set of values.
+- **`k`** says which strip, line or cell an element belongs to; **`face`** on Points says which way they look.
+- **`tint` on Paint** puts what changes slowly on the corners. A tile then holds only what is fine.
+- **`called` on Copy** names the parts in an export, and **`still`** keeps them from bending in the wind.
+- **Named values are worked out once per place**, and how fast a value changes is carried along with it. Colour, roughness and relief are then worked out together and slopes come from the texels beside. That last step alone brought one view of the boulder from 16 s to 3 s.
+
+### Still open
+
+- Line has 16 inputs, Copy 15 and Sweep 12. Line's `through`, `on` and walking are three ways to make a line and should become separate operations.
+- One picture per graph.
+- A mistake in a graph stops the build. It should be reported when the recipe is read.
+- Not built: Blend, Bend, Split, Coat, Branch, Thicken, and the processes Crown, Reach, Settle, Flow and Drape.
+- The props borrow `solver = "deadwood"`, because a recipe must name one.

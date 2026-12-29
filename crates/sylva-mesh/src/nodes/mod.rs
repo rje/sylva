@@ -11,7 +11,7 @@ use crate::parts::Plant;
 use glam::{Quat, Vec2, Vec3};
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
-use sylva_core::formula::{Formula, Names, Place, num};
+use sylva_core::formula::{Field, Formula, Names, Place, num};
 use sylva_core::wind::Stem;
 use sylva_core::{MeshData, NodeGraph, NodeInput, PlantGraph, PrototypeMesh, Season, SpeciesRecipe, TextureSet, hash_str, splitmix64};
 
@@ -74,6 +74,8 @@ struct Copied {
     turn: Quat,
     size: Vec3,
     tint: f32,
+    /// Does not bend in the wind, nor does what it carries.
+    still: bool,
 }
 
 type Res<T> = Result<T, String>;
@@ -93,6 +95,8 @@ struct Scope<'a> {
     seed: u64,
     above: Option<&'a Scope<'a>>,
     made: Mutex<HashMap<String, Arc<Thing>>>,
+    /// Its named values, once each.
+    known: Mutex<HashMap<String, Formula>>,
 }
 
 /// One block being run.
@@ -146,6 +150,10 @@ fn read(input: &NodeInput) -> Res<Formula> {
     })
 }
 
+fn plain(v: f32) -> Field {
+    Field::new(&num(v))
+}
+
 fn op_of(node: &NodeInput) -> Option<(&str, &NodeGraph)> {
     let NodeInput::Table(t) = node else { return None };
     match t.get("op") {
@@ -161,7 +169,12 @@ impl<'a> Scope<'a> {
         }
         match self.group.get(name) {
             Some(node @ (NodeInput::Number(_) | NodeInput::Text(_) | NodeInput::List(_) | NodeInput::Flag(_))) => {
-                read(node).and_then(|f| f.bind(&Seeds(self, splitmix64(self.seed ^ hash_str(name))))).map_err(|e| format!("{name}: {e}"))
+                if let Some(hit) = self.known.lock().unwrap().get(name) {
+                    return Ok(hit.clone());
+                }
+                let f = read(node).and_then(|f| f.bind(&Seeds(self, splitmix64(self.seed ^ hash_str(name))))).map_err(|e| format!("{name}: {e}"))?;
+                let f = if matches!(f, Formula::Is(_) | Formula::Var(_)) { f } else { Formula::Shared(Arc::new(f)) };
+                Ok(self.known.lock().unwrap().entry(name.into()).or_insert(f).clone())
             }
             Some(NodeInput::Table(_)) => Err(format!("`{name}` makes a thing, not a number")),
             None => match self.above {
@@ -215,10 +228,10 @@ impl<'a> Scope<'a> {
                 return Block { scope: self, inputs, seed }.run(op).map_err(|e| format!("{name}: {e}"));
             }
             let given = self.given.clone().into_iter().chain(given).collect();
-            let own = Scope { world: self.world, group: self.group, given, outline, seed, above: self.above, made: Mutex::default() };
+            let own = Scope { world: self.world, group: self.group, given, outline, seed, above: self.above, made: Mutex::default(), known: Mutex::default() };
             return Block { scope: &own, inputs, seed }.run(op).map_err(|e| format!("{name}: {e}"));
         }
-        let inner = Scope { world: self.world, group: table, given, outline, seed, above: Some(self), made: Mutex::default() };
+        let inner = Scope { world: self.world, group: table, given, outline, seed, above: Some(self), made: Mutex::default(), known: Mutex::default() };
         let out = inner.thing("out").map_err(|e| format!("{name}.{e}"))?;
         Ok(Arc::unwrap_or_clone(out))
     }
@@ -231,12 +244,12 @@ impl Block<'_> {
             "sweep" => (shape::sweep, &["line", "profile", "radius", "angle", "sides", "rings", "step", "panels", "dome", "thick", "open", "pace"]),
             "sheet" => (shape::sheet, &["line", "left", "right", "fold", "across", "scan", "ear", "back", "mirror"]),
             "push" => (shape::push, &["what", "by", "along", "lift"]),
-            "paint" => (shape::paint, &["what", "colour", "uv", "to", "picture", "tile", "relief", "rough"]),
+            "paint" => (shape::paint, &["what", "colour", "uv", "to", "picture", "tile", "relief", "rough", "tint"]),
             "fill" => (solid::fill, &["inside", "low", "high", "cell"]),
             "wear" => (solid::wear, &["what", "steps", "soft", "hollows"]),
             "points" => (arrange::points, &["on", "at", "count", "spacing", "apart", "where", "from", "face"]),
             "pack" => (arrange::pack, &["size", "piece", "gap", "depth"]),
-            "copy" => (arrange::copy, &["what", "at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse"]),
+            "copy" => (arrange::copy, &["what", "at", "size", "turn", "lean", "roll", "sink", "pick", "variants", "with", "where", "tint", "fuse", "called", "still"]),
             "join" => (arrange::join, &["of"]),
             _ => return Err(format!("no operation is called `{op}`")),
         };
@@ -253,27 +266,37 @@ impl Block<'_> {
         self.inputs.contains_key(input)
     }
 
-    fn bind(&self, input: &str, node: &NodeInput) -> Res<Formula> {
+    fn bound(&self, input: &str, node: &NodeInput) -> Res<Formula> {
         let seed = splitmix64(self.seed ^ hash_str(input));
         read(node).and_then(|f| f.bind(&Seeds(self.scope, seed))).map_err(|e| format!("{input}: {e}"))
     }
 
-    fn formula(&self, input: &str, usual: f32) -> Res<Formula> {
-        self.inputs.get(input).map_or(Ok(num(usual)), |n| self.bind(input, n))
+    fn bind(&self, input: &str, node: &NodeInput) -> Res<Field> {
+        self.bound(input, node).map(|f| Field::new(&f))
+    }
+
+    /// Several inputs at once, each with its usual value.
+    fn several(&self, inputs: &[(&str, f32)]) -> Res<Field> {
+        let all = inputs.iter().map(|(input, usual)| self.inputs.get(*input).map_or(Ok(num(*usual)), |n| self.bound(input, n))).collect::<Res<Vec<_>>>()?;
+        Ok(Field::several(&all))
+    }
+
+    fn formula(&self, input: &str, usual: f32) -> Res<Field> {
+        self.inputs.get(input).map_or(Ok(plain(usual)), |n| self.bind(input, n))
     }
 
     /// One of several formulas of an input that is a table or a list.
-    fn part(&self, input: &str, key: &str, usual: f32) -> Res<Formula> {
+    fn part(&self, input: &str, key: &str, usual: f32) -> Res<Field> {
         match self.inputs.get(input) {
-            Some(NodeInput::Table(t)) => t.get(key).map_or(Ok(num(usual)), |n| self.bind(&format!("{input}.{key}"), n)),
-            _ => Ok(num(usual)),
+            Some(NodeInput::Table(t)) => t.get(key).map_or(Ok(plain(usual)), |n| self.bind(&format!("{input}.{key}"), n)),
+            _ => Ok(plain(usual)),
         }
     }
 
-    fn item(&self, input: &str, k: usize, usual: f32) -> Res<Formula> {
+    fn item(&self, input: &str, k: usize, usual: f32) -> Res<Field> {
         match self.inputs.get(input) {
-            Some(NodeInput::List(l)) => l.get(k).map_or(Ok(num(usual)), |n| self.bind(&format!("{input}.{k}"), n)),
-            _ => Ok(num(usual)),
+            Some(NodeInput::List(l)) => l.get(k).map_or(Ok(plain(usual)), |n| self.bind(&format!("{input}.{k}"), n)),
+            _ => Ok(plain(usual)),
         }
     }
 
@@ -379,7 +402,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
         loops(group, &[], &mut Vec::new(), node).map_err(|e| format!("{name}: {e}"))?;
     }
     let world = World { recipe, draft };
-    let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), above: None, made: Mutex::default() };
+    let scope = Scope { world: &world, group, given: root(recipe, age, season), outline: None, seed: splitmix64(seed), above: None, made: Mutex::default(), known: Mutex::default() };
     let out = scope.thing("out")?;
     let mut plant = Plant::new(recipe, seed, age);
     plant.body = out.skin.m.clone();
@@ -394,8 +417,8 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
             let whole = c.piece.meshed();
             let [wood, leaf, flesh] = [0, 1, 2].map(|k| only(&whole.m, k));
             match &c.piece.sways {
-                Some(s) => plant.stem(&c.name, s.clone(), wood, leaf, flesh),
-                None => plant.part(&c.name, wood, leaf, flesh),
+                Some(s) if !c.still => plant.stem(&c.name, s.clone(), wood, leaf, flesh),
+                _ => plant.part(&c.name, wood, leaf, flesh),
             }
         });
         plant.place(id, c.at, c.turn, c.size.x, c.tint, c.at.x * 7.0 + c.at.z * 5.0);
@@ -406,7 +429,7 @@ fn make(recipe: &SpeciesRecipe, seed: u64, age: f32, season: Season, draft: bool
 impl Copied {
     /// A copy that is carried by this one, seen from outside.
     fn carry(&self, inner: &Copied) -> Copied {
-        Copied { at: self.at + self.turn * (inner.at * self.size), turn: self.turn * inner.turn, size: inner.size * self.size.x, ..inner.clone() }
+        Copied { at: self.at + self.turn * (inner.at * self.size), turn: self.turn * inner.turn, size: inner.size * self.size.x, still: self.still || inner.still, ..inner.clone() }
     }
 
     /// Itself and all that it carries, each a copy of its own.
@@ -429,25 +452,22 @@ impl Copied {
     }
 }
 
-/// The part of a surface that is of one material.
+/// The part of a surface that is of one material, its corners in the order they were made.
 fn only(m: &MeshData, mat: u8) -> MeshData {
     let mut out = MeshData::default();
+    let tris: Vec<&[u32; 3]> = m.indices.as_chunks::<3>().0.iter().filter(|t| m.mat_ids[t[0] as usize] == mat).collect();
     let mut new = vec![u32::MAX; m.positions.len()];
-    for t in m.indices.as_chunks::<3>().0.iter().filter(|t| m.mat_ids[t[0] as usize] == mat) {
-        for &i in t {
-            let i = i as usize;
-            if new[i] == u32::MAX {
-                new[i] = out.positions.len() as u32;
-                out.positions.push(m.positions[i]);
-                out.normals.push(m.normals[i]);
-                out.uvs.push(m.uvs[i]);
-                out.colors.push(m.colors[i]);
-                out.wind_weights.push(m.wind_weights[i]);
-                out.mat_ids.push(mat);
-            }
-            out.indices.push(new[i]);
-        }
+    tris.iter().copied().flatten().for_each(|&i| new[i as usize] = 0);
+    for (i, id) in new.iter_mut().enumerate().filter(|(_, id)| **id == 0) {
+        *id = out.positions.len() as u32;
+        out.positions.push(m.positions[i]);
+        out.normals.push(m.normals[i]);
+        out.uvs.push(m.uvs[i]);
+        out.colors.push(m.colors[i]);
+        out.wind_weights.push(m.wind_weights[i]);
+        out.mat_ids.push(mat);
     }
+    out.indices = tris.into_iter().flatten().map(|&i| new[i as usize]).collect();
     out
 }
 

@@ -33,9 +33,6 @@ pub fn build_specialized(
         (GrowthSolver::Grass, Some("tussock")) => crate::tussock::build(recipe, seed, age, season, draft),
         _ if recipe.rosette.is_some() => crate::rosette::build(recipe, seed, age, season, draft),
         (GrowthSolver::Palm, _) => crate::palm::build(recipe, seed, age, season, draft),
-        (GrowthSolver::Fern, Some("rosette")) => crate::fern::build(recipe, seed, age, season, draft),
-        (GrowthSolver::Succulent, Some("saguaro")) => crate::cactus::build(recipe, seed, age, season, draft),
-        (GrowthSolver::Fungi, Some("amanita")) => crate::mushroom::build(recipe, seed, age, draft),
         (GrowthSolver::Grass, Some("meadow")) => crate::grass::build(recipe, seed, age, season, draft),
         // `SpeciesRecipe::from_toml` refuses such recipes.
         _ => panic!("{}: {}", recipe.id, recipe.unbuildable().unwrap_or_default()),
