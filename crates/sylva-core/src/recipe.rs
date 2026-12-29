@@ -244,9 +244,6 @@ pub struct SpeciesRecipe {
     /// Shape of an `excurrent` tree's crown.
     #[serde(default, skip_serializing_if = "crate::CrownParams::is_default")]
     pub crown: crate::CrownParams,
-    /// A fountain of long blades with plumes.
-    #[serde(default, skip_serializing_if = "is_default")]
-    pub tussock: crate::TussockForm,
     /// How a broadleaf tree differs from an oak.
     #[serde(default, skip_serializing_if = "is_default")]
     pub broadleaf: crate::BroadleafForm,
@@ -355,7 +352,7 @@ impl Default for PatchParams {
 
 impl SpeciesRecipe {
     pub fn from_toml(text: &str) -> Result<Self, toml::de::Error> {
-        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern"] {
+        for gone in ["assembly", "forb", "rosette", "cushion", "funnel", "cane", "fern", "tussock"] {
             if text.lines().any(|l| l.trim_start().trim_start_matches('[').strip_prefix(gone).is_some_and(|rest| l.trim_start().starts_with('[') && rest.starts_with([']', '.']))) {
                 let why = "such plants are graphs now, in [nodes]. Start from the [nodes] of a plant like yours (docs/guide.md), or build this recipe with Sylva 1.1";
                 return Err(serde::de::Error::custom(format!("[{gone}] is gone: {why}")));
@@ -385,26 +382,24 @@ impl SpeciesRecipe {
                 return Some("[patch] needs a size from 0.1 to 50 metres, a spacing above 0 and 1 to 32 plants".into());
             }
         }
-        let named = |names: &[&str]| self.variant.as_deref().is_some_and(|v| names.contains(&v));
         if self.nodes.is_some() || self.herb.is_some() {
             return None;
         }
-        let (solver, ways, ok) = match self.solver {
-            GrowthSolver::Fern => ("fern", "", false),
-            GrowthSolver::Grass => ("grass", ", or variant = \"meadow\" or \"tussock\"", named(&["meadow", "tussock"])),
-            GrowthSolver::Fungi => ("fungi", "", false),
-            GrowthSolver::Succulent => ("succulent", "", false),
-            GrowthSolver::Herbaceous => ("herbaceous", "", false),
-            GrowthSolver::Deadwood => ("deadwood", "", false),
+        let solver = match self.solver {
+            GrowthSolver::Fern => "fern",
+            GrowthSolver::Grass => "grass",
+            GrowthSolver::Fungi => "fungi",
+            GrowthSolver::Succulent => "succulent",
+            GrowthSolver::Herbaceous => "herbaceous",
+            GrowthSolver::Deadwood => "deadwood",
             _ => return None,
         };
-        (!ok).then(|| format!("nothing says how to build this plant: solver = \"{solver}\" needs [nodes]{ways}"))
+        Some(format!("nothing says how to build this plant: solver = \"{solver}\" needs [nodes]"))
     }
 
     /// The tables this plant's builder reads, the most telling one first. None for a builder that knows sizes and colours only.
     pub fn read_tables(&self) -> &'static [&'static str] {
         use GrowthSolver::*;
-        let named = |name: &str| self.variant.as_deref() == Some(name);
         // In the order in which a builder is chosen; the first that fits builds the plant.
         match self.solver {
             Excurrent => &["conifer", "crown", "collar"],
@@ -415,7 +410,6 @@ impl SpeciesRecipe {
             _ if self.herb.is_some() => &["herb"],
             Vine => &["vine", "shrub"],
             Shrub => &["shrub"],
-            Grass if named("tussock") => &["tussock"],
             Palm => &["palm"],
             _ => &[],
         }
@@ -433,7 +427,6 @@ impl SpeciesRecipe {
             ("crown", !crate::CrownParams::is_default(&self.crown)),
             ("collar", !CollarParams::is_default(&self.collar)),
             ("broadleaf", !is_default(&self.broadleaf)),
-            ("tussock", !is_default(&self.tussock)),
         ];
         written.into_iter().filter(|(name, on)| *on && !read.contains(name)).map(|(name, _)| name).collect()
     }
@@ -1240,7 +1233,7 @@ mod tests {
     #[test]
     fn a_recipe_that_no_builder_can_make_is_refused() {
         let with = |solver: &str| SpeciesRecipe::from_toml(&TOML.replacen("solver = \"palubicki_self_org\"", solver, 1));
-        for ok in ["solver = \"shrub\"", "solver = \"palm\"", "solver = \"grass\"\nvariant = \"tussock\""] {
+        for ok in ["solver = \"shrub\"", "solver = \"palm\""] {
             assert!(with(ok).is_ok(), "{ok}");
         }
         for wrong in ["solver = \"grass\"", "solver = \"grass\"\nvariant = \"canes\"", "solver = \"deadwood\"", "solver = \"succulent\"", "solver = \"fern\""] {

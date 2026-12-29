@@ -313,6 +313,12 @@ Written by hand from one shared `frond`, compared old beside new (all in summer 
 
 The geometry is slower by a third to two thirds, one run each. Wind and detail levels of the three have not been checked since.
 
+### Meadow grass, pampas grass
+
+Written by hand; no new operation. Meadow grass is one of the six main plants: its flower heads were compared close up, old beside new, as well as the whole plant. It stores 29K triangles against 18K, since last year's shoots are drawn from their own set of six; pampas grass 152K against 147K. Times are the same.
+
+One thing is easy to get wrong: on a line, what was built upright needs `lean = 90` to go on along it, while a leaflet, built level, needs none.
+
 ### Still open
 
 

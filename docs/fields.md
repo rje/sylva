@@ -27,7 +27,6 @@ Made from the comments in `crates/sylva-core/src` by `tools/field_reference.py`;
 | `collar` | [CollarParams](#collarparams) |  | Where roots and boughs grow out of the trunk of a tree. |
 | `herb` | [HerbForm](#herbform) |  | Herbs with upright stems, each ending in a head, a spike or an ear. |
 | `crown` | [CrownParams](#crownparams) |  | Shape of an `excurrent` tree's crown. |
-| `tussock` | [TussockForm](#tussockform) |  | A fountain of long blades with plumes. |
 | `broadleaf` | [BroadleafForm](#broadleafform) |  | How a broadleaf tree differs from an oak. |
 | `shrub` | [ShrubParams](#shrubparams) |  | A shrub: its stems, shoots, leaves and flowers. |
 | `vine` | [VineForm](#vineform) |  | Climbers: stems, how they hold on, leaves and flowers. |
@@ -204,19 +203,6 @@ The crown of an `excurrent` tree. Rings and limbs per ring, the bluntness of the
 | `bare_when_young` | number | `0.05` | Share of a young tree's trunk that has no limbs; `conifer.bare_lower_fraction` is that of a full-grown one. |
 | `cushion` | number | `0.30` | Radius of a cushion of foliage in an `open` crown, as a share of the length of the limb that carries it. |
 | `needles` | [NeedleForm](#needleform) |  | Needles and scale leaves of conifer twigs |
-
-### TussockForm
-
-| Field | Takes | Default | Meaning |
-|---|---|---|---|
-| `shoots` | whole number | `420` | Leafy shoots of a grown clump, with nine blades each. |
-| `base` | number | `0.3` | Radius of the ground that the shoots stand on, as a share of `growth.crown_radius`. |
-| `weep` | number | `1.0` | How far the blades bend over: 1 weeps to the ground, 0.5 stands up. |
-| `dead` | number | `0.15` | Share of the shoots that are dry and hang round the foot. |
-| `canes` | whole number | `26` | Canes with plumes on a grown clump. |
-| `plume_length` | number | `0.65` | Length of a plume in metres. |
-| `plume_open` | number | `0.46` | How far the plume's branches stand off its axis when fully open, in radians. |
-| `nod` | number | `0.25` | How far a cane and its plume lean over at the top, in radians. |
 
 ### BroadleafForm
 

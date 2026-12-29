@@ -4,7 +4,6 @@ id = "pampas_grass"
 display_name = "Pampas Grass (Cortaderia selloana)"
 family = "grass"                  # botanical family taxonomy id
 solver = "grass"                  # procedural morphological solver
-variant = "tussock"               # solver species sub-variant
 default_seed = 6055               # deterministic default RNG seed
 accent_color = [0.80, 0.71, 0.56] # blossom/fruit/cap accent linear RGB [0..1]
 
@@ -43,16 +42,6 @@ autumn_color = [0.135, 0.170, 0.062] # autumn albedo linear RGB [0..1]
 sss_color = [0.52, 0.60, 0.22]    # backlit translucency linear RGB [0..1]
 roughness = 0.48                  # PBR roughness [0.2..1.0]
 
-[tussock]
-shoots = 420                      # leafy shoots of a grown clump, nine blades each
-base = 0.3                        # radius the shoots stand on, share of crown_radius
-weep = 1.0                        # 1 = blades weep to the ground, 0.5 = they stand up
-dead = 0.15                       # share of dry shoots round the foot
-canes = 26                        # canes with plumes
-plume_length = 0.65               # length of a plume (m)
-plume_open = 0.46                 # angle of the plume's branches when open (radians)
-nod = 0.25                        # how far canes lean over at the top (radians)
-
 # Each seed draws its own clump from these ranges, inside those of quality/species.
 [individuals]
 height = [2.3, 3.6]
@@ -61,3 +50,280 @@ leaf_length = [1.25, 1.75]
 leaf_width = [0.011, 0.018]
 plume_length = [0.5, 0.85]
 cane_count = [14.0, 42.0]
+
+[nodes]
+young = "min(age, 1)"
+# The shoots stand on a low mound of old leaf feet, this wide and this high.
+mound_r = "crown_radius * 0.3 * (0.4 + 0.6 * age)"
+mound_h = "0.22 * mound_r"
+# Young blades are shorter and stand up more.
+long = "leaf_length * (0.3 + 0.7 * age)"
+upright = "1 - young"
+straw = "rgb(0.26, 0.168, 0.080)"
+shoots_n = "420 * (0.2 + 0.8 * age)"
+dead_ = "min(0.6, 0.15 * young * mix(1, 1.7, winter))"
+az = "i * 137.508 + rand(-23, 23)"
+# The inner shoots stand, the outer ones weep to the ground.
+kind = "(i + 0.5 > 0.26 * n) + (i + 0.5 > 0.68 * n)"
+within = "mix(mix((i + 0.5) / n / 0.26, ((i + 0.5) / n - 0.26) / 0.42, kind > 0.5), ((i + 0.5) / n - 0.68) / 0.32, kind > 1.5)"
+near_ = { op = "ramp", by = "kind", keys = [[0, 0], [1, 0.25], [2, 0.5]] }
+far_ = { op = "ramp", by = "kind", keys = [[0, 0.5], [1, 0.85], [2, 1]] }
+off = "sqrt(mix(near_ ^ 2, far_ ^ 2, clamp(within)))"
+off_dry = "sqrt(mix(0.36, 1, (i + 0.5) / n))"
+# Plumes come in late summer, are fullest in autumn and stay, ragged, through winter.
+canes_n = "round(cane_count * clamp((age - 0.4) / 0.6)) * (spring < 0.5)"
+off_cane = "sqrt((i + 0.5) / n)"
+silk = "accent * mix(1, 0.82, winter)"
+heart = "silk * rgb(0.62, 0.50, 0.36)"
+
+[nodes.mound_line]
+op = "curve"
+through = [[0, -0.05, 0], [0, -0.04, "0.85 * mound_r"], [0, 0, "mound_r"], [0, "0.45 * mound_h", "0.80 * mound_r"], [0, "0.80 * mound_h", "0.48 * mound_r"], [0, "0.97 * mound_h", "0.18 * mound_r"], [0, "mound_h", 0]]
+
+[nodes.mound_skin]
+op = "revolve"
+line = "@mound_line"
+sides = 18
+
+[nodes.mound]
+op = "paint"
+what = "@mound_skin"
+colour = "straw * mix(0.40, 0.52, a * 9 - floor(a * 9) < 0.5)"
+uv = ["a", "0.25 * floor(6 * t)"]
+
+[nodes.green_at]
+op = "points"
+count = "round(shoots_n * (1 - dead_))"
+at = { x = "0.95 * mound_r * off * sin(az / 57.3)", y = "0.7 * mound_h * (1 - off * off)", z = "0.95 * mound_r * off * cos(az / 57.3)" }
+
+[nodes.green]
+op = "copy"
+what = "@shoot"
+at = "@green_at"
+turn = "az + rand(-20, 20)"
+lean = "rand(-3.4, 3.4) * (kind < 0.5)"
+size = "rand(0.82, 1.1)"
+tint = "rand(-0.7, 0.7)"
+variants = 3
+with = { stage = "kind" }
+
+[nodes.dry_at]
+op = "points"
+count = "round(shoots_n * dead_)"
+at = { x = "0.95 * mound_r * off_dry * sin(az / 57.3)", y = "0.7 * mound_h * (1 - off_dry * off_dry)", z = "0.95 * mound_r * off_dry * cos(az / 57.3)" }
+
+[nodes.dry_shoots]
+op = "copy"
+what = "@shoot"
+at = "@dry_at"
+turn = "az + rand(-20, 20)"
+size = "rand(0.82, 1.1)"
+tint = "rand(-0.7, 0.7)"
+variants = 3
+with = { stage = 3 }
+
+# Dry blades lie on the ground, out of the wind.
+[nodes.dry_still]
+op = "part"
+what = "@dry_shoots"
+still = true
+
+[nodes.canes_at]
+op = "points"
+count = "canes_n"
+at = { x = "0.8 * mound_r * off_cane * sin(az / 57.3)", y = "0.7 * mound_h * (1 - 0.64 * off_cane ^ 2)", z = "0.8 * mound_r * off_cane * cos(az / 57.3)" }
+
+[nodes.canes]
+op = "copy"
+what = "@cane"
+at = "@canes_at"
+turn = "az"
+lean = "1.1 + 13.8 * off_cane + rand(-2.9, 2.9)"
+spin = "rand(-69, 69)"
+size = "(0.72 + 0.28 * young) * mix(rand(0.74, 1), 1, i < 0.5)"
+tint = "rand(-0.4, 0.4)"
+variants = 5
+
+[nodes.out]
+op = "merge"
+of = ["@mound", "@green", "@dry_still", "@canes"]
+
+# --- A shoot: a pale rolled sheath, and nine blades that leave it one above the other ------------------------------------------
+[nodes.shoot]
+dry = "stage > 2.5"
+rise_ = { op = "ramp", by = "stage", keys = [[0, 83], [1, 79], [2, 69], [3, 43]] }
+bend_ = { op = "ramp", by = "stage", keys = [[0, 109], [1, 160], [2, 158], [3, 115]] }
+late_ = { op = "ramp", by = "stage", keys = [[0, 2.0], [1, 1.5], [2, 1.1], [3, 0.9]] }
+size_ = { op = "ramp", by = "stage", keys = [[0, 1.0], [1, 0.95], [2, 0.92], [3, 0.55]] }
+around_ = { op = "ramp", by = "stage", keys = [[0, 180], [1, 80], [2, 63], [3, 69]] }
+sheath_h = "long * draw(0.08, 0.13)"
+green = "mix(leaf, straw, dry)"
+
+[nodes.shoot.line]
+op = "line"
+length = "sheath_h"
+steps = 2
+rise = 90
+thick = "0.5 * leaf_width * mix(1.05, 0.6, t)"
+
+[nodes.shoot.tube]
+op = "sweep"
+line = "@line"
+sides = 5
+
+[nodes.shoot.sheath]
+op = "paint"
+what = "@tube"
+colour = "mix(mix(leaf, straw, 0.75) * 1.2, green, t)"
+
+[nodes.shoot.blades_at]
+op = "points"
+count = 9
+at = { y = "sheath_h * (0.35 + 0.075 * i)" }
+
+# The youngest blade is the highest and the steepest.
+[nodes.shoot.blades]
+op = "copy"
+what = "@blade"
+at = "@blades_at"
+fuse = true
+turn = "rand(-1, 1) * around_"
+with = { foot = "y", steep = "rise_ + 0.86 * i + rand(-7.4, 7.4) + 6.9 * upright", over = "bend_ * rand(0.8, 1.15) * (1 - 0.45 * upright)", long_ = "long * size_ * rand(0.62, 1.08)", tone = "rand(0.8, 1.2)" }
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@sheath", "@blades"]
+
+# A blade weeps over, and lies down where it meets the ground. Many tips are dry; the midrib is pale.
+[nodes.shoot.blade]
+wide = "leaf_width * draw(0.75, 1.1)"
+half = "0.5 * wide * (0.8 + 0.2 * min(1, t / 0.12)) * (1 - t ^ 1.9)"
+tip = "mix(0.1, draw(0.3, 1), draw(0, 1) < 0.5)"
+column = "floor(draw(0, 7.99))"
+
+[nodes.shoot.blade.line]
+op = "line"
+length = "long_"
+steps = 18
+rise = "max(-77, steep - over * t ^ late_)"
+shift = ["draw(-0.10, 0.10) * long_ * t * t", 0, 0]
+twist = "draw(-74, 74) * t * t"
+low = "0.006 - foot"
+
+[nodes.shoot.blade.face]
+op = "sheet"
+line = "@line"
+left = "half"
+right = "half"
+fold = 17.7
+
+[nodes.shoot.blade.out]
+op = "paint"
+what = "@face"
+to = "leaf"
+colour = "mix(green * tone * (0.62 + 0.45 * t + 0.14 * (abs(q - 0.5) < 0.1)), straw, max(dry, tip * max(0, (t - 0.72) / 0.28)))"
+uv = ["(column + 0.05 + 0.9 * q) / 8", "0.002 + 0.996 * t"]
+
+# --- A cane with its plume: 120 branches, longest a little above the foot -----------------------------------------------------
+[nodes.cane]
+foot_t = "1 - min(0.6, plume_length / height)"
+open_ = "26.4 * mix(1, 0.75, summer)"
+full = "mix(1, 0.6, winter)"
+nod = "14.3 * draw(0.5, 1.5)"
+
+[nodes.cane.axis]
+op = "line"
+length = "height"
+steps = 24
+rise = "89.4 - nod * t ^ 3"
+thick = "trunk_radius * (1 - 0.6 * t)"
+
+[nodes.cane.tube]
+op = "sweep"
+line = "@axis"
+sides = 7
+
+[nodes.cane.stem]
+op = "paint"
+what = "@tube"
+colour = "base * mix(0.8, 1, t)"
+
+[nodes.cane.branches_at]
+op = "points"
+on = "@axis"
+count = 120
+at = { t = "foot_t + 0.98 * (1 - foot_t) * (i + rand(0, 1)) / n", a = "i * 0.381966" }
+
+[nodes.cane.branches]
+op = "copy"
+what = "@plume"
+at = "@branches_at"
+fuse = true
+sink = "r"
+lean = "90 - open_ * (1 - 0.45 * i / n) * rand(0.55, 1.25)"
+with = { reach = "plume_length * (0.09 + 0.27 * (0.65 + 0.35 * min(1, i / n / 0.15)) * (1 - i / n) ^ 0.7) * rand(0.8, 1.12)" }
+
+[nodes.cane.out]
+op = "merge"
+of = ["@stem", "@branches"]
+
+# One branch of the plume. Its end hangs, and all of them lean a little to one side.
+[nodes.cane.plume.axis]
+op = "line"
+length = "reach"
+steps = 6
+rise = 90
+toward = "0.4 * north - 0.9 * sky"
+pull = "1.05 * (0.15 + 0.72 * t)"
+thick = "0.0006 * (1 - 0.6 * t)"
+
+[nodes.cane.plume.tube]
+op = "sweep"
+line = "@axis"
+sides = 3
+
+[nodes.cane.plume.thread]
+op = "paint"
+what = "@tube"
+to = "flesh"
+colour = "heart"
+
+[nodes.cane.plume.hairs_at]
+op = "points"
+on = "@axis"
+count = "round(reach / 0.0016 * full)"
+at = { t = "(i + rand(0, 1)) / n" }
+
+[nodes.cane.plume.hairs]
+op = "copy"
+what = "@hair"
+at = "@hairs_at"
+fuse = true
+turn = "rand(-31, 31)"
+lean = "90 + rand(-31, 31)"
+size = "rgb(1, rand(0.018, 0.032), 1)"
+with = { deep = "floor(min(t, 0.999) * 8) / 8" }
+variants = 3
+
+[nodes.cane.plume.out]
+op = "merge"
+of = ["@thread", "@hairs"]
+
+# A tuft of silky hairs, drawn as one pointed sliver.
+[nodes.cane.plume.hair.line]
+op = "line"
+steps = 1
+rise = 90
+
+[nodes.cane.plume.hair.face]
+op = "sheet"
+line = "@line"
+left = "0.0012 * (1 - t)"
+right = "0.0012 * (1 - t)"
+fold = 16.7
+
+[nodes.cane.plume.hair.out]
+op = "paint"
+what = "@face"
+to = "flesh"
+colour = "mix(heart, silk, min(1, 0.4 + 0.9 * deep)) * draw(0.88, 1.1) * (0.85 + 0.25 * t)"

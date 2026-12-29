@@ -261,7 +261,6 @@ mod tests {
             collar: Default::default(),
             herb: None,
             crown: Default::default(),
-            tussock: Default::default(),
             broadleaf: Default::default(),
             shrub: None,
             vine: Default::default(),

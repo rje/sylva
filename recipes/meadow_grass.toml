@@ -4,7 +4,6 @@ id = "meadow_grass"
 display_name = "Meadow Grass Clump (Festuca)"
 family = "grass"                  # botanical family taxonomy id
 solver = "grass"                  # procedural morphological solver
-variant = "meadow"                # solver species sub-variant
 default_seed = 6011               # deterministic default RNG seed
 
 [growth]
@@ -56,3 +55,430 @@ spikelet_width = [0.0024, 0.0042]
 florets = [4.6, 9.4]
 ligule_length = [0.00026, 0.00046]
 auricle_length = [0.00082, 0.00108]
+
+[nodes]
+# A young tuft is smaller, with fewer shoots.
+grown = "0.35 + 0.65 * age"
+long = "leaf_length * grown"
+tuft = "crown_radius * grown"
+straw = "rgb(0.34, 0.22, 0.105) * mix(0.76, 1.1, autumn)"
+az = "i * 137.508 + rand(-17, 17)"
+off = "sqrt((i + 0.5) / n)"
+away = "tuft * off * rand(0.85, 1.1)"
+# Flowering stems come with summer and stand as straw into autumn.
+stems_n = "floor(draw(15, 32)) * (summer + autumn) * (age > 0.3)"
+off_stem = "sqrt(rand(0, 1))"
+dry = "0.85 * autumn"
+stem_c = "mix(leaf, straw, dry)"
+
+[nodes.mound_line]
+op = "curve"
+through = [[0, -0.03, 0], [0, -0.03, "0.8 * tuft"], [0, -0.012, "0.95 * tuft"], [0, 0.002, "0.7 * tuft"], [0, 0.002, 0]]
+
+[nodes.mound_skin]
+op = "revolve"
+line = "@mound_line"
+sides = 14
+
+[nodes.mound]
+op = "paint"
+what = "@mound_skin"
+colour = "mix(0.3 * leaf, 0.5 * straw, smooth((y + 0.03) / 0.032))"
+uv = ["a", "0.25 * t"]
+
+[nodes.shoots_at]
+op = "points"
+count = "floor(draw(150, 210) * (0.25 + 0.75 * age))"
+at = { x = "away * sin(az / 57.3)", y = -0.004, z = "away * cos(az / 57.3)" }
+
+# Shoots at the rim lean outward; those in the middle stand up. Some at the rim are last year's.
+[nodes.shoots]
+op = "copy"
+what = "@shoot"
+at = "@shoots_at"
+turn = "az"
+lean = "3.4 + 29.8 * off ^ 2 + rand(-4.6, 5.7)"
+spin = "rand(0, 360)"
+size = "rand(0.72, 1.12)"
+tint = "rand(-0.8, 0.8)"
+variants = 6
+with = { old = "(off > 0.45) * (rand(0, 1) < mix(0.32, 0.10, spring + summer))" }
+
+[nodes.stems_at]
+op = "points"
+count = "stems_n"
+at = { x = "0.85 * tuft * off_stem * sin(az / 57.3)", y = -0.004, z = "0.85 * tuft * off_stem * cos(az / 57.3)" }
+
+[nodes.stems]
+op = "copy"
+what = "@stem"
+at = "@stems_at"
+turn = "az"
+lean = "1.7 + 11.5 * off_stem + rand(-2.9, 2.9)"
+size = "rand(0.74, 1)"
+tint = "rand(-0.5, 0.5)"
+variants = 5
+
+[nodes.out]
+op = "merge"
+of = ["@mound", "@shoots", "@stems"]
+
+# --- A leafy shoot: rolled sheaths, reddish at the foot, with blades in two ranks ----------------------------------------------
+[nodes.shoot]
+long_ = "long * mix(1, 0.8, old)"
+wide_ = "leaf_width * mix(1, 0.8, old)"
+sheath_h = "long_ * draw(0.24, 0.36)"
+green = "mix(leaf, straw, old)"
+
+[nodes.shoot.line]
+op = "line"
+length = "sheath_h"
+steps = 3
+rise = 90
+thick = "0.30 * wide_ * mix(1.3 - 0.67 * t, 1.1 - 0.71 * (t - 0.3), t > 0.3)"
+
+[nodes.shoot.tube]
+op = "sweep"
+line = "@line"
+sides = 5
+
+[nodes.shoot.sheath]
+op = "paint"
+what = "@tube"
+colour = "mix(mix(rgb(0.24, 0.085, 0.075), green, 0.3), 0.95 * green, t)"
+
+[nodes.shoot.blades_at]
+op = "points"
+count = 4
+at = { y = "sheath_h * (0.42 + 0.183 * i)" }
+
+# The youngest blade is the highest and the straightest.
+[nodes.shoot.blades]
+op = "copy"
+what = "@blade"
+at = "@blades_at"
+fuse = true
+turn = "180 * (i - 2 * floor(i / 2)) + rand(-26, 26)"
+with = { steep = "48.7 + 9.55 * i + rand(-8, 8)", over = "57.3 * ((1.75 - 0.333 * i) * rand(0.6, 1.25) + 0.6 * old)", reach = "long_ * rand(0.55, 1) * (0.72 + 0.093 * i)", wide = "wide_ * rand(0.72, 1.1)", tone = "green * rand(0.84, 1.16)", tip = "max(old, (rand(0, 1) < 0.3) * rand(0.4, 1))" }
+
+[nodes.shoot.out]
+op = "merge"
+of = ["@sheath", "@blades"]
+
+# --- A blade, with what clasps the stem at its foot -----------------------------------------------------------------------------
+[nodes.blade]
+half = "0.5 * wide * (0.72 + 0.28 * min(1, t / 0.15)) * (1 - t ^ 2.4)"
+foot_half = "0.36 * wide"
+column = "floor(draw(0, 7.99))"
+pale = "mix(tone, rgb(0.40, 0.42, 0.22), 0.6)"
+
+[nodes.blade.line]
+op = "line"
+length = "reach"
+steps = 10
+rise = "steep - over * t ^ 1.5"
+shift = ["draw(-0.10, 0.10) * reach * t * t", 0, 0]
+twist = "draw(-63, 63) * t * t"
+
+[nodes.blade.face]
+op = "sheet"
+line = "@line"
+left = "half"
+right = "half"
+fold = 17.7
+
+[nodes.blade.face_]
+op = "paint"
+what = "@face"
+to = "leaf"
+colour = "mix(tone * (0.72 + 0.34 * t + 0.10 * abs(q - 0.5)), straw, tip * max(0, (t - 0.55) / 0.45))"
+uv = ["(column + 0.05 + 0.9 * q) / 8", "0.002 + 0.996 * t"]
+
+# A low membrane where the blade meets its sheath ...
+[nodes.blade.ligule_line]
+op = "line"
+start = [0, 0.0002, 0]
+length = "ligule_length"
+steps = 1
+rise = "steep + 90"
+
+[nodes.blade.ligule]
+op = "sheet"
+line = "@ligule_line"
+left = "0.95 * foot_half"
+right = "0.95 * foot_half"
+
+# ... and a claw at either edge.
+[nodes.blade.claw_lines]
+op = "line"
+count = 2
+start = ["(1 - 2 * i) * 0.8 * foot_half", 0, 0]
+length = "0.8 * auricle_length"
+steps = 1
+rise = "steep + 90"
+shift = ["(2 * i - 1) * 0.6 * auricle_length * t", 0, 0]
+
+[nodes.blade.claws]
+op = "sheet"
+line = "@claw_lines"
+left = "0.22 * auricle_length * (1 - t)"
+right = "0.22 * auricle_length * (1 - t)"
+across = "rgb(0, sin(steep / 57.3), cos(steep / 57.3))"
+
+[nodes.blade.clasp]
+op = "merge"
+of = ["@ligule", "@claws"]
+
+[nodes.blade.clasp_]
+op = "paint"
+what = "@clasp"
+to = "leaf"
+colour = "pale"
+uv = ["(column + 0.05 + 0.9 * q) / 8", "0.002 + 0.1 * t"]
+
+[nodes.blade.out]
+op = "merge"
+of = ["@face_", "@clasp_"]
+
+# --- A flowering stem: joints with a sheath and a short blade each, and an open, one-sided head ----------------------------------
+[nodes.stem]
+joints = "clamp(round(node_count + draw(-0.3, 0.3)), 2, 4)"
+j0 = { op = "ramp", by = "joints", keys = [[2, 0.13], [3, 0.10], [4, 0.08]] }
+j1 = { op = "ramp", by = "joints", keys = [[2, 0.38], [3, 0.27], [4, 0.20]] }
+j2 = { op = "ramp", by = "joints", keys = [[2, 9], [3, 0.47], [4, 0.34]] }
+j3 = { op = "ramp", by = "joints", keys = [[2, 9], [3, 9], [4, 0.50]] }
+# It is straight between its joints and sets off in a slightly new direction at each.
+w0 = "draw(0, 6.28)"
+w1 = "draw(0, 6.28)"
+w2 = "draw(0, 6.28)"
+w3 = "draw(0, 6.28)"
+k0 = "draw(0.03, 0.09) * max(0, t - j0)"
+k1 = "draw(0.03, 0.09) * max(0, t - j1)"
+k2 = "draw(0.03, 0.09) * max(0, t - j2)"
+k3 = "draw(0.03, 0.09) * max(0, t - j3)"
+nod = "draw(14, 40)"
+head = "panicle_length * draw(0.85, 1.15)"
+head_t = "1 - head / height"
+thin = "0.0013 * (1 - 0.72 * t)"
+salt = "draw(0, 100)"
+flank = "1 - 2 * (i - 2 * floor(i / 2))"
+up_ = "max(0, i + 0.44 * hash(i + salt) - 0.22) / 9"
+spikelet_l = "1.28 * spikelet_length"
+# Against a spikelet six times as long as wide.
+plump = "spikelet_width / spikelet_length * 4.85"
+
+[nodes.stem.axis]
+op = "line"
+length = "height"
+steps = 22
+rise = "88.8 - nod * t ^ 4"
+shift = ["height * (draw(-0.05, 0.05) * t * t + k0 * sin(w0) + k1 * sin(w1) + k2 * sin(w2) + k3 * sin(w3))", 0, "height * (k0 * cos(w0) + k1 * cos(w1) + k2 * cos(w2) + k3 * cos(w3))"]
+thick = "thin"
+
+[nodes.stem.tube]
+op = "sweep"
+line = "@axis"
+sides = 5
+
+[nodes.stem.stalk]
+op = "paint"
+what = "@tube"
+colour = "mix(mix(stem_c, rgb(0.24, 0.09, 0.08), 0.35), 1.12 * stem_c, t)"
+
+[nodes.stem.joints_at]
+op = "points"
+on = "@axis"
+count = "joints"
+at = { t = "mix(mix(j0, j1, i > 0.5), mix(j2, j3, i > 2.5), i > 1.5) * rand(0.9, 1.1)" }
+
+[nodes.stem.knots]
+op = "copy"
+what = "@joint"
+at = "@joints_at"
+fuse = true
+lean = 90
+with = { r_ = "thin", sheath_l = "height * rand(0.11, 0.15)", around = "179 * i + rand(-17, 17)", reach = "flag_blade_length * rand(0.9, 1.1) * (1 + 0.2 * (n - 1 - i))" }
+
+[nodes.stem.sprays_at]
+op = "points"
+on = "@axis"
+count = 9
+at = { t = "head_t + (1 - head_t) * up_", a = "flank * rand(0.35, 1) / 6.2832" }
+
+# Branches leave the axis at uneven intervals toward two sides, the lowest the longest.
+[nodes.stem.sprays]
+op = "copy"
+what = "@spray"
+at = "@sprays_at"
+fuse = true
+lean = "90 - rand(25, 39)"
+with = { reach = "head * (0.40 * (1 - up_) + 0.05) * rand(0.85, 1.15)", most = 6 }
+
+[nodes.stem.seconds_at]
+op = "points"
+on = "@axis"
+count = 3
+at = { t = "head_t + (1 - head_t) * up_", a = "(flank * rand(0.35, 1) + 0.5) / 6.2832" }
+where = "(i > 0.5) + (rand(0, 1) < lowest_branches - 1)"
+
+[nodes.stem.seconds]
+op = "copy"
+what = "@spray"
+at = "@seconds_at"
+fuse = true
+lean = "90 - rand(25, 39)"
+with = { reach = "0.45 * head * (0.40 * (1 - up_) + 0.05) * rand(0.85, 1.15)", most = 2 }
+
+[nodes.stem.tip_at]
+op = "points"
+on = "@axis"
+
+[nodes.stem.tip]
+op = "copy"
+what = "@spikelet"
+at = "@tip_at"
+fuse = true
+lean = 90
+sink = 0.001
+
+[nodes.stem.out]
+op = "merge"
+of = ["@stalk", "@knots", "@sprays", "@seconds", "@tip"]
+
+# A joint, a little swollen and darker, with a sheath above it and a blade at the sheath's end.
+[nodes.stem.joint.knot_line]
+op = "line"
+start = [0, -0.0042, 0]
+length = 0.0084
+steps = 6
+rise = 90
+thick = "r_ * (0.98 + 0.44 * smooth((0.5 - abs(t - 0.5)) / 0.36))"
+
+[nodes.stem.joint.knot]
+op = "sweep"
+line = "@knot_line"
+sides = 6
+
+[nodes.stem.joint.knot_]
+op = "paint"
+what = "@knot"
+colour = "stem_c * 0.66"
+
+[nodes.stem.joint.sheath_line]
+op = "line"
+start = [0, 0.002, 0]
+length = "sheath_l"
+steps = 2
+rise = 90
+thick = "r_ * (1.38 - 0.18 * t)"
+
+[nodes.stem.joint.sheath]
+op = "sweep"
+line = "@sheath_line"
+sides = 5
+
+[nodes.stem.joint.sheath_]
+op = "paint"
+what = "@sheath"
+colour = "stem_c * mix(0.95, 1, t)"
+
+[nodes.stem.joint.blade_at]
+op = "points"
+count = 1
+at = { y = "sheath_l" }
+
+[nodes.stem.joint.blade_]
+op = "copy"
+what = "@blade"
+at = "@blade_at"
+fuse = true
+turn = "around"
+with = { steep = 60, over = "57.3 * rand(0.7, 1.5)", wide = "0.8 * leaf_width", tone = "stem_c", tip = "min(1, 0.4 + dry)" }
+
+[nodes.stem.joint.out]
+op = "merge"
+of = ["@knot_", "@sheath_", "@blade_"]
+
+[nodes.stem.spray]
+grains = "clamp(floor(reach / 0.011), 1, most)"
+
+[nodes.stem.spray.axis]
+op = "line"
+length = "reach"
+steps = 2
+rise = 90
+toward = "0 - sky"
+pull = 0.12
+thick = "0.00035 - 0.00015 * t"
+
+[nodes.stem.spray.tube]
+op = "sweep"
+line = "@axis"
+sides = 3
+
+[nodes.stem.spray.stalk]
+op = "paint"
+what = "@tube"
+colour = "stem_c * mix(1, 1.1, t)"
+
+[nodes.stem.spray.grains_at]
+op = "points"
+on = "@axis"
+count = "grains"
+at = { t = "1 - 0.72 * i / n" }
+
+[nodes.stem.spray.spikelets]
+op = "copy"
+what = "@spikelet"
+at = "@grains_at"
+fuse = true
+turn = "mix(18, -18, i - 2 * floor(i / 2)) * (i > 0.5)"
+lean = 90
+spin = "rand(0, 360)"
+size = "rand(0.93, 1.07)"
+
+[nodes.stem.spray.out]
+op = "merge"
+of = ["@stalk", "@spikelets"]
+
+# A slim, flattened spindle of overlapping scales, green and wine red with pale edges.
+[nodes.stem.spikelet]
+blush = "draw(0.15, 0.8)"
+wine = "mix(rgb(0.17, 0.045, 0.075), rgb(0.25, 0.16, 0.077), 0.8 * dry)"
+
+[nodes.stem.spikelet.scales_at]
+op = "points"
+count = "max(3, round(florets + draw(-0.8, 0.8)))"
+at = { y = "0.62 * spikelet_l * i / n" }
+
+[nodes.stem.spikelet.out]
+op = "copy"
+what = "@scale"
+at = "@scales_at"
+fuse = true
+turn = "180 * (i - 2 * floor(i / 2))"
+lean = "-9.7 * plump"
+with = { scale_l = "spikelet_l * (0.46 - 0.10 * i / n)" }
+
+[nodes.stem.spikelet.scale]
+broad = { op = "ramp", by = "t", keys = [[0, 0.35], [0.4, 1], [0.75, 0.7], [1, 0]] }
+
+[nodes.stem.spikelet.scale.line]
+op = "line"
+length = "scale_l"
+steps = 4
+rise = 90
+shift = [0, 0, "-0.035 * spikelet_l * sin(3.1416 * t)"]
+
+[nodes.stem.spikelet.scale.face]
+op = "sheet"
+line = "@line"
+left = "0.080 * spikelet_l * plump * broad"
+right = "0.080 * spikelet_l * plump * broad"
+fold = -36.9
+
+[nodes.stem.spikelet.scale.out]
+op = "paint"
+what = "@face"
+to = "flesh"
+colour = "mix(mix(stem_c, wine, blush * t), mix(mix(stem_c, wine, blush), mix(rgb(0.42, 0.44, 0.24), straw, dry), 0.35), abs(q - 0.5) > 0.1)"

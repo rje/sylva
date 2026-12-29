@@ -122,7 +122,7 @@ lists every field with its type, its default and what it does; Sylva Studio show
 | Reed, rush, cattail, cereal | `common_reed`, `broadleaf_cattail` | `[nodes]` | the same |
 | Huge leaves on thick stalks | `taro`, `lobster_claw_heliconia` | `[nodes]` | the same |
 | Mat with flowers on short stems | `white_clover`, `wood_anemone` | `[nodes]` | the same |
-| Low grass; big tussock | `meadow_grass`; `pampas_grass` | none; `[tussock]` | `form_tussock.rs` |
+| Low grass; big tussock | `meadow_grass`; `pampas_grass` | `[nodes]` | `form_nodes.rs` |
 | Bamboo; moss cushion | `giant_bamboo`; `forest_moss_cushion` | `[nodes]` | `form_nodes.rs` |
 | Fern with divided fronds | `lady_fern`, `bracken_fern` (divided once more), `tree_fern` (on a trunk) | `[nodes]` | `form_nodes.rs` |
 | Fern with simple leaflets, in a funnel | `sword_fern` | `[nodes]` | `form_nodes.rs` |
@@ -238,7 +238,7 @@ Up to version 1.1 such plants were written in `[assembly]` or `[forb]`. Those ta
 #### Ferns, grasses, palms
 
 - Ferns with divided fronds: the group `frond` has a `pinna` (a side branch) with a `leaflet`; in `bracken_fern` a long pinna carries smaller ones of its own. `coil` is a frond still rolled up.
-- `meadow_grass` has no table of its own; sizes, colours and `[individuals]` are all there is. A sword fern does not follow `height` exactly and lies flatter the larger
+- Grasses: `shoot` carries `blade`s that wear one of eight scanned pictures; `meadow_grass` also has a flowering `stem` with its joints and spikelets. A sword fern does not follow `height` exactly and lies flatter the larger
   it is: 0.7 gave 0.81 m, 1.6 gave 2.05 m. For another grass or a cereal start from the graph of `common_oat` or `blue_grama`.
 - `[palm]`: `blade` = `feather` or `fan`, `leaves`, `blade_length`, `petiole_length`, `droop`, `dead_leaves`, `boot_share` (old leaf feet on the trunk), and `[palm.fruit]`.
 

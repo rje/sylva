@@ -260,14 +260,6 @@
       ],
       "default": "nanite"
     },
-    "tussock": {
-      "description": "A fountain of long blades with plumes.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/TussockForm"
-        }
-      ]
-    },
     "variant": {
       "type": [
         "string",
@@ -5044,62 +5036,6 @@
         "every",
         "color"
       ]
-    },
-    "TussockForm": {
-      "type": "object",
-      "properties": {
-        "base": {
-          "description": "Radius of the ground that the shoots stand on, as a share of `growth.crown_radius`.",
-          "type": "number",
-          "format": "float",
-          "default": 0.30000001192092896
-        },
-        "canes": {
-          "description": "Canes with plumes on a grown clump.",
-          "type": "integer",
-          "format": "uint32",
-          "default": 26,
-          "minimum": 0
-        },
-        "dead": {
-          "description": "Share of the shoots that are dry and hang round the foot.",
-          "type": "number",
-          "format": "float",
-          "default": 0.15000000596046448
-        },
-        "nod": {
-          "description": "How far a cane and its plume lean over at the top, in radians.",
-          "type": "number",
-          "format": "float",
-          "default": 0.25
-        },
-        "plume_length": {
-          "description": "Length of a plume in metres.",
-          "type": "number",
-          "format": "float",
-          "default": 0.6499999761581421
-        },
-        "plume_open": {
-          "description": "How far the plume's branches stand off its axis when fully open, in radians.",
-          "type": "number",
-          "format": "float",
-          "default": 0.46000000834465027
-        },
-        "shoots": {
-          "description": "Leafy shoots of a grown clump, with nine blades each.",
-          "type": "integer",
-          "format": "uint32",
-          "default": 420,
-          "minimum": 0
-        },
-        "weep": {
-          "description": "How far the blades bend over: 1 weeps to the ground, 0.5 stands up.",
-          "type": "number",
-          "format": "float",
-          "default": 1.0
-        }
-      },
-      "additionalProperties": false
     },
     "TwigForm": {
       "description": "Twigs with leaves along them. `foliage.leaves_per_prototype` counts leaves per metre of shoot.",
